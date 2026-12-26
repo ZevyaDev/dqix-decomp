@@ -16,10 +16,10 @@ static inline int inline_0201d530(int arg0, int arg1) {
 struct Struct_0201d530_2 {
     short unknown_0_;
     int unknown_4_;
-    int unknown_8_[3];
-    int unknown_14_[3];
-    short unknown_20_;
-    short unknown_22_;
+    int center_8_[3];
+    int size_14_[3];
+    short facing_20_;
+    short angle_22_;
     int unknown_24_;
     char unknown_28_[0x74 - 0x28];
 };
@@ -41,16 +41,16 @@ extern "C" ARM int func_0201d530(Script::Parameter* arg0, int) {
     var1.unknown_4_ = ((Script::Parameter*)var0)->ToInt();
 
     struct Struct_0201d530* var3 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)var0 + 8)))->ToVec3fix((Vector3i*)var2);
-    *(Vector3i*)var1.unknown_8_ = *(Vector3i const*)var2;
+    *(Vector3i*)var1.center_8_ = *(Vector3i const*)var2;
 
     var3 = (extern Struct_0201d530*)((Script::Parameter*)var3)->ToVec3fix((Vector3i*)var2);
-    *(Vector3i*)var1.unknown_14_ = *(Vector3i const*)var2;
+    *(Vector3i*)var1.size_14_ = *(Vector3i const*)var2;
 
-    var1.unknown_22_ = (short)fix32ReduceAngle0To2Pi((int)(4096.0f * ((Script::Parameter*)var3)->ToFloat()));
-    var1.unknown_20_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)var3 + 8)))->ToFloat());
+    var1.angle_22_ = (short)fix32ReduceAngle0To2Pi((int)(4096.0f * ((Script::Parameter*)var3)->ToFloat()));
+    var1.facing_20_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)var3 + 8)))->ToFloat());
 
-    int var4 = var1.unknown_14_[0] / 2;
-    int var5 = var1.unknown_14_[2] / 2;
+    int var4 = var1.size_14_[0] / 2;
+    int var5 = var1.size_14_[2] / 2;
     int var6 = inline_0201d530(var5, var5);
     int var7 = inline_0201d530(var4, var4);
     var1.unknown_24_ = var7 + var6;

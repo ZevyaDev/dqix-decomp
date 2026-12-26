@@ -45,9 +45,9 @@ struct Struct_ov017_021d1b10_4 {
 
 struct Struct_ov017_021d1b10 {
     unsigned char unknown_0_[Enum_ov017_021d1b10_10100];
-    Vector3i unknown_2774_;
-    int unknown_2780_;
-    short unknown_2784_;
+    Vector3i shipPosition_2774_;
+    int shipRotation_2780_;
+    short shipFeatureId_2784_;
     short unknown_2786_;
     unsigned char unknown_2788_;
 };
@@ -71,11 +71,11 @@ extern "C" ARM void func_ov017_021d1b10(int arg0, Struct_ov017_021d1b10_3* arg1,
     } else {
         var0->unknown_2786_ = arg1->unknown_4_;
         short var3 = arg1->unknown_6_.unknown1_0_.unknown_0_0_;
-        if (var3 != -1) var0->unknown_2784_ = var3;
+        if (var3 != -1) var0->shipFeatureId_2784_ = var3;
         var0->unknown_2788_ = (unsigned char)arg1->unknown_6_.unknown1_0_.unknown_1_6_;
         Vector3i var4 = { (short)arg1->unknown_8_ << 7, (short)arg1->unknown_a_ << 7, (short)arg1->unknown_c_ << 7 };
-        var0->unknown_2774_ = var4;
-        var0->unknown_2780_ = arg1->unknown_e_;
+        var0->shipPosition_2774_ = var4;
+        var0->shipRotation_2780_ = arg1->unknown_e_;
         if (var2[3] == 0) {
             UpdateShipPlacement_020a72ac(var0, arg1->unknown_10_);
         }

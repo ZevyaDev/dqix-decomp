@@ -52,17 +52,17 @@ struct Struct_ov014_02186bc8 {
     char stringList_e0_[0x18];
     char spriteSet_f8_[0x54];
     char keyRepeat_14c_[0xc];
-    unsigned short unknown_158_;
-    unsigned char unknown_15a_;
+    unsigned short key_158_;
+    unsigned char keyEvent_15a_;
     char unknown_15b_;
     int unknown_15c_;
     int cursorResult_160_;
-    int unknown_164_;
+    int ticks_164_;
     int loadTaskId_168_;
     int bgLoadTaskId_16c_;
     short activeWindowId_170_;
-    short unknown_172_;
-    short unknown_174_;
+    short mainMenuCursorTextId_172_;
+    short familyCursorTextId_174_;
     short nameCursorTextId_176_;
     short previousCursorTextId_178_;
     unsigned char state_17a_;
@@ -105,20 +105,20 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
 {
     if (arg1 == 0)
         arg1 = 1;
-    arg0->unknown_164_ = arg1;
+    arg0->ticks_164_ = arg1;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
         func_ov014_02186df0((Struct_ov014_02186bc8_2*)arg0);
     if (arg0->state_17a_ != 0)
     {
-        UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)arg0->pMenuLayout_c0_, arg0->unknown_164_);
+        UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)arg0->pMenuLayout_c0_, arg0->ticks_164_);
         if (arg0->pCursorTextId_d0_ != NULL)
         {
-            UpdateKeyRepeat_02081f20(arg0->keyRepeat_14c_, arg0->unknown_164_);
+            UpdateKeyRepeat_02081f20(arg0->keyRepeat_14c_, arg0->ticks_164_);
             arg0->previousCursorTextId_178_ = *arg0->pCursorTextId_d0_;
             bool var0 = false;
             if (arg0->state_17a_ == 4)
                 var0 = CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
-            arg0->cursorResult_160_ = UpdateMenuLayoutCursor_020800fc(arg0->pMenuLayout_c0_, arg0->pCursorTextId_d0_, arg0->previousCursorTextId_178_, arg0->unknown_158_, arg0->unknown_15a_, var0);
+            arg0->cursorResult_160_ = UpdateMenuLayoutCursor_020800fc(arg0->pMenuLayout_c0_, arg0->pCursorTextId_d0_, arg0->previousCursorTextId_178_, arg0->key_158_, arg0->keyEvent_15a_, var0);
             arg0->pMenuLayout_c0_->cursorTextId_36_ = *arg0->pCursorTextId_d0_;
             if (arg0->cursorResult_160_ != 0)
                 ClearMenuLayoutWindowHighlights_020804fc(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);

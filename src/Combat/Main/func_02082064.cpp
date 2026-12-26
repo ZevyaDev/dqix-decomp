@@ -11,11 +11,11 @@ static unsigned int data_02108ef8;
 
 struct Struct_02082064_2 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short levelAndSkillPoints_4_;
     unsigned short unknown_6_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
+    unsigned int strengthAgilityAndResilience_8_;
+    unsigned int deftnessCharmAndMagicalMending_c_;
+    unsigned int magicalMightMaxHPAndMaxMP_10_;
 };
 
 extern "C" void func_020823e4(struct Struct_02082064_2 *arg0, struct Struct_02082064_2 *arg1);
@@ -58,10 +58,10 @@ extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
 // USA: func_020823e4
 extern "C" ARM void func_020823e4(struct Struct_02082064_2 *arg0, struct Struct_02082064_2 *arg1) {
     arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_4_ = arg1->unknown_4_;
-    arg0->unknown_8_ = arg1->unknown_8_;
-    arg0->unknown_c_ = arg1->unknown_c_;
-    arg0->unknown_10_ = arg1->unknown_10_;
+    arg0->levelAndSkillPoints_4_ = arg1->levelAndSkillPoints_4_;
+    arg0->strengthAgilityAndResilience_8_ = arg1->strengthAgilityAndResilience_8_;
+    arg0->deftnessCharmAndMagicalMending_c_ = arg1->deftnessCharmAndMagicalMending_c_;
+    arg0->magicalMightMaxHPAndMaxMP_10_ = arg1->magicalMightMaxHPAndMaxMP_10_;
 }
 
 struct Struct_0201c1c8;

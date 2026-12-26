@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_ov000_02169850_3 { unsigned short unknown_0_; unsigned char unknown_2_; unsigned char unknown_3_; unsigned char unknown_4_; };
+struct Struct_ov000_02169850_3 { unsigned short unknown_0_; unsigned char targetIndex_2_; unsigned char targetGroup_3_; unsigned char unknown_4_; };
 struct Struct_02053dc0;
 extern "C" Struct_ov000_02169850_3* GetBattleCommand_02053dc0(Struct_02053dc0*);
 struct Struct_ov000_02169850 {
@@ -97,15 +97,15 @@ extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
         int var9 = var5->targetMemberIndex_2e_;
         unsigned char var10 = var5->enemyTargetSlot_1d_;
         if (inline_ov000_02169850(var9)) {
-            var3->unknown_3_ = 0;
-            var3->unknown_2_ = var9;
+            var3->targetGroup_3_ = 0;
+            var3->targetIndex_2_ = var9;
         } else if (var10 >= 8) {
-            var3->unknown_3_ = 0;
-            var3->unknown_2_ = 0;
+            var3->targetGroup_3_ = 0;
+            var3->targetIndex_2_ = 0;
         } else {
-            var3->unknown_3_ = GetEnemyTargetGroupIndex_ov000_021761c8(arg0->unknown_3760_, var10);
-            var3->unknown_2_ = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var10);
+            var3->targetGroup_3_ = GetEnemyTargetGroupIndex_ov000_021761c8(arg0->unknown_3760_, var10);
+            var3->targetIndex_2_ = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var10);
         }
-        SetCombatantTarget_02049458((unsigned char*)var2, var3->unknown_2_);
+        SetCombatantTarget_02049458((unsigned char*)var2, var3->targetIndex_2_);
     }
 }

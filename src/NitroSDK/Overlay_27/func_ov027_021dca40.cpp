@@ -27,9 +27,9 @@ struct Struct_ov027_021dca40 {
 
 struct Struct_ov027_021dca40_2 {
 	unsigned char unknown_0_[0x1318];
-	int unknown_1318_;
+	int blockSize_1318_;
 	unsigned char unknown_131c_[0x14e4 - 0x131c];
-	void* unknown_14e4_;
+	void* pCallback_14e4_;
 	int unknown_14e8_[15];
 	unsigned char unknown_1524_;
 	unsigned char unknown_1525_;
@@ -72,12 +72,12 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_32_ = (unsigned short)arg0;
 	gMultibootWireless_ov027_021e33e0.pWirelessDriver_4_ =
 		(unsigned char*)(((unsigned int)gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + sizeof(Struct_ov027_021dca40_2) + 31) & ~31);
-	var2 = gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_14e4_;
+	var2 = gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->pCallback_14e4_;
 
 	func_020ca390(0, (void*)((unsigned int)gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + 0x1340), sizeof(Struct_ov027_021dca40_2) - 0x1340);
 	func_ov027_021d8a40(var2);
 
-	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1318_ = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_500_ - 6;
+	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->blockSize_1318_ = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_500_ - 6;
 
 	func_ov027_021dd5a4(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_502_);
 	func_ov027_021dd5d4(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1538_);

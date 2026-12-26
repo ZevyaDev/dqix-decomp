@@ -17,9 +17,9 @@ struct ScriptValue_ov011_02184c30 {
 
 struct Struct_ov011_02185ea4_3 {
     ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    int unknown_10_;
-    int unknown_14_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    int fileNameType_10_;
+    int pFileName_14_;
     ScriptValue_ov011_02184c30 unknown_18_;
 };
 
@@ -50,9 +50,9 @@ struct Struct_ov011_02185ea4_2 {
 // USA: func_ov011_02185ea4
 extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
     int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
+    int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2;
-    if (arg0->unknown_10_ == 2) var2 = arg0->unknown_14_;
+    if (arg0->fileNameType_10_ == 2) var2 = arg0->pFileName_14_;
     else var2 = 0;
     if (var2 == 0) return 0;
 

@@ -38,11 +38,11 @@ struct Struct_ov005_02158ed0 {
     short unknown_ac_;
     short unknown_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
     char unknown_b2_[0xb5 - 0xb2];
-    unsigned char unknown_b5_;
-    unsigned char unknown_b6_;
-    unsigned char unknown_b7_;
+    unsigned char isNextWindowTransparent_b5_;
+    unsigned char isNextWindowFrameless_b6_;
+    unsigned char fontSize_b7_;
 };
 
 struct Struct_ov005_02153954 {
@@ -123,20 +123,20 @@ extern "C" ARM void func_ov005_02159904(Struct_ov005_02153954* arg0) {
     arg0->unknown_ee4_.unknown_aa_ = 8;
     arg0->unknown_ee4_.unknown_ac_ = 0xa;
     arg0->unknown_ee4_.unknown_ae_ = 0xe;
-    arg0->inline_ov005_02158e04()->unknown_b7_ = 0xa;
-    arg0->inline_ov005_02158e04()->unknown_b1_ = 1;
-    arg0->inline_ov005_02158e04()->unknown_b5_ = 0;
-    arg0->inline_ov005_02158e04()->unknown_b6_ = 0;
+    arg0->inline_ov005_02158e04()->fontSize_b7_ = 0xa;
+    arg0->inline_ov005_02158e04()->nextWindowId_b1_ = 1;
+    arg0->inline_ov005_02158e04()->isNextWindowTransparent_b5_ = 0;
+    arg0->inline_ov005_02158e04()->isNextWindowFrameless_b6_ = 0;
 #else
     var0 = arg0->inline_ov005_02158e04();
     var0->unknown_a8_ = 0xc;
     var0->unknown_aa_ = 8;
     var0->unknown_ac_ = 0xa;
     var0->unknown_ae_ = 0xe;
-    var0->unknown_b7_ = 0xa;
-    var0->unknown_b1_ = 1;
-    var0->unknown_b5_ = 0;
-    var0->unknown_b6_ = 0;
+    var0->fontSize_b7_ = 0xa;
+    var0->nextWindowId_b1_ = 1;
+    var0->isNextWindowTransparent_b5_ = 0;
+    var0->isNextWindowFrameless_b6_ = 0;
 #endif
     memset(arg0->unknown_e10_, 0, LOW_REGION(0x800, 0x960));
     BuildEquipMenuItemCommandText_ov005_02159a30(arg0, arg0->unknown_e10_, 0);

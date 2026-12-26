@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov004_02154350_3 { unsigned int unknown_0_; SafeAllocator unknown_4_; };
-struct Struct_ov004_02154350 { short unknown_0_; short unknown_2_; unsigned char unknown_4_; unsigned char unknown_5_; };
+struct Struct_ov004_02154350 { short category_0_; short subcategory_2_; unsigned char totalCount_4_; unsigned char collectedCount_5_; };
 struct Struct_ov004_02154350_2 { Struct_ov004_02154350 categoryEntries_0_[20]; unsigned short unknown_78_; unsigned short unknown_7a_; unsigned char sortOrder_7c_; };
 struct ItemTable_0201099c_10;
 struct Struct_ov002_0215b2c8;
@@ -44,10 +44,10 @@ extern "C" ARM int func_ov004_02154350(void* arg0) {
     gWardrobeCompletion_ov004_021707c0 = var1;
     if (!var1) return 0;
     for (unsigned char var2 = 0; var2 < 20; var2++) {
-        var1->categoryEntries_0_[var2].unknown_0_ = -1;
-        var1->categoryEntries_0_[var2].unknown_2_ = -1;
-        var1->categoryEntries_0_[var2].unknown_4_ = 0;
-        var1->categoryEntries_0_[var2].unknown_5_ = 0;
+        var1->categoryEntries_0_[var2].category_0_ = -1;
+        var1->categoryEntries_0_[var2].subcategory_2_ = -1;
+        var1->categoryEntries_0_[var2].totalCount_4_ = 0;
+        var1->categoryEntries_0_[var2].collectedCount_5_ = 0;
     }
     var1->unknown_78_ = 0;
     var1->unknown_7a_ = 0;
@@ -70,8 +70,8 @@ extern "C" ARM int func_ov004_02154350(void* arg0) {
     Struct_ov004_02154350_2* var7 = gWardrobeCompletion_ov004_021707c0;
     for (unsigned char var8 = 0; var8 < 20; var8++) {
         Struct_ov004_02154350* var9 = &var7->categoryEntries_0_[var8];
-        var7->unknown_78_ += var9->unknown_4_;
-        var7->unknown_7a_ += var9->unknown_5_;
+        var7->unknown_78_ += var9->totalCount_4_;
+        var7->unknown_7a_ += var9->collectedCount_5_;
     }
     Struct_ov004_02154350_4* var10 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x2d);
     Struct_ov004_02154350_4* var11 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);

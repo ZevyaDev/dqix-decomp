@@ -33,7 +33,7 @@ struct Struct_020a99d0_3 {
     unsigned char unknown_1eb_[0xd5];
     unsigned short unknown_2c0_[6];
     unsigned char unknown_2cc_[102];
-    unsigned char unknown_332_;
+    unsigned char storyRecordIndex_332_;
 };
 
 struct Struct_020a95a4_7 {

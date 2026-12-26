@@ -2890,13 +2890,13 @@ struct Struct_ov004_0215b120_2 {
 #endif
 struct Struct_ov004_0215b120_3 {
     unsigned char unknown_0_[0x6c];
-    short unknown_6c_;
-    unsigned char unknown_6e_;
+    short saleItemId_6c_;
+    unsigned char saleCount_6e_;
     unsigned char unknown_6f_;
     unsigned char unknown_70_[8];
-    int unknown_78_;
+    int saleUnitPrice_78_;
     unsigned char unknown_7c_[0x10];
-    Struct_ov004_0215b120_2 unknown_8c_;
+    Struct_ov004_0215b120_2 itemNames_8c_;
 };
 
 // USA: func_ov004_0215b120
@@ -2905,11 +2905,11 @@ extern "C" ARM int func_ov004_0215b120(void* arg0) {
     ClearMessageParams_02046380(var0);
 
     struct ItemTable_0201099c_10* var1 = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    struct Struct_ov004_0215b120* var2 = ((struct Struct_ov004_0215b120*)FindItemData_020dedd0(var1, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->unknown_6c_));
+    struct Struct_ov004_0215b120* var2 = ((struct Struct_ov004_0215b120*)FindItemData_020dedd0(var1, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleItemId_6c_));
 
     Struct_ov004_0215b120_3* var3 = ((Struct_ov004_0215b120_3*)data_ov004_021707e0);
-    unsigned char var4 = var3->unknown_6e_;
-    Struct_ov004_0215b120_2* var5 = &var3->unknown_8c_;
+    unsigned char var4 = var3->saleCount_6e_;
+    Struct_ov004_0215b120_2* var5 = &var3->itemNames_8c_;
 
     if (var4 == 1) {
 #if defined(jpn)
@@ -2920,7 +2920,7 @@ extern "C" ARM int func_ov004_0215b120(void* arg0) {
         void* var7 = FindNounInTable_020e5294(var5, var2->unknown_18_);
         *(void**)((char*)var0 + 0x18) = var7;
 #endif
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->unknown_78_);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleUnitPrice_78_);
     } else {
 #if defined(jpn)
         char var8[80];
@@ -2930,8 +2930,8 @@ extern "C" ARM int func_ov004_0215b120(void* arg0) {
         void* var9 = FindNounInTable_020e5294(var5, var2->unknown_18_);
         *(void**)((char*)var0 + 0x18) = var9;
 #endif
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->unknown_78_);
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 1, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->unknown_6e_);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleUnitPrice_78_);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 1, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleCount_6e_);
     }
     return 0;
 }

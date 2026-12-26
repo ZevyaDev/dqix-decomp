@@ -32,8 +32,8 @@ struct Struct_ov017_021c6814_2 {
 	unsigned char unknown_c_;
 	unsigned char unknown_d_0_:1;
 	unsigned char unknown_d_1_:1;
-	unsigned char unknown_d_2_:6;
-	signed char unknown_e_;
+	unsigned char senderIndex_d_2_:6;
+	signed char recipientIndex_e_;
 	unsigned char unknown_f_;
 };
 
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov017_021c6814(unsigned short arg0, unsigned short arg1
 	var2->unknown_6_ = arg2->actionId_8_;
 	var2->unknown_d_0_ = arg3;
 
-	var2->unknown_d_2_ = GetProtagonistObjectIndex_020100a8(var3);
-	var2->unknown_e_ = arg4;
+	var2->senderIndex_d_2_ = GetProtagonistObjectIndex_020100a8(var3);
+	var2->recipientIndex_e_ = arg4;
 	var2->unknown_d_1_ = arg5;
 
 	QueueOutgoingPacket_0205e330(var0, &var1, 0);

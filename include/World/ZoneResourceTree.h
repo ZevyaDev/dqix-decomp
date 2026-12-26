@@ -22,9 +22,9 @@ extern "C" int IsBattleSceneRunning_ov017_021b8b54(void *battleManager);
 
 struct Struct_020177d4_4 {
     short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
-    unsigned short unknown_6_;
+    short resourceId_2_;
+    short parentId_4_;
+    unsigned short visibilityFlags_6_;
     Vector3i unknown_8_;
     char unknown_14_[0xc];
 };
