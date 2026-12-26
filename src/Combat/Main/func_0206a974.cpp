@@ -35,13 +35,13 @@ extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void*
 
 struct Struct_0204500c_3 {
     char unknown_0_[0x48];
-    void* unknown_48_;
-    void* unknown_4c_;
+    void* pMessageText_48_;
+    void* pGlyphCodes_4c_;
     void* unknown_50_;
     void* unknown_54_;
     void* unknown_58_;
     char unknown_5c_[4];
-    void* unknown_60_;
+    void* pWorkBuffer_60_;
     char unknown_64_[4];
     int unknown_68_;
 };
@@ -50,21 +50,21 @@ struct Struct_0204500c_3 {
 extern "C" ARM void func_0206a974(struct Struct_0204500c_3* arg0, const char* arg1, int arg2) {
     if (arg1 == 0) return;
     {
-        void* var0 = arg0->unknown_48_;
+        void* var0 = arg0->pMessageText_48_;
         memcpy(var0, (void*)arg1, (arg0->unknown_68_ = func_020d2ff0(arg1)));
     }
     {
-        void* var1 = arg0->unknown_48_;
+        void* var1 = arg0->pMessageText_48_;
         arg0->unknown_58_ = var1;
         arg0->unknown_54_ = var1;
     }
-    memset(arg0->unknown_4c_, 0, 0x280);
+    memset(arg0->pGlyphCodes_4c_, 0, 0x280);
     memset(arg0->unknown_50_, 0, 0x280);
     CopyMessagePage_0206aa28(arg0);
-    WrapMessageText_0206b974(arg0, 1, arg0->unknown_50_, arg0->unknown_60_, arg2, 0, 1, 1);
+    WrapMessageText_0206b974(arg0, 1, arg0->unknown_50_, arg0->pWorkBuffer_60_, arg2, 0, 1, 1);
     {
-        int var2 = func_020d2ff0((const char*)arg0->unknown_60_);
-        memcpy(arg0->unknown_50_, arg0->unknown_60_, var2);
+        int var2 = func_020d2ff0((const char*)arg0->pWorkBuffer_60_);
+        memcpy(arg0->unknown_50_, arg0->pWorkBuffer_60_, var2);
     }
 }
 

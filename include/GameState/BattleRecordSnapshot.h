@@ -17,26 +17,26 @@ struct PlayTimes_02061c04_2 {
 };
 
 struct Struct_02061c04_3 {
-    PlayTime_020ac4f8 unknown_0_;
-    PlayTime_020ac4f8 unknown_4_;
-    unsigned int unknown_8_0_ : 17;
-    unsigned int unknown_a_1_ : 7;
-    unsigned int unknown_b_0_ : 7;
+    PlayTime_020ac4f8 playTime_0_;
+    PlayTime_020ac4f8 multiplayerTime_4_;
+    unsigned int battleVictoryCount_8_0_ : 17;
+    unsigned int defeatedMonsterListCompletion_a_1_ : 7;
+    unsigned int alchenomiconCompletion_b_0_ : 7;
     unsigned int unknown_b_7_ : 1;
-    unsigned int unknown_c_0_ : 17;
-    unsigned int unknown_e_1_ : 7;
-    unsigned int unknown_f_0_ : 7;
+    unsigned int alchemyCount_c_0_ : 17;
+    unsigned int itemListCompletion_e_1_ : 7;
+    unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
+    unsigned int accoladeCount_10_0_ : 9;
+    unsigned int completedGrottoCount_11_1_ : 14;
     unsigned int unknown_12_7_ : 9;
-    unsigned int unknown_14_0_ : 8;
-    unsigned int unknown_15_0_ : 14;
-    unsigned int unknown_16_6_ : 10;
-    unsigned int unknown_18_0_ : 24;
+    unsigned int completedQuestCount_14_0_ : 8;
+    unsigned int canvassedGuestCount_15_0_ : 14;
+    unsigned int maxHP_16_6_ : 10;
+    unsigned int partyWipeCount_18_0_ : 24;
     unsigned int unknown_1b_0_ : 1;
     unsigned int unknown_1b_1_ : 7;
-    unsigned int unknown_1c_;
+    unsigned int totalGold_1c_;
 };
 
 struct BattleRecords_02061c04 {
@@ -80,7 +80,7 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_44_;
     unsigned int unknown_48_;
     unsigned char unknown_4c_[0x1c];
-    PlayTimes_02061c04_2 unknown_68_;
+    PlayTimes_02061c04_2 playTimes_68_;
     unsigned int unknown_70_[5];
     unsigned int unknown_84_0_ : 10;
     unsigned int unknown_85_2_ : 16;

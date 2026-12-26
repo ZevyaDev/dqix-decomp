@@ -24,7 +24,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
             var2 = 0;
             var0->unknown_1774_ = -1;
             var0->unknown_1772_ = 0;
-            var0->unknown_19c4_ = 0;
+            var0->hasSpeakerName_19c4_ = 0;
             var4 = 1;
             break;
         }
@@ -47,7 +47,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
                 var2 = 0;
                 var0->unknown_1774_ = -1;
                 var0->unknown_1772_ = 0;
-                var0->unknown_19c4_ = 0;
+                var0->hasSpeakerName_19c4_ = 0;
                 var0->unknown_17f3_ = var5;
                 var4 = 1;
                 break;

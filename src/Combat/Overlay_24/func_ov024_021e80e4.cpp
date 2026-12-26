@@ -92,7 +92,7 @@ struct Struct_ov024_021e80e4_4 {
     void* pBattle_10_;
     int successCount_14_;
     char unknown_18_[0x2c];
-    short unknown_44_;
+    short firstAffectedTargetIndex_44_;
     char unknown_46_[0x31];
     unsigned char unknown_77_;
 };
@@ -273,7 +273,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
                 }
             }
         }
-        arg1->messageCombatantIndex_6_ = arg0->unknown_44_;
+        arg1->messageCombatantIndex_6_ = arg0->firstAffectedTargetIndex_44_;
     }
     if (arg2->idWord_4_.unknown_0_0_ == 0x9a) {
         if (arg0->successCount_14_ == 0) {

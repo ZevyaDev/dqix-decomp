@@ -78,7 +78,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
     void* loadingIndicator = func_020daf90();
 
     if (gameState->GetGrottoStruct()->unknown_0[0] == 0 ||
-        gameResources->unknown_4080_ != 0 || gestureDirection != -1 ||
+        gameResources->isGestureMenuActive_4080_ != 0 || gestureDirection != -1 ||
         !IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[0]) ||
         IsLocalWirelessGuest_0202c540(wireless) ||
         IsInGrotto_020117f0(GameState::GetInstance()) != 0 ||

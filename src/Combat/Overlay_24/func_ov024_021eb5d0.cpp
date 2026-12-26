@@ -193,7 +193,7 @@ struct Struct_ov024_021eb5d0_11 {
     char unknown_4_[0x10];
     unsigned int statusFlags_14_;
     char unknown_18_[0xa];
-    unsigned short unknown_22_;
+    unsigned short statusFields_22_;
     char unknown_24_[0x17];
     struct Struct_ov024_021eb5d0_15 unknown_3b_;
     struct Struct_ov024_021eb5d0_15 unknown_3c_;
@@ -811,7 +811,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             struct Struct_ov024_021eb5d0_12* damagedTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, currentTargetIndex);
             if (damagedTarget != 0) {
                 if (appliedActionData->unknown_18_.effectType_0_5_ == 1 || appliedActionData->unknown_18_.effectType_0_5_ == 0x23) {
-                    if ((damagedTarget->pCurrentStats_138_->statusFlags_14_ & 0x10000000) != 0) damagedTarget->pCurrentStats_138_->unknown_22_ = damagedTarget->pCurrentStats_138_->unknown_22_ | 0x4000;
+                    if ((damagedTarget->pCurrentStats_138_->statusFlags_14_ & 0x10000000) != 0) damagedTarget->pCurrentStats_138_->statusFields_22_ = damagedTarget->pCurrentStats_138_->statusFields_22_ | 0x4000;
                 }
             }
             int absorbedMP = 0;

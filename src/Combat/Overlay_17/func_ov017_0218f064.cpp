@@ -42,7 +42,7 @@ struct Struct_ov017_0218f064_2 { char unknown_0_[0xb58]; Struct_020545b8* unknow
 struct Struct_ov017_0218f064_3 { char unknown_0_[0x1840]; Struct_ov017_0218f064_2 unknown_1840_; };
 static inline Struct_ov017_0218f064_2* inline_ov017_0218f064(Zone3D* arg0) { SDK_NULL_ASSERT(arg0); return &((Struct_ov017_0218f064_3*)arg0)->unknown_1840_; }
 #endif
-struct Struct_ov017_0218f064_4 { char unknown_0_[0x10]; Vector3i unknown_10_; short unknown_1c_; };
+struct Struct_ov017_0218f064_4 { char unknown_0_[0x10]; Vector3i position_10_; short rotationY_1c_; };
 struct Struct_ov017_0218f064_5 {
     Object3D unknown_0_;
     char unknown_ac_[4];
@@ -203,8 +203,8 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     partyMember->unknown_0_.SetHeight(0x1800);
     partyMember->unknown_0_.SetRadius(0x1000);
     partyMember->unknown_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d73a4, 0);
-    partyMember->unknown_0_.position_ = zoneEntry->unknown_10_;
-    SetObject3DRotation_0203db34((unsigned char*)partyMember, partyMember->unknown_0_.rotation_.x, zoneEntry->unknown_1c_, partyMember->unknown_0_.rotation_.z);
+    partyMember->unknown_0_.position_ = zoneEntry->position_10_;
+    SetObject3DRotation_0203db34((unsigned char*)partyMember, partyMember->unknown_0_.rotation_.x, zoneEntry->rotationY_1c_, partyMember->unknown_0_.rotation_.z);
     SetMotion_02033b88((Struct_02010604*)partyMember, 0);
     if (kind == 0x4000) {
 #if defined(jpn)

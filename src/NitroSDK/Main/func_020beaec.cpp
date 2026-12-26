@@ -20,7 +20,7 @@ struct Struct_02110a4c_2 {
     unsigned char unknown_125_;
     unsigned char unknown_126_[6];
     void* unknown_12c_;
-    unsigned int unknown_130_;
+    unsigned int bufferSize_130_;
     char unknown_134_[0x174 - 0x134];
 };
 
@@ -57,7 +57,7 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
             func_020bf1a0(var2);
 
             var2->unknown_12c_ = var3;
-            var2->unknown_130_ = var4;
+            var2->bufferSize_130_ = var4;
         }
     }
 

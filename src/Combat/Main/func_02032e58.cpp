@@ -12,7 +12,7 @@ extern "C" ARM void InitGameObject_02032e58(void *object) {
     gameObject->motion_be_     = 0;
     gameObject->previousMotion_bf_     = 0;
     gameObject->animationIndex_c0_     = 0;
-    gameObject->unknown_ac_     = 0;
+    gameObject->fallSpeed_ac_     = 0;
     gameObject->targetFacing_ae_     = 0;
     gameObject->turnSpeed_b0_     = 0x324;
     gameObject->moveSpeed_b2_     = 0;
@@ -31,8 +31,8 @@ extern "C" ARM void InitGameObject_02032e58(void *object) {
     gameObject->isInBattle_c2_5_ = 0;
     gameObject->hasNodeIndex_c2_6_ = 0;
     gameObject->unknown_c1_3_ = 0;
-    gameObject->unknown_c4_0_  = 0;
-    gameObject->unknown_c2_7_ = 0;
+    gameObject->pitfallTime_c4_0_  = 0;
+    gameObject->hasNotLeftOwnPit_c2_7_ = 0;
     gameObject->drawY_124_    = 0;
     gameObject->unknown_128_    = 0;
     gameObject->unknown_12c_    = 0;

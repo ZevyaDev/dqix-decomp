@@ -134,7 +134,7 @@ struct Struct_ov017_021af66c_5 {
 #else
     char unknown1_b4_[0x150 - 0xb4];
 #endif
-    Struct_ov017_021af66c_2* unknown_150_;
+    Struct_ov017_021af66c_2* pPartyMemberData_150_;
 };
 
 // USA: UpdatePlayerJoinTask_ov017_021af66c
@@ -179,7 +179,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
                 ResetEventTask_ov017_021baedc(eventTask, 1);
                 func_ov017_021bbae4(eventTask, zone->pMapRecord_8_, 2);
                 eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
-                eventTask->gender_ce_ = currentLeader->unknown_150_->gender_49c_0_;
+                eventTask->gender_ce_ = currentLeader->pPartyMemberData_150_->gender_49c_0_;
                 eventTask->unknown_cc_ = 1;
                 eventTask->unknown_cf_ = 3;
                 AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)eventTask);

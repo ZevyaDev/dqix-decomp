@@ -15,20 +15,20 @@ struct PattyMember_0201099c_20 {
     unsigned char isJoiningParty_0_7_ : 1;
     unsigned char color_1_0_ : 4;
     unsigned char unknown_1_4_ : 1;
-    unsigned char unknown_1_5_ : 3;
+    unsigned char npcCompanionKind_1_5_ : 3;
     unsigned char levels_2_[13];
     unsigned char unknown_f_[13];
     int experience_1c_[13];
-    int unknown_50_;
-    unsigned short unknown_54_;
+    int vocation_50_;
+    unsigned short takenVocations_54_;
     char unknown_56_[2];
-    Struct_02082cdc unknown_58_[13];
+    Struct_02082cdc seedBonuses_58_[13];
     unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
     unsigned char unknown_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
-    unsigned char unknown_13f_0_ : 3;
+    unsigned char presetIndex_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
     unsigned char name_140_[12];
     Struct_02082cdc_2 stats_14c_[4];
@@ -51,10 +51,10 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
         pattyMember->experience_1c_[i] = 0;
         pattyMember->levels_2_[i] = 1;
         pattyMember->unknown_f_[i] = 0;
-        func_02082cdc(&pattyMember->unknown_58_[i]);
+        func_02082cdc(&pattyMember->seedBonuses_58_[i]);
     }
-    pattyMember->unknown_50_ = 0;
-    pattyMember->unknown_54_ = 0;
+    pattyMember->vocation_50_ = 0;
+    pattyMember->takenVocations_54_ = 0;
     pattyMember->remainingSkillPoints_f4_ = 0;
     memset(pattyMember->unknown_f6_, 0, sizeof(pattyMember->unknown_f6_));
     memset(pattyMember->unknown_111_, 0, sizeof(pattyMember->unknown_111_));
@@ -77,7 +77,7 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     pattyMember->style_15d_2_ = 0;
     InitAppearance_020827c4(&pattyMember->appearance_160_);
     memset(pattyMember->unknown_17c_, -1, sizeof(pattyMember->unknown_17c_));
-    pattyMember->unknown_1_5_ = 0;
-    pattyMember->unknown_13f_0_ = 0;
+    pattyMember->npcCompanionKind_1_5_ = 0;
+    pattyMember->presetIndex_13f_0_ = 0;
     pattyMember->unknown_13f_3_ = 5;
 }

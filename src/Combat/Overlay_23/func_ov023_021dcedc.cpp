@@ -22,12 +22,12 @@ struct Struct_ov023_021dcedc {
     unsigned char unknown_799_;
 };
 #if defined(jpn)
-struct Struct_ov023_021ff9e0_7 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown1_4_; };
+struct Struct_ov023_021ff9e0_7 { int unknown_0_; int unknown_4_; int unknown_8_; int paletteIndex_c_; int unknown_10_; int pCharacterData_4_; };
 enum { Enum_ov023_021dcedc_5 = 5, Enum_ov023_021dcedc_192 = 0xb9, Enum_ov023_021dcedc_200 = 0xcb,
        Enum_ov023_021dcedc_70 = 0x46, Enum_ov023_021dcedc_170 = 0xaa, Enum_ov023_021dcedc_185 = 0xb9,
        Enum_ov023_021dcedc_1 = 1 };
 #else
-struct Struct_ov023_021ff9e0_7 { int unknown_0_; int unknown1_4_; int unknown_8_; int unknown_c_; };
+struct Struct_ov023_021ff9e0_7 { int unknown_0_; int pCharacterData_4_; int unknown_8_; int paletteIndex_c_; };
 enum { Enum_ov023_021dcedc_0_2 = 0, Enum_ov023_021dcedc_192 = 0xc0, Enum_ov023_021dcedc_200 = 0xc8,
        Enum_ov023_021dcedc_64 = 0x40, Enum_ov023_021dcedc_192_2 = 0xc0, Enum_ov023_021dcedc_200_2 = 0xc8,
        Enum_ov023_021dcedc_0 = 0 };
@@ -60,10 +60,10 @@ static inline void inline_ov023_021dcedc(void* arg0, short arg1, short arg2, con
 
 // USA: func_ov023_021dcedc
 extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1) {
-    if (!data_ov023_021ff9e0.unknown1_4_) return;
+    if (!data_ov023_021ff9e0.pCharacterData_4_) return;
     if (arg0->unknown_77c_ == 0) {
         unsigned short var0 = 0x110f;
-        unsigned int var1 = data_ov023_021ff9e0.unknown_c_ * 32;
+        unsigned int var1 = data_ov023_021ff9e0.paletteIndex_c_ * 32;
         CleanInvalidateCacheRange((const void*)(&var0), 2);
         LoadToMainBGStandardPalette(&var0, var1 + 0x12, 2);
     }

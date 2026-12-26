@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 struct Struct_0207d798 {
-    short unknown_0_;
-    unsigned short unknown_2_;
-    char unknown_4_;
-    char unknown_5_;
+    short battleId_0_;
+    unsigned short battleZoneId_2_;
+    char ownerObjectIndex_4_;
+    char surpriseSide_5_;
     char unknown_6_[2];
     char unknown_8_;
     char unknown_9_;
