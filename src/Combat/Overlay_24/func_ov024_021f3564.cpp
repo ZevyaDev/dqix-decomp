@@ -24,11 +24,11 @@ struct Struct_ov024_021f3564 {
     signed int evasionBuff_3_3_ : 3;
 };
 
-struct Struct_ov024_021f3564_2 { int unknown_0_; };
+struct Struct_ov024_021f3564_2 { int pBattle_0_; };
 
 // USA: func_ov024_021f3564
 extern "C" ARM int func_ov024_021f3564(struct Struct_ov024_021f3564_2* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	GameObject* var0 = GetEnemyByID_ov000_021536f8(arg0->unknown_0_, arg1);
+	GameObject* var0 = GetEnemyByID_ov000_021536f8(arg0->pBattle_0_, arg1);
 	if (!var0) return 0;
 	int var1 = 0;
 	if (IsPoisoned_020885b4((struct Struct_020885b4*)var0->currentStats_)) var1++;

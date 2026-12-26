@@ -11,7 +11,7 @@ struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
-struct Struct_ov024_021e2ebc { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021e2ebc { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e2ebc_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e2ebc_3 { char unknown_0_[0x32]; short unknown_32_; };
 
@@ -32,7 +32,7 @@ extern "C" ARM unsigned long long func_ov024_021e2ebc(struct Struct_ov024_021e2e
     if (var2 < 0) {
         if (*((unsigned char*)var0->currentStats_ + 0x4f) == 0) return 0;
         struct Struct_ov024_021e2ebc* var4 = (struct Struct_ov024_021e2ebc*)((char*)arg0->pTarget_c_ + 0x1c);
-        if (!var4->unknown_0_7_) {
+        if (!var4->isCriticalHit_0_7_) {
             float var5 = *((unsigned char*)var0->currentStats_ + 0x4f);
             if ((float)var1 >= var5) return 0;
         }

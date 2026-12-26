@@ -6,10 +6,10 @@ struct Struct_ov023_021fd4f8_2 {
 };
 
 struct Struct_ov023_021fd4f8 {
-	struct Struct_ov023_021fd4f8_2 *unknown_0_;
+	struct Struct_ov023_021fd4f8_2 *pVtable_0_;
 };
 
 // USA: func_ov023_021fd4f8
 extern "C" ARM void func_ov023_021fd4f8(struct Struct_ov023_021fd4f8 *arg0) {
-	arg0->unknown_0_->unknown_b8_(arg0);
+	arg0->pVtable_0_->unknown_b8_(arg0);
 }

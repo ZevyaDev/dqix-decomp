@@ -8,7 +8,7 @@ struct BGLayer_02020cb8_3;
 
 struct Struct_ov023_021f7984 {
     char unknown_0_[4];
-    void* unknown_4_;
+    void* pBGLayer_4_;
 };
 
 // USA: func_ov023_021f7984
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov023_021f7984(void* arg0, void** arg1) {
         if (var2 == 6) {
             Struct_ov023_021f7984* var3 = (Struct_ov023_021f7984*)((char*)var0 + 0x20);
             if (var3 != 0) {
-                if ((void*)((char*)arg0 + Enum_ov023_021f7984_40) == var3->unknown_4_) var3->unknown_4_ = 0;
+                if ((void*)((char*)arg0 + Enum_ov023_021f7984_40) == var3->pBGLayer_4_) var3->pBGLayer_4_ = 0;
             }
         }
         var0 = var1;

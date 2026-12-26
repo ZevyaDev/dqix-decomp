@@ -32,11 +32,11 @@ struct Struct_ov024_021edcc8_2 {
 	signed int evasionBuff_5b_3_ : 3;
 };
 
-struct Struct_ov024_021edcc8 { int unknown_0_; };
+struct Struct_ov024_021edcc8 { int pBattle_0_; };
 
 // USA: func_ov024_021edcc8
 extern "C" ARM int func_ov024_021edcc8(struct Struct_ov024_021edcc8* arg0, int arg1) {
-	GameObject* var0 = GetCombatantByID(arg0->unknown_0_, arg1);
+	GameObject* var0 = GetCombatantByID(arg0->pBattle_0_, arg1);
 	if (!var0) return 0;
 	if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) return 1;
 	if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)var0)) return 1;

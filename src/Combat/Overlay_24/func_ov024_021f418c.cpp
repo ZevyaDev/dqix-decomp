@@ -5,7 +5,7 @@
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern unsigned short gInitialPartyCombatantIndices_ov024_021fec54[4];
 
-struct Struct_ov024_021f418c { int unknown_0_; };
+struct Struct_ov024_021f418c { int pBattle_0_; };
 
 static inline int inline_ov024_021f418c(BaseCombatStats* arg0) { return arg0->primaryStats.defense; }
 
@@ -20,15 +20,15 @@ extern "C" ARM int func_ov024_021f418c(Struct_ov024_021f418c* arg0, unsigned cha
         short* var4 = var1++;
         *(unsigned short*)var4 = *var2++;
     } while (--var3);
-    int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, var0, 4, 0);
+    int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_0_, var0, 4, 0);
     if (var5 <= 0) return 0;
-    GameObject* var6 = GetCombatantByID(arg0->unknown_0_, arg1);
+    GameObject* var6 = GetCombatantByID(arg0->pBattle_0_, arg1);
     if (!var6) return 0;
     unsigned short var7 = var6->baseStats_->primaryStats.attack +
         inline_ov024_021f418c(var6->baseStats_);
     unsigned short var8 = 0;
     for (int var9 = 0; var9 < var5; var9++) {
-        GameObject* var10 = GetCombatantByID(arg0->unknown_0_, var0[var9]);
+        GameObject* var10 = GetCombatantByID(arg0->pBattle_0_, var0[var9]);
         if (var10) {
             var8 += var10->baseStats_->primaryStats.attack +
                 inline_ov024_021f418c(var10->baseStats_);
