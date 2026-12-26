@@ -31,7 +31,7 @@ struct Struct_ov015_0218b828_2
 struct Struct_ov015_0218b810
 {
     Struct_ov015_0218b828_3* unknown_0_;
-    Struct_ov015_0218b828_2* unknown_4_;
+    Struct_ov015_0218b828_2* pPresets_4_;
     int entryCount_8_;
     int presetCount_c_;
 };
@@ -59,12 +59,12 @@ extern "C" ARM void FreeViewerMenuTables_ov015_0218b828(Struct_ov015_0218b810* m
     }
     for (int i = 0; i < menuTables->presetCount_c_; i++)
     {
-        if (menuTables->unknown_4_[i].pName_0_ != NULL)
+        if (menuTables->pPresets_4_[i].pName_0_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, menuTables->unknown_4_[i].pName_0_);
-            menuTables->unknown_4_[i].pName_0_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, menuTables->pPresets_4_[i].pName_0_);
+            menuTables->pPresets_4_[i].pName_0_ = NULL;
         }
-        Struct_ov015_0218b828* presetEntry = menuTables->unknown_4_[i].pFirstEntry_4_;
+        Struct_ov015_0218b828* presetEntry = menuTables->pPresets_4_[i].pFirstEntry_4_;
         while (presetEntry != NULL)
         {
             Struct_ov015_0218b828* nextPresetEntry = presetEntry->pNext_8_;
@@ -82,10 +82,10 @@ extern "C" ARM void FreeViewerMenuTables_ov015_0218b828(Struct_ov015_0218b810* m
         func_02012da4(&gMainHeap_02114e20, menuTables->unknown_0_);
         menuTables->unknown_0_ = NULL;
     }
-    if (menuTables->unknown_4_ != NULL)
+    if (menuTables->pPresets_4_ != NULL)
     {
-        func_02012da4(&gMainHeap_02114e20, menuTables->unknown_4_);
-        menuTables->unknown_4_ = NULL;
+        func_02012da4(&gMainHeap_02114e20, menuTables->pPresets_4_);
+        menuTables->pPresets_4_ = NULL;
     }
     func_ov015_0218b810(menuTables);
 }

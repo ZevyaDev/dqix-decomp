@@ -184,12 +184,12 @@ struct Struct_02066a6c_5 {
 
 struct Struct_02066cc0 {
     short unknown_0_;
-    short unknown_2_;
+    short y_2_;
 };
 
 struct Struct_02066a6c_2 {
     char unknown_0_[0x440];
-    struct Struct_02066cc0* unknown_440_;
+    struct Struct_02066cc0* pFrameRect_440_;
 };
 
 struct Struct_02066cf0_2 {
@@ -268,7 +268,7 @@ union Struct_020675fc {
 
 struct Struct_020675fc_2 {
     unsigned char unknown_0_[Enum_020675fc_2456];
-    int unknown_998_;
+    int isOpen_998_;
     unsigned char unknown_99c_[0xe9c];
     int unknown_1838_;
     unsigned char unknown_183c_[Enum_020675fc_288];
@@ -1479,9 +1479,9 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
 }
 
 extern "C" ARM void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y) {
-    if (frame->unknown_440_ != NULL) {
-        *x = frame->unknown_440_->unknown_0_;
-        *y = frame->unknown_440_->unknown_2_;
+    if (frame->pFrameRect_440_ != NULL) {
+        *x = frame->pFrameRect_440_->unknown_0_;
+        *y = frame->pFrameRect_440_->y_2_;
     }
 }
 
@@ -1751,7 +1751,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
 
 extern "C" ARM void func_020675fc(Struct_020675fc_2* arg0) {
     static const unsigned char data_020e7e08[2] = {0xd, 0xe};
-    if (!arg0->unknown_998_) return;
+    if (!arg0->isOpen_998_) return;
     NPC_0203dce4* var0 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1838_);
     if (var0 && arg0->unknown_19b7_) {
         GameResources* var1 = GetGameResources();

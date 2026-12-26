@@ -31,7 +31,7 @@ struct Struct_ov031_0224cca8_3 {
     unsigned char unknown_6_[0x26];
     int unknown_2c_;
     int unknown_30_;
-    void* unknown_34_;
+    void* pPacketBuffer_34_;
 };
 struct Struct_ov031_02203c6c {
     ProcessorContext* unknown_0_;
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         int var11 = 0;
         do {
             if (var10->unknown_4_ && var2 - var10->unknown_2c_ > 239) {
-                gIPStack_ov031_0224c980.unknown_40_(var10->unknown_34_);
+                gIPStack_ov031_0224c980.unknown_40_(var10->pPacketBuffer_34_);
                 var10->unknown_4_ = 0;
             }
             var10++;

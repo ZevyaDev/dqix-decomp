@@ -36,13 +36,13 @@ struct Struct_ov027_021dbdec_4 {
     unsigned char unknown_0_[0x40];
     unsigned char unknown_40_[0x400];
     unsigned char unknown_440_[0xc4];
-    int unknown_504_;
+    int pReceiveBuffer_504_;
     unsigned char unknown_508_[4];
     unsigned char unknown_50c_;
     unsigned char unknown_50d_[0x518 - 0x50d];
-    unsigned short unknown_518_;
-    unsigned short unknown_51a_;
-    Type_0201282c_3 unknown_51c_;
+    unsigned short sendBufferSize_518_;
+    unsigned short receiveBufferSize_51a_;
+    Type_0201282c_3 eventCallback_51c_;
     int unknown_520_;
     unsigned char unknown_524_[2];
     unsigned short unknown_526_;
@@ -116,9 +116,9 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     switch (var0->unknown_0_) {
     case 0:
         if (var0->unknown_2_ != 0) {
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
-            var1->unknown_51c_(0x15, var0);
+            var1->eventCallback_51c_(0x15, var0);
             ReportMultibootCommandError_ov027_021dd0cc(0x1d, func_020d6ad4((int)func_ov027_021dbdec,
                 data_ov027_021dd8ec.unknown_6_, data_ov027_021dd8ec.unknown_2_, data_ov027_021dd8ec.unknown_0_,
                 data_ov027_021dd8ec.unknown_4_));
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     case 0x1d:
         if (var0->unknown_2_ != 0) {
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
             gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_0_ = var1->unknown_440_;
             if (gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_4_ == 0) {
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     case 10:
         if (var0->unknown_2_ != 0) {
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
             switch (var0->unknown_8_) {
             case 3:
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                     var1->unknown_5ec_ = var3;
                 }
             found:
-                var1->unknown_51c_(4, var0);
+                var1->eventCallback_51c_(4, var0);
                 if (var1->unknown_5e4_ == 0) return;
                 if (var1->unknown_5e8_ != 0 && func_ov027_021db3c0(&data_ov027_021e3400) == 0) {
                     func_ov027_021dcc8c();
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
             }
 
             case 4:
-                var1->unknown_51c_(5, var0);
+                var1->eventCallback_51c_(5, var0);
                 if (var1->unknown_5e4_ == 0) return;
                 if (var1->unknown_5e8_ != 0 && func_ov027_021db3c0(&data_ov027_021e3400) == 0) {
                     func_ov027_021dcc8c();
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 return;
 
             default:
-                var1->unknown_51c_(0x100, var0);
+                var1->eventCallback_51c_(0x100, var0);
                 return;
             }
         }
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     case 11:
         if (var0->unknown_2_ != 0) {
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
             arg0 = (void*)var1->unknown_520_;
             ReportMultibootCommandError_ov027_021dd0cc(0xc, func_020d54d0((void*)func_ov027_021dbdec, arg0, 0, 1, 0));
@@ -242,7 +242,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     case 12:
         if (var0->unknown_2_ != 0) {
             var1->unknown_5e0_ = 0;
-            var1->unknown_51c_(0xb, var0);
+            var1->eventCallback_51c_(0xb, var0);
         } else {
             switch (var0->unknown_8_) {
             case 6:
@@ -252,16 +252,16 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
             case 7:
                 var1->unknown_5e2_ = *(unsigned short*)var0->unknown_a_;
-                var1->unknown_51c_(6, var0);
+                var1->eventCallback_51c_(6, var0);
                 var1->unknown_52a_ = 1;
                 if (SetWirelessReceiveCallback_020d4770(1, (int)func_ov027_021dbd7c, 0) != 0) return;
                 ReportMultibootCommandError_ov027_021dd0cc(0xe, func_020d57f4((int)func_ov027_021dbdec,
-                    var1->unknown_504_, var1->unknown_51a_, (int)var1->unknown_40_, var1->unknown_518_,
+                    var1->pReceiveBuffer_504_, var1->receiveBufferSize_51a_, (int)var1->unknown_40_, var1->sendBufferSize_518_,
                     var1->unknown_52c_ ? Enum_ov027_021dbdec_0 : Enum_ov027_021dbdec_1, 0, 0, 0, 1, 1));
                 return;
 
             case 9:
-                var1->unknown_51c_(0xa, var0);
+                var1->eventCallback_51c_(0xa, var0);
                 var1->unknown_52a_ = 0;
                 var1->unknown_528_ = 0;
                 return;
@@ -270,7 +270,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 return;
 
             default:
-                var1->unknown_51c_(0x100, var0);
+                var1->eventCallback_51c_(0x100, var0);
                 return;
             }
         }
@@ -281,7 +281,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         case 0xa:
             var1->unknown_528_ = 1;
             if (IsMultibootReadyToSend_ov027_021db430() != 0) {
-                var1->unknown_51c_(0x19, 0);
+                var1->eventCallback_51c_(0x19, 0);
             }
             return;
 
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
             return;
 
         default:
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
             return;
         }
         return;
@@ -300,21 +300,21 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     case 15:
         var1->unknown_50c_ = 0;
         if (var0->unknown_2_ == 0) {
-            var1->unknown_51c_(8, var0);
+            var1->eventCallback_51c_(8, var0);
         } else if (var0->unknown_2_ == 9) {
-            var1->unknown_51c_(0x29, var0);
+            var1->eventCallback_51c_(0x29, var0);
         } else {
-            var1->unknown_51c_(0x12, var0);
+            var1->eventCallback_51c_(0x12, var0);
         }
         if (gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_526_ == 0) {
-            var1->unknown_51c_(0x19, 0);
+            var1->eventCallback_51c_(0x19, 0);
         }
         return;
 
     case 1:
         if (var0->unknown_2_ != 0) {
             var1->unknown_526_ = 0;
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
             var1->unknown_52a_ = 0;
             gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_528_ = 0;
@@ -325,7 +325,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     case 2:
         if (var0->unknown_2_ != 0) {
             var1->unknown_526_ = 0;
-            var1->unknown_51c_(0x100, var0);
+            var1->eventCallback_51c_(0x100, var0);
         } else {
             FinishMultibootParentShutdown_ov027_021db4e0((int)var0);
         }
@@ -333,7 +333,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     case 0x15:
         if (IsMultibootReadyToSend_ov027_021db430() != 0) {
-            var1->unknown_51c_(0x19, 0);
+            var1->eventCallback_51c_(0x19, 0);
         }
         return;
 
@@ -350,7 +350,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     default:
-        var1->unknown_51c_(0x100, var0);
+        var1->eventCallback_51c_(0x100, var0);
         return;
     }
 }

@@ -11,7 +11,7 @@ struct QuestMessage_0208d994 {
 
 struct QuestMessageList_0208bf78_5 {
     struct QuestMessage_0208d994* unknown_0_;
-    short unknown_4_;
+    short count_4_;
 };
 
 extern "C" struct QuestMessage_0208d994* FindQuestMessage_0208d994(struct QuestMessageList_0208bf78_5* questMessages, int questNumber);

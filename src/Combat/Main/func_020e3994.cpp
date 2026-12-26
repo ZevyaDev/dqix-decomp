@@ -12,7 +12,7 @@ struct EventSyncEntry_020e3814 {
     int eventId_0_;
     unsigned char type_4_;
     unsigned char playerMask_5_;
-    unsigned char unknown_6_;
+    unsigned char finishedPlayerMask_6_;
 };
 
 extern "C" struct EventSyncEntry_020e385c* FindEventSyncEntry_020e385c(struct EventSyncEntry_020e385c* entry, int type, int eventId);

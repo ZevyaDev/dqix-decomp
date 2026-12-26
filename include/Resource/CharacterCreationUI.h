@@ -112,7 +112,7 @@ struct CompanionCreationMenu_ov009_021842a0 {
     unsigned int unknown_800_;
     int targetFacing_804_;
     unsigned char unknown_808_[0x70];
-    Object3D unknown_878_;
+    Object3D wingsModel_878_;
     unsigned char camera_924_[0x2c8];
     KeyMenuCursor_ov009_02188c2c keyCursor_bec_;
     CursorLayout_ov009_02188e70 cursorLayout_c2c_;
@@ -122,7 +122,7 @@ struct CompanionCreationMenu_ov009_021842a0 {
     signed char step_c58_;
     unsigned char subStep_c59_;
     unsigned char unknown_c5a_[0x7e];
-    Object3D unknown_cd8_;
+    Object3D effectModel_cd8_;
     unsigned char choiceIndex_d84_;
     unsigned char unknown_d85_[3];
     void* pMemberData_d88_;

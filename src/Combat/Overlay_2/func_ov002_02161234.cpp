@@ -16,8 +16,8 @@ struct MessageWindow_020465c0;
 struct Struct_020e4e38;
 
 struct Struct_ov002_02161234 {
-    char *unknown_0_;
-    char *unknown_4_;
+    char *pSingularText_0_;
+    char *pPluralText_4_;
     int unknown_8_;
 };
 
@@ -91,10 +91,10 @@ extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *
     __clear(var1, 0x80);
     __clear(var2, 0x80);
     __clear(var3, 0x80);
-    var6.unknown_0_ = var0;
-    var6.unknown_4_ = var1;
-    var7.unknown_0_ = var2;
-    var7.unknown_4_ = var3;
+    var6.pSingularText_0_ = var0;
+    var6.pPluralText_4_ = var1;
+    var7.pSingularText_0_ = var2;
+    var7.pPluralText_4_ = var3;
     InitPartyMemberNoun_020e4bf4(&var4, var14);
     InitPartyMemberNoun_020e4bf4(&var5, var16);
     *(void **) (var12 + 0)    = &var4;

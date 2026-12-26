@@ -21,7 +21,7 @@ struct Struct_ov025_021e7890_4 {
 };
 
 struct Struct_02070fe4 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
 };
 struct Struct_02070f98 {
     unsigned short monsterId_0_0_ : 15;
@@ -29,7 +29,7 @@ struct Struct_02070f98 {
 };
 struct Struct_02070f98_2 {
     Struct_02070fe4 header_0_;
-    struct Struct_02070f98* unknown_4_;
+    struct Struct_02070f98* pEntries_4_;
 };
 struct Struct_ov025_021e7890_5 {
     char unknown_0_[0x400];

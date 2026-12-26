@@ -9,10 +9,10 @@ struct Struct_0201099c_3;
 struct Struct_ov002_0215fcc0 {
     int unknown_0_;
     unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short currMP_6_;
 };
 struct Struct_ov002_0216ca30 {
-    int unknown_0_[5];
+    int xPositions_0_[5];
 };
 extern "C" int func_02041a5c(char *arg0, int arg1);
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
@@ -88,7 +88,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     int statValues[7]         = {
         (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->unknown_4_,
         member->baseStats_->primaryStats.maxHP,
-        (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->unknown_6_,
+        (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->currMP_6_,
         member->baseStats_->primaryStats.maxMP,
         member->baseStats_->primaryStats.attack,
         member->baseStats_->primaryStats.defense,
@@ -101,7 +101,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     }
     for (int i = 0; i < 5; i++) {
         AppendText_02042058(buffer, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(labelStringId++)));
-        AppendXPositionTag_02041a28(buffer, valueXPositions.unknown_0_[i]);
+        AppendXPositionTag_02041a28(buffer, valueXPositions.xPositions_0_[i]);
         AppendText_02042058(buffer, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(valueStringId++)));
         if (i != 4) {
             AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));

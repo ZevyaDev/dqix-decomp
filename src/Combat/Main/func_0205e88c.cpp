@@ -12,9 +12,9 @@ struct SoundEffectManager_02000c9c_17 {
     short loadedSoundSet_b4_;
     char unknown_b6_[0xb8 - 0xb6];
     int baseSetHeapState_b8_;
-    short unknown_bc_;
+    short baseSoundSet_bc_;
     char unknown_be_[0xc0 - 0xbe];
-    int unknown_c0_;
+    int extraSetBaseHeapState_c0_;
     short extraSoundSet_c4_;
 };
 
@@ -24,8 +24,8 @@ extern "C" ARM void InitSoundEffectManager_0205e88c(struct SoundEffectManager_02
     manager->unknown_b0_ = 0;
     manager->loadedSoundSet_b4_ = -1;
     manager->baseSetHeapState_b8_ = 0;
-    manager->unknown_bc_ = -1;
-    manager->unknown_c0_ = 0;
+    manager->baseSoundSet_bc_ = -1;
+    manager->extraSetBaseHeapState_c0_ = 0;
     manager->extraSoundSet_c4_ = -1;
     SetSoundEffectVolume_0205e944(manager, 0x7f);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)manager, 3);
