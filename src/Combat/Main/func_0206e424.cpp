@@ -13,7 +13,7 @@
 struct Struct_0206e424 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     unsigned int unknown_c_0_ : 12;
     unsigned int obtainedFlagNumber_d_4_ : 11;
@@ -47,7 +47,7 @@ extern "C" void AddWardrobeCount_020a04c8(Struct_0206e424_4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 
 static inline int inline_0206e424(Struct_0206e424* arg0) {
-    return arg0->unknown_8_0_ <= 7;
+    return arg0->category_8_0_ <= 7;
 }
 
 // USA: RecordEquippedWardrobeItems_0206e424

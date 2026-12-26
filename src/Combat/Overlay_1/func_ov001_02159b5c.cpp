@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 struct Struct_ov001_02159b94 { int x_0_, y_4_, z_8_; };
-struct Struct_ov001_02159b5c_2 { int unknown_0_; struct Struct_ov001_02159b94 unknown_4_; };
-struct Struct_ov001_02159b5c { char unknown_0_[0x70]; int unknown_70_; };
+struct Struct_ov001_02159b5c_2 { int unknown_0_; struct Struct_ov001_02159b94 scale_4_; };
+struct Struct_ov001_02159b5c { char unknown_0_[0x70]; int actorIndex_70_; };
 
 extern int gEventObjectSlots_ov001_02165884;
 extern "C" int SetEventActorScale_ov001_02159b94(int eventObjectSlots, int actorIndex, struct Struct_ov001_02159b94 scale);
 
 // USA: func_ov001_02159b5c
 extern "C" ARM int func_ov001_02159b5c(struct Struct_ov001_02159b5c_2* arg0, struct Struct_ov001_02159b5c* arg1) {
-    SetEventActorScale_ov001_02159b94(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, arg0->unknown_4_);
+    SetEventActorScale_ov001_02159b94(gEventObjectSlots_ov001_02165884, arg1->actorIndex_70_, arg0->scale_4_);
     return 0;
 }

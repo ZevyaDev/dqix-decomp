@@ -28,7 +28,7 @@ extern char data_ov024_021ff280;
 
 struct Struct_ov011_02186b44 {
     int unknown_0_;
-    SafeAllocator unknown_4_;
+    SafeAllocator allocator_4_;
 };
 
 struct Struct_ov011_02186b44_2 {
@@ -53,8 +53,8 @@ extern "C" ARM int func_ov011_02186b44(struct ScriptValue_ov011_02184c30* arg0, 
     if (var4 == 0)
         return 0;
 
-    var4->unknown_4_.GetSizeWithLargestBlockRemoved();
-    void* var5 = var4->unknown_4_.Allocate(sizeof(Struct_ov011_02186b44_2));
+    var4->allocator_4_.GetSizeWithLargestBlockRemoved();
+    void* var5 = var4->allocator_4_.Allocate(sizeof(Struct_ov011_02186b44_2));
     if (var5 == 0)
         return 0;
 

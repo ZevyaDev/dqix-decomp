@@ -8,7 +8,7 @@ struct Struct_ov024_021e9f68 {
     char unknown_0_[0x14];
     unsigned int statusFlags_14_;
     char unknown_18_[0x21 - 0x18];
-    unsigned char unknown_21_;
+    unsigned char stance_21_;
 };
 
 struct Struct_ov024_021e9f68_2 {
@@ -68,7 +68,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle
 extern "C" int func_ov000_02156558(struct Random* arg0, int arg1);
 
 static inline int inline_ov024_021e9f68(struct Struct_ov024_021e9f68_2* arg0, int arg1) {
-    return arg0->pCurrentStats_138_->unknown_21_ == arg1;
+    return arg0->pCurrentStats_138_->stance_21_ == arg1;
 }
 
 // USA: RedirectOrCounterAction_ov024_021e9f68

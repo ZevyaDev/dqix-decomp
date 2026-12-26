@@ -34,7 +34,7 @@ struct Struct_ov024_021e4c04_6 {
     unsigned int flags_10_;
 };
 struct Struct_ov024_021e4c04_7 {
-    unsigned short unknown_0_;
+    unsigned short currHP_0_;
     char unknown_2_[0x22 - 0x2];
     unsigned short unknown_22_0_ : 2;
     unsigned short inactiveCause_22_2_ : 4;
@@ -132,7 +132,7 @@ static inline Struct_ov024_021e4c04_7* inline_ov000_0215a908_5(GameObject* arg0)
     return (Struct_ov024_021e4c04_7*)arg0->currentStats_;
 }
 
-static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov000_0215a908_5(arg0)->unknown_0_; }
+static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov000_0215a908_5(arg0)->currHP_0_; }
 
 // USA: ApplyWeaponAddedEffects_ov024_021e4c04
 extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04_5* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4c04_6* action, int amount) {

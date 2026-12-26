@@ -7,7 +7,7 @@ extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 
-struct Struct_ov004_021676a4 { char unknown_0_[0xc]; unsigned char unknown_c_; };
+struct Struct_ov004_021676a4 { char unknown_0_[0xc]; unsigned char flags_c_; };
 extern "C" Struct_ov004_021676a4* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
 extern "C" int func_ov024_021f6f10(void* arg0);
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov004_021676a4(void* arg0) {
     if (!var3) return 0;
     if (func_ov024_021f6f10(var3) != 2) return 0;
 
-    var3->unknown_c_ |= 1;
+    var3->flags_c_ |= 1;
     void* var4 = GetMenuObjectBGLayer_ov023_021f79e4(var3);
     ((BGLayer*)((struct BGLayer_0204b988*)var4))->BlitSpriteByIndex(1, 0, 0, 0xffff);
 

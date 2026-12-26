@@ -14,9 +14,9 @@ extern "C" ARM void LoadItemSortList_ov023_021e133c(void* sortList, void* alloca
 
 struct Struct_ov023_021fc30c {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short heapId_8_;
     char unknown_a_[0x1c - 0xa];
-    int unknown_1c_;
+    int state_1c_;
 };
 
 // USA: func_ov023_021fc30c
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov023_021fc30c(struct Struct_ov023_021fc30c* arg0, void*
         if (((BackgroundLoader*)((struct Struct_020534ac_2*)var1))->GetDetailedTaskStatus((int)(var2)) == 2) {
             int var3, var4;
             ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(var2), (void**)(&var3), (unsigned int*)(&var4));
-            void* var5 = func_ov011_021845f8(arg1, arg0->unknown_8_);
+            void* var5 = func_ov011_021845f8(arg1, arg0->heapId_8_);
             if (var5 == 0) {
                 ((BackgroundLoader*)(var1))->RemoveTask((int)(var2));
                 SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
@@ -40,5 +40,5 @@ extern "C" ARM int func_ov023_021fc30c(struct Struct_ov023_021fc30c* arg0, void*
         SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
         return 2;
     }
-    return arg0->unknown_1c_;
+    return arg0->state_1c_;
 }

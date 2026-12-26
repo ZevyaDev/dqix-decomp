@@ -10,7 +10,7 @@ extern char gDataPathFormat_ov001_02165745;
 
 struct Struct_ov001_021612c8 {
 	char unknown_0_[0x28];
-	struct Struct_ov001_021612c8* unknown_28_;
+	struct Struct_ov001_021612c8* pNext_28_;
 };
 struct Struct_ov001_021612c8_2 {
 	
@@ -20,7 +20,7 @@ struct Struct_ov001_021612c8_2 {
     char unknown1_0_[0xd4];
 #endif
 
-	struct Struct_ov001_021612c8* unknown_d4_;
+	struct Struct_ov001_021612c8* pAnimationFiles_d4_;
 };
 
 // USA: func_ov001_021612c8
@@ -44,14 +44,14 @@ extern "C" ARM int func_ov001_021612c8(void* arg0) {
 	int var4 = GetScriptValueAsString_ov017_021d612c(arg0);
 	sprintf((char*)var0 + 0x1, &gDataPathFormat_ov001_02165745, var4);
 	*(unsigned char*)var0 = (unsigned char)GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
-	if (var1->unknown_d4_ == 0) {
-		var1->unknown_d4_ = var0;
+	if (var1->pAnimationFiles_d4_ == 0) {
+		var1->pAnimationFiles_d4_ = var0;
 	} else {
-		struct Struct_ov001_021612c8* var5 = var1->unknown_d4_;
-		while (var5->unknown_28_ != 0) {
-			var5 = var5->unknown_28_;
+		struct Struct_ov001_021612c8* var5 = var1->pAnimationFiles_d4_;
+		while (var5->pNext_28_ != 0) {
+			var5 = var5->pNext_28_;
 		}
-		var5->unknown_28_ = var0;
+		var5->pNext_28_ = var0;
 	}
 	return 1;
 }
