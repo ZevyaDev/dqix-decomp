@@ -10,7 +10,7 @@ struct NPCManager_0203cf58 {
     unsigned char unknown_0_[0x8c];
     int npcCount_8c_;
     unsigned char unknown_90_[0x8];
-    int unknown_98_;
+    int hideFlags_98_;
     unsigned char unknown_9c_;
     unsigned char unknown_9d_[0x141];
     short savedZoneId_1de_;
@@ -24,7 +24,7 @@ extern "C" ARM void InitNPCManager_0203cf58(struct NPCManager_0203cf58* npcManag
     ClearNPCDataList_02064e20((int*)((char*)npcManager + 0x90));
     ClearNPCPlacementList_0206da74((int*)((char*)npcManager + 0x94));
     memset((char*)npcManager + 0xc, 0, 0x80);
-    npcManager->unknown_98_ = 0;
+    npcManager->hideFlags_98_ = 0;
     npcManager->npcCount_8c_ = 0;
     npcManager->unknown_9c_ = 0;
     memset((char*)npcManager + 0x9e, 0, 0x140);

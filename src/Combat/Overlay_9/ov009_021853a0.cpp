@@ -484,7 +484,7 @@ struct Struct_ov009_0218742c_9 {
     int vocation_950_;
 };
 
-struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 unknown_14c_[5]; char unknown_160_[0xdc]; };
+struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 packedStats_14c_[5]; char unknown_160_[0xdc]; };
 
 struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char unknown_3c_[0x18]; };
 
@@ -1268,8 +1268,8 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
     *(volatile unsigned int*)0x04000444 = 0;
     DrawCharacterModel_ov023_021e5628(var0->pShownModel_7f8_, 0);
     if (var0->flags_d9c_ & 0x200) {
-        var0->unknown_878_.Draw(true);
-        var0->unknown_cd8_.Draw(true);
+        var0->wingsModel_878_.Draw(true);
+        var0->effectModel_cd8_.Draw(true);
     }
     *(volatile unsigned int*)0x04000448 = 1;
 }
@@ -2306,7 +2306,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
     }
 }
 
-inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->unknown_14c_; }
+inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->packedStats_14c_; }
 
 extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu) {
     GameState* gameState = GameState::GetInstance();

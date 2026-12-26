@@ -80,7 +80,7 @@ struct Struct_ov006_02154614 {
     EffectLoader_020dbd9c unknown_12a0_;
     short ingredientId_12b8_;
     signed char itemCategory_12ba_;
-    unsigned char unknown_12bb_;
+    unsigned char ingredientCount_12bb_;
     unsigned char unknown_12bc_;
     unsigned char unknown_12bd_;
 };
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov006_02154614(Struct_ov006_02154614* arg0) {
     arg0->bgLoadStep_adf_ = 0;
     arg0->unknown_ae0_ = 0;
     arg0->flags_ae2_ = 0;
-    arg0->unknown_12bb_ = 0;
+    arg0->ingredientCount_12bb_ = 0;
     arg0->ingredientId_12b8_ = 0;
     arg0->itemCategory_12ba_ = 0;
     arg0->unknown_12bc_ = 0;

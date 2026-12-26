@@ -2,7 +2,7 @@
 
 struct Struct_020877c0 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x40];
     int unknown_58_0_ : 3;
 };
@@ -21,6 +21,6 @@ extern "C" ARM int ChangeAttackBuff_020877c0(struct Struct_020877c0* stats, int 
     stats->unknown_58_0_ = var0;
     *((unsigned char*)stats + 0x6e) = 5;
     *((unsigned char*)stats + 0x91) = 0;
-    stats->unknown_14_ |= 0x400;
+    stats->statusFlags_14_ |= 0x400;
     return stats->unknown_58_0_;
 }

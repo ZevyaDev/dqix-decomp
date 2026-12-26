@@ -12,7 +12,7 @@ extern "C" void* GetLastOpenedTextWindow_0205d888(struct TextWindowManager_0205d
 struct TextWindowManager_0205d6a0 {
     char unknown_0_[0x98];
     int unknown_98_;
-    int unknown_9c_;
+    int pTextWindows_9c_;
     char unknown_a0_[0xb3 - 0xa0];
     unsigned char textWindowCapacity_b3_;
 };

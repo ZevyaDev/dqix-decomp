@@ -2,7 +2,7 @@
 
 struct RepeatedKey_02081ee4_2 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char event_2_;
 };
 
 struct KeyRepeat_02081ee4 {
@@ -19,7 +19,7 @@ extern "C" ARM void InitKeyRepeat_02081ee4(struct KeyRepeat_02081ee4 *keyRepeat,
     if (repeatedKey != NULL) {
         keyRepeat->unknown_0_ = repeatedKey;
         repeatedKey->unknown_0_ = 0;
-        repeatedKey->unknown_2_ = 0;
+        repeatedKey->event_2_ = 0;
     }
     keyRepeat->unknown_4_ = 0;
     keyRepeat->repeatDelay_6_ = 20;

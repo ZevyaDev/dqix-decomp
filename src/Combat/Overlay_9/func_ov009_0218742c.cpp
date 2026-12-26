@@ -41,7 +41,7 @@ struct Struct_ov009_0218742c_9 {
 #endif
     int vocation_950_;
 };
-struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 unknown_14c_[5]; char unknown_160_[0xdc]; };
+struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 packedStats_14c_[5]; char unknown_160_[0xdc]; };
 struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char unknown_3c_[0x18]; };
 struct Struct_ov009_0218742c_3 { unsigned short spellId_0_; unsigned short level_2_; };
 struct Struct_ov009_0218742c_4 { char unknown_0_[0x10c]; Struct_ov009_0218742c_3 spellsByVocation_10c_[13][20]; char unknown_51c_[0x34]; };
@@ -119,7 +119,7 @@ extern char data_ov009_0218ad2c[];
 extern Struct_ov009_0218aac8 data_ov009_0218aac8[];
 extern char data_ov009_0218ad26[];
 
-inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->unknown_14c_; }
+inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->packedStats_14c_; }
 
 // USA: UpdateCompanionCreationConfirmation_ov009_0218742c
 extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu) {

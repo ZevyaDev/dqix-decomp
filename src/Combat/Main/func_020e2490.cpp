@@ -15,7 +15,7 @@ struct YesNoWindow_020e2490 {
     void* unknown_0_;
     void* unknown_4_;
     void* unknown_8_;
-    unsigned char* unknown_c_;
+    unsigned char* pLayout_c_;
     unsigned char* pWindow_10_;
     signed char unknown_14_;
     signed char unknown_15_;
@@ -41,7 +41,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     yesNoWindow->unknown_0_ = allocator->Allocate(maxSpriteCount * 0xc);
     yesNoWindow->unknown_4_ = allocator->Allocate(0xc);
     yesNoWindow->unknown_8_ = allocator->Allocate(maxSpriteCount * 0xc);
-    yesNoWindow->unknown_c_ = (unsigned char*)allocator->Allocate(0x40);
+    yesNoWindow->pLayout_c_ = (unsigned char*)allocator->Allocate(0x40);
     yesNoWindow->pWindow_10_ = (unsigned char*)allocator->Allocate(0x4c);
     yesNoWindow->pSpriteList_20_ = spriteList;
 
@@ -51,15 +51,15 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
         ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)((char*)yesNoWindow->unknown_8_ + i * 0xc));
     }
 
-    ResetCanvasLayout_020e1588(yesNoWindow->unknown_c_);
-    *(void**)(yesNoWindow->unknown_c_ + 0x0) = yesNoWindow->unknown_0_;
-    *(void**)(yesNoWindow->unknown_c_ + 0x4) = yesNoWindow->unknown_4_;
-    *(void**)(yesNoWindow->unknown_c_ + 0x8) = yesNoWindow->unknown_8_;
-    yesNoWindow->unknown_c_[0x3c] = (unsigned char)maxSpriteCount;
-    yesNoWindow->unknown_c_[0x3d] = firstOAMIndex;
+    ResetCanvasLayout_020e1588(yesNoWindow->pLayout_c_);
+    *(void**)(yesNoWindow->pLayout_c_ + 0x0) = yesNoWindow->unknown_0_;
+    *(void**)(yesNoWindow->pLayout_c_ + 0x4) = yesNoWindow->unknown_4_;
+    *(void**)(yesNoWindow->pLayout_c_ + 0x8) = yesNoWindow->unknown_8_;
+    yesNoWindow->pLayout_c_[0x3c] = (unsigned char)maxSpriteCount;
+    yesNoWindow->pLayout_c_[0x3d] = firstOAMIndex;
 
     InitCanvasWindow_020e15f8((char*)yesNoWindow->pWindow_10_, isSubScreen, displayWindowIndex);
-    *(void**)(yesNoWindow->pWindow_10_ + 0x4) = yesNoWindow->unknown_c_;
+    *(void**)(yesNoWindow->pWindow_10_ + 0x4) = yesNoWindow->pLayout_c_;
 
     if (yesNoWindow->pSpriteList_20_ != NULL) {
         ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)yesNoWindow->pSpriteList_20_))->Reset();

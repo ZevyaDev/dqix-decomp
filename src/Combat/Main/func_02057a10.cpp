@@ -19,15 +19,15 @@ struct Struct_02057a10_2 {
 
 struct Struct_02057a10 {
     char unknown_0_[8];
-    struct Struct_02057a10_2 unknown_8_[16];
+    struct Struct_02057a10_2 effectSlots_8_[16];
 };
 
 // USA: DrawWorldEffects_02057a10
 extern "C" ARM void DrawWorldEffects_02057a10(struct Struct_02057a10* effectManager) {
     int i;
     for (i = 0; i < 16; i++) {
-        if (!effectManager->unknown_8_[i].isFixedView_cc_1_ && effectManager->unknown_8_[i].parentObjectIndex_b2_ <= -1) {
-            DrawEffectSlot_02059f54(&effectManager->unknown_8_[i], i + 0xd0);
+        if (!effectManager->effectSlots_8_[i].isFixedView_cc_1_ && effectManager->effectSlots_8_[i].parentObjectIndex_b2_ <= -1) {
+            DrawEffectSlot_02059f54(&effectManager->effectSlots_8_[i], i + 0xd0);
         }
     }
 }
