@@ -183,13 +183,13 @@ public:
     struct Struct_0201dfcc
     {
         Struct_02014900 unknown_0_;
-        Struct_02014900 unknown_c_;
-        fix16_t unknown_18_;
+        Struct_02014900 size_c_;
+        fix16_t rotationY_18_;
         char unknown_1a_[2];
-        fix32_t unknown_1c_;
-        fix32_t unknown_20_;
-        fix32_t unknown_24_;
-        fix32_t unknown_28_;
+        fix32_t minX_1c_;
+        fix32_t minZ_20_;
+        fix32_t maxX_24_;
+        fix32_t maxZ_28_;
     };
 
     Struct_020146fc* pBMDJPlacements_0_;

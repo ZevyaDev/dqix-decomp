@@ -19,14 +19,14 @@ struct Struct_02086f24_3 {
 };
 
 struct Struct_02086f24_8 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short equippedItems_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
+    short armModelId_16_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct PattyMember_0201099c_20 {
@@ -230,14 +230,14 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
 #endif
         VectorizedInvertedMemcpy(var11->unknown_30_, var0.levels_2_, sizeof(var0.levels_2_));
         Struct_02086f24_8* var14 = &var0.appearance_160_;
-        VectorizedInvertedMemcpy(var11->equipmentItemIds_1c_, var14->unknown_0_, sizeof(var14->unknown_0_));
-        var14->unknown_14_0_ = var11->gender_8_;
-        var14->unknown_14_1_ = var11->skinColor_10_;
-        var14->unknown_14_4_ = var11->eyeColor_12_;
-        var14->unknown_15_0_ = var11->hairColor_11_;
-        var14->unknown_16_ = var11->armModelId_a_;
-        var14->unknown_18_ = FX_F32_TO_FX16(var11->widthScale_14_);
-        var14->unknown_1a_ = FX_F32_TO_FX16(var11->heightScale_18_);
+        VectorizedInvertedMemcpy(var11->equipmentItemIds_1c_, var14->equippedItems_0_, sizeof(var14->equippedItems_0_));
+        var14->gender_14_0_ = var11->gender_8_;
+        var14->skinColor_14_1_ = var11->skinColor_10_;
+        var14->eyeColor_14_4_ = var11->eyeColor_12_;
+        var14->hairColor_15_0_ = var11->hairColor_11_;
+        var14->armModelId_16_ = var11->armModelId_a_;
+        var14->widthScale_18_ = FX_F32_TO_FX16(var11->widthScale_14_);
+        var14->heightScale_1a_ = FX_F32_TO_FX16(var11->heightScale_18_);
         InitPartyMemberData_02082828(&var2);
         BuildPartyMemberData_02082d6c(&var2, &var0);
         func_02082fc4(&var2, &var1);

@@ -33,15 +33,15 @@ struct Struct_ov025_021e9d14_4 {
 
 struct Struct_ov025_021e9d14_5 {
     char unknown_0_[0x14];
-    struct Struct_ov025_021e9d14_4* unknown_14_;
+    struct Struct_ov025_021e9d14_4* pFirstMPRestoreResult_14_;
     char unknown_18_[0x1c - 0x18];
-    short unknown_1c_;
+    short drainedCombatantIndex_1c_;
     unsigned short unknown_1e_;
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[0x24 - 0x22];
-    unsigned short unknown_24_;
+    unsigned short currMP_24_;
     char unknown_26_[0x30 - 0x26];
-    struct Struct_ov025_021e9d14_5* unknown_30_;
+    struct Struct_ov025_021e9d14_5* pNext_30_;
 };
 
 struct Struct_ov025_021e9d14_6 {
@@ -94,16 +94,16 @@ extern "C" ARM void func_ov025_021e9d14(void) {
     if (GetActorResult_ov000_0215feb4((char*)var4, 0, 5) != NULL) {
         return;
     }
-    for (; var4 != NULL; var4 = var4->unknown_30_) {
-        int var5 = var4->unknown_20_;
-        unsigned short var6 = var4->unknown_24_;
+    for (; var4 != NULL; var4 = var4->pNext_30_) {
+        int var5 = var4->combatantIndex_20_;
+        unsigned short var6 = var4->currMP_24_;
         struct Struct_ov025_021e9d14_3* var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
         GameObject* var8 = var2->GetCombatantByIndex(var5);
         if (var8 == NULL) {
             continue;
         }
-        if (var4->unknown_14_ != NULL) {
-            int var9 = -var4->unknown_14_->unknown_c_;
+        if (var4->pFirstMPRestoreResult_14_ != NULL) {
+            int var9 = -var4->pFirstMPRestoreResult_14_->unknown_c_;
             if (var9 > 0) {
                 struct Struct_0203a48c_3* var10 = (struct Struct_0203a48c_3*)GetBattleNumberPopups_02039e70();
                 Vector3fix var11 = var8->obj3D_.position_;
@@ -119,10 +119,10 @@ extern "C" ARM void func_ov025_021e9d14(void) {
             }
         }
         int var14 = (var5 >= 0 && var5 <= 3) ? 1 : 0;
-        if (!var14 && var4->unknown_14_ != NULL) {
+        if (!var14 && var4->pFirstMPRestoreResult_14_ != NULL) {
             var6 = var4->unknown_1e_;
-            var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var4->unknown_1c_);
-            var8 = var2->GetCombatantByIndex(var4->unknown_1c_);
+            var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var4->drainedCombatantIndex_1c_);
+            var8 = var2->GetCombatantByIndex(var4->drainedCombatantIndex_1c_);
         }
         if (var7 != NULL && var8 != NULL) {
             SetPartyMemberPanelMP_ov000_02176150((struct Struct_ov000_021537b8_6*)var7, var6);

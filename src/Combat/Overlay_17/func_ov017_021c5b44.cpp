@@ -28,16 +28,16 @@ struct Struct_ov017_021c5b44 {
 struct Struct_ov017_021c5b44_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short monsterIndex_2_;
+    unsigned short battleId_4_;
     unsigned char unknown_6_[2];
-    unsigned int unknown_8_;
+    unsigned int scriptedBattleId_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_;
     unsigned char unknown_e_;
-    unsigned char unknown_f_;
+    unsigned char surpriseSide_f_;
     short unknown_10_;
-    unsigned char unknown_12_;
+    unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
     unsigned int unknown_14_;
 };
@@ -64,14 +64,14 @@ extern "C" ARM void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned i
 
         var6.unknown_0_ = 0;
         var6.unknown_1_ = arg0;
-        var6.unknown_4_ = arg1;
-        var6.unknown_2_ = var2;
-        var6.unknown_8_ = arg2;
-        var6.unknown_f_ = arg3;
+        var6.battleId_4_ = arg1;
+        var6.monsterIndex_2_ = var2;
+        var6.scriptedBattleId_8_ = arg2;
+        var6.surpriseSide_f_ = arg3;
 
         SetTreasureMapBossFlags_ov017_021b6e70(&var6, var2);
 
-        var6.unknown_12_ = arg4;
+        var6.timeOfDayIndex_12_ = arg4;
 
         ApplyBattleRequest_ov017_021b7104((unsigned char*)var4, &var6);
 

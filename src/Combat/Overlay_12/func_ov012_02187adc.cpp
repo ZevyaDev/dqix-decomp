@@ -4,9 +4,9 @@
 
 struct Struct_ov012_02187adc_2
 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
     unsigned int unknown_2_5_ : 4;
     unsigned int unknown_3_1_ : 1;
     unsigned int unknown_3_2_ : 1;
@@ -15,7 +15,7 @@ struct Struct_ov012_02187adc_2
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
-    unsigned int unknown_4_0_ : 9;
+    unsigned int age_4_0_ : 9;
     int unknown_5_1_ : 10;
     int unknown_6_3_ : 11;
     int unknown_7_6_ : 1;
@@ -231,11 +231,11 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             Struct_ov012_02187adc_2* var8 = inline_ov012_02187adc(var7);
             RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            var8->unknown_0_0_ = arg0->birthYear_13fc_;
-            var8->unknown_1_4_ = arg0->birthMonth_13fe_;
-            var8->unknown_2_0_ = arg0->birthDay_13ff_;
+            var8->birthYear_0_0_ = arg0->birthYear_13fc_;
+            var8->birthMonth_1_4_ = arg0->birthMonth_13fe_;
+            var8->birthDay_2_0_ = arg0->birthDay_13ff_;
             var8->unknown_3_4_ = 1;
-            var8->unknown_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
+            var8->age_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
             func_ov012_0218adac(arg0, 0, -1, 0);
             arg0->activeWindowId_1371_ = 6;
             arg0->step_1370_ = 0;

@@ -31,12 +31,12 @@ struct Struct_ov024_021e0d00_3 {
 
 struct Struct_ov024_021e0d00_4 {
 	char unknown_0_[0xe];
-	unsigned short unknown_e_;
-	unsigned short unknown_10_;
-	unsigned short unknown_12_;
-	unsigned short unknown_14_;
+	unsigned short currHP_e_;
+	unsigned short currMP_10_;
+	unsigned short maxHP_12_;
+	unsigned short maxMP_14_;
 	char unknown_16_[0x20 - 0x16];
-	int unknown_20_;
+	int pNext_20_;
 };
 
 // USA: func_ov024_021e0d00
@@ -51,11 +51,11 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 		struct Struct_ov024_021e0d00_4* var2 = (struct Struct_ov024_021e0d00_4*)GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 		if (!var2) return 0;
 		ClearActionResult_ov000_0215fd7c(var2);
-		var2->unknown_20_ = 0;
-		var2->unknown_e_ = var0->unknown_188_;
-		var2->unknown_10_ = var0->unknown_18a_;
-		var2->unknown_12_ = var0->unknown_188_;
-		var2->unknown_14_ = var0->unknown_18a_;
+		var2->pNext_20_ = 0;
+		var2->currHP_e_ = var0->unknown_188_;
+		var2->currMP_10_ = var0->unknown_18a_;
+		var2->maxHP_12_ = var0->unknown_188_;
+		var2->maxMP_14_ = var0->unknown_18a_;
 		AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, (unsigned short)arg3->unknown_24_0_);
 		return var2;
 	}

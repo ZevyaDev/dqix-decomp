@@ -10,7 +10,7 @@ struct Struct_ov000_021751ac {
     char unknown_25_[0x28 - 0x25];
     int unknown_28_;
     char unknown_2c_[0x4c - 0x2c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov000_021751ac(char* arg0) {
         var1 = (struct Struct_ov000_021751ac*)(arg0 + 0x958) + *(signed char*)(arg0 + var2 + 0x6c);
         int var3 = (var0 >= 0 && var0 <= 3) ? 1 : 0;
         if (var3) {
-            if (var0 == var1->unknown_4c_) {
+            if (var0 == var1->memberIndex_4c_) {
                 continue;
             }
         }

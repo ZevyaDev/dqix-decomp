@@ -89,11 +89,11 @@ struct Struct_02066a6c_7 {
     char unknown_38_[0x8dc]; Struct_02066a6c_6 unknown_914_; Struct_02066a6c_6 unknown_930_;
     char unknown_94c_[0x6c]; Struct_02066a6c_4 unknown_9b8_[80];
     char unknown_1278_[0x604]; unsigned short unknown_187c_;
-    char unknown_187e_[4]; unsigned short unknown_1882_[96];
-    unsigned short unknown_1942_; short unknown_1944_;
-    char unknown_1946_[0x7d]; unsigned char unknown_19c3_; unsigned char unknown_19c4_;
-    char unknown_19c5_[0x17]; unsigned char unknown_19dc_;
-    char unknown_19dd_[3]; Struct_02042b98_3 unknown_19e0_;
+    char unknown_187e_[4]; unsigned short speakerNameGlyphCodes_1882_[96];
+    unsigned short speakerNameGlyphCodeCount_1942_; short speakerNameWidth_1944_;
+    char unknown_1946_[0x7d]; unsigned char unknown_19c3_; unsigned char hasSpeakerName_19c4_;
+    char unknown_19c5_[0x17]; unsigned char font_19dc_;
+    char unknown_19dd_[3]; Struct_02042b98_3 windowFrame_19e0_;
 };
 extern "C" void GetMessageWindowShakeOffset_0206b804(char*, int*, int*);
 extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, short*);
@@ -106,8 +106,8 @@ extern "C" void func_020654b8(Struct_02066a6c_7*, void*, Struct_02066a6c_4*, int
 
 // USA: func_02066a6c
 extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
-    if (!arg0->unknown_19c4_) return;
-    Struct_02042b98_3* var11 = &arg0->unknown_19e0_;
+    if (!arg0->hasSpeakerName_19c4_) return;
+    Struct_02042b98_3* var11 = &arg0->windowFrame_19e0_;
     int var12;
     unsigned short* var13;
     Struct_02066a6c_4* var14;
@@ -116,8 +116,8 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
     var12 = 0;
     var13 = NULL;
     if (arg0->unknown_19c3_) {
-        var13 = arg0->unknown_1882_;
-        var12 = arg0->unknown_1942_ & 255;
+        var13 = arg0->speakerNameGlyphCodes_1882_;
+        var12 = arg0->speakerNameGlyphCodeCount_1942_ & 255;
     }
     if (var13) {
         int var17, var18;
@@ -136,10 +136,10 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
             SetWindowFramePosition_02042c24(var11, (short)(var19 + var17), (short)(var20 + var18));
             DrawWindowFrame_0202f404(var11, 1, 0);
         }
-        short var21 = 8 - (arg0->unknown_1944_ & 7);
+        short var21 = 8 - (arg0->speakerNameWidth_1944_ & 7);
         var19 += (var21 + 18) >> 1;
         var20 += 5;
-        unsigned char var22 = GetFontDefaultWidth_02042648(arg0->unknown_19dc_);
+        unsigned char var22 = GetFontDefaultWidth_02042648(arg0->font_19dc_);
         for (var15 = 0; var15 < var12; var15++) {
             var16 = var22 + 1;
             unsigned short var23 = var13[var15];

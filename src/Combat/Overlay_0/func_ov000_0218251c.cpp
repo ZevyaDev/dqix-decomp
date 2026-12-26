@@ -14,10 +14,10 @@ struct Struct_ov000_0218251c {
 
 struct Struct_ov000_0218251c_2 {
     Struct_ov000_0218251c unknown_0_[13];
-    unsigned char unknown_6e8_;
+    unsigned char chainLevel_6e8_;
     unsigned char unknown_6e9_;
-    short unknown_6ea_;
-    short unknown_6ec_;
+    short appearTimer_6ea_;
+    short hideTimer_6ec_;
 };
 
 struct Struct_ov000_021836d0 {
@@ -43,12 +43,12 @@ extern const int data_ov000_0218478c[][2];
 
 // JPN: func_ov000_0218251c (no phase badge; the gauge letters are drawn in a loop)
 extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
-    int var0 = arg0->unknown_6e8_;
+    int var0 = arg0->chainLevel_6e8_;
     int var1 = arg0->unknown_6e9_;
     if (var0 <= 0) {
         return;
     }
-    int var2 = 30 - arg0->unknown_6ea_;
+    int var2 = 30 - arg0->appearTimer_6ea_;
 
     if (var0 > 1 || var2 >= 0) {
         int var3 = 0;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             var3 = 0;
             var6 /= 4;
         }
-        int var7 = arg0->unknown_6ec_;
+        int var7 = arg0->hideTimer_6ec_;
         if (var7 > 0 && var7 < 5) {
             float var8 = (5 - var7) / 5.0f;
             int var9 = (int)(64.0f * (var8 * var8));
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             float var18 = (6 - var16) / 6.0f;
             var17 = (int)(-64.0f * (var18 * var18));
         }
-        int var19 = arg0->unknown_6ec_;
+        int var19 = arg0->hideTimer_6ec_;
         if (var19 > 0 && var19 < 5) {
             float var20 = (5 - var19) / 5.0f;
             var17 -= (int)(64.0f * (var20 * var20));
@@ -152,14 +152,14 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
 #else
 // USA: func_ov000_0218251c
 extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
-    int var23 = arg0->unknown_6e8_;
+    int var23 = arg0->chainLevel_6e8_;
     int var24 = arg0->unknown_6e9_;
     if (var23 <= 0) {
         return;
     }
     int var25 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance()) - 1;
     Struct_ov000_021836d0 var26 = gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
-    int var27 = 30 - arg0->unknown_6ea_;
+    int var27 = 30 - arg0->appearTimer_6ea_;
 
     if (var23 > 1 || var27 >= 0) {
         int var28 = 0;
@@ -173,7 +173,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             var28 = 0;
             var31 /= 4;
         }
-        int var32 = arg0->unknown_6ec_;
+        int var32 = arg0->hideTimer_6ec_;
         if (var32 > 0 && var32 < 5) {
             float var33 = (5 - var32) / 5.0f;
             int var34 = (int)(64.0f * (var33 * var33));
@@ -238,7 +238,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             float var43 = (6 - var41) / 6.0f;
             var42 = (int)(-64.0f * (var43 * var43));
         }
-        int var44 = arg0->unknown_6ec_;
+        int var44 = arg0->hideTimer_6ec_;
         if (var44 > 0 && var44 < 5) {
             float var45 = (5 - var44) / 5.0f;
             var42 -= (int)(64.0f * (var45 * var45));

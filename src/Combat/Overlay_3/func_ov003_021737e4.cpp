@@ -192,7 +192,7 @@ struct Struct_ov003_021737e4_2 {
     char unknown_f0_[0xf4 - 0xf0];
     int unknown_f4_;
     char unknown_f8_[0x1d8 - 0xf8];
-    StringList_02072a68_2 unknown_1d8_;
+    StringList_02072a68_2 stringList_1d8_;
 };
 
 extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
@@ -239,10 +239,10 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
             var31[1] = arg0->unknown_4_;
             int var32 = 4;
             if (arg0->unknown_2_ == 1) {
-                var31[0] = FindStringInList_02072a68(&arg0->unknown_1d8_, 0xc8);
+                var31[0] = FindStringInList_02072a68(&arg0->stringList_1d8_, 0xc8);
                 var32 = 0xf;
             } else if (arg0->unknown_2_ == 2) {
-                var31[0] = FindStringInList_02072a68(&arg0->unknown_1d8_, 0xc9);
+                var31[0] = FindStringInList_02072a68(&arg0->stringList_1d8_, 0xc9);
                 var32 = 0xf;
             }
             func_ov003_02172618(&var30, var32, var31);
