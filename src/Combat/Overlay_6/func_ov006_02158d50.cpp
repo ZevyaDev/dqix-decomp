@@ -8,7 +8,7 @@
 
 struct Struct_ov006_02158d50 {
     char unknown_0_[0x1c];
-    struct Struct_ov006_02158d50* unknown_1c_;
+    struct Struct_ov006_02158d50* pNext_1c_;
 };
 
 struct Struct_ov006_02158d50_2 {
@@ -28,7 +28,7 @@ extern "C" ARM struct Struct_ov006_02158d50* func_ov006_02158d50(struct Struct_o
             break;
         }
         var3++;
-        var0 = var0->unknown_1c_;
+        var0 = var0->pNext_1c_;
     }
     return var1;
 }

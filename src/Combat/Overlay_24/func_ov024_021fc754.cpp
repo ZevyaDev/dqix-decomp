@@ -47,7 +47,7 @@ union Struct_ov024_021ff026 { Struct_ov024_021fc754 unknown_0_[22]; signed char 
 union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 unknown_0_[10]; signed char unknown1_0_[20]; };
 extern const Struct_ov024_021ff026 gInitialStatusEffectWeights_ov024_021ff026;
 extern const Struct_ov024_021fefd6 gInitialStatBuffWeights_ov024_021fefd6;
-struct Struct_ov024_021fc754_3 { float unknown_0_; unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, unknown_8_; };
+struct Struct_ov024_021fc754_3 { float unknown_0_; unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, kind_8_; };
 struct ActionEffectList_ov024_021f6a1c { Struct_ov024_021fc754_3 unknown_0_[16]; int count_c0_; float unknown_c4_; };
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 struct Struct_ov024_021fc754_4 {
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var13.unknown_5_ = 1;
         var13.unknown_6_ = 0;
         var13.unknown_7_ = 100;
-        var13.unknown_8_ = 6;
+        var13.kind_8_ = 6;
         AppendActionEffect_ov024_021f6a1c(&var12, &var13);
         RankCandidateAction_ov024_021f9874(arg0, &var12, 0, (unsigned char)arg0->unknown_4_);
     }

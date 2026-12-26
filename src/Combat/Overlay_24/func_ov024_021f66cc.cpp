@@ -15,7 +15,7 @@ extern "C" struct Struct_ov024_021f66cc* FindActionData_02079e2c(char* actionTab
 
 class Struct_ov024_021f66cc_2 {
 public:
-	void* unknown_0_;
+	void* pBattle_0_;
 };
 
 typedef int (Struct_ov024_021f66cc_2::*Type_02000c9c_16)(unsigned char id, struct Struct_ov024_021f66cc* move, int a3, int a4);
@@ -24,11 +24,11 @@ extern Type_02000c9c_16 gActionTargetSelectMethods_ov024_021ff790[];
 
 // USA: func_ov024_021f66cc
 extern "C" ARM int func_ov024_021f66cc(Struct_ov024_021f66cc_2* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5) {
-	arg0->unknown_0_ = arg1;
+	arg0->pBattle_0_ = arg1;
 	GetEnemyByIndex_0200fea4(GameState::GetInstance(), arg3);
 	struct Struct_ov024_021f66cc* var0 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)arg2);
 	int var1 = 0;
-	int var2 = GetEnemyActionChoiceTiming_ov000_02159d94(arg0->unknown_0_, (short)arg3);
+	int var2 = GetEnemyActionChoiceTiming_ov000_02159d94(arg0->pBattle_0_, (short)arg3);
 	switch (var2) {
 	case 1:
 		var1 = var0->unknown_c_;

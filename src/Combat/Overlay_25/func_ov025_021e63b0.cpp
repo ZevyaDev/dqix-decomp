@@ -5,7 +5,7 @@
 #include "Graphics/TextureArena.h"
 
 struct Struct_ov025_021e63b0_2 { unsigned char unknown_0_[0x20]; unsigned short unknown_20_; };
-struct Struct_ov025_021e63b0_3 { unsigned char unknown_0_[0x10]; Struct_ov025_021e63b0_2* unknown_10_; };
+struct Struct_ov025_021e63b0_3 { unsigned char unknown_0_[0x10]; Struct_ov025_021e63b0_2* pFirstActor_10_; };
 struct Struct_ov025_021ef988_23 {
 #if defined(jpn)
     unsigned char unknown_0_[4];
@@ -34,9 +34,9 @@ struct Struct_ov025_021e267c_3 {
     Struct_ov025_021e267c_3* pNext_8_;
 };
 #if defined(jpn)
-struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x71c6]; unsigned short unknown_6fd6_; };
+struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x71c6]; unsigned short weaponHolderIndex_6fd6_; };
 #else
-struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x6fd6]; unsigned short unknown_6fd6_; };
+struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x6fd6]; unsigned short weaponHolderIndex_6fd6_; };
 #endif
 struct Struct_ov025_021e63b0 { unsigned char unknown_0_[0x14]; unsigned int unknown_14_; };
 extern Struct_ov025_021ef988_23 data_ov025_021ef988;
@@ -59,8 +59,8 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
     GameState* var0 = GameState::GetInstance();
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
     if (data_ov025_021ef988.unknown_20_ == 0) {
-        if (!arg1->unknown_10_) return 1;
-        int var2 = arg1->unknown_10_->unknown_20_;
+        if (!arg1->pFirstActor_10_) return 1;
+        int var2 = arg1->pFirstActor_10_->unknown_20_;
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
         if (!var3) {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
@@ -115,9 +115,9 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         ((TextureArena*)(var11))->Save();
         SetGameObjectByIndex_0200fd38(var0, 0xc8, (GameObject*)var12);
         var12->MakeHidden();
-        int var14 = arg1->unknown_10_->unknown_20_;
+        int var14 = arg1->pFirstActor_10_->unknown_20_;
         Struct_ov025_021e63b0_4* var15 = GetBattleScene_ov000_02160130();
-        if (var15) var15->unknown_6fd6_ = var14;
+        if (var15) var15->weaponHolderIndex_6fd6_ = var14;
         GameObject* var16 = GetPartyMemberBaseByIndex_0200ff1c(var0, var14);
         if (var16) {
             var12->position_ = var16->obj3D_.position_;

@@ -18,12 +18,12 @@ struct Struct_0201f3b4 {
     unsigned char unknown_a98_;
     unsigned char unknown_a99_;
     char unknown_a9a_[2];
-    struct Struct_02027b5c* unknown_a9c_;
+    struct Struct_02027b5c* pWorldMapEntries_a9c_;
 };
 
 // USA: func_02027b5c
 extern "C" ARM void func_02027b5c(struct Struct_0201f3b4* arg0, unsigned short arg1, unsigned char arg2, int arg3, int arg4) {
-    struct Struct_02027b5c* var0 = arg0->unknown_a9c_;
+    struct Struct_02027b5c* var0 = arg0->pWorldMapEntries_a9c_;
     struct Struct_02027b5c* var1;
     if (var0 == NULL) return;
     if (arg0->unknown_a98_ <= arg0->unknown_a99_) return;

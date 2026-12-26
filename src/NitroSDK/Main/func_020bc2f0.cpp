@@ -41,12 +41,12 @@ struct Struct_020bc2f0_4
     unsigned char unknown_2d_;
     unsigned char unknown_2e_;
     unsigned char unknown_2f_;
-    unsigned long unknown_30_;
+    unsigned long batchNumber_30_;
     unsigned short unknown_34_;
     unsigned short unknown_36_;
     unsigned short unknown_38_;
     unsigned short unknown_3a_;
-    unsigned char unknown_3c_;
+    unsigned char slotIndex_3c_;
     unsigned char unknown_3d_;
     short unknown_3e_;
     unsigned char unknown_40_;
@@ -97,13 +97,13 @@ extern "C" ARM void func_020bc2f0()
 
         if (!var0->unknown_2d_)
         {
-            if (IsSoundCommandBatchDone_020d2718(var0->unknown_30_))
+            if (IsSoundCommandBatchDone_020d2718(var0->batchNumber_30_))
                 var0->unknown_2d_ = 1;
         }
 
         if (var0->unknown_2d_)
         {
-            if ((var2 & (1 << var0->unknown_3c_)) == 0)
+            if ((var2 & (1 << var0->slotIndex_3c_)) == 0)
             {
                 ReleaseSoundSlot_020bc79c(var0);
                 continue;
@@ -123,7 +123,7 @@ extern "C" ARM void func_020bc2f0()
 
         if (var3 != var0->unknown_3e_)
         {
-            func_020d1e70(var0->unknown_3c_, var3);
+            func_020d1e70(var0->slotIndex_3c_, var3);
             var0->unknown_3e_ = (short)var3;
         }
 
@@ -135,7 +135,7 @@ extern "C" ARM void func_020bc2f0()
 
         if (var0->unknown_2f_)
         {
-            func_020d1e30(var0->unknown_3c_);
+            func_020d1e30(var0->slotIndex_3c_);
             var0->unknown_2f_ = 0;
         }
     } while ((var0 = var1) != NULL);

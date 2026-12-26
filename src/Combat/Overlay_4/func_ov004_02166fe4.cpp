@@ -21,7 +21,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 struct Struct_ov004_02166fe4 {
     char unknown_0_[0x50];
     unsigned char unknown_50_0_ : 7;
-    unsigned char unknown_50_7_ : 1;
+    unsigned char isSortedByStatus_50_7_ : 1;
 };
 
 // USA: func_ov004_02166fe4
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov004_02166fe4(void* arg0) {
     int var1 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var0);
 
     struct Struct_ov004_02166fe4* var2 = (struct Struct_ov004_02166fe4*)CONTEXT_VALUE;
-    var2->unknown_50_7_ = var2->unknown_50_7_ + 1;
+    var2->isSortedByStatus_50_7_ = var2->isSortedByStatus_50_7_ + 1;
 
     RefreshQuestListModeLabels_ov004_02166608(arg0);
     ClearShownQuestList_ov004_021660f4();

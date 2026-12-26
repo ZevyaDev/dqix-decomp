@@ -14,7 +14,7 @@ struct Struct_ov025_021ef988_16 {
 #else
     char unknown1_0_[0xc];
 #endif
-    Struct_ov025_021e5f54* unknown_c_;
+    Struct_ov025_021e5f54* pBACTState_c_;
 };
 
 extern Struct_ov025_021ef988_16 data_ov025_021ef988;
@@ -32,19 +32,19 @@ struct Struct_ov025_021e5f54_2 {
 // USA: func_ov025_021e5f54
 extern "C" ARM int func_ov025_021e5f54(Struct_ov025_021e5f54_2* arg0) {
     if (arg0->unknown_8_0_) {
-        data_ov025_021ef988.unknown_c_->unknown_21c_ = arg0->unknown_8_1_;
+        data_ov025_021ef988.pBACTState_c_->unknown_21c_ = arg0->unknown_8_1_;
     } else {
-        data_ov025_021ef988.unknown_c_->unknown_21c_ = 0;
+        data_ov025_021ef988.pBACTState_c_->unknown_21c_ = 0;
     }
     if (arg0->unknown_a_0_) {
-        data_ov025_021ef988.unknown_c_->unknown_220_ = 0x1e;
+        data_ov025_021ef988.pBACTState_c_->unknown_220_ = 0x1e;
     } else {
-        data_ov025_021ef988.unknown_c_->unknown_220_ = -1;
+        data_ov025_021ef988.pBACTState_c_->unknown_220_ = -1;
     }
     if (arg0->unknown_a_1_) {
-        data_ov025_021ef988.unknown_c_->unknown_222_ = arg0->unknown_c_0_;
+        data_ov025_021ef988.pBACTState_c_->unknown_222_ = arg0->unknown_c_0_;
     } else {
-        data_ov025_021ef988.unknown_c_->unknown_222_ = -1;
+        data_ov025_021ef988.pBACTState_c_->unknown_222_ = -1;
     }
     return 1;
 }

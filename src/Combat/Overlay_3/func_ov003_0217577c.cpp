@@ -19,13 +19,13 @@ extern "C" void DrawShopMetatileAt_ov003_0217585c(void* shop, int x, int y, int 
 
 struct Struct_ov003_0217577c {
     char unknown_0_[Enum_ov003_0217577c_2204];
-    struct MenuLayout_0207fdcc_2* unknown_89c_;
+    struct MenuLayout_0207fdcc_2* pMenuLayout_89c_;
 };
 
 // USA: func_ov003_0217577c
 extern "C" ARM void func_ov003_0217577c(void* arg0) {
     Struct_ov003_0217577c* var0 = (Struct_ov003_0217577c*)arg0;
-    struct MenuLayout_0207fdcc_2* var1 = var0->unknown_89c_;
+    struct MenuLayout_0207fdcc_2* var1 = var0->pMenuLayout_89c_;
     struct TextWindow_0207fdcc* var2 = FindMenuLayoutWindow_02081da8(var1, 9);
     if (var2 == 0) return;
     if (!IsTextWindowReady_0204c7cc((unsigned char*)var2)) return;

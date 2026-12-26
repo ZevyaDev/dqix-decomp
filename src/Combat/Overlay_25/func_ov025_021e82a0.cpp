@@ -8,7 +8,7 @@ enum { Enum_ov025_021e82a0_12 = 0xc };
 
 struct Struct_ov025_021ef988_35 {
     char unknown_0_[Enum_ov025_021e82a0_12];
-    void* unknown_c_;
+    void* pBACTState_c_;
 };
 
 extern Struct_ov025_021ef988_35 data_ov025_021ef988;
@@ -23,7 +23,7 @@ struct Struct_ov025_021e82a0 {
 
 // USA: func_ov025_021e82a0
 extern "C" ARM int func_ov025_021e82a0(struct Struct_ov025_021e82a0* arg0) {
-    char* var0 = (char*)data_ov025_021ef988.unknown_c_ + 0x540;
+    char* var0 = (char*)data_ov025_021ef988.pBACTState_c_ + 0x540;
     *(unsigned short*)(var0 + 0x28) |= 2;
     *(unsigned char*)(var0 + 0x35) = arg0->unknown_e_;
     *(short*)(var0 + 0x2e) = arg0->unknown_8_;

@@ -16,7 +16,7 @@ struct Struct_ov025_021eb7fc_2 {
     char unknown_0_[0x278];
     unsigned char unknown_278_;
     char unknown_279_[3];
-    void* unknown_27c_;
+    void* pAction_27c_;
 };
 
 struct Struct_ov025_021eb7fc_3 {
@@ -26,12 +26,12 @@ struct Struct_ov025_021eb7fc_3 {
 
 struct Struct_ov025_021eb7fc_4 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct Struct_ov025_021eb7fc_5 {
     char unknown_0_[0xe];
-    short unknown_e_;
+    short combatantIndex_e_;
 };
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
     GameResources* var1 = GetGameResources();
     void* var2 = GetBattleScene_ov000_02160130();
     struct Struct_ov025_021eb7fc_2* var3 = GetBattleCamera_ov000_02160f14(var2);
-    var3->unknown_27c_ = GetCurrentBattleAction_ov000_02160f20(var2);
+    var3->pAction_27c_ = GetCurrentBattleAction_ov000_02160f20(var2);
     func_ov025_021eb00c((struct Struct_ov025_021e4450*)arg0);
     RestoreBattleZoneModelVisibility_ov000_02163710(var2, 0);
     ApplyPendingCombatantUpdates_ov025_021eb8e8(arg0);
@@ -62,9 +62,9 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
             struct Struct_ov025_021eb7fc_4* var5 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)var4, 0);
             struct Struct_ov025_021eb7fc_5* var6 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)var4, 0);
             if (var5 != 0 && var6 != 0) {
-                struct Struct_ov025_021eb7fc_3* var7 = (Struct_ov025_021eb7fc_3*)var0->GetCombatantByIndex(var5->unknown_20_);
+                struct Struct_ov025_021eb7fc_3* var7 = (Struct_ov025_021eb7fc_3*)var0->GetCombatantByIndex(var5->combatantIndex_20_);
                 if (var7 != 0) {
-                    FaceGameObject_02033920(var7, var6->unknown_e_, 0);
+                    FaceGameObject_02033920(var7, var6->combatantIndex_e_, 0);
                     SetFacingInstantly_02033874((struct Struct_02033834*)var7, var7->targetFacing_ae_);
                 }
             }

@@ -92,7 +92,7 @@ struct Struct_ov017_021b3e14_3 {
     int* pStatus_130_;
     BaseCombatStats* pBaseStats_134_;
     ModifiableCombatStats* pCurrentStats_138_;
-    int* unknown_13c_;
+    int* pBattleState_13c_;
 #if defined(jpn)
     char unknown_140_[0x144 - 0x140];
 #else
@@ -125,7 +125,7 @@ struct Struct_ov017_021b3e14_4 {
 };
 
 static inline int inline_ov000_021682ec(struct Struct_ov017_021b3e14_3* arg0, int arg1) {
-    return arg0->unknown_13c_ ? (*arg0->unknown_13c_ = arg1) : 0;
+    return arg0->pBattleState_13c_ ? (*arg0->pBattleState_13c_ = arg1) : 0;
 }
 
 // USA: ApplyLoadedPartyMemberModels_ov017_021b3e14

@@ -45,12 +45,12 @@ struct Struct_ov003_02177410 {
 
 struct Struct_ov003_02177410_2 {
     char unknown_0_[0x194];
-    Struct_ov003_02177410 unknown_194_[8];
+    Struct_ov003_02177410 equipment_194_[8];
 };
 
 struct Struct_ov003_02177410_3 {
     char unknown_0_[Enum_ov003_02177410_336];
-    Struct_ov003_02177410_2* unknown_150_;
+    Struct_ov003_02177410_2* pPartyMemberData_150_;
 };
 
 struct Struct_ov003_02177410_4 {
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
         int var8 = 3;
         unsigned char var9 = var3.unknown_0_[var5];
         if (var9 != 0xff) {
-            Struct_ov003_02177410* var10 = &var2->unknown_150_->unknown_194_[var9];
+            Struct_ov003_02177410* var10 = &var2->pPartyMemberData_150_->equipment_194_[var9];
             if (var10 == NULL) {
                 continue;
             }

@@ -20,14 +20,14 @@ struct Struct_0201099c_3;
 
 struct Struct_ov003_0217dfb4 {
     char unknown_0_[0x68];
-    int unknown_68_;
+    int page_68_;
 };
 
 struct Struct_ov003_0217dfb4_2 {
     char unknown_0_[Enum_ov003_0217dfb4_20];
     int unknown_14_;
     unsigned char unknown_18_[0x30 - 0x18];
-    unsigned char unknown_30_;
+    unsigned char roomCount_30_;
     char unknown_31_;
     unsigned char pageCount_32_;
     char unknown_33_[0x90 - 0x33];
@@ -61,10 +61,10 @@ extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
     __clear(var0, 0x400);
     int var2;
     int var3;
-    int var4 = arg0->pTextWindows_90_->unknown_68_;
+    int var4 = arg0->pTextWindows_90_->page_68_;
     var2 = (var4 + 1) * 6;
-    if (var2 > arg0->unknown_30_) {
-        var2 = arg0->unknown_30_;
+    if (var2 > arg0->roomCount_30_) {
+        var2 = arg0->roomCount_30_;
     }
     if (arg0->unknown_14_ == 2) {
         AppendFrameTag_02041c08(var0, GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pTextWindows_90_) % 6, 8, 5, 5, 5);

@@ -105,7 +105,7 @@ struct Struct_ov012_02189dfc_2
     char unknown_133c_[0x1378 - 0x133c];
     const char* pNewline_1378_;
     char unknown_137c_[0x13c0 - 0x137c];
-    signed char* unknown_13c0_;
+    signed char* pDQLocationIds_13c0_;
     unsigned short unknown_13c4_0_ : 5;
     unsigned short unknown_13c4_5_ : 11;
     char unknown_13c6_[0x13d8 - 0x13c6];
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg
     {
         if (var10 != var14)
             AppendText_02042058(arg1, arg0->pNewline_1378_);
-        AppendMenuEntry_02041b70(arg1, var10 % 9, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(arg0->unknown_13c0_[var10] + 10000)));
+        AppendMenuEntry_02041b70(arg1, var10 % 9, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(arg0->pDQLocationIds_13c0_[var10] + 10000)));
     }
     if (arg0->unknown_13c4_0_ > 9)
     {

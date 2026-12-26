@@ -17,7 +17,7 @@ struct Struct_ov016_0219d0c0 {
     void* unknown_8_;
     char unknown_c_[4];
     int unknown_10_;
-    volatile int unknown_14_;
+    volatile int isBufferSwapped_14_;
     int unknown_18_;
     int unknown_1c_;
     unsigned int unknown_20_;
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
 #else
     char var1[0x200];
     int var2;
-    while (data_ov016_0219d0c0.unknown_14_ == 0) {
+    while (data_ov016_0219d0c0.isBufferSwapped_14_ == 0) {
     }
     while (data_ov016_0219d0c0.unknown_3c_ <= (var2 = data_ov016_0219d0c0.unknown_1c_)) {
         SleepCurrentContext(1);
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
             DrawMovieSubtitle_ov016_0218e240((unsigned short*)GetMovieBackBuffer_ov016_0218be5c(), var1, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
             var3->visibleCharacterCount_0_ += 4;
         }
-        data_ov016_0219d0c0.unknown_14_ = 0;
+        data_ov016_0219d0c0.isBufferSwapped_14_ = 0;
     } else {
         SkipMovieFrame_ov016_0218e72c(arg0);
         data_ov016_0219d0c0.unknown_20_ = 0;

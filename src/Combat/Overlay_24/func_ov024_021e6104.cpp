@@ -27,7 +27,7 @@ struct Struct_ov024_021e6104_2 {
 #else
  char unknown1_0_[0x150];
 #endif
- unsigned char* unknown_150_; };
+ unsigned char* pPartyMemberData_150_; };
 struct Struct_ov024_021e6104_3 { char unknown_0_[0x10]; int flags_10_; };
 struct Struct_ov024_021e6104_4 {
     char unknown_0_[4];
@@ -51,7 +51,7 @@ static inline int inline_ov024_021ddf5c(int arg0) {
 extern "C" ARM int func_ov024_021e6104(struct Struct_ov024_021e6104_4* arg0, int arg1, struct Struct_ov024_021e6104_3* arg2) {
     GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
     if (!var0) return 0;
-    if ((arg2->flags_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && func_020850fc(((struct Struct_ov024_021e6104_2*)var0)->unknown_150_)) {
+    if ((arg2->flags_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && func_020850fc(((struct Struct_ov024_021e6104_2*)var0)->pPartyMemberData_150_)) {
         int var1 = 0;
         for (int var2 = 0; var2 < arg0->pCurrentAction_4_->targetCount_9_; var2++) {
             struct ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, var2);

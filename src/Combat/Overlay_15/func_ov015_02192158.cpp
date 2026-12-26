@@ -45,7 +45,7 @@ struct Struct_ov015_0218c03c_2
 struct Struct_ov015_02190e88
 {
     Struct_ov015_0218c03c_2* unknown_0_;
-    Struct_ov015_02190e88* unknown_4_;
+    Struct_ov015_02190e88* pNext_4_;
 };
 
 struct Struct_ov015_02190acc
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     }
     if (!var1)
         return;
-    for (Struct_ov015_02190e88* var4 = arg0->unknown_2c_; var4 != NULL; var4 = var4->unknown_4_)
+    for (Struct_ov015_02190e88* var4 = arg0->unknown_2c_; var4 != NULL; var4 = var4->pNext_4_)
     {
         if (arg0->unknown_1a4_ == 18)
         {

@@ -151,8 +151,8 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
             for (; var2 < var0; var2++) {
                 unsigned char* var14;
                 memcpy(var5->unknown_4_[var3].unknown_4_, var12->unknown_c_, 0x20);
-                var5->unknown_4_[var3].unknown_0_ = var12->unknown_a_;
-                var5->unknown_4_[var3].unknown_4_[var12->unknown_a_] = 0;
+                var5->unknown_4_[var3].unknown_0_ = var12->ssidLength_a_;
+                var5->unknown_4_[var3].unknown_4_[var12->ssidLength_a_] = 0;
                 var5->unknown_4_[var3].unknown_2e_ = (var12->unknown_2c_ & 0x10) ? 1 : 0;
                 var14 = var5->unknown_4_[var3].unknown_28_;
                 var14[0] = var12->unknown_4_[0];

@@ -83,8 +83,8 @@ struct Struct_ov008_02184a4c_3 {
 };
 struct Struct_ov008_02184a4c_4 {
     char unknown_0_[0x90];
-    Struct_ov008_02184a4c_3 unknown_90_;
-    Struct_ov008_02184a4c_3* inline_ov008_02184a4c_2() { return &unknown_90_; }
+    Struct_ov008_02184a4c_3 clearRecords_90_;
+    Struct_ov008_02184a4c_3* inline_ov008_02184a4c_2() { return &clearRecords_90_; }
 };
 
 static inline char* inline_ov008_02184a4c_3(GameState* arg0) { return (char*)arg0 + REGION_VALUE(0x2c4, 0x104); }

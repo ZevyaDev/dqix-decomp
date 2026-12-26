@@ -14,7 +14,7 @@ struct Struct_020e6d5c_15 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_020e6d5c_15 gNullMemberFunctionPointer_020e6d5c;
 struct Struct_ov003_02167a5c { unsigned int unknown_0_[2]; };
 
-struct Struct_ov003_02167a5c_2 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_ov003_02167a5c_2 { unsigned int unknown_0_; unsigned int thisAdjustment_4_; };
 struct Struct_ov003_0217f4f0 { struct Struct_ov003_02167a5c_2 unknown_0_[7]; };
 extern struct Struct_ov003_0217f4f0 gMemberPanelDrawMethods_ov003_0217f4f0;
 
@@ -45,9 +45,9 @@ extern "C" ARM void func_ov003_02167a5c(struct Struct_ov003_02167a5c_3* arg0, in
 
     if (var0.unknown_0_[arg1].unknown_0_ == 0) return;
     struct Struct_ov003_02167a5c_2* var1 = &var0.unknown_0_[arg1];
-    void* var2 = (char*)arg0 + ((int)var1->unknown_4_ >> 1);
+    void* var2 = (char*)arg0 + ((int)var1->thisAdjustment_4_ >> 1);
     void* var3;
-    if (var1->unknown_4_ & 1) {
+    if (var1->thisAdjustment_4_ & 1) {
         var3 = *(void**)((char*)*(void**)var2 + var1->unknown_0_);
     } else {
         var3 = (void*)var1->unknown_0_;
