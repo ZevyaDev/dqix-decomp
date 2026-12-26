@@ -15,9 +15,9 @@ struct Struct_02109bf4_3 {
     int musicState_b0_;
     int unknown_b4_;
     short musicIndex_b8_;
-    short unknown_ba_;
-    void* unknown_bc_;
-    void* unknown_c0_;
+    short battleMusicIndex_ba_;
+    void* musicHandle_bc_;
+    void* battleMusicHandle_c0_;
 };
 
 // USA: ResetMusic_0209c20c
@@ -29,8 +29,8 @@ extern "C" ARM void ResetMusic_0209c20c(struct Struct_02109bf4_3* manager) {
     manager->musicState_b0_ = 0;
     manager->unknown_b4_ = 0;
     manager->musicIndex_b8_ = -1;
-    ClearSoundHandle_020bc078((int*)&manager->unknown_bc_);
-    manager->unknown_ba_ = -1;
-    ClearSoundHandle_020bc078((int*)&manager->unknown_c0_);
+    ClearSoundHandle_020bc078((int*)&manager->musicHandle_bc_);
+    manager->battleMusicIndex_ba_ = -1;
+    ClearSoundHandle_020bc078((int*)&manager->battleMusicHandle_c0_);
     SetMusicVolume_0209c2e0(manager, 0x7f, 0);
 }

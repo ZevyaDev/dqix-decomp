@@ -13,8 +13,8 @@
 
 struct Struct_ov027_021dc680_2 {
 	unsigned char unknown_0_;
-	unsigned char unknown_1_;
-	unsigned short unknown_2_[10];
+	unsigned char deviceNameLength_1_;
+	unsigned short deviceName_2_[10];
 };
 
 struct Struct_ov027_021dc680_3 {
@@ -74,8 +74,8 @@ static inline void inline_ov027_021dc680(Struct_ov027_021dc680_3* arg0, const St
 	int var0;
 	{
 		unsigned short* var1 = arg0->unknown_530_;
-		for (var0 = 0; var0 < arg1->unknown_1_; var0++) {
-			*var1++ = arg1->unknown_2_[var0];
+		for (var0 = 0; var0 < arg1->deviceNameLength_1_; var0++) {
+			*var1++ = arg1->deviceName_2_[var0];
 		}
 	}
 	{
@@ -123,8 +123,8 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	func_020ca390(0, var1, sizeof(Struct_ov027_021dc680));
 	inline_ov027_021dc680(var0, arg1);
 	VectorizedInvertedMemcpy(arg1, &var1->unknown_1300_, sizeof(Struct_ov027_021dc680_2));
-	if (arg1->unknown_1_ < 10) {
-		var1->unknown_1300_.unknown_2_[arg1->unknown_1_] = 0;
+	if (arg1->deviceNameLength_1_ < 10) {
+		var1->unknown_1300_.deviceName_2_[arg1->deviceNameLength_1_] = 0;
 	}
 	var0->unknown_500_ = 0x100;
 	var0->unknown_502_ = 8;

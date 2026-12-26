@@ -90,9 +90,9 @@ struct Struct_ov023_021eb578_4 {
     Struct_ov023_021eb578 backgroundLayers_44_[2];
     Struct_ov023_021eb578 textLayers_84_[2];
     char windowManager_c4_[0x98];
-    Struct_ov023_021eb578* unknown_15c_;
+    Struct_ov023_021eb578* pBGLayers_15c_;
     char unknown_160_[0x16];
-    unsigned char unknown_176_;
+    unsigned char bgLayerCount_176_;
     char unknown_177_[9];
     Struct_ov023_021eb578_2 textWindows_180_[3];
     char* pWindowCharacterData_420_;
@@ -267,8 +267,8 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
             SetTextWindowBuffers_0204c7a8((struct TextWindow_0204c7a8*)textWindow, &allocators[1], (int)display->pWindowCharacterData_420_, 0x400);
             textWindow->pBGLayer_4_ = &display->textLayers_84_[windowLayerIndices[windowIndex]];
         }
-        display->unknown_15c_ = &display->textLayers_84_[0];
-        display->unknown_176_ = 2;
+        display->pBGLayers_15c_ = &display->textLayers_84_[0];
+        display->bgLayerCount_176_ = 2;
         SetTextWindowArray_0205cf78((struct TextWindowManager_0205cf78*)display->windowManager_c4_, (struct TextWindow_0205cf78_2*)display->textWindows_180_, 3);
         display->loadTaskId_434_ = backgroundLoader->QueueLoadFile((const char*)((int)((StringList*)((struct Struct_0201099c_3*)display->stringList_4_))->GetString(3)), NULL);
         display->step_432_++;

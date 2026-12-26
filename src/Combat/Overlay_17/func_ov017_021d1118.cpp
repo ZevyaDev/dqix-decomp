@@ -71,7 +71,7 @@ struct RecordsSummary_ov017_021d1118_2 {
 struct Struct_ov017_021d1118_3 {
     unsigned int unknown_0_;
     unsigned int unknown_4_0_ : 19;
-    signed int unknown_6_3_ : 11;
+    signed int titleId_6_3_ : 11;
     unsigned int unknown_7_6_ : 2;
     char unknown_8_[0x7c - 8];
 };
@@ -113,7 +113,7 @@ struct Struct_ov017_021d1118_6 {
 
 struct Struct_ov017_021d1118_7 {
     char unknown_0_[0x100d];
-    unsigned char unknown_100d_;
+    unsigned char playerCount_100d_;
 };
 
 // USA: SendBattleRecords_ov017_021d1118
@@ -152,7 +152,7 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
     if (sectionMask & 1) {
         wireless = (Struct_ov017_021d1118_7*)func_0202ae18();
         wirelessState = GetLocalWirelessState_0202ba00((int*)wireless);
-        playerCount = wireless->unknown_100d_;
+        playerCount = wireless->playerCount_100d_;
         isMultiplayerTimeIncluded = 0;
         if ((wirelessState == 5 && playerCount > 1) || wirelessState == 6) isMultiplayerTimeIncluded = 1;
         AddElapsedPlayTime_020ac4f8(isMultiplayerTimeIncluded);
@@ -184,7 +184,7 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
         summary.itemListCompletion_a_5_ = (unsigned char)GetItemListCompletion_020a08a4(&records);
         summary.wardrobeCompletion_f_0_ = (unsigned char)GetWardrobeCompletion_020a08d8(&records);
         summary.alchenomiconCompletion_12_7_ = (unsigned char)GetAlchenomiconCompletion_020a090c(&records);
-        summary.titleId_14_ = profile->unknown_6_3_;
+        summary.titleId_14_ = profile->titleId_6_3_;
         summary.gender_16_0_ = gender;
         summary.revocationCount_16_1_ = revocationCount;
         body->section_f_0_ = 0;

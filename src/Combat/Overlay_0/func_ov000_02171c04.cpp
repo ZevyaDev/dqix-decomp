@@ -28,9 +28,9 @@ struct Struct_ov000_02171c04_3 {
     unsigned char unknown_0_[0x4c];
     int memberIndex_4c_;
     unsigned char unknown_50_[Enum_ov000_02171c04_134 - 0x50];
-    signed char unknown_86_;
+    signed char itemCount_86_;
     unsigned char unknown_87_[Enum_ov000_02171c04_1008 - Enum_ov000_02171c04_135];
-    Struct_ov000_02171c04* unknown_3f0_[16];
+    Struct_ov000_02171c04* items_3f0_[16];
 };
 extern "C" {
     void* func_02053c6c(void*);
@@ -46,19 +46,19 @@ extern "C" ARM void func_ov000_02171c04(Struct_ov000_02171c04_3* arg0)
     if (var1) {
         char* var2 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
         if (var2 && func_02053c6c(var2)) {
-            arg0->unknown_86_ = 0;
+            arg0->itemCount_86_ = 0;
             for (signed char var3 = 0; var3 < 16; ++var3) {
-                Struct_ov000_02171c04* var4 = arg0->unknown_3f0_[var3];
+                Struct_ov000_02171c04* var4 = arg0->items_3f0_[var3];
                 if (!var4)
                     break;
                 int var5 = var4->category_8_0_ <= 7;
                 if (var5)
                     break;
-                ++arg0->unknown_86_;
+                ++arg0->itemCount_86_;
             }
-            unsigned char var6 = (arg0->unknown_86_ + 3) & ~3;
+            unsigned char var6 = (arg0->itemCount_86_ + 3) & ~3;
             for (unsigned char var7 = var6; var7 < 16; ++var7)
-                arg0->unknown_3f0_[var7] = NULL;
+                arg0->items_3f0_[var7] = NULL;
             unsigned char var8[8];
             unsigned int var9 = sizeof(var8);
             unsigned char* var10 = var8;

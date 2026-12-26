@@ -109,7 +109,7 @@ struct Struct_ov017_02196430_5 {
 
 struct Struct_ov017_02196430_6 {
     char unknown_0_[4];
-    signed char unknown_4_;
+    signed char ownerObjectIndex_4_;
 };
 
 struct Struct_ov017_021d6438 {
@@ -354,7 +354,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     }
     if (isBattleStarting && isJoiningBattle && IsNotLocalWirelessGuest_0202c508(wireless)) {
         Struct_ov017_02196430_6* joinRecord = FindBattleJoinRecord_0207d9bc(GetBattleJoinTable_0207d78c(), battleId);
-        if (joinRecord != NULL && joinRecord->unknown_4_ < 0) {
+        if (joinRecord != NULL && joinRecord->ownerObjectIndex_4_ < 0) {
             isBattleStarting = 0;
         }
     }

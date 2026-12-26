@@ -181,7 +181,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
             if (npc->flags_0_ & 0x200) {
                 return;
             }
-            if (IsOnLadder_02039d7c((char*)currentLeader) != 0 || globalResources->unknown_4080_ != 0) {
+            if (IsOnLadder_02039d7c((char*)currentLeader) != 0 || globalResources->isGestureMenuActive_4080_ != 0) {
                 return;
             }
             if (IsBrightnessOutsideValidRange(globalResources, false)) {

@@ -19,8 +19,8 @@ struct Struct_ov031_022386d4_4 {
 struct Struct_ov031_022386d4 {
 	unsigned char unknown_0_0_ : 4;
 	unsigned char unknown_0_4_ : 4;
-	unsigned char unknown_1_;
-	unsigned short unknown_2_[10];
+	unsigned char deviceNameLength_1_;
+	unsigned short deviceName_2_[10];
 };
 
 struct Struct_ov031_022386d4_2 {
@@ -52,8 +52,8 @@ extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
 	struct Struct_ov031_022386d4 var1;
 	GetUserSettings_020c99c8(&var0);
 	var1.unknown_0_0_ = var0.unknown_1_;
-	var1.unknown_1_ = var0.unknown_1a_;
-	VectorizedInvertedMemcpy(var0.unknown_4_, var1.unknown_2_, var0.unknown_1a_ * 2);
+	var1.deviceNameLength_1_ = var0.unknown_1a_;
+	VectorizedInvertedMemcpy(var0.unknown_4_, var1.deviceName_2_, var0.unknown_1a_ * 2);
 	var1.unknown_0_4_ = 0;
 	struct Struct_ov031_022386d4_2 var2 = {0};
 	gDownloadPlayState_ov031_02290d14->unknown_0_ = var2;

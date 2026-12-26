@@ -29,7 +29,7 @@ struct Struct_ov017_021bb27c_2 {
 #else
     char unknown1_e1_[0x18c - 0xe1];
 #endif
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 struct Struct_ov017_021bb27c_3 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4], unknown_f7c_; };
 struct Struct_ov017_021bb27c_4 {
@@ -38,10 +38,10 @@ struct Struct_ov017_021bb27c_4 {
 #else
     char unknown1_0_[0x27d6];
 #endif
-    unsigned short unknown_27d6_;
+    unsigned short endedEventId_27d6_;
 };
-struct Struct_ov017_021bb27c_5 { unsigned short unknown_0_; unsigned char unknown_2_; char unknown_3_[0xb]; unsigned char unknown_e_; };
-struct Struct_ov017_021bb27c_6 { unsigned short unknown_0_; unsigned char unknown_2_; };
+struct Struct_ov017_021bb27c_5 { unsigned short unknown_0_; unsigned char isZoneChangeRequested_2_; char unknown_3_[0xb]; unsigned char unknown_e_; };
+struct Struct_ov017_021bb27c_6 { unsigned short unknown_0_; unsigned char isQueued_2_; };
 struct Struct_ov017_021bb27c_7 {
     char unknown_0_[8]; unsigned short unknown_8_, state_a_; char unknown_c_[5]; unsigned char unknown_11_, isSentToGuests_12_;
     char unknown_13_[3]; unsigned short unknown_16_, syncEventId_18_;
@@ -64,9 +64,9 @@ struct Struct_ov017_021bb27c {
 #else
     char unknown1_0_[0x44ac];
 #endif
-    unsigned short unknown_44ac_;
+    unsigned short arrivalEventId_44ac_;
 };
-struct Struct_ov017_021d6c20 { int unknown_0_; Vector3fix unknown_4_, unknown_10_, unknown_1c_; };
+struct Struct_ov017_021d6c20 { int eventId_0_; Vector3fix unknown_4_, unknown_10_, partyPosition_1c_; };
 extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" int* func_0202ae18();
 extern "C" Struct_ov017_021bb27c_4* GetZone3D_02012fe4();
@@ -119,7 +119,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     if (!TestFlags00(gameResources, 0x1000)) {
         DestroyScriptAllocators_ov001_0215aa5c();
     }
-    if (eventTask->unknown_8_ == 0x7343 || eventTask->unknown_8_ == 0x7346 || eventTask->unknown_8_ == 0x7349) zone->unknown_27d6_ = eventTask->unknown_8_;
+    if (eventTask->unknown_8_ == 0x7343 || eventTask->unknown_8_ == 0x7346 || eventTask->unknown_8_ == 0x7349) zone->endedEventId_27d6_ = eventTask->unknown_8_;
     for (int i = 0; i < 4; i++) {
         GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
         if (!partyMember) continue;
@@ -147,14 +147,14 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
             for (int i = 0; i < 4; i++) {
                 Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
                 if (partyMemberBase) {
-                    partyMemberBase->unknown_c1_0_ &= ~1; partyMemberBase->unknown_c1_0_ &= ~2; partyMemberBase->unknown_18c_ &= ~2;
+                    partyMemberBase->unknown_c1_0_ &= ~1; partyMemberBase->unknown_c1_0_ &= ~2; partyMemberBase->memberFlags_18c_ &= ~2;
                 }
             }
         }
         if (eventTask->starterMemberIndex_116_ >= 0) {
             Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, eventTask->starterMemberIndex_116_);
             if (partyMemberBase) {
-                partyMemberBase->unknown_c1_0_ &= ~1; partyMemberBase->unknown_c1_0_ &= ~2; partyMemberBase->unknown_18c_ &= ~2;
+                partyMemberBase->unknown_c1_0_ &= ~1; partyMemberBase->unknown_c1_0_ &= ~2; partyMemberBase->memberFlags_18c_ &= ~2;
             }
         }
     }
@@ -179,7 +179,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     for (int i = 0; i < 4; i++) RequestCombatantStatusLooks_ov017_02191fec(gameResources, i);
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x400f);
     Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
-    if (eventTask->isMapDisplaySuspended_104_ && !battleManager->unknown_2_ && (!zoneEntry->unknown_2_ || eventTask->unknown_10c_) &&
+    if (eventTask->isMapDisplaySuspended_104_ && !battleManager->isQueued_2_ && (!zoneEntry->isZoneChangeRequested_2_ || eventTask->unknown_10c_) &&
         !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->unknown_16_ == 1 && eventTask->unknown_cf_ == 2)) {
         RestartMapDisplay_020dc2d0(0);
     }
@@ -192,21 +192,21 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     if (followCamera) EnableCameraTurning_020a27ac(followCamera);
     const Struct_ov017_021d6c20* partyPlacement = gEventPartyPlacements_ov017_021d6c20;
     for (int i = 0; i < 3; i++, partyPlacement++) {
-        if (partyPlacement->unknown_0_ != eventTask->unknown_8_) continue;
+        if (partyPlacement->eventId_0_ != eventTask->unknown_8_) continue;
         GameObject* currentLeader = gameState->GetUnknownGameObject();
         Vector3fix leaderPosition = currentLeader->obj3D_.position_;
         if (fix32abs(leaderPosition.x - partyPlacement->unknown_4_.x) > partyPlacement->unknown_10_.x) break;
         if (fix32abs(leaderPosition.y - partyPlacement->unknown_4_.y) > partyPlacement->unknown_10_.y) break;
         if (fix32abs(leaderPosition.z - partyPlacement->unknown_4_.z) > partyPlacement->unknown_10_.z) break;
-        func_ov017_021921fc(&partyPlacement->unknown_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
+        func_ov017_021921fc(&partyPlacement->partyPosition_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
     }
     eventTask->unknown_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;
     Struct_ov017_021bb27c* var24 = (Struct_ov017_021bb27c*)gameResources;
-    if (eventTask->syncEventId_18_ == var24->unknown_44ac_) var24->unknown_44ac_ = 0;
+    if (eventTask->syncEventId_18_ == var24->arrivalEventId_44ac_) var24->arrivalEventId_44ac_ = 0;
     if (IsLocalWirelessOn_0202b7d8(wireless)) {
         if (eventTask->state_a_ <= 2 && eventTask->unknown_fd_) return;
         Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
-        if (zoneEntry->unknown_2_ && eventTask->unknown_108_) zoneEntry->unknown_e_ = 1;
+        if (zoneEntry->isZoneChangeRequested_2_ && eventTask->unknown_108_) zoneEntry->unknown_e_ = 1;
         else func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);
         for (int i = 0; i < 4; i++) {
             GameObject* partyMember = gameState->GetPartyMemberByIndex(i);

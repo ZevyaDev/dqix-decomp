@@ -19,7 +19,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021db7c0 {
     unsigned char unknown_0_0_ : 7;
-    unsigned char unknown_0_7_ : 1;
+    unsigned char isCriticalHit_0_7_ : 1;
 };
 
 struct Struct_ov024_021db7c0_2 {
@@ -77,6 +77,6 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
     ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var7);
     struct Struct_ov024_021db7c0* var8 = (struct Struct_ov024_021db7c0*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var1, var8->unknown_0_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var1, var8->isCriticalHit_0_7_ != 0);
     return var6;
 }

@@ -2204,7 +2204,7 @@ enum { Enum_ov004_021570f0_336_2 = 0x144, Enum_ov004_021570f0_16 = 0x1c };
 #else
 enum { Enum_ov004_021570f0_336_2 = 0x150, Enum_ov004_021570f0_16 = 0x10 };
 #endif
-struct Struct_ov004_02159fcc_3 { char unknown_0_[Enum_ov004_021570f0_336_2]; Struct_ov004_02159fcc_2* unknown_150_; };
+struct Struct_ov004_02159fcc_3 { char unknown_0_[Enum_ov004_021570f0_336_2]; Struct_ov004_02159fcc_2* pPartyMemberData_150_; };
 struct Struct_ov004_02159fcc_4 { char unknown_0_[0xe]; short purchaseItemId_e_; char unknown_10_[0x2c]; short selectedMemberIndex_3c_; char unknown_3e_[0x4e]; char itemNames_8c_[Enum_ov004_021570f0_16]; unsigned char isPanelMemberCleared_9c_; };
 struct Struct_ov004_0216fbf8 { int slots_0_[9]; };
 struct Struct_ov004_0216fb18 { unsigned char recordIndices_0_[8]; };
@@ -2220,7 +2220,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 
 extern "C" int EquipPurchasedDQVCItem_ov004_02157a28(void*, int);
 
-static inline Struct_ov004_02159fcc_2* inline_ov004_02159fcc(Struct_ov004_02159fcc_3* arg0) { return arg0->unknown_150_; }
+static inline Struct_ov004_02159fcc_2* inline_ov004_02159fcc(Struct_ov004_02159fcc_3* arg0) { return arg0->pPartyMemberData_150_; }
 
 // USA: TryEquipPurchasedDQVCItem_ov004_02159fcc
 extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {

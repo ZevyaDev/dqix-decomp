@@ -7,7 +7,7 @@ extern "C" int GetSkillEntryBonus_0201137c(char* gameState, int skillEntryId);
 struct Struct_02085ab8 {
     unsigned char unknown_0_[0x18];
     unsigned int unknown_18_0_ : 12;
-    unsigned int unknown_19_4_ : 4;
+    unsigned int actionType_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
 };
 
@@ -32,7 +32,7 @@ enum { Enum_02085ab8_2296 = 0x8f8 };
 // USA: GetSkillCritRateBonus_02085ab8
 extern "C" ARM int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, struct Struct_02085ab8* actionData) {
     GameState* gameState = GameState::GetInstance();
-    unsigned int actionType = actionData->unknown_19_4_;
+    unsigned int actionType = actionData->actionType_19_4_;
     if (actionType == 2) {
         if ((memberData[Enum_02085ab8_2296] & 0x80) == 0) {
             return 0;

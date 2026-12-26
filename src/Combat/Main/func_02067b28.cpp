@@ -28,7 +28,7 @@ struct Struct_02067b28 {
     unsigned char unknown_17f2_;
     unsigned char unknown_19c2_;
     unsigned char unknown_19c3_;
-    unsigned char unknown_19c4_;
+    unsigned char hasSpeakerName_19c4_;
 };
 extern "C" int func_02069430(void*, unsigned short);
 extern "C" int func_02069444(void*, unsigned short);
@@ -62,11 +62,11 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
         }
         memcpy(var0, var2, 2);
         if (!arg0->unknown_19c2_) {
-            arg0->unknown_19c4_ = 1;
-            if (arg0->unknown_1946_ <= 0) arg0->unknown_19c4_ = 0;
+            arg0->hasSpeakerName_19c4_ = 1;
+            if (arg0->unknown_1946_ <= 0) arg0->hasSpeakerName_19c4_ = 0;
             var4 = 10;
             if (!memcmp(var0, data_020f07ce, 2)) {
-                if (arg0->unknown_1942_ == 0) arg0->unknown_19c4_ = 0;
+                if (arg0->unknown_1942_ == 0) arg0->hasSpeakerName_19c4_ = 0;
                 else {
                     int var6 = arg0->unknown_1942_ * var4;
                     arg0->unknown_934_ = (short)(8 - (var6 & 7)) + (var6 + 18);
@@ -147,7 +147,7 @@ struct Struct_02067b28 {
     char unknown_1948_[0x7a];
     unsigned char unknown_19c2_;
     unsigned char unknown_19c3_;
-    unsigned char unknown_19c4_;
+    unsigned char hasSpeakerName_19c4_;
     char unknown_19c5_[0x17];
     unsigned char unknown_19dc_;
 };
@@ -179,10 +179,10 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             continue;
         }
         if (!arg0->unknown_19c2_) {
-            arg0->unknown_19c4_ = 1;
-            if (arg0->unknown_1946_ <= 0) arg0->unknown_19c4_ = 0;
+            arg0->hasSpeakerName_19c4_ = 1;
+            if (arg0->unknown_1946_ <= 0) arg0->hasSpeakerName_19c4_ = 0;
             if (!memcmp(var0, data_020f08dc, 2)) {
-                if (arg0->unknown_1942_ == 0) arg0->unknown_19c4_ = 0;
+                if (arg0->unknown_1942_ == 0) arg0->hasSpeakerName_19c4_ = 0;
                 else {
                     arg0->unknown_934_ = arg0->unknown_1944_ + 18 + (short)(8 - (arg0->unknown_1944_ & 7));
                     arg0->unknown_936_ = 22;

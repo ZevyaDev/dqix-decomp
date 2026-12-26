@@ -37,7 +37,7 @@ struct Struct_ov025_021e7890_5 {
 };
 struct Struct_ov025_021e7890_6 {
     char unknown_0_[0x284];
-    Struct_ov025_021e7890_5 unknown_284_;
+    Struct_ov025_021e7890_5 battleDataTableView_284_;
 };
 
 struct Struct_ov025_021e7890_7 {
@@ -126,7 +126,7 @@ extern "C" ARM int RunBACTMergeSlimesCommand_ov025_021e7890(int command, Struct_
     } else {
         return 1;
     }
-    battleDataTableView = &battleSetup->unknown_284_;
+    battleDataTableView = &battleSetup->battleDataTableView_284_;
     int battleDataCount = GetMonsterBattleDataCount_02070fe4(&battleDataTableView->monsterBattleDataTable_400_.header_0_);
     for (int j = 0; j < battleDataCount; j++) {
         Struct_02070f98* battleData = GetMonsterBattleDataByIndex_02070f98(&battleDataTableView->monsterBattleDataTable_400_, j);

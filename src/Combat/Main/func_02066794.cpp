@@ -341,7 +341,7 @@ struct Struct_02067b28 {
     unsigned char unknown_17f2_;
     unsigned char unknown_19c2_;
     unsigned char unknown_19c3_;
-    unsigned char unknown_19c4_;
+    unsigned char hasSpeakerName_19c4_;
 };
 
 struct Struct_02069878 {
@@ -1962,11 +1962,11 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
         }
         memcpy(var0, var2, 2);
         if (!arg0->unknown_19c2_) {
-            arg0->unknown_19c4_ = 1;
-            if (arg0->unknown_1946_ <= 0) arg0->unknown_19c4_ = 0;
+            arg0->hasSpeakerName_19c4_ = 1;
+            if (arg0->unknown_1946_ <= 0) arg0->hasSpeakerName_19c4_ = 0;
             var4 = 10;
             if (!memcmp(var0, data_020f07ce, 2)) {
-                if (arg0->unknown_1942_ == 0) arg0->unknown_19c4_ = 0;
+                if (arg0->unknown_1942_ == 0) arg0->hasSpeakerName_19c4_ = 0;
                 else {
                     int var6 = arg0->unknown_1942_ * var4;
                     arg0->unknown_934_ = (short)(8 - (var6 & 7)) + (var6 + 18);
@@ -3356,7 +3356,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
             var2 = 0;
             var0->unknown_1774_ = -1;
             var0->unknown_1772_ = 0;
-            var0->unknown_19c4_ = 0;
+            var0->hasSpeakerName_19c4_ = 0;
             var4 = 1;
             break;
         }
@@ -3379,7 +3379,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
                 var2 = 0;
                 var0->unknown_1774_ = -1;
                 var0->unknown_1772_ = 0;
-                var0->unknown_19c4_ = 0;
+                var0->hasSpeakerName_19c4_ = 0;
                 var0->unknown_17f3_ = var5;
                 var4 = 1;
                 break;

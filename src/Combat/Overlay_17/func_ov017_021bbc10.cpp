@@ -116,7 +116,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
         return eventTask->state_a_;
     }
     SetGlobalFlags_020466e4(func_020d6c00(), 0x400e);
-    if (gameResources->unknown_4080_ != 0) {
+    if (gameResources->isGestureMenuActive_4080_ != 0) {
         return eventTask->state_a_;
     }
     LadderAction_02037d10* leaderAction = GetLadderAction_020399a8(currentLeader);

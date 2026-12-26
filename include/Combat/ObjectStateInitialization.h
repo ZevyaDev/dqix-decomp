@@ -11,7 +11,7 @@ struct Struct_02032fb8 {
 
 struct GameObject_02032e58 {
     Object3D obj3D_0_;
-    unsigned short unknown_ac_;
+    unsigned short fallSpeed_ac_;
     unsigned short targetFacing_ae_;
     unsigned short turnSpeed_b0_;
     unsigned short moveSpeed_b2_;
@@ -31,9 +31,9 @@ struct GameObject_02032e58 {
     unsigned char unknown_c2_4_ : 1;
     unsigned char isInBattle_c2_5_ : 1;
     unsigned char hasNodeIndex_c2_6_ : 1;
-    unsigned char unknown_c2_7_ : 1;
+    unsigned char hasNotLeftOwnPit_c2_7_ : 1;
     unsigned char battleCooldown_c3_;
-    unsigned short unknown_c4_0_ : 15;
+    unsigned short pitfallTime_c4_0_ : 15;
     unsigned short isTurnAnimated_c5_7_ : 1;
     unsigned short targetMoveStep_c6_;
     unsigned char unknown_c8_[0x18];

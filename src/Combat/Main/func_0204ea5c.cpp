@@ -8,21 +8,21 @@ enum { Enum_0204ea5c_21 = 21, Enum_0204ea5c_22 = 22, Enum_0204ea5c_24 = 24, Enum
 
 struct Struct_0204cd60 {
     char unknown_0_[8];
-    unsigned char* unknown_8_;
+    unsigned char* pCharacterData_8_;
     short unknown_c_[18];
     short unknown_30_[18];
     short unknown_54_[18];
     short unknown_78_[18];
     char unknown_9c_[4];
-    int unknown_a0_;
-    int unknown_a4_;
+    int characterDataOffset_a0_;
+    int characterDataSize_a4_;
     short width_a8_;
     short height_aa_;
     char unknown_ac_[4];
     short unknown_b0_;
     short unknown_b2_;
     char unknown_b4_[2];
-    short unknown_b6_;
+    short lineHeight_b6_;
     char unknown_b8_[2];
     short unknown_ba_;
     short unknown_bc_;
@@ -30,7 +30,7 @@ struct Struct_0204cd60 {
     char unknown_c0_[5];
     unsigned char flags_c5_;
     unsigned char unknown_c6_;
-    unsigned char unknown_c7_;
+    unsigned char fontSize_c7_;
     char unknown_c8_[0x10];
     unsigned char unknown_d8_0_ : 2;
     unsigned char unknown_d8_2_ : 1;

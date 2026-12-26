@@ -21,22 +21,22 @@ struct Struct_ov023_021ff9e0_3 {
     int pCharacterData_4_;
     char unknown_18_[4];
     void* pItemInfoPanel_20_;
-    void* unknown_24_;
-    void* unknown1_8_;
-    void* unknown_28_;
+    void* pItemPlaces_24_;
+    void* pPlaceNameList_8_;
+    void* pMonsterNameList_28_;
 
 #else
     void* unknown_0_;   // 0x0
     int pCharacterData_4_;     // 0x4
-    void* unknown1_8_;   // 0x8
+    void* pPlaceNameList_8_;   // 0x8
     int unknown1_c_;     // 0xc
-    int unknown_10_;    // 0x10
+    int vocationPaletteIndex_10_;    // 0x10
     void* pStringList_14_;  // 0x14
-    int unknown1_18_;    // 0x18
+    int descriptionPaletteIndex_18_;    // 0x18
     unsigned char unknown_1c_[0x20 - 0x1c];
     void* pItemInfoPanel_20_;  // 0x20
-    void* unknown_24_;  // 0x24
-    void* unknown_28_;  // 0x28
+    void* pItemPlaces_24_;  // 0x24
+    void* pMonsterNameList_28_;  // 0x28
 
 #endif
 };
@@ -131,14 +131,14 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     data_ov023_021ff9e0.unknown_8_ = 5;
     data_ov023_021ff9e0.unknown_c_ = 7;
 #else
-    data_ov023_021ff9e0.unknown1_18_ = 5;
+    data_ov023_021ff9e0.descriptionPaletteIndex_18_ = 5;
 #endif
 
     data_ov023_021ff9e0.unknown1_c_ = 9;
 #if defined(jpn)
 
 #else
-    data_ov023_021ff9e0.unknown_10_ = 0;
+    data_ov023_021ff9e0.vocationPaletteIndex_10_ = 0;
 #endif
 
 
@@ -154,10 +154,10 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     memset(panelBytes + 0xbc, 0, 6);
 
     data_ov023_021ff9e0.pStringList_14_ = panelBytes + 0x54;
-    data_ov023_021ff9e0.unknown_24_ = panelBytes + 0x6c;
+    data_ov023_021ff9e0.pItemPlaces_24_ = panelBytes + 0x6c;
     data_ov023_021ff9e0.unknown_0_ = panelBytes + 0x7c;
-    data_ov023_021ff9e0.unknown1_8_ = panelBytes + 0x8c;
-    data_ov023_021ff9e0.unknown_28_ = panelBytes + 0xa4;
+    data_ov023_021ff9e0.pPlaceNameList_8_ = panelBytes + 0x8c;
+    data_ov023_021ff9e0.pMonsterNameList_28_ = panelBytes + 0xa4;
     data_ov023_021ff9e0.pItemInfoPanel_20_ = panelBytes;
 
     *(unsigned short*)(panelBytes + Enum_ov023_021dc134_1908) |= 8;

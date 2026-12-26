@@ -6,7 +6,7 @@ struct MenuCursor_0205ba68;
 struct MenuCursor_0205bacc;
 struct MenuCursor_0205bcdc {
     int itemCount_0_; int unknown_4_; char unknown_8_[0x40 - 8];
-    unsigned char unknown_40_; unsigned char unknown_41_; char unknown_42_[0x50 - 0x42];
+    unsigned char isTouchMenuCursorEnabled_40_; unsigned char isKeyMenuCursorEnabled_41_; char unknown_42_[0x50 - 0x42];
 };
 struct Struct_0205c53c {
     int unknown_0_;
@@ -104,7 +104,7 @@ extern "C" ARM void ConfigureProfileMenuCursors_ov023_021e6e60(ProfileMenu_ov023
     menu->windowManager_ac_.unknown_54_.unknown_4_ = pageCount;
     SetTouchMenuCursorIndex_0205bcdc(&menu->windowManager_ac_.unknown_4_, cursorIndex);
     SetMenuCursorIndex_0205bb04(&menu->windowManager_ac_.unknown_54_, cursorIndex);
-    menu->windowManager_ac_.unknown_54_.unknown_40_ = 1;
-    menu->windowManager_ac_.unknown_54_.unknown_41_ = 1;
+    menu->windowManager_ac_.unknown_54_.isTouchMenuCursorEnabled_40_ = 1;
+    menu->windowManager_ac_.unknown_54_.isKeyMenuCursorEnabled_41_ = 1;
     menu->isCursorShown_13a0_ = 0;
 }

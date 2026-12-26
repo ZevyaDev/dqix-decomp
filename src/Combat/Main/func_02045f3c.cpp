@@ -13,7 +13,7 @@ struct Struct_02045f3c {
     char unknown_0_[0x34];
     void* unknown_34_;
     char unknown_38_[0x980];
-    Struct_0204166c unknown_9b8_[0x80];
+    Struct_0204166c glyphSlots_9b8_[0x80];
     char unknown_17b8_[0x1f8];
     unsigned char unknown_19b0_;
 };
@@ -65,7 +65,7 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
         if (var6 >= 0x80) {
             break;
         }
-        var3 = &arg0->unknown_9b8_[var6];
+        var3 = &arg0->glyphSlots_9b8_[var6];
         if (var3->bitmapIndex_8_ < 0) {
             break;
         }

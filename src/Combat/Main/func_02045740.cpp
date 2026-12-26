@@ -10,7 +10,7 @@ ARM void MessageWindow_02021b84::func_02045740() {
         int var1 = scrollAndChoiceState_94c_[2] - 1;
         scrollAndChoiceState_94c_[2] = var1;
         if (var1 < 0) {
-            scrollAndChoiceState_94c_[2] = unknown_9a4_ - 1;
+            scrollAndChoiceState_94c_[2] = lineCount_9a4_ - 1;
         }
         unknown_994_ = scrollAndChoiceState_94c_[2];
         scrollAndChoiceState_94c_[3] = 0;
@@ -20,7 +20,7 @@ ARM void MessageWindow_02021b84::func_02045740() {
         return;
     }
     scrollAndChoiceState_94c_[2] = scrollAndChoiceState_94c_[2] + 1;
-    if (scrollAndChoiceState_94c_[2] >= unknown_9a4_) {
+    if (scrollAndChoiceState_94c_[2] >= lineCount_9a4_) {
         scrollAndChoiceState_94c_[2] = 0;
     }
     unknown_994_ = scrollAndChoiceState_94c_[2];
