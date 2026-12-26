@@ -8,9 +8,9 @@ struct Struct_ov009_0218aa28 {
 
 struct Struct_020a299c_3 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int blendLength_10_;
     Struct_ov009_0218aa28 unknown_14_;
-    Struct_ov009_0218aa28 unknown_20_;
+    Struct_ov009_0218aa28 targetOffset_20_;
 };
 
 struct Struct_020a299c {
@@ -55,7 +55,7 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
     __clear(&var1, 0xc);
     int var2 = func_02032124(&var0, (struct Struct_020a299c_3*)&arg0->unknown_298_);
     if (var2 > 0) {
-        int var3 = fix32_Divide(fix32abs(var2), arg0->unknown_298_.unknown_10_);
+        int var3 = fix32_Divide(fix32abs(var2), arg0->unknown_298_.blendLength_10_);
         if (var3 > 0x1000) {
             var3 = 0x1000;
         }
@@ -70,7 +70,7 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
         struct Struct_ov009_0218aa28 var5;
         struct Struct_ov009_0218aa28 var6;
         struct Struct_ov009_0218aa28 var7;
-        Vector3fix_Add(&arg0->target_10_, &arg0->unknown_298_.unknown_20_, &var6);
+        Vector3fix_Add(&arg0->target_10_, &arg0->unknown_298_.targetOffset_20_, &var6);
         Vector3fixMultiplyScalar((Vector3i const*)arg1, (int)(0x1000u - (unsigned int)var3), (Vector3i*)&var4);
         Vector3fixMultiplyScalar((Vector3i const*)&var6, var3, (Vector3i*)&var5);
         Vector3fix_Add(&var4, &var5, &var7);

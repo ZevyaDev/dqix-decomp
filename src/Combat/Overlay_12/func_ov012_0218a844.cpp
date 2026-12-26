@@ -19,10 +19,10 @@ struct Struct_ov012_0218a844
 struct Struct_0201099c_22
 {
     char unknown_0_[0x54];
-    Struct_ov012_0218a844 unknown_54_;
+    Struct_ov012_0218a844 keyCursor_54_;
     char unknown_74_[LOW_REGION(0x128c, 0x1298) - 0x74];
 
-    Struct_ov012_0218a844* inline_ov012_0218a844() { return &unknown_54_; }
+    Struct_ov012_0218a844* inline_ov012_0218a844() { return &keyCursor_54_; }
 };
 
 struct Struct_ov012_0218a844_2

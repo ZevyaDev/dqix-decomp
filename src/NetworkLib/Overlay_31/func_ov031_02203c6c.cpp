@@ -40,8 +40,8 @@ struct Struct_ov031_02203c6c {
     unsigned char unknown_9_[7];
     int unknown_10_;
     int unknown_14_;
-    unsigned short unknown_18_, unknown_1a_;
-    unsigned int unknown_1c_, unknown_20_;
+    unsigned short unknown_18_, configuredRemotePort_1a_;
+    unsigned int unknown_1c_, configuredRemoteIPAddress_20_;
 };
 extern Struct_ov031_0224c980_12 gIPStack_ov031_0224c980;
 extern unsigned char data_ov031_0224ca60[0x64];
@@ -143,8 +143,8 @@ extern "C" ARM void func_ov031_02203c6c() {
                 int var9 = var8->unknown_8_;
                 if (var9 == 3 && var2 - var8->unknown_10_ > 39) {
                     var8->unknown_8_ = 1;
-                    var8->unknown_18_ = var8->unknown_1a_;
-                    var8->unknown_1c_ = var8->unknown_20_;
+                    var8->unknown_18_ = var8->configuredRemotePort_1a_;
+                    var8->unknown_1c_ = var8->configuredRemoteIPAddress_20_;
                 } else if (var9 == 2 && var2 - var8->unknown_10_ > 39) {
                     if (var8->unknown_4_ == 1) {
                         var8->unknown_8_ = 0;

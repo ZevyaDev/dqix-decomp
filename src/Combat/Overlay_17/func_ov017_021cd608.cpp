@@ -20,8 +20,8 @@ struct Struct_ov017_021cd608_3 {
     unsigned short unknown_8_;
 };
 
-extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" int SetBattleRecords_020ac494(void* records);
@@ -59,14 +59,14 @@ struct Struct_ov017_021cd608 {
 struct Struct_ov017_021cd608_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021cd608 unknown_4_;
+    struct Struct_ov017_021cd608 body_4_;
 };
 
 // USA: func_ov017_021cd608
 extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2* arg1, int arg2, unsigned char* arg3) {
     int var0;
     void* var1 = *(void**)(arg3 + 0x3000 + Enum_ov017_021cd608_1816);
-    struct Struct_ov017_021cd608* var2 = &arg1->unknown_4_;
+    struct Struct_ov017_021cd608* var2 = &arg1->body_4_;
     int var3[4];
     struct Struct_ov017_021cd608_4 var4;
 

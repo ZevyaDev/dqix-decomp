@@ -36,7 +36,7 @@ struct Struct_ov000_021640dc {
 
 struct Struct_02000c9c_33 {
     char unknown_0_[0x81b0];
-    struct Struct_ov000_021640dc unknown_81b0_;
+    struct Struct_ov000_021640dc encounter_81b0_;
 };
 
 struct Struct_ov000_021640dc_2 {
@@ -86,7 +86,7 @@ static inline void inline_ov000_02163db4(unsigned char* arg0, unsigned char arg1
 }
 
 static inline struct Struct_ov000_021640dc* inline_ov000_021640dc(struct Struct_02000c9c_33* arg0) {
-    return &arg0->unknown_81b0_;
+    return &arg0->encounter_81b0_;
 }
 
 // USA: FinishBattleSetup_ov000_021640dc

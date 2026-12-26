@@ -28,9 +28,9 @@ struct Struct_ov023_021e49a4_4 {
 };
 struct Struct_02000c9c_70 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
-static inline int inline_ov023_021e49a4(Struct_02000c9c_70* arg0) { return arg0->unknown_4_; }
+static inline int inline_ov023_021e49a4(Struct_02000c9c_70* arg0) { return arg0->currHP_4_; }
 struct Struct_ov023_021e49a4_5 {
     unsigned char unknown_0_[0x49c];
     unsigned char gender_49c_0_ : 1;

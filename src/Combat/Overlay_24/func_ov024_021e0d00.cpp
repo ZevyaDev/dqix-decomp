@@ -15,7 +15,7 @@ struct Struct_ov024_021e0d00 { char unknown_0_[0xc]; void* unknown_c_; void* unk
 
 struct Struct_ov024_021e0d00_2 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int actionId_4_0_ : 12;
 	unsigned int : 20;
 	char unknown_8_[0x24 - 0x8];
 	unsigned int unknown_24_0_ : 10;
@@ -45,8 +45,8 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 	if (!var0) return 0;
 	if (arg1 == arg2) {
 		int var1 = -1;
-		if (arg3->unknown_4_0_ == 0x153) var1 = 0xb3;
-		if (arg3->unknown_4_0_ == 0x31a) var1 = 0x4b;
+		if (arg3->actionId_4_0_ == 0x153) var1 = 0xb3;
+		if (arg3->actionId_4_0_ == 0x31a) var1 = 0x4b;
 		MergeEnemyGroup_ov000_02161e30(GetBattleScene_ov000_02160130(), arg2, var1, 1);
 		struct Struct_ov024_021e0d00_4* var2 = (struct Struct_ov024_021e0d00_4*)GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 		if (!var2) return 0;

@@ -81,7 +81,7 @@ struct Struct_0201a600_3 {
 
 struct Struct_0201a600_4 {
     char unknown_0_[REGION_VALUE(0x34c0, 0x36d0)];
-    void* unknown_36d0_;
+    void* pSubScreenDisplay_36d0_;
 };
 
 struct Struct_0201a600_5 {
@@ -132,7 +132,7 @@ static inline Struct_0201a600_7 inline_0201a600(const Struct_0201a600_8* arg0, i
 }
 
 static inline void* inline_0201a600_2(Struct_0201a600_4* arg0) {
-    return arg0->unknown_36d0_;
+    return arg0->pSubScreenDisplay_36d0_;
 }
 
 static inline int inline_0201a600_3(int arg0) {

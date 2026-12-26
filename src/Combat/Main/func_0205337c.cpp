@@ -20,10 +20,10 @@
 #endif
 
 extern "C" void* func_020d6c00(void);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 struct Struct_02015ef4 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" ARM int func_0202ec84(void* camera, struct Struct_02015ef4* worldPosition, int* outX, int* outY);
+extern "C" ARM int func_0202ec84(void* arg0, struct Struct_02015ef4* arg1, int* arg2, int* arg3);
 
 struct SPRSprite_02015ef4_2;
 
@@ -36,9 +36,9 @@ struct Struct_0205337c {
 
 struct Struct_02000c9c_22 {
     signed char unknown_0_[5];
-    signed char unknown_5_;
+    signed char gestureIndex_5_;
     signed char* inline_0205337c() { return unknown_0_; }
-    int inline_0205337c_2() const { return unknown_5_; }
+    int inline_0205337c_2() const { return gestureIndex_5_; }
 };
 
 #if defined(jpn)

@@ -129,7 +129,7 @@ struct Struct_ov012_02184654_2
 struct Struct_01ff8b48_4
 {
     char unknown_0_[0x5400];
-    Struct_ov012_02184654_2 unknown_5400_;
+    Struct_ov012_02184654_2 profile_5400_;
 };
 
 struct Struct_01ff8b48_5
@@ -181,14 +181,14 @@ struct Struct_ov012_02184654_7
 };
 
 extern "C" void* func_0202ae18();
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void func_ov023_021e66ac(Struct_ov012_02184654_7* arg0);
 
 static inline Struct_ov012_02184654_2* inline_ov012_02184654(GameState* arg0)
 {
-    return &((Struct_01ff8b48_5*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_01ff8b48_5*)arg0)->unknown_29c_.profile_5400_;
 }
 
 static inline Struct_ov012_02184654_3* inline_ov012_02184654_2(Struct_ov012_02184654_4* arg0, int arg1)

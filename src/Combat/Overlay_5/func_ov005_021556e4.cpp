@@ -36,9 +36,9 @@ struct Struct_ov005_02153ba4 {
     unsigned char unknown_3_;
     void* unknown_4_;
     void* pItemSprite_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int x_c_;
+    int y_10_;
+    int sprDataOffset_14_;
     short unknown_18_;
 };
 
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
         if (arg0->unknown_3dab_ == 0) {
             memset(arg0->unknown_3d8c_, 0, 0x200);
             Struct_ov005_02153ba4* var0 = &arg0->itemSlots_2d90_[arg0->unknown_3d78_];
-            var0->unknown_14_ = -1;
+            var0->sprDataOffset_14_ = -1;
             Struct_ov005_021556e4* var1 = FindItemData_020dedd0(arg0->unknown_df4_, var0->itemId_0_);
             if (var1 != NULL) {
                 char var2[0x80];
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 int var3 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, 0);
                 sprintf(var2, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var1->unknown_12_4_, var3);
                 if (LoadFileIntoMemory(var2, arg0->unknown_3d8c_, NULL))
-                    var0->unknown_14_ = 0;
+                    var0->sprDataOffset_14_ = 0;
                 int var4;
                 int var5;
                 GetEquipMenuSelectionPosition_ov005_021553b4(arg0, arg0->unknown_3d78_, &var4, &var5);
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
         if (arg0->unknown_3da8_ == 0) {
             memset(arg0->unknown_3d94_, 0, 0x200);
             Struct_ov005_02153ba4* var6 = &arg0->itemSlots_2d90_[arg0->unknown_3dac_];
-            var6->unknown_14_ = -1;
+            var6->sprDataOffset_14_ = -1;
             Struct_ov005_021556e4* var7 = FindItemData_020dedd0(arg0->unknown_df4_, var6->itemId_0_);
             if (var7 != NULL) {
                 char var8[0x80];
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 int var9 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var7, 0);
                 sprintf(var8, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var7->unknown_12_4_, var9);
                 if (LoadFileIntoMemory(var8, arg0->unknown_3d94_, NULL))
-                    var6->unknown_14_ = 0;
+                    var6->sprDataOffset_14_ = 0;
                 arg0->unknown_3da8_++;
                 arg0->unknown_3db7_++;
             }
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
         if (arg0->unknown_3da9_ == 0) {
             for (int var10 = 0; var10 < 8; var10++) {
                 ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)&arg0->itemSlots_2d90_[var10]);
-                arg0->itemSlots_2d90_[var10].unknown_14_ = -1;
+                arg0->itemSlots_2d90_[var10].sprDataOffset_14_ = -1;
             }
             arg0->unknown_3dae_ = 0;
             arg0->unknown_3db0_ = 8;
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
             signed char var12 = 0;
             for (int var13 = arg0->unknown_3dae_; var13 < arg0->unknown_3db0_; var13++) {
                 Struct_ov005_02153ba4* var14 = &arg0->itemSlots_2d90_[var13];
-                var14->unknown_14_ = -1;
+                var14->sprDataOffset_14_ = -1;
                 Struct_ov005_021556e4* var15 = FindItemData_020dedd0(arg0->unknown_df4_, var14->itemId_0_);
                 if (var15 != NULL) {
                     unsigned int var16 = 0;
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                     int var18 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var15, 0);
                     sprintf(var17, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var15->unknown_12_4_, var18);
                     if (LoadFileIntoMemory(var17, arg0->unknown_3d90_ + var11, &var16)) {
-                        var14->unknown_14_ = var11;
+                        var14->sprDataOffset_14_ = var11;
                         var16 = (var16 + 3) & ~3;
                         var11 += var16;
                     }
@@ -159,7 +159,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 Struct_ov005_02153ba4* var20 = &arg0->itemSlots_2d90_[var19];
                 if (var20->unknown_3_ == 0) {
                     ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var20);
-                    var20->unknown_14_ = -1;
+                    var20->sprDataOffset_14_ = -1;
                 }
             }
             arg0->unknown_3db2_ = 8;
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
             signed char var22 = 0;
             for (int var23 = arg0->unknown_3db2_; var23 < arg0->unknown_3db4_; var23++) {
                 Struct_ov005_02153ba4* var24 = &arg0->itemSlots_2d90_[var23];
-                var24->unknown_14_ = -1;
+                var24->sprDataOffset_14_ = -1;
                 if (var24->unknown_3_ != 0)
                     continue;
                 Struct_ov005_021556e4* var25 = FindItemData_020dedd0(arg0->unknown_df4_, var24->itemId_0_);
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                     int var28 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var25, 0);
                     sprintf(var27, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var25->unknown_12_4_, var28);
                     if (LoadFileIntoMemory(var27, arg0->unknown_3d88_ + var21, &var26)) {
-                        var24->unknown_14_ = var21;
+                        var24->sprDataOffset_14_ = var21;
                         var26 = (var26 + 3) & ~3;
                         var21 += var26;
                     }

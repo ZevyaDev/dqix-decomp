@@ -19,8 +19,8 @@ struct Struct_02069234_2 {
 
 struct Struct_02000c9c_23 {
     char unknown_0_[0x294];
-    Struct_02069234_2 unknown_294_;
-    Struct_02069234_2* inline_02069234() { return &unknown_294_; }
+    Struct_02069234_2 weaponItemData_294_;
+    Struct_02069234_2* inline_02069234() { return &weaponItemData_294_; }
 };
 
 struct Struct_02069234_4 {

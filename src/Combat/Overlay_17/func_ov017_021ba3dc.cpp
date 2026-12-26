@@ -12,7 +12,7 @@ extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int lineKey, const char* t
 
 struct Struct_ov017_021ba3dc {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_ov017_021d8438 {
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov017_021ba3dc(Script::Parameter* arg0, int arg1) {
 
     GameObject* var1 = var0->GetGameObjectByIndex(0);
     struct Struct_ov017_021ba3dc* var2 = *(struct Struct_ov017_021ba3dc**)((char*)var1 + 0x130);
-    int var3 = var2->unknown_4_;
+    int var3 = var2->currHP_4_;
     if (var3 > 0) return 1;
 
     int var4 = arg0[0].ToInt();

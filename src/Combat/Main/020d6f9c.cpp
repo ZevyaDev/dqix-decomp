@@ -12,7 +12,7 @@ struct Struct_0205563c {
     int unknown_18_;
 };
 struct Struct_020d6f9c_5 { unsigned char unknown_0_[0xe8]; Matrix4x3 transform_e8_; };
-struct Struct_02055660 { void* unknown_0_; void* pEffectInstance_4_; int unknown_8_; int unknown_c_; };
+struct Struct_02055660 { void* pAllocator_0_; void* pEffectInstance_4_; int pObject_8_; int pBeffResource_c_; };
 
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);

@@ -16,7 +16,7 @@ extern "C" unsigned short func_02078e60(void* arg0, char* arg1);
 
 struct Struct_02078d84 {
     char unknown_0_[0x138];
-    unsigned char unknown_138_;
+    unsigned char moveType_138_;
     char unknown_139_[0x13];
     unsigned int unknown_14c_;
     char unknown_150_[0x14];
@@ -35,7 +35,7 @@ extern "C" ARM void func_02078d84(struct Struct_02078d84* arg0) {
         return;
     }
     char var1 = 0;
-    switch (arg0->unknown_138_) {
+    switch (arg0->moveType_138_) {
     case 0:
         SetFieldMonsterState_02076ccc(arg0, 1);
         return;

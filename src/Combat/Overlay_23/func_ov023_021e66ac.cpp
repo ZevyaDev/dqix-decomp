@@ -28,17 +28,17 @@ struct Struct_ov023_021e66ac_4 {
 #else
     unsigned char unknown1_0_[0x569c];
 #endif
-    Struct_ov023_021e66ac_3 unknown_569c_;
+    Struct_ov023_021e66ac_3 profile_569c_;
 };
 
 struct Struct_ov023_021e66ac_5 {
 #if defined(jpn)
     unsigned char unknown_0_[0x1314];
-    StringList_02072a68_2 unknown_133c_;
+    StringList_02072a68_2 stringList_133c_;
     unsigned char unknown_131c_[0x1458 - 0x131c];
 #else
     unsigned char unknown1_0_[0x133c];
-    StringList_02072a68_2 unknown_133c_;
+    StringList_02072a68_2 stringList_133c_;
     unsigned char unknown_1344_[0x1400 - 0x1344];
 #endif
     char unknown_1400_[0x40];
@@ -69,11 +69,11 @@ struct Struct_ov023_021e66ac_2 {
 extern "C" ARM void func_ov023_021e66ac(void* arg0) {
     Struct_ov023_021e66ac_5* var0 = (Struct_ov023_021e66ac_5*)arg0;
     GameState* var1 = GameState::GetInstance();
-    Struct_ov023_021e66ac_3* var2 = &((Struct_ov023_021e66ac_4*)var1)->unknown_569c_;
+    Struct_ov023_021e66ac_3* var2 = &((Struct_ov023_021e66ac_4*)var1)->profile_569c_;
 
     if (!var2->unknown_3_5_) {
         memset(var0->unknown_1400_, 0, sizeof(var0->unknown_1400_));
-        void* var3 = FindStringInList_02072a68(&var0->unknown_133c_, 0x6d);
+        void* var3 = FindStringInList_02072a68(&var0->stringList_133c_, 0x6d);
         memcpy(var0->unknown_1400_, var3, 7);
     } else if (var2->unknown_3_6_) {
         func_0202ae18();
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov023_021e66ac(void* arg0) {
         }
 #endif
         short var7 = (short)(var6 + var5);
-        char* var8 = (char*)FindStringInList_02072a68(&var0->unknown_133c_, var7);
+        char* var8 = (char*)FindStringInList_02072a68(&var0->stringList_133c_, var7);
         memset(var0->unknown_1400_, 0, sizeof(var0->unknown_1400_));
         unsigned int var9 = strlen(var8);
         memcpy(var0->unknown_1400_, var8, var9);
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov023_021e66ac(void* arg0) {
     }
 
     memset(var0->unknown_1440_, 0, sizeof(var0->unknown_1440_));
-    char* var10 = (char*)FindStringInList_02072a68(&var0->unknown_133c_, 0x6d);
+    char* var10 = (char*)FindStringInList_02072a68(&var0->stringList_133c_, 0x6d);
     unsigned int var11 = strlen(var10);
     memcpy(var0->unknown_1440_, var10, var11);
 }

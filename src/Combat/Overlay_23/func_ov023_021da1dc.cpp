@@ -8,7 +8,7 @@ extern "C" int SetTextWindowText_0205d5d0(struct TextWindowManager_0205d5d0* win
 
 struct Struct_ov023_021da1dc {
     char unknown_0_[0x30];
-    int unknown_30_;
+    int touchedIndex_30_;
 };
 
 struct Struct_ov023_021da1dc_2 {
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov023_021da1dc(Struct_ov023_021da1dc_3* arg0)
         if (var0 == 2 && g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0)
         {
             Struct_ov023_021da1dc* var2 = inline_ov023_021da1dc(arg0->unknown_278_);
-            if (var2->unknown_30_ < 0)
+            if (var2->touchedIndex_30_ < 0)
                 return;
             var1 = 1;
         }
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov023_021da1dc(Struct_ov023_021da1dc_2* arg0)
         if (var3 == 2 && g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0)
         {
             Struct_ov023_021da1dc* var5 = inline_ov023_021da1dc(arg0->unknown_2b4_);
-            if (var5->unknown_30_ < 0)
+            if (var5->touchedIndex_30_ < 0)
                 return;
             var4 = 1;
         }

@@ -16,11 +16,11 @@ struct Struct_ov017_021bf628 {
     char unknown_0_[8];
     int unknown_8_, unknown_c_, unknown_10_;
     char unknown_14_[0xc];
-    short unknown_20_;
+    short facing_20_;
 };
 
 struct Struct_ov017_021bf628_2 { int unknown_0_, unknown_4_, unknown_8_; };
-struct Struct_ov017_021bf628_3 { char unknown_0_[0x44]; struct Struct_ov017_021bf628_2 unknown_44_; };
+struct Struct_ov017_021bf628_3 { char unknown_0_[0x44]; struct Struct_ov017_021bf628_2 position_44_; };
 
 struct Struct_ov017_021bf628_4 {
     char unknown_0_[0xc];
@@ -48,8 +48,8 @@ extern "C" ARM int func_ov017_021bf628(struct Struct_ov017_021bf628_4* arg0) {
     if (var3 != 0) {
         SetFlags04((GameResources*)var3, 0x80);
     }
-    SetFacing_02033834((struct Struct_02033834_2*)var1, fix32ReduceAngle0To2Pi(var2->unknown_20_));
-    struct Struct_ov017_021bf628_2 var5 = ((struct Struct_ov017_021bf628_3*)var1)->unknown_44_;
+    SetFacing_02033834((struct Struct_02033834_2*)var1, fix32ReduceAngle0To2Pi(var2->facing_20_));
+    struct Struct_ov017_021bf628_2 var5 = ((struct Struct_ov017_021bf628_3*)var1)->position_44_;
     int* var6 = (int*)&var5;
     var5.unknown_0_ = var2->unknown_8_;
     var5.unknown_8_ = var2->unknown_10_;

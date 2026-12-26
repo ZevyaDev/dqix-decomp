@@ -50,9 +50,9 @@ struct Struct_ov017_021cd748_7 {
     char unknown_180_[0x48];
 };
 #if defined(jpn)
-struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x2814]; unsigned short unknown_27d6_; };
+struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x2814]; unsigned short endedEventId_27d6_; };
 #else
-struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x27d4]; unsigned short unknown_27d6_; };
+struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x27d4]; unsigned short endedEventId_27d6_; };
 #endif
 struct Struct_ov017_021cd748_2 { unsigned short unknown_0_; };
 struct Struct_ov017_021cd748_3 { char unknown_0_[3]; unsigned char unknown_3_; };
@@ -62,9 +62,9 @@ struct Struct_ov017_021cd748_4 { char unknown_0_[0x5a4c]; unsigned char unknown_
 struct Struct_ov017_021cd748_4 { char unknown_0_[0x5cac]; unsigned char unknown_5cac_; };
 #endif
 #if defined(jpn)
-struct Struct_ov017_021cd748_5 { char unknown_0_[0x41fc]; unsigned short unknown_44ac_; };
+struct Struct_ov017_021cd748_5 { char unknown_0_[0x41fc]; unsigned short arrivalEventId_44ac_; };
 #else
-struct Struct_ov017_021cd748_5 { char unknown_0_[0x44ac]; unsigned short unknown_44ac_; };
+struct Struct_ov017_021cd748_5 { char unknown_0_[0x44ac]; unsigned short arrivalEventId_44ac_; };
 #endif
 struct Struct_0206ea7c_2 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; char unknown_3_[25]; };
 struct Struct_0206ea7c { char unknown_0_[0x332]; unsigned char unknown_332_; char unknown_333_; };
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
                     if (arg1->unknown_e_) var2->starterMemberIndex_116_ = arg0;
                     var8 = 1;
                 } else {
-                    if (var7 == var5->unknown_27d6_) return;
+                    if (var7 == var5->endedEventId_27d6_) return;
                     ResetEventTask_ov017_021baedc(var2, 1);
                     var2->eventId_8_ = var7;
                     if (arg1->unknown_e_) var2->starterMemberIndex_116_ = arg0;
@@ -141,7 +141,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
                 var2->dayTimer_17c_ = arg1->unknown_10_;
             }
         } else {
-            if (!IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) ((Struct_ov017_021cd748_5*)arg3)->unknown_44ac_ = var7;
+            if (!IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) ((Struct_ov017_021cd748_5*)arg3)->arrivalEventId_44ac_ = var7;
         }
     } else {
         if (IsNotLocalWirelessGuest_0202c508(arg4) && IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) {

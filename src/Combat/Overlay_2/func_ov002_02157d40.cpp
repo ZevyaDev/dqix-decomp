@@ -166,7 +166,7 @@ struct Struct_ov002_02157d40_15 {
 };
 struct Struct_ov002_02157d40_16 {
     char unknown_0_[0x138];
-    int unknown_138_[0x17];
+    int experience_138_[0x17];
     struct Struct_ov002_02157d40_15 equipment_194_[11];
     char unknown_2f4_[0x277];
     struct Struct_ov002_02157d40_14 npcCompanion_56b_;
@@ -285,7 +285,7 @@ static inline struct Struct_ov002_02157d40_22* inline_ov002_02157d40_2(struct St
     return var0;
 }
 static inline int inline_ov002_02157d40_3(struct Struct_ov002_02157d40_16* arg0) {
-    return arg0->unknown_138_[arg0->vocation_950_];
+    return arg0->experience_138_[arg0->vocation_950_];
 }
 
 static inline int inline_ov002_02157d40_4(struct Struct_ov002_02157d40_17* arg0) { SDK_NULL_ASSERT(arg0); return arg0->objectIndex_4_; }

@@ -12,7 +12,7 @@ extern struct Struct_020e6d5c_12 gNullMemberFunctionPointer_020e6d5c;
 extern struct Struct_020e6d5c_12 gVocationDisplayStateHandlers_ov003_0217fc80[];
 extern struct Struct_020e6d5c_12 data_ov003_0217fc80_tbl[];
 
-union Struct_ov003_021537d4_2 { struct Struct_020e6d5c_12* unknown_0_; Type_020e6d5c* unknown1_0_; };
+union Struct_ov003_021537d4_2 { struct Struct_020e6d5c_12* unknown_0_; Type_020e6d5c* pStateHandler_0_; };
 
 // USA: func_ov003_021537d4
 extern "C" ARM int func_ov003_021537d4(Struct_ov003_021537d4* arg0) {
@@ -27,6 +27,6 @@ extern "C" ARM int func_ov003_021537d4(Struct_ov003_021537d4* arg0) {
     }
     union Struct_ov003_021537d4_2 var2;
     var2.unknown_0_ = &var1[var0];
-    (arg0->*(*var2.unknown1_0_))();
+    (arg0->*(*var2.pStateHandler_0_))();
     return 0;
 }

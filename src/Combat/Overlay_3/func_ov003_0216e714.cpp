@@ -37,7 +37,7 @@ extern char gPageSeparatorText_ov003_0217f5bc[];
 
 struct Struct_01ff8b48_17 {
     unsigned char unknown_0_[0xb38];
-    int unknown_b38_;
+    int occupiedSlotCount_b38_;
 };
 
 #if defined(jpn)
@@ -59,7 +59,7 @@ struct Struct_ov003_0216e714 {
 #endif
 
 static inline struct Struct_01ff8b48_17 *inline_ov003_0216e714_2(struct Struct_ov003_0216e714 *arg0) { return &arg0->unknown_1840_; }
-static inline int inline_ov003_0216e714(struct Struct_01ff8b48_17 *arg0) { return arg0->unknown_b38_; }
+static inline int inline_ov003_0216e714(struct Struct_01ff8b48_17 *arg0) { return arg0->occupiedSlotCount_b38_; }
 
 struct Struct_ov003_0216e714_3 {
     int unknown_0_;

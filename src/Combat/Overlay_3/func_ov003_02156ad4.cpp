@@ -57,13 +57,13 @@ struct Struct_ov003_02156ad4 {
 #else
     char unknown1_0_[0x36];
 #endif
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct Struct_ov003_02156ad4_2 {
     char unknown_0_[0xf78];
     unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 // USA: func_ov003_02156ad4
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         if (arg0->menuCursorTextId_1e0_ < 0) {
             arg0->menuCursorTextId_1e0_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->windowId_1e6_);
         }
-        var0->unknown_36_ = arg0->menuCursorTextId_1e0_;
+        var0->cursorTextId_36_ = arg0->menuCursorTextId_1e0_;
         OpenMenuLayoutWindow_020813ec(var0, arg0->windowId_1e6_);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->pCursorTextId_8_ = 0;
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
             struct Struct_ov003_02156ad4_2* var6;
             void* var7 = _ZN9GameState11GetInstanceEv();
             var6 = (struct Struct_ov003_02156ad4_2*)GetParty_02010828(var7);
-            var5 = var6->unknown_f7c_;
+            var5 = var6->memberCount_f7c_;
             int var8;
             for (var2 = 0; var2 < var5; var2++) {
                 void* var9 = _ZN9GameState21GetPartyMemberByIndexEi(var7, var6->unknown_f78_[var2]);
