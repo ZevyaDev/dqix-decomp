@@ -51,7 +51,7 @@ struct Struct_01ffd34c_5 {
 
 struct Struct_02110a4c {
     Struct_020bc8d0 unknown_0_;
-    NitroVM unknown_5c_;
+    NitroVM machine_5c_;
     unsigned int unknown_a4_;
     Struct_01ffd34c_5 unknown_a8_;
     int unknown_e8_[4];
@@ -140,7 +140,7 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
     for (var0 = 0; var0 < 4; ++var0) {
         var1 = &data_02110a4c[var0];
         var1->unknown_110_0_ = 0;
-        NitroVM_Initialize(&var1->unknown_5c_);
+        NitroVM_Initialize(&var1->machine_5c_);
         func_020bc8d0(&var1->unknown_0_);
         var1->unknown_148_ = var0;
         var1->unknown_124_ = 0;

@@ -57,7 +57,7 @@ struct Struct_020e7e8c {
 struct Struct_02069234_3 {
     char* unknown_0_;
     signed char unknown_4_;
-    signed char unknown_5_;
+    signed char tagValue_5_;
     char unknown_6_[2];
 };
 
@@ -134,17 +134,17 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                     var3 = 1;
                     var4 += var17;
                     int var18 = 0;
-                    if (var15->unknown_5_ < 0) {
+                    if (var15->tagValue_5_ < 0) {
                         signed char var19 = *var4;
                         if (var19 >= '1' && var19 <= '9') {
                             var18 = ParseDecimal_02005a94(var4) - 1;
                         }
                     }
                     switch (var15->unknown_4_) {
-                        case 0: var9 = var15->unknown_5_; break;
-                        case 1: var10 = var15->unknown_5_; break;
-                        case 2: var11 = var15->unknown_5_; break;
-                        case 3: var12 = var15->unknown_5_; break;
+                        case 0: var9 = var15->tagValue_5_; break;
+                        case 1: var10 = var15->tagValue_5_; break;
+                        case 2: var11 = var15->tagValue_5_; break;
+                        case 3: var12 = var15->tagValue_5_; break;
                         case 4: var13 = arg0->pItemNouns_18_[var18]; break;
                         case 5: var13 = arg0->pEnemyTargetNouns_20_[var18]; break;
                         case 6: var13 = arg0->unknown_0_[var18]; break;

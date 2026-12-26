@@ -34,7 +34,7 @@ struct Struct_020961b0_2 {
     unsigned short unknown_3_5_ : 1;
     unsigned short unknown_3_6_ : 2;
     char unknown_4_[8];
-    struct Struct_020961b0_2 *unknown_c_;
+    struct Struct_020961b0_2 *pNext_c_;
 };
 
 // USA: func_020961b0
@@ -45,7 +45,7 @@ extern "C" ARM int func_020961b0(void *arg0, int arg1) {
     }
     void *var1 = func_0202ae18(var0);
     struct Struct_020961b0_2 *var2;
-    for (var2 = (struct Struct_020961b0_2 *)*(void **)((char *)arg0 + 0xa0); var2 != 0; var2 = var2->unknown_c_) {
+    for (var2 = (struct Struct_020961b0_2 *)*(void **)((char *)arg0 + 0xa0); var2 != 0; var2 = var2->pNext_c_) {
         if (var2->unknown_2_0_ != arg1) {
             continue;
         }

@@ -20,7 +20,7 @@ struct Struct_0208f588 {
 
 struct Struct_0208f588_2 {
     unsigned char unknown_0_[0xc];
-    unsigned char unknown_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 4;
 };
 
@@ -33,7 +33,7 @@ struct Struct_0208f588_4 {
     void* unknown_0_;
     unsigned int unknown_4_;
     struct Struct_02000c9c_26 unknown_8_;
-    unsigned char unknown_b4_;
+    unsigned char isLoaded_b4_;
     unsigned char unknown_b5_;
 };
 
@@ -54,10 +54,10 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
     struct Struct_0208f588 var2;
     void* var3;
 
-    arg0->unknown_b4_ = 0;
+    arg0->isLoaded_b4_ = 0;
     ((Object3D*)&arg0->unknown_8_)->Destroy();
     ((Object3D*)&arg0->unknown_8_)->Initialize();
-    if (GetZone3D_02012fe4()->unknown_8_->unknown_c_0_ != 0) {
+    if (GetZone3D_02012fe4()->unknown_8_->zoneType_c_0_ != 0) {
         return 0;
     }
 
@@ -69,7 +69,7 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
     unsigned int var4 = var0;
     arg0->unknown_0_ = var3;
     arg0->unknown_4_ = var4;
-    arg0->unknown_b4_ = 1;
+    arg0->isLoaded_b4_ = 1;
     arg0->unknown_b5_ = 1;
 
     var2.unknown_0_ = 0;

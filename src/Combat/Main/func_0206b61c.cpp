@@ -22,7 +22,7 @@ struct Struct_02065990 {
     unsigned short* unknown_4c_;
     unsigned char unknown_50_[0x74 - 0x50];
     int unknown_74_;
-    int unknown_78_;
+    int typingPosition_78_;
 };
 
 // USA: func_0206b61c
@@ -65,5 +65,5 @@ extern "C" ARM void func_0206b61c(struct Struct_02065990* arg0) {
         var1 += 1;
     }
     arg0->unknown_74_ += var1;
-    arg0->unknown_78_ += 1;
+    arg0->typingPosition_78_ += 1;
 }

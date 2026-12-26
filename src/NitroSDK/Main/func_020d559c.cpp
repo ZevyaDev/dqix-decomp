@@ -14,7 +14,7 @@ struct Struct_020d559c {
 
 struct Struct_020d559c_2 {
     int unknown_0_;
-    Struct_020d559c* unknown_4_;
+    Struct_020d559c* pStatus_4_;
 };
 
 
@@ -25,13 +25,13 @@ extern "C" ARM int func_020d559c(int arg0, unsigned int arg1) {
     if (var1 != 0) {
         return var1;
     }
-    unsigned short var2 = var0->unknown_4_->unknown_0_;
+    unsigned short var2 = var0->pStatus_4_->unknown_0_;
     if (var2 == 7 || var2 == 9) {
         if (arg1 < 1 || arg1 > 0xf) {
             return 6;
         }
-        InvalidateDataCacheRange(&var0->unknown_4_->unknown_182_, 2);
-        if (!(var0->unknown_4_->unknown_182_ & (1 << arg1))) {
+        InvalidateDataCacheRange(&var0->pStatus_4_->unknown_182_, 2);
+        if (!(var0->pStatus_4_->unknown_182_ & (1 << arg1))) {
             return 7;
         }
     } else {

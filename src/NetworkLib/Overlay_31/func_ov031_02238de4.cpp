@@ -16,7 +16,7 @@ struct Struct_ov031_02238de4_2 {
 struct Struct_ov031_02238de4_3 {
 	struct Struct_ov031_02238de4_2 unknown_0_;
 	unsigned char unknown_16_[6];
-	unsigned short unknown_1c_;
+	unsigned short childId_1c_;
 };
 
 struct Struct_ov031_02238de4_4 {
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 			*(var4 + 3) = *(var3 + 3);
 			*(var4 + 4) = *(var3 + 4);
 			*(var4 + 5) = *(var3 + 5);
-			*(unsigned short*)((unsigned char*)&sChildInfo[0].unknown_1c_ + var2) = arg0;
+			*(unsigned short*)((unsigned char*)&sChildInfo[0].childId_1c_ + var2) = arg0;
 		}
 		break;
 	}

@@ -7,7 +7,7 @@ struct ValueQueue_ov031_0224e204 {
 struct Struct_ov031_0224f4c0 {
     void* (*unknown_0_)(void*);
     char unknown_4_[4];
-    void* unknown_8_;
+    void* pWork_8_;
     void (*unknown_c_)(void*);
 };
 extern "C" void InitValueQueue_020c7de4(ValueQueue_ov031_0224e204* queue, int entries, int capacity);
@@ -28,7 +28,7 @@ extern "C" THUMB int func_ov031_0221e7d0(void* (*arg0)(void*), void (*arg1)(void
     gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_ = arg1;
     SetIRQInterruptState(var1);
     void* var2 = gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_((void*)0x5890);
-    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_8_ = var2;
+    gAOSSAllocatorProcs_ov031_0224f4c0.pWork_8_ = var2;
     if (var2 == NULL) return -1;
     if (func_ov031_0221f26c(func_ov031_0221e7a8, var2, 0x5890) == 0) var0 = 0;
     if (var0 != 0) {
@@ -45,6 +45,6 @@ extern "C" THUMB int func_ov031_0221e7d0(void* (*arg0)(void*), void (*arg1)(void
             }
         } while (var0 != 0);
     }
-    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(gAOSSAllocatorProcs_ov031_0224f4c0.unknown_8_);
+    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(gAOSSAllocatorProcs_ov031_0224f4c0.pWork_8_);
     return -1;
 }

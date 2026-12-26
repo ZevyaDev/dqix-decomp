@@ -15,7 +15,7 @@ extern "C" void MarkMainBG2ScreenForUpload_ov031_02234f34();
 struct Struct_ov031_0222b71c {
     int unknown_0_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pChosenButtonPaletteFile_8_;
 };
 struct Struct_ov031_02290c8c_2 {
     int unknown_0_;
@@ -24,7 +24,7 @@ struct Struct_ov031_02290c8c_2 {
 extern Struct_ov031_02290c8c_2 gAccessPointListPage_ov031_02290c8c;
 
 struct Struct_ov031_0222b71c_2 {
-    unsigned short unknown_0_0_ : 2;
+    unsigned short priority_0_0_ : 2;
     unsigned short unknown_0_2_ : 14;
 };
 struct Struct_ov031_0222b71c_3 { Struct_ov031_0222b71c_2 unknown_0_[4]; };
@@ -39,11 +39,11 @@ extern "C" ARM void func_ov031_0222b71c() {
     gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.unknown_0_), 0, 4);
     CreateMainBG2ScreenBuffer_ov031_02234ea8(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_4_);
     MarkMainBG2ScreenForUpload_ov031_02234f34();
-    gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_8_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var1.unknown_0_), 0, 4);
-    SUB_BG_0222b71c.unknown_0_[0].unknown_0_0_ = 3;
-    SUB_BG_0222b71c.unknown_0_[1].unknown_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[0].unknown_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[1].unknown_0_0_ = 2;
-    MAIN_BG_0222b71c.unknown_0_[2].unknown_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[3].unknown_0_0_ = 2;
+    gAccessPointListPage_ov031_02290c8c.pWork_4_->pChosenButtonPaletteFile_8_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var1.unknown_0_), 0, 4);
+    SUB_BG_0222b71c.unknown_0_[0].priority_0_0_ = 3;
+    SUB_BG_0222b71c.unknown_0_[1].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.unknown_0_[0].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.unknown_0_[1].priority_0_0_ = 2;
+    MAIN_BG_0222b71c.unknown_0_[2].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.unknown_0_[3].priority_0_0_ = 2;
 }

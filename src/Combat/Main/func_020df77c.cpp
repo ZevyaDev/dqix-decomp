@@ -9,7 +9,7 @@ struct Struct_020df77c_3 {
     unsigned short groupCount_0_;
     unsigned char unknown_2_[6];
     Struct_020df77c_2 *pGroups_8_;
-    int unknown_c_;
+    int pText_c_;
 };
 
 struct Struct_020df77c {
@@ -32,11 +32,11 @@ extern "C" ARM int func_020df77c(Struct_020df77c_3 *arg0, Struct_020df77c *arg1)
             int var4 = 1;
             int var5 = (int)((char *)var2->unknown_4_ - (char *)0);
             if (var5 != -1) {
-                if (arg0->unknown_c_ != 0) {
+                if (arg0->pText_c_ != 0) {
                     var4 = 0;
                 }
             }
-            var2->unknown_4_ = var4 ? 0 : arg0->unknown_c_ + var5;
+            var2->unknown_4_ = var4 ? 0 : arg0->pText_c_ + var5;
             var2++;
         }
     }

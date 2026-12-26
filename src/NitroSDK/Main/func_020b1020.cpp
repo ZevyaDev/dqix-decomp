@@ -15,7 +15,7 @@ typedef struct Struct_020b1020 {
 
 typedef struct Struct_020b1020_2 {
     int unknown_0_;
-    int unknown_4_;
+    int height_4_;
 } Struct_020b1020_2;
 
 int func_020b0f00(const Struct_020b1020* arg0, int arg1, const void* arg2, const void** arg3);
@@ -37,7 +37,7 @@ ARM Struct_020b1020_2 func_020b1020(const Struct_020b1020* arg0, int arg1, int a
         var0++;
     }
 
-    var1.unknown_4_ = (var0 - 1) * (inline_020b1020(arg0) + arg2) - arg2;
+    var1.height_4_ = (var0 - 1) * (inline_020b1020(arg0) + arg2) - arg2;
 
     return var1;
 }

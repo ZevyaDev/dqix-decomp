@@ -20,7 +20,7 @@ struct Struct_ov031_0224b114 {
     int unknown_4_;
     unsigned int unknown_8_;
     int unknown_c_;
-    int unknown_10_;
+    int accessPointCapacity_10_;
 };
 
 static void (*data_ov031_0224f6ec)(Struct_ov031_02222928*);
@@ -76,7 +76,7 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
 
     if (data_ov031_0224f6a8 >= 1 && data_ov031_0224f6a8 <= 5)
         return -10;
-    gSimpleStartParameters_ov031_0224b114.unknown_10_ = arg1;
+    gSimpleStartParameters_ov031_0224b114.accessPointCapacity_10_ = arg1;
     data_ov031_0224f6a8 = 7;
     data_ov031_0224f6ec = arg2;
     data_ov031_0224f674 = arg3;

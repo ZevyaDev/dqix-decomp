@@ -12,7 +12,7 @@ struct Struct_ov031_0224e6e0_5 {
     int unknown_10_;
     unsigned char unknown_14_[0x10];
     unsigned char* unknown_24_;
-    int unknown_28_;
+    int deviceNameLength_28_;
     unsigned int requestedKeyFlags_2c_;
     int receivedKeyFlags_30_;
     unsigned int peerIPAddress_34_;
@@ -34,7 +34,7 @@ extern "C" THUMB void func_ov031_0221d008(Struct_ov017_021d1118* arg0) {
     gAOSSSession_ov031_0224e6e0.unknown_10_ = 1;
     Memset_ov031_0221e52c(data_ov031_0224e704, 0, 0x1c);
     gAOSSSession_ov031_0224e6e0.unknown_24_ = arg0->unknown_6_;
-    gAOSSSession_ov031_0224e6e0.unknown_28_ = arg0->unknown_4_;
+    gAOSSSession_ov031_0224e6e0.deviceNameLength_28_ = arg0->unknown_4_;
     gAOSSSession_ov031_0224e6e0.requestedKeyFlags_2c_ = arg0->unknown_0_ & 0xf;
     data_ov031_0224e700.unknown_1d_ = arg0->unknown_2_;
     gAOSSSession_ov031_0224e6e0.receivedKeyFlags_30_ = 0;

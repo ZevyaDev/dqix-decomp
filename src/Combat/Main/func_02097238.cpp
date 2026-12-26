@@ -3,10 +3,10 @@
 struct Struct_02097238 {
     int unknown_0_;
     int unknown_4_;
-    int unknown_8_;
+    int pEntries_8_;
 };
 
 // USA: func_02097238
 extern "C" ARM int func_02097238(struct Struct_02097238* arg0) {
-    return arg0->unknown_8_;
+    return arg0->pEntries_8_;
 }

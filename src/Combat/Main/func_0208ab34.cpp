@@ -21,7 +21,7 @@ public:
     virtual int inline_0208ab34(int, void*);
     virtual void inline_0208ab34_2(int);
     char unknown_4_[2];
-    unsigned char unknown_6_;
+    unsigned char damageInterval_6_;
     unsigned char unknown_7_[17];
     unsigned char unknown_18_[17];
 };
@@ -55,7 +55,7 @@ extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
             }
             arg0->unknown_18_[var7] = 0;
         } else {
-            if (arg0->unknown_6_ <= arg0->unknown_7_[var7]) {
+            if (arg0->damageInterval_6_ <= arg0->unknown_7_[var7]) {
                 if (var6 != 2 && var6 != 1)
                     QueueWirelessLockRequest_020e3368((unsigned char*)var4, 1);
                 if (var6 == 1) {

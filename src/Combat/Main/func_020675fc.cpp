@@ -26,7 +26,7 @@ struct Struct_0203de84 { unsigned int unknown_0_[3]; };
 struct Struct_02015ef4 { unsigned int unknown_0_[3]; };
 union Struct_020675fc {
     Struct_0203de84 unknown_0_;
-    Struct_02015ef4 unknown1_0_;
+    Struct_02015ef4 npcPosition_0_;
 };
 struct Struct_020675fc_2 {
     unsigned char unknown_0_[Enum_020675fc_2456];
@@ -57,7 +57,7 @@ extern "C" ARM void func_020675fc(Struct_020675fc_2* arg0) {
         Struct_02015ef4 var5;
         Struct_020675fc var6;
         GetNPCPosition_020406f8(&var6.unknown_0_, (NPC_0203de84_2*)var0);
-        var5 = var6.unknown1_0_;
+        var5 = var6.npcPosition_0_;
         func_0202ec84(var2, &var5, &var3, &var4);
         var3 -= 12;
         var4 -= 62;

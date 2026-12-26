@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02230330 { unsigned short unknown_0_, unknown_2_; };
-struct Struct_ov031_02248f60 { Struct_ov031_02230330 unknown_0_; Struct_ov031_02230330 unknown_4_; };
+struct Struct_ov031_02248f60 { Struct_ov031_02230330 position_0_; Struct_ov031_02230330 unknown_4_; };
 struct Struct_ov031_02290ca0_15 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_;
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov031_02230330(void) {
 			if (var1 != 2 && var1 != 6) {
 				if (func_ov031_0223d634(&var0)) return gConnectionSettingsRowItems_ov031_0224903c[var1];
 			}
-			var0.unknown_0_.unknown_2_ += 0x1d;
+			var0.position_0_.unknown_2_ += 0x1d;
 			var2++;
 			var1++;
 		} while (var2 < 4);
@@ -49,10 +49,10 @@ extern "C" ARM int func_ov031_02230330(void) {
 			if (var3 == 2) {
 				int var5 = var4 * 0x1d;
 				var0 = data_ov031_02248f70;
-				var0.unknown_0_.unknown_2_ += var5;
+				var0.position_0_.unknown_2_ += var5;
 				if (func_ov031_0223d634(&var0)) return 2;
 				var0 = data_ov031_02248f68;
-				var0.unknown_0_.unknown_2_ += var5;
+				var0.position_0_.unknown_2_ += var5;
 				if (func_ov031_0223d634(&var0)) return 3;
 				break;
 			}
@@ -67,10 +67,10 @@ extern "C" ARM int func_ov031_02230330(void) {
 			if (var6 == 6) {
 				int var8 = var7 * 0x1d;
 				var0 = data_ov031_02248f70;
-				var0.unknown_0_.unknown_2_ += var8;
+				var0.position_0_.unknown_2_ += var8;
 				if (func_ov031_0223d634(&var0)) return 7;
 				var0 = data_ov031_02248f68;
-				var0.unknown_0_.unknown_2_ += var8;
+				var0.position_0_.unknown_2_ += var8;
 				if (func_ov031_0223d634(&var0)) return 8;
 				break;
 			}

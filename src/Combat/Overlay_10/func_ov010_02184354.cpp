@@ -62,7 +62,7 @@ struct GroundAttributes_0204bd7c;
 extern "C" unsigned short GetBattleZoneId_0204bd7c(struct GroundAttributes_0204bd7c* groundAttributes);
 
 struct Struct_02099950 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_[0xc];
     unsigned char unknown_e_0_ : 2;
     unsigned char unknown_e_2_ : 4;

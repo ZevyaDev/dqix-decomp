@@ -16,7 +16,7 @@ extern "C" int PrepareLoadedItemTable_020de5b0(Struct_020de5b0* itemTable);
 extern "C" ARM int ResolveItemNamePointer_020de574(void* itemTable, void* itemData);
 
 struct Struct_020de888 {
-    unsigned int unknown_0_0_ : 31;
+    unsigned int nameTextSize_0_0_ : 31;
     unsigned int unknown_3_7_ : 1;
 };
 
@@ -42,7 +42,7 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
     if (arg1 != 0 && arg2 != 0) {
         memcpy(arg0, arg2, 0xc);
         var0 = GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0);
-        var1 = arg0->unknown_8_.unknown1_0_.unknown_0_0_;
+        var1 = arg0->unknown_8_.unknown1_0_.nameTextSize_0_0_;
         if (var0 != 0)
             arg0->pEntries_c_ = arg1->Allocate(var0);
         else
