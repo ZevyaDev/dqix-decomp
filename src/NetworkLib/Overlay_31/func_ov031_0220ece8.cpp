@@ -19,20 +19,20 @@ struct Struct_ov031_0220ece8 {
 
 struct Struct_ov031_0220ece8_2 {
 	unsigned char unknown_0_[0x270];
-	Struct_ov031_0220ece8* unknown_270_;
-	unsigned int unknown_274_;
+	Struct_ov031_0220ece8* pFoundAccessPointList_270_;
+	unsigned int foundAccessPointListSize_274_;
 };
 
 // USA: func_ov031_0220ece8
 extern "C" ARM Struct_ov031_0220ece8_3* func_ov031_0220ece8(void) {
 	int var0 = GetAccessPointConnection_ov031_0220d60c();
 	Struct_ov031_0220ece8_2* var1 = (Struct_ov031_0220ece8_2*)(var0 + 0x2000);
-	Struct_ov031_0220ece8* var2 = var1->unknown_270_;
+	Struct_ov031_0220ece8* var2 = var1->pFoundAccessPointList_270_;
 	Struct_ov031_0220ece8_3* var3 = 0;
 	if (var2 == 0) return var3;
-	if (var1->unknown_274_ <= 0xc) return var3;
+	if (var1->foundAccessPointListSize_274_ <= 0xc) return var3;
 
-	unsigned int var4 = (var1->unknown_274_ - 0xc) / 0xd0;
+	unsigned int var4 = (var1->foundAccessPointListSize_274_ - 0xc) / 0xd0;
 	if (var4 == 0) return var3;
 	if (var4 <= (unsigned int)var2->unknown_0_) return var3;
 

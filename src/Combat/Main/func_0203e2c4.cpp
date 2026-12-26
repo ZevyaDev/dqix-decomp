@@ -50,8 +50,8 @@ struct Struct_0203e0a0_5 {
 
 struct Struct_0203e2c4 {
     short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short y_2_;
+    short z_4_;
     unsigned char unknown_6_;
 };
 
@@ -132,7 +132,7 @@ extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
     if (var13->unknown_6_ != 0xff) {
         struct NPC_0203d028_15 *var14 = (struct NPC_0203d028_15 *) FindNPCById_0203df78(var0, var13->unknown_6_);
         if (var14 != NULL) {
-            SetNPCPosition_02040774(var14, var13->unknown_0_ << 4, var13->unknown_2_ << 4, var13->unknown_4_ << 4);
+            SetNPCPosition_02040774(var14, var13->unknown_0_ << 4, var13->y_2_ << 4, var13->z_4_ << 4);
         }
         var13->unknown_6_ = 0xff;
     }

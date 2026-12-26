@@ -9,15 +9,15 @@ extern "C" short RestoreCombatantMP_ov000_0215a1d4(void* battle, int combatantIn
 extern "C" void QueueMPAbsorptionAction_ov000_0215acb8(void* battle, int combatantIndex, int absorbedMP, int currMP);
 
 struct Struct_ov024_021e556c {
-    unsigned int unknown_0_0_ : 8;
-    unsigned int unknown_1_0_ : 2;
+    unsigned int mpCost_0_0_ : 8;
+    unsigned int targetSide_1_0_ : 2;
     unsigned int unknown_1_2_ : 22;
 };
 
 struct Struct_ov024_021e556c_2 {
     unsigned int unknown_0_0_ : 5;
-    unsigned int unknown_0_5_ : 7;
-    unsigned int unknown_1_4_ : 4;
+    unsigned int effectType_0_5_ : 7;
+    unsigned int actionType_1_4_ : 4;
     unsigned int unknown_2_0_ : 16;
 };
 
@@ -51,22 +51,22 @@ extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, in
     GameState* var0 = GameState::GetInstance();
     if (GetCombatantByID((int)arg0->pBattle_10_, arg2) == 0) return;
     if (!(arg3->flags_10_ & 1)) return;
-    if (arg3->unknown_8_.unknown_1_0_ != 1) return;
+    if (arg3->unknown_8_.targetSide_1_0_ != 1) return;
     int var1 = (arg2 >= 0 && arg2 <= 3) ? 1 : 0;
     if (!var1) return;
     int var2 = (arg1 >= 0 && arg1 <= 3) ? 1 : 0;
     if (var2) return;
-    if (arg3->unknown_8_.unknown_0_0_ == 0) return;
-    if (arg3->unknown_18_.unknown_0_5_ == 1) {
+    if (arg3->unknown_8_.mpCost_0_0_ == 0) return;
+    if (arg3->unknown_18_.effectType_0_5_ == 1) {
         if (arg4 <= 0) return;
     }
-    if (arg3->unknown_18_.unknown_1_4_ != 2) return;
+    if (arg3->unknown_18_.actionType_1_4_ != 2) return;
     if (arg0->unknown_75_ == 0) return;
     struct Struct_ov024_021e556c_5* var3 = (struct Struct_ov024_021e556c_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     if (var3 == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)var3)) return;
     if (!func_020854e8(var3->unknown_150_)) return;
     short var4 = 0;
-    short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg3->unknown_8_.unknown_0_0_, &var4);
+    short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg3->unknown_8_.mpCost_0_0_, &var4);
     QueueMPAbsorptionAction_ov000_0215acb8(arg0->pBattle_10_, arg2, var4, var5);
 }

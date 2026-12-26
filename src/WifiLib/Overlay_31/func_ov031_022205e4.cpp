@@ -14,8 +14,8 @@ struct Struct_ov031_0224b1d4 {
 };
 struct Struct_ov031_022205e4 {
     Struct_ov031_0224fb18 unknown_0_;
-    Struct_ov031_0224fb18 unknown_6_;
-    Struct_ov031_0224b1d4 unknown_c_;
+    Struct_ov031_0224fb18 lowerMACAddress_6_;
+    Struct_ov031_0224b1d4 keySuffix_c_;
 };
 struct Struct_ov031_0224b114_2 {
     int unknown_0_;
@@ -45,7 +45,7 @@ extern "C" THUMB int func_ov031_022205e4(Struct_ov031_022205e4* arg0) {
     char var0[32];
     char var1[32];
     Struct_ov031_0224fb18 var2[2];
-    unsigned char* var3 = arg0->unknown_c_.unknown_0_;
+    unsigned char* var3 = arg0->keySuffix_c_.unknown_0_;
     const unsigned char* var4 = data_ov031_0224b1d4.unknown_0_;
     var3[0] = var4[0];
     var3[1] = var4[1];
@@ -64,7 +64,7 @@ extern "C" THUMB int func_ov031_022205e4(Struct_ov031_022205e4* arg0) {
         COPY_ADDRESS(arg0->unknown_0_, var2[1]);
         var6 = &var2[0];
     }
-    COPY_ADDRESS(arg0->unknown_6_, *var6);
+    COPY_ADDRESS(arg0->lowerMACAddress_6_, *var6);
     if (gSimpleStartParameters_ov031_0224b114.unknown_4_) {
         FormatMACAddress_ov031_022228f4(var0, &var2[0]);
         FormatMACAddress_ov031_022228f4(var1, &var2[1]);

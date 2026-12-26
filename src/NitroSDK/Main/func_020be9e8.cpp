@@ -25,7 +25,7 @@ struct Struct_020bc8d0 {
     int unknown_3c_;
     int unknown_40_;
     unsigned int unknown_44_;
-    int unknown_48_;
+    int channelCount_48_;
     unsigned char unknown_4c_[16];
 };
 

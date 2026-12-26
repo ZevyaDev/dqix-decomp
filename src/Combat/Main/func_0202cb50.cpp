@@ -8,7 +8,7 @@
 
 struct Struct_0202cb50 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
 };
 
@@ -30,7 +30,7 @@ extern "C" void SetLocalWirelessLinkError_0202c848(int);
 // USA: func_0202cb50
 extern "C" ARM void func_0202cb50(Struct_0202cb50* arg0)
 {
-    int var0 = arg0->unknown_2_;
+    int var0 = arg0->result_2_;
     if (var0) {
         SetLocalWirelessLinkError_0202c848(var0);
         gLocalWirelessLink_021015a0.unknown_10_ = 9;

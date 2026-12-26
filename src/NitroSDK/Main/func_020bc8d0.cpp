@@ -20,7 +20,7 @@ struct Struct_020bc8d0 {
     int unknown_24_;
     char unknown_28_[0x44 - 0x28];
     int unknown_44_;
-    int unknown_48_;
+    int channelCount_48_;
 };
 
 // USA: func_020bc8d0
@@ -34,7 +34,7 @@ extern "C" ARM void func_020bc8d0(struct Struct_020bc8d0* arg0) {
     arg0->unknown_14_ = func_020bce2c;
     arg0->unknown_18_ = arg0;
     arg0->unknown_44_ = 0;
-    arg0->unknown_48_ = 0;
+    arg0->channelCount_48_ = 0;
     arg0->unknown_24_ &= ~0x1;
     arg0->unknown_24_ &= ~0x2;
 }

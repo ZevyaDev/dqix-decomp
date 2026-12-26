@@ -53,7 +53,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov000_021787b8 {
     char unknown_0_[0x1d];
-    signed char unknown_1d_;
+    signed char enemyTargetSlot_1d_;
     char unknown_1e_[0x44 - 0x1e];
     int x_44_;
     int y_48_;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
     int var0 = arg1->x_44_;
     int var1 = arg1->y_48_;
     int var2 = CountListedEnemyGroups_ov000_0217538c(arg0);
-    int var3 = GetListedEnemyGroupRow_ov000_021753d8(arg0, arg1->unknown_1d_);
+    int var3 = GetListedEnemyGroupRow_ov000_021753d8(arg0, arg1->enemyTargetSlot_1d_);
     ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
     Struct_ov000_021787b8_2* var4 = &arg0->windowManager_188_;
 #if defined(jpn)

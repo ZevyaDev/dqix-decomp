@@ -40,8 +40,8 @@ extern "C" void AppendFontSizeTag_02041d9c(char*, int);
 extern "C" void func_0202ae18();
 
 struct Struct_ov012_021884f4 {
-    unsigned short unknown_0_0_ : 5;
-    unsigned short unknown_0_5_ : 11;
+    unsigned short dqLocationCount_0_0_ : 5;
+    unsigned short accoladeCount_0_5_ : 11;
 };
 
 extern "C" ARM void func_ov012_02189dfc(char* arg0, char* arg1, int arg2) {
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov012_02189dfc(char* arg0, char* arg1, int arg2) {
         const char* var8 = FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)((*(signed char**)(arg0 + 0x1418))[var2] + 10000));
         AppendMenuEntry_02041b70(arg1, var2 % 9, var8);
     }
-    if (((Struct_ov012_021884f4*)(arg0 + 0x141c))->unknown_0_0_ > 9) {
+    if (((Struct_ov012_021884f4*)(arg0 + 0x141c))->dqLocationCount_0_0_ > 9) {
         ClearMessageParams_02046380(var1);
         SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var4 + 1);
         SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, var5);

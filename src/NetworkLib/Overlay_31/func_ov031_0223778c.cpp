@@ -53,8 +53,8 @@ struct Struct_ov031_0223778c {
     unsigned short unknown_8_;
     unsigned short unknown_a_;
     unsigned char unknown_c_[2];
-    unsigned short unknown_e_;
-    Struct_ov031_0223778c_4* unknown_10_[16];
+    unsigned short foundAccessPointCount_e_;
+    Struct_ov031_0223778c_4* pFoundAccessPoints_10_[16];
     unsigned short unknown_50_[16];
 };
 
@@ -69,9 +69,9 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
     Struct_ov031_0223778c_4* var0;
     int var1;
     var1 = 0;
-    if ((int)arg0->unknown_e_ <= 0) return;
+    if ((int)arg0->foundAccessPointCount_e_ <= 0) return;
     do {
-        var0 = arg0->unknown_10_[var1];
+        var0 = arg0->pFoundAccessPoints_10_[var1];
         InvalidateDataCacheRange(var0, 0xc0);
         if (memcmp(var0->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0) {
             int var2 = 0;
@@ -104,5 +104,5 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
         }
     nextPeer:
         ++var1;
-    } while (var1 < arg0->unknown_e_);
+    } while (var1 < arg0->foundAccessPointCount_e_);
 }

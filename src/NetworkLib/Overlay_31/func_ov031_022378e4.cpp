@@ -30,8 +30,8 @@ struct Struct_ov031_022378e4_3 {
 
 struct Struct_ov031_022378e4_4 {
     unsigned char unknown_0_[0xe];
-    unsigned short unknown_e_;
-    Struct_ov031_022378e4_3* unknown_10_[1];
+    unsigned short foundAccessPointCount_e_;
+    Struct_ov031_022378e4_3* pFoundAccessPoints_10_[1];
 };
 
 extern Struct_ov031_022378e4_2* gUSBConnectorSearch_ov031_02290d0c;
@@ -57,14 +57,14 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
     }
     InvalidateDataCacheRange(var0->unknown_f00_, 0x400);
 
-    var2 = arg0->unknown_e_;
+    var2 = arg0->foundAccessPointCount_e_;
     var4 = 0;
     if (var2 <= 0) {
         return;
     }
     var7 = gUSBConnectorSearch_ov031_02290d0c;
     do {
-        var3 = arg0->unknown_10_[var4];
+        var3 = arg0->pFoundAccessPoints_10_[var4];
         if (memcmp(var3->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0 && (var3->unknown_15_ & 1) != 0) {
             var6 = var7->connectors_1300_;
             var5 = 0;

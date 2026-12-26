@@ -83,9 +83,9 @@ struct Struct_020a95a4_4 {
     unsigned char unknown_0_[RG(0x63dc, 0x617c)];
     unsigned char unknown_63dc_;
     unsigned char unknown_63dd_[RG(0x74fe - 0x63dd, 0x72be - 0x617d)];
-    Struct_ov004_02170174 unknown_74fe_;
+    Struct_ov004_02170174 playerId_74fe_;
     unsigned char unknown_7504_[RG(0x7e74 - 0x7504, 0x7c34 - 0x72c4)];
-    int unknown_7e74_;
+    int savedReturnZoneId_7e74_;
 };
 
 struct Struct_020a95a4_5 {
@@ -237,7 +237,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     memcpy(var1->trickSlots_2c8d_, arg0->trickSlots_2c44_, sizeof(arg0->trickSlots_2c44_));
     Struct_020a95a4_4* var14 = (Struct_020a95a4_4*)var0;
     var1->returnZoneId_2c94_ = arg0->returnZoneId_2c4c_;
-    var14->unknown_7e74_ = arg0->returnZoneId_2c4c_;
+    var14->savedReturnZoneId_7e74_ = arg0->returnZoneId_2c4c_;
     memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)var0, 0), arg0->zoneIdAndPosition_2c50_, sizeof(arg0->zoneIdAndPosition_2c50_));
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->musicVolumeLevel_2c58_);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->soundEffectVolumeLevel_2c59_);
@@ -252,7 +252,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     var2->starflightStop_27b4_ = arg0->starflightStop_2c75_;
     var2->unknown_27b6_ = arg0->unknown_2c76_;
     var2->starflightDepartureCount_27d0_ = arg0->starflightDepartureCount_2c77_;
-    var14->unknown_74fe_ = arg0->playerId_2c78_;
+    var14->playerId_74fe_ = arg0->playerId_2c78_;
     Struct_020a95a4* var15 = &var2->questersRest_840_;
     var15->suiteGuestBits_1b48_ = arg0->suiteGuestBits_2c80_;
     var15->suiteGuestEventBits_1b4c_ = arg0->suiteGuestEventBits_2c84_;

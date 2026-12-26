@@ -24,7 +24,7 @@ struct Struct_ov031_0221d3b0 {
 struct Struct_ov031_0221d450 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short length_2_;
     unsigned int unknown_4_;
 };
 

@@ -56,8 +56,8 @@ struct Struct_020211b0_2 {
 #else
     char unknown1_0_[0xaa0];
 #endif
-    unsigned short unknown_aa0_;
-    Struct_020211b0 unknown_aa2_[32];
+    unsigned short shipMapPositionCount_aa0_;
+    Struct_020211b0 shipMapPositions_aa2_[32];
 };
 
 // USA: func_020210f8
@@ -115,8 +115,8 @@ extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
     }
 
     if (var1.unknown_0_) {
-        ((Struct_020211b0_2 *) arg0)->unknown_aa0_ = 0;
-        VectorizedMemset(((Struct_020211b0_2 *) arg0)->unknown_aa2_, 0, 0x100);
+        ((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_ = 0;
+        VectorizedMemset(((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_, 0, 0x100);
         unsigned short var8 = 0;
         func_0200fd14(&var1, &var8, 2);
         for (int var9 = 0; var9 < var8; var9++) {
@@ -133,7 +133,7 @@ extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
                 if (var10 == var3[var15]) var14 = 1;
             }
             if (var14) {
-                Struct_020211b0 *var16 = &((Struct_020211b0_2 *) arg0)->unknown_aa2_[((Struct_020211b0_2 *) arg0)->unknown_aa0_++];
+                Struct_020211b0 *var16 = &((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_[((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_++];
                 var16->unknown_0_          = var10;
                 var16->unknown_2_          = var11;
                 var16->unknown_4_          = var12;

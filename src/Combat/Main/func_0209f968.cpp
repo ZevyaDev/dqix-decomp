@@ -5,9 +5,9 @@
 
 struct Struct_0209f968 {
     unsigned char unknown_0_[0x12];
-    short unknown_12_;
-    unsigned short unknown_14_;
-    unsigned short unknown_16_;
+    short attackerIndex_12_;
+    unsigned short actionId_14_;
+    unsigned short turnCount_16_;
     unsigned char unknown_18_[0x28];
 };
 
@@ -26,7 +26,7 @@ extern "C" ARM void func_0209f968(void *arg0, int arg1, int arg2, int arg3) {
                 for (int var6 = 0; var6 < var3; var6++) {
                     Struct_0209f968 *var7 =
                         reinterpret_cast<Struct_0209f968 *>(var0->unknown_4_ + 0x5c60 + var6 * var1);
-                    if (var7 != NULL && var7->unknown_16_ == var4 && var7->unknown_12_ == var5 && var7->unknown_14_ == arg2) {
+                    if (var7 != NULL && var7->turnCount_16_ == var4 && var7->attackerIndex_12_ == var5 && var7->actionId_14_ == arg2) {
                         int var8 = var0->unknown_49c_.unknown_0_++;
                         memcpy(&var0->unknown_49c_.unknown_4_[var8], var7, var1);
                     }
@@ -48,7 +48,7 @@ extern "C" ARM void func_0209f968(void *arg0, int arg1, int arg2, int arg3) {
                 for (int var13 = 0; var13 < var0->unknown_98_.unknown_0_; var13++) {
                     Struct_0209f968 *var14 =
                         reinterpret_cast<Struct_0209f968 *>(&var0->unknown_98_.unknown_4_[var13]);
-                    if (var14->unknown_16_ == var9 && var14->unknown_12_ == var10 && var14->unknown_14_ == arg2) {
+                    if (var14->turnCount_16_ == var9 && var14->attackerIndex_12_ == var10 && var14->actionId_14_ == arg2) {
                         memcpy(&var12[var11++], var14, var1);
                     }
                 }

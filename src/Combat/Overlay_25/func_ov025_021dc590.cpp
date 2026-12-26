@@ -31,9 +31,9 @@ struct Struct_ov025_021dc590_2 {
 
 struct Struct_ov025_021dc590_3 {
     char unknown_0_[0xb];
-    struct Struct_ov025_021dc590_2 unknown_b_;
+    struct Struct_ov025_021dc590_2 flags_b_;
     char unknown_c_[4];
-    struct Struct_ov025_021dc590* unknown_10_;
+    struct Struct_ov025_021dc590* pFirstActor_10_;
 };
 
 // USA: func_ov025_021dc590
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov025_021dc590(void* arg0) {
     }
     ReleaseBACTResources_ov025_021e9558((char*)arg0 + Enum_ov025_021dc590_680);
 
-    struct Struct_ov025_021dc590* var1 = var0->unknown_10_;
+    struct Struct_ov025_021dc590* var1 = var0->pFirstActor_10_;
     if (var1 != NULL) {
         int var2 = var1->unknown_20_;
         int var3 = (var2 >= 0 && var2 <= 3) ? 1 : 0;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov025_021dc590(void* arg0) {
             var4 = 0;
             found:
             if (var4 != 0) {
-                if (var0->unknown_b_.unknown_0_2_ == 0) {
+                if (var0->flags_b_.unknown_0_2_ == 0) {
                     signed char var8 = *(signed char*)((char*)var4 + 0x18);
                     *((unsigned char*)var4 + var8 + 0x10) = 0x66;
                 }

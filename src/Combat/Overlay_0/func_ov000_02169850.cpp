@@ -30,7 +30,7 @@ struct Struct_ov000_02169850_2 {
     char unknown_2a4_[0x34bc];
 #endif
     char unknown_3760_[0x958];
-    Struct_ov000_02169850 unknown_40b8_[4];
+    Struct_ov000_02169850 panels_40b8_[4];
 #if defined(jpn)
     char unknown_5294_[0x8ac];
 #else
@@ -67,8 +67,8 @@ extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
         Struct_ov000_02169850* var5;
         if (inline_ov000_02169850(var1)) {
             for (int var6 = 0; var6 < 4; ++var6) {
-                if (var1 == arg0->unknown_40b8_[var6].memberIndex_4c_) {
-                    var5 = &arg0->unknown_40b8_[var6];
+                if (var1 == arg0->panels_40b8_[var6].memberIndex_4c_) {
+                    var5 = &arg0->panels_40b8_[var6];
                     goto found;
                 }
             }
