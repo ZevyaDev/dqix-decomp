@@ -7,8 +7,8 @@
 
 struct Struct_ov025_021e8100 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
-    short unknown_a_;
+    unsigned short duration_8_;
+    short amplitude_a_;
 };
 
 extern "C" unsigned char* func_020100bc(GameState* gameState);
@@ -18,7 +18,7 @@ extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int d
 extern "C" ARM int func_ov025_021e8100(Struct_ov025_021e8100* arg0) {
     unsigned char* var0 = func_020100bc(GameState::GetInstance());
     if (var0 != 0) {
-        ShakeCamera_0202ea10(var0, arg0->unknown_a_, arg0->unknown_8_);
+        ShakeCamera_0202ea10(var0, arg0->amplitude_a_, arg0->duration_8_);
     }
     return 1;
 }

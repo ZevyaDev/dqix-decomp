@@ -12,15 +12,15 @@ extern "C" THUMB void FreeAOSSMemory_ov031_0221c4ac(int);
 struct Struct_ov031_0221e164 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
-    void* unknown_8_;
+    void* pPermutation_8_;
     unsigned int unknown_c_;
 };
 
 // USA: func_ov031_0221e164
 extern "C" THUMB int func_ov031_0221e164(void* arg0, void* arg1, int arg2, unsigned char arg3, unsigned short* arg4, void* arg5, int arg6) {
     Struct_ov031_0221e164 var0;
-    var0.unknown_8_ = AllocateAOSSMemory_ov031_0221c49c(arg2);
-    if (!var0.unknown_8_) {
+    var0.pPermutation_8_ = AllocateAOSSMemory_ov031_0221c49c(arg2);
+    if (!var0.pPermutation_8_) {
         SetAOSSSessionStatus_ov031_0221d060(2);
         return -1;
     }
@@ -31,9 +31,9 @@ extern "C" THUMB int func_ov031_0221e164(void* arg0, void* arg1, int arg2, unsig
     unsigned char var1 = ComputeAOSSChecksum_ov031_0221e2bc(arg1, arg2);
     if (var1 != arg3) {
         SetAOSSSessionStatus_ov031_0221d060(0x12);
-        FreeAOSSMemory_ov031_0221c4ac((int)var0.unknown_8_);
+        FreeAOSSMemory_ov031_0221c4ac((int)var0.pPermutation_8_);
         return -1;
     }
-    FreeAOSSMemory_ov031_0221c4ac((int)var0.unknown_8_);
+    FreeAOSSMemory_ov031_0221c4ac((int)var0.pPermutation_8_);
     return 0;
 }

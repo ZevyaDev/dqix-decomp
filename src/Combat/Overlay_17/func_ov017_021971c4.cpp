@@ -16,7 +16,7 @@ extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject*
 struct Struct_ov017_021971c4 {
     char unknown_0_[0xf78];
     unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 // USA: func_ov017_021971c4
@@ -34,7 +34,7 @@ extern "C" ARM unsigned short func_ov017_021971c4(unsigned char* arg0) {
     unsigned short var4 = 0;
     __clear(var3, 0x10);
     int var5;
-    for (var5 = 0; var5 < var2->unknown_f7c_; var5++) {
+    for (var5 = 0; var5 < var2->memberCount_f7c_; var5++) {
         var3[var2->unknown_f78_[var5]] = 1;
     }
     int var6;

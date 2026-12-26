@@ -9,7 +9,7 @@ extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
 
 struct Struct_ov023_021e04e8 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
 };
 
 // USA: func_ov023_021e04e8
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov023_021e04e8(void* arg0) {
         void* var4 = *(void**)((char*)arg0 + 0x4c);
         if (var4 != 0) {
             func_ov023_021dbd10((char*)arg0 + 0xcc, var4);
-            int var5 = ((struct Struct_ov023_021e04e8*)*(void**)((char*)arg0 + 0x4c))->unknown_8_0_ <= 7;
+            int var5 = ((struct Struct_ov023_021e04e8*)*(void**)((char*)arg0 + 0x4c))->category_8_0_ <= 7;
             *(unsigned char*)((char*)arg0 + Enum_ov023_021e04e8_1946) = var5 != 0;
         }
 

@@ -15,16 +15,16 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021ac2a8 {
 	char unknown_0_[0x10];
-	SafeAllocator unknown_10_;
+	SafeAllocator allocator_10_;
 };
 
 // USA: func_ov017_021ac2a8
 extern "C" ARM void func_ov017_021ac2a8(struct Struct_ov017_021ac2a8* arg0) {
 	RemoveEffectResource_02057f00(GetEffectManager_02057924(arg0), 5);
 
-	void* var0 = arg0->unknown_10_.GetSignedAllocator();
+	void* var0 = arg0->allocator_10_.GetSignedAllocator();
 	if (var0 != NULL) {
-		arg0->unknown_10_.Destroy();
+		arg0->allocator_10_.Destroy();
 		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
 	}
 

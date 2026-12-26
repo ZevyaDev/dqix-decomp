@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02235234 {
 	unsigned char unknown_0_[0x14];
-	unsigned short unknown_14_;
+	unsigned short dragStartTouchX_14_;
 	unsigned short unknown_16_;
 	unsigned char dragStartThumbOffset_18_;
 	unsigned char unknown_19_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 				PlayWifiSetupSoundEffect_ov031_02236878(0x16);
 				SetWifiSetupSoundEffectVolume_ov031_0223689c(0);
 				gScrollBar_ov031_02290cf4->event_1d_ = 1;
-				ReadTouchPosition_ov031_0223d69c(&gScrollBar_ov031_02290cf4->unknown_14_);
+				ReadTouchPosition_ov031_0223d69c(&gScrollBar_ov031_02290cf4->dragStartTouchX_14_);
 				gScrollBar_ov031_02290cf4->dragStartThumbOffset_18_ = gScrollBar_ov031_02290cf4->thumbOffset_1a_;
 				gScrollBar_ov031_02290cf4->unknown_1c_ = 1;
 			}

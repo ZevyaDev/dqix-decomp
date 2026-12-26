@@ -17,7 +17,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov017_021c8588 {
     unsigned int unknown_0_0_ : 30;
-    unsigned int unknown_3_6_ : 1;
+    unsigned int isInBackLine_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
 };
 
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov017_021c8588(int arg0, signed char* arg1, GameState* 
         signed char var7 = *(var1 + var2 + 4);
         if (var6 >= 0) *(int*)((char*)var5 + Enum_ov017_021c8588_2380) = var6;
         if (var7 < 0) continue;
-        ((Struct_ov017_021c8588*)((char*)var5 + 0x78))->unknown_3_6_ = (unsigned short)var7;
+        ((Struct_ov017_021c8588*)((char*)var5 + 0x78))->isInBackLine_3_6_ = (unsigned short)var7;
     }
 
     if (*((unsigned char*)var3 + 3) != 0 && var0 != 0) {

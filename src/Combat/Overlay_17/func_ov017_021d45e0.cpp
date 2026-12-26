@@ -8,7 +8,7 @@ struct Struct_ov017_021d45e0 {
     unsigned char unknown_1_;
     unsigned short id_2_;
     unsigned char unknown_4_[14];
-    Struct_ov017_021c8f3c_3 unknown_12_;
+    Struct_ov017_021c8f3c_3 placement_12_;
 };
 
 extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(Struct_ov017_021d45e0* pendingFieldMonsterSpawns, Struct_ov017_021d45e0* pendingFieldMonsterSpawn);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov01
         }
     }
     if (var0 != NULL) {
-        CopyFieldMonsterPlacement_ov017_021c90f8(&var0->unknown_12_, arg1);
+        CopyFieldMonsterPlacement_ov017_021c90f8(&var0->placement_12_, arg1);
         var0->id_2_ = arg1->fieldMonsterId_0_;
         var0->flags_0_ |= 0x2;
         SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var0);
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov01
     if (var1 == NULL) {
         return;
     }
-    CopyFieldMonsterPlacement_ov017_021c90f8(&var1->unknown_12_, arg1);
+    CopyFieldMonsterPlacement_ov017_021c90f8(&var1->placement_12_, arg1);
     var1->id_2_ = arg1->fieldMonsterId_0_;
     var1->flags_0_ |= 0x2;
     SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var1);
