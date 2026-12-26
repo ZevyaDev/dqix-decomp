@@ -3,8 +3,8 @@
 
 struct Struct_020e7918 { unsigned char unknown_0_, unknown_1_; };
 struct Struct_0203cbd8 {
-    char unknown_0_[0x50]; int unknown_50_, unknown_54_, unknown_58_, unknown_5c_, unknown_60_;
-    char unknown_64_[0x90 - 0x64]; int unknown_90_;
+    char unknown_0_[0x50]; int unknown_50_, unknown_54_, unknown_58_, unknown_5c_, angle_60_;
+    char unknown_64_[0x90 - 0x64]; int angleOffset_90_;
     unsigned char unknown_94_, unknown_95_;
 };
 struct Struct_0203ca24_2;
@@ -20,9 +20,9 @@ static inline Struct_020e7918* inline_0203cbd8_2(Struct_020e7918* arg0, int arg1
 
 // USA: func_0203cbd8
 extern "C" ARM void func_0203cbd8(Struct_0203cbd8* arg0, void* arg1) {
-    int var0 = arg0->unknown_60_ - GetCameraYaw_0202e7f0(arg1);
+    int var0 = arg0->angle_60_ - GetCameraYaw_0202e7f0(arg1);
     int var1 = arg0->unknown_50_ & 8;
-    if (var1) var0 += arg0->unknown_90_;
+    if (var1) var0 += arg0->angleOffset_90_;
     while (var0 < 0) var0 += 0x6488;
     while (var0 >= 0x6488) var0 -= 0x6488;
     Struct_020e7918* var2;

@@ -34,7 +34,7 @@ struct Struct_ov004_021707e8_8 {
     unsigned char unknown_4_;
     char unknown_5_[0xf];
 #endif
-    Struct_ov004_02162dd8_2* unknown_14_;
+    Struct_ov004_02162dd8_2* pVocationStats_14_;
 };
 
 extern Struct_ov004_021707e8_8 data_ov004_021707e8;
@@ -72,10 +72,10 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
     GameState* var0 = GameState::GetInstance();
     unsigned char var1[4];
     int var2 = GetPartyOrder_020114ec((char*)var0, var1);
-    data_ov004_021707e8.unknown_14_ = 0;
-    data_ov004_021707e8.unknown_14_ = (Struct_ov004_02162dd8_2*)func_ov011_021845f8(arg0, 4)->allocator_4_.Allocate(0x480);
-    if (data_ov004_021707e8.unknown_14_ != 0) {
-        memset(data_ov004_021707e8.unknown_14_, 0, 0x480);
+    data_ov004_021707e8.pVocationStats_14_ = 0;
+    data_ov004_021707e8.pVocationStats_14_ = (Struct_ov004_02162dd8_2*)func_ov011_021845f8(arg0, 4)->allocator_4_.Allocate(0x480);
+    if (data_ov004_021707e8.pVocationStats_14_ != 0) {
+        memset(data_ov004_021707e8.pVocationStats_14_, 0, 0x480);
         BackgroundLoader::AddLockGlobal();
         for (int var3 = 0; var3 < var2; var3++) {
             for (int var4 = 1; var4 < 13; var4++) {
@@ -90,7 +90,7 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
                             unsigned char* var9 = (unsigned char*)func_02053c6c((unsigned char*)var8);
                             if (var9 != 0) {
                                 func_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + data_ov004_02170854[var4] * 2 + 0x16c));
-                                Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(data_ov004_02170854[var4], data_ov004_021707e8.unknown_14_, var1[var3]);
+                                Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(data_ov004_02170854[var4], data_ov004_021707e8.pVocationStats_14_, var1[var3]);
                                 var10->unknown_0_[0].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_);
                                 var10->unknown_0_[0].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;
                                 var10->unknown_0_[0].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;

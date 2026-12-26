@@ -7,11 +7,11 @@ extern unsigned short gSpriteTextureSizes_020e79d8[];
 struct Struct_0203f98c {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short widthSizeIndex_4_;
+    unsigned short heightSizeIndex_6_;
 
-    unsigned short inline_0203f98c() const { SDK_NULL_ASSERT(this); return unknown_4_; }
-    unsigned short inline_0203f98c_2() const { SDK_NULL_ASSERT(this); return unknown_6_; }
+    unsigned short inline_0203f98c() const { SDK_NULL_ASSERT(this); return widthSizeIndex_4_; }
+    unsigned short inline_0203f98c_2() const { SDK_NULL_ASSERT(this); return heightSizeIndex_6_; }
 };
 
 struct Struct_0203f98c_2 {

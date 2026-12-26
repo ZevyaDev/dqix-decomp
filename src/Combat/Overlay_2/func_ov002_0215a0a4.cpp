@@ -68,8 +68,8 @@ struct Struct_ov002_0215a0a4_2 {
 };
 struct Struct_ov002_0215a0a4_3 {
     unsigned char unknown_0_[2];
-    signed char unknown_2_;
-    unsigned char unknown_3_;
+    signed char memberIndex_2_;
+    unsigned char targetCount_3_;
     signed char unknown_4_[4];
     Struct_ov002_0215a0a4_2 unknown_8_[4];
 };
@@ -127,11 +127,11 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
     InitNoun_020e46c4(arg0->unknown_8_);
     InitNoun_020e46c4(arg0->unknown_14_);
 #endif
-    var3 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg1->unknown_2_);
+    var3 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg1->memberIndex_2_);
     if (var3) {
         SetMessageString_02046574(var8, 0, var3->baseStats_->unk);
 #if !defined(jpn)
-        InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, arg1->unknown_2_);
+        InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, arg1->memberIndex_2_);
         var8->unknown_0_ = arg0->unknown_8_;
 #endif
     }
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
         var1 = 0x232c;
         var10 = 0;
         var6 = arg1->unknown_4_;
-        while (var10 < arg1->unknown_3_) {
+        while (var10 < arg1->targetCount_3_) {
             int var13 = var4[var10].unknown_0_ == 3 ? var1 : 0x233a;
             if (var13 >= 0) {
 #if defined(jpn)

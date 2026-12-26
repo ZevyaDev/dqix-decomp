@@ -23,14 +23,14 @@ struct Struct_ov027_021dd940_7 {
     unsigned char nextSequenceNumber_29_;
     unsigned char unknown_2a_[0x40 - 0x2a];
     unsigned int unknown_40_;
-    unsigned char unknown_44_0_:2;
+    unsigned char packetKind_44_0_:2;
     unsigned char unknown_44_2_:6;
     unsigned char unknown_45_;
     unsigned char consoleListRevision_46_;
     unsigned char sequenceNumber_47_;
     unsigned short checksum_48_;
     unsigned char chunkIndex_4a_;
-    unsigned char unknown_4b_;
+    unsigned char chunkCount_4b_;
     unsigned char chunkSize_4c_;
 };
 
@@ -57,8 +57,8 @@ extern "C" ARM int func_ov027_021dafc0(int arg0, unsigned short arg1, int arg2) 
     Memcpy16Bit_020ca3b8((int)gMultibootHostInfoSender_ov027_021dd940.pChunkData_20_, (int)&data_ov027_021dd98e, gMultibootHostInfoSender_ov027_021dd940.chunkSize_4c_);
 
     gMultibootHostInfoSender_ov027_021dd940.chunkIndex_4a_ = gMultibootHostInfoSender_ov027_021dd940.chunkIndex_27_;
-    gMultibootHostInfoSender_ov027_021dd940.unknown_4b_ = gMultibootHostInfoSender_ov027_021dd940.chunkCount_28_;
-    gMultibootHostInfoSender_ov027_021dd940.unknown_44_0_ = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_[0x4b2];
+    gMultibootHostInfoSender_ov027_021dd940.chunkCount_4b_ = gMultibootHostInfoSender_ov027_021dd940.chunkCount_28_;
+    gMultibootHostInfoSender_ov027_021dd940.packetKind_44_0_ = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_[0x4b2];
     gMultibootHostInfoSender_ov027_021dd940.unknown_45_ = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_[0x4b3];
     gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_46_ = gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_26_;
     gMultibootHostInfoSender_ov027_021dd940.unknown_40_ = *(unsigned int*)(gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_ + 0x4b8);

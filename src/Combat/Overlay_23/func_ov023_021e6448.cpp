@@ -8,8 +8,8 @@ struct MenuCursor_0205bcdc;
 
 struct Struct_ov023_021e6448 {
     char unknown_0_[0xa8];
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     short unknown_ac_;
     short unknown_ae_;
 };
@@ -67,8 +67,8 @@ extern "C" ARM int func_ov023_021e6448(Struct_ov023_021e6448_4* arg0) {
         if (var2 != NULL) {
             short var3 = var2->unknown_ac_;
             short var4 = var2->unknown_ae_;
-            short var5 = var2->unknown_aa_;
-            var3 += var2->unknown_a8_;
+            short var5 = var2->height_aa_;
+            var3 += var2->width_a8_;
             var4 += var5;
             var4 <<= 3;
             if (var4 - 16 <= var1 && var1 < var4) {

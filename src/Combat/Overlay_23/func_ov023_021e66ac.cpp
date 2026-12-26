@@ -47,13 +47,13 @@ struct Struct_ov023_021e66ac_5 {
 
 struct Struct_ov023_021e66ac {
     unsigned char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 #if defined(jpn)
     unsigned char unknown_49d_[0x8b8 - 0x49d];
 #else
     unsigned char unknown1_49d_[0x950 - 0x49d];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov023_021e66ac_2 {
@@ -78,13 +78,13 @@ extern "C" ARM void func_ov023_021e66ac(void* arg0) {
     } else if (var2->unknown_3_6_) {
         func_0202ae18();
         Struct_ov023_021e66ac_2* var4 = (Struct_ov023_021e66ac_2*)var1->GetProtagonist();
-        int var5 = var4->unknown_150_->unknown_950_;
+        int var5 = var4->unknown_150_->vocation_950_;
         if (GetStoryChapter_0201079c((char*)var1) == 1) {
             var5 = 13;
         }
         int var6 = 0x50dc;
 #if !defined(jpn)
-        if (var4->unknown_150_->unknown_49c_0_ == 1) {
+        if (var4->unknown_150_->gender_49c_0_ == 1) {
             var6 += 0x32;
         }
 #endif

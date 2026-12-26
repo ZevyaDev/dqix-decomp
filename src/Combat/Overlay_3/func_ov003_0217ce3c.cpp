@@ -18,7 +18,7 @@ extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 
 struct Struct_ov003_0217fbc8 { unsigned int unknown_0_[10]; };
 extern struct Struct_ov003_0217fbc8 gRoomSelectStateHandlers_ov003_0217fbc8;
-struct Struct_020e6d5c_19 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_020e6d5c_19 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_19 gNullMemberFunctionPointer_020e6d5c;
 struct Struct_ov003_0217ce3c_2 { unsigned int unknown_0_; unsigned int unknown_4_; };
 
@@ -47,8 +47,8 @@ extern "C" ARM int func_ov003_0217ce3c(struct Struct_ov003_0217ce3c_3* arg0) {
     struct Struct_ov003_0217fbc8 var2;
     var2 = gRoomSelectStateHandlers_ov003_0217fbc8;
     struct Struct_020e6d5c_19* var3 = &gNullMemberFunctionPointer_020e6d5c;
-    unsigned int var4 = var3->unknown_4_;
-    unsigned int var5 = var3->unknown_0_;
+    unsigned int var4 = var3->thisAdjustment_4_;
+    unsigned int var5 = var3->handlerAddress_0_;
     ((struct Struct_ov003_0217ce3c_2*)&var2)[4].unknown_4_ = var4;
     ((struct Struct_ov003_0217ce3c_2*)&var2)[4].unknown_0_ = var5;
 

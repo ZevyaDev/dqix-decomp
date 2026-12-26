@@ -2,9 +2,9 @@
 
 struct Struct_0207cb38 {
     char unknown_0_[0xbd0];
-    short* unknown_bd0_[8];      // 0xbd0
-    signed char* unknown_bf0_[8]; // 0xbf0
-    short unknown_c10_[8];            // 0xc10
+    short* pItemIds_bd0_[8];      // 0xbd0
+    signed char* pCounts_bf0_[8]; // 0xbf0
+    short capacities_c10_[8];            // 0xc10
     unsigned char unknown_c20_[8];      // 0xc20
 };
 
@@ -31,12 +31,12 @@ extern "C" ARM int func_0207cb38(struct Struct_0207cb38* arg0, int arg1, int arg
     if (var0 == -1) {
         return 0;
     }
-    var2 = arg0->unknown_c10_[var0];
+    var2 = arg0->capacities_c10_[var0];
     if (arg1 < 0 || arg1 >= var2) {
         return 0;
     }
-    var3 = arg0->unknown_bf0_[var0];
-    var4 = arg0->unknown_bd0_[var0];
+    var3 = arg0->pCounts_bf0_[var0];
+    var4 = arg0->pItemIds_bd0_[var0];
     var4[arg1] = arg3;
     var3[arg1] = arg4;
     return 1;

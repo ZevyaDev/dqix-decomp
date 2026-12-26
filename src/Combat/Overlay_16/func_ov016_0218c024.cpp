@@ -63,9 +63,9 @@ struct Struct_ov016_0218c04c {
 #else
 	unsigned char unknown_10_;
 	char unknown_11_;
-	short unknown_12_;
+	short musicIndex_12_;
 #endif
-	unsigned int unknown_14_;
+	unsigned int musicDelayMs_14_;
 };
 
 #if defined(jpn)
@@ -201,14 +201,14 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 			if (gIsMovieMusicStarted_ov016_0219d0d0 == 0) {
 				Struct_ov016_0218c04c* var22 = gPlayingMovieEntry_ov016_0219d0f4;
 				unsigned long long var23 = (GetCurrentTimestamp() << 6) / 0x82ea;
-				if (gMovieStartTime_ov016_0219d100 + var22->unknown_14_ <= var23) {
+				if (gMovieStartTime_ov016_0219d100 + var22->musicDelayMs_14_ <= var23) {
 #if defined(jpn)
 					PlayStream_0203ad14(&gMusicManager_02109bf4, var22->unknown_10_, 0, 0);
 #else
 					if (var22->unknown_10_ != 0) {
-						PlayStream_0203ad14(&gMusicManager_02109bf4, var22->unknown_12_, 0, 0);
+						PlayStream_0203ad14(&gMusicManager_02109bf4, var22->musicIndex_12_, 0, 0);
 					} else {
-						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)var22->unknown_12_, &data_ov016_0219d0cc);
+						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)var22->musicIndex_12_, &data_ov016_0219d0cc);
 					}
 #endif
 					UpdateSound_020bbd9c();
@@ -413,7 +413,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 			UpdateSound_020bbd9c();
 		}
 #else
-		if (gPlayingMovieEntry_ov016_0219d0f4->unknown_12_ > -1) {
+		if (gPlayingMovieEntry_ov016_0219d0f4->musicIndex_12_ > -1) {
 			if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			} else {

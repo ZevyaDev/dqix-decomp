@@ -44,11 +44,11 @@ extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* par
 
 struct Struct_02078398 : Object3D {
     char unknown_ac_[0x6];
-    unsigned short unknown_b2_;
+    unsigned short moveSpeed_b2_;
     char unknown_b4_[0xa4];
-    Vector3fix unknown_158_;
+    Vector3fix targetPosition_158_;
     char unknown_164_[0x14];
-    short unknown_178_;
+    short fadeOutEffectId_178_;
 };
 
 // USA: func_02078398
@@ -63,16 +63,16 @@ extern "C" ARM void func_02078398(struct Struct_02078398* arg0) {
         int* var0 = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)arg0);
         Vector3fix var1 = arg0->position_;
         var1.y = 0;
-        if (Vector3fix_Distance(&var1, &arg0->unknown_158_) < 0x2000 || var0 != 0) {
-            arg0->unknown_b2_ = 0;
+        if (Vector3fix_Distance(&var1, &arg0->targetPosition_158_) < 0x2000 || var0 != 0) {
+            arg0->moveSpeed_b2_ = 0;
             arg0->TransitionInheritedAlpha(0, 0x7d);
-            if (arg0->unknown_178_ > 0) {
+            if (arg0->fadeOutEffectId_178_ > 0) {
                 void* var2 = GetEffectManager_02057924();
                 struct EffectParams_02078398_2 var3;
                 InitEffectParams_02078484(&var3);
                 var3.unknown_2c_ = arg0->position_;
                 var3.unknown_44_ = arg0->GetScale();
-                PlayEffect_02057fb4(var2, (int)arg0->unknown_178_, &var3);
+                PlayEffect_02057fb4(var2, (int)arg0->fadeOutEffectId_178_, &var3);
             }
         }
     }

@@ -22,12 +22,12 @@ struct Struct_ov003_0216bcfc_2 {
     char unknown_2c_[0x868 - 0x2c];
 #else
     char unknown1_0_[0x5c];
-    char *unknown_5c_;
+    char *pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
 #endif
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
 struct Struct_ov003_0216bcfc_3 {
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
 #if defined(jpn)
         memset(var3->unknown_28_, 0, 0x800);
 #else
-        memset(var3->unknown_5c_, 0, 0x960);
+        memset(var3->pTextBuffer_5c_, 0, 0x960);
 #endif
         void *var4 = AllocateRoundedSize_02012d88((AllocatorUnion *) &gMainHeap_02114e20, 0x8000);
         VectorizedMemset(var4, 0, 0x8000);
@@ -170,12 +170,12 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         var1->RemoveTask(arg0->loadTaskId_c_);
         arg0->loadTaskId_c_ = -1;
         func_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
-        var0->unknown_998_ = 1;
+        var0->isOpen_998_ = 1;
         arg0->step_6_     = 0;
         arg0->state_4_    = 2;
         arg0->step_6_     = 0;
     }
-    if (arg0->step_6_ == 0xc8 && var0->unknown_9a0_ == 0) {
+    if (arg0->step_6_ == 0xc8 && var0->messageState_9a0_ == 0) {
         func_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
         arg0->step_6_  = 0;
         arg0->state_4_ = 2;

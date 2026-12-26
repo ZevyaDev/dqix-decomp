@@ -12,7 +12,7 @@ struct Struct_ov001_02158828 {
     int unknown_20_;
     int unknown_24_;
     char unknown_28_[0x20];
-    void* unknown_48_;
+    void* pNextCommand_48_;
 };
 
 extern "C" ARM void func_ov001_02158828(struct Struct_ov001_02158828* arg0);

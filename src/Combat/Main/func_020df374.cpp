@@ -13,12 +13,12 @@ struct Struct_020def98 {
 
 struct Struct_020df374 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 15;
+    unsigned short equipRecordCount_2_0_ : 15;
     unsigned short unknown_3_7_ : 1;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     int unknown_8_;
-    Struct_020def98* unknown_c_;
+    Struct_020def98* pItems_c_;
 };
 
 extern "C" void __clear(void*, unsigned int);
@@ -29,8 +29,8 @@ extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
     Struct_020df374* arg2, const unsigned char* arg3, short arg4,
     const unsigned char* arg5, short arg6) {
     if (!arg0 || !arg1 || !arg2 || ((!arg3 || !arg4) && (!arg5 || !arg6))) return 0;
-    Struct_020def98* var0 = arg1->unknown_c_;
-    Struct_020def98* var1 = arg2->unknown_c_;
+    Struct_020def98* var0 = arg1->pItems_c_;
+    Struct_020def98* var1 = arg2->pItems_c_;
     if (!var1) return 0;
     unsigned int var2 = 0;
     unsigned int var3[2];
@@ -57,20 +57,20 @@ extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
                 if (var1->unknown_0_) var10++;
             }
         }
-        var1 = arg2->unknown_c_;
+        var1 = arg2->pItems_c_;
         var0 = (Struct_020def98*)arg0->Allocate((var8 + var10) * 32);
         arg1->unknown_0_ = var8;
-        arg1->unknown_2_0_ = (unsigned short)var10;
-        arg1->unknown_c_ = var0;
+        arg1->equipRecordCount_2_0_ = (unsigned short)var10;
+        arg1->pItems_c_ = var0;
     }
     if (!var0) return 0;
     int var11;
     int var12;
     var8 = arg1->unknown_0_;
     arg1->unknown_4_ = var8;
-    arg1->unknown_6_ = arg1->unknown_2_0_;
+    arg1->unknown_6_ = arg1->equipRecordCount_2_0_;
     void* var13 = arg0 ? var0 + var8 : NULL;
-    arg1->unknown_2_0_ = 0;
+    arg1->equipRecordCount_2_0_ = 0;
     var12 = 0;
     var11 = 0;
     for (; var11 < var7; var11++, var1++) {

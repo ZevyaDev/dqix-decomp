@@ -32,10 +32,10 @@ struct Struct_ov017_021ca9bc_5 {
 struct Struct_ov017_021ca9bc_6 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     char unknown_2_[2];
-    struct Struct_ov017_021ca9bc_5 unknown_4_[1];
+    struct Struct_ov017_021ca9bc_5 enemyGroups_4_[1];
 };
 
 struct Struct_ov017_021ca9bc_7 {
@@ -106,8 +106,8 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
     struct Struct_ov017_021ca9bc_4* var1 = (struct Struct_ov017_021ca9bc_4*)func_ov017_021b8478(var0);
     void* var2 = func_0202ae24();
 
-    for (int var3 = 0; var3 < arg0->unknown_1_4_; var3++) {
-        struct Struct_ov017_021ca9bc_5* var4 = &arg0->unknown_4_[var3];
+    for (int var3 = 0; var3 < arg0->enemyGroupCount_1_4_; var3++) {
+        struct Struct_ov017_021ca9bc_5* var4 = &arg0->enemyGroups_4_[var3];
         struct Struct_ov017_021ca9bc_3 var5;
         for (int var6 = 0; var6 < var4->unknown_a_0_; var6++) {
             unsigned char var7 = var4->unknown_2_[var6];

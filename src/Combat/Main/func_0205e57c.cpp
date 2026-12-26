@@ -69,9 +69,9 @@ struct Struct_0205e57c_4 {
 
 struct Struct_0205e57c_5 {
     struct Struct_0205e57c_3 unknown_0_[0xc0];
-    struct Struct_0205e57c_4 unknown_1500_;
-    struct Struct_0205e57c_4 unknown_150c_;
-    struct Struct_0205e57c_4 unknown_1518_;
+    struct Struct_0205e57c_4 freeList_1500_;
+    struct Struct_0205e57c_4 outgoingList_150c_;
+    struct Struct_0205e57c_4 incomingList_1518_;
 };
 
 static int data_0210874c;
@@ -100,7 +100,7 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
     for (int var3 = 0; var3 < 5; var3++) {
         int var4;
         if (var1->unknown_10_[var3].kind_0_ != 0xff) continue;
-        struct Struct_0205e57c_3* var5 = arg0->unknown_150c_.unknown_0_;
+        struct Struct_0205e57c_3* var5 = arg0->outgoingList_150c_.unknown_0_;
         if (var5 == NULL) continue;
         if (var5->unknown_16_ & 1) {
             var4 = 1;
@@ -116,10 +116,10 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
             }
         }
         if (var5->unknown_16_ & 1) continue;
-        PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->unknown_150c_);
+        PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->outgoingList_150c_);
         CopyLocalWirelessPacket_0205e3ec(&var1->unknown_10_[var3], &var5->unknown_0_);
         var1->unknown_10_[var3].sequenceNumber_1_ = ++sSeq;
-        AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->unknown_1500_, (struct Struct_0205e18c_2*)var5);
+        AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->freeList_1500_, (struct Struct_0205e18c_2*)var5);
     }
 
     for (int var8 = 0; var8 < 4; var8++) {
@@ -132,11 +132,11 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
             GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
             if (var9->unknown_10_[var10].kind_0_ == 0xff) continue;
             if (!IsPacketKindAccepted_0205e830((struct Struct_0205e57c_6*)arg0, var9->unknown_10_[var10].kind_0_)) continue;
-            struct Struct_0205e57c_3* var11 = (struct Struct_0205e57c_3*)PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->unknown_1500_);
+            struct Struct_0205e57c_3* var11 = (struct Struct_0205e57c_3*)PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->freeList_1500_);
             if (var11 == NULL) continue;
             CopyLocalWirelessPacket_0205e3ec(&var11->unknown_0_, &var9->unknown_10_[var10]);
             var11->unknown_14_ = var8;
-            AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->unknown_1518_, (struct Struct_0205e18c_2*)var11);
+            AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->incomingList_1518_, (struct Struct_0205e18c_2*)var11);
             data_02108750 += 0x10;
         }
     }

@@ -25,9 +25,9 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
 struct Struct_ov003_02169594 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     char unknown_8_[0x3c - 0x8];
-    unsigned char unknown_3c_;
+    unsigned char hasColumnWrap_3c_;
     char unknown_3d_[0x50 - 0x3d];
 };
 
@@ -72,10 +72,10 @@ extern "C" ARM void func_ov003_02169594(struct Struct_ov003_02169594_2* arg0) {
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)inline_ov003_02169594(arg0, 1), var0, var1, 0);
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(arg0, 0), var2);
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(arg0, 1), var2);
-    inline_ov003_02169594(arg0, 0)->unknown_4_ = var3;
-    inline_ov003_02169594(arg0, 1)->unknown_4_ = var3;
+    inline_ov003_02169594(arg0, 0)->pageCount_4_ = var3;
+    inline_ov003_02169594(arg0, 1)->pageCount_4_ = var3;
     SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)inline_ov003_02169594(arg0, 0), var4);
     SetMenuCursorIndex_0205bb04(inline_ov003_02169594(arg0, 1), var4);
     struct Struct_ov003_02169594* var5 = inline_ov003_02169594(arg0, 1);
-    var5->unknown_3c_ = 0;
+    var5->hasColumnWrap_3c_ = 0;
 }

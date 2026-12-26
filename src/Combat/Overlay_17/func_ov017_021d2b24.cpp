@@ -31,7 +31,7 @@ struct Struct_ov017_021d2b24 {
 
 struct Struct_ov017_021d2b24_2 {
     char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
     char unknown_4_[Enum_ov017_021d2b24_255];
     unsigned char unknown_103_;
 };
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
     }
 
     struct Struct_ov017_021d2b24_2* var3 = *(struct Struct_ov017_021d2b24_2**)(var0 + 0x3000 + Enum_ov017_021d2b24_1844);
-    if (var3->unknown_3_ != 0 && var3->unknown_103_ != 0) {
+    if (var3->isRunning_3_ != 0 && var3->unknown_103_ != 0) {
         return;
     }
 

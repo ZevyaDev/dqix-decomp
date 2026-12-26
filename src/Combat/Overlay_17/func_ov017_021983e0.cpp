@@ -30,9 +30,9 @@ struct Struct_ov017_021983e0_2 {
 
 struct Struct_ov017_021983e0_3 {
     unsigned char unknown_0_[0x20];
-    short unknown_20_;
+    short facing_20_;
     unsigned char unknown_22_[0x70 - 0x22];
-    struct Struct_ov017_021983e0_3* unknown_70_;
+    struct Struct_ov017_021983e0_3* pNext_70_;
 };
 
 struct Struct_ov017_021983e0 {
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov017_021983e0(unsigned char* arg0) {
             struct Struct_ov017_021983e0_3* var4 = (struct Struct_ov017_021983e0_3*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)var1 + Enum_ov017_021983e0_108, 5);
             while (var4 != NULL) {
                 if (IsInsideZoneFeature_02094b9c(var4, &var3) != 0) {
-                    int var5 = (short)fix32ReduceAngle0To2Pi(var4->unknown_20_ + 0x3244);
+                    int var5 = (short)fix32ReduceAngle0To2Pi(var4->facing_20_ + 0x3244);
                     ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var5, 0xccc, 0x800 - 0xccc, 0);
                     struct Struct_ov017_021983e0 var6;
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var6);
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov017_021983e0(unsigned char* arg0) {
                     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var6);
                     return;
                 }
-                var4 = var4->unknown_70_;
+                var4 = var4->pNext_70_;
             }
         }
     }

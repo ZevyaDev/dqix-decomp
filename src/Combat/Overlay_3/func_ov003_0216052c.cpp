@@ -37,21 +37,21 @@ extern short gWirelessEntryTextIds_ov003_0217f448[3][2];
 
 struct Struct_ov003_0216052c_2 {
     char unknown_0_[Enum_ov003_0216052c_804];
-    struct MenuLayout_0207fdcc_2* unknown_324_;
+    struct MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_0216052c_1124 - Enum_ov003_0216052c_808];
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
 };
 
 // USA: func_ov003_0216052c
 extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
-    if (arg0->unknown_324_ == NULL) {
+    if (arg0->pMenuLayout_324_ == NULL) {
         return;
     }
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
         return;
     }
-    struct MenuLayout_0207fdcc_2* var0 = arg0->unknown_324_;
-    if (!(arg0->unknown_464_ & 0x10000)) {
+    struct MenuLayout_0207fdcc_2* var0 = arg0->pMenuLayout_324_;
+    if (!(arg0->flags_464_ & 0x10000)) {
         return;
     }
     struct Struct_ov003_0216052c var1 = data_ov003_0217f3ec.unknown_28_;
