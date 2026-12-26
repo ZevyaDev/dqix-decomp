@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02222b0c_4 {
     union {
-        unsigned long unknown1_0_;
+        unsigned long attributes_0_;
         struct { unsigned short unknown_0_; unsigned short unknown_2_; };
         struct {
             unsigned long unknown_0_0_ : 8;
@@ -23,7 +23,7 @@ struct Struct_ov031_02222b0c_4 {
         };
     };
     union {
-        struct { unsigned short unknown_4_; unsigned short unknown_6_; };
+        struct { unsigned short tileAttributes_4_; unsigned short unknown_6_; };
         unsigned long unknown1_4_;
         struct {
             unsigned long unknown_4_0_ : 10;
@@ -44,13 +44,13 @@ enum Enum_ov031_02223c08 {
 };
 static inline void inline_ov031_02223c08(Struct_ov031_02222b0c_4* arg0, Enum_ov031_02223c08 arg1, int arg2) {
     if (arg1 != Enum_ov031_02223c08_256 && arg1 != Enum_ov031_02223c08_768) {
-        arg0->unknown1_0_ = (arg0->unknown1_0_ & 0xc1fffcff) | arg1;
+        arg0->attributes_0_ = (arg0->attributes_0_ & 0xc1fffcff) | arg1;
     } else {
-        arg0->unknown1_0_ = (arg0->unknown1_0_ & 0xc1fffcff) | arg1 | (arg2 << 25);
+        arg0->attributes_0_ = (arg0->attributes_0_ & 0xc1fffcff) | arg1 | (arg2 << 25);
     }
 }
 static inline void inline_ov031_02223c08_2(Struct_ov031_02222b0c_4* arg0, int arg1) {
-    arg0->unknown_4_ = (unsigned short)((arg0->unknown_4_ & ~0xc00) | (arg1 << 10));
+    arg0->tileAttributes_4_ = (unsigned short)((arg0->tileAttributes_4_ & ~0xc00) | (arg1 << 10));
 }
 struct OAMAllocation_ov031_02222ce4;
 struct Struct_ov031_02222b0c_3;

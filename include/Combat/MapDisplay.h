@@ -79,7 +79,7 @@ struct Struct_02020554 {
     unsigned char unknown_558_[4];
     unsigned char isRedrawPending_55c_;
     unsigned char panelUpdateMask_55d_;
-    unsigned char unknown_55e_;
+    unsigned char panelRedrawMask_55e_;
     unsigned char unknown_55f_;
     int unknown_560_[4];
     unsigned char unknown_570_[4];
@@ -106,7 +106,7 @@ struct Struct_02020554 {
     unsigned char hasTreasureMapImage_768_;
     unsigned char unknown_769_[3];
     int unknown_76c_;
-    int unknown_770_;
+    int pBaseCharacterData_770_;
     int unknown_774_;
     unsigned char unknown_778_;
     unsigned char hasLoadedTreasureMarkers_779_;
@@ -127,7 +127,7 @@ struct Struct_02020554 {
     unsigned char isLoading_9c3_;
     unsigned char isSubScreenFadeInPending_9c4_;
     unsigned char isMinimapLoadPending_9c5_;
-    unsigned char unknown_9c6_;
+    unsigned char isSubScreenFadeInHeld_9c6_;
     unsigned char isMapLoadFailed_9c7_;
     unsigned char subScreenFadeInDelay_9c8_;
     unsigned char unknown_9c9_[3];

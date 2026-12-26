@@ -38,7 +38,7 @@ struct Struct_ov000_021759f4_3 {
 #else
     char unknown1_0_[0x950];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov000_021759f4_4 {
@@ -47,7 +47,7 @@ struct Struct_ov000_021759f4_4 {
 #else
     char unknown1_0_[0x150];
 #endif
-    struct Struct_ov000_021759f4_3* unknown_150_;
+    struct Struct_ov000_021759f4_3* pPartyMemberData_150_;
 };
 
 struct Struct_ov000_021759f4_5 {
@@ -118,7 +118,7 @@ extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
         if (var8 == NULL) {
             break;
         }
-        int var9 = ((struct Struct_ov000_021759f4_4*)var8)->unknown_150_->unknown_950_;
+        int var9 = ((struct Struct_ov000_021759f4_4*)var8)->pPartyMemberData_150_->vocation_950_;
         unsigned short var10 = gVocationCoupDeGraceActionIds_ov000_02183444[var9];
         if (var10 != var7->unknown_26_) {
             break;

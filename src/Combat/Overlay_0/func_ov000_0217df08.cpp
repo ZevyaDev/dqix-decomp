@@ -9,7 +9,7 @@ struct Struct_ov000_0217df08 { char* unknown_0_; char* unknown_4_; unsigned int 
 
 struct Struct_ov000_0217df08_2 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_0_ : 7;
+    unsigned short level_a_0_ : 7;
     unsigned short unknown_a_7_ : 9;
 };
 
@@ -20,7 +20,7 @@ struct Struct_ov000_0217df08_6 {
 
 struct Struct_ov000_0217df08_7 {
     char unknown_0_[0xc];
-    short unknown_c_;
+    short currHP_c_;
 };
 
 struct Struct_ov000_0217df08_8 {
@@ -171,8 +171,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_5* arg0, int arg1,
                         if (var15 == 0) {
                             return;
                         }
-                        if (var8 < var15->unknown_a_0_) {
-                            var8 = var15->unknown_a_0_;
+                        if (var8 < var15->level_a_0_) {
+                            var8 = var15->level_a_0_;
                             var9 = var16->unknown_14c_;
                         }
                     }
@@ -272,7 +272,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                     if (var30 != 0) {
                         var27++;
                         if (!IsPanelMemberDead_ov000_02171a60(var30)) {
-                            if (var30->unknown_c_ != 0) {
+                            if (var30->currHP_c_ != 0) {
                                 var28++;
                             }
                         }
@@ -301,10 +301,10 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                         if (var42 == 0) {
                             return;
                         }
-                        if (var37 < var42->unknown_a_0_) {
+                        if (var37 < var42->level_a_0_) {
                             InitEnemyNoun_020e4ce8(&var32, var43, 1);
                             InitEnemyNoun_020e4ce8(&var33, var43, 0);
-                            var37 = var42->unknown_a_0_;
+                            var37 = var42->level_a_0_;
                         }
                     }
                 }

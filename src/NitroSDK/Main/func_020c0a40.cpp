@@ -7,8 +7,8 @@
 
 struct Struct_020c08ec {
     unsigned int unknown_0_[5];
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
+    unsigned int bitCountLow_14_;
+    unsigned int bitCountHigh_18_;
     int unknown_1c_;
     unsigned char unknown_20_[0x40];
 };
@@ -55,13 +55,13 @@ extern "C" ARM void func_020c0a40(Struct_020c08ec* arg0, unsigned char* arg1) {
         } while (var1 < 0xe);
     }
 
-    unsigned int var4 = arg0->unknown_14_;
+    unsigned int var4 = arg0->bitCountLow_14_;
     var3[0x3f] = (unsigned char)var4;
     var3[0x3e] = (unsigned char)(var4 >> 8);
     var3[0x3d] = (unsigned char)(var4 >> 16);
     var3[0x3c] = (unsigned char)(var4 >> 24);
 
-    unsigned int var5 = arg0->unknown_18_;
+    unsigned int var5 = arg0->bitCountHigh_18_;
     var3[0x3b] = (unsigned char)var5;
     var3[0x3a] = (unsigned char)(var5 >> 8);
     var3[0x39] = (unsigned char)(var5 >> 16);

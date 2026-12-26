@@ -15,9 +15,9 @@ typedef void (*Type_01ff8300_3)(unsigned long result, void* arg);
 struct Struct_020ce308
 {
     int unknown_0_;
-    Type_01ff8300_3 unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
+    Type_01ff8300_3 callback_4_;
+    void* pCallbackUserdata_8_;
+    void* pResult_c_;
 };
 
 struct Struct_021117ec_5
@@ -55,8 +55,8 @@ extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned
     switch (var0)
     {
     case COMMAND_UTILITY:
-        if (gPowerControl_021117ec.unknown_1c_.unknown_c_)
-            *(unsigned short*)gPowerControl_021117ec.unknown_1c_.unknown_c_ = var1;
+        if (gPowerControl_021117ec.unknown_1c_.pResult_c_)
+            *(unsigned short*)gPowerControl_021117ec.unknown_1c_.pResult_c_ = var1;
         var1 = PM_SUCCESS;
         break;
     case COMMAND_SYNC:

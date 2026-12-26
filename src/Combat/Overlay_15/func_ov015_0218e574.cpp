@@ -4,7 +4,7 @@
 
 struct Struct_ov015_0218e574 {
     char unknown_0_[0x24];
-    void* unknown_24_;
+    void* pModelObjects_24_;
     char unknown_28_[0x12];
     unsigned char unknown_3a_;
 };
@@ -22,5 +22,5 @@ extern "C" ARM void func_ov015_0218e574(struct Struct_ov015_0218e574* arg0) {
     if (var0 == 0) {
         return;
     }
-    ((Object3D*)arg0->unknown_24_)->AdvanceEffects();
+    ((Object3D*)arg0->pModelObjects_24_)->AdvanceEffects();
 }

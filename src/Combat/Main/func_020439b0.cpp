@@ -71,7 +71,7 @@ enum { Enum_020439b0_52 = 0x34, Enum_020439b0_324 = 0x144, Enum_020439b0_332 = 0
        Enum_020439b0_6603 = 0x19cb, Enum_020439b0_6498 = 0x1962 };
 #endif
 
-struct Struct_020439b0_9 { short unknown_0_[0x400]; short unknown_800_[0x400]; };
+struct Struct_020439b0_9 { short unknown_0_[0x400]; short bg3Screen_800_[0x400]; };
 extern void* data_02107800;
 #if defined(jpn)
 #define TILE_MAP_BUFFER (*(void**)((char*)&data_02107800 + 0x30))
@@ -203,12 +203,12 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                     Struct_020439b0_9* var26 = (Struct_020439b0_9*)TILE_MAP_BUFFER;
                     unsigned short i;
                     for (i = 0; i < 0x100; i++) {
-                        var26->unknown_800_[i] = 0;
+                        var26->bg3Screen_800_[i] = 0;
                     }
                     for (unsigned short tile = 0x100; tile < 0x300; tile++) {
-                        var26->unknown_800_[tile] = (short)tile;
+                        var26->bg3Screen_800_[tile] = (short)tile;
                     }
-                    StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, var26->unknown_800_, 0, 0x800, 1, 0);
+                    StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, var26->bg3Screen_800_, 0, 0x800, 1, 0);
                 }
             }
 

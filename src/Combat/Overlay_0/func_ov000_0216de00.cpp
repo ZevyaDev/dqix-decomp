@@ -15,7 +15,7 @@ extern Vector3i gBattleCameraTarget_ov000_0218328c;
 
 struct Struct_ov000_0216de00 {
     char unknown_0_[0x10];
-    Vector3i unknown_10_;
+    Vector3i target_10_;
 };
 
 // USA: func_ov000_0216de00
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov000_0216de00(struct Struct_ov000_0216de00* arg0, int 
     var8[0] = 0x3244;
     var8[1] = 0;
     var8[2] = 0x1000;
-    arg0->unknown_10_ = var7;
+    arg0->target_10_ = var7;
     SetCameraOrbitFromArray_0202e694(arg0, var8);
 }
 

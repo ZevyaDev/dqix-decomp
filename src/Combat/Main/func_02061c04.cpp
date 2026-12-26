@@ -143,7 +143,7 @@ extern "C" void func_0206e348(unsigned char*, int, int);
 
 struct Struct_02061c04_17 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; unsigned short unknown_c_[8]; };
 
-struct Struct_02061c04_18 { unsigned short unknown_0_0_ : 4; unsigned short unknown_0_4_ : 12; };
+struct Struct_02061c04_18 { unsigned short unknown_0_0_ : 4; unsigned short flags_0_4_ : 12; };
 
 extern "C" void func_020732cc(int arg0);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
@@ -356,8 +356,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                 *((unsigned char *)var32 + 0x2d) == action->unknown_6_ &&
                 *(short *)((char *)var32 + 0x20) == (short)action->unknown_2_) {
                 Struct_02061c04_18 *var33 = (Struct_02061c04_18 *)((char *)var32 + 0x2e);
-                if (!(var33->unknown_0_4_ & 1))
-                    var33->unknown_0_4_ |= 4;
+                if (!(var33->flags_0_4_ & 1))
+                    var33->flags_0_4_ |= 4;
             }
             var32 = *(void **)((char *)var32 + 0x70);
         }
@@ -609,7 +609,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                 *((unsigned char *)var60 + 0x2d) == action->unknown_6_ &&
                 *(short *)((char *)var60 + 0x20) == (short)action->unknown_2_) {
                 Struct_02061c04_18 *var61 = (Struct_02061c04_18 *)((char *)var60 + 0x2e);
-                var61->unknown_0_4_ &= ~4;
+                var61->flags_0_4_ &= ~4;
             }
             var60 = *(void **)((char *)var60 + 0x70);
         }

@@ -2,9 +2,9 @@
 
 struct Struct_020b1d48_2 {
     int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    unsigned char unknown_c_;
+    int widthInTiles_4_;
+    int heightInTiles_8_;
+    unsigned char bitsPerPixel_c_;
     unsigned char unknown_d_[3];
     int unknown_10_;
     void* unknown_14_;

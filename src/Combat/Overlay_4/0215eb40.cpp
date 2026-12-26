@@ -22,7 +22,7 @@ struct Struct_ov004_02170b90 {
 };
 
 struct Struct_0209a348 { void* pEntries_0_; void* unknown_4_; };
-struct SkillTable_0200f3a4_8 { int unknown_0_; int unknown_4_; };
+struct SkillTable_0200f3a4_8 { int unknown_0_; int count_4_; };
 struct Struct_0209a670 { char unknown_0_[4]; int unknown_4_; };
 
 struct Struct_ov004_0215eb40_4 {

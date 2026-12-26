@@ -122,14 +122,14 @@ struct Struct_ov008_02184a4c_8 { char unknown_0_[0x28]; };
 struct Struct_ov008_02184a4c_9 {
     char unknown_0_[0x3c];
     void* pSpriteList_3c_;
-    struct Struct_ov008_02184a4c_8* unknown_40_;
+    struct Struct_ov008_02184a4c_8* pMetatiles_40_;
     char unknown_44_[0x4c - 0x44];
-    short unknown_4c_;
+    short metatileCount_4c_;
     char unknown_4e_[2];
     unsigned char isSubScreen_50_;
     void inline_ov008_02184a4c_6(struct Struct_ov008_02184a4c_8* arg0, int arg1) {
-        unknown_40_ = arg0;
-        unknown_4c_ = arg1;
+        pMetatiles_40_ = arg0;
+        metatileCount_4c_ = arg1;
     }
 };
 

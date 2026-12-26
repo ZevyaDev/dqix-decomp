@@ -11,8 +11,8 @@ extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, void*, int, i
 extern "C" void func_ov031_0220e258(void*);
 
 struct Struct_ov031_0220dc40 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
 };
 
 struct Struct_ov031_0220dc40_2 {
@@ -32,9 +32,9 @@ extern Struct_ov031_0220dc40_2* gAccessPointConnection_ov031_0224e53c;
 // USA: func_ov031_0220dc40
 extern "C" ARM void func_ov031_0220dc40(Struct_ov031_0220dc40* arg0) {
     int var0 = 0x14;
-    switch (arg0->unknown_2_) {
+    switch (arg0->result_2_) {
     case 0:
-        switch (arg0->unknown_0_) {
+        switch (arg0->commandId_0_) {
         case 3:
             var0 = func_020d4efc((int)func_ov031_0220dc40);
             break;

@@ -21,9 +21,9 @@ struct Struct_ov015_0218b828_3
 {
     char* pLabel_0_;
     char* pFileName_4_;
-    unsigned short unknown_8_;
+    unsigned short entryId_8_;
     unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char nextMenuPage_b_;
 };
 
 struct Struct_ov005_021556e4
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     switch (arg0->unknown_1a4_)
     {
     case 15:
-        func_ov015_0218ffa8((Struct_ov015_0218ffa8*)arg0->unknown_30_, (unsigned char)var3->unknown_8_);
+        func_ov015_0218ffa8((Struct_ov015_0218ffa8*)arg0->unknown_30_, (unsigned char)var3->entryId_8_);
         break;
     case 17:
         var2 = 2;
@@ -152,24 +152,24 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     {
         if (arg0->unknown_1a4_ == 18)
         {
-            func_ov015_0218ffd0((Struct_ov015_0218ffd0*)var4->unknown_0_, (unsigned char)var3->unknown_8_);
+            func_ov015_0218ffd0((Struct_ov015_0218ffd0*)var4->unknown_0_, (unsigned char)var3->entryId_8_);
         }
         else if (arg0->unknown_1a4_ == 19)
         {
-            func_ov015_0218fff8((Struct_ov015_0218fff8*)var4->unknown_0_, (unsigned char)var3->unknown_8_);
+            func_ov015_0218fff8((Struct_ov015_0218fff8*)var4->unknown_0_, (unsigned char)var3->entryId_8_);
         }
         else if (arg0->unknown_1a4_ == 21)
         {
-            func_ov015_02190020((Struct_ov015_02190020*)var4->unknown_0_, var3->unknown_8_);
+            func_ov015_02190020((Struct_ov015_02190020*)var4->unknown_0_, var3->entryId_8_);
         }
         else if (arg0->unknown_1a4_ == 20)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->unknown_8_);
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 4, var3->unknown_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 4, var3->entryId_8_);
         }
         else if (arg0->unknown_1a4_ == 23)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->unknown_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
             Struct_ov005_021556e4* var5 = FindItemWithSameGraphicNumbers_020deda4((int)&arg0->unknown_4c_, 0x61,
                 (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_4c_, (short)var4->unknown_0_->pItemIds_20_[0]));
             if (var5 != NULL)
@@ -181,7 +181,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
         {
             if (arg0->unknown_30_->gender_3b_ == 0)
             {
-                switch (var3->unknown_8_)
+                switch (var3->entryId_8_)
                 {
                 case 0:
                     func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xeb8, 0x109f);
@@ -202,7 +202,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
             }
             else
             {
-                switch (var3->unknown_8_)
+                switch (var3->entryId_8_)
                 {
                 case 0:
                     func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xeb8, 0x1051);
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
         }
         else
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->unknown_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
         }
     }
 }

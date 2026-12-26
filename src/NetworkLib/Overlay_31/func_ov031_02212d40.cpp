@@ -16,7 +16,7 @@ struct Struct_ov031_02212d40 {
     void* unknown_4_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
-    unsigned char unknown_a_;
+    unsigned char connectionFilter_a_;
     unsigned char unknown_b_;
 };
 
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov031_02212d40(Struct_ov031_02212d40* arg0) {
     *(void**)((char*)var4 + 4) = arg0->unknown_4_;
     *(int*)((char*)var4 + 8) = 0;
 
-    var3[0xd0c] = (var3[0xd0c] & ~0xf) | (arg0->unknown_a_ & 0xf);
+    var3[0xd0c] = (var3[0xd0c] & ~0xf) | (arg0->connectionFilter_a_ & 0xf);
     var3[0xd0c] = (var3[0xd0c] & ~0x30) | ((arg0->unknown_b_ & 3) << 4);
 
     func_ov031_0221add4((int)var3);

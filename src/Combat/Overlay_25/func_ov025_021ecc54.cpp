@@ -33,7 +33,7 @@ struct Struct_ov025_021ebb90_6 {
 
 struct Struct_ov025_021ecc54_3 {
     struct Struct_ov025_021ebb90_6 unknown_0_[12];
-    unsigned char unknown_300_;
+    unsigned char displayCount_300_;
     unsigned char unknown_301_;
     unsigned short unknown_302_;
     short unknown_304_;
@@ -48,7 +48,7 @@ struct Struct_ov025_021ecc54_3 {
 struct Struct_ov025_021ecc54_4 {
     unsigned long long unknown_0_;
     char unknown_8_[0x18];
-    struct Struct_ov025_021ecc54_4* unknown_20_;
+    struct Struct_ov025_021ecc54_4* pNext_20_;
 };
 
 struct ActionTarget_ov000_021600f8 {
@@ -71,26 +71,26 @@ struct Struct_ov025_021ecc54 {
 
 struct Struct_ov025_021ecc54_2 {
     struct Struct_ov025_021ecc54* unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int duration_4_;
     unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    short unknown_14_;
-    short unknown_16_;
-    int unknown_18_;
-    short unknown_1c_;
-    short unknown_1e_;
-    unsigned int unknown_20_;
+    unsigned int firstResultTime_c_;
+    unsigned int resultInterval_10_;
+    short effectId_14_;
+    short reviveEffectId_16_;
+    int effectPositionFlags_18_;
+    short soundEffectIndex_1c_;
+    short reviveSoundEffectIndex_1e_;
+    unsigned int soundEffectTime_20_;
     unsigned short unknown_24_;
     unsigned short unknown_26_;
-    unsigned short unknown_28_;
+    unsigned short effectTransformFlags_28_;
     short unknown_2a_;
     short unknown_2c_;
     short unknown_2e_;
     short unknown_30_;
     short unknown_32_;
     unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    unsigned char offsetMode_35_;
     char unknown_36_[2];
     unsigned char unknown_38_;
 };
@@ -180,31 +180,31 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
                 var1.unknown_4_6_ = 3;
             }
             var1.shownListOrder_5_ = 6;
-            var1.duration_c_ = arg1->unknown_4_;
-            var1.firstResultTime_14_ = arg1->unknown_c_;
-            var1.resultInterval_18_ = arg1->unknown_10_;
+            var1.duration_c_ = arg1->duration_4_;
+            var1.firstResultTime_14_ = arg1->firstResultTime_c_;
+            var1.resultInterval_18_ = arg1->resultInterval_10_;
             var1.effectTime_10_ = arg1->unknown_8_;
-            var1.effectPositionFlags_28_ = arg1->unknown_18_;
-            var1.soundEffectIndex_22_ = arg1->unknown_1c_;
-            var1.soundEffectTime_24_ = arg1->unknown_20_;
-            var1.effectTransformFlags_2c_ = arg1->unknown_28_;
+            var1.effectPositionFlags_28_ = arg1->effectPositionFlags_18_;
+            var1.soundEffectIndex_22_ = arg1->soundEffectIndex_1c_;
+            var1.soundEffectTime_24_ = arg1->soundEffectTime_20_;
+            var1.effectTransformFlags_2c_ = arg1->effectTransformFlags_28_;
             var1.unknown_2e_ = arg1->unknown_2a_;
             var1.unknown_30_ = arg1->unknown_2c_;
             var1.scaleMode_38_ = arg1->unknown_34_;
-            var1.offsetMode_39_ = arg1->unknown_35_;
+            var1.offsetMode_39_ = arg1->offsetMode_35_;
             var1.unknown_32_ = arg1->unknown_2e_;
             var1.unknown_34_ = arg1->unknown_30_;
             var1.unknown_36_ = arg1->unknown_32_;
-            if (arg1->unknown_16_ < 0) {
-                var1.effectId_20_ = arg1->unknown_14_;
-                var1.soundEffectIndex_22_ = arg1->unknown_1c_;
+            if (arg1->reviveEffectId_16_ < 0) {
+                var1.effectId_20_ = arg1->effectId_14_;
+                var1.soundEffectIndex_22_ = arg1->soundEffectIndex_1c_;
             } else {
                 int var16;
                 struct Struct_ov025_021ecc54* var17 = arg1->unknown_0_;
                 if (gResultDisplaySides_ov025_021ef008[var2] == 1) {
                     struct ActionTarget_ov000_021600f8* var18 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var17, var3);
                     if (var18 != 0) {
-                        for (struct Struct_ov025_021ecc54_4* var19 = var18->unknown_0_; var19 != 0; var19 = var19->unknown_20_) {
+                        for (struct Struct_ov025_021ecc54_4* var19 = var18->unknown_0_; var19 != 0; var19 = var19->pNext_20_) {
                             if (HasActionResultFlag_ov000_0215fd90(var19, 3)) {
                                 var16 = 1;
                                 goto checked;
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
                 } else if (gResultDisplaySides_ov025_021ef008[var2] == 0) {
                     struct ActionActor_ov000_02160094* var20 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var17, var3);
                     if (var20 != 0) {
-                        for (struct Struct_ov025_021ecc54_4* var21 = var20->unknown_0_[0]; var21 != 0; var21 = var21->unknown_20_) {
+                        for (struct Struct_ov025_021ecc54_4* var21 = var20->unknown_0_[0]; var21 != 0; var21 = var21->pNext_20_) {
                             if (HasActionResultFlag_ov000_0215fd90(var21, 3)) {
                                 var16 = 1;
                                 goto checked;
@@ -225,13 +225,13 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
                 var16 = 0;
             checked:
                 if (var16) {
-                    var1.effectId_20_ = arg1->unknown_16_;
-                    var1.soundEffectIndex_22_ = arg1->unknown_1e_;
+                    var1.effectId_20_ = arg1->reviveEffectId_16_;
+                    var1.soundEffectIndex_22_ = arg1->reviveSoundEffectIndex_1e_;
                     var1.flags_6_ |= 0x20;
                     var1.effectPositionFlags_28_ &= ~1;
                 } else {
-                    var1.effectId_20_ = arg1->unknown_14_;
-                    var1.soundEffectIndex_22_ = arg1->unknown_1c_;
+                    var1.effectId_20_ = arg1->effectId_14_;
+                    var1.soundEffectIndex_22_ = arg1->soundEffectIndex_1c_;
                 }
             }
             if (var1.effectId_20_ < 0) var1.flags_6_ |= 2;
@@ -242,5 +242,5 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
         }
     }
     arg0->unknown_302_ = arg1->unknown_24_;
-    if (arg0->unknown_300_ != 0) arg0->unknown_310_ = 0;
+    if (arg0->displayCount_300_ != 0) arg0->unknown_310_ = 0;
 }

@@ -18,9 +18,9 @@ struct Struct_ov003_0217839c {
 };
 
 struct Struct_ov003_0217839c_2 {
-    Struct_ov003_0217839c* unknown_0_;
+    Struct_ov003_0217839c* pEquipData_0_;
     unsigned char unknown_4_[0x18 - 4];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov003_0217839c_3 {
@@ -57,8 +57,8 @@ extern "C" ARM int func_ov003_0217839c(int arg0, void* arg1) {
         uintptr_t var6 = var2 + 0x194 + ((unsigned int)var5 << 5);
         if (var6 != 0) {
             Struct_ov003_0217839c_2* var7 = (Struct_ov003_0217839c_2*)var6;
-            if (var7->unknown_18_ >= 0) {
-                Struct_ov003_0217839c* var8 = var7->unknown_0_;
+            if (var7->itemId_18_ >= 0) {
+                Struct_ov003_0217839c* var8 = var7->pEquipData_0_;
                 if (var8 != 0 && !var8->unknown_7_5_) {
                     var4[0] = var8->unknown_7_3_ ? 1 : 0;
                     var4[1] = var8->unknown_7_4_ ? 1 : 0;

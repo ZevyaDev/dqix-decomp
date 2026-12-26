@@ -11,7 +11,7 @@ struct Struct_ov000_0215767c_9 {
 
 struct Struct_ov000_02182b04 {
     char unknown_0_[0x14];
-    Struct_ov000_0215767c_9* unknown_14_;
+    Struct_ov000_0215767c_9* pFirstTarget_14_;
 };
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov000_02181b4c(void* arg0, Struct_ov000_02182b04* arg1, 
 {
     int var0 = 0;
     Struct_ov000_0215767c_9* var1;
-    for (var1 = arg1->unknown_14_; var1 != NULL; var1 = var1->unknown_20_) {
+    for (var1 = arg1->pFirstTarget_14_; var1 != NULL; var1 = var1->unknown_20_) {
         int var2;
         for (var2 = 0; var2 < var1->indexCount_17_; var2++) {
             if (var2 > 0) {

@@ -3,8 +3,8 @@
 
 struct Struct_020c08ec {
     unsigned int unknown_0_[5];
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
+    unsigned int bitCountLow_14_;
+    unsigned int bitCountHigh_18_;
     unsigned int unknown_1c_;
     unsigned char unknown_20_[0x40];
 };
@@ -19,13 +19,13 @@ extern "C" ARM void func_020c08ec(Struct_020c08ec* arg0, const unsigned char* ar
         return;
     }
 
-    unsigned int var1 = arg0->unknown_14_;
+    unsigned int var1 = arg0->bitCountLow_14_;
     unsigned int var2 = var1 + (arg2 << 3);
     if (var2 < var1) {
-        arg0->unknown_18_ = arg0->unknown_18_ + 1;
+        arg0->bitCountHigh_18_ = arg0->bitCountHigh_18_ + 1;
     }
-    arg0->unknown_18_ = arg0->unknown_18_ + (arg2 >> 0x1d);
-    arg0->unknown_14_ = var2;
+    arg0->bitCountHigh_18_ = arg0->bitCountHigh_18_ + (arg2 >> 0x1d);
+    arg0->bitCountLow_14_ = var2;
 
     unsigned int var3 = arg0->unknown_1c_;
     if (var3 != 0) {

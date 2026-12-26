@@ -21,9 +21,9 @@ struct Struct_ov015_0218b828_3
 {
     char* pLabel_0_;
     char* pFileName_4_;
-    unsigned short unknown_8_;
+    unsigned short entryId_8_;
     unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char nextMenuPage_b_;
 };
 
 struct Struct_ov015_0218c03c_2
@@ -117,10 +117,10 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             Struct_ov015_0218b828_3* var2 = FindViewerMenuEntry_ov015_02193160(arg0, arg0->unknown_1a4_, &var0);
             if (var2 == NULL)
                 break;
-            if (var2->unknown_b_ != 0)
+            if (var2->nextMenuPage_b_ != 0)
             {
                 PushViewerMenuPage_ov015_021931b4((Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
-                arg0->unknown_1a4_ = var2->unknown_b_;
+                arg0->unknown_1a4_ = var2->nextMenuPage_b_;
                 BuildViewerMenu_ov015_02192700(arg0, 0);
                 return;
             }

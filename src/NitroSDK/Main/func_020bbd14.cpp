@@ -23,10 +23,10 @@ struct Struct_0210cfc0 {
     char unknown_8_[0xc - 8];
     int unknown_c_;
     void (*unknown_10_)(void);
-    int unknown_14_;
+    int sleepCallbackUserdata_14_;
     char unknown_18_[0x1c - 0x18];
     void (*unknown_1c_)(void);
-    int unknown_20_;
+    int wakeCallbackUserdata_20_;
 };
 extern struct Struct_0210cfc0 data_0210cfc0;
 
@@ -36,9 +36,9 @@ extern "C" ARM void func_020bbd14(void) {
     data_0210cfc0.unknown_c_ = 1;
     func_020d21c0();
     data_0210cfc0.unknown_10_ = func_020bbdd8;
-    data_0210cfc0.unknown_14_ = 0;
+    data_0210cfc0.sleepCallbackUserdata_14_ = 0;
     data_0210cfc0.unknown_1c_ = func_020bbe10;
-    data_0210cfc0.unknown_20_ = 0;
+    data_0210cfc0.wakeCallbackUserdata_20_ = 0;
     func_020cef34(&gSoundSleepCallback_0210cfd0);
     func_020cef4c(&gSoundWakeCallback_0210cfdc);
     func_020bbf18();

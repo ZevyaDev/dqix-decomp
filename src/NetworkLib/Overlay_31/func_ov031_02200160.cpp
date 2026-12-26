@@ -1142,9 +1142,9 @@ struct Struct_ov031_02201c84 {
 
 struct Struct_ov031_02201c84_2 {
 	unsigned char unknown_0_[0x68];
-	Struct_ov031_02201c84_2* unknown_68_;
+	Struct_ov031_02201c84_2* pNext_68_;
 	unsigned char unknown_6c_[0xa4 - 0x68 - 4];
-	Struct_ov031_02201c84* unknown_a4_;
+	Struct_ov031_02201c84* pConnection_a4_;
 };
 
 struct Struct_01ff8300 { unsigned char unknown_0_[0x8]; void* unknown_8_; };
@@ -1158,7 +1158,7 @@ extern "C" ARM void* func_ov031_02201c84(Struct_ov031_02201c84_3* arg0, Struct_o
 	Struct_ov031_02201c84_2* var1 = (Struct_ov031_02201c84_2*)gContextScheduler_02111304.firstContext;
 	if (var1) {
 	do {
-		var0 = var1->unknown_a4_;
+		var0 = var1->pConnection_a4_;
 		if (var0 && var0->unknown_0_ != 0) {
 			if (var0->unknown_8_ == 1) {
 				unsigned short var2 = arg1->unknown_2_;
@@ -1182,7 +1182,7 @@ extern "C" ARM void* func_ov031_02201c84(Struct_ov031_02201c84_3* arg0, Struct_o
 			}
 		}
 	next:
-		var1 = var1->unknown_68_;
+		var1 = var1->pNext_68_;
 	} while (var1);
 	}
 	return NULL;

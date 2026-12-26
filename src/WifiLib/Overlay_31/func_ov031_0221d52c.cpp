@@ -22,7 +22,7 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
         ++*arg2;
         return arg0;
     }
-    if (!SwapBytes16_ov031_0221e638(var1->unknown_2_)) {
+    if (!SwapBytes16_ov031_0221e638(var1->length_2_)) {
         ++*arg2;
         return arg0;
     }

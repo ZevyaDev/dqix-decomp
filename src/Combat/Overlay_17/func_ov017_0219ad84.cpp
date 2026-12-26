@@ -35,7 +35,7 @@ struct Struct_ov017_0219ad84_2 {
 #else
     char unknown1_0_[0x998];
 #endif
-    unsigned int unknown_998_;
+    unsigned int isOpen_998_;
 };
 struct Struct_ov017_0219ad84_3 { char unknown_0_[2]; unsigned char unknown_2_; };
 struct Struct_ov017_0219ad84_4 {
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
 
     int var6 = 1;
     unsigned int var7 = 0;
-    if (var3) var7 |= var3->unknown_998_;
+    if (var3) var7 |= var3->isOpen_998_;
     var7 |= inline_ov017_0219ad84_2(arg0->unknown_ptr_array_36fc[5]);
     var7 |= inline_ov017_0219ad84_2(arg0->unknown_ptr_array_3afc[10]);
     var7 |= inline_ov017_0219ad84_2(arg0->unknown_ptr_array_371c[1]);

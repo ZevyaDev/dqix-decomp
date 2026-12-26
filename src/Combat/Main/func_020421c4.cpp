@@ -24,8 +24,8 @@ struct Struct_020421c4_2 {
 
 struct Struct_020421c4_3 {
     char unknown_0_[8];
-    char* unknown_8_;
-    char* unknown_c_;
+    char* pGlyphCodes_8_;
+    char* pGlyphData_c_;
 };
 
 struct Struct_020421c4_4;

@@ -34,7 +34,7 @@ struct Struct_ov017_02193290_3 {
 #else
     unsigned char unknown1_0_[0x477];
 #endif
-    unsigned char unknown_477_;
+    unsigned char numChests_477_;
 };
 
 extern "C" int CollideObjectWithTriangles_ov017_02192b48(Struct_ov017_02193290* packedTriangles, int searchBox, int triangleCount, int object, int storeWallAttributes, int previousPosition, Vector3i* position, int startHeight, int highestGroundHeight, int isWallCollisionEnabled, int* isOnGround, int storeAttributes, int blockIndex, int isSnappingToGround);
@@ -47,7 +47,7 @@ static inline fix32_t inline_ov000_0216f3d4(fix32_t arg0) {
 extern "C" ARM int func_ov017_02193290(int arg0, int arg1, int arg2, Vector3i* arg3, int arg4, int arg5, int arg6) {
     Struct_ov017_02193290_3* var0 = (Struct_ov017_02193290_3*)GetZone3D_02012fe4(GameState::GetInstance());
     int var1 = 0;
-    for (int var2 = 0; var2 < var0->unknown_477_; var2++) {
+    for (int var2 = 0; var2 < var0->numChests_477_; var2++) {
         Struct_ov017_02193290_2* var3 = (Struct_ov017_02193290_2*)GetChest_020177a8((unsigned char*)var0, var2);
         if (var3 == NULL) {
             continue;

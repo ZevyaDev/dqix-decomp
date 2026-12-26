@@ -39,7 +39,7 @@ extern const char gComboSpriteFileNameFormat_ov000_0218420e[];
 
 struct Struct_ov000_0218214c {
     const char* unknown_0_;
-    Struct_02012fa4* unknown_4_;
+    Struct_02012fa4* pSprite_4_;
 };
 
 #if defined(jpn)
@@ -84,11 +84,11 @@ extern "C" ARM void func_ov000_0218214c(Struct_02012fa4* arg0, SafeAllocator* ar
         unsigned int var3 = 0;
         const void* var4 = 0;
         GetFileInNarc(arg2, var0, &var4, &var3, 0);
-        ((SPRSprite*)(var1[var2].unknown_4_))->LoadFromSPR((const void*)(var4), (SafeAllocator*)(arg1));
+        ((SPRSprite*)(var1[var2].pSprite_4_))->LoadFromSPR((const void*)(var4), (SafeAllocator*)(arg1));
     }
-    var1[0].unknown_4_->unknown_0_ = 0x3e;
-    var1[1].unknown_4_->unknown_0_ = 0x3e;
-    var1[2].unknown_4_->unknown_0_ = 0x3e;
+    var1[0].pSprite_4_->unknown_0_ = 0x3e;
+    var1[1].pSprite_4_->unknown_0_ = 0x3e;
+    var1[2].pSprite_4_->unknown_0_ = 0x3e;
 #else
     char var5[0x28];
     Struct_ov000_0218214c var6[13];
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov000_0218214c(Struct_02012fa4* arg0, SafeAllocator* ar
     var11 = 13 - var9;
 
     for (var7 = 0; var7 < var11; var7++) {
-        var6[var7].unknown_4_ = &arg0[var7];
+        var6[var7].pSprite_4_ = &arg0[var7];
     }
 
     for (var8 = 0; var8 < var11; var8++) {
@@ -148,11 +148,11 @@ extern "C" ARM void func_ov000_0218214c(Struct_02012fa4* arg0, SafeAllocator* ar
         unsigned int var12 = 0;
         const void* var13 = 0;
         GetFileInNarc(arg2, var5, &var13, &var12, 0);
-        ((SPRSprite*)(var6[var8].unknown_4_))->LoadFromSPR((const void*)(var13), (SafeAllocator*)(arg1));
+        ((SPRSprite*)(var6[var8].pSprite_4_))->LoadFromSPR((const void*)(var13), (SafeAllocator*)(arg1));
     }
 
-    var6[0].unknown_4_->unknown_0_ = 0x3e;
-    var6[1].unknown_4_->unknown_0_ = 0x3e;
-    var6[2].unknown_4_->unknown_0_ = 0x3e;
+    var6[0].pSprite_4_->unknown_0_ = 0x3e;
+    var6[1].pSprite_4_->unknown_0_ = 0x3e;
+    var6[2].pSprite_4_->unknown_0_ = 0x3e;
 #endif
 }
