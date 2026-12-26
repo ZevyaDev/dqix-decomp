@@ -12,7 +12,7 @@ struct Struct_ov024_021f24fc {
 	signed int unknown_1_7_ : 3;
 	signed int unknown_2_2_ : 3;
 	signed int unknown_2_5_ : 3;
-	signed int unknown_3_0_ : 3;
+	signed int blockChanceBuff_3_0_ : 3;
 };
 
 // USA: func_ov024_021f24fc
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov024_021f24fc(int* arg0, short arg1, int arg2, int* arg
 	GameObject* var0 = GetEnemyByID_ov000_021536f8(*arg0, arg1);
 	if (!var0) return 0;
 	struct Struct_ov024_021f24fc* var1 = (struct Struct_ov024_021f24fc*)((char*)var0->currentStats_ + 0x58);
-	if (var1->unknown_3_0_ >= 2) {
+	if (var1->blockChanceBuff_3_0_ >= 2) {
 		return 0;
 	} else {
 		*arg4 = arg1;
