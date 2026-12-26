@@ -27,9 +27,9 @@ struct Struct_ov017_021cfb0c {
 
 struct Struct_ov017_021cfb0c_2 {
     unsigned char unknown_0_[Enum_ov017_021cfb0c_14076];
-    QueueNode_02015438** unknown_36fc_;
+    QueueNode_02015438** pTaskQueue_36fc_;
     unsigned char unknown_3700_[Enum_ov017_021cfb0c_15116 - 0x3700];
-    struct Struct_ov017_021cfb0c* unknown_3b0c_;
+    struct Struct_ov017_021cfb0c* pDeadPartyMenuTask_3b0c_;
     unsigned char unknown_3b10_[0x3ca4 - 0x3b10];
     struct Struct_ov017_021be40c* unknown_3ca4_;
 };
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_021cfb0c(int arg0, void* arg1, GameState* arg2, s
     arg2->GetUnknownGameObject();
     var3 = *var1;
     var2 = (struct Struct_ov017_021cfb0c_3*)arg2->GetGrottoStruct();
-    var4 = arg3->unknown_36fc_;
+    var4 = arg3->pTaskQueue_36fc_;
     var0 = 0;
     var5 = (unsigned short*)GetZoneEntry_0200fd0c(arg2);
     if (GetQueueHeadType_02046b24(var4) == 3) {
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_021cfb0c(int arg0, void* arg1, GameState* arg2, s
     }
 
     if (GetQueueHeadType_02046b24(var4) == 0x1a) {
-        if (arg3->unknown_3b0c_->unknown_14_ >= 6) {
+        if (arg3->pDeadPartyMenuTask_3b0c_->unknown_14_ >= 6) {
             return;
         }
     }

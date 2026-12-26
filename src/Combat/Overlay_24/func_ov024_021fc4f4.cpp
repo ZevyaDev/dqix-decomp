@@ -19,9 +19,9 @@ extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects
 struct Struct_ov024_021fc4f4_4 {
     float unknown_0_;
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char isEnemyTarget_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char chance_7_;
     unsigned char unknown_8_;
 };
 struct Struct_ov024_021fc4f4_5 {
@@ -80,10 +80,10 @@ extern "C" ARM void func_ov024_021fc4f4(struct Struct_ov024_021fc4f4_3* arg0) {
         struct Struct_ov024_021fc4f4_4 var6;
         float var7 = 100.0f;
         var6.unknown_0_ = var5->currentStats_->primaryStats.currHP;
-        var6.unknown_5_ = 0;
+        var6.isEnemyTarget_5_ = 0;
         var6.unknown_6_ = var4;
         var2++;
-        var6.unknown_7_ = (int)var7;
+        var6.chance_7_ = (int)var7;
         var6.unknown_8_ = 5;
         AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&var3, &var6);
     }

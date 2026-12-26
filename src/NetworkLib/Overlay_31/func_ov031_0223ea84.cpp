@@ -16,9 +16,9 @@ struct Struct_ov031_0223ea84_2 {
     void* unknown_c_;
     void* unknown_10_;
     int unknown_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
-    void* unknown_20_;
+    void* pResponseBuffer_18_;
+    void* pEncodedOffset_1c_;
+    void* pEncodedEntryCount_20_;
 };
 
 struct Struct_ov031_02290dc0 {
@@ -137,13 +137,13 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
     case 1:
         break;
     case 2:
-        if (arg2->unknown_20_ != 0) {
-            data_ov031_02290dc0.unknown_0_(arg2->unknown_20_);
+        if (arg2->pEncodedEntryCount_20_ != 0) {
+            data_ov031_02290dc0.unknown_0_(arg2->pEncodedEntryCount_20_);
         }
-        if (arg2->unknown_1c_ != 0) {
-            data_ov031_02290dc0.unknown_0_(arg2->unknown_1c_);
+        if (arg2->pEncodedOffset_1c_ != 0) {
+            data_ov031_02290dc0.unknown_0_(arg2->pEncodedOffset_1c_);
         }
-        data_ov031_02290dc0.unknown_0_(arg2->unknown_18_);
+        data_ov031_02290dc0.unknown_0_(arg2->pResponseBuffer_18_);
         break;
     case 3:
         data_ov031_02290dc0.unknown_0_(arg2->unknown_10_);

@@ -7,8 +7,8 @@ struct Struct_ov031_02216b90 {
     char unknown_1008_[0x1c4];
     char unknown_11cc_[0x34];
     char unknown_1200_[0xc];
-    int unknown_120c_;
-    int unknown_1210_;
+    int pAllocate_120c_;
+    int pFree_1210_;
     char unknown_1214_[0x100];
     void* unknown_1314_;
 };
@@ -51,8 +51,8 @@ extern "C" ARM int func_ov031_02216b90(int arg0) {
     if (strcmp(data_ov031_02249b54.pURL_0_, gAccountServerURL_ov031_02249bb8) != 0) {
         data_ov031_02249b54.unknown_14_ = 1;
     }
-    data_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_120c_;
-    data_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1210_;
+    data_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pAllocate_120c_;
+    data_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pFree_1210_;
 #if defined(jpn)
     if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
 #else

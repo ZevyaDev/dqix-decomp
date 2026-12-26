@@ -23,7 +23,7 @@ extern Struct_ov024_021fe6d0 gInitialSummonedMonsterIds_ov024_021fe6d0;
 struct Struct_ov024_021dc2a0 {unsigned int unknown_0_0_:12;unsigned int unknown_1_4_:20;};
 struct Struct_ov024_021dc2a0_2 {unsigned int unknown_0_0_:5;unsigned int unknown_0_5_:7;unsigned int unknown_1_4_:20;};
 struct Struct_ov024_021dc2a0_3 {unsigned int unknown_0_0_:10;unsigned int unknown_1_2_:10;unsigned int unknown_2_4_:10;unsigned int unknown_3_6_:2;};
-struct Struct_ov024_021dc2a0_4 {char unknown_0_[4];Struct_ov024_021dc2a0 unknown_4_;char unknown_8_[0x10];Struct_ov024_021dc2a0_2 unknown_18_;char unknown_1c_[8];Struct_ov024_021dc2a0_3 unknown_24_;};
+struct Struct_ov024_021dc2a0_4 {char unknown_0_[4];Struct_ov024_021dc2a0 idWord_4_;char unknown_8_[0x10];Struct_ov024_021dc2a0_2 unknown_18_;char unknown_1c_[8];Struct_ov024_021dc2a0_3 resultMessageIds_24_;};
 struct Struct_ov024_021dc2a0_5 {unsigned short unknown_0_;};
 struct Struct_ov024_021dc2a0_6 {char unknown_0_[4];Struct_ov024_021dc2a0_5* unknown_4_;char unknown_8_[8];void* unknown_10_;int unknown_14_;};
 struct Struct_ov024_021dc2a0_7 {char unknown_0_[0x188];unsigned short unknown_188_;unsigned short unknown_18a_;};
@@ -36,13 +36,13 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
     Struct_ov024_021fe6d0 var3=gInitialSummonedMonsterIds_ov024_021fe6d0;
     var3.unknown_0_[0]=var0->obj3D_.unknown_2_;
     if(arg3->unknown_18_.unknown_0_5_==12){
-        var2=func_ov000_0215fb54((int)arg0->unknown_10_, arg3->unknown_4_.unknown_0_0_, (Struct_ov024_021fea1c*)&var3);
+        var2=func_ov000_0215fb54((int)arg0->unknown_10_, arg3->idWord_4_.unknown_0_0_, (Struct_ov024_021fea1c*)&var3);
         for(int var4=0;var4<var2;var4++){
             if(!FindEnemyModel_ov000_02162d88(var1,var3.unknown_0_[var4])){var2=0;break;}
         }
     }
     int var5=-1;
-    if(arg3->unknown_4_.unknown_0_0_==0xf2)var5=*(signed char*)((char*)var0+0x17c);
+    if(arg3->idWord_4_.unknown_0_0_==0xf2)var5=*(signed char*)((char*)var0+0x17c);
     int var6=0;
     if(arg6){
         for(int var7=0;var7<var2;var7++){
@@ -82,7 +82,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
         Struct_ov024_021dc2a0_8* var13=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
         if(!var13)return 0;
         arg0->unknown_4_->unknown_0_=0x1f5;
-        unsigned short var14=arg3->unknown_24_.unknown_2_4_;
+        unsigned short var14=arg3->resultMessageIds_24_.unknown_2_4_;
         AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_,var13,var14);
         GameObject* var15=GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_,arg1);
         if(!var15)return 0;

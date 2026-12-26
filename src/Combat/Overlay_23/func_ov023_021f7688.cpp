@@ -21,14 +21,14 @@ struct Struct_ov023_021f7688_2 {
     char unknown_0_[0xc];
     unsigned char flags_c_;
     char unknown_d_[0x10 - 0xd];
-    int unknown_10_;
+    int pFileName_10_;
     char unknown_14_[0x1c - 0x14];
-    int unknown_1c_;
+    int state_1c_;
 };
 
 // USA: func_ov023_021f7688
 extern "C" ARM int func_ov023_021f7688(struct Struct_ov023_021f7688_2* arg0, void* arg1) {
-    if (arg0->unknown_10_ == 0) {
+    if (arg0->pFileName_10_ == 0) {
         func_ov023_021f7ca0((struct Struct_ov023_021f7688_3*)arg0, arg1);
         return 2;
     }
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov023_021f7688(struct Struct_ov023_021f7688_2* arg0, voi
         SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
         var3 = 2;
     } else {
-        var3 = arg0->unknown_1c_;
+        var3 = arg0->state_1c_;
     }
     return var3;
 }

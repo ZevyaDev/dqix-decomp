@@ -10,9 +10,9 @@ struct Struct_0204459c_3 {
 struct Struct_0204459c {
     char unknown_0_[0x14];
     short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short frameY_16_;
+    short frameWidth_18_;
+    short frameHeight_1a_;
 };
 
 struct Struct_0204459c_2 {
@@ -71,9 +71,9 @@ extern "C" ARM void func_0204459c(struct Struct_0204459c_2* arg0, int arg1) {
         }
         return;
     }
-    short var6 = arg0->unknown_900_.unknown_1a_;
-    short var7 = arg0->unknown_900_.unknown_16_;
-    short var8 = arg0->unknown_900_.unknown_18_;
+    short var6 = arg0->unknown_900_.frameHeight_1a_;
+    short var7 = arg0->unknown_900_.frameY_16_;
+    short var8 = arg0->unknown_900_.frameWidth_18_;
     short var9 = arg0->unknown_900_.unknown_14_;
     int var10 = var9 + (var8 >> 1);
     int var11 = var7 + var6 - 3;

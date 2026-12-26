@@ -110,9 +110,9 @@ extern unsigned char data_ov023_021fd532[];
 
 struct Struct_ov023_021da274 {
     short unknown_0_;
-    short unknown_2_;
+    short y_2_;
     char unknown_4_[0xe - 4];
-    unsigned char unknown_e_;
+    unsigned char sizeType_e_;
 };
 
 struct Struct_ov023_021da274_2 {
@@ -217,10 +217,10 @@ extern "C" ARM void func_ov023_021da274(Struct_ov023_021da274_3* arg0) {
                 Struct_ov023_021da274* var34 = arg0->unknown_c0_->unknown_0_;
                 if (var34 != NULL) {
                     short var35 = var34->unknown_0_;
-                    short var36 = var34->unknown_2_;
+                    short var36 = var34->y_2_;
                     short var37;
                     short var38;
-                    GetButtonSize_ov003_0215ec68(var34->unknown_e_, &var38, &var37);
+                    GetButtonSize_ov003_0215ec68(var34->sizeType_e_, &var38, &var37);
                     ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_198_))->SetPaletteInRegion(var35 >> 3, var36 >> 3, var38 >> 3, var37 >> 3, 0);
                 }
             }

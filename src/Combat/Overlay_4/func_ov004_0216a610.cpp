@@ -42,9 +42,9 @@ public:
 struct Struct_ov004_0216a610 {
     char unknown_0_[6];
     char unknown_6_[0xb];
-    unsigned char unknown_11_;
-    unsigned short unknown_12_0_ : 14;
-    unsigned short unknown_13_6_ : 1;
+    unsigned char sharedTimeMinutes_11_;
+    unsigned short sharedTimeHours_12_0_ : 14;
+    unsigned short isInUse_13_6_ : 1;
     unsigned short unknown_13_7_ : 1;
     char unknown_14_[0x18];
 };
@@ -88,7 +88,7 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
         Struct_ov004_0216a610_4* var7 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xd0);
         Struct_ov004_0216a610_4* var8 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xe0);
         struct Struct_ov004_0216a610* var9 = &var0->unknown_4_[var4 + var2 * 8];
-        if (var9->unknown_13_6_) {
+        if (var9->isInUse_13_6_) {
 #if defined(jpn)
             var5->unknown_20_ = var9->unknown_6_;
 #else
@@ -96,8 +96,8 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
             func_02042764(var9->unknown_6_, var10, 1);
             var5->unknown_20_ = var10;
 #endif
-            var7->inline_ov004_0216a610_30(var9->unknown_12_0_);
-            var8->inline_ov004_0216a610_30(var9->unknown_11_);
+            var7->inline_ov004_0216a610_30(var9->sharedTimeHours_12_0_);
+            var8->inline_ov004_0216a610_30(var9->sharedTimeMinutes_11_);
             var5->unknown_c_ &= ~8;
             var6->unknown_c_ &= ~8;
             var7->unknown_c_ &= ~8;

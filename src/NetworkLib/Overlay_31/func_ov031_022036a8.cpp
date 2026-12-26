@@ -5,8 +5,8 @@ struct Struct_ov031_022036a8 {
 	unsigned char unknown_0_[0x8];
 	unsigned char unknown_8_;
 	unsigned char unknown_9_[0x2c - 0x9];
-	unsigned short unknown_2c_;
-	unsigned short unknown_2e_;
+	unsigned short remoteWindow_2c_;
+	unsigned short segmentSizeLimit_2e_;
 	unsigned char unknown_30_[0x34 - 0x30];
 	unsigned int unknown_34_;
 };
@@ -25,12 +25,12 @@ extern "C" ARM int func_ov031_022036a8(unsigned char* arg0, unsigned int arg1, S
 	if (arg3 != 0) {
 		var1 = 1;
 	} else {
-		var1 = arg2->unknown_2c_;
+		var1 = arg2->remoteWindow_2c_;
 	}
 	var3 = var2 * 2 + 4;
 	while (arg1 != 0 && arg2->unknown_8_ == 4) {
 		unsigned int var4;
-		var0 = arg2->unknown_2e_;
+		var0 = arg2->segmentSizeLimit_2e_;
 		if (var0 >= var1) var0 = var1;
 		if (gIPStack_ov031_0224c980.unknown_2_ < var0) var0 = gIPStack_ov031_0224c980.unknown_2_;
 		if (arg3 == 0) var0 &= ~1;

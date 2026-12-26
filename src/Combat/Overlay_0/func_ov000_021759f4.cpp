@@ -22,9 +22,9 @@ struct BattleSetup_020a36a8;
 struct Struct_ov000_021643d4_8 {
     char unknown_0_[0x10];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0x1c - 0x19];
-    signed char unknown_1c_;
+    signed char commandType_1c_;
     signed char unknown_1d_;
     char unknown_1e_[0x26 - 0x1e];
     short unknown_26_;
@@ -110,8 +110,8 @@ extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
         if (var7 == NULL) {
             break;
         }
-        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var7) != 0 || var7->unknown_10_[var7->unknown_18_] != 100 ||
-            var7->unknown_1c_ != 5) {
+        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var7) != 0 || var7->unknown_10_[var7->windowStackTop_18_] != 100 ||
+            var7->commandType_1c_ != 5) {
             break;
         }
         GameObject* var8 = var3->GetPartyMemberByIndex(var6);

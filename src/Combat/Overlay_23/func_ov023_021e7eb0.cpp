@@ -6,9 +6,9 @@
 namespace {
 struct Struct_ov023_021e7eb0 {
     unsigned char unknown_0_[0x78];
-    Struct_ov023_021d9c7c unknown_78_;
+    Struct_ov023_021d9c7c windowManager_78_;
     unsigned char unknown_134_[0x5d8 - 0x78 - sizeof(Struct_ov023_021d9c7c)];
-    char* unknown_5d8_;
+    char* pText_5d8_;
 };
 }
 
@@ -32,12 +32,12 @@ extern "C" ARM void func_ov023_021e7eb0(Struct_ov023_021e7eb0_2 *arg0) {
 	for (unsigned char var3 = 0; var3 < 3; var3++) {
 		ClearMessageParams_02046380((void*)var2);
 #if defined(jpn)
-		memset(var0->unknown_5d8_, 0, 0x800);
+		memset(var0->pText_5d8_, 0, 0x800);
 #else
-		memset(var0->unknown_5d8_, 0, 0x960);
+		memset(var0->pText_5d8_, 0, 0x960);
 #endif
 		(arg0->*var1.unknown_0_[var3])();
-		SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->unknown_78_)), var3, ((int)(var0->unknown_5d8_)), 1
+		SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), var3, ((int)(var0->pText_5d8_)), 1
 #if !defined(jpn)
 			, 0
 #endif

@@ -2,10 +2,10 @@
 #include "NitroSDK/Timing.h"
 
 struct Struct_ov031_02204368 {
-    unsigned char unknown_0_;
+    unsigned char operation_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short transactionIdHigh_4_;
+    unsigned short transactionIdLow_6_;
     unsigned char unknown_8_[8];
     unsigned char unknown_10_[4];
     unsigned char unknown_14_[8];
@@ -53,9 +53,9 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
         unsigned int var3;
         unsigned char* var4 = (unsigned char*)GetReceivedBytes_ov031_0220357c(&var3);
         Struct_ov031_02204368* var5 = (Struct_ov031_02204368*)var4;
-        if (var3 > 0xf0 && var5->unknown_0_ == 2 &&
-            arg0 == ((unsigned int)SWAP_NETWORK16_02204368(var5->unknown_4_) << 16 |
-                             SWAP_NETWORK16_02204368(var5->unknown_6_)) &&
+        if (var3 > 0xf0 && var5->operation_0_ == 2 &&
+            arg0 == ((unsigned int)SWAP_NETWORK16_02204368(var5->transactionIdHigh_4_) << 16 |
+                             SWAP_NETWORK16_02204368(var5->transactionIdLow_6_)) &&
             !CompareMACAddresses_ov031_02200824(var5->unknown_1c_, gMACAddress_ov031_0224ce68)) {
             unsigned char* var6;
             unsigned int var7 = READ_NETWORK32_02204368(var5->unknown_10_);

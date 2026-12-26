@@ -11,8 +11,8 @@ struct Struct_ov023_021e1ca8_2 {
 
 struct Struct_ov023_021e1ca8 {
     char unknown_0_[4];
-    Struct_ov023_021e1ca8_2* unknown_4_;
-    short unknown_8_;
+    Struct_ov023_021e1ca8_2* pEntries_4_;
+    short entryCount_8_;
 };
 
 // USA: func_ov023_021e1ca8
@@ -20,8 +20,8 @@ extern "C" ARM void* func_ov023_021e1ca8(Struct_ov023_021e1ca8* arg0, int arg1, 
     unsigned short var0 = 0xffff;
     Struct_ov023_021e1ca8_2* var1;
     Struct_ov023_021e1ca8_2* var2 = 0;
-    Struct_ov023_021e1ca8_2* var3 = arg0->unknown_4_;
-    short var4 = arg0->unknown_8_;
+    Struct_ov023_021e1ca8_2* var3 = arg0->pEntries_4_;
+    short var4 = arg0->entryCount_8_;
     for (short var5 = 0; var5 < var4; var5++) {
         var1 = &var3[var5];
         if (var1->unknown_e_0_) continue;

@@ -20,9 +20,9 @@ struct Struct_ov017_021c5b44 {
 #else
     unsigned char unknown1_0_[0x6fc];
 #endif
-    void* unknown_6fc_;
+    void* pTaskQueue_6fc_;
     unsigned char unknown_700_[0x718 - 0x6fc - 4];
-    void* unknown_718_;
+    void* pBattleManager_718_;
 };
 
 struct Struct_ov017_021c5b44_2 {
@@ -48,8 +48,8 @@ extern "C" ARM void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned i
     void* var0 = (void*)(int)((int)GetGameResources());
     struct Struct_ov017_021c5b44* var1 = (struct Struct_ov017_021c5b44*)((char*)var0 + 0x3000);
     int var2 = -1;
-    void* var3 = var1->unknown_6fc_;
-    void* var4 = var1->unknown_718_;
+    void* var3 = var1->pTaskQueue_6fc_;
+    void* var4 = var1->pBattleManager_718_;
 
     GameObject* var5 = FindFieldMonsterById_ov017_021a278c(var0, arg1);
     if (var5 != 0) {

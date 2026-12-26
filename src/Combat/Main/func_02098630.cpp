@@ -37,9 +37,9 @@ struct Struct_02097cac_2
 
 struct Struct_02098630_2
 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int year_0_;
+    int month_4_;
+    int day_8_;
     int unknown_c_;
 };
 
@@ -79,9 +79,9 @@ extern "C" ARM int func_02098630(Struct_02097cac_2* arg0, Struct_02098630* arg1,
     Struct_02098630_2 var5;
     if (GetCurrentDate_020cf0fc((int)&var5) == 0)
     {
-        arg0->unknown_0_[var1].unknown_b_0_ = (unsigned char)var5.unknown_0_;
-        arg0->unknown_0_[var1].unknown_d_7_ = var5.unknown_4_;
-        arg0->unknown_0_[var1].unknown_e_3_ = var5.unknown_8_;
+        arg0->unknown_0_[var1].unknown_b_0_ = (unsigned char)var5.year_0_;
+        arg0->unknown_0_[var1].unknown_d_7_ = var5.month_4_;
+        arg0->unknown_0_[var1].unknown_e_3_ = var5.day_8_;
     }
     if (arg3)
         func_020989cc(arg0);
