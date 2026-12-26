@@ -15,8 +15,8 @@ extern "C" int func_02052f44(struct Struct_02037d88_2* arg0, signed char* arg1, 
 
 struct Struct_ov017_021cc26c {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char memberIndex_4_;
+    unsigned char gestureCount_5_;
     unsigned char unknown_6_[0xa - 0x6];
     unsigned char unknown_a_;
 };
@@ -28,8 +28,8 @@ extern "C" ARM void func_ov017_021cc26c(int arg0, Struct_ov017_021cc26c* arg1, G
 #else
  enum {Enum_ov017_021cc26c_1816=0x718};
 #endif
-    int var0 = arg1->unknown_4_;
-    int var1 = arg1->unknown_5_;
+    int var0 = arg1->memberIndex_4_;
+    int var1 = arg1->gestureCount_5_;
     GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0);
     if (var2 == NULL) return;
 

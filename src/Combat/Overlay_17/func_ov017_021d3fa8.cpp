@@ -11,7 +11,7 @@ struct Struct_ov017_021d3fa8 {
     unsigned char unknown_6_0_ : 4;
     unsigned char unknown_6_4_ : 4;
     unsigned char unknown_7_;
-    int unknown_8_;
+    int animationTime_8_;
 };
 struct Struct_ov017_021d3fa8_2 {
     Object3D unknown_0_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
     unsigned short var3 = arg1->unknown_6_0_;
     int var4 = arg1->unknown_6_4_;
     int var5 = arg1->unknown_4_;
-    int var6 = arg1->unknown_8_;
+    int var6 = arg1->animationTime_8_;
     if (var1 != 0 && var4 != 0) {
         var1->obj3D_.DisableFlag(0x1010);
         ResetLadderAction_02038508(var2);

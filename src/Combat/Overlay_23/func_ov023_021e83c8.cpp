@@ -12,12 +12,12 @@ enum { Enum_ov023_021e83c8_1550 = 0x60e, Enum_ov023_021e83c8_56 = 0x38 };
 namespace {
 struct Struct_ov023_021e83c8 {
     unsigned char unknown_0_[0x4c];
-    Struct_0201099c_3 unknown_4c_;
+    Struct_0201099c_3 stringList_4c_;
     unsigned char unknown_54_[0x5d8 - 0x54];
     char* unknown_5d8_;
     unsigned char unknown_5dc_[Enum_ov023_021e83c8_1550 - 0x5dc];
-    unsigned short unknown_60e_;
-    unsigned char unknown_610_;
+    unsigned short playTimeHours_60e_;
+    unsigned char playTimeMinutes_610_;
 };
 struct Struct_ov023_021fd75c_2 {
     unsigned char unknown_0_[Enum_ov023_021e83c8_56];
@@ -63,8 +63,8 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
     int var3;
     int var4[2];
     int var5[2];
-    var4[0] = var0->unknown_60e_;
-    var4[1] = var0->unknown_610_;
+    var4[0] = var0->playTimeHours_60e_;
+    var4[1] = var0->playTimeMinutes_610_;
     var5[0] = data_ov023_021fd75c.unknown_38_;
     var5[1] = data_ov023_021fd75c.unknown_3c_;
 
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
         SetMessageNumberWidth_020465f0((unsigned char*)var1, var3, var2[var3] & 0xff);
     }
 
-    int var6 = ((int)((StringList*)(&var0->unknown_4c_))->GetString(0));
+    int var6 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(0));
 #if defined(jpn)
     func_020474a8(((void*)(var1)), 0xa, ((const char*)(var6)), var0->unknown_5d8_);
 #else

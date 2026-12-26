@@ -44,17 +44,17 @@ struct Struct_ov014_02186bc8 {
     char stringList_e0_[0x18];
     char spriteSet_f8_[0x54];
     char keyRepeat_14c_[0xc];
-    unsigned short unknown_158_;
-    unsigned char unknown_15a_;
+    unsigned short key_158_;
+    unsigned char keyEvent_15a_;
     char unknown_15b_;
     int unknown_15c_;
     int cursorResult_160_;
-    int unknown_164_;
+    int ticks_164_;
     int loadTaskId_168_;
     int bgLoadTaskId_16c_;
     short activeWindowId_170_;
-    short unknown_172_;
-    short unknown_174_;
+    short mainMenuCursorTextId_172_;
+    short familyCursorTextId_174_;
     short nameCursorTextId_176_;
     short previousCursorTextId_178_;
     unsigned char state_17a_;
@@ -98,9 +98,9 @@ extern "C" ARM void func_ov014_02187c04(Struct_ov014_02186bc8* arg0)
             arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
             OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
             arg0->activeWindowId_170_ = 1;
-            if (arg0->unknown_172_ < 0)
-                arg0->unknown_172_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->pMenuLayout_c0_->cursorTextId_36_ = arg0->unknown_172_;
+            if (arg0->mainMenuCursorTextId_172_ < 0)
+                arg0->mainMenuCursorTextId_172_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
+            arg0->pMenuLayout_c0_->cursorTextId_36_ = arg0->mainMenuCursorTextId_172_;
             OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->keyRepeat_14c_);
             arg0->pCursorTextId_d0_ = NULL;
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov014_02187c04(Struct_ov014_02186bc8* arg0)
     }
     else if (arg0->stateStep_17b_ == 1)
     {
-        arg0->pCursorTextId_d0_ = &arg0->unknown_172_;
+        arg0->pCursorTextId_d0_ = &arg0->mainMenuCursorTextId_172_;
         if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(arg0))
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);

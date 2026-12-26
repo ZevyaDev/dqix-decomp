@@ -5,11 +5,11 @@ struct Struct_ov025_021e1c20 {
 };
 
 struct Struct_ov025_021e1c20_2 {
-    unsigned char unknown_0_;
+    unsigned char combatantIndex_0_;
     unsigned char unknown_1_;
     char unknown_2_[2];
     int unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pCombatant_8_;
 };
 
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e1c20* outAdjacentCells, const int* cell);
@@ -46,14 +46,14 @@ extern "C" ARM void func_ov025_021e1c20(int arg0, unsigned char* arg1, unsigned 
             arg1[var10] = 0xff;
         }
         for (var6 = 0; var6 < arg5; var6++) {
-            if (*arg6 != arg4[var6].unknown_0_) {
-                var7 = GetCombatantReservedCell_020493ec(arg4[var6].unknown_8_);
+            if (*arg6 != arg4[var6].combatantIndex_0_) {
+                var7 = GetCombatantReservedCell_020493ec(arg4[var6].pCombatant_8_);
                 if (var7 >= 0x51) {
-                    var7 = GetCombatantCell_020493a4(arg4[var6].unknown_8_);
+                    var7 = GetCombatantCell_020493a4(arg4[var6].pCombatant_8_);
                 }
                 if (var7 == var10) {
                     arg4[var6].unknown_4_ = 1;
-                    SetCombatantReservedCell_020493dc(arg4[var6].unknown_8_, 0xff);
+                    SetCombatantReservedCell_020493dc(arg4[var6].pCombatant_8_, 0xff);
                 }
             }
         }

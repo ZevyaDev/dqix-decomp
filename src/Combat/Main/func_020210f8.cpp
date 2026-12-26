@@ -18,11 +18,11 @@ struct Struct_020210f8 {
 
 struct Struct_020210f8_2 {
     char unknown_0_[0x20];
-    Struct_020210f8 *unknown_20_;
-    int unknown_24_;
+    Struct_020210f8 *pImages_20_;
+    int imageCount_24_;
     char unknown_28_[0x48];
-    int unknown_70_;
-    int unknown_74_;
+    int floorMapFirstTile_70_;
+    int fillByte_74_;
 };
 
 struct Struct_0200fd14 {
@@ -68,12 +68,12 @@ extern "C" ARM void func_020210f8(char *arg0, int *arg1, SafeAllocator *arg2) {
     BackgroundLoader *var1               = BackgroundLoader::GetInstance();
     void *var2                         = NULL;
     unsigned int var3                = 0;
-    var0->unknown_70_                       = var0->unknown_74_ + 1;
+    var0->floorMapFirstTile_70_                       = var0->fillByte_74_ + 1;
 
-    for (int var4 = 0; var4 < var0->unknown_24_; var4++) {
+    for (int var4 = 0; var4 < var0->imageCount_24_; var4++) {
         var1->GetLoadedFileByID(arg1[var4], &var2, &var3);
-        InitBGImage_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(var0->unknown_20_[var4].unknown_8_));
-        func_0203bb3c(reinterpret_cast<Struct_02020fc4_2 *>(var0->unknown_20_[var4].unknown_8_),
+        InitBGImage_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(var0->pImages_20_[var4].unknown_8_));
+        func_0203bb3c(reinterpret_cast<Struct_02020fc4_2 *>(var0->pImages_20_[var4].unknown_8_),
                                              static_cast<char *>(var2), arg2, 1, 0);
         BackgroundLoader::GetInstance()->RemoveTask(arg1[var4]);
         arg1[var4] = -1;

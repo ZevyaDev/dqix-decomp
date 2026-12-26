@@ -14,11 +14,11 @@ struct Struct_ov031_0224c980_12 {
     int unknown_44_;
     int (*unknown_48_)();
     unsigned char unknown_4c_[0xd0];
-    int unknown_11c_;
-    void* unknown_120_;
+    int dhcpReceiveBufferSize_11c_;
+    void* pDHCPReceiveBuffer_120_;
     unsigned char unknown_124_[4];
-    int unknown_128_;
-    void* unknown_12c_;
+    int dhcpSendBufferSize_128_;
+    void* pDHCPSendBuffer_12c_;
 };
 struct Struct_ov031_0224ca00_2 {
     int unknown_0_;
@@ -68,10 +68,10 @@ extern "C" ARM void func_ov031_02203c6c() {
     int var5;
     gIPStack_ov031_0224c980.unknown_44_ = 0;
     VectorizedMemset(data_ov031_0224ca60, 0, 0x64);
-    gIPStack_ov031_0224c980.unknown_11c_ = 0x180;
-    gIPStack_ov031_0224c980.unknown_120_ = gDHCPSocketReceiveBuffer_ov031_0224d02c;
-    gIPStack_ov031_0224c980.unknown_128_ = 0x180;
-    gIPStack_ov031_0224c980.unknown_12c_ = gDHCPSocketSendBuffer_ov031_0224ceac;
+    gIPStack_ov031_0224c980.dhcpReceiveBufferSize_11c_ = 0x180;
+    gIPStack_ov031_0224c980.pDHCPReceiveBuffer_120_ = gDHCPSocketReceiveBuffer_ov031_0224d02c;
+    gIPStack_ov031_0224c980.dhcpSendBufferSize_128_ = 0x180;
+    gIPStack_ov031_0224c980.pDHCPSendBuffer_12c_ = gDHCPSocketSendBuffer_ov031_0224ceac;
     SetContextConnection_ov031_02203164((int)data_ov031_0224ca60);
     var4 = 1;
     var5 = 1;

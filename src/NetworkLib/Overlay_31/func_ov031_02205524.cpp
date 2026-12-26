@@ -30,14 +30,14 @@ struct Struct_ov031_02205524_4 {
 };
 struct Struct_ov031_02205524_3 {
     char unknown_0_[0x3c];
-    Struct_ov031_02205620 unknown_3c_;
+    Struct_ov031_02205620 receiveBuffer_3c_;
     int unknown_44_;
     Struct_ov031_02205620 unknown_48_, unknown_50_, unknown_58_;
     int unknown_60_;
-    Struct_ov031_02205524_2* unknown_64_;
+    Struct_ov031_02205524_2* pReceiveWorker_64_;
     Struct_ov031_02205524_4* unknown_68_;
     char unknown_6c_[6];
-    signed char unknown_72_, unknown_73_;
+    signed char unknown_72_, socketType_73_;
     char unknown_74_[12];
     char unknown_80_[1];
 };
@@ -53,15 +53,15 @@ extern "C" int func_ov031_02205620(int, Struct_ov031_02205620*, int);
 
 // USA: func_ov031_02205524
 extern "C" ARM int func_ov031_02205524(Struct_ov031_02205524_3* arg0, Struct_ov031_02205524* arg1) {
-    arg0->unknown_73_ = arg1->unknown_0_;
+    arg0->socketType_73_ = arg1->unknown_0_;
     arg0->unknown_72_ = arg1->unknown_1_;
     int var0 = (int)arg0->unknown_80_;
     if (arg1->unknown_2_) {
         Struct_ov031_02205524_2* var1 = (Struct_ov031_02205524_2*)var0;
-        arg0->unknown_64_ = var1;
+        arg0->pReceiveWorker_64_ = var1;
         var1->unknown_fc_ = arg1->unknown_4_;
         var0 = func_ov031_02205648((int)var1->unknown_114_, var1, &arg1->unknown_10_);
-        var0 = func_ov031_02205620(var0, &arg0->unknown_3c_, arg1->unknown_2_);
+        var0 = func_ov031_02205620(var0, &arg0->receiveBuffer_3c_, arg1->unknown_2_);
         var0 = func_ov031_02205620(var0, &arg0->unknown_50_, arg1->unknown_8_);
         var1->unknown_10a_ = arg1->unknown_e_;
         var1->unknown_110_ = 0;

@@ -9,10 +9,10 @@ struct Entry {
     char unknown_0_[0x30];
 #endif
     int unknown_30_;
-    unsigned short unknown_34_;
-    unsigned short unknown_36_;
+    unsigned short currHP_34_;
+    unsigned short maxHP_36_;
     unsigned short unknown_38_;
-    unsigned short unknown_3a_;
+    unsigned short maxMP_3a_;
 };
 #if defined(jpn)
 #define RG(u, j) (j)
@@ -34,10 +34,10 @@ extern "C" ARM void func_ov002_0215b814(char *arg0) {
         GameObject *var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
         if (var3 != 0 && var3->baseStats_->unk[0] != 0) {
             sprintf(var1->unknown_0_, var3->baseStats_->unk);
-            var1->unknown_34_ = var3->unknown_ac_.unknown_84_->unknown_4_;
-            var1->unknown_36_ = var3->baseStats_->primaryStats.maxHP;
+            var1->currHP_34_ = var3->unknown_ac_.unknown_84_->unknown_4_;
+            var1->maxHP_36_ = var3->baseStats_->primaryStats.maxHP;
             var1->unknown_38_ = var3->unknown_ac_.unknown_84_->unknown_6_;
-            var1->unknown_3a_ = var3->baseStats_->primaryStats.maxMP;
+            var1->maxMP_3a_ = var3->baseStats_->primaryStats.maxMP;
             var1->unknown_30_ = var3->unknown_ac_.unknown_84_->unknown_0_;
         }
     }

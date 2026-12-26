@@ -2,9 +2,9 @@
 
 struct Struct_ov031_0222ef08 {
 	unsigned char unknown_0_[0x38];
-	int unknown_38_;
+	int pRowScrollTask_38_;
 	unsigned char unknown_3c_[4];
-	unsigned char unknown_40_;
+	unsigned char chosenItem_40_;
 	unsigned char unknown_41_[4];
 	unsigned char unknown_45_;
 	unsigned char unknown_46_[1];
@@ -36,7 +36,7 @@ extern "C" ARM void* AddTask_ov031_0223e218(void* listIndex, void* callback, voi
 
 // USA: func_ov031_0222ef08
 extern "C" ARM void func_ov031_0222ef08(void) {
-	if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ != 0 || gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_45_ != 0) {
+	if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ != 0 || gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_45_ != 0) {
 		return;
 	}
 	if (ChooseTouchedConnectionSettingsItem_ov031_0222f188() != 0) {
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 	}
 	if (AreKeysPressed_ov031_0223d354(2) != 0) {
 		PlayWifiSetupSoundEffect_ov031_02236878(7);
-		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_ = 0xd;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_ = 0xd;
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222f68c);
 		return;
 	}
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 			return;
 		}
 		PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
 		return;
 	}
 	if (AreKeysReleased_ov031_0223d3d4(0x200) != 0) {
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 			return;
 		}
 		PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
 		return;
 	}
 	if (AreKeysReleased_ov031_0223d3d4(0x100) != 0) {

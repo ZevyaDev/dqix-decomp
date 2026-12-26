@@ -28,11 +28,11 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
     for (int var7 = 0; var7 < var3; var7++) {
         Struct_020177d4_4 *var8 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var7));
         Struct_02015554 *var9  = &var0->unknown_44_[var7];
-        int var10                  = var8->unknown_4_;
+        int var10                  = var8->parentId_4_;
         if (var10 > -1) {
             for (int var11 = 0; var11 < var3; var11++) {
                 Struct_02015554 *var12 = &var0->unknown_44_[var11];
-                if (var8->unknown_4_ == var12->id_0_) {
+                if (var8->parentId_4_ == var12->id_0_) {
                     var9->pParent_28_ = var12;
                     func_020130b0(reinterpret_cast<Struct_020130b0 *>(var12), reinterpret_cast<Struct_020130b0 *>(var9));
                     break;
@@ -58,18 +58,18 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
         Vector3i var19              = var17->unknown_8_;
         if (var18->pParent_28_ == NULL) Vector3fix_Add(&var19, &var0->unknown_48_, &var19);
 
-        if (var17->unknown_6_ & 0x10)
+        if (var17->visibilityFlags_6_ & 0x10)
             var18->flags_2_ |= 4;
-        else if (var17->unknown_6_ & (1 << var13))
+        else if (var17->visibilityFlags_6_ & (1 << var13))
             var18->flags_2_ &= ~4;
         else
             var18->flags_2_ |= 4;
 
-        if (var17->unknown_2_ < 0) {
+        if (var17->resourceId_2_ < 0) {
             var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var17->unknown_0_];
         } else {
             int var20 =
-                func_0201f1b0(reinterpret_cast<Struct_020177d4_3 *>(&var0->unknown_0_.unknown_4_), var17->unknown_2_);
+                func_0201f1b0(reinterpret_cast<Struct_020177d4_3 *>(&var0->unknown_0_.unknown_4_), var17->resourceId_2_);
             if (var20 >= 0) var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var20];
         }
 

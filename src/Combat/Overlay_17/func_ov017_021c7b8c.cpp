@@ -12,7 +12,7 @@
 
 struct Struct_ov017_021c7b8c {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short memberIndex_2_;
     unsigned int unknown_4_0_:3, unknown_4_3_:3, unknown_4_6_:3, unknown_5_1_:3, unknown_5_4_:3;
     unsigned int unknown_5_7_:3, unknown_6_2_:3, unknown_6_5_:3, unknown_7_0_:3, unknown_7_3_:3;
     unsigned int :0;
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov017_021c7b8c() {
         GameObject* var6 = var0->GetCombatantByIndex(var5);
         if (!var6 || !((Struct_ov017_021c7b8c_3*)var6->currentStats_)->unknown_26_) continue;
         var3->unknown_0_ = var1->unknown_8_;
-        var3->unknown_2_ = var5;
+        var3->memberIndex_2_ = var5;
         Struct_ov017_021c7b8c_3* var7 = (Struct_ov017_021c7b8c_3*)var6->currentStats_;
         var3->unknown_a_ = 1;
         var3->unknown_4_0_ = var7->unknown_70_[0];
