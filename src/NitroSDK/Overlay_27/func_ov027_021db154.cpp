@@ -16,7 +16,7 @@ struct Struct_0202bc00 { unsigned char unknown_0_[0x16]; };
 
 struct Struct_ov027_021db154 {
     unsigned char unknown_0_[0x358];
-    unsigned char unknown_358_;
+    unsigned char consoleCount_358_;
     unsigned char unknown_359_[0x35a - 0x359];
     unsigned short unknown_35a_;
     unsigned short unknown_35c_;
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
     unsigned char var1 = gMultibootHostInfoSender_ov027_021dd940.nextSequenceNumber_29_;
     gMultibootHostInfoSender_ov027_021dd940.nextSequenceNumber_29_ = var1 + 1;
     gMultibootHostInfoSender_ov027_021dd940.sequenceNumber_47_ = var1;
-    gMultibootHostInfoSender_ov027_021dd940.consoleCount_4a_ = var0->unknown_358_;
+    gMultibootHostInfoSender_ov027_021dd940.consoleCount_4a_ = var0->consoleCount_358_;
     gMultibootHostInfoSender_ov027_021dd940.consoleMask_4c_ = var0->unknown_35a_;
     gMultibootHostInfoSender_ov027_021dd940.unknown_4e_ = var0->unknown_35c_;
 

@@ -11,9 +11,9 @@
 
 struct Struct_ov012_02187608_2
 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
     unsigned int unknown_2_5_ : 4;
     unsigned int unknown_3_1_ : 1;
     unsigned int unknown_3_2_ : 1;
@@ -22,7 +22,7 @@ struct Struct_ov012_02187608_2
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
-    unsigned int unknown_4_0_ : 9;
+    unsigned int age_4_0_ : 9;
     int unknown_5_1_ : 10;
     int unknown_6_3_ : 11;
     int unknown_7_6_ : 1;
@@ -135,9 +135,9 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
     if (arg0->step_1370_ == 3)
     {
         GameState* var0 = GameState::GetInstance();
-        arg0->birthYear_13fc_ = inline_ov012_02187608(var0)->unknown_0_0_;
-        arg0->birthMonth_13fe_ = inline_ov012_02187608(var0)->unknown_1_4_;
-        arg0->birthDay_13ff_ = inline_ov012_02187608(var0)->unknown_2_0_;
+        arg0->birthYear_13fc_ = inline_ov012_02187608(var0)->birthYear_0_0_;
+        arg0->birthMonth_13fe_ = inline_ov012_02187608(var0)->birthMonth_1_4_;
+        arg0->birthDay_13ff_ = inline_ov012_02187608(var0)->birthDay_2_0_;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218a054(arg0);
@@ -250,11 +250,11 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
             Struct_ov012_02187608_2* var6 = inline_ov012_02187608(var5);
             RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            var6->unknown_0_0_ = arg0->birthYear_13fc_;
-            var6->unknown_1_4_ = arg0->birthMonth_13fe_;
-            var6->unknown_2_0_ = arg0->birthDay_13ff_;
+            var6->birthYear_0_0_ = arg0->birthYear_13fc_;
+            var6->birthMonth_1_4_ = arg0->birthMonth_13fe_;
+            var6->birthDay_2_0_ = arg0->birthDay_13ff_;
             var6->unknown_3_4_ = 1;
-            var6->unknown_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
+            var6->age_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
 #if defined(jpn)
             func_ov012_0218bba0(arg0, 0, -1);
 #else

@@ -7,18 +7,18 @@
 
 struct Struct_ov008_0218aa24_6 {
     char unknown_0_[0xc];
-    unsigned int unknown_c_0_ : 4;
+    unsigned int vocation_c_0_ : 4;
     unsigned int unknown_c_4_ : 4;
-    unsigned int unknown_d_0_ : 7;
+    unsigned int level_d_0_ : 7;
     unsigned int unknown_d_7_ : 17;
     char unknown_10_[0x2e - 0x10];
-    unsigned char unknown_2e_0_ : 1;
+    unsigned char gender_2e_0_ : 1;
     unsigned char unknown_2e_1_ : 7;
     char unknown_2f_[0x4e - 0x2f];
     unsigned char unknown_4e_0_ : 1;
-    unsigned char unknown_4e_1_ : 4;
+    unsigned char revocationCount_4e_1_ : 4;
     unsigned char unknown_4e_5_ : 3;
-    unsigned char unknown_4f_;
+    unsigned char color_4f_;
 };
 
 struct Struct_ov008_0218aa24_4 {
@@ -184,10 +184,10 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var6 = var10->unknown_56a_;
     } else {
         Struct_ov008_0218aa24_6* var12 = arg0->pGuest_ebc_;
-        var3 = var12->unknown_c_0_;
-        var4 = var12->unknown_d_0_;
-        var5 = var12->unknown_4e_1_;
-        var6 = var12->unknown_4f_;
+        var3 = var12->vocation_c_0_;
+        var4 = var12->level_d_0_;
+        var5 = var12->revocationCount_4e_1_;
+        var6 = var12->color_4f_;
         var7 = (const char*)var12;
     }
     FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
@@ -297,11 +297,11 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var23 = var30->unknown_56a_;
     } else {
         Struct_ov008_0218aa24_6* var32 = arg0->pGuest_ebc_;
-        var22 = var32->unknown_c_0_;
-        var26 = var32->unknown_d_0_;
-        var24 = var32->unknown_2e_0_;
-        var25 = var32->unknown_4e_1_;
-        var23 = var32->unknown_4f_;
+        var22 = var32->vocation_c_0_;
+        var26 = var32->level_d_0_;
+        var24 = var32->gender_2e_0_;
+        var25 = var32->revocationCount_4e_1_;
+        var23 = var32->color_4f_;
         var27 = var32;
     }
     func_02042764(var27, var18, 1);

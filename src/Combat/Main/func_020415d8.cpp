@@ -11,26 +11,26 @@ struct Struct_020415d8 {
 #endif
     unsigned short unknown_2d0_;
     char unknown_2d2_[2];
-    int unknown_2d4_;
+    int targetFacing_2d4_;
     char unknown_2d8_[0xc];
     int unknown_2e4_;
-    unsigned char unknown_2e8_;
+    unsigned char animationIndex_2e8_;
     char unknown_2e9_[3];
-    int unknown_2ec_;
+    int moveSpeed_2ec_;
     unsigned char unknown_2f0_;
     char unknown_2f1_[3];
-    int unknown_2f4_;
+    int pAnimationName_2f4_;
 };
 
 // USA: func_020415d8
 extern "C" ARM void func_020415d8(struct Struct_020415d8* arg0) {
     InitPartyMember_02037d10(arg0);
     arg0->unknown_2d0_ = 0;
-    arg0->unknown_2d4_ = 0;
+    arg0->targetFacing_2d4_ = 0;
     arg0->unknown_2e4_ = 0;
-    arg0->unknown_2e8_ = 0;
-    arg0->unknown_2f4_ = 0;
-    arg0->unknown_2ec_ = 0x7a;
+    arg0->animationIndex_2e8_ = 0;
+    arg0->pAnimationName_2f4_ = 0;
+    arg0->moveSpeed_2ec_ = 0x7a;
     arg0->unknown_2f0_ = 0;
     arg0->unknown_0_ |= 0x4000;
     arg0->unknown_0_ &= ~0x80;

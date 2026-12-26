@@ -28,23 +28,23 @@ struct Struct_0204c030_4 {
 struct Struct_0204c030_5 {
     union {
         Vector3s unknown_0_[4];
-        short unknown1_0_[12];
+        short coordinates_0_[12];
     };
-    unsigned char unknown_18_0_ : 4;
-    unsigned char unknown_18_4_ : 4;
-    unsigned char unknown_19_0_ : 4;
-    unsigned char unknown_19_4_ : 4;
-    unsigned char unknown_1a_0_ : 4;
-    unsigned char unknown_1a_4_ : 4;
+    unsigned char minXIndex_18_0_ : 4;
+    unsigned char minYIndex_18_4_ : 4;
+    unsigned char minZIndex_19_0_ : 4;
+    unsigned char maxXIndex_19_4_ : 4;
+    unsigned char maxYIndex_1a_0_ : 4;
+    unsigned char maxZIndex_1a_4_ : 4;
     unsigned char unknown_1b_0_ : 1;
     unsigned char unknown_1b_1_ : 7;
 
-    short inline_0204c030_7() const { return unknown1_0_[unknown_18_0_]; }
-    short inline_0204c030_8() const { return unknown1_0_[unknown_18_4_]; }
-    short inline_0204c030_9() const { return unknown1_0_[unknown_19_0_]; }
-    short inline_0204c030() const { return unknown1_0_[unknown_19_4_]; }
-    short inline_0204c030_2() const { return unknown1_0_[unknown_1a_0_]; }
-    short inline_0204c030_3() const { return unknown1_0_[unknown_1a_4_]; }
+    short inline_0204c030_7() const { return coordinates_0_[minXIndex_18_0_]; }
+    short inline_0204c030_8() const { return coordinates_0_[minYIndex_18_4_]; }
+    short inline_0204c030_9() const { return coordinates_0_[minZIndex_19_0_]; }
+    short inline_0204c030() const { return coordinates_0_[maxXIndex_19_4_]; }
+    short inline_0204c030_2() const { return coordinates_0_[maxYIndex_1a_0_]; }
+    short inline_0204c030_3() const { return coordinates_0_[maxZIndex_1a_4_]; }
     void inline_0204c030_4(Struct_0204c030_6* arg0) const { func_0204c608(arg0, inline_0204c030_7(), inline_0204c030_8(), inline_0204c030_9()); }
     void inline_0204c030_5(Struct_0204c030_6* arg0) const { func_0204c608(arg0, inline_0204c030(), inline_0204c030_2(), inline_0204c030_3()); }
     Struct_0204c030_3 inline_0204c030_6() const {

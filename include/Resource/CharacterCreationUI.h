@@ -32,19 +32,19 @@ struct Struct_02000c9c_7 {
 struct Struct_ov023_021d9c7c {
     unsigned char unknown_0_[4];
     int unknown_4_[20];
-    int unknown_54_[16];
+    int keyCursor_54_[16];
     unsigned char unknown_94_[4];
     Struct_02000c9c_7* unknown_98_;
     void* unknown_9c_;
-    short unknown_a0_[8];
+    short nextLayout_a0_[8];
     unsigned char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
     unsigned char unknown_b2_;
     unsigned char unknown_b3_;
     unsigned char unknown_b4_;
-    unsigned char unknown_b5_;
-    unsigned char unknown_b6_;
-    unsigned char unknown_b7_;
+    unsigned char isNextWindowTransparent_b5_;
+    unsigned char isNextWindowFrameless_b6_;
+    unsigned char fontSize_b7_;
     unsigned int unknown_b8_;
 };
 

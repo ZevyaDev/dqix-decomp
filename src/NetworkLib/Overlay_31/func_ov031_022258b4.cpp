@@ -18,12 +18,12 @@ struct NumericKeypad_ov031_022258b4 {
     void* buttonSprites_40_[2];
     void* rowTextSprites_48_[4];
     void* pCursorSprite_58_;
-    void* unknown_5c_;
+    void* pTask_5c_;
     char unknown_60_;
     signed char unknown_61_;
-    signed char unknown_62_;
+    signed char highlightedKeyIndex_62_;
     signed char cursorKeyIndex_63_;
-    signed char unknown_64_;
+    signed char previousCursorKeyIndex_64_;
     unsigned char unknown_65_;
     unsigned char unknown_66_;
     unsigned char unknown_67_;
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov031_022258b4() {
     gNumericKeypad_ov031_02250c00->pCursorSprite_58_ = CreateSprite_ov031_0223be70(0, 0x44, 1);
     SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->pCursorSprite_58_, -1, 0x200, 0);
     SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gNumericKeypad_ov031_02250c00->pCursorSprite_58_, -1, 2);
-    gNumericKeypad_ov031_02250c00->unknown_5c_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02225c90, 0, 0x78);
+    gNumericKeypad_ov031_02250c00->pTask_5c_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02225c90, 0, 0x78);
     SetNumericKeypadRowY_ov031_022266b0(0, 0xc0);
 }
 
@@ -224,7 +224,7 @@ extern const signed char data_ov031_02248d3a[56] = {
 // USA: func_ov031_02225bf0
 extern "C" ARM void func_ov031_02225bf0(void) {
 	FreeSprite_ov031_0223ba20(gNumericKeypad_ov031_02250c00->pCursorSprite_58_);
-	SetTaskCallback_ov031_0223e2b8(gNumericKeypad_ov031_02250c00->unknown_5c_, (int)func_ov031_02226b10);
+	SetTaskCallback_ov031_0223e2b8(gNumericKeypad_ov031_02250c00->pTask_5c_, (int)func_ov031_02226b10);
 }
 
 // USA: func_ov031_02225c24
@@ -515,10 +515,10 @@ clear:
 
 // USA: func_ov031_022264c8
 extern "C" ARM void func_ov031_022264c8(int arg0) {
-	if (arg0 == gNumericKeypad_ov031_02250c00->unknown_62_) return;
+	if (arg0 == gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_) return;
 	func_ov031_02226910(arg0, 1);
-	func_ov031_02226910(gNumericKeypad_ov031_02250c00->unknown_62_, 0);
-	gNumericKeypad_ov031_02250c00->unknown_62_ = arg0;
+	func_ov031_02226910(gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_, 0);
+	gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_ = arg0;
 }
 
 // USA: func_ov031_02226514
@@ -662,18 +662,18 @@ extern "C" ARM void func_ov031_02226a64(int arg0) {
 	signed char var3 = var2->cursorKeyIndex_63_;
 	if (var3 == 0xd) {
 		if (arg0 == 1 || arg0 == 3) {
-			var2->unknown_64_ = var0;
+			var2->previousCursorKeyIndex_64_ = var0;
 			goto end;
 		}
 	}
 	if (var3 == -1) {
-		signed char var4 = var2->unknown_64_;
+		signed char var4 = var2->previousCursorKeyIndex_64_;
 		if (var4 == 1 || var4 == 0xa) var2->cursorKeyIndex_63_ = 0xa;
 		else var2->cursorKeyIndex_63_ = 0xb;
 		goto end;
 	}
 	if (var3 == -2) {
-		signed char var5 = var2->unknown_64_;
+		signed char var5 = var2->previousCursorKeyIndex_64_;
 		if (var5 == 1 || var5 == 0xa) var2->cursorKeyIndex_63_ = 1;
 		else var2->cursorKeyIndex_63_ = 2;
 	}

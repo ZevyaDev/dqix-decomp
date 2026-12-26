@@ -29,7 +29,7 @@ struct Struct_ov017_021cd748_7 {
     unsigned short eventId_8_;
     char unknown_a_[0xc];
     unsigned short unknown_16_;
-    unsigned short unknown_18_;
+    unsigned short syncEventId_18_;
     char unknown_1a_[0x36];
     unsigned short flags_50_;
 #if defined(jpn)
@@ -43,7 +43,7 @@ struct Struct_ov017_021cd748_7 {
     char unknown_11a_[0x5e];
     unsigned char unknown_178_0_ : 1;
     unsigned char unknown_178_1_ : 7;
-    unsigned char unknown_179_;
+    unsigned char storyChapter_179_;
     unsigned char unknown_17a_;
     unsigned char storySubStep_17b_;
     float dayTimer_17c_;
@@ -130,12 +130,12 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
                 Struct_0206ea7c_2* var10 = func_0206ea7c(var9, var9->unknown_332_);
                 var2->unknown_178_0_ = 0;
                 var2->unknown_178_1_ = 0;
-                var2->unknown_179_ = 0;
+                var2->storyChapter_179_ = 0;
                 var2->unknown_17a_ = 0;
                 var2->storySubStep_17b_ = 0;
                 var2->dayTimer_17c_ = -1.0f;
                 var2->unknown_178_0_ = 1;
-                var2->unknown_179_ = var10->unknown_0_;
+                var2->storyChapter_179_ = var10->unknown_0_;
                 var2->unknown_17a_ = var10->unknown_1_;
                 var2->storySubStep_17b_ = var10->unknown_2_;
                 var2->dayTimer_17c_ = arg1->unknown_10_;
@@ -146,7 +146,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
     } else {
         if (IsNotLocalWirelessGuest_0202c508(arg4) && IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) {
             unsigned short var11 = arg1->unknown_6_;
-            unsigned short var12 = var2->unknown_18_;
+            unsigned short var12 = var2->syncEventId_18_;
             unsigned short var13 = var2->unknown_16_;
             if (var11 == var12 || var11 == var13) SendEventTaskEvent_ov017_021bc6e0(var2, arg0, var2->flags_50_);
         }

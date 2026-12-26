@@ -16,12 +16,12 @@ struct Struct_ov000_02174324 {
 
 struct Struct_ov000_02174324_2 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x22 - 0x1c];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x26 - 0x23];
-    unsigned char unknown_26_;
+    unsigned char priority_26_;
     char unknown_27_[0x28 - 0x27];
 };
 
@@ -78,10 +78,10 @@ extern "C" ARM int func_ov000_02174324(struct Struct_ov000_02174324_3* arg0, int
     if (!var2) return 0;
 
     struct Struct_ov000_02174324_2* var7 = &arg0->unknown_170_[var4];
-    var7->unknown_14_ = arg2 << 12;
-    var7->unknown_18_ = arg3 << 12;
-    var7->unknown_22_ = var5;
-    var7->unknown_26_ = 1;
+    var7->positionX_14_ = arg2 << 12;
+    var7->positionY_18_ = arg3 << 12;
+    var7->destinationObjIndex_22_ = var5;
+    var7->priority_26_ = 1;
     ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var7));
     return 1;
 }

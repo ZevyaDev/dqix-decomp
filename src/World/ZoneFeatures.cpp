@@ -565,13 +565,13 @@ extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
 {
     Struct_020134e0::Struct_0201dfcc var0;
     arg0 = arg0->ToVec3fix(&var0.unknown_0_.unknown1_0_);
-    arg0 = arg0->ToVec3fix(&var0.unknown_c_.unknown1_0_);
-    var0.unknown_18_ = 4096.0f * (arg0++)->ToFloat();
+    arg0 = arg0->ToVec3fix(&var0.size_c_.unknown1_0_);
+    var0.rotationY_18_ = 4096.0f * (arg0++)->ToFloat();
 
-    fix32_t var1 = -var0.unknown_c_.unknown1_0_.x / 2;
-    fix32_t var2 = -var0.unknown_c_.unknown1_0_.z / 2;
-    fix32_t var3 = var0.unknown_c_.unknown1_0_.x / 2;
-    fix32_t var4 = var0.unknown_c_.unknown1_0_.z / 2;
+    fix32_t var1 = -var0.size_c_.unknown1_0_.x / 2;
+    fix32_t var2 = -var0.size_c_.unknown1_0_.z / 2;
+    fix32_t var3 = var0.size_c_.unknown1_0_.x / 2;
+    fix32_t var4 = var0.size_c_.unknown1_0_.z / 2;
 
     Vector3fix var5[4] = { 0 };
 
@@ -585,32 +585,32 @@ extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
     var5[3].z = var4;
 
     Matrix4x3 var6;
-    var6 = _Z15RotationMatrixYi(var0.unknown_18_);
+    var6 = _Z15RotationMatrixYi(var0.rotationY_18_);
 
     for (int var7 = 0; var7 < 4; var7++)
         Mat4x3_ApplyToVector(&var5[var7], &var6, &var5[var7]);
 
-    var0.unknown_1c_ = var5[0].x;
-    var0.unknown_20_ = var5[0].z;
-    var0.unknown_24_ = var5[0].x;
-    var0.unknown_28_ = var5[0].z;
+    var0.minX_1c_ = var5[0].x;
+    var0.minZ_20_ = var5[0].z;
+    var0.maxX_24_ = var5[0].x;
+    var0.maxZ_28_ = var5[0].z;
 
     for (int var8 = 1; var8 < 4; var8++)
     {
-        if (var0.unknown_1c_ > var5[var8].x)
-            var0.unknown_1c_ = var5[var8].x;
-        if (var0.unknown_20_ > var5[var8].z)
-            var0.unknown_20_ = var5[var8].z;
-        if (var0.unknown_24_ < var5[var8].x)
-            var0.unknown_24_ = var5[var8].x;
-        if (var0.unknown_28_ < var5[var8].z)
-            var0.unknown_28_ = var5[var8].z;
+        if (var0.minX_1c_ > var5[var8].x)
+            var0.minX_1c_ = var5[var8].x;
+        if (var0.minZ_20_ > var5[var8].z)
+            var0.minZ_20_ = var5[var8].z;
+        if (var0.maxX_24_ < var5[var8].x)
+            var0.maxX_24_ = var5[var8].x;
+        if (var0.maxZ_28_ < var5[var8].z)
+            var0.maxZ_28_ = var5[var8].z;
     }
 
-    fix32_t var9 = var0.unknown_1c_;
-    fix32_t var10 = var0.unknown_24_;
-    fix32_t var11 = var0.unknown_20_;
-    fix32_t var12 = var0.unknown_28_;
+    fix32_t var9 = var0.minX_1c_;
+    fix32_t var10 = var0.maxX_24_;
+    fix32_t var11 = var0.minZ_20_;
+    fix32_t var12 = var0.maxZ_28_;
 
     fix32_t var13 = var0.unknown_0_.unknown1_0_.x;
     fix32_t var14 = var0.unknown_0_.unknown1_0_.z;
@@ -620,10 +620,10 @@ extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
     var10 = var13 + var10;
     var12 = var14 + var12;
 
-    var0.unknown_1c_ = var9;
-    var0.unknown_20_ = var11;
-    var0.unknown_24_ = var10;
-    var0.unknown_28_ = var12;
+    var0.minX_1c_ = var9;
+    var0.minZ_20_ = var11;
+    var0.maxX_24_ = var10;
+    var0.maxZ_28_ = var12;
     gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e88c(var0);
     return 1;
 }
@@ -774,10 +774,10 @@ void Struct_020134e0::func_0201e88c(const Struct_0201dfcc& arg0)
 
     Struct_0201dfcc& var0 = unknown_84_[unknown_80_++];
     var0.unknown_0_ = arg0.unknown_0_;
-    var0.unknown_c_ = arg0.unknown_c_;
-    var0.unknown_18_ = arg0.unknown_18_;
-    var0.unknown_1c_ = arg0.unknown_1c_;
-    var0.unknown_20_ = arg0.unknown_20_;
-    var0.unknown_24_ = arg0.unknown_24_;
-    var0.unknown_28_ = arg0.unknown_28_;
+    var0.size_c_ = arg0.size_c_;
+    var0.rotationY_18_ = arg0.rotationY_18_;
+    var0.minX_1c_ = arg0.minX_1c_;
+    var0.minZ_20_ = arg0.minZ_20_;
+    var0.maxX_24_ = arg0.maxX_24_;
+    var0.maxZ_28_ = arg0.maxZ_28_;
 }
