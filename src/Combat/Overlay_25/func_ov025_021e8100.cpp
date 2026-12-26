@@ -11,7 +11,7 @@ struct Struct_ov025_021e8100 {
     short amplitude_a_;
 };
 
-extern "C" unsigned char* func_020100bc(GameState* gameState);
+extern "C" unsigned char* func_020100bc(GameState* arg0);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 
 // USA: func_ov025_021e8100

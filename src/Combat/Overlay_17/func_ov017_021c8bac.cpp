@@ -14,8 +14,8 @@ enum { Enum_ov017_021c8bac_14104 = 0x3508 };
 enum { Enum_ov017_021c8bac_14104 = 0x3718 };
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
 struct Struct_ov017_021c8bac {

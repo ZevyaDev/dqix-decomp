@@ -5,7 +5,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void func_ov017_021b86e0(void* arg0);
 
 struct Struct_ov017_021cbc0c { unsigned char unknown_0_[4]; unsigned short fieldMonsterId_4_; };
