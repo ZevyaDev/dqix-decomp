@@ -5,7 +5,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void SetScriptRefInt_ov017_021d6134(void*, int);
 
 struct Struct_ov001_02162d68 {
