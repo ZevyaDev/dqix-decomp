@@ -16,7 +16,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 
 struct Struct_ov004_02154250 { char unknown_0_[0xe0]; void (*unknown_e0_)(void*, int); };
-struct Struct_ov004_02154250_2 { struct Struct_ov004_02154250* unknown_0_; };
+struct Struct_ov004_02154250_2 { struct Struct_ov004_02154250* pVtable_0_; };
 
 // USA: func_ov004_02154250
 extern "C" ARM int func_ov004_02154250(void* arg0) {
@@ -32,11 +32,11 @@ extern "C" ARM int func_ov004_02154250(void* arg0) {
     void* var3 = GetMenuObjectList_ov011_021849c8(arg0);
     struct Struct_ov004_02154250_2* var4 = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(var3, 0x13);
     if (!var4) return 0;
-    var4->unknown_0_->unknown_e0_(var4, var2);
+    var4->pVtable_0_->unknown_e0_(var4, var2);
 
     struct Struct_ov004_02154250_2* var5 = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(var3, 0x14);
     if (!var5) return 0;
-    var5->unknown_0_->unknown_e0_(var5, var0);
+    var5->pVtable_0_->unknown_e0_(var5, var0);
 
 #if !defined(jpn)
     MoveMenuObjectToEmptyTextLabel_ov004_021536e0(arg0, 0x14, 0x19);

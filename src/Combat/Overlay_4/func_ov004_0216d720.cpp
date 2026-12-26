@@ -19,7 +19,7 @@ public:
     virtual void inline_ov004_0216d720_31();
     virtual void inline_ov004_0216d720_32(int arg0);
     char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
 };
 extern "C" Struct_ov004_0216d720* FindMenuObjectById_ov023_021f6880(void** objectList, int id);
 
@@ -30,13 +30,13 @@ extern "C" ARM int func_ov004_0216d720(void* arg0) {
     if (var0) {
         var0->inline_ov004_0216d720_18(0);
         var0->inline_ov004_0216d720_32(0);
-        var0->unknown_c_ |= 0x50;
+        var0->flags_c_ |= 0x50;
     }
     Struct_ov004_0216d720* var1 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
     if (var1) {
         var1->inline_ov004_0216d720_18(0);
         var1->inline_ov004_0216d720_32(0);
-        var1->unknown_c_ |= 0x50;
+        var1->flags_c_ |= 0x50;
     }
     Struct_ov004_0216d720* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x12d);
     if (var2) {

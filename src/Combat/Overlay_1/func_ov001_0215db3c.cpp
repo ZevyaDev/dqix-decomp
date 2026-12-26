@@ -11,7 +11,7 @@ extern "C" void SetScriptRefFloat_ov017_021d6148(Struct_ov001_0215af34* value, u
 extern "C" unsigned int _fflt(int);
 extern "C" unsigned int _fdiv(unsigned int, unsigned int);
 
-struct Struct_ov001_0215db3c { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov001_0215db3c { int unknown_0_, unknown_4_, z_8_; };
 
 // USA: func_ov001_0215db3c
 extern "C" ARM int func_ov001_0215db3c(void* arg0) {
@@ -20,6 +20,6 @@ extern "C" ARM int func_ov001_0215db3c(void* arg0) {
     Struct_ov001_0215db3c var1 = *(Struct_ov001_0215db3c*)((char*)var0 + 0x70);
     SetScriptRefFloat_ov017_021d6148((Struct_ov001_0215af34*)arg0, _fdiv(_fflt(var1.unknown_0_), 0x45800000u));
     SetScriptRefFloat_ov017_021d6148((Struct_ov001_0215af34*)((char*)arg0 + 0x8), _fdiv(_fflt(var1.unknown_4_), 0x45800000u));
-    SetScriptRefFloat_ov017_021d6148((Struct_ov001_0215af34*)((char*)arg0 + 0x10), _fdiv(_fflt(var1.unknown_8_), 0x45800000u));
+    SetScriptRefFloat_ov017_021d6148((Struct_ov001_0215af34*)((char*)arg0 + 0x10), _fdiv(_fflt(var1.z_8_), 0x45800000u));
     return 1;
 }

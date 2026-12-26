@@ -14,7 +14,7 @@ extern char gDataPathFormat_ov023_021fef64[];
 
 struct Struct_ov023_021fb700 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int pFileName_10_;
     char unknown_14_[8];
     int unknown_1c_;
 };
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov023_021fb700(Struct_ov023_021fb700* arg0, void* arg1) 
     }
     char var1[0x50];
     BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    sprintf(var1, gDataPathFormat_ov023_021fef64, arg0->unknown_10_);
+    sprintf(var1, gDataPathFormat_ov023_021fef64, arg0->pFileName_10_);
     int var3 = var2->QueueLoadFile(var1, NULL);
     SetMenuLoadTaskId_ov023_021f6bb0(var0, var3);
     return 1;

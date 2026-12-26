@@ -13,7 +13,7 @@ struct NPCManager_0203dce4_2;
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2* npcManager, int index);
 
-struct Struct_ov001_02165880_10 { void* unknown_0_; char* unknown_4_; };
+struct Struct_ov001_02165880_10 { void* unknown_0_; char* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_10 data_ov001_02165880;
 
 // USA: func_ov001_0215bdd0
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov001_0215bdd0(char* arg0) {
     int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 0x10);
     var1 = ResolveEventObjectIndex_ov001_0215ad2c(var1);
 
-    ResetEventObjectSlot_ov001_0215acb4(data_ov001_02165880.unknown_4_ + (var2 << 4));
+    ResetEventObjectSlot_ov001_0215acb4(data_ov001_02165880.pEventObjectSlots_4_ + (var2 << 4));
 
     if (var3 == 0 || var3 == 1 || (unsigned)(var3 - 4) <= 1) {
         GameObject* var4 = NULL;
@@ -39,14 +39,14 @@ extern "C" ARM int func_ov001_0215bdd0(char* arg0) {
             var4 = var0->GetGameObjectByIndex(var1);
         }
         if (var4 == NULL) return 0;
-        return SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var4);
+        return SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.pEventObjectSlots_4_, var2, var3, var1, (int)var4);
     }
 
     if (var3 == 2 || var3 == 6) {
         struct NPC_0203dce4* var5 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), var1);
         if (var5 == NULL) return 0;
         var5->flags_0_ |= 0x10000;
-        return SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var5);
+        return SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.pEventObjectSlots_4_, var2, var3, var1, (int)var5);
     }
     return 0;
 }

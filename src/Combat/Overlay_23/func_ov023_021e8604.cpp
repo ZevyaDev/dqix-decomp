@@ -6,9 +6,9 @@
 namespace {
 struct Struct_ov023_021e8604 {
     unsigned char unknown_0_[0x4c];
-    Struct_0201099c_3 unknown_4c_;
+    Struct_0201099c_3 stringList_4c_;
     unsigned char unknown_54_[0x5d8 - 0x54];
-    char* unknown_5d8_;
+    char* pText_5d8_;
 };
 }
 
@@ -40,10 +40,10 @@ extern "C" ARM void func_ov023_021e8604(void* arg0) {
     SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var3, 0, var2->unknown_f74_);
     SetMessageNumberAlignment_020465d8((unsigned char*)var3, 0, 1);
     SetMessageNumberWidth_020465f0((unsigned char*)var3, 0, 0xa);
-    int var4 = ((int)((StringList*)(&var0->unknown_4c_))->GetString(2));
+    int var4 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(2));
 #if defined(jpn)
-    func_020474a8(((void*)(var3)), 0xa, ((const char*)(var4)), var0->unknown_5d8_);
+    func_020474a8(((void*)(var3)), 0xa, ((const char*)(var4)), var0->pText_5d8_);
 #else
-    func_02046608(var3, 0xa, ((void*)(var4)), var0->unknown_5d8_, 0x100, 0, 0);
+    func_02046608(var3, 0xa, ((void*)(var4)), var0->pText_5d8_, 0x100, 0, 0);
 #endif
 }

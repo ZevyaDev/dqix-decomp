@@ -14,7 +14,7 @@ extern "C" void LoadMenuObjectSprite_ov023_021f7290(void* object, void* menu, in
 
 struct Struct_ov023_021f71a8 {
     char unknown_0_[0x10];
-    char* unknown_10_;
+    char* pFileName_10_;
     char unknown_14_[0x1c - 0x14];
     int unknown_1c_;
 };
@@ -38,13 +38,13 @@ extern "C" ARM void func_ov023_021f71a8(struct Struct_ov023_021f71a8* arg0, void
 
     void* var4;
     unsigned int var5;
-    if (GetFileInNarc((void*)var2, arg0->unknown_10_, (const void**)&var4, &var5, 0)) {
+    if (GetFileInNarc((void*)var2, arg0->pFileName_10_, (const void**)&var4, &var5, 0)) {
         LoadMenuObjectSprite_ov023_021f7290(arg0, arg1, var2, var3);
         arg0->unknown_1c_ = 2;
         return;
     }
 
-    var4 = GetFileInPAC((void*)((void*)var2), (const char*)(arg0->unknown_10_), (unsigned int*)(&var5));
+    var4 = GetFileInPAC((void*)((void*)var2), (const char*)(arg0->pFileName_10_), (unsigned int*)(&var5));
     if (var4 == NULL) {
         return;
     }

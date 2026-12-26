@@ -20,7 +20,7 @@ struct Struct_ov024_021eb1ec {
     char unknown_0_[0x3a];
     unsigned char unknown_3a_;
     unsigned char unknown_3b_0_:3;
-    unsigned char unknown_3b_3_:1;
+    unsigned char isCoupDeGraceReady_3b_3_:1;
     unsigned char unknown_3b_4_:4;
 };
 
@@ -53,5 +53,5 @@ extern "C" ARM int func_ov024_021eb1ec(void* arg0, int arg1) {
     if (IsDead_02010088((struct Struct_02010088*)var1)) {
         return 0;
     }
-    return ((struct Struct_ov024_021eb1ec*)var1->currentStats_)->unknown_3b_3_ == 0;
+    return ((struct Struct_ov024_021eb1ec*)var1->currentStats_)->isCoupDeGraceReady_3b_3_ == 0;
 }

@@ -3,7 +3,7 @@
 extern "C" void __clear(void* arg0, int arg1);
 
 struct Struct_ov024_021f8d80_3 {
-	unsigned short unknown_0_;
+	unsigned short currHP_0_;
 	char unknown_2_[0x14 - 2];
 	unsigned int unknown_14_;
 };
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov024_021f8d80(void* arg0, int* arg1, struct Struct_ov02
 			var0[var1] = 2;
 		} else if (var3 & 0x10) {
 			var0[var1] = 3;
-		} else if (var2->unknown_0_ <= arg6[var1]) {
+		} else if (var2->currHP_0_ <= arg6[var1]) {
 			var0[var1] = 5;
 		} else {
 			var0[var1] = 4;
@@ -42,8 +42,8 @@ extern "C" ARM int func_ov024_021f8d80(void* arg0, int* arg1, struct Struct_ov02
 		if (var0[var5] > var0[var4]) {
 			var4 = var5;
 		} else if (var0[var5] == var0[var4]) {
-			int var6 = arg3[var5]->unknown_138_->unknown_0_;
-			int var7 = arg3[var4]->unknown_138_->unknown_0_;
+			int var6 = arg3[var5]->unknown_138_->currHP_0_;
+			int var7 = arg3[var4]->unknown_138_->currHP_0_;
 			int var8 = 0;
 			int var9 = var6 - (int)arg5[var5] * arg7;
 			int var10 = var7 - (int)arg5[var4] * arg7;

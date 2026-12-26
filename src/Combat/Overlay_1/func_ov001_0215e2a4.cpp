@@ -18,13 +18,13 @@ extern "C" void* FindEventMessage_ov001_02153884(struct Struct_ov001_021658d8* m
 
 extern Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 
-struct Struct_ov001_0215e2a4 { char unknown_0_[4]; int unknown_4_; };
-struct Struct_ov001_0215e2a4_2 { int unknown_0_; };
+struct Struct_ov001_0215e2a4 { char unknown_0_[4]; int pText_4_; };
+struct Struct_ov001_0215e2a4_2 { int type_0_; };
 
 // USA: func_ov001_0215e2a4
 extern "C" ARM int func_ov001_0215e2a4(Struct_ov001_0215e2a4_2* arg0, int arg1) {
     char* var0 = (char*)GetMessageWindow_020421a0();
-    int var1 = arg0->unknown_0_;
+    int var1 = arg0->type_0_;
     switch (var1) {
     case 0: {
         int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
@@ -37,9 +37,9 @@ extern "C" ARM int func_ov001_0215e2a4(Struct_ov001_0215e2a4_2* arg0, int arg1) 
             if (var5 & 1) var4 = 0;
         }
 #if defined(jpn)
-        StartMessage_0204500c(var0, var3->unknown_4_, var4);
+        StartMessage_0204500c(var0, var3->pText_4_, var4);
 #else
-        StartMessage_0204500c(var0, var3->unknown_4_, var4, 0xe3);
+        StartMessage_0204500c(var0, var3->pText_4_, var4, 0xe3);
 #endif
         *(int*)(var0 + Enum_ov001_0215e2a4_2456) = 1;
         break;

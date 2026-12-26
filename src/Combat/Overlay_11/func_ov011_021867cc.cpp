@@ -11,7 +11,7 @@ struct Struct_ov011_021867cc {
     void (*unknown_d4_)(void*);
 };
 struct Struct_ov011_021867cc_2 {
-    struct Struct_ov011_021867cc* unknown_0_;
+    struct Struct_ov011_021867cc* pVtable_0_;
 };
 
 extern "C" struct Struct_ov011_021867cc_2* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -23,6 +23,6 @@ extern "C" ARM int func_ov011_021867cc(struct ScriptValue_ov011_02184c30* arg0) 
     void* var2 = GetMenuObjectList_ov011_021849c8(var1);
     struct Struct_ov011_021867cc_2* var3 = FindMenuObjectById_ov023_021f6880(var2, var0);
     if (!var3) return 0;
-    var3->unknown_0_->unknown_d4_(var3);
+    var3->pVtable_0_->unknown_d4_(var3);
     return 1;
 }
