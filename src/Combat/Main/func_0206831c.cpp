@@ -8,7 +8,7 @@ extern "C" int StringStartsWith_020d857c(signed char*, signed char*);
 extern "C" int func_020d2ff0(const char*);
 extern "C" int ParseDecimal_02005a94(const char*);
 struct Struct_020e7e5c {
-    signed char* unknown_0_;
+    signed char* pTagName_0_;
     void (*unknown_4_)(signed char*, signed char**, void*, int);
 };
 extern Struct_020e7e5c gValueTagHandlers_020e7e5c[];
@@ -25,11 +25,11 @@ extern "C" ARM void func_0206831c(void* arg0, signed char* arg1, signed char* ar
                 int var2 = 0;
                 Struct_020e7e5c* var3 = gValueTagHandlers_020e7e5c;
                 signed char* var4 = arg1 + 1;
-                while (var3->unknown_0_) {
-                    if (StringStartsWith_020d857c(var4, var3->unknown_0_)) {
+                while (var3->pTagName_0_) {
+                    if (StringStartsWith_020d857c(var4, var3->pTagName_0_)) {
                         if (var3->unknown_4_) {
                             int var5 = 0;
-                            int var6 = func_020d2ff0((char*)var3->unknown_0_);
+                            int var6 = func_020d2ff0((char*)var3->pTagName_0_);
                             signed char var7 = var4[var6];
                             if (var7 >= '1' && var7 <= '9') var5 = ParseDecimal_02005a94((char*)var4 + var6) - 1;
                             var3->unknown_4_(var4, &var0, arg0, var5);

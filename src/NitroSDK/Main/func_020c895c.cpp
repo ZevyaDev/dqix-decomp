@@ -16,7 +16,7 @@ struct Struct_020c8854 {
 struct Struct_020c8854_2 {
     int unknown_0_;
     char unknown_4_[0xc];
-    struct Struct_020c8854* unknown_10_;
+    struct Struct_020c8854* pHeaps_10_;
 };
 
 extern struct Struct_020c8854_2* gArenaHeapTables_02111564[];
@@ -31,7 +31,7 @@ extern "C" ARM void func_020c895c(int arg0, int arg1, char* arg2) {
     if (arg1 < 0) {
         arg1 = var0->unknown_0_;
     }
-    var1 = &var0->unknown_10_[arg1];
+    var1 = &var0->pHeaps_10_[arg1];
     var2 = arg2 - 0x20;
     var1->unknown_8_ = func_020c8784(var1->unknown_8_, (struct Struct_020c8784*)var2);
     var1->unknown_4_ = func_020c87ac(var1->unknown_4_, (struct Struct_020c87ac*)var2);

@@ -35,7 +35,7 @@ struct Struct_020adaac {
     char unknown_180_[0x1c];
     unsigned char unknown_19c_;
     char unknown_19d_[3];
-    unsigned char unknown_1a0_;
+    unsigned char keyDirection_1a0_;
 };
 extern "C" void* func_020100bc(GameState*);
 extern "C" void GetZone3D_02012fe4();
@@ -65,28 +65,28 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
     arg0->unknown_134_ = 0;
     if (g_keyManager.IsUpHeld() && g_keyManager.IsLeftHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 12;
+        arg0->keyDirection_1a0_ = 12;
     } else if (g_keyManager.IsUpHeld() && g_keyManager.IsRightHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 13;
+        arg0->keyDirection_1a0_ = 13;
     } else if (g_keyManager.IsDownHeld() && g_keyManager.IsLeftHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 14;
+        arg0->keyDirection_1a0_ = 14;
     } else if (g_keyManager.IsDownHeld() && g_keyManager.IsRightHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 15;
+        arg0->keyDirection_1a0_ = 15;
     } else if (g_keyManager.IsUpHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 8;
+        arg0->keyDirection_1a0_ = 8;
     } else if (g_keyManager.IsDownHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 9;
+        arg0->keyDirection_1a0_ = 9;
     } else if (g_keyManager.IsLeftHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 10;
+        arg0->keyDirection_1a0_ = 10;
     } else if (g_keyManager.IsRightHeld()) {
         arg0->unknown_134_ = 1;
-        arg0->unknown_1a0_ = 11;
+        arg0->keyDirection_1a0_ = 11;
     }
     if (g_touchInput.timeHeld_ > 5) arg0->unknown_134_ = 2;
     if (!arg0->unknown_19c_) {
@@ -96,7 +96,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
     if (arg0->unknown_134_ == 1 || arg0->unknown_134_ == 2) {
         Struct_020968d0* var5 = (Struct_020968d0*)GetArrowSprites_ov017_0218d268(var1);
         if (arg0->unknown_134_ == 1) {
-            int var6 = gDPadHeadingTable_020e9118[arg0->unknown_1a0_ - 8];
+            int var6 = gDPadHeadingTable_020e9118[arg0->keyDirection_1a0_ - 8];
             var2 = var6 + GetCameraYaw_0202e7f0(var0);
         } else if (var5->isTouchActive_224_) {
             var2 = GetTouchDragDirectionAngle_020968c4((Struct_02038138*)var5);

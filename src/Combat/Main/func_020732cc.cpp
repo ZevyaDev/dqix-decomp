@@ -16,7 +16,7 @@ extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, in
 
 struct Struct_020732cc_2 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
 };
 
@@ -49,7 +49,7 @@ extern "C" ARM void func_020732cc(int arg0) {
                 if (var5[var7] > 0) {
                     ClearStatusFlags_02048418((unsigned char*)var3, 4);
                     AddEquipmentToBag_0207c378((struct EquipmentBag_020732cc*)((char*)var2 + 0x1d4),
-                                  var5[var7], 1, var6->unknown_8_0_);
+                                  var5[var7], 1, var6->category_8_0_);
                 }
                 var5[var7] = -1;
             }

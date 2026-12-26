@@ -6,7 +6,7 @@ extern "C" int func_020bd99c(void* arg0);
 extern "C" int AddSoundHeapAllocationList_020bdc24(void* heap);
 
 struct Struct_020bdb0c {
-    HMRFAllocator* unknown_0_;
+    HMRFAllocator* pAllocator_0_;
     SignedAllocatorList unknown_4_;
 };
 
@@ -40,10 +40,10 @@ extern "C" ARM void func_020bdb0c(struct Struct_020bdb0c* arg0, int arg1) {
             arg0->unknown_4_.Remove((SignedAllocatorHeader*)var0);
         } while (arg1 < arg0->unknown_4_.numElements);
     }
-    arg0->unknown_0_->RestoreState(arg1);
+    arg0->pAllocator_0_->RestoreState(arg1);
     if (var1) {
         func_020bdc60();
     }
-    arg0->unknown_0_->SaveCurrentState(arg0->unknown_4_.numElements);
+    arg0->pAllocator_0_->SaveCurrentState(arg0->unknown_4_.numElements);
     AddSoundHeapAllocationList_020bdc24(arg0);
 }

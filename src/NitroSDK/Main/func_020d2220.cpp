@@ -30,7 +30,7 @@ extern struct Struct_02112780 gSoundCommandQueue_02112780;
 
 struct Struct_02113780 {
     unsigned char unknown_0_[0xac8];
-    int unknown_ac8_;
+    int pNext_ac8_;
 };
 extern struct Struct_02113780 data_02113780;
 
@@ -55,7 +55,7 @@ extern "C" ARM void func_020d2220(void) {
     for (var0 = 0; var0 < 255; var0++) {
         gSoundCommandPool_02112a60[var0].unknown_0_ = &gSoundCommandPool_02112a60[var0 + 1];
     }
-    data_02113780.unknown_ac8_ = 0;
+    data_02113780.pNext_ac8_ = 0;
     gSoundCommandQueue_02112780.pFreeTail_10_ = &data_02114248;
     gSoundCommandQueue_02112780.pPendingHead_8_ = 0;
     gSoundCommandQueue_02112780.pPendingTail_c_ = 0;

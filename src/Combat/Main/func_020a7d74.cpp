@@ -11,7 +11,7 @@ extern "C" int func_0204be90(unsigned short* arg0);
 
 struct Struct_020a7d74 {
     char unknown_0_[0x24];
-    Vector3fix unknown_24_;
+    Vector3fix normal_24_;
 };
 
 struct Struct_020a7d74_2 {
@@ -55,8 +55,8 @@ extern "C" ARM int func_020a7d74(struct Struct_020a7d74_2* arg0, int* arg1, int*
     Vector3fix_Normalize(&var3, &var3);
 
     struct Struct_020a7d74* var8 = (struct Struct_020a7d74*)GetCollidedWallTriangle_02033f44((Struct_02033f44*)arg0);
-    int var9 = var8->unknown_24_.z;
-    int var10 = var8->unknown_24_.x;
+    int var9 = var8->normal_24_.z;
+    int var10 = var8->normal_24_.x;
     var4.y = 0;
     var4.x = var10;
     var4.z = var9;

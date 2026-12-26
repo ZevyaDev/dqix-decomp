@@ -40,7 +40,7 @@ struct Struct_020b1540_3 {
     int unknown_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_[3];
-    unsigned int unknown_10_;
+    unsigned int tilesPerRow_10_;
 };
 
 struct Struct_020b1300 {
@@ -132,9 +132,9 @@ extern "C" ARM void func_020b1540(const Struct_020b1540_3* arg0, const Struct_02
             return;
         }
 
-        var6 = var14 + (arg0->unknown_10_ * var18 + var16) * var9;
+        var6 = var14 + (arg0->tilesPerRow_10_ * var18 + var16) * var9;
 
-        var5 = (arg0->unknown_10_ - var10) * var9;
+        var5 = (arg0->tilesPerRow_10_ - var10) * var9;
 
         var0 = (arg2 < 0) ? arg2 : arg2 & 0x7;
         var2 = (arg3 < 0) ? arg3 : arg3 & 0x7;

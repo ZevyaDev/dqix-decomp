@@ -16,13 +16,13 @@ struct Struct_020995f8_2 {
 struct Struct_020999f0 {
     struct Struct_020995f8_2* unknown_0_;
     int unknown_4_;
-    int unknown_8_;
+    int capacity_8_;
 };
 
 // USA: func_020999f0
 extern "C" ARM void func_020999f0(struct Struct_020999f0* arg0, struct Struct_020995f8_2* arg1) {
     int var0 = arg0->unknown_4_;
-    if (arg0->unknown_8_ <= var0) return;
+    if (arg0->capacity_8_ <= var0) return;
     arg0->unknown_4_ = var0 + 1;
     {
         struct Struct_020995f8_2* var1 = &arg0->unknown_0_[var0];

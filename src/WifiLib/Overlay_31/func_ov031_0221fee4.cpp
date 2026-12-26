@@ -40,7 +40,7 @@ struct Struct_ov031_0224b114 {
     int unknown_4_;
     unsigned int unknown_8_;
     unsigned int unknown_c_;
-    int unknown_10_;
+    int accessPointCapacity_10_;
 };
 
 struct Struct_ov031_0224fb20 {
