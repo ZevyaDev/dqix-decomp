@@ -11,7 +11,7 @@ struct Struct_020d63f0_3 {
 
 struct Struct_020d63f0 {
     unsigned short unknown_0_[4];
-    unsigned short unknown_8_;
+    unsigned short receiveIndex_8_;
     unsigned char unknown_a_[0xe];
     unsigned short unknown_18_;
     unsigned char unknown_1a_[2];
@@ -58,7 +58,7 @@ extern "C" ARM void func_020d63f0(Struct_020d63f0_2* arg0) {
             unsigned short var1 = arg0->unknown_12_;
             unsigned int var2 = 1U << var1;
             int var3 = DisableIRQInterrupts();
-            unsigned short var4 = var0->unknown_800_.unknown_8_;
+            unsigned short var4 = var0->unknown_800_.receiveIndex_8_;
             var2 = ~var2;
             var0->buffers_0_[var4].unknown_0_ &= var2;
             if (var0->unknown_800_.unknown_18_ == 1) {

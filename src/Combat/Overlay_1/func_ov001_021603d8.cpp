@@ -29,7 +29,7 @@ struct Struct_ov001_021603d8_2 {
     unsigned char unknown_833_;
     unsigned char unknown_834_;
 };
-struct Struct_ov001_021603d8_3 { char unknown_0_[0x90]; int unknown_90_; int unknown_94_; int unknown_98_; };
+struct Struct_ov001_021603d8_3 { char unknown_0_[0x90]; int lightingIndexOverride_90_; int unknown_94_; int timeOfDayIndex_98_; };
 
 struct Struct_ov001_02165880_41 {
     int unknown_0_;
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov001_021603d8(void* arg0) {
     Struct_ov001_021603d8_2* var0 = (Struct_ov001_021603d8_2*)GetZone3D_02012fe4();
     Struct_ov001_021603d8_3* var1 = (Struct_ov001_021603d8_3*)LightingManager::GetInstance();
     int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    var1->unknown_98_ = var2;
+    var1->timeOfDayIndex_98_ = var2;
     if (!(data_ov001_02165880.unknown_14_ & 1)) {
         gTimeOfDayDurations_ov001_02164d14.unknown_10_ = data_ov001_02165880.unknown_0_;
         gTimeOfDayDurations_ov001_02164d14.unknown_14_ = data_ov001_02165880.unknown_10_;
@@ -87,7 +87,7 @@ extern "C" ARM int func_ov001_021603d8(void* arg0) {
         var4[2] = data_ov001_02165880.unknown_30_;
         var4[3] = data_ov001_02165880.unknown_2c_;
         var1->unknown_94_ = var4[var2];
-        var1->unknown_90_ = 0;
+        var1->lightingIndexOverride_90_ = 0;
         ((LightingManager*)var1)->RecomputeAdvancedLighting();
     }
 

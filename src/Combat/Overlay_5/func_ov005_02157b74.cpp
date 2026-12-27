@@ -32,18 +32,18 @@ struct Struct_ov005_02157b74_5 {
     unsigned int unknown_a_3_ : 13;
     int unknown_c_;
     unsigned int unknown_10_0_ : 20;
-    unsigned int unknown_12_4_ : 8;
+    unsigned int fileNameLetter_12_4_ : 8;
     unsigned int unknown_13_4_ : 4;
 };
 
 struct Struct_ov005_02157b74_6 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov005_02157b74_7 {
     char unknown_0_[0x16];
-    short unknown_16_;
+    short armModelId_16_;
 };
 
 struct Struct_ov005_02157b74_8 {
@@ -62,7 +62,7 @@ struct Struct_ov005_02157b74_9 {
 
 struct Struct_ov005_02157b74 {
     short unknown_0_;
-    signed char unknown_2_;
+    signed char count_2_;
     char unknown_3_[0x1c - 3];
 };
 
@@ -173,7 +173,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
             }
         }
         if (var6 == 0) {
-            GetAppearance_02052e2c((Struct_02052e2c*)var5)->unknown_16_ = -1;
+            GetAppearance_02052e2c((Struct_02052e2c*)var5)->armModelId_16_ = -1;
         }
         if (var7 == 0x4680) {
             if (func_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
@@ -199,7 +199,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         if (arg2 == 0) {
             FillEquipMenuItemGrid_ov005_021555c0(arg0);
             for (int var12 = 8; var12 < 0x18; var12++) {
-                if (var7 == arg0->unknown_2d90_[var12].unknown_0_ && arg0->unknown_2d90_[var12].unknown_2_ == 1) {
+                if (var7 == arg0->unknown_2d90_[var12].unknown_0_ && arg0->unknown_2d90_[var12].count_2_ == 1) {
                     arg0->unknown_3dcc_ |= 0x40;
                     arg0->unknown_3daa_ = 0;
                     break;
@@ -215,7 +215,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     Struct_ov005_02157b74_5* var13 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)arg1);
     if (var13 == 0) return;
 
-    unsigned int var14 = var13->unknown_12_4_;
+    unsigned int var14 = var13->fileNameLetter_12_4_;
     int var15 = -1;
     switch (var14) {
     case 0x73: var15 = 8; break;
@@ -290,7 +290,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     if (var14 == 0x62) {
         Struct_ov005_02157b74_6* var20 = FindItemWithSameGraphicNumbers_020deda4((int)arg0->unknown_df4_, 0x61, (Struct_020deda4*)var13);
         if (var20 != 0) {
-            GetAppearance_02052e2c((Struct_02052e2c*)var5)->unknown_16_ = var20->unknown_18_;
+            GetAppearance_02052e2c((Struct_02052e2c*)var5)->armModelId_16_ = var20->itemId_18_;
         }
     }
 
@@ -338,7 +338,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     SetSelectionFrameTargetSize_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
     for (int var25 = 8; var25 < 0x18; var25++) {
-        if (var17 == arg0->unknown_2d90_[var25].unknown_0_ && arg0->unknown_2d90_[var25].unknown_2_ == 1) {
+        if (var17 == arg0->unknown_2d90_[var25].unknown_0_ && arg0->unknown_2d90_[var25].count_2_ == 1) {
             arg0->unknown_3dcc_ |= 0x40;
             arg0->unknown_3daa_ = 0;
             break;

@@ -36,7 +36,7 @@ public:
     char unknown_4_[8];
     unsigned char unknown_c_;
     char unknown_d_[0x13];
-    char* unknown_20_;
+    char* pText_20_;
 };
 
 struct Struct_ov004_0216a610 {
@@ -90,11 +90,11 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
         struct Struct_ov004_0216a610* var9 = &var0->unknown_4_[var4 + var2 * 8];
         if (var9->unknown_13_6_) {
 #if defined(jpn)
-            var5->unknown_20_ = var9->unknown_6_;
+            var5->pText_20_ = var9->unknown_6_;
 #else
             char* var10 = gPalsMenu_ov004_02171030->unknown_0_[var4];
             func_02042764(var9->unknown_6_, var10, 1);
-            var5->unknown_20_ = var10;
+            var5->pText_20_ = var10;
 #endif
             var7->inline_ov004_0216a610_30(var9->unknown_12_0_);
             var8->inline_ov004_0216a610_30(var9->unknown_11_);

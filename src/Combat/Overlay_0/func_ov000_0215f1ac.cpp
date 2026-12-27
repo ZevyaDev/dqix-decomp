@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 #include "std_library_functions.h"
 
-struct Struct_ov000_0215f1ac_2 { char unknown_0_[0x20]; unsigned short unknown_20_; };
+struct Struct_ov000_0215f1ac_2 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
 struct Struct_ov000_0215f1ac_3 { short unknown_0_; char unknown_2_[0x10 - 2]; Struct_ov000_0215f1ac_2* pFirstActor_10_; char unknown_14_[0x28 - 0x14]; };
 struct Struct_ov000_0215f1ac_4 { char unknown_0_[0x8e20]; int unknown_8e20_; char unknown_8e24_[0x8e78 - 0x8e24]; Struct_ov000_0215f1ac_3* unknown_8e78_; int unknown_8e7c_; };
 struct Struct_ov000_0215f1ac_5 { char unknown_0_[0x10]; unsigned int unknown_10_; char unknown_14_[0x2c - 0x14]; unsigned int unknown_2c_0_ : 14; unsigned int unknown_2d_6_ : 6; unsigned int unknown_2e_4_ : 12; };
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov000_0215f1ac(Struct_ov000_0215f1ac_4* arg0) {
         Struct_ov000_0215f1ac_3* var4 = &arg0->unknown_8e78_[var3];
         Struct_ov000_0215f1ac_5* var5 = FindActionData_02079e2c((char*)var1, var4->unknown_0_);
         if (!var5 || !(var5->unknown_10_ & 0x80000)) continue;
-        unsigned short var6 = var4->pFirstActor_10_->unknown_20_;
+        unsigned short var6 = var4->pFirstActor_10_->combatantIndex_20_;
         unsigned char var7 = var6 <= 3;
         if (!var7) continue;
         GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov000_0215f1ac(Struct_ov000_0215f1ac_4* arg0) {
         if (arg0->unknown_8e7c_ == 1) {
             var26 = arg0->unknown_8e78_;
             var25 = 0;
-        } else if (var27 && var27->unknown_20_) {
+        } else if (var27 && var27->combatantIndex_20_) {
             Struct_ov000_0215f1ac_3 var28 = *var25;
             func_ov000_0215f500(var25, var26);
             func_ov000_0215f500(var26, &var28);

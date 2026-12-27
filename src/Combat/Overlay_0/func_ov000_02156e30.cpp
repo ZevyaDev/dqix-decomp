@@ -22,7 +22,7 @@ struct Struct_ov000_02156e30 {
 
 struct Struct_ov000_02156e30_2 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     char unknown_8_[0x10 - 8];
     unsigned int flags_10_;
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, 
         return 0;
     }
     float var2 = GetCombatantBlockChance_ov000_02156118(arg0, arg2);
-    if (inline_ov000_02156cc4_2(arg2) && (arg3->unknown_4_0_ == 0xf4 || arg3->unknown_4_0_ == 0xf5)) {
+    if (inline_ov000_02156cc4_2(arg2) && (arg3->id_4_0_ == 0xf4 || arg3->id_4_0_ == 0xf5)) {
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
         Struct_ov000_02156e30* var4 = func_02053c6c((unsigned char*)var3);
         if (var3 != NULL && var4 != NULL && var4->unknown_2cc_ > 0) {

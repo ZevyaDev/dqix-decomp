@@ -12,7 +12,7 @@ struct TextWindow_0205d0e0 {
 
 struct Struct_ov000_02178074 {
     char unknown_0_[0x58];
-    int unknown_58_;
+    int pageCount_58_;
     char unknown_5c_[0x44];
     short unknown_a0_;
     short unknown_a2_;
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, st
 #if defined(jpn)
     char* var4;
 #endif
-    int var3 = var2->unknown_58_;
+    int var3 = var2->pageCount_58_;
 #if defined(jpn)
     var4 = GetMessageWindow_020421a0()->unknown_5c_;
 #else

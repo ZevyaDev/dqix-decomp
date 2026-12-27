@@ -38,7 +38,7 @@ struct Struct_ov017_021caea8_6 {
     unsigned char unknown_0_[8];
     unsigned short unknown_8_;
     unsigned char unknown_a_[0x158 - 0xa];
-    Struct_ov017_021caea8_5 unknown_158_[8];
+    Struct_ov017_021caea8_5 enemyCurrentStats_158_[8];
 };
 struct Struct_ov017_021caea8_7 {
     unsigned int unknown_0_0_ : 3, unknown_0_3_ : 3, unknown_0_6_ : 3, unknown_1_1_ : 3, unknown_1_4_ : 3;
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov017_021caea8(Struct_ov017_021caea8_4* arg0) {
         for (int var7 = 0; var7 < var4->unknown_a_0_; var7++) {
             unsigned char var8 = var4->unknown_2_[var7];
             if (var8 >= 8) continue;
-            Struct_ov017_021caea8_5* var9 = &var1->unknown_158_[var8];
+            Struct_ov017_021caea8_5* var9 = &var1->enemyCurrentStats_158_[var8];
             Struct_ov017_021caea8_2* var10 = &var5.unknown_4_;
             var5.unknown_0_ = 0x60;
             var10->unknown_0_ = var1->unknown_8_;

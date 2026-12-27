@@ -30,7 +30,7 @@ struct Struct_ov017_021b71d8_3 {
     Struct_ov017_021b71d8* pBattle_6b0_;
     unsigned char unknown_6b4_[0x6c0 - 0x6b4];
     unsigned char unknown_6c0_[3];
-    unsigned char unknown_6c3_;
+    unsigned char pendingJoinCount_6c3_;
 };
 
 extern "C" Struct_ov017_021b71d8_2* GetZone3D_02012fe4(void);
@@ -50,9 +50,9 @@ extern "C" ARM void func_ov017_021b71d8(Struct_ov017_021b71d8_3* arg0) {
     arg0->unknown1_1c_ = var0->unknown_0_;
     arg0->pBattle_6b0_ = (Struct_ov017_021b71d8*)arg0->unknown_8_.Allocate(sizeof(Struct_ov017_021b71d8));
     func_ov000_0215ce80(arg0->pBattle_6b0_);
-    for (int var1 = 0; var1 < arg0->unknown_6c3_; var1++) {
+    for (int var1 = 0; var1 < arg0->pendingJoinCount_6c3_; var1++) {
         AddPendingBattleJoin_ov000_0215fab0(arg0->pBattle_6b0_, arg0->unknown_6c0_[var1]);
     }
     memset(arg0->unknown_6c0_, 0, sizeof(arg0->unknown_6c0_));
-    arg0->unknown_6c3_ = 0;
+    arg0->pendingJoinCount_6c3_ = 0;
 }

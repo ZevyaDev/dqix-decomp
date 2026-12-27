@@ -19,7 +19,7 @@ struct Struct_ov023_021dcedc {
     unsigned char unknown_790_[3];
     unsigned char unknown_793_[3];
     unsigned char unknown_796_[3];
-    unsigned char unknown_799_;
+    unsigned char quantity_799_;
 };
 #if defined(jpn)
 struct Struct_ov023_021ff9e0_7 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown1_4_; };
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
     for (int var4 = 0; var4 < 3; var4++) {
         const char* var5 = arg0->unknown_784_[var4];
         if (!var5) continue;
-        unsigned char var6 = arg0->unknown_799_ * arg0->unknown_790_[var4];
+        unsigned char var6 = arg0->quantity_799_ * arg0->unknown_790_[var4];
         unsigned char var7 = arg0->unknown_793_[var4];
         unsigned char var8 = arg0->unknown_796_[var4];
         int var9 = 15;

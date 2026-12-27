@@ -26,7 +26,7 @@ struct Struct_020a299c {
 
 struct Struct_020a299c_2 {
     char unknown_0_[0x44];
-    Struct_ov009_0218aa28 unknown_44_;
+    Struct_ov009_0218aa28 position_44_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -50,7 +50,7 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
     if ((arg0->unknown_245_ & 4) == 0 && (arg0->unknown_245_ & 8) == 0) {
         return 0;
     }
-    struct Struct_ov009_0218aa28 var0 = arg2->unknown_44_;
+    struct Struct_ov009_0218aa28 var0 = arg2->position_44_;
     struct Struct_ov009_0218aa28 var1;
     __clear(&var1, 0xc);
     int var2 = func_02032124(&var0, (struct Struct_020a299c_3*)&arg0->unknown_298_);

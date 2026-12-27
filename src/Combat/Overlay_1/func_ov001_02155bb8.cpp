@@ -11,13 +11,13 @@ struct Struct_ov001_02155bb8 {
     char unknown_30_[0x31 - 0x30];
     unsigned char unknown_31_;
     char unknown_32_[0x34 - 0x32];
-    struct Struct_ov001_02155bb8* unknown_34_;
+    struct Struct_ov001_02155bb8* pNext_34_;
 };
 
 struct Struct_ov001_02155bb8_2 {
     char unknown_0_[0x24];
     int unknown_24_;
-    struct Struct_ov001_02155bb8_2* unknown_28_;
+    struct Struct_ov001_02155bb8_2* pNext_28_;
     unsigned char unknown_2c_;
 };
 
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
                 return arg0->unknown_a_;
             }
         }
-        var1 = var1->unknown_34_;
+        var1 = var1->pNext_34_;
     }
 
     struct Struct_ov001_02155bb8_2* var2 = arg0->unknown_d4_;
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
                 return arg0->unknown_a_;
             }
         }
-        var2 = var2->unknown_28_;
+        var2 = var2->pNext_28_;
     }
 
     if (arg0->unknown_f4_ > -1) {

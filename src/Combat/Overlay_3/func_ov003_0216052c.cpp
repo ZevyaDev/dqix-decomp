@@ -29,7 +29,7 @@ struct Struct_ov003_0216052c {
 
 struct Struct_ov003_0217f3ec {
     char unknown_0_[Enum_ov003_0216052c_40];
-    struct Struct_ov003_0216052c unknown_28_;
+    struct Struct_ov003_0216052c windowIds_28_;
 };
 
 extern struct Struct_ov003_0217f3ec data_ov003_0217f3ec;
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
     if (!(arg0->unknown_464_ & 0x10000)) {
         return;
     }
-    struct Struct_ov003_0216052c var1 = data_ov003_0217f3ec.unknown_28_;
+    struct Struct_ov003_0216052c var1 = data_ov003_0217f3ec.windowIds_28_;
     for (int var2 = 0; var2 < 3; var2++) {
         short var3 = var1.unknown_0_[var2];
         if (IsMenuLayoutWindowOpen_020811d0(var0, var3)) {

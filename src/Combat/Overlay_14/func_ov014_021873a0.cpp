@@ -4,7 +4,7 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLay
 extern "C" void func_ov014_02188a8c(void* arg0, short arg1);
 
 struct Struct_ov014_021873a0 {
-    Struct_ov014_021873a0* unknown_0_;
+    Struct_ov014_021873a0* pNext_0_;
     char unknown_4_[0x16];
     short unknown_1a_;
 };
@@ -31,7 +31,7 @@ extern "C" ARM Struct_ov014_021873a0* func_ov014_021873a0(Struct_ov014_021873a0_
         if (var2 == var4) {
             break;
         }
-        Struct_ov014_021873a0* var5 = var3->unknown_0_;
+        Struct_ov014_021873a0* var5 = var3->pNext_0_;
         if (var5 == 0) {
             break;
         }

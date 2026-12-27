@@ -205,7 +205,7 @@ struct Struct_ov006_02158478_2 {
 
 struct Struct_ov009_02184a18_2 {
     char unknown_0_[4];
-    int unknown_4_[0x14];
+    int touchCursor_4_[0x14];
     int unknown_54_[0x10];
     unsigned char unknown_94_[4];
 };
@@ -646,13 +646,13 @@ struct Struct_ov009_02187b34_4 {
 struct Struct_ov005_0215840c_5 { char unknown_0_[0x488]; Struct_ov009_02187b34_4 unknown_488_; };
 
 struct Struct_ov009_02189854 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_;
+    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, rowCount_1c_;
 };
 
 struct Struct_ov009_02189854_2 {
     unsigned char unknown_0_[0xbb0];
     unsigned char unknown_bec_[12];
-    int unknown_bf8_;
+    int cursorRowCount_bf8_;
     unsigned char unknown_bfc_[0xc2c - 0xbfc];
     Struct_ov009_02189854 unknown_c2c_;
     short unknown_c4c_, unknown_c4e_, unknown_c50_, unknown_c52_;
@@ -1136,7 +1136,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
     {
         Struct_ov006_02158478_2* var1 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)&arg0->unknown_1f8_[1]);
         if (var1 != NULL && IsTextWindowReady_0204c7cc((unsigned char*)var1) != 0 && !(var1->unknown_c5_ & 2))
-            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.unknown_4_, -1);
+            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.touchCursor_4_, -1);
     }
     UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[0], var0);
     arg0->unknown_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);
@@ -3262,7 +3262,7 @@ extern "C" int func_ov009_0218a8b4(Struct_ov009_02189854_2* arg0, int arg1, int 
         int var6 = var3->unknown_10_;
         int var7 = var3->unknown_14_;
         int var8 = var3->unknown_18_;
-        int var9 = var3->unknown_1c_;
+        int var9 = var3->rowCount_1c_;
         int var10 = -4;
         for (int var11 = 0; var11 < var9; ++var11) {
             for (int var12 = 0; var12 < var8; ++var12) {
@@ -3297,7 +3297,7 @@ extern "C" int func_ov009_0218a8b4(Struct_ov009_02189854_2* arg0, int arg1, int 
                 var4 = var3->unknown_8_;
         }
 
-        int var17 = arg0->unknown_bf8_;
+        int var17 = arg0->cursorRowCount_bf8_;
         int var18 = GetMenuCursorItemCount_0205bafc(arg0->unknown_bec_);
         if (var17 == 1 && var18 == 8 && var10 >= 0 && var10 != 0x65 && var10 != 0x6c) {
             ConfigureStepCursor_ov009_02188c2c((CompanionCreationMenu_ov009_021842a0*)arg0);

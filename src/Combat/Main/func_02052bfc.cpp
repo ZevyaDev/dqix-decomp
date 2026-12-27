@@ -43,7 +43,7 @@ struct Struct_02052bfc {
 
 struct Struct_02052bfc_2 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[Enum_02052bfc_336 - 6];
     Struct_02052bfc* unknown_150_;
 };
@@ -67,7 +67,7 @@ extern "C" ARM void func_02052bfc(struct Struct_02052bfc_2* arg0) {
     void* var2 = *(void**)((char*)var1 + 0x3000 + Enum_02052bfc_1788);
     Party_02048150* var3 = (Party_02048150*)GetParty_02010828(var0);
     Struct_0201bc94* var4 = (Struct_0201bc94*)GetZone3D_02012fe4();
-    unsigned char var5 = arg0->unknown_4_ & 0xff;
+    unsigned char var5 = arg0->objectIndex_4_ & 0xff;
 
     if (!IsInParty_02086ef0(var3, var5)) return;
     if (arg0->unknown_150_->unknown_56c_ == 0) return;

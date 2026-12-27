@@ -21,7 +21,7 @@ struct Struct_0204f174 {
     short unknown_ca_;
     char unknown_cc_[4];
     int unknown_d0_;
-    unsigned short* unknown_d4_;
+    unsigned short* pScreenData_d4_;
 };
 
 extern "C" void FillTextWindowRect_0204f914(Struct_0204f174* textWindow, int colorIndex, short left, short top, short right, short bottom);
@@ -85,7 +85,7 @@ extern "C" ARM void func_0204f174(Struct_0204f174* arg0, short arg1, short arg2,
             }
             FillTextWindowRect_0204f914(arg0, 0x11, var5, var6, var7, var8);
         }
-        memset(arg0->unknown_d4_, 0, var0);
+        memset(arg0->pScreenData_d4_, 0, var0);
         short var9 = arg0->width_a8_;
         short var10 = arg0->height_aa_;
         arg0->unknown_c8_ = var9;

@@ -16,7 +16,7 @@ struct Struct_ov024_021e191c_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0
 struct Struct_ov024_021e191c_4 {char unknown_0_[0xc];Struct_ov024_021e191c_3* unknown_c_;void* unknown_10_;char unknown_14_[0x58];unsigned char unknown_6c_;char unknown_6d_[7];unsigned char unknown_74_;};
 struct Struct_ov024_021e191c_5 {unsigned int unknown_0_0_:12;unsigned int unknown_1_4_:20;};
 struct Struct_ov024_021e191c {char unknown_0_[4];Struct_ov024_021e191c_5 unknown_4_;};
-struct Struct_ov024_021e191c_2 {char unknown_0_[0x24];unsigned char unknown_24_;};
+struct Struct_ov024_021e191c_2 {char unknown_0_[0x24];unsigned char tensionStage_24_;};
 // USA: func_ov024_021e191c
 extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,int arg2,Struct_ov024_021e191c* arg3){
  GameObject* var0=GetCombatantByID((int)arg0->unknown_10_,arg2);
@@ -31,7 +31,7 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
   ++*((unsigned char*)arg0->unknown_10_+0x8e02);
   arg0->unknown_74_=1;
  }else{
-  int var3=((Struct_ov024_021e191c_2*)var0->currentStats_)->unknown_24_;
+  int var3=((Struct_ov024_021e191c_2*)var0->currentStats_)->tensionStage_24_;
   int var4=var3;
   void* var5=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
   if(!var5)return 0;

@@ -9,7 +9,7 @@ struct Struct_020e5750 {
 };
 
 struct Struct_020e5750_2 {
-    struct Struct_020e5750* unknown_0_;
+    struct Struct_020e5750* pSubtitles_0_;
     int unknown_4_;
     int unknown_8_;
 };
@@ -23,7 +23,7 @@ extern "C" ARM void func_020e587c(struct Struct_020e5750_2* arg0, struct Struct_
     if (arg0->unknown_4_ <= arg0->unknown_8_) {
         return;
     }
-    var0 = &arg0->unknown_0_[arg0->unknown_8_];
+    var0 = &arg0->pSubtitles_0_[arg0->unknown_8_];
     var0->unknown_0_ = arg1->unknown_0_;
     var0->unknown_4_ = arg1->unknown_4_;
     var0->unknown_8_ = arg1->unknown_8_;

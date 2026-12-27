@@ -8,7 +8,7 @@ struct SPRSprite_0203a46c;
 
 struct Struct_ov000_0218251c {
     unsigned char unknown_0_[0x82];
-    short unknown_82_;
+    short alpha_82_;
     unsigned char unknown_84_[0x88 - 0x84];
 };
 
@@ -71,20 +71,20 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[7], (var3 + 2) << 12, 0x1f000, var4-- << 12);
-        arg0->unknown_0_[7].unknown_82_ = 0x1f;
+        arg0->unknown_0_[7].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[7]);
 
         int var10 = var0 - 1;
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var10], (var6 + 11) << 12, 0x8000, var4-- << 12);
-        arg0->unknown_0_[var10].unknown_82_ = 0x1f;
+        arg0->unknown_0_[var10].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var10]);
 
         if (var0 >= 2 && var2 < 6) {
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var1 - 1], (var3 + 11) << 12, 0x8000, var4-- << 12);
-            arg0->unknown_0_[var1 - 1].unknown_82_ = (6 - var2) * 31 / 6;
-            if (arg0->unknown_0_[var1 - 1].unknown_82_ > 0x1f) {
-                arg0->unknown_0_[var1 - 1].unknown_82_ = 0x1f;
+            arg0->unknown_0_[var1 - 1].alpha_82_ = (6 - var2) * 31 / 6;
+            if (arg0->unknown_0_[var1 - 1].alpha_82_ > 0x1f) {
+                arg0->unknown_0_[var1 - 1].alpha_82_ = 0x1f;
             }
             inline_ov000_0218251c(&arg0->unknown_0_[var1 - 1]);
         }
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             }
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var14], (var3 + data_ov000_02184788[var13 + 1][0]) << 12,
                           (var15 + data_ov000_0218478c[var13 + 1][0]) << 12, var4-- << 12);
-            arg0->unknown_0_[var14].unknown_82_ = 0x1f;
+            arg0->unknown_0_[var14].alpha_82_ = 0x1f;
             inline_ov000_0218251c(&arg0->unknown_0_[var14]);
         }
     }
@@ -131,11 +131,11 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[8], (var17 + 3) << 12, 0x21000, 0x1000);
-        arg0->unknown_0_[8].unknown_82_ = 0x1f;
+        arg0->unknown_0_[8].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[8]);
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[9], (var17 + 36) << 12, 0x22000, 0);
-        arg0->unknown_0_[9].unknown_82_ = 0x1f;
+        arg0->unknown_0_[9].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[9]);
 
         int var21 = var0 + 9;
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var21], (var17 + data_ov000_02184788[var22][0]) << 12,
                       data_ov000_0218478c[var22][0] << 12, -0x1000);
-        arg0->unknown_0_[var21].unknown_82_ = 0x1f;
+        arg0->unknown_0_[var21].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var21]);
     }
 }
@@ -182,20 +182,20 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[3], (var28 + 2) << 12, 0x1f000, var29-- << 12);
-        arg0->unknown_0_[3].unknown_82_ = 0x1f;
+        arg0->unknown_0_[3].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[3]);
 
         int var35 = var23 - 1;
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var35], (var31 + 11) << 12, 0x8000, var29-- << 12);
-        arg0->unknown_0_[var35].unknown_82_ = 0x1f;
+        arg0->unknown_0_[var35].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var35]);
 
         if (var23 >= 2 && var27 < 6) {
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var24 - 1], (var28 + 11) << 12, 0x8000, var29-- << 12);
-            arg0->unknown_0_[var24 - 1].unknown_82_ = (6 - var27) * 31 / 6;
-            if (arg0->unknown_0_[var24 - 1].unknown_82_ > 0x1f) {
-                arg0->unknown_0_[var24 - 1].unknown_82_ = 0x1f;
+            arg0->unknown_0_[var24 - 1].alpha_82_ = (6 - var27) * 31 / 6;
+            if (arg0->unknown_0_[var24 - 1].alpha_82_ > 0x1f) {
+                arg0->unknown_0_[var24 - 1].alpha_82_ = 0x1f;
             }
             inline_ov000_0218251c(&arg0->unknown_0_[var24 - 1]);
         }
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             }
         }
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var37], (var28 + 28) << 12, (var38 + 20) << 12, var29 << 12);
-        arg0->unknown_0_[var37].unknown_82_ = 0x1f;
+        arg0->unknown_0_[var37].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var37]);
 
         if (var25 == 4) {
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
             }
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var40], (var28 + data_ov000_021836d5[var39][0]) << 12,
                           (var38 + data_ov000_021836d6[var39][0]) << 12, (var29 - 1) << 12);
-            arg0->unknown_0_[var40].unknown_82_ = 0x1f;
+            arg0->unknown_0_[var40].alpha_82_ = 0x1f;
             inline_ov000_0218251c(&arg0->unknown_0_[var40]);
         }
     }
@@ -245,14 +245,14 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
 
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[8], (var42 + 3) << 12, 0x21000, 0x1000);
-        arg0->unknown_0_[8].unknown_82_ = 0x1f;
+        arg0->unknown_0_[8].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[8]);
 
         int var46 = var26.unknown_0_[var25];
         unsigned char var47 = var46 + 4;
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[4], (var42 + data_ov000_021836d5[var47][0]) << 12,
                       data_ov000_021836d6[var47][0] << 12, 0);
-        arg0->unknown_0_[4].unknown_82_ = 0x1f;
+        arg0->unknown_0_[4].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[4]);
 
         int var48 = var23 + 4;
@@ -262,7 +262,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         }
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var48], (var42 + data_ov000_021836d5[var49][0]) << 12,
                       data_ov000_021836d6[var49][0] << 12, -0x1000);
-        arg0->unknown_0_[var48].unknown_82_ = 0x1f;
+        arg0->unknown_0_[var48].alpha_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var48]);
     }
 }

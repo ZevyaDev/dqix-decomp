@@ -11,7 +11,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObje
 struct Struct_ov024_021fe6ec { int unknown_0_[3]; };
 extern Struct_ov024_021fe6ec data_ov024_021fe6ec;
 struct Struct_ov024_021e2298_4 { unsigned short unknown_0_; char unknown_2_[0x14]; unsigned char unknown_16_; unsigned char unknown_17_; };
-struct Struct_ov024_021e2298_5 {unsigned char unknown_0_0_:4;unsigned char unknown_0_4_:2;unsigned char unknown_0_6_:2;};
+struct Struct_ov024_021e2298_5 {unsigned char aliveEnemyCount_0_0_:4;unsigned char enemyGroupCount_0_4_:2;unsigned char unknown_0_6_:2;};
 struct Struct_ov024_021e2298_6 {char unknown_0_[0x81b1];Struct_ov024_021e2298_5 unknown_81b1_;char unknown_81b2_[2];Struct_ov024_021e2298_4 unknown_81b4_[4];char unknown_8214_[0x8e18-0x81b4-4*0x18];char* unknown_8e18_;};
 struct Struct_ov024_021e2298_7 {char unknown_0_[6];short unknown_6_;char unknown_8_[0x12];unsigned short unknown_1a_;unsigned short unknown_1c_;};
 struct Struct_ov024_021e2298 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char unknown_1c_7_:1;};
@@ -31,8 +31,8 @@ extern "C" ARM void* func_ov024_021e2298(Struct_ov024_021e2298_2* arg0,int arg1,
             var4-=var3.unknown_0_[var5];
         }
         unsigned char var6=0;
-        int var7=arg0->unknown_10_->unknown_81b1_.unknown_0_0_;
-        for(int var8=0;var8<arg0->unknown_10_->unknown_81b1_.unknown_0_4_;var8++){
+        int var7=arg0->unknown_10_->unknown_81b1_.aliveEnemyCount_0_0_;
+        for(int var8=0;var8<arg0->unknown_10_->unknown_81b1_.enemyGroupCount_0_4_;var8++){
             Struct_ov024_021e2298_4* var9=&arg0->unknown_10_->unknown_81b4_[var8];
             Struct_ov024_021e2298_3* var10=FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2+0x400),var9->unknown_0_);
             if(var10){

@@ -13,7 +13,7 @@ struct SoundEffectManager_02108760;
 struct Struct_ov005_02159b74 {
     char unknown_0_[0x38];
     unsigned char unknown_38_;
-    unsigned char unknown_39_;
+    unsigned char y_39_;
 };
 
 struct Struct_ov005_02159b74_2 {
@@ -52,9 +52,9 @@ extern "C" ARM void func_ov005_02159b74(Struct_ov005_02153954* arg0) {
 #if defined(jpn)
     Struct_ov005_02159b74* var2 = arg0->unknown_e64_->inline_ov005_02159b74();
     var2->unknown_38_ = 0xc2;
-    var2->unknown_39_ = 0x4c;
+    var2->y_39_ = 0x4c;
 #else
-    arg0->unknown_e64_->inline_ov005_02159b74()->unknown_39_ = 0x4c;
+    arg0->unknown_e64_->inline_ov005_02159b74()->y_39_ = 0x4c;
 #endif
     unsigned char* var3 = arg0->unknown_e64_->unknown_10_;
     SetCanvasWindowTextColor_020e16dc(var3, 0, 0x18c6);

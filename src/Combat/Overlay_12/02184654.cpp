@@ -155,7 +155,7 @@ struct Struct_ov012_02184654_4
 struct Struct_ov012_02184654_5
 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x950 - 0x49d];
     int unknown_950_;
 };
@@ -174,7 +174,7 @@ struct Struct_ov012_02184654_7
     char unknown_0_[0x133c];
     char unknown_133c_[8];
     char unknown_1344_[0x13b0 - 0x1344];
-    void* unknown_13b0_;
+    void* pName_13b0_;
     char unknown_13b4_[0x1400 - 0x13b4];
     char unknown_1400_[0x40];
     char unknown_1440_[0x40];
@@ -209,7 +209,7 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
     if (var13 == 0)
         return;
 
-    arg0->unknown_13b0_ = (char*)var13 + 0x3c;
+    arg0->pName_13b0_ = (char*)var13 + 0x3c;
 
     void* var15;
     if (!var12->unknown_3_2_)
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
         var12->unknown_2_5_ = var16->unknown_14_0_;
         var12->unknown_5_1_ = 300;
         Struct_ov012_02184654_5* var18 = var14->unknown_150_;
-        if (var18->unknown_49c_0_ == 1)
+        if (var18->gender_49c_0_ == 1)
             var17 += 0x32;
         var12->unknown_6_3_ = var17 + var18->unknown_950_ - 0x4e20;
         memset((char*)var12 + 8, 0, 0x74);

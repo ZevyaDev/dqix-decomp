@@ -16,9 +16,9 @@ struct Struct_0203f98c {
 
 struct Struct_0203f98c_2 {
     char unknown_0_[0x2a];
-    unsigned short unknown_2a_;
-    short unknown_2c_;
-    short unknown_2e_;
+    unsigned short color_2a_;
+    short alpha_2c_;
+    short polygonId_2e_;
     char unknown_30_[0x50 - 0x30];
     unsigned int unknown_50_;
 };
@@ -36,7 +36,7 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
     *(volatile unsigned int*)0x04000444 = 0;
     *(volatile unsigned int*)0x040004a8 = (arg2 >> 3) | (arg4 << 26) | 0x40000000 | (arg1->inline_0203f98c() << 20) | (arg1->inline_0203f98c_2() << 23) | 0x20000000;
     inline_0203f98c_3(arg3, arg4);
-    inline_0203f98c_4(0, 0, 0xc0, arg0->unknown_2e_, arg0->unknown_2c_, 0x8000);
+    inline_0203f98c_4(0, 0, 0xc0, arg0->polygonId_2e_, arg0->alpha_2c_, 0x8000);
 
     unsigned int var0 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c()] << 12;
     unsigned int var1 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c_2()] << 12;
@@ -57,7 +57,7 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
     *(volatile unsigned int*)0x0400046c = var1;
     *(volatile unsigned int*)0x0400046c = 0x1000;
     *(volatile unsigned int*)0x04000500 = 1;
-    *(volatile unsigned int*)0x04000480 = arg0->unknown_2a_;
+    *(volatile unsigned int*)0x04000480 = arg0->color_2a_;
 
     if (arg0->unknown_50_ & 2) {
         if (arg0->unknown_50_ & 4) {

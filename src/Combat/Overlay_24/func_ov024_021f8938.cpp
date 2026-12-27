@@ -7,8 +7,8 @@ struct ActionDamageData_02079ee0 {
     unsigned int unknown_1_0_ : 10;
     unsigned int unknown_2_2_ : 14;
     unsigned int unknown_4_0_ : 10;
-    unsigned int unknown_5_2_ : 10;
-    unsigned int unknown_6_4_ : 10;
+    unsigned int minAmount_5_2_ : 10;
+    unsigned int maxAmount_6_4_ : 10;
     unsigned int unknown_7_6_ : 2;
 };
 struct Struct_ov024_021f8938 {
@@ -41,8 +41,8 @@ extern "C" ARM void func_ov024_021f8938(void* arg0, float* arg1, float* arg2, in
             float var4;
             float var5;
             int var6 = 0;
-            var4 = (float)var1->unknown_5_2_;
-            var5 = (float)var1->unknown_6_4_;
+            var4 = (float)var1->minAmount_5_2_;
+            var5 = (float)var1->maxAmount_6_4_;
             float var7;
             if (arg4->unknown_10_ & 0x4000) {
                 var7 = (float)(unsigned short)arg5->currentStats_->primaryStats.magicalMight;
@@ -64,8 +64,8 @@ extern "C" ARM void func_ov024_021f8938(void* arg0, float* arg1, float* arg2, in
                 *arg2 = var4;
             }
         } else {
-            *arg1 = 0.5f * (var1->unknown_5_2_ + var1->unknown_6_4_);
-            *arg2 = (float)var1->unknown_5_2_;
+            *arg1 = 0.5f * (var1->minAmount_5_2_ + var1->maxAmount_6_4_);
+            *arg2 = (float)var1->minAmount_5_2_;
         }
     } else {
         *arg1 = 0;

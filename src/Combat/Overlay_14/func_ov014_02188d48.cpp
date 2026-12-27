@@ -17,7 +17,7 @@
 
 struct Struct_ov014_02188d48 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 12;
+    unsigned short firstHauntIndex_2_0_ : 12;
     unsigned short unknown_3_4_ : 4;
 };
 
@@ -120,7 +120,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var9 = (unsigned short*)(var8 + var2.unknown_2_);
             var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.unknown_4_) - (char*)var2.pData_c_ + 3) & ~3));
             var11 = var4->unknown_3_4_;
-            var13 = var8 + var4->unknown_2_0_;
+            var13 = var8 + var4->firstHauntIndex_2_0_;
             var12 = 0;
             var14 = var13;
             for (int var17 = 0; var17 < var11; var17++, var14++)
@@ -151,7 +151,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
                 memcpy(var16, var4, sizeof(Struct_ov014_02188d48));
                 memcpy(var18, var13, var11 * sizeof(Struct_ov014_02188d48_2));
                 var20 = var18;
-                ((Struct_ov014_02188d48*)var16)->unknown_2_0_ = 0;
+                ((Struct_ov014_02188d48*)var16)->firstHauntIndex_2_0_ = 0;
 
                 var21 = 0;
                 var23 = 0;

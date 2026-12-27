@@ -5,7 +5,7 @@
 struct Struct_ov031_022066b4 {
     unsigned char unknown_0_[0x2c];
     unsigned short unknown_2c_;
-    unsigned short unknown_2e_;
+    unsigned short segmentSizeLimit_2e_;
 };
 
 struct Struct_ov031_0224e1d0 {
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov031_022066b4(int arg0) {
     int var1 = DisableIRQInterrupts();
     int var2;
     if (var0 != 0) {
-        int var3 = var0->unknown_2e_;
+        int var3 = var0->segmentSizeLimit_2e_;
         if (var3 != 0 && var0->unknown_2c_ != 0) {
             int var4 = var0->unknown_2c_;
             int var5 = data_ov031_0224e1d0.unknown_24_;

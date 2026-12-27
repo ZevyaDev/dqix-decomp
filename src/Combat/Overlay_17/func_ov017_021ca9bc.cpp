@@ -24,7 +24,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021ca9bc_5 {
     char unknown_0_[2];
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
 };
@@ -94,7 +94,7 @@ struct Struct_ov017_021ca9bc_3 {
 
 struct Struct_ov017_021ca9bc_4 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     char unknown_a_[0x158 - 0xa];
     struct Struct_ov017_021ca9bc unknown_158_[8];
 };
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
     for (int var3 = 0; var3 < arg0->unknown_1_4_; var3++) {
         struct Struct_ov017_021ca9bc_5* var4 = &arg0->unknown_4_[var3];
         struct Struct_ov017_021ca9bc_3 var5;
-        for (int var6 = 0; var6 < var4->unknown_a_0_; var6++) {
+        for (int var6 = 0; var6 < var4->enemyCount_a_0_; var6++) {
             unsigned char var7 = var4->unknown_2_[var6];
             if (var7 >= 8) {
                 continue;
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
             struct Struct_ov017_021ca9bc* var8 = &var1->unknown_158_[var7];
             struct Struct_ov017_021ca9bc_2* var9 = &var5.unknown_4_;
             var5.unknown_0_ = 0x5f;
-            var9->fieldMonsterId_0_ = var1->unknown_8_;
+            var9->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
             var9->combatantIndex_2_ = (unsigned short)(var4->unknown_2_[var6] + 0xc0);
             var9->latestPartyActorIndex_4_ = var8->unknown_32_;
             var9->previousPartyActorIndex_6_ = var8->unknown_34_;

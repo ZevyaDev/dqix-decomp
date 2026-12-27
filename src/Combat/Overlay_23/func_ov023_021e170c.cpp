@@ -14,8 +14,8 @@ struct Struct_ov023_021e170c_2 {
 
 struct Struct_ov023_021e170c {
     char unknown_0_[4];
-    struct Struct_ov023_021e170c_2* unknown_4_;
-    short unknown_8_;
+    struct Struct_ov023_021e170c_2* pEntries_4_;
+    short entryCount_8_;
     short unknown_a_;
 };
 
@@ -24,8 +24,8 @@ extern "C" ARM struct Struct_ov023_021e170c_2* func_ov023_021e170c(struct Struct
     unsigned short var0 = 0xffff;
     struct Struct_ov023_021e170c_2* var1;
     struct Struct_ov023_021e170c_2* var2 = 0;
-    struct Struct_ov023_021e170c_2* var3 = arg0->unknown_4_;
-    short var4 = arg0->unknown_8_;
+    struct Struct_ov023_021e170c_2* var3 = arg0->pEntries_4_;
+    short var4 = arg0->entryCount_8_;
     for (short var5 = 0; var5 < var4; var5++) {
         var1 = &var3[var5];
         if (var1->unknown_e_0_) continue;

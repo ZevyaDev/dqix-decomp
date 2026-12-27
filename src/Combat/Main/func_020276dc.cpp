@@ -20,7 +20,7 @@ extern struct Struct_020fdc4c_8 data_020fdc4c;
 extern char data_020fdc50[];
 
 struct Struct_020276dc {
-    unsigned char unknown_0_;
+    unsigned char hpLevelColorIndices_0_;
 };
 
 // USA: func_020276dc
@@ -38,13 +38,13 @@ extern "C" ARM void func_020276dc(Struct_020276dc* arg0) {
 
         if (GetPartyMemberBaseByIndex_0200ff1c(var0, var1) == 0) continue;
         var6 = gPartyHPLevelColorIndices_020e703e[GetPartyMemberHPLevel_02027bd0(var1)];
-        var3 = arg0->unknown_0_;
+        var3 = arg0->hpLevelColorIndices_0_;
         var4 = var1 << 1;
         var5 = (var3 >> var4) & 3;
         if (var5 == var6) continue;
 
-        arg0->unknown_0_ &= ~(3 << var4);
-        arg0->unknown_0_ |= var6 << var4;
+        arg0->hpLevelColorIndices_0_ &= ~(3 << var4);
+        arg0->hpLevelColorIndices_0_ |= var6 << var4;
         {
             const unsigned short* var8 = data_020e7044;
             unsigned short* var9 = var2;

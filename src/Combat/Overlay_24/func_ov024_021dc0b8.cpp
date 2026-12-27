@@ -26,7 +26,7 @@ struct Struct_ov024_021dc0b8_4 {
 	struct Struct_ov024_021dc0b8_3 unknown_20_;
 	struct Struct_ov024_021dc0b8_3 unknown_24_;
 	char unknown_28_[0x32 - 0x28];
-	short unknown_32_;
+	short inactiveCause_32_;
 };
 
 struct Struct_ov024_021dc0b8 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
@@ -57,7 +57,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 		}
 	}
 	if (!var4) {
-		var1 = func_ov024_021e9018(arg0, arg2, arg3->unknown_32_, 0);
+		var1 = func_ov024_021e9018(arg0, arg2, arg3->inactiveCause_32_, 0);
 		if (var1 == 0) {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
 		}

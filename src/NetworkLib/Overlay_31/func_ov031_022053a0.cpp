@@ -18,12 +18,12 @@ struct Struct_ov031_022053a0 {
 
 struct Struct_ov031_022053a0_2 {
     unsigned char unknown_0_[4];
-    Struct_ov031_022053a0* unknown_4_;
+    Struct_ov031_022053a0* pSocket_4_;
 };
 
 // USA: func_ov031_022053a0
 extern "C" ARM int func_ov031_022053a0(Struct_ov031_022053a0_2* arg0) {
-    Struct_ov031_022053a0* var0 = arg0->unknown_4_;
+    Struct_ov031_022053a0* var0 = arg0->pSocket_4_;
     SetContextConnection_ov031_02203164((int)var0);
     signed char var1 = var0->unknown_73_;
     int var2 = var0->unknown_68_;

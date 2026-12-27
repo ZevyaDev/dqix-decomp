@@ -23,12 +23,12 @@ struct Struct_ov017_021ccf70_2 {
 
 struct Struct_ov017_021ccf70_3 {
     unsigned char unknown_0_[4];
-    Struct_ov017_021ccf70_2 unknown_4_;
+    Struct_ov017_021ccf70_2 body_4_;
 };
 
 // USA: func_ov017_021ccf70
 extern "C" ARM void func_ov017_021ccf70(int arg0, unsigned char* arg1, GameState* arg2) {
-    Struct_ov017_021ccf70_2* var0 = &((Struct_ov017_021ccf70_3*)arg1)->unknown_4_;
+    Struct_ov017_021ccf70_2* var0 = &((Struct_ov017_021ccf70_3*)arg1)->body_4_;
     Struct_ov017_021ccf70* var1 = &var0->unknown_0_;
 	GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var1->unknown_0_0_);
 	if (!var2) return;

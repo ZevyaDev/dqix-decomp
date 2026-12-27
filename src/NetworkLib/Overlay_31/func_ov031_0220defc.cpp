@@ -2,7 +2,7 @@
 
 struct WirelessSearchSettings_02101680 { void* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
 struct Struct_ov031_0220defc {
-    short unknown_0_; unsigned short unknown_2_; int unknown_4_;
+    short unknown_0_; unsigned short result_2_; int unknown_4_;
     unsigned short unknown_8_, unknown_a_, unknown_c_;
     unsigned short unknown_e_;
     int unknown_10_[16]; unsigned short unknown_50_[16];
@@ -30,7 +30,7 @@ extern "C" void func_ov031_0220e1e0(Struct_ov031_0220defc*);
 // USA: func_ov031_0220defc
 extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
     int var0 = 20;
-    switch (arg0->unknown_2_) {
+    switch (arg0->result_2_) {
     case 0:
         if (gAccessPointConnection_ov031_0224e53c->state_2260_ == 5) {
             SetAccessPointConnectionState_ov031_0220da1c(6);

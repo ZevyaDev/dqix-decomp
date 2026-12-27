@@ -49,14 +49,14 @@ struct Struct_ov017_021cddd4_2 {
 #else
     unsigned char unknown1_0_[0x3718];
 #endif
-    void* unknown_3718_;
+    void* pBattleManager_3718_;
     unsigned char unknown_371c_[0x3734 - 0x371c];
     Struct_ov017_021bd35c_2* unknown_3734_;
 };
 
 // USA: func_ov017_021cddd4
 extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1, int arg2, Struct_ov017_021cddd4_2* arg3, LocalWireless_0202c1a4* arg4) {
-    Struct_ov017_021cddd4* var0 = (Struct_ov017_021cddd4*)func_ov017_021b8478(arg3->unknown_3718_);
+    Struct_ov017_021cddd4* var0 = (Struct_ov017_021cddd4*)func_ov017_021b8478(arg3->pBattleManager_3718_);
     Struct_ov017_021bd35c_2* var1 = arg3->unknown_3734_;
     if (arg0 == 0) {
         if (arg1->unknown_10_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {

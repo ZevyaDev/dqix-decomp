@@ -9,12 +9,12 @@ struct Struct_020b0eb4_2 {
 
 struct Struct_020b0eb4 {
     unsigned char unknown_0_[0xc];
-    struct Struct_020b0eb4_2* unknown_c_;
+    struct Struct_020b0eb4_2* pGlyphWidthRanges_c_;
 };
 
 // USA: func_020b0eb4
 extern "C" ARM void* func_020b0eb4(struct Struct_020b0eb4** arg0, unsigned int arg1) {
-    struct Struct_020b0eb4_2* var0 = (*arg0)->unknown_c_;
+    struct Struct_020b0eb4_2* var0 = (*arg0)->pGlyphWidthRanges_c_;
     if (var0 != NULL) {
         do {
             if (var0->unknown_0_ <= arg1 && arg1 <= var0->unknown_2_) {

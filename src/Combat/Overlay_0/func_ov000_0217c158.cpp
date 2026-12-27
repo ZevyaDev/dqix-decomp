@@ -9,7 +9,7 @@ struct Struct_ov000_0217c158 {
     char unknown_4_[0x50];
     int unknown_54_;
     char unknown_58_[0x68 - 0x58];
-    int unknown_68_;
+    int page_68_;
 };
 
 struct Struct_ov000_0217c158_2 {
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov000_0217c158(Struct_ov000_0217c158_3* arg0) {
     case 0x11: {
         var4 = arg0->unknown_22_ & 3;
         var3 = var1;
-        var2 = var5->unknown_68_;
+        var2 = var5->page_68_;
         short var6 = var1 & 3;
         if ((short)abs(var6 - var4) == 1 && var4 < var6) {
             if (arg0->unknown_3f0_[var1] == 0) {

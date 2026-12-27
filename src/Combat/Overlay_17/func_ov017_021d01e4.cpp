@@ -29,7 +29,7 @@ struct Struct_ov017_021d01e4_2 {
 #else
     unsigned char unknown_3720_[0x3b9c - 0x3720];
 #endif
-    struct Struct_ov017_021a85d4* unknown_3b9c_;
+    struct Struct_ov017_021a85d4* pItemTransferReceiveTask_3b9c_;
 };
 
 // USA: func_ov017_021d01e4
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
         }
     }
 
-    struct Struct_ov017_021a85d4* var10 = arg3->unknown_3b9c_;
+    struct Struct_ov017_021a85d4* var10 = arg3->pItemTransferReceiveTask_3b9c_;
     void* var11 = arg3->unknown_371c_;
     switch (arg1->unknown_4_) {
     case 0:
