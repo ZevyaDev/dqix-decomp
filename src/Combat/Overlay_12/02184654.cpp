@@ -181,7 +181,7 @@ struct Struct_ov012_02184654_7
 };
 
 extern "C" void* func_0202ae18();
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void func_ov023_021e66ac(Struct_ov012_02184654_7* arg0);
