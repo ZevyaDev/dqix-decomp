@@ -9,10 +9,10 @@ struct Struct_ov031_0224c980_12 {
     unsigned char unknown_14_[0x18];
     unsigned int unknown_2c_;
     unsigned char unknown_30_[0xc];
-    void (*unknown_3c_)();
+    void (*pPeriodicFunction_3c_)();
     void (*unknown_40_)(void*);
     int unknown_44_;
-    int (*unknown_48_)();
+    int (*pIsAccessPointConnectedFunction_48_)();
     unsigned char unknown_4c_[0xd0];
     int unknown_11c_;
     void* unknown_120_;
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         SleepCurrentContext(1000);
         if (gIPStack_ov031_0224c980.unknown_44_) break;
         var2 = (int)(GetCurrentTimestamp() >> 16);
-        if (gIPStack_ov031_0224c980.unknown_48_()) {
+        if (gIPStack_ov031_0224c980.pIsAccessPointConnectedFunction_48_()) {
             if (--var6 == 0) {
                 if (gIPStack_ov031_0224c980.unknown_10_ & 1) {
                     if (var1 == 0) {
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov031_02203c6c() {
             var10++;
         } while (++var11 < 8);
         func_ov031_0220aa98(var2);
-        if (gIPStack_ov031_0224c980.unknown_3c_) gIPStack_ov031_0224c980.unknown_3c_();
+        if (gIPStack_ov031_0224c980.pPeriodicFunction_3c_) gIPStack_ov031_0224c980.pPeriodicFunction_3c_();
     }
     if (!(gIPStack_ov031_0224c980.unknown_10_ & 1) && var1 != 3) func_ov031_0220480c();
     ClearContextConnection_ov031_02203178();

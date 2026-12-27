@@ -91,7 +91,7 @@ extern "C" void GetOwnPartyMemberObjectIndices_02010834(struct GameState_0201083
 
 struct Struct_0205faf4_5 {
     int unknown_0_;
-    unsigned int unknown_4_0_:10, unknown_5_2_:10, unknown_6_4_:12;
+    unsigned int unknown_4_0_:10, charm_5_2_:10, unknown_6_4_:12;
     int unknown_8_;
     unsigned int unknown_c_0_:10, unknown_d_2_:10, unknown_e_4_:10;
     unsigned int unknown_10_0_:10, unknown_11_2_:10, unknown_12_4_:10;
@@ -135,7 +135,7 @@ struct Struct_0205faf4_14 {
     int unknown_0_[16];
 };
 struct Struct_0205faf4_15 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; };
-struct Struct_0205faf4_16 { unsigned int unknown_0_0_:12, unknown_1_4_:4, unknown_2_0_:5; };
+struct Struct_0205faf4_16 { unsigned int unknown_0_0_:12, birthMonth_1_4_:4, unknown_2_0_:5; };
 struct Struct_0205faf4_17 { char unknown_0_[0x56b]; unsigned char unknown_56b_0_:4, unknown_56b_4_:4; };
 
 #define NIB56B(c) (*(struct Struct_0205faf4_17**)((char*)(c) + REGION_VALUE(0x144, 0x150)))
@@ -423,7 +423,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
     }
     case 46: {
         struct Struct_0205faf4_5* var51 = (struct Struct_0205faf4_5*)SUB150((Struct_0203d028_3*)((GameState*)((struct Struct_0203d028_2*)(void*)GameState::GetInstance()))->GetGameObjectByIndex(0));
-        unsigned short var52 = var51->unknown_5_2_;
+        unsigned short var52 = var51->charm_5_2_;
         int var53 = CU16(4);
         unsigned short var54 = CU16(2);
         if (CU16(6) != 0) {
@@ -886,7 +886,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_15 var142;
         GetCurrentDate_020cf0fc((int)&var142);
         struct Struct_0205faf4_16* var143 = (struct Struct_0205faf4_16*)(var141 + REGION_VALUE(0x543c, 0x569c));
-        return var142.unknown_4_ == var143->unknown_1_4_ && var142.unknown_8_ == var143->unknown_2_0_;
+        return var142.unknown_4_ == var143->birthMonth_1_4_ && var142.unknown_8_ == var143->unknown_2_0_;
     }
     case 505:
         return TestRealmOfTheMightyFlags_02011b50((void*)GameState::GetInstance(), 1);

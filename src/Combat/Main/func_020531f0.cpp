@@ -25,7 +25,7 @@ struct Struct_020531f0 {
 };
 
 struct Struct_020531f0_2 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[0xb2 - 0xac];
     unsigned short moveSpeed_b2_;
     char unknown_b4_[0xc1 - 0xb4];
@@ -90,19 +90,19 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
     gameObject->unknown_185_ = 0;
     gameObject->unknown_186_ = 0;
 
-    if ((gameObject->unknown_0_.unknown_0_ & 0x200) != 0) {
+    if ((gameObject->obj3D_0_.unknown_0_ & 0x200) != 0) {
         if (IsOnLadder_02039d7c((char*)gameObject) != 0) {
             return;
         }
     }
 
     gameObject->unknown_c1_.unknown_0_0_ &= ~2;
-    gameObject->unknown_0_.RemoveAnimationPackageByID(2);
+    gameObject->obj3D_0_.RemoveAnimationPackageByID(2);
     gameObject->moveSpeed_b2_ = 0;
     SetMotion_02033b88((struct Struct_02010604*)gameObject, 0);
 
     gameState = GameState::GetInstance();
-    objectIndex = gameObject->unknown_0_.unknown_4_;
+    objectIndex = gameObject->obj3D_0_.unknown_4_;
     int ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
     if (ownPartyLeaderObjectIndex == objectIndex) {
         camera = GetFollowCamera_020100f8((char*)gameState);
@@ -114,5 +114,5 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
         }
     }
 
-    func_ov017_021cc1f8(gameObject->unknown_0_.unknown_4_, (const char*)gestureIds, 0, 1);
+    func_ov017_021cc1f8(gameObject->obj3D_0_.unknown_4_, (const char*)gestureIds, 0, 1);
 }

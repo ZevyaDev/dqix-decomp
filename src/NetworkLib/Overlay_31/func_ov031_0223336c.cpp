@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02249118 { char unknown_0_[22]; };
+struct Struct_ov031_02249118 { char fileName_0_[22]; };
 extern Struct_ov031_02249118 gSetupMethodAndConnectionSettingsChosenButtonPaletteFileName_ov031_02249118;
 
 typedef void (*VRAMLoader_ov031_022234d8)(void*, int, int);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_0223336c(void) {
     LoadFileToVRAM_ov031_022234d8((int)&gSetupMethodAndConnectionSettingsMainBGPaletteFileName_ov031_0224bd1c, (VRAMLoader_ov031_022234d8)LoadToMainBGStandardPalette);
     LoadFileToVRAM_ov031_022234d8((int)&gSetupMethodMainBGScreenDataFileName_ov031_0224bd34, (VRAMLoader_ov031_022234d8)LoadToMainBG2ScreenData);
 
-    const char* var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
+    const char* var1 = GetLocalizedPath_ov031_02223478(var0.fileName_0_);
     void* var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
     gSetupMethodPage_ov031_02290cc8.pChosenButtonPaletteFile_4_ = (int)var2;
 

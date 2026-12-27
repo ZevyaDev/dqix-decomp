@@ -29,7 +29,7 @@ struct Struct_021015a0_2 {
     unsigned char unknown_14_[8];
     int unknown_1c_;
     unsigned char unknown_20_[0x24];
-    void (*unknown_44_)(Struct_021016e0*);
+    void (*pHostFoundCallback_44_)(Struct_021016e0*);
 };
 struct Struct_02101640 {
     unsigned char unknown_0_[8];
@@ -66,7 +66,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         for (; var0 < arg0->unknown_e_; var0++) {
             Struct_021016e0* var2 = arg0->unknown_10_[var0];
             if (gLocalWirelessLink_021015a0.unknown_1c_ != 0 && func_020c0290(var2)) {
-                if (gLocalWirelessLink_021015a0.unknown_44_) gLocalWirelessLink_021015a0.unknown_44_(var2);
+                if (gLocalWirelessLink_021015a0.pHostFoundCallback_44_) gLocalWirelessLink_021015a0.pHostFoundCallback_44_(var2);
             } else {
                 int var3 = 0;
                 if (var2->unknown_3c_ >= 0x10) var3 = inline_0202cefc(var2);
@@ -82,7 +82,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         }
 finished:
         if (var1) {
-            if (gLocalWirelessLink_021015a0.unknown_44_) gLocalWirelessLink_021015a0.unknown_44_(&gSelectedWirelessHost_021016e0);
+            if (gLocalWirelessLink_021015a0.pHostFoundCallback_44_) gLocalWirelessLink_021015a0.pHostFoundCallback_44_(&gSelectedWirelessHost_021016e0);
             if (gLocalWirelessLink_021015a0.unknown_4_ != 0) {
                 if (!func_0202d0e0()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
                 return;

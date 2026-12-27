@@ -31,7 +31,7 @@ struct NumericKeypad_ov031_022258b4 {
     unsigned char unknown_69_;
 };
 struct Struct_ov031_022258b4_2 {
-    unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_;
+    unsigned short unknown_0_, y_2_, width_4_, height_6_;
 };
 
 NumericKeypad_ov031_022258b4* gNumericKeypad_ov031_02250c00;
@@ -154,8 +154,8 @@ extern "C" ARM void func_ov031_022258b4() {
     int var2;
     int var3, var4;
     unsigned short var5[2];
-    var0.unknown_4_ = 28;
-    var0.unknown_6_ = 20;
+    var0.width_4_ = 28;
+    var0.height_6_ = 20;
     gNumericKeypad_ov031_02250c00 = (NumericKeypad_ov031_022258b4*)AllocateZeroedMemory_ov031_0223cf4c(sizeof(NumericKeypad_ov031_022258b4), 4);
     gNumericKeypad_ov031_02250c00->unknown_60_ = 0x1f;
     gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = 0;
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov031_022258b4() {
         for (var4 = 0; var4 < 3; ++var4) {
             var5[0] = data_ov031_02248cc0[var2];
             DrawTextInBox_ov031_0223c980(gNumericKeypad_ov031_02250c00->rowTextLayers_0_[var3], var0.unknown_0_,
-                var0.unknown_2_, var0.unknown_4_, var0.unknown_6_, 2, 0x480, var5);
+                var0.y_2_, var0.width_4_, var0.height_6_, 2, 0x480, var5);
             var0.unknown_0_ += 32;
             ++var2;
         }

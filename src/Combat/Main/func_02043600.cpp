@@ -6,7 +6,7 @@ struct Struct_02043600_2 {
 };
 
 struct Struct_02043600 {
-    short unknown_0_, unknown_2_, unknown_4_, unknown_6_;
+    short unknown_0_, y_2_, width_4_, unknown_6_;
 };
 
 extern "C" void func_020435a8(int, void*, void*, int);
@@ -22,8 +22,8 @@ inline short inline_02043600(const Struct_02043600* arg0) { return arg0->unknown
 extern "C" ARM void func_02043600(Struct_02043600_2* arg0, const Struct_02043600* arg1) {
     if (arg0 == NULL || arg1 == NULL) return;
     short var0 = inline_02043600(arg1);
-    short var1 = arg1->unknown_2_;
-    short var2 = var0 + arg1->unknown_4_;
+    short var1 = arg1->y_2_;
+    short var2 = var0 + arg1->width_4_;
     short var3 = var1 + arg1->unknown_6_;
     var1 -= arg0->unknown_ae_ * 8;
     var3 -= arg0->unknown_ae_ * 8;

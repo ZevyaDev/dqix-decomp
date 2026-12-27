@@ -4,7 +4,7 @@
 
 struct Struct_020332ac_2;
 struct Struct_020332ac : Object3D {
-    short unknown_ac_, unknown_ae_, unknown_b0_;
+    short fallSpeed_ac_, targetFacing_ae_, unknown_b0_;
     short moveSpeed_b2_, maxMoveSpeed_b4_, moveAcceleration_b6_;
     char unknown_b8_[6];
     unsigned char motion_be_, previousMotion_bf_;

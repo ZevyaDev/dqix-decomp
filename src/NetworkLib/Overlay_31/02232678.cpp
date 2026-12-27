@@ -8,7 +8,7 @@ extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, 
 struct Struct_ov031_02232678 {
     void* unknown_0_;
     void* unknown_4_[3];
-    void* unknown_10_[3];
+    void* savedConnectionSprites_10_[3];
 };
 struct Struct_ov031_02290cc0 {
     unsigned char unknown_0_;
@@ -30,10 +30,10 @@ extern "C" ARM void func_ov031_02232678(void) {
             var0 = 3;
         } else {
             int var2 = var1 + 3;
-            gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var1] = CreateSprite_ov031_0223be70(0, 17, 1);
-            SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var1], -1,
+            gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var1] = CreateSprite_ov031_0223be70(0, 17, 1);
+            SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var1], -1,
                 gConnectionListSpritePositions_ov031_02249082[var2].unknown_0_, gConnectionListSpritePositions_ov031_02249082[var2].unknown_2_);
-            SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var1], -1, 3);
+            SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var1], -1, 3);
         }
         gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[var1] = CreateSprite_ov031_0223be70(0, data_ov031_02249060[var0], 1);
         SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[var1], -1,

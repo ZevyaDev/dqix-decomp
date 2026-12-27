@@ -19,7 +19,7 @@ struct Struct_ov017_0219b33c {
 extern const unsigned char gDefaultPromptSpriteIndexTable_ov017_021d64a0[15];
 
 struct Struct_ov017_0219b33c_2 { unsigned int unknown_0_[2]; };
-struct Struct_ov017_0219b33c_3 { unsigned char unknown_0_[15]; };
+struct Struct_ov017_0219b33c_3 { unsigned char spriteIndices_0_[15]; };
 
 // USA: SubmitInteractionPrompt_ov017_0219b33c
 extern "C" ARM void SubmitInteractionPrompt_ov017_0219b33c(char* gameResources, struct Struct_ov017_0219b33c* candidate) {
@@ -51,7 +51,7 @@ extern "C" ARM void SubmitInteractionPrompt_ov017_0219b33c(char* gameResources, 
     if (candidate->spriteIndex_1_ != 0x12) return;
 
     struct Struct_ov017_0219b33c_3 defaultSpriteTable;
-    unsigned char* defaultSpriteIndices = defaultSpriteTable.unknown_0_;
+    unsigned char* defaultSpriteIndices = defaultSpriteTable.spriteIndices_0_;
     defaultSpriteTable = *(struct Struct_ov017_0219b33c_3*)gDefaultPromptSpriteIndexTable_ov017_021d64a0;
 
     *(unsigned char*)(gameResources + Enum_ov017_0219b33c_14005) = defaultSpriteIndices[candidate->kind_0_];

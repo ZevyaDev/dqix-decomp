@@ -6,7 +6,7 @@ struct Struct_020421c4_4 {
     int unknown_14_[8];
     int unknown_34_, unknown_38_, unknown_3c_, unknown_40_;
     unsigned char unknown_44_[0x10];
-    unsigned char unknown_54_, unknown_55_, unknown_56_, unknown_57_;
+    unsigned char loadTaskCount_54_, nextLoadTaskCount_55_, unknown_56_, unknown_57_;
     unsigned char unknown_58_[9];
     unsigned char unknown_61_, unknown_62_, unknown_63_, unknown_64_;
 };
@@ -26,8 +26,8 @@ extern "C" ARM void func_02094a24(struct Struct_020421c4_4* arg0) {
     arg0->unknown_38_ = -1;
     arg0->unknown_34_ = -1;
     memset(arg0->unknown_44_, 0, 0x10);
-    arg0->unknown_55_ = 0;
-    arg0->unknown_54_ = 0;
+    arg0->nextLoadTaskCount_55_ = 0;
+    arg0->loadTaskCount_54_ = 0;
     arg0->unknown_56_ = 1;
     arg0->unknown_57_ = 0;
     arg0->unknown_62_ = 0;

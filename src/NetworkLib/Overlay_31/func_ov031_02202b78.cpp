@@ -39,7 +39,7 @@ struct Struct_ov031_0224c980_3 {
     unsigned char unknown_a_[2];
     int unknown_c_;
     unsigned long unknown_10_;
-    void* (*unknown_14_)(unsigned long);
+    void* (*pIPStackAllocateFunction_14_)(unsigned long);
     void (*unknown_18_)();
     unsigned long unknown_1c_;
     unsigned long unknown_20_;
@@ -50,7 +50,7 @@ struct Struct_ov031_0224c980_3 {
     unsigned long unknown_34_;
     unsigned long unknown_38_;
     void (*unknown_3c_)();
-    void (*unknown_40_)(void*);
+    void (*pIPStackFreeFunction_40_)(void*);
     unsigned long unknown_44_;
     int (*unknown_48_)();
     unsigned long unknown_4c_;
@@ -105,7 +105,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     if (var10 == 8) {
         if (!var2 || var7 > 4096) return NULL;
         var3 = var2;
-        var3->pPacketBuffer_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].unknown_14_(var1 + 14 + 4096));
+        var3->pPacketBuffer_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].pIPStackAllocateFunction_14_(var1 + 14 + 4096));
         if (!var3->pPacketBuffer_34_) return NULL;
         var3->sourceAddress_0_ = var8;
         var3->packetId_6_ = var0;
@@ -116,7 +116,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     }
     if (var3->fragmentCount_4_ == 8 || var7 > 4096) {
         var3->fragmentCount_4_ = 0;
-        gIPStack_ov031_0224c980[0].unknown_40_(var3->pPacketBuffer_34_);
+        gIPStack_ov031_0224c980[0].pIPStackFreeFunction_40_(var3->pPacketBuffer_34_);
         return NULL;
     }
     var9 = var4 + ((var6 + 7) >> 3);

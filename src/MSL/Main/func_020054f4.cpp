@@ -6,7 +6,7 @@
 #define LDBL_MAX 1.7976931348623157e+308
 
 typedef struct {
-    char* unknown_0_;
+    char* pNextCharacter_0_;
     int unknown_4_;
 } Struct_020054f4;
 
@@ -22,7 +22,7 @@ extern "C" ARM long double func_020054f4(const char* arg0, char** arg1) {
     int var2, var3;
     Struct_020054f4 var4;
 
-    var4.unknown_0_ = (char*)arg0;
+    var4.pNextCharacter_0_ = (char*)arg0;
     var4.unknown_4_ = 0;
 
     var0 = func_020042a8(INT_MAX, &func_02003d58, (void*)&var4, &var2, &var3);

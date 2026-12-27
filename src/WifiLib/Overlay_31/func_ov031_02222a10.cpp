@@ -3,10 +3,10 @@
 
 struct Struct_ov031_0224f670_20 {
     unsigned char unknown_0_[0xc];
-    void (*unknown_c_)(void*);
+    void (*pFree_c_)(void*);
     int unknown_10_;
     unsigned char unknown_14_[0x1c];
-    void* unknown_30_;
+    void* pContextStack_30_;
     int unknown_34_;
     int unknown_38_;
     unsigned char unknown_3c_[0x28];
@@ -37,9 +37,9 @@ extern "C" THUMB int func_ov031_02222a10() {
                 AwaitContextCompletion(&data_ov031_0224f71c);
             } while (!IsContextInactive(&data_ov031_0224f71c));
         }
-        if (gSimpleStartState_ov031_0224f670.unknown_30_) {
-            gSimpleStartState_ov031_0224f670.unknown_c_(gSimpleStartState_ov031_0224f670.unknown_30_);
-            gSimpleStartState_ov031_0224f670.unknown_30_ = 0;
+        if (gSimpleStartState_ov031_0224f670.pContextStack_30_) {
+            gSimpleStartState_ov031_0224f670.pFree_c_(gSimpleStartState_ov031_0224f670.pContextStack_30_);
+            gSimpleStartState_ov031_0224f670.pContextStack_30_ = 0;
         }
         gSimpleStartState_ov031_0224f670.unknown_64_ = 0;
         if (var0 != gSimpleStartState_ov031_0224f670.unknown_38_) ReportSimpleStartStatus_ov031_02222af0();

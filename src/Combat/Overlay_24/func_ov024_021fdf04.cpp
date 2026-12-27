@@ -73,7 +73,7 @@ struct Struct_ov024_021fdf04_3 {
 };
 struct Struct_ov024_021fdf04_4 {
     float amount_0_;
-    unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, kind_8_;
+    unsigned char statusEffect_4_, unknown_5_, targetIndex_6_, chance_7_, kind_8_;
     Struct_ov024_021fdf04_3 unknown_9_;
     unsigned char unknown_a_[2];
 };
@@ -276,10 +276,10 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
                 if (chances[i] < minChance) isNeeded = 0;
                 if (isNeeded) {
                     effect.amount_0_ = action->amount_30_;
-                    effect.unknown_6_ = i;
-                    effect.unknown_4_ = statusEffect;
+                    effect.targetIndex_6_ = i;
+                    effect.statusEffect_4_ = statusEffect;
                     effect.unknown_5_ = 1;
-                    effect.unknown_7_ = chances[i];
+                    effect.chance_7_ = chances[i];
                     effect.kind_8_ = kind;
                     effect.unknown_9_.pickCount_0_0_ = pickCount;
                     effect.unknown_9_.unknown_0_6_ = isRandomPick;
