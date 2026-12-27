@@ -6,7 +6,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 struct Struct_ov011_02187898 { char brightness_0_[8]; char duration_8_[8]; };
 
