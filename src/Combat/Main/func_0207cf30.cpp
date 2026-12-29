@@ -32,7 +32,7 @@ extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0
 
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
-extern AllocatorUnion gMainHeap_02114e20 __attribute__((aligned(4)));
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct PartyMemberData_0207cf30 {
     char unknown_0_[0x454];
@@ -47,7 +47,7 @@ struct ItemContext_0207cf30_2 {
 };
 
 // USA: AddItemToBagThenHeldItems_0207cf30
-extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf30_2* itemContext, short itemId, int count, int isOverflowToHeldItems) {
+extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf30_2* itemContext, short itemId, short count, int isOverflowToHeldItems) {
     int hasLoadedItemTable = 0;
     if (itemContext->pItemTable_2c_ == NULL) {
         LoadItemContextItemTable_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
