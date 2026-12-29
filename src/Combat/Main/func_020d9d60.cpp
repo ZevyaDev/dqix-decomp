@@ -22,7 +22,7 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_020d9b34 {
     char unknown_0_[Enum_020d9d60_88];
@@ -37,5 +37,5 @@ extern "C" ARM void func_020d9d60(struct Struct_020d9b34* arg0) {
     void* var0 = arg0->unknown_58_.GetSignedAllocator();
     if (var0 == NULL) return;
     arg0->unknown_58_.Destroy();
-    func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+    func_02012da4(&gMainHeap_02114e20, var0);
 }

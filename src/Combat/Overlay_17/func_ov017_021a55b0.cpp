@@ -13,7 +13,7 @@ extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50();
 struct TimedMessageQueue_020d7aa0_2;
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a55b0 {
     char unknown_0_[0x8];
@@ -26,7 +26,7 @@ extern "C" ARM void FreeFieldMenuTaskMemory_ov017_021a55b0(struct Struct_ov017_0
     void* block = fieldMenuTask->allocator_c_.GetSignedAllocator();
     if (block != NULL) {
         fieldMenuTask->allocator_c_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
         LoadFileTables_020a0c0c();
     }
     ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());

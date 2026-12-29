@@ -1,5 +1,6 @@
 #include <globaldefs.h>
 #include "NitroSDK/OverlayId.h"
+#include "NitroSDK/Memory/AllocatorUnion.h"
 
 #if defined(jpn)
 #define func_ov023_021d8a40 func_ov030_021d8a40
@@ -11,7 +12,7 @@ extern "C" int UnloadOverlay_020a1bb4(unsigned int overlayId);
 extern "C" void* func_ov023_021d8a40(void* arg0, int* arg1);
 extern "C" void RunGameLoop_ov017_0218b688(void* gameResources);
 extern "C" void func_ov024_021d92f0(void* arg0, void* arg1, int* arg2);
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: RunGame_020d6cb4
 extern "C" ARM void RunGame_020d6cb4() {

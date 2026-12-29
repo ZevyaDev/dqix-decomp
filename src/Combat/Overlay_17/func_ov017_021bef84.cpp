@@ -9,7 +9,7 @@
 
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021bef84 {
     char unknown_0_[0x44];
@@ -22,7 +22,7 @@ extern "C" ARM void FreeGrottoPopupTaskMemory_ov017_021bef84(struct Struct_ov017
     void* block = task->allocator_44_.GetSignedAllocator();
     if (block != NULL) {
         task->allocator_44_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
     }
     ClearFlags04((GameResources*)gameResources, 0xc0);
 }

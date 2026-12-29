@@ -18,7 +18,7 @@ extern "C" void SetCameraFieldOfView_0202e9a4(struct Struct_0202df68* camera, in
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_02046f84 {
     int unknown_0_;
@@ -42,7 +42,7 @@ extern "C" ARM void func_02046f84(struct Struct_02046f84* arg0) {
         if (var2 != NULL) {
             arg0->unknown_24_.Reset();
             arg0->unknown_24_.Destroy();
-            func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var2);
+            func_02012da4(&gMainHeap_02114e20, var2);
         }
     }
     arg0->unknown_0_ = 0;

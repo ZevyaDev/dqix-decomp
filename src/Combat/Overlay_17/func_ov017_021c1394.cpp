@@ -14,7 +14,7 @@ extern int gAbbeyMenu_ov017_021d8478;
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_020a1e54(int arg0);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c1394 {
 	char unknown_0_[8];
@@ -33,5 +33,5 @@ extern "C" ARM void func_ov017_021c1394(Struct_ov017_021c1394* arg0) {
 	}
 	void* var0 = arg0->unknown_8_.GetSignedAllocator();
 	arg0->unknown_8_.Destroy();
-	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+	func_02012da4(&gMainHeap_02114e20, var0);
 }

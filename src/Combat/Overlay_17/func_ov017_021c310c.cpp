@@ -12,7 +12,7 @@ extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId)
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 extern int gSoundEffectManager_02108760;
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c310c {
 	char unknown_0_[0x8];
@@ -32,6 +32,6 @@ extern "C" ARM void func_ov017_021c310c(struct Struct_ov017_021c310c* arg0) {
 	void* var1 = arg0->unknown_8_.GetSignedAllocator();
 	if (var1 != NULL) {
 		arg0->unknown_8_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var1);
+		func_02012da4(&gMainHeap_02114e20, var1);
 	}
 }

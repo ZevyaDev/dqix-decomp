@@ -15,7 +15,7 @@ extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a18c8 {
 	char unknown_0_[0x8];
@@ -35,6 +35,6 @@ extern "C" ARM void ReleaseEquipMenu_ov017_021a18c8(struct Struct_ov017_021a18c8
 	void* heapBlock = task->allocator_8_.GetSignedAllocator();
 	if (heapBlock != NULL) {
 		task->allocator_8_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, heapBlock);
+		func_02012da4(&gMainHeap_02114e20, heapBlock);
 	}
 }

@@ -23,7 +23,7 @@ extern "C" int LoadToMainBG2CharacterData(int arg0, int arg1, unsigned int arg2)
 extern "C" void LoadToMainBG1ScreenData(void* p, int a, int b);
 extern "C" int LoadToMainBG2ScreenData(int arg0, int arg1, unsigned int arg2);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: ReleaseDeadPartyMenuTask_ov017_021aaf08
 extern "C" ARM void ReleaseDeadPartyMenuTask_ov017_021aaf08(char* task) {
@@ -47,7 +47,7 @@ extern "C" ARM void ReleaseDeadPartyMenuTask_ov017_021aaf08(char* task) {
     void* block = allocator->GetSignedAllocator();
     allocator->Destroy();
     if (block) {
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
     }
 
     int characterData = *(int*)(task + 0x8);

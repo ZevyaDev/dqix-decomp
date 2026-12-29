@@ -14,7 +14,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021ae760 {
     unsigned char unknown_0_;
@@ -35,7 +35,7 @@ extern "C" ARM void EndChestOpeningTask_ov017_021ae760(struct Struct_ov017_021ae
         void* allocatorHeader = task->effectAllocator_2c_.GetSignedAllocator();
         if (allocatorHeader != NULL) {
             task->effectAllocator_2c_.Destroy();
-            func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorHeader);
+            func_02012da4(&gMainHeap_02114e20, allocatorHeader);
         }
         task->isMiniMedal_b_ = 0;
     }

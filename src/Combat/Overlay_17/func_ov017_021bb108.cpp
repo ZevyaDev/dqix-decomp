@@ -8,7 +8,7 @@
 
 extern "C" void DestroyScriptAllocators_ov001_0215aa5c(void);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: func_ov017_021bb108
 extern "C" ARM void func_ov017_021bb108(char* arg0) {
@@ -27,12 +27,12 @@ extern "C" ARM void func_ov017_021bb108(char* arg0) {
 		}
 		void* var2 = ((SafeAllocator*)(arg0 + Enum_ov017_021bb108_124))->GetSignedAllocator();
 		((SafeAllocator*)(arg0 + Enum_ov017_021bb108_124))->Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var2);
+		func_02012da4(&gMainHeap_02114e20, var2);
 	}
 	if (*(SafeAllocator**)(arg0 + Enum_ov017_021bb108_312) == NULL) return;
 	void* var3 = (*(SafeAllocator**)(arg0 + Enum_ov017_021bb108_312))->GetSignedAllocator();
 	if (var3 == NULL) return;
 	(*(SafeAllocator**)(arg0 + Enum_ov017_021bb108_312))->Destroy();
-	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var3);
+	func_02012da4(&gMainHeap_02114e20, var3);
 	*(SafeAllocator**)(arg0 + Enum_ov017_021bb108_312) = NULL;
 }

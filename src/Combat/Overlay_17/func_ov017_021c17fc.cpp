@@ -36,7 +36,7 @@ extern "C" void CloseProfileMenu_ov012_02185af0(void* profileMenu);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov017_021a5530(char* arg0);
 extern "C" void QueueInnReceptionTask_ov017_0218d77c(GameResources* gameResources, int entryMode);
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c17fc {
     char unknown_0_[Enum_ov017_021c17fc_28];
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
     SetCameraFlags_020a28a0(camera, 3);
     if (task->step_1c_ == 0) {
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021c17fc_189632);
-        void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, Enum_ov017_021c17fc_189632);
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021c17fc_189632);
         if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
             task->isFinished_1_ = 1;

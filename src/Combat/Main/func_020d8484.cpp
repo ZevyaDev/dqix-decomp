@@ -29,7 +29,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void DestroyStringList_020727ec(struct StringList_020727d8* stringList);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: EndTreasureMapTask_020d8484
 extern "C" ARM void EndTreasureMapTask_020d8484(struct Struct_020d80b0_3* task) {
@@ -39,7 +39,7 @@ extern "C" ARM void EndTreasureMapTask_020d8484(struct Struct_020d80b0_3* task) 
         task->allocator_14_.Reset();
         task->allocator_14_.Destroy();
         DestroyStringList_020727ec(&task->stringList_c_);
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
     }
     task->unknown_0_.isFinished_1_ = 1;
 }

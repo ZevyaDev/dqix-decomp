@@ -33,7 +33,7 @@ extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0
 extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(void* battleRecordsDialog);
 extern "C" void func_ov008_021894b8(void* arg0);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a9768 {
     char unknown_0_[0x14];
@@ -66,10 +66,10 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
     if (task->step_8_ == 0) {
 #if defined(jpn)
         ReleaseFileTablesForSpace_020a0cc4(0x1c704);
-        void* block = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c704);
+        void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c704);
 #else
         ReleaseFileTablesForSpace_020a0cc4(0x1c70c);
-        void* block = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c70c);
+        void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c70c);
 #endif
         if (block == NULL) {
             LoadFileTables_020a0c0c();

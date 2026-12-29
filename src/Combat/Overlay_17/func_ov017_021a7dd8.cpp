@@ -11,7 +11,7 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 struct Struct_ov017_021a7c94;
 extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a7dd8 {
     char unknown_0_[0x8];
@@ -23,7 +23,7 @@ extern "C" ARM void DestroyItemTransferReceiveTask_ov017_021a7dd8(struct Struct_
     void* block = task->allocator_8_.GetSignedAllocator();
     if (block != NULL) {
         task->allocator_8_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
     }
     func_ov017_021a7d78((struct Struct_ov017_021a7c94*)task);
 }

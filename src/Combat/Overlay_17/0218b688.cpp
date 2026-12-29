@@ -72,8 +72,6 @@
 #define func_020c51dc func_020c6ca8
 #endif
 
-
-
 struct GameResources;
 struct AllocatorUnion;
 
@@ -367,7 +365,7 @@ struct Struct_ov017_021d82e0_2 {
 extern Struct_02109bf4_9 gMusicManager_02109bf4;
 extern char gSoundEffectManager_02108760;
 extern char data_ov017_021d615c;
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern char data_ov017_021d736c;
 extern char data_ov017_021d7378;
 extern Struct_ov017_021d82e0_2 data_ov017_021d82e0;
@@ -603,7 +601,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     int isAllocatorCreated = 0;
 #if !defined(jpn)
     InitializeGameStrings();
-    void* stringMemory = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1866);
+    void* stringMemory = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1866);
     if (stringMemory != 0) {
         ReserveGameStringMemory((void*)(stringMemory), 0x1866);
     }
@@ -611,7 +609,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
 #endif
     if (GetGameMode_0200fb9c((char*)gameState) == 9) {
         isAllocatorCreated = 1;
-        gameResources->unknown_c4_.CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x30000), 0x30000);
+        gameResources->unknown_c4_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x30000), 0x30000);
         ((TextureArena*)(gameResources->unknown_f0c_))->Initialize(0x10, 0x10);
     }
     InitZone_02013718(zone, (int)gameResources->allocators_38_, (int)gameResources->textureArena_2cc_);
@@ -1029,7 +1027,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         void* block = gameResources->unknown_c4_.GetSignedAllocator();
         if (block != 0) {
             gameResources->unknown_c4_.Destroy();
-            func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+            func_02012da4(&gMainHeap_02114e20, block);
         }
         SetGameMode_0200fb94((char*)gameState, 6);
         SetTitleState_02012010(gameState, 2);

@@ -125,7 +125,7 @@ extern "C" void func_ov017_021a92a0(Struct_ov017_021a86d0* arg0);
 
 extern char data_ov017_021d77f0[];
 extern char data_ov017_021d780a[];
-extern char gMainHeap_02114e20[];
+extern AllocatorUnion gMainHeap_02114e20;
 extern char gSoundEffectManager_02108760[];
 
 static inline unsigned int inline_ov017_021a86d0(void) {
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
 #else
             task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d77f0, data_ov017_021d780a, NULL);
 #endif
-            ((SafeAllocator*)task->allocator_264_)->CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)gMainHeap_02114e20, Enum_ov017_021a86d0_5120), Enum_ov017_021a86d0_5120);
+            ((SafeAllocator*)task->allocator_264_)->CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a86d0_5120), Enum_ov017_021a86d0_5120);
             task->step_8_ = 1;
         }
     } else if (task->step_8_ == 1) {

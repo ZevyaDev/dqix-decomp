@@ -18,7 +18,7 @@ extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021ac32c {
     char unknown_0_[0xc];
@@ -39,7 +39,7 @@ extern "C" ARM void EndBookshelfTask_ov017_021ac32c(struct Struct_ov017_021ac32c
     void* allocatorHeader = task->allocator_10_.GetSignedAllocator();
     if (allocatorHeader != NULL) {
         task->allocator_10_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorHeader);
+        func_02012da4(&gMainHeap_02114e20, allocatorHeader);
         LoadFileTables_020a0c0c();
     }
     task->entry_c_ = 0;

@@ -9,7 +9,7 @@
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: FreeBattleRecordsTaskMemory_ov017_021c07d0
 extern "C" ARM void FreeBattleRecordsTaskMemory_ov017_021c07d0(char* recordsMenu) {
@@ -22,5 +22,5 @@ extern "C" ARM void FreeBattleRecordsTaskMemory_ov017_021c07d0(char* recordsMenu
     void* block = allocator->GetSignedAllocator();
     if (block == NULL) return;
     allocator->Destroy();
-    func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+    func_02012da4(&gMainHeap_02114e20, block);
 }

@@ -14,7 +14,7 @@ extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c1a24 {
 	char unknown_0_[8];
@@ -40,7 +40,7 @@ extern "C" ARM void FreeProfileSettingsTaskMemory_ov017_021c1a24(struct Struct_o
 	void* block = task->allocator_8_.GetSignedAllocator();
 	if (block != NULL) {
 		task->allocator_8_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+		func_02012da4(&gMainHeap_02114e20, block);
 	}
 
 	task->allocator_8_.ResetAllocatorPointer();

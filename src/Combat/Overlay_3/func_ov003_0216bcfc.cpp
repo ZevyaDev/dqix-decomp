@@ -90,7 +90,7 @@ extern "C" void CloseGuestList_ov003_021700dc(void *guestList);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern char data_ov003_021801c9[];
 
 // USA: func_ov003_0216bcfc
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
 #else
         memset(var3->unknown_5c_, 0, 0x960);
 #endif
-        void *var4 = AllocateRoundedSize_02012d88((AllocatorUnion *) &gMainHeap_02114e20, 0x8000);
+        void *var4 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
         VectorizedMemset(var4, 0, 0x8000);
         arg0->serviceAllocator_12d4_.CreateTypeA(var4, 0x8000);
         arg0->serviceAllocator_12d4_.Reset();
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         SignedAllocatorHeader *var6 = arg0->serviceAllocator_12d4_.GetSignedAllocator();
         if (var6 != 0) {
             arg0->serviceAllocator_12d4_.Destroy();
-            func_02012da4((AllocatorUnion *) &gMainHeap_02114e20, var6);
+            func_02012da4(&gMainHeap_02114e20, var6);
         }
 #if defined(jpn)
         ((OBJSpriteSet*)((char *) arg0 + 0x10fc))->Destroy();

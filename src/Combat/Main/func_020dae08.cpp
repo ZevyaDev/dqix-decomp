@@ -12,7 +12,7 @@
 extern "C" void DestroyRoomSelectMenu_ov003_0217db88(void);
 extern "C" int func_020a1e54(int arg0);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void LoadFileTables_020a0c0c(void);
 
 struct Struct_020dae08 {
@@ -34,7 +34,7 @@ extern "C" ARM void EndRoomSelectTask_020dae08(struct Struct_020dae08* task) {
     void* allocatorBlock = task->allocator_14_.GetSignedAllocator();
     if (allocatorBlock != NULL) {
         task->allocator_14_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorBlock);
+        func_02012da4(&gMainHeap_02114e20, allocatorBlock);
     }
     LoadFileTables_020a0c0c();
     task->isFinished_1_ = 1;

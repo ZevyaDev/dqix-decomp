@@ -16,7 +16,6 @@ enum { Enum_ov017_021b2388_14080 = 0x3700 };
 #define func_020c9be0 func_020cb6ac
 #endif
 
-
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
@@ -33,7 +32,7 @@ extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50();
 struct TimedMessageQueue_020d7aa0_2;
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern char gMenuPathFormat_ov017_021d7a28;
 
 struct Struct_ov017_021b2388 {
@@ -84,7 +83,7 @@ extern "C" ARM int StartMenuTaskLoad_ov017_021b2388(struct Struct_ov017_021b2388
 
     SetFlags00((GameResources*)gameResources, 0x10);
     ReleaseFileTablesForSpace_020a0cc4(0x2f800);
-    void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x2f800);
+    void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x2f800);
     if (!bufferStart) {
         func_020c9be0();
     }

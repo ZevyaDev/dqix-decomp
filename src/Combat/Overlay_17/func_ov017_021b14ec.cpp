@@ -19,7 +19,7 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern int data_ov017_021d83ec;
 
 struct Struct_ov017_021b14ec {
@@ -36,7 +36,7 @@ extern "C" ARM void FreeKrakPotTaskMemory_ov017_021b14ec(struct Struct_ov017_021
     void* block = task->allocator_8_.GetSignedAllocator();
     if (block) {
         task->allocator_8_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
+        func_02012da4(&gMainHeap_02114e20, block);
     }
 
     func_020a1e54(1);

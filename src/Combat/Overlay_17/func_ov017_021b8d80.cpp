@@ -26,7 +26,7 @@ struct Struct_02061c04_11;
 extern "C" void ResetTalkNPCAndReplies_ov017_021b994c(struct Struct_02061c04_11* talkTask);
 extern "C" void LoadFileTables_020a0c0c(void);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: EndTalkTask_ov017_021b8d80
 extern "C" ARM void EndTalkTask_ov017_021b8d80(unsigned char* talkTask) {
@@ -43,7 +43,7 @@ extern "C" ARM void EndTalkTask_ov017_021b8d80(unsigned char* talkTask) {
         void* allocatorHeader = allocator->GetSignedAllocator();
         if (allocatorHeader) {
             allocator->Destroy();
-            func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorHeader);
+            func_02012da4(&gMainHeap_02114e20, allocatorHeader);
         }
     }
 
@@ -53,7 +53,7 @@ extern "C" ARM void EndTalkTask_ov017_021b8d80(unsigned char* talkTask) {
         void* recordsAllocatorHeader = recordsAllocator->GetSignedAllocator();
         if (recordsAllocatorHeader) {
             recordsAllocator->Destroy();
-            func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, recordsAllocatorHeader);
+            func_02012da4(&gMainHeap_02114e20, recordsAllocatorHeader);
         }
         *(int*)(talkTask + 0x118) = 0;
 

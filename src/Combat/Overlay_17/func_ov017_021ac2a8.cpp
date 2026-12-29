@@ -11,7 +11,7 @@ extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId)
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021ac2a8 {
 	char unknown_0_[0x10];
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov017_021ac2a8(struct Struct_ov017_021ac2a8* arg0) {
 	void* var0 = arg0->unknown_10_.GetSignedAllocator();
 	if (var0 != NULL) {
 		arg0->unknown_10_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+		func_02012da4(&gMainHeap_02114e20, var0);
 	}
 
 	LoadFileTables_020a0c0c();

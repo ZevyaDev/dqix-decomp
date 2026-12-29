@@ -19,7 +19,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 
 extern char gSoundEffectManager_02108760;
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a7280 {
 	char unknown_0_[0x30];
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov017_021a7280(struct Struct_ov017_021a7280* arg0) {
 	void* var0 = arg0->allocator_30_.GetSignedAllocator();
 	if (var0 != NULL) {
 		arg0->allocator_30_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+		func_02012da4(&gMainHeap_02114e20, var0);
 	}
 
 	LoadFileTables_020a0c0c();

@@ -27,7 +27,7 @@ struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void* func_0202ae18(void);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021b67d8 {
     unsigned char unknown_0_[0x8];
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021b67d8(struct Struct_ov017_021b67d8* arg0) {
     void* var0 = arg0->allocator_8_.GetSignedAllocator();
     if (var0 != NULL) {
         arg0->allocator_8_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+        func_02012da4(&gMainHeap_02114e20, var0);
     }
 
     LoadFileTables_020a0c0c();

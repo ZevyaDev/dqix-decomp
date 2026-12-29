@@ -46,7 +46,6 @@ enum { Enum_ov021_0218b5fc_1288 = 0x508, Enum_ov021_0218b5fc_7720 = 0x1e28, Enum
 #define func_020c51dc func_020c6ca8
 #endif
 
-
 struct AllocatorUnion;
 struct TextureVRAMArea_0203d028;
 struct GameState_0200f3a4_9;
@@ -112,7 +111,7 @@ extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuratio
 extern "C" void PlayPendingSound_0203aa08(void* manager);
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3* manager);
 extern "C" void DestroyMessageWindow_02043000(char* window);
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4;
 extern int data_02114e50;
 
@@ -219,7 +218,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
     InitMessageGlyphs_020432c4(messageWindow);
     ((TextureArena*)(scene->textureArena_44_))->Save();
     SetProtagonistObjectIndex_020100a0(gameState, 0);
-    scene->allocator_2c_.CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, Enum_ov021_0218b5fc_307768), Enum_ov021_0218b5fc_307768);
+    scene->allocator_2c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov021_0218b5fc_307768), Enum_ov021_0218b5fc_307768);
     scene->allocator_2c_.Reset();
     scene->pCreationMenu_40_ = scene->allocator_2c_.Allocate(Enum_ov021_0218b5fc_3512);
     func_ov009_0218454c(scene->pCreationMenu_40_, 0, 0);

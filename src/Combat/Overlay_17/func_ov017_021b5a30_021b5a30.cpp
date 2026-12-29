@@ -14,7 +14,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 
-extern int gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021b5a30 {
 	char unknown_0_[0x40];
@@ -35,13 +35,13 @@ extern "C" ARM void EndPotOrBarrelLoot_ov017_021b5a30(struct Struct_ov017_021b5a
 	void* spriteBufferStart = task->spriteAllocator_40_.GetSignedAllocator();
 	if (spriteBufferStart != NULL) {
 		task->spriteAllocator_40_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, spriteBufferStart);
+		func_02012da4(&gMainHeap_02114e20, spriteBufferStart);
 	}
 
 	void* effectBufferStart = task->effectAllocator_58_.GetSignedAllocator();
 	if (effectBufferStart != NULL) {
 		task->effectAllocator_58_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, effectBufferStart);
+		func_02012da4(&gMainHeap_02114e20, effectBufferStart);
 	}
 
 	GameState* gameState = GameState::GetInstance();

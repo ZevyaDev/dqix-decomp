@@ -19,7 +19,7 @@ extern "C" int func_ov014_02186bc8(void* arg0, unsigned int arg1);
 extern "C" void func_ov014_02186b30(void* arg0);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(void* bankSwitch);
 extern "C" void RestoreVRAMBanks_02097b34(void* bankSwitch);
-extern char gMainHeap_02114e20;
+extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c03a4 {
     char unknown_0_;
@@ -38,7 +38,7 @@ extern "C" ARM void UpdateDefeatedMonsterListTask_ov017_021c03a4(Struct_ov017_02
     if (task->step_24_ == 0) {
         *(unsigned short*)0x4000304 |= 0x8000;
         ReleaseFileTablesForSpace_020a0cc4(0x3f000);
-        void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x3f000);
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x3f000);
         if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
             task->isFinished_1_ = 1;
