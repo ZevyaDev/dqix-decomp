@@ -5,7 +5,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);

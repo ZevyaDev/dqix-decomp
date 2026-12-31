@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void* func_0202ae24(void);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 

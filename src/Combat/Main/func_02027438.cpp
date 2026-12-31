@@ -11,7 +11,7 @@
 class GlobalFlags_02012de8;
 
 extern "C" GlobalFlags_02012de8* func_020d6c00();
-extern "C" bool func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" bool func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 #define TILE_PHASE02027438(v) ((v) < 0 ? (v) % 8 + 8 : (v) % 8)
 

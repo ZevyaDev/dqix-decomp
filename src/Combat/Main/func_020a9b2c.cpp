@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* GetZone3D_02012fe4();
-extern "C" void VectorizedInvertedMemcpy(void* dst, const void* src, unsigned int size);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, const void* arg1, unsigned int arg2);
 
 struct Struct_020a9b2c {
     unsigned char unknown_0_[0xd98];

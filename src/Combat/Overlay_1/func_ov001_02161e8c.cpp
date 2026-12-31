@@ -6,7 +6,7 @@
 #endif
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
-extern "C" void func_020c54a4(int isEnabled, unsigned int type, unsigned int depthShift, unsigned short offset);
+extern "C" void func_020c54a4(int arg0, unsigned int arg1, unsigned int arg2, unsigned short arg3);
 typedef void (*Type_ov001_02161e8c)(int, unsigned int, unsigned int, unsigned int);
 
 struct Struct_ov001_02161e8c { unsigned int fogInfoWords_0_[14]; };

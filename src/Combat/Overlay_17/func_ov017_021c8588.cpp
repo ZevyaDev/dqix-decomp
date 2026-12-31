@@ -9,11 +9,11 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021c8588 {
     unsigned int unknown_0_0_ : 30;

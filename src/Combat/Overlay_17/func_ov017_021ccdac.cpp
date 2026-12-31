@@ -9,7 +9,7 @@
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct PartyMemberData_020839dc;
 extern "C" int CollectLearnedSpellIds_020839dc(struct PartyMemberData_020839dc* memberData, unsigned char* spellIds, int maxCount);
 extern "C" void* func_0202ae24(void);

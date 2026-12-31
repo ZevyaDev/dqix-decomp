@@ -4,7 +4,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 
 struct Struct_ov017_021ca358 {

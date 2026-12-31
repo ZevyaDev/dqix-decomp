@@ -6,7 +6,7 @@
 #endif
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021ccd10 {
 	unsigned char memberIndex_0_0_ : 3;

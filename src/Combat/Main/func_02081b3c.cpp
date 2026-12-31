@@ -25,7 +25,7 @@ extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg
 extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 
 #if defined(jpn)
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_020474a8(void* arg0, int arg1, void* arg2, void* arg3);
 extern "C" void func_02050678(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7);
 #endif

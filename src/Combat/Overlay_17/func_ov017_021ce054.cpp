@@ -9,7 +9,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 unsigned long long GetCurrentTimestamp(void);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);

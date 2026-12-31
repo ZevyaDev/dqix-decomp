@@ -11,7 +11,7 @@ enum { Enum_020a7ce0_1940 = 0x794 };
 
 extern "C" void* GetZone3D_02012fe4(void);
 
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 struct Struct_020a7ce0 {
     char unknown_0_[0x44];
