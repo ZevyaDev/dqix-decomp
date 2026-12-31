@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0222053c {
-    unsigned short unknown_0_;
+    unsigned short bigEndianValue_0_;
     unsigned char unknown_2_[7];
 };
 struct Struct_ov031_0224f670_16 {
@@ -19,7 +19,7 @@ extern "C" int BuildSimpleStartMessage_ov031_022202cc(int, int, const void*, int
 // USA: func_ov031_0222053c
 extern "C" THUMB int func_ov031_0222053c(int arg0) {
     Struct_ov031_0222053c var0;
-    var0.unknown_0_ = 256;
+    var0.bigEndianValue_0_ = 256;
     const unsigned char* var1 = data_ov031_022460e0;
     unsigned char* var2 = var0.unknown_2_;
     int var3 = 7;

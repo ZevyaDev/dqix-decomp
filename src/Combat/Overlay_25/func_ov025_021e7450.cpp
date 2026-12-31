@@ -13,9 +13,9 @@ struct Struct_ov025_021e7450 {
 
 struct Struct_ov025_021e7450_2 {
     char unknown_0_[0x540];
-    struct Struct_ov025_021e7450 unknown_540_;
+    struct Struct_ov025_021e7450 resultDisplaySettings_540_;
 
-    struct Struct_ov025_021e7450* inline_ov025_021e7450() { return &unknown_540_; }
+    struct Struct_ov025_021e7450* inline_ov025_021e7450() { return &resultDisplaySettings_540_; }
 };
 
 struct Struct_ov025_021ef988_28 {

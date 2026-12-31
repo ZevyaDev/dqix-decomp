@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02234f08 {
-    void* unknown_0_;
+    void* pUploadTask_0_;
 };
 
 extern "C" Struct_ov031_02234f08* gMainBG2ScreenBuffer_ov031_02290ce8;
@@ -13,6 +13,6 @@ extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
 // USA: func_ov031_02234f08
 extern "C" ARM void func_ov031_02234f08(void) {
-    RemoveTask_ov031_0223e2e0(1, gMainBG2ScreenBuffer_ov031_02290ce8->unknown_0_);
+    RemoveTask_ov031_0223e2e0(1, gMainBG2ScreenBuffer_ov031_02290ce8->pUploadTask_0_);
     FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gMainBG2ScreenBuffer_ov031_02290ce8);
 }

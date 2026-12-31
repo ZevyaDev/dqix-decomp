@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02222ddc_2 { unsigned int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_ov031_02222ddc_2 { unsigned int attributes_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
 
 struct Struct_ov031_02223ff8 {
     unsigned char unknown_0_[0x30];
@@ -15,8 +15,8 @@ extern "C" void SetTaskCallback_ov031_0223e2b8(void* task, int callback);
 extern "C" void func_ov031_0222408c(void* arg0);
 
 static inline void inline_ov031_02223ff8(const Struct_ov031_02222ddc_2* arg0, unsigned int* arg1, unsigned int* arg2) {
-    *arg1 = (arg0->unknown_0_ & 0x1ff0000) >> 16;
-    *arg2 = arg0->unknown_0_ & 0xff;
+    *arg1 = (arg0->attributes_0_ & 0x1ff0000) >> 16;
+    *arg2 = arg0->attributes_0_ & 0xff;
 }
 
 // USA: func_ov031_02223ff8

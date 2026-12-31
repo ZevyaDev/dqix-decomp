@@ -6,7 +6,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 
 struct Struct_ov017_021cc6c4 {
 	unsigned char unknown_0_[4];
-	unsigned char unknown_4_;
+	unsigned char memberCount_4_;
 	unsigned char unknown_5_[1];
 };
 
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov017_021cc6c4(int arg0, Struct_ov017_021cc6c4* arg1, i
  enum {Enum_ov017_021cc6c4_737=0x2e1};
 #endif
 	int var0 = 0;
-	for (int var1 = 0; var1 < arg1->unknown_4_; var1++) {
+	for (int var1 = 0; var1 < arg1->memberCount_4_; var1++) {
 		unsigned char var2 = arg1->unknown_5_[var1];
 		RemovePartyMember_ov017_02190264(arg3, var2);
 		if (var2 == 0) var0 = 1;

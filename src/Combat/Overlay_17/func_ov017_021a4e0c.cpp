@@ -3,7 +3,7 @@
 
 struct Struct_ov017_021a4e0c {
     unsigned char unknown_0_[0x22];
-    short unknown_22_;
+    short holderIndex_22_;
 };
 
 extern "C" void QueueAbbeyTask_ov017_021c12fc(char* gameResources, unsigned char, unsigned char);
@@ -16,6 +16,6 @@ extern "C" ARM void func_ov017_021a4e0c(GameResources* arg0) {
     short var2 = var1->obj3D_.unknown_4_;
     GameResources* var3 = arg0;
     Struct_ov017_021a4e0c* var4 = (Struct_ov017_021a4e0c*)var3->unknown_ptr_array_371c[0];
-    var4->unknown_22_ = var2;
+    var4->holderIndex_22_ = var2;
     QueueAbbeyTask_ov017_021c12fc(var0, 1, 1);
 }

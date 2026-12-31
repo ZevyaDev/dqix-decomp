@@ -40,7 +40,7 @@ struct Struct_ov025_021ef988_11 {
 #endif
     int commandStep_20_;
     int effectObjectIndex_24_;
-    int unknown_28_;
+    int loadTaskId_28_;
 };
 
 struct Struct_ov025_021ef9a8 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown_14_; };
@@ -80,9 +80,9 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
             return 1;
         }
         if (var3->unknown_8_4_ == 4) {
-            data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
+            data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
         } else if (var3->unknown_8_4_ == 0xb) {
-            data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
+            data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
         } else {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
     }
 
     if (data_ov025_021ef988.commandStep_20_ == 1) {
-        int var4 = data_ov025_021ef988.unknown_28_;
+        int var4 = data_ov025_021ef988.loadTaskId_28_;
         if (var1->GetTaskStatus(var4) == 0) {
             return 0;
         }

@@ -8,7 +8,7 @@ extern "C" int func_ov031_02229748(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void func_ov031_02229528(void);
 
-struct Struct_ov031_02229484 { unsigned long long unknown_0_; unsigned long long unknown_8_; int unknown_10_; };
+struct Struct_ov031_02229484 { unsigned long long userId_0_; unsigned long long unknown_8_; int unknown_10_; };
 
 struct Struct_ov031_02290c5c_3 { unsigned char cursorIndex_0_; unsigned char isOptionChosen_1_; };
 extern Struct_ov031_02290c5c_3 gOptionsPage_ov031_02290c5c;
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_02229484(void) {
 	case 1: {
 		Struct_ov031_02229484 var1;
 		UnpackWifiCredentials_ov031_0221ae00(&var1);
-		if (gOptionsPage_ov031_02290c5c.cursorIndex_0_ != 0 && var1.unknown_0_ == 0) {
+		if (gOptionsPage_ov031_02290c5c.cursorIndex_0_ != 0 && var1.userId_0_ == 0) {
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
 			OverwriteButtonBarChoice_ov031_02222e40(-1);
 			return;

@@ -15,7 +15,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 
 struct Struct_ov017_021ce494 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[0x13];
 };
 
@@ -30,6 +30,6 @@ extern "C" ARM void func_ov017_021ce494(void) {
 	}
 	Struct_ov017_021ce494 var1;
 	void* var2 = func_0202ae24();
-	var1.unknown_0_ = 0x28;
+	var1.kind_0_ = 0x28;
 	QueueOutgoingPacket_0205e330(var2, &var1, 0);
 }

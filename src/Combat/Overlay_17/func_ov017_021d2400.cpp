@@ -8,7 +8,7 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d2400 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[19];
 };
 
@@ -16,6 +16,6 @@ struct Struct_ov017_021d2400 {
 extern "C" ARM void func_ov017_021d2400(void) {
     Struct_ov017_021d2400 var0;
     void* var1 = func_0202ae24();
-    var0.unknown_0_ = 0x1b;
+    var0.kind_0_ = 0x1b;
     QueueOutgoingPacket_0205e330(var1, &var0, 0);
 }

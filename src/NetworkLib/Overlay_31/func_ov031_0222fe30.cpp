@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0222fe30_2 {
-    unsigned int unknown_0_;
+    unsigned int attributes_0_;
     unsigned short tileAttributes_4_;
 };
 struct Struct_ov031_0222fe30 {
@@ -21,7 +21,7 @@ extern "C" int func_ov031_022305e8(int);
 extern "C" void CopySpriteOAMEntries_ov031_0223bdb0(int, int, void*);
 
 static inline void inline_ov031_0222fe30(Struct_ov031_0222fe30_2* arg0, int arg1, int arg2) {
-    arg0->unknown_0_ = (arg0->unknown_0_ & ~(0xffu | 0x1ff0000u)) |
+    arg0->attributes_0_ = (arg0->attributes_0_ & ~(0xffu | 0x1ff0000u)) |
         (arg2 & 0xff) | ((arg1 & 0x1ff) << 16);
 }
 

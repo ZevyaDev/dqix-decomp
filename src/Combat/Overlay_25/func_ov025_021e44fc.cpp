@@ -17,7 +17,7 @@ struct Struct_ov000_021537b8_6 {
 struct Struct_ov025_021e44fc {
     struct Struct_ov000_021537b8_6 unknown_0_;
     char unknown_10_[0x4c - 0x10];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov025_021e44fc(void* arg0, struct BattleAction_ov000_021
     struct Struct_ov025_021e44fc* var3;
     if (inline_ov000_02156cc4_2(var0->combatantIndex_20_)) {
         for (int var4 = 0; var4 < 4; var4++) {
-            if (var0->combatantIndex_20_ == var2->unknown_958_[var4].unknown_4c_) {
+            if (var0->combatantIndex_20_ == var2->unknown_958_[var4].memberIndex_4c_) {
                 var3 = &var2->unknown_958_[var4];
                 goto found;
             }

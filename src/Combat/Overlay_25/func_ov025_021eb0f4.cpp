@@ -18,16 +18,16 @@ struct Struct_ov025_021eb0f4 {
 
 struct Struct_ov025_021eb0f4_2 {
     char unknown_0_[0x582];
-    unsigned char unknown_582_;
+    unsigned char loadTaskCount_582_;
     char unknown_583_[1];
-    unsigned short unknown_584_[1];
+    unsigned short loadTaskIds_584_[1];
 };
 
 // USA: func_ov025_021eb0f4
 extern "C" ARM int func_ov025_021eb0f4(struct Struct_ov025_021eb0f4_2* arg0) {
     struct Struct_ov025_021eb0f4* var0 = (struct Struct_ov025_021eb0f4*)(int)BackgroundLoader::GetInstance();
-    unsigned short* var1 = arg0->unknown_584_;
-    for (int var2 = 0; var2 < arg0->unknown_582_; var1++, var2++) {
+    unsigned short* var1 = arg0->loadTaskIds_584_;
+    for (int var2 = 0; var2 < arg0->loadTaskCount_582_; var1++, var2++) {
         if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(*var1))) {
             return 0;
         }

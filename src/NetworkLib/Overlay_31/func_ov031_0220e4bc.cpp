@@ -6,11 +6,11 @@ extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int
 
 extern void* gAccessPointConnection_ov031_0224e53c;
 
-struct Struct_ov031_0220e4bc { short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov031_0220e4bc { short unknown_0_; unsigned short result_2_; };
 
 // USA: func_ov031_0220e4bc
 extern "C" ARM void func_ov031_0220e4bc(struct Struct_ov031_0220e4bc *arg0) {
-    switch (arg0->unknown_2_) {
+    switch (arg0->result_2_) {
         case 0: {
             int var0 = *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x260);
             if (var0 == 0xc) {

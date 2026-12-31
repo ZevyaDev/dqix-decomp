@@ -12,7 +12,7 @@ extern "C" THUMB void FreeAOSSMemory_ov031_0221c4ac(int);
 struct Struct_ov031_0221e0e8 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
-    void* unknown_8_;
+    void* pPermutation_8_;
     unsigned int unknown_c_;
 };
 
@@ -21,14 +21,14 @@ extern "C" THUMB int func_ov031_0221e0e8(void* arg0, void* arg1, int arg2, unsig
     unsigned short var0;
     Struct_ov031_0221e0e8 var1;
     *arg3 = ComputeAOSSChecksum_ov031_0221e2bc(arg0, arg2);
-    var1.unknown_8_ = AllocateAOSSMemory_ov031_0221c49c(arg2);
-    if (!var1.unknown_8_) return -1;
+    var1.pPermutation_8_ = AllocateAOSSMemory_ov031_0221c49c(arg2);
+    if (!var1.pPermutation_8_) return -1;
     var0 = GenerateAOSSRandomNumber_ov031_0221e664();
     Memcpy_ov031_0221e51c(arg4, &var0, 2);
     Memcpy_ov031_0221e51c(&gAOSSMessageKey_ov031_0224f448, arg4, 2);
     Memcpy_ov031_0221e51c(data_ov031_0224f44a, arg5, arg6);
     InitializeAOSSKeystream_ov031_0221e1ec(&var1, &gAOSSMessageKey_ov031_0224f448, arg6 + 2, arg2);
     ApplyAOSSKeystream_ov031_0221e250(&var1, static_cast<unsigned char*>(arg1), static_cast<unsigned char*>(arg0), arg2);
-    FreeAOSSMemory_ov031_0221c4ac((int)var1.unknown_8_);
+    FreeAOSSMemory_ov031_0221c4ac((int)var1.pPermutation_8_);
     return 0;
 }

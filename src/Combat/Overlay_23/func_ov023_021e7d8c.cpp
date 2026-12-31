@@ -11,7 +11,7 @@ struct MessageWindow_02021b84;
 struct Struct_ov023_021e7d8c {
     char unknown_0_[0x78];
     char unknown_78_[0x5d8 - 0x78];
-    char* unknown_5d8_;
+    char* pText_5d8_;
 };
 
 typedef void (Struct_ov023_021e7d8c::*Type_ov023_021e7d8c)();
@@ -75,15 +75,15 @@ extern "C" ARM void func_ov023_021e7d8c(Struct_ov023_021e7d8c* arg0)
         ClearMessageParams_02046380(var0);
         SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(arg0, var3, 2, var2[var3]);
 #if defined(jpn)
-        memset(arg0->unknown_5d8_, 0, 0x800);
+        memset(arg0->pText_5d8_, 0, 0x800);
 #else
-        memset(arg0->unknown_5d8_, 0, 0x960);
+        memset(arg0->pText_5d8_, 0, 0x960);
 #endif
         (arg0->*var1[var3])();
 #if defined(jpn)
-        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->unknown_5d8_, 0, 0, 0, 1, 0);
+        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->pText_5d8_, 0, 0, 0, 1, 0);
 #else
-        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->unknown_5d8_, 0, 0, 0, 1, 0, 0);
+        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->pText_5d8_, 0, 0, 0, 1, 0, 0);
 #endif
     }
     for (int var4 = 0; var4 < 3; var4++)

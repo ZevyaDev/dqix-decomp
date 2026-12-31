@@ -12,7 +12,7 @@ struct Struct_ov031_0223ae1c {
 	unsigned char unknown_64c_[0x444];
 	unsigned char unknown_a90_;
 	unsigned char unknown_a91_[0x13];
-	struct Struct_ov031_02239be8_2* unknown_aa4_;
+	struct Struct_ov031_02239be8_2* pConnectionSettings_aa4_;
 };
 extern struct Struct_ov031_0223ae1c* gSettingsTransfer_ov031_02290d20;
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_0223ae1c(void) {
 	case 4:
 	case 5:
 	case 6:
-		func_ov031_0223b0c0(0, gSettingsTransfer_ov031_02290d20->blockIndex_200_, &gSettingsTransfer_ov031_02290d20->unknown_aa4_[gSettingsTransfer_ov031_02290d20->blockIndex_200_ % 16]);
+		func_ov031_0223b0c0(0, gSettingsTransfer_ov031_02290d20->blockIndex_200_, &gSettingsTransfer_ov031_02290d20->pConnectionSettings_aa4_[gSettingsTransfer_ov031_02290d20->blockIndex_200_ % 16]);
 		func_ov031_0223b228();
 		if (gSettingsTransfer_ov031_02290d20->unknown_a90_ == 0x1b) {
 			break;

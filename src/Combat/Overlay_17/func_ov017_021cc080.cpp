@@ -8,12 +8,12 @@
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" int func_ov000_02163d94(void* arg0);
 
-struct Struct_ov017_021cc080 { unsigned char unknown_0_[4]; unsigned short unknown_4_; };
-struct Struct_ov017_021cc080_2 { unsigned char unknown_0_[8]; unsigned short unknown_8_; };
+struct Struct_ov017_021cc080 { unsigned char unknown_0_[4]; unsigned short fieldMonsterId_4_; };
+struct Struct_ov017_021cc080_2 { unsigned char unknown_0_[8]; unsigned short fieldMonsterId_8_; };
 
 // USA: func_ov017_021cc080
 extern "C" ARM void func_ov017_021cc080(int arg0, Struct_ov017_021cc080* arg1, int arg2, unsigned char* arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov017_021cc080(int arg0, Struct_ov017_021cc080* arg1, i
 	if (!var1) {
 		return;
 	}
-	if (var1->unknown_8_ != arg1->unknown_4_) {
+	if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) {
 		return;
 	}
 	if (!var2) {

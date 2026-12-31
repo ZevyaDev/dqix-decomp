@@ -2,11 +2,11 @@
 
 struct Struct_ov031_02206264_3 {
     unsigned char unknown_0_[0x48];
-    int unknown_48_;
+    int packetBufferSize_48_;
 };
 struct Struct_ov031_02206264 {
     unsigned char unknown_0_[0x10c];
-    Struct_ov031_02206264_3* unknown_10c_;
+    Struct_ov031_02206264_3* pSocket_10c_;
 };
 struct Struct_ov031_02206264_2 {
     unsigned char unknown_0_[0x68];
@@ -21,7 +21,7 @@ extern "C" int func_ov031_02206410(Struct_ov031_02206264_2* arg0, const unsigned
 extern "C" ARM int func_ov031_02206264(Struct_ov031_02206264_2* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned int arg4, int arg5) {
     int var0;
     int var1 = 0;
-    int var2 = arg0->pSendWorker_68_->unknown_10c_->unknown_48_;
+    int var2 = arg0->pSendWorker_68_->pSocket_10c_->packetBufferSize_48_;
     int var3;
     int var4;
 

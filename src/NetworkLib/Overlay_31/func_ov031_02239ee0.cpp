@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02239ee0 { unsigned char unknown_0_[0x58]; int unknown_58_; };
+struct Struct_ov031_02239ee0 { unsigned char unknown_0_[0x58]; int randomValue_58_; };
 struct Struct_ov031_02290d18_20 { unsigned char unknown_0_[4]; Struct_ov031_02239ee0* pWirelessSession_4_; };
 extern Struct_ov031_02290d18_20 data_ov031_02290d18;
 
@@ -20,8 +20,8 @@ extern "C" ARM short func_ov031_02239ee0(unsigned short arg0) {
 		return var0;
 	}
 
-	data_ov031_02290d18.pWirelessSession_4_->unknown_58_ = data_ov031_02290d18.pWirelessSession_4_->unknown_58_ * 0x10dcd + 0x3039;
-	unsigned char var3 = (unsigned char)data_ov031_02290d18.pWirelessSession_4_->unknown_58_;
+	data_ov031_02290d18.pWirelessSession_4_->randomValue_58_ = data_ov031_02290d18.pWirelessSession_4_->randomValue_58_ * 0x10dcd + 0x3039;
+	unsigned char var3 = (unsigned char)data_ov031_02290d18.pWirelessSession_4_->randomValue_58_;
 	unsigned short var4 = (unsigned short)((var1 * var3) >> 8);
 
 	short var5 = 0;

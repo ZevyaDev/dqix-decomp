@@ -5,7 +5,7 @@ extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 
 struct Struct_ov031_02225148 {
     unsigned char unknown_0_[0x120];
-    signed char unknown_120_;
+    signed char previousCursorKeyIndex_120_;
     signed char cursorKeyIndex_121_;
 };
 
@@ -20,21 +20,21 @@ extern "C" ARM void func_ov031_02225148(int arg0) {
     Struct_ov031_02225148* var1 = gKeyboard_ov031_02250bfc;
     signed char var2 = var1->cursorKeyIndex_121_;
     if (var2 == 0x2e && arg0 == 3) {
-        var1->unknown_120_ = var0;
+        var1->previousCursorKeyIndex_120_ = var0;
     } else if (var2 == 0x33 && (arg0 == 1 || arg0 == 3)) {
-        var1->unknown_120_ = var0;
+        var1->previousCursorKeyIndex_120_ = var0;
     } else if (var2 == 0x34 && (arg0 == 1 || arg0 == 3)) {
         if (var0 != 0x2e) {
-            var1->unknown_120_ = var0;
+            var1->previousCursorKeyIndex_120_ = var0;
         }
     } else if (var2 == -1) {
-        if (var1->unknown_120_ == 0x23 || var1->unknown_120_ == 0x32) {
+        if (var1->previousCursorKeyIndex_120_ == 0x23 || var1->previousCursorKeyIndex_120_ == 0x32) {
             var1->cursorKeyIndex_121_ = 0x23;
         } else {
             var1->cursorKeyIndex_121_ = 0x22;
         }
     } else if (var2 == -2) {
-        switch (var1->unknown_120_) {
+        switch (var1->previousCursorKeyIndex_120_) {
         case 0:
         case 0x31:
             var1->cursorKeyIndex_121_ = 0x31;
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov031_02225148(int arg0) {
             break;
         }
     } else if (var2 == -3) {
-        switch (var1->unknown_120_) {
+        switch (var1->previousCursorKeyIndex_120_) {
         case 6:
         case 0x29:
             var1->cursorKeyIndex_121_ = 0x29;
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov031_02225148(int arg0) {
             break;
         }
     } else if (var2 == -4) {
-        switch (var1->unknown_120_) {
+        switch (var1->previousCursorKeyIndex_120_) {
         case 0:
         case 0x31:
             var1->cursorKeyIndex_121_ = 0;
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov031_02225148(int arg0) {
             break;
         }
     } else if (var2 == -5) {
-        switch (var1->unknown_120_) {
+        switch (var1->previousCursorKeyIndex_120_) {
         case 6:
         case 0x29:
             var1->cursorKeyIndex_121_ = 6;

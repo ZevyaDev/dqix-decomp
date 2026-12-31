@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02230120_2 {
     union {
-        unsigned long unknown1_0_;
+        unsigned long attributes_0_;
         struct { unsigned short unknown_0_; unsigned short unknown_2_; };
         struct {
             unsigned long unknown_0_0_ : 8;
@@ -51,12 +51,12 @@ extern "C" int FastIntDivide(int, int);
 extern "C" int FastIntModulus(int, int);
 
 static inline void inline_ov031_02230120(const Struct_ov031_02230120_2* arg0, unsigned long* arg1, unsigned long* arg2) {
-    *arg1 = (arg0->unknown1_0_ & 0x1ff0000) >> 16;
-    *arg2 = arg0->unknown1_0_ & 0xff;
+    *arg1 = (arg0->attributes_0_ & 0x1ff0000) >> 16;
+    *arg2 = arg0->attributes_0_ & 0xff;
 }
 
 static inline void inline_ov031_02230120_2(Struct_ov031_02230120_2* arg0, int arg1, int arg2) {
-    arg0->unknown1_0_ = (arg0->unknown1_0_ & ~0x01ff00ff) | (arg2 & 0xff) | ((arg1 & 0x1ff) << 16);
+    arg0->attributes_0_ = (arg0->attributes_0_ & ~0x01ff00ff) | (arg2 & 0xff) | ((arg1 & 0x1ff) << 16);
 }
 
 // USA: PlaceConnectionSettingsRowSprites_ov031_02230120

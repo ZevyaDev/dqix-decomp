@@ -11,7 +11,7 @@ extern "C" void func_02052958(char* arg0, char* arg1, int arg2);
 struct Struct_ov017_021c4618 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_;
+    unsigned char memberIndex_4_;
     char unknown_5_[15];
 };
 
@@ -22,7 +22,7 @@ struct Struct_ov017_021c4618_2 {
 
 extern "C" ARM void func_ov017_021c4618(int arg0, char* arg1, GameState* arg2, GameResources* arg3) {
     Struct_ov017_021c4618* var0 = (Struct_ov017_021c4618*)arg1;
-    unsigned char var1 = var0->unknown_4_;
+    unsigned char var1 = var0->memberIndex_4_;
     GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var1);
     if (var2 == NULL) return;
 #if defined(jpn)

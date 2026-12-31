@@ -19,7 +19,7 @@ struct Struct_ov017_021a3544_3 {
 typedef unsigned char (*Type_0200f3a4)(Struct_ov017_021a3544_3* self);
 
 struct Struct_ov017_021d6ad8 {
-	Type_0200f3a4 unknown_0_[5];
+	Type_0200f3a4 stateHandlers_0_[5];
 };
 
 extern Struct_ov017_021d6ad8 gLocalWirelessJoinStateHandlers_ov017_021d6ad8;
@@ -27,7 +27,7 @@ extern Struct_ov017_021d6ad8 gLocalWirelessJoinStateHandlers_ov017_021d6ad8;
 // USA: func_ov017_021aef0c
 extern "C" ARM void func_ov017_021aef0c(Struct_ov017_021a3544_3* arg0, void* arg1) {
 	Struct_ov017_021d6ad8 var0 = gLocalWirelessJoinStateHandlers_ov017_021d6ad8;
-	arg0->unknown_8_ = var0.unknown_0_[arg0->unknown_8_](arg0);
+	arg0->unknown_8_ = var0.stateHandlers_0_[arg0->unknown_8_](arg0);
 
 	if (arg0->unknown_1_ != 0) {
 		ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x800000);

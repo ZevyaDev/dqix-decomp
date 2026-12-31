@@ -4,7 +4,7 @@
 struct Struct_ov031_0224f4c0_2 {
     void (*unknown_0_)(int);
     char unknown_4_[4];
-    void* unknown_8_;
+    void* pWork_8_;
     void (*unknown_c_)(void* context);
 };
 
@@ -29,7 +29,7 @@ extern "C" THUMB int func_ov031_0221e894() {
         case 20:
             var0 = 0;
             var1 = 0;
-            gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(gAOSSAllocatorProcs_ov031_0224f4c0.unknown_8_);
+            gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(gAOSSAllocatorProcs_ov031_0224f4c0.pWork_8_);
             break;
         case 0:
         case 1:

@@ -71,8 +71,8 @@ struct Struct_ov031_02244050_3 {
 #else
     unsigned char unknown1_0_[0x5e6c];
 #endif
-    Struct_ov031_02244050 unknown_5e6c_;
-    Struct_ov031_02244050* inline_ov031_02244050() { return &unknown_5e6c_; }
+    Struct_ov031_02244050 dqvcBlock_5e6c_;
+    Struct_ov031_02244050* inline_ov031_02244050() { return &dqvcBlock_5e6c_; }
 };
 struct Struct_02000c9c_8;
 extern Struct_ov031_02291e04_3 data_ov031_02291e04;

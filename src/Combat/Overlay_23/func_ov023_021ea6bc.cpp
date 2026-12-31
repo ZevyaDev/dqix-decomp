@@ -2,9 +2,9 @@
 #include "GameState/GameState.h"
 
 #if defined(jpn)
-struct Struct_ov023_021ea6bc { char unknown_0_[0x144]; unsigned char *unknown_150_; };
+struct Struct_ov023_021ea6bc { char unknown_0_[0x144]; unsigned char *pPartyMemberData_150_; };
 #else
-struct Struct_ov023_021ea6bc { char unknown_0_[0x150]; unsigned char *unknown_150_; };
+struct Struct_ov023_021ea6bc { char unknown_0_[0x150]; unsigned char *pPartyMemberData_150_; };
 #endif
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
@@ -18,7 +18,7 @@ extern "C" ARM int func_ov023_021ea6bc(void *arg0) {
 	if (!var0) return 0;
 	int var1 = 0;
 	for (int var2 = 0; var2 < 13; var2++) {
-		unsigned char *var3 = var0->unknown_150_ + (var2 & 0xff);
+		unsigned char *var3 = var0->pPartyMemberData_150_ + (var2 & 0xff);
 		var1 += var3[0x186];
 	}
 	SetScriptRefInt_ov017_021d6134((char*)arg0 + 8, var1);

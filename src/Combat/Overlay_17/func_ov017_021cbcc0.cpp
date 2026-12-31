@@ -26,7 +26,7 @@ extern "C" void StartBattleWithMembers_ov017_021b848c(void* battleManager, void*
 
 struct Struct_ov017_021cbcc0 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021cbcc0_2 {
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov017_021cbcc0(int arg0, Struct_ov017_021cbcc0_2* arg1,
     if (!var7) return;
 
     var0 = arg1->fieldMonsterId_4_;
-    var1 = var5->unknown_8_;
+    var1 = var5->fieldMonsterId_8_;
     var2 = arg1->unknown_8_;
     var3 = arg1->activeMemberMask_e_;
     var4 = arg1->livingEnemyMask_f_;

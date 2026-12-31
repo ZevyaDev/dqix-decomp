@@ -13,7 +13,7 @@
 
 struct Struct_ov000_02180528 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[REGION_OFFSET_0 - 0x25];
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov000_02180528(char* arg0) {
     for (var0 = 0; var0 < 4; var0++) {
         signed char var1 = *(signed char*)(arg0 + var0 + 0x6c);
         struct Struct_ov000_02180528* var2 = (struct Struct_ov000_02180528*)(arg0 + 0x958) + var1;
-        var2->unknown_24_ &= ~0x4;
+        var2->flags_24_ &= ~0x4;
     }
     *(short*)(arg0 + REGION_OFFSET_1 + REGION_OFFSET_2) = 0x10;
     *(int*)(arg0 + 0x920) = 0x100;

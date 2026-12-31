@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0220abc4 {
-	unsigned int unknown_0_[4];
+	unsigned int hashWords_0_[4];
 };
 
 extern "C" ARM void func_ov031_0220abac(void* arg0, const void* arg1, unsigned int arg2);
@@ -20,10 +20,10 @@ extern unsigned int data_ov031_022497e4[];
 
 // USA: func_ov031_0220abc4
 extern "C" ARM void func_ov031_0220abc4(Struct_ov031_0220abc4* arg0, const void* arg1) {
-	unsigned int var0 = arg0->unknown_0_[0];
-	unsigned int var1 = arg0->unknown_0_[1];
-	unsigned int var2 = arg0->unknown_0_[2];
-	unsigned int var3 = arg0->unknown_0_[3];
+	unsigned int var0 = arg0->hashWords_0_[0];
+	unsigned int var1 = arg0->hashWords_0_[1];
+	unsigned int var2 = arg0->hashWords_0_[2];
+	unsigned int var3 = arg0->hashWords_0_[3];
 	unsigned int var4[16];
 	int var5;
 	int var6;
@@ -71,8 +71,8 @@ extern "C" ARM void func_ov031_0220abc4(Struct_ov031_0220abc4* arg0, const void*
 		var6++;
 	} while (var6 < 4);
 
-	arg0->unknown_0_[0] += var0;
-	arg0->unknown_0_[1] += var1;
-	arg0->unknown_0_[2] += var2;
-	arg0->unknown_0_[3] += var3;
+	arg0->hashWords_0_[0] += var0;
+	arg0->hashWords_0_[1] += var1;
+	arg0->hashWords_0_[2] += var2;
+	arg0->hashWords_0_[3] += var3;
 }

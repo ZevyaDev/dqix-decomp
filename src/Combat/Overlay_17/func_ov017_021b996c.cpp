@@ -21,7 +21,7 @@ extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov017_021d079c(unsigned char arg0, unsigned char arg1, unsigned short arg2);
 
-struct Struct_ov017_021b996c { char unknown_0_[0x12c]; int unknown_12c_; };
+struct Struct_ov017_021b996c { char unknown_0_[0x12c]; int npcId_12c_; };
 
 // USA: func_ov017_021b996c
 extern "C" ARM void func_ov017_021b996c(struct Struct_ov017_021b996c* arg0, int arg1, int arg2, unsigned char arg3, unsigned short arg4) {
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021b996c(struct Struct_ov017_021b996c* arg0, int 
     }
 
     int var7;
-    if (arg0->unknown_12c_ != arg4 && (var7 = *(int*)((char*)var2 + Enum_ov017_021b996c_22308)) != arg4) {
+    if (arg0->npcId_12c_ != arg4 && (var7 = *(int*)((char*)var2 + Enum_ov017_021b996c_22308)) != arg4) {
         void* var8 = GetGameResources();
         struct Queue_02038598_5* var9 = *(struct Queue_02038598_5**)((char*)var8 + 0x3000 + Enum_ov017_021b996c_1788);
         if (IsTypeInQueue_02046b60(var9, 4)) {

@@ -4,7 +4,7 @@ extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 
 struct Struct_ov017_021cbe50 {
 	unsigned char unknown_0_[4];
-	unsigned short unknown_4_;
+	unsigned short fieldMonsterId_4_;
 	unsigned char unknown_6_[8];
 };
 
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov017_021cbe50(int arg0, Struct_ov017_021cbe50* arg1, i
 
 	void* var2 = *(void**)((char*)var1 + 0x8000 + 0xe18);
 	unsigned short var3 = *(unsigned short*)((char*)var2 + 0x8);
-	if (arg1->unknown_4_ != var3) return;
+	if (arg1->fieldMonsterId_4_ != var3) return;
 
 	unsigned char* var4 = arg1->unknown_6_;
 	int var5;
