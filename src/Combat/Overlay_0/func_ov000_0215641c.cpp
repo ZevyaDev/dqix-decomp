@@ -8,17 +8,17 @@ struct Struct_ov000_0215641c_2 {
 
 struct Struct_ov000_0215641c {
     char unknown_0_[0x134];
-    BaseCombatStats* unknown_134_;
-    ModifiableCombatStats* unknown_138_;
+    BaseCombatStats* pBaseStats_134_;
+    ModifiableCombatStats* pCurrentStats_138_;
 #if defined(jpn)
     char unknown_13c_[0x144 - 0x13c];
 #else
     char unknown1_13c_[0x150 - 0x13c];
 #endif
-    Struct_ov000_0215641c_2* unknown_150_;
+    Struct_ov000_0215641c_2* pPartyMemberData_150_;
 
-    unsigned short inline_ov000_0215641c() { return unknown_138_->primaryStats.charm; }
-    unsigned short inline_ov000_0215641c_2() { return unknown_134_->primaryStats.charm; }
+    unsigned short inline_ov000_0215641c() { return pCurrentStats_138_->primaryStats.charm; }
+    unsigned short inline_ov000_0215641c_2() { return pBaseStats_134_->primaryStats.charm; }
 };
 
 // USA: func_ov000_0215641c
@@ -33,7 +33,7 @@ extern "C" ARM float func_ov000_0215641c(int arg0, int arg1) {
         }
         int var4 = var3->inline_ov000_0215641c_2();
         var4 = var3->inline_ov000_0215641c() - var4;
-        var4 +=(unsigned short)var3->unknown_150_->unknown_c_0_;
+        var4 +=(unsigned short)var3->pPartyMemberData_150_->unknown_c_0_;
         var1 = (var4 - 100) * 0.02f;
     }
     return var1;

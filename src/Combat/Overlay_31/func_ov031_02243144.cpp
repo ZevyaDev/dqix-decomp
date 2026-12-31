@@ -8,12 +8,12 @@ struct Struct_ov031_02243144 { int unknown_0_; unsigned char unknown_4_[6]; };
 #if defined(jpn)
 struct Struct_ov031_02291e04 {
     unsigned char unknown_0_; unsigned char unknown_6_; unsigned char unknown_2_; unsigned char unknown_3_;
-    unsigned char unknown_4_; unsigned char unknown1_7_; unsigned char unknown1_4_; char unknown_7_[9];
+    unsigned char unknown_4_; unsigned char unknown1_7_; unsigned char accessPointRecency_4_; char unknown_7_[9];
     void* pHostName_34_; char unknown_14_[4]; Struct_ov031_02243144* unknown_18_;
 };
 #else
 struct Struct_ov031_02291e04 {
-    unsigned char unknown_0_[3]; unsigned char unknown_3_; unsigned char unknown1_4_; unsigned char unknown_5_;
+    unsigned char unknown_0_[3]; unsigned char unknown_3_; unsigned char accessPointRecency_4_; unsigned char unknown_5_;
     unsigned char unknown_6_; unsigned char unknown1_7_; char unknown_8_[0x10]; Struct_ov031_02243144* unknown_18_;
     char unknown_1c_[0x18]; void* pHostName_34_;
 };
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov031_02243144(Script::Parameter* arg0) {
             if(!memcmp(var5, var0, 6)) {
                 var2=var6;
                 if(var5->unknown_6_!=255 && !data_ov031_02291e04.unknown1_7_) {
-                    data_ov031_02291e04.unknown1_4_=var5->unknown_6_;
+                    data_ov031_02291e04.accessPointRecency_4_=var5->unknown_6_;
                     return 1;
                 }
                 break;

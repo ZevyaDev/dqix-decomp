@@ -10,9 +10,9 @@ extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
 struct Struct_0205e4f8 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[0x18 - 1];
-    struct Struct_0205e4f8* unknown_18_;
+    struct Struct_0205e4f8* pNext_18_;
 };
 
 struct Struct_0205e4f8_2 {
@@ -27,11 +27,11 @@ extern "C" ARM int func_0205e4f8(void* arg0, int arg1) {
     SaveAndDisableVCounterInterrupt_020d8654();
     struct Struct_0205e4f8* var1 = *(struct Struct_0205e4f8**)((char*)arg0 + 0x150c);
     while (var1 != NULL) {
-        if (var1->unknown_0_ == arg1) {
+        if (var1->kind_0_ == arg1) {
             var0 = 1;
             break;
         }
-        var1 = var1->unknown_18_;
+        var1 = var1->pNext_18_;
     }
     if (!var0) {
         struct Struct_0205e4f8_2* var2 = (struct Struct_0205e4f8_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(func_0202ae18());

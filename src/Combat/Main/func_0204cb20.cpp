@@ -9,9 +9,9 @@
 
 struct Struct_0204cb20 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
-    inline int inline_0204cb20() { return unknown_1c_4_; }
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
+    inline int inline_0204cb20() { return bgIndex_1c_4_; }
 };
 struct Struct_0204cb20_2 {
     int unknown_0_;
@@ -72,7 +72,7 @@ extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, sho
         func_0204cd60(arg0, var0, var8);
         func_02050100(arg0, 0);
         int var9 = arg0->pBGLayer_4_->inline_0204cb20();
-        int var10 = arg0->pBGLayer_4_->unknown_1c_0_;
+        int var10 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
         Type_0204cb20 var11 = ((Type_0204cb20)GetCharVRAMLoadProc(var10, var9));
         CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
         var11(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
@@ -112,7 +112,7 @@ extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, boo
         func_0204cd60(arg0, var12, var21, arg3);
         func_02050100(arg0, 0);
         int var22 = arg0->pBGLayer_4_->inline_0204cb20();
-        int var23 = arg0->pBGLayer_4_->unknown_1c_0_;
+        int var23 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
         Type_0204cb20 var24 = ((Type_0204cb20)GetCharVRAMLoadProc(var23, var22));
         CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
         var24(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);

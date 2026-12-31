@@ -2,9 +2,9 @@
 #include "NitroSDK/Interrupts.h"
 
 struct Struct_ov031_0221f26c {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int dmaChannel_0_;
+    unsigned int pFoundAccessPointList_4_;
+    unsigned int foundAccessPointListSize_8_;
     unsigned int unknown_c_;
 };
 typedef void (*Type_01ff8300)();
@@ -34,10 +34,10 @@ extern "C" THUMB int func_ov031_0221f26c(void* arg0, unsigned int arg1, unsigned
     var2 = (var2 + 0x231f) & ~31u;
     gAOSSWirelessState_ov031_0224f620.pAccessPoint_20_ = var2;
     var2 = (var2 + 0xdf) & ~31u;
-    var1->unknown_4_ = var2;
-    gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->unknown_8_ = arg1 + arg2 - gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->unknown_4_;
+    var1->pFoundAccessPointList_4_ = var2;
+    gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->foundAccessPointListSize_8_ = arg1 + arg2 - gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->pFoundAccessPointList_4_;
     gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->unknown_c_ = 0;
-    gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->unknown_0_ = 3;
+    gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->dmaChannel_0_ = 3;
     gAOSSWirelessState_ov031_0224f620.unknown_1c_ = arg0;
     if (gAOSSWirelessState_ov031_0224f620.state_18_ == 0) {
         if (InitAccessPointConnection_ov031_0220c970(gAOSSWirelessState_ov031_0224f620.pAccessPointConnection_0_, 0x2300) != 0) {

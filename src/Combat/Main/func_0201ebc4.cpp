@@ -5,9 +5,9 @@
 struct Struct_0201c1c8;
 
 struct Struct_0201ebc4 {
-    void* unknown_0_;
+    void* pFileRecords_0_;
     int unknown_4_;
-    int unknown_8_;
+    int fileRecordCapacity_8_;
 };
 struct Struct_020fdc40 {
     int unknown_0_;
@@ -20,7 +20,7 @@ extern Struct_020fdc40 data_020fdc40;
 extern "C" ARM int func_0201ebc4(Struct_0201c1c8* arg0) {
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     Struct_0201ebc4* var1 = data_020fdc40.unknown_8_;
-    var1->unknown_0_ = data_020fdc40.pAllocator_4_->Allocate(var0 * 0xc);
-    var1->unknown_8_ = var0;
+    var1->pFileRecords_0_ = data_020fdc40.pAllocator_4_->Allocate(var0 * 0xc);
+    var1->fileRecordCapacity_8_ = var0;
     return 1;
 }

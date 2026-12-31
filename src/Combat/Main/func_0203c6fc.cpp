@@ -26,9 +26,9 @@ struct Struct_0203c108_2 {
     unsigned char unknown_614_[256];
 #else
     int unknown1_0_;
-    struct Struct_0203c6fc unknown1_4_[32];
+    struct Struct_0203c6fc slots_4_[32];
     char unknown_504_[0xE];
-    unsigned short unknown_512_;
+    unsigned short usedSlotCount_512_;
 #endif
 };
 
@@ -60,14 +60,14 @@ extern "C" ARM void func_0203c6fc(struct Struct_0203c108_2* arg0, short arg1)
     if (arg1 < 0) {
         return;
     }
-    var0 = &arg0->unknown1_4_[arg1];
+    var0 = &arg0->slots_4_[arg1];
     var1 = var0->unknown_24_;
     if (var1 == 0) {
         return;
     }
     var0->unknown_24_ = var1 - 1;
     if (((var1 - 1) & 0xff) == 0) {
-        arg0->unknown_512_--;
+        arg0->usedSlotCount_512_--;
     }
 #endif
 }

@@ -8,9 +8,9 @@ int fix32ReduceAngle0To2Pi(int angle);
 int fix32abs(int x);
 
 struct Struct_ov001_0215a480 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int x_0_;
+    unsigned int y_4_;
+    unsigned int z_8_;
 };
 extern "C" void AppendActorTurnCommand_ov001_0215a480(void* actorState, struct Struct_ov001_0215a480 rotation, unsigned int duration, unsigned int isAngleDecreasing);
 
@@ -27,14 +27,14 @@ extern "C" ARM int func_ov001_0215c5fc(void* arg0, int arg1) {
     int var5 = *(int*)((char*)var3 + 0x7c) - *(int*)((char*)var1 + 0x7c);
     struct Struct_ov001_0215a480 var6;
     memcpy(&var6, (char*)var1 + 0x80, sizeof(var6));
-    var6.unknown_4_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var4, var5));
+    var6.y_4_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var4, var5));
 
     unsigned int var7 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x10);
     unsigned int var8;
     if (arg1 >= 4) {
         var8 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x18);
     } else {
-        short var9 = (short)(*(int*)((char*)var1 + 0x84)) - (short)var6.unknown_4_;
+        short var9 = (short)(*(int*)((char*)var1 + 0x84)) - (short)var6.y_4_;
         if (fix32abs(var9) > 0x3244) {
             var8 = (var9 < 0) ? 1 : 0;
         } else {

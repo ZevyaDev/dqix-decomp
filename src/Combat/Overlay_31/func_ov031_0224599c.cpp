@@ -24,9 +24,9 @@ extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" void func_020ca4b4(const void* arg0, void* arg1, int arg2);
 
 struct Struct_ov031_0224599c {
-	int unknown_0_;
-	void* unknown_4_;
-	unsigned int unknown_8_;
+	int dmaChannel_0_;
+	void* pFoundAccessPointList_4_;
+	unsigned int foundAccessPointListSize_8_;
 	int unknown_c_;
 };
 
@@ -83,9 +83,9 @@ extern "C" ARM void func_ov031_0224599c(void) {
 	if (InitAccessPointConnection_ov031_0220c970(var0, 0x2300) != 0) {
 		return;
 	}
-	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_0_ = 2;
-	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_4_ = var2;
-	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_8_ = var1;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.dmaChannel_0_ = 2;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.pFoundAccessPointList_4_ = var2;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.foundAccessPointListSize_8_ = var1;
 	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_c_ = 0;
 
 	while (gWirelessConnectState_ov031_02291f24.unknown_4_ == 0) {

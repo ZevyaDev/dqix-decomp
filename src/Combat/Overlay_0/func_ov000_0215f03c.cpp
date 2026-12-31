@@ -6,7 +6,7 @@ struct Struct_ov000_0215f03c {
 
 struct Struct_ov000_0215f03c_6 {
     char unknown_0_[0x6c];
-    Struct_ov000_0215f03c unknown_6c_;
+    Struct_ov000_0215f03c attributeSusceptibilities_6c_;
     unsigned char unknown_82_;
     unsigned char unknown_83_;
 };
@@ -19,7 +19,7 @@ extern "C" Struct_ov000_0215f03c_6* FindMonsterBattleData_02070fd0(struct Struct
 
 struct Struct_ov000_0215f03c_2 {
     char unknown_0_[0x3e];
-    Struct_ov000_0215f03c unknown_3e_;
+    Struct_ov000_0215f03c attributeSusceptibilities_3e_;
     unsigned char unknown_54_;
     unsigned char unknown_55_;
     char unknown_56_[0xa4 - 0x56];
@@ -51,17 +51,17 @@ struct Struct_ov000_0215f03c_7 {
     unsigned char unknown_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     char unknown_81b2_[2];
-    Struct_ov000_0215f03c_5 unknown_81b4_[4];
+    Struct_ov000_0215f03c_5 enemyGroups_81b4_[4];
     char unknown_8214_[0x8e18 - 0x8214];
-    Struct_ov000_0215f03c_4* unknown_8e18_;
+    Struct_ov000_0215f03c_4* pBattleSetup_8e18_;
 };
 
 // USA: func_ov000_0215f03c
 extern "C" ARM void func_ov000_0215f03c(Struct_ov000_0215f03c_7* arg0) {
-    Struct_ov000_0215f03c_4* var0 = arg0->unknown_8e18_;
+    Struct_ov000_0215f03c_4* var0 = arg0->pBattleSetup_8e18_;
     Struct_ov000_0215f03c_3* var1 = &var0->unknown_284_;
     Struct_ov000_0215f03c_2* var2 = var0->unknown_158_;
-    Struct_ov000_0215f03c_5* var3 = arg0->unknown_81b4_;
+    Struct_ov000_0215f03c_5* var3 = arg0->enemyGroups_81b4_;
     int var4;
     unsigned char* var5;
     int var6;
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov000_0215f03c(Struct_ov000_0215f03c_7* arg0) {
             var7 = &var2[var5[var6]];
             Struct_ov000_0215f03c_6* var10 = FindMonsterBattleData_02070fd0(&var1->unknown_400_, var9);
             if (var10 != NULL) {
-                var7->unknown_3e_ = var10->unknown_6c_;
+                var7->attributeSusceptibilities_3e_ = var10->attributeSusceptibilities_6c_;
                 var7->unknown_54_ = var10->unknown_82_;
                 var7->unknown_55_ = var10->unknown_83_;
             }

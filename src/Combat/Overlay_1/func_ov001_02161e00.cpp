@@ -9,7 +9,7 @@
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void* value);
 
-struct Struct_ov001_02161e00 { char unknown_0_[0x1f8]; unsigned char unknown_1f8_; char unknown_1f9_[7]; float unknown_200_; unsigned int unknown_204_; };
+struct Struct_ov001_02161e00 { char unknown_0_[0x1f8]; unsigned char unknown_1f8_; char unknown_1f9_[7]; float swaySpeed_200_; unsigned int swayAmplitude_204_; };
 
 // USA: func_ov001_02161e00
 extern "C" ARM int func_ov001_02161e00(void* arg0) {
@@ -26,10 +26,10 @@ extern "C" ARM int func_ov001_02161e00(void* arg0) {
         var1->unknown_1f8_ = 0;
     } else {
         var1->unknown_1f8_ = 1;
-        var1->unknown_200_ = 1.0f;
-        var1->unknown_204_ = 0x1000;
-        var1->unknown_200_ = var3;
-        var1->unknown_204_ = var5;
+        var1->swaySpeed_200_ = 1.0f;
+        var1->swayAmplitude_204_ = 0x1000;
+        var1->swaySpeed_200_ = var3;
+        var1->swayAmplitude_204_ = var5;
     }
     return 1;
 }

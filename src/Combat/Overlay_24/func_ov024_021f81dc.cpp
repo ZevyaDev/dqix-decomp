@@ -7,13 +7,13 @@ struct Struct_02053dc0_2 { char unknown_0_[0x30]; };
 
 struct Struct_ov024_021f81dc {
 	char unknown_0_[4];
-	short unknown_4_;
+	short memberIndex_4_;
 	char unknown_6_[6];
-	int unknown_c_;
+	int estimatedAttackCount_c_;
 	char unknown_10_[0x114];
-	float unknown_124_;
+	float hpRatioThreshold_124_;
 	char unknown_128_[0x280];
-	struct Struct_02053dc0_2 unknown_3a8_[9];
+	struct Struct_02053dc0_2 rankings_3a8_[9];
 };
 
 extern "C" void EvaluateCandidateActions_ov024_021f9660(void* tacticAI);
@@ -24,23 +24,23 @@ extern "C" int SetCommandFromRankedAction_ov024_021f691c(void* rankedAction, uns
 extern "C" ARM int func_ov024_021f81dc(struct Struct_ov024_021f81dc* arg0, void* arg1, struct Struct_02053dc0* arg2, unsigned short* arg3) {
 	void* var0 = GetBattleCommand_02053dc0(arg2);
 	if (!var0) return (int)var0;
-	arg0->unknown_124_ = 0.4f;
+	arg0->hpRatioThreshold_124_ = 0.4f;
 	EvaluateCandidateActions_ov024_021f9660(arg0);
-	int var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[6], arg3, var0, arg0->unknown_4_);
+	int var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[6], arg3, var0, arg0->memberIndex_4_);
 	if (var1) return var1;
-	var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[5], arg3, var0, arg0->unknown_4_);
+	var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[5], arg3, var0, arg0->memberIndex_4_);
 	if (var1) return var1;
-	if (arg0->unknown_c_ >= 4) {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[8], arg3, var0, arg0->unknown_4_);
+	if (arg0->estimatedAttackCount_c_ >= 4) {
+		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[8], arg3, var0, arg0->memberIndex_4_);
 		if (var1) return var1;
 	}
-	if (arg0->unknown_c_ >= 4) {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[0], arg3, var0, arg0->unknown_4_);
+	if (arg0->estimatedAttackCount_c_ >= 4) {
+		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[0], arg3, var0, arg0->memberIndex_4_);
 		if (var1) return var1;
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[2], arg3, var0, arg0->unknown_4_);
+		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[2], arg3, var0, arg0->memberIndex_4_);
 		if (var1) return var1;
 	} else {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->unknown_3a8_[3], arg3, var0, arg0->unknown_4_);
+		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[3], arg3, var0, arg0->memberIndex_4_);
 		if (var1) return var1;
 	}
 	return CommandAttackOnWeakestEnemy_ov024_021f8628(arg0, arg1, arg2, arg3);

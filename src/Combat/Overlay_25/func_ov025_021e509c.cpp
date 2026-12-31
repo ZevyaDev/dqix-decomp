@@ -20,12 +20,12 @@ struct Struct_ov025_021e509c {
 
 struct Struct_ov025_021e509c_2 {
     char unknown_0_[8];
-    Model3D* unknown_8_;
+    Model3D* pModel_8_;
     char unknown_c_[0xac - 0xc];
-    int unknown_ac_;
+    int hasBeffFile_ac_;
     char unknown_b0_[2];
-    short unknown_b2_;
-    short unknown_b4_;
+    short parentObjectIndex_b2_;
+    short parentBoneIndex_b4_;
 };
 
 extern "C" void* GetEffectManager_02057924(void);
@@ -47,12 +47,12 @@ extern "C" ARM int func_ov025_021e509c(Struct_ov025_021e509c* arg0) {
     if (var4 == 0 || var5 == 0) {
         return 1;
     }
-    if (var5->unknown_ac_ != 0) {
+    if (var5->hasBeffFile_ac_ != 0) {
         return 1;
     }
-    var4->unknown_b2_ = var3;
-    if (arg0->unknown_c_ != 0 && var5->unknown_8_ != 0) {
-        var4->unknown_b4_ = var5->unknown_8_->GetBoneIndex(arg0->unknown_c_);
+    var4->parentObjectIndex_b2_ = var3;
+    if (arg0->unknown_c_ != 0 && var5->pModel_8_ != 0) {
+        var4->parentBoneIndex_b4_ = var5->pModel_8_->GetBoneIndex(arg0->unknown_c_);
     }
     return 1;
 }

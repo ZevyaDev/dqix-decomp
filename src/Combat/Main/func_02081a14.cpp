@@ -26,15 +26,15 @@ extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int 
 #endif
 
 struct Struct_02081a14 {
-    struct StringList_02072a68_2* unknown_0_;
+    struct StringList_02072a68_2* pStringList_0_;
     char unknown_4_[0x18 - 0x4];
-    void* unknown_18_;
+    void* pTextBuffer_18_;
 };
 
 struct Struct_02081a14_2 {
     char unknown_0_[0xb4];
-    unsigned short unknown_b4_;
-    unsigned short unknown_b6_;
+    unsigned short characterAdvance_b4_;
+    unsigned short lineHeight_b6_;
 };
 
 struct Struct_02081a14_3 {
@@ -67,40 +67,40 @@ extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02
 
     int var1 = GetMessageWindow_020421a0();
 #if defined(jpn)
-    memset(arg0->unknown_18_, 0, 0x800);
+    memset(arg0->pTextBuffer_18_, 0, 0x800);
     ClearMessageParams_02046380(var1);
     int var2 = arg2->messageParamIndex_10_;
     SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, var2, arg2->value_0_);
     SetMessageNumberAlignment_020465d8((unsigned char*)var1, var2, arg2->alignment_14_0_);
     SetMessageNumberWidth_020465f0((unsigned char*)var1, var2, arg2->unknown_14_2_);
 
-    void* var3 = FindStringInList_02072a68(arg0->unknown_0_, arg2->stringId_e_);
-    func_02046608(var1, arg2->fontSize_13_0_, var3, arg0->unknown_18_);
+    void* var3 = FindStringInList_02072a68(arg0->pStringList_0_, arg2->stringId_e_);
+    func_02046608(var1, arg2->fontSize_13_0_, var3, arg0->pTextBuffer_18_);
 
     int var4 = arg2->fontSize_13_0_;
-    arg1->unknown_b4_ = var4;
-    arg1->unknown_b6_ = var4 + 1;
+    arg1->characterAdvance_b4_ = var4;
+    arg1->lineHeight_b6_ = var4 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_), arg2->y_8_, arg0->unknown_18_,
+    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_), arg2->y_8_, arg0->pTextBuffer_18_,
                   arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_);
 #else
-    memset(arg0->unknown_18_, 0, 0x960);
+    memset(arg0->pTextBuffer_18_, 0, 0x960);
     ClearMessageParams_02046380(var1);
     SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, arg2->messageParamIndex_10_, arg2->value_0_);
 
-    void* var5 = FindStringInList_02072a68(arg0->unknown_0_, arg2->stringId_e_);
-    func_02046608(var1, arg2->fontSize_13_0_, var5, arg0->unknown_18_, 0x100, 0, 0);
+    void* var5 = FindStringInList_02072a68(arg0->pStringList_0_, arg2->stringId_e_);
+    func_02046608(var1, arg2->fontSize_13_0_, var5, arg0->pTextBuffer_18_, 0x100, 0, 0);
 
     int var6 = 0;
     if (arg2->alignment_14_0_ != 0) {
-        var6 = func_020420e8(arg0->unknown_18_, 0);
+        var6 = func_020420e8(arg0->pTextBuffer_18_, 0);
     }
 
     int var7 = arg2->fontSize_13_0_;
-    arg1->unknown_b4_ = var7;
-    arg1->unknown_b6_ = var7 + 1;
+    arg1->characterAdvance_b4_ = var7;
+    arg1->lineHeight_b6_ = var7 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_ - var6), arg2->y_8_, arg0->unknown_18_,
+    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_ - var6), arg2->y_8_, arg0->pTextBuffer_18_,
                   arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_, 0);
 #endif
 }

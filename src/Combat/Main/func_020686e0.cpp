@@ -10,7 +10,7 @@ struct Struct_020686e0 {
 
 struct Struct_020686e0_2 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_020686e0_3 {
@@ -30,7 +30,7 @@ extern "C" ARM int func_020686e0(GameState* arg0, struct Struct_020686e0_3* arg1
             if (var3 != 0) {
                 struct Struct_020686e0_2* var4 = *(struct Struct_020686e0_2**)((char*)var3 + 0x130);
                 if (!(var4->unknown_0_ & 1)) {
-                    if (var4->unknown_4_ != 0) {
+                    if (var4->currHP_4_ != 0) {
                         var1 = var1 + 1;
                     }
                 }

@@ -7,9 +7,9 @@ extern "C" void func_020ce870(int arg0);
 
 struct Struct_021117ec_6 {
     char unknown_0_[0x20];
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int callback_20_;
+    int pCallbackData_24_;
+    int pResult_28_;
 };
 extern struct Struct_021117ec_6 gPowerControl_021117ec;
 
@@ -21,9 +21,9 @@ extern "C" ARM int func_020ce4e8(int arg0, int arg1, int arg2, int arg3, int arg
         return 1;
     }
     int var1 = (arg0 & 0xff) | 0x2006100;
-    gPowerControl_021117ec.unknown_20_ = arg3;
-    gPowerControl_021117ec.unknown_24_ = arg4;
-    gPowerControl_021117ec.unknown_28_ = arg2;
+    gPowerControl_021117ec.callback_20_ = arg3;
+    gPowerControl_021117ec.pCallbackData_24_ = arg4;
+    gPowerControl_021117ec.pResult_28_ = arg2;
     func_020ce870(var1);
     func_020ce870(0x1010000 | (arg1 & 0xffff));
     SetIRQInterruptState(var0);
