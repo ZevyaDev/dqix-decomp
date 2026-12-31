@@ -36,7 +36,7 @@ struct Struct_0211214c {
 };
 
 struct Struct_020d135c_3 {
-    int unknown_0_;
+    int ownerBit_0_;
     int unknown_4_;
 };
 

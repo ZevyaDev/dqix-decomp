@@ -14,12 +14,12 @@ struct Struct_ov009_02189854_2 {
     unsigned char unknown_bec_[12];
     int unknown_bf8_;
     unsigned char unknown_bfc_[0xc2c - 0xbfc];
-    Struct_ov009_02189854 unknown_c2c_;
-    short unknown_c4c_, unknown_c4e_, unknown_c50_, unknown_c52_;
+    Struct_ov009_02189854 cursorLayout_c2c_;
+    short unknown_c4c_, unknown_c4e_, unknown_c50_, cursorHeight_c52_;
     unsigned char unknown_c54_[4];
-    signed char unknown_c58_;
+    signed char step_c58_;
     unsigned char unknown_c59_[0xd9c - 0xc59];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
 };
 
 extern "C" {
@@ -55,7 +55,7 @@ extern "C" {
         }
 
         int var13;
-        Struct_ov009_02189854* var3 = &arg0->unknown_c2c_;
+        Struct_ov009_02189854* var3 = &arg0->cursorLayout_c2c_;
         int var4 = var3->unknown_8_;
         int var5 = var3->unknown_c_;
         int var6 = var3->unknown_10_;
@@ -67,7 +67,7 @@ extern "C" {
             for (int var12 = 0; var12 < var8; ++var12) {
                 var13 = var3->unknown_0_ + var6 * var12;
 #if defined(jpn)
-                if (arg0->unknown_c58_ == 8) {
+                if (arg0->step_c58_ == 8) {
                     if (var12 >= 5)
                         var13 += 8;
                     if (var12 == var8 - 1) {
@@ -78,7 +78,7 @@ extern "C" {
                     }
                 }
 #else
-                if (arg0->unknown_c58_ == 8)
+                if (arg0->step_c58_ == 8)
                     break;
 #endif
                 int var14 = var13 + var4;
@@ -90,7 +90,7 @@ extern "C" {
                         arg0->unknown_c4c_ = var13;
                         arg0->unknown_c4e_ = var15;
                         arg0->unknown_c50_ = var4;
-                        arg0->unknown_c52_ = var5;
+                        arg0->cursorHeight_c52_ = var5;
                         break;
                     }
                 }
@@ -98,7 +98,7 @@ extern "C" {
             if (var10 >= 0)
                 break;
 #if defined(jpn)
-            if (arg0->unknown_c58_ == 8)
+            if (arg0->step_c58_ == 8)
                 var4 = var3->unknown_8_;
 #endif
         }
@@ -108,7 +108,7 @@ extern "C" {
         if (var17 == 1 && var18 == 8 && var10 >= 0 && var10 != 0x65 && var10 != 0x6c) {
             ConfigureStepCursor_ov009_02188c2c(arg0);
             SetMenuCursorIndex_0205bb04(arg0->unknown_bec_, var10);
-            arg0->unknown_d9c_ |= 0x2000;
+            arg0->flags_d9c_ |= 0x2000;
             int var19 = GetMenuCursorIndex_0205bb84(arg0->unknown_bec_);
             SetCursorRectToItem_ov009_02188e70(arg0, var19);
         }

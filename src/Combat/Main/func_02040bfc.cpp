@@ -21,22 +21,22 @@ struct Struct_02040bfc_3 {
 
 struct Struct_0203d028_22 {
     char unknown_0_[0x14];
-    struct Struct_02040bfc* unknown_14_;
-    struct Struct_02040bfc_2* unknown_18_;
-    struct Struct_02040bfc_3* unknown_1c_;
+    struct Struct_02040bfc* pSprite_14_;
+    struct Struct_02040bfc_2* pModelObject_18_;
+    struct Struct_02040bfc_3* pGameObject_1c_;
 };
 
 // USA: func_02040bfc
 extern "C" ARM void func_02040bfc(struct Struct_0203d028_22* arg0, int arg1) {
-    if (arg0->unknown_14_ != 0) {
-        arg0->unknown_14_->unknown_8c_ = arg1;
+    if (arg0->pSprite_14_ != 0) {
+        arg0->pSprite_14_->unknown_8c_ = arg1;
         return;
     }
-    if (arg0->unknown_18_ != 0) {
-        arg0->unknown_18_->unknown_c8_ = arg1;
+    if (arg0->pModelObject_18_ != 0) {
+        arg0->pModelObject_18_->unknown_c8_ = arg1;
         return;
     }
-    if (arg0->unknown_1c_ != 0) {
-        arg0->unknown_1c_->unknown_2ec_ = arg1;
+    if (arg0->pGameObject_1c_ != 0) {
+        arg0->pGameObject_1c_->unknown_2ec_ = arg1;
     }
 }

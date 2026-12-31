@@ -158,17 +158,17 @@ struct Struct_0206f81c_10 {
 
 struct Struct_0206f81c_11 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned char protagonistObjectIndex_1_;
+    unsigned short monsterIndex_2_;
+    unsigned short battleId_4_;
     unsigned char unknown_6_[2];
-    int unknown_8_;
+    int scriptedBattleId_8_;
     unsigned char unknown_c_;
-    unsigned char unknown_d_;
+    unsigned char isLegacyMapBoss_d_;
     unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    short unknown_10_;
-    unsigned char unknown_12_;
+    unsigned char surpriseSide_f_;
+    short encounterGroupId_10_;
+    unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
     int unknown_14_;
 };
@@ -309,27 +309,27 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
 
                 struct Struct_0206f81c_11 var30;
                 var30.unknown_0_ = 1;
-                var30.unknown_1_ = 0;
-                var30.unknown_2_ = 0;
-                var30.unknown_4_ = 0;
+                var30.protagonistObjectIndex_1_ = 0;
+                var30.monsterIndex_2_ = 0;
+                var30.battleId_4_ = 0;
                 var30.unknown_c_ = 0;
-                var30.unknown_d_ = 0;
+                var30.isLegacyMapBoss_d_ = 0;
                 var30.unknown_e_ = 0;
-                var30.unknown_f_ = 0;
+                var30.surpriseSide_f_ = 0;
                 var30.unknown_14_ = 0;
-                var30.unknown_10_ = -1;
-                var30.unknown_12_ = 2;
-                var30.unknown_8_ = -1;
+                var30.encounterGroupId_10_ = -1;
+                var30.timeOfDayIndex_12_ = 2;
+                var30.scriptedBattleId_8_ = -1;
 
-                var30.unknown_1_ = GetProtagonistObjectIndex_020100a8((GameState*)gameState);
-                var30.unknown_4_ = *(unsigned short*)(action + 2) + 5 + 0x8000;
-                var30.unknown_2_ = 0xffff;
-                var30.unknown_8_ = *(unsigned short*)(action + 2);
-                SetTreasureMapBossFlags_ov017_021b6e70(&var30, var30.unknown_2_);
-                var30.unknown_12_ = *(int*)((char*)lightingManager + 0x98);
+                var30.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8((GameState*)gameState);
+                var30.battleId_4_ = *(unsigned short*)(action + 2) + 5 + 0x8000;
+                var30.monsterIndex_2_ = 0xffff;
+                var30.scriptedBattleId_8_ = *(unsigned short*)(action + 2);
+                SetTreasureMapBossFlags_ov017_021b6e70(&var30, var30.monsterIndex_2_);
+                var30.timeOfDayIndex_12_ = *(int*)((char*)lightingManager + 0x98);
 
                 if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
-                    if (var30.unknown_c_ == 0 && var30.unknown_d_ == 0) {
+                    if (var30.unknown_c_ == 0 && var30.isLegacyMapBoss_d_ == 0) {
                         var30.unknown_14_ = 1;
                     }
                 }

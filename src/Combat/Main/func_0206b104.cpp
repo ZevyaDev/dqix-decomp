@@ -14,7 +14,7 @@ extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 #if defined(jpn)
 struct MessageWindow_0206b104 {
  char unknown_0_[0x18]; unsigned short* pGlyphCodes_4c_; int unknown_1c_; int unknown_20_; int unknown_24_;
- char unknown_28_[0x10]; int glyphCodeCount_6c_; int textCodeCount_70_; union { int firstShownCodeIndex_74_; int unknown_88_; }; int typingPosition_78_;
+ char unknown_28_[0x10]; int glyphCodeCount_6c_; int textCodeCount_70_; union { int firstShownCodeIndex_74_; int firstReleasedCodeIndex_88_; }; int typingPosition_78_;
 };
 #else
 struct MessageWindow_0206b104 {
@@ -29,7 +29,7 @@ struct MessageWindow_0206b104 {
     int firstShownCodeIndex_74_;
     int typingPosition_78_;
     char unknown_7c_[0x88 - 0x7c];
-    int unknown_88_;
+    int firstReleasedCodeIndex_88_;
 };
 
 #endif
@@ -42,7 +42,7 @@ extern "C" ARM void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b
 #endif
     if (window->glyphCodeCount_6c_ == 0) return;
     unsigned short* code;
-    unsigned int i = window->unknown_88_;
+    unsigned int i = window->firstReleasedCodeIndex_88_;
     for (; i < window->glyphCodeCount_6c_; i++) {
         code = window->pGlyphCodes_4c_ + i;
         #if defined(jpn)

@@ -3,16 +3,16 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov024_021dd534 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
 struct Struct_ov024_021dd534_2 {
     char unknown_0_[0x20];
     struct Struct_ov024_021dd534 unknown_20_;
-    struct Struct_ov024_021dd534 unknown_24_;
+    struct Struct_ov024_021dd534 resultMessageIds_24_;
     char unknown_28_[8];
     short unknown_30_;
 };
@@ -57,7 +57,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
     if (func_02088840((unsigned char*)var0->currentStats_) && arg6) {
         var1 = func_ov024_021e9198(arg0, arg2, var3, 1);
         if (var1 == 0) {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
+            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
         }
         if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->unknown_14_, 0x40)) {
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2b);
@@ -67,7 +67,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
     } else {
         var1 = func_ov024_021e9198(arg0, arg2, var3, 0);
         if (var1 == 0) {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
         }
         arg0->isEffectApplied_75_ = 0;
     }

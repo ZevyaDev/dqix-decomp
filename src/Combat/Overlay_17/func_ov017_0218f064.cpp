@@ -28,7 +28,7 @@ struct Struct_020545b8 {
 struct Struct_ov017_0218f064_8 { char unknown_0_[0x70]; };
 #if defined(jpn)
 struct Struct_ov017_0218f064_9 { char unknown_0_[0x27c]; Struct_ov017_0218f064_8 unknown_2cc_[22]; };
-struct Struct_ov017_0218f064 { char unknown_0_[0x4114]; Object3D* unknown_4334_; Object3D* unknown_4338_; Object3D* unknown_433c_; Object3D* unknown_4340_; };
+struct Struct_ov017_0218f064 { char unknown_0_[0x4114]; Object3D* pWingsObject_4334_; Object3D* pHaloObject_4338_; Object3D* pMenuWingsObject_433c_; Object3D* pMenuHaloObject_4340_; };
 struct Struct_ov017_0218f064_10 { char unknown_0_[0x1b58]; Struct_020545b8* unknown_1b58_; char* unknown_1b5c_; };
 struct Struct_ov017_0218f064_3 {
     char unknown_0_[0x860];
@@ -37,7 +37,7 @@ struct Struct_ov017_0218f064_3 {
 };
 #else
 struct Struct_ov017_0218f064_9 { char unknown_0_[0x2cc]; Struct_ov017_0218f064_8 unknown_2cc_[22]; };
-struct Struct_ov017_0218f064 { char unknown_0_[0x4334]; Object3D* unknown_4334_; Object3D* unknown_4338_; Object3D* unknown_433c_; Object3D* unknown_4340_; };
+struct Struct_ov017_0218f064 { char unknown_0_[0x4334]; Object3D* pWingsObject_4334_; Object3D* pHaloObject_4338_; Object3D* pMenuWingsObject_433c_; Object3D* pMenuHaloObject_4340_; };
 struct Struct_ov017_0218f064_2 { char unknown_0_[0xb58]; Struct_020545b8* unknown_b58_; char* unknown_b5c_; };
 struct Struct_ov017_0218f064_3 { char unknown_0_[0x1840]; Struct_ov017_0218f064_2 unknown_1840_; };
 static inline Struct_ov017_0218f064_2* inline_ov017_0218f064(Zone3D* arg0) { SDK_NULL_ASSERT(arg0); return &((Struct_ov017_0218f064_3*)arg0)->unknown_1840_; }
@@ -46,15 +46,15 @@ struct Struct_ov017_0218f064_4 { char unknown_0_[0x10]; Vector3i unknown_10_; sh
 struct Struct_ov017_0218f064_5 {
     Object3D unknown_0_;
     char unknown_ac_[4];
-    unsigned short unknown_b0_, unknown_b2_, unknown_b4_;
+    unsigned short unknown_b0_, unknown_b2_, maxMoveSpeed_b4_;
 #if defined(jpn)
     char unknown_b6_[0x148 - 0xb6];
 #else
     char unknown1_b6_[0x9e];
 #endif
-    Struct_020545b8* unknown_154_;
+    Struct_020545b8* pModelMemory_154_;
     char unknown_158_[0x17a];
-    unsigned char unknown_2d2_;
+    unsigned char partyOrderIndex_2d2_;
 };
 struct Struct_ov017_0218f064_7 { Object3D unknown_0_[11]; };
 #if defined(jpn)
@@ -137,10 +137,10 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         else InitPartyMemberSlotAllocators_020542b4(var6, var13, var14);
     }
     Struct_ov017_0218f064* var15 = (Struct_ov017_0218f064*)gameResources;
-    if (var15->unknown_4334_) { var15->unknown_4334_->Destroy(); var15->unknown_4334_ = 0; }
-    if (var15->unknown_4338_) { var15->unknown_4338_->Destroy(); var15->unknown_4338_ = 0; }
-    if (var15->unknown_433c_) { var15->unknown_433c_->Destroy(); var15->unknown_433c_ = 0; }
-    if (var15->unknown_4340_) { var15->unknown_4340_->Destroy(); var15->unknown_4340_ = 0; }
+    if (var15->pWingsObject_4334_) { var15->pWingsObject_4334_->Destroy(); var15->pWingsObject_4334_ = 0; }
+    if (var15->pHaloObject_4338_) { var15->pHaloObject_4338_->Destroy(); var15->pHaloObject_4338_ = 0; }
+    if (var15->pMenuWingsObject_433c_) { var15->pMenuWingsObject_433c_->Destroy(); var15->pMenuWingsObject_433c_ = 0; }
+    if (var15->pMenuHaloObject_4340_) { var15->pMenuHaloObject_4340_->Destroy(); var15->pMenuHaloObject_4340_ = 0; }
     allocator->Reset();
     Struct_ov017_0218f064_5* partyMember = 0;
     if (kind == 0x800) {
@@ -152,19 +152,19 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     } else if (kind == 0x1000) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_724);
         func_02054664((Struct_02054664*)partyMember);
-        if (partyMember) partyMember->unknown_2d2_ = GetNextPartyOrderIndex_ov017_02192548();
+        if (partyMember) partyMember->partyOrderIndex_2d2_ = GetNextPartyOrderIndex_ov017_02192548();
     } else if (kind == 0x4000) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_760);
         func_020415d8((Struct_020415d8*)partyMember);
     } else if (kind == 4) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_724);
         func_02054664((Struct_02054664*)partyMember);
-        if (partyMember) partyMember->unknown_2d2_ = GetNextPartyOrderIndex_ov017_02192548();
+        if (partyMember) partyMember->partyOrderIndex_2d2_ = GetNextPartyOrderIndex_ov017_02192548();
         hasPartObjects = 0;
     }
     if (!partyMember) func_020c9be0();
     partyMember->unknown_0_.unknown_4_ = (short)memberIndex;
-    partyMember->unknown_154_ = var6;
+    partyMember->pModelMemory_154_ = var6;
     var6->unknown_0_ = (short)memberIndex;
     SetGameObjectByIndex_0200fd38(gameState, memberIndex, (GameObject*)partyMember);
     if (hasPartObjects) {
@@ -199,7 +199,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1d, (GameObject*)var21);
     }
     partyMember->unknown_b0_ = 0x324;
-    partyMember->unknown_b4_ = 0x189;
+    partyMember->maxMoveSpeed_b4_ = 0x189;
     partyMember->unknown_0_.SetHeight(0x1800);
     partyMember->unknown_0_.SetRadius(0x1000);
     partyMember->unknown_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d73a4, 0);

@@ -14,7 +14,7 @@ struct Struct_ov001_0215e1cc;
 struct Struct_ov001_0215f344_2;
 
 extern const char gDataPathFormat_ov001_02165745[];
-struct Struct_ov001_021658b8_7 { int unknown_0_; char unknown_4_[0x8c - 0x4]; unsigned char unknown_8c_; };
+struct Struct_ov001_021658b8_7 { int pAllocator_0_; char unknown_4_[0x8c - 0x4]; unsigned char unknown_8c_; };
 extern Struct_ov001_021658b8_7 data_ov001_021658b8;
 
 // USA: func_ov001_0215f344
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov001_0215f344(void* arg0) {
     int var5 = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4((ScriptValue_ov001_0215f344*)((char*)arg0 + 8)));
     GameObject* var6 = var4->GetGameObjectByIndex(var5);
     if (var6 == 0) return 0;
-    SafeAllocator* var7 = (SafeAllocator*)data_ov001_021658b8.unknown_0_;
+    SafeAllocator* var7 = (SafeAllocator*)data_ov001_021658b8.pAllocator_0_;
     ((BackgroundLoader*)((Struct_ov001_0215e1cc*)(int)BackgroundLoader::GetInstance()))->GetLoadedFileByName((const char*)(var0), (void**)(&var1), (unsigned int*)(&var2));
     if (var1 != 0) {
         ((Object3D*)((struct Struct_ov001_0215f344_2*)var6))->LoadType0AnimationPackageFromBCFGScript(var7, (void*)var1, var2);

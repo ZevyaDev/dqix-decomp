@@ -4,12 +4,12 @@
 
 struct Struct_ov024_021e07b0 {
     int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     char unknown_8_[0x1c];
     unsigned int unknown_24_0_ : 10;
     unsigned int unknown_25_2_ : 10;
-    unsigned int unknown_26_4_ : 10;
+    unsigned int thirdMessageId_26_4_ : 10;
     unsigned int unknown_27_6_ : 2;
 };
 
@@ -44,7 +44,7 @@ extern "C" ARM void* func_ov024_021e07b0(struct Struct_ov024_021e07b0_3* arg0, u
         ClearRage_02088e64((unsigned char*)var0->currentStats_);
         AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, 0x164);
         var3 = 1;
-        if (IsInParty_02086ef0((struct Party_02048150*)GetParty_02010828(GameState::GetInstance()), arg1) && arg3->unknown_4_0_ == 0xc6) {
+        if (IsInParty_02086ef0((struct Party_02048150*)GetParty_02010828(GameState::GetInstance()), arg1) && arg3->id_4_0_ == 0xc6) {
             IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, var3);
         }
     }
@@ -55,7 +55,7 @@ extern "C" ARM void* func_ov024_021e07b0(struct Struct_ov024_021e07b0_3* arg0, u
         var3 = 1;
     }
     if (!var3) {
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, (unsigned short)arg3->unknown_26_4_);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, (unsigned short)arg3->thirdMessageId_26_4_);
     }
     struct Struct_ov024_021e07b0_2* var5 = (struct Struct_ov024_021e07b0_2*)((char*)arg0->pTarget_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var2, var0, 0, var1, var5->unknown_0_7_ != 0);

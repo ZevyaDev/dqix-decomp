@@ -14,10 +14,10 @@ struct Struct_ov024_021df284 {
     char unknown_0_[0x24];
     unsigned int : 10;
     unsigned int unknown_25_2_ : 10;
-    unsigned int unknown_26_4_ : 10;
+    unsigned int thirdMessageId_26_4_ : 10;
     unsigned int : 2;
     char unknown_28_[0x8];
-    short unknown_30_;
+    short stages_30_;
 };
 struct Struct_ov024_021df284_2 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
 struct Struct_ov024_021df284_3 {
@@ -43,7 +43,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
     unsigned short var4 = 0;
     if (arg6 != 0) {
         var3 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-        int var5 = arg3->unknown_30_;
+        int var5 = arg3->stages_30_;
         if (var5 < -2) var5 = -2;
         if (var5 > 2) var5 = 2;
         if (var5 < 0) var2 = 1;
@@ -56,7 +56,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
         }
     }
     if (!var1 && var3 == 0) {
-        var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_25_2_, arg3->unknown_26_4_);
+        var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_25_2_, arg3->thirdMessageId_26_4_);
     }
     if (var3 != 0 && !var1) {
         var4 = 0;

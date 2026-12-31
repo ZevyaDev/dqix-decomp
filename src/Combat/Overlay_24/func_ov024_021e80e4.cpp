@@ -48,10 +48,10 @@ struct Struct_ov024_021e80e4_10 {
 
 struct Struct_ov024_021e80e4_11 {
     char unknown_0_[8];
-    struct Struct_ov024_021e80e4_10* unknown_8_;
+    struct Struct_ov024_021e80e4_10* pFirstMessage_8_;
     short unknown_c_;
     char unknown_e_[0x12];
-    struct Struct_ov024_021e80e4_11* unknown_20_;
+    struct Struct_ov024_021e80e4_11* pNext_20_;
 };
 
 struct Struct_ov024_021e80e4 {
@@ -81,8 +81,8 @@ struct Struct_ov024_021e80e4_3 {
     char unknown_18_[2];
     unsigned short unknown_1a_;
     unsigned short unknown_1c_;
-    unsigned short unknown_1e_;
-    unsigned short unknown_20_;
+    unsigned short partyDeathMessageId_1e_;
+    unsigned short enemyDeathMessageId_20_;
 };
 
 struct Struct_ov024_021e80e4_4 {
@@ -156,7 +156,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         int var17 = 1;
         if (arg2->unknown_18_.unknown_0_5_ == 1) {
             var17 = 0;
-            for (var16 = var14->unknown_0_; var16 != 0; var16 = var16->unknown_20_) {
+            for (var16 = var14->unknown_0_; var16 != 0; var16 = var16->pNext_20_) {
                 if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
                     if (IN_RANGE_021e80e4(var15)) {
                         var9 = 0;
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
                     var17 = 1;
                 }
             }
-            for (var16 = var14->unknown_8_; var16 != 0; var16 = var16->unknown_20_) {
+            for (var16 = var14->unknown_8_; var16 != 0; var16 = var16->pNext_20_) {
                 if (HasActionResultFlag_ov000_0215fd90(var16, 0xd) != 0) {
                     if (IN_RANGE_021e80e4(var15)) {
                         var7++;
@@ -309,8 +309,8 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
             int var35 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var34);
             if (IN_RANGE_021e80e4(var35) && var20 == 0) continue;
             if (!IN_RANGE_021e80e4(var35) && var21 == 0) continue;
-            for (struct Struct_ov024_021e80e4_11* var36 = var34->unknown_0_; var36 != 0; var36 = var36->unknown_20_) {
-                for (struct Struct_ov024_021e80e4_10* var37 = var36->unknown_8_; var37 != 0; var37 = var37->unknown_4_) {
+            for (struct Struct_ov024_021e80e4_11* var36 = var34->unknown_0_; var36 != 0; var36 = var36->pNext_20_) {
+                for (struct Struct_ov024_021e80e4_10* var37 = var36->pFirstMessage_8_; var37 != 0; var37 = var37->unknown_4_) {
                     if (var37->unknown_0_ == 0x96 || var37->unknown_0_ == 0x255 || var37->unknown_0_ == 0x97 || var37->unknown_0_ == 0x1b9 || var37->unknown_0_ == 0x24d || var37->unknown_0_ == 0x2b) {
                         var37->unknown_0_ = 0;
                     }
@@ -337,7 +337,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     } else {
         struct Struct_ov024_021e80e4* var41 = arg1->pFirstTarget_14_;
         struct Struct_ov024_021e80e4_11* var42 = var41->unknown_0_;
-        if (!(var42 != 0 && var42->unknown_8_ != 0 && var24 == 0)) {
+        if (!(var42 != 0 && var42->pFirstMessage_8_ != 0 && var24 == 0)) {
             if (arg1->targetCount_9_ > 1) {
                 if (var11 > 0) {
                     arg1->unknown_1a_ = var24;
@@ -364,7 +364,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     } else {
         struct Struct_ov024_021e80e4* var43 = arg1->pFirstTarget_14_;
         struct Struct_ov024_021e80e4_11* var44 = var43->unknown_0_;
-        if (!(var44 != 0 && var44->unknown_8_ != 0 && var22 == 0)) {
+        if (!(var44 != 0 && var44->pFirstMessage_8_ != 0 && var22 == 0)) {
             if (arg1->targetCount_9_ > 1) {
                 if (var12 > 0) {
                     arg1->unknown_1c_ = var22;
@@ -408,10 +408,10 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     }
 
     if (arg3 == 0) return;
-    arg1->unknown_1e_ = var38->unknown_28_.unknown_0_0_;
-    arg1->unknown_20_ = var39->unknown_28_.unknown_1_2_;
+    arg1->partyDeathMessageId_1e_ = var38->unknown_28_.unknown_0_0_;
+    arg1->enemyDeathMessageId_20_ = var39->unknown_28_.unknown_1_2_;
     if (arg4 == 0 && arg0->unknown_77_ == 0) return;
     if (var39->unknown_28_.unknown_0_0_ != 0) {
-        if (var39->unknown_28_.unknown_1_2_ == 0) arg1->unknown_20_ = 9;
+        if (var39->unknown_28_.unknown_1_2_ == 0) arg1->enemyDeathMessageId_20_ = 9;
     }
 }

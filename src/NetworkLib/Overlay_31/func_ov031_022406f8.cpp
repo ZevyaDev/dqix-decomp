@@ -7,7 +7,7 @@ struct Struct_ov031_022406f8_2 {
 struct Struct_ov031_022406f8 {
     int headerLength_0_;
     unsigned char unknown_4_[24];
-    Struct_ov031_022406f8_2* unknown_1c_;
+    Struct_ov031_022406f8_2* pFirstBlock_1c_;
     unsigned char unknown_20_[1024];
 };
 extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, unsigned int length);
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov031_022406f8(Struct_ov031_022406f8* arg0, unsigned cha
                 int var2 = var1 >> 9;
                 arg2 = var1 & 511;
                 int var3 = var2 - 1;
-                Struct_ov031_022406f8_2* var4 = arg0->unknown_1c_;
+                Struct_ov031_022406f8_2* var4 = arg0->pFirstBlock_1c_;
                 if (var2 != 0) {
                     do {
                         var4 = var4->unknown_0_;

@@ -34,7 +34,7 @@ struct Struct_ov024_021db7c0_2 {
 
 struct Struct_ov024_021db7c0_3 {
     char unknown_0_[0x30];
-    short unknown_30_;
+    short stages_30_;
 };
 
 static inline int inline_ov000_02169850(int arg0) {
@@ -48,7 +48,7 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
     unsigned long long var1 = 0;
     int var2 = 0;
     int var3 = 0;
-    int var4 = arg3->unknown_30_;
+    int var4 = arg3->stages_30_;
     int var5 = 0;
     if (var4 < -2) var4 = -2;
     if (var4 > 2) var4 = 2;

@@ -14,7 +14,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 
 struct Struct_ov001_021658b8_14 {
-	SafeAllocator* unknown_0_;
+	SafeAllocator* pAllocator_0_;
 	char unknown_4_[0x4b4 - 4];
 	void* pSaveProgress_4b4_;
 	void* pScratchBuffer_4b8_;
@@ -23,7 +23,7 @@ extern Struct_ov001_021658b8_14 data_ov001_021658b8;
 
 // USA: func_ov001_02163008
 extern "C" ARM int func_ov001_02163008(void) {
-	SafeAllocator* var0 = data_ov001_021658b8.unknown_0_;
+	SafeAllocator* var0 = data_ov001_021658b8.pAllocator_0_;
 	void* var1 = var0->Allocate(8);
 	data_ov001_021658b8.pSaveProgress_4b4_ = var1;
 	ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4*)var1);

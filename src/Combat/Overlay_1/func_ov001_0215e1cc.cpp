@@ -10,7 +10,7 @@ extern "C" void LoadEventMessageTable_ov001_021537b0(void* messageTable, int all
 extern const char gDataPathFormat_ov001_02165745[];
 
 struct Struct_ov001_021658b8_7 {
-    int unknown_0_;
+    int pAllocator_0_;
     char unknown_4_[0x8c - 0x4];
     unsigned char unknown_8c_;
 };
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov001_0215e1cc(void* arg0) {
             return 0;
         }
     }
-    LoadEventMessageTable_ov001_021537b0(&gEventMessageTable_ov001_021658d8, data_ov001_021658b8.unknown_0_, var1, var2);
+    LoadEventMessageTable_ov001_021537b0(&gEventMessageTable_ov001_021658d8, data_ov001_021658b8.pAllocator_0_, var1, var2);
     if (var3 != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }

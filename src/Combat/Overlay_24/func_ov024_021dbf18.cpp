@@ -12,7 +12,7 @@ struct Struct_ov024_021dbf18 {
 struct Struct_ov024_021dbf18_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021dbf18_3 { char unknown_0_[0x1c]; struct Struct_ov024_021dbf18_2 unknown_1c_; };
 struct Struct_ov024_021dbf18_4 { char unknown_0_[0xc]; struct Struct_ov024_021dbf18_3* pTarget_c_; void* pBattle_10_; int successCount_14_; };
-struct Struct_ov024_021dbf18_5 { char unknown_0_[0x20]; struct Struct_ov024_021dbf18 unknown_20_; struct Struct_ov024_021dbf18 unknown_24_; };
+struct Struct_ov024_021dbf18_5 { char unknown_0_[0x20]; struct Struct_ov024_021dbf18 unknown_20_; struct Struct_ov024_021dbf18 resultMessageIds_24_; };
 struct Struct_ov024_021dbf18_6 { char unknown_0_[0x3b]; unsigned char unknown_3b_0_ : 1; unsigned char unknown_3b_1_ : 7; };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dbf18_4* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dbf18_5* action, int amount);
@@ -53,7 +53,7 @@ extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf
 		var1 = 0x173;
 	}
 	if (!var2) {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.unknown_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
 	}
 	void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var4) return 0;

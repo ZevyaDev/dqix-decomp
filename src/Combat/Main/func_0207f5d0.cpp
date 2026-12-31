@@ -24,9 +24,9 @@ struct Struct_0207f158 {
 };
 
 struct Struct_0207f158_2 {
-    struct Struct_0207f158* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    struct Struct_0207f158* pEntries_0_;
+    short count_4_;
+    short capacity_6_;
 };
 
 // USA: AppendMenuLayoutTextEntry_0207f5d0
@@ -34,12 +34,12 @@ extern "C" ARM void AppendMenuLayoutTextEntry_0207f5d0(struct Struct_0207f158_2*
     struct Struct_0207f158* var0;
     struct Struct_0207f158* var1;
     short var2;
-    var0 = textEntries->unknown_0_;
+    var0 = textEntries->pEntries_0_;
     if (var0 == NULL) {
         return;
     }
-    var2 = textEntries->unknown_4_;
-    if (textEntries->unknown_6_ <= var2) {
+    var2 = textEntries->count_4_;
+    if (textEntries->capacity_6_ <= var2) {
         return;
     }
     var1 = &var0[var2];
@@ -63,5 +63,5 @@ extern "C" ARM void AppendMenuLayoutTextEntry_0207f5d0(struct Struct_0207f158_2*
     var1->wrapWidth_2b_ = entry->wrapWidth_2b_;
     var1->lineHeight_2c_ = entry->lineHeight_2c_;
     var1->unknown_2d_ = entry->unknown_2d_;
-    textEntries->unknown_4_++;
+    textEntries->count_4_++;
 }

@@ -318,17 +318,17 @@ enum { Enum_02044420_65312 = 0xff22 };
 
 struct Struct_02067b28 {
     char unknown_0_[0x18];
-    unsigned short* unknown_4c_;
-    unsigned short* unknown_50_;
-    void* unknown_54_;
+    unsigned short* pGlyphCodes_4c_;
+    unsigned short* pGlyphText_50_;
+    void* pPageStart_54_;
     void* unknown_58_;
     char unknown_5c_[0x10];
-    unsigned int unknown_6c_;
-    unsigned int unknown_70_;
+    unsigned int glyphCodeCount_6c_;
+    unsigned int textCodeCount_70_;
     char unknown_74_[0x7c4];
     short unknown_934_, unknown_936_;
     char unknown_938_[0x7c];
-    unsigned int unknown_9b4_;
+    unsigned int usedGlyphSlotCount_9b4_;
     char unknown_9b8_[0xe00];
     unsigned char unknown_17b8_[0x80];
     char unknown_1838_[0x4a];
@@ -481,19 +481,19 @@ enum { Enum_0206aa28_20 = 0x14, Enum_0206aa28_80 = 0x1c, Enum_0206aa28_84 = 0x20
 
 struct MessageWindow_0206b104 {
  char unknown_0_[0x18]; unsigned short* pGlyphCodes_4c_; int unknown_1c_; int unknown_20_; int unknown_24_;
- char unknown_28_[0x10]; int glyphCodeCount_6c_; int textCodeCount_70_; union { int firstShownCodeIndex_74_; int unknown_88_; }; int typingPosition_78_;
+ char unknown_28_[0x10]; int glyphCodeCount_6c_; int textCodeCount_70_; union { int firstShownCodeIndex_74_; int firstReleasedCodeIndex_88_; }; int typingPosition_78_;
 };
 
 enum { Enum_0206b224_76 = 0x18, Enum_0206b224_640 = 0x140 };
 
 struct Struct_0206b224 {
     char unknown_0_[Enum_0206b224_76];
-    void* unknown_4c_;
-    void* unknown_50_;
-    void* unknown_54_;
-    unsigned char* unknown_58_;
+    void* pGlyphCodes_4c_;
+    void* pGlyphText_50_;
+    void* pPageStart_54_;
+    unsigned char* pPageBreak_58_;
     char unknown_5c_[4];
-    void* unknown_60_;
+    void* pFirstTextBuffer_60_;
 };
 
 struct Struct_0206cc50 {
@@ -1938,26 +1938,26 @@ extern "C" ARM int func_020694a0(void* arg0, unsigned int arg1) {
 }
 
 extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
-    if (!arg0->unknown_54_ | !arg0->unknown_58_) return;
-    if (arg0->unknown_70_ <= arg0->unknown_6c_) return;
+    if (!arg0->pPageStart_54_ | !arg0->unknown_58_) return;
+    if (arg0->textCodeCount_70_ <= arg0->glyphCodeCount_6c_) return;
     char var0[3] = {0};
-    while (arg0->unknown_6c_ < arg0->unknown_70_) {
+    while (arg0->glyphCodeCount_6c_ < arg0->textCodeCount_70_) {
         unsigned short var1;
         unsigned short* var2;
         unsigned short* var3;
         int var4;
-        var2 = arg0->unknown_50_ + arg0->unknown_6c_;
+        var2 = arg0->pGlyphText_50_ + arg0->glyphCodeCount_6c_;
         var1 = *var2;
         var4 = arg0->unknown_19dc_;
-        var3 = arg0->unknown_4c_ + arg0->unknown_6c_;
+        var3 = arg0->pGlyphCodes_4c_ + arg0->glyphCodeCount_6c_;
         if (func_02069430(arg0, var1)) {
             if (var1 == 0xff37) arg0->unknown_17f2_ = 1;
             else if (var1 == 0xff38) arg0->unknown_17f2_ = 0;
             *var3 = var1;
-            ++arg0->unknown_6c_;
+            ++arg0->glyphCodeCount_6c_;
             int var5 = func_02069444(arg0, var1);
             memcpy(var3 + 1, var2 + 1, var5 * 2);
-            arg0->unknown_6c_ += var5;
+            arg0->glyphCodeCount_6c_ += var5;
             continue;
         }
         memcpy(var0, var2, 2);
@@ -1985,8 +1985,8 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
                 unsigned short var9 = func_02046530(arg0, (unsigned short*)var0, var7, var4);
                 if (!arg0->unknown_19c2_) arg0->unknown_1882_[arg0->unknown_1942_] = var9;
                 *var3 = var9;
-                ++arg0->unknown_6c_;
-                arg0->unknown_9b4_ = (arg0->unknown_9b4_ + 1) & 0x7f;
+                ++arg0->glyphCodeCount_6c_;
+                arg0->usedGlyphSlotCount_9b4_ = (arg0->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
             unsigned short var10 = var8;
@@ -2005,7 +2005,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             }
             *var3 = 0xff19;
         }
-        ++arg0->unknown_6c_;
+        ++arg0->glyphCodeCount_6c_;
     }
     if (!arg0->unknown_19c2_) {
         ++arg0->unknown_1942_;
@@ -3420,7 +3420,7 @@ extern "C" ARM void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b
     if ((window->unknown_20_ == 0) | (window->unknown_24_ == 0)) return;
     if (window->glyphCodeCount_6c_ == 0) return;
     unsigned short* code;
-    unsigned int i = window->unknown_88_;
+    unsigned int i = window->firstReleasedCodeIndex_88_;
     for (; i < window->glyphCodeCount_6c_; i++) {
         code = window->pGlyphCodes_4c_ + i;
         if (func_02069430(window, *code)) {
@@ -3453,13 +3453,13 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
 
 extern "C" ARM void func_0206cba0(struct Struct_0206b224* arg0) {
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-    memset(arg0->unknown_4c_, 0, Enum_0206b224_640);
-    memset(arg0->unknown_50_, 0, Enum_0206b224_640);
+    memset(arg0->pGlyphCodes_4c_, 0, Enum_0206b224_640);
+    memset(arg0->pGlyphText_50_, 0, Enum_0206b224_640);
 
     int var0 = 2;
-    unsigned char* var1 = arg0->unknown_58_;
-    arg0->unknown_54_ = var1 + var0;
-    arg0->unknown_58_ = var1 + var0;
+    unsigned char* var1 = arg0->pPageBreak_58_;
+    arg0->pPageStart_54_ = var1 + var0;
+    arg0->pPageBreak_58_ = var1 + var0;
 
     CopyMessagePage_0206aa28((char*)arg0);
 }

@@ -4,13 +4,13 @@ struct Struct_ov031_0221c4bc {
     unsigned int unknown_0_;
     unsigned short unknown_4_;
     unsigned char unknown_6_[256];
-    short unknown_106_;
-    short unknown_108_;
-    short unknown_10a_;
-    short unknown_10c_;
-    short unknown_10e_;
+    short connectAttemptLimit_106_;
+    short connectRetryDelay_108_;
+    short messageAttemptLimit_10a_;
+    short messageRetryDelay_10c_;
+    short replyTimeout_10e_;
     unsigned char unknown_110_[6];
-    unsigned char unknown_116_;
+    unsigned char resultCode_116_;
 };
 struct Struct_ov031_0224e6e0_2 {
     unsigned char unknown_0_[0x14];
@@ -38,10 +38,10 @@ static inline void* inline_ov031_0221c4bc(int arg0) {
 // USA: func_ov031_0221c4bc
 extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
     int var0;
-    if (arg0->unknown_106_ == 0 || arg0->unknown_106_ < -1 ||
-        arg0->unknown_108_ < -1 || arg0->unknown_10a_ == 0 ||
-        arg0->unknown_10a_ < -1 || arg0->unknown_10c_ < -1 ||
-        arg0->unknown_10e_ < -1 || arg0->unknown_4_ == 0 ||
+    if (arg0->connectAttemptLimit_106_ == 0 || arg0->connectAttemptLimit_106_ < -1 ||
+        arg0->connectRetryDelay_108_ < -1 || arg0->messageAttemptLimit_10a_ == 0 ||
+        arg0->messageAttemptLimit_10a_ < -1 || arg0->messageRetryDelay_10c_ < -1 ||
+        arg0->replyTimeout_10e_ < -1 || arg0->unknown_4_ == 0 ||
         arg0->unknown_4_ > 256 || arg0->unknown_6_[arg0->unknown_4_ - 1] != 0)
         var0 = -1;
     else
@@ -49,13 +49,13 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
     if (gAOSSAllocatorProcs_ov031_0224f4c0 == 0 || data_ov031_0224f4cc == 0)
         var0 = -1;
     if (var0 == -1) {
-        arg0->unknown_116_ = 15;
+        arg0->resultCode_116_ = 15;
         func_ov031_0221cfdc();
         return -1;
     }
     gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ = inline_ov031_0221c4bc(0x5f8);
     if (gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ == 0) {
-        arg0->unknown_116_ = 15;
+        arg0->resultCode_116_ = 15;
         func_ov031_0221cfdc();
         return -1;
     }

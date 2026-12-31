@@ -191,9 +191,9 @@ extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15* npc, int x, int 
 struct Struct_0203cda8;
 struct Struct_0203d028_16 {
     char unknown_0_[0x14];
-    struct Struct_0203cda8* unknown_14_;
-    unsigned char* unknown_18_;
-    unsigned char* unknown_1c_;
+    struct Struct_0203cda8* pSprite_14_;
+    unsigned char* pModelObject_18_;
+    unsigned char* pGameObject_1c_;
 };
 extern "C" void func_0204085c(struct Struct_0203d028_16* arg0, int arg1, int arg2, int arg3);
 
@@ -201,13 +201,13 @@ struct Struct_0203cec4;
 struct Struct_02037d88_8;
 struct Struct_02040540 { char unknown_0_[0xc]; unsigned int unknown_c_; };
 struct Struct_0203d028_17 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     unsigned int unknown_4_;
     unsigned int unknown_8_;
     struct Struct_02040540* unknown_c_;
     unsigned int unknown_10_;
-    struct Struct_0203cec4* unknown_14_;
-    struct Struct_02037d88_8* unknown_18_;
+    struct Struct_0203cec4* pSprite_14_;
+    struct Struct_02037d88_8* pModelObject_18_;
 };
 extern "C" void func_02040540(struct Struct_0203d028_17* arg0);
 
@@ -254,9 +254,9 @@ struct Struct_02040bfc_2 { char unknown_0_[0xc8]; int unknown_c8_; };
 struct Struct_02040bfc_3 { char unknown_0_[0x2ec]; int unknown_2ec_; };
 struct Struct_0203d028_22 {
     char unknown_0_[0x14];
-    struct Struct_02040bfc* unknown_14_;
-    struct Struct_02040bfc_2* unknown_18_;
-    struct Struct_02040bfc_3* unknown_1c_;
+    struct Struct_02040bfc* pSprite_14_;
+    struct Struct_02040bfc_2* pModelObject_18_;
+    struct Struct_02040bfc_3* pGameObject_1c_;
 };
 extern "C" void func_02040bfc(struct Struct_0203d028_22* arg0, int arg1);
 

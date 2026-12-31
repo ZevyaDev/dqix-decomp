@@ -11,7 +11,7 @@ struct Struct_ov024_021da9e0_3 {
     unsigned char unknown_0_4_ : 1;
     unsigned char unknown_0_5_ : 1;
     unsigned char unknown_0_6_ : 1;
-    unsigned char unknown_0_7_ : 1;
+    unsigned char isCriticalHit_0_7_ : 1;
 };
 
 struct Struct_ov024_021da9e0_5 { unsigned int unknown_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
@@ -30,17 +30,17 @@ struct Struct_ov024_021da9e0_8 {
 struct Struct_ov024_021da9e0_9 { int unknown_0_; struct Struct_ov024_021da9e0_9* unknown_4_; };
 
 struct Struct_ov024_021da9e0_10 {
-    unsigned long long unknown_0_;
-    struct Struct_ov024_021da9e0_9* unknown_8_;
+    unsigned long long resultFlags_0_;
+    struct Struct_ov024_021da9e0_9* pMessages_8_;
     char unknown_c_[0xa];
     unsigned short unknown_16_;
     char unknown_18_[7];
-    unsigned char unknown_1f_;
-    struct Struct_ov024_021da9e0_10* unknown_20_;
+    unsigned char messageCount_1f_;
+    struct Struct_ov024_021da9e0_10* pNext_20_;
 };
 
 struct Struct_ov024_021da9e0 {
-    struct Struct_ov024_021da9e0_10* unknown_0_[3];
+    struct Struct_ov024_021da9e0_10* pResults_0_[3];
     char unknown_c_[0xc];
     unsigned char unknown_18_[3];
     char unknown_1b_;
@@ -133,14 +133,14 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
             }
             if (var7 && GetLatestTargetCombatantIndex_ov000_0215ffa0(var7) == arg2) {
                 for (int var8 = 1; var8 <= 2; var8++) {
-                    struct Struct_ov024_021da9e0_10* var9 = var7->unknown_0_[var8];
+                    struct Struct_ov024_021da9e0_10* var9 = var7->pResults_0_[var8];
                     if (!var9) continue;
-                    struct Struct_ov024_021da9e0_10** var10 = &var7->unknown_0_[var8];
+                    struct Struct_ov024_021da9e0_10** var10 = &var7->pResults_0_[var8];
                     struct Struct_ov024_021da9e0_10* var11 = 0;
                     if (arg0->pTarget_c_->unknown_18_[1] != 0)
                         var11 = (struct Struct_ov024_021da9e0_10*)GetTargetResult_ov000_0215fff4(arg0->pTarget_c_, arg0->pTarget_c_->unknown_18_[1] - 1, 1);
                     while (var9) {
-                        struct Struct_ov024_021da9e0_9* var12 = var9->unknown_8_;
+                        struct Struct_ov024_021da9e0_9* var12 = var9->pMessages_8_;
                         if (var12) {
                             if (!var11) {
                                 var11 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
@@ -149,19 +149,19 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
                                 AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_, var11, 1);
                                 ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
                             }
-                            struct Struct_ov024_021da9e0_9** var13 = &var11->unknown_8_;
+                            struct Struct_ov024_021da9e0_9** var13 = &var11->pMessages_8_;
                             while (*var13) var13 = &(*var13)->unknown_4_;
                             *var13 = var12;
-                            var11->unknown_1f_ += var9->unknown_1f_;
-                            var9->unknown_8_ = 0;
-                            var9->unknown_1f_ = 0;
-                            if (var9->unknown_0_ == 0 && var9->unknown_16_ == 0) {
-                                *var10 = var9->unknown_20_;
+                            var11->messageCount_1f_ += var9->messageCount_1f_;
+                            var9->pMessages_8_ = 0;
+                            var9->messageCount_1f_ = 0;
+                            if (var9->resultFlags_0_ == 0 && var9->unknown_16_ == 0) {
+                                *var10 = var9->pNext_20_;
                                 var7->unknown_18_[var8]--;
                             }
-                            var10 = &var9->unknown_20_;
+                            var10 = &var9->pNext_20_;
                         }
-                        var9 = var9->unknown_20_;
+                        var9 = var9->pNext_20_;
                     }
                 }
                 arg0->pRecordedTargets_48_[var6] = 0;
@@ -192,15 +192,15 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
                     var18 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), 1);
             }
         }
-        var17 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, arg1, arg2, arg4, &var14, var18, arg0->pTarget_c_->unknown_1c_.unknown_0_7_ != 0, 0);
+        var17 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, arg1, arg2, arg4, &var14, var18, arg0->pTarget_c_->unknown_1c_.isCriticalHit_0_7_ != 0, 0);
     }
     if (arg4 > 0) arg0->successCount_14_++;
     else SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var14, 4);
     if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 2) || IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0xd)) {
         *arg5 |= 2;
-        arg0->pTarget_c_->unknown_0_[1] = 0;
+        arg0->pTarget_c_->pResults_0_[1] = 0;
         arg0->pTarget_c_->unknown_18_[1] = 0;
-        arg0->pTarget_c_->unknown_0_[2] = 0;
+        arg0->pTarget_c_->pResults_0_[2] = 0;
         arg0->pTarget_c_->unknown_18_[2] = 0;
         if (arg0->pCurrentAction_4_ && IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 2) && arg3->idWord_4_.unknown_0_0_ != 0x61) {
             if (inline_ov024_021da9e0(arg2))
@@ -242,9 +242,9 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
             else
                 AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->unknown_28_.unknown_1_2_);
             *arg5 |= 2;
-            arg0->pTarget_c_->unknown_0_[1] = 0;
+            arg0->pTarget_c_->pResults_0_[1] = 0;
             arg0->pTarget_c_->unknown_18_[1] = 0;
-            arg0->pTarget_c_->unknown_0_[2] = 0;
+            arg0->pTarget_c_->pResults_0_[2] = 0;
             arg0->pTarget_c_->unknown_18_[2] = 0;
         }
     }
@@ -262,6 +262,6 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
         AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, 0xc8);
         arg0->unknown_6e_ = 1;
     }
-    SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var16, var0, arg4, var17, inline_ov024_021da9e0_3(var0), var14.unknown1_0_, arg0->pTarget_c_->unknown_1c_.unknown_0_7_ != 0);
+    SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var16, var0, arg4, var17, inline_ov024_021da9e0_3(var0), var14.unknown1_0_, arg0->pTarget_c_->unknown_1c_.isCriticalHit_0_7_ != 0);
     return var16;
 }

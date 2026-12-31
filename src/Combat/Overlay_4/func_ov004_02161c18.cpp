@@ -28,10 +28,10 @@ struct Struct_ov004_02161c18 {
 };
 
 struct Struct_ov004_02170b90_3 {
-    struct Struct_ov004_02161c18 unknown_0_[26];
-    unsigned char unknown_23c_;
+    struct Struct_ov004_02161c18 skillSets_0_[26];
+    unsigned char nextDisplayOrderIndex_23c_;
     unsigned char unknown_23d_[2];
-    unsigned char unknown_23f_;
+    unsigned char pageCount_23f_;
 };
 
 class Struct_ov004_02161c18_2 {
@@ -107,7 +107,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         if (var9 != 0) var9->unknown_c_ |= 4;
     }
 
-    if (data_ov004_02170b90.unknown_23f_ != 0) {
+    if (data_ov004_02170b90.pageCount_23f_ != 0) {
         for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x3a);
         for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x11e);
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
@@ -121,15 +121,15 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
 #endif
 
         var14 = &data_ov004_02170b90;
-        if (var14->unknown_23f_ <= 1) var14->unknown_23c_ = 0;
-        var12 = var14->unknown_23c_;
+        if (var14->pageCount_23f_ <= 1) var14->nextDisplayOrderIndex_23c_ = 0;
+        var12 = var14->nextDisplayOrderIndex_23c_;
         if (var12 >= 26) var12 = 0;
         var4 = 0;
         __clear(var13, 2);
         var10 = 0;
         for (var6 = var12; var6 < 26; var6++) {
             var11 = gSkillSetDisplayOrder_ov004_0216fe90[var6];
-            var15 = &var14->unknown_0_[var11 - 1];
+            var15 = &var14->skillSets_0_[var11 - 1];
             if (!var15->unknown_15_) continue;
             {
                 int var16;
@@ -174,13 +174,13 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         if (var10) {
             int var19 = 0;
             for (; var12 < 26; var12++) {
-                if (var14->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var12] - 1].unknown_15_) {
+                if (var14->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var12] - 1].unknown_15_) {
                     var19 = 1;
                     break;
                 }
             }
             if (!var19) var12 = 26;
-            var14->unknown_23c_ = var12;
+            var14->nextDisplayOrderIndex_23c_ = var12;
         }
         if (var13[0] == 0 && var13[1] == 0) var3 = 1;
     } else {

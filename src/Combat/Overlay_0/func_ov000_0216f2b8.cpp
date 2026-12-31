@@ -6,9 +6,9 @@ struct Struct_ov000_0216f2b8 {
     unsigned char unknown_0_[4];
     Vector3fix eye_4_;
     unsigned char unknown_10_[0x220 - 0x10];
-    unsigned char unknown_220_;
+    unsigned char shotMode_220_;
     unsigned char unknown_221_[0x258 - 0x221];
-    fix32_t unknown_258_;
+    fix32_t minEyeHeight_258_;
     unsigned char unknown_25c_[4];
     unsigned char unknown_260_;
 };
@@ -18,7 +18,7 @@ extern "C" void SetCameraOrbitFromEye_0202eab8(struct Struct_ov000_0216f2b8* cam
 
 // USA: func_ov000_0216f2b8
 extern "C" ARM void func_ov000_0216f2b8(struct Struct_ov000_0216f2b8* arg0) {
-    if (arg0->unknown_220_ == 3) {
+    if (arg0->shotMode_220_ == 3) {
         return;
     }
     Vector3fix var0 = arg0->eye_4_;
@@ -34,11 +34,11 @@ extern "C" ARM void func_ov000_0216f2b8(struct Struct_ov000_0216f2b8* arg0) {
         var0.z = var4.z;
         var2 = true;
     }
-    var3 = FIX32_MULTIPLY(var3 - arg0->unknown_258_, 0x333);
-    arg0->unknown_258_ += var3;
+    var3 = FIX32_MULTIPLY(var3 - arg0->minEyeHeight_258_, 0x333);
+    arg0->minEyeHeight_258_ += var3;
     if (arg0->unknown_260_) {
-        if (var0.y < arg0->unknown_258_) {
-            var0.y = arg0->unknown_258_;
+        if (var0.y < arg0->minEyeHeight_258_) {
+            var0.y = arg0->minEyeHeight_258_;
             var2 = true;
         }
     }

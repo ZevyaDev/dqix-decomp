@@ -10,7 +10,7 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 
 struct Struct_ov024_021db5ec {
     char unknown_0_[0x30];
-    short unknown_30_;
+    short stages_30_;
 };
 struct Struct_ov024_021db5ec_2 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
 struct Struct_ov024_021db5ec_3 {
@@ -36,7 +36,7 @@ extern "C" ARM void* ApplyAttackBuffEffect_ov024_021db5ec(struct Struct_ov024_02
     unsigned long long var1 = 0;
     bool var2 = false;
     int var3 = 0;
-    int var4 = arg3->unknown_30_;
+    int var4 = arg3->stages_30_;
     int var5 = 0;
     if (var4 < -2) var4 = -2;
     if (var4 > 2) var4 = 2;

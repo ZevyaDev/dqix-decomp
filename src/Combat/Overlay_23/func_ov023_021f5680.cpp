@@ -17,7 +17,7 @@ struct Struct_ov023_021f5680_2 {
 };
 
 struct Struct_ov023_021fff08_3 {
-    unsigned char unknown_0_;
+    unsigned char pickedEntryCount_0_;
     char unknown_1_[1];
     unsigned char unknown_2_;
     unsigned char unknown_3_;
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov023_021f5680(struct Struct_0201c1c8* arg0) {
     int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
     int var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     int var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    for (int var4 = 0; var4 < data_ov023_021fff08.unknown_0_; var4++) {
+    for (int var4 = 0; var4 < data_ov023_021fff08.pickedEntryCount_0_; var4++) {
         if (data_ov023_021fff08.unknown_3_ == data_ov023_021fff1c[var4]) {
             struct Random* var5 = GetBTRandom();
             data_ov023_021fff08.pDqvcBlock_c_[var4].unknown_4_ = (short)var0;

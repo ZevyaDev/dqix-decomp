@@ -6,7 +6,7 @@ struct Struct_ov031_02224f20 {
 };
 struct Struct_ov031_02248a0c {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short y_2_;
 };
 extern Struct_ov031_02224f20* gKeyboard_ov031_02250bfc;
 extern const Struct_ov031_02248a0c gKeyboardKeyPositions_ov031_02248a0c[];
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_02224f20(int arg0) {
     int var3 = 0;
     gKeyboard_ov031_02250bfc->characterSet_11d_ = arg0;
     do {
-        SetKeyboardRowY_ov031_02224ca4(arg0, var0, inline_ov031_02224f20(var3)->unknown_2_);
+        SetKeyboardRowY_ov031_02224ca4(arg0, var0, inline_ov031_02224f20(var3)->y_2_);
         ++var0;
         var3 += 12;
     } while (var0 < 4);

@@ -39,7 +39,7 @@ struct Struct_ov023_021f5e70_4
 
 struct Struct_ov023_021fff08_12
 {
-    unsigned char unknown_0_;
+    unsigned char pickedEntryCount_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
@@ -103,10 +103,10 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
         var5->unknown_4_[var2].unknown_0_ = -1;
         data_ov023_021fff1c[var2] = 0xff;
     }
-    data_ov023_021fff08.unknown_0_ = data_ov023_021fff08.unknown_3_;
-    if (data_ov023_021fff08.unknown_0_ > 6)
-        data_ov023_021fff08.unknown_0_ = 6;
-    for (var2 = 0; var2 < data_ov023_021fff08.unknown_0_; var2++)
+    data_ov023_021fff08.pickedEntryCount_0_ = data_ov023_021fff08.unknown_3_;
+    if (data_ov023_021fff08.pickedEntryCount_0_ > 6)
+        data_ov023_021fff08.pickedEntryCount_0_ = 6;
+    for (var2 = 0; var2 < data_ov023_021fff08.pickedEntryCount_0_; var2++)
     {
         short var7 = rand() % data_ov023_021fff08.unknown_3_;
         int var8;

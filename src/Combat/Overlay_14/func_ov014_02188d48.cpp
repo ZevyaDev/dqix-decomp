@@ -29,10 +29,10 @@ struct Struct_ov014_02188d48_2 {
 };
 
 struct Struct_ov014_02188d48_3 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short groupCount_0_;
+    unsigned short entryCount_2_;
+    unsigned short zoneIdCount_4_;
+    unsigned short stringCount_6_;
     unsigned int unknown_8_0_ : 31;
     unsigned int unknown_b_7_ : 1;
     Struct_ov014_02188d48* pData_c_;
@@ -116,9 +116,9 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var6 = func_0206dfb0((int)var5, (unsigned char*)(var5 + 0x8c), 0x79d) != false;
             var7 = GetZone3D_02012fe4();
 
-            var8 = (Struct_ov014_02188d48_2*)(var2.pData_c_ + var2.unknown_0_);
-            var9 = (unsigned short*)(var8 + var2.unknown_2_);
-            var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.unknown_4_) - (char*)var2.pData_c_ + 3) & ~3));
+            var8 = (Struct_ov014_02188d48_2*)(var2.pData_c_ + var2.groupCount_0_);
+            var9 = (unsigned short*)(var8 + var2.entryCount_2_);
+            var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.zoneIdCount_4_) - (char*)var2.pData_c_ + 3) & ~3));
             var11 = var4->unknown_3_4_;
             var13 = var8 + var4->unknown_2_0_;
             var12 = 0;
@@ -126,10 +126,10 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             for (int var17 = 0; var17 < var11; var17++, var14++)
                 var12 += var14->unknown_3_4_;
 
-            var15.unknown_0_ = 1;
-            var15.unknown_2_ = var11;
-            var15.unknown_4_ = var12;
-            var15.unknown_6_ = var11;
+            var15.groupCount_0_ = 1;
+            var15.entryCount_2_ = var11;
+            var15.zoneIdCount_4_ = var12;
+            var15.stringCount_6_ = var11;
             var15.unknown_8_0_ = 0;
             var16 = (char*)arg1->Allocate(func_ov014_0218934c(&var15));
             var15.pData_c_ = (Struct_ov014_02188d48*)var16;
@@ -195,10 +195,10 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
                     }
                 } while (var26);
             } else {
-                var15.unknown_0_ = 0;
-                var15.unknown_2_ = 0;
-                var15.unknown_4_ = 0;
-                var15.unknown_6_ = 0;
+                var15.groupCount_0_ = 0;
+                var15.entryCount_2_ = 0;
+                var15.zoneIdCount_4_ = 0;
+                var15.stringCount_6_ = 0;
             }
             memcpy(arg0, &var15, sizeof(Struct_ov014_02188d48_3));
         }

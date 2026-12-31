@@ -33,7 +33,7 @@ struct TextureVRAMArea_0203d028;
 struct Struct_ov000_02166070_3 { int pName_0_; const char* pModelName_4_; };
 struct Struct_ov000_02166070_4 {
     unsigned char unknown_0_[0x14]; unsigned int soundSets_14_; unsigned char unknown_18_[0x14]; char name_2c_[1]; };
-struct Struct_020484f8_2 { Struct_ov000_02166070_3* unknown_0_; Struct_ov000_02166070_4* unknown_4_; int unknown_8_; };
+struct Struct_020484f8_2 { Struct_ov000_02166070_3* pMonsterData_0_; Struct_ov000_02166070_4* pMonsterBattleData_4_; int pFirstBACTEntry_8_; };
 
 struct Struct_ov000_02166070 {
     unsigned char unknown_0_[0x678];
@@ -128,18 +128,18 @@ extern "C" ARM void LoadEnemyModel_ov000_02166070(Struct_ov000_02166070_2* battl
     loadInfo.unknown_8_ = cmotFileSize;
     loadInfo.unknown_c_ = enemyAllocator;
     enemyModel->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, 0);
-    enemyData.unknown_4_ = FindMonsterBattleData_02070fd0(monsterBattleDataTable, monsterId);
-    enemyData.unknown_0_ = FindMonsterData_0206f4f0(monsterTable, monsterId << 16 >> 16);
-    sprintf(enemyData.unknown_4_->name_2c_, gStringFormat_020ef078, enemyData.unknown_0_->pName_0_);
+    enemyData.pMonsterBattleData_4_ = FindMonsterBattleData_02070fd0(monsterBattleDataTable, monsterId);
+    enemyData.pMonsterData_0_ = FindMonsterData_0206f4f0(monsterTable, monsterId << 16 >> 16);
+    sprintf(enemyData.pMonsterBattleData_4_->name_2c_, gStringFormat_020ef078, enemyData.pMonsterData_0_->pName_0_);
     if (modelBACTData == 0) {
-        enemyData.unknown_8_ = 0;
+        enemyData.pFirstBACTEntry_8_ = 0;
     } else {
-        ParseBACTData_ov000_0216d1c4((int)enemyAllocator, (Struct_02013fb4*)modelBACTData, modelBACTSize, &enemyData.unknown_8_);
+        ParseBACTData_ov000_0216d1c4((int)enemyAllocator, (Struct_02013fb4*)modelBACTData, modelBACTSize, &enemyData.pFirstBACTEntry_8_);
     }
     func_020484f8(enemyModel, &enemyData);
-    unsigned int soundSetToLoad = (unsigned short)enemyData.unknown_4_->soundSets_14_;
+    unsigned int soundSetToLoad = (unsigned short)enemyData.pMonsterBattleData_4_->soundSets_14_;
     unsigned int soundSet;
-    _ZN8Object3D10SetField78Et(enemyModel, (soundSet = enemyData.unknown_4_->soundSets_14_ >> 16, soundSetToLoad));
+    _ZN8Object3D10SetField78Et(enemyModel, (soundSet = enemyData.pMonsterBattleData_4_->soundSets_14_ >> 16, soundSetToLoad));
     _ZN8Object3D10SetField7aEt(enemyModel, soundSet);
     battleScene->pEnemyModels_eb8_[modelIndex] = enemyModel;
     if (monsterId == 0x13f || monsterId == 0x13d || monsterId == 0x321) {
