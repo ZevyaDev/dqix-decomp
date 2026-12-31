@@ -33,7 +33,7 @@ extern "C" void func_ov006_021536e0(Struct_ov006_021536e0*);
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4*, RepeatedKey_02081ee4_2*);
 extern "C" void ResetLayout_ov023_021e20c0(void*);
 extern "C" void ResetAlchemyRecipeList_02071be8(Struct_02071be8*);
-extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2*);
+extern "C" void ResetKrakPotItem_ov006_02157c78(Struct_ov006_02157a60_2*);
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
@@ -190,7 +190,7 @@ extern "C" ARM void InitKrakPotMenu_ov006_02157a60(KrakPotMenu_ov006_02157a60* m
     ResetAlchemyRecipeList_02071be8((Struct_02071be8*)menu->unknown_14c_);
     ((StringList*)((StringTable_0201099c_14*)menu->stringList_158_))->Reset();
     for (unsigned char i = 0; i < 4; i++)
-        func_ov006_02157c78((Struct_ov006_02157a60_2*)&menu->unknown_17c_[i]);
+        ResetKrakPotItem_ov006_02157c78((Struct_ov006_02157a60_2*)&menu->unknown_17c_[i]);
     menu->cursorFlags_350_ = 0;
     menu->loadTaskId_354_ = -1;
     menu->unknown_358_ = -1;

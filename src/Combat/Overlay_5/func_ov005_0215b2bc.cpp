@@ -18,7 +18,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 struct Struct_ov005_02156ecc_2;
 struct Struct_ov005_02156ecc;
-extern "C" void func_ov005_02157174(Struct_ov005_02156ecc*, Struct_ov005_02156ecc_2*);
+extern "C" void SetItemSpritePosition_ov005_02157174(Struct_ov005_02156ecc*, Struct_ov005_02156ecc_2*);
 
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
@@ -143,7 +143,7 @@ extern "C" ARM void UpdateEquipMenuCategorySelectMode_ov005_0215b2bc(Struct_ov00
             Struct_ov005_02156ecc_2* itemSprite = (Struct_ov005_02156ecc_2*)cell->pItemSprite_8_;
             Struct_ov005_0215b2bc iconPosition = *(Struct_ov005_0215b2bc*)((char*)itemSprite + 0x1c);
             iconPosition.y_4_ = 0x17000;
-            func_ov005_02157174((Struct_ov005_02156ecc*)itemSprite, (Struct_ov005_02156ecc_2*)&iconPosition);
+            SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)itemSprite, (Struct_ov005_02156ecc_2*)&iconPosition);
         }
     }
 }

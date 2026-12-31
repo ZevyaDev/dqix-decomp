@@ -3,5 +3,5 @@
 
 // USA: func_02028d58
 extern "C" ARM void func_02028d58(int arg0) {
-    glyphBitmapContext.unknown_4_ = arg0;
+    glyphBitmapContext.textColorIndex_4_ = arg0;
 }

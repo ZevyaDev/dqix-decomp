@@ -105,7 +105,7 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" Vector3i GetNPCPosition_020406f8(Struct_0203e8f8* outPosition);
-extern "C" Vector3i func_020407c4(Struct_0203e8f8* arg0);
+extern "C" Vector3i GetNPCRotation_020407c4(Struct_0203e8f8* outRotation);
 extern "C" void ResetGeometryEngine_020c52e8(void);
 extern "C" void ResetMatrixStacks_020c5414(void);
 extern "C" void DrawPartyMember_ov017_0218eafc(GameResources* gameResources, int memberIndex);
@@ -209,7 +209,7 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
     MapVRAMBanksToLCDC(VRAM_BANK_D);
     npc->pGameObject_1c_->EnableFlag(0x10);
     Vector3i position = GetNPCPosition_020406f8(npc);
-    Vector3i rotation = func_020407c4(npc);
+    Vector3i rotation = GetNPCRotation_020407c4(npc);
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     static const int sine = data_020e9a50[0x32];

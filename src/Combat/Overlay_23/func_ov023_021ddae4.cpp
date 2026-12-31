@@ -13,41 +13,41 @@
 
 struct Struct_ov023_021ddae4 {
     char unknown_0_[0x44];
-    SafeAllocator* unknown_44_;
+    SafeAllocator* pSpriteSetAllocator_44_;
     char unknown_48_[REGION(0x128,0x12c) - 0x48];
-    SpriteSet_0205ac40 unknown_12c_;
+    SpriteSet_0205ac40 spriteSet_12c_;
     char unknown_17d_[REGION(0x6f9,0x77d) - REGION(0x128,0x12c) - sizeof(SpriteSet_0205ac40)];
-    signed char unknown_77d_;
-    signed char unknown_77e_;
-    int unknown_780_;
+    signed char loadedSpriteSet_77d_;
+    signed char requestedSpriteSet_77e_;
+    int spriteLoadTaskId_780_;
 };
 
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
-// USA: func_ov023_021ddae4
-extern "C" ARM void func_ov023_021ddae4(void* arg0) {
-    Struct_ov023_021ddae4* var0 = (Struct_ov023_021ddae4*)arg0;
-    if (var0->unknown_780_ < 0) return;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    if (!var1->GetTaskStatus(var0->unknown_780_)) return;
-    var0->unknown_44_->Reset();
-    void* var2;
-    void* var3;
-    unsigned int var4;
-    int var5;
-    var1->GetLoadedFileByID(var0->unknown_780_, &var3, &var4);
+// USA: FinishItemInfoPanelSpriteSetLoad_ov023_021ddae4
+extern "C" ARM void FinishItemInfoPanelSpriteSetLoad_ov023_021ddae4(void* panel) {
+    Struct_ov023_021ddae4* itemInfoPanel = (Struct_ov023_021ddae4*)panel;
+    if (itemInfoPanel->spriteLoadTaskId_780_ < 0) return;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (!backgroundLoader->GetTaskStatus(itemInfoPanel->spriteLoadTaskId_780_)) return;
+    itemInfoPanel->pSpriteSetAllocator_44_->Reset();
+    void* fileName;
+    void* fileData;
+    unsigned int fileSize;
+    int entrySize;
+    backgroundLoader->GetLoadedFileByID(itemInfoPanel->spriteLoadTaskId_780_, &fileData, &fileSize);
 #if !defined(jpn)
-    if (var3 != 0 && var4 != 0)
+    if (fileData != 0 && fileSize != 0)
 #endif
     {
-        int var6 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var3));
-        for (int var7 = 0; var7 < var6; var7++) {
-            void* var8 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var3), var7, (const char**)(&var2), (unsigned int*)(&var5));
-            ((OBJSpriteSet*)(&var0->unknown_12c_))->LoadFromNitroFile((void*)(var8), var5, (SafeAllocator*)((int)var0->unknown_44_));
+        int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)fileData));
+        for (int i = 0; i < fileCount; i++) {
+            void* file = GetFileInPACByIndex((void*)((PacEntry_02020aec*)fileData), i, (const char**)(&fileName), (unsigned int*)(&entrySize));
+            ((OBJSpriteSet*)(&itemInfoPanel->spriteSet_12c_))->LoadFromNitroFile((void*)(file), entrySize, (SafeAllocator*)((int)itemInfoPanel->pSpriteSetAllocator_44_));
         }
     }
-    var0->unknown_77d_ = var0->unknown_77e_;
-    var1->RemoveTask(var0->unknown_780_);
-    var0->unknown_780_ = -1;
+    itemInfoPanel->loadedSpriteSet_77d_ = itemInfoPanel->requestedSpriteSet_77e_;
+    backgroundLoader->RemoveTask(itemInfoPanel->spriteLoadTaskId_780_);
+    itemInfoPanel->spriteLoadTaskId_780_ = -1;
 }

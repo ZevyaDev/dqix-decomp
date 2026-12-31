@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-extern "C" void func_ov017_021c17cc(void* arg0);
+extern "C" void ResetProfileSettingsTask_ov017_021c17cc(void* task);
 struct QueueNode_02046a3c;
 struct Queue_02046a3c_2;
 extern "C" void InsertAfterQueueHead_02046a3c(struct Queue_02046a3c_2* queue, struct QueueNode_02046a3c* node);
@@ -13,7 +13,7 @@ extern "C" ARM void QueueProfileSettingsTask_ov017_021c1798(GameResources* gameR
 #else
     enum { Enum_ov017_021c1798_2900 = 0xb54, Enum_ov017_021c1798_1788 = 0x6fc };
 #endif
-    func_ov017_021c17cc(*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c1798_2900));
+    ResetProfileSettingsTask_ov017_021c17cc(*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c1798_2900));
     (*(unsigned char**)((char*)gameResources + 0x3000 + Enum_ov017_021c1798_2900))[0x1d] = isOpenedFromField;
     InsertAfterQueueHead_02046a3c(*(struct Queue_02046a3c_2**)((char*)gameResources + 0x3000 + Enum_ov017_021c1798_1788),
                          *(struct QueueNode_02046a3c**)((char*)gameResources + 0x3000 + Enum_ov017_021c1798_2900));

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov001_02158d8c(void** arg0);
+extern "C" void* AllocateCameraCommand_ov001_02158d8c(void** cameraCommandPlayer);
 
 // USA: AppendCameraShakeCommand_ov001_02158e4c
 extern "C" ARM void* AppendCameraShakeCommand_ov001_02158e4c(void** cameraCommandPlayer) {
-    unsigned int* command = (unsigned int*)func_ov001_02158d8c(cameraCommandPlayer);
+    unsigned int* command = (unsigned int*)AllocateCameraCommand_ov001_02158d8c(cameraCommandPlayer);
     if (command == 0)
         return 0;
     unsigned int* lastCommand = (unsigned int*)cameraCommandPlayer[9];

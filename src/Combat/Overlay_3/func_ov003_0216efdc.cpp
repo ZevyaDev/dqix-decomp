@@ -14,7 +14,7 @@
 extern "C" char *GetMessageWindow_020421a0(void);
 extern "C" char *GetZone3D_02012fe4(void);
 extern "C" void *func_0205ec34(void);
-extern "C" void func_ov003_02170960(void *arg0, int arg1, int arg2);
+extern "C" void StartGuestListMessage_ov003_02170960(void *guestList, int stringId, int guest);
 #if defined(jpn)
 extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 #endif
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
 #if defined(jpn)
         func_ov003_021701e4(arg0, 0x1f);
 #else
-        func_ov003_02170960(arg0, 0x1f, 0);
+        StartGuestListMessage_ov003_02170960(arg0, 0x1f, 0);
 #endif
         var0->unknown_998_ = 1;
         arg0->flags_20_ |= 1;

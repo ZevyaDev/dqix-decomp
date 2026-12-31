@@ -16,7 +16,7 @@ extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc* windowManager);
 
-extern "C" void func_ov003_02170280(void* arg0);
+extern "C" void CopyGuestListTextToVRAM_ov003_02170280(void* guestList);
 extern "C" void CopyInnWindowsToVRAM_ov003_0215ca68(void* inn);
 extern "C" void func_ov003_02173f04(void* arg0);
 
@@ -43,7 +43,7 @@ extern "C" ARM void CopyInnReceptionToVRAM_ov003_0216d53c(Struct_ov003_0216d53c*
 
     if (reception->state_4_ == 4) {
         if (reception->step_6_ > 0) {
-            func_ov003_02170280((char*)reception + Enum_ov003_0216d53c_1040);
+            CopyGuestListTextToVRAM_ov003_02170280((char*)reception + Enum_ov003_0216d53c_1040);
             return;
         }
     }

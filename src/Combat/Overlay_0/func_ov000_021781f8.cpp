@@ -2,7 +2,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_020dcfc8(int arg0, char* arg1);
+extern "C" void GetItemDescription_020dcfc8(int itemId, char* buffer);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 struct TextWindowManager_0205d81c;
@@ -36,7 +36,7 @@ extern "C" ARM void ShowItemDescriptionWindow_ov000_021781f8(char* battleUI, str
 #endif
     char* description = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_021781f8_92);
     memset(description, 0, Enum_ov000_021781f8_2400);
-    func_020dcfc8(*(short*)(battleUI + 0x26 + *(signed char*)(battleUI + Enum_ov000_021781f8_7535) * 2), description);
+    GetItemDescription_020dcfc8(*(short*)(battleUI + 0x26 + *(signed char*)(battleUI + Enum_ov000_021781f8_7535) * 2), description);
 #if !defined(jpn)
     func_02046608(GetMessageWindow_020421a0(), 0xa, description, wrappedText, 0x72, 0, 0);
 #endif

@@ -74,7 +74,7 @@ extern "C" ARM void func_02028a20(int arg0, int arg1, const unsigned char* arg2)
 
     var9 = arg0;
     var10 = 0;
-    var11 = data_020e7cb4[glyphBitmapContext.unknown_4_];
+    var11 = data_020e7cb4[glyphBitmapContext.textColorIndex_4_];
     var12 = var11 & 0xf;
     var13 = var11 & 0xf0;
     while (*arg2 != 0 && var10 < 0x19) {

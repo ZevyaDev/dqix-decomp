@@ -8,7 +8,7 @@ struct Struct_020534ac_2;
 
 struct Struct_020534ac;
 
-extern "C" void func_ov023_021f7aac(void* arg0, void* arg1, char* arg2, unsigned int arg3);
+extern "C" void LoadBackgroundMenuObjectGraphics_ov023_021f7aac(void* object, void* menu, char* file, unsigned int fileSize);
 
 struct Struct_ov023_021f745c {
     char unknown_0_[0x10];
@@ -41,5 +41,5 @@ extern "C" ARM void LoadBackgroundMenuObjectFile_ov023_021f7a08(struct Struct_ov
         return;
     }
 
-    func_ov023_021f7aac(object, menu, file, fileSize);
+    LoadBackgroundMenuObjectGraphics_ov023_021f7aac(object, menu, file, fileSize);
 }

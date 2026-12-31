@@ -7,16 +7,15 @@ extern "C" void DrawTextWindows_0205d228(struct TextWindowManager_0205d228* wind
 extern "C" void FillBGUnderTextWindows_0205da88(void* windowManager, int fillBGIndex, int windowBGIndex, int screenEntry);
 struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274* windowManager);
-extern "C" void func_ov003_0217033c(char* arg0);
+extern "C" void DrawGuestListCursor_ov003_0217033c(char* guestList);
 #if defined(jpn)
-#define func_ov003_021704e8 func_ov003_0216fd3c
 extern "C" void func_ov003_0216fb7c(void* arg0);
 #define func_ov003_021702e4 func_ov003_0216fb7c
 #else
 struct Struct_ov003_0217019c;
 extern "C" void func_ov003_021702e4(struct Struct_ov003_0217019c* arg0);
 #endif
-extern "C" void func_ov003_021704e8(char* arg0);
+extern "C" void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList);
 struct Struct_ov003_0217019c;
 extern "C" void* GetZone3D_02012fe4(void);
 struct Struct_ov003_0216dee4;
@@ -42,8 +41,8 @@ extern "C" ARM void func_ov003_0217019c(struct Struct_ov003_0217019c_2* arg0) {
     FillBGUnderTextWindows_0205da88(arg0->unknown_3c_, 2, 1, 1);
     FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)arg0->unknown_3c_);
 
-    func_ov003_0217033c((char*)arg0);
-    func_ov003_021704e8((char*)arg0);
+    DrawGuestListCursor_ov003_0217033c((char*)arg0);
+    DrawGuestListSelectionMarks_ov003_021704e8((char*)arg0);
     func_ov003_021702e4((struct Struct_ov003_0217019c*)arg0);
 
 #if !defined(jpn)

@@ -5,20 +5,20 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 
 struct Struct_ov017_021c0334 {
-	unsigned char unknown_0_;
+	unsigned char type_0_;
 	unsigned char unknown_1_[7];
-	SafeAllocator unknown_8_;
-	int unknown_1c_;
-	int unknown_20_;
-	unsigned char unknown_24_;
+	SafeAllocator allocator_8_;
+	int pBankSwitch_1c_;
+	int pDefeatedMonsterList_20_;
+	unsigned char step_24_;
 };
 
-// USA: func_ov017_021c0334
-extern "C" ARM void func_ov017_021c0334(Struct_ov017_021c0334* arg0) {
-	ResetQueueNode_0204693c((QueueNode_0204693c*)arg0);
-	arg0->unknown_0_ = 0x28;
-	arg0->unknown_8_.ResetAllocatorPointer();
-	arg0->unknown_1c_ = 0;
-	arg0->unknown_20_ = 0;
-	arg0->unknown_24_ = 0;
+// USA: ResetDefeatedMonsterListTask_ov017_021c0334
+extern "C" ARM void ResetDefeatedMonsterListTask_ov017_021c0334(Struct_ov017_021c0334* task) {
+	ResetQueueNode_0204693c((QueueNode_0204693c*)task);
+	task->type_0_ = 0x28;
+	task->allocator_8_.ResetAllocatorPointer();
+	task->pBankSwitch_1c_ = 0;
+	task->pDefeatedMonsterList_20_ = 0;
+	task->step_24_ = 0;
 }

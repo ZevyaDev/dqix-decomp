@@ -9,8 +9,8 @@
 struct Struct_020534ac;
 extern "C" int func_02053c6c(unsigned char* arg0);
 struct Struct_02082828_2;
-extern "C" void func_02083508(struct Struct_02082828_2* arg0);
-extern "C" int func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
+extern "C" void InitPartyMemberEquipmentItems_02083508(struct Struct_02082828_2* memberData);
+extern "C" int LoadItemsByIds_020deef4(int items, int fileData, int fileSize, short* itemIds, short itemIdCount);
 
 extern "C" {
     void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
@@ -52,8 +52,8 @@ extern "C" ARM int LoadPartyMemberEquipmentData_ov017_021b3560(struct Struct_ov0
 
     int fileData, fileSize;
     ((BackgroundLoader*)((struct Struct_020534ac*)loader))->GetLoadedFileByID((int)(task->loadTaskId_10_), (void**)(&fileData), (unsigned int*)(&fileSize));
-    func_02083508((struct Struct_02082828_2*)memberData);
-    func_020deef4((int)((char*)memberData + 0x194), fileData, fileSize, partModelIds, 11);
+    InitPartyMemberEquipmentItems_02083508((struct Struct_02082828_2*)memberData);
+    LoadItemsByIds_020deef4((int)((char*)memberData + 0x194), fileData, fileSize, partModelIds, 11);
     ((BackgroundLoader*)(loader))->RemoveTask((int)(task->loadTaskId_10_));
     task->loadTaskId_10_ = -1;
 

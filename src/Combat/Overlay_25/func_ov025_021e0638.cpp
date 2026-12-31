@@ -104,7 +104,7 @@ struct Struct_ov025_021e0638_10 {
 extern "C" int CollectCombatantEntries_ov025_021e1048(void* battle, void* combatants);
 extern "C" void func_ov025_021e20ec(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov025_021e2148(void* arg0, int arg1, int arg2, void* arg3, int arg4);
-extern "C" void func_ov025_021e120c(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void MarkCellDistances_ov025_021e120c(void* cellDistances, int cell, int ringCount, int firstRing, int currentRing);
 extern "C" void func_020c9be0(void);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e0638_3* outAdjacentCells, const int* cell);
 extern "C" void GetCellPosition_ov000_0216f74c(Struct_ov025_021e0638_5* cell, const int* arg1);
@@ -422,7 +422,7 @@ found:
                         ringCount += extraRingCount;
                     }
                 }
-                func_ov025_021e120c(nearbyCells, GetCombatantCell_020493a4(combatant), 1, ringCount & 0xff, 0);
+                MarkCellDistances_ov025_021e120c(nearbyCells, GetCombatantCell_020493a4(combatant), 1, ringCount & 0xff, 0);
                 for (int j = 0; j < combatantCount; j++) {
                     int destinationCell = GetCombatantDestinationCell_020493c8(combatants[j].pCombatant_8_);
                     if (destinationCell < 0x51 && nearbyCells[destinationCell] == 1) {

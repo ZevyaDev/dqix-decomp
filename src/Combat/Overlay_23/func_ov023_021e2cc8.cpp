@@ -2,14 +2,14 @@
 
 extern "C" void* FindLayoutGroupFirstElement_ov023_021e2418(void*, void*, int, int);
 
-struct Struct_ov023_021e2cc8 { char unknown_0_[0x8]; short unknown_8_; short unknown_a_; };
+struct Struct_ov023_021e2cc8 { char unknown_0_[0x8]; short width_8_; short height_a_; };
 
-// USA: func_ov023_021e2cc8
-extern "C" ARM void* func_ov023_021e2cc8(void* arg0, void* arg1, int arg2, int arg3) {
-	struct Struct_ov023_021e2cc8* var0 = (struct Struct_ov023_021e2cc8*)FindLayoutGroupFirstElement_ov023_021e2418(arg0, arg1, arg2, arg3);
-	if (var0 != 0) {
-		var0->unknown_8_ = (short)arg2;
-		var0->unknown_a_ = (short)arg3;
+// USA: SetLayoutGroupFirstElementSize_ov023_021e2cc8
+extern "C" ARM void* SetLayoutGroupFirstElementSize_ov023_021e2cc8(void* layout, void* groupId, int width, int height) {
+	struct Struct_ov023_021e2cc8* element = (struct Struct_ov023_021e2cc8*)FindLayoutGroupFirstElement_ov023_021e2418(layout, groupId, width, height);
+	if (element != 0) {
+		element->width_8_ = (short)width;
+		element->height_a_ = (short)height;
 	}
-	return var0;
+	return element;
 }

@@ -34,8 +34,8 @@ extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, i
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" struct Struct_ov003_0216fc58* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void GetTextWindowEntryRect_0204c610(struct TextWindow_0204c610* textWindow, int entryIndex, short* outX, short* outY, short* outWidth, short* outHeight);
-extern "C" void* func_ov023_021e2ca8(void* arg0, void* arg1, int arg2, int arg3);
-extern "C" void* func_ov023_021e2cc8(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void* SetLayoutGroupFirstElementPosition_ov023_021e2ca8(void* layout, void* groupId, int x, int y);
+extern "C" void* SetLayoutGroupFirstElementSize_ov023_021e2cc8(void* layout, void* groupId, int width, int height);
 
 #if defined(jpn)
 // USA: OpenGuestMenu_ov003_0216fc58
@@ -161,8 +161,8 @@ extern "C" ARM void OpenGuestMenu_ov003_0216fc58(char* guestList, int isInRoyalS
     for (int i = 0; i < 3; i++, groupId++) {
         short entryX, entryY, entryWidth, entryHeight;
         GetTextWindowEntryRect_0204c610((struct TextWindow_0204c610*)textWindow, (short)i, &entryX, &entryY, &entryWidth, &entryHeight);
-        func_ov023_021e2ca8(*(void**)(guestList + 0xd4), (void*)groupId, (short)(entryX + windowX), (short)(entryY + windowY));
-        func_ov023_021e2cc8(*(void**)(guestList + 0xd4), (void*)groupId, entryWidth, entryHeight);
+        SetLayoutGroupFirstElementPosition_ov023_021e2ca8(*(void**)(guestList + 0xd4), (void*)groupId, (short)(entryX + windowX), (short)(entryY + windowY));
+        SetLayoutGroupFirstElementSize_ov023_021e2cc8(*(void**)(guestList + 0xd4), (void*)groupId, entryWidth, entryHeight);
     }
 }
 #endif

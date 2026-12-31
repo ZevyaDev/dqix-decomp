@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-// USA: func_02084fc8
-extern "C" ARM float func_02084fc8(char* arg0) {
-    float var0 = 0.0f;
-    int var1;
-    for (var1 = 0; var1 < 11; var1++) {
-        char* var2 = arg0 + var1 * 0x20;
-        if (*(short*)(var2 + 0x1ac) > 0) {
-            unsigned int* var3 = *(unsigned int**)(var2 + 0x194);
-            unsigned int var4 = (var3[2] << 2) >> 22;
-            var0 += (float)var4 / 10.0f;
+// USA: GetEquipmentMPAbsorptionRate_02084fc8
+extern "C" ARM float GetEquipmentMPAbsorptionRate_02084fc8(char* memberData) {
+    float absorptionRate = 0.0f;
+    int i;
+    for (i = 0; i < 11; i++) {
+        char* slotBase = memberData + i * 0x20;
+        if (*(short*)(slotBase + 0x1ac) > 0) {
+            unsigned int* equipData = *(unsigned int**)(slotBase + 0x194);
+            unsigned int absorptionValue = (equipData[2] << 2) >> 22;
+            absorptionRate += (float)absorptionValue / 10.0f;
         }
     }
-    return var0;
+    return absorptionRate;
 }

@@ -38,7 +38,7 @@ extern "C" void GetPattyMemberLimit_ov003_02160c58(void* pattyMenu, short* outPa
 extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
-extern "C" void func_ov003_02160678(void* arg0);
+extern "C" void DrawMemberListGenderIcons_ov003_02160678(void* pattyMenu);
 extern "C" void SetNameTextSizes_ov003_02160794(void* pattyMenu);
 
 struct Struct_ov003_02166220 {
@@ -227,6 +227,6 @@ extern "C" ARM void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_021662
         SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)menuLayout, windowId, 1);
         OpenMenuLayoutWindow_020813ec(menuLayout, windowId);
     }
-    func_ov003_02160678(pattyMenu);
+    DrawMemberListGenderIcons_ov003_02160678(pattyMenu);
     SetNameTextSizes_ov003_02160794(pattyMenu);
 }

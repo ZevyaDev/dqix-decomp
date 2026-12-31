@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_0200aa74(double arg0);
+extern "C" int ClassifyDouble_0200aa74(double value);
 extern "C" double func_02008da4(double arg0, double arg1);
 
 static const double two54 = 1.80143985094819840000e+16;
@@ -11,7 +11,7 @@ static const double tiny = 1.0e-300;
 // USA: MultiplyByPowerOfTwo_020091d8
 extern "C" ARM double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo) {
     int exponentBits, highWord, lowWord;
-    if (!(func_0200aa74(value) > 2) || value == 0.0) {
+    if (!(ClassifyDouble_0200aa74(value) > 2) || value == 0.0) {
         return value;
     }
 

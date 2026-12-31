@@ -52,7 +52,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_020c9be0(void);
-extern "C" void func_ov017_021c3f70(unsigned short arg0);
+extern "C" void QueuePartyBattleIdPackets_ov017_021c3f70(unsigned short battleId);
 
 // USA: StartBattleWithMembers_ov017_021b848c
 extern "C" ARM void StartBattleWithMembers_ov017_021b848c(Struct_ov017_021b848c_2* battleManager, signed char* joinedMembers, int ownerObjectIndex, int isJoiningLate,
@@ -101,7 +101,7 @@ extern "C" ARM void StartBattleWithMembers_ov017_021b848c(Struct_ov017_021b848c_
         battleManager->surpriseSide_51_ = surpriseSide;
         if (battleManager->pBattle_6b0_ != NULL) battleManager->pBattle_6b0_->surpriseSide_8e49_ = surpriseSide;
     }
-    func_ov017_021c3f70(battleManager->battleId_24_);
+    QueuePartyBattleIdPackets_ov017_021c3f70(battleManager->battleId_24_);
     if (ownerObjectIndex != GetProtagonistObjectIndex_020100a8(gameState)) {
         if (isStartMessageShown != 0) battleManager->unknown_6c6_ = 1;
         battleManager->unknown_6b8_ = 0;

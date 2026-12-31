@@ -81,7 +81,7 @@ extern "C" void func_ov000_02176038(Struct_ov000_02176038* arg0);
 
 extern "C" {
 void* memset(void*, int, unsigned int);
-void func_ov000_0217fcc4(Struct_ov026_021d8ba0_4*, int);
+void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(Struct_ov026_021d8ba0_4*, int);
 void ClearPanelCommand_ov000_0217f518(Struct_ov026_021d8ba0_6*);
 void GetPartyMemberCommand_ov000_02162c14(BattleScene_ov000_02160da0*, int, Struct_ov026_021d8ba0*);
 void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
@@ -98,7 +98,7 @@ extern "C" ARM void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_0
         battleScene->step_eac_ = 3;
     }
 
-    func_ov000_0217fcc4(&battleScene->unknown_3760_, -1);
+    DeactivatePartyMemberPanelMenus_ov000_0217fcc4(&battleScene->unknown_3760_, -1);
     battleScene->unknown_772f_ = 0;
     memset(battleScene->isMemberInputDone_54f4_, 0, sizeof(battleScene->isMemberInputDone_54f4_));
 

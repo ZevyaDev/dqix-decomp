@@ -16,39 +16,39 @@ struct Struct_020985ec {
 
 struct Struct_ov003_02170898 {
     unsigned char unknown_0_[0x1b38];
-    int unknown_1b38_;
+    int occupiedSlotCount_1b38_;
 };
 
-// USA: func_ov003_02170898
-extern "C" ARM void func_ov003_02170898(unsigned char* arg0) {
-    struct Struct_020985ec* var0 = (struct Struct_020985ec*)((char*)GetZone3D_02012fe4() + Enum_ov003_02170898_2112);
-    int var1 = (*(struct Struct_ov003_02170898**)(arg0 + 0x170))->unknown_1b38_;
+// USA: RefreshGuestListPages_ov003_02170898
+extern "C" ARM void RefreshGuestListPages_ov003_02170898(unsigned char* guestList) {
+    struct Struct_020985ec* guestRecords = (struct Struct_020985ec*)((char*)GetZone3D_02012fe4() + Enum_ov003_02170898_2112);
+    int occupiedSlotCount = (*(struct Struct_ov003_02170898**)(guestList + 0x170))->occupiedSlotCount_1b38_;
 
-    int var2;
-    for (var2 = 0; var2 < 0x1e; var2++) {
-        *(int*)(arg0 + var2 * 4 + 0xf4) = 0;
+    int i;
+    for (i = 0; i < 0x1e; i++) {
+        *(int*)(guestList + i * 4 + 0xf4) = 0;
     }
 
-    int var3;
-    int var4 = 0;
-    for (var3 = 0; var3 < 0x1e; var3++) {
-        struct Struct_020985ec* var5 = &var0[var3];
-        if ((var5->unknown_10_ >> 2) != 0) {
-            *(struct Struct_020985ec**)(arg0 + var4 * 4 + 0xf4) = var5;
-            var4++;
+    int recordIndex;
+    int listedCount = 0;
+    for (recordIndex = 0; recordIndex < 0x1e; recordIndex++) {
+        struct Struct_020985ec* guest = &guestRecords[recordIndex];
+        if ((guest->unknown_10_ >> 2) != 0) {
+            *(struct Struct_020985ec**)(guestList + listedCount * 4 + 0xf4) = guest;
+            listedCount++;
         }
     }
 
-    int var6 = (var1 - 1) / 8 + 1;
-    arg0[4] = var6;
-    if (arg0[0] > arg0[4]) arg0[0] = arg0[4];
+    int pageCount = (occupiedSlotCount - 1) / 8 + 1;
+    guestList[4] = pageCount;
+    if (guestList[0] > guestList[4]) guestList[0] = guestList[4];
 
-    if (arg0[0] == arg0[4]) {
-        int var7 = var1 % 8;
-        if (var7 != 0) {
-            arg0[5] = (unsigned char)var7;
+    if (guestList[0] == guestList[4]) {
+        int rowCount = occupiedSlotCount % 8;
+        if (rowCount != 0) {
+            guestList[5] = (unsigned char)rowCount;
             return;
         }
     }
-    arg0[5] = 8;
+    guestList[5] = 8;
 }

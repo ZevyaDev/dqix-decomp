@@ -18,7 +18,7 @@
 
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" void InitEquipMenuCells_ov005_02155424(void* equipMenuUI);
-extern "C" void func_ov005_02155544(void* arg0);
+extern "C" void FillEquipMenuEquippedItemSlots_ov005_02155544(void* equipMenuUI);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(void* equipMenuUI);
 extern "C" void InitEquipMenuKeyCursor_ov005_021571d0(void* equipMenuUI);
 extern "C" char* GetMessageWindow_020421a0();
@@ -161,7 +161,7 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
 
     if (equipMenuUI->step_3dc4_ == 0) {
         InitEquipMenuCells_ov005_02155424(equipMenuUI);
-        func_ov005_02155544(equipMenuUI);
+        FillEquipMenuEquippedItemSlots_ov005_02155544(equipMenuUI);
         FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
         equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_5_ = 1;
         equipMenuUI->equipmentIconStep_3da9_ = 0;

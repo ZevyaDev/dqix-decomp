@@ -16,7 +16,7 @@ extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* curs
 extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int func_ov000_0218158c(void* arg0, int arg1);
+extern "C" int GetWeaponTypeAtMenuRow_ov000_0218158c(void* battleUI, int weaponTypeRow);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov000_02177f74(void* arg0, char* arg1) {
     AppendCursorTag_02041ea4(arg1, var6 - var2);
 
     for (signed char var8 = var2; var8 < var3; var8++) {
-        short var9 = func_ov000_0218158c(arg0, var8);
+        short var9 = GetWeaponTypeAtMenuRow_ov000_0218158c(arg0, var8);
         short var10 = var9 + 7;
         int var11 = ((int)((StringList*)(var4))->GetString(var10));
         AppendMenuEntry_02041b70(arg1, var7, (const char*)var11);

@@ -1,23 +1,23 @@
 #include <globaldefs.h>
 
-// USA: func_020d1ba0
-extern "C" ARM void func_020d1ba0(unsigned short* arg0, unsigned short arg1) {
-    unsigned int var0;
-    unsigned int var1;
-    unsigned int var2;
-    var1 = 0;
+// USA: BuildChecksumTable_020d1ba0
+extern "C" ARM void BuildChecksumTable_020d1ba0(unsigned short* checksumTable, unsigned short xorMask) {
+    unsigned int value;
+    unsigned int i;
+    unsigned int j;
+    i = 0;
     do {
-        var0 = var1;
-        var2 = 0;
+        value = i;
+        j = 0;
         do {
-            if (var0 & 1) {
-                var0 = arg1 ^ (var0 >> 1);
+            if (value & 1) {
+                value = xorMask ^ (value >> 1);
             } else {
-                var0 = var0 >> 1;
+                value = value >> 1;
             }
-            var2++;
-        } while (var2 < 8);
-        arg0[var1] = (unsigned short)var0;
-        var1++;
-    } while (var1 < 0x100);
+            j++;
+        } while (j < 8);
+        checksumTable[i] = (unsigned short)value;
+        i++;
+    } while (i < 0x100);
 }

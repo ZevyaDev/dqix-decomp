@@ -138,7 +138,7 @@ struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_0208936c(char*, char*, char*);
+extern "C" void InitPartyMemberCombatStats_0208936c(char*, char*, char*);
 extern "C" void SetPartyOrder_020114c0(char*, int, void*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern const char data_ov000_02183aa5[], data_ov000_021839e2[], data_ov000_02183abe[];
@@ -247,7 +247,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     party->memberObjectIndices_f78_[party->memberCount_f7c_++] = 1;
     SetMotion_02033b88((Struct_02010604*)aquila, 0);
     DisablePlayerControl_020397cc((Struct_02018300_3*)aquila, 1);
-    func_0208936c(aquila->pCurrentStats_138_, (char*)aquila->pStatus_130_, (char*)aquila->pBaseStats_134_);
+    InitPartyMemberCombatStats_0208936c(aquila->pCurrentStats_138_, (char*)aquila->pStatus_130_, (char*)aquila->pBaseStats_134_);
     aquila->flags_c2_ |= 0x20;
     ((TextureArena*)(blocks_3.textureArena_0_))->Save();
     int npcCompanionKind = companionRecord->npcCompanionKind_10_0_;

@@ -23,7 +23,7 @@ struct Struct_ov024_021f8874_4 {
     unsigned int flags_10_;
 };
 
-extern "C" int func_ov024_021f87dc(struct Struct_ov024_021f8874* arg0, struct Struct_ov024_021f8874_4* arg1, int* arg2);
+extern "C" int GetActionMPCost_ov024_021f87dc(struct Struct_ov024_021f8874* combatant, struct Struct_ov024_021f8874_4* actionData, int* mpCost);
 
 // USA: CanUseTacticAction_ov024_021f8874
 extern "C" ARM int CanUseTacticAction_ov024_021f8874(struct Struct_ov024_021f8874_2* tacticAI, struct Struct_ov024_021f8874_4* action, struct Struct_ov024_021f8874* member, int* mpCost) {
@@ -36,7 +36,7 @@ extern "C" ARM int CanUseTacticAction_ov024_021f8874(struct Struct_ov024_021f887
     }
     int requiredMP;
     if (isPartyMember) {
-        requiredMP = func_ov024_021f87dc(member, action, mpCost);
+        requiredMP = GetActionMPCost_ov024_021f87dc(member, action, mpCost);
     } else {
         requiredMP = action->mpCost_8_0_;
     }

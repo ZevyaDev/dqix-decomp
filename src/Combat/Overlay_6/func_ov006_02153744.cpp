@@ -5,9 +5,9 @@ struct Struct_02071d60_2;
 extern "C" Struct_02071d60_2* FindAlchemyRecipe_02071d60(Struct_02071d60* recipeList, int recipeId);
 
 struct Struct_ov006_02153744 {
-    short unknown_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 1;
+    short recipeId_0_;
+    unsigned short isMade_2_0_ : 1;
+    unsigned short isKnown_2_1_ : 1;
     unsigned short : 14;
 };
 
@@ -18,13 +18,13 @@ struct Struct_ov006_02153744_2 {
     unsigned int unknown_12_7_ : 9;
 };
 
-// USA: func_ov006_02153744
-extern "C" ARM void func_ov006_02153744(void* arg0, Struct_02071d60* arg1, Struct_ov006_02153744* arg2, int arg3) {
-    int var0;
-    for (var0 = 0; var0 < arg3; var0++, arg2++) {
-        Struct_02071d60_2* var1 = FindAlchemyRecipe_02071d60(arg1, arg2->unknown_0_);
-        if (var1 == 0) continue;
-        Struct_ov006_02153744_2* var2 = (Struct_ov006_02153744_2*)var1;
-        var2->unknown_12_6_ = arg2->unknown_2_0_ || arg2->unknown_2_1_;
+// USA: SetAlchemyRecipeMadeOrKnownFlags_ov006_02153744
+extern "C" ARM void SetAlchemyRecipeMadeOrKnownFlags_ov006_02153744(void* arg0, Struct_02071d60* recipeList, Struct_ov006_02153744* recipeState, int recipeCount) {
+    int i;
+    for (i = 0; i < recipeCount; i++, recipeState++) {
+        Struct_02071d60_2* recipe = FindAlchemyRecipe_02071d60(recipeList, recipeState->recipeId_0_);
+        if (recipe == 0) continue;
+        Struct_ov006_02153744_2* recipeView = (Struct_ov006_02153744_2*)recipe;
+        recipeView->unknown_12_6_ = recipeState->isMade_2_0_ || recipeState->isKnown_2_1_;
     }
 }

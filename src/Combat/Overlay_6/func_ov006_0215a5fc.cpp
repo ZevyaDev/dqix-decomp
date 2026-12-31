@@ -82,7 +82,7 @@ extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWind
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int*, int, int, int, int);
 extern "C" void BuildKrakPotItemLists_ov006_02158de0(void*);
-extern "C" void func_ov006_02153744(void*, void*, void*, int);
+extern "C" void SetAlchemyRecipeMadeOrKnownFlags_ov006_02153744(void*, void*, void*, int);
 struct Struct_02071ffc_4;
 extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
 extern "C" void ResetRecipeListPages_ov006_02158cac(void*);
@@ -436,7 +436,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         BuildKrakPotItemLists_ov006_02158de0(menu);
         menu->state_38f_ = 1;
         menu->step_390_ = 0;
-        func_ov006_02153744((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c), (void*)menu->pRecipeStates_38_, 0x1d8 - 1);
+        SetAlchemyRecipeMadeOrKnownFlags_ov006_02153744((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c), (void*)menu->pRecipeStates_38_, 0x1d8 - 1);
         FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), -1, -1, 0, 0, (short*)((char*)menu + 0x35c));
         scratch.recipeCount_0_ = 0;
         FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &scratch.recipeCount_0_);

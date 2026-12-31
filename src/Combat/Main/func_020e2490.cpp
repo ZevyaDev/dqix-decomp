@@ -4,7 +4,7 @@
 
 extern "C" void ResetYesNoWindowCursor_020e25cc(signed char* yesNoWindow);
 struct Struct_020200c0_3;
-extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
+extern "C" void ClearCanvasRect_02020520(struct Struct_020200c0_3* rect);
 struct Struct_020e1568;
 extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 extern "C" void ResetCanvasLayout_020e1588(unsigned char* layout);
@@ -47,7 +47,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
 
     int i;
     for (i = 0; i < maxSpriteCount; i++) {
-        func_02020520((struct Struct_020200c0_3*)((char*)yesNoWindow->unknown_0_ + i * 0xc));
+        ClearCanvasRect_02020520((struct Struct_020200c0_3*)((char*)yesNoWindow->unknown_0_ + i * 0xc));
         ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)((char*)yesNoWindow->unknown_8_ + i * 0xc));
     }
 

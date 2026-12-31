@@ -16,7 +16,7 @@ enum { Enum_ov017_021b3780_336 = 0x150 };
 extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_020534ac;
-extern "C" void* func_02099ff0(void* arg0);
+extern "C" void* ClearItemBattleParamTable_02099ff0(void* battleParamTable);
 
 struct Struct_0209a088_2;
 struct Struct_0209a088 {
@@ -65,7 +65,7 @@ extern "C" ARM int LoadPartyMemberItemBattleParams_ov017_021b3780(struct Struct_
     ((BackgroundLoader*)((struct Struct_020534ac*)loader))->GetLoadedFileByID((int)(loadTaskId), (void**)(&fileData), (unsigned int*)((int*)&fileSize));
 
     struct Struct_0209a088 battleParamTable;
-    func_02099ff0(&battleParamTable);
+    ClearItemBattleParamTable_02099ff0(&battleParamTable);
     int fileSizeCopy = fileSize;
     func_0209a088(&battleParamTable, (struct Struct_0209a088_2*)fileData);
 

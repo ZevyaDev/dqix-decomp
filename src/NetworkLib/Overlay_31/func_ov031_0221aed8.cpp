@@ -25,7 +25,7 @@ extern "C" int ReadNVRAM_ov031_0221b6f0(int, int, int);
 extern "C" int WriteNVRAM_ov031_0221b780(int, int, int);
 extern "C" int DisableNVRAMWrites_ov031_0221b848();
 extern "C" void func_020c9be0();
-extern "C" void func_020d1ba0(unsigned short*, unsigned short);
+extern "C" void BuildChecksumTable_020d1ba0(unsigned short*, unsigned short);
 extern "C" unsigned short func_020d1cc8(const unsigned short*, const unsigned char*, unsigned int);
 extern "C" int VerifyNVRAMBlock_ov031_0221b7fc(int, int, int, int);
 
@@ -34,7 +34,7 @@ extern "C" ARM int SaveWifiCredentials_ov031_0221aed8(void* credentials, Struct_
     int i;
     int nvramOffset = gConnectionSettingsStorage_ov031_0224e6a0.settingsOffset_8_;
     PackWifiCredentials_ov031_0221b8e4(credentials);
-    func_020d1ba0(workBuffer->checksumTable_200_, 0xa001);
+    BuildChecksumTable_020d1ba0(workBuffer->checksumTable_200_, 0xa001);
     i = 0;
     do {
         if (ReadNVRAM_ov031_0221b6f0(nvramOffset, 0x100, (int)workBuffer) == 0) {

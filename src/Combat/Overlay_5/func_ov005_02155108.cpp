@@ -16,7 +16,7 @@
 
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc* windowManager);
-extern "C" void func_ov005_0215a620(void* arg0);
+extern "C" void UpdateEquipMenuCategoryBG_ov005_0215a620(void* equipMenuUI);
 struct DisplayWindow_020439b0;
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
 extern "C" void func_ov005_0215ae7c(void* arg0);
@@ -34,7 +34,7 @@ extern "C" ARM void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI) {
     if (*(unsigned char*)(equipMenuUIBytes + 0x3000 + R(0xd3c, 0xdc4)) != 0xff) return;
 
     CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)(equipMenuUIBytes + R(0xee0, 0x2e4 + 0xc00)));
-    func_ov005_0215a620(equipMenuUI);
+    UpdateEquipMenuCategoryBG_ov005_0215a620(equipMenuUI);
 
     if (*(int*)(equipMenuUIBytes + 0x3000 + R(0xd44, 0xdcc)) & 0x100) {
         ((BGLayer*)(equipMenuUIBytes + R(0xea0, 0x2a4 + 0xc00)))->UploadIndexBuffer((const void*)(0));

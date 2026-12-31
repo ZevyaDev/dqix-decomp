@@ -45,7 +45,7 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 extern "C" int func_ov004_02166b40(void*);
 extern "C" short GetSelectedQuestNumber_ov004_021666bc(void*, char*);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void*, int);
-extern "C" void func_0208becc(Struct_0208becc*, int, unsigned char);
+extern "C" void SetQuestDisplayQuest_0208becc(Struct_0208becc*, int, unsigned char);
 
 // USA: UpdateQuestListLoad_ov004_02167068
 extern "C" ARM int UpdateQuestListLoad_ov004_02167068(void* menu) {
@@ -111,7 +111,7 @@ extern "C" ARM int UpdateQuestListLoad_ov004_02167068(void* menu) {
         }
         unsigned char isShownQuestExtra = isExtraQuest;
         Struct_ov004_02167068* questDisplayObject = (Struct_ov004_02167068*)FindMenuQuestDisplay_ov004_02165e70(menu, 7);
-        if (questDisplayObject) func_0208becc(&questDisplayObject->questDisplay_34_, 0x270f, isShownQuestExtra);
+        if (questDisplayObject) SetQuestDisplayQuest_0208becc(&questDisplayObject->questDisplay_34_, 0x270f, isShownQuestExtra);
     }
     return isLoading;
 }

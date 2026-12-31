@@ -18,12 +18,12 @@ struct SkillTable_0200f3a4_8;
 extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8* table);
 struct GameState_0200f3a4_9;
 extern "C" void ResetGameSpeedAndDeltaTime_02010124(GameState_0200f3a4_9* gameState);
-extern "C" void func_020118fc(void* arg0);
+extern "C" void ClearTreasureMapRequest_020118fc(void* gameState);
 extern "C" void* func_020d6c00();
 struct Struct_0200f3a4_10;
 extern "C" void func_02046730(Struct_0200f3a4_10* arg0);
 struct Struct_0200f3a4_11;
-extern "C" void func_0200fad4(Struct_0200f3a4_11* arg0);
+extern "C" void ResetPalTimer_0200fad4(Struct_0200f3a4_11* timer);
 
 struct Struct_020f33b4 {
     unsigned char unknown_0_;
@@ -256,7 +256,7 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     *(unsigned char*)(var1 + J(0x63e7)) = 0;
     *(unsigned char*)(var1 + J(0x63e8)) = 0;
     *(unsigned char*)(var1 + J(0x63ed)) = 0;
-    func_020118fc(var1);
+    ClearTreasureMapRequest_020118fc(var1);
 
     *(unsigned char*)(var1 + J(0x6480)) = 0;
     VectorizedMemset(var1 + J(0x649e), 0, J_MEMSET_649E);
@@ -318,7 +318,7 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     var0->currentNumTicks_ = 0;
 
     for (int var10 = 0; var10 < 3; var10++) {
-        func_0200fad4((Struct_0200f3a4_11*)(var1 + J(0x7f8c) + var10 * 0xc));
+        ResetPalTimer_0200fad4((Struct_0200f3a4_11*)(var1 + J(0x7f8c) + var10 * 0xc));
         VectorizedMemset(var1 + J(0x74c0) + var10 * 0xa, 0, 6);
         *(signed char*)(var1 + var10 * 0xa + J(0x74c6)) = -1;
         *(unsigned char*)(var1 + var10 * 0xa + J(0x74c7)) = 0;

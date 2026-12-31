@@ -22,12 +22,12 @@ struct Struct_ov000_02173954;
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(struct TextWindowManager_0205d1e0*);
 extern "C" void DrawTextWindows_0205d228(struct TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274*);
-extern "C" void func_ov000_0217f5e4(struct Struct_ov000_02173954*, int);
+extern "C" void SetPartyMemberPanelDigitPalette_ov000_0217f5e4(struct Struct_ov000_02173954*, int);
 
 extern "C" void* func_0202ae18(void*);
 extern "C" void func_0203bd08(void*);
 extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void*);
-extern "C" void func_ov000_021750e4(void*);
+extern "C" void UpdatePartyMemberPanelHPColors_ov000_021750e4(void*);
 extern "C" void func_ov000_02175544(void*);
 extern "C" void func_ov000_02180bac(void*);
 extern "C" void func_ov000_02170538(void*, int, int, int);
@@ -98,7 +98,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
         return;
     }
     PositionPanelMenuWindows_ov000_0217a8f4(battleUI);
-    func_ov000_021750e4(battleUI);
+    UpdatePartyMemberPanelHPColors_ov000_021750e4(battleUI);
     ((BGLayer*)((struct BGLayer_0204b010*)(battleUI + 0x8a4)))->PrepareIndexBuffer((void*)(0));
     ((BGLayer*)((struct BGLayer_0204b8d0*)(battleUI + 0x8c4)))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x19, 0xffff);
     ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)(battleUI + 0x188));
@@ -163,7 +163,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
         tileX = x >> 3;
         tileY = y >> 3;
         if (!IsPanelShown_ov000_0217f5dc(panel)) continue;
-        func_ov000_0217f5e4((struct Struct_ov000_02173954*)battleUI, (int)panel);
+        SetPartyMemberPanelDigitPalette_ov000_0217f5e4((struct Struct_ov000_02173954*)battleUI, (int)panel);
         if (panel->flags_24_ & 4) {
             expandedMemberIndex = memberIndex;
             int values[2];

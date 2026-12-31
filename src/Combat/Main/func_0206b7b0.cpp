@@ -3,21 +3,21 @@
 #if defined(jpn)
 namespace { enum { Enum_0206b7b0_2324 = 0x7e4, Enum_0206b7b0_324 = 0x104 }; }
 // JPN: func_0206cfd4
-extern "C" ARM void func_0206cfd4(char* arg0) {
+extern "C" ARM void func_0206cfd4(char* messageWindow) {
 #else
 namespace { enum { Enum_0206b7b0_2324 = 0x914, Enum_0206b7b0_324 = 0x144 }; }
-// USA: func_0206b7b0
-extern "C" ARM void func_0206b7b0(char* arg0) {
+// USA: PlaceChoiceListAboveMessageFrame_0206b7b0
+extern "C" ARM void PlaceChoiceListAboveMessageFrame_0206b7b0(char* messageWindow) {
 #endif
-    short var0 = *(short*)(arg0 + Enum_0206b7b0_2324);
-    short var1 = *(short*)(arg0 + Enum_0206b7b0_2324 + 4);
-    short var2 = *(short*)(arg0 + Enum_0206b7b0_324 + 4);
-    short var3 = *(short*)(arg0 + Enum_0206b7b0_324 + 6);
-    short var4 = *(short*)(arg0 + Enum_0206b7b0_2324 + 2);
-    short var5 = var0 + var1 - var2;
-    if (var5 < 0) var5 = 0;
-    short var6 = var4 - var3;
-    if (var6 < 0) var6 = 0;
-    *(short*)(arg0 + Enum_0206b7b0_324) = var5;
-    *(short*)(arg0 + Enum_0206b7b0_324 + 2) = var6;
+    short frameX = *(short*)(messageWindow + Enum_0206b7b0_2324);
+    short frameWidth = *(short*)(messageWindow + Enum_0206b7b0_2324 + 4);
+    short choiceListWidth = *(short*)(messageWindow + Enum_0206b7b0_324 + 4);
+    short choiceListHeight = *(short*)(messageWindow + Enum_0206b7b0_324 + 6);
+    short frameY = *(short*)(messageWindow + Enum_0206b7b0_2324 + 2);
+    short choiceListX = frameX + frameWidth - choiceListWidth;
+    if (choiceListX < 0) choiceListX = 0;
+    short choiceListY = frameY - choiceListHeight;
+    if (choiceListY < 0) choiceListY = 0;
+    *(short*)(messageWindow + Enum_0206b7b0_324) = choiceListX;
+    *(short*)(messageWindow + Enum_0206b7b0_324 + 2) = choiceListY;
 }

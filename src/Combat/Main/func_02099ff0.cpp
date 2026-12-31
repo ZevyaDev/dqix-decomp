@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02099ff0
-extern "C" ARM void* func_02099ff0(void* arg0) {
-    return memset(arg0, 0, 0xc);
+// USA: ClearItemBattleParamTable_02099ff0
+extern "C" ARM void* ClearItemBattleParamTable_02099ff0(void* battleParamTable) {
+    return memset(battleParamTable, 0, 0xc);
 }

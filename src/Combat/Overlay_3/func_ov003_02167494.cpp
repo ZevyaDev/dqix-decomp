@@ -16,37 +16,37 @@ extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c* men
 
 struct Struct_ov003_02167494 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pMenuLayout_10_;
     char unknown_14_[Enum_ov003_02167494_104 - 0x14];
-    int unknown_68_;
-    int unknown_6c_;
+    int scrollX_68_;
+    int scrollY_6c_;
     char unknown_70_[Enum_ov003_02167494_116 - Enum_ov003_02167494_112];
-    unsigned char unknown_74_;
+    unsigned char loadState_74_;
 };
 
-// USA: func_ov003_02167494
-extern "C" ARM void func_ov003_02167494(struct Struct_ov003_02167494* arg0, int arg1) {
-    if (arg0->unknown_74_ == 0 || arg0->unknown_10_ == 0) return;
+// USA: UpdatePattyMemberInfoPanel_ov003_02167494
+extern "C" ARM void UpdatePattyMemberInfoPanel_ov003_02167494(struct Struct_ov003_02167494* memberInfoPanel, int ticks) {
+    if (memberInfoPanel->loadState_74_ == 0 || memberInfoPanel->pMenuLayout_10_ == 0) return;
 
-    if (arg1 == 0) arg1 = 1;
-    UpdateMenuLayoutWindows_0207fc6c((struct MenuLayout_0207fc6c*)arg0->unknown_10_, arg1);
+    if (ticks == 0) ticks = 1;
+    UpdateMenuLayoutWindows_0207fc6c((struct MenuLayout_0207fc6c*)memberInfoPanel->pMenuLayout_10_, ticks);
 
     *(volatile int*)0x4001010 = 0;
 
-    arg0->unknown_68_ -= arg1 << 11;
-    arg0->unknown_6c_ += arg1 << 11;
+    memberInfoPanel->scrollX_68_ -= ticks << 11;
+    memberInfoPanel->scrollY_6c_ += ticks << 11;
 
-    if (arg0->unknown_68_ < -0x100000) {
-        arg0->unknown_68_ += 0x100000;
+    if (memberInfoPanel->scrollX_68_ < -0x100000) {
+        memberInfoPanel->scrollX_68_ += 0x100000;
     }
-    if (arg0->unknown_6c_ > 0x100000) {
-        arg0->unknown_6c_ -= 0x100000;
+    if (memberInfoPanel->scrollY_6c_ > 0x100000) {
+        memberInfoPanel->scrollY_6c_ -= 0x100000;
     }
 
-    int var0 = 0x1ff;
-    int var1 = arg0->unknown_6c_ >> 12;
-    int var2 = var0 << 16;
-    int var3 = var2 & (var1 << 16);
-    int var4 = var0 & (arg0->unknown_68_ >> 12);
-    *(volatile int*)0x4001014 = var4 | var3;
+    int offsetMask = 0x1ff;
+    int offsetY = memberInfoPanel->scrollY_6c_ >> 12;
+    int offsetYMask = offsetMask << 16;
+    int offsetYBits = offsetYMask & (offsetY << 16);
+    int offsetXBits = offsetMask & (memberInfoPanel->scrollX_68_ >> 12);
+    *(volatile int*)0x4001014 = offsetXBits | offsetYBits;
 }

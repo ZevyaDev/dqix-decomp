@@ -8,7 +8,7 @@ struct Struct_ov025_021e88d8 {
     unsigned char loadState_9_;
 };
 
-extern "C" void* func_ov025_021eb3e0(void* arg0);
+extern "C" void* FindFreeBattleEffectLoad_ov025_021eb3e0(void* bactResources);
 
 // USA: RequestBattleEffectLoad_ov025_021eb188
 extern "C" ARM int RequestBattleEffectLoad_ov025_021eb188(void* bactResources, struct Struct_ov025_021e88d8* effectLoad) {
@@ -21,7 +21,7 @@ extern "C" ARM int RequestBattleEffectLoad_ov025_021eb188(void* bactResources, s
         loadIndex++;
         loadEntry += 0xc;
     }
-    struct Struct_ov025_021e88d8* freeLoad = (struct Struct_ov025_021e88d8*)func_ov025_021eb3e0(bactResources);
+    struct Struct_ov025_021e88d8* freeLoad = (struct Struct_ov025_021e88d8*)FindFreeBattleEffectLoad_ov025_021eb3e0(bactResources);
     if (freeLoad == 0 || effectLoad == 0) {
         return 0;
     }

@@ -68,7 +68,7 @@ struct Struct_ov005_02153954 {
 extern unsigned char data_ov005_0215cd48[8];
 
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
-extern "C" void func_ov005_02157174(Struct_ov005_02156ecc* arg0, Struct_ov005_02156ecc_2* arg1);
+extern "C" void SetItemSpritePosition_ov005_02157174(Struct_ov005_02156ecc* itemSprite, Struct_ov005_02156ecc_2* position);
 extern "C" void func_ov005_02157b74(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void* GetParty_02010828(GameState* gameState);
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
     Vector3fix var1 = arg0->unknown_3cf0_.unknown_1c_;
     Struct_ov005_02155d6c_2* var2 = arg0->itemSlots_2d90_[arg0->unknown_3d78_].pItemSprite_8_;
     var1.z = 0;
-    func_ov005_02157174((Struct_ov005_02156ecc*)var2, (Struct_ov005_02156ecc_2*)&var1);
+    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var2, (Struct_ov005_02156ecc_2*)&var1);
     var2->unknown_82_ = 0;
     if (arg0->unknown_3d78_ >= 0 && arg0->unknown_3d78_ < 8)
         var2->unknown_82_ = 0x1f;

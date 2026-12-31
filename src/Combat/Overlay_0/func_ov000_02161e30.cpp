@@ -77,7 +77,7 @@ extern "C" Struct_02048934* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, i
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
-extern "C" void func_ov000_02167c28(unsigned char*, int);
+extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char*, int);
 extern "C" void InitModifiableCombatStats_020891cc(Struct_ov000_02161e30_2*);
 extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_02161e30_2*, void*, int);
 extern "C" void SetEnemyMonsterData_02048850(Struct_02048850*, Struct_02048850_2*);
@@ -126,7 +126,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
         encounter->monsterKinds_4c_[monsterKindIndex].monsterId_2_ = monsterId;
         encounter->monsterKinds_4c_[monsterKindIndex].nextNameSuffix_0_ = 1;
     }
-    func_ov000_02167c28((unsigned char*)battleScene, combatantIndex);
+    PlaceEnemyInLineup_ov000_02167c28((unsigned char*)battleScene, combatantIndex);
     Struct_ov000_02161e30_2* currentStats = enemy->pCurrentStats_138_;
     InitModifiableCombatStats_020891cc(currentStats);
     InitEnemyCombatStats_02089630(currentStats, inline_ov000_02161e30(monsterBattleData), 0);

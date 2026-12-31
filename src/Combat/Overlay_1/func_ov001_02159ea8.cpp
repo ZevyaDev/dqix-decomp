@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_02159ea8
-extern "C" ARM void func_ov001_02159ea8(void* arg0, int arg1) {
-	*(int*)((char*)arg0 + 0x70) = arg1;
+// USA: SetEventActorIndex_ov001_02159ea8
+extern "C" ARM void SetEventActorIndex_ov001_02159ea8(void* actorState, int actorIndex) {
+	*(int*)((char*)actorState + 0x70) = actorIndex;
 }

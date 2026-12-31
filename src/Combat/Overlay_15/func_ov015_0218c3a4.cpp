@@ -57,7 +57,7 @@ struct Struct_ov015_0218c03c_2
 };
 
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" int func_020de2a4(Struct_020730e0_2* arg0, int arg1, int arg2);
+extern "C" int GetItemSkinColorCount_020de2a4(Struct_020730e0_2* itemData, int isColorPair, int gender);
 extern "C" Struct_02099d34* GetCharacterPalettes_02099cac();
 extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
 
@@ -70,7 +70,7 @@ extern "C" ARM void ApplyViewerPartSkinColor_ov015_0218c3a4(Struct_ov015_0218c03
     Struct_ov005_02155d6c* partTextureArena = &model->pTextureArenaSlot_4_->pTextureArenas_0_[partIndex];
     if (model->modelType_1c_ == 1)
     {
-        int skinColorCount = func_020de2a4((Struct_020730e0_2*)itemData, 0, model->gender_3b_);
+        int skinColorCount = GetItemSkinColorCount_020de2a4((Struct_020730e0_2*)itemData, 0, model->gender_3b_);
         if (skinColorCount == 0)
             return;
         skinColorCount *= 2;
@@ -111,7 +111,7 @@ extern "C" ARM void ApplyViewerPartSkinColor_ov015_0218c3a4(Struct_ov015_0218c03
         }
         return;
     }
-    int skinColorPairCount = func_020de2a4((Struct_020730e0_2*)itemData, 1, model->gender_3b_);
+    int skinColorPairCount = GetItemSkinColorCount_020de2a4((Struct_020730e0_2*)itemData, 1, model->gender_3b_);
     Model3D* partModel = model->pModelObjects_24_[partIndex].pModel_;
     unsigned char skinColor = model->skinColor_3e_;
     if (partIndex == 4)

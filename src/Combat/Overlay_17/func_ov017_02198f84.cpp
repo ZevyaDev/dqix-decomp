@@ -57,7 +57,7 @@ extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* tri
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" void ResetDoorZoneChangeTask_ov017_021ab250(struct Struct_ov017_021ab250* task);
 extern "C" Struct_ov017_02198f84* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void func_ov017_021ab698(char* arg0, int arg1);
+extern "C" void SetDoorZoneChangeTaskDoor_ov017_021ab698(char* task, int door);
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
@@ -93,7 +93,7 @@ extern "C" ARM void OpenPromptDoors_ov017_02198f84(Struct_ov017_02198f84_3* game
                     door->typeData_2c_.unknown1_0_.unknown_c_[3] = zoneEntry->unknown_54_;
                     zoneEntry->isZoneChangeRequested_2_ = 0;
                 }
-                func_ov017_021ab698((char*)gameResources->pDoorZoneChangeTask_3b10_, (int)door);
+                SetDoorZoneChangeTaskDoor_ov017_021ab698((char*)gameResources->pDoorZoneChangeTask_3b10_, (int)door);
                 AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (struct QueueNode_0201bdac*)gameResources->pDoorZoneChangeTask_3b10_);
             } else if (!(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
                 isPushCountReset = 1;

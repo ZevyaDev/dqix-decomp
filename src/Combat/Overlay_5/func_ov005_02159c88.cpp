@@ -16,7 +16,7 @@ struct Struct_ov005_02153ba4_2 {
 extern "C" long labs(long);
 struct Struct_ov005_02156ecc;
 struct Struct_ov005_02156ecc_2;
-extern "C" void func_ov005_02157174(Struct_ov005_02156ecc*, Struct_ov005_02156ecc_2*);
+extern "C" void SetItemSpritePosition_ov005_02157174(Struct_ov005_02156ecc*, Struct_ov005_02156ecc_2*);
 struct SPRSprite_02015ef4_2;
 struct ItemTable_0201099c_10;
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
                         var10.unknown_4_ = var4;
                         var10.unknown_8_ = 0;
                     }
-                    func_ov005_02157174((Struct_ov005_02156ecc*)var9, (Struct_ov005_02156ecc_2*)&var10);
+                    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var9, (Struct_ov005_02156ecc_2*)&var10);
                 }
             }
         }
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
                 Struct_ov005_02159c88_2* var14 = var13->unknown_8_;
                 Struct_ov005_02159c88 var15 = var14->position_1c_;
                 var15.unknown_4_ = (var12 * 0x18) << 12;
-                func_ov005_02157174((Struct_ov005_02156ecc*)var14, (Struct_ov005_02156ecc_2*)&var15);
+                SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var14, (Struct_ov005_02156ecc_2*)&var15);
                 G3_MTX_PUSH = 0;
                 ((SPRSprite*)((SPRSprite_02015ef4_2*)var14))->DrawAnimatedNoRotation(1);
                 G3_MTX_POP = 1;

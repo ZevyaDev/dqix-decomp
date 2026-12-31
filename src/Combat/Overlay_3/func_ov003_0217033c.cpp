@@ -6,42 +6,42 @@ struct SpriteAnimation_0205a254_2;
 #if defined(jpn)
 extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254*, int, short, short);
 #endif
-extern "C" void func_ov003_021703f0(void*, short*, short*);
+extern "C" void GetGuestListCursorPosition_ov003_021703f0(void*, short*, short*);
 struct SpriteAnimationList_0205a330;
 
-// USA: func_ov003_0217033c
-extern "C" ARM void func_ov003_0217033c(char* arg0) {
-    SpriteAnimationList_0205a254* var0 = *(SpriteAnimationList_0205a254**)(arg0 + 0xa4);
-    if (var0 == NULL) return;
+// USA: DrawGuestListCursor_ov003_0217033c
+extern "C" ARM void DrawGuestListCursor_ov003_0217033c(char* guestList) {
+    SpriteAnimationList_0205a254* spriteList = *(SpriteAnimationList_0205a254**)(guestList + 0xa4);
+    if (spriteList == NULL) return;
 
-    short var1, var2;
-    func_ov003_021703f0(arg0, &var1, &var2);
+    short x, y;
+    GetGuestListCursorPosition_ov003_021703f0(guestList, &x, &y);
 
-    SpriteAnimation_0205a254_2* var3;
-    if (var1 != 0 && var2 != 0) {
-        ((OBJSpriteSet::List*)(var0))->PlaySpriteAnimation(0);
-        var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var0))->GetSprite(0));
-        if (var3 != NULL) {
-            *(unsigned char*)((char*)var3 + 0x15) |= 8;
+    SpriteAnimation_0205a254_2* sprite;
+    if (x != 0 && y != 0) {
+        ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
+        sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        if (sprite != NULL) {
+            *(unsigned char*)((char*)sprite + 0x15) |= 8;
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var0))->UpdateAll(2);
+        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(2);
 #if defined(jpn)
-        SetSpriteAnimationPosition_020e27ec(var0, 0, var1, var2);
+        SetSpriteAnimationPosition_020e27ec(spriteList, 0, x, y);
 #else
-        short var4, var5;
-        var5 = var2;
-        var4 = var1;
-        var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var0))->GetSprite(0));
-        if (var3 != NULL) {
-            *(short*)((char*)var3 + 0x4) = var4;
-            *(short*)((char*)var3 + 0x6) = var5;
+        short spriteX, spriteY;
+        spriteY = y;
+        spriteX = x;
+        sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        if (sprite != NULL) {
+            *(short*)((char*)sprite + 0x4) = spriteX;
+            *(short*)((char*)sprite + 0x6) = spriteY;
         }
 #endif
-        ((OBJSpriteSet*)(arg0 + 0x68))->DrawAll();
+        ((OBJSpriteSet*)(guestList + 0x68))->DrawAll();
         return;
     }
-    var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var0))->GetSprite(0));
-    if (var3 != NULL) {
-        *(unsigned char*)((char*)var3 + 0x15) &= ~8;
+    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != NULL) {
+        *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }
 }

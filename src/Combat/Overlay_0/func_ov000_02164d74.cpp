@@ -71,7 +71,7 @@ extern "C" void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int member
 extern "C" struct Struct_ov000_02164d74_4* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void func_02089560(char* arg0, char* arg1, char* arg2);
-extern "C" void func_0208936c(char* arg0, char* arg1, char* arg2);
+extern "C" void InitPartyMemberCombatStats_0208936c(char* currentStats, char* status, char* baseStats);
 void ApplyCombatantBuffs(int unused, int combatantId);
 extern "C" void AddPartyMemberPanel_ov000_02174738(void* battleUI, int memberIndex);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
@@ -114,7 +114,7 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
             func_02089560((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);
             ApplyCombatantBuffs(battleScene->pBattle_29c_, (short)i);
         } else {
-            func_0208936c((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);
+            InitPartyMemberCombatStats_0208936c((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);
         }
         if (!(member->pCurrentStats_138_->statusFlags_14_ & 1)) {
             member->memberFlags_18c_ &= ~1;

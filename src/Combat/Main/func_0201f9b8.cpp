@@ -13,15 +13,15 @@ struct Struct_020fdcb0_3 {
     unsigned char hasLabelChanged_1d_;
 };
 
-// USA: func_0201f9b8
-extern "C" ARM void func_0201f9b8(struct Struct_020fdcb0_3* arg0) {
-    arg0->currHP_0_ = -1;
-    arg0->currMP_4_ = -1;
-    arg0->maxHP_8_ = -1;
-    arg0->maxMP_c_ = -1;
-    arg0->vocation_10_ = 0;
-    arg0->level_14_ = 0;
-    arg0->statusFlags_18_ = 0;
-    arg0->hasStatsChanged_1c_ = 0;
-    arg0->hasLabelChanged_1d_ = 0;
+// USA: ResetPartyStatsCacheEntry_0201f9b8
+extern "C" ARM void ResetPartyStatsCacheEntry_0201f9b8(struct Struct_020fdcb0_3* stats) {
+    stats->currHP_0_ = -1;
+    stats->currMP_4_ = -1;
+    stats->maxHP_8_ = -1;
+    stats->maxMP_c_ = -1;
+    stats->vocation_10_ = 0;
+    stats->level_14_ = 0;
+    stats->statusFlags_18_ = 0;
+    stats->hasStatsChanged_1c_ = 0;
+    stats->hasLabelChanged_1d_ = 0;
 }

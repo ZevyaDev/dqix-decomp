@@ -31,7 +31,7 @@ struct Struct_020dd8b4_4 {
     unsigned short maxMP_78_;
 };
 extern "C" char* func_02053c6c(unsigned char*);
-extern "C" int func_02084fc8(char*);
+extern "C" int GetEquipmentMPAbsorptionRate_02084fc8(char*);
 extern "C" int GetEquipmentBlockChance_02084ee8(void*);
 extern "C" int GetEquipmentEvasionChance_02084f58(void*);
 extern "C" int GetEquipmentCritRate_02084e78(void*);
@@ -48,7 +48,7 @@ extern "C" ARM void FillEquipStatComparison_020dd8b4(Struct_020dd8b4_4* comparis
     char* memberData = func_02053c6c((unsigned char*)partyMember);
     comparison->attack_3c_ = partyMember->pBaseStats_134_->primaryStats.attack;
     comparison->defense_40_ = partyMember->pBaseStats_134_->primaryStats.defense;
-    comparison->mpAbsorptionRate_44_ = func_02084fc8(memberData);
+    comparison->mpAbsorptionRate_44_ = GetEquipmentMPAbsorptionRate_02084fc8(memberData);
     comparison->blockChance_4c_ = GetEquipmentBlockChance_02084ee8(memberData);
     comparison->evasionChance_54_ = GetEquipmentEvasionChance_02084f58(memberData);
     comparison->critRate_5c_ = GetEquipmentCritRate_02084e78(memberData);

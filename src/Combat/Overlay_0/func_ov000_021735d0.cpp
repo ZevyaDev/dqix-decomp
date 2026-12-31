@@ -28,7 +28,7 @@ struct Struct_ov000_021735d0_2 {char unknown_0_[0x10];signed char windowStack_10
 struct Struct_ov000_021735d0_3;struct BGLayer_02020cb8_5;struct Struct_ov000_021735d0_4;struct Struct_ov000_021735d0_5;
 extern "C" Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void ClearBattleMenuTouchedIndex_ov000_02175440(void*);
-extern "C" void func_ov000_02174fc0(void*);
+extern "C" void UpdatePartyMemberPanelXPositions_ov000_02174fc0(void*);
 extern "C" void func_ov000_021754fc(Struct_ov000_021735d0_4*,int);
 extern "C" void func_ov000_02180b50(Struct_ov000_021735d0_5*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
         battleUI->cursorChange_118_=UpdateTextWindowManager_0205d0e0(battleUI->windowManager_188_,ticks);
         if(isCursorSuspended){if(isTouchMenuCursorEnabled)battleUI->isTouchMenuCursorEnabled_21c_=true;if(isKeyMenuCursorEnabled)battleUI->isKeyMenuCursorEnabled_21d_=true;}
     }
-    func_ov000_02175fc8(battleUI);func_ov000_02174d08(battleUI);func_ov000_02174fc0(battleUI);
+    func_ov000_02175fc8(battleUI);func_ov000_02174d08(battleUI);UpdatePartyMemberPanelXPositions_ov000_02174fc0(battleUI);
     func_ov000_02175024(battleUI,ticks);func_ov000_021754fc((Struct_ov000_021735d0_4*)battleUI,ticks);
     if(battleUI->flags_1d72_&0x200){
         void* protagonistPanel=FindPartyMemberPanel_ov000_02161318(battleUI,(signed char)GetProtagonistObjectIndex_020100a8(GameState::GetInstance()));

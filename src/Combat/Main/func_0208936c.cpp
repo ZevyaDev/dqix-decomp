@@ -6,43 +6,43 @@ extern "C" void CopyAttributeSusceptibilities_02082d38(struct Struct_02082828* d
 extern "C" void InitModifiableCombatStats_020891cc(void* stats, void* arg1, void* arg2);
 
 struct Struct_0208936c {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int charm_0_0_ : 10;
+    unsigned int magicalMight_1_2_ : 10;
+    unsigned int magicalMending_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
-// USA: func_0208936c
-extern "C" ARM void func_0208936c(char* arg0, char* arg1, char* arg2) {
-    InitModifiableCombatStats_020891cc(arg0, arg1, arg2);
+// USA: InitPartyMemberCombatStats_0208936c
+extern "C" ARM void InitPartyMemberCombatStats_0208936c(char* currentStats, char* status, char* baseStats) {
+    InitModifiableCombatStats_020891cc(currentStats, status, baseStats);
 
-    *(unsigned short*)(arg0 + 0x0) = *(unsigned short*)(arg1 + 0x4);
-    *(unsigned short*)(arg0 + 0x2) = *(unsigned short*)(arg1 + 0x6);
-    *(unsigned short*)(arg0 + 0x4) = *(unsigned short*)(arg2 + 0x30);
-    *(unsigned short*)(arg0 + 0x6) = *(unsigned short*)(arg2 + 0x32);
-    CopyAttributeSusceptibilities_02082d38((struct Struct_02082828*)(arg0 + 0x3e), (struct Struct_02082828*)(arg1 + 0x9));
+    *(unsigned short*)(currentStats + 0x0) = *(unsigned short*)(status + 0x4);
+    *(unsigned short*)(currentStats + 0x2) = *(unsigned short*)(status + 0x6);
+    *(unsigned short*)(currentStats + 0x4) = *(unsigned short*)(baseStats + 0x30);
+    *(unsigned short*)(currentStats + 0x6) = *(unsigned short*)(baseStats + 0x32);
+    CopyAttributeSusceptibilities_02082d38((struct Struct_02082828*)(currentStats + 0x3e), (struct Struct_02082828*)(status + 0x9));
 
-    *(unsigned char*)(arg0 + 0x24) = *(unsigned char*)(arg1 + 0x8);
+    *(unsigned char*)(currentStats + 0x24) = *(unsigned char*)(status + 0x8);
 
-    unsigned int var0 = *(unsigned int*)(arg1 + 0x0);
-    *(unsigned int*)(arg0 + 0x14) = var0;
-    if (var0 & 0x2) {
-        unsigned short var1 = *(unsigned short*)(arg0 + 0x22);
-        var1 = (var1 & ~3) | 1;
-        *(unsigned short*)(arg0 + 0x22) = var1;
+    unsigned int statusFlags = *(unsigned int*)(status + 0x0);
+    *(unsigned int*)(currentStats + 0x14) = statusFlags;
+    if (statusFlags & 0x2) {
+        unsigned short statusFields = *(unsigned short*)(currentStats + 0x22);
+        statusFields = (statusFields & ~3) | 1;
+        *(unsigned short*)(currentStats + 0x22) = statusFields;
     }
 
-    unsigned char var2 = *(unsigned char*)(arg0 + 0x24);
-    if (var2 != 0) {
-        *(unsigned int*)(arg0 + 0x14) |= 0x800000;
-        *(unsigned char*)(arg0 + 0x24) = var2;
+    unsigned char tensionStage = *(unsigned char*)(currentStats + 0x24);
+    if (tensionStage != 0) {
+        *(unsigned int*)(currentStats + 0x14) |= 0x800000;
+        *(unsigned char*)(currentStats + 0x24) = tensionStage;
     }
 
-    *(unsigned short*)(arg0 + 0xc) = *(unsigned short*)(arg2 + 0x38);
-    *(unsigned short*)(arg0 + 0x8) = *(unsigned short*)(arg2 + 0x34);
-    *(unsigned short*)(arg0 + 0xa) = *(unsigned short*)(arg2 + 0x36);
-    ((Struct_0208936c*)(arg0 + 0x10))->unknown_0_0_ = (unsigned short)((Struct_0208936c*)(arg2 + 0x3c))->unknown_0_0_;
-    ((Struct_0208936c*)(arg0 + 0x10))->unknown_1_2_ = (unsigned short)((Struct_0208936c*)(arg2 + 0x3c))->unknown_1_2_;
-    ((Struct_0208936c*)(arg0 + 0x10))->unknown_2_4_ = (unsigned short)((Struct_0208936c*)(arg2 + 0x3c))->unknown_2_4_;
-    *(unsigned char*)(arg0 + 0x26) = 1;
+    *(unsigned short*)(currentStats + 0xc) = *(unsigned short*)(baseStats + 0x38);
+    *(unsigned short*)(currentStats + 0x8) = *(unsigned short*)(baseStats + 0x34);
+    *(unsigned short*)(currentStats + 0xa) = *(unsigned short*)(baseStats + 0x36);
+    ((Struct_0208936c*)(currentStats + 0x10))->charm_0_0_ = (unsigned short)((Struct_0208936c*)(baseStats + 0x3c))->charm_0_0_;
+    ((Struct_0208936c*)(currentStats + 0x10))->magicalMight_1_2_ = (unsigned short)((Struct_0208936c*)(baseStats + 0x3c))->magicalMight_1_2_;
+    ((Struct_0208936c*)(currentStats + 0x10))->magicalMending_2_4_ = (unsigned short)((Struct_0208936c*)(baseStats + 0x3c))->magicalMending_2_4_;
+    *(unsigned char*)(currentStats + 0x26) = 1;
 }

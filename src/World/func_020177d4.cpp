@@ -21,7 +21,7 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
     for (int var4 = 0; var4 < var3; var4++) {
         Struct_020177d4_4 *var5 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var4));
         Struct_02015554 *var6  = &var0->unknown_44_[var4];
-        func_02013018(reinterpret_cast<Struct_02013018 *>(var6));
+        InitBMDJEntry_02013018(reinterpret_cast<Struct_02013018 *>(var6));
         var6->id_0_ = var5->unknown_0_;
     }
 

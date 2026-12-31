@@ -9,11 +9,11 @@ struct Struct_0200f3a4_11 {
     int elapsedSeconds_8_;
 };
 
-// USA: func_0200fad4
+// USA: ResetPalTimer_0200fad4
 // Zeroes the first 6 bytes, clears the flag bits at +0x6, and clears the word at +0x8.
-extern "C" ARM void func_0200fad4(struct Struct_0200f3a4_11* arg0) {
-    VectorizedMemset(arg0, 0, 6);
-    arg0->unknown_6_0_ = 0;
-    arg0->unknown_6_1_ = 0;
-    arg0->elapsedSeconds_8_ = 0;
+extern "C" ARM void ResetPalTimer_0200fad4(struct Struct_0200f3a4_11* timer) {
+    VectorizedMemset(timer, 0, 6);
+    timer->unknown_6_0_ = 0;
+    timer->unknown_6_1_ = 0;
+    timer->elapsedSeconds_8_ = 0;
 }

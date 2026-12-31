@@ -162,7 +162,7 @@ extern "C" void InitMessageGlyphs_020432c4(void* window);
 extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isQuestersRestLevelApplied);
 extern "C" void ResetBattleRecordsTask_ov017_021c0820(Struct_ov017_021c0580*);
 struct Struct_ov017_021c0334;
-extern "C" void func_ov017_021c0334(Struct_ov017_021c0334*);
+extern "C" void ResetDefeatedMonsterListTask_ov017_021c0334(Struct_ov017_021c0334*);
 struct Struct_ov017_021b146c;
 extern "C" void ResetKrakPotTask_ov017_021b14a0(Struct_ov017_021b146c*);
 extern "C" void SetKrakPotTaskIsOpenedFromRecordsMenu_ov017_021b1d3c(void* task, int isOpenedFromRecordsMenu);
@@ -400,7 +400,7 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
             ResetBattleRecordsTask_ov017_021c0820((Struct_ov017_021c0580*)recordsMenu);
             recordsMenu->listId_24_ = 0;
             node = (QueueNode_020469f8_2*)var16->unknown_ptr_array_3afc[15];
-            func_ov017_021c0334((Struct_ov017_021c0334*)node);
+            ResetDefeatedMonsterListTask_ov017_021c0334((Struct_ov017_021c0334*)node);
             PrependToQueue_020469f8(queue, node);
             return;
         case 2:

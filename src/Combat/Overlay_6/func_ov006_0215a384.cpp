@@ -52,10 +52,10 @@ struct KrakPotMenu_ov006_02157a60 {
     short ingredientIds_378_[3];
 };
 
-extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2* arg0);
+extern "C" void ResetKrakPotItem_ov006_02157c78(Struct_ov006_02157a60_2* item);
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2* dst, ItemData_0208358c_2* src);
 extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* recipeList, int recipeId);
-extern "C" void func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
+extern "C" void LoadItemsByIds_020deef4(int items, int fileData, int fileSize, short* itemIds, short itemIdCount);
 extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1);
 
 extern "C" const Struct_ov006_0215ffda gInitialAlchemyItemIds_ov006_0215ffda;
@@ -73,7 +73,7 @@ extern "C" ARM unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMen
             ItemData_0208358c_2 loadedItemData[4];
             unsigned char i;
             for (i = 0; i < 4; i++) {
-                func_ov006_02157c78((Struct_ov006_02157a60_2*)&menu->unknown_17c_[i]);
+                ResetKrakPotItem_ov006_02157c78((Struct_ov006_02157a60_2*)&menu->unknown_17c_[i]);
                 CopyItemData_020836e4(&loadedItemData[i], &menu->unknown_17c_[i].unknown_0_);
             }
             Struct_ov006_021537d0* recipe = menu->pRecipe_34_;
@@ -110,7 +110,7 @@ extern "C" ARM unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMen
                     itemIds.itemIds_0_[3] = recipeThirdIngredientId;
                 }
             }
-            func_020deef4((int)loadedItemData, (int)fileData, fileSize, itemIds.itemIds_0_, 4);
+            LoadItemsByIds_020deef4((int)loadedItemData, (int)fileData, fileSize, itemIds.itemIds_0_, 4);
             if (itemIds.itemIds_0_[1] == itemIds.itemIds_0_[2] && itemIds.itemIds_0_[2] > 0)
                 CopyItemData_020836e4(&loadedItemData[2], &loadedItemData[1]);
             if (itemIds.itemIds_0_[1] == itemIds.itemIds_0_[3] && itemIds.itemIds_0_[3] > 0)

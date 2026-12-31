@@ -61,7 +61,7 @@ extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" void func_020a8170(Struct_020a8170* arg0);
 extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);
-extern "C" void func_020a8304(void* arg0);
+extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(short shipZoneId, short shipFeatureId, int isShipAtSea, int arg3);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
@@ -132,7 +132,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
             char zoomDestinations[0x10];
             func_020a8170((Struct_020a8170*)zoomDestinations);
             func_020a818c(zoomDestinations, &allocator);
-            func_020a8304(zoomDestinations);
+            ListFlaggedDestinations_020a8304(zoomDestinations);
             Struct_020a83fc_2* zoomDestination = func_020a83fc((Struct_020a83fc*)zoomDestinations, returnZoneId);
             if (zoomDestination) {
                 *(unsigned short*)(zone + Enum_ov017_0219bfb4_10118) = zoomDestination->shipZoneId_1a_;

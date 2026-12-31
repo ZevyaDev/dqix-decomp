@@ -14,17 +14,17 @@ extern int data_ov023_021ff9e0[];
 #define TEXT_POSITION 0x75c
 #endif
 
-// USA: func_ov023_021e0eb8
-extern "C" ARM void func_ov023_021e0eb8(void* arg0) {
-    char var0[0xe0];
-    InitTextWindow_0204c684(var0);
+// USA: LoadItemInfoPanelPlacesWindow_ov023_021e0eb8
+extern "C" ARM void LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(void* panel) {
+    char textWindow[0xe0];
+    InitTextWindow_0204c684(textWindow);
 
-    if (func_ov023_021ddc34(var0, 0, 0, 0x1c, 6)) {
-        if (!(*(unsigned short*)((char*)arg0 + TEXT_FLAGS) & 0x400)) {
-            DrawItemInfoPanelPlaces_ov023_021db634((char*)arg0 + 0xcc, var0);
+    if (func_ov023_021ddc34(textWindow, 0, 0, 0x1c, 6)) {
+        if (!(*(unsigned short*)((char*)panel + TEXT_FLAGS) & 0x400)) {
+            DrawItemInfoPanelPlaces_ov023_021db634((char*)panel + 0xcc, textWindow);
         }
 
-        int var1 = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 0);
-        *(int*)((char*)arg0 + TEXT_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION) + var1;
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 0);
+        *(int*)((char*)panel + TEXT_POSITION) = *(int*)((char*)panel + TEXT_POSITION) + characterDataSize;
     }
 }
