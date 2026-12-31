@@ -16,7 +16,7 @@ extern "C" void func_020ca458(unsigned int value, void* dest, int count);
 extern "C" void VectorizedMemset(void* dst, int val, int size);
 
 extern "C" void func_ov027_021d8c20(int arg0, int arg1, int arg2);
-extern "C" void func_ov027_021d9618(int arg0);
+extern "C" void HandleMultibootChildPackets_ov027_021d9618(int receiveBuffer);
 extern "C" void func_ov027_021dd5f4(int arg0);
 extern "C" int func_ov027_021dd04c();
 extern "C" void func_ov027_021dae40(int arg0, int arg1, int arg2);
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         break;
     }
     case 3:
-        func_ov027_021d9618((int)arg1);
+        HandleMultibootChildPackets_ov027_021d9618((int)arg1);
         break;
     case 0x19:
         func_ov027_021d9bdc();

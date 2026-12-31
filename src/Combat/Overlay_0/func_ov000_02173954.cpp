@@ -35,7 +35,7 @@ extern "C" int IsPanelShown_ov000_0217f5dc(void*);
 extern "C" void DrawCoupDeGraceHighlight_ov000_021707f0(void*);
 extern "C" void func_ov000_02181164(void*, int, int, int, int, int, int, int);
 extern "C" int func_ov000_02174324(void*, int, int, int);
-extern "C" void func_ov000_02180ca8(void*, void*, void*);
+extern "C" void DrawPanelCommandStatus_ov000_02180ca8(void*, void*, void*);
 #if defined(jpn)
 extern "C" void func_ov000_0218124c(void*, int, void*, int, short, short);
 #else
@@ -275,7 +275,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
 #else
             ((BGLayer*)((struct Struct_0204b878*)bgLayer))->BlitSprite((const BGLayer::Sprite*)((int)panelSprite), 0, 0, tileX + 1, tileY, 0x20, 0x19, memberIndex + 2);
 #endif
-            func_ov000_02180ca8(battleUI, panel, bgLayer);
+            DrawPanelCommandStatus_ov000_02180ca8(battleUI, panel, bgLayer);
 #if defined(jpn)
             if (!func_ov000_02174324(battleUI, memberIndex, x + 0x30, y + 0x16)) {
                 func_ov000_021811f4(battleUI, memberIndex, bgLayer, level, tileX + 8, tileY + 3);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 
-extern "C" int func_ov004_02153c74(void* arg0);
+extern "C" int GetSelectedWardrobeItem_ov004_02153c74(void* menu);
 extern "C" int func_ov004_02154984(void* arg0);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -54,7 +54,7 @@ struct Struct_ov004_021549e4_7 {
 
 // USA: ToggleWardrobeSortOrder_ov004_021549e4
 extern "C" ARM int ToggleWardrobeSortOrder_ov004_021549e4(void* menu) {
-    void* selectedItem = (void*)func_ov004_02153c74(menu);
+    void* selectedItem = (void*)GetSelectedWardrobeItem_ov004_02153c74(menu);
     if (!selectedItem) return 0;
 
     gWardrobeCompletion_ov004_021707c0->sortOrder_7c_++;

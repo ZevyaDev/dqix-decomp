@@ -137,7 +137,7 @@ extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(KrakPotMenu_ov006_02157a60* 
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" Struct_ov006_021537d0* GetKrakPotPageRecipe_ov006_02158d8c(void* menu, short row);
-extern "C" Struct_ov006_021555b0* func_ov006_02153c6c(void* arg0, short arg1);
+extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
 extern "C" void func_ov006_02153b9c(void* arg0, short arg1, unsigned char* arg2);
 extern "C" void HideKrakPotItemInfoPanel_ov006_02157184(Struct_ov006_02157184* krakPotMainScreen);
 extern "C" void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
         Struct_ov006_021555b0* recipeState = 0;
         if (recipe != 0)
         {
-            recipeState = func_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
+            recipeState = FindKrakPotRecipeState_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
             func_ov006_02153b9c(menu->unknown_74_, recipe->recipeId_0_, menu->ingredientHeldCounts_398_);
         }
         else

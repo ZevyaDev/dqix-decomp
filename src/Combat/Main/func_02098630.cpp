@@ -45,7 +45,7 @@ struct Struct_02098630_2
 
 extern "C" int func_02098a84(Struct_02097cac_2*);
 extern "C" Struct_02098630* func_02098834(Struct_02098630*, Struct_02098630*);
-extern "C" void func_020989cc(Struct_02097cac_2*);
+extern "C" void UpdateQuestersRestLevel_020989cc(Struct_02097cac_2*);
 extern "C" int GetCurrentDate_020cf0fc(int);
 
 // USA: func_02098630
@@ -84,7 +84,7 @@ extern "C" ARM int func_02098630(Struct_02097cac_2* arg0, Struct_02098630* arg1,
         arg0->unknown_0_[var1].unknown_e_3_ = var5.day_8_;
     }
     if (arg3)
-        func_020989cc(arg0);
+        UpdateQuestersRestLevel_020989cc(arg0);
     unsigned int var6 = var4->unknown_10_2_;
     for (int var7 = 0; var7 < 3; var7++)
     {

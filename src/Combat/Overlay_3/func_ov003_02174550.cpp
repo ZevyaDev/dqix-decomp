@@ -32,7 +32,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menu
 extern "C" void CloseShopItemInfoPanel_ov003_021749c0(char* shop);
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWindow);
-extern "C" void func_ov003_02175cb0(char* arg0, int arg1);
+extern "C" void GiveBoughtItem_ov003_02175cb0(char* shop, int isOverflowToHeldItems);
 
 // USA: func_ov003_02174550
 extern "C" ARM void func_ov003_02174550(char* arg0) {
@@ -56,6 +56,6 @@ extern "C" ARM void func_ov003_02174550(char* arg0) {
     }
 
     if (*(unsigned char*)(arg0 + Enum_ov003_02174550_4175) != 0) {
-        func_ov003_02175cb0(arg0, 1);
+        GiveBoughtItem_ov003_02175cb0(arg0, 1);
     }
 }

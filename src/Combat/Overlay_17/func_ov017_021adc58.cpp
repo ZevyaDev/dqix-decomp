@@ -4,21 +4,21 @@
 struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 
-// USA: func_ov017_021adc58
-extern "C" ARM void func_ov017_021adc58(unsigned char* arg0) {
-	ResetQueueNode_0204693c((struct QueueNode_0204693c*)arg0);
-	arg0[0x0] = 0x21;
-	arg0[0x9] = 0;
-	*(short*)(arg0 + 0xe) = 0;
-	arg0[0xa] = 0;
-	arg0[0xc] = 0xf;
-	arg0[0x20] = 0;
-	arg0[0x21] = 0;
-	*(short*)(arg0 + 0x28) = 0;
-	*(int*)(arg0 + 0x24) = 0;
-	*(int*)(arg0 + 0x14) = 0;
-	*(int*)(arg0 + 0x18) = 0;
-	*(int*)(arg0 + 0x1c) = 0;
-	arg0[0xb] = 0;
-	((SafeAllocator*)(arg0 + 0x2c))->ResetAllocatorPointer();
+// USA: ResetChestOpeningTask_ov017_021adc58
+extern "C" ARM void ResetChestOpeningTask_ov017_021adc58(unsigned char* task) {
+	ResetQueueNode_0204693c((struct QueueNode_0204693c*)task);
+	task[0x0] = 0x21;
+	task[0x9] = 0;
+	*(short*)(task + 0xe) = 0;
+	task[0xa] = 0;
+	task[0xc] = 0xf;
+	task[0x20] = 0;
+	task[0x21] = 0;
+	*(short*)(task + 0x28) = 0;
+	*(int*)(task + 0x24) = 0;
+	*(int*)(task + 0x14) = 0;
+	*(int*)(task + 0x18) = 0;
+	*(int*)(task + 0x1c) = 0;
+	task[0xb] = 0;
+	((SafeAllocator*)(task + 0x2c))->ResetAllocatorPointer();
 }

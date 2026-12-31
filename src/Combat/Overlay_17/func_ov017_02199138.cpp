@@ -10,7 +10,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
-extern "C" void func_ov017_021b57fc(void* arg0);
+extern "C" void ResetPotOrBarrelLootTask_ov017_021b57fc(void* task);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_02199138(char* arg0) {
         RunDeferredTriggerActions_0206f81c(&var4);
         return;
     }
-    func_ov017_021b57fc(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_2812));
+    ResetPotOrBarrelLootTask_ov017_021b57fc(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_2812));
     *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_2812)) + 0x1c) = (int)var1;
     *(unsigned short*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_2812)) + 0x10) =
         *(unsigned short*)(arg0 + Enum_ov017_02199138_13824 + Enum_ov017_02199138_182);

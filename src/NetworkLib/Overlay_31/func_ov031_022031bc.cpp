@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" unsigned short func_ov031_02203078(void);
+extern "C" unsigned short ChooseUnusedLocalPort_ov031_02203078(void);
 
 struct Struct_ov031_0224c980_6 {
 	char unknown_0_[0x50];
@@ -35,5 +35,5 @@ extern "C" ARM void SetConnectionEndpoints_ov031_022031bc(int localPort, unsigne
 		connection->localPort_a_ = (unsigned short)localPort;
 		return;
 	}
-	connection->localPort_a_ = func_ov031_02203078();
+	connection->localPort_a_ = ChooseUnusedLocalPort_ov031_02203078();
 }

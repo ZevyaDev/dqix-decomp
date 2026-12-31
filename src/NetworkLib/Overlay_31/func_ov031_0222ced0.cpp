@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02223fa0(void);
+extern "C" int GetKeyboardKeyCode_ov031_02223fa0(void);
 extern "C" void func_ov031_02223fb4(int);
 extern "C" void func_ov031_02223fc8(int);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
@@ -21,7 +21,7 @@ extern Struct_ov031_0222ced0* gTextEntryPage_ov031_02290c94;
 
 // USA: UpdateTextEntryFromKeyboard_ov031_0222ced0
 extern "C" ARM void UpdateTextEntryFromKeyboard_ov031_0222ced0(void) {
-	int keyCode = func_ov031_02223fa0();
+	int keyCode = GetKeyboardKeyCode_ov031_02223fa0();
 	switch (keyCode) {
 	case 0:
 		goto epilogueA;

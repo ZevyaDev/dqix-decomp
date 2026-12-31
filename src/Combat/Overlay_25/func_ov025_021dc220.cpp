@@ -8,7 +8,7 @@ enum { Enum_ov025_021dc220_3704 = 0xe78 };
 #include "GameState/GameState.h"
 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" int func_ov000_021627fc(void* arg0);
+extern "C" int IsCurrentActionTargetSingledOut_ov000_021627fc(void* battleScene);
 struct BattleAction_ov000_0215440c;
 extern "C" void* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov025_021dc220(void* arg0) {
     void* var2 = GetCurrentBattleAction_ov000_02160f20(arg0);
     short var3 = -1;
 
-    if (func_ov000_021627fc(arg0)) {
+    if (IsCurrentActionTargetSingledOut_ov000_021627fc(arg0)) {
         *(int*)(data_ov025_021ef404 + 4) = 1;
         var0->step_eac_ = 6;
         {

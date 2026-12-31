@@ -19,7 +19,7 @@ struct Struct_020a94f8_2 {
     int checksum_0_;
     char unknown_4_[0x10];
 };
-extern "C" int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1);
+extern "C" int ReadSaveHeader_020a94f8(struct Struct_020a94f8_2* header, int isSecondCopy);
 
 struct Struct_020ab7a8_2 {
     int checksum_0_;
@@ -104,7 +104,7 @@ extern "C" ARM int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCo
         }
         FinishSaveMemoryAccess_02075cb8();
         if (isSecondCopySource) {
-            if (func_020a94f8(&header, 1) != 0) {
+            if (ReadSaveHeader_020a94f8(&header, 1) != 0) {
                 header.unknown_4_[0] = 0;
                 header.checksum_0_ = ComputeCRC32_01ff85b8((char*)&header + 4, 0x10);
                 WriteSaveMemory_02075acc(0x10, &header, 0x14, 0);

@@ -106,14 +106,14 @@ extern "C" void* GetEffectManager_02057924(void);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" Struct_0209494c* GetNoticeQueue_020936f8(void);
-extern "C" int func_0209494c(Struct_0209494c* arg0);
+extern "C" int IsNoticeQueueIdle_0209494c(Struct_0209494c* noticeQueue);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void OpenCommunicationErrorWindow_ov017_021adb50(char* task);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_0205ce94(unsigned char* arg0);
+extern "C" void CloseChoiceListInstantly_0205ce94(unsigned char* choiceList);
 extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureVRAMArea);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -144,7 +144,7 @@ extern "C" void RemoveIdleEventTask_ov017_02197528(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
-extern "C" void func_ov017_021b11b0(Struct_ov003_021638e4_2* arg0);
+extern "C" void ResetPlayerLeaveTask_ov017_021b11b0(Struct_ov003_021638e4_2* task);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void InitMemberNoun_020e4c74(void* noun, GameObject* member);
@@ -194,7 +194,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
     *(short*)((char*)object + 0xb2) = 0;
 
     if (task->state_1c_ == 0) {
-        if (task->isReturningHome_280_ && !func_0209494c(GetNoticeQueue_020936f8())) {
+        if (task->isReturningHome_280_ && !IsNoticeQueueIdle_0209494c(GetNoticeQueue_020936f8())) {
             return;
         }
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
@@ -244,7 +244,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
             return;
         }
         if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
-            func_0205ce94(task->choiceList_44_);
+            CloseChoiceListInstantly_0205ce94(task->choiceList_44_);
         }
         AddEffectResource_02057e6c(effectManager, 8, &task->allocator_8_, fileData, fileSize, textureVRAMArea);
         loader->RemoveTask(task->loadTaskId_40_);
@@ -445,7 +445,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
             return;
         }
         Struct_ov003_021638e4_2* node = (Struct_ov003_021638e4_2*)gameResources->unknown_ptr_array_3afc[0xe];
-        func_ov017_021b11b0(node);
+        ResetPlayerLeaveTask_ov017_021b11b0(node);
         PrependToQueue_020469f8(queue, (QueueNode_020469f8_2*)node);
         task->state_1c_ = 5;
     } else if (task->state_1c_ == 0xa) {

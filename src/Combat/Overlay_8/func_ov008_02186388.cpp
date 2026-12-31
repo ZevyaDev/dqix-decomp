@@ -171,7 +171,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" Struct_ov006_02158478* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 struct Struct_ov008_02184a4c_13;
-extern "C" void func_ov008_02187664(Struct_ov008_02184a4c_13*, int);
+extern "C" void OpenBattleRecordsHeadingWindow_ov008_02187664(Struct_ov008_02184a4c_13*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 #if defined(jpn)
 extern "C" void LoadStringByIdFromFile_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount);
@@ -227,7 +227,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     if (step == 1 && LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 1))
     {
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, CLEAR_RECORDS);
-        func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)CLEAR_RECORDS);
+        OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)CLEAR_RECORDS);
         func_ov008_02187a70(battleRecords, CLEAR_RECORDS);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, CLEAR_RECORDS);
         for (int i = 0; i < 5; i++)
@@ -341,7 +341,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     if (step == 6 && LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 0))
     {
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, NULL);
-        func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)NULL);
+        OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)NULL);
         func_ov008_02187a70(battleRecords, NULL);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);
         for (int i = 0; i < 6; i++)

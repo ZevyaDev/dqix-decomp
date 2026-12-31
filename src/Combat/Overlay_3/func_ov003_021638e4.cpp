@@ -73,7 +73,7 @@ struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
 struct Struct_ov003_021638e4_2;
-extern "C" void func_ov017_021b11b0(Struct_ov003_021638e4_2*);
+extern "C" void ResetPlayerLeaveTask_ov017_021b11b0(Struct_ov003_021638e4_2*);
 extern "C" int *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
@@ -166,7 +166,7 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
                 PrependToQueue_020469f8((Queue_020469f8*)taskQueue, (QueueNode_020469f8_2*)joinTask);
             } else {
                 Struct_ov000_0215b278 *leaveTask = *(Struct_ov000_0215b278 **) (gameResources + 0x3000 + RES_NODE_B_021638e4);
-                func_ov017_021b11b0((Struct_ov003_021638e4_2*)leaveTask);
+                ResetPlayerLeaveTask_ov017_021b11b0((Struct_ov003_021638e4_2*)leaveTask);
                 PrependToQueue_020469f8((Queue_020469f8*)taskQueue, (QueueNode_020469f8_2*)leaveTask);
             }
             pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;

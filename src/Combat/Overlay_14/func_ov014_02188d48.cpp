@@ -51,7 +51,7 @@ struct Zone3D_0201bb78;
 
 extern "C" unsigned int func_ov014_0218934c(Struct_ov014_02188d48_3* arg0);
 extern "C" bool func_ov014_02188b20(Struct_ov014_02188d48_3* arg0, bool arg1);
-extern "C" void func_ov014_02189244(Struct_ov014_02188d48_4* arg0, Struct_ov014_02188d48_4* arg1, char* arg2, int arg3);
+extern "C" void OpenMonsterHauntsFile_ov014_02189244(Struct_ov014_02188d48_4* monsterHaunts, Struct_ov014_02188d48_4* fileData, char* outIsAlreadyOpen, int groupCallback);
 extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
 extern "C" Struct_ov014_02188d48* BinarySearchMonsterHaunts_ov014_021892d4(Struct_ov014_02188d48_3* monsterHaunts, int key, int (*getKey)(Struct_ov014_02188d48* entry));
 extern "C" char* FixMonsterHauntsStringPointer_ov014_02188ba0(Struct_ov014_02188d48_3* monsterHaunts, char* initial, char* fallback);
@@ -96,7 +96,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
         Struct_ov014_02188d48* var4;
 
         memset(&var2, 0, sizeof(var2));
-        func_ov014_02189244((Struct_ov014_02188d48_4*)&var2, (Struct_ov014_02188d48_4*)arg2, (char*)&var3, NULL);
+        OpenMonsterHauntsFile_ov014_02189244((Struct_ov014_02188d48_4*)&var2, (Struct_ov014_02188d48_4*)arg2, (char*)&var3, NULL);
         var4 = BinarySearchMonsterHaunts_ov014_021892d4(&var2, arg4, func_ov014_02188b18);
         if (var4 != NULL) {
             char* var5;

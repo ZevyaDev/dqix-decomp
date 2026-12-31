@@ -61,7 +61,7 @@ extern "C" int func_ov031_0222053c(void* arg0);
 extern "C" void func_ov031_022201cc(int arg0, Struct_ov031_02207204* arg1, void* arg2, int arg3);
 extern "C" int func_ov031_022204ec(void* arg0, int arg1, void* arg2, void* arg3);
 extern "C" Struct_ov031_0224fb40* func_ov031_02220298(void* arg0, int* arg1, int* arg2);
-extern "C" void func_ov031_02222848(unsigned char* arg0, void* arg1, unsigned int arg2);
+extern "C" void CalculateMD5Hash_ov031_02222848(unsigned char* hashOutput, void* hashInput, unsigned int length);
 extern "C" int func_ov031_022203f0(void* arg0, int arg1, const void* arg2, int arg3);
 extern "C" int BuildSimpleStartMessage_ov031_022202cc(void* message, int messageType, void* messageBody, int bodyLength, const void* cipherKey);
 extern "C" int func_ov031_022206e0(void* arg0);
@@ -161,7 +161,7 @@ extern "C" THUMB int func_ov031_02220af0() {
                 if (var8 == 0x101) {
                     unsigned int var11 = GetCurrentMilliseconds_ov031_02222870();
                     gSimpleStartSessionKey_ov031_0224fb40 = *var10;
-                    func_ov031_02222848(data_ov031_0224fb48, &var11, 4);
+                    CalculateMD5Hash_ov031_02222848(data_ov031_0224fb48, &var11, 4);
                     var5 = 0;
                     gSimpleStartState_ov031_0224f670.unknown_1c_ = 7;
                     gSimpleStartState_ov031_0224f670.unknown_38_ = 5;

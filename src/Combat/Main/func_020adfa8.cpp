@@ -5,7 +5,7 @@ short fix32cos(int x);
 short fix32sin(int x);
 
 struct Struct_020acecc_7;
-extern "C" void func_020ad1f0(struct Struct_020acecc_7* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_020ad1f0(struct Struct_020acecc_7* vec, int x, int y, int z);
 
 void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_020adfa8(Struct_020adfa8* arg0) {
     var2.z = var3;
     Vector3fix_Normalize(&var2, &var2);
     Vector3i var4;
-    func_020ad1f0((struct Struct_020acecc_7*)&var4, -var2.x, -var2.y, -var2.z);
+    SetVector3iComponents_020ad1f0((struct Struct_020acecc_7*)&var4, -var2.x, -var2.y, -var2.z);
     Vector3i var5;
     Vector3fixMultiplyScalar(&var4, 0x1ccc, &var5);
     Vector3i var6;

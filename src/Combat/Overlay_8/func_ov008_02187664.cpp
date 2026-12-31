@@ -16,43 +16,43 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov008_02184a4c_13 {
     char unknown_0_[0xb8];
-    void* unknown_b8_;
+    void* pTextBuffer_b8_;
     char unknown_bc_[0x1d0 - 0xbc];
-    unsigned short unknown_1d0_;
-    unsigned short unknown_1d2_;
-    unsigned short unknown_1d4_;
-    unsigned short unknown_1d6_;
-    unsigned short unknown_1d8_;
-    unsigned short unknown_1da_;
-    unsigned short unknown_1dc_;
-    unsigned short unknown_1de_;
+    unsigned short nextWidth_1d0_;
+    unsigned short nextHeight_1d2_;
+    unsigned short nextX_1d4_;
+    unsigned short nextY_1d6_;
+    unsigned short nextTextX_1d8_;
+    unsigned short nextTextY_1da_;
+    unsigned short nextCharacterAdvance_1dc_;
+    unsigned short nextLineHeight_1de_;
     char unknown_1e0_[0x1e1 - 0x1e0];
-    unsigned char unknown_1e1_;
+    unsigned char nextWindowId_1e1_;
     char unknown_1e2_[0x1e5 - 0x1e2];
-    unsigned char unknown_1e5_;
-    unsigned char unknown_1e6_;
-    unsigned char unknown_1e7_;
+    unsigned char isNextWindowTransparent_1e5_;
+    unsigned char isNextWindowFrameless_1e6_;
+    unsigned char fontSize_1e7_;
 };
 
-// USA: func_ov008_02187664
-extern "C" ARM void func_ov008_02187664(Struct_ov008_02184a4c_13* arg0, int arg1) {
-    arg0->unknown_1d0_ = 0x1e;
-    arg0->unknown_1d2_ = LOW_REGION(2, 3);
-    arg0->unknown_1d4_ = 2;
-    arg0->unknown_1d6_ = 0;
-    arg0->unknown_1d8_ = LOW_REGION(0, 1);
-    arg0->unknown_1da_ = LOW_REGION(3, 2);
-    arg0->unknown_1dc_ = 0xa;
-    arg0->unknown_1de_ = 0xa;
-    arg0->unknown_1e7_ = 0xa;
-    arg0->unknown_1e1_ = 0;
-    arg0->unknown_1e5_ = 1;
-    arg0->unknown_1e6_ = 1;
-    memset(arg0->unknown_b8_, 0, LOW_REGION(0x800, 0x960));
-    AppendBattleRecordsHeading_ov008_02187708(arg0, arg0->unknown_b8_, arg1);
+// USA: OpenBattleRecordsHeadingWindow_ov008_02187664
+extern "C" ARM void OpenBattleRecordsHeadingWindow_ov008_02187664(Struct_ov008_02184a4c_13* battleRecords, int clearRecords) {
+    battleRecords->nextWidth_1d0_ = 0x1e;
+    battleRecords->nextHeight_1d2_ = LOW_REGION(2, 3);
+    battleRecords->nextX_1d4_ = 2;
+    battleRecords->nextY_1d6_ = 0;
+    battleRecords->nextTextX_1d8_ = LOW_REGION(0, 1);
+    battleRecords->nextTextY_1da_ = LOW_REGION(3, 2);
+    battleRecords->nextCharacterAdvance_1dc_ = 0xa;
+    battleRecords->nextLineHeight_1de_ = 0xa;
+    battleRecords->fontSize_1e7_ = 0xa;
+    battleRecords->nextWindowId_1e1_ = 0;
+    battleRecords->isNextWindowTransparent_1e5_ = 1;
+    battleRecords->isNextWindowFrameless_1e6_ = 1;
+    memset(battleRecords->pTextBuffer_b8_, 0, LOW_REGION(0x800, 0x960));
+    AppendBattleRecordsHeading_ov008_02187708(battleRecords, battleRecords->pTextBuffer_b8_, clearRecords);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->unknown_b8_, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304((char*)battleRecords + 0x130, battleRecords->pTextBuffer_b8_, 0, 0, 0, 0, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->unknown_b8_, 0, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304((char*)battleRecords + 0x130, battleRecords->pTextBuffer_b8_, 0, 0, 0, 0, 0, 0);
 #endif
 }

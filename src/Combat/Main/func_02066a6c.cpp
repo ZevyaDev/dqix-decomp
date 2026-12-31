@@ -79,7 +79,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
 #else
 struct Struct_02066a6c_3 { char unknown_0_[4]; signed char unknown_4_; };
 struct Struct_02066a6c_4 {
-    char unknown_0_[12]; int unknown_c_; int unknown_10_; short unknown_14_; short unknown_16_; Struct_02066a6c_3* unknown_18_;
+    char unknown_0_[12]; int x_c_; int y_10_; short z_14_; short unknown_16_; Struct_02066a6c_3* unknown_18_;
 };
 struct Struct_02066a6c_6 { short unknown_0_; short unknown_2_; int unknown_4_; int state_8_; int unknown_c_; int widthScale_10_; int heightScale_14_; int unknown_18_; };
 struct Struct_02042b98_3 { char unknown_0_[0x440]; Struct_02066a6c_6* unknown_440_; };
@@ -100,7 +100,7 @@ extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, shor
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
 extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
-extern "C" void func_02066ce0(Struct_02066a6c_4*, int, int, short);
+extern "C" void SetGlyphSlotPosition_02066ce0(Struct_02066a6c_4*, int, int, short);
 extern "C" void DrawGlyphQuad_020417b0(Struct_02066a6c_4*, int, int, int);
 extern "C" void DrawMessageGlyph_020654b8(Struct_02066a6c_7*, void*, Struct_02066a6c_4*, int, int, int);
 
@@ -150,7 +150,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
             var14 = &arg0->unknown_9b8_[var23];
             if (arg1) DrawMessageGlyph_020654b8(arg0, arg0->unknown_34_, var14, var19, var20, 15);
             else {
-                func_02066ce0(var14, var19, var20, 0);
+                SetGlyphSlotPosition_02066ce0(var14, var19, var20, 0);
                 DrawGlyphQuad_020417b0(var14, arg0->unknown_187c_, 0, 31);
             }
             if (var14->unknown_18_) var19 += var14->unknown_18_->unknown_4_ + 1;

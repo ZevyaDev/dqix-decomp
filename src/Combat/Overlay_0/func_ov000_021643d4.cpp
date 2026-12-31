@@ -213,7 +213,7 @@ extern "C" void SetCamera_020100c4(GameState*, int);
 extern "C" void ResetZone_020134e0(void* zone);
 extern "C" void FreeFieldAllocatorsForBattle_ov017_021a050c(GameResources* gameResources);
 extern "C" int GetAllocatorLayout_ov017_0219e008(void*);
-extern "C" void func_ov017_021a1114(char*);
+extern "C" void FreeLayoutAllocators_ov017_021a1114(char*);
 extern "C" void CreateLayoutAllocators_ov017_021a07f4(int gameResources);
 extern "C" void func_ov017_0219dffc(void*, int);
 struct Struct_02053da0;
@@ -381,7 +381,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
 #endif
     FreeFieldAllocatorsForBattle_ov017_021a050c(gameResourcesForAllocators);
     if (GetAllocatorLayout_ov017_0219e008((void*)gameResources) == 4) {
-        func_ov017_021a1114((char*)gameResources);
+        FreeLayoutAllocators_ov017_021a1114((char*)gameResources);
         CreateLayoutAllocators_ov017_021a07f4(gameResources);
         func_ov017_0219dffc((void*)gameResources, 1);
     }

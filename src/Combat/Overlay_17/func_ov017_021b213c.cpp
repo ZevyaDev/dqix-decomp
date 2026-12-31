@@ -10,7 +10,7 @@ struct Struct_ov004_021589e8 {
 
 extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime);
 
-// USA: func_ov017_021b213c
-extern "C" ARM int func_ov017_021b213c(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1) {
-	return IsDateTimeBefore_ov017_021b2090(arg1, arg0);
+// USA: IsDateTimeAfter_ov017_021b213c
+extern "C" ARM int IsDateTimeAfter_ov017_021b213c(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime) {
+	return IsDateTimeBefore_ov017_021b2090(otherDateTime, dateTime);
 }

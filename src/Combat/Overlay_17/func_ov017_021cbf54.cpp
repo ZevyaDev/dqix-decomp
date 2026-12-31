@@ -6,7 +6,7 @@
 
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
-extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
+extern "C" void SendBattlePresenceQueryOrReply_ov017_021cbf18(unsigned char isReply, unsigned short battleId);
 
 struct Struct_ov017_021cbf54 {
 	unsigned char unknown_0_[8];
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov017_021cbf54(int arg0, Struct_ov017_021cbf54_2* arg1,
 	if (var1->unknown_8_ != arg1->fieldMonsterId_6_) return;
 	if (arg1->unknown_4_ == 0) {
 		if (GetBattleManagerState_ov017_021b8480(var0) == 2) return;
-		func_ov017_021cbf18(1, arg1->fieldMonsterId_6_);
+		SendBattlePresenceQueryOrReply_ov017_021cbf18(1, arg1->fieldMonsterId_6_);
 	} else {
 		if (arg1->unknown_4_ == 1) {
 			*(unsigned char*)(var0 + 0x6c7) = 2;

@@ -8,7 +8,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov017_0218d5c8(unsigned char* arg0);
+extern "C" void UnloadMiniMedalEffect_ov017_0218d5c8(unsigned char* gameResources);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
@@ -23,7 +23,7 @@ extern "C" ARM void ReleaseLootContainerTask_ov017_021bf490(void* task) {
     void* gameResources = GetGameResources();
     unsigned char isMiniMedal = taskBytes[0x48];
     if (isMiniMedal != 0 && gameResources != NULL) {
-        func_ov017_0218d5c8((unsigned char*)gameResources);
+        UnloadMiniMedalEffect_ov017_0218d5c8((unsigned char*)gameResources);
         taskBytes[0x48] = 0;
     }
 

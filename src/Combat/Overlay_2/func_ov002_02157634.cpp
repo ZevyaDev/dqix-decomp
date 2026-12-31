@@ -124,7 +124,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
-extern "C" void func_020a8170(struct Struct_ov002_02157634_6* arg0);
+extern "C" void ClearTeleportDestinationList_020a8170(struct Struct_ov002_02157634_6* destinationList);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* func_0202ae18(void);
@@ -208,7 +208,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
         case 0x5603:
             ((SafeAllocator*)menu->listAllocator_8a0_)->Reset();
             menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
-            func_020a8170(menu->pDestinationList_2474_);
+            ClearTeleportDestinationList_020a8170(menu->pDestinationList_2474_);
             func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
             ListFlaggedDestinations_020a8304(menu->pDestinationList_2474_);
             if (menu->pDestinationList_2474_->entryCount_c_ == 0) {

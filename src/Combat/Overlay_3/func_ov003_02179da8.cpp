@@ -3,22 +3,22 @@
 
 extern "C" short CountItemInBags_02086bf4(char* party, int itemId);
 
-// USA: func_ov003_02179da8
-extern "C" ARM int func_ov003_02179da8(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetParty_02010828(var0);
-    int var2 = 1;
-    if (arg1 != 0) {
-        short var3 = *(short*)((char*)arg0 + 0x18);
-        var2 = CountItemInBags_02086bf4((char*)var1, var3);
+// USA: GetShopSellLimit_ov003_02179da8
+extern "C" ARM int GetShopSellLimit_ov003_02179da8(void* item, int isInBags) {
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    int bagCount = 1;
+    if (isInBags != 0) {
+        short itemId = *(short*)((char*)item + 0x18);
+        bagCount = CountItemInBags_02086bf4((char*)party, itemId);
     }
-    unsigned short var4 = *(unsigned short*)((char*)arg0 + 0x1a);
-    unsigned int var5 = *(unsigned int*)((char*)var1 + 0xf6c);
-    if (var5 + var4 > 9999999) {
+    unsigned short sellPrice = *(unsigned short*)((char*)item + 0x1a);
+    unsigned int gold = *(unsigned int*)((char*)party + 0xf6c);
+    if (gold + sellPrice > 9999999) {
         return 2;
     }
-    if (var2 == 1) {
+    if (bagCount == 1) {
         return 1;
     }
-    return (var5 + var4 * 2 > 9999999) ? 1 : 0;
+    return (gold + sellPrice * 2 > 9999999) ? 1 : 0;
 }

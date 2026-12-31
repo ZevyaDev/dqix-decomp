@@ -26,7 +26,7 @@ extern "C" void SetBattleMessageQueueStrings_ov025_021ed31c(char*, int);
 extern "C" void SetBattleMessageQueueItemName_ov025_021ed324(void* messageQueue, const char* itemName);
 extern "C" void SetBattleMessageQueueAction_ov025_021ed314(char*, int);
 struct Struct_ov000_0216fe48;
-extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
+extern "C" void ResetActionMessages_ov000_0216fe48(Struct_ov000_0216fe48*);
 struct Struct_ov000_0216fd0c;
 extern "C" void QueueActionMessageLoad_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 #if defined(jpn)
@@ -281,7 +281,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     SetBattleMessageQueueStrings_ov025_021ed31c(bactResources + 0x5e8, (int)(bactResources + 0x798));
     SetBattleMessageQueueItemName_ov025_021ed324(bactResources + 0x5e8, 0);
     SetBattleMessageQueueAction_ov025_021ed314(bactResources + 0x5e8, (int)action);
-    func_ov000_0216fe48((Struct_ov000_0216fe48*)(bactResources + 0x798));
+    ResetActionMessages_ov000_0216fe48((Struct_ov000_0216fe48*)(bactResources + 0x798));
     QueueActionMessageLoad_ov000_0216fd0c((Struct_ov000_0216fd0c*)(bactResources + 0x798));
     bactResources[0x87c] = 0;
     *(int*)(bactResources + 0x880) = -1;

@@ -19,36 +19,36 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 extern short gBattleMiscMenuStringIds_ov000_021834bc[];
 
-// USA: func_ov000_021775a4
-extern "C" ARM void func_ov000_021775a4(void* arg0, char* arg1) {
-    if (arg1 == NULL) return;
+// USA: BuildBattleMiscMenuText_ov000_021775a4
+extern "C" ARM void BuildBattleMiscMenuText_ov000_021775a4(void* battleUI, char* text) {
+    if (text == NULL) return;
 
 #if defined(jpn)
-    signed char var0 = *(signed char*)((char*)arg0 + 0x1f00 + 0xa2);
+    signed char miscMenuRow = *(signed char*)((char*)battleUI + 0x1f00 + 0xa2);
 #else
-    signed char var0 = *(signed char*)((char*)arg0 + 0x1d00 + 0x6a);
+    signed char miscMenuRow = *(signed char*)((char*)battleUI + 0x1d00 + 0x6a);
 #endif
-    int var1 = 0;
+    int entryIndex = 0;
 
-    if (HasCursorFrame_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(text, miscMenuRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(text, miscMenuRow);
 
-    void* var2 = func_0202ae18();
-    int var3 = 3;
-    if (IsLocalWirelessOn_0202b7d8((int*)var2)) {
-        if (GetProtagonistObjectIndex_020100a8(GameState::GetInstance()) == 0) var3 = 4;
+    void* wireless = func_0202ae18();
+    int entryCount = 3;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        if (GetProtagonistObjectIndex_020100a8(GameState::GetInstance()) == 0) entryCount = 4;
     }
 
-    struct Struct_0201099c_3* var4 = (struct Struct_0201099c_3*)((char*)arg0 + 0xb8);
-    for (int var5 = 0; var5 < var3; var5++) {
-        int var6 = ((int)((StringList*)(var4))->GetString(gBattleMiscMenuStringIds_ov000_021834bc[var5]));
-        AppendMenuEntry_02041b70(arg1, var1, (const char*)var6);
-        if (var5 != var3 - 1) {
-            int var7 = ((int)((StringList*)(var4))->GetString(0));
-            AppendText_02042058(arg1, (const char*)var7);
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)((char*)battleUI + 0xb8);
+    for (int i = 0; i < entryCount; i++) {
+        int entryText = ((int)((StringList*)(stringList))->GetString(gBattleMiscMenuStringIds_ov000_021834bc[i]));
+        AppendMenuEntry_02041b70(text, entryIndex, (const char*)entryText);
+        if (i != entryCount - 1) {
+            int separatorText = ((int)((StringList*)(stringList))->GetString(0));
+            AppendText_02042058(text, (const char*)separatorText);
         }
-        var1++;
+        entryIndex++;
     }
 }

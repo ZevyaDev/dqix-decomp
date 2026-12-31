@@ -79,7 +79,7 @@ extern "C" void StartColorFadeToColor_02070900(Struct_02070900_2*, Struct_020709
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8*);
 extern "C" void SetMusicVolume_0209c2e0(void*, int, int);
 extern "C" void RemoveFromQueue_02046a8c(void*, void*);
-extern "C" void func_ov017_021bb0c4(unsigned char*);
+extern "C" void ResetEventTaskForNextEvent_ov017_021bb0c4(unsigned char*);
 void SetBrightness(GameResources*, int, int);
 extern "C" void EnableCameraFollow_020a2794(void*);
 extern "C" void ResetFollowCameraAngle_020a2718(char*);
@@ -136,7 +136,7 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
         arg0->eventId_8_ = arg0->receivedEventId_152_;
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, arg0->savedMusicVolume_94_, 0);
         RemoveFromQueue_02046a8c(arg1, var5);
-        func_ov017_021bb0c4((unsigned char*)arg0);
+        ResetEventTaskForNextEvent_ov017_021bb0c4((unsigned char*)arg0);
         return 0;
     }
     SetBrightness(var1, 0, 30);

@@ -148,7 +148,7 @@ extern "C" void CheckCompanionCreationName_ov009_02189a4c(void* menu);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void func_ov023_021d9e60(char* arg0);
-extern "C" Struct_ov003_0215f4e4_2* func_ov003_0215f4a4(Struct_ov003_0215f4e4* arg0, int arg1);
+extern "C" Struct_ov003_0215f4e4_2* FindKeyByAction_ov003_0215f4a4(Struct_ov003_0215f4e4* keyboard, int keyAction);
 extern "C" void func_ov009_0218a8b8(void* arg0);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
@@ -173,8 +173,8 @@ struct Struct_ov009_021842a0_2 {
     short cursorY_c4e_;
     short cursorWidth_c50_;
     short cursorHeight_c52_;
-    short unknown_c54_;
-    short unknown_c56_;
+    short pickX_c54_;
+    short pickY_c56_;
     signed char step_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[0xd88 - 0xc5a];
@@ -182,7 +182,7 @@ struct Struct_ov009_021842a0_2 {
     char unknown_d8c_[0xd9c - 0xd8c];
     unsigned int flags_d9c_;
     signed char unknown_da0_[2];
-    unsigned char unknown_da2_;
+    unsigned char vocation_da2_;
     unsigned char gender_da3_;
     char unknown_da4_[0xdb0 - 0xda4];
     char** unknown_db0_;
@@ -278,7 +278,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
             func_ov023_021d9e60((char*)menu);
             if (g_keyManager.TestKeysPressed(1))
             {
-                Struct_ov003_0215f4e4_2* okKey = func_ov003_0215f4a4(menu->pKeyboard_c0_, 6);
+                Struct_ov003_0215f4e4_2* okKey = FindKeyByAction_ov003_0215f4a4(menu->pKeyboard_c0_, 6);
                 if (okKey != NULL)
                     menu->pKeyboard_c0_->pSelectedKey_0_ = okKey;
             }

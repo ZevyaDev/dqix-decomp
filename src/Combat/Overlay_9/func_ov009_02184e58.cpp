@@ -700,7 +700,7 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, in
 extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
-extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
+extern "C" void GetBodyTypeScale_ov009_02188bf8(unsigned char* menuBytes, int bodyType, short* outWidthScale, short* outHeightScale);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, short widthScale, short heightScale);
@@ -943,7 +943,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
             } while (--i);
             appearance->hairColor_15_0_ = hairColor;
         }
-        func_ov009_02188bf8((unsigned char*)menu, menu->bodyTypes_da4_[menu->gender_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        GetBodyTypeScale_ov009_02188bf8((unsigned char*)menu, menu->bodyTypes_da4_[menu->gender_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
         short faceItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, menu->faces_da6_[menu->gender_da3_]) + 0x233c;
         short hairstyleItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, menu->hairstyles_dac_[menu->gender_da3_]) + 0x2328;
         equippedItems = gInitialAppearanceEquipmentItemIds_ov009_0218aa40;

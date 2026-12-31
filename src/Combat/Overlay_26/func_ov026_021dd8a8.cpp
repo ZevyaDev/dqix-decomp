@@ -100,7 +100,7 @@ extern "C" void SetMessageWindowRect_02042b98(Struct_ov023_021f4c04*, int, int, 
 extern "C" Struct_ov023_021f4c04* GetMessageWindow_020421a0();
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
+extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" unsigned char GetPartyOrder_020114ec(char*, void*);
 extern "C" void* GetBattleScene_ov000_02160130();
@@ -173,7 +173,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
         groupMonsterIds[nounCount] = enemyGroup->monsterId_0_;
         for (j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
             GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, enemyGroup->enemySlots_2_[j] + 0xc0);
-            if (enemy == NULL || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
+            if (enemy == NULL || IsDead_02010088((Struct_02010088*)enemy) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                 continue;
             }
             if (((Struct_ov017_021af66c_5*)enemy)->pMonsterBattleData_148_ == NULL) {

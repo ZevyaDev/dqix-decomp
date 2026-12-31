@@ -25,11 +25,11 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" unsigned char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" int IsDead_02010088(Struct_02010088* object);
-extern "C" int func_ov000_02161bb8(unsigned char* arg0);
+extern "C" int FindFreeNameSuffix_ov000_02161bb8(unsigned char* monsterKind);
 extern "C" void SetEnemyMaxHPAndMP_02048934(void* enemy, Struct_02048934* monsterBattleData, Random* random);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
-extern "C" void func_ov000_02161bec(unsigned char* arg0);
+extern "C" void AdvanceNextNameSuffix_ov000_02161bec(unsigned char* monsterKind);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void SetEnemyMonsterData_02048850(Struct_02048850* enemy, Struct_02048850_2* monsterData);
@@ -272,7 +272,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             encounter->enemyGroups_4_[groupIndex].aliveEnemyCount_a_4_++;
             encounter->aliveEnemyCount_1_0_++;
             previousNameSuffixIndex = reusedEnemy->pCurrentStats_138_->nameSuffixIndex_25_;
-            newNameSuffixIndex = func_ov000_02161bb8((unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex]);
+            newNameSuffixIndex = FindFreeNameSuffix_ov000_02161bb8((unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex]);
             SetEnemyMaxHPAndMP_02048934(reusedEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
             reusedMaxHP = reusedEnemy->maxHP_188_;
             unsigned short reusedMaxMP = reusedEnemy->maxMP_18a_;
@@ -288,7 +288,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             reusedEnemy->nameSuffixIndex_18d_ = newNameSuffixIndex;
             reusedEnemy->isNextMonsterPending_184_ = 1;
             encounter->monsterKinds_4c_[monsterKindIndex].usedNameSuffixes_4_ |= 1 << reusedEnemy->nameSuffixIndex_18d_;
-            func_ov000_02161bec((unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex]);
+            AdvanceNextNameSuffix_ov000_02161bec((unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex]);
             encounter->monsterKinds_4c_[monsterKindIndex].usedNameSuffixes_4_ &= ~(1 << previousNameSuffixIndex);
             return (short)(encounter->enemyGroups_4_[groupIndex].enemySlots_2_[i] + 0xc0);
         }
@@ -316,7 +316,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             newEnemy->pCurrentStats_138_->currMP_2_ = maxMP;
             newEnemy->pCurrentStats_138_->maxMP_6_ = maxMP;
             unsigned char* monsterKind = (unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex];
-            unsigned char nameSuffixIndex = func_ov000_02161bb8(monsterKind);
+            unsigned char nameSuffixIndex = FindFreeNameSuffix_ov000_02161bb8(monsterKind);
             if (nameSuffixIndex == 1) nameSuffixIndex = 0;
             newEnemy->obj3D_0_.unknown_2_ = monsterId;
             newEnemy->groupIndex_17c_ = groupIndex;
@@ -329,7 +329,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             newEnemy->obj3D_0_.MakeHidden();
             SetCombatantOffBattlefield_02049f3c((unsigned char*)newEnemy);
             encounter->monsterKinds_4c_[monsterKindIndex].usedNameSuffixes_4_ |= 1 << newEnemy->nameSuffixIndex_18d_;
-            func_ov000_02161bec(monsterKind);
+            AdvanceNextNameSuffix_ov000_02161bec(monsterKind);
             SetGameObjectByIndex_0200fd38(gameState, combatantIndex, (GameObject*)newEnemy);
             encounter->enemyGroups_4_[groupIndex].enemySlots_2_[encounter->enemyGroups_4_[groupIndex].enemyCount_a_0_] = enemySlot;
             encounter->enemyGroups_4_[groupIndex].enemyCount_a_0_++;

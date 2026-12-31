@@ -16,7 +16,7 @@ extern "C" float GetScriptValueAsFloat_ov011_02184c4c(struct Struct_ov011_02184c
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" int func_ov023_021f89f4(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10);
+extern "C" int InitMenuTextLabel_ov023_021f89f4(void* label, void* menu, int id, int heapId, int windowId, int stringListId, int stringId, int x, int y, int fontSize, int colorIndex);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov011_0218598c(char* arg0) {
     var12.pVtable_0_ = &gTextLabelMenuObjectVtable_ov023_021fe708;
     memcpy(var11, &var12, sizeof(Struct_ov011_0218598c));
 
-    if (func_ov023_021f89f4(var11, var9, var0, var1, var2, var3, var4, var5, var6, var7, var8) == 0) return 0;
+    if (InitMenuTextLabel_ov023_021f89f4(var11, var9, var0, var1, var2, var3, var4, var5, var6, var7, var8) == 0) return 0;
 
     void* var13 = GetMenuObjectList_ov011_021849c8(var9);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var13, (struct MenuObject_ov004_0215c30c_2*)var11);

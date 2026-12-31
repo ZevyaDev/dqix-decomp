@@ -15,7 +15,7 @@ struct Struct_ov023_021e3134 {
     signed char state_4e6_;
 };
 
-extern "C" void func_ov023_021e3fc0(void* arg0);
+extern "C" void DrawEquipMenuMemberStatus_ov023_021e3fc0(void* equipMenu);
 extern "C" void DrawEquipMenuShoulderButtons_ov023_021e4264(void* equipMenu);
 extern "C" void DrawEquipMenuSwitchMemberButton_ov023_021e4358(void* equipMenu);
 extern "C" void DrawEquipMenuBackButton_ov023_021e43f0(void* equipMenu);
@@ -25,7 +25,7 @@ extern "C" void func_ov005_02154ef0(Struct_ov005_02153954* arg0);
 extern "C" ARM void func_ov023_021e3134(Struct_ov023_021e3134* arg0) {
     if (arg0->state_4e6_ == 0) return;
     if (arg0->state_4e6_ == -1) return;
-    func_ov023_021e3fc0(arg0);
+    DrawEquipMenuMemberStatus_ov023_021e3fc0(arg0);
     DrawEquipMenuShoulderButtons_ov023_021e4264(arg0);
     DrawEquipMenuSwitchMemberButton_ov023_021e4358(arg0);
     DrawEquipMenuBackButton_ov023_021e43f0(arg0);

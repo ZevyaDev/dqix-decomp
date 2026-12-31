@@ -44,7 +44,7 @@ extern char gVocationLevelDataPathFormat_ov004_0217052d[];
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" Struct_ov004_02162dd8* func_ov011_021845f8(void*, int);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" int func_0208274c(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3);
+extern "C" int ReadLevelEntry_0208274c(void* levelEntries, Struct_02013fb4* scriptData, int scriptSize, int level);
 
 static inline Struct_ov004_02162dd8_2* inline_ov000_0217fa60_2(int arg0, Struct_ov004_02162dd8_2* arg1, int arg2) {
     int var0 = arg2 * 12;
@@ -89,7 +89,7 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
                         if (var8 != 0) {
                             unsigned char* var9 = (unsigned char*)func_02053c6c((unsigned char*)var8);
                             if (var9 != 0) {
-                                func_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + data_ov004_02170854[var4] * 2 + 0x16c));
+                                ReadLevelEntry_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + data_ov004_02170854[var4] * 2 + 0x16c));
                                 Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(data_ov004_02170854[var4], data_ov004_021707e8.pVocationStats_14_, var1[var3]);
                                 var10->unknown_0_[0].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_);
                                 var10->unknown_0_[0].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov006_021599ac
-extern "C" ARM int func_ov006_021599ac(void** arg0) {
-	void* var0 = *arg0;
-	return var0 != NULL ? *(unsigned short*)var0 : 0;
+// USA: GetRepeatedKey_ov006_021599ac
+extern "C" ARM int GetRepeatedKey_ov006_021599ac(void** keyRepeat) {
+	void* repeatedKey = *keyRepeat;
+	return repeatedKey != NULL ? *(unsigned short*)repeatedKey : 0;
 }

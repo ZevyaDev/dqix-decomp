@@ -26,7 +26,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 
 extern "C" void func_ov023_021e71b4(void *arg0, SafeAllocator *arg1);
 extern "C" void SuspendMapDisplay_020dc2bc();
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
-extern "C" void func_ov023_021e7bc4(struct Struct_ov002_021650d4 *arg0, unsigned int arg1, int arg2);
+extern "C" void OpenPlayerInfoPanelPage_ov023_021e7bc4(struct Struct_ov002_021650d4 *panel, unsigned int page, int memberIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
         } else if (step == 2) {
             if (!UpdatePlayerInfoPanelLoad_ov023_021e76c4(menu + RG(0xb4, 0x18) + 0x800)) return;
             func_ov023_021e7b34(menu + RG(0xb4, 0x18) + 0x800, GetProtagonistObjectIndex_020100a8(gameState));
-            func_ov023_021e7bc4((struct Struct_ov002_021650d4 *) (menu + RG(0xb4, 0x18) + 0x800), 0,
+            OpenPlayerInfoPanelPage_ov023_021e7bc4((struct Struct_ov002_021650d4 *) (menu + RG(0xb4, 0x18) + 0x800), 0,
                                                                  GetProtagonistObjectIndex_020100a8(gameState));
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         } else if (step == 3) {

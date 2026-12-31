@@ -151,7 +151,7 @@ extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMembe
 extern "C" int RemoveHeldItem_020838c4(struct Struct_020838c4* memberData, int itemId);
 extern "C" void func_020a093c(struct Struct_0208660c* arg0, int arg1, int arg2, short arg3);
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
-extern "C" void func_0207c258(void* arg0);
+extern "C" void InitEquipmentBag_0207c258(void* bag);
 extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
@@ -217,7 +217,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var1->unknown_0_, 0x5612, 0x63);
 
     int var9 = 0;
-    func_0207c258(var1->unknown_1d4_);
+    InitEquipmentBag_0207c258(var1->unknown_1d4_);
     for (int var10 = 0; var10 < 8; var10++) {
         unsigned short* var11 = GetEquipmentBagItemIds_0207c5f8(var1->unknown_1d4_, var10);
         unsigned char* var12 = GetEquipmentBagCounts_0207c60c(var1->unknown_1d4_, var10);

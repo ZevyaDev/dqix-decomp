@@ -29,7 +29,7 @@ struct Struct_ov000_02156e30_2 {
 };
 
 extern "C" Struct_ov000_02156e30* func_02053c6c(unsigned char* gameObject);
-extern "C" int func_02085154(unsigned char* arg0);
+extern "C" int IsUnblockableWeaponEquipped_02085154(unsigned char* memberData);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" float GetCombatantBlockChance_ov000_02156118(struct Random* battle, int combatantIndex);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, 
     if (inline_ov000_02156cc4_2(arg1)) {
         GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
         if (var1 != NULL && (arg3->flags_10_ & 0x80000)) {
-            if (func_02085154(inline_ov000_02156cc4(var1))) {
+            if (IsUnblockableWeaponEquipped_02085154(inline_ov000_02156cc4(var1))) {
                 return 0;
             }
         }

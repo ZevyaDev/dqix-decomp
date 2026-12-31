@@ -67,7 +67,7 @@ extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void func_0202ae18();
 extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
-extern "C" int func_ov017_021925e0();
+extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0();
 extern "C" void* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
 extern "C" void func_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" void InitPartyMember_02037d10(Struct_ov017_0218f064_5*);
@@ -121,7 +121,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         DestroyPartyMemberSlotAllocators_020545b8(var6);
         InitPartyMemberSlotAllocators_020542b4(var6, var8, var10);
     } else {
-        if (func_ov017_021925e0()) {
+        if (ShouldDeferPartyMemberChanges_ov017_021925e0()) {
             for (int i = 0; i < 4; ++i) {
                 if (((Struct_020545b8*)&gameResources->substruct_array_12c8[i])->unknown_0_ == memberIndex) return;
             }

@@ -71,7 +71,7 @@ extern "C" void StartHTTPRequest_ov031_02217db4(Struct_ov031_022192c0_3* request
 extern "C" int ParseHTTPResponse_ov031_02218b8c(Struct_ov031_022192c0_3* request, int isStatusOnly);
 extern "C" char* FindHTTPResponseValue_ov031_02218e2c(Struct_ov031_022192c0_3* request, const char* label);
 extern "C" int ParseDecimal_02005a94(const char* string);
-extern "C" int func_ov031_022175dc(void* arg0);
+extern "C" int FillLoginInfo_ov031_022175dc(void* loginInfo);
 extern "C" int AddLoginInfoToRequest_ov031_022178b4(Struct_ov031_022192c0_3* request, void* loginInfo, int isSSIDIncluded);
 extern "C" int AddFormFieldToRequest_ov031_02218604(Struct_ov031_022192c0_3* request, const char* fieldKey, const char* fieldValue, int valueLength);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(Struct_ov031_022192c0* credentials);
@@ -79,7 +79,7 @@ extern "C" int func_ov031_022167c8(Struct_ov031_0224e640* arg0, Struct_ov031_022
 extern "C" void func_ov031_02216a84();
 extern "C" int func_ov031_02216ab4();
 extern "C" void func_ov031_02216b00(int* arg0);
-extern "C" void func_ov031_02216a2c();
+extern "C" void ReleaseAccountRequest_ov031_02216a2c();
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void* request, int label, char* decodedText, int bufferSize);
 extern "C" int func_ov031_02218710(Struct_ov031_022192c0_3* arg0, char* arg1);
 
@@ -193,7 +193,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
                 G.requestSettings_18_.timeout_18_ = 20000;
                 if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
                 if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
-                if (func_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
+                if (FillLoginInfo_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
                 if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, gMessageActionValue_ov031_0224a158, 7) != 0 ||
                     (savedHotSpotReply = G.pTestState_0_->pHotSpotReply_1118_,
                      AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gHotSpotResponseKey_ov031_0224a160, savedHotSpotReply, strlen(savedHotSpotReply)) != 0)) FAIL(8);
@@ -243,17 +243,17 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
                     func_ov031_02216b00(accountResult);
                     if (G.unknown_c_ == 1 && (accountResult[0] == (int)0xffffa4fa || func_ov031_02216ab4() == 0xb)) {
                         G.pTestState_0_->errorCode_1004_ = 0;
-                        func_ov031_02216a2c();
+                        ReleaseAccountRequest_ov031_02216a2c();
                         func_ov031_0221a1d4(0xb);
                         goto done;
                     }
                     G.pTestState_0_->errorCode_1004_ = accountResult[0];
                 }
-                func_ov031_02216a2c();
+                ReleaseAccountRequest_ov031_02216a2c();
                 func_ov031_0221a1d4(6);
                 goto done;
             }
-            func_ov031_02216a2c();
+            ReleaseAccountRequest_ov031_02216a2c();
         }
         if (result == 200) {
             G.pTestState_0_->errorCode_1004_ = 0;
@@ -270,7 +270,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.timeout_18_ = 40000;
         if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
         if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
-        if (func_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
+        if (FillLoginInfo_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
         if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, data_ov031_0224a170, 5) != 0 ||
             (savedRedirectReply = G.pTestState_0_->pRedirectReply_1114_,
              AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gHTMLKey_ov031_0224a178, savedRedirectReply, strlen(savedRedirectReply)) != 0)) FAIL(8);

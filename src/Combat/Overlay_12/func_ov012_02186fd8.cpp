@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_ov012_0218432c func_ov012_021853a0
 #define func_ov012_0218adac func_ov012_0218bba0
 enum {
     Enum_ov012_02186fd8_4976 = 0x1340,
@@ -39,7 +38,7 @@ static inline Struct_ov012_02186e38* inline_ov012_02186e38(GameState* arg0) {
     return (Struct_ov012_02186e38*)((char*)arg0 + Enum_ov012_02186fd8_22172);
 }
 
-extern "C" int func_ov012_0218432c(int arg0);
+extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
@@ -66,7 +65,7 @@ extern "C" ARM void UpdateProfileContinentWindow_ov012_02186fd8(char* profileMen
     unsigned char step = *(unsigned char*)(profileMenu + Enum_ov012_02186fd8_4976);
     if (step == 0) {
         *(unsigned char*)(profileMenu + Enum_ov012_02186fd8_5024) = 0;
-        int savedLocationIndex = func_ov012_0218432c(1);
+        int savedLocationIndex = GetSavedProfileLocationIndex_ov012_0218432c(1);
         *(int*)(profileMenu + Enum_ov012_02186fd8_5088) = savedLocationIndex;
         if (savedLocationIndex < 0) {
             *(int*)(profileMenu + Enum_ov012_02186fd8_5088) = 0;

@@ -99,7 +99,7 @@ extern int gSoundEffectManager_02108760;
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
 struct Struct_ov005_0215690c;
-extern "C" Struct_ov005_0215690c_2* func_ov023_021e4e20(Struct_ov005_0215690c*);
+extern "C" Struct_ov005_0215690c_2* GetEquipMenuShownModelObject_ov023_021e4e20(Struct_ov005_0215690c*);
 extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" int func_0202ec84(void* camera, Struct_02015ef4* worldPosition, int* outX, int* outY);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     unsigned int var4 = var3->memberIndex_4fc_;
     if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var4))
         return;
-    var1 = func_ov023_021e4e20((Struct_ov005_0215690c*)var3);
+    var1 = GetEquipMenuShownModelObject_ov023_021e4e20((Struct_ov005_0215690c*)var3);
     GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
     short var5 = -1;
     unsigned char var6 = 0xff;

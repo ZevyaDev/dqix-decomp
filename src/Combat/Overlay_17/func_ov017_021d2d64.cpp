@@ -80,7 +80,7 @@ extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" int func_020d805c(Struct_020d805c* arg0);
+extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c* queue);
 extern "C" int IsPartyMemberPanelUpdateEnabled_ov017_0218b628(signed char);
 extern "C" void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnabled, signed char memberIndex);
 extern "C" void func_ov017_02191ba0(char*, int, int);
@@ -173,9 +173,9 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
             GameObject* currentLeader = gameState->GetUnknownGameObject();
             if (currentLeader != 0 && IsPerformingGesture_020535c8((signed char*)currentLeader)) isAllowed = 0;
 #if defined(jpn)
-            if (*(int*)(GetMessageWindow_020421a0() + 0x868) != 0 && func_020d805c((Struct_020d805c*)timedMessageQueue) == 0) isAllowed = 0;
+            if (*(int*)(GetMessageWindow_020421a0() + 0x868) != 0 && IsTimedMessageShowing_020d805c((Struct_020d805c*)timedMessageQueue) == 0) isAllowed = 0;
 #else
-            if (*(int*)(GetMessageWindow_020421a0() + 0x998) != 0 && func_020d805c((Struct_020d805c*)timedMessageQueue) == 0) isAllowed = 0;
+            if (*(int*)(GetMessageWindow_020421a0() + 0x998) != 0 && IsTimedMessageShowing_020d805c((Struct_020d805c*)timedMessageQueue) == 0) isAllowed = 0;
 #endif
 
             for (int i = 0; i < reply.memberCount_7_; i++) {

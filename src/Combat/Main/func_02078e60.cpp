@@ -10,7 +10,7 @@ struct Struct_02039df4;
 struct NodeGraph_020283fc;
 extern "C" int FindNodeGraphNodeIndex_020283fc(struct NodeGraph_020283fc* graph, int nodeId);
 
-extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
+extern "C" int IsNodeOccupiedByFieldMonster_02073d58(int nodeId, void* activeZone, int ignoredObjectIndex);
 
 struct Struct_02003d14;
 struct FieldEncounterGroupList_02073ec4_2;
@@ -86,7 +86,7 @@ extern "C" ARM unsigned short ChooseFieldMonsterNextNodeId_02078e60(void* monste
         return 0;
     }
     if ((fieldMonster->monsterFlags_17d_ & 0x40) == 0) {
-        if (func_02073d58(currentNode->id_0_, activeZone, fieldMonster->objectIndex_4_) != 0) {
+        if (IsNodeOccupiedByFieldMonster_02073d58(currentNode->id_0_, activeZone, fieldMonster->objectIndex_4_) != 0) {
             *arg1 = 1;
             return currentNode->id_0_;
         }
@@ -107,7 +107,7 @@ extern "C" ARM unsigned short ChooseFieldMonsterNextNodeId_02078e60(void* monste
             if ((linkedNode->areaMask_1_ & encounterGroup->areaMask_5_5_) == 0 && linkedNode->areaMask_1_ != 0) {
                 continue;
             }
-            if (func_02073d58(linkedNode->id_0_, activeZone, -1) != 0) {
+            if (IsNodeOccupiedByFieldMonster_02073d58(linkedNode->id_0_, activeZone, -1) != 0) {
                 isAnyLinkedNodeOccupied = 1;
             } else {
                 candidateNodes[candidateCount++] = currentNode->unknown_c_[i];

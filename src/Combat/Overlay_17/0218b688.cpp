@@ -333,7 +333,7 @@ extern "C" void UnloadFieldObjects_ov017_021a316c(void* gameResources);
 extern "C" void DestroyMessageWindow_02043000(char*);
 extern "C" void RemoveAllPartyMembers_ov017_02190238(void* gameResources);
 extern "C" void func_02013750(void* arg0, int arg1);
-extern "C" void func_020998ac(int*);
+extern "C" void FreeMapListEntries_020998ac(int*);
 extern "C" void FreeZoneMusicOverrides_0209cd24(Struct_0209cbb8*);
 extern "C" void UnloadFieldIcons_ov017_0219b938(void* gameResources);
 extern "C" void func_ov017_0219bc50(unsigned char*);
@@ -342,7 +342,7 @@ extern "C" void DestroyReleasedAllocators_ov017_021a0790(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0964(char*);
 extern "C" void func_ov017_021a0ba8(char*);
 extern "C" void func_ov017_021a0f40(char*);
-extern "C" void func_ov017_021a1114(char*);
+extern "C" void FreeLayoutAllocators_ov017_021a1114(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0d6c(char*);
 extern "C" void func_ov017_021a0470(void* arg0);
 extern "C" void ClearGameObjects_0200fd58(GameState* gameState);
@@ -1018,7 +1018,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     ResetActiveZones_020287b4(zones);
     RemoveAllPartyMembers_ov017_02190238(gameResources);
     func_02013750(zone, 1);
-    func_020998ac((int*)mapList);
+    FreeMapListEntries_020998ac((int*)mapList);
     FreeZoneMusicOverrides_0209cd24((Struct_0209cbb8*)overrides);
     ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
     UnloadFieldIcons_ov017_0219b938(gameResources);
@@ -1042,7 +1042,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     } else if (allocatorLayout == 3) {
         func_ov017_021a0f40((char*)gameResources);
     } else if (allocatorLayout == 4) {
-        func_ov017_021a1114((char*)gameResources);
+        FreeLayoutAllocators_ov017_021a1114((char*)gameResources);
     } else if (allocatorLayout == 5) {
         DestroyReleasedAllocators_ov017_021a0d6c((char*)gameResources);
     }

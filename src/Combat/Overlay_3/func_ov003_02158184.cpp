@@ -12,7 +12,7 @@ enum { Enum_ov003_02158184_505 = 0x1f9 };
 enum { Enum_ov003_02158184_504 = 0x1f8 };
 #endif
 
-extern "C" int func_ov003_021538e0(void*);
+extern "C" int IsVocationDisplayClosed_ov003_021538e0(void*);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov003_02158184(void* arg0) {
         return;
     }
     if (var1 != 1) return;
-    if (func_ov003_021538e0(var2) == 0) return;
+    if (IsVocationDisplayClosed_ov003_021538e0(var2) == 0) return;
 
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 1);
     RestartMapDisplay_020dc2d0(0);

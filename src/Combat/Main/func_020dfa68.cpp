@@ -14,16 +14,16 @@ struct Struct_020df850 {
 
 typedef int (*Type_020df850)(struct Struct_020df850 *, struct Struct_020dfa68 *);
 
-// USA: func_020dfa68
-extern "C" ARM int func_020dfa68(struct Struct_020df850 *arg0, Type_020df850 arg1) {
-    int var0;
-    struct Struct_020dfa68 *var1;
-    int var2;
+// USA: ForEachTextGroup_020dfa68
+extern "C" ARM int ForEachTextGroup_020dfa68(struct Struct_020df850 *table, Type_020df850 callback) {
+    int groupCount;
+    struct Struct_020dfa68 *group;
+    int i;
 
-    var1 = arg0->pGroups_8_;
-    if (var1 == NULL || (var0 = arg0->groupCount_0_) == 0 || arg1 == NULL) return 0;
-    for (var2 = 0; var2 < var0; var2++, var1++) {
-        arg1(arg0, var1);
+    group = table->pGroups_8_;
+    if (group == NULL || (groupCount = table->groupCount_0_) == 0 || callback == NULL) return 0;
+    for (i = 0; i < groupCount; i++, group++) {
+        callback(table, group);
     }
     return 1;
 }

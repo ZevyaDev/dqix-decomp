@@ -3,12 +3,12 @@
 #include "GameState/GameState.h"
 
 struct Struct_02087c30;
-extern "C" int func_02087c30(Struct_02087c30* arg0, unsigned char arg1);
+extern "C" int CanChangeMagicalMendingBuff_02087c30(Struct_02087c30* stats, unsigned char isLowering);
 struct Struct_02087c84;
 extern "C" int ChangeMagicalMendingBuff_02087c84(struct Struct_02087c84* stats, int stages);
 void UpdateCombatantMagicalMending(int unused, int combatantId);
 struct Struct_ov024_021dee84_4;
-extern "C" unsigned short func_ov024_021e9990(Struct_ov024_021dee84_4* arg0, int arg1, int arg2, unsigned char arg3, signed char arg4);
+extern "C" unsigned short SelectMagicalMendingBuffMessage_ov024_021e9990(Struct_ov024_021dee84_4* actionRunner, int targetIndex, int action, unsigned char isLowering, signed char buff);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
@@ -37,7 +37,7 @@ extern "C" ARM void* ApplyMagicalMendingBuffEffect_ov024_021dee84(struct Struct_
 		if (var4 < -2) var4 = -2;
 		if (var4 > 2) var4 = 2;
 		if (var4 < 0) var3 = 1;
-		if (func_02087c30((struct Struct_02087c30*)var0->currentStats_, var3)) {
+		if (CanChangeMagicalMendingBuff_02087c30((struct Struct_02087c30*)var0->currentStats_, var3)) {
 			var2 = ChangeMagicalMendingBuff_02087c84((struct Struct_02087c84*)var0->currentStats_, (signed char)var4);
 			UpdateCombatantMagicalMending((int)arg0->pBattle_10_, arg2);
 			arg0->successCount_14_++;
@@ -46,7 +46,7 @@ extern "C" ARM void* ApplyMagicalMendingBuffEffect_ov024_021dee84(struct Struct_
 	}
 	unsigned short var5 = 0;
 	if (var1) {
-		var5 = func_ov024_021e9990((struct Struct_ov024_021dee84_4*)arg0, arg2, (int)arg3, (unsigned char)var3, var2);
+		var5 = SelectMagicalMendingBuffMessage_ov024_021e9990((struct Struct_ov024_021dee84_4*)arg0, arg2, (int)arg3, (unsigned char)var3, var2);
 	} else {
 		var5 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}

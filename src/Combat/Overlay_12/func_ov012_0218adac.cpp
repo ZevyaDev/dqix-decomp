@@ -62,8 +62,8 @@ extern "C" void func_ov023_021e66ac(void* arg0);
 
 class Struct_ov002_021650d4;
 class Struct_ov012_0218adac;
-extern "C" void func_ov023_021e7bc4(Struct_ov002_021650d4* arg0, unsigned int arg1, int arg2);
-extern "C" void func_ov023_021e7c58(Struct_ov012_0218adac* arg0, unsigned int arg1, int arg2);
+extern "C" void OpenPlayerInfoPanelPage_ov023_021e7bc4(Struct_ov002_021650d4* panel, unsigned int page, int memberIndex);
+extern "C" void RefreshPlayerInfoPanelPage_ov023_021e7c58(Struct_ov012_0218adac* panel, unsigned int page, int memberIndex);
 
 #if !defined(jpn)
 extern "C" int BuildProfilePageText_ov012_0218ae74(Struct_ov012_02185ab8* profileMenu, const Struct_ov008_02188f5c* profile);
@@ -115,9 +115,9 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
     if (var6 != 0 || arg3 == 0) {
 #endif
         if (arg1 != 0) {
-            func_ov023_021e7bc4((Struct_ov002_021650d4*)arg0->unknown_d28_, 2, 0);
+            OpenPlayerInfoPanelPage_ov023_021e7bc4((Struct_ov002_021650d4*)arg0->unknown_d28_, 2, 0);
         } else {
-            func_ov023_021e7c58((Struct_ov012_0218adac*)arg0->unknown_d28_, 2, 0);
+            RefreshPlayerInfoPanelPage_ov023_021e7c58((Struct_ov012_0218adac*)arg0->unknown_d28_, 2, 0);
         }
     }
 

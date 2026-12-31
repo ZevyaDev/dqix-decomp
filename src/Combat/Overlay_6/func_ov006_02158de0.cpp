@@ -43,7 +43,7 @@ extern "C" void* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int in
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
-extern "C" void func_ov006_02158fd8(KrakPotMenu_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3);
+extern "C" void AddKrakPotListItem_ov006_02158fd8(KrakPotMenu_ov006_02157a60* menu, unsigned int listIndex, short itemId, unsigned char count);
 extern "C" void SetKrakPotRecipeList_ov006_0215373c(void* recipeLookup, void* recipeList);
 extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3);
 
@@ -64,13 +64,13 @@ extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157
     GameState* gameState = GameState::GetInstance();
     Struct_ov000_02182a74* party = GetParty_02010828(gameState);
     for (unsigned short i = 0; i < 0x98; i++)
-        func_ov006_02158fd8(menu, 8, *(short*)((char*)party + 0xc + i * 2), *((char*)party + 0x13c + i));
+        AddKrakPotListItem_ov006_02158fd8(menu, 8, *(short*)((char*)party + 0xc + i * 2), *((char*)party + 0x13c + i));
     for (unsigned char i = 0; i < party->memberCount_f7c_; i++) {
         GameObject* characterBase = (GameObject*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[i]);
         if (characterBase != 0) {
             unsigned short* heldItems = characterBase->unknown_150_->heldItems_454_;
             for (unsigned char j = 0; j < 8; j++)
-                func_ov006_02158fd8(menu, 8, heldItems[j], 1);
+                AddKrakPotListItem_ov006_02158fd8(menu, 8, heldItems[j], 1);
         }
     }
     for (unsigned char i = 0; i < 8; i++) {
@@ -79,7 +79,7 @@ extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157
         short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, category);
         unsigned char* bagItemCounts = GetEquipmentBagCounts_0207c60c((char*)party + 0x1d4, category);
         for (short j = 0; j < bagCapacity; j++)
-            func_ov006_02158fd8(menu, i, bagItemIds[j], bagItemCounts[j]);
+            AddKrakPotListItem_ov006_02158fd8(menu, i, bagItemIds[j], bagItemCounts[j]);
     }
     SetKrakPotRecipeList_ov006_0215373c(menu->unknown_74_, menu->unknown_14c_);
     func_ov006_021537c8(menu->unknown_74_, menu->unknown_48_, menu->unknown_4c_, menu->pEntryCounts_50_);

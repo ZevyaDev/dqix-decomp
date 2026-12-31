@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_ov012_02184384 func_ov012_021853f8
 enum {
     Enum_ov012_021884f4_4976 = 0x1340,
     Enum_ov012_021884f4_4977 = 0x1341,
@@ -28,7 +27,7 @@ struct Struct_ov012_021884f4 {
     unsigned short accoladeCount_0_5_ : 11;
 };
 
-extern "C" int func_ov012_02184384(unsigned short* arg0, int arg1);
+extern "C" int FindProfileTitleIndex_ov012_02184384(unsigned short* accoladeIds, int accoladeCount);
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
@@ -51,7 +50,7 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
         *(int*)(arg0 + Enum_ov012_021884f4_5096) = 1;
 
         unsigned int var1 = ((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->accoladeCount_0_5_;
-        int var2 = func_ov012_02184384(*(unsigned short**)(arg0 + Enum_ov012_021884f4_5064), var1);
+        int var2 = FindProfileTitleIndex_ov012_02184384(*(unsigned short**)(arg0 + Enum_ov012_021884f4_5064), var1);
         if (var2 < 0) {
             *(int*)(arg0 + Enum_ov012_021884f4_5096) = 0;
         }

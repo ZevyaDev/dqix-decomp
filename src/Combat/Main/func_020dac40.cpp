@@ -4,7 +4,7 @@ struct Struct_020dac40_2;
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 
-extern "C" void func_020dac68(Struct_020dac40_2*);
+extern "C" void ResetRoomSelectTask_020dac68(Struct_020dac40_2*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 
 struct Struct_020dac40 {
@@ -24,6 +24,6 @@ struct Struct_020dac40 {
 
 // USA: func_020dac40
 extern "C" ARM void func_020dac40(Struct_020dac40* arg0) {
-    func_020dac68((Struct_020dac40_2*)arg0->pRoomSelectTask_3bc4_);
+    ResetRoomSelectTask_020dac68((Struct_020dac40_2*)arg0->pRoomSelectTask_3bc4_);
     AppendToQueue_020469b4(arg0->pTaskQueue_36fc_, (QueueNode_0201bdac*)arg0->pRoomSelectTask_3bc4_);
 }

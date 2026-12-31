@@ -10,7 +10,7 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLay
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov003_02175f90(void* arg0);
+extern "C" int CountShopSellCategoryItems_ov003_02175f90(void* shop);
 extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
 extern "C" void CloseShopItemInfoPanel_ov003_021749c0(char* shop);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x808));
             *(void**)(arg0 + 0xf74) = 0;
-            if (func_ov003_02175f90(arg0) == 0) {
+            if (CountShopSellCategoryItems_ov003_02175f90(arg0) == 0) {
                 *(short*)(arg0 + 0xf00 + 0xb2) = 0x24;
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
                 *(unsigned char*)(arg0 + 0xf00 + 0xbb) = 0;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x88c));
             *(void**)(arg0 + 0xff8) = 0;
-            if (func_ov003_02175f90(arg0) == 0) {
+            if (CountShopSellCategoryItems_ov003_02175f90(arg0) == 0) {
                 *(short*)(arg0 + 0x1000 + 0x36) = 0x24;
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
                 *(unsigned char*)(arg0 + 0x1000 + 0x3f) = 0;

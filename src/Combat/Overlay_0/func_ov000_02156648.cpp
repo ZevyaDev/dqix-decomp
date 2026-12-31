@@ -12,7 +12,7 @@ class GameState {public:static GameState* GetInstance();GameObject* GetCombatant
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
 extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" void ClearSchizofanic_02088aa8(unsigned char*);extern "C" void ClearMistMe_02088af0(unsigned char*);
-extern "C" int func_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
+extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
 struct Random {char unknown_0_[0x8e95];unsigned char unknown_8e95_;};int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
 struct Struct_ov000_02156648 {char unknown_0_[0x1c];unsigned char flags_1c_;};
 struct Struct_ov000_021537b8 {char unknown_0_[0xa];unsigned char flags_a_;};
@@ -38,7 +38,7 @@ extern "C" ARM int RollActionHit_ov000_02156648(Random* battle,int attackerIndex
  float hitChance=100.0f;int roll=NextRandomMax(battle,100);
  if(IsParty(attackerIndex)){
   GameObject* attacker=GetPartyMemberBaseByIndex_0200ff1c(gameState,attackerIndex);if(!attacker)return 0;
-  if((actionData->unknown_10_&0x40000)&&func_020851d8(attacker->unknown_150_))return 1;
+  if((actionData->unknown_10_&0x40000)&&IsOneDamageWeaponEquipped_020851d8(attacker->unknown_150_))return 1;
   if((actionData->unknown_10_&0x10000)&&func_02085204(attacker->unknown_150_)){if(NextRandomMax(battle,4)==0)return 0;}
  }
  if(actionData->hitRollKind_1a_0_==1){

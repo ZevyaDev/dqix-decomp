@@ -18,7 +18,7 @@ extern "C" void RemoveMemberFromBattleJoinTable_0207da94(struct Struct_0207da94*
 extern "C" int SetBattleOwnerIfNone_0207db58(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, char ownerObjectIndex);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" int func_ov017_021b8468(void* battleManager);
-extern "C" void func_ov000_0216377c(struct Struct_ov000_0216377c* arg0, unsigned char arg1);
+extern "C" void ChangeBattleOwner_ov000_0216377c(struct Struct_ov000_0216377c* battleScene, unsigned char ownerObjectIndex);
 
 struct Struct_ov017_021c9bc8 { char unknown_0_[4]; unsigned short fieldMonsterId_4_; unsigned short memberIndex_6_; };
 
@@ -44,5 +44,5 @@ extern "C" ARM void func_ov017_021c9bc8(char arg0, struct Struct_ov017_021c9bc8*
 	if (var4 == 0 || var5 == 0) return;
 	if (*(unsigned short*)((char*)var4 + 8) != var1) return;
 	typedef void (*Type_ov017_021c9bc8)(struct Struct_ov000_0216377c*, unsigned short);
-	((Type_ov017_021c9bc8)func_ov000_0216377c)((struct Struct_ov000_0216377c*)var5, var2);
+	((Type_ov017_021c9bc8)ChangeBattleOwner_ov000_0216377c)((struct Struct_ov000_0216377c*)var5, var2);
 }

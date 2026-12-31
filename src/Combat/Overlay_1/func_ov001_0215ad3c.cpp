@@ -8,29 +8,29 @@ extern const char gPCModelArchivePath_ov001_0216570d[];
 extern const char gMONExtension_ov001_02165728[];
 extern const char gEnemyModelArchivePath_ov001_0216572d[];
 
-// USA: func_ov001_0215ad3c
-extern "C" ARM int func_ov001_0215ad3c(char* arg0, char* arg1, char* arg2) {
-    char* var0 = strstr(arg0, gPCModelPathPrefix_ov001_021656f4);
-    if (var0 == NULL) {
-        strstr(arg0, data_ov001_021656fd);
+// USA: ResolveModelArchivePath_ov001_0215ad3c
+extern "C" ARM int ResolveModelArchivePath_ov001_0215ad3c(char* filename, char* path, char* archivePath) {
+    char* pcModelPath = strstr(filename, gPCModelPathPrefix_ov001_021656f4);
+    if (pcModelPath == NULL) {
+        strstr(filename, data_ov001_021656fd);
     }
-    if (var0 != NULL) {
-        strcpy(arg1, var0 + strlen(gCharacterFolderPrefix_ov001_02165706));
-        strcpy(arg2, gPCModelArchivePath_ov001_0216570d);
+    if (pcModelPath != NULL) {
+        strcpy(path, pcModelPath + strlen(gCharacterFolderPrefix_ov001_02165706));
+        strcpy(archivePath, gPCModelArchivePath_ov001_0216570d);
         return 1;
     }
-    if (strstr(arg0, gMONExtension_ov001_02165728) != NULL) {
-        char* var1 = strrchr(arg0, '/');
-        if (!var1) {
-            var1 = strrchr(arg0, '\\');
+    if (strstr(filename, gMONExtension_ov001_02165728) != NULL) {
+        char* enemyModelFilename = strrchr(filename, '/');
+        if (!enemyModelFilename) {
+            enemyModelFilename = strrchr(filename, '\\');
         }
-        if (var1) {
-            var1 = var1 + 1;
+        if (enemyModelFilename) {
+            enemyModelFilename = enemyModelFilename + 1;
         } else {
-            var1 = arg0;
+            enemyModelFilename = filename;
         }
-        strcpy(arg1, var1);
-        strcpy(arg2, gEnemyModelArchivePath_ov001_0216572d);
+        strcpy(path, enemyModelFilename);
+        strcpy(archivePath, gEnemyModelArchivePath_ov001_0216572d);
         return 1;
     }
     return 0;

@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0220f368
-extern "C" ARM int func_ov031_0220f368(unsigned char *arg0, unsigned char *arg1) {
-    int var0 = 0;
+// USA: AreMACAddressesEqual_ov031_0220f368
+extern "C" ARM int AreMACAddressesEqual_ov031_0220f368(unsigned char *firstMACAddress, unsigned char *secondMACAddress) {
+    int i = 0;
     do {
-        if (arg0[var0] != arg1[var0]) {
+        if (firstMACAddress[i] != secondMACAddress[i]) {
             return 0;
         }
-        var0++;
-    } while (var0 < 6);
+        i++;
+    } while (i < 6);
     return 1;
 }

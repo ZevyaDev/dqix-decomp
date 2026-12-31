@@ -8,30 +8,30 @@ extern int gMultibootRequestedFileMask_ov027_021dd920;
 
 #pragma optimize_for_size off
 
-// USA: func_ov027_021d9618
-extern "C" ARM void func_ov027_021d9618(int arg0)
+// USA: HandleMultibootChildPackets_ov027_021d9618
+extern "C" ARM void HandleMultibootChildPackets_ov027_021d9618(int receiveBuffer)
 {
-    unsigned short var0 = 0;
+    unsigned short slotIndex = 0;
     do
     {
-        char* var1 = (char*)gMultibootParent_ov027_021e33ec + var0 * 0x5d4;
-        if (*(unsigned char*)(var1 + 0x1d52) != 0)
-            *(unsigned short*)(var1 + 0x1d4a) = 0;
-        var0++;
-    } while (var0 < 16);
+        char* fileSlot = (char*)gMultibootParent_ov027_021e33ec + slotIndex * 0x5d4;
+        if (*(unsigned char*)(fileSlot + 0x1d52) != 0)
+            *(unsigned short*)(fileSlot + 0x1d4a) = 0;
+        slotIndex++;
+    } while (slotIndex < 16);
 
     gMultibootRequestedFileMask_ov027_021dd920 = 0;
 
-    unsigned short var2 = 1;
+    unsigned short childId = 1;
     do
     {
-        void* var3 = func_020d49c4(arg0, var2);
-        if (var3 != NULL)
+        void* childPacket = func_020d49c4(receiveBuffer, childId);
+        if (childPacket != NULL)
         {
-            unsigned short var4 = *(unsigned short*)var3;
+            unsigned short var4 = *(unsigned short*)childPacket;
             if (var4 != 0xffff && var4 != 0)
-                func_ov027_021d9134(var3, var2);
+                func_ov027_021d9134(childPacket, childId);
         }
-        var2++;
-    } while (var2 <= 15);
+        childId++;
+    } while (childId <= 15);
 }

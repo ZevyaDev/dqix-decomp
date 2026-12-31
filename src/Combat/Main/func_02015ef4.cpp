@@ -68,7 +68,7 @@ struct Struct_02015ef4_8 {
 
 extern "C" int func_02015ae4(Struct_02015ef4_8*);
 extern "C" int func_02015cd0(Struct_02015ef4_8*);
-extern "C" void* func_02094d5c(Struct_02015ef4_3*, int);
+extern "C" void* GetGrottoContainer_02094d5c(Struct_02015ef4_3*, int);
 extern "C" void HideOpenerChestLootSprites_020159c0(Struct_020159c0_2*, int);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" int GetItemGraphicNumber_020de234(ItemData_02015ef4_4*, int);
@@ -109,7 +109,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         if (var1->chestType_17_ == 0 || var1->chestType_17_ == 1) {
             var9 = (Struct_02015ef4_6*)var2->GetContainerByID(var1->containerId_1c_, 0);
         } else if (var1->chestType_17_ == 2) {
-            var9 = (Struct_02015ef4_6*)func_02094d5c((Struct_02015ef4_3*)arg0->unknown_struct_2724_, var1->containerId_1c_);
+            var9 = (Struct_02015ef4_6*)GetGrottoContainer_02094d5c((Struct_02015ef4_3*)arg0->unknown_struct_2724_, var1->containerId_1c_);
         }
         if (!var9) {
             var1->unknown_16_ = 8;

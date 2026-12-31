@@ -289,7 +289,7 @@ struct Struct_ov009_021842a0_2 {
     char unknown_c4_[0x3ec - 0xc4];
     Struct_ov009_02188ee8_3 unknown_3ec_;
     char unknown_c2c_[0x20];
-    short cursorX_c4c_, cursorY_c4e_, cursorWidth_c50_, cursorHeight_c52_, unknown_c54_, unknown_c56_;
+    short cursorX_c4c_, cursorY_c4e_, cursorWidth_c50_, cursorHeight_c52_, pickX_c54_, pickY_c56_;
     signed char step_c58_;
     char unknown_c59_[0xd88 - 0xc59];
     Struct_ov005_0215840c_2* pMemberData_d88_;
@@ -298,7 +298,7 @@ struct Struct_ov009_021842a0_2 {
     unsigned int flags_d9c_;
     signed char unknown_da0_[3];
     unsigned char gender_da3_;
-    unsigned char unknown_da4_[2], unknown_da6_[2], unknown_da8_[2], unknown_daa_[2], unknown_dac_[2], unknown_dae_[2];
+    unsigned char unknown_da4_[2], faces_da6_[2], eyeColors_da8_[2], skinColors_daa_[2], hairstyles_dac_[2], hairColors_dae_[2];
     char unknown_db0_[5];
     unsigned char keyboardEvent_db5_;
 };
@@ -326,9 +326,9 @@ extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(Struct_ov009_02
     arg0->cursorWidth_c50_ = 16; \
     arg0->cursorHeight_c52_ = 16
 
-static inline unsigned char inline_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_daa_[arg0->gender_da3_]; }
-static inline unsigned char inline_ov009_02188ee8_2(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_da8_[arg0->gender_da3_]; }
-static inline unsigned char inline_ov009_02188ee8_3(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_dae_[arg0->gender_da3_]; }
+static inline unsigned char inline_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) { return arg0->skinColors_daa_[arg0->gender_da3_]; }
+static inline unsigned char inline_ov009_02188ee8_2(Struct_ov009_021842a0_2* arg0) { return arg0->eyeColors_da8_[arg0->gender_da3_]; }
+static inline unsigned char inline_ov009_02188ee8_3(Struct_ov009_021842a0_2* arg0) { return arg0->hairColors_dae_[arg0->gender_da3_]; }
 
 // USA: func_ov009_02188ee8
 extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
@@ -360,8 +360,8 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
                 }
                 arg0->flags_d9c_ |= 0x100;
             }
-            arg0->unknown_c54_ = arg0->cursorX_c4c_;
-            arg0->unknown_c56_ = arg0->cursorY_c4e_;
+            arg0->pickX_c54_ = arg0->cursorX_c4c_;
+            arg0->pickY_c56_ = arg0->cursorY_c4e_;
         }
     } else if (g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) var19 = 1;
     else if (g_touchInput.released_) var19 = 1;
@@ -444,11 +444,11 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
         case 8: break;
         case 1: { if (*var26 != var16) arg0->flags_d9c_ |= 0x10; *var26 = var16; break; }
         case 2: { unsigned char* var27 = arg0->unknown_da4_; int var28 = arg0->gender_da3_; unsigned char var29 = var27[var28]; if (var29 != var16) arg0->flags_d9c_ |= 0x10; var27[var28] = var16; break; }
-        case 3: { unsigned char* var30 = arg0->unknown_dac_; int var31 = arg0->gender_da3_; unsigned char var32 = var30[var31]; if (var32 != var16) arg0->flags_d9c_ |= 0x10; var30[var31] = var16; break; }
-        case 4: { unsigned char* var33 = arg0->unknown_dae_; int var34 = arg0->gender_da3_; unsigned char var35 = var33[var34]; if (var35 != var16) arg0->flags_d9c_ |= 0x10; var33[var34] = var16; break; }
-        case 5: { unsigned char* var36 = arg0->unknown_da6_; int var37 = arg0->gender_da3_; unsigned char var38 = var36[var37]; if (var38 != var16) arg0->flags_d9c_ |= 0x10; var36[var37] = var16; break; }
-        case 6: { unsigned char* var39 = arg0->unknown_daa_; int var40 = arg0->gender_da3_; unsigned char var41 = var39[var40]; if (var41 != var16) arg0->flags_d9c_ |= 0x10; var39[var40] = var16; break; }
-        case 7: { unsigned char* var42 = arg0->unknown_da8_; int var43 = arg0->gender_da3_; unsigned char var44 = var42[var43]; if (var44 != var16) arg0->flags_d9c_ |= 0x10; var42[var43] = var16; break; }
+        case 3: { unsigned char* var30 = arg0->hairstyles_dac_; int var31 = arg0->gender_da3_; unsigned char var32 = var30[var31]; if (var32 != var16) arg0->flags_d9c_ |= 0x10; var30[var31] = var16; break; }
+        case 4: { unsigned char* var33 = arg0->hairColors_dae_; int var34 = arg0->gender_da3_; unsigned char var35 = var33[var34]; if (var35 != var16) arg0->flags_d9c_ |= 0x10; var33[var34] = var16; break; }
+        case 5: { unsigned char* var36 = arg0->faces_da6_; int var37 = arg0->gender_da3_; unsigned char var38 = var36[var37]; if (var38 != var16) arg0->flags_d9c_ |= 0x10; var36[var37] = var16; break; }
+        case 6: { unsigned char* var39 = arg0->skinColors_daa_; int var40 = arg0->gender_da3_; unsigned char var41 = var39[var40]; if (var41 != var16) arg0->flags_d9c_ |= 0x10; var39[var40] = var16; break; }
+        case 7: { unsigned char* var42 = arg0->eyeColors_da8_; int var43 = arg0->gender_da3_; unsigned char var44 = var42[var43]; if (var44 != var16) arg0->flags_d9c_ |= 0x10; var42[var43] = var16; break; }
         }
     }
     if (arg0->flags_d9c_ & 0x10) {
@@ -463,8 +463,8 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
             var45->eyeColor_14_4_ = var47;
             unsigned char var48 = inline_ov009_02188ee8_3(arg0);
             var45->hairColor_15_0_ = var48;
-            var45->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
-            var45->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
+            var45->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
+            var45->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var19) SetCursorRectToItem_ov009_02188e70(arg0, var16);
         arg0->flags_d9c_ |= 0x6100;

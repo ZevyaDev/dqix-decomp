@@ -137,7 +137,7 @@ extern "C" void func_ov000_0218173c(void*);
 extern "C" int func_02012060(void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsProtagonistBattleOwner_020a36a8(BattleSetup_020a36a8*);
-extern "C" void func_ov000_0215e8e8(void*);
+extern "C" void SendEncounterAndEnemyStats_ov000_0215e8e8(void*);
 extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8*);
 extern "C" void BuildSkillTable_0209a470(SkillTable_0209a470*, SafeAllocator*, Struct_02013fb4*, int);
 extern "C" void ClearSpellTable_0209a804(int*);
@@ -161,7 +161,7 @@ extern "C" void ClearBattleUISpriteText_ov000_02174dc0(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" char* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
+extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void SetSpriteText_0203c108(Struct_0203c108_3*, char*);
 extern "C" void SetListedEnemyCount_ov000_021744f4(int, void*);
 extern "C" void func_ov000_02176054(void*);
@@ -189,7 +189,7 @@ extern "C" int func_020e37e8(unsigned char*);
 extern "C" void func_020e3798(unsigned char*);
 extern "C" void func_020e36f0(unsigned char*);
 extern "C" int IsAnyPartyMemberCommandPending_ov000_0217fb98(void*);
-extern "C" void func_ov000_02162c90(char*, int, int);
+extern "C" void SetMemberInputDone_ov000_02162c90(char*, int, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" int func_ov000_02168720(char*);
 extern "C" void CollapsePartyMemberPanels_ov000_021813d4(void*);
@@ -564,7 +564,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
         inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(data_ov026_021dedbc, 0);
         battleScene->step_eac_ = 1;
         if (IsLocalWirelessOn_0202b7d8(wireless) && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
-            func_ov000_0215e8e8(battleScene->pBattle_29c_);
+            SendEncounterAndEnemyStats_ov000_0215e8e8(battleScene->pBattle_29c_);
         }
     }
 state1:
@@ -728,7 +728,7 @@ state1:
             for (i = 0; i < groups->unknown_1_4_; i++) {
                 for (j = 0; j < groups[i].unknown_e_0_; j++) {
                     enemy = GetEnemyByIndex_0200fea4(enemyGameState, groups[i].unknown_6_[j] + 0xc0);
-                    if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
+                    if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                         continue;
                     }
                     monsterData = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
@@ -754,7 +754,7 @@ state1:
                 hasGroupName = 0;
                 for (j = 0; j < groups[i].unknown_e_0_; j++) {
                     enemy = GetEnemyByIndex_0200fea4(enemyGameState, groups[i].unknown_6_[j] + 0xc0);
-                    if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
+                    if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                         continue;
                     }
                     monsterData = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
@@ -1040,7 +1040,7 @@ state1:
                 if (battleScene->isMemberInputDone_54f4_[protagonistIndex] != (IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0)) {
                     hasInputDoneChanged = 1;
                 }
-                func_ov000_02162c90((char*)battleScene, protagonistIndex, IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0);
+                SetMemberInputDone_ov000_02162c90((char*)battleScene, protagonistIndex, IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0);
             }
             func_ov026_021db3d8(battleScene);
             if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {

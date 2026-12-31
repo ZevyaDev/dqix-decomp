@@ -25,7 +25,7 @@ extern "C" void SendTCPData_ov031_022037a8(const void*, int, int, int, Struct_ov
 extern "C" void GenerateNonzeroRandomBytes_ov031_02209cf8(void*, int);
 extern "C" void ConvertBytesToBigNumber_ov031_0220c8d0(unsigned short*, unsigned char*, int, int);
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
-extern "C" void func_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
+extern "C" void RaiseBigNumberToPower_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void RestoreContextPriority_ov031_02207d3c(unsigned int);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*, int, int);
 extern unsigned char gNoCertificateAlertRecord_ov031_02245fa8[8];
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     ConvertBytesToBigNumber_ov031_0220c8d0(var7, var0->unknown_598_, var0->exponentLength_5a0_, var3);
     ConvertBytesToBigNumber_ov031_0220c8d0(var2, var0->unknown_494_, var5, var3);
     unsigned int var8 = ApplySSLCalculationPriority_ov031_02207cf0();
-    func_ov031_0220c2bc(var1, var6, var7, var3, var2);
+    RaiseBigNumberToPower_ov031_0220c2bc(var1, var6, var7, var3, var2);
     RestoreContextPriority_ov031_02207d3c(var8);
     unsigned char* var9 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(var5 + 0x49);
     if (var9 == 0) {

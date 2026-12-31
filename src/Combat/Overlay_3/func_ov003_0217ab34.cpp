@@ -69,7 +69,7 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* men
 extern "C" unsigned short func_ov003_0217b200(void** arg0);
 extern "C" int CountItemInBags_02086bf4(char* party, int itemId);
 extern "C" int func_ov003_02179e18(struct Struct_ov003_02179e18* arg0);
-extern "C" void func_ov003_02175d78(char* arg0);
+extern "C" void ReceiveShopSaleGold_ov003_02175d78(char* shop);
 
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
 extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
@@ -77,11 +77,11 @@ extern "C" void OpenShopItemInfoPanel_ov003_021748c4(void* shop);
 extern "C" void func_ov003_0217a14c(void* arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
-extern "C" int func_ov003_02179da8(void* arg0, int arg1);
+extern "C" int GetShopSellLimit_ov003_02179da8(void* item, int isInBags);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
-extern "C" void func_ov003_02177208(void* arg0);
-extern "C" void func_ov003_0217726c(void* arg0);
-extern "C" int func_ov003_02178218(void* arg0);
+extern "C" void OpenShopQuantityWindow_ov003_02177208(void* shop);
+extern "C" void OpenShopTotalPriceWindow_ov003_0217726c(void* shop);
+extern "C" int GetShopQuantityTouchDelta_ov003_02178218(void* shop);
 extern "C" int UpdateKeyRepeat_02081f20(void* keyRepeat, unsigned int elapsedFrames);
 extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(void* shop);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(void* shop);
@@ -146,7 +146,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
 #endif
                 return;
             }
-            switch (func_ov003_02179da8(shop->pSelectedItem_8_, 1)) {
+            switch (GetShopSellLimit_ov003_02179da8(shop->pSelectedItem_8_, 1)) {
             case 1:
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
                 shop->messageId_1036_ = 0xd;
@@ -180,8 +180,8 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
     }
 
     if (shop->step_103f_ == 2) {
-        func_ov003_02177208(shop);
-        func_ov003_0217726c(shop);
+        OpenShopQuantityWindow_ov003_02177208(shop);
+        OpenShopTotalPriceWindow_ov003_0217726c(shop);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
         shop->step_103f_ = 3;
         shop->touchRepeatTimer_104a_ = 0;
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         if (shop->touchRepeatTimer_104a_ < 5) {
             shop->touchRepeatTimer_104a_++;
         } else {
-            quantityDelta = func_ov003_02178218(shop);
+            quantityDelta = GetShopQuantityTouchDelta_ov003_02178218(shop);
             if (quantityDelta != 0) {
                 shop->touchRepeatTimer_104a_ = 0;
             }
@@ -227,8 +227,8 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
             shop->isQuantityRaised_104b_ = shop->quantity_103c_ < newQuantity;
             shop->isQuantityLowered_104c_ = newQuantity < shop->quantity_103c_;
             shop->quantity_103c_ = newQuantity;
-            func_ov003_02177208(shop);
-            func_ov003_0217726c(shop);
+            OpenShopQuantityWindow_ov003_02177208(shop);
+            OpenShopTotalPriceWindow_ov003_0217726c(shop);
         }
         int touchChoice = GetShopQuantityTouchChoice_ov003_021782a0(shop);
         if (g_keyManager.TestKeysPressed(0x401) != 0 || touchChoice == 1) {
@@ -288,7 +288,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
             if (choice != 1) {
                 return;
             }
-            func_ov003_02175d78((char*)shop);
+            ReceiveShopSaleGold_ov003_02175d78((char*)shop);
             func_ov003_02175df4(shop);
             shop->messageId_1036_ = 0xe;
             shop->state_103e_ = 4;

@@ -7,7 +7,7 @@ extern "C" int GetMonsterListItemCount_02097420(struct Struct_02097420* monsterL
 
 struct Struct_ov014_02187450;
 struct Struct_ov014_02187450_2;
-extern "C" int* func_ov014_02187450(struct Struct_ov014_02187450* arg0, struct Struct_ov014_02187450_2* arg1);
+extern "C" int* GetMonsterListEntry_ov014_02187450(struct Struct_ov014_02187450* defeatedMonsterList, struct Struct_ov014_02187450_2* monsterListItem);
 
 struct Struct_ov014_02187488 {
     unsigned int defeatCount_0_0_ : 10;
@@ -20,7 +20,7 @@ extern "C" ARM void MarkDefeatedMonsterListItems_ov014_02187488(struct Struct_ov
     unsigned short i = 0;
     while (i < itemCount) {
         unsigned char* monsterListItem = monsterListItems + i * 0x20;
-        int* monsterListEntry = func_ov014_02187450(defeatedMonsterList, (struct Struct_ov014_02187450_2*)monsterListItem);
+        int* monsterListEntry = GetMonsterListEntry_ov014_02187450(defeatedMonsterList, (struct Struct_ov014_02187450_2*)monsterListItem);
         if (monsterListEntry != 0) {
             if (((struct Struct_ov014_02187488*)monsterListEntry)->defeatCount_0_0_) {
                 monsterListItem[0x13] |= 2;

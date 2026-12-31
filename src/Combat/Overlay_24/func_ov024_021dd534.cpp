@@ -36,9 +36,9 @@ struct Struct_ov024_021dd534_6 {
     unsigned char isEffectApplied_75_;
 };
 
-extern "C" int func_02088840(unsigned char* arg0);
+extern "C" int CanBeDazzled_02088840(unsigned char* stats);
 extern "C" void SetDazzle_02088854(unsigned char* arg0);
-extern "C" int func_ov024_021e9198(struct Struct_ov024_021dd534_6* arg0, int arg1, short arg2, int arg3);
+extern "C" int SelectDazzleMessage_ov024_021e9198(struct Struct_ov024_021dd534_6* actionRunner, int targetIndex, short dazzleType, int isApplied);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, unsigned long long* flags, int flagIndex);
@@ -54,8 +54,8 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
     unsigned short var1 = 0;
     unsigned long long var2 = 0;
     int var3 = arg3->unknown_30_;
-    if (func_02088840((unsigned char*)var0->currentStats_) && arg6) {
-        var1 = func_ov024_021e9198(arg0, arg2, var3, 1);
+    if (CanBeDazzled_02088840((unsigned char*)var0->currentStats_) && arg6) {
+        var1 = SelectDazzleMessage_ov024_021e9198(arg0, arg2, var3, 1);
         if (var1 == 0) {
             var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
         }
@@ -65,7 +65,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
         SetDazzle_02088854((unsigned char*)var0->currentStats_);
         ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->statusFields_22_.dazzleType_0_6_ = (unsigned char)var3;
     } else {
-        var1 = func_ov024_021e9198(arg0, arg2, var3, 0);
+        var1 = SelectDazzleMessage_ov024_021e9198(arg0, arg2, var3, 0);
         if (var1 == 0) {
             var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
         }

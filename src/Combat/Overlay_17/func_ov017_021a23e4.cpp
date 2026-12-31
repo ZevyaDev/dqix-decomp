@@ -61,7 +61,7 @@ struct Struct_ov017_021a23e4_4 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_ov017_021a26e8(GameResources* arg0, int arg1);
+extern "C" int GetMemberEncounterMask_ov017_021a26e8(GameResources* gameResources, int memberIndex);
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
@@ -70,7 +70,7 @@ extern "C" FieldEncounterGroup_02073ec4_3* PickFieldEncounterGroup_02073ec4(int 
 extern "C" int func_02073fdc(void* arg0);
 extern "C" Struct_ov017_021a23e4* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int unused, int slotIndex, int objectCount);
-extern "C" int func_020795cc(unsigned char* arg0);
+extern "C" int GetFieldMonsterSummonerIndex_020795cc(unsigned char* monster);
 extern "C" int func_02032370(int arg0);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
 extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, const Vector3fix* spawnPosition, int angle, int nodeId, int monsterFlags);
@@ -81,7 +81,7 @@ extern "C" ARM int SummonFieldMonster_ov017_021a23e4(GameResources* gameResource
     if (IsLocalWirelessGuest_0202c540(func_0202ae18())) return 0;
     GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
     if (!member) return 0;
-    if (encounterMask == 0) encounterMask = func_ov017_021a26e8(gameResources, memberIndex);
+    if (encounterMask == 0) encounterMask = GetMemberEncounterMask_ov017_021a26e8(gameResources, memberIndex);
     int zoneId = member->obj3D_.GetField06();
     void* flagManager = func_0205ec34();
     if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x79a) != 0 &&
@@ -111,7 +111,7 @@ extern "C" ARM int SummonFieldMonster_ov017_021a23e4(GameResources* gameResource
             int candidateIndex = i + (activeZone->slotIndex_2_0_ * 12 + 0x70);
             Struct_ov017_021a23e4_4* candidate = (Struct_ov017_021a23e4_4*)gameState->GetMaybeFieldMonsterByIndex(candidateIndex);
             if (candidate == 0 || candidate->state_130_ == 9) continue;
-            if (func_020795cc((unsigned char*)candidate) < 0) candidateIndices[candidateCount++] = candidateIndex;
+            if (GetFieldMonsterSummonerIndex_020795cc((unsigned char*)candidate) < 0) candidateIndices[candidateCount++] = candidateIndex;
         }
         GameObject* replacedMonster = gameState->GetMaybeFieldMonsterByIndex(candidateIndices[func_02032370(candidateCount)]);
         if (replacedMonster) {

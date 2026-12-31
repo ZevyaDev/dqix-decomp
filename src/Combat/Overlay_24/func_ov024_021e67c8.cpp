@@ -19,7 +19,7 @@ struct Struct_ov024_021e67c8_2 {
     void* pBattle_10_;
 };
 
-extern "C" signed char func_ov000_02159e60(void* arg0, int arg1);
+extern "C" signed char GetCombatantLevel_ov000_02159e60(void* battle, int combatantIndex);
 struct Struct_ov024_021e67c8* GetCombatantByID(int, int);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
@@ -34,7 +34,7 @@ extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 // USA: CalculateFollowUpHitDamage_ov024_021e67c8
 extern "C" ARM int CalculateFollowUpHitDamage_ov024_021e67c8(struct Struct_ov024_021e67c8_2* actionRunner, int actorIndex, int targetIndex) {
     void* battle = actionRunner->pBattle_10_;
-    int level = func_ov000_02159e60(battle, actorIndex);
+    int level = GetCombatantLevel_ov000_02159e60(battle, actorIndex);
     float damage = (level + 5) * NextRandomFloatBetween((struct Random*)battle, 0.8f, 1.0f);
     if (damage > 100.0f) {
         damage = 100.0f;

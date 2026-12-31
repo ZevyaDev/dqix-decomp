@@ -36,7 +36,7 @@ extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
 extern "C" unsigned int GetMovieITCMSize_ov016_0218fc78(void);
 extern "C" unsigned int GetMovieDTCMSize_ov016_0218fc84(void);
-extern "C" void func_ov016_0218fc8c(unsigned int arg0, unsigned int arg1);
+extern "C" void InitMovieITCMAllocator_ov016_0218fc8c(unsigned int freeITCMStart, unsigned int freeITCMSize);
 extern "C" void func_ov016_0218fcac(unsigned int arg0, unsigned int arg1);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
@@ -146,20 +146,20 @@ extern "C" ARM void func_ov016_0218cf34(void) {
     data_ov016_0219d188++;
 }
 
-// USA: func_ov016_0218cf58
-extern "C" ARM void func_ov016_0218cf58(unsigned int arg0, unsigned int arg1) {
-    unsigned int var0 = 0x00ffb0ff / arg0;
+// USA: StartTwoScreenMovieAudio_ov016_0218cf58
+extern "C" ARM void StartTwoScreenMovieAudio_ov016_0218cf58(unsigned int sampleRate, unsigned int blockSampleCount) {
+    unsigned int timerValue = 0x00ffb0ff / sampleRate;
 
-    unsigned int var2 = (data_ov016_0219d168 * arg1) << 1;
-    unsigned int var3 = (arg1 >> 6) * (var0 << 1);
+    unsigned int bufferSize = (data_ov016_0219d168 * blockSampleCount) << 1;
+    unsigned int alarmPeriod = (blockSampleCount >> 6) * (timerValue << 1);
 
-    CleanCacheRange(data_ov016_0219d170, var2);
+    CleanCacheRange(data_ov016_0219d170, bufferSize);
     func_020d1fb0(1, 0);
 
     func_020d2038(0, 1, (int)data_ov016_0219d170, 1,
-        0, (data_ov016_0219d168 * arg1) >> 1, 0x7f, 0, var0, 0x40);
+        0, (data_ov016_0219d168 * blockSampleCount) >> 1, 0x7f, 0, timerValue, 0x40);
 
-    func_020d1f70(0, var3, var3, (int)func_ov016_0218cf34, 0);
+    func_020d1f70(0, alarmPeriod, alarmPeriod, (int)func_ov016_0218cf34, 0);
     func_020d1ee4(1, 0, 1, 0);
     SendSoundCommands_020d24c4(1);
 }
@@ -359,7 +359,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	if (freeDTCMSize >= GetMovieDTCMSize_ov016_0218fc84()) {
 		freeDTCMSize = GetMovieDTCMSize_ov016_0218fc84();
 	}
-	func_ov016_0218fc8c(GetFreeMemoryStart_020c8534(3), freeITCMSize);
+	InitMovieITCMAllocator_ov016_0218fc8c(GetFreeMemoryStart_020c8534(3), freeITCMSize);
 	func_ov016_0218fcac(GetFreeMemoryStart_020c8534(4), freeDTCMSize);
 	NitroVM_Initialize(&topScreenMachine);
 	NitroVM_Initialize(&bottomScreenMachine);
@@ -467,7 +467,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 						data_ov016_0219d178 = data_ov016_0219d178 + 1;
 					}
 					if (isAudioStarted == 0 && frameNumber >= 6) {
-						func_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
+						StartTwoScreenMovieAudio_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
 						isAudioStarted = 1;
 					}
 				}
@@ -521,7 +521,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 							if (data_ov016_0219d16c == data_ov016_0219d168 * blockSampleCount) {
 								data_ov016_0219d16c = 0;
 							}
-							func_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
+							StartTwoScreenMovieAudio_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
 						}
 					} else if (keys & 2) {
 						isSkipped = 1;

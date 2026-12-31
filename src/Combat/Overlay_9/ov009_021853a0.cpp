@@ -97,14 +97,14 @@ struct KeyMenuCursor_0205bef8 {
 };
 
 struct Struct_ov009_021847c4 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
+    int left_0_;
+    int top_4_;
+    int width_8_;
+    int height_c_;
+    int columnSpacing_10_;
+    int rowSpacing_14_;
+    int columnCount_18_;
+    int rowCount_1c_;
 };
 
 struct Struct_ov009_021842a0_2 {
@@ -118,15 +118,15 @@ struct Struct_ov009_021842a0_2 {
     BGLayer_02020cb8 unknown_138_[6];
     TextWindowManager_0205cfd4 unknown_1f8_[2];
     Struct_ov006_02158478 unknown_370_[1];
-    Struct_ov006_02158478 unknown_450_[4];
-    void* unknown_7d0_;
-    void* unknown_7d4_;
-    void* unknown_7d8_;
-    void* unknown_7dc_;
-    void* unknown_7e0_;
-    void* unknown_7e4_;
-    void* unknown_7e8_;
-    void* unknown_7ec_;
+    Struct_ov006_02158478 subTextWindows_450_[4];
+    void* pMainCharacterData_7d0_;
+    void* pSubCharacterData_7d4_;
+    void* pMainSpriteSet_7d8_;
+    void* pMainMetatiles_7dc_;
+    void* pMainSpriteList_7e0_;
+    void* pSubSpriteSet_7e4_;
+    void* pSubMetatiles_7e8_;
+    void* pSubSpriteList_7ec_;
     void* unknown_7f0_[2];
     void* pShownModel_7f8_;
     void* unknown_7fc_;
@@ -141,16 +141,16 @@ struct Struct_ov009_021842a0_2 {
     short cursorY_c4e_;
     short cursorWidth_c50_;
     short cursorHeight_c52_;
-    short unknown_c54_;
-    short unknown_c56_;
+    short pickX_c54_;
+    short pickY_c56_;
     signed char step_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
     int loadTaskIds_c5c_[3];
     char textureArena_c68_[0x70];
     Object3D effectModel_cd8_;
-    unsigned char unknown_d84_;
-    unsigned char unknown_d85_;
+    unsigned char choiceIndex_d84_;
+    unsigned char cursorChange_d85_;
     char unknown_d86_[2];
     void* pMemberData_d88_;
     int unknown_d8c_;
@@ -162,23 +162,23 @@ struct Struct_ov009_021842a0_2 {
     char unknown_d9a_[2];
     unsigned int flags_d9c_;
     signed char unknown_da0_[2];
-    unsigned char unknown_da2_;
+    unsigned char vocation_da2_;
     unsigned char gender_da3_;
     unsigned char unknown_da4_[2];
-    unsigned char unknown_da6_[2];
-    unsigned char unknown_da8_[2];
-    unsigned char unknown_daa_[2];
-    unsigned char unknown_dac_[2];
-    unsigned char unknown_dae_[2];
-    char unknown_d74_[2][11];
-    unsigned char unknown_d8a_[2];
-    unsigned char unknown1_d8c_;
-    unsigned char unknown_d8d_;
+    unsigned char faces_da6_[2];
+    unsigned char eyeColors_da8_[2];
+    unsigned char skinColors_daa_[2];
+    unsigned char hairstyles_dac_[2];
+    unsigned char hairColors_dae_[2];
+    char names_d74_[2][11];
+    unsigned char nameLengths_d8a_[2];
+    unsigned char nameKeyIndex_d8c_;
+    unsigned char keyboardPage_d8d_;
     unsigned char unknown_db6_;
-    char unknown_d8f_;
+    char isMetadataPass_d8f_;
 };
 
-struct Struct_ov009_021847c4_2 { int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_; };
+struct Struct_ov009_021847c4_2 { int left_0_, top_4_, width_8_, height_c_, columnSpacing_10_, rowSpacing_14_, columnCount_18_, rowCount_1c_; };
 
 struct Struct_ov009_0218aafc { char unknown_0_[5]; };
 
@@ -695,7 +695,7 @@ extern "C" void func_ov009_02185850(struct Struct_ov009_021847ec* arg0);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8*);
-extern "C" void func_ov009_021847c4(struct Struct_ov009_021847c4_2 *arg0);
+extern "C" void ResetCursorLayout_ov009_021847c4(struct Struct_ov009_021847c4_2 *layout);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" int func_ov009_02185888(Struct_ov009_02185888* arg0);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
@@ -746,7 +746,7 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, in
 extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
-extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
+extern "C" void GetBodyTypeScale_ov009_02188bf8(unsigned char* menuBytes, int bodyType, short* outWidthScale, short* outHeightScale);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void SetCharacterModelScale_ov023_021e5e68(void*, int, int);
@@ -931,102 +931,102 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_b8_[1].CreateTypeA(arg1->Allocate(0x1800), 0x1800);
 }
 
-extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1, int arg2)
+extern "C" ARM void InitCompanionCreation_ov009_0218454c(Struct_ov009_021842a0_2* menu, int vocation, int isCompanion)
 {
-    arg0->isCompanion_d95_ = arg2;
-    if (arg0->isCompanion_d95_ == 1)
+    menu->isCompanion_d95_ = isCompanion;
+    if (menu->isCompanion_d95_ == 1)
         SetGlobalFlags_020466e4(func_020d6c00(), 0xf);
-    arg0->unknown_0_[0].ResetAllocatorPointer();
-    arg0->unknown_0_[1].ResetAllocatorPointer();
-    arg0->unknown_0_[2].ResetAllocatorPointer();
-    arg0->unknown_0_[3].ResetAllocatorPointer();
-    arg0->unknown_0_[4].ResetAllocatorPointer();
-    arg0->unknown_0_[5].ResetAllocatorPointer();
-    arg0->unknown_0_[6].ResetAllocatorPointer();
-    arg0->unknown_0_[7].ResetAllocatorPointer();
-    arg0->unknown_b4_ = NULL;
-    arg0->pArchiveAllocators_b8_ = NULL;
-    func_020de848(&arg0->unknown_c8_);
-    ((StringList*)(&arg0->stringList_e0_))->Reset();
-    arg0->unknown_f8_ = NULL;
-    func_ov009_02185850((Struct_ov009_021847ec*)(&arg0->bannedWordChecker_fc_));
-    ((BGLayer*)(&arg0->unknown_138_[0]))->Reset();
-    ((BGLayer*)(&arg0->unknown_138_[1]))->Reset();
-    ((BGLayer*)(&arg0->unknown_138_[2]))->Reset();
-    ((BGLayer*)(&arg0->unknown_138_[3]))->Reset();
-    ((BGLayer*)(&arg0->unknown_138_[4]))->Reset();
-    ((BGLayer*)(&arg0->unknown_138_[5]))->Reset();
-    InitTextWindowManager_0205cfd4(&arg0->unknown_1f8_[0]);
-    InitTextWindowManager_0205cfd4(&arg0->unknown_1f8_[1]);
-    for (int var0 = 0; var0 < 1; var0++)
-        InitTextWindow_0204c684(&arg0->unknown_370_[var0]);
-    for (int var1 = 0; var1 < 4; var1++)
-        InitTextWindow_0204c684(&arg0->unknown_450_[var1]);
-    arg0->unknown_7d0_ = NULL;
-    arg0->unknown_7d4_ = NULL;
-    arg0->unknown_7d8_ = NULL;
-    arg0->unknown_7dc_ = NULL;
-    arg0->unknown_7e0_ = NULL;
-    arg0->unknown_7e4_ = NULL;
-    arg0->unknown_7e8_ = NULL;
-    arg0->unknown_7ec_ = NULL;
-    arg0->unknown_7f0_[0] = NULL;
-    arg0->unknown_7f0_[1] = NULL;
-    arg0->pShownModel_7f8_ = NULL;
-    arg0->unknown_7fc_ = NULL;
-    arg0->unknown_800_ = 0;
-    arg0->targetFacing_804_ = 0;
-    arg0->wingsModel_878_.Initialize();
-    arg0->effectModel_cd8_.Initialize();
-    InitKeyMenuCursor_0205bef8(&arg0->unknown_bec_);
-    func_ov009_021847c4((Struct_ov009_021847c4_2*)(&arg0->unknown_c2c_));
-    arg0->cursorX_c4c_ = -1;
-    arg0->cursorY_c4e_ = -1;
-    arg0->cursorWidth_c50_ = -1;
-    arg0->cursorHeight_c52_ = -1;
-    arg0->unknown_c54_ = -1;
-    arg0->unknown_c56_ = -1;
-    arg0->step_c58_ = 0;
-    arg0->unknown_c59_ = 0;
-    arg0->unknown_d84_ = 0;
-    arg0->unknown_d85_ = 0;
-    arg0->pMemberData_d88_ = NULL;
-    arg0->unknown_d8c_ = -1;
-    arg0->unknown_d90_ = 0;
-    arg0->loadState_d94_ = 0;
-    arg0->unknown_d96_ = 0;
-    arg0->fadeTicks_d98_ = 0;
-    memset(&arg0->flags_d9c_, 0, sizeof(arg0->flags_d9c_));
-    for (int var2 = 0; var2 < 2; var2++)
-        arg0->unknown_da0_[var2] = 1;
-    arg0->unknown_da2_ = arg1;
-    arg0->gender_da3_ = 0;
-    for (int var3 = 0; var3 < 2; var3++)
+    menu->unknown_0_[0].ResetAllocatorPointer();
+    menu->unknown_0_[1].ResetAllocatorPointer();
+    menu->unknown_0_[2].ResetAllocatorPointer();
+    menu->unknown_0_[3].ResetAllocatorPointer();
+    menu->unknown_0_[4].ResetAllocatorPointer();
+    menu->unknown_0_[5].ResetAllocatorPointer();
+    menu->unknown_0_[6].ResetAllocatorPointer();
+    menu->unknown_0_[7].ResetAllocatorPointer();
+    menu->unknown_b4_ = NULL;
+    menu->pArchiveAllocators_b8_ = NULL;
+    func_020de848(&menu->unknown_c8_);
+    ((StringList*)(&menu->stringList_e0_))->Reset();
+    menu->unknown_f8_ = NULL;
+    func_ov009_02185850((Struct_ov009_021847ec*)(&menu->bannedWordChecker_fc_));
+    ((BGLayer*)(&menu->unknown_138_[0]))->Reset();
+    ((BGLayer*)(&menu->unknown_138_[1]))->Reset();
+    ((BGLayer*)(&menu->unknown_138_[2]))->Reset();
+    ((BGLayer*)(&menu->unknown_138_[3]))->Reset();
+    ((BGLayer*)(&menu->unknown_138_[4]))->Reset();
+    ((BGLayer*)(&menu->unknown_138_[5]))->Reset();
+    InitTextWindowManager_0205cfd4(&menu->unknown_1f8_[0]);
+    InitTextWindowManager_0205cfd4(&menu->unknown_1f8_[1]);
+    for (int i = 0; i < 1; i++)
+        InitTextWindow_0204c684(&menu->unknown_370_[i]);
+    for (int i = 0; i < 4; i++)
+        InitTextWindow_0204c684(&menu->subTextWindows_450_[i]);
+    menu->pMainCharacterData_7d0_ = NULL;
+    menu->pSubCharacterData_7d4_ = NULL;
+    menu->pMainSpriteSet_7d8_ = NULL;
+    menu->pMainMetatiles_7dc_ = NULL;
+    menu->pMainSpriteList_7e0_ = NULL;
+    menu->pSubSpriteSet_7e4_ = NULL;
+    menu->pSubMetatiles_7e8_ = NULL;
+    menu->pSubSpriteList_7ec_ = NULL;
+    menu->unknown_7f0_[0] = NULL;
+    menu->unknown_7f0_[1] = NULL;
+    menu->pShownModel_7f8_ = NULL;
+    menu->unknown_7fc_ = NULL;
+    menu->unknown_800_ = 0;
+    menu->targetFacing_804_ = 0;
+    menu->wingsModel_878_.Initialize();
+    menu->effectModel_cd8_.Initialize();
+    InitKeyMenuCursor_0205bef8(&menu->unknown_bec_);
+    ResetCursorLayout_ov009_021847c4((Struct_ov009_021847c4_2*)(&menu->unknown_c2c_));
+    menu->cursorX_c4c_ = -1;
+    menu->cursorY_c4e_ = -1;
+    menu->cursorWidth_c50_ = -1;
+    menu->cursorHeight_c52_ = -1;
+    menu->pickX_c54_ = -1;
+    menu->pickY_c56_ = -1;
+    menu->step_c58_ = 0;
+    menu->unknown_c59_ = 0;
+    menu->choiceIndex_d84_ = 0;
+    menu->cursorChange_d85_ = 0;
+    menu->pMemberData_d88_ = NULL;
+    menu->unknown_d8c_ = -1;
+    menu->unknown_d90_ = 0;
+    menu->loadState_d94_ = 0;
+    menu->unknown_d96_ = 0;
+    menu->fadeTicks_d98_ = 0;
+    memset(&menu->flags_d9c_, 0, sizeof(menu->flags_d9c_));
+    for (int i = 0; i < 2; i++)
+        menu->unknown_da0_[i] = 1;
+    menu->vocation_da2_ = vocation;
+    menu->gender_da3_ = 0;
+    for (int i = 0; i < 2; i++)
     {
-        arg0->unknown_da4_[var3] = 0;
-        arg0->unknown_da6_[var3] = 0;
-        arg0->unknown_da8_[var3] = 0;
-        arg0->unknown_daa_[var3] = 0;
-        arg0->unknown_dac_[var3] = 0;
-        arg0->unknown_dae_[var3] = 0;
-        memset(arg0->unknown_d74_[var3], 0, sizeof(arg0->unknown_d74_[var3]));
-        arg0->unknown_d8a_[var3] = 0;
+        menu->unknown_da4_[i] = 0;
+        menu->faces_da6_[i] = 0;
+        menu->eyeColors_da8_[i] = 0;
+        menu->skinColors_daa_[i] = 0;
+        menu->hairstyles_dac_[i] = 0;
+        menu->hairColors_dae_[i] = 0;
+        memset(menu->names_d74_[i], 0, sizeof(menu->names_d74_[i]));
+        menu->nameLengths_d8a_[i] = 0;
     }
-    arg0->unknown1_d8c_ = 0;
-    arg0->unknown_d8d_ = 0;
-    arg0->unknown_db6_ = 0;
-    arg0->unknown_d8f_ = 0;
+    menu->nameKeyIndex_d8c_ = 0;
+    menu->keyboardPage_d8d_ = 0;
+    menu->unknown_db6_ = 0;
+    menu->isMetadataPass_d8f_ = 0;
 }
 
-extern "C" ARM void func_ov009_021847c4(struct Struct_ov009_021847c4_2 *arg0) {
-	arg0->unknown_4_ = -1;
-	arg0->unknown_0_ = -1;
-	arg0->unknown_c_ = -1;
-	arg0->unknown_8_ = -1;
-	arg0->unknown_10_ = -1;
-	arg0->unknown_14_ = -1;
-	arg0->unknown_18_ = -1;
-	arg0->unknown_1c_ = -1;
+extern "C" ARM void ResetCursorLayout_ov009_021847c4(struct Struct_ov009_021847c4_2 *layout) {
+	layout->top_4_ = -1;
+	layout->left_0_ = -1;
+	layout->height_c_ = -1;
+	layout->width_8_ = -1;
+	layout->columnSpacing_10_ = -1;
+	layout->rowSpacing_14_ = -1;
+	layout->columnCount_18_ = -1;
+	layout->rowCount_1c_ = -1;
 }
 
 extern "C" ARM void func_ov009_02185850(struct Struct_ov009_021847ec* arg0) {
@@ -1637,7 +1637,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             } while (--i);
             appearance->hairColor_15_0_ = hairColor;
         }
-        func_ov009_02188bf8((unsigned char*)menu, menu->unknown_da4_[menu->unknown_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        GetBodyTypeScale_ov009_02188bf8((unsigned char*)menu, menu->unknown_da4_[menu->unknown_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
         short faceItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, menu->unknown_da6_[menu->unknown_da3_]) + 0x233c;
         short hairstyleItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, menu->unknown_dac_[menu->unknown_da3_]) + 0x2328;
         equippedItems = gInitialAppearanceEquipmentItemIds_ov009_0218aa40;
@@ -2695,7 +2695,7 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
             unsigned char var9 = arg0->unknown_da3_;
             Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->unknown_488_;
             unsigned char var11 = arg0->unknown_da4_[var9];
-            func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
+            GetBodyTypeScale_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
             SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
             SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
             arg0->unknown_d9c_ &= ~0x20000;
@@ -2808,7 +2808,7 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     }
     else if (step == 2)
     {
-        func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        GetBodyTypeScale_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
@@ -2874,23 +2874,23 @@ extern "C" ARM int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu,
     return pickIndex;
 }
 
-extern "C" ARM void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    if (var0->gender_da3_ == 0) {
-        switch (arg1) {
-        case 0: *arg2 = 0xeb8; *arg3 = 0x109f; break;
-        case 1: *arg2 = 0xe35; *arg3 = 0x1028; break;
-        case 2: *arg2 = 0xf0a; *arg3 = 0xfae; break;
-        case 3: *arg2 = 0x1024; *arg3 = 0xf33; break;
-        case 4: *arg2 = 0xf1e; *arg3 = 0xeb4; break;
+extern "C" ARM void GetBodyTypeScale_ov009_02188bf8(unsigned char* menuBytes, int bodyType, short* outWidthScale, short* outHeightScale) {
+    CompanionCreationMenu_ov009_021842a0* menu = (CompanionCreationMenu_ov009_021842a0*)menuBytes;
+    if (menu->gender_da3_ == 0) {
+        switch (bodyType) {
+        case 0: *outWidthScale = 0xeb8; *outHeightScale = 0x109f; break;
+        case 1: *outWidthScale = 0xe35; *outHeightScale = 0x1028; break;
+        case 2: *outWidthScale = 0xf0a; *outHeightScale = 0xfae; break;
+        case 3: *outWidthScale = 0x1024; *outHeightScale = 0xf33; break;
+        case 4: *outWidthScale = 0xf1e; *outHeightScale = 0xeb4; break;
         }
     } else {
-        switch (arg1) {
-        case 0: *arg2 = 0xeb8; *arg3 = 0x1051; break;
-        case 1: *arg2 = 0xe39; *arg3 = 0xffb; break;
-        case 2: *arg2 = 0xee1; *arg3 = 0xf85; break;
-        case 3: *arg2 = 0x1024; *arg3 = 0xf33; break;
-        case 4: *arg2 = 0xeb8; *arg3 = 0xeb4; break;
+        switch (bodyType) {
+        case 0: *outWidthScale = 0xeb8; *outHeightScale = 0x1051; break;
+        case 1: *outWidthScale = 0xe39; *outHeightScale = 0xffb; break;
+        case 2: *outWidthScale = 0xee1; *outHeightScale = 0xf85; break;
+        case 3: *outWidthScale = 0x1024; *outHeightScale = 0xf33; break;
+        case 4: *outWidthScale = 0xeb8; *outHeightScale = 0xeb4; break;
         }
     }
 }
@@ -2986,7 +2986,7 @@ extern "C" ARM void SetStepCursorLayout_ov009_02188d9c(void *menu) {
 	int *layout = (int*)((char*)menu + (0xbf0));
 	int rowStart;
 
-	func_ov009_021847c4((struct Struct_ov009_021847c4_2*)layout);
+	ResetCursorLayout_ov009_021847c4((struct Struct_ov009_021847c4_2*)layout);
 
 	rowStart = 0;
 	while (data_ov009_0218bb6c[rowStart] >= 0) {

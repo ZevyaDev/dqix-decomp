@@ -38,7 +38,7 @@ extern "C" float GetEquipmentCritRate_02084e78(void* memberData);
 extern "C" int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, Struct_02085ab8* actionData);
 float CalculateCritRate(int deftness, float accessoryBonus, float bookBonus, float skillBonus, unsigned char hitCount);
 extern "C" float GetMonsterCritRate_020748f8(float actionCritScale, unsigned int hitCount);
-extern "C" float func_ov000_02155a04(GameObject* arg0);
+extern "C" float GetCombatantHPRatio_ov000_02155a04(GameObject* combatant);
 
 static inline unsigned char* inline_ov000_02156cc4(GameObject* arg0) {
     return ((Struct_02000c9c_29*)arg0)->pPartyMemberData_150_;
@@ -63,7 +63,7 @@ extern "C" ARM int RollCriticalHit_ov000_02156cc4(struct Random* battle, int att
         float skillCritBonus = GetSkillCritRateBonus_02085ab8(memberData, actionData);
         critRate = CalculateCritRate(deftness, equipmentCritRate, skillCritBonus, actionData->unknown_16_5_ / 100.0f, (unsigned char)hitCount);
         if (HasLearnedSkillEntry_02083b00(inline_ov000_02156cc4(member), 0x11d)) {
-            if (func_ov000_02155a04(member) < 0.25f) {
+            if (GetCombatantHPRatio_ov000_02155a04(member) < 0.25f) {
                 critRate *= 2.0f;
             }
         }

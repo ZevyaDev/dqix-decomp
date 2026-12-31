@@ -8,7 +8,7 @@ struct Struct_ov006_02159094 {
 	unsigned char unknown_38c_[3];
 };
 
-extern "C" void func_ov006_02158fd8(Struct_ov006_02159094* arg0, int arg1, int arg2, int arg3);
+extern "C" void AddKrakPotListItem_ov006_02158fd8(Struct_ov006_02159094* menu, int listIndex, int itemId, int count);
 
 // USA: func_ov006_02159094
 extern "C" ARM void func_ov006_02159094(Struct_ov006_02159094* arg0) {
@@ -16,7 +16,7 @@ extern "C" ARM void func_ov006_02159094(Struct_ov006_02159094* arg0) {
 		if (arg0->ingredientIds_378_[var0] > 0) {
 			unsigned char var1 = (unsigned char)arg0->unknown_372_[var0];
 			unsigned char var2 = arg0->unknown_38c_[var0];
-			func_ov006_02158fd8(arg0, var1, arg0->ingredientIds_378_[var0], var2);
+			AddKrakPotListItem_ov006_02158fd8(arg0, var1, arg0->ingredientIds_378_[var0], var2);
 			arg0->unknown_372_[var0] = 0;
 			arg0->ingredientIds_378_[var0] = -1;
 			arg0->unknown_38c_[var0] = 0;

@@ -6,7 +6,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* wireless);
 extern "C" int SummonFieldMonster_ov017_021a23e4(char* gameResources, int memberIndex, unsigned int encounterMask, unsigned int monsterId);
 
-extern "C" void func_ov017_021d09cc(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendMonsterSummonRequestOrReply_ov017_021d09cc(int fieldMonsterId, int recipientIndex, int encounterMask, int monsterId);
 
 struct Struct_ov017_021d0a18 {
     unsigned char unknown_0_[4];
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov017_021d0a18(int arg0, struct Struct_ov017_021d0a18* 
 #endif
     if (IsNotLocalWirelessGuest_0202c508(arg4) != 0) {
         int var0 = SummonFieldMonster_ov017_021a23e4(arg3, arg0, arg1->encounterMask_8_, arg1->monsterId_c_);
-        func_ov017_021d09cc(var0, arg0, 0, arg1->monsterId_c_);
+        SendMonsterSummonRequestOrReply_ov017_021d09cc(var0, arg0, 0, arg1->monsterId_c_);
         return;
     }
     if (arg0 != 0) return;

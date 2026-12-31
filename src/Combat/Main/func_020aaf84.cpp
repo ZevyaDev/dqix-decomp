@@ -103,15 +103,15 @@ extern "C" void func_020a9b2c(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
 extern "C" void func_020a9e30(void*);
 extern "C" Zone3D* GetZone3D_02012fe4();
-extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
+extern "C" int ReadSaveHeader_020a94f8(Struct_020a94f8_2*, int);
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 extern "C" Struct_020aaf84_5* GetQuestManager_02094d6c();
 extern "C" void* GetPartyMemberDataByIndex_020108d8(char*, int);
-extern "C" void func_020a9af8(unsigned char*);
-extern "C" void func_020a9ba4(void*);
+extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
+extern "C" void RestoreDQVCNews_020a9ba4(void*);
 extern "C" void func_020a9d78(void*);
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" void func_020865ec(char*);
@@ -152,7 +152,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     gameStateView = (Struct_020aaf84_6*)gameState;
     gameStateView->unknown_5a68_ = 0;
     isLoadSucceeded = 1;
-    if (!func_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
+    if (!ReadSaveHeader_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
     if (isQuickSave) bodyOffset = 0x8084;
@@ -180,12 +180,12 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     LoadStoryData_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
-    func_020a9af8(body->fieldItemSpotData_33c0_);
+    RestoreFieldItemSpots_020a9af8(body->fieldItemSpotData_33c0_);
     memcpy(gameStateView->unknown_73b0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->unknown_7880_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->unknown_72c4_, body->records_3dd8_, 0xec);
     func_020a9b2c(body->questersRestData_3ec4_);
-    func_020a9ba4(body->messages_5a04_);
+    RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_6*)GameState::GetInstance())->unknown_543c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
@@ -236,7 +236,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     gameStateView = (Struct_020aaf84_2*)gameState;
     gameStateView->errorType_5cc8_ = 0;
     isLoadSucceeded = 1;
-    if (!func_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
+    if (!ReadSaveHeader_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
     globalFlags = (unsigned int*)func_020d6c00();
@@ -269,12 +269,12 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     LoadStoryData_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
-    func_020a9af8(body->fieldItemSpotData_33c0_);
+    RestoreFieldItemSpots_020a9af8(body->fieldItemSpotData_33c0_);
     memcpy(gameStateView->monsterListEntries_75f0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->alchemyData_7ac0_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->records_7504_, body->records_3dd8_, 0xec);
     func_020a9b2c(body->questersRestData_3ec4_);
-    func_020a9ba4(body->messages_5a04_);
+    RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {

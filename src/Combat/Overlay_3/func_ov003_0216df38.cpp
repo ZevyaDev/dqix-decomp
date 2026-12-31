@@ -12,33 +12,33 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern const char gFirstEntryTagFormat_ov003_02180208;
 extern const char gSecondEntryTagFormat_ov003_02180215;
 
-// USA: func_ov003_0216df38
-extern "C" ARM short func_ov003_0216df38(char* arg0, struct Struct_0201099c_3* arg1, int arg2) {
-    char var0[0x80];
-    __clear(var0, 0x80);
+// USA: BuildGuestMenuText_ov003_0216df38
+extern "C" ARM short BuildGuestMenuText_ov003_0216df38(char* menuText, struct Struct_0201099c_3* stringList, int isInRoyalSuite) {
+    char entryText[0x80];
+    __clear(entryText, 0x80);
 
-    int var1;
-    int var2 = 5;
-    int var3, var4;
-    if (arg2) var2 = 6;
-    var3 = ((int)((StringList*)(arg1))->GetString(var2));
-    var4 = ((int)((StringList*)(arg1))->GetString(7));
+    int textWidth;
+    int firstEntryStringId = 5;
+    int firstEntryText, secondEntryText;
+    if (isInRoyalSuite) firstEntryStringId = 6;
+    firstEntryText = ((int)((StringList*)(stringList))->GetString(firstEntryStringId));
+    secondEntryText = ((int)((StringList*)(stringList))->GetString(7));
 
-    var1 = func_020420e8((void*)var3, 0);
-    int var5 = func_020420e8((void*)var4, 0);
-    if (var1 < var5) var1 = var5;
+    textWidth = func_020420e8((void*)firstEntryText, 0);
+    int secondEntryWidth = func_020420e8((void*)secondEntryText, 0);
+    if (textWidth < secondEntryWidth) textWidth = secondEntryWidth;
 
-    sprintf(var0, &gFirstEntryTagFormat_ov003_02180208, var3);
-    AppendText_02042058(arg0, var0);
+    sprintf(entryText, &gFirstEntryTagFormat_ov003_02180208, firstEntryText);
+    AppendText_02042058(menuText, entryText);
 
-    sprintf(var0, &gSecondEntryTagFormat_ov003_02180215, var4);
-    AppendText_02042058(arg0, var0);
+    sprintf(entryText, &gSecondEntryTagFormat_ov003_02180215, secondEntryText);
+    AppendText_02042058(menuText, entryText);
 
-    int var6 = ((int)((StringList*)(arg1))->GetString(0xe));
-    sprintf(var0, (const char*)var6);
-    AppendText_02042058(arg0, var0);
+    int thirdEntryText = ((int)((StringList*)(stringList))->GetString(0xe));
+    sprintf(entryText, (const char*)thirdEntryText);
+    AppendText_02042058(menuText, entryText);
 
-    int var7 = (var1 + 0x1b) & ~7;
-    int var8 = var7 >> 3;
-    return (short)(var8 + (var8 & 1));
+    int pixelWidth = (textWidth + 0x1b) & ~7;
+    int tileWidth = pixelWidth >> 3;
+    return (short)(tileWidth + (tileWidth & 1));
 }

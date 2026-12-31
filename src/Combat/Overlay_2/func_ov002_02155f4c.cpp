@@ -7,7 +7,7 @@ struct YesNoWindow_020e2834;
 struct YesNoWindow_020e28dc;
 struct DisplayWindow_020439b0;
 
-extern "C" void func_ov023_021e76a8(Struct_ov002_02155f4c *arg0);
+extern "C" void CopyPlayerInfoPanelToVRAM_ov023_021e76a8(Struct_ov002_02155f4c *panel);
 extern "C" void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char *display);
 extern "C" void CopySkillPointAllocationWindowsToVRAM_ov013_02184aec(void *allocationWindows);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc *windowManager);
@@ -35,7 +35,7 @@ struct Struct_ov002_02155f4c_2 {
 extern "C" ARM void CopyFieldMenuToVRAM_ov002_02155f4c(Struct_ov002_02155f4c_2 *menu) {
     char *menuBytes = (char *) menu;
     if (*(unsigned char *) (menuBytes + REGIONAL_OFFSET(0x1b87, 0x1cc3)) != 0) {
-        func_ov023_021e76a8((Struct_ov002_02155f4c *) (menuBytes + REGIONAL_OFFSET(0x818, 0x8b4)));
+        CopyPlayerInfoPanelToVRAM_ov023_021e76a8((Struct_ov002_02155f4c *) (menuBytes + REGIONAL_OFFSET(0x818, 0x8b4)));
     }
     if (*(char **) (menuBytes + REGIONAL_OFFSET(0x2298, 0x2468)) != 0) {
         CopyAccoladeDisplayToVRAM_ov023_021eb4f4(*(char **) (menuBytes + REGIONAL_OFFSET(0x2298, 0x2468)));

@@ -23,49 +23,49 @@ extern "C" int func_ov001_021573c0(void* arg0);
 extern "C" void func_ov001_02156c14(void* arg0, void* arg1, int* arg2, int arg3, int arg4);
 
 struct Struct_ov001_021579ac {
-    struct Position_02028460_3 unknown_0_[16];
-    int unknown_c0_;
-    int unknown_c4_;
+    struct Position_02028460_3 points_0_[16];
+    int duration_c0_;
+    int pointCount_c4_;
 };
 
-// USA: func_ov001_021579ac
-extern "C" ARM int func_ov001_021579ac(struct Struct_ov001_021579ac* arg0) {
-    if (arg0->unknown_c4_ <= 0) {
+// USA: BuildConstantSpeedMotionPath_ov001_021579ac
+extern "C" ARM int BuildConstantSpeedMotionPath_ov001_021579ac(struct Struct_ov001_021579ac* actorMotion) {
+    if (actorMotion->pointCount_c4_ <= 0) {
         return 1;
     }
 
-    int var0[32];
-    struct Position_02028460_3 var1;
-    struct Position_02028460_3 var2;
+    int distancesAndDurations[32];
+    struct Position_02028460_3 previousPoint;
+    struct Position_02028460_3 nextPoint;
 
-    int var3;
-    int var4 = 0;
-    for (var3 = 0; var3 < arg0->unknown_c4_ - 1; var3++) {
-        var0[var3] = Vector3fix_Distance(&arg0->unknown_0_[var3], &arg0->unknown_0_[var3 + 1]);
-        var4 += var0[var3];
+    int i;
+    int pathLength = 0;
+    for (i = 0; i < actorMotion->pointCount_c4_ - 1; i++) {
+        distancesAndDurations[i] = Vector3fix_Distance(&actorMotion->points_0_[i], &actorMotion->points_0_[i + 1]);
+        pathLength += distancesAndDurations[i];
     }
 
-    var3 = 0;
-    int* var5 = var0 + 16;
-    while (var3 < arg0->unknown_c4_ - 1) {
-        var5[var3] = arg0->unknown_c0_ / (arg0->unknown_c4_ - 1);
-        var3++;
+    i = 0;
+    int* segmentDurations = distancesAndDurations + 16;
+    while (i < actorMotion->pointCount_c4_ - 1) {
+        segmentDurations[i] = actorMotion->duration_c0_ / (actorMotion->pointCount_c4_ - 1);
+        i++;
     }
 
-    func_ov001_02156c14((char*)arg0 + 0xc8, arg0, var0 + 16, arg0->unknown_c4_, 0);
+    func_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, 0);
 
-    var4 = 0;
+    pathLength = 0;
     do {
-        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var1);
-        if (func_ov001_021573c0((char*)arg0 + 0xc8) != 0) {
+        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)actorMotion + 0xc8), (struct Struct_ov001_02157570*)&previousPoint);
+        if (func_ov001_021573c0((char*)actorMotion + 0xc8) != 0) {
             break;
         }
-        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var2);
-        var4 += Vector3fix_Distance(&var1, &var2);
+        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)actorMotion + 0xc8), (struct Struct_ov001_02157570*)&nextPoint);
+        pathLength += Vector3fix_Distance(&previousPoint, &nextPoint);
     } while (1);
 
-    int var6 = fix32_Divide(var4, arg0->unknown_c0_ << 12);
-    func_ov001_02156c14((char*)arg0 + 0xc8, arg0, var0 + 16, arg0->unknown_c4_, var6);
+    int distancePerFrame = fix32_Divide(pathLength, actorMotion->duration_c0_ << 12);
+    func_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, distancePerFrame);
 
     return 0;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_021b1fd4
-extern "C" ARM int func_ov017_021b1fd4(void* arg0) {
-    void* var0 = *(void**)((char*)arg0 + 0x24);
-    return var0 ? *(int*)((char*)var0 + 0x384) : 0;
+// USA: GetWirelessConnectionProgress_ov017_021b1fd4
+extern "C" ARM int GetWirelessConnectionProgress_ov017_021b1fd4(void* wirelessTask) {
+    void* wirelessSession = *(void**)((char*)wirelessTask + 0x24);
+    return wirelessSession ? *(int*)((char*)wirelessSession + 0x384) : 0;
 }

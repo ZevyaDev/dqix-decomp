@@ -14,7 +14,7 @@ enum { Enum_020ae4ec_17496 = 0x4458 };
 
 extern "C" void* func_0205ec34(void);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
-extern "C" void func_ov017_021cdb00(int, int, int, int);
+extern "C" void SendFlagChange_ov017_021cdb00(int, int, int, int);
 
 // USA: SetAndSendEventFlag_020ae4ec
 extern "C" ARM void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet) {
@@ -22,5 +22,5 @@ extern "C" ARM void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet) 
     SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, eventFlagIndex + 0x33e, isSet);
     void* gameResources = GetGameResources();
     if (*(int*)((char*)gameResources + Enum_020ae4ec_17496) == 0) return;
-    func_ov017_021cdb00(7, eventFlagIndex, isSet, -1);
+    SendFlagChange_ov017_021cdb00(7, eventFlagIndex, isSet, -1);
 }

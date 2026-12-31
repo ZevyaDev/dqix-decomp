@@ -23,7 +23,7 @@ extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWind
 struct TextWindowManager_0205d048;
 extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d048* windowManager);
 
-extern "C" void func_ov017_021a5b48(unsigned char* arg0);
+extern "C" void ResetPutMapAwayButton_ov017_021a5b48(unsigned char* gameResources);
 
 // USA: UnloadPutMapAwayButton_ov017_021a5bac
 #pragma opt_common_subs off
@@ -63,5 +63,5 @@ extern "C" ARM void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameRes
         }
     }
 
-    func_ov017_021a5b48(gameResources);
+    ResetPutMapAwayButton_ov017_021a5b48(gameResources);
 }

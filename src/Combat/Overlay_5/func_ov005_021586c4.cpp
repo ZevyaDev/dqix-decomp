@@ -28,7 +28,7 @@ struct Struct_ov005_0215690c_2 { char unknown_0_[0x50]; Vector3fix rotation_50_;
 struct Struct_02015ef4;
 struct Struct_ov005_0215cc2c { int z_0_; int unknown_4_[2]; };
 extern "C" Struct_ov005_0215690c* GetEquipMenu_ov017_021a193c(int*);
-extern "C" Struct_ov005_0215690c_2* func_ov023_021e4e20(Struct_ov005_0215690c*);
+extern "C" Struct_ov005_0215690c_2* GetEquipMenuShownModelObject_ov023_021e4e20(Struct_ov005_0215690c*);
 extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 extern "C" double func_0200b454(double);
 extern const Vector3fix gEquipMenuModelTouchPoints_ov005_0215cc24[8];
@@ -48,7 +48,7 @@ extern "C" ARM int FindEquipMenuRowByModelTouch_ov005_021586c4(void*, int touchX
         camera = func_020100bc(gameState);
         Matrix4x3 rotationMatrix;
         Vector3fix rotatedPoints[8];
-        rotationMatrix = RotationMatrixY(func_ov023_021e4e20(equipMenu)->rotation_50_.y);
+        rotationMatrix = RotationMatrixY(GetEquipMenuShownModelObject_ov023_021e4e20(equipMenu)->rotation_50_.y);
         for (i = 0; i < 8; i++) {
             Mat4x3_ApplyToVector(&gEquipMenuModelTouchPoints_ov005_0215cc24[i], &rotationMatrix, &rotatedPoints[i]);
             func_0202ec84(camera, (Struct_02015ef4*)&rotatedPoints[i], &pointScreenX[i], &pointScreenY[i]);

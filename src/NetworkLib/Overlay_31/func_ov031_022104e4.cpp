@@ -2,7 +2,7 @@
 
 extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
-extern "C" int func_ov031_0220728c(int arg0, int arg1, int arg2);
+extern "C" int ReceiveSocketDataIntoBuffer_ov031_0220728c(int socket, int buffer, int bufferSize);
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 
 // USA: ReceiveDataTransferMessage_ov031_022104e4
@@ -17,7 +17,7 @@ extern "C" ARM int ReceiveDataTransferMessage_ov031_022104e4(unsigned char* buff
     VectorizedMemset(buffer, 0, 0x414);
     do {
         int socket = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
-        receiveResult = func_ov031_0220728c(socket, (int)writePosition, 4 - receivedLength);
+        receiveResult = ReceiveSocketDataIntoBuffer_ov031_0220728c(socket, (int)writePosition, 4 - receivedLength);
         if (receiveResult > 0) {
             receivedLength += receiveResult;
             writePosition += receiveResult;
@@ -36,7 +36,7 @@ extern "C" ARM int ReceiveDataTransferMessage_ov031_022104e4(unsigned char* buff
     if (receivedLength < messageLength) {
         do {
             int socket = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
-            receiveResult = func_ov031_0220728c(socket, (int)writePosition, messageLength - receivedLength);
+            receiveResult = ReceiveSocketDataIntoBuffer_ov031_0220728c(socket, (int)writePosition, messageLength - receivedLength);
             if (receiveResult > 0) {
                 receivedLength += receiveResult;
                 writePosition += receiveResult;

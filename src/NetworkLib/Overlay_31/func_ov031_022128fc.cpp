@@ -9,7 +9,7 @@ extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, .
 extern "C" void* func_ov031_02212790(void*, int);
 extern "C" void* FreeDownloadMemory_ov031_022127a8(void*);
 extern "C" void func_ov031_022127c0(int, int, int);
-extern "C" int func_ov031_0221aae4(int, int, char*, int);
+extern "C" int EncodeBase64_ov031_0221aae4(int, int, char*, int);
 typedef void* (*Type_ov031_022128fc)(unsigned int, unsigned int);
 typedef void (*Type_ov031_022128fc_2)(void*);
 extern "C" int InitializeDownloadClient_ov031_0223e6c0(Type_ov031_022128fc, Type_ov031_022128fc_2, const char*, const char*, const void*, const void*, void*);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_022128fc() {
             FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->unknown_50_);
             var3 = gDownloadClientWork_ov031_0224e5c0;
             int var5 = strlen(var3->unknown_91_);
-            if (func_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {
+            if (EncodeBase64_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }

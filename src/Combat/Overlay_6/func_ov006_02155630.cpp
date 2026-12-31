@@ -100,7 +100,7 @@ struct Struct_ov006_02154614 {
 };
 
 extern "C" void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02154614* krakPotMainScreen);
-extern "C" void func_ov023_021dd4cc(Struct_ov006_02154614_2* arg0, signed char arg1);
+extern "C" void RequestItemInfoPanelSpriteSet_ov023_021dd4cc(Struct_ov006_02154614_2* panel, signed char spriteSet);
 
 // USA: func_ov006_02155630
 extern "C" ARM void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3) {
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov00
         CancelItemInfoLoads_ov006_02155508(arg0);
         return;
     }
-    func_ov023_021dd4cc(&arg0->itemInfoPanel_ae4_, 1);
+    RequestItemInfoPanelSpriteSet_ov023_021dd4cc(&arg0->itemInfoPanel_ae4_, 1);
     arg0->ingredientId_12b8_ = 0;
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     if (arg0->loadTaskId_ad4_ >= 0) {

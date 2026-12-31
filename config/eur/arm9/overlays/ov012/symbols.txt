@@ -1,6 +1,6 @@
 SetProfileWindowPageNumber_ov012_021842a0 kind:function(arm,size=0x8c) addr:0x021842a0
-func_ov012_0218432c kind:function(arm,size=0x58) addr:0x0218432c
-func_ov012_02184384 kind:function(arm,size=0x50) addr:0x02184384
+GetSavedProfileLocationIndex_ov012_0218432c kind:function(arm,size=0x58) addr:0x0218432c
+FindProfileTitleIndex_ov012_02184384 kind:function(arm,size=0x50) addr:0x02184384
 func_ov012_021843d4 kind:function(arm,size=0x224) addr:0x021843d4
 func_ov012_021845f8 kind:function(arm,size=0x5c) addr:0x021845f8
 func_ov012_02184654 kind:function(arm,size=0x230) addr:0x02184654

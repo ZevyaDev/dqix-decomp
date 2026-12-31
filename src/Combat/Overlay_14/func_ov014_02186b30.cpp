@@ -15,7 +15,7 @@
 #include "Memory/SafeAllocator.h"
 
 extern "C" void func_020972c8(int* arg0);
-extern "C" void func_ov014_021845ec(void* arg0);
+extern "C" void DestroyMonsterPage_ov014_021845ec(void* monsterPage);
 
 struct Struct_ov014_02186b30 {
     char unknown_0_[0xa4];
@@ -40,7 +40,7 @@ extern "C" ARM void ReleaseDefeatedMonsterListMenu_ov014_02186b30(struct Struct_
     ClearLoadedFontSets_02094b40(fontLoader);
     CancelFontLoad_02094ab0(fontLoader);
     func_020972c8(&defeatedMonsterList->monsterList_a4_);
-    func_ov014_021845ec(defeatedMonsterList);
+    DestroyMonsterPage_ov014_021845ec(defeatedMonsterList);
     if (defeatedMonsterList->pAllocators_b4_ == 0) {
         return;
     }

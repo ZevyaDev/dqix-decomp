@@ -108,7 +108,7 @@ struct TextWindowManager_0205d81c;
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 void SetMainBrightness(GameResources* resources, int screen, int brightness);
-extern "C" void func_ov008_02187664(Struct_ov008_02184a4c_13* arg0, int arg1);
+extern "C" void OpenBattleRecordsHeadingWindow_ov008_02187664(Struct_ov008_02184a4c_13* battleRecords, int clearRecords);
 extern "C" Struct_ov006_02158478* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 int IsBrightnessTransitionActive(GameResources* resources);
 
@@ -205,7 +205,7 @@ extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* 
     {
         SetMainBrightness(gameResources, 0, 0xf);
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, NULL);
-        func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
+        OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
         func_ov008_02187a70(battleRecords, NULL);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);
         for (int i = 0; i < 6; i++)

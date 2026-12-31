@@ -15,7 +15,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void* choiceList);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void* choiceList);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_0205ce94(unsigned char* arg0);
+extern "C" void CloseChoiceListInstantly_0205ce94(unsigned char* choiceList);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -77,14 +77,14 @@ caseReset:
         if (state == 4) {
             allocationWindowsBytes[R(0x5c8,0x63c)] = 5;
             ResetMessageWindow_02043204((char*)messageWindowBytes);
-            func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
+            CloseChoiceListInstantly_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
             allocationWindowsBytes[R(0x5ec,0x664)] = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         } else {
             allocationWindowsBytes[R(0x5c8,0x63c)] = 5;
             allocationWindowsBytes[R(0x5ec,0x664)] = 1;
             ResetMessageWindow_02043204((char*)messageWindowBytes);
-            func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
+            CloseChoiceListInstantly_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
             CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(allocationWindowsBytes + R(0x34,0x38)), 1);
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         }
@@ -101,7 +101,7 @@ caseInvalidate:
     }
     allocationWindowsBytes[R(0x5ec,0x664)] = 0;
     ResetMessageWindow_02043204((char*)messageWindowBytes);
-    func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
+    CloseChoiceListInstantly_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
     allocationWindowsBytes[R(0x5c5,0x639)] = 0;
     SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 0);
     OpenSkillPointAllocationStatusWindow_ov013_02185cc0(allocationWindows);

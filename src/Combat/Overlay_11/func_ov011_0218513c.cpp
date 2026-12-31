@@ -8,9 +8,9 @@
 #include "Graphics/SPRSprite.h"
 
 
-// USA: func_ov011_0218513c
-extern "C" ARM void* func_ov011_0218513c(void* arg0) {
-    ((SPRSprite*)((struct Struct_02012fa4*)((char*)arg0 + 0x20)))->Release();
-    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)arg0 + 0x34)))->Reset();
-    return arg0;
+// USA: DestroySPRSpriteMenuObject_ov011_0218513c
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov011_0218513c(void* object) {
+    ((SPRSprite*)((struct Struct_02012fa4*)((char*)object + 0x20)))->Release();
+    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)object + 0x34)))->Reset();
+    return object;
 }

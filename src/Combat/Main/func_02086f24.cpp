@@ -145,10 +145,10 @@ extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" int func_020426bc(const void* text, void* outGlyphIndices, int font);
 extern "C" void InitPartyMemberData_02082828(Struct_02086f24_2* memberData);
 extern "C" void BuildPartyMemberData_02082d6c(Struct_02086f24_2* memberData, PattyMember_0201099c_20* pattyMember);
-extern "C" void func_02082fc4(void* arg0, void* arg1);
+extern "C" void LoadPartyMemberLevelStats_02082fc4(void* memberData, void* outLevelEntries);
 extern "C" void InitItemTable_020de824(void* itemTable);
 extern "C" void func_020de848(void* itemTable);
-extern "C" int func_020def44(int arg0, int arg1, int arg2, short arg3);
+extern "C" int LoadItemDataById_020def44(int item, int fileData, int fileSize, short itemId);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6* table, SafeAllocator* allocator, Struct_02013fb4* scriptData, int scriptSize);
@@ -240,7 +240,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         var14->heightScale_1a_ = FX_F32_TO_FX16(var11->heightScale_18_);
         InitPartyMemberData_02082828(&var2);
         BuildPartyMemberData_02082d6c(&var2, &var0);
-        func_02082fc4(&var2, &var1);
+        LoadPartyMemberLevelStats_02082fc4(&var2, &var1);
         BackgroundLoader::AddLockGlobal();
         var8 = 0;
         InitItemTable_020de824(&var6);
@@ -253,9 +253,9 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         for (int var16 = 0; var16 < 10; var16++) {
             short var17 = inline_02086f24_4(var11, var16);
 #if defined(jpn)
-            func_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
+            LoadItemDataById_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
 #else
-            func_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)var15, var8, var17);
+            LoadItemDataById_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)var15, var8, var17);
 #endif
         }
         BackgroundLoader::RemoveLockGlobal();

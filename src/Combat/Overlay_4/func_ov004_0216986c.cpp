@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov004_02168aa0(void* arg0, int arg1);
+extern "C" void* FindMenuSprite_ov004_02168aa0(void* menu, int id);
 extern "C" void SetMenuSpritePaletteIndex_ov023_021fb274(void* menuSprite, int paletteIndex);
 struct Menu_ov004_02158dcc;
 extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* menu, unsigned short gridId);
@@ -20,7 +20,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: func_ov004_0216986c
 extern "C" ARM int func_ov004_0216986c(void* arg0) {
-    void* var0 = func_ov004_02168aa0(arg0, 0x1e);
+    void* var0 = FindMenuSprite_ov004_02168aa0(arg0, 0x1e);
     if (!var0) {
         return 0;
     }

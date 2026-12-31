@@ -4,7 +4,7 @@
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int CanBecomeEnraged_02088e04(unsigned char* stats);
-extern "C" void func_02088e48(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetRage_02088e48(unsigned char* stats, unsigned char rageTurns);
 extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -23,7 +23,7 @@ extern "C" ARM void* func_ov024_021e1de8(struct Struct_ov024_021e1de8_2* arg0, s
 	if (CanBecomeEnraged_02088e04((unsigned char*)var0->currentStats_)) {
 		int var2 = NextRandomBetween((struct Random*)arg0->pBattle_10_, var1->minRageTurns_28_, var1->maxRageTurns_29_);
 		if (var2 > 0) {
-			func_02088e48((unsigned char*)var0->currentStats_, (unsigned char)var2);
+			SetRage_02088e48((unsigned char*)var0->currentStats_, (unsigned char)var2);
 			SetEnemyHasNewRageTarget_020488ac((unsigned char*)var0, 1);
 			*(short*)((char*)var0->currentStats_ + 0x2e) = arg1;
 			QueueRageAction_ov000_0215a908(arg0->pBattle_10_, arg2);

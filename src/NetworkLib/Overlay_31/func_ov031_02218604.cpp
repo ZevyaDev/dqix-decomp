@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int func_ov031_0221aae4(unsigned char* arg0, unsigned int arg1, char* arg2, unsigned int arg3);
+extern "C" int EncodeBase64_ov031_0221aae4(unsigned char* sourceBytes, unsigned int sourceLength, char* outText, unsigned int bufferSize);
 extern "C" int GrowHTTPRequestText_ov031_0221883c(void* request, void* requestText, int extraSize);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
@@ -33,7 +33,7 @@ extern "C" ARM int AddFormFieldToRequest_ov031_02218604(Struct_ov031_02218604_2*
     char* writePosition;
 
     request->formFieldCount_19f4_ = request->formFieldCount_19f4_ + 1;
-    encodedLength = func_ov031_0221aae4(static_cast<unsigned char*>(fieldValue), valueLength, 0, 0);
+    encodedLength = EncodeBase64_ov031_0221aae4(static_cast<unsigned char*>(fieldValue), valueLength, 0, 0);
     formatLength = (int)strlen(fieldFormat);
     requiredLength = encodedLength + (formatLength - 2 + (int)strlen(fieldKey));
     writePosition = requestText->pWritePosition_4_;
@@ -47,7 +47,7 @@ extern "C" ARM int AddFormFieldToRequest_ov031_02218604(Struct_ov031_02218604_2*
     }
     keyTextLength = FormatToSizedBuffer_020c7170(writePosition, freeSpace, fieldFormat, fieldKey);
     requestText->pWritePosition_4_ = requestText->pWritePosition_4_ + keyTextLength;
-    if (func_ov031_0221aae4(static_cast<unsigned char*>(fieldValue), valueLength, requestText->pWritePosition_4_, requestText->pEnd_8_ - requestText->pWritePosition_4_ - 1) >= 0) {
+    if (EncodeBase64_ov031_0221aae4(static_cast<unsigned char*>(fieldValue), valueLength, requestText->pWritePosition_4_, requestText->pEnd_8_ - requestText->pWritePosition_4_ - 1) >= 0) {
         requestText->pWritePosition_4_ = requestText->pWritePosition_4_ + encodedLength;
         *requestText->pWritePosition_4_ = 0;
         return 0;

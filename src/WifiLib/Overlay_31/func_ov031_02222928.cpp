@@ -63,7 +63,7 @@ extern Struct_ov031_0224f7dc gSimpleStartResult_ov031_0224f7dc;
 
 extern "C" {
 int func_020c75a4(void);
-int func_ov031_0221fa94(int arg0);
+int StartSimpleStartWireless_ov031_0221fa94(int accessPointCapacity);
 void func_ov031_02220ed4(void);
 unsigned int GetCurrentMilliseconds_ov031_02222870(void);
 void ReportSimpleStartStatus_ov031_02222af0(void);
@@ -82,7 +82,7 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
     data_ov031_0224f674 = arg3;
     data_ov031_0224f67c = arg4;
     gSimpleStartParameters_ov031_0224b114.unknown_8_ = arg5;
-    var0 = func_ov031_0221fa94(arg1);
+    var0 = StartSimpleStartWireless_ov031_0221fa94(arg1);
     data_ov031_0224f6e4 = 1;
     if (var0 < 0) {
         data_ov031_0224f6e8 = var0;

@@ -59,7 +59,7 @@ extern "C" int func_0206e558(void* arg0);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" void func_020a8170(Struct_020a8170* arg0);
+extern "C" void ClearTeleportDestinationList_020a8170(Struct_020a8170* destinationList);
 extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);
 extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
@@ -130,7 +130,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
             allocator.ResetAllocatorPointer();
             allocator.CreateTypeA(buffer, 0x533);
             char zoomDestinations[0x10];
-            func_020a8170((Struct_020a8170*)zoomDestinations);
+            ClearTeleportDestinationList_020a8170((Struct_020a8170*)zoomDestinations);
             func_020a818c(zoomDestinations, &allocator);
             ListFlaggedDestinations_020a8304(zoomDestinations);
             Struct_020a83fc_2* zoomDestination = func_020a83fc((Struct_020a83fc*)zoomDestinations, returnZoneId);

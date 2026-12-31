@@ -21,14 +21,14 @@ struct Struct_ov017_021bac8c {
 	void* pInn_20_;
 };
 
-// USA: func_ov017_021bac8c
-extern "C" ARM void func_ov017_021bac8c(struct Struct_ov017_021bac8c* arg0) {
-	if (arg0->pInn_20_ != NULL) {
+// USA: FreeInnTaskMemory_ov017_021bac8c
+extern "C" ARM void FreeInnTaskMemory_ov017_021bac8c(struct Struct_ov017_021bac8c* innTask) {
+	if (innTask->pInn_20_ != NULL) {
 		func_020a1e54(1);
-		arg0->pInn_20_ = NULL;
+		innTask->pInn_20_ = NULL;
 	}
 
-	void* var0 = arg0->allocator_c_.GetSignedAllocator();
-	arg0->allocator_c_.Destroy();
-	func_02012da4(&gMainHeap_02114e20, var0);
+	void* block = innTask->allocator_c_.GetSignedAllocator();
+	innTask->allocator_c_.Destroy();
+	func_02012da4(&gMainHeap_02114e20, block);
 }

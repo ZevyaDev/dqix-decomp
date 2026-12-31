@@ -27,14 +27,14 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 
 struct Struct_ov011_02185020_3;
 #if defined(jpn)
-extern "C" ARM Struct_ov011_02185020_3* func_ov011_02185110(Struct_ov011_02185020_3* arg0);
+extern "C" ARM Struct_ov011_02185020_3* ConstructSPRSpriteMenuObject_ov011_02185110(Struct_ov011_02185020_3* object);
 #else
-extern "C" ARM Struct_ov011_02185020_3* func_ov011_02185110(Struct_ov011_02185020_3* arg0);
+extern "C" ARM Struct_ov011_02185020_3* ConstructSPRSpriteMenuObject_ov011_02185110(Struct_ov011_02185020_3* object);
 #endif
 #if defined(jpn)
-extern "C" ARM void* func_ov011_0218513c(void* arg0);
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov011_0218513c(void* object);
 #else
-extern "C" ARM void* func_ov011_0218513c(void* arg0);
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov011_0218513c(void* object);
 #endif
 extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 
@@ -66,16 +66,16 @@ extern "C" ARM int func_ov011_02185020(struct Struct_ov011_02185020_2* arg0) {
     if (var6 == 0) return 0;
 
     Struct_ov011_02185020 var7;
-    func_ov011_02185110((Struct_ov011_02185020_3*)&var7);
+    ConstructSPRSpriteMenuObject_ov011_02185110((Struct_ov011_02185020_3*)&var7);
     memcpy(var6, &var7, sizeof(var7));
 
     if (InitSPRSpriteMenuObject_ov023_021f6f20(var6, (int)var4, var0, var1, var2, var3) == 0) {
-        func_ov011_0218513c(&var7);
+        DestroySPRSpriteMenuObject_ov011_0218513c(&var7);
         return 0;
     }
 
     void* var8 = GetMenuObjectList_ov011_021849c8(var4);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var8, (struct MenuObject_ov004_0215c30c_2*)var6);
-    func_ov011_0218513c(&var7);
+    DestroySPRSpriteMenuObject_ov011_0218513c(&var7);
     return 1;
 }

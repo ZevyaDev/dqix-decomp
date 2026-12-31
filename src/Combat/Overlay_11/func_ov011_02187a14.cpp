@@ -28,20 +28,20 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 
 struct Struct_ov011_02185020_3;
 #if defined(jpn)
-extern "C" ARM Struct_ov011_02185020_3* func_ov011_02185110(Struct_ov011_02185020_3* arg0);
+extern "C" ARM Struct_ov011_02185020_3* ConstructSPRSpriteMenuObject_ov011_02185110(Struct_ov011_02185020_3* object);
 #else
-extern "C" ARM Struct_ov011_02185020_3* func_ov011_02185110(Struct_ov011_02185020_3* arg0);
+extern "C" ARM Struct_ov011_02185020_3* ConstructSPRSpriteMenuObject_ov011_02185110(Struct_ov011_02185020_3* object);
 #endif
 #if defined(jpn)
-extern "C" ARM void* func_ov011_0218513c(void* arg0);
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov011_0218513c(void* object);
 #else
-extern "C" ARM void* func_ov011_0218513c(void* arg0);
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov011_0218513c(void* object);
 #endif
 extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 extern "C" ARM void* GetMenuObjectSprite_ov023_021f7318(void* object);
 
 struct Struct_02012fa4;
-extern "C" ARM void func_ov023_021f7320(void* arg0);
+extern "C" ARM void MarkMenuObjectSpriteLoaded_ov023_021f7320(void* object);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -70,19 +70,19 @@ extern "C" ARM int AddCurrentMenuSpriteClone_ov011_02187a14(struct Struct_ov011_
     if (object == 0) return 0;
 
     Struct_ov011_02187a14 objectTemplate;
-    func_ov011_02185110((Struct_ov011_02185020_3*)&objectTemplate);
+    ConstructSPRSpriteMenuObject_ov011_02185110((Struct_ov011_02185020_3*)&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
 
     if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, id, heapId, 0, 0) == 0) {
-        func_ov011_0218513c(&objectTemplate);
+        DestroySPRSpriteMenuObject_ov011_0218513c(&objectTemplate);
         return 0;
     }
 
     void* sourceSprite = GetMenuObjectSprite_ov023_021f7318(sourceObject);
     void* sprite = GetMenuObjectSprite_ov023_021f7318(object);
     ((SPRSprite*)((struct Struct_02012fa4*)sourceSprite))->CloneTo((SPRSprite*)((struct Struct_02012fa4*)sprite));
-    func_ov023_021f7320(object);
+    MarkMenuObjectSpriteLoaded_ov023_021f7320(object);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
-    func_ov011_0218513c(&objectTemplate);
+    DestroySPRSpriteMenuObject_ov011_0218513c(&objectTemplate);
     return 1;
 }

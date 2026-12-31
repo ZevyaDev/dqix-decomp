@@ -78,7 +78,7 @@ extern "C" void EndChestOpeningTask_ov017_021ae760(void* task);
 extern "C" void func_ov017_021aee9c(void* arg0);
 struct Struct_ov017_021a3ef0_12;
 extern "C" void func_ov017_021b2200(Struct_ov017_021a3ef0_12*);
-extern "C" void func_ov017_021b33d8(void* arg0);
+extern "C" void CancelPartyMemberModelLoadTask_ov017_021b33d8(void* task);
 struct Struct_ov017_0219dc90_4;
 extern "C" void func_ov017_021b4760(Struct_ov017_0219dc90_4*);
 extern "C" void func_ov017_021b5a24(void* arg0);
@@ -122,7 +122,7 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 		case 17: func_ov003_0217e5b0((Struct_ov003_0217e5b0*)node); break;
 		case 4: func_ov017_021bb8d8(node); break;
 		case 18: func_ov017_021b2f4c((Struct_ov017_021a3ef0_4*)node); break;
-		case 19: func_ov017_021b33d8(node); break;
+		case 19: CancelPartyMemberModelLoadTask_ov017_021b33d8(node); break;
 		case 20: func_ov017_021b4760((Struct_ov017_0219dc90_4*)node); break;
 		case 21: func_ov017_021b5a24(node); break;
 		case 22: func_ov017_021b65dc(node); break;

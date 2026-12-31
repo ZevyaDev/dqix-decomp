@@ -699,14 +699,14 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void func_ov025_021eabd0(void* arg0, bool arg1);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
-extern "C" void func_ov025_021ed344(void* arg0, int arg1);
+extern "C" void SetBattleMessageQueueRemainingWaitTime_ov025_021ed344(void* messageQueue, int remainingWaitTime);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(int window);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
 extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
-extern "C" int func_ov000_021635e4(int arg0, int arg1);
+extern "C" int GetObjectSizeByKind_ov000_021635e4(int objectIndex, int sizeKind);
 
 extern Vector3fix data_ov025_021eef04;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -884,7 +884,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                 if (sameSideTargetIndex >= 0) {
                     func_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, isTargetPartyMember);
                     QueueDefeatMessages_ov025_021ead5c(battleScene + Enum_ov025_021dcf14_680, isTargetPartyMember);
-                    func_ov025_021ed344(battleScene + Enum_ov025_021dcf14_2192, 0);
+                    SetBattleMessageQueueRemainingWaitTime_ov025_021ed344(battleScene + Enum_ov025_021dcf14_2192, 0);
                 }
                 TIMER = 0x5dc;
             }
@@ -960,7 +960,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                         scale = GetDampedEnemySizeScale_ov000_0216352c(reflectTargetIndex, resultDisplay->unknown_2e_ / 4096.0f, resultDisplay->unknown_30_ / 4096.0f);
                         break;
                     case 1:
-                        scale = func_ov000_021635e4(reflectTargetIndex, (unsigned char)resultDisplay->unknown_2e_);
+                        scale = GetObjectSizeByKind_ov000_021635e4(reflectTargetIndex, (unsigned char)resultDisplay->unknown_2e_);
                         if (resultDisplay->unknown_30_ <= scale) {
                             scale = resultDisplay->unknown_30_;
                         }

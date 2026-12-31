@@ -7,7 +7,7 @@ extern "C" unsigned int GetNounTableEntriesSize_020e544c(Struct_020e53bc_3* noun
 struct Struct_020e53bc;
 struct Struct_020e545c;
 typedef void (*Type_020e53bc)(Struct_020e53bc*, Struct_020e545c*);
-extern "C" int func_020e545c(Struct_020e53bc* arg0, Type_020e53bc arg1);
+extern "C" int ForEachNounTableEntry_020e545c(Struct_020e53bc* nounTable, Type_020e53bc callback);
 
 struct Struct_020e53bc_2 {
     unsigned int header_0_;
@@ -26,7 +26,7 @@ extern "C" ARM int InitNounTableFromFile_020e53bc(struct Struct_020e53bc_2* noun
         *arg2 = 1;
         return 1;
     }
-    func_020e545c((Struct_020e53bc*)nounTable, callback);
+    ForEachNounTableEntry_020e545c((Struct_020e53bc*)nounTable, callback);
     nounTable->header_0_ = (nounTable->header_0_ & ~0x80000000) | 0x80000000;
     fileData->header_0_ = (fileData->header_0_ & ~0x80000000) | 0x80000000;
     return 1;

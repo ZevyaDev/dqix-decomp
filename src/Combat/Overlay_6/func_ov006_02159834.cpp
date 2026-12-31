@@ -28,7 +28,7 @@ struct KrakPotMenu_ov006_02157a60 {
 extern "C" short FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
-extern "C" unsigned short func_ov006_021599ac(void** arg0);
+extern "C" unsigned short GetRepeatedKey_ov006_021599ac(void** keyRepeat);
 extern "C" void func_ov006_02159320(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_021593b0(KrakPotMenu_ov006_02157a60* arg0);
 
@@ -59,7 +59,7 @@ extern "C" ARM int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_0
         isCancelTouched = touchedGroupId == 0x12 ? 1 : 0;
     }
     if ((unsigned short)(UpdateKeyRepeat_02081f20(menu->unknown_9c_, GameState::GetInstance()->GetTickCount()) + 0xffff) <= 1) {
-        unsigned short key = func_ov006_021599ac((void**)menu->unknown_9c_);
+        unsigned short key = GetRepeatedKey_ov006_021599ac((void**)menu->unknown_9c_);
         if (key == 0x40)
             quantityStep = 1;
         if (key == 0x80)

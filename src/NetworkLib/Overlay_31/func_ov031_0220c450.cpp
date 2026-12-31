@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0220bb4c(unsigned short*, int);
+extern "C" int GetBigNumberSign_ov031_0220bb4c(unsigned short*, int);
 extern "C" void DivideBigNumber_ov031_0220c0dc(unsigned short*, unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short*, unsigned short*, unsigned short*, int);
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov031_0220c450(unsigned short* arg0, unsigned short* ar
     VectorizedInvertedMemcpy(arg1, arg4, var6);
     VectorizedInvertedMemcpy(arg2, var1, var6);
     var2[0] = 1;
-    if (func_ov031_0220bb4c(arg4, arg3) > 0) {
+    if (GetBigNumberSign_ov031_0220bb4c(arg4, arg3) > 0) {
         do {
             DivideBigNumber_ov031_0220c0dc(var0, var1, arg4, var4, arg3, var5);
             VectorizedInvertedMemcpy(arg4, var1, var6);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0220c450(unsigned short* arg0, unsigned short* ar
             SubtractBigNumbers_ov031_0220bcbc(var4, var3, var4, arg3);
             VectorizedInvertedMemcpy(var2, var3, var6);
             VectorizedInvertedMemcpy(var4, var2, var6);
-        } while (func_ov031_0220bb4c(arg4, arg3) > 0);
+        } while (GetBigNumberSign_ov031_0220bb4c(arg4, arg3) > 0);
     }
     AddBigNumbers_ov031_0220bb7c(var3, var3, arg2, arg3);
     DivideBigNumber_ov031_0220c0dc(NULL, var3, arg2, arg0, arg3, var5);

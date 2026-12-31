@@ -40,7 +40,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" int AreConditionsMet_02064704(void*, Struct_02064490_3*, void*);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" int IsQuestNotYetAccepted_02095ae0(FlagManager_0205faf4_3*, int);
-extern "C" void func_0206dee8(Struct_0206dee8*, unsigned char, unsigned char*, unsigned char*, unsigned char*);
+extern "C" void GetStoryRecord_0206dee8(Struct_0206dee8*, unsigned char, unsigned char*, unsigned char*, unsigned char*);
 extern "C" void SetQuestState_0206e164(FlagManager_0205faf4_3*, int, int);
 
 static inline int inline_02095924(FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
@@ -58,7 +58,7 @@ extern "C" ARM void func_02095b30(Struct_02095924_2* arg0, int arg1) {
         if (var4->isUnlockRequired_3_2_ && !IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)var0, var4->questId_2_0_)) continue;
         if (IsLocalWirelessOn_0202b7d8((int*)var1) && GetOwnProtagonistObjectIndex_0202c1a4(var1) && !var4->unknown_3_1_) continue;
         if (arg1) {
-            func_0206dee8((Struct_0206dee8*)var0, 0, &var2[2], &var2[1], &var2[0]);
+            GetStoryRecord_0206dee8((Struct_0206dee8*)var0, 0, &var2[2], &var2[1], &var2[0]);
             if (!var4->isUnlockRequired_3_2_) continue;
             if (var4->unknown_5_0_ * 100 + var4->unknown_5_6_ > (unsigned int)(var2[2] * 100 + var2[1])) continue;
         }

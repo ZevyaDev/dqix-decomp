@@ -119,18 +119,18 @@ extern "C" ARM int ReadLevelEntries_02082490(void *destination, void *scriptData
 
 struct Struct_02013fb4;
 
-// USA: func_0208274c
-extern "C" ARM int func_0208274c(void *arg0, Struct_02013fb4 *arg1, int arg2, int arg3) {
-    Script var0;
-    memset(arg0, 0, sizeof(LevelEntries_0201099c_2));
+// USA: ReadLevelEntry_0208274c
+extern "C" ARM int ReadLevelEntry_0208274c(void *levelEntries, Struct_02013fb4 *scriptData, int scriptSize, int level) {
+    Script script;
+    memset(levelEntries, 0, sizeof(LevelEntries_0201099c_2));
     gReadLevelCount_02108ef8 = 0;
     gLevelLookupExperience_02108eec = 0;
-    gRequestedLevel_02108ef0 = arg3;
-    gLevelEntries_02108ef4 = (LevelEntries_0201099c_2 *) arg0;
+    gRequestedLevel_02108ef0 = level;
+    gLevelEntries_02108ef4 = (LevelEntries_0201099c_2 *) levelEntries;
     gIsHigherLevelReached_02108ee8 = 0;
-    var0.Initialize();
-    var0.SetOpcodeLookup(data_020f0ff8);
-    var0.Load(arg1, (unsigned int) arg2);
-    var0.Execute();
+    script.Initialize();
+    script.SetOpcodeLookup(data_020f0ff8);
+    script.Load(scriptData, (unsigned int) scriptSize);
+    script.Execute();
     return 0;
 }

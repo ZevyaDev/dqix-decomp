@@ -382,7 +382,7 @@ struct Struct_020416cc_2;
 extern "C" int func_020416cc(struct Struct_020416cc_2* arg0);
 extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5, unsigned char arg6);
 struct Struct_02066a6c_4;
-extern "C" void func_02066ce0(struct Struct_02066a6c_4* arg0, int arg1, int arg2, short arg3);
+extern "C" void SetGlyphSlotPosition_02066ce0(struct Struct_02066a6c_4* glyphSlot, int x, int y, short z);
 extern "C" void DrawMessageWindowChoiceList_02044530(char* window, int isTextWindowPass);
 
 extern "C" void func_02044830(void*, int*, int*);
@@ -642,7 +642,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
             int glyphBitmap = func_020416cc((Struct_020416cc_2*)glyphSlot);
             func_020e2310((char*)window->pCanvasWindow_38_, 0, glyphX, glyphY - 0x74, glyphBitmap, 0xf, window->font_19dc_);
         } else {
-            func_02066ce0((Struct_02066a6c_4*)glyphSlot, glyphX, glyphY, 0);
+            SetGlyphSlotPosition_02066ce0((Struct_02066a6c_4*)glyphSlot, glyphX, glyphY, 0);
             DrawGlyphQuad_020417b0(glyphSlot, window->textColor_187c_, textBounds, textAlpha);
         }
 

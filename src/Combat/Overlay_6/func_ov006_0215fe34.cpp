@@ -19,33 +19,33 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4
 
 extern char gItemSpritePathFormat_ov006_02160360[];
 
-// USA: func_ov006_0215fe34
-extern "C" ARM void func_ov006_0215fe34(char* arg0, struct ItemData_02015ef4_4* arg1) {
-    if (arg1 == NULL) {
+// USA: StartKrakPotItemSpriteLoad_ov006_0215fe34
+extern "C" ARM void StartKrakPotItemSpriteLoad_ov006_0215fe34(char* menu, struct ItemData_02015ef4_4* item) {
+    if (item == NULL) {
         return;
     }
 
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 
-    InitOBJSPRSprite_02075cdc((struct Struct_02075cdc*)(arg0 + 0x3b8));
-    *(int*)(arg0 + 0x3f4) = 5;
-    *(unsigned char*)(arg0 + 0x416) = 1;
+    InitOBJSPRSprite_02075cdc((struct Struct_02075cdc*)(menu + 0x3b8));
+    *(int*)(menu + 0x3f4) = 5;
+    *(unsigned char*)(menu + 0x416) = 1;
 
     func_0203bd08();
-    void* var1 = func_0203be4c();
-    *(char**)(arg0 + 0x3cc) = (char*)var1 + 0x1b8;
+    void* subOAMBuffer = func_0203be4c();
+    *(char**)(menu + 0x3cc) = (char*)subOAMBuffer + 0x1b8;
 
-    *(int*)(arg0 + 0x3f0) = 0x10000;
-    *(int*)(arg0 + 0x3f8) = 0;
+    *(int*)(menu + 0x3f0) = 0x10000;
+    *(int*)(menu + 0x3f8) = 0;
 
-    unsigned short var2 = GetItemGraphicNumber_020de234(arg1, 0);
+    unsigned short graphicNumber = GetItemGraphicNumber_020de234(item, 0);
 
-    unsigned int var3 = *(unsigned int*)((char*)arg1 + 0x10);
-    int var4 = (var3 << 4) >> 0x18;
+    unsigned int graphicBits = *(unsigned int*)((char*)item + 0x10);
+    int fileNameLetter = (graphicBits << 4) >> 0x18;
 
-    char var5[0x40];
-    sprintf(var5, gItemSpritePathFormat_ov006_02160360, var4, var2);
+    char path[0x40];
+    sprintf(path, gItemSpritePathFormat_ov006_02160360, fileNameLetter, graphicNumber);
 
-    int var6 = var0->QueueLoadFile((const char*)var5, (SafeAllocator*)0);
-    *(int*)(arg0 + 0x428) = var6;
+    int taskId = backgroundLoader->QueueLoadFile((const char*)path, (SafeAllocator*)0);
+    *(int*)(menu + 0x428) = taskId;
 }

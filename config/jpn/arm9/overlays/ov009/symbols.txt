@@ -1,6 +1,6 @@
 func_ov009_021842a0 kind:function(arm,size=0x208) addr:0x021853a0
-func_ov009_0218454c kind:function(arm,size=0x280) addr:0x021855a8
-func_ov009_021847c4 kind:function(arm,size=0x28) addr:0x02185828
+InitCompanionCreation_ov009_0218454c kind:function(arm,size=0x280) addr:0x021855a8
+ResetCursorLayout_ov009_021847c4 kind:function(arm,size=0x28) addr:0x02185828
 func_ov009_02185850 kind:function(arm,size=0x38) addr:0x02185850
 func_ov009_02185888 kind:function(arm,size=0x5c) addr:0x02185888
 DestroyCompanionCreation_ov009_02184848 kind:function(arm,size=0x1c8) addr:0x021858e4
@@ -30,7 +30,7 @@ func_ov009_021885b8 kind:function(arm,size=0x4c) addr:0x02189378
 func_ov009_021893c4 kind:function(arm,size=0x340) addr:0x021893c4
 ApplyCompanionCreationPick_ov009_02188944 kind:function(arm,size=0x1c8) addr:0x02189704
 GetCompanionCreationPickItemOffset_ov009_02188b14 kind:function(arm,size=0xe4) addr:0x021898cc
-func_ov009_02188bf8 kind:function(arm,size=0x140) addr:0x021899b0
+GetBodyTypeScale_ov009_02188bf8 kind:function(arm,size=0x140) addr:0x021899b0
 ConfigureStepCursor_ov009_02188c2c kind:function(arm,size=0x170) addr:0x02189af0
 SetStepCursorLayout_ov009_02188d9c kind:function(arm,size=0xd0) addr:0x02189c60
 SetCursorRectToItem_ov009_02188e70 kind:function(arm,size=0xd4) addr:0x02189d30

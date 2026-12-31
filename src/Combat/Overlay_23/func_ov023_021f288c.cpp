@@ -19,7 +19,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int ar
 #endif
 extern "C" int func_ov023_021f4438(void* arg0);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
-extern "C" int func_ov023_021f5228(int arg0);
+extern "C" int HasAllocatableSkill_ov023_021f5228(int memberIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
 struct Party_02048150;
@@ -99,7 +99,7 @@ extern "C" ARM int UpdateBattleEndSkillPointPhase_ov023_021f288c(unsigned char* 
         void* party = GetParty_02010828(gameState);
         hasAllocatableSkill = 0;
         if (IsInParty_02086ef0((struct Party_02048150*)party, memberIndex)) {
-            if (func_ov023_021f5228(memberIndex)) {
+            if (HasAllocatableSkill_ov023_021f5228(memberIndex)) {
                 hasAllocatableSkill = 1;
                 void* flagManager = func_0205ec34();
                 if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119c)) {

@@ -19,7 +19,7 @@ extern Type_01ff91ac_2 gNullMemberFunctionPointer_020e6d5c;
 extern int gIsTagModeStateHandlersInitialized_ov003_02180cc4;
 
 extern "C" void* func_0202ae18(void);
-extern "C" void func_ov017_021d48f0(void* arg0);
+extern "C" void HandleReceivedPackets_ov017_021d48f0(void* packetQueue);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void* func_0202ae24(void);
 extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
@@ -28,7 +28,7 @@ extern "C" void ResetLocalWirelessLink_0202dd28(void);
 // USA: func_ov003_021714a0
 extern "C" ARM int func_ov003_021714a0(Struct_ov003_0216c00c* arg0) {
     void* var0 = func_0202ae18();
-    func_ov017_021d48f0(func_0202ae24());
+    HandleReceivedPackets_ov017_021d48f0(func_0202ae24());
 
     if (GetLocalWirelessState_0202ba00((int*)var0) == -1) {
         ResetLocalWirelessLink_0202dd28();

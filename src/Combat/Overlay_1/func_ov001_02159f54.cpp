@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
-struct Struct_ov001_02159f54 { char unknown_0_[0x3c]; void* unknown_3c_; };
+struct Struct_ov001_02159f54 { char unknown_0_[0x3c]; void* pNext_3c_; };
 
 extern "C" void* FindFreeActorCommand_ov001_02159eb0(void* actorState);
 
-// USA: func_ov001_02159f54
-extern "C" ARM void* func_ov001_02159f54(char* arg0) {
-    Struct_ov001_02159f54* var0 = (Struct_ov001_02159f54*)FindFreeActorCommand_ov001_02159eb0(arg0);
-    if (var0 == NULL) return NULL;
-    Struct_ov001_02159f54** var1 = (Struct_ov001_02159f54**)(arg0 + 0x14);
-    if (*var1 != NULL) (*var1)->unknown_3c_ = var0;
-    *var1 = var0;
-    var0->unknown_3c_ = NULL;
-    Struct_ov001_02159f54** var2 = (Struct_ov001_02159f54**)(arg0 + 0x10);
-    if (*var2 == NULL) *var2 = var0;
-    return var0;
+// USA: AppendActorRotationCommand_ov001_02159f54
+extern "C" ARM void* AppendActorRotationCommand_ov001_02159f54(char* actorState) {
+    Struct_ov001_02159f54* command = (Struct_ov001_02159f54*)FindFreeActorCommand_ov001_02159eb0(actorState);
+    if (command == NULL) return NULL;
+    Struct_ov001_02159f54** lastCommandLink = (Struct_ov001_02159f54**)(actorState + 0x14);
+    if (*lastCommandLink != NULL) (*lastCommandLink)->pNext_3c_ = command;
+    *lastCommandLink = command;
+    command->pNext_3c_ = NULL;
+    Struct_ov001_02159f54** firstCommandLink = (Struct_ov001_02159f54**)(actorState + 0x10);
+    if (*firstCommandLink == NULL) *firstCommandLink = command;
+    return command;
 }

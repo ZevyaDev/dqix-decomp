@@ -12,8 +12,8 @@ struct Struct_02000c9c_28 {
     unsigned char unknown_3e_[21];
 };
 
-extern "C" int func_ov000_02156c94(GameObject* arg0);
-extern "C" int func_ov000_02156cac(GameObject* arg0);
+extern "C" int HasHolyImpregnable_ov000_02156c94(GameObject* combatant);
+extern "C" int HasEerieLight_ov000_02156cac(GameObject* combatant);
 extern "C" int HasFireFource_020886b0(struct Struct_020886b0* stats);
 extern "C" int HasFrostFource_020886f8(struct Struct_020886f8* stats);
 extern "C" int HasGaleFource_02088740(struct Struct_02088740* stats);
@@ -34,9 +34,9 @@ extern "C" ARM float GetAttributeSusceptibility_ov000_02156b38(void* battle, int
     }
 
     modifier = 0.0f;
-    if (func_ov000_02156c94(combatant)) {
+    if (HasHolyImpregnable_ov000_02156c94(combatant)) {
         modifier = -25.0f;
-    } else if (func_ov000_02156cac(combatant)) {
+    } else if (HasEerieLight_ov000_02156cac(combatant)) {
         modifier = 25.0f;
     }
 

@@ -208,8 +208,8 @@ extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, int message
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
-extern "C" int func_02085078(unsigned char* arg0);
-extern "C" int func_020850a4(unsigned char* arg0);
+extern "C" int IsGroupAttackWeaponEquipped_02085078(unsigned char* memberData);
+extern "C" int IsAllEnemiesAttackWeaponEquipped_020850a4(unsigned char* memberData);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void StartShake_02032fd0(Struct_02032fd0* gameObject, short shakeOffset, unsigned short shakeTime);
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -233,7 +233,7 @@ extern "C" int GetResources_0200fb8c(int* gameState);
 void SetMainBrightness(GameResources* resources, int brightness, int duration);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" void SetChainDisplay_ov000_021823dc(unsigned char* chainDisplay, int chainLevel);
-extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
+extern "C" int IsMortamorClaw_ov000_02163c0c(void* battleScene, int combatantIndex);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void SetPartyMemberPanelHP_ov000_02176134(struct Struct_ov000_02176134* panel, short hp);
 extern "C" void SetPartyMemberPanelMP_ov000_02176150(struct Struct_ov000_021537b8_6* panel, short mp);
@@ -559,8 +559,8 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 var27 = 0;
                 if (memberActor && inline_ov000_02156cc4_2(memberActor->combatantIndex_20_)) {
                     GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberActor->combatantIndex_20_);
-                    if (partyMember && (func_02085078(*(unsigned char**)((unsigned char*)partyMember + Enum_ov025_021d8c30_336)) ||
-                                 func_020850a4(*(unsigned char**)((unsigned char*)partyMember + Enum_ov025_021d8c30_336)))) {
+                    if (partyMember && (IsGroupAttackWeaponEquipped_02085078(*(unsigned char**)((unsigned char*)partyMember + Enum_ov025_021d8c30_336)) ||
+                                 IsAllEnemiesAttackWeaponEquipped_020850a4(*(unsigned char**)((unsigned char*)partyMember + Enum_ov025_021d8c30_336)))) {
                         if (actionData && actionData->targetScope_17_4_ != 2) var27 = 1;
                     }
                 }
@@ -1058,7 +1058,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 effectPosition.y += heightOffset;
             } else {
                 effectPosition.y += (actorHeight + effectCombatantHeight) >> 2;
-                if (func_ov000_02163c0c(battleScene, combatantIndex)) {
+                if (IsMortamorClaw_ov000_02163c0c(battleScene, combatantIndex)) {
                     var41 = 1;
                     effectPosition.y += 0x800;
                 }

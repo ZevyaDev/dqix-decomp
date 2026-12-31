@@ -6,8 +6,8 @@
 extern "C" void* func_ov004_02168fa4(void*, int);
 #endif
 
-extern "C" void* func_ov004_02168aa0(void* arg0, int arg1);
-#define TYPE1_LOOKUP func_ov004_02168aa0
+extern "C" void* FindMenuSprite_ov004_02168aa0(void* menu, int id);
+#define TYPE1_LOOKUP FindMenuSprite_ov004_02168aa0
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);

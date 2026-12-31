@@ -7,7 +7,7 @@ extern int gEventFileLoadTaskIds_ov001_021658e0[];
 extern const char gDataPathFormat_ov001_02165745[];
 extern "C" void* GetScriptValueAsString_ov017_021d612c(void*);
 extern "C" void QueueEventFileLoad_ov001_0215ec94(void*, int);
-extern "C" int func_ov001_0215ad3c(char*, char*, char*);
+extern "C" int ResolveModelArchivePath_ov001_0215ad3c(char*, char*, char*);
 
 struct Struct_ov001_0215ed2c {
     int unknown_0_;
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov001_0215ed2c(void* arg0, int arg1) {
     Struct_ov001_0215ed2c* var3 = (Struct_ov001_0215ed2c*)arg0;
     for (int var4 = 0; var4 < arg1; var4++) {
         char* var5 = (char*)GetScriptValueAsString_ov017_021d612c(var3++);
-        if (func_ov001_0215ad3c(var5, var1, var2) != 0) {
+        if (ResolveModelArchivePath_ov001_0215ad3c(var5, var1, var2) != 0) {
             gEventFileLoadTaskIds_ov001_021658e0[var4] = var0->QueueLoadFileInGP2(var2, var1, NULL);
         } else {
             sprintf(var1, gDataPathFormat_ov001_02165745, var5);

@@ -157,7 +157,7 @@ extern "C" void ReadLevelEntries_02082490(void* destination, void* scriptData, i
 extern "C" void func_ov003_02158334(void* arg0);
 extern "C" int IsAbbeyConfirmPressed_ov003_021550dc(void* abbey);
 extern "C" int IsAbbeyCancelPressed_ov003_02155208(void* abbey);
-extern "C" int func_ov003_02155fc0(void* arg0, int arg1);
+extern "C" int IsAbbeyMemberDead_ov003_02155fc0(void* abbey, int memberIndex);
 extern "C" void OpenAbbeyYesNoWindow_ov003_02155580(void* abbey, int cursorIndex);
 extern "C" int UpdateAbbeyYesNoChoice_ov003_02155618(void* abbey);
 extern "C" void ApplyAbbeyRevocation_ov003_02155e38(void* abbeyAddress);
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         }
         messageIds[0] = 0x11;
         memberIndex = abbeyView->memberIndex_1f7_;
-        if (func_ov003_02155fc0(abbey, memberIndex) != 0) {
+        if (IsAbbeyMemberDead_ov003_02155fc0(abbey, memberIndex) != 0) {
             messageIds[1] = 0x41;
             abbeyView->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);

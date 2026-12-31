@@ -15,8 +15,8 @@ struct Struct_ov001_0215e5b0 {
 };
 
 extern "C" struct Struct_ov001_0215e5b0* GetResources_0200fb8c(int* gameState);
-extern "C" void func_ov001_0215e758(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov001_0215e78c(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG0SubControl_ov001_0215e758(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" void SetBG1SubControl_ov001_0215e78c(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 
 
 // USA: RunSetUpTextScreenScriptCommand_ov001_0215e5b0
@@ -28,8 +28,8 @@ extern "C" ARM int RunSetUpTextScreenScriptCommand_ov001_0215e5b0(void) {
     char* characterData = (char*)(g_fileScratchSpace);
     volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
     *subDisplayControl = (*subDisplayControl & ~0x1f00) | 0x300;
-    func_ov001_0215e758(0, 0, 0xe, 0, 0);
-    func_ov001_0215e78c(0, 0, 0xf, 0, 0);
+    SetBG0SubControl_ov001_0215e758(0, 0, 0xe, 0, 0);
+    SetBG1SubControl_ov001_0215e78c(0, 0, 0xf, 0, 0);
 
     volatile unsigned short* subBGControls = (volatile unsigned short*)0x4001008;
     subBGControls[0] = (subBGControls[0] & ~3);

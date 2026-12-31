@@ -26,8 +26,8 @@ extern "C" void AllocateAOSSMemory_ov031_0221c49c(int);
 extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
 extern "C" int ReportAOSSProgress_ov031_0221d384(int);
 extern "C" int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c4bc*);
-extern "C" void func_ov031_0221cfdc(void);
-extern "C" int func_ov031_0221e5c8(void*);
+extern "C" void FreeAOSSSearchAndConnectResults_ov031_0221cfdc(void);
+extern "C" int CloseAOSSSocket_ov031_0221e5c8(void*);
 
 static inline void* inline_ov031_0221c4bc(int arg0) {
     typedef void* (*Type_ov031_0221c49c_3)(int);
@@ -50,20 +50,20 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
         var0 = -1;
     if (var0 == -1) {
         arg0->resultCode_116_ = 15;
-        func_ov031_0221cfdc();
+        FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
         return -1;
     }
     gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ = inline_ov031_0221c4bc(0x5f8);
     if (gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ == 0) {
         arg0->resultCode_116_ = 15;
-        func_ov031_0221cfdc();
+        FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
         return -1;
     }
     ReportAOSSProgress_ov031_0221d384(-1);
     int var1 = RunAOSSSession_ov031_0221c5ac(arg0);
     FreeAOSSMemory_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_);
-    func_ov031_0221cfdc();
+    FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
     if (data_ov031_0224b070 != -1)
-        func_ov031_0221e5c8((void*)data_ov031_0224b070);
+        CloseAOSSSocket_ov031_0221e5c8((void*)data_ov031_0224b070);
     return var1;
 }

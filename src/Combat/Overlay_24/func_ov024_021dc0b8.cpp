@@ -33,7 +33,7 @@ struct Struct_ov024_021dc0b8 { unsigned char unknown_0_0_ : 7; unsigned char isC
 struct Struct_ov024_021dc0b8_2 { char unknown_0_[0xc]; char* pTarget_c_; void* pBattle_10_; int successCount_14_; };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dc0b8_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dc0b8_4* action, int amount);
-extern "C" unsigned short func_ov024_021e9018(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, int arg3);
+extern "C" unsigned short SelectInactiveMessage_ov024_021e9018(struct Struct_ov024_021dc0b8_2* actionRunner, int combatantIndex, int inactiveCause, int isTurnLost);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 
 // USA: func_ov024_021dc0b8
@@ -57,7 +57,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 		}
 	}
 	if (!var4) {
-		var1 = func_ov024_021e9018(arg0, arg2, arg3->inactiveCause_32_, 0);
+		var1 = SelectInactiveMessage_ov024_021e9018(arg0, arg2, arg3->inactiveCause_32_, 0);
 		if (var1 == 0) {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.unknown_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
 		}

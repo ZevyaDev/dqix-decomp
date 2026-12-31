@@ -6,14 +6,11 @@
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
-#if defined(jpn)
-#define func_ov012_02184384 func_ov012_021853f8
-#endif
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
 #include "Resource/StringList.h"
 
-extern "C" int func_ov012_02184384(void* arg0, int arg1);
+extern "C" int FindProfileTitleIndex_ov012_02184384(void* accoladeIds, int accoladeCount);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
 extern "C" int func_ov023_021e6448(void* arg0);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
@@ -50,7 +47,7 @@ extern "C" ARM void UpdateProfileAccoladeWindow_ov012_02188924(char* profileMenu
         *(unsigned char*)(profileMenu + R(0x1368,0x13a0)) = 0;
         int accoladeCount = ((struct Struct_ov012_02188924*)(profileMenu + R(0x1400,0x1300) + R(0x1c,0xc4)))->accoladeCount_0_5_;
         void* accoladeIds = *(void**)(profileMenu + 0x1000 + R(0x420,0x3c8));
-        int currentTitleIndex = func_ov012_02184384(accoladeIds, accoladeCount);
+        int currentTitleIndex = FindProfileTitleIndex_ov012_02184384(accoladeIds, accoladeCount);
         *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0)) = currentTitleIndex;
         if (currentTitleIndex < 0) {
             *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0)) = 0;

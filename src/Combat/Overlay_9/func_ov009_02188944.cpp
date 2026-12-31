@@ -19,7 +19,7 @@ struct Struct_ov005_0215840c_2 {
 };
 
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* characterModel, int part);
-extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
+extern "C" void GetBodyTypeScale_ov009_02188bf8(unsigned char* menuBytes, int bodyType, short* outWidthScale, short* outHeightScale);
 extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, int widthScale, int heightScale);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* characterModel);
@@ -41,7 +41,7 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     }
     else if (step == 2)
     {
-        func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        GetBodyTypeScale_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
@@ -93,7 +93,7 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     }
     else if (step == 2)
     {
-        func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        GetBodyTypeScale_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(shownModel, appearance->widthScale_18_, appearance->heightScale_1a_);
         SetCharacterModelScale_ov023_021e5e68(nextModel, appearance->widthScale_18_, appearance->heightScale_1a_);
     }

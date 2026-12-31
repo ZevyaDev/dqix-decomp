@@ -128,7 +128,7 @@ extern "C" void SetMenuLayoutWindowTextsSelectable_0208065c(void* layout, int wi
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c* menuLayout, int textId, int text);
 extern "C" void SetMenuLayoutTextColor_02080cc0(MenuLayout_02080cc0* menuLayout, int textId, int color);
-extern "C" Struct_ov006_021555b0* func_ov006_02153c6c(void* arg0, short arg1);
+extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void ExpandInflectionTags_020e4864(const char* text, char* buffer, int, int, int, int);
@@ -163,7 +163,7 @@ extern "C" ARM void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60
         {
             SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, nameTextId, (int)unknownRecipeText);
             SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)menuLayout, nameTextId, 3);
-            Struct_ov006_021555b0* recipeState = func_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
+            Struct_ov006_021555b0* recipeState = FindKrakPotRecipeState_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
             if (recipeState != 0)
             {
                 const char* name = unknownRecipeText;

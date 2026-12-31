@@ -8,7 +8,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov017_0218d5c8(unsigned char* arg0);
+extern "C" void UnloadMiniMedalEffect_ov017_0218d5c8(unsigned char* gameResources);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -31,7 +31,7 @@ extern "C" ARM void EndChestOpeningTask_ov017_021ae760(struct Struct_ov017_021ae
     task->isFinished_1_ = 1;
     unsigned char isMiniMedal = task->isMiniMedal_b_;
     if (isMiniMedal != 0 && gameResources != NULL) {
-        func_ov017_0218d5c8((unsigned char*)gameResources);
+        UnloadMiniMedalEffect_ov017_0218d5c8((unsigned char*)gameResources);
         void* allocatorHeader = task->effectAllocator_2c_.GetSignedAllocator();
         if (allocatorHeader != NULL) {
             task->effectAllocator_2c_.Destroy();

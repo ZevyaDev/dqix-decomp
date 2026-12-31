@@ -31,8 +31,8 @@ struct Struct_ov006_02158478 {
     Struct_ov006_02158478* unknown_0_;
     void* pBGLayer_4_;
     char unknown_8_[0xa0];
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     short tileX_ac_;
     short tileY_ae_;
     char unknown_b0_[0x30];
@@ -105,54 +105,54 @@ inline short inline_ov014_02187074(short arg0)
     return arg0 * 8;
 }
 
-// USA: func_ov014_02187074
-extern "C" ARM bool func_ov014_02187074(Struct_ov014_02186bc8* arg0)
+// USA: UpdateMonsterListSortToggle_ov014_02187074
+extern "C" ARM bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_02186bc8* defeatedMonsterList)
 {
-    bool var0 = false;
-    Struct_ov006_02158478* var1 = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, 4);
-    if (var1 != NULL && IsTextWindowOpen_0204c7e0((unsigned char*)var1))
+    bool isSortTogglePressed = false;
+    Struct_ov006_02158478* sortWindow = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, 4);
+    if (sortWindow != NULL && IsTextWindowOpen_0204c7e0((unsigned char*)sortWindow))
     {
-        short var2 = var1->tileY_ae_;
-        short var3 = var1->unknown_aa_;
-        var2--;
-        var3++;
-        short var4 = inline_ov014_02187074(var1->tileX_ac_);
-        short var5 = inline_ov014_02187074(var2);
-        short var6 = var4 + inline_ov014_02187074(var1->unknown_a8_);
-        short var7 = var5 + inline_ov014_02187074(var3);
+        short topTile = sortWindow->tileY_ae_;
+        short tileHeight = sortWindow->height_aa_;
+        topTile--;
+        tileHeight++;
+        short left = inline_ov014_02187074(sortWindow->tileX_ac_);
+        short top = inline_ov014_02187074(topTile);
+        short right = left + inline_ov014_02187074(sortWindow->width_a8_);
+        short bottom = top + inline_ov014_02187074(tileHeight);
         if (g_touchInput.pressed_)
         {
-            int var8;
-            int var9;
-            g_touchInput.GetTouchPoint(&var8, &var9);
-            if (var4 <= var8 && var8 < var6 && var5 <= var9 && var9 < var7)
-                var0 = true;
+            int touchX;
+            int touchY;
+            g_touchInput.GetTouchPoint(&touchX, &touchY);
+            if (left <= touchX && touchX < right && top <= touchY && touchY < bottom)
+                isSortTogglePressed = true;
         }
     }
     if (g_keyManager.TestKeysPressed(4))
-        var0 = true;
-    if (var0)
+        isSortTogglePressed = true;
+    if (isSortTogglePressed)
     {
-        Struct_ov014_02184f78* var10 = func_ov014_021873a0(arg0);
-        if (var10 == NULL)
+        Struct_ov014_02184f78* monsterListItem = func_ov014_021873a0(defeatedMonsterList);
+        if (monsterListItem == NULL)
             return false;
-        if (!var10->isDefeated_13_1_)
+        if (!monsterListItem->isDefeated_13_1_)
         {
-            arg0->nameCursorTextId_176_ = -1;
-            arg0->previousCursorTextId_178_ = -1;
-            var10 = NULL;
+            defeatedMonsterList->nameCursorTextId_176_ = -1;
+            defeatedMonsterList->previousCursorTextId_178_ = -1;
+            monsterListItem = NULL;
         }
-        if (arg0->flags_17e_ & 8)
-            arg0->flags_17e_ &= ~8;
+        if (defeatedMonsterList->flags_17e_ & 8)
+            defeatedMonsterList->flags_17e_ &= ~8;
         else
-            arg0->flags_17e_ |= 8;
-        short var11 = 0;
-        arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var11);
-        func_ov014_02187228(arg0, var10);
+            defeatedMonsterList->flags_17e_ |= 8;
+        short itemCount = 0;
+        defeatedMonsterList->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &itemCount);
+        func_ov014_02187228(defeatedMonsterList, monsterListItem);
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-        ClearMenuLayoutWindowHighlights_020804fc(arg0->pMenuLayout_c0_, 5);
-        func_ov014_0218854c(arg0);
-        func_ov014_021885bc(arg0);
+        ClearMenuLayoutWindowHighlights_020804fc(defeatedMonsterList->pMenuLayout_c0_, 5);
+        func_ov014_0218854c(defeatedMonsterList);
+        func_ov014_021885bc(defeatedMonsterList);
     }
-    return var0;
+    return isSortTogglePressed;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02206e0c(void* arg0);
+extern "C" int ResolveHostNameWithTemporaryConnection_ov031_02206e0c(void* hostName);
 extern "C" ARM int ParseIPAddress_ov031_022077cc(int hostName, unsigned int* outIPAddress);
 
 struct Struct_ov031_02240fc8 {
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov031_02240fc8(Struct_ov031_02240fc8* arg0) {
     if (ParseIPAddress_ov031_022077cc((int)(var4 + var3), &var5) != 0) {
         var6 = (int)var5;
     } else {
-        int var7 = func_ov031_02206e0c(var4 + var3);
+        int var7 = ResolveHostNameWithTemporaryConnection_ov031_02206e0c(var4 + var3);
         if (var7 == 0) return 0;
         unsigned int var8 = (unsigned int)var7;
         var6 = (int)(((var8 >> 24) & 0xff) | ((var8 >> 8) & 0xff00) | ((var8 << 8) & 0xff0000) | ((var8 << 24) & 0xff000000));

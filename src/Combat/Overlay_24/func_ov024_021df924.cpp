@@ -106,7 +106,7 @@ extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
-extern "C" void func_ov000_0215fa70(void*, short, short, short);
+extern "C" void SetQuestItemSteal_ov000_0215fa70(void*, short, short, short);
 extern "C" int AddItemToPartyMember_0207ccf0(void* itemContext, int itemId, int count, int memberIndex, int isBagAllowed, int isOverflowToHeldItems, int arg6);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" void SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov024_021df924_5* entries, int count);
@@ -182,7 +182,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             ResetItemContext_0207cbe8((char*)&var14);
             if (var16) {
                 arg0->unknown_4_->unknown_4_ = var10;
-                func_ov000_0215fa70(arg0->unknown_10_, var11, var12, var10);
+                SetQuestItemSteal_ov000_0215fa70(arg0->unknown_10_, var11, var12, var10);
                 var14.pItemTable_2c_ = var21;
             } else {
                 var14.pItemTable_2c_ = var22;

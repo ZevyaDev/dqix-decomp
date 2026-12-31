@@ -12,7 +12,7 @@
 
 extern "C" int GetMessageWindow_020421a0();
 
-extern "C" void func_ov017_021bac58(unsigned char* arg0);
+extern "C" void ResetInnTask_ov017_021bac58(unsigned char* innTask);
 
 struct QueueNode_0201bdac { unsigned char unknown_0_[2]; unsigned char isQueued_2_; unsigned char unknown_3_; void* pNext_4_; };
 struct Queue_0201bdac_2 { void* pHead_0_; void* pTail_4_; };
@@ -22,7 +22,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 extern "C" ARM void func_ov017_021bac24(unsigned char* arg0) {
     GameState::GetInstance()->GetUnknownGameObject();
     GetMessageWindow_020421a0();
-    func_ov017_021bac58(*(unsigned char**)(arg0 + 0x3000 + REGION_FIELD_0));
+    ResetInnTask_ov017_021bac58(*(unsigned char**)(arg0 + 0x3000 + REGION_FIELD_0));
     Queue_0201bdac_2* var0 = *(Queue_0201bdac_2**)(arg0 + 0x3000 + REGION_FIELD_1);
     QueueNode_0201bdac* var1 = *(QueueNode_0201bdac**)(arg0 + 0x3000 + REGION_FIELD_0);
     AppendToQueue_020469b4(var0, var1);

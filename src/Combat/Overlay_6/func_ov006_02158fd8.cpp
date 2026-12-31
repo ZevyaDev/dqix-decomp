@@ -16,26 +16,26 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];
 
-// USA: func_ov006_02158fd8
-extern "C" ARM void func_ov006_02158fd8(KrakPotMenu_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3) {
-    if (arg2 <= 0 || arg3 == 0)
+// USA: AddKrakPotListItem_ov006_02158fd8
+extern "C" ARM void AddKrakPotListItem_ov006_02158fd8(KrakPotMenu_ov006_02157a60* menu, unsigned int listIndex, short itemId, unsigned char count) {
+    if (itemId <= 0 || count == 0)
         return;
-    short* var0 = arg0->unknown_48_[arg1];
-    unsigned char* var1 = arg0->unknown_4c_[arg1];
-    unsigned short* var2 = &arg0->pEntryCounts_50_[arg1];
-    unsigned short var3[9];
-    memcpy(var3, gKrakPotItemListCapacities_ov006_0215fffe, sizeof(var3));
-    unsigned short var4 = var3[arg1];
-    for (unsigned short var5 = 0; var5 < var4; var5++) {
-        short var6 = var0[var5];
-        if (var6 <= 0) {
-            var0[var5] = arg2;
-            var1[var5] = arg3;
-            (*var2)++;
+    short* itemIds = menu->unknown_48_[listIndex];
+    unsigned char* heldCounts = menu->unknown_4c_[listIndex];
+    unsigned short* entryCount = &menu->pEntryCounts_50_[listIndex];
+    unsigned short listCapacities[9];
+    memcpy(listCapacities, gKrakPotItemListCapacities_ov006_0215fffe, sizeof(listCapacities));
+    unsigned short capacity = listCapacities[listIndex];
+    for (unsigned short i = 0; i < capacity; i++) {
+        short entryItemId = itemIds[i];
+        if (entryItemId <= 0) {
+            itemIds[i] = itemId;
+            heldCounts[i] = count;
+            (*entryCount)++;
             return;
         }
-        if (var6 == arg2) {
-            var1[var5] += arg3;
+        if (entryItemId == itemId) {
+            heldCounts[i] += count;
             return;
         }
     }

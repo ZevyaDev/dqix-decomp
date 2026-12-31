@@ -64,7 +64,7 @@ extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
-extern "C" void func_ov000_0215fa70(void* arg0, short arg1, short arg2, short arg3);
+extern "C" void SetQuestItemSteal_ov000_0215fa70(void* battle, short stealQuestId, short stealMonsterId, short stolenItemId);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_ov023_021ed92c(void);
@@ -221,7 +221,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
 
                 messageWindow[Enum_ov023_021f2e6c_6578] = 0;
                 *(int*)(messageWindow + Enum_ov023_021f2e6c_2456) = 1;
-                func_ov000_0215fa70(*(void**)(battleScene + Enum_ov023_021f2e6c_668), stealQuestId, 0, 0);
+                SetQuestItemSteal_ov000_0215fa70(*(void**)(battleScene + Enum_ov023_021f2e6c_668), stealQuestId, 0, 0);
                 phaseState[0] = 10;
                 return *(int*)(battleScene + Enum_ov023_021f2e6c_3756);
             }

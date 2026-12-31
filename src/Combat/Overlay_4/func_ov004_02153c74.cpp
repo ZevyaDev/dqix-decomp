@@ -10,7 +10,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int GetWardrobeCursorCategory_ov004_02153978(void*, short*, short*, short*);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 
-struct Struct_ov004_02153c74 { struct Struct_ov004_02153c74* unknown_0_; int unknown_4_; };
+struct Struct_ov004_02153c74 { struct Struct_ov004_02153c74* pNext_0_; int itemData_4_; };
 
 class Struct_ov004_02153c74_2 {
 public:
@@ -32,48 +32,48 @@ public:
     virtual void* inline_ov004_02153c74_36();
 };
 
-// USA: func_ov004_02153c74
-extern "C" ARM int func_ov004_02153c74(void* arg0) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var1 = FindMenuObjectById_ov023_021f6880(var0, 0x2c);
-    if (!var1) return 0;
+// USA: GetSelectedWardrobeItem_ov004_02153c74
+extern "C" ARM int GetSelectedWardrobeItem_ov004_02153c74(void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* grid = FindMenuObjectById_ov023_021f6880(objectList, 0x2c);
+    if (!grid) return 0;
 #if defined(jpn)
-    if (func_ov023_021f6f10(var1) != 7) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
 #else
-    if (func_ov024_021f6f10(var1) != 7) return 0;
+    if (func_ov024_021f6f10(grid) != 7) return 0;
 #endif
 
-    short var2 = *(short*)((char*)var1 + 0x5c);
-    short var3, var4, var5;
-    GetWardrobeCursorCategory_ov004_02153978(arg0, &var3, &var4, &var5);
-    int var6 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1) + (var2 << 4);
+    short page = *(short*)((char*)grid + 0x5c);
+    short categoryGroup, category, subcategory;
+    GetWardrobeCursorCategory_ov004_02153978(menu, &categoryGroup, &category, &subcategory);
+    int selectedEntryIndex = GetMenuGridCursorIndex_ov023_021f9bc8((char*)grid) + (page << 4);
 
-    void* var7 = FindMenuObjectById_ov023_021f6880(var0, 0x2d);
-    if (!var7) return 0;
+    void* itemTableObject = FindMenuObjectById_ov023_021f6880(objectList, 0x2d);
+    if (!itemTableObject) return 0;
 #if defined(jpn)
-    if (func_ov023_021f6f10(var7) != 0x11) return 0;
+    if (func_ov023_021f6f10(itemTableObject) != 0x11) return 0;
 #else
-    if (func_ov024_021f6f10(var7) != 0x11) return 0;
+    if (func_ov024_021f6f10(itemTableObject) != 0x11) return 0;
 #endif
 
-    void* var8 = FindMenuObjectById_ov023_021f6880(var0, 0x39);
-    if (!var8) return 0;
+    void* sortListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x39);
+    if (!sortListObject) return 0;
 #if defined(jpn)
-    if (func_ov023_021f6f10(var8) != 0x12) return 0;
+    if (func_ov023_021f6f10(sortListObject) != 0x12) return 0;
 #else
-    if (func_ov024_021f6f10(var8) != 0x12) return 0;
+    if (func_ov024_021f6f10(sortListObject) != 0x12) return 0;
 #endif
 
-    void* var9 = ((Struct_ov004_02153c74_2*)var8)->inline_ov004_02153c74_36();
-    if (!var9) return 0;
+    void* sortList = ((Struct_ov004_02153c74_2*)sortListObject)->inline_ov004_02153c74_36();
+    if (!sortList) return 0;
 
-    struct Struct_ov004_02153c74* var10 = *(struct Struct_ov004_02153c74**)var9;
-    if (!var10) return 0;
-    short var11 = 0;
-    while (var10 != 0) {
-        if (var11 == var6) break;
-        var11++;
-        var10 = var10->unknown_0_;
+    struct Struct_ov004_02153c74* entry = *(struct Struct_ov004_02153c74**)sortList;
+    if (!entry) return 0;
+    short entryIndex = 0;
+    while (entry != 0) {
+        if (entryIndex == selectedEntryIndex) break;
+        entryIndex++;
+        entry = entry->pNext_0_;
     }
-    return var10 ? var10->unknown_4_ : 0;
+    return entry ? entry->itemData_4_ : 0;
 }

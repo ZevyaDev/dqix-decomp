@@ -10,7 +10,7 @@ extern "C" void AddPlayTimeMinutes_020ac644(struct PlayTime_020ac4f8* playTime, 
 struct Struct_ov023_021e71a0;
 extern "C" void func_ov023_021e71a0(struct Struct_ov023_021e71a0* arg0);
 class Struct_ov012_0218adac;
-extern "C" void func_ov023_021e7c58(Struct_ov012_0218adac* arg0, unsigned int arg1, int arg2);
+extern "C" void RefreshPlayerInfoPanelPage_ov023_021e7c58(Struct_ov012_0218adac* panel, unsigned int page, int memberIndex);
 
 // USA: UpdatePlayerInfoPanel_ov023_021e7404
 extern "C" ARM void UpdatePlayerInfoPanel_ov023_021e7404(char* panel, int ticks) {
@@ -85,7 +85,7 @@ afterMinuteCarry:
             isRefreshNeeded = (previousMinutes != *(unsigned char*)(panel + Enum_ov023_021e7404_1552)) ? 1 : 0;
         }
         if (isRefreshNeeded != 0) {
-            func_ov023_021e7c58((Struct_ov012_0218adac*)panel, 0, 0);
+            RefreshPlayerInfoPanelPage_ov023_021e7c58((Struct_ov012_0218adac*)panel, 0, 0);
         }
     }
 

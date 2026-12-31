@@ -20,7 +20,7 @@ extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2* menu
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 struct MenuLayout_02081214;
 extern "C" void* FindMenuLayoutString_02081214(struct MenuLayout_02081214* menuLayout, int stringId);
-extern "C" void func_0208077c(void* arg0, int arg1, short arg2);
+extern "C" void SetMenuLayoutTextOffsetX_0208077c(void* menuLayout, int textId, short offsetX);
 struct MenuLayout_02080cc0;
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
 struct MenuLayout_02080f8c;
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
                 var8 = 0xf;
             }
         }
-        func_0208077c(var1, var6, Enum_ov003_02177410_13);
+        SetMenuLayoutTextOffsetX_0208077c(var1, var6, Enum_ov003_02177410_13);
         SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0*)var1, var6, var8);
         SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var1, var6, var7);
 #if !defined(jpn)

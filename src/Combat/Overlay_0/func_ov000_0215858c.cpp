@@ -91,9 +91,9 @@ extern "C" int HasReverseCycle_ov000_021598bc(GameObject* combatant);
 extern "C" void ClearReverseCycle_02088964(unsigned char* stats);
 extern "C" int HasAlmaMater_ov000_021598d4(GameObject* combatant);
 extern "C" void ClearAlmaMater_02088b34(unsigned char* stats);
-extern "C" int func_ov000_02156c94(GameObject* arg0);
+extern "C" int HasHolyImpregnable_ov000_02156c94(GameObject* combatant);
 extern "C" void ClearHolyImpregnable_02088cf4(unsigned char* stats);
-extern "C" int func_ov000_02156cac(GameObject* arg0);
+extern "C" int HasEerieLight_ov000_02156cac(GameObject* combatant);
 extern "C" void ClearEerieLight_02088d4c(unsigned char* stats);
 extern "C" int func_ov000_021598ec(GameObject* arg0);
 extern "C" void ClearFireBarrier_02088c38(unsigned char* stats);
@@ -325,7 +325,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156c94(combatant) != 0 && stats->holyImpregnableWearOffCount_8e_ != 0) {
+    if (HasHolyImpregnable_ov000_02156c94(combatant) != 0 && stats->holyImpregnableWearOffCount_8e_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
@@ -338,7 +338,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156cac(combatant) != 0 && stats->eerieLightWearOffCount_9e_ != 0) {
+    if (HasEerieLight_ov000_02156cac(combatant) != 0 && stats->eerieLightWearOffCount_9e_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;

@@ -2,21 +2,21 @@
 #include "Filesystem/BackgroundLoader.h"
 
 
-// USA: func_ov017_021b33d8
-extern "C" ARM void func_ov017_021b33d8(void* arg0) {
-	int var0 = (int)BackgroundLoader::GetInstance();
-	int var1;
-	for (var1 = 0; var1 < 0xe; var1++) {
-		int var2 = *(int*)((char*)arg0 + var1 * 4 + 0x10);
-		if (var2 >= 0) {
-			((BackgroundLoader*)(var0))->RemoveTask((int)(var2));
+// USA: CancelPartyMemberModelLoadTask_ov017_021b33d8
+extern "C" ARM void CancelPartyMemberModelLoadTask_ov017_021b33d8(void* task) {
+	int loader = (int)BackgroundLoader::GetInstance();
+	int i;
+	for (i = 0; i < 0xe; i++) {
+		int loadTaskId = *(int*)((char*)task + i * 4 + 0x10);
+		if (loadTaskId >= 0) {
+			((BackgroundLoader*)(loader))->RemoveTask((int)(loadTaskId));
 		}
 	}
-	*(short*)((char*)arg0 + 8) = -1;
-	((unsigned char*)arg0)[0xa] = 0;
-	((unsigned char*)arg0)[0xb] = 0;
-	int var3;
-	for (var3 = 0; var3 < 0xe; var3++) {
-		*(int*)((char*)arg0 + var3 * 4 + 0x10) = -1;
+	*(short*)((char*)task + 8) = -1;
+	((unsigned char*)task)[0xa] = 0;
+	((unsigned char*)task)[0xb] = 0;
+	int loadTaskIndex;
+	for (loadTaskIndex = 0; loadTaskIndex < 0xe; loadTaskIndex++) {
+		*(int*)((char*)task + loadTaskIndex * 4 + 0x10) = -1;
 	}
 }

@@ -2,7 +2,7 @@
 #include "NitroSDK/NetworkIdentity.h"
 
 extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void* accountRecord);
-extern "C" int func_ov031_022115d0(void* arg0);
+extern "C" int GetWifiAccountId_ov031_022115d0(void* accountRecord);
 extern "C" void func_020d1b28(unsigned char* arg0, unsigned int arg1);
 extern "C" unsigned char func_020d1ca0(const unsigned char* arg0, const unsigned char* arg1, unsigned int arg2);
 
@@ -10,7 +10,7 @@ extern "C" unsigned char func_020d1ca0(const unsigned char* arg0, const unsigned
 // KEEP-NAME: func_ov031_022457e0
 extern "C" ARM unsigned long long func_ov031_022457e0(int arg0, Struct_ov031_02291e68 arg1) {
 	if (!VerifyWifiAccountRecord_ov031_0221156c(&arg1)) return 0;
-	int var0 = func_ov031_022115d0(&arg1);
+	int var0 = GetWifiAccountId_ov031_022115d0(&arg1);
 	unsigned char var1[256];
 	struct Struct_ov031_022457e0 { int accountId_0_; unsigned int unknown_4_; } var2;
 	var2.accountId_0_ = var0;

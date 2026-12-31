@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_02161bb8
-extern "C" ARM int func_ov000_02161bb8(unsigned char* arg0) {
+// USA: FindFreeNameSuffix_ov000_02161bb8
+extern "C" ARM int FindFreeNameSuffix_ov000_02161bb8(unsigned char* monsterKind) {
     for (;;) {
-        unsigned char var0 = *arg0;
-        unsigned int var1 = *(unsigned int*)(arg0 + 4);
-        if (!(var1 & (1 << var0))) {
-            return var0;
+        unsigned char nameSuffixIndex = *monsterKind;
+        unsigned int usedNameSuffixes = *(unsigned int*)(monsterKind + 4);
+        if (!(usedNameSuffixes & (1 << nameSuffixIndex))) {
+            return nameSuffixIndex;
         }
-        *arg0 = var0 + 1;
-        if (*arg0 >= 0x12) {
-            *arg0 = 1;
+        *monsterKind = nameSuffixIndex + 1;
+        if (*monsterKind >= 0x12) {
+            *monsterKind = 1;
         }
     }
 }

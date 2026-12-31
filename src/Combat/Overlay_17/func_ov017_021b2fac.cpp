@@ -44,7 +44,7 @@ struct Struct_ov017_021b2fac_4 {
     unsigned char* pNPCCompanionRecord_1c4_;
 };
 
-extern "C" void func_ov017_021b33d8(void* arg0);
+extern "C" void CancelPartyMemberModelLoadTask_ov017_021b33d8(void* task);
 extern "C" int func_ov017_021b3444(struct Struct_ov017_021b2fac* arg0);
 extern "C" int QueuePartyMemberModelFiles_ov017_021b38c8(struct Struct_ov017_021b2fac* task);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
@@ -107,7 +107,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
     resources = GetGameResources();
     partyMemberBase = (Struct_ov017_021b2fac_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
     if (partyMemberBase == 0) {
-        func_ov017_021b33d8(task);
+        CancelPartyMemberModelLoadTask_ov017_021b33d8(task);
         task->isFinished_1_ = 1;
         return;
     }

@@ -80,7 +80,7 @@ extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* gr
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(void* grid, void* menu);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
-extern "C" int func_ov004_02153d8c(void* arg0);
+extern "C" int ShowSelectedWardrobeItemInfo_ov004_02153d8c(void* menu);
 
 // USA: func_ov004_02153e20
 extern "C" ARM int func_ov004_02153e20(void* arg0) {
@@ -140,6 +140,6 @@ extern "C" ARM int func_ov004_02153e20(void* arg0) {
     var15->page_104_ = var1;
     var15->pageCount_106_ = var2;
     RedrawMenuWindow_ov023_021f809c(var15, arg0);
-    func_ov004_02153d8c(arg0);
+    ShowSelectedWardrobeItemInfo_ov004_02153d8c(arg0);
     return 0;
 }

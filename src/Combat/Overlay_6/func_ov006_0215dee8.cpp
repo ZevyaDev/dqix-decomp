@@ -140,7 +140,7 @@ extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(KrakPotMenu_ov006_02157a60* 
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" Struct_ov006_021537d0* GetKrakPotPageRecipe_ov006_02158d8c(void* menu, short row);
-extern "C" Struct_ov006_021555b0* func_ov006_02153c6c(void* arg0, short arg1);
+extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
 extern "C" void func_ov006_02153b9c(void* arg0, short arg1, unsigned char* arg2);
 extern "C" void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
 extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
@@ -158,8 +158,8 @@ extern "C" signed char UpdateKrakPotYesNoChoice_ov006_02159e50(KrakPotMenu_ov006
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMenu_ov006_02157a60* menu, int isAlchemiracle);
-extern "C" void func_ov006_0215fe34(KrakPotMenu_ov006_02157a60* arg0, void* arg1);
-extern "C" unsigned char func_ov006_0215fecc(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(KrakPotMenu_ov006_02157a60* menu, void* item);
+extern "C" unsigned char FinishKrakPotItemSpriteLoad_ov006_0215fecc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item);
 extern "C" int func_ov006_02153a78(void* arg0, int arg1);
@@ -213,7 +213,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         Struct_ov006_021555b0* recipeState = 0;
         if (recipe != 0)
         {
-            recipeState = func_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
+            recipeState = FindKrakPotRecipeState_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
             func_ov006_02153b9c(menu->unknown_74_, recipe->recipeId_0_, menu->ingredientHeldCounts_398_);
         }
         func_ov006_021555b0(menu->unknown_10_, recipe, recipeState, menu->ingredientHeldCounts_398_);
@@ -315,12 +315,12 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
             unsigned char isItemLoaded = FinishKrakPotItemDataLoad_ov006_0215a384(menu, 0);
             if (isItemLoaded == 0)
                 return;
-            func_ov006_0215fe34(menu, menu->unknown_17c_);
+            StartKrakPotItemSpriteLoad_ov006_0215fe34(menu, menu->unknown_17c_);
             return;
         }
         else
         {
-            unsigned char isSpriteLoaded = func_ov006_0215fecc(menu);
+            unsigned char isSpriteLoaded = FinishKrakPotItemSpriteLoad_ov006_0215fecc(menu);
             if (isSpriteLoaded == 0)
                 return;
             menu->isResultShown_3b4_ = 0;

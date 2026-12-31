@@ -41,8 +41,8 @@ struct Struct_02059cfc_4;
 struct Struct_ov008_021870e4;
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" int func_ov017_021a26e8(GameResources* arg0, int arg1);
-extern "C" void func_ov017_021d09cc(int arg0, int arg1, int arg2, int arg3);
+extern "C" int GetMemberEncounterMask_ov017_021a26e8(GameResources* gameResources, int memberIndex);
+extern "C" void SendMonsterSummonRequestOrReply_ov017_021d09cc(int fieldMonsterId, int recipientIndex, int encounterMask, int monsterId);
 extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int fieldMonsterId);
 
 extern int gSoundEffectManager_02108760;
@@ -133,8 +133,8 @@ extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784
             return;
         }
         int ownLeaderIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
-        int encounterMask = func_ov017_021a26e8(gameResources, ownLeaderIndex);
-        func_ov017_021d09cc(0, 0, encounterMask, task->monsterId_18_);
+        int encounterMask = GetMemberEncounterMask_ov017_021a26e8(gameResources, ownLeaderIndex);
+        SendMonsterSummonRequestOrReply_ov017_021d09cc(0, 0, encounterMask, task->monsterId_18_);
         task->step_10_ = 4;
         return;
     } else if (task->step_10_ == 2) {

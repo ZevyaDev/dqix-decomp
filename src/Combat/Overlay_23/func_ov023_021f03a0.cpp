@@ -99,7 +99,7 @@ extern "C" void func_ov023_021ed988(char*, int);
 extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(BattleScene_ov000_02160da0*, int);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0*, int, int);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
-extern "C" void func_ov000_021639b4(BattleScene_ov000_02160da0*);
+extern "C" void ShowPartyWeaponsAndShields_ov000_021639b4(BattleScene_ov000_02160da0*);
 extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void*, short*, int, int);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject*, int);
@@ -159,7 +159,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         SetBattlingPartyMembersVisible_ov000_02163b90(battleScene, 1);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
         SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)battleScene);
-        func_ov000_021639b4(battleScene);
+        ShowPartyWeaponsAndShields_ov000_021639b4(battleScene);
         ClearFlags04(gameResources, 0x400);
         MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
         void* battle = battleScene->pBattle_29c_;

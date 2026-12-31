@@ -17,9 +17,9 @@ enum { Enum_ov017_021c3e18_32608 = 0x7f60 };
 #endif
 
 struct Struct_ov017_021c3e18 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 struct Struct_ov017_021c3e18_2 {
@@ -36,7 +36,7 @@ struct Struct_ov017_021c3e18_3 {
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
-extern "C" void func_ov017_021c3f68(struct Struct_ov017_021c3e18* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_ov017_021c3f68(struct Struct_ov017_021c3e18* vec, int x, int y, int z);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void* func_ov000_021677d8(void* arg0, int arg1);
 extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
@@ -62,7 +62,7 @@ extern "C" ARM void SendPartyPositions_ov017_021c3e18(unsigned char isMoveInstan
         }
         Vector3i position = member->obj3D_.position_;
         if (*zone == 10000) {
-            func_ov017_021c3f68((Struct_ov017_021c3e18*)&position, 0xff000, 0, 0xff000);
+            SetVector3iComponents_ov017_021c3f68((Struct_ov017_021c3e18*)&position, 0xff000, 0, 0xff000);
         }
         if (battleManager->isRunning_3_ != 0) {
             void* battleScene = func_ov017_021b8468(battleManager);

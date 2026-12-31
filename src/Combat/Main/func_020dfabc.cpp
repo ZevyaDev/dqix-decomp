@@ -4,7 +4,7 @@
 struct Struct_020df850;
 struct Struct_020dfa68;
 typedef int (*Type_020df850)(struct Struct_020df850 *, struct Struct_020dfa68 *);
-extern "C" int func_020dfa68(struct Struct_020df850 *, Type_020df850);
+extern "C" int ForEachTextGroup_020dfa68(struct Struct_020df850 *, Type_020df850);
 
 struct Struct_020df850_4;
 extern "C" int GetGroupAndEntryDataSize_020dfbc0(struct Struct_020df850_4 *);
@@ -30,7 +30,7 @@ extern "C" ARM int func_020dfabc(struct Struct_020df850_3 *arg0, struct Struct_0
         *arg2 = 1;
         return 1;
     }
-    func_020dfa68((struct Struct_020df850 *)arg0, arg3);
+    ForEachTextGroup_020dfa68((struct Struct_020df850 *)arg0, arg3);
     arg0->isResolved_5_7_ = 1;
     arg1->isResolved_5_7_ = 1;
     return 1;

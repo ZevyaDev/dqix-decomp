@@ -7,30 +7,30 @@ extern "C" int ResolveHostName_ov031_02204c84(int hostName);
 
 struct Struct_ov031_02206e0c {
 	char unknown_0_[0x18];
-	void* (*unknown_18_)(int size);
-	void (*unknown_1c_)(void* p);
+	void* (*pIPStackAllocateFunction_18_)(int size);
+	void (*pIPStackFreeFunction_1c_)(void* p);
 };
 extern Struct_ov031_02206e0c* gIPStackConfig_ov031_022496a4;
 
-// USA: func_ov031_02206e0c
-extern "C" ARM int func_ov031_02206e0c(int arg0) {
-	char var0[0x64];
-	if (arg0 == 0) return 0;
+// USA: ResolveHostNameWithTemporaryConnection_ov031_02206e0c
+extern "C" ARM int ResolveHostNameWithTemporaryConnection_ov031_02206e0c(int hostName) {
+	char connection[0x64];
+	if (hostName == 0) return 0;
 
-	void* var1 = gIPStackConfig_ov031_022496a4->unknown_18_(0xfd0);
-	if (var1 == 0) return 0;
+	void* bufferMemory = gIPStackConfig_ov031_022496a4->pIPStackAllocateFunction_18_(0xfd0);
+	if (bufferMemory == 0) return 0;
 
-	VectorizedMemset(var0, 0, 0x64);
-	char* var2 = (char*)var1 + 0x368;
-	char* var3 = var2 + 0x800;
-	*(int*)(var0 + 0x40) = (int)var1;
-	*(int*)(var0 + 0x3c) = 0xb68;
-	*(int*)(var0 + 0x4c) = (int)var3;
-	*(int*)(var0 + 0x48) = 0x466;
-	SetContextConnection_ov031_02203164((int)var0);
+	VectorizedMemset(connection, 0, 0x64);
+	char* var2 = (char*)bufferMemory + 0x368;
+	char* sendBuffer = var2 + 0x800;
+	*(int*)(connection + 0x40) = (int)bufferMemory;
+	*(int*)(connection + 0x3c) = 0xb68;
+	*(int*)(connection + 0x4c) = (int)sendBuffer;
+	*(int*)(connection + 0x48) = 0x466;
+	SetContextConnection_ov031_02203164((int)connection);
 
-	int var4 = ResolveHostName_ov031_02204c84(arg0);
+	int ipAddress = ResolveHostName_ov031_02204c84(hostName);
 	ClearContextConnection_ov031_02203178();
-	gIPStackConfig_ov031_022496a4->unknown_1c_(var1);
-	return var4;
+	gIPStackConfig_ov031_022496a4->pIPStackFreeFunction_1c_(bufferMemory);
+	return ipAddress;
 }

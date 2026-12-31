@@ -28,13 +28,13 @@ struct Struct_ov017_02190264_2 { int unknown_0_[4]; };
 struct GameState_02000c9c_12;
 struct LocalWireless_0202c1a4;
 extern "C" int* func_0202ae18();
-extern "C" int func_ov017_021925e0();
+extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0();
 extern "C" Struct_0200f3a4_7* func_02053c6c(unsigned char*);
 extern "C" void InitPartyMemberData_02082828(Struct_0200f3a4_7*);
 extern "C" void func_ov017_021bd3d4(void*, int);
 extern "C" Struct_ov000_02161e30_4* GetPartyMemberModelLoadTask_ov017_021a4658(GameResources*, int);
 extern "C" void RemoveFromQueue_02046a8c(void*, Struct_ov000_02161e30_4*);
-extern "C" void func_ov017_021b33d8(void*);
+extern "C" void CancelPartyMemberModelLoadTask_ov017_021b33d8(void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char*, unsigned int);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
@@ -60,7 +60,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
     GameState* gameState = GameState::GetInstance();
     int* wireless = func_0202ae18();
     void* eventTask = gameResources->unknown_ptr_array_371c[6];
-    if (func_ov017_021925e0()) {
+    if (ShouldDeferPartyMemberChanges_ov017_021925e0()) {
         GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
         if (partyMember && (partyMember->obj3D_.unknown_0_ & 0x1000)) {
             Struct_0200f3a4_7* memberData = func_02053c6c((unsigned char*)partyMember);
@@ -76,7 +76,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
     Struct_ov000_02161e30_4* loadTask = GetPartyMemberModelLoadTask_ov017_021a4658(gameResources, memberIndex);
     if (loadTask->isQueued_2_) {
         RemoveFromQueue_02046a8c(gameResources->unknown_ptr_array_36fc[1], loadTask);
-        func_ov017_021b33d8(loadTask);
+        CancelPartyMemberModelLoadTask_ov017_021b33d8(loadTask);
     }
     GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
     if (partyMemberBase) {

@@ -18,45 +18,45 @@ struct Struct_ov023_021dd4cc {
     char unknown_0_[Enum_ov023_021dd4cc_1908];
     unsigned short flags_774_;
     char unknown_776_[Enum_ov023_021dd4cc_1917 - Enum_ov023_021dd4cc_1908 - sizeof(unsigned short)];
-    signed char unknown_77d_;
+    signed char loadedSpriteSet_77d_;
     signed char requestedSpriteSet_77e_;
     char unknown_77f_;
-    int unknown_780_;
+    int spriteLoadTaskId_780_;
 };
 
-// USA: func_ov023_021dd4cc
-extern "C" ARM void func_ov023_021dd4cc(Struct_ov023_021dd4cc* arg0, int arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    signed char var1 = arg0->unknown_77d_;
-    if (arg1 == var1) {
-        if (arg0->unknown_780_ < 0) return;
-        var0->RemoveTask(arg0->unknown_780_);
-        arg0->unknown_780_ = -1;
-        arg0->requestedSpriteSet_77e_ = arg0->unknown_77d_;
+// USA: RequestItemInfoPanelSpriteSet_ov023_021dd4cc
+extern "C" ARM void RequestItemInfoPanelSpriteSet_ov023_021dd4cc(Struct_ov023_021dd4cc* panel, int spriteSet) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    signed char loadedSpriteSet = panel->loadedSpriteSet_77d_;
+    if (spriteSet == loadedSpriteSet) {
+        if (panel->spriteLoadTaskId_780_ < 0) return;
+        backgroundLoader->RemoveTask(panel->spriteLoadTaskId_780_);
+        panel->spriteLoadTaskId_780_ = -1;
+        panel->requestedSpriteSet_77e_ = panel->loadedSpriteSet_77d_;
         return;
     }
-    signed char var2 = arg0->requestedSpriteSet_77e_;
-    if (arg1 == var2) return;
-    if (arg0->unknown_780_ >= 0) {
-        var0->RemoveTask(arg0->unknown_780_);
-        arg0->unknown_780_ = -1;
-        arg0->requestedSpriteSet_77e_ = -1;
+    signed char requestedSpriteSet = panel->requestedSpriteSet_77e_;
+    if (spriteSet == requestedSpriteSet) return;
+    if (panel->spriteLoadTaskId_780_ >= 0) {
+        backgroundLoader->RemoveTask(panel->spriteLoadTaskId_780_);
+        panel->spriteLoadTaskId_780_ = -1;
+        panel->requestedSpriteSet_77e_ = -1;
     }
-    int var3;
-    if (arg1 == 2) {
+    int spriteLoadTaskId;
+    if (spriteSet == 2) {
 #if defined(jpn)
-        var3 = var0->QueueLoadFile(data_ov023_021fce18, NULL);
+        spriteLoadTaskId = backgroundLoader->QueueLoadFile(data_ov023_021fce18, NULL);
 #else
-        var3 = var0->QueueLoadFileInGP2(data_ov023_021fdb40, data_ov023_021fdb52, NULL);
+        spriteLoadTaskId = backgroundLoader->QueueLoadFileInGP2(data_ov023_021fdb40, data_ov023_021fdb52, NULL);
 #endif
     } else {
 #if defined(jpn)
-        var3 = var0->QueueLoadFile(gItemInfoSpritePath_ov023_jpn_021fce2d, NULL);
+        spriteLoadTaskId = backgroundLoader->QueueLoadFile(gItemInfoSpritePath_ov023_jpn_021fce2d, NULL);
 #else
-        var3 = var0->QueueLoadFileInGP2(gItemInfoSpritePath_ov023_021fdb60, gItemInfoSpriteFileName_ov023_021fdb72, NULL);
+        spriteLoadTaskId = backgroundLoader->QueueLoadFileInGP2(gItemInfoSpritePath_ov023_021fdb60, gItemInfoSpriteFileName_ov023_021fdb72, NULL);
 #endif
     }
-    arg0->unknown_780_ = var3;
-    arg0->flags_774_ |= 8;
-    arg0->requestedSpriteSet_77e_ = (char)arg1;
+    panel->spriteLoadTaskId_780_ = spriteLoadTaskId;
+    panel->flags_774_ |= 8;
+    panel->requestedSpriteSet_77e_ = (char)spriteSet;
 }

@@ -7,7 +7,7 @@ extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 
 struct Struct_020a94f8 {
     unsigned char unknown_0_[4];
-    char unknown_4_[12];
+    char formatVersion_4_[12];
 };
 struct Struct_020a94f8_2 {
     int checksum_0_;
@@ -15,19 +15,19 @@ struct Struct_020a94f8_2 {
 };
 extern char gOldSaveFormatVersion_020f1be8;
 
-// USA: func_020a94f8
-extern "C" ARM int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1) {
-    int var0 = arg1 ? 0x8010 : 0x10;
-    if (!ReadSaveMemory_02075910(var0, arg0, sizeof(*arg0), 0)) {
+// USA: ReadSaveHeader_020a94f8
+extern "C" ARM int ReadSaveHeader_020a94f8(struct Struct_020a94f8_2* header, int isSecondCopy) {
+    int headerOffset = isSecondCopy ? 0x8010 : 0x10;
+    if (!ReadSaveMemory_02075910(headerOffset, header, sizeof(*header), 0)) {
         return 0;
     }
-    GameState* var1 = GameState::GetInstance();
-    if (strcmp(arg0->unknown_4_.unknown_4_, &gOldSaveFormatVersion_020f1be8) == 0) {
-        var1->unknown_5cc8_ = arg1 ? 3 : 2;
+    GameState* gameState = GameState::GetInstance();
+    if (strcmp(header->unknown_4_.formatVersion_4_, &gOldSaveFormatVersion_020f1be8) == 0) {
+        gameState->unknown_5cc8_ = isSecondCopy ? 3 : 2;
         return 0;
     }
-    if (ComputeCRC32_01ff85b8(&arg0->unknown_4_, sizeof(arg0->unknown_4_)) != arg0->checksum_0_) {
-        var1->unknown_5cc8_ = arg1 ? 3 : 2;
+    if (ComputeCRC32_01ff85b8(&header->unknown_4_, sizeof(header->unknown_4_)) != header->checksum_0_) {
+        gameState->unknown_5cc8_ = isSecondCopy ? 3 : 2;
         return 0;
     }
     return 1;

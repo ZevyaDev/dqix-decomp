@@ -29,7 +29,7 @@ struct Struct_ov024_021e05fc_5 {
     void* pBattle_10_;
 };
 
-extern "C" signed char func_ov000_02159e60(void* arg0, int arg1);
+extern "C" signed char GetCombatantLevel_ov000_02159e60(void* battle, int combatantIndex);
 extern "C" void RecordEnemyDefeat_ov000_021554f4(void* battle, int targetIndex, int attackerIndex, struct Struct_ov024_021e05fc_2* action, int isCriticalHit, int defeatFlags);
 extern "C" void func_02088f68(struct Struct_02088f68* arg0);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, unsigned long long* flags, int flagIndex);
@@ -42,8 +42,8 @@ extern "C" ARM void* func_ov024_021e05fc(struct Struct_ov024_021e05fc_5* arg0, i
     GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     GameState::GetInstance();
-    int var1 = func_ov000_02159e60(arg0->pBattle_10_, arg2);
-    int var2 = func_ov000_02159e60(arg0->pBattle_10_, arg1);
+    int var1 = GetCombatantLevel_ov000_02159e60(arg0->pBattle_10_, arg2);
+    int var2 = GetCombatantLevel_ov000_02159e60(arg0->pBattle_10_, arg1);
     int var3 = 0;
     if (var2 > var1) {
         if (var2 - var1 >= 7) var3 = 1;

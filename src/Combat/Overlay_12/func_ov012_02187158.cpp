@@ -7,13 +7,10 @@
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
-#if defined(jpn)
-#define func_ov012_0218432c func_ov012_021853a0
-#endif
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_ov012_0218432c(int arg0);
+extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
 extern "C" int func_ov023_021e6448(void* arg0);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
@@ -45,7 +42,7 @@ extern "C" ARM void UpdateProfileDQLocationWindow_ov012_02187158(char* profileMe
     if (step == 0) {
         *(unsigned char*)(profileMenu + R(0x1368,0x13a0)) = 0;
         *(int*)(profileMenu + R(0x143c,0x13e4)) = 0;
-        int savedLocationId = func_ov012_0218432c(2);
+        int savedLocationId = GetSavedProfileLocationIndex_ov012_0218432c(2);
         int i;
         for (i = 0; i < ((struct Struct_ov012_02187158*)(profileMenu + R(0x1400,0x1300) + R(0x1c,0xc4)))->dqLocationCount_0_0_; i++) {
             if (savedLocationId == (*(signed char**)(profileMenu + 0x1000 + R(0x418,0x3c0)))[i]) {

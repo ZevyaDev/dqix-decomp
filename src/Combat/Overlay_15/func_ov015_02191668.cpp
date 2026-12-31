@@ -27,7 +27,7 @@ struct Struct_ov015_02190d7c : Struct_ov015_02190d7c_2 {
 };
 struct Struct_ov000_02179cdc_2 { char unknown_0_[0xb]; unsigned char unknown_b_; };
 extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190d7c*);
-extern "C" void func_ov015_02191874(Struct_ov015_02190d7c*);
+extern "C" void UpdateViewerModelControl_ov015_02191874(Struct_ov015_02190d7c*);
 extern "C" int GetTextMenuCursorRow_ov015_02191284(int*);
 extern "C" void func_ov015_02191ea4(Struct_ov015_02190d7c*, int);
 extern "C" void func_ov015_02191f04(Struct_ov015_02190d7c*);
@@ -40,7 +40,7 @@ extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190d7c*, int);
 // USA: func_ov015_02191668
 extern "C" ARM void func_ov015_02191668(Struct_ov015_02190d7c* arg0) {
     if (UpdateViewerCameraControl_ov015_021925a8(arg0)) return;
-    if (arg0->unknown_1a4_ == 0x27) func_ov015_02191874(arg0);
+    if (arg0->unknown_1a4_ == 0x27) UpdateViewerModelControl_ov015_02191874(arg0);
     if (g_keyManager.TestKeysPressed(1)) {
         int var0 = GetTextMenuCursorRow_ov015_02191284(&arg0->textMenu_2c4_);
         arg0->pageCursorRows_268_[arg0->unknown_1a4_] = var0;

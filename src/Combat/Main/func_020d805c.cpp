@@ -14,10 +14,10 @@ struct Struct_020d805c {
     unsigned char unknown_150_3_ : 1;
     unsigned char unknown_150_4_ : 1;
     unsigned char unknown_150_5_ : 1;
-    unsigned char unknown_150_6_ : 1;
+    unsigned char isShowing_150_6_ : 1;
 };
 
-// USA: func_020d805c
-extern "C" ARM int func_020d805c(struct Struct_020d805c* arg0) {
-    return arg0->unknown_150_6_;
+// USA: IsTimedMessageShowing_020d805c
+extern "C" ARM int IsTimedMessageShowing_020d805c(struct Struct_020d805c* queue) {
+    return queue->isShowing_150_6_;
 }

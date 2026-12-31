@@ -10,7 +10,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" float GetEquipmentEvasionChance_02084f58(void* memberData);
 extern "C" int GetSkillWeaponEvasionBonus_02085c08(unsigned char* memberData);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
-extern "C" float func_ov000_02155a04(GameObject* arg0);
+extern "C" float GetCombatantHPRatio_ov000_02155a04(GameObject* combatant);
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" int HasEvasionBuff_ov000_021563ec(GameObject* combatant);
 extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
@@ -54,7 +54,7 @@ extern "C" ARM float GetCombatantEvasionChance_ov000_02156270(struct Struct_ov00
         float equipmentEvasionChance = GetEquipmentEvasionChance_02084f58(memberData);
         float skillBonus = GetSkillWeaponEvasionBonus_02085c08(memberData);
         evasionChance = skillBonus + (baseChance + equipmentEvasionChance);
-        if (HasLearnedSkillEntry_02083b00(memberData, 0xa6) && func_ov000_02155a04(combatant) < 0.08f) {
+        if (HasLearnedSkillEntry_02083b00(memberData, 0xa6) && GetCombatantHPRatio_ov000_02155a04(combatant) < 0.08f) {
             evasionChance = evasionChance * baseChance;
         }
     } else {

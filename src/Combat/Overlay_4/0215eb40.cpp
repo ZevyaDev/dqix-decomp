@@ -23,7 +23,7 @@ struct Struct_ov004_02170b90 {
 
 struct Struct_0209a348 { void* pEntries_0_; void* unknown_4_; };
 struct SkillTable_0200f3a4_8 { int unknown_0_; int count_4_; };
-struct Struct_0209a670 { char unknown_0_[4]; int unknown_4_; };
+struct Struct_0209a670 { char unknown_0_[4]; int count_4_; };
 
 struct Struct_ov004_0215eb40_4 {
 #if defined(jpn)
@@ -84,7 +84,7 @@ extern char data_0212633c[];
 
 extern "C" void ClearSkillTable_0209a338(struct SkillTable_0200f3a4_8*);
 extern "C" void LoadSkillTable_0209a348(struct Struct_0209a348*, void*);
-extern "C" int func_0209a670(struct Struct_0209a670*);
+extern "C" int GetSkillTableEntryCount_0209a670(struct Struct_0209a670*);
 extern "C" struct Struct_ov004_0215eb40_4* GetSkillTableEntry_0209a654(struct Struct_0209a654_2*, unsigned int);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void ClearLearnedSkillEntry_02083b28(unsigned char*, int);
@@ -92,7 +92,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char*, int);
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10*, int);
 extern "C" void* FindMenuObject_ov004_0215e47c(void*, int);
-extern "C" void func_ov004_0215ee90(void*);
+extern "C" void ClearLearnedSkillLists_ov004_0215ee90(void*);
 
 // USA: BuildLearnedSkillLists_ov004_0215eb40
 extern "C" ARM void BuildLearnedSkillLists_ov004_0215eb40(void* menu) {
@@ -111,7 +111,7 @@ extern "C" ARM void BuildLearnedSkillLists_ov004_0215eb40(void* menu) {
     struct Struct_ov004_0215eb40_4* skillEntry;
     unsigned char lastSkillIndices[2];
 
-    func_ov004_0215ee90(data_ov004_02170b90);
+    ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
     gameState = GameState::GetInstance();
     member = (unsigned char*)(void*)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(int*)((char*)&data_ov004_021707e8 + 0x1c));
     memberData = (unsigned char*)func_02053c6c(member);
@@ -167,7 +167,7 @@ extern "C" ARM void BuildLearnedSkillLists_ov004_0215eb40(void* menu) {
 afterSlots:
     lastSkillIndices[0] = data_ov004_0216fdd0[0];
     lastSkillIndices[1] = data_ov004_0216fdd0[1];
-    entryCount = func_0209a670((struct Struct_0209a670*)&skillTable);
+    entryCount = GetSkillTableEntryCount_0209a670((struct Struct_0209a670*)&skillTable);
     skillEntry = GetSkillTableEntry_0209a654((struct Struct_0209a654_2*)&skillTable, 0);
     for (entryIndex = 0; entryIndex < entryCount; skillEntry++, entryIndex++) {
         signed char skill = skillEntry->skill_4_0_;

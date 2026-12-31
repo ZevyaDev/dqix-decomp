@@ -18,25 +18,25 @@ struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short bat
 extern "C" void RemoveBattleJoinRecord_0207da7c(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 
 struct Struct_ov017_021c5e28 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	unsigned char unknown_4_;
+	unsigned char protagonistObjectIndex_4_;
 	unsigned char unknown_5_;
-	short unknown_6_;
+	short battleId_6_;
 	unsigned char unknown_8_[0xc];
 };
 
-// USA: func_ov017_021c5e28
-extern "C" ARM void func_ov017_021c5e28(int arg0, int arg1) {
+// USA: RefuseBattleRequest_ov017_021c5e28
+extern "C" ARM void RefuseBattleRequest_ov017_021c5e28(int protagonistObjectIndex, int battleId) {
 	func_0202ae18();
 	if (IsNotLocalWirelessGuest_0202c508()) {
-		void* var0 = func_0202ae24();
-		struct Struct_ov017_021c5e28 var1;
-		var1.unknown_0_ = 0x3e;
-		var1.unknown_4_ = (unsigned char)arg0;
-		var1.unknown_6_ = arg1;
-		QueueOutgoingPacket_0205e330(var0, &var1, 0);
-		BattleJoinRecord_0207d7f4* var2 = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
-		RemoveBattleJoinRecord_0207da7c(var2, (unsigned short)arg1);
+		void* packetQueue = func_0202ae24();
+		struct Struct_ov017_021c5e28 packet;
+		packet.kind_0_ = 0x3e;
+		packet.protagonistObjectIndex_4_ = (unsigned char)protagonistObjectIndex;
+		packet.battleId_6_ = battleId;
+		QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+		BattleJoinRecord_0207d7f4* battleJoinTable = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
+		RemoveBattleJoinRecord_0207da7c(battleJoinTable, (unsigned short)battleId);
 	}
 }

@@ -15,25 +15,25 @@ extern "C" int IsPacketKindAccepted_0205e830(struct Struct_0205e57c_6* packetQue
 extern "C" void* func_0202ae24(void);
 extern "C" void* func_0202ae18(void);
 
-struct Struct_ov017_021d48f0 { unsigned char unknown_0_; };
+struct Struct_ov017_021d48f0 { unsigned char kind_0_; };
 extern "C" Struct_ov017_021d48f0* func_0205e41c(void* arg0, int* arg1);
 
 typedef void (*Type_01ff91ac_3)(int, Struct_ov017_021d48f0*, GameState*, GameResources*, void*);
 extern Type_01ff91ac_3 gPacketHandlers_ov017_021d7f98[];
 
-// USA: func_ov017_021d48f0
-extern "C" ARM void func_ov017_021d48f0(void) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    void* var2 = func_0202ae24();
-    void* var3 = func_0202ae18();
-    int var4;
-    Struct_ov017_021d48f0* var5;
-    while ((var5 = func_0205e41c(var2, &var4)) != NULL) {
-        unsigned char var6 = var5->unknown_0_;
-        if (var6 < 0xbc) {
-            if (IsPacketKindAccepted_0205e830((struct Struct_0205e57c_6*)var2, var6)) {
-                gPacketHandlers_ov017_021d7f98[var6](var4, var5, var0, var1, var3);
+// USA: HandleReceivedPackets_ov017_021d48f0
+extern "C" ARM void HandleReceivedPackets_ov017_021d48f0(void) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    void* packetQueue = func_0202ae24();
+    void* wireless = func_0202ae18();
+    int senderIndex;
+    Struct_ov017_021d48f0* packet;
+    while ((packet = func_0205e41c(packetQueue, &senderIndex)) != NULL) {
+        unsigned char kind = packet->kind_0_;
+        if (kind < 0xbc) {
+            if (IsPacketKindAccepted_0205e830((struct Struct_0205e57c_6*)packetQueue, kind)) {
+                gPacketHandlers_ov017_021d7f98[kind](senderIndex, packet, gameState, gameResources, wireless);
             }
         }
     }

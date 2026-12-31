@@ -67,7 +67,7 @@ extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" void SetCameraFlags_020a28a0(unsigned char*, unsigned char);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void* GetTimedMessageQueue_020d7a50();
-extern "C" int func_020d805c(Struct_020d805c*);
+extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c*);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
@@ -119,7 +119,7 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
         if (camera) SetCameraFlags_020a28a0((unsigned char*)camera, 3);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
-        if (func_020d805c((Struct_020d805c*)timedMessageQueue)) ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
+        if (IsTimedMessageShowing_020d805c((Struct_020d805c*)timedMessageQueue)) ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, data_ov017_021d7e88, 0);
 #else

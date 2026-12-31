@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov001_021579ac(void* arg0);
+extern "C" void BuildConstantSpeedMotionPath_ov001_021579ac(void* actorMotion);
 extern "C" void func_ov001_02157ae0(void* arg0, void* arg1, void* arg2);
 
 struct Struct_ov001_02157acc {
@@ -27,7 +27,7 @@ struct Struct_ov001_0215944c {
 // USA: func_ov001_0215944c
 extern "C" ARM int func_ov001_0215944c(void* arg0, struct Struct_ov001_0215944c* arg1) {
 	if (arg1->unknown_48_ <= 0) {
-		func_ov001_021579ac(&arg1->unknown_11c_);
+		BuildConstantSpeedMotionPath_ov001_021579ac(&arg1->unknown_11c_);
 		func_ov001_02157acc((struct Struct_ov001_02157acc*)&arg1->unknown_11c_);
 		arg1->unknown_48_ = 1;
 	}

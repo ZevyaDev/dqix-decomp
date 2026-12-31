@@ -11,7 +11,7 @@ struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char stringList_b8_[0x20];
 struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char stringList_b8_[0x20]; char unknown_d8_[0x1c44]; int enemyTargetGroupIndices_1d1c_[8]; int enemyCombatantIndices_1d3c_[8]; };
 #endif
 struct Struct_ov000_02178938_2 { char unknown_0_[0x1d]; signed char enemyTargetSlot_1d_; };
-extern "C" int func_ov000_02175348(void*, int);
+extern "C" int CountListedEnemiesInGroup_ov000_02175348(void*, int);
 extern "C" int HasCursorFrame_ov000_0217542c(void*);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" void AppendFrameTag_02041c08(char*, int, int, int, int, int);
@@ -53,7 +53,7 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
         int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
         if (previousGroupIndex != groupIndex) {
             previousGroupIndex = groupIndex;
-            int enemyCount = func_ov000_02175348(battleUI, groupIndex);
+            int enemyCount = CountListedEnemiesInGroup_ov000_02175348(battleUI, groupIndex);
             if (i <= enemyTargetSlot && enemyTargetSlot < i + enemyCount) cursorEntryIndex = i;
         }
     }
@@ -73,7 +73,7 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
         int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
         if (previousGroupIndex != groupIndex) {
             previousGroupIndex = groupIndex;
-            int enemyCount = func_ov000_02175348(battleUI, groupIndex);
+            int enemyCount = CountListedEnemiesInGroup_ov000_02175348(battleUI, groupIndex);
             if (enemyCount) {
 #if defined(jpn)
                 if (hasListedGroup) AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));

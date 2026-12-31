@@ -21,7 +21,7 @@ struct Struct_0201099c_3;
 struct Struct_0206f7f4;
 
 extern "C" Struct_0206f7f4 *GetFacilityTags_0206f504();
-extern "C" short func_0206f7f4(Struct_0206f7f4 *, int);
+extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4 *, int);
 extern "C" char *strcpy(char *arg0, const char *arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateInnLoad_ov003_0215caf0(char *inn) {
     if (step == 0) {
 #if defined(jpn)
         S32(0x3b4) = (int) ((SafeAllocator *) (inn + 0x3c))->Allocate(0x10);
-        int innIndex    = (short) (func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
+        int innIndex    = (short) (GetFacilityTagValue_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
         if (innIndex < 0) {
             innIndex = 0;
         }
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateInnLoad_ov003_0215caf0(char *inn) {
         ((int *) S32(0x3b4))[3] = backgroundLoader->QueueLoadFile(data_ov003_0217e73c, 0);
 #else
         S32(0x3b4) = (int) ((SafeAllocator *) (inn + 0x3c))->Allocate(0xc);
-        int innIndex    = (short) (func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
+        int innIndex    = (short) (GetFacilityTagValue_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
         if (innIndex < 0) {
             innIndex = 0;
         }

@@ -46,12 +46,12 @@ struct Struct_ov009_021842a0_2 {
     Struct_ov003_0215efb8* pKeyboard_c0_;
     Struct_ov003_0215e6d8* unknown_c4_;
     char unknown_c8_[0x7d8 - 0xc8];
-    void* unknown_7d8_;
-    void* unknown_7dc_;
-    void* unknown_7e0_;
-    void* unknown_7e4_;
-    void* unknown_7e8_;
-    void* unknown_7ec_;
+    void* pMainSpriteSet_7d8_;
+    void* pMainMetatiles_7dc_;
+    void* pMainSpriteList_7e0_;
+    void* pSubSpriteSet_7e4_;
+    void* pSubMetatiles_7e8_;
+    void* pSubSpriteList_7ec_;
     char unknown_7f0_[0xd95 - 0x7f0];
     unsigned char isCompanion_d95_;
     char unknown_d96_[0xdb0 - 0xd96];
@@ -83,12 +83,12 @@ extern "C" ARM void func_ov009_021842a0(Struct_ov009_021842a0_2* arg0, SafeAlloc
     arg0->unknown_c4_ = (Struct_ov003_0215e6d8*)arg1->Allocate(0x10);
     InitKeyboard_ov003_0215efb8(arg0->pKeyboard_c0_);
     InitKeyList_ov003_0215e6d8(arg0->unknown_c4_);
-    arg0->unknown_7d8_ = arg1->Allocate(0x54);
-    arg0->unknown_7dc_ = arg1->Allocate(0xf0);
-    arg0->unknown_7e0_ = arg1->Allocate(8);
-    arg0->unknown_7e4_ = arg1->Allocate(0x54);
-    arg0->unknown_7e8_ = arg1->Allocate(0x3e8);
-    arg0->unknown_7ec_ = arg1->Allocate(8);
+    arg0->pMainSpriteSet_7d8_ = arg1->Allocate(0x54);
+    arg0->pMainMetatiles_7dc_ = arg1->Allocate(0xf0);
+    arg0->pMainSpriteList_7e0_ = arg1->Allocate(8);
+    arg0->pSubSpriteSet_7e4_ = arg1->Allocate(0x54);
+    arg0->pSubMetatiles_7e8_ = arg1->Allocate(0x3e8);
+    arg0->pSubSpriteList_7ec_ = arg1->Allocate(8);
     if (arg0->isCompanion_d95_ != 0)
         return;
 

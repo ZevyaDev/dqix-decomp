@@ -276,7 +276,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int CollectPartyActionTargets_ov000_021540c8(void*, void*, int);
 extern "C" int func_ov000_0215440c(void* arg0, void* arg1, void* arg2);
 extern "C" int func_ov024_021eaa50(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50* arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
-extern "C" short func_ov000_0215cda0(void* arg0);
+extern "C" short FindLowestLineupXEnemy_ov000_0215cda0(void* battle);
 extern "C" int RepeatTargetIndicesPerHit_ov024_021e8dc0(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* actionData, short* targetIndices, int arg4);
 extern "C" int GetLevel_0202053c(void* gameObject);
 struct Random;
@@ -479,7 +479,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         targetIndices.combatantIndices_0_[1] = targetIndices.combatantIndices_0_[0];
     }
     if (actionData->idWord_4_.id_0_0_ == 0x79) {
-        targetIndices.combatantIndices_0_[targetCount] = func_ov000_0215cda0(actionRunner->pBattle_10_);
+        targetIndices.combatantIndices_0_[targetCount] = FindLowestLineupXEnemy_ov000_0215cda0(actionRunner->pBattle_10_);
         targetCount = targetCount + 1;
     }
     actionRunner->hasExtraAttack_78_ = 0;
@@ -611,7 +611,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             struct Struct_ov024_021eb5d0_12* lastHitTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, targetIndices.combatantIndices_0_[hitIndex]);
             if (lastHitTarget == 0 || IsDead_02010088((Struct_02010088*)lastHitTarget) != 0 ||
                 HasLeftBattle_ov024_021e6798((GameObject*)lastHitTarget) != 0) {
-                targetIndices.combatantIndices_0_[hitIndex] = func_ov000_0215cda0(actionRunner->pBattle_10_);
+                targetIndices.combatantIndices_0_[hitIndex] = FindLowestLineupXEnemy_ov000_0215cda0(actionRunner->pBattle_10_);
                 if (targetIndices.combatantIndices_0_[hitIndex] < 0) continue;
                 actionRunner->pTarget_c_->combatantIndex_e_ = targetIndices.combatantIndices_0_[hitIndex];
             }

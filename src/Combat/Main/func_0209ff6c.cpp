@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov017_021d4df8(void*, int);
+extern "C" int HasScriptEntry_ov017_021d4df8(void*, int);
 extern "C" void StartScriptEntry_ov017_021d4ce4(void*, int);
 extern "C" void ResumeScript_ov017_021d4ccc(void*);
 
@@ -15,7 +15,7 @@ struct SelectionScript_0209ff6c {
 // USA: UpdateSelectionScript_0209ff6c
 extern "C" ARM void UpdateSelectionScript_0209ff6c(SelectionScript_0209ff6c* script) {
     if (script->pendingScriptEntry_60_ >= 0) {
-        if (func_ov017_021d4df8((char*)script + 0xc, script->pendingScriptEntry_60_) == 0) {
+        if (HasScriptEntry_ov017_021d4df8((char*)script + 0xc, script->pendingScriptEntry_60_) == 0) {
             script->pendingScriptEntry_60_ = -1;
             return;
         }

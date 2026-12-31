@@ -15,7 +15,7 @@ enum { Enum_ov017_021b5dc4_1536 = 0x600, Enum_ov017_021b5dc4_716 = 0x2cc };
 #include "Graphics/TextureArena.h"
 
 struct Struct_ov017_0218d618_2;
-extern "C" int func_ov017_0218d618(struct Struct_ov017_0218d618_2* arg0);
+extern "C" int IsMiniMedalEffectLoaded_ov017_0218d618(struct Struct_ov017_0218d618_2* gameResources);
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -29,7 +29,7 @@ struct TextureVRAMArea_02015ef4_5;
 // USA: FinishPotOrBarrelLootGraphicLoad_ov017_021b5dc4
 extern "C" ARM int FinishPotOrBarrelLootGraphicLoad_ov017_021b5dc4(char* task) {
     if (*(unsigned char*)(task + 0x54) != 0) {
-        if (!func_ov017_0218d618((struct Struct_ov017_0218d618_2*)((char*)GetGameResources())))
+        if (!IsMiniMedalEffectLoaded_ov017_0218d618((struct Struct_ov017_0218d618_2*)((char*)GetGameResources())))
             return 3;
     } else {
         BackgroundLoader* loader = BackgroundLoader::GetInstance();

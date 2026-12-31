@@ -110,7 +110,7 @@ struct Struct_0209494c {
     unsigned char isRunning_3c9_0_ : 1;
     unsigned char unknown_3c9_1_ : 7;
     unsigned char unknown_3ca_;
-    signed char unknown_3cb_;
+    signed char noticeCount_3cb_;
 };
 struct GlobalFlags_02012de8;
 struct GlobalFlags_02038598_4;
@@ -178,7 +178,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" void QueueNotice_02094030(int* noticeQueue, int noticeId, int arg2, signed char memberIndex);
-extern "C" int func_0209494c(struct Struct_0209494c* arg0);
+extern "C" int IsNoticeQueueIdle_0209494c(struct Struct_0209494c* noticeQueue);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" unsigned int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
@@ -191,7 +191,7 @@ extern "C" void func_ov017_021cea34(int arg0);
 extern "C" void func_0202c6dc(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResources);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
-extern "C" void func_ov017_02195618(unsigned char* arg0);
+extern "C" void MarkHostLost_ov017_02195618(unsigned char* gameResources);
 extern "C" void func_020e35a0(unsigned char* arg0);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
@@ -234,7 +234,7 @@ extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void* eventTask, unsigned char memberIndex, int isVisible, int isBlockedByEvent);
-extern "C" void func_ov017_021d48f0(void);
+extern "C" void HandleReceivedPackets_ov017_021d48f0(void);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" void func_0207dba8(void* arg0);
 extern int gShipZoneSentPosition_ov017_021d63f0;
@@ -309,7 +309,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         }
     }
     if (((struct Struct_0209494c*)noticeQueue)->isRunning_3c9_0_ &&
-        func_0209494c((struct Struct_0209494c*)noticeQueue) != 0 &&
+        IsNoticeQueueIdle_0209494c((struct Struct_0209494c*)noticeQueue) != 0 &&
         IsLocalWirelessOn_0202b7d8((int*)wireless) == 0 &&
         func_02046708((struct GlobalFlags_02012de8*)globalFlags, 0x1000) == 0) {
         StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
@@ -337,7 +337,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
     }
     if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
         if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0) != 0) {
-            func_ov017_02195618(gameResources);
+            MarkHostLost_ov017_02195618(gameResources);
         }
     } else {
         for (int i = 1; i < 4; i++) {
@@ -596,6 +596,6 @@ dispatched:
         *pendingShowMask = *pendingShowMask & ~(1 << i);
     }
     }
-    func_ov017_021d48f0();
+    HandleReceivedPackets_ov017_021d48f0();
     func_0207dba8(GetBattleJoinTable_0207d78c());
 }

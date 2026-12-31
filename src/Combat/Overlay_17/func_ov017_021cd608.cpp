@@ -29,17 +29,17 @@ extern "C" void func_ov000_02163378(void* arg0, int* arg1, unsigned char arg2);
 
 struct Struct_020a0858 {
     char unknown_0_[0x48];
-    unsigned int unknown_48_;
+    unsigned int metalExperience_48_;
 };
 
 struct Struct_020a0300 {
     char unknown_0_[0x24];
-    unsigned int unknown_24_0_ : 24;
+    unsigned int metalExperience_24_0_ : 24;
     unsigned int unknown_27_0_ : 8;
 };
 
-extern "C" void func_020a0858(struct Struct_020a0858* arg0, unsigned int arg1);
-extern "C" void func_020a0300(struct Struct_020a0300* arg0, unsigned int arg1);
+extern "C" void AddMetalExperience_020a0858(struct Struct_020a0858* records, unsigned int gainedMetalExperience);
+extern "C" void AddMetalExperienceToSecondRecords_020a0300(struct Struct_020a0300* secondRecords, unsigned int gainedMetalExperience);
 
 struct Struct_ov017_021cd608_4 {
     struct Struct_020a0858 unknown_0_;
@@ -84,8 +84,8 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
     if (var2->unknown_f_) {
         int var7 = GetProtagonistObjectIndex_020100a8(GameState::GetInstance());
         GetBattleRecords_020ac4c0(&var4);
-        func_020a0858(&var4.unknown_0_, var3[var7]);
-        func_020a0300(&var4.unknown_68_, var3[var7]);
+        AddMetalExperience_020a0858(&var4.unknown_0_, var3[var7]);
+        AddMetalExperienceToSecondRecords_020a0300(&var4.unknown_68_, var3[var7]);
         SetBattleRecords_020ac494(&var4);
     } else {
         func_ov000_02163378(var6, var3, var2->unknown_e_);

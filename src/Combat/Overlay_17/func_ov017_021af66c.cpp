@@ -117,7 +117,7 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth
 extern "C" void func_02046968(Struct_02046968* arg0);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ApplyPlayerControlRequest_02039830(void* object);
-extern "C" void func_0205ce94(unsigned char* arg0);
+extern "C" void CloseChoiceListInstantly_0205ce94(unsigned char* choiceList);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
@@ -235,7 +235,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
             ApplyPlayerControlRequest_02039830(currentLeader);
         }
     }
-    func_0205ce94(task->choiceList_48_);
+    CloseChoiceListInstantly_0205ce94(task->choiceList_48_);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x800000);
     SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(1, -1);
     SetLoadingIndicator_020daf9c(0, 1, 0, 1);

@@ -7,7 +7,7 @@
 
 extern int* gSimpleStartStatus_ov031_02290c48;
 
-extern "C" int func_ov031_02222adc(void* arg0);
+extern "C" int CopySimpleStartResult_ov031_02222adc(void* resultBytes);
 extern "C" void func_020c9be0(void);
 
 // USA: GetSimpleStartProgress_ov031_02227bc8
@@ -25,7 +25,7 @@ extern "C" ARM int GetSimpleStartProgress_ov031_02227bc8(void) {
 		case 4:
 			return 2;
 		case 6: {
-			int copyResult = func_ov031_02222adc(resultBytes);
+			int copyResult = CopySimpleStartResult_ov031_02222adc(resultBytes);
 			if (copyResult != 1) {
 				func_020c9be0();
 			}

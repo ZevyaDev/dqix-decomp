@@ -116,7 +116,7 @@ extern "C" void func_ov000_02168644(char*, int);
 extern "C" void func_02039894(unsigned char*);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
+extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
 extern "C" void SendBattleState_ov017_021cdf80(char*, unsigned char);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
@@ -247,7 +247,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             for (i = 0; i < 8; i++) {
                 GameObject* enemy = gameState->GetCombatantByIndex(i + 0xc0);
                 if (enemy && enemy->obj3D_.IsVisible() && !IsDead_02010088((Struct_02010088*)enemy) &&
-                    !func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
+                    !HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                     livingEnemyMask |= 1 << i;
                 }
             }

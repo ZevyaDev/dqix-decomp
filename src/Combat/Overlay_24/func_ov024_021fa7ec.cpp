@@ -160,13 +160,13 @@ extern "C" int HasIceBarrier_ov024_021fb448(Struct_ov024_021fa7ec_6*);
 struct Struct_ov024_021fa7ec_7;
 extern "C" int func_ov024_021fb460(Struct_ov024_021fa7ec_7*);
 struct Struct_ov024_021fa7ec_8;
-extern "C" int func_ov024_021fb478(Struct_ov024_021fa7ec_8*);
-extern "C" float func_020748d0(int arg0);
-extern "C" float func_020748a8(int arg0);
+extern "C" int HasBreathResistanceBuff_ov024_021fb478(Struct_ov024_021fa7ec_8*);
+extern "C" float GetSpellResistanceMultiplier_020748d0(int spellResistanceBuff);
+extern "C" float GetBreathResistanceMultiplier_020748a8(int breathResistanceBuff);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
 extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
-extern "C" int func_020851d8(unsigned char* arg0);
+extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char* memberData);
 extern "C" int func_02085128(unsigned char* arg0);
 
 struct Struct_ov024_021fefa0 { float chainMultipliers_0_[4]; };
@@ -349,11 +349,11 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     }
     if (action->flags_10_ & 1) {
         if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->effect_18_5_ != 2) {
-            damageMultiplier = damageMultiplier * func_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
+            damageMultiplier = damageMultiplier * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
         }
     }
-    if ((action->flags_10_ & 4) && func_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
-        damageMultiplier = damageMultiplier * func_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
+    if ((action->flags_10_ & 4) && HasBreathResistanceBuff_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
+        damageMultiplier = damageMultiplier * GetBreathResistanceMultiplier_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
     }
     if (action->flags_10_ & 0x10) {
         if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
@@ -394,7 +394,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if ((action->flags_10_ & 0x40000) && func_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+    if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
         averageDamage = 1.0f;
         minimumDamage = averageDamage;
     }
@@ -413,7 +413,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         if (action->id_4_0_ != 0x40 && action->id_4_0_ != 0x7e && action->id_4_0_ != 0x82) {
             averageDamage = 1.0f;
             minimumDamage = 0.4f;
-            if ((action->flags_10_ & 0x40000) && func_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+            if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
                 minimumDamage = 1.0f;
             }
             if ((action->flags_10_ & 0x40000) && func_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {

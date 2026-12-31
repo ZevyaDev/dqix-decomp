@@ -8,11 +8,11 @@ enum { Enum_ov017_021d2b24_32608 = 0x7f60, Enum_ov017_021d2b24_1844 = 0x734, Enu
 #include "GameState/GameState.h"
 
 struct Struct_ov017_021c3e18 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
-extern "C" void func_ov017_021c3f68(struct Struct_ov017_021c3e18* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_ov017_021c3f68(struct Struct_ov017_021c3e18* vec, int x, int y, int z);
 extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 struct Struct_02040774_2;
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
     GameState* var1 = GameState::GetInstance();
 
     if (arg1->objectIndex_4_ == 0xce) {
-        func_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)var1 + Enum_ov017_021d2b24_32608), arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
+        SetVector3iComponents_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)var1 + Enum_ov017_021d2b24_32608), arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
     }
 
     GameObject* var2 = var1->GetPartyMemberByIndex(arg1->objectIndex_4_);
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
 
     if (arg1->unknown_5_ != 0) {
         struct Struct_ov017_021c3e18 var5;
-        func_ov017_021c3f68(&var5, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
+        SetVector3iComponents_ov017_021c3f68(&var5, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
         *(Vector3i*)((int*)((char*)var2 + 0xd4)) = *(Vector3i const*)((int*)&var5);
         *(unsigned char*)((char*)var2 + 0xe0) |= 0x20;
     }

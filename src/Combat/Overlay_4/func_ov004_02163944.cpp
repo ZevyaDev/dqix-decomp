@@ -35,9 +35,9 @@ extern "C" int LoadTreasureMapLanguageData_020a3844(SafeAllocator*);
 extern "C" void func_ov004_0216342c(void*);
 extern "C" bool GetTreasureMaps_020ac760(void*);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
-extern "C" void func_ov004_02163530(void*);
+extern "C" void UpdateTreasureMapPageCount_ov004_02163530(void*);
 extern "C" void SortTreasureMaps_ov004_02163c40(void*);
-extern "C" bool func_ov004_021635d0(int*, int*);
+extern "C" bool FindInitialTreasureMapPageAndRow_ov004_021635d0(int*, int*);
 extern "C" void InitNounTable_020e526c(void*);
 extern "C" void LoadNounTable_020e5604(void*, SafeAllocator*, void*, unsigned int);
 extern "C" Struct_ov004_02163944_3* GetZone3D_02012fe4();
@@ -70,11 +70,11 @@ extern "C" ARM int OpenTreasureMapScreen_ov004_02163944(void* menu) {
         gTreasureMapScreen_ov004_02171010.pScreen_0_->mapCount_18f4_ = treasureMaps.mapCount_0_;
         for (int i = 0; i < 99; i++) VectorizedInvertedMemcpy(&treasureMaps.maps_2_[i], &gTreasureMapScreen_ov004_02171010.pScreen_0_->maps_0_[i], 0x1c);
     }
-    func_ov004_02163530(menu);
+    UpdateTreasureMapPageCount_ov004_02163530(menu);
     SortTreasureMaps_ov004_02163c40(menu);
     int page = 0;
     int row = 0;
-    if (!func_ov004_021635d0(&page, &row)) { page = 0; row = 0; }
+    if (!FindInitialTreasureMapPageAndRow_ov004_021635d0(&page, &row)) { page = 0; row = 0; }
     for (int i = 0; i < 8; i++) {
         ExportDetailedTreasureMapData(&gTreasureMapScreen_ov004_02171010.pScreen_0_->maps_0_[i + page * 8], &gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i], true, 0);
     }

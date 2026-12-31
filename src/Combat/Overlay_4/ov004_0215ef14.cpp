@@ -605,7 +605,7 @@ extern "C" void SetCameraEye_0202e5c0(struct Struct_ov004_0215f770_4* camera, in
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
-extern "C" void func_ov004_0215ee90(void* arg0);
+extern "C" void ClearLearnedSkillLists_ov004_0215ee90(void* skillLists);
 extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void* menu);
 extern "C" void LoadPartyMemberColors_020dc7e8(unsigned int destination, int partyMemberIndex);
 
@@ -681,7 +681,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
         }
     }
 
-    func_ov004_0215ee90(data_ov004_02170b90);
+    ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
     for (int i = 0; i < 4; i++) {
         data_ov004_02170818[i] = -1;
         data_ov004_02170814[i] = 0;

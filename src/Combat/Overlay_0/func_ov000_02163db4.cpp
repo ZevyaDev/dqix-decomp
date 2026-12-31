@@ -31,7 +31,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int func_ov000_02160fd4(void*, int);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
-extern "C" void func_ov017_021c8b78(unsigned short);
+extern "C" void SendBattleAbort_ov017_021c8b78(unsigned short);
 extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
@@ -99,7 +99,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, departedMemberIndex & 0xff)) {
         if (battleSetup->ownerObjectIndex_2a_ == departedMemberIndex) {
             SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
-            func_ov017_021c8b78(battleSetup->fieldMonsterId_8_);
+            SendBattleAbort_ov017_021c8b78(battleSetup->fieldMonsterId_8_);
         }
         inline_ov000_02163db4((unsigned char*)battleSetup, departedMemberIndex);
     }

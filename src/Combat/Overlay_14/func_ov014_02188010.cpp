@@ -103,7 +103,7 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLay
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsDefeatedMonsterListCancelPressed_ov014_02186ff0(char*);
-extern "C" Struct_020a95a4_5* func_ov014_02187450(Struct_ov014_02187450*, Struct_ov014_02187450_2*);
+extern "C" Struct_020a95a4_5* GetMonsterListEntry_ov014_02187450(Struct_ov014_02187450*, Struct_ov014_02187450_2*);
 extern "C" void func_ov014_02184f10(Struct_ov014_02184f10*, int, int);
 extern "C" void PlayNextMonsterAnimation_ov014_02184e3c(unsigned char*);
 
@@ -114,7 +114,7 @@ void func_ov014_0218854c(Struct_ov014_02186bc8* arg0);
 void func_ov014_021885bc(Struct_ov014_02186bc8* arg0);
 Struct_ov014_02184f78* func_ov014_021873a0(Struct_ov014_02186bc8* arg0);
 void func_ov014_02184f78(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3);
-bool func_ov014_02187074(Struct_ov014_02186bc8* arg0);
+bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
 bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_02184dcc(Struct_ov014_02186bc8* arg0);
@@ -123,7 +123,7 @@ void SwitchMonsterPageToEmblem_ov014_02184d08(Struct_ov014_02186bc8* monsterPage
 
 static inline Struct_020a95a4_5* inline_ov014_02188010(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1)
 {
-    return func_ov014_02187450((Struct_ov014_02187450*)arg0, (Struct_ov014_02187450_2*)arg1);
+    return GetMonsterListEntry_ov014_02187450((Struct_ov014_02187450*)arg0, (Struct_ov014_02187450_2*)arg1);
 }
 
 static inline void inline_ov014_02188010_2(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2)
@@ -157,7 +157,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
     else if (defeatedMonsterList->stateStep_17b_ == 1)
     {
         defeatedMonsterList->pCursorTextId_d0_ = &defeatedMonsterList->nameCursorTextId_176_;
-        if (func_ov014_02187074(defeatedMonsterList))
+        if (UpdateMonsterListSortToggle_ov014_02187074(defeatedMonsterList))
         {
             if (defeatedMonsterList->previousCursorTextId_178_ < 0)
             {

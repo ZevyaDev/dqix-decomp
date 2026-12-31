@@ -129,7 +129,7 @@ extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix* position, int facing, Vector3fix* targetPosition);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02196430_8* gameResources, Struct_ov017_02196430_4* candidate);
 extern "C" int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1);
-extern "C" int func_020795cc(unsigned char* arg0);
+extern "C" int GetFieldMonsterSummonerIndex_020795cc(unsigned char* monster);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject* other, int margin);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
@@ -269,7 +269,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
                 }
 #endif
                 if (!((unsigned char)(monster->monsterFlags_17d_ & 8) &&
-                      IsInParty_02086ef0(party, func_020795cc((unsigned char*)monster)))) {
+                      IsInParty_02086ef0(party, GetFieldMonsterSummonerIndex_020795cc((unsigned char*)monster)))) {
                     if (isSpawningMonster != 0) {
                         continue;
                     }
@@ -308,7 +308,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
                 continue;
             }
             if (isJoiningBattle == 0 && (monster->monsterFlags_17d_ & 8)) {
-                if (!IsInParty_02086ef0(party, func_020795cc((unsigned char*)monster))) {
+                if (!IsInParty_02086ef0(party, GetFieldMonsterSummonerIndex_020795cc((unsigned char*)monster))) {
                     continue;
                 }
             }

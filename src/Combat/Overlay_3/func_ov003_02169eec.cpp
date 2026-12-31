@@ -46,7 +46,7 @@ extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTouchMenuCursor_0205bc2c(Struct_0205bc2c*, int);
 extern "C" int GetTouchedMenuCursorIndex_0205bd04(MenuCursor_0205bd04* cursor);
 extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
-extern "C" void func_ov003_02169658(void* arg0);
+extern "C" void ResetBankAmountArrows_ov003_02169658(void* bank);
 extern "C" void ResetTouchMenuCursorInput_0205bc10(Struct_0205bc10* cursor);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void func_ov003_021694b8(void* arg0, int arg1);
@@ -258,7 +258,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
                             } else {
                                 bank->cursorChange_4ea_ = 3;
                             }
-                            func_ov003_02169658(bank);
+                            ResetBankAmountArrows_ov003_02169658(bank);
                             ResetTouchMenuCursorInput_0205bc10((Struct_0205bc10*)bank->arrowTouchCursor_53c_);
                         }
                     }

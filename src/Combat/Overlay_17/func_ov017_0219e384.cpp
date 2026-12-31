@@ -410,7 +410,7 @@ extern "C" void SendDayTimer_ov017_021cdaa0(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
 extern "C" void* GetMessageWindow_020421a0(void);
-extern "C" void func_ov017_021a7a74(void* arg0, struct Struct_ov017_0219e384_7* arg1);
+extern "C" void QueueBattleRequestTask_ov017_021a7a74(void* gameResources, struct Struct_ov017_0219e384_7* battleRequest);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" void UpdateShipPlacement_020a72ac(void* zone, unsigned char arg1);
 extern "C" void* GetNoticeQueue_020936f8(void);
@@ -1079,7 +1079,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			var18.battleRequest_24_.unknown_14_ = 1;
 			var18.battleRequest_24_.timeOfDayIndex_12_ = lightingManager[0x26];
 			SetTreasureMapBossFlags_ov017_021b6e70(&var18.battleRequest_24_, -1);
-			func_ov017_021a7a74(gameResources, &var18.battleRequest_24_);
+			QueueBattleRequestTask_ov017_021a7a74(gameResources, &var18.battleRequest_24_);
 		} else if (zoneEntry->unknown_63_ != 0) {
 			int i;
 			int monsterIndex;
@@ -1138,7 +1138,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 							var18.monsterBattleRequest_c_.monsterIndex_2_ = monsterIndex;
 							SetTreasureMapBossFlags_ov017_021b6e70(&var18.monsterBattleRequest_c_, monsterIndex);
 							var18.monsterBattleRequest_c_.timeOfDayIndex_12_ = lightingManager[0x26];
-							func_ov017_021a7a74(gameResources, &var18.monsterBattleRequest_c_);
+							QueueBattleRequestTask_ov017_021a7a74(gameResources, &var18.monsterBattleRequest_c_);
 						}
 					}
 				}

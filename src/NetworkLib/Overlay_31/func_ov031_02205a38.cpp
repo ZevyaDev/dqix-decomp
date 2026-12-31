@@ -16,7 +16,7 @@ extern "C" int func_ov031_02205ef8(Struct_ov031_02205a38* arg0, int arg1, int ar
 extern "C" int func_ov031_02205e60(Struct_ov031_02205a38* arg0);
 
 struct Struct_ov031_02205a38_3;
-extern "C" int func_ov031_02205ad4(Struct_ov031_02205a38_3* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int ReceiveTCPSocketData_ov031_02205ad4(Struct_ov031_02205a38_3* socket, int buffer, int bufferSize, int outRemotePort, int outRemoteIPAddress, int isBlocking);
 
 // USA: func_ov031_02205a38
 extern "C" ARM int func_ov031_02205a38(Struct_ov031_02205a38* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov031_02205a38(Struct_ov031_02205a38* arg0, int arg1, in
 	if (arg0->socketType_73_ == 1) {
 		var3 = func_ov031_02205ef8(arg0, arg1, arg2, arg3, arg4, arg5);
 	} else {
-		var3 = func_ov031_02205ad4((Struct_ov031_02205a38_3*)arg0, arg1, arg2, arg3, arg4, arg5);
+		var3 = ReceiveTCPSocketData_ov031_02205ad4((Struct_ov031_02205a38_3*)arg0, arg1, arg2, arg3, arg4, arg5);
 		if (var3 >= 0) {
 			func_ov031_02205e60(arg0);
 		}

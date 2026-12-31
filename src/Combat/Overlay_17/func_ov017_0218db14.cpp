@@ -8,26 +8,26 @@ struct Struct_ov017_0218db14 {
 #else
     unsigned char unknown1_0_[0x4438];
 #endif
-    Vector3fix unknown_4438_;
+    Vector3fix inputDirection_4438_;
 };
 
-// USA: func_ov017_0218db14
-extern "C" ARM int func_ov017_0218db14(struct Struct_ov017_0218db14* arg0, const Vector3fix* arg1, int arg2, int arg3, unsigned char arg4) {
-    GameObject* var0 = GameState::GetInstance()->GetUnknownGameObject();
-    if (var0 == NULL) {
+// USA: ScaleLeaderSpeedByInputDotProduct_ov017_0218db14
+extern "C" ARM int ScaleLeaderSpeedByInputDotProduct_ov017_0218db14(struct Struct_ov017_0218db14* gameResources, const Vector3fix* direction, int speedScale, int dotThreshold, unsigned char isInputIgnored) {
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    if (currentLeader == NULL) {
         return 0;
     }
-    short* var1 = (short*)((char*)var0 + 0xb2);
-    int var2 = *var1;
-    var2 = (int)(((long long)var2 * arg2 + 0x800) >> 12);
-    if (arg4) {
-        *var1 = var2;
+    short* moveSpeed = (short*)((char*)currentLeader + 0xb2);
+    int scaledSpeed = *moveSpeed;
+    scaledSpeed = (int)(((long long)scaledSpeed * speedScale + 0x800) >> 12);
+    if (isInputIgnored) {
+        *moveSpeed = scaledSpeed;
         return 1;
     }
-    Vector3fix var3;
-    Vector3fix_Normalize(arg1, &var3);
-    if (Vector3fix_InnerProduct(&var3, &arg0->unknown_4438_) <= arg3) {
-        *var1 = var2;
+    Vector3fix unitDirection;
+    Vector3fix_Normalize(direction, &unitDirection);
+    if (Vector3fix_InnerProduct(&unitDirection, &gameResources->inputDirection_4438_) <= dotThreshold) {
+        *moveSpeed = scaledSpeed;
         return 1;
     }
     return 0;

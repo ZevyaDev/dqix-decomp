@@ -4,7 +4,7 @@
 
 extern "C" int CanBeEnvenomated_02088540(unsigned char* stats);
 struct Struct_020885e0;
-extern "C" int func_020885e0(struct Struct_020885e0* arg0);
+extern "C" int CanBePoisoned_020885e0(struct Struct_020885e0* stats);
 struct Struct_ov024_021dbaf4_4;
 extern "C" int SelectPoisonMessage_ov024_021e939c(struct Struct_ov024_021dbaf4_4* actionRunner, int targetIndex, int isEnvenom, int isApplied);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
@@ -34,7 +34,7 @@ extern "C" ARM void* func_ov024_021dbaf4(struct Struct_ov024_021dbaf4* arg0, int
 			var2 = var1;
 		}
 	} else {
-		if (func_020885e0((struct Struct_020885e0*)var0->currentStats_) && arg6) {
+		if (CanBePoisoned_020885e0((struct Struct_020885e0*)var0->currentStats_) && arg6) {
 			var1 = 1;
 		}
 	}

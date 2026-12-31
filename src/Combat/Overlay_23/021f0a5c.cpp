@@ -106,7 +106,7 @@ extern "C" void SetLevelStats_02083cbc(Struct_ov000_0215d63c_2*, Struct_ov023_02
 extern "C" void CalculatePartyMemberStats_02083e28(Struct_ov000_0215d63c_2*, int);
 extern "C" unsigned char LearnVocationSpellsAboveLevel_0209aa54(void*, GameObject*, unsigned char*, int);
 struct Struct_ov023_021edf54;
-extern "C" int func_ov023_021eea98(Struct_ov023_021edf54*);
+extern "C" int GetCurrentVocationExperience_ov023_021eea98(Struct_ov023_021edf54*);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
 extern "C" void CloseResultPanel_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
@@ -126,7 +126,7 @@ extern "C" void func_ov017_021ce704(int);
 extern "C" void func_ov017_021cc730(int, int, int, int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
-extern "C" int func_ov023_021f5228(int);
+extern "C" int HasAllocatableSkill_ov023_021f5228(int);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int IsJinglePlaying_0209ca2c(void*);
@@ -201,7 +201,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
                 if (inline_ov023_021f0a5c(experienceMemberData) >= 99) {
                     unsigned int cappedExperience = battleScene->levelEntries_5770_[loadedMemberIndex].requestedLevelEntry_0_.requiredExperience_0_;
                     if (hasLevelUp) cappedExperience = battleScene->levelEntries_5770_[loadedMemberIndex].reachedLevelEntry_14_.requiredExperience_0_;
-                    if (cappedExperience != 0 && cappedExperience <= func_ov023_021eea98((Struct_ov023_021edf54*)experienceMember)) {
+                    if (cappedExperience != 0 && cappedExperience <= GetCurrentVocationExperience_ov023_021eea98((Struct_ov023_021edf54*)experienceMember)) {
                         if (experienceMemberData) experienceMemberData->experience_138_[experienceMemberData->vocation_950_] = cappedExperience;
                         record->experience_4_ = cappedExperience;
                     }
@@ -325,7 +325,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
                 phaseState->nextPhase_e5_ = 10;
             } else if (skillPointGains->skillPoints_4_7_) {
                 phaseState->nextPhase_e5_ = 12;
-            } else if (remainingSkillPoints && func_ov023_021f5228(nextPhaseMemberIndex)) {
+            } else if (remainingSkillPoints && HasAllocatableSkill_ov023_021f5228(nextPhaseMemberIndex)) {
                 phaseState->nextPhase_e5_ = 8;
                 void* flagManager = func_0205ec34();
                 if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119c)) messageWindow->hasNextPageMarker_19ca_ = 0;

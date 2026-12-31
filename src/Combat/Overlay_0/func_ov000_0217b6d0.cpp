@@ -14,7 +14,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8* windowManager, int isVisible, int windowId);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
-extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
+extern "C" int IsPanelAbilityUsable_ov000_0217c4e8(void* panel, int abilityIndex);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void ChoosePanelAbility_ov000_021716d0(void* panel);
 extern "C" void* func_02053c6c(unsigned char* gameObject);
@@ -110,7 +110,7 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
     int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
     bool isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
     if (isConfirmed || panel->isTargetListReopening_444_ != 0) {
-        if (!func_ov000_0217c4e8(panel, abilityIndex)) {
+        if (!IsPanelAbilityUsable_ov000_0217c4e8(panel, abilityIndex)) {
             return panel->windowStack_10_[panel->windowStackTop_18_];
         }
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x23);
@@ -157,7 +157,7 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
     int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
     int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
     if (isConfirmed || panel->isTargetListReopening_444_ != 0) {
-        if (!func_ov000_0217c4e8(panel, abilityIndex)) {
+        if (!IsPanelAbilityUsable_ov000_0217c4e8(panel, abilityIndex)) {
             return panel->windowStack_10_[panel->windowStackTop_18_];
         }
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x23);

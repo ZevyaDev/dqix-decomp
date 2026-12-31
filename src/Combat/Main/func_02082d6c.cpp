@@ -79,7 +79,7 @@ struct PartyMemberData_02082d6c {
 };
 
 extern "C" void InitPartyMemberData_02082828(struct PartyMemberData_02082d6c*);
-extern "C" void func_02082fc4(void*, void*);
+extern "C" void LoadPartyMemberLevelStats_02082fc4(void*, void*);
 extern "C" void CopySeedBonus_02082fa8(struct Struct_02082fa8*, struct Struct_02082fa8*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_02042764(void*, void*, int);
@@ -99,7 +99,7 @@ extern "C" ARM void BuildPartyMemberData_02082d6c(struct PartyMemberData_02082d6
         memberData->revocationCounts_186_[i] = pattyMember->revocationCounts_f_[i];
         memberData->experience_138_[i] = pattyMember->experience_1c_[i];
     }
-    func_02082fc4(memberData, NULL);
+    LoadPartyMemberLevelStats_02082fc4(memberData, NULL);
     for (int i = 0; i < 13; i++) {
         CopySeedBonus_02082fa8(&memberData->seedBonuses_850_[i], &pattyMember->seedBonuses_58_[i]);
     }

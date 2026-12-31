@@ -5,7 +5,7 @@ struct Struct_ov031_02209b58 { unsigned char unknown_0_[0xc]; Struct_ov031_02209
 struct Struct_ov031_02209b58_2 { unsigned char contentType_0_; unsigned char helloLength_1_; unsigned char unknown_2_; unsigned char lengthHigh_3_; unsigned char lengthLow_4_; };
 
 extern "C" int GetReceivedTCPBytes_ov031_02203500(unsigned int*, void*);
-extern "C" int func_ov031_02209840(void*, int, void*);
+extern "C" int ReceiveExactTCPBytes_ov031_02209840(void*, int, void*);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*, int, int);
 extern "C" void RemoveReceivedBytesAndAcknowledge_ov031_022035e0(int, Struct_ov031_02209b58*);
 extern "C" void func_ov031_02208ab0(Struct_ov031_02209b58_3*, void*);
@@ -29,7 +29,7 @@ extern "C" ARM int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_02209b
             RemoveReceivedBytesAndAcknowledge_ov031_022035e0(2, connection);
             unsigned char* helloMessage = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(length);
             if (!helloMessage) { sslConnection->sslState_455_ = 9; return sslConnection->sslState_455_; }
-            if (func_ov031_02209840(helloMessage, length, connection) != 0 || helloMessage[0] != 1) {
+            if (ReceiveExactTCPBytes_ov031_02209840(helloMessage, length, connection) != 0 || helloMessage[0] != 1) {
                 sslConnection->sslState_455_ = 9;
             } else {
                 func_ov031_02208ab0(sslConnection, helloMessage + 1);
@@ -42,7 +42,7 @@ extern "C" ARM int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_02209b
         if (length > 0x4805) { sslConnection->sslState_455_ = 9; return sslConnection->sslState_455_; }
         void* record = gIPStackAllocateFunction_ov031_0224c994(length);
         if (!record) { sslConnection->sslState_455_ = 9; return sslConnection->sslState_455_; }
-        if (func_ov031_02209840(record, length, connection) != 0) {
+        if (ReceiveExactTCPBytes_ov031_02209840(record, length, connection) != 0) {
             gIPStackFreeFunction_ov031_0224c9c0(record);
             sslConnection->sslState_455_ = 9;
             return sslConnection->sslState_455_;

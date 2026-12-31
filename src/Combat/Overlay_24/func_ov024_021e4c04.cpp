@@ -88,7 +88,7 @@ extern "C" int HasAlmaMater_ov024_021e47dc(Struct_ov024_021e4604*);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" void LowerTensionStage_02087704(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
-extern "C" int func_02088840(unsigned char*);
+extern "C" int CanBeDazzled_02088840(unsigned char*);
 extern "C" int CanBePutToSleep_0208830c(unsigned char*);
 extern "C" int CanBeConfused_020883ac(unsigned char*);
 extern "C" int CanBeEnvenomated_02088540(unsigned char*);
@@ -118,7 +118,7 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void*, void*, int);
 extern "C" int HasEnemyTrait_ov000_02156068(void*, int, int, int);
 extern "C" void ApplyDamage_ov000_0215a004(void*, int, int, int, void*, Struct_ov024_021e4c04_6*, int, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, unsigned long long, int);
-extern "C" int func_ov024_021e9198(Struct_ov024_021e4c04_5*, int, int, int);
+extern "C" int SelectDazzleMessage_ov024_021e9198(Struct_ov024_021e4c04_5*, int, int, int);
 extern "C" int ChangeAttackBuff_020877c0(void*, int);
 extern "C" int ChangeDefenseBuff_020878b4(void*, int);
 extern "C" int func_ov024_021e94c4(Struct_ov024_021e4c04_5*, int, Struct_ov024_021e4c04_6*, int, signed char, unsigned char, unsigned char);
@@ -173,10 +173,10 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (func_02085644(member->pPartyMemberData_150_)
-            && func_02088840((unsigned char*)combatant->currentStats_)
+            && CanBeDazzled_02088840((unsigned char*)combatant->currentStats_)
             && (int)inline_ov000_0215a908_5(combatant)->dazzleSusceptibility_46_ > 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 20.0f)) {
-                int dazzleMessageId = func_ov024_021e9198(actionRunner, targetIndex, 1, 1);
+                int dazzleMessageId = SelectDazzleMessage_ov024_021e9198(actionRunner, targetIndex, 1, 1);
                 if (!dazzleMessageId) dazzleMessageId = 0x25;
                 AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, dazzleMessageId);
                 isEffectApplied = 1;

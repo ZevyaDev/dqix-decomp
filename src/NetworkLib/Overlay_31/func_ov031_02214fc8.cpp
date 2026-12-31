@@ -2,8 +2,8 @@
 
 extern "C" int SelectAccessPointCandidates_ov031_02214520(int candidateSet);
 extern "C" int func_ov031_02215150(char* arg0);
-extern "C" int func_ov031_02214d38(char* arg0);
-extern "C" void func_ov031_02214b64(int arg0);
+extern "C" int RestartAccessPointSearch_ov031_02214d38(char* connectionData);
+extern "C" void StartAccessPointSearchStep_ov031_02214b64(int searchStep);
 
 // USA: StartNextAccessPointSearch_ov031_02214fc8
 extern "C" ARM int StartNextAccessPointSearch_ov031_02214fc8(char* connectionData, int searchStep) {
@@ -21,7 +21,7 @@ extern "C" ARM int StartNextAccessPointSearch_ov031_02214fc8(char* connectionDat
 			if (repeatCount >= 1) {
 				searchStep = 6;
 			} else {
-				searchStep = func_ov031_02214d38(connectionData);
+				searchStep = RestartAccessPointSearch_ov031_02214d38(connectionData);
 			}
 		}
 		break;
@@ -34,12 +34,12 @@ extern "C" ARM int StartNextAccessPointSearch_ov031_02214fc8(char* connectionDat
 		if (repeatCount >= 1) {
 			searchStep = 6;
 		} else {
-			searchStep = func_ov031_02214d38(connectionData);
+			searchStep = RestartAccessPointSearch_ov031_02214d38(connectionData);
 		}
 		break;
 	}
 	}
 
-	func_ov031_02214b64(searchStep);
+	StartAccessPointSearchStep_ov031_02214b64(searchStep);
 	return searchStep;
 }

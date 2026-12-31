@@ -25,7 +25,7 @@ struct Struct_02070b6c_3;
 struct Struct_02070b6c_4;
 struct Struct_02070b6c_5;
 struct Struct_020709c8;
-extern "C" int func_02070af4(Struct_02070a30*);
+extern "C" int GetMonsterBattleDataEntriesSize_02070af4(Struct_02070a30*);
 extern "C" int func_02070b0c(Struct_02070b0c*, void (*)(Struct_02070b0c*, Struct_02070b0c_2*));
 extern "C" Struct_02070b6c_4* func_02070e60(Struct_02070b6c_3*, int, int (*)(Struct_02070b6c_4*));
 extern "C" Struct_02070b6c_5* func_02070ee0(Struct_02070b6c_5*, Struct_02070b6c_5*);
@@ -41,7 +41,7 @@ extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* tabl
     if (fileData) {
         memcpy(&fileTable, fileData, 4);
         fileTable.pEntries_4_ = (Struct_02070b6c*)((char*)fileData + 4);
-        fileTable.unknown_8_ = (char*)fileData + (func_02070af4((Struct_02070a30*)&fileTable) + 4);
+        fileTable.unknown_8_ = (char*)fileData + (GetMonsterBattleDataEntriesSize_02070af4((Struct_02070a30*)&fileTable) + 4);
         if (!fileTable.isResolved_3_7_) {
             func_02070b0c((Struct_02070b0c*)&fileTable, 0);
             fileTable.isResolved_3_7_ = 1;

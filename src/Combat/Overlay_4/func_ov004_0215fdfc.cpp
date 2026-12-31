@@ -13,7 +13,7 @@ struct MenuWindow_ov004_0215fdfc;
 extern "C" void RedrawMenuWindow_ov023_021f809c(struct MenuWindow_ov004_0215fdfc*, void*);
 extern "C" void func_ov023_021fc71c(void*, int, int);
 extern "C" void LoadPartyMemberColors_020dc7e8(int, int);
-extern "C" void func_ov004_0215ee90(void*);
+extern "C" void ClearLearnedSkillLists_ov004_0215ee90(void*);
 extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void*);
 extern "C" void UpdateAttributesEquipment_ov004_0215e5fc(void*, int);
 extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
@@ -230,7 +230,7 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
 #endif
     }
     data_ov004_021707e8.currentVocationSlot_3_ = data_ov004_021707e8.vocationSlot_8_;
-    func_ov004_0215ee90(data_ov004_02170b90);
+    ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
     data_ov004_021707e8.attributePageCount_9_ = 0;
     data_ov004_021707e8.spellPageCount_5_ = 0;
 #if defined(jpn)

@@ -21,7 +21,7 @@
 struct Struct_02072e34 {
     int unknown_0_[11];
 };
-extern "C" void func_02072e34(int arg0, struct Struct_02072e34* arg1);
+extern "C" void GetPartyMemberPartObjectIndices_02072e34(int memberIndex, struct Struct_02072e34* partObjectIndices);
 
 struct TextureVRAMArea_0203d028;
 extern "C" void ApplyPartyMemberPartColors_020730e0(int memberIndex, int partIndex);
@@ -140,7 +140,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
     struct Struct_ov017_021b3e14_3* member = (struct Struct_ov017_021b3e14_3*)gameState->GetPartyMemberByIndex(task->memberIndex_8_);
     modelMemory = member->pModelMemory_154_;
     struct Struct_02072e34 partObjectIndices;
-    func_02072e34(task->memberIndex_8_, &partObjectIndices);
+    GetPartyMemberPartObjectIndices_02072e34(task->memberIndex_8_, &partObjectIndices);
 
     isAllLoaded = 1;
     for (i = 0; i < 11; i++) {

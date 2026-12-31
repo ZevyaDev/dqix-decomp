@@ -2,14 +2,14 @@
 
 struct Struct_0206f7f4 {
     int unknown_0_;
-    int unknown_4_;
-    short unknown_8_[1];
+    int tagCount_4_;
+    short tagValues_8_[1];
 };
 
-// USA: func_0206f7f4
-extern "C" ARM int func_0206f7f4(struct Struct_0206f7f4 *arg0, int arg1) {
-    if (arg1 < 0 || arg0->unknown_4_ <= arg1) {
+// USA: GetFacilityTagValue_0206f7f4
+extern "C" ARM int GetFacilityTagValue_0206f7f4(struct Struct_0206f7f4 *facilityTags, int tagIndex) {
+    if (tagIndex < 0 || facilityTags->tagCount_4_ <= tagIndex) {
         return -1;
     }
-    return arg0->unknown_8_[arg1];
+    return facilityTags->tagValues_8_[tagIndex];
 }

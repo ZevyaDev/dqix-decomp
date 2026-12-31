@@ -110,8 +110,8 @@ struct ScriptValue_ov001_0215f344 {
 };
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(ScriptValue_ov001_0215f344*);
 extern "C" void SetBG3Control_ov001_02162678(int, int, int, int);
-extern "C" void func_ov001_0215e758(int, int, int, int, int);
-extern "C" void func_ov001_0215e78c(int, int, int, int, int);
+extern "C" void SetBG0SubControl_ov001_0215e758(int, int, int, int, int);
+extern "C" void SetBG1SubControl_ov001_0215e78c(int, int, int, int, int);
 extern "C" void SetBG3SubControl_ov001_021628d4(int, int, int, int);
 
 // USA: func_ov001_02162a90
@@ -172,8 +172,8 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
         var5 = data_ov001_021658b8.savedSubBGControls_4a8_[1];
         var6 = data_ov001_021658b8.savedSubBGControls_4a8_[2];
         var7 = data_ov001_021658b8.savedSubBGControls_4a8_[3];
-        func_ov001_0215e758(var4.unknown1_0_.unknown_1_6_, var4.unknown1_0_.unknown_0_7_, var4.unknown1_0_.unknown_1_0_, var4.unknown1_0_.unknown_0_2_, var4.unknown1_0_.unknown_1_5_);
-        func_ov001_0215e78c(var5.unknown1_0_.unknown_1_6_, var5.unknown1_0_.unknown_0_7_, var5.unknown1_0_.unknown_1_0_, var5.unknown1_0_.unknown_0_2_, var5.unknown1_0_.unknown_1_5_);
+        SetBG0SubControl_ov001_0215e758(var4.unknown1_0_.unknown_1_6_, var4.unknown1_0_.unknown_0_7_, var4.unknown1_0_.unknown_1_0_, var4.unknown1_0_.unknown_0_2_, var4.unknown1_0_.unknown_1_5_);
+        SetBG1SubControl_ov001_0215e78c(var5.unknown1_0_.unknown_1_6_, var5.unknown1_0_.unknown_0_7_, var5.unknown1_0_.unknown_1_0_, var5.unknown1_0_.unknown_0_2_, var5.unknown1_0_.unknown_1_5_);
         {
             Enum_02000c9c_C var23 = (Enum_02000c9c_C)var6.unknown1_0_.unknown_0_2_;
             Enum_02000c9c_D var24 = (Enum_02000c9c_D)var6.unknown1_0_.unknown_1_0_;

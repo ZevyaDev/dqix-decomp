@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_022071b4(void* arg0);
+extern "C" int IsSocketAwaitingFree_ov031_022071b4(void* socket);
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int QueueSocketCommand_ov031_022051a8(void* queue, void* command);
 extern "C" void* CreateSocketCommand_ov031_02205134(void* handler, void* socket, int flags);
@@ -13,7 +13,7 @@ extern "C" ARM int StartSocketClose_ov031_02206900(void* socket) {
 	if ((int)socket <= 0) {
 		return ~0x1b;
 	}
-	if (func_ov031_022071b4(socket) != 0) {
+	if (IsSocketAwaitingFree_ov031_022071b4(socket) != 0) {
 		return ~0x19;
 	}
 	if (IsSocketInvalid_ov031_02207180(socket) != 0) {

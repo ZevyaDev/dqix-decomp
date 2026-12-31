@@ -8,7 +8,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov017_0218d5c8(unsigned char* arg0);
+extern "C" void UnloadMiniMedalEffect_ov017_0218d5c8(unsigned char* gameResources);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -28,7 +28,7 @@ struct Struct_ov017_021b5a30 {
 extern "C" ARM void EndPotOrBarrelLoot_ov017_021b5a30(struct Struct_ov017_021b5a30* task) {
 	int gameResources = ((int)GetGameResources());
 	if (task->isMiniMedal_54_ != 0 && gameResources != 0) {
-		func_ov017_0218d5c8((unsigned char*)gameResources);
+		UnloadMiniMedalEffect_ov017_0218d5c8((unsigned char*)gameResources);
 		task->isMiniMedal_54_ = 0;
 	}
 

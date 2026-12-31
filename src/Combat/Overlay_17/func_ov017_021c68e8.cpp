@@ -22,7 +22,7 @@ extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void func_ov000_02162b70(void* arg0, int arg1, unsigned char arg2);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" void func_ov000_02162c90(char* arg0, int arg1, int arg2);
+extern "C" void SetMemberInputDone_ov000_02162c90(char* battleScene, int memberIndex, int isInputDone);
 
 struct Struct_ov000_02162aac {
     unsigned char windowId_0_;
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
     if (var5) {
         func_ov000_02162aac(var2, arg1->memberIndex_6_, &var4);
     }
-    func_ov000_02162c90((char*)var2, (signed char)arg1->senderIndex_11_2_, arg1->unknown_11_0_ ? 1 : 0);
+    SetMemberInputDone_ov000_02162c90((char*)var2, (signed char)arg1->senderIndex_11_2_, arg1->unknown_11_0_ ? 1 : 0);
     if (arg1->unknown_11_1_) {
         func_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
     }

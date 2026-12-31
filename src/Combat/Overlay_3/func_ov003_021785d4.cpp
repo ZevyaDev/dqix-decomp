@@ -14,10 +14,10 @@ enum { Enum_ov003_021785d4_4088 = 0xff8 };
 
 
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
-extern "C" void func_ov003_02178548(void* arg0);
+extern "C" void UpdateShopBuyCursorItem_ov003_02178548(void* shop);
 extern "C" void ShowShopItemList_ov003_021767ec(void* shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
-extern "C" void func_ov003_02176ed4(void* arg0);
+extern "C" void UpdateShopOwnedCountWindow_ov003_02176ed4(void* shop);
 extern "C" void ShowShopMemberHeldCounts_ov003_02176f94(void* shop);
 
 // USA: func_ov003_021785d4
@@ -42,19 +42,19 @@ extern "C" ARM void func_ov003_021785d4(char* arg0) {
         void* var2 = *(void**)(arg0 + Enum_ov003_021785d4_2204);
         short var3 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, 3);
         *(short*)(*(void**)(arg0 + Enum_ov003_021785d4_4088)) = var3;
-        func_ov003_02178548(arg0);
+        UpdateShopBuyCursorItem_ov003_02178548(arg0);
         ShowShopItemList_ov003_021767ec(arg0);
         ShowShopEquipComparison_ov003_021769ec(arg0);
-        func_ov003_02176ed4(arg0);
+        UpdateShopOwnedCountWindow_ov003_02176ed4(arg0);
         ShowShopMemberHeldCounts_ov003_02176f94(arg0);
     }
 
-    func_ov003_02178548(arg0);
+    UpdateShopBuyCursorItem_ov003_02178548(arg0);
     if (*(short*)(arg0 + Enum_ov003_021785d4_4096) == *(short*)(*(void**)(arg0 + Enum_ov003_021785d4_4088))) {
         return;
     }
     ShowShopItemList_ov003_021767ec(arg0);
     ShowShopEquipComparison_ov003_021769ec(arg0);
-    func_ov003_02176ed4(arg0);
+    UpdateShopOwnedCountWindow_ov003_02176ed4(arg0);
     ShowShopMemberHeldCounts_ov003_02176f94(arg0);
 }

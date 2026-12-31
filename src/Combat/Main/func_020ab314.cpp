@@ -65,7 +65,7 @@ struct Struct_02011544;
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 extern const char gSaveFormatVersion_020f1bf0[];
 extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
-extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
+extern "C" int ReadSaveHeader_020a94f8(Struct_020a94f8_2*, int);
 extern "C" int LoadWifiSaveBlock_020ac864(int);
 extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 extern "C" int ComputeCRC32_01ff85b8(void*, int);
@@ -78,9 +78,9 @@ extern "C" int func_020a95a4(void*, void*);
 extern "C" int func_020a95a4(void*, void*, unsigned char*);
 #endif
 extern "C" int LoadStoryData_020a9a50(void*, void*, int);
-extern "C" void func_020a9af8(unsigned char*);
+extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
 extern "C" void func_020a9b2c(void*);
-extern "C" void func_020a9ba4(void*);
+extern "C" void RestoreDQVCNews_020a9ba4(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
 extern "C" void func_020a9d78(void*);
 extern "C" void func_020a9e30(void*);
@@ -102,7 +102,7 @@ extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuic
     VectorizedMemset(saveImage, 0, 0x8000);
     if (!ReadSaveMemory_02075910(0, saveImage, 0x10, 0)) isLoadSucceeded = 0;
     Struct_020a94f8_2 header;
-    if (!func_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
+    if (!ReadSaveHeader_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
     VectorizedInvertedMemcpy(&header, &saveImage->header_10_, 0x14);
     LoadWifiSaveBlock_020ac864(isQuickSave ? 1 : 0);
     VectorizedInvertedMemcpy(gameStateView->wifiSaveBlock_6380_, saveImage->wifiSaveBlock_24_, 0x54);
@@ -130,12 +130,12 @@ extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuic
     LoadStoryData_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
-    func_020a9af8(body->fieldItemSpotData_33c0_);
+    RestoreFieldItemSpots_020a9af8(body->fieldItemSpotData_33c0_);
     memcpy(gameStateView->monsterListEntries_75f0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->alchemyData_7ac0_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->records_7504_, body->records_3dd8_, 0xec);
     func_020a9b2c(body->questersRestData_3ec4_);
-    func_020a9ba4(body->messages_5a04_);
+    RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020ab314_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {

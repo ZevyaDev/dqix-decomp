@@ -65,7 +65,7 @@ struct Struct_ov004_0215883c_3;
 struct Struct_ov004_021583a8;
 struct Struct_ov004_021583a8_2;
 
-extern "C" void* func_ov004_0216ea38(void* arg0, int arg1);
+extern "C" void* FindMenuStringList_ov004_0216ea38(void* menu, int id);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -73,10 +73,10 @@ extern "C" Struct_ov004_0216ed9c_3* FindMenuObjectById_ov023_021f6880(void*, int
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" void SetMenuObjectSpriteIndex_ov023_021fb27c(void* object, unsigned short spriteIndex);
 extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
-extern "C" int func_ov017_021b1fd4(void* arg0);
+extern "C" int GetWirelessConnectionProgress_ov017_021b1fd4(void* wirelessTask);
 extern "C" void StartMenuObjectMove_ov023_021fa078(void* objectMover, void* menu, unsigned short objectId, Struct_ov004_0216ed9c_2* targetPosition, int maxSpeed, int acceleration);
-extern "C" unsigned char func_ov017_021b2024(Struct_ov004_021583a8_4* arg0);
-extern "C" unsigned char func_ov017_021b2038(Struct_ov004_021583a8_5* arg0);
+extern "C" unsigned char GetWirelessSessionState_ov017_021b2024(Struct_ov004_021583a8_4* wirelessTask);
+extern "C" unsigned char GetWirelessSessionStep_ov017_021b2038(Struct_ov004_021583a8_5* wirelessTask);
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
@@ -88,11 +88,11 @@ extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int ar
 enum { Enum_ov004_0216ed9c_2456 = 0x998, Enum_ov004_0216ed9c_2464 = 0x9a0, Enum_ov004_0216ed9c_92 = 0x5c, Enum_ov004_0216ed9c_2400 = 0x960 };
 #endif
 extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
-extern "C" unsigned char func_ov017_021b1fe8(Struct_ov004_021583a8* arg0);
+extern "C" unsigned char GetWirelessResultFlags_ov017_021b1fe8(Struct_ov004_021583a8* wirelessTask);
 extern "C" void* func_ov017_021b1fc0(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int WriteWifiSaveBlock_020ac7b4(int isSecondCopy);
-extern "C" int func_ov017_021b1ffc(Struct_ov004_021583a8_2* arg0);
+extern "C" int GetWirelessErrorCode_ov017_021b1ffc(Struct_ov004_021583a8_2* wirelessTask);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
 
@@ -107,7 +107,7 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
     char* gameResources = (char*)GetGameResources();
     void* taskQueue = *(void**)(gameResources + 0x3000 + Enum_ov004_0216ed9c_1788);
     char* wirelessTask = inline_ov004_0216ed9c(gameResources);
-    StringList_02072a68_2* stringList = (StringList_02072a68_2*)func_ov004_0216ea38(menu, 4);
+    StringList_02072a68_2* stringList = (StringList_02072a68_2*)FindMenuStringList_ov004_0216ea38(menu, 4);
     int messageWindow = GetMessageWindow_020421a0();
     unsigned char connectionStep = gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[0];
 
@@ -127,7 +127,7 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
             int i;
             Struct_ov004_0216ed9c_3* droppedObject;
             int objectId;
-            int connectionProgress = func_ov017_021b1fd4(wirelessTask) >> 12;
+            int connectionProgress = GetWirelessConnectionProgress_ov017_021b1fd4(wirelessTask) >> 12;
             int newObjectCount = connectionProgress - gAdventureLogUpload_ov004_02171048.pScreen_4_->placedObjectCount_48_;
             if (newObjectCount == 0) goto spawned;
 
@@ -168,8 +168,8 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
         }
 spawned:
 
-        unsigned char sessionState = func_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask);
-        unsigned char sessionStep = func_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask);
+        unsigned char sessionState = GetWirelessSessionState_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask);
+        unsigned char sessionStep = GetWirelessSessionStep_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask);
         if (gAdventureLogUpload_ov004_02171048.isUploadingMessageShown_1_ == 0 && sessionState == 5 && sessionStep == 0) {
             FUNC_0204500C((void*)messageWindow, FindStringInList_02072a68(stringList, 0xcc));
             *(int*)(messageWindow + Enum_ov004_0216ed9c_2456) = 1;
@@ -197,7 +197,7 @@ spawned:
         if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)wirelessTask)) {
             const char* userInfoErasedText = (const char*)FindStringInList_02072a68(stringList, 0x71);
             memcpy(messageText, userInfoErasedText, strlen(userInfoErasedText));
-        } else if (func_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 2) {
+        } else if (GetWirelessResultFlags_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 2) {
             func_ov017_021b1fc0(wirelessTask);
             gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 1;
             const char* successText = (const char*)FindStringInList_02072a68(stringList, 0xca);
@@ -228,7 +228,7 @@ spawned:
         } else {
             const char* failureText = (const char*)FindStringInList_02072a68(stringList, 0xcb);
             memcpy(messageText, failureText, strlen(failureText));
-            int errorCode = func_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
+            int errorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
             ClearMessageParams_02046380((void*)messageWindow);
             SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, errorCode);
             QueueMenuScriptEntry_ov011_021848a0(menu, 0xcb);

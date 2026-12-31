@@ -28,15 +28,15 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int, unsigned short*,
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" int IsReflecting_ov024_021eda60(GameObject*);
-extern "C" int func_ov024_021edbc0(GameObject*);
+extern "C" int HasVanish_ov024_021edbc0(GameObject*);
 extern "C" int HasFeelTheBurn_ov024_021edbd8(GameObject*);
 extern "C" int HasRotstopper_ov024_021edbf0(GameObject*);
 extern "C" int HasSchizofanic_ov024_021edc20(Struct_ov024_021eda78_6*);
 extern "C" int HasAlmaMater_ov024_021e47dc(Struct_ov024_021e4604*);
 extern "C" int HasReverseCycle_ov024_021edc08(Struct_ov024_021eda78_5*);
-extern "C" int func_ov024_021edc50(Struct_ov024_021eda78_8*);
+extern "C" int HasFocusPocus_ov024_021edc50(Struct_ov024_021eda78_8*);
 extern "C" int HasMistMe_ov024_021edc38(Struct_ov024_021eda78_7*);
-extern "C" int func_ov024_021edc68(Struct_ov024_021eda78_9*);
+extern "C" int HasRestorativeRainstorm_ov024_021edc68(Struct_ov024_021eda78_9*);
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
 extern "C" int HasHolyImpregnable_ov024_021f273c(Struct_ov024_021f26fc*);
 
@@ -60,16 +60,16 @@ extern "C" ARM int func_ov024_021f3e64(int* arg0, int arg1, int arg2, int* arg3,
         if (HasTension_ov024_021da998((Struct_ov024_021da670_6*)var8)
             || HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var8)
             || IsReflecting_ov024_021eda60(var8)
-            || func_ov024_021edbc0(var8)
+            || HasVanish_ov024_021edbc0(var8)
             || HasFeelTheBurn_ov024_021edbd8(var8)
             || HasRotstopper_ov024_021edbf0(var8)
             || HasSchizofanic_ov024_021edc20((Struct_ov024_021eda78_6*)var8)
             || HasAlmaMater_ov024_021e47dc((Struct_ov024_021e4604*)var8)
             || HasReverseCycle_ov024_021edc08((Struct_ov024_021eda78_5*)var8)
-            || func_ov024_021edc50((Struct_ov024_021eda78_8*)var8)
+            || HasFocusPocus_ov024_021edc50((Struct_ov024_021eda78_8*)var8)
             || HasReverseCycle_ov024_021edc08((Struct_ov024_021eda78_5*)var8)
             || HasMistMe_ov024_021edc38((Struct_ov024_021eda78_7*)var8)
-            || func_ov024_021edc68((Struct_ov024_021eda78_9*)var8)
+            || HasRestorativeRainstorm_ov024_021edc68((Struct_ov024_021eda78_9*)var8)
             || HasFource_02088660((ModifiableCombatStats_02088660*)var8->currentStats_)
             || HasHolyImpregnable_ov024_021f273c((Struct_ov024_021f26fc*)var8)
             || (((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_18_ & 2)

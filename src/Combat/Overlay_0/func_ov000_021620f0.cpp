@@ -124,14 +124,14 @@ extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
 extern "C" Struct_02048934* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene, int combatantIndex);
-extern "C" int func_ov000_02161bb8(unsigned char* arg0);
+extern "C" int FindFreeNameSuffix_ov000_02161bb8(unsigned char* monsterKind);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 extern "C" void func_ov000_02161274(GameObject* arg0);
 extern "C" void SetEnemyMaxHPAndMP_02048934(void* enemy, Struct_02048934* monsterBattleData, Random* random);
-extern "C" void func_ov000_02161bec(unsigned char* arg0);
+extern "C" void AdvanceNextNameSuffix_ov000_02161bec(unsigned char* monsterKind);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetEnemyMonsterData_02048850(Struct_02048850* enemy, Struct_02048850_2* monsterData);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
@@ -201,7 +201,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
             enemy->pCurrentStats_138_->maxHP_4_ = maxHP;
             enemy->pCurrentStats_138_->currMP_2_ = maxMP;
             enemy->pCurrentStats_138_->maxMP_6_ = maxMP;
-            unsigned char nameSuffixIndex = func_ov000_02161bb8((unsigned char*)&encounter->monsterKinds_4c_[groupIndex]);
+            unsigned char nameSuffixIndex = FindFreeNameSuffix_ov000_02161bb8((unsigned char*)&encounter->monsterKinds_4c_[groupIndex]);
             if (nameSuffixIndex == 1) {
                 nameSuffixIndex = 0;
             } else if (nameSuffixIndex == 2) {
@@ -217,7 +217,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
             enemy->isNextMonsterPending_184_ = 1;
             int usedNameSuffixIndex = enemy->pCurrentStats_138_->inline_ov000_021620f0_2();
             encounter->monsterKinds_4c_[groupIndex].usedNameSuffixes_4_ |= 1 << usedNameSuffixIndex;
-            func_ov000_02161bec((unsigned char*)&encounter->monsterKinds_4c_[groupIndex]);
+            AdvanceNextNameSuffix_ov000_02161bec((unsigned char*)&encounter->monsterKinds_4c_[groupIndex]);
             encounter->enemyGroups_4_[groupIndex].enemySlots_2_[i] = enemySlot;
             encounter->enemyGroups_4_[groupIndex].enemyCount_a_0_++;
             encounter->enemyGroups_4_[groupIndex].aliveEnemyCount_a_4_++;

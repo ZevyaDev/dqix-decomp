@@ -38,7 +38,7 @@ extern "C" void ReleaseHTTPRequest_ov031_022183b4(void*);
 extern "C" int AddFormFieldToRequest_ov031_02218604(void*, const char*, const void*, int);
 extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(void*);
 extern "C" void StartHTTPRequest_ov031_02217db4(void*, int);
-extern "C" int func_ov031_022175dc(void*);
+extern "C" int FillLoginInfo_ov031_022175dc(void*);
 bool IsContextInactive(ProcessorContext*);
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 
@@ -62,7 +62,7 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
         return 0;
     }
     unsigned char var2[0x94];
-    if (!func_ov031_022175dc(var2) || !AddLoginInfoToRequest_ov031_022178b4(data_ov031_0224e69c->unknown_8_, var2, 0)) {
+    if (!FillLoginInfo_ov031_022175dc(var2) || !AddLoginInfoToRequest_ov031_022178b4(data_ov031_0224e69c->unknown_8_, var2, 0)) {
         ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
         SetNetworkError_ov031_02211b08(9, -24100);
         return 0;

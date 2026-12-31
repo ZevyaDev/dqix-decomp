@@ -56,7 +56,7 @@ extern "C" void PlayEffect_02057fb4(void*,int,void*); extern "C" void LoadExtraS
 void SetBrightness(GameResources*,int,int);  extern "C" void RemoveIdleEventTask_ov017_02197528();
 extern "C" Struct_ov017_021be468_3* GetZoneEntry_0200fd0c(GameState*); extern "C" void VectorizedMemset(void*,int,int);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*,int); extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*,QueueNode_0201bdac*);
-extern "C" void EnablePlayerControl_020397c0(void*); extern "C" void func_ov017_021beb48(Struct_ov017_021be468_5*); extern "C" void UnloadExtraSoundSet_0205ebec(void*);
+extern "C" void EnablePlayerControl_020397c0(void*); extern "C" void ReleaseGuestGrottoExitTask_ov017_021beb48(Struct_ov017_021be468_5*); extern "C" void UnloadExtraSoundSet_0205ebec(void*);
 
 // USA: UpdateGuestGrottoExitTask_ov017_021be468
 extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be468_5* task,Queue_02038598_5* queue) {
@@ -134,7 +134,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
                 grotto->qualityOrLegacyBossID_83_=task->pendingQualityOrLegacyBossID_3e_; grotto->legacyBossLevel_84_=task->pendingLegacyBossLevel_3f_; grotto->seedOrMinTurns_86_=task->pendingSeedOrMinTurns_40_;
                 grotto->activeStartingMonsterRank_6_=task->pendingStartingMonsterRank_49_0_; grotto->activeEnviron_5_=task->pendingEnviron_49_4_; grotto->floorZoneSetIndex_8_=task->pendingFloorZoneSetIndex_48_; grotto->isTreasureMapShown_1_=0; task->hasPendingGrotto_39_=0;
             }
-            task->isFinished_1_=1; EnablePlayerControl_020397c0(currentLeader); func_ov017_021beb48(task);
+            task->isFinished_1_=1; EnablePlayerControl_020397c0(currentLeader); ReleaseGuestGrottoExitTask_ov017_021beb48(task);
             UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
         }
     }

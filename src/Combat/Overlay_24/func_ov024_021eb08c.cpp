@@ -4,7 +4,7 @@
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int func_02088dd8(unsigned char* arg0);
-extern "C" void func_02088e48(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetRage_02088e48(unsigned char* stats, unsigned char rageTurns);
 extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
@@ -43,14 +43,14 @@ extern "C" ARM int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021eb08c* a
 	int isEnraged = 0;
 	if (rageTrigger == monsterBattleData->firstRageTrigger_24_0_) {
 		if (chanceRoll < monsterBattleData->firstRageChance_24_7_) {
-			func_02088e48((unsigned char*)enemy->currentStats_, (unsigned char)rageTurns);
+			SetRage_02088e48((unsigned char*)enemy->currentStats_, (unsigned char)rageTurns);
 			SetEnemyHasNewRageTarget_020488ac((unsigned char*)enemy, 1);
 			isEnraged = 1;
 			*(short*)((char*)enemy->currentStats_ + 0x2e) = actorIndex;
 		}
 	} else if (rageTrigger == monsterBattleData->secondRageTrigger_25_6_) {
 		if (chanceRoll < monsterBattleData->secondRageChance_26_5_) {
-			func_02088e48((unsigned char*)enemy->currentStats_, (unsigned char)rageTurns);
+			SetRage_02088e48((unsigned char*)enemy->currentStats_, (unsigned char)rageTurns);
 			SetEnemyHasNewRageTarget_020488ac((unsigned char*)enemy, 1);
 			isEnraged = 1;
 			*(short*)((char*)enemy->currentStats_ + 0x2e) = actorIndex;

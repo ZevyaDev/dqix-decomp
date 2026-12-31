@@ -9,7 +9,7 @@ struct Struct_ov031_0224e254 {
     char** pAddresses_c_;
 };
 
-extern "C" int func_ov031_02206e0c(const char* arg0);
+extern "C" int ResolveHostNameWithTemporaryConnection_ov031_02206e0c(const char* hostName);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
 
 unsigned int gResolvedHostAddress_ov031_0224e234;
@@ -25,7 +25,7 @@ extern char gResolvedHostName_ov031_0224e2ac[];
 
 // USA: LookUpHostRecord_ov031_02207440
 extern "C" ARM Struct_ov031_0224e254* LookUpHostRecord_ov031_02207440(const char* hostName) {
-    unsigned int ipAddress = func_ov031_02206e0c(hostName);
+    unsigned int ipAddress = ResolveHostNameWithTemporaryConnection_ov031_02206e0c(hostName);
     if (ipAddress == 0) return 0;
     VectorizedMemset(gResolvedHostName_ov031_0224e2ac, 0, 0x101);
     func_020d2f28(gResolvedHostName_ov031_0224e2ac, hostName, 0x101);

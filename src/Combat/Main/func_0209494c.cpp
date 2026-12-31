@@ -9,13 +9,13 @@ struct Struct_0209494c {
     unsigned char isRunning_3c9_0_ : 1;
     unsigned char unknown_3c9_1_ : 7;
     unsigned char unknown_3ca_;
-    signed char unknown_3cb_;
+    signed char noticeCount_3cb_;
 };
 
-// USA: func_0209494c
-extern "C" ARM int func_0209494c(struct Struct_0209494c* arg0) {
-    if (arg0->isRunning_3c9_0_) {
-        return arg0->unknown_3cb_ <= 0;
+// USA: IsNoticeQueueIdle_0209494c
+extern "C" ARM int IsNoticeQueueIdle_0209494c(struct Struct_0209494c* noticeQueue) {
+    if (noticeQueue->isRunning_3c9_0_) {
+        return noticeQueue->noticeCount_3cb_ <= 0;
     }
     return 1;
 }

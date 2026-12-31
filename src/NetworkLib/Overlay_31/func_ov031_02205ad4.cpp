@@ -8,17 +8,17 @@ struct Struct_ov031_02205a38_3 {
 extern "C" int func_ov031_02205cc4(Struct_ov031_02205a38_3* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" int func_ov031_02205b48(Struct_ov031_02205a38_3* arg0, int arg1, int arg2, int arg3, int arg4);
 
-// USA: func_ov031_02205ad4
-extern "C" ARM int func_ov031_02205ad4(Struct_ov031_02205a38_3* arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-	if (arg0->socketType_73_ == 4) {
-		return func_ov031_02205cc4(arg0, arg1, arg2, arg3, arg4);
+// USA: ReceiveTCPSocketData_ov031_02205ad4
+extern "C" ARM int ReceiveTCPSocketData_ov031_02205ad4(Struct_ov031_02205a38_3* socket, int buffer, int bufferSize, int outRemotePort, int outRemoteIPAddress, int isBlocking) {
+	if (socket->socketType_73_ == 4) {
+		return func_ov031_02205cc4(socket, buffer, bufferSize, outRemotePort, outRemoteIPAddress);
 	}
-	int var0 = func_ov031_02205b48(arg0, arg1, arg2, arg3, arg4);
-	if (var0 != -6) {
-		return var0;
+	int receiveResult = func_ov031_02205b48(socket, buffer, bufferSize, outRemotePort, outRemoteIPAddress);
+	if (receiveResult != -6) {
+		return receiveResult;
 	}
-	if ((arg5 & 1) == 0) {
-		return var0;
+	if ((isBlocking & 1) == 0) {
+		return receiveResult;
 	}
-	return func_ov031_02205cc4(arg0, arg1, arg2, arg3, arg4);
+	return func_ov031_02205cc4(socket, buffer, bufferSize, outRemotePort, outRemoteIPAddress);
 }

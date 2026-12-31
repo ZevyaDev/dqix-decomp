@@ -2,7 +2,7 @@
 
 struct Struct_02064e88_2 {
     unsigned char unknown_0_[0xc];
-    unsigned int unknown_c_0_ : 4;
+    unsigned int vocation_c_0_ : 4;
     unsigned int unknown_c_4_ : 4;
     unsigned int unknown_d_0_ : 24;
     unsigned int unknown_10_;

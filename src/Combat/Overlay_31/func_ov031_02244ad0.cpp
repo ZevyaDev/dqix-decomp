@@ -114,14 +114,14 @@ extern "C" void func_ov031_02245858(int, unsigned char);
 extern "C" void func_ov031_0224586c(int);
 extern "C" void StartWirelessConnectContext_ov031_0224587c(Struct_ov031_022495d4*);
 unsigned long long GetCurrentTimestamp();
-extern "C" int func_ov031_0220f368(unsigned char*, unsigned char*);
+extern "C" int AreMACAddressesEqual_ov031_0220f368(unsigned char*, unsigned char*);
 extern "C" void SetFoundAccessPointListLocked_ov031_0220eb88(int);
 extern "C" unsigned int func_ov031_0224598c();
 extern "C" void func_ov031_02245938();
 extern "C" void VectorizedMemset(void*, int, unsigned int);
 extern "C" void StartIPStack_ov031_0220764c(Struct_ov031_02244ad0_3*);
 extern "C" void ShutdownIPStack_ov031_022077c0();
-extern "C" int func_ov031_02207500();
+extern "C" int PollByteSwappedLocalIPAddress_ov031_02207500();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" void* func_ov031_02243450(int, unsigned int);
 extern "C" void func_ov031_02243484(int, void*);
@@ -153,7 +153,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
                     wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)connectOptionsOwner->connectOptions_7d1c_.timeoutSeconds_2_) >> 6);
                 else wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;
                 Struct_ov031_02245fb0 comparedAddress = data_ov031_0224957c;
-                func_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.addressBytes_0_, comparedAddress.addressBytes_0_);
+                AreMACAddressesEqual_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.addressBytes_0_, comparedAddress.addressBytes_0_);
                 wirelessSession->unknown_3b0_ = GetCurrentTimestamp();
                 inline_ov031_02244ad0() = 1;
             }
@@ -289,7 +289,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
             return;
         }
 checkProgress:
-        if (func_ov031_02207500()) {
+        if (PollByteSwappedLocalIPAddress_ov031_02207500()) {
             GetCurrentTimestamp();
             SetWirelessSessionState_ov031_02245528(wirelessSession, 6);
         }
@@ -330,7 +330,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
                     wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)connectOptionsOwner->connectOptions_7ff0_.timeoutSeconds_2_) >> 6);
                 else wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;
                 Struct_ov031_02245fb0 comparedAddress = data_ov031_0224957c;
-                func_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.addressBytes_0_, comparedAddress.addressBytes_0_);
+                AreMACAddressesEqual_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.addressBytes_0_, comparedAddress.addressBytes_0_);
                 wirelessSession->unknown_3b0_ = GetCurrentTimestamp();
                 initialized = 1;
             }
@@ -374,7 +374,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
             return;
         }
 checkProgress:
-        if (func_ov031_02207500()) {
+        if (PollByteSwappedLocalIPAddress_ov031_02207500()) {
             GetCurrentTimestamp();
             SetWirelessSessionState_ov031_02245528(wirelessSession, 6);
         }

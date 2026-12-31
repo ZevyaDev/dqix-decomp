@@ -16,8 +16,8 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
-extern "C" int func_ov004_02167a0c(void* arg0, int arg1);
-extern "C" int func_ov004_02167a6c(void* arg0, void* arg1);
+extern "C" int HandOverMiniMedals_ov004_02167a0c(void* menu, int medalCount);
+extern "C" int GiveMiniMedalReward_ov004_02167a6c(void* menu, void* itemId);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
 extern char gMiniMedalChoiceRewards_ov004_0216fff8;
@@ -35,8 +35,8 @@ extern "C" ARM int func_ov004_02168400(void* arg0) {
     }
     int var1 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var0);
     if (var1 >= 0 && var1 < 6) {
-        func_ov004_02167a0c(arg0, *(short*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + var1 * 4));
-        func_ov004_02167a6c(arg0, (void*)(int)*(short*)(&data_ov004_0216fffa + var1 * 4));
+        HandOverMiniMedals_ov004_02167a0c(arg0, *(short*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + var1 * 4));
+        GiveMiniMedalReward_ov004_02167a6c(arg0, (void*)(int)*(short*)(&data_ov004_0216fffa + var1 * 4));
     }
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x8c);
     return 0;

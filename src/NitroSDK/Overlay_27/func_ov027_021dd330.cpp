@@ -2,7 +2,7 @@
 #include "NitroSDK/Interrupts.h"
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void func_ov027_021dd3cc(void *arg0);
+extern "C" void ClearMultibootWorkerJob_ov027_021dd3cc(void *job);
 extern "C" void func_ov027_021dd218();
 
 struct Struct_ov027_021e3420 { void *pContext_0_; };
@@ -14,7 +14,7 @@ extern "C" ARM void func_ov027_021dd330(void *arg0, unsigned int arg1) {
     if (gMultibootWorkerContext_ov027_021e3420.pContext_0_ == NULL) {
         char *var1 = (char *)arg0;
         gMultibootWorkerContext_ov027_021e3420.pContext_0_ = arg0;
-        func_ov027_021dd3cc(var1 + 0xc4);
+        ClearMultibootWorkerJob_ov027_021dd3cc(var1 + 0xc4);
         *(unsigned int *)(var1 + 0xc0) = 0;
         unsigned int var2 = (arg1 - 0xe4) & ~3;
         unsigned int var3 = (unsigned int)(var1 + 0xe4) + var2;

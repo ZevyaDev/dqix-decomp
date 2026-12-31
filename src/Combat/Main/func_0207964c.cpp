@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_020795cc(unsigned char* arg0);
+extern "C" int GetFieldMonsterSummonerIndex_020795cc(unsigned char* monster);
 struct Vector3i;
 int fix32ReduceAngle0To2Pi(int arg);
 struct Struct_02033834;
@@ -16,7 +16,7 @@ struct Struct_0207964c {
 extern "C" ARM void PlaceSummonedMonsterBeforeMember_0207964c(unsigned char* monster) {
     if (monster[0x17d] & 8) {
         GameState* gameState = GameState::GetInstance();
-        int memberIndex = func_020795cc(monster);
+        int memberIndex = GetFieldMonsterSummonerIndex_020795cc(monster);
         unsigned char* member = (unsigned char*)gameState->GetPartyMemberByIndex(memberIndex);
         if (member != NULL) {
             if (!(((struct Struct_0207964c*)member)->unknown_c1_0_ & 1)) {

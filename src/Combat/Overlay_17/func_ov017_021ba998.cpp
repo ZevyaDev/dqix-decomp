@@ -26,7 +26,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_020a1df8(int);
 extern "C" Struct_0206f7f4* GetFacilityTags_0206f504();
-extern "C" short func_0206f7f4(Struct_0206f7f4*, int);
+extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4*, int);
 extern "C" void func_ov003_02158bb8(Struct_ov017_021ba998*);
 extern "C" void SetChurchVisitType_ov003_02159174(void*, unsigned char);
 extern "C" void AllocateChurchBuffers_ov003_02158a84(Struct_ov017_021ba998*, SafeAllocator*);
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateChurchTask_ov017_021ba998(Struct_ov017_021ba998_2* chu
         func_020a1df8(3);
         short stringFileIndex;
         if (churchTask->visitType_20_) stringFileIndex = churchTask->stringFileIndex_21_ - 1;
-        else stringFileIndex = func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1;
+        else stringFileIndex = GetFacilityTagValue_0206f7f4(GetFacilityTags_0206f504(), 0) - 1;
         if (stringFileIndex < 0) stringFileIndex = 0;
         churchTask->stringFileIndex_21_ = stringFileIndex;
         func_ov003_02158bb8(churchTask->pChurch_1c_);

@@ -24,34 +24,34 @@ void Vector3fixMultiplyScalar(const Vector3i* in, int scale, Vector3i* out);
 extern "C" void func_ov015_0218f44c(Struct_ov015_0218f44c_2* arg0, Struct_ov009_0218aa28 arg1);
 extern "C" void func_ov015_0218f5f8(Struct_ov015_0218c03c_2* arg0, int arg1);
 
-// USA: func_ov015_02191874
-extern "C" ARM void func_ov015_02191874(Struct_ov015_02190acc* arg0)
+// USA: UpdateViewerModelControl_ov015_02191874
+extern "C" ARM void UpdateViewerModelControl_ov015_02191874(Struct_ov015_02190acc* scene)
 {
-    if (arg0->unknown_34_ == NULL)
+    if (scene->unknown_34_ == NULL)
         return;
     GameState::GetInstance();
-    Vector3fix var0 = {0};
-    Matrix3x3 var1;
+    Vector3fix movement = {0};
+    Matrix3x3 inverseViewRotation;
     if (g_keyManager.TestKeysHeld(0x40))
-        var0.z = -0x199;
+        movement.z = -0x199;
     if (g_keyManager.TestKeysHeld(0x80))
-        var0.z = 0x199;
+        movement.z = 0x199;
     if (g_keyManager.TestKeysHeld(0x10))
-        var0.x = 0x199;
+        movement.x = 0x199;
     if (g_keyManager.TestKeysHeld(0x20))
-        var0.x = -0x199;
-    memcpy(&var1, Nitro3DRenderConfig::GetInverseViewMatrix(), sizeof(var1));
-    Mat3x3_ApplyToVector(&var0, &var1, &var0);
-    var0.y = 0;
-    Vector3fix_Normalize(&var0, &var0);
-    Vector3fixMultiplyScalar(&var0, 0x199, &var0);
+        movement.x = -0x199;
+    memcpy(&inverseViewRotation, Nitro3DRenderConfig::GetInverseViewMatrix(), sizeof(inverseViewRotation));
+    Mat3x3_ApplyToVector(&movement, &inverseViewRotation, &movement);
+    movement.y = 0;
+    Vector3fix_Normalize(&movement, &movement);
+    Vector3fixMultiplyScalar(&movement, 0x199, &movement);
     if (g_keyManager.TestKeysHeld(0x400))
-        var0.y += 0x199;
+        movement.y += 0x199;
     if (g_keyManager.TestKeysHeld(0x800))
-        var0.y -= 0x199;
-    func_ov015_0218f44c((Struct_ov015_0218f44c_2*)arg0->unknown_34_, *(Struct_ov009_0218aa28*)&var0);
+        movement.y -= 0x199;
+    func_ov015_0218f44c((Struct_ov015_0218f44c_2*)scene->unknown_34_, *(Struct_ov009_0218aa28*)&movement);
     if (g_keyManager.TestKeysHeld(0x200))
-        func_ov015_0218f5f8(arg0->unknown_34_, 0x199);
+        func_ov015_0218f5f8(scene->unknown_34_, 0x199);
     if (g_keyManager.TestKeysHeld(0x100))
-        func_ov015_0218f5f8(arg0->unknown_34_, -0x199);
+        func_ov015_0218f5f8(scene->unknown_34_, -0x199);
 }

@@ -16,7 +16,7 @@ extern "C" void __clear(void* arg0, int arg1);
 
 extern "C" void* func_02053c6c(unsigned char* gameObject);
 
-extern "C" signed char func_ov017_021b6c2c(int arg0, int arg1);
+extern "C" signed char MovePartyMemberToPattyList_ov017_021b6c2c(int memberIndex, int isJoiningParty);
 
 struct Struct_02087510;
 extern "C" int func_02087510(Struct_02087510* arg0, char arg1, void* arg2);
@@ -49,7 +49,7 @@ extern "C" ARM void MoveOwnMembersToPattyList_ov017_021b6c78(void) {
                 unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMemberBase);
                 memcpy(heldItems, memberData + 0x54 + 0x400, 0x10);
             }
-            signed char pattyMemberId = func_ov017_021b6c2c(memberIndex, 1);
+            signed char pattyMemberId = MovePartyMemberToPattyList_ov017_021b6c2c(memberIndex, 1);
             if (pattyMemberId >= 0) {
                 func_02087510((Struct_02087510*)party, pattyMemberId, heldItems);
             }

@@ -5,7 +5,7 @@
 struct Struct_02070b6c_3;
 struct Struct_ov024_021e2298_3 { unsigned short unknown_0_; unsigned char unknown_2_; unsigned char unknown_3_; int unknown_4_; void* unknown_8_; unsigned short unknown_c_; };
 extern "C" Struct_ov024_021e2298_3* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*,int);
-extern "C" short func_ov000_0215cda0(void*);
+extern "C" short FindLowestLineupXEnemy_ov000_0215cda0(void*);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,int,int,int);
 struct Struct_ov024_021fe6ec { int unknown_0_[3]; };
@@ -65,7 +65,7 @@ extern "C" ARM void* func_ov024_021e2298(Struct_ov024_021e2298_2* arg0,int arg1,
             if(var7>1)arg0->pCurrentAction_4_->enemyMessageId_1c_=0x265;else arg0->pCurrentAction_4_->enemyMessageId_1c_=0x26b;
         }
         arg0->pCurrentAction_4_->partyMessageId_1a_=arg0->pCurrentAction_4_->enemyMessageId_1c_;
-        arg0->pCurrentAction_4_->messageCombatantIndex_6_=func_ov000_0215cda0(arg0->unknown_10_);
+        arg0->pCurrentAction_4_->messageCombatantIndex_6_=FindLowestLineupXEnemy_ov000_0215cda0(arg0->unknown_10_);
     }
     void* var11=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if(!var11)return 0;

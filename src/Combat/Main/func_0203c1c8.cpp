@@ -8,14 +8,14 @@ struct Struct_0203c1c8 {
     short unknown_0_[10];
 #endif
     int unknown1_0_;
-    int unknown_4_;
+    int y_4_;
 #if defined(jpn)
     int unknown_1c_;
     int unknown_20_;
 #endif
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int paletteIndex_8_;
+    int alignment_c_;
+    int priority_10_;
 #if defined(jpn)
     signed int unknown_30_0_ : 16;
     unsigned int unknown_32_0_ : 8;
@@ -52,8 +52,8 @@ extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
 #endif
     int var1 = var0 >> 1;
     int var2 = arg0->unknown1_0_;
-    int var3 = arg0->unknown_4_;
-    int var4 = arg0->unknown_c_;
+    int var3 = arg0->y_4_;
+    int var4 = arg0->alignment_c_;
 
     switch (var4) {
         case 1: var2 -= var0; break;
@@ -63,9 +63,9 @@ extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
 
 #if defined(jpn)
     func_0203c4d0(gSpriteTextManager_02105244, arg1, arg0->unknown_0_, arg0->unknown_34_,
-                  arg0->unknown_10_, arg0->unknown_30_0_, var2, var3,
-                  arg0->unknown_8_, arg0->unknown_20_, arg0->unknown_1c_);
+                  arg0->priority_10_, arg0->unknown_30_0_, var2, var3,
+                  arg0->paletteIndex_8_, arg0->unknown_20_, arg0->unknown_1c_);
 #else
-    func_0203c4d0(gSpriteTextManager_02105244, arg0->unknown_14_, arg0->unknown_10_, var2, var3, arg0->unknown_8_);
+    func_0203c4d0(gSpriteTextManager_02105244, arg0->unknown_14_, arg0->priority_10_, var2, var3, arg0->paletteIndex_8_);
 #endif
 }

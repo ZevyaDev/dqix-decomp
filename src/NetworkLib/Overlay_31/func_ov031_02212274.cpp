@@ -17,7 +17,7 @@ extern "C" int UpdateNetworkConnectionState_ov031_02211f24();
 extern "C" int GetAccessPointInfoNumber_ov031_02213024();
 extern "C" unsigned char* GetAccessPointBSSID_ov031_0220f040();
 extern "C" void* GetAccessPointSSID_ov031_0220f084(unsigned short* outSSIDLength);
-extern "C" int func_ov031_02213054(void* arg0);
+extern "C" int CopyAccessPointInfoText_ov031_02213054(void* infoText);
 
 static inline int inline_ov031_02212274(unsigned int arg0)
 {
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
     }
     SetIRQInterruptState(var0);
 
-    if (func_ov031_02213054(var4))
+    if (CopyAccessPointInfoText_ov031_02213054(var4))
     {
         arg0->unknown_4_ = inline_ov031_02212274(var4[0]) ? var4[0] - '0' : 0xff;
         VectorizedInvertedMemcpy(&var4[1], arg0->unknown_8_, 9);

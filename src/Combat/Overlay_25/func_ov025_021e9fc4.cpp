@@ -24,7 +24,7 @@ struct Struct_ov025_021e9fc4;
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" int IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
-extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
+extern "C" void AddActionMessage_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
 extern "C" void LoadListedActionMessages_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
@@ -64,16 +64,16 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
     } else if (((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]] != 0 &&
                IsStringFileLoaded_ov000_0216fd38((Struct_ov000_0216fd38*)(arg0 + 0x798)) != 0) {
         unsigned char* var3 = (unsigned char*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[0]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[1]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[2]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[3]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[4]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[5]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[6]);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
-        func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7f);
-        if ((unsigned short)((short*)(var3 + 0x18))[0] == 0xfa) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1e0);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[0]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[1]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[2]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[3]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[4]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[5]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[6]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7f);
+        if ((unsigned short)((short*)(var3 + 0x18))[0] == 0xfa) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1e0);
         for (int var4 = 0; var4 < var3[8]; var4++) {
             ActionActor_ov000_02160094* var5 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var3, var4);
             if (var5 == 0) continue;
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                     if (var8 == 0) continue;
                     for (int var9 = 0; var9 < *((unsigned char*)var8 + 0x1f); var9++) {
                         short* var10 = (short*)func_ov000_0215fe2c(var8, var9);
-                        if (var10 != 0) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var10);
+                        if (var10 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var10);
                     }
                 }
             }
@@ -95,24 +95,24 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
             for (int var14 = 1; var14 < var12->indexCount_17_; var14++) {
                 var13 = inline_ov025_021e9fc4(var12);
                 int var15 = var13[var14];
-                if (var15 == 3) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1b8);
+                if (var15 == 3) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1b8);
                 else if (var15 == 1) {
                     int var16 = 0xaa;
                     int var17 = var12->unknown_e_[var14 - 1];
                     int var18 = 0;
                     if (var17 >= 0) var18 = var17 <= 3;
                     if (var18) var16 = 0xa9;
-                    func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var16);
-                } else if (!(var15 != 8 && var15 != 7 && var15 != 6)) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
-                else if (!(var15 != 4 && var15 != 5)) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x142);
-                else if (var15 == 10) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x143);
+                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var16);
+                } else if (!(var15 != 8 && var15 != 7 && var15 != 6)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
+                else if (!(var15 != 4 && var15 != 5)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x142);
+                else if (var15 == 10) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x143);
                 else if (var15 == 2) {
                     int var19 = 0x29;
                     int var20 = var12->unknown_e_[var14 - 1];
                     int var21 = 0;
                     if (var20 >= 0) var21 = var20 <= 3;
                     if (var21) var19 = 0x28;
-                    func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var19);
+                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var19);
                 }
             }
             for (int var22 = 0; var22 < 3; var22++) {
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                     if (var24 == 0) continue;
                     for (int var25 = 0; var25 < *((unsigned char*)var24 + 0x1f); var25++) {
                         short* var26 = (short*)func_ov000_0215fe2c(var24, var25);
-                        if (var26 != 0) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var26);
+                        if (var26 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var26);
                     }
                 }
             }

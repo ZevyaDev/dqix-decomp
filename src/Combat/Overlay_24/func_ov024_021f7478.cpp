@@ -191,7 +191,7 @@ extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* FindPartyMemberPanel_ov024_021f69b4(char* battleUI, int memberIndex);
 extern "C" int CountPanelAbilities_ov000_021719c0(struct Struct_ov000_02171968* panel);
 extern "C" void UpdatePanelUsableAbilities_ov000_0217c32c(void* panel);
-extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
+extern "C" int IsPanelAbilityUsable_ov000_0217c4e8(void* panel, int abilityIndex);
 extern "C" struct Struct_ov024_021f7478* GetPanelAbility_ov000_0217199c(void* panel, int index);
 extern "C" int CountPanelSpells_ov000_02171698(struct Struct_ov000_02171640* panel);
 extern "C" struct Struct_ov024_021f7478* GetPanelSpell_ov000_02171674(void* panel, int index);
@@ -374,7 +374,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
             gArePanelUsableAbilitiesUpdated_ov024_02200154[tacticAI->memberIndex_4_] = 1;
         }
         for (int i = 0; i < count; i++) {
-            if (!func_ov000_0217c4e8(panel, i)) continue;
+            if (!IsPanelAbilityUsable_ov000_0217c4e8(panel, i)) continue;
             struct Struct_ov024_021f7478* ability = GetPanelAbility_ov000_0217199c(panel, i);
             if (ability == 0) continue;
             if (!ability->isTacticAIUseAllowed_b_3_) continue;

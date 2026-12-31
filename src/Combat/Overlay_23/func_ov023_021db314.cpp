@@ -14,7 +14,7 @@ struct Struct_ov023_021db314 {
 };
 
 extern "C" int ParseDecimal_02005a94(signed char* string);
-extern "C" int func_ov023_021db564(char* arg0);
+extern "C" int ParseZonePlaceCode_ov023_021db564(char* placeCode);
 
 // USA: func_ov023_021db314
 extern "C" ARM void func_ov023_021db314(void* arg0, short* arg1, short* arg2) {
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov023_021db314(void* arg0, short* arg1, short* arg2) {
                 arg1[var2] = (short)ParseDecimal_02005a94(var5 + 5);
                 var2++;
             } else if (*var5 >= 'A' && *var5 <= 'Z') {
-                unsigned short var6 = (unsigned short)func_ov023_021db564((char*)var5);
+                unsigned short var6 = (unsigned short)ParseZonePlaceCode_ov023_021db564((char*)var5);
                 if (var6 != 0) {
                     arg1[var2] = var6;
                     var2++;

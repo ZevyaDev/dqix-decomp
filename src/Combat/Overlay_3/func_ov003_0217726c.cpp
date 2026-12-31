@@ -26,23 +26,23 @@ struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov003_0217726c
-extern "C" ARM void func_ov003_0217726c(char* arg0) {
-	int var0 = *(short*)(arg0 + Enum_ov003_0217726c_4154);
-	struct ItemTable_0201099c_10* var1 = (struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_0217726c_2164);
-	struct MenuLayout_0207fdcc_2* var2 = *(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_0217726c_2204);
-	struct ItemData_0201099c_9* var3 = FindItemData_020dedd0(var1, var0);
-	int var4 = *(short*)(arg0 + Enum_ov003_0217726c_4100);
-	int var5 = 0;
-	int var6;
-	if (var4 != 4) {
-		if (var4 == 5) var5 = *(unsigned short*)((char*)var3 + 0x1a);
+// USA: OpenShopTotalPriceWindow_ov003_0217726c
+extern "C" ARM void OpenShopTotalPriceWindow_ov003_0217726c(char* shop) {
+	int itemId = *(short*)(shop + Enum_ov003_0217726c_4154);
+	struct ItemTable_0201099c_10* itemTable = (struct ItemTable_0201099c_10*)(shop + Enum_ov003_0217726c_2164);
+	struct MenuLayout_0207fdcc_2* menuLayout = *(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_0217726c_2204);
+	struct ItemData_0201099c_9* item = FindItemData_020dedd0(itemTable, itemId);
+	int mainMenuCursorTextId = *(short*)(shop + Enum_ov003_0217726c_4100);
+	int unitPrice = 0;
+	int totalPrice;
+	if (mainMenuCursorTextId != 4) {
+		if (mainMenuCursorTextId == 5) unitPrice = *(unsigned short*)((char*)item + 0x1a);
 	} else {
-		var5 = GetShopItemPrice_ov003_02175898(arg0, var3);
+		unitPrice = GetShopItemPrice_ov003_02175898(shop, item);
 	}
-	var6 = var5 * (*(unsigned char*)(arg0 + Enum_ov003_0217726c_4156));
-	ShowMenuLayoutWindow_02080c20(var2, 10);
-	SetMenuLayoutWindowPalette_02080c68(var2, 10, 0);
-	SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var2, 0x5b, var6);
-	OpenMenuLayoutWindow_020813ec(var2, 10);
+	totalPrice = unitPrice * (*(unsigned char*)(shop + Enum_ov003_0217726c_4156));
+	ShowMenuLayoutWindow_02080c20(menuLayout, 10);
+	SetMenuLayoutWindowPalette_02080c68(menuLayout, 10, 0);
+	SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x5b, totalPrice);
+	OpenMenuLayoutWindow_020813ec(menuLayout, 10);
 }

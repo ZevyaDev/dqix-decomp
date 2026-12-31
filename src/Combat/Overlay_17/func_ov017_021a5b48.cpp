@@ -14,15 +14,15 @@ static const int kLayoutShift=0x220;
 static const int kLayoutShift=0;
 #endif
 
-// USA: func_ov017_021a5b48
-extern "C" ARM void func_ov017_021a5b48(unsigned char* arg0) {
-    InitTextWindowManager_0205cfd4(*(struct TextWindowManager_0205cfd4**)(arg0 + 0x4090 - kLayoutShift));
-    for (int var0 = 0; var0 < 2; var0++) {
-        ((BGLayer*)((struct BGLayer_02020cb8*)(arg0 + 0x4094 - kLayoutShift + var0 * 0x20)))->Reset();
+// USA: ResetPutMapAwayButton_ov017_021a5b48
+extern "C" ARM void ResetPutMapAwayButton_ov017_021a5b48(unsigned char* gameResources) {
+    InitTextWindowManager_0205cfd4(*(struct TextWindowManager_0205cfd4**)(gameResources + 0x4090 - kLayoutShift));
+    for (int i = 0; i < 2; i++) {
+        ((BGLayer*)((struct BGLayer_02020cb8*)(gameResources + 0x4094 - kLayoutShift + i * 0x20)))->Reset();
     }
-    InitTextWindow_0204c684(arg0 + 0x40d4 - kLayoutShift);
-    *(int*)(arg0 + 0x41b8 - kLayoutShift) = 0;
-    *(int*)(arg0 + 0x41bc - kLayoutShift) = -1;
-    *(int*)(arg0 + 0x41b4 - kLayoutShift) = 0;
-    *(int*)(arg0 + 0x41c0 - kLayoutShift) = 0;
+    InitTextWindow_0204c684(gameResources + 0x40d4 - kLayoutShift);
+    *(int*)(gameResources + 0x41b8 - kLayoutShift) = 0;
+    *(int*)(gameResources + 0x41bc - kLayoutShift) = -1;
+    *(int*)(gameResources + 0x41b4 - kLayoutShift) = 0;
+    *(int*)(gameResources + 0x41c0 - kLayoutShift) = 0;
 }

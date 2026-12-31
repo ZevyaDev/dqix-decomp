@@ -43,11 +43,11 @@ struct Struct_ov017_021a7e14_4 {
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" Struct_ov017_021bf9a0_3* GetZone3D_02012fe4();
 extern "C" unsigned char* func_0205ec34();
-extern "C" int func_ov017_0218d618(Struct_ov017_0218d618_2*);
+extern "C" int IsMiniMedalEffectLoaded_ov017_0218d618(Struct_ov017_0218d618_2*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
-extern "C" void func_ov017_021cdb00(int, int, int, int);
+extern "C" void SendFlagChange_ov017_021cdb00(int, int, int, int);
 extern "C" void __clear(void*, int);
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
@@ -75,7 +75,7 @@ extern "C" ARM int CollectContainerLoot_ov017_021bf9a0(Struct_ov017_021bf9a0_2* 
     unsigned char* flagManager = func_0205ec34();
     if (!containerManager || !flagManager) return 3;
     if (task->isMiniMedal_48_) {
-        if (!func_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) return 5;
+        if (!IsMiniMedalEffectLoaded_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) return 5;
     } else if (task->loadTaskId_14_ >= 0) {
         if (backgroundLoader->GetTaskStatus(task->loadTaskId_14_)) {
             void* fileData = 0;
@@ -104,7 +104,7 @@ extern "C" ARM int CollectContainerLoot_ov017_021bf9a0(Struct_ov017_021bf9a0_2* 
         int flagIndex = containerId + 0x79e;
         if (!func_0206dfb0((int)flagManager, flagManager + 0x8c, flagIndex)) {
             SetFlag_0206df6c(flagManager, flagManager + 0x8c, flagIndex, 1);
-            func_ov017_021cdb00(8, containerId, 1, -1);
+            SendFlagChange_ov017_021cdb00(8, containerId, 1, -1);
             char message[128] = {};
             Struct_ov017_021bf9a0_3* zone = GetZone3D_02012fe4();
             Struct_ov017_021a7e14_4 itemContext;

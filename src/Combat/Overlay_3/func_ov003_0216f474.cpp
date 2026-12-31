@@ -27,7 +27,7 @@ struct Struct_02098970;
 struct Struct_02098970_2;
 struct Struct_02098e70;
 struct Struct_02098eac;
-extern "C" Struct_ov003_0216f474 *func_ov003_0216f414(Struct_ov003_0216efdc_2 *arg0, int arg1);
+extern "C" Struct_ov003_0216f474 *FindGuestListLayoutGroup_ov003_0216f414(Struct_ov003_0216efdc_2 *layout, int groupId);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int func_02098970(Struct_02098970 *arg0, Struct_02098970_2 *arg1);
 extern "C" void ClearKeptGuestNumbers_ov003_0216fb6c(char *guestRecords);
@@ -100,11 +100,11 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
     int step = guestList->step_2_;
     if (step == 0) {
         if (guestList->pLayout_d4_ != 0) {
-            Struct_ov003_0216f474 *layoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x19);
+            Struct_ov003_0216f474 *layoutGroup = FindGuestListLayoutGroup_ov003_0216f414(guestList->pLayout_d4_, 0x19);
             if (layoutGroup != 0) {
                 layoutGroup->flags_16_ &= ~2;
             }
-            layoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
+            layoutGroup = FindGuestListLayoutGroup_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
             if (layoutGroup != 0) {
                 layoutGroup->flags_16_ |= 2;
             }
@@ -236,15 +236,15 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
     } else if (step == 5) {
         Struct_ov003_0216f474_3 *leavingGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
         if (guestList->pLayout_d4_ != 0) {
-            Struct_ov003_0216f474 *leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x19);
+            Struct_ov003_0216f474 *leavingLayoutGroup = FindGuestListLayoutGroup_ov003_0216f414(guestList->pLayout_d4_, 0x19);
             if (leavingLayoutGroup != 0) {
                 leavingLayoutGroup->flags_16_ &= ~2;
             }
-            leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
+            leavingLayoutGroup = FindGuestListLayoutGroup_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
             if (leavingLayoutGroup != 0) {
                 leavingLayoutGroup->flags_16_ &= ~2;
             }
-            leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1b);
+            leavingLayoutGroup = FindGuestListLayoutGroup_ov003_0216f414(guestList->pLayout_d4_, 0x1b);
             if (leavingLayoutGroup != 0) {
                 leavingLayoutGroup->flags_16_ |= 2;
             }

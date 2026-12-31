@@ -36,7 +36,7 @@ extern "C" int func_02015a2c(struct Struct_02015a2c_2* arg0);
 extern "C" int IsLoadingIndicatorShown_020db2d4(void* indicator);
 
 extern "C" void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameResources);
-extern "C" void func_ov017_021a5b48(unsigned char* arg0);
+extern "C" void ResetPutMapAwayButton_ov017_021a5b48(unsigned char* gameResources);
 extern "C" void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResources);
 
 typedef union {
@@ -92,7 +92,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
         *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[0] = inline_ov017_021a624c();
         *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[1] = inline_ov017_021a624c_2();
         grotto->unknown_0[2] = 0;
-        func_ov017_021a5b48((unsigned char*)gameResources);
+        ResetPutMapAwayButton_ov017_021a5b48((unsigned char*)gameResources);
         *(int*)(gameResources->unknown_4094 + 0x12c) = 1;
     } else {
         LoadPutMapAwayButton_ov017_021a5cbc(gameResources);

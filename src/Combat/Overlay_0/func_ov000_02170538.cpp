@@ -9,10 +9,10 @@
 
 struct Struct_0203c1c8 {
     int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int y_4_;
+    int paletteIndex_8_;
+    int alignment_c_;
+    int priority_10_;
     short unknown_14_;
 #if defined(jpn)
     char unknown_16_[0x20];

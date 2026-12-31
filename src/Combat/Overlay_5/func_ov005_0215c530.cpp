@@ -140,7 +140,7 @@ struct SoundEffectManager_02108760;
 
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char*, unsigned int);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void*, unsigned int);
-extern "C" void func_0207c51c(unsigned char*, int);
+extern "C" void CompactEquipmentBagCategory_0207c51c(unsigned char*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void*);
 extern "C" void func_ov023_021e1b5c(void*, int, int, int);
 extern "C" void func_ov023_021e1b0c(void*, int, int, int);
@@ -172,7 +172,7 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
     int capacity = equipMenuUI->bagCapacities_3d98_[equipMenuUI->categoryIndex_3dbc_];
     short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
     signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
-    func_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
+    CompactEquipmentBagCategory_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
 
     int isSorted = 0;
     int isByEquippable = 0;
@@ -272,7 +272,7 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
                     }
                 }
             }
-            func_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
+            CompactEquipmentBagCategory_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
             memcpy(sortedItemIds + equippableCount, itemIds, restrictedCount * 2);
             memcpy(sortedCounts + equippableCount, counts, restrictedCount);
         }

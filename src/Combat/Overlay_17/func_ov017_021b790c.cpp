@@ -239,7 +239,7 @@ extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int ar
 extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int arg4, int arg5);
 #endif
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
+extern "C" void SendBattlePresenceQueryOrReply_ov017_021cbf18(unsigned char isReply, unsigned short battleId);
 extern "C" void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b790c_4* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(void* gameResources);
 extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup, int partyMemberIndex);
@@ -474,7 +474,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             }
         }
         if (battleManager->unknown_6c7_ == 0) {
-            func_ov017_021cbf18(0, battleManager->battleId_24_);
+            SendBattlePresenceQueryOrReply_ov017_021cbf18(0, battleManager->battleId_24_);
             battleManager->unknown_6c7_ = 1;
             battleManager->unknown_6c8_ = 0;
         } else if (battleManager->unknown_6c7_ != 0 && wireless->unknown_fc0_ == 0) {

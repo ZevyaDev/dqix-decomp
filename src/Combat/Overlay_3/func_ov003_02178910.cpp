@@ -65,10 +65,10 @@ extern "C" void InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" unsigned int _u32_div_f(unsigned int arg0, unsigned int arg1);
 
-extern "C" void func_ov003_02178548(void* arg0);
+extern "C" void UpdateShopBuyCursorItem_ov003_02178548(void* shop);
 extern "C" void ShowShopItemList_ov003_021767ec(void* shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
-extern "C" void func_ov003_02176ed4(void* arg0);
+extern "C" void UpdateShopOwnedCountWindow_ov003_02176ed4(void* shop);
 extern "C" void ShowShopMemberHeldCounts_ov003_02176f94(void* shop);
 extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char* shop);
 extern "C" void func_ov003_021785d4(unsigned char* arg0);
@@ -79,15 +79,15 @@ extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" ARM int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
 extern "C" int func_ov003_021784bc(void* arg0, int arg1, unsigned int arg2, int arg3);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
-extern "C" void func_ov003_02177208(char* arg0);
-extern "C" void func_ov003_0217726c(char* arg0);
+extern "C" void OpenShopQuantityWindow_ov003_02177208(char* shop);
+extern "C" void OpenShopTotalPriceWindow_ov003_0217726c(char* shop);
 extern "C" void func_ov003_02177300(char* arg0);
 extern "C" void func_ov003_02177410(void* arg0);
 extern "C" void ShowShopMemberEquipComparison_ov003_02177550(void* shop);
 extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
-extern "C" int func_ov003_02178218(void* arg0);
+extern "C" int GetShopQuantityTouchDelta_ov003_02178218(void* shop);
 extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0207fdcc_2* shop);
-extern "C" void func_ov003_02175cb0(char* arg0, int arg1);
+extern "C" void GiveBoughtItem_ov003_02175cb0(char* shop, int isOverflowToHeldItems);
 extern "C" void EquipBoughtItem_ov003_0217599c(void* shop);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
 extern "C" int func_ov003_0217839c(int arg0, void* arg1);
@@ -127,10 +127,10 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         *(short*)((char*)menuLayout + Enum_ov003_02178910_54) = *(short*)(shop + (0x1000 + 6 - Enum_ov003_02178910_0));
         SetMenuLayoutWindowPalette_02080c68(menuLayout, *(short*)(shop + (0xf00 + 0xfe - Enum_ov003_02178910_0)), 0);
         SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, *(short*)(shop + (0xf00 + 0xfe - Enum_ov003_02178910_0)), 0);
-        func_ov003_02178548(shop);
+        UpdateShopBuyCursorItem_ov003_02178548(shop);
         ShowShopItemList_ov003_021767ec(shop);
         ShowShopEquipComparison_ov003_021769ec(shop);
-        func_ov003_02176ed4(shop);
+        UpdateShopOwnedCountWindow_ov003_02176ed4(shop);
         ShowShopMemberHeldCounts_ov003_02176f94(shop);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
@@ -247,8 +247,8 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     }
 
     if (step == 3) {
-        func_ov003_02177208((char*)shop);
-        func_ov003_0217726c((char*)shop);
+        OpenShopQuantityWindow_ov003_02177208((char*)shop);
+        OpenShopTotalPriceWindow_ov003_0217726c((char*)shop);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         (*(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
         *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0)) = 0;
@@ -261,7 +261,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         if (touchRepeatTimer < 5) {
             *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0)) = touchRepeatTimer + 1;
         } else {
-            quantityDelta = func_ov003_02178218(shop);
+            quantityDelta = GetShopQuantityTouchDelta_ov003_02178218(shop);
             if (quantityDelta != 0) {
                 *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0)) = 0;
             }
@@ -294,8 +294,8 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             *(unsigned char*)(shop + (0x1000 + 0x4b - Enum_ov003_02178910_0)) = (*(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) < newQuantity) ? 1 : 0;
             *(unsigned char*)(shop + (0x1000 + 0x4c - Enum_ov003_02178910_0)) = (newQuantity < *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0))) ? 1 : 0;
             *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) = newQuantity;
-            func_ov003_02177208((char*)shop);
-            func_ov003_0217726c((char*)shop);
+            OpenShopQuantityWindow_ov003_02177208((char*)shop);
+            OpenShopTotalPriceWindow_ov003_0217726c((char*)shop);
         }
 
         int touchChoice = GetShopQuantityTouchChoice_ov003_021782a0((struct MenuLayout_0207fdcc_2*)shop);
@@ -347,7 +347,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 int restrictions = GetEquipRestrictions_020dd4c4(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
                 if (restrictions == 0) return;
 
-                func_ov003_02175cb0((char*)shop, 0);
+                GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
                 *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
                 *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
@@ -391,7 +391,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 void* equippedItem = func_ov003_02179cfc((char*)shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
                 int isCursed = (*(unsigned int*)((char*)equippedItem + 8) << 0xd) >> 0x1f;
                 if (isCursed != 0) {
-                    func_ov003_02175cb0((char*)shop, 0);
+                    GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
                     *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1e;
                     *(short*)(shop + (0x1000 + 0x38 - Enum_ov003_02178910_0)) = 9;
                 } else {
@@ -402,7 +402,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                         return;
                     }
                     EquipBoughtItem_ov003_0217599c(shop);
-                    func_ov003_02175cb0((char*)shop, 0);
+                    GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
                     *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 8;
                     *(short*)(shop + (0x1000 + 0x38 - Enum_ov003_02178910_0)) = 4;
                 }
@@ -416,7 +416,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             return;
         }
 
-        func_ov003_02175cb0((char*)shop, 0);
+        GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
         CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
         *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
@@ -524,7 +524,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
         CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
-        func_ov003_02175cb0((char*)shop, 0);
+        GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
         *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
         *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
@@ -638,7 +638,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             if (*(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) > (0x63 - bagItemCount)) {
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x37;
             }
-            func_ov003_02175cb0((char*)shop, 1);
+            GiveBoughtItem_ov003_02175cb0((char*)shop, 1);
             return;
         }
 
@@ -655,7 +655,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         if (*(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) > (0x63 - bagItemCount)) {
             *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x37;
         }
-        func_ov003_02175cb0((char*)shop, 1);
+        GiveBoughtItem_ov003_02175cb0((char*)shop, 1);
         return;
     }
 
@@ -673,7 +673,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             int memberCount = *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0));
             if (memberCount == 1) {
                 EquipBoughtItem_ov003_0217599c(shop);
-                func_ov003_02175cb0((char*)shop, 0);
+                GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 8;
                 *(short*)(shop + (0x1000 + 0x38 - Enum_ov003_02178910_0)) = 4;
                 *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
@@ -698,14 +698,14 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
 
         int memberCount = *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0));
         if (memberCount == 1) {
-            func_ov003_02175cb0((char*)shop, 0);
+            GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
             *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
             *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
             *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
             return;
         }
         CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
-        func_ov003_02175cb0((char*)shop, 0);
+        GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
         *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
         *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;

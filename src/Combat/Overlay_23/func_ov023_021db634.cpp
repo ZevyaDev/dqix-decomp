@@ -108,7 +108,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void GetAlchemyRecipeStates_020ac2d4(int, short* recipeIds, void* states, int count);
 extern "C" int GetUnlockedPartyTrickMask_0206e384(unsigned char* flagManager);
 extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
-extern "C" unsigned int func_ov023_021db564(char* arg0);
+extern "C" unsigned int ParseZonePlaceCode_ov023_021db564(char* placeCode);
 extern "C" void CopyItemPlace_ov023_021dbb20(struct Struct_ov023_021db634_7* outPlace, struct Struct_ov023_021db634_7* place);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
@@ -225,7 +225,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
             else if (codeLetter >= 'A' && codeLetter <= 'Z')
             {
                 void* zone = GetZone3D_02012fe4();
-                unsigned short zoneId = func_ov023_021db564((char*)placeEntry->pPlaceCode_4_);
+                unsigned short zoneId = ParseZonePlaceCode_ov023_021db564((char*)placeEntry->pPlaceCode_4_);
                 if (zoneId == 0)
                     continue;
                 if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)zone, zoneId))

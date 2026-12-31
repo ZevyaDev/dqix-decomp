@@ -31,7 +31,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
-extern "C" ARM int func_ov003_02175d78(char* arg0);
+extern "C" ARM int ReceiveShopSaleGold_ov003_02175d78(char* shop);
 
 extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
 extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
@@ -41,7 +41,7 @@ extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
 extern "C" int func_ov003_02175df4(void* arg0);
-extern "C" int func_ov003_02179da8(void* arg0, int arg1);
+extern "C" int GetShopSellLimit_ov003_02179da8(void* item, int isInBags);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
             void* item = (void*)FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + (0x874 - Enum_ov003_0217a764_0)), *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_0217a764_0)));
             *(void**)(shop + 8) = item;
             if (item == 0) return;
-            int sellLimit = func_ov003_02179da8(item, 0);
+            int sellLimit = GetShopSellLimit_ov003_02179da8(item, 0);
             if (sellLimit == 2) {
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_0217a764_0)) = 0x1c;
@@ -165,7 +165,7 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
         int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
-            func_ov003_02175d78((char*)shop);
+            ReceiveShopSaleGold_ov003_02175d78((char*)shop);
             func_ov003_02175df4(shop);
             *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_0217a764_0)) = 0xe;
             *(unsigned char*)(shop + (0x1000 + 0x3e - Enum_ov003_0217a764_0)) = 4;

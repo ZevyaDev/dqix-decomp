@@ -26,7 +26,7 @@ extern char data_020f102e[];
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* ClearLevelEntries_0208247c(void* levelEntries);
-extern "C" int func_0208274c(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3);
+extern "C" int ReadLevelEntry_0208274c(void* levelEntries, Struct_02013fb4* scriptData, int scriptSize, int level);
 extern "C" void SetLevelStats_02083cbc(void* memberData, void* levelEntry, void* arg2);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void LearnSpells_02083b8c(unsigned char* memberData, unsigned char* spellIds, unsigned int spellCount);
@@ -83,7 +83,7 @@ extern "C" ARM void SetVocationLevel_020897b4(unsigned char memberIndex, unsigne
     }
 
     ClearLevelEntries_0208247c(&levelEntries);
-    func_0208274c(&levelEntries, (Struct_02013fb4*)levelFileData, levelFileSize, level);
+    ReadLevelEntry_0208274c(&levelEntries, (Struct_02013fb4*)levelFileData, levelFileSize, level);
 
     LevelEntries_0201099c_2* const memberLevelEntries = &levelEntries;
     Struct_020897b4* memberData = reinterpret_cast<Struct_020897b4*>(func_02053c6c((unsigned char*)member));

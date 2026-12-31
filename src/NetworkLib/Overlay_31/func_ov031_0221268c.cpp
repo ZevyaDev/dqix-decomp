@@ -2,7 +2,7 @@
 
 extern void* gAccountRequestWork_ov031_0224e5bc;
 extern "C" int func_ov031_02216ab4(void);
-extern "C" void func_ov031_02216a2c(void);
+extern "C" void ReleaseAccountRequest_ov031_02216a2c(void);
 extern "C" void FreeNetworkMemory_ov031_02211b98(void* allocationLabel, void* block, int arg2);
 extern "C" void func_ov031_02216b00(int* arg0);
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
@@ -18,18 +18,18 @@ extern "C" ARM int UpdateAccountRequest_ov031_0221268c(void) {
 	case 0:
 		return 2;
 	case 0x15:
-		func_ov031_02216a2c();
+		ReleaseAccountRequest_ov031_02216a2c();
 		FreeNetworkMemory_ov031_02211b98((void*)4, gAccountRequestWork_ov031_0224e5bc, 0x1e20);
 		gAccountRequestWork_ov031_0224e5bc = NULL;
 		return 3;
 	case 0x14:
-		func_ov031_02216a2c();
+		ReleaseAccountRequest_ov031_02216a2c();
 		FreeNetworkMemory_ov031_02211b98((void*)4, gAccountRequestWork_ov031_0224e5bc, 0x1e20);
 		gAccountRequestWork_ov031_0224e5bc = NULL;
 		return 5;
 	default:
 		func_ov031_02216b00(accountResult);
-		func_ov031_02216a2c();
+		ReleaseAccountRequest_ov031_02216a2c();
 		FreeNetworkMemory_ov031_02211b98((void*)4, gAccountRequestWork_ov031_0224e5bc, 0x1e20);
 		gAccountRequestWork_ov031_0224e5bc = NULL;
 		SetNetworkError_ov031_02211b08(2, accountResult[0]);

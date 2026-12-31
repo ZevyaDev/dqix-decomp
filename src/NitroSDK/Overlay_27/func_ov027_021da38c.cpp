@@ -9,7 +9,7 @@ extern "C" void func_ov027_021da61c(void* arg0, void* arg1);
 struct Struct_ov027_021da38c;
 extern "C" void func_ov027_021dadac(Struct_ov027_021da38c* arg0);
 extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
-extern "C" void func_ov027_021dd3cc(void* arg0);
+extern "C" void ClearMultibootWorkerJob_ov027_021dd3cc(void* job);
 extern "C" void func_ov027_021dd330(void* arg0, unsigned int arg1);
 
 extern unsigned char* gMultibootParent_ov027_021e33ec;
@@ -82,7 +82,7 @@ extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* se
     char* slotSegmentCache = *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd54);
     if (*(int*)(slotSegmentCache + 0x6c) != 0) {
         if (!IsMultibootWorkerStarted_ov027_021dd3b0()) {
-            func_ov027_021dd3cc(gMultibootParent_ov027_021e33ec + 0x7ce0);
+            ClearMultibootWorkerJob_ov027_021dd3cc(gMultibootParent_ov027_021e33ec + 0x7ce0);
             func_ov027_021dd330(gMultibootParent_ov027_021e33ec + 0x74e0, 0x800);
         }
     }

@@ -8,7 +8,7 @@
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_021775a4(void* arg0, void* arg1);
+extern "C" void BuildBattleMiscMenuText_ov000_021775a4(void* battleUI, void* text);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -61,7 +61,7 @@ extern "C" ARM void OpenBattleMiscMenu_ov000_02177454(void* battleUI, struct Str
 #else
     memset(textBuffer, 0, 0x960);
 #endif
-    func_ov000_021775a4(battleUIBytes, textBuffer);
+    BuildBattleMiscMenuText_ov000_021775a4(battleUIBytes, textBuffer);
 #if defined(jpn)
     OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else

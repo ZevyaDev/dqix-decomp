@@ -5,7 +5,7 @@
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 struct Struct_ov004_0216afb0;
-extern "C" void func_ov023_021f89f4(struct Struct_ov004_0216afb0* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10);
+extern "C" void InitMenuTextLabel_ov023_021f89f4(struct Struct_ov004_0216afb0* label, void* menu, int id, int heapId, int windowId, int stringListId, int stringId, int x, int y, int fontSize, int colorIndex);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -28,7 +28,7 @@ extern "C" ARM void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heap
 
     int colorIndex = 0xf;
     if (isEnabled == 0) colorIndex = 3;
-    func_ov023_021f89f4((struct Struct_ov004_0216afb0*)label, menu, id, heapId, windowId, 0x192, stringId, x, y, fontSize, colorIndex);
+    InitMenuTextLabel_ov023_021f89f4((struct Struct_ov004_0216afb0*)label, menu, id, heapId, windowId, 0x192, stringId, x, y, fontSize, colorIndex);
 
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)label);
 }

@@ -84,7 +84,7 @@ extern "C" void SetMessageNumber_020465c0(struct Struct_ov002_02157d40_2* window
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outSize);
 extern "C" void ClearStatusFlags_02048418(unsigned char* gameObject, unsigned short statusFlags);
-extern "C" void func_020a8170(struct Struct_ov002_02157634_6* arg0);
+extern "C" void ClearTeleportDestinationList_020a8170(struct Struct_ov002_02157634_6* destinationList);
 extern "C" int GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" int func_0202663c(unsigned char* arg0);
 extern "C" void InsertAfterQueueHead_02046a3c(struct Struct_ov002_02157d40_9* queue, struct Struct_ov002_02157d40_10* node);
@@ -498,7 +498,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             } else {
                 ((SafeAllocator*)menu->listAllocator_8a0_)->Reset();
                 menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
-                func_020a8170(menu->pDestinationList_2474_);
+                ClearTeleportDestinationList_020a8170(menu->pDestinationList_2474_);
                 func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
                 ListFlaggedDestinations_020a8304(menu->pDestinationList_2474_);
                 if (menu->pDestinationList_2474_->entryCount_c_ == 0) {

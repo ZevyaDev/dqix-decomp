@@ -16,7 +16,7 @@ extern "C" int HasMemberJoinedBattle_0207da30(unsigned char* battleJoinTable, in
 
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 
-extern "C" void func_ov017_021c5e28(int arg0, int arg1);
+extern "C" void RefuseBattleRequest_ov017_021c5e28(int protagonistObjectIndex, int battleId);
 
 extern "C" void SetBattleJoinDecision_0207d7f4(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, int memberIndex, unsigned char isJoining, int ownerObjectIndex, unsigned short battleZoneId, int surpriseSide);
 extern "C" void StartJoinedBattle_0207dcf0(int battleId);
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021c5f54(int arg0, Struct_ov017_021c5f54* arg1, i
     if (arg1->unknown_9_ == 0 && arg1->unknown_a_ == 0
         && FindFieldMonsterById_ov017_021a278c(arg3, arg1->battleId_4_) == NULL
         && FindBattleJoinRecord_0207d9bc(var0, arg1->battleId_4_) == NULL) {
-        ((void(*)(int, unsigned short))func_ov017_021c5e28)(arg0, arg1->battleId_4_);
+        ((void(*)(int, unsigned short))RefuseBattleRequest_ov017_021c5e28)(arg0, arg1->battleId_4_);
         return;
     }
     if (IsBattleJoinRecordComplete_0207d978(var0, arg1->battleId_4_))

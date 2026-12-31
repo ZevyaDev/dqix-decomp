@@ -70,7 +70,7 @@ extern "C" void StartMessage_0204500c(Struct_ov003_021552b8_2*, void*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_ov003_021552b8_2 *, void *, int, int);
 #endif
-extern "C" int func_ov003_021538e0(void *);
+extern "C" int IsVocationDisplayClosed_ov003_021538e0(void *);
 extern "C" void ResetMessageWindow_02043204(char *);
 extern "C" void CloseMessageWindow_02043124(Struct_ov003_021552b8_2 *);
 
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
             abbey->nextMessageId_1ee_ = -1;
             abbey->state_1f8_   = 7;
             abbey->messageStep_1fa_   = 0;
-            if (func_ov003_021538e0(abbey->pVocationDisplay_4_) == 0) {
+            if (IsVocationDisplayClosed_ov003_021538e0(abbey->pVocationDisplay_4_) == 0) {
                 abbey->state_1f8_ = 5;
                 abbey->step_1f9_  = 0;
             }

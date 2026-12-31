@@ -31,7 +31,7 @@ extern "C" struct Struct_ov004_02164c18_2* FindMenuObjectById_ov023_021f6880(voi
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" void ShowTreasureMapInfo_ov004_021636b0(void* menu, void* mapImageName);
-extern "C" int func_ov004_02163530(void* arg0);
+extern "C" int UpdateTreasureMapPageCount_ov004_02163530(void* menu);
 extern "C" void RefreshTreasureMapList_ov004_02164084(void* menu);
 
 extern struct Struct_ov004_02164c18* gTreasureMapScreen_ov004_02171010;
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov004_02164c18(void* arg0) {
     if (gTreasureMapScreen_ov004_02171010->mapCount_18f4_ == 0) {
         ShowTreasureMapInfo_ov004_021636b0(arg0, data_ov004_02170598);
     }
-    func_ov004_02163530(arg0);
+    UpdateTreasureMapPageCount_ov004_02163530(arg0);
     RefreshTreasureMapList_ov004_02164084(arg0);
     return 0;
 }

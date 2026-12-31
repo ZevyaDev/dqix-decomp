@@ -2,7 +2,7 @@
 
 extern "C" int SelectAccessPointCandidates_ov031_02214520(int);
 extern "C" int GetBlankSSIDChannelIndex_ov031_02214afc(unsigned int);
-extern "C" int func_ov031_02214d38(void*);
+extern "C" int RestartAccessPointSearch_ov031_02214d38(void*);
 
 // USA: func_ov031_02215150
 extern "C" ARM int func_ov031_02215150(char* arg0) {
@@ -17,5 +17,5 @@ extern "C" ARM int func_ov031_02215150(char* arg0) {
 	if (var1 >= 1) {
 		return 6;
 	}
-	return func_ov031_02214d38(arg0);
+	return RestartAccessPointSearch_ov031_02214d38(arg0);
 }

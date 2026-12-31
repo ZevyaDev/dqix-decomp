@@ -39,7 +39,7 @@ extern "C" void func_ov031_02211820();
 extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void*);
 extern "C" void func_ov031_022114fc(Struct_ov031_022114fc*, int);
 extern "C" int func_ov031_02211608(void*);
-extern "C" int func_ov031_022115d0(void*);
+extern "C" int GetWifiAccountId_ov031_022115d0(void*);
 extern "C" void func_ov031_02211020(int, int);
 extern "C" void func_ov031_022110f0(void (*)(int));
 extern "C" int func_ov031_022111e0();
@@ -85,7 +85,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
         } else if (!func_ov031_02211608(&gWifiAccountRecord_ov031_02291e68)) {
             func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
         }
-        int accountId = func_ov031_022115d0(&gWifiAccountRecord_ov031_02291e68);
+        int accountId = GetWifiAccountId_ov031_022115d0(&gWifiAccountRecord_ov031_02291e68);
         (*(int*)(data_ov031_02291e04 + kIdentityValueOffset)) = accountId;
         func_ov031_02211020(0x3f6, accountId);
         func_ov031_022110f0(func_ov031_0224342c);

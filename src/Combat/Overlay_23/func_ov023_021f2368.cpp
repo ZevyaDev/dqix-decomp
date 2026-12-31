@@ -36,7 +36,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int ar
 #endif
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" int func_ov023_021f5228(int arg0);
+extern "C" int HasAllocatableSkill_ov023_021f5228(int memberIndex);
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int func_ov023_021f4438(void* arg0);
@@ -131,7 +131,7 @@ extern "C" ARM int UpdateBattleEndLearnedSpellPhase_ov023_021f2368(unsigned char
             if (levelUpGains->skillPoints_0_7_ != 0) {
                 phaseState->nextPhase_e5_ = 0xc;
             } else if (IsInParty_02086ef0((struct Party_02048150*)party, memberIndex) &&
-                       func_ov023_021f5228(memberIndex) != 0 &&
+                       HasAllocatableSkill_ov023_021f5228(memberIndex) != 0 &&
                        *(unsigned short*)(memberData + 0x564) != 0) {
                 phaseState->nextPhase_e5_ = 8;
                 void* flagManager = func_0205ec34();

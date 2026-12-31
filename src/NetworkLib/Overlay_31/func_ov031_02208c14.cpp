@@ -18,7 +18,7 @@ extern "C" void ConvertBytesToBigNumber_ov031_0220c8d0(unsigned short* words, un
 extern "C" void func_ov031_0220c92c(unsigned char* arg0, unsigned short* arg1, int arg2, int arg3);
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
 extern "C" void RestoreContextPriority_ov031_02207d3c(unsigned int priorPriority);
-extern "C" int func_ov031_0220bb4c(unsigned short* arg0, int arg1);
+extern "C" int GetBigNumberSign_ov031_0220bb4c(unsigned short* words, int wordCount);
 extern "C" void func_ov031_0220c6c4(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3, unsigned short* arg4);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short* difference, unsigned short* minuend, unsigned short* subtrahend, int wordCount);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short* product, unsigned short* multiplicand, unsigned short* multiplier, int wordCount);
@@ -70,7 +70,7 @@ extern "C" ARM void DecryptPreMasterSecret_ov031_02208c14(unsigned char* preMast
     MultiplyBigNumbers_ov031_0220be38(valueWords, sumWords, keyWords, wordCount);
     AddBigNumbers_ov031_0220bb7c(sumWords, valueWords, secondPower, wordCount);
     ConvertBytesToBigNumber_ov031_0220c8d0(keyWords, privateKey->modulus_0_.pBytes_4_, privateKey->modulus_0_.length_0_, wordCount);
-    if (func_ov031_0220bb4c(sumWords, wordCount) < 0) {
+    if (GetBigNumberSign_ov031_0220bb4c(sumWords, wordCount) < 0) {
         func_ov031_0220bc7c(sumWords, wordCount);
         DivideBigNumber_ov031_0220c0dc(0, sumWords, keyWords, remainder, wordCount, workWords);
         SubtractBigNumbers_ov031_0220bcbc(remainder, keyWords, remainder, wordCount);

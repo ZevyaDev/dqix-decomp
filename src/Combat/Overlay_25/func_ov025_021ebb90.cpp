@@ -133,8 +133,8 @@ extern "C" void func_0203a588(struct Struct_0203a588_2* arg0);
 extern "C" void func_ov000_02182a44(void* arg0);
 struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
-extern "C" int func_02085078(unsigned char* arg0);
-extern "C" int func_020850a4(unsigned char* arg0);
+extern "C" int IsGroupAttackWeaponEquipped_02085078(unsigned char* memberData);
+extern "C" int IsAllEnemiesAttackWeaponEquipped_020850a4(unsigned char* memberData);
 extern "C" void* GetEffectManager_02057924(void);
 struct Vector3i;
 void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
@@ -142,8 +142,8 @@ extern "C" int ComputeFixedPointCosine_020c32f8(int);
 extern "C" int ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(int);
 extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
-extern "C" int func_ov000_021635e4(int arg0, unsigned char arg1);
-extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
+extern "C" int GetObjectSizeByKind_ov000_021635e4(int objectIndex, unsigned char sizeKind);
+extern "C" int IsMortamorClaw_ov000_02163c0c(void* battleScene, int combatantIndex);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov025_021ee438(struct Struct_ov025_021ee438* arg0, int arg1);
@@ -268,8 +268,8 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 if (var32 != 0 && var32 != 0 && inline_ov025_021ebb90(var32->combatantIndex_20_)) {
                     GameObject* var34 = GetPartyMemberBaseByIndex_0200ff1c(var11, var32->combatantIndex_20_);
                     if (var34 != 0 &&
-                        (func_02085078(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0 ||
-                         func_020850a4(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0)) {
+                        (IsGroupAttackWeaponEquipped_02085078(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0 ||
+                         IsAllEnemiesAttackWeaponEquipped_020850a4(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0)) {
                         if (var26 != 0 && var26->unknown_14_ >> 28 != 2) var33 = 1;
                     }
                 }
@@ -391,7 +391,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                                 var51 = GetDampedEnemySizeScale_ov000_0216352c(var47, var18->unknown_2e_ / 4096.0f, var18->unknown_30_ / 4096.0f);
                                 break;
                             case 1:
-                                var51 = func_ov000_021635e4(var47, var18->unknown_2e_);
+                                var51 = GetObjectSizeByKind_ov000_021635e4(var47, var18->unknown_2e_);
                                 if (var18->unknown_30_ <= var51) var51 = var18->unknown_30_;
                                 break;
                             }
@@ -447,7 +447,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                                 var53 = var18->unknown_32_;
                                 var2.unknown_0_ = 0;
                                 var2.unknown_4_ = 0;
-                                var2.unknown_8_ = func_ov000_021635e4(var47, 3);
+                                var2.unknown_8_ = GetObjectSizeByKind_ov000_021635e4(var47, 3);
                                 break;
                             }
                             var2.unknown_0_ = FX_MUL_021ebb90(var2.unknown_0_, var53);
@@ -464,7 +464,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     }
 
                     if (var16 != 0) var0.position_2c_.unknown_8_ += 0x2000;
-                    if (var12[Enum_ov025_021ebb90_28665] != 0 && func_ov000_02163c0c(var12, var47) != 0) {
+                    if (var12[Enum_ov025_021ebb90_28665] != 0 && IsMortamorClaw_ov000_02163c0c(var12, var47) != 0) {
                         var0.position_2c_.unknown_4_ += 0xe66;
                     }
                     PlayEffect_02057fb4(var49, arg0->resultDisplays_0_[var17].effectId_20_, &var0);

@@ -19,7 +19,7 @@ struct Struct_02039df4;
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov017_021d079c(unsigned char arg0, unsigned char arg1, unsigned short arg2);
+extern "C" void SendTalkNPCQueryOrReply_ov017_021d079c(unsigned char recipientIndex, unsigned char isReply, unsigned short npcIdOrAcceptance);
 
 struct Struct_ov017_021b996c { char unknown_0_[0x12c]; int npcId_12c_; };
 
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov017_021b996c(struct Struct_ov017_021b996c* arg0, int 
     unsigned short var5 = ((Object3D*)((struct Struct_02039df4*)var3))->GetField06();
     unsigned short var6 = ((Object3D*)((struct Struct_02039df4*)var4))->GetField06();
     if (var5 != var6) {
-        func_ov017_021d079c(arg3, 1, 1);
+        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
         return;
     }
 
@@ -44,23 +44,23 @@ extern "C" ARM void func_ov017_021b996c(struct Struct_ov017_021b996c* arg0, int 
         void* var8 = GetGameResources();
         struct Queue_02038598_5* var9 = *(struct Queue_02038598_5**)((char*)var8 + 0x3000 + Enum_ov017_021b996c_1788);
         if (IsTypeInQueue_02046b60(var9, 4)) {
-            func_ov017_021d079c(arg3, 1, 0);
+            SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
         } else {
-            func_ov017_021d079c(arg3, 1, 1);
+            SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
         }
         return;
     }
 
     int var10 = GetMessageWindow_020421a0();
     if (*(int*)(var10 + Enum_ov017_021b996c_2456) != 0) {
-        func_ov017_021d079c(arg3, 1, 0);
+        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
         return;
     }
 
     unsigned char var11 = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
     if (arg3 < var11) {
-        func_ov017_021d079c(arg3, 1, 1);
+        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
     } else {
-        func_ov017_021d079c(arg3, 1, 0);
+        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
     }
 }

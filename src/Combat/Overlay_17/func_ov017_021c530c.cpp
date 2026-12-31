@@ -18,7 +18,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 extern "C" int func_ov017_021c5bf8(int arg0, int arg1);
-extern "C" void func_ov017_021c5e28(int, int);
+extern "C" void RefuseBattleRequest_ov017_021c5e28(int, int);
 extern "C" void func_ov017_021c5a8c(int arg0, int arg1);
 extern "C" int func_ov017_021c5a1c(int arg0);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
@@ -44,14 +44,14 @@ extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* req
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
-extern "C" void func_ov017_021a7a74(void* arg0, void* arg1);
+extern "C" void QueueBattleRequestTask_ov017_021a7a74(void* gameResources, void* battleRequest);
 extern "C" int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1);
 extern "C" void func_ov017_021972f8(void* arg0, unsigned short arg1);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" unsigned short func_ov017_021bb9f4(void* arg0);
 extern "C" short func_ov017_021bb9fc(void* arg0);
-extern "C" void func_ov017_021bb9ec(void* arg0, unsigned short arg1);
+extern "C" void SetEventTaskState_ov017_021bb9ec(void* eventTask, unsigned short state);
 extern "C" void* GetZone3D_02012fe4(void);
 
 struct Struct_ov017_021c530c_3 {
@@ -203,7 +203,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
         if (!inline_ov017_021c530c(packet->battleId_4_)) {
             if (packet->isShipEncounter_9_ != 0) {
                 if (func_ov017_021c5bf8(protagonistObjectIndex, packet->battleId_4_) == 0) {
-                    func_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
+                    RefuseBattleRequest_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
                 } else {
                     func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
                 }
@@ -229,7 +229,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                     func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
                 }
             } else {
-                func_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
+                RefuseBattleRequest_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
             }
         } else {
             func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
@@ -322,7 +322,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                 request.encounterGroupId_10_ = packet->encounterGroupId_a_;
                 SetTreasureMapBossFlags_ov017_021b6e70(&request, request.monsterIndex_2_);
                 if (joinDecision == 2) {
-                    func_ov017_021a7a74(gameResources, &request);
+                    QueueBattleRequestTask_ov017_021a7a74(gameResources, &request);
                 }
             }
         } else if (func_ov017_021c5a1c(battleId)) {
@@ -377,7 +377,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
     isScriptedBattleJoined = 0;
     if (IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 4)) {
         if (func_ov017_021bb9f4(eventTask) == 5 && packet->battleId_4_ == func_ov017_021bb9fc(eventTask) + 0x8005) {
-            func_ov017_021bb9ec(eventTask, 6);
+            SetEventTaskState_ov017_021bb9ec(eventTask, 6);
             func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, func_ov017_021bb9fc(eventTask), packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
             isScriptedBattleJoined = 1;
         }

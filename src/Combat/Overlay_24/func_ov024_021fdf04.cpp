@@ -103,9 +103,9 @@ extern "C" void __clear(void*, int);
 struct Struct_ov024_021fa7ec_7;
 extern "C" int func_ov024_021fb460(Struct_ov024_021fa7ec_7*);
 struct Struct_ov024_021fa7ec_8;
-extern "C" int func_ov024_021fb478(Struct_ov024_021fa7ec_8*);
-extern "C" float func_020748d0(int arg0);
-extern "C" float func_020748a8(int arg0);
+extern "C" int HasBreathResistanceBuff_ov024_021fb478(Struct_ov024_021fa7ec_8*);
+extern "C" float GetSpellResistanceMultiplier_020748d0(int spellResistanceBuff);
+extern "C" float GetBreathResistanceMultiplier_020748a8(int breathResistanceBuff);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 extern "C" float func_ov024_021f875c(Struct_ov024_021fdf04_5*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*, int);
@@ -147,12 +147,12 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
 
         if (action->flags_10_ & 1) {
             if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->effectType_18_5_ != 2) {
-                chanceFactor = chanceFactor * func_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
+                chanceFactor = chanceFactor * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
             }
         }
         if (action->flags_10_ & 4) {
-            if (func_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
-                chanceFactor = chanceFactor * func_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
+            if (HasBreathResistanceBuff_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
+                chanceFactor = chanceFactor * GetBreathResistanceMultiplier_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
             }
         }
         if (action->flags_10_ & 0x10) {

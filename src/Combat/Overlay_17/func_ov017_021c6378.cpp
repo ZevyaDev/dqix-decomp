@@ -11,7 +11,7 @@ extern "C" void func_ov017_021c6254(char* arg0, int arg1);
 
 struct Struct_ov017_021c6378_2 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c6378_3 {
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021c6378(char* arg0) {
     var1.unknown_0_ = 0x40;
     Struct_ov017_021c6378_6* var2 = &var1.unknown_4_;
     memset(var2, 0, sizeof(Struct_ov017_021c6378_6));
-    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6378_2**)(arg0 + 0x8e18))->unknown_8_;
+    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6378_2**)(arg0 + 0x8e18))->fieldMonsterId_8_;
     Struct_ov017_021c6378_5* var3 = (Struct_ov017_021c6378_5*)(arg0 + 0x1b0 + 0x8000);
     var2->monsterKindCount_e_ = var3->unknown_1_6_;
     for (int var4 = 0; var4 < var3->unknown_1_4_; var4++) {

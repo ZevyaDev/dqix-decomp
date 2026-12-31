@@ -17,7 +17,7 @@ extern "C" void SaveMainBGControl_02074af4(void* save);
 extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
-extern "C" void func_ov003_02169658(void* arg0);
+extern "C" void ResetBankAmountArrows_ov003_02169658(void* bank);
 
 struct Struct_02000c9c_85 {
     unsigned char unknown_0_[0xe0];
@@ -106,5 +106,5 @@ extern "C" ARM void func_ov003_021681c8(Struct_ov003_021681c8* arg0) {
     arg0->unknown_5a4_ = 0;
     arg0->unknown_5a5_ = 0;
     arg0->flags_59f_ = 0;
-    func_ov003_02169658(arg0);
+    ResetBankAmountArrows_ov003_02169658(arg0);
 }

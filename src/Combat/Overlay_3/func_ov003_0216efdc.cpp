@@ -21,7 +21,7 @@ extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 
 struct Struct_ov003_0216efdc_2;
 struct Struct_ov003_0216efdc_3;
-extern "C" Struct_ov003_0216efdc_3 *func_ov003_0216f414(Struct_ov003_0216efdc_2 *arg0, int arg1);
+extern "C" Struct_ov003_0216efdc_3 *FindGuestListLayoutGroup_ov003_0216f414(Struct_ov003_0216efdc_2 *layout, int groupId);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
 extern "C" void SetFlag_0206df6c(void *flagManager, unsigned char *flags, int flagIndex, int isSet);
 
@@ -90,11 +90,11 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
         var4[2]                       = (var4[2] & ~3) | 2;
         var4[3]                       = (var4[3] & ~3) | 3;
         if (arg0->pLayout_d4_ != 0) {
-            Struct_ov003_0216efdc_3 *var5 = func_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x19);
+            Struct_ov003_0216efdc_3 *var5 = FindGuestListLayoutGroup_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x19);
             if (var5 != 0) {
                 var5->unknown_16_ |= 2;
             }
-            var5 = func_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x1a);
+            var5 = FindGuestListLayoutGroup_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x1a);
             if (var5 != 0) {
                 var5->unknown_16_ &= ~2;
             }

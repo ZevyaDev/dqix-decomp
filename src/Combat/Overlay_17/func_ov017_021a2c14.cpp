@@ -35,7 +35,7 @@ extern "C" void ClearNPCPlacementList_0206da74(int*);
 extern "C" void ClearNPCDataList_02064e20(int*);
 extern "C" void ParseNPCPlacementFile_0206da80(void*, int, int, int, int, SafeAllocator*, const void*, int);
 extern "C" void RunZoneNPCScript_02064e2c(int, int, int, Struct_02013fb4*, int);
-extern "C" void func_02064e88(void*, void*, SafeAllocator*);
+extern "C" void AddGuestNPCData_02064e88(void*, void*, SafeAllocator*);
 extern "C" void CreateZoneNPCs_0203d028(void*, int, SafeAllocator*, unsigned char*);
 extern "C" void func_0203e2c4(void*, unsigned short);
 extern "C" void* GetZone3D_02012fe4();
@@ -109,7 +109,7 @@ extern "C" ARM int LoadZoneNPCs_ov017_021a2c14(GameResources* gameResources, Zon
         if (strstr(npcFilePath, gNPCFileNameSuffix_ov017_021d76c9)) {
             RunZoneNPCScript_02064e2c((int)npcDataList, (int)placementList, (int)allocator, (Struct_02013fb4*)npcFile, entrySize);
             if (strstr(npcFilePath, gQuestersRestZonePrefix_ov017_021d76d1) && !strstr(npcFilePath, gQuestersRestGuestExcludedZonePrefix_ov017_021d76d4)) {
-                func_02064e88(npcDataList, placementList, allocator);
+                AddGuestNPCData_02064e88(npcDataList, placementList, allocator);
             }
         }
         NitroVM_FinishRead(&machine);

@@ -4,7 +4,7 @@
 
 struct Struct_02087d24;
 struct Struct_02087d78;
-extern "C" int func_02087d24(struct Struct_02087d24* arg0, int arg1);
+extern "C" int CanChangeSpellResistanceBuff_02087d24(struct Struct_02087d24* stats, int isLowering);
 extern "C" int ChangeSpellResistanceBuff_02087d78(struct Struct_02087d78* stats, int stages);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -28,7 +28,7 @@ extern "C" ARM void* ApplySpellResistanceBuffEffect_ov024_021dd968(struct Struct
 	if (var4 < -2) var4 = -2;
 	if (var4 > 2) var4 = 2;
 	if (var4 < 0) var3 = 1;
-	if (func_02087d24((struct Struct_02087d24*)var0->currentStats_, (unsigned char)var3) && arg6 != 0) {
+	if (CanChangeSpellResistanceBuff_02087d24((struct Struct_02087d24*)var0->currentStats_, (unsigned char)var3) && arg6 != 0) {
 		var2 = ChangeSpellResistanceBuff_02087d78((struct Struct_02087d78*)var0->currentStats_, (signed char)var4);
 		var1 = 1;
 	} else {

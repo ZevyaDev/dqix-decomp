@@ -55,7 +55,7 @@ extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
 #if defined(jpn)
 extern "C" void* func_020e08f0(int arg0, unsigned int* arg1);
 #endif
-extern "C" int func_020def44(int, int, int, short);
+extern "C" int LoadItemDataById_020def44(int, int, int, short);
 extern "C" void ResetItemContext_0207cbe8(char*);
 extern "C" void RecordObtainedItem_0207cc18(void*, void*);
 extern "C" void* GetParty_02010828(GameState*);
@@ -270,7 +270,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         void* fileData = ExtractFileFromGP2((const char*)(data_020f2a18), (const char*)(data_020f2a0c), (unsigned int*)(&fileSize));
 #endif
         if (fileData != NULL) {
-            func_020def44((int)&item, (int)fileData, fileSize, 0x5612);
+            LoadItemDataById_020def44((int)&item, (int)fileData, fileSize, 0x5612);
         }
         BackgroundLoader::RemoveLockGlobal();
         Struct_ov017_021b0bc0_5 itemContext;

@@ -6,7 +6,7 @@ extern "C" void func_ov017_021cebcc(int, int, int);
 
 struct EventSyncEntry_020e385c;
 extern "C" void AddEventSyncPlayer_020e39d4(struct EventSyncEntry_020e385c* entry, int protagonistObjectIndex, int type, int eventId);
-extern "C" void func_020e3a50(struct EventSyncEntry_020e385c* arg0, int arg1, int arg2, int arg3);
+extern "C" void MarkEventSyncPlayerFinished_020e3a50(struct EventSyncEntry_020e385c* entry, int protagonistObjectIndex, int type, int eventId);
 extern "C" void AddEventSyncEntry_020e392c(struct EventSyncEntry_020e385c* entry, int type, int eventId);
 extern "C" void RemoveEventSyncEntry_020e3994(struct EventSyncEntry_020e385c* entry, int type, int eventId);
 
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021cec70(int arg0, struct Struct_ov017_021cec70* 
             AddEventSyncPlayer_020e39d4(var0, arg0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
             break;
         case 1:
-            func_020e3a50(var0, arg0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            MarkEventSyncPlayerFinished_020e3a50(var0, arg0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
             break;
         case 2:
             AddEventSyncEntry_020e392c(var0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);

@@ -382,7 +382,7 @@ extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c(void);
 extern "C" int func_0203e524(NPCManager_0203dce4_2* arg0, Position_02028460_3* arg1, Struct_0203e524* arg2);
-extern "C" Struct_02087574_2* func_02087574(Struct_02087574* arg0, int arg1);
+extern "C" Struct_02087574_2* FindPattyMemberHeldItemRecord_02087574(Struct_02087574* party, int pattyMemberId);
 
 extern char gSaveFormatVersion_020f1bf0[];
 extern AllocatorUnion gMainHeap_02114e20;
@@ -760,7 +760,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
         memset(&guestRecords, 0, sizeof(guestRecords));
         recordCount = 0;
         for (i = 0; i < party->pattyMemberCount_2c8c_; i++) {
-            Struct_02087574_2* record = func_02087574((Struct_02087574*)party, party->pattyMembers_f80_[i].unknown_0_0_);
+            Struct_02087574_2* record = FindPattyMemberHeldItemRecord_02087574((Struct_02087574*)party, party->pattyMembers_f80_[i].unknown_0_0_);
             if (record != NULL) {
                 memcpy(&guestRecords.records_4_[recordCount], record, sizeof(Struct_02087574_2));
                 recordCount++;

@@ -8,7 +8,7 @@ enum { Enum_ov004_0216f4fc_9088 = 0x120, Enum_ov004_0216f4fc_16384 = 0x6000 };
 enum { Enum_ov004_0216f4fc_9088 = 0x2380, Enum_ov004_0216f4fc_16384 = 0x4000 };
 #endif
 
-extern "C" void func_ov004_0216ea38(void* arg0, int arg1);
+extern "C" void FindMenuStringList_ov004_0216ea38(void* menu, int id);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov004_0216f4fc(void* arg0) {
     void* var5;
     void* var6;
 
-    func_ov004_0216ea38(arg0, 4);
+    FindMenuStringList_ov004_0216ea38(arg0, 4);
     GetMessageWindow_020421a0();
 
     var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x65);

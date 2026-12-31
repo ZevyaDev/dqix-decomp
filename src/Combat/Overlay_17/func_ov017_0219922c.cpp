@@ -15,7 +15,7 @@ enum { Enum_ov017_0219922c_1724 = 0x6bc, Enum_ov017_0219922c_13824 = 0x3600, Enu
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
-extern "C" void func_ov017_021adc58(unsigned char* arg0);
+extern "C" void ResetChestOpeningTask_ov017_021adc58(unsigned char* task);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 int fix32ReduceAngle0To2Pi(int angle);
 struct Vector3i;
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_0219922c(unsigned char* arg0) {
     }
 
     unsigned char* var7 = *(unsigned char**)(arg0 + 0x3000 + Enum_ov017_0219922c_2852);
-    func_ov017_021adc58(var7);
+    ResetChestOpeningTask_ov017_021adc58(var7);
 
     var7 = *(unsigned char**)(arg0 + 0x3000 + Enum_ov017_0219922c_2852);
     var7[0xa] = (unsigned char)var3;

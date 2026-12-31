@@ -103,7 +103,7 @@ extern "C" void func_ov025_021ed2a0(char* arg0);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" int func_ov000_02159f7c(void* arg0, Struct_ov000_02159f7c* arg1);
+extern "C" int IsActionResultAvoided_ov000_02159f7c(void* battle, Struct_ov000_02159f7c* result);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
@@ -290,7 +290,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
                         }
                         if (isListed == 0) { damagedTargets.combatantIndices_0_[targetCounts[0]] = combatantIndex; targetCounts[0]++; }
                     } else {
-                        if (func_ov000_02159f7c(battle, (Struct_ov000_02159f7c*)result) != 0 || HasActionResultFlag_ov000_0215fd90(result, 4) != 0) {
+                        if (IsActionResultAvoided_ov000_02159f7c(battle, (Struct_ov000_02159f7c*)result) != 0 || HasActionResultFlag_ov000_0215fd90(result, 4) != 0) {
                             int isListed = 0;
                             for (int k = 0; k < noDamageCount; k++) {
                                 if (combatantIndex == noDamageTargets.combatantIndices_0_[k]) { isListed = 1; break; }

@@ -29,7 +29,7 @@ enum {
 #include "GameState/GameState.h"
 
 extern "C" unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex);
-extern "C" int func_ov003_02175f90(void *arg0);
+extern "C" int CountShopSellCategoryItems_ov003_02175f90(void *shop);
 struct ItemBag_020a0b8c {
     short* unknown_0_;
     signed char* pCounts_4_;
@@ -37,10 +37,10 @@ struct ItemBag_020a0b8c {
 };
 struct Struct_0207c258 {
     char unknown_0_[0xbd0];
-    short* unknown_bd0_[8];
-    unsigned char* unknown_bf0_[8];
-    short unknown_c10_[8];
-    unsigned char unknown_c20_[8];
+    short* pItemIds_bd0_[8];
+    unsigned char* pCounts_bf0_[8];
+    short capacities_c10_[8];
+    unsigned char categories_c20_[8];
     unsigned char unknown_c28_[8];
 };
 struct Struct_ov003_02177dd4_2 {
@@ -75,7 +75,7 @@ struct ItemData_0201099c_9 {
 };
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" short func_0207c72c(void *arg0, unsigned int arg1, short arg2);
-extern "C" void func_ov003_0217818c(void *arg0, struct ItemData_0201099c_9 *arg1, int arg2, int arg3);
+extern "C" void SetShopItemPriceTexts_ov003_0217818c(void *shop, struct ItemData_0201099c_9 *item, int priceTextId, int priceSuffixTextId);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void *menuLayout, int textId);
 struct MenuLayout_02080f8c;
 extern "C" void SetMenuLayoutTextString_02080f8c(struct MenuLayout_02080f8c *menuLayout, int textId, int text);
@@ -126,7 +126,7 @@ extern "C" ARM void ShowShopSellList_ov003_02177dd4(Struct_ov003_02177dd4 *shop)
     if (shop->sellKindCursorTextId_100c_ == 0x77) {
         short categoryIndex = shop->categoryCursorTextId_1012_ - 0x11e;
         category            = GetEquipmentMenuBagCategory_0207ca94(categoryIndex);
-        itemCount            = func_ov003_02175f90(shop);
+        itemCount            = CountShopSellCategoryItems_ov003_02175f90(shop);
         shop->pageCount_1016_  = (itemCount + 4) / 5;
         if (shop->pageCount_1016_ == 0) {
             shop->pageCount_1016_ = 1;
@@ -185,7 +185,7 @@ extern "C" ARM void ShowShopSellList_ov003_02177dd4(Struct_ov003_02177dd4 *shop)
             } else {
                 count = func_0207c72c(&party->equipmentBag_1d4_, category, itemIndex);
             }
-            func_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
+            SetShopItemPriceTexts_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
 #if !defined(jpn)
             CapitalizeMenuLayoutText_020805f4(menuLayout, nameTextId);
 #endif

@@ -129,7 +129,7 @@ extern "C" Struct_ov000_021554f4_2* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int IsEnraged_ov000_02155154(GameObject*);
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
-extern "C" float func_ov000_02155a04(char*);
+extern "C" float GetCombatantHPRatio_ov000_02155a04(char*);
 extern "C" Struct_ov000_021554f4_8* GetEquippedWeaponItemData_02054000(PartyMember_02054000*);
 extern "C" unsigned short GetEquippedItem_02052df8(Struct_02052df8*, int);
 struct Struct_020a0840;
@@ -201,7 +201,7 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
     defeatRecord->defeatFlags_1e_ = defeatFlags;
     defeatRecord->isCriticalHit_1f_ = isCriticalHit;
     defeatRecord->turnCount_16_ = battle->turnCount_8e20_;
-    defeatRecord->hpRatio_20_ = func_ov000_02155a04((char*)enemy);
+    defeatRecord->hpRatio_20_ = GetCombatantHPRatio_ov000_02155a04((char*)enemy);
     defeatRecord->weaponType_24_ = 0;
     defeatRecord->isRegularMapBoss_25_ = battle->pBattleSetup_8e18_->isRegularMapBoss_24_;
     defeatRecord->isLegacyMapBoss_26_ = battle->pBattleSetup_8e18_->isLegacyMapBoss_25_;

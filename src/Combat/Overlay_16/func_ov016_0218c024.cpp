@@ -13,7 +13,7 @@ extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
 extern "C" unsigned int GetMovieITCMSize_ov016_0218fc78(void);
 extern "C" unsigned int GetMovieDTCMSize_ov016_0218fc84(void);
-extern "C" void func_ov016_0218fc8c(void*, unsigned int);
+extern "C" void InitMovieITCMAllocator_ov016_0218fc8c(void*, unsigned int);
 extern "C" void func_ov016_0218fcac(void*, int);
 struct NitroVM;
 void NitroVM_Initialize(NitroVM*);
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 	if (var15 >= GetMovieDTCMSize_ov016_0218fc84()) {
 		var15 = GetMovieDTCMSize_ov016_0218fc84();
 	}
-	func_ov016_0218fc8c((void*)GetFreeMemoryStart_020c8534(3), var14);
+	InitMovieITCMAllocator_ov016_0218fc8c((void*)GetFreeMemoryStart_020c8534(3), var14);
 	func_ov016_0218fcac((void*)GetFreeMemoryStart_020c8534(4), var15);
 	NitroVM_Initialize((NitroVM*)var0);
 

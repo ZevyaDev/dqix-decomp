@@ -10,10 +10,10 @@ enum { Enum_020a9af8_23772 = 0x5a7c };
 enum { Enum_020a9af8_23772 = 0x5cdc };
 #endif
 
-// USA: func_020a9af8
-extern "C" ARM int func_020a9af8(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    SetFieldItemSpotSetIndex_020120d4((unsigned char*)var0, arg0[0]);
-    memcpy((char*)var0 + Enum_020a9af8_23772, arg0 + 4, 0x190);
+// USA: RestoreFieldItemSpots_020a9af8
+extern "C" ARM int RestoreFieldItemSpots_020a9af8(unsigned char* fieldItemSpotData) {
+    GameState* gameState = GameState::GetInstance();
+    SetFieldItemSpotSetIndex_020120d4((unsigned char*)gameState, fieldItemSpotData[0]);
+    memcpy((char*)gameState + Enum_020a9af8_23772, fieldItemSpotData + 4, 0x190);
     return 1;
 }

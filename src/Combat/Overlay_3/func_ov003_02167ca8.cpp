@@ -11,7 +11,7 @@ extern "C" ARM void FillMemberInfoPanelSkills_ov003_02167fa4(void* memberInfoPan
 extern "C" void FillMemberInfoPanelStats_ov003_02168088(struct Struct_ov003_02167b34_2* memberInfoPanel, int* stats);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void func_02042764(unsigned char* arg0, char* arg1, int arg2);
-extern "C" void* func_02086e50(Struct_02086e50* arg0, int arg1);
+extern "C" void* FindPattyMemberById_02086e50(Struct_02086e50* party, int pattyMemberId);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMember);
 
 struct Struct_ov003_02167ca8_3 {
@@ -49,7 +49,7 @@ struct Struct_ov003_02167ca8_2 {
 };
 
 extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
-    Struct_ov003_02167ca8_3* var0 = (Struct_ov003_02167ca8_3*)func_02086e50(
+    Struct_ov003_02167ca8_3* var0 = (Struct_ov003_02167ca8_3*)FindPattyMemberById_02086e50(
         (Struct_02086e50*)GetParty_02010828(GameState::GetInstance()),
         arg0->unknown_46_);
     if (var0 == 0) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
 }
 #else
 extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8* arg0) {
-    Struct_ov003_02167ca8_3* var19 = (Struct_ov003_02167ca8_3*)func_02086e50(
+    Struct_ov003_02167ca8_3* var19 = (Struct_ov003_02167ca8_3*)FindPattyMemberById_02086e50(
         (Struct_02086e50*)GetParty_02010828(GameState::GetInstance()),
         arg0->memberIndex_76_);
     if (var19 == 0) {

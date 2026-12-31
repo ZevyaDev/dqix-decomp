@@ -2,7 +2,7 @@
 
 extern "C" char* GetWifiConnectionBuffer_ov031_022133f8(int);
 extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
-extern "C" int func_ov031_02214b64(int);
+extern "C" int StartAccessPointSearchStep_ov031_02214b64(int);
 extern "C" void StopAccessPointSearch_ov031_0220cf6c(void);
 extern "C" void DisconnectFromAccessPoint_ov031_0220d214(void);
 extern "C" void ShutdownAccessPointWireless_ov031_0220d330(void);
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov031_02214928(void) {
 			var5[0x444] = 0;
 			var1 = 7;
 		} else if (var1 >= 3 && var1 <= 5) {
-			func_ov031_02214b64(var1);
+			StartAccessPointSearchStep_ov031_02214b64(var1);
 		}
 		break;
 	}

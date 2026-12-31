@@ -6,7 +6,7 @@ enum { Enum_ov017_021991e4_14012 = 0x34ac };
 enum { Enum_ov017_021991e4_14012 = 0x36bc };
 #endif
 
-extern "C" void func_ov017_021bf410(void* arg0);
+extern "C" void ResetLootContainerTask_ov017_021bf410(void* task);
 extern "C" int func_ov017_021bf5f4(void* arg0);
 
 struct QueueNode_0201bdac;
@@ -24,7 +24,7 @@ struct Struct_ov017_021991e4 {
 
 // USA: func_ov017_021991e4
 extern "C" ARM void func_ov017_021991e4(struct Struct_ov017_021991e4* arg0) {
-    func_ov017_021bf410(arg0->unknown_3720_);
+    ResetLootContainerTask_ov017_021bf410(arg0->unknown_3720_);
 
     *(int*)((char*)arg0->unknown_3720_ + 0xc) = arg0->pZoneFeature_36bc_;
 

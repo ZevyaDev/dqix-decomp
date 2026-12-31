@@ -97,8 +97,8 @@ extern "C" int func_ov006_02153f24(void* arg0, int arg1);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215e69c_3* menu, int isAlchemiracle);
-extern "C" void func_ov006_0215fe34(Struct_ov006_0215e69c_3* arg0, void* arg1);
-extern "C" int func_ov006_0215fecc(Struct_ov006_0215e69c_3* arg0);
+extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(Struct_ov006_0215e69c_3* menu, void* item);
+extern "C" int FinishKrakPotItemSpriteLoad_ov006_0215fecc(Struct_ov006_0215e69c_3* menu);
 extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(Struct_ov006_0215e69c_3* menu);
 extern "C" int UpdateKrakPotYesNoChoice_ov006_02159e50(Struct_ov006_0215e69c_3* menu);
 void* GetBTRandom(void);
@@ -179,10 +179,10 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
     } else if (menu->step_390_ == 1) {
         if (IsKrakPotAnyInputPressed_ov006_02158c70(menu) && menu->spriteLoadTaskId_428_ == -1) {
             if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, menu->inline_ov006_0215e69c())) {
-                func_ov006_0215fe34(menu, menu->resultItem_17c_);
+                StartKrakPotItemSpriteLoad_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
         } else if (menu->spriteLoadTaskId_428_ != -1) {
-            if (func_ov006_0215fecc(menu)) {
+            if (FinishKrakPotItemSpriteLoad_ov006_0215fecc(menu)) {
                 menu->messageId_37e_ = menu->protagonistGender_396_ + 0xe;
                 menu->messageStep_392_ = 0;
                 menu->step_390_++;

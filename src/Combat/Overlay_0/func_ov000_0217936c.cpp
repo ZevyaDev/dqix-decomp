@@ -20,7 +20,7 @@ extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int* GetPanelAbility_ov000_0217199c(void* panel, int index);
-extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
+extern "C" int IsPanelAbilityUsable_ov000_0217c4e8(void* panel, int abilityIndex);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void ExpandInflectionTags_020e4864(int text, char* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
@@ -53,7 +53,7 @@ extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000
             continue;
         }
 #if defined(jpn)
-        if (func_ov000_0217c4e8(panel, i)) {
+        if (IsPanelAbilityUsable_ov000_0217c4e8(panel, i)) {
             AppendTextColorTag_02041e70(buffer, 0xf);
         } else {
             AppendTextColorTag_02041e70(buffer, 3);
@@ -61,7 +61,7 @@ extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000
         AppendMenuEntry_02041b70(buffer, i - startIndex, (const char*)*ability);
 #else
         int colorIndex = 3;
-        if (func_ov000_0217c4e8(panel, i)) {
+        if (IsPanelAbilityUsable_ov000_0217c4e8(panel, i)) {
             colorIndex = 0xf;
         }
         AppendTextColorTag_02041e70(buffer, colorIndex);

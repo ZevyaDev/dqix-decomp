@@ -164,15 +164,15 @@ struct Struct_02085a80;
 extern "C" float func_02085a80(Struct_02085a80*);
 extern "C" float func_020858c0(unsigned char* arg0);
 extern "C" float func_02085888(unsigned char* arg0);
-extern "C" float func_020748d0(int arg0);
-extern "C" float func_020748a8(int arg0);
+extern "C" float GetSpellResistanceMultiplier_020748d0(int spellResistanceBuff);
+extern "C" float GetBreathResistanceMultiplier_020748a8(int breathResistanceBuff);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
-extern "C" int func_02085154(unsigned char* arg0);
-extern "C" int func_020851d8(unsigned char* arg0);
+extern "C" int IsUnblockableWeaponEquipped_02085154(unsigned char* memberData);
+extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char* memberData);
 int NextRandomMax(Random*, int);
 extern "C" int func_02085128(unsigned char* arg0);
 extern "C" void ResetActionChain_ov000_0215cd80(void*);
@@ -408,11 +408,11 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
         if (action->flags_10_ & 1) {
             if ((target->pCurrentStats_138_->statusFlags_14_ & 0x10000) && action->effectType_18_5_ != 2) {
-                damage = damage * func_020748d0((signed char)target->pCurrentStats_138_->spellResistanceBuff_5a_2_);
+                damage = damage * GetSpellResistanceMultiplier_020748d0((signed char)target->pCurrentStats_138_->spellResistanceBuff_5a_2_);
             }
         }
         if ((action->flags_10_ & 4) && (target->pCurrentStats_138_->statusFlags_14_ & 0x20000)) {
-            damage = damage * func_020748a8((signed char)target->pCurrentStats_138_->breathResistanceBuff_5a_5_);
+            damage = damage * GetBreathResistanceMultiplier_020748a8((signed char)target->pCurrentStats_138_->breathResistanceBuff_5a_5_);
         }
         if ((action->flags_10_ & 0x10) && target && actionRunner->pBattle_10_->isLethalHit_8e94_ == 0) {
             if (target->pCurrentStats_138_->stance_21_ <= 3) {
@@ -437,11 +437,11 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         struct Struct_ov024_021e6a90_11* attacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
         if (attacker) {
             if (action->flags_10_ & 0x80000) {
-                if (func_02085154(attacker->pPartyMemberData_150_)) {
+                if (IsUnblockableWeaponEquipped_02085154(attacker->pPartyMemberData_150_)) {
                     actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;
                 }
             }
-            if ((action->flags_10_ & 0x40000) && func_020851d8(attacker->pPartyMemberData_150_)) {
+            if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(attacker->pPartyMemberData_150_)) {
                 damage = 1.0f;
                 isFixedDamage = 1;
                 actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;

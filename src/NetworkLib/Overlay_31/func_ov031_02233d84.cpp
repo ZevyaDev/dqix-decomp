@@ -4,7 +4,7 @@ extern "C" int AdvanceWifiConnection_ov031_02212ee8(void);
 extern "C" void RemoveSignalStrengthIcon_ov031_02223b1c(void);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
-extern "C" ARM int func_ov031_02212fb8(void);
+extern "C" ARM int GetWifiConnectionStatus_ov031_02212fb8(void);
 extern "C" ARM void func_ov031_0222ea14(void* arg0);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_02233d84(void* arg0) {
         if (gConnectionTestPage_ov031_02290cd0.unknown_4_ == 0) {
             var1 = 0xffff3be9;
         } else {
-            var1 = func_ov031_02212fb8();
+            var1 = GetWifiConnectionStatus_ov031_02212fb8();
         }
         if (var1 >= -10) {
             var1 = 0xffff3be9;

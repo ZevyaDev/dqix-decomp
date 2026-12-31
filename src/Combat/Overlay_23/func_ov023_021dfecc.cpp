@@ -8,7 +8,7 @@
 #include "Resource/PAC.h"
 
 struct Struct_ov023_021dcb70;
-extern "C" unsigned char func_ov023_021dcb70(struct Struct_ov023_021dcb70* arg0);
+extern "C" unsigned char GetItemInfoPanelKind_ov023_021dcb70(struct Struct_ov023_021dcb70* itemData);
 
 struct Struct_020534ac;
 
@@ -54,7 +54,7 @@ extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
     int backgroundLoader = (int)BackgroundLoader::GetInstance();
     int loadTaskId = *(int*)(panelBytes + Enum_ov023_021dfecc_1844);
     if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(loadTaskId)) != 0) {
-        unsigned char panelKind = func_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)(panelBytes + 0x50));
+        unsigned char panelKind = GetItemInfoPanelKind_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)(panelBytes + 0x50));
         ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)(panelBytes + Enum_ov023_021dfecc_1844)), (void**)(&panelArchive), (unsigned int*)(&panelArchiveSize));
 
 #if defined(jpn)

@@ -24,21 +24,21 @@ extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* 
 struct YesNoWindow_020e2834;
 extern "C" void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(struct YesNoWindow_020e2834* yesNoWindow);
 
-// USA: func_ov003_02160240
-extern "C" ARM void func_ov003_02160240(char* arg0) {
-    if (*(unsigned char*)(arg0 + Enum_ov003_02160240_1187) == 0) return;
-    if (*(struct MenuLayout_0207fd88**)(arg0 + Enum_ov003_02160240_804) != 0) {
-        CopyMenuLayoutBGScreenDataToVRAM_0207fd88(*(struct MenuLayout_0207fd88**)(arg0 + Enum_ov003_02160240_804));
+// USA: CopyPattyPavoMenuToVRAM_ov003_02160240
+extern "C" ARM void CopyPattyPavoMenuToVRAM_ov003_02160240(char* pattyMenu) {
+    if (*(unsigned char*)(pattyMenu + Enum_ov003_02160240_1187) == 0) return;
+    if (*(struct MenuLayout_0207fd88**)(pattyMenu + Enum_ov003_02160240_804) != 0) {
+        CopyMenuLayoutBGScreenDataToVRAM_0207fd88(*(struct MenuLayout_0207fd88**)(pattyMenu + Enum_ov003_02160240_804));
     }
-    func_ov003_0216720c(arg0);
-    if (*(char**)(arg0 + Enum_ov003_02160240_792) != 0) {
-        func_ov003_0216757c(*(char**)(arg0 + Enum_ov003_02160240_792));
+    func_ov003_0216720c(pattyMenu);
+    if (*(char**)(pattyMenu + Enum_ov003_02160240_792) != 0) {
+        func_ov003_0216757c(*(char**)(pattyMenu + Enum_ov003_02160240_792));
     }
-    if (*(void**)(arg0 + Enum_ov003_02160240_912) == 0) return;
-    unsigned char* var0 = *(unsigned char**)((char*)(*(void**)(arg0 + Enum_ov003_02160240_912)) + 0x10);
-    int var1;
-    SetDisplayWindowInsideLayers_020e2d24((int*)(var0 + 0x28), 0x19, 1);
-    var1 = IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(arg0 + Enum_ov003_02160240_912));
-    SetDisplayWindowEnabled_020e2cc4((struct DisplayWindow_020439b0*)(var0 + 0x28), var1);
-    ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((struct YesNoWindow_020e2834*)*(void**)(arg0 + Enum_ov003_02160240_912));
+    if (*(void**)(pattyMenu + Enum_ov003_02160240_912) == 0) return;
+    unsigned char* window = *(unsigned char**)((char*)(*(void**)(pattyMenu + Enum_ov003_02160240_912)) + 0x10);
+    int isYesNoWindowOpen;
+    SetDisplayWindowInsideLayers_020e2d24((int*)(window + 0x28), 0x19, 1);
+    isYesNoWindowOpen = IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(pattyMenu + Enum_ov003_02160240_912));
+    SetDisplayWindowEnabled_020e2cc4((struct DisplayWindow_020439b0*)(window + 0x28), isYesNoWindowOpen);
+    ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((struct YesNoWindow_020e2834*)*(void**)(pattyMenu + Enum_ov003_02160240_912));
 }

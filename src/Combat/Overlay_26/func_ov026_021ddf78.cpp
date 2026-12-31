@@ -93,7 +93,7 @@ extern "C" Struct_ov026_021ddf78_7* GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(Struct_ov026_021ddf78_7*);
 extern "C" Struct_ov026_021ddf78_8* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
+extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void SetMessageString_02046574(Struct_ov026_021ddf78_7*, int, char*);
 extern "C" Struct_ov026_021ddf78_9* func_ov017_021b8478(void*);
 extern "C" void* func_ov017_021b8468(void*);
@@ -147,7 +147,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov026_021ddf
         var3[var7] = var8->unknown_0_;
         for (int var12 = 0; var12 < var8->unknown_a_0_; var12++) {
             Struct_ov026_021ddf78_8* var13 = GetEnemyByIndex_0200fea4(var4, var8->unknown_2_[var12] + 0xc0);
-            if (var13 == 0 || IsDead_02010088((Struct_02010088*)var13) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)var13)) {
+            if (var13 == 0 || IsDead_02010088((Struct_02010088*)var13) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)var13)) {
                 continue;
             }
             if (var13->unknown_148_ == 0) {

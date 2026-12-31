@@ -10,11 +10,11 @@ extern "C" void DrawItemInfoPanelStats_ov023_021ddf5c(void *panel, int memberInd
 
 struct Struct_ov004_02158bd4 {
 	char unknown_0_[REGION_FIELD_0];
-	unsigned char unknown_79a_;
+	unsigned char memberIndex_79a_;
 };
 
-// USA: func_ov023_021fbdf4
-extern "C" ARM void func_ov023_021fbdf4(struct Struct_ov004_02158bd4 *arg0, int arg1) {
-	arg0->unknown_79a_ = arg1;
-	DrawItemInfoPanelStats_ov023_021ddf5c((char*)arg0 + 0x20, arg1);
+// USA: SetItemInfoPanelMember_ov023_021fbdf4
+extern "C" ARM void SetItemInfoPanelMember_ov023_021fbdf4(struct Struct_ov004_02158bd4 *itemInfoPanel, int memberIndex) {
+	itemInfoPanel->memberIndex_79a_ = memberIndex;
+	DrawItemInfoPanelStats_ov023_021ddf5c((char*)itemInfoPanel + 0x20, memberIndex);
 }

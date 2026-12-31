@@ -110,8 +110,8 @@ struct Struct_ov009_021842a0_2 {
     int loadTaskIds_c5c_[3];
     char textureArena_c68_[0x70];
     Object3D effectModel_cd8_;
-    unsigned char unknown_d84_;
-    unsigned char unknown_d85_;
+    unsigned char choiceIndex_d84_;
+    unsigned char cursorChange_d85_;
     char unknown_d86_[2];
     Struct_ov005_0215840c_2* pMemberData_d88_;
     char unknown_d8c_[0xd96 - 0xd8c];
@@ -120,7 +120,7 @@ struct Struct_ov009_021842a0_2 {
     char unknown_d9a_[2];
     unsigned int flags_d9c_;
     signed char unknown_da0_[2];
-    unsigned char unknown_da2_;
+    unsigned char vocation_da2_;
     unsigned char gender_da3_;
 };
 

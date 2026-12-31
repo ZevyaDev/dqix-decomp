@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02088e48
-extern "C" ARM void func_02088e48(unsigned char* arg0, unsigned char arg1) {
-    arg0[0x7e] = arg1;
-    arg0[0xa1] = 0;
-    *(int*)(arg0 + 0x18) |= 0x1000;
+// USA: SetRage_02088e48
+extern "C" ARM void SetRage_02088e48(unsigned char* stats, unsigned char rageTurns) {
+    stats[0x7e] = rageTurns;
+    stats[0xa1] = 0;
+    *(int*)(stats + 0x18) |= 0x1000;
 }

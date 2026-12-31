@@ -13,7 +13,7 @@ void *GetParty_02010828(void *);
 int IsAbbeyCancelPressed_ov003_02155208(void *);
 void OpenAbbeyYesNoWindow_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
-int func_ov003_02155fc0(void *, int);
+int IsAbbeyMemberDead_ov003_02155fc0(void *, int);
 void func_ov003_02158334(void *);
 }
 
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         arg0->pCursorTextId_8_  = 0;
         short var4    = (short) (arg0->memberCursorTextId_1e2_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, arg0->windowId_1e6_));
         arg0->memberIndex_1f7_ = arg0->unknown_1f2_[var4];
-        if (func_ov003_02155fc0(arg0, arg0->memberIndex_1f7_) != 0) {
+        if (IsAbbeyMemberDead_ov003_02155fc0(arg0, arg0->memberIndex_1f7_) != 0) {
             arg0->messageIds_1ec_  = 0x31;
             arg0->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(var2);

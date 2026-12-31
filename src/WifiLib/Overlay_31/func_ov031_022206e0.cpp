@@ -23,7 +23,7 @@ extern Struct_ov031_0224fac0 data_ov031_0224fac0;
 extern "C" unsigned char* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char** readPosition, unsigned char* messageEnd, int* outFieldType, int* outValueLength);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int func_ov031_022228c0(char* arg0, int arg1);
+extern "C" int FormatHexByte_ov031_022228c0(char* text, int value);
 
 #define SWAP16(v) ((unsigned short)((unsigned char)((v) >> 8) | (((v) << 8) & 0xff00)))
 
@@ -88,7 +88,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                     int var14 = 0;
                     if (var14 < var5) {
                         do {
-                            var13 += func_ov031_022228c0(var13, *(char*)var6++);
+                            var13 += FormatHexByte_ov031_022228c0(var13, *(char*)var6++);
                             var14++;
                         } while (var14 < var5);
                     }

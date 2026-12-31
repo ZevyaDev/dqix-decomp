@@ -11,7 +11,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2,
 #define RG(u, j) (u)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
-extern "C" void func_ov002_0215ddbc(void* arg0);
+extern "C" void OpenTargetItemListWindow_ov002_0215ddbc(void* menu);
 
 struct TextWindowManager_0205dee8 {
     char unknown_0_[0xb0];
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov002_0215dae0(unsigned char* arg0) {
     OpenTextWindow_0205d304(arg0 + 0x2c8 + 0xc00, *(int*)(arg0 + 0x1000 + 0xbd0), 0, 1, 0, 1, 0, 0);
 #endif
 
-    func_ov002_0215ddbc(arg0);
+    OpenTargetItemListWindow_ov002_0215ddbc(arg0);
 
     SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), RG(0xb, 0xc));
 

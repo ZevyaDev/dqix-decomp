@@ -25,7 +25,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" int IsQuestersRestVIPZone_02098240(int questersRest, int zoneId);
 extern "C" int IsQuestersRestLobbyZone_02098210(int questersRest, int zoneId);
-extern "C" void func_020989cc(Struct_02097cac_2* arg0);
+extern "C" void UpdateQuestersRestLevel_020989cc(Struct_02097cac_2* questersRest);
 extern "C" void func_ov017_021d3e3c(unsigned char arg0);
 
 #define FLAG130(obj) (*(int*)(*(void**)((char*)(obj) + 0x130)))
@@ -48,7 +48,7 @@ extern "C" ARM void ApplyQuestersRestLevelToZoneEntry_02097cac(Struct_02097cac_2
     if (IsQuestersRestLobbyZone_02098210((int)questersRest, destinationZoneId) &&
         (!IsQuestersRestLobbyZone_02098210((int)questersRest, currentZoneId) || zoneEntry->isQuestersRestLevelApplied_65_ != 0)) {
         if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && (FLAG130(protagonist) & 1) == 0) {
-            func_020989cc(questersRest);
+            UpdateQuestersRestLevel_020989cc(questersRest);
         }
         int questersRestLevel = questersRest->unknown_1b3c_;
         func_ov017_021d3e3c(questersRestLevel);

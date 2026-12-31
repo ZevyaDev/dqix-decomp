@@ -156,7 +156,7 @@ extern "C" void func_0209b448(Struct_0209afd4_5* arg0, int arg1, Struct_ov017_02
 extern "C" GroundAttributes_0204bd7c* func_02033fa0(void* arg0);
 extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* groundAttributes);
 extern "C" Struct_02099a68* func_02011584(void* gameState);
-extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
+extern "C" int GetZoneEncounterMask_02099a68(Struct_02099a68* mapList, unsigned short battleZoneId);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
 extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" void SetUpBattleEnemyGroups_ov000_0215d414(Struct_01ff91ac_22* battle, Struct_ov017_021b7284_3* enemySetup);
@@ -180,7 +180,7 @@ extern "C" int HasMemberJoinedBattle_0207da30(unsigned char* battleJoinTable, in
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void SetBattleJoinDecision_0207d7f4(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining, signed char ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
 extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
-extern "C" void func_ov017_021ca2a0(int arg0, int arg1);
+extern "C" void SendBattleMemberJoin_ov017_021ca2a0(int protagonistObjectIndex, int battleId);
 
 struct Struct_ov017_021b7284_10 {
     unsigned short battleId_0_;
@@ -261,7 +261,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             }
             int monsterId = monster->monsterId_2_;
             unsigned short battleZoneId = GetBattleZoneId_0204bd7c(func_02033fa0(currentLeader));
-            int encounterMask = func_02099a68(func_02011584(encounterGameState), battleZoneId);
+            int encounterMask = GetZoneEncounterMask_02099a68(func_02011584(encounterGameState), battleZoneId);
             Struct_ov017_021b7284_5* fieldEncounterGroup = func_0209bdc8((Struct_0209bdc8*)activeZone->fieldEncounterGroups_60_, lightingManager->timeOfDayIndex_, encounterMask);
             unsigned short groupId;
             if (fieldEncounterGroup != NULL) {
@@ -350,7 +350,7 @@ done:
             int playerCount = wireless->unknown_100d_;
             if (playerCount > 1) {
                 if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0 && isJoiningLate != 0) {
-                    func_ov017_021ca2a0(0, battleManager->battleId_24_);
+                    SendBattleMemberJoin_ov017_021ca2a0(0, battleManager->battleId_24_);
                     battleManager->unknown_4c_ = 1;
                     battleManager->state_6b4_ = 2;
                 } else {

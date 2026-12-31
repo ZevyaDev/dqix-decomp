@@ -24,7 +24,7 @@ struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 
 struct Struct_ov017_021bac8c;
-extern "C" void func_ov017_021bac8c(struct Struct_ov017_021bac8c* arg0);
+extern "C" void FreeInnTaskMemory_ov017_021bac8c(struct Struct_ov017_021bac8c* innTask);
 
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void LoadFileTables_020a0c0c(void);
@@ -32,7 +32,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 
 extern "C" void ResetInn_ov003_0215c650(void* inn);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, void* allocator);
-extern "C" void func_ov003_0215caa4(void* arg0);
+extern "C" void SetInnHostDisconnected_ov003_0215caa4(void* inn);
 extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateInnTask_ov017_021bacd8(Struct_ov017_021bacd8* innTask)
     }
     if (step == 1) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-            func_ov003_0215caa4(innTask->pInn_20_);
+            SetInnHostDisconnected_ov003_0215caa4(innTask->pInn_20_);
         }
         if (UpdateInn_ov003_0215c924(innTask->pInn_20_, tickCount) != 0) {
             innTask->step_8_ += 1;
@@ -102,7 +102,7 @@ extern "C" ARM void UpdateInnTask_ov017_021bacd8(Struct_ov017_021bacd8* innTask)
     if (step != 3) {
         return;
     }
-    func_ov017_021bac8c((struct Struct_ov017_021bac8c*)innTask);
+    FreeInnTaskMemory_ov017_021bac8c((struct Struct_ov017_021bac8c*)innTask);
     ClearFlags04((GameResources*)gameResources, 0xc0);
     EnablePlayerControl_020397c0(currentLeader);
     ClearCameraFlags_020a28b0((unsigned char*)camera, 3);

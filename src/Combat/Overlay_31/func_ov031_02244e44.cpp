@@ -82,7 +82,7 @@ extern "C" int func_ov031_022075a4(Struct_ov031_022075a4*, int, int);
 extern "C" Struct_ov031_02244e44* LookUpHostRecord_ov031_02207440(Struct_ov031_022075a4*);
 extern "C" int ConnectSocket_ov031_02207230(void*, Struct_ov031_02207230*);
 extern "C" int WaitForSocketEvents_ov031_0220783c(int*, int, int, int);
-extern "C" int func_ov031_0220728c(int, int, int);
+extern "C" int ReceiveSocketDataIntoBuffer_ov031_0220728c(int, int, int);
 extern "C" int func_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
 extern "C" int CloseSocket_ov031_02207434(Struct_ov031_022075a4*);
 extern "C" void ShutdownIPStack_ov031_022077c0();
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         if (WaitForSocketEvents_ov031_0220783c(var11, 1, 0x7fd88, 0) > 0) {
             Struct_ov031_02244e44_4 var12;
             memset(&var12, 0, 0x14);
-            if (func_ov031_0220728c((int)arg0->unknown_42c_, (int)&var12, 0x14) < 0) {
+            if (ReceiveSocketDataIntoBuffer_ov031_0220728c((int)arg0->unknown_42c_, (int)&var12, 0x14) < 0) {
                 GetCurrentTimestamp();
                 if (data_ov031_02291e04.unknown_18_) {
                     Struct_ov031_02244e44_2* var13 = ((Struct_ov031_02244e44_3*)GameState::GetInstance())->inline_ov031_02244e44();

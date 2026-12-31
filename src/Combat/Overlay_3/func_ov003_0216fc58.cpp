@@ -18,7 +18,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205d
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
-extern "C" short func_ov003_0216df38(char* arg0, struct Struct_0201099c_3* arg1, int arg2);
+extern "C" short BuildGuestMenuText_ov003_0216df38(char* menuText, struct Struct_0201099c_3* stringList, int isInRoyalSuite);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
@@ -130,7 +130,7 @@ extern "C" ARM void OpenGuestMenu_ov003_0216fc58(char* guestList, int isInRoyalS
     __clear(menuText, 0x200);
     AppendFrameTag_02041c08(menuText, entryIndex, 8, 5, 5, 5);
 
-    short tileWidth = func_ov003_0216df38(menuText, (struct Struct_0201099c_3*)(guestList + 0xdc), isInRoyalSuite);
+    short tileWidth = BuildGuestMenuText_ov003_0216df38(menuText, (struct Struct_0201099c_3*)(guestList + 0xdc), isInRoyalSuite);
 
     windowManager = *(char**)(guestList + 0x3c);
     *(short*)(windowManager + 0xa4) = (short)((0x20 - tileWidth) >> 1);

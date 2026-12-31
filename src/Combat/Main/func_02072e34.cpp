@@ -14,18 +14,18 @@ struct Struct_02072e34 {
     int unknown_28_;
 };
 
-// USA: func_02072e34
-extern "C" ARM void func_02072e34(int arg0, struct Struct_02072e34* arg1) {
-    int var0 = arg0 * 12;
-    arg1->unknown_0_ = arg0;
-    arg1->unknown_4_ = var0 + 19;
-    arg1->unknown_8_ = var0 + 20;
-    arg1->unknown_c_ = var0 + 21;
-    arg1->unknown_10_ = var0 + 22;
-    arg1->unknown_14_ = var0 + 23;
-    arg1->unknown_18_ = var0 + 25;
-    arg1->unknown_1c_ = var0 + 27;
-    arg1->unknown_20_ = var0 + 28;
-    arg1->unknown_24_ = var0 + 29;
-    arg1->unknown_28_ = -1;
+// USA: GetPartyMemberPartObjectIndices_02072e34
+extern "C" ARM void GetPartyMemberPartObjectIndices_02072e34(int memberIndex, struct Struct_02072e34* partObjectIndices) {
+    int partIndexBase = memberIndex * 12;
+    partObjectIndices->unknown_0_ = memberIndex;
+    partObjectIndices->unknown_4_ = partIndexBase + 19;
+    partObjectIndices->unknown_8_ = partIndexBase + 20;
+    partObjectIndices->unknown_c_ = partIndexBase + 21;
+    partObjectIndices->unknown_10_ = partIndexBase + 22;
+    partObjectIndices->unknown_14_ = partIndexBase + 23;
+    partObjectIndices->unknown_18_ = partIndexBase + 25;
+    partObjectIndices->unknown_1c_ = partIndexBase + 27;
+    partObjectIndices->unknown_20_ = partIndexBase + 28;
+    partObjectIndices->unknown_24_ = partIndexBase + 29;
+    partObjectIndices->unknown_28_ = -1;
 }

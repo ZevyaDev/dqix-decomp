@@ -23,7 +23,7 @@ extern "C" void SendFlagManagerChange_ov017_021d0924(int changeType, unsigned ch
 
 struct Struct_0206dee8;
 struct Struct_0206dec8;
-extern "C" void func_0206dee8(Struct_0206dee8* arg0, unsigned char arg1, unsigned char* arg2, unsigned char* arg3, unsigned char* arg4);
+extern "C" void GetStoryRecord_0206dee8(Struct_0206dee8* flagManager, unsigned char storyRecordIndex, unsigned char* outChapter, unsigned char* outStep, unsigned char* outSubStep);
 extern "C" void func_0206dec8(Struct_0206dec8* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4);
 
 extern "C" void ClearStoryChapterFlags_0206e080(char* flagManager, int storyRecordIndex);
@@ -41,7 +41,7 @@ extern "C" ARM void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapte
     int* wireless = func_0202ae18();
     char* talkCounts = *(char**)((char*)GetGameResources() + Enum_020703c8_17604);
 
-    func_0206dee8((Struct_0206dee8*)flagManager, storyRecordIndex, &currentChapter, &currentStep, &currentSubStep);
+    GetStoryRecord_0206dee8((Struct_0206dee8*)flagManager, storyRecordIndex, &currentChapter, &currentStep, &currentSubStep);
     if (currentSubStep + (currentChapter * 10000 + currentStep * 100) >= subStep + (chapter * 10000 + step * 100)) {
         return;
     }

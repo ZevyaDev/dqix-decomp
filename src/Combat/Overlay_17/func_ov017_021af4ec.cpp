@@ -16,7 +16,7 @@
 extern "C" void* func_020d6c00(void);
 extern "C" int* GetNoticeQueue_020936f8(void);
 struct Struct_0209494c;
-extern "C" int func_0209494c(struct Struct_0209494c* arg0);
+extern "C" int IsNoticeQueueIdle_0209494c(struct Struct_0209494c* noticeQueue);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0202ae24(void);
@@ -45,7 +45,7 @@ extern "C" ARM unsigned char EndHostConnectionAfterErrorNotice_ov017_021af4ec(St
 #endif
 	unsigned int* globalFlags = (unsigned int*)func_020d6c00();
 	struct Struct_0209494c* noticeQueue = (struct Struct_0209494c*)GetNoticeQueue_020936f8();
-	if (func_0209494c(noticeQueue)) {
+	if (IsNoticeQueueIdle_0209494c(noticeQueue)) {
 		SetGlobalFlags_020466e4(globalFlags, 0x20);
 		int gameResources = (int)GetGameResources();
 		void* wireless = func_0202ae18();

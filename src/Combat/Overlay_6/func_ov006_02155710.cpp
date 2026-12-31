@@ -6,7 +6,7 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void func_ov023_021dd4cc(void* arg0, int arg1);
+extern "C" void RequestItemInfoPanelSpriteSet_ov023_021dd4cc(void* panel, int spriteSet);
 
 // USA: RequestKrakPotItemInfo_ov006_02155710
 extern "C" ARM void RequestKrakPotItemInfo_ov006_02155710(void* krakPotMainScreen, unsigned short ingredientId, unsigned char itemCategory) {
@@ -21,7 +21,7 @@ extern "C" ARM void RequestKrakPotItemInfo_ov006_02155710(void* krakPotMainScree
 
     unsigned short flags = *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2));
     *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2)) = flags | 2;
-    func_ov023_021dd4cc((char*)krakPotMainScreen + R(0x964, 0xae4), 2);
+    RequestItemInfoPanelSpriteSet_ov023_021dd4cc((char*)krakPotMainScreen + R(0x964, 0xae4), 2);
 
     *(unsigned short*)((char*)krakPotMainScreen + R(0x10b4, 0x12b8)) = ingredientId;
     *(unsigned char*)((char*)krakPotMainScreen + R(0x10b6, 0x12ba)) = itemCategory;

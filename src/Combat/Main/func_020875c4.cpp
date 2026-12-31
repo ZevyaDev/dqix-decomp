@@ -14,16 +14,16 @@ struct Struct_02087574_2 {
 
 struct Struct_02087574 {
     unsigned char unknown_0_[0xf2c];
-    struct Struct_02087574_2 unknown_f2c_[3];
+    struct Struct_02087574_2 heldItemRecords_f2c_[3];
 };
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" struct Struct_02087574_2* func_02087574(struct Struct_02087574* arg0, int arg1);
+extern "C" struct Struct_02087574_2* FindPattyMemberHeldItemRecord_02087574(struct Struct_02087574* party, int pattyMemberId);
 
 // USA: func_020875c4
 extern "C" ARM void func_020875c4(
     struct Struct_02087574* arg0, int arg1, int arg2) {
-    struct Struct_02087574_2* var0 = func_02087574(arg0, arg1);
+    struct Struct_02087574_2* var0 = FindPattyMemberHeldItemRecord_02087574(arg0, arg1);
     if (var0 == 0) {
         return;
     }

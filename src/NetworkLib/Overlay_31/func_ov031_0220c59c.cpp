@@ -6,7 +6,7 @@ extern "C" void SquareBigNumber_ov031_0220bf5c(unsigned short*, unsigned short*,
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void AddBigNumbers_ov031_0220bb7c(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short*, unsigned short*, unsigned short*, int);
-extern "C" int func_ov031_0220bdcc(unsigned short*, unsigned short*, int);
+extern "C" int CompareBigNumbers_ov031_0220bdcc(unsigned short*, unsigned short*, int);
 
 // USA: func_ov031_0220c59c
 extern "C" ARM void func_ov031_0220c59c(unsigned short* arg0, unsigned short* arg1,
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0220c59c(unsigned short* arg0, unsigned short* ar
     AddBigNumbers_ov031_0220bb7c(arg0, arg0, arg8, arg3);
     memmove(arg0, arg0 + arg4, var1);
     VectorizedMemset(arg0 + arg3 - arg4, 0, arg4 * 2);
-    int var2 = func_ov031_0220bdcc(arg0, arg5, arg3);
+    int var2 = CompareBigNumbers_ov031_0220bdcc(arg0, arg5, arg3);
     switch (var2) {
     case 0:
         VectorizedMemset(arg0, 0, var0);

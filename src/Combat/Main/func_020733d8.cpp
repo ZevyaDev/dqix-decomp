@@ -54,7 +54,7 @@ extern "C" int IsPointInBoundingBox_02031118(Vector3i* point, struct Struct_0207
 extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* segmentEnd, Vector3i* point, Vector3i* nearestPoint);
 
 extern "C" void func_02073d50(struct Struct_020733d8_2* arg0, int arg1, int arg2, int arg3);
-extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
+extern "C" int IsNodeOccupiedByFieldMonster_02073d58(int nodeId, void* activeZone, int ignoredObjectIndex);
 extern "C" int func_02073dfc(unsigned char* arg0, Vector3i* arg1);
 extern "C" void* PickFieldEncounterGroup_02073ec4(int areaMask, void* groups);
 extern "C" int func_02073fdc(void* arg0);
@@ -359,7 +359,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
             nextNodeId = -1;
             candidateCount = 0;
             for (j = 0; j < currentNode->linkCount_2_; j++) {
-                if (func_02073d58(currentNode->pLinks_c_[j]->id_0_, activeZone, nextNodeId) != 0) {
+                if (IsNodeOccupiedByFieldMonster_02073d58(currentNode->pLinks_c_[j]->id_0_, activeZone, nextNodeId) != 0) {
                     continue;
                 }
                 candidateNodes[candidateCount++] = currentNode->pLinks_c_[j];
@@ -378,7 +378,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
                     }
                 }
                 if (isUnlisted) {
-                    if (func_02073d58(currentNodeId, activeZone, -1) == 0) {
+                    if (IsNodeOccupiedByFieldMonster_02073d58(currentNodeId, activeZone, -1) == 0) {
                         candidateNodes[candidateCount++] = currentNode;
                     }
                 }

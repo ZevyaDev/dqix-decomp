@@ -15,7 +15,7 @@ struct Struct_020dcd40 { unsigned char unknown_0_[0x30]; };
 
 extern "C" unsigned short* GetZone3D_02012fe4(void* arg0);
 extern "C" int func_02086e9c(Struct_02086e9c* arg0);
-extern "C" Struct_02086e50* func_02086e50(Struct_02086e50* arg0, int arg1);
+extern "C" Struct_02086e50* FindPattyMemberById_02086e50(Struct_02086e50* party, int pattyMemberId);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int memberIndex);
 extern "C" char* FindFreePartyMemberData_02010954(char* gameState);
 extern "C" void ResetSavedMenuSelections_02086380(unsigned char* memberData);
@@ -47,7 +47,7 @@ extern "C" ARM int AddJoiningPattyMembers_020dcd40() {
         if (pattyMemberId < 0) {
             break;
         }
-        Struct_02086e50* pattyMember = func_02086e50((Struct_02086e50*)party, pattyMemberId);
+        Struct_02086e50* pattyMember = FindPattyMemberById_02086e50((Struct_02086e50*)party, pattyMemberId);
         if (pattyMember == NULL) {
             break;
         }

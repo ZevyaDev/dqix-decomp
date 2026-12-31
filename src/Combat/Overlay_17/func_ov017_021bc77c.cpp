@@ -64,7 +64,7 @@ struct Struct_02011590;
 extern "C" int func_02011590(Struct_02011590*);
 extern "C" void func_020115f4(void*, unsigned short);
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
-extern "C" void func_ov017_021bb0c4(unsigned char*);
+extern "C" void ResetEventTaskForNextEvent_ov017_021bb0c4(unsigned char*);
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -77,7 +77,7 @@ extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void* GetEventSyncTable_020e3808();
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 struct EventSyncEntry_020e385c;
-extern "C" void func_020e3a50(EventSyncEntry_020e385c*, int, int, int);
+extern "C" void MarkEventSyncPlayerFinished_020e3a50(EventSyncEntry_020e385c*, int, int, int);
 extern "C" void RemoveEventSyncEntry_020e3994(EventSyncEntry_020e385c*, int, int);
 struct Struct_02040774_2;
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*, int, int, int);
@@ -90,7 +90,7 @@ struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void PlacePartyAfterEvent_ov017_021bd704(void* eventEntry);
 void SetMainBrightness(GameResources*, int, int);
-extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
+extern "C" void SendScriptedBattleQueryOrReply_ov017_021cdd70(unsigned short scriptedBattleId, unsigned short eventStatus, unsigned short eventId, unsigned short doneFlagOffset, unsigned short zoneId, unsigned short syncEventId, unsigned char recipientIndex);
 extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int selectedMemberId);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
@@ -316,7 +316,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     if (eventTask->nextEventId_11a_) {
         eventTask->eventId_8_ = eventTask->nextEventId_11a_;
         eventTask->isChainedEvent_fd_ = 1;
-        func_ov017_021bb0c4((unsigned char*)eventTask);
+        ResetEventTaskForNextEvent_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
     }
     if (*((unsigned char*)gameResources + Enum_ov017_021bc77c_17122) == 0) {
@@ -361,7 +361,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);
     void* eventSyncTable = GetEventSyncTable_020e3808();
     if (battleManager[2]) {
-        func_020e3a50((EventSyncEntry_020e385c*)eventSyncTable, GetProtagonistObjectIndex_020100a8(gameState), 1, *(unsigned short*)((unsigned char*)eventTask + 0x18));
+        MarkEventSyncPlayerFinished_020e3a50((EventSyncEntry_020e385c*)eventSyncTable, GetProtagonistObjectIndex_020100a8(gameState), 1, *(unsigned short*)((unsigned char*)eventTask + 0x18));
     } else if (*(int*)(zoneEntry + 0x20) <= 0 || zoneEntry[2] == 0) {
         RemoveEventSyncEntry_020e3994((EventSyncEntry_020e385c*)eventSyncTable, 1, *(unsigned short*)((unsigned char*)eventTask + 0x18));
     }
@@ -388,7 +388,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         *(unsigned short*)(battleManager + 0x6c4) = eventTask->postBattleZoneId_184_;
         if (IsLocalWirelessGuest_0202c540(wireless)) {
             eventTask->scriptedBattleId_14e_ = *(int*)(func_ov017_021b8478(*(unsigned char**)((unsigned char*)gameResources + Enum_ov017_021bc77c_14104)) + 0xc);
-            func_ov017_021cdd70(eventTask->scriptedBattleId_14e_, 0, 0, 0, 0, 0, 0);
+            SendScriptedBattleQueryOrReply_ov017_021cdd70(eventTask->scriptedBattleId_14e_, 0, 0, 0, 0, 0, 0);
             unsigned char* zoneLoadTask = RES_PTR(gameResources, 70c);
             if (zoneLoadTask[2]) {
                 RemoveFromQueue_02046a8c(queue, zoneLoadTask);
@@ -466,7 +466,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         } else {
             eventTask->eventId_8_ = eventTask->unknown_146_;
         }
-        func_ov017_021bb0c4((unsigned char*)eventTask);
+        ResetEventTaskForNextEvent_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
     } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (currentZoneId = *zone, currentZoneId == firstPartyMember->obj3D_.GetField06()) &&
                eventTask->hostSyncType_13c_ == 0 && (short)eventTask->unknown_146_ >= 0) {

@@ -112,7 +112,7 @@ struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov024_021e80e4* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_021e80e4* entry);
 struct Struct_ov000_02159f7c;
-extern "C" int func_ov000_02159f7c(void*, Struct_ov000_02159f7c*);
+extern "C" int IsActionResultAvoided_ov000_02159f7c(void*, Struct_ov000_02159f7c*);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov024_021e80e4_11* result, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021e80e4_4* actionRunner, int targetIndex, struct Struct_ov024_021e80e4_9* action, int isIneffective);
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         if (arg2->unknown_18_.unknown_0_5_ == 1) {
             var17 = 0;
             for (var16 = var14->unknown_0_; var16 != 0; var16 = var16->pNext_20_) {
-                if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
+                if (IsActionResultAvoided_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
                     if (IN_RANGE_021e80e4(var15)) {
                         var9 = 0;
                         var5++;
@@ -266,7 +266,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
             } else {
                 struct Struct_ov024_021e80e4* var26 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
                 if (var26 != 0 && var26->unknown_0_ != 0) {
-                    if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var26->unknown_0_) != 0) {
+                    if (IsActionResultAvoided_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var26->unknown_0_) != 0) {
                         var10 = 0;
                         var9 = 0;
                     }

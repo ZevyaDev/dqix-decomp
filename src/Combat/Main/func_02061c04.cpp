@@ -103,7 +103,7 @@ extern "C" void *func_0208a9b4();
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void);
 struct Struct_02061c04_11;
 extern "C" void ResetTalkNPCAndReplies_ov017_021b994c(Struct_02061c04_11*);
-extern "C" void func_ov017_021d079c(unsigned char, unsigned char, unsigned short);
+extern "C" void SendTalkNPCQueryOrReply_ov017_021d079c(unsigned char, unsigned char, unsigned short);
 extern "C" void func_020ae990(int arg0);
 extern "C" void SetToggledBMDJEntryVisibility_020aea40(int groupIndex, int isHidden);
 extern "C" void RemoveNPCCompanions_ov017_02191484(void *gameResources);
@@ -115,7 +115,7 @@ extern "C" void QueueNPCCompanionLoad_ov017_021913d0(void *gameResources, int np
 struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
 extern int data_02108844;
 extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
-extern "C" void func_ov017_021d0860(int, int, int);
+extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int, int, int);
 extern "C" void func_ov017_02198f70(void*, int);
 extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520(void);
 extern "C" void func_ov017_0218d7b0(unsigned char*, char*);
@@ -133,7 +133,7 @@ extern "C" int GetStoryStep_020107d0(char*);
 extern "C" int GetStorySubStep_02010804(char*);
 extern "C" void ClearStoryChapterFlags_0206e080(char*, int);
 extern "C" void ClearStoryStepFlags_0206e0d0(char*, int);
-extern "C" void func_0206e348(unsigned char*, int, int);
+extern "C" void SetPartyTrickUnlocked_0206e348(unsigned char*, int, int);
 
 #if defined(jpn)
 #define REGION_VALUE(jpnValue, usaValue) jpnValue
@@ -218,7 +218,7 @@ extern "C" void SetBMDJEntryVisible_02013380(BMDJEntry_02013380*, int, int);
 extern "C" void DisableInputForDuration_020e1154(void *durationMs);
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void *task, unsigned char triggerConditionValue);
 extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void *task, unsigned char mapType, unsigned char qualityOrLegacyBossID, unsigned short seedOrLegacyBossLevel, unsigned char mapLocation);
-extern "C" void func_ov017_021a8614(void *arg0, short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5);
+extern "C" void QueueStarflightStopMenuTask_ov017_021a8614(void *gameResources, short isSterling, unsigned short firstStopId, unsigned short secondStopId, unsigned short thirdStopId, unsigned short fourthStopId);
 extern "C" void func_ov017_021ce110(int arg0, unsigned short arg1, unsigned short arg2, unsigned char arg3);
 extern "C" void func_0206e748(void *arg0, int arg1, int arg2, int arg3, int arg4);
 struct TriggerArea_02061c04_27;
@@ -636,7 +636,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         return 1;
     case 0x8e:
-        func_0206e348((unsigned char*)flagManager, action->unknown_2_, 1);
+        SetPartyTrickUnlocked_0206e348((unsigned char*)flagManager, action->unknown_2_, 1);
         return 1;
     case 0x8f: {
         if (action->unknown_2_ == 2)
@@ -1127,7 +1127,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         *((unsigned char *)var147 + 0x130) = 1;
         GameState *var148 = GameState::GetInstance();
         int var149 = *(int *)((char *)var148 + 0x5000 + REGION_VALUE(0x4c4, 0x724));
-        func_ov017_021d079c(4, 0, (unsigned short)var149);
+        SendTalkNPCQueryOrReply_ov017_021d079c(4, 0, (unsigned short)var149);
         *(int *)((char *)var147 + 0x12c) = var149;
         return 1;
     }
@@ -1248,7 +1248,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         ResetTriggerAreaReplies_ov017_0218b664((char*)var180);
         GameState::GetInstance();
         signed char var183 = *((signed char *)var180 + REGION_VALUE(0x4196, 0x4446));
-        func_ov017_021d0860(4, 0, var183);
+        SendTriggerAreaQueryOrReply_ov017_021d0860(4, 0, var183);
         *((unsigned char *)var180 + REGION_VALUE(0x4198, 0x4448)) = 1;
         var183 = *((signed char *)var180 + REGION_VALUE(0x4196, 0x4446));
         *((unsigned char *)var180 + REGION_VALUE(0x4197, 0x4447)) = var183;
@@ -1305,7 +1305,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0xd7: {
         void *var188 = GetGameResources();
-        func_ov017_021a8614(var188, (short)action->unknown_2_, action->unknown_4_, action->unknown_6_, action->unknown_8_, action->unknown_a_);
+        QueueStarflightStopMenuTask_ov017_021a8614(var188, (short)action->unknown_2_, action->unknown_4_, action->unknown_6_, action->unknown_8_, action->unknown_a_);
         return 1;
     }
     case 0xd8: {

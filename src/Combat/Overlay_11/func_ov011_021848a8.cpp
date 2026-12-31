@@ -11,7 +11,7 @@
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 extern "C" unsigned char IsTitleIdleTimeoutEnabled_02012034(void* gameState);
 extern "C" int _s32_div_f(int a, int b);
-extern "C" int func_ov017_021d4df8(void* arg0, int arg1);
+extern "C" int HasScriptEntry_ov017_021d4df8(void* scriptVM, int entryId);
 extern "C" void StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId);
 extern "C" void ResumeScript_ov017_021d4ccc(void* scriptVM);
 
@@ -35,7 +35,7 @@ extern "C" ARM void RunMenuScript_ov011_021848a8(void* menu) {
     }
 
     if (*(int*)((char*)menu + 0x10c) >= 0) {
-        if (func_ov017_021d4df8((char*)menu + 0xb8, *(int*)((char*)menu + 0x10c)) == 0) {
+        if (HasScriptEntry_ov017_021d4df8((char*)menu + 0xb8, *(int*)((char*)menu + 0x10c)) == 0) {
             *(int*)((char*)menu + 0x10c) = -1;
             return;
         }

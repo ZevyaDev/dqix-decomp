@@ -82,8 +82,8 @@ extern "C" void InitModifiableCombatStats_020891cc(Struct_ov000_02161e30_2*);
 extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_02161e30_2*, void*, int);
 extern "C" void SetEnemyMonsterData_02048850(Struct_02048850*, Struct_02048850_2*);
 extern "C" void SetEnemyMaxHPAndMP_02048934(void*, Struct_02048934*, Random*);
-extern "C" int func_ov000_02161bb8(Struct_ov000_02161e30_3*);
-extern "C" void func_ov000_02161bec(unsigned char*);
+extern "C" int FindFreeNameSuffix_ov000_02161bb8(Struct_ov000_02161e30_3*);
+extern "C" void AdvanceNextNameSuffix_ov000_02161bec(unsigned char*);
 static inline void* inline_ov000_02161e30(Struct_02048934* arg0) { return arg0->baseStats_2c_; }
 static inline int inline_ov000_02161e30_2(Struct_0208ab34_3* arg0) { SDK_NULL_ASSERT(arg0); return arg0->monsterKindCount_1_6_; }
 
@@ -144,7 +144,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     enemy->pCurrentStats_138_->currMP_2_ = maxMP;
     enemy->pCurrentStats_138_->maxMP_6_ = maxMP;
     Struct_ov000_02161e30_3* monsterKind = &encounter->monsterKinds_4c_[monsterKindIndex];
-    unsigned char nameSuffixIndex = func_ov000_02161bb8(monsterKind);
+    unsigned char nameSuffixIndex = FindFreeNameSuffix_ov000_02161bb8(monsterKind);
     enemy->nextMonsterId_186_ = monsterId;
     if (nameSuffixIndex == 1) nameSuffixIndex = 0;
     enemy->nextGroupIndex_18c_ = groupIndex;
@@ -152,5 +152,5 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     enemy->isNextMonsterPending_184_ = 1;
     int usedNameSuffixIndex = inline_ov000_02161e30_3(enemy);
     encounter->monsterKinds_4c_[monsterKindIndex].usedNameSuffixes_4_ |= 1 << usedNameSuffixIndex;
-    func_ov000_02161bec(&monsterKind->nextNameSuffix_0_);
+    AdvanceNextNameSuffix_ov000_02161bec(&monsterKind->nextNameSuffix_0_);
 }

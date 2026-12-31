@@ -25,7 +25,7 @@ struct Struct_0207958c;
 extern "C" LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" void func_0207dba8(void* arg0);
 extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
-extern "C" void func_ov000_0215fb04(void* arg0, int arg1);
+extern "C" void RemovePendingBattleJoin_ov000_0215fb04(void* battle, int memberIndex);
 extern "C" void SubmitFieldMonsterDespawnVote_ov017_02192654(int playerIndex, int fieldMonsterId, int isDespawnAllowed);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
@@ -127,7 +127,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
     if (battleManager->isQueued_2_ != 0) {
         void* battle = GetBattle_ov017_021b8470(battleManager);
         if (battle != NULL) {
-            func_ov000_0215fb04(battle, playerIndex);
+            RemovePendingBattleJoin_ov000_0215fb04(battle, playerIndex);
         }
     }
 

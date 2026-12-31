@@ -23,8 +23,8 @@ struct Struct_ov024_021e43e0_3 {
 	unsigned char dazzleSusceptibility_46_;
 };
 
-extern "C" int func_02088840(unsigned char* arg0);
-extern "C" int func_ov024_021e9198(struct Struct_ov024_021e43e0* arg0, int arg1, short arg2, int arg3);
+extern "C" int CanBeDazzled_02088840(unsigned char* stats);
+extern "C" int SelectDazzleMessage_ov024_021e9198(struct Struct_ov024_021e43e0* actionRunner, int targetIndex, short dazzleType, int isApplied);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void SetDazzle_02088854(unsigned char* arg0);
@@ -55,8 +55,8 @@ extern "C" ARM unsigned long long ApplyDazzleStatus_ov024_021e43e0(struct Struct
 	resultFlags.unknown_0_ = 0;
 	resultFlags.unknown_4_ = 0;
 	int dazzleType = action->dazzleType_32_;
-	if (func_02088840((unsigned char*)target->currentStats_) && roll < chance) {
-		messageId = func_ov024_021e9198(actionRunner, targetIndex, dazzleType, 1);
+	if (CanBeDazzled_02088840((unsigned char*)target->currentStats_) && roll < chance) {
+		messageId = SelectDazzleMessage_ov024_021e9198(actionRunner, targetIndex, dazzleType, 1);
 		if (!messageId) messageId = 0xf5;
 		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((struct Struct_ov024_021e43e0_3*)target->currentStats_)->statusFlags_14_, 0x40)) {
 			SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);

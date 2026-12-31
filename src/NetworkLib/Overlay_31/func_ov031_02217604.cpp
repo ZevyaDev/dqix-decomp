@@ -63,7 +63,7 @@ extern "C" int func_020cf25c(void*, void*);
 extern "C" unsigned char* GetAccessPointBSSID_ov031_0220f040(void);
 extern "C" unsigned char* GetAccessPointSSID_ov031_0220f084(unsigned short*);
 extern "C" unsigned char GetAccessPointInfoNumber_ov031_02213024(void);
-extern "C" int func_ov031_02213054(void*);
+extern "C" int CopyAccessPointInfoText_ov031_02213054(void*);
 extern char gUserIdFormat_ov031_02249c84[];
 extern char gPasswordFormat_ov031_02249c8c[];
 extern char gHexByteFormat_ov031_02249c94[];
@@ -144,7 +144,7 @@ extern "C" ARM int FormatAccountRequestFields_ov031_02217604(Struct_ov031_022176
         return 0;
     }
     VectorizedInvertedMemcpy(ssid, loginInfo->ssid_4e_, 32);
-    func_ov031_02213054(loginInfo->accessPointInfo_6f_ + 3);
+    CopyAccessPointInfoText_ov031_02213054(loginInfo->accessPointInfo_6f_ + 3);
     SetIRQInterruptState(priorState);
     return 1;
 }

@@ -29,7 +29,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" int GetEnemyTargetGroupIndex_ov000_021761c8(char* battleUI, int enemyTargetSlot);
-extern "C" int func_ov000_02175348(void* arg0, int arg1);
+extern "C" int CountListedEnemiesInGroup_ov000_02175348(void* battleUI, int groupIndex);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
@@ -60,7 +60,7 @@ extern "C" ARM int UpdatePanelEnemyTargetMenu_ov000_0217b380(struct Struct_ov000
     if (isConfirmed) {
         if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) {
             int groupIndex = GetEnemyTargetGroupIndex_ov000_021761c8((char*)data_ov000_02184294.pBattleUI_8_, cursorIndex);
-            int enemyCount = func_ov000_02175348(data_ov000_02184294.pBattleUI_8_, groupIndex);
+            int enemyCount = CountListedEnemiesInGroup_ov000_02175348(data_ov000_02184294.pBattleUI_8_, groupIndex);
             panel->enemyTargetSlot_1d_ = NextRandomMax(GetBTRandom(), enemyCount * 100) / 100 + (signed char)cursorIndex;
         }
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

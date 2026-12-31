@@ -257,18 +257,18 @@ extern "C" ARM void func_ov031_02200298(Struct_ov031_02200298* arg0) {
 
 bool IsContextInactive(ProcessorContext* context);
 
-// USA: func_ov031_022004d4
-extern "C" ARM int func_ov031_022004d4(void) {
-	int var0 = DisableIRQInterrupts();
-	int var1 = IsContextInactive(&data_ov031_0224cb28);
-	if (var1 == 0) {
+// USA: RequestIPStackMaintenanceStop_ov031_022004d4
+extern "C" ARM int RequestIPStackMaintenanceStop_ov031_022004d4(void) {
+	int priorState = DisableIRQInterrupts();
+	int isMaintenanceEnded = IsContextInactive(&data_ov031_0224cb28);
+	if (isMaintenanceEnded == 0) {
 		if (calm_down == 0) {
 			calm_down = 1;
 			MarkContextReadyAndSwitch(&data_ov031_0224cb28);
 		}
 	}
-	SetIRQInterruptState(var0);
-	return var1;
+	SetIRQInterruptState(priorState);
+	return isMaintenanceEnded;
 }
 
 // USA: SetIPStackPeriodicFunction_ov031_02200524
@@ -278,7 +278,7 @@ extern "C" ARM void SetIPStackPeriodicFunction_ov031_02200524(int periodicFuncti
 
 // USA: func_ov031_02200534
 extern "C" ARM void func_ov031_02200534(void) {
-    func_ov031_022004d4();
+    RequestIPStackMaintenanceStop_ov031_022004d4();
     AwaitContextCompletion(&data_ov031_0224cb28);
     ShutdownContext(&data_ov031_0224cbe8);
     recv_waiter = 0;
@@ -345,15 +345,15 @@ extern "C" ARM unsigned int CalculateChecksum_ov031_02200684(void* bytes, unsign
 	return FinishChecksum_ov031_02200668((unsigned short)checksum);
 }
 
-// USA: func_ov031_022006a0
-extern "C" ARM int func_ov031_022006a0(void* arg0, unsigned int arg1, void* arg2, unsigned int arg3) {
-	unsigned int var0 = AddBytesToChecksum_ov031_022005b4((unsigned char*)arg0, arg1, arg3);
-	var0 = AddBytesToChecksum_ov031_022005b4((unsigned char*)((char*)arg2 + 0xc), 8, var0);
-	unsigned int var1 = var0 + arg1;
-	if (var1 & 0x10000) {
-		var1 = (unsigned short)(var1 + 1);
+// USA: IsSegmentChecksumWrong_ov031_022006a0
+extern "C" ARM int IsSegmentChecksumWrong_ov031_022006a0(void* segment, unsigned int length, void* ipHeader, unsigned int protocol) {
+	unsigned int checksum = AddBytesToChecksum_ov031_022005b4((unsigned char*)segment, length, protocol);
+	checksum = AddBytesToChecksum_ov031_022005b4((unsigned char*)((char*)ipHeader + 0xc), 8, checksum);
+	unsigned int completeSum = checksum + length;
+	if (completeSum & 0x10000) {
+		completeSum = (unsigned short)(completeSum + 1);
 	}
-	return var1 != 0xffff;
+	return completeSum != 0xffff;
 }
 
 // USA: IsLocalNetworkAddress_ov031_022006f0
@@ -375,16 +375,16 @@ extern "C" ARM int GetNextHopAddress_ov031_02200730(int ipAddress) {
 	return nextHopAddress;
 }
 
-// USA: func_ov031_02200754
-extern "C" ARM int func_ov031_02200754(unsigned int arg0) {
-	int var0 = 0;
-	if (IsLocalNetworkAddress_ov031_022006f0(arg0) != 0) {
-		unsigned int var1 = ~data_ov031_0224c99c;
-		if (var1 == (var1 & arg0)) {
-			var0 = 1;
+// USA: IsLocalBroadcastAddress_ov031_02200754
+extern "C" ARM int IsLocalBroadcastAddress_ov031_02200754(unsigned int ipAddress) {
+	int isBroadcast = 0;
+	if (IsLocalNetworkAddress_ov031_022006f0(ipAddress) != 0) {
+		unsigned int hostMask = ~data_ov031_0224c99c;
+		if (hostMask == (hostMask & ipAddress)) {
+			isBroadcast = 1;
 		}
 	}
-	return var0;
+	return isBroadcast;
 }
 
 // USA: IsMulticastAddress_ov031_02200790
@@ -404,7 +404,7 @@ extern "C" ARM int func_ov031_022007a4(int arg0) {
 		if (arg0 != 0x7f000001) var3 = 0;
 	}
 	if (!var3) {
-		if (func_ov031_02200754(arg0) == 0) var2 = 0;
+		if (IsLocalBroadcastAddress_ov031_02200754(arg0) == 0) var2 = 0;
 	}
 	if (!var2) {
 		if (IsMulticastAddress_ov031_02200790(arg0) == 0) var1 = 0;
@@ -538,7 +538,7 @@ extern "C" ARM unsigned char* FindMACAddress_ov031_02200bfc(unsigned int ipAddre
     int priorState = DisableIRQInterrupts();
     unsigned char* macAddress = NULL;
     if (ipAddress == 0x7f000001 || ipAddress == gLocalIPAddress_ov031_0224c9d0) macAddress = gMACAddress_ov031_0224ce68;
-    else if (func_ov031_02200754(ipAddress) || IsMulticastAddress_ov031_02200790(ipAddress)) macAddress = data_ov031_02249684;
+    else if (IsLocalBroadcastAddress_ov031_02200754(ipAddress) || IsMulticastAddress_ov031_02200790(ipAddress)) macAddress = data_ov031_02249684;
     else {
         Struct_ov031_02200bfc* entry = (Struct_ov031_02200bfc*)data_ov031_0224ca00;
         i = 0;
@@ -1646,7 +1646,7 @@ struct Struct_ov031_0220284c { unsigned char unknown_0_[0xc]; unsigned char head
 
 // USA: ProcessTCPSegment_ov031_0220284c
 extern "C" ARM void ProcessTCPSegment_ov031_0220284c(void* ipHeader, Struct_ov031_0220284c* tcpHeader, int length) {
-    if (func_ov031_022006a0(tcpHeader, length, ipHeader, 6)) return;
+    if (IsSegmentChecksumWrong_ov031_022006a0(tcpHeader, length, ipHeader, 6)) return;
 
     int headerLengthBits = tcpHeader->headerLength_c_ & 0xf0;
     length -= headerLengthBits / 4;
@@ -1690,7 +1690,7 @@ typedef int (*Type_ov031_0220296c)(void*, unsigned int, void*);
 extern "C" ARM void func_ov031_0220296c(Struct_ov031_0220296c* arg0, void* arg1, unsigned int arg2) {
     unsigned char* var0;
     if (*(unsigned short*)((unsigned char*)arg1 + 6) != 0) {
-        if (func_ov031_022006a0(arg1, arg2, arg0, 0x11)) return;
+        if (IsSegmentChecksumWrong_ov031_022006a0(arg1, arg2, arg0, 0x11)) return;
     }
     int var1 = DisableIRQInterrupts();
     ProcessorContext* var2 = gContextScheduler_02111304.firstContext;

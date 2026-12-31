@@ -2,8 +2,8 @@
 #include "GameState/GameState.h"
 
 extern "C" void GetMiniMedalProgress_ov004_0216794c(short* handedInCount, short* ownedCount, short* neededCount, unsigned char* hasEnoughMedals, int* nextRewardIndex);
-extern "C" int func_ov004_02167a0c(void* arg0, int arg1);
-extern "C" int func_ov004_02167a6c(void* arg0, void* arg1);
+extern "C" int HandOverMiniMedals_ov004_02167a0c(void* menu, int medalCount);
+extern "C" int GiveMiniMedalReward_ov004_02167a6c(void* menu, void* itemId);
 
 extern short data_ov004_02170012;
 
@@ -18,11 +18,11 @@ extern "C" ARM int HandInMiniMedals_ov004_02167adc(void* menu) {
         goto end;
     }
     if (handedInCount + ownedCount >= neededCount) {
-        func_ov004_02167a0c(menu, (short)(neededCount - handedInCount));
+        HandOverMiniMedals_ov004_02167a0c(menu, (short)(neededCount - handedInCount));
         short rewardItemId = *(short*)((char*)&data_ov004_02170012 + nextRewardIndex * 4);
-        func_ov004_02167a6c(menu, (void*)(int)rewardItemId);
+        GiveMiniMedalReward_ov004_02167a6c(menu, (void*)(int)rewardItemId);
     } else {
-        func_ov004_02167a0c(menu, ownedCount);
+        HandOverMiniMedals_ov004_02167a0c(menu, ownedCount);
     }
 end:
     return 0;

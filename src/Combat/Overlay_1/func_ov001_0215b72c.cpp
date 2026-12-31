@@ -7,7 +7,7 @@ struct Struct_ov001_0215b72c { char unknown_0_[8]; };
 extern "C" const char* GetScriptValueAsString_ov017_021d612c(Struct_ov001_0215b72c*);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215b72c*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int);
-extern "C" int func_ov001_0215ad3c(const char*, char*, char*);
+extern "C" int ResolveModelArchivePath_ov001_0215ad3c(const char*, char*, char*);
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char*, void**);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern SafeAllocator* data_ov001_021658b8[];
@@ -38,7 +38,7 @@ extern "C" ARM int RunLoadObjectModelScriptCommand_ov001_0215b72c(Struct_ov001_0
     char archivePath[80];
     void* fileData = 0;
     unsigned int fileSize = 0;
-    if (func_ov001_0215ad3c(filename, path, archivePath)) {
+    if (ResolveModelArchivePath_ov001_0215ad3c(filename, path, archivePath)) {
         backgroundLoader->GetLoadedFileInArchive(archivePath, path, &fileData, &fileSize);
     } else {
         sprintf(path, gDataPathFormat_ov001_02165745, filename);

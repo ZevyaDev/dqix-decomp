@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetAccessPointConnection_ov031_0220d60c(void);
-extern "C" int func_ov031_0220f368(unsigned char *arg0, unsigned char *arg1);
+extern "C" int AreMACAddressesEqual_ov031_0220f368(unsigned char *firstMACAddress, unsigned char *secondMACAddress);
 
 struct Struct_ov031_0220ede4 {
     unsigned char unknown_0_[0xc];
@@ -26,7 +26,7 @@ extern "C" ARM Struct_ov031_0220ede4 *func_ov031_0220ede4(unsigned char *arg0) {
             var1 = var2->pFirstEntry_4_;
             if (var1 != NULL) {
                 do {
-                    if (func_ov031_0220f368((unsigned char *)var1 + 0x14, arg0) != 0) break;
+                    if (AreMACAddressesEqual_ov031_0220f368((unsigned char *)var1 + 0x14, arg0) != 0) break;
                     var1 = var1->pNext_c_;
                 } while (var1 != NULL);
             }

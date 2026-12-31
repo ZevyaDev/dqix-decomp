@@ -25,7 +25,7 @@ extern "C" int HasFireBarrier_ov024_021fb430(struct Struct_ov024_021fa7ec_5* com
 struct Struct_ov024_021fa7ec_6;
 extern "C" int HasIceBarrier_ov024_021fb448(struct Struct_ov024_021fa7ec_6* combatant);
 struct Struct_ov024_021fa7ec_8;
-extern "C" int func_ov024_021fb478(struct Struct_ov024_021fa7ec_8* arg0);
+extern "C" int HasBreathResistanceBuff_ov024_021fb478(struct Struct_ov024_021fa7ec_8* combatant);
 struct Struct_ov024_021eda78_5;
 extern "C" int HasReverseCycle_ov024_021edc08(struct Struct_ov024_021eda78_5* combatant);
 struct Struct_ov024_021e4604;
@@ -171,11 +171,11 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
             kind = 7;
         } else if (statusEffect == 0xe) {
             if (!HasFireBarrier_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !HasIceBarrier_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
-                && !func_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
+                && !HasBreathResistanceBuff_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0xf) {
             if (!HasFireBarrier_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !HasIceBarrier_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
-                && !func_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
+                && !HasBreathResistanceBuff_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0x10) {
             if (!HasReverseCycle_ov024_021edc08((struct Struct_ov024_021eda78_5*)member)) isNeeded = true;

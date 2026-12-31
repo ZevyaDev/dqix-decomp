@@ -7,18 +7,18 @@ extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" int FindMenuItemTable_ov004_02167908(void* menu, int id);
 extern "C" void AddItem_0207d300(void* itemContext, void* itemId, int count, int isAliveRequired);
 
-// USA: func_ov004_02167a6c
-extern "C" ARM int func_ov004_02167a6c(void* arg0, void* arg1) {
+// USA: GiveMiniMedalReward_ov004_02167a6c
+extern "C" ARM int GiveMiniMedalReward_ov004_02167a6c(void* menu, void* itemId) {
 	GetParty_02010828(GameState::GetInstance());
-	void* var0 = (void*)FindMenuItemTable_ov004_02167908(arg0, 5);
-	if (var0 != NULL) {
-		char var1[0x38];
-		((SafeAllocator*)var1)->ResetAllocatorPointer();
-		InitItemTable_020de824(var1 + 0x14);
-		ResetItemContext_0207cbe8(var1);
-		ResetItemContext_0207cbe8(var1);
-		*(void**)(var1 + 0x2c) = var0;
-		AddItem_0207d300(var1, arg1, 1, 0);
+	void* itemTable = (void*)FindMenuItemTable_ov004_02167908(menu, 5);
+	if (itemTable != NULL) {
+		char itemContext[0x38];
+		((SafeAllocator*)itemContext)->ResetAllocatorPointer();
+		InitItemTable_020de824(itemContext + 0x14);
+		ResetItemContext_0207cbe8(itemContext);
+		ResetItemContext_0207cbe8(itemContext);
+		*(void**)(itemContext + 0x2c) = itemTable;
+		AddItem_0207d300(itemContext, itemId, 1, 0);
 	}
 	return 0;
 }

@@ -24,18 +24,18 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" void LoadOBJSPRSprite_02076080(Struct_02000c9c_92* sprite, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 
-// USA: func_ov006_0215fecc
-extern "C" ARM int func_ov006_0215fecc(KrakPotMenu_ov006_02157a60* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (!var0->GetTaskStatus(arg0->spriteLoadTaskId_428_))
+// USA: FinishKrakPotItemSpriteLoad_ov006_0215fecc
+extern "C" ARM int FinishKrakPotItemSpriteLoad_ov006_0215fecc(KrakPotMenu_ov006_02157a60* menu) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (!backgroundLoader->GetTaskStatus(menu->spriteLoadTaskId_428_))
         return 0;
-    SafeAllocator* var1 = &arg0->pAllocators_c_[9];
-    var1->Reset();
-    void* var2 = NULL;
-    unsigned int var3 = 0;
-    var0->GetLoadedFileByID(arg0->spriteLoadTaskId_428_, &var2, &var3);
-    LoadOBJSPRSprite_02076080(&arg0->unknown_3b8_, var1, var2, var3);
-    var0->RemoveTask(arg0->spriteLoadTaskId_428_);
-    arg0->spriteLoadTaskId_428_ = -1;
+    SafeAllocator* allocator = &menu->pAllocators_c_[9];
+    allocator->Reset();
+    void* fileData = NULL;
+    unsigned int fileSize = 0;
+    backgroundLoader->GetLoadedFileByID(menu->spriteLoadTaskId_428_, &fileData, &fileSize);
+    LoadOBJSPRSprite_02076080(&menu->unknown_3b8_, allocator, fileData, fileSize);
+    backgroundLoader->RemoveTask(menu->spriteLoadTaskId_428_);
+    menu->spriteLoadTaskId_428_ = -1;
     return 1;
 }

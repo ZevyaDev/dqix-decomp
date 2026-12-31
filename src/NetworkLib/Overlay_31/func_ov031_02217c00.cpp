@@ -33,7 +33,7 @@ struct Struct_ov031_02217c00_2 {
         char unknown_30_[0x1dc];
     } responseBuffer_1a08_;
 };
-extern "C" int func_ov031_022187a4(char*, void*, int);
+extern "C" int AllocateHTTPTextBuffer_ov031_022187a4(char*, void*, int);
 extern "C" int func_ov031_022188e4(Struct_ov031_02217c00_2*, const char*);
 extern "C" int func_ov031_02218468(Struct_ov031_02217c00_2*);
 extern const char gHTTPReceiveBufferAllocDebugLabel_ov031_02249db4[];
@@ -60,7 +60,7 @@ extern "C" ARM int InitializeHTTPRequest_ov031_02217c00(Struct_ov031_02217c00_2*
         request->unknown_1000_.status_20_ = 1;
         return 1;
     }
-    switch (func_ov031_022187a4((char*)request, &request->responseBuffer_1a08_, request->unknown_1000_.settings_4_.requestSettings_0_.unknown_8_)) {
+    switch (AllocateHTTPTextBuffer_ov031_022187a4((char*)request, &request->responseBuffer_1a08_, request->unknown_1000_.settings_4_.requestSettings_0_.unknown_8_)) {
     case 0: {
         Struct_ov031_02217c00_2::Header* bufferFailureHeader = inline_ov031_02217c00(request);
         int bufferFailureStatus = 1;

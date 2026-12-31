@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int func_ov031_022187a4(char* arg0, void* arg1, int arg2);
+extern "C" int AllocateHTTPTextBuffer_ov031_022187a4(char* request, void* requestBuffer, int size);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
 struct Struct_ov031_02218468 {
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov031_02218468(char* arg0) {
     unsigned int var6 = var3 + ((var4 - 4) + var5);
     var6 = var6 + 0x400;
 
-    if (func_ov031_022187a4(arg0, arg0 + 0x1f8 + 0x1800, var6) != 1) {
+    if (AllocateHTTPTextBuffer_ov031_022187a4(arg0, arg0 + 0x1f8 + 0x1800, var6) != 1) {
         return 1;
     }
 

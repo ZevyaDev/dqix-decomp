@@ -43,7 +43,7 @@ extern "C" void func_ov003_021685cc(void* arg0);
 extern "C" int UpdateBank_ov003_02168438(void* bank, int ticks);
 extern "C" void CloseBank_ov003_02168324(void* bank);
 extern "C" int func_ov003_021685c4(void* arg0);
-extern "C" void func_ov003_0217e36c(Struct_ov003_0217e3b8* arg0);
+extern "C" void FreeBankTask_ov003_0217e36c(Struct_ov003_0217e3b8* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -100,7 +100,7 @@ extern "C" ARM void UpdateBankTask_ov003_0217e3b8(Struct_ov003_0217e3b8* task)
     else if (task->state_8_ == 3)
     {
         DISPCNT = (DISPCNT & ~0x1f00) | (func_ov003_021685c4(task->pBank_20_) << 8);
-        func_ov003_0217e36c(task);
+        FreeBankTask_ov003_0217e36c(task);
         ClearFlags04((GameResources*)gameResources, 0xc0);
         EnablePlayerControl_020397c0(currentLeader);
         ClearCameraFlags_020a28b0((unsigned char*)camera, 3);

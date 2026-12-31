@@ -98,14 +98,14 @@ extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void SetFacing_02033834(Struct_02033834_2* object, int angle);
 extern "C" int* func_0202ae18(void);
 extern "C" unsigned char* GetChest_020177a8(unsigned char* zone, int index);
-extern "C" Container* func_02094d5c(Struct_02015ef4_3* arg0, int arg1);
+extern "C" Container* GetGrottoContainer_02094d5c(Struct_02015ef4_3* grottoContainers, int containerId);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
-extern "C" int func_020d805c(Struct_020d805c* arg0);
+extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c* queue);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" short CountOwnedItem_02086aec(Party_02053f7c* party, int itemId);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
@@ -117,7 +117,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 struct Struct_02015a98;
 extern "C" void StartChestOpening_02015a98(Struct_02015a98*, int, int, int);
 extern "C" void func_ov017_021cfd5c(unsigned char arg0, unsigned short arg1, unsigned short arg2);
-extern "C" int func_ov017_0218d618(Struct_ov017_0218d618_2* arg0);
+extern "C" int IsMiniMedalEffectLoaded_ov017_0218d618(Struct_ov017_0218d618_2* gameResources);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void* func_0205ec34(void);
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
@@ -132,7 +132,7 @@ extern "C" void LoadExtraSoundSet_0205eb54(void* manager, int soundSetToLoad, in
 extern "C" void PlayExtraSoundEffect_0205eb90(void* manager, int soundEffectIndex, int handle);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
-extern "C" void func_ov017_021cdb00(int, int, int, int);
+extern "C" void SendFlagChange_ov017_021cdb00(int, int, int, int);
 extern "C" int IsMiniMedalEffectPlaying_ov017_0218d75c(void* gameResources);
 extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, char* text);
 extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0* arg0);
@@ -182,7 +182,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         Container* container = NULL;
         if (chest) {
             if (task->isGrottoChest_20_) {
-                container = func_02094d5c(grottoContainers, chest->containerId_1c_);
+                container = GetGrottoContainer_02094d5c(grottoContainers, chest->containerId_1c_);
             } else {
                 container = containerManager->GetContainerByID(chest->containerId_1c_, NULL);
             }
@@ -206,7 +206,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         } else if (container && container->unk_4_0 != 0) {
             DisablePlayerControl_020397cc((Struct_02018300_3*)member, 1);
             void* currentMessageQueue = GetTimedMessageQueue_020d7a50();
-            if (func_020d805c((Struct_020d805c*)currentMessageQueue)) {
+            if (IsTimedMessageShowing_020d805c((Struct_020d805c*)currentMessageQueue)) {
                 ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)currentMessageQueue);
             }
             int hasMatchingKey = 0;
@@ -305,7 +305,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         }
     } else if (task->step_9_ == 2) {
         if (member->obj3D_.normalizedAnimationTime_ >= 0xb33) {
-            if (task->isMiniMedal_b_ && !func_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) {
+            if (task->isMiniMedal_b_ && !IsMiniMedalEffectLoaded_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) {
                 return;
             }
             if (!task->isAmbush_21_ && !task->isMiniMedal_b_) {
@@ -335,7 +335,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 unsigned short listPosition = 0;
                 Container* container;
                 if (task->isGrottoChest_20_) {
-                    container = func_02094d5c(grottoContainers, chest->containerId_1c_);
+                    container = GetGrottoContainer_02094d5c(grottoContainers, chest->containerId_1c_);
                 } else {
                     container = containerManager->GetContainerByID(chest->containerId_1c_, &listPosition);
                 }
@@ -382,7 +382,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             unsigned short listPosition = 0;
             Container* container;
             if (task->isGrottoChest_20_) {
-                container = func_02094d5c(grottoContainers, openedChest->containerId_1c_);
+                container = GetGrottoContainer_02094d5c(grottoContainers, openedChest->containerId_1c_);
             } else {
                 container = mainContainerManager->GetContainerByID(openedChest->containerId_1c_, &listPosition);
             }
@@ -410,7 +410,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 unsigned char* flagManager = (unsigned char*)func_0205ec34();
                 if (container->containerType == 0) {
                     SetFlag_0206df6c(flagManager, flagManager + 0x8c, containerId + 0x212, 1);
-                    func_ov017_021cdb00(1, containerId, 1, -1);
+                    SendFlagChange_ov017_021cdb00(1, containerId, 1, -1);
                 } else if (!task->isGrottoChest_20_) {
                     SetFlag_0206df6c(flagManager, flagManager + 0x8c, containerId + 0x79e, 1);
                 }

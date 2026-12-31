@@ -23,28 +23,28 @@ enum { Enum_ov003_02178548_58 = 0x3a };
 
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 
-// USA: func_ov003_02178548
-extern "C" ARM void func_ov003_02178548(unsigned char* arg0) {
-	void* var0 = *(void**)(arg0 + Enum_ov003_02178548_2204);
-	short var1 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 3);
-	short var2 = *(short*)(arg0 + Enum_ov003_02178548_4102);
-	int var3 = var2 - var1;
-	short var4 = *(short*)(arg0 + Enum_ov003_02178548_4116);
-	short var5 = (short)(var4 * 6 + var3);
+// USA: UpdateShopBuyCursorItem_ov003_02178548
+extern "C" ARM void UpdateShopBuyCursorItem_ov003_02178548(unsigned char* shop) {
+	void* menuLayout = *(void**)(shop + Enum_ov003_02178548_2204);
+	short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 3);
+	short cursorTextId = *(short*)(shop + Enum_ov003_02178548_4102);
+	int rowIndex = cursorTextId - firstSelectableTextId;
+	short page = *(short*)(shop + Enum_ov003_02178548_4116);
+	short itemIndex = (short)(page * 6 + rowIndex);
 
-	unsigned char var6 = *(unsigned char*)(arg0 + Enum_ov003_02178548_2101);
-	if ((int)var6 <= (int)var5) {
-		var5 = (short)(var6 - 1);
+	unsigned char itemCount = *(unsigned char*)(shop + Enum_ov003_02178548_2101);
+	if ((int)itemCount <= (int)itemIndex) {
+		itemIndex = (short)(itemCount - 1);
 	}
 
-	short var7 = *(short*)(arg0 + Enum_ov003_02178548_2048 + var5 * 2 + Enum_ov003_02178548_72);
-	*(short*)(arg0 + Enum_ov003_02178548_4096 + Enum_ov003_02178548_58) = var7;
+	short itemId = *(short*)(shop + Enum_ov003_02178548_2048 + itemIndex * 2 + Enum_ov003_02178548_72);
+	*(short*)(shop + Enum_ov003_02178548_4096 + Enum_ov003_02178548_58) = itemId;
 
-	short var8 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 3);
-	int var9 = var5 % 6;
+	short firstRowTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 3);
+	int clampedRowIndex = itemIndex % 6;
 #if defined(jpn)
-	*(short*)(arg0 + 0xf00 + 0x82) = (short)(var9 + var8);
+	*(short*)(shop + 0xf00 + 0x82) = (short)(clampedRowIndex + firstRowTextId);
 #else
-	*(short*)(arg0 + 0x1000 + 6) = (short)(var9 + var8);
+	*(short*)(shop + 0x1000 + 6) = (short)(clampedRowIndex + firstRowTextId);
 #endif
 }

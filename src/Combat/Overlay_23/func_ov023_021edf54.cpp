@@ -256,8 +256,8 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wir
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0858(Struct_020a0858* arg0, unsigned int arg1);
-extern "C" void func_020a0300(Struct_020a0300* arg0, unsigned int arg1);
+extern "C" void AddMetalExperience_020a0858(Struct_020a0858* records, unsigned int gainedMetalExperience);
+extern "C" void AddMetalExperienceToSecondRecords_020a0300(Struct_020a0300* secondRecords, unsigned int gainedMetalExperience);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
@@ -265,7 +265,7 @@ extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0* arg0);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 extern "C" int IsDead_02010088(Struct_02010088* object);
-extern "C" int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
+extern "C" int GetCurrentVocationExperience_ov023_021eea98(Struct_ov023_021edf54* partyMember);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" EventSyncEntry_020e385c* GetEventSyncTable_020e3808();
@@ -410,8 +410,8 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
                 Struct_ov023_021edf54_21 records;
                 GetBattleRecords_020ac4c0(&records);
-                func_020a0858((Struct_020a0858*)&records, gainedMetalExperience[protagonistObjectIndex]);
-                func_020a0300((Struct_020a0300*)records.unknown_68_, gainedMetalExperience[protagonistObjectIndex]);
+                AddMetalExperience_020a0858((Struct_020a0858*)&records, gainedMetalExperience[protagonistObjectIndex]);
+                AddMetalExperienceToSecondRecords_020a0300((Struct_020a0300*)records.unknown_68_, gainedMetalExperience[protagonistObjectIndex]);
                 SetBattleRecords_020ac494(&records);
             }
         }
@@ -460,7 +460,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 snapshot->vocation_1_ = member->pPartyMemberData_150_->vocation_950_;
                 snapshot->level_2_ = GetLevel_0202053c(member);
                 snapshot->isDead_3_ = IsDead_02010088((Struct_02010088*)member);
-                snapshot->experience_4_ = battleScene->experienceGains_5758_[i] + func_ov023_021eea98((Struct_ov023_021edf54*)member);
+                snapshot->experience_4_ = battleScene->experienceGains_5758_[i] + GetCurrentVocationExperience_ov023_021eea98((Struct_ov023_021edf54*)member);
                 Struct_ov023_021edf54_7* memberData = (Struct_ov023_021edf54_7*)func_02053c6c((unsigned char*)member);
                 snapshot->memberData_38_.unknown_0_ = memberData->unknown_0_;
                 snapshot->memberData_38_.unknown_18_ = memberData->unknown_18_;

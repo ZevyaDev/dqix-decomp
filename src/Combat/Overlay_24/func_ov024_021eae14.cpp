@@ -38,7 +38,7 @@ extern "C" int IsDazzled_ov024_021df6ec(Struct_ov024_021df454_2*);
 extern "C" void ClearDazzle_02088874(unsigned char*);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" void ClearSpellcastingBlock_020888c4(unsigned char*);
-extern "C" int func_ov024_021df704(Struct_ov024_021df454_7*);
+extern "C" int HasEerieLight_ov024_021df704(Struct_ov024_021df454_7*);
 extern "C" void ClearEerieLight_02088d4c(unsigned char*);
 extern "C" void ClearAttackBuff_02087838(void*);
 extern "C" void ClearDefenseBuff_0208792c(void*);
@@ -82,7 +82,7 @@ extern "C" ARM int CureAilmentsAndDebuffs_ov024_021eae14(Struct_ov017_021d82e0* 
     if (IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)target)) {
         ClearSpellcastingBlock_020888c4((unsigned char*)target->currentStats_); curedCount++;
     }
-    if (func_ov024_021df704((Struct_ov024_021df454_7*)target)) {
+    if (HasEerieLight_ov024_021df704((Struct_ov024_021df454_7*)target)) {
         ClearEerieLight_02088d4c((unsigned char*)target->currentStats_); curedCount++;
     }
     if (target->currentStats_->attackBuff < 0) { ClearAttackBuff_02087838(target->currentStats_); curedCount++; }

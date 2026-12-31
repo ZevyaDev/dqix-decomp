@@ -91,8 +91,8 @@ extern "C" void func_ov006_02159094(Struct_ov006_02159094*);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215cc70_3* menu, int isAlchemiracle);
-extern "C" void func_ov006_0215fe34(Struct_ov006_0215cc70_3* arg0, void* arg1);
-extern "C" int func_ov006_0215fecc(Struct_ov006_0215cc70_3* arg0);
+extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(Struct_ov006_0215cc70_3* menu, void* item);
+extern "C" int FinishKrakPotItemSpriteLoad_ov006_0215fecc(Struct_ov006_0215cc70_3* menu);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item);
 extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(Struct_ov006_0215cc70_3* menu);
@@ -173,9 +173,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
     } else if (menu->step_390_ == 2) {
         if (menu->spriteLoadTaskId_428_ == -1) {
             if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, 0)) {
-                func_ov006_0215fe34(menu, menu->resultItem_17c_);
+                StartKrakPotItemSpriteLoad_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
-        } else if (func_ov006_0215fecc(menu)) {
+        } else if (FinishKrakPotItemSpriteLoad_ov006_0215fecc(menu)) {
             int equipRestrictions = GetEquipRestrictions_020dd4c4(GetProtagonistObjectIndex_020100a8(GameState::GetInstance()), menu->resultItem_17c_);
             menu->step_390_ = 5;
             if (equipRestrictions & 0x10) {
@@ -232,10 +232,10 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
     } else if (menu->step_390_ == 6) {
         if (IsKrakPotAnyInputPressed_ov006_02158c70(menu) && menu->spriteLoadTaskId_428_ == -1) {
             if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, menu->inline_ov006_0215cc70())) {
-                func_ov006_0215fe34(menu, menu->resultItem_17c_);
+                StartKrakPotItemSpriteLoad_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
         } else if (menu->spriteLoadTaskId_428_ != -1) {
-            if (func_ov006_0215fecc(menu)) {
+            if (FinishKrakPotItemSpriteLoad_ov006_0215fecc(menu)) {
                 menu->flags_394_ |= 0x20;
                 menu->messageId_37e_ = menu->protagonistGender_396_ + 0xe;
                 menu->messageStep_392_ = 0;

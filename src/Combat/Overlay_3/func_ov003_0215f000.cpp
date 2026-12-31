@@ -34,9 +34,9 @@ struct Struct_ov003_0215e8f4 {
 
 struct Struct_ov003_0215e930;
 
-extern "C" struct Struct_ov003_0215e930* func_ov003_0215e8f4(struct Struct_ov003_0215e8f4* arg0);
-extern "C" int func_ov003_0215e930(struct Struct_ov003_0215e930* arg0, short arg1, signed char* arg2, signed char* arg3);
-extern "C" void func_ov003_0215e9ec(struct Struct_ov003_0215e8f4* arg0, int arg1, int arg2);
+extern "C" struct Struct_ov003_0215e930* GetActiveKeyGrid_ov003_0215e8f4(struct Struct_ov003_0215e8f4* keyboard);
+extern "C" int FindKeyGridPosition_ov003_0215e930(struct Struct_ov003_0215e930* keyGrid, short keyId, signed char* column, signed char* row);
+extern "C" void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_0215e8f4* keyboard, int columnStep, int rowStep);
 extern "C" int PressSelectedKeyboardKey_ov003_0215ef54(struct Struct_ov003_0215e8f4* keyboard);
 extern "C" int func_ov003_0215eeb8(struct Struct_ov003_0215e8f4* arg0);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
@@ -56,19 +56,19 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
         keyboard->repeatedKey_1c_ = 0;
     } else {
         if (g_keyManager.TestKeysPressed(0x40)) {
-            func_ov003_0215e9ec(keyboard, 0, -1);
+            MoveKeyboardSelection_ov003_0215e9ec(keyboard, 0, -1);
             keyboard->repeatTimer_18_ = 0x14;
             keyboard->repeatedKey_1c_ = 0x40;
         } else if (g_keyManager.TestKeysPressed(0x80)) {
-            func_ov003_0215e9ec(keyboard, 0, 1);
+            MoveKeyboardSelection_ov003_0215e9ec(keyboard, 0, 1);
             keyboard->repeatTimer_18_ = 0x14;
             keyboard->repeatedKey_1c_ = 0x80;
         } else if (g_keyManager.TestKeysPressed(0x20)) {
-            func_ov003_0215e9ec(keyboard, -1, 0);
+            MoveKeyboardSelection_ov003_0215e9ec(keyboard, -1, 0);
             keyboard->repeatTimer_18_ = 0x14;
             keyboard->repeatedKey_1c_ = 0x20;
         } else if (g_keyManager.TestKeysPressed(0x10)) {
-            func_ov003_0215e9ec(keyboard, 1, 0);
+            MoveKeyboardSelection_ov003_0215e9ec(keyboard, 1, 0);
             keyboard->repeatTimer_18_ = 0x14;
             keyboard->repeatedKey_1c_ = 0x10;
         }
@@ -81,16 +81,16 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
                     remainingTicks = 10;
                     switch (repeatedKey) {
                     case 0x40:
-                        func_ov003_0215e9ec(keyboard, 0, -1);
+                        MoveKeyboardSelection_ov003_0215e9ec(keyboard, 0, -1);
                         break;
                     case 0x80:
-                        func_ov003_0215e9ec(keyboard, 0, 1);
+                        MoveKeyboardSelection_ov003_0215e9ec(keyboard, 0, 1);
                         break;
                     case 0x20:
-                        func_ov003_0215e9ec(keyboard, -1, 0);
+                        MoveKeyboardSelection_ov003_0215e9ec(keyboard, -1, 0);
                         break;
                     case 0x10:
-                        func_ov003_0215e9ec(keyboard, 1, 0);
+                        MoveKeyboardSelection_ov003_0215e9ec(keyboard, 1, 0);
                         break;
                     }
                     if (keyboard->isKeyRepeatEnabled_24_) {
@@ -98,10 +98,10 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
                         signed char newColumn;
                         signed char previousRow;
                         signed char previousColumn;
-                        struct Struct_ov003_0215e930* keyGrid = func_ov003_0215e8f4(keyboard);
+                        struct Struct_ov003_0215e930* keyGrid = GetActiveKeyGrid_ov003_0215e8f4(keyboard);
                         struct Struct_ov003_0215f000_2* newKey = keyboard->pSelectedKey_0_;
-                        if (func_ov003_0215e930(keyGrid, previousKey->keyId_10_, &previousColumn, &previousRow) == 0
-                            && func_ov003_0215e930(keyGrid, newKey->keyId_10_, &newColumn, &newRow) == 0) {
+                        if (FindKeyGridPosition_ov003_0215e930(keyGrid, previousKey->keyId_10_, &previousColumn, &previousRow) == 0
+                            && FindKeyGridPosition_ov003_0215e930(keyGrid, newKey->keyId_10_, &newColumn, &newRow) == 0) {
                             switch (repeatedKey) {
                             case 0x40:
                                 if (previousRow < newRow) keyboard->pSelectedKey_0_ = previousKey;

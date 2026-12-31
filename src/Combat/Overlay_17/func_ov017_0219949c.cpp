@@ -16,7 +16,7 @@ extern "C" void* func_0202ae18(void);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 struct Struct_02039df4;
-extern "C" void func_ov017_021d0860(int arg0, int arg1, int arg2);
+extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int recipientIndex, int isReply, int areaIdOrAcceptance);
 
 // USA: func_ov017_0219949c
 extern "C" ARM void func_ov017_0219949c(void* arg0, int arg1, int arg2, unsigned char arg3, signed char arg4) {
@@ -34,20 +34,20 @@ extern "C" ARM void func_ov017_0219949c(void* arg0, int arg1, int arg2, unsigned
     unsigned short var6 = ((Object3D*)((struct Struct_02039df4*)var4))->GetField06();
 
     if (var5 != var6) {
-        func_ov017_021d0860(arg3, 1, 1);
+        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
         return;
     }
 
     if (arg4 != *(signed char*)((char*)arg0 + Enum_ov017_0219949c_17479)) {
         GetGameResources();
-        func_ov017_021d0860(arg3, 1, 1);
+        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
         return;
     }
 
     unsigned char var7 = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4(var0);
     if (arg3 < var7) {
-        func_ov017_021d0860(arg3, 1, 1);
+        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
         return;
     }
-    func_ov017_021d0860(arg3, 1, 0);
+    SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 0);
 }

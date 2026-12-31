@@ -16,8 +16,8 @@ extern "C" void* GetZone3D_02012fe4();
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void* func_0205ec34();
 extern "C" void LoadStoryData_020a9a50(void* storyData, char* flagManager, int isPartialRestore);
-extern "C" void func_020a9ba4(void* arg0);
-extern "C" void func_020a9af8(unsigned char* arg0);
+extern "C" void RestoreDQVCNews_020a9ba4(void* messages);
+extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char* fieldItemSpotData);
 extern "C" void func_020a9b2c(void* arg0);
 extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
@@ -49,8 +49,8 @@ extern "C" ARM int RestoreStateFromSave_020abd20() {
 #else
         memcpy(((unsigned char*)GameState::GetInstance()) + 0x5e6c, body + 0x6c3c, 0x110);
 #endif
-        func_020a9ba4(body + 0x5a04);
-        func_020a9af8(body + 0x33c0);
+        RestoreDQVCNews_020a9ba4(body + 0x5a04);
+        RestoreFieldItemSpots_020a9af8(body + 0x33c0);
         func_020a9b2c(body + 0x3ec4);
         unsigned char* partyData = body + 4;
 #if defined(jpn)

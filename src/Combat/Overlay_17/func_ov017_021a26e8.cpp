@@ -16,20 +16,20 @@ struct GroundAttributes_0204bd7c;
 extern "C" unsigned short GetBattleZoneId_0204bd7c(struct GroundAttributes_0204bd7c* groundAttributes);
 extern "C" void* func_02011584(void* gameState);
 struct Struct_02099a68;
-extern "C" int func_02099a68(struct Struct_02099a68* arg0, unsigned short arg1);
+extern "C" int GetZoneEncounterMask_02099a68(struct Struct_02099a68* mapList, unsigned short battleZoneId);
 
-// USA: func_ov017_021a26e8
-extern "C" ARM int func_ov017_021a26e8(GameResources* arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-	if (var1 == NULL) {
+// USA: GetMemberEncounterMask_ov017_021a26e8
+extern "C" ARM int GetMemberEncounterMask_ov017_021a26e8(GameResources* gameResources, int memberIndex) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+	if (member == NULL) {
 		return 0;
 	}
-	void* var2 = func_02033fa0(var1);
-	if (var2 == NULL) {
+	void* groundAttributes = func_02033fa0(member);
+	if (groundAttributes == NULL) {
 		return 0;
 	}
-	unsigned short var3 = GetBattleZoneId_0204bd7c((struct GroundAttributes_0204bd7c*)var2);
-	void* var4 = func_02011584(var0);
-	return func_02099a68((struct Struct_02099a68*)var4, var3);
+	unsigned short battleZoneId = GetBattleZoneId_0204bd7c((struct GroundAttributes_0204bd7c*)groundAttributes);
+	void* mapList = func_02011584(gameState);
+	return GetZoneEncounterMask_02099a68((struct Struct_02099a68*)mapList, battleZoneId);
 }

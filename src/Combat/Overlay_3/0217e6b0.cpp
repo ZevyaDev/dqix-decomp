@@ -116,7 +116,7 @@ extern "C" unsigned short GetZoneClearColor_0201e830(ZoneFeatures_0201e830* zone
 extern "C" void UnloadZone_ov017_0219bf74(void);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
-extern "C" void func_ov009_0218454c(void* arg0, int arg1, int arg2);
+extern "C" void InitCompanionCreation_ov009_0218454c(void* menu, int vocation, int isCompanion);
 extern "C" void func_ov008_021842a0(void* arg0, SafeAllocator* arg1);
 extern "C" void InitPartyMemberData_02082828(void* memberData);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
@@ -223,7 +223,7 @@ extern "C" ARM void UpdateCompanionCreationTask_ov003_0217e6b0(Struct_ov003_0217
         task->pCompanionCreationMenu_1c_ = task->allocator_8_.Allocate(Enum_ov003_0217e6b0_3512);
         LoadOverlay_020a1940(OVERLAY_ID(9));
         PushSubOverlay_020a1ef0(1);
-        func_ov009_0218454c(task->pCompanionCreationMenu_1c_, task->vocation_b4_, 1);
+        InitCompanionCreation_ov009_0218454c(task->pCompanionCreationMenu_1c_, task->vocation_b4_, 1);
         func_ov008_021842a0(task->pCompanionCreationMenu_1c_, &task->allocator_8_);
         void* memberData = task->allocator_8_.Allocate(Enum_ov003_0217e6b0_2404);
         if (memberData) {

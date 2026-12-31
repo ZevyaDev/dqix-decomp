@@ -56,8 +56,8 @@ struct Struct_ov009_021842a0_2 {
     unsigned char unknown_c59_;
     char unknown_c5a_[0xcd8 - 0xc5a];
     Object3D effectModel_cd8_;
-    unsigned char unknown_d84_;
-    unsigned char unknown_d85_;
+    unsigned char choiceIndex_d84_;
+    unsigned char cursorChange_d85_;
     char unknown_d86_[0xd9c - 0xd86];
     unsigned int flags_d9c_;
 
@@ -88,7 +88,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
             SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.touchCursor_4_, -1);
     }
     UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[0], var0);
-    arg0->unknown_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);
+    arg0->cursorChange_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);
     if (arg0->flags_d9c_ & 0x200)
     {
         arg0->wingsModel_878_.AdvanceEffects();

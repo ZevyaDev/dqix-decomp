@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_ov012_0218432c func_ov012_021853a0
 #define func_ov012_0218adac func_ov012_0218bba0
 enum {
     Enum_ov012_02186e38_4976 = 0x1340,
@@ -63,7 +62,7 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov01
 
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
-extern "C" int func_ov012_0218432c(int arg0);
+extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
 extern "C" int func_ov023_021e6448(void* arg0);
 #if defined(jpn)
 extern "C" void func_ov012_0218adac(void*, int, int);
@@ -77,7 +76,7 @@ extern "C" ARM void UpdateProfileCountryWindow_ov012_02186e38(char* profileMenu)
 	unsigned char step = *(unsigned char*)(profileMenu + Enum_ov012_02186e38_4976);
 	if (step == 0) {
 		*(unsigned char*)(profileMenu + Enum_ov012_02186e38_5024) = 0;
-		int savedLocationIndex = func_ov012_0218432c(0);
+		int savedLocationIndex = GetSavedProfileLocationIndex_ov012_0218432c(0);
 		*(int*)(profileMenu + Enum_ov012_02186e38_5084) = savedLocationIndex;
 		if (savedLocationIndex < 0) *(int*)(profileMenu + Enum_ov012_02186e38_5084) = 0;
 

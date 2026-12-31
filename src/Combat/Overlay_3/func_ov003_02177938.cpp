@@ -78,7 +78,7 @@ struct ItemData_0201099c_9 {
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void *menuLayout, int textId);
 extern "C" void SetMenuLayoutTextSelectable_020806c4(void *menuLayout, int textId);
-extern "C" void func_ov003_0217818c(void *arg0, struct ItemData_0201099c_9 *arg1, int arg2, int arg3);
+extern "C" void SetShopItemPriceTexts_ov003_0217818c(void *shop, struct ItemData_0201099c_9 *item, int priceTextId, int priceSuffixTextId);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void *menuLayout, int textId, int stringId);
 extern "C" void CenterMenuLayoutText_0208108c(void *menuLayout, int textId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void *menuLayout, int windowId);
@@ -202,7 +202,7 @@ extern "C" ARM void ShowShopSellFirstItems_ov003_02177938(Struct_ov003_02177938 
             ShowMenuLayoutText_02080b40(menuLayout, nameTextId);
             ShowMenuLayoutText_02080b40(menuLayout, priceTextId);
             ShowMenuLayoutText_02080b40(menuLayout, priceSuffixTextId);
-            func_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
+            SetShopItemPriceTexts_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
         }
         nameTextId = nameTextId + 1;
         priceTextId = priceTextId + 1;

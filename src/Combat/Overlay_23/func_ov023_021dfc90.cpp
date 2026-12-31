@@ -7,11 +7,11 @@ struct ItemData_0201099c_9;
 struct ItemTable_0201099c_10;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 
-extern "C" void func_ov023_021db0d4(void* arg0, int arg1);
+extern "C" void ResetItemInfoStarAnimation_ov023_021db0d4(void* starAnimation, int hasFiveStars);
 extern int gItemInfoPanelSparkles_ov023_021ffa0c;
 
 struct Struct_ov023_021dcb70;
-extern "C" unsigned char func_ov023_021dcb70(struct Struct_ov023_021dcb70* arg0);
+extern "C" unsigned char GetItemInfoPanelKind_ov023_021dcb70(struct Struct_ov023_021dcb70* itemData);
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void DrawItemInfoPanelItemName_ov023_021dde00(void* panel);
@@ -50,9 +50,9 @@ extern "C" ARM int func_ov023_021dfc90(void* arg0) {
         if (var4 == 5) var2 = 1;
     }
 
-    func_ov023_021db0d4(&gItemInfoPanelSparkles_ov023_021ffa0c, var2);
+    ResetItemInfoStarAnimation_ov023_021db0d4(&gItemInfoPanelSparkles_ov023_021ffa0c, var2);
 
-    unsigned char var5 = func_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)((char*)arg0 + 0x50));
+    unsigned char var5 = GetItemInfoPanelKind_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)((char*)arg0 + 0x50));
     signed char var6 = *(signed char*)((char*)arg0 + Enum_ov023_021dfc90_1792 + Enum_ov023_021dfc90_121);
     int var7 = var5;
 

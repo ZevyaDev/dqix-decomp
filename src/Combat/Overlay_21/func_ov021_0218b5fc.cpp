@@ -91,7 +91,7 @@ extern "C" void InitMessageGlyphs_020432c4(void* window);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_ov009_0218454c(void* arg0, int arg1, int arg2);
+extern "C" void InitCompanionCreation_ov009_0218454c(void* menu, int vocation, int isCompanion);
 extern "C" void* FindFreePartyMemberData_02010954(char* gameState);
 extern "C" void func_ov009_021842a0(void* arg0, SafeAllocator* arg1);
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2* manager, int musicIndex);
@@ -221,7 +221,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
     scene->allocator_2c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov021_0218b5fc_307768), Enum_ov021_0218b5fc_307768);
     scene->allocator_2c_.Reset();
     scene->pCreationMenu_40_ = scene->allocator_2c_.Allocate(Enum_ov021_0218b5fc_3512);
-    func_ov009_0218454c(scene->pCreationMenu_40_, 0, 0);
+    InitCompanionCreation_ov009_0218454c(scene->pCreationMenu_40_, 0, 0);
     scene->pMemberData_b4_ = (char*)FindFreePartyMemberData_02010954((char*)gameState);
     *(short*)(scene->pMemberData_b4_ + 0x568) = GetProtagonistObjectIndex_020100a8(gameState);
     *(char**)((char*)scene->pCreationMenu_40_ + Enum_ov021_0218b5fc_3464) = scene->pMemberData_b4_;

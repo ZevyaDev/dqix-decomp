@@ -64,7 +64,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wir
 extern "C" int GetObjectZeroAndCompanionIndices_02010038(GameState* gameState, unsigned char* outMemberObjectIndices);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" Struct_ov023_021f00fc_2* FindBattleEndMemberRecord_ov023_021f0360(void* phaseState, int partyMemberIndex);
-extern "C" unsigned int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
+extern "C" unsigned int GetCurrentVocationExperience_ov023_021eea98(Struct_ov023_021edf54* partyMember);
 extern "C" void func_ov017_021cd4c8(unsigned short, unsigned short, signed char);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
@@ -102,7 +102,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc(Struc
                 Struct_ov023_021f00fc_2* memberRecord = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, i);
                 GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
                 if (memberRecord != NULL)
-                    memberRecord->experience_4_ = func_ov023_021eea98((Struct_ov023_021edf54*)partyMember);
+                    memberRecord->experience_4_ = GetCurrentVocationExperience_ov023_021eea98((Struct_ov023_021edf54*)partyMember);
                 battleScene->experienceGains_5758_[i] = 0;
             }
         }

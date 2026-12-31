@@ -11,13 +11,13 @@ struct Struct_0203c1c8  {
     char unknown_0_[0x14];
 #endif
     int unknown1_0_;
-    int unknown_4_;
+    int y_4_;
 #if defined(jpn)
     char unknown_1c_[8];
 #endif
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int paletteIndex_8_;
+    int alignment_c_;
+    int priority_10_;
     short unknown_14_;
 #if defined(jpn)
     char unknown_32_[0x38 - 0x32];
@@ -25,30 +25,30 @@ struct Struct_0203c1c8  {
 };
 struct Struct_ov000_02180ca8_4  {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[3];
-    unsigned char unknown_26_;
+    unsigned char priority_26_;
     char unknown_27_;
 };
 struct Struct_ov000_02180ca8_5  {
     int unknown_0_[3];
-    short unknown_c_;
+    short currHP_c_;
     char unknown_e_[2];
-    signed char unknown_10_[8];
+    signed char windowStack_10_[8];
     signed char windowStackTop_18_;
     char unknown_19_[3];
     signed char commandType_1c_;
     signed char enemyTargetSlot_1d_;
     char unknown_1e_[6];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[9];
     signed char targetMemberIndex_2e_;
     char unknown_2f_[0x44 - 0x2f];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
     int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0xc7 - 0x50];
@@ -61,13 +61,13 @@ struct Struct_ov000_02180ca8_5  {
 #else
     char unknown_88_[0x443 - 0x88];
 #endif
-    signed char unknown_443_;
+    signed char tactic_443_;
     char unknown_444_[4];
 };
 struct Struct_ov000_02180ca8  {
     char unknown_0_[0x3b];
     unsigned char : 3;
-    unsigned char unknown_3b_3_ : 1;
+    unsigned char isCoupDeGraceReady_3b_3_ : 1;
     unsigned char : 4;
 };
 struct Struct_ov000_02180ca8_2  {
@@ -78,32 +78,32 @@ struct BGLayer_0204af14;
 struct Struct_0204b878;
 struct Struct_ov000_02180ca8_3  {
     char unknown_0_[0x11c];
-    char unknown_11c_[0x54];
-    Struct_ov000_02180ca8_4* unknown_170_;
+    char spriteSet_11c_[0x54];
+    Struct_ov000_02180ca8_4* pMetatiles_170_;
     char unknown_174_[0x8c4 - 0x174];
-    char unknown_8c4_[0x930 - 0x8c4];
+    char secondBGLayer_8c4_[0x930 - 0x8c4];
     char unknown_930_[0x940 - 0x930];
-    int unknown_940_;
-    int unknown_944_;
+    int shakeOffsetX_940_;
+    int shakeOffsetY_944_;
     char unknown_948_[8];
-    int unknown_950_;
-    unsigned char unknown_954_;
+    int turnCount_950_;
+    unsigned char surpriseSide_954_;
 #if defined(jpn)
     char unknown_955_[0x1b64 - 0x955];
 #else
     char unknown1_955_[0x1b0c - 0x955];
 #endif
-    Struct_0203c1c8 unknown_1b0c_[3];
-    Struct_0203c1c8 unknown_1b54_;
-    Struct_0203c1c8 unknown_1b6c_;
+    Struct_0203c1c8 enemyGroupNameTexts_1b0c_[3];
+    Struct_0203c1c8 waitingText_1b54_;
+    Struct_0203c1c8 allTargetsText_1b6c_;
 #if defined(jpn)
     char unknown_1c7c_[0x1d94 - 0x1c7c];
 #else
     char unknown_1b84_[0x1c5c - 0x1b84];
 #endif
-    Struct_0203c1c8 unknown_1c5c_[8];
-    int unknown_1d1c_[16];
-    unsigned char unknown_1d5c_;
+    Struct_0203c1c8 enemyNameTexts_1c5c_[8];
+    int enemyTargetGroupIndices_1d1c_[16];
+    unsigned char aliveEnemyCount_1d5c_;
 };
 extern "C" int IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(Struct_ov000_02180ca8_3*);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
@@ -117,104 +117,104 @@ extern "C" void func_0203c1c8(Struct_0203c1c8*);
 #endif
 extern const int data_ov000_02183674[11];
 static inline int inline_ov000_02180ca8(int arg0)  { return arg0 >= 0 && arg0 <= 3; }
-// USA: func_ov000_02180ca8
-extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov000_02180ca8_5* arg1, Struct_0204b878* arg2)  {
-    if (!arg1)  {
+// USA: DrawPanelCommandStatus_ov000_02180ca8
+extern "C" ARM void DrawPanelCommandStatus_ov000_02180ca8(Struct_ov000_02180ca8_3* battleUI, Struct_ov000_02180ca8_5* panel, Struct_0204b878* bgLayer)  {
+    if (!panel)  {
         return;
     }
-    int var0 = 0;
-    int var1 = 0;
-    if (arg1->unknown_24_ & 8)  {
-        var1 = arg0->unknown_944_;
-        var0 = arg0->unknown_940_;
+    int shakeOffsetX = 0;
+    int shakeOffsetY = 0;
+    if (panel->flags_24_ & 8)  {
+        shakeOffsetY = battleUI->shakeOffsetY_944_;
+        shakeOffsetX = battleUI->shakeOffsetX_940_;
     }
-    int var2 = arg1->unknown_44_;
-    int var3 = arg1->unknown_48_;
-    int var4;
-    int var5;
-    int var6;
-    int var7 = arg1->memberIndex_4c_;
-    var4 = var2 >> 3;
-    var5 = var3 >> 3;
-    GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var7);
-    if (IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(arg0) && var8 && arg1->unknown_c_ && ((Struct_ov000_02180ca8_2*)var8)->pCurrentStats_138_->unknown_3b_3_)  {
-        Struct_ov000_02180ca8_4* var9 = &arg0->unknown_170_[30];
-        var9->unknown_14_ = 0;
-        var9->unknown_18_ = (var3 + 7) << 12;
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    int tileX;
+    int tileY;
+    int targetPaletteIndex;
+    int memberIndex = panel->memberIndex_4c_;
+    tileX = panelX >> 3;
+    tileY = panelY >> 3;
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(battleUI) && partyMember && panel->currHP_c_ && ((Struct_ov000_02180ca8_2*)partyMember)->pCurrentStats_138_->isCoupDeGraceReady_3b_3_)  {
+        Struct_ov000_02180ca8_4* coupDeGraceMark = &battleUI->pMetatiles_170_[30];
+        coupDeGraceMark->positionX_14_ = 0;
+        coupDeGraceMark->positionY_18_ = (panelY + 7) << 12;
 #if defined(jpn)
-        var9->unknown_22_ = arg1->memberIndex_4c_ + 0x40;
+        coupDeGraceMark->destinationObjIndex_22_ = panel->memberIndex_4c_ + 0x40;
 #else
-        var9->unknown_22_ = arg1->memberIndex_4c_ + 0x44;
+        coupDeGraceMark->destinationObjIndex_22_ = panel->memberIndex_4c_ + 0x44;
 #endif
-        var9->unknown_26_ = 0;
-        ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var9));
+        coupDeGraceMark->priority_26_ = 0;
+        ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(coupDeGraceMark));
     }
-    signed char var10 = arg1->unknown_10_[arg1->windowStackTop_18_];
-    if (var10 == 0x67)  {
+    signed char windowId = panel->windowStack_10_[panel->windowStackTop_18_];
+    if (windowId == 0x67)  {
         return;
     }
-    if (var10 >= 0x64)  {
-        if (var10 != 0x66 && IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(arg0) && arg1->unknown_c_)  {
-            Struct_ov000_02180ca8_4* var11 = &arg0->unknown_170_[6];
-            var11->unknown_14_ = 0xe0000;
-            var11->unknown_18_ = (var3 + 7) << 12;
+    if (windowId >= 0x64)  {
+        if (windowId != 0x66 && IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(battleUI) && panel->currHP_c_)  {
+            Struct_ov000_02180ca8_4* okMark = &battleUI->pMetatiles_170_[6];
+            okMark->positionX_14_ = 0xe0000;
+            okMark->positionY_18_ = (panelY + 7) << 12;
 #if defined(jpn)
-            var11->unknown_22_ = arg1->memberIndex_4c_ + 0x78;
+            okMark->destinationObjIndex_22_ = panel->memberIndex_4c_ + 0x78;
 #else
-            var11->unknown_22_ = arg1->memberIndex_4c_;
+            okMark->destinationObjIndex_22_ = panel->memberIndex_4c_;
 #endif
-            var11->unknown_26_ = 1;
-            ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
+            okMark->priority_26_ = 1;
+            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(okMark));
         }
-        if (arg1->commandType_1c_ == 6 || arg1->unknown_c_ == 0 || IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->commandType_1c_ == 2 || arg1->unknown_443_ != 5)  {
+        if (panel->commandType_1c_ == 6 || panel->currHP_c_ == 0 || IsPanelMemberIncapacitated_ov000_021719f8(panel->unknown_0_) || panel->commandType_1c_ == 2 || panel->tactic_443_ != 5)  {
             return;
         }
-        int var12;
-        Struct_0203c1c8* var13;
-        int var14;
-        var14 = arg1->enemyTargetSlot_1d_;
-        var12 = arg1->targetMemberIndex_2e_;
-        var6 = 3;
-        if (arg1->unknown_10_[arg1->windowStackTop_18_] != 0x66)  {
-            var6 = 0;
-            int var15 = GetPartyMemberPanelHPLevel_ov000_02174e34((int)arg0, var12);
-            if (var15 != -1)  {
-                var6 = var15;
+        int targetMemberIndex;
+        Struct_0203c1c8* targetText;
+        int enemyTargetSlot;
+        enemyTargetSlot = panel->enemyTargetSlot_1d_;
+        targetMemberIndex = panel->targetMemberIndex_2e_;
+        targetPaletteIndex = 3;
+        if (panel->windowStack_10_[panel->windowStackTop_18_] != 0x66)  {
+            targetPaletteIndex = 0;
+            int targetHPLevel = GetPartyMemberPanelHPLevel_ov000_02174e34((int)battleUI, targetMemberIndex);
+            if (targetHPLevel != -1)  {
+                targetPaletteIndex = targetHPLevel;
             }
         }
-        var13 = 0;
-        if (var14 >= 0 && var14 < arg0->unknown_1d5c_)  {
-            var13 = &arg0->unknown_1c5c_[var14];
+        targetText = 0;
+        if (enemyTargetSlot >= 0 && enemyTargetSlot < battleUI->aliveEnemyCount_1d5c_)  {
+            targetText = &battleUI->enemyNameTexts_1c5c_[enemyTargetSlot];
         }
-        if (inline_ov000_02180ca8(var12))  {
-            var13 = func_ov000_02174e1c(arg0, var12);
+        if (inline_ov000_02180ca8(targetMemberIndex))  {
+            targetText = func_ov000_02174e1c(battleUI, targetMemberIndex);
         }
-        switch (func_ov000_02171ffc(arg1))  {
+        switch (func_ov000_02171ffc(panel))  {
             case 3:
-            var13 = &arg0->unknown_1b6c_;
+            targetText = &battleUI->allTargetsText_1b6c_;
             break;
-            case 4:             if (inline_ov000_02180ca8(var12))  {
-                var13 = &arg0->unknown_1b6c_;
+            case 4:             if (inline_ov000_02180ca8(targetMemberIndex))  {
+                targetText = &battleUI->allTargetsText_1b6c_;
             }
 #if !defined(jpn)
             else  {
-                Struct_0203c1c8* var16 = arg0->unknown_1b0c_;
-                int var17 = arg0->unknown_1d1c_[0];
-                for (int var18 = 1; var18 < var14 + 1; ++var18)  {
-                    int var19 = arg0->unknown_1d1c_[var18];
-                    if (var17 != var19)  {
-                        ++var16;
+                Struct_0203c1c8* groupNameText = battleUI->enemyGroupNameTexts_1b0c_;
+                int targetGroupIndex = battleUI->enemyTargetGroupIndices_1d1c_[0];
+                for (int i = 1; i < enemyTargetSlot + 1; ++i)  {
+                    int slotGroupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
+                    if (targetGroupIndex != slotGroupIndex)  {
+                        ++groupNameText;
                     }
-                    var17 = var19;
+                    targetGroupIndex = slotGroupIndex;
                 }
-                int var20 = 0;
-                for (int var21 = 0; var21 < arg0->unknown_1d5c_; ++var21)  {
-                    if (var17 == arg0->unknown_1d1c_[var21])  {
-                        ++var20;
+                int groupEnemyCount = 0;
+                for (int i = 0; i < battleUI->aliveEnemyCount_1d5c_; ++i)  {
+                    if (targetGroupIndex == battleUI->enemyTargetGroupIndices_1d1c_[i])  {
+                        ++groupEnemyCount;
                     }
                 }
-                if (var20 > 1)  {
-                    var13 = var16;
+                if (groupEnemyCount > 1)  {
+                    targetText = groupNameText;
                 }
             }
 #endif
@@ -224,89 +224,89 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
             default:
             break;
         }
-        if (!var13)  {
+        if (!targetText)  {
             return;
         }
-        int var22[2];
-        int var23[2];
-        int var24[2];
-        var22[0] = var2 + 0xb3 + var0;
-        var22[1] = var2 + 0xb4 + var0;
-        var23[0] = var3 + 0x17 + var1;
-        var23[1] = var3 + 0x17 + var1;
-        var24[1] = data_ov000_02183674[8];
-        var24[0] = var6;
-        int* var25 = var24;
+        int targetTextXs[2];
+        int targetTextYs[2];
+        int targetTextPalettes[2];
+        targetTextXs[0] = panelX + 0xb3 + shakeOffsetX;
+        targetTextXs[1] = panelX + 0xb4 + shakeOffsetX;
+        targetTextYs[0] = panelY + 0x17 + shakeOffsetY;
+        targetTextYs[1] = panelY + 0x17 + shakeOffsetY;
+        targetTextPalettes[1] = data_ov000_02183674[8];
+        targetTextPalettes[0] = targetPaletteIndex;
+        int* copyPalettes = targetTextPalettes;
 #if defined(jpn)
-        for (int var26 = 0; var26 < 2; ++var26)  {
+        for (int i = 0; i < 2; ++i)  {
 #else
-        for (int var26 = 0; var26 < 1; ++var26)  {
+        for (int i = 0; i < 1; ++i)  {
 #endif
-            int var27 = var25[var26];
-            int var28 = var22[var26];
-            var13->unknown_8_ = var27;
-            var13->unknown_c_ = 2;
-            var13->unknown1_0_ = var28;
-            var13->unknown_4_ = var23[var26];
+            int paletteIndex = copyPalettes[i];
+            int textX = targetTextXs[i];
+            targetText->paletteIndex_8_ = paletteIndex;
+            targetText->alignment_c_ = 2;
+            targetText->unknown1_0_ = textX;
+            targetText->y_4_ = targetTextYs[i];
 #if defined(jpn)
-            func_0203c1c8(var13, 0xa);
+            func_0203c1c8(targetText, 0xa);
 #else
-            func_0203c1c8(var13);
+            func_0203c1c8(targetText);
 #endif
-            var13->unknown_10_ = 1;
+            targetText->priority_10_ = 1;
         }
-        var13->unknown_8_ = 0;
-        void* var29 = ((void*)((BGLayer*)((BGLayer_0204af14*)arg0->unknown_8c4_))->GetSprite(3));
-        ((BGLayer*)(arg2))->BlitSprite((const BGLayer::Sprite*)(var29), 0, 0,
+        targetText->paletteIndex_8_ = 0;
+        void* targetBoxSprite = ((void*)((BGLayer*)((BGLayer_0204af14*)battleUI->secondBGLayer_8c4_))->GetSprite(3));
+        ((BGLayer*)(bgLayer))->BlitSprite((const BGLayer::Sprite*)(targetBoxSprite), 0, 0,
 #if defined(jpn)
-            var4 + 16,
+            tileX + 16,
 #else
-            var4 + 15,
+            tileX + 15,
 #endif
-            var5 + 2, 0x20, 0x19, var7 + 2);
+            tileY + 2, 0x20, 0x19, memberIndex + 2);
     }
     else  {
-        Struct_0203c1c8* var30 = &arg0->unknown_1b54_;
-        if (IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->isInParty_87_)  {
+        Struct_0203c1c8* waitingText = &battleUI->waitingText_1b54_;
+        if (IsPanelMemberIncapacitated_ov000_021719f8(panel->unknown_0_) || panel->isInParty_87_)  {
             return;
         }
-        if (arg0->unknown_950_ == 0 && arg0->unknown_954_ == 2)  {
+        if (battleUI->turnCount_950_ == 0 && battleUI->surpriseSide_954_ == 2)  {
             return;
         }
-        int var31[2] =  {
-            var2 + 0xb3, var2 + 0xb4
+        int waitingTextXs[2] =  {
+            panelX + 0xb3, panelX + 0xb4
         };
-        int var32[2] =  {
-            var3 + 15, var3 + 15
+        int waitingTextYs[2] =  {
+            panelY + 15, panelY + 15
         };
-        int var33[2] =  {
+        int waitingTextPalettes[2] =  {
             data_ov000_02183674[9], data_ov000_02183674[10]
         };
-        var30->unknown_c_ = 2;
-        int* var34;
-        int* var35;
-        int* var36;
+        waitingText->alignment_c_ = 2;
+        int* textYs;
+        int* textXs;
+        int* paletteIndices;
 #if defined(jpn)
-        var36 = var33;
-        int var37 = 0;
-        var35 = var31;
-        var34 = var32;
-        for (; var37 < 2; ++var37)  {
+        paletteIndices = waitingTextPalettes;
+        int i = 0;
+        textXs = waitingTextXs;
+        textYs = waitingTextYs;
+        for (; i < 2; ++i)  {
 #else
-        var36 = var33;
-        var35 = var31;
-        var34 = var32;
-        for (int var37 = 1; var37 < 2; ++var37)  {
+        paletteIndices = waitingTextPalettes;
+        textXs = waitingTextXs;
+        textYs = waitingTextYs;
+        for (int i = 1; i < 2; ++i)  {
 #endif
-            var30->unknown1_0_ = var35[var37];
-            var30->unknown_4_ = var34[var37];
+            waitingText->unknown1_0_ = textXs[i];
+            waitingText->y_4_ = textYs[i];
 #if defined(jpn)
-            func_0203c1c8(var30, 0xa);
+            func_0203c1c8(waitingText, 0xa);
 #else
-            func_0203c1c8(var30);
+            func_0203c1c8(waitingText);
 #endif
-            var30->unknown_8_ = var36[var37];
-            var30->unknown_10_ = 1;
+            waitingText->paletteIndex_8_ = paletteIndices[i];
+            waitingText->priority_10_ = 1;
         }
     }
 }

@@ -37,7 +37,7 @@ struct Struct_ov031_02206410_2 {
 };
 extern "C" void* CreateSocketCommand_ov031_02205134(void*, void*, int);
 extern "C" int SendCommandToSendWorker_ov031_0220528c(Struct_ov031_0220528c*, void*);
-extern "C" unsigned short func_ov031_02203078();
+extern "C" unsigned short ChooseUnusedLocalPort_ov031_02203078();
 extern "C" void func_ov031_02206584();
 
 // USA: func_ov031_02206410
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
     var0->unknown_100_ = var1->endOffset_20_;
     if (arg0->socketType_73_ == 1) {
         if (arg0->unknown_74_ == 0) {
-            arg0->unknown_74_ = func_ov031_02203078();
+            arg0->unknown_74_ = ChooseUnusedLocalPort_ov031_02203078();
             arg0->localPort_a_ = arg0->unknown_74_;
         }
         var1->localPort_24_ = arg0->unknown_74_;
