@@ -4,7 +4,7 @@ extern "C" {
     void UpdateTeleportTask_ov017_021acdf4(void*, void*);
     void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
     void UpdateZoneLoadTask_ov017_0219e384(void*, void*);
-    void func_ov017_021bb1a4(void*, void*);
+    void UpdateEventTask_ov017_021bb1a4(void*, void*);
     void UpdateTalkTask_ov017_021b8e8c(void*, void*);
     void UpdateDoorZoneChangeTask_ov017_021ab280(void*, void*);
     void UpdateBattleManager_ov017_021b790c(void*, void*);
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateBankTask_ov003_0217e3b8(task, queue);
         break;
     case 4:
-        func_ov017_021bb1a4(task, queue);
+        UpdateEventTask_ov017_021bb1a4(task, queue);
         break;
     case 18:
         UpdateShopTask_ov017_021b2ce8(task, queue);

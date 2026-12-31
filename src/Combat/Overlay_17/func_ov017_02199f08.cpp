@@ -27,9 +27,9 @@ extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void UpdateGestureMenuLoad_ov017_021999fc(unsigned char* gameResources);
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
-extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021996bc(Struct_ov017_02199684* arg0, int arg1);
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 
 struct BGLayer_0204bc74;
 struct BGLayer_02020cb8_2;
@@ -126,12 +126,12 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
     Struct_ov017_02199684* bgLayer;
     int i;
     if (g_keyManager.TestKeysHeld(2) != 0 && gestureDirection != -1) {
-        func_ov017_02199684((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2, 0x800);
+        AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2, 0x800);
         for (i = 0; i < 2; i++) {
             bgLayer = (Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360) + i;
             ((BGLayer*)((BGLayer_0204bc74*)bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
             ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         }
-        func_ov017_021996bc((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2);
+        FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2);
     }
 }

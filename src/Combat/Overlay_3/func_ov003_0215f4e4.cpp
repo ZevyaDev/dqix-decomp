@@ -7,10 +7,10 @@ struct Struct_ov003_0215f4e4 {
 
 extern "C" Struct_ov003_0215f4e4_2* func_ov003_0215f4a4(Struct_ov003_0215f4e4* arg0, int arg1);
 
-// USA: func_ov003_0215f4e4
-extern "C" ARM void func_ov003_0215f4e4(Struct_ov003_0215f4e4* arg0, int arg1) {
-    Struct_ov003_0215f4e4_2* var0 = func_ov003_0215f4a4(arg0, arg1);
-    if (var0 != 0) {
-        arg0->pSelectedKey_0_ = var0;
+// USA: SelectKeyboardKey_ov003_0215f4e4
+extern "C" ARM void SelectKeyboardKey_ov003_0215f4e4(Struct_ov003_0215f4e4* keyboard, int arg1) {
+    Struct_ov003_0215f4e4_2* key = func_ov003_0215f4a4(keyboard, arg1);
+    if (key != 0) {
+        keyboard->pSelectedKey_0_ = key;
     }
 }

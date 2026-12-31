@@ -6,7 +6,7 @@ struct Struct_020bbf84_2;
 int NitroVM_ReadSync(NitroVM* vm, void* dst, int capacity);
 int NitroVM_Seek(NitroVM* vm, int position, int whence);
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* func_020bda58(Struct_020bbf84_2* arg0, unsigned int arg1, Type_020bbf84 arg2, int arg3, int arg4);
+extern "C" void* AllocateSoundHeapMemory_020bda58(Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
 extern "C" void func_020bd8f0(void*, void*, void*);
 extern "C" void func_020bd8fc(void*, void*, void*);
 extern "C" void func_020bd908(void*, void*, void*);
@@ -48,7 +48,7 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
         return 0;
 
     if (arg1 != NULL) {
-        arg0->pRecordLists_8c_ = func_020bda58(arg1, arg0->unknown_0_.unknown_1c_, (Type_020bbf84)func_020bd8f0, (int)arg0, 0);
+        arg0->pRecordLists_8c_ = AllocateSoundHeapMemory_020bda58(arg1, arg0->unknown_0_.unknown_1c_, (Type_020bbf84)func_020bd8f0, (int)arg0, 0);
         if (arg0->pRecordLists_8c_ == NULL)
             return 0;
 
@@ -60,7 +60,7 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
         if (var1 != arg0->unknown_0_.unknown_1c_)
             return 0;
 
-        arg0->pFileTable_84_ = func_020bda58(arg1, arg0->unknown_0_.unknown_24_, (Type_020bbf84)func_020bd8fc, (int)arg0, 0);
+        arg0->pFileTable_84_ = AllocateSoundHeapMemory_020bda58(arg1, arg0->unknown_0_.unknown_24_, (Type_020bbf84)func_020bd8fc, (int)arg0, 0);
         if (arg0->pFileTable_84_ == NULL)
             return 0;
 
@@ -73,7 +73,7 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
             return 0;
 
         if (arg2 && arg0->unknown_0_.unknown_14_ > 0) {
-            arg0->unknown_88_ = func_020bda58(arg1, arg0->unknown_0_.unknown_14_, (Type_020bbf84)func_020bd908,
+            arg0->unknown_88_ = AllocateSoundHeapMemory_020bda58(arg1, arg0->unknown_0_.unknown_14_, (Type_020bbf84)func_020bd908,
                                                        (int)arg0, 0);
             if (arg0->unknown_88_ == NULL)
                 return 0;

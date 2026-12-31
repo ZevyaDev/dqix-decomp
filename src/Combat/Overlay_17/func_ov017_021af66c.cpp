@@ -100,7 +100,7 @@ extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int 
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* arg0);
 extern "C" void OpenPlayerConnectingWindow_ov017_021afb8c(Struct_ov017_021af66c_4* joinTask, unsigned char* joiningPlayerName);
-extern "C" void func_ov017_0218b5c0(int arg0, int arg1);
+extern "C" void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnabled, int memberIndex);
 
 extern "C" void* func_020d6c00();
 extern "C" void* GetNoticeQueue_020936f8();
@@ -237,7 +237,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
     }
     func_0205ce94(task->choiceList_48_);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x800000);
-    func_ov017_0218b5c0(1, -1);
+    SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(1, -1);
     SetLoadingIndicator_020daf9c(0, 1, 0, 1);
     DISPCNT = (DISPCNT & ~0x1f00) | (task->savedPlaneMask_280_ << 8);
     ClearFlags04(gameResources, 0x40);

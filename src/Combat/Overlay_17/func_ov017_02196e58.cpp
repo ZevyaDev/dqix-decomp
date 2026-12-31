@@ -15,7 +15,7 @@ extern "C" void InitGrottoBossIntroTask_ov004_0216fa08(void* task);
 extern "C" void func_ov004_0216fa74(void* arg0, unsigned char arg1);
 extern "C" int func_ov004_0216f990(int arg0, int arg1, int arg2);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_02196c08(unsigned char* arg0);
+extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" bool SetTreasureMapBossFlags_ov017_021b6e70(void* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
 struct Queue_0201bdac_2;
@@ -74,7 +74,7 @@ extern "C" ARM void StartGrottoBossBattle_ov017_02196e58(struct Struct_ov017_021
     ResetBattleManager_ov017_021b6f18(gameResources->pBattleManager_3718_);
 
     struct Struct_ov017_02196e58_2 request;
-    func_ov017_02196c08((unsigned char*)&request);
+    ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
     request.unknown_0_ = 1;
     request.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
     request.battleId_4_ = *(unsigned short*)((unsigned char*)monster + 0x16a);

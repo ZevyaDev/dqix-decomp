@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/SignedAllocator.h"
 
-extern "C" void func_020bd99c(void*);
+extern "C" void ClearSoundHeap_020bd99c(void*);
 
 struct Struct_0210f824_4 {
     char unknown_0_[0xc];
@@ -23,6 +23,6 @@ extern "C" ARM void* func_020bc5bc(int arg0, struct Struct_020bc5bc* arg1) {
     gSoundGroups_0210f824[arg0].unknown_c_.Remove((SignedAllocatorHeader*)var0);
     var0->unknown_c_ = arg1;
     arg1->unknown_8_ = var0;
-    func_020bd99c(var0->unknown_8_);
+    ClearSoundHeap_020bd99c(var0->unknown_8_);
     return var0->unknown_8_;
 }

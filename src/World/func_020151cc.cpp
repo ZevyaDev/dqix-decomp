@@ -14,7 +14,7 @@ extern "C" ARM int LoadBMDJObject3D_020151cc(Zone3D *zone, Struct_02012ff0 *slot
     zone->unknown_834_        = isOutsideEvent;
     char filePath[0x50];
     unsigned int unpackedSize;
-    func_02014d18(record->fileName_4_, data_020ef1e8, filePath);
+    BuildArchiveFilePath_02014d18(record->fileName_4_, data_020ef1e8, filePath);
     const void *packedModelFile = GetFileFromNARCInMemory(filePath);
     Object3D *object;
     if (packedModelFile != NULL) {
@@ -56,7 +56,7 @@ extern "C" ARM int LoadBMDJObject3D_020151cc(Zone3D *zone, Struct_02012ff0 *slot
         Struct_020e6f48 animationFileTable = gZoneObjectAnimationFileTable_020e6f48;
         for (Struct_020151cc *animationFile = animationFileTable.entries_0_; animationFile->flag_0_ != 0; animationFile++) {
             if (animationFile->flag_0_ & static_cast<unsigned char>(record->headerBytes_0_[2])) {
-                func_02014d18(record->fileName_4_, animationFile->extension_8_, filePath);
+                BuildArchiveFilePath_02014d18(record->fileName_4_, animationFile->extension_8_, filePath);
                 const void *packedAnimationFile = GetFileFromNARCInMemory(filePath);
                 if (packedAnimationFile != NULL) {
                     void *animationFileData = DecompressLZ77FileIntoAllocatedSpace(&(*allocator), packedAnimationFile, &unpackedSize);

@@ -43,7 +43,7 @@ extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" struct Struct_02017a94* FindFirstBMDJEntry_0201b600(Struct_02017a94* zone, int bmdjId, unsigned short entryId);
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
 extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, int arg3);
-extern "C" void* func_0201b754(void* arg0, int arg1);
+extern "C" void* FindZoneMooringByFeatureId_0201b754(void* zone, int featureId);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 
 // USA: UpdateShipPlacement_020a72ac
@@ -65,7 +65,7 @@ extern "C" ARM void UpdateShipPlacement_020a72ac(struct Struct_020a72ac_3* zone)
                 if (shipEntry) SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)shipEntry, 0, 1);
             } else if (ship) {
                 ship->MakeVisible();
-                Struct_020a72ac_2* mooring = static_cast<Struct_020a72ac_2*>(func_0201b754(zone, zone->shipFeatureId_2784_));
+                Struct_020a72ac_2* mooring = static_cast<Struct_020a72ac_2*>(FindZoneMooringByFeatureId_0201b754(zone, zone->shipFeatureId_2784_));
                 if (mooring) {
                     ship->position_ = mooring->shipPosition_8_;
                     reinterpret_cast<Struct_020a72ac*>(ship)->previousPosition_144_ = mooring->shipPosition_8_;

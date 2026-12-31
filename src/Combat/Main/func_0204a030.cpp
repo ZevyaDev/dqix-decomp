@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_0204a030
-extern "C" ARM void func_0204a030(unsigned char* arg0, int arg1) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x13c);
-    if (var0 != 0) {
-        var0[0x6c] = arg1;
+// USA: SetCombatantPendingFaceTargetIndex_0204a030
+extern "C" ARM void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char* combatant, int targetObjectIndex) {
+    unsigned char* battleState = *(unsigned char**)(combatant + 0x13c);
+    if (battleState != 0) {
+        battleState[0x6c] = targetObjectIndex;
     }
 }

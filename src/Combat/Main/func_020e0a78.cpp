@@ -30,7 +30,7 @@ extern "C" void VectorizedInvertedMemcpy(void *arg0, void *arg1, unsigned int ar
 extern "C" void DrawTreasureMapTitle_020e0df8(void*, int, int, int);
 extern "C" void DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(void*, int, int, int);
 extern "C" void DrawTreasureMapTreasureList_020e0b4c(void *display, void *characterData, int characterDataOffset, int characterDataSize);
-extern "C" void func_020e0ec4(void *arg0, void *arg1, int arg2, int arg3);
+extern "C" void DrawTreasureMapMinTurns_020e0ec4(void *display, void *characterData, int characterDataOffset, int characterDataSize);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" int LoadToSubObjVRAM(void *dst, int mode, unsigned int size);
 
@@ -52,11 +52,11 @@ extern "C" ARM int DrawTreasureMapInfo_020e0a78(void *display) {
     DrawTreasureMapTitle_020e0df8(display, (int)characterData, 0, 0x720);
     DrawTreasureMapTreasureList_020e0b4c(display, characterData, 0x720, 0xfc0);
     DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(display, (int)characterData, 0x1c60, 0x680);
-    func_020e0ec4(display, characterData, 0x16e0, 0x580);
+    DrawTreasureMapMinTurns_020e0ec4(display, characterData, 0x16e0, 0x580);
 #else
     DrawTreasureMapTitle_020e0df8(display, (int)characterData, 0, 0x700);
     DrawTreasureMapTreasureList_020e0b4c(display, characterData, 0x700, 0xfc0);
-    func_020e0ec4(display, characterData, 0x16c0, 0x9c0);
+    DrawTreasureMapMinTurns_020e0ec4(display, characterData, 0x16c0, 0x9c0);
     DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(display, (int)characterData, 0x2080, 0xd00);
 #endif
     WaitForVBlank_020c9820();

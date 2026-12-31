@@ -4,7 +4,7 @@ struct Struct_020bbf84_2;
 struct Struct_020bf484;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
 extern "C" void* func_020bd6ac(int arg0);
-extern "C" void* func_020bda58(struct Struct_020bbf84_2* arg0, unsigned int arg1, Type_020bbf84 arg2, int arg3, int arg4);
+extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
 extern "C" void func_020bf484(int arg0, void* arg1, struct Struct_020bf484* arg2);
 extern "C" void func_020bf1a0(void* arg0);
 
@@ -50,7 +50,7 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
 
         if (arg0 != NULL) {
             var4 = 512 * 4 * var2->unknown_124_;
-            var3 = func_020bda58(arg0, var4, (Type_020bbf84)func_020bf484, (int)var2, 0);
+            var3 = AllocateSoundHeapMemory_020bda58(arg0, var4, (Type_020bbf84)func_020bf484, (int)var2, 0);
             if (var3 == NULL)
                 return 0;
 

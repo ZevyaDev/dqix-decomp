@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0207c378;
-extern "C" int func_0207caa4(struct Struct_0207c378* arg0, int arg1, int arg2);
+extern "C" int FindEquipmentBagItemSlot_0207caa4(struct Struct_0207c378* bag, int itemId, int category);
 
 struct EquipmentBag_020732cc {
     char unknown_0_[0xbd0];
@@ -26,7 +26,7 @@ extern "C" ARM int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc* bag,
         return 0;
     }
 
-    existingSlot = func_0207caa4((struct Struct_0207c378*)bag, itemId, category);
+    existingSlot = FindEquipmentBagItemSlot_0207caa4((struct Struct_0207c378*)bag, itemId, category);
     if (existingSlot == -2) {
         return 0;
     }

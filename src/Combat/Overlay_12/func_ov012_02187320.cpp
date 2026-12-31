@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov012_0218943c func_ov012_02189d18
 #define func_ov012_0218adac func_ov012_0218bba0
 #else
 #define R(j,u) (u)
@@ -78,7 +77,7 @@ extern "C" void func_ov012_0218adac(Struct_ov012_02187320_3* arg0, int arg1, int
 extern "C" void func_ov012_0218adac(Struct_ov012_02187320_3* arg0, int arg1, int arg2, int arg3);
 #endif
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_ov012_0218943c(Struct_ov012_02187320_3* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187320_3* profileMenu);
 extern "C" int GetMessageChoice_020457e0(Struct_ov012_02187320* window);
 
 extern "C" char gSoundEffectManager_02108760[];
@@ -180,7 +179,7 @@ extern "C" ARM void UpdateProfileAgeSecretPrompt_ov012_02187320(Struct_ov012_021
     {
         profileMenu->activeWindowId_1371_ = 1;
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218943c(profileMenu);
+        OpenProfileSettingsWindow_ov012_0218943c(profileMenu);
         profileMenu->isCursorShown_13a0_ = 1;
         profileMenu->pressedArrowIndex_13a8_ = -1;
         profileMenu->arrowRepeatCount_13a9_ = 0;

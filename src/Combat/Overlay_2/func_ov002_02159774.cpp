@@ -3,7 +3,7 @@
 #include "Combat/CombatantRecovery.h"
 
 extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
-extern "C" int func_ov017_0218b628(signed char arg0);
+extern "C" int GetPartyMemberPanelUpdateEnabled_ov017_0218b628(signed char memberIndex);
 extern int gPartyStatsCache_020fdcb0[][8];
 
 struct Struct_ov002_02159774 {
@@ -38,7 +38,7 @@ extern "C" ARM int GetPartyMemberTextColor_ov002_02159774(char *menu, int member
     currHP    = (float) stats[0];
     maxHP    = (float) stats[2];
     if ((*(int *) (menu + Enum_ov002_02159774_9340) & 1) || *(int *) (menu + Enum_ov002_02159774_7096) == 4) {
-        if (func_ov017_0218b628(memberIndex)) {
+        if (GetPartyMemberPanelUpdateEnabled_ov017_0218b628(memberIndex)) {
             currHP = (float) (int) member->unknown_ac_.unknown_84_->unknown_4_;
             maxHP = (float) (int) member->baseStats_->primaryStats.maxHP;
         } else {

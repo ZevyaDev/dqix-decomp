@@ -8,9 +8,9 @@
 #define REGION_OFFSET_1 0x6e30
 #endif
 
-// USA: func_ov000_02163b60
-extern "C" ARM void func_ov000_02163b60(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    var0[REGION_OFFSET_0] = 0;
-    for (int var1 = 0; var1 < 3; var1++) *(unsigned short*)(var0 + REGION_OFFSET_1 + var1 * 2) = 0;
+// USA: ClearBossObjectIndices_ov000_02163b60
+extern "C" ARM void ClearBossObjectIndices_ov000_02163b60(void* battleScene) {
+    unsigned char* battleSceneBytes = (unsigned char*)battleScene;
+    battleSceneBytes[REGION_OFFSET_0] = 0;
+    for (int i = 0; i < 3; i++) *(unsigned short*)(battleSceneBytes + REGION_OFFSET_1 + i * 2) = 0;
 }

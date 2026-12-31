@@ -34,7 +34,7 @@ extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, 
 extern "C" void DrawWorldEffects_02057a10(Struct_02057a10* effectManager);
 extern "C" void func_ov017_02196398(unsigned int* arg0);
 extern "C" void func_020a66a4(Struct_020a66a4_2* arg0);
-extern "C" void func_020aca30(Struct_020aca30* arg0);
+extern "C" void DrawStarflight_020aca30(Struct_020aca30* gameResources);
 extern "C" void func_ov017_021b8420(void* arg0);
 extern "C" void func_ov017_021c164c(void* arg0);
 extern "C" void func_ov017_021b65d8(void* arg0);
@@ -149,7 +149,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         func_020a66a4((Struct_020a66a4_2*)gameResources);
     }
     if (TestFlags04((GameResources*)(gameResources->unknown_0_), 0x40000) == 0) {
-        func_020aca30((Struct_020aca30*)gameResources);
+        DrawStarflight_020aca30((Struct_020aca30*)gameResources);
     }
     if (gameResources->isEffectDrawnFirst_4488_ == 0 && TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(effectManager);

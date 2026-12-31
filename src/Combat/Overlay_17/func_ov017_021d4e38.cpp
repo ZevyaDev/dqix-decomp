@@ -52,7 +52,7 @@ extern "C" int EnterScriptFunction_ov017_021d4af8(Struct_ov017_021d4af8_2* scrip
 
 extern "C" int IsScriptValueTrue_ov017_021d49ac(Struct_ov017_021d4a38_2 value);
 extern "C" int GetCheckedScriptInt_ov017_021d4980(Struct_ov017_021d4a38_2 value, void* function);
-extern "C" void func_ov017_021d4ad8(Struct_ov017_021d4e38_2* arg0, float arg1);
+extern "C" void PushScriptFloat_ov017_021d4ad8(Struct_ov017_021d4e38_2* scriptVM, float number);
 
 extern "C" void ExitProgram_0200159c(int arg0) __attribute__((noreturn));
 extern "C" void FlushStream_02001878(void* stream);
@@ -63,7 +63,7 @@ extern int data_020eec2c;
 
 #define IsTruthy IsScriptValueTrue_ov017_021d49ac
 #define Resolve GetCheckedScriptInt_ov017_021d4980
-#define PushFloat func_ov017_021d4ad8
+#define PushFloat PushScriptFloat_ov017_021d4ad8
 #define PushInt(s, v) PushScriptInt_ov017_021d4a78((Struct_ov017_021d4a78_2*)(s), (v))
 #define PushCode(s, v) PushScriptString_ov017_021d4a98((Struct_ov017_021d4a98_2*)(s), (v))
 #define PushRef(s, v) PushScriptRef_ov017_021d4ab8((Struct_ov017_021d4ab8_2*)(s), (v))

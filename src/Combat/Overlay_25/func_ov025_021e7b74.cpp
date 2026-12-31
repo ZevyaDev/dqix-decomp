@@ -17,8 +17,8 @@ struct Struct_02033834;
 extern "C" Struct_ov025_021e7b74_2* func_ov017_021b8478(void*);
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void*, short*, int, int);
-extern "C" int func_ov000_0215ed34(void*, short*, int);
-extern "C" int func_ov000_02167484(short*, int);
+extern "C" int CollectEnemyGroupMonsterIds_ov000_0215ed34(void*, short*, int);
+extern "C" int AppendAlwaysLoadedMonsterIds_ov000_02167484(short*, int);
 extern "C" int GetMonsterBattleDataCount_02070fe4(Struct_02070fe4*);
 extern "C" Struct_02070f98* GetMonsterBattleDataByIndex_02070f98(Struct_02070f98_2*, int);
 extern "C" void ReloadBattleMonsters_ov025_021e771c(short*, int, short*, int);
@@ -45,8 +45,8 @@ extern "C" ARM int RunBACTReloadEnemiesCommand_ov025_021e7b74(void*, void*, void
     short enemyIndices[8];
     enemyCount = (unsigned char)CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices, 8, 0x10);
     short monsterIds[12];
-    unsigned char modelMonsterCount = func_ov000_0215ed34(battle, monsterIds, 12);
-    unsigned char monsterIdCount = func_ov000_02167484(monsterIds, modelMonsterCount);
+    unsigned char modelMonsterCount = CollectEnemyGroupMonsterIds_ov000_0215ed34(battle, monsterIds, 12);
+    unsigned char monsterIdCount = AppendAlwaysLoadedMonsterIds_ov000_02167484(monsterIds, modelMonsterCount);
     battleDataTableView = &battleSetup->unknown_284_;
     int battleDataCount = GetMonsterBattleDataCount_02070fe4((Struct_02070fe4*)battleDataTableView->monsterBattleDataTable_400_);
     for (int i = 0; i < battleDataCount; ++i) {

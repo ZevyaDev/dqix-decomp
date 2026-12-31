@@ -31,7 +31,7 @@ extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(unsigned char* battleSc
 extern "C" void GatherCombatantsAtCenter_ov025_021def64(unsigned char* battleScene, void* action, int selector);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
-extern "C" void func_ov025_021e4448(int* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3fixComponents_ov025_021e4448(int* vec, int x, int y, int z);
 extern "C" void FacePositionInstantly_020338d4(Struct_020338d4* object, Struct_ov009_0218aa28* targetPosition);
 
 // USA: RunBACTArrangeCombatantsCommand_ov025_021e6cf4
@@ -65,8 +65,8 @@ extern "C" ARM int RunBACTArrangeCombatantsCommand_ov025_021e6cf4(Struct_ov025_0
             Vector3fix_Subtract(&targetPosition, &actorPosition, &actorToTarget);
             Vector3fix_Normalize(&actorToTarget, &direction);
         } else {
-            func_ov025_021e4448(&actorToTarget.x, 0, 0, 0x1000);
-            func_ov025_021e4448(&direction.x, 0, 0, 0x1000);
+            SetVector3fixComponents_ov025_021e4448(&actorToTarget.x, 0, 0, 0x1000);
+            SetVector3fixComponents_ov025_021e4448(&direction.x, 0, 0, 0x1000);
         }
         int separation = actorObject->obj3D_.GetRadius() / 2 + 0x6000 + targetObject->obj3D_.GetRadius() / 2;
         Vector3fix actorPlace;

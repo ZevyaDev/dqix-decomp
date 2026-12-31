@@ -26,7 +26,7 @@ extern "C" void func_ov011_02184a84(struct Struct_ov011_02184694_2* arg0);
 extern "C" void RunMenuMessageChoice_ov011_02184ae4(void* menu);
 extern "C" void UpdateMenuObjects_ov023_021f68dc(void* objectList, void* menu);
 int IsBrightnessTransitionActive(GameResources*);
-extern "C" void func_ov011_02184770(void* arg0);
+extern "C" void CloseMenu_ov011_02184770(void* menu);
 
 struct Menu_ov011_02184694 {
     char unknown_0_[0x1cc];
@@ -51,7 +51,7 @@ extern "C" ARM int UpdateMenu_ov011_02184694(Menu_ov011_02184694* menu) {
         RunMenuMessageChoice_ov011_02184ae4(menu);
         UpdateMenuObjects_ov023_021f68dc((char*)menu + 0x118, menu);
     } else if (resources != 0 && !IsBrightnessTransitionActive((GameResources*)resources)) {
-        func_ov011_02184770(menu);
+        CloseMenu_ov011_02184770(menu);
         menu->isFinished_1cc_ = 1;
     }
     return menu->isFinished_1cc_ == 0;

@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_ov012_0218943c func_ov012_02189d18
 enum {
     Enum_ov012_02186a7c_4976 = 0x1340,
     Enum_ov012_02186a7c_4977 = 0x1341,
@@ -46,7 +45,7 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov01
 
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
-extern "C" void func_ov012_0218943c(void* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(void* profileMenu);
 
 // USA: func_ov012_02186a7c
 extern "C" ARM void func_ov012_02186a7c(char* arg0) {
@@ -60,7 +59,7 @@ extern "C" ARM void func_ov012_02186a7c(char* arg0) {
 		*(int*)(arg0 + Enum_ov012_02186a7c_5076) = 0;
 		SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov012_02186a7c_172), 0, 2);
 		ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-		func_ov012_0218943c(arg0);
+		OpenProfileSettingsWindow_ov012_0218943c(arg0);
 		(*(unsigned char*)(arg0 + Enum_ov012_02186a7c_4976))++;
 		return;
 	}

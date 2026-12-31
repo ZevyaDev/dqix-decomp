@@ -6,7 +6,7 @@
 #define FIELD_OFFSET 0x431e
 #endif
 
-// USA: func_ov017_02195520
-extern "C" ARM void func_ov017_02195520(void* arg0) {
-    *(unsigned char*)((char*)arg0 + FIELD_OFFSET) = 0;
+// USA: ClearJoiningPlayerMask_ov017_02195520
+extern "C" ARM void ClearJoiningPlayerMask_ov017_02195520(void* gameResources) {
+    *(unsigned char*)((char*)gameResources + FIELD_OFFSET) = 0;
 }

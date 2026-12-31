@@ -71,7 +71,7 @@ extern "C" int IsInGrotto_020117f0(GameState*);
 extern "C" char* GetZone3D_02012fe4(void);
 extern "C" struct Struct_0208a03c_7* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void* battle, int enemyIndex);
-extern "C" void func_ov024_021f66c0(int* arg0);
+extern "C" void ResetTargetSelector_ov024_021f66c0(int* targetSelector);
 extern "C" int func_ov024_021f66cc(int* arg0, struct Struct_0208a03c* arg1, int arg2, int arg3, int* arg4, int arg5);
 
 #if defined(jpn)
@@ -184,7 +184,7 @@ extern "C" ARM int TryChooseEnemyActionSlot_0208a03c(Struct_0208a03c_3* actionCh
         }
     }
     int targetSelector;
-    func_ov024_021f66c0(&targetSelector);
+    ResetTargetSelector_ov024_021f66c0(&targetSelector);
     if (!func_ov024_021f66cc(&targetSelector, actionChooser->pBattle_0_, monsterBattleData->actionIds_18_[slotIndex], actorIndex, targetCount, targetIndices)) {
         return 0;
     }

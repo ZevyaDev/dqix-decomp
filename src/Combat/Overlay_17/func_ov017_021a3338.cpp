@@ -10,27 +10,27 @@ struct Vector3i;
 
 struct Struct_02039df4;
 
-struct Struct_ov017_021a3338 { unsigned short unknown_0_; };
+struct Struct_ov017_021a3338 { unsigned short currentZoneID_0_; };
 struct Struct_ov017_021a3338_2 { unsigned char unknown_0_[2]; unsigned short slotIndex_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
 
-// USA: func_ov017_021a3338
-extern "C" ARM void func_ov017_021a3338(void*) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov017_021a3338* var1 = (struct Struct_ov017_021a3338*)GetZone3D_02012fe4();
-    unsigned short var2 = var1->unknown_0_;
-    struct ActiveZone_020fdd44* var3 = FindCurrentActiveZone_02027cb0();
-    if (var3 == NULL) return;
+// USA: SnapFieldMonstersToGround_ov017_021a3338
+extern "C" ARM void SnapFieldMonstersToGround_ov017_021a3338(void*) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov017_021a3338* zone = (struct Struct_ov017_021a3338*)GetZone3D_02012fe4();
+    unsigned short zoneId = zone->currentZoneID_0_;
+    struct ActiveZone_020fdd44* activeZone = FindCurrentActiveZone_02027cb0();
+    if (activeZone == NULL) return;
 
-    int var4;
-    for (var4 = 0; var4 < 0xc; var4++) {
-        int var5 = ((struct Struct_ov017_021a3338_2*)var3)->slotIndex_2_0_;
-        int var6 = var5 * 0xc + 0x70;
-        GameObject* var7 = var0->GetMaybeFieldMonsterByIndex(var4 + var6);
-        if (var7) {
-            if (var2 == ((Object3D*)((struct Struct_02039df4*)var7))->GetField06()) {
-                Struct_ov001_02158efc var8 = *(Struct_ov001_02158efc*)((char*)var7 + 0x44);
-                var8.y_4_ = GetGroundHeight_02018fbc((int)var1, &var8);
-                *(Vector3i*)(&var7->obj3D_.position_.x) = *(Vector3i const*)((int*)&var8);
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        int slotIndex = ((struct Struct_ov017_021a3338_2*)activeZone)->slotIndex_2_0_;
+        int firstMonsterIndex = slotIndex * 0xc + 0x70;
+        GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(i + firstMonsterIndex);
+        if (monster) {
+            if (zoneId == ((Object3D*)((struct Struct_02039df4*)monster))->GetField06()) {
+                Struct_ov001_02158efc position = *(Struct_ov001_02158efc*)((char*)monster + 0x44);
+                position.y_4_ = GetGroundHeight_02018fbc((int)zone, &position);
+                *(Vector3i*)(&monster->obj3D_.position_.x) = *(Vector3i const*)((int*)&position);
             }
         }
     }

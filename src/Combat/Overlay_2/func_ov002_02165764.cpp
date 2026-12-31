@@ -29,7 +29,7 @@ struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" char *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" int func_ov002_0215b720(char *arg0, int arg1);
+extern "C" int RequestActionWirelessLock_ov002_0215b720(char *menu, int actionId);
 extern "C" void UseFieldAction_ov002_02157d40(char *menu);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
@@ -88,7 +88,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
             if (var6 >= 0 && var6 < 0x20) {
                 *(short *) (arg0 + 0x1aee) = (*(Struct_ov002_02165764 **) (arg0 + var6 * 4 + 0x22d0))->unknown_4_0_;
             }
-            if (func_ov002_0215b720(arg0, *(short *) (arg0 + 0x1aee))) {
+            if (RequestActionWirelessLock_ov002_0215b720(arg0, *(short *) (arg0 + 0x1aee))) {
                 *(int *) (arg0 + 0x1a88) = 2;
                 return;
             }
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
             if (var14 >= 0 && var14 < 0x20) {
                 *(short *) (arg0 + 0x1c26) = (*(Struct_ov002_02165764 **) (arg0 + var14 * 4 + 0x24a0))->unknown_4_0_;
             }
-            if (func_ov002_0215b720(arg0, *(short *) (arg0 + 0x1c26))) {
+            if (RequestActionWirelessLock_ov002_0215b720(arg0, *(short *) (arg0 + 0x1c26))) {
                 *(int *) (arg0 + 0x1bc0) = 2;
                 return;
             }

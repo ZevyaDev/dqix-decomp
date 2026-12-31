@@ -27,7 +27,7 @@ extern "C" unsigned char GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned char);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
-extern "C" void func_02049400(unsigned char*, unsigned char);
+extern "C" void SetCombatantPathExtensionCell_02049400(unsigned char*, unsigned char);
 extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" Struct_ov025_021dffac_7* func_ov025_021e1010(unsigned char*, int, int);
 extern "C" void func_ov025_021e110c(unsigned char*, Struct_ov025_021dffac_7*, int);
@@ -40,7 +40,7 @@ extern "C" int func_ov025_021e1f40(GameObject*, int);
 extern "C" void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021dffac_7*, Struct_ov025_021dffac_7*, unsigned char*, Struct_ov025_021dffac_3*, void*, Struct_ov025_021dffac_7*, int);
 extern "C" void func_ov025_021e1d54(Struct_ov025_021dffac_7*, unsigned char*);
 extern "C" int func_ov025_021e1f08(unsigned char*, unsigned char*);
-extern "C" int func_ov000_021628c8(void*, int, int*);
+extern "C" int CollectActionActorIndices_ov000_021628c8(void*, int, int*);
 extern "C" int func_ov025_021dfbd4(int);
 
 inline int inline_ov025_021dffac(unsigned char arg0) {
@@ -70,7 +70,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
     int currentActionIndex = battleScene->actionIndex_55d8_;
     for (int i = 0; i < combatantCount; ++i) {
         SetCombatantDestinationCell_020493b8((unsigned char*)combatants[i].pCombatant_8_, GetCombatantCell_020493a4((unsigned char*)combatants[i].pCombatant_8_));
-        func_02049400((unsigned char*)combatants[i].pCombatant_8_, 0xff);
+        SetCombatantPathExtensionCell_02049400((unsigned char*)combatants[i].pCombatant_8_, 0xff);
     }
     for (int i = 0; i < combatantCount; ++i) {
         GameObject* combatant = combatants[i].pCombatant_8_;
@@ -138,7 +138,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
         if (!func_ov025_021e1f40(actorObject, targetIndex)) continue;
         if (currentActionIndex == i) {
             PlanCombatantDestination_ov025_021e16c8(actorEntry, targetEntry, cellMap, &actions[currentActionIndex], actionData, combatants, combatantCount);
-            func_02049400((unsigned char*)actorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)targetEntry->pCombatant_8_));
+            SetCombatantPathExtensionCell_02049400((unsigned char*)actorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)targetEntry->pCombatant_8_));
         } else {
             Struct_ov025_021dffac_7* laterActorEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, actor->combatantIndex_20_);
             if (laterActorEntry && laterActorEntry->isDisplaced_4_) func_ov025_021e1d54(laterActorEntry, cellMap);
@@ -147,7 +147,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
                 Struct_ov025_021dffac_7* laterTargetEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, laterTargetIndex);
                 if (!laterTargetEntry) continue;
                 PlanCombatantDestination_ov025_021e16c8(laterActorEntry, laterTargetEntry, cellMap, &actions[currentActionIndex], actionData, combatants, combatantCount);
-                func_02049400((unsigned char*)laterActorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)laterTargetEntry->pCombatant_8_));
+                SetCombatantPathExtensionCell_02049400((unsigned char*)laterActorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)laterTargetEntry->pCombatant_8_));
             }
         }
     }
@@ -155,7 +155,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
         func_ov025_021e110c(cellMap, combatants, combatantCount);
         earlierAction = &actions[i];
         if (!earlierAction->pFirstActor_10_ || !earlierAction->pFirstTarget_14_) continue;
-        actorCount = func_ov000_021628c8(battleScene, i, actorIndices);
+        actorCount = CollectActionActorIndices_ov000_021628c8(battleScene, i, actorIndices);
         for (int j = 0; j < actorCount; ++j) {
             int earlierActorIndex = actorIndices[j];
             unsigned char earlierSlot = earlierActorIndex;
@@ -174,7 +174,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
             SetCombatantReservedCell_020493dc((unsigned char*)earlierActor, 0xff);
             int earlierTargetIndex = func_ov025_021e1f08((unsigned char*)earlierActor, (unsigned char*)earlierAction);
             GameObject* earlierTarget = gameState->GetCombatantByIndex(earlierTargetIndex);
-            if (earlierTarget) func_02049400((unsigned char*)earlierActor, GetCombatantDestinationCell_020493c8((unsigned char*)earlierTarget));
+            if (earlierTarget) SetCombatantPathExtensionCell_02049400((unsigned char*)earlierActor, GetCombatantDestinationCell_020493c8((unsigned char*)earlierTarget));
         }
     }
     return 1;

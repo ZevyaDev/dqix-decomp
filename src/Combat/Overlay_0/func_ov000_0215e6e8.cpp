@@ -39,7 +39,7 @@ extern "C" int CollectCombatantIndices_ov000_02153e40(Struct_ov000_0215767c_2* b
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(Struct_ov000_0215767c_2* battle);
 extern "C" void UpdateRoundEndEffectWearOff_ov000_02157e1c(Struct_ov000_0215767c_2* battle);
-extern "C" void func_ov000_02155e94(Struct_ov000_0215767c_2* arg0);
+extern "C" void UpdateAliveEnemyCounts_ov000_02155e94(Struct_ov000_0215767c_2* battle);
 
 // USA: EndBattleRound_ov000_0215e6e8
 extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battle) {
@@ -75,7 +75,7 @@ extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battl
         if (battle->battleOutcome_8e14_ == 0) {
             UpdateRoundEndEffectWearOff_ov000_02157e1c(battle);
         }
-        func_ov000_02155e94(battle);
+        UpdateAliveEnemyCounts_ov000_02155e94(battle);
         Struct_ov000_02182b04 partyIndices = data_ov000_02182bc4;
         if (CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.unknown_0_, 8, 9) <= 0) {
             battle->battleOutcome_8e14_ = 2;

@@ -13,7 +13,7 @@ struct Struct_ov025_021def64_2 {
 };
 
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
-extern "C" Vector3fix func_02049c08(struct Struct_02049c08_2* arg0);
+extern "C" Vector3fix GetCombatantCellPosition_02049c08(struct Struct_02049c08_2* combatant);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void ResetSortedListNode_ov025_021df554(void* node);
 extern "C" struct Struct_ov025_021def64_2* func_ov025_021df568(struct Struct_ov025_021def64_2* arg0, struct Struct_ov025_021def64_2* arg1);
@@ -47,7 +47,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         combatants[placedCount] = gameState->GetCombatantByIndex(combatantIndices[i]);
         if (combatants[placedCount] == NULL) continue;
         GameObject* placedCombatant = combatants[i];
-        placedCombatant->obj3D_.position_ = func_02049c08((struct Struct_02049c08_2*)placedCombatant);
+        placedCombatant->obj3D_.position_ = GetCombatantCellPosition_02049c08((struct Struct_02049c08_2*)placedCombatant);
         SetFacingInstantly_02033874((struct Struct_02033834*)placedCombatant, 0);
         placedCount++;
     }
@@ -70,7 +70,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         for (i = 0; i < combatantCount; i++) {
             ResetSortedListNode_ov025_021df554(&xNodes[i]);
             GameObject* xCombatant = combatants[i];
-            xNodes[i].coordinate_0_ = func_02049c08((struct Struct_02049c08_2*)xCombatant).x;
+            xNodes[i].coordinate_0_ = GetCombatantCellPosition_02049c08((struct Struct_02049c08_2*)xCombatant).x;
             xNodes[i].pCombatant_c_ = xCombatant;
         }
         firstXNode = &xNodes[0];
@@ -145,7 +145,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         for (i = 0; i < combatantCount; i++) {
             ResetSortedListNode_ov025_021df554(&zNodes[i]);
             GameObject* zCombatant = combatants[i];
-            zNodes[i].coordinate_0_ = func_02049c08((struct Struct_02049c08_2*)zCombatant).z;
+            zNodes[i].coordinate_0_ = GetCombatantCellPosition_02049c08((struct Struct_02049c08_2*)zCombatant).z;
             zNodes[i].pCombatant_c_ = zCombatant;
         }
         firstZNode = &zNodes[0];

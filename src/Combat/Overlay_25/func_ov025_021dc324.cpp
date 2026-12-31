@@ -50,14 +50,14 @@ extern Struct_ov025_021ef404 data_ov025_021ef404;
 extern "C" Struct_ov025_021dc324_2 _ZZ21inline_ov025_021dcf14vE1s;
 extern "C" Struct_ov025_021dc324_4* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" int func_ov025_021ea46c(void*);
-extern "C" int func_ov000_0216f0bc(void*);
+extern "C" int IsBattleCameraTargetReached_ov000_0216f0bc(void*);
 extern "C" Struct_ov025_021dc324_5* FindActionData_02079e2c(char*, int);
 extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov025_021df5e4(void*, int, int);
 extern "C" int func_ov025_021df9f4(GameObject*);
 extern "C" int IsCombatantMovingAlongPath_0204936c(unsigned char*);
-extern "C" void func_0204a030(unsigned char*, int);
+extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char*, int);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 extern "C" void QueueActionOpeningMessage_ov025_021ea474(void*);
 extern "C" void func_ov025_021eb6fc(void*, int);
@@ -74,7 +74,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
     Object3D* firstHiddenObject = &battleScene->unknown_5954_;
     Object3D* secondHiddenObject = &battleScene->unknown_5a00_;
     if (data_ov025_021ef404.isTargetPending_4_) {
-        if (!func_ov000_0216f0bc(battleSceneView->battleCamera_c00_)) return;
+        if (!IsBattleCameraTargetReached_ov000_0216f0bc(battleSceneView->battleCamera_c00_)) return;
         firstHiddenObject->MakeHidden();
         secondHiddenObject->MakeHidden();
         int isTargetSingledOut = 0;
@@ -99,7 +99,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
             GameObject* targetCombatant = gameState->GetCombatantByIndex(targetIndex);
             if (func_ov025_021df9f4(targetCombatant)) {
                 if (actionData->id_4_0_ == 0xae && IsCombatantMovingAlongPath_0204936c((unsigned char*)targetCombatant)) return;
-                if (_ZZ21inline_ov025_021dcf14vE1s.isFacingDeferred_0_) func_0204a030((unsigned char*)targetCombatant, actorIndex);
+                if (_ZZ21inline_ov025_021dcf14vE1s.isFacingDeferred_0_) SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)targetCombatant, actorIndex);
                 else FaceGameObject_02033920(targetCombatant, actorIndex, 1);
             }
         }

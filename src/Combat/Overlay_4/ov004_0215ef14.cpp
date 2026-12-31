@@ -19,7 +19,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-extern "C" unsigned short func_ov004_0215eb20(void* arg0, int arg1);
+extern "C" unsigned short HasTakenVocation_ov004_0215eb20(void* partyMember, int vocation);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 
 struct Struct_ov004_0215f770 {
@@ -49,7 +49,6 @@ struct Struct_ov004_0215f770_3;
 struct Struct_ov004_0215f770_4;
 
 #if defined(jpn)
-#define func_ov004_0215ef14 func_ov004_0215fa1c
 #define data_ov004_021707ed data_ov004_021707e8
 #define data_ov004_02170814 data_ov004_02171090
 #define data_ov004_02170818 data_ov004_021710a8
@@ -121,16 +120,16 @@ extern int data_ov004_0216fe1c[8];
 extern char* data_ov004_021704a4[8][4];
 extern char data_ov004_021708c8[];
 
-// USA: func_ov004_0215ef14
-extern "C" ARM void func_ov004_0215ef14() {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), data_ov004_02170804);
-    int var1 = 0;
-    for (int var2 = 1; var2 < 13; var2++) {
-        if (func_ov004_0215eb20(var0, data_ov004_02170854[var2])) {
+// USA: CollectTakenVocations_ov004_0215ef14
+extern "C" ARM void CollectTakenVocations_ov004_0215ef14() {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), data_ov004_02170804);
+    int takenCount = 0;
+    for (int i = 1; i < 13; i++) {
+        if (HasTakenVocation_ov004_0215eb20(partyMember, data_ov004_02170854[i])) {
             data_ov004_021707f1++;
-            data_ov004_02170820[data_ov004_02170854[var2] - 1] = var1;
+            data_ov004_02170820[data_ov004_02170854[i] - 1] = takenCount;
             data_ov004_021707ed++;
-            var1++;
+            takenCount++;
         }
     }
 }
@@ -573,7 +572,7 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
 }
 
 struct Struct_ov004_0215f6f4;
-extern "C" void func_ov023_021f8944(struct Struct_ov004_0215f6f4* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPalette_ov023_021f8944(struct Struct_ov004_0215f6f4* window, int menu, int palette, int isRedrawNeeded);
 
 // USA: SetAttributesPageNumbers_ov004_0215f6f4
 extern "C" ARM void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut) {
@@ -588,7 +587,7 @@ extern "C" ARM void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short pa
         isSecondPalette = 1;
     }
     *(unsigned char*)((char*)window + 0x10a) = colorIndex;
-    func_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, isSecondPalette, 0);
+    SetMenuWindowPalette_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, isSecondPalette, 0);
 }
 
 // USA: HasPartyMember_ov004_0215f74c
@@ -696,12 +695,12 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
         data_ov004_02170820[i] = 0;
     }
     for (int i = 0; i < 13; i++) {
-        if (func_ov004_0215eb20(shownMember, data_ov004_02170854[i])) {
+        if (HasTakenVocation_ov004_0215eb20(shownMember, data_ov004_02170854[i])) {
             gUnlockedVocationFlags_ov004_02170838[i] = 1;
         } else {
             gUnlockedVocationFlags_ov004_02170838[i] = 0;
         }
-        if (func_ov004_0215eb20(shownMember, data_ov004_0216fe5c[i])) {
+        if (HasTakenVocation_ov004_0215eb20(shownMember, data_ov004_0216fe5c[i])) {
             data_ov004_02170845[i] = 1;
         } else {
             data_ov004_02170845[i] = 0;
@@ -713,7 +712,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
     data_ov004_021707f1 = 0;
     data_ov004_021707ed = 0;
     BuildLearnedSkillLists_ov004_0215eb40(menu);
-    func_ov004_0215ef14();
+    CollectTakenVocations_ov004_0215ef14();
 
     int shownMemberIndex;
     int slotIndex;

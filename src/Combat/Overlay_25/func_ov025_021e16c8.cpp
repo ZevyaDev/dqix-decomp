@@ -12,7 +12,7 @@ struct Struct_ov025_021e16c8_6 { char unknown_0_[0x18]; unsigned int unknown_18_
 struct Struct_ov025_021e16c8_7 { unsigned char unknown_0_[6]; };
 struct Struct_01ff8b48_16 { int unknown_0_[3]; int unknown_c_; };
 inline int* inline_ov025_021dcf14() { static Struct_01ff8b48_16 s __attribute__((aligned(4))); return &s.unknown_c_; }
-extern "C" void func_ov025_021e169c(unsigned char*, int);
+extern "C" void ClearCellMark_ov025_021e169c(unsigned char*, int);
 extern "C" unsigned char GetCombatantCell_020493a4(unsigned char*);
 extern "C" unsigned int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" unsigned int GetCombatantReservedCell_020493ec(unsigned char*);
@@ -45,7 +45,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
     Struct_ov025_021e16c8_7 blockedCells;
     unsigned char innerCells[6];
     Struct_ov025_021e16c8_7 adjacentCells;
-    func_ov025_021e169c(cellMap, combatantEntry->cellMark_1_);
+    ClearCellMark_ov025_021e169c(cellMap, combatantEntry->cellMark_1_);
     memcpy(cellDistances, cellMap, 81);
     memset(targetDistances, 0, 81);
     int isActor = 0;

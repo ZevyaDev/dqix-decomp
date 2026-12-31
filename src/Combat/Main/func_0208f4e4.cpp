@@ -14,7 +14,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_0208f68c(void* arg0);
+extern "C" void ShowPendingGrottoEntrance_0208f68c(void* grottoEntrance);
 
 // USA: func_0208f4e4
 extern "C" ARM void func_0208f4e4(unsigned char* arg0) {
@@ -25,7 +25,7 @@ extern "C" ARM void func_0208f4e4(unsigned char* arg0) {
     var2 = var3->unknown_ptr_array_36fc[0];
     var1 = GetZone3D_02012fe4();
     if (arg0[0xb5]) {
-        func_0208f68c(arg0);
+        ShowPendingGrottoEntrance_0208f68c(arg0);
     }
     if (GetQueueHeadType_02046b24((struct QueueNode_02015438**)var2) == 10) return;
     GrottoStruct* var4 = var0->GetGrottoStruct();

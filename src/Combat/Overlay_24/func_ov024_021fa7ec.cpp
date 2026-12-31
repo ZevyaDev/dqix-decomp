@@ -116,7 +116,7 @@ struct Struct_ov024_021f736c {
 
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" struct Struct_ov024_021fa7ec_10* GetEnemyMonsterData_ov000_02153758(void*, int);
-extern "C" int func_ov024_021f736c(struct Struct_ov024_021f736c* arg0);
+extern "C" int ApplyActionDamageModifier_ov024_021f736c(struct Struct_ov024_021f736c* damageEstimate);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 struct Struct_ov024_021dd028_5;
@@ -211,7 +211,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     damageEstimate.averageDamage_1c_ = averageBaseDamage;
     damageEstimate.minimumDamage_20_ = minimumBaseDamage;
     damageEstimate.unknown_24_ = 1.0f;
-    func_ov024_021f736c(&damageEstimate);
+    ApplyActionDamageModifier_ov024_021f736c(&damageEstimate);
 
     averageDamage = damageEstimate.averageDamage_1c_;
     minimumDamage = damageEstimate.minimumDamage_20_;

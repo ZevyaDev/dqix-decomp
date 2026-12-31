@@ -51,7 +51,7 @@ struct Struct_020a6aac;
 extern "C" int GetGroundHeight_02018fbc(Struct_020a6aac*, Vector3fix*);
 extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int* requestedPosition, short* requestedFacing, int isForced);
 
-extern "C" void* func_0201b754(void* arg0, int arg1);
+extern "C" void* FindZoneMooringByFeatureId_0201b754(void* zone, int featureId);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 
 struct Struct_02017a94;
@@ -212,7 +212,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
                 QueueShipPositionPacket_ov017_021d1a18(shipZoneId, shipFeatureId, 0, 0);
             } else if (previousZoneId == 0x170c) {
                 short shipFeatureId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_;
-                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)func_0201b754(zone, shipFeatureId);
+                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)FindZoneMooringByFeatureId_0201b754(zone, shipFeatureId);
                 if (mooring != 0) {
                     Vector3i landingPosition = mooring->landingPosition_30_;
                     landingPosition.y = GetGroundHeight_02018fbc((Struct_020a6aac*)zone, &landingPosition);
@@ -227,7 +227,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             unsigned short shipZoneId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_;
             if (zoneId == shipZoneId) {
                 short shipFeatureId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_;
-                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)func_0201b754(zone, shipFeatureId);
+                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)FindZoneMooringByFeatureId_0201b754(zone, shipFeatureId);
                 if (mooring != 0) {
                     ship->obj3D_0_.EnableFlag(0x100);
                     ship->obj3D_0_.position_ = mooring->shipPosition_8_;

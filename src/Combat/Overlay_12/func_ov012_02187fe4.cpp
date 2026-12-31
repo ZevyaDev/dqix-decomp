@@ -4,7 +4,6 @@
 
 #if defined(jpn)
 #define R(j, u) (j)
-#define func_ov012_0218943c func_ov012_02189d18
 #else
 #define R(j, u) (u)
 #endif
@@ -104,7 +103,7 @@ extern "C" void func_ov012_0218adac(Struct_ov012_02187fe4* arg0, int arg1, int a
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02187fe4* menu);
-extern "C" void func_ov012_0218943c(Struct_ov012_02187fe4* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187fe4* profileMenu);
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -279,7 +278,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
     {
         profileMenu->activeWindowId_1371_ = 1;
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218943c(profileMenu);
+        OpenProfileSettingsWindow_ov012_0218943c(profileMenu);
         profileMenu->isCursorShown_13a0_ = 1;
         profileMenu->pressedArrowIndex_13a8_ = -1;
         profileMenu->arrowRepeatCount_13a9_ = 0;

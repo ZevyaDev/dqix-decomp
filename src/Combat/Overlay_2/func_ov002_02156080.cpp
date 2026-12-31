@@ -10,7 +10,7 @@
 #endif
 
 extern "C" char *func_0205ec34(void);
-extern "C" int func_ov002_02161920(void *arg0);
+extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *arg0);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 
 struct MiscMenuEntryIds_ov002_0216c9ae {
@@ -21,7 +21,7 @@ extern "C" const struct MiscMenuEntryIds_ov002_0216c9ae gInitialMiscMenuEntryIds
 // USA: GetMiscMenuEntries_ov002_02156080
 extern "C" ARM void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount) {
     char *flagManager               = func_0205ec34();
-    int wirelessMode                 = func_ov002_02161920(menu);
+    int wirelessMode                 = GetMiscMenuWirelessMode_ov002_02161920(menu);
     struct MiscMenuEntryIds_ov002_0216c9ae entryIds = gInitialMiscMenuEntryIds_ov002_0216c9ae;
     short entryCount                  = 0;
     for (short i = 0; i < 9; i++) {

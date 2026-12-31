@@ -7,28 +7,28 @@ extern unsigned short data_02109928[][2];
 extern unsigned short data_021099b0[][8];
 extern unsigned short data_02109a30[][2];
 extern Struct_020e8e14 gCharacterPaletteCopySizes_020e8e14, data_020e8e20;
-// USA: func_02099e18
-extern "C" ARM void func_02099e18(Model3D* arg0, int arg1, int arg2, int arg3) {
-    Nitro3DTextureSet* var0;
-    void* var1[3];
-    Struct_020e8e14 var2;
-    Struct_020e8e14 var3;
-    unsigned char* var4;
-    unsigned int var5;
-    int var6;
-    if (arg0) {
-        var0 = arg0->GetTEX0();
-        if (var0) {
-            var4 = (unsigned char*)var0 + var0->block4Offset;
-            var5 = var0->block4NumEightBytes << 3;
-            var1[0] = data_02109928[arg2];
-            var1[1] = data_02109a30[arg3];
-            var1[2] = data_021099b0[arg1];
-            var2 = gCharacterPaletteCopySizes_020e8e14;
-            var3 = data_020e8e20;
-            for (var6 = 0; var6 < 3; var6++) memcpy(var4 + var3.unknown_0_[var6], var1[var6], var2.unknown_0_[var6]);
-            CleanInvalidateCacheRange((const void*)(var4), var5);
-            StageTexFilePaletteData(var0, true);
+// USA: ApplyCharacterModelColors_02099e18
+extern "C" ARM void ApplyCharacterModelColors_02099e18(Model3D* model, int skinColor, int hairColor, int eyeColor) {
+    Nitro3DTextureSet* textureSet;
+    void* palettes[3];
+    Struct_020e8e14 copySizes;
+    Struct_020e8e14 copyOffsets;
+    unsigned char* paletteData;
+    unsigned int paletteDataSize;
+    int i;
+    if (model) {
+        textureSet = model->GetTEX0();
+        if (textureSet) {
+            paletteData = (unsigned char*)textureSet + textureSet->block4Offset;
+            paletteDataSize = textureSet->block4NumEightBytes << 3;
+            palettes[0] = data_02109928[hairColor];
+            palettes[1] = data_02109a30[eyeColor];
+            palettes[2] = data_021099b0[skinColor];
+            copySizes = gCharacterPaletteCopySizes_020e8e14;
+            copyOffsets = data_020e8e20;
+            for (i = 0; i < 3; i++) memcpy(paletteData + copyOffsets.unknown_0_[i], palettes[i], copySizes.unknown_0_[i]);
+            CleanInvalidateCacheRange((const void*)(paletteData), paletteDataSize);
+            StageTexFilePaletteData(textureSet, true);
         }
     }
 }

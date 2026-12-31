@@ -39,7 +39,7 @@ extern "C" void AimBattleCameraAtLineup_ov000_0216d600(char* camera, int isEnemy
 extern "C" void func_ov000_0216d90c(char* arg0, int arg1);
 extern "C" void func_ov025_021eba60(char* arg0);
 extern "C" void AimBattleCameraBetweenCombatants_ov000_0216da34(char* camera, int actorIndex, int targetIndex);
-extern "C" struct Random* func_ov000_02160ef8(unsigned char* arg0);
+extern "C" struct Random* GetBattle_ov000_02160ef8(unsigned char* battleScene);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(char* camera, int* objectIndices, int objectCount, short isHighView);
 extern "C" void func_ov000_0216de00(char* arg0, int arg1, int arg2);
@@ -85,7 +85,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
         break;
     case 3:
     case 11: {
-        struct Random* battle = func_ov000_02160ef8(battleScene);
+        struct Random* battle = GetBattle_ov000_02160ef8(battleScene);
         int objectCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, (int)action, 0x33, (int)objectIndices);
         AimBattleCameraAtObjects_ov000_0216dbf0(battleCamera, objectIndices, objectCount, command->viewKind_8_ == 11);
         isCameraSetByScript = 1;

@@ -42,7 +42,7 @@ extern char data_ov023_021fe258[];
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_ov000_02163b60(void*);
+extern "C" void ClearBossObjectIndices_ov000_02163b60(void*);
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 extern "C" Struct_ov000_0217964c_2* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
@@ -84,7 +84,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
     int enemyNoun[3];
     if (phaseState->state_0_ == 0) {
         if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
-            func_ov000_02163b60(battleScene);
+            ClearBossObjectIndices_ov000_02163b60(battleScene);
             phaseState->state_0_ = 1;
         } else { ResetBattleEndPhaseState_ov023_021eefac(phaseState); return 5; }
     } else if (phaseState->state_0_ == 1) {

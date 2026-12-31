@@ -33,8 +33,8 @@ extern "C" void GetPartyMemberObjectIndices_02010890(GameState* gameState, int* 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, char* name);
-extern "C" void func_ov017_021972cc(char* arg0);
-extern "C" void func_ov017_02195520(void* arg0);
+extern "C" void ClearRecentBattleIds_ov017_021972cc(char* gameResources);
+extern "C" void ClearJoiningPlayerMask_ov017_02195520(void* gameResources);
 
 // USA: StartLocalWirelessHostSearch_ov017_021c36a0
 extern "C" ARM void StartLocalWirelessHostSearch_ov017_021c36a0(void) {
@@ -76,6 +76,6 @@ extern "C" ARM void StartLocalWirelessHostSearch_ov017_021c36a0(void) {
 	nameBuffer[0x13] = (char)memberCount;
 
 	SetLocalWirelessPlayerName_0202c360(wireless, *(char**)((char*)protagonist + 0x134));
-	func_ov017_021972cc((char*)gameResources);
-	func_ov017_02195520(gameResources);
+	ClearRecentBattleIds_ov017_021972cc((char*)gameResources);
+	ClearJoiningPlayerMask_ov017_02195520(gameResources);
 }

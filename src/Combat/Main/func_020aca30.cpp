@@ -17,17 +17,17 @@ extern "C" int GetQueueHead_02046b1c(struct Queue_02046b1c* queue);
 
 struct Struct_020aca30 { char unknown_0_[Enum_020aca30_14076]; void* pTaskQueue_36fc_; };
 
-// USA: func_020aca30
-extern "C" ARM void func_020aca30(struct Struct_020aca30* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1;
-    void* var2 = arg0->pTaskQueue_36fc_;
-    var1 = GetStarflight_0200ffd0((struct Struct_0200ffd0*)var0);
-    int var3 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var2);
-    int var4 = GetQueueHead_02046b1c((struct Queue_02046b1c*)var2);
-    if (var1 == NULL) return;
-    if (var3 == 0xa) {
-        if (*((unsigned char*)var4 + 3) != 0) return;
+// USA: DrawStarflight_020aca30
+extern "C" ARM void DrawStarflight_020aca30(struct Struct_020aca30* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    void* starflight;
+    void* taskQueue = gameResources->pTaskQueue_36fc_;
+    starflight = GetStarflight_0200ffd0((struct Struct_0200ffd0*)gameState);
+    int queueHeadType = GetQueueHeadType_02046b24((struct QueueNode_02015438**)taskQueue);
+    int queueHead = GetQueueHead_02046b1c((struct Queue_02046b1c*)taskQueue);
+    if (starflight == NULL) return;
+    if (queueHeadType == 0xa) {
+        if (*((unsigned char*)queueHead + 3) != 0) return;
     }
-    func_020ae074(var1);
+    func_020ae074(starflight);
 }

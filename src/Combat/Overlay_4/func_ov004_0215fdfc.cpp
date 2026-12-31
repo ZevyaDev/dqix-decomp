@@ -4,7 +4,7 @@
 
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
-extern "C" unsigned short func_ov004_0215eb20(void* arg0, int arg1);
+extern "C" unsigned short HasTakenVocation_ov004_0215eb20(void* partyMember, int vocation);
 struct SoundEffectManager_02108760;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -17,7 +17,7 @@ extern "C" void func_ov004_0215ee90(void*);
 extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void*);
 extern "C" void UpdateAttributesEquipment_ov004_0215e5fc(void*, int);
 extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
-extern "C" void func_ov004_0215ef14();
+extern "C" void CollectTakenVocations_ov004_0215ef14();
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void ShowVocationSpells_ov004_02161514(void*);
 extern "C" void func_ov004_02161c18(void*);
@@ -100,7 +100,7 @@ extern Struct_ov004_021707e8_2 data_ov004_021707e8;
 #if defined(jpn)
 extern int data_ov004_021705c4[];
 extern unsigned char data_ov004_021710d5[];
-extern "C" void func_ov004_0215fa1c();
+extern "C" void CollectTakenVocations_ov004_0215ef14();
 #else
 extern int data_ov004_0216fe5c[];
 #endif
@@ -219,13 +219,13 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
         if (currentVocation == data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) break;
     }
     for (int i = 0; i < 13; i++) {
-        if (func_ov004_0215eb20(member, data_ov004_02170854[i]) != 0) gUnlockedVocationFlags_ov004_02170838[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_02170854[i]) != 0) gUnlockedVocationFlags_ov004_02170838[i] = 1;
         else gUnlockedVocationFlags_ov004_02170838[i] = 0;
 #if defined(jpn)
-        if (func_ov004_0215eb20(member, data_ov004_021705c4[i]) != 0) data_ov004_021710d5[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_021705c4[i]) != 0) data_ov004_021710d5[i] = 1;
         else data_ov004_021710d5[i] = 0;
 #else
-        if (func_ov004_0215eb20(member, data_ov004_0216fe5c[i]) != 0) data_ov004_02170845[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_0216fe5c[i]) != 0) data_ov004_02170845[i] = 1;
         else data_ov004_02170845[i] = 0;
 #endif
     }
@@ -242,9 +242,9 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
 #endif
     BuildLearnedSkillLists_ov004_0215eb40(menu);
 #if defined(jpn)
-    func_ov004_0215fa1c();
+    CollectTakenVocations_ov004_0215ef14();
 #else
-    func_ov004_0215ef14();
+    CollectTakenVocations_ov004_0215ef14();
 #endif
     data_ov004_021707e8.unknown_1_ = 1;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

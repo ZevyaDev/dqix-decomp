@@ -38,7 +38,7 @@ extern "C" int func_020d59bc(Type_020d42e0 arg0, void* arg1, const unsigned shor
                              unsigned short arg6);
 extern "C" void func_020d6318(void* arg0);
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
-extern "C" unsigned short func_020d46fc();
+extern "C" unsigned short GetWirelessConnectedMask_020d46fc();
 extern "C" void func_020d6610(Struct_020d5fd0* arg0, int arg1, int arg2);
 extern "C" void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1);
 
@@ -60,7 +60,7 @@ extern "C" ARM int func_020d5fd0(WirelessRecordShare_020d5d34* arg0, const unsig
         return 6;
     var1 = GetLocalConsoleIndex_020d46cc();
     if (var1 == 0)
-        var2 = func_020d46fc();
+        var2 = GetWirelessConnectedMask_020d46fc();
     var3 = arg0->state_81c_;
     if (var3 == 5)
         return 1;

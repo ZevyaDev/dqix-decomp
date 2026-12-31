@@ -13,7 +13,7 @@ func_ov023_021d90d0 kind:function(arm,size=0x14c) addr:0x021d90d0
 OpenResultPanelWindow_ov023_021d921c kind:function(arm,size=0x74) addr:0x021d921c
 BuildExperienceEarnedText_ov023_021d9290 kind:function(arm,size=0x254) addr:0x021d9290
 BuildAttributesIncreasedText_ov023_021d94e4 kind:function(arm,size=0x468) addr:0x021d94e4
-func_ov023_021d994c kind:function(arm,size=0x3c) addr:0x021d994c
+FindMemberRecord_ov023_021d994c kind:function(arm,size=0x3c) addr:0x021d994c
 SetResultPanelPartyOrder_ov023_021d9988 kind:function(arm,size=0x1c) addr:0x021d9988
 func_ov023_021d99a4 kind:function(arm,size=0xc8) addr:0x021d99a4
 func_ov023_021d9a6c kind:function(arm,size=0x210) addr:0x021d9a6c
@@ -44,7 +44,7 @@ FindLayoutGroup_ov023_021db4e4 kind:function(arm,size=0x60) addr:0x021db4e4
 SetLayoutGroupPosition_ov023_021db544 kind:function(arm,size=0x20) addr:0x021db544
 func_ov023_021db564 kind:function(arm,size=0xd0) addr:0x021db564
 DrawItemInfoPanelPlaces_ov023_021db634 kind:function(arm,size=0x4ec) addr:0x021db634
-func_ov023_021dbb20 kind:function(arm,size=0x14) addr:0x021dbb20
+CopyItemPlace_ov023_021dbb20 kind:function(arm,size=0x14) addr:0x021dbb20
 func_ov023_021dbb34 kind:function(arm,size=0x124) addr:0x021dbb34
 GetEquipStatValues_ov023_021dbc58 kind:function(arm,size=0xb8) addr:0x021dbc58
 func_ov023_021dbd10 kind:function(arm,size=0x298) addr:0x021dbd10
@@ -74,7 +74,7 @@ func_ov023_021dd4cc kind:function(arm,size=0xd0) addr:0x021dd4cc
 LoadItemInfoPanel_ov023_021dd59c kind:function(arm,size=0x3d8) addr:0x021dd59c
 func_ov023_021dd974 kind:function(arm,size=0x90) addr:0x021dd974
 func_ov023_021dda04 kind:function(arm,size=0xe0) addr:0x021dda04
-func_ov023_021ddae4 kind:function(arm,size=0xd4) addr:0x021ddae4
+FinishItemInfoPanelSpriteSetLoad_ov023_021ddae4 kind:function(arm,size=0xd4) addr:0x021ddae4
 SetItemInfoPanelBrightness_ov023_021ddbb8 kind:function(arm,size=0x40) addr:0x021ddbb8
 IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8 kind:function(arm,size=0x3c) addr:0x021ddbf8
 func_ov023_021ddc34 kind:function(arm,size=0x64) addr:0x021ddc34
@@ -91,17 +91,17 @@ func_ov023_021e0244 kind:function(arm,size=0xe4) addr:0x021e0244
 func_ov023_021e0328 kind:function(arm,size=0xec) addr:0x021e0328
 func_ov023_021e0414 kind:function(arm,size=0xd4) addr:0x021e0414
 func_ov023_021e04e8 kind:function(arm,size=0xfc) addr:0x021e04e8
-func_ov023_021e05e4 kind:function(arm,size=0xac) addr:0x021e05e4
+QueueItemInfoPanelDescriptionLoad_ov023_021e05e4 kind:function(arm,size=0xac) addr:0x021e05e4
 LoadItemInfoPanelDescription_ov023_021e0690 kind:function(arm,size=0x168) addr:0x021e0690
-func_ov023_021e07f8 kind:function(arm,size=0x48) addr:0x021e07f8
+QueueItemInfoPanelPlacesLoad_ov023_021e07f8 kind:function(arm,size=0x48) addr:0x021e07f8
 LoadItemInfoPanelPlaces_ov023_021e0840 kind:function(arm,size=0x208) addr:0x021e0840
-func_ov023_021e0a48 kind:function(arm,size=0x48) addr:0x021e0a48
+QueueItemInfoPanelPlaceNamesLoad_ov023_021e0a48 kind:function(arm,size=0x48) addr:0x021e0a48
 func_ov023_021e0a90 kind:function(arm,size=0xc4) addr:0x021e0a90
-func_ov023_021e0b54 kind:function(arm,size=0x48) addr:0x021e0b54
+QueueItemInfoPanelDropsLoad_ov023_021e0b54 kind:function(arm,size=0x48) addr:0x021e0b54
 func_ov023_021e0b9c kind:function(arm,size=0x9c) addr:0x021e0b9c
-func_ov023_021e0c38 kind:function(arm,size=0x48) addr:0x021e0c38
+QueueItemInfoPanelMonsterNamesLoad_ov023_021e0c38 kind:function(arm,size=0x48) addr:0x021e0c38
 func_ov023_021e0c80 kind:function(arm,size=0x238) addr:0x021e0c80
-func_ov023_021e0eb8 kind:function(arm,size=0x8c) addr:0x021e0eb8
+LoadItemInfoPanelPlacesWindow_ov023_021e0eb8 kind:function(arm,size=0x8c) addr:0x021e0eb8
 DrawItemInfoPanelMonsters_ov023_021e0f44 kind:function(arm,size=0x250) addr:0x021e0f44
 func_ov023_021e1194 kind:function(arm,size=0x58) addr:0x021e1194
 func_ov023_021e11ec kind:function(arm,size=0xe0) addr:0x021e11ec
@@ -145,8 +145,8 @@ AddLayoutGroupOrigin_ov023_021e2acc kind:function(arm,size=0x90) addr:0x021e2acc
 GetLayoutElementPosition_ov023_021e2b5c kind:function(arm,size=0x80) addr:0x021e2b5c
 GetLayoutGroupFirstElementPosition_ov023_021e2bdc kind:function(arm,size=0x5c) addr:0x021e2bdc
 IsLayoutGroupShown_ov023_021e2c38 kind:function(arm,size=0x70) addr:0x021e2c38
-func_ov023_021e2ca8 kind:function(arm,size=0x20) addr:0x021e2ca8
-func_ov023_021e2cc8 kind:function(arm,size=0x20) addr:0x021e2cc8
+SetLayoutGroupFirstElementPosition_ov023_021e2ca8 kind:function(arm,size=0x20) addr:0x021e2ca8
+SetLayoutGroupFirstElementSize_ov023_021e2cc8 kind:function(arm,size=0x20) addr:0x021e2cc8
 func_ov023_021e2ce8 kind:function(arm,size=0xf0) addr:0x021e2ce8
 func_ov023_021e2dd8 kind:function(arm,size=0x160) addr:0x021e2dd8
 ReleaseEquipMenuResources_ov023_021e2f38 kind:function(arm,size=0xf8) addr:0x021e2f38
@@ -172,7 +172,7 @@ DrawEquipMenuShoulderButtons_ov023_021e4264 kind:function(arm,size=0xf4) addr:0x
 func_ov023_021e4358 kind:function(arm,size=0x98) addr:0x021e4358
 DrawEquipMenuBackButton_ov023_021e43f0 kind:function(arm,size=0x8c) addr:0x021e43f0
 SwapInNextEquipMenuModel_ov023_021e447c kind:function(arm,size=0xf0) addr:0x021e447c
-func_ov023_021e456c kind:function(arm,size=0xd0) addr:0x021e456c
+StartNextEquipMenuModelLoad_ov023_021e456c kind:function(arm,size=0xd0) addr:0x021e456c
 RotateEquipMenuModel_ov023_021e463c kind:function(arm,size=0x368) addr:0x021e463c
 ConvertEquipMenuMemberTexts_ov023_021e49a4 kind:function(arm,size=0x274) addr:0x021e49a4
 SwitchEquipMenuMember_ov023_021e4c18 kind:function(arm,size=0x204) addr:0x021e4c18
@@ -238,7 +238,7 @@ func_ov023_021e83c8 kind:function(arm,size=0x174) addr:0x021e83c8
 func_ov023_021e853c kind:function(arm,size=0xc8) addr:0x021e853c
 func_ov023_021e8604 kind:function(arm,size=0x88) addr:0x021e8604
 BuildPlayerInfoPanelProfileText_ov023_021e868c kind:function(arm,size=0x634) addr:0x021e868c
-func_ov023_021e8cc0 kind:function(arm,size=0x1c) addr:0x021e8cc0
+AppendPlayerInfoPanelProfileText_ov023_021e8cc0 kind:function(arm,size=0x1c) addr:0x021e8cc0
 BuildPlayerInfoPanelGreetingText_ov023_021e8cdc kind:function(arm,size=0x158) addr:0x021e8cdc
 func_ov023_021e8e34 kind:function(arm,size=0xc4) addr:0x021e8e34
 AppendPlayerInfoPanelDownTriangle_ov023_021e8ef8 kind:function(arm,size=0x30) addr:0x021e8ef8
@@ -360,7 +360,7 @@ SetBG1SubControl_ov023_021ec368 kind:function(arm,size=0x34) addr:0x021ec368
 SetBG2SubControl_ov023_021ec39c kind:function(arm,size=0x2c) addr:0x021ec39c
 SetBG3SubControl_ov023_021ec3c8 kind:function(arm,size=0x2c) addr:0x021ec3c8
 SetBG3Control_ov023_021ec3f4 kind:function(arm,size=0x2c) addr:0x021ec3f4
-func_ov023_021ec420 kind:function(arm,size=0x34) addr:0x021ec420
+SetBG1Control_ov023_021ec420 kind:function(arm,size=0x34) addr:0x021ec420
 SetBG2Control_ov023_021ec454 kind:function(arm,size=0x2c) addr:0x021ec454
 UpdateAccoladeShow_ov023_021ec480 kind:function(arm,size=0x624) addr:0x021ec480
 UpdateAccoladeClose_ov023_021ecaa4 kind:function(arm,size=0x118) addr:0x021ecaa4
@@ -422,9 +422,9 @@ IsMessageDismissed_ov023_021f4fc8 kind:function(arm,size=0x134) addr:0x021f4fc8
 func_ov023_021f50fc kind:function(arm,size=0x54) addr:0x021f50fc
 func_ov023_021f5150 kind:function(arm,size=0xd8) addr:0x021f5150
 func_ov023_021f5228 kind:function(arm,size=0x78) addr:0x021f5228
-func_ov023_021f52a0 kind:function(arm,size=0x28) addr:0x021f52a0
+InitExperienceAdjustTable_ov023_021f52a0 kind:function(arm,size=0x28) addr:0x021f52a0
 func_ov023_021f52c8 kind:function(arm,size=0x30) addr:0x021f52c8
-func_ov023_021f52f8 kind:function(arm,size=0x48) addr:0x021f52f8
+StartExperienceAdjustTableLoad_ov023_021f52f8 kind:function(arm,size=0x48) addr:0x021f52f8
 UpdateExperienceAdjustTableLoad_ov023_021f5340 kind:function(arm,size=0xd0) addr:0x021f5340
 ResetExperienceAdjustTableLoad_ov023_021f5410 kind:function(arm,size=0x38) addr:0x021f5410
 func_ov023_021f5448 kind:function(arm,size=0xdc) addr:0x021f5448
@@ -584,7 +584,7 @@ func_ov023_021f7984 kind:function(arm,size=0x60) addr:0x021f7984
 GetMenuObjectBGLayer_ov023_021f79e4 kind:function(arm,size=0x8) addr:0x021f79e4
 func_ov023_021f79ec kind:function(arm,size=0x1c) addr:0x021f79ec
 LoadBackgroundMenuObjectFile_ov023_021f7a08 kind:function(arm,size=0xa4) addr:0x021f7a08
-func_ov023_021f7aac kind:function(arm,size=0xec) addr:0x021f7aac
+LoadBackgroundMenuObjectGraphics_ov023_021f7aac kind:function(arm,size=0xec) addr:0x021f7aac
 ProcessBackgroundMenuObjectPAC_ov023_021f7b98 kind:function(arm,size=0xd0) addr:0x021f7b98
 func_ov023_021f7c68 kind:function(arm,size=0x38) addr:0x021f7c68
 func_ov023_021f7ca0 kind:function(arm,size=0x74) addr:0x021f7ca0
@@ -611,7 +611,7 @@ func_ov023_021f86e4 kind:function(arm,size=0x10) addr:0x021f86e4
 func_ov023_021f86f4 kind:function(arm,size=0x8) addr:0x021f86f4
 FillBGUnderMenuWindow_ov023_021f86fc kind:function(arm,size=0x1bc) addr:0x021f86fc
 HighlightMenuTextLabel_ov023_021f88b8 kind:function(arm,size=0x8c) addr:0x021f88b8
-func_ov023_021f8944 kind:function(arm,size=0x1c) addr:0x021f8944
+SetMenuWindowPalette_ov023_021f8944 kind:function(arm,size=0x1c) addr:0x021f8944
 SetMenuWindowTextSpacing_ov023_021f8960 kind:function(arm,size=0x10) addr:0x021f8960
 func_ov023_021f8970 kind:function(arm,size=0x84) addr:0x021f8970
 func_ov023_021f89f4 kind:function(arm,size=0xf4) addr:0x021f89f4
@@ -715,7 +715,7 @@ func_ov023_021fb24c kind:function(arm,size=0x8) addr:0x021fb24c
 func_ov023_021fb254 kind:function(arm,size=0x8) addr:0x021fb254
 SetMenuSpriteTouchRect_ov023_021fb25c kind:function(arm,size=0x18) addr:0x021fb25c
 SetMenuSpritePaletteIndex_ov023_021fb274 kind:function(arm,size=0x8) addr:0x021fb274
-func_ov023_021fb27c kind:function(arm,size=0x8) addr:0x021fb27c
+SetMenuObjectSpriteIndex_ov023_021fb27c kind:function(arm,size=0x8) addr:0x021fb27c
 func_ov023_021fb284 kind:function(arm,size=0x8) addr:0x021fb284
 func_ov023_021fb28c kind:function(arm,size=0x14) addr:0x021fb28c
 func_ov023_021fb2a0 kind:function(arm,size=0x8) addr:0x021fb2a0
@@ -754,7 +754,7 @@ func_ov023_021fbc20 kind:function(arm,size=0x4) addr:0x021fbc20
 func_ov023_021fbc24 kind:function(arm,size=0x44) addr:0x021fbc24
 func_ov023_021fbc68 kind:function(arm,size=0x48) addr:0x021fbc68
 func_ov023_021fbcb0 kind:function(arm,size=0x8) addr:0x021fbcb0
-func_ov023_021fbcb8 kind:function(arm,size=0x8) addr:0x021fbcb8
+SetNumberLabelDrawnHeight_ov023_021fbcb8 kind:function(arm,size=0x8) addr:0x021fbcb8
 func_ov023_021fbcc0 kind:function(arm,size=0x14) addr:0x021fbcc0
 func_ov023_021fbcd4 kind:function(arm,size=0x1c) addr:0x021fbcd4
 func_ov023_021fbcf0 kind:function(arm,size=0x8) addr:0x021fbcf0
@@ -764,7 +764,7 @@ func_ov023_021fbd00 kind:function(arm,size=0x90) addr:0x021fbd00
 func_ov023_021fbd90 kind:function(arm,size=0x1c) addr:0x021fbd90
 func_ov023_021fbdac kind:function(arm,size=0x10) addr:0x021fbdac
 func_ov023_021fbdbc kind:function(arm,size=0x10) addr:0x021fbdbc
-func_ov023_021fbdcc kind:function(arm,size=0x10) addr:0x021fbdcc
+SetMenuObjectItemInfoPanelItem_ov023_021fbdcc kind:function(arm,size=0x10) addr:0x021fbdcc
 func_ov023_021fbddc kind:function(arm,size=0x10) addr:0x021fbddc
 func_ov023_021fbdec kind:function(arm,size=0x8) addr:0x021fbdec
 func_ov023_021fbdf4 kind:function(arm,size=0x14) addr:0x021fbdf4
@@ -834,11 +834,11 @@ data_ov023_021fd5a8 kind:data(any) addr:0x021fd5a8
 data_ov023_021fd5b8 kind:data(any) addr:0x021fd5b8
 gItemStatRowElementIds_ov023_021fd5be kind:data(any) addr:0x021fd5be
 gItemStatNameElementIds_ov023_021fd5c6 kind:data(any) addr:0x021fd5c6
-data_ov023_021fd5ce kind:data(any) addr:0x021fd5ce
+gItemStatMinusSignElementIds_ov023_021fd5ce kind:data(any) addr:0x021fd5ce
 data_ov023_021fd5d6 kind:data(any) addr:0x021fd5d6
 data_ov023_021fd5de kind:data(any) addr:0x021fd5de
 gEquippedItemStatNameElementIds_ov023_021fd5e6 kind:data(any) addr:0x021fd5e6
-data_ov023_021fd5ee kind:data(any) addr:0x021fd5ee
+gEquippedItemStatMarkElementIds_ov023_021fd5ee kind:data(any) addr:0x021fd5ee
 data_ov023_021fd5f6 kind:data(any) addr:0x021fd5f6
 gCompareStatRowElementIds_ov023_021fd5fe kind:data(any) addr:0x021fd5fe
 gCompareStatNameElementIds_ov023_021fd606 kind:data(any) addr:0x021fd606
@@ -854,26 +854,26 @@ gHairModelVariantLetterTable_ov023_021fd680 kind:data(any) addr:0x021fd680
 data_ov023_021fd68a kind:data(any) addr:0x021fd68a
 data_ov023_021fd698 kind:data(any) addr:0x021fd698
 gTextureArenaImageSizes_ov023_021fd6ac kind:data(any) addr:0x021fd6ac
-data_ov023_021fd6d4 kind:data(any) addr:0x021fd6d4
+gCharacterModelAllocatorSizes_ov023_021fd6d4 kind:data(any) addr:0x021fd6d4
 gTextureArenaPaletteSizes_ov023_021fd6fc kind:data(any) addr:0x021fd6fc
-data_ov023_021fd72c kind:data(any) addr:0x021fd72c
+gMonthDayCounts_ov023_021fd72c kind:data(any) addr:0x021fd72c
 data_ov023_021fd75c kind:data(any) addr:0x021fd75c
 data_ov023_021fd760 kind:data(any) addr:0x021fd760
 gPlayerInfoPanelPageOpenMethods_ov023_021fd79c kind:data(any) addr:0x021fd79c
 gPlayerInfoPanelPageRefreshMethods_ov023_021fd7b4 kind:data(any) addr:0x021fd7b4
 data_ov023_021fd7cc kind:data(any) addr:0x021fd7cc
-data_ov023_021fd7e4 kind:data(any) addr:0x021fd7e4
+gPlayerInfoPanelFirstPageRefreshTextMethods_ov023_021fd7e4 kind:data(any) addr:0x021fd7e4
 gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc kind:data(any) addr:0x021fd7fc
 data_ov023_021fd844 kind:data(any) addr:0x021fd844
 gAccoladeDisplayBufferSizes_ov023_021fd850 kind:data(any) addr:0x021fd850
 data_ov023_021fd862 kind:data(any) addr:0x021fd862
 gBattleEndRemovedEffectIds_ov023_021fd870 kind:data(any) addr:0x021fd870
-data_ov023_021fd888 kind:data(any) addr:0x021fd888
+gMonsterDropRates_ov023_021fd888 kind:data(any) addr:0x021fd888
 gMonthDayCounts_ov023_021fd8a8 kind:data(any) addr:0x021fd8a8
 gInitialSPRSpriteMenuObjectStateMethods_ov023_021fd8d8 kind:data(any) addr:0x021fd8d8
 gInitialBackgroundMenuObjectStateMethods_ov023_021fd8fc kind:data(any) addr:0x021fd8fc
 data_ov023_021fd91c kind:data(any) addr:0x021fd91c
-data_ov023_021fd922 kind:data(any) addr:0x021fd922
+gMenuGridShortcutKeys_ov023_021fd922 kind:data(any) addr:0x021fd922
 data_ov023_021fd92c kind:data(any) addr:0x021fd92c
 gInitialOBJSpriteSetMenuObjectStateMethods_ov023_021fd944 kind:data(any) addr:0x021fd944
 gInitialOBJSPRSpriteMenuObjectStateMethods_ov023_021fd964 kind:data(any) addr:0x021fd964
@@ -890,16 +890,16 @@ data_ov023_021fda60 kind:data(any) addr:0x021fda60
 data_ov023_021fda65 kind:data(any) addr:0x021fda65
 data_ov023_021fda6b kind:data(any) addr:0x021fda6b
 data_ov023_021fda71 kind:data(any) addr:0x021fda71
-data_ov023_021fda78 kind:data(any) addr:0x021fda78
+gItemInfoPanelFileExtensions_ov023_021fda78 kind:data(any) addr:0x021fda78
 gItemInfoPanelStateMethods_ov023_021fda88 kind:data(any) addr:0x021fda88
 data_ov023_021fdaa8 kind:data(any) addr:0x021fdaa8
-data_ov023_021fdb28 kind:data(any) addr:0x021fdb28
+gOneDecimalPlaceFormat_ov023_021fdb28 kind:data(any) addr:0x021fdb28
 gTimesSignText_ov023_021fdb2d kind:data(any) addr:0x021fdb2d
 gTwoDigitDecimalFormat_ov023_021fdb31 kind:data(any) addr:0x021fdb31
 gThreeDigitDecimalFormat_ov023_021fdb35 kind:data(any) addr:0x021fdb35
-data_ov023_021fdb39 kind:data(any) addr:0x021fdb39
+gOpenParenthesisText_ov023_021fdb39 kind:data(any) addr:0x021fdb39
 gDecimalFormat_ov023_021fdb3b kind:data(any) addr:0x021fdb3b
-data_ov023_021fdb3e kind:data(any) addr:0x021fdb3e
+gCloseParenthesisText_ov023_021fdb3e kind:data(any) addr:0x021fdb3e
 data_ov023_021fdb40 kind:data(any) addr:0x021fdb40
 data_ov023_021fdb52 kind:data(any) addr:0x021fdb52
 gItemInfoSpritePath_ov023_021fdb60 kind:data(any) addr:0x021fdb60
@@ -916,7 +916,7 @@ gQuestionMarkSpritePath_ov023_021fdc23 kind:data(any) addr:0x021fdc23
 gItemSpritePathFormat_ov023_021fdc36 kind:data(any) addr:0x021fdc36
 gEquipmentItemInfoLayoutPath_ov023_021fdc4c kind:data(any) addr:0x021fdc4c
 gNonEquipmentItemInfoLayoutPath_ov023_021fdc61 kind:data(any) addr:0x021fdc61
-data_ov023_021fdc78 kind:data(any) addr:0x021fdc78
+gItemSortListScriptOpcodes_ov023_021fdc78 kind:data(any) addr:0x021fdc78
 gLayoutFileSignature_ov023_021fdc90 kind:data(any) addr:0x021fdc90
 data_ov023_021fdc94 kind:data(any) addr:0x021fdc94
 data_ov023_021fdca4 kind:data(any) addr:0x021fdca4
@@ -940,25 +940,25 @@ gEmptyCharacterText_ov023_021fdd6c kind:data(any) addr:0x021fdd6c
 gAdventureRecordStringPath_ov023_021fdd6e kind:data(any) addr:0x021fdd6e
 gAdventureRecordStringFileName_ov023_021fdd88 kind:data(any) addr:0x021fdd88
 gAdventureRecordBGPath_ov023_021fdd99 kind:data(any) addr:0x021fdd99
-data_ov023_021fddb0 kind:data(any) addr:0x021fddb0
+gXPositionTagPrefix_ov023_021fddb0 kind:data(any) addr:0x021fddb0
 gDecimalFormat_ov023_021fddb4 kind:data(any) addr:0x021fddb4
-data_ov023_021fddb8 kind:data(any) addr:0x021fddb8
+gSelectionScriptNativeEntries_ov023_021fddb8 kind:data(any) addr:0x021fddb8
 gAccoladeDisplayStateMethods_ov023_021fe0f0 kind:data(any) addr:0x021fe0f0
 gAccoladeStringPath_ov023_021fe108 kind:data(any) addr:0x021fe108
 gAccoladeStringFileName_ov023_021fe121 kind:data(any) addr:0x021fe121
 gTopMenuBGPath_ov023_021fe131 kind:data(any) addr:0x021fe131
-data_ov023_021fe144 kind:data(any) addr:0x021fe144
+gStringFormat_ov023_021fe144 kind:data(any) addr:0x021fe144
 gBattleEndPhaseHandlers_ov023_021fe148 kind:data(any) addr:0x021fe148
-data_ov023_021fe1d8 kind:data(any) addr:0x021fe1d8
-data_ov023_021fe1ee kind:data(any) addr:0x021fe1ee
-data_ov023_021fe200 kind:data(any) addr:0x021fe200
-data_ov023_021fe218 kind:data(any) addr:0x021fe218
+gBattleResultStringPath_ov023_021fe1d8 kind:data(any) addr:0x021fe1d8
+gBattleResultStringFileName_ov023_021fe1ee kind:data(any) addr:0x021fe1ee
+gSkillTablePath_ov023_021fe200 kind:data(any) addr:0x021fe200
+gSpellTablePath_ov023_021fe218 kind:data(any) addr:0x021fe218
 data_ov023_021fe230 kind:data(any) addr:0x021fe230
 data_ov023_021fe246 kind:data(any) addr:0x021fe246
 data_ov023_021fe258 kind:data(any) addr:0x021fe258
-data_ov023_021fe25e kind:data(any) addr:0x021fe25e
-data_ov023_021fe273 kind:data(any) addr:0x021fe273
-data_ov023_021fe284 kind:data(any) addr:0x021fe284
+gAbilityNounTablePath_ov023_021fe25e kind:data(any) addr:0x021fe25e
+gAbilityNounTableFileName_ov023_021fe273 kind:data(any) addr:0x021fe273
+gSkillAccoladeScriptPath_ov023_021fe284 kind:data(any) addr:0x021fe284
 data_ov023_021fe2a0 kind:data(any) addr:0x021fe2a0
 data_ov023_021fe2b7 kind:data(any) addr:0x021fe2b7
 gBattleQuestMessagePath_ov023_021fe2ca kind:data(any) addr:0x021fe2ca
@@ -974,12 +974,12 @@ data_ov023_021fe3b5 kind:data(any) addr:0x021fe3b5
 gDQVCDownloadCategoryKeyword_ov023_021fe3ba kind:data(any) addr:0x021fe3ba
 gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fe3c2
 gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fe3c8
-data_ov023_021fe3e4 kind:data(any) addr:0x021fe3e4
+gSPRSpriteMenuObjectVtable_ov023_021fe3e4 kind:data(any) addr:0x021fe3e4
 gDataPathFormat_ov023_021fe4e0 kind:data(any) addr:0x021fe4e0
 gBackgroundMenuObjectVtable_ov023_021fe4f0 kind:data(any) addr:0x021fe4f0
 gDataPathFormat_ov023_021fe5ec kind:data(any) addr:0x021fe5ec
 gBNSCExtension_ov023_021fe5f4 kind:data(any) addr:0x021fe5f4
-data_ov023_021fe604 kind:data(any) addr:0x021fe604
+gTextWindowMenuObjectVtable_ov023_021fe604 kind:data(any) addr:0x021fe604
 gTextLabelMenuObjectVtable_ov023_021fe708 kind:data(any) addr:0x021fe708 ambiguous
 data_ov023_021fe80c kind:data(any) addr:0x021fe80c ambiguous
 data_ov023_021fe910 kind:data(any) addr:0x021fe910 ambiguous
@@ -995,25 +995,25 @@ gNCLRExtension_ov023_021fec4e kind:data(any) addr:0x021fec4e
 gNANRExtension_ov023_021fec53 kind:data(any) addr:0x021fec53
 data_ov023_021fec60 kind:data(any) addr:0x021fec60 ambiguous
 data_ov023_021fed64 kind:data(any) addr:0x021fed64 ambiguous
-data_ov023_021fee68 kind:data(any) addr:0x021fee68 ambiguous
+gOBJSPRSpriteMenuObjectVtable_ov023_021fee68 kind:data(any) addr:0x021fee68 ambiguous
 gDataPathFormat_ov023_021fef64 kind:data(any) addr:0x021fef64
-data_ov023_021fef74 kind:data(any) addr:0x021fef74 ambiguous
+gMapDisplayMenuObjectVtable_ov023_021fef74 kind:data(any) addr:0x021fef74 ambiguous
 gNumberLabelMenuObjectVtable_ov023_021ff078 kind:data(any) addr:0x021ff078 ambiguous
 data_ov023_021ff17c kind:data(any) addr:0x021ff17c ambiguous
 data_ov023_021ff280 kind:data(any) addr:0x021ff280 ambiguous
 data_ov023_021ff384 kind:data(any) addr:0x021ff384 ambiguous
 gItemSortListPath_ov023_021ff480 kind:data(any) addr:0x021ff480
 gItemSortListFileName_ov023_021ff496 kind:data(any) addr:0x021ff496
-data_ov023_021ff4b0 kind:data(any) addr:0x021ff4b0 ambiguous
-data_ov023_021ff5b4 kind:data(any) addr:0x021ff5b4 ambiguous
+gFilledRectMenuObjectVtable_ov023_021ff4b0 kind:data(any) addr:0x021ff4b0 ambiguous
+gCharacterModelMenuObjectVtable_ov023_021ff5b4 kind:data(any) addr:0x021ff5b4 ambiguous
 data_ov023_021ff6b8 kind:data(any) addr:0x021ff6b8 ambiguous
 gDataPathFormat_ov023_021ff7b4 kind:data(any) addr:0x021ff7b4
-data_ov023_021ff7c4 kind:data(any) addr:0x021ff7c4 ambiguous
+gFontLoadMenuObjectVtable_ov023_021ff7c4 kind:data(any) addr:0x021ff7c4 ambiguous
 data_ov023_021ff8c8 kind:data(any) addr:0x021ff8c8 ambiguous
 data_ov023_021ff9e0 kind:bss addr:0x021ff9e0
-data_ov023_021ffa0c kind:bss addr:0x021ffa0c
+gItemInfoPanelSparkles_ov023_021ffa0c kind:bss addr:0x021ffa0c
 gItemSortListScriptContext_ov023_021ffa34 kind:bss addr:0x021ffa34
-data_ov023_021ffa44 kind:bss addr:0x021ffa44
+gCachedCharVRAMLoadProc_ov023_021ffa44 kind:bss addr:0x021ffa44
 gSelectionScriptNatives_ov023_021ffa4c kind:bss addr:0x021ffa4c
 _ZZ21inline_ov023_021f4c04vE1s kind:bss addr:0x021ffefc
 data_ov023_021fff08 kind:bss addr:0x021fff08

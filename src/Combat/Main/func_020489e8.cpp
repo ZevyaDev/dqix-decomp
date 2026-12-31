@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" ARM void func_02048144(void* arg0);
+extern "C" ARM void UpdateCombatantGameObject_02048144(void* combatant);
 struct Vector3i;
 
 struct Struct_020489e8 {
@@ -40,7 +40,7 @@ struct Struct_020489e8_5 {
 
 // USA: UpdateCombatant_020489e8
 extern "C" ARM void UpdateCombatant_020489e8(struct Struct_020489e8_5* combatant) {
-    func_02048144(combatant);
+    UpdateCombatantGameObject_02048144(combatant);
     if (combatant->pBattleState_13c_ == NULL) return;
     if (combatant->pBattleState_13c_->flags_20_ & 1) {
         *(Vector3i*)combatant->pBattleState_13c_->cellPosition_10_ = *(Vector3i const*)combatant->position_44_;

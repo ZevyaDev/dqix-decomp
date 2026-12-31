@@ -68,7 +68,7 @@ struct Struct_02046574_2;
 struct MessageWindow_020465c0;
 
 extern "C" void* GetMessageWindow_020421a0();
-extern "C" Struct_ov023_021d94e4_3* func_ov023_021d994c(void* arg0, int arg1);
+extern "C" Struct_ov023_021d94e4_3* FindMemberRecord_ov023_021d994c(void* resultPanel, int memberIndex);
 extern "C" int GetSkillStrengthBonus_02085fb4(unsigned char* memberData);
 extern "C" int GetSkillAgilityBonus_02086020(unsigned char* memberData);
 extern "C" int GetSkillResilienceBonus_0208608c(unsigned char* memberData);
@@ -103,7 +103,7 @@ extern "C" ARM void BuildAttributesIncreasedText_ov023_021d94e4(Struct_ov023_021
     void* messageWindow = GetMessageWindow_020421a0();
     if (resultPanel->pMemberRecords_120_ == NULL)
         return;
-    Struct_ov023_021d94e4_3* memberRecord = func_ov023_021d994c(resultPanel, resultPanel->memberIndex_ec_);
+    Struct_ov023_021d94e4_3* memberRecord = FindMemberRecord_ov023_021d994c(resultPanel, resultPanel->memberIndex_ec_);
     if (memberRecord == NULL)
         return;
     Struct_ov023_021d94e4_4* seedBonuses = memberRecord->memberData_38_.seedBonuses_850_[memberRecord->vocation_1_];

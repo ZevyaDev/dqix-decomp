@@ -18,7 +18,7 @@ struct Struct_020da8e0 {
 extern "C" {
 void func_020daa58(void*, void*, int, int);
 void func_020dab68(void*, void*, unsigned int);
-void func_020da2e4(void*);
+void ResetEffectLoad_020da2e4(void*);
 }
 
 extern "C" ARM int UpdateVehicleEffectLoad_020da8e0(void* vehicleEffectsAddress)
@@ -52,7 +52,7 @@ extern "C" ARM int UpdateVehicleEffectLoad_020da8e0(void* vehicleEffectsAddress)
                 vehicleEffects->parentObjectIndex_8_ = effectLoad->parentObjectIndex_0_;
                 vehicleEffects->flags_d_ |= 4;
                 loader->RemoveTask(loadTaskId);
-                func_020da2e4(effectLoad);
+                ResetEffectLoad_020da2e4(effectLoad);
             }
         }
     }

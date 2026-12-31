@@ -13,22 +13,22 @@
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" void ClearSpriteText_0203c198(char* spriteText);
 
-// USA: func_ov000_02181608
-extern "C" ARM void func_ov000_02181608(void* arg0) {
-    for (int var0 = 0; var0 < 4; var0++) {
-        char* var1 = (char*)FindPartyMemberPanel_ov000_02161318(arg0, var0);
-        if (var1) {
-            ClearSpriteText_0203c198(var1 + 0x50);
+// USA: ClearCommandAndEnemyNameTexts_ov000_02181608
+extern "C" ARM void ClearCommandAndEnemyNameTexts_ov000_02181608(void* battleUI) {
+    for (int i = 0; i < 4; i++) {
+        char* panel = (char*)FindPartyMemberPanel_ov000_02161318(battleUI, i);
+        if (panel) {
+            ClearSpriteText_0203c198(panel + 0x50);
         }
     }
-    char* var2 = (char*)arg0 + REGION_BASE1;
-    for (int var3 = 0; var3 < REGION_COUNT1; var3++) {
-        ClearSpriteText_0203c198(var2 + var3 * REGION_STRIDE1);
+    char* nameTexts = (char*)battleUI + REGION_BASE1;
+    for (int i = 0; i < REGION_COUNT1; i++) {
+        ClearSpriteText_0203c198(nameTexts + i * REGION_STRIDE1);
     }
 #if !defined(jpn)
-    char* var4 = (char*)arg0 + 0x5c + 0x1c00;
-    for (int var5 = 0; var5 < 8; var5++) {
-        ClearSpriteText_0203c198(var4 + var5 * 0x18);
+    char* enemyNameTexts = (char*)battleUI + 0x5c + 0x1c00;
+    for (int i = 0; i < 8; i++) {
+        ClearSpriteText_0203c198(enemyNameTexts + i * 0x18);
     }
 #endif
 }

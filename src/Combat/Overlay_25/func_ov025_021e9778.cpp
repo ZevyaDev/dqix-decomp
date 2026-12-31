@@ -58,7 +58,7 @@ struct Struct_ov025_021e9778_6 {
 typedef int (*Type_02000c9c_17)(struct Struct_ov025_021e9778_7*, struct Struct_ov025_021e9778_8*, void*, int);
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" void* func_ov000_02160f00(void* arg0);
+extern "C" void* GetCombatantMotionQueue_ov000_02160f00(void* battleScene);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
     unsigned char* stateBytes = (unsigned char*)state;
     GameState* gameState = GameState::GetInstance();
     void* battleScene = GetBattleScene_ov000_02160130();
-    void* motionQueue = func_ov000_02160f00(battleScene);
+    void* motionQueue = GetCombatantMotionQueue_ov000_02160f00(battleScene);
     struct Struct_ov025_021e9778_8* action = (struct Struct_ov025_021e9778_8*)GetCurrentBattleAction_ov000_02160f20(battleScene);
     data_ov025_021ef994 = state;
     if ((*(unsigned short*)(stateBytes + 0x5ce)) != 0) {

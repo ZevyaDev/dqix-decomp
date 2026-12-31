@@ -8,7 +8,7 @@ enum { Enum_02015134_104 = 0x88 };
 enum { Enum_02015134_104 = 0x68 };
 #endif
 
-extern "C" void func_02014d18(int arg0, char* arg1, char* arg2);
+extern "C" void BuildArchiveFilePath_02014d18(int fileName, char* extension, char* filePath);
 void* GetFileFromNARCInMemory(const char* path);
 extern "C" void func_0204bf30(void* arg0);
 struct Struct_02015134_3;
@@ -24,7 +24,7 @@ extern "C" ARM int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slo
     void* allocator = *(void**)((char*)zoneView + Enum_02015134_104);
     char filePath[0x50];
     unsigned int unpackedSize;
-    func_02014d18(record->fileName_4_, &data_020ef1ee, filePath);
+    BuildArchiveFilePath_02014d18(record->fileName_4_, &data_020ef1ee, filePath);
     void* packedCollisionFile = GetFileFromNARCInMemory(filePath);
     if (packedCollisionFile) {
         slotView->pContent_4_ = ((SafeAllocator*)allocator)->Allocate(0x4c);

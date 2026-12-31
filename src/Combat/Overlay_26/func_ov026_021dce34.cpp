@@ -127,7 +127,7 @@ extern "C" void func_ov000_0217f5d0(void*);
 
 extern "C" {
 int* func_0202ae18();
-int func_ov000_0215fad4(Struct_ov000_02161e30*);
+int PopPendingJoinMember_ov000_0215fad4(Struct_ov000_02161e30*);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
 void AddPartyMemberPanel_ov000_02174738(void*, int);
 void* memset(void*, int, unsigned int);
@@ -162,7 +162,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
     }
     ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
     int hasAddedMember = 0;
-    int memberIndex = func_ov000_0215fad4(battle);
+    int memberIndex = PopPendingJoinMember_ov000_0215fad4(battle);
     CollectPartyCombatantIndices_ov000_0215e9fc(battle, previousCombatantIndices, 4, 0);
     while (memberIndex >= 0) {
         AddPartyMemberToBattle_020a35cc((unsigned char*)battleSetup, memberIndex);
@@ -221,7 +221,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             }
         }
         AttachPartyMemberWeapon_ov017_021917f0(memberIndex, 1);
-        memberIndex = func_ov000_0215fad4(battle);
+        memberIndex = PopPendingJoinMember_ov000_0215fad4(battle);
     }
     if (hasAddedMember) {
         ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);

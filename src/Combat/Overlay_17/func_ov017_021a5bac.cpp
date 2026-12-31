@@ -11,8 +11,8 @@ enum { Enum_ov017_021a5bac_16832 = 0x41c0, Enum_ov017_021a5bac_16824 = 0x41b8, E
 extern "C" unsigned int GetMainBG1CharacterBase(void);
 
 struct Struct_ov017_021a5ad0;
-extern "C" void func_ov017_021a5ad0(struct Struct_ov017_021a5ad0* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021a5b08(struct Struct_ov017_021a5ad0* arg0, int arg1);
+extern "C" void AllocateBGLayerStagingMemory_ov017_021a5ad0(struct Struct_ov017_021a5ad0* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021a5b08(struct Struct_ov017_021a5ad0* bgLayers, int layerCount);
 
 struct TextWindowManager_0205d1e0;
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(struct TextWindowManager_0205d1e0* windowManager);
@@ -48,14 +48,14 @@ extern "C" ARM void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameRes
 
         if (*(int*)(gameResources + Enum_ov017_021a5bac_16820) != 0) {
             memset((void*)GetMainBG1CharacterBase(), 0, 0x20);
-            func_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2, 0x800);
+            AllocateBGLayerStagingMemory_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2, 0x800);
 
             void* windowManager = *(void**)(gameResources + Enum_ov017_021a5bac_16528);
             ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)windowManager);
             FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)windowManager);
             CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)windowManager);
 
-            func_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2);
+            FreeBGLayerStagingMemory_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2);
 
             ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)windowManager);
 

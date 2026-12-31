@@ -26,7 +26,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
-extern "C" int func_ov002_02161920(void *arg0);
+extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources *gameResources, unsigned char isOpenedFromField);
 extern "C" void SaveMenuCursors_ov002_0215a878(char *menu);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateMiscMenuWindow_ov002_02166168(char *menu) {
             short entryCount = 0;
             short entryIds[9];
             GetMiscMenuEntries_ov002_02156080(menu, entryIds, &entryCount);
-            func_ov002_02161920(menu);
+            GetMiscMenuWirelessMode_ov002_02161920(menu);
             switch (entryIds[*(short *) (menu + 0x1ac6)]) {
                 case 0:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
@@ -191,7 +191,7 @@ extern "C" ARM void UpdateMiscMenuWindow_ov002_02166168(char *menu) {
             short entryCount = 0;
             short entryIds[9];
             GetMiscMenuEntries_ov002_02156080(menu, entryIds, &entryCount);
-            func_ov002_02161920(menu);
+            GetMiscMenuWirelessMode_ov002_02161920(menu);
             switch (entryIds[*(short *) (menu + 0x1bfe)]) {
                 case 0:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);

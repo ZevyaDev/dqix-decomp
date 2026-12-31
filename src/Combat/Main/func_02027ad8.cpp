@@ -8,13 +8,13 @@ enum { Enum_02027ad8_12 = 0x4c };
 enum { Enum_02027ad8_12 = 0xc };
 #endif
 
-// USA: func_02027ad8
-extern "C" ARM void func_02027ad8(int arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
+// USA: FillGrottoExploredTileBitmaps_02027ad8
+extern "C" ARM void FillGrottoExploredTileBitmaps_02027ad8(int subScreenDisplay, int arg1) {
+    GameState* gameState = GameState::GetInstance();
 
     if (arg1 != 0) {
-        memset(var0->unk_6fc0 + Enum_02027ad8_12, 0xff, 0x200);
+        memset(gameState->unk_6fc0 + Enum_02027ad8_12, 0xff, 0x200);
     } else {
-        memset(var0->unk_6fc0 + Enum_02027ad8_12, 0, 0x200);
+        memset(gameState->unk_6fc0 + Enum_02027ad8_12, 0, 0x200);
     }
 }

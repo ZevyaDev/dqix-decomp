@@ -7,9 +7,9 @@
 
 struct Struct_ov001_021588bc { int pCommands_0_; int commandCount_4_; };
 #if defined(jpn)
-extern "C" int func_ov001_021588bc(struct Struct_ov001_021588bc* arg0, int arg1, int arg2);
+extern "C" int InitCameraCommandPlayer_ov001_021588bc(struct Struct_ov001_021588bc* cameraCommandPlayer, int commands, int commandCount);
 #else
-extern "C" int func_ov001_021588bc(struct Struct_ov001_021588bc* arg0, int arg1, int arg2);
+extern "C" int InitCameraCommandPlayer_ov001_021588bc(struct Struct_ov001_021588bc* cameraCommandPlayer, int commands, int commandCount);
 #endif
 
 struct Struct_ov001_02159d44;
@@ -23,7 +23,7 @@ extern Struct_ov001_02165880_3 data_ov001_02165880;
 // USA: ResetEventState_ov001_0215a8dc
 extern "C" ARM void ResetEventState_ov001_0215a8dc(void) {
     *(unsigned short*)0x4000060 &= 0xcffb;
-    func_ov001_021588bc(data_ov001_02165880.pCameraCommandPlayer_24_, data_ov001_02165880.pCameraCommands_8_, 8);
+    InitCameraCommandPlayer_ov001_021588bc(data_ov001_02165880.pCameraCommandPlayer_24_, data_ov001_02165880.pCameraCommands_8_, 8);
     for (int i = 0; i < 0x18; i++) {
         func_ov001_02159d44((struct Struct_ov001_02159d44*)(data_ov001_02165880.pActorStates_1c_ + i * 0x588), data_ov001_02165880.pActorStateCommands_20_, 0x1c);
     }
