@@ -38,7 +38,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" int func_020535e0(int*);
 extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
-extern "C" void func_ov017_021bd5d0(int);
+extern "C" void ReviveHostProtagonistIfDead_ov017_021bd5d0(int);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
 extern "C" unsigned int* func_020d6c00();
@@ -114,7 +114,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
         }
     }
     ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
-    if (battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ >= 0) func_ov017_021bd5d0(battleScene->pBattleSetup_2a0_->scriptedBattleId_c_);
+    if (battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ >= 0) ReviveHostProtagonistIfDead_ov017_021bd5d0(battleScene->pBattleSetup_2a0_->scriptedBattleId_c_);
     if (backgroundLoader->GetNumQueuedTasks() > 0) return;
     if (!IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[1])) return;
     RebuildPartyOrders_ov017_02191234(gameResources);

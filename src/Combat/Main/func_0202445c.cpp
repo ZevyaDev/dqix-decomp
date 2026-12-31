@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 
-struct Struct_0202445c_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_0202445c_2 { int x_0_; int y_4_; int z_8_; };
 
 struct Struct_0202445c {
     char unknown_0_[0x14];
@@ -14,36 +14,36 @@ struct Struct_0202445c {
     int centerZ_5b0_;
 };
 
-// USA: func_0202445c
-extern "C" ARM void func_0202445c(struct Struct_0202445c* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == 0) return;
-    GameObject* var1 = var0->GetUnknownGameObject();
-    if (var1 == 0) return;
+// USA: CenterMapOnLeader_0202445c
+extern "C" ARM void CenterMapOnLeader_0202445c(struct Struct_0202445c* subScreenDisplay) {
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == 0) return;
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader == 0) return;
 
-    struct Struct_0202445c_2* var2 = (struct Struct_0202445c_2*)((char*)var1 + 0x44);
-    arg0->centerX_5ac_ = var2->unknown_0_;
-    arg0->centerZ_5b0_ = var2->unknown_8_;
+    struct Struct_0202445c_2* leaderPosition = (struct Struct_0202445c_2*)((char*)currentLeader + 0x44);
+    subScreenDisplay->centerX_5ac_ = leaderPosition->x_0_;
+    subScreenDisplay->centerZ_5b0_ = leaderPosition->z_8_;
 
-    if (arg0->scrollMode_14_ == 3) {
-        int var3 = fix32_Divide((fix32_t)(0x37000), (fix32_t)arg0->mapScale_38_);
-        int var4 = fix32_Divide((fix32_t)(0x1e000), (fix32_t)arg0->mapScale_38_);
-        if (arg0->centerZ_5b0_ < 0) {
-            if (arg0->centerZ_5b0_ < -var3) {
-                arg0->centerZ_5b0_ = -(var3 + arg0->centerZ_5b0_);
+    if (subScreenDisplay->scrollMode_14_ == 3) {
+        int marginAbove = fix32_Divide((fix32_t)(0x37000), (fix32_t)subScreenDisplay->mapScale_38_);
+        int marginBelow = fix32_Divide((fix32_t)(0x1e000), (fix32_t)subScreenDisplay->mapScale_38_);
+        if (subScreenDisplay->centerZ_5b0_ < 0) {
+            if (subScreenDisplay->centerZ_5b0_ < -marginAbove) {
+                subScreenDisplay->centerZ_5b0_ = -(marginAbove + subScreenDisplay->centerZ_5b0_);
             } else {
-                arg0->centerZ_5b0_ = 0;
+                subScreenDisplay->centerZ_5b0_ = 0;
             }
-        } else if (arg0->centerZ_5b0_ > 0) {
-            if (arg0->centerZ_5b0_ > var4) {
-                arg0->centerZ_5b0_ = arg0->centerZ_5b0_ - var4;
+        } else if (subScreenDisplay->centerZ_5b0_ > 0) {
+            if (subScreenDisplay->centerZ_5b0_ > marginBelow) {
+                subScreenDisplay->centerZ_5b0_ = subScreenDisplay->centerZ_5b0_ - marginBelow;
             } else {
-                arg0->centerZ_5b0_ = 0;
+                subScreenDisplay->centerZ_5b0_ = 0;
             }
         } else {
-            arg0->centerZ_5b0_ = 0;
+            subScreenDisplay->centerZ_5b0_ = 0;
         }
-    } else if (arg0->scrollMode_14_ == 4) {
-        arg0->centerZ_5b0_ = var2->unknown_4_;
+    } else if (subScreenDisplay->scrollMode_14_ == 4) {
+        subScreenDisplay->centerZ_5b0_ = leaderPosition->y_4_;
     }
 }

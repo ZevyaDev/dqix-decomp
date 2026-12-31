@@ -96,7 +96,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 struct Struct_0205c77c;
 extern "C" void func_0205c77c(Struct_0205c77c*, int);
 extern "C" void OpenChoiceList_0205cd28(unsigned char* choiceList);
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void* choiceList);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void* choiceList);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -260,7 +260,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
         }
     } else if (task->step_8_ == 3) {
         void* spriteList = *(void**)(messageWindow + Enum_ov017_021a86d0_736);
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
+        ((OBJSpriteSet::List*)((SpriteList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
         messageWindow[Enum_ov017_021a86d0_6574] = 0;
         int choice = GetChoiceListEntryTouchedAgain_0205cecc(task->choiceList_2c_);
         if (g_keyManager.TestKeysPressed(1)) {

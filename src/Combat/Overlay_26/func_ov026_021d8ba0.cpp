@@ -229,7 +229,7 @@ void FillPartyMemberPanel_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov
 void* memset(void*, int, unsigned int);
 void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(void*, int);
 int IsLocalWirelessGuest_0202c540(int*);
-void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
+void SendPartyMemberCommand_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 int func_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
 void SendPartyTacticsAndPositions_ov017_021c847c();
 void GetBattleString_020dd0b0(int, void*);
@@ -872,7 +872,7 @@ state1:
                     }
                 }
                 GetPartyMemberCommand_ov000_02162c14(battleScene, party->unknown_f78_[i], &initialCommand);
-                func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, party->unknown_f78_[i], &initialCommand, 0, -1, 0);
+                SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, party->unknown_f78_[i], &initialCommand, 0, -1, 0);
             }
         }
     }
@@ -1083,7 +1083,7 @@ state1:
                     hasCommandChanged = !(currentCommand.unknown_0_[0] == battleScene->sentCommand_54e4_.unknown_0_[0] && currentCommand.unknown_0_[1] == battleScene->sentCommand_54e4_.unknown_0_[1] && currentCommand.unknown_0_[2] == battleScene->sentCommand_54e4_.unknown_0_[2] &&
                                 currentCommand.unknown_0_[3] == battleScene->sentCommand_54e4_.unknown_0_[3] && currentCommand.itemId_6_ == battleScene->sentCommand_54e4_.itemId_6_ && currentCommand.actionId_8_ == battleScene->sentCommand_54e4_.actionId_8_ && currentCommand.targetMemberIndex_4_ == battleScene->sentCommand_54e4_.targetMemberIndex_4_);
                     if (hasCommandChanged || hasInputDoneChanged) {
-                        func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->sentMemberIndex_54f0_, &currentCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
+                        SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->sentMemberIndex_54f0_, &currentCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
                         battleScene->sentCommand_54e4_.unknown_0_[0] = currentCommand.unknown_0_[0];
                         battleScene->sentCommand_54e4_.unknown_0_[1] = currentCommand.unknown_0_[1];
                         battleScene->sentCommand_54e4_.unknown_0_[2] = currentCommand.unknown_0_[2];
@@ -1097,7 +1097,7 @@ state1:
                             for (i = 0; i < party->memberCount_f7c_; i++) {
                                 if (battleScene->sentMemberIndex_54f0_ == i) continue;
                                 GetPartyMemberCommand_ov000_02162c14(battleScene, party->unknown_f78_[i], &partyCommand);
-                                func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, party->unknown_f78_[i], &partyCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
+                                SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, party->unknown_f78_[i], &partyCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
                             }
                         }
                     }
@@ -1107,7 +1107,7 @@ state1:
                     battleScene->sentMemberIndex_54f0_ = selectedMemberIndex;
                     if (inline_ov017_021c9d2c(selectedMemberIndex)) {
                         GetPartyMemberCommand_ov000_02162c14(battleScene, selectedMemberIndex, &selectedCommand);
-                        func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, selectedMemberIndex, &selectedCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
+                        SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, selectedMemberIndex, &selectedCommand, battleScene->isMemberInputDone_54f4_[protagonistIndex], -1, 0);
                     }
                 }
             }
@@ -1219,7 +1219,7 @@ state1:
                 if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, i)) {
                     GetCompanionByIndex_0200ff58(gameState, i);
                     GetPartyMemberCommand_ov000_02162c14(battleScene, i, &finalCommand);
-                    func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, i, &finalCommand, 1, -1, 1);
+                    SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, i, &finalCommand, 1, -1, 1);
                 }
             }
             battleScene->step_eac_ = 9;

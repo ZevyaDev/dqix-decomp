@@ -45,7 +45,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 struct Struct_ov003_021612c0 {
     char unknown_0_[Enum_ov003_021612c0_776];
-    char unknown_308_[Enum_ov003_021612c0_804 - Enum_ov003_021612c0_776];
+    char keyRepeat_308_[Enum_ov003_021612c0_804 - Enum_ov003_021612c0_776];
     struct MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_021612c0_912 - Enum_ov003_021612c0_808];
     struct YesNoWindow_020e280c* pYesNoWindow_390_;
@@ -55,21 +55,21 @@ struct Struct_ov003_021612c0 {
     char unknown_476_[Enum_ov003_021612c0_1160 - Enum_ov003_021612c0_1142];
     short activeWindowId_488_;
     char unknown_48a_[Enum_ov003_021612c0_1180 - Enum_ov003_021612c0_1162];
-    short unknown_49c_;
+    short yesNoCursorTextId_49c_;
 };
 
-// USA: func_ov003_021612c0
-extern "C" ARM void func_ov003_021612c0(struct Struct_ov003_021612c0* arg0) {
-    arg0->activeWindowId_488_ = 9;
-    arg0->currentTextId_474_ = arg0->unknown_49c_ = 0x2c;
-    arg0->pMenuLayout_324_->cursorTextId_36_ = arg0->unknown_49c_;
-    OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_324_, arg0->activeWindowId_488_);
-    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_308_);
-    arg0->pCursorTextId_470_ = 0;
+// USA: OpenPattyMenuYesNoWindow_ov003_021612c0
+extern "C" ARM void OpenPattyMenuYesNoWindow_ov003_021612c0(struct Struct_ov003_021612c0* pattyMenu) {
+    pattyMenu->activeWindowId_488_ = 9;
+    pattyMenu->currentTextId_474_ = pattyMenu->yesNoCursorTextId_49c_ = 0x2c;
+    pattyMenu->pMenuLayout_324_->cursorTextId_36_ = pattyMenu->yesNoCursorTextId_49c_;
+    OpenMenuLayoutWindow_020813ec(pattyMenu->pMenuLayout_324_, pattyMenu->activeWindowId_488_);
+    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)pattyMenu->keyRepeat_308_);
+    pattyMenu->pCursorTextId_470_ = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
-    if (arg0->pYesNoWindow_390_ == NULL) {
+    if (pattyMenu->pYesNoWindow_390_ == NULL) {
         return;
     }
-    HideMenuLayoutWindow_02080c04(arg0->pMenuLayout_324_, arg0->activeWindowId_488_);
-    OpenYesNoWindow_020e280c(arg0->pYesNoWindow_390_, (void*)-1);
+    HideMenuLayoutWindow_02080c04(pattyMenu->pMenuLayout_324_, pattyMenu->activeWindowId_488_);
+    OpenYesNoWindow_020e280c(pattyMenu->pYesNoWindow_390_, (void*)-1);
 }

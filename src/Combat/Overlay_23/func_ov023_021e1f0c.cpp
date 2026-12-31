@@ -8,7 +8,7 @@ struct Struct_ov023_021e1f0c_2 {
 
 struct Struct_ov023_021e1f0c {
     char unknown_0_[4];
-    struct Struct_ov023_021e1f0c_2* pItem_4_;
+    struct Struct_ov023_021e1f0c_2* pItemData_4_;
     char unknown_8_[6];
     unsigned char unknown_e_0_ : 1;
     unsigned char isCollected_e_1_ : 1;
@@ -42,7 +42,7 @@ extern "C" ARM int CountCollectedItemListEntries_ov023_021e1f0c(Struct_ov023_021
     for (short i = 0; i < entryCount; i++) {
         struct Struct_ov023_021e1f0c* entry = &entries[i];
         if (entry->isCollected_e_1_) {
-            struct Struct_ov023_021e1f0c_2* item = entry->pItem_4_;
+            struct Struct_ov023_021e1f0c_2* item = entry->pItemData_4_;
             if (item != 0) {
                 if (category >= 0 && subcategory >= 0) {
                     if (category == (short)item->category_8_0_ && subcategory == (short)item->subcategory_8_4_) collectedCount++;

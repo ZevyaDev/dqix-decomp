@@ -96,7 +96,7 @@ struct Struct_ov008_02189c70_4 {
     unsigned char legacyBossLevel_2_;
     char unknown_3_;
     unsigned short seedOrMinTurns_4_;
-    unsigned char unknown_6_;
+    unsigned char isLegacyBossGift_6_;
     char discoveredBy_7_[0xc];
     char clearedBy_13_[0xd];
     int location_20_;
@@ -125,7 +125,7 @@ struct Struct_ov008_02189c70_6 {
 struct Struct_ov008_02189c70_7 {
     char unknown_0_[0xb];
     unsigned char unknown_b_0_ : 7;
-    unsigned char hasTreasureMap_b_7_ : 1;
+    unsigned char hasCanvassMap_b_7_ : 1;
     unsigned int vocation_c_0_ : 4;
     unsigned int unknown_c_4_ : 28;
     unsigned int packedGuestNumber_10_;
@@ -133,7 +133,7 @@ struct Struct_ov008_02189c70_7 {
     unsigned char gender_2e_0_ : 1;
     unsigned char unknown_2e_1_ : 7;
     char unknown_2f_[0x50 - 0x2f];
-    Struct_ov008_02189c70_18 treasureMap_50_;
+    Struct_ov008_02189c70_18 canvassMap_50_;
 };
 
 struct Struct_ov008_02189c70_8 {
@@ -305,7 +305,7 @@ struct Struct_02011818;
 extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
 extern "C" void ClearPendingMapName_02011ab8(char*);
 extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, char const*);
-extern "C" void func_ov017_021a9ff0(int arg0);
+extern "C" void QueueTreasureMapMenu_ov017_021a9ff0(int isPrepended);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -530,7 +530,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         battleRecordsDialog->profileScriptLoadTaskId_eb0_ = -1;
 #endif
         if (battleRecordsDialog->pGuest_ebc_ != 0) {
-            if (battleRecordsDialog->pGuest_ebc_->hasTreasureMap_b_7_ && IsNotLocalWirelessGuest_0202c508(wireless)) {
+            if (battleRecordsDialog->pGuest_ebc_->hasCanvassMap_b_7_ && IsNotLocalWirelessGuest_0202c508(wireless)) {
                 battleRecordsDialog->step_e9a_ = 3;
             } else {
                 battleRecordsDialog->step_e9a_ = 2;
@@ -585,7 +585,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         battleRecordsDialog->viewStep_e9c_ = 0;
     } else if (battleRecordsDialog->step_e9a_ == 3) {
         if (messageWindow->isOpen_998_ != 0) return;
-        Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->treasureMap_50_;
+        Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->canvassMap_50_;
         func_020a3720();
         ExportDetailedTreasureMapData((TreasureMapMetadata const*)&mapMetadata, (DetailedTreasureMapData*)&offeredMapDetails, 0, (unsigned char const*)0);
         func_020a395c();
@@ -668,7 +668,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         } else {
             GetTreasureMaps_020ac760(&treasureMaps);
             VectorizedMemset(&treasureMaps.maps_2_[treasureMaps.count_0_], 0, 0x1c);
-            Struct_ov008_02189c70_18* guestMap = &battleRecordsDialog->pGuest_ebc_->treasureMap_50_;
+            Struct_ov008_02189c70_18* guestMap = &battleRecordsDialog->pGuest_ebc_->canvassMap_50_;
             Struct_ov008_02189c70_18* newMap = &treasureMaps.maps_2_[treasureMaps.count_0_];
             newMap->discoveryStateAndMapType_0_ = guestMap->discoveryStateAndMapType_0_;
             *(Struct_ov008_02189c70_17*)newMap->discoveredBy_1_ = *(Struct_ov008_02189c70_17*)guestMap->discoveredBy_1_;
@@ -680,7 +680,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             newMap->seedOrMinTurns_1a_ = guestMap->seedOrMinTurns_1a_;
             treasureMaps.count_0_++;
             SetTreasureMaps_020ac734(&treasureMaps);
-            battleRecordsDialog->pGuest_ebc_->hasTreasureMap_b_7_ = 0;
+            battleRecordsDialog->pGuest_ebc_->hasCanvassMap_b_7_ = 0;
             battleRecordsDialog->step_e9a_ = 2;
         }
     } else if (battleRecordsDialog->step_e9a_ == 5) {
@@ -691,7 +691,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             return;
         }
         if (choice != 1) return;
-        Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->treasureMap_50_;
+        Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->canvassMap_50_;
         func_020a3720();
         ExportDetailedTreasureMapData((TreasureMapMetadata const*)&mapMetadata, (DetailedTreasureMapData*)&pendingMapDetails, 0, (unsigned char const*)0);
         func_020a395c();
@@ -699,13 +699,13 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         VectorizedMemset(&mapRequest, 0, 0x28);
         mapRequest.discoveredBy_7_[0] = 0;
         mapRequest.clearedBy_13_[0] = 0;
-        mapRequest.unknown_6_ = 0;
+        mapRequest.isLegacyBossGift_6_ = 0;
         mapRequest.location_20_ = -1;
         mapRequest.mapType_0_ = ((TreasureMapMetadata*)&mapMetadata)->GetMapType();
         mapRequest.qualityOrLegacyBossID_1_ = mapMetadata.qualityOrLegacyBossID_17_;
         mapRequest.legacyBossLevel_2_ = mapMetadata.legacyBossLevel_18_;
         mapRequest.seedOrMinTurns_4_ = mapMetadata.seedOrMinTurns_1a_;
-        mapRequest.unknown_6_ = 0;
+        mapRequest.isLegacyBossGift_6_ = 0;
         strcpy(mapRequest.discoveredBy_7_, mapMetadata.discoveredBy_1_);
         strcpy(mapRequest.clearedBy_13_, mapMetadata.clearedBy_b_);
         mapRequest.treasureDiscoveryFlags_24_ = mapMetadata.treasureDiscoveryFlags_16_;
@@ -736,7 +736,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         }
 #endif
         *(unsigned int*)((char*)gameState + LOW_REGION(0x61f4,0x6474)) = battleRecordsDialog->pGuest_ebc_->packedGuestNumber_10_ >> 2;
-        func_ov017_021a9ff0(0);
+        QueueTreasureMapMenu_ov017_021a9ff0(0);
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)battleRecordsDialog + 0x18), 1);
         battleRecordsDialog->step_e9a_ = 2;
     } else if (battleRecordsDialog->step_e9a_ == 6) {
@@ -748,7 +748,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         void* currentLeader = gameState->GetUnknownGameObject();
         if (currentLeader != 0) DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         if (*((unsigned char*)gameState + LOW_REGION(0x6000 + 0x1ee,0x6000 + 0x46e)) != 0) {
-            Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->treasureMap_50_;
+            Struct_ov008_02189c70_18 mapMetadata = battleRecordsDialog->pGuest_ebc_->canvassMap_50_;
             func_020a3720();
             ExportDetailedTreasureMapData((TreasureMapMetadata const*)&mapMetadata, (DetailedTreasureMapData*)&receivedMapDetails, 0, (unsigned char const*)0);
             func_020a395c();
@@ -788,7 +788,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #endif
             messageWindow->isOpen_998_ = 1;
             messageWindow->hasTextSound_19b2_ = 0;
-            battleRecordsDialog->pGuest_ebc_->hasTreasureMap_b_7_ = 0;
+            battleRecordsDialog->pGuest_ebc_->hasCanvassMap_b_7_ = 0;
         }
         battleRecordsDialog->step_e9a_ = 2;
     }

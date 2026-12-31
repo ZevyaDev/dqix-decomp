@@ -16,17 +16,17 @@ struct Struct_02027b10 {
     void* pWorldMapEntries_a9c_;
 };
 
-// USA: func_02027b10
-extern "C" ARM void func_02027b10(struct Struct_02027b10* arg0, unsigned int arg1) {
-    int var0 = (int)GetGameResources();
-    SafeAllocator* var1;
-    if (arg0->pWorldMapEntries_a9c_ != 0) {
-        var1 = (SafeAllocator*)(var0 + 0x128);
-        var1->Free(arg0->pWorldMapEntries_a9c_);
+// USA: AllocateWorldMapEntries_02027b10
+extern "C" ARM void AllocateWorldMapEntries_02027b10(struct Struct_02027b10* subScreenDisplay, unsigned int capacity) {
+    int gameResources = (int)GetGameResources();
+    SafeAllocator* allocator;
+    if (subScreenDisplay->pWorldMapEntries_a9c_ != 0) {
+        allocator = (SafeAllocator*)(gameResources + 0x128);
+        allocator->Free(subScreenDisplay->pWorldMapEntries_a9c_);
     } else {
-        var1 = (SafeAllocator*)(var0 + 0x128);
+        allocator = (SafeAllocator*)(gameResources + 0x128);
     }
-    arg0->pWorldMapEntries_a9c_ = var1->Allocate(arg1 * 0xc);
-    arg0->worldMapEntryCapacity_a98_ = arg1;
-    arg0->worldMapEntryCount_a99_ = 0;
+    subScreenDisplay->pWorldMapEntries_a9c_ = allocator->Allocate(capacity * 0xc);
+    subScreenDisplay->worldMapEntryCapacity_a98_ = capacity;
+    subScreenDisplay->worldMapEntryCount_a99_ = 0;
 }

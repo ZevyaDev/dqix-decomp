@@ -27,7 +27,7 @@ struct Struct_ov031_022439d8 {
 };
 
 extern SafeAllocator gNetworkAllocator_ov031_02291e3c;
-extern "C" void func_ov023_021f5b9c(void* arg0, void* arg1, int arg2, void* arg3);
+extern "C" void UnpackDQVCDownload_ov023_021f5b9c(void* downloadBytes, void* fileEntries, int fileEntryCount, void* allocator);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" GlobalFlags_02038598_4* func_020d6c00(void);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -70,7 +70,7 @@ extern "C" ARM int CloseWirelessSession_ov031_022439d8(Struct_ov031_022439d8* wi
 		if (heapBlock != 0) {
 			((SafeAllocator*)wirelessSession)->CreateTypeA(heapBlock, 0xf000);
 			((SafeAllocator*)wirelessSession)->Reset();
-			func_ov023_021f5b9c(wirelessSession->pBuffer_37c_, (char*)wirelessSession + 0x50, 4, wirelessSession);
+			UnpackDQVCDownload_ov023_021f5b9c(wirelessSession->pBuffer_37c_, (char*)wirelessSession + 0x50, 4, wirelessSession);
 		}
 		allocatorHeader = ((SafeAllocator*)wirelessSession)->GetSignedAllocator();
 		if (allocatorHeader != 0) {

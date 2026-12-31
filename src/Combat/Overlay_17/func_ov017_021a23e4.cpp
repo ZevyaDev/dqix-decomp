@@ -67,7 +67,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" Struct_ov017_021a23e4_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" FieldEncounterGroup_02073ec4_3* PickFieldEncounterGroup_02073ec4(int areaMask, void* groups);
-extern "C" int func_02073fdc(void* arg0);
+extern "C" int PickEncounterMonster_02073fdc(void* encounterGroup);
 extern "C" Struct_ov017_021a23e4* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int unused, int slotIndex, int objectCount);
 extern "C" int GetFieldMonsterSummonerIndex_020795cc(unsigned char* monster);
@@ -94,7 +94,7 @@ extern "C" ARM int SummonFieldMonster_ov017_021a23e4(GameResources* gameResource
     FieldEncounterGroup_02073ec4_3* encounterGroup = PickFieldEncounterGroup_02073ec4(encounterMask, activeZone->fieldEncounterGroups_60_);
     if (!encounterGroup) return 0;
     if (monsterId < 0) {
-        monsterId = func_02073fdc(encounterGroup);
+        monsterId = PickEncounterMonster_02073fdc(encounterGroup);
         if (monsterId < 0) return 0;
     }
     Struct_ov017_021a23e4* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)activeZone->monsterTable_2f8_, (short)monsterId);

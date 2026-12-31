@@ -43,7 +43,7 @@ extern "C" int HasLeftBattle_ov024_021e6798(GameObject* combatant);
 extern "C" int HasPincushion_ov024_021e67b0(GameObject* combatant);
 extern "C" int func_02085400(unsigned char* arg0);
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
-extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, struct Struct_ov024_021e62cc_5* action, int isCriticalHit, int defeatFlags);
+extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, struct Struct_ov024_021e62cc_5* actionData, int isCriticalHit, int defeatFlags);
 extern "C" struct ActionResult_ov000_021584e8* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, int flagIndex);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
@@ -57,10 +57,10 @@ static inline short inline_ov024_021e57e0(ModifiableCombatStats* arg0) {
 }
 
 // USA: ReturnDamageToActor_ov024_021e62cc
-extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e62cc_6* actionRunner, int actorIndex, struct Struct_ov024_021e62cc_5* action) {
+extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e62cc_6* actionRunner, int actorIndex, struct Struct_ov024_021e62cc_5* actionData) {
     GameState* gameState = GameState::GetInstance();
     if (GetUnwinnableBattleKind_ov000_0215fc60((char*)actionRunner->pBattle_10_) != 0) return;
-    if (!(action->flags_10_ & 0x80)) return;
+    if (!(actionData->flags_10_ & 0x80)) return;
     GameObject* actor = GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
     if (!actor) return;
     if (IsDead_02010088((struct Struct_02010088*)actor)) return;
@@ -130,7 +130,7 @@ extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e6
         }
         if (returnedDamage <= 0) continue;
         unsigned long long resultFlags = 0;
-        short currHP = ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, ((struct Struct_ov024_021e62cc_3*)combatant)->objectIndex_4_, actorIndex, returnedDamage, &resultFlags, action, 0, 0);
+        short currHP = ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, ((struct Struct_ov024_021e62cc_3*)combatant)->objectIndex_4_, actorIndex, returnedDamage, &resultFlags, actionData, 0, 0);
         struct ActionResult_ov000_021584e8* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
         if (!actionResult) return;
         AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, SelectPartyOrEnemyMessage_ov024_021da644(actorIndex, 0x1b4, 0x22b));

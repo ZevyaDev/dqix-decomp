@@ -12,23 +12,23 @@ extern "C" void func_ov023_021e616c(char* arg0);
 extern "C" int StartCharacterModelLoad_ov023_021e5974(int characterModel, int memberData, int memberIndex, int arg3, int isReloadForced);
 
 struct Struct_ov023_021fc71c {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char shownModelIndex_0_0_ : 1;
     unsigned char unknown_0_1_ : 7;
 };
 
-// USA: func_ov023_021fc71c
-extern "C" ARM void func_ov023_021fc71c(void* arg0, int arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-    unsigned char var2 = ((struct Struct_ov023_021fc71c*)((char*)arg0 + 0x1864))->unknown_0_0_;
-    int var3 = (var2 + 1) % 2;
-    int var4 = var3 * 0xc20;
-    char* var5 = (char*)arg0 + 0x20;
-    if (arg2 != 0) {
-        SetCharacterModelFacing_ov023_021e60e0(var5 + var4, 0x1eb);
+// USA: StartNextMenuCharacterModelLoad_ov023_021fc71c
+extern "C" ARM void StartNextMenuCharacterModelLoad_ov023_021fc71c(void* modelObject, int memberIndex, int isFacingReset) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    unsigned char shownModelIndex = ((struct Struct_ov023_021fc71c*)((char*)modelObject + 0x1864))->shownModelIndex_0_0_;
+    int nextModelIndex = (shownModelIndex + 1) % 2;
+    int nextModelOffset = nextModelIndex * 0xc20;
+    char* characterModels = (char*)modelObject + 0x20;
+    if (isFacingReset != 0) {
+        SetCharacterModelFacing_ov023_021e60e0(characterModels + nextModelOffset, 0x1eb);
     }
-    func_ov023_021e616c(var5 + var4);
-    int var6 = func_02053c6c((unsigned char*)var1);
-    StartCharacterModelLoad_ov023_021e5974((int)(var5 + var4), var6, arg1, 1, 0);
-    *(unsigned char*)((int)arg0 + 0x1864) |= 8;
+    func_ov023_021e616c(characterModels + nextModelOffset);
+    int memberData = func_02053c6c((unsigned char*)partyMemberBase);
+    StartCharacterModelLoad_ov023_021e5974((int)(characterModels + nextModelOffset), memberData, memberIndex, 1, 0);
+    *(unsigned char*)((int)modelObject + 0x1864) |= 8;
 }

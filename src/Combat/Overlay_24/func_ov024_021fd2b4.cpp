@@ -10,7 +10,7 @@ struct Struct_ov024_021fd2b4_2 { char unknown_0_[0x14]; struct Struct_ov024_021f
 
 struct Struct_ov024_021fd2b4_3 {
 	char unknown_0_[0x64c];
-	struct Struct_ov024_021fd2b4_2* pAction_64c_;
+	struct Struct_ov024_021fd2b4_2* pActionData_64c_;
 	char unknown_650_[0x668 - 0x64c - 4];
 	GameObject* pTarget_668_;
 };
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov024_021fd2b4(struct Struct_ov024_021fd2b4_3* arg0) {
 	short var1;
 	unsigned char var2 = *(unsigned char*)((char*)var0 + 0x4f);
 	if (var2 == 0) return;
-	struct Struct_ov024_021fd2b4_2* var3 = arg0->pAction_64c_;
+	struct Struct_ov024_021fd2b4_2* var3 = arg0->pActionData_64c_;
 	var1 = var3->unknown_32_;
 	float var4 = (float)var3->hitChances_14_.unknown_0_7_;
 	float var5 = var4 * ((float)var2 / 100.0f);

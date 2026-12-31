@@ -51,8 +51,8 @@ struct FontGlyph_ov023_021f7eb8_4 {
 struct TextWindow_0204fbf8_2;
 
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char*, int, int);
-extern "C" void func_0204f174(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, short arg3, short arg4,
-                              unsigned char arg5, unsigned char arg6, unsigned char arg7, int);
+extern "C" void OpenEmptyTextWindow_0204f174(TextWindow_ov023_021f7eb8_2* textWindow, short tileX, short tileY, short width, short height,
+                              unsigned char palette, unsigned char isTransparent, unsigned char isFrameless, int);
 extern "C" void DrawTextWindowPageArrows_0204fae8(TextWindow_ov023_021f7eb8_2* textWindow);
 extern "C" FontGlyph_ov023_021f7eb8_4* FindFontGlyph_0204254c(int, int);
 extern "C" void func_0204f7e8(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, int arg3, unsigned char arg4,
@@ -73,7 +73,7 @@ extern "C" ARM void DrawMenuWindow_ov023_021f7eb8(MenuWindow_ov023_021f7eb8_3* w
                                         short width, short height, unsigned char palette, unsigned char isTransparent,
                                         unsigned char isFrameless) {
     SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)&window->textWindow_20_, characterDataOffset, window->id_6_);
-    func_0204f174(&window->textWindow_20_, x, y, width, height, palette, isTransparent, isFrameless, 0);
+    OpenEmptyTextWindow_0204f174(&window->textWindow_20_, x, y, width, height, palette, isTransparent, isFrameless, 0);
     if (window->flags_c_ & 4) {
         if (window->pageCount_106_ > 1)
             DrawTextWindowPageArrows_0204fae8(&window->textWindow_20_);

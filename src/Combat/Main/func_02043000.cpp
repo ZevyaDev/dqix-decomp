@@ -20,8 +20,8 @@ extern "C" ARM void DestroyMessageWindow_02043000(char* window) {
     ReleaseWindowFrame_0202f1dc((char*)(window + CONTROLLER_SUBOBJECT_OFFSET));
     ClearMessageWindowContents_02043224(window);
     MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)window;
-    func_02043040(messageWindow);
+    ResetMessageTextState_02043040(messageWindow);
     CloseMessageWindow_02043124(window);
-    func_020430b0(messageWindow);
+    ResetMessageWindowState_020430b0(messageWindow);
     *(int*)(window + CONTROLLER_STATE_OFFSET) = 0;
 }

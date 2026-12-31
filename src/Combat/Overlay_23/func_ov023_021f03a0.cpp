@@ -128,7 +128,7 @@ extern "C" void StartMessage_0204500c(Struct_02092e0c*, char*, int, int);
 #endif
 extern "C" Struct_ov023_021f03a0* FindBattleEndMemberRecord_ov023_021f0360(void*, int);
 extern "C" int ReadLevelEntries_02082490(Struct_ov023_021f0a5c_3*, void*, unsigned int, unsigned char, int);
-extern "C" int func_ov023_021f4438(BattleScene_ov000_02160da0*);
+extern "C" int HasBattleLoot_ov023_021f4438(BattleScene_ov000_02160da0*);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 
@@ -318,7 +318,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
     } else if (phaseState->state_0_ == 4) {
         int hasAnyLevelUp = 0;
         for (int i = 0; i < 4; i++) if (phaseState->hasLevelUp_12_[i]) { hasAnyLevelUp = 1; break; }
-        int hasLoot = func_ov023_021f4438(battleScene);
+        int hasLoot = HasBattleLoot_ov023_021f4438(battleScene);
         if (!hasAnyLevelUp && !hasLoot && !battleScene->goldEarned_5768_) {
             messageWindow->nextPageMarkerCounter_19ae_ = 0;
             messageWindow->hasNextPageMarker_19ca_ = 0;

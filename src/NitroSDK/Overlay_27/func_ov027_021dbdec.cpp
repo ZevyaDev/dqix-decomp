@@ -93,7 +93,7 @@ extern "C" void func_ov027_021dbd7c(void);
 extern "C" void FinishMultibootParentShutdown_ov027_021db4e0(int replyRecord);
 extern "C" int IsMultibootReadyToSend_ov027_021db430(void);
 extern "C" int func_ov027_021db3c0(Struct_ov027_021e3400* arg0);
-extern "C" void func_ov027_021dcc8c(void);
+extern "C" void BeginMultibootParentShutdown_ov027_021dcc8c(void);
 extern "C" void ReportMultibootCommandError_ov027_021dd0cc(int command, int commandResult);
 extern "C" int SetWirelessReceiveCallback_020d4770(int receiverIndex, int callback, int callbackData);
 extern "C" int func_020d54d0(void* arg0, void* arg1, void* arg2, int arg3, unsigned short arg4);
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 var1->eventCallback_51c_(4, var0);
                 if (var1->unknown_5e4_ == 0) return;
                 if (var1->unknown_5e8_ != 0 && func_ov027_021db3c0(&data_ov027_021e3400) == 0) {
-                    func_ov027_021dcc8c();
+                    BeginMultibootParentShutdown_ov027_021dcc8c();
                 }
                 ReportMultibootCommandError_ov027_021dd0cc(0xa, func_020d5254((int)func_ov027_021dbdec,
                     (Struct_020d5254*)&data_ov027_021e3400));
@@ -217,7 +217,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 var1->eventCallback_51c_(5, var0);
                 if (var1->unknown_5e4_ == 0) return;
                 if (var1->unknown_5e8_ != 0 && func_ov027_021db3c0(&data_ov027_021e3400) == 0) {
-                    func_ov027_021dcc8c();
+                    BeginMultibootParentShutdown_ov027_021dcc8c();
                 }
                 ReportMultibootCommandError_ov027_021dd0cc(0xa, func_020d5254((int)func_ov027_021dbdec,
                     (Struct_020d5254*)&data_ov027_021e3400));

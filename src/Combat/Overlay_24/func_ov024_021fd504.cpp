@@ -11,7 +11,7 @@ struct Struct_ov024_021fd504_2 { char unknown_0_[0x14]; struct Struct_ov024_021f
 
 struct Struct_ov024_021fd504_3 {
 	char unknown_0_[0x64c];
-	struct Struct_ov024_021fd504_2* pAction_64c_;
+	struct Struct_ov024_021fd504_2* pActionData_64c_;
 	char unknown_650_[0x661 - 0x64c - 4];
 	unsigned char unknown_661_;
 	char unknown_662_[0x668 - 0x661 - 1];
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov024_021fd504(struct Struct_ov024_021fd504_3* arg0) {
 	unsigned char var1 = *(unsigned char*)((char*)var0 + 0x50);
 	if (var1 == 0) return;
 	if (arg0->unknown_661_) {
-		struct Struct_ov024_021fd504_2* var2 = arg0->pAction_64c_;
+		struct Struct_ov024_021fd504_2* var2 = arg0->pActionData_64c_;
 		float var3 = (float)var2->unknown_14_.unknown_0_7_;
 		float var4 = var3 * ((float)var1 / 100.0f);
 		if (var4 > 100.0f) var4 = 100.0f;

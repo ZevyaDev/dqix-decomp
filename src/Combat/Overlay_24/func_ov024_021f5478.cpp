@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov024_021fea1c { int unknown_0_; int unknown_4_; };
-extern "C" int func_ov000_0215fb54(int arg0, int arg1, Struct_ov024_021fea1c* arg2);
+extern "C" int GetCalledMonsterIds_ov000_0215fb54(int battle, int actionId, Struct_ov024_021fea1c* calledMonsterIds);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* FindEnemyModel_ov000_02162d88(void* battleScene, int monsterId);
 
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov024_021f5478(struct Struct_ov024_021f5478_2* arg0, int
         Struct_ov024_021fea1c var2;
         var2.unknown_4_ = data_ov024_021fea1c[37].unknown_4_;
         var2.unknown_0_ = data_ov024_021fea1c[37].unknown_0_;
-        int var3 = func_ov000_0215fb54(arg0->unknown_0_, arg2->id_4_0_, &var2);
+        int var3 = GetCalledMonsterIds_ov000_0215fb54(arg0->unknown_0_, arg2->id_4_0_, &var2);
         for (int var4 = 0; var4 < var3; var4++) {
             if (!FindEnemyModel_ov000_02162d88(var0, (&var2.unknown_0_)[var4])) return 0;
         }

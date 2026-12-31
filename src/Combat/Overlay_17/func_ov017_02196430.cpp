@@ -123,7 +123,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
 extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
 extern "C" int IsOnLadder_02039d7c(char* object);
-extern "C" int func_02039760(void* arg0);
+extern "C" int GetEncounterBlockState_02039760(void* partyMember);
 extern "C" int GetFieldMonsterSize_02077a20(Struct_02077788_2* monster);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix* position, int facing, Vector3fix* targetPosition);
@@ -204,7 +204,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     if (((Struct_ov017_02196430_2*)GetZoneEntry_0200fd0c(gameState))->isZoneChangeRequested_2_ != 0) {
         return 2;
     }
-    if (func_02039760(currentLeader) != 0 && isSpawningMonster == 0) {
+    if (GetEncounterBlockState_02039760(currentLeader) != 0 && isSpawningMonster == 0) {
         return 0;
     }
 

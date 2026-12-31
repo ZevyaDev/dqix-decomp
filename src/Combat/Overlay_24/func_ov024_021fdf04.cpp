@@ -90,7 +90,7 @@ struct Struct_ov024_021fdf04_5 {
     Struct_ov024_021fdf04_8* enemies_7c_[8];
     int enemyCount_9c_;
     unsigned char unknown_a0_[0x64c - 0xa0];
-    Struct_ov024_021fdf04_2* pAction_64c_;
+    Struct_ov024_021fdf04_2* pActionData_64c_;
 };
 struct Struct_ov024_021fdf04_6 { unsigned int unknown_0_0_ : 1; unsigned int unknown_0_1_ : 1; };
 struct Struct_ov024_021fefea { unsigned char pickCount_0_; unsigned char unknown_1_; };
@@ -129,11 +129,11 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
     func_02053c6c((unsigned char*)actor);
     GetActionTables_020797dc();
 
-    Struct_ov024_021fdf04_2* action = tacticAI->pAction_64c_;
-    if (action->targetSide_9_0_ == 2) return;
+    Struct_ov024_021fdf04_2* actionData = tacticAI->pActionData_64c_;
+    if (actionData->targetSide_9_0_ == 2) return;
 
     float baseChance = 1.0f;
-    func_ov024_021f8bd8(tacticAI, &baseChance, actor, action);
+    func_ov024_021f8bd8(tacticAI, &baseChance, actor, actionData);
 
     int enemyCount = tacticAI->enemyCount_9c_;
     float chances[8];
@@ -145,28 +145,28 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
         float chanceFactor = 1.0f;
         float enemyBaseChance = baseChance;
 
-        if (action->flags_10_ & 1) {
-            if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->effectType_18_5_ != 2) {
+        if (actionData->flags_10_ & 1) {
+            if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effectType_18_5_ != 2) {
                 chanceFactor = chanceFactor * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
             }
         }
-        if (action->flags_10_ & 4) {
+        if (actionData->flags_10_ & 4) {
             if (HasBreathResistanceBuff_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
                 chanceFactor = chanceFactor * GetBreathResistanceMultiplier_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
             }
         }
-        if (action->flags_10_ & 0x10) {
+        if (actionData->flags_10_ & 0x10) {
             if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
                 chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938((signed char)enemy->pCurrentStats_138_->stance_21_);
             } else if (HasPincushion_ov024_021e67b0((GameObject*)enemy)) {
                 chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938(1);
             }
         }
-        chanceFactor = chanceFactor * func_ov024_021f875c(tacticAI, enemy, action, 1);
+        chanceFactor = chanceFactor * func_ov024_021f875c(tacticAI, enemy, actionData, 1);
         chances[i] = enemyBaseChance * chanceFactor;
     }
 
-    int targetScope = action->targetScope_17_4_;
+    int targetScope = actionData->targetScope_17_4_;
     if (targetScope == 5) {
         unsigned char* scopeChoiceBytes = actor->pPartyMemberData_150_ + 0x2f4;
         if (scopeChoiceBytes) {
@@ -178,7 +178,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
     }
     if (targetScope != 2 && targetScope != 4 && targetScope != 3) return;
 
-    unsigned int pickMode = action->pickMode_1d_6_;
+    unsigned int pickMode = actionData->pickMode_1d_6_;
     unsigned char pickCount;
     unsigned char isRandomPick;
     if (pickMode <= 11) {
@@ -200,7 +200,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
         groupEnemyCount++;
         Struct_ov024_021fdf04_8* enemy = enemies[i];
 
-        if (action->flags_10_ & 0x400) {
+        if (actionData->flags_10_ & 0x400) {
             if (enemy->pCurrentStats_138_->statusFlags_14_ & 0x200) isRankingSkipped = 1;
         }
         if (chances[i] < 30.0f) hasEnoughChance = 0;
@@ -232,7 +232,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
             } else if (statusEffect == 8) {
                 if (IsInactive_ov024_021da9c8((Struct_ov024_021da670_8*)enemy) == 0) isNeeded = 1;
                 isAbleTargetRequired = 1;
-                if (action->amount_30_ == 2) {
+                if (actionData->amount_30_ == 2) {
                     Struct_ov024_021fdf04_7* monsterData = enemy->pMonsterData_144_;
                     if (monsterData != 0) {
                         if (monsterData->unknown_b_3_) isNeeded = 0;
@@ -275,7 +275,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
             if (!isAbleTargetRequired || IsAbleToAct_ov024_021fa76c((Struct_021fa76c*)enemy)) {
                 if (chances[i] < minChance) isNeeded = 0;
                 if (isNeeded) {
-                    effect.amount_0_ = action->amount_30_;
+                    effect.amount_0_ = actionData->amount_30_;
                     effect.targetIndex_6_ = i;
                     effect.statusEffect_4_ = statusEffect;
                     effect.unknown_5_ = 1;

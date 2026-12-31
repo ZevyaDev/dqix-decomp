@@ -175,7 +175,7 @@ extern "C" void func_020d9ae8(Struct_02061c04_7* arg0, int arg1);
 extern "C" void func_020d9dc4(char* arg0, char* arg1);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, int itemId);
-extern "C" void func_ov017_0218d500(void* arg0);
+extern "C" void ClearVoiceOfVocationFlags_ov017_0218d500(void* gameResources);
 extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void* gameResources, int isSet, int combatantIndex, unsigned char flags);
@@ -365,7 +365,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     }
 
     RemoveItemFromBagsOrHeldItems_02086d88((unsigned char*)party, 0x5612);
-    func_ov017_0218d500(gameResources);
+    ClearVoiceOfVocationFlags_ov017_0218d500(gameResources);
     if (isGuest) {
         StopFollowingTreasureMap_020116c8(gameState);
     }

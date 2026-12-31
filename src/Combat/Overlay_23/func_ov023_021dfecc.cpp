@@ -28,7 +28,7 @@ extern "C" int LoadLayout_ov023_021e20f0(void*, void*, void*, void*);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 
 extern "C" void DrawItemInfoPanelItemName_ov023_021dde00(void* panel);
-extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
+extern "C" void InitItemInfoPanelLayoutGroups_ov023_021dbd10(void* layout, void* itemData);
 
 extern "C" unsigned int GetSubBG0ScreenBase(void);
 extern "C" unsigned int GetMainBG2ScreenBase(void);
@@ -131,7 +131,7 @@ extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
                     DrawItemInfoPanelItemName_ov023_021dde00(panelBytes);
                 }
             }
-            func_ov023_021dbd10(panelBytes + 0xcc, *(void**)(panelBytes + 0x50));
+            InitItemInfoPanelLayoutGroups_ov023_021dbd10(panelBytes + 0xcc, *(void**)(panelBytes + 0x50));
         }
 
         *(unsigned char*)(panelBytes + Enum_ov023_021dfecc_1913) = panelKind;

@@ -115,7 +115,7 @@ struct Struct_ov000_02159f7c;
 extern "C" int IsActionResultAvoided_ov000_02159f7c(void*, Struct_ov000_02159f7c*);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov024_021e80e4_11* result, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
-extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021e80e4_4* actionRunner, int targetIndex, struct Struct_ov024_021e80e4_9* action, int isIneffective);
+extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021e80e4_4* actionRunner, int targetIndex, struct Struct_ov024_021e80e4_9* actionData, int isIneffective);
 
 // USA: func_ov024_021e80e4
 extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, struct Struct_ov024_021e80e4_3* arg1, struct Struct_ov024_021e80e4_9* arg2, int arg3, unsigned char arg4, struct Struct_ov024_021e80e4_9* arg5) {

@@ -13,8 +13,8 @@ struct BGLayer_02020cb8;
 struct TextWindow_0204c7a8;
 struct TextWindowManager_0205cf78;
 struct TextWindow_0205cf78_2;
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct PacEntry_02020aec;
 struct PacEntry_02020cb8_4;
 struct Struct_0201099c_3;
@@ -224,10 +224,10 @@ extern "C" ARM void UpdateInnLoad_ov003_0215caf0(char *inn) {
             ((SafeAllocator *) (inn + 0x50))->Reset();
             S32(0x3ac) = (int) ((SafeAllocator *) (inn + 0x50))->Allocate(0xf0);
             for (unsigned char i = 0; i < 6; i++) {
-                ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2 *) (S32(0x3ac) + i * 0x28)))->Reset();
+                ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2 *) (S32(0x3ac) + i * 0x28)))->Reset();
             }
             S32(0x3b0) = (int) ((SafeAllocator *) (inn + 0x50))->Allocate(8);
-            ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368 *) S32(0x3b0)))->Reset();
+            ((OBJSpriteSet::List*)((struct SpriteList_02043368 *) S32(0x3b0)))->Reset();
             U8(0x3a8)  = 0;
             S32(0x398) = S32(0x3ac);
             S16(0x3a4) = 6;

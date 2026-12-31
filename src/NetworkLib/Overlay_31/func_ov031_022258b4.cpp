@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020b0a1c_2 { unsigned int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_020b0a1c_2 { unsigned int attributes_0_; unsigned short tileAttributes_4_; unsigned short unknown_6_; };
 struct Struct_ov031_022489c4 { unsigned short unknown_0_, unknown_2_; };
 struct Struct_ov031_022493b8 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 struct Struct_ov031_02248c98 { unsigned char unknown_0_[5]; };
@@ -20,18 +20,18 @@ struct NumericKeypad_ov031_022258b4 {
     void* pCursorSprite_58_;
     void* pTask_5c_;
     char keyCode_60_;
-    signed char unknown_61_;
+    signed char touchedKeyIndex_61_;
     signed char highlightedKeyIndex_62_;
     signed char cursorKeyIndex_63_;
     signed char previousCursorKeyIndex_64_;
-    unsigned char unknown_65_;
+    unsigned char eraseKeyHeldFrameCount_65_;
     unsigned char isEraseKeyEnabled_66_;
     unsigned char isDigitEntryEnabled_67_;
     unsigned char isNextKeyEnabled_68_;
-    unsigned char unknown_69_;
+    unsigned char hasPlayedRefusalSound_69_;
 };
 struct Struct_ov031_022258b4_2 {
-    unsigned short unknown_0_, y_2_, width_4_, height_6_;
+    unsigned short x_0_, y_2_, width_4_, height_6_;
 };
 
 NumericKeypad_ov031_022258b4* gNumericKeypad_ov031_02250c00;
@@ -66,7 +66,7 @@ extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
 extern "C" void* CreateSpriteTextLayer_ov031_0223c458(int, int, int, int, int*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, unsigned long, const unsigned short*);
-extern "C" OAMAllocation_ov031_02222ce4* func_ov031_0223b8c4(int, int, int);
+extern "C" OAMAllocation_ov031_02222ce4* AllocateOAMRange_ov031_0223b8c4(int, int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void FreeSprite_ov031_0223ba20(void*);
 extern "C" void SetTaskCallback_ov031_0223e2b8(void* task, int callback);
@@ -97,9 +97,9 @@ extern "C" void func_ov031_02225ea0(void* arg0);
 extern "C" void func_ov031_02225f14(void);
 extern "C" void func_ov031_02225f2c(void);
 extern "C" void func_ov031_02226108(void);
-extern "C" void func_ov031_022262d8(void);
-extern "C" void func_ov031_022264c8(int);
-extern "C" void func_ov031_02226514(void);
+extern "C" void HandleNumericKeypadTouchHold_ov031_022262d8(void);
+extern "C" void SetHighlightedNumericKeypadKey_ov031_022264c8(int);
+extern "C" void HandleNumericKeypadButtonInput_ov031_02226514(void);
 extern "C" void SetNumericKeypadRowY_ov031_022266b0(int row, int y);
 extern "C" void func_ov031_02226910(int arg0, int arg1);
 extern "C" void ShowNumericKeypadCursor_ov031_022269d8(void);
@@ -112,8 +112,8 @@ extern "C" void func_ov031_02226cd8(void* arg0);
 extern "C" void func_ov031_02226d48(void* arg0);
 
 static inline void inline_ov031_02223ff8(Struct_020b0a1c_2* arg0, unsigned int* arg1, unsigned int* arg2) {
-    *arg1 = (arg0->unknown_0_ & 0x1ff0000) >> 16;
-    *arg2 = arg0->unknown_0_ & 0xff;
+    *arg1 = (arg0->attributes_0_ & 0x1ff0000) >> 16;
+    *arg2 = arg0->attributes_0_ & 0xff;
 }
 
 #define GX_OAM_ATTR01_Y_SHIFT 0
@@ -136,60 +136,60 @@ typedef enum {
 
 static inline void inline_020b0a1c(Struct_020b0a1c_2* arg0, Enum_020b0a1c arg1, int arg2) {
     if (Enum_020b0a1c_256 != arg1 && Enum_020b0a1c_768 != arg1) {
-        arg0->unknown_0_ = ((arg0->unknown_0_ & ~(GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_RS_MASK)) | arg1);
+        arg0->attributes_0_ = ((arg0->attributes_0_ & ~(GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_RS_MASK)) | arg1);
     } else {
-        arg0->unknown_0_ = ((arg0->unknown_0_ & ~(GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_RS_MASK)) | arg1 | (arg2 << GX_OAM_ATTR01_RS_SHIFT));
+        arg0->attributes_0_ = ((arg0->attributes_0_ & ~(GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_RS_MASK)) | arg1 | (arg2 << GX_OAM_ATTR01_RS_SHIFT));
     }
 }
 
 static inline void inline_ov031_022266b0(Struct_020b0a1c_2* arg0, int arg1, int arg2) {
-    arg0->unknown_0_ = ((arg0->unknown_0_ & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | arg2 |
+    arg0->attributes_0_ = ((arg0->attributes_0_ & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | arg2 |
                    ((arg1 & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
 }
 
-// USA: func_ov031_022258b4
-extern "C" ARM void func_ov031_022258b4() {
-    Struct_ov031_022258b4_2 var0 = {0, 1, 0, 0};
-    int var1;
-    int var2;
-    int var3, var4;
-    unsigned short var5[2];
-    var0.width_4_ = 28;
-    var0.height_6_ = 20;
+// USA: CreateNumericKeypad_ov031_022258b4
+extern "C" ARM void CreateNumericKeypad_ov031_022258b4() {
+    Struct_ov031_022258b4_2 characterBox = {0, 1, 0, 0};
+    int rowTextSpriteCount;
+    int characterIndex;
+    int i, j;
+    unsigned short characterText[2];
+    characterBox.width_4_ = 28;
+    characterBox.height_6_ = 20;
     gNumericKeypad_ov031_02250c00 = (NumericKeypad_ov031_022258b4*)AllocateZeroedMemory_ov031_0223cf4c(sizeof(NumericKeypad_ov031_022258b4), 4);
     gNumericKeypad_ov031_02250c00->keyCode_60_ = 0x1f;
     gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = 0;
     gNumericKeypad_ov031_02250c00->isEraseKeyEnabled_66_ = 1;
     gNumericKeypad_ov031_02250c00->isDigitEntryEnabled_67_ = 1;
     gNumericKeypad_ov031_02250c00->isNextKeyEnabled_68_ = 1;
-    for (var3 = 0; var3 < 10; ++var3) {
-        gNumericKeypad_ov031_02250c00->keySprites_10_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x36);
-        gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_0_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_0_ & 0xc1fffcff) | 0x200;
-        gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_4_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_4_ & ~0xc00) | 0xc00;
+    for (i = 0; i < 10; ++i) {
+        gNumericKeypad_ov031_02250c00->keySprites_10_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x36);
+        gNumericKeypad_ov031_02250c00->keySprites_10_[i]->attributes_0_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[i]->attributes_0_ & 0xc1fffcff) | 0x200;
+        gNumericKeypad_ov031_02250c00->keySprites_10_[i]->tileAttributes_4_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[i]->tileAttributes_4_ & ~0xc00) | 0xc00;
     }
-    for (var3 = 0; var3 < 2; ++var3) {
-        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, gNumericKeypadSpecialKeySpriteIds_ov031_02248c74[var3]);
-        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_0_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_0_ & 0xc1fffcff) | 0x200;
-        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_4_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_4_ & ~0xc00) | 0xc00;
+    for (i = 0; i < 2; ++i) {
+        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, gNumericKeypadSpecialKeySpriteIds_ov031_02248c74[i]);
+        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i]->attributes_0_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i]->attributes_0_ & 0xc1fffcff) | 0x200;
+        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i]->tileAttributes_4_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i]->tileAttributes_4_ & ~0xc00) | 0xc00;
     }
-    for (var3 = 0; var3 < 2; ++var3) {
-        gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_02248c78[var3], 1);
-        SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3], -1, 0x200, 0);
-        SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3], -1, 3);
+    for (i = 0; i < 2; ++i) {
+        gNumericKeypad_ov031_02250c00->buttonSprites_40_[i] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_02248c78[i], 1);
+        SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->buttonSprites_40_[i], -1, 0x200, 0);
+        SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gNumericKeypad_ov031_02250c00->buttonSprites_40_[i], -1, 3);
     }
-    var5[1] = 0;
-    for (var3 = 0; var3 < 4; ++var3) {
-        gNumericKeypad_ov031_02250c00->rowTextLayers_0_[var3] = CreateSpriteTextLayer_ov031_0223c458(0, 12, 4, 0, &var1, 0);
-        var2 = var3 * 3;
-        var0.unknown_0_ = 0;
-        for (var4 = 0; var4 < 3; ++var4) {
-            var5[0] = gNumericKeypadKeyLabelCharacters_ov031_02248cc0[var2];
-            DrawTextInBox_ov031_0223c980(gNumericKeypad_ov031_02250c00->rowTextLayers_0_[var3], var0.unknown_0_,
-                var0.y_2_, var0.width_4_, var0.height_6_, 2, 0x480, var5);
-            var0.unknown_0_ += 32;
-            ++var2;
+    characterText[1] = 0;
+    for (i = 0; i < 4; ++i) {
+        gNumericKeypad_ov031_02250c00->rowTextLayers_0_[i] = CreateSpriteTextLayer_ov031_0223c458(0, 12, 4, 0, &rowTextSpriteCount, 0);
+        characterIndex = i * 3;
+        characterBox.x_0_ = 0;
+        for (j = 0; j < 3; ++j) {
+            characterText[0] = gNumericKeypadKeyLabelCharacters_ov031_02248cc0[characterIndex];
+            DrawTextInBox_ov031_0223c980(gNumericKeypad_ov031_02250c00->rowTextLayers_0_[i], characterBox.x_0_,
+                characterBox.y_2_, characterBox.width_4_, characterBox.height_6_, 2, 0x480, characterText);
+            characterBox.x_0_ += 32;
+            ++characterIndex;
         }
-        gNumericKeypad_ov031_02250c00->rowTextSprites_48_[var3] = func_ov031_0223b8c4(0, var1, 0);
+        gNumericKeypad_ov031_02250c00->rowTextSprites_48_[i] = AllocateOAMRange_ov031_0223b8c4(0, rowTextSpriteCount, 0);
     }
     gNumericKeypad_ov031_02250c00->pCursorSprite_58_ = CreateSprite_ov031_0223be70(0, 0x44, 1);
     SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->pCursorSprite_58_, -1, 0x200, 0);
@@ -272,7 +272,7 @@ struct Struct_ov031_02225d14 { int unknown_0_; volatile int unknown_4_; };
 // USA: func_ov031_02225d14
 extern "C" ARM void func_ov031_02225d14(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
-    int var1 = var0->keySprites_10_[3]->unknown_0_;
+    int var1 = var0->keySprites_10_[3]->attributes_0_;
     struct Struct_ov031_02225d14 var2;
     var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
     var2.unknown_0_ = (var1 & 0xff) - 0xc;
@@ -290,7 +290,7 @@ struct Struct_ov031_02225d98 { int unknown_0_; volatile int unknown_4_; };
 // USA: func_ov031_02225d98
 extern "C" ARM void func_ov031_02225d98(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
-    int var1 = var0->keySprites_10_[6]->unknown_0_;
+    int var1 = var0->keySprites_10_[6]->attributes_0_;
     struct Struct_ov031_02225d98 var2;
     var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
     var2.unknown_0_ = (var1 & 0xff) - 0xc;
@@ -308,7 +308,7 @@ struct Struct_ov031_02225e1c { int unknown_0_; volatile int unknown_4_; };
 // USA: func_ov031_02225e1c
 extern "C" ARM void func_ov031_02225e1c(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
-    int var1 = var0->keySprites_10_[9]->unknown_0_;
+    int var1 = var0->keySprites_10_[9]->attributes_0_;
     struct Struct_ov031_02225e1c var2;
     var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
     var2.unknown_0_ = (var1 & 0xff) - 0xc;
@@ -340,15 +340,15 @@ extern "C" ARM void func_ov031_02225ea0(void* arg0) {
 extern "C" ARM void func_ov031_02225f14(void) {
     func_ov031_02225f2c();
     func_ov031_02226108();
-    func_ov031_022262d8();
-    func_ov031_02226514();
+    HandleNumericKeypadTouchHold_ov031_022262d8();
+    HandleNumericKeypadButtonInput_ov031_02226514();
 }
 
 // USA: func_ov031_02225f2c
 extern "C" ARM void func_ov031_02225f2c(void) {
     Struct_ov031_022493b8 var0;
     if (!IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) return;
-    gNumericKeypad_ov031_02250c00->unknown_61_ = -1;
+    gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = -1;
     const Struct_ov031_022489c4* var1 = gNumericKeypadDigitKeyPositions_ov031_02248cda;
     int var2 = 0;
     do {
@@ -359,7 +359,7 @@ extern "C" ARM void func_ov031_02225f2c(void) {
                 return;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->unknown_61_ = (signed char)var2;
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)var2;
             return;
         }
         var2++;
@@ -380,7 +380,7 @@ extern "C" ARM void func_ov031_02225f2c(void) {
             return;
         call0_l2:
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->unknown_61_ = (signed char)(var2 + 0xa);
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(var2 + 0xa);
             return;
         }
         var2++;
@@ -392,7 +392,7 @@ extern "C" ARM void func_ov031_02225f2c(void) {
         MakeTouchRect_ov031_0223cb34(var4, &gNumericKeypadButtonSize_ov031_02248c94, &var0);
         if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->unknown_61_ = (signed char)(var5 + 0xc);
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(var5 + 0xc);
             return;
         }
         var5++;
@@ -410,7 +410,7 @@ extern "C" ARM void func_ov031_02226108() {
         MakeTouchRect_ov031_0223cb34(&gNumericKeypadDigitKeyPositions_ov031_02248cda[var1], &data_ov031_02248c88, &var0);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
             NumericKeypad_ov031_022258b4* var2 = gNumericKeypad_ov031_02250c00;
-            if (var2->unknown_61_ != var1) return;
+            if (var2->touchedKeyIndex_61_ != var1) return;
             var2->keyCode_60_ = gNumericKeypadDigitCharacters_ov031_02248d74[var1];
             gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1;
             ShowNumericKeypadCursor_ov031_022269d8();
@@ -421,7 +421,7 @@ extern "C" ARM void func_ov031_02226108() {
         MakeTouchRect_ov031_0223cb34(&gNumericKeypadSpecialKeyPositions_ov031_02248cb0[var1], &data_ov031_02248c90, &var0);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
             NumericKeypad_ov031_022258b4* var3 = gNumericKeypad_ov031_02250c00;
-            if (var3->unknown_61_ != var1 + 10) return;
+            if (var3->touchedKeyIndex_61_ != var1 + 10) return;
             var3->keyCode_60_ = data_ov031_02248c84[var1];
             gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1 + 10;
             ShowNumericKeypadCursor_ov031_022269d8();
@@ -432,7 +432,7 @@ extern "C" ARM void func_ov031_02226108() {
         MakeTouchRect_ov031_0223cb34(&data_ov031_02248cb8[var1], &gNumericKeypadButtonSize_ov031_02248c94, &var0);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
             NumericKeypad_ov031_022258b4* var4 = gNumericKeypad_ov031_02250c00;
-            if (var4->unknown_61_ != var1 + 12) return;
+            if (var4->touchedKeyIndex_61_ != var1 + 12) return;
             var4->keyCode_60_ = data_ov031_02248c80[var1];
             gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1 + 12;
             ShowNumericKeypadCursor_ov031_022269d8();
@@ -441,131 +441,131 @@ extern "C" ARM void func_ov031_02226108() {
     }
 }
 
-// USA: func_ov031_022262d8
-extern "C" ARM void func_ov031_022262d8() {
-    Struct_ov031_022493b8 var0;
+// USA: HandleNumericKeypadTouchHold_ov031_022262d8
+extern "C" ARM void HandleNumericKeypadTouchHold_ov031_022262d8() {
+    Struct_ov031_022493b8 touchRect;
     if (IsTouchHeldInRect_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) {
         {
-            const Struct_ov031_022489c4* var1;
-            int var2;
-            const Struct_ov031_022489c4* var3;
-            var3 = gNumericKeypadDigitKeyPositions_ov031_02248cda;
-            var1 = &data_ov031_02248c88;
-            var2 = 0;
+            const Struct_ov031_022489c4* digitKeySize;
+            int digitKeyIndex;
+            const Struct_ov031_022489c4* digitKeyPosition;
+            digitKeyPosition = gNumericKeypadDigitKeyPositions_ov031_02248cda;
+            digitKeySize = &data_ov031_02248c88;
+            digitKeyIndex = 0;
             do {
-                MakeTouchRect_ov031_0223cb34(var3, var1, &var0);
-                if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                    if (gNumericKeypad_ov031_02250c00->unknown_61_ != var2) goto reset;
-                    func_ov031_022264c8(var2);
+                MakeTouchRect_ov031_0223cb34(digitKeyPosition, digitKeySize, &touchRect);
+                if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                    if (gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ != digitKeyIndex) goto reset;
+                    SetHighlightedNumericKeypadKey_ov031_022264c8(digitKeyIndex);
                     goto clear;
                 }
-                ++var2; ++var3;
-            } while (var2 < 10);
+                ++digitKeyIndex; ++digitKeyPosition;
+            } while (digitKeyIndex < 10);
         }
         {
-            const Struct_ov031_022489c4* var4;
-            const Struct_ov031_022489c4* var5;
-            int var6;
-            var5 = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
-            var4 = &data_ov031_02248c90;
-            var6 = 0;
+            const Struct_ov031_022489c4* specialKeySize;
+            const Struct_ov031_022489c4* specialKeyPosition;
+            int specialKeyIndex;
+            specialKeyPosition = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
+            specialKeySize = &data_ov031_02248c90;
+            specialKeyIndex = 0;
             do {
-                MakeTouchRect_ov031_0223cb34(var5, var4, &var0);
-                if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                    if (gNumericKeypad_ov031_02250c00->unknown_61_ != var6 + 10) goto reset;
-                    func_ov031_022264c8(var6 + 10);
-                    if (var6 != 0) goto clear;
-                    ++gNumericKeypad_ov031_02250c00->unknown_65_;
-                    if (gNumericKeypad_ov031_02250c00->unknown_65_ < 40) return;
+                MakeTouchRect_ov031_0223cb34(specialKeyPosition, specialKeySize, &touchRect);
+                if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                    if (gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ != specialKeyIndex + 10) goto reset;
+                    SetHighlightedNumericKeypadKey_ov031_022264c8(specialKeyIndex + 10);
+                    if (specialKeyIndex != 0) goto clear;
+                    ++gNumericKeypad_ov031_02250c00->eraseKeyHeldFrameCount_65_;
+                    if (gNumericKeypad_ov031_02250c00->eraseKeyHeldFrameCount_65_ < 40) return;
                     if (!gNumericKeypad_ov031_02250c00->isEraseKeyEnabled_66_) {
                         PlayWifiSetupSoundEffect_ov031_02236878(9);
-                        gNumericKeypad_ov031_02250c00->unknown_61_ = -1;
+                        gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = -1;
                         return;
                     }
                     gNumericKeypad_ov031_02250c00->keyCode_60_ = 16;
-                    gNumericKeypad_ov031_02250c00->unknown_65_ -= 7;
+                    gNumericKeypad_ov031_02250c00->eraseKeyHeldFrameCount_65_ -= 7;
                     return;
                 }
-                ++var6; ++var5;
-            } while (var6 < 2);
+                ++specialKeyIndex; ++specialKeyPosition;
+            } while (specialKeyIndex < 2);
         }
         {
-            const Struct_ov031_022489c4* var7;
-            const Struct_ov031_022489c4* var8;
-            int var9;
-            var8 = data_ov031_02248cb8;
-            var7 = &gNumericKeypadButtonSize_ov031_02248c94;
-            var9 = 0;
+            const Struct_ov031_022489c4* buttonSize;
+            const Struct_ov031_022489c4* buttonPosition;
+            int buttonIndex;
+            buttonPosition = data_ov031_02248cb8;
+            buttonSize = &gNumericKeypadButtonSize_ov031_02248c94;
+            buttonIndex = 0;
             do {
-                MakeTouchRect_ov031_0223cb34(var8, var7, &var0);
-                if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                    if (gNumericKeypad_ov031_02250c00->unknown_61_ != var9 + 12) goto reset;
-                    func_ov031_022264c8(var9 + 12);
+                MakeTouchRect_ov031_0223cb34(buttonPosition, buttonSize, &touchRect);
+                if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                    if (gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ != buttonIndex + 12) goto reset;
+                    SetHighlightedNumericKeypadKey_ov031_022264c8(buttonIndex + 12);
                     goto clear;
                 }
-                ++var9; ++var8;
-            } while (var9 < 2);
+                ++buttonIndex; ++buttonPosition;
+            } while (buttonIndex < 2);
         }
     }
 reset:
-    func_ov031_022264c8(-1);
+    SetHighlightedNumericKeypadKey_ov031_022264c8(-1);
 clear:
-    gNumericKeypad_ov031_02250c00->unknown_65_ = 0;
+    gNumericKeypad_ov031_02250c00->eraseKeyHeldFrameCount_65_ = 0;
 }
 
-// USA: func_ov031_022264c8
-extern "C" ARM void func_ov031_022264c8(int arg0) {
-	if (arg0 == gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_) return;
-	func_ov031_02226910(arg0, 1);
+// USA: SetHighlightedNumericKeypadKey_ov031_022264c8
+extern "C" ARM void SetHighlightedNumericKeypadKey_ov031_022264c8(int keyIndex) {
+	if (keyIndex == gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_) return;
+	func_ov031_02226910(keyIndex, 1);
 	func_ov031_02226910(gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_, 0);
-	gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_ = arg0;
+	gNumericKeypad_ov031_02250c00->highlightedKeyIndex_62_ = keyIndex;
 }
 
-// USA: func_ov031_02226514
-extern "C" ARM void func_ov031_02226514(void) {
+// USA: HandleNumericKeypadButtonInput_ov031_02226514
+extern "C" ARM void HandleNumericKeypadButtonInput_ov031_02226514(void) {
 	if (AreKeysPressedOrRepeated_ov031_0223d394(0x20)) func_ov031_02226a64(0);
 	if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) func_ov031_02226a64(1);
 	if (AreKeysPressedOrRepeated_ov031_0223d394(0x10)) func_ov031_02226a64(2);
 	if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) func_ov031_02226a64(3);
 
 	if (AreKeysPressed_ov031_0223d354(1)) {
-		NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
-		int var1 = var0->cursorKeyIndex_63_;
-		if (var1 < 10) {
-			if (var0->isDigitEntryEnabled_67_ != 0) {
-				var0->keyCode_60_ = gNumericKeypadDigitCharacters_ov031_02248d74[var1];
+		NumericKeypad_ov031_022258b4* keypad = gNumericKeypad_ov031_02250c00;
+		int cursorKeyIndex = keypad->cursorKeyIndex_63_;
+		if (cursorKeyIndex < 10) {
+			if (keypad->isDigitEntryEnabled_67_ != 0) {
+				keypad->keyCode_60_ = gNumericKeypadDigitCharacters_ov031_02248d74[cursorKeyIndex];
 				return;
 			}
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
 			return;
 		} else {
-			if (var1 - 0xa < 2) {
-				if (var1 - 0xa != 0 || var0->isEraseKeyEnabled_66_ != 0) {
-					if (var1 - 0xa != 1 || var0->isNextKeyEnabled_68_ != 0) goto set60;
+			if (cursorKeyIndex - 0xa < 2) {
+				if (cursorKeyIndex - 0xa != 0 || keypad->isEraseKeyEnabled_66_ != 0) {
+					if (cursorKeyIndex - 0xa != 1 || keypad->isNextKeyEnabled_68_ != 0) goto set60;
 				}
 				PlayWifiSetupSoundEffect_ov031_02236878(9);
 				return;
 			set60:
-				var0->keyCode_60_ = data_ov031_02248c84[var1 - 0xa];
+				keypad->keyCode_60_ = data_ov031_02248c84[cursorKeyIndex - 0xa];
 				return;
 			}
-			var0->keyCode_60_ = data_ov031_02248c80[var1 - 0xc];
+			keypad->keyCode_60_ = data_ov031_02248c80[cursorKeyIndex - 0xc];
 		}
 	}
 
 	if (AreKeysPressedOrRepeated_ov031_0223d394(2)) {
-		NumericKeypad_ov031_022258b4* var2 = gNumericKeypad_ov031_02250c00;
-		if (var2->isEraseKeyEnabled_66_ == 0) {
-			if (var2->unknown_69_ != 0) return;
+		NumericKeypad_ov031_022258b4* reloadedKeypad = gNumericKeypad_ov031_02250c00;
+		if (reloadedKeypad->isEraseKeyEnabled_66_ == 0) {
+			if (reloadedKeypad->hasPlayedRefusalSound_69_ != 0) return;
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
-			gNumericKeypad_ov031_02250c00->unknown_69_ = 1;
+			gNumericKeypad_ov031_02250c00->hasPlayedRefusalSound_69_ = 1;
 			return;
 		}
-		var2->keyCode_60_ = 0x10;
+		reloadedKeypad->keyCode_60_ = 0x10;
 		return;
 	}
 	if (AreKeysReleased_ov031_0223d3d4(2) == 0) return;
-	gNumericKeypad_ov031_02250c00->unknown_69_ = 0;
+	gNumericKeypad_ov031_02250c00->hasPlayedRefusalSound_69_ = 0;
 }
 
 // USA: SetNumericKeypadRowY_ov031_022266b0
@@ -621,16 +621,16 @@ extern "C" ARM void func_ov031_02226910(int arg0, int arg1) {
     if (arg0 < 10) {
         unsigned char var0 = gNumericKeypadKeyPaletteNumbers_ov031_02248c7c[arg1];
         Struct_020b0a1c_2* var1 = gNumericKeypad_ov031_02250c00->keySprites_10_[arg0];
-        var1->unknown_0_ &= ~0xc00;
-        var1->unknown_4_ = (var1->unknown_4_ & ~0xf000) | (var0 << 12);
+        var1->attributes_0_ &= ~0xc00;
+        var1->tileAttributes_4_ = (var1->tileAttributes_4_ & ~0xf000) | (var0 << 12);
         return;
     }
     int var2 = arg0 - 10;
     if (var2 < 2) {
         unsigned char var3 = gNumericKeypadKeyPaletteNumbers_ov031_02248c7c[arg1];
         Struct_020b0a1c_2* var4 = gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var2];
-        var4->unknown_0_ &= ~0xc00;
-        var4->unknown_4_ = (var4->unknown_4_ & ~0xf000) | (var3 << 12);
+        var4->attributes_0_ &= ~0xc00;
+        var4->tileAttributes_4_ = (var4->tileAttributes_4_ & ~0xf000) | (var3 << 12);
         return;
     }
     SetSpriteModeAndPalette_ov031_0223bb58(gNumericKeypad_ov031_02250c00->buttonSprites_40_[arg0 - 0xc], -1, 0, gCancelAndOKButtonPaletteNumbers_ov031_02248c70[arg1]);

@@ -30,13 +30,13 @@ struct Struct_ov017_021c8f3c_3 {
     unsigned char state_a_;
 };
 
-extern "C" void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1);
+extern "C" void CopyFieldMonsterSpawnInfo_ov017_021c90b4(Struct_ov017_021c8f3c_2* destination, Struct_ov017_021c8f3c_2* source);
 extern "C" void CopyFieldMonsterPlacement_ov017_021c90f8(Struct_ov017_021c8f3c_3* destination, Struct_ov017_021c8f3c_3* source);
 
 struct Struct_ov017_021a1d98_3 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     unsigned char unknown_ac_[0xb8 - 0xac];
-    unsigned short unknown_b8_;
+    unsigned short nodeIndex_b8_;
     unsigned char unknown_ba_[0x130 - 0xba];
     int unknown_130_;
     unsigned char unknown_134_[0x164 - 0x134];
@@ -59,43 +59,43 @@ struct Struct_ov017_021c8f3c {
     } payload_6_;
 };
 
-// USA: func_ov017_021c8f3c
-extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
-    Struct_ov017_021c8f3c_2 var0;
-    Struct_ov017_021c8f3c_3 var1;
-    struct Struct_ov017_021c8f3c var2;
+// USA: SendFieldMonsterSpawn_ov017_021c8f3c
+extern "C" ARM void SendFieldMonsterSpawn_ov017_021c8f3c(int objectIndex, int recipientIndex) {
+    Struct_ov017_021c8f3c_2 spawnInfo;
+    Struct_ov017_021c8f3c_3 placement;
+    struct Struct_ov017_021c8f3c packet;
 
-    struct Struct_ov017_021a1d98_3* var3 = (struct Struct_ov017_021a1d98_3*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(arg0);
-    if (var3 == NULL) {
+    struct Struct_ov017_021a1d98_3* monster = (struct Struct_ov017_021a1d98_3*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(objectIndex);
+    if (monster == NULL) {
         return;
     }
-    var0.fieldMonsterId_0_ = var3->unknown_16a_;
-    var0.unknown_4_4_ = arg1;
-    var0.zoneId_2_ = var3->unknown_0_.GetField06();
-    var0.monsterId_6_ = var3->unknown_0_.unknown_2_;
-    var0.unknown_4_0_ = (unsigned short)((arg0 - 0x70) % 12);
-    var0.unknown_4_7_ = var3->unknown_168_;
-    var0.monsterFlags_8_ = var3->unknown_17d_;
-    var0.nodeIndex_a_ = var3->unknown_b8_;
-    var0.targetNodeId_c_ = var3->unknown_164_;
-    var0.targetObjectIndex_9_ = var3->unknown_166_;
+    spawnInfo.fieldMonsterId_0_ = monster->unknown_16a_;
+    spawnInfo.unknown_4_4_ = recipientIndex;
+    spawnInfo.zoneId_2_ = monster->obj3D_0_.GetField06();
+    spawnInfo.monsterId_6_ = monster->obj3D_0_.unknown_2_;
+    spawnInfo.unknown_4_0_ = (unsigned short)((objectIndex - 0x70) % 12);
+    spawnInfo.unknown_4_7_ = monster->unknown_168_;
+    spawnInfo.monsterFlags_8_ = monster->unknown_17d_;
+    spawnInfo.nodeIndex_a_ = monster->nodeIndex_b8_;
+    spawnInfo.targetNodeId_c_ = monster->unknown_164_;
+    spawnInfo.targetObjectIndex_9_ = monster->unknown_166_;
 
-    var1.fieldMonsterId_0_ = var3->unknown_16a_;
-    Vector3i* var4 = &var3->unknown_0_.position_;
-    var1.positionX_4_ = (short)(var4->x >> 7);
-    var1.positionY_6_ = (short)(var4->y >> 7);
-    var1.positionZ_8_ = (short)(var4->z >> 7);
-    var1.facingAngle_2_ = var3->unknown_0_.rotation_.y;
-    var1.state_a_ = var3->unknown_130_;
+    placement.fieldMonsterId_0_ = monster->unknown_16a_;
+    Vector3i* position = &monster->obj3D_0_.position_;
+    placement.positionX_4_ = (short)(position->x >> 7);
+    placement.positionY_6_ = (short)(position->y >> 7);
+    placement.positionZ_8_ = (short)(position->z >> 7);
+    placement.facingAngle_2_ = monster->obj3D_0_.rotation_.y;
+    placement.state_a_ = monster->unknown_130_;
 
-    void* var5 = func_0202ae24();
-    var2.kind_0_ = 0x83;
-    var2.payloadKind_4_0_ = 0;
-    func_ov017_021c90b4(&var2.payload_6_.unknown_0_, &var0);
-    QueueOutgoingPacket_0205e330(var5, &var2, 0);
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x83;
+    packet.payloadKind_4_0_ = 0;
+    CopyFieldMonsterSpawnInfo_ov017_021c90b4(&packet.payload_6_.unknown_0_, &spawnInfo);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 
-    var2.kind_0_ = 0x83;
-    var2.payloadKind_4_0_ = 1;
-    CopyFieldMonsterPlacement_ov017_021c90f8(&var2.payload_6_.unknown1_0_, &var1);
-    QueueOutgoingPacket_0205e330(var5, &var2, 0);
+    packet.kind_0_ = 0x83;
+    packet.payloadKind_4_0_ = 1;
+    CopyFieldMonsterPlacement_ov017_021c90f8(&packet.payload_6_.unknown1_0_, &placement);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

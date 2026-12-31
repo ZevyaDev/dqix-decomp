@@ -9,29 +9,29 @@ struct Struct_020d6d18 {
 };
 
 struct Struct_020d6d18_2 {
-    Struct_020d6d18 unknown_0_[12];
-    int unknown_a20_;
-    short unknown_a24_;
-    short unknown_a26_;
-    SafeAllocator unknown_a28_;
+    Struct_020d6d18 slots_0_[12];
+    int pEffects_a20_;
+    short usedMask_a24_;
+    short visibleMask_a26_;
+    SafeAllocator allocator_a28_;
     unsigned char unknown_a3c_;
     unsigned char unknown_a3d_;
     float unknown_a40_;
     float unknown_a44_;
 };
 
-// USA: func_020d6d18
-extern "C" ARM void func_020d6d18(Struct_020d6d18_2* arg0) {
-    for (int var0 = 0; var0 < 12; var0++) {
-        ResetEffectSlot_02059cc8((unsigned char*)&arg0->unknown_0_[var0]);
-        arg0->unknown_0_[var0].unknown_d4_ = 0;
+// USA: InitCombatantSlots_020d6d18
+extern "C" ARM void InitCombatantSlots_020d6d18(Struct_020d6d18_2* combatantSlots) {
+    for (int i = 0; i < 12; i++) {
+        ResetEffectSlot_02059cc8((unsigned char*)&combatantSlots->slots_0_[i]);
+        combatantSlots->slots_0_[i].unknown_d4_ = 0;
     }
-    arg0->unknown_a28_.ResetAllocatorPointer();
-    arg0->unknown_a20_ = 0;
-    arg0->unknown_a24_ = 0;
-    arg0->unknown_a26_ = 0;
-    arg0->unknown_a3c_ = 0;
-    arg0->unknown_a3d_ = 0;
-    arg0->unknown_a40_ = 1.0f;
-    arg0->unknown_a44_ = -0.2f;
+    combatantSlots->allocator_a28_.ResetAllocatorPointer();
+    combatantSlots->pEffects_a20_ = 0;
+    combatantSlots->usedMask_a24_ = 0;
+    combatantSlots->visibleMask_a26_ = 0;
+    combatantSlots->unknown_a3c_ = 0;
+    combatantSlots->unknown_a3d_ = 0;
+    combatantSlots->unknown_a40_ = 1.0f;
+    combatantSlots->unknown_a44_ = -0.2f;
 }

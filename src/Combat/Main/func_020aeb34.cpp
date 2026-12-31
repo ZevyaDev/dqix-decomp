@@ -26,7 +26,7 @@ extern "C" struct NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438**);
 extern "C" struct Struct_02017a94* FindFirstBMDJEntry_0201b600(Struct_02017a94*, int, unsigned short);
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2*, int);
-extern "C" void func_02040648(unsigned int*);
+extern "C" void ResumeNPCMovement_02040648(unsigned int*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 int IsMainBrightnessTransitionActive(struct GameResources*);
 int GetMainBrightnessTransitionState(struct GameResources*);
@@ -58,7 +58,7 @@ extern "C" ARM void func_020aeb34(void) {
     for (var4 = 0; var4 < 4; var4++) {
         var1[var4] = GetNPCByIndex_0203dce4(var0, var2->circlingNpcIndices_444a_[var4]);
         if (var1[var4] == NULL) return;
-        func_02040648((unsigned int*)var1[var4]);
+        ResumeNPCMovement_02040648((unsigned int*)var1[var4]);
     }
 
     if (IsQueueEmpty_02046b08((void**)var5) == 0 && IsMainBrightnessTransitionActive(var2) == 0 &&

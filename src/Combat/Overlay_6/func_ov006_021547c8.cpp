@@ -93,7 +93,7 @@ struct Struct_ov006_02154614 {
     short ingredientId_12b8_;
     signed char itemCategory_12ba_;
     unsigned char ingredientCount_12bb_;
-    unsigned char unknown_12bc_;
+    unsigned char alchemiracleEffectStep_12bc_;
     unsigned char unknown_12bd_;
 };
 
@@ -101,7 +101,7 @@ extern "C" void ReleaseItemInfoPanel_ov023_021dc354(Struct_ov006_02154614_2* pan
 extern "C" void ResetItemSprites_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void ResetEffectLoader_020dbebc(void* effectLoader);
-extern "C" void func_ov006_02154614(Struct_ov006_02154614* arg0);
+extern "C" void InitKrakPotMainScreen_ov006_02154614(Struct_ov006_02154614* krakPotMainScreen);
 
 // USA: func_ov006_021547c8
 extern "C" ARM void func_ov006_021547c8(Struct_ov006_02154614* arg0) {
@@ -150,5 +150,5 @@ extern "C" ARM void func_ov006_021547c8(Struct_ov006_02154614* arg0) {
         arg0->itemPositionObject_4e8_.Destroy();
     }
     ResetEffectLoader_020dbebc(&arg0->unknown_12a0_);
-    func_ov006_02154614(arg0);
+    InitKrakPotMainScreen_ov006_02154614(arg0);
 }

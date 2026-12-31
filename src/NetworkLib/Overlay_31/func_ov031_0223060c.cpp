@@ -4,7 +4,7 @@ extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void EnableScrollBarInput_ov031_02235204(void);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int FastIntModulus(int arg0, int arg1);
-extern "C" void func_ov031_0222f9ec(void);
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec(void);
 extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120(void);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int thumbOffset);
 extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4(void);
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0223060c(int arg0) {
 
 	int var0 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
 	if (var0 == 0x17) {
-		func_ov031_0222f9ec();
+		DrawConnectionSettingsRows_ov031_0222f9ec();
 		return;
 	}
 	if (var0 > 0x17) {

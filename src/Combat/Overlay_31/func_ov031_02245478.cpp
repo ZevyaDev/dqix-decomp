@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int func_ov031_022119d0(int* arg0, int* arg1);
+extern "C" int GetNetworkError_ov031_022119d0(int* outErrorCode, int* outErrorCategory);
 
 struct Struct_02245528;
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528* wirelessSession, int sessionState);
@@ -19,7 +19,7 @@ struct Struct_02245478 {
 extern "C" ARM void EndWirelessSessionWithError_ov031_02245478(struct Struct_02245478* wirelessSession) {
 	int networkErrorCode;
 	int networkErrorCategory;
-	int networkErrorKind = func_ov031_022119d0(&networkErrorCode, &networkErrorCategory);
+	int networkErrorKind = GetNetworkError_ov031_022119d0(&networkErrorCode, &networkErrorCategory);
 	memset(wirelessSession->pBuffer_37c_, 0, wirelessSession->bufferSize_380_);
 	wirelessSession->errorCode_394_ = -networkErrorCode;
 	switch (networkErrorCategory) {

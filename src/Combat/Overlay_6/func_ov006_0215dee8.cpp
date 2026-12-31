@@ -156,15 +156,15 @@ extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu)
 extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" signed char UpdateKrakPotYesNoChoice_ov006_02159e50(KrakPotMenu_ov006_02157a60* menu);
 struct Struct_ov006_0215a33c;
-extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
+extern "C" void StartKrakPotItemDataLoad_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMenu_ov006_02157a60* menu, int isAlchemiracle);
 extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(KrakPotMenu_ov006_02157a60* menu, void* item);
 extern "C" unsigned char FinishKrakPotItemSpriteLoad_ov006_0215fecc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item);
-extern "C" int func_ov006_02153a78(void* arg0, int arg1);
+extern "C" int HasRecipeIngredientsForQuantity_ov006_02153a78(void* recipeBook, int quantity);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
-extern "C" void func_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
@@ -301,7 +301,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         {
             if (choice != 1)
                 return;
-            func_ov006_0215a33c((Struct_ov006_0215a33c*)menu, 0);
+            StartKrakPotItemDataLoad_ov006_0215a33c((Struct_ov006_0215a33c*)menu, 0);
             menu->step_390_++;
             return;
         }
@@ -352,7 +352,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
     }
     else if (menu->step_390_ == 7)
     {
-        if (func_ov006_02153a78(menu->unknown_74_, 2))
+        if (HasRecipeIngredientsForQuantity_ov006_02153a78(menu->unknown_74_, 2))
         {
             menu->messageId_37e_ = 6;
             menu->messageStep_392_ = 0;
@@ -368,7 +368,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
     else if (menu->step_390_ == 8)
     {
         SetMenuLayoutWindowPalette_02080c68(menu->unknown_14_, 9, 1);
-        func_ov006_0215f9e8(menu);
+        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(menu);
         menu->unknown_394_ |= 8;
         menu->touchRepeatTimer_393_ = 0;
         menu->step_390_++;

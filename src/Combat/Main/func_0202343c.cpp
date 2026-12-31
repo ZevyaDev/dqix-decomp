@@ -35,7 +35,7 @@ extern "C" int DrawTreasureMapInfo_020e0a78(void *display);
 extern "C" void func_020e0f74(void *arg0);
 extern "C" void UpdatePartyMemberPanels_02026f34(void *display);
 extern "C" void DrawMapDisplay_020235c8(Struct_0202343c_3 *subScreenDisplay);
-extern "C" void func_02027438(Struct_0202343c_4 *arg0);
+extern "C" void UpdateMinimapBGScroll_02027438(Struct_0202343c_4 *subScreenDisplay);
 
 struct SubScreenDisplay_0202343c_5 {
     unsigned char unknown_0_[IS_JPN ? 0x6b8 : 0x764];
@@ -91,7 +91,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
             subScreenDisplay->subScreenFadeInDelay_9c8_--;
             return;
         }
-        func_02027438(static_cast<Struct_0202343c_4 *>(display));
+        UpdateMinimapBGScroll_02027438(static_cast<Struct_0202343c_4 *>(display));
         SetSubBrightness(gameResources, 0, 25);
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 0;
     } else {

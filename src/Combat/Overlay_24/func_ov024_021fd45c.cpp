@@ -14,7 +14,7 @@ struct Struct_ov024_021fd45c_2 { char unknown_0_[0x14]; struct Struct_ov024_021f
 
 struct Struct_ov024_021fd45c_3 {
 	char unknown_0_[0x64c];
-	struct Struct_ov024_021fd45c_2* pAction_64c_;
+	struct Struct_ov024_021fd45c_2* pActionData_64c_;
 	char unknown_650_[0x668 - 0x64c - 4];
 	GameObject* pTarget_668_;
 };
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov024_021fd45c(struct Struct_ov024_021fd45c_3* arg0) {
 	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
 	if (!CanBePutToSleep_0208830c((unsigned char*)var0->currentStats_)) return;
 	if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) return;
-	float var1 = (float)arg0->pAction_64c_->unknown_14_.unknown_0_7_;
+	float var1 = (float)arg0->pActionData_64c_->unknown_14_.unknown_0_7_;
 	unsigned char var2 = *(unsigned char*)((char*)var0->currentStats_ + 0x47);
 	float var3 = var1 * ((float)var2 / 100.0f);
 	if (var3 > 100.0f) var3 = 100.0f;

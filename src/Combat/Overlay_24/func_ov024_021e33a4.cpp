@@ -33,7 +33,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplySleepStatus_ov024_021e33a4
-extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
+extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* actionData, int amount) {
     if (amount <= 0) return 0;
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
@@ -44,8 +44,8 @@ extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_0
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
         int isPartyAttacker;
         if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
-        if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
-        else chance = (float)action->enemyHitChance_14_0_;
+        if (isPartyAttacker) chance = (float)actionData->minHitChance_14_7_;
+        else chance = (float)actionData->enemyHitChance_14_0_;
         chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->sleepSusceptibility_47_ / 100.0f;
     }
     if ((float)roll >= chance) return 0;

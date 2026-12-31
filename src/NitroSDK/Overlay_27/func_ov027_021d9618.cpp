@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* func_020d49c4(int, int);
-extern "C" void func_ov027_021d9134(void*, int);
+extern "C" void HandleMultibootChildPacket_ov027_021d9134(void*, int);
 
 extern void* gMultibootParent_ov027_021e33ec;
 extern int gMultibootRequestedFileMask_ov027_021dd920;
@@ -30,7 +30,7 @@ extern "C" ARM void HandleMultibootChildPackets_ov027_021d9618(int receiveBuffer
         {
             unsigned short var4 = *(unsigned short*)childPacket;
             if (var4 != 0xffff && var4 != 0)
-                func_ov027_021d9134(childPacket, childId);
+                HandleMultibootChildPacket_ov027_021d9134(childPacket, childId);
         }
         childId++;
     } while (childId <= 15);

@@ -16,7 +16,7 @@ struct Struct_ov008_02186964 {
 
 struct Struct_ov008_02186964_2 {
     char unknown_0_[0x744];
-    unsigned char unknown_744_[8];
+    unsigned char entryIds_744_[8];
     unsigned char entryCount_74c_;
     char unknown_74d_[0x750 - 0x74d];
     Struct_ov008_02186964 keyMenuCursor_750_;
@@ -29,38 +29,38 @@ struct Struct_ov008_02186964_2 {
     unsigned char firstVisibleIndex_b29_;
 };
 
-// USA: func_ov008_02186964
-extern "C" ARM void func_ov008_02186964(Struct_ov008_02186964_2* arg0) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
-    var1 = 1;
-    var3 = var1;
-    var0 = var1;
-    var2 = 0;
-    if (arg0->state_b10_ == 3) {
-        var1 = 1;
-        var3 = arg0->entryCount_74c_;
-        var0 = var3;
-        for (int var4 = 0; var4 < var3; var4++) {
-            if (arg0->listId_b28_ == arg0->unknown_744_[var4]) {
-                var2 = var4;
+// USA: ConfigureBattleRecordsMenuCursor_ov008_02186964
+extern "C" ARM void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_02186964_2* battleRecords) {
+    int itemCount;
+    int columnAndPageCount;
+    int cursorIndex;
+    int rowCount;
+    columnAndPageCount = 1;
+    rowCount = columnAndPageCount;
+    itemCount = columnAndPageCount;
+    cursorIndex = 0;
+    if (battleRecords->state_b10_ == 3) {
+        columnAndPageCount = 1;
+        rowCount = battleRecords->entryCount_74c_;
+        itemCount = rowCount;
+        for (int i = 0; i < rowCount; i++) {
+            if (battleRecords->listId_b28_ == battleRecords->entryIds_744_[i]) {
+                cursorIndex = i;
                 break;
             }
         }
-        if (var3 > 6) {
-            arg0->flags_b18_ |= 0x10;
-            if (var2 > arg0->firstVisibleIndex_b29_ + 5) {
-                arg0->firstVisibleIndex_b29_ = var2 - 5;
-            } else if (var2 < arg0->firstVisibleIndex_b29_) {
-                arg0->firstVisibleIndex_b29_ = var2;
+        if (rowCount > 6) {
+            battleRecords->flags_b18_ |= 0x10;
+            if (cursorIndex > battleRecords->firstVisibleIndex_b29_ + 5) {
+                battleRecords->firstVisibleIndex_b29_ = cursorIndex - 5;
+            } else if (cursorIndex < battleRecords->firstVisibleIndex_b29_) {
+                battleRecords->firstVisibleIndex_b29_ = cursorIndex;
             }
         }
     }
-    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)&arg0->keyMenuCursor_750_);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->keyMenuCursor_750_, var1, var3, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&arg0->keyMenuCursor_750_, var0);
-    arg0->keyMenuCursor_750_.pageCount_4_ = var1;
-    SetMenuCursorIndex_0205bb04(&arg0->keyMenuCursor_750_, var2);
+    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)&battleRecords->keyMenuCursor_750_);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&battleRecords->keyMenuCursor_750_, columnAndPageCount, rowCount, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&battleRecords->keyMenuCursor_750_, itemCount);
+    battleRecords->keyMenuCursor_750_.pageCount_4_ = columnAndPageCount;
+    SetMenuCursorIndex_0205bb04(&battleRecords->keyMenuCursor_750_, cursorIndex);
 }

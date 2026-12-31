@@ -21,7 +21,7 @@ struct Struct_ov008_0218712c {
 };
 
 extern "C" {
-    void func_ov008_02187278(Struct_ov008_0218712c*, void*, int, void*);
+    void AppendPlayTimeText_ov008_02187278(Struct_ov008_0218712c*, void*, int, void*);
 #if defined(jpn)
     void OpenTextWindow_0205d304(void*, void*, int, int, bool, bool, void*);
 #else
@@ -42,7 +42,7 @@ extern "C" {
         battleRecords->isNextWindowTransparent_1e5_ = 1;
         battleRecords->isNextWindowFrameless_1e6_ = 1;
         memset(battleRecords->pTextBuffer_b8_, 0, LOW_REGION(0x800, 0x960));
-        func_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 0, clearRecords);
+        AppendPlayTimeText_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 0, clearRecords);
 #if defined(jpn)
         OpenTextWindow_0205d304(battleRecords->windowManager_130_, battleRecords->pTextBuffer_b8_, 0, 0, false, false, 0);
 #else
@@ -62,7 +62,7 @@ extern "C" {
         battleRecords->isNextWindowTransparent_1e5_ = 1;
         battleRecords->isNextWindowFrameless_1e6_ = 1;
         memset(battleRecords->pTextBuffer_b8_, 0, LOW_REGION(0x800, 0x960));
-        func_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 1, clearRecords);
+        AppendPlayTimeText_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 1, clearRecords);
 #if defined(jpn)
         OpenTextWindow_0205d304(battleRecords->windowManager_130_, battleRecords->pTextBuffer_b8_, 0, 0, false, false, 0);
 #else

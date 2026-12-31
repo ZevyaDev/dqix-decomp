@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov001_02157668(void* arg0);
+extern "C" void BuildEventCameraMotionPaths_ov001_02157668(void* cameraMotion);
 
 struct Struct_ov001_02157570 { int x_0_, y_4_, z_8_; };
 extern "C" void UpdateEventCameraMotion_ov001_02157890(char* cameraMotion, struct Struct_ov001_02157570* outOrbit, struct Struct_ov001_02157570* outTarget);
@@ -12,7 +12,7 @@ extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* arg0, struct S
 // USA: func_ov001_02158384
 extern "C" ARM int func_ov001_02158384(int arg0, char* arg1) {
     if (*(int*)(arg1 + 0x38) <= 0) {
-        func_ov001_02157668(arg1 + 0x15c);
+        BuildEventCameraMotionPaths_ov001_02157668(arg1 + 0x15c);
         *(int*)(arg1 + 0xa1c) = 1;
         *(int*)(arg1 + 0x38) = 1;
     }

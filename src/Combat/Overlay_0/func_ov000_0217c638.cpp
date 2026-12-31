@@ -19,7 +19,7 @@ extern "C" void CopyPartyCommandMenuOrder_ov000_02174da4(int, void*);
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" int func_ov000_0218155c(void*);
+extern "C" int CountWeaponTypeMenuRows_ov000_0218155c(void*);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void*, int);
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" void DisableTouchMenuCursor_0205cf10(void*);
@@ -132,7 +132,7 @@ extern "C" ARM void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_0217c
         break;
     case 6: {
         rowCount = 4;
-        int categoryCount = func_ov000_0218155c(battleUI);
+        int categoryCount = CountWeaponTypeMenuRows_ov000_0218155c(battleUI);
         itemCount = categoryCount;
         index = battleUI->cursorPositions_1d69_[5];
         if (categoryCount < 4) rowCount = categoryCount;

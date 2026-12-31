@@ -33,7 +33,7 @@ extern int data_020e70f4[][4][2];
 
 extern "C" {
 int CollectMinimapMarkers_020236dc(Struct_020236dc *markers, unsigned char *groupMarkerCounts, Vector3i *leaderPosition);
-void func_02023b5c(void *arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5);
+void DrawMinimapTreasureMarkers_02023b5c(void *subScreenDisplay, int originMapX, int originMapY, int screenX, int screenY, unsigned char isSideView);
 void DrawMinimapBattleMarkers_02023d84(void *subScreenDisplay, Struct_020236dc *markers, int markerCount, int originMapX, int originMapY, int screenX, int screenY,
                    int isSideView);
 void DrawFixedMinimap_02024e78(void *subScreenDisplay);

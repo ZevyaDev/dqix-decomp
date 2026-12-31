@@ -8,7 +8,7 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void*,void*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,unsigned long long,int);
 extern "C" void RecordEnemyDefeat_ov000_021554f4(void*,int,int,Struct_ov024_021da670_3*,int,int);
 struct Struct_02088f68;
-extern "C" void func_02088f68(Struct_02088f68*);
+extern "C" void SetLeftBattle_02088f68(Struct_02088f68*);
 extern "C" void SetInactive_02088474(void*,int,int);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
@@ -29,10 +29,10 @@ struct Struct_ov024_021da670_4 {unsigned short unknown_0_0_:2;unsigned short ina
 struct Struct_ov024_021da670_5 {char unknown_0_[0x22];Struct_ov024_021da670_4 statusFields_22_;};
 static inline unsigned char inline_ov017_021c6d50_4(Struct_ov024_021da670_5* arg0){ return arg0->statusFields_22_.enthrallKind_1_4_; }
 // USA: ApplyDefaultActionEffect_ov024_021da670
-extern "C" ARM void* ApplyDefaultActionEffect_ov024_021da670(Struct_ov024_021da670* actionRunner,int actorIndex,int targetIndex,Struct_ov024_021da670_3* action){
+extern "C" ARM void* ApplyDefaultActionEffect_ov024_021da670(Struct_ov024_021da670* actionRunner,int actorIndex,int targetIndex,Struct_ov024_021da670_3* actionData){
     GameObject* target=GetCombatantByID((int)actionRunner->pBattle_10_,targetIndex);
     if(!target)return 0;
-    unsigned short actionId=action->idWord_4_.id_0_0_;
+    unsigned short actionId=actionData->idWord_4_.id_0_0_;
     int messageId=0;
     union {struct{int unknown_0_;int unknown_4_;};unsigned long long unknown1_0_;} resultFlags;
     resultFlags.unknown_0_=0;resultFlags.unknown_4_=0;
@@ -46,9 +46,9 @@ extern "C" ARM void* ApplyDefaultActionEffect_ov024_021da670(Struct_ov024_021da6
     if(actionId==0xe1 || actionId==0x395){
         GameObject* fleeingCombatant=GetCombatantByID((int)actionRunner->pBattle_10_,actorIndex);
         if(fleeingCombatant){
-            RecordEnemyDefeat_ov000_021554f4(actionRunner->pBattle_10_,actorIndex,actorIndex,action,0,2);
+            RecordEnemyDefeat_ov000_021554f4(actionRunner->pBattle_10_,actorIndex,actorIndex,actionData,0,2);
             fleeingCombatant->currentStats_->primaryStats.currHP=0;
-            func_02088f68((Struct_02088f68*)fleeingCombatant->currentStats_);
+            SetLeftBattle_02088f68((Struct_02088f68*)fleeingCombatant->currentStats_);
         }
     }else if(actionId==0x384){
         SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,0x1a);

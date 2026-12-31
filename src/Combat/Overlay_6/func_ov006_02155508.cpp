@@ -15,7 +15,7 @@ struct Struct_ov006_02155508 {
     unsigned int recipeState_1c0_;
     unsigned char unknown_1c4_[0xad4 - 0x1c4];
     int loadTaskId_ad4_;
-    int backgroundLoadTaskId_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_[0xade - 0xadc];
     unsigned char itemInfoLoadStep_ade_;
     unsigned char backgroundLoadStep_adf_;
@@ -39,11 +39,11 @@ extern "C" ARM void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02155508* kr
     krakPotMainScreen->itemInfoLoadStep_ade_ = 0;
     krakPotMainScreen->flags_ae2_ &= ~2;
 
-    if (krakPotMainScreen->backgroundLoadTaskId_ad8_ >= 0) {
-        loader->RemoveTask(krakPotMainScreen->backgroundLoadTaskId_ad8_);
-        krakPotMainScreen->backgroundLoadTaskId_ad8_ = -1;
+    if (krakPotMainScreen->bgLoadTaskId_ad8_ >= 0) {
+        loader->RemoveTask(krakPotMainScreen->bgLoadTaskId_ad8_);
+        krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
     }
-    krakPotMainScreen->backgroundLoadTaskId_ad8_ = -1;
+    krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
 
     krakPotMainScreen->backgroundLoadStep_adf_ = 0;
     krakPotMainScreen->shownRecipe_1b4_ = 0;

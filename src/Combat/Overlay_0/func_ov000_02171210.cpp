@@ -44,12 +44,12 @@ struct Struct_ov000_02171210_2 {
 };
 
 // USA: StartPanelTargetSelection_ov000_02171210
-extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_02171210* action, struct Struct_ov000_02171210_2* panel) {
-    if (action->targetSide_9_0_ == 1) {
+extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_02171210* actionData, struct Struct_ov000_02171210_2* panel) {
+    if (actionData->targetSide_9_0_ == 1) {
         panel->enemyTargetSlot_1d_ = 0;
         panel->allyTargetRow_21_ = -1;
         panel->targetMemberIndex_2e_ = -1;
-        int enemyTargetScope = action->targetScope_17_4_;
+        int enemyTargetScope = actionData->targetScope_17_4_;
         if (enemyTargetScope == 3) {
             return 100;
         }
@@ -62,11 +62,11 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
         }
         panel->highlightPulseAngle_434_ = 0;
         return 0xe;
-    } else if (action->targetSide_9_0_ == 2) {
+    } else if (actionData->targetSide_9_0_ == 2) {
         GameState::GetInstance();
         panel->enemyTargetSlot_1d_ = -1;
         panel->allyTargetRow_21_ = 0;
-        int allyTargetScope = action->targetScope_17_4_;
+        int allyTargetScope = actionData->targetScope_17_4_;
         if (allyTargetScope == 6) {
             GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
             if (member != NULL) {
@@ -103,7 +103,7 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
             }
             return 0x14;
         case 1:
-            if ((action->id_4_0_ == 0xb9 || action->id_4_0_ == 0xb6) && data_ov000_02184288.pBattleUI_8_ != NULL) {
+            if ((actionData->id_4_0_ == 0xb9 || actionData->id_4_0_ == 0xb6) && data_ov000_02184288.pBattleUI_8_ != NULL) {
                 if (data_ov000_02183ff0 == 1 || livingPanelCount == 1 || shownPanelCount == 1) {
                     return 0x1e;
                 }

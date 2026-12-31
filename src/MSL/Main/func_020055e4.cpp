@@ -36,7 +36,7 @@ extern "C" ARM unsigned long ParseIntegerMagnitude_020055e4(int numberBase, int 
                                            int* outParsedLength, int* outIsNegative, int* arg6) {
     int state = Enum_020055e4_1;
     int characterCount = 0;
-    int var2 = 0;
+    int blankCount = 0;
     unsigned long value = 0;
     unsigned long maxValueBeforeMultiply = 0;
     int character;
@@ -57,7 +57,7 @@ extern "C" ARM unsigned long ParseIntegerMagnitude_020055e4(int numberBase, int 
                 if (inline_020055e4_3(character)) {
                     character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
                     characterCount--;
-                    var2++;
+                    blankCount++;
                     break;
                 }
 
@@ -148,7 +148,7 @@ extern "C" ARM unsigned long ParseIntegerMagnitude_020055e4(int numberBase, int 
         *outParsedLength = 0;
     } else {
         characterCount--;
-        *outParsedLength = characterCount + var2;
+        *outParsedLength = characterCount + blankCount;
     }
 
     readOrPutBackCharacter(stringReader, character, 1);

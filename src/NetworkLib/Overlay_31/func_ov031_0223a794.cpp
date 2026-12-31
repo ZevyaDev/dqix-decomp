@@ -5,9 +5,9 @@ extern unsigned char* gSettingsTransfer_ov031_02290d20;
 extern "C" int StartSettingsTransfer_ov031_0223a718(void);
 extern "C" void func_ov031_0223ab6c(void);
 extern "C" int func_ov031_0223ac14(void);
-extern "C" void func_ov031_0223ac38(void);
+extern "C" void UpdateSettingsTransferDownloadPlay_ov031_0223ac38(void);
 extern "C" void func_ov031_0223adf0(void);
-extern "C" void func_ov031_0223ae1c(void);
+extern "C" void UpdateSettingsTransferExchange_ov031_0223ae1c(void);
 extern "C" void func_ov031_0223aff8(void);
 extern "C" int func_ov031_0223b010(void);
 extern "C" void StopMultibootParent_ov027_021dcd20(void);
@@ -51,11 +51,11 @@ extern "C" ARM void UpdateSettingsTransfer_ov031_0223a794(void) {
 		break;
 	case 4:
 		(*(int*)(gSettingsTransfer_ov031_02290d20 + 0xa98))++;
-		func_ov031_0223ac38();
+		UpdateSettingsTransferDownloadPlay_ov031_0223ac38();
 		break;
 	case 5:
 	case 6:
-		func_ov031_0223ac38();
+		UpdateSettingsTransferDownloadPlay_ov031_0223ac38();
 		break;
 	case 7:
 		func_ov031_0223adf0();
@@ -63,7 +63,7 @@ extern "C" ARM void UpdateSettingsTransfer_ov031_0223a794(void) {
 	case 8:
 	case 9:
 	case 10:
-		func_ov031_0223ae1c();
+		UpdateSettingsTransferExchange_ov031_0223ae1c();
 		break;
 	case 11:
 		func_ov031_0223aff8();

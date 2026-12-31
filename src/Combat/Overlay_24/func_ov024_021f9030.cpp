@@ -94,7 +94,7 @@ struct Struct_ov024_021f9030_2 {
     int candidateCount_174_;
     struct Struct_ov024_021f9030 candidates_178_[0x134];
     struct Struct_ov024_021f9030* unknown_648_;
-    struct Struct_ov024_021f9030_7* pAction_64c_;
+    struct Struct_ov024_021f9030_7* pActionData_64c_;
     int mpCost_650_;
 };
 
@@ -111,7 +111,7 @@ extern "C" Struct_ov024_021f9030_4* GetBattleCommand_02053dc0(Struct_02053dc0* p
 extern "C" Struct_ov024_021f9030_7* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(Struct_ov024_021f9030_5* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void PrepareTacticAI_ov024_021f7478(Struct_ov024_021f9030_2* tacticAI);
-extern "C" int CanUseTacticAction_ov024_021f8874(Struct_ov024_021f9030_2* tacticAI, Struct_ov024_021f9030_7* action, GameObject* member, int* mpCost);
+extern "C" int CanUseTacticAction_ov024_021f8874(Struct_ov024_021f9030_2* tacticAI, Struct_ov024_021f9030_7* actionData, GameObject* member, int* mpCost);
 extern "C" void EstimateActionDamage_ov024_021fa7ec(Struct_ov024_021f9030_2* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
                                     int* outChainEnemyIndex, float givenAverageDamage, float givenMinimumDamage, int actionDamageData,
                                     GameObject* enemy, int enemyIndex);
@@ -219,8 +219,8 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
 skipRevive:
     if (var6[1] && arg0->enemyCount_9c_ <= 1 && (var12 || var13 || var14)) {
         GameObject* var26 = arg0->enemies_7c_[0];
-        arg0->pAction_64c_ = FindActionData_02079e2c((char*)var3, 0x45);
-        arg0->mpCost_650_ = arg0->pAction_64c_->unknown_8_0_;
+        arg0->pActionData_64c_ = FindActionData_02079e2c((char*)var3, 0x45);
+        arg0->mpCost_650_ = arg0->pActionData_64c_->unknown_8_0_;
         float var27;
         float var28;
         float var29;

@@ -3,7 +3,7 @@
 struct Struct_020a1180_2 {
     unsigned int unknown_0_;
     unsigned int pText_4_;
-    unsigned int unknown_8_;
+    unsigned int pNext_8_;
 };
 
 struct Struct_020a1568 {
@@ -26,6 +26,6 @@ extern "C" ARM void AppendAccoladeEntry_020a1568(struct Struct_020a1568* table, 
     slot = &table->pEntries_0_[count];
     slot->unknown_0_ = entry->unknown_0_;
     slot->pText_4_ = entry->pText_4_;
-    slot->unknown_8_ = entry->unknown_8_;
+    slot->pNext_8_ = entry->pNext_8_;
     table->count_6_++;
 }

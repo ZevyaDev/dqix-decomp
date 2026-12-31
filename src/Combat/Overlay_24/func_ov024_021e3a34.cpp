@@ -37,13 +37,13 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplyParalysisStatus_ov024_021e3a34
-extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
+extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* actionData, int amount) {
     if (amount <= 0) return 0;
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
-    if (action->id_4_0_ == 0x52) {
+    if (actionData->id_4_0_ == 0x52) {
         if (!HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 9, 0)) return 0;
-    } else if (action->id_4_0_ == 0x58) {
+    } else if (actionData->id_4_0_ == 0x58) {
         if (!HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1)
             && ((Struct_ov024_021e2bd0_4*)target->currentStats_)->paralysisSusceptibility_4e_ == 0) return 0;
     } else if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->paralysisSusceptibility_4e_ == 0) return 0;
@@ -53,10 +53,10 @@ extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov0
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
         int isPartyAttacker;
         if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
-        if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
-        else chance = (float)action->enemyHitChance_14_0_;
+        if (isPartyAttacker) chance = (float)actionData->minHitChance_14_7_;
+        else chance = (float)actionData->enemyHitChance_14_0_;
         chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->paralysisSusceptibility_4e_ / 100.0f;
-        switch (action->id_4_0_) {
+        switch (actionData->id_4_0_) {
         case 0x52:
             chance = 25.0f;
             break;

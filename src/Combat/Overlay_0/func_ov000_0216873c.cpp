@@ -45,7 +45,7 @@ extern "C" void ClearBattleActionTables_02079f9c(char* actionTables);
 struct Struct_020d6f0c;
 struct Struct_020d6d18_2;
 extern "C" void DestroyCombatantSlotsAllocator_020d6f0c(struct Struct_020d6f0c* combatantSlots);
-extern "C" void func_020d6d18(struct Struct_020d6d18_2* arg0);
+extern "C" void InitCombatantSlots_020d6d18(struct Struct_020d6d18_2* combatantSlots);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId);
 extern "C" void CreateResourceAllocators_ov017_021a05a8(GameResources* gameResources);
@@ -120,7 +120,7 @@ extern "C" ARM void UnloadBattleResources_ov000_0216873c(struct Struct_ov000_021
     ((SPRSprite*)(&battleScene->otherCursorSprite_5688_))->Release();
     if (battleScene->pCombatantSlots_ea4_ != 0) {
         DestroyCombatantSlotsAllocator_020d6f0c((struct Struct_020d6f0c*)battleScene->pCombatantSlots_ea4_);
-        func_020d6d18(battleScene->pCombatantSlots_ea4_);
+        InitCombatantSlots_020d6d18(battleScene->pCombatantSlots_ea4_);
         battleScene->pCombatantSlots_ea4_ = 0;
     }
     void* effectManager = GetEffectManager_02057924();

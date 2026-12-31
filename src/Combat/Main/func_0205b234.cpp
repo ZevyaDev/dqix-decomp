@@ -6,7 +6,7 @@ struct Canvas_0205b234_2 { unsigned char* pCharacterData_0_; Struct_020424e4* pR
 
 #if defined(jpn)
 extern "C" FontGlyph_020420e8* FindGlyphForFontSize_02042a50(unsigned char fontSize, const char* character);
-extern "C" void func_0205b36c(Canvas_0205b234_2* arg0, FontGlyph_020420e8* arg1, short arg2, short arg3, int arg4, int arg5);
+extern "C" void DrawCanvasGlyph_0205b36c(Canvas_0205b234_2* canvas, FontGlyph_020420e8* glyph, short x, short y, int colorOrFontSize, int fontOrColor);
 
 // JPN: DrawCanvasText_0205b234 (fixed-width Shift-JIS text)
 extern "C" ARM void DrawCanvasText_0205b234(Canvas_0205b234_2* canvas, short x, short y, const char* text, unsigned char arg4, int arg5) {
@@ -14,7 +14,7 @@ extern "C" ARM void DrawCanvasText_0205b234(Canvas_0205b234_2* canvas, short x, 
     unsigned char glyphSize = arg4;
     while (*text != 0) {
         FontGlyph_020420e8* glyph = FindGlyphForFontSize_02042a50(glyphSize, text);
-        if (glyph != 0) func_0205b36c(canvas, glyph, x, y, glyphSize & 0xff, arg5);
+        if (glyph != 0) DrawCanvasGlyph_0205b36c(canvas, glyph, x, y, glyphSize & 0xff, arg5);
         unsigned char firstByte = *text;
         if ((firstByte >= 0x81 && firstByte <= 0x9f) || (firstByte >= 0xe0 && firstByte <= 0xea)) text++;
         text++;
@@ -26,7 +26,7 @@ extern "C" int GetFontDefaultWidth_02042648(int);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
 extern "C" int GetFontKerning_020425e4(int, int, int);
 extern "C" FontGlyph_020420e8* GetFontGlyph_020425b4(int glyphIndex, int font);
-extern "C" void func_0205b36c(Canvas_0205b234_2* arg0, FontGlyph_020420e8* arg1, short arg2, short arg3, unsigned char arg4, unsigned char arg5);
+extern "C" void DrawCanvasGlyph_0205b36c(Canvas_0205b234_2* canvas, FontGlyph_020420e8* glyph, short x, short y, unsigned char colorOrFontSize, unsigned char fontOrColor);
 
 // USA: DrawCanvasText_0205b234
 extern "C" ARM int DrawCanvasText_0205b234(Canvas_0205b234_2* canvas, short x, short y, const char* text, unsigned char arg4, unsigned char arg5) {
@@ -45,7 +45,7 @@ extern "C" ARM int DrawCanvasText_0205b234(Canvas_0205b234_2* canvas, short x, s
         int codeLength = 1;
         if (glyphIndex != 0xff) {
             FontGlyph_020420e8* glyph = GetFontGlyph_020425b4(glyphIndex, arg5);
-            func_0205b36c(canvas, glyph, glyphX, y, arg4, arg5);
+            DrawCanvasGlyph_0205b36c(canvas, glyph, glyphX, y, arg4, arg5);
             advance = glyph->width_4_ + 1;
             codeLength = glyph->codeLength_5_0_;
         }

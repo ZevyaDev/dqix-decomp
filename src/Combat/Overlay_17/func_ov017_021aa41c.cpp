@@ -6,7 +6,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" int GetStorySubStep_02010804(char* gameState);
 void SetBrightness(GameResources*, int, int);
-extern "C" void func_ov017_0219bcac(unsigned char arg0);
+extern "C" void SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char isQuestersRestLevelApplied);
 extern "C" void SetStoryChapter_02010774(char* gameState, int chapter);
 extern "C" void SetStoryStep_020107a8(char* gameState, int step);
 extern "C" void SetStorySubStep_020107dc(char* gameState, int subStep);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov017_021aa41c(Struct_ov017_021aa41c* arg0) {
     int var3 = GetStoryStep_020107d0(var1);
     int var4 = GetStorySubStep_02010804(var1);
     if (var2 * 10000 + var3 * 100 + var4 != arg0->storyChapter_8_ * 10000 + arg0->unknown_a_ * 100 + arg0->unknown_c_) {
-        func_ov017_0219bcac(0);
+        SetZoneEntryToCurrentPlace_ov017_0219bcac(0);
     } else {
         GameResources* var5 = GetGameResources();
         SetBrightness(var5, 0, 30);

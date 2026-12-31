@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02039760
-extern "C" ARM int func_02039760(void* arg0) {
+// USA: GetEncounterBlockState_02039760
+extern "C" ARM int GetEncounterBlockState_02039760(void* partyMember) {
 #if defined(jpn)
-    return *(int*)((char*)arg0 + 0x258);
+    return *(int*)((char*)partyMember + 0x258);
 #else
-    return *(int*)((char*)arg0 + 0x264);
+    return *(int*)((char*)partyMember + 0x264);
 #endif
 }

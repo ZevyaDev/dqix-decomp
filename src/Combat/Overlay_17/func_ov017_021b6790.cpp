@@ -5,7 +5,7 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 
 struct Struct_ov017_021b65e0 {
-	unsigned char unknown_0_;
+	unsigned char type_0_;
 	char unknown_1_[0x8 - 0x1];
 	SafeAllocator allocator_8_;
 	char unknown_1c_[0x1c - 0x8 - sizeof(SafeAllocator)];
@@ -18,15 +18,15 @@ struct Struct_ov017_021b65e0 {
 	int pPattyMenu_24_;
 };
 
-// USA: func_ov017_021b6790
-extern "C" ARM void func_ov017_021b6790(Struct_ov017_021b65e0* arg0) {
-	ResetQueueNode_0204693c((QueueNode_0204693c*)arg0);
-	arg0->unknown_0_ = 0x17;
-	arg0->pPattyMenu_24_ = 0;
-	arg0->entryKind_1f_ = 0;
-	arg0->unknown1_1c_ = 0;
-	arg0->allocator_8_.ResetAllocatorPointer();
-	arg0->step_1d_ = 0;
-	arg0->unknown_1e_ = 0xff;
-	arg0->selectedMemberId_20_ = arg0->unknown_1e_ - 0x100;
+// USA: ResetPattyMenuTask_ov017_021b6790
+extern "C" ARM void ResetPattyMenuTask_ov017_021b6790(Struct_ov017_021b65e0* task) {
+	ResetQueueNode_0204693c((QueueNode_0204693c*)task);
+	task->type_0_ = 0x17;
+	task->pPattyMenu_24_ = 0;
+	task->entryKind_1f_ = 0;
+	task->unknown1_1c_ = 0;
+	task->allocator_8_.ResetAllocatorPointer();
+	task->step_1d_ = 0;
+	task->unknown_1e_ = 0xff;
+	task->selectedMemberId_20_ = task->unknown_1e_ - 0x100;
 }

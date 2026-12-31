@@ -99,7 +99,7 @@ extern "C" int func_ov031_02212c84(void*, int, int);
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" void func_ov023_021f6158(void*);
-extern "C" int func_ov031_02212184();
+extern "C" int AdvanceNetworkConnectionClosing_ov031_02212184();
 extern "C" void EndWirelessSessionWithError_ov031_02245478(Struct_02245528*);
 
 // USA: RunDQVCDownload_ov031_02244050
@@ -243,7 +243,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
         if (data_ov031_02291e04.hasRequestFailed_24_ == 1) wirelessSession->sessionStep_35_ = 8;
         return;
     case 9:
-        if (data_ov031_02291e04.isServiceClosed_1c_ && func_ov031_02212184()) EndWirelessSessionWithError_ov031_02245478(wirelessSession);
+        if (data_ov031_02291e04.isServiceClosed_1c_ && AdvanceNetworkConnectionClosing_ov031_02212184()) EndWirelessSessionWithError_ov031_02245478(wirelessSession);
         return;
     case 8:
         wirelessSession->sessionStep_35_ = 7;

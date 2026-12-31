@@ -22,7 +22,7 @@ struct Struct_ov015_02190acc
 };
 
 extern "C" void DrawFormattedScreenText_020290e8(int x, int y, const char* format, ...);
-extern "C" int func_ov015_02190c2c(Struct_ov015_02190acc* arg0);
+extern "C" int IsViewerCharacterSubPage_ov015_02190c2c(Struct_ov015_02190acc* scene);
 
 extern char data_ov015_021942a2[];
 extern char gSelectHelpLabel_ov015_021942ae[];
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
         DrawFormattedScreenText_020290e8(0x91, 0x42, gStopHelpLabel_ov015_021942f6);
         return;
     }
-    if (arg0->unknown_1a4_ == 0x22 || func_ov015_02190c2c(arg0))
+    if (arg0->unknown_1a4_ == 0x22 || IsViewerCharacterSubPage_ov015_02190c2c(arg0))
     {
         if (arg0->unknown_30_->unknown_48_ == 0)
             DrawFormattedScreenText_020290e8(0x91, 0x26, gBattleHelpLabel_ov015_02194302);

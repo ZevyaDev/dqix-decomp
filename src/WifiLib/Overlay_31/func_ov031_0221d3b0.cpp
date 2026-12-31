@@ -2,31 +2,31 @@
 
 extern "C" int CheckAndDecryptAOSSPacket_ov031_0221d6a8(Struct_ov031_0221d3b0*);
 
-// USA: func_ov031_0221d3b0
-extern "C" THUMB int func_ov031_0221d3b0(int arg0, Struct_ov031_0221d3b0_2* arg1, int* arg2, Struct_ov031_0221d3b0_3* arg3) {
-    Struct_ov031_0221d3b0* var0 = &arg1->payload_c_;
-    if (SwapBytes16_ov031_0221e638(var0->unknown_0_) < 1) {
-        (*arg2)++;
-        return arg0;
+// USA: ProcessAOSSReply_ov031_0221d3b0
+extern "C" THUMB int ProcessAOSSReply_ov031_0221d3b0(int stage, Struct_ov031_0221d3b0_2* packet, int* messageFailureCount, Struct_ov031_0221d3b0_3* messageIds) {
+    Struct_ov031_0221d3b0* header = &packet->payload_c_;
+    if (SwapBytes16_ov031_0221e638(header->unknown_0_) < 1) {
+        (*messageFailureCount)++;
+        return stage;
     }
-    if (var0->unknown_f_ != 0x11) {
-        (*arg2)++;
-        return arg0;
+    if (header->packetMark_f_ != 0x11) {
+        (*messageFailureCount)++;
+        return stage;
     }
-    if (CheckAndDecryptAOSSPacket_ov031_0221d6a8(&arg1->payload_c_) > 0) {
-        (*arg2)++;
-        return arg0;
+    if (CheckAndDecryptAOSSPacket_ov031_0221d6a8(&packet->payload_c_) > 0) {
+        (*messageFailureCount)++;
+        return stage;
     }
-    switch (SwapBytes16_ov031_0221e638(var0->messageType_6_)) {
+    switch (SwapBytes16_ov031_0221e638(header->messageType_6_)) {
     case 0x1010:
-        arg0 = func_ov031_0221d450(arg0, arg1, arg2, arg3);
+        stage = ProcessAOSSFirstReply_ov031_0221d450(stage, packet, messageFailureCount, messageIds);
         break;
     case 0x2010:
-        arg0 = func_ov031_0221d52c(arg0, arg1, arg2, arg3);
+        stage = func_ov031_0221d52c(stage, packet, messageFailureCount, messageIds);
         break;
     case 0x3010:
-        arg0 = func_ov031_0221d604(arg0, arg1, arg2, arg3);
+        stage = func_ov031_0221d604(stage, packet, messageFailureCount, messageIds);
         break;
     }
-    return arg0;
+    return stage;
 }

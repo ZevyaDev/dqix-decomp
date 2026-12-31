@@ -110,7 +110,7 @@ extern "C" int IsGuestNPCId_02098268(int questersRest, int npcId);
 extern "C" Struct_ov017_021b8e8c GetNPCPosition_020406f8(struct NPC_0203de84_2* outPosition);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" int FindNPCIndexById_0203dfdc(void* npcManager, int id);
-extern "C" int func_02040a90(struct Struct_02040a90* arg0);
+extern "C" int GetNPCFacingAfterTurn_02040a90(struct Struct_02040a90* npc);
 extern "C" int GetNPCData_02040528(int* npc);
 extern "C" void SetNPCSpriteTalkAnimation_0203cedc(struct Struct_0203ca24* sprite, int isPlaying, int isReturning);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
@@ -210,7 +210,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         Struct_ov017_021b8e8c npcPosition = GetNPCPosition_020406f8((NPC_0203de84_2*)npc);
         SetFacing_02033834((Struct_02033834_2*)currentLeader, fix32ReduceAngle0To2Pi(fix32_Atan2(npcPosition.x_0_ - leaderPosition.x_0_, npcPosition.z_8_ - leaderPosition.z_8_)));
         *(int*)(messageWindow + Enum_ov017_021b8e8c_6200) = FindNPCIndexById_0203dfdc(npcManager, talkTask->pNPCData_114_->npcId_0_);
-        *(int*)(messageWindow + Enum_ov017_021b8e8c_6200 + 4) = func_02040a90((Struct_02040a90*)npc);
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_6200 + 4) = GetNPCFacingAfterTurn_02040a90((Struct_02040a90*)npc);
         char* npcData = (char*)GetNPCData_02040528((int*)npc);
         if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
             npc->pSprite_14_ != NULL) {

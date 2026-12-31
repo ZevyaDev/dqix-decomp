@@ -20,10 +20,10 @@ extern char* gMultibootParent_ov027_021e33ec;
 
 extern "C" ARM void func_ov027_021d9d5c(int arg0);
 extern "C" ARM int func_ov027_021da8d4(void* arg0, void* arg1, unsigned int arg2, void* arg3);
-extern "C" void* func_ov027_021dd638(void* arg0, void* arg1);
+extern "C" void* WriteMultibootPacketHeader_ov027_021dd638(void* packetHeader, void* packet);
 extern "C" ARM int func_ov027_021dd180(void* arg0, unsigned int arg1, void* arg2, unsigned int arg3);
 extern "C" ARM int func_ov027_021dd3e0(void* arg0);
-extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" ARM void QueueMultibootWorkerJob_ov027_021dd3f8(void* jobToQueue, unsigned int jobFunction, unsigned int finishFunction, unsigned int requestedPriority);
 extern "C" ARM void func_020c9be0(void);
 extern "C" int SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void* packet);
 
@@ -90,7 +90,7 @@ extern "C" ARM int SendMultibootFileBlock_ov027_021d9940(void) {
     packetHeader.fileIndex_2_ = headerFileIndex;
     headerFileIndex = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
     packetHeader.blockNumber_4_ = *(unsigned short*)(gMultibootParent_ov027_021e33ec + headerFileIndex * 0x5d4 + 0x1d48);
-    void* packetBody = func_ov027_021dd638(&packetHeader, gMultibootParent_ov027_021e33ec);
+    void* packetBody = WriteMultibootPacketHeader_ov027_021dd638(&packetHeader, gMultibootParent_ov027_021e33ec);
 
     unsigned char romAreaIndex = block.romAreaIndex_c_;
     unsigned char sourceFileIndex = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
@@ -131,7 +131,7 @@ extern "C" ARM int SendMultibootFileBlock_ov027_021d9940(void) {
         rangeToReplace->romOffset_0_ = romOffset & ~0x1f;
         *(void**)(readJob + 0x10) = rangeToReplace;
         *(void**)(readJob + 0x14) = segmentCache;
-        func_ov027_021dd3f8(readJob, (unsigned int)&func_ov027_021d989c, 0, 4);
+        QueueMultibootWorkerJob_ov027_021dd3f8(readJob, (unsigned int)&func_ov027_021d989c, 0, 4);
         goto fail;
     fail:
         return 0x15;

@@ -14,7 +14,7 @@
 
 struct Struct_02016e14_2 { unsigned char resourceId_0_; unsigned char bmdjId_1_; };
 
-struct Struct_02016e14_3 { char unknown_0_[0xc]; unsigned char unknown_c_0_ : 4; unsigned char unknown_c_4_ : 4; };
+struct Struct_02016e14_3 { char unknown_0_[0xc]; unsigned char zoneType_c_0_ : 4; unsigned char unknown_c_4_ : 4; };
 
 struct Struct_02016e14_4 { short contentKind_0_; short unknown_2_; Model3D* pContent_4_; };
 
@@ -22,21 +22,21 @@ struct Struct_02016e14_5 { short unknown_0_; short resourceId_2_; short unknown_
 
 struct Struct_02016e14_6 {
     char unknown_0_[0x8];
-    struct Struct_02016e14_3* unknown_8_;
+    struct Struct_02016e14_3* pMapListEntry_8_;
 #if defined(jpn)
     char unknown_c_[0x852 - 0xc];
 #else
     char unknown1_c_[0x832 - 0xc];
 #endif
-    unsigned char unknown_832_;
-    unsigned char unknown_833_;
+    unsigned char isTimeOfDayChanged_832_;
+    unsigned char isVisibilityUpdateForced_833_;
 #if defined(jpn)
     char unknown_854_[0x281c - 0x854];
 #else
     char unknown_834_[0x27dc - 0x834];
 #endif
-    struct Struct_02016e14_2 unknown_27dc_[0x20];
-    unsigned char unknown_281c_;
+    struct Struct_02016e14_2 drawnEntries_27dc_[0x20];
+    unsigned char drawnEntryCount_281c_;
 };
 
 struct Struct_02016e14 {
@@ -62,22 +62,22 @@ struct Struct_02016e14 {
 extern "C" void func_02016d8c(void* arg0);
 extern "C" void Mat3x3_WriteRotationY(Matrix3x3* arg0, int arg1, int arg2);
 
-// USA: func_02016e14
-extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, struct Struct_02016e14* arg2, int arg3) {
+// USA: DrawBMDJEntryTree_02016e14
+extern "C" ARM void DrawBMDJEntryTree_02016e14(struct Struct_02016e14_6* zone, void* bmdj, struct Struct_02016e14* entry, int isParentSkipped) {
     GameState::GetInstance();
-    LightingManager* var0 = LightingManager::GetInstance();
-    struct Struct_02016e14_4* var1 = arg2->pResource_24_;
-    struct Struct_02016e14_5* var2 = arg2->pPlacement_20_;
-    int var3 = var0->timeOfDayIndex_;
+    LightingManager* lightingManager = LightingManager::GetInstance();
+    struct Struct_02016e14_4* entryResource = entry->pResource_24_;
+    struct Struct_02016e14_5* placement = entry->pPlacement_20_;
+    int timeOfDayIndex = lightingManager->timeOfDayIndex_;
 
-    if ((arg0->unknown_832_ != 0 || arg0->unknown_833_ != 0) && arg0->unknown_8_ != NULL) {
-        unsigned int var4 = arg0->unknown_8_->unknown_c_0_;
-        if (var4 == 0 || var4 == 7 || arg0->unknown_833_ != 0) {
-            if (!(var2->visibilityFlags_6_ & 0x10)) {
-                if (var2->visibilityFlags_6_ & (1 << var3)) {
-                    arg2->flags_2_ &= ~4;
+    if ((zone->isTimeOfDayChanged_832_ != 0 || zone->isVisibilityUpdateForced_833_ != 0) && zone->pMapListEntry_8_ != NULL) {
+        unsigned int zoneType = zone->pMapListEntry_8_->zoneType_c_0_;
+        if (zoneType == 0 || zoneType == 7 || zone->isVisibilityUpdateForced_833_ != 0) {
+            if (!(placement->visibilityFlags_6_ & 0x10)) {
+                if (placement->visibilityFlags_6_ & (1 << timeOfDayIndex)) {
+                    entry->flags_2_ &= ~4;
                 } else {
-                    arg2->flags_2_ |= 4;
+                    entry->flags_2_ |= 4;
                 }
             }
         }
@@ -85,69 +85,69 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
 
     GXFIFO_DIFFUSE_AMBIENT = 0x7fff7fff;
 
-    Model3D* var5 = NULL;
-    Object3D* var6 = NULL;
-    int var7 = 0;
-    if (arg3 == 0 && !(arg2->flags_2_ & 4) && var1 != NULL) {
-        if (var1->contentKind_0_ == 0) {
-            var5 = var1->pContent_4_;
-        } else if (var1->contentKind_0_ == 2) {
-            var6 = arg2->pObject3D_54_;
-            if (var6 != NULL) {
-                var5 = var6->pModel_;
+    Model3D* model = NULL;
+    Object3D* object3D = NULL;
+    int isEntrySkipped = 0;
+    if (isParentSkipped == 0 && !(entry->flags_2_ & 4) && entryResource != NULL) {
+        if (entryResource->contentKind_0_ == 0) {
+            model = entryResource->pContent_4_;
+        } else if (entryResource->contentKind_0_ == 2) {
+            object3D = entry->pObject3D_54_;
+            if (object3D != NULL) {
+                model = object3D->pModel_;
             }
         }
     }
 
-    if (var5 != NULL) {
-        Nitro3DRenderConfig::SetObjectPosition(&arg2->position_8_);
+    if (model != NULL) {
+        Nitro3DRenderConfig::SetObjectPosition(&entry->position_8_);
 
-        int var8 = arg2->rotation_6_;
-        if (arg2->currentRotation_38_ != 0) {
-            var8 = fix32ReduceAngle0To2Pi(var8 + arg2->currentRotation_38_);
+        int rotationY = entry->rotation_6_;
+        if (entry->currentRotation_38_ != 0) {
+            rotationY = fix32ReduceAngle0To2Pi(rotationY + entry->currentRotation_38_);
         }
-        fix32_t var9 = fix32cos(var8);
-        fix32_t var10 = fix32sin(var8);
-        Matrix3x3 var11;
-        Mat3x3_WriteRotationY(&var11, var10, var9);
-        func_02016d8c(&var11);
+        fix32_t cosine = fix32cos(rotationY);
+        fix32_t sine = fix32sin(rotationY);
+        Matrix3x3 rotation;
+        Mat3x3_WriteRotationY(&rotation, sine, cosine);
+        func_02016d8c(&rotation);
 
-        Vector3i var12;
-        var12.x = arg2->scale_14_.x;
-        var12.y = arg2->scale_14_.y;
-        var12.z = arg2->scale_14_.z;
-        Nitro3DRenderConfig::SetObjectScale(&var12);
+        Vector3i scale;
+        scale.x = entry->scale_14_.x;
+        scale.y = entry->scale_14_.y;
+        scale.z = entry->scale_14_.z;
+        Nitro3DRenderConfig::SetObjectScale(&scale);
 
-        if ((arg2->flags_2_ & 8) || arg2->unknown_4_7_ != 0) {
-            var5->SetAlpha(arg2->alpha_4_0_);
+        if ((entry->flags_2_ & 8) || entry->unknown_4_7_ != 0) {
+            model->SetAlpha(entry->alpha_4_0_);
         }
 
-        if (var5->rawInternalModel_ != NULL) {
-            LightingManager* var13 = LightingManager::GetInstance();
-            var13->ApplyAmbientColorToModel(var5->rawInternalModel_);
+        if (model->rawInternalModel_ != NULL) {
+            LightingManager* ambientLightingManager = LightingManager::GetInstance();
+            ambientLightingManager->ApplyAmbientColorToModel(model->rawInternalModel_);
 
-            int var14 = 0;
-            if (var1->contentKind_0_ == 0) {
+            int isDrawn = 0;
+            if (entryResource->contentKind_0_ == 0) {
                 Nitro3DRenderConfig::SubmitToFifo();
-                var14 = var5->Draw(true);
-            } else if (var1->contentKind_0_ == 2) {
-                var6->AdvanceEffects();
-                var14 = var6->DrawSimple(true);
+                isDrawn = model->Draw(true);
+            } else if (entryResource->contentKind_0_ == 2) {
+                object3D->AdvanceEffects();
+                isDrawn = object3D->DrawSimple(true);
             }
 
-            if (var14) {
-                arg0->unknown_27dc_[arg0->unknown_281c_].resourceId_0_ = (unsigned char)var2->resourceId_2_;
-                arg0->unknown_27dc_[arg0->unknown_281c_].bmdjId_1_ = (unsigned char)*(int*)arg1;
-                arg0->unknown_281c_++;
+            if (isDrawn) {
+                zone->drawnEntries_27dc_[zone->drawnEntryCount_281c_].resourceId_0_ = (unsigned char)placement->resourceId_2_;
+                zone->drawnEntries_27dc_[zone->drawnEntryCount_281c_].bmdjId_1_ = (unsigned char)*(int*)bmdj;
+                zone->drawnEntryCount_281c_++;
             }
         }
     } else {
-        var7 = 1;
+        isEntrySkipped = 1;
     }
-    if (arg2->pFirstChild_2c_ != NULL) {
-        func_02016e14(arg0, arg1, arg2->pFirstChild_2c_, var7);
+    if (entry->pFirstChild_2c_ != NULL) {
+        DrawBMDJEntryTree_02016e14(zone, bmdj, entry->pFirstChild_2c_, isEntrySkipped);
     }
-    if (arg2->pNextSibling_30_ != NULL) {
-        func_02016e14(arg0, arg1, arg2->pNextSibling_30_, arg3);
+    if (entry->pNextSibling_30_ != NULL) {
+        DrawBMDJEntryTree_02016e14(zone, bmdj, entry->pNextSibling_30_, isParentSkipped);
     }
 }

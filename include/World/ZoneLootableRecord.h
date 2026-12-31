@@ -23,7 +23,7 @@ struct Struct_02012fa4
     unsigned short alpha_82_;
     unsigned char unknown_84_0_ : 1;
     unsigned char unknown_84_1_ : 1;
-    unsigned char unknown_84_2_ : 1;
+    unsigned char isStagedFromAllocator_84_2_ : 1;
     unsigned char unknown_84_3_ : 5;
 };
 

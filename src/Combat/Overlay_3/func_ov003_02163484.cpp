@@ -69,7 +69,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" Struct_ov003_0216253c * GetPattyMemberByIndex_ov003_02160bd0(void*, int);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
 extern "C" void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_02154af4_3 *);
@@ -150,7 +150,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
             pattyMenu->step_4a4_ = 0;
         }
     } else if (step == 2) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     } else if (step == 3) {
         int confirmAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);
@@ -183,7 +183,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
         pattyMenu->state_4a3_  = 1;
         pattyMenu->step_4a4_ = 0;
     } else if (step == 100) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = 0x65;
     } else if (step == 101) {
         int partWithAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);

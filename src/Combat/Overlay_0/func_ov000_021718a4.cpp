@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* FindPanelActionData_ov000_02170cf8(char* panel, int actionId);
-extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* actionData, void* panel);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void ExpandInflectionTags_020e4864(int text, void* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);

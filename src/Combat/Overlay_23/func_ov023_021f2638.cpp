@@ -12,7 +12,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" int func_ov023_021f4438(void* arg0);
+extern "C" int HasBattleLoot_ov023_021f4438(void* battleScene);
 struct StringList_02072a68_2;
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 struct MessageWindow_020465c0;
@@ -43,7 +43,7 @@ extern "C" ARM int UpdateBattleEndGoldPhase_ov023_021f2638(unsigned char* battle
     if (var5 == 0) {
         if (*(int*)(battleScene + 0x5958) != 0) {
             char var6[0x100];
-            int var7 = func_ov023_021f4438(battleScene);
+            int var7 = HasBattleLoot_ov023_021f4438(battleScene);
             char* var8 = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + 0x5af4), 0x10);
             sprintf(var6, var8, *(int*)(battleScene + 0x5958));
             int var9 = 0;
@@ -69,7 +69,7 @@ extern "C" ARM int UpdateBattleEndGoldPhase_ov023_021f2638(unsigned char* battle
     } else if (var5 == 2) {
         ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var1);
         if (*(unsigned char*)(battleScene + 0x5af0) != 0 || *(int*)(battleScene + 0x7014) != 0) {
-            int var11 = func_ov023_021f4438(battleScene);
+            int var11 = HasBattleLoot_ov023_021f4438(battleScene);
             if (var11 != 0) return 0xd;
             *(int*)(battleScene + 0x7014) = 0;
         }
@@ -105,7 +105,7 @@ extern "C" ARM int UpdateBattleEndGoldPhase_ov023_021f2638(unsigned char* battle
             }
             messageWindow[0x30] = battleMemberCount;
             messageWindow[0x31] = livingMemberCount;
-            int hasLoot = func_ov023_021f4438(battleScene);
+            int hasLoot = HasBattleLoot_ov023_021f4438(battleScene);
             char* goldMessage = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + 0x5904), 0x10);
             sprintf(text, goldMessage);
             SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, *(int*)(battleScene + 0x5768));
@@ -132,7 +132,7 @@ extern "C" ARM int UpdateBattleEndGoldPhase_ov023_021f2638(unsigned char* battle
     } else if (state == 2) {
         ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)phaseState);
         if (*(unsigned char*)(battleScene + 0x5900) != 0 || *(int*)(battleScene + 0x6e24) != 0) {
-            int hasCollectableLoot = func_ov023_021f4438(battleScene);
+            int hasCollectableLoot = HasBattleLoot_ov023_021f4438(battleScene);
             if (hasCollectableLoot != 0) return 0xd;
             *(int*)(battleScene + 0x6e24) = 0;
         }

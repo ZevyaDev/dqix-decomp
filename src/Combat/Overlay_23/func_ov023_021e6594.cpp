@@ -33,40 +33,40 @@ struct Struct_ov023_021e6594_2 {
     int vocation_950_;
 };
 
-// USA: func_ov023_021e6594
-extern "C" ARM void func_ov023_021e6594(char* arg0) {
+// USA: SetProfilePageDefaultTexts_ov023_021e6594
+extern "C" ARM void SetProfilePageDefaultTexts_ov023_021e6594(char* profileMenu) {
 #if defined(jpn)
  enum {Enum_ov023_021e6594_22172=0x543c, Enum_ov023_021e6594_4924=0x1314, Enum_ov023_021e6594_336=0x144, Enum_ov023_021e6594_5120=0x1458, Enum_ov023_021e6594_5184=0x1498};
 #else
  enum {Enum_ov023_021e6594_22172=0x569c, Enum_ov023_021e6594_4924=0x133c, Enum_ov023_021e6594_336=0x150, Enum_ov023_021e6594_5120=0x1400, Enum_ov023_021e6594_5184=0x1440};
 #endif
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov023_021e6594* var1 = (struct Struct_ov023_021e6594*)((char*)var0 + Enum_ov023_021e6594_22172);
-    if (!var1->isTitleSet_3_5_) {
-        void* var2;
-        if (GetStoryChapter_0201079c((char*)var0) == 1) {
-            var2 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), 0x50e9);
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov023_021e6594* profile = (struct Struct_ov023_021e6594*)((char*)gameState + Enum_ov023_021e6594_22172);
+    if (!profile->isTitleSet_3_5_) {
+        void* titleName;
+        if (GetStoryChapter_0201079c((char*)gameState) == 1) {
+            titleName = FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov023_021e6594_4924), 0x50e9);
         } else {
             func_0202ae18();
-            GameObject* var3 = var0->GetProtagonist();
-            struct Struct_ov023_021e6594_2* var4 = *(struct Struct_ov023_021e6594_2**)((char*)var3 + Enum_ov023_021e6594_336);
+            GameObject* protagonist = gameState->GetProtagonist();
+            struct Struct_ov023_021e6594_2* memberData = *(struct Struct_ov023_021e6594_2**)((char*)protagonist + Enum_ov023_021e6594_336);
 #if defined(jpn)
-            int var5 = var4->vocation_950_ + 0x50dc;
+            int titleStringId = memberData->vocation_950_ + 0x50dc;
 #else
-            int var5 = 0x50dc;
-            if (var4->gender_49c_0_ == 1) var5 += 0x32;
-            var5 += var4->vocation_950_;
+            int titleStringId = 0x50dc;
+            if (memberData->gender_49c_0_ == 1) titleStringId += 0x32;
+            titleStringId += memberData->vocation_950_;
 #endif
 
-            var2 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), (short)var5);
+            titleName = FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov023_021e6594_4924), (short)titleStringId);
         }
-        memset(arg0 + Enum_ov023_021e6594_5120, 0, 0x40);
-        int var6 = strlen((char*)var2);
-        memcpy(arg0 + Enum_ov023_021e6594_5120, (char*)var2, var6);
+        memset(profileMenu + Enum_ov023_021e6594_5120, 0, 0x40);
+        int titleLength = strlen((char*)titleName);
+        memcpy(profileMenu + Enum_ov023_021e6594_5120, (char*)titleName, titleLength);
     }
-    if (var1->locationId_5_1_ != 0x12c) return;
-    memset(arg0 + Enum_ov023_021e6594_5184, 0, 0x40);
-    void* var7 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), 0x283c);
-    int var8 = strlen((char*)var7);
-    memcpy(arg0 + Enum_ov023_021e6594_5184, (char*)var7, var8);
+    if (profile->locationId_5_1_ != 0x12c) return;
+    memset(profileMenu + Enum_ov023_021e6594_5184, 0, 0x40);
+    void* locationName = FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov023_021e6594_4924), 0x283c);
+    int locationLength = strlen((char*)locationName);
+    memcpy(profileMenu + Enum_ov023_021e6594_5184, (char*)locationName, locationLength);
 }

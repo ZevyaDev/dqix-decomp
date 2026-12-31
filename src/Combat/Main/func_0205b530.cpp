@@ -11,8 +11,8 @@ extern "C" ARM void func_0205b530(Struct_0205b530* arg0, unsigned char* arg1, sh
     if (!arg1) return;
     Struct_0203bebc* var17 = GetFontSetForFontSize_020429bc(arg4);
     if (!var17) return;
-    unsigned char var18 = var17->unknown_2_;
-    unsigned char var19 = var17->unknown_3_;
+    unsigned char var18 = var17->glyphWidth_2_;
+    unsigned char var19 = var17->glyphHeight_3_;
 #else
 extern "C" ARM void func_0205b530(Struct_0205b530* arg0, unsigned char* arg1, short arg2, short arg3) {
     if (!arg1) return;

@@ -6,7 +6,7 @@ extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_0
 extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
 extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
-extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" int UpdateCompanionCreationInput_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* menu);
 #if defined(jpn)
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
     {
         if (!(arg0->flags_d9c_ & 1) && !(arg0->flags_d9c_ & 8))
             arg0->flags_d9c_ |= 1;
-        int var2 = func_ov009_02188ee8(arg0);
+        int var2 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
         int var3 = 0;
         if (var2 == -2)
         {

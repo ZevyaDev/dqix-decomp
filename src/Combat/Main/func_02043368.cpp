@@ -6,8 +6,8 @@
 #include "Graphics/OBJSpriteSet.h"
 #include "Resource/PAC.h"
 
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
@@ -17,7 +17,7 @@ extern char gTopMenuSpriteFileName_020f0093;
 
 struct SpriteSet_02043368_3 {
     char unknown_0_[0x3c];
-    struct SpriteAnimationList_02043368* pSpriteList_3c_;
+    struct SpriteList_02043368* pSpriteList_3c_;
     void* pMetatiles_40_;
     char unknown_44_[8];
     unsigned short metatileCount_4c_;
@@ -35,7 +35,7 @@ struct MessageWindow_02043368_4 {
     SafeAllocator* pSpriteAllocator_2d4_;
     struct SpriteSet_02043368_3* pSpriteSet_2d8_;
     char* pMetatiles_2dc_;
-    struct SpriteAnimationList_02043368* pSpriteList_2e0_;
+    struct SpriteList_02043368* pSpriteList_2e0_;
     unsigned short cursorSpriteId_2e4_;
     char unknown_2e6_[1];
     unsigned char spriteLoadState_2e7_;
@@ -72,12 +72,12 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
         window->pSpriteAllocator_2d4_->Reset();
         window->pSpriteSet_2d8_ = (struct SpriteSet_02043368_3*)window->pSpriteAllocator_2d4_->Allocate(0x54);
         window->pMetatiles_2dc_ = (char*)window->pSpriteAllocator_2d4_->Allocate(0xf0);
-        window->pSpriteList_2e0_ = (struct SpriteAnimationList_02043368*)window->pSpriteAllocator_2d4_->Allocate(8);
+        window->pSpriteList_2e0_ = (struct SpriteList_02043368*)window->pSpriteAllocator_2d4_->Allocate(8);
 
         if (window->pSpriteSet_2d8_ != 0 && window->pMetatiles_2dc_ != 0 && window->pSpriteList_2e0_ != 0) {
             ((OBJSpriteSet*)((char*)window->pSpriteSet_2d8_))->Reset();
             for (unsigned short i = 0; i < 6; i++) {
-                ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(window->pMetatiles_2dc_ + i * 0x28)))->Reset();
+                ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(window->pMetatiles_2dc_ + i * 0x28)))->Reset();
             }
             ((OBJSpriteSet::List*)(window->pSpriteList_2e0_))->Reset();
             window->pSpriteSet_2d8_->isSubScreen_50_ = 0;

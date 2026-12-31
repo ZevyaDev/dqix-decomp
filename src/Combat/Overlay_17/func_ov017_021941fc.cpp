@@ -137,7 +137,7 @@ struct Struct_02061c04_10 {
     short doneFlagOffset_6_;
     unsigned char unknown_8_;
     unsigned short alternateZoneId_a_;
-    signed char targetPlayerIndex_c_;
+    signed char recipientIndex_c_;
     unsigned char unknown_d_;
     float dayTimer_10_;
 };
@@ -197,7 +197,7 @@ extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalF
 extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
-extern "C" void func_ov017_02195250(void* arg0, void* arg1);
+extern "C" void QueueJoinRequest_ov017_02195250(void* gameResources, void* joiningPlayer);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021cc198(unsigned char arg0, int arg1);
@@ -217,7 +217,7 @@ extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f
 extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResources, int playerIndex, int isJoinCleared);
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
-extern "C" int func_02053ed0(void* arg0);
+extern "C" int GetPartyMemberFieldAbsence_02053ed0(void* member);
 extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" int fix32_Divide(int arg0, int arg1);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
@@ -278,7 +278,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         eventRequest.unknown_8_ = 0;
         eventRequest.alternateZoneId_a_ = 0;
         eventRequest.dayTimer_10_ = 0.0f;
-        eventRequest.targetPlayerIndex_c_ = -1;
+        eventRequest.recipientIndex_c_ = -1;
         eventRequest.eventId_2_ = *(unsigned short*)(gameResources + Enum_ov017_021941fc_17408 + Enum_ov017_021941fc_172);
         SendEventRequest_ov017_021cd6d8(&eventRequest);
         *(unsigned short*)(gameResources + Enum_ov017_021941fc_17408 + Enum_ov017_021941fc_172) = 0;
@@ -357,7 +357,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             int ownPartyCount = GetOwnPartyOrder_02011494((char*)gameState, ownPartyOrder);
             if (ownPartyCount + joinRequest[1] > 4) isJoinAccepted = 0;
             if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 3) != 0) {
-                func_ov017_02195250(gameResources, joinRequest);
+                QueueJoinRequest_ov017_02195250(gameResources, joinRequest);
                 isJoinAccepted = 0;
             }
             if (IsLocalWirelessPlayerConnected_0202bd34(wireless, joinRequest[0]) == 0) isJoinAccepted = 0;
@@ -476,7 +476,7 @@ dispatched:
             *(Vector3i*)position = *(Vector3i const*)&gSkyZoneSentPosition_ov017_021d63e4;
             *(Vector3i*)rotation = *(Vector3i const*)&gSkyZoneSentRotation_ov017_021d63fc;
             motion = 0;
-        } else if (func_02053ed0(currentLeader) == 0) {
+        } else if (GetPartyMemberFieldAbsence_02053ed0(currentLeader) == 0) {
             *(Vector3i*)position = *(Vector3i const*)(&currentLeader->obj3D_.position_.x);
             *(Vector3i*)rotation = *(Vector3i const*)(&currentLeader->obj3D_.rotation_.x);
             if (IsInPitfall_0203402c((struct Struct_0203402c*)currentLeader) != 0) {
@@ -488,7 +488,7 @@ dispatched:
         } else {
             *(Vector3i*)position = *(Vector3i const*)((int*)((char*)currentLeader + Enum_ov017_021941fc_352));
             *(Vector3i*)rotation = *(Vector3i const*)((int*)((char*)currentLeader + Enum_ov017_021941fc_364));
-            if (func_02053ed0(currentLeader) == 1) {
+            if (GetPartyMemberFieldAbsence_02053ed0(currentLeader) == 1) {
                 motion = 2;
             } else {
                 motion = isLeaderPosition;

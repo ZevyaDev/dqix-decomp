@@ -9,32 +9,32 @@
 struct Struct_ov006_02159108 {
 	unsigned char unknown_0_[R(0x40, 0x48)];
 	short** pItemIds_48_;
-	unsigned char** unknown_4c_;
+	unsigned char** pItemCounts_4c_;
 	unsigned short* pEntryCounts_50_;
 	unsigned char unknown_54_[0x372 - R(0x4c, 0x54)];
 	unsigned short unknown_372_[3];
 	short ingredientIds_378_[3];
 	unsigned char unknown_37e_[0x38c - 0x37e];
-	unsigned char unknown_38c_[3];
+	unsigned char ingredientCounts_38c_[3];
 };
 
-// USA: func_ov006_02159108
-extern "C" ARM void func_ov006_02159108(struct Struct_ov006_02159108* arg0, int arg1, int arg2, int arg3) {
-	short* var0 = arg0->pItemIds_48_[arg1];
-	unsigned char* var1 = arg0->unknown_4c_[arg1];
-	unsigned short var2 = arg0->pEntryCounts_50_[arg1];
-	unsigned short var3;
-	unsigned char var4;
-	for (var3 = 0; var3 < var2; var3++) {
-		if (arg2 == var0[var3]) {
-			var1[var3] -= arg3;
+// USA: AddKrakPotChosenIngredient_ov006_02159108
+extern "C" ARM void AddKrakPotChosenIngredient_ov006_02159108(struct Struct_ov006_02159108* menu, int ingredientCategory, int ingredientId, int quantity) {
+	short* itemIds = menu->pItemIds_48_[ingredientCategory];
+	unsigned char* heldCounts = menu->pItemCounts_4c_[ingredientCategory];
+	unsigned short entryCount = menu->pEntryCounts_50_[ingredientCategory];
+	unsigned short i;
+	unsigned char j;
+	for (i = 0; i < entryCount; i++) {
+		if (ingredientId == itemIds[i]) {
+			heldCounts[i] -= quantity;
 		}
 	}
-	for (var4 = 0; var4 < 3; var4++) {
-		if (arg0->ingredientIds_378_[var4] <= 0) {
-			arg0->unknown_372_[var4] = arg1;
-			arg0->ingredientIds_378_[var4] = arg2;
-			arg0->unknown_38c_[var4] = arg3;
+	for (j = 0; j < 3; j++) {
+		if (menu->ingredientIds_378_[j] <= 0) {
+			menu->unknown_372_[j] = ingredientCategory;
+			menu->ingredientIds_378_[j] = ingredientId;
+			menu->ingredientCounts_38c_[j] = quantity;
 			return;
 		}
 	}

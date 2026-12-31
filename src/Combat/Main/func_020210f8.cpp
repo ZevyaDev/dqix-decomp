@@ -7,13 +7,13 @@ struct Struct_02020fc4;
 struct Struct_02020fc4_2;
 
 extern "C" void InitBGImage_0203bb1c(Struct_02020fc4 *image);
-extern "C" void func_0203bb3c(Struct_02020fc4_2 *arg0, char *arg1, SafeAllocator *arg2, int arg3,
-                                          unsigned short arg4);
+extern "C" void LoadBGImage_0203bb3c(Struct_02020fc4_2 *image, char *fileData, SafeAllocator *allocator, int isSubScreen,
+                                          unsigned short bgIndex);
 
 struct Struct_020210f8 {
     int unknown_0_;
     char *pName_4_;
-    char unknown_8_[0x1c];
+    char bgImage_8_[0x1c];
 };
 
 struct Struct_020210f8_2 {
@@ -60,23 +60,23 @@ struct Struct_020211b0_2 {
     Struct_020211b0 shipMapPositions_aa2_[32];
 };
 
-// USA: func_020210f8
-extern "C" ARM void func_020210f8(char *arg0, int *arg1, SafeAllocator *arg2) {
-    if (arg1 == NULL) return;
+// USA: LoadMinimapImages_020210f8
+extern "C" ARM void LoadMinimapImages_020210f8(char *subScreenDisplay, int *loadTaskIds, SafeAllocator *allocator) {
+    if (loadTaskIds == NULL) return;
 
-    Struct_020210f8_2 *var0 = reinterpret_cast<Struct_020210f8_2 *>(arg0);
-    BackgroundLoader *var1               = BackgroundLoader::GetInstance();
-    void *var2                         = NULL;
-    unsigned int var3                = 0;
-    var0->floorMapFirstTile_70_                       = var0->fillByte_74_ + 1;
+    Struct_020210f8_2 *subScreenDisplayView = reinterpret_cast<Struct_020210f8_2 *>(subScreenDisplay);
+    BackgroundLoader *loader               = BackgroundLoader::GetInstance();
+    void *fileData                         = NULL;
+    unsigned int length                = 0;
+    subScreenDisplayView->floorMapFirstTile_70_                       = subScreenDisplayView->fillByte_74_ + 1;
 
-    for (int var4 = 0; var4 < var0->imageCount_24_; var4++) {
-        var1->GetLoadedFileByID(arg1[var4], &var2, &var3);
-        InitBGImage_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(var0->pImages_20_[var4].unknown_8_));
-        func_0203bb3c(reinterpret_cast<Struct_02020fc4_2 *>(var0->pImages_20_[var4].unknown_8_),
-                                             static_cast<char *>(var2), arg2, 1, 0);
-        BackgroundLoader::GetInstance()->RemoveTask(arg1[var4]);
-        arg1[var4] = -1;
+    for (int i = 0; i < subScreenDisplayView->imageCount_24_; i++) {
+        loader->GetLoadedFileByID(loadTaskIds[i], &fileData, &length);
+        InitBGImage_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(subScreenDisplayView->pImages_20_[i].bgImage_8_));
+        LoadBGImage_0203bb3c(reinterpret_cast<Struct_02020fc4_2 *>(subScreenDisplayView->pImages_20_[i].bgImage_8_),
+                                             static_cast<char *>(fileData), allocator, 1, 0);
+        BackgroundLoader::GetInstance()->RemoveTask(loadTaskIds[i]);
+        loadTaskIds[i] = -1;
     }
 }
 

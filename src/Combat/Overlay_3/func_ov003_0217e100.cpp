@@ -21,10 +21,10 @@ extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2;
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 
 // USA: func_ov003_0217e100
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov003_0217e100(void* arg0) {
     short var8 = (short)var7 - var5 * 6;
     short var9 = (short)((int)var8 * 13 + var6);
 
-    SpriteAnimationList_0205a254* var10 = *(SpriteAnimationList_0205a254**)((char*)arg0 + Enum_ov003_0217e100_120);
+    SpriteList_0205a254* var10 = *(SpriteList_0205a254**)((char*)arg0 + Enum_ov003_0217e100_120);
     if (var10 == NULL) return;
 
     ((OBJSpriteSet::List*)(var10))->PlaySpriteAnimation(0);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov003_0217e100(void* arg0) {
     }
 
     int var12 = (int)var0->GetTickCount();
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var10))->UpdateAll(var12);
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)var10))->UpdateAll(var12);
 
     var11 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
     if (var11 != NULL) {

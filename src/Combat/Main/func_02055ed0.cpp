@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02055ed0_3;
-extern "C" void func_02058c88(struct Struct_02055ed0_3* arg0);
+extern "C" void ResetBeffParticle_02058c88(struct Struct_02055ed0_3* particle);
 
 struct Struct_02055ed0 {
     char unknown_0_[0x2c];
@@ -38,7 +38,7 @@ extern "C" ARM struct Struct_02055ed0* GetFreeBeffParticle_02055ed0(struct Struc
         if (newParticle == 0) {
             isAllocated = 0;
         } else {
-            func_02058c88((struct Struct_02055ed0_3*)newParticle);
+            ResetBeffParticle_02058c88((struct Struct_02055ed0_3*)newParticle);
             newParticle->pNext_148_ = 0;
             isAllocated = 1;
         }
@@ -46,7 +46,7 @@ extern "C" ARM struct Struct_02055ed0* GetFreeBeffParticle_02055ed0(struct Struc
     if (!isAllocated) {
         return 0;
     }
-    func_02058c88((struct Struct_02055ed0_3*)newParticle);
+    ResetBeffParticle_02058c88((struct Struct_02055ed0_3*)newParticle);
     newParticle->pNext_148_ = 0;
     *link = newParticle;
     return newParticle;

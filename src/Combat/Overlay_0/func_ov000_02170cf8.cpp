@@ -26,9 +26,9 @@ extern "C" ARM void* FindPanelActionData_ov000_02170cf8(char* panel, int actionI
     if (actionTables == 0) {
         return 0;
     }
-    void* action = FindActionData_02079e2c((char*)actionTables, (short)actionId);
-    if (action != 0) {
-        return action;
+    void* actionData = FindActionData_02079e2c((char*)actionTables, (short)actionId);
+    if (actionData != 0) {
+        return actionData;
     }
     struct Struct_ov000_02170cf8** spells = (struct Struct_ov000_02170cf8**)(panel + REGION_OFFSET_0);
     for (unsigned short i = 0; i < 0x42; i++) {

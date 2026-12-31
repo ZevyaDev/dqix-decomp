@@ -39,7 +39,7 @@ typedef int (*Type_020de5fc)(ItemData_0201099c_9*);
 
 extern "C" int GetItemDataId_020de56c(void*);
 extern "C" ItemData_0201099c_9* BinarySearchItemTable_020de650(Struct_020de5b0_2* itemTable, int key, Type_020de5fc getKey);
-extern "C" int func_020df618(SafeAllocator*, void*, Struct_020def98*, void**, int, Struct_020def98*);
+extern "C" int CopyItemDataToTable_020df618(SafeAllocator*, void*, Struct_020def98*, void**, int, Struct_020def98*);
 extern "C" int func_020df6cc(void*, Struct_020def98_2*, int, Struct_020def98_2*);
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2* dst, ItemData_0208358c_2* src);
 extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
@@ -105,7 +105,7 @@ extern "C" ARM int FillItemTableByIds_020def98(SafeAllocator* allocator, Struct_
                 if (*precedingId == slotItemId) { isAlreadyCopied = 1; break; }
             }
             if (isAlreadyCopied) continue;
-            func_020df618(allocator, itemTable, (Struct_020def98*)item, &nextEquipRecord, (int)fileTable, (Struct_020def98*)fileItem);
+            CopyItemDataToTable_020df618(allocator, itemTable, (Struct_020def98*)item, &nextEquipRecord, (int)fileTable, (Struct_020def98*)fileItem);
         } else {
             func_020df6cc(itemTable, (Struct_020def98_2*)item, (int)fileTable, (Struct_020def98_2*)fileItem);
         }

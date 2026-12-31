@@ -2,7 +2,7 @@
 
 extern "C" int GetEnragedTarget_ov024_021edf00(int* targetSelector, int actorIndex, short* targetIndices);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
-extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
+extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 extern "C" int HasStanceOrMagicalEffect_ov024_021eda78(int* targetSelector, int combatantIndex);
 
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021febc4;

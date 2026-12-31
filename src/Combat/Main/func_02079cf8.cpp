@@ -53,7 +53,7 @@ extern "C" ARM void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* ar
 #if defined(jpn)
         DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, gBattleActionDataFileName_020f0e17);
 
-        func_02079a58(&arg0->unknown_c_, arg1, var1 + var0,
+        LoadActionTable_02079a58(&arg0->unknown_c_, arg1, var1 + var0,
             func_02079808, 0);
 #else
         GameState* var8 = GameState::GetInstance();
@@ -65,7 +65,7 @@ extern "C" ARM void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* ar
 
         DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, var9);
 
-        func_02079a58(&arg0->unknown_c_, arg1, var1 + var0,
+        LoadActionTable_02079a58(&arg0->unknown_c_, arg1, var1 + var0,
             func_02079808, 0, arg2);
 #endif
 

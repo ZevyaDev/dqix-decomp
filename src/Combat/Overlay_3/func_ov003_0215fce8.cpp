@@ -48,7 +48,7 @@ extern "C" void ClearJoinRecord_ov017_02195748(unsigned char *gameResources);
 extern "C" void ClearPartyBattleIds_ov017_02192594(unsigned char* gameResources);
 extern "C" void StopNoticeQueue_020939fc(unsigned char *noticeQueue);
 struct Struct_0205e854;
-extern "C" void *func_0205e854(Struct_0205e854 *arg0);
+extern "C" void *AcceptAllPacketKinds_0205e854(Struct_0205e854 *packetQueue);
 struct Struct_ov003_021549a8;
 extern "C" Struct_ov003_021549a8 *GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char *window);
@@ -98,7 +98,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
             ClearJoinRecord_ov017_02195748(gameResources);
             ClearPartyBattleIds_ov017_02192594(gameResources);
             StopNoticeQueue_020939fc((unsigned char *) noticeQueue);
-            func_0205e854((Struct_0205e854 *) packetQueue);
+            AcceptAllPacketKinds_0205e854((Struct_0205e854 *) packetQueue);
             ClearFlags00((GameResources*)gameResources, 0x40);
             gameResources[RG(0x42e3, 0x40c3)]               = 0;
             gameResources[RG(0x42e2, 0x40c2)]               = 0;

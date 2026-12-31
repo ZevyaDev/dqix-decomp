@@ -14,11 +14,11 @@ enum { Enum_ov003_0216ddfc_223 = 0xdf };
 #include "GameState/GameState.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2;
-extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
+extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(struct Struct_02000c9c_8*);
@@ -28,19 +28,19 @@ extern "C" int func_0200fb08(struct Struct_02000c9c_8*);
 extern "C" ARM void DrawInnReceptionSaveIcon_ov003_0216ddfc(char* reception) {
     GameState* gameState = GameState::GetInstance();
     if (*(unsigned char*)(reception + Enum_ov003_0216ddfc_5100) & 4) {
-        struct SpriteAnimationList_0205a254* spriteList = *(struct SpriteAnimationList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
+        struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
         if (spriteList != 0) {
             ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(1);
             struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
             if (sprite != 0) {
                 *(unsigned char*)((char*)sprite + 0x15) |= 8;
             }
-            ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
-            SetSpriteAnimationPosition_020e27ec(spriteList, 1, Enum_ov003_0216ddfc_223, 0x96);
+            ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
+            SetSpriteDrawPosition_020e27ec(spriteList, 1, Enum_ov003_0216ddfc_223, 0x96);
             ((OBJSpriteSet::List*)(spriteList))->SetSpriteOBJIndex(1, 0x10);
 #if !defined(jpn)
             if (func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance()) == 3) {
-                SetSpriteAnimationPosition_020e27ec(spriteList, 1, 0xd7, 0x96);
+                SetSpriteDrawPosition_020e27ec(spriteList, 1, 0xd7, 0x96);
             }
 #endif
         }
@@ -48,7 +48,7 @@ extern "C" ARM void DrawInnReceptionSaveIcon_ov003_0216ddfc(char* reception) {
         return;
     }
 
-    struct SpriteAnimationList_0205a254* spriteList = *(struct SpriteAnimationList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
+    struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
     if (spriteList == 0) return;
     struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
     if (sprite != 0) {

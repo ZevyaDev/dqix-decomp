@@ -28,7 +28,7 @@ struct Struct_ov000_02171458_3 {
     unsigned int unknown_9_0_ : 24;
 };
 
-extern "C" int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_02171458_3* action, void* panel);
+extern "C" int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_02171458_3* actionData, void* panel);
 extern "C" struct Struct_ov000_02171458_3* FindPanelActionData_ov000_02170cf8(void* panel, int actionId);
 extern "C" void* __clear(void* arg0, int arg1);
 #if !defined(jpn)
@@ -91,18 +91,18 @@ extern "C" ARM void ChoosePanelSpell_ov000_02171458(struct Struct_ov000_02171458
     commandState->actionId_1e_ = panel->spells_9c_[spellIndex]->id_4_0_;
     commandState->windowStackTop_10_++;
     commandState->windowStack_8_[commandState->windowStackTop_10_] = StartPanelTargetSelection_ov000_02171210(panel->spells_9c_[spellIndex], panel);
-    struct Struct_ov000_02171458_3* action = FindPanelActionData_ov000_02170cf8(panel, commandState->actionId_1e_);
-    if (action == NULL) {
+    struct Struct_ov000_02171458_3* actionData = FindPanelActionData_ov000_02170cf8(panel, commandState->actionId_1e_);
+    if (actionData == NULL) {
         return;
     }
 #if defined(jpn)
-    SetSpriteText_0203c108(&panel->commandText_50_, (char*)action->pName_0_);
+    SetSpriteText_0203c108(&panel->commandText_50_, (char*)actionData->pName_0_);
 #else
     char expandedName[0x80];
     __clear(expandedName, 0x80);
     char capitalizedName[0x80];
     __clear(capitalizedName, 0x80);
-    ExpandInflectionTags_020e4864(action->pName_0_, expandedName, 1, 0, 0, 0);
+    ExpandInflectionTags_020e4864(actionData->pName_0_, expandedName, 1, 0, 0, 0);
     CopyCapitalizedText_0206819c(expandedName, capitalizedName, 0);
     SetSpriteText_0203c108(&panel->commandText_50_, capitalizedName);
 #endif

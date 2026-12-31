@@ -50,7 +50,7 @@ struct Struct_ov003_0216512c {
 };
 
 extern "C" unsigned char* GetNoticeQueue_020936f8(void);
-extern "C" void func_ov003_021612c0(struct Struct_ov003_0216512c* arg0);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(struct Struct_ov003_0216512c* pattyMenu);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(struct Struct_ov003_0216512c* pattyMenu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void func_ov017_021cea8c(void);
@@ -62,7 +62,7 @@ extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void* pattyMenu, int
 extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
     unsigned char* var0 = GetNoticeQueue_020936f8();
     if (arg0->step_4a4_ == 0) {
-        func_ov003_021612c0(arg0);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(arg0);
         arg0->step_4a4_++;
     } else if (arg0->step_4a4_ == 1) {
         int var1 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);

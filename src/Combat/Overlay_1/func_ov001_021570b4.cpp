@@ -15,7 +15,7 @@ struct Struct_ov001_021570b4 {
     Struct_ov001_021570b4_2 segments_0_[16];
     int pointCount_380_;
     int segmentIndex_384_;
-    fix32_t unknown_388_;
+    fix32_t pathFrame_388_;
     fix32_t currentPoint_38c_[3];
     fix32_t distancePerFrame_398_;
 };
@@ -37,8 +37,8 @@ extern "C" ARM int func_ov001_021570b4(void *arg0) {
     Vector3fix var1;
     Vector3fix var2;
     do {
-        var0->unknown_388_ += 0x199;
-        if (var0->unknown_388_ >=
+        var0->pathFrame_388_ += 0x199;
+        if (var0->pathFrame_388_ >=
             (var0->segments_0_[var0->segmentIndex_384_].startFrame_0_ + var0->segments_0_[var0->segmentIndex_384_].duration_4_) << 12)
         {
             ++var0->segmentIndex_384_;
@@ -47,14 +47,14 @@ extern "C" ARM int func_ov001_021570b4(void *arg0) {
                     var0->currentPoint_38c_[var3] = var0->segments_0_[var0->pointCount_380_ - 1].startPoint_2c_[var3];
                 }
                 var0->segmentIndex_384_ = var0->pointCount_380_ - 1;
-                var0->unknown_388_ =
+                var0->pathFrame_388_ =
                     (var0->segments_0_[var0->segmentIndex_384_].startFrame_0_ + var0->segments_0_[var0->segmentIndex_384_].duration_4_ + 100)
                     << 12;
                 return 1;
             }
         }
 
-        fix32_t var4 = fix32_Divide(var0->unknown_388_ - (var0->segments_0_[var0->segmentIndex_384_].startFrame_0_ << 12),
+        fix32_t var4 = fix32_Divide(var0->pathFrame_388_ - (var0->segments_0_[var0->segmentIndex_384_].startFrame_0_ << 12),
                                         var0->segments_0_[var0->segmentIndex_384_].duration_4_ << 12);
         fix32_t var5  = inline_ov001_021570b4(var4, var4);
         fix32_t var6    = inline_ov001_021570b4(var5, var4);
@@ -80,41 +80,41 @@ extern "C" ARM int func_ov001_021570b4(void *arg0) {
     return 0;
 }
 
-// USA: func_ov001_021573c0
-extern "C" ARM int func_ov001_021573c0(void *arg0) {
-    int var0;
-    fix32_t var1;
-    fix32_t var2;
-    Struct_ov001_021570b4 *var3 = static_cast<Struct_ov001_021570b4 *>(arg0);
-    if (var3->pointCount_380_ <= 1) {
+// USA: AdvanceEventMotionPathOneFrame_ov001_021573c0
+extern "C" ARM int AdvanceEventMotionPathOneFrame_ov001_021573c0(void *pathToAdvance) {
+    int i;
+    fix32_t progressSquared;
+    fix32_t progressCubed;
+    Struct_ov001_021570b4 *motionPath = static_cast<Struct_ov001_021570b4 *>(pathToAdvance);
+    if (motionPath->pointCount_380_ <= 1) {
         return 1;
     }
 
-    var3->unknown_388_ += 0x1000;
-    if (var3->unknown_388_ >= (var3->segments_0_[var3->segmentIndex_384_].startFrame_0_ + var3->segments_0_[var3->segmentIndex_384_].duration_4_)
+    motionPath->pathFrame_388_ += 0x1000;
+    if (motionPath->pathFrame_388_ >= (motionPath->segments_0_[motionPath->segmentIndex_384_].startFrame_0_ + motionPath->segments_0_[motionPath->segmentIndex_384_].duration_4_)
                                  << 12)
     {
-        ++var3->segmentIndex_384_;
-        if (var3->segmentIndex_384_ >= var3->pointCount_380_) {
-            for (var0 = 0; var0 < 3; ++var0) {
-                var3->currentPoint_38c_[var0] = var3->segments_0_[var3->pointCount_380_ - 1].startPoint_2c_[var0];
+        ++motionPath->segmentIndex_384_;
+        if (motionPath->segmentIndex_384_ >= motionPath->pointCount_380_) {
+            for (i = 0; i < 3; ++i) {
+                motionPath->currentPoint_38c_[i] = motionPath->segments_0_[motionPath->pointCount_380_ - 1].startPoint_2c_[i];
             }
-            var3->segmentIndex_384_ = var3->pointCount_380_ - 1;
-            var3->unknown_388_ =
-                (var3->segments_0_[var3->segmentIndex_384_].startFrame_0_ + var3->segments_0_[var3->segmentIndex_384_].duration_4_ + 100) << 12;
+            motionPath->segmentIndex_384_ = motionPath->pointCount_380_ - 1;
+            motionPath->pathFrame_388_ =
+                (motionPath->segments_0_[motionPath->segmentIndex_384_].startFrame_0_ + motionPath->segments_0_[motionPath->segmentIndex_384_].duration_4_ + 100) << 12;
             return 1;
         }
     }
 
-    fix32_t var4 = fix32_Divide(var3->unknown_388_ - (var3->segments_0_[var3->segmentIndex_384_].startFrame_0_ << 12),
-                                    var3->segments_0_[var3->segmentIndex_384_].duration_4_ << 12);
-    var1          = inline_ov001_021570b4(var4, var4);
-    var2            = inline_ov001_021570b4(var1, var4);
-    for (var0 = 0; var0 < 3; ++var0) {
-        var3->currentPoint_38c_[var0] = inline_ov001_021570b4(var3->segments_0_[var3->segmentIndex_384_].cubicCoefficients_8_[var0], var2) +
-                               inline_ov001_021570b4(var3->segments_0_[var3->segmentIndex_384_].quadraticCoefficients_14_[var0], var1) +
-                               inline_ov001_021570b4(var3->segments_0_[var3->segmentIndex_384_].linearCoefficients_20_[var0], var4) +
-                               var3->segments_0_[var3->segmentIndex_384_].startPoint_2c_[var0];
+    fix32_t progress = fix32_Divide(motionPath->pathFrame_388_ - (motionPath->segments_0_[motionPath->segmentIndex_384_].startFrame_0_ << 12),
+                                    motionPath->segments_0_[motionPath->segmentIndex_384_].duration_4_ << 12);
+    progressSquared          = inline_ov001_021570b4(progress, progress);
+    progressCubed            = inline_ov001_021570b4(progressSquared, progress);
+    for (i = 0; i < 3; ++i) {
+        motionPath->currentPoint_38c_[i] = inline_ov001_021570b4(motionPath->segments_0_[motionPath->segmentIndex_384_].cubicCoefficients_8_[i], progressCubed) +
+                               inline_ov001_021570b4(motionPath->segments_0_[motionPath->segmentIndex_384_].quadraticCoefficients_14_[i], progressSquared) +
+                               inline_ov001_021570b4(motionPath->segments_0_[motionPath->segmentIndex_384_].linearCoefficients_20_[i], progress) +
+                               motionPath->segments_0_[motionPath->segmentIndex_384_].startPoint_2c_[i];
     }
     return 0;
 }

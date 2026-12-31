@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, int action, int isCriticalHit, int defeatFlags);
+extern "C" void ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, int actionData, int isCriticalHit, int defeatFlags);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);

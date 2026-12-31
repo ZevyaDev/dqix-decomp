@@ -25,7 +25,7 @@ struct Struct_0201c1f8_2 {
 };
 struct Struct_020fdc14_2 { void* unknown_0_[2]; Struct_0201c1f8* unknown_8_; };
 extern Struct_020fdc14_2 gMapListScriptContext_020fdc14 __attribute__((aligned(4)));
-extern "C" void func_0201c4d4(Struct_0201c1f8*, Struct_0201c1f8_2*);
+extern "C" void AddMapListRecord_0201c4d4(Struct_0201c1f8*, Struct_0201c1f8_2*);
 
 // USA: func_0201c1f8
 extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
@@ -62,7 +62,7 @@ extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
         Struct_020fdc14_2* var5 = &gMapListScriptContext_020fdc14;
         Struct_0201c1f8* var6 = var5->unknown_8_;
         var0.unknown_d_[27] = 0;
-        func_0201c4d4(var6, &var0);
+        AddMapListRecord_0201c4d4(var6, &var0);
         var1 = 1;
     }
     return var1;

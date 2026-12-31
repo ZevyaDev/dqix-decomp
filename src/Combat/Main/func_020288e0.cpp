@@ -27,7 +27,7 @@ struct Struct_020288e0_2 {
 };
 
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
-extern "C" int func_02053ed0(void* arg0);
+extern "C" int GetPartyMemberFieldAbsence_02053ed0(void* member);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void ResetActiveZone_020289c4(ActiveZone_020288e0*);
 
@@ -43,7 +43,7 @@ extern "C" ARM void ResetUnoccupiedActiveZones_020288e0(ActiveZone_020288e0* act
         for (int j = 0; j < 4; ++j) {
             GameObject* player = GetPlayerByIndex_0200fee0(gameState, j);
             if (player == NULL) continue;
-            if (!func_02053ed0(player)) {
+            if (!GetPartyMemberFieldAbsence_02053ed0(player)) {
                 if (((Object3D*)player)->GetField06() != zoneId) continue;
             } else {
                 if (zoneId != ((Struct_020288e0_2*)player)->battleStartZoneId_15c_) continue;

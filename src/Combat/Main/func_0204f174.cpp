@@ -13,14 +13,14 @@ struct Struct_0204f174 {
     short tileX_ac_;
     short tileY_ae_;
     char unknown_b0_[0xc2 - 0xb0];
-    short unknown_c2_;
+    short palette_c2_;
     char unknown_c4_;
     unsigned char flags_c5_;
     char unknown_c6_[2];
     short spriteWidth_c8_;
-    short unknown_ca_;
+    short spriteHeight_ca_;
     char unknown_cc_[4];
-    int unknown_d0_;
+    int screenDataSize_d0_;
     unsigned short* pScreenData_d4_;
 };
 
@@ -28,75 +28,75 @@ extern "C" void FillTextWindowRect_0204f914(Struct_0204f174* textWindow, int col
 extern "C" void DrawTextWindowCorners_0204ea5c(Struct_0204f174* textWindow);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204f174* textWindow, int tileX, int tileY, short width, short height, signed char* margins);
 
-// USA: func_0204f174
-extern "C" ARM void func_0204f174(Struct_0204f174* arg0, short arg1, short arg2, short arg3, short arg4,
-                                  unsigned char arg5, unsigned char arg6, unsigned char arg7,
-                                  signed char* arg8) {
-    arg0->tileX_ac_ = arg1;
-    arg0->tileY_ae_ = arg2;
-    arg0->unknown_c2_ = arg5;
-    if (arg6) {
-        arg0->flags_c5_ |= 4;
+// USA: OpenEmptyTextWindow_0204f174
+extern "C" ARM void OpenEmptyTextWindow_0204f174(Struct_0204f174* textWindow, short tileX, short tileY, short width, short height,
+                                  unsigned char palette, unsigned char isTransparent, unsigned char isFrameless,
+                                  signed char* margins) {
+    textWindow->tileX_ac_ = tileX;
+    textWindow->tileY_ae_ = tileY;
+    textWindow->palette_c2_ = palette;
+    if (isTransparent) {
+        textWindow->flags_c5_ |= 4;
     } else {
-        arg0->flags_c5_ &= ~4;
+        textWindow->flags_c5_ &= ~4;
     }
-    if (arg7) {
-        arg0->flags_c5_ |= 0x10;
+    if (isFrameless) {
+        textWindow->flags_c5_ |= 0x10;
     } else {
-        arg0->flags_c5_ &= ~0x10;
+        textWindow->flags_c5_ &= ~0x10;
     }
-    int var0 = arg3 * arg4 * 2;
-    if (arg0->flags_c5_ & 1) {
-        if (arg0->width_a8_ < arg3) arg3 = arg0->width_a8_;
-        if (arg0->height_aa_ < arg4) arg4 = arg0->height_aa_;
-        arg0->spriteWidth_c8_ = arg3;
-        arg0->unknown_ca_ = arg4;
-        arg0->unknown_d0_ = var0;
-        memset(arg0->pCharacterData_8_, 0, arg0->characterDataSize_a4_);
-        if (!arg6) {
-            short var1 = 0;
-            short var2 = 0;
-            short var3 = arg3 << 3;
-            short var4 = arg4 << 3;
-            if (arg8) {
-                var2 += arg8[0];
-                var4 -= arg8[0] + arg8[1];
-                var1 += arg8[2];
-                var3 -= arg8[2] + arg8[3];
+    int screenDataSize = width * height * 2;
+    if (textWindow->flags_c5_ & 1) {
+        if (textWindow->width_a8_ < width) width = textWindow->width_a8_;
+        if (textWindow->height_aa_ < height) height = textWindow->height_aa_;
+        textWindow->spriteWidth_c8_ = width;
+        textWindow->spriteHeight_ca_ = height;
+        textWindow->screenDataSize_d0_ = screenDataSize;
+        memset(textWindow->pCharacterData_8_, 0, textWindow->characterDataSize_a4_);
+        if (!isTransparent) {
+            short left = 0;
+            short top = 0;
+            short right = width << 3;
+            short bottom = height << 3;
+            if (margins) {
+                top += margins[0];
+                bottom -= margins[0] + margins[1];
+                left += margins[2];
+                right -= margins[2] + margins[3];
             }
-            FillTextWindowRect_0204f914(arg0, 0x11, var1, var2, var3, var4);
+            FillTextWindowRect_0204f914(textWindow, 0x11, left, top, right, bottom);
         }
     } else {
-        arg0->flags_c5_ |= 1;
-        arg0->width_a8_ = arg3;
-        arg0->height_aa_ = arg4;
-        arg0->characterDataSize_a4_ = arg3 * arg4 * 32;
-        memset(arg0->pCharacterData_8_, 0, arg0->characterDataSize_a4_);
-        if (!arg6) {
-            short var5 = 0;
-            short var6 = 0;
-            short var7 = arg3 << 3;
-            short var8 = arg4 << 3;
-            if (arg8) {
-                var6 += arg8[0];
-                var8 -= arg8[0] + arg8[1];
-                var5 += arg8[2];
-                var7 -= arg8[2] + arg8[3];
+        textWindow->flags_c5_ |= 1;
+        textWindow->width_a8_ = width;
+        textWindow->height_aa_ = height;
+        textWindow->characterDataSize_a4_ = width * height * 32;
+        memset(textWindow->pCharacterData_8_, 0, textWindow->characterDataSize_a4_);
+        if (!isTransparent) {
+            short openedLeft = 0;
+            short openedTop = 0;
+            short openedRight = width << 3;
+            short openedBottom = height << 3;
+            if (margins) {
+                openedTop += margins[0];
+                openedBottom -= margins[0] + margins[1];
+                openedLeft += margins[2];
+                openedRight -= margins[2] + margins[3];
             }
-            FillTextWindowRect_0204f914(arg0, 0x11, var5, var6, var7, var8);
+            FillTextWindowRect_0204f914(textWindow, 0x11, openedLeft, openedTop, openedRight, openedBottom);
         }
-        memset(arg0->pScreenData_d4_, 0, var0);
-        short var9 = arg0->width_a8_;
-        short var10 = arg0->height_aa_;
-        arg0->spriteWidth_c8_ = var9;
-        arg0->unknown_ca_ = var10;
-        arg0->unknown_d0_ = var0;
-        arg0->state_9c_ = 1;
+        memset(textWindow->pScreenData_d4_, 0, screenDataSize);
+        short windowWidth = textWindow->width_a8_;
+        short windowHeight = textWindow->height_aa_;
+        textWindow->spriteWidth_c8_ = windowWidth;
+        textWindow->spriteHeight_ca_ = windowHeight;
+        textWindow->screenDataSize_d0_ = screenDataSize;
+        textWindow->state_9c_ = 1;
     }
-    if (!arg7) {
-        if (!arg6) DrawTextWindowCorners_0204ea5c(arg0);
-        DrawTextWindowFrame_0204ecb4(arg0, 0, 0, arg3, arg4, arg8);
+    if (!isFrameless) {
+        if (!isTransparent) DrawTextWindowCorners_0204ea5c(textWindow);
+        DrawTextWindowFrame_0204ecb4(textWindow, 0, 0, width, height, margins);
     } else {
-        arg0->flags_c5_ |= 0x80;
+        textWindow->flags_c5_ |= 0x80;
     }
 }

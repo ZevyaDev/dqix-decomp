@@ -9,16 +9,16 @@ struct Struct_ov024_021f736c_2 {
 
 struct Struct_ov024_021f736c {
     char unknown_0_[0x10];
-    struct Struct_ov024_021f736c_2* pAction_10_;
+    struct Struct_ov024_021f736c_2* pActionData_10_;
 };
 
 extern Type_ov024_021f736c gActionDamageModifierProcs_ov024_021ffda4[];
 
 // USA: ApplyActionDamageModifier_ov024_021f736c
 extern "C" ARM int ApplyActionDamageModifier_ov024_021f736c(struct Struct_ov024_021f736c* damageEstimate) {
-    struct Struct_ov024_021f736c_2* action = damageEstimate->pAction_10_;
-    if (!action) return 0;
-    unsigned int modifierIndex = (action->unknown_18_ << 5) >> 23;
+    struct Struct_ov024_021f736c_2* actionData = damageEstimate->pActionData_10_;
+    if (!actionData) return 0;
+    unsigned int modifierIndex = (actionData->unknown_18_ << 5) >> 23;
     if (modifierIndex >= 0x42) return 0;
     Type_ov024_021f736c modifierProc = gActionDamageModifierProcs_ov024_021ffda4[modifierIndex];
     if (!modifierProc) return 0;

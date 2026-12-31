@@ -11,32 +11,32 @@ struct Struct_ov003_0215f41c {
     void* pSelectedKey_0_;
     void* pKeyList_4_;
     char unknown_8_[0x18 - 8];
-    int unknown_18_;
+    int repeatTimer_18_;
     short repeatedKey_1c_;
     unsigned char activeLayout_1e_;
     char unknown_1f_;
-    unsigned char unknown_20_;
+    unsigned char isShiftOn_20_;
 };
 
-// USA: func_ov003_0215f41c
-extern "C" ARM void func_ov003_0215f41c(struct Struct_ov003_0215f41c* arg0, char* arg1) {
-    int var0;
-    char* var1;
-    short var2;
-    arg0->pSelectedKey_0_ = 0;
-    arg0->unknown_18_ = 0;
-    arg0->repeatedKey_1c_ = 0;
-    arg0->activeLayout_1e_ = 1;
-    arg0->unknown_20_ = 0;
-    var0 = func_020d2ff0(arg1);
-    char* var3 = (char*)arg0->pKeyList_4_;
-    var2 = *(short*)(var3 + 6);
-    var1 = *(char**)(var3 + 0);
-    for (short var4 = 0; var4 < var2; var4++, var1 += 0x14) {
-        void* var5 = *(void**)(var1 + 4);
-        if (var5 != 0) {
-            if (memcmp(var5, arg1, var0) == 0) {
-                arg0->pSelectedKey_0_ = var1;
+// USA: ResetKeyboardAndSelectKey_ov003_0215f41c
+extern "C" ARM void ResetKeyboardAndSelectKey_ov003_0215f41c(struct Struct_ov003_0215f41c* keyboard, char* character) {
+    int length;
+    char* key;
+    short keyCount;
+    keyboard->pSelectedKey_0_ = 0;
+    keyboard->repeatTimer_18_ = 0;
+    keyboard->repeatedKey_1c_ = 0;
+    keyboard->activeLayout_1e_ = 1;
+    keyboard->isShiftOn_20_ = 0;
+    length = func_020d2ff0(character);
+    char* keyList = (char*)keyboard->pKeyList_4_;
+    keyCount = *(short*)(keyList + 6);
+    key = *(char**)(keyList + 0);
+    for (short i = 0; i < keyCount; i++, key += 0x14) {
+        void* keyCharacter = *(void**)(key + 4);
+        if (keyCharacter != 0) {
+            if (memcmp(keyCharacter, character, length) == 0) {
+                keyboard->pSelectedKey_0_ = key;
                 return;
             }
         }

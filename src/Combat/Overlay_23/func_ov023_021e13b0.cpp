@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_021e12cc;
-extern "C" void func_ov023_021e12cc(struct Struct_021e12cc* arg0);
+extern "C" void InitItemSortListEntry_ov023_021e12cc(struct Struct_021e12cc* entry);
 
 struct Struct_ov023_021e13b0 {
     char unknown_0_[4];
@@ -18,6 +18,6 @@ extern "C" ARM void func_ov023_021e13b0(Struct_ov023_021e13b0* arg0, SafeAllocat
     arg0->entryCount_8_ = 0;
     arg0->capacity_a_ = arg2;
     for (short var0 = 0; var0 < arg0->capacity_a_; var0++) {
-        func_ov023_021e12cc((struct Struct_021e12cc*)(arg0->pEntries_4_ + var0 * 0x10));
+        InitItemSortListEntry_ov023_021e12cc((struct Struct_021e12cc*)(arg0->pEntries_4_ + var0 * 0x10));
     }
 }

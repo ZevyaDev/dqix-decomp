@@ -44,10 +44,10 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplyInactiveStatus_ov024_021e2bd0
-extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e2bd0_5* action, int amount) {
+extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e2bd0_5* actionData, int amount) {
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
-    if (action->effectType_18_5_ != 10) {
+    if (actionData->effectType_18_5_ != 10) {
         if (amount <= 0) return 0;
         if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->terrorSusceptibility_4c_ == 0) return 0;
         int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
@@ -55,30 +55,30 @@ extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov02
         if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
             int isPartyAttacker;
             if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
-            if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
-            else chance = (float)action->enemyHitChance_14_0_;
-            if (action->id_4_0_ != 0x239 && action->id_4_0_ != 0x1fc)
+            if (isPartyAttacker) chance = (float)actionData->minHitChance_14_7_;
+            else chance = (float)actionData->enemyHitChance_14_0_;
+            if (actionData->id_4_0_ != 0x239 && actionData->id_4_0_ != 0x1fc)
                 chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->terrorSusceptibility_4c_ / 100.0f;
         }
         if ((float)roll >= chance) return 0;
     }
-    int statusFlagIndex = func_ov024_021e8fa4((Struct_ov024_021e2bd0_2*)actionRunner, targetIndex, action->inactiveCause_32_);
+    int statusFlagIndex = func_ov024_021e8fa4((Struct_ov024_021e2bd0_2*)actionRunner, targetIndex, actionData->inactiveCause_32_);
     if (!statusFlagIndex) return 0;
     Struct_ov024_021e2bd0_6 resultFlags;
     resultFlags.unknown1_0_ = 0;
     resultFlags.highBits_4_ = 0;
     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, (unsigned char)statusFlagIndex);
-    if (!CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)target->currentStats_, (unsigned char)action->inactiveCause_32_, (unsigned short)action->id_4_0_)) return 0;
+    if (!CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)target->currentStats_, (unsigned char)actionData->inactiveCause_32_, (unsigned short)actionData->id_4_0_)) return 0;
     if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((Struct_ov024_021e2bd0_4*)target->currentStats_)->statusFlags_14_, 0x80000)) {
         if (statusFlagIndex == 0x12 || statusFlagIndex == 0x15 || statusFlagIndex == 0x1b || statusFlagIndex == 0x1c)
             SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);
     }
     int hasSuperHighTension = HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)target);
     int hasTension = HasTension_ov024_021da998((Struct_ov024_021da670_6*)target);
-    SetInactive_02088474(target->currentStats_, (unsigned char)action->inactiveCause_32_, (unsigned short)action->id_4_0_);
-    if (action->effectType_18_5_ != 10) {
+    SetInactive_02088474(target->currentStats_, (unsigned char)actionData->inactiveCause_32_, (unsigned short)actionData->id_4_0_);
+    if (actionData->effectType_18_5_ != 10) {
         int messageId = 0;
-        switch (action->inactiveCause_32_) {
+        switch (actionData->inactiveCause_32_) {
         case 2: messageId = 0x150; break;
         case 5: messageId = 0x5e; break;
         }

@@ -65,7 +65,7 @@ extern "C" unsigned char func_ov017_02191764(int, int);
 extern "C" void* func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
 extern "C" void InitPartyMemberData_02082828(void*);
-extern "C" void func_02054664(Struct_02054664*);
+extern "C" void InitCompanion_02054664(Struct_02054664*);
 extern "C" void AttachPartyMemberData_02053c4c(char*, char*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -150,7 +150,7 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
             Struct_ov017_021c1e6c* npcCompanion = (Struct_ov017_021c1e6c*)gameResources->allocator_11c0.Allocate(0x2d4);
 #endif
             if (!npcCompanion) goto configureCombatant;
-            func_02054664((Struct_02054664*)npcCompanion);
+            InitCompanion_02054664((Struct_02054664*)npcCompanion);
             AttachPartyMemberData_02053c4c((char*)npcCompanion, (char*)memberData);
             unsigned char npcCompanionKind = companionRecordCopy->npcCompanionKind_10_0_;
             if (npcCompanion->pPartyMemberData_150_) npcCompanion->pPartyMemberData_150_->inline_ov017_021c1e6c_2(npcCompanionKind);

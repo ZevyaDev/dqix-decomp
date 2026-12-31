@@ -81,66 +81,66 @@ struct Struct_ov006_02154614 {
     short ingredientId_12b8_;
     signed char itemCategory_12ba_;
     unsigned char ingredientCount_12bb_;
-    unsigned char unknown_12bc_;
+    unsigned char alchemiracleEffectStep_12bc_;
     unsigned char unknown_12bd_;
 };
 
 extern "C" void InitItemInfoPanel_ov023_021dc134(Struct_ov006_02154614_2* panel, short itemId, signed char isEmbedded);
-extern "C" void func_ov006_0215479c(Struct_ov006_02156e54* arg0);
+extern "C" void ResetItemSprite_ov006_0215479c(Struct_ov006_02156e54* itemSprite);
 extern "C" void InitEffectLoader_020dbd9c(EffectLoader_020dbd9c* effectLoader);
 
-// USA: func_ov006_02154614
-extern "C" ARM void func_ov006_02154614(Struct_ov006_02154614* arg0) {
+// USA: InitKrakPotMainScreen_ov006_02154614
+extern "C" ARM void InitKrakPotMainScreen_ov006_02154614(Struct_ov006_02154614* krakPotMainScreen) {
 #if !defined(jpn)
-    memset(arg0->unknown_0_, 0, sizeof(arg0->unknown_0_));
+    memset(krakPotMainScreen->unknown_0_, 0, sizeof(krakPotMainScreen->unknown_0_));
 #endif
-    arg0->unknown_180_ = 0;
-    arg0->pItemDataAllocator_184_ = 0;
-    arg0->pNextItemDataAllocator_188_ = 0;
-    arg0->unknown_1a0_ = 0;
-    arg0->pIngredientHeldCounts_1a8_ = 0;
-    arg0->pItemNames_1ac_ = 0;
-    arg0->pStringList_1b0_ = 0;
-    arg0->pShownRecipe_1b4_ = 0;
-    arg0->pRequestedRecipe_1b8_ = 0;
-    arg0->unknown_1bc_ = 0;
-    arg0->pRecipeState_1c0_ = 0;
-    arg0->unknown_1c4_ = 0;
-    arg0->unknown_1c8_ = 0;
-    arg0->unknown_1cc_ = 0;
-    arg0->unknown_1d0_ = 0;
-    arg0->unknown_1d4_ = 0;
-    arg0->pShownItemData_1d8_ = 0;
-    arg0->pLoadedItemData_1dc_ = 0;
-    arg0->unknown_1e0_ = 0;
-    arg0->unknown_1284_ = 0;
-    arg0->unknown_1280_ = 0;
-    InitItemInfoPanel_ov023_021dc134(&arg0->itemInfoPanel_ae4_, -1, 1);
-    arg0->itemInfoPanel_ae4_.flags_774_ |= 0x10 | 0x200;
-    ((OBJSpriteSet*)(arg0->unknown_1e4_))->Reset();
-    arg0->unknown_238_.Initialize();
-    arg0->potObject_2e4_.Initialize();
-    arg0->unknown_390_.Initialize();
-    arg0->effectObject_43c_.Initialize();
-    arg0->itemPositionObject_4e8_.Initialize();
-    memset(arg0->unknown_594_, 0, sizeof(arg0->unknown_594_));
-    arg0->unknown_18c_.ResetAllocatorPointer();
-    for (unsigned char var0 = 0; var0 < 4; var0++) {
-        func_ov006_0215479c(&arg0->itemSprites_894_[var0]);
-        arg0->unknown_a84_[var0].ResetAllocatorPointer();
+    krakPotMainScreen->unknown_180_ = 0;
+    krakPotMainScreen->pItemDataAllocator_184_ = 0;
+    krakPotMainScreen->pNextItemDataAllocator_188_ = 0;
+    krakPotMainScreen->unknown_1a0_ = 0;
+    krakPotMainScreen->pIngredientHeldCounts_1a8_ = 0;
+    krakPotMainScreen->pItemNames_1ac_ = 0;
+    krakPotMainScreen->pStringList_1b0_ = 0;
+    krakPotMainScreen->pShownRecipe_1b4_ = 0;
+    krakPotMainScreen->pRequestedRecipe_1b8_ = 0;
+    krakPotMainScreen->unknown_1bc_ = 0;
+    krakPotMainScreen->pRecipeState_1c0_ = 0;
+    krakPotMainScreen->unknown_1c4_ = 0;
+    krakPotMainScreen->unknown_1c8_ = 0;
+    krakPotMainScreen->unknown_1cc_ = 0;
+    krakPotMainScreen->unknown_1d0_ = 0;
+    krakPotMainScreen->unknown_1d4_ = 0;
+    krakPotMainScreen->pShownItemData_1d8_ = 0;
+    krakPotMainScreen->pLoadedItemData_1dc_ = 0;
+    krakPotMainScreen->unknown_1e0_ = 0;
+    krakPotMainScreen->unknown_1284_ = 0;
+    krakPotMainScreen->unknown_1280_ = 0;
+    InitItemInfoPanel_ov023_021dc134(&krakPotMainScreen->itemInfoPanel_ae4_, -1, 1);
+    krakPotMainScreen->itemInfoPanel_ae4_.flags_774_ |= 0x10 | 0x200;
+    ((OBJSpriteSet*)(krakPotMainScreen->unknown_1e4_))->Reset();
+    krakPotMainScreen->unknown_238_.Initialize();
+    krakPotMainScreen->potObject_2e4_.Initialize();
+    krakPotMainScreen->unknown_390_.Initialize();
+    krakPotMainScreen->effectObject_43c_.Initialize();
+    krakPotMainScreen->itemPositionObject_4e8_.Initialize();
+    memset(krakPotMainScreen->unknown_594_, 0, sizeof(krakPotMainScreen->unknown_594_));
+    krakPotMainScreen->unknown_18c_.ResetAllocatorPointer();
+    for (unsigned char i = 0; i < 4; i++) {
+        ResetItemSprite_ov006_0215479c(&krakPotMainScreen->itemSprites_894_[i]);
+        krakPotMainScreen->unknown_a84_[i].ResetAllocatorPointer();
     }
-    arg0->loadTaskId_ad4_ = -1;
-    arg0->bgLoadTaskId_ad8_ = -1;
-    arg0->unknown_adc_ = 0;
-    arg0->unknown_add_ = 0;
-    arg0->itemInfoLoadStep_ade_ = 0;
-    arg0->bgLoadStep_adf_ = 0;
-    arg0->unknown_ae0_ = 0;
-    arg0->flags_ae2_ = 0;
-    arg0->ingredientCount_12bb_ = 0;
-    arg0->ingredientId_12b8_ = 0;
-    arg0->itemCategory_12ba_ = 0;
-    arg0->unknown_12bc_ = 0;
-    InitEffectLoader_020dbd9c(&arg0->unknown_12a0_);
-    arg0->unknown_12bd_ = 0;
+    krakPotMainScreen->loadTaskId_ad4_ = -1;
+    krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
+    krakPotMainScreen->unknown_adc_ = 0;
+    krakPotMainScreen->unknown_add_ = 0;
+    krakPotMainScreen->itemInfoLoadStep_ade_ = 0;
+    krakPotMainScreen->bgLoadStep_adf_ = 0;
+    krakPotMainScreen->unknown_ae0_ = 0;
+    krakPotMainScreen->flags_ae2_ = 0;
+    krakPotMainScreen->ingredientCount_12bb_ = 0;
+    krakPotMainScreen->ingredientId_12b8_ = 0;
+    krakPotMainScreen->itemCategory_12ba_ = 0;
+    krakPotMainScreen->alchemiracleEffectStep_12bc_ = 0;
+    InitEffectLoader_020dbd9c(&krakPotMainScreen->unknown_12a0_);
+    krakPotMainScreen->unknown_12bd_ = 0;
 }

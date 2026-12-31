@@ -28,18 +28,18 @@ struct Struct_02014a24 {
 
 struct Struct_02014a24_2 {
     int unknown_0_;
-    unsigned char *unknown_4_;
+    unsigned char *pResourceRecords_4_;
     int unknown_8_;
     int unknown_c_;
     char unknown_10_[0x30];
-    Struct_02012ff0 *unknown_40_;
+    Struct_02012ff0 *pResources_40_;
 };
 
 extern "C" void *GetBMDJResourceRecord_0201f144(unsigned char *bmdjData, int recordIndex);
-extern "C" void func_02012ff0(Struct_02012ff0 *arg0);
+extern "C" void InitBMDJResourceSlot_02012ff0(Struct_02012ff0 *slot);
 extern "C" int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slot, Struct_02014a24* record);
 extern "C" int LoadBMDJObject3D_020151cc(Zone3D *zone, Struct_02012ff0 *slot, Struct_02014a24 *record);
 extern "C" int LoadBMDJModel_02014d80(Zone3D *zone, void *bmdjStruct, Struct_02012ff0 *slot, Struct_02014a24 *record);
-extern "C" void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2);
+extern "C" void BuildBMDJEntryTree_020177d4(Zone3D *zone, void *bmdjStruct, SafeAllocator *allocator);
 
 extern "C" int func_02014a24(Zone3D *arg0, void *arg1);

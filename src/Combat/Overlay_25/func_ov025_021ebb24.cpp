@@ -23,7 +23,7 @@ struct Struct_ov025_021ebb24 {
     short unknown_32_;
     unsigned char unknown_34_[4];
     unsigned char scaleMode_38_;
-    unsigned char unknown_39_;
+    unsigned char offsetMode_39_;
     unsigned char shownResultCount_3a_;
     unsigned char unknown_3b_;
     short resultElapsedTime_3c_;

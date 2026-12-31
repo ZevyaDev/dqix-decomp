@@ -31,7 +31,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
-extern "C" int func_02039760(void* arg0);
+extern "C" int GetEncounterBlockState_02039760(void* partyMember);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
@@ -118,7 +118,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
     if (eventTask->isRunning_3_ != 0) {
         return 2;
     }
-    if (func_02039760(currentLeader) != 0) {
+    if (GetEncounterBlockState_02039760(currentLeader) != 0) {
         return 0;
     }
     if (*activeZone != 10000) {

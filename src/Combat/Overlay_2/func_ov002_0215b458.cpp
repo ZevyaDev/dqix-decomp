@@ -14,8 +14,8 @@ extern "C" void func_020a0bcc(struct Struct_020a0bcc *arg0);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);
 extern "C" void AddItemToBag_020a095c(struct ItemBag_0207cf30_4 *bag, int itemId, int count);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
-extern "C" void func_ov023_021e1474(struct Struct_ov002_0215b2c8 *arg0,
-                                                                                              struct ItemTable_0201099c_10 *arg1);
+extern "C" void FillItemSortListEntryData_ov023_021e1474(struct Struct_ov002_0215b2c8 *sortList,
+                                                                                              struct ItemTable_0201099c_10 *itemTable);
 extern "C" void SortItemListByName_ov023_021e1870(void *sortList, void *categoryGroup, int category, int subcategory, int isCollectedOnly);
 extern "C" void SortItemListByType_ov023_021e1814(void *sortList, void *categoryGroup, int category, int subcategory, int isCollectedOnly);
 struct Struct_ov002_0215b458_4 {
@@ -60,7 +60,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept)
 
     sortListBase = menu + 4;
     ResetItemSortOrder_ov023_021e1518(sortListBase + 0x800);
-    func_ov023_021e1474(
+    FillItemSortListEntryData_ov023_021e1474(
         (struct Struct_ov002_0215b2c8 *) (sortListBase + 0x800), (struct ItemTable_0201099c_10 *) (menu + 0x3ec + 0x400));
     if (*(unsigned char *) (menu + 0x2000 + 0x48d) == 2) {
         SortItemListByName_ov023_021e1870(sortListBase + 0x800, (void *) 1, -1, -1, 0);

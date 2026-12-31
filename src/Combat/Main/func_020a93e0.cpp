@@ -40,39 +40,39 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_020a93e0 {
     unsigned char unknown_0_[0x13f];
-    unsigned char unknown_13f_0_ : 3;
+    unsigned char presetIndex_13f_0_ : 3;
 };
 
-// USA: func_020a93e0
-extern "C" ARM void func_020a93e0(char* arg0) {
-    char* var0;
-    int var1;
-    int var2;
-    for (var2 = 0; var2 < 13; var2++) {
-        char* var3 = arg0 + var2 * 0x23c;
-        if (((struct Struct_020a93e0*)var3)->unknown_13f_0_ != 0) {
-            struct Struct_0201099c_6 var4;
-            SafeAllocator var5;
-            var5.ResetAllocatorPointer();
-            void* var6 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800);
-            var5.CreateTypeA(var6, 0x800);
-            ClearPresetTable_02089db4(&var4);
-            LoadPresetTable_02089de8(&var4, &var5, 0);
-            var1 = *(unsigned char*)(arg0 + 0x1d11) + *(unsigned char*)(arg0 + 0x1d0c);
-            for (; var2 < var1; var2++) {
-                var0 = arg0 + var2 * 0x23c;
-                int var7 = ((struct Struct_020a93e0*)var0)->unknown_13f_0_;
-                if (var7 != 0) {
-                    struct Struct_02089fb0* var8 = FindPresetEntry_02089fb0(
-                        (struct Struct_02086f24_5*)&var4, (short)(var7 + 7));
-                    char* var9 = *(char**)((char*)var8 + 4);
-                    func_020426bc(var9, (unsigned char*)(var0 + 0x140), 1);
+// USA: LoadPresetPattyMemberNames_020a93e0
+extern "C" ARM void LoadPresetPattyMemberNames_020a93e0(char* partyData) {
+    char* pattyMember;
+    int memberCount;
+    int i;
+    for (i = 0; i < 13; i++) {
+        char* checkedMember = partyData + i * 0x23c;
+        if (((struct Struct_020a93e0*)checkedMember)->presetIndex_13f_0_ != 0) {
+            struct Struct_0201099c_6 presetTable;
+            SafeAllocator presetAllocator;
+            presetAllocator.ResetAllocatorPointer();
+            void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800);
+            presetAllocator.CreateTypeA(block, 0x800);
+            ClearPresetTable_02089db4(&presetTable);
+            LoadPresetTable_02089de8(&presetTable, &presetAllocator, 0);
+            memberCount = *(unsigned char*)(partyData + 0x1d11) + *(unsigned char*)(partyData + 0x1d0c);
+            for (; i < memberCount; i++) {
+                pattyMember = partyData + i * 0x23c;
+                int presetIndex = ((struct Struct_020a93e0*)pattyMember)->presetIndex_13f_0_;
+                if (presetIndex != 0) {
+                    struct Struct_02089fb0* presetEntry = FindPresetEntry_02089fb0(
+                        (struct Struct_02086f24_5*)&presetTable, (short)(presetIndex + 7));
+                    char* name = *(char**)((char*)presetEntry + 4);
+                    func_020426bc(name, (unsigned char*)(pattyMember + 0x140), 1);
                 }
             }
-            SignedAllocatorHeader* var10 = var5.GetSignedAllocator();
-            ResetPresetTable_02089ddc(&var4);
-            var5.Destroy();
-            func_02012da4(&gMainHeap_02114e20, var10);
+            SignedAllocatorHeader* presetAllocatorHeader = presetAllocator.GetSignedAllocator();
+            ResetPresetTable_02089ddc(&presetTable);
+            presetAllocator.Destroy();
+            func_02012da4(&gMainHeap_02114e20, presetAllocatorHeader);
             return;
         }
     }

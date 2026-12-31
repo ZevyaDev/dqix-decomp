@@ -13,7 +13,7 @@ struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combatant);
 struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5* combatant);
-extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
+extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 
 struct Struct_ov024_021f2ab4 { char unknown_0_[0x2e]; short unknown_2e_; };
 

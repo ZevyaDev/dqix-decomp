@@ -408,9 +408,9 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
         if (item->itemId_18_ <= 0) continue;
         unsigned short actionId = item->actionId_16_;
         if (actionId == 0) continue;
-        struct Struct_ov024_021f7478* action = FindActionData_02079e2c((char*)actionTables, (short)actionId);
-        if (action == 0) continue;
-        if (!action->isTacticAIUseAllowed_b_3_) continue;
+        struct Struct_ov024_021f7478* actionData = FindActionData_02079e2c((char*)actionTables, (short)actionId);
+        if (actionData == 0) continue;
+        if (!actionData->isTacticAIUseAllowed_b_3_) continue;
         unsigned char var49 = item->unknown_a_3_ ? 1 : 0;
         struct Struct_ov024_021f7478_6* itemEntry = &candidates[tacticAI->candidateCount_174_];
         itemEntry->actionId_0_ = actionId;
@@ -458,21 +458,21 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
                     if (!((DetailedTreasureMapData::LegacyBossMapData*)(detailedData + 0x4c))->CanUseLevelUpMove(actionId)) continue;
                 }
             }
-            struct Struct_ov024_021f7478* action = FindActionData_02079e2c((char*)enemyActionTables, (short)actionId);
-            if (action == 0) continue;
-            if (action->flags_10_ & 1) tacticAI->enemyActionFlags_69_[3] = 1;
-            if (action->targetSide_9_0_ == 1 || action->targetSide_9_0_ == 3) {
-                if (action->flags_10_ & 0x400) {
-                    if (action->effectType_18_5_ == 1) tacticAI->enemyActionFlags_69_[2] = 1;
+            struct Struct_ov024_021f7478* actionData = FindActionData_02079e2c((char*)enemyActionTables, (short)actionId);
+            if (actionData == 0) continue;
+            if (actionData->flags_10_ & 1) tacticAI->enemyActionFlags_69_[3] = 1;
+            if (actionData->targetSide_9_0_ == 1 || actionData->targetSide_9_0_ == 3) {
+                if (actionData->flags_10_ & 0x400) {
+                    if (actionData->effectType_18_5_ == 1) tacticAI->enemyActionFlags_69_[2] = 1;
                 }
             }
-            if (action->flags_10_ & 4) {
+            if (actionData->flags_10_ & 4) {
                 tacticAI->enemyActionFlags_69_[4] = 1;
-                if (action->effectType_18_5_ == 1) tacticAI->enemyActionFlags_69_[5] = 1;
+                if (actionData->effectType_18_5_ == 1) tacticAI->enemyActionFlags_69_[5] = 1;
             }
-            if (action->attribute_a_6_ == 1) tacticAI->enemyActionFlags_69_[6] = 1;
-            if (action->attribute_a_6_ == 2) tacticAI->enemyActionFlags_69_[7] = 1;
-            if (action->effectType_18_5_ == 0x11 || action->addedEffect_18_0_ == 0x14 || action->effectType_18_5_ == 0x23) tacticAI->enemyActionFlags_69_[8] = 1;
+            if (actionData->attribute_a_6_ == 1) tacticAI->enemyActionFlags_69_[6] = 1;
+            if (actionData->attribute_a_6_ == 2) tacticAI->enemyActionFlags_69_[7] = 1;
+            if (actionData->effectType_18_5_ == 0x11 || actionData->addedEffect_18_0_ == 0x14 || actionData->effectType_18_5_ == 0x23) tacticAI->enemyActionFlags_69_[8] = 1;
         }
         groupSusceptibility[1] = monsterData->susceptibility_6c_[0];
         groupSusceptibility[2] = monsterData->susceptibility_6c_[1];

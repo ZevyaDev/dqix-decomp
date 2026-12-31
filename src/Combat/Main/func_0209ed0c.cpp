@@ -36,54 +36,54 @@ struct Struct_0209ed0c {
 };
 
 struct Struct_0209ed0c_2 {
-    int unknown_0_;
-    Struct_0209ed0c unknown_4_[0x10];
+    int recordCount_0_;
+    Struct_0209ed0c records_4_[0x10];
 };
 
 struct Struct_0209ed0c_3 {
     int unknown_0_;
     char* pBattle_4_;
     char unknown_8_[0x90];
-    Struct_0209ed0c_2 unknown_98_;
-    Struct_0209ed0c_2 unknown_49c_;
+    Struct_0209ed0c_2 matchingRecordList_98_;
+    Struct_0209ed0c_2 keptRecordList_49c_;
 };
 
-// USA: func_0209ed0c
-extern "C" ARM void func_0209ed0c(Struct_0209ed0c_3* arg0, int arg1, int arg2)
+// USA: FilterDefeatRecordsByAttackerInactivityOrStance_0209ed0c
+extern "C" ARM void FilterDefeatRecordsByAttackerInactivityOrStance_0209ed0c(Struct_0209ed0c_3* script, int isNarrowingMatches, int inactivityOrStanceMask)
 {
-    unsigned char var0;
-    int var1;
+    unsigned char defeatRecordCount;
+    int i;
 
-    if (arg1 == 0) {
-        var1 = 0;
-        arg0->unknown_98_.unknown_0_ = 0;
-        var0 = *(unsigned char*)(arg0->pBattle_4_ + 0x8e07);
-        while (var1 < var0) {
-            int var2 = 1;
-            Struct_0209ed0c* var3 = (Struct_0209ed0c*)(arg0->pBattle_4_ + 0x5c60) + var1;
-            if (var3 != NULL && func_0209e1cc(arg0, var3, var2, arg2)) {
-                int var4 = arg0->unknown_98_.unknown_0_;
-                arg0->unknown_98_.unknown_0_ = arg0->unknown_98_.unknown_0_ + 1;
-                memcpy(&arg0->unknown_98_.unknown_4_[var4], var3, 0x40);
+    if (isNarrowingMatches == 0) {
+        i = 0;
+        script->matchingRecordList_98_.recordCount_0_ = 0;
+        defeatRecordCount = *(unsigned char*)(script->pBattle_4_ + 0x8e07);
+        while (i < defeatRecordCount) {
+            int isAttacker = 1;
+            Struct_0209ed0c* record = (Struct_0209ed0c*)(script->pBattle_4_ + 0x5c60) + i;
+            if (record != NULL && TestDefeatRecordInactivityOrStance_0209e1cc(script, record, isAttacker, inactivityOrStanceMask)) {
+                int matchIndex = script->matchingRecordList_98_.recordCount_0_;
+                script->matchingRecordList_98_.recordCount_0_ = script->matchingRecordList_98_.recordCount_0_ + 1;
+                memcpy(&script->matchingRecordList_98_.records_4_[matchIndex], record, 0x40);
             }
-            var1++;
+            i++;
         }
         return;
     }
 
-    arg0->unknown_49c_.unknown_0_ = 0;
-    memset(arg0->unknown_49c_.unknown_4_, 0, 0x400);
-    var1 = 0;
-    while (var1 < arg0->unknown_98_.unknown_0_) {
-        Struct_0209ed0c* var5 = &arg0->unknown_98_.unknown_4_[var1];
-        int var6 = 1;
-        if (func_0209e1cc(arg0, var5, var6, arg2)) {
-            int var7 = arg0->unknown_49c_.unknown_0_;
-            arg0->unknown_49c_.unknown_0_ = arg0->unknown_49c_.unknown_0_ + 1;
-            memcpy(&arg0->unknown_49c_.unknown_4_[var7], var5, 0x40);
+    script->keptRecordList_49c_.recordCount_0_ = 0;
+    memset(script->keptRecordList_49c_.records_4_, 0, 0x400);
+    i = 0;
+    while (i < script->matchingRecordList_98_.recordCount_0_) {
+        Struct_0209ed0c* matchingRecord = &script->matchingRecordList_98_.records_4_[i];
+        int isAttackerTested = 1;
+        if (TestDefeatRecordInactivityOrStance_0209e1cc(script, matchingRecord, isAttackerTested, inactivityOrStanceMask)) {
+            int keptIndex = script->keptRecordList_49c_.recordCount_0_;
+            script->keptRecordList_49c_.recordCount_0_ = script->keptRecordList_49c_.recordCount_0_ + 1;
+            memcpy(&script->keptRecordList_49c_.records_4_[keptIndex], matchingRecord, 0x40);
         }
-        var1++;
+        i++;
     }
-    arg0->unknown_98_.unknown_0_ = arg0->unknown_49c_.unknown_0_;
-    memcpy(arg0->unknown_98_.unknown_4_, arg0->unknown_49c_.unknown_4_, 0x400);
+    script->matchingRecordList_98_.recordCount_0_ = script->keptRecordList_49c_.recordCount_0_;
+    memcpy(script->matchingRecordList_98_.records_4_, script->keptRecordList_49c_.records_4_, 0x400);
 }

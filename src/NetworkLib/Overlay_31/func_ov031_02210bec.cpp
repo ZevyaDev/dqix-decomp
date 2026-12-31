@@ -8,22 +8,22 @@ struct Struct_ov031_02210bec_2 {
     unsigned int messageSize_0_;
     unsigned int signature_4_;
     unsigned int messageType_8_;
-    int unknown_c_;
+    int replyValue_c_;
     int unknown_10_;
-    int unknown_14_;
-    char unknown_18_[0x3fc];
+    int accountId_14_;
+    char serviceToken_18_[0x3fc];
 };
 
 struct Struct_ov031_02210bec {
     char unknown_0_[0x28];
     int unknown_28_;
-    int unknown_2c_;
-    void (*unknown_30_)(int);
+    int accountId_2c_;
+    void (*pAccountIdCallback_30_)(int);
     char unknown_34_[0xc];
-    int unknown_40_;
-    char unknown_44_[0x45];
-    char unknown_89_[0x12c];
-    char unknown_1b5_;
+    int serviceHostRequestState_40_;
+    char serviceInfo_44_[0x45];
+    char serviceToken_89_[0x12c];
+    char serviceTokenTerminator_1b5_;
 };
 
 extern Struct_ov031_02210bec* gDataTransferConnection_ov031_0224e588;
@@ -36,41 +36,41 @@ extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int er
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 
-// USA: func_ov031_02210bec
-extern "C" ARM void func_ov031_02210bec(void) {
-    int var0;
-    unsigned int var1;
-    unsigned char var2[0x414];
-    Struct_ov031_02210bec_2* var3 = (Struct_ov031_02210bec_2*)var2;
-    unsigned int var4;
+// USA: LogInToDataTransferServer_ov031_02210bec
+extern "C" ARM void LogInToDataTransferServer_ov031_02210bec(void) {
+    int tokenLength;
+    unsigned int messageLength;
+    unsigned char buffer[0x414];
+    Struct_ov031_02210bec_2* message = (Struct_ov031_02210bec_2*)buffer;
+    unsigned int receivedLength;
 
-    if (gDataTransferConnection_ov031_0224e588->unknown_40_ != 3) {
+    if (gDataTransferConnection_ov031_0224e588->serviceHostRequestState_40_ != 3) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    gDataTransferConnection_ov031_0224e588->unknown_1b5_ = 0;
-    var0 = func_020d2ff0(gDataTransferConnection_ov031_0224e588->unknown_89_);
-    var1 = var0 + 0x19;
-    VectorizedMemset(var2, 0, sizeof(var2));
-    var3->messageSize_0_ = var1;
-    var3->signature_4_ = 0x44535359;
-    var3->messageType_8_ = 0xd3;
-    var3->unknown_c_ = 0;
-    var3->unknown_10_ = gDataTransferConnection_ov031_0224e588->unknown_28_;
-    var3->unknown_14_ = gDataTransferConnection_ov031_0224e588->unknown_2c_;
-    func_020d2f28(var3->unknown_18_, gDataTransferConnection_ov031_0224e588->unknown_89_, var0 + 1);
-    if (SendDataTransferMessageBytes_ov031_0221042c(var2) != var1) {
+    gDataTransferConnection_ov031_0224e588->serviceTokenTerminator_1b5_ = 0;
+    tokenLength = func_020d2ff0(gDataTransferConnection_ov031_0224e588->serviceToken_89_);
+    messageLength = tokenLength + 0x19;
+    VectorizedMemset(buffer, 0, sizeof(buffer));
+    message->messageSize_0_ = messageLength;
+    message->signature_4_ = 0x44535359;
+    message->messageType_8_ = 0xd3;
+    message->replyValue_c_ = 0;
+    message->unknown_10_ = gDataTransferConnection_ov031_0224e588->unknown_28_;
+    message->accountId_14_ = gDataTransferConnection_ov031_0224e588->accountId_2c_;
+    func_020d2f28(message->serviceToken_18_, gDataTransferConnection_ov031_0224e588->serviceToken_89_, tokenLength + 1);
+    if (SendDataTransferMessageBytes_ov031_0221042c(buffer) != messageLength) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    var4 = ReceiveDataTransferMessage_ov031_022104e4(var2);
-    if (var4 < 0xc || var4 != var3->messageSize_0_) {
+    receivedLength = ReceiveDataTransferMessage_ov031_022104e4(buffer);
+    if (receivedLength < 0xc || receivedLength != message->messageSize_0_) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    switch (var3->messageType_8_) {
+    switch (message->messageType_8_) {
     case 0xca:
-        switch (var3->unknown_c_) {
+        switch (message->replyValue_c_) {
         case 0x15:
             AbortDataTransferConnection_ov031_02210358(2, -2);
             break;
@@ -81,19 +81,19 @@ extern "C" ARM void func_ov031_02210bec(void) {
             AbortDataTransferConnection_ov031_02210358(2, -2);
             break;
         case 0x1d:
-            gDataTransferConnection_ov031_0224e588->unknown_40_ = 0;
-            VectorizedMemset(&gDataTransferConnection_ov031_0224e588->unknown_44_, 0, 0x174);
+            gDataTransferConnection_ov031_0224e588->serviceHostRequestState_40_ = 0;
+            VectorizedMemset(&gDataTransferConnection_ov031_0224e588->serviceInfo_44_, 0, 0x174);
             SetDataTransferConnectionState_ov031_022103dc((void*)5);
             return;
         }
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     case 0xd4:
-        if (gDataTransferConnection_ov031_0224e588->unknown_2c_ == 0) {
-            int var5 = var3->unknown_c_;
-            gDataTransferConnection_ov031_0224e588->unknown_2c_ = var5;
-            if (gDataTransferConnection_ov031_0224e588->unknown_30_ != NULL) {
-                gDataTransferConnection_ov031_0224e588->unknown_30_(var5);
+        if (gDataTransferConnection_ov031_0224e588->accountId_2c_ == 0) {
+            int assignedAccountId = message->replyValue_c_;
+            gDataTransferConnection_ov031_0224e588->accountId_2c_ = assignedAccountId;
+            if (gDataTransferConnection_ov031_0224e588->pAccountIdCallback_30_ != NULL) {
+                gDataTransferConnection_ov031_0224e588->pAccountIdCallback_30_(assignedAccountId);
             }
         }
         SetDataTransferConnectionState_ov031_022103dc((void*)7);

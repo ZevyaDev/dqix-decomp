@@ -14,7 +14,7 @@
 struct Struct_ov023_021db45c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -76,7 +76,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
     int characterDataSize;
 
     InitTextWindow_0204c684(textWindow);
-    if (!func_ov023_021ddc34(textWindow, 0, 0, 7, 0x10))
+    if (!PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 0, 0, 7, 0x10))
         return;
 
     {
@@ -150,7 +150,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
 struct Struct_ov023_021db45c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -226,7 +226,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
     unsigned short* var10;
 
     InitTextWindow_0204c684(textWindow);
-    if (!func_ov023_021ddc34(textWindow, 0, 0, 7, 0x10))
+    if (!PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 0, 0, 7, 0x10))
         return;
 
     unequippableVocationMask = 0;

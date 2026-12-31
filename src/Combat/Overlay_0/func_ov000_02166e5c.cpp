@@ -114,7 +114,7 @@ extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 struct TextureVRAMArea_0203d028;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
 struct Struct_02054664;
-extern "C" void func_02054664(Struct_02054664*);
+extern "C" void InitCompanion_02054664(Struct_02054664*);
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166e5c_7*, Struct_02000c9c_34*);
 extern "C" void ParseBACTData_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
@@ -179,7 +179,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     loadInfo.archiveLoadInfo_0_.unk_8 = fileSize;
     loadInfo.archiveLoadInfo_0_.allocator = allocator;
     loadInfo.archiveLoadInfo_0_.unk_10 = 1;
-    func_02054664((Struct_02054664*)aquila);
+    InitCompanion_02054664((Struct_02054664*)aquila);
     if (!aquila->obj3D_0_.LoadFromCCHROrCMOTArchive(&loadInfo.archiveLoadInfo_0_, 0)) {
         BackgroundLoader::RemoveLockGlobal();
         return;

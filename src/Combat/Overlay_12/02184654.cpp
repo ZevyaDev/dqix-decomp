@@ -47,7 +47,7 @@ extern "C" void* func_0202ae18();
 extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" int CalculateAge_02098f20(int, int, int);
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2*, int);
-extern "C" void func_ov023_021e66ac(void*);
+extern "C" void SetProfileSettingsDefaultTexts_ov023_021e66ac(void*);
 
 static inline Struct_ov012_02184654* inline_ov012_02184654(GameState* arg0) {
     return (Struct_ov012_02184654*)((char*)arg0 + 0x543c);
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov012_02184654(char* arg0) {
     else
         var10 = (const char*)FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)(var1->unknown_6_3_ + 20000));
     memcpy(arg0 + 0x1458, var10, strlen(var10));
-    func_ov023_021e66ac(arg0);
+    SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
 }
 #else
 #include <globaldefs.h>
@@ -184,7 +184,7 @@ extern "C" void* func_0202ae18();
 extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
-extern "C" void func_ov023_021e66ac(Struct_ov012_02184654_7* arg0);
+extern "C" void SetProfileSettingsDefaultTexts_ov023_021e66ac(Struct_ov012_02184654_7* profileMenu);
 
 static inline Struct_ov012_02184654_2* inline_ov012_02184654(GameState* arg0)
 {
@@ -242,6 +242,6 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
         var15 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, (short)(var12->titleId_6_3_ + 20000));
     memcpy(arg0->unknown_1400_, var15, strlen((char*)var15));
 
-    func_ov023_021e66ac(arg0);
+    SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
 }
 #endif

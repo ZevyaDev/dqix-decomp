@@ -94,7 +94,7 @@ extern "C" int func_ov031_02242dd4(signed char* arg0, int arg1);
 extern "C" int func_ov031_02242bc4(signed char* arg0, int arg1);
 extern "C" int SendHTTPBytes_ov031_022414cc(Struct_ov031_0224185c_6* request, int socket, char* bytes, int length, int flags);
 extern "C" int ReceiveHTTPBytes_ov031_02241480(Struct_ov031_0224185c_6* request, int socket, void* buffer, int bufferSize, int flags);
-extern "C" int func_ov031_022406f8(Struct_ov031_0224185c_3* arg0, char* arg1, int arg2, int arg3);
+extern "C" int CopyHTTPHeaderBytes_ov031_022406f8(Struct_ov031_0224185c_3* response, char* destination, int position, int length);
 extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
 extern "C" int func_ov031_02242d3c(char* arg0, int arg1);
 extern "C" int FindNextHTTPHeaderLine_ov031_022404e8(Struct_ov031_0224185c_3* response, int startPosition, int endPosition, int* outColonPosition);
@@ -449,7 +449,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
         if (var22->headerLength_0_ == 0) goto done;
 
-        if (func_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
+        if (CopyHTTPHeaderBytes_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
         if (CompareTextIgnoreCase_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
         if (func_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
         if (FindNextHTTPHeaderLine_ov031_022404e8(var22, 0xc, var22->headerLength_0_, &var4) < 0) goto done;
@@ -461,7 +461,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
         if (var16 > 0x400) goto done;
         if (var16 > 0) {
-            if (func_ov031_022406f8(var22, data_ov031_02291a04, var3, var16) == 0) goto done;
+            if (CopyHTTPHeaderBytes_ov031_022406f8(var22, data_ov031_02291a04, var3, var16) == 0) goto done;
             var16 = func_ov031_02242d3c(data_ov031_02291a04, var16);
             if (var16 < 0) goto done;
             var20->unknown_14_ = var16;

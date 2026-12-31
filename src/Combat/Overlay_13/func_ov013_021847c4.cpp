@@ -19,7 +19,7 @@ extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 struct Struct_0205bc10;
 extern "C" void ResetTouchMenuCursorInput_0205bc10(struct Struct_0205bc10* cursor);
@@ -72,7 +72,7 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
 
     {
         int messageWindow = GetMessageWindow_020421a0();
-        struct SpriteAnimationList_0205a330* spriteList = *(struct SpriteAnimationList_0205a330**)(messageWindow + R(0x230,0x2e0));
+        struct SpriteList_0205a330* spriteList = *(struct SpriteList_0205a330**)(messageWindow + R(0x230,0x2e0));
         if (spriteList != 0) {
             ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount());
         }

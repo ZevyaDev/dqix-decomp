@@ -37,7 +37,7 @@ struct Struct_ov023_021dc520 {
     Struct_02075db0* pItemSprite_c4_;
     char unknown_c8_[REGION(0x60,0x64)];
     SpriteSet_0205ac40 spriteSet_12c_;
-    Sprite_0205ac40_2 metatiles_180_[30];
+    Metatile_0205ac40_2 metatiles_180_[30];
     char unknown_630_[REGION(0xc4,0x144)];
     unsigned short flags_774_;
     char unknown_776_[5];
@@ -66,7 +66,7 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
         if (!panel->isShown_79b_1_ || !(panel->flags_774_ & 0x2000)) return;
     }
     if (!(panel->flags_774_ & 2) || !panel->pItemData_4c_) return;
-    Sprite_0205ac40_2* metatile;
+    Metatile_0205ac40_2* metatile;
     Struct_ov023_021dc520_3* oamBuffer;
     if (panel->isSubScreen_77c_ == 0) {
         Struct_ov023_021dc520_3* mainOAMBuffer = func_0203be40(func_0203bd08());

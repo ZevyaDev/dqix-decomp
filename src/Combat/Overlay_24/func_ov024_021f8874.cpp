@@ -26,9 +26,9 @@ struct Struct_ov024_021f8874_4 {
 extern "C" int GetActionMPCost_ov024_021f87dc(struct Struct_ov024_021f8874* combatant, struct Struct_ov024_021f8874_4* actionData, int* mpCost);
 
 // USA: CanUseTacticAction_ov024_021f8874
-extern "C" ARM int CanUseTacticAction_ov024_021f8874(struct Struct_ov024_021f8874_2* tacticAI, struct Struct_ov024_021f8874_4* action, struct Struct_ov024_021f8874* member, int* mpCost) {
-    if (!action) return 0;
-    if (action->isTacticAIUseAllowed_b_3_ == 0) return 0;
+extern "C" ARM int CanUseTacticAction_ov024_021f8874(struct Struct_ov024_021f8874_2* tacticAI, struct Struct_ov024_021f8874_4* actionData, struct Struct_ov024_021f8874* member, int* mpCost) {
+    if (!actionData) return 0;
+    if (actionData->isTacticAIUseAllowed_b_3_ == 0) return 0;
     int isPartyMember = 0;
     short objectIndex = member->objectIndex_4_;
     if (objectIndex >= 0 && objectIndex <= 3) {
@@ -36,16 +36,16 @@ extern "C" ARM int CanUseTacticAction_ov024_021f8874(struct Struct_ov024_021f887
     }
     int requiredMP;
     if (isPartyMember) {
-        requiredMP = GetActionMPCost_ov024_021f87dc(member, action, mpCost);
+        requiredMP = GetActionMPCost_ov024_021f87dc(member, actionData, mpCost);
     } else {
-        requiredMP = action->mpCost_8_0_;
+        requiredMP = actionData->mpCost_8_0_;
     }
     unsigned short currentMP = tacticAI->pMember_8_->pCurrentStats_138_->currMP_2_;
     if (requiredMP > currentMP) return 0;
-    if (action->flags_10_ & 1) {
+    if (actionData->flags_10_ & 1) {
         if (member->pCurrentStats_138_->statusFlags_14_ & 0x100) return 0;
     }
-    if (action->flags_10_ & 2) {
+    if (actionData->flags_10_ & 2) {
         if (member->pCurrentStats_138_->statusFlags_14_ & 0x80) return 0;
     }
     return 1;

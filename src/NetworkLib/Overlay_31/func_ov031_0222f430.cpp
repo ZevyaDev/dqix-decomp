@@ -22,7 +22,7 @@ extern "C" unsigned char GetScrollBarThumbOffset_ov031_022351d0();
 extern "C" void DisableButtonBarInput_ov031_02222e98();
 extern "C" void EnableButtonBarInput_ov031_02222e80();
 extern "C" void FreeCursorSprites_ov031_022238cc();
-extern "C" void func_ov031_0222f9ec();
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec();
 extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4();
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0223060c(int);
@@ -41,14 +41,14 @@ extern "C" ARM void UpdateConnectionSettingsScroll_ov031_0222f430() {
         if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->redrawDelay_41_) return;
         FreeCursorSprites_ov031_022238cc();
         gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = (GetScrollBarThumbOffset_ov031_022351d0() * 145) / 55;
-        func_ov031_0222f9ec();
+        DrawConnectionSettingsRows_ov031_0222f9ec();
         gConnectionSettingsPage_ov031_02290ca0.pWork_8_->redrawDelay_41_ = 4;
         return;
     case 3: {
         gConnectionSettingsPage_ov031_02290ca0.pWork_8_->isScrollBarDragged_45_ = 0;
         gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = (GetScrollBarThumbOffset_ov031_022351d0() * 145) / 55;
         PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-        func_ov031_0222f9ec();
+        DrawConnectionSettingsRows_ov031_0222f9ec();
         int rowOffset = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
         if (rowOffset == 0) {
             UpdateConnectionSettingsCursor_ov031_022308d4();

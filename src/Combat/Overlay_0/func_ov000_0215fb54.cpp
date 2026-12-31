@@ -4,16 +4,16 @@ struct Struct_ov000_02182e6c { short actionId_0_; short firstCalledMonsterId_2_;
 struct Struct_ov024_021fea1c { int unknown_0_; int unknown_4_; };
 extern Struct_ov000_02182e6c gActionMonsterTable_ov000_02182e6c[];
 
-// USA: func_ov000_0215fb54
-extern "C" ARM int func_ov000_0215fb54(int arg0, int arg1, Struct_ov024_021fea1c* arg2) {
-    Struct_ov000_02182e6c* var0 = gActionMonsterTable_ov000_02182e6c;
-    while (var0->actionId_0_ != -1) {
-        if (var0->actionId_0_ == arg1) {
-            arg2->unknown_0_ = var0->firstCalledMonsterId_2_;
-            arg2->unknown_4_ = var0->secondCalledMonsterId_4_;
-            return var0->calledMonsterCount_6_;
+// USA: GetCalledMonsterIds_ov000_0215fb54
+extern "C" ARM int GetCalledMonsterIds_ov000_0215fb54(int battle, int actionId, Struct_ov024_021fea1c* calledMonsterIds) {
+    Struct_ov000_02182e6c* actionMonsterEntry = gActionMonsterTable_ov000_02182e6c;
+    while (actionMonsterEntry->actionId_0_ != -1) {
+        if (actionMonsterEntry->actionId_0_ == actionId) {
+            calledMonsterIds->unknown_0_ = actionMonsterEntry->firstCalledMonsterId_2_;
+            calledMonsterIds->unknown_4_ = actionMonsterEntry->secondCalledMonsterId_4_;
+            return actionMonsterEntry->calledMonsterCount_6_;
         }
-        var0++;
+        actionMonsterEntry++;
     }
     return -1;
 }

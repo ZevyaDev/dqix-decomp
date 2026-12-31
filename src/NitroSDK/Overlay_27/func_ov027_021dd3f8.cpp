@@ -3,16 +3,16 @@
 #include "NitroSDK/ProcessorContext.h"
 
 struct Struct_ov027_021dd3f8 {
-	Struct_ov027_021dd3f8* unknown_0_;
+	Struct_ov027_021dd3f8* pNext_0_;
 	union {
 		unsigned int unknown_4_;
 		struct {
-			unsigned int unknown_4_0_ : 1;
-			unsigned int unknown_4_1_ : 31;
+			unsigned int isQueued_4_0_ : 1;
+			unsigned int priority_4_1_ : 31;
 		};
 	};
 	unsigned int pFunction_8_;
-	unsigned int unknown_c_;
+	unsigned int pFinishFunction_c_;
 };
 
 struct Struct_ov027_021e3420_3 { void* pContext_0_; };
@@ -20,71 +20,71 @@ extern Struct_ov027_021e3420_3 gMultibootWorkerContext_ov027_021e3420;
 
 extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 
-// USA: func_ov027_021dd3f8
-extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3) {
-	Struct_ov027_021dd3f8* var0 = (Struct_ov027_021dd3f8*)arg0;
-	ProcessorContext* var1 = (ProcessorContext*)gMultibootWorkerContext_ov027_021e3420.pContext_0_;
+// USA: QueueMultibootWorkerJob_ov027_021dd3f8
+extern "C" ARM void QueueMultibootWorkerJob_ov027_021dd3f8(void* jobToQueue, unsigned int jobFunction, unsigned int finishFunction, unsigned int requestedPriority) {
+	Struct_ov027_021dd3f8* job = (Struct_ov027_021dd3f8*)jobToQueue;
+	ProcessorContext* workerContext = (ProcessorContext*)gMultibootWorkerContext_ov027_021e3420.pContext_0_;
 	if (!IsMultibootWorkerStarted_ov027_021dd3b0()) return;
-	if (var0->unknown_4_0_) return;
+	if (job->isQueued_4_0_) return;
 
-	unsigned int var2 = arg3;
-	if (var2 > 0x1f) {
-		unsigned int var3 = GetContextPriority(var1);
-		if (var2 == 0x20) {
-			var2 = (var3 != 0) ? (var3 - 1) : 0;
-		} else if (var2 == 0x21) {
-			var2 = (var3 < 0x1f) ? (var3 + 1) : 0x1f;
-		} else if (var2 == 0x22) {
-			var2 = var3;
+	unsigned int priority = requestedPriority;
+	if (priority > 0x1f) {
+		unsigned int workerPriority = GetContextPriority(workerContext);
+		if (priority == 0x20) {
+			priority = (workerPriority != 0) ? (workerPriority - 1) : 0;
+		} else if (priority == 0x21) {
+			priority = (workerPriority < 0x1f) ? (workerPriority + 1) : 0x1f;
+		} else if (priority == 0x22) {
+			priority = workerPriority;
 		} else {
-			var2 = 0x1f;
+			priority = 0x1f;
 		}
 	}
 
-	int var4 = DisableIRQInterrupts();
-	var0->unknown_4_0_ = 1;
-	var0->unknown_4_1_ = var2;
-	var0->pFunction_8_ = arg1;
-	var0->unknown_c_ = arg2;
+	int priorState = DisableIRQInterrupts();
+	job->isQueued_4_0_ = 1;
+	job->priority_4_1_ = priority;
+	job->pFunction_8_ = jobFunction;
+	job->pFinishFunction_c_ = finishFunction;
 
-	Struct_ov027_021dd3f8** var5 = (Struct_ov027_021dd3f8**)((char*)var1 + 0xc0);
-	Struct_ov027_021dd3f8* var6 = *var5;
-	if (var6 == 0) {
-		if (var0 == (Struct_ov027_021dd3f8*)((char*)var1 + 0xc4)) {
+	Struct_ov027_021dd3f8** queueHead = (Struct_ov027_021dd3f8**)((char*)workerContext + 0xc0);
+	Struct_ov027_021dd3f8* headJob = *queueHead;
+	if (headJob == 0) {
+		if (job == (Struct_ov027_021dd3f8*)((char*)workerContext + 0xc4)) {
 			gMultibootWorkerContext_ov027_021e3420.pContext_0_ = 0;
 		}
-		*var5 = var0;
-		MarkContextReadyAndSwitch(var1);
+		*queueHead = job;
+		MarkContextReadyAndSwitch(workerContext);
 	} else {
-		Struct_ov027_021dd3f8* var7 = *(Struct_ov027_021dd3f8* volatile*)var5;
-		if (var0 == (Struct_ov027_021dd3f8*)((char*)var1 + 0xc4)) {
-			Struct_ov027_021dd3f8* var8 = var7;
-			Struct_ov027_021dd3f8* var9 = var8->unknown_0_;
-			if (var9 != 0) {
+		Struct_ov027_021dd3f8* firstJob = *(Struct_ov027_021dd3f8* volatile*)queueHead;
+		if (job == (Struct_ov027_021dd3f8*)((char*)workerContext + 0xc4)) {
+			Struct_ov027_021dd3f8* lastJob = firstJob;
+			Struct_ov027_021dd3f8* followingJob = lastJob->pNext_0_;
+			if (followingJob != 0) {
 				do {
-					var8 = var9;
-					var9 = var8->unknown_0_;
-				} while (var9 != 0);
+					lastJob = followingJob;
+					followingJob = lastJob->pNext_0_;
+				} while (followingJob != 0);
 			}
-			var8->unknown_0_ = var0;
+			lastJob->pNext_0_ = job;
 			gMultibootWorkerContext_ov027_021e3420.pContext_0_ = 0;
 		} else {
-			if (var2 < var7->unknown_4_1_) {
-				*var5 = var0;
-				var0->unknown_0_ = var7;
+			if (priority < firstJob->priority_4_1_) {
+				*queueHead = job;
+				job->pNext_0_ = firstJob;
 			} else {
-				Struct_ov027_021dd3f8* var10 = var7;
-				Struct_ov027_021dd3f8* var11;
+				Struct_ov027_021dd3f8* previousJob = firstJob;
+				Struct_ov027_021dd3f8* nextJob;
 				goto test_cur;
 				do {
-					var10 = var11;
+					previousJob = nextJob;
 				test_cur:
-					var11 = var10->unknown_0_;
-				} while (var11 != 0 && var2 >= var11->unknown_4_1_);
-				var0->unknown_0_ = var11;
-				var10->unknown_0_ = var0;
+					nextJob = previousJob->pNext_0_;
+				} while (nextJob != 0 && priority >= nextJob->priority_4_1_);
+				job->pNext_0_ = nextJob;
+				previousJob->pNext_0_ = job;
 			}
 		}
 	}
-	SetIRQInterruptState(var4);
+	SetIRQInterruptState(priorState);
 }

@@ -68,7 +68,7 @@ struct MessageWindow_02021b84 {
     int unknown_880_;
     int usedGlyphSlotCount_9b4_;
     Struct_0204166c glyphSlots_9b8_[0x80];
-    unsigned char unknown_17b8_[0x80];
+    unsigned char glyphSlotUseCounts_17b8_[0x80];
     int npcIndex_1838_;
     int savedNPCFacing_183c_;
     int unknown_1710_;
@@ -119,7 +119,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_17e9_[2];
     unsigned char unknown_17eb_;
     unsigned char unknown_19bc_;
-    unsigned char unknown_19bd_;
+    unsigned char isMessageActive_19bd_;
     unsigned char unknown_19be_;
     unsigned char unknown_19bf_;
     unsigned char isShaking_19c0_;
@@ -217,7 +217,7 @@ struct MessageWindow_02021b84 {
     int unknown_9b0_;
     int usedGlyphSlotCount_9b4_;
     Struct_0204166c glyphSlots_9b8_[0x80];
-    unsigned char unknown_17b8_[0x80];
+    unsigned char glyphSlotUseCounts_17b8_[0x80];
     int npcIndex_1838_;
     int savedNPCFacing_183c_;
     int unknown_1840_;
@@ -270,7 +270,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_19b9_[0x2];
     unsigned char unknown_19bb_;
     unsigned char unknown_19bc_;
-    unsigned char unknown_19bd_;
+    unsigned char isMessageActive_19bd_;
     unsigned char unknown_19be_;
     unsigned char unknown_19bf_;
     unsigned char isShaking_19c0_;

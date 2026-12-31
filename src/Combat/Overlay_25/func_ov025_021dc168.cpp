@@ -11,7 +11,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short* indices, int maxCount, int arg3);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" int IsCombatantMovingAlongPath_0204936c(unsigned char* combatant);
-extern "C" void func_ov025_021dc220(void* arg0);
+extern "C" void PrepareActionActors_ov025_021dc220(void* battleScene);
 
 struct Struct_ov025_021dc168 {
     char unknown_0_[0x20];
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov025_021dc168(struct Struct_ov025_021dc168_3* arg0) {
             var5 = var5->pNext_30_;
         }
         if (var6) {
-            func_ov025_021dc220(arg0);
+            PrepareActionActors_ov025_021dc220(arg0);
         }
     }
 }

@@ -42,7 +42,7 @@ extern "C" ARM void LoadActionTables_02079900(ActionTables_02108e10* actionTable
 #else
         Type_02079900 entryCallback = &func_02079808;
 #endif
-        func_02079a58(&actionTables->actionTable_0_, allocator, fileData, entryCallback, NULL
+        LoadActionTable_02079a58(&actionTables->actionTable_0_, allocator, fileData, entryCallback, NULL
 #if !defined(jpn)
                       , NULL
 #endif

@@ -44,7 +44,7 @@ struct Struct_020e3f1c_7 {
 #else
     char unknown1_0_[0x10];
 #endif
-    unsigned short unknown_10_;
+    unsigned short monsterListId_10_;
 };
 
 struct Struct_020e3f1c_8 {
@@ -237,7 +237,7 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
 #if defined(jpn)
         if (CompareStrings_020d3018(monster->pMonsterData_180_->unknown_0_, data_020f2e30) == 0) {
 #else
-        if (monster->pMonsterData_180_->unknown_10_ == 0x133) {
+        if (monster->pMonsterData_180_->monsterListId_10_ == 0x133) {
 #endif
             task->cameraMode_e_ = 2;
         } else if (monster->monsterFlags_17d_ & 4) {

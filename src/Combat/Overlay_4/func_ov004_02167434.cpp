@@ -38,7 +38,7 @@ extern "C" struct Struct_0205d594* func_0205ec34(void);
 extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3* questManager, unsigned char questNumber);
 extern "C" int CancelQuest_02095d30(struct QuestManager_02065990_3* questManager, int questId, int isFlagsCleared);
 extern "C" void BuildQuestLists_ov004_02166198(void);
-extern "C" void func_ov004_02165f2c(void);
+extern "C" void BuildShownQuestList_ov004_02165f2c(void);
 extern "C" void ResetQuestListPageNumbers_ov004_02165ef4(void* menu);
 extern "C" void MoveQuestListCursorToQuest_ov004_02166730(void* menu, int questNumber);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
@@ -76,7 +76,7 @@ extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
     inline_ov004_02167434()->savedQuestStates_51_[stateByteIndex] |= questStateBits;
 
     BuildQuestLists_ov004_02166198();
-    func_ov004_02165f2c();
+    BuildShownQuestList_ov004_02165f2c();
 
     struct Struct_ov004_02167434* questList = inline_ov004_02167434();
     struct Struct_ov004_02167434_2* quest = questList->pFirstShownQuest_8_;

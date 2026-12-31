@@ -2,7 +2,7 @@
 
 extern "C" void* GetQuestBattleScript_0209dccc();
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
-extern "C" void func_0209ed0c(void*, int, int);
+extern "C" void FilterDefeatRecordsByAttackerInactivityOrStance_0209ed0c(void*, int, int);
 
 // USA: func_0209d054
 extern "C" ARM int func_0209d054(void* arg0) {
@@ -10,6 +10,6 @@ extern "C" ARM int func_0209d054(void* arg0) {
     if (var0 == NULL) return 0;
     int var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     int var2 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 8);
-    func_0209ed0c(var0, var1, var2);
+    FilterDefeatRecordsByAttackerInactivityOrStance_0209ed0c(var0, var1, var2);
     return 1;
 }

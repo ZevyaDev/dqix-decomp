@@ -4,7 +4,7 @@
 struct Struct_0201bc94;
 struct Struct_020541a4;
 
-extern "C" void func_ov002_02153e90(void* arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(void* effectResult);
 extern "C" struct Struct_0201bc94* GetZone3D_02012fe4();
 extern "C" int CanHideFromMonstersInZone_0201bc94(struct Struct_0201bc94* zone);
 extern "C" void* GetParty_02010828(GameState* gameState);
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov002_02154824(void* arg0, unsigned char* arg1, int arg2
     if (arg2 == 0) return 0;
 
     var3 = 0;
-    func_ov002_02153e90(arg1 + 8);
+    ClearFieldActionEffectResult_ov002_02153e90(arg1 + 8);
     if (CanHideFromMonstersInZone_0201bc94(GetZone3D_02012fe4())) {
         var0 = GameState::GetInstance();
         var1 = (unsigned char*)GetParty_02010828(var0);

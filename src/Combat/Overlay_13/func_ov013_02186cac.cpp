@@ -13,9 +13,9 @@ struct TextWindow_0205d0e0 {
 extern "C" TextWindow_0205d0e0* GetCursorTextWindow_0205d8c4(TextWindowManager_0205d81c*);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 struct Struct_ov013_02186cac {
     char unknown_0_[0x3c];
@@ -34,7 +34,7 @@ extern "C" ARM void DrawSkillPointAllocationCursorSprite_ov013_02186cac(void* al
     short x, y;
     unsigned char state;
     Struct_ov013_02186cac* spriteSet;
-    SpriteAnimationList_0205a254* spriteList;
+    SpriteList_0205a254* spriteList;
     unsigned char* sprite;
 
     if (*(void**)(allocationWindowsBytes + 0x18) == 0) return;
@@ -58,14 +58,14 @@ extern "C" ARM void DrawSkillPointAllocationCursorSprite_ov013_02186cac(void* al
     }
 
     spriteSet = *(Struct_ov013_02186cac**)(allocationWindowsBytes + 0x18);
-    spriteList = (SpriteAnimationList_0205a254*)spriteSet->pSpriteList_3c_;
+    spriteList = (SpriteList_0205a254*)spriteSet->pSpriteList_3c_;
     if (spriteList == 0) return;
 
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(*(unsigned short*)(allocationWindowsBytes + 0x1c));
     sprite = ((unsigned char*)((OBJSpriteSet::List*)(spriteList))->GetSprite(*(unsigned short*)(allocationWindowsBytes + 0x1c)));
     if (sprite != 0) sprite[0x15] |= 8;
 
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(*(int*)(allocationWindowsBytes + 0x14));
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)spriteList))->UpdateAll(*(int*)(allocationWindowsBytes + 0x14));
 
     sprite = ((unsigned char*)((OBJSpriteSet::List*)(spriteList))->GetSprite(*(unsigned short*)(allocationWindowsBytes + 0x1c)));
     if (sprite != 0) {

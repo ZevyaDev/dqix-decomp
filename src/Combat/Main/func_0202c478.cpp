@@ -5,7 +5,7 @@ extern "C" ARM void SaveAndDisableVCounterInterrupt_020d8654(void);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
 struct Struct_0202ba08_2;
-extern "C" ARM struct Struct_0202ba08_2* func_0202ba08(struct Struct_0202ba08_2* arg0, struct Struct_0202ba08_2* arg1);
+extern "C" ARM struct Struct_0202ba08_2* CopyFoundHost_0202ba08(struct Struct_0202ba08_2* destination, struct Struct_0202ba08_2* source);
 
 // USA: ExpireFoundHosts_0202c478
 extern "C" ARM void ExpireFoundHosts_0202c478(LocalWireless_0202b2f0* wireless) {
@@ -19,7 +19,7 @@ extern "C" ARM void ExpireFoundHosts_0202c478(LocalWireless_0202b2f0* wireless) 
         }
         int j;
         for (j = i; j < *(int*)(wirelessBytes + 0xc) - 1; j++) {
-            func_0202ba08((struct Struct_0202ba08_2*)(wirelessBytes + 0x10 + j * 0xc0),
+            CopyFoundHost_0202ba08((struct Struct_0202ba08_2*)(wirelessBytes + 0x10 + j * 0xc0),
                                 (struct Struct_0202ba08_2*)(wirelessBytes + 0x10 + (j + 1) * 0xc0));
         }
         (*(int*)(wirelessBytes + 0xc))--;

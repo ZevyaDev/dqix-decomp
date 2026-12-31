@@ -63,7 +63,7 @@ struct Struct_ov004_021707e8_3 {
     unsigned char unknown1_3_[3];
     signed char pageCount_6_;
 #endif
-    unsigned char category_7_;
+    unsigned char categoryEntryId_7_;
     unsigned char vocationSlot_8_;
 #if !defined(jpn)
     unsigned char unknown_9_[2];
@@ -107,7 +107,7 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
     int isCurrentVocation;
     Struct_ov004_02161514_4* textObject;
 
-    data_ov004_021707e8.category_7_ = 0x65;
+    data_ov004_021707e8.categoryEntryId_7_ = 0x65;
     objectList = GetMenuObjectList_ov011_021849c8(menu);
     hasNoSpells = 0;
     isGreyedOut = 0;

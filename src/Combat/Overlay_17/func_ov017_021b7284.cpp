@@ -164,7 +164,7 @@ extern "C" void InitBattleScene_ov000_02160140(void* battleScene);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
 extern "C" void func_ov000_021605d0(unsigned char* arg0, Struct_ov000_021605d0* arg1);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
-extern "C" void func_0205859c(Struct_0205859c* arg0);
+extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c* effectManager);
 extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
 struct Struct_0200ffc0;
 extern "C" void* GetShip_0200ffc0(Struct_0200ffc0* gameState);
@@ -223,7 +223,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
     memset(&encounter, 0, sizeof(encounter));
 
     if (scriptedBattleId >= 0) {
-        func_02074114(&battleManager->scriptedBattle_2c_, scriptedBattleId);
+        LoadScriptedBattle_02074114(&battleManager->scriptedBattle_2c_, scriptedBattleId);
         Struct_02074060* scriptedBattle = &battleManager->scriptedBattle_2c_;
         for (i = 0; i < 3; i++) {
             encounter.unknown_0_[i] = scriptedBattle->monsterIds_2_[i];
@@ -305,7 +305,7 @@ done:
     sceneParams.unknown_4_ = &battleManager->battleSetup_1c_;
     func_ov000_021605d0((unsigned char*)battleManager->pBattleScene_6ac_, &sceneParams);
     zone->unknown_105_ |= 1;
-    func_0205859c(GetEffectManager_02057924());
+    ClearEffectsAndUnkeptResources_0205859c(GetEffectManager_02057924());
     LocalWireless_0202c1a4* wireless = func_0202ae18();
 
     if (battleManager->unknown_20_ != 0) {

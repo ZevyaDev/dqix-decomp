@@ -17,7 +17,7 @@ struct Struct_0201f0f0 {
 };
 
 struct Struct_0201f170 {
-    signed short unknown_0_;
+    signed short idOrTimeOfDay_0_;
     char unknown_2_[0xa];
 };
 

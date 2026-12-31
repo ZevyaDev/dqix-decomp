@@ -112,7 +112,7 @@ extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int
 extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(void* arg0, int isVisible);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" Struct_ov023_021f2e6c_9* func_0202ed64(void* arg0);
-extern "C" void func_ov000_0216d2d0(void* arg0);
+extern "C" void InitBattleCamera_ov000_0216d2d0(void* camera);
 struct Struct_0202ed0c_2;
 struct Struct_0202ed0c;
 extern "C" void func_0202ed0c(Struct_0202ed0c_2*, Struct_0202ed0c*);
@@ -412,8 +412,8 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                 *(int*)(messageWindow + Enum_ov023_021f2e6c_2456) = 1;
                 int monsterId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->monsterId_84_;
                 if (monsterId > 0) {
-                    unsigned char* sourceObject = FindEnemyModel_ov000_02162d88(battleScene, monsterId);
-                    if (sourceObject != 0) {
+                    unsigned char* enemyModel = FindEnemyModel_ov000_02162d88(battleScene, monsterId);
+                    if (enemyModel != 0) {
                         GameState* gameState = GameState::GetInstance();
                         int objectIndex = 0xc0;
                         for (int i = 0xc0; i <= 0xc7; i++) {
@@ -432,7 +432,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                             *(short*)(shownEnemy + 4) = objectIndex;
                             SetCombatantBattleState_02049c88(shownEnemy, battleState);
                             SetEnemyMonsterData_02048850((Struct_02048850*)shownEnemy, (Struct_02048850_2*)previousMonsterData);
-                            CloneEnemyObject_02048588(sourceObject, shownEnemy);
+                            CloneEnemyObject_02048588(enemyModel, shownEnemy);
                             *(int*)(shownEnemy + 0x138) = currentStats;
                             ((Object3D*)shownEnemy)->SetField06(*(unsigned short*)(battleScene + Enum_ov023_021f2e6c_3784));
                             SetMotion_02033b88((Struct_02010604*)shownEnemy, 0);
@@ -485,7 +485,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                             *(unsigned char*)(battleScene + Enum_ov023_021f2e6c_21950) = 0;
                             void* camera = GetBattleCamera_ov000_02160f14(battleScene);
                             Struct_ov023_021f2e6c_9 savedCamera = *func_0202ed64(camera);
-                            func_ov000_0216d2d0(camera);
+                            InitBattleCamera_ov000_0216d2d0(camera);
                             func_0202ed0c((Struct_0202ed0c_2*)camera, (Struct_0202ed0c*)&savedCamera);
                             InitEnemy_02048614(shownEnemy);
                             *(short*)(battleScene + Enum_ov023_021f2e6c_21946) = 0;

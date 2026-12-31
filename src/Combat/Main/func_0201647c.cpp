@@ -146,7 +146,7 @@ extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
     }
     CreatePotsAndBarrels_02013b70(zone, zone->pAllocator_68_);
     if ((*(unsigned short*)(zone->unk_276c + 0x6e))) {
-        func_02013cb0(zone, (*(unsigned short*)(zone->unk_276c + 0x6e)));
+        MarkPotsAndBarrelsBrokenByMask_02013cb0(zone, (*(unsigned short*)(zone->unk_276c + 0x6e)));
         (*(unsigned short*)(zone->unk_276c + 0x6e)) = 0;
     }
     if ((*(unsigned short*)(zone->unk_276c + 0x6c))) {

@@ -18,7 +18,7 @@ extern "C" int LoadEffectResource_02057de0(EffectManager_02057de0_2* effectManag
 extern "C" int CollectEffectSlotsByEffectId_02058680(char* effectManager, int effectId, void** outSlots, int maxCount);
 
 struct Struct_020dbdc0;
-extern "C" void func_020dbf70(struct Struct_020dbdc0* arg0);
+extern "C" void RemoveEffectLoadTask_020dbf70(struct Struct_020dbdc0* effectLoader);
 
 extern "C" int GetEffectManager_02057924(void);
 
@@ -42,14 +42,14 @@ extern "C" ARM void UpdateEffectLoader_020dbdc0(EffectLoader_020dbd9c* effectLoa
             backgroundLoader->GetLoadedFileByID(effectLoader->loadTaskId_c_, &loadedFileData, &fileSize);
             void* fileData = effectLoader->unknown_0_->Allocate(fileSize);
             if (fileData == NULL) {
-                func_020dbf70((struct Struct_020dbdc0*)effectLoader);
+                RemoveEffectLoadTask_020dbf70((struct Struct_020dbdc0*)effectLoader);
                 return;
             }
             memcpy(fileData, loadedFileData, fileSize);
             ((TextureArena*)(effectLoader->unknown_4_))->Restore();
             LoadEffectResource_02057de0(effectManager, effectLoader->effectId_8_, effectLoader->unknown_0_, (int)fileData, (int)fileSize);
             ((TextureArena*)(effectLoader->unknown_4_))->Save();
-            func_020dbf70((struct Struct_020dbdc0*)effectLoader);
+            RemoveEffectLoadTask_020dbf70((struct Struct_020dbdc0*)effectLoader);
             effectLoader->loadState_10_ = 2;
         }
     }

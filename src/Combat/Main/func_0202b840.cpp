@@ -6,7 +6,7 @@ extern char data_020feffc[];
 extern "C" int GetLocalWirelessLinkState_0202d6a8(void);
 extern "C" int EndLocalWirelessHostSearch_0202d0b4(void);
 void SleepCurrentContext(unsigned int);
-extern "C" int func_0202dc40(int arg0, void* arg1);
+extern "C" int ConnectToWirelessHost_0202dc40(int connectMode, void* foundHost);
 unsigned long long GetCurrentTimestamp(void);
 
 // USA: ConnectToFoundHost_0202b840
@@ -37,7 +37,7 @@ extern "C" ARM int ConnectToFoundHost_0202b840(int* wireless, int hostIndex) {
         SleepCurrentContext(1);
     }
 
-    func_0202dc40(5, data_020feffc + hostIndex * 0xc0);
+    ConnectToWirelessHost_0202dc40(5, data_020feffc + hostIndex * 0xc0);
     *wireless = 6;
 
     gameState = GameState::GetInstance();

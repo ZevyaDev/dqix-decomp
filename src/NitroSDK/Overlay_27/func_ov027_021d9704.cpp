@@ -23,7 +23,7 @@ struct Struct_ov027_021d9704 {
 	unsigned short unknown_4_;
 };
 
-extern "C" void *func_ov027_021dd638(struct Struct_ov027_021d9704 *arg0, void *arg1);
+extern "C" void *WriteMultibootPacketHeader_ov027_021dd638(struct Struct_ov027_021d9704 *packetHeader, void *packet);
 extern "C" int SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void *packet);
 
 #pragma optimize_for_size off
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov027_021d9704(void) {
 
 		var8.packetType_0_ = 3;
 		var8.fileIndex_2_ = (unsigned short)var1;
-		var9 = func_ov027_021dd638(&var8, var6);
+		var9 = WriteMultibootPacketHeader_ov027_021dd638(&var8, var6);
 		if (var9 != NULL) {
 			VectorizedInvertedMemcpy((char *)gMultibootParent_ov027_021e33ec + 0x1400 + 0x388 + var1 * 0x5d4, var9, 0xe4);
 		}

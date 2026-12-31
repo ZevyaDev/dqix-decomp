@@ -85,7 +85,7 @@ extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int)
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState *);
 struct Struct_02052e2c;
 extern "C" Struct_0209a678_2 * GetAppearance_02052e2c(Struct_02052e2c*);
-extern "C" void func_ov017_021bbae4(Struct_ov000_0215b278 *, int, int);
+extern "C" void SetUpLuidaEventTask_ov017_021bbae4(Struct_ov000_0215b278 *, int, int);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
@@ -210,7 +210,7 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
             Struct_020bc1ec *zone   = GetZone3D_02012fe4();
             Struct_ov000_0215b278 *eventTask     = *(Struct_ov000_0215b278 **) (gameResources + 0x3000 + RES_NODE_C_021638e4);
             Struct_0209a678_2 *leaderAppearance = GetAppearance_02052e2c((Struct_02052e2c*)(gameState->GetGameObjectByIndex(GetOwnPartyLeaderObjectIndex_020100b0(gameState))));
-            func_ov017_021bbae4(eventTask, zone->unknown_8_, 2);
+            SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->unknown_8_, 2);
             eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
             eventTask->gender_ce_ = leaderAppearance->unknown_14_0_;
             if (pattyMenu->flags_464_ & 0x40) {

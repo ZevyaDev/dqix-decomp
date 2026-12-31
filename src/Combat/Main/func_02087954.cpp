@@ -9,13 +9,13 @@ struct Struct_02087954 {
     int agilityBuff_58_6_ : 3;
 };
 
-// USA: func_02087954
-extern "C" ARM int func_02087954(struct Struct_02087954* arg0, int arg1) {
-    if (arg0->statusFlags_14_ & 1) return 0;
-    if (arg1 == 0) {
-        if (arg0->agilityBuff_58_6_ < 2) return 1;
+// USA: CanChangeAgilityBuff_02087954
+extern "C" ARM int CanChangeAgilityBuff_02087954(struct Struct_02087954* stats, int isLowering) {
+    if (stats->statusFlags_14_ & 1) return 0;
+    if (isLowering == 0) {
+        if (stats->agilityBuff_58_6_ < 2) return 1;
     } else {
-        if (arg0->agilityBuff_58_6_ > -2) return 1;
+        if (stats->agilityBuff_58_6_ > -2) return 1;
     }
     return 0;
 }

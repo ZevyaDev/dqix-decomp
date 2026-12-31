@@ -27,7 +27,7 @@ extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void*,
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void ActivateZoneForMember_ov017_0219dc90(GameResources*,int,int,int,int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(); extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*,int);
-extern "C" void func_ov017_021c8f3c(int,int); extern "C" void __clear(void*,int);
+extern "C" void SendFieldMonsterSpawn_ov017_021c8f3c(int,int); extern "C" void __clear(void*,int);
 extern "C" void SendFieldMonsterState_ov017_021c95ec(int,int,int,int,int,Struct_ov017_021c48f0_3,int,int,int);
 extern "C" void func_ov017_021c9168(int,int,int,int,Struct_ov017_021c48f0_3,Struct_ov017_021c48f0_3,int);
 extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int,int,int,Struct_ov017_021c48f0_3,int,int,int);
@@ -90,7 +90,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
                 monsterPosition=*(Struct_ov017_021c48f0_4*)&monster->obj3D_.position_;
                 monsterRotation=*(Struct_ov017_021c48f0_4*)&monster->obj3D_.rotation_;
                 targetObjectIndex=((Struct_ov017_021c48f0_6*)monster)->targetObjectIndex_166_;
-                func_ov017_021c8f3c(i+firstMonsterIndex,protagonistObjectIndex);
+                SendFieldMonsterSpawn_ov017_021c8f3c(i+firstMonsterIndex,protagonistObjectIndex);
                 switch(((Struct_ov017_021c48f0_6*)monster)->state_130_) {
                 case 1: __clear(&emptyPosition,12); SendFieldMonsterState_ov017_021c95ec(zoneId,i,monsterId,1,-1,emptyPosition,0,0,0); break;
                 case 2: func_ov017_021c9168(zoneId,i,monsterId,((Struct_ov017_021c48f0_6*)monster)->targetNodeId_164_,monsterPosition.components_0_,monsterRotation.components_0_,protagonistObjectIndex); break;

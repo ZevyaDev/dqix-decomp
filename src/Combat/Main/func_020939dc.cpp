@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern "C" void func_020938f0(void* arg0);
+extern "C" void InitNoticeQueue_020938f0(void* noticeQueueBytes);
 
 // USA: StartNoticeQueue_020939dc
 extern "C" ARM void StartNoticeQueue_020939dc(void* noticeQueue) {
-    func_020938f0(noticeQueue);
+    InitNoticeQueue_020938f0(noticeQueue);
 #if defined(jpn)
     *((unsigned char*)noticeQueue + 0x139) = (*((unsigned char*)noticeQueue + 0x139) & ~1) | 1;
 #else

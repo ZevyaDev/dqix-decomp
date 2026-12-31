@@ -19,13 +19,13 @@ struct Struct_ov028_021d8a40 {
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 
-// USA: func_ov028_021d8a40
-extern "C" ARM void func_ov028_021d8a40(Struct_ov028_021d8a40* arg0, unsigned int arg1) {
-    InitTextWindow_0204c684(arg0);
-    arg0->pCharacterData_8_ = arg1;
-    arg0->tileX_ac_ = 0;
-    arg0->tileY_ae_ = 0;
-    arg0->width_a8_ = 0x20;
-    arg0->height_aa_ = 0x20;
-    arg0->characterDataOffset_a0_ = 0;
+// USA: InitStaffRollTextWindow_ov028_021d8a40
+extern "C" ARM void InitStaffRollTextWindow_ov028_021d8a40(Struct_ov028_021d8a40* textWindow, unsigned int characterData) {
+    InitTextWindow_0204c684(textWindow);
+    textWindow->pCharacterData_8_ = characterData;
+    textWindow->tileX_ac_ = 0;
+    textWindow->tileY_ae_ = 0;
+    textWindow->width_a8_ = 0x20;
+    textWindow->height_aa_ = 0x20;
+    textWindow->characterDataOffset_a0_ = 0;
 }

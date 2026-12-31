@@ -6,7 +6,7 @@ struct Struct_ov031_02208f50_2 {
     unsigned char unknown_18_[64];
 };
 struct Struct_ov031_02208f50 {
-    unsigned long unknown_0_[5];
+    unsigned long hashWords_0_[5];
     unsigned long unknown_14_[2];
     unsigned char unknown_1c_[64];
 };
@@ -27,16 +27,16 @@ union Struct_0205faf4_23 { Struct_0205faf4_21 unknown_0_; };
 struct Struct_0205faf4_24;
 struct Struct_0205faf4_25;
 struct Struct_ov031_0220871c_2 {
-    unsigned char unknown_0_[48];
+    unsigned char masterSecret_0_[48];
     unsigned char unknown_30_;
     unsigned char unknown_31_;
     unsigned short cipherSuite_32_;
-    unsigned char unknown_34_[32];
-    unsigned char unknown_54_[32];
+    unsigned char clientRandom_34_[32];
+    unsigned char serverRandom_54_[32];
     union {
         unsigned char unknown_0_[32];
         unsigned char unknown1_0_[72];
-    } unknown_74_;
+    } sessionIDOrKeyBlock_74_;
     unsigned char* pWriteMACSecret_bc_;
     unsigned char* pWriteKey_c0_;
     unsigned char* unknown_c4_;
@@ -51,7 +51,7 @@ struct Struct_ov031_0220871c_2 {
     Struct_ov031_02208f50 sha1State_348_;
     Struct_ov031_02208f50_2 unknown_3a4_;
     Struct_ov031_02208f50_2 md5State_3fc_;
-    unsigned char unknown_454_;
+    unsigned char isServer_454_;
     unsigned char unknown_455_;
     unsigned char unknown_456_;
     unsigned char unknown_457_;
@@ -96,67 +96,67 @@ extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
 extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void func_ov031_0220ba44(void*, const void*, int);
 
-// USA: func_ov031_02208f50
-extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
-    int var4;
-    int var5;
+// USA: DeriveSSLRecordKeys_ov031_02208f50
+extern "C" ARM void DeriveSSLRecordKeys_ov031_02208f50(Struct_ov031_0220871c_2* sslConnection) {
+    int letterCount;
+    int blockIndex;
+    int i;
+    int keyBlockOffset;
+    int macSecretLength;
+    int keyLength;
     int var6;
-    switch (arg0->cipherSuite_32_) {
+    switch (sslConnection->cipherSuite_32_) {
         case 4:
-        var5 = var4 = 16;
+        keyLength = macSecretLength = 16;
         var6 = 0;
         break;
         case 5:
-        var4 = 20;
-        var5 = 16;
+        macSecretLength = 20;
+        keyLength = 16;
         var6 = 0;
         break;
     }
-    int var7 = 2 * (var4 + var5 + var6);
-    var1 = 0;
-    unsigned char var8;
-    unsigned char var9[20];
-    if (var7 > 0) {
-        var3 = 0;
+    int keyBlockLength = 2 * (macSecretLength + keyLength + var6);
+    blockIndex = 0;
+    unsigned char saltLetter;
+    unsigned char hashOutput[20];
+    if (keyBlockLength > 0) {
+        keyBlockOffset = 0;
         do {
-            Struct_ov031_02208f50* var10 = &arg0->sha1State_348_;
-            InitSHA1Hash_ov031_0220b8a0((unsigned int*)var10->unknown_0_);
-            var8 = var1 + 'A';
-            var2 = 0;
-            var0 = var1 + 1;
-            if (var0 > 0) do {
-                UpdateSHA1Hash_ov031_0220b8f4(var10, &var8, 1);
-                var2++;
-            } while (var2 < var0);
-            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_0_, 48);
-            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_54_, 32);
-            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_34_, 32);
-            FinishSHA1Hash_ov031_0220b9ac(var10, var9);
-            Struct_ov031_02208f50_2* var11 = &arg0->md5State_3fc_;
-            InitMD5Hash_ov031_0220afe0(var11);
-            UpdateMD5Hash_ov031_0220b028(var11, arg0->unknown_0_, 48);
-            UpdateMD5Hash_ov031_0220b028(var11, var9, 20);
-            FinishMD5Hash_ov031_0220b0e0(var11, arg0->unknown_74_.unknown1_0_ + var3);
-            var3 += 16;
-            var1++;
-        } while (var3 < var7);
+            Struct_ov031_02208f50* sha1State = &sslConnection->sha1State_348_;
+            InitSHA1Hash_ov031_0220b8a0((unsigned int*)sha1State->hashWords_0_);
+            saltLetter = blockIndex + 'A';
+            i = 0;
+            letterCount = blockIndex + 1;
+            if (letterCount > 0) do {
+                UpdateSHA1Hash_ov031_0220b8f4(sha1State, &saltLetter, 1);
+                i++;
+            } while (i < letterCount);
+            UpdateSHA1Hash_ov031_0220b8f4(sha1State, sslConnection->masterSecret_0_, 48);
+            UpdateSHA1Hash_ov031_0220b8f4(sha1State, sslConnection->serverRandom_54_, 32);
+            UpdateSHA1Hash_ov031_0220b8f4(sha1State, sslConnection->clientRandom_34_, 32);
+            FinishSHA1Hash_ov031_0220b9ac(sha1State, hashOutput);
+            Struct_ov031_02208f50_2* md5State = &sslConnection->md5State_3fc_;
+            InitMD5Hash_ov031_0220afe0(md5State);
+            UpdateMD5Hash_ov031_0220b028(md5State, sslConnection->masterSecret_0_, 48);
+            UpdateMD5Hash_ov031_0220b028(md5State, hashOutput, 20);
+            FinishMD5Hash_ov031_0220b0e0(md5State, sslConnection->sessionIDOrKeyBlock_74_.unknown1_0_ + keyBlockOffset);
+            keyBlockOffset += 16;
+            blockIndex++;
+        } while (keyBlockOffset < keyBlockLength);
     }
-    unsigned char* var12 = arg0->unknown_74_.unknown1_0_;
-    if (arg0->unknown_454_) {
-        arg0->pReadMACSecret_1d4_ = var12;
-        arg0->pReadKey_1d8_ = var12 + 2 * var4;
-        arg0->pWriteMACSecret_bc_ = var12 + var4;
-        arg0->pWriteKey_c0_ = arg0->pWriteMACSecret_bc_ + var4 + var5;
+    unsigned char* keyBlock = sslConnection->sessionIDOrKeyBlock_74_.unknown1_0_;
+    if (sslConnection->isServer_454_) {
+        sslConnection->pReadMACSecret_1d4_ = keyBlock;
+        sslConnection->pReadKey_1d8_ = keyBlock + 2 * macSecretLength;
+        sslConnection->pWriteMACSecret_bc_ = keyBlock + macSecretLength;
+        sslConnection->pWriteKey_c0_ = sslConnection->pWriteMACSecret_bc_ + macSecretLength + keyLength;
     } else {
-        arg0->pWriteMACSecret_bc_ = var12;
-        arg0->pWriteKey_c0_ = var12 + 2 * var4;
-        arg0->pReadMACSecret_1d4_ = var12 + var4;
-        arg0->pReadKey_1d8_ = arg0->pReadMACSecret_1d4_ + var4 + var5;
+        sslConnection->pWriteMACSecret_bc_ = keyBlock;
+        sslConnection->pWriteKey_c0_ = keyBlock + 2 * macSecretLength;
+        sslConnection->pReadMACSecret_1d4_ = keyBlock + macSecretLength;
+        sslConnection->pReadKey_1d8_ = sslConnection->pReadMACSecret_1d4_ + macSecretLength + keyLength;
     }
-    func_ov031_0220ba44(&arg0->readCipherState_1e0_, arg0->pReadKey_1d8_, 16);
-    func_ov031_0220ba44(&arg0->writeCipherState_c8_, arg0->pWriteKey_c0_, 16);
+    func_ov031_0220ba44(&sslConnection->readCipherState_1e0_, sslConnection->pReadKey_1d8_, 16);
+    func_ov031_0220ba44(&sslConnection->writeCipherState_c8_, sslConnection->pWriteKey_c0_, 16);
 }

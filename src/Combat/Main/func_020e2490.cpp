@@ -9,7 +9,7 @@ struct Struct_020e1568;
 extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 extern "C" void ResetCanvasLayout_020e1588(unsigned char* layout);
 extern "C" void InitCanvasWindow_020e15f8(char* canvasWindow, int isSubScreen, int windowIndex);
-struct SpriteAnimationList_02043368;
+struct SpriteList_02043368;
 
 struct YesNoWindow_020e2490 {
     void* unknown_0_;
@@ -23,16 +23,16 @@ struct YesNoWindow_020e2490 {
     signed char unknown_17_;
     short cursorX_18_;
     short cursorY_1a_;
-    short cursorAnimationIndex_1c_;
-    signed char cursorAnimationFlags_1e_;
+    short cursorSpriteId_1c_;
+    signed char cursorSpriteFlags_1e_;
     signed char unknown_1f_;
     void* pSpriteList_20_;
 };
 
 // USA: InitYesNoWindow_020e2490
 extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* spriteList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex) {
-    yesNoWindow->cursorAnimationIndex_1c_ = 0;
-    yesNoWindow->cursorAnimationFlags_1e_ = 8;
+    yesNoWindow->cursorSpriteId_1c_ = 0;
+    yesNoWindow->cursorSpriteFlags_1e_ = 8;
     yesNoWindow->cursorX_18_ = 0;
     yesNoWindow->cursorY_1a_ = 0;
     yesNoWindow->defaultCursorIndex_16_ = 0;
@@ -62,6 +62,6 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     *(void**)(yesNoWindow->pWindow_10_ + 0x4) = yesNoWindow->pLayout_c_;
 
     if (yesNoWindow->pSpriteList_20_ != NULL) {
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)yesNoWindow->pSpriteList_20_))->Reset();
+        ((OBJSpriteSet::List*)((struct SpriteList_02043368*)yesNoWindow->pSpriteList_20_))->Reset();
     }
 }

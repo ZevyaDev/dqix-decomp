@@ -40,23 +40,23 @@ extern int data_020f1b97;
 extern int gTeleportDestinationFileName_020f1baa;
 extern int data_020f1b6c;
 
-// USA: func_020a818c
-extern "C" ARM void func_020a818c(void* arg0, void* arg1) {
+// USA: LoadTeleportDestinationList_020a818c
+extern "C" ARM void LoadTeleportDestinationList_020a818c(void* destinationList, void* allocator) {
     BackgroundLoader::AddLockGlobal();
-    int var0 = 0;
+    int fileSize = 0;
     #if defined(jpn)
-    void* var1 = LoadFileIntoMemory((const char*)&data_020f1b97, g_fileScratchSpace, (unsigned int*)&var0);
+    void* fileData = LoadFileIntoMemory((const char*)&data_020f1b97, g_fileScratchSpace, (unsigned int*)&fileSize);
 #else
-    void* var1 = ExtractFileFromGP2((const char*)((const char*)&data_020f1b97), (const char*)((const char*)&gTeleportDestinationFileName_020f1baa), (unsigned int*)((unsigned int*)&var0));
+    void* fileData = ExtractFileFromGP2((const char*)((const char*)&data_020f1b97), (const char*)((const char*)&gTeleportDestinationFileName_020f1baa), (unsigned int*)((unsigned int*)&fileSize));
 #endif
-    if (var1 != 0) {
-        struct Struct_0201f040 var2;
-        data_02109fe0.pAllocator_0_ = arg1;
-        data_02109fe0.pDestinationList_4_ = arg0;
-        ((Script*)&var2)->Initialize();
-        ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1b6c);
-        ((Script*)((struct Struct_0201f040_2*)&var2))->Load((struct Struct_02013fb4*)var1, var0);
-        ((Script*)((struct Struct_0201f040_3*)&var2))->Execute();
+    if (fileData != 0) {
+        struct Struct_0201f040 script;
+        data_02109fe0.pAllocator_0_ = allocator;
+        data_02109fe0.pDestinationList_4_ = destinationList;
+        ((Script*)&script)->Initialize();
+        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1b6c);
+        ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)fileData, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
 }

@@ -4,16 +4,16 @@
 
 struct Struct_ov031_02205b48_2 {
 	unsigned char unknown_0_[0xf8];
-	int unknown_f8_;
+	int readLength_f8_;
 	unsigned char unknown_fc_[2];
-	signed char unknown_fe_;
+	signed char isKeepingReadBytes_fe_;
 };
 
 struct Struct_ov031_02205b48 {
 	unsigned char unknown_0_[0x64];
 	struct Struct_ov031_02205b48_2* pReceiveWorker_64_;
 	unsigned char unknown_68_[8];
-	short unknown_70_;
+	short stateFlags_70_;
 	unsigned char unknown_72_;
 	signed char socketType_73_;
 	unsigned short localPort_74_;
@@ -22,54 +22,54 @@ struct Struct_ov031_02205b48 {
 extern "C" void* func_ov031_02205c50(struct Struct_ov031_02205b48* arg0, int* arg1,
 	unsigned short* arg2, unsigned short* arg3, unsigned int* arg4);
 
-// USA: func_ov031_02205b48
-extern "C" ARM int func_ov031_02205b48(struct Struct_ov031_02205b48* arg0, void* arg1,
-	int arg2, unsigned short* arg3, unsigned int* arg4) {
-	unsigned short var0;
-	unsigned short var1;
-	int var2;
-	unsigned int var3;
-	int var4;
-	int var5 = DisableIRQInterrupts();
-	void* var6 = func_ov031_02205c50(arg0, &var2, &var0, &var1, &var3);
+// USA: CopyReceivedTCPSocketData_ov031_02205b48
+extern "C" ARM int CopyReceivedTCPSocketData_ov031_02205b48(struct Struct_ov031_02205b48* socket, void* buffer,
+	int bufferSize, unsigned short* outRemotePort, unsigned int* outRemoteIPAddress) {
+	unsigned short localPort;
+	unsigned short remotePort;
+	int availableLength;
+	unsigned int remoteIPAddress;
+	int receiveResult;
+	int priorState = DisableIRQInterrupts();
+	void* unreadBytes = func_ov031_02205c50(socket, &availableLength, &localPort, &remotePort, &remoteIPAddress);
 
-	if (var6 != NULL) {
-		int var7 = var2;
-		if (var7 == 0) {
-			var4 = -6;
+	if (unreadBytes != NULL) {
+		int takenLength = availableLength;
+		if (takenLength == 0) {
+			receiveResult = -6;
 		} else {
-			signed char var8 = arg0->socketType_73_;
-			int var9 = 1;
-			if (arg2 > var7) {
-				arg2 = var7;
+			signed char socketType = socket->socketType_73_;
+			int isTCPSocket = 1;
+			if (bufferSize > takenLength) {
+				bufferSize = takenLength;
 			}
-			if (var8 != 0 && var8 != 4) {
-				var9 = 0;
+			if (socketType != 0 && socketType != 4) {
+				isTCPSocket = 0;
 			}
-			if (var9) {
-				var7 = arg2;
+			if (isTCPSocket) {
+				takenLength = bufferSize;
 			}
-			VectorizedInvertedMemcpy(var6, arg1, arg2);
-			struct Struct_ov031_02205b48_2* var10 = arg0->pReceiveWorker_64_;
-			if (var10->unknown_fe_ == 0) {
-				var10->unknown_f8_ = var10->unknown_f8_ + var7;
+			VectorizedInvertedMemcpy(unreadBytes, buffer, bufferSize);
+			struct Struct_ov031_02205b48_2* receiveWorker = socket->pReceiveWorker_64_;
+			if (receiveWorker->isKeepingReadBytes_fe_ == 0) {
+				receiveWorker->readLength_f8_ = receiveWorker->readLength_f8_ + takenLength;
 			}
-			var4 = var7;
+			receiveResult = takenLength;
 		}
 	} else {
-		var4 = (var2 == 0) ? 0 : -28;
-		arg0->unknown_70_ = arg0->unknown_70_ & ~6;
+		receiveResult = (availableLength == 0) ? 0 : -28;
+		socket->stateFlags_70_ = socket->stateFlags_70_ & ~6;
 	}
 
-	if (var4 >= 0) {
-		if (arg3 != NULL && arg4 != NULL) {
-			*arg3 = var1;
-			*arg4 = var3;
+	if (receiveResult >= 0) {
+		if (outRemotePort != NULL && outRemoteIPAddress != NULL) {
+			*outRemotePort = remotePort;
+			*outRemoteIPAddress = remoteIPAddress;
 		}
-		if (arg0->localPort_74_ == 0) {
-			arg0->localPort_74_ = var0;
+		if (socket->localPort_74_ == 0) {
+			socket->localPort_74_ = localPort;
 		}
 	}
-	SetIRQInterruptState(var5);
-	return var4;
+	SetIRQInterruptState(priorState);
+	return receiveResult;
 }

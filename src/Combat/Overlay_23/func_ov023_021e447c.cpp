@@ -3,7 +3,7 @@
 struct Struct_ov009_02188454 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, Struct_ov009_02188454* rotation);
-extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
+extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* characterModel);
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* characterModel, int part);
 
 struct Struct_ov023_021e447c {

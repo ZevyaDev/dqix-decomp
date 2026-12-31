@@ -36,7 +36,7 @@ struct MessageWindow_02021b84
     void* unknown_5c_;
 };
 
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct BGLayer_0204b12c;
@@ -45,7 +45,7 @@ struct BGLayer_02020cb8_2;
 struct TextWindow_0204c7a8;
 struct TextWindowManager_0205cf78;
 struct TextWindow_0205cf78_2;
-struct SpriteAnimationList_02043368;
+struct SpriteList_02043368;
 
 struct Struct_ov003_021594c4
 {
@@ -346,10 +346,10 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
             for (unsigned char i = 0; i < 8; i++)
             {
                 int metatileOffset = i * sizeof(Struct_ov006_021580b8);
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)((char*)battleRecordsDialog->pMetatiles_1f8_ + metatileOffset)))->Reset();
+                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)((char*)battleRecordsDialog->pMetatiles_1f8_ + metatileOffset)))->Reset();
                 ((Struct_ov006_021580b8*)((char*)battleRecordsDialog->pMetatiles_1f8_ + metatileOffset))->unknown_22_ = i + 4;
             }
-            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)battleRecordsDialog->pSpriteList_1fc_))->Reset();
+            ((OBJSpriteSet::List*)((SpriteList_02043368*)battleRecordsDialog->pSpriteList_1fc_))->Reset();
             ((OBJSpriteSet*)((char*)battleRecordsDialog->pSpriteSet_1f4_))->Reset();
             battleRecordsDialog->pSpriteSet_1f4_->isSubScreen_50_ = 0;
             Struct_ov008_02188d74* spriteSet = battleRecordsDialog->pSpriteSet_1f4_;

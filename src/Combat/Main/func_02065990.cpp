@@ -53,8 +53,8 @@ union Struct_02065990_7 {
     } timestampFields_0_;
 };
 
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void ResetMessageWindow_02043204(char*);
 struct Struct_02065758;
@@ -124,9 +124,9 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     if (*(void**)(windowView + REGION_VALUE(0x230, 0x2e0)) != 0 && windowView[REGION_VALUE(0x236, 0x2e6)] != 0 && window->messageState_9a0_ == 6) {
         if ((*(unsigned short*)0x4000304 & 0x8000) >> 15 == 1) {
-            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)(*(void**)(windowView + REGION_VALUE(0x230, 0x2e0)))))->SetSpriteOBJIndex(0, 0x1e);
+            ((OBJSpriteSet::List*)((SpriteList_0205a254*)(*(void**)(windowView + REGION_VALUE(0x230, 0x2e0)))))->SetSpriteOBJIndex(0, 0x1e);
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)(*(void**)(windowView + REGION_VALUE(0x230, 0x2e0)))))->UpdateAll(numTicks);
+        ((OBJSpriteSet::List*)((SpriteList_0205a330*)(*(void**)(windowView + REGION_VALUE(0x230, 0x2e0)))))->UpdateAll(numTicks);
     }
 
     if (window->isOpen_998_ == 0) return;

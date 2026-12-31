@@ -28,11 +28,11 @@ struct Struct_ov024_021e1ed4_3 {
 struct Struct_ov024_021e1ed4 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e1ed4_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
-extern "C" int func_ov024_021e95d4(struct Struct_ov024_021e1ed4_2* arg0, int arg1, struct Struct_ov024_021e1ed4_3* arg2, int arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
-extern "C" int func_ov024_021e94c4(struct Struct_ov024_021e1ed4_2* arg0, int arg1, struct Struct_ov024_021e1ed4_3* arg2, int arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
+extern "C" int SelectDefenseBuffMessage_ov024_021e95d4(struct Struct_ov024_021e1ed4_2* actionRunner, int targetIndex, struct Struct_ov024_021e1ed4_3* actionData, int isLowering, signed char buff, unsigned char isDefenseChanged, unsigned char isHit);
+extern "C" int SelectAttackBuffMessage_ov024_021e94c4(struct Struct_ov024_021e1ed4_2* actionRunner, int targetIndex, struct Struct_ov024_021e1ed4_3* actionData, int isLowering, signed char buff, unsigned char isAttackChanged, unsigned char isHit);
 
 // USA: ApplyBrownieBoostEffect_ov024_021e1ed4
-extern "C" ARM void* ApplyBrownieBoostEffect_ov024_021e1ed4(struct Struct_ov024_021e1ed4_2* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1ed4_3* action) {
+extern "C" ARM void* ApplyBrownieBoostEffect_ov024_021e1ed4(struct Struct_ov024_021e1ed4_2* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1ed4_3* actionData) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
@@ -42,7 +42,7 @@ extern "C" ARM void* ApplyBrownieBoostEffect_ov024_021e1ed4(struct Struct_ov024_
 		isAnyBuffChanged = 1;
 		int defenseBuff = ChangeDefenseBuff_020878b4(target->currentStats_, 1);
 		UpdateCombatantDefense((int)actionRunner->pBattle_10_, targetIndex);
-		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, func_ov024_021e95d4(actionRunner, targetIndex, action, 0, defenseBuff, 1, 1));
+		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, SelectDefenseBuffMessage_ov024_021e95d4(actionRunner, targetIndex, actionData, 0, defenseBuff, 1, 1));
 	}
 	if (func_02087e18((Struct_02087e18*)target->currentStats_, 0)) {
 		isAnyBuffChanged = 1;
@@ -59,10 +59,10 @@ extern "C" ARM void* ApplyBrownieBoostEffect_ov024_021e1ed4(struct Struct_ov024_
 		isAnyBuffChanged = 1;
 		int attackBuff = ChangeAttackBuff_020877c0(target->currentStats_, 1);
 		UpdateCombatantAttack((int)actionRunner->pBattle_10_, targetIndex);
-		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, func_ov024_021e94c4(actionRunner, targetIndex, action, 0, attackBuff, 1, 1));
+		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, SelectAttackBuffMessage_ov024_021e94c4(actionRunner, targetIndex, actionData, 0, attackBuff, 1, 1));
 	}
 	if (!isAnyBuffChanged) {
-		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, (unsigned short)action->secondMessageId_25_2_);
+		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, (unsigned short)actionData->secondMessageId_25_2_);
 	}
 	struct Struct_ov024_021e1ed4* targetFlags = (struct Struct_ov024_021e1ed4*)((char*)actionRunner->pTarget_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);

@@ -149,7 +149,7 @@ struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" int func_0206e558(void* arg0);
+extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
 extern "C" int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219d250_6* zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 extern "C" void* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(void* noticeQueue, int noticeId, int arg2, int memberIndex);
@@ -187,7 +187,7 @@ extern "C" void ResetUnusedZoneMonsters_ov017_0219e0ec(void* arg0);
 struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 struct Struct_0205859c;
-extern "C" void func_0205859c(Struct_0205859c*);
+extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c*);
 extern "C" void func_ov017_0219e234(Struct_ov017_0219d250_5*, Struct_ov017_0219d250_7*, Struct_ov017_0219d250_6*, void*);
 extern "C" void SetUpSingleActiveZone_ov017_0219fda0(Struct_ov017_0219d250_5* gameResources);
 extern "C" void func_ov017_0219fec0(void* arg0);
@@ -218,7 +218,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     void* effectManager;
     GameObject* protagonist;
     GameObject* currentLeader;
-    void* zoneList;
+    void* mapList;
     void* wireless;
     void* npcManager;
     Struct_ov017_0219d250_4* party;
@@ -242,7 +242,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     effectManager = GetEffectManager_02057924();
     protagonist = gameState->GetProtagonist();
     currentLeader = gameState->GetUnknownGameObject();
-    zoneList = func_02011584(gameState);
+    mapList = func_02011584(gameState);
     zoneEntry = GetZoneEntry_0200fd0c(gameState);
     wireless = func_0202ae18();
     npcManager = GetNPCManager_0203cf4c();
@@ -257,8 +257,8 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     func_ov017_02191bdc((unsigned char*)gameResources, 1);
     zoneId = zoneEntry->zoneId_0_;
     previousZoneId = protagonist->obj3D_.GetField06();
-    zoneMap = func_02099950((Struct_02095924_2*)zoneList, zoneId);
-    previousZoneMap = func_02099950((Struct_02095924_2*)zoneList, previousZoneId);
+    zoneMap = func_02099950((Struct_02095924_2*)mapList, zoneId);
+    previousZoneMap = func_02099950((Struct_02095924_2*)mapList, previousZoneId);
     eventTask = gameResources->pEventTask_3734_;
 
     if (eventTask->isQueued_2_ != 0 && eventTask->isStoryReceived_178_0_ && IsLocalWirelessGuest_0202c540(wireless)) {
@@ -299,7 +299,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                     isUnloadCheckNeeded = 1;
                 }
                 if (isUnloadCheckNeeded) {
-                    int isFlagDataChanged = func_0206e558(flagManager) ? 1 : 0;
+                    int isFlagDataChanged = ApplyPendingFlagManagerChanges_0206e558(flagManager) ? 1 : 0;
                     int isTimeOfDayChanged = SyncDayTimerWithHost_ov017_0219c774(zoneMap, 1, 0);
                     isFieldUnloadForced = (isFlagDataChanged | isTimeOfDayChanged) ? 1 : 0;
                 }
@@ -336,7 +336,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         func_0203e074((char*)npcManager);
     }
     if (zoneMap == NULL) {
-        zoneMap = func_020999d8((unsigned char*)zoneList, 0);
+        zoneMap = func_020999d8((unsigned char*)mapList, 0);
         zoneId = zoneMap->zoneId_0_;
         zoneEntry->zoneId_0_ = zoneId;
     }
@@ -403,7 +403,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     ResetUnoccupiedActiveZones_020288e0(zones);
     ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
     ResetNPCManager_0203cfb4((NPCManager_0203cfb4*)npcManager);
-    func_0205859c((Struct_0205859c*)effectManager);
+    ClearEffectsAndUnkeptResources_0205859c((Struct_0205859c*)effectManager);
     func_ov017_0219e234(gameResources, zoneEntry, previousZoneMap, zoneMap);
     gameResources->unknown_36f0_ = 0;
     gameResources->unknown_36f4_ = 0;

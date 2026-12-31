@@ -37,7 +37,7 @@ extern "C" void func_02046608(void*, int, const char*, char*, int, int, unsigned
 extern "C" int func_0204e3e0(Struct_0204cb20_2*, char*, int, unsigned char, unsigned char, unsigned char);
 extern "C" void func_0204cd60(Struct_0204cb20_2*, char*, int, int);
 #endif
-extern "C" void func_02050100(Struct_0204cb20_2*, int);
+extern "C" void RedrawTextWindowPageNumber_02050100(Struct_0204cb20_2*, int);
 typedef void (*Type_0204cb20)(void*, int, unsigned int);
 
 // USA: func_0204cb20
@@ -70,7 +70,7 @@ extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, sho
         arg0->lineHeight_b6_ = var6;
         arg0->characterDataSize_a4_ = var7;
         func_0204cd60(arg0, var0, var8);
-        func_02050100(arg0, 0);
+        RedrawTextWindowPageNumber_02050100(arg0, 0);
         int var9 = arg0->pBGLayer_4_->inline_0204cb20();
         int var10 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
         Type_0204cb20 var11 = ((Type_0204cb20)GetCharVRAMLoadProc(var10, var9));
@@ -110,7 +110,7 @@ extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, boo
         arg0->lineHeight_b6_ = var16;
         arg0->characterDataSize_a4_ = var19;
         func_0204cd60(arg0, var12, var21, arg3);
-        func_02050100(arg0, 0);
+        RedrawTextWindowPageNumber_02050100(arg0, 0);
         int var22 = arg0->pBGLayer_4_->inline_0204cb20();
         int var23 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
         Type_0204cb20 var24 = ((Type_0204cb20)GetCharVRAMLoadProc(var23, var22));

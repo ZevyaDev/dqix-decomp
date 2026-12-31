@@ -15,7 +15,7 @@ struct Struct_ov024_021dbf18_4 { char unknown_0_[0xc]; struct Struct_ov024_021db
 struct Struct_ov024_021dbf18_5 { char unknown_0_[0x20]; struct Struct_ov024_021dbf18 unknown_20_; struct Struct_ov024_021dbf18 resultMessageIds_24_; };
 struct Struct_ov024_021dbf18_6 { char unknown_0_[0x3b]; unsigned char unknown_3b_0_ : 1; unsigned char unknown_3b_1_ : 7; };
 
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dbf18_4* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dbf18_5* action, int amount);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dbf18_4* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dbf18_5* actionData, int amount);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void ClearSleep_02088390(void* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);

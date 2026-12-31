@@ -15,9 +15,9 @@
 
 struct Struct_020534ac;
 struct StringTable_0201099c_14;
-extern "C" void func_020df83c(void* arg0);
+extern "C" void ClearGroupedTextTable_020df83c(void* table);
 extern "C" void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
@@ -26,7 +26,7 @@ extern "C" {
     void* func_0205ec34(void);
     int ParseDecimal_02005a94(signed char* string);
     void InitTextWindow_0204c684(void* textWindow);
-    void func_ov023_021db314(void* arg0, short* arg1, short* arg2);
+    void CollectItemPlaceNameIds_ov023_021db314(void* placeTable, short* placeNameIds, short* outPlaceNameCount);
     void DrawItemInfoPanelPlaces_ov023_021db634(void* layout, void* textWindow);
     int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 }
@@ -78,7 +78,7 @@ extern "C" ARM int LoadItemInfoPanelPlaces_ov023_021e0840(void* panel) {
 #endif
 
     ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0x8c)))->Destroy();
-    func_020df83c(panelBytes + 0x7c);
+    ClearGroupedTextTable_020df83c(panelBytes + 0x7c);
     ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0xa4)))->Destroy();
     ((class SafeAllocator*)(panelBytes + 0x28))->Reset();
 
@@ -111,14 +111,14 @@ extern "C" ARM int LoadItemInfoPanelPlaces_ov023_021e0840(void* panel) {
 
     placeNameCount = 0;
     if (*(void**)(panelBytes + 0x74)) {
-        func_ov023_021db314(panelBytes + 0x6c, placeNameIds, &placeNameCount);
+        CollectItemPlaceNameIds_ov023_021db314(panelBytes + 0x6c, placeNameIds, &placeNameCount);
     }
     if (placeNameCount != 0) {
         goto retB;
     }
 
     InitTextWindow_0204c684(textWindow);
-    if (func_ov023_021ddc34(textWindow, 0, 0, 0x1c, 6)) {
+    if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 0, 0, 0x1c, 6)) {
         if (!(*(unsigned short*)(panelBytes + Enum_ov023_021e0840_1908) & 0x400)) {
             DrawItemInfoPanelPlaces_ov023_021db634(panelBytes + 0xcc, textWindow);
         }

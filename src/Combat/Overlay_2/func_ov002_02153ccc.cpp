@@ -38,7 +38,7 @@ struct Struct_ov002_02153ccc_3 {
     unsigned int unknown_a_6_ : 10;
 };
 
-extern "C" void func_ov002_02153e90(Struct_ov002_02153ccc *arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(Struct_ov002_02153ccc *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
 extern "C" int RollFieldRestoreAmount_ov002_021538e4(void *actionContext, Struct_ov002_02153ccc_3 *actionData, void *damageData, int casterIndex);
 extern "C" unsigned short RestorePartyMemberHP_ov002_021548c4(void *actionContext, int memberIndex, int amount, Struct_ov002_02153ccc *outResult);
@@ -54,7 +54,7 @@ extern "C" ARM int HealFieldActionTargets_ov002_02153ccc(void **actionContext, S
     int isAnyHealed                    = 0;
     if (isAddedEffect) results = request->addedEffectResults_20_;
     for (int i = 0; i < 4; i++) {
-        func_ov002_02153e90(&results[i]);
+        ClearFieldActionEffectResult_ov002_02153e90(&results[i]);
     }
     for (int i = 0; i < request->targetCount_3_; i++) {
         Struct_ov002_02153ccc *effectResult = &results[i];

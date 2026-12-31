@@ -17,14 +17,14 @@ struct TextWindow_0205d0e0 {
 extern "C" struct TextWindow_0205d0e0 *GetCursorTextWindow_0205d8c4(struct TextWindowManager_0205d81c *windowManager);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char *textWindow);
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2 {
     unsigned char unknown_0_[0x15];
     unsigned char unknown_15_;
 };
-extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254 *spriteList, int index, short x, short y);
+extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254 *spriteList, int spriteId, short x, short y);
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 #if defined(jpn)
 enum { Enum_ov002_0215afb8_9340 = 0x22ac, Enum_ov002_0215afb8_3784 = 0xe20, Enum_ov002_0215afb8_6764 = 0x19c4,
@@ -42,7 +42,7 @@ struct Struct_ov002_0215afb8 {
     Struct_ov023_021d9c7c windowManager_ec8_;
     unsigned char unknown_f84_[Enum_ov002_0215afb8_6760 - Enum_ov002_0215afb8_3784 - sizeof(Struct_ov023_021d9c7c)];
     void* pSpriteSet_1a68_;
-    SpriteAnimationList_0205a254* pSpriteList_1a6c_;
+    SpriteList_0205a254* pSpriteList_1a6c_;
     unsigned char unknown_1a70_[Enum_ov002_0215afb8_7072 - Enum_ov002_0215afb8_6764 - 4];
     int ticks_1ba0_;
     unsigned char unknown_1ba4_[Enum_ov002_0215afb8_9340 - Enum_ov002_0215afb8_7072 - 4];
@@ -69,13 +69,13 @@ extern "C" ARM void DrawMenuCursorSprite_ov002_0215afb8(char *menuBytes) {
     short y = (short) (cursorWindow->tileY_ae_ * 8);
     x += cursorWindow->unknown_bc_;
     y += cursorWindow->unknown_be_;
-    struct SpriteAnimationList_0205a254 *spriteList = menu->pSpriteList_1a6c_;
+    struct SpriteList_0205a254 *spriteList = menu->pSpriteList_1a6c_;
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
     sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
         sprite->unknown_15_ |= 8;
     }
-    ((OBJSpriteSet::List*)(((SpriteAnimationList_0205a330*)(spriteList))))->UpdateAll(menu->ticks_1ba0_);
-    SetSpriteAnimationPosition_020e27ec(spriteList, 0, x - 8, y - 2);
+    ((OBJSpriteSet::List*)(((SpriteList_0205a330*)(spriteList))))->UpdateAll(menu->ticks_1ba0_);
+    SetSpriteDrawPosition_020e27ec(spriteList, 0, x - 8, y - 2);
     ((OBJSpriteSet*)(menu->pSpriteSet_1a68_))->DrawAll();
 }

@@ -57,8 +57,8 @@ struct Struct_ov012_02185ab8 {
 #endif
 };
 
-extern "C" void func_ov023_021e6594(Struct_ov012_02185ab8* arg0);
-extern "C" void func_ov023_021e66ac(void* arg0);
+extern "C" void SetProfilePageDefaultTexts_ov023_021e6594(Struct_ov012_02185ab8* profileMenu);
+extern "C" void SetProfileSettingsDefaultTexts_ov023_021e66ac(void* profileMenu);
 
 class Struct_ov002_021650d4;
 class Struct_ov012_0218adac;
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
 extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, int arg2, int arg3) {
 #endif
     GameState* var0 = GameState::GetInstance();
-    func_ov023_021e6594(arg0);
+    SetProfilePageDefaultTexts_ov023_021e6594(arg0);
 
     Struct_ov008_02188f5c var1;
     const Struct_ov008_02188f5c* var2;
@@ -121,5 +121,5 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
         }
     }
 
-    func_ov023_021e66ac(arg0);
+    SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
 }

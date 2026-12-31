@@ -12,31 +12,31 @@ struct Struct_ov031_0223566c {
 extern Struct_ov031_0223566c* gScrollBar_ov031_02290cf4;
 extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
 
-struct Struct_ov031_0223566c_2 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_; unsigned short bottom_6_; };
+struct Struct_ov031_0223566c_2 { unsigned short left_0_; unsigned short top_2_; unsigned short right_4_; unsigned short bottom_6_; };
 
-// USA: func_ov031_0223566c
-extern "C" ARM void func_ov031_0223566c(int arg0, Struct_ov031_0223566c_2* arg1) {
-	unsigned short var0 = gScrollBar_ov031_02290cf4->x_10_;
-	arg1->unknown_0_ = var0;
-	arg1->unknown_4_ = var0 + 0xc;
-	switch (arg0) {
+// USA: GetScrollBarPartRect_ov031_0223566c
+extern "C" ARM void GetScrollBarPartRect_ov031_0223566c(int part, Struct_ov031_0223566c_2* rect) {
+	unsigned short left = gScrollBar_ov031_02290cf4->x_10_;
+	rect->left_0_ = left;
+	rect->right_4_ = left + 0xc;
+	switch (part) {
 	case 0:
 		break;
 	case 1:
-		arg1->unknown_2_ = gScrollBar_ov031_02290cf4->y_12_ + gScrollBar_ov031_02290cf4->thumbOffset_1a_;
-		arg1->bottom_6_ = arg1->unknown_2_ + gScrollBarThumbHeights_ov031_022491f4[gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_];
+		rect->top_2_ = gScrollBar_ov031_02290cf4->y_12_ + gScrollBar_ov031_02290cf4->thumbOffset_1a_;
+		rect->bottom_6_ = rect->top_2_ + gScrollBarThumbHeights_ov031_022491f4[gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_];
 		break;
 	case 2:
-		arg1->unknown_2_ = gScrollBar_ov031_02290cf4->y_12_ - 0xd;
-		arg1->bottom_6_ = gScrollBar_ov031_02290cf4->y_12_;
+		rect->top_2_ = gScrollBar_ov031_02290cf4->y_12_ - 0xd;
+		rect->bottom_6_ = gScrollBar_ov031_02290cf4->y_12_;
 		break;
 	case 3:
-		arg1->unknown_2_ = gScrollBar_ov031_02290cf4->y_12_ + gScrollBar_ov031_02290cf4->trackHeight_19_;
-		arg1->bottom_6_ = arg1->unknown_2_ + 0xd;
+		rect->top_2_ = gScrollBar_ov031_02290cf4->y_12_ + gScrollBar_ov031_02290cf4->trackHeight_19_;
+		rect->bottom_6_ = rect->top_2_ + 0xd;
 		break;
 	case 4:
-		arg1->unknown_2_ = gScrollBar_ov031_02290cf4->y_12_;
-		arg1->bottom_6_ = arg1->unknown_2_ + gScrollBar_ov031_02290cf4->trackHeight_19_;
+		rect->top_2_ = gScrollBar_ov031_02290cf4->y_12_;
+		rect->bottom_6_ = rect->top_2_ + gScrollBar_ov031_02290cf4->trackHeight_19_;
 		break;
 	}
 }

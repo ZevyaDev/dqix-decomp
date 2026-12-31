@@ -161,7 +161,7 @@ extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windo
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
 extern "C" void ClearItemSortList_ov023_021e1318(ItemSortList_ov002_0215505c_2* sortList);
-extern "C" void func_ov023_021dad78(void* arg0);
+extern "C" void ClearEquipItemTable_ov023_021dad78(void* equipItemTable);
 extern "C" void InitSelectionFrame_ov005_021536e0(void* frame);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" unsigned char GetEquipMenuItemCategory_ov005_0215a948(void* equipMenuUI, int row);
@@ -209,7 +209,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_1240_ = NULL;
     InitItemInfoPanel_ov023_021dc134(arg0->unknown_1244_, -1, 0);
     ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)arg0->unknown_19e0_);
-    func_ov023_021dad78(arg0->unknown_19ec_);
+    ClearEquipItemTable_ov023_021dad78(arg0->unknown_19ec_);
     InitSelectionFrame_ov005_021536e0(arg0->unknown_1a34_);
     for (int var3 = 0; var3 < 36; var3++)
         ((SPRSprite*)(&arg0->unknown_1a70_[var3]))->Reset();

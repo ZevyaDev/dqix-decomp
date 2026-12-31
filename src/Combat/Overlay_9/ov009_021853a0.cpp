@@ -64,8 +64,8 @@ struct Struct_0201099c_3;
 struct TextureVRAMArea_0203d028;
 struct GameResources;
 struct Camera_0202e5c0;
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct SoundEffectManager_02108760;
 struct Struct_0205c570;
 struct TextWindowManager_0205da38;
@@ -634,16 +634,16 @@ struct Struct_ov009_0218a9bc {
 };
 
 struct Struct_ov009_02187b34_4 {
-    short unknown_0_[10];
+    short equippedItems_0_[10];
     unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_, unknown_18_, unknown_1a_;
 };
 
-struct Struct_ov005_0215840c_5 { char unknown_0_[0x488]; Struct_ov009_02187b34_4 unknown_488_; };
+struct Struct_ov005_0215840c_5 { char unknown_0_[0x488]; Struct_ov009_02187b34_4 appearance_488_; };
 
 struct Struct_ov009_02189854 {
     int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, rowCount_1c_;
@@ -723,7 +723,7 @@ extern "C" int func_ov009_02185ed8(unsigned int* arg0);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0*);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
-extern "C" void func_ov023_021da274(void*);
+extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void*);
 extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void DrawCharacterModel_ov023_021e5628(void*, void*);
@@ -738,8 +738,8 @@ extern "C" GameResources* GetResources_0200fb8c(int*);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
-extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* characterModel);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* characterModel, int itemTable);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(Camera_0202e5c0* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
@@ -754,7 +754,7 @@ extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* charac
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 extern "C" void LoadKeyList_ov003_0215e6f8(void* keyList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
-extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
+extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(Struct_ov009_02185634_2* keyboard, const char* character);
 extern "C" unsigned char* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void*, unsigned int);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void*, void*, int, int, int);
@@ -769,7 +769,7 @@ extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_0
 extern "C" void SetStepCursorLayout_ov009_02188d9c(void *menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
 extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
-extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" int UpdateCompanionCreationInput_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void*, int);
 extern "C" int EaseCameraEyeTo_0202ee38(char*, int, int);
 extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
@@ -916,11 +916,11 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_0_[6].CreateTypeA(arg1->Allocate(var7), var7);
     var0->unknown_0_[7].CreateTypeA(arg1->Allocate(var9), var9);
     var0->unknown_7d8_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
-    var0->unknown_7dc_ = (Sprite_0205ac40_2*)arg1->Allocate(0xf0);
-    var0->unknown_7e0_ = (SpriteAnimationList_0205a254*)arg1->Allocate(8);
+    var0->unknown_7dc_ = (Metatile_0205ac40_2*)arg1->Allocate(0xf0);
+    var0->unknown_7e0_ = (SpriteList_0205a254*)arg1->Allocate(8);
     var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
-    var0->unknown_7e8_ = (Sprite_0205ac40_2*)arg1->Allocate(0x3e8);
-    var0->unknown_7ec_ = (SpriteAnimationList_0205a254*)arg1->Allocate(8);
+    var0->unknown_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
+    var0->unknown_7ec_ = (SpriteList_0205a254*)arg1->Allocate(8);
     if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
     var0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
@@ -1246,7 +1246,7 @@ extern "C" ARM void DrawCompanionCreationMenu2D_ov009_02184bbc(void* arg0) {
         return;
     }
 
-    func_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)arg0);
+    DrawCompanionCreationStepBG_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)arg0);
     func_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)arg0);
     func_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)arg0);
 
@@ -1484,7 +1484,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
     ((BGLayer*)(&menu->bgLayers_fc_[4]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
     menu->flags_d60_ |= 0x2000;
     if (menu->bgLayers_fc_[4].screenBlockCount_1d_ != 0)
-        func_ov023_021da274(menu);
+        DrawCompanionCreationStepBG_ov023_021da274(menu);
     menu->flags_d60_ &= ~0x2000;
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
@@ -1765,7 +1765,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             ((BGLayer*)(&menu->unknown_138_[5]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
             ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[5]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
             menu->unknown_d9c_ |= 0x1000;
-            func_ov023_021da274(menu);
+            DrawCompanionCreationStepBG_ov023_021da274(menu);
             ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
             menu->unknown_d9c_ &= ~0x1000;
 
@@ -1800,16 +1800,16 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             menu->unknown_7d8_->inline_ov009_02185634_2(menu->unknown_7dc_, 6);
             menu->unknown_7d8_->pSpriteList_3c_ = menu->unknown_7e0_;
             for (i = 0; i < 6; i++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&menu->unknown_7dc_[i]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)menu->unknown_7e0_))->Reset();
+                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&menu->unknown_7dc_[i]))->Reset();
+            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->unknown_7e0_))->Reset();
 
             ((OBJSpriteSet*)((char*)menu->unknown_7e4_))->Reset();
             menu->unknown_7e4_->inline_ov009_02185634(1);
             menu->unknown_7e4_->inline_ov009_02185634_2(menu->unknown_7e8_, 0x19);
             menu->unknown_7e4_->pSpriteList_3c_ = menu->unknown_7ec_;
             for (int i = 0; i < 0x19; i++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&menu->unknown_7e8_[i]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)menu->unknown_7ec_))->Reset();
+                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&menu->unknown_7e8_[i]))->Reset();
+            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->unknown_7ec_))->Reset();
 
             menu->unknown_d90_ = loader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(1000), NULL);
             menu->unknown_c59_++;
@@ -1898,7 +1898,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
     }
     else if (arg0->subStep_c59_ == 3)
     {
-        int var2 = func_ov009_02188ee8(arg0);
+        int var2 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
         if (var2 != arg0->step_c58_)
         {
             Struct_ov009_021863d0* var3 = (Struct_ov009_021863d0*)arg0->pNextModel_7fc_;
@@ -1958,7 +1958,7 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 	if (var0 != 2) {
 		return;
 	}
-	int var5 = func_ov009_02188ee8(arg0);
+	int var5 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 3);
 		return;
@@ -2014,7 +2014,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         return;
     }
 
-    int var7 = func_ov009_02188ee8(arg0);
+    int var7 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
     int var8 = 0;
     if (var7 == -2) {
         SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 6);
@@ -2068,7 +2068,7 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 	if (var0 != 2) {
 		return;
 	}
-	int var5 = func_ov009_02188ee8(arg0);
+	int var5 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 4);
 		return;
@@ -2117,7 +2117,7 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 	if (var0 != 2) {
 		return;
 	}
-	int var5 = func_ov009_02188ee8(arg0);
+	int var5 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 5);
 		return;
@@ -2166,7 +2166,7 @@ extern "C" ARM void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* ar
 	if (var0 != 2) {
 		return;
 	}
-	int var5 = func_ov009_02188ee8(arg0);
+	int var5 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		const unsigned char var98 = 7;
 		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var98);
@@ -2217,7 +2217,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
     {
         if (!(arg0->flags_d9c_ & 1) && !(arg0->flags_d9c_ & 8))
             arg0->flags_d9c_ |= 1;
-        int var2 = func_ov009_02188ee8(arg0);
+        int var2 = UpdateCompanionCreationInput_ov009_02188ee8(arg0);
         int var3 = 0;
         if (var2 == -2)
         {
@@ -2273,7 +2273,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
             return;
         if (!func_ov009_02185c58((Struct_ov009_02185c58*)menu->bannedWordChecker_dc_))
             return;
-        int choice = func_ov009_02188ee8(menu);
+        int choice = UpdateCompanionCreationInput_ov009_02188ee8(menu);
         if (choice == -2) {
             func_ov009_0218ad0c((Struct_ov009_0218ad0c*)menu);
         } else if (choice == -3) {
@@ -3051,7 +3051,7 @@ static inline unsigned char inline_ov009_02188ee8_2(CompanionCreationMenu_ov009_
 static inline unsigned char inline_ov009_02188ee8_3(CompanionCreationMenu_ov009_021842a0* arg0) { return arg0->hairColors_dae_[arg0->gender_da3_]; }
 
 #define RESET_NAVIGATION(columns, rows, total, selected) \
-    KeyMenuCursor_ov009_02188c2c* navigation = &arg0->keyCursor_bec_; \
+    KeyMenuCursor_ov009_02188c2c* navigation = &menu->keyCursor_bec_; \
     InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)navigation); \
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)navigation, columns, rows, 1); \
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)navigation, total); \
@@ -3060,183 +3060,183 @@ static inline unsigned char inline_ov009_02188ee8_3(CompanionCreationMenu_ov009_
     navigation->hasRowWrap_3d_ = 0
 
 #define TAB_CURSOR(selected) \
-    arg0->cursorX_c4c_ = ((selected) << 4) + 0x78; \
-    arg0->cursorY_c4e_ = 8; \
-    arg0->cursorWidth_c50_ = 16; \
-    arg0->cursorHeight_c52_ = 16
+    menu->cursorX_c4c_ = ((selected) << 4) + 0x78; \
+    menu->cursorY_c4e_ = 8; \
+    menu->cursorWidth_c50_ = 16; \
+    menu->cursorHeight_c52_ = 16
 
-extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0)
+extern "C" ARM int UpdateCompanionCreationInput_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* menu)
 {
-    arg0->flags_d9c_ &= ~0x20;
-    arg0->flags_d9c_ &= ~0x40;
-    int var0 = -1;
-    int var1 = -1;
-    int var2, var3;
-    g_touchInput.GetTouchPoint(&var2, &var3);
-    int var4 = 0;
+    menu->flags_d9c_ &= ~0x20;
+    menu->flags_d9c_ &= ~0x40;
+    int choice = -1;
+    int pickIndex = -1;
+    int touchX, touchY;
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
+    int isTouched = 0;
     if (g_touchInput.pressed_) {
-        var4 = 1;
-        var1 = func_ov009_0218a8b4((Struct_ov009_02189854_2*)arg0, var2, var3);
-        arg0->unknown_d8c_ = var1;
-        if ((unsigned int)(var1 + 3) <= 1) {
-            if (var1 == -2) arg0->flags_d9c_ |= 0x20;
-            else if (var1 == -3) arg0->flags_d9c_ |= 0x40;
-            var0 = var1;
+        isTouched = 1;
+        pickIndex = func_ov009_0218a8b4((Struct_ov009_02189854_2*)menu, touchX, touchY);
+        menu->touchTarget_d8c_ = pickIndex;
+        if ((unsigned int)(pickIndex + 3) <= 1) {
+            if (pickIndex == -2) menu->flags_d9c_ |= 0x20;
+            else if (pickIndex == -3) menu->flags_d9c_ |= 0x40;
+            choice = pickIndex;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        } else if (var1 >= 101 && var1 <= 108) {
-            var0 = var1;
-            if (var1 - 100 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var1 - 100 != arg0->step_c58_)
+        } else if (pickIndex >= 101 && pickIndex <= 108) {
+            choice = pickIndex;
+            if (pickIndex - 100 <= menu->furthestSteps_da0_[menu->gender_da3_] && pickIndex - 100 != menu->step_c58_)
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        } else if (var1 >= 0) {
-            SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, var1);
-            if (arg0->step_c58_ == 8) {
-                func_ov009_0218aab0(arg0, (unsigned char)var1);
-                if (arg0->flags_d9c_ & 0x200000) {
-                    arg0->flags_d9c_ &= ~0x200000;
-                    var0 = -2;
+        } else if (pickIndex >= 0) {
+            SetMenuCursorIndex_0205bb04(&menu->keyCursor_bec_, pickIndex);
+            if (menu->step_c58_ == 8) {
+                func_ov009_0218aab0(menu, (unsigned char)pickIndex);
+                if (menu->flags_d9c_ & 0x200000) {
+                    menu->flags_d9c_ &= ~0x200000;
+                    choice = -2;
                 }
-                arg0->flags_d9c_ |= 0x100;
+                menu->flags_d9c_ |= 0x100;
             }
-            arg0->pickX_c54_ = arg0->cursorX_c4c_;
-            arg0->pickY_c56_ = arg0->cursorY_c4e_;
+            menu->pickX_c54_ = menu->cursorX_c4c_;
+            menu->pickY_c56_ = menu->cursorY_c4e_;
         }
-    } else if (g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) var4 = 1;
-    else if (g_touchInput.released_) var4 = 1;
-    if (!var4) {
-        unsigned int var5 = GameState::GetInstance()->GetTickCount();
-        if (!var5) var5 = 1;
-        int var6 = arg0->keyCursor_bec_.unknown_1c_;
-        if (UpdateKeyMenuCursor_0205bf58(&arg0->keyCursor_bec_, var5))
-            var1 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_);
-        if (arg0->step_c58_ == 8) {
-            int var7 = arg0->keyCursor_bec_.unknown_c_;
-            int var8 = GetMenuCursorItemCount_0205bafc(&arg0->keyCursor_bec_);
-            if (var7 == 1 && var8 == 8) {
-                if (var1 >= arg0->furthestSteps_da0_[arg0->gender_da3_]) {
-                    SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, arg0->furthestSteps_da0_[arg0->gender_da3_] - 1);
-                    var1 = arg0->furthestSteps_da0_[arg0->gender_da3_] - 1;
+    } else if (g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) isTouched = 1;
+    else if (g_touchInput.released_) isTouched = 1;
+    if (!isTouched) {
+        unsigned int ticks = GameState::GetInstance()->GetTickCount();
+        if (!ticks) ticks = 1;
+        int previousRow = menu->keyCursor_bec_.row_1c_;
+        if (UpdateKeyMenuCursor_0205bf58(&menu->keyCursor_bec_, ticks))
+            pickIndex = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_);
+        if (menu->step_c58_ == 8) {
+            int rowCount = menu->keyCursor_bec_.rowCount_c_;
+            int itemCount = GetMenuCursorItemCount_0205bafc(&menu->keyCursor_bec_);
+            if (rowCount == 1 && itemCount == 8) {
+                if (pickIndex >= menu->furthestSteps_da0_[menu->gender_da3_]) {
+                    SetMenuCursorIndex_0205bb04(&menu->keyCursor_bec_, menu->furthestSteps_da0_[menu->gender_da3_] - 1);
+                    pickIndex = menu->furthestSteps_da0_[menu->gender_da3_] - 1;
                 }
                 if (g_keyManager.TestKeysPressed(0x80)) {
-                    RESET_NAVIGATION(11, 6, 66, arg0->nameKeyIndex_d8c_);
-                    SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, arg0->keyCursor_bec_.unknown_18_);
-                    arg0->nameKeyIndex_d8c_ = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_);
-                    arg0->flags_d9c_ |= 0x2000;
-                    SetCursorRectToItem_ov009_02188e70(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_));
+                    RESET_NAVIGATION(11, 6, 66, menu->nameKeyIndex_d8c_);
+                    SetMenuCursorIndex_0205bb04(&menu->keyCursor_bec_, menu->keyCursor_bec_.column_18_);
+                    menu->nameKeyIndex_d8c_ = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_);
+                    menu->flags_d9c_ |= 0x2000;
+                    SetCursorRectToItem_ov009_02188e70(menu, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_));
                     return -1;
                 }
-                if (var1 >= 0) { TAB_CURSOR(var1); }
+                if (pickIndex >= 0) { TAB_CURSOR(pickIndex); }
                 if (g_keyManager.TestKeysPressed(1)) {
-                    var0 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_) + 101;
-                    if (var0 - 100 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var0 - 100 != arg0->step_c58_)
+                    choice = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_) + 101;
+                    if (choice - 100 <= menu->furthestSteps_da0_[menu->gender_da3_] && choice - 100 != menu->step_c58_)
                         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
                 } else if (g_keyManager.TestKeysPressed(2)) {
-                    if (memcmp(arg0->names_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
-                        var0 = -3;
+                    if (memcmp(menu->names_d74_[menu->gender_da3_], (const void*)((StringList*)(&menu->stringList_e0_))->GetString(0x4272), 10) == 0)
+                        choice = -3;
                     else {
-                        func_ov009_0218b200(arg0, 0);
-                        arg0->flags_d9c_ |= 0x8100;
+                        func_ov009_0218b200(menu, 0);
+                        menu->flags_d9c_ |= 0x8100;
                     }
                 }
-                return var0;
-            } else if (var7 == 6) {
-                if (g_keyManager.TestKeysPressed(0x40) && var6 == 0) {
-                    RESET_NAVIGATION(8, 1, 8, arg0->step_c58_ - 1);
-                    navigation->unknown_3c_ = 0;
-                    TAB_CURSOR(arg0->step_c58_ - 1);
-                    arg0->flags_d9c_ |= 0x2000;
+                return choice;
+            } else if (rowCount == 6) {
+                if (g_keyManager.TestKeysPressed(0x40) && previousRow == 0) {
+                    RESET_NAVIGATION(8, 1, 8, menu->step_c58_ - 1);
+                    navigation->hasColumnWrap_3c_ = 0;
+                    TAB_CURSOR(menu->step_c58_ - 1);
+                    menu->flags_d9c_ |= 0x2000;
                     return -1;
                 }
                 if (g_keyManager.TestKeysPressed(8)) {
-                    func_ov009_0218ad0c((Struct_ov009_0218ad0c*)arg0);
+                    func_ov009_0218ad0c((Struct_ov009_0218ad0c*)menu);
                 } else if (g_keyManager.TestKeysPressed(4)) {
-                    func_ov009_0218b850(arg0);
-                    arg0->flags_d9c_ |= 0x8100;
+                    func_ov009_0218b850(menu);
+                    menu->flags_d9c_ |= 0x8100;
                 } else if (g_keyManager.TestKeysPressed(1)) {
-                    if (func_ov009_0218aab0(arg0, arg0->nameKeyIndex_d8c_) && arg0->nameLengths_d8a_[arg0->gender_da3_] == 5) {
-                        var1 = 65;
-                        SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, var1);
+                    if (func_ov009_0218aab0(menu, menu->nameKeyIndex_d8c_) && menu->nameLengths_d8a_[menu->gender_da3_] == 5) {
+                        pickIndex = 65;
+                        SetMenuCursorIndex_0205bb04(&menu->keyCursor_bec_, pickIndex);
                     }
-                    if (!(arg0->flags_d9c_ & 0x200000)) arg0->flags_d9c_ |= 0xa100;
+                    if (!(menu->flags_d9c_ & 0x200000)) menu->flags_d9c_ |= 0xa100;
                     else {
-                        func_ov009_0218ad0c((Struct_ov009_0218ad0c*)arg0);
-                        arg0->flags_d9c_ &= ~0x200000;
+                        func_ov009_0218ad0c((Struct_ov009_0218ad0c*)menu);
+                        menu->flags_d9c_ &= ~0x200000;
                     }
                 } else if (g_keyManager.TestKeysPressed(2)) {
-                    if (memcmp(arg0->names_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
-                        var0 = -3;
+                    if (memcmp(menu->names_d74_[menu->gender_da3_], (const void*)((StringList*)(&menu->stringList_e0_))->GetString(0x4272), 10) == 0)
+                        choice = -3;
                     else {
-                        func_ov009_0218b200(arg0, 0);
-                        arg0->flags_d9c_ |= 0x8100;
+                        func_ov009_0218b200(menu, 0);
+                        menu->flags_d9c_ |= 0x8100;
                     }
                 }
             }
-        } else if (arg0->step_c58_ != 8) {
-            int var9 = arg0->keyCursor_bec_.unknown_c_;
-            int var10 = GetMenuCursorItemCount_0205bafc(&arg0->keyCursor_bec_);
-            if (var9 == 1 && var10 == 8) {
-                if (var1 >= arg0->furthestSteps_da0_[arg0->gender_da3_]) {
-                    SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, arg0->furthestSteps_da0_[arg0->gender_da3_] - 1);
-                    var1 = arg0->furthestSteps_da0_[arg0->gender_da3_] - 1;
+        } else if (menu->step_c58_ != 8) {
+            int cursorRowCount = menu->keyCursor_bec_.rowCount_c_;
+            int cursorItemCount = GetMenuCursorItemCount_0205bafc(&menu->keyCursor_bec_);
+            if (cursorRowCount == 1 && cursorItemCount == 8) {
+                if (pickIndex >= menu->furthestSteps_da0_[menu->gender_da3_]) {
+                    SetMenuCursorIndex_0205bb04(&menu->keyCursor_bec_, menu->furthestSteps_da0_[menu->gender_da3_] - 1);
+                    pickIndex = menu->furthestSteps_da0_[menu->gender_da3_] - 1;
                 }
                 if (g_keyManager.TestKeysPressed(0x80)) {
-                    ConfigureStepCursor_ov009_02188c2c(arg0);
-                    arg0->flags_d9c_ |= 0x2000;
-                    SetCursorRectToItem_ov009_02188e70(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_));
+                    ConfigureStepCursor_ov009_02188c2c(menu);
+                    menu->flags_d9c_ |= 0x2000;
+                    SetCursorRectToItem_ov009_02188e70(menu, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_));
                     return -1;
                 }
-                if (var1 >= 0) { TAB_CURSOR(var1); }
+                if (pickIndex >= 0) { TAB_CURSOR(pickIndex); }
                 if (g_keyManager.TestKeysPressed(1)) {
-                    var0 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_) + 101;
-                    if (var0 - 100 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var0 - 100 != arg0->step_c58_)
+                    choice = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&menu->keyCursor_bec_) + 101;
+                    if (choice - 100 <= menu->furthestSteps_da0_[menu->gender_da3_] && choice - 100 != menu->step_c58_)
                         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-                } else if (g_keyManager.TestKeysPressed(2)) var0 = -3;
-                return var0;
+                } else if (g_keyManager.TestKeysPressed(2)) choice = -3;
+                return choice;
             }
-            if (g_keyManager.TestKeysPressed(0x40) && var6 == 0) {
-                RESET_NAVIGATION(8, 1, 8, arg0->step_c58_ - 1);
-                navigation->unknown_3c_ = 0;
-                TAB_CURSOR(arg0->step_c58_ - 1);
-                arg0->flags_d9c_ |= 0x2000;
+            if (g_keyManager.TestKeysPressed(0x40) && previousRow == 0) {
+                RESET_NAVIGATION(8, 1, 8, menu->step_c58_ - 1);
+                navigation->hasColumnWrap_3c_ = 0;
+                TAB_CURSOR(menu->step_c58_ - 1);
+                menu->flags_d9c_ |= 0x2000;
                 return -1;
             }
             if (g_keyManager.TestKeysPressed(1)) {
-                var0 = -2;
+                choice = -2;
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            } else if (g_keyManager.TestKeysPressed(2)) var0 = -3;
+            } else if (g_keyManager.TestKeysPressed(2)) choice = -3;
         }
     }
-    arg0->flags_d9c_ &= ~0x10;
-    if (var1 >= 0 && !(var1 >= 101 && var1 <= 108)) {
-        switch (arg0->step_c58_) {
-        case 1: if (arg0->gender_da3_ != var1) arg0->flags_d9c_ |= 0x10; arg0->gender_da3_ = var1; break;
-        case 2: if (arg0->bodyTypes_da4_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->bodyTypes_da4_[arg0->gender_da3_] = var1; break;
-        case 3: if (arg0->hairstyles_dac_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->hairstyles_dac_[arg0->gender_da3_] = var1; break;
-        case 4: if (arg0->hairColors_dae_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->hairColors_dae_[arg0->gender_da3_] = var1; break;
-        case 5: if (arg0->faces_da6_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->faces_da6_[arg0->gender_da3_] = var1; break;
-        case 6: if (arg0->skinColors_daa_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->skinColors_daa_[arg0->gender_da3_] = var1; break;
-        case 7: if (arg0->eyeColors_da8_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->eyeColors_da8_[arg0->gender_da3_] = var1; break;
-        case 8: if (arg0->nameKeyIndex_d8c_ != var1) arg0->flags_d9c_ |= 0x10; arg0->nameKeyIndex_d8c_ = var1; break;
+    menu->flags_d9c_ &= ~0x10;
+    if (pickIndex >= 0 && !(pickIndex >= 101 && pickIndex <= 108)) {
+        switch (menu->step_c58_) {
+        case 1: if (menu->gender_da3_ != pickIndex) menu->flags_d9c_ |= 0x10; menu->gender_da3_ = pickIndex; break;
+        case 2: if (menu->bodyTypes_da4_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->bodyTypes_da4_[menu->gender_da3_] = pickIndex; break;
+        case 3: if (menu->hairstyles_dac_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->hairstyles_dac_[menu->gender_da3_] = pickIndex; break;
+        case 4: if (menu->hairColors_dae_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->hairColors_dae_[menu->gender_da3_] = pickIndex; break;
+        case 5: if (menu->faces_da6_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->faces_da6_[menu->gender_da3_] = pickIndex; break;
+        case 6: if (menu->skinColors_daa_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->skinColors_daa_[menu->gender_da3_] = pickIndex; break;
+        case 7: if (menu->eyeColors_da8_[menu->gender_da3_] != pickIndex) menu->flags_d9c_ |= 0x10; menu->eyeColors_da8_[menu->gender_da3_] = pickIndex; break;
+        case 8: if (menu->nameKeyIndex_d8c_ != pickIndex) menu->flags_d9c_ |= 0x10; menu->nameKeyIndex_d8c_ = pickIndex; break;
         }
     }
-    if (arg0->flags_d9c_ & 0x10) {
-        if (arg0->step_c58_ != 8 || !var4) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
-        ApplyCompanionCreationPick_ov009_02188944(arg0, var1);
-        if (arg0->step_c58_ == 1) {
-            Struct_ov009_02187b34_4* var11 = &((Struct_ov005_0215840c_5*)arg0->pMemberData_d88_)->unknown_488_;
-            arg0->flags_d9c_ |= 0x60000;
-            unsigned char var12 = inline_ov009_02188ee8(arg0);
-            var11->unknown_14_1_ = var12;
-            unsigned char var13 = inline_ov009_02188ee8_2(arg0);
-            var11->unknown_14_4_ = var13;
-            unsigned char var14 = inline_ov009_02188ee8_3(arg0);
-            var11->unknown_15_0_ = var14;
-            var11->unknown_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
-            var11->unknown_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
+    if (menu->flags_d9c_ & 0x10) {
+        if (menu->step_c58_ != 8 || !isTouched) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
+        ApplyCompanionCreationPick_ov009_02188944(menu, pickIndex);
+        if (menu->step_c58_ == 1) {
+            Struct_ov009_02187b34_4* appearance = &((Struct_ov005_0215840c_5*)menu->pMemberData_d88_)->appearance_488_;
+            menu->flags_d9c_ |= 0x60000;
+            unsigned char skinColor = inline_ov009_02188ee8(menu);
+            appearance->skinColor_14_1_ = skinColor;
+            unsigned char eyeColor = inline_ov009_02188ee8_2(menu);
+            appearance->eyeColor_14_4_ = eyeColor;
+            unsigned char hairColor = inline_ov009_02188ee8_3(menu);
+            appearance->hairColor_15_0_ = hairColor;
+            appearance->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, menu->faces_da6_[menu->gender_da3_]) + 0x233c;
+            appearance->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, menu->hairstyles_dac_[menu->gender_da3_]) + 0x2328;
         }
-        if (!var4) SetCursorRectToItem_ov009_02188e70(arg0, var1);
-        arg0->flags_d9c_ |= 0x6100;
+        if (!isTouched) SetCursorRectToItem_ov009_02188e70(menu, pickIndex);
+        menu->flags_d9c_ |= 0x6100;
     }
-    return var0;
+    return choice;
 }
 
 extern "C" int func_ov009_0218a8b4(Struct_ov009_02189854_2* arg0, int arg1, int arg2) {

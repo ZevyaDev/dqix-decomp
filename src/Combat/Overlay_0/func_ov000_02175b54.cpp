@@ -20,7 +20,7 @@
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* actionData, void* panel);
 
 // USA: func_ov000_02175b54
 extern "C" ARM void func_ov000_02175b54(void* arg0) {

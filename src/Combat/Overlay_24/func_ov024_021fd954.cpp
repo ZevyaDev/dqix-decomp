@@ -84,7 +84,7 @@ struct TacticAI_ov024_021fbec4 {
     short memberIndex_4_;
     struct PartyMember_ov024_021fd954* pMember_8_;
     char unknown_c_[0x64c - 0xc];
-    struct ActionData_ov024_021fd954_4* pAction_64c_;
+    struct ActionData_ov024_021fd954_4* pActionData_64c_;
     char unknown_650_[0x658 - 0x650];
     struct ActionEffectList_ov024_021fd954_3* pEffects_658_;
     struct ActionEffect_ov024_021fd954_2 effect_65c_;
@@ -94,7 +94,7 @@ struct TacticAI_ov024_021fbec4 {
 
 // USA: EvaluatePartyStatusAction_ov024_021fd954
 extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov024_021fbec4* tacticAI, int statusEffect) {
-    struct ActionData_ov024_021fd954_4* action;
+    struct ActionData_ov024_021fd954_4* actionData;
     int targetScope;
     int memberIndex;
     struct PartyMember_ov024_021fd954* member;
@@ -102,9 +102,9 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
     struct PartyMember_ov024_021fd954* actor;
     actor = tacticAI->pMember_8_;
     func_02053c6c((unsigned char*)actor);
-    action = tacticAI->pAction_64c_;
-    if (action->targetSide_9_0_ == 1) return;
-    targetScope = action->targetScope_17_4_;
+    actionData = tacticAI->pActionData_64c_;
+    if (actionData->targetSide_9_0_ == 1) return;
+    targetScope = actionData->targetScope_17_4_;
     if (targetScope == 6) {
         if (HasLearnedSkillEntry_02083b00(actor->pPartyMemberData_150_, 0xe6)) {
             targetScope = 3;
@@ -123,7 +123,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
         member = GetCombatantByID((int)tacticAI->pBattle_0_, (short)memberIndex);
         if (!member) continue;
         if (IsDead_02010088((struct Struct_02010088*)member)) continue;
-        if ((action->flags_10_ & 0x400) && (*(unsigned int*)((char*)member->pCurrentStats_138_ + 0x14) & 0x200)) continue;
+        if ((actionData->flags_10_ & 0x400) && (*(unsigned int*)((char*)member->pCurrentStats_138_ + 0x14) & 0x200)) continue;
 
         bool isNeeded = false;
         int kind = 8;
@@ -199,7 +199,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
         effect.chance_7_ = chance;
         effect.kind_8_ = kind;
         AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&effects, &effect);
-        if (action->addedEffect_18_0_ != 0) {
+        if (actionData->addedEffect_18_0_ != 0) {
             tacticAI->pEffects_658_ = &effects;
             CopyActionEffect_ov024_021f6a4c(&tacticAI->effect_65c_, &effect);
             tacticAI->pTarget_668_ = member;

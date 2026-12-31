@@ -23,32 +23,32 @@ struct Struct_0202343c_4 {
     int centerMapY_48_;
 };
 
-// USA: func_02027438
-extern "C" ARM void func_02027438(struct Struct_0202343c_4* arg0) {
+// USA: UpdateMinimapBGScroll_02027438
+extern "C" ARM void UpdateMinimapBGScroll_02027438(struct Struct_0202343c_4* subScreenDisplay) {
     if (func_02046708(func_020d6c00(), 0x41)) {
         return;
     }
-    switch (arg0->scrollMode_14_) {
+    switch (subScreenDisplay->scrollMode_14_) {
     case 0: {
-        int var0 = arg0->leaderMapX_44_;
-        int var1 = TILE_PHASE02027438(var0);
-        int var2 = arg0->centerMapY_48_;
-        int var3 = TILE_PHASE02027438(var2);
+        int centerMapX = subScreenDisplay->leaderMapX_44_;
+        int tilePhaseX = TILE_PHASE02027438(centerMapX);
+        int centerMapY = subScreenDisplay->centerMapY_48_;
+        int tilePhaseY = TILE_PHASE02027438(centerMapY);
         *(volatile unsigned int*)0x4001010 =
-            ((var1 + 0x80) & 0x1ff) | (((var3 + 0x20) << 16) & 0x1ff0000);
+            ((tilePhaseX + 0x80) & 0x1ff) | (((tilePhaseY + 0x20) << 16) & 0x1ff0000);
         break;
     }
     case 2:
     case 3: {
-        int var4 = arg0->centerMapY_48_;
-        int var5 = TILE_PHASE02027438(var4);
-        *(volatile unsigned int*)0x4001010 = ((var5 + 0x20) << 16) & 0x1ff0000;
+        int verticalCenterMapY = subScreenDisplay->centerMapY_48_;
+        int verticalTilePhaseY = TILE_PHASE02027438(verticalCenterMapY);
+        *(volatile unsigned int*)0x4001010 = ((verticalTilePhaseY + 0x20) << 16) & 0x1ff0000;
         break;
     }
     case 4: {
-        int var6 = arg0->centerMapY_48_;
-        int var7 = TILE_PHASE02027438(var6);
-        *(volatile unsigned int*)0x4001010 = ((0x20 - var7) << 16) & 0x1ff0000;
+        int sideViewCenterMapY = subScreenDisplay->centerMapY_48_;
+        int sideViewTilePhaseY = TILE_PHASE02027438(sideViewCenterMapY);
+        *(volatile unsigned int*)0x4001010 = ((0x20 - sideViewTilePhaseY) << 16) & 0x1ff0000;
         break;
     }
     default:

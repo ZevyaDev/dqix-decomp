@@ -27,7 +27,7 @@ extern "C" ARM void func_0209e8cc(Struct_0209e8cc_3* arg0, int arg1, int arg2) {
         int var1 = 0;
         while (var1 < var0) {
             Struct_0209e8cc* var2 = (Struct_0209e8cc*)(arg0->pBattle_4_ + 0x5c60 + (var1 << 6));
-            if (var2 != NULL && func_0209e1cc(arg0, var2, 0, arg2)) {
+            if (var2 != NULL && TestDefeatRecordInactivityOrStance_0209e1cc(arg0, var2, 0, arg2)) {
                 int var3 = arg0->unknown_98_.unknown_0_;
                 arg0->unknown_98_.unknown_0_ = arg0->unknown_98_.unknown_0_ + 1;
                 memcpy(&arg0->unknown_98_.unknown_4_[var3], var2, 0x40);
@@ -40,7 +40,7 @@ extern "C" ARM void func_0209e8cc(Struct_0209e8cc_3* arg0, int arg1, int arg2) {
         int var4 = 0;
         while (var4 < arg0->unknown_98_.unknown_0_) {
             Struct_0209e8cc* var5 = &arg0->unknown_98_.unknown_4_[var4];
-            if (func_0209e1cc(arg0, var5, 0, arg2)) {
+            if (TestDefeatRecordInactivityOrStance_0209e1cc(arg0, var5, 0, arg2)) {
                 int var6 = arg0->unknown_49c_.unknown_0_;
                 arg0->unknown_49c_.unknown_0_ = arg0->unknown_49c_.unknown_0_ + 1;
                 memcpy(&arg0->unknown_49c_.unknown_4_[var6], var5, 0x40);

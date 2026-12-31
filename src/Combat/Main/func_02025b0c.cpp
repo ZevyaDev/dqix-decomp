@@ -23,7 +23,7 @@ extern "C" Struct_02024518_3* func_02027878(Struct_02024518_2*, int);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3*, int, int);
 extern "C" void UpdateMinimapBlink_0202441c(Struct_0202441c*);
 extern "C" int IsMarkerMemberVisible_020243b8(void*, int);
-extern "C" int func_02024d48(Struct_020236dc*, int);
+extern "C" int IsMarkerShownInBlinkPhase_02024d48(Struct_020236dc*, int);
 extern "C" void DrawMetatileAt_0202756c(void*, int, int, int, unsigned char, unsigned char, unsigned short, unsigned char, int, int);
 
 // USA: DrawSideViewMinimap_02025b0c
@@ -83,12 +83,12 @@ extern "C" ARM void DrawSideViewMinimap_02025b0c(Struct_02020554* subScreenDispl
                 continue;
             }
         }
-        if (!func_02024d48(marker, subScreenDisplay->isBlinkPhase_9c0_)) {
+        if (!IsMarkerShownInBlinkPhase_02024d48(marker, subScreenDisplay->isBlinkPhase_9c0_)) {
             continue;
         }
         DrawMetatileAt_0202756c(subScreenDisplay, (markerX + 0x7c) << 12, (markerY + 0x5c) << 12,
             marker->metatileIndex_c_, marker->destinationObjIndex_e_, 0, marker->palette_d_, 0xff, 0x1000, 0x1000);
     }
-    func_02023b5c(subScreenDisplay, 0, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 1);
+    DrawMinimapTreasureMarkers_02023b5c(subScreenDisplay, 0, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 1);
     DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, 0, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 1);
 }

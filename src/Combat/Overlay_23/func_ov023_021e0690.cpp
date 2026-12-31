@@ -5,7 +5,7 @@
 
 struct Struct_020534ac;
 struct Struct_0201099c_3;
-extern "C" void func_020df83c(void* arg0);
+extern "C" void ClearGroupedTextTable_020df83c(void* table);
 struct StringTable_0201099c_14;
 
 extern "C" {
@@ -70,9 +70,9 @@ extern "C" ARM int LoadItemInfoPanelDescription_ov023_021e0690(void* panel) {
             *(int*)(panelBytes + Enum_ov023_021e0690_1856) = -1;
         }
 
-        func_020df83c(panelBytes + 0x6c);
+        ClearGroupedTextTable_020df83c(panelBytes + 0x6c);
         ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0x8c)))->Destroy();
-        func_020df83c(panelBytes + 0x7c);
+        ClearGroupedTextTable_020df83c(panelBytes + 0x7c);
         ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0xa4)))->Destroy();
 
         void* itemData = *(void**)(panelBytes + 0x4c);

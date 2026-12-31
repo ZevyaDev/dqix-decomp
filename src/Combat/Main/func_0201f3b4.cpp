@@ -18,7 +18,7 @@ struct Struct_0201d530 {
 };
 
 struct Struct_0201f3b4;
-extern "C" void func_02027b5c(struct Struct_0201f3b4* arg0, unsigned short arg1, unsigned char arg2, int arg3, int arg4);
+extern "C" void AddWorldMapEntry_02027b5c(struct Struct_0201f3b4* subScreenDisplay, unsigned short zoneNumber, unsigned char locationType, int mapX, int mapZ);
 
 extern "C" void GetZone3D_02012fe4(void);
 
@@ -56,6 +56,6 @@ extern "C" ARM int func_0201f3b4(struct Struct_0201f3b4_2* arg0) {
     } else {
         var5 = 4096.0f * var0 - 0.5f;
     }
-    func_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.pSubScreenDisplay_10_, (unsigned short)(var1 / 100), (unsigned char)var2, (int)var5, (int)var4);
+    AddWorldMapEntry_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.pSubScreenDisplay_10_, (unsigned short)(var1 / 100), (unsigned char)var2, (int)var5, (int)var4);
     return 1;
 }

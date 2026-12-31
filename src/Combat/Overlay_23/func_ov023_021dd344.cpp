@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 #if defined(jpn)
 #define func_ov023_021dcedc func_ov023_021dd7e0
 #endif
@@ -36,7 +36,7 @@ extern "C" ARM void DrawItemInfoPanelIngredients_ov023_021dd344(struct Struct_ov
     char textWindow[0xe0];
     InitTextWindow_0204c684(textWindow);
 
-    if (!func_ov023_021ddc34(textWindow, 3, 0x10, 0x1a, 6)) return;
+    if (!PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 3, 0x10, 0x1a, 6)) return;
 
     func_ov023_021dcedc(panel, textWindow);
 

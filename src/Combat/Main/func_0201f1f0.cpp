@@ -8,8 +8,8 @@ struct Struct_0201f1f0 {
     int entryCapacity_14_;    // +0x14
 };
 
-// USA: func_0201f1f0
-extern "C" ARM void func_0201f1f0(struct Struct_0201f1f0* arg0, int arg1, SafeAllocator* arg2) {
-    arg0->pRecords_c_ = arg2->Allocate(arg1 * 0x20);
-    arg0->entryCapacity_14_ = arg1;
+// USA: AllocateBMDJEntryRecords_0201f1f0
+extern "C" ARM void AllocateBMDJEntryRecords_0201f1f0(struct Struct_0201f1f0* bmdjData, int capacity, SafeAllocator* allocator) {
+    bmdjData->pRecords_c_ = allocator->Allocate(capacity * 0x20);
+    bmdjData->entryCapacity_14_ = capacity;
 }

@@ -11,14 +11,14 @@ struct Struct_ov017_021c8f3c_2 {
     unsigned short targetNodeId_c_;
 };
 
-// USA: func_ov017_021c90b4
-extern "C" ARM void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1) {
-    arg0->fieldMonsterId_0_ = arg1->fieldMonsterId_0_;
-    arg0->zoneId_2_ = arg1->zoneId_2_;
-    arg0->unknown_4_ = arg1->unknown_4_;
-    arg0->monsterId_6_ = arg1->monsterId_6_;
-    arg0->monsterFlags_8_ = arg1->monsterFlags_8_;
-    arg0->targetObjectIndex_9_ = arg1->targetObjectIndex_9_;
-    arg0->nodeIndex_a_ = arg1->nodeIndex_a_;
-    arg0->targetNodeId_c_ = arg1->targetNodeId_c_;
+// USA: CopyFieldMonsterSpawnInfo_ov017_021c90b4
+extern "C" ARM void CopyFieldMonsterSpawnInfo_ov017_021c90b4(Struct_ov017_021c8f3c_2* destination, Struct_ov017_021c8f3c_2* source) {
+    destination->fieldMonsterId_0_ = source->fieldMonsterId_0_;
+    destination->zoneId_2_ = source->zoneId_2_;
+    destination->unknown_4_ = source->unknown_4_;
+    destination->monsterId_6_ = source->monsterId_6_;
+    destination->monsterFlags_8_ = source->monsterFlags_8_;
+    destination->targetObjectIndex_9_ = source->targetObjectIndex_9_;
+    destination->nodeIndex_a_ = source->nodeIndex_a_;
+    destination->targetNodeId_c_ = source->targetNodeId_c_;
 }

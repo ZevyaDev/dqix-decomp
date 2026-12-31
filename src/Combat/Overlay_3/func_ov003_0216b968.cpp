@@ -10,7 +10,7 @@
 #include "Input/Input.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 struct Struct_0205c570;
 struct TextWindowManager_0205da38;
 struct SoundEffectManager_02108760;
@@ -18,7 +18,7 @@ struct TextWindowManager_0205d6a0;
 
 struct Struct_ov003_0216b968 {
     char unknown_0_[REGION_LAYOUT(0x230, 0x2e0)];
-    struct SpriteAnimationList_0205a330* pSpriteList_2e0_;
+    struct SpriteList_0205a330* pSpriteList_2e0_;
     char unknown_2e4_[REGION_LAYOUT(0x63c, 0x6bc)];
     int messageState_9a0_;
     char unknown_9a4_[REGION_LAYOUT(0xf6a, 0x100a)];
@@ -72,7 +72,7 @@ extern "C" ARM void UpdateInnReceptionMenu_ov003_0216b968(Struct_ov003_0216b968_
         reception->step_6_ = 2;
     } else if (reception->step_6_ == 2) {
         GameState* gameState = GameState::GetInstance();
-        struct SpriteAnimationList_0205a330* spriteList = messageWindow->pSpriteList_2e0_;
+        struct SpriteList_0205a330* spriteList = messageWindow->pSpriteList_2e0_;
         ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount());
         messageWindow->nextPageMarkerCounter_19ae_ = 0;
         reception->canvassedCount_13ee_ = 0;

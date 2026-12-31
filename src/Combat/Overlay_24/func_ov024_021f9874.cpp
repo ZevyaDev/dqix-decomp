@@ -108,7 +108,7 @@ struct TacticAI_ov024_021f9874_3 {
     struct RankedAction_ov024_021f9874_7 unknown_5b8_[4];
     char unknown_5e8_[0x60];
     struct ActionListEntry_ov024_021f9874* pCandidate_648_;
-    struct ActionData_ov024_021f9874_9* pAction_64c_;
+    struct ActionData_ov024_021f9874_9* pActionData_64c_;
     int mpCost_650_;
     char unknown_654_[1];
     unsigned char unknown_655_;
@@ -321,7 +321,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             memberIndex = effect->targetIndex_6_;
             if (effect->statusEffect_4_ == 0xd) {
                 categoryWeights[1] = tacticAI->highestSusceptibility_16c_ * 13 / 100;
-                if (effect->statusEffect_4_ == 0x11 && tacticAI->pAction_64c_->targetScope_17_4_ == 2) {
+                if (effect->statusEffect_4_ == 0x11 && tacticAI->pActionData_64c_->targetScope_17_4_ == 2) {
                     if (memberIndex >= 0 && memberIndex < 4) categoryWeights[1] *= tacticAI->relativeAttack_44_[memberIndex];
                 }
             } else {
@@ -333,7 +333,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
                     {
                         categoryWeights[category] = weight;
                         if (isOptionEnabled == 0) categoryWeights[category] = 0.0f;
-                        if (effect->statusEffect_4_ == 0x11 && tacticAI->pAction_64c_->targetScope_17_4_ == 2) {
+                        if (effect->statusEffect_4_ == 0x11 && tacticAI->pActionData_64c_->targetScope_17_4_ == 2) {
                             if (memberIndex >= 0 && memberIndex < 4) categoryWeights[category] *= tacticAI->relativeAttack_44_[memberIndex];
                         }
                         if (effect->amount_0_ < 0.0f) {
@@ -443,7 +443,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         rankEntry.score_4_ = cureScore;
         func_ov024_021f6830(tacticAI->cureRanking_528_, &rankEntry);
     }
-    if (tacticAI->tactic_6_ == 2 && tacticAI->pAction_64c_->id_4_0_ != 0x1f9) {
+    if (tacticAI->tactic_6_ == 2 && tacticAI->pActionData_64c_->id_4_0_ != 0x1f9) {
         damageScore *= 0.3f;
     }
     if (scoredCategories.unknown_9_ != 0) {
@@ -462,7 +462,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         func_ov024_021f6830(tacticAI->unknown_5b8_, &rankEntry);
     }
 
-    if (tacticAI->tactic_6_ != 0 && tacticAI->pAction_64c_->id_4_0_ == 1) {
+    if (tacticAI->tactic_6_ != 0 && tacticAI->pActionData_64c_->id_4_0_ == 1) {
         unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)tacticAI->pMember_8_);
         int firstTargetIndex;
         int targetMP;

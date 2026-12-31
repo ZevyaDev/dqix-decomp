@@ -33,7 +33,7 @@
 #endif
 
 
-struct SpriteAnimationList_02043368 {
+struct SpriteList_02043368 {
     int pAnimations_0_;
     unsigned short animationCount_4_;
 };
@@ -154,15 +154,15 @@ struct Struct_ov019_0218b5a8 {
     int penFlags_4c_;
     int unknown_50_;
     char spriteSet_54_[0x90 - 0x54];
-    SpriteAnimationList_02043368* pSpriteList_90_;
-    Sprite_02043368_2* pMetatiles_94_;
+    SpriteList_02043368* pSpriteList_90_;
+    Metatile_02043368_2* pMetatiles_94_;
     char unknown_98_[0xa0 - 0x98];
     short metatileCount_a0_;
     char unknown_a2_[0xa4 - 0xa2];
     unsigned char unknown_a4_;
     char unknown_a5_[0xa8 - 0xa5];
-    Sprite_02043368_2 metatiles_a8_[14];
-    SpriteAnimationList_02043368 spriteList_2d8_;
+    Metatile_02043368_2 metatiles_a8_[14];
+    SpriteList_02043368 spriteList_2d8_;
 };
 
 static inline void inline_ov019_0218b5a8(MessageWindow_02021b84* arg0, Struct_ov019_0218b5a8* arg1, int arg2) {

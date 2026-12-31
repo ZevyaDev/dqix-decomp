@@ -96,7 +96,7 @@ struct Struct_ov024_021fa7ec_3 {
     float attackDamages_e4_[(0x170 - 0xe4) / 4];
     float averageWeight_170_;
     char unknown_174_[0x64c - 0x174];
-    struct Struct_ov024_021fa7ec* pAction_64c_;
+    struct Struct_ov024_021fa7ec* pActionData_64c_;
     char unknown_650_[4];
     unsigned char weaponAttribute_654_;
 };
@@ -106,7 +106,7 @@ struct Struct_ov024_021f736c {
     struct Struct_ov024_021fa7ec_11* pEnemy_4_;
     struct Struct_ov024_021fa7ec_10* pMonsterData_8_;
     short enemyCount_c_;
-    struct Struct_ov024_021fa7ec* pAction_10_;
+    struct Struct_ov024_021fa7ec* pActionData_10_;
     float averageBaseDamage_14_;
     float minimumBaseDamage_18_;
     float averageDamage_1c_;
@@ -176,7 +176,7 @@ extern struct Struct_ov024_021fefa0 data_ov024_021fefa0;
 extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
                                         int* outChainEnemyIndex, float givenAverageDamage, float givenMinimumDamage, int actionDamageData,
                                         struct Struct_ov024_021fa7ec_11* enemy, int enemyIndex) {
-    struct Struct_ov024_021fa7ec* action;
+    struct Struct_ov024_021fa7ec* actionData;
     int enemyCount;
     float averageBaseDamage;
     float minimumBaseDamage;
@@ -188,7 +188,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     struct Struct_ov024_021fa7ec_11* member;
     member = tacticAI->pMember_8_;
     func_02053c6c((unsigned char*)member);
-    action = tacticAI->pAction_64c_;
+    actionData = tacticAI->pActionData_64c_;
     float averageWeight = tacticAI->averageWeight_170_;
     enemyCount = tacticAI->enemyCount_9c_;
 
@@ -205,7 +205,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     damageEstimate.pEnemy_4_ = enemy;
     damageEstimate.pMonsterData_8_ = GetEnemyMonsterData_ov000_02153758(tacticAI->pBattle_0_, enemy->objectIndex_4_);
     damageEstimate.enemyCount_c_ = enemyCount;
-    damageEstimate.pAction_10_ = action;
+    damageEstimate.pActionData_10_ = actionData;
     damageEstimate.averageBaseDamage_14_ = averageBaseDamage;
     damageEstimate.minimumBaseDamage_18_ = minimumBaseDamage;
     damageEstimate.averageDamage_1c_ = averageBaseDamage;
@@ -217,7 +217,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     minimumDamage = damageEstimate.minimumDamage_20_;
     unsigned char isCriticalClaim = 0;
 
-    if ((action->flags_10_ & 0x2000) &&
+    if ((actionData->flags_10_ & 0x2000) &&
         (HasTension_ov024_021da998((Struct_ov024_021da670_6*)member) ||
          HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)member))) {
         float tensionMultiplier = GetTensionMultiplier_02074738(member->pCurrentStats_138_->tensionStage_24_, 0);
@@ -231,7 +231,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if (action->id_4_0_ == 0x1f9) {
+    if (actionData->id_4_0_ == 0x1f9) {
         unsigned short attack = member->pBaseStats_134_->attack_34_;
         float criticalDamage = attack;
         averageDamage = 1.2f * averageDamage;
@@ -248,10 +248,10 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         isCriticalClaim = 1;
     }
 
-    damageMultiplier = func_ov024_021f875c(tacticAI, enemy, action, 0);
+    damageMultiplier = func_ov024_021f875c(tacticAI, enemy, actionData, 0);
     int combatantIndex = enemy->objectIndex_4_;
 
-    if (member && (action->flags_10_ & 0x40000)) {
+    if (member && (actionData->flags_10_ & 0x40000)) {
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 1, 0)) {
             damageMultiplier = damageMultiplier * func_02085968((char*)member->pPartyMemberData_150_);
         }
@@ -298,13 +298,13 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     if (attacker->objectIndex_4_ >= 0 && attacker->objectIndex_4_ <= 3) {
         isPartyMember = 1;
     }
-    if (isPartyMember && attacker && (action->flags_10_ & 0x40000) &&
+    if (isPartyMember && attacker && (actionData->flags_10_ & 0x40000) &&
         tacticAI->weaponAttribute_654_ >= 1 && tacticAI->weaponAttribute_654_ <= 7) {
         weaponAttributeMultiplier = GetAttributeSusceptibility_ov000_02156b38(tacticAI->pBattle_0_, enemy->objectIndex_4_, tacticAI->weaponAttribute_654_);
         hasAttributeDamage = 1;
     }
 
-    if (enemy && action->attribute_a_6_ == 8) {
+    if (enemy && actionData->attribute_a_6_ == 8) {
         if (HasFireFource_020886b0((Struct_020886b0*)member->pCurrentStats_138_)) {
             fourceMultiplier = 1.1f * (enemy->pCurrentStats_138_->fireSusceptibility_3e_ / 100.0f);
         } else if (HasFrostFource_020886f8((Struct_020886f8*)member->pCurrentStats_138_)) {
@@ -341,37 +341,37 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if (HasFireBarrier_ov024_021fb430((Struct_ov024_021fa7ec_5*)enemy) && action->attribute_a_6_ == 1) {
+    if (HasFireBarrier_ov024_021fb430((Struct_ov024_021fa7ec_5*)enemy) && actionData->attribute_a_6_ == 1) {
         damageMultiplier = 0.75f * damageMultiplier;
     }
-    if (HasIceBarrier_ov024_021fb448((Struct_ov024_021fa7ec_6*)enemy) && action->attribute_a_6_ == 2) {
+    if (HasIceBarrier_ov024_021fb448((Struct_ov024_021fa7ec_6*)enemy) && actionData->attribute_a_6_ == 2) {
         damageMultiplier = 0.75f * damageMultiplier;
     }
-    if (action->flags_10_ & 1) {
-        if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->effect_18_5_ != 2) {
+    if (actionData->flags_10_ & 1) {
+        if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effect_18_5_ != 2) {
             damageMultiplier = damageMultiplier * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
         }
     }
-    if ((action->flags_10_ & 4) && HasBreathResistanceBuff_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
+    if ((actionData->flags_10_ & 4) && HasBreathResistanceBuff_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
         damageMultiplier = damageMultiplier * GetBreathResistanceMultiplier_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
     }
-    if (action->flags_10_ & 0x10) {
+    if (actionData->flags_10_ & 0x10) {
         if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
             damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938((signed char)enemy->pCurrentStats_138_->stance_21_);
         } else if (HasPincushion_ov024_021e67b0((GameObject*)enemy)) {
             damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938(1);
         }
     }
-    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)enemy) && action->effect_18_5_ == 1) {
+    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)enemy) && actionData->effect_18_5_ == 1) {
         damageMultiplier = 0.5f * damageMultiplier;
     }
 
     averageDamage = averageDamage * damageMultiplier;
     minimumDamage = minimumDamage * damageMultiplier;
 
-    if (action->isChainable_2f_3_) {
+    if (actionData->isChainable_2f_3_) {
         struct Struct_ov024_021fa7ec_2* battle = tacticAI->pBattle_0_;
-        if (battle->chainActionId_8e52_ == action->id_4_0_ && battle->chainSide_8e82_ == 1 && battle->chainTargetIndex_8e50_ == enemy->objectIndex_4_) {
+        if (battle->chainActionId_8e52_ == actionData->id_4_0_ && battle->chainSide_8e82_ == 1 && battle->chainTargetIndex_8e50_ == enemy->objectIndex_4_) {
             int chainLevel = battle->chainCount_8e83_ + 1;
             if (chainLevel > 3) {
                 chainLevel = 3;
@@ -383,7 +383,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if (tacticAI->pAction_64c_->id_4_0_ == 0x79) {
+    if (tacticAI->pActionData_64c_->id_4_0_ == 0x79) {
         if (enemyIndex == 0) {
             int enemyCount = tacticAI->enemyCount_9c_;
             averageDamage = averageDamage * (0.8f + 0.125f * enemyCount);
@@ -394,12 +394,12 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+    if ((actionData->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
         averageDamage = 1.0f;
         minimumDamage = averageDamage;
     }
 
-    if (action->id_4_0_ == 1) {
+    if (actionData->id_4_0_ == 1) {
         if (averageDamage < 1.0f) {
             averageDamage = 1.0f;
         }
@@ -410,17 +410,17 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
 
     struct Struct_ov024_021fa7ec_10* monsterData = GetEnemyMonsterData_ov000_02153758(tacticAI->pBattle_0_, enemy->objectIndex_4_);
     if (monsterData && monsterData->unknown_b_4_ && !isCriticalClaim) {
-        if (action->id_4_0_ != 0x40 && action->id_4_0_ != 0x7e && action->id_4_0_ != 0x82) {
+        if (actionData->id_4_0_ != 0x40 && actionData->id_4_0_ != 0x7e && actionData->id_4_0_ != 0x82) {
             averageDamage = 1.0f;
             minimumDamage = 0.4f;
-            if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+            if ((actionData->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
                 minimumDamage = 1.0f;
             }
-            if ((action->flags_10_ & 0x40000) && func_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+            if ((actionData->flags_10_ & 0x40000) && func_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {
                 averageDamage += 1.0f;
                 minimumDamage += 1.0f;
             }
-            if ((action->flags_10_ & 0x2000) &&
+            if ((actionData->flags_10_ & 0x2000) &&
                 (HasTension_ov024_021da998((Struct_ov024_021da670_6*)member) ||
                  HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)member))) {
                 float tensionMultiplier = GetTensionMultiplier_02074738(member->pCurrentStats_138_->tensionStage_24_, 0);
@@ -428,12 +428,12 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
                 minimumDamage = minimumDamage * tensionMultiplier;
             }
         }
-        if (!(action->flags_10_ & 0x1000000)) {
+        if (!(actionData->flags_10_ & 0x1000000)) {
             averageDamage = 0;
         }
     }
 
-    unsigned int maxDamage = action->maxDamage_1c_0_;
+    unsigned int maxDamage = actionData->maxDamage_1c_0_;
     if (maxDamage != 0 && maxDamage < averageDamage) {
         averageDamage = maxDamage;
     }

@@ -41,8 +41,8 @@ struct Struct_0200dbf8 {
 };
 
 struct Struct_0200dbf8_2 {
-    Struct_0200dbf8 unknown_0_;
-    Struct_0200d958_3 unknown_18_;
+    Struct_0200dbf8 unwindInfo_0_;
+    Struct_0200d958_3 unwindContext_18_;
 };
 
 struct Struct_0200d958_4 {
@@ -50,9 +50,9 @@ struct Struct_0200d958_4 {
     unsigned long vttAddress_4_;
 };
 
-extern "C" char* func_0200f1a0(Struct_0200d958_3* arg0, Struct_0200dbf8* arg1);
+extern "C" char* RestoreCallerRegisters_0200f1a0(Struct_0200d958_3* unwindContext, Struct_0200dbf8* unwindInfo);
 extern "C" void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200dbf8* unwindInfo);
-extern "C" void func_0200f1fc(Struct_0200d958_3* arg0, Struct_0200dbf8* arg1);
+extern "C" void SetUpFrameFromUnwindData_0200f1fc(Struct_0200d958_3* unwindContext, Struct_0200dbf8* unwindInfo);
 extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
 extern "C" char* ReadUnsignedVariableLengthInt_0200d9e4(char* encodedValue, unsigned long* decodedValue);
 
@@ -192,38 +192,38 @@ static inline void inline_0200dbf8_18(Struct_0200dbf8* arg0) {
     arg0->pAction_8_ += var0;
 }
 
-// USA: func_0200dbf8
-extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
-    char* var0;
-    unsigned char var1;
+// USA: AdvanceToNextUnwindAction_0200dbf8
+extern "C" ARM unsigned char AdvanceToNextUnwindAction_0200dbf8(Struct_0200dbf8_2* unwindState) {
+    char* action;
+    unsigned char actionBits;
 
     for (;;) {
-        if ((var0 = arg0->unknown_0_.pAction_8_) == 0 || ((var1 = *var0) & 0x80) != 0) {
-            FindUnwindInfo_0200dad4(func_0200f1a0(&arg0->unknown_18_, &arg0->unknown_0_), &arg0->unknown_0_);
-            if (arg0->unknown_0_.pUnwindData_4_ == 0)
+        if ((action = unwindState->unwindInfo_0_.pAction_8_) == 0 || ((actionBits = *action) & 0x80) != 0) {
+            FindUnwindInfo_0200dad4(RestoreCallerRegisters_0200f1a0(&unwindState->unwindContext_18_, &unwindState->unwindInfo_0_), &unwindState->unwindInfo_0_);
+            if (unwindState->unwindInfo_0_.pUnwindData_4_ == 0)
                 return 0xff;
-            func_0200f1fc(&arg0->unknown_18_, &arg0->unknown_0_);
-            if (arg0->unknown_0_.pAction_8_ != 0)
+            SetUpFrameFromUnwindData_0200f1fc(&unwindState->unwindContext_18_, &unwindState->unwindInfo_0_);
+            if (unwindState->unwindInfo_0_.pAction_8_ != 0)
                 break;
         } else {
-            switch (var1 & 0x1f) {
-                case 2: arg0->unknown_0_.pAction_8_ = inline_0200dbf8(var0); break;
-                case 3: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_2(var0); break;
-                case 4: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_3(var0); break;
-                case 5: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_4(var0); break;
-                case 6: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_5(var0); break;
-                case 7: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_6(var0); break;
-                case 8: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_7(var0); break;
-                case 9: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_8(var0); break;
-                case 10: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_9(var0); break;
-                case 11: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_10(var0); break;
-                case 12: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_11(var0); break;
-                case 13: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_12(var0); break;
-                case 15: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_13(var0); break;
-                case 16: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_14(var0); break;
-                case 17: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_15(var0); break;
-                case 18: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_16(var0); break;
-                case 19: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_17(var0); break;
+            switch (actionBits & 0x1f) {
+                case 2: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8(action); break;
+                case 3: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_2(action); break;
+                case 4: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_3(action); break;
+                case 5: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_4(action); break;
+                case 6: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_5(action); break;
+                case 7: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_6(action); break;
+                case 8: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_7(action); break;
+                case 9: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_8(action); break;
+                case 10: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_9(action); break;
+                case 11: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_10(action); break;
+                case 12: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_11(action); break;
+                case 13: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_12(action); break;
+                case 15: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_13(action); break;
+                case 16: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_14(action); break;
+                case 17: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_15(action); break;
+                case 18: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_16(action); break;
+                case 19: unwindState->unwindInfo_0_.pAction_8_ = inline_0200dbf8_17(action); break;
                 default:
                     return 0xff;
             }
@@ -231,7 +231,7 @@ extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
         }
     }
 
-    while ((var1 = *arg0->unknown_0_.pAction_8_ & 0x1f) == 1)
-        inline_0200dbf8_18(&arg0->unknown_0_);
-    return var1;
+    while ((actionBits = *unwindState->unwindInfo_0_.pAction_8_ & 0x1f) == 1)
+        inline_0200dbf8_18(&unwindState->unwindInfo_0_);
+    return actionBits;
 }

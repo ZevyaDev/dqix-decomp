@@ -15,7 +15,7 @@ struct TextWindowManager_0205d5d0;
 #if defined(jpn)
 #else
 #endif
-extern "C" void func_ov008_02187278(void* arg0, char* arg1, int arg2, void* arg3);
+extern "C" void AppendPlayTimeText_ov008_02187278(void* battleRecords, char* buffer, int playTimeIndex, void* clearRecords);
 
 struct Struct_ov008_02184968 {
     char unknown_0_[0xb8];
@@ -29,7 +29,7 @@ extern "C" ARM void RefreshBattleRecordsPlayTimeText_ov008_021873ac(struct Struc
     if (playTimeIndex == 0) {
         if (!(battleRecords->flags_b18_ & 0x800)) return;
         memset(battleRecords->pTextBuffer_b8_, 0, R(0x800,0x960));
-        func_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, playTimeIndex, 0);
+        AppendPlayTimeText_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, playTimeIndex, 0);
 #if defined(jpn)
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)battleRecords + 0x130), 1, (int)battleRecords->pTextBuffer_b8_, 1);
 #else
@@ -39,7 +39,7 @@ extern "C" ARM void RefreshBattleRecordsPlayTimeText_ov008_021873ac(struct Struc
     } else if (playTimeIndex == 1) {
         if (!(battleRecords->flags_b18_ & 0x1000)) return;
         memset(battleRecords->pTextBuffer_b8_, 0, R(0x800,0x960));
-        func_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, playTimeIndex, 0);
+        AppendPlayTimeText_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, playTimeIndex, 0);
 #if defined(jpn)
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)battleRecords + 0x130), 2, (int)battleRecords->pTextBuffer_b8_, 1);
 #else

@@ -37,7 +37,7 @@ struct Struct_ov024_021f9660_3 {
     int candidateCount_174_;
     Struct_ov024_021f9660_2 candidates_178_[0x134];
     Struct_ov024_021f9660_2* pCandidate_648_;
-    Struct_ov024_021f9660* pAction_64c_;
+    Struct_ov024_021f9660* pActionData_64c_;
     int mpCost_650_;
     unsigned char unknown_654_;
     unsigned char isHealNeeded_655_;
@@ -78,14 +78,14 @@ extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f966
         gIsActionHandlerTableInitialized_ov024_02200150 |= 1;
     }
     for (int i = 0; i < tacticAI->candidateCount_174_; ++i) {
-        Struct_ov024_021f9660* action = FindActionData_02079e2c((char*)actionTables, tacticAI->candidates_178_[i].actionId_0_);
-        if (action->isMPFree_b_4_) continue;
-        if (action->turnOrderClass_2d_6_) continue;
+        Struct_ov024_021f9660* actionData = FindActionData_02079e2c((char*)actionTables, tacticAI->candidates_178_[i].actionId_0_);
+        if (actionData->isMPFree_b_4_) continue;
+        if (actionData->turnOrderClass_2d_6_) continue;
         int mpCost;
-        if (!CanUseTacticAction_ov024_021f8874(tacticAI, action, member, &mpCost)) continue;
+        if (!CanUseTacticAction_ov024_021f8874(tacticAI, actionData, member, &mpCost)) continue;
         if (tacticAI->tactic_6_ == 4 && mpCost != 0) continue;
         tacticAI->pCandidate_648_ = &tacticAI->candidates_178_[i];
-        tacticAI->pAction_64c_ = action;
+        tacticAI->pActionData_64c_ = actionData;
         tacticAI->mpCost_650_ = mpCost;
         tacticAI->hasChainBonus_34_ = 0;
         tacticAI->unknown_2c_ = 0;
@@ -93,7 +93,7 @@ extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f966
         tacticAI->option_38_ = 0;
         tacticAI->statusOption_3c_ = 0;
         Type_ov024_021f9660 evaluator = gNullMemberFunctionPointer_020e6d5c;
-        if (action->effectType_18_5_ <= 78) evaluator = gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[action->effectType_18_5_];
+        if (actionData->effectType_18_5_ <= 78) evaluator = gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[actionData->effectType_18_5_];
         if (evaluator != 0) (tacticAI->*evaluator)();
     }
 }

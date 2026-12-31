@@ -18,12 +18,12 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021c1394 {
 	char unknown_0_[8];
-	SafeAllocator unknown_8_;
+	SafeAllocator allocator_8_;
 };
 
-// USA: func_ov017_021c1394
-extern "C" ARM void func_ov017_021c1394(Struct_ov017_021c1394* arg0) {
-	if (*(unsigned char*)((char*)arg0 + 0x1e) != 0) {
+// USA: FreeAbbeyTaskMemory_ov017_021c1394
+extern "C" ARM void FreeAbbeyTaskMemory_ov017_021c1394(Struct_ov017_021c1394* task) {
+	if (*(unsigned char*)((char*)task + 0x1e) != 0) {
 		SendVoiceOfVocationState_ov017_021c12b0(0);
 	}
 	if (gAbbeyMenu_ov017_021d8478 != 0) {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021c1394(Struct_ov017_021c1394* arg0) {
 		PopSubOverlay_020a1f4c(1);
 		func_020a1e54(1);
 	}
-	void* var0 = arg0->unknown_8_.GetSignedAllocator();
-	arg0->unknown_8_.Destroy();
-	func_02012da4(&gMainHeap_02114e20, var0);
+	void* block = task->allocator_8_.GetSignedAllocator();
+	task->allocator_8_.Destroy();
+	func_02012da4(&gMainHeap_02114e20, block);
 }

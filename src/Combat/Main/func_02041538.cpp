@@ -13,18 +13,18 @@ struct Struct_02040bcc {
     char unknown_c5_[0xcc - 0xc4 - 1];
     void* pAnimationName_cc_;
     int animationFlags_d0_;
-    unsigned char unknown_d4_0_ : 1;
+    unsigned char isHidden_d4_0_ : 1;
 };
 
-// USA: func_02041538
-extern "C" ARM void func_02041538(struct Struct_02040bcc* arg0) {
-    if (arg0->unknown_d4_0_) return;
-    arg0->flags_ac_ &= ~1;
-    if (arg0->pAnimationName_cc_ != NULL) {
-        if (arg0->pActiveAnimationRecord_14_ == arg0->pAnimationName_cc_) return;
-        ((Object3D*)arg0)->MaybeSetRegularAnimation((char const*)arg0->pAnimationName_cc_, arg0->animationFlags_d0_);
+// USA: StopNPCModelMovement_02041538
+extern "C" ARM void StopNPCModelMovement_02041538(struct Struct_02040bcc* modelObject) {
+    if (modelObject->isHidden_d4_0_) return;
+    modelObject->flags_ac_ &= ~1;
+    if (modelObject->pAnimationName_cc_ != NULL) {
+        if (modelObject->pActiveAnimationRecord_14_ == modelObject->pAnimationName_cc_) return;
+        ((Object3D*)modelObject)->MaybeSetRegularAnimation((char const*)modelObject->pAnimationName_cc_, modelObject->animationFlags_d0_);
     } else {
-        if (arg0->animationIndex_c4_ == arg0->activeAnimationIndex_18_) return;
-        ((Object3D*)arg0)->MaybeSetBCFGAnimation(arg0->animationIndex_c4_, arg0->animationFlags_d0_);
+        if (modelObject->animationIndex_c4_ == modelObject->activeAnimationIndex_18_) return;
+        ((Object3D*)modelObject)->MaybeSetBCFGAnimation(modelObject->animationIndex_c4_, modelObject->animationFlags_d0_);
     }
 }

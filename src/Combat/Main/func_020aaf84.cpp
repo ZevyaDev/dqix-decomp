@@ -76,7 +76,7 @@ struct Struct_020aaf84_2 {
 
 struct Struct_020aaf84_3 {
     char unknown_0_[0xf2c];
-    Struct_02087574_2 guestRecords_f2c_[3];
+    Struct_02087574_2 heldItemRecords_f2c_[3];
 };
 
 struct Struct_020aaf84_4 {
@@ -99,7 +99,7 @@ extern "C" int func_020a95a4(void*, void*);
 extern "C" int func_020a95a4(void*, void*, unsigned char*);
 #endif
 extern "C" int LoadStoryData_020a9a50(void*, void*, int);
-extern "C" void func_020a9b2c(void*);
+extern "C" void RestoreQuestersRest_020a9b2c(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
 extern "C" void func_020a9e30(void*);
 extern "C" Zone3D* GetZone3D_02012fe4();
@@ -146,7 +146,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     int recordIndex;
     int i;
     Struct_020aaf84_3* party;
-    Struct_020a9eb8_12* guestRecords;
+    Struct_020a9eb8_12* heldItemRecords;
     Struct_020aaf84_7* body;
     gameState = GameState::GetInstance();
     gameStateView = (Struct_020aaf84_6*)gameState;
@@ -184,7 +184,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     memcpy(gameStateView->unknown_73b0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->unknown_7880_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->unknown_72c4_, body->records_3dd8_, 0xec);
-    func_020a9b2c(body->questersRestData_3ec4_);
+    RestoreQuestersRest_020a9b2c(body->questersRestData_3ec4_);
     RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_6*)GameState::GetInstance())->unknown_543c_, body->profile_68e0_, 0x7c);
@@ -192,14 +192,14 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
         func_020a9d78(body->zoneEntry_695c_);
         func_020a9e30(&body->unknown_6d4c_);
     } else {
-        guestRecords = &body->unknown_6d4c_;
+        heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());
         for (i = 0; i < 3; i++) {
-            func_020865ec((char*)&party->guestRecords_f2c_[i]);
+            func_020865ec((char*)&party->heldItemRecords_f2c_[i]);
         }
-        if (guestRecords->hasRecords_0_ && guestRecords->recordCount_2_) {
-            for (recordIndex = 0; recordIndex < guestRecords->recordCount_2_; recordIndex++) {
-                memcpy(&party->guestRecords_f2c_[recordIndex], &guestRecords->records_4_[recordIndex], sizeof(Struct_02087574_2));
+        if (heldItemRecords->hasRecords_0_ && heldItemRecords->recordCount_2_) {
+            for (recordIndex = 0; recordIndex < heldItemRecords->recordCount_2_; recordIndex++) {
+                memcpy(&party->heldItemRecords_f2c_[recordIndex], &heldItemRecords->records_4_[recordIndex], sizeof(Struct_02087574_2));
             }
         }
     }
@@ -229,7 +229,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     int recordIndex;
     int i;
     Struct_020aaf84_3* party;
-    Struct_020a9eb8_12* guestRecords;
+    Struct_020a9eb8_12* heldItemRecords;
     Struct_020aaf84_4* flagManager;
     Struct_020aaf84_7* body;
     gameState = GameState::GetInstance();
@@ -273,7 +273,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     memcpy(gameStateView->monsterListEntries_75f0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->alchemyData_7ac0_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->records_7504_, body->records_3dd8_, 0xec);
-    func_020a9b2c(body->questersRestData_3ec4_);
+    RestoreQuestersRest_020a9b2c(body->questersRestData_3ec4_);
     RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
@@ -281,14 +281,14 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
         func_020a9d78(body->zoneEntry_695c_);
         func_020a9e30(&body->unknown_6d4c_);
     } else if (isGuestSave) {
-        guestRecords = &body->unknown_6d4c_;
+        heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());
         for (i = 0; i < 3; i++) {
-            func_020865ec((char*)&party->guestRecords_f2c_[i]);
+            func_020865ec((char*)&party->heldItemRecords_f2c_[i]);
         }
-        if (guestRecords->hasRecords_0_ && guestRecords->recordCount_2_) {
-            for (recordIndex = 0; recordIndex < guestRecords->recordCount_2_; recordIndex++) {
-                memcpy(&party->guestRecords_f2c_[recordIndex], &guestRecords->records_4_[recordIndex], sizeof(Struct_02087574_2));
+        if (heldItemRecords->hasRecords_0_ && heldItemRecords->recordCount_2_) {
+            for (recordIndex = 0; recordIndex < heldItemRecords->recordCount_2_; recordIndex++) {
+                memcpy(&party->heldItemRecords_f2c_[recordIndex], &heldItemRecords->records_4_[recordIndex], sizeof(Struct_02087574_2));
             }
         }
     }

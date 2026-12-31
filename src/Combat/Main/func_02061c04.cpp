@@ -91,7 +91,7 @@ struct Struct_02061c04_10 {
     short zoneId_0_, eventId_2_, syncEventId_4_, doneFlagOffset_6_;
     unsigned char unknown_8_;
     short alternateZoneId_a_;
-    signed char targetPlayerIndex_c_;
+    signed char recipientIndex_c_;
     float dayTimer_10_;
 };
 extern "C" void SendEventRequest_ov017_021cd6d8(Struct_02061c04_10 *eventRequest);
@@ -220,7 +220,7 @@ extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void *task, unsigned c
 extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void *task, unsigned char mapType, unsigned char qualityOrLegacyBossID, unsigned short seedOrLegacyBossLevel, unsigned char mapLocation);
 extern "C" void QueueStarflightStopMenuTask_ov017_021a8614(void *gameResources, short isSterling, unsigned short firstStopId, unsigned short secondStopId, unsigned short thirdStopId, unsigned short fourthStopId);
 extern "C" void func_ov017_021ce110(int arg0, unsigned short arg1, unsigned short arg2, unsigned char arg3);
-extern "C" void func_0206e748(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void AddPendingFlagManagerChange_0206e748(void *flagManager, int changeType, int slot, int index, int value);
 struct TriggerArea_02061c04_27;
 struct FlagManager_02061c04_28;
 extern "C" void AppendTriggerArea_02064af8(FlagManager_02061c04_28*, TriggerArea_02061c04_27*);
@@ -542,14 +542,14 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 1);
             SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53))
-                func_0206e748(flagManager, 0, 0, action->unknown_2_, 1);
+                AddPendingFlagManagerChange_0206e748(flagManager, 0, 0, action->unknown_2_, 1);
             break;
         case 4: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 3, action->unknown_2_, 1);
             SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53)) {
                 int var54 = inline_02061c04_3(flagManager);
-                func_0206e748(flagManager, 3, var54, action->unknown_2_, 1);
+                AddPendingFlagManagerChange_0206e748(flagManager, 3, var54, action->unknown_2_, 1);
             }
             break;
         }
@@ -558,7 +558,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53)) {
                 int var55 = inline_02061c04_3(flagManager);
-                func_0206e748(flagManager, 5, var55, action->unknown_2_, 1);
+                AddPendingFlagManagerChange_0206e748(flagManager, 5, var55, action->unknown_2_, 1);
             }
             break;
         }
@@ -576,14 +576,14 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 0);
             SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56))
-                func_0206e748(flagManager, 0, 0, action->unknown_2_, 0);
+                AddPendingFlagManagerChange_0206e748(flagManager, 0, 0, action->unknown_2_, 0);
             break;
         case 4: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 3, action->unknown_2_, 0);
             SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56)) {
                 int var57 = inline_02061c04_3(flagManager);
-                func_0206e748(flagManager, 3, var57, action->unknown_2_, 0);
+                AddPendingFlagManagerChange_0206e748(flagManager, 3, var57, action->unknown_2_, 0);
             }
             break;
         }
@@ -592,7 +592,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56)) {
                 int var58 = inline_02061c04_3(flagManager);
-                func_0206e748(flagManager, 5, var58, action->unknown_2_, 0);
+                AddPendingFlagManagerChange_0206e748(flagManager, 5, var58, action->unknown_2_, 0);
             }
             break;
         }
@@ -828,7 +828,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var9.unknown_8_ = 0;
         var9.alternateZoneId_a_ = 0;
         var9.dayTimer_10_ = 0;
-        var9.targetPlayerIndex_c_ = -1;
+        var9.recipientIndex_c_ = -1;
         var9.zoneId_0_ = *(unsigned short *)var93;
         var9.eventId_2_ = action->unknown_2_;
         var9.syncEventId_4_ = 0;

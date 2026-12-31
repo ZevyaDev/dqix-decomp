@@ -2,8 +2,8 @@
 #include "GameState/GameState.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 
 struct Struct_ov023_021ecf78 {
     char unknown_0_[4];
@@ -17,7 +17,7 @@ struct Struct_ov023_021ecf78_2 {
     char unknown_0_[0x424];
     void* pSpriteSet_424_;
     char unknown_428_[0x42c - 0x428];
-    struct SpriteAnimationList_0205a254* pSpriteList_42c_;
+    struct SpriteList_0205a254* pSpriteList_42c_;
     char unknown_430_[0x438 - 0x430];
     unsigned short flags_438_;
     char unknown_43a_[0x448 - 0x43a];
@@ -40,7 +40,7 @@ extern "C" ARM void DrawAccoladeSweep_ov023_021ecf78(struct Struct_ov023_021ecf7
     }
 
     unsigned int tickCount = gameState->GetTickCount();
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)display->pSpriteList_42c_))->UpdateAll(tickCount);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)display->pSpriteList_42c_))->UpdateAll(tickCount);
 
     short sweepX = display->sweepX_448_;
     struct Struct_ov023_021ecf78* sweepSprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(display->pSpriteList_42c_))->GetSprite(0));

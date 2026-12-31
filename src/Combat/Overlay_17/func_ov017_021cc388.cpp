@@ -25,7 +25,7 @@ extern "C" void RemovePartyMember_ov017_02190264(unsigned char* gameResources, i
 extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResources, int playerIndex, int isJoinCleared);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(unsigned char* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 
-extern "C" void func_ov017_021cc4b8(unsigned char arg0, int arg1, int arg2);
+extern "C" void SendMemberDetailsRequest_ov017_021cc4b8(unsigned char memberIndex, int recipientIndex, int requestedDetails);
 extern "C" ARM void DisablePartyMemberPanelDraw_020263b0(unsigned char* subScreenDisplay, unsigned int memberIndex);
 
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(struct LocalWireless_0202b2f0* wireless);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_021cc388(int arg0, Struct_ov017_021cc388* arg1, G
 			var4 = 0x3ff;
 		}
 		CreatePartyMemberObject_ov017_0218f064(arg3, var7, var3, 0, 0);
-		func_ov017_021cc4b8(var6, arg0, var4);
+		SendMemberDetailsRequest_ov017_021cc4b8(var6, arg0, var4);
 		DisablePartyMemberPanelDraw_020263b0(var0, var7);
 	}
 	UpdateLocalWirelessPlayerCount_0202c288(arg4);

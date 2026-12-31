@@ -11,7 +11,7 @@ extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_0
 extern "C" void SetStepCursorLayout_ov009_02188d9c(void*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0*, int);
 extern "C" int func_ov009_02185c58(void*);
-extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0*);
+extern "C" int UpdateCompanionCreationInput_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0*);
 extern "C" void func_ov009_0218ad0c(void*);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -44,7 +44,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
             return;
         if (!func_ov009_02185c58(menu->bannedWordChecker_dc_))
             return;
-        int choice = func_ov009_02188ee8(menu);
+        int choice = UpdateCompanionCreationInput_ov009_02188ee8(menu);
         if (choice == -2) {
             func_ov009_0218ad0c(menu);
         } else if (choice == -3) {
@@ -85,8 +85,8 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
 struct Struct_ov003_0215f4e4_2 {
     short x_0_;
     short y_2_;
-    const char* unknown_4_;
-    const char* unknown_8_;
+    const char* pLabel_4_;
+    const char* pShiftedLabel_8_;
     unsigned char layoutMask_c_;
     unsigned char keyKind_d_;
     unsigned char sizeType_e_;
@@ -103,9 +103,9 @@ struct Struct_ov003_0215f4e4 {
     int textLengthLimit_14_;
     int repeatTimer_18_;
     short repeatedKey_1c_;
-    unsigned char unknown_1e_;
+    unsigned char activeLayout_1e_;
     unsigned char font_1f_;
-    unsigned char unknown_20_;
+    unsigned char isShiftOn_20_;
     unsigned char isVerticalWrapEnabled_21_;
     unsigned char unknown_22_;
     unsigned char unknown_23_;
@@ -140,10 +140,10 @@ struct KeyMenuCursor_0205bef8;
 struct MenuCursor_0205ba68;
 struct MenuCursor_0205bacc;
 
-extern "C" void func_ov003_0215f41c(Struct_ov003_0215f4e4* arg0, const char* arg1);
+extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(Struct_ov003_0215f4e4* keyboard, const char* character);
 extern "C" Struct_ov009_02186e00* FindFontGlyph_0204254c(int text, int font);
 extern "C" int UpdateKeyboard_ov003_0215f000(Struct_ov003_0215f4e4* keyboard, int ticks);
-extern "C" int func_ov009_02188ee8(void* arg0);
+extern "C" int UpdateCompanionCreationInput_ov009_02188ee8(void* menu);
 extern "C" void CheckCompanionCreationName_ov009_02189a4c(void* menu);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -200,7 +200,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
         menu->pKeyboard_c0_->font_1f_ = 0;
         menu->pKeyboard_c0_->isVerticalWrapEnabled_21_ = 0;
         menu->pKeyboard_c0_->isKeyRepeatEnabled_24_ = 1;
-        func_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
+        ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
         menu->unknown_bc_ = menu->pKeyboard_c0_->pSelectedKey_0_;
         if (menu->unknown_bc_ != NULL)
             menu->pKeyboard_c0_->pSelectedKey_0_ = menu->unknown_bc_;
@@ -224,7 +224,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
         if (menu->flags_d9c_ & 0x80)
             return;
         menu->keyboardEvent_db5_ = UpdateKeyboard_ov003_0215f000(menu->pKeyboard_c0_, GameState::GetInstance()->GetTickCount());
-        int choice = func_ov009_02188ee8(menu);
+        int choice = UpdateCompanionCreationInput_ov009_02188ee8(menu);
         if (menu->keyboardEvent_db5_ != 0)
             choice = -1;
         int isNameChecked = 0;

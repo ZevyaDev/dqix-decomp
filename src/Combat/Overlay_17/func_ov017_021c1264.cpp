@@ -38,7 +38,7 @@ extern "C" int UpdateAbbeyMenu_ov003_02154af4(void* abbey, unsigned int ticks);
 extern "C" void DestroyAbbeyMenu_ov003_021549a8(void* abbey);
 
 extern "C" ARM void SetPartyStatusAppearanceFlags_ov017_021c1264(void);
-extern "C" void func_ov017_021c1394(void* arg0);
+extern "C" void FreeAbbeyTaskMemory_ov017_021c1394(void* task);
 
 extern int gAbbeyMenu_ov017_021d8478;
 
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404*
 	ClearFlags04((GameResources*)gameResources, 0xc0);
 	EnablePlayerControl_020397c0(currentLeader);
 	ClearCameraFlags_020a28b0((unsigned char*)camera, 3);
-	func_ov017_021c1394(task);
+	FreeAbbeyTaskMemory_ov017_021c1394(task);
 	LoadFileTables_020a0c0c();
 	task->isFinished_1_ = 1;
 	SetPartyStatusAppearanceFlags_ov017_021c1264();

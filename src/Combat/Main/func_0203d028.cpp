@@ -195,7 +195,7 @@ struct Struct_0203d028_16 {
     unsigned char* pModelObject_18_;
     unsigned char* pGameObject_1c_;
 };
-extern "C" void func_0204085c(struct Struct_0203d028_16* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetNPCRotation_0204085c(struct Struct_0203d028_16* npc, int x, int y, int z);
 
 struct Struct_0203cec4;
 struct Struct_02037d88_8;
@@ -581,7 +581,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
 
         if (placement != 0) {
             SetNPCPosition_02040774((struct NPC_0203d028_15*)npc, placement->positionX_10_, placement->positionY_14_, placement->positionZ_18_);
-            func_0204085c((struct Struct_0203d028_16*)npc, 0, placement->angle_1c_, 0);
+            SetNPCRotation_0204085c((struct Struct_0203d028_16*)npc, 0, placement->angle_1c_, 0);
             func_02040540((struct Struct_0203d028_17*)npc);
 
             if (hasNamedSprite == 0 && placement->animationFilePath_54_ != 0) {

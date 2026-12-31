@@ -6,22 +6,22 @@ struct Struct_0201edf0_3 { int unknown_0_; union { int unknown_0_; float unknown
 struct Struct_0201edf0 { unsigned int unknown_0_[3]; };
 
 struct Struct_0201edf0_2 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
-    unsigned short unknown_6_;
-    struct Struct_0201edf0 unknown_8_;
-    unsigned short unknown_14_;
-    unsigned short unknown_16_;
-    unsigned short unknown_18_;
-    unsigned short unknown_1a_;
-    unsigned short unknown_1c_;
-    unsigned short unknown_1e_;
+    short id_0_;
+    short resourceId_2_;
+    short parentId_4_;
+    unsigned short visibilityFlags_6_;
+    struct Struct_0201edf0 position_8_;
+    unsigned short rotationX_14_;
+    unsigned short rotation_16_;
+    unsigned short rotationZ_18_;
+    unsigned short scaleX_1a_;
+    unsigned short scaleY_1c_;
+    unsigned short scaleZ_1e_;
 };
 
 struct Struct_0201f214;
 
-extern "C" void func_0201f214(struct Struct_0201f214*, struct Struct_0201edf0_2*);
+extern "C" void AddBMDJEntryRecord_0201f214(struct Struct_0201f214*, struct Struct_0201edf0_2*);
 
 struct Struct_0201c1c8_2;
 struct Struct_020fdc40_5 {
@@ -91,19 +91,19 @@ extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
         else
             var10 = var10 | 0x20;
     }
-    var0.unknown_0_ = var11;
-    var0.unknown_2_ = var12;
-    var0.unknown_4_ = var13;
-    var0.unknown_8_.unknown_0_[0] = (int)(4096.0f * var1);
-    var0.unknown_8_.unknown_0_[1] = (int)(4096.0f * var2);
-    var0.unknown_8_.unknown_0_[2] = (int)(4096.0f * var3);
-    var0.unknown_14_ = (int)(4096.0f * var6);
-    var0.unknown_16_ = (int)(4096.0f * var8);
-    var0.unknown_18_ = (int)(4096.0f * var9);
-    var0.unknown_1a_ = (int)(4096.0f * var4);
-    var0.unknown_1c_ = (int)(4096.0f * var5);
-    var0.unknown_1e_ = (int)(4096.0f * var7);
-    var0.unknown_6_ = var10;
-    func_0201f214(data_020fdc40.unknown_8_, &var0);
+    var0.id_0_ = var11;
+    var0.resourceId_2_ = var12;
+    var0.parentId_4_ = var13;
+    var0.position_8_.unknown_0_[0] = (int)(4096.0f * var1);
+    var0.position_8_.unknown_0_[1] = (int)(4096.0f * var2);
+    var0.position_8_.unknown_0_[2] = (int)(4096.0f * var3);
+    var0.rotationX_14_ = (int)(4096.0f * var6);
+    var0.rotation_16_ = (int)(4096.0f * var8);
+    var0.rotationZ_18_ = (int)(4096.0f * var9);
+    var0.scaleX_1a_ = (int)(4096.0f * var4);
+    var0.scaleY_1c_ = (int)(4096.0f * var5);
+    var0.scaleZ_1e_ = (int)(4096.0f * var7);
+    var0.visibilityFlags_6_ = var10;
+    AddBMDJEntryRecord_0201f214(data_020fdc40.unknown_8_, &var0);
     return 1;
 }

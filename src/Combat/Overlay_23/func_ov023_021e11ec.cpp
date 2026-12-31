@@ -10,11 +10,11 @@ struct Struct_021e12cc {
     unsigned short typeSortIndex_a_;
     unsigned short nameSortIndex_c_;
     unsigned char unknown_e_0_ : 1;
-    unsigned char unknown_e_1_ : 1;
+    unsigned char isCollected_e_1_ : 1;
     unsigned char category_e_2_ : 6;
     unsigned char subcategory_f_;
 };
-extern "C" void func_ov023_021e12cc(struct Struct_021e12cc* arg0);
+extern "C" void InitItemSortListEntry_ov023_021e12cc(struct Struct_021e12cc* entry);
 extern "C" void func_ov023_021e1410(void* arg0, struct Struct_021e12cc* arg1);
 
 struct Struct_ov023_021ffa34_2 {
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov023_021e11ec(void* arg0) {
     }
 
     struct Struct_021e12cc var4;
-    func_ov023_021e12cc(&var4);
+    InitItemSortListEntry_ov023_021e12cc(&var4);
     var4.itemId_8_ = var1;
     var4.typeSortIndex_a_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
     var4.nameSortIndex_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();

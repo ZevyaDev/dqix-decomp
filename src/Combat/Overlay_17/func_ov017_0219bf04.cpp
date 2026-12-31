@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void func_ov017_0219bcac(unsigned char arg0);
+extern "C" void SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char isQuestersRestLevelApplied);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(int*, short, short, signed char);
 
@@ -16,7 +16,7 @@ extern "C" ARM void RequestGuestZoneReload_ov017_0219bf04(unsigned char isQueste
 #endif
 	GameState* gameState = GameState::GetInstance();
 	GameResources* gameResources = GetGameResources();
-	func_ov017_0219bcac(isQuestersRestLevelApplied);
+	SetZoneEntryToCurrentPlace_ov017_0219bcac(isQuestersRestLevelApplied);
 	char* zoneEntry = (char*)GetZoneEntry_0200fd0c(gameState);
 	zoneEntry[0x6e] = 1;
 	zoneEntry[0xa] = 0;

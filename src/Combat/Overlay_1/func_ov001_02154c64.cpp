@@ -6,7 +6,7 @@ extern const char gEnemyModelArchivePath_ov001_02164bd7[];
 struct Struct_ov001_02154c64 {
     unsigned char actorType_0_0_ : 4;
     char unknown_1_[0x8 - 0x1];
-    char unknown_8_[0x2c - 0x8];
+    char filename_8_[0x2c - 0x8];
     int loadTaskId_2c_;
     char unknown_30_[0x31 - 0x30];
     unsigned char unknown_31_;
@@ -16,8 +16,8 @@ struct Struct_ov001_02154c64 {
 
 struct Struct_ov001_02154c64_2 {
     char unknown_0_;
-    char unknown_1_[0x24 - 0x1];
-    int unknown_24_;
+    char filename_1_[0x24 - 0x1];
+    int loadTaskId_24_;
     struct Struct_ov001_02154c64_2* pNext_28_;
     unsigned char unknown_2c_;
 };
@@ -30,55 +30,55 @@ struct Struct_ov001_02154c64_3 {
 #endif
     struct Struct_ov001_02154c64* pActorEntries_d0_;
     struct Struct_ov001_02154c64_2* pAnimationFiles_d4_;
-    char unknown_d8_[0xf4 - 0xd8];
+    char filename_d8_[0xf4 - 0xd8];
     int fileLoadTaskId_f4_;
     char unknown_f8_[0x100 - 0xf8];
-    unsigned char unknown_100_;
+    unsigned char hasQueuedAllLoads_100_;
 };
 
-// USA: func_ov001_02154c64
-extern "C" ARM int func_ov001_02154c64(struct Struct_ov001_02154c64_3* arg0) {
-    int var0 = 0;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    struct Struct_ov001_02154c64* var2 = arg0->pActorEntries_d0_;
-    int var3 = 0;
+// USA: QueueEventActorFileLoads_ov001_02154c64
+extern "C" ARM int QueueEventActorFileLoads_ov001_02154c64(struct Struct_ov001_02154c64_3* eventTask) {
+    int queuedCount = 0;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    struct Struct_ov001_02154c64* actorEntry = eventTask->pActorEntries_d0_;
+    int hasQueuedLoad = 0;
 
-    while (var2 != NULL) {
-        unsigned int var4 = var2->actorType_0_0_;
-        if (!(var4 != 2 && var4 != 3 && var4 != 6 && var4 != 7 && var4 != 8) && var2->unknown_31_ == 0) {
-            if (var4 == 6) {
-                var2->loadTaskId_2c_ = var1->QueueLoadFileInGP2(gEnemyModelArchivePath_ov001_02164bd7, var2->unknown_8_, NULL);
+    while (actorEntry != NULL) {
+        unsigned int actorType = actorEntry->actorType_0_0_;
+        if (!(actorType != 2 && actorType != 3 && actorType != 6 && actorType != 7 && actorType != 8) && actorEntry->unknown_31_ == 0) {
+            if (actorType == 6) {
+                actorEntry->loadTaskId_2c_ = backgroundLoader->QueueLoadFileInGP2(gEnemyModelArchivePath_ov001_02164bd7, actorEntry->filename_8_, NULL);
             } else {
-                var2->loadTaskId_2c_ = var1->QueueLoadFile(var2->unknown_8_, NULL);
+                actorEntry->loadTaskId_2c_ = backgroundLoader->QueueLoadFile(actorEntry->filename_8_, NULL);
             }
-            var0++;
-            var3 = 1;
-            if (var0 == 5) {
-                arg0->unknown_100_ = 0;
-                return var3;
-            }
-        }
-        var2 = var2->pNext_34_;
-    }
-
-    struct Struct_ov001_02154c64_2* var5 = arg0->pAnimationFiles_d4_;
-    while (var5 != NULL) {
-        if (var5->unknown_2c_ == 0) {
-            var5->unknown_24_ = var1->QueueLoadFile(var5->unknown_1_, NULL);
-            var0++;
-            var3 = 1;
-            if (var0 == 5) {
-                arg0->unknown_100_ = 0;
-                return var3;
+            queuedCount++;
+            hasQueuedLoad = 1;
+            if (queuedCount == 5) {
+                eventTask->hasQueuedAllLoads_100_ = 0;
+                return hasQueuedLoad;
             }
         }
-        var5 = var5->pNext_28_;
+        actorEntry = actorEntry->pNext_34_;
     }
 
-    if (arg0->unknown_d8_[0] != 0) {
-        arg0->fileLoadTaskId_f4_ = var1->QueueLoadFile(arg0->unknown_d8_, NULL);
-        var3 = 1;
+    struct Struct_ov001_02154c64_2* animationFile = eventTask->pAnimationFiles_d4_;
+    while (animationFile != NULL) {
+        if (animationFile->unknown_2c_ == 0) {
+            animationFile->loadTaskId_24_ = backgroundLoader->QueueLoadFile(animationFile->filename_1_, NULL);
+            queuedCount++;
+            hasQueuedLoad = 1;
+            if (queuedCount == 5) {
+                eventTask->hasQueuedAllLoads_100_ = 0;
+                return hasQueuedLoad;
+            }
+        }
+        animationFile = animationFile->pNext_28_;
     }
-    arg0->unknown_100_ = 1;
-    return var3;
+
+    if (eventTask->filename_d8_[0] != 0) {
+        eventTask->fileLoadTaskId_f4_ = backgroundLoader->QueueLoadFile(eventTask->filename_d8_, NULL);
+        hasQueuedLoad = 1;
+    }
+    eventTask->hasQueuedAllLoads_100_ = 1;
+    return hasQueuedLoad;
 }

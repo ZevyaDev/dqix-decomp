@@ -87,7 +87,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(int *);
 extern "C" void func_ov017_02195540(unsigned char *);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void ResetPartyFollowTrails_ov003_02161480(Struct_ov003_02154af4_3 *);
 extern "C" int UpdateCallUpPattyMember_ov003_021669f0(Struct_ov003_02154af4_3 *);
@@ -227,7 +227,7 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
             pattyMenu->flags_464_ |= 0x800;
         }
     } else if (step == 6) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     } else if (step == 7) {
         int dropOffAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);
@@ -262,7 +262,7 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
             pattyMenu->step_4a4_ = 0;
         }
     } else if (step == 100) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     } else if (step == 101) {
         int recruitAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);

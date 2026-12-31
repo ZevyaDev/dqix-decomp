@@ -5,8 +5,8 @@ struct Struct_0200f1a0_2 {
     char* unknown_40_;
     unsigned long frameSize_44_;
     unsigned long unknown_48_;
-    unsigned short unknown_4c_;
-    bool unknown_4e_;
+    unsigned short savedRegisterMask_4c_;
+    bool hasArgumentArea_4e_;
     bool unknown_4f_;
     bool unknown_50_;
 };
@@ -24,21 +24,21 @@ struct Struct_0200f1a0 {
 
 struct Struct_0200f1a0_3;
 
-// USA: func_0200f1a0
-extern "C" ARM char* func_0200f1a0(Struct_0200f1a0* arg0, Struct_0200f1a0_3* arg1) {
-    unsigned long var0, var1, *var2;
-    int var3;
+// USA: RestoreCallerRegisters_0200f1a0
+extern "C" ARM char* RestoreCallerRegisters_0200f1a0(Struct_0200f1a0* unwindContext, Struct_0200f1a0_3* unwindInfo) {
+    unsigned long frameSize, argumentAreaSize, *savedRegisterCursor;
+    int i;
 
-    var0 = arg0->frameState_1c_.frameSize_44_;
-    var1 = arg0->frameState_1c_.unknown_4e_ ? 16 : 0;
+    frameSize = unwindContext->frameState_1c_.frameSize_44_;
+    argumentAreaSize = unwindContext->frameState_1c_.hasArgumentArea_4e_ ? 16 : 0;
 
-    var2 = (unsigned long*)(arg0->pFrame_18_ + var0 - var1);
-    for (var3 = 15; var3 >= 0; var3--) {
-        if (arg0->frameState_1c_.unknown_4c_ & (1 << var3))
-            arg0->frameState_1c_.registers_0_[var3] = *--var2;
+    savedRegisterCursor = (unsigned long*)(unwindContext->pFrame_18_ + frameSize - argumentAreaSize);
+    for (i = 15; i >= 0; i--) {
+        if (unwindContext->frameState_1c_.savedRegisterMask_4c_ & (1 << i))
+            unwindContext->frameState_1c_.registers_0_[i] = *--savedRegisterCursor;
     }
 
-    arg0->pStackPointer_14_ = arg0->pFrame_18_ + var0;
+    unwindContext->pStackPointer_14_ = unwindContext->pFrame_18_ + frameSize;
 
-    return (char*)arg0->frameState_1c_.registers_0_[14];
+    return (char*)unwindContext->frameState_1c_.registers_0_[14];
 }

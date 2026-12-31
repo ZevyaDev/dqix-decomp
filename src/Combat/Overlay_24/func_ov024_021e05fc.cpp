@@ -30,8 +30,8 @@ struct Struct_ov024_021e05fc_5 {
 };
 
 extern "C" signed char GetCombatantLevel_ov000_02159e60(void* battle, int combatantIndex);
-extern "C" void RecordEnemyDefeat_ov000_021554f4(void* battle, int targetIndex, int attackerIndex, struct Struct_ov024_021e05fc_2* action, int isCriticalHit, int defeatFlags);
-extern "C" void func_02088f68(struct Struct_02088f68* arg0);
+extern "C" void RecordEnemyDefeat_ov000_021554f4(void* battle, int targetIndex, int attackerIndex, struct Struct_ov024_021e05fc_2* actionData, int isCriticalHit, int defeatFlags);
+extern "C" void SetLeftBattle_02088f68(struct Struct_02088f68* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, unsigned long long* flags, int flagIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -61,7 +61,7 @@ extern "C" ARM void* func_ov024_021e05fc(struct Struct_ov024_021e05fc_5* arg0, i
             var6 = arg3->unknown_24_.firstMessageId_0_0_;
             RecordEnemyDefeat_ov000_021554f4(arg0->pBattle_10_, arg2, arg1, arg3, 0, 4);
             var8->currentStats_->primaryStats.currHP = 0;
-            func_02088f68((struct Struct_02088f68*)var8->currentStats_);
+            SetLeftBattle_02088f68((struct Struct_02088f68*)var8->currentStats_);
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var7, 0x24);
             ((unsigned char*)arg0->pBattle_10_)[0x8e15]++;
         }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, void* indices, int maxCount, int filterFlags);
-extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
+extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 
 struct Struct_ov024_021f1844 { int pBattle_0_; };
 

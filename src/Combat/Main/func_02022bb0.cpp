@@ -1,9 +1,6 @@
 #include "Filesystem/BackgroundLoader.h"
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_02022bb0 func_02022644
-#endif
 
 extern "C" void RemoveLoadTask_02022b90(void *subScreenDisplay, int *taskId);
 
@@ -47,60 +44,60 @@ struct Struct_02022bb0 {
     unsigned char previousMode_a34_;
 };
 
-// USA: func_02022bb0
-extern "C" ARM void func_02022bb0(void *arg0) {
-    Struct_02022bb0 *var0 = (Struct_02022bb0 *) arg0;
-    var0->isLoading_9c3_                  = 0;
-    var0->unknown_9c2_         = 0;
-    var0->isMinimapLoadPending_9c5_                 = 0;
-    var0->unknown_9b8_                 = 0;
-    var0->previousMode_a34_            = 0xff;
-    var0->unknown_9c4_                 = 0;
+// USA: CancelMapDisplayLoads_02022bb0
+extern "C" ARM void CancelMapDisplayLoads_02022bb0(void *subScreenDisplay) {
+    Struct_02022bb0 *subScreenDisplayView = (Struct_02022bb0 *) subScreenDisplay;
+    subScreenDisplayView->isLoading_9c3_                  = 0;
+    subScreenDisplayView->unknown_9c2_         = 0;
+    subScreenDisplayView->isMinimapLoadPending_9c5_                 = 0;
+    subScreenDisplayView->unknown_9b8_                 = 0;
+    subScreenDisplayView->previousMode_a34_            = 0xff;
+    subScreenDisplayView->unknown_9c4_                 = 0;
 
-    BackgroundLoader::GetInstance()->RemoveTask(var0->minimapSpriteLoadTaskId_9cc_);
-    var0->minimapSpriteLoadTaskId_9cc_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->minimapSpriteLoadTaskId_9cc_);
+    subScreenDisplayView->minimapSpriteLoadTaskId_9cc_ = -1;
 #if !defined(jpn)
-    BackgroundLoader::GetInstance()->RemoveTask(var0->mapNameLoadTaskId_9f8_);
-    var0->mapNameLoadTaskId_9f8_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->mapNameLoadTaskId_9f8_);
+    subScreenDisplayView->mapNameLoadTaskId_9f8_ = -1;
 #endif
-    BackgroundLoader::GetInstance()->RemoveTask(var0->minimapScriptLoadTaskId_9d0_);
-    var0->minimapScriptLoadTaskId_9d0_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->backgroundImageLoadTaskId_9d4_);
-    var0->backgroundImageLoadTaskId_9d4_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->minimapScriptLoadTaskId_9d0_);
+    subScreenDisplayView->minimapScriptLoadTaskId_9d0_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->backgroundImageLoadTaskId_9d4_);
+    subScreenDisplayView->backgroundImageLoadTaskId_9d4_ = -1;
 
-    for (int var1 = 0; var1 < 8; var1++) {
-        RemoveLoadTask_02022b90(arg0, &var0->imageLoadTaskIds_9d8_[var1]);
+    for (int i = 0; i < 8; i++) {
+        RemoveLoadTask_02022b90(subScreenDisplay, &subScreenDisplayView->imageLoadTaskIds_9d8_[i]);
     }
 
-    BackgroundLoader::GetInstance()->RemoveTask(var0->treasureMapBGLoadTaskId_9fc_);
-    var0->treasureMapBGLoadTaskId_9fc_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->treasureMapImageLoadTaskId_a00_);
-    var0->treasureMapImageLoadTaskId_a00_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->treasureMapMinimapSpriteLoadTaskId_a04_);
-    var0->treasureMapMinimapSpriteLoadTaskId_a04_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->treasureMapSpriteLoadTaskId_a08_);
-    var0->treasureMapSpriteLoadTaskId_a08_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->grottoMapSpriteLoadTaskId_a10_);
-    var0->grottoMapSpriteLoadTaskId_a10_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->floorLabelLoadTaskId_a14_);
-    var0->floorLabelLoadTaskId_a14_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->floorMapCharacterLoadTaskId_a18_);
-    var0->floorMapCharacterLoadTaskId_a18_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->floorMapPaletteLoadTaskId_a1c_);
-    var0->floorMapPaletteLoadTaskId_a1c_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->worldMapImageLoadTaskId_a20_);
-    var0->worldMapImageLoadTaskId_a20_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->worldMapSpriteLoadTaskId_a24_);
-    var0->worldMapSpriteLoadTaskId_a24_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->worldMapScriptLoadTaskId_a28_);
-    var0->worldMapScriptLoadTaskId_a28_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->treasureArchiveLoadTaskId_a2c_);
-    var0->treasureArchiveLoadTaskId_a2c_ = -1;
-    BackgroundLoader::GetInstance()->RemoveTask(var0->shipMapPositionsLoadTaskId_a30_);
-    var0->shipMapPositionsLoadTaskId_a30_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->treasureMapBGLoadTaskId_9fc_);
+    subScreenDisplayView->treasureMapBGLoadTaskId_9fc_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->treasureMapImageLoadTaskId_a00_);
+    subScreenDisplayView->treasureMapImageLoadTaskId_a00_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->treasureMapMinimapSpriteLoadTaskId_a04_);
+    subScreenDisplayView->treasureMapMinimapSpriteLoadTaskId_a04_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->treasureMapSpriteLoadTaskId_a08_);
+    subScreenDisplayView->treasureMapSpriteLoadTaskId_a08_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->grottoMapSpriteLoadTaskId_a10_);
+    subScreenDisplayView->grottoMapSpriteLoadTaskId_a10_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->floorLabelLoadTaskId_a14_);
+    subScreenDisplayView->floorLabelLoadTaskId_a14_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->floorMapCharacterLoadTaskId_a18_);
+    subScreenDisplayView->floorMapCharacterLoadTaskId_a18_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->floorMapPaletteLoadTaskId_a1c_);
+    subScreenDisplayView->floorMapPaletteLoadTaskId_a1c_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->worldMapImageLoadTaskId_a20_);
+    subScreenDisplayView->worldMapImageLoadTaskId_a20_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->worldMapSpriteLoadTaskId_a24_);
+    subScreenDisplayView->worldMapSpriteLoadTaskId_a24_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->worldMapScriptLoadTaskId_a28_);
+    subScreenDisplayView->worldMapScriptLoadTaskId_a28_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->treasureArchiveLoadTaskId_a2c_);
+    subScreenDisplayView->treasureArchiveLoadTaskId_a2c_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->shipMapPositionsLoadTaskId_a30_);
+    subScreenDisplayView->shipMapPositionsLoadTaskId_a30_ = -1;
 
-    if (var0->mode_9c1_ == 2) {
-        BackgroundLoader::GetInstance()->RemoveTask(var0->minimapLoadTaskId_a0c_);
-        var0->minimapLoadTaskId_a0c_ = -1;
+    if (subScreenDisplayView->mode_9c1_ == 2) {
+        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplayView->minimapLoadTaskId_a0c_);
+        subScreenDisplayView->minimapLoadTaskId_a0c_ = -1;
     }
 }

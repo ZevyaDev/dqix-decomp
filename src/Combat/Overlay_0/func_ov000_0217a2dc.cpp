@@ -71,17 +71,17 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
             if (battleUI->actionIds_10_[i] == 0) {
                 AppendText_02042058(text, coupDeGraceText);
             } else {
-                const char** action = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
-                if (action == NULL) {
+                const char** actionData = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
+                if (actionData == NULL) {
                     continue;
                 }
 #if defined(jpn)
                 char plainActionName[0x40];
                 __clear(plainActionName, sizeof(plainActionName));
-                func_02041f50(*action, plainActionName);
+                func_02041f50(*actionData, plainActionName);
                 AppendText_02042058(text, plainActionName);
 #else
-                AppendText_02042058(text, *action);
+                AppendText_02042058(text, *actionData);
 #endif
             }
             if (i == battleUI->actionCount_1a_ - 1) {
@@ -102,17 +102,17 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
             if (battleUI->actionIds_10_[i] == 0) {
                 AppendMenuEntry_02041b70(text, i, coupDeGraceText);
             } else {
-                const char** action = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
-                if (action == NULL) {
+                const char** actionData = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
+                if (actionData == NULL) {
                     continue;
                 }
 #if defined(jpn)
                 char plainActionName[0x40];
                 __clear(plainActionName, sizeof(plainActionName));
-                func_02041f50(*action, plainActionName);
+                func_02041f50(*actionData, plainActionName);
                 AppendMenuEntry_02041b70(text, i, plainActionName);
 #else
-                AppendMenuEntry_02041b70(text, i, *action);
+                AppendMenuEntry_02041b70(text, i, *actionData);
 #endif
             }
             if (i == battleUI->actionCount_1a_ - 1) {

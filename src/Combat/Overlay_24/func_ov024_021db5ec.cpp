@@ -23,8 +23,8 @@ struct Struct_ov024_021db5ec_3 {
     unsigned char isEffectApplied_75_;
 };
 
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db5ec_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021db5ec* action, int amount);
-extern "C" int func_ov024_021e94c4(struct Struct_ov024_021db5ec_3* arg0, int arg1, struct Struct_ov024_021db5ec* arg2, unsigned char arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db5ec_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021db5ec* actionData, int amount);
+extern "C" int SelectAttackBuffMessage_ov024_021e94c4(struct Struct_ov024_021db5ec_3* actionRunner, int targetIndex, struct Struct_ov024_021db5ec* actionData, unsigned char isLowering, signed char buff, unsigned char isAttackChanged, unsigned char isHit);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021db5ec_3* actionRunner, struct Struct_ov024_021db5ec_2* target, unsigned short* messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, unsigned char isCriticalHit);
@@ -55,7 +55,7 @@ extern "C" ARM void* ApplyAttackBuffEffect_ov024_021db5ec(struct Struct_ov024_02
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;
-    unsigned short var7 = func_ov024_021e94c4(arg0, arg2, arg3, var3, (signed char)var5, var2, arg6);
+    unsigned short var7 = SelectAttackBuffMessage_ov024_021e94c4(arg0, arg2, arg3, var3, (signed char)var5, var2, arg6);
     if (var1 != 0 && !var2) {
         var7 = 0;
     }

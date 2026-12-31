@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_022119d0(int* arg0, int* arg1);
+extern "C" int GetNetworkError_ov031_022119d0(int* outErrorCode, int* outErrorCategory);
 
 struct Struct_ov031_0224e598 { int errorKind_0_; int errorCode_4_; };
 extern Struct_ov031_0224e598 gDataTransferError_ov031_0224e598;
 
 // USA: func_ov031_02211764
 extern "C" ARM int func_ov031_02211764(int* arg0, int* arg1) {
-    int var0 = func_ov031_022119d0(arg0, arg1);
+    int var0 = GetNetworkError_ov031_022119d0(arg0, arg1);
     if (var0 != 0) return var0;
     if (arg0 != 0) {
         *arg0 = gDataTransferError_ov031_0224e598.errorCode_4_;

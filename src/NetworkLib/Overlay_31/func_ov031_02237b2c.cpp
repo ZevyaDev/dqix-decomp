@@ -36,13 +36,13 @@ extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, i
 extern "C" void SetSpritePosition_ov031_0223bbd8(OAMAllocation_ov031_02222ce4*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
 extern "C" void* CreateSpriteTextLayer_ov031_0223c458(int, int, int, int, int*, int);
-extern "C" void* func_ov031_0223b8c4(int, int, int);
+extern "C" void* AllocateOAMRange_ov031_0223b8c4(int, int, int);
 extern "C" int GetLanguageTextDrawFlags_ov031_022236d0();
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, void*);
 extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(void*, int, int, void*, int);
 extern "C" void func_ov031_0223cd30(int, int, int, int);
 extern "C" void SetWindowRect_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
-extern "C" void func_ov031_022381c8(int);
+extern "C" void PlaceDialog_ov031_022381c8(int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void func_ov031_02237ecc(void*);
 extern "C" void func_ov031_02237f2c(void*);
@@ -76,7 +76,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     }
     int textSpriteCount;
     gDialog_ov031_02290d10->pTextLayer_10_ = CreateSpriteTextLayer_ov031_0223c458(0, 32, 12, 1, &textSpriteCount, 0);
-    gDialog_ov031_02290d10->pTextSprites_4_ = func_ov031_0223b8c4(0, textSpriteCount, 0);
+    gDialog_ov031_02290d10->pTextSprites_4_ = AllocateOAMRange_ov031_0223b8c4(0, textSpriteCount, 0);
     int drawFlags = GetLanguageTextDrawFlags_ov031_022236d0();
     DrawTextInBox_ov031_0223c980(gDialog_ov031_02290d10->pTextLayer_10_, 0, 0,
         gDialogTextBoxSizes_ov031_0224931c[layout].unknown_0_, gDialogTextBoxSizes_ov031_0224931c[layout].height_2_,
@@ -86,7 +86,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     func_ov031_0223cd30(0, 1, 31, windowEffectFlags[gDialog_ov031_02290d10->layout_1c_]);
     func_ov031_0223cd30(0, 3, 31, 1);
     SetWindowRect_ov031_0223cc18(0, 1, &gDialogWindowRect_ov031_022492e2);
-    func_ov031_022381c8(192);
+    PlaceDialog_ov031_022381c8(192);
     REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x6000;
     if (isDimmed) gDialog_ov031_02290d10->pTask_14_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02237ecc, 0, 120);
     else gDialog_ov031_02290d10->pTask_14_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02237f2c, 0, 120);

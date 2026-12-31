@@ -6,7 +6,7 @@ extern "C" unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" void WidenTextTo16Bit_ov031_0223dd60(void*, const void*, int);
-extern "C" void func_ov031_0223c8d4(void*, int, int, int, int, void*, int);
+extern "C" void DrawFixedPitchText_ov031_0223c8d4(void*, int, int, int, int, void*, int);
 extern "C" int GetLanguageTextDrawFlags_ov031_022236d0(void);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, int);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
@@ -66,7 +66,7 @@ extern "C" ARM void DrawConnectionError_ov031_0222e484(void) {
     WidenTextTo16Bit_ov031_0223dd60(wideCodeText, codeText, 8);
     unsigned short codeY = gConnectionErrorCodeYPositions_ov031_02248f3e[GetWifiSetupLanguage_ov031_02227548() * 2];
     unsigned short codeX = gConnectionErrorCodeXPositions_ov031_02248f3c[GetWifiSetupLanguage_ov031_02227548() * 2];
-    func_ov031_0223c8d4(textLayer, codeX, codeY, 2, 10, wideCodeText, 0);
+    DrawFixedPitchText_ov031_0223c8d4(textLayer, codeX, codeY, 2, 10, wideCodeText, 0);
     if (messageIndex != 0) DrawTextInBox_ov031_0223c980(textLayer, 13, 60, 230, 94, 2, GetLanguageTextDrawFlags_ov031_022236d0(), messageText);
     MarkTextLayerForUpload_ov031_0223caec(textLayer);
 }

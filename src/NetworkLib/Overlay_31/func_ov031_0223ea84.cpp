@@ -30,9 +30,9 @@ extern int data_ov031_02290dc4;
 extern int data_ov031_02290dbc;
 extern const unsigned char gHTTPStatusCodeKey_ov031_0224c6b4[];
 extern const unsigned char gReturnCodeKey_ov031_0224c6c4[];
-extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const void*, void**);
+extern "C" int GetHTTPHeaderValue_ov031_022411e4(Struct_ov031_0223ea84*, const void*, void**);
 extern "C" int ParseDecimal_ov031_0223fb8c(const char*, int);
-extern "C" int func_ov031_022412e8(Struct_ov031_0223ea84*, int*);
+extern "C" int GetHTTPResponseBody_ov031_022412e8(Struct_ov031_0223ea84*, int*);
 extern "C" int func_ov031_0223fb54(const unsigned char*, const unsigned char*, int);
 extern "C" int DecodeBase64_ov031_0223e54c(char*, const char*, int);
 extern "C" int func_ov031_0223f6ec(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
@@ -57,14 +57,14 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
 
     switch (arg0) {
     case 0:
-        if (func_ov031_022411e4(arg1, gHTTPStatusCodeKey_ov031_0224c6b4, &var5) != 3) {
+        if (GetHTTPHeaderValue_ov031_022411e4(arg1, gHTTPStatusCodeKey_ov031_0224c6b4, &var5) != 3) {
             var4 = Enum_ov031_0223ea84_B_3;
             break;
         } else {
             int var8 = ParseDecimal_ov031_0223fb8c((const char*)var5, 3);
             if (var8 == 302) {
                 int var9 = 0;
-                int var10 = func_ov031_022412e8(arg1, &var6);
+                int var10 = GetHTTPResponseBody_ov031_022412e8(arg1, &var6);
                 int var11;
                 if (var10 < 0) {
                     var4 = Enum_ov031_0223ea84_B_3;

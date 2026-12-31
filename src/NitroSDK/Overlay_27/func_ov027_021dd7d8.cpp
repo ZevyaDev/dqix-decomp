@@ -10,7 +10,7 @@ struct Struct_ov027_021e3424_4 {
 
 extern Struct_ov027_021e3424_4 gMultibootFragmentReceiver_ov027_021e3424;
 
-extern "C" int func_ov027_021dd864(int arg0);
+extern "C" int HasAllMultibootFragments_ov027_021dd864(int childId);
 
 // USA: func_ov027_021dd7d8
 #pragma optimize_for_size off
@@ -24,6 +24,6 @@ extern "C" ARM void* func_ov027_021dd7d8(unsigned char* arg0, int arg1) {
     VectorizedInvertedMemcpy(arg0 + 3, var3, var2);
     int* var4 = (int*)(gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ + 0x1e0);
     var4[var1] |= (1 << var0);
-    if (!func_ov027_021dd864(arg1)) return 0;
+    if (!HasAllMultibootFragments_ov027_021dd864(arg1)) return 0;
     return gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ + var1 * 0x20;
 }

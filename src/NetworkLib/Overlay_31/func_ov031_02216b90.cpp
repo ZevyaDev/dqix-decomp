@@ -3,14 +3,14 @@
 
 struct Struct_ov031_02216b90 {
     char unknown_0_[0x1004];
-    int unknown_1004_;
+    int requestStatus_1004_;
     char unknown_1008_[0x1c4];
-    char unknown_11cc_[0x34];
-    char unknown_1200_[0xc];
+    char inGameName_11cc_[0x34];
+    char gsbrcd_1200_[0xc];
     int pAllocate_120c_;
     int pFree_1210_;
     char unknown_1214_[0x100];
-    void* unknown_1314_;
+    void* pRequest_1314_;
 };
 
 struct Struct_ov031_0224e5e8_8 {
@@ -23,7 +23,7 @@ struct Struct_ov031_02249b54 {
     char unknown_4_[8];
     int pAllocate_c_;
     int pFree_10_;
-    int unknown_14_;
+    int isNonReleaseServer_14_;
 };
 
 struct Struct_02111304_6 {
@@ -46,33 +46,33 @@ extern Struct_ov031_0224e5e8_8 gAccountRequest_ov031_0224e5e8;
 extern int data_ov031_0224e5f4;
 extern Struct_02111304_6 gContextScheduler_02111304;
 
-// USA: func_ov031_02216b90
-extern "C" ARM int func_ov031_02216b90(int arg0) {
+// USA: SendAccountRequest_ov031_02216b90
+extern "C" ARM int SendAccountRequest_ov031_02216b90(int isReloadingCredentials) {
     if (strcmp(data_ov031_02249b54.pURL_0_, gAccountServerURL_ov031_02249bb8) != 0) {
-        data_ov031_02249b54.unknown_14_ = 1;
+        data_ov031_02249b54.isNonReleaseServer_14_ = 1;
     }
     data_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pAllocate_120c_;
     data_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pFree_1210_;
 #if defined(jpn)
-    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
 #else
-    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x02249B54)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&data_ov031_02249b54))0x02249B54)) != 0) {
 #endif
         return 4;
     }
-    if (arg0 == 1) {
+    if (isReloadingCredentials == 1) {
         UnpackWifiCredentials_ov031_0221ae00(&data_ov031_0224e5f4);
     }
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ = func_ov031_022173f4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_,
-                                                          gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1200_,
-                                                          gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_11cc_);
-    if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ != 0) {
+    gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_ = func_ov031_022173f4(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_,
+                                                          gAccountRequest_ov031_0224e5e8.pWork_8_->gsbrcd_1200_,
+                                                          gAccountRequest_ov031_0224e5e8.pWork_8_->inGameName_11cc_);
+    if (gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_ != 0) {
         return 4;
     }
-    if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_) != 0) {
+    if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_) != 0) {
         return 4;
     }
-    StartHTTPRequest_ov031_02217db4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_,
+    StartHTTPRequest_ov031_02217db4(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_,
                         GetContextPriority((ProcessorContext*)gContextScheduler_02111304.pActiveContext_4_) - 1);
     return 0;
 }

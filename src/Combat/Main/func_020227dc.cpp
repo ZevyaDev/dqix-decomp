@@ -33,7 +33,7 @@ struct Struct_02020fc4;
 extern "C" void InitBGImage_0203bb1c(struct Struct_02020fc4* image);
 
 struct Struct_02020fc4_2;
-extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
+extern "C" void LoadBGImage_0203bb3c(struct Struct_02020fc4_2* image, char* fileData, SafeAllocator* allocator, int isSubScreen, unsigned short bgIndex);
 
 struct BGImage_02020fc4_3;
 extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
@@ -59,7 +59,7 @@ struct Struct_0201f040_2;
 
 struct Struct_0201f040_3;
 
-extern "C" void func_0202445c(void* arg0);
+extern "C" void CenterMapOnLeader_0202445c(void* subScreenDisplay);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
@@ -157,7 +157,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     subScreenDisplay->pImages_20_ = (Struct_020210f8*)allocator->Allocate(sizeof(Struct_020210f8));
     InitBGImage_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->pImages_20_ + 8));
 
-    func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->pImages_20_ + 8), (char*)fileData, allocator, 1, 0);
+    LoadBGImage_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->pImages_20_ + 8), (char*)fileData, allocator, 1, 0);
     DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)subScreenDisplay->pImages_20_ + 8), 0, 0);
 
     BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapImageLoadTaskId_a20_);
@@ -183,7 +183,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapScriptLoadTaskId_a28_);
     subScreenDisplay->worldMapScriptLoadTaskId_a28_ = -1;
 
-    func_0202445c(subScreenDisplay);
+    CenterMapOnLeader_0202445c(subScreenDisplay);
     RebuildPartyOrders_ov017_02191234(gameResources);
     subScreenDisplay->isRedrawPending_55c_ = 1;
     subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;

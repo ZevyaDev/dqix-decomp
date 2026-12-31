@@ -38,7 +38,7 @@ struct Struct_02024518_4 {
     int centerMapX_44_;
     int centerMapY_48_;
     unsigned char unknown_4c_[0x6c - 0x4c];
-    int floorMapScreen_6c_;
+    int pFloorMapScreen_6c_;
     int floorMapFirstTile_70_;
     int fillByte_74_;
     unsigned char unknown_78_[0x55c - 0x78];
@@ -74,7 +74,7 @@ extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3 *image, int x, int y);
 extern "C" void UpdateMinimapBlink_0202441c(Struct_0202441c *subScreenDisplay);
 extern "C" int IsMarkerMemberVisible_020243b8(void *subScreenDisplay, int memberIndex);
-extern "C" int func_02024d48(Struct_020236dc* arg0, int arg1);
+extern "C" int IsMarkerShownInBlinkPhase_02024d48(Struct_020236dc* marker, int isBlinkPhase);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 
@@ -127,7 +127,7 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
     int aheadCellColumn;
     int aheadCellRow;
     if (func_0201b5b0(zoneId)) {
-        if (subScreenDisplay->floorMapScreen_6c_ == 0) return;
+        if (subScreenDisplay->pFloorMapScreen_6c_ == 0) return;
         if (zone->unknown_424_ == 0) {
             unsigned char *exploredCells =
                 (unsigned char*)&gameState->unk_6fc0[Enum_02024518_12] + ((zoneId % 20) - 1) * 32;
@@ -162,14 +162,14 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
                 exploredCells[leaderCellRow * 2 + 1] |= 1U << (leaderCellColumn - 8);
             }
             ActiveGrottoClass* grotto = inline_02024518_2(zone);
-            WriteFloorMapScreen_02027974(subScreenDisplay, grotto->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
+            WriteFloorMapScreen_02027974(subScreenDisplay, grotto->floorMap_.pMapAdjacencyData, subScreenDisplay->pFloorMapScreen_6c_);
         }
         subScreenDisplay->isRedrawPending_55c_ = 0;
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, subScreenDisplay->fillByte_74_);
         int floorMapColumn        = subScreenDisplay->mapOffsetX_18_ - centerColumn;
         int floorMapRow        = subScreenDisplay->mapOffsetY_1c_ - centerRow + 16;
         void *floorBGVRAMManager  = GetBGVRAMManager_0203b628();
-        CopyToBGScreenBuffer_0203b8bc(floorBGVRAMManager, 1, 0, floorMapColumn + 32, floorMapRow, subScreenDisplay->floorMapScreen_6c_, 32, 32, subScreenDisplay->floorMapFirstTile_70_);
+        CopyToBGScreenBuffer_0203b8bc(floorBGVRAMManager, 1, 0, floorMapColumn + 32, floorMapRow, subScreenDisplay->pFloorMapScreen_6c_, 32, 32, subScreenDisplay->floorMapFirstTile_70_);
     } else {
         subScreenDisplay->isRedrawPending_55c_ = 0;
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, subScreenDisplay->fillByte_74_);
@@ -197,10 +197,10 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
         if (subScreenDisplay->flags_5a4_ & 1) {
             if (inline_02024518(marker->destinationObjIndex_e_)) continue;
         }
-        if (!func_02024d48(marker, subScreenDisplay->isBlinkPhase_9c0_)) continue;
+        if (!IsMarkerShownInBlinkPhase_02024d48(marker, subScreenDisplay->isBlinkPhase_9c0_)) continue;
         DrawMetatileAt_0202756c(subScreenDisplay, (markerX + 0x7c) << 12, (markerY + 0x5c) << 12, marker->metatileIndex_c_, marker->destinationObjIndex_e_, 0,
                                  marker->palette_d_, 0xff, 0x1000, 0x1000);
     }
-    func_02023b5c(subScreenDisplay, subScreenDisplay->centerMapX_44_, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 0);
+    DrawMinimapTreasureMarkers_02023b5c(subScreenDisplay, subScreenDisplay->centerMapX_44_, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 0);
     DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, subScreenDisplay->centerMapX_44_, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 0);
 }

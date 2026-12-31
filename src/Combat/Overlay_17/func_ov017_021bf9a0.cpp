@@ -53,7 +53,7 @@ extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
 extern "C" int CollectLoot_0207d538(void*, int, int, char*, int);
 extern "C" void* GetTimedMessageQueue_020d7a50();
-extern "C" void func_ov017_0218d644(GameResources*, Vector3fix*, int);
+extern "C" void PlayMiniMedalEffect_ov017_0218d644(GameResources*, Vector3fix*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -119,7 +119,7 @@ extern "C" ARM int CollectContainerLoot_ov017_021bf9a0(Struct_ov017_021bf9a0_2* 
                 func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1, 0);
 #endif
                 GameResources* gameResources = GetGameResources();
-                if (task->isMiniMedal_48_) func_ov017_0218d644(gameResources, &task->position_28_, 0);
+                if (task->isMiniMedal_48_) PlayMiniMedalEffect_ov017_0218d644(gameResources, &task->position_28_, 0);
                 else PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 14, 0);
                 return 4;
             }

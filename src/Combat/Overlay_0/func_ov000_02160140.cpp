@@ -159,7 +159,7 @@ struct Struct_ov000_02160140_2 {
 struct Struct_ov000_02184220_3 { int isStateJustChanged_0_; Struct_ov000_02160140_2* pBattleScene_4_; };
 extern Struct_ov000_02184220_3 gBattleSceneContext_ov000_02184220;
 extern "C" void ResetZone_020134e0(void*);
-extern "C" void func_ov000_0216d2d0(void*);
+extern "C" void InitBattleCamera_ov000_0216d2d0(void*);
 extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
 extern "C" void InitEnemy_02048614(unsigned char*);
@@ -177,7 +177,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     battleScene->fontLoadStep_5711_ = 0;
     battleScene->pFirstBACTEntry_5724_ = 0;
     ResetZone_020134e0(battleScene->zone_ec8_);
-    func_ov000_0216d2d0(battleScene->battleCamera_c18_);
+    InitBattleCamera_ov000_0216d2d0(battleScene->battleCamera_c18_);
     InitBattleUI_ov000_021723a8(battleScene->battleUI_3760_, 0);
     memset(battleScene->isMemberInputDone_54f4_, 0, 0x10);
     memset(battleScene->battleCommands_5728_, 0, 0x30);

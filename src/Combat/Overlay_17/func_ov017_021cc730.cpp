@@ -25,37 +25,37 @@ struct Struct_ov017_021cc730 {
     unsigned short memberIndex_4_0_:3;
     unsigned short level_4_3_:8;
     unsigned short vocation_5_3_:4;
-    unsigned short unknown_5_7_:1;
+    unsigned short isLevelApplied_5_7_:1;
     unsigned short remainingSkillPoints_6_;
     unsigned int experience_8_;
     unsigned char revocationCount_c_;
-    unsigned char unknown_d_;
-    unsigned char unknown_e_;
+    unsigned char isAppliedImmediately_d_;
+    unsigned char isFullRestore_e_;
     unsigned char unknown_f_[4];
 };
 
-// USA: func_ov017_021cc730
-extern "C" ARM void func_ov017_021cc730(int arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (var1 == 0) return;
-    int var2 = func_02053c6c((unsigned char*)var1);
-    if (var2 == 0) return;
+// USA: QueuePartyMemberVocationProgressPacket_ov017_021cc730
+extern "C" ARM void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, unsigned char isLevelApplied, unsigned char isAppliedImmediately, unsigned char isFullRestore) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember == 0) return;
+    int memberData = func_02053c6c((unsigned char*)partyMember);
+    if (memberData == 0) return;
 
-    void* var3 = func_0202ae24();
-    Struct_ov017_021cc730 var4;
-    int var5 = *(int*)((char*)var2 + Enum_ov017_021cc730_2384);
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021cc730 packet;
+    int vocation = *(int*)((char*)memberData + Enum_ov017_021cc730_2384);
 
-    var4.kind_0_ = 0xa;
-    var4.memberIndex_4_0_ = (unsigned short)arg0;
-    var4.level_4_3_ = *(unsigned short*)((char*)var2 + var5 * 2 + 0x16c);
-    var4.vocation_5_3_ = (unsigned short)*(int*)((char*)var2 + Enum_ov017_021cc730_2384);
-    var4.experience_8_ = *(unsigned int*)((char*)var2 + var5 * 4 + 0x138);
-    var4.remainingSkillPoints_6_ = *(unsigned short*)((char*)var2 + 0x564);
-    var4.revocationCount_c_ = *(unsigned char*)((char*)var2 + var5 + 0x186);
-    var4.unknown_5_7_ = (unsigned short)arg1;
-    var4.unknown_d_ = arg2;
-    var4.unknown_e_ = arg3;
+    packet.kind_0_ = 0xa;
+    packet.memberIndex_4_0_ = (unsigned short)memberIndex;
+    packet.level_4_3_ = *(unsigned short*)((char*)memberData + vocation * 2 + 0x16c);
+    packet.vocation_5_3_ = (unsigned short)*(int*)((char*)memberData + Enum_ov017_021cc730_2384);
+    packet.experience_8_ = *(unsigned int*)((char*)memberData + vocation * 4 + 0x138);
+    packet.remainingSkillPoints_6_ = *(unsigned short*)((char*)memberData + 0x564);
+    packet.revocationCount_c_ = *(unsigned char*)((char*)memberData + vocation + 0x186);
+    packet.isLevelApplied_5_7_ = (unsigned short)isLevelApplied;
+    packet.isAppliedImmediately_d_ = isAppliedImmediately;
+    packet.isFullRestore_e_ = isFullRestore;
 
-    QueueOutgoingPacket_0205e330(var3, &var4, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

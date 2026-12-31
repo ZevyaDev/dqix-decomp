@@ -120,7 +120,7 @@ struct Struct_ov025_021d8c30_9 {
     int listOrder_8_;
     int entryIndex_c_;
     int resultIndex_10_;
-    unsigned char unknown_14_;
+    unsigned char isReplay_14_;
     unsigned char unknown_15_[3];
     short redirectedTargetIndex_18_;
     short originalTargetIndex_1a_;
@@ -133,7 +133,7 @@ struct Struct_ov025_021d8c30_10 {
     unsigned int listOrder_8_;
     unsigned int entryIndex_c_;
     unsigned int resultIndex_10_;
-    unsigned char unknown_14_;
+    unsigned char isReplay_14_;
     unsigned char unknown_15_[3];
     short unknown_18_;
     short unknown_1a_;
@@ -217,7 +217,7 @@ extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(void* panel);
 extern "C" void SetCombatantPendingResult_0204a00c(unsigned char* combatant, int result);
-extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
+extern "C" void QueueBattleNumberPopup_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char* combatant);
 extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 extern "C" void StageEnemyTexturePalette_ov000_02166784(struct Struct_ov000_02161c0c_3* battleScene, unsigned char* enemyModel, unsigned char* enemy);
@@ -369,7 +369,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             deferredCall.entryKind_4_ = entryKind;
             deferredCall.entryIndex_c_ = entryIndex;
             deferredCall.resultIndex_10_ = resultIndex;
-            deferredCall.unknown_14_ = 1;
+            deferredCall.isReplay_14_ = 1;
             func_ov025_021dcc70((char*)battleScene, (char*)&deferredCall);
             return 0;
         }
@@ -381,7 +381,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             pendingCall.entryKind_4_ = entryKind;
             pendingCall.entryIndex_c_ = entryIndex;
             pendingCall.resultIndex_10_ = resultIndex;
-            pendingCall.unknown_14_ = 1;
+            pendingCall.isReplay_14_ = 1;
             func_ov025_021dcde8(battleScene, (struct Struct_ov025_021d8c30_11*)&pendingCall);
             return returnedResult;
         }
@@ -771,7 +771,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         }
         Vector3fix popupPosition = combatant->obj3D_.position_;
         popupPosition.y += combatant->obj3D_.GetHeight();
-        func_0203a48c(numberPopups, popupNumber, (Struct_0203a48c_2*)&popupPosition, 4, 0, 0);
+        QueueBattleNumberPopup_0203a48c(numberPopups, popupNumber, (Struct_0203a48c_2*)&popupPosition, 4, 0, 0);
     }
 
     if (HasActionResultFlag_ov000_0215fd90(result, 3)) {
@@ -781,19 +781,19 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         if (combatant->obj3D_.unknown_0_ & 0x100) {
             *(unsigned int*)((unsigned char*)combatant + Enum_ov025_021d8c30_396) &= ~1;
         } else {
-            unsigned char* matchingMonsterTemplate = 0;
+            unsigned char* enemyModel = 0;
             for (int i = 0; i < 4; i++) {
-                unsigned char* monsterTemplate = ((unsigned char**)(battleScene + Enum_ov025_021d8c30_3768))[i];
-                if (monsterTemplate && *(short*)(monsterTemplate + 2) == combatant->obj3D_.unknown_2_) {
-                    matchingMonsterTemplate = monsterTemplate;
+                unsigned char* candidateModel = ((unsigned char**)(battleScene + Enum_ov025_021d8c30_3768))[i];
+                if (candidateModel && *(short*)(candidateModel + 2) == combatant->obj3D_.unknown_2_) {
+                    enemyModel = candidateModel;
                     break;
                 }
             }
-            if (matchingMonsterTemplate) {
+            if (enemyModel) {
                 if (combatant->obj3D_.pModel_ == 0) {
-                    CloneEnemyObject_02048588(matchingMonsterTemplate, (unsigned char*)combatant);
+                    CloneEnemyObject_02048588(enemyModel, (unsigned char*)combatant);
                 }
-                StageEnemyTexturePalette_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, matchingMonsterTemplate, (unsigned char*)combatant);
+                StageEnemyTexturePalette_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, enemyModel, (unsigned char*)combatant);
                 ArrangeEnemyLineup_ov000_021677fc(battleScene);
             }
         }
@@ -967,7 +967,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         popupPosition.y += combatant->obj3D_.GetHeight();
         int isMPDamagePopup = 0;
         if (HasActionResultFlag_ov000_0215fd90(result, 0x2a)) isMPDamagePopup = 1;
-        func_0203a48c(numberPopups, amount, (Struct_0203a48c_2*)&popupPosition, isMPDamagePopup, inline_ov025_021d8c30(resultIndex), inline_ov025_021d8c30_2(resultIndex));
+        QueueBattleNumberPopup_0203a48c(numberPopups, amount, (Struct_0203a48c_2*)&popupPosition, isMPDamagePopup, inline_ov025_021d8c30(resultIndex), inline_ov025_021d8c30_2(resultIndex));
         if (!action->unknown_b_4_ && battleScene[Enum_ov025_021d8c30_28238] != 4) {
             SetChainDisplay_ov000_021823dc(battleScene + Enum_ov025_021d8c30_28668, action->chainLevel_b_5_);
             action->unknown_b_4_ = 1;
@@ -984,7 +984,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x65, 0);
         }
         popupPosition.y += combatant->obj3D_.GetHeight();
-        func_0203a48c(numberPopups, negatedAmount, (Struct_0203a48c_2*)&popupPosition, popupStyle, 0, 0);
+        QueueBattleNumberPopup_0203a48c(numberPopups, negatedAmount, (Struct_0203a48c_2*)&popupPosition, popupStyle, 0, 0);
     }
 
     if (isEffectPending && actorCombatant && effectId > 0) {

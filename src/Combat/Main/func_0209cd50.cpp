@@ -37,7 +37,7 @@ struct Struct_0209cd50 {
 extern "C" ARM int GetZoneMusicIndex_0209cd50(int zoneId) {
     int musicIndex = 0;
     GameState* gameState = GameState::GetInstance();
-    struct Struct_02095924_2* zoneList = (struct Struct_02095924_2*)func_02011584(gameState);
+    struct Struct_02095924_2* mapList = (struct Struct_02095924_2*)func_02011584(gameState);
     void* zone = GetZone3D_02012fe4();
     if ((_s32_div_f(zoneId, 100) * 100) == 0x170c) {
         if (*(unsigned char*)((char*)zone + Enum_0209cd50_10120) == 0) {
@@ -46,7 +46,7 @@ extern "C" ARM int GetZoneMusicIndex_0209cd50(int zoneId) {
             }
         }
     }
-    struct Struct_02099950* zoneMap = func_02099950(zoneList, zoneId);
+    struct Struct_02099950* zoneMap = func_02099950(mapList, zoneId);
     if (zoneMap != 0) {
         unsigned int baseMusicIndex = ((struct Struct_0209cd50*)zoneMap)->baseMusicIndex_d_0_;
         musicIndex = ResolveBaseMusicIndex_0209caf0(baseMusicIndex);

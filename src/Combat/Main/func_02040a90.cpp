@@ -15,10 +15,10 @@ struct Struct_02040a90 {
     struct Struct_02041654* pGameObject_1c_;
 };
 
-// USA: func_02040a90
-extern "C" ARM int func_02040a90(struct Struct_02040a90* arg0) {
-    if (arg0->pSprite_14_ != NULL) return func_0203ce00(arg0->pSprite_14_);
-    if (arg0->pModelObject_18_ != NULL) return func_020415c4(arg0->pModelObject_18_);
-    if (arg0->pGameObject_1c_ != NULL) return func_02041654(arg0->pGameObject_1c_);
+// USA: GetNPCFacingAfterTurn_02040a90
+extern "C" ARM int GetNPCFacingAfterTurn_02040a90(struct Struct_02040a90* npc) {
+    if (npc->pSprite_14_ != NULL) return func_0203ce00(npc->pSprite_14_);
+    if (npc->pModelObject_18_ != NULL) return func_020415c4(npc->pModelObject_18_);
+    if (npc->pGameObject_1c_ != NULL) return func_02041654(npc->pGameObject_1c_);
     return 0;
 }

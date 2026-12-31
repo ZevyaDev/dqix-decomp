@@ -32,13 +32,13 @@ extern const char gTreasureMapSpritePath_020f2b90[];
 extern const char gTreasureMapSpriteFileName_020f2ba2[];
 #endif
 
-struct Sprite_02043368_2 { char unknown_0_[0x28]; };
+struct Metatile_02043368_2 { char unknown_0_[0x28]; };
 struct PacEntry_02020aec;
 struct Struct_020213fc;
 struct Struct_02021410;
 struct Struct_020e081c {
     char unknown_0_[0x40];
-    Sprite_02043368_2* pMetatiles_40_;
+    Metatile_02043368_2* pMetatiles_40_;
     char unknown_44_[8];
     unsigned short metatileCount_4c_;
     char unknown_4e_[2];
@@ -89,11 +89,11 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
         ResetBGVRAMManager_0203b66c(bgVRAMManager);
         ResetOAMManager_0203bd24(oamManager);
         for (int i = 0; i < 28; ++i)
-            ((OBJSpriteSet::Metatile*)(&((Sprite_02043368_2*)(subScreenDisplay + 0xe8))[i]))->Reset();
+            ((OBJSpriteSet::Metatile*)(&((Metatile_02043368_2*)(subScreenDisplay + 0xe8))[i]))->Reset();
         ((OBJSpriteSet*)(subScreenDisplay + 0x94))->Reset();
         Struct_020e081c* spriteSet = (Struct_020e081c*)(subScreenDisplay + 0x94);
         spriteSet->isSubScreen_50_ = 1;
-        spriteSet->pMetatiles_40_ = (Sprite_02043368_2*)(subScreenDisplay + 0xe8);
+        spriteSet->pMetatiles_40_ = (Metatile_02043368_2*)(subScreenDisplay + 0xe8);
         spriteSet->metatileCount_4c_ = 5;
         loader->AddFence();
         *(int*)(subScreenDisplay + Enum_020e081c_2556) = loader->QueueLoadFile(gTreasureMapBGPath_020f2b78, 0);

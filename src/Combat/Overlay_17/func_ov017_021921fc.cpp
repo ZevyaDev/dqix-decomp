@@ -11,26 +11,26 @@ extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
 
-// USA: func_ov017_021921fc
-extern "C" ARM void func_ov017_021921fc(int* arg0, int arg1, int arg2) {
-    unsigned char* var0;
-    GameState* var1 = GameState::GetInstance();
-    unsigned char* var2 = (unsigned char*)GetParty_02010828(var1);
-    var0 = var2 + 0x378;
-    int var3 = 0;
-    var0 = var0 + 0xc00;
-    for (; var3 < var2[0xf7c]; var3++) {
-        GameObject* var4 = var1->GetPartyMemberByIndex(var0[var3]);
-        if (var4 != NULL) {
-            *(Vector3i*)(&var4->obj3D_.position_.x) = *(Vector3i const*)arg0;
-            SetFacingInstantly_02033874((struct Struct_02033834*)var4, arg1);
-            if (arg2 != 0) {
-                SetMotion_02033b88((struct Struct_02010604*)var4, 0);
-                *(unsigned short*)((char*)var4 + 0xb2) = 0;
-                ResetFollowTrail_02039d24((unsigned char*)var4);
+// USA: PlacePartyAtPosition_ov017_021921fc
+extern "C" ARM void PlacePartyAtPosition_ov017_021921fc(int* position, int angle, int isMotionReset) {
+    unsigned char* memberObjectIndices;
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    memberObjectIndices = party + 0x378;
+    int i = 0;
+    memberObjectIndices = memberObjectIndices + 0xc00;
+    for (; i < party[0xf7c]; i++) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(memberObjectIndices[i]);
+        if (partyMember != NULL) {
+            *(Vector3i*)(&partyMember->obj3D_.position_.x) = *(Vector3i const*)position;
+            SetFacingInstantly_02033874((struct Struct_02033834*)partyMember, angle);
+            if (isMotionReset != 0) {
+                SetMotion_02033b88((struct Struct_02010604*)partyMember, 0);
+                *(unsigned short*)((char*)partyMember + 0xb2) = 0;
+                ResetFollowTrail_02039d24((unsigned char*)partyMember);
             }
-            if (var0[var3] != GetOwnPartyLeaderObjectIndex_020100b0(var1)) {
-                SetFadeInOnMove_02039d48((unsigned char*)var4);
+            if (memberObjectIndices[i] != GetOwnPartyLeaderObjectIndex_020100b0(gameState)) {
+                SetFadeInOnMove_02039d48((unsigned char*)partyMember);
             }
         }
     }

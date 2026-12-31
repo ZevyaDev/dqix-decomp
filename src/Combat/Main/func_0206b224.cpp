@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-#define func_0206b224 func_0206cba0
 enum { Enum_0206b224_76 = 0x18, Enum_0206b224_640 = 0x140 };
 #else
 enum { Enum_0206b224_76 = 0x4c, Enum_0206b224_640 = 0x280 };
@@ -28,29 +27,29 @@ struct Struct_0206b224 {
     void* pFirstTextBuffer_60_;
 };
 
-// USA: func_0206b224
-extern "C" ARM void func_0206b224(struct Struct_0206b224* arg0) {
-    ReleaseMessageTextGlyphs_0206b104(arg0);
-    memset(arg0->pGlyphCodes_4c_, 0, Enum_0206b224_640);
-    memset(arg0->pGlyphText_50_, 0, Enum_0206b224_640);
+// USA: LoadNextMessagePage_0206b224
+extern "C" ARM void LoadNextMessagePage_0206b224(struct Struct_0206b224* window) {
+    ReleaseMessageTextGlyphs_0206b104(window);
+    memset(window->pGlyphCodes_4c_, 0, Enum_0206b224_640);
+    memset(window->pGlyphText_50_, 0, Enum_0206b224_640);
 
 #if defined(jpn)
-    int var0 = 2;
-    unsigned char* var1 = arg0->pPageBreak_58_;
+    int pageBreakLength = 2;
+    unsigned char* pageBreak = window->pPageBreak_58_;
 #else
-    int var0 = 1;
-    unsigned char* var1 = arg0->pPageBreak_58_;
-    if (var1[1] == 0xff) {
-        var0 = 2;
+    int pageBreakLength = 1;
+    unsigned char* pageBreak = window->pPageBreak_58_;
+    if (pageBreak[1] == 0xff) {
+        pageBreakLength = 2;
     }
 #endif
-    arg0->pPageStart_54_ = var1 + var0;
-    arg0->pPageBreak_58_ = var1 + var0;
+    window->pPageStart_54_ = pageBreak + pageBreakLength;
+    window->pPageBreak_58_ = pageBreak + pageBreakLength;
 
-    CopyMessagePage_0206aa28(arg0);
+    CopyMessagePage_0206aa28(window);
 #if !defined(jpn)
-    WrapMessageText_0206b974(arg0, 1, arg0->pGlyphText_50_, arg0->pFirstTextBuffer_60_, 0xe3, 0, 1, 1);
-    int var2 = func_020d2ff0((const char*)arg0->pFirstTextBuffer_60_);
-    memcpy(arg0->pGlyphText_50_, arg0->pFirstTextBuffer_60_, var2);
+    WrapMessageText_0206b974(window, 1, window->pGlyphText_50_, window->pFirstTextBuffer_60_, 0xe3, 0, 1, 1);
+    int wrappedLength = func_020d2ff0((const char*)window->pFirstTextBuffer_60_);
+    memcpy(window->pGlyphText_50_, window->pFirstTextBuffer_60_, wrappedLength);
 #endif
 }

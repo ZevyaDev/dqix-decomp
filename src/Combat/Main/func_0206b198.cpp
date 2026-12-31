@@ -11,10 +11,10 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     if (func_02069430(var0, arg2)) return;
     Struct_0204166c* var1 = &var0->glyphSlots_9b8_[arg2];
     if (var1->bitmapIndex_8_ < 0) return;
-    if (var0->unknown_17b8_[arg2] == 0) return;
+    if (var0->glyphSlotUseCounts_17b8_[arg2] == 0) return;
     if (arg1 != var1->unknown_1a_) return;
-    int var2 = var0->unknown_17b8_[arg2] - 1;
-    var0->unknown_17b8_[arg2] = var2;
+    int var2 = var0->glyphSlotUseCounts_17b8_[arg2] - 1;
+    var0->glyphSlotUseCounts_17b8_[arg2] = var2;
     if ((var2 & 0xff) != 0) return;
     func_02041bbc(var1);
     var0->usedGlyphSlotCount_9b4_ = (var0->usedGlyphSlotCount_9b4_ - 1) & 0x7f;

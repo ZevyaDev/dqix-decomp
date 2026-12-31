@@ -8,7 +8,7 @@ struct Struct_ov023_021dbc58_2;
 struct Layout_ov023_021e257c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
 extern "C" void __clear(void* arg0, int arg1);
@@ -128,7 +128,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
     char textWindow[0xe0];
     unsigned char i;
     InitTextWindow_0204c684(textWindow);
-    if (!func_ov023_021ddc34(textWindow, 0, 0, 0x14, 9)) return;
+    if (!PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 0, 0, 0x14, 9)) return;
 
     if (panel->memberIndex_77a_ < 0) {
         short rowGroupId;

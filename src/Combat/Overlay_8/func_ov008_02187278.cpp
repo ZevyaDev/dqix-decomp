@@ -123,70 +123,70 @@ extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned
 extern "C" void func_020474a8(void*, int, const char*, char*);
 #endif
 
-// USA: func_ov008_02187278
-extern "C" ARM void func_ov008_02187278(Struct_ov008_021842a0_2* arg0, char* arg1, int arg2, Struct_ov008_021843f8_2* arg3)
+// USA: AppendPlayTimeText_ov008_02187278
+extern "C" ARM void AppendPlayTimeText_ov008_02187278(Struct_ov008_021842a0_2* battleRecords, char* buffer, int playTimeIndex, Struct_ov008_021843f8_2* clearRecords)
 {
-    if (arg1 == NULL)
+    if (buffer == NULL)
         return;
-    PlayTime_020ac4f8* var0 = NULL;
-    PlayTime_020ac4f8 var1;
-    ClearPlayTime_ov008_02184598(&var1);
-    if (arg2 == 0)
+    PlayTime_020ac4f8* playTime = NULL;
+    PlayTime_020ac4f8 summaryPlayTime;
+    ClearPlayTime_ov008_02184598(&summaryPlayTime);
+    if (playTimeIndex == 0)
     {
-        Struct_ov008_02187278* var2 = arg0->pRecordsSummary_b34_;
-        var0 = &arg0->unknown_b40_[0];
-        if (var2 != NULL)
+        Struct_ov008_02187278* recordsSummary = battleRecords->pRecordsSummary_b34_;
+        playTime = &battleRecords->unknown_b40_[0];
+        if (recordsSummary != NULL)
         {
-            var0 = &var1;
-            var1.hours_0_ = var2->unknown_0_0_;
-            var1.minutes_2_ = arg0->pRecordsSummary_b34_->unknown_8_0_;
+            playTime = &summaryPlayTime;
+            summaryPlayTime.hours_0_ = recordsSummary->unknown_0_0_;
+            summaryPlayTime.minutes_2_ = battleRecords->pRecordsSummary_b34_->unknown_8_0_;
         }
-        else if (arg3 != NULL)
+        else if (clearRecords != NULL)
         {
-            var0 = &arg3->unknown_0_[0];
+            playTime = &clearRecords->unknown_0_[0];
         }
     }
-    else if (arg2 == 1)
+    else if (playTimeIndex == 1)
     {
-        Struct_ov008_02187278* var3 = arg0->pRecordsSummary_b34_;
-        var0 = &arg0->unknown_b40_[1];
-        if (var3 != NULL)
+        Struct_ov008_02187278* multiplayerRecordsSummary = battleRecords->pRecordsSummary_b34_;
+        playTime = &battleRecords->unknown_b40_[1];
+        if (multiplayerRecordsSummary != NULL)
         {
-            var0 = &var1;
-            var1.hours_0_ = var3->unknown_4_0_;
-            var1.minutes_2_ = arg0->pRecordsSummary_b34_->unknown_8_7_;
+            playTime = &summaryPlayTime;
+            summaryPlayTime.hours_0_ = multiplayerRecordsSummary->unknown_4_0_;
+            summaryPlayTime.minutes_2_ = battleRecords->pRecordsSummary_b34_->unknown_8_7_;
         }
-        else if (arg3 != NULL)
+        else if (clearRecords != NULL)
         {
-            var0 = &arg3->unknown_0_[1];
+            playTime = &clearRecords->unknown_0_[1];
         }
     }
-    if (var0 == NULL)
+    if (playTime == NULL)
         return;
     GameState::GetInstance();
 #if defined(jpn)
-    void* var4 = GetMessageWindow_020421a0();
-    char var5[0x40];
-    __clear(var5, sizeof(var5));
-    ClearMessageParams_02046380(var4);
-    SetMessageNumber_020465c0((MessageWindow_020465c0*)var4, 0, var0->hours_0_);
-    SetMessageNumberWidth_020465f0((unsigned char*)var4, 0, 4);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var4, 0, 1);
-    SetMessageNumber_020465c0((MessageWindow_020465c0*)var4, 1, var0->minutes_2_);
-    SetMessageNumberWidth_020465f0((unsigned char*)var4, 1, 2);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var4, 1, 1);
-    func_020474a8(var4, 10, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(0x6e), var5);
-    AppendTextColorTag_02041e70(arg1, 0xe);
-    AppendText_02042058(arg1, var5);
+    void* messageWindow = GetMessageWindow_020421a0();
+    char playTimeText[0x40];
+    __clear(playTimeText, sizeof(playTimeText));
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, playTime->hours_0_);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 4);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+    SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 1, playTime->minutes_2_);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 1, 2);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 1, 1);
+    func_020474a8(messageWindow, 10, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(0x6e), playTimeText);
+    AppendTextColorTag_02041e70(buffer, 0xe);
+    AppendText_02042058(buffer, playTimeText);
 #else
     GetMessageWindow_020421a0();
-    AppendTextColorTag_02041e70(arg1, 0xe);
-    func_02041a5c(arg1, 2);
-    char var6[0x40];
-    __clear(var6, sizeof(var6));
-    const char* var7 = ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(0x6e);
-    if (var7 != NULL)
-        sprintf(var6, var7, var0->hours_0_, var0->minutes_2_);
-    AppendText_02042058(arg1, var6);
+    AppendTextColorTag_02041e70(buffer, 0xe);
+    func_02041a5c(buffer, 2);
+    char playTimeText[0x40];
+    __clear(playTimeText, sizeof(playTimeText));
+    const char* playTimeFormat = ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(0x6e);
+    if (playTimeFormat != NULL)
+        sprintf(playTimeText, playTimeFormat, playTime->hours_0_, playTime->minutes_2_);
+    AppendText_02042058(buffer, playTimeText);
 #endif
 }

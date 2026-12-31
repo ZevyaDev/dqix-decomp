@@ -19,7 +19,7 @@ extern Struct_ov027_021e33e0_12 gMultibootWireless_ov027_021e33e0;
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int);
 extern "C" void func_020c9be0(void);
-extern "C" void func_ov027_021dcc8c(void);
+extern "C" void BeginMultibootParentShutdown_ov027_021dcc8c(void);
 
 // USA: StopMultibootParent_ov027_021dcd20
 extern "C" ARM void StopMultibootParent_ov027_021dcd20(void) {
@@ -27,6 +27,6 @@ extern "C" ARM void StopMultibootParent_ov027_021dcd20(void) {
     if (gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->isWirelessAlreadyStarted_1320_ == 0) {
         func_020c9be0();
     }
-    func_ov027_021dcc8c();
+    BeginMultibootParentShutdown_ov027_021dcc8c();
     SetIRQInterruptState(priorState);
 }

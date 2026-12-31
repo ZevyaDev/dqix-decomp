@@ -7,12 +7,12 @@ struct Struct_020878b4;
 struct Struct_ov024_021db7c0_2;
 struct Struct_ov024_021db7c0_3;
 
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db7c0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021db7c0_3* action, int amount);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db7c0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021db7c0_3* actionData, int amount);
 extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860*, unsigned char);
 extern "C" int ChangeDefenseBuff_020878b4(struct Struct_020878b4* stats, int stages);
 void UpdateCombatantDefense(int unused, int combatantId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" unsigned short func_ov024_021e95d4(struct Struct_ov024_021db7c0_2* arg0, int arg1, struct Struct_ov024_021db7c0_3* arg2, unsigned char arg3, signed char arg4, int arg5, unsigned char arg6);
+extern "C" unsigned short SelectDefenseBuffMessage_ov024_021e95d4(struct Struct_ov024_021db7c0_2* actionRunner, int targetIndex, struct Struct_ov024_021db7c0_3* actionData, unsigned char isLowering, signed char buff, int isDefenseChanged, unsigned char isHit);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
@@ -67,7 +67,7 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;
-    unsigned short var7 = func_ov024_021e95d4(arg0, arg2, arg3, var3, var5, var2, arg6);
+    unsigned short var7 = SelectDefenseBuffMessage_ov024_021e95d4(arg0, arg2, arg3, var3, var5, var2, arg6);
     if (var1 != 0 && !var2) {
         var7 = 0;
     }

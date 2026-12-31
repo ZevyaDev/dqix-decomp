@@ -10,7 +10,7 @@ extern Struct_ov027_021e33e0_13 gMultibootWireless_ov027_021e33e0;
 extern "C" int func_020d559c(int arg0, unsigned int arg1);
 extern "C" void func_ov027_021db524(void);
 extern "C" void VectorizedMemset(void *dst, int val, int size);
-extern "C" void func_ov027_021dd5f4(int arg0);
+extern "C" void ClearMultibootChildFragments_ov027_021dd5f4(int childId);
 
 // USA: func_ov027_021dcd5c
 extern "C" ARM void func_ov027_021dcd5c(int arg0) {
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov027_021dcd5c(int arg0) {
 
 	VectorizedMemset(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + 0x1340 + var0 * 0x16, 0, 0x16);
 
-	func_ov027_021dd5f4(arg0);
+	ClearMultibootChildFragments_ov027_021dd5f4(arg0);
 
 	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + 0x1700 + (var0 << 1) + 0x54) = 0;
 

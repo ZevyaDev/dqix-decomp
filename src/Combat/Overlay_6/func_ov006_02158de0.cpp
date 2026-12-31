@@ -44,7 +44,7 @@ extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned i
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" void AddKrakPotListItem_ov006_02158fd8(KrakPotMenu_ov006_02157a60* menu, unsigned int listIndex, short itemId, unsigned char count);
-extern "C" void SetKrakPotRecipeList_ov006_0215373c(void* recipeLookup, void* recipeList);
+extern "C" void SetKrakPotRecipeList_ov006_0215373c(void* recipeBook, void* recipeList);
 extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3);
 
 extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];

@@ -20,7 +20,7 @@ struct Struct_ov024_021fc37c_3 {
 	GameObject* pMember_8_;
 	int estimatedAttackCount_c_;
 	char unknown_10_[0x64c - 0x10];
-	struct Struct_ov024_021fc37c_2* pAction_64c_;
+	struct Struct_ov024_021fc37c_2* pActionData_64c_;
 };
 
 static inline unsigned short inline_ov000_0215cd44_2(GameObject* arg0) { return arg0->currentStats_->primaryStats.currMP; }
@@ -28,7 +28,7 @@ static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { return 
 
 // USA: func_ov024_021fc37c
 extern "C" ARM void func_ov024_021fc37c(struct Struct_ov024_021fc37c_3* arg0) {
-	if (arg0->pAction_64c_->unknown_4_0_ != 0x202) return;
+	if (arg0->pActionData_64c_->unknown_4_0_ != 0x202) return;
 	GameObject* var0 = arg0->pMember_8_;
 	unsigned short var1 = inline_ov024_021dc540_2(arg0->pMember_8_);
 	float var2 = (float)inline_ov000_0215cd44_2(var0) / (float)var1;

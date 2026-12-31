@@ -14,7 +14,7 @@ struct BGControlSave_02074b64;
 extern "C" void SaveSubBGControl_02074b64(struct BGControlSave_02074b64* save);
 
 struct Struct_ov003_021672e4 {
-    int unknown_0_;
+    int pCharacterData_0_;
     int pAllocators_4_;
     int pBGLayers_8_;
     int pTextWindows_c_;
@@ -27,28 +27,28 @@ struct Struct_ov003_021672e4 {
     int scrollX_68_;
     int scrollY_6c_;
     int drawMethodIndex_70_;
-    unsigned char unknown_74_;
-    unsigned char unknown_75_;
+    unsigned char loadState_74_;
+    unsigned char loadStep_75_;
     unsigned char pattyMemberId_76_;
 };
 
-// USA: func_ov003_021672e4
-extern "C" ARM void func_ov003_021672e4(struct Struct_ov003_021672e4* arg0, int arg1, int arg2) {
-    arg0->unknown_0_ = 0;
-    arg0->pAllocators_4_ = 0;
-    arg0->pBGLayers_8_ = 0;
-    arg0->pTextWindows_c_ = 0;
-    arg0->pMenuLayout_10_ = 0;
-    arg0->savedSubBGVRAMBanks_14_ = GetSubBGVRAMBanks();
-    arg0->savedSubObjVRAMBanks_18_ = GetSubObjVRAMBanks();
-    *((unsigned char*)arg0 + 0x2c) = 0;
-    *((unsigned char*)arg0 + 0x2d) = 0;
-    SaveSubBGControl_02074b64((struct BGControlSave_02074b64*)((char*)arg0 + 0x1c));
-    arg0->savedSubScreenLayers_60_ = (*(volatile unsigned int*)0x4001000 & 0x1f00) >> 8;
-    arg0->loadTaskId_64_ = -1;
-    arg0->scrollX_68_ = arg0->scrollY_6c_ = 0;
-    arg0->drawMethodIndex_70_ = arg1;
-    arg0->unknown_74_ = 0;
-    arg0->unknown_75_ = 0;
-    arg0->pattyMemberId_76_ = (unsigned char)arg2;
+// USA: InitMemberInfoPanel_ov003_021672e4
+extern "C" ARM void InitMemberInfoPanel_ov003_021672e4(struct Struct_ov003_021672e4* memberInfoPanel, int page, int memberIndex) {
+    memberInfoPanel->pCharacterData_0_ = 0;
+    memberInfoPanel->pAllocators_4_ = 0;
+    memberInfoPanel->pBGLayers_8_ = 0;
+    memberInfoPanel->pTextWindows_c_ = 0;
+    memberInfoPanel->pMenuLayout_10_ = 0;
+    memberInfoPanel->savedSubBGVRAMBanks_14_ = GetSubBGVRAMBanks();
+    memberInfoPanel->savedSubObjVRAMBanks_18_ = GetSubObjVRAMBanks();
+    *((unsigned char*)memberInfoPanel + 0x2c) = 0;
+    *((unsigned char*)memberInfoPanel + 0x2d) = 0;
+    SaveSubBGControl_02074b64((struct BGControlSave_02074b64*)((char*)memberInfoPanel + 0x1c));
+    memberInfoPanel->savedSubScreenLayers_60_ = (*(volatile unsigned int*)0x4001000 & 0x1f00) >> 8;
+    memberInfoPanel->loadTaskId_64_ = -1;
+    memberInfoPanel->scrollX_68_ = memberInfoPanel->scrollY_6c_ = 0;
+    memberInfoPanel->drawMethodIndex_70_ = page;
+    memberInfoPanel->loadState_74_ = 0;
+    memberInfoPanel->loadStep_75_ = 0;
+    memberInfoPanel->pattyMemberId_76_ = (unsigned char)memberIndex;
 }

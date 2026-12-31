@@ -60,7 +60,7 @@ extern "C" int IsCombatantMovingAlongPath_0204936c(unsigned char*);
 extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char*, int);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 extern "C" void QueueActionOpeningMessage_ov025_021ea474(void*);
-extern "C" void func_ov025_021eb6fc(void*, int);
+extern "C" void PlayAttackSound_ov025_021eb6fc(void*, int);
 
 // USA: PrepareActionTarget_ov025_021dc324
 extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* battleScene) {
@@ -125,5 +125,5 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
         } else _ZZ21inline_ov025_021dcf14vE1s.remainingWaitTime_2_ -= deltaTime;
     }
     if (action->actionId_0_ == 0xdb) { battleScene->bactResources_2a8_.scriptDelay_5ce_ = 750; return; }
-    func_ov025_021eb6fc(&battleScene->bactResources_2a8_, 0);
+    PlayAttackSound_ov025_021eb6fc(&battleScene->bactResources_2a8_, 0);
 }

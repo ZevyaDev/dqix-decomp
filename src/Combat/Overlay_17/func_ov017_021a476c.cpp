@@ -137,13 +137,13 @@ extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84* outPosition, NPC_0203de84_2* npc);
 extern "C" short GetAngleToTarget_ov017_021a4700(Struct_ov009_0218aa28* position, int facing, Struct_ov009_0218aa28* targetPosition);
-extern "C" int func_ov017_0218daa8(void* arg0, Struct_ov009_0218aa28* arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" int ScaleLeaderSpeedTowardPosition_ov017_0218daa8(void* gameResources, Struct_ov009_0218aa28* position, int speedScale, int dotThreshold, unsigned char isInputIgnored);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_021a476c_9* gameResources, Struct_ov017_021a476c_6* candidate);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" unsigned int func_02039de8(unsigned char* arg0);
 extern "C" Struct_ov017_021a476c_7* func_0205ec34(void);
-extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
+extern "C" int GetMemberVoiceOfVocationFlag_ov017_0218d4ec(void* gameResources, int memberIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
 // USA: UpdateInteractionTarget_ov017_021a476c
@@ -201,7 +201,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
                 npcPrompt.angleOffset_10_ = fix32abs(GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)&currentLeader->obj3D_0_.position_, (short)currentLeader->obj3D_0_.rotation_.y, (Struct_ov009_0218aa28*)&npcPosition));
                 if (zone->currentZoneID_0_ == 0x1901 && npcData->npcId_0_ == 0x6a) {
                     angleLimit = 0x25b3;
-                    func_ov017_0218daa8(gameResources, (Struct_ov009_0218aa28*)&placement->position_10_, 0xccc, -0x199, 0);
+                    ScaleLeaderSpeedTowardPosition_ov017_0218daa8(gameResources, (Struct_ov009_0218aa28*)&placement->position_10_, 0xccc, -0x199, 0);
                 }
                 if (npcPrompt.angleOffset_10_ < angleLimit) {
                     int isTargetIndexOmitted = 0;
@@ -330,7 +330,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
             targetMember = (Struct_ov017_021a476c_10*)gameState->GetPartyMemberByIndex(gInteractionMemberIndex_ov017_021d76d8);
             flagManager = func_0205ec34();
             if (targetMember->battleId_1b2_ == 0) {
-                if (!func_ov017_0218d4ec(gameResources, gInteractionMemberIndex_ov017_021d76d8) ||
+                if (!GetMemberVoiceOfVocationFlag_ov017_0218d4ec(gameResources, gInteractionMemberIndex_ov017_021d76d8) ||
                     !func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x799)) {
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&memberPrompt);
                     memberPrompt.kind_0_ = 0xa;

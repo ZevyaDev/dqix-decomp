@@ -3,7 +3,7 @@
 #include "Combat/DistanceSort.h"
 
 struct Struct_020577cc;
-extern "C" ARM void func_020577cc(struct Struct_020577cc* arg0, unsigned short* arg1, unsigned short* arg2);
+extern "C" ARM void CountBeffEmitterPolygons_020577cc(struct Struct_020577cc* emitter, unsigned short* outTriangleCount, unsigned short* outQuadCount);
 extern "C" void _ZN8Object3D4DrawEb(void* arg0);
 
 // USA: func_ov015_0218ee38
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov015_0218ee38(void* arg0) {
             *(unsigned short*)((char*)arg0 + 0x36) = 0;
             return;
         }
-        func_020577cc((struct Struct_020577cc*)var0, (unsigned short*)((char*)arg0 + 0x34), (unsigned short*)((char*)arg0 + 0x36));
+        CountBeffEmitterPolygons_020577cc((struct Struct_020577cc*)var0, (unsigned short*)((char*)arg0 + 0x34), (unsigned short*)((char*)arg0 + 0x36));
         return;
     }
     *(volatile unsigned int*)0x04000444 = 0;

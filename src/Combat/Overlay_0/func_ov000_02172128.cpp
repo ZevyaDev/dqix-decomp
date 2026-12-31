@@ -3,12 +3,12 @@
 #include "Combat/MapDisplay.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct SpriteAnimationList_02043368;
+struct SpriteList_02043368;
 
 struct Struct_ov000_02172128 {
     char unknown_0_[0x170];
-    Sprite_02043368_2* pMetatiles_170_;
-    SpriteAnimationList_02043368* pSpriteList_174_;
+    Metatile_02043368_2* pMetatiles_170_;
+    SpriteList_02043368* pSpriteList_174_;
 #if defined(jpn)
     char unknown_178_[0x1b78 - 0x178];
 #else
@@ -42,11 +42,11 @@ extern "C" ARM void func_ov000_02172128(Struct_ov000_02172128* arg0, SafeAllocat
 #else
     enum { Enum_ov000_02172128_40 = 0x28 };
 #endif
-    arg0->pMetatiles_170_ = (Sprite_02043368_2*)arg1->Allocate(Enum_ov000_02172128_40 * sizeof(Sprite_02043368_2));
+    arg0->pMetatiles_170_ = (Metatile_02043368_2*)arg1->Allocate(Enum_ov000_02172128_40 * sizeof(Metatile_02043368_2));
     for (unsigned char var0 = 0; var0 < Enum_ov000_02172128_40; var0++) {
         ((OBJSpriteSet::Metatile*)(&arg0->pMetatiles_170_[var0]))->Reset();
     }
-    arg0->pSpriteList_174_ = (SpriteAnimationList_02043368*)arg1->Allocate(8);
+    arg0->pSpriteList_174_ = (SpriteList_02043368*)arg1->Allocate(8);
     ((OBJSpriteSet::List*)(arg0->pSpriteList_174_))->Reset();
     unsigned int var1 = arg1->GetMaxPossibleAllocation();
     arg0->allocator_1af8_.CreateTypeA(arg1->Allocate(var1), var1);

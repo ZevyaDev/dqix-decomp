@@ -37,7 +37,7 @@ struct Struct_ov005_02153954
     signed char selectionIndex_3dbb_;
 };
 
-extern "C" void func_ov005_021562b8(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_02153954* equipMenuUI);
 extern "C" void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_02153954* equipMenuUI);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov005_0215bf58(Struct_ov005_02153954* arg0)
     if (g_touchInput.pressed_ || (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) ||
         g_touchInput.released_ != 0)
     {
-        func_ov005_021562b8(arg0);
+        UpdateEquipMenuTouchInput_ov005_021562b8(arg0);
         var0 = 1;
     }
     if (!var0)

@@ -58,13 +58,13 @@ extern "C" ARM void DrawMapNamePlateText_020230fc(Struct_02020554* subScreenDisp
         rectHeight[i] = 0x10;
     }
 
-    subScreenDisplay->unknown_5a8_ = 0;
+    subScreenDisplay->hasMapName_5a8_ = 0;
 #if defined(jpn)
     if (var10->substruct_c_.jpbuffer[0] != 0) {
 #else
     if (subScreenDisplay->mapName_ba2_[0] != 0) {
 #endif
-        subScreenDisplay->unknown_5a8_ = 1;
+        subScreenDisplay->hasMapName_5a8_ = 1;
         BuildCanvasRects_02023064(rects, 0x12, rectX, rectY, rectWidth, rectHeight);
 
 #if defined(jpn)

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov028_021d8a40(void* arg0);
+extern "C" void InitStaffRollTextWindow_ov028_021d8a40(void* textWindow);
 
 // USA: ClearScrolledStaffRollRows_ov028_021d8ad4
 extern "C" ARM void ClearScrolledStaffRollRows_ov028_021d8ad4(void* scroll, char* characterData) {
@@ -11,7 +11,7 @@ extern "C" ARM void ClearScrolledStaffRollRows_ov028_021d8ad4(void* scroll, char
     if ((unsigned int)(unclearedScrollY >> 12) < 0x20) {
         return;
     }
-    func_ov028_021d8a40(textWindow);
+    InitStaffRollTextWindow_ov028_021d8a40(textWindow);
     int clearedRow = *(int*)(scrollBytes + 0x0) - *(int*)(scrollBytes + 0x8);
     clearedRow = (clearedRow >> 12) & 0xff;
     clearedRow = clearedRow >> 3;

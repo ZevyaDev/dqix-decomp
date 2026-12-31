@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov031_0220d570(int arg0);
-extern "C" int func_ov031_0220d8f4(int arg0);
+extern "C" int FindNextSearchChannel_ov031_0220d8f4(int previousChannel);
 extern "C" unsigned short func_020d4be8(void);
 extern "C" void* VectorizedInvertedMemcpy(void* p0, void* p1, int n);
 
@@ -16,7 +16,7 @@ extern "C" ARM void SetAccessPointSearchSettings_ov031_0220d73c(void* accessPoin
     *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x288) = (int)((char*)gAccessPointConnection_ov031_0224e53c + 0x1500);
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8c) = 0x400;
 
-    int channelNumber = func_ov031_0220d8f4(0);
+    int channelNumber = FindNextSearchChannel_ov031_0220d8f4(0);
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8e) = (unsigned short)((1 << channelNumber) >> 1);
 
     unsigned short var1 = *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x68);

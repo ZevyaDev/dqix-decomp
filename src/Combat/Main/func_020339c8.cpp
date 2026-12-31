@@ -27,7 +27,7 @@ extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, in
 extern "C" Struct_02028430_2* GetNodeGraphNodeByIndex_02028430(Struct_02028430*, int);
 extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" Vector3fix func_02034104(void*);
-extern "C" int func_02028524(Struct_02028430*, const Vector3fix&);
+extern "C" int FindNearestNodeGraphNodeIndexByAxisSum_02028524(Struct_02028430*, const Vector3fix&);
 
 // USA: func_020339c8
 extern "C" ARM void func_020339c8(Struct_020339c8* arg0) {
@@ -38,7 +38,7 @@ extern "C" ARM void func_020339c8(Struct_020339c8* arg0) {
     Struct_02028430_2* var2 = GetNodeGraphNodeByIndex_02028430(&var1->unknown_18_, arg0->nodeIndex_b8_);
     if (!var2) return;
     if (arg0->unknown_0_ & 0x1200) {
-        int var3 = func_02028524(&var1->unknown_18_, func_02034104(arg0));
+        int var3 = FindNearestNodeGraphNodeIndexByAxisSum_02028524(&var1->unknown_18_, func_02034104(arg0));
         if (var3 > -1) arg0->nodeIndex_b8_ = var3;
     } else if (var2->unknown_2_) {
         Vector3fix var4 = func_02034104(arg0);

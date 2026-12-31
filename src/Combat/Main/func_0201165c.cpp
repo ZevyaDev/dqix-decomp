@@ -16,15 +16,15 @@ struct Struct_0201165c {
     unsigned char unknown_10_;
 };
 
-// USA: func_0201165c
-extern "C" ARM void func_0201165c(char* arg0, const void* arg1, int arg2, struct Struct_0201165c arg3) {
-    VectorizedInvertedMemcpy(arg1, arg0 + Enum_0201165c_1104 + 0x6000, 0x1c);
-    *(int*)(arg0 + 0x6000 + Enum_0201165c_1008) = arg2;
-    *(int*)(arg0 + 0x6000 + Enum_0201165c_1012) = arg3.unknown_0_;
-    *(int*)(arg0 + 0x6000 + Enum_0201165c_1016) = arg3.unknown_4_;
-    *(int*)(arg0 + 0x6000 + Enum_0201165c_1020) = arg3.unknown_8_;
-    *(unsigned char*)(arg0 + 0x6000 + Enum_0201165c_1001) = arg3.unknown_c_;
-    *(unsigned char*)(arg0 + 0x6000 + Enum_0201165c_1002) = arg3.unknown_10_;
-    *(unsigned char*)(arg0 + 0x6000 + Enum_0201165c_996) = 1;
-    *(unsigned char*)(arg0 + 0x6000 + Enum_0201165c_997) = 1;
+// USA: SetActiveTreasureMap_0201165c
+extern "C" ARM void SetActiveTreasureMap_0201165c(char* gameState, const void* treasureMap, int entranceZoneId, struct Struct_0201165c grottoDetails) {
+    VectorizedInvertedMemcpy(treasureMap, gameState + Enum_0201165c_1104 + 0x6000, 0x1c);
+    *(int*)(gameState + 0x6000 + Enum_0201165c_1008) = entranceZoneId;
+    *(int*)(gameState + 0x6000 + Enum_0201165c_1012) = grottoDetails.unknown_0_;
+    *(int*)(gameState + 0x6000 + Enum_0201165c_1016) = grottoDetails.unknown_4_;
+    *(int*)(gameState + 0x6000 + Enum_0201165c_1020) = grottoDetails.unknown_8_;
+    *(unsigned char*)(gameState + 0x6000 + Enum_0201165c_1001) = grottoDetails.unknown_c_;
+    *(unsigned char*)(gameState + 0x6000 + Enum_0201165c_1002) = grottoDetails.unknown_10_;
+    *(unsigned char*)(gameState + 0x6000 + Enum_0201165c_996) = 1;
+    *(unsigned char*)(gameState + 0x6000 + Enum_0201165c_997) = 1;
 }

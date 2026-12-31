@@ -4,7 +4,7 @@
 extern "C" void* GetZone3D_02012fe4(void);
 
 struct Struct_0201f170 {
-    short unknown_0_;
+    short idOrTimeOfDay_0_;
     unsigned char unknown_2_;
     char unknown_3_[0x8 - 0x3];
     struct Struct_0201f170* unknown_8_;
@@ -74,7 +74,7 @@ extern "C" ARM void ApplyLightingToModelTree_ov001_021601f8(struct Struct_ov001_
     struct Struct_0201f170* var4 = FindBMDJResourceRecord_0201f170(&arg1->unknown_0_, var3->unknown_2_);
     struct Struct_0201f170* var5 = var4->unknown_8_;
     while (var5 != NULL) {
-        if (var5->unknown_0_ == timeOfDayIndex) {
+        if (var5->idOrTimeOfDay_0_ == timeOfDayIndex) {
             var4 = var5;
             break;
         }

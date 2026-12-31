@@ -15,14 +15,14 @@ struct Struct_02018f6c_2 {
     short rotationY_474_;
 };
 
-// USA: func_02018f6c
-extern "C" ARM void func_02018f6c(struct Struct_02018f6c_2* arg0, short arg1) {
-    struct Struct_02018f6c var0;
-    short var1;
-    arg0->rotationY_474_ = arg1;
-    var1 = arg0->rotationY_474_;
-    if (var1 != 0) {
-        var0 = RotationMatrixY(var1);
-        *(struct Struct_02018f6c*)arg0->rotationMatrix_444_ = var0;
+// USA: SetZoneRotationY_02018f6c
+extern "C" ARM void SetZoneRotationY_02018f6c(struct Struct_02018f6c_2* zone, short rotationY) {
+    struct Struct_02018f6c rotationMatrix;
+    short storedRotationY;
+    zone->rotationY_474_ = rotationY;
+    storedRotationY = zone->rotationY_474_;
+    if (storedRotationY != 0) {
+        rotationMatrix = RotationMatrixY(storedRotationY);
+        *(struct Struct_02018f6c*)zone->rotationMatrix_444_ = rotationMatrix;
     }
 }

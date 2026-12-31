@@ -74,7 +74,7 @@ struct Struct_ov005_0215c058_4
 extern "C" Struct_ov005_0215c058_2* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 extern "C" GameState* _ZN9GameState11GetInstanceEv();
-extern "C" void func_ov005_02156658(Struct_ov005_0215c058_4* arg0, int arg1, int arg2);
+extern "C" void ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658(Struct_ov005_0215c058_4* equipMenuUI, int touchX, int touchY);
 extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_0215c058_4* equipMenuUI, int touchX, int touchY);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c058_4* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
             g_touchInput.GetTouchPoint(&touchX, &touchY);
             equipMenuUI->flags_3dcc_.unknown_0_2_ = 0;
             equipMenuUI->flags_3dcc_.unknown_0_3_ = 1;
-            func_ov005_02156658(equipMenuUI, touchX, touchY);
+            ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658(equipMenuUI, touchX, touchY);
             int touchedCell = GetTouchedEquipmentBagCell_ov005_02155670(equipMenuUI, touchX, touchY);
             if (touchedCell >= 8 && touchedCell < 0x18)
             {

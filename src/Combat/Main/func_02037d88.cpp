@@ -49,7 +49,7 @@ struct Struct_02037d88;
 extern "C" int func_02052e44(Struct_02037d88*, signed char);
 
 struct Struct_02037d88_2;
-extern "C" int func_02052f44(struct Struct_02037d88_2* arg0, signed char* arg1, int arg2);
+extern "C" int StartGestureSequence_02052f44(struct Struct_02037d88_2* partyMember, signed char* gestureIds, int idCount);
 
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 
@@ -198,7 +198,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
                 isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
                 partyMember->gestureDirection_260_ = 1;
             } else if (g_keyManager.TestKeysPressed(0x80)) {
-                isGestureStarted = func_02052f44((struct Struct_02037d88_2*)partyMember, (signed char*)(party + 0x2c90), 4);
+                isGestureStarted = StartGestureSequence_02052f44((struct Struct_02037d88_2*)partyMember, (signed char*)(party + 0x2c90), 4);
                 partyMember->gestureDirection_260_ = 3;
             }
 

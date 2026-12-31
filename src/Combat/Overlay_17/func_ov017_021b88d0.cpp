@@ -10,7 +10,7 @@ enum { Enum_ov017_021b88d0_348 = 0x15c };
 struct Struct_ov000_0215fab0;
 
 struct Struct_ov017_021b88d0 {
-    GameObject unknown_0_;
+    GameObject gameObject_0_;
     char unknown_13c_[Enum_ov017_021b88d0_348 - 0x13c];
     int battleStartZoneId_15c_;
     Vector3i battleStartPosition_160_;
@@ -18,7 +18,7 @@ struct Struct_ov017_021b88d0 {
 };
 
 struct Struct_ov017_021b88d0_2 {
-    unsigned char unknown_0_[3];
+    unsigned char pendingJoinMemberIndices_0_[3];
     unsigned char pendingJoinCount_3_;
 };
 
@@ -45,50 +45,50 @@ extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void AddPendingBattleJoin_ov000_0215fab0(struct Struct_ov000_0215fab0* battle, unsigned char memberIndex);
 extern "C" void TearDownBattle_ov017_021b6f9c(struct Struct_ov017_021b88d0_3* battleManager);
 
-// USA: func_ov017_021b88d0
-extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, int arg1, int arg2) {
-    if (arg0->battleId_24_ != arg2) {
+// USA: HandleBattleMemberJoin_ov017_021b88d0
+extern "C" ARM void HandleBattleMemberJoin_ov017_021b88d0(struct Struct_ov017_021b88d0_3* battleManager, int protagonistObjectIndex, int battleId) {
+    if (battleManager->battleId_24_ != battleId) {
         return;
     }
 
-    GameState* var0 = GameState::GetInstance();
-    if (arg1 == GetProtagonistObjectIndex_020100a8(var0)) {
-        if (arg0->state_6b4_ == 1) {
-            arg0->unknown_4c_ = 1;
-            arg0->state_6b4_ = 2;
+    GameState* gameState = GameState::GetInstance();
+    if (protagonistObjectIndex == GetProtagonistObjectIndex_020100a8(gameState)) {
+        if (battleManager->state_6b4_ == 1) {
+            battleManager->unknown_4c_ = 1;
+            battleManager->state_6b4_ = 2;
         }
         return;
     }
 
-    unsigned short var1 = arg0->state_6b4_;
-    if (var1 != 3 && var1 != 5) {
-        int var2[4];
-        __clear(var2, sizeof(var2));
-        var2[0] = arg1;
-        int var3 = 1;
-        for (int var4 = 0; var4 < 4; var4++) {
-            GameObject* var5 = GetCompanionByIndex_0200ff58(var0, var4);
-            if (var5 != 0 && arg1 == GetLeaderObjectIndex_020546a8(var5)) {
-                var2[var3++] = var4;
+    unsigned short state = battleManager->state_6b4_;
+    if (state != 3 && state != 5) {
+        int joiningMemberIndices[4];
+        __clear(joiningMemberIndices, sizeof(joiningMemberIndices));
+        joiningMemberIndices[0] = protagonistObjectIndex;
+        int joiningMemberCount = 1;
+        for (int i = 0; i < 4; i++) {
+            GameObject* companion = GetCompanionByIndex_0200ff58(gameState, i);
+            if (companion != 0 && protagonistObjectIndex == GetLeaderObjectIndex_020546a8(companion)) {
+                joiningMemberIndices[joiningMemberCount++] = i;
             }
         }
 
-        for (int var6 = 0; var6 < var3; var6++) {
-            if (arg0->pBattle_6b0_ != 0) {
-                AddPendingBattleJoin_ov000_0215fab0(arg0->pBattle_6b0_, var2[var6]);
+        for (int i = 0; i < joiningMemberCount; i++) {
+            if (battleManager->pBattle_6b0_ != 0) {
+                AddPendingBattleJoin_ov000_0215fab0(battleManager->pBattle_6b0_, joiningMemberIndices[i]);
             } else {
-                arg0->pendingJoins_6c0_.unknown_0_[arg0->pendingJoins_6c0_.pendingJoinCount_3_++] = var2[var6];
+                battleManager->pendingJoins_6c0_.pendingJoinMemberIndices_0_[battleManager->pendingJoins_6c0_.pendingJoinCount_3_++] = joiningMemberIndices[i];
             }
-            struct Struct_ov017_021b88d0* var7 =
-                (struct Struct_ov017_021b88d0*)GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var6]);
-            if (var7 != 0) {
-                var7->battleStartPosition_160_ = var7->unknown_0_.obj3D_.position_;
-                var7->battleStartRotation_16c_ = var7->unknown_0_.obj3D_.rotation_;
-                var7->battleStartZoneId_15c_ = var7->unknown_0_.obj3D_.GetField06();
+            struct Struct_ov017_021b88d0* partyMemberBase =
+                (struct Struct_ov017_021b88d0*)GetPartyMemberBaseByIndex_0200ff1c(gameState, joiningMemberIndices[i]);
+            if (partyMemberBase != 0) {
+                partyMemberBase->battleStartPosition_160_ = partyMemberBase->gameObject_0_.obj3D_.position_;
+                partyMemberBase->battleStartRotation_16c_ = partyMemberBase->gameObject_0_.obj3D_.rotation_;
+                partyMemberBase->battleStartZoneId_15c_ = partyMemberBase->gameObject_0_.obj3D_.GetField06();
             }
         }
-    } else if (arg0->unknown_20_ == 0) {
-        TearDownBattle_ov017_021b6f9c(arg0);
-        arg0->isFinished_1_ = 1;
+    } else if (battleManager->unknown_20_ == 0) {
+        TearDownBattle_ov017_021b6f9c(battleManager);
+        battleManager->isFinished_1_ = 1;
     }
 }

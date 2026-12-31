@@ -31,7 +31,7 @@ struct Struct_ov015_02190acc
     char unknown_1a1_[0x2c4 - 0x1a1];
     Struct_02029988_2 unknown_2c4_;
     char unknown_344_[0x350 - 0x344];
-    unsigned char unknown_350_;
+    unsigned char isRedrawNeeded_350_;
 };
 
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
@@ -105,5 +105,5 @@ extern "C" ARM void func_ov015_02191f04(Struct_ov015_02190acc* arg0)
         break;
     }
     }
-    arg0->unknown_350_ = 1;
+    arg0->isRedrawNeeded_350_ = 1;
 }

@@ -19,8 +19,8 @@ extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157
 
 extern "C" ARM int fix32_Divide(unsigned int arg0, unsigned int arg1);
 
-extern "C" int func_ov001_021573c0(void* arg0);
-extern "C" void func_ov001_02156c14(void* arg0, void* arg1, int* arg2, int arg3, int arg4);
+extern "C" int AdvanceEventMotionPathOneFrame_ov001_021573c0(void* pathToAdvance);
+extern "C" void BuildEventMotionPath_ov001_02156c14(void* motionPath, void* points, int* segmentDurations, int pointCount, int distancePerFrame);
 
 struct Struct_ov001_021579ac {
     struct Position_02028460_3 points_0_[16];
@@ -52,12 +52,12 @@ extern "C" ARM int BuildConstantSpeedMotionPath_ov001_021579ac(struct Struct_ov0
         i++;
     }
 
-    func_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, 0);
+    BuildEventMotionPath_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, 0);
 
     pathLength = 0;
     do {
         GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)actorMotion + 0xc8), (struct Struct_ov001_02157570*)&previousPoint);
-        if (func_ov001_021573c0((char*)actorMotion + 0xc8) != 0) {
+        if (AdvanceEventMotionPathOneFrame_ov001_021573c0((char*)actorMotion + 0xc8) != 0) {
             break;
         }
         GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)actorMotion + 0xc8), (struct Struct_ov001_02157570*)&nextPoint);
@@ -65,7 +65,7 @@ extern "C" ARM int BuildConstantSpeedMotionPath_ov001_021579ac(struct Struct_ov0
     } while (1);
 
     int distancePerFrame = fix32_Divide(pathLength, actorMotion->duration_c0_ << 12);
-    func_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, distancePerFrame);
+    BuildEventMotionPath_ov001_02156c14((char*)actorMotion + 0xc8, actorMotion, distancesAndDurations + 16, actorMotion->pointCount_c4_, distancePerFrame);
 
     return 0;
 }

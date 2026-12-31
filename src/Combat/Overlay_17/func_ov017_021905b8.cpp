@@ -37,7 +37,7 @@ extern "C" void ClearLocalWirelessPlayerDisconnected_0202c600(LocalWireless_0202
 extern "C" void func_0202c718(LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" Struct_0207da94* GetBattleJoinTable_0207d78c(void);
-extern "C" void func_ov017_0218d500(void* arg0);
+extern "C" void ClearVoiceOfVocationFlags_ov017_0218d500(void* gameResources);
 extern "C" void RemoveMemberFromBattleJoinTable_0207da94(Struct_0207da94* record, int memberIndex);
 extern "C" Struct_020e3544* GetWirelessLockTable_020e2ff8(void);
 extern "C" void func_020e3544(Struct_020e3544* arg0, int arg1);
@@ -96,7 +96,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
 
     Struct_0207da94* battleJoinTable = GetBattleJoinTable_0207d78c();
     func_0207dba8(battleJoinTable);
-    func_ov017_0218d500(gameResources);
+    ClearVoiceOfVocationFlags_ov017_0218d500(gameResources);
     ClearLocalWirelessPlayerDisconnected_0202c600(wireless, playerIndex);
     func_0202c718(wireless, playerIndex);
     if (isJoinCleared) {

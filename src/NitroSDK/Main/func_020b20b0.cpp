@@ -26,7 +26,7 @@ typedef int Type_020b20b0_2;
 
 struct Struct_020b0a1c_2 {
     union {
-        Type_020b11c8 unknown_0_;
+        Type_020b11c8 attributes_0_;
         struct {
             Type_020b0a1c unknown1_0_;
             Type_020b0a1c unknown_2_;
@@ -34,7 +34,7 @@ struct Struct_020b0a1c_2 {
     };
     union {
         struct {
-            Type_020b0a1c unknown_4_;
+            Type_020b0a1c tileAttributes_4_;
             Type_020b0a1c unknown_6_;
         };
         Type_020b11c8 unknown1_4_;
@@ -69,20 +69,20 @@ static inline Struct_020e91e0 *inline_020b20b0_3(int arg0, int arg1) {
 }
 
 static inline void inline_020b0a1c_15(Struct_020b0a1c_2 *arg0, int arg1, int arg2) {
-    arg0->unknown_0_ = ((arg0->unknown_0_ & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | (arg2 & GX_OAM_ATTR01_Y_MASK)
+    arg0->attributes_0_ = ((arg0->attributes_0_ & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | (arg2 & GX_OAM_ATTR01_Y_MASK)
                    | ((arg1 & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
 }
 
 static inline void inline_020b20b0_4(Struct_020b0a1c_2 *arg0, Type_020b20b0 arg1) {
-    arg0->unknown_0_ = ((arg0->unknown_0_ & ~(GX_OAM_ATTR01_SHAPE_MASK | GX_OAM_ATTR01_SIZE_MASK)) | arg1);
+    arg0->attributes_0_ = ((arg0->attributes_0_ & ~(GX_OAM_ATTR01_SHAPE_MASK | GX_OAM_ATTR01_SIZE_MASK)) | arg1);
 }
 
 static inline void inline_020b20b0_5(Struct_020b0a1c_2 *arg0, int arg1) {
-    arg0->unknown_4_ = (Type_020b0a1c)((arg0->unknown_4_ & ~GX_OAM_ATTR2_NAME_MASK) | arg1);
+    arg0->tileAttributes_4_ = (Type_020b0a1c)((arg0->tileAttributes_4_ & ~GX_OAM_ATTR2_NAME_MASK) | arg1);
 }
 
 static inline void inline_020b20b0_6(Struct_020b0a1c_2 *arg0, Enum_020b20b0 arg1) {
-    arg0->unknown_0_ = ((arg0->unknown_0_ & ~GX_OAM_ATTR01_CM_MASK) | (arg1 << GX_OAM_ATTR01_CM_SHIFT));
+    arg0->attributes_0_ = ((arg0->attributes_0_ & ~GX_OAM_ATTR01_CM_MASK) | (arg1 << GX_OAM_ATTR01_CM_SHIFT));
 }
 
 // USA: func_020b20b0

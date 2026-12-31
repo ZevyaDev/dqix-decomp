@@ -19,7 +19,7 @@ struct Struct_ov024_021e96e4_2 {
 
 // USA: SelectAgilityBuffMessage_ov024_021e96e4
 extern "C" ARM int SelectAgilityBuffMessage_ov024_021e96e4(Struct_ov024_021e96e4* actionRunner, int targetIndex,
-    Struct_ov024_021e96e4_2* action, int isLowering, signed char buff,
+    Struct_ov024_021e96e4_2* actionData, int isLowering, signed char buff,
     unsigned char isAgilityChanged, unsigned char isHit) {
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
@@ -50,5 +50,5 @@ extern "C" ARM int SelectAgilityBuffMessage_ov024_021e96e4(Struct_ov024_021e96e4
         }
     }
     return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex,
-        action->secondMessageId_25_2_, action->thirdMessageId_26_4_);
+        actionData->secondMessageId_25_2_, actionData->thirdMessageId_26_4_);
 }

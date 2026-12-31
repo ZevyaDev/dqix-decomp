@@ -7,7 +7,7 @@ extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern "C" void CalculateHandshakeMD5Hash_ov031_02209158(void* sslConnection, void* hashOutput, int isRemoteSide);
 extern "C" void CalculateHandshakeSHA1Hash_ov031_02209234(void* sslConnection, void* hashOutput, int isRemoteSide);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void* sslConnection, int hashInput, int length);
-extern "C" void* func_ov031_0220963c(void* arg0, void* arg1);
+extern "C" void* HashAndEncryptSSLRecord_ov031_0220963c(void* sslConnection, void* record);
 extern "C" void SendTCPData_ov031_022037a8(void* bytes, void* length, int secondBytes, int secondLength, void* connection);
 
 // USA: SendCipherStartAndHandshakeHashes_ov031_02209e98
@@ -46,7 +46,7 @@ extern "C" ARM int SendCipherStartAndHandshakeHashes_ov031_02209e98(void* connec
 
 	UpdateHandshakeHashes_ov031_022098ac(sslConnection, (int)(records + 0xb), 0x28);
 
-	void* encryptedRecordLength = func_ov031_0220963c(sslConnection, records + 0x6);
+	void* encryptedRecordLength = HashAndEncryptSSLRecord_ov031_0220963c(sslConnection, records + 0x6);
 	SendTCPData_ov031_022037a8(records, (char*)encryptedRecordLength + 0x6, 0, 0, connection);
 
 	return gIPStackFreeFunction_ov031_0224c9c0(records);

@@ -7,7 +7,7 @@ struct Struct_021e12cc {
     unsigned short typeSortIndex_a_;
     unsigned short nameSortIndex_c_;
     unsigned char unknown_e_0_ : 1;
-    unsigned char unknown_e_1_ : 1;
+    unsigned char isCollected_e_1_ : 1;
     unsigned char category_e_2_ : 6;
     unsigned char subcategory_f_;
 };

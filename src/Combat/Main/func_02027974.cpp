@@ -3,7 +3,7 @@
 
 struct Struct_02027974 {
     unsigned char unknown_0_[0x6c];
-    unsigned short* floorMapScreen_6c_;
+    unsigned short* pFloorMapScreen_6c_;
 };
 
 #if defined(jpn)
@@ -45,10 +45,10 @@ extern "C" ARM void WriteFloorMapScreen_02027974(Struct_02027974* subScreenDispl
             int cellIndex = j + i * 16;
             int topLeftEntry = (cellIndex / 16) * 64 + (cellIndex % 16) * 2;
             int topRightEntry = topLeftEntry + 1;
-            subScreenDisplay->floorMapScreen_6c_[topLeftEntry] = topLeftTile;
-            subScreenDisplay->floorMapScreen_6c_[topRightEntry] = topRightTile;
-            subScreenDisplay->floorMapScreen_6c_[topLeftEntry + 32] = topLeftTile + 32;
-            subScreenDisplay->floorMapScreen_6c_[topRightEntry + 32] = topRightTile + 32;
+            subScreenDisplay->pFloorMapScreen_6c_[topLeftEntry] = topLeftTile;
+            subScreenDisplay->pFloorMapScreen_6c_[topRightEntry] = topRightTile;
+            subScreenDisplay->pFloorMapScreen_6c_[topLeftEntry + 32] = topLeftTile + 32;
+            subScreenDisplay->pFloorMapScreen_6c_[topRightEntry + 32] = topRightTile + 32;
         }
     }
 }

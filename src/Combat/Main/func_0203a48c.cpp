@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_0203a48c_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 struct Struct_0203a48c {
@@ -22,42 +22,42 @@ struct Struct_0203a48c {
 
 struct Struct_0203a48c_3 {
     char unknown_0_[0x550];
-    struct Struct_0203a48c unknown_550_[16];
+    struct Struct_0203a48c popups_550_[16];
     char unknown_6d0_[4];
-    int unknown_6d4_;
+    int tailIndex_6d4_;
 };
 
-// USA: func_0203a48c
-extern "C" ARM void func_0203a48c(Struct_0203a48c_3* arg0, int arg1, Struct_0203a48c_2* arg2, int arg3, int arg4, int arg5) {
-    int var0;
-    int var1;
-    struct Struct_0203a48c* var2;
+// USA: QueueBattleNumberPopup_0203a48c
+extern "C" ARM void QueueBattleNumberPopup_0203a48c(Struct_0203a48c_3* popups, int number, Struct_0203a48c_2* worldPosition, int kind, int offsetX, int offsetY) {
+    int remainingNumber;
+    int digitCount;
+    struct Struct_0203a48c* popup;
 
-    var0 = arg1;
-    var1 = 0;
-    while (var0 > 0) {
-        var0 = var0 / 10;
-        var1++;
+    remainingNumber = number;
+    digitCount = 0;
+    while (remainingNumber > 0) {
+        remainingNumber = remainingNumber / 10;
+        digitCount++;
     }
-    if (var1 == 0) {
+    if (digitCount == 0) {
         return;
     }
 
-    var2 = &arg0->unknown_550_[arg0->unknown_6d4_];
-    var2->framesLeft_5_ = 0x25;
-    var2->number_0_ = arg1;
-    var2->worldPositionX_c_ = arg2->unknown_0_;
-    var2->worldPositionY_10_ = arg2->unknown_4_;
-    var2->worldPositionZ_14_ = arg2->unknown_8_;
-    var2->offsetX_4_ = arg4;
-    var2->offsetY_2_ = arg5;
-    var2->digitCount_6_ = var1;
-    var2->frameScaleVelocity_8_ = 0x358 - 0x25;
-    var2->frameScale_a_ = 0x1333;
-    var2->kind_7_ = arg3;
+    popup = &popups->popups_550_[popups->tailIndex_6d4_];
+    popup->framesLeft_5_ = 0x25;
+    popup->number_0_ = number;
+    popup->worldPositionX_c_ = worldPosition->x_0_;
+    popup->worldPositionY_10_ = worldPosition->y_4_;
+    popup->worldPositionZ_14_ = worldPosition->z_8_;
+    popup->offsetX_4_ = offsetX;
+    popup->offsetY_2_ = offsetY;
+    popup->digitCount_6_ = digitCount;
+    popup->frameScaleVelocity_8_ = 0x358 - 0x25;
+    popup->frameScale_a_ = 0x1333;
+    popup->kind_7_ = kind;
 
-    arg0->unknown_6d4_ = arg0->unknown_6d4_ + 1;
-    if (arg0->unknown_6d4_ >= 0x10) {
-        arg0->unknown_6d4_ = 0;
+    popups->tailIndex_6d4_ = popups->tailIndex_6d4_ + 1;
+    if (popups->tailIndex_6d4_ >= 0x10) {
+        popups->tailIndex_6d4_ = 0;
     }
 }

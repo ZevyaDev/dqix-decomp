@@ -26,7 +26,7 @@ struct BGControlSave_02074af4;
 extern "C" ARM void SaveMainBGControl_02074af4(struct BGControlSave_02074af4* save);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" void func_020941b0(struct Struct_02093b90_2* arg0);
+extern "C" void RequestNoticeGraphicsReload_020941b0(struct Struct_02093b90_2* noticeQueue);
 extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov003_021728fc(Struct_ov003_021728fc* arg0) {
     Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
 
     int* var5 = GetNoticeQueue_020936f8();
-    func_020941b0((struct Struct_02093b90_2*)var5);
+    RequestNoticeGraphicsReload_020941b0((struct Struct_02093b90_2*)var5);
     ((unsigned char*)var5)[Enum_ov003_021728fc_969] = (((unsigned char*)var5)[Enum_ov003_021728fc_969] & ~1) | 1;
     StartNoticeQueue_020939dc(var5);
 

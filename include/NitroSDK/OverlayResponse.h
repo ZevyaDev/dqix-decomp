@@ -16,28 +16,28 @@ struct Struct_ov031_0221d3b0 {
     unsigned short bodyLength_a_;
     unsigned short packetFlags_c_;
     unsigned char checksum_e_;
-    unsigned char unknown_f_;
+    unsigned char packetMark_f_;
     Struct_ov031_0221d7e0 messageId_10_;
     Struct_ov031_0221d7e0* inline_ov031_0221c5ac() { return &messageId_10_; }
 };
 
 struct Struct_ov031_0221d450 {
-    unsigned char unknown_0_;
+    unsigned char messageKind_0_;
     unsigned char unknown_1_;
     unsigned short length_2_;
-    unsigned int unknown_4_;
+    unsigned int contents_4_;
 };
 
 struct Struct_ov031_0221d3b0_2 {
     unsigned char unknown_0_[12];
     Struct_ov031_0221d3b0 payload_c_;
-    Struct_ov031_0221d450 unknown_24_;
+    Struct_ov031_0221d450 message_24_;
     Struct_ov031_0221d3b0* inline_ov031_0221c5ac_2() { return &payload_c_; }
 };
 
 struct Struct_ov031_0221d3b0_3 {
-    Struct_ov031_0221d7e0 unknown_0_[3];
-    Struct_ov031_0221d7e0* inline_ov031_0221c5ac_3() { return &unknown_0_[2]; }
+    Struct_ov031_0221d7e0 messageIds_0_[3];
+    Struct_ov031_0221d7e0* inline_ov031_0221c5ac_3() { return &messageIds_0_[2]; }
 };
 
 #if defined(jpn)
@@ -48,7 +48,7 @@ struct Struct_ov031_0221d3b0_3 {
 extern "C" {
 unsigned short SwapBytes16_ov031_0221e638(unsigned short);
 int DecryptAndCheckAOSSReplyId_ov031_0221d7e0(Struct_ov031_0221d7e0*, Struct_ov031_0221d7e0*);
-int func_ov031_0221d450(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
+int ProcessAOSSFirstReply_ov031_0221d450(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
 int func_ov031_0221d52c(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
 int func_ov031_0221d604(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
 }

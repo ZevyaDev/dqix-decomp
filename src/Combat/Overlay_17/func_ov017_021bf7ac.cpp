@@ -31,7 +31,7 @@ struct ItemTable_0201099c_10;
 struct Struct_02012fa4;
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_0201ba1c(struct Zone3D_02019508_3* arg0, int arg1, int arg2);
+extern "C" void StartBMDJEntryOpenAnimation_0201ba1c(struct Zone3D_02019508_3* zone, int bmdjId, int entryId);
 extern "C" void func_ov017_021cfe40(unsigned short arg0, unsigned short arg1, unsigned short arg2);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -83,7 +83,7 @@ extern "C" ARM int OpenLootContainer_ov017_021bf7ac(struct Struct_ov017_021bf7ac
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     unsigned short bmdjId = feature->bmdjId_2c_;
     unsigned short entryId = feature->entryId_2e_;
-    func_0201ba1c((struct Zone3D_02019508_3*)zone, bmdjId, entryId);
+    StartBMDJEntryOpenAnimation_0201ba1c((struct Zone3D_02019508_3*)zone, bmdjId, entryId);
     func_ov017_021cfe40(*zone, bmdjId, entryId);
 
     LootableContainerManager* containerManager = LootableContainerManager::GetMainInstance();

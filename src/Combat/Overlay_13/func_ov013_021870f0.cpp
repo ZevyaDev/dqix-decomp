@@ -17,7 +17,7 @@ extern char data_ov013_02188dfa[];
 #define func_02053c6c func_02054fe4
 #endif
 
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 extern "C" void LoadStringList_020728ac(void* stringList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize, int, int, int);
@@ -147,7 +147,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
         spriteSet->metatileCount_4c_ = 13;
         for (int i = 0; i < 13; i++)
         {
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&panel->pMetatiles_4c_[i]))->Reset();
+            ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&panel->pMetatiles_4c_[i]))->Reset();
         }
         for (int i = 0; i < 10; i++)
         {

@@ -18,7 +18,7 @@ struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 
 struct Struct_ov017_021b65e0;
-extern "C" void func_ov017_021b6790(Struct_ov017_021b65e0* arg0);
+extern "C" void ResetPattyMenuTask_ov017_021b6790(Struct_ov017_021b65e0* task);
 
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -41,7 +41,7 @@ extern "C" ARM void QueuePattyMenuTask_ov017_021b65e0(unsigned char* gameResourc
 	if (!hasAllPlayerObjects) {
 		return;
 	}
-	func_ov017_021b6790(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816));
+	ResetPattyMenuTask_ov017_021b6790(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816));
 	*(unsigned char*)((char*)(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816)) + 0x1c) = isPavo;
 	AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_021b65e0_1788), (struct QueueNode_0201bdac*)(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816)));
 	wireless = func_0202ae18();

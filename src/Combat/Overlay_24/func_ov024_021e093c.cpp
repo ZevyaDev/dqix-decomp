@@ -23,7 +23,7 @@ struct Struct_ov024_021e093c_4 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021e093c_5 { char unknown_0_[0x20]; struct Struct_ov024_021e093c_2 messageIds_20_; struct Struct_ov024_021e093c_2 resultMessageIds_24_; };
 
 // USA: ApplyVanishEffect_ov024_021e093c
-extern "C" ARM void* ApplyVanishEffect_ov024_021e093c(struct Struct_ov024_021e093c_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e093c_5* action, int amount, int arg5, unsigned char isHit) {
+extern "C" ARM void* ApplyVanishEffect_ov024_021e093c(struct Struct_ov024_021e093c_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e093c_5* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	struct Struct_ov024_021e093c resultFlags;
@@ -34,9 +34,9 @@ extern "C" ARM void* ApplyVanishEffect_ov024_021e093c(struct Struct_ov024_021e09
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetVanish_02088994((unsigned char*)target->currentStats_);
 		SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2c);
-		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {
-		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->resultMessageIds_24_.secondMessageId_1_2_, action->resultMessageIds_24_.thirdMessageId_2_4_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
 	if (!result) return 0;

@@ -40,7 +40,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" int GetFieldMonsterSize_02077a20(struct Struct_02077788_2* monster);
-extern "C" int func_02039760(void* arg0);
+extern "C" int GetEncounterBlockState_02039760(void* partyMember);
 
 // USA: UpdateFieldMonsterChaseState_02077788
 extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788* monster) {
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         return;
     }
     if (static_cast<unsigned char>(member->unk_ac[0xc0 - 0xac]) == 6 ||
-        func_02039760(gameState->GetProtagonist()) == 2) {
+        GetEncounterBlockState_02039760(gameState->GetProtagonist()) == 2) {
         SetFieldMonsterState_02076ccc(monster, 1);
         monster->searchWaitTime_154_ = 0;
         if (IsLocalWirelessOn_0202b7d8((int*)wireless) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {

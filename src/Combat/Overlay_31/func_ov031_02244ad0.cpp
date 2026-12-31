@@ -117,7 +117,7 @@ unsigned long long GetCurrentTimestamp();
 extern "C" int AreMACAddressesEqual_ov031_0220f368(unsigned char*, unsigned char*);
 extern "C" void SetFoundAccessPointListLocked_ov031_0220eb88(int);
 extern "C" unsigned int func_ov031_0224598c();
-extern "C" void func_ov031_02245938();
+extern "C" void RequestWirelessConnectStop_ov031_02245938();
 extern "C" void VectorizedMemset(void*, int, unsigned int);
 extern "C" void StartIPStack_ov031_0220764c(Struct_ov031_02244ad0_3*);
 extern "C" void ShutdownIPStack_ov031_022077c0();
@@ -265,7 +265,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
         }
         if (GetCurrentTimestamp() <= wirelessSession->unknown_3a8_) return;
         if (connectOptionsOwner->connectOptions_7d1c_.hasCustomTimeout_0_4_ && !connectOptionsOwner->connectOptions_7d1c_.timeoutSeconds_2_) return;
-        func_ov031_02245938();
+        RequestWirelessConnectStop_ov031_02245938();
         wirelessSession->sessionStep_35_ = 5;
         return;
     case 3:
@@ -295,7 +295,7 @@ checkProgress:
         }
         return;
     case 5:
-        func_ov031_02245938();
+        RequestWirelessConnectStop_ov031_02245938();
         wirelessSession->sessionStep_35_ = 6;
         return;
     case 6:
@@ -350,7 +350,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
         }
         if (GetCurrentTimestamp() <= wirelessSession->unknown_3a8_) return;
         if (connectOptionsOwner->connectOptions_7ff0_.hasCustomTimeout_0_4_ && !connectOptionsOwner->connectOptions_7ff0_.timeoutSeconds_2_) return;
-        func_ov031_02245938();
+        RequestWirelessConnectStop_ov031_02245938();
         wirelessSession->sessionStep_35_ = 5;
         return;
     case 3:
@@ -380,7 +380,7 @@ checkProgress:
         }
         return;
     case 5:
-        func_ov031_02245938();
+        RequestWirelessConnectStop_ov031_02245938();
         wirelessSession->sessionStep_35_ = 6;
         return;
     case 6:

@@ -15,21 +15,21 @@ struct Struct_020577cc {
 struct Struct_020577cc_2;
 extern "C" void func_02059c90(struct Struct_020577cc_2* arg0, unsigned short* arg1, unsigned short* arg2);
 
-// USA: func_020577cc
-extern "C" ARM void func_020577cc(struct Struct_020577cc* arg0, unsigned short* arg1, unsigned short* arg2) {
-    unsigned short var0 = 0, var1 = 0;
-    struct Struct_020577cc_3* var2 = arg0->pParticles_34_;
-    while (var2 != NULL) {
-        if (var2->isActive_2c_ == 0) {
-            var2 = var2->pNext_148_;
+// USA: CountBeffEmitterPolygons_020577cc
+extern "C" ARM void CountBeffEmitterPolygons_020577cc(struct Struct_020577cc* emitter, unsigned short* outTriangleCount, unsigned short* outQuadCount) {
+    unsigned short triangleCount = 0, quadCount = 0;
+    struct Struct_020577cc_3* particle = emitter->pParticles_34_;
+    while (particle != NULL) {
+        if (particle->isActive_2c_ == 0) {
+            particle = particle->pNext_148_;
             continue;
         }
-        unsigned short var3 = 0, var4 = 0;
-        func_02059c90((struct Struct_020577cc_2*)var2, &var3, &var4);
-        var2 = var2->pNext_148_;
-        var0 = var0 + var3;
-        var1 = var1 + var4;
+        unsigned short particleTriangleCount = 0, particleQuadCount = 0;
+        func_02059c90((struct Struct_020577cc_2*)particle, &particleTriangleCount, &particleQuadCount);
+        particle = particle->pNext_148_;
+        triangleCount = triangleCount + particleTriangleCount;
+        quadCount = quadCount + particleQuadCount;
     }
-    *arg1 = var0;
-    *arg2 = var1;
+    *outTriangleCount = triangleCount;
+    *outQuadCount = quadCount;
 }

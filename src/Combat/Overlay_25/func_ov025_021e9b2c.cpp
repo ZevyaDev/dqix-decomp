@@ -39,11 +39,11 @@ extern "C" void* func_ov000_02169b04(struct Struct_ov000_02169b04* arg0, int arg
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" Struct_ov025_021e9b2c* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
-extern "C" void func_ov025_021eb6fc(Struct_ov025_021e9778_3* arg0, int arg1);
+extern "C" void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_3* bactResources, int isForced);
 extern "C" void QueueActionOpeningMessage_ov025_021ea474(Struct_ov025_021e9778_3* bactResources);
 extern "C" void func_ov025_021eb7fc(Struct_ov025_021e9778_3* arg0);
-extern "C" void func_ov025_021e9d14(Struct_ov025_021e9778_3* arg0);
-extern "C" void func_ov025_021ea958(Struct_ov025_021e9778_3* arg0, bool arg1, int arg2, int arg3);
+extern "C" void ApplyActorMPResults_ov025_021e9d14(Struct_ov025_021e9778_3* bactResources);
+extern "C" void QueueActionSideMessage_ov025_021ea958(Struct_ov025_021e9778_3* bactResources, bool isPartySide, int isDefeatChecked, int targetIndex);
 
 // USA: UpdateBACTActionMessages_ov025_021e9b2c
 extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e9778_3* bactResources) {
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
     void* battleScene = GetBattleScene_ov000_02160130();
     BattleAction_ov000_0215440c* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
     if (data_ov025_021ef9a4 & 8) {
-        func_ov025_021eb6fc(bactResources, 0);
+        PlayAttackSound_ov025_021eb6fc(bactResources, 0);
         QueueActionOpeningMessage_ov025_021ea474(bactResources);
         func_ov025_021eb7fc(bactResources);
         ResetTargetArrows_ov025_021df9b0((char*)battleScene + Enum_ov025_021e9b2c_23216);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
             data_ov025_021ef9a4 |= 0x20;
             if (!((bactResources->pBACTEntry_0_ != NULL && func_ov000_02169b04(bactResources->pBACTEntry_0_, 0x69) != NULL) ||
                   func_ov000_02169b04(bactResources->pBACTEntry_0_, 0x89) != NULL)) {
-                func_ov025_021e9d14(bactResources);
+                ApplyActorMPResults_ov025_021e9d14(bactResources);
             }
             int hasNoResultMessage = 1;
             for (int i = 0; i < action->targetCount_9_; i++) {
@@ -91,7 +91,7 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
                     int targetIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(firstTarget);
                     isPartyTarget = (targetIndex >= 0 && targetIndex <= 3) ? 1 : 0;
                 }
-                func_ov025_021ea958(bactResources, isPartyTarget, 1, -1);
+                QueueActionSideMessage_ov025_021ea958(bactResources, isPartyTarget, 1, -1);
             } else {
                 bactResources->isResultDisplayFinished_53c_ = 0;
             }
@@ -103,5 +103,5 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
     if (bactResources->isResultDisplayFinished_53c_ == 0) {
         return;
     }
-    func_ov025_021ea958(bactResources, (bactResources->sideMessageCombatantIndex_5c8_ <= 3) ? 1 : 0, 1, -1);
+    QueueActionSideMessage_ov025_021ea958(bactResources, (bactResources->sideMessageCombatantIndex_5c8_ <= 3) ? 1 : 0, 1, -1);
 }

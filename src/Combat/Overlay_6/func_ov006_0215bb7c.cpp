@@ -123,7 +123,7 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
-extern "C" void func_ov006_0215951c(Struct_ov006_0215951c* arg0);
+extern "C" void ResetIngredientListPages_ov006_0215951c(Struct_ov006_0215951c* menu);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void* menuLayout, int windowId);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ShowIngredientListLayoutGroup_ov006_021573c8(void* layout);
@@ -137,12 +137,12 @@ extern "C" int HasKrakPotCategoryItems_ov006_02159218(KrakPotMenu_ov006_02157a60
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44* menuLayout);
 extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
-extern "C" void func_ov006_0215943c(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ActivateKrakPotIngredientList_ov006_0215943c(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int UpdateKrakPotIngredientList_ov006_02159564(void* menu);
 extern "C" void GetKrakPotCursorIngredient_ov006_02159274(KrakPotMenu_ov006_02157a60* menu, unsigned char* outCategory, short* outItemId, unsigned char* outHeldCount);
-extern "C" void func_ov006_021596f0(Struct_ov006_021596f0* arg0);
+extern "C" void OpenKrakPotIngredientQuantityWindow_ov006_021596f0(Struct_ov006_021596f0* menu);
 extern "C" int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_02157a60* menu);
-extern "C" void func_ov006_02159108(KrakPotMenu_ov006_02157a60* arg0, unsigned char arg1, short arg2, unsigned char arg3);
+extern "C" void AddKrakPotChosenIngredient_ov006_02159108(KrakPotMenu_ov006_02157a60* menu, unsigned char ingredientCategory, short ingredientId, unsigned char quantity);
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
             menu->ingredientIds_378_[i] = -1;
             menu->unknown_38c_[i] = 0;
         }
-        func_ov006_0215951c((Struct_ov006_0215951c*)menu);
+        ResetIngredientListPages_ov006_0215951c((Struct_ov006_0215951c*)menu);
         SetMenuLayoutWindowCursorMark_02081ea4((MenuLayout_0207fdcc_2*)menuLayout, 0x11, 0);
         ClearMenuLayoutWindowHighlights_020804fc(menuLayout, 0x11);
         DrawIngredientListPage_ov006_0215f4dc(menu);
@@ -194,7 +194,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
         menu->pCursorTextId_44_ = &menu->categoryTextId_362_;
         if (menu->previousCursorTextId_35e_ != *menu->pCursorTextId_44_)
         {
-            func_ov006_0215951c((Struct_ov006_0215951c*)menu);
+            ResetIngredientListPages_ov006_0215951c((Struct_ov006_0215951c*)menu);
             DrawIngredientListPage_ov006_0215f4dc(menu);
         }
         if (IsKrakPotConfirmPressed_ov006_02158a28(menu))
@@ -233,7 +233,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
             menu->ingredientIds_378_[i] = -1;
             menu->unknown_38c_[i] = 0;
         }
-        func_ov006_0215943c(menu);
+        ActivateKrakPotIngredientList_ov006_0215943c(menu);
         ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
         menu->step_390_++;
     }
@@ -275,7 +275,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
     }
     else if (menu->step_390_ == 4)
     {
-        func_ov006_021596f0((Struct_ov006_021596f0*)menu);
+        OpenKrakPotIngredientQuantityWindow_ov006_021596f0((Struct_ov006_021596f0*)menu);
         menu->touchRepeatTimer_393_ = 0;
         menu->step_390_++;
     }
@@ -294,7 +294,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menuLayout, 6);
             unsigned char ingredientCategory = inline_ov006_0215bb7c(menu);
             unsigned char quantity = inline_ov003_0216e714(menu);
-            func_ov006_02159108(menu, ingredientCategory, menu->unknown_370_, quantity);
+            AddKrakPotChosenIngredient_ov006_02159108(menu, ingredientCategory, menu->unknown_370_, quantity);
             ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
             menu->state_38f_ = 6;
             menu->step_390_ = 0;

@@ -13,7 +13,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" int *func_0202ae18(void);
-extern "C" void func_ov002_02153e90(char *arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(char *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
 extern "C" int func_ov002_02153be0(char *arg0, int arg1, int arg2);
 extern "C" void RevivePartyMember_02048150(GameObject *gameObject, int hp, int isPartyOrderRebuildAllowed);
@@ -47,7 +47,7 @@ extern "C" ARM int ReviveFieldActionTargets_ov002_02154230(char *actionContext, 
     unsigned char isAnyRevived              = 0;
     if (isAddedEffect) results = (struct Struct_ov002_02154230_2 *) ((char *) request + 0x20);
     for (int i = 0; i < 4; i++) {
-        func_ov002_02153e90((char *) &results[i]);
+        ClearFieldActionEffectResult_ov002_02153e90((char *) &results[i]);
     }
     for (int i = 0; i < request->targetCount_3_; i++) {
         struct Struct_ov002_02154230_2 *effectResult = &results[i];

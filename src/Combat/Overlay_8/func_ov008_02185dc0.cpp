@@ -151,7 +151,7 @@ extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern "C" {
-void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
+void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* battleRecords);
 int UpdateBattleRecordsMenuInput_ov008_02186a30(Struct_ov008_021842a0_2* battleRecords, int ticks);
 void* func_0202ae18();
 int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -172,7 +172,7 @@ extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0
     signed char step = battleRecords->step_b11_;
     if (step == 0)
     {
-        func_ov008_02186964(battleRecords);
+        ConfigureBattleRecordsMenuCursor_ov008_02186964(battleRecords);
         battleRecords->step_b11_++;
     }
     if (step == 1)

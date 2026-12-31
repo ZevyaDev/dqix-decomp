@@ -26,54 +26,54 @@ struct Struct_02013158
     Struct_02013158* pNextSibling_30_;
 };
 
-// USA: func_02013158
-extern "C" ARM void func_02013158(Struct_02013158* arg0, const Vector3fix* arg1, int* arg2, const Vector3fix* arg3)
+// USA: ApplyParentTransformToBMDJEntries_02013158
+extern "C" ARM void ApplyParentTransformToBMDJEntries_02013158(Struct_02013158* firstEntry, const Vector3fix* parentPosition, int* parentAngle, const Vector3fix* parentScale)
 {
-    Matrix3x3 var0;
-    int var1;
-    int var2;
-    Struct_02013158* var3;
-    var2 = fix32cos(*arg2);
-    var1 = fix32sin(*arg2);
-    Mat3x3_WriteRotationY(&var0, var1, var2);
-    if (arg0->pPlacement_20_ != 0)
+    Matrix3x3 rotationMatrix;
+    int sine;
+    int cosine;
+    Struct_02013158* sibling;
+    cosine = fix32cos(*parentAngle);
+    sine = fix32sin(*parentAngle);
+    Mat3x3_WriteRotationY(&rotationMatrix, sine, cosine);
+    if (firstEntry->pPlacement_20_ != 0)
     {
-        Vector3fix var4;
-        Mat3x3_ApplyToVector(&arg0->pPlacement_20_->position_8_, &var0, &var4);
-        Vector3fix_Add(&var4, arg1, &arg0->position_8_);
-        arg0->rotation_6_ = (int16_t)fix32ReduceAngle0To2Pi(*arg2 + arg0->pPlacement_20_->rotation_16_);
-        arg0->scale_14_.x = FIX32_MULTIPLY(arg0->pPlacement_20_->scaleX_1a_, arg3->x);
-        arg0->scale_14_.y = FIX32_MULTIPLY(arg0->pPlacement_20_->scaleY_1c_, arg3->y);
-        arg0->scale_14_.z = FIX32_MULTIPLY(arg0->pPlacement_20_->scaleZ_1e_, arg3->z);
+        Vector3fix rotatedOffset;
+        Mat3x3_ApplyToVector(&firstEntry->pPlacement_20_->position_8_, &rotationMatrix, &rotatedOffset);
+        Vector3fix_Add(&rotatedOffset, parentPosition, &firstEntry->position_8_);
+        firstEntry->rotation_6_ = (int16_t)fix32ReduceAngle0To2Pi(*parentAngle + firstEntry->pPlacement_20_->rotation_16_);
+        firstEntry->scale_14_.x = FIX32_MULTIPLY(firstEntry->pPlacement_20_->scaleX_1a_, parentScale->x);
+        firstEntry->scale_14_.y = FIX32_MULTIPLY(firstEntry->pPlacement_20_->scaleY_1c_, parentScale->y);
+        firstEntry->scale_14_.z = FIX32_MULTIPLY(firstEntry->pPlacement_20_->scaleZ_1e_, parentScale->z);
     }
-    var3 = arg0->pNextSibling_30_;
-    if (var3 != 0)
+    sibling = firstEntry->pNextSibling_30_;
+    if (sibling != 0)
     {
-        while (var3 != 0)
+        while (sibling != 0)
         {
-            Vector3fix var5;
-            int var6;
-            if (var3->pPlacement_20_ != 0)
+            Vector3fix siblingRotatedOffset;
+            int siblingAngle;
+            if (sibling->pPlacement_20_ != 0)
             {
-                Mat3x3_ApplyToVector(&var3->pPlacement_20_->position_8_, &var0, &var5);
-                Vector3fix_Add(&var5, arg1, &var3->position_8_);
-                var3->rotation_6_ = (int16_t)fix32ReduceAngle0To2Pi(*arg2 + var3->pPlacement_20_->rotation_16_);
-                var3->scale_14_.x = FIX32_MULTIPLY(var3->pPlacement_20_->scaleX_1a_, arg3->x);
-                var3->scale_14_.y = FIX32_MULTIPLY(var3->pPlacement_20_->scaleY_1c_, arg3->y);
-                var3->scale_14_.z = FIX32_MULTIPLY(var3->pPlacement_20_->scaleZ_1e_, arg3->z);
+                Mat3x3_ApplyToVector(&sibling->pPlacement_20_->position_8_, &rotationMatrix, &siblingRotatedOffset);
+                Vector3fix_Add(&siblingRotatedOffset, parentPosition, &sibling->position_8_);
+                sibling->rotation_6_ = (int16_t)fix32ReduceAngle0To2Pi(*parentAngle + sibling->pPlacement_20_->rotation_16_);
+                sibling->scale_14_.x = FIX32_MULTIPLY(sibling->pPlacement_20_->scaleX_1a_, parentScale->x);
+                sibling->scale_14_.y = FIX32_MULTIPLY(sibling->pPlacement_20_->scaleY_1c_, parentScale->y);
+                sibling->scale_14_.z = FIX32_MULTIPLY(sibling->pPlacement_20_->scaleZ_1e_, parentScale->z);
             }
-            if (var3->pFirstChild_2c_ != 0)
+            if (sibling->pFirstChild_2c_ != 0)
             {
-                var6 = var3->rotation_6_;
-                func_02013158(var3->pFirstChild_2c_, &var3->position_8_, &var6, &var3->scale_14_);
+                siblingAngle = sibling->rotation_6_;
+                ApplyParentTransformToBMDJEntries_02013158(sibling->pFirstChild_2c_, &sibling->position_8_, &siblingAngle, &sibling->scale_14_);
             }
-            var3 = var3->pNextSibling_30_;
+            sibling = sibling->pNextSibling_30_;
         }
     }
-    if (arg0->pFirstChild_2c_ != 0)
+    if (firstEntry->pFirstChild_2c_ != 0)
     {
-        int var7;
-        var7 = arg0->rotation_6_;
-        func_02013158(arg0->pFirstChild_2c_, &arg0->position_8_, &var7, &arg0->scale_14_);
+        int entryAngle;
+        entryAngle = firstEntry->rotation_6_;
+        ApplyParentTransformToBMDJEntries_02013158(firstEntry->pFirstChild_2c_, &firstEntry->position_8_, &entryAngle, &firstEntry->scale_14_);
     }
 }

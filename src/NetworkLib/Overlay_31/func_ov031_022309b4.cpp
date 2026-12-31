@@ -22,7 +22,7 @@ extern Struct_ov031_02290ca0_21 gConnectionSettingsPage_ov031_02290ca0;
 extern "C" unsigned char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern "C" void func_ov031_0222f9ec(void);
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec(void);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int);
 extern "C" void ShowConnectionSettingsCursor_ov031_022307fc(void);
 extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4(void);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0;
-            func_ov031_0222f9ec();
+            DrawConnectionSettingsRows_ov031_0222f9ec();
             SetScrollBarThumbOffset_ov031_022351f8(0);
         } else var1 = 2;
         break;
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 10;
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 3;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0x91;
-            func_ov031_0222f9ec();
+            DrawConnectionSettingsRows_ov031_0222f9ec();
             SetScrollBarThumbOffset_ov031_022351f8(0x37);
         } else if (arg0 == 3) {
             if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_) return;

@@ -9,8 +9,8 @@ struct Struct_020429e4 {
 
 struct Struct_0203bebc {
     unsigned short bytesPerGlyph_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char glyphWidth_2_;
+    unsigned char glyphHeight_3_;
     char unknown_4_[2];
     short glyphCount_6_;
     Struct_020429e4* pGlyphCodes_8_;

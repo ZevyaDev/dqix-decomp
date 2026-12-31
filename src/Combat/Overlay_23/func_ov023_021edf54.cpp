@@ -97,12 +97,12 @@ struct Struct_ov023_021edf54_7 {
     int vocation_950_;
     unsigned short takenVocations_954_;
     short unknown_956_;
-    short unknown_958_;
-    short unknown_95a_;
-    short unknown_95c_;
-    short unknown_95e_;
-    unsigned short unknown_960_;
-    unsigned short unknown_962_;
+    short savedItemId_958_;
+    short savedItemCategoryIndex_95a_;
+    short savedItemCommandIndex_95c_;
+    short savedItemTargetIndex_95e_;
+    unsigned short savedSpellId_960_;
+    unsigned short savedAbilityId_962_;
 
 };
 
@@ -500,12 +500,12 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 snapshot->memberData_38_.vocation_950_ = memberData->vocation_950_;
                 snapshot->memberData_38_.takenVocations_954_ = memberData->takenVocations_954_;
                 snapshot->memberData_38_.unknown_956_ = memberData->unknown_956_;
-                snapshot->memberData_38_.unknown_958_ = memberData->unknown_958_;
-                snapshot->memberData_38_.unknown_95a_ = memberData->unknown_95a_;
-                snapshot->memberData_38_.unknown_95c_ = memberData->unknown_95c_;
-                snapshot->memberData_38_.unknown_95e_ = memberData->unknown_95e_;
-                snapshot->memberData_38_.unknown_960_ = memberData->unknown_960_;
-                snapshot->memberData_38_.unknown_962_ = memberData->unknown_962_;
+                snapshot->memberData_38_.savedItemId_958_ = memberData->savedItemId_958_;
+                snapshot->memberData_38_.savedItemCategoryIndex_95a_ = memberData->savedItemCategoryIndex_95a_;
+                snapshot->memberData_38_.savedItemCommandIndex_95c_ = memberData->savedItemCommandIndex_95c_;
+                snapshot->memberData_38_.savedItemTargetIndex_95e_ = memberData->savedItemTargetIndex_95e_;
+                snapshot->memberData_38_.savedSpellId_960_ = memberData->savedSpellId_960_;
+                snapshot->memberData_38_.savedAbilityId_962_ = memberData->savedAbilityId_962_;
                 strcpy(snapshot->name_8_, member->pBaseStats_134_);
                 snapshot++;
                 _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->snapshotCount_2798_++;

@@ -1,3 +1,3 @@
 #pragma once
 
-extern "C" int func_0209e1cc(void *arg0, void *arg1, int arg2, int arg3);
+extern "C" int TestDefeatRecordInactivityOrStance_0209e1cc(void *script, void *record, int isAttacker, int inactivityOrStanceMask);

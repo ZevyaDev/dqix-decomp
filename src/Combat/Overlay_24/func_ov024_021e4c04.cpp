@@ -121,8 +121,8 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 extern "C" int SelectDazzleMessage_ov024_021e9198(Struct_ov024_021e4c04_5*, int, int, int);
 extern "C" int ChangeAttackBuff_020877c0(void*, int);
 extern "C" int ChangeDefenseBuff_020878b4(void*, int);
-extern "C" int func_ov024_021e94c4(Struct_ov024_021e4c04_5*, int, Struct_ov024_021e4c04_6*, int, signed char, unsigned char, unsigned char);
-extern "C" int func_ov024_021e95d4(Struct_ov024_021e4c04_5*, int, Struct_ov024_021e4c04_6*, int, signed char, unsigned char, unsigned char);
+extern "C" int SelectAttackBuffMessage_ov024_021e94c4(Struct_ov024_021e4c04_5*, int, Struct_ov024_021e4c04_6*, int, signed char, unsigned char, unsigned char);
+extern "C" int SelectDefenseBuffMessage_ov024_021e95d4(Struct_ov024_021e4c04_5*, int, Struct_ov024_021e4c04_6*, int, signed char, unsigned char, unsigned char);
 
 static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -135,7 +135,7 @@ static inline Struct_ov024_021e4c04_7* inline_ov000_0215a908_5(GameObject* arg0)
 static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov000_0215a908_5(arg0)->currHP_0_; }
 
 // USA: ApplyWeaponAddedEffects_ov024_021e4c04
-extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04_5* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4c04_6* action, int amount) {
+extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04_5* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4c04_6* actionData, int amount) {
     GameState* gameState = GameState::GetInstance();
     GameObject* combatant = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!combatant) return;
@@ -151,7 +151,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
     resultFlags.highBits_4_ = 0;
     hasTension = 0;
     int roll = NextRandomMax((Random*)actionRunner->pBattle_10_, 100);
-    if (action->flags_10_ & 0x80000) {
+    if (actionData->flags_10_ & 0x80000) {
         if (!inline_ov000_02169850(attackerIndex)) return;
         Struct_ov024_021e4c04* member = (Struct_ov024_021e4c04*)GetPartyMemberBaseByIndex_0200ff1c(gameState, attackerIndex);
         if (!member) return;
@@ -205,10 +205,10 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
                 if (HasAlmaMater_ov024_021e47dc((Struct_ov024_021e4604*)combatant)) {
                     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x29);
                     ClearAlmaMater_02088b34((unsigned char*)combatant->currentStats_);
-                    ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, attackerIndex, targetIndex, inline_ov000_0215a908_2(combatant) - 1, &resultFlags, action, actionRunner->pTarget_c_->isCriticalHit_1c_7_ != 0, 0);
+                    ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, attackerIndex, targetIndex, inline_ov000_0215a908_2(combatant) - 1, &resultFlags, actionData, actionRunner->pTarget_c_->isCriticalHit_1c_7_ != 0, 0);
                     AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, 200);
                 } else {
-                    ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, attackerIndex, targetIndex, 0xffff, &resultFlags, action, actionRunner->pTarget_c_->isCriticalHit_1c_7_ != 0, 8);
+                    ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, attackerIndex, targetIndex, 0xffff, &resultFlags, actionData, actionRunner->pTarget_c_->isCriticalHit_1c_7_ != 0, 8);
                     resultFlags.lowBits_0_ = 0;
                     resultFlags.highBits_4_ = 0;
                     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0xd);
@@ -288,7 +288,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             if ((float)roll < chance) {
                 int attackBuff = ChangeAttackBuff_020877c0(combatant->currentStats_, -1);
                 UpdateCombatantAttack((int)actionRunner->pBattle_10_, targetIndex);
-                int attackMessageId = func_ov024_021e94c4(actionRunner, targetIndex, action, 1, (signed char)attackBuff, 1, 1);
+                int attackMessageId = SelectAttackBuffMessage_ov024_021e94c4(actionRunner, targetIndex, actionData, 1, (signed char)attackBuff, 1, 1);
                 AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, attackMessageId);
                 isEffectApplied = 1;
             }
@@ -301,7 +301,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             if ((float)roll < chance) {
                 int defenseBuff = ChangeDefenseBuff_020878b4(combatant->currentStats_, -1);
                 UpdateCombatantDefense((int)actionRunner->pBattle_10_, targetIndex);
-                int defenseMessageId = func_ov024_021e95d4(actionRunner, targetIndex, action, 1, (signed char)defenseBuff, 1, 1);
+                int defenseMessageId = SelectDefenseBuffMessage_ov024_021e95d4(actionRunner, targetIndex, actionData, 1, (signed char)defenseBuff, 1, 1);
                 AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, defenseMessageId);
                 isEffectApplied = 1;
             }

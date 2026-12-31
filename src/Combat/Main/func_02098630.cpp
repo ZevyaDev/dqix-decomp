@@ -43,55 +43,55 @@ struct Struct_02098630_2
     int unknown_c_;
 };
 
-extern "C" int func_02098a84(Struct_02097cac_2*);
-extern "C" Struct_02098630* func_02098834(Struct_02098630*, Struct_02098630*);
+extern "C" int MakeRoomForGuest_02098a84(Struct_02097cac_2*);
+extern "C" Struct_02098630* CopyGuestRecord_02098834(Struct_02098630*, Struct_02098630*);
 extern "C" void UpdateQuestersRestLevel_020989cc(Struct_02097cac_2*);
 extern "C" int GetCurrentDate_020cf0fc(int);
 
-// USA: func_02098630
-extern "C" ARM int func_02098630(Struct_02097cac_2* arg0, Struct_02098630* arg1, int arg2, int arg3)
+// USA: AddGuestRecord_02098630
+extern "C" ARM int AddGuestRecord_02098630(Struct_02097cac_2* questersRest, Struct_02098630* guest, int isNewGuest, int isUpdatingLevel)
 {
-    if (!arg1->unknown_6f_2_)
+    if (!guest->unknown_6f_2_)
         return 0;
-    for (int var0 = 0; var0 < 30; var0++)
+    for (int i = 0; i < 30; i++)
     {
-        if (memcmp(arg0->unknown_0_[var0].unknown_14_, arg1->unknown_14_, 6) == 0)
+        if (memcmp(questersRest->unknown_0_[i].unknown_14_, guest->unknown_14_, 6) == 0)
             return 0;
     }
-    int var1 = func_02098a84(arg0);
-    if (arg2)
-        arg0->unknown_1b34_++;
-    arg0->unknown_1b38_ = 0;
-    Struct_02098630* var2 = arg0->unknown_0_;
-    for (int var3 = 0; var3 < 30; var3++, var2++)
+    int slotIndex = MakeRoomForGuest_02098a84(questersRest);
+    if (isNewGuest)
+        questersRest->unknown_1b34_++;
+    questersRest->unknown_1b38_ = 0;
+    Struct_02098630* storedGuest = questersRest->unknown_0_;
+    for (int i = 0; i < 30; i++, storedGuest++)
     {
-        if (var2->unknown_10_2_)
-            arg0->unknown_1b38_++;
+        if (storedGuest->unknown_10_2_)
+            questersRest->unknown_1b38_++;
     }
-    if (++arg0->unknown_1b38_ > 30)
-        arg0->unknown_1b38_ = 30;
-    Struct_02098630* var4 = &arg0->unknown_0_[var1];
-    func_02098834(var4, arg1);
-    var4->unknown_c_4_ = 2;
-    var4->unknown_10_0_ = 2;
-    var4->unknown_f_6_ = 1;
-    var4->unknown_10_2_ = arg0->unknown_1b34_;
-    Struct_02098630_2 var5;
-    if (GetCurrentDate_020cf0fc((int)&var5) == 0)
+    if (++questersRest->unknown_1b38_ > 30)
+        questersRest->unknown_1b38_ = 30;
+    Struct_02098630* addedGuest = &questersRest->unknown_0_[slotIndex];
+    CopyGuestRecord_02098834(addedGuest, guest);
+    addedGuest->unknown_c_4_ = 2;
+    addedGuest->unknown_10_0_ = 2;
+    addedGuest->unknown_f_6_ = 1;
+    addedGuest->unknown_10_2_ = questersRest->unknown_1b34_;
+    Struct_02098630_2 currentDate;
+    if (GetCurrentDate_020cf0fc((int)&currentDate) == 0)
     {
-        arg0->unknown_0_[var1].unknown_b_0_ = (unsigned char)var5.year_0_;
-        arg0->unknown_0_[var1].unknown_d_7_ = var5.month_4_;
-        arg0->unknown_0_[var1].unknown_e_3_ = var5.day_8_;
+        questersRest->unknown_0_[slotIndex].unknown_b_0_ = (unsigned char)currentDate.year_0_;
+        questersRest->unknown_0_[slotIndex].unknown_d_7_ = currentDate.month_4_;
+        questersRest->unknown_0_[slotIndex].unknown_e_3_ = currentDate.day_8_;
     }
-    if (arg3)
-        UpdateQuestersRestLevel_020989cc(arg0);
-    unsigned int var6 = var4->unknown_10_2_;
-    for (int var7 = 0; var7 < 3; var7++)
+    if (isUpdatingLevel)
+        UpdateQuestersRestLevel_020989cc(questersRest);
+    unsigned int guestNumber = addedGuest->unknown_10_2_;
+    for (int i = 0; i < 3; i++)
     {
-        if (arg0->keptGuestNumbers_1b68_[var7] == 0xffffffff)
+        if (questersRest->keptGuestNumbers_1b68_[i] == 0xffffffff)
         {
-            arg0->keptGuestNumbers_1b68_[var7] = var6;
-            arg0->keptGuestCount_1b74_++;
+            questersRest->keptGuestNumbers_1b68_[i] = guestNumber;
+            questersRest->keptGuestCount_1b74_++;
             break;
         }
     }

@@ -36,12 +36,12 @@ extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
 
 // USA: ApplyPoisonStatus_ov024_021e303c
-extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
+extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* actionData, int amount) {
     if (amount <= 0) return 0;
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
     if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->envenomSusceptibility_4d_ == 0) return 0;
-    if (action->isEnvenom_32_ > 0) {
+    if (actionData->isEnvenom_32_ > 0) {
         if (!CanBeEnvenomated_02088540((unsigned char*)target->currentStats_)) return 0;
     } else if (!CanBePoisoned_020885e0((Struct_020885e0*)target->currentStats_)) return 0;
     int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
@@ -49,12 +49,12 @@ extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
         int isPartyAttacker;
         if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
-        if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
-        else chance = (float)action->enemyHitChance_14_0_;
+        if (isPartyAttacker) chance = (float)actionData->minHitChance_14_7_;
+        else chance = (float)actionData->enemyHitChance_14_0_;
         chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->envenomSusceptibility_4d_ / 100.0f;
     }
     int isEnvenom = 0;
-    if (action->isEnvenom_32_ > 0) isEnvenom = 1;
+    if (actionData->isEnvenom_32_ > 0) isEnvenom = 1;
     if ((float)roll >= chance) return 0;
     int messageId = SelectPoisonMessage_ov024_021e939c((Struct_ov024_021dbaf4_4*)actionRunner, targetIndex, isEnvenom, 1);
     Struct_ov024_021e2bd0_6 resultFlags;

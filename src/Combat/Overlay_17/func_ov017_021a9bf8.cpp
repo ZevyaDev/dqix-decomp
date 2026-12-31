@@ -20,7 +20,7 @@ struct Struct_02011818 {
     unsigned char legacyBossLevel_2_;
     char unknown_3_;
     unsigned short seedOrMinTurns_4_;
-    unsigned char unknown_6_;
+    unsigned char isLegacyBossGift_6_;
     signed char discoveredBy_7_;
     char unknown_8_[0xb];
     signed char clearedBy_13_;
@@ -81,7 +81,7 @@ extern "C" int GetMessageChoice_020457e0(char*);
 extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
 extern "C" void ClearPendingMapName_02011ab8(char*);
 extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, const char*);
-extern "C" void func_ov017_021a9ff0(int);
+extern "C" void QueueTreasureMapMenu_ov017_021a9ff0(int);
 extern "C" void* func_0205ec34();
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
@@ -177,13 +177,13 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
             VectorizedMemset(&mapRequest, 0, 0x28);
             mapRequest.discoveredBy_7_ = 0;
             mapRequest.clearedBy_13_ = 0;
-            mapRequest.unknown_6_ = 0;
+            mapRequest.isLegacyBossGift_6_ = 0;
             mapRequest.location_20_ = -1;
             mapRequest.mapType_0_ = task->mapType_26d_;
             mapRequest.qualityOrLegacyBossID_1_ = task->qualityOrLegacyBossID_26e_;
             mapRequest.legacyBossLevel_2_ = task->seedOrLegacyBossLevel_270_;
             mapRequest.seedOrMinTurns_4_ = task->seedOrLegacyBossLevel_270_;
-            mapRequest.unknown_6_ = 0;
+            mapRequest.isLegacyBossGift_6_ = 0;
             mapRequest.location_20_ = task->mapMetadata_a_.Location;
             SetTreasureMapRequest_02011818(gameState, &mapRequest);
             ClearPendingMapName_02011ab8((char*)gameState);
@@ -195,7 +195,7 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
 #else
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, task->mapName_1ec_);
 #endif
-            func_ov017_021a9ff0(0);
+            QueueTreasureMapMenu_ov017_021a9ff0(0);
             task->step_8_ = 5;
         }
     } else if (task->step_8_ == 4) {

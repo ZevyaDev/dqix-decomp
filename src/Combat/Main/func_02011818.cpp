@@ -7,7 +7,7 @@ struct Struct_02011818 {
     unsigned char legacyBossLevel_2_;
     char unknown_3_;
     unsigned short seedOrMinTurns_4_;
-    unsigned char unknown_6_;
+    unsigned char isLegacyBossGift_6_;
     signed char discoveredBy_7_;
     char unknown_8_[0xb];
     signed char clearedBy_13_;
@@ -28,7 +28,7 @@ enum { Enum_02011818_0 = 0, Enum_02011818_0_2 = 0 };
 extern "C" ARM void SetTreasureMapRequest_02011818(void* gameState, struct Struct_02011818* mapRequest) {
     unsigned char* gameStateBytes = (unsigned char*)gameState;
     gameStateBytes[0x646c - Enum_02011818_0] = 1;
-    gameStateBytes[0x646d - Enum_02011818_0] = mapRequest->unknown_6_;
+    gameStateBytes[0x646d - Enum_02011818_0] = mapRequest->isLegacyBossGift_6_;
     gameStateBytes[0x6470 - Enum_02011818_0] = mapRequest->mapType_0_;
     if (mapRequest->mapType_0_ == 1) {
         gameStateBytes[0x6471 - Enum_02011818_0] = mapRequest->qualityOrLegacyBossID_1_;

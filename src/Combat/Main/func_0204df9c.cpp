@@ -14,7 +14,7 @@ struct Struct_0204df9c_2 {
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
-extern "C" void func_0205b36c(void* arg0, short arg1, int arg2, int arg3, unsigned char arg4, unsigned char arg5);
+extern "C" void DrawCanvasGlyph_0205b36c(void* canvas, short glyph, int x, int y, unsigned char colorOrFontSize, unsigned char fontOrColor);
 
 // USA: DrawTextWindowGlyph_0204df9c
 extern "C" ARM void DrawTextWindowGlyph_0204df9c(Struct_0204df9c_2* textWindow, short glyph, int x, int y, unsigned char color, unsigned char fontSize) {
@@ -31,5 +31,5 @@ extern "C" ARM void DrawTextWindowGlyph_0204df9c(Struct_0204df9c_2* textWindow, 
     InitCanvas_0205b20c(&canvas);
     SetCanvasCharacterData_0205b220(&canvas, textWindow->pCharacterData_8_);
     SetCanvasRects_0205b228(&canvas, (int)&rect, 1);
-    func_0205b36c(&canvas, glyph, x, y, color, fontSize);
+    DrawCanvasGlyph_0205b36c(&canvas, glyph, x, y, color, fontSize);
 }

@@ -44,7 +44,7 @@ struct Struct_ov015_0218c03c_2
 
 struct Struct_ov015_02190e88
 {
-    Struct_ov015_0218c03c_2* unknown_0_;
+    Struct_ov015_0218c03c_2* pModel_0_;
     Struct_ov015_02190e88* pNext_4_;
 };
 
@@ -73,158 +73,158 @@ extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* i
 extern "C" Struct_ov005_021556e4* FindItemWithSameGraphicNumbers_020deda4(int itemTable, int fileNameLetter, Struct_020deda4* item);
 extern "C" void func_ov015_0219005c(Struct_ov015_0219005c* arg0, short arg1, short arg2);
 
-// USA: func_ov015_02192158
-extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
+// USA: ApplyViewerCharacterEntry_ov015_02192158
+extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190acc* scene, int entryIndex)
 {
-    if (arg0->unknown_30_ == NULL)
+    if (scene->unknown_30_ == NULL)
         return;
-    int var0 = arg1;
-    int var1;
-    int var2;
-    Struct_ov015_0218b828_3* var3 = FindViewerMenuEntry_ov015_02193160(arg0, arg0->unknown_1a4_, &var0);
-    var1 = 0;
-    var2 = 0;
-    switch (arg0->unknown_1a4_)
+    int foundEntryIndex = entryIndex;
+    int isForAllModels;
+    int itemSlot;
+    Struct_ov015_0218b828_3* menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->unknown_1a4_, &foundEntryIndex);
+    isForAllModels = 0;
+    itemSlot = 0;
+    switch (scene->unknown_1a4_)
     {
     case 15:
-        func_ov015_0218ffa8((Struct_ov015_0218ffa8*)arg0->unknown_30_, (unsigned char)var3->entryId_8_);
+        func_ov015_0218ffa8((Struct_ov015_0218ffa8*)scene->unknown_30_, (unsigned char)menuEntry->entryId_8_);
         break;
     case 17:
-        var2 = 2;
-        var1 = 1;
+        itemSlot = 2;
+        isForAllModels = 1;
         break;
     case 18:
-        var1 = 1;
+        isForAllModels = 1;
         break;
     case 19:
-        var1 = 1;
+        isForAllModels = 1;
         break;
     case 21:
-        var1 = 1;
+        isForAllModels = 1;
         break;
     case 25:
-        var2 = 1;
-        var1 = 1;
+        itemSlot = 1;
+        isForAllModels = 1;
         break;
     case 27:
-        var2 = 8;
-        var1 = 1;
+        itemSlot = 8;
+        isForAllModels = 1;
         break;
     case 28:
-        var2 = 9;
-        var1 = 1;
+        itemSlot = 9;
+        isForAllModels = 1;
         break;
     case 22:
-        var2 = 7;
-        var1 = 1;
+        itemSlot = 7;
+        isForAllModels = 1;
         break;
     case 20:
-        var2 = 3;
-        var1 = 1;
+        itemSlot = 3;
+        isForAllModels = 1;
         break;
     case 24:
-        var2 = 5;
-        var1 = 1;
+        itemSlot = 5;
+        isForAllModels = 1;
         break;
     case 26:
-        var2 = 6;
-        var1 = 1;
+        itemSlot = 6;
+        isForAllModels = 1;
         break;
     case 23:
-        var1 = 1;
+        isForAllModels = 1;
         break;
     case 16:
-        var1 = 1;
+        isForAllModels = 1;
         break;
     case 30:
     case 31:
     case 32:
-        LoadViewerModelMotion_ov015_0218f308(arg0->unknown_30_, var3->pFileName_4_);
-        arg0->unknown_194_ = 1;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
-        arg0->unknown_30_->motionEntryIndex_38_ = 0;
-        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
+        LoadViewerModelMotion_ov015_0218f308(scene->unknown_30_, menuEntry->pFileName_4_);
+        scene->unknown_194_ = 1;
+        BuildViewerMenu_ov015_02192700(scene, 0);
+        scene->unknown_30_->motionEntryIndex_38_ = 0;
+        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)scene->unknown_30_);
         break;
     }
-    if (!var1)
+    if (!isForAllModels)
         return;
-    for (Struct_ov015_02190e88* var4 = arg0->unknown_2c_; var4 != NULL; var4 = var4->pNext_4_)
+    for (Struct_ov015_02190e88* modelNode = scene->unknown_2c_; modelNode != NULL; modelNode = modelNode->pNext_4_)
     {
-        if (arg0->unknown_1a4_ == 18)
+        if (scene->unknown_1a4_ == 18)
         {
-            func_ov015_0218ffd0((Struct_ov015_0218ffd0*)var4->unknown_0_, (unsigned char)var3->entryId_8_);
+            func_ov015_0218ffd0((Struct_ov015_0218ffd0*)modelNode->pModel_0_, (unsigned char)menuEntry->entryId_8_);
         }
-        else if (arg0->unknown_1a4_ == 19)
+        else if (scene->unknown_1a4_ == 19)
         {
-            func_ov015_0218fff8((Struct_ov015_0218fff8*)var4->unknown_0_, (unsigned char)var3->entryId_8_);
+            func_ov015_0218fff8((Struct_ov015_0218fff8*)modelNode->pModel_0_, (unsigned char)menuEntry->entryId_8_);
         }
-        else if (arg0->unknown_1a4_ == 21)
+        else if (scene->unknown_1a4_ == 21)
         {
-            func_ov015_02190020((Struct_ov015_02190020*)var4->unknown_0_, var3->entryId_8_);
+            func_ov015_02190020((Struct_ov015_02190020*)modelNode->pModel_0_, menuEntry->entryId_8_);
         }
-        else if (arg0->unknown_1a4_ == 20)
+        else if (scene->unknown_1a4_ == 20)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 4, var3->entryId_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 4, menuEntry->entryId_8_);
         }
-        else if (arg0->unknown_1a4_ == 23)
+        else if (scene->unknown_1a4_ == 23)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
-            Struct_ov005_021556e4* var5 = FindItemWithSameGraphicNumbers_020deda4((int)&arg0->unknown_4c_, 0x61,
-                (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_4c_, (short)var4->unknown_0_->pItemIds_20_[0]));
-            if (var5 != NULL)
-                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 5, var5->itemId_18_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
+            Struct_ov005_021556e4* armItem = FindItemWithSameGraphicNumbers_020deda4((int)&scene->unknown_4c_, 0x61,
+                (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&scene->unknown_4c_, (short)modelNode->pModel_0_->pItemIds_20_[0]));
+            if (armItem != NULL)
+                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, armItem->itemId_18_);
             else
-                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 5, 0x36b0);
+                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, 0x36b0);
         }
-        else if (arg0->unknown_1a4_ == 16)
+        else if (scene->unknown_1a4_ == 16)
         {
-            if (arg0->unknown_30_->gender_3b_ == 0)
+            if (scene->unknown_30_->gender_3b_ == 0)
             {
-                switch (var3->entryId_8_)
+                switch (menuEntry->entryId_8_)
                 {
                 case 0:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xeb8, 0x109f);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x109f);
                     break;
                 case 1:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xe35, 0x1028);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe35, 0x1028);
                     break;
                 case 2:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xf0a, 0xfae);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf0a, 0xfae);
                     break;
                 case 3:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0x1024, 0xf33);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
                     break;
                 case 4:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xf1e, 0xeb4);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf1e, 0xeb4);
                     break;
                 }
             }
             else
             {
-                switch (var3->entryId_8_)
+                switch (menuEntry->entryId_8_)
                 {
                 case 0:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xeb8, 0x1051);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x1051);
                     break;
                 case 1:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xe39, 0xffb);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe39, 0xffb);
                     break;
                 case 2:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xee1, 0xf85);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xee1, 0xf85);
                     break;
                 case 3:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0x1024, 0xf33);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
                     break;
                 case 4:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)var4->unknown_0_, 0xeb8, 0xeb4);
+                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0xeb4);
                     break;
                 }
             }
         }
         else
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->entryId_8_);
+            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
         }
     }
 }

@@ -12,7 +12,7 @@
 
 struct BGLayer_02020cb8;
 
-extern "C" ARM void func_0202445c(void* arg0);
+extern "C" ARM void CenterMapOnLeader_0202445c(void* subScreenDisplay);
 
 // USA: ResetSubScreenDisplay_02020720
 extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDisplay) {
@@ -28,7 +28,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     int initialTile = 0x1000 - 0x1400;
     subScreenDisplay->leaderColumn_3c_ = initialTile;
     subScreenDisplay->unknown_40_ = initialTile;
-    subScreenDisplay->floorMapScreen_6c_ = 0;
+    subScreenDisplay->pFloorMapScreen_6c_ = 0;
     subScreenDisplay->floorMapFirstTile_70_ = 0;
     subScreenDisplay->fillByte_74_ = 0;
     subScreenDisplay->scrollMode_14_ = 1;
@@ -57,7 +57,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     subScreenDisplay->minTurns_766_ = 0;
     subScreenDisplay->hasTreasureMapImage_768_ = 1;
 
-    func_0202445c(subScreenDisplay);
+    CenterMapOnLeader_0202445c(subScreenDisplay);
 
     subScreenDisplay->blinkTimer_9bc_ = 0;
     subScreenDisplay->isBlinkPhase_9c0_ = 0;

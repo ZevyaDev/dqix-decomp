@@ -5,7 +5,7 @@ struct Struct_0208660c_2;
 extern "C" void func_020a0948(struct Struct_0208660c_2* arg0);
 
 struct Struct_0208660c;
-extern "C" void func_020a093c(struct Struct_0208660c* arg0, int arg1, int arg2, short arg3);
+extern "C" void InitItemBag_020a093c(struct Struct_0208660c* bag, int itemIds, int counts, short slotCount);
 
 extern "C" void InitEquipmentBag_0207c258(void* bag);
 extern "C" void InitPattyMember_02086404(void* pattyMember);
@@ -15,14 +15,14 @@ extern "C" ARM void InitParty_0208660c(char* party) {
     memset(party + 0xc, -1, 0x130);
     memset(party + 0x13c, 0, 0x98);
     func_020a0948((struct Struct_0208660c_2*)(party + 0));
-    func_020a093c((struct Struct_0208660c*)(party + 0), (int)(party + 0xc), (int)(party + 0x13c), 0x98);
+    InitItemBag_020a093c((struct Struct_0208660c*)(party + 0), (int)(party + 0xc), (int)(party + 0x13c), 0x98);
 
     InitEquipmentBag_0207c258(party + 0x1d4);
 
     memset(party + 0xe10, -1, 0xbc);
     memset(party + 0x2cc + 0xc00, 0, 0x5e);
     func_020a0948((struct Struct_0208660c_2*)(party + 0x204 + 0xc00));
-    func_020a093c((struct Struct_0208660c*)(party + 0x204 + 0xc00), (int)(party + 0xe10), (int)(party + 0x2cc + 0xc00), 0x5e);
+    InitItemBag_020a093c((struct Struct_0208660c*)(party + 0x204 + 0xc00), (int)(party + 0xe10), (int)(party + 0x2cc + 0xc00), 0x5e);
 
     *(int*)(party + 0xf68) = 0;
     *(int*)(party + 0xf6c) = 0;

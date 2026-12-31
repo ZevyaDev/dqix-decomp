@@ -98,7 +98,7 @@ extern "C" void PlaceCombatantOnCell_02048cf0(GameObject* combatant, int isCurre
 extern "C" void StartActorTargetCamera_ov000_0216e678(void* camera, int actorIndex, int targetIndex, int isSnapSkipped, int isOrbitRandomized);
 extern "C" void UpdateBattleCamera_ov000_0216d464(void* camera);
 extern "C" void StartCombatantPathMovement_02048e2c(GameObject* combatant);
-extern "C" void func_ov025_021dc220(void* arg0);
+extern "C" void PrepareActionActors_ov025_021dc220(void* battleScene);
 extern "C" void func_ov025_021eb7fc(void* arg0);
 
 #if defined(jpn)
@@ -273,10 +273,10 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         if (hasActorPath) {
             battleScene->step_eac_ = 2;
         } else {
-            func_ov025_021dc220(battleScene);
+            PrepareActionActors_ov025_021dc220(battleScene);
         }
     } else {
-        func_ov025_021dc220(battleScene);
+        PrepareActionActors_ov025_021dc220(battleScene);
     }
     if (isCameraFramed) {
         func_ov025_021eb7fc(&battleScene->pBACTEntry_2a8_);

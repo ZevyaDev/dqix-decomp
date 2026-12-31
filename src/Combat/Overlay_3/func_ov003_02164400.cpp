@@ -42,7 +42,7 @@ extern "C" void* func_020d6c00(void);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void* func_0202ae18(void);
 
-extern "C" void func_ov003_021612c0(void* arg0);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(void* pattyMenu);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(void* pattyMenu);
 extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(void* pattyMenu);
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
     messageIds = (short*)(menu + HI(0x484));
 
     if (step == 0) {
-        func_ov003_021612c0(menu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(menu);
         menu[HI(0x4a4)] = 1;
         return;
     }
@@ -157,7 +157,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 3) {
-        func_ov003_021612c0(menu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(menu);
         menu[HI(0x4a4)] = 4;
         return;
     }
@@ -384,7 +384,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 9) {
-        func_ov003_021612c0(menu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(menu);
         menu[HI(0x4a4)] = 0xa;
         return;
     }
@@ -488,16 +488,16 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
     if (step == 0xf) {
         char* resourcesBase = (char*)GetGameResources() + 0x3000;
         void* node = *(void**)(resourcesBase + REGIONAL_OFFSET(0x90c, 0xb2c));
-        signed char status = *((signed char*)node + 0xf);
-        if (status == 1) {
+        signed char joinResult = *((signed char*)node + 0xf);
+        if (joinResult == 1) {
             CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x11);
             menu[HI(0x4a4)] = 0x11;
-        } else if (status == -1) {
+        } else if (joinResult == -1) {
             CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
             *(short*)(menu + HI(0x47a)) = 0;
             menu[HI(0x4a4)] = 5;
             func_ov003_02160344(menu);
-        } else if (status == 0) {
+        } else if (joinResult == 0) {
             CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
             messageIds[0] = 0x37;
             *(short*)(menu + HI(0x47a)) = 0;

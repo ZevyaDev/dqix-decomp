@@ -4,24 +4,24 @@ struct Struct_020236dc;
 struct Struct_02024d48 {
     unsigned char unknown_0_[0x11];
     unsigned char unknown_11_;
-    unsigned char unknown_12_;
+    unsigned char isInProtagonistZone_12_;
 };
 
-// USA: func_02024d48
-extern "C" ARM int func_02024d48(Struct_020236dc* arg0, int arg1) {
-    struct Struct_02024d48* var0 = (struct Struct_02024d48*)arg0;
-    int var1 = 1;
-    int var2 = 1;
-    unsigned char var3 = var0->unknown_12_;
-    if (var3 != 0) {
-        if (var3 == 0 || var0->unknown_11_ != 0) {
-            var2 = 0;
+// USA: IsMarkerShownInBlinkPhase_02024d48
+extern "C" ARM int IsMarkerShownInBlinkPhase_02024d48(Struct_020236dc* marker, int isBlinkPhase) {
+    struct Struct_02024d48* markerView = (struct Struct_02024d48*)marker;
+    int isShown = 1;
+    int isOutsideNearbyBattle = 1;
+    unsigned char isInProtagonistZone = markerView->isInProtagonistZone_12_;
+    if (isInProtagonistZone != 0) {
+        if (isInProtagonistZone == 0 || markerView->unknown_11_ != 0) {
+            isOutsideNearbyBattle = 0;
         }
     }
-    if (var2 == 0) {
-        if (var3 == 0 || arg1 != 0) {
-            var1 = 0;
+    if (isOutsideNearbyBattle == 0) {
+        if (isInProtagonistZone == 0 || isBlinkPhase != 0) {
+            isShown = 0;
         }
     }
-    return var1;
+    return isShown;
 }

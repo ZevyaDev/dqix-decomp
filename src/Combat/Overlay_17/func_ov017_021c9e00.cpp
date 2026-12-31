@@ -25,7 +25,7 @@ struct Struct_ov017_021c9e00 {
 struct Struct_ov017_021c9e00_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c9e00 payload_4_;
+    struct Struct_ov017_021c9e00 body_4_;
 };
 
 // USA: QueuePartyMemberStatusPacket_ov017_021c9e00
@@ -44,7 +44,7 @@ extern "C" ARM void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex,
     }
 
     struct Struct_ov017_021c9e00_2 var4;
-    struct Struct_ov017_021c9e00* var5 = &var4.payload_4_;
+    struct Struct_ov017_021c9e00* var5 = &var4.body_4_;
     var4.kind_0_ = 4;
     var5->memberIndex_0_0_ = memberIndex;
     var5->currHP_2_ = *(unsigned short*)(*(char**)((char*)var3 + 0x130) + 4);

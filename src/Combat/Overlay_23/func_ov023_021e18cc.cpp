@@ -7,7 +7,7 @@ struct Struct_021e12cc {
     unsigned short typeSortIndex_a_;
     unsigned short nameSortIndex_c_;
     unsigned char unknown_e_0_ : 1;
-    unsigned char unknown_e_1_ : 1;
+    unsigned char isCollected_e_1_ : 1;
     unsigned char category_e_2_ : 6;
     unsigned char subcategory_f_;
 };
@@ -33,7 +33,7 @@ extern "C" ARM struct Struct_021e12cc* func_ov023_021e18cc(struct Struct_ov023_0
         if (var0 < var1->typeSortIndex_a_) {
             continue;
         }
-        if (arg4 != 0 && !var1->unknown_e_1_) {
+        if (arg4 != 0 && !var1->isCollected_e_1_) {
             continue;
         }
         if (arg1 == 0) {

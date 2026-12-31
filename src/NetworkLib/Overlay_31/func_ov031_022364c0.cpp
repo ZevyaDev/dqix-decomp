@@ -7,7 +7,7 @@
 
 
 extern "C" void func_020ca390(int, void*, unsigned int);
-extern "C" void func_ov031_0221bfe8(void*);
+extern "C" void GenerateWifiCredentials_ov031_0221bfe8(void*);
 extern "C" void* PackWifiCredentials_ov031_0221b8e4(void*);
 extern "C" void UpdateAndWriteConnectionSettings_ov031_02236570(int);
 
@@ -24,7 +24,7 @@ extern "C" ARM void EraseWifiConfiguration_ov031_022364c0() {
         connectionIndex++;
     } while (connectionIndex < 3);
     unsigned char credentials[20];
-    func_ov031_0221bfe8(credentials);
+    GenerateWifiCredentials_ov031_0221bfe8(credentials);
     void* packedCredentials = PackWifiCredentials_ov031_0221b8e4(credentials);
     unsigned int entryOffset;
     int credentialsCopyIndex = 0;

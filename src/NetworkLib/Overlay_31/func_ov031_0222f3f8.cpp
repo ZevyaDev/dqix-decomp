@@ -8,7 +8,7 @@ struct Struct_ov031_02290ca0_6 {
 extern struct Struct_ov031_02290ca0_6 gConnectionSettingsPage_ov031_02290ca0;
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void SetAutoDNSAddress_ov031_02235c98(unsigned char);
-extern "C" void func_ov031_0222f9ec(void);
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec(void);
 
 // USA: func_ov031_0222f3f8
 extern "C" ARM void func_ov031_0222f3f8(unsigned char arg0) {
@@ -16,5 +16,5 @@ extern "C" ARM void func_ov031_0222f3f8(unsigned char arg0) {
 	if ((unsigned char)var0[0xf6] == arg0) return;
 	gConnectionSettingsPage_ov031_02290ca0.pWork_8_[0x43] = arg0;
 	SetAutoDNSAddress_ov031_02235c98(arg0);
-	func_ov031_0222f9ec();
+	DrawConnectionSettingsRows_ov031_0222f9ec();
 }

@@ -95,7 +95,7 @@ struct Struct_ov006_02154614 {
     short ingredientId_12b8_;
     signed char itemCategory_12ba_;
     unsigned char ingredientCount_12bb_;
-    unsigned char unknown_12bc_;
+    unsigned char alchemiracleEffectStep_12bc_;
     unsigned char unknown_12bd_;
 };
 
@@ -128,17 +128,17 @@ extern char data_ov006_02160092[];
 // USA: func_ov006_02156d70
 extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
     UpdateEffectLoader_020dbdc0(&arg0->unknown_12a0_);
-    if (arg0->unknown_12a0_.isPlaying_14_ == 0 && arg0->unknown_12bc_ != 0) {
+    if (arg0->unknown_12a0_.isPlaying_14_ == 0 && arg0->alchemiracleEffectStep_12bc_ != 0) {
         Struct_ov006_02156d70_2 var0;
         InitEffectParams_02078484((EffectParams_02078398_2*)&var0);
         var0.flags_11_ &= ~4;
         var0.startDelay_12_ = 0;
-        if (arg0->unknown_12bc_ == 1 || arg0->unknown_12bc_ == 2) {
+        if (arg0->alchemiracleEffectStep_12bc_ == 1 || arg0->alchemiracleEffectStep_12bc_ == 2) {
             strcpy(var0.unknown_0_, data_ov006_02160089);
-            arg0->unknown_12bc_ = 2;
+            arg0->alchemiracleEffectStep_12bc_ = 2;
         } else {
             strcpy(var0.unknown_0_, data_ov006_02160092);
-            arg0->unknown_12bc_ = 0;
+            arg0->alchemiracleEffectStep_12bc_ = 0;
         }
         var0.scale_44_.unknown_0_ = 0x10a;
         var0.scale_44_.unknown_4_ = 0x10a;

@@ -3,17 +3,17 @@
 struct Struct_0201edf0 { unsigned int unknown_0_[3]; };
 
 struct Struct_0201edf0_2 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
-    unsigned short unknown_6_;
-    struct Struct_0201edf0 unknown_8_;
-    unsigned short unknown_14_;
-    unsigned short unknown_16_;
-    unsigned short unknown_18_;
-    unsigned short unknown_1a_;
-    unsigned short unknown_1c_;
-    unsigned short unknown_1e_;
+    short id_0_;
+    short resourceId_2_;
+    short parentId_4_;
+    unsigned short visibilityFlags_6_;
+    struct Struct_0201edf0 position_8_;
+    unsigned short rotationX_14_;
+    unsigned short rotation_16_;
+    unsigned short rotationZ_18_;
+    unsigned short scaleX_1a_;
+    unsigned short scaleY_1c_;
+    unsigned short scaleZ_1e_;
 };
 
 struct Struct_0201f214 {
@@ -23,24 +23,24 @@ struct Struct_0201f214 {
     int entryCapacity_14_;
 };
 
-// USA: func_0201f214
-extern "C" ARM void func_0201f214(struct Struct_0201f214* arg0, struct Struct_0201edf0_2* arg1) {
-    int var0 = arg0->entryCount_10_;
-    struct Struct_0201edf0_2* var1;
-    if (arg0->entryCapacity_14_ <= var0) {
+// USA: AddBMDJEntryRecord_0201f214
+extern "C" ARM void AddBMDJEntryRecord_0201f214(struct Struct_0201f214* bmdjData, struct Struct_0201edf0_2* record) {
+    int recordIndex = bmdjData->entryCount_10_;
+    struct Struct_0201edf0_2* addedRecord;
+    if (bmdjData->entryCapacity_14_ <= recordIndex) {
         return;
     }
-    arg0->entryCount_10_ = var0 + 1;
-    var1 = &arg0->pRecords_c_[var0];
-    var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_2_ = arg1->unknown_2_;
-    var1->unknown_4_ = arg1->unknown_4_;
-    var1->unknown_6_ = arg1->unknown_6_;
-    var1->unknown_8_ = arg1->unknown_8_;
-    var1->unknown_14_ = arg1->unknown_14_;
-    var1->unknown_16_ = arg1->unknown_16_;
-    var1->unknown_18_ = arg1->unknown_18_;
-    var1->unknown_1a_ = arg1->unknown_1a_;
-    var1->unknown_1c_ = arg1->unknown_1c_;
-    var1->unknown_1e_ = arg1->unknown_1e_;
+    bmdjData->entryCount_10_ = recordIndex + 1;
+    addedRecord = &bmdjData->pRecords_c_[recordIndex];
+    addedRecord->id_0_ = record->id_0_;
+    addedRecord->resourceId_2_ = record->resourceId_2_;
+    addedRecord->parentId_4_ = record->parentId_4_;
+    addedRecord->visibilityFlags_6_ = record->visibilityFlags_6_;
+    addedRecord->position_8_ = record->position_8_;
+    addedRecord->rotationX_14_ = record->rotationX_14_;
+    addedRecord->rotation_16_ = record->rotation_16_;
+    addedRecord->rotationZ_18_ = record->rotationZ_18_;
+    addedRecord->scaleX_1a_ = record->scaleX_1a_;
+    addedRecord->scaleY_1c_ = record->scaleY_1c_;
+    addedRecord->scaleZ_1e_ = record->scaleZ_1e_;
 }

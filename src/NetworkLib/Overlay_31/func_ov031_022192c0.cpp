@@ -75,7 +75,7 @@ extern "C" int FillLoginInfo_ov031_022175dc(void* loginInfo);
 extern "C" int AddLoginInfoToRequest_ov031_022178b4(Struct_ov031_022192c0_3* request, void* loginInfo, int isSSIDIncluded);
 extern "C" int AddFormFieldToRequest_ov031_02218604(Struct_ov031_022192c0_3* request, const char* fieldKey, const char* fieldValue, int valueLength);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(Struct_ov031_022192c0* credentials);
-extern "C" int func_ov031_022167c8(Struct_ov031_0224e640* arg0, Struct_ov031_022192c0_3* arg1);
+extern "C" int CreateAndStartAccountRequest_ov031_022167c8(Struct_ov031_0224e640* accountParameters, Struct_ov031_022192c0_3* request);
 extern "C" void func_ov031_02216a84();
 extern "C" int func_ov031_02216ab4();
 extern "C" void func_ov031_02216b00(int* arg0);
@@ -231,7 +231,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
             gConnectionTestAccountParameters_ov031_0224e640.gsbrcd_34_ = 0;
             gConnectionTestAccountParameters_ov031_0224e640.pAllocate_40_ = G.pTestState_0_->pAllocate_1108_;
             gConnectionTestAccountParameters_ov031_0224e640.pFree_44_ = G.pTestState_0_->pFree_110c_;
-            if (func_ov031_022167c8(&gConnectionTestAccountParameters_ov031_0224e640, G.pRequest_14_) != 0) {
+            if (CreateAndStartAccountRequest_ov031_022167c8(&gConnectionTestAccountParameters_ov031_0224e640, G.pRequest_14_) != 0) {
                 func_ov031_0221a1d4(5);
                 goto done;
             }

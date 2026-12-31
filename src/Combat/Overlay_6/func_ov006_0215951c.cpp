@@ -16,15 +16,15 @@ struct Struct_ov006_0215951c {
     unsigned char pageCount_389_;
 };
 
-// USA: func_ov006_0215951c
-extern "C" ARM void func_ov006_0215951c(struct Struct_ov006_0215951c* arg0) {
-    int var0;
-    short var1;
-    arg0->page_388_ = 0;
-    var1 = arg0->categoryTextId_362_ - 0x5b;
-    var0 = (arg0->pEntryCounts_50_[var1] + 7) / 8;
-    arg0->pageCount_389_ = var0;
-    if ((var0 & 0xff) == 0) {
-        arg0->pageCount_389_ = 1;
+// USA: ResetIngredientListPages_ov006_0215951c
+extern "C" ARM void ResetIngredientListPages_ov006_0215951c(struct Struct_ov006_0215951c* menu) {
+    int pageCount;
+    short category;
+    menu->page_388_ = 0;
+    category = menu->categoryTextId_362_ - 0x5b;
+    pageCount = (menu->pEntryCounts_50_[category] + 7) / 8;
+    menu->pageCount_389_ = pageCount;
+    if ((pageCount & 0xff) == 0) {
+        menu->pageCount_389_ = 1;
     }
 }

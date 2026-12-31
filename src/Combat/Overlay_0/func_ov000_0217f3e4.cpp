@@ -11,7 +11,7 @@
 #endif
 
 struct Struct_0205dd08;
-extern "C" int func_0205dd08(struct Struct_0205dd08* arg0);
+extern "C" int GetTouchedTextWindowPageStep_0205dd08(struct Struct_0205dd08* windowManager);
 struct MenuCursor_0205c4a8;
 extern "C" void ChangeMenuCursorPage_0205c4a8(struct MenuCursor_0205c4a8* cursor, int pageStep);
 struct MenuCursor_0205bb84;
@@ -48,7 +48,7 @@ struct Struct_ov000_0217f3e4 {
 
 // USA: func_ov000_0217f3e4
 extern "C" ARM int func_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* arg0) {
-    int var0 = func_0205dd08((struct Struct_0205dd08*)&arg0->windowManager_188_);
+    int var0 = GetTouchedTextWindowPageStep_0205dd08((struct Struct_0205dd08*)&arg0->windowManager_188_);
     if (var0 == 0) {
         return 0;
     }

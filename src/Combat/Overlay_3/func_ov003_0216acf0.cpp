@@ -21,10 +21,10 @@ struct TextWindow_0205d0e0;
 extern "C" TextWindow_0205d0e0* GetCursorTextWindow_0205d8c4(TextWindowManager_0205d81c*);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2;
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 
 // USA: func_ov003_0216acf0
@@ -44,20 +44,20 @@ extern "C" ARM void func_ov003_0216acf0(char* arg0) {
     short var5 = (short)(var3 + (short)(var1 << 3));
     short var6 = (short)(var4 + (short)(var2 << 3));
 
-    SpriteAnimationList_0205a254* var7 = *(SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
+    SpriteList_0205a254* var7 = *(SpriteList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
     ((OBJSpriteSet::List*)(var7))->PlaySpriteAnimation(0);
 
-    var7 = *(SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
+    var7 = *(SpriteList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
     SpriteAnimation_0205a254_2* var8 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var7))->GetSprite(0));
     if (var8 != NULL) {
         *(unsigned char*)((char*)var8 + 0x15) |= 8;
     }
 
-    var7 = *(SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
+    var7 = *(SpriteList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
     int var9 = *(int*)(arg0 + Enum_ov003_0216acf0_1244);
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var7))->UpdateAll(var9);
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)var7))->UpdateAll(var9);
 
-    var7 = *(SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
+    var7 = *(SpriteList_0205a254**)(arg0 + Enum_ov003_0216acf0_1240);
     var8 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var7))->GetSprite(0));
     if (var8 != NULL) {
         *(short*)((char*)var8 + 0x4) = (short)(var5 - 8);

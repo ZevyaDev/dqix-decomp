@@ -6,11 +6,11 @@ struct Struct_ov028_021d977c {
     class SafeAllocator allocator_44_;
 };
 
-extern "C" ARM void func_ov028_021d9494(struct Struct_ov028_021d977c* arg0);
+extern "C" ARM void ResetStaffRollPlayerAndTiming_ov028_021d9494(struct Struct_ov028_021d977c* staffRollPlayer);
 
 // USA: func_ov028_021d977c
 extern "C" ARM struct Struct_ov028_021d977c* func_ov028_021d977c(struct Struct_ov028_021d977c* arg0) {
     arg0->allocator_44_.ResetAllocatorPointer();
-    func_ov028_021d9494(arg0);
+    ResetStaffRollPlayerAndTiming_ov028_021d9494(arg0);
     return arg0;
 }

@@ -3,7 +3,7 @@
 #include "Graphics/BGLayer.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct SpriteAnimationList_02043368;
+struct SpriteList_02043368;
 
 struct BGLayer_02020cb8;
 
@@ -15,7 +15,7 @@ extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 
 #if defined(jpn)
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 #define BLOCK60_SIZE 0x190
 #define BLOCKD4_SIZE 0x48
 #else
@@ -40,12 +40,12 @@ extern "C" ARM void AllocateGuestListBuffers_ov003_0216e02c(char* guestList, Saf
 #if defined(jpn)
     for (int i = 0; i < 10; i++) {
         int metatileOffset = i * 0x28;
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(*(char**)(guestList + 0x60) + metatileOffset)))->Reset();
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(*(char**)(guestList + 0x60) + metatileOffset)))->Reset();
         *(*(char**)(guestList + 0x60) + metatileOffset + 0x26) = 1;
     }
 #endif
 
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)*(void**)(guestList + 0x64)))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)*(void**)(guestList + 0x64)))->Reset();
 
     void* heapMemory = (*(SafeAllocator**)(guestList + 0xd0))->Allocate(0x400);
     ((SafeAllocator*)(guestList + 0xbc))->CreateTypeA(heapMemory, 0x400);

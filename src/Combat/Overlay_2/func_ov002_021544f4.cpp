@@ -14,7 +14,7 @@ extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex)
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
-extern "C" void func_ov002_02153e90(char *arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(char *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
 extern "C" int RollFieldRestoreAmount_ov002_021538e4(char *actionContext, char *actionData, void *damageData, int casterIndex);
 extern "C" int func_ov002_02154944(char *arg0, int arg1, int arg2, unsigned char *arg3);
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov002_021544f4(char *arg0, char *arg1, char *arg2, int a
     char *var3                = arg1 + 8;
     if (arg3) var3 = arg1 + 0x20;
     for (int var4 = 0; var4 < 4; var4++) {
-        func_ov002_02153e90(var3 + var4 * 6);
+        ClearFieldActionEffectResult_ov002_02153e90(var3 + var4 * 6);
     }
     for (int var5 = 0; var5 < *(unsigned char *) (arg1 + 3); var5++) {
         unsigned char *var6 = (unsigned char *) (var3 + var5 * 6);

@@ -10,44 +10,44 @@ struct Struct_ov017_021c8f3c_2 {
 	unsigned short nodeIndex_a_;
 	unsigned short targetNodeId_c_;
 };
-extern "C" void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1);
+extern "C" void CopyFieldMonsterSpawnInfo_ov017_021c90b4(Struct_ov017_021c8f3c_2* destination, Struct_ov017_021c8f3c_2* source);
 
 struct Struct_ov017_021d451c {
 	unsigned char flags_0_;
 	unsigned char unknown_1_;
 	unsigned short id_2_;
-	Struct_ov017_021c8f3c_2 unknown_4_;
+	Struct_ov017_021c8f3c_2 spawnInfo_4_;
 	unsigned char unknown_12_[0x1e - 0x12];
 };
 
 extern "C" void SpawnFieldMonsterFromPackets_ov017_021d46a4(Struct_ov017_021d451c* pendingFieldMonsterSpawns, Struct_ov017_021d451c* pendingFieldMonsterSpawn);
 
-// USA: func_ov017_021d451c
-extern "C" ARM void func_ov017_021d451c(Struct_ov017_021d451c* arg0, Struct_ov017_021c8f3c_2* arg1) {
-	Struct_ov017_021d451c* var0 = NULL;
-	Struct_ov017_021d451c* var1 = NULL;
-	int var2;
-	for (var2 = 0; var2 < 0x30; var2++) {
-		if (arg1->fieldMonsterId_0_ == arg0[var2].id_2_) {
-			var0 = &arg0[var2];
+// USA: StorePendingFieldMonsterSpawnInfo_ov017_021d451c
+extern "C" ARM void StorePendingFieldMonsterSpawnInfo_ov017_021d451c(Struct_ov017_021d451c* pendingFieldMonsterSpawns, Struct_ov017_021c8f3c_2* spawnInfo) {
+	Struct_ov017_021d451c* pendingFieldMonsterSpawn = NULL;
+	Struct_ov017_021d451c* freeFieldMonsterSpawn = NULL;
+	int i;
+	for (i = 0; i < 0x30; i++) {
+		if (spawnInfo->fieldMonsterId_0_ == pendingFieldMonsterSpawns[i].id_2_) {
+			pendingFieldMonsterSpawn = &pendingFieldMonsterSpawns[i];
 			break;
 		}
-		if (var1 == NULL && arg0[var2].flags_0_ == 0) {
-			var1 = &arg0[var2];
+		if (freeFieldMonsterSpawn == NULL && pendingFieldMonsterSpawns[i].flags_0_ == 0) {
+			freeFieldMonsterSpawn = &pendingFieldMonsterSpawns[i];
 		}
 	}
-	if (var0 != NULL) {
-		func_ov017_021c90b4(&var0->unknown_4_, arg1);
-		var0->id_2_ = arg1->fieldMonsterId_0_;
-		var0->flags_0_ |= 0x1;
-		SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var0);
+	if (pendingFieldMonsterSpawn != NULL) {
+		CopyFieldMonsterSpawnInfo_ov017_021c90b4(&pendingFieldMonsterSpawn->spawnInfo_4_, spawnInfo);
+		pendingFieldMonsterSpawn->id_2_ = spawnInfo->fieldMonsterId_0_;
+		pendingFieldMonsterSpawn->flags_0_ |= 0x1;
+		SpawnFieldMonsterFromPackets_ov017_021d46a4(pendingFieldMonsterSpawns, pendingFieldMonsterSpawn);
 		return;
 	}
-	if (var1 == NULL) {
+	if (freeFieldMonsterSpawn == NULL) {
 		return;
 	}
-	func_ov017_021c90b4(&var1->unknown_4_, arg1);
-	var1->id_2_ = arg1->fieldMonsterId_0_;
-	var1->flags_0_ |= 0x1;
-	SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var1);
+	CopyFieldMonsterSpawnInfo_ov017_021c90b4(&freeFieldMonsterSpawn->spawnInfo_4_, spawnInfo);
+	freeFieldMonsterSpawn->id_2_ = spawnInfo->fieldMonsterId_0_;
+	freeFieldMonsterSpawn->flags_0_ |= 0x1;
+	SpawnFieldMonsterFromPackets_ov017_021d46a4(pendingFieldMonsterSpawns, freeFieldMonsterSpawn);
 }

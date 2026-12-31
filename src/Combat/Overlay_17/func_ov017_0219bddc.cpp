@@ -25,7 +25,7 @@ struct Struct_020ad4c4;
 extern "C" int func_020ad4c4(struct Struct_020ad4c4* arg0);
 extern "C" int func_02098080(void* arg0);
 struct Struct_02039df4;
-extern "C" int func_0206e558(void* arg0);
+extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
 extern "C" int SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 
 // USA: IsGuestZoneReloadNeeded_ov017_0219bddc
@@ -65,7 +65,7 @@ extern "C" ARM int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuest
         return isReloadNeeded;
     }
 
-    if (func_0206e558(flagManager) != 0) {
+    if (ApplyPendingFlagManagerChanges_0206e558(flagManager) != 0) {
         isReloadNeeded = 1;
     }
     if (SyncDayTimerWithHost_ov017_0219c774(*(int*)((char*)zone + 8), 0, 0) != 0) {

@@ -42,7 +42,7 @@ struct Struct_ov006_02156e54 {
     unsigned char unknown_7a_;
 };
 
-extern "C" void func_ov006_0215479c(Struct_ov006_02156e54* arg0);
+extern "C" void ResetItemSprite_ov006_0215479c(Struct_ov006_02156e54* itemSprite);
 
 struct Struct_ov006_02154614 {
     char unknown_0_[LOW_REGION(0x714, 0x894)];
@@ -57,7 +57,7 @@ extern "C" ARM void ResetItemSprites_ov006_02156e54(Struct_ov006_02154614* krakP
         if (itemSprite->loadTaskId_70_ > 0)
             loader->RemoveTask(itemSprite->loadTaskId_70_);
         itemSprite->loadTaskId_70_ = -1;
-        func_ov006_0215479c(itemSprite);
+        ResetItemSprite_ov006_0215479c(itemSprite);
         itemSprite->unknown_0_.isSubScreen_5e_ = 0;
         itemSprite->unknown_0_.pOAMEntries_14_ = func_0203be40(func_0203bd08()) + (i << 6) + 0x100;
         itemSprite->unknown_0_.vramStart_38_ = i * 0x120 + 0x240;

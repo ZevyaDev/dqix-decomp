@@ -123,7 +123,7 @@ struct Struct_ov001_021539d8_6 {
     struct Struct_ov001_021539d8_4* pAnimationFiles_d4_;
     char unknown_d8_[0x1c];
     int fileLoadTaskId_f4_;
-    unsigned int unknown_f8_0_ : 27;
+    unsigned int scriptFlags_f8_0_ : 27;
 };
 
 #if defined(jpn)
@@ -220,7 +220,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
 
     for (actorEntry = eventTask->pActorEntries_d0_; actorEntry != 0; actorEntry = actorEntry->pNext_34_) {
         if (actorEntry->actorType_0_0_ == 1) {
-            if (IsNotLocalWirelessGuest_0202c508(wireless) == 0 || !(eventTask->unknown_f8_0_ & 0x10)) {
+            if (IsNotLocalWirelessGuest_0202c508(wireless) == 0 || !(eventTask->scriptFlags_f8_0_ & 0x10)) {
                 int ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
                 if (ownPartyLeaderObjectIndex != 0) {
                     struct Struct_ov001_021539d8_3* leaderEntry;
@@ -263,7 +263,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             if (member == 0) {
                 break;
             }
-            if ((eventTask->unknown_f8_0_ & 0x10) || !(*member->pStatus_130_ & 1)) {
+            if ((eventTask->scriptFlags_f8_0_ & 0x10) || !(*member->pStatus_130_ & 1)) {
                 BindEventActor_ov001_0215ab54(4, 0, actorEntry->actorIndex_1_);
             } else if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
                 BindEventActor_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
@@ -652,14 +652,14 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
         loader->RemoveTask(eventTask->fileLoadTaskId_f4_);
     }
 
-    if (eventTask->unknown_f8_0_ != 0) {
-        if (eventTask->unknown_f8_0_ & 1) {
+    if (eventTask->scriptFlags_f8_0_ != 0) {
+        if (eventTask->scriptFlags_f8_0_ & 1) {
             SetFlags04((GameResources*)resources, 8);
         }
-        if (eventTask->unknown_f8_0_ & 2) {
+        if (eventTask->scriptFlags_f8_0_ & 2) {
             SetFlags04((GameResources*)resources, 0x10);
         }
-        if (eventTask->unknown_f8_0_ & 4) {
+        if (eventTask->scriptFlags_f8_0_ & 4) {
             unsigned char isCastMember[4];
             struct Struct_ov001_021539d8_3* memberEntry;
             int i;
@@ -679,10 +679,10 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 }
             }
         }
-        if (eventTask->unknown_f8_0_ & 8) {
+        if (eventTask->scriptFlags_f8_0_ & 8) {
             SetFlags04((GameResources*)resources, 0x400);
         }
-        if (eventTask->unknown_f8_0_ & 0x20) {
+        if (eventTask->scriptFlags_f8_0_ & 0x20) {
             GetNPCManager_0203cf4c()->hideFlags_98_ |= 2;
         }
     }

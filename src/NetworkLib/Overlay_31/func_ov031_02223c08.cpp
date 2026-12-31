@@ -54,7 +54,7 @@ static inline void inline_ov031_02223c08_2(Struct_ov031_02222b0c_4* arg0, int ar
 }
 struct OAMAllocation_ov031_02222ce4;
 struct Struct_ov031_02222b0c_3;
-struct Struct_ov031_02223c08 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
+struct Struct_ov031_02223c08 { unsigned short x_0_, y_2_, width_4_, height_6_; };
 struct Struct_ov031_02223c08_2 {
     Struct_ov031_02222b0c_3* rowTextLayers_0_[3][4];
     Struct_ov031_02222b0c_4* keySprites_30_[47];
@@ -64,14 +64,14 @@ struct Struct_ov031_02223c08_2 {
     OAMAllocation_ov031_02222ce4* pCursorSprite_114_;
     void* pTask_118_;
     unsigned char keyCode_11c_;
-    unsigned char unknown_11d_;
+    unsigned char characterSet_11d_;
     signed char unknown_11e_;
     signed char unknown_11f_;
     signed char unknown_120_;
-    signed char unknown_121_;
+    signed char cursorKeyIndex_121_;
     unsigned char unknown_122_;
-    bool unknown_123_;
-    bool unknown_124_;
+    bool isEraseKeyEnabled_123_;
+    bool isCharacterEntryEnabled_124_;
     bool unknown_125_;
 };
 extern Struct_ov031_02223c08_2* gKeyboard_ov031_02250bfc;
@@ -85,61 +85,61 @@ extern "C" void SetSpriteDisplayMode_ov031_0223bab4(OAMAllocation_ov031_02222ce4
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
 extern "C" Struct_ov031_02222b0c_3* CreateSpriteTextLayer_ov031_0223c458(int, int, int, int, int*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(Struct_ov031_02222b0c_3*, int, int, int, int, int, unsigned long, const unsigned short*);
-extern "C" OAMAllocation_ov031_02222ce4* func_ov031_0223b8c4(int, int, int);
+extern "C" OAMAllocation_ov031_02222ce4* AllocateOAMRange_ov031_0223b8c4(int, int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void SetKeyboardRowY_ov031_02224ca4(int, int, int);
 extern "C" void func_ov031_02223ff8(void*);
 
-// USA: func_ov031_02223c08
-extern "C" ARM void func_ov031_02223c08() {
-    Struct_ov031_02223c08 var0 = {};
-    int var1;
-    int var2;
-    int var3, var4, var5;
-    unsigned short var6[2];
-    var0.unknown_4_ = 17;
-    var0.unknown_6_ = 18;
+// USA: CreateKeyboard_ov031_02223c08
+extern "C" ARM void CreateKeyboard_ov031_02223c08() {
+    Struct_ov031_02223c08 characterBox = {};
+    int rowTextSpriteCount;
+    int characterIndex;
+    int i, j, k;
+    unsigned short characterText[2];
+    characterBox.width_4_ = 17;
+    characterBox.height_6_ = 18;
     gKeyboard_ov031_02250bfc = (Struct_ov031_02223c08_2*)AllocateZeroedMemory_ov031_0223cf4c(sizeof(Struct_ov031_02223c08_2), 4);
     gKeyboard_ov031_02250bfc->keyCode_11c_ = 0xff;
-    gKeyboard_ov031_02250bfc->unknown_121_ = 0;
-    gKeyboard_ov031_02250bfc->unknown_123_ = 1;
-    gKeyboard_ov031_02250bfc->unknown_124_ = 1;
-    for (var3 = 0; var3 < 47; ++var3) {
-        gKeyboard_ov031_02250bfc->keySprites_30_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x34);
-        inline_ov031_02223c08(gKeyboard_ov031_02250bfc->keySprites_30_[var3], Enum_ov031_02223c08_512, 0);
-        inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->keySprites_30_[var3], 3);
+    gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = 0;
+    gKeyboard_ov031_02250bfc->isEraseKeyEnabled_123_ = 1;
+    gKeyboard_ov031_02250bfc->isCharacterEntryEnabled_124_ = 1;
+    for (i = 0; i < 47; ++i) {
+        gKeyboard_ov031_02250bfc->keySprites_30_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x34);
+        inline_ov031_02223c08(gKeyboard_ov031_02250bfc->keySprites_30_[i], Enum_ov031_02223c08_512, 0);
+        inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->keySprites_30_[i], 3);
     }
-    for (var3 = 0; var3 < 4; ++var3) {
-        gKeyboard_ov031_02250bfc->specialKeySprites_ec_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, data_ov031_022489bc[var3]);
-        inline_ov031_02223c08(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[var3], Enum_ov031_02223c08_512, 0);
-        inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[var3], 3);
+    for (i = 0; i < 4; ++i) {
+        gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, data_ov031_022489bc[i]);
+        inline_ov031_02223c08(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i], Enum_ov031_02223c08_512, 0);
+        inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i], 3);
     }
-    for (var3 = 0; var3 < 2; ++var3) {
-        gKeyboard_ov031_02250bfc->buttonSprites_fc_[var3] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_022489b4[var3], 1);
-        SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->buttonSprites_fc_[var3], -1, 0x200, 0);
-        SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->buttonSprites_fc_[var3], -1, 3);
+    for (i = 0; i < 2; ++i) {
+        gKeyboard_ov031_02250bfc->buttonSprites_fc_[i] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_022489b4[i], 1);
+        SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->buttonSprites_fc_[i], -1, 0x200, 0);
+        SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->buttonSprites_fc_[i], -1, 3);
     }
-    var6[1] = 0;
-    for (var3 = 0; var3 < 3; ++var3) {
-        for (var4 = 0; var4 < 4; ++var4) {
-            gKeyboard_ov031_02250bfc->rowTextLayers_0_[var3][var4] = CreateSpriteTextLayer_ov031_0223c458(0, 28, 2, 0, &var1, 0);
-            var2 = var4 * 12;
-            var0.unknown_0_ = 0;
-            for (var5 = 0; var5 < 12;) {
-                var6[0] = data_ov031_0224b430[var3][var2];
-                DrawTextInBox_ov031_0223c980(gKeyboard_ov031_02250bfc->rowTextLayers_0_[var3][var4], var0.unknown_0_,
-                    var0.unknown_2_, var0.unknown_4_, var0.unknown_6_, 2, 0x480, var6);
-                ++var5;
-                var0.unknown_0_ += 18;
-                ++var2;
+    characterText[1] = 0;
+    for (i = 0; i < 3; ++i) {
+        for (j = 0; j < 4; ++j) {
+            gKeyboard_ov031_02250bfc->rowTextLayers_0_[i][j] = CreateSpriteTextLayer_ov031_0223c458(0, 28, 2, 0, &rowTextSpriteCount, 0);
+            characterIndex = j * 12;
+            characterBox.x_0_ = 0;
+            for (k = 0; k < 12;) {
+                characterText[0] = data_ov031_0224b430[i][characterIndex];
+                DrawTextInBox_ov031_0223c980(gKeyboard_ov031_02250bfc->rowTextLayers_0_[i][j], characterBox.x_0_,
+                    characterBox.y_2_, characterBox.width_4_, characterBox.height_6_, 2, 0x480, characterText);
+                ++k;
+                characterBox.x_0_ += 18;
+                ++characterIndex;
             }
-            if (var3 == 0)
-                gKeyboard_ov031_02250bfc->rowTextSprites_104_[var4] = func_ov031_0223b8c4(0, var1, 1);
+            if (i == 0)
+                gKeyboard_ov031_02250bfc->rowTextSprites_104_[j] = AllocateOAMRange_ov031_0223b8c4(0, rowTextSpriteCount, 1);
         }
     }
     gKeyboard_ov031_02250bfc->pCursorSprite_114_ = CreateSprite_ov031_0223be70(0, 0x40, 1);
     SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 0x200, 0);
     SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 2);
     gKeyboard_ov031_02250bfc->pTask_118_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02223ff8, 0, 0x78);
-    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 0, 0xc0);
+    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->characterSet_11d_, 0, 0xc0);
 }

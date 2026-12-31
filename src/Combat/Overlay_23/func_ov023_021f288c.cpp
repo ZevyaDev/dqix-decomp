@@ -17,7 +17,7 @@ extern "C" void* func_0205ec34(void);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
-extern "C" int func_ov023_021f4438(void* arg0);
+extern "C" int HasBattleLoot_ov023_021f4438(void* battleScene);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 extern "C" int HasAllocatableSkill_ov023_021f5228(int memberIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -115,7 +115,7 @@ extern "C" ARM int UpdateBattleEndSkillPointPhase_ov023_021f288c(unsigned char* 
                 break;
             }
         }
-        int hasLoot = func_ov023_021f4438(battleScene);
+        int hasLoot = HasBattleLoot_ov023_021f4438(battleScene);
         if (hasLaterLevelUp == 0 && hasLoot == 0 && *(int*)(battleScene + Enum_ov023_021f288c_22376) == 0) {
             messageWindow[Enum_ov023_021f288c_6574] = 0;
             messageWindow[Enum_ov023_021f288c_6602] = 0;

@@ -6,11 +6,11 @@ struct Struct_0200ea08_2 {
     void* pDestructor_8_;
     void* unknown_c_;
     long unknown_10_;
-    void* unknown_14_;
+    void* pTypeListAction_14_;
 };
 
 struct Struct_0200ea08 {
-    unsigned char* unknown_0_;
+    unsigned char* pThrownType_0_;
     void* pThrownObject_4_;
     void* pDestructor_8_;
     Struct_0200ea08_2* unknown_c_;
@@ -30,28 +30,28 @@ struct Struct_0200ea08_3 {
 
 struct Struct_0200ea08_4 {
     unsigned long unknown_0_;
-    unsigned long unknown_4_;
-    long unknown_8_;
+    unsigned long handlerOffset_4_;
+    long catchRecordOffset_8_;
     char* unknown_c_;
 };
 
 extern "C" void UnwindStackToAction_0200df80(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo, char* stopAction);
 extern "C" void RestoreRegistersAndJump_0200f2ec(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo, char* resumeAddress);
 
-// USA: func_0200ea08
-extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1,
-                                  Struct_0200ea08_4* arg2, char* arg3) {
-    Struct_0200ea08_2* var0;
+// USA: JumpToUnacceptedTypeHandler_0200ea08
+extern "C" ARM void JumpToUnacceptedTypeHandler_0200ea08(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo,
+                                  Struct_0200ea08_4* typeListAction, char* stopAction) {
+    Struct_0200ea08_2* catchRecord;
 
 #pragma exception_terminate
 
-    UnwindStackToAction_0200df80(arg0, arg1, arg3);
+    UnwindStackToAction_0200df80(unwindContext, unwindInfo, stopAction);
 
-    var0 = (Struct_0200ea08_2*)(arg0->pFrame_18_ + arg2->unknown_8_);
-    var0->pThrownObject_0_ = arg0->pThrownObject_4_;
-    var0->pThrownType_4_ = arg0->unknown_0_;
-    var0->pDestructor_8_ = arg0->pDestructor_8_;
-    var0->unknown_14_ = arg3;
+    catchRecord = (Struct_0200ea08_2*)(unwindContext->pFrame_18_ + typeListAction->catchRecordOffset_8_);
+    catchRecord->pThrownObject_0_ = unwindContext->pThrownObject_4_;
+    catchRecord->pThrownType_4_ = unwindContext->pThrownType_0_;
+    catchRecord->pDestructor_8_ = unwindContext->pDestructor_8_;
+    catchRecord->pTypeListAction_14_ = stopAction;
 
-    RestoreRegistersAndJump_0200f2ec(arg0, arg1, arg1->pFunctionStart_0_ + arg2->unknown_4_);
+    RestoreRegistersAndJump_0200f2ec(unwindContext, unwindInfo, unwindInfo->pFunctionStart_0_ + typeListAction->handlerOffset_4_);
 }

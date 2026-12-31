@@ -19,7 +19,7 @@ struct Struct_ov031_0224b114 {
     unsigned char* unknown_0_;
     int unknown_4_;
     unsigned int unknown_8_;
-    int unknown_c_;
+    int deadline_c_;
     int accessPointCapacity_10_;
 };
 
@@ -69,24 +69,24 @@ unsigned int GetCurrentMilliseconds_ov031_02222870(void);
 void ReportSimpleStartStatus_ov031_02222af0(void);
 }
 
-// USA: func_ov031_02222928
-extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg2)(Struct_ov031_02222928*),
-                                         void* (*arg3)(unsigned int), void (*arg4)(void*), unsigned int arg5) {
-    int var0;
+// USA: StartSimpleStartWorker_ov031_02222928
+extern "C" THUMB int StartSimpleStartWorker_ov031_02222928(unsigned int priority, int accessPointCapacity, void (*statusCallback)(Struct_ov031_02222928*),
+                                         void* (*allocate)(unsigned int), void (*freeMemory)(void*), unsigned int stackSize) {
+    int resultCode;
 
     if (data_ov031_0224f6a8 >= 1 && data_ov031_0224f6a8 <= 5)
         return -10;
-    gSimpleStartParameters_ov031_0224b114.accessPointCapacity_10_ = arg1;
+    gSimpleStartParameters_ov031_0224b114.accessPointCapacity_10_ = accessPointCapacity;
     data_ov031_0224f6a8 = 7;
-    data_ov031_0224f6ec = arg2;
-    data_ov031_0224f674 = arg3;
-    data_ov031_0224f67c = arg4;
-    gSimpleStartParameters_ov031_0224b114.unknown_8_ = arg5;
-    var0 = StartSimpleStartWireless_ov031_0221fa94(arg1);
+    data_ov031_0224f6ec = statusCallback;
+    data_ov031_0224f674 = allocate;
+    data_ov031_0224f67c = freeMemory;
+    gSimpleStartParameters_ov031_0224b114.unknown_8_ = stackSize;
+    resultCode = StartSimpleStartWireless_ov031_0221fa94(accessPointCapacity);
     data_ov031_0224f6e4 = 1;
-    if (var0 < 0) {
-        data_ov031_0224f6e8 = var0;
-        return var0;
+    if (resultCode < 0) {
+        data_ov031_0224f6e8 = resultCode;
+        return resultCode;
     }
     data_ov031_0224f6a0 = data_ov031_0224f674(gSimpleStartParameters_ov031_0224b114.unknown_8_);
     if (data_ov031_0224f6a0 == 0) {
@@ -99,9 +99,9 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
     }
     PopulateContext(&gSimpleStartWorkerContext_ov031_0224f71c, (unsigned int)func_ov031_02220ed4, 0,
                     (unsigned int)data_ov031_0224f6a0 + (gSimpleStartParameters_ov031_0224b114.unknown_8_ & ~7),
-                    gSimpleStartParameters_ov031_0224b114.unknown_8_, arg0);
+                    gSimpleStartParameters_ov031_0224b114.unknown_8_, priority);
     data_ov031_0224f6a8 = 1;
-    gSimpleStartParameters_ov031_0224b114.unknown_c_ = GetCurrentMilliseconds_ov031_02222870() + 60000;
+    gSimpleStartParameters_ov031_0224b114.deadline_c_ = GetCurrentMilliseconds_ov031_02222870() + 60000;
     data_ov031_0224f680 = 0;
     __builtin__clear(&gSimpleStartResult_ov031_0224f7dc, sizeof(gSimpleStartResult_ov031_0224f7dc));
     ReportSimpleStartStatus_ov031_02222af0();

@@ -29,7 +29,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void ClearPartyBattleIds_ov017_02192594(unsigned char* gameResources);
-extern "C" void* func_0205e854(Struct_0205e854* arg0);
+extern "C" void* AcceptAllPacketKinds_0205e854(Struct_0205e854* packetQueue);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int GetLocalWirelessLinkState_0202d6a8(void);
 extern "C" void* func_020d6c00(void);
@@ -69,7 +69,7 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
             StopLocalWireless_0202b0f4(wireless);
             ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
             ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
-            func_0205e854(packetQueue);
+            AcceptAllPacketKinds_0205e854(packetQueue);
             ClearFlags00((GameResources*)gameResources, 0x40);
             task->isFinished_1_ = 1;
         } else if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0) != 0 || GetLocalWirelessLinkState_0202d6a8() == 8) {
@@ -86,7 +86,7 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
                 StopLocalWireless_0202b0f4(wireless);
                 ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
                 ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
-                func_0205e854(packetQueue);
+                AcceptAllPacketKinds_0205e854(packetQueue);
                 ClearFlags00((GameResources*)gameResources, 0x40);
                 task->isFinished_1_ = 1;
                 return task->step_8_;
@@ -101,7 +101,7 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
         StopLocalWireless_0202b0f4(wireless);
         ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
         ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
-        func_0205e854(packetQueue);
+        AcceptAllPacketKinds_0205e854(packetQueue);
         ClearFlags00((GameResources*)gameResources, 0x40);
         task->isFinished_1_ = 1;
         return task->step_8_;

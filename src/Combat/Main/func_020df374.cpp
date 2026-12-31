@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020def98 {
-    void* unknown_0_;
+    void* pEquipData_0_;
     void* pName_4_;
     unsigned int unknown_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
@@ -22,7 +22,7 @@ struct Struct_020df374 {
 };
 
 extern "C" void __clear(void*, unsigned int);
-extern "C" int func_020df618(SafeAllocator*, void*, Struct_020def98*, void**, int, Struct_020def98*);
+extern "C" int CopyItemDataToTable_020df618(SafeAllocator*, void*, Struct_020def98*, void**, int, Struct_020def98*);
 
 // USA: func_020df374
 extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
@@ -54,7 +54,7 @@ extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
         for (var9 = 0; var9 < var7; var9++, var1++) {
             if ((var2 & (1 << var1->unknown_8_0_)) && ((1 << (var1->unknown_8_4_ & 31)) & var3[0])) {
                 var8++;
-                if (var1->unknown_0_) var10++;
+                if (var1->pEquipData_0_) var10++;
             }
         }
         var1 = arg2->pItems_c_;
@@ -75,7 +75,7 @@ extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
     var11 = 0;
     for (; var11 < var7; var11++, var1++) {
         if ((var2 & (1 << var1->unknown_8_0_)) && ((1 << (var1->unknown_8_4_ & 31)) & var3[0])) {
-            func_020df618(arg0, arg1, var0, &var13, (int)arg2, var1);
+            CopyItemDataToTable_020df618(arg0, arg1, var0, &var13, (int)arg2, var1);
             if (var12 >= var8) break;
             var0++;
             var12++;

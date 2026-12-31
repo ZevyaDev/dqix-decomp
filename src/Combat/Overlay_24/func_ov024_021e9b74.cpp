@@ -66,7 +66,7 @@ static inline int inline_ov024_021e9b74_2(struct Struct_ov024_021e9b74* arg0, in
 
 // USA: RedirectToCoveringAlly_ov024_021e9b74
 extern "C" ARM int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021e9b74_2* actionRunner, int actorIndex, struct Struct_ov024_021e9b74_3* targetIndex,
-                                       struct Struct_ov024_021e9b74_4* action) {
+                                       struct Struct_ov024_021e9b74_4* actionData) {
     void* targetRecord;
     int candidateCount;
     int i;
@@ -84,7 +84,7 @@ extern "C" ARM int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021
     GameState::GetInstance();
     random = (struct Random*)actionRunner->pBattle_10_;
     targetRecord = actionRunner->pTarget_c_;
-    if (action->flags_10_ & 0x1000) {
+    if (actionData->flags_10_ & 0x1000) {
         struct Struct_ov024_021fe6f8 allyIndices = gInitialAllyCombatantIndices_ov024_021fe6f8;
         int isTargetInParty = targetIndex->combatantIndex_0_ >= 0 && targetIndex->combatantIndex_0_ <= 3;
         int allyCount;

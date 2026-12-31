@@ -9,7 +9,7 @@
 #endif
 
 extern "C" unsigned char* GetNoticeQueue_020936f8(void);
-extern "C" void func_ov003_021612c0(void* arg0);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(void* pattyMenu);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void* arg0);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -65,7 +65,7 @@ extern "C" ARM void UpdateStopInvitingFriends_ov003_0216552c(Struct_ov003_021655
         messageIds[0] = 0x20;
         pattyMenu->step_4a4_++;
     } else if (pattyMenu->step_4a4_ == 1) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_++;
     } else if (pattyMenu->step_4a4_ == 2) {
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) {

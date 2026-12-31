@@ -19,7 +19,7 @@ struct Struct_ov031_0220fbd4_2
     int unknown_30_;
 };
 extern Struct_ov031_0220fbd4_2* gDataTransferWorker_ov031_0224e580;
-extern "C" void func_ov031_0220fd78(int, Struct_ov031_0220fbd4_3*);
+extern "C" void LookUpDataTransferValue_ov031_0220fd78(int, Struct_ov031_0220fbd4_3*);
 extern "C" int BeginDataTransferRequest_ov031_0220fe44(int);
 extern "C" int func_ov031_0220ff78(int*);
 extern "C" int SendDataTransferMessage_ov031_0220ff18(void*);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_0220fbd4(void)
 {
     unsigned char var0[0x414];
     Struct_ov031_0220fbd4_3* var1 = (Struct_ov031_0220fbd4_3*)var0;
-    func_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_8_, var1);
+    LookUpDataTransferValue_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_8_, var1);
     var1->messageSize_0_ = 20;
     var1->signature_4_ = 0x44535359;
     var1->messageType_8_ = 0xda;

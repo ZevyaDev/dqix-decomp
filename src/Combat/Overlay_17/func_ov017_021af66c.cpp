@@ -95,7 +95,7 @@ extern "C" void* func_0202ae18();
 extern "C" void EndLocalWirelessSession_ov017_021c37a4();
 extern "C" Struct_ov017_021af66c_3* GetZone3D_02012fe4();
 extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021af66c* node, int isRestart);
-extern "C" void func_ov017_021bbae4(Struct_ov017_021af66c* arg0, int arg1, int arg2);
+extern "C" void SetUpLuidaEventTask_ov017_021bbae4(Struct_ov017_021af66c* eventTask, int mapRecord, int arg2);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* battleManager);
@@ -177,7 +177,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
             Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
             if (eventTask->isQueued_2_ == 0) {
                 ResetEventTask_ov017_021baedc(eventTask, 1);
-                func_ov017_021bbae4(eventTask, zone->pMapRecord_8_, 2);
+                SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->pMapRecord_8_, 2);
                 eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
                 eventTask->gender_ce_ = currentLeader->pPartyMemberData_150_->gender_49c_0_;
                 eventTask->unknown_cc_ = 1;

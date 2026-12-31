@@ -5,8 +5,8 @@
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(struct MenuCursor_0205bb84* cursor);
 
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 
 
 struct Struct_ov008_02188870 {
@@ -40,18 +40,18 @@ extern "C" ARM void DrawBattleRecordsMenuCursor_ov008_02188870(struct Struct_ov0
     int cursorIndex = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)((char*)battleRecords + 0x750));
     short cursorY = (short)(((cursorIndex - battleRecords->firstVisibleIndex_b29_) << 4) + 7);
 
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)battleRecords->pSpriteList_738_))->SetSpriteOBJIndex(0, 0x3f);
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)battleRecords->pSpriteList_738_))->PlaySpriteAnimation(0);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a254*)battleRecords->pSpriteList_738_))->SetSpriteOBJIndex(0, 0x3f);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a254*)battleRecords->pSpriteList_738_))->PlaySpriteAnimation(0);
 
-    struct Struct_ov008_02188870* sprite = ((Struct_ov008_02188870*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)battleRecords->pSpriteList_738_))->GetSprite(0));
+    struct Struct_ov008_02188870* sprite = ((Struct_ov008_02188870*)((OBJSpriteSet::List*)((struct SpriteList_0205a254*)battleRecords->pSpriteList_738_))->GetSprite(0));
     if (sprite != NULL) {
         sprite->flags_15_ |= 8;
     }
 
     unsigned int tickCount = gameState->GetTickCount();
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)battleRecords->pSpriteList_738_))->UpdateAll(tickCount);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)battleRecords->pSpriteList_738_))->UpdateAll(tickCount);
 
-    sprite = ((Struct_ov008_02188870*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)battleRecords->pSpriteList_738_))->GetSprite(0));
+    sprite = ((Struct_ov008_02188870*)((OBJSpriteSet::List*)((struct SpriteList_0205a254*)battleRecords->pSpriteList_738_))->GetSprite(0));
     if (sprite != NULL) {
         sprite->drawX_4_ = 4;
         sprite->drawY_6_ = cursorY;

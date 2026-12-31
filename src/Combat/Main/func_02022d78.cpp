@@ -1,13 +1,10 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-#if defined(jpn)
-#define func_02022bb0 func_02022644
-#endif
 
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
-extern "C" void func_02022bb0(void* arg0);
+extern "C" void CancelMapDisplayLoads_02022bb0(void* subScreenDisplay);
 
 struct Struct_02022d78 {
     #if defined(jpn)
@@ -27,7 +24,7 @@ extern "C" ARM void StartMapDisplayMode_02022d78(struct Struct_02022d78* subScre
     if (subScreenDisplay->isLoading_9c3_ != 0) {
         SetSubBrightness(GetGameResources(), -16, 0);
     }
-    func_02022bb0(subScreenDisplay);
+    CancelMapDisplayLoads_02022bb0(subScreenDisplay);
     subScreenDisplay->unknown_a34_ = subScreenDisplay->mode_9c1_;
     subScreenDisplay->mode_9c1_ = mode;
     subScreenDisplay->isLoading_9c3_ = 1;

@@ -4,7 +4,7 @@
 
 extern "C" int GetEnragedTarget_ov024_021edf00(int* targetSelector, int actorIndex, short* targetIndices);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
-extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
+extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 
 struct Struct_ov024_021da9c8 { char unknown_0_[0x14]; int statusFlags_14_; };
 struct Struct_ov024_021da670_8 { char unknown_0_[0x138]; struct Struct_ov024_021da9c8* pCurrentStats_138_; };

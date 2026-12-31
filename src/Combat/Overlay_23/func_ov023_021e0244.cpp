@@ -6,7 +6,7 @@ extern "C" void __clear(void* arg0, int arg1);
 struct ItemData_02015ef4_4;
 extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4_4* item, int gender);
 struct Struct_02075d64;
-extern "C" void func_02075d64(struct Struct_02075d64* arg0);
+extern "C" void UnloadOBJSPRSprite_02075d64(struct Struct_02075d64* sprite);
 
 extern char gQuestionMarkSpritePath_ov023_021fdc23[];
 extern char gItemSpritePathFormat_ov023_021fdc36[];
@@ -49,6 +49,6 @@ extern "C" ARM int func_ov023_021e0244(void* arg0) {
     if (var1 != 0) return 4;
 
     *(unsigned short*)((char*)arg0 + Enum_ov023_021e0244_1908) |= 8;
-    func_02075d64(*(struct Struct_02075d64**)((char*)arg0 + 0xc8));
+    UnloadOBJSPRSprite_02075d64(*(struct Struct_02075d64**)((char*)arg0 + 0xc8));
     return 6;
 }

@@ -25,7 +25,7 @@ struct Struct_ov025_021eeff4 {
     const char* pPrefixes_0_[4];
 };
 
-extern "C" void func_ov025_021eb3c0(struct Struct_ov025_021eb204* arg0);
+extern "C" void ClearBattleEffectLoad_ov025_021eb3c0(struct Struct_ov025_021eb204* effectLoad);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, int textureVRAMArea);
 
@@ -61,7 +61,7 @@ extern "C" ARM int UpdateBACTEffectLoads_ov025_021eb204(struct Struct_ov025_021e
             if (effectLoad->loadTaskId_0_ != -1) {
                 effectLoad->loadState_9_ = 2;
             } else {
-                func_ov025_021eb3c0(effectLoad);
+                ClearBattleEffectLoad_ov025_021eb3c0(effectLoad);
             }
             break;
         }
@@ -78,11 +78,11 @@ extern "C" ARM int UpdateBACTEffectLoads_ov025_021eb204(struct Struct_ov025_021e
                 AddEffectResource_02057e6c(effectManager, effectLoad->effectId_4_, allocator, fileData, fileSize, textureVRAMArea);
             }
             backgroundLoader->RemoveTask(effectLoad->loadTaskId_0_);
-            func_ov025_021eb3c0(effectLoad);
+            ClearBattleEffectLoad_ov025_021eb3c0(effectLoad);
             break;
         }
         default:
-            func_ov025_021eb3c0(effectLoad);
+            ClearBattleEffectLoad_ov025_021eb3c0(effectLoad);
             break;
         }
     }

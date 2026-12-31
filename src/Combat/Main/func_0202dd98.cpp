@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_021015a0_7 { char unknown_0_[0x10]; int linkState_10_; char unknown_14_[0x34 - 0x14]; int linkRole_34_; };
+struct Struct_021015a0_7 { char unknown_0_[0x10]; int linkState_10_; char unknown_14_[0x34 - 0x14]; int connectMode_34_; };
 struct Struct_021023c0 { char unknown_0_[0x820]; };
 extern Struct_021015a0_7 gLocalWirelessLink_021015a0;
 extern Struct_021023c0 gTwoByteWirelessRecordShare_021023c0, gWirelessRecordShare_02102be0;
@@ -27,7 +27,7 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
         return;
     }
     gLocalWirelessLink_021015a0.linkState_10_ = 3;
-    switch (gLocalWirelessLink_021015a0.linkRole_34_) {
+    switch (gLocalWirelessLink_021015a0.connectMode_34_) {
     case 3: {
         int isGuestStopRequested;
         int linkState = inline_0202dd98();

@@ -24,77 +24,77 @@ static inline int inline_02024000(int arg0, int arg1) {
     return FIX32_MULTIPLY(arg0, arg1);
 }
 
-// USA: func_ov001_02156c14
-extern "C" ARM void func_ov001_02156c14(Struct_ov001_02156ba0* arg0, const Vector3fix* arg1, const int* arg2, int arg3, int arg4) {
-    ClearEventMotionPath_ov001_02156ba0(arg0);
-    if (arg3 > 0) {
-        int var0;
-        Vector3fix var1[18];
-        arg0->pointCount_380_ = arg3;
-        arg0->distancePerFrame_398_ = arg4;
-        for (var0 = 0; var0 < arg0->pointCount_380_; ++var0) memcpy(&var1[var0], &arg1[var0], sizeof(Vector3fix));
-        memcpy(&var1[arg0->pointCount_380_], &arg1[arg0->pointCount_380_ - 1], sizeof(Vector3fix));
-        memcpy(&var1[arg0->pointCount_380_ + 1], &arg1[arg0->pointCount_380_ - 1], sizeof(Vector3fix));
-        arg0->unknown_38c_.x = arg1[0].x;
-        arg0->unknown_38c_.y = arg1[0].y;
-        arg0->unknown_38c_.z = arg1[0].z;
-        for (var0 = 0; var0 < arg0->pointCount_380_; ++var0) {
-            if (var0 == 0) {
-                arg0->segments_0_[var0].startFrame_0_ = 0;
-                arg0->segments_0_[var0].duration_4_ = arg2[var0];
-            } else if (var0 == arg0->pointCount_380_ - 1) {
-                arg0->segments_0_[var0].startFrame_0_ = arg0->segments_0_[var0 - 1].startFrame_0_ + arg0->segments_0_[var0 - 1].duration_4_;
-                arg0->segments_0_[var0].duration_4_ = 0;
+// USA: BuildEventMotionPath_ov001_02156c14
+extern "C" ARM void BuildEventMotionPath_ov001_02156c14(Struct_ov001_02156ba0* motionPath, const Vector3fix* points, const int* segmentDurations, int pointCount, int distancePerFrame) {
+    ClearEventMotionPath_ov001_02156ba0(motionPath);
+    if (pointCount > 0) {
+        int i;
+        Vector3fix paddedPoints[18];
+        motionPath->pointCount_380_ = pointCount;
+        motionPath->distancePerFrame_398_ = distancePerFrame;
+        for (i = 0; i < motionPath->pointCount_380_; ++i) memcpy(&paddedPoints[i], &points[i], sizeof(Vector3fix));
+        memcpy(&paddedPoints[motionPath->pointCount_380_], &points[motionPath->pointCount_380_ - 1], sizeof(Vector3fix));
+        memcpy(&paddedPoints[motionPath->pointCount_380_ + 1], &points[motionPath->pointCount_380_ - 1], sizeof(Vector3fix));
+        motionPath->unknown_38c_.x = points[0].x;
+        motionPath->unknown_38c_.y = points[0].y;
+        motionPath->unknown_38c_.z = points[0].z;
+        for (i = 0; i < motionPath->pointCount_380_; ++i) {
+            if (i == 0) {
+                motionPath->segments_0_[i].startFrame_0_ = 0;
+                motionPath->segments_0_[i].duration_4_ = segmentDurations[i];
+            } else if (i == motionPath->pointCount_380_ - 1) {
+                motionPath->segments_0_[i].startFrame_0_ = motionPath->segments_0_[i - 1].startFrame_0_ + motionPath->segments_0_[i - 1].duration_4_;
+                motionPath->segments_0_[i].duration_4_ = 0;
             } else {
-                arg0->segments_0_[var0].startFrame_0_ = arg0->segments_0_[var0 - 1].startFrame_0_ + arg0->segments_0_[var0 - 1].duration_4_;
-                arg0->segments_0_[var0].duration_4_ = arg2[var0];
+                motionPath->segments_0_[i].startFrame_0_ = motionPath->segments_0_[i - 1].startFrame_0_ + motionPath->segments_0_[i - 1].duration_4_;
+                motionPath->segments_0_[i].duration_4_ = segmentDurations[i];
             }
         }
-        for (var0 = 0; var0 < arg0->pointCount_380_; ++var0) {
-            for (int var2 = 0; var2 < 3; ++var2) {
-                int var3;
-                int var4;
-                int var5;
-                int var6;
-                int var7;
-                if (var2 == 0) {
-                    var5 = var1[var0].x;
-                    var6 = var1[var0 + 1].x;
-                    var7 = var1[var0 + 2].x;
-                    if (var0 > 0) var4 = var1[var0 - 1].x;
-                } else if (var2 == 1) {
-                    var5 = var1[var0].y;
-                    var6 = var1[var0 + 1].y;
-                    var7 = var1[var0 + 2].y;
-                    if (var0 > 0) var4 = var1[var0 - 1].y;
+        for (i = 0; i < motionPath->pointCount_380_; ++i) {
+            for (int j = 0; j < 3; ++j) {
+                int startTangent;
+                int previousCoordinate;
+                int startCoordinate;
+                int endCoordinate;
+                int followingCoordinate;
+                if (j == 0) {
+                    startCoordinate = paddedPoints[i].x;
+                    endCoordinate = paddedPoints[i + 1].x;
+                    followingCoordinate = paddedPoints[i + 2].x;
+                    if (i > 0) previousCoordinate = paddedPoints[i - 1].x;
+                } else if (j == 1) {
+                    startCoordinate = paddedPoints[i].y;
+                    endCoordinate = paddedPoints[i + 1].y;
+                    followingCoordinate = paddedPoints[i + 2].y;
+                    if (i > 0) previousCoordinate = paddedPoints[i - 1].y;
                 } else {
-                    var5 = var1[var0].z;
-                    var6 = var1[var0 + 1].z;
-                    var7 = var1[var0 + 2].z;
-                    if (var0 > 0) var4 = var1[var0 - 1].z;
+                    startCoordinate = paddedPoints[i].z;
+                    endCoordinate = paddedPoints[i + 1].z;
+                    followingCoordinate = paddedPoints[i + 2].z;
+                    if (i > 0) previousCoordinate = paddedPoints[i - 1].z;
                 }
-                if (var0 == 0) var3 = var6 - var5;
+                if (i == 0) startTangent = endCoordinate - startCoordinate;
                 else {
-                    int var8 = inline_02024000(var5 - var4, arg0->segments_0_[var0].duration_4_ << 12);
-                    int var9 = inline_02024000(var6 - var5, arg0->segments_0_[var0 - 1].duration_4_ << 12);
-                    var3 = fix32_Divide(var9 + var8, (arg0->segments_0_[var0 - 1].duration_4_ + arg0->segments_0_[var0].duration_4_) << 12);
+                    int weightedChangeToStart = inline_02024000(startCoordinate - previousCoordinate, motionPath->segments_0_[i].duration_4_ << 12);
+                    int weightedChangeFromStart = inline_02024000(endCoordinate - startCoordinate, motionPath->segments_0_[i - 1].duration_4_ << 12);
+                    startTangent = fix32_Divide(weightedChangeFromStart + weightedChangeToStart, (motionPath->segments_0_[i - 1].duration_4_ + motionPath->segments_0_[i].duration_4_) << 12);
                 }
-                int var10;
-                if (var0 == arg0->pointCount_380_ - 1) var10 = var7 - var6;
+                int endTangent;
+                if (i == motionPath->pointCount_380_ - 1) endTangent = followingCoordinate - endCoordinate;
                 else {
-                    int var11 = inline_02024000(var6 - var5, arg0->segments_0_[var0 + 1].duration_4_ << 12);
-                    int var12 = inline_02024000(var7 - var6, arg0->segments_0_[var0].duration_4_ << 12);
-                    var10 = fix32_Divide(var12 + var11, (arg0->segments_0_[var0].duration_4_ + arg0->segments_0_[var0 + 1].duration_4_) << 12);
+                    int weightedChangeToEnd = inline_02024000(endCoordinate - startCoordinate, motionPath->segments_0_[i + 1].duration_4_ << 12);
+                    int weightedChangeFromEnd = inline_02024000(followingCoordinate - endCoordinate, motionPath->segments_0_[i].duration_4_ << 12);
+                    endTangent = fix32_Divide(weightedChangeFromEnd + weightedChangeToEnd, (motionPath->segments_0_[i].duration_4_ + motionPath->segments_0_[i + 1].duration_4_) << 12);
                 }
-                int var13 = inline_02024000(var6, 0x2000);
-                int var14 = inline_02024000(var5, 0x2000);
-                arg0->segments_0_[var0].unknown_8_[var2] = var14 - var13 + var3 + var10;
-                int var15 = inline_02024000(var6, 0x3000);
-                int var16 = inline_02024000(var5, -0x3000);
-                int var17 = inline_02024000(var3, 0x2000);
-                arg0->segments_0_[var0].unknown_14_[var2] = var16 + var15 - var17 - var10;
-                arg0->segments_0_[var0].unknown_20_[var2] = var3;
-                arg0->segments_0_[var0].unknown_2c_[var2] = var5;
+                int doubledEnd = inline_02024000(endCoordinate, 0x2000);
+                int doubledStart = inline_02024000(startCoordinate, 0x2000);
+                motionPath->segments_0_[i].unknown_8_[j] = doubledStart - doubledEnd + startTangent + endTangent;
+                int tripledEnd = inline_02024000(endCoordinate, 0x3000);
+                int negatedTripledStart = inline_02024000(startCoordinate, -0x3000);
+                int doubledStartTangent = inline_02024000(startTangent, 0x2000);
+                motionPath->segments_0_[i].unknown_14_[j] = negatedTripledStart + tripledEnd - doubledStartTangent - endTangent;
+                motionPath->segments_0_[i].unknown_20_[j] = startTangent;
+                motionPath->segments_0_[i].unknown_2c_[j] = startCoordinate;
             }
         }
     }

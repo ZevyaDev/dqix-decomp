@@ -4,7 +4,7 @@
 #include "World/Zone3DTypes.h"
 
 extern "C" void ResetChest_020133fc(Struct_020133fc* chest);
-extern "C" void func_02013cb0(Zone3D* arg0, unsigned int arg1);
+extern "C" void MarkPotsAndBarrelsBrokenByMask_02013cb0(Zone3D* zone, unsigned int brokenPotOrBarrelMask);
 extern "C" Struct_020134e0::Struct_02018300* GetDoorByIndex_02018c20(Zone3D* zone, int doorIndex);
 extern "C" int GetDoorIndex_02018bc4(Zone3D* zone, Struct_020134e0::Struct_02018300* door);
 extern "C" void OpenDoorsByMask_02018c74(Zone3D* zone, unsigned int openDoorMask);

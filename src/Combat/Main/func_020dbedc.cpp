@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020dbdc0;
-extern "C" void func_020dbf70(struct Struct_020dbdc0* arg0);
+extern "C" void RemoveEffectLoadTask_020dbf70(struct Struct_020dbdc0* effectLoader);
 extern "C" int GetEffectManager_02057924(void);
 extern "C" void RemoveEffectResource_02057f00(int effectManager, int effectId);
 
@@ -17,7 +17,7 @@ struct Struct_020dbebc {
 extern "C" ARM void func_020dbedc(struct Struct_020dbebc* arg0) {
     int var0 = arg0->loadState_10_;
     if (var0 == 1) {
-        func_020dbf70((struct Struct_020dbdc0*)arg0);
+        RemoveEffectLoadTask_020dbf70((struct Struct_020dbdc0*)arg0);
         return;
     }
     if (var0 != 2) return;

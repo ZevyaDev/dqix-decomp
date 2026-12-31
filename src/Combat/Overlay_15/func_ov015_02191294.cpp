@@ -26,7 +26,7 @@ struct Struct_ov015_0218c03c_2
 
 struct Struct_ov015_02190e88
 {
-    Struct_ov015_0218c03c_2* unknown_0_;
+    Struct_ov015_0218c03c_2* pModel_0_;
     Struct_ov015_02190e88* pNext_4_;
 };
 
@@ -53,7 +53,7 @@ struct Struct_ov015_02190acc
     int unknown_2c0_;
     Struct_02029988_2 unknown_2c4_;
     char unknown_344_[0x350 - 0x344];
-    unsigned char unknown_350_;
+    unsigned char isRedrawNeeded_350_;
 };
 
 extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190acc* scene);
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         {
             Struct_ov015_0218c03c_2* var0 = arg0->unknown_30_;
             var0->unknown_3a_ = var0->unknown_3a_ == 0;
-            arg0->unknown_350_ = 1;
+            arg0->isRedrawNeeded_350_ = 1;
             return;
         }
         if (g_keyManager.TestKeysHeld(0x200))
@@ -95,9 +95,9 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
                 for (Struct_ov015_02190e88* var3 = arg0->unknown_2c_; var3 != NULL; var3 = var3->pNext_4_)
                 {
                     if (var2 == 0)
-                        var3->unknown_0_->unknown_44_ = 1;
+                        var3->pModel_0_->unknown_44_ = 1;
                     else
-                        var3->unknown_0_->unknown_44_ = 0;
+                        var3->pModel_0_->unknown_44_ = 0;
                 }
             }
             else if (var2 == 0)
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
             if (arg0->unknown_19f_)
             {
                 for (Struct_ov015_02190e88* var5 = arg0->unknown_2c_; var5 != NULL; var5 = var5->pNext_4_)
-                    func_ov015_0218f364(var5->unknown_0_, GetTextMenuEntryText_02029560(var4));
+                    func_ov015_0218f364(var5->pModel_0_, GetTextMenuEntryText_02029560(var4));
             }
             else
             {
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
             }
         }
         SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
-        arg0->unknown_350_ = 1;
+        arg0->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeysPressed(2))
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
     if (g_keyManager.TestKeysPressed(0x100))
     {
         if (arg0->unknown_30_->unknown_3a_)
-            arg0->unknown_350_ = 1;
+            arg0->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeyRepeat(0x20))
@@ -159,7 +159,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
                 var7 = var6;
             arg0->unknown_2c4_.cursorIndex_60_ = var7;
         }
-        arg0->unknown_350_ = 1;
+        arg0->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeyRepeat(0x10))
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
                 var9 = var8;
             arg0->unknown_2c4_.cursorIndex_60_ = var9;
         }
-        arg0->unknown_350_ = 1;
+        arg0->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeysHeld(0x20))
@@ -191,7 +191,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         arg0->unknown_2c0_ = 0;
         arg0->unknown_2bc_ -= 10;
         func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, -0x28);
-        arg0->unknown_350_ = 1;
+        arg0->isRedrawNeeded_350_ = 1;
         return;
     }
     if (!g_keyManager.TestKeysHeld(0x10))
@@ -206,5 +206,5 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
     arg0->unknown_2c0_ = 0;
     arg0->unknown_2bc_ -= 10;
     func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, 0x28);
-    arg0->unknown_350_ = 1;
+    arg0->isRedrawNeeded_350_ = 1;
 }

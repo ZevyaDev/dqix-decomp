@@ -33,7 +33,7 @@ extern "C" void ResetOAMManagerSpriteText_0203bd78(char* oamManager);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 
 extern "C" void* GetSpriteTextManager_0203bd14();
 extern "C" void* func_0203be4c(void);
@@ -48,9 +48,9 @@ extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadT
 #else
 extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int* loadTaskId, SafeAllocator* allocator);
 #endif
-extern "C" void func_020210f8(char* arg0, int* arg1, SafeAllocator* arg2);
+extern "C" void LoadMinimapImages_020210f8(char* subScreenDisplay, int* loadTaskIds, SafeAllocator* allocator);
 struct BGLayer_02020cb8;
-extern "C" void func_0202445c(void* arg0);
+extern "C" void CenterMapOnLeader_0202445c(void* subScreenDisplay);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
@@ -228,8 +228,8 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         if (func_0201b5b0(*zone)) {
             strcpy(subScreenDisplay->backgroundImageName_548_, data_020ef649);
             subScreenDisplay->mapScale_38_ = 0x2000;
-            subScreenDisplay->floorMapScreen_6c_ = allocator->Allocate(0x800);
-            WriteFloorMapScreen_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
+            subScreenDisplay->pFloorMapScreen_6c_ = allocator->Allocate(0x800);
+            WriteFloorMapScreen_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->pFloorMapScreen_6c_);
             subScreenDisplay->mapOffsetX_18_ = -1;
             subScreenDisplay->mapOffsetY_1c_ = -1;
             Struct_02021f88* group = (Struct_02021f88*)allocator->Allocate(0x14);
@@ -301,7 +301,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             subScreenDisplay->floorMapPaletteLoadTaskId_a1c_ = loader->QueueLoadFileInGP2(
                 *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
         } else {
-            func_020210f8((char*)subScreenDisplay, subScreenDisplay->imageLoadTaskIds_9d8_, allocator);
+            LoadMinimapImages_020210f8((char*)subScreenDisplay, subScreenDisplay->imageLoadTaskIds_9d8_, allocator);
         }
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     } else if (step == 3) {
@@ -323,7 +323,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->floorMapPaletteLoadTaskId_a1c_);
             subScreenDisplay->floorMapPaletteLoadTaskId_a1c_ = -1;
         }
-        func_0202445c(subScreenDisplay);
+        CenterMapOnLeader_0202445c(subScreenDisplay);
         RebuildPartyOrders_ov017_02191234(gameResources);
         subScreenDisplay->isRedrawPending_55c_ = 1;
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;

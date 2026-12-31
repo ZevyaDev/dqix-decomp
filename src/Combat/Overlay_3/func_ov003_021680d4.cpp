@@ -16,8 +16,8 @@ enum { Enum_ov003_021680d4_640 = 0x280 };
 enum { Enum_ov003_021680d4_92 = 0x5c };
 #endif
 
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 extern "C" int GetMessageWindow_020421a0();
 
 struct Struct_ov003_021680d4 {
@@ -55,12 +55,12 @@ extern "C" ARM void func_ov003_021680d4(struct Struct_ov003_021680d4* arg0, Safe
 #else
     for (var6 = 0; var6 < 0x10; var6++) {
 #endif
-        ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)((char*)arg0->pMetatiles_4d4_ + var6 * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)((char*)arg0->pMetatiles_4d4_ + var6 * 0x28)))->Reset();
     }
 
     void* var7 = arg1->Allocate(8);
     arg0->pSpriteList_4d8_ = var7;
-    ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)var7))->Reset();
+    ((OBJSpriteSet::List*)((SpriteList_02043368*)var7))->Reset();
 
     arg0->pTextBuffer_7c_ = *(int*)(GetMessageWindow_020421a0() + Enum_ov003_021680d4_92);
 }

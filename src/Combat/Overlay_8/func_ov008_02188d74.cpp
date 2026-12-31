@@ -13,7 +13,7 @@
 #include "Resource/StringList.h"
 
 struct Struct_0201099c_3;
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
@@ -74,7 +74,7 @@ extern "C" ARM int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008
         Struct_ov008_02188d74* spriteSet = battleRecords->unknown_73c_;
         spriteSet->inline_ov008_02188d74(battleRecords->unknown_740_, 1);
         for (int i = 0; i < 1; i++)
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&battleRecords->unknown_740_[i]))->Reset();
+            ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&battleRecords->unknown_740_[i]))->Reset();
         battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(LOW_REGION(4, 7)), NULL);
         battleRecords->loadStep_b12_++;
     }

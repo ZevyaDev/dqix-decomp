@@ -16,7 +16,7 @@ struct Struct_ov024_021e07b0 {
 struct Struct_ov024_021e07b0_2 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e07b0_3 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021e07b0_3* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e07b0* action, int amount);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021e07b0_3* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e07b0* actionData, int amount);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 struct Struct_ov024_021e04e0;
 extern "C" int IsEnraged_ov024_021e05e4(struct Struct_ov024_021e04e0* combatant);

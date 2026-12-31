@@ -11,16 +11,16 @@ extern "C" void func_020416c0(Struct_0204166c* arg0);
 enum { Enum_02043040_0 = 0 };
 #endif
 
-// USA: func_02043040
-extern "C" ARM void func_02043040(MessageWindow_02021b84* arg0) {
-    memset(arg0->unknown_2cc_, 0, sizeof(arg0->unknown_2cc_));
-    arg0->usedGlyphSlotCount_9b4_ = Enum_02043040_0;
-    for (int var0 = Enum_02043040_0; var0 < 0x80; ++var0) {
-        func_020416c0(&arg0->glyphSlots_9b8_[var0]);
-        arg0->unknown_17b8_[var0] = 0;
+// USA: ResetMessageTextState_02043040
+extern "C" ARM void ResetMessageTextState_02043040(MessageWindow_02021b84* messageWindow) {
+    memset(messageWindow->unknown_2cc_, 0, sizeof(messageWindow->unknown_2cc_));
+    messageWindow->usedGlyphSlotCount_9b4_ = Enum_02043040_0;
+    for (int i = Enum_02043040_0; i < 0x80; ++i) {
+        func_020416c0(&messageWindow->glyphSlots_9b8_[i]);
+        messageWindow->glyphSlotUseCounts_17b8_[i] = 0;
     }
-    arg0->scrollOffset_1868_ = 0;
-    arg0->messageState_9a0_ = 0;
-    arg0->hasTextSound_19b2_ = 0;
-    arg0->isScrolling_19b4_ = 0;
+    messageWindow->scrollOffset_1868_ = 0;
+    messageWindow->messageState_9a0_ = 0;
+    messageWindow->hasTextSound_19b2_ = 0;
+    messageWindow->isScrolling_19b4_ = 0;
 }

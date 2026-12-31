@@ -20,9 +20,9 @@ struct Struct_ov031_0222bb58 {
     signed char touchedRow_50_;
     unsigned char accessPointCount_51_;
     unsigned char unknown_52_[5];
-    unsigned char unknown_57_;
+    unsigned char isScrollBarDragged_57_;
     unsigned char unknown_58_;
-    unsigned char unknown_59_;
+    unsigned char hasPlayedRefusalSound_59_;
 };
 struct Struct_ov031_02290c8c_5 {
     unsigned char cursorIndex_0_;
@@ -33,52 +33,52 @@ extern Struct_ov031_02290c8c_5 gAccessPointListPage_ov031_02290c8c;
 extern unsigned char gFullScreenTouchRect_ov031_022493b8;
 extern unsigned char gAccessPointListTouchRects_ov031_02248e5c;
 
-// USA: func_ov031_0222bb58
-extern "C" ARM void func_ov031_0222bb58(void) {
-    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ != 0 || gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ != 0) {
+// USA: HandleAccessPointListInput_ov031_0222bb58
+extern "C" ARM void HandleAccessPointListInput_ov031_0222bb58(void) {
+    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ != 0 || gAccessPointListPage_ov031_02290c8c.pWork_4_->isScrollBarDragged_57_ != 0) {
         return;
     }
 
     if (IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) {
         gAccessPointListPage_ov031_02290c8c.pWork_4_->touchedRow_50_ = -1;
-        int var0 = 0;
-        unsigned char* var1 = &gAccessPointListTouchRects_ov031_02248e5c;
+        int itemIndex = 0;
+        unsigned char* touchRect = &gAccessPointListTouchRects_ov031_02248e5c;
         do {
-            if (IsTouchPressInRect_ov031_0223d49c(var1)) {
-                if (var0 < 4) {
-                    gAccessPointListPage_ov031_02290c8c.pWork_4_->touchedRow_50_ = (signed char)var0;
+            if (IsTouchPressInRect_ov031_0223d49c(touchRect)) {
+                if (itemIndex < 4) {
+                    gAccessPointListPage_ov031_02290c8c.pWork_4_->touchedRow_50_ = (signed char)itemIndex;
                     break;
                 }
                 SetButtonBarChoice_ov031_02222e20(1);
-                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)var0;
+                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)itemIndex;
                 ShowAccessPointListCursor_ov031_0222c8cc();
                 return;
             }
-            var0++;
-            var1 += 8;
-        } while ((unsigned int)var0 < 5);
+            itemIndex++;
+            touchRect += 8;
+        } while ((unsigned int)itemIndex < 5);
     }
 
     if (IsTouchReleaseInRect_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) {
-        unsigned char* var2 = &gAccessPointListTouchRects_ov031_02248e5c;
-        int var3 = 0;
+        unsigned char* rowTouchRect = &gAccessPointListTouchRects_ov031_02248e5c;
+        int releasedRow = 0;
         do {
-            if (IsTouchReleaseInRect_ov031_0223d5ac(var2)) {
-                signed char var4 = gAccessPointListPage_ov031_02290c8c.pWork_4_->touchedRow_50_;
-                if (var4 != var3) break;
-                unsigned char var5 = gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_;
-                if (var3 >= var5) {
+            if (IsTouchReleaseInRect_ov031_0223d5ac(rowTouchRect)) {
+                signed char touchedRow = gAccessPointListPage_ov031_02290c8c.pWork_4_->touchedRow_50_;
+                if (touchedRow != releasedRow) break;
+                unsigned char accessPointCount = gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_;
+                if (releasedRow >= accessPointCount) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
                     break;
                 }
                 SetButtonBarChoice_ov031_02222e20(1);
-                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)var3;
+                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)releasedRow;
                 ShowAccessPointListCursor_ov031_0222c8cc();
                 return;
             }
-            var3++;
-            var2 += 8;
-        } while (var3 < 4);
+            releasedRow++;
+            rowTouchRect += 8;
+        } while (releasedRow < 4);
     }
 
     if (AreKeysPressed_ov031_0223d354(1)) {
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x200)) {
-        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->hasPlayedRefusalSound_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x100)) {
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x100)) {
-        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->hasPlayedRefusalSound_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) {
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x40)) {
-        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->hasPlayedRefusalSound_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) {
@@ -119,6 +119,6 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x80)) {
-        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->hasPlayedRefusalSound_59_ = 0;
     }
 }

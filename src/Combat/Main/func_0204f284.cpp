@@ -21,7 +21,7 @@ extern "C" ARM void func_0204f284(Struct_0204f284* arg0, char* arg1, short arg2,
     if (var0 == NULL) {
         return;
     }
-    unsigned int var1 = var0->unknown_2_ >> 1;
-    func_0204e038(arg0, arg1, arg2, arg3, var1 * 2, var0->unknown_3_, arg5, arg6);
+    unsigned int var1 = var0->glyphWidth_2_ >> 1;
+    func_0204e038(arg0, arg1, arg2, arg3, var1 * 2, var0->glyphHeight_3_, arg5, arg6);
 }
 #endif

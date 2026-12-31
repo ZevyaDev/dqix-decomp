@@ -128,7 +128,7 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void*, int);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2*, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void*, int, int);
-extern "C" void func_ov006_0215951c(Struct_ov006_0215951c*);
+extern "C" void ResetIngredientListPages_ov006_0215951c(Struct_ov006_0215951c*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60*);
 extern "C" void ShowIngredientListLayoutGroup_ov006_021573c8(void*);
@@ -140,14 +140,14 @@ extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov00
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" int HasKrakPotCategoryItems_ov006_02159218(KrakPotMenu_ov006_02157a60*);
-extern "C" void func_ov006_02159094(Struct_ov006_02159094*);
+extern "C" void RemoveLastKrakPotChosenIngredient_ov006_02159094(Struct_ov006_02159094*);
 extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28*);
-extern "C" void func_ov006_0215943c(KrakPotMenu_ov006_02157a60*);
+extern "C" void ActivateKrakPotIngredientList_ov006_0215943c(KrakPotMenu_ov006_02157a60*);
 extern "C" int UpdateKrakPotIngredientList_ov006_02159564(void*);
 extern "C" void GetKrakPotCursorIngredient_ov006_02159274(KrakPotMenu_ov006_02157a60*, unsigned char*, short*, unsigned char*);
-extern "C" void func_ov006_021596f0(Struct_ov006_021596f0*);
+extern "C" void OpenKrakPotIngredientQuantityWindow_ov006_021596f0(Struct_ov006_021596f0*);
 extern "C" int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_02157a60*);
-extern "C" void func_ov006_02159108(KrakPotMenu_ov006_02157a60*, int, int, int);
+extern "C" void AddKrakPotChosenIngredient_ov006_02159108(KrakPotMenu_ov006_02157a60*, int, int, int);
 extern "C" SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 static inline unsigned char inline_ov006_0215bb7c(KrakPotMenu_ov006_02157a60* arg0) { SDK_NULL_ASSERT(arg0); return arg0->ingredientCategory_38a_; }
@@ -172,7 +172,7 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
         SetMenuLayoutWindowPalette_02080c68(menuLayout, menu->activeWindowId_36e_, 0);
         menu->unknown_370_ = -1;
         menu->quantity_38b_ = 0;
-        func_ov006_0215951c((Struct_ov006_0215951c*)menu);
+        ResetIngredientListPages_ov006_0215951c((Struct_ov006_0215951c*)menu);
         SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, 0x11, 0);
         ClearMenuLayoutWindowHighlights_020804fc(menuLayout, 0x11);
         DrawIngredientListPage_ov006_0215f4dc(menu);
@@ -191,7 +191,7 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
             return;
         menu->pCursorTextId_44_ = &menu->categoryTextId_362_;
         if (menu->previousCursorTextId_35e_ != *menu->pCursorTextId_44_) {
-            func_ov006_0215951c((Struct_ov006_0215951c*)menu);
+            ResetIngredientListPages_ov006_0215951c((Struct_ov006_0215951c*)menu);
             DrawIngredientListPage_ov006_0215f4dc(menu);
         }
         if (IsKrakPotConfirmPressed_ov006_02158a28(menu)) {
@@ -210,14 +210,14 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
                 menu->pCursorTextId_44_ = 0;
                 menu->state_38f_ = 6;
                 menu->step_390_ = 0;
-                func_ov006_02159094((Struct_ov006_02159094*)menu);
+                RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
                 ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
                 DrawIngredientListPage_ov006_0215f4dc(menu);
             }
             CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
         }
     } else if (menu->step_390_ == 2) {
-        func_ov006_0215943c(menu);
+        ActivateKrakPotIngredientList_ov006_0215943c(menu);
         ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
         menu->step_390_++;
     } else if (menu->step_390_ == 3) {
@@ -253,7 +253,7 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
         }
         CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     } else if (menu->step_390_ == 4) {
-        func_ov006_021596f0((Struct_ov006_021596f0*)menu);
+        OpenKrakPotIngredientQuantityWindow_ov006_021596f0((Struct_ov006_021596f0*)menu);
         menu->touchRepeatTimer_393_ = 0;
         menu->step_390_++;
     } else if (menu->step_390_ == 5) {
@@ -267,7 +267,7 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
             menu->pCursorTextId_44_ = 0;
             menu->unknown_394_ &= ~8;
             CloseMenuLayoutWindow_0207fdcc(menuLayout, 6);
-            func_ov006_02159108(menu, menu->ingredientCategory_38a_, menu->unknown_370_, menu->quantity_38b_);
+            AddKrakPotChosenIngredient_ov006_02159108(menu, menu->ingredientCategory_38a_, menu->unknown_370_, menu->quantity_38b_);
             ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
             menu->step_390_++;
             menu->unknown_394_ |= 0x20;
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateKrakPotThirdIngredientChoice_ov006_0215c680(KrakPotMen
             }
         } else {
             while (menu->ingredientIds_378_[0] > 0)
-                func_ov006_02159094((Struct_ov006_02159094*)menu);
+                RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
             ShowKrakPotChosenIngredients_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
             menu->state_38f_ = 5;
             menu->step_390_ = 0;

@@ -62,7 +62,7 @@ struct Struct_ov000_0215ab88 {
     int unknown_4c_;
 };
 
-extern "C" struct Struct_ov000_0215767c_8* func_ov000_02171d90(struct Struct_ov000_0215ab88* arg0, int arg1);
+extern "C" struct Struct_ov000_0215767c_8* FindPanelItemData_ov000_02171d90(struct Struct_ov000_0215ab88* panel, int itemId);
 extern "C" struct Struct_ov000_02171ffc_5* FindPanelActionData_ov000_02170cf8(struct Struct_ov000_0215ab88* panel, int actionId);
 
 // USA: func_ov000_02171ffc
@@ -74,7 +74,7 @@ extern "C" ARM int func_ov000_02171ffc(struct Struct_ov000_0215ab88* arg0) {
     short var1 = arg0->unknown_26_;
     int var2 = 2;
     if (arg0->unknown_1c_ == 4) {
-        struct Struct_ov000_0215767c_8* var3 = func_ov000_02171d90(arg0, arg0->unknown_2c_);
+        struct Struct_ov000_0215767c_8* var3 = FindPanelItemData_ov000_02171d90(arg0, arg0->unknown_2c_);
         if (var3 == 0) {
             return var2;
         }

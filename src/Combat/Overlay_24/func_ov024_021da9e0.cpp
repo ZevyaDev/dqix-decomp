@@ -78,17 +78,17 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 extern "C" void AppendTargetResult_ov000_0215ffc4(void* target, void* result, int listIndex);
 struct Struct_ov024_021da9e0_4;
 extern "C" void RecordActionTarget_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021da9e0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021da9e0_8* action, int amount);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021da9e0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021da9e0_8* actionData, int amount);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, int flagIndex);
 struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov024_021da9e0* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" struct Struct_ov024_021da9e0_8* FindActionData_02079e2c(char*, int);
-extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, struct Struct_ov024_021da9e0_8* action, int isCriticalHit, int defeatFlags);
+extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, struct Struct_ov024_021da9e0_8* actionData, int isCriticalHit, int defeatFlags);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021da9e0_2* actionRunner, int actorIndex, int enemyIndex, int rageTrigger);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
-extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021da9e0_2* actionRunner, int targetIndex, struct Struct_ov024_021da9e0_8* action, int isIneffective);
+extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021da9e0_2* actionRunner, int targetIndex, struct Struct_ov024_021da9e0_8* actionData, int isIneffective);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void SetActionResult_ov000_0215ccbc(void* battle, void* result, GameObject* combatant, short amount, short currHP, short currMP, unsigned long long flags, unsigned char isCriticalHit);
 

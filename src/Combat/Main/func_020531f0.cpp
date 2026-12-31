@@ -15,7 +15,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 struct Struct_02010604;
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
 
-extern "C" void func_ov017_021cc1f8(int arg0, const char* arg1, int arg2, int arg3);
+extern "C" void SendMemberGestures_ov017_021cc1f8(int memberIndex, const char* gestureIds, int gestureCount, int isGestureStopped);
 
 extern char gSoundEffectManager_02108760;
 
@@ -114,5 +114,5 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
         }
     }
 
-    func_ov017_021cc1f8(gameObject->obj3D_0_.unknown_4_, (const char*)gestureIds, 0, 1);
+    SendMemberGestures_ov017_021cc1f8(gameObject->obj3D_0_.unknown_4_, (const char*)gestureIds, 0, 1);
 }

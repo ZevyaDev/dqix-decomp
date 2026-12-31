@@ -19,19 +19,19 @@ unsigned long long GetCurrentTimestamp(void);
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" unsigned long long MakeFallbackUserId_ov031_0221be64(unsigned int variationNumber, unsigned int macAddressLowBytes, unsigned char isOtherMACPrefix, unsigned int arg3);
 
-struct Struct_ov031_0221bfe8_2 { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
+struct Struct_ov031_0221bfe8_2 { unsigned int randomState_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
 
 static inline void inline_ov031_0221bfe8_5(Struct_ov031_0221bfe8_2* arg0, unsigned int arg1) {
-    arg0->unknown_0_ = arg1;
+    arg0->randomState_0_ = arg1;
     arg0->unknown_4_ = 1566083941;
     arg0->unknown_8_ = 2531011;
 }
 static inline unsigned short inline_ov031_0221bfe8(Struct_ov031_0221bfe8_2* arg0, unsigned short arg1) {
-    arg0->unknown_0_ = arg0->unknown_4_ * arg0->unknown_0_ + arg0->unknown_8_;
+    arg0->randomState_0_ = arg0->unknown_4_ * arg0->randomState_0_ + arg0->unknown_8_;
     if (arg1) {
-        return (unsigned short)(((arg0->unknown_0_ >> 16) * arg1) >> 16);
+        return (unsigned short)(((arg0->randomState_0_ >> 16) * arg1) >> 16);
     } else {
-        return (unsigned short)(arg0->unknown_0_ >> 16);
+        return (unsigned short)(arg0->randomState_0_ >> 16);
     }
 }
 
@@ -66,8 +66,8 @@ extern "C" ARM int func_ov031_0221c258(Struct_ov031_0221bfe8* arg0) {
     arg0->fallbackUserId_8_ = 0;
     while (arg0->fallbackUserId_8_ == 0) {
         inline_ov031_0221bfe8(&var4, 0);
-        while (var4.unknown_0_ == 0 || arg0->userIdSeed_12_ == (unsigned short)var4.unknown_0_) inline_ov031_0221bfe8(&var4, 0);
-        arg0->userIdSeed_12_ = (unsigned short)var4.unknown_0_;
+        while (var4.randomState_0_ == 0 || arg0->userIdSeed_12_ == (unsigned short)var4.randomState_0_) inline_ov031_0221bfe8(&var4, 0);
+        arg0->userIdSeed_12_ = (unsigned short)var4.randomState_0_;
         arg0->fallbackUserId_8_ = MakeFallbackUserId_ov031_0221be64(arg0->userIdSeed_12_, var6, var5, 0);
     }
     return 1;

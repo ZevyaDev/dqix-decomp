@@ -17,7 +17,7 @@ struct Struct_ov004_021688d4 { unsigned int components_0_[3]; };
 
 extern "C" int FindNPCIndexById_0203dfdc(void* npcManager, int id);
 struct Struct_02040a90;
-extern "C" int func_02040a90(struct Struct_02040a90* arg0);
+extern "C" int GetNPCFacingAfterTurn_02040a90(struct Struct_02040a90* npc);
 
 extern "C" int fix32_Atan2(int, int);
 struct Struct_02033834_2;
@@ -54,7 +54,7 @@ extern "C" ARM int StartCelestriaTalk_ov004_021688d4(void) {
         *(int*)(messageWindow + 0x1838) = npcIndex;
 #endif
 
-        int npcFacing = func_02040a90((struct Struct_02040a90*)npc);
+        int npcFacing = GetNPCFacingAfterTurn_02040a90((struct Struct_02040a90*)npc);
 #if defined(jpn)
         *(int*)(messageWindow + 0x170c) = npcFacing;
 #else

@@ -15,7 +15,7 @@
 #endif
 
 struct MenuLayout_0207fe44;
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2 {
     char unknown_0_[0x15];
     unsigned char unknown_15_;
@@ -33,7 +33,7 @@ struct Struct_ov003_02165278_2 {
     char unknown_0_[RG(0x324, 0x20c)];
     struct MenuLayout_0207fe44* pMenuLayout_324_;
     char unknown_328_[RG(0x38c - 0x328, 0x274 - 0x210)];
-    struct SpriteAnimationList_0205a254* pAllocatedSpriteList_38c_;
+    struct SpriteList_0205a254* pAllocatedSpriteList_38c_;
     char unknown_390_[RG(0x464 - 0x390, 0x28c - 0x278)];
     unsigned int flags_464_;
     char unknown_468_[0x484 - 0x468];
@@ -47,7 +47,7 @@ struct Struct_ov003_02165278_2 {
 
 extern "C" void* func_020d6c00(void);
 extern "C" Struct_ov003_02165278* GetNoticeQueue_020936f8(void);
-extern "C" void func_ov003_021612c0(struct Struct_ov003_02165278_2* arg0);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(struct Struct_ov003_02165278_2* pattyMenu);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(struct Struct_ov003_02165278_2* pattyMenu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         arg0->messageId_484_ = 0x19;
         arg0->step_4a4_++;
     } else if (var2 == 0xc) {
-        func_ov003_021612c0(arg0);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(arg0);
         arg0->step_4a4_++;
     } else if (var2 == 0xd) {
         int var4 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         }
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)var6, 1);
     } else if (var2 == 0x11) {
-        func_ov003_021612c0(arg0);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(arg0);
         arg0->step_4a4_++;
     } else if (var2 == 0x12) {
         int var7 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);

@@ -2,23 +2,23 @@
 
 struct Struct_ov027_021dd940_4 {
     unsigned char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char state_24_;
 };
 
 extern "C" {
     int func_ov027_021daecc();
     void func_ov027_021daf6c();
     void func_ov027_021dafc0(int, int, int);
-    void func_ov027_021db124();
+    void BeginMultibootConsoleListSend_ov027_021db124();
     void func_ov027_021db154(int, int, int);
 }
 
 extern Struct_ov027_021dd940_4 gMultibootHostInfoSender_ov027_021dd940;
 
-// USA: func_ov027_021dae40
-extern "C" ARM void func_ov027_021dae40(int arg0, int arg1, int arg2) {
+// USA: SendNextMultibootHostInfo_ov027_021dae40
+extern "C" ARM void SendNextMultibootHostInfo_ov027_021dae40(int gameId, int sessionId, int hostFlags) {
     for (;;) {
-        switch (gMultibootHostInfoSender_ov027_021dd940.unknown_24_) {
+        switch (gMultibootHostInfoSender_ov027_021dd940.state_24_) {
             case 0:
             case 1:
                 if (func_ov027_021daecc() == 0)
@@ -28,13 +28,13 @@ extern "C" ARM void func_ov027_021dae40(int arg0, int arg1, int arg2) {
                 func_ov027_021daf6c();
                 break;
             case 3:
-                func_ov027_021dafc0(arg0, arg1, arg2);
+                func_ov027_021dafc0(gameId, sessionId, hostFlags);
                 return;
             case 4:
-                func_ov027_021db124();
+                BeginMultibootConsoleListSend_ov027_021db124();
                 break;
             case 5:
-                func_ov027_021db154(arg0, arg1, arg2);
+                func_ov027_021db154(gameId, sessionId, hostFlags);
                 return;
             case 6:
             default:

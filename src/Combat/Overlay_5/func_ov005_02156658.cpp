@@ -21,31 +21,31 @@ extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215395
 extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_02153954*, int);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954*);
 
-// USA: func_ov005_02156658
-extern "C" ARM void func_ov005_02156658(Struct_ov005_02153954* arg0, int arg1, int arg2) {
-    int var0 = 0;
-    if ((arg0->flags_3dcc_ & 4) && arg2 > 1 && arg2 < 19 && arg1 > 129 && arg1 < 255) {
-        unsigned char var1 = arg0->unknown_3dbc_;
-        int var2 = 113;
-        for (int var3 = 0; var3 < 8; ++var3) {
-            var2 += 16;
-            if (var3 == 7) --var2;
-            int var4 = var2 + 16;
-            if (arg1 >= var2 && arg1 < var4) { var1 = var3; break; }
+// USA: ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658
+extern "C" ARM void ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY) {
+    int isCategoryOrPageChanged = 0;
+    if ((equipMenuUI->flags_3dcc_ & 4) && touchY > 1 && touchY < 19 && touchX > 129 && touchX < 255) {
+        unsigned char categoryIndex = equipMenuUI->unknown_3dbc_;
+        int tabLeft = 113;
+        for (int i = 0; i < 8; ++i) {
+            tabLeft += 16;
+            if (i == 7) --tabLeft;
+            int tabRight = tabLeft + 16;
+            if (touchX >= tabLeft && touchX < tabRight) { categoryIndex = i; break; }
         }
-        arg0->flags_3dcc_ |= 0x100;
-        var0 = SelectEquipMenuCategory_ov005_02158560(arg0, var1, 0);
-        SetEquipMenuMode_ov005_0215792c(arg0, 2);
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, var1);
+        equipMenuUI->flags_3dcc_ |= 0x100;
+        isCategoryOrPageChanged = SelectEquipMenuCategory_ov005_02158560(equipMenuUI, categoryIndex, 0);
+        SetEquipMenuMode_ov005_0215792c(equipMenuUI, 2);
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, categoryIndex);
     }
-    if ((arg0->flags_3dcc_ & 8) && arg2 > 157 && arg2 < 174) {
-        int var5 = 0;
-        if (arg1 > 137 && arg1 < 153) var5 = -1;
-        if (arg1 > 230 && arg1 < 246) var5 = 1;
-        if (var5 == 0) return;
-        var0 = ChangeEquipMenuPage_ov005_021585fc(arg0, var5);
-        if (var5 < 0) arg0->flags_3dcc_ |= 0x20000;
-        else arg0->flags_3dcc_ |= 0x40000;
+    if ((equipMenuUI->flags_3dcc_ & 8) && touchY > 157 && touchY < 174) {
+        int pageStep = 0;
+        if (touchX > 137 && touchX < 153) pageStep = -1;
+        if (touchX > 230 && touchX < 246) pageStep = 1;
+        if (pageStep == 0) return;
+        isCategoryOrPageChanged = ChangeEquipMenuPage_ov005_021585fc(equipMenuUI, pageStep);
+        if (pageStep < 0) equipMenuUI->flags_3dcc_ |= 0x20000;
+        else equipMenuUI->flags_3dcc_ |= 0x40000;
     }
-    if (var0) FillEquipMenuItemGrid_ov005_021555c0(arg0);
+    if (isCategoryOrPageChanged) FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
 }

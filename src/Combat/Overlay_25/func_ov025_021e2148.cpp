@@ -5,7 +5,7 @@ struct Struct_ov025_021e2148_4 {
     unsigned char cellIndex_0_;
     unsigned char totalCost_1_;
     unsigned char pathCost_2_;
-    unsigned char unknown_3_;
+    unsigned char extraCost_3_;
     unsigned char parentCellIndex_4_;
     unsigned char isBlocked_5_;
     char unknown_6_[2];
@@ -17,14 +17,14 @@ struct Struct_ov025_021e2148 {
 };
 
 struct Struct_ov025_021e2148_2 {
-    Struct_ov025_021e2148_4* unknown_0_;
-    int unknown_4_;
-    unsigned char unknown_8_[12];
+    Struct_ov025_021e2148_4* pNodes_0_;
+    int nodeCount_4_;
+    unsigned char blockedCells_8_[12];
     unsigned char blockedCellCount_14_;
 };
 
 struct Struct_ov025_021e2148_3 {
-    unsigned char unknown_0_[6];
+    unsigned char adjacentCells_0_[6];
 };
 
 struct Struct_ov000_02171720;
@@ -51,108 +51,108 @@ extern "C" void func_ov025_021e244c(Struct_ov000_0217179c* arg0, Struct_ov000_02
 extern "C" int func_ov025_021e24a8(Struct_ov025_021e2148* arg0, Struct_ov025_021e2148_4* arg1);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e2148_3* outAdjacentCells, const int* cell);
 
-// USA: func_ov025_021e2148
-extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, int arg2, unsigned char* arg3, int arg4) {
-    if (arg0->unknown_0_ == NULL) {
+// USA: FindCellPath_ov025_021e2148
+extern "C" ARM int FindCellPath_ov025_021e2148(Struct_ov025_021e2148_2* pathfinder, int startCell, int destinationCell, unsigned char* outPath, int maxCellCount) {
+    if (pathfinder->pNodes_0_ == NULL) {
         return 0;
     }
-    if (arg0->unknown_4_ <= arg1) {
+    if (pathfinder->nodeCount_4_ <= startCell) {
         return 0;
     }
-    if (arg0->unknown_4_ <= arg2) {
+    if (pathfinder->nodeCount_4_ <= destinationCell) {
         return 0;
     }
-    memset(arg0->unknown_0_, 0, arg0->unknown_4_ * sizeof(Struct_ov025_021e2148_4));
+    memset(pathfinder->pNodes_0_, 0, pathfinder->nodeCount_4_ * sizeof(Struct_ov025_021e2148_4));
 
-    Struct_ov025_021e2148 var0;
-    Struct_ov025_021e2148 var1;
-    var0.pHead_0_ = NULL;
-    var1.pHead_0_ = NULL;
+    Struct_ov025_021e2148 openNodes;
+    Struct_ov025_021e2148 closedNodes;
+    openNodes.pHead_0_ = NULL;
+    closedNodes.pHead_0_ = NULL;
 
-    unsigned char* var2 = arg0->unknown_8_;
-    for (int var3 = 0; var3 < arg0->blockedCellCount_14_; var3++) {
-        int var4 = var2[var3];
-        if (arg0->unknown_4_ <= var4) {
+    unsigned char* blockedCells = pathfinder->blockedCells_8_;
+    for (int i = 0; i < pathfinder->blockedCellCount_14_; i++) {
+        int blockedCell = blockedCells[i];
+        if (pathfinder->nodeCount_4_ <= blockedCell) {
             return 0;
         }
-        arg0->unknown_0_[var4].isBlocked_5_ = 1;
+        pathfinder->pNodes_0_[blockedCell].isBlocked_5_ = 1;
     }
 
-    Struct_ov025_021e2148_4* var5 = &arg0->unknown_0_[arg1];
-    var5->cellIndex_0_ = arg1;
-    var5->totalCost_1_ = 0;
-    var5->pathCost_2_ = 0;
-    var5->unknown_3_ = 0;
-    var5->parentCellIndex_4_ = 0xff;
-    var5->pNext_8_ = NULL;
-    var5->isBlocked_5_ = 0;
-    func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var5);
+    Struct_ov025_021e2148_4* startNode = &pathfinder->pNodes_0_[startCell];
+    startNode->cellIndex_0_ = startCell;
+    startNode->totalCost_1_ = 0;
+    startNode->pathCost_2_ = 0;
+    startNode->extraCost_3_ = 0;
+    startNode->parentCellIndex_4_ = 0xff;
+    startNode->pNext_8_ = NULL;
+    startNode->isBlocked_5_ = 0;
+    func_ov025_021e23d0((Struct_ov000_02171720*)&openNodes, (Struct_ov000_02171720_2*)startNode);
 
-    Struct_ov025_021e2148_4* var6;
+    Struct_ov025_021e2148_4* currentNode;
     while (true) {
-        if (func_ov025_021e2494(&var0)) {
+        if (func_ov025_021e2494(&openNodes)) {
             return 0;
         }
-        var6 = func_ov025_021e23e8((Struct_ov000_02171738*)&var0);
-        if (var6->cellIndex_0_ == arg2) {
+        currentNode = func_ov025_021e23e8((Struct_ov000_02171738*)&openNodes);
+        if (currentNode->cellIndex_0_ == destinationCell) {
             break;
         }
-        func_ov025_021e23d0((Struct_ov000_02171720*)&var1, (Struct_ov000_02171720_2*)var6);
+        func_ov025_021e23d0((Struct_ov000_02171720*)&closedNodes, (Struct_ov000_02171720_2*)currentNode);
 
-        Struct_ov025_021e2148_3 var7;
-        Struct_ov025_021e2148_3 var8;
-        int var9 = var6->cellIndex_0_;
-        GetAdjacentCells_ov000_0216f82c(&var8, &var9);
-        var7 = var8;
+        Struct_ov025_021e2148_3 adjacentCells;
+        Struct_ov025_021e2148_3 adjacentCellsResult;
+        int currentCell = currentNode->cellIndex_0_;
+        GetAdjacentCells_ov000_0216f82c(&adjacentCellsResult, &currentCell);
+        adjacentCells = adjacentCellsResult;
 
-        for (int var10 = 0; var10 < 6; var10++) {
-            int var11 = var7.unknown_0_[var10];
-            if (var11 == 0xff) {
+        for (int j = 0; j < 6; j++) {
+            int adjacentCell = adjacentCells.adjacentCells_0_[j];
+            if (adjacentCell == 0xff) {
                 continue;
             }
-            Struct_ov025_021e2148_4* var12 = &arg0->unknown_0_[var11];
-            var12->cellIndex_0_ = var11;
-            if (arg0->unknown_4_ <= var11) {
+            Struct_ov025_021e2148_4* adjacentNode = &pathfinder->pNodes_0_[adjacentCell];
+            adjacentNode->cellIndex_0_ = adjacentCell;
+            if (pathfinder->nodeCount_4_ <= adjacentCell) {
                 return 0;
             }
-            if (var12->isBlocked_5_ != 0) {
+            if (adjacentNode->isBlocked_5_ != 0) {
                 continue;
             }
-            var6->pathCost_2_ = var6->totalCost_1_ - var6->unknown_3_;
-            int var13 = var6->pathCost_2_ + 1;
-            if (func_ov025_021e24a8(&var0, var12)) {
-                if (var13 < var12->totalCost_1_) {
-                    var12->totalCost_1_ = var13;
-                    var12->parentCellIndex_4_ = var6->cellIndex_0_;
+            currentNode->pathCost_2_ = currentNode->totalCost_1_ - currentNode->extraCost_3_;
+            int newCost = currentNode->pathCost_2_ + 1;
+            if (func_ov025_021e24a8(&openNodes, adjacentNode)) {
+                if (newCost < adjacentNode->totalCost_1_) {
+                    adjacentNode->totalCost_1_ = newCost;
+                    adjacentNode->parentCellIndex_4_ = currentNode->cellIndex_0_;
                 }
-            } else if (func_ov025_021e24a8(&var1, var12)) {
-                if (var13 < var12->totalCost_1_) {
-                    var12->totalCost_1_ = var13;
-                    var12->parentCellIndex_4_ = var6->cellIndex_0_;
-                    func_ov025_021e244c((Struct_ov000_0217179c*)&var1, (Struct_ov000_0217179c_2*)var12);
-                    func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var12);
+            } else if (func_ov025_021e24a8(&closedNodes, adjacentNode)) {
+                if (newCost < adjacentNode->totalCost_1_) {
+                    adjacentNode->totalCost_1_ = newCost;
+                    adjacentNode->parentCellIndex_4_ = currentNode->cellIndex_0_;
+                    func_ov025_021e244c((Struct_ov000_0217179c*)&closedNodes, (Struct_ov000_0217179c_2*)adjacentNode);
+                    func_ov025_021e23d0((Struct_ov000_02171720*)&openNodes, (Struct_ov000_02171720_2*)adjacentNode);
                 }
             } else {
-                var12->totalCost_1_ = var13;
-                var12->parentCellIndex_4_ = var6->cellIndex_0_;
-                func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var12);
+                adjacentNode->totalCost_1_ = newCost;
+                adjacentNode->parentCellIndex_4_ = currentNode->cellIndex_0_;
+                func_ov025_021e23d0((Struct_ov000_02171720*)&openNodes, (Struct_ov000_02171720_2*)adjacentNode);
             }
         }
     }
 
-    Struct_ov025_021e2148_4* var14 = &arg0->unknown_0_[arg2];
-    int var15 = 0;
+    Struct_ov025_021e2148_4* pathNode = &pathfinder->pNodes_0_[destinationCell];
+    int pathCellCount = 0;
     while (true) {
-        arg3[var15] = var14->cellIndex_0_;
-        var15++;
-        if (arg4 <= var15) {
+        outPath[pathCellCount] = pathNode->cellIndex_0_;
+        pathCellCount++;
+        if (maxCellCount <= pathCellCount) {
             break;
         }
-        int var16 = var14->parentCellIndex_4_;
-        if (arg0->unknown_4_ <= var16) {
+        int parentCell = pathNode->parentCellIndex_4_;
+        if (pathfinder->nodeCount_4_ <= parentCell) {
             break;
         }
-        var14 = &arg0->unknown_0_[var16];
+        pathNode = &pathfinder->pNodes_0_[parentCell];
     }
-    return var15;
+    return pathCellCount;
 }

@@ -19,7 +19,7 @@ extern "C" ARM void func_ov023_021dab5c(CompanionCreationMenu_ov009_021842a0* ar
         var5 = var2 - 0x7000;
         var4 = var7 - 0x1000;
         var6 = var8 - 0x1000;
-        if (GetMenuCursorItemCount_0205bafc(&arg0->keyCursor_bec_) == 8 && arg0->keyCursor_bec_.unknown_c_ == 1) {
+        if (GetMenuCursorItemCount_0205bafc(&arg0->keyCursor_bec_) == 8 && arg0->keyCursor_bec_.rowCount_c_ == 1) {
             var3 = var1 - 0x4000;
             var5 = var2 - 0x4000;
             var4 = var7 - 0x4000;

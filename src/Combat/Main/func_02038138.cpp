@@ -58,7 +58,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68*, int);
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58*, unsigned char);
 extern "C" int GetCameraYaw_0202e7f0(void*);
 int fix32ReduceAngle0To2Pi(int);
-extern "C" struct Struct_02038138_2* func_0201e8fc(struct Struct_0201e8fc_2*, struct Struct_ov009_0218aa28*);
+extern "C" struct Struct_02038138_2* FindFacingBoxAtPosition_0201e8fc(struct Struct_0201e8fc_2*, struct Struct_ov009_0218aa28*);
 int fix32SignedAngleDistance(int, int);
 int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
@@ -147,7 +147,7 @@ extern "C" ARM void UpdateMovementFromInput_02038138(struct Struct_02038138_4* p
         if (partyMember->alignedKeyDirection_255_ == partyMember->keyDirection_250_) {
             facing = partyMember->alignedFacing_256_;
         } else {
-            struct Struct_02038138_2* facingBox = func_0201e8fc((struct Struct_0201e8fc_2*)(zoneBytes + RG(0x6c, 0x8c)), &partyMember->position_44_);
+            struct Struct_02038138_2* facingBox = FindFacingBoxAtPosition_0201e8fc((struct Struct_0201e8fc_2*)(zoneBytes + RG(0x6c, 0x8c)), &partyMember->position_44_);
             if (facingBox) {
                 if (fix32abs(fix32SignedAngleDistance(facing, facingBox->angle_18_)) < 0xc91) {
                     partyMember->alignedKeyDirection_255_ = partyMember->keyDirection_250_;

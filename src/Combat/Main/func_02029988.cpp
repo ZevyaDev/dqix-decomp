@@ -67,7 +67,7 @@ struct Struct_02029988;
 
 extern "C" void func_02029634(Struct_02029988_2* arg0, int arg1);
 extern "C" Struct_02029988_3* GetTextMenuEntry_0202a9ac(Struct_02029634*, int);
-extern "C" void func_0202a91c(Struct_02029634_3*);
+extern "C" void CloseTextMenu_0202a91c(Struct_02029634_3*);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void func_0202ad98(int arg0, int arg1, int arg2, const char* arg3, ...);
 extern "C" void DrawFormattedScreenText_020290e8(int x, int y, const char* format, ...);
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                             menu->cursorIndex_60_ = releasedIndex;
                             if (menu->cursorIndex_60_ < 0 || selectedEntry->entryType_0_ != 1) {
                                 if (menu->flags_6d_ & 2) return;
-                                func_0202a91c((Struct_02029634_3*)menu);
+                                CloseTextMenu_0202a91c((Struct_02029634_3*)menu);
                                 menu->isConfirmed_6e_ = 1;
                                 return;
                             }

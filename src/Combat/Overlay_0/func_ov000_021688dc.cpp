@@ -185,7 +185,7 @@ struct LocalWireless_0202b2f0;
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_ov017_021cc4b8(int arg0, int arg1, int arg2);
+extern "C" void SendMemberDetailsRequest_ov017_021cc4b8(int memberIndex, int recipientIndex, int requestedDetails);
 extern "C" void SetPartyMemberFieldAbsence_02053ec8(void* member, int fieldAbsence);
 
 struct Struct_02010604;
@@ -400,10 +400,10 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                         continue;
                     }
                     if (!IsLocalWirelessPlayerJoined_0202c1c0(wireless, i)) {
-                        func_ov017_021cc4b8(i, 0, 8);
+                        SendMemberDetailsRequest_ov017_021cc4b8(i, 0, 8);
                         continue;
                     }
-                    func_ov017_021cc4b8(i, i, 8);
+                    SendMemberDetailsRequest_ov017_021cc4b8(i, i, 8);
                 }
                 *((unsigned char*)partyMember + 0xe0) |= 0x20;
             }

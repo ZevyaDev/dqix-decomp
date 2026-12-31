@@ -19,49 +19,49 @@ struct Struct_ov017_021ccfd0 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned char memberIndex_4_0_ : 3;
-    unsigned char unknown_4_3_ : 3;
+    unsigned char count_4_3_ : 3;
     unsigned char unknown_4_6_ : 2;
     unsigned char unknown_5_;
     short skillEntryIds_6_[7];
 };
 
-// USA: func_ov017_021ccfd0
-extern "C" ARM void func_ov017_021ccfd0(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (!var1) {
+// USA: QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0
+extern "C" ARM void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMember) {
         return;
     }
-    int var2 = func_02053c6c((unsigned char*)var1);
-    if (!var2) {
+    int memberData = func_02053c6c((unsigned char*)partyMember);
+    if (!memberData) {
         return;
     }
 
-    unsigned short var3[288];
-    void* var4;
-    int var5;
-    int var6;
-    int var7;
+    unsigned short learnedSkillEntryIds[288];
+    void* packetQueue;
+    int sentCount;
+    int packetIndex;
+    int learnedSkillEntryCount;
 
-    var7 = (unsigned short)func_02083a50((struct Struct_02083a50*)var2, (short*)var3, 0x11f);
-    var4 = func_0202ae24();
-    var5 = 0;
-    var6 = 0;
-    struct Struct_ov017_021ccfd0 var8;
-    var8.kind_0_ = 0x10;
-    var8.memberIndex_4_0_ = (unsigned char)arg0;
+    learnedSkillEntryCount = (unsigned short)func_02083a50((struct Struct_02083a50*)memberData, (short*)learnedSkillEntryIds, 0x11f);
+    packetQueue = func_0202ae24();
+    sentCount = 0;
+    packetIndex = 0;
+    struct Struct_ov017_021ccfd0 packet;
+    packet.kind_0_ = 0x10;
+    packet.memberIndex_4_0_ = (unsigned char)memberIndex;
 
-    while (var5 < var7) {
-        int var9 = 0;
-        for (; var9 < 7; var9++) {
-            if (var7 <= var5 + var9) {
+    while (sentCount < learnedSkillEntryCount) {
+        int i = 0;
+        for (; i < 7; i++) {
+            if (learnedSkillEntryCount <= sentCount + i) {
                 break;
             }
-            var8.skillEntryIds_6_[var9] = var3[var6 * 7 + var9];
+            packet.skillEntryIds_6_[i] = learnedSkillEntryIds[packetIndex * 7 + i];
         }
-        var8.unknown_4_3_ = var9;
-        QueueOutgoingPacket_0205e330(var4, &var8, 0);
-        var5 += var8.unknown_4_3_;
-        var6++;
+        packet.count_4_3_ = i;
+        QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+        sentCount += packet.count_4_3_;
+        packetIndex++;
     }
 }

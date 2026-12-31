@@ -16,10 +16,10 @@ struct Struct_ov024_021e9b24 {
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 
 // USA: SelectActionOutcomeMessage_ov024_021e9b24
-extern "C" ARM unsigned short SelectActionOutcomeMessage_ov024_021e9b24(void* actionRunner, int targetIndex, struct Struct_ov024_021e9b24* action, int isIneffective) {
+extern "C" ARM unsigned short SelectActionOutcomeMessage_ov024_021e9b24(void* actionRunner, int targetIndex, struct Struct_ov024_021e9b24* actionData, int isIneffective) {
 	if (isIneffective != 0) {
-		return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->resultMessageIds_24_.secondMessageId_1_2_, action->resultMessageIds_24_.thirdMessageId_2_4_);
+		return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	} else {
-		return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
+		return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
 	}
 }

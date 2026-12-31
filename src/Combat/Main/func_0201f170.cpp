@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0201f170 {
-    signed short unknown_0_;
+    signed short idOrTimeOfDay_0_;
     char unknown_2_[0xa];
 };
 
@@ -14,7 +14,7 @@ struct Struct_0201ec00 {
 extern "C" ARM struct Struct_0201f170* FindBMDJResourceRecord_0201f170(struct Struct_0201ec00* bmdjData, int recordId) {
     int i;
     for (i = 0; i < bmdjData->resourceRecordCount_4_; i++) {
-        if (recordId == bmdjData->pResourceRecords_0_[i].unknown_0_) {
+        if (recordId == bmdjData->pResourceRecords_0_[i].idOrTimeOfDay_0_) {
             return &bmdjData->pResourceRecords_0_[i];
         }
     }

@@ -4,9 +4,9 @@
 #include <NitroSDK/Timing.h>
 
 struct Struct_ov031_0224e6a0_3 {
-    unsigned short unknown_0_;
+    unsigned short replyCode_0_;
     unsigned short unknown_2_;
-    int unknown_4_;
+    int hasReply_4_;
     unsigned long unknown_8_;
 };
 extern Struct_ov031_0224e6a0_3 gConnectionSettingsStorage_ov031_0224e6a0;
@@ -107,66 +107,66 @@ static inline Type_020b0a1c_2 inline_ov031_0221b284_5(void) {
     return TRUE;
 }
 
-// USA: func_ov031_0221b284
-extern "C" ARM int func_ov031_0221b284(int arg0, unsigned long arg1, unsigned long arg2, unsigned char *arg3) {
-    Type_020b0a1c_2 var0 = FALSE;
-    Type_020b1300 *var1 = gNVRAMStatusBuffer_ov031_0224e6c0;
-    Type_ov031_0221b284 var2;
+// USA: RunNVRAMCommand_ov031_0221b284
+extern "C" ARM int RunNVRAMCommand_ov031_0221b284(int command, unsigned long nvramOffset, unsigned long size, unsigned char *buffer) {
+    Type_020b0a1c_2 isCommandSent = FALSE;
+    Type_020b1300 *statusBuffer = gNVRAMStatusBuffer_ov031_0224e6c0;
+    Type_ov031_0221b284 writeStartTime;
 
     while (TRUE) {
-        if (!var0) {
-            gConnectionSettingsStorage_ov031_0224e6a0.unknown_4_ = 0;
-            switch (arg0) {
+        if (!isCommandSent) {
+            gConnectionSettingsStorage_ov031_0224e6a0.hasReply_4_ = 0;
+            switch (command) {
             case NVRAM_CMD_READ:
-                var0 = inline_ov031_0221b284_6(arg1, arg2, (Type_020b11c8)arg3);
+                isCommandSent = inline_ov031_0221b284_6(nvramOffset, size, (Type_020b11c8)buffer);
                 break;
             case NVRAM_CMD_WRITE:
-                var0 = inline_ov031_0221b284();
+                isCommandSent = inline_ov031_0221b284();
                 break;
             case NVRAM_CMD_PROGRAM:
-                var0 = inline_ov031_0221b284_2(arg1, arg2, (Type_020b11c8)arg3);
-                var2 = GetCurrentTimestamp();
+                isCommandSent = inline_ov031_0221b284_2(nvramOffset, size, (Type_020b11c8)buffer);
+                writeStartTime = GetCurrentTimestamp();
                 break;
             case NVRAM_CMD_CHECK_WREN:
             case NVRAM_CMD_WAIT_WRITE:
-                var0 = inline_ov031_0221b284_3(var1);
+                isCommandSent = inline_ov031_0221b284_3(statusBuffer);
                 break;
             case NVRAM_CMD_ABORT:
-                var0 = inline_ov031_0221b284_4();
+                isCommandSent = inline_ov031_0221b284_4();
                 break;
             case NVRAM_CMD_WRITE_DISABLE:
-                var0 = inline_ov031_0221b284_5();
+                isCommandSent = inline_ov031_0221b284_5();
                 break;
             }
-        } else if (gConnectionSettingsStorage_ov031_0224e6a0.unknown_4_ == 1) {
-            var0 = FALSE;
-            if (gConnectionSettingsStorage_ov031_0224e6a0.unknown_0_ != 0) {
+        } else if (gConnectionSettingsStorage_ov031_0224e6a0.hasReply_4_ == 1) {
+            isCommandSent = FALSE;
+            if (gConnectionSettingsStorage_ov031_0224e6a0.replyCode_0_ != 0) {
                 break;
             }
-            switch (arg0) {
+            switch (command) {
             case NVRAM_CMD_READ:
                 return TRUE;
             case NVRAM_CMD_WRITE:
-                arg0 = NVRAM_CMD_CHECK_WREN;
+                command = NVRAM_CMD_CHECK_WREN;
                 break;
             case NVRAM_CMD_PROGRAM:
-                arg0 = NVRAM_CMD_WAIT_WRITE;
+                command = NVRAM_CMD_WAIT_WRITE;
                 break;
             case NVRAM_CMD_CHECK_WREN:
             case NVRAM_CMD_WAIT_WRITE:
-                InvalidateDataCacheRange(var1, 1);
-                if (arg0 == NVRAM_CMD_CHECK_WREN) {
-                    if (var1[0] & NVRAM_STATUS_WEL) {
-                        arg0 = NVRAM_CMD_PROGRAM;
+                InvalidateDataCacheRange(statusBuffer, 1);
+                if (command == NVRAM_CMD_CHECK_WREN) {
+                    if (statusBuffer[0] & NVRAM_STATUS_WEL) {
+                        command = NVRAM_CMD_PROGRAM;
                     } else {
                         return FALSE;
                     }
                 } else {
-                    if (!(var1[0] & NVRAM_STATUS_BUSY)) {
+                    if (!(statusBuffer[0] & NVRAM_STATUS_BUSY)) {
                         return TRUE;
                     }
-                    if ((var1[0] & NVRAM_STATUS_ERR) || (GetCurrentTimestamp() - var2) * 64 / 0x82EA > 4000) {
-                        arg0 = NVRAM_CMD_ABORT;
+                    if ((statusBuffer[0] & NVRAM_STATUS_ERR) || (GetCurrentTimestamp() - writeStartTime) * 64 / 0x82EA > 4000) {
+                        command = NVRAM_CMD_ABORT;
                     } else {
                         WaitByLoop(0x4000);
                     }

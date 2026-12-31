@@ -10,7 +10,7 @@ struct Struct_ov031_0220e7b0 {
     int state_2260_;
     unsigned int unknown_2264_;
     unsigned char unknown_2268_[3];
-    unsigned char unknown_226b_;
+    unsigned char isResetting_226b_;
     unsigned char unknown_226c_[0x2282 - 0x226c];
     unsigned short unknown_2282_;
     unsigned char unknown_2284_[0x22f8 - 0x2284];
@@ -28,7 +28,7 @@ extern "C" void func_ov031_0220dc40();
 extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
     if (arg0->unknown_2_ == 0) {
         int var0 = 0;
-        gAccessPointConnection_ov031_0224e53c->unknown_226b_ = 0;
+        gAccessPointConnection_ov031_0224e53c->isResetting_226b_ = 0;
         gAccessPointConnection_ov031_0224e53c->unknown_2282_ = 0;
         switch (gAccessPointConnection_ov031_0224e53c->state_2260_) {
         case 5:

@@ -15,9 +15,9 @@ struct Struct_ov024_021e2ebc { unsigned char unknown_0_0_ : 7; unsigned char isC
 struct Struct_ov024_021e2ebc_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e2ebc_3 { char unknown_0_[0x32]; short unknown_32_; };
 
-extern "C" int func_ov024_021e94c4(struct Struct_ov024_021e2ebc_2* arg0, int arg1,
-    struct Struct_ov024_021e2ebc_3* arg2, unsigned char arg3, signed char arg4,
-    unsigned char arg5, unsigned char arg6);
+extern "C" int SelectAttackBuffMessage_ov024_021e94c4(struct Struct_ov024_021e2ebc_2* actionRunner, int targetIndex,
+    struct Struct_ov024_021e2ebc_3* actionData, unsigned char isLowering, signed char buff,
+    unsigned char isAttackChanged, unsigned char isHit);
 
 // USA: func_ov024_021e2ebc
 extern "C" ARM unsigned long long func_ov024_021e2ebc(struct Struct_ov024_021e2ebc_2* arg0, int arg1, int arg2, struct Struct_ov024_021e2ebc_3* arg3, int arg4) {
@@ -46,7 +46,7 @@ extern "C" ARM unsigned long long func_ov024_021e2ebc(struct Struct_ov024_021e2e
         var6 = 1;
     }
     if (var6) {
-        int var8 = func_ov024_021e94c4(arg0, arg2, arg3, var3, (signed char)var7, 1, 1);
+        int var8 = SelectAttackBuffMessage_ov024_021e94c4(arg0, arg2, arg3, var3, (signed char)var7, 1, 1);
         void* var9 = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)arg0, var8);
         if (var9) {
             SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var9, var0, 0, 0, 0, 0);

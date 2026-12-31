@@ -8,7 +8,7 @@ struct Struct_ov024_021e4604;
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
 extern "C" int HasAlmaMater_ov024_021e47dc(struct Struct_ov024_021e4604* combatant);
 extern "C" void ClearAlmaMater_02088b34(unsigned char* stats);
-extern "C" void ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, int action, int isCriticalHit, int defeatFlags);
+extern "C" void ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, int actionData, int isCriticalHit, int defeatFlags);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 
 struct Struct_ov024_021e4604_2 {

@@ -61,7 +61,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void func_0202ec84(void*, Struct_02015ef4*, int*, int*);
-extern "C" int func_ov017_0218d4ec(void*, int);
+extern "C" int GetMemberVoiceOfVocationFlag_ov017_0218d4ec(void*, int);
 
 static inline Struct_02012fa4* inline_ov017_0219ad84(GameResources* arg0) {
     return *(Struct_02012fa4**)&arg0->unknown_35a8[0x88];
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
             var14++;
             GXFIFO_MATRIX_POP = 1;
             if (var14 >= 3) break;
-        } else if (func_ov017_0218d4ec(arg0, var16->obj3D_0_.unknown_4_)) {
+        } else if (GetMemberVoiceOfVocationFlag_ov017_0218d4ec(arg0, var16->obj3D_0_.unknown_4_)) {
             Struct_02012fa4* var25 = &arg0->substruct_array_2b90[17];
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var25, var21 << 12, var22 << 12, -0xa000);
             GXFIFO_MATRIX_PUSH = 0;

@@ -10,7 +10,7 @@ struct Struct_02079bac;
 struct Struct_02079a58 {
     unsigned int entryCount_0_0_ : 12;
     unsigned int stringsSize_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int isResolved_3_7_ : 1;
     void* pEntries_4_;
     void* pStrings_8_;
 };
@@ -27,11 +27,11 @@ typedef int (*Type_02079900)(void*, Struct_02079808*);
 typedef void (*Type_02079bac)(Struct_02079bac_2*, void*);
 typedef void (*Type_02079bac_2)(Struct_02079bac_2*);
 
-extern "C" int func_02079a58(Struct_02079a58* arg0, SafeAllocator* arg1, void* arg2,
-                            Type_02079900 arg3,
-                            void (*arg4)(Struct_02079a58*)
+extern "C" int LoadActionTable_02079a58(Struct_02079a58* actionTable, SafeAllocator* allocator, void* fileData,
+                            Type_02079900 entryCallback,
+                            void (*tableCallback)(Struct_02079a58*)
 #if !defined(jpn)
-                            , SafeAllocator* arg5
+                            , SafeAllocator* stringsAllocator
 #endif
 );
 

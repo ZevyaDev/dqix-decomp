@@ -10,7 +10,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void* GetWirelessLockTable_020e2ff8(void);
 struct WirelessLockTable_0208ab34;
 extern "C" int GetWirelessLockStatus_020e34bc(struct WirelessLockTable_0208ab34* lockTable, int lockId);
-extern "C" void func_ov017_021bd5d0(void);
+extern "C" void ReviveHostProtagonistIfDead_ov017_021bd5d0(void);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
@@ -41,7 +41,7 @@ extern "C" ARM int UpdateEventWirelessLockState_ov001_02155ca8(struct Struct_ov0
             void* lockTable = GetWirelessLockTable_020e2ff8();
             int lockStatus = GetWirelessLockStatus_020e34bc((struct WirelessLockTable_0208ab34*)lockTable, 1);
             if (lockStatus == 1) {
-                func_ov017_021bd5d0();
+                ReviveHostProtagonistIfDead_ov017_021bd5d0();
                 DisablePlayerControl_020397cc((struct Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);
                 ReleaseWirelessLock_020e3428(lockTable, 1);
             } else {

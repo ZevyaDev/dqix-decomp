@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_0202ba08_2;
-extern "C" ARM struct Struct_0202ba08_2* func_0202ba08(struct Struct_0202ba08_2* arg0, struct Struct_0202ba08_2* arg1);
+extern "C" ARM struct Struct_0202ba08_2* CopyFoundHost_0202ba08(struct Struct_0202ba08_2* destination, struct Struct_0202ba08_2* source);
 
-struct Struct_0202baf4 { unsigned char unknown_0_[6]; };
+struct Struct_0202baf4 { unsigned char bytes_0_[6]; };
 struct Struct_0202ae4c_2 { char unknown_0_[0x20]; };
 struct Struct_0202ae4c_3 { unsigned int unknown_0_[0x20]; };
 
@@ -35,40 +35,40 @@ struct LocalWireless_020fefec {
 
 extern struct Struct_020feffc data_020feffc[];
 
-// USA: func_0202baf4
-extern "C" ARM void func_0202baf4(struct LocalWireless_020fefec* arg0, struct Struct_020feffc* arg1) {
-    signed char var0 = *(signed char*)((char*)arg1 + 0x50);
-    if (var0 == 0) {
+// USA: AddFoundHost_0202baf4
+extern "C" ARM void AddFoundHost_0202baf4(struct LocalWireless_020fefec* wireless, struct Struct_020feffc* foundHost) {
+    signed char firstNameByte = *(signed char*)((char*)foundHost + 0x50);
+    if (firstNameByte == 0) {
         return;
     }
-    unsigned char var1 = *(unsigned char*)((char*)arg1 + 0x4a);
-    if (var1 == 0) {
+    unsigned char hostInfoSize = *(unsigned char*)((char*)foundHost + 0x4a);
+    if (hostInfoSize == 0) {
         return;
     }
 
-    int var2 = arg0->foundHostCount_c_;
-    if (var2 > 0) {
-        int var3;
-        for (var3 = 0; var3 < var2; var3++) {
-            struct Struct_020feffc* var4 = (struct Struct_020feffc*)((char*)data_020feffc + var3 * 0xc0);
-            int var5 = var4->hostId_4_.unknown_0_[0] == arg1->hostId_4_.unknown_0_[0] && var4->hostId_4_.unknown_0_[1] == arg1->hostId_4_.unknown_0_[1] &&
-                        var4->hostId_4_.unknown_0_[2] == arg1->hostId_4_.unknown_0_[2] && var4->hostId_4_.unknown_0_[3] == arg1->hostId_4_.unknown_0_[3] &&
-                        var4->hostId_4_.unknown_0_[4] == arg1->hostId_4_.unknown_0_[4] && var4->hostId_4_.unknown_0_[5] == arg1->hostId_4_.unknown_0_[5];
-            if (var5) {
+    int foundHostCount = wireless->foundHostCount_c_;
+    if (foundHostCount > 0) {
+        int i;
+        for (i = 0; i < foundHostCount; i++) {
+            struct Struct_020feffc* listedHost = (struct Struct_020feffc*)((char*)data_020feffc + i * 0xc0);
+            int isSameHost = listedHost->hostId_4_.bytes_0_[0] == foundHost->hostId_4_.bytes_0_[0] && listedHost->hostId_4_.bytes_0_[1] == foundHost->hostId_4_.bytes_0_[1] &&
+                        listedHost->hostId_4_.bytes_0_[2] == foundHost->hostId_4_.bytes_0_[2] && listedHost->hostId_4_.bytes_0_[3] == foundHost->hostId_4_.bytes_0_[3] &&
+                        listedHost->hostId_4_.bytes_0_[4] == foundHost->hostId_4_.bytes_0_[4] && listedHost->hostId_4_.bytes_0_[5] == foundHost->hostId_4_.bytes_0_[5];
+            if (isSameHost) {
                 break;
             }
         }
-        if (var3 != var2) {
-            func_0202ba08((struct Struct_0202ba08_2*)&arg0->foundHosts_10_[var3], (struct Struct_0202ba08_2*)arg1);
-            arg0->foundHostTimeouts_790_[var3] = 0xfa0;
+        if (i != foundHostCount) {
+            CopyFoundHost_0202ba08((struct Struct_0202ba08_2*)&wireless->foundHosts_10_[i], (struct Struct_0202ba08_2*)foundHost);
+            wireless->foundHostTimeouts_790_[i] = 0xfa0;
             return;
         }
     }
 
-    if (var2 >= 0xa) {
+    if (foundHostCount >= 0xa) {
         return;
     }
-    func_0202ba08((struct Struct_0202ba08_2*)&arg0->foundHosts_10_[var2], (struct Struct_0202ba08_2*)arg1);
-    arg0->foundHostTimeouts_790_[arg0->foundHostCount_c_] = 0xfa0;
-    arg0->foundHostCount_c_ = arg0->foundHostCount_c_ + 1;
+    CopyFoundHost_0202ba08((struct Struct_0202ba08_2*)&wireless->foundHosts_10_[foundHostCount], (struct Struct_0202ba08_2*)foundHost);
+    wireless->foundHostTimeouts_790_[wireless->foundHostCount_c_] = 0xfa0;
+    wireless->foundHostCount_c_ = wireless->foundHostCount_c_ + 1;
 }

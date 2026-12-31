@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0223ea84;
-extern "C" int func_ov031_022412e8(Struct_ov031_0223ea84*, int*);
+extern "C" int GetHTTPResponseBody_ov031_022412e8(Struct_ov031_0223ea84*, int*);
 extern "C" void ZeroBytes_ov031_0223fb60(void*, unsigned int);
 extern "C" void Memcpy_ov031_0223fb74(void*, const void*, unsigned int);
 extern "C" int func_ov031_0223e42c(int);
-extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const char*, char**);
+extern "C" int GetHTTPHeaderValue_ov031_022411e4(Struct_ov031_0223ea84*, const char*, char**);
 extern "C" int DecodeBase64_ov031_0223e54c(signed char*, const char*, int);
 extern "C" int ParseDecimal_ov031_0223fb8c(const char*, int);
 extern const char gContentLengthHeader_ov031_0224c760[];
@@ -35,10 +35,10 @@ extern "C" ARM int ParseDownloadFileList_ov031_0223f76c(Struct_ov031_0223ea84* r
     char* contentLengthText;
     int isListValid = 0;
     ZeroBytes_ov031_0223fb60(context->pEntries_10_, context->entryCount_14_ * sizeof(Struct_ov031_0223f76c));
-    if (func_ov031_022411e4(response, gContentLengthHeader_ov031_0224c760, &contentLengthText) > 0) {
+    if (GetHTTPHeaderValue_ov031_022411e4(response, gContentLengthHeader_ov031_0224c760, &contentLengthText) > 0) {
         if (contentLengthText[0] == '0' && contentLengthText[1] == 0) return 1;
     }
-    int bodyLength = func_ov031_022412e8(response, &bodyText);
+    int bodyLength = GetHTTPResponseBody_ov031_022412e8(response, &bodyText);
     if (bodyLength > 0) {
         int position = 0;
         int entryIndex = 0;

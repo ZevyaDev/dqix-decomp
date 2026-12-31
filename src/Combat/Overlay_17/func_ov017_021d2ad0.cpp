@@ -12,11 +12,11 @@ extern "C" ARM void SendPartyMemberPosition_ov017_021d2ad0(short objectIndex, in
 	void* packetQueue = func_0202ae24();
 	unsigned char packet[0x14];
 	packet[0] = 0x23;
-	unsigned char* payload = packet + 4;
-	payload[0] = objectIndex;
-	*(int*)(payload + 4) = x;
-	*(int*)(payload + 8) = y;
-	*(int*)(payload + 0xc) = z;
-	payload[1] = isMoveInstant;
+	unsigned char* body = packet + 4;
+	body[0] = objectIndex;
+	*(int*)(body + 4) = x;
+	*(int*)(body + 8) = y;
+	*(int*)(body + 0xc) = z;
+	body[1] = isMoveInstant;
 	QueueOutgoingPacket_0205e330(packetQueue, packet, 0);
 }

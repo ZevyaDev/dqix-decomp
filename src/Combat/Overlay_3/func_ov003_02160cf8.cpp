@@ -35,7 +35,7 @@ struct Struct_ov003_02160cf8_2 {
 	void* unknown_0_;
 };
 
-extern "C" void func_ov003_021672e4(struct Struct_ov003_02160cf8_2* arg0, int arg1, int arg2);
+extern "C" void InitMemberInfoPanel_ov003_021672e4(struct Struct_ov003_02160cf8_2* memberInfoPanel, int page, int memberIndex);
 extern "C" void func_ov003_0216724c(struct Struct_ov003_02160cf8_2* arg0, SafeAllocator* arg1);
 extern "C" int UpdateMemberInfoPanelLoad_ov003_0216759c(struct Struct_ov003_02160cf8_2* memberInfoPanel);
 
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov003_02160cf8(struct Struct_ov003_02160cf8* arg0) {
 		if (IsSubBrightnessTransitionActive(var0) == 0) {
 			SetGlobalFlags_020466e4((unsigned int*)var1, 1);
 			arg0->memberInfoPanelAllocator_23c_.Reset();
-			func_ov003_021672e4(arg0->pMemberInfoPanel_318_, 0, -1);
+			InitMemberInfoPanel_ov003_021672e4(arg0->pMemberInfoPanel_318_, 0, -1);
 			arg0->pMemberInfoPanel_318_->unknown_0_ = arg0->pCharacterData_398_;
 			func_ov003_0216724c(arg0->pMemberInfoPanel_318_, &arg0->memberInfoPanelAllocator_23c_);
 			arg0->step_4a8_++;

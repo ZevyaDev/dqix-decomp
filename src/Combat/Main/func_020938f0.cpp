@@ -23,21 +23,21 @@ struct Struct_020938f0 {
 
 extern "C" void ResetNotice_02093980(char* noticeBytes);
 
-// USA: func_020938f0
-extern "C" ARM void func_020938f0(char* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 8; var0++) {
-        ResetNotice_02093980(arg0 + var0 * (IS_JPN ? 0x10 : 0x34));
-        ResetNotice_02093980(arg0 + (IS_JPN ? 0x80 : 0x1a0) + var0 * (IS_JPN ? 0x10 : 0x34));
+// USA: InitNoticeQueue_020938f0
+extern "C" ARM void InitNoticeQueue_020938f0(char* noticeQueueBytes) {
+    int i;
+    for (i = 0; i < 8; i++) {
+        ResetNotice_02093980(noticeQueueBytes + i * (IS_JPN ? 0x10 : 0x34));
+        ResetNotice_02093980(noticeQueueBytes + (IS_JPN ? 0x80 : 0x1a0) + i * (IS_JPN ? 0x10 : 0x34));
     }
-    struct Struct_020938f0* var1 = (struct Struct_020938f0*)arg0;
-    var1->loadTaskId_340_ = -1;
-    var1->pulseAngle_344_ = 0;
-    memset(arg0 + (IS_JPN ? 0x108 : 0x348), 0, (IS_JPN ? 0x30 : 0x80));
-    var1->loadStep_3c8_0_ = 0;
-    ((unsigned char*)arg0)[(IS_JPN ? 0x138 : 0x3c8)] |= 0x80;
-    var1->isRunning_3c9_0_ = 0;
-    var1->noticeCount_3cb_ = var1->displayTicks_3ca_ = 0;
-    var1->heldNoticeCount_3cc_ = 0;
-    var1->flags_3cd_ = var1->heldNoticeCount_3cc_ | 8;
+    struct Struct_020938f0* noticeQueue = (struct Struct_020938f0*)noticeQueueBytes;
+    noticeQueue->loadTaskId_340_ = -1;
+    noticeQueue->pulseAngle_344_ = 0;
+    memset(noticeQueueBytes + (IS_JPN ? 0x108 : 0x348), 0, (IS_JPN ? 0x30 : 0x80));
+    noticeQueue->loadStep_3c8_0_ = 0;
+    ((unsigned char*)noticeQueueBytes)[(IS_JPN ? 0x138 : 0x3c8)] |= 0x80;
+    noticeQueue->isRunning_3c9_0_ = 0;
+    noticeQueue->noticeCount_3cb_ = noticeQueue->displayTicks_3ca_ = 0;
+    noticeQueue->heldNoticeCount_3cc_ = 0;
+    noticeQueue->flags_3cd_ = noticeQueue->heldNoticeCount_3cc_ | 8;
 }

@@ -39,7 +39,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int HasAllocatableSkill_ov023_021f5228(int memberIndex);
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
-extern "C" int func_ov023_021f4438(void* arg0);
+extern "C" int HasBattleLoot_ov023_021f4438(void* battleScene);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState);
@@ -148,7 +148,7 @@ extern "C" ARM int UpdateBattleEndLearnedSpellPhase_ov023_021f2368(unsigned char
                         break;
                     }
                 }
-                int hasLoot = func_ov023_021f4438(battleScene);
+                int hasLoot = HasBattleLoot_ov023_021f4438(battleScene);
                 if (hasLaterLevelUp == 0 && hasLoot == 0 && *(int*)(battleScene + Enum_ov023_021f2368_22376) == 0) {
                     messageWindow[Enum_ov023_021f2368_6574] = 0;
                     messageWindow[Enum_ov023_021f2368_6602] = 0;

@@ -223,8 +223,8 @@ struct PacEntry_02020aec;
 struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
 extern "C" int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_02184a4c_12* battleRecords, int isClearRecords);
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 extern "C" int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_02184a4c_12* battleRecords);
 struct TextureVRAMArea_0203d028;
 struct ObjectArchiveLoadInfo;
@@ -255,7 +255,7 @@ extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void InitMessageGlyphs_020432c4(char* window);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
-extern "C" void func_ov008_02186964(Struct_ov008_02184a4c_12* arg0);
+extern "C" void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_02184a4c_12* battleRecords);
 
 struct Struct_ov008_02184a4c_14 {
     int unknown_0_;
@@ -431,9 +431,9 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 battleRecords->inline_ov008_02184a4c_11()->inline_ov008_02184a4c_6(metatiles, 0x12);
                 battleRecords->pSpriteSet_730_->pSpriteList_3c_ = battleRecords->pSpriteList_738_;
                 for (int i = 0; i < 0x12; i++) {
-                    ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&battleRecords->pMetatiles_734_[i]))->Reset();
+                    ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&battleRecords->pMetatiles_734_[i]))->Reset();
                 }
-                ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)battleRecords->pSpriteList_738_))->Reset();
+                ((OBJSpriteSet::List*)((SpriteList_02043368*)battleRecords->pSpriteList_738_))->Reset();
 #if defined(jpn)
                 battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(3), NULL);
 #else
@@ -677,7 +677,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             battleRecords->step_b11_ = 0;
             if (battleRecords->pDisplayEntry_b0c_ == NULL) {
                 battleRecords->flags_b18_ &= ~0x200000;
-                func_ov008_02186964(battleRecords);
+                ConfigureBattleRecordsMenuCursor_ov008_02186964(battleRecords);
             }
         } else {
             battleRecords->flags_b18_ &= ~0x200000;

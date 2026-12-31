@@ -79,7 +79,7 @@ extern "C" int func_020a95a4(void*, void*, unsigned char*);
 #endif
 extern "C" int LoadStoryData_020a9a50(void*, void*, int);
 extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
-extern "C" void func_020a9b2c(void*);
+extern "C" void RestoreQuestersRest_020a9b2c(void*);
 extern "C" void RestoreDQVCNews_020a9ba4(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
 extern "C" void func_020a9d78(void*);
@@ -134,7 +134,7 @@ extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuic
     memcpy(gameStateView->monsterListEntries_75f0_, body->monsterListEntries_3554_, 0x4d0);
     memcpy(gameStateView->alchemyData_7ac0_, body->alchemyData_3a24_, 0x3b4);
     memcpy(gameStateView->records_7504_, body->records_3dd8_, 0xec);
-    func_020a9b2c(body->questersRestData_3ec4_);
+    RestoreQuestersRest_020a9b2c(body->questersRestData_3ec4_);
     RestoreDQVCNews_020a9ba4(body->messages_5a04_);
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020ab314_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);

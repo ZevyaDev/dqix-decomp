@@ -41,7 +41,7 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 struct Struct_ov000_021735d0_3;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
-extern "C" int func_ov000_0218155c(void*);
+extern "C" int CountWeaponTypeMenuRows_ov000_0218155c(void*);
 struct TextWindowManager_0205d81c;
 extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
 struct TextWindowManager_0205def8;
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_
         battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 6;
         OpenPanelMenu_ov000_02176634(battleUI, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)battleUI), 6, panelCount, enemyTargetCount);
-        UpdateTextWindowPageNumberShown_ov000_0217a9d0(6, func_ov000_0218155c(battleUI), 4, (TextWindowManager_0205d81c*)battleUI->unknown_188_);
+        UpdateTextWindowPageNumberShown_ov000_0217a9d0(6, CountWeaponTypeMenuRows_ov000_0218155c(battleUI), 4, (TextWindowManager_0205d81c*)battleUI->unknown_188_);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 1);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 2);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 5);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void func_020df83c(void* arg0);
+extern "C" void ClearGroupedTextTable_020df83c(void* table);
 
 #if defined(jpn)
 extern int gItemInfoArchivePath_jpn_020f2cb0;
@@ -18,7 +18,7 @@ extern "C" ARM int QueueItemInfoPanelDropsLoad_ov023_021e0b54(void* panel) {
  enum {Enum_ov023_021e0b54_1868=0x74c};
 #endif
     int backgroundLoader = (int)BackgroundLoader::GetInstance();
-    func_020df83c((char*)panel + 0x7c);
+    ClearGroupedTextTable_020df83c((char*)panel + 0x7c);
 #if defined(jpn)
     *(int*)((char*)panel + Enum_ov023_021e0b54_1736) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(gItemInfoArchivePath_jpn_020f2cb0), (const char*)(gItemDropFileName_020f2a28), (SafeAllocator*)(0));
 #else

@@ -19,9 +19,9 @@ enum { Enum_02024000_0 = 0, Enum_02024000_0_2 = 0, Enum_02024000_28620 = 0x6fcc 
 
 struct Struct_02024000_3 {
     fix32_t unknown_0_[9];
-    fix32_t unknown_24_;
+    fix32_t positionX_24_;
     fix32_t unknown_28_;
-    fix32_t unknown_2c_;
+    fix32_t positionZ_2c_;
     fix32_t unknown_30_;
 };
 
@@ -39,7 +39,7 @@ struct Struct_02024000_4 {
 };
 
 struct Struct_02024000 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned char unknown_2_[0x23ec + Enum_02024000_0 - 2];
     Struct_02024000_4 grotto_23ec_;
 };
@@ -62,54 +62,54 @@ static inline Struct_02024000_3 *inline_02024000_2(Struct_02024000_4 *arg0, int 
     return arg0->stairsTransforms_1dc_ + arg1 - 1;
 }
 
-// USA: func_02024000
-extern "C" ARM void func_02024000(void *arg0) {
-    Struct_02024000_2 *var0 = static_cast<Struct_02024000_2 *>(arg0);
-    GameState *var1 = GameState::GetInstance();
-    Struct_02024000 *var2 = static_cast<Struct_02024000 *>(GetZone3D_02012fe4());
-    unsigned short var3 = var2->unknown_0_;
-    if (!func_0201b588(var3)) {
+// USA: DrawGrottoFloorLabelAndStairs_02024000
+extern "C" ARM void DrawGrottoFloorLabelAndStairs_02024000(void *subScreenDisplay) {
+    Struct_02024000_2 *subScreenDisplayView = static_cast<Struct_02024000_2 *>(subScreenDisplay);
+    GameState *gameState = GameState::GetInstance();
+    Struct_02024000 *zone = static_cast<Struct_02024000 *>(GetZone3D_02012fe4());
+    unsigned short zoneId = zone->currentZoneID_0_;
+    if (!func_0201b588(zoneId)) {
         return;
     }
-    DrawMetatileAt_0202756c(arg0, 0xbc000, 0x3000, 26, 0x42, 0, 0xff, 0xff, 0x1000, 0x1000);
-    if (!func_0201b5b0(var3)) {
+    DrawMetatileAt_0202756c(subScreenDisplay, 0xbc000, 0x3000, 26, 0x42, 0, 0xff, 0xff, 0x1000, 0x1000);
+    if (!func_0201b5b0(zoneId)) {
         return;
     }
-    unsigned char *var4 = reinterpret_cast<unsigned char *>(var1) + Enum_02024000_28620 + (var3 % 20 - 1) * 32;
-    Struct_02024000_4 *var5 = &var2->grotto_23ec_;
-    Struct_02024000_3 *var6 = inline_02024000_2(var5, 1);
-    unsigned char var7 = var5->stairsUpX_1d8_;
-    unsigned char var8 = var5->stairsUpY_1d9_;
-    unsigned char var9 = var5->stairsDownX_1da_;
-    unsigned char var10 = var5->stairsDownY_1db_;
-    bool var11 = false;
-    bool var12 = false;
-    Struct_02024000_3 *var13 = inline_02024000_2(var5, 2);
-    for (int var14 = 0; var14 < 16; var14++) {
-        for (int var15 = 0; var15 < 16; var15++) {
-            bool var16;
-            if (var15 < 8) {
-                var16 = (var4[var14 * 2] & (1 << var15)) != 0;
+    unsigned char *exploredCells = reinterpret_cast<unsigned char *>(gameState) + Enum_02024000_28620 + (zoneId % 20 - 1) * 32;
+    Struct_02024000_4 *grotto = &zone->grotto_23ec_;
+    Struct_02024000_3 *upStairsTransform = inline_02024000_2(grotto, 1);
+    unsigned char stairsUpX = grotto->stairsUpX_1d8_;
+    unsigned char stairsUpY = grotto->stairsUpY_1d9_;
+    unsigned char stairsDownX = grotto->stairsDownX_1da_;
+    unsigned char stairsDownY = grotto->stairsDownY_1db_;
+    bool isUpStairsExplored = false;
+    bool isDownStairsExplored = false;
+    Struct_02024000_3 *downStairsTransform = inline_02024000_2(grotto, 2);
+    for (int i = 0; i < 16; i++) {
+        for (int j = 0; j < 16; j++) {
+            bool isExplored;
+            if (j < 8) {
+                isExplored = (exploredCells[i * 2] & (1 << j)) != 0;
             } else {
-                var16 = (var4[var14 * 2 + 1] & (1 << (var15 - 8))) != 0;
+                isExplored = (exploredCells[i * 2 + 1] & (1 << (j - 8))) != 0;
             }
-            if (var15 == var7 && var14 == var8 && var16) {
-                var11 = true;
+            if (j == stairsUpX && i == stairsUpY && isExplored) {
+                isUpStairsExplored = true;
             }
-            if (var15 == var9 && var14 == var10 && var16) {
-                var12 = true;
+            if (j == stairsDownX && i == stairsDownY && isExplored) {
+                isDownStairsExplored = true;
             }
         }
     }
-    if (var11) {
-        int var17 = inline_02024000(var6->unknown_2c_, var0->mapScale_38_) - (var0->centerMapY_48_ << 12) + 0x5c000;
-        int var18 = inline_02024000(var6->unknown_24_, var0->mapScale_38_) - (var0->centerMapX_44_ << 12) + 0x7c000;
-        DrawMetatileAt_0202756c(arg0, var18, var17, 24, 0x40, 1, 0xff, 0xff, 0x1000, 0x1000);
+    if (isUpStairsExplored) {
+        int upStairsScreenY = inline_02024000(upStairsTransform->positionZ_2c_, subScreenDisplayView->mapScale_38_) - (subScreenDisplayView->centerMapY_48_ << 12) + 0x5c000;
+        int upStairsScreenX = inline_02024000(upStairsTransform->positionX_24_, subScreenDisplayView->mapScale_38_) - (subScreenDisplayView->centerMapX_44_ << 12) + 0x7c000;
+        DrawMetatileAt_0202756c(subScreenDisplay, upStairsScreenX, upStairsScreenY, 24, 0x40, 1, 0xff, 0xff, 0x1000, 0x1000);
     }
-    if (!var12 && !var0->isTreasureMarkerShown_9ba_) {
+    if (!isDownStairsExplored && !subScreenDisplayView->isTreasureMarkerShown_9ba_) {
         return;
     }
-    int var19 = inline_02024000(var13->unknown_2c_, var0->mapScale_38_) - (var0->centerMapY_48_ << 12) + 0x5c000;
-    int var20 = inline_02024000(var13->unknown_24_, var0->mapScale_38_) - (var0->centerMapX_44_ << 12) + 0x7c000;
-    DrawMetatileAt_0202756c(arg0, var20, var19, 25, 0x41, 1, 0xff, 0xff, 0x1000, 0x1000);
+    int downStairsScreenY = inline_02024000(downStairsTransform->positionZ_2c_, subScreenDisplayView->mapScale_38_) - (subScreenDisplayView->centerMapY_48_ << 12) + 0x5c000;
+    int downStairsScreenX = inline_02024000(downStairsTransform->positionX_24_, subScreenDisplayView->mapScale_38_) - (subScreenDisplayView->centerMapX_44_ << 12) + 0x7c000;
+    DrawMetatileAt_0202756c(subScreenDisplay, downStairsScreenX, downStairsScreenY, 25, 0x41, 1, 0xff, 0xff, 0x1000, 0x1000);
 }

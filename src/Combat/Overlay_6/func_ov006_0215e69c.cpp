@@ -95,7 +95,7 @@ struct Struct_ov006_0215e69c_3 {
 
 extern "C" int CalculateAlchemyRecipeChance_ov006_02153f24(void* recipeBook, int recipeId);
 struct Struct_ov006_0215a33c;
-extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
+extern "C" void StartKrakPotItemDataLoad_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215e69c_3* menu, int isAlchemiracle);
 extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(Struct_ov006_0215e69c_3* menu, void* item);
 extern "C" int FinishKrakPotItemSpriteLoad_ov006_0215fecc(Struct_ov006_0215e69c_3* menu);
@@ -167,7 +167,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
                 if (NextRandomMax((Random*)GetBTRandom(), 10000) / 100 < menu->recipeChance_382_) {
                     menu->flags_394_ |= 0x40;
                 }
-                func_ov006_0215a33c((Struct_ov006_0215a33c*)menu, menu->inline_ov006_0215e69c());
+                StartKrakPotItemDataLoad_ov006_0215a33c((Struct_ov006_0215a33c*)menu, menu->inline_ov006_0215e69c());
             } else {
                 krakPotMainScreen->flags_ae2_ &= ~0x40;
                 menu->waitCount_42d_ = 0;

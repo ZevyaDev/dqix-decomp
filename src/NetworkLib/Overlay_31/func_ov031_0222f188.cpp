@@ -6,7 +6,7 @@ extern "C" int IsConnectionSettingsItemEnabled_ov031_0222fd9c(void);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" ARM void func_ov031_02230984(int arg0);
 extern "C" void func_ov031_02230d2c(void);
-extern "C" void func_ov031_0222f20c(int arg0);
+extern "C" void ChooseConnectionSettingsItem_ov031_0222f20c(int item);
 
 // USA: ChooseTouchedConnectionSettingsItem_ov031_0222f188
 extern "C" ARM int ChooseTouchedConnectionSettingsItem_ov031_0222f188(void) {
@@ -27,6 +27,6 @@ extern "C" ARM int ChooseTouchedConnectionSettingsItem_ov031_0222f188(void) {
         default:
             break;
     }
-    func_ov031_0222f20c(touchedItem);
+    ChooseConnectionSettingsItem_ov031_0222f20c(touchedItem);
     return 1;
 }

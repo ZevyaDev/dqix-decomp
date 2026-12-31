@@ -90,7 +90,7 @@ extern "C" int func_0202663c(unsigned char* arg0);
 extern "C" void InsertAfterQueueHead_02046a3c(struct Struct_ov002_02157d40_9* queue, struct Struct_ov002_02157d40_10* node);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
-extern "C" void func_ov017_021c2744(struct Struct_ov002_02157d40_13* arg0);
+extern "C" void ResetMonsterSummonTask_ov017_021c2744(struct Struct_ov002_02157d40_13* task);
 extern "C" void ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void SpendMP_02048350(struct Struct_ov002_02157d40_8* member, int mpCost);
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
@@ -123,7 +123,7 @@ extern "C" void func_02046608(void* arg0, int arg1, int arg2, char* arg3, int ar
 extern "C" void SetEquippedItem_02052d7c(void* gameObject, signed char slot, int itemId);
 extern "C" void AddEquipmentToBag_0207c378(void* bag, short itemId, int count, unsigned int category);
 
-extern "C" void func_020a818c(void* arg0, void* arg1);
+extern "C" void LoadTeleportDestinationList_020a818c(void* destinationList, void* allocator);
 extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
@@ -499,7 +499,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 ((SafeAllocator*)menu->listAllocator_8a0_)->Reset();
                 menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
                 ClearTeleportDestinationList_020a8170(menu->pDestinationList_2474_);
-                func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
+                LoadTeleportDestinationList_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
                 ListFlaggedDestinations_020a8304(menu->pDestinationList_2474_);
                 if (menu->pDestinationList_2474_->entryCount_c_ == 0) {
                     menu->secondMessageId_1c2a_ = -1;
@@ -519,7 +519,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             unsigned char* node = *(unsigned char**)(gameResources + RG(0x3bac, 0x398c));
             queue = *(unsigned char**)(gameResources + RG(0x36fc, 0x34ec));
             if (node[2] == 0) {
-                func_ov017_021c2744((struct Struct_ov002_02157d40_13*)node);
+                ResetMonsterSummonTask_ov017_021c2744((struct Struct_ov002_02157d40_13*)node);
                 *(int*)(node + 0x14) = member->objectIndex_4_;
                 InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
             }

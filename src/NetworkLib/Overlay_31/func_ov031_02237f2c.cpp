@@ -2,7 +2,7 @@
 
 struct OAMAllocation_ov031_02222f44_2;
 extern "C" void GetSpritePosition_ov031_0223bd28(OAMAllocation_ov031_02222f44_2*, int, unsigned int*, unsigned int*);
-extern "C" void func_ov031_022381c8(int);
+extern "C" void PlaceDialog_ov031_022381c8(int);
 extern "C" ARM void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_0223815c(void);
 extern "C" void func_ov031_02238000(void);
@@ -26,10 +26,10 @@ extern "C" ARM void func_ov031_02237f2c(void* arg0) {
     var1 = var1 - 0xc;
     unsigned short var2 = data_ov031_02249336[gDialog_ov031_02290d10->layout_1c_ * 2];
     if ((int)var1 > var2) {
-        func_ov031_022381c8(var1);
+        PlaceDialog_ov031_022381c8(var1);
         return;
     }
-    func_ov031_022381c8(var2);
+    PlaceDialog_ov031_022381c8(var2);
     if (gDialog_ov031_02290d10->layout_1c_ == 5) {
         gDialog_ov031_02290d10->pTask_14_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0223815c, 0, 0x78);
     } else {

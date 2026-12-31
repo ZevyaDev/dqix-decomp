@@ -27,7 +27,7 @@ struct Struct_ov024_021df284_3 {
     int successCount_14_;
 };
 
-extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021df284_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021df284* action, int amount);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021df284_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021df284* actionData, int amount);
 extern "C" int func_ov024_021e9904(struct Struct_ov024_021df284_3* arg0, int arg1, struct Struct_ov024_021df284* arg2, unsigned char arg3, signed char arg4);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021df284_3* actionRunner, struct Struct_ov024_021df284_2* target, unsigned short* messageId);

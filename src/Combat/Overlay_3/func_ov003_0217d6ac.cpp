@@ -9,7 +9,7 @@ extern "C" struct Struct_ov003_0217d6ac *GetZone3D_02012fe4(void);
 extern "C" void SetCursorIndex_0205d7a0(void *windowManager, int index);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int *out, unsigned char a, unsigned char b, unsigned char c, int d);
 extern "C" char *GetMessageWindow_020421a0(void);
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 struct TextWindowManager_0205da38;
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateRoomSelectChoice_ov003_0217d6ac(Struct_ov003_0217d6ac_
 
     gameState                                = GameState::GetInstance();
     messageWindow                            = GetMessageWindow_020421a0();
-    struct SpriteAnimationList_0205a330 *spriteList = *(struct SpriteAnimationList_0205a330 **) (messageWindow + RG(0x2e0, 0x230));
+    struct SpriteList_0205a330 *spriteList = *(struct SpriteList_0205a330 **) (messageWindow + RG(0x2e0, 0x230));
     ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount());
     messageWindow[RG(0x19ae, 0x17de)] = 0;
     GetCursorIndex_0205d794((struct Struct_0205c570 *) roomSelectMenu->pWindowManager_90_);

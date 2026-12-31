@@ -47,25 +47,25 @@ extern "C" void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02157a
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 
-// USA: func_ov006_0215943c
-extern "C" ARM void func_ov006_0215943c(KrakPotMenu_ov006_02157a60* arg0) {
-    ShowMenuLayoutWindow_02080c20(arg0->unknown_14_, 0);
-    arg0->unknown_394_ |= 0x10;
-    arg0->unknown_370_ = -1;
-    arg0->quantity_38b_ = 0;
-    ShowIngredientListLayoutGroup_ov006_021573c8(arg0->unknown_100_);
-    unsigned short var0 = GetKrakPotCategoryEntryCount_ov006_021591ec((Struct_ov006_021591ec*)arg0);
-    arg0->unknown_394_ &= ~4;
-    if (var0 > 8)
-        arg0->unknown_394_ |= 4;
-    arg0->activeWindowId_36e_ = 0x11;
-    arg0->unknown_364_ = -1;
-    if (arg0->unknown_364_ < 0)
-        arg0->unknown_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->unknown_14_, arg0->activeWindowId_36e_);
-    arg0->unknown_14_->cursorTextId_36_ = arg0->unknown_364_;
-    DrawIngredientListPage_ov006_0215f4dc(arg0);
-    ShowCursorIngredientInfo_ov006_0215f740(arg0);
-    ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
-    arg0->pCursorTextId_44_ = 0;
-    SetMenuLayoutWindowCursorMark_02081ea4(arg0->unknown_14_, arg0->activeWindowId_36e_, 0);
+// USA: ActivateKrakPotIngredientList_ov006_0215943c
+extern "C" ARM void ActivateKrakPotIngredientList_ov006_0215943c(KrakPotMenu_ov006_02157a60* menu) {
+    ShowMenuLayoutWindow_02080c20(menu->unknown_14_, 0);
+    menu->unknown_394_ |= 0x10;
+    menu->unknown_370_ = -1;
+    menu->quantity_38b_ = 0;
+    ShowIngredientListLayoutGroup_ov006_021573c8(menu->unknown_100_);
+    unsigned short entryCount = GetKrakPotCategoryEntryCount_ov006_021591ec((Struct_ov006_021591ec*)menu);
+    menu->unknown_394_ &= ~4;
+    if (entryCount > 8)
+        menu->unknown_394_ |= 4;
+    menu->activeWindowId_36e_ = 0x11;
+    menu->unknown_364_ = -1;
+    if (menu->unknown_364_ < 0)
+        menu->unknown_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(menu->unknown_14_, menu->activeWindowId_36e_);
+    menu->unknown_14_->cursorTextId_36_ = menu->unknown_364_;
+    DrawIngredientListPage_ov006_0215f4dc(menu);
+    ShowCursorIngredientInfo_ov006_0215f740(menu);
+    ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
+    menu->pCursorTextId_44_ = 0;
+    SetMenuLayoutWindowCursorMark_02081ea4(menu->unknown_14_, menu->activeWindowId_36e_, 0);
 }

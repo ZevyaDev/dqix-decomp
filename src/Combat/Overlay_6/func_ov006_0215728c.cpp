@@ -4,5 +4,5 @@
 
 extern "C" ARM void func_ov006_0215728c(void* arg0) {
     Struct_ov006_02154614* var0 = (Struct_ov006_02154614*)arg0;
-    var0->unknown_12bc_ = 3;
+    var0->alchemiracleEffectStep_12bc_ = 3;
 }

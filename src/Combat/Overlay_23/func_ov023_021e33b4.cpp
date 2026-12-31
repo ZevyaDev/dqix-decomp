@@ -36,7 +36,7 @@ struct Struct_0205faf4_9;
 struct Struct_ov005_02159c24;
 struct TextureVRAMArea_0203d028;
 struct Camera_0202e5c0;
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_0201099c_3;
@@ -101,7 +101,7 @@ struct Struct_ov023_021e33b4 {
     char layout_d4_[0x120 - 0xd4];
 #endif
     Struct_ov023_021e33b4_2* pCharacterModels_120_[2];
-    Struct_ov023_021e33b4_2* pSwapModels_128_[2];
+    Struct_ov023_021e33b4_2* pShownAndNextModels_128_[2];
     char unknown_130_[0x138 - 0x130];
     void* pPreviousCamera_138_;
     char camera_13c_[0x404 - 0x13c];
@@ -163,8 +163,8 @@ extern "C" int GetItemTableSlotCount_020deb08(ItemTable_020deb08* itemTable);
 extern "C" void GetItemTableEntry_020deb24(Struct_0205faf4_9* itemTable, int index);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
-extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* characterModel);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* characterModel, int itemTable);
 extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void* GetMessageWindow_020421a0();
@@ -361,7 +361,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             equipMenu->pSpriteSet_c8_->inline_ov023_021e33b4(equipMenu->pMetatiles_cc_, SPRITE_COUNT_021e33b4);
             equipMenu->pSpriteSet_c8_->pSpriteList_3c_ = equipMenu->pSpriteList_d0_;
             for (int i = 0; i < SPRITE_COUNT_021e33b4; i++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)(equipMenu->pMetatiles_cc_ + i * 0x28)))->Reset();
+                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)(equipMenu->pMetatiles_cc_ + i * 0x28)))->Reset();
 
 #if defined(jpn)
             equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_ov023_021fdca4, NULL);
@@ -447,8 +447,8 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             SetCharacterModelFacing_ov023_021e60e0(equipMenu->pCharacterModels_120_[0], 0x1eb);
             StartCharacterModelLoad_ov023_021e5974(equipMenu->pCharacterModels_120_[0], func_02053c6c((unsigned char*)partyMemberBase), equipMenu->memberIndex_4fc_, 0, 0);
         }
-        equipMenu->pSwapModels_128_[0] = equipMenu->pCharacterModels_120_[0];
-        equipMenu->pSwapModels_128_[1] = equipMenu->pCharacterModels_120_[1];
+        equipMenu->pShownAndNextModels_128_[0] = equipMenu->pCharacterModels_120_[0];
+        equipMenu->pShownAndNextModels_128_[1] = equipMenu->pCharacterModels_120_[1];
         equipMenu->flags_634_ |= 0xa1;
         ConvertEquipMenuMemberTexts_ov023_021e49a4(equipMenu);
         if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)

@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_0204c8f0(struct Struct_0204c8f0*);
+extern "C" void DrawTextWindow_0204c8f0(struct Struct_0204c8f0*);
 
 
 struct MenuLayout_0207fd00 {
@@ -23,7 +23,7 @@ extern "C" ARM void DrawMenuLayoutWindows_0207fd00(struct MenuLayout_0207fd00* m
         window = menuLayout->pWindows_30_;
         windowCount = menuLayout->windowCount_39_;
         for (i = 0; i < windowCount; i++) {
-            func_0204c8f0((struct Struct_0204c8f0*)(window));
+            DrawTextWindow_0204c8f0((struct Struct_0204c8f0*)(window));
             window += 0xe0;
         }
     }

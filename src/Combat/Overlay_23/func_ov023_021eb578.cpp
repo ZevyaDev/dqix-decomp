@@ -25,8 +25,8 @@ struct BGLayer_0204af38;
 struct BGLayer_02020cb8_2;
 struct TextWindow_0204c7a8;
 struct BGLayer_0204b8d0;
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 void SetSubBrightness(GameResources* resources, int brightness, int duration);
@@ -369,9 +369,9 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
         spriteSet->metatileCount_4c_ = 4;
         display->pSpriteSet_424_->pSpriteList_3c_ = display->pSpriteList_42c_;
         for (metatileIndex = 0; metatileIndex < 4; metatileIndex++) {
-            ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(display->pMetatiles_428_ + metatileIndex * 0x28)))->Reset();
+            ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(display->pMetatiles_428_ + metatileIndex * 0x28)))->Reset();
         }
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)display->pSpriteList_42c_))->Reset();
+        ((OBJSpriteSet::List*)((struct SpriteList_02043368*)display->pSpriteList_42c_))->Reset();
         backgroundLoader->GetLoadedFileByID(display->loadTaskId_434_, &pacData, &pacSize);
         fileCount = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)pacData));
         allocators[3].Reset();

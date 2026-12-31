@@ -1,5 +1,5 @@
 // KEEP-NAME
-// USA: func_ov006_0215a33c
+// USA: StartKrakPotItemDataLoad_ov006_0215a33c
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
@@ -15,7 +15,7 @@ extern const char* data_020f2a30;
 struct Struct_ov006_0215a33c {
 #if defined(jpn)
     unsigned char unknown_0_[8];
-    void* unknown_8_;
+    void* pKrakPotMainScreen_8_;
     unsigned char unknown_c_[0x354 - 0xc];
 #else
     unsigned char unknown1_0_[0x10];
@@ -25,17 +25,17 @@ struct Struct_ov006_0215a33c {
     int loadTaskId_354_;
 };
 
-extern "C" ARM void func_ov006_0215a33c(Struct_ov006_0215a33c* arg0, int) {
+extern "C" ARM void StartKrakPotItemDataLoad_ov006_0215a33c(Struct_ov006_0215a33c* menu, int) {
 #if defined(jpn)
-    ResetItemSprites_ov006_02156e54(arg0->unknown_8_);
+    ResetItemSprites_ov006_02156e54(menu->pKrakPotMainScreen_8_);
 #else
-    ResetItemSprites_ov006_02156e54(arg0->pKrakPotMainScreen_10_);
+    ResetItemSprites_ov006_02156e54(menu->pKrakPotMainScreen_10_);
 #endif
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    var0->AddFence();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    backgroundLoader->AddFence();
 #if defined(jpn)
-    arg0->loadTaskId_354_ = var0->QueueLoadGP1(gItemDataPath_020f2a38, 0);
+    menu->loadTaskId_354_ = backgroundLoader->QueueLoadGP1(gItemDataPath_020f2a38, 0);
 #else
-    arg0->loadTaskId_354_ = var0->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, 0);
+    menu->loadTaskId_354_ = backgroundLoader->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, 0);
 #endif
 }

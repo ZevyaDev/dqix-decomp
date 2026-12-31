@@ -15,10 +15,10 @@ struct Struct_ov024_021fec5c { short targetIndices_0_[8]; };
 extern struct Struct_ov024_021fec5c gInitialPickedTargetIndices_ov024_021fec5c;
 
 // USA: ChooseEnemyActionTargets_ov024_021ed8c0
-extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targetSelector, int actorIndex, struct ActionData_ov024_021ed8c0* action, int* count, short* targetIndices) {
+extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targetSelector, int actorIndex, struct ActionData_ov024_021ed8c0* actionData, int* count, short* targetIndices) {
 	struct Random* battle = *targetSelector;
 	int pickCount = 1;
-	switch (action->pickMode_1d_6_) {
+	switch (actionData->pickMode_1d_6_) {
 	case 0:
 	case 10:
 		break;

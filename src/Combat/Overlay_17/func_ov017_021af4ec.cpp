@@ -25,7 +25,7 @@ extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void ClearPartyBattleIds_ov017_02192594(unsigned char* gameResources);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 struct Struct_0205e854;
-extern "C" void* func_0205e854(struct Struct_0205e854* arg0);
+extern "C" void* AcceptAllPacketKinds_0205e854(struct Struct_0205e854* packetQueue);
 
 struct Struct_ov017_021af4ec {
 	unsigned char unknown_0_;
@@ -56,7 +56,7 @@ extern "C" ARM unsigned char EndHostConnectionAfterErrorNotice_ov017_021af4ec(St
 		ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
 		ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
 		StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
-		func_0205e854(packetQueue);
+		AcceptAllPacketKinds_0205e854(packetQueue);
 		ClearFlags00((GameResources*)gameResources, 0x40);
 		((unsigned char*)gameResources)[Enum_ov017_021af4ec_17123] = 0;
 		((unsigned char*)gameResources)[Enum_ov017_021af4ec_17122] = 0;

@@ -21,16 +21,16 @@ struct Struct_ov024_021dec50_3 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021dec50_4 { char unknown_0_[0x20]; struct Struct_ov024_021dec50 messageIds_20_; struct Struct_ov024_021dec50 resultMessageIds_24_; };
 
 // USA: ApplySchizofanicEffect_ov024_021dec50
-extern "C" ARM void* ApplySchizofanicEffect_ov024_021dec50(struct Struct_ov024_021dec50_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dec50_4* action, int amount, int arg5, unsigned char isHit) {
+extern "C" ARM void* ApplySchizofanicEffect_ov024_021dec50(struct Struct_ov024_021dec50_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dec50_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	int isApplicable = func_02088a70((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isApplicable != 0 && isHit != 0) {
 		SetSchizofanic_02088a94((unsigned char*)target->currentStats_);
-		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {
-		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->resultMessageIds_24_.secondMessageId_1_2_, action->resultMessageIds_24_.thirdMessageId_2_4_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
 	if (!result) return 0;

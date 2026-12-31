@@ -4,10 +4,10 @@
 struct Struct_ov031_0220ec04_3 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned char unknown_4_[6];
+    unsigned char address_4_[6];
     unsigned short ssidLength_a_;
-    unsigned char unknown_c_[32];
-    unsigned short unknown_2c_;
+    unsigned char ssid_c_[32];
+    unsigned short flags_2c_;
     unsigned short unknown_2e_;
     unsigned short unknown_30_;
     unsigned short unknown_32_;

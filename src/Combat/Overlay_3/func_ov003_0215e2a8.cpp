@@ -26,10 +26,10 @@ extern "C" TextWindow_0205d0e0* GetCursorTextWindow_0205d8c4(TextWindowManager_0
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 extern "C" int GetMessageWindow_020421a0(void);
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2;
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 
 // USA: DrawInnMenuCursorSprite_ov003_0215e2a8
@@ -60,7 +60,7 @@ extern "C" ARM void DrawInnMenuCursorSprite_ov003_0215e2a8(char* inn) {
     }
 
     GameState* gameState = GameState::GetInstance();
-    SpriteAnimationList_0205a254* spriteList = *(SpriteAnimationList_0205a254**)(inn + Enum_ov003_0215e2a8_916);
+    SpriteList_0205a254* spriteList = *(SpriteList_0205a254**)(inn + Enum_ov003_0215e2a8_916);
     if (spriteList == NULL) return;
 
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
@@ -70,7 +70,7 @@ extern "C" ARM void DrawInnMenuCursorSprite_ov003_0215e2a8(char* inn) {
     }
 
     int tickCount = (int)gameState->GetTickCount();
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(tickCount);
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)spriteList))->UpdateAll(tickCount);
 
     sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {

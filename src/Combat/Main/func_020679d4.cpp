@@ -14,13 +14,13 @@ extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void func_0206cbe8(void*, unsigned short, unsigned short*);
 #else
 struct Struct_020678bc;
-extern "C" void func_0206b2c8(Struct_020678bc*, int, void*);
+extern "C" void LoadMessagePageAtControlCode_0206b2c8(Struct_020678bc*, int, void*);
 #endif
 #if defined(jpn)
-extern "C" void func_0205c840(char* arg0);
-#define func_0205c840(p) func_0205c840((char*)(p))
+extern "C" void ResetChoiceList_0205c840(char* choiceList);
+#define ResetChoiceList_0205c840(p) ResetChoiceList_0205c840((char*)(p))
 #else
-extern "C" void func_0205c840(char* arg0);
+extern "C" void ResetChoiceList_0205c840(char* choiceList);
 #endif
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern char gSoundEffectManager_02108760;
@@ -39,14 +39,14 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
 #if defined(jpn)
         func_0206cbe8(arg0, 0xff16, arg0->unknown_24_);
 #else
-        func_0206b2c8((Struct_020678bc*)arg0, 0xff16, *(void**)(arg0 + Enum_020679d4_88));
+        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)arg0, 0xff16, *(void**)(arg0 + Enum_020679d4_88));
 #endif
 #if defined(jpn)
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
 #else
-        func_0205c840(arg0 + Enum_020679d4_144);
+        ResetChoiceList_0205c840(arg0 + Enum_020679d4_144);
         *(unsigned char*)(arg0 + Enum_020679d4_6605) = 1;
         *(int*)(arg0 + Enum_020679d4_64) = 0;
 #endif
@@ -63,14 +63,14 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
 #if defined(jpn)
         func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
 #else
-        func_0206b2c8((Struct_020678bc*)arg0, 0xff17, *(void**)(arg0 + Enum_020679d4_88));
+        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)arg0, 0xff17, *(void**)(arg0 + Enum_020679d4_88));
 #endif
 #if defined(jpn)
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
 #else
-        func_0205c840(arg0 + Enum_020679d4_144);
+        ResetChoiceList_0205c840(arg0 + Enum_020679d4_144);
         *(unsigned char*)(arg0 + Enum_020679d4_6605) = 1;
         *(int*)(arg0 + Enum_020679d4_64) = 0;
 #endif
@@ -82,5 +82,5 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
 
 #if defined(jpn)
 #undef func_020679d4
-#undef func_0205c840
+#undef ResetChoiceList_0205c840
 #endif

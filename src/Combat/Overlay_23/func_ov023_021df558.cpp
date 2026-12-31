@@ -78,7 +78,7 @@ struct Struct_ov023_021ff9e0_13 {
 extern "C" Struct_ov023_021ff9e0_13 data_ov023_021ff9e0;
 
 extern "C" void InitTextWindow_0204c684(Struct_ov023_021df558_2* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void func_02046608(void* arg0, int, const char* arg2, char* arg3, int, int, unsigned char);
@@ -116,7 +116,7 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
 {
     Struct_ov023_021df558_2 textWindow;
     InitTextWindow_0204c684(&textWindow);
-    if (func_ov023_021ddc34(&textWindow, 0, 0, 0xe, 8))
+    if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(&textWindow, 0, 0, 0xe, 8))
     {
         Struct_ov023_021df558_3* itemData = panel->pItemData_4c_;
         if (itemData != NULL)
@@ -159,7 +159,7 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
     }
     if (inline_ov023_021df558(panel->pItemData_4c_))
         return;
-    if (func_ov023_021ddc34(&textWindow, 0, 0, 8, 2))
+    if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(&textWindow, 0, 0, 8, 2))
     {
         Struct_ov023_021df558_3* buyItemData = panel->pItemData_4c_;
         SHOW_ELEMENT(&panel->layout_cc_, 0x10);
@@ -189,7 +189,7 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
         HIDE_ELEMENT(&panel->layout_cc_, 0x10);
         panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
     }
-    if (func_ov023_021ddc34(&textWindow, 0, 0, 8, 2))
+    if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(&textWindow, 0, 0, 8, 2))
     {
         Struct_ov023_021df558_3* sellItemData = panel->pItemData_4c_;
         SHOW_ELEMENT(&panel->layout_cc_, 0x12);

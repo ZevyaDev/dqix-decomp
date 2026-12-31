@@ -21,7 +21,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 
 struct Struct_ov023_021e1474 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int obtainedFlagNumberBits_c_;
 };
 
 struct Struct_ov023_021e1474_2 {
@@ -29,41 +29,41 @@ struct Struct_ov023_021e1474_2 {
     Struct_ov023_021e1474* pItemData_4_;
     short itemId_8_;
     char unknown_a_[0xe - 0xa];
-    unsigned char unknown_e_;
+    unsigned char flagsAndCategory_e_;
     char unknown_f_[0x10 - 0xf];
 };
 
 struct Struct_ov002_0215b2c8 {
-    int unknown_0_;
+    int pHead_0_;
     Struct_ov023_021e1474_2* pEntries_4_;
     short entryCount_8_;
 };
 
-// USA: func_ov023_021e1474
-extern "C" ARM void func_ov023_021e1474(Struct_ov002_0215b2c8* arg0, struct ItemTable_0201099c_10* arg1) {
-    if (!arg1) return;
+// USA: FillItemSortListEntryData_ov023_021e1474
+extern "C" ARM void FillItemSortListEntryData_ov023_021e1474(Struct_ov002_0215b2c8* sortList, struct ItemTable_0201099c_10* itemTable) {
+    if (!itemTable) return;
 
-    GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)arg1);
+    GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)itemTable);
 
-    Struct_ov023_021e1474_2* var0;
-    Struct_ov023_021e1474_2* var1 = arg0->pEntries_4_;
-    short var2 = arg0->entryCount_8_;
-    for (short var3 = 0; var3 < var2; var3++) {
-        var0 = &var1[var3];
-        Struct_ov023_021e1474* var4 = (Struct_ov023_021e1474*)FindItemData_020dedd0(arg1, var0->itemId_8_);
-        var0->pItemData_4_ = var4;
-        if (!var4) continue;
+    Struct_ov023_021e1474_2* entry;
+    Struct_ov023_021e1474_2* entries = sortList->pEntries_4_;
+    short entryCount = sortList->entryCount_8_;
+    for (short i = 0; i < entryCount; i++) {
+        entry = &entries[i];
+        Struct_ov023_021e1474* itemData = (Struct_ov023_021e1474*)FindItemData_020dedd0(itemTable, entry->itemId_8_);
+        entry->pItemData_4_ = itemData;
+        if (!itemData) continue;
 
-        int var5 = (unsigned short)((unsigned int)(var4->unknown_c_ << 9) >> 21);
-        if (var5 <= 0) continue;
+        int obtainedFlagNumber = (unsigned short)((unsigned int)(itemData->obtainedFlagNumberBits_c_ << 9) >> 21);
+        if (obtainedFlagNumber <= 0) continue;
 
-        void* var6 = func_0205ec34();
-        int var7 = var5 + 0x76;
-        unsigned char* var8 = (unsigned char*)var6 + 0x8c;
-        if (func_0206dfb0((int)var6, var8, var7 + 0xc00)) {
-            var0->unknown_e_ |= 0x2;
+        void* flagManager = func_0205ec34();
+        int flagOffset = obtainedFlagNumber + 0x76;
+        unsigned char* flags = (unsigned char*)flagManager + 0x8c;
+        if (func_0206dfb0((int)flagManager, flags, flagOffset + 0xc00)) {
+            entry->flagsAndCategory_e_ |= 0x2;
         }
     }
 
-    arg0->unknown_0_ = 0;
+    sortList->pHead_0_ = 0;
 }

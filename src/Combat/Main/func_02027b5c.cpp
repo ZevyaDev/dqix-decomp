@@ -16,21 +16,21 @@ struct Struct_02027b5c {
 struct Struct_0201f3b4 {
     char unknown_0_[Enum_02027b5c_2712];
     unsigned char worldMapEntryCapacity_a98_;
-    unsigned char unknown_a99_;
+    unsigned char worldMapEntryCount_a99_;
     char unknown_a9a_[2];
     struct Struct_02027b5c* pWorldMapEntries_a9c_;
 };
 
-// USA: func_02027b5c
-extern "C" ARM void func_02027b5c(struct Struct_0201f3b4* arg0, unsigned short arg1, unsigned char arg2, int arg3, int arg4) {
-    struct Struct_02027b5c* var0 = arg0->pWorldMapEntries_a9c_;
-    struct Struct_02027b5c* var1;
-    if (var0 == NULL) return;
-    if (arg0->worldMapEntryCapacity_a98_ <= arg0->unknown_a99_) return;
-    var1 = &var0[arg0->unknown_a99_];
-    var1->zoneNumber_0_ = arg1;
-    var1->locationType_2_ = arg2;
-    var1->mapX_4_ = arg3;
-    var1->mapZ_8_ = arg4;
-    arg0->unknown_a99_++;
+// USA: AddWorldMapEntry_02027b5c
+extern "C" ARM void AddWorldMapEntry_02027b5c(struct Struct_0201f3b4* subScreenDisplay, unsigned short zoneNumber, unsigned char locationType, int mapX, int mapZ) {
+    struct Struct_02027b5c* entries = subScreenDisplay->pWorldMapEntries_a9c_;
+    struct Struct_02027b5c* addedEntry;
+    if (entries == NULL) return;
+    if (subScreenDisplay->worldMapEntryCapacity_a98_ <= subScreenDisplay->worldMapEntryCount_a99_) return;
+    addedEntry = &entries[subScreenDisplay->worldMapEntryCount_a99_];
+    addedEntry->zoneNumber_0_ = zoneNumber;
+    addedEntry->locationType_2_ = locationType;
+    addedEntry->mapX_4_ = mapX;
+    addedEntry->mapZ_8_ = mapZ;
+    subScreenDisplay->worldMapEntryCount_a99_++;
 }

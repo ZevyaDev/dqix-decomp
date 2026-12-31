@@ -3,7 +3,7 @@
 
 extern "C" void GetCharacterModelObject_ov023_021e6194(void* characterModel);
 struct Struct_ov009_02188454 { unsigned int unknown_0_[3]; };
-extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
+extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* characterModel);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, Struct_ov009_02188454* rotation);

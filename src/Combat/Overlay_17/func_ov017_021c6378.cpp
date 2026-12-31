@@ -15,31 +15,31 @@ struct Struct_ov017_021c6378_2 {
 };
 
 struct Struct_ov017_021c6378_3 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char enemyCount_0_0_ : 4;
+    unsigned char aliveEnemyCount_0_4_ : 4;
 };
 
 struct Struct_ov017_021c6378_4 {
-    unsigned short unknown_0_;
+    unsigned short monsterId_0_;
     unsigned char unknown_2_[8];
-    Struct_ov017_021c6378_3 unknown_a_;
-    unsigned char unknown_b_;
+    Struct_ov017_021c6378_3 enemyCounts_a_;
+    unsigned char usedActionMask_b_;
     unsigned char unknown_c_[0xc];
 };
 
 struct Struct_ov017_021c6378_5 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
-    unsigned char unknown_1_6_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
+    unsigned char monsterKindCount_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov017_021c6378_4 unknown_4_[3];
+    Struct_ov017_021c6378_4 enemyGroups_4_[3];
 };
 
 struct Struct_ov017_021c6378_6 {
     unsigned short fieldMonsterId_0_;
     unsigned short monsterIds_2_[3];
-    unsigned char unknown_8_[3];
+    unsigned char usedActionMasks_8_[3];
     Struct_ov017_021c6378_3 enemyCounts_b_;
     Struct_ov017_021c6378_3 enemyCounts_c_;
     Struct_ov017_021c6378_3 enemyCounts_d_;
@@ -48,37 +48,37 @@ struct Struct_ov017_021c6378_6 {
 };
 
 struct Struct_ov017_021c6378 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021c6378_6 unknown_4_;
+    Struct_ov017_021c6378_6 body_4_;
 };
 
-// USA: func_ov017_021c6378
-extern "C" ARM void func_ov017_021c6378(char* arg0) {
-    void* var0 = func_0202ae24();
-    Struct_ov017_021c6378 var1;
-    var1.unknown_0_ = 0x40;
-    Struct_ov017_021c6378_6* var2 = &var1.unknown_4_;
-    memset(var2, 0, sizeof(Struct_ov017_021c6378_6));
-    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6378_2**)(arg0 + 0x8e18))->fieldMonsterId_8_;
-    Struct_ov017_021c6378_5* var3 = (Struct_ov017_021c6378_5*)(arg0 + 0x1b0 + 0x8000);
-    var2->monsterKindCount_e_ = var3->unknown_1_6_;
-    for (int var4 = 0; var4 < var3->unknown_1_4_; var4++) {
-        var2->monsterIds_2_[var4] = var3->unknown_4_[var4].unknown_0_;
-        var2->unknown_8_[var4] = var3->unknown_4_[var4].unknown_b_;
-        if (var4 == 0) {
-            var2->enemyCounts_b_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->enemyCounts_b_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
-        } else if (var4 == 1) {
-            var2->enemyCounts_c_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->enemyCounts_c_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
-        } else if (var4 == 2) {
-            var2->enemyCounts_d_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->enemyCounts_d_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
+// USA: SendEncounterEnemyGroups_ov017_021c6378
+extern "C" ARM void SendEncounterEnemyGroups_ov017_021c6378(char* battle) {
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021c6378 packet;
+    packet.kind_0_ = 0x40;
+    Struct_ov017_021c6378_6* body = &packet.body_4_;
+    memset(body, 0, sizeof(Struct_ov017_021c6378_6));
+    body->fieldMonsterId_0_ = (*(Struct_ov017_021c6378_2**)(battle + 0x8e18))->fieldMonsterId_8_;
+    Struct_ov017_021c6378_5* encounter = (Struct_ov017_021c6378_5*)(battle + 0x1b0 + 0x8000);
+    body->monsterKindCount_e_ = encounter->monsterKindCount_1_6_;
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        body->monsterIds_2_[i] = encounter->enemyGroups_4_[i].monsterId_0_;
+        body->usedActionMasks_8_[i] = encounter->enemyGroups_4_[i].usedActionMask_b_;
+        if (i == 0) {
+            body->enemyCounts_b_.enemyCount_0_0_ = encounter->enemyGroups_4_[i].enemyCounts_a_.enemyCount_0_0_;
+            body->enemyCounts_b_.aliveEnemyCount_0_4_ = encounter->enemyGroups_4_[i].enemyCounts_a_.aliveEnemyCount_0_4_;
+        } else if (i == 1) {
+            body->enemyCounts_c_.enemyCount_0_0_ = encounter->enemyGroups_4_[i].enemyCounts_a_.enemyCount_0_0_;
+            body->enemyCounts_c_.aliveEnemyCount_0_4_ = encounter->enemyGroups_4_[i].enemyCounts_a_.aliveEnemyCount_0_4_;
+        } else if (i == 2) {
+            body->enemyCounts_d_.enemyCount_0_0_ = encounter->enemyGroups_4_[i].enemyCounts_a_.enemyCount_0_0_;
+            body->enemyCounts_d_.aliveEnemyCount_0_4_ = encounter->enemyGroups_4_[i].enemyCounts_a_.aliveEnemyCount_0_4_;
         }
     }
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
-    for (int var5 = 0; var5 < var3->unknown_1_4_; var5++) {
-        func_ov017_021c6254(arg0, var5);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        func_ov017_021c6254(battle, i);
     }
 }

@@ -12,7 +12,7 @@
 
 extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
-extern "C" int func_ov023_021e6448(void* arg0);
+extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(void* profileMenu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
 struct ProfileMenu_ov012_02186a7c { char unknown_0_[R(0x90,0xac)]; };
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov012_02186a7c* menu);
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateProfileDQLocationWindow_ov012_02187158(char* profileMe
     if (step != 1) return;
     *(unsigned char*)(profileMenu + R(0x1368,0x13a0)) = 1;
     *(int*)(profileMenu + R(0x143c,0x13e4)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + R(0x90,0xac)));
-    if (func_ov023_021e6448(profileMenu)) {
+    if (ChangeProfileMenuPageByTouch_ov023_021e6448(profileMenu)) {
         *(int*)(profileMenu + R(0x143c,0x13e4)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + R(0x90,0xac)));
     }
     if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu)) {

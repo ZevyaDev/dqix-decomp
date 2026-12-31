@@ -2,16 +2,16 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02028214_3 {
-    unsigned char* unknown_0_;
-    unsigned char* unknown_4_;
+    unsigned char* pFirstNode_0_;
+    unsigned char* pSecondNode_4_;
 };
 
 struct Struct_02028214 {
-    unsigned char unknown_0_;
+    unsigned char id_0_;
     char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char linkCount_2_;
     char unknown_3_[9];
-    unsigned char** unknown_c_;
+    unsigned char** pLinks_c_;
 };
 
 struct Struct_02028214_2 {
@@ -24,44 +24,44 @@ struct Struct_02028214_2 {
     int isBuilt_1c_;
 };
 
-// USA: func_02028214
-extern "C" ARM void func_02028214(void* arg0, int arg1) {
-    struct Struct_02028214_2* var0 = (struct Struct_02028214_2*)arg0;
-    int var1;
-    for (var1 = 0; var1 < var0->nodeCount_2_; var1++) {
-        struct Struct_02028214* var2 = &var0->pNodes_4_[var1];
-        var2->unknown_2_ = 0;
-        int var3;
-        for (var3 = 0; var3 < var0->linkCount_3_; var3++) {
-            struct Struct_02028214_3* var4 = &var0->pLinks_8_[var3];
-            if (*var4->unknown_0_ == var2->unknown_0_ || *var4->unknown_4_ == var2->unknown_0_) {
-                var2->unknown_2_++;
+// USA: LinkNodeGraphNodes_02028214
+extern "C" ARM void LinkNodeGraphNodes_02028214(void* graph, int allocator) {
+    struct Struct_02028214_2* graphView = (struct Struct_02028214_2*)graph;
+    int i;
+    for (i = 0; i < graphView->nodeCount_2_; i++) {
+        struct Struct_02028214* countedNode = &graphView->pNodes_4_[i];
+        countedNode->linkCount_2_ = 0;
+        int j;
+        for (j = 0; j < graphView->linkCount_3_; j++) {
+            struct Struct_02028214_3* countedLink = &graphView->pLinks_8_[j];
+            if (*countedLink->pFirstNode_0_ == countedNode->id_0_ || *countedLink->pSecondNode_4_ == countedNode->id_0_) {
+                countedNode->linkCount_2_++;
             }
         }
     }
-    int var5;
-    for (var5 = 0; var5 < var0->nodeCount_2_; var5++) {
-        struct Struct_02028214* var6 = &var0->pNodes_4_[var5];
-        var6->unknown_c_ = (unsigned char**)((SafeAllocator*)((void*)arg1))->Allocate(var6->unknown_2_ << 2);
-        int var7 = 0;
-        if (var6->unknown_c_ == NULL) {
-            var6->unknown_2_ = 0;
+    int k;
+    for (k = 0; k < graphView->nodeCount_2_; k++) {
+        struct Struct_02028214* node = &graphView->pNodes_4_[k];
+        node->pLinks_c_ = (unsigned char**)((SafeAllocator*)((void*)allocator))->Allocate(node->linkCount_2_ << 2);
+        int addedLinkCount = 0;
+        if (node->pLinks_c_ == NULL) {
+            node->linkCount_2_ = 0;
             continue;
         }
-        int var8;
-        for (var8 = 0; var8 < var0->linkCount_3_; var8++) {
-            struct Struct_02028214_3* var9 = &var0->pLinks_8_[var8];
-            unsigned char var10 = var6->unknown_0_;
-            if (*var9->unknown_0_ == var10) {
-                var6->unknown_c_[var7] = var9->unknown_4_;
-                var7++;
-            } else if (*var9->unknown_4_ == var10) {
-                var6->unknown_c_[var7] = var9->unknown_0_;
-                var7++;
+        int j;
+        for (j = 0; j < graphView->linkCount_3_; j++) {
+            struct Struct_02028214_3* link = &graphView->pLinks_8_[j];
+            unsigned char nodeId = node->id_0_;
+            if (*link->pFirstNode_0_ == nodeId) {
+                node->pLinks_c_[addedLinkCount] = link->pSecondNode_4_;
+                addedLinkCount++;
+            } else if (*link->pSecondNode_4_ == nodeId) {
+                node->pLinks_c_[addedLinkCount] = link->pFirstNode_0_;
+                addedLinkCount++;
             }
-            if (var7 == var6->unknown_2_) break;
+            if (addedLinkCount == node->linkCount_2_) break;
         }
-        var6->unknown_2_ = var7;
+        node->linkCount_2_ = addedLinkCount;
     }
-    var0->isBuilt_1c_ = 1;
+    graphView->isBuilt_1c_ = 1;
 }

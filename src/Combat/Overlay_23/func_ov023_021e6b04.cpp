@@ -32,7 +32,7 @@ struct Struct_ov023_021e6b04_3 {
     unsigned char unknown_168_[Enum_ov023_021e6b04_4956 - Enum_ov023_021e6b04_172 - sizeof(Struct_ov023_021d9c7c)];
     SpriteSet_0205ac40* pSpriteSet_135c_;
     unsigned char unknown_1360_[Enum_ov023_021e6b04_4964 - Enum_ov023_021e6b04_4956 - 4];
-    Sprite_0205ac40_2* pMetatiles_1364_;
+    Metatile_0205ac40_2* pMetatiles_1364_;
 #if !defined(jpn)
     unsigned char unknown_1368_[Enum_ov023_021e6b04_4976 - Enum_ov023_021e6b04_4964 - 4];
 #endif
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov023_021e6b04(char* arg0) {
     int var7 = var4 % 7 * 16 + 28;
     if (var5 >= 5) var6 += 8;
     if (var5 >= 10) var6 += 16;
-    Sprite_0205ac40_2* var16;
+    Metatile_0205ac40_2* var16;
     if (var5 >= 10) var16 = var0->pMetatiles_1364_ + 16;
     else var16 = var0->pMetatiles_1364_ + 15;
     short var8 = var2 << 3;
@@ -80,8 +80,8 @@ extern "C" ARM void func_ov023_021e6b04(char* arg0) {
     if (var13 == NULL) return;
 
     unsigned char var14 = var13->unknown_e_;
-    Sprite_0205ac40_2* var15 = var0->pMetatiles_1364_;
-    Sprite_0205ac40_2* var16 = var15 + (var14 + 15);
+    Metatile_0205ac40_2* var15 = var0->pMetatiles_1364_;
+    Metatile_0205ac40_2* var16 = var15 + (var14 + 15);
     short var17 = var13->unknown_0_;
     short var18 = var13->y_2_;
     var16->position_14_[0] = var17 << 12;

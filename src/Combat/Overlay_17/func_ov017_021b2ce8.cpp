@@ -28,7 +28,7 @@ extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void InitShop_ov003_02174114(void* shop);
 extern "C" int UpdateShop_ov003_021745fc(void* shop);
 extern "C" void func_ov003_02174454(void* arg0);
-extern "C" void func_ov017_021b2c88(Struct_ov017_021b2c88* arg0);
+extern "C" void FreeShopTaskMemory_ov017_021b2c88(Struct_ov017_021b2c88* task);
 
 struct Struct_ov017_021b2ce8 {
     unsigned char unknown_0_;
@@ -98,7 +98,7 @@ extern "C" ARM void UpdateShopTask_ov017_021b2ce8(Struct_ov017_021b2ce8* task) {
         ClearFlags04(gameResources, 0xc0);
         DISPCNT = (gShopMenu_ov017_021d840c->savedMainScreenLayers_38_ << 8) | (DISPCNT & ~0x1f00);
         ClearCameraFlags_020a28b0(camera, 3);
-        func_ov017_021b2c88((Struct_ov017_021b2c88*)task);
+        FreeShopTaskMemory_ov017_021b2c88((Struct_ov017_021b2c88*)task);
         LoadFileTables_020a0c0c();
         task->isFinished_1_ = 1;
         ClearFlags00(gameResources, 0x6000);

@@ -13,7 +13,7 @@ struct Struct_020026b4 {
 
 extern "C" int func_0200aa60(double arg0);
 extern "C" int ClassifyDouble_0200aa74(double value);
-extern "C" double func_0200911c(double arg0, int* arg1);
+extern "C" double SplitDoubleIntoFractionAndExponent_0200911c(double value, int* binaryExponent);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
 extern "C" unsigned char CountSetBits64_0200a9cc(unsigned long long value);
 extern "C" void ConvertPowerOfTwoToDecimal_02009998(Struct_020026b4* decimal, long binaryExponent);
@@ -51,7 +51,7 @@ extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, do
 
     {
         int binaryExponent;
-        double fraction = func_0200911c(value, &binaryExponent);
+        double fraction = SplitDoubleIntoFractionAndExponent_0200911c(value, &binaryExponent);
         int fractionBits = 53 - inline_0200a180(fraction);
         Struct_020026b4 fractionDecimal, powerOfTwoDecimal;
 

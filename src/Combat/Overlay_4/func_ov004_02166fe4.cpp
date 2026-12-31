@@ -11,7 +11,7 @@ extern char* gQuestList_ov004_0217101c;
 #endif
 extern "C" void RefreshQuestListModeLabels_ov004_02166608(void* menu);
 extern "C" void ClearShownQuestList_ov004_021660f4(void);
-extern "C" void func_ov004_02165f2c(void);
+extern "C" void BuildShownQuestList_ov004_02165f2c(void);
 extern "C" void MoveQuestListCursorToQuest_ov004_02166730(void* menu, int questNumber);
 extern "C" void RefreshQuestList_ov004_02166bd8(void* menu);
 struct SoundEffectManager_02108760;
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov004_02166fe4(void* arg0) {
 
     RefreshQuestListModeLabels_ov004_02166608(arg0);
     ClearShownQuestList_ov004_021660f4();
-    func_ov004_02165f2c();
+    BuildShownQuestList_ov004_02165f2c();
     MoveQuestListCursorToQuest_ov004_02166730(arg0, var1);
     RefreshQuestList_ov004_02166bd8(arg0);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

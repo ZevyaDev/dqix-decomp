@@ -36,56 +36,56 @@ extern "C" void DrawYesNoWindow_020e2794(struct YesNoWindow_020e2794_2* yesNoWin
 extern "C" void func_ov003_0216039c(void* arg0);
 struct Struct_ov003_02160134;
 extern "C" void DrawMemberInfoPanel_ov003_02167548(struct Struct_ov003_02160134* memberInfoPanel);
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct SpriteAnimation_0205a254_2;
-struct SpriteAnimationList_0205a330;
-extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
+struct SpriteList_0205a330;
+extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
-// USA: func_ov003_02160134
-extern "C" ARM void func_ov003_02160134(char* arg0) {
-    if (*(unsigned char*)(arg0 + Enum_ov003_02160134_1187) == 0) return;
+// USA: DrawPattyPavoMenu_ov003_02160134
+extern "C" ARM void DrawPattyPavoMenu_ov003_02160134(char* pattyMenu) {
+    if (*(unsigned char*)(pattyMenu + Enum_ov003_02160134_1187) == 0) return;
 
-    void* var0 = *(void**)(arg0 + Enum_ov003_02160134_804);
-    if (var0 != 0) {
-        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)var0);
-        DrawMenuLayoutWindows_0207fd00((struct MenuLayout_0207fd00*)var0);
-        FillBGUnderMenuLayoutWindows_0207fe80(var0, 1, 2, 1);
-        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)var0);
+    void* menuLayout = *(void**)(pattyMenu + Enum_ov003_02160134_804);
+    if (menuLayout != 0) {
+        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)menuLayout);
+        DrawMenuLayoutWindows_0207fd00((struct MenuLayout_0207fd00*)menuLayout);
+        FillBGUnderMenuLayoutWindows_0207fe80(menuLayout, 1, 2, 1);
+        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)menuLayout);
     }
-    func_ov003_02166fc4(arg0);
+    func_ov003_02166fc4(pattyMenu);
 
-    if (*(void**)(arg0 + Enum_ov003_02160134_912) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(arg0 + Enum_ov003_02160134_912)) != 0) {
-        DrawYesNoWindow_020e2794((struct YesNoWindow_020e2794_2*)*(void**)(arg0 + Enum_ov003_02160134_912), arg0 + Enum_ov003_02160134_820);
+    if (*(void**)(pattyMenu + Enum_ov003_02160134_912) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(pattyMenu + Enum_ov003_02160134_912)) != 0) {
+        DrawYesNoWindow_020e2794((struct YesNoWindow_020e2794_2*)*(void**)(pattyMenu + Enum_ov003_02160134_912), pattyMenu + Enum_ov003_02160134_820);
     }
-    func_ov003_0216039c(arg0);
+    func_ov003_0216039c(pattyMenu);
 
-    if (*(struct Struct_ov003_02160134**)(arg0 + Enum_ov003_02160134_792) != 0) {
-        DrawMemberInfoPanel_ov003_02167548(*(struct Struct_ov003_02160134**)(arg0 + Enum_ov003_02160134_792));
-    }
-
-    if (!(*(unsigned int*)(arg0 + Enum_ov003_02160134_1124) & 0x2000000)) return;
-
-    struct SpriteAnimationList_0205a254* var1 = *(struct SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_02160134_908);
-    ((OBJSpriteSet::List*)(var1))->PlaySpriteAnimation(1);
-
-    var1 = *(struct SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_02160134_908);
-    struct SpriteAnimation_0205a254_2* var2 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var1))->GetSprite(0));
-    if (var2 != NULL) {
-        *(unsigned char*)((char*)var2 + 0x15) &= ~8;
+    if (*(struct Struct_ov003_02160134**)(pattyMenu + Enum_ov003_02160134_792) != 0) {
+        DrawMemberInfoPanel_ov003_02167548(*(struct Struct_ov003_02160134**)(pattyMenu + Enum_ov003_02160134_792));
     }
 
-    var1 = *(struct SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_02160134_908);
-    var2 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var1))->GetSprite(1));
-    if (var2 != NULL) {
-        *(unsigned char*)((char*)var2 + 0x15) |= 8;
+    if (!(*(unsigned int*)(pattyMenu + Enum_ov003_02160134_1124) & 0x2000000)) return;
+
+    struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(1);
+
+    spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
+    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != NULL) {
+        *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }
 
-    var1 = *(struct SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_02160134_908);
-    int var3 = *(int*)(arg0 + Enum_ov003_02160134_1120);
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)var1))->UpdateAll(var3);
+    spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
+    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
+    if (sprite != NULL) {
+        *(unsigned char*)((char*)sprite + 0x15) |= 8;
+    }
 
-    var1 = *(struct SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_02160134_908);
-    SetSpriteAnimationPosition_020e27ec(var1, 1, 0xd7, 0x96);
+    spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
+    int ticks = *(int*)(pattyMenu + Enum_ov003_02160134_1120);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)spriteList))->UpdateAll(ticks);
 
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_02160134_820))->DrawAll();
+    spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
+    SetSpriteDrawPosition_020e27ec(spriteList, 1, 0xd7, 0x96);
+
+    ((OBJSpriteSet*)(pattyMenu + Enum_ov003_02160134_820))->DrawAll();
 }

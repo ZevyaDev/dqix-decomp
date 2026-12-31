@@ -16,13 +16,13 @@ struct Struct_ov017_021c0160 {
 	SafeAllocator allocator_8_;
 };
 
-// USA: func_ov017_021c0160
-extern "C" ARM void func_ov017_021c0160(struct Struct_ov017_021c0160* arg0) {
+// USA: FreeCallToArmsTaskMemory_ov017_021c0160
+extern "C" ARM void FreeCallToArmsTaskMemory_ov017_021c0160(struct Struct_ov017_021c0160* task) {
 	gCallToArms_ov017_021d8474 = 0;
 
-	void* var0 = arg0->allocator_8_.GetSignedAllocator();
-	if (var0 != NULL) {
-		arg0->allocator_8_.Destroy();
-		func_02012da4(&gMainHeap_02114e20, var0);
+	void* block = task->allocator_8_.GetSignedAllocator();
+	if (block != NULL) {
+		task->allocator_8_.Destroy();
+		func_02012da4(&gMainHeap_02114e20, block);
 	}
 }

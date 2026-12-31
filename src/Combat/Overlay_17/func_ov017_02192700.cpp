@@ -89,7 +89,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02192700_4* gameResources, Struct_01ff91ac_18* candidate);
 extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2* task, int partyMemberIndex);
-extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
+extern "C" int GetMemberVoiceOfVocationFlag_ov017_0218d4ec(void* gameResources, int memberIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" void UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_02192700_5* object, int isWallAttributeUpdateEnabled, int previousPosition, int stepCount, int hasHitNPC, int hasHitObstacle);
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struc
                 }
                 continue;
             }
-            if (func_ov017_0218d4ec(gameResources, member->obj3D_0_.unknown_4_) &&
+            if (GetMemberVoiceOfVocationFlag_ov017_0218d4ec(gameResources, member->obj3D_0_.unknown_4_) &&
                 func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x799) &&
                 func_ov017_02194140(currentLeader, member)) {
                 inline_ov017_02192700_3((Struct_ov017_02192700_4*)GetGameResources(), member);

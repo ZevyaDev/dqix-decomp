@@ -28,8 +28,8 @@
 
 struct NPCManager_0203dce4_2;
 struct NPC_0203dce4;
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 struct Struct_02065758;
 struct Struct_0205ce28_2;
 struct Struct_0202f6a4;
@@ -321,26 +321,26 @@ struct Struct_02067b28 {
     unsigned short* pGlyphCodes_4c_;
     unsigned short* pGlyphText_50_;
     void* pPageStart_54_;
-    void* unknown_58_;
+    void* pPageBreak_58_;
     char unknown_5c_[0x10];
     unsigned int glyphCodeCount_6c_;
     unsigned int textCodeCount_70_;
     char unknown_74_[0x7c4];
-    short unknown_934_, speakerNameFrameHeight_936_;
+    short speakerNameFrameWidth_934_, speakerNameFrameHeight_936_;
     char unknown_938_[0x7c];
     unsigned int usedGlyphSlotCount_9b4_;
     char unknown_9b8_[0xe00];
-    unsigned char unknown_17b8_[0x80];
+    unsigned char glyphSlotUseCounts_17b8_[0x80];
     char unknown_1838_[0x4a];
     unsigned short speakerNameGlyphCodes_1882_[16];
-    unsigned short unknown_1942_;
-    short unknown_1946_;
+    unsigned short speakerNameGlyphCodeCount_1942_;
+    short speakerNameEndIndex_1946_;
     char unknown_1948_[0x12];
-    unsigned char unknown_19dc_;
+    unsigned char font_19dc_;
     char unknown_1789_[0x69];
-    unsigned char unknown_17f2_;
-    unsigned char unknown_19c2_;
-    unsigned char unknown_19c3_;
+    unsigned char isInFurigana_17f2_;
+    unsigned char isSpeakerNameConverted_19c2_;
+    unsigned char isSpeakerNameMarkReached_19c3_;
     unsigned char hasSpeakerName_19c4_;
 };
 
@@ -524,7 +524,7 @@ extern "C" void func_02050678(void* arg0, int arg1, int arg2, void* arg3, int ar
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2* npcManager, int index);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b104* window);
-extern "C" void func_0206cba0(struct Struct_0206b224* arg0);
+extern "C" void LoadNextMessagePage_0206b224(struct Struct_0206b224* arg0);
 extern "C" void func_020665bc(char*, int, const char*, const char*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" int func_02065758(Struct_02065758* arg0, int arg1);
@@ -594,12 +594,12 @@ extern "C" int IsInputCooldownOver_ov017_021a4e70(unsigned char*);
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void*);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void*);
 extern "C" void func_0206cbe8(void* arg0, unsigned short arg1, unsigned short* arg2);
-extern "C" void func_0205c840(void* arg0);
+extern "C" void ResetChoiceList_0205c840(void* choiceList);
 
 extern "C" int func_02043014(int, unsigned short*);
 extern "C" int func_02045c00(MessageWindow_02045c00_2*, const char*, int);
 extern "C" int func_02046530(void*, unsigned short*, int, int);
-extern "C" void func_02067b28(Struct_02067b28* arg0);
+extern "C" void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window);
 extern "C" void func_020698d8(Struct_020698d8* arg0, int arg1, signed char* arg2, char* arg3);
 extern "C" void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2);
 extern "C" void func_0206c570(void* arg0, const char* arg1);
@@ -753,8 +753,8 @@ extern "C" ARM void func_02066794(void* arg0, int arg1, int arg2, char* arg3, sh
     if (var1 == NULL) return;
     Struct_0203bebc* var2 = GetFontSetForFontSize_020429bc(*(unsigned char*)(arg3 + 0x1a));
     if (var2 == NULL) return;
-    unsigned char var3 = var2->unknown_2_;
-    unsigned char var4 = var2->unknown_3_;
+    unsigned char var3 = var2->glyphWidth_2_;
+    unsigned char var4 = var2->glyphHeight_3_;
     unsigned char var5 = (GetMessageWindow_020421a0() + 0x1000)[0x789];
     if (var5 & 0x80) {
         unsigned char var6;
@@ -925,7 +925,7 @@ extern "C" ARM void func_02065920(unsigned char* arg0, unsigned int arg1) {
     *(int*)(arg0 + 0xc) = 0;
     *(int*)(arg0 + 0x10) = 0;
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-    func_0206cba0((Struct_0206b224*)arg0);
+    LoadNextMessagePage_0206b224((Struct_0206b224*)arg0);
     *(int*)(arg0 + 0x870) = 5;
 }
 
@@ -944,9 +944,9 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     if (*(void**)(windowView + 0x230) != 0 && windowView[0x236] != 0 && window->messageState_9a0_ == 6) {
         if ((*(unsigned short*)0x4000304 & 0x8000) >> 15 == 1) {
-            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)(*(void**)(windowView + 0x230))))->SetSpriteOBJIndex(0, 0x1e);
+            ((OBJSpriteSet::List*)((SpriteList_0205a254*)(*(void**)(windowView + 0x230))))->SetSpriteOBJIndex(0, 0x1e);
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)(*(void**)(windowView + 0x230))))->UpdateAll(numTicks);
+        ((OBJSpriteSet::List*)((SpriteList_0205a330*)(*(void**)(windowView + 0x230))))->UpdateAll(numTicks);
     }
 
     if (window->isOpen_998_ == 0) return;
@@ -1834,7 +1834,7 @@ extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
         func_0206cbe8(arg0, 0xff14, arg0->unknown_24_);
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
@@ -1846,7 +1846,7 @@ extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
         arg0->scrollAndChoiceState_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff15, arg0->unknown_24_);
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
@@ -1861,7 +1861,7 @@ extern "C" ARM void func_02069294(MessageWindow_02021b84* arg0, int arg1) {
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         func_0206cbe8(arg0, 0xff16, arg0->unknown_24_);
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
@@ -1871,7 +1871,7 @@ extern "C" ARM void func_02069294(MessageWindow_02021b84* arg0, int arg1) {
         arg0->scrollAndChoiceState_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
-        func_0205c840(arg0->unknown_50_);
+        ResetChoiceList_0205c840(arg0->unknown_50_);
         arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
@@ -1899,7 +1899,7 @@ extern "C" ARM void func_0206935c(Struct_0206935c* arg0, int arg1) {
         default:
             return;
     }
-    func_0205c840(arg0->unknown_50_);
+    ResetChoiceList_0205c840(arg0->unknown_50_);
 }
 
 extern "C" ARM bool func_02069408(void* arg0, unsigned int arg1) {
@@ -1937,79 +1937,79 @@ extern "C" ARM int func_020694a0(void* arg0, unsigned int arg1) {
     return (arg1 & 0xffe0) == 0xffe0;
 }
 
-extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
-    if (!arg0->pPageStart_54_ | !arg0->unknown_58_) return;
-    if (arg0->textCodeCount_70_ <= arg0->glyphCodeCount_6c_) return;
+extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window) {
+    if (!window->pPageStart_54_ | !window->pPageBreak_58_) return;
+    if (window->textCodeCount_70_ <= window->glyphCodeCount_6c_) return;
     char var0[3] = {0};
-    while (arg0->glyphCodeCount_6c_ < arg0->textCodeCount_70_) {
+    while (window->glyphCodeCount_6c_ < window->textCodeCount_70_) {
         unsigned short var1;
         unsigned short* var2;
         unsigned short* var3;
         int var4;
-        var2 = arg0->pGlyphText_50_ + arg0->glyphCodeCount_6c_;
+        var2 = window->pGlyphText_50_ + window->glyphCodeCount_6c_;
         var1 = *var2;
-        var4 = arg0->unknown_19dc_;
-        var3 = arg0->pGlyphCodes_4c_ + arg0->glyphCodeCount_6c_;
-        if (func_02069430(arg0, var1)) {
-            if (var1 == 0xff37) arg0->unknown_17f2_ = 1;
-            else if (var1 == 0xff38) arg0->unknown_17f2_ = 0;
+        var4 = window->font_19dc_;
+        var3 = window->pGlyphCodes_4c_ + window->glyphCodeCount_6c_;
+        if (func_02069430(window, var1)) {
+            if (var1 == 0xff37) window->isInFurigana_17f2_ = 1;
+            else if (var1 == 0xff38) window->isInFurigana_17f2_ = 0;
             *var3 = var1;
-            ++arg0->glyphCodeCount_6c_;
-            int var5 = func_02069444(arg0, var1);
+            ++window->glyphCodeCount_6c_;
+            int var5 = func_02069444(window, var1);
             memcpy(var3 + 1, var2 + 1, var5 * 2);
-            arg0->glyphCodeCount_6c_ += var5;
+            window->glyphCodeCount_6c_ += var5;
             continue;
         }
         memcpy(var0, var2, 2);
-        if (!arg0->unknown_19c2_) {
-            arg0->hasSpeakerName_19c4_ = 1;
-            if (arg0->unknown_1946_ <= 0) arg0->hasSpeakerName_19c4_ = 0;
+        if (!window->isSpeakerNameConverted_19c2_) {
+            window->hasSpeakerName_19c4_ = 1;
+            if (window->speakerNameEndIndex_1946_ <= 0) window->hasSpeakerName_19c4_ = 0;
             var4 = 10;
             if (!memcmp(var0, data_020f07ce, 2)) {
-                if (arg0->unknown_1942_ == 0) arg0->hasSpeakerName_19c4_ = 0;
+                if (window->speakerNameGlyphCodeCount_1942_ == 0) window->hasSpeakerName_19c4_ = 0;
                 else {
-                    int var6 = arg0->unknown_1942_ * var4;
-                    arg0->unknown_934_ = (short)(8 - (var6 & 7)) + (var6 + 18);
-                    arg0->speakerNameFrameHeight_936_ = 22;
+                    int var6 = window->speakerNameGlyphCodeCount_1942_ * var4;
+                    window->speakerNameFrameWidth_934_ = (short)(8 - (var6 & 7)) + (var6 + 18);
+                    window->speakerNameFrameHeight_936_ = 22;
                 }
-                arg0->unknown_19c3_ = 1;
-                arg0->unknown_19c2_ = 1;
-                var4 = arg0->unknown_19dc_;
+                window->isSpeakerNameMarkReached_19c3_ = 1;
+                window->isSpeakerNameConverted_19c2_ = 1;
+                var4 = window->font_19dc_;
             }
         }
-        if (arg0->unknown_17f2_) var4 = 6;
+        if (window->isInFurigana_17f2_) var4 = 6;
         int var7 = func_02043014(var4, (unsigned short*)var0);
         if (var7 >= 0) {
-            int var8 = func_02045c00((MessageWindow_02045c00_2*)arg0, var0, var4);
-            if (var8 < 0) {
-                unsigned short var9 = func_02046530(arg0, (unsigned short*)var0, var7, var4);
-                if (!arg0->unknown_19c2_) arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = var9;
+            int foundSlot = func_02045c00((MessageWindow_02045c00_2*)window, var0, var4);
+            if (foundSlot < 0) {
+                unsigned short var9 = func_02046530(window, (unsigned short*)var0, var7, var4);
+                if (!window->isSpeakerNameConverted_19c2_) window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var9;
                 *var3 = var9;
-                ++arg0->glyphCodeCount_6c_;
-                arg0->usedGlyphSlotCount_9b4_ = (arg0->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
+                ++window->glyphCodeCount_6c_;
+                window->usedGlyphSlotCount_9b4_ = (window->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
-            unsigned short var10 = var8;
-            if (!arg0->unknown_19c2_) {
-                arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = var10;
-                ++arg0->unknown_1942_;
-                arg0->unknown_1942_ &= 0xf;
+            unsigned short var10 = foundSlot;
+            if (!window->isSpeakerNameConverted_19c2_) {
+                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var10;
+                ++window->speakerNameGlyphCodeCount_1942_;
+                window->speakerNameGlyphCodeCount_1942_ &= 0xf;
             }
             *var3 = var10;
-            if (arg0->unknown_17b8_[var10] < 255) ++arg0->unknown_17b8_[var10];
+            if (window->glyphSlotUseCounts_17b8_[var10] < 255) ++window->glyphSlotUseCounts_17b8_[var10];
         } else {
-            if (!arg0->unknown_19c2_) {
-                arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = 0xff19;
-                ++arg0->unknown_1942_;
-                arg0->unknown_1942_ &= 0xf;
+            if (!window->isSpeakerNameConverted_19c2_) {
+                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = 0xff19;
+                ++window->speakerNameGlyphCodeCount_1942_;
+                window->speakerNameGlyphCodeCount_1942_ &= 0xf;
             }
             *var3 = 0xff19;
         }
-        ++arg0->glyphCodeCount_6c_;
+        ++window->glyphCodeCount_6c_;
     }
-    if (!arg0->unknown_19c2_) {
-        ++arg0->unknown_1942_;
-        arg0->unknown_1942_ &= 0xf;
+    if (!window->isSpeakerNameConverted_19c2_) {
+        ++window->speakerNameGlyphCodeCount_1942_;
+        window->speakerNameGlyphCodeCount_1942_ &= 0xf;
     }
 }
 
@@ -2025,7 +2025,7 @@ extern "C" ARM void func_02067e58(void* arg0, int arg1) {
         arg1 = var1;
     }
     while (arg1 != 0 || ((unsigned char*)arg0)[0x17f2] != 0) {
-        func_02067b28((Struct_02067b28*)arg0);
+        ConvertMessageTextUntilNewGlyph_02067b28((Struct_02067b28*)arg0);
         if (arg1 != 0) {
             arg1--;
         }
@@ -3442,16 +3442,16 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     if (func_02069430(var0, arg2)) return;
     Struct_0204166c* var1 = &var0->glyphSlots_9b8_[arg2];
     if (var1->bitmapIndex_8_ < 0) return;
-    if (var0->unknown_17b8_[arg2] == 0) return;
+    if (var0->glyphSlotUseCounts_17b8_[arg2] == 0) return;
     if (arg1 != var1->unknown_1a_) return;
-    int var2 = var0->unknown_17b8_[arg2] - 1;
-    var0->unknown_17b8_[arg2] = var2;
+    int var2 = var0->glyphSlotUseCounts_17b8_[arg2] - 1;
+    var0->glyphSlotUseCounts_17b8_[arg2] = var2;
     if ((var2 & 0xff) != 0) return;
     func_02041bbc(var1);
     var0->usedGlyphSlotCount_9b4_ = (var0->usedGlyphSlotCount_9b4_ - 1) & 0x7f;
 }
 
-extern "C" ARM void func_0206cba0(struct Struct_0206b224* arg0) {
+extern "C" ARM void LoadNextMessagePage_0206b224(struct Struct_0206b224* arg0) {
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
     memset(arg0->pGlyphCodes_4c_, 0, Enum_0206b224_640);
     memset(arg0->pGlyphText_50_, 0, Enum_0206b224_640);

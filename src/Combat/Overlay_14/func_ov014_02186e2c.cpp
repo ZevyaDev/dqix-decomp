@@ -7,8 +7,8 @@ extern "C" struct TextWindow_0207fdcc* FindMenuLayoutWindow_02081da8(struct Menu
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void*, int, int, short*, short*);
 
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 
 struct Struct_ov014_02186e2c {
     char unknown_0_[4];
@@ -25,7 +25,7 @@ struct Struct_ov014_02186e2c_2 {
     char unknown_c4_[0xd0 - 0xc4];
     short* pCursorTextId_d0_;
     char unknown_d4_[0xd8 - 0xd4];
-    struct SpriteAnimationList_0205a254* pSpriteList_d8_;
+    struct SpriteList_0205a254* pSpriteList_d8_;
     char unknown_dc_[0xf8 - 0xdc];
     char unknown_f8_[0x164 - 0xf8];
     int ticks_164_;
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov014_02186e2c(struct Struct_ov014_02186e2c_2* arg0) {
     if (var1 != NULL) {
         var1->flags_15_ |= 8;
     }
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)arg0->pSpriteList_d8_))->UpdateAll(arg0->ticks_164_);
+    ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)arg0->pSpriteList_d8_))->UpdateAll(arg0->ticks_164_);
     var5 = var3;
     var4 = var2;
     var1 = ((Struct_ov014_02186e2c*)((OBJSpriteSet::List*)(arg0->pSpriteList_d8_))->GetSprite(0));

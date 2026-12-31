@@ -39,7 +39,7 @@ struct Struct_ov024_021de124;
 extern "C" int IsConfused_ov024_021de25c(Struct_ov024_021de124*);
 extern "C" void ClearConfusion_020883fc(void*);
 // USA: ApplyHealAndCureEffect_ov024_021e2950
-extern "C" ARM struct ActionResult_ov000_021584e8* ApplyHealAndCureEffect_ov024_021e2950(struct Struct_ov024_021e2950_2* actionRunner, int actorIndex, int targetIndex, int action, int amount) {
+extern "C" ARM struct ActionResult_ov000_021584e8* ApplyHealAndCureEffect_ov024_021e2950(struct Struct_ov024_021e2950_2* actionRunner, int actorIndex, int targetIndex, int actionData, int amount) {
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
     struct ActionResult_ov000_021584e8* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);

@@ -6,19 +6,19 @@ struct Struct_ov004_02165f2c {
     unsigned short isExtraQuest_2_2_ : 1;
     unsigned short unknown_2_3_ : 13;
     unsigned int unknown_4_;
-    struct Struct_ov004_02165f2c* unknown_8_;
+    struct Struct_ov004_02165f2c* pNext_8_;
 };
 
 struct Struct_ov004_0217101c {
     struct Struct_ov004_02165f2c* unknown_0_[2];
-    struct Struct_ov004_02165f2c* unknown_8_;
+    struct Struct_ov004_02165f2c* pFirstShownQuest_8_;
     char unknown_c_[0x48 - 0xc];
-    short unknown_48_[2];
+    short questCounts_48_[2];
     short shownQuestCount_4c_;
     char unknown_4e_[2];
     unsigned char unknown_50_0_ : 6;
-    unsigned char unknown_50_6_ : 1;
-    unsigned char unknown_50_7_ : 1;
+    unsigned char isExtraQuestList_50_6_ : 1;
+    unsigned char isSortedByStatus_50_7_ : 1;
 };
 
 extern "C" void SetMenuGridPageNumbers_ov023_021f65b4(void*, void*, short, short);
@@ -46,72 +46,72 @@ extern "C" ARM void ResetQuestListPageNumbers_ov004_02165ef4(void* menu) {
     SetMenuGridPageNumbers_ov023_021f65b4(menu, (void*)0x5b, 0, pageCount);
 }
 
-// USA: func_ov004_02165f2c
-extern "C" ARM void func_ov004_02165f2c(void) {
-    struct Struct_ov004_0217101c* var0 = gQuestList_ov004_0217101c.inline_ov004_02165f2c();
-    struct Struct_ov004_02165f2c* var1;
-    struct Struct_ov004_02165f2c* var2;
-    struct Struct_ov004_02165f2c* var3;
-    short var4;
-    unsigned char* var5;
-    short var6;
-    if (var0->unknown_50_7_ == 1) {
-        var2 = var0->unknown_8_ = var0->unknown_0_[0];
-        var0->shownQuestCount_4c_ = var0->unknown_48_[0];
-        var4 = var0->unknown_48_[0];
-        var3 = 0;
+// USA: BuildShownQuestList_ov004_02165f2c
+extern "C" ARM void BuildShownQuestList_ov004_02165f2c(void) {
+    struct Struct_ov004_0217101c* questList = gQuestList_ov004_0217101c.inline_ov004_02165f2c();
+    struct Struct_ov004_02165f2c* quest;
+    struct Struct_ov004_02165f2c* firstQuest;
+    struct Struct_ov004_02165f2c* lastShownQuest;
+    short questCount;
+    unsigned char* questStateOrder;
+    short i;
+    if (questList->isSortedByStatus_50_7_ == 1) {
+        firstQuest = questList->pFirstShownQuest_8_ = questList->unknown_0_[0];
+        questList->shownQuestCount_4c_ = questList->questCounts_48_[0];
+        questCount = questList->questCounts_48_[0];
+        lastShownQuest = 0;
         {
-            unsigned char var7[] = {2, 3, 0xff};
-            unsigned char var8[] = {1, 2, 3, 0xff};
-            var5 = var7;
-            if (var0->unknown_50_6_ == 1) {
-                var2 = var0->unknown_0_[1];
-                var5 = var8;
-                var0->unknown_8_ = var2;
-                var0->shownQuestCount_4c_ = var0->unknown_48_[1];
-                var4 = var0->unknown_48_[1];
+            unsigned char normalStateOrder[] = {2, 3, 0xff};
+            unsigned char extraStateOrder[] = {1, 2, 3, 0xff};
+            questStateOrder = normalStateOrder;
+            if (questList->isExtraQuestList_50_6_ == 1) {
+                firstQuest = questList->unknown_0_[1];
+                questStateOrder = extraStateOrder;
+                questList->pFirstShownQuest_8_ = firstQuest;
+                questList->shownQuestCount_4c_ = questList->questCounts_48_[1];
+                questCount = questList->questCounts_48_[1];
             }
-            for (; *var5 != 0xff; var5++) {
-                unsigned char var9 = *var5;
-                var1 = var2;
-                for (var6 = 0; var6 < var4; var6++) {
-                    if (var1->unknown_8_ == 0) {
-                        if (var1->isExtraQuest_2_2_ && var9 == 1) {
-                            if (var1->questState_2_0_ == 0 || var1->questState_2_0_ == var9) {
-                                if (var3 != 0)
-                                    var3->unknown_8_ = var1;
+            for (; *questStateOrder != 0xff; questStateOrder++) {
+                unsigned char questState = *questStateOrder;
+                quest = firstQuest;
+                for (i = 0; i < questCount; i++) {
+                    if (quest->pNext_8_ == 0) {
+                        if (quest->isExtraQuest_2_2_ && questState == 1) {
+                            if (quest->questState_2_0_ == 0 || quest->questState_2_0_ == questState) {
+                                if (lastShownQuest != 0)
+                                    lastShownQuest->pNext_8_ = quest;
                                 else
-                                    var0->unknown_8_ = var1;
-                                var3 = var1;
+                                    questList->pFirstShownQuest_8_ = quest;
+                                lastShownQuest = quest;
                             }
-                        } else if (var9 == var1->questState_2_0_) {
-                            if (var3 != 0)
-                                var3->unknown_8_ = var1;
+                        } else if (questState == quest->questState_2_0_) {
+                            if (lastShownQuest != 0)
+                                lastShownQuest->pNext_8_ = quest;
                             else
-                                var0->unknown_8_ = var1;
-                            var3 = var1;
+                                questList->pFirstShownQuest_8_ = quest;
+                            lastShownQuest = quest;
                         }
                     }
-                    var1++;
+                    quest++;
                 }
             }
         }
-    } else if (var0->unknown_50_7_ == 0) {
-        short var10;
-        short var11;
-        var1 = var0->unknown_0_[0];
-        var0->unknown_8_ = var1;
-        var0->shownQuestCount_4c_ = var0->unknown_48_[0];
-        var10 = var0->unknown_48_[0];
-        if (var0->unknown_50_6_ == 1) {
-            var1 = var0->unknown_0_[1];
-            var0->unknown_8_ = var1;
-            var0->shownQuestCount_4c_ = var0->unknown_48_[1];
-            var10 = var0->unknown_48_[1];
+    } else if (questList->isSortedByStatus_50_7_ == 0) {
+        short linkedQuestCount;
+        short j;
+        quest = questList->unknown_0_[0];
+        questList->pFirstShownQuest_8_ = quest;
+        questList->shownQuestCount_4c_ = questList->questCounts_48_[0];
+        linkedQuestCount = questList->questCounts_48_[0];
+        if (questList->isExtraQuestList_50_6_ == 1) {
+            quest = questList->unknown_0_[1];
+            questList->pFirstShownQuest_8_ = quest;
+            questList->shownQuestCount_4c_ = questList->questCounts_48_[1];
+            linkedQuestCount = questList->questCounts_48_[1];
         }
-        for (var11 = 0; var11 < var10 - 1; var11++) {
-            var1->unknown_8_ = var1 + 1;
-            var1 = var1 + 1;
+        for (j = 0; j < linkedQuestCount - 1; j++) {
+            quest->pNext_8_ = quest + 1;
+            quest = quest + 1;
         }
     }
 }

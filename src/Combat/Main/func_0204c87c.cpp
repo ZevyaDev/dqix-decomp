@@ -2,7 +2,7 @@
 
 struct Struct_0204c87c;
 extern "C" void func_0204e998(struct Struct_0204c87c* arg0);
-extern "C" void func_02050100(void* arg0, int arg1);
+extern "C" void RedrawTextWindowPageNumber_02050100(void* textWindow, int isVRAMUpdated);
 
 // USA: UpdateTextWindow_0204c87c
 extern "C" ARM void UpdateTextWindow_0204c87c(unsigned char* textWindow) {
@@ -25,5 +25,5 @@ extern "C" ARM void UpdateTextWindow_0204c87c(unsigned char* textWindow) {
             *(int*)(textWindow + 0x9c) = 3;
             break;
     }
-    func_02050100(textWindow, 1);
+    RedrawTextWindowPageNumber_02050100(textWindow, 1);
 }

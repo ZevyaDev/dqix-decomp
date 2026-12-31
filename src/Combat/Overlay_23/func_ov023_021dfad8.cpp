@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov023_021dfb4c(void*);
+extern "C" void UpdateItemInfoPanelLoad_ov023_021dfb4c(void*);
 
 #if defined(jpn)
 #define MODE_OFFSET 0x6f9
@@ -12,7 +12,7 @@ extern "C" void func_ov023_021dfb4c(void*);
 
 // USA: UpdateItemInfoPanelLoadAndBG0_ov023_021dfad8
 extern "C" ARM void UpdateItemInfoPanelLoadAndBG0_ov023_021dfad8(char* panel) {
-    func_ov023_021dfb4c(panel);
+    UpdateItemInfoPanelLoad_ov023_021dfb4c(panel);
     if (*(signed char*)(panel + MODE_OFFSET) != 2) return;
     unsigned short flags = *(unsigned short*)(panel + FLAGS_OFFSET);
     volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;

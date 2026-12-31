@@ -187,7 +187,7 @@ static inline int inline_ov000_02169850(int arg0) {
 
 // USA: CalculateFinalDamage_ov024_021e6a90
 extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6a90_5* actionRunner, int actorIndex, int targetIndex,
-                                                          struct Struct_ov024_021e6a90* action, unsigned int baseDamage) {
+                                                          struct Struct_ov024_021e6a90* actionData, unsigned int baseDamage) {
     GameState* gameState = GameState::GetInstance();
     struct Struct_ov024_021e6a90_11* attacker = GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
     struct Struct_ov024_021e6a90_11* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
@@ -200,10 +200,10 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     float damage = baseDamage;
     float damageBeforeTension = damage;
 
-    if (action->id_4_0_ != 0x150 && func_ov024_021e7ba8((GameObject*)target) &&
-        action->targetSide_9_0_ == 1) {
+    if (actionData->id_4_0_ != 0x150 && func_ov024_021e7ba8((GameObject*)target) &&
+        actionData->targetSide_9_0_ == 1) {
         actionRunner->pTarget_c_->isKnightWatchProtected_1c_6_ = 1;
-        if ((action->flags_10_ & 0x2000) &&
+        if ((actionData->flags_10_ & 0x2000) &&
             (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
              HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
             actionRunner->spentTension_47_ = 1;
@@ -214,10 +214,10 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         return 0;
     }
 
-    if (actionRunner->isOriginalActor_76_ && (action->flags_10_ & 0x2000) &&
+    if (actionRunner->isOriginalActor_76_ && (actionData->flags_10_ & 0x2000) &&
         (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
          HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
-        if (baseDamage != 0 || (action->id_4_0_ != 0x70 && action->id_4_0_ != 0x48)) {
+        if (baseDamage != 0 || (actionData->id_4_0_ != 0x70 && actionData->id_4_0_ != 0x48)) {
             float tensionMultiplier;
             if (inline_ov000_02169850(actorIndex)) {
                 tensionMultiplier = GetTensionMultiplier_02074738(attacker->pCurrentStats_138_->tensionStage_24_, 0);
@@ -249,16 +249,16 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     }
 
     if (isCriticalHit && HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1)) {
-        if (action->flags_10_ & 0x1000000) {
+        if (actionData->flags_10_ & 0x1000000) {
             damage = damageBeforeTension;
         }
     }
 
-    if (func_ov024_021ea7fc(actionRunner, (Struct_ov024_021e6a90_7*)action, isCriticalHit)) {
+    if (func_ov024_021ea7fc(actionRunner, (Struct_ov024_021e6a90_7*)actionData, isCriticalHit)) {
         unsigned char isAttackStatUsed = 0;
         int criticalBase = baseDamage;
         float criticalFloor = 0.0f;
-        if (action->id_4_0_ == 1 || action->id_4_0_ == 0xdb || action->id_4_0_ == 0x1f9) {
+        if (actionData->id_4_0_ == 1 || actionData->id_4_0_ == 0xdb || actionData->id_4_0_ == 0x1f9) {
             criticalBase = attacker->pBaseStats_134_->attack_34_;
             isAttackStatUsed = 1;
             criticalFloor = baseDamage;
@@ -284,7 +284,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
     }
 
-    damage = damage * GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, action->attribute_a_6_);
+    damage = damage * GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, actionData->attribute_a_6_);
 
     int weaponAttribute = 0;
     signed char* entry = data_ov024_021fe798;
@@ -301,13 +301,13 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     int hasAttributeDamage = 0;
     float weaponAttributeDamage = 0;
     if (inline_ov000_02169850(actorIndex) && GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex) &&
-        (action->flags_10_ & 0x40000) && weaponAttribute >= 1 && weaponAttribute <= 7) {
+        (actionData->flags_10_ & 0x40000) && weaponAttribute >= 1 && weaponAttribute <= 7) {
         weaponAttributeDamage = damage * GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, weaponAttribute);
         hasAttributeDamage = 1;
     }
 
     float fourceDamage = 0;
-    if (target && action->attribute_a_6_ == 8 && action->id_4_0_ != 0x1f9 && action->id_4_0_ != 0x205) {
+    if (target && actionData->attribute_a_6_ == 8 && actionData->id_4_0_ != 0x1f9 && actionData->id_4_0_ != 0x205) {
         if (HasFireFource_020886b0((Struct_020886b0*)attacker->pCurrentStats_138_)) {
             fourceDamage = 1.1f * damage;
             fourceDamage = fourceDamage * (target->pCurrentStats_138_->fireSusceptibility_3e_ / 100.0f);
@@ -353,7 +353,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
 
     if (inline_ov000_02169850(actorIndex)) {
         struct Struct_ov024_021e6a90_11* attacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
-        if (attacker && (action->flags_10_ & 0x40000)) {
+        if (attacker && (actionData->flags_10_ & 0x40000)) {
             if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 1, 0)) {
                 damage = damage * func_02085968((char*)attacker->pPartyMemberData_150_);
             }
@@ -397,24 +397,24 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     if (target) {
         struct Struct_ov024_021e6a90_9* stats = target->pCurrentStats_138_;
         unsigned int timedEffectFlags = stats->timedEffectFlags_18_;
-        if ((timedEffectFlags & 2) && action->attribute_a_6_ == 1) {
+        if ((timedEffectFlags & 2) && actionData->attribute_a_6_ == 1) {
             damage = 0.75f * damage;
         }
-        if ((timedEffectFlags & 4) && action->attribute_a_6_ == 2) {
+        if ((timedEffectFlags & 4) && actionData->attribute_a_6_ == 2) {
             damage = 0.75f * damage;
         }
         if ((stats->statusFlags_14_ & 0x20000000) && HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, actorIndex, 8, 0)) {
             damage = 0.5f * damage;
         }
-        if (action->flags_10_ & 1) {
-            if ((target->pCurrentStats_138_->statusFlags_14_ & 0x10000) && action->effectType_18_5_ != 2) {
+        if (actionData->flags_10_ & 1) {
+            if ((target->pCurrentStats_138_->statusFlags_14_ & 0x10000) && actionData->effectType_18_5_ != 2) {
                 damage = damage * GetSpellResistanceMultiplier_020748d0((signed char)target->pCurrentStats_138_->spellResistanceBuff_5a_2_);
             }
         }
-        if ((action->flags_10_ & 4) && (target->pCurrentStats_138_->statusFlags_14_ & 0x20000)) {
+        if ((actionData->flags_10_ & 4) && (target->pCurrentStats_138_->statusFlags_14_ & 0x20000)) {
             damage = damage * GetBreathResistanceMultiplier_020748a8((signed char)target->pCurrentStats_138_->breathResistanceBuff_5a_5_);
         }
-        if ((action->flags_10_ & 0x10) && target && actionRunner->pBattle_10_->isLethalHit_8e94_ == 0) {
+        if ((actionData->flags_10_ & 0x10) && target && actionRunner->pBattle_10_->isLethalHit_8e94_ == 0) {
             if (target->pCurrentStats_138_->stance_21_ <= 3) {
                 damage = damage * GetStanceDamageMultiplier_02074938((signed char)target->pCurrentStats_138_->stance_21_);
             }
@@ -428,7 +428,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
     }
 
-    if (action->id_4_0_ == 0x82 && target->pCurrentStats_138_->stance_21_ != 3) {
+    if (actionData->id_4_0_ == 0x82 && target->pCurrentStats_138_->stance_21_ != 3) {
         damage = 1.0f;
     }
 
@@ -436,12 +436,12 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     if (inline_ov000_02169850(actorIndex)) {
         struct Struct_ov024_021e6a90_11* attacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
         if (attacker) {
-            if (action->flags_10_ & 0x80000) {
+            if (actionData->flags_10_ & 0x80000) {
                 if (IsUnblockableWeaponEquipped_02085154(attacker->pPartyMemberData_150_)) {
                     actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;
                 }
             }
-            if ((action->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(attacker->pPartyMemberData_150_)) {
+            if ((actionData->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(attacker->pPartyMemberData_150_)) {
                 damage = 1.0f;
                 isFixedDamage = 1;
                 actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;
@@ -459,9 +459,9 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
     }
 
-    if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1) && (action->flags_10_ & 0x1000000) &&
-        (action->targetSide_9_0_ == 1 || action->id_4_0_ == 0xdb) && !isCriticalHit && action->id_4_0_ != 0x205 &&
-        action->id_4_0_ != 0x82) {
+    if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1) && (actionData->flags_10_ & 0x1000000) &&
+        (actionData->targetSide_9_0_ == 1 || actionData->id_4_0_ == 0xdb) && !isCriticalHit && actionData->id_4_0_ != 0x205 &&
+        actionData->id_4_0_ != 0x82) {
         if (!isFixedDamage) {
             damage = 0;
         }
@@ -475,22 +475,22 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         if (actionRunner->pTarget_c_->isDodged_1c_1_) {
             isMinimumDamageAllowed = 0;
         }
-        if (action->id_4_0_ == 0x70) {
+        if (actionData->id_4_0_ == 0x70) {
             isMinimumDamageAllowed = 0;
         }
-        if (action->id_4_0_ == 0x48) {
+        if (actionData->id_4_0_ == 0x48) {
             isMinimumDamageAllowed = 0;
         }
-        if (GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, action->attribute_a_6_) <= 0) {
+        if (GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, actionData->attribute_a_6_) <= 0) {
             isMinimumDamageAllowed = 0;
         }
         if (GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, weaponAttribute) <= 0) {
             isMinimumDamageAllowed = 0;
         }
-        if (action->id_4_0_ == 0x1b) {
+        if (actionData->id_4_0_ == 0x1b) {
             isMinimumDamageAllowed = 0;
         }
-        if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1) && !(action->flags_10_ & 0x1000000)) {
+        if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1) && !(actionData->flags_10_ & 0x1000000)) {
             isMinimumDamageAllowed = 0;
         }
         if (isMinimumDamageAllowed) {
@@ -499,16 +499,16 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     }
 
     if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1)) {
-        if (!isCriticalHit && (action->id_4_0_ == 0x40 || action->id_4_0_ == 0x7e)) {
+        if (!isCriticalHit && (actionData->id_4_0_ == 0x40 || actionData->id_4_0_ == 0x7e)) {
             damage = 1.0f + NextRandomMax((Random*)actionRunner->pBattle_10_, 2);
         }
         if (inline_ov000_02169850(actorIndex)) {
             struct Struct_ov024_021e6a90_11* attacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
-            if (attacker && (action->flags_10_ & 0x40000) && func_02085128(attacker->pPartyMemberData_150_)) {
+            if (attacker && (actionData->flags_10_ & 0x40000) && func_02085128(attacker->pPartyMemberData_150_)) {
                 damage += 1.0f;
             }
         }
-        if (actionRunner->isOriginalActor_76_ && (action->flags_10_ & 0x2000) &&
+        if (actionRunner->isOriginalActor_76_ && (actionData->flags_10_ & 0x2000) &&
             (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
              HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
             float tensionMultiplier;
@@ -521,11 +521,11 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
     }
 
-    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)target) && action->effectType_18_5_ == 1) {
+    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)target) && actionData->effectType_18_5_ == 1) {
         damage = 0.5f * damage;
     }
 
-    if (action->isChainable_2f_3_ && damage >= 1.0f) {
+    if (actionData->isChainable_2f_3_ && damage >= 1.0f) {
         struct Struct_ov024_021fe778 chainMultipliers = data_ov024_021fe778;
         signed char chainLevel = actionRunner->pBattle_10_->chainCount_8e83_;
         if (chainLevel > 3) {
@@ -541,10 +541,10 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     }
 
     int finalDamage = damage;
-    if (action->maxDamage_1c_0_ != 0 && action->maxDamage_1c_0_ < finalDamage) {
-        finalDamage = action->maxDamage_1c_0_;
+    if (actionData->maxDamage_1c_0_ != 0 && actionData->maxDamage_1c_0_ < finalDamage) {
+        finalDamage = actionData->maxDamage_1c_0_;
     }
-    if (action->id_4_0_ == 0xaf) {
+    if (actionData->id_4_0_ == 0xaf) {
         actionRunner->pBattle_10_->recoilDamage_8e38_ = 0.25f * finalDamage;
     }
     return finalDamage;

@@ -1,21 +1,21 @@
 #include <globaldefs.h>
 
 struct Struct_02028524_4 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short x_0_;
+    short y_2_;
+    short z_4_;
 };
 
 struct Struct_02028524 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 struct Struct_02028524_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    struct Struct_02028524_4 unknown_4_;
+    struct Struct_02028524_4 position_4_;
     unsigned char unknown_a_[6];
 };
 
@@ -30,28 +30,28 @@ struct Struct_02028524_5;
 extern "C" void CopyNodeGraphNodePosition_0202861c(Struct_02028524_5*, Struct_02028524_5*);
 extern "C" int abs(int arg0);
 
-// USA: func_02028524
-extern "C" ARM int func_02028524(struct Struct_02028524_3* arg0, struct Struct_02028524* arg1) {
-    if (arg0->nodeCount_2_ == 0) return 0;
+// USA: FindNearestNodeGraphNodeIndexByAxisSum_02028524
+extern "C" ARM int FindNearestNodeGraphNodeIndexByAxisSum_02028524(struct Struct_02028524_3* graph, struct Struct_02028524* position) {
+    if (graph->nodeCount_2_ == 0) return 0;
 
-    int var0 = arg1->unknown_0_ << 4;
-    int var1 = arg1->unknown_4_ << 4;
-    int var2 = arg1->unknown_8_ << 4;
-    struct Struct_02028524_2* var3 = arg0->pNodes_4_;
+    int shiftedX = position->x_0_ << 4;
+    int shiftedY = position->y_4_ << 4;
+    int shiftedZ = position->z_8_ << 4;
+    struct Struct_02028524_2* nodes = graph->pNodes_4_;
 
-    int var4 = 0;
-    struct Struct_02028524_4 var5;
-    CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&var5, (Struct_02028524_5*)&var3[0].unknown_4_);
-    int var6 = abs(var5.unknown_0_ - (var0 >> 16)) + abs(var5.unknown_2_ - (var1 >> 16)) + abs(var5.unknown_4_ - (var2 >> 16));
+    int nearestIndex = 0;
+    struct Struct_02028524_4 firstNodePosition;
+    CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&firstNodePosition, (Struct_02028524_5*)&nodes[0].position_4_);
+    int nearestDistance = abs(firstNodePosition.x_0_ - (shiftedX >> 16)) + abs(firstNodePosition.y_2_ - (shiftedY >> 16)) + abs(firstNodePosition.z_4_ - (shiftedZ >> 16));
 
-    for (int var7 = 1; var7 < arg0->nodeCount_2_; var7++) {
-        struct Struct_02028524_4 var8;
-        CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&var8, (Struct_02028524_5*)&var3[var7].unknown_4_);
-        int var9 = abs(var8.unknown_0_ - (var0 >> 16)) + abs(var8.unknown_2_ - (var1 >> 16)) + abs(var8.unknown_4_ - (var2 >> 16));
-        if (var9 < var6) {
-            var4 = var7;
-            var6 = var9;
+    for (int i = 1; i < graph->nodeCount_2_; i++) {
+        struct Struct_02028524_4 nodePosition;
+        CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&nodePosition, (Struct_02028524_5*)&nodes[i].position_4_);
+        int distance = abs(nodePosition.x_0_ - (shiftedX >> 16)) + abs(nodePosition.y_2_ - (shiftedY >> 16)) + abs(nodePosition.z_4_ - (shiftedZ >> 16));
+        if (distance < nearestDistance) {
+            nearestIndex = i;
+            nearestDistance = distance;
         }
     }
-    return var4;
+    return nearestIndex;
 }

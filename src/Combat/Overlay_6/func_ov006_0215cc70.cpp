@@ -87,9 +87,9 @@ struct Struct_ov006_0215cc70_3 {
 extern "C" Struct_ov006_0215cc70* func_ov006_0215fd60(void*, short*, unsigned char*, int);
 extern "C" int CalculateAlchemyRecipeChance_ov006_02153f24(void* recipeBook, int recipeId);
 struct Struct_ov006_02159094;
-extern "C" void func_ov006_02159094(Struct_ov006_02159094*);
+extern "C" void RemoveLastKrakPotChosenIngredient_ov006_02159094(Struct_ov006_02159094*);
 struct Struct_ov006_0215a33c;
-extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
+extern "C" void StartKrakPotItemDataLoad_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215cc70_3* menu, int isAlchemiracle);
 extern "C" void StartKrakPotItemSpriteLoad_ov006_0215fe34(Struct_ov006_0215cc70_3* menu, void* item);
 extern "C" int FinishKrakPotItemSpriteLoad_ov006_0215fecc(Struct_ov006_0215cc70_3* menu);
@@ -159,16 +159,16 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->recipeChance_382_ = CalculateAlchemyRecipeChance_ov006_02153f24(menu->recipeBook_74_, recipe->recipeId_0_);
             menu->step_390_++;
         } else {
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
             menu->step_390_ = 0x78;
             menu->flags_394_ |= 0x20;
             menu->messageId_37e_ = 0xb;
             menu->messageStep_392_ = 0;
         }
     } else if (menu->step_390_ == 1) {
-        func_ov006_0215a33c((Struct_ov006_0215a33c*)menu, 0);
+        StartKrakPotItemDataLoad_ov006_0215a33c((Struct_ov006_0215a33c*)menu, 0);
         menu->step_390_++;
     } else if (menu->step_390_ == 2) {
         if (menu->spriteLoadTaskId_428_ == -1) {
@@ -195,9 +195,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                 menu->step_390_++;
             }
         } else {
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
             menu->step_390_ = 0x78;
         }
     } else if (menu->step_390_ == 5) {
@@ -216,7 +216,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                 if (NextRandomMax((Random*)GetBTRandom(), 10000) / 100 < menu->recipeChance_382_) {
                     menu->flags_394_ |= 0x40;
                 }
-                func_ov006_0215a33c((Struct_ov006_0215a33c*)menu, menu->inline_ov006_0215cc70());
+                StartKrakPotItemDataLoad_ov006_0215a33c((Struct_ov006_0215a33c*)menu, menu->inline_ov006_0215cc70());
             } else {
                 HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0x10);
                 HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0x11);
@@ -303,9 +303,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                 menu->step_390_++;
             }
         } else {
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
             menu->flags_394_ = (menu->flags_394_ | 0x20) & ~0x40;
             ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
             menu->messageId_37e_ = 0x19;
@@ -477,9 +477,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->messageStep_392_ = 0;
             menu->step_390_++;
         } else {
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
-            func_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
+            RemoveLastKrakPotChosenIngredient_ov006_02159094((Struct_ov006_02159094*)menu);
             menu->flags_394_ |= 0x20;
             menu->messageId_37e_ = 0xb;
             menu->messageStep_392_ = 0;

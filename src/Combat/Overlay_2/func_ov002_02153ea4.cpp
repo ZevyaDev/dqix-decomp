@@ -30,7 +30,7 @@ struct Struct_ov002_02153ea4_2 {
     Struct_ov002_02153ea4 addedEffectResults_20_[4];
 };
 
-extern "C" void func_ov002_02153e90(Struct_ov002_02153ea4 *arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(Struct_ov002_02153ea4 *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
 extern "C" unsigned short ClearPartyMemberStatusFlag_ov002_021549c8(void *actionContext, int memberIndex, int statusFlag, Struct_ov002_02153ea4 *outResult);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov002_02153ea4(void *arg0, Struct_ov002_02153ea4_2 *arg1
     Struct_ov002_02153ea4 *var3         = arg1->effectResults_8_;
     if (arg3) var3 = arg1->addedEffectResults_20_;
     for (int var4 = 0; var4 < 4; var4++) {
-        func_ov002_02153e90(&var3[var4]);
+        ClearFieldActionEffectResult_ov002_02153e90(&var3[var4]);
     }
     for (int var5 = 0; var5 < arg1->targetCount_3_; var5++) {
         Struct_ov002_02153ea4 *var6 = &var3[var5];

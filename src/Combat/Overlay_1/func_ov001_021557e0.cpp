@@ -71,7 +71,7 @@ struct Struct_ov001_021557e0_2 {
 #else
     char unknown1_52_[0xf8 - 0x52];
 #endif
-    unsigned int unknown_f8_0_ : 27;
+    unsigned int scriptFlags_f8_0_ : 27;
     unsigned int unknown_fb_3_ : 5;
     char unknown_fc_[0x101 - 0xfc];
     unsigned char isMainScreenFaded_101_;
@@ -95,7 +95,7 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
 
     if (eventTask->isSentToGuests_12_ != 0 && IsLocalWirelessGuest_0202c540(wireless) != 0) {
         eventTask->isMemberPositionSyncBlocked_103_ = 1;
-        if (eventTask->unknown_f8_0_ & 0x10) {
+        if (eventTask->scriptFlags_f8_0_ & 0x10) {
             GameObject* firstPartyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
             ((unsigned int*)((char*)firstPartyMember + COMBATANT_FLAGS_021557e0))[0] |= 2;
         }
@@ -179,7 +179,7 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
         *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x1100;
     }
 
-    if ((eventTask->unknown_f8_0_ & 0x10) && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+    if ((eventTask->scriptFlags_f8_0_ & 0x10) && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
         QueueWirelessLockRequest_020e3368((unsigned char*)GetWirelessLockTable_020e2ff8(), 1);
         return 0x12;
     }

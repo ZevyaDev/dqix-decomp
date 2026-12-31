@@ -11,14 +11,14 @@ extern "C" void LoadScreenBitmapScreenData_02028f54();
 
 extern unsigned char gScreenBitmapPalette_020e7390[0x20];
 
-// USA: InitGlyphBitmapScreen_02028dec
-extern "C" ARM void InitGlyphBitmapScreen_02028dec(int arg0) {
+// USA: InitScreenBitmapBG_02028dec
+extern "C" ARM void InitScreenBitmapBG_02028dec(int isSubScreen) {
     if (glyphBitmapContext.pBitmap_0_ == NULL) {
         return;
     }
     memcpy(glyphBitmapContext.pBitmap_0_, gScreenBitmapPalette_020e7390, 0x20);
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 0x20);
-    if (arg0 == 0) {
+    if (isSubScreen == 0) {
 
         BG1CNT = (BG1CNT & 0x43) | 0x4;
         LoadToMainBGStandardPalette(glyphBitmapContext.pBitmap_0_, 0, 0x20);

@@ -62,8 +62,8 @@ extern "C" ARM void LoadBattleZone_ov000_02166880(unsigned char* battleScene) {
         if (scriptedBattleZoneId != 0) *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) = scriptedBattleZoneId;
     }
 
-    void* zoneList = func_02011584(gameState);
-    struct Struct_02099950* zoneMap = func_02099950((struct Struct_02095924_2*)zoneList,
+    void* mapList = func_02011584(gameState);
+    struct Struct_02099950* zoneMap = func_02099950((struct Struct_02095924_2*)mapList,
         *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2));
     if (zoneMap == NULL || *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) == 30000) {
         *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) = 0x75a4;

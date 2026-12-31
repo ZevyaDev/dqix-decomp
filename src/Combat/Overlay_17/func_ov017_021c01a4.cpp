@@ -30,7 +30,7 @@ struct Struct_ov017_021c01a4 {
     signed char callerIndex_20_;
 };
 
-extern "C" void func_ov017_021c0160(struct Struct_ov017_021c01a4* arg0);
+extern "C" void FreeCallToArmsTaskMemory_ov017_021c0160(struct Struct_ov017_021c01a4* task);
 
 // USA: UpdateCallToArmsTask_ov017_021c01a4
 extern "C" ARM void UpdateCallToArmsTask_ov017_021c01a4(struct Struct_ov017_021c01a4* task) {
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateCallToArmsTask_ov017_021c01a4(struct Struct_ov017_021c
         ReleaseCallToArms_02092b34(gCallToArms_ov017_021d8474);
         task->step_1c_++;
     } else if (task->step_1c_ == 3) {
-        func_ov017_021c0160(task);
+        FreeCallToArmsTaskMemory_ov017_021c0160(task);
         ClearCameraFlags_020a28b0(camera, 1);
         EnablePlayerControl_020397c0(currentLeader);
         task->step_1c_++;

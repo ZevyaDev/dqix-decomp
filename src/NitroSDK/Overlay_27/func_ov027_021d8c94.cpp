@@ -8,18 +8,18 @@ typedef void (*Type_ov027_021d8c94)(int, int, int);
 
 extern void* gMultibootParent_ov027_021e33ec;
 
-extern "C" int func_ov027_021d9bdc(void);
+extern "C" int SendNextMultibootPacket_ov027_021d9bdc(void);
 extern "C" void NotifyMultibootError_ov027_021d9e04(int childId, short errorCode);
 extern "C" unsigned int GetMultibootGameID_ov027_021dd024();
 extern "C" unsigned int GetMultibootSessionID_ov027_021dd038();
 extern "C" void func_020ca458(unsigned int value, void* dest, int count);
 extern "C" void VectorizedMemset(void* dst, int val, int size);
 
-extern "C" void func_ov027_021d8c20(int arg0, int arg1, int arg2);
+extern "C" void SetMultibootChildStateAndNotify_ov027_021d8c20(int childId, int childState, int eventData);
 extern "C" void HandleMultibootChildPackets_ov027_021d9618(int receiveBuffer);
-extern "C" void func_ov027_021dd5f4(int arg0);
+extern "C" void ClearMultibootChildFragments_ov027_021dd5f4(int childId);
 extern "C" int func_ov027_021dd04c();
-extern "C" void func_ov027_021dae40(int arg0, int arg1, int arg2);
+extern "C" void SendNextMultibootHostInfo_ov027_021dae40(int gameId, int sessionId, int hostFlags);
 
 struct Struct_ov027_021d8c94;
 extern "C" void func_ov027_021dad14(Struct_ov027_021d8c94* arg0, int arg1, unsigned int arg2, int arg3);
@@ -28,12 +28,12 @@ extern "C" void func_ov027_021dad14(Struct_ov027_021d8c94* arg0, int arg1, unsig
 extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
     switch (arg0) {
     case 0x15:
-        func_ov027_021d8c20(0, 1, (int)arg1);
+        SetMultibootChildStateAndNotify_ov027_021d8c20(0, 1, (int)arg1);
         break;
     case 0: {
         unsigned short var0 = *(unsigned short*)((char*)arg1 + 0x10);
         if (var0 != 0 && var0 < 0x10) {
-            func_ov027_021d8c20(var0, 2, (int)arg1);
+            SetMultibootChildStateAndNotify_ov027_021d8c20(var0, 2, (int)arg1);
         }
         break;
     }
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
             *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 2 + 0x1400 + 0x8a) = 0;
             VectorizedMemset((char*)gMultibootParent_ov027_021e33ec + 0x14a8 + (V - 1) * 4, 0, 4);
             VectorizedMemset((char*)gMultibootParent_ov027_021e33ec + 0x1340 + (V - 1) * 0x16, 0, 0x16);
-            func_ov027_021dd5f4(V);
+            ClearMultibootChildFragments_ov027_021dd5f4(V);
             *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 2 + 0x1700 + 0x54) = 0;
             {
                 unsigned short var2 = V;
@@ -64,9 +64,9 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
                 *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + 0x1500 + 0x36) &= ~(1 << V);
             }
             if (*(int*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) == 8) {
-                func_ov027_021d8c20(V, 9, 0);
+                SetMultibootChildStateAndNotify_ov027_021d8c20(V, 9, 0);
             }
-            func_ov027_021d8c20(V, 3, (int)arg1);
+            SetMultibootChildStateAndNotify_ov027_021d8c20(V, 3, (int)arg1);
             *(int*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) = 0;
         }
 #undef V
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         HandleMultibootChildPackets_ov027_021d9618((int)arg1);
         break;
     case 0x19:
-        func_ov027_021d9bdc();
+        SendNextMultibootPacket_ov027_021d9bdc();
         break;
     case 0x1c: {
         unsigned char var7 = 0;
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         unsigned int var11 = GetMultibootGameID_ov027_021dd024();
         unsigned int var12 = GetMultibootSessionID_ov027_021dd038();
         int var13 = func_ov027_021dd04c();
-        func_ov027_021dae40(var11, var12, var13);
+        SendNextMultibootHostInfo_ov027_021dae40(var11, var12, var13);
         break;
     }
     case 0xff: {

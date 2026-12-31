@@ -121,12 +121,12 @@ extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2
             return -1;
         }
         int isTargetValid = !IsDead_02010088((struct Struct_02010088*)targetMember);
-        Struct_ov000_0217bb2c_3* action = FindPanelActionData_ov000_02170cf8(panel, panel->actionId_26_);
-        if (action != NULL) {
-            if (action->effectType_18_5_ == 0x12) {
+        Struct_ov000_0217bb2c_3* actionData = FindPanelActionData_ov000_02170cf8(panel, panel->actionId_26_);
+        if (actionData != NULL) {
+            if (actionData->effectType_18_5_ == 0x12) {
                 isTargetValid = IsDead_02010088((struct Struct_02010088*)targetMember);
             }
-            if (action->id_4_0_ == 0x26 || action->id_4_0_ == 0x27 || action->id_4_0_ == 0x54) {
+            if (actionData->id_4_0_ == 0x26 || actionData->id_4_0_ == 0x27 || actionData->id_4_0_ == 0x54) {
                 isTargetValid = 1;
             }
         } else {

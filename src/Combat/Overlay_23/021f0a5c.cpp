@@ -122,8 +122,8 @@ extern "C" void StartMessage_0204500c(Struct_02092e0c*, char*, int);
 extern "C" void StartMessage_0204500c(Struct_02092e0c*, char*, int, int);
 #endif
 extern "C" void PlayJingle_0209c6d8(void*, int);
-extern "C" void func_ov017_021ce704(int);
-extern "C" void func_ov017_021cc730(int, int, int, int);
+extern "C" void QueuePartyMemberLevelStatsPacket_ov017_021ce704(int);
+extern "C" void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int, int, int, int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
 extern "C" int HasAllocatableSkill_ov023_021f5228(int);
@@ -278,8 +278,8 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
 #endif
         if (isInParty) {
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
-            func_ov017_021ce704(levelUpMemberIndex);
-            func_ov017_021cc730(levelUpMemberIndex, 0, 0, 1);
+            QueuePartyMemberLevelStatsPacket_ov017_021ce704(levelUpMemberIndex);
+            QueuePartyMemberVocationProgressPacket_ov017_021cc730(levelUpMemberIndex, 0, 0, 1);
             QueuePartyMemberStatusPacket_ov017_021c9e00(levelUpMemberIndex, 0, 0, 0);
             phaseState->state_0_++;
         } else {

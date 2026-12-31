@@ -22,7 +22,7 @@ struct Struct_ov017_021c7b8c {
 struct Struct_ov017_021c7b8c_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021c7b8c payload_4_;
+    Struct_ov017_021c7b8c body_4_;
 };
 struct Struct_ov017_021c7b8c_3 {
     unsigned char unknown_0_[0x26];
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_021c7b8c() {
     void* var2 = func_0202ae24();
     Struct_ov017_021c7b8c* var3;
     Struct_ov017_021c7b8c_2 var4;
-    var3 = &var4.payload_4_;
+    var3 = &var4.body_4_;
     var4.kind_0_ = 0x73;
     for (int var5 = 0; var5 < 4; ++var5) {
         if (!IsPartyMemberInBattle_020a35e0((unsigned char*)var1, var5 & 255)) continue;

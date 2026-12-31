@@ -5,8 +5,8 @@ struct Struct_02245528;
 
 extern "C" ARM void func_ov031_02211c38(int arg0);
 extern "C" ARM void SelectAccountServer_ov031_02211c50(int serverKind);
-extern "C" void func_ov031_02211ca0(void);
-extern "C" void func_ov031_02211e08(void);
+extern "C" void StartNetworkConnection_ov031_02211ca0(void);
+extern "C" void AdvanceNetworkConnection_ov031_02211e08(void);
 extern "C" int func_ov031_02211db0(void);
 extern "C" int UpdateNetworkConnectionState_ov031_02211f24(void);
 extern "C" void SetWirelessSessionState_ov031_02245528(struct Struct_02245528* wirelessSession, int sessionState);
@@ -33,7 +33,7 @@ extern "C" ARM void RunNetworkConnection_ov031_02243d20(Struct_ov031_02243d20* w
 #if !defined(jpn)
 		SelectAccountServer_ov031_02211c50(2);
 #endif
-		func_ov031_02211ca0();
+		StartNetworkConnection_ov031_02211ca0();
 		{
 			uint64_t deadline = GetCurrentTimestamp() + 0xefb5f7;
 			wirelessSession->deadlineLow_3a8_ = (unsigned int)deadline;
@@ -42,7 +42,7 @@ extern "C" ARM void RunNetworkConnection_ov031_02243d20(Struct_ov031_02243d20* w
 		wirelessSession->sessionStep_35_ = 4;
 		break;
 	case 4:
-		func_ov031_02211e08();
+		AdvanceNetworkConnection_ov031_02211e08();
 		if (func_ov031_02211db0() != 0) {
 			wirelessSession->sessionStep_35_ = 5;
 			if (wirelessSession->connectionProgress_384_ < 0x3c000) wirelessSession->connectionProgress_384_ = 0x3c000;

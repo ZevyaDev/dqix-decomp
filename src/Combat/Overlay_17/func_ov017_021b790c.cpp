@@ -209,7 +209,7 @@ extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int r
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UpdateZone_02015438(void* zone);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
-extern "C" void func_0205859c(Struct_0205859c* arg0);
+extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c* effectManager);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void func_020a27cc(Struct_020a27cc* arg0);
 extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800* camera);
@@ -388,7 +388,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 UpdateZone_02015438(zone);
             }
         }
-        func_0205859c(GetEffectManager_02057924());
+        ClearEffectsAndUnkeptResources_0205859c(GetEffectManager_02057924());
         zone[SCENE_ZONE_FLAG_021b790c] &= ~1;
         int followCamera = GetFollowCamera_020100f8((char*)gameState);
         switch ((*(Struct_ov017_021b790c_7**)(zone + 8))->cameraPreset_c_5_) {

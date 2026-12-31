@@ -52,7 +52,7 @@ extern "C" void SetContextConnection_ov031_02203164(int);
 extern "C" void ClearContextConnection_ov031_02203178();
 extern "C" int func_ov031_02203bcc();
 extern "C" int RequestDHCPOffer_ov031_022046b8();
-extern "C" int func_ov031_02204710(unsigned int*, int);
+extern "C" int RequestDHCPLease_ov031_02204710(unsigned int*, int);
 extern "C" int ResetIPStack_ov031_02200160(int);
 extern "C" void SendARPRequest_ov031_02200ccc(unsigned int);
 extern "C" void func_ov031_0220aa98(int);
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov031_02203c6c() {
                             gIPStack_ov031_0224c980.unknown_c_ = 2;
                             var5 = 0;
                         }
-                        if (!RequestDHCPOffer_ov031_022046b8() || func_ov031_02204710(&var6, 0) == 0) {
+                        if (!RequestDHCPOffer_ov031_022046b8() || RequestDHCPLease_ov031_02204710(&var6, 0) == 0) {
                             func_ov031_02203bcc();
                             var1 = 3;
                         } else {
@@ -104,10 +104,10 @@ extern "C" ARM void func_ov031_02203c6c() {
                         }
                         break;
                     case 1:
-                        if (func_ov031_02204710(&var6, 1) == 0 && var6 < 60) var1 = 2;
+                        if (RequestDHCPLease_ov031_02204710(&var6, 1) == 0 && var6 < 60) var1 = 2;
                         break;
                     case 2:
-                        if (func_ov031_02204710(&var6, 2)) var1 = 1;
+                        if (RequestDHCPLease_ov031_02204710(&var6, 2)) var1 = 1;
                         else if (var6 < 60) {
                             ResetIPStack_ov031_02200160(3);
                             var4 = 1;

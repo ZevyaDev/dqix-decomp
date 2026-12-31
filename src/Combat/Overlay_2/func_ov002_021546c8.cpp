@@ -6,7 +6,7 @@
 #endif
 
 extern "C" void *func_0202ae18(void);
-extern "C" void func_ov002_02153e90(void *arg0);
+extern "C" void ClearFieldActionEffectResult_ov002_02153e90(void *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
 extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_
 
     int var4;
     for (var4 = 0; var4 < 4; var4++) {
-        func_ov002_02153e90(&var3[var4]);
+        ClearFieldActionEffectResult_ov002_02153e90(&var3[var4]);
     }
 
     for (var4 = 0; var4 < arg1->targetCount_3_; var4++) {

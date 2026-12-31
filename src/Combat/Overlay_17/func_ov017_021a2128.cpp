@@ -71,7 +71,7 @@ extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void func_02076cc4(Struct_02076cc4*, int);
 extern "C" int AllocateFieldMonsterId_ov017_021a1944();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_ov017_021c8f3c(int, int);
+extern "C" void SendFieldMonsterSpawn_ov017_021c8f3c(int, int);
 
 // USA: SpawnFieldMonster_ov017_021a2128
 extern "C" ARM int SpawnFieldMonster_ov017_021a2128(Struct_ov017_021a2128* gameResources, unsigned short zoneId, int monsterId, int encounterGroupId, const Vector3fix* spawnPosition, int angle, unsigned short nodeId, unsigned char monsterFlags) {
@@ -118,7 +118,7 @@ extern "C" ARM int SpawnFieldMonster_ov017_021a2128(Struct_ov017_021a2128* gameR
     monster->monsterFlags_17d_ |= monsterFlags;
     monster->obj3D_0_.MakeVisible();
     ++activeZone->spawnCount_6_;
-    if (IsLocalWirelessOn_0202b7d8(wireless)) func_ov017_021c8f3c(objectIndex, -1);
+    if (IsLocalWirelessOn_0202b7d8(wireless)) SendFieldMonsterSpawn_ov017_021c8f3c(objectIndex, -1);
     return objectIndex;
 }
 

@@ -4,7 +4,7 @@
 struct Struct_020534ac;
 
 struct Struct_02075d64;
-extern "C" void func_02075d64(struct Struct_02075d64* arg0);
+extern "C" void UnloadOBJSPRSprite_02075d64(struct Struct_02075d64* sprite);
 
 extern "C" void LoadOBJSPRSprite_02076080(void* sprite, void* allocator, int fileData, int fileSize);
 
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov023_021e0328(void* arg0) {
     if (((BackgroundLoader*)(var0))->GetTaskStatus((int)(*(int*)((char*)arg0 + Enum_ov023_021e0328_1848)))) {
         int var1, var2;
         ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(*(int*)((char*)arg0 + Enum_ov023_021e0328_1848)), (void**)(&var1), (unsigned int*)(&var2));
-        func_02075d64(*(struct Struct_02075d64**)((char*)arg0 + 0xc8));
+        UnloadOBJSPRSprite_02075d64(*(struct Struct_02075d64**)((char*)arg0 + 0xc8));
 
 #if defined(jpn)
         if (var1 != 0) {

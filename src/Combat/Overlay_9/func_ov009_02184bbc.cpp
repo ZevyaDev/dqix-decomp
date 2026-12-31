@@ -16,9 +16,9 @@ extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 
 #if defined(jpn)
-extern "C" void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void DrawCompanionCreationStepBG_ov023_021da274(CompanionCreationMenu_ov009_021842a0* menu);
 #else
-extern "C" void func_ov023_021da274(void* arg0);
+extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void* menu);
 #endif
 #if defined(jpn)
 extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
@@ -40,9 +40,9 @@ extern "C" ARM void DrawCompanionCreationMenu2D_ov009_02184bbc(void* menu) {
     }
 
 #if defined(jpn)
-    func_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)menu);
+    DrawCompanionCreationStepBG_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)menu);
 #else
-    func_ov023_021da274(menuBytes);
+    DrawCompanionCreationStepBG_ov023_021da274(menuBytes);
 #endif
 #if defined(jpn)
     func_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)menu);

@@ -12,7 +12,7 @@ struct Struct_ov014_02184f10 {
     unsigned char unknown_81_;
 };
 
-extern "C" void func_ov014_02184f78(struct Struct_ov014_02184f10* arg0, int arg1, int arg2, int arg3);
+extern "C" void StartMonsterPageLoad_ov014_02184f78(struct Struct_ov014_02184f10* monsterPage, int monsterListItem, int monsterListEntry, int isNewMonster);
 
 // USA: func_ov014_02184f10
 extern "C" ARM void func_ov014_02184f10(struct Struct_ov014_02184f10* arg0, int arg1, int arg2) {
@@ -31,5 +31,5 @@ extern "C" ARM void func_ov014_02184f10(struct Struct_ov014_02184f10* arg0, int 
     if (arg0->pMonsterListItem_48_ == arg1 || arg0->pMonsterListEntry_50_ == arg2) {
         return;
     }
-    func_ov014_02184f78(arg0, arg1, arg2, 1);
+    StartMonsterPageLoad_ov014_02184f78(arg0, arg1, arg2, 1);
 }

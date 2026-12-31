@@ -10,10 +10,10 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c6814 {
-	unsigned char unknown_0_;
+	unsigned char windowId_0_;
 	unsigned char commandType_1_;
-	unsigned char unknown_2_;
-	unsigned char unknown_3_;
+	unsigned char enemyTargetGroupIndex_2_;
+	unsigned char enemyTargetCombatantIndex_3_;
 	signed char targetMemberIndex_4_;
 	unsigned char unknown_5_;
 	unsigned short itemId_6_;
@@ -21,50 +21,50 @@ struct Struct_ov017_021c6814 {
 };
 
 struct Struct_ov017_021c6814_2 {
-	unsigned short unknown_0_;
-	unsigned short unknown_2_;
-	unsigned short unknown_4_;
-	unsigned short unknown_6_;
-	signed char unknown_8_;
-	unsigned char unknown_9_;
-	unsigned char unknown_a_;
-	unsigned char unknown_b_;
-	unsigned char unknown_c_;
-	unsigned char unknown_d_0_:1;
-	unsigned char unknown_d_1_:1;
+	unsigned short fieldMonsterId_0_;
+	unsigned short memberIndex_2_;
+	unsigned short itemId_4_;
+	unsigned short actionId_6_;
+	signed char targetMemberIndex_8_;
+	unsigned char windowId_9_;
+	unsigned char commandType_a_;
+	unsigned char enemyTargetGroupIndex_b_;
+	unsigned char enemyTargetCombatantIndex_c_;
+	unsigned char isInputDone_d_0_:1;
+	unsigned char isCommandLocked_d_1_:1;
 	unsigned char senderIndex_d_2_:6;
 	signed char recipientIndex_e_;
 	unsigned char unknown_f_;
 };
 
 struct Struct_ov017_021c6814_3 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	Struct_ov017_021c6814_2 unknown_4_;
+	Struct_ov017_021c6814_2 body_4_;
 };
 
-// USA: func_ov017_021c6814
-extern "C" ARM void func_ov017_021c6814(unsigned short arg0, unsigned short arg1, Struct_ov017_021c6814* arg2, unsigned char arg3, signed char arg4, unsigned char arg5) {
-	void* var0 = func_0202ae24();
-	Struct_ov017_021c6814_3 var1;
-	Struct_ov017_021c6814_2* var2 = &var1.unknown_4_;
-	GameState* var3 = GameState::GetInstance();
+// USA: SendPartyMemberCommand_ov017_021c6814
+extern "C" ARM void SendPartyMemberCommand_ov017_021c6814(unsigned short fieldMonsterId, unsigned short memberIndex, Struct_ov017_021c6814* command, unsigned char isInputDone, signed char recipientIndex, unsigned char isCommandLocked) {
+	void* packetQueue = func_0202ae24();
+	Struct_ov017_021c6814_3 packet;
+	Struct_ov017_021c6814_2* body = &packet.body_4_;
+	GameState* gameState = GameState::GetInstance();
 
-	var1.unknown_0_ = 0x42;
-	var2->unknown_0_ = arg0;
-	var2->unknown_2_ = arg1;
-	var2->unknown_9_ = arg2->unknown_0_;
-	var2->unknown_a_ = arg2->commandType_1_;
-	var2->unknown_b_ = arg2->unknown_2_;
-	var2->unknown_c_ = arg2->unknown_3_;
-	var2->unknown_4_ = arg2->itemId_6_;
-	var2->unknown_8_ = arg2->targetMemberIndex_4_;
-	var2->unknown_6_ = arg2->actionId_8_;
-	var2->unknown_d_0_ = arg3;
+	packet.kind_0_ = 0x42;
+	body->fieldMonsterId_0_ = fieldMonsterId;
+	body->memberIndex_2_ = memberIndex;
+	body->windowId_9_ = command->windowId_0_;
+	body->commandType_a_ = command->commandType_1_;
+	body->enemyTargetGroupIndex_b_ = command->enemyTargetGroupIndex_2_;
+	body->enemyTargetCombatantIndex_c_ = command->enemyTargetCombatantIndex_3_;
+	body->itemId_4_ = command->itemId_6_;
+	body->targetMemberIndex_8_ = command->targetMemberIndex_4_;
+	body->actionId_6_ = command->actionId_8_;
+	body->isInputDone_d_0_ = isInputDone;
 
-	var2->senderIndex_d_2_ = GetProtagonistObjectIndex_020100a8(var3);
-	var2->recipientIndex_e_ = arg4;
-	var2->unknown_d_1_ = arg5;
+	body->senderIndex_d_2_ = GetProtagonistObjectIndex_020100a8(gameState);
+	body->recipientIndex_e_ = recipientIndex;
+	body->isCommandLocked_d_1_ = isCommandLocked;
 
-	QueueOutgoingPacket_0205e330(var0, &var1, 0);
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

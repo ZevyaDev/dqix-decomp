@@ -55,12 +55,12 @@ extern "C" void* func_0205ec34(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_0206e558(void* arg0);
+extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" void ClearTeleportDestinationList_020a8170(Struct_020a8170* destinationList);
-extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);
+extern "C" void LoadTeleportDestinationList_020a818c(void* destinationList, SafeAllocator* allocator);
 extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(short shipZoneId, short shipFeatureId, int isShipAtSea, int arg3);
@@ -117,7 +117,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
     }
 
     if (IsLocalWirelessGuest_0202c540(wireless)) {
-        func_0206e558(flagManager);
+        ApplyPendingFlagManagerChanges_0206e558(flagManager);
     }
     if (visitType == 2) {
         activeGrotto[Enum_ov017_0219bfb4_610] = 0;
@@ -129,20 +129,20 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
             SafeAllocator allocator;
             allocator.ResetAllocatorPointer();
             allocator.CreateTypeA(buffer, 0x533);
-            char zoomDestinations[0x10];
-            ClearTeleportDestinationList_020a8170((Struct_020a8170*)zoomDestinations);
-            func_020a818c(zoomDestinations, &allocator);
-            ListFlaggedDestinations_020a8304(zoomDestinations);
-            Struct_020a83fc_2* zoomDestination = func_020a83fc((Struct_020a83fc*)zoomDestinations, returnZoneId);
-            if (zoomDestination) {
-                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10118) = zoomDestination->shipZoneId_1a_;
-                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10116) = zoomDestination->shipFeatureId_1c_;
+            char destinationList[0x10];
+            ClearTeleportDestinationList_020a8170((Struct_020a8170*)destinationList);
+            LoadTeleportDestinationList_020a818c(destinationList, &allocator);
+            ListFlaggedDestinations_020a8304(destinationList);
+            Struct_020a83fc_2* destination = func_020a83fc((Struct_020a83fc*)destinationList, returnZoneId);
+            if (destination) {
+                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10118) = destination->shipZoneId_1a_;
+                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10116) = destination->shipFeatureId_1c_;
                 zone[Enum_ov017_0219bfb4_10120] = 0;
                 Vector3i shipPosition = *(Vector3i*)(zone + Enum_ov017_0219bfb4_10100);
-                shipPosition.x = zoomDestination->shipX_20_;
-                shipPosition.z = zoomDestination->shipZ_24_;
+                shipPosition.x = destination->shipX_20_;
+                shipPosition.z = destination->shipZ_24_;
                 *(Vector3i*)((int*)(zone + Enum_ov017_0219bfb4_10100)) = *(Vector3i const*)((int*)&shipPosition);
-                QueueShipPositionPacket_ov017_021d1a18(zoomDestination->shipZoneId_1a_, zoomDestination->shipFeatureId_1c_, 0, 1);
+                QueueShipPositionPacket_ov017_021d1a18(destination->shipZoneId_1a_, destination->shipFeatureId_1c_, 0, 1);
             }
             allocator.Destroy();
         }

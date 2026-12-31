@@ -88,9 +88,9 @@ void UnlockStagedTextureVRAMCopying();
 extern "C" void func_020c51dc();
 extern "C" void ResetMatrixStacksToIdentity_020c537c();
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
-extern "C" void SetGlyphBitmapBuffer_02028ddc(void*);
+extern "C" void SetScreenBitmapBuffer_02028ddc(void*);
 extern "C" void SetPrintMode_02028d68(int);
-extern "C" void InitGlyphBitmapScreen_02028dec(int);
+extern "C" void InitScreenBitmapBG_02028dec(int);
 extern "C" void func_ov015_02192600(struct Struct_ov015_02192600_3*);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
 extern "C" void func_ov015_0218b810(struct Struct_ov015_0218b810*);
@@ -128,7 +128,7 @@ extern "C" void BuildViewerMenu_ov015_02192700(void*);
 extern "C" void func_02012de4(AllocatorUnion*);
 extern "C" void UpdateInput_02012efc();
 extern "C" void StopAllSoundSlots_020bc028(int);
-extern "C" void func_ov015_02190e88(void*);
+extern "C" void UpdateViewerMenuPage_ov015_02190e88(void*);
 extern "C" void func_ov015_02191294(void*);
 extern "C" void func_ov015_02191668(void*);
 extern "C" void func_ov015_02190d7c(void*);
@@ -213,9 +213,9 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     BG0CNTSUB = BG0CNTSUB & ~3;
     BG0HOFS_SUB = 0;
     scene->pScreenBitmap_84_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x6000);
-    SetGlyphBitmapBuffer_02028ddc(scene->pScreenBitmap_84_);
+    SetScreenBitmapBuffer_02028ddc(scene->pScreenBitmap_84_);
     SetPrintMode_02028d68(4);
-    InitGlyphBitmapScreen_02028dec(1);
+    InitScreenBitmapBG_02028dec(1);
     InitializeTextureImageAllocation(3, 1);
     InitializeTexturePaletteVRAMAllocation((unsigned int)((void*)0x8000), 1);
     func_ov015_02192600((struct Struct_ov015_02192600_3*)scene);
@@ -315,7 +315,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
         switch (scene->menuMode_194_)
         {
         case 0:
-            func_ov015_02190e88(scene);
+            UpdateViewerMenuPage_ov015_02190e88(scene);
             break;
         case 1:
             func_ov015_02191294(scene);

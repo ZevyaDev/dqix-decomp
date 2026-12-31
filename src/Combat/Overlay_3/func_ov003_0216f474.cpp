@@ -17,7 +17,7 @@ extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 #endif
 extern "C" void RefreshGuestListPages_ov003_02170898(void *guestList);
 extern "C" void SortGuestList_ov003_02170688(void *guestList);
-extern "C" void func_02098630(void *arg0, void *arg1, int arg2, int arg3);
+extern "C" void AddGuestRecord_02098630(void *questersRest, void *guest, int isNewGuest, int isUpdatingLevel);
 extern "C" int GetMessageChoice_020457e0(void *window);
 
 struct Struct_ov003_0216efdc_2;
@@ -190,7 +190,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             RefreshGuestListPages_ov003_02170898(guestList);
             SortGuestList_ov003_02170688(guestList);
             ClearKeptGuestNumbers_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
-            func_02098630(zone + Enum_ov003_0216f474_2112, &guestCopy, 0, 0);
+            AddGuestRecord_02098630(zone + Enum_ov003_0216f474_2112, &guestCopy, 0, 0);
             ClearKeptGuestNumbers_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
             RefreshGuestListPages_ov003_02170898(guestList);
             SortGuestList_ov003_02170688(guestList);

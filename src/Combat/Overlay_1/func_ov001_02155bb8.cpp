@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 
 extern "C" int SetupEventActors_ov001_021539d8(void* eventTask);
-extern "C" void func_ov001_02154c64(void* arg0);
+extern "C" void QueueEventActorFileLoads_ov001_02154c64(void* eventTask);
 extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02155bb8 {
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
 
     SetupEventActors_ov001_021539d8(arg0);
     if (arg0->unknown_100_ == 0) {
-        func_ov001_02154c64(arg0);
+        QueueEventActorFileLoads_ov001_02154c64(arg0);
         return arg0->state_a_;
     }
     StartEventScriptEntry_ov001_02153948(arg0->scriptEntryId_4a_);

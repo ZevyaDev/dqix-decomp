@@ -10,8 +10,8 @@ enum { Enum_ov012_021861e0_19 = 17, Enum_ov012_021861e0_4964 = 0x133c, Enum_ov01
 enum { Enum_ov012_021861e0_19 = 19, Enum_ov012_021861e0_4964 = 0x1364, Enum_ov012_021861e0_4960 = 0x1360, Enum_ov012_021861e0_4956 = 0x135c, Enum_ov012_021861e0_5008 = 0x1390, Enum_ov012_021861e0_92 = 0x5c };
 #endif
 
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
@@ -19,8 +19,8 @@ struct PacEntry_02020aec;
 extern "C" ARM void LoadProfileMenuSprites_ov012_021861e0(char* profileMenu) {
     BackgroundLoader* loader = BackgroundLoader::GetInstance();
     for (unsigned char i = 0; i < Enum_ov012_021861e0_19; ++i)
-        ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)(*(char**)(profileMenu + Enum_ov012_021861e0_4964) + i * 0x28)))->Reset();
-    ((OBJSpriteSet::List*)(*(SpriteAnimationList_02043368**)(profileMenu + Enum_ov012_021861e0_4960)))->Reset();
+        ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)(*(char**)(profileMenu + Enum_ov012_021861e0_4964) + i * 0x28)))->Reset();
+    ((OBJSpriteSet::List*)(*(SpriteList_02043368**)(profileMenu + Enum_ov012_021861e0_4960)))->Reset();
     ((OBJSpriteSet*)(*(char**)(profileMenu + Enum_ov012_021861e0_4956)))->Reset();
     *(unsigned char*)(*(char**)(profileMenu + Enum_ov012_021861e0_4956) + 0x50) = 0;
     char* spriteSetForMetatiles = *(char**)(profileMenu + Enum_ov012_021861e0_4956);

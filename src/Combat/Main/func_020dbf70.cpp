@@ -13,9 +13,9 @@ static inline void inline_020dbf70(int& arg0) {
     arg0 = -1;
 }
 
-// USA: func_020dbf70
-extern "C" ARM void func_020dbf70(struct Struct_020dbdc0* arg0) {
-    if (arg0->loadTaskId_c_ < 0) return;
-    inline_020dbf70(arg0->loadTaskId_c_);
-    arg0->loadState_10_ = 0;
+// USA: RemoveEffectLoadTask_020dbf70
+extern "C" ARM void RemoveEffectLoadTask_020dbf70(struct Struct_020dbdc0* effectLoader) {
+    if (effectLoader->loadTaskId_c_ < 0) return;
+    inline_020dbf70(effectLoader->loadTaskId_c_);
+    effectLoader->loadState_10_ = 0;
 }

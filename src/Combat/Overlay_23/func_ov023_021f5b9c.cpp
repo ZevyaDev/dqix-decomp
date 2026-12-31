@@ -15,37 +15,37 @@ extern "C" void func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned char
 
 struct Struct_ov023_021f5b9c {
     char unknown_0_[0x88];
-    char unknown_88_[0x24];
+    char attributeTexts_88_[0x24];
     int fileSize_ac_;
 };
 
 struct Struct_ov023_021fff08_10 { char unknown_0_[4]; int pItemTable_4_; };
 extern struct Struct_ov023_021fff08_10 data_ov023_021fff08;
 
-// USA: func_ov023_021f5b9c
-extern "C" ARM void func_ov023_021f5b9c(unsigned char* arg0, struct Struct_ov023_021f5b9c* arg1, int arg2, SafeAllocator* arg3) {
-    struct Struct_ov023_021f5b9c* var0;
-    unsigned char* var1 = (unsigned char*)arg3->Allocate(0xc800);
-    int var2 = 0;
-    for (; var2 < arg2; var2++) {
-        var0 = &arg1[var2];
-        int var3 = 0;
-        if (strstr(var0->unknown_88_, gInfoDownloadCategoryKeyword_ov023_021fe3ac)) {
-            var3 = 1;
-            if (func_ov023_021f5cd8(arg0, var0->fileSize_ac_, var1) == 0) {
-                var0->unknown_88_[0] = 0;
+// USA: UnpackDQVCDownload_ov023_021f5b9c
+extern "C" ARM void UnpackDQVCDownload_ov023_021f5b9c(unsigned char* downloadBytes, struct Struct_ov023_021f5b9c* fileEntries, int fileEntryCount, SafeAllocator* allocator) {
+    struct Struct_ov023_021f5b9c* fileEntry;
+    unsigned char* decryptBuffer = (unsigned char*)allocator->Allocate(0xc800);
+    int i = 0;
+    for (; i < fileEntryCount; i++) {
+        fileEntry = &fileEntries[i];
+        int isInfoFile = 0;
+        if (strstr(fileEntry->attributeTexts_88_, gInfoDownloadCategoryKeyword_ov023_021fe3ac)) {
+            isInfoFile = 1;
+            if (func_ov023_021f5cd8(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer) == 0) {
+                fileEntry->attributeTexts_88_[0] = 0;
             }
-        } else if (strstr(var0->unknown_88_, gMessageDownloadCategoryKeyword_ov023_021fe3b1)) {
-            func_ov023_021f5d58(arg0, var0->fileSize_ac_, var1);
-        } else if (strstr(var0->unknown_88_, data_ov023_021fe3b5)) {
-        } else if (strstr(var0->unknown_88_, gDQVCDownloadCategoryKeyword_ov023_021fe3ba)) {
-            func_ov023_021f5e70(arg0, var0->fileSize_ac_, var1);
-        } else if (strstr(var0->unknown_88_, gQuestDownloadCategoryKeyword_ov023_021fe3c2)) {
-            func_ov023_021f6058(arg0, var0->fileSize_ac_, var1);
+        } else if (strstr(fileEntry->attributeTexts_88_, gMessageDownloadCategoryKeyword_ov023_021fe3b1)) {
+            func_ov023_021f5d58(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer);
+        } else if (strstr(fileEntry->attributeTexts_88_, data_ov023_021fe3b5)) {
+        } else if (strstr(fileEntry->attributeTexts_88_, gDQVCDownloadCategoryKeyword_ov023_021fe3ba)) {
+            func_ov023_021f5e70(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer);
+        } else if (strstr(fileEntry->attributeTexts_88_, gQuestDownloadCategoryKeyword_ov023_021fe3c2)) {
+            func_ov023_021f6058(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer);
         }
-        arg0 += var0->fileSize_ac_;
-        if (var3) {
-            var0->fileSize_ac_ -= 4;
+        downloadBytes += fileEntry->fileSize_ac_;
+        if (isInfoFile) {
+            fileEntry->fileSize_ac_ -= 4;
         }
     }
     data_ov023_021fff08.pItemTable_4_ = 0;

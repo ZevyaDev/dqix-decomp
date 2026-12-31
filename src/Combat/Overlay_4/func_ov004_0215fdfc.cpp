@@ -11,7 +11,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 struct MenuWindow_ov004_0215fdfc;
 extern "C" void RedrawMenuWindow_ov023_021f809c(struct MenuWindow_ov004_0215fdfc*, void*);
-extern "C" void func_ov023_021fc71c(void*, int, int);
+extern "C" void StartNextMenuCharacterModelLoad_ov023_021fc71c(void*, int, int);
 extern "C" void LoadPartyMemberColors_020dc7e8(int, int);
 extern "C" void ClearLearnedSkillLists_ov004_0215ee90(void*);
 extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void*);
@@ -20,8 +20,8 @@ extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
 extern "C" void CollectTakenVocations_ov004_0215ef14();
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void ShowVocationSpells_ov004_02161514(void*);
-extern "C" void func_ov004_02161c18(void*);
-extern "C" void func_ov004_02162108(void*);
+extern "C" void ShowSkillSetAbilities_ov004_02161c18(void*);
+extern "C" void ShowSkillSetTraits_ov004_02162108(void*);
 extern "C" void ShowVocationLevels_ov004_0216276c(void*);
 extern "C" void func_ov023_021f66bc(void* arg0, int arg1, void* arg2);
 
@@ -249,7 +249,7 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
     data_ov004_021707e8.unknown_1_ = 1;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     Struct_ov004_0215fdfc_4* characterModelObject = FindMenuObject_ov004_0215e47c(menu, 0x82);
-    func_ov023_021fc71c(characterModelObject, data_ov004_021707e8.memberIndex_1c_, 1);
+    StartNextMenuCharacterModelLoad_ov023_021fc71c(characterModelObject, data_ov004_021707e8.memberIndex_1c_, 1);
     data_ov004_021707e8.page_b_ = 0;
     data_ov004_021707e8.pageCount_6_ = 0;
     switch (data_ov004_021707e8.categoryEntryId_7_ - 0x64) {
@@ -263,11 +263,11 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
         break;
     case 2:
         data_ov004_021707e8.pageCount_6_ = data_ov004_02170b90[0x23f];
-        func_ov004_02161c18(menu);
+        ShowSkillSetAbilities_ov004_02161c18(menu);
         break;
     case 3:
         data_ov004_021707e8.pageCount_6_ = data_ov004_02170b90[0x47f];
-        func_ov004_02162108(menu);
+        ShowSkillSetTraits_ov004_02162108(menu);
         break;
     case 4:
         data_ov004_021707e8.pageCount_6_ = 1;

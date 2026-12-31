@@ -14,8 +14,8 @@ extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, in
 
 struct Struct_ov023_021e66ac_3 {
     unsigned int unknown_0_0_ : 29;
-    unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 1;
+    unsigned int isTitleSet_3_5_ : 1;
+    unsigned int isVocationTitle_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
     unsigned int unknown_4_0_ : 9;
     signed int locationId_5_1_ : 10;
@@ -41,8 +41,8 @@ struct Struct_ov023_021e66ac_5 {
     StringList_02072a68_2 stringList_133c_;
     unsigned char unknown_1344_[0x1400 - 0x1344];
 #endif
-    char unknown_1400_[0x40];
-    char unknown_1440_[0x40];
+    char titleText_1400_[0x40];
+    char locationText_1440_[0x40];
 };
 
 struct Struct_ov023_021e66ac {
@@ -62,45 +62,45 @@ struct Struct_ov023_021e66ac_2 {
 #else
     unsigned char unknown1_0_[0x150];
 #endif
-    Struct_ov023_021e66ac* unknown_150_;
+    Struct_ov023_021e66ac* pPartyMemberData_150_;
 };
 
-// USA: func_ov023_021e66ac
-extern "C" ARM void func_ov023_021e66ac(void* arg0) {
-    Struct_ov023_021e66ac_5* var0 = (Struct_ov023_021e66ac_5*)arg0;
-    GameState* var1 = GameState::GetInstance();
-    Struct_ov023_021e66ac_3* var2 = &((Struct_ov023_021e66ac_4*)var1)->profile_569c_;
+// USA: SetProfileSettingsDefaultTexts_ov023_021e66ac
+extern "C" ARM void SetProfileSettingsDefaultTexts_ov023_021e66ac(void* profileMenu) {
+    Struct_ov023_021e66ac_5* menu = (Struct_ov023_021e66ac_5*)profileMenu;
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov023_021e66ac_3* profile = &((Struct_ov023_021e66ac_4*)gameState)->profile_569c_;
 
-    if (!var2->unknown_3_5_) {
-        memset(var0->unknown_1400_, 0, sizeof(var0->unknown_1400_));
-        void* var3 = FindStringInList_02072a68(&var0->stringList_133c_, 0x6d);
-        memcpy(var0->unknown_1400_, var3, 7);
-    } else if (var2->unknown_3_6_) {
+    if (!profile->isTitleSet_3_5_) {
+        memset(menu->titleText_1400_, 0, sizeof(menu->titleText_1400_));
+        void* unsetTitleName = FindStringInList_02072a68(&menu->stringList_133c_, 0x6d);
+        memcpy(menu->titleText_1400_, unsetTitleName, 7);
+    } else if (profile->isVocationTitle_3_6_) {
         func_0202ae18();
-        Struct_ov023_021e66ac_2* var4 = (Struct_ov023_021e66ac_2*)var1->GetProtagonist();
-        int var5 = var4->unknown_150_->vocation_950_;
-        if (GetStoryChapter_0201079c((char*)var1) == 1) {
-            var5 = 13;
+        Struct_ov023_021e66ac_2* protagonist = (Struct_ov023_021e66ac_2*)gameState->GetProtagonist();
+        int vocation = protagonist->pPartyMemberData_150_->vocation_950_;
+        if (GetStoryChapter_0201079c((char*)gameState) == 1) {
+            vocation = 13;
         }
-        int var6 = 0x50dc;
+        int vocationTitleBaseId = 0x50dc;
 #if !defined(jpn)
-        if (var4->unknown_150_->gender_49c_0_ == 1) {
-            var6 += 0x32;
+        if (protagonist->pPartyMemberData_150_->gender_49c_0_ == 1) {
+            vocationTitleBaseId += 0x32;
         }
 #endif
-        short var7 = (short)(var6 + var5);
-        char* var8 = (char*)FindStringInList_02072a68(&var0->stringList_133c_, var7);
-        memset(var0->unknown_1400_, 0, sizeof(var0->unknown_1400_));
-        unsigned int var9 = strlen(var8);
-        memcpy(var0->unknown_1400_, var8, var9);
+        short titleStringId = (short)(vocationTitleBaseId + vocation);
+        char* titleName = (char*)FindStringInList_02072a68(&menu->stringList_133c_, titleStringId);
+        memset(menu->titleText_1400_, 0, sizeof(menu->titleText_1400_));
+        unsigned int titleLength = strlen(titleName);
+        memcpy(menu->titleText_1400_, titleName, titleLength);
     }
 
-    if (var2->locationId_5_1_ != 300) {
+    if (profile->locationId_5_1_ != 300) {
         return;
     }
 
-    memset(var0->unknown_1440_, 0, sizeof(var0->unknown_1440_));
-    char* var10 = (char*)FindStringInList_02072a68(&var0->stringList_133c_, 0x6d);
-    unsigned int var11 = strlen(var10);
-    memcpy(var0->unknown_1440_, var10, var11);
+    memset(menu->locationText_1440_, 0, sizeof(menu->locationText_1440_));
+    char* unsetLocationName = (char*)FindStringInList_02072a68(&menu->stringList_133c_, 0x6d);
+    unsigned int locationLength = strlen(unsetLocationName);
+    memcpy(menu->locationText_1440_, unsetLocationName, locationLength);
 }

@@ -3,7 +3,7 @@
 struct Struct_ov024_021fc37c;
 extern "C" int GetCoupDeGraceTurnsLeft_ov024_021fc498(struct Struct_ov024_021fc37c* member);
 
-extern "C" void func_ov024_021fb91c(void* arg0);
+extern "C" void EvaluateHealAction_ov024_021fb91c(void* tacticAI);
 
 struct Struct_021fcb60 {
     char unknown_0_[0x6];
@@ -25,6 +25,6 @@ extern "C" ARM void func_ov024_021fcb60(struct Struct_021fcb60* arg0) {
     if (!(GetCoupDeGraceTurnsLeft_ov024_021fc498(arg0->pMember_8_) > 2 && arg0->estimatedAttackCount_c_ > 2)) {
         arg0->hpRatioThreshold_124_ += 0.2f;
     }
-    func_ov024_021fb91c(arg0);
+    EvaluateHealAction_ov024_021fb91c(arg0);
     arg0->hpRatioThreshold_124_ = var0;
 }

@@ -43,34 +43,34 @@ extern "C" int func_020d2ff0(const char* string);
 struct Struct_020678bc {
     char unknown_0_[0x4c];
     void* pGlyphCodes_4c_;
-    void* unknown_50_;
-    void* unknown_54_;
-    void* unknown_58_;
+    void* pGlyphText_50_;
+    void* pPageStart_54_;
+    void* pPageBreak_58_;
     char unknown_5c_[4];
     void* pWorkBuffer_60_;
     char unknown_64_[0x93c];
     int messageState_9a0_;
 };
 
-// USA: func_0206b2c8
-extern "C" ARM void func_0206b2c8(Struct_020678bc* arg0, int, void*) {
-    void* var0 = FindControlCode_0206ac94(arg0);
-    if (var0 == NULL) {
-        ResetMessageWindow_02043204((char*)arg0);
-        CloseMessageWindow_02043124(arg0);
+// USA: LoadMessagePageAtControlCode_0206b2c8
+extern "C" ARM void LoadMessagePageAtControlCode_0206b2c8(Struct_020678bc* window, int, void*) {
+    void* codePosition = FindControlCode_0206ac94(window);
+    if (codePosition == NULL) {
+        ResetMessageWindow_02043204((char*)window);
+        CloseMessageWindow_02043124(window);
         return;
     }
 
-    ReleaseMessageTextGlyphs_0206b104(arg0);
-    memset(arg0->pGlyphCodes_4c_, 0, 0x280);
-    memset(arg0->unknown_50_, 0, 0x280);
-    arg0->unknown_58_ = var0;
-    arg0->unknown_54_ = var0;
-    arg0->messageState_9a0_ = 5;
-    CopyMessagePage_0206aa28(arg0);
-    WrapMessageText_0206b974(arg0, 1, arg0->unknown_50_, arg0->pWorkBuffer_60_, 0xe3, 0, 1, 1);
-    int var1 = func_020d2ff0((const char*)arg0->pWorkBuffer_60_);
-    memcpy(arg0->unknown_50_, arg0->pWorkBuffer_60_, var1);
+    ReleaseMessageTextGlyphs_0206b104(window);
+    memset(window->pGlyphCodes_4c_, 0, 0x280);
+    memset(window->pGlyphText_50_, 0, 0x280);
+    window->pPageBreak_58_ = codePosition;
+    window->pPageStart_54_ = codePosition;
+    window->messageState_9a0_ = 5;
+    CopyMessagePage_0206aa28(window);
+    WrapMessageText_0206b974(window, 1, window->pGlyphText_50_, window->pWorkBuffer_60_, 0xe3, 0, 1, 1);
+    int wrappedLength = func_020d2ff0((const char*)window->pWorkBuffer_60_);
+    memcpy(window->pGlyphText_50_, window->pWorkBuffer_60_, wrappedLength);
 }
 
 #endif

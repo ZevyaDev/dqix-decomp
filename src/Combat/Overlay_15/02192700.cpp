@@ -90,7 +90,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 struct Struct_02029634_3;
-extern "C" void func_0202a91c(Struct_02029634_3*);
+extern "C" void CloseTextMenu_0202a91c(Struct_02029634_3*);
 extern "C" void InitTextMenu_02029568(struct Struct_ov015_02192700_2* menu);
 extern "C" void SetTextMenuEntryText_020294cc(void* entry, const char* text);
 extern "C" void InitTextMenuEntry_0202949c(char*);
@@ -174,7 +174,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
     }
     scene->textColor_354_ = textColor;
     __clear(title, 0x80);
-    func_0202a91c((Struct_02029634_3*)&scene->textMenu_2c4_);
+    CloseTextMenu_0202a91c((Struct_02029634_3*)&scene->textMenu_2c4_);
     InitTextMenu_02029568(&scene->textMenu_2c4_);
     scene->textMenu_2c4_.flags_6d_ |= 6;
 

@@ -2,21 +2,18 @@
 #include "Resource/Script.h"
 #include "Combat/CombatScriptContext.h"
 
-#if defined(jpn)
-#define func_02026b3c func_020264a0
-#endif
 
 struct Struct_0201f8d0 { Script::Parameter zoneId_0_; Script::Parameter zoneName_8_; };
 struct Struct_0201f8d0_2;
 struct Struct_0201f8d0_3;
 #if defined(jpn)
-extern "C" void func_020264a0(struct Struct_0201f8d0_3* arg0, unsigned int arg1, unsigned short arg2, const char* arg3);
+extern "C" void SetTreasureZone_02026b3c(struct Struct_0201f8d0_3* arg0, unsigned int arg1, unsigned short arg2, const char* arg3);
 #endif
 
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void AllocateTreasureZones_02026b0c(struct Struct_0201f8d0_2* subScreenDisplay, int treasureZoneCount);
 #if !defined(jpn)
-extern "C" void func_02026b3c(Struct_0201f8d0_3*, unsigned int, unsigned short, const char*);
+extern "C" void SetTreasureZone_02026b3c(Struct_0201f8d0_3*, unsigned int, unsigned short, const char*);
 #endif
 
 // USA: func_0201f8d0
@@ -33,7 +30,7 @@ extern "C" ARM int func_0201f8d0(struct Struct_0201f8d0* arg0, int arg1) {
         var2++;
         const char* var6 = var5->ToString();
         var1 = data_020fdc4c.pSubScreenDisplay_10_;
-        func_02026b3c((struct Struct_0201f8d0_3*)var1, (unsigned char)var3, var4, var6);
+        SetTreasureZone_02026b3c((struct Struct_0201f8d0_3*)var1, (unsigned char)var3, var4, var6);
     }
     return 1;
 }

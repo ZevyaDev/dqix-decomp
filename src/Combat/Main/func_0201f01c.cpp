@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include "World/BmdjScriptNode.h"
 
-// USA: func_0201f01c
-extern "C" ARM void func_0201f01c(Struct_02018b34* arg0) {
-    arg0->pResourceEntries_0_ = 0;
-    arg0->resourceCount_4_ = 0;
-    arg0->resourceCapacity_8_ = 0;
-    arg0->pRecords_c_ = 0;
-    arg0->entryCount_10_ = 0;
-    arg0->entryCapacity_14_ = 0;
-    arg0->textureFileNameCount_38_ = 0;
+// USA: ResetBMDJData_0201f01c
+extern "C" ARM void ResetBMDJData_0201f01c(Struct_02018b34* bmdjData) {
+    bmdjData->pResourceRecords_0_ = 0;
+    bmdjData->resourceRecordCount_4_ = 0;
+    bmdjData->resourceRecordCapacity_8_ = 0;
+    bmdjData->pRecords_c_ = 0;
+    bmdjData->entryCount_10_ = 0;
+    bmdjData->entryCapacity_14_ = 0;
+    bmdjData->textureFileNameCount_38_ = 0;
 }

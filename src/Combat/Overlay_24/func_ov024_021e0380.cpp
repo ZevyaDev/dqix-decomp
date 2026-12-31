@@ -24,13 +24,13 @@ struct Struct_ov024_021e0380_4 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021e0380 { char unknown_0_[0x24]; struct Struct_ov024_021e0380_2 resultMessageIds_24_; char unknown_28_[0x8]; short stages_30_; };
 
 // USA: ApplyCharmBuffEffect_ov024_021e0380
-extern "C" ARM void* ApplyCharmBuffEffect_ov024_021e0380(struct Struct_ov024_021e0380_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e0380* action, int amount, int arg5, unsigned char isHit) {
+extern "C" ARM void* ApplyCharmBuffEffect_ov024_021e0380(struct Struct_ov024_021e0380_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e0380* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	int isApplied = 0;
 	int stage = 0;
 	if (isHit != 0) {
-		int stages = action->stages_30_;
+		int stages = actionData->stages_30_;
 		if (stages < -2) stages = -2;
 		if (stages > 2) stages = 2;
 		int isLowering = 0;
@@ -43,9 +43,9 @@ extern "C" ARM void* ApplyCharmBuffEffect_ov024_021e0380(struct Struct_ov024_021
 	}
 	unsigned short messageId = 0;
 	if (isApplied) {
-		if (action->stages_30_ > 0 && stage == 2) messageId = 0xf7;
+		if (actionData->stages_30_ > 0 && stage == 2) messageId = 0xf7;
 	} else {
-		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->resultMessageIds_24_.secondMessageId_1_2_, action->resultMessageIds_24_.thirdMessageId_2_4_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
 	if (!result) return 0;

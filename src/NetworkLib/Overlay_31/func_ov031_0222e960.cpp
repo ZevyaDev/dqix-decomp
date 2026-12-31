@@ -9,7 +9,7 @@ extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, 
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int firstArgument, int secondArgument);
-extern "C" void func_ov031_02230ef0(unsigned char arg0);
+extern "C" void SetConnectionSettingsPageOpener_ov031_02230ef0(unsigned char isOpenedFromSetupMethodPage);
 extern "C" int func_ov031_02232508(void);
 extern "C" int OpenConnectionSettingsPage_ov031_0222ea24(void);
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_0222e960(void) {
     } else {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
         SetWifiSetupPageArguments_ov031_0222750c(0, 0);
-        func_ov031_02230ef0(0);
+        SetConnectionSettingsPageOpener_ov031_02230ef0(0);
         SetWifiSetupFrameHandler_ov031_022274c0((int)OpenConnectionSettingsPage_ov031_0222ea24);
     }
 }

@@ -59,7 +59,7 @@ struct Struct_ov024_021fb490_3 {
 struct Struct_ov024_021fb490_4 {
     unsigned char unknown_0_[0x3ec];
     int pCandidate_3ec_;
-    Struct_ov024_021fb490* pAction_3f0_;
+    Struct_ov024_021fb490* pActionData_3f0_;
     unsigned char unknown_3f4_[5];
     unsigned char unknown_3f9_;
     unsigned char unknown_3fa_[2];
@@ -74,7 +74,7 @@ struct Struct_ov024_021fb490_5 {
     unsigned char unknown_c_[0x2c - 0xc];
     unsigned char unknown_2c_;
     unsigned char unknown_2d_[0x34 - 0x2d];
-    unsigned char unknown_34_;
+    unsigned char hasChainBonus_34_;
     unsigned char unknown_35_[0x7c - 0x35];
     Struct_ov024_021fb490_3* enemies_7c_[8];
     int enemyCount_9c_;
@@ -94,7 +94,7 @@ extern "C" int _fgeq(float, float);
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
-extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, void*);
+extern "C" void EstimateActionAmount_ov024_021f8938(void*, float*, float*, int, void*, void*);
 extern "C" void EstimateActionDamage_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
 extern "C" void func_ov024_021f8d80(void*, int*, void*, void*, int, float*, float*, int, void*);
 extern "C" void CopyActionEffect_ov024_021f6a4c(void*, void*);
@@ -118,7 +118,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
     float averageDamages[8];
     float minimumDamages[8];
     float weightedDamages[8];
-    Struct_ov024_021fb490* action;
+    Struct_ov024_021fb490* actionData;
     void* actionTables;
     int enemyCount;
     void* actionDamageData;
@@ -127,19 +127,19 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
     member = tacticAI->pMember_8_;
     func_02053c6c(tacticAI->pMember_8_);
     actionTables = GetActionTables_020797dc();
-    action = tacticAI->evaluation_25c_.pAction_3f0_;
+    actionData = tacticAI->evaluation_25c_.pActionData_3f0_;
     int candidate = tacticAI->evaluation_25c_.pCandidate_3ec_;
-    if (action->targetSide_9_0_ == 2) return;
+    if (actionData->targetSide_9_0_ == 2) return;
     float givenAverageDamage;
     float givenMinimumDamage;
     int chainEnemyIndex;
     givenAverageDamage = 0;
     givenMinimumDamage = 0;
     chainEnemyIndex = -1;
-    func_ov024_021f8938(tacticAI, &givenAverageDamage, &givenMinimumDamage, candidate, action, member);
+    EstimateActionAmount_ov024_021f8938(tacticAI, &givenAverageDamage, &givenMinimumDamage, candidate, actionData, member);
     enemies = tacticAI->enemies_7c_;
     enemyCount = tacticAI->enemyCount_9c_;
-    actionDamageData = FindActionDamageData_02079ee0(actionTables, action->damageId_9_6_);
+    actionDamageData = FindActionDamageData_02079ee0(actionTables, actionData->damageId_9_6_);
     for (int i = 0; i < enemyCount; i++) {
         minimumDamages[i] = 0;
         weightedDamages[i] = 0;
@@ -148,11 +148,11 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
         float* minimumDamage = &minimumDamages[i];
         float* weightedDamage = &weightedDamages[i];
         Struct_ov024_021fb490_3* estimatedEnemy = enemies[i];
-        if (!estimatedEnemy->pMonsterData_144_ || !estimatedEnemy->pMonsterData_144_->unknown_b_4_ || (action->flags_10_ & 0x1000000)) {
+        if (!estimatedEnemy->pMonsterData_144_ || !estimatedEnemy->pMonsterData_144_->unknown_b_4_ || (actionData->flags_10_ & 0x1000000)) {
             EstimateActionDamage_ov024_021fa7ec(tacticAI, averageDamage, minimumDamage, weightedDamage, &chainEnemyIndex, givenAverageDamage, givenMinimumDamage, actionDamageData, estimatedEnemy, i);
         }
     }
-    int targetScope = action->targetScope_17_4_;
+    int targetScope = actionData->targetScope_17_4_;
     if (targetScope == 5) {
         char* scopeChoiceBytes = (char*)(*(int**)(member + Enum_ov024_021fb490_336)) + 0x2f4;
         if (scopeChoiceBytes) {
@@ -163,7 +163,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
         }
     }
     if (targetScope != 2 && targetScope != 4 && targetScope != 3) return;
-    unsigned int pickMode = action->pickMode_1d_6_;
+    unsigned int pickMode = actionData->pickMode_1d_6_;
     short pickCount;
     short hitsPerPick;
     unsigned char isRandomPick;
@@ -178,7 +178,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
     }
     int bestTargetIndex = -1;
     if (targetScope == 2 && pickCount == 1) {
-        func_ov024_021f8d80(tacticAI, &bestTargetIndex, action, tacticAI->enemies_7c_, tacticAI->enemyCount_9c_, weightedDamages, minimumDamages, hitCount, member);
+        func_ov024_021f8d80(tacticAI, &bestTargetIndex, actionData, tacticAI->enemies_7c_, tacticAI->enemyCount_9c_, weightedDamages, minimumDamages, hitCount, member);
     }
     ActionEffectList_ov024_021f6a1c effects;
     memset(&effects, 0, sizeof(effects));
@@ -190,13 +190,13 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
     for (; enemyIndex < tacticAI->enemyCount_9c_; enemyIndex++) {
         tacticAI->unknown_2c_ = 0;
         if (bestTargetIndex >= 0 && bestTargetIndex != enemyIndex) continue;
-        if (chainEnemyIndex == enemyIndex) tacticAI->unknown_34_ = 1;
+        if (chainEnemyIndex == enemyIndex) tacticAI->hasChainBonus_34_ = 1;
         groupEnemyCount++;
         Struct_ov024_021fb490_3* enemy = enemies[enemyIndex];
-        if (action->flags_10_ & 0x400) {
+        if (actionData->flags_10_ & 0x400) {
             if (enemy->pCurrentStats_138_[0x14 / 4] & 0x200) isRankingSkipped = 1;
         }
-        if (targetScope != 2 && (tacticAI->evaluation_25c_.pAction_3f0_->flags_10_ & 0x20000)) {
+        if (targetScope != 2 && (tacticAI->evaluation_25c_.pActionData_3f0_->flags_10_ & 0x20000)) {
             weightedDamages[enemyIndex] = _fmul(weightedDamages[enemyIndex], func_02074948((signed char)falloffIndex));
             falloffIndex++;
         }

@@ -7,10 +7,10 @@ extern "C" void func_ov031_02227ce4(void);
 extern "C" void func_ov031_0222855c(void);
 extern "C" void func_ov031_022283d8(void);
 
-// USA: func_ov031_02228388
-extern "C" ARM void func_ov031_02228388(void) {
-    int var0 = GetButtonBarChoice_ov031_02222e0c();
-    switch (var0) {
+// USA: HandleWifiSetupMenuChoice_ov031_02228388
+extern "C" ARM void HandleWifiSetupMenuChoice_ov031_02228388(void) {
+    int choice = GetButtonBarChoice_ov031_02222e0c();
+    switch (choice) {
     case 0:
         PlayWifiSetupSoundEffect_ov031_02236878(7);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02227ce4);

@@ -36,7 +36,7 @@ extern "C" void ResetOAMManagerSpriteText_0203bd78(char* oamManager);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 
 extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
@@ -55,8 +55,8 @@ extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadT
 #else
 extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int* loadTaskId, SafeAllocator* allocator);
 #endif
-extern "C" void func_020210f8(char* arg0, int* arg1, SafeAllocator* arg2);
-extern "C" void func_0202445c(void* arg0);
+extern "C" void LoadMinimapImages_020210f8(char* subScreenDisplay, int* loadTaskIds, SafeAllocator* allocator);
+extern "C" void CenterMapOnLeader_0202445c(void* subScreenDisplay);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
@@ -250,8 +250,8 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         for (imageTaskIndex = 0; imageTaskIndex < subScreenDisplay->imageCount_24_; imageTaskIndex++) {
             if (loader->GetTaskStatus(subScreenDisplay->imageLoadTaskIds_9d8_[imageTaskIndex]) == 0) return;
         }
-        func_020210f8((char*)subScreenDisplay, subScreenDisplay->imageLoadTaskIds_9d8_, allocator);
-        func_0202445c(subScreenDisplay);
+        LoadMinimapImages_020210f8((char*)subScreenDisplay, subScreenDisplay->imageLoadTaskIds_9d8_, allocator);
+        CenterMapOnLeader_0202445c(subScreenDisplay);
         RebuildPartyOrders_ov017_02191234(gameResources);
         subScreenDisplay->isRedrawPending_55c_ = 1;
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;
@@ -260,7 +260,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
         WaitForVBlank_020c9820();
         DrawSubScreenDisplay_0202343c(subScreenDisplay);
-        func_0202445c(subScreenDisplay);
+        CenterMapOnLeader_0202445c(subScreenDisplay);
         InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
         UpdatePartyMapIcons_02026bdc(subScreenDisplay, 0);
     }

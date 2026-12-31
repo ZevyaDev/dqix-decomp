@@ -22,14 +22,14 @@ extern Type_ov024_021da9e0 gNullMemberFunctionPointer_020e6d5c;
 extern Type_ov024_021da9e0 gActionStatusEffectMethods_ov024_021ff450[0x17];
 
 // USA: ApplyActionAddedEffect_ov024_021e4b14
-extern "C" ARM unsigned long long ApplyActionAddedEffect_ov024_021e4b14(Struct_ov024_021e4b14* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4b14_2* action, int amount) {
+extern "C" ARM unsigned long long ApplyActionAddedEffect_ov024_021e4b14(Struct_ov024_021e4b14* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4b14_2* actionData, int amount) {
     if (!(data_ov024_02200144[2] & 1)) {
         gActionStatusEffectMethods_ov024_021ff450[0] = gNullMemberFunctionPointer_020e6d5c;
         gActionStatusEffectMethods_ov024_021ff450[3] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_02200144[2] |= 1;
     }
-    if (action->addedEffect_18_0_ >= 0x17) return 0;
-    if (gActionStatusEffectMethods_ov024_021ff450[action->addedEffect_18_0_] == 0) return 0;
+    if (actionData->addedEffect_18_0_ >= 0x17) return 0;
+    if (gActionStatusEffectMethods_ov024_021ff450[actionData->addedEffect_18_0_] == 0) return 0;
     RecordActionTarget_ov024_021eb4e4((Struct_ov024_021da9e0_4*)actionRunner, actionRunner->pTarget_c_);
-    return (actionRunner->*gActionStatusEffectMethods_ov024_021ff450[action->addedEffect_18_0_])(attackerIndex, targetIndex, action, amount);
+    return (actionRunner->*gActionStatusEffectMethods_ov024_021ff450[actionData->addedEffect_18_0_])(attackerIndex, targetIndex, actionData, amount);
 }

@@ -13,7 +13,7 @@ struct Struct_02020fc4_2;
 struct BGImage_02020fc4_3;
 
 extern "C" void InitBGImage_0203bb1c(struct Struct_02020fc4* image);
-extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
+extern "C" void LoadBGImage_0203bb3c(struct Struct_02020fc4_2* image, char* fileData, SafeAllocator* allocator, int isSubScreen, unsigned short bgIndex);
 extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
 extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
 extern "C" void* GetBGVRAMManager_0203b628(void);
@@ -26,7 +26,7 @@ struct Struct_02020fc4_4 {
     unsigned char backgroundWidth_78_;
     unsigned char backgroundHeight_79_;
     char unknown_7a_[0x12];
-    unsigned short backgroundCharacterBase_8c_;
+    unsigned short backgroundFirstTile_8c_;
 };
 
 #if defined(jpn)
@@ -46,7 +46,7 @@ extern "C" ARM void LoadMinimapBackground_02020fc4(struct Struct_02020fc4_4* sub
         unsigned int length = 0;
         loader->GetLoadedFileByID((IS_JPN ? (int)loadTaskId : *(int*)loadTaskId), &fileData, &length);
         InitBGImage_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay + 0x78));
-        func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay + 0x78), (char*)fileData, allocator, 1, 1);
+        LoadBGImage_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay + 0x78), (char*)fileData, allocator, 1, 1);
 
         int row;
         for (row = 0; row < 0x20 / subScreenDisplay->backgroundHeight_79_; row++) {
@@ -58,7 +58,7 @@ extern "C" ARM void LoadMinimapBackground_02020fc4(struct Struct_02020fc4_4* sub
         }
 
         int blankCharacter[8];
-        subScreenDisplay->fillByte_74_ = subScreenDisplay->backgroundWidth_78_ * subScreenDisplay->backgroundHeight_79_ + subScreenDisplay->backgroundCharacterBase_8c_;
+        subScreenDisplay->fillByte_74_ = subScreenDisplay->backgroundWidth_78_ * subScreenDisplay->backgroundHeight_79_ + subScreenDisplay->backgroundFirstTile_8c_;
         memset(blankCharacter, 0, 0x20);
         AppendBGCharacterData_0203b784(bgVRAMManager, 1, 0, (int)blankCharacter, 0x20, 1);
     }

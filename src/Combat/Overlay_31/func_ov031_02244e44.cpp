@@ -86,7 +86,7 @@ extern "C" int ReceiveSocketDataIntoBuffer_ov031_0220728c(int, int, int);
 extern "C" int func_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
 extern "C" int CloseSocket_ov031_02207434(Struct_ov031_022075a4*);
 extern "C" void ShutdownIPStack_ov031_022077c0();
-extern "C" void func_ov031_02245938();
+extern "C" void RequestWirelessConnectStop_ov031_02245938();
 extern "C" int GetAccessPointConnectionState_ov031_0220d540();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         }
         arg0->unknown_42c_ = (Struct_ov031_022075a4*)-1;
         ShutdownIPStack_ov031_022077c0();
-        func_ov031_02245938();
+        RequestWirelessConnectStop_ov031_02245938();
         arg0->unknown_3a8_.unknown_0_ = GetCurrentTimestamp() + 0xefb5f7;
         arg0->sessionStep_35_ = 6;
         break;

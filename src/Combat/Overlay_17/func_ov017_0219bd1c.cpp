@@ -11,7 +11,7 @@ enum { Enum_ov017_0219bd1c_1804 = 0x70c, Enum_ov017_0219bd1c_1788 = 0x6fc };
 struct Struct_02000c9c_54;
 extern "C" Struct_02000c9c_54* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
-extern "C" unsigned char func_ov017_0219bcac(unsigned char arg0);
+extern "C" unsigned char SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char isQuestersRestLevelApplied);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
@@ -49,7 +49,7 @@ extern "C" ARM void QueueZoneReload_ov017_0219bd1c(int isPrepended, unsigned cha
     if (zoneLoadTask->isQueued_2_) {
         RemoveFromQueue_02046a8c(queue, zoneLoadTask);
     }
-    func_ov017_0219bcac(isQuestersRestLevelApplied);
+    SetZoneEntryToCurrentPlace_ov017_0219bcac(isQuestersRestLevelApplied);
     zoneEntry->isZoneChangeRequested_2_ = 0;
     zoneEntry->loadFlags_6e_ = loadFlags;
     ResetZoneLoadTask_ov017_0219e310((unsigned char*)zoneLoadTask, 0);

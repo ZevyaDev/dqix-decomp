@@ -10,5 +10,5 @@ struct Struct_02074060 {
 };
 
 extern "C" int RunScriptedBattleScript_0207416c(Struct_02074060* scriptedBattle, int scriptedBattleId, const void* fileData, unsigned int fileSize);
-extern "C" int func_02074114(Struct_02074060* arg0, int arg1);
+extern "C" int LoadScriptedBattle_02074114(Struct_02074060* scriptedBattle, int scriptedBattleId);
 

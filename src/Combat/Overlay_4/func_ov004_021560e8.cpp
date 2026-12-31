@@ -12,7 +12,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(void*);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 
-struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int pText_4_; unsigned int unknown_8_; };
+struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int pText_4_; unsigned int pNext_8_; };
 struct AccoladeTable_020a15bc { struct AccoladeEntry_020a15bc_2* pEntries_0_; unsigned short unknown_4_; unsigned short count_6_; };
 extern "C" struct AccoladeEntry_020a15bc_2* FindAccolade_020a15bc(struct AccoladeTable_020a15bc* table, int accoladeId);
 

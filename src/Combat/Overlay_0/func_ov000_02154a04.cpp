@@ -34,10 +34,10 @@ extern short gInitialPickedTargetIndices_ov000_02182af4[8];
 extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int actorIndex, int actionId, short* targetIndices) {
     int count = 0;
     GameState::GetInstance();
-    ActionData_ov000_02154a04* action = (ActionData_ov000_02154a04*)FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)actionId);
-    if (!action) return 0;
-    unsigned int targetSide = action->targetSide_9_0_;
-    unsigned int targetScope = action->targetScope_17_4_;
+    ActionData_ov000_02154a04* actionData = (ActionData_ov000_02154a04*)FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)actionId);
+    if (!actionData) return 0;
+    unsigned int targetSide = actionData->targetSide_9_0_;
+    unsigned int targetScope = actionData->targetScope_17_4_;
     if (targetScope == 1) {
         targetIndices[count++] = actorIndex;
     } else if (targetSide == 1) {
@@ -72,7 +72,7 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
     unsigned short* destination = (unsigned short*)picks;
     do { *destination = *source++; destination++; } while (--remaining);
     short* pickList = picks;
-    int pickCount = GetTargetPickCount_ov000_0215fbe0(battle, (signed char)action->pickMode_1d_6_);
+    int pickCount = GetTargetPickCount_ov000_0215fbe0(battle, (signed char)actionData->pickMode_1d_6_);
     if (pickCount > 0) {
         for (int i = 0; i < pickCount; i++) pickList[i] = targetIndices[NextRandomMax(battle, count)];
         memset(targetIndices, 0, count * 2);

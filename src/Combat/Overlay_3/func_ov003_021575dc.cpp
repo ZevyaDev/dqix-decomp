@@ -154,7 +154,7 @@ extern "C" ARM int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId)
 extern "C" void AddItem_0207d300(void* itemContext, int itemId, int count, int isAliveRequired);
 extern "C" void* func_0205ec34(void);
 extern "C" void ReadLevelEntries_02082490(void* destination, void* scriptData, int scriptSize, int level, int experience);
-extern "C" void func_ov003_02158334(void* arg0);
+extern "C" void OpenAbbeyMemberListWindow_ov003_02158334(void* abbey);
 extern "C" int IsAbbeyConfirmPressed_ov003_021550dc(void* abbey);
 extern "C" int IsAbbeyCancelPressed_ov003_02155208(void* abbey);
 extern "C" int IsAbbeyMemberDead_ov003_02155fc0(void* abbey, int memberIndex);
@@ -203,7 +203,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             abbeyView->currentTextId_1e8_ = abbeyView->memberCursorTextId_1e2_;
         }
         menuLayout->cursorTextId_36_ = abbeyView->memberCursorTextId_1e2_;
-        func_ov003_02158334(abbey);
+        OpenAbbeyMemberListWindow_ov003_02158334(abbey);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)abbeyView->keyRepeat_80_);
         abbeyView->pCursorTextId_8_ = 0;
         abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;

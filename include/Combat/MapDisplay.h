@@ -7,10 +7,10 @@
 struct Struct_020210f8 {
     int unknown_0_;
     char* pName_4_;
-    char unknown_8_[0x1c];
+    char bgImage_8_[0x1c];
 };
 
-struct Sprite_02043368_2 {
+struct Metatile_02043368_2 {
     unsigned short unknown_0_, unknown_2_;
     void* unknown_4_;
     void* unknown_8_;
@@ -23,7 +23,7 @@ struct Sprite_02043368_2 {
 
 struct Struct_02021578 {
     unsigned char unknown_0_[0x40];
-    Sprite_02043368_2* pMetatiles_40_;
+    Metatile_02043368_2* pMetatiles_40_;
     unsigned char unknown_44_[8];
     unsigned short metatileCount_4c_;
     unsigned short unknown_4e_;
@@ -69,12 +69,12 @@ struct Struct_02020554 {
     int leaderMapX_44_;
     int centerMapY_48_;
     BGLayer_02020cb8 floorMapLayer_4c_;
-    void* floorMapScreen_6c_;
+    void* pFloorMapScreen_6c_;
     int floorMapFirstTile_70_;
     int fillByte_74_;
     unsigned char unknown_78_[0x94 - 0x78];
     Struct_02021578 spriteSet_94_;
-    Sprite_02043368_2 metatiles_e8_[28];
+    Metatile_02043368_2 metatiles_e8_[28];
     char backgroundImageName_548_[0x10];
     unsigned char unknown_558_[4];
     unsigned char isRedrawPending_55c_;
@@ -85,7 +85,7 @@ struct Struct_02020554 {
     unsigned char unknown_570_[4];
     unsigned char unknown_574_[0x5a4 - 0x574];
     int flags_5a4_;
-    unsigned char unknown_5a8_;
+    unsigned char hasMapName_5a8_;
     unsigned char unknown_5a9_[3];
     fix32_t unknown_5ac_;
     fix32_t centerZOrY_5b0_;
@@ -101,14 +101,14 @@ struct Struct_02020554 {
     unsigned char unknown_75e_[2];
     int unknown_760_;
     unsigned char isTreasureMapInfoVisible_764_;
-    unsigned char unknown_765_;
+    unsigned char isTreasureMapInfoTextShown_765_;
     short minTurns_766_;
     unsigned char hasTreasureMapImage_768_;
     unsigned char unknown_769_[3];
-    int unknown_76c_;
+    int pAllocator_76c_;
     int pBaseCharacterData_770_;
-    int unknown_774_;
-    unsigned char unknown_778_;
+    int characterDataSize_774_;
+    unsigned char isTreasureMapInfoRedrawPending_778_;
     unsigned char hasLoadedTreasureMarkers_779_;
     unsigned char treasureZoneCount_77a_;
     unsigned char unknown_77b_;
@@ -139,7 +139,7 @@ struct Struct_02020554 {
     int treasureMapBGLoadTaskId_9fc_;
     int treasureMapImageLoadTaskId_a00_;
     int treasureMapMinimapSpriteLoadTaskId_a04_;
-    int unknown_a08_;
+    int treasureMapSpriteLoadTaskId_a08_;
     int minimapLoadTaskId_a0c_;
     int grottoMapSpriteLoadTaskId_a10_;
     int floorLabelLoadTaskId_a14_;
@@ -150,16 +150,16 @@ struct Struct_02020554 {
     int worldMapScriptLoadTaskId_a28_;
     int treasureArchiveLoadTaskId_a2c_;
     int shipMapPositionsLoadTaskId_a30_;
-    unsigned char unknown_a34_;
-    unsigned char unknown_a35_[0x10];
+    unsigned char previousMode_a34_;
+    unsigned char minimapScriptName_a35_[0x10];
     unsigned char treasureMapImageName_a45_[0x10];
     unsigned char treasureMapName_a55_[0x20];
 #if !defined(jpn)
     unsigned char unknown_a75_[0x20];
 #endif
     unsigned char treasureMapLevel_a95_;
-    unsigned char unknown_a96_;
-    unsigned char unknown_a97_;
+    unsigned char invalidMapIconMask_a96_;
+    unsigned char partyPanelFlags_a97_;
     unsigned char unknown_a98_[4];
     int pWorldMapEntries_a9c_;
     short shipMapPositionCount_aa0_;

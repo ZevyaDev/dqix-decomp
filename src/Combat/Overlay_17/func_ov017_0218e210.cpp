@@ -8,7 +8,7 @@ struct Struct_ov017_0218e210 { char unknown_0_[0x24]; Vector3fix normal_24_; };
 struct Struct_ov017_0218e210_2 { char unknown_0_[0xae]; short targetFacing_ae_; };
 extern "C" void UpdateFieldPartyMember_02037d88(GameObject*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
-extern "C" int func_ov017_0218df50(void*, void*);
+extern "C" int CollideObjectWithNPCs_ov017_0218df50(void*, void*);
 extern "C" int UpdatePotOrBarrelContact_ov017_0218dfd8(GameObject*);
 extern "C" void UpdateGameObjectCollision_ov017_0219344c(GameObject*, int, const Vector3fix*, int, int*, int*);
 extern "C" Struct_ov017_0218e210* GetCollidedWallTriangle_02033f44(Struct_02033f44*);
@@ -32,7 +32,7 @@ extern "C" ARM void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isC
     int isTouchingNPC = 0;
     int isTouchingNPCOrPot = 0;
     if (stepCount == 1 && objectIndex == GetOwnPartyLeaderObjectIndex_020100b0(gameState)) {
-        isTouchingNPC |= func_ov017_0218df50(partyMember, 0);
+        isTouchingNPC |= CollideObjectWithNPCs_ov017_0218df50(partyMember, 0);
         isTouchingNPCOrPot |= isTouchingNPC;
         isTouchingNPCOrPot |= UpdatePotOrBarrelContact_ov017_0218dfd8(partyMember);
     }
@@ -43,7 +43,7 @@ extern "C" ARM void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isC
     if (isTouchingNPCOrPot && wallTriangle) {
         if (!IsObstaclePushDisabled_02039dcc((unsigned char*)partyMember)) {
             int isStillBlocked = 0;
-            isStillTouchingNPC |= func_ov017_0218df50(partyMember, 0);
+            isStillTouchingNPC |= CollideObjectWithNPCs_ov017_0218df50(partyMember, 0);
             isStillBlocked |= isStillTouchingNPC;
             isStillBlocked |= UpdatePotOrBarrelContact_ov017_0218dfd8(partyMember);
             partyMember->obj3D_.position_ = partyMember->obj3D_.position_;
@@ -51,9 +51,9 @@ extern "C" ARM void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isC
             if (isMoveReverted) {
                 partyMember->obj3D_.position_ = previousPosition;
                 if (isMoveReverted && isTouchingNPC && isStillTouchingNPC) {
-                    int isTouchingNPCAtStart = func_ov017_0218df50(partyMember, 0);
+                    int isTouchingNPCAtStart = CollideObjectWithNPCs_ov017_0218df50(partyMember, 0);
                     partyMember->obj3D_.position_ = previousPosition;
-                    if (isTouchingNPCAtStart) func_ov017_0218df50(partyMember, (void*)1);
+                    if (isTouchingNPCAtStart) CollideObjectWithNPCs_ov017_0218df50(partyMember, (void*)1);
                 }
             }
         }
@@ -61,7 +61,7 @@ extern "C" ARM void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isC
         if (!wallTriangle) func_02039dbc((unsigned char*)partyMember);
         if (wallTriangle && !IsObstaclePushDisabled_02039dcc((unsigned char*)partyMember)) {
             int isStillBlocked = 0;
-            isStillTouchingNPC |= func_ov017_0218df50(partyMember, 0);
+            isStillTouchingNPC |= CollideObjectWithNPCs_ov017_0218df50(partyMember, 0);
             isStillBlocked |= isStillTouchingNPC;
             isStillBlocked |= UpdatePotOrBarrelContact_ov017_0218dfd8(partyMember);
             partyMember->obj3D_.position_ = partyMember->obj3D_.position_;

@@ -5,7 +5,7 @@
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern int gSoundEffectManager_02108760;
-extern "C" void func_ov017_0218d644(GameResources* arg0, void* arg1, int arg2);
+extern "C" void PlayMiniMedalEffect_ov017_0218d644(GameResources* gameResources, void* position, int startDelay);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void DrawPotOrBarrelLootSprite_ov017_021b6090(void* task);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -26,7 +26,7 @@ struct Struct_ov017_021b5f00 {
 extern "C" ARM int func_ov017_021b5f00(Struct_ov017_021b5f00* arg0) {
     GameResources* var0 = GetGameResources();
     if (arg0->unknown_54_ != 0) {
-        func_ov017_0218d644(var0, (char*)arg0 + 0x2c, 0);
+        PlayMiniMedalEffect_ov017_0218d644(var0, (char*)arg0 + 0x2c, 0);
         void* var1 = GetTimedMessageQueue_020d7a50();
 #if defined(jpn)
         func_020d7e10(var1, arg0->textBuffer_3c_, 0, 0, 1);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void func_020938f0(void* arg0);
+extern "C" void InitNoticeQueue_020938f0(void* noticeQueueBytes);
 
 // USA: ResetNoticeQueue_020939ac
 extern "C" ARM void ResetNoticeQueue_020939ac(void* noticeQueue) {
@@ -22,5 +22,5 @@ extern "C" ARM void ResetNoticeQueue_020939ac(void* noticeQueue) {
         *(int*)((char*)noticeQueue + 0x340) = -1;
 #endif
     }
-    func_020938f0(noticeQueue);
+    InitNoticeQueue_020938f0(noticeQueue);
 }

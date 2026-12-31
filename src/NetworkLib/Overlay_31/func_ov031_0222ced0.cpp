@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 extern "C" int GetKeyboardKeyCode_ov031_02223fa0(void);
-extern "C" void func_ov031_02223fb4(int);
-extern "C" void func_ov031_02223fc8(int);
+extern "C" void SetKeyboardEraseKeyEnabled_ov031_02223fb4(int);
+extern "C" void SetKeyboardCharacterKeysEnabled_ov031_02223fc8(int);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" int func_ov031_0222d524(void);
@@ -34,9 +34,9 @@ extern "C" ARM void UpdateTextEntryFromKeyboard_ov031_0222ced0(void) {
 				erasedCharacterCell[8] = 0;
 			}
 			if (gTextEntryPage_ov031_02290c94->textLength_29_ == 0) {
-				func_ov031_02223fb4(0);
+				SetKeyboardEraseKeyEnabled_ov031_02223fb4(0);
 			}
-			func_ov031_02223fc8(1);
+			SetKeyboardCharacterKeysEnabled_ov031_02223fc8(1);
 		}
 		goto epilogueA;
 	case 0x82:
@@ -64,9 +64,9 @@ extern "C" ARM void UpdateTextEntryFromKeyboard_ov031_0222ced0(void) {
 				typedCharacterCell[8] = (unsigned char)keyCode;
 			}
 			gTextEntryPage_ov031_02290c94->textLength_29_ += 1;
-			func_ov031_02223fb4(1);
+			SetKeyboardEraseKeyEnabled_ov031_02223fb4(1);
 			if (gTextEntryPage_ov031_02290c94->textLength_29_ == 0x20) {
-				func_ov031_02223fc8(0);
+				SetKeyboardCharacterKeysEnabled_ov031_02223fc8(0);
 			}
 		}
 		break;

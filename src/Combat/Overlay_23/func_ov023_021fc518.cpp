@@ -111,11 +111,11 @@ extern "C" Struct_ov023_021fc518_3* FindMenuObjectById_ov023_021f6880(void* obje
 extern "C" Struct_ov023_021fc518_2* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
-extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* characterModel);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* characterModel, int itemTable);
 extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
-extern "C" void func_ov023_021fc71c(void* arg0, int arg1, int arg2);
+extern "C" void StartNextMenuCharacterModelLoad_ov023_021fc71c(void* modelObject, int memberIndex, int isFacingReset);
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraEye_0202e5c0(Camera_0202e5c0* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
@@ -162,7 +162,7 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     SetCharacterModelFacing_ov023_021e60e0(&arg0->characterModels_20_[0], 0x1eb);
     SetCharacterModelFacing_ov023_021e60e0(&arg0->characterModels_20_[1], 0x1eb);
     if (arg5 >= 0)
-        func_ov023_021fc71c(arg0, arg5, 0);
+        StartNextMenuCharacterModelLoad_ov023_021fc71c(arg0, arg5, 0);
 
     char* var5 = GetFollowCamera_020100f8((char*)GameState::GetInstance());
     SetCameraEye_0202e5c0((Camera_0202e5c0*)var5, 0xb666, 0xb800, 0x42ccc);

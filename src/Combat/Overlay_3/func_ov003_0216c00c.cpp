@@ -75,7 +75,7 @@ extern "C" void* func_02053c6c(unsigned char*);
 struct GameState;
 extern "C" int GetTreasureMapCount_02011804(GameState*);
 extern "C" void SetCanvassChoosingFlag_020119d8(void*);
-extern "C" void func_ov017_021a9ff0(int arg0);
+extern "C" void QueueTreasureMapMenu_ov017_021a9ff0(int isPrepended);
 extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources* gameResources, unsigned char isOpenedFromField);
 int IsBrightnessTransitionActive(void* word);
 struct Struct_02018300_3;
@@ -298,7 +298,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(short*)(reception + 4) = 7;
         *(short*)(reception + 6) = 0;
         SetCanvassChoosingFlag_020119d8(var0);
-        func_ov017_021a9ff0(0);
+        QueueTreasureMapMenu_ov017_021a9ff0(0);
     } else if (var9 == 0x66) {
         if (*(int*)(var2 + 0x870) != 0) return;
         *(int*)(var2 + 0x868) = 1;
@@ -651,7 +651,7 @@ phase2:;
         SetTreasureMapRequestName_02011a74((char*)var0, 0, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString((short)(func_ov017_021b1fa8(var61) + 0x64))));
         SetTreasureMapRequestName_02011a74((char*)var0, 1, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(0x64)));
         SetTreasureMapRequestName_02011a74((char*)var0, 3, var65);
-        func_ov017_021a9ff0(1);
+        QueueTreasureMapMenu_ov017_021a9ff0(1);
         *(short*)(reception + 6) = 0x14;
         return;
     } else if (var9 == 0x14) {
@@ -809,7 +809,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(short*)(reception + 4) = 7;
         *(short*)(reception + 6) = 0;
         SetCanvassChoosingFlag_020119d8(gameState);
-        func_ov017_021a9ff0(0);
+        QueueTreasureMapMenu_ov017_021a9ff0(0);
     } else if (step == 0x66) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         *(int*)(messageWindow + 0x998) = 1;
@@ -1168,7 +1168,7 @@ phase2:;
         char buffer[0x40];
         sprintf(buffer, gLegacyBossMapNameFormat_ov003_02180201, var140, levelText);
         SetTreasureMapRequestName_02011a74((char*)gameState, 0, buffer);
-        func_ov017_021a9ff0(1);
+        QueueTreasureMapMenu_ov017_021a9ff0(1);
         *(short*)(reception + 6) = 0x14;
         return;
     } else if (step == 0x14) {

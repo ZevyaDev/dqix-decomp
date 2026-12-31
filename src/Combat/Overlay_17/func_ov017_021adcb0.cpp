@@ -126,7 +126,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
 extern "C" int CollectLoot_0207d538(void*, int, int, char*, int);
-extern "C" void func_ov017_0218d644(GameResources*, Vector3fix*, int);
+extern "C" void PlayMiniMedalEffect_ov017_0218d644(GameResources*, Vector3fix*, int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void* manager);
 extern "C" void LoadExtraSoundSet_0205eb54(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void PlayExtraSoundEffect_0205eb90(void* manager, int soundEffectIndex, int handle);
@@ -135,7 +135,7 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 extern "C" void SendFlagChange_ov017_021cdb00(int, int, int, int);
 extern "C" int IsMiniMedalEffectPlaying_ov017_0218d75c(void* gameResources);
 extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, char* text);
-extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0* arg0);
+extern "C" void ResetMonsterSummonTask_ov017_021c2744(Struct_ov017_021adcb0* task);
 extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2* queue, QueueNode_02046a3c* node);
 
 extern char gLockedChestMessageFormat_ov017_021d799c[];
@@ -389,7 +389,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             if (container) {
                 GameResources* resources = GetGameResources();
                 if (task->isMiniMedal_b_) {
-                    func_ov017_0218d644(resources, &container->position, 0);
+                    PlayMiniMedalEffect_ov017_0218d644(resources, &container->position, 0);
                 }
                 int lootType = container->lootType;
                 if (lootType != 4) {
@@ -465,7 +465,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
 #else
             func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
-            func_ov017_021c2744((Struct_ov017_021adcb0*)monsterSummonTask);
+            ResetMonsterSummonTask_ov017_021c2744((Struct_ov017_021adcb0*)monsterSummonTask);
             monsterSummonTask->partyMemberIndex_14_ = member->obj3D_.unknown_4_;
             monsterSummonTask->isWhistleSkipped_11_ = 1;
             monsterSummonTask->monsterId_18_ = task->ambushMonsterId_22_;

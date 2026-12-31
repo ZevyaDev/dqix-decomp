@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov031_0220963c(void* arg0, void* arg1);
+extern "C" void* HashAndEncryptSSLRecord_ov031_0220963c(void* sslConnection, void* record);
 extern "C" void SendTCPData_ov031_022037a8(void* bytes, void* length, int secondBytes, int secondLength, void* connection);
 
 // USA: func_ov031_0220a9b0
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov031_0220a9b0(void* arg0) {
 		var1[4] = 0x2;
 		var1[5] = 0x1;
 		var1[6] = 0;
-		SendTCPData_ov031_022037a8(var1, func_ov031_0220963c(var0, var1), 0, 0, arg0);
+		SendTCPData_ov031_022037a8(var1, HashAndEncryptSSLRecord_ov031_0220963c(var0, var1), 0, 0, arg0);
 	}
 	*(unsigned char*)(var0 + 0x455) = 0;
 }

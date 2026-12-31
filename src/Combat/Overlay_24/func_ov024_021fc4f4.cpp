@@ -54,7 +54,7 @@ struct Struct_ov024_021fc4f4_3 {
     char unknown_12c_[0x134 - 0x12c];
     int lowHPMemberCount_134_;
     char unknown_138_[0x64c - 0x138];
-    struct Struct_ov024_021fc4f4_7* pAction_64c_;
+    struct Struct_ov024_021fc4f4_7* pActionData_64c_;
 };
 
 // USA: func_ov024_021fc4f4
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov024_021fc4f4(struct Struct_ov024_021fc4f4_3* arg0) {
     struct Struct_ov024_021fc4f4_6* var0 = arg0->pMember_8_;
     func_02053c6c((unsigned char*)var0);
     GetActionTables_020797dc();
-    struct Struct_ov024_021fc4f4_7* var1 = arg0->pAction_64c_;
+    struct Struct_ov024_021fc4f4_7* var1 = arg0->pActionData_64c_;
     if (var1->unknown_9_0_ == 1) return;
     GetCombatantByID((int)arg0->pBattle_0_, (short)arg0->lowestHPMemberIndex_128_);
 

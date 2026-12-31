@@ -9,7 +9,7 @@ extern struct Struct_ov031_02290ca0_5 gConnectionSettingsPage_ov031_02290ca0;
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void func_ov031_02235c84(unsigned char);
 extern "C" void SetAutoDNSAddress_ov031_02235c98(unsigned char);
-extern "C" void func_ov031_0222f9ec(void);
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec(void);
 
 // USA: ApplyAutoIPAddressChoice_ov031_0222f38c
 extern "C" ARM void ApplyAutoIPAddressChoice_ov031_0222f38c(unsigned char isAutoIPAddress) {
@@ -28,5 +28,5 @@ extern "C" ARM void ApplyAutoIPAddressChoice_ov031_0222f38c(unsigned char isAuto
     }
     func_ov031_02235c84(isAutoIPAddress);
     SetAutoDNSAddress_ov031_02235c98(isAutoDNSAddress);
-    func_ov031_0222f9ec();
+    DrawConnectionSettingsRows_ov031_0222f9ec();
 }

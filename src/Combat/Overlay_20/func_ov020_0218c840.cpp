@@ -13,7 +13,7 @@ struct Struct_0205c77c;
 extern "C" void func_0205c77c(struct Struct_0205c77c* arg0, int arg1);
 extern "C" void OpenChoiceList_0205cd28(unsigned char* choiceList);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void* choiceList);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void* choiceList);
@@ -46,7 +46,7 @@ extern "C" ARM void UpdateDebugMenu_ov020_0218c840(struct Struct_ov020_0218c840*
 
     UpdateChoiceList_0205c904((unsigned char*)scene + 0xc, 1);
 
-    struct SpriteAnimationList_0205a330* spriteList = *(struct SpriteAnimationList_0205a330**)(messageWindow + REGION(0x230, 0x2e0));
+    struct SpriteList_0205a330* spriteList = *(struct SpriteList_0205a330**)(messageWindow + REGION(0x230, 0x2e0));
     if (spriteList != 0) {
         ((OBJSpriteSet::List*)(spriteList))->UpdateAll(1);
     }

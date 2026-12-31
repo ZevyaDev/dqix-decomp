@@ -23,37 +23,37 @@ struct Struct_ov000_02171c04_3 {
 extern "C" Struct_ov000_02171c04* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" unsigned char gEquippedItemDataSearchOrder_ov000_02183388[8];
 
-// USA: func_ov000_02171d90
-extern "C" ARM Struct_ov000_02171c04* func_ov000_02171d90(Struct_ov000_02171c04_3* arg0, int arg1) {
-    if (arg1 < 0) {
+// USA: FindPanelItemData_ov000_02171d90
+extern "C" ARM Struct_ov000_02171c04* FindPanelItemData_ov000_02171d90(Struct_ov000_02171c04_3* panel, int itemId) {
+    if (itemId < 0) {
         return NULL;
     }
-    char* var0 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->memberIndex_4c_);
-    if (var0) {
-        unsigned char var1[8];
-        unsigned int var2 = sizeof(var1);
-        unsigned char* var3 = var1;
-        const unsigned char* var4 = gEquippedItemDataSearchOrder_ov000_02183388;
+    char* member = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
+    if (member) {
+        unsigned char searchOrder[8];
+        unsigned int bytesLeft = sizeof(searchOrder);
+        unsigned char* searchOrderEntry = searchOrder;
+        const unsigned char* sourceEntry = gEquippedItemDataSearchOrder_ov000_02183388;
         do {
-            unsigned char var5 = *var4;
-            *var3 = var5;
-            ++var4;
-            ++var3;
-        } while (--var2);
-        for (unsigned char var6 = 0; var6 < 8; ++var6) {
+            unsigned char equipmentSlot = *sourceEntry;
+            *searchOrderEntry = equipmentSlot;
+            ++sourceEntry;
+            ++searchOrderEntry;
+        } while (--bytesLeft);
+        for (unsigned char i = 0; i < 8; ++i) {
 #if defined(jpn)
-            Struct_ov000_02171c04_2* var7 = *reinterpret_cast<Struct_ov000_02171c04_2**>(var0 + 0x144);
+            Struct_ov000_02171c04_2* memberData = *reinterpret_cast<Struct_ov000_02171c04_2**>(member + 0x144);
 #else
-            Struct_ov000_02171c04_2* var7 = *reinterpret_cast<Struct_ov000_02171c04_2**>(var0 + 0x150);
+            Struct_ov000_02171c04_2* memberData = *reinterpret_cast<Struct_ov000_02171c04_2**>(member + 0x150);
 #endif
-            Struct_ov000_02171c04* var8 = &var7->equipment_194_[var1[var6]];
-            if (var8 && var8->itemId_18_ > 0) {
-                int var9 = var8->category_8_0_ <= 7;
-                if (var9 && var8->itemId_18_ == arg1) {
-                    return var8;
+            Struct_ov000_02171c04* item = &memberData->equipment_194_[searchOrder[i]];
+            if (item && item->itemId_18_ > 0) {
+                int isEquipment = item->category_8_0_ <= 7;
+                if (isEquipment && item->itemId_18_ == itemId) {
+                    return item;
                 }
             }
         }
     }
-    return FindItemData_020dedd0(arg0->unknown_0_, arg1);
+    return FindItemData_020dedd0(panel->unknown_0_, itemId);
 }

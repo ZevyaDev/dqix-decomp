@@ -49,7 +49,7 @@ struct Struct_02057334
 };
 
 extern "C" int HasBeffEmitterFinished_02057854(Struct_02057334_2*);
-extern "C" void func_02058c88(Struct_02055ed0_3*);
+extern "C" void ResetBeffParticle_02058c88(Struct_02055ed0_3*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void func_02055c30(Struct_02055c30*);
 extern "C" void StartBeffEmitter_02056d80(Struct_02057334_2*);
@@ -72,7 +72,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
             Struct_02055ed0_3* endedParticle = emitter->pParticles_34_;
             while (endedParticle)
             {
-                func_02058c88(endedParticle);
+                ResetBeffParticle_02058c88(endedParticle);
                 endedParticle = endedParticle->pNext_148_;
             }
         }

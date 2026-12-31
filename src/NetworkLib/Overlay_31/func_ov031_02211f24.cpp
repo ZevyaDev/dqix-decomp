@@ -19,7 +19,7 @@ struct Struct_ov031_0224e5b4_6
 };
 extern Struct_ov031_0224e5b4_6 gNetworkConnectionState_ov031_0224e5b4;
 enum Enum_ov031_02211f24 { Enum_ov031_02211f24_2 = 2 };
-extern "C" void func_ov031_02211e08();
+extern "C" void AdvanceNetworkConnection_ov031_02211e08();
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int GetWifiConnectionStatus_ov031_02212fb8();
 extern "C" int func_ov031_02207cd0();
@@ -41,7 +41,7 @@ extern "C" ARM int UpdateNetworkConnectionState_ov031_02211f24()
     case 1: return 2;
     case 2: return 2;
     case 3:
-        func_ov031_02211e08();
+        AdvanceNetworkConnection_ov031_02211e08();
         SetNetworkError_ov031_02211b08(5, gNetworkConnectionState_ov031_0224e5b4.firstErrorCode_0_);
         gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->state_4_ = 7;
         gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->settingsScanState_10_ = 4;

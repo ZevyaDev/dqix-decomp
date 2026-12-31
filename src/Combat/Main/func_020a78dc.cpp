@@ -58,7 +58,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68*, int);
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58*, unsigned char);
 extern "C" int GetCameraYaw_0202e7f0(void*);
 int fix32ReduceAngle0To2Pi(int);
-extern "C" struct Struct_02038138_2* func_0201e8fc(struct Struct_0201e8fc_2*, struct Struct_ov009_0218aa28*);
+extern "C" struct Struct_02038138_2* FindFacingBoxAtPosition_0201e8fc(struct Struct_0201e8fc_2*, struct Struct_ov009_0218aa28*);
 int fix32SignedAngleDistance(int, int);
 int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateShipMovementFromInput_020a78dc(struct Struct_020a78dc*
             facing = ship->alignedFacing_15e_;
         } else {
             struct Struct_ov009_0218aa28 position = ship->position_44_;
-            struct Struct_02038138_2* facingBox = func_0201e8fc((struct Struct_0201e8fc_2*)(zoneBytes + Enum_020a78dc_108), &position);
+            struct Struct_02038138_2* facingBox = FindFacingBoxAtPosition_0201e8fc((struct Struct_0201e8fc_2*)(zoneBytes + Enum_020a78dc_108), &position);
             if (facingBox) {
                 if (fix32abs(fix32SignedAngleDistance(facing, facingBox->angle_18_)) < 0xc91) {
                     ship->alignedKeyDirection_15d_ = ship->keyDirection_158_;

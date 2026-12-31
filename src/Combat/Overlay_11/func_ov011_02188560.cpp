@@ -24,7 +24,7 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
 
 struct Struct_ov011_0218563c_3;
-extern "C" int func_ov023_021fa298(struct Struct_ov011_0218563c_3* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" int InitStringListMenuObject_ov023_021fa298(struct Struct_ov011_0218563c_3* object, int menu, int id, int heapId, int archiveFileName, int fileName, int genderMode);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov011_02188560(struct Struct_ov011_02188560* arg0) {
     var8.unknown_0_ = &data_ov024_021fea34;
     memcpy(var7, &var8, sizeof(Struct_ov011_02188560_2));
 
-    if (func_ov023_021fa298((struct Struct_ov011_0218563c_3*)var7, (int)var4, var0, var1, var2, var3, var6) == 0) return 0;
+    if (InitStringListMenuObject_ov023_021fa298((struct Struct_ov011_0218563c_3*)var7, (int)var4, var0, var1, var2, var3, var6) == 0) return 0;
 
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(var4), (struct MenuObject_ov004_0215c30c_2*)var7);
     return 1;

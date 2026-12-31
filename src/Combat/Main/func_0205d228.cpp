@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_0204c8f0(struct Struct_0204c8f0*);
+extern "C" void DrawTextWindow_0204c8f0(struct Struct_0204c8f0*);
 
 
 struct TextWindow_0204c8f0_2 { char unknown_0_[0xe0]; };
@@ -17,6 +17,6 @@ extern "C" ARM void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowM
     unsigned char i;
     if (windowManager->pBGLayers_98_ == NULL || windowManager->pTextWindows_9c_ == NULL) return;
     for (i = 0; i < windowManager->textWindowCapacity_b3_; i++) {
-        func_0204c8f0((struct Struct_0204c8f0*)(&windowManager->pTextWindows_9c_[i]));
+        DrawTextWindow_0204c8f0((struct Struct_0204c8f0*)(&windowManager->pTextWindows_9c_[i]));
     }
 }

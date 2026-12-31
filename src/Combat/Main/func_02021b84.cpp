@@ -46,7 +46,7 @@ extern "C" void UploadTreasureMapImage_02020e58(void* subScreenDisplay, int* tas
 #endif
 extern "C" void SetSubScreenMapName_02026428(void* display, const char* mapName);
 extern "C" void SetSubScreenMapLevel_02026470(void* display, int level);
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 struct PacEntry_02020aec;
 extern "C" void* GetSpriteTextManager_0203bd14();
 extern "C" int UploadTreasureMapNamePlate_020233b8(void* subScreenDisplay, int isWaitingForVBlank);

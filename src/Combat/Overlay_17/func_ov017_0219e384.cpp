@@ -301,7 +301,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void func_ov017_021c4664(int arg0, struct Struct_ov009_0218aa28 arg1, int arg2);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
-extern "C" void func_ov017_021d035c(unsigned char arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void SendPartyEventState_ov017_021d035c(unsigned char isInEvent, unsigned char leaderObjectIndex, unsigned char isGroupHidden);
 extern "C" void func_ov017_021d257c(unsigned char arg0, int arg1);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
@@ -433,7 +433,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 	Zone3D* zone = (Zone3D*)GetZone3D_02012fe4();
 	char* activeGrotto = (char*)zone + Enum_ov017_0219e384_9196;
 	int questersRest = (int)zone + Enum_ov017_0219e384_2112;
-	void* zoneList = func_02011584(gameState);
+	void* mapList = func_02011584(gameState);
 	struct Struct_ov017_0219dc90_2* zones = GetActiveZones_02027ca4();
 	void* flagManager = func_0205ec34();
 	struct Struct_ov017_0219e384_6* party = (struct Struct_ov017_0219e384_6*)GetParty_02010828(gameState);
@@ -467,7 +467,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			func_0208f944((Struct_0208f944*)activeGrotto);
 			currentZoneId = zone->currentZoneID_;
 			func_020a696c(gameResources, zoneEntry->zoneId_0_, currentZoneId);
-			zoneMap = func_02099950((Struct_02095924_2*)zoneList, zoneEntry->zoneId_0_);
+			zoneMap = func_02099950((Struct_02095924_2*)mapList, zoneEntry->zoneId_0_);
 			currentMap = (unsigned char*)zone->pUnknownStruct_8_;
 			task->isMusicRestarted_a_ = 1;
 			if (zoneMap != 0 && currentMap != 0) {
@@ -522,7 +522,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				*(unsigned short*)(gameResources + Enum_ov017_0219e384_17580) = 0;
 			}
 			if (zoneEntry->unknown_e_ != 0) {
-				func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), 1);
+				SendPartyEventState_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), 1);
 			}
 			currentZoneId = zone->currentZoneID_;
 			if (zoneEntry->zoneId_0_ != currentZoneId) {
@@ -685,7 +685,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		}
 		*(unsigned char*)((char*)zone + Enum_ov017_0219e384_10271) = 0;
 		if (zoneEntry->eventId_20_ > 0 || zoneEntry->arrivalEventId_24_ > 0) {
-			func_ov017_021d035c(1, currentLeader->objectIndex_4_, 1);
+			SendPartyEventState_ov017_021d035c(1, currentLeader->objectIndex_4_, 1);
 		}
 		func_ov017_021c4854(zone, mapType, bossMonsterId, currentLeader->position_44_, (short)currentLeader->rotationY_54_, var40);
 		{
@@ -840,11 +840,11 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 			struct Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, zone->currentZoneID_);
 			if (activeZone != 0) {
-				func_02013cb0(zone, activeZone->unknown_2_4_);
+				MarkPotsAndBarrelsBrokenByMask_02013cb0(zone, activeZone->unknown_2_4_);
 				OpenDoorsByMask_02018c74(zone, activeZone->openDoorMask_4_);
 			}
 		} else if (hasEventId == 0 && *(unsigned char*)((char*)gameState + Enum_ov017_0219e384_23724) == 0) {
-			func_02013cb0(zone, task->brokenPotOrBarrelMask_e_);
+			MarkPotsAndBarrelsBrokenByMask_02013cb0(zone, task->brokenPotOrBarrelMask_e_);
 			OpenDoorsByMask_02018c74(zone, task->openDoorMask_10_);
 		}
 		SetUpQuestersRestZone_02097ec8((char*)zone + Enum_ov017_0219e384_2112);

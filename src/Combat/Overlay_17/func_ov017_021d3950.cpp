@@ -4,8 +4,8 @@
 struct Struct_ov017_021d3950_3 {
     unsigned char unknown_0_;
     signed char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char itemMask_2_;
+    unsigned char spotIndex_3_;
 };
 
 struct Struct_ov017_021d3950 {
@@ -30,7 +30,7 @@ struct Struct_ov017_021d3950_2 {
 
 struct Struct_0208e7a4 {
     char unknown_0_[4];
-    struct Struct_ov017_021d3950_2* unknown_4_;
+    struct Struct_ov017_021d3950_2* pFirstMapSpot_4_;
 };
 
 struct Struct_0208f3b4;
@@ -41,37 +41,37 @@ extern "C" Struct_ov017_021d3950_2* func_0208e7a4(Struct_0208e7a4* arg0, unsigne
 extern "C" Struct_0208f3b4* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" void RemoveFieldItemSpotMarker_0208f3b4(Struct_0208f3b4* itemSpotMarkers, int markerId);
 
-// USA: func_ov017_021d3950
-extern "C" ARM int func_ov017_021d3950(Struct_ov017_021d3950_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_0208e7a4* var1 = GetFieldItemSpots_0208e0a8();
-    Struct_ov017_021d3950* var2 = GetFieldItemSpotByIndex_020120b8((char*)var0, arg0->unknown_3_);
-    if (var2 != NULL && (arg0->unknown_2_ & var2->itemMask_2_1_) != 0) {
-        var2->itemMask_2_1_ = ~arg0->unknown_2_ & var2->itemMask_2_1_;
-        var2->respawnCountdown_0_0_ = var2->respawnPeriod_3_1_ * 30;
-        Struct_ov017_021d3950_2* var3 = func_0208e7a4(var1, arg0->unknown_3_);
-        if (var3 == NULL) {
+// USA: TakeFieldItemSpotItems_ov017_021d3950
+extern "C" ARM int TakeFieldItemSpotItems_ov017_021d3950(Struct_ov017_021d3950_3* packetBody) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_0208e7a4* fieldItemSpots = GetFieldItemSpots_0208e0a8();
+    Struct_ov017_021d3950* itemSpot = GetFieldItemSpotByIndex_020120b8((char*)gameState, packetBody->spotIndex_3_);
+    if (itemSpot != NULL && (packetBody->itemMask_2_ & itemSpot->itemMask_2_1_) != 0) {
+        itemSpot->itemMask_2_1_ = ~packetBody->itemMask_2_ & itemSpot->itemMask_2_1_;
+        itemSpot->respawnCountdown_0_0_ = itemSpot->respawnPeriod_3_1_ * 30;
+        Struct_ov017_021d3950_2* takenMapSpot = func_0208e7a4(fieldItemSpots, packetBody->spotIndex_3_);
+        if (takenMapSpot == NULL) {
             return 1;
         }
-        var3->itemMask_6_5_ = ~arg0->unknown_2_ & var3->itemMask_6_5_;
-        Struct_ov017_021d3950_2* var4;
-        int var5 = 0;
-        for (var4 = var1->unknown_4_; var4 != NULL; var4 = var4->pNext_6c_, var5++) {
-            if (var4->spotIndex_2_0_ == arg0->unknown_3_) {
+        takenMapSpot->itemMask_6_5_ = ~packetBody->itemMask_2_ & takenMapSpot->itemMask_6_5_;
+        Struct_ov017_021d3950_2* mapSpot;
+        int mapSpotOrdinal = 0;
+        for (mapSpot = fieldItemSpots->pFirstMapSpot_4_; mapSpot != NULL; mapSpot = mapSpot->pNext_6c_, mapSpotOrdinal++) {
+            if (mapSpot->spotIndex_2_0_ == packetBody->spotIndex_3_) {
                 break;
             }
         }
-        if (var4 == NULL) {
+        if (mapSpot == NULL) {
             return 1;
         }
-        int var6;
-        for (var6 = 0; var6 < 8; var6++) {
-            if (arg0->unknown_2_ & (1 << var6)) {
+        int i;
+        for (i = 0; i < 8; i++) {
+            if (packetBody->itemMask_2_ & (1 << i)) {
                 break;
             }
         }
-        if (var4 != NULL && var6 < 8) {
-            RemoveFieldItemSpotMarker_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var6 + var5 * 8);
+        if (mapSpot != NULL && i < 8) {
+            RemoveFieldItemSpotMarker_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), i + mapSpotOrdinal * 8);
         }
         return 1;
     }

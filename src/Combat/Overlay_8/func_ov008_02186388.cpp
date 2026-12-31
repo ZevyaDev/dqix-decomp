@@ -183,7 +183,7 @@ int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleR
 void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, Struct_ov008_021843f8_2* arg1);
 void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
-void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
+void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* battleRecords);
 int func_ov008_02186b18(Struct_ov008_021842a0_2* arg0, int arg1, int arg2);
 }
 
@@ -371,7 +371,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
         }
         battleRecords->state_b10_ = 3;
         battleRecords->step_b11_ = 2;
-        func_ov008_02186964(battleRecords);
+        ConfigureBattleRecordsMenuCursor_ov008_02186964(battleRecords);
         for (int i = 0; i < battleRecords->entryCount_74c_; i++)
         {
             if (battleRecords->unknown_744_[i] == 7)

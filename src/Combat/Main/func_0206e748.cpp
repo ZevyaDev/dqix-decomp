@@ -2,12 +2,12 @@
 #include "std_library_functions.h"
 
 struct Struct_0206e748_2 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_[4];
+    unsigned char chapter_0_;
+    unsigned char step_1_;
+    unsigned char subStep_2_;
+    unsigned char chapterFlags_3_[4];
     unsigned char unknown_7_[9];
-    unsigned char unknown_10_[4];
+    unsigned char stepFlags_10_[4];
     unsigned char unknown_14_[8];
 };
 
@@ -15,103 +15,103 @@ struct Struct_0206e748 {
     Struct_0206e748_2 storyRecords_0_[5];
     unsigned char unknown_8c_[0x334 - 0x8c];
     Struct_0206e748_2 pendingStoryRecords_334_[5];
-    unsigned char unknown_3c0_[0x44];
-    int unknown_404_;
-    int unknown_408_;
-    unsigned char unknown_40c_[0xf];
+    unsigned char pendingFlags_3c0_[0x44];
+    int isReloadChangePending_404_;
+    int isChangeWithoutReloadCheckPending_408_;
+    unsigned char pendingQuestStates_40c_[0xf];
 };
 
-// USA: func_0206e748
-extern "C" ARM void func_0206e748(Struct_0206e748* arg0, unsigned char arg1, unsigned char arg2, unsigned short arg3, int arg4) {
-    if (arg1 == 0) {
-        unsigned int var0 = arg3 / 8;
-        unsigned char var1 = 1 << (arg3 % 8);
-        if (var0 < 0x42) {
-            if (arg4) {
-                if (arg0->unknown_3c0_[var0] & var1) return;
-                arg0->unknown_3c0_[var0] |= var1;
+// USA: AddPendingFlagManagerChange_0206e748
+extern "C" ARM void AddPendingFlagManagerChange_0206e748(Struct_0206e748* flagManager, unsigned char changeType, unsigned char slot, unsigned short index, int value) {
+    if (changeType == 0) {
+        unsigned int flagByteIndex = index / 8;
+        unsigned char flagMask = 1 << (index % 8);
+        if (flagByteIndex < 0x42) {
+            if (value) {
+                if (flagManager->pendingFlags_3c0_[flagByteIndex] & flagMask) return;
+                flagManager->pendingFlags_3c0_[flagByteIndex] |= flagMask;
             } else {
-                if (!(arg0->unknown_3c0_[var0] & var1)) return;
-                arg0->unknown_3c0_[var0] &= ~var1;
+                if (!(flagManager->pendingFlags_3c0_[flagByteIndex] & flagMask)) return;
+                flagManager->pendingFlags_3c0_[flagByteIndex] &= ~flagMask;
             }
         }
-    } else if (arg1 == 1) {
-        unsigned int var2 = arg3 / 8 + 0x40;
-        unsigned char var3 = 1 << (arg3 % 8);
-        if (var2 < 0x42) {
-            if (arg4) {
-                arg0->unknown_3c0_[var2] |= var3;
+    } else if (changeType == 1) {
+        unsigned int locationByteIndex = index / 8 + 0x40;
+        unsigned char locationMask = 1 << (index % 8);
+        if (locationByteIndex < 0x42) {
+            if (value) {
+                flagManager->pendingFlags_3c0_[locationByteIndex] |= locationMask;
             } else {
-                arg0->unknown_3c0_[var2] &= ~var3;
+                flagManager->pendingFlags_3c0_[locationByteIndex] &= ~locationMask;
             }
         }
-        arg0->unknown_408_ = 1;
+        flagManager->isChangeWithoutReloadCheckPending_408_ = 1;
         return;
-    } else if (arg1 == 2) {
-        if (arg2 < 5) {
-            unsigned char var4 = (arg4 >> 10) & 0x1f;
-            unsigned char var5 = (arg4 >> 5) & 0x1f;
-            unsigned char var6 = arg4 & 0x1f;
-            if (var4 != arg0->pendingStoryRecords_334_[arg2].unknown_0_) {
-                memset(arg0->pendingStoryRecords_334_[arg2].unknown_3_, 0, 4);
-                memset(arg0->pendingStoryRecords_334_[arg2].unknown_10_, 0, 4);
-            } else if (var5 != arg0->pendingStoryRecords_334_[arg2].unknown_1_) {
-                memset(arg0->pendingStoryRecords_334_[arg2].unknown_10_, 0, 4);
+    } else if (changeType == 2) {
+        if (slot < 5) {
+            unsigned char chapter = (value >> 10) & 0x1f;
+            unsigned char step = (value >> 5) & 0x1f;
+            unsigned char subStep = value & 0x1f;
+            if (chapter != flagManager->pendingStoryRecords_334_[slot].chapter_0_) {
+                memset(flagManager->pendingStoryRecords_334_[slot].chapterFlags_3_, 0, 4);
+                memset(flagManager->pendingStoryRecords_334_[slot].stepFlags_10_, 0, 4);
+            } else if (step != flagManager->pendingStoryRecords_334_[slot].step_1_) {
+                memset(flagManager->pendingStoryRecords_334_[slot].stepFlags_10_, 0, 4);
             }
-            arg0->pendingStoryRecords_334_[arg2].unknown_0_ = var4;
-            arg0->pendingStoryRecords_334_[arg2].unknown_1_ = var5;
-            arg0->pendingStoryRecords_334_[arg2].unknown_2_ = var6;
-            if (arg4 & 0x8000) {
-                arg0->storyRecords_0_[arg2].unknown_0_ = var4;
-                arg0->storyRecords_0_[arg2].unknown_1_ = var5;
-                arg0->storyRecords_0_[arg2].unknown_2_ = var6;
+            flagManager->pendingStoryRecords_334_[slot].chapter_0_ = chapter;
+            flagManager->pendingStoryRecords_334_[slot].step_1_ = step;
+            flagManager->pendingStoryRecords_334_[slot].subStep_2_ = subStep;
+            if (value & 0x8000) {
+                flagManager->storyRecords_0_[slot].chapter_0_ = chapter;
+                flagManager->storyRecords_0_[slot].step_1_ = step;
+                flagManager->storyRecords_0_[slot].subStep_2_ = subStep;
             }
         }
-    } else if (arg1 == 3) {
-        if (arg2 < 5) {
-            unsigned int var7 = arg3 / 8;
-            unsigned char var8 = 1 << (arg3 % 8);
-            if (arg4) {
-                if (arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] & var8) return;
-                arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] |= var8;
+    } else if (changeType == 3) {
+        if (slot < 5) {
+            unsigned int chapterFlagByteIndex = index / 8;
+            unsigned char chapterFlagMask = 1 << (index % 8);
+            if (value) {
+                if (flagManager->pendingStoryRecords_334_[slot].chapterFlags_3_[chapterFlagByteIndex] & chapterFlagMask) return;
+                flagManager->pendingStoryRecords_334_[slot].chapterFlags_3_[chapterFlagByteIndex] |= chapterFlagMask;
             } else {
-                if (!(arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] & var8)) return;
-                arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] &= ~var8;
+                if (!(flagManager->pendingStoryRecords_334_[slot].chapterFlags_3_[chapterFlagByteIndex] & chapterFlagMask)) return;
+                flagManager->pendingStoryRecords_334_[slot].chapterFlags_3_[chapterFlagByteIndex] &= ~chapterFlagMask;
             }
-            arg0->unknown_408_ = 1;
+            flagManager->isChangeWithoutReloadCheckPending_408_ = 1;
             return;
         }
-    } else if (arg1 == 5) {
-        if (arg2 < 5) {
-            unsigned int var9 = arg3 / 8;
-            unsigned char var10 = 1 << (arg3 % 8);
-            if (arg4) {
-                if (arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] & var10) return;
-                arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] |= var10;
+    } else if (changeType == 5) {
+        if (slot < 5) {
+            unsigned int stepFlagByteIndex = index / 8;
+            unsigned char stepFlagMask = 1 << (index % 8);
+            if (value) {
+                if (flagManager->pendingStoryRecords_334_[slot].stepFlags_10_[stepFlagByteIndex] & stepFlagMask) return;
+                flagManager->pendingStoryRecords_334_[slot].stepFlags_10_[stepFlagByteIndex] |= stepFlagMask;
             } else {
-                if (!(arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] & var10)) return;
-                arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] &= ~var10;
+                if (!(flagManager->pendingStoryRecords_334_[slot].stepFlags_10_[stepFlagByteIndex] & stepFlagMask)) return;
+                flagManager->pendingStoryRecords_334_[slot].stepFlags_10_[stepFlagByteIndex] &= ~stepFlagMask;
             }
-            arg0->unknown_408_ = 1;
+            flagManager->isChangeWithoutReloadCheckPending_408_ = 1;
             return;
         }
-    } else if (arg1 == 7) {
-        if (arg3 >= 0xae) {
-            unsigned char var11 = arg3 - 0xae;
-            unsigned char var12 = var11 % 2;
-            unsigned char var13 = var11 / 2;
-            if (var12) {
-                unsigned char var14 = arg0->unknown_40c_[var13] >> 4;
-                var14 = (var14 & 0xc) | arg4;
-                arg0->unknown_40c_[var13] &= 0xf;
-                arg0->unknown_40c_[var13] |= var14 << 4;
+    } else if (changeType == 7) {
+        if (index >= 0xae) {
+            unsigned char questOffset = index - 0xae;
+            unsigned char isHighNibble = questOffset % 2;
+            unsigned char questByteIndex = questOffset / 2;
+            if (isHighNibble) {
+                unsigned char highNibble = flagManager->pendingQuestStates_40c_[questByteIndex] >> 4;
+                highNibble = (highNibble & 0xc) | value;
+                flagManager->pendingQuestStates_40c_[questByteIndex] &= 0xf;
+                flagManager->pendingQuestStates_40c_[questByteIndex] |= highNibble << 4;
             } else {
-                unsigned char var15 = arg0->unknown_40c_[var13] & 0xf;
-                var15 = (var15 & 0xc) | arg4;
-                arg0->unknown_40c_[var13] &= 0xf0;
-                arg0->unknown_40c_[var13] |= var15;
+                unsigned char lowNibble = flagManager->pendingQuestStates_40c_[questByteIndex] & 0xf;
+                lowNibble = (lowNibble & 0xc) | value;
+                flagManager->pendingQuestStates_40c_[questByteIndex] &= 0xf0;
+                flagManager->pendingQuestStates_40c_[questByteIndex] |= lowNibble;
             }
         }
     }
-    arg0->unknown_404_ = 1;
+    flagManager->isReloadChangePending_404_ = 1;
 }

@@ -8,11 +8,11 @@ struct Struct_0201f308 {
     unsigned char textureFileNameCount_38_;
 };
 
-// USA: func_0201f308
-extern "C" ARM void func_0201f308(struct Struct_0201f308* arg0, char* arg1, SafeAllocator* arg2) {
-    arg0->textureFileNames_18_[arg0->textureFileNameCount_38_] = (char*)arg2->Allocate(strlen(arg1) + 1);
-    if (arg0->textureFileNames_18_[arg0->textureFileNameCount_38_] != NULL) {
-        strcpy(arg0->textureFileNames_18_[arg0->textureFileNameCount_38_], arg1);
-        arg0->textureFileNameCount_38_++;
+// USA: AddBMDJTextureFileName_0201f308
+extern "C" ARM void AddBMDJTextureFileName_0201f308(struct Struct_0201f308* bmdjData, char* textureFileName, SafeAllocator* allocator) {
+    bmdjData->textureFileNames_18_[bmdjData->textureFileNameCount_38_] = (char*)allocator->Allocate(strlen(textureFileName) + 1);
+    if (bmdjData->textureFileNames_18_[bmdjData->textureFileNameCount_38_] != NULL) {
+        strcpy(bmdjData->textureFileNames_18_[bmdjData->textureFileNameCount_38_], textureFileName);
+        bmdjData->textureFileNameCount_38_++;
     }
 }

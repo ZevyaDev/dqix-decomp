@@ -27,8 +27,8 @@ enum { Enum_ov003_0216039c_1140 = 0x474 };
 
 struct MenuLayout_0207fdcc_2;
 struct YesNoWindow_020e28dc;
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 struct SpriteAnimation_0205a254_2 {
     char unknown_0_[0x15];
     unsigned char unknown_15_;
@@ -38,14 +38,14 @@ extern "C" unsigned char* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2* m
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void* menuLayout, int windowId, int textId, short* outX, short* outY);
-extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
+extern "C" void SetSpriteDrawPosition_020e27ec(SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
 struct Struct_ov003_0216039c {
     char unknown_0_[Enum_ov003_0216039c_804];
     MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_0216039c_820 - Enum_ov003_0216039c_808];
     char unknown_334_[Enum_ov003_0216039c_908 - Enum_ov003_0216039c_820];
-    SpriteAnimationList_0205a254* pAllocatedSpriteList_38c_;
+    SpriteList_0205a254* pAllocatedSpriteList_38c_;
     YesNoWindow_020e28dc* pYesNoWindow_390_;
     char unknown_394_[Enum_ov003_0216039c_1120 - Enum_ov003_0216039c_916];
     int ticks_460_;
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov003_0216039c(Struct_ov003_0216039c* arg0) {
     if (var3 != NULL) {
         var3->unknown_15_ &= ~8;
     }
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)arg0->pAllocatedSpriteList_38c_))->UpdateAll(arg0->ticks_460_);
-    SetSpriteAnimationPosition_020e27ec(arg0->pAllocatedSpriteList_38c_, 0, var1, var2);
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->pAllocatedSpriteList_38c_))->UpdateAll(arg0->ticks_460_);
+    SetSpriteDrawPosition_020e27ec(arg0->pAllocatedSpriteList_38c_, 0, var1, var2);
     ((OBJSpriteSet*)(arg0->unknown_334_))->DrawAll();
 }

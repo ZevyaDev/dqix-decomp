@@ -20,106 +20,106 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov005_021589f4 {
     unsigned char unknown_0_[0xa0];
-    short unknown_a0_, unknown_a2_, unknown_a4_, nextY_a6_;
-    short unknown_a8_, unknown_aa_, unknown_ac_, nextLineHeight_ae_;
-    unsigned char unknown_b0_, unknown_b1_, unknown_b2_, unknown_b3_, unknown_b4_, unknown_b5_, unknown_b6_, fontSize_b7_;
+    short nextWidth_a0_, nextHeight_a2_, nextX_a4_, nextY_a6_;
+    short nextTextX_a8_, nextTextY_aa_, nextCharacterAdvance_ac_, nextLineHeight_ae_;
+    unsigned char unknown_b0_, nextWindowId_b1_, unknown_b2_, unknown_b3_, unknown_b4_, isNextWindowTransparent_b5_, isNextWindowFrameless_b6_, fontSize_b7_;
 };
 
 struct Struct_ov005_021589f4_2 {
     char unknown_0_[0xe10];
     char* pTextBuffer_e10_;
     char unknown_e14_[EQUIPMENT_PANEL_OFFSET - 0xe14];
-    Struct_ov005_021589f4 unknown_ee4_;
+    Struct_ov005_021589f4 windowManager_ee4_;
     char unknown_f9c_[EQUIPMENT_MESSAGE_OFFSET - EQUIPMENT_PANEL_OFFSET - sizeof(Struct_ov005_021589f4)];
-    unsigned char unknown_3dd1_;
+    unsigned char messageCode_3dd1_;
 };
 
 #if defined(jpn)
-// USA: func_ov005_021589f4
-extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
-    unsigned int var0 = arg0->unknown_3dd1_;
-    int var1 = 1;
-    Struct_ov005_021589f4* var2 = &arg0->unknown_ee4_;
-    if (var0 >= 8 && var0 <= 14) {
-        arg0->unknown_ee4_.unknown_a0_ = 32;
-        arg0->unknown_ee4_.unknown_a2_ = 9;
-        var1 = 0;
-        arg0->unknown_ee4_.unknown_a4_ = 0;
-        arg0->unknown_ee4_.nextY_a6_ = 15;
-        arg0->unknown_ee4_.unknown_ac_ = 12;
-        arg0->unknown_ee4_.nextLineHeight_ae_ = 20;
-        arg0->unknown_ee4_.fontSize_b7_ = 12;
-        arg0->unknown_ee4_.unknown_a8_ = 12;
-        arg0->unknown_ee4_.unknown_aa_ = 11;
+// USA: OpenEquipMenuMessageWindow_ov005_021589f4
+extern "C" ARM void OpenEquipMenuMessageWindow_ov005_021589f4(Struct_ov005_021589f4_2* equipMenuUI) {
+    unsigned int messageCode = equipMenuUI->messageCode_3dd1_;
+    int isVerticallyCentered = 1;
+    Struct_ov005_021589f4* windowManager = &equipMenuUI->windowManager_ee4_;
+    if (messageCode >= 8 && messageCode <= 14) {
+        equipMenuUI->windowManager_ee4_.nextWidth_a0_ = 32;
+        equipMenuUI->windowManager_ee4_.nextHeight_a2_ = 9;
+        isVerticallyCentered = 0;
+        equipMenuUI->windowManager_ee4_.nextX_a4_ = 0;
+        equipMenuUI->windowManager_ee4_.nextY_a6_ = 15;
+        equipMenuUI->windowManager_ee4_.nextCharacterAdvance_ac_ = 12;
+        equipMenuUI->windowManager_ee4_.nextLineHeight_ae_ = 20;
+        equipMenuUI->windowManager_ee4_.fontSize_b7_ = 12;
+        equipMenuUI->windowManager_ee4_.nextTextX_a8_ = 12;
+        equipMenuUI->windowManager_ee4_.nextTextY_aa_ = 11;
     } else {
-        arg0->unknown_ee4_.unknown_a0_ = 24;
-        arg0->unknown_ee4_.unknown_a2_ = 4;
+        equipMenuUI->windowManager_ee4_.nextWidth_a0_ = 24;
+        equipMenuUI->windowManager_ee4_.nextHeight_a2_ = 4;
 
-        arg0->unknown_ee4_.unknown_a4_ = 4;
-        arg0->unknown_ee4_.nextY_a6_ = 10;
-        arg0->unknown_ee4_.unknown_ac_ = 10;
-        arg0->unknown_ee4_.nextLineHeight_ae_ = 14;
-        arg0->unknown_ee4_.fontSize_b7_ = 10;
-        arg0->unknown_ee4_.unknown_a8_ = 6;
-        arg0->unknown_ee4_.unknown_aa_ = 9;
+        equipMenuUI->windowManager_ee4_.nextX_a4_ = 4;
+        equipMenuUI->windowManager_ee4_.nextY_a6_ = 10;
+        equipMenuUI->windowManager_ee4_.nextCharacterAdvance_ac_ = 10;
+        equipMenuUI->windowManager_ee4_.nextLineHeight_ae_ = 14;
+        equipMenuUI->windowManager_ee4_.fontSize_b7_ = 10;
+        equipMenuUI->windowManager_ee4_.nextTextX_a8_ = 6;
+        equipMenuUI->windowManager_ee4_.nextTextY_aa_ = 9;
     }
-    arg0->unknown_ee4_.unknown_b1_ = 0;
-    arg0->unknown_ee4_.unknown_b5_ = 0;
-    arg0->unknown_ee4_.unknown_b6_ = 0;
-    memset(arg0->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2048);
-    int var3 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->pTextBuffer_e10_);
-    unsigned char var4[4];
-    bool var5 = false;
-    __clear(var4, 4);
-    if (var3 != 0) {
-        var5 = true;
-        for (int var6 = 1; var6 < 4; var6++) var4[var6] = 2;
+    equipMenuUI->windowManager_ee4_.nextWindowId_b1_ = 0;
+    equipMenuUI->windowManager_ee4_.isNextWindowTransparent_b5_ = 0;
+    equipMenuUI->windowManager_ee4_.isNextWindowFrameless_b6_ = 0;
+    memset(equipMenuUI->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2048);
+    int isWideMessage = BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->pTextBuffer_e10_);
+    unsigned char margins[4];
+    bool isSizedToText = false;
+    __clear(margins, 4);
+    if (isWideMessage != 0) {
+        isSizedToText = true;
+        for (int i = 1; i < 4; i++) margins[i] = 2;
     }
-    OpenTextWindow_0205d304(var2, arg0->pTextBuffer_e10_, 0, var1, false, var5, var4);
+    OpenTextWindow_0205d304(windowManager, equipMenuUI->pTextBuffer_e10_, 0, isVerticallyCentered, false, isSizedToText, margins);
 
 }
 #else
-// USA: func_ov005_021589f4
-extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
-    unsigned int var7 = arg0->unknown_3dd1_;
-    int var8 = 1;
-    Struct_ov005_021589f4* var9 = &arg0->unknown_ee4_;
-    if (var7 >= 8 && var7 <= 14) {
-        var9->unknown_a0_ = 32;
-        var9->unknown_a2_ = 9;
-        var8 = 0;
-        var9->unknown_a4_ = 0;
-        var9->nextY_a6_ = 15;
-        var9->unknown_ac_ = 12;
-        var9->nextLineHeight_ae_ = 20;
-        var9->fontSize_b7_ = 12;
-        var9->unknown_a8_ = 12;
-        var9->unknown_aa_ = 11;
+// USA: OpenEquipMenuMessageWindow_ov005_021589f4
+extern "C" ARM void OpenEquipMenuMessageWindow_ov005_021589f4(Struct_ov005_021589f4_2* equipMenuUI) {
+    unsigned int messageCode = equipMenuUI->messageCode_3dd1_;
+    int isVerticallyCentered = 1;
+    Struct_ov005_021589f4* windowManager = &equipMenuUI->windowManager_ee4_;
+    if (messageCode >= 8 && messageCode <= 14) {
+        windowManager->nextWidth_a0_ = 32;
+        windowManager->nextHeight_a2_ = 9;
+        isVerticallyCentered = 0;
+        windowManager->nextX_a4_ = 0;
+        windowManager->nextY_a6_ = 15;
+        windowManager->nextCharacterAdvance_ac_ = 12;
+        windowManager->nextLineHeight_ae_ = 20;
+        windowManager->fontSize_b7_ = 12;
+        windowManager->nextTextX_a8_ = 12;
+        windowManager->nextTextY_aa_ = 11;
     } else {
-        var9->unknown_a0_ = 24;
-        var9->unknown_a2_ = 5;
+        windowManager->nextWidth_a0_ = 24;
+        windowManager->nextHeight_a2_ = 5;
 
-        var9->unknown_a4_ = 4;
-        var9->nextY_a6_ = 10;
-        var9->unknown_ac_ = 10;
-        var9->nextLineHeight_ae_ = 14;
-        var9->fontSize_b7_ = 10;
-        var9->unknown_a8_ = 6;
-        var9->unknown_aa_ = 9;
+        windowManager->nextX_a4_ = 4;
+        windowManager->nextY_a6_ = 10;
+        windowManager->nextCharacterAdvance_ac_ = 10;
+        windowManager->nextLineHeight_ae_ = 14;
+        windowManager->fontSize_b7_ = 10;
+        windowManager->nextTextX_a8_ = 6;
+        windowManager->nextTextY_aa_ = 9;
     }
-    var9->unknown_b1_ = 0;
-    var9->unknown_b5_ = 0;
-    var9->unknown_b6_ = 0;
-    memset(arg0->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2400);
-    int var10 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->pTextBuffer_e10_);
-    unsigned char var11[4];
-    bool var12 = false;
-    __clear(var11, 4);
-    if (var10 != 0) {
-        var12 = true;
-        for (int var13 = 1; var13 < 4; var13++) var11[var13] = 2;
+    windowManager->nextWindowId_b1_ = 0;
+    windowManager->isNextWindowTransparent_b5_ = 0;
+    windowManager->isNextWindowFrameless_b6_ = 0;
+    memset(equipMenuUI->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2400);
+    int isWideMessage = BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->pTextBuffer_e10_);
+    unsigned char margins[4];
+    bool isSizedToText = false;
+    __clear(margins, 4);
+    if (isWideMessage != 0) {
+        isSizedToText = true;
+        for (int i = 1; i < 4; i++) margins[i] = 2;
     }
-    OpenTextWindow_0205d304(var9, arg0->pTextBuffer_e10_, 0, var8, false, var12, var11, false);
+    OpenTextWindow_0205d304(windowManager, equipMenuUI->pTextBuffer_e10_, 0, isVerticallyCentered, false, isSizedToText, margins, false);
 
 }
 #endif

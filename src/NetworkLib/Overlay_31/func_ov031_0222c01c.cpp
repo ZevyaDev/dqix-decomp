@@ -12,15 +12,15 @@ extern "C" void func_ov031_0222cb8c(void);
 extern "C" void func_ov031_0222c128(void);
 
 struct Struct_ov031_0222c01c {
-	char* unknown_0_;
+	char* pAccessPoints_0_;
 	char unknown_4_[0x38 - 4];
 	int pRowScrollTask_38_;
 	char unknown_3c_[0x52 - 0x3c];
 	unsigned char chosenAccessPointIndex_52_;
 	unsigned char unknown_53_;
-	unsigned char unknown_54_;
+	unsigned char isChoiceConfirmed_54_;
 	char unknown_55_[0x57 - 0x55];
-	unsigned char unknown_57_;
+	unsigned char isScrollBarDragged_57_;
 };
 
 struct Struct_ov031_02290c8c_7 {
@@ -32,28 +32,28 @@ struct Struct_ov031_02290c8c_7 {
 
 extern Struct_ov031_02290c8c_7 gAccessPointListPage_ov031_02290c8c;
 
-// USA: func_ov031_0222c01c
-extern "C" ARM void func_ov031_0222c01c(void) {
-	if (gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ != 0 || gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ != 0) return;
+// USA: HandleAccessPointListChoice_ov031_0222c01c
+extern "C" ARM void HandleAccessPointListChoice_ov031_0222c01c(void) {
+	if (gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ != 0 || gAccessPointListPage_ov031_02290c8c.pWork_4_->isScrollBarDragged_57_ != 0) return;
 
-	int var0 = GetButtonBarChoice_ov031_02222e0c();
-	switch (var0) {
+	int choice = GetButtonBarChoice_ov031_02222e0c();
+	switch (choice) {
 	case 0:
 		PlayWifiSetupSoundEffect_ov031_02236878(7);
 		break;
 	case 1:
 		if (gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ == 4) {
-			gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_54_ = 1;
+			gAccessPointListPage_ov031_02290c8c.pWork_4_->isChoiceConfirmed_54_ = 1;
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
 			func_ov031_0222cb5c();
 			break;
 		}
 		{
-			int var1 = FastIntDivide(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
-			int var2 = gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ + var1;
-			Struct_ov031_0222c01c* var3 = gAccessPointListPage_ov031_02290c8c.pWork_4_;
-			unsigned char* var4 = (unsigned char*)(var3->unknown_0_ + var2 * 0x2a);
-			if (var4[0x28] == 2) {
+			int firstAccessPointIndex = FastIntDivide(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
+			int accessPointIndex = gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ + firstAccessPointIndex;
+			Struct_ov031_0222c01c* pageWork = gAccessPointListPage_ov031_02290c8c.pWork_4_;
+			unsigned char* accessPoint = (unsigned char*)(pageWork->pAccessPoints_0_ + accessPointIndex * 0x2a);
+			if (accessPoint[0x28] == 2) {
 				PlayWifiSetupSoundEffect_ov031_02236878(9);
 				DisableScrollBarInput_ov031_0223521c();
 				DisableButtonBarInput_ov031_02222e98();
@@ -61,8 +61,8 @@ extern "C" ARM void func_ov031_0222c01c(void) {
 				SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222cb8c);
 				return;
 			}
-			var3->unknown_54_ = 1;
-			gAccessPointListPage_ov031_02290c8c.pWork_4_->chosenAccessPointIndex_52_ = (unsigned char)var2;
+			pageWork->isChoiceConfirmed_54_ = 1;
+			gAccessPointListPage_ov031_02290c8c.pWork_4_->chosenAccessPointIndex_52_ = (unsigned char)accessPointIndex;
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
 		}
 		break;

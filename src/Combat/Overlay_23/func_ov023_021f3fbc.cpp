@@ -19,7 +19,7 @@ extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_ov017_021cc730(int arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern "C" void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, unsigned char isLevelApplied, unsigned char isAppliedImmediately, unsigned char isFullRestore);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
@@ -49,7 +49,7 @@ extern "C" ARM int UpdateBattleEndFinishPhase_ov023_021f3fbc(char* battleScene) 
         unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
         for (int i = 0; i < party[0xf7c]; i++) {
             unsigned char* memberBase = party + i;
-            func_ov017_021cc730(memberBase[0xf78], 0, 0, 1);
+            QueuePartyMemberVocationProgressPacket_ov017_021cc730(memberBase[0xf78], 0, 0, 1);
         }
     }
 

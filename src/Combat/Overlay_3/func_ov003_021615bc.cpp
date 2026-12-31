@@ -38,7 +38,7 @@ enum { Enum_ov003_021615bc_552 = 0x228, Enum_ov003_021615bc_200 = 0x464 - 0x39c,
 #endif
 
 extern "C" void func_ov003_021602bc(void* arg0);
-extern "C" void func_ov003_021672e4(void* arg0, int arg1, int arg2);
+extern "C" void InitMemberInfoPanel_ov003_021672e4(void* memberInfoPanel, int page, int memberIndex);
 struct Struct_0205563c;
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
 extern "C" void InitGameObject_02032e58(void* object);
@@ -60,8 +60,8 @@ extern "C" void* GetMessageWindow_020421a0();
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextWrap_02081058(void* menuLayout, int textId, int wrapWidth);
 extern "C" void SetMenuLayoutTextAlignment_02080798(void* menuLayout, int textId, int alignment);
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct YesNoWindow_020e2490;
 extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490*, int, int, void*, SafeAllocator*, int, unsigned char);
 struct BGLayer_02020cb8_2;
@@ -168,7 +168,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         pattyMenu->pTextWindows_32c_ = (TextWindow_0207f7f0_2*)pattyMenu->objectAllocator_228_.Allocate(0x380);
         pattyMenu->pMemberNames_394_ = (void**)pattyMenu->objectAllocator_228_.Allocate(0x10);
         func_ov003_021602bc(pattyMenu);
-        func_ov003_021672e4(pattyMenu->pMemberInfoPanel_318_, 0, -1);
+        InitMemberInfoPanel_ov003_021672e4(pattyMenu->pMemberInfoPanel_318_, 0, -1);
         InitBeffEffect_0205563c((Struct_0205563c*)pattyMenu->unknown_31c_);
         InitGameObject_02032e58(pattyMenu->unknown_320_);
         ResetMenuLayout_0207f84c(pattyMenu->pMenuLayout_324_);
@@ -329,9 +329,9 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         pattyMenu->pAllocatedMetatiles_388_ = (Struct_ov003_021615bc*)pattyMenu->spriteAllocator_2a0_.Allocate(0x3e8);
         pattyMenu->pAllocatedSpriteList_38c_ = pattyMenu->spriteAllocator_2a0_.Allocate(8);
         for (int i = 0; i < 0x19; i++) {
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)(pattyMenu->pAllocatedMetatiles_388_ + i)))->Reset();
+            ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)(pattyMenu->pAllocatedMetatiles_388_ + i)))->Reset();
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)pattyMenu->pAllocatedSpriteList_38c_))->Reset();
+        ((OBJSpriteSet::List*)((SpriteList_02043368*)pattyMenu->pAllocatedSpriteList_38c_))->Reset();
         pattyMenu->isSubScreen_384_ = 0;
         pattyMenu->pMetatiles_374_ = pattyMenu->pAllocatedMetatiles_388_;
         pattyMenu->metatileCount_380_ = 0x19;

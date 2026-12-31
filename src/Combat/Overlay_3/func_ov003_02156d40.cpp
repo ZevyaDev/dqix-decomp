@@ -14,7 +14,7 @@ int IsAbbeyCancelPressed_ov003_02155208(void *);
 void OpenAbbeyYesNoWindow_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 int IsAbbeyMemberDead_ov003_02155fc0(void *, int);
-void func_ov003_02158334(void *);
+void OpenAbbeyMemberListWindow_ov003_02158334(void *);
 }
 
 extern char gSoundEffectManager_02108760[];
@@ -50,7 +50,7 @@ struct Struct_ov003_02156d40_3 {
     short windowId_1e6_;
     short currentTextId_1e8_;
     char unknown_1ea_[2];
-    short messageIds_1ec_;
+    short messageId_1ec_;
     char unknown_1ee_[4];
     unsigned char unknown_1f2_[5];
     char memberIndex_1f7_;
@@ -79,24 +79,24 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
                     arg0->memberIndex_1f7_  = GetProtagonistObjectIndex_020100a8(var0);
                     arg0->step_1f9_ = 0;
                     if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->memberIndex_1f7_)) {
-                        arg0->messageIds_1ec_  = 8;
+                        arg0->messageId_1ec_  = 8;
                         arg0->state_1f8_ = 7;
                         CloseMenuLayoutWindows_0207fe44(var2);
                         return;
                     }
                     arg0->menuFlags_1fc_ = arg0->menuFlags_1fc_ | 2;
-                    arg0->messageIds_1ec_   = 9;
+                    arg0->messageId_1ec_   = 9;
                     arg0->state_1f8_  = 3;
                     arg0->step_1f9_ = 0;
                 } else {
                     arg0->memberIndex_1f7_  = arg0->unknown_1f2_[0];
-                    arg0->messageIds_1ec_   = 6;
+                    arg0->messageId_1ec_   = 6;
                     arg0->state_1f8_  = 2;
                     arg0->step_1f9_ = arg0->step_1f9_ + 1;
                 }
             }
         } else {
-            arg0->messageIds_1ec_  = 3;
+            arg0->messageId_1ec_  = 3;
             arg0->state_1f8_ = 7;
         }
         return;
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
             arg0->currentTextId_1e8_ = arg0->memberCursorTextId_1e2_;
         }
         var2->cursorTextId_36_ = arg0->memberCursorTextId_1e2_;
-        func_ov003_02158334(arg0);
+        OpenAbbeyMemberListWindow_ov003_02158334(arg0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->pCursorTextId_8_   = 0;
         arg0->step_1f9_ = arg0->step_1f9_ + 1;
@@ -129,19 +129,19 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         short var4    = (short) (arg0->memberCursorTextId_1e2_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, arg0->windowId_1e6_));
         arg0->memberIndex_1f7_ = arg0->unknown_1f2_[var4];
         if (IsAbbeyMemberDead_ov003_02155fc0(arg0, arg0->memberIndex_1f7_) != 0) {
-            arg0->messageIds_1ec_  = 0x31;
+            arg0->messageId_1ec_  = 0x31;
             arg0->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(var2);
             return;
         }
         if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->memberIndex_1f7_)) {
-            arg0->messageIds_1ec_  = 8;
+            arg0->messageId_1ec_  = 8;
             arg0->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(var2);
             return;
         }
         arg0->menuFlags_1fc_ = arg0->menuFlags_1fc_ | 2;
-        arg0->messageIds_1ec_   = 9;
+        arg0->messageId_1ec_   = 9;
         arg0->state_1f8_  = 3;
         arg0->step_1f9_ = 0;
         CloseMenuLayoutWindows_0207fe44(var2);
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         return;
     }
     arg0->pCursorTextId_8_  = 0;
-    arg0->messageIds_1ec_  = 7;
+    arg0->messageId_1ec_  = 7;
     arg0->state_1f8_ = 7;
     CloseMenuLayoutWindows_0207fe44(var2);
 }

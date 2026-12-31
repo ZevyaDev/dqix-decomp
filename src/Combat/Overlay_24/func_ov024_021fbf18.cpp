@@ -19,12 +19,12 @@ struct Struct_ov024_021fbf18_2 {
 	GameObject* pMember_8_;
 	int estimatedAttackCount_c_;
 	char unknown_10_[0x64c - 0x10];
-	struct Struct_ov024_021fbf18* pAction_64c_;
+	struct Struct_ov024_021fbf18* pActionData_64c_;
 };
 
 // USA: func_ov024_021fbf18
 extern "C" ARM void func_ov024_021fbf18(struct Struct_ov024_021fbf18_2* arg0) {
-	unsigned int var0 = arg0->pAction_64c_->unknown_4_0_;
+	unsigned int var0 = arg0->pActionData_64c_->unknown_4_0_;
 	if (var0 == 0x1fc || var0 == 0x20f) {
 		int var1 = 0;
 		if (arg0->tactic_6_ == 2) var1 = 1;

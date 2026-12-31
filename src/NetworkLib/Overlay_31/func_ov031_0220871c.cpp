@@ -6,7 +6,7 @@ struct Struct_ov031_02208f50_2 {
     unsigned char unknown_18_[64];
 };
 struct Struct_ov031_02208f50 {
-    unsigned long unknown_0_[5];
+    unsigned long hashWords_0_[5];
     unsigned long unknown_14_[2];
     unsigned char unknown_1c_[64];
 };
@@ -27,16 +27,16 @@ union Struct_0205faf4_23 { Struct_0205faf4_21 unknown_0_; };
 struct Struct_0205faf4_24;
 struct Struct_0205faf4_25;
 struct Struct_ov031_0220871c_2 {
-    unsigned char unknown_0_[48];
+    unsigned char masterSecret_0_[48];
     unsigned char unknown_30_;
     unsigned char unknown_31_;
     unsigned short cipherSuite_32_;
-    unsigned char unknown_34_[32];
-    unsigned char unknown_54_[32];
+    unsigned char clientRandom_34_[32];
+    unsigned char serverRandom_54_[32];
     union {
         unsigned char unknown_0_[32];
         unsigned char unknown1_0_[72];
-    } unknown_74_;
+    } sessionIDOrKeyBlock_74_;
     unsigned char* pWriteMACSecret_bc_;
     unsigned char* pWriteKey_c0_;
     unsigned char* unknown_c4_;
@@ -51,7 +51,7 @@ struct Struct_ov031_0220871c_2 {
     Struct_ov031_02208f50 sha1State_348_;
     Struct_ov031_02208f50_2 unknown_3a4_;
     Struct_ov031_02208f50_2 md5State_3fc_;
-    unsigned char unknown_454_;
+    unsigned char isServer_454_;
     unsigned char unknown_455_;
     unsigned char unknown_456_;
     unsigned char unknown_457_;

@@ -19,7 +19,7 @@
 
 
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
-extern "C" void func_020a93e0(char* arg0);
+extern "C" void LoadPresetPattyMemberNames_020a93e0(char* partyData);
 extern "C" void* func_0205ec34(void);
 extern "C" int LoadStoryData_020a9a50(void* storyData, char* flagManager, int isPartialRestore);
 extern "C" void func_02042764(unsigned char* arg0, char* arg1, int arg2);
@@ -125,7 +125,7 @@ extern "C" ARM int LoadSaveSummary_020ab5d4(void* saveProgress, int arg1, int ar
     unsigned char* body = (unsigned char*)&g_fileScratchSpace[0] + 0x28000;
     GameState* gameState = GameState::GetInstance();
     unsigned char* partyData = body + 4;
-    func_020a93e0((char*)partyData);
+    LoadPresetPattyMemberNames_020a93e0((char*)partyData);
     char nameText[0x30];
     struct Struct_020ab5d4 saveSummary;
     saveSummary.memberCount_d4_ = partyData[0x1d11];

@@ -11,7 +11,7 @@ extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
 struct Struct_02037d88_2;
-extern "C" int func_02052f44(struct Struct_02037d88_2* arg0, signed char* arg1, int arg2);
+extern "C" int StartGestureSequence_02052f44(struct Struct_02037d88_2* partyMember, signed char* gestureIds, int idCount);
 
 struct Struct_ov017_021cc26c {
     unsigned char unknown_0_[4];
@@ -44,5 +44,5 @@ extern "C" ARM void func_ov017_021cc26c(int arg0, Struct_ov017_021cc26c* arg1, G
     if (var4 != NULL) {
         if (IsPartyMemberInBattle_020a35e0((unsigned char*)var4, var0 & 0xff) != 0) return;
     }
-    func_02052f44((struct Struct_02037d88_2*)var2, (signed char*)((char*)arg1 + 6), var1);
+    StartGestureSequence_02052f44((struct Struct_02037d88_2*)var2, (signed char*)((char*)arg1 + 6), var1);
 }

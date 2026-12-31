@@ -64,7 +64,7 @@ typedef struct Struct_020026b4_2 {
     short digitCount_2_;
 } Struct_020026b4_2;
 
-extern "C" void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2);
+extern "C" void ConvertDoubleToPrintableDecimal_0200a300(const Struct_020026b4_2* decimalFormat, double value, Struct_020026b4* decimal);
 extern "C" double GetAbsoluteValue_02008f3c(double value);
 extern "C" char* FormatInteger_0200216c(long value, char* textEnd, Struct_02001bdc conversion);
 
@@ -108,7 +108,7 @@ extern "C" ARM char* FormatDoubleInHexadecimal_020026b4(long double value, char*
 
     decimalFormat.unknown_0_  = (char)0;
     decimalFormat.digitCount_2_ = 0x20;
-    func_0200a300(&decimalFormat, value, &decimal);
+    ConvertDoubleToPrintableDecimal_0200a300(&decimalFormat, value, &decimal);
 
     if (inline_020026b4(value) == 0.0) {
         text = textEnd - 6;
@@ -331,7 +331,7 @@ extern "C" ARM char* FormatDoubleInDecimal_02002cb4(long double value, char* tex
 
     decimalFormat.unknown_0_  = 0;
     decimalFormat.digitCount_2_ = 0x20;
-    func_0200a300(&decimalFormat, value, &decimal);
+    ConvertDoubleToPrintableDecimal_0200a300(&decimalFormat, value, &decimal);
     text = (char*)decimal.unknown_4_.unknown_1_ + decimal.unknown_4_.unknown_0_;
 
     while (decimal.unknown_4_.unknown_0_ > 1 && *--text == '0') {

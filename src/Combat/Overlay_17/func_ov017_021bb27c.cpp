@@ -90,8 +90,8 @@ extern "C" void RemovePartyMember_ov017_02190264(GameResources*, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void EnableCameraTurning_020a27ac(void*);
-extern "C" void func_ov017_021921fc(const Vector3fix*, int, int);
-extern "C" void func_ov017_021d035c(unsigned char, unsigned char, unsigned char);
+extern "C" void PlacePartyAtPosition_ov017_021921fc(const Vector3fix*, int, int);
+extern "C" void SendPartyEventState_ov017_021d035c(unsigned char, unsigned char, unsigned char);
 extern "C" int TestPartyMemberFlags_02039790(void*, int);
 extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(Struct_ov017_021bb27c_7*, unsigned char, int, int);
 extern const char gStandAnimationName_ov017_021d7d6c[], gLadderLoopAnimationName_ov017_021d7d72[];
@@ -195,7 +195,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (fix32abs(leaderPosition.x - partyPlacement->unknown_4_.x) > partyPlacement->unknown_10_.x) break;
         if (fix32abs(leaderPosition.y - partyPlacement->unknown_4_.y) > partyPlacement->unknown_10_.y) break;
         if (fix32abs(leaderPosition.z - partyPlacement->unknown_4_.z) > partyPlacement->unknown_10_.z) break;
-        func_ov017_021921fc(&partyPlacement->partyPosition_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
+        PlacePartyAtPosition_ov017_021921fc(&partyPlacement->partyPosition_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
     }
     eventTask->unknown_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;
     Struct_ov017_021bb27c* var24 = (Struct_ov017_021bb27c*)gameResources;
@@ -204,7 +204,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (eventTask->state_a_ <= 2 && eventTask->unknown_fd_) return;
         Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
         if (zoneEntry->isZoneChangeRequested_2_ && eventTask->unknown_108_) zoneEntry->unknown_e_ = 1;
-        else func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);
+        else SendPartyEventState_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);
         for (int i = 0; i < 4; i++) {
             GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
             if (partyMember && TestPartyMemberFlags_02039790(partyMember, 0x20)) SetMemberGroupVisibility_ov017_021bd4d0(eventTask, i, 0, 0);

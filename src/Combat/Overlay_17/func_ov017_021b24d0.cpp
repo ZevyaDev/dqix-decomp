@@ -58,7 +58,7 @@ struct Struct_ov017_021b24d0_3 {
     void (*setupFunction_30_)(SafeAllocator* allocator, char* scene);
     char unknown_34_[0x38 - 0x34];
     unsigned int unknown_38_0_ : 5;
-    unsigned int isFlags04Kept_38_5_ : 1;
+    unsigned int isFieldHideSkipped_38_5_ : 1;
 };
 
 // USA: CreateMenuWhenLoaded_ov017_021b24d0
@@ -104,7 +104,7 @@ extern "C" ARM int CreateMenuWhenLoaded_ov017_021b24d0(Struct_ov017_021b24d0_3* 
     menuTask->loadTaskId_c_ = -1;
 #endif
     UpdateMenu_ov011_02184694(data_ov017_021d83f0.pCurrentMenu_4_);
-    if (!menuTask->isFlags04Kept_38_5_) {
+    if (!menuTask->isFieldHideSkipped_38_5_) {
         SetFlags04(gameResources, 0x609fe);
     }
     Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);

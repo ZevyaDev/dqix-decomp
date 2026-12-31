@@ -10,8 +10,8 @@ extern "C" void ShowNextMemberAttributes_ov004_0215fdfc(void*);
 extern "C" int GetNextUnlockedVocationSlot_ov004_0215e9dc(void*, void*, int, int);
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void ShowVocationSpells_ov004_02161514(void*);
-extern "C" void func_ov004_02161c18(void*);
-extern "C" void func_ov004_02162108(void*);
+extern "C" void ShowSkillSetAbilities_ov004_02161c18(void*);
+extern "C" void ShowSkillSetTraits_ov004_02162108(void*);
 extern "C" void func_ov004_0215ef9c(int);
 
 struct MenuWindow_ov004_0215fdfc;
@@ -48,11 +48,11 @@ extern "C" ARM int func_ov004_021613f8(void* arg0) {
         break;
     case 2:
         func_ov004_0215ef9c(1);
-        func_ov004_02161c18(arg0);
+        ShowSkillSetAbilities_ov004_02161c18(arg0);
         break;
     case 3:
         func_ov004_0215ef9c(0);
-        func_ov004_02162108(arg0);
+        ShowSkillSetTraits_ov004_02162108(arg0);
         break;
     }
 

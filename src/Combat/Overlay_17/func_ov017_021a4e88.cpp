@@ -50,7 +50,7 @@ extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void __clear(void* arg0, int arg1);
 struct NPCManager_0203dce4_2;
 extern "C" Struct_ov017_021a4e88_4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
-extern "C" void func_02040648(unsigned int*);
+extern "C" void ResumeNPCMovement_02040648(unsigned int*);
 extern "C" void func_02040658(unsigned int*);
 extern "C" void func_02040bcc(char*);
 struct Struct_0203de84;
@@ -94,7 +94,7 @@ extern "C" ARM int FindTalkTargetNPC_ov017_021a4e88(int isTalkAreaOptional, unsi
         if (npc == NULL) {
             continue;
         }
-        func_02040648((unsigned int*)npc);
+        ResumeNPCMovement_02040648((unsigned int*)npc);
         int isCollisionDisabled;
         if (npc->flags_0_ & 0x40000) {
             isCollisionDisabled = 1;

@@ -217,7 +217,7 @@ extern "C" void func_02039768(GameObject* arg0, void* arg1);
 extern "C" short GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" int rand();
-extern "C" void func_0201206c(void* arg0, int arg1);
+extern "C" void SetSharedRandomNumber_0201206c(void* gameState, int randomNumber);
 extern "C" void ClearFlagRange_0206dfe8(void* flagManager, int firstFlag, int flagCount);
 extern "C" void* GetEffectManager_02057924();
 struct Struct_02057930;
@@ -242,9 +242,9 @@ extern "C" void LoadFieldIcons_ov017_0219b624(void* gameResources);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(void* gameResources, int isIconsOnly);
 struct TextureVRAMArea_0203d028;
 extern "C" void InitMessageGlyphs_020432c4(void* window);
-extern "C" void func_02020554(void* arg0);
+extern "C" void InitSubScreenDisplay_02020554(void* subScreenDisplay);
 extern "C" void* GetNoticeQueue_020936f8();
-extern "C" void func_020938f0(void* arg0);
+extern "C" void InitNoticeQueue_020938f0(void* noticeQueueBytes);
 extern "C" void ResetNoticeQueue_020939ac(void* noticeQueue);
 extern "C" void func_0206ebf4(char*);
 extern "C" void* GetBattleJoinTable_0207d78c();
@@ -316,7 +316,7 @@ extern "C" void LoadPendingEffectResources_020579ec(Struct_020579ec**);
 extern "C" void DrawPutMapAwayButton_ov017_021a63d0(void* gameResources);
 extern "C" void LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(void* gameResources);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
-extern "C" void func_02027438(void* arg0);
+extern "C" void UpdateMinimapBGScroll_02027438(void* subScreenDisplay);
 struct Struct_020275e4;
 extern "C" void ScrollMapNamePlate_020275e4(Struct_020275e4*);
 struct Struct_0205eac8;
@@ -774,7 +774,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
 
     SetCameraTargetObjectIndex_020a2770(camera, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState) == 0) {
-        func_0201206c(gameState, rand());
+        SetSharedRandomNumber_0201206c(gameState, rand());
         if (GetGameMode_0200fb9c((char*)gameState) != 5) {
             ClearFlagRange_0206dfe8(flagManager, 0x79e, 0x2bc);
         }
@@ -807,10 +807,10 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         gameResources->spriteY_3646_[1] = 8;
         gameResources->spriteDragState_3658_[1] = 0;
     }
-    func_02020554(gameResources->pSubScreenDisplay_36d0_);
+    InitSubScreenDisplay_02020554(gameResources->pSubScreenDisplay_36d0_);
     *(int*)(gameResources->pSubScreenDisplay_36d0_ + 0x5a4) |= 1;
     void* noticeQueue = GetNoticeQueue_020936f8();
-    func_020938f0(noticeQueue);
+    InitNoticeQueue_020938f0(noticeQueue);
     func_0206ebf4((char*)gameResources->unknown_44c4_);
     void* battleJoinTable = GetBattleJoinTable_0207d78c();
     ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
@@ -982,7 +982,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         DrawPutMapAwayButton_ov017_021a63d0(gameResources);
         LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(gameResources);
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);
-        func_02027438(gameResources->pSubScreenDisplay_36d0_);
+        UpdateMinimapBGScroll_02027438(gameResources->pSubScreenDisplay_36d0_);
 #if !defined(jpn)
         ScrollMapNamePlate_020275e4((Struct_020275e4*)gameResources->pSubScreenDisplay_36d0_);
 #endif

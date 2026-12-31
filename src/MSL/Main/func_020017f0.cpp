@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_020017bc(int arg0, int* arg1);
-extern "C" void func_020017c0(void* arg0);
+extern "C" void ResetStreamBuffer_020017c0(void* stream);
 
 struct Struct_020017f0 {
     unsigned int unknown_0_0_ : 12;
@@ -39,6 +39,6 @@ extern "C" ARM int func_020017f0(Struct_020017f0_2* arg0, int* arg1) {
         if (var2 != 0) return var2;
         arg0->writtenByteCount_18_ += arg0->bufferByteCount_28_;
     }
-    func_020017c0(arg0);
+    ResetStreamBuffer_020017c0(arg0);
     return 0;
 }

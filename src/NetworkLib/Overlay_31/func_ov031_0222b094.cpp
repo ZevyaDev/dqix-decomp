@@ -3,7 +3,7 @@
 extern "C" void ChooseCancelOnBPressOrLidClose_ov031_0222b168(void);
 extern "C" void func_ov031_0222b1a0(void);
 extern "C" void CancelAOSSIfChosen_ov031_0222b1a4(void);
-extern "C" int func_ov031_02226f68(void);
+extern "C" int TryAOSSSession_ov031_02226f68(void);
 extern "C" void* StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" int OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_0222b094(void) {
     ChooseCancelOnBPressOrLidClose_ov031_0222b168();
     func_ov031_0222b1a0();
     CancelAOSSIfChosen_ov031_0222b1a4();
-    int var0 = func_ov031_02226f68();
+    int var0 = TryAOSSSession_ov031_02226f68();
     if (var0 == 0) return;
     if (var0 == 1) goto state1;
     if (var0 == 2) goto state2;

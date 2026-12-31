@@ -3,7 +3,7 @@
 #include "Resource/StringList.h"
 
 struct Struct_020534ac;
-extern "C" void func_ov023_021db314(void* arg0, short* arg1, short* arg2);
+extern "C" void CollectItemPlaceNameIds_ov023_021db314(void* placeTable, short* placeNameIds, short* outPlaceNameCount);
 extern "C" void LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(void* panel);
 
 // USA: func_ov023_021e0a90
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov023_021e0a90(void* arg0) {
 
             short var3[12];
             short var4;
-            func_ov023_021db314((char*)arg0 + 0x6c, var3, &var4);
+            CollectItemPlaceNameIds_ov023_021db314((char*)arg0 + 0x6c, var3, &var4);
             ((StringList*)((char*)arg0 + 0x8c))->LoadSubsetFromMemory((SafeAllocator*)((char*)arg0 + 0x28), (void*)(var1), var2, (const short*)(var3), (unsigned short)var4);
         }
 

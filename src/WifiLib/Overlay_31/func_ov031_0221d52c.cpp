@@ -17,8 +17,8 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
         return arg0;
     }
     Struct_ov031_0221d3b0* var0 = &arg1->payload_c_;
-    Struct_ov031_0221d450* var1 = &arg1->unknown_24_;
-    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[1], &var0->messageId_10_) < 0) {
+    Struct_ov031_0221d450* var1 = &arg1->message_24_;
+    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->messageIds_0_[1], &var0->messageId_10_) < 0) {
         ++*arg2;
         return arg0;
     }
@@ -26,10 +26,10 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
         ++*arg2;
         return arg0;
     }
-    if (var1->unknown_0_ == 7) {
-        if (SwapBytes32_ov031_0221e610(var1->unknown_4_) == (unsigned int)-2)
+    if (var1->messageKind_0_ == 7) {
+        if (SwapBytes32_ov031_0221e610(var1->contents_4_) == (unsigned int)-2)
             SetAOSSSessionStatus_ov031_0221d060(20);
-        else if (SwapBytes32_ov031_0221e610(var1->unknown_4_) == (unsigned int)-3)
+        else if (SwapBytes32_ov031_0221e610(var1->contents_4_) == (unsigned int)-3)
             SetAOSSSessionStatus_ov031_0221d060(21);
         else
             SetAOSSSessionStatus_ov031_0221d060(24);

@@ -6,11 +6,11 @@ extern "C" int GetMessageWindow_020421a0();
 
 struct Struct_0204483c_2 {
     char unknown_0_[0x186c];
-    int unknown_186c_[4];
+    int waitTimers_186c_[4];
     char unknown_187c_[0x131];
-    signed char unknown_19ad_;
+    signed char waitWriteIndex_19ad_;
 };
-extern "C" void func_020457e8(struct Struct_0204483c_2* arg0, int arg1);
+extern "C" void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageWindow, int waitTime);
 
 struct Struct_020698ac { void* pOutput_0_; };
 
@@ -20,7 +20,7 @@ extern "C" ARM int func_020698ac(Struct_020698ac* arg0, int arg1) {
     unsigned short var1;
     void* var2;
     ParseTagNumbers_020696bc(arg1, &var0, 1);
-    func_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), var0);
+    QueueMessageWaitTime_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), var0);
     var2 = arg0->pOutput_0_;
     var1 = 0xff1e;
     memcpy(var2, &var1, 2);

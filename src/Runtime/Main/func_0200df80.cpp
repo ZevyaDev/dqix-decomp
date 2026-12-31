@@ -107,8 +107,8 @@ inline char* __DecodeAddress(char* arg0, void** arg1) {
 
 extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
 extern "C" char* ReadUnsignedVariableLengthInt_0200d9e4(char* encodedValue, unsigned long* decodedValue);
-extern "C" char* func_0200f1a0(Struct_0200df80* arg0, Struct_0200df80_2* arg1);
-extern "C" void func_0200f1fc(Struct_0200df80* arg0, Struct_0200df80_2* arg1);
+extern "C" char* RestoreCallerRegisters_0200f1a0(Struct_0200df80* unwindContext, Struct_0200df80_2* unwindInfo);
+extern "C" void SetUpFrameFromUnwindData_0200f1fc(Struct_0200df80* unwindContext, Struct_0200df80_2* unwindInfo);
 extern "C" void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200df80_2* unwindInfo);
 extern "C" void CallExceptionFailureHandler_0200efb8(void);
 
@@ -614,12 +614,12 @@ extern "C" ARM void UnwindStackToAction_0200df80(Struct_0200df80* unwindContext,
 
     while (true) {
         if (unwindInfo->pAction_8_ == 0) {
-            FindUnwindInfo_0200dad4(func_0200f1a0(unwindContext, unwindInfo), unwindInfo);
+            FindUnwindInfo_0200dad4(RestoreCallerRegisters_0200f1a0(unwindContext, unwindInfo), unwindInfo);
 
             if (!unwindInfo->pUnwindData_4_) {
                 CallExceptionFailureHandler_0200efb8();
             }
-            func_0200f1fc(unwindContext, unwindInfo);
+            SetUpFrameFromUnwindData_0200f1fc(unwindContext, unwindInfo);
 
             if (unwindInfo->pAction_8_ == 0) {
                 continue;

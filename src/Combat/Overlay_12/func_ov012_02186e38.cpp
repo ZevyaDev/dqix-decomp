@@ -63,7 +63,7 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov01
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
 extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
-extern "C" int func_ov023_021e6448(void* arg0);
+extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(void* profileMenu);
 #if defined(jpn)
 extern "C" void func_ov012_0218adac(void*, int, int);
 #else
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateProfileCountryWindow_ov012_02186e38(char* profileMenu)
 
 	*(unsigned char*)(profileMenu + Enum_ov012_02186e38_5024) = 1;
 	*(int*)(profileMenu + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + Enum_ov012_02186e38_172));
-	if (func_ov023_021e6448(profileMenu) != 0) {
+	if (ChangeProfileMenuPageByTouch_ov023_021e6448(profileMenu) != 0) {
 		*(int*)(profileMenu + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + Enum_ov012_02186e38_172));
 	}
 

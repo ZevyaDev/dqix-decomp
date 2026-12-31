@@ -3,7 +3,7 @@
 
 struct Struct_020b1d70;
 extern "C" ARM int GetBoundedStringLength_ov031_0223dd34(unsigned char* text, int lengthLimit);
-extern "C" void func_ov031_0223c8d4(Struct_020b1d70* arg0, int arg1, int arg2, int arg3, int arg4, unsigned short* arg5, int arg6);
+extern "C" void DrawFixedPitchText_ov031_0223c8d4(Struct_020b1d70* textLayer, int x, int y, int color, int cellWidth, unsigned short* text, int fontIndex);
 
 struct Struct_ov031_0222c45c {
     unsigned char unknown_0_[0x20];
@@ -37,12 +37,12 @@ extern "C" ARM void func_ov031_0222c45c(int arg0, int arg1) {
     for (var4 = 0; var4 < var3; var4++) {
         var0[var4] = gAccessPointListPage_ov031_02290c8c.pWork_4_->pAccessPoints_0_[arg0].unknown_0_[var4];
     }
-    func_ov031_0223c8d4(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_, 10, var2, 2, 10, var0, 1);
+    DrawFixedPitchText_ov031_0223c8d4(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_, 10, var2, 2, 10, var0, 1);
     if (var1 <= 0x10) return;
     VectorizedMemset(var0, 0, sizeof(var0));
     var1 -= 0x10;
     for (var4 = 0; var4 < var1; var4++) {
         var0[var4] = gAccessPointListPage_ov031_02290c8c.pWork_4_->pAccessPoints_0_[arg0].unknown_0_[var4 + 0x10];
     }
-    func_ov031_0223c8d4(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_, 10, var2 + 0xc, 2, 10, var0, 1);
+    DrawFixedPitchText_ov031_0223c8d4(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_, 10, var2 + 0xc, 2, 10, var0, 1);
 }

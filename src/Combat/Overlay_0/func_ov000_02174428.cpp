@@ -7,7 +7,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern int gSoundEffectManager_02108760;
 struct Struct_ov000_02174428;
-extern "C" void func_ov000_02171d90(struct Struct_ov000_02174428* arg0, int arg1);
+extern "C" void FindPanelItemData_ov000_02171d90(struct Struct_ov000_02174428* panel, int itemId);
 extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
 
 // USA: SetMemberPanelCommand_ov000_02174428
@@ -42,6 +42,6 @@ extern "C" ARM void SetMemberPanelCommand_ov000_02174428(void* battleUI, int mem
     *(short*)((char*)panel + 0x2c) = itemId;
     *((unsigned char*)panel + 0x2e) = (unsigned char)targetMemberIndex;
     *(unsigned short*)((char*)panel + 0x26) = actionId;
-    func_ov000_02171d90((struct Struct_ov000_02174428*)panel, itemId);
+    FindPanelItemData_ov000_02171d90((struct Struct_ov000_02174428*)panel, itemId);
     RefreshPartyMemberPanelCommandText_ov000_02170db0(panel);
 }

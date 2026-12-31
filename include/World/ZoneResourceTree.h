@@ -21,11 +21,11 @@ extern "C" void UpdateBMDJEntryTreeTransforms_0201310c(void *rootEntry);
 extern "C" int IsBattleSceneRunning_ov017_021b8b54(void *battleManager);
 
 struct Struct_020177d4_4 {
-    short unknown_0_;
+    short id_0_;
     short resourceId_2_;
     short parentId_4_;
     unsigned short visibilityFlags_6_;
-    Vector3i unknown_8_;
+    Vector3i position_8_;
     char unknown_14_[0xc];
 };
 
@@ -63,8 +63,8 @@ struct Struct_02015554 {
 
 struct Struct_020177d4_2 {
     Struct_02014a24_2 unknown_0_;
-    Struct_02015554 *unknown_44_;
-    Vector3i unknown_48_;
+    Struct_02015554 *pEntries_44_;
+    Vector3i positionOffset_48_;
 };
 
 extern "C" void *func_ov017_021b8478(void *battleManager);

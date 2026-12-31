@@ -19,7 +19,7 @@ extern "C" void DrawEquipMenuMemberStatus_ov023_021e3fc0(void* equipMenu);
 extern "C" void DrawEquipMenuShoulderButtons_ov023_021e4264(void* equipMenu);
 extern "C" void DrawEquipMenuSwitchMemberButton_ov023_021e4358(void* equipMenu);
 extern "C" void DrawEquipMenuBackButton_ov023_021e43f0(void* equipMenu);
-extern "C" void func_ov005_02154ef0(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuUI_ov005_02154ef0(Struct_ov005_02153954* equipMenuUI);
 
 // USA: func_ov023_021e3134
 extern "C" ARM void func_ov023_021e3134(Struct_ov023_021e3134* arg0) {
@@ -31,5 +31,5 @@ extern "C" ARM void func_ov023_021e3134(Struct_ov023_021e3134* arg0) {
     DrawEquipMenuBackButton_ov023_021e43f0(arg0);
     Struct_ov005_02153954* var0 = arg0->pEquipMenuUI_0_;
     if (var0 == NULL) return;
-    func_ov005_02154ef0(var0);
+    DrawEquipMenuUI_ov005_02154ef0(var0);
 }

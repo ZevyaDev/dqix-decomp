@@ -97,7 +97,7 @@ extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164 *, int
 extern "C" void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov003_02154af4_3 *);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void *, int, int);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
-extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
+extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void RemovePattyMember_02086a04(Party_02086a04 *, int);
 extern "C" int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02154af4_3 *, int);
@@ -200,7 +200,7 @@ extern "C" ARM void UpdateRecruitFriendMenu_ov003_02162f40(Struct_ov003_02154af4
         pattyMenu->state_4a3_  = 1;
         pattyMenu->step_4a4_ = 0;
     } else if (step == 5) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     } else if (step == 6) {
         int joinAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);
@@ -252,7 +252,7 @@ extern "C" ARM void UpdateRecruitFriendMenu_ov003_02162f40(Struct_ov003_02154af4
         }
         pattyMenu->step_4a4_ = 7;
     } else if (step == 100) {
-        func_ov003_021612c0(pattyMenu);
+        OpenPattyMenuYesNoWindow_ov003_021612c0(pattyMenu);
         pattyMenu->step_4a4_ = 101;
     } else if (step == 101) {
         int recruitAnswer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);

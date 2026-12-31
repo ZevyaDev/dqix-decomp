@@ -34,7 +34,7 @@ struct Struct_ov028_021d9208_2 {
 
 struct Struct_ov028_021d9208_3;
 extern "C" struct Struct_ov028_021d9208_2* func_ov028_021d99f8(Struct_ov028_021d9208_3*, unsigned int);
-extern "C" void func_ov028_021d8a40(void* arg0, unsigned int arg1);
+extern "C" void InitStaffRollTextWindow_ov028_021d8a40(void* textWindow, unsigned int characterData);
 extern "C" int func_020420e8(void* arg0, int arg1);
 #if defined(jpn)
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7);
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         }
 #endif
 
-        func_ov028_021d8a40(var15, (unsigned int)var2);
+        InitStaffRollTextWindow_ov028_021d8a40(var15, (unsigned int)var2);
 
         short var30 = var18->unknown_4_.unknown_0_0_;
         *(short*)((char*)var15 + 0xb4) = var30;

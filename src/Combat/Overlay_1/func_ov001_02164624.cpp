@@ -5,22 +5,22 @@ struct Struct_02059cfc_4;
 
 struct Struct_ov001_02164624 { int objectType_0_; char unknown_4_[8]; void* pObject_c_; };
 
-// USA: func_ov001_02164624
-extern "C" ARM int func_ov001_02164624(Struct_ov001_02164624* arg0, int arg1) {
-    if (arg1 < 0 || arg1 >= 0x20) return 0;
-    Struct_ov001_02164624* var0 = arg0 + arg1;
-    switch (var0->objectType_0_) {
+// USA: HasEventActorAnimationStopped_ov001_02164624
+extern "C" ARM int HasEventActorAnimationStopped_ov001_02164624(Struct_ov001_02164624* eventObjectSlots, int actorIndex) {
+    if (actorIndex < 0 || actorIndex >= 0x20) return 0;
+    Struct_ov001_02164624* slot = eventObjectSlots + actorIndex;
+    switch (slot->objectType_0_) {
         case 0: case 1: case 4: case 5: {
-            void* var1 = var0->pObject_c_;
-            if (var1 == NULL) return 0;
-            return ((Object3D*)((struct Struct_02059cfc_4*)var1))->HasAnimationStopped();
+            void* object = slot->pObject_c_;
+            if (object == NULL) return 0;
+            return ((Object3D*)((struct Struct_02059cfc_4*)object))->HasAnimationStopped();
         }
         case 6: {
-            void* var2 = var0->pObject_c_;
-            if (var2 == NULL) return 0;
-            void* var3 = *(void**)((char*)var2 + 0x18);
-            if (var3 == NULL) return 0;
-            return ((Object3D*)((struct Struct_02059cfc_4*)var3))->HasAnimationStopped();
+            void* npc = slot->pObject_c_;
+            if (npc == NULL) return 0;
+            void* modelObject = *(void**)((char*)npc + 0x18);
+            if (modelObject == NULL) return 0;
+            return ((Object3D*)((struct Struct_02059cfc_4*)modelObject))->HasAnimationStopped();
         }
         default:
             return 0;

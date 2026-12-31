@@ -3,8 +3,8 @@
 struct MessageWindow_02021b84;
 
 extern "C" void UpdateMessageWindow_02065990(MessageWindow_02021b84* window, int tickCount);
-extern "C" void func_02043040(MessageWindow_02021b84* arg0);
-extern "C" void func_020430b0(MessageWindow_02021b84* arg0);
+extern "C" void ResetMessageTextState_02043040(MessageWindow_02021b84* messageWindow);
+extern "C" void ResetMessageWindowState_020430b0(MessageWindow_02021b84* messageWindow);
 
 #if defined(jpn)
 extern "C" int func_02069430(void* arg0, unsigned short arg1);

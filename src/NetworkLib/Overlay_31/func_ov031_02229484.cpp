@@ -13,17 +13,17 @@ struct Struct_ov031_02229484 { unsigned long long userId_0_; unsigned long long 
 struct Struct_ov031_02290c5c_3 { unsigned char cursorIndex_0_; unsigned char isOptionChosen_1_; };
 extern Struct_ov031_02290c5c_3 gOptionsPage_ov031_02290c5c;
 
-// USA: func_ov031_02229484
-extern "C" ARM void func_ov031_02229484(void) {
-	int var0 = GetButtonBarChoice_ov031_02222e0c();
-	switch (var0) {
+// USA: HandleOptionsPageChoice_ov031_02229484
+extern "C" ARM void HandleOptionsPageChoice_ov031_02229484(void) {
+	int choice = GetButtonBarChoice_ov031_02222e0c();
+	switch (choice) {
 	case 0:
 		PlayWifiSetupSoundEffect_ov031_02236878(7);
 		break;
 	case 1: {
-		Struct_ov031_02229484 var1;
-		UnpackWifiCredentials_ov031_0221ae00(&var1);
-		if (gOptionsPage_ov031_02290c5c.cursorIndex_0_ != 0 && var1.userId_0_ == 0) {
+		Struct_ov031_02229484 credentials;
+		UnpackWifiCredentials_ov031_0221ae00(&credentials);
+		if (gOptionsPage_ov031_02290c5c.cursorIndex_0_ != 0 && credentials.userId_0_ == 0) {
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
 			OverwriteButtonBarChoice_ov031_02222e40(-1);
 			return;

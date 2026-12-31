@@ -108,7 +108,7 @@ extern "C" void IsDazzled_ov000_02156b20(GameObject*);
 #endif
 extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char*);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
-extern "C" void func_ov017_0219bcac(unsigned char arg0);
+extern "C" void SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char isQuestersRestLevelApplied);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4[];
@@ -520,7 +520,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                     fieldReloadTask[9] = 1;
                 }
                 SetBrightness(gameResources, -16, 0);
-                func_ov017_0219bcac(0);
+                SetZoneEntryToCurrentPlace_ov017_0219bcac(0);
             }
         }
     }

@@ -34,7 +34,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*,
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void*);
 extern "C" void func_ov012_0218a574(char*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
-extern "C" int func_ov023_021e6448(void*);
+extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(void*);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(void*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_0202ae18();
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(char* profileMe
     } else if (*(unsigned char*)(profileMenu + 0x1340) == 1) {
         *(unsigned char*)(profileMenu + 0x1368) = 1;
         *(int*)(profileMenu + 0x1444) = GetCursorIndex_0205d794((Struct_0205c570*)(profileMenu + 0x90));
-        if (func_ov023_021e6448(profileMenu))
+        if (ChangeProfileMenuPageByTouch_ov023_021e6448(profileMenu))
             *(int*)(profileMenu + 0x1444) = GetCursorIndex_0205d794((Struct_0205c570*)(profileMenu + 0x90));
         if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu)) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
@@ -173,7 +173,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* 
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02188640_6* menu);
 extern "C" void func_ov012_0218a574(char* arg0);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
-extern "C" int func_ov023_021e6448(Struct_ov012_02188640_6* arg0);
+extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(Struct_ov012_02188640_6* profileMenu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02188640_6* menu);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void func_0202ae18();
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(Struct_ov012_02
     {
         profileMenu->isCursorShown_13a0_ = 1;
         profileMenu->cursorIndices_13d8_[5] = GetCursorIndex_0205d794((Struct_0205c570*)profileMenu->windowManager_ac_);
-        if (func_ov023_021e6448(profileMenu))
+        if (ChangeProfileMenuPageByTouch_ov023_021e6448(profileMenu))
             profileMenu->cursorIndices_13d8_[5] = GetCursorIndex_0205d794((Struct_0205c570*)profileMenu->windowManager_ac_);
         if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu))
         {

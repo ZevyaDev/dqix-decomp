@@ -10,7 +10,7 @@
 #include "Graphics/BGLayer.h"
 
 struct TextWindowManager_0205d5d0;
-extern "C" void func_ov008_02187278(void* arg0, char* arg1, int arg2, void* arg3);
+extern "C" void AppendPlayTimeText_ov008_02187278(void* battleRecords, char* buffer, int playTimeIndex, void* clearRecords);
 extern "C" void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char* display);
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc*);
@@ -44,7 +44,7 @@ extern "C" ARM void CopyBattleRecordsToVRAM_ov008_02184968(struct Struct_ov008_0
 
     if (battleRecords->flags_b18_ & 0x800) {
         memset(battleRecords->pTextBuffer_b8_, 0, LOW_REGION(0x800, 0x960));
-        func_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 0, 0);
+        AppendPlayTimeText_ov008_02187278(battleRecords, battleRecords->pTextBuffer_b8_, 0, 0);
 #if defined(jpn)
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)battleRecords + 0x130), 1, (int)battleRecords->pTextBuffer_b8_, 1);
 #else

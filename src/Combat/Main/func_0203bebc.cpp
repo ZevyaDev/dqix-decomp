@@ -29,7 +29,7 @@ extern "C" void* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" int GetFontDefaultWidth_02042648(int font);
 extern "C" void LoadToSubObjVRAM(const void* data, unsigned int offset, unsigned int length);
-extern "C" int func_0205b36c(void* arg0, void* arg1, short arg2, int arg3, unsigned char arg4, unsigned char arg5);
+extern "C" int DrawCanvasGlyph_0205b36c(void* canvas, void* glyph, short x, int y, unsigned char colorOrFontSize, unsigned char fontOrColor);
 
 #if defined(jpn)
 #include "Resource/FontGlyphTable.h"
@@ -94,7 +94,7 @@ extern "C" ARM void func_0203bebc(void* arg0, void* arg1, void* arg2)
     var0->unknown_0_ = arg4;
     Struct_0203bebc* var1 = GetFontSetForFontSize_020429bc(10);
     if (var1 == NULL) return;
-    int var2 = var1->unknown_3_;
+    int var2 = var1->glyphHeight_3_;
     unsigned char var3[256];
     __clear(var3, 256);
     for (unsigned char var4 = 0; var4 < 3; ++var4) {
@@ -187,7 +187,7 @@ extern "C" ARM void func_0203bebc(void* arg0, void* arg1, void* arg2)
         struct Struct_0203bebc_4* var32 = (struct Struct_0203bebc_4*)GetFontGlyph_020425b4(var28, 0);
         if (var32 != 0) {
             var31 = var32->width_4_;
-            func_0205b36c(&var24, var32, (short)var25, 0, 0xf, 0);
+            DrawCanvasGlyph_0205b36c(&var24, var32, (short)var25, 0, 0xf, 0);
         }
         int var33 = var25 + GetFontKerning_020425e4(var26, var28, 0);
         var25 = var33 + (var31 + 1);

@@ -257,10 +257,10 @@ struct Struct_020a9eb8_4 {
 };
 
 struct Struct_020a9eb8_6 {
-    int chapter_0_;
-    int step_4_;
-    int subStep_8_;
-    int progress_c_;
+    int storyChapter_0_;
+    int storyStep_4_;
+    int storySubStep_8_;
+    int storyProgress_c_;
     Struct_020a99d0_3 flagManager_10_;
 };
 
@@ -624,10 +624,10 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             WriteSaveMemory_02075acc((char*)&scratchBuffer->storyData_2cac_ - fileOrigin + 0x1fb, flagManager->unknown_1eb_, sizeof(flagManager->unknown_1eb_), 0);
         } else {
             Struct_020a9eb8_6 story;
-            story.chapter_0_ = GetStoryChapter_0201079c((char*)gameState);
-            story.step_4_ = GetStoryStep_020107d0((char*)gameState);
-            story.subStep_8_ = GetStorySubStep_02010804((char*)gameState);
-            story.progress_c_ = GetStoryProgress_0201081c((char*)gameState);
+            story.storyChapter_0_ = GetStoryChapter_0201079c((char*)gameState);
+            story.storyStep_4_ = GetStoryStep_020107d0((char*)gameState);
+            story.storySubStep_8_ = GetStorySubStep_02010804((char*)gameState);
+            story.storyProgress_c_ = GetStoryProgress_0201081c((char*)gameState);
             func_020a99d0(&story.flagManager_10_, flagManager);
             WriteSaveMemory_02075acc((char*)&scratchBuffer->storyData_2cac_ - fileOrigin, &story, sizeof(story), 0);
         }
@@ -756,21 +756,21 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
         int i;
         int recordCount;
         Struct_020a95a4_8* party = static_cast<Struct_020a95a4_8*>(GetParty_02010828(GameState::GetInstance()));
-        Struct_020a9eb8_12 guestRecords;
-        memset(&guestRecords, 0, sizeof(guestRecords));
+        Struct_020a9eb8_12 heldItemRecords;
+        memset(&heldItemRecords, 0, sizeof(heldItemRecords));
         recordCount = 0;
         for (i = 0; i < party->pattyMemberCount_2c8c_; i++) {
             Struct_02087574_2* record = FindPattyMemberHeldItemRecord_02087574((Struct_02087574*)party, party->pattyMembers_f80_[i].unknown_0_0_);
             if (record != NULL) {
-                memcpy(&guestRecords.records_4_[recordCount], record, sizeof(Struct_02087574_2));
+                memcpy(&heldItemRecords.records_4_[recordCount], record, sizeof(Struct_02087574_2));
                 recordCount++;
             }
         }
         if (recordCount) {
-            guestRecords.hasRecords_0_ = 1;
-            guestRecords.recordCount_2_ = recordCount;
+            heldItemRecords.hasRecords_0_ = 1;
+            heldItemRecords.recordCount_2_ = recordCount;
         }
-        WriteSaveMemory_02075acc((char*)&scratchBuffer->unknown_6d4c_ - fileOrigin, &guestRecords, sizeof(guestRecords), 0);
+        WriteSaveMemory_02075acc((char*)&scratchBuffer->unknown_6d4c_ - fileOrigin, &heldItemRecords, sizeof(heldItemRecords), 0);
     }
 
     Struct_020a9eb8_14* saveBuffer = progress->saveBuffer_4_;

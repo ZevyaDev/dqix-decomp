@@ -10,7 +10,7 @@ extern "C" void* AllocateNetworkMemory_ov031_02211b54(void* allocationLabel, voi
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 extern "C" void func_020c9be0(void* arg0);
 extern "C" void* FreeNetworkMemory_ov031_02211b98(void* allocationLabel, void* block, int arg2);
-extern "C" int func_ov031_022167c8(void* arg0, void* arg1);
+extern "C" int CreateAndStartAccountRequest_ov031_022167c8(void* accountParameters, void* request);
 struct Struct_ov031_022125c8 {
     char unknown_0_[0x1c14];
     char inGameName_1c14_[0x34];
@@ -35,6 +35,6 @@ extern "C" ARM int StartAccountRequest_ov031_022125c8() {
     VectorizedInvertedMemcpy(data_ov031_02249a88, gAccountRequestWork_ov031_0224e5bc->gsbrcd_1c48_, 9);
     gAccountRequestWork_ov031_0224e5bc->pAllocate_1c54_ = AllocateNetworkMemory_ov031_02211b54;
     gAccountRequestWork_ov031_0224e5bc->pFree_1c58_ = FreeNetworkMemory_ov031_02211b98;
-    func_ov031_022167c8(gAccountRequestWork_ov031_0224e5bc->inGameName_1c14_, gAccountRequestWork_ov031_0224e5bc);
+    CreateAndStartAccountRequest_ov031_022167c8(gAccountRequestWork_ov031_0224e5bc->inGameName_1c14_, gAccountRequestWork_ov031_0224e5bc);
     return 1;
 }

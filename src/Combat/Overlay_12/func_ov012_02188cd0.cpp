@@ -93,8 +93,8 @@ extern "C" int BuildProfilePageText_ov012_0218ae74(Struct_ov012_02188cd0* profil
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02188cd0* menu);
 extern "C" void func_ov012_0218aabc(char* arg0);
-extern "C" void func_ov003_0215f41c(void* arg0, const char* arg1);
-extern "C" void func_ov012_0218ab34(Struct_ov012_02188cd0* arg0, char* arg1, int arg2);
+extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(void* keyboard, const char* character);
+extern "C" void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_02188cd0* profileMenu, char* textBuffer, int arg2);
 extern "C" int HitTestCursorWindowTouch_0205d97c(void* windowManager);
 extern "C" int UpdateKeyboard_ov003_0215f000(void* keyboard, int ticks);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -180,10 +180,10 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->font_1f_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isVerticalWrapEnabled_21_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isKeyRepeatEnabled_24_ = 1;
-        func_ov003_0215f41c(profileMenu->pKeyboard_0_, data_ov012_0218b303);
+        ResetKeyboardAndSelectKey_ov003_0215f41c(profileMenu->pKeyboard_0_, data_ov012_0218b303);
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isLButtonEnabled_22_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isBButtonDeleteEnabled_23_ = 0;
-        func_ov012_0218ab34(profileMenu, 0, 0);
+        DrawGreetingKeyboard_ov012_0218ab34(profileMenu, 0, 0);
         profileMenu->step_1370_++;
         return;
     }
@@ -207,7 +207,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
             case 8:
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
                 if (wasShiftOn != ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isShiftOn_20_)
-                    func_ov012_0218ab34(profileMenu, 0, 0);
+                    DrawGreetingKeyboard_ov012_0218ab34(profileMenu, 0, 0);
                 func_ov023_021e8270(profileMenu->playerInfoPanel_d28_);
                 return;
 
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
             case 7:
             case 11:
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-                func_ov012_0218ab34(profileMenu, 0, 0);
+                DrawGreetingKeyboard_ov012_0218ab34(profileMenu, 0, 0);
                 return;
 
             case 9:

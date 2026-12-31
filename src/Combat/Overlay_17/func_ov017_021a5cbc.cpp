@@ -114,11 +114,11 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
         }
         loader->RemoveTask((*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x128)));
         (*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x128)) = -1;
-        for (int i = 0; i < 7; ++i) ((OBJSpriteSet::Metatile*)(&reinterpret_cast<Sprite_02043368_2*>(gameResources->unknown_41c8)[i]))->Reset();
+        for (int i = 0; i < 7; ++i) ((OBJSpriteSet::Metatile*)(&reinterpret_cast<Metatile_02043368_2*>(gameResources->unknown_41c8)[i]))->Reset();
         ((OBJSpriteSet*)((char*)static_cast<Struct_02021578*>(gameResources->unknown_ptr_41c4)))->Reset();
         static_cast<Struct_02021578*>(gameResources->unknown_ptr_41c4)->isSubScreen_50_ = 0;
         Struct_02021578* spriteSet = static_cast<Struct_02021578*>(gameResources->unknown_ptr_41c4);
-        spriteSet->pMetatiles_40_ = reinterpret_cast<Sprite_02043368_2*>(gameResources->unknown_41c8);
+        spriteSet->pMetatiles_40_ = reinterpret_cast<Metatile_02043368_2*>(gameResources->unknown_41c8);
         spriteSet->metatileCount_4c_ = 7;
         #if defined(jpn)
         (*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b, 0);

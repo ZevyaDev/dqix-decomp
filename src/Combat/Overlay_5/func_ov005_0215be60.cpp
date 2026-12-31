@@ -14,7 +14,7 @@ struct Struct_ov005_02153954
 };
 
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(void* panel, int itemId);
-extern "C" void func_ov005_021562b8(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_02153954* equipMenuUI);
 extern "C" void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_02153954* equipMenuUI);
 
 // USA: func_ov005_0215be60
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov005_0215be60(Struct_ov005_02153954* arg0)
     if (g_touchInput.pressed_ || (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) ||
         g_touchInput.released_ != 0)
     {
-        func_ov005_021562b8(arg0);
+        UpdateEquipMenuTouchInput_ov005_021562b8(arg0);
         var0 = 1;
     }
     if (var0)

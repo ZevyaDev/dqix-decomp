@@ -20,18 +20,18 @@ struct Struct_02093b90_2 {
     unsigned char unknown_3cd_4_ : 4;
 };
 
-// USA: func_020941b0
-extern "C" ARM void func_020941b0(struct Struct_02093b90_2* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_340_ >= 0) {
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_340_));
-        arg0->loadTaskId_340_ = -1;
+// USA: RequestNoticeGraphicsReload_020941b0
+extern "C" ARM void RequestNoticeGraphicsReload_020941b0(struct Struct_02093b90_2* noticeQueue) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (noticeQueue->loadTaskId_340_ >= 0) {
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(noticeQueue->loadTaskId_340_));
+        noticeQueue->loadTaskId_340_ = -1;
     }
-    arg0->unknown_3c8_ &= ~0x7f;
-    arg0->unknown_3cd_0_ = 0;
+    noticeQueue->unknown_3c8_ &= ~0x7f;
+    noticeQueue->unknown_3cd_0_ = 0;
     #if defined(jpn)
-    ((unsigned char*)arg0)[0x13d] |= 8;
+    ((unsigned char*)noticeQueue)[0x13d] |= 8;
 #else
-    ((unsigned char*)arg0)[0x3cd] |= 8;
+    ((unsigned char*)noticeQueue)[0x3cd] |= 8;
 #endif
 }

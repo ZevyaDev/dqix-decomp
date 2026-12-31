@@ -70,7 +70,7 @@ extern "C" Struct_ov023_021ff9e0_15 data_ov023_021ff9e0;
 extern "C" const short data_ov023_021fd5a8[2] __attribute__((aligned(4)));
 
 extern "C" void InitTextWindow_0204c684(Struct_ov023_021e0f44_2* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" Struct_ov023_021e0f44_4* FindLayoutGroup_ov023_021db4e4(Struct_ov023_021e0f44* layout, int groupId);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
@@ -99,7 +99,7 @@ extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f
 {
     Struct_ov023_021e0f44_2 textWindow;
     InitTextWindow_0204c684(&textWindow);
-    if (!func_ov023_021ddc34(&textWindow, 0, 0, 0x1c, 3))
+    if (!PrepareItemInfoPanelTextWindow_ov023_021ddc34(&textWindow, 0, 0, 0x1c, 3))
         return;
     if (!(panel->flags_774_ & 0x400))
     {

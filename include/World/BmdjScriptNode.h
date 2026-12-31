@@ -46,9 +46,9 @@ struct BMDJEntry_02016874_2 {
 };
 
 struct Struct_02018b34 {
-    int pResourceEntries_0_;
-    int resourceCount_4_;
-    int resourceCapacity_8_;
+    int pResourceRecords_0_;
+    int resourceRecordCount_4_;
+    int resourceRecordCapacity_8_;
     int pRecords_c_;
     int entryCount_10_;
     int entryCapacity_14_;
@@ -77,7 +77,7 @@ struct GrottoTile_02013490 {
 extern "C" BMDJStruct_02013454* GetBMDJStructByIndex_020196fc(Zone3D* zone, int index);
 extern "C" void func_02013490(GrottoTile_02013490* arg0);
 extern "C" void func_02013454(BMDJStruct_02013454* arg0);
-extern "C" void func_0201f01c(Struct_02018b34* arg0);
+extern "C" void ResetBMDJData_0201f01c(Struct_02018b34* bmdjData);
 extern "C" void DrawGrottoStairs_0201aedc(Zone3D* zone);
 extern "C" TileFeaturePlacementData* func_0201e434(Struct_020134e0* arg0, const char* arg1);
 extern "C" TileFeaturePlacementData* func_02019f24(TileFeaturePlacementData* arg0, const TileFeaturePlacementData* arg1);

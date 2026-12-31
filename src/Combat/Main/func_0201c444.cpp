@@ -10,10 +10,10 @@ struct Struct_0201c444 {
     SafeAllocator* pAllocator_20_; // 0x20
 };
 
-// USA: func_0201c444
-extern "C" ARM void func_0201c444(struct Struct_0201c444* arg0, int arg1) {
-    arg0->pEntries_c_ = arg0->pAllocator_20_->Allocate(arg1 * 0x2c);
-    if (arg0->pEntries_c_ != NULL) {
-        arg0->entryCapacity_14_ = arg1;
+// USA: AllocateMapListRecords_0201c444
+extern "C" ARM void AllocateMapListRecords_0201c444(struct Struct_0201c444* mapList, int capacity) {
+    mapList->pEntries_c_ = mapList->pAllocator_20_->Allocate(capacity * 0x2c);
+    if (mapList->pEntries_c_ != NULL) {
+        mapList->entryCapacity_14_ = capacity;
     }
 }

@@ -9,7 +9,7 @@ struct Struct_ov024_021e8dc0 {
 	char unknown_0_[0x10];
 	struct Random* pBattle_10_;
 	char unknown_14_[0x78 - 0x14];
-	unsigned char unknown_78_;
+	unsigned char hasExtraAttack_78_;
 	unsigned char unknown_79_;
 	unsigned char isMultiHit_7a_;
 };
@@ -36,8 +36,8 @@ struct Struct_ov024_021e8dc0_3 {
 };
 
 struct Struct_ov024_021e8dc0_4 {
-	unsigned int unknown_0_0_ : 1;
-	unsigned int unknown_0_1_ : 1;
+	unsigned int isGroupAttack_0_0_ : 1;
+	unsigned int isAllEnemiesAttack_0_1_ : 1;
 	unsigned int unknown_0_2_ : 30;
 };
 
@@ -71,8 +71,8 @@ extern "C" ARM int RepeatTargetIndicesPerHit_ov024_021e8dc0(struct Struct_ov024_
 		if (actionData->actionId_4_0_ == 1) {
 			struct Struct_ov024_021e8dc0_4* attackScopeFlags = (struct Struct_ov024_021e8dc0_4*)(partyMember->pPartyMemberData_150_ + 0x2f4);
 			if (!attackScopeFlags) return hitCount;
-			if (!attackScopeFlags->unknown_0_1_ && !attackScopeFlags->unknown_0_0_ && RollExtraAttack_ov000_021564cc(actionRunner->pBattle_10_, actorIndex)) {
-				actionRunner->unknown_78_ = 1;
+			if (!attackScopeFlags->isAllEnemiesAttack_0_1_ && !attackScopeFlags->isGroupAttack_0_0_ && RollExtraAttack_ov000_021564cc(actionRunner->pBattle_10_, actorIndex)) {
+				actionRunner->hasExtraAttack_78_ = 1;
 				actionRunner->isMultiHit_7a_ = 1;
 				hitCount++;
 			}

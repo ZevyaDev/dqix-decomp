@@ -7,66 +7,66 @@ extern "C" unsigned short func_ov031_02239bd4(void);
 extern "C" int func_ov031_0223a288(int arg0);
 
 struct Struct_ov031_0223b0c0 {
-	unsigned short unknown_0_;
+	unsigned short messageType_0_;
 	unsigned short blockIndex_2_;
-	unsigned char unknown_4_[0x40];
+	unsigned char payload_4_[0x40];
 };
 
 struct Struct_ov031_0223b0c0_2 {
 	unsigned char unknown_0_[0x100];
-	unsigned char unknown_100_[2][0x44];
+	unsigned char receivedMessages_100_[2][0x44];
 	unsigned char unknown_188_[0x204 - 0x188];
-	int unknown_204_;
-	int unknown_208_[2];
+	int noReplyCount_204_;
+	int isMessageReceived_208_[2];
 	unsigned char unknown_210_[0xa90 - 0x210];
-	unsigned char unknown_a90_;
+	unsigned char transferState_a90_;
 	unsigned char unknown_a91_;
-	unsigned char unknown_a92_;
-	unsigned char unknown_a93_;
+	unsigned char languageCode_a92_;
+	unsigned char isChildReady_a93_;
 	unsigned char unknown_a94_[0xab0 - 0xa94];
 	Struct_ov031_0223b0c0* pOutgoingMessage_ab0_;
 };
 
 extern Struct_ov031_0223b0c0_2* gSettingsTransfer_ov031_02290d20;
 
-// USA: func_ov031_0223b0c0
-extern "C" ARM void func_ov031_0223b0c0(unsigned short arg0, unsigned short arg1, const void* arg2) {
-	if (gSettingsTransfer_ov031_02290d20->unknown_a93_ == 1) {
-		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_0_ = arg0;
-		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->blockIndex_2_ = arg1;
-		VectorizedInvertedMemcpy(arg2, gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_4_, 0x40);
+// USA: ExchangeSettingsTransferMessages_ov031_0223b0c0
+extern "C" ARM void ExchangeSettingsTransferMessages_ov031_0223b0c0(unsigned short messageType, unsigned short blockIndex, const void* settingsBlock) {
+	if (gSettingsTransfer_ov031_02290d20->isChildReady_a93_ == 1) {
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->messageType_0_ = messageType;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->blockIndex_2_ = blockIndex;
+		VectorizedInvertedMemcpy(settingsBlock, gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->payload_4_, 0x40);
 	} else {
-		gSettingsTransfer_ov031_02290d20->unknown_204_++;
-		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_0_ = 0xbc;
-		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_4_[0] = gSettingsTransfer_ov031_02290d20->unknown_a92_;
+		gSettingsTransfer_ov031_02290d20->noReplyCount_204_++;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->messageType_0_ = 0xbc;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->payload_4_[0] = gSettingsTransfer_ov031_02290d20->languageCode_a92_;
 	}
 
 	if (GetWirelessState_ov031_02239be8() != 5) {
 		return;
 	}
 	if (func_ov031_0223a2b0(gSettingsTransfer_ov031_02290d20) == 0) {
-		gSettingsTransfer_ov031_02290d20->unknown_204_ += 4;
+		gSettingsTransfer_ov031_02290d20->noReplyCount_204_ += 4;
 		return;
 	}
 
-	if (gSettingsTransfer_ov031_02290d20->unknown_a93_ == 0) {
-		gSettingsTransfer_ov031_02290d20->unknown_204_++;
+	if (gSettingsTransfer_ov031_02290d20->isChildReady_a93_ == 0) {
+		gSettingsTransfer_ov031_02290d20->noReplyCount_204_++;
 	} else {
-		gSettingsTransfer_ov031_02290d20->unknown_204_ = 0;
+		gSettingsTransfer_ov031_02290d20->noReplyCount_204_ = 0;
 		if (func_ov031_02239bd4() != 3) {
-			gSettingsTransfer_ov031_02290d20->unknown_a90_ = 0x1b;
+			gSettingsTransfer_ov031_02290d20->transferState_a90_ = 0x1b;
 			return;
 		}
 	}
 
-	unsigned short var0 = 0;
+	unsigned short consoleIndex = 0;
 	do {
-		int var1 = func_ov031_0223a288(var0);
-		if (var1 != 0) {
-			VectorizedInvertedMemcpy((const void*)var1, gSettingsTransfer_ov031_02290d20->unknown_100_[var0], 0x44);
-			gSettingsTransfer_ov031_02290d20->unknown_208_[var0] = 1;
+		int receivedMessage = func_ov031_0223a288(consoleIndex);
+		if (receivedMessage != 0) {
+			VectorizedInvertedMemcpy((const void*)receivedMessage, gSettingsTransfer_ov031_02290d20->receivedMessages_100_[consoleIndex], 0x44);
+			gSettingsTransfer_ov031_02290d20->isMessageReceived_208_[consoleIndex] = 1;
 		} else {
-			gSettingsTransfer_ov031_02290d20->unknown_208_[var0] = 0;
+			gSettingsTransfer_ov031_02290d20->isMessageReceived_208_[consoleIndex] = 0;
 		}
-	} while (++var0 < 2);
+	} while (++consoleIndex < 2);
 }

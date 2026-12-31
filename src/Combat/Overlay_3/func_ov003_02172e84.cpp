@@ -18,7 +18,7 @@ struct StringList_02072a68_2 {
     StringListEntry_02072a68 *unknown_0_;
     short capacity_4_;
 };
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 struct Struct_ov003_02172e84_8 {
     unsigned int unknown_0_0_ : 12;
@@ -74,7 +74,7 @@ struct Struct_ov003_02172e84_3 {
     char unknown_0_[0x228];
     void *pSpriteSet_228_;
     int pMetatiles_22c_;
-    SpriteAnimationList_0205a330 *pSpriteList_230_;
+    SpriteList_0205a330 *pSpriteList_230_;
     char unknown_234_[0x868 - 0x234];
     int isOpen_868_;
     int unknown_86c_;
@@ -85,7 +85,7 @@ struct Struct_ov003_02172e84_3 {
     char unknown1_0_[0x2d8];
     void *pSpriteSet_2d8_;
     int pMetatiles_2dc_;
-    SpriteAnimationList_0205a330 *pSpriteList_2e0_;
+    SpriteList_0205a330 *pSpriteList_2e0_;
     char unknown_2e4_[0x998 - 0x2e4];
     int isOpen_998_;
     int unknown_99c_;
@@ -138,7 +138,7 @@ struct Struct_ov003_02172e84_7 {
     unsigned char step_ea_;
     char unknown_eb_[0x134 - 0xeb];
     int pMetatiles_134_;
-    SpriteAnimationList_0205a330 *pSpriteList_138_;
+    SpriteList_0205a330 *pSpriteList_138_;
     char spriteSet_13c_[0x1cc - 0x13c];
     int pAllocator_1cc_;
     char unknown_1d0_[0x1dc - 0x1d0];
@@ -172,7 +172,7 @@ struct Struct_ov003_02172e84_7 {
     unsigned char step_ee_;
     char unknown_ef_[0x128 - 0xef];
     int pMetatiles_128_;
-    SpriteAnimationList_0205a330 *pSpriteList_12c_;
+    SpriteList_0205a330 *pSpriteList_12c_;
     char spriteSet_130_[0x1c0 - 0x130];
     int pAllocator_1c0_;
     char unknown_1c4_[0x1d0 - 0x1c4];
@@ -298,7 +298,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         var1->pMetatiles_22c_ = canvassingScreen->pMetatiles_134_;
         var1->pSpriteList_230_ = canvassingScreen->pSpriteList_138_;
         canvassingScreen->isFinishButtonPressed_0_ = 0;
-        SpriteAnimationList_0205a330 *var15 = var1->pSpriteList_230_;
+        SpriteList_0205a330 *var15 = var1->pSpriteList_230_;
         ((OBJSpriteSet::List*)(var15))->UpdateAll(var14->GetTickCount() >> 2);
         if (var1->messageState_870_ == 0) {
             var1->isOpen_868_ = 1;
@@ -427,7 +427,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         messageWindow->pMetatiles_2dc_ = canvassingScreen->pMetatiles_128_;
         messageWindow->pSpriteList_2e0_ = canvassingScreen->pSpriteList_12c_;
         canvassingScreen->isFinishButtonPressed_0_ = 0;
-        SpriteAnimationList_0205a330 *spriteList = messageWindow->pSpriteList_2e0_;
+        SpriteList_0205a330 *spriteList = messageWindow->pSpriteList_2e0_;
         ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount() >> 2);
         if (messageWindow->messageState_9a0_ == 0) {
             messageWindow->isOpen_998_ = 1;

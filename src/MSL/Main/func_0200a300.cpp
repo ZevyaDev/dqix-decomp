@@ -20,26 +20,26 @@ typedef struct Struct_020026b4_2 {
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
 extern "C" void RoundDecimal_0200966c(Struct_020026b4* decimal, int digitCount);
 
-// USA: func_0200a300
-extern "C" ARM void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2) {
-    short var0 = arg0->digitCount_2_;
-    int var1;
+// USA: ConvertDoubleToPrintableDecimal_0200a300
+extern "C" ARM void ConvertDoubleToPrintableDecimal_0200a300(const Struct_020026b4_2* decimalFormat, double value, Struct_020026b4* decimal) {
+    short digitCount = decimalFormat->digitCount_2_;
+    int i;
 
-    ConvertDoubleToDecimal_0200a180(arg2, arg1);
+    ConvertDoubleToDecimal_0200a180(decimal, value);
 
-    if (arg2->unknown_4_.unknown_1_[0] > 9)
+    if (decimal->unknown_4_.unknown_1_[0] > 9)
         return;
 
-    if (var0 > 32)
-        var0 = 32;
+    if (digitCount > 32)
+        digitCount = 32;
 
-    RoundDecimal_0200966c(arg2, var0);
+    RoundDecimal_0200966c(decimal, digitCount);
 
-    while (arg2->unknown_4_.unknown_0_ < var0)
-        arg2->unknown_4_.unknown_1_[arg2->unknown_4_.unknown_0_++] = 0;
+    while (decimal->unknown_4_.unknown_0_ < digitCount)
+        decimal->unknown_4_.unknown_1_[decimal->unknown_4_.unknown_0_++] = 0;
 
-    arg2->exponent_2_ -= arg2->unknown_4_.unknown_0_ - 1;
+    decimal->exponent_2_ -= decimal->unknown_4_.unknown_0_ - 1;
 
-    for (var1 = 0; var1 < arg2->unknown_4_.unknown_0_; var1++)
-        arg2->unknown_4_.unknown_1_[var1] += '0';
+    for (i = 0; i < decimal->unknown_4_.unknown_0_; i++)
+        decimal->unknown_4_.unknown_1_[i] += '0';
 }

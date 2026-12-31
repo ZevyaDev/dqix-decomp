@@ -33,8 +33,8 @@
 
 
 
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 struct QuestDisplay_0208b8c4;
 struct NPCSpriteCache_0203d028_6;
 struct PacEntry_02020cb8_4;
@@ -45,7 +45,7 @@ struct Struct_020213fc;
 struct Struct_ov001_021552a8_3 {
     char unknown_0_[0x3c];
     void* pSpriteList_3c_;
-    Sprite_02043368_2* pMetatiles_40_;
+    Metatile_02043368_2* pMetatiles_40_;
     char unknown_44_[8];
     unsigned short metatileCount_4c_;
     char unknown_4e_[2];
@@ -88,7 +88,7 @@ struct Struct_ov001_021552a8 {
     char unknown_138_[0x30];
     Struct_ov001_021552a8_3* pSpriteSet_168_;
     void* pSpriteList_16c_;
-    Sprite_02043368_2* pMetatiles_170_;
+    Metatile_02043368_2* pMetatiles_170_;
 };
 
 struct Struct_ov001_021552a8_2 {
@@ -132,7 +132,7 @@ extern const char data_ov001_021661d7[];
 extern const char data_ov001_021661dc[];
 #endif
 
-static inline void inline_ov001_021552a8(Struct_ov001_021552a8_3* arg0, Sprite_02043368_2* arg1, unsigned short arg2) {
+static inline void inline_ov001_021552a8(Struct_ov001_021552a8_3* arg0, Metatile_02043368_2* arg1, unsigned short arg2) {
     arg0->pMetatiles_40_ = arg1;
     arg0->metatileCount_4c_ = arg2;
 }
@@ -210,13 +210,13 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
     }
     if (eventTask->eventEntry_c_.flags_44_ & 0x200) {
         eventTask->eventAllocator_7c_.GetMaxPossibleAllocation();
-        eventTask->pMetatiles_170_ = (Sprite_02043368_2*)eventTask->eventAllocator_7c_.Allocate(0x230);
+        eventTask->pMetatiles_170_ = (Metatile_02043368_2*)eventTask->eventAllocator_7c_.Allocate(0x230);
         eventTask->pSpriteSet_168_ = (Struct_ov001_021552a8_3*)eventTask->eventAllocator_7c_.Allocate(0x54);
         eventTask->pSpriteList_16c_ = eventTask->eventAllocator_7c_.Allocate(8);
         for (int i = 0; i < 0xe; i++) {
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)((char*)eventTask->pMetatiles_170_ + i * 0x28)))->Reset();
+            ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)((char*)eventTask->pMetatiles_170_ + i * 0x28)))->Reset();
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)eventTask->pSpriteList_16c_))->Reset();
+        ((OBJSpriteSet::List*)((SpriteList_02043368*)eventTask->pSpriteList_16c_))->Reset();
         ((OBJSpriteSet*)((char*)eventTask->pSpriteSet_168_))->Reset();
         eventTask->pSpriteSet_168_->isSubScreen_50_ = 0;
         inline_ov001_021552a8(eventTask->pSpriteSet_168_, eventTask->pMetatiles_170_, 0xe);

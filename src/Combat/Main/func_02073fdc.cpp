@@ -18,22 +18,22 @@ struct Struct_02073fdc {
     unsigned int unknown_4_;
     Struct_02073fdc_2 monsters_8_[];
 };
-// USA: func_02073fdc
-extern "C" ARM int func_02073fdc(void* arg0) {
-    Struct_02073fdc* var0 = (Struct_02073fdc*)arg0;
-    int var1 = 0;
-    for (int var2 = 0; var2 < var0->monsterEntryCount_2_; ++var2) {
-        var1 += var0->monsters_8_[var2].weight_1_4_;
+// USA: PickEncounterMonster_02073fdc
+extern "C" ARM int PickEncounterMonster_02073fdc(void* encounterGroup) {
+    Struct_02073fdc* group = (Struct_02073fdc*)encounterGroup;
+    int totalWeight = 0;
+    for (int i = 0; i < group->monsterEntryCount_2_; ++i) {
+        totalWeight += group->monsters_8_[i].weight_1_4_;
     }
-    int var3 = func_02032370(var1);
-    int var4 = -1;
-    int var5 = 0;
-    for (int var6 = 0; var6 < var0->monsterEntryCount_2_; ++var6) {
-        var5 += var0->monsters_8_[var6].weight_1_4_;
-        if (var3 < var5) {
-            var4 = var0->monsters_8_[var6].monsterId_0_0_;
+    int roll = func_02032370(totalWeight);
+    int monsterId = -1;
+    int cumulativeWeight = 0;
+    for (int i = 0; i < group->monsterEntryCount_2_; ++i) {
+        cumulativeWeight += group->monsters_8_[i].weight_1_4_;
+        if (roll < cumulativeWeight) {
+            monsterId = group->monsters_8_[i].monsterId_0_0_;
             break;
         }
     }
-    return var4;
+    return monsterId;
 }

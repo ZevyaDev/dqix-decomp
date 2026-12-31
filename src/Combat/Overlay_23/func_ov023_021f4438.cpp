@@ -15,14 +15,14 @@ struct Struct_ov023_021f4438 {
 #else
     char unknown1_0_[0x5900];
 #endif
-    unsigned char unknown_5900_;
-    signed char unknown_5901_;
+    unsigned char dropCount_5900_;
+    signed char dropRecipientMask_5901_;
 #if defined(jpn)
     char unknown_5af2_[0x7014 - 0x5af2];
 #else
     char unknown_5902_[0x6e24 - 0x5902];
 #endif
-    int unknown_6e24_;
+    int isTreasureMapDropped_6e24_;
 };
 
 struct Struct_ov023_021f4438_2 {
@@ -32,26 +32,26 @@ struct Struct_ov023_021f4438_2 {
     unsigned char memberCount_f7c_;
 };
 
-// USA: func_ov023_021f4438
-extern "C" ARM int func_ov023_021f4438(Struct_ov023_021f4438* arg0) {
-    int var0 = 0;
-    if (arg0->unknown_5900_ != 0 || arg0->unknown_6e24_ != 0) {
-        GameState* var1 = GameState::GetInstance();
-        void* var2 = func_0202ae18();
-        var0 = 1;
-        if (IsLocalWirelessOn_0202b7d8((int*)var2)) {
-            Struct_ov023_021f4438_2* var3 = (Struct_ov023_021f4438_2*)GetParty_02010828(var1);
-            int var4 = 0;
-            int var5;
-            for (var5 = 0; var5 < var3->memberCount_f7c_; var5++) {
-                Struct_ov023_021f4438_2* var6 = (Struct_ov023_021f4438_2*)((char*)var3 + var5);
-                if (arg0->unknown_5901_ & (1 << var6->memberObjectIndex_f78_)) {
-                    var4 = 1;
+// USA: HasBattleLoot_ov023_021f4438
+extern "C" ARM int HasBattleLoot_ov023_021f4438(Struct_ov023_021f4438* battleScene) {
+    int hasLoot = 0;
+    if (battleScene->dropCount_5900_ != 0 || battleScene->isTreasureMapDropped_6e24_ != 0) {
+        GameState* gameState = GameState::GetInstance();
+        void* wireless = func_0202ae18();
+        hasLoot = 1;
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+            Struct_ov023_021f4438_2* party = (Struct_ov023_021f4438_2*)GetParty_02010828(gameState);
+            int hasDropRecipient = 0;
+            int i;
+            for (i = 0; i < party->memberCount_f7c_; i++) {
+                Struct_ov023_021f4438_2* memberEntry = (Struct_ov023_021f4438_2*)((char*)party + i);
+                if (battleScene->dropRecipientMask_5901_ & (1 << memberEntry->memberObjectIndex_f78_)) {
+                    hasDropRecipient = 1;
                     break;
                 }
             }
-            if (!var4) var0 = 0;
+            if (!hasDropRecipient) hasLoot = 0;
         }
     }
-    return var0;
+    return hasLoot;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov017_021c83a0(void);
-extern "C" void func_ov017_021c6378(void* arg0);
+extern "C" void SendEncounterEnemyGroups_ov017_021c6378(void* battle);
 extern "C" void SendEncounterMonsterKinds_ov017_021c66e8(char* battle);
 extern "C" void func_ov017_021ca2f8(unsigned char arg0);
 extern "C" void func_ov017_021ca3c4(void* arg0);
@@ -21,7 +21,7 @@ extern "C" void func_ov017_021cbbd0(unsigned char* arg0);
 // USA: SendBattleState_ov017_021cdf80
 extern "C" ARM void SendBattleState_ov017_021cdf80(char* battle, unsigned char isLateJoin) {
     func_ov017_021c83a0();
-    func_ov017_021c6378(battle);
+    SendEncounterEnemyGroups_ov017_021c6378(battle);
     SendEncounterMonsterKinds_ov017_021c66e8(battle);
     func_ov017_021ca2f8(isLateJoin);
     func_ov017_021ca3c4(battle + 0x1b0 + 0x8000);

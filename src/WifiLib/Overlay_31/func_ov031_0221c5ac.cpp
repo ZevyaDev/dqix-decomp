@@ -109,7 +109,7 @@ extern "C" void func_ov031_0221e6e0(int arg0, Struct_ov031_0221c5ac_6* arg1);
 extern "C" int func_ov031_0221e54c(int arg0, Struct_ov031_0221c5ac_6* arg1, void* arg2, void* arg3, Struct_ov031_0221c5ac_4* arg4);
 extern "C" int func_ov031_0221e538(int arg0, void* arg1, int arg2, int arg3, Struct_ov031_0221c5ac_3* arg4, int* arg5);
 extern "C" int SwapBytes16_ov031_0221e638(unsigned short value);
-extern "C" int func_ov031_0221d3b0(int arg0, Struct_ov031_0221c5ac_5* arg1, int* arg2, void* arg3, int arg4);
+extern "C" int ProcessAOSSReply_ov031_0221d3b0(int stage, Struct_ov031_0221c5ac_5* packet, int* messageFailureCount, void* messageIds, int socket);
 extern "C" int func_ov031_0221d06c(void);
 extern "C" int func_ov031_0221d078(Struct_ov031_0221c5ac* arg0);
 
@@ -438,7 +438,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         status = func_ov031_0221e538(data_ov031_0224b070.pSocket_0_, packet->payload_c_, 0x5dc, 0, &senderAddress, &senderAddressLength);
         packet->pSocket_0_ = data_ov031_0224b070.pSocket_0_;
         packet->length_4_ = SwapBytes16_ov031_0221e638(status);
-        nextStage = func_ov031_0221d3b0(stage, packet, &messageFailureCount, messageIds, data_ov031_0224b070.pSocket_0_);
+        nextStage = ProcessAOSSReply_ov031_0221d3b0(stage, packet, &messageFailureCount, messageIds, data_ov031_0224b070.pSocket_0_);
         if (nextStage == 100) {
             result = 0;
             goto end;

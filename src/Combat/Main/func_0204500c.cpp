@@ -105,11 +105,11 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         memset(window->unknown_14_, 0, 0x800);
         memset(window->pGlyphCodes_4c_, 0, 0x140);
         memset(window->unknown_1c_, 0, 0x140);
-        window->unknown_19bd_ = 1;
+        window->isMessageActive_19bd_ = 1;
         window->usedGlyphSlotCount_9b4_ = 14;
         for (int var4 = 14; var4 < 0x80; ++var4) {
             func_02041bbc(&window->glyphSlots_9b8_[var4]);
-            window->unknown_17b8_[var4] = 0;
+            window->glyphSlotUseCounts_17b8_[var4] = 0;
         }
         window->unknown_17eb_ = 1;
         window->unknown_1730_ = 0xc;
@@ -271,11 +271,11 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         memset(window->unknown_48_, 0, 0x960);
         memset(window->pGlyphCodes_4c_, 0, 0x280);
         memset(window->unknown_50_, 0, 0x280);
-        window->unknown_19bd_ = 1;
+        window->isMessageActive_19bd_ = 1;
         window->usedGlyphSlotCount_9b4_ = 0;
         for (int var20 = 0; var20 < 0x80; ++var20) {
             func_020416c0(&window->glyphSlots_9b8_[var20]);
-            window->unknown_17b8_[var20] = 0;
+            window->glyphSlotUseCounts_17b8_[var20] = 0;
         }
         window->unknown_19bb_ = 1;
         window->unknown_1860_ = 0xc;

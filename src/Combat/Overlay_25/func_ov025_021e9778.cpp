@@ -68,7 +68,7 @@ extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, floa
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1);
+extern "C" void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_9* bactResources, int isForced);
 extern "C" int func_ov025_021eb46c(Struct_ov025_021e9778* arg0);
 extern "C" int UpdateBACTEffectLoads_ov025_021eb204(Struct_ov025_021e9778_2* state);
 extern "C" void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e9778_3* bactResources);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
             return;
         }
         (*(unsigned short*)(stateBytes + 0x5ce)) = 0;
-        func_ov025_021eb6fc((Struct_ov025_021e9778_9*)state, 0);
+        PlayAttackSound_ov025_021eb6fc((Struct_ov025_021e9778_9*)state, 0);
     }
     if ((*(unsigned char*)(stateBytes + 0x839)) == 0) {
         return;

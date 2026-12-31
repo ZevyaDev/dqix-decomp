@@ -13,17 +13,17 @@ struct Struct_ov017_021cc4b8 {
 	unsigned char memberIndex_4_;
 	unsigned char recipientIndex_5_;
 	unsigned char unknown_6_[2];
-	int unknown_8_;
+	int requestedDetails_8_;
 	unsigned char unknown_c_[8];
 };
 
-// USA: func_ov017_021cc4b8
-extern "C" ARM void func_ov017_021cc4b8(unsigned char arg0, unsigned char arg1, int arg2) {
-	Struct_ov017_021cc4b8 var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 8;
-	var0.memberIndex_4_ = arg0;
-	var0.recipientIndex_5_ = arg1;
-	var0.unknown_8_ = arg2;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendMemberDetailsRequest_ov017_021cc4b8
+extern "C" ARM void SendMemberDetailsRequest_ov017_021cc4b8(unsigned char memberIndex, unsigned char recipientIndex, int requestedDetails) {
+	Struct_ov017_021cc4b8 packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 8;
+	packet.memberIndex_4_ = memberIndex;
+	packet.recipientIndex_5_ = recipientIndex;
+	packet.requestedDetails_8_ = requestedDetails;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

@@ -17,7 +17,7 @@ extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, i
 
 struct Struct_02023b5c {
     unsigned char unknown_0_[0x10];
-    Vector3i unknown_10_;
+    Vector3i position_10_;
 };
 
 #if defined(jpn)
@@ -33,37 +33,37 @@ struct Struct_02023b5c_2 {
     int pTreasureZones_77c_;
     unsigned char treasureMarkerCount_780_;
     unsigned char unknown_781_[3];
-    Struct_02023b5c unknown_784_[(0x9b4 - 0x784) / 0x1c];
+    Struct_02023b5c treasureMarkers_784_[(0x9b4 - 0x784) / 0x1c];
     int markerPulseTimeMs_9b4_;
     unsigned char unknown_9b8_[2];
     unsigned char isTreasureMarkerShown_9ba_;
 };
 
-// USA: func_02023b5c
-extern "C" ARM void func_02023b5c(void *arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5) {
-    Struct_02023b5c_2 *var0 = static_cast<Struct_02023b5c_2 *>(arg0);
+// USA: DrawMinimapTreasureMarkers_02023b5c
+extern "C" ARM void DrawMinimapTreasureMarkers_02023b5c(void *subScreenDisplay, int originMapX, int originMapY, int screenX, int screenY, unsigned char isSideView) {
+    Struct_02023b5c_2 *subScreenDisplayView = static_cast<Struct_02023b5c_2 *>(subScreenDisplay);
     GetZone3D_02012fe4();
-    if (!var0->pTreasureZones_77c_) return;
+    if (!subScreenDisplayView->pTreasureZones_77c_) return;
     if (IsLocalWirelessGuest_0202c540(func_0202ae18())) return;
-    var0->markerPulseTimeMs_9b4_ = (var0->markerPulseTimeMs_9b4_ + GameState::GetInstance()->GetEffectiveDeltaTime()) % 0x300;
-    int var1 = abs((var0->markerPulseTimeMs_9b4_ - 0x180) / 0x18) + 2;
-    if (var1 > 16) var1 = 16;
-    bool var2 = true;
-    unsigned char var3 = var0->treasureMarkerCount_780_;
-    for (int var4 = 0; var4 < var3; var4++) {
-        if (!UpdateTreasureMarkerLootLeft_02023a9c(static_cast<char *>(arg0), var4)) continue;
-        Vector3i var5;
-        var5 = var0->unknown_784_[var4].unknown_10_;
-        fix32_t var6 = var0->mapScale_38_;
-        int var7         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var5.x, var6)) / 4096.0f) - arg1;
-        int var8         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var5.z, var6)) / 4096.0f) - arg2;
-        if (arg5) {
-            var8 = -(static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var5.y, var6)) / 4096.0f) - arg2);
+    subScreenDisplayView->markerPulseTimeMs_9b4_ = (subScreenDisplayView->markerPulseTimeMs_9b4_ + GameState::GetInstance()->GetEffectiveDeltaTime()) % 0x300;
+    int blendWeight = abs((subScreenDisplayView->markerPulseTimeMs_9b4_ - 0x180) / 0x18) + 2;
+    if (blendWeight > 16) blendWeight = 16;
+    bool isSubScreen = true;
+    unsigned char markerCount = subScreenDisplayView->treasureMarkerCount_780_;
+    for (int i = 0; i < markerCount; i++) {
+        if (!UpdateTreasureMarkerLootLeft_02023a9c(static_cast<char *>(subScreenDisplay), i)) continue;
+        Vector3i markerPosition;
+        markerPosition = subScreenDisplayView->treasureMarkers_784_[i].position_10_;
+        fix32_t mapScale = subScreenDisplayView->mapScale_38_;
+        int markerX         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(markerPosition.x, mapScale)) / 4096.0f) - originMapX;
+        int markerY         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(markerPosition.z, mapScale)) / 4096.0f) - originMapY;
+        if (isSideView) {
+            markerY = -(static_cast<int>(static_cast<float>(FIX32_MULTIPLY(markerPosition.y, mapScale)) / 4096.0f) - originMapY);
         }
-        if (!var0->isTreasureMarkerShown_9ba_) continue;
-        ColorEffect_ConfigureAlphaBlend(var2 ? 0x04001050 : 0x04000050, 0, 3, var1, 16 - var1);
-        DrawMetatileAt_0202756c(arg0, (var7 + arg3) << 12, (var8 + arg4) << 12, 0x17,
-                                 static_cast<unsigned char>(var4 + 0x60), 1, 0xff, 0xff, 0x1000, 0x1000);
+        if (!subScreenDisplayView->isTreasureMarkerShown_9ba_) continue;
+        ColorEffect_ConfigureAlphaBlend(isSubScreen ? 0x04001050 : 0x04000050, 0, 3, blendWeight, 16 - blendWeight);
+        DrawMetatileAt_0202756c(subScreenDisplay, (markerX + screenX) << 12, (markerY + screenY) << 12, 0x17,
+                                 static_cast<unsigned char>(i + 0x60), 1, 0xff, 0xff, 0x1000, 0x1000);
     }
 }
 

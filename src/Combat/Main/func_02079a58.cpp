@@ -10,68 +10,68 @@ extern "C" int func_02079b94(struct Struct_02079a58_2* arg0);
 
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 
-// USA: func_02079a58
-extern "C" ARM int func_02079a58(Struct_02079a58* arg0, SafeAllocator* arg1, void* arg2,
-                                 Type_02079900 arg3,
-                                 void (*arg4)(Struct_02079a58*)
+// USA: LoadActionTable_02079a58
+extern "C" ARM int LoadActionTable_02079a58(Struct_02079a58* actionTable, SafeAllocator* allocator, void* fileData,
+                                 Type_02079900 entryCallback,
+                                 void (*tableCallback)(Struct_02079a58*)
 #if !defined(jpn)
-    , SafeAllocator* arg5
+    , SafeAllocator* stringsAllocator
 #endif
 ) {
 #if defined(jpn)
-    SafeAllocator* arg5 = arg1;
+    SafeAllocator* stringsAllocator = allocator;
 #endif
-    if (arg1 == NULL || arg2 == NULL) {
+    if (allocator == NULL || fileData == NULL) {
         return 0;
     }
 
 #if !defined(jpn)
-    if (arg5 == NULL) {
-        arg5 = arg1;
+    if (stringsAllocator == NULL) {
+        stringsAllocator = allocator;
     }
 #endif
 
-    memcpy(arg0, arg2, 4);
+    memcpy(actionTable, fileData, 4);
 
-    unsigned int var0 = (unsigned int)func_02079b94((struct Struct_02079a58_2*)arg0);
-    unsigned int var1 = arg0->stringsSize_1_4_;
+    unsigned int entriesSize = (unsigned int)func_02079b94((struct Struct_02079a58_2*)actionTable);
+    unsigned int stringsSize = actionTable->stringsSize_1_4_;
 
-    arg0->pEntries_4_ = (var0 != 0) ? arg1->Allocate(var0) : NULL;
-    arg0->pStrings_8_ = (var1 != 0) ? arg5->Allocate(var1) : NULL;
+    actionTable->pEntries_4_ = (entriesSize != 0) ? allocator->Allocate(entriesSize) : NULL;
+    actionTable->pStrings_8_ = (stringsSize != 0) ? stringsAllocator->Allocate(stringsSize) : NULL;
 
-    if (arg0->pEntries_4_ != NULL) {
-        memcpy(arg0->pEntries_4_, (unsigned char*)arg2 + 4, var0);
+    if (actionTable->pEntries_4_ != NULL) {
+        memcpy(actionTable->pEntries_4_, (unsigned char*)fileData + 4, entriesSize);
     }
 
-    if (arg0->pStrings_8_ != NULL) {
-        memcpy(arg0->pStrings_8_,
-               (unsigned char*)arg2 + (func_02079b94((struct Struct_02079a58_2*)arg0) + 4),
-               var1);
+    if (actionTable->pStrings_8_ != NULL) {
+        memcpy(actionTable->pStrings_8_,
+               (unsigned char*)fileData + (func_02079b94((struct Struct_02079a58_2*)actionTable) + 4),
+               stringsSize);
     }
 
-    int var2;
-    void* var3;
-    int var4;
-    if (arg3 != NULL && (var3 = arg0->pEntries_4_) != NULL) {
-        var4 = (int)arg0->entryCount_0_0_;
-        if (var4 != 0 && arg3 != NULL) {
-            var2 = 0;
-            while (var2 < var4) {
-                arg3(arg0, (Struct_02079808*)var3);
-                var2++;
+    int i;
+    void* entry;
+    int entryCount;
+    if (entryCallback != NULL && (entry = actionTable->pEntries_4_) != NULL) {
+        entryCount = (int)actionTable->entryCount_0_0_;
+        if (entryCount != 0 && entryCallback != NULL) {
+            i = 0;
+            while (i < entryCount) {
+                entryCallback(actionTable, (Struct_02079808*)entry);
+                i++;
                 #if defined(jpn)
-                var3 = (void*)((unsigned char*)var3 + 0x34);
+                entry = (void*)((unsigned char*)entry + 0x34);
 #else
-                var3 = (void*)((unsigned char*)var3 + 0x3c);
+                entry = (void*)((unsigned char*)entry + 0x3c);
 #endif
             }
         }
     }
 
-    if (arg4 != NULL) {
-        arg4(arg0);
+    if (tableCallback != NULL) {
+        tableCallback(actionTable);
     }
 
-    arg0->unknown_3_7_ = 1;
+    actionTable->isResolved_3_7_ = 1;
     return 1;
 }

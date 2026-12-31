@@ -8,7 +8,7 @@ extern "C" void RunDQVCDownload_ov031_02244050(void*);
 extern "C" void RunAdventureLogUpload_ov031_02244660(void*);
 extern "C" void func_ov031_02244e44(void*);
 extern "C" void RunAccessPointConnection_ov031_02244ad0(void*);
-extern "C" int func_ov031_022119d0(int*, int*);
+extern "C" int GetNetworkError_ov031_022119d0(int*, int*);
 extern "C" void func_ov031_02245548(void*);
 
 struct Struct_02243b34 {
@@ -40,7 +40,7 @@ extern "C" ARM void UpdateWirelessSession_ov031_02243b34(Struct_02243b34* wirele
 	}
 	if (wirelessSession->isUploadActive_3d0_ == 0 && wirelessSession->isErrorCodeSet_399_ == 0) {
 		int networkErrorCode, networkErrorCategory;
-		func_ov031_022119d0(&networkErrorCode, &networkErrorCategory);
+		GetNetworkError_ov031_022119d0(&networkErrorCode, &networkErrorCategory);
 		wirelessSession->errorCode_394_ = -networkErrorCode;
 	}
 	func_ov031_02245548(wirelessSession);

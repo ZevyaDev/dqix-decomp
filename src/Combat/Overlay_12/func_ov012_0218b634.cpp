@@ -20,8 +20,8 @@ extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
 
-// JPN: func_ov012_0218b634
-extern "C" ARM void func_ov012_0218b634(Struct_ov012_0218b634* arg0, char* arg1) {
+// JPN: DrawGreetingKeyboard_ov012_0218ab34
+extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* arg0, char* arg1) {
     char var1[3];
     char var0[3];
     const char* var3;

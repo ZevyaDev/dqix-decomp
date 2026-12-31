@@ -107,11 +107,11 @@ extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bd
         if (actionTables == NULL) {
             return -1;
         }
-        Struct_ov000_0217bdf4* action = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)actionTables, gVocationCoupDeGraceActionIds_ov000_02183658[vocation]);
-        if (action == NULL) {
+        Struct_ov000_0217bdf4* actionData = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)actionTables, gVocationCoupDeGraceActionIds_ov000_02183658[vocation]);
+        if (actionData == NULL) {
             return -1;
         }
-        panel->actionId_26_ = action->id_4_0_;
+        panel->actionId_26_ = actionData->id_4_0_;
         func_ov000_021718a4(panel);
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x16);
         return panel->windowStack_10_[panel->windowStackTop_18_];

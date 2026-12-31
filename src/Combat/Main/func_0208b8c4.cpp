@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 
 struct Struct_020e8cd0 {
     unsigned int blockSizes_0_[5];
@@ -25,7 +25,7 @@ extern "C" ARM void AllocateQuestDisplay_0208b8c4(struct QuestDisplay_0208b8c4* 
     display->pMetatiles_b4_ = allocator->Allocate(0x78);
 
     for (i = 0; i < 3; i++) {
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)display->pMetatiles_b4_ + i * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)display->pMetatiles_b4_ + i * 0x28)))->Reset();
     }
 
     unsigned char isQuestList = display->isQuestList_df_;

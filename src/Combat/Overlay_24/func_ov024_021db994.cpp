@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02087954;
-extern "C" int func_02087954(struct Struct_02087954* arg0, int arg1);
+extern "C" int CanChangeAgilityBuff_02087954(struct Struct_02087954* stats, int isLowering);
 extern "C" int ChangeAgilityBuff_020879a8(struct Struct_02087954* stats, int stages);
 void UpdateCombatantAgility(int a, int id);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -23,7 +23,7 @@ struct Struct_ov024_021db994_2 {
 struct Struct_ov024_021db994_3 { char unknown_0_[0x30]; short stages_30_; };
 
 extern "C" int SelectAgilityBuffMessage_ov024_021e96e4(struct Struct_ov024_021db994_2* actionRunner, int targetIndex,
-    struct Struct_ov024_021db994_3* action, int isLowering, signed char buff,
+    struct Struct_ov024_021db994_3* actionData, int isLowering, signed char buff,
     int isAgilityChanged, unsigned char isHit);
 
 // USA: ApplyAgilityBuffEffect_ov024_021db994
@@ -38,7 +38,7 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
     if (var4 > 2) var4 = 2;
     if (var4 < 0) var3 = 1;
     if (arg6 != 0) {
-        if (!func_02087954((struct Struct_02087954*)var0->currentStats_, (unsigned char)var3)) {
+        if (!CanChangeAgilityBuff_02087954((struct Struct_02087954*)var0->currentStats_, (unsigned char)var3)) {
             arg0->unknown_75_ = 0;
         } else {
             var2 = ChangeAgilityBuff_020879a8((struct Struct_02087954*)var0->currentStats_, (signed char)var4);

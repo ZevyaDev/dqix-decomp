@@ -61,7 +61,7 @@ extern "C" unsigned char IsMainScreenOnBottom_020938cc();
 extern "C" void SetOAMUploadEnabled_0203be58(char*, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
-extern "C" void func_020941b0(Struct_02093b90_2*);
+extern "C" void RequestNoticeGraphicsReload_020941b0(Struct_02093b90_2*);
 extern "C" int LoadWirelessSignalSprites_020941f8(Struct_02093b90_2*);
 extern "C" int LoadNoticeText_020943dc(Struct_02093b90_2*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
@@ -85,18 +85,18 @@ extern "C" ARM void UpdateNoticeQueue_02093b90(Struct_02093b90_2* noticeQueue, i
     SetOAMUploadEnabled_0203be58(oamManager, IsMainScreenOnBottom_020938cc(), 1);
     GlobalFlags_02012de8* globalFlags = func_020d6c00();
     if (func_02046708(globalFlags, 0x20)) {
-        func_020941b0(noticeQueue);
+        RequestNoticeGraphicsReload_020941b0(noticeQueue);
         return;
     }
     if (!noticeQueue->isRunning_3c9_0_) return;
     unsigned char isMainScreenOnBottom = IsMainScreenOnBottom_020938cc();
     if (noticeQueue->isSubScreen_3c8_7_ != isMainScreenOnBottom) {
-        func_020941b0(noticeQueue);
+        RequestNoticeGraphicsReload_020941b0(noticeQueue);
         noticeQueue->isSubScreen_3c8_7_ = isMainScreenOnBottom;
         return;
     }
     if (IsBrightnessOutsideValidRange(GetGameResources(), true)) {
-        func_020941b0(noticeQueue);
+        RequestNoticeGraphicsReload_020941b0(noticeQueue);
         return;
     }
     if (LoadWirelessSignalSprites_020941f8(noticeQueue)) return;

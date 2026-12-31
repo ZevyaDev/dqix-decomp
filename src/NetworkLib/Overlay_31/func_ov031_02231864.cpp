@@ -3,7 +3,7 @@
 extern "C" int GetSimpleStartProgress_ov031_02227bc8(void);
 extern unsigned char gIsSimpleStartSettingsReceived_ov031_02290cb0;
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
-extern "C" void func_ov031_02227c84(void);
+extern "C" void SaveSimpleStartSettings_ov031_02227c84(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02231724(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov031_02231864(void) {
 	case 3:
 		gIsSimpleStartSettingsReceived_ov031_02290cb0 = 1;
 		StopWifiSetupSoundEffect_ov031_022368e0();
-		func_ov031_02227c84();
+		SaveSimpleStartSettings_ov031_02227c84();
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02231724);
 		break;
 	case 4:

@@ -14,7 +14,7 @@ extern "C" ARM int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1) {
     if (arg0 <= -1) {
         goto fail;
     }
-    if (!func_02074114(&var0, arg0)) {
+    if (!LoadScriptedBattle_02074114(&var0, arg0)) {
         goto fail;
     }
     for (int var1 = 0; var1 < 3; var1++) {

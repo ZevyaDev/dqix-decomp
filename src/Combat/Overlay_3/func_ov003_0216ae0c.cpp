@@ -21,8 +21,8 @@ struct TextWindowManager_0205cfd4;
 extern "C" ARM void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 struct BGLayer_02020cb8;
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 
 struct Struct_ov003_0216ae0c {
     char unknown_0_[Enum_ov003_0216ae0c_4708];
@@ -58,7 +58,7 @@ extern "C" ARM void AllocateInnReceptionBuffers_ov003_0216ae0c(void* receptionAd
     reception->pSpriteList_1268_ = reception->pAllocator_12d0_->Allocate(8);
 
     for (int i = 0; i < 0xf; i++) {
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)reception->pMetatiles_1264_ + i * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)reception->pMetatiles_1264_ + i * 0x28)))->Reset();
     }
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)reception->pSpriteList_1268_))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)reception->pSpriteList_1268_))->Reset();
 }

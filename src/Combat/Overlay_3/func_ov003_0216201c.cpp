@@ -77,7 +77,7 @@ extern "C" int func_0206dfb0(int, unsigned char *, int);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char *, int);
 extern "C" void LearnSkillEntry_02083acc(unsigned char *, int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
-extern "C" void func_ov017_021ccfd0(int);
+extern "C" void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int);
 
 // USA: UpdatePartyPlanningMenu_ov003_0216201c
 extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4_3 *pattyMenu) {
@@ -202,7 +202,7 @@ extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4
                             LearnSkillEntry_02083acc(firstMemberData, 0x11e);
                         }
                         QueuePartyMemberStatusPacket_ov017_021c9e00(0, 0, 0, 0);
-                        func_ov017_021ccfd0(0);
+                        QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(0);
                     } else {
                         pattyMenu->messageId_484_ = 0x44;
                     }
@@ -219,7 +219,7 @@ extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4
                     LearnSkillEntry_02083acc(firstMemberData, 0x11e);
                 }
                 QueuePartyMemberStatusPacket_ov017_021c9e00(0, 0, 0, 0);
-                func_ov017_021ccfd0(0);
+                QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(0);
             } else {
                 pattyMenu->messageId_484_ = 0x44;
             }

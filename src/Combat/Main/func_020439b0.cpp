@@ -218,9 +218,9 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         FreeVRAMStagingMemory((const void*)(*(TextWindow_020439b0_6**)(window + Enum_020439b0_52))->pCharacterData_8_);
 
         if (messageWindow->isOpen_998_ == 0) {
-            func_02043040((MessageWindow_02021b84*)window);
+            ResetMessageTextState_02043040((MessageWindow_02021b84*)window);
             CloseMessageWindow_02043124(window);
-            func_020430b0((MessageWindow_02021b84*)window);
+            ResetMessageWindowState_020430b0((MessageWindow_02021b84*)window);
         }
     }
 
@@ -247,7 +247,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             Struct_0204166c* glyphEntry;
             int i;
             for (i = 0; i < 0x80; i++) {
-                if (messageWindow->unknown_17b8_[i] != 0) {
+                if (messageWindow->glyphSlotUseCounts_17b8_[i] != 0) {
                     glyphEntry = &messageWindow->glyphSlots_9b8_[i];
                     if (glyphEntry->isUploadPending_16_0_) {
                         if (messageWindow->isDrawnOnBG_19cc_ != 0 || (

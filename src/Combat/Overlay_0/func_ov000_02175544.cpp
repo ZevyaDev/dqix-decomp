@@ -25,9 +25,9 @@ struct SpriteAnimation_0205a254_2 {
     char unknown_16_[0x18 - 0x16];
 };
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a330;
 
 
 // USA: func_ov000_02175544
@@ -49,12 +49,12 @@ extern "C" ARM void func_ov000_02175544(unsigned char* arg0) {
     var1 += var0->unknown_bc_;
     var2 += var0->unknown_be_;
 
-    SpriteAnimationList_0205a254* var3 = *(SpriteAnimationList_0205a254**)(arg0 + 0x174);
+    SpriteList_0205a254* var3 = *(SpriteList_0205a254**)(arg0 + 0x174);
     ((OBJSpriteSet::List*)(var3))->PlaySpriteAnimation(0);
     SpriteAnimation_0205a254_2* var4 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var3))->GetSprite(0));
     if (var4 != NULL) var4->unknown_15_ |= 8;
 
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var3))->UpdateAll(*(int*)(arg0 + 0x94c));
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)var3))->UpdateAll(*(int*)(arg0 + 0x94c));
 
     var4 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var3))->GetSprite(0));
     if (var4 != NULL) {

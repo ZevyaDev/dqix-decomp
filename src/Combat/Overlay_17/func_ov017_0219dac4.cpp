@@ -31,7 +31,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_02053ed0(void* arg0);
+extern "C" int GetPartyMemberFieldAbsence_02053ed0(void* member);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, int isOwnParty, signed char memberIndex);
@@ -60,7 +60,7 @@ extern "C" ARM void MoveMemberToZone_ov017_0219dac4(unsigned char* gameResources
         zoneId = 6401;
     }
 
-    if (member->battleStartZoneId_15c_ != -1 && func_02053ed0(member) != 3) {
+    if (member->battleStartZoneId_15c_ != -1 && GetPartyMemberFieldAbsence_02053ed0(member) != 3) {
         member->battleStartZoneId_15c_ = zoneId;
         for (int i = 0; i < 4; i++) {
             Struct_ov017_0219dac4* battleCompanion = (Struct_ov017_0219dac4*)GetCompanionByIndex_0200ff58(gameState, i);

@@ -113,7 +113,7 @@ void func_ov014_021884cc(Struct_ov014_02186bc8* arg0);
 void func_ov014_0218854c(Struct_ov014_02186bc8* arg0);
 void func_ov014_021885bc(Struct_ov014_02186bc8* arg0);
 Struct_ov014_02184f78* func_ov014_021873a0(Struct_ov014_02186bc8* arg0);
-void func_ov014_02184f78(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3);
+void StartMonsterPageLoad_ov014_02184f78(Struct_ov014_02186bc8* monsterPage, Struct_ov014_02184f78* monsterListItem, Struct_020a95a4_5* monsterListEntry, bool isNewMonster);
 bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
 bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* defeatedMonsterList);
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
         defeatedMonsterList->pMonsterListItem_48_ = NULL;
         defeatedMonsterList->pPreviousMonsterListItem_4c_ = NULL;
         Struct_ov014_02184f78* firstMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
-        func_ov014_02184f78(defeatedMonsterList, firstMonsterListItem, inline_ov014_02188010(defeatedMonsterList, firstMonsterListItem), true);
+        StartMonsterPageLoad_ov014_02184f78(defeatedMonsterList, firstMonsterListItem, inline_ov014_02188010(defeatedMonsterList, firstMonsterListItem), true);
         defeatedMonsterList->isFirstMonsterLoading_82_3_ = true;
     }
     else if (defeatedMonsterList->stateStep_17b_ == 1)

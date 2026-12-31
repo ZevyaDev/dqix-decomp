@@ -37,16 +37,16 @@ static inline int inline_ov000_02169850(int arg0) {
 }
 
 // USA: ApplyDazzleStatus_ov024_021e43e0
-extern "C" ARM unsigned long long ApplyDazzleStatus_ov024_021e43e0(struct Struct_ov024_021e43e0* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e43e0_2* action, int amount) {
+extern "C" ARM unsigned long long ApplyDazzleStatus_ov024_021e43e0(struct Struct_ov024_021e43e0* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e43e0_2* actionData, int amount) {
 	if (amount <= 0) return 0;
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	int roll = NextRandomMax((struct Random*)actionRunner->pBattle_10_, 100);
 	float hitChance;
 	if (inline_ov000_02169850(attackerIndex)) {
-		hitChance = action->minHitChance_14_7_;
+		hitChance = actionData->minHitChance_14_7_;
 	} else {
-		hitChance = action->enemyHitChance_14_0_;
+		hitChance = actionData->enemyHitChance_14_0_;
 	}
 	struct Struct_ov024_021e43e0_3* stats = (struct Struct_ov024_021e43e0_3*)target->currentStats_;
 	float chance = hitChance * (stats->dazzleSusceptibility_46_ / 100.0f);
@@ -54,7 +54,7 @@ extern "C" ARM unsigned long long ApplyDazzleStatus_ov024_021e43e0(struct Struct
 	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
 	resultFlags.unknown_0_ = 0;
 	resultFlags.unknown_4_ = 0;
-	int dazzleType = action->dazzleType_32_;
+	int dazzleType = actionData->dazzleType_32_;
 	if (CanBeDazzled_02088840((unsigned char*)target->currentStats_) && roll < chance) {
 		messageId = SelectDazzleMessage_ov024_021e9198(actionRunner, targetIndex, dazzleType, 1);
 		if (!messageId) messageId = 0xf5;

@@ -30,7 +30,7 @@ extern "C" void* GetParty_02010828(GameState*);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
 extern "C" Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" int func_ov000_0218155c(void*);
+extern "C" int CountWeaponTypeMenuRows_ov000_0218155c(void*);
 extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int,int,int,TextWindowManager_0205d81c*);
 extern "C" void ResetCallToArms_02092aa4(CallToArms_02092aa4*, int);
 extern "C" void func_02092a74(SafeAllocator*,SafeAllocator*);
@@ -100,7 +100,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
             }
             {Struct_ov000_021735d0_2* selectedPanel=GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)battleUI);
             OpenPanelMenu_ov000_02176634(battleUI,selectedPanel,battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_],panelCount,enemyTargetCount);}
-            UpdateTextWindowPageNumberShown_ov000_0217a9d0(6,func_ov000_0218155c(battleUI),4,(TextWindowManager_0205d81c*)battleUI->windowManager_188_);
+            UpdateTextWindowPageNumberShown_ov000_0217a9d0(6,CountWeaponTypeMenuRows_ov000_0218155c(battleUI),4,(TextWindowManager_0205d81c*)battleUI->windowManager_188_);
             break;
         case 2:
             battleUI->unknown_79_=lineUpMemberCount;

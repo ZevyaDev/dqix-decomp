@@ -19,7 +19,7 @@ extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
 extern "C" int GetMessageWindow_020421a0(void);
 
-struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int pText_4_; unsigned int unknown_8_; };
+struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int pText_4_; unsigned int pNext_8_; };
 struct AccoladeTable_020a15bc { struct AccoladeEntry_020a15bc_2* pEntries_0_; unsigned short unknown_4_; unsigned short count_6_; };
 extern "C" struct AccoladeEntry_020a15bc_2* FindAccolade_020a15bc(struct AccoladeTable_020a15bc* table, int accoladeId);
 

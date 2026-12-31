@@ -24,8 +24,8 @@ extern "C" short FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" unsigned short GetRepeatedKey_ov006_021599ac(void** keyRepeat);
-extern "C" int func_ov006_02153a78(void* arg0, int arg1);
-extern "C" void func_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" int HasRecipeIngredientsForQuantity_ov006_02153a78(void* recipeBook, int quantity);
+extern "C" void ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu);
 
 // USA: func_ov006_021599c0
@@ -68,20 +68,20 @@ extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg
     if (var4 != 0) {
         int var7 = arg0->quantity_38b_;
         arg0->quantity_38b_ = var4;
-        while (!func_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
+        while (!HasRecipeIngredientsForQuantity_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
             arg0->quantity_38b_--;
         if (var7 < arg0->quantity_38b_)
             arg0->isQuantityRaised_430_ = 1;
         if (arg0->quantity_38b_ < var7)
             arg0->isQuantityLowered_431_ = 1;
-        func_ov006_0215f9e8(arg0);
+        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(arg0);
         UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
         return 1;
     }
     if (var2 != 0) {
         int var8 = arg0->quantity_38b_;
         arg0->quantity_38b_ = var8 + var2;
-        if (!func_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
+        if (!HasRecipeIngredientsForQuantity_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
             arg0->quantity_38b_--;
         if (arg0->quantity_38b_ == 0)
             arg0->quantity_38b_ = 1;
@@ -91,7 +91,7 @@ extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg
             arg0->isQuantityRaised_430_ = 1;
         if (arg0->quantity_38b_ < var8)
             arg0->isQuantityLowered_431_ = 1;
-        func_ov006_0215f9e8(arg0);
+        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(arg0);
         UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
         return 1;
     }

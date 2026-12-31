@@ -16,30 +16,30 @@ struct Struct_0203d028_16 {
     unsigned char* pGameObject_1c_;
 };
 
-// USA: func_0204085c
-extern "C" ARM void func_0204085c(struct Struct_0203d028_16* arg0, int arg1, int arg2, int arg3) {
-    struct Struct_0203cda8* var0;
-    unsigned char* var1;
-    var0 = arg0->pSprite_14_;
-    if (var0 != NULL) {
-        *(int*)((char*)var0 + 0x10) = arg1;
-        *(int*)((char*)var0 + 0x14) = arg2;
-        *(int*)((char*)var0 + 0x18) = arg3;
-        SetSpriteFacingInstantly_0203cda8(arg0->pSprite_14_, arg2);
+// USA: SetNPCRotation_0204085c
+extern "C" ARM void SetNPCRotation_0204085c(struct Struct_0203d028_16* npc, int x, int y, int z) {
+    struct Struct_0203cda8* sprite;
+    unsigned char* object;
+    sprite = npc->pSprite_14_;
+    if (sprite != NULL) {
+        *(int*)((char*)sprite + 0x10) = x;
+        *(int*)((char*)sprite + 0x14) = y;
+        *(int*)((char*)sprite + 0x18) = z;
+        SetSpriteFacingInstantly_0203cda8(npc->pSprite_14_, y);
         return;
     }
-    var1 = arg0->pModelObject_18_;
-    if (var1 != NULL) {
-        SetObject3DRotation_0203db34(var1, arg1, arg2, arg3);
-        var1 = arg0->pModelObject_18_;
-        *(int*)(var1 + 0xb0) = arg2;
+    object = npc->pModelObject_18_;
+    if (object != NULL) {
+        SetObject3DRotation_0203db34(object, x, y, z);
+        object = npc->pModelObject_18_;
+        *(int*)(object + 0xb0) = y;
         return;
     }
-    var1 = arg0->pGameObject_1c_;
-    if (var1 == NULL) {
+    object = npc->pGameObject_1c_;
+    if (object == NULL) {
         return;
     }
-    SetObject3DRotation_0203db34(var1, arg1, arg2, arg3);
-    var1 = arg0->pGameObject_1c_;
-    *(int*)(var1 + Enum_0204085c_724) = arg2;
+    SetObject3DRotation_0203db34(object, x, y, z);
+    object = npc->pGameObject_1c_;
+    *(int*)(object + Enum_0204085c_724) = y;
 }

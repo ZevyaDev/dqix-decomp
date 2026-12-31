@@ -22,9 +22,9 @@ struct Struct_ov004_021707e8_4 {
 };
 
 struct Struct_ov004_02161c18 {
-    short unknown_0_[7];
+    short skillEntryIds_0_[7];
     unsigned char unknown_e_[7];
-    unsigned char unknown_15_;
+    unsigned char entryCount_15_;
 };
 
 struct Struct_ov004_02170b90_3 {
@@ -53,7 +53,7 @@ public:
     virtual void inline_ov004_02161c18_45(int arg0);
 
     unsigned char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -76,136 +76,136 @@ extern short data_ov004_02170818[];
 extern unsigned char data_ov004_02170814[];
 #endif
 
-// JPN: func_ov004_02161c18 (021624fc)
-// USA: func_ov004_02161c18
-extern "C" ARM int func_ov004_02161c18(void* arg0) {
-    int var0;
-    int var1;
-    void* var2;
-    int var3;
-    int var4;
-    int var5;
+// JPN: ShowSkillSetAbilities_ov004_02161c18 (021624fc)
+// USA: ShowSkillSetAbilities_ov004_02161c18
+extern "C" ARM int ShowSkillSetAbilities_ov004_02161c18(void* menu) {
+    int titleColorIndex;
+    int i;
+    void* objectList;
+    int isGreyedOut;
+    int column;
+    int j;
     int var6;
-    int var7;
-    int var8;
-    Struct_ov004_02161c18_2* var9;
-    int var10;
-    int var11;
-    int var12;
-    unsigned char var13[2];
-    struct Struct_ov004_02170b90_3* var14;
-    struct Struct_ov004_02161c18* var15;
+    int colorIndex;
+    int entryIndex;
+    Struct_ov004_02161c18_2* object;
+    int isAnySkillSetShown;
+    int skill;
+    int displayOrderIndex;
+    unsigned char isColumnEnabled[2];
+    struct Struct_ov004_02170b90_3* skillList;
+    struct Struct_ov004_02161c18* skillSet;
 
     data_ov004_021707e8.categoryEntryId_7_ = 0x66;
-    var3 = 0;
-    var2 = GetMenuObjectList_ov011_021849c8(arg0);
+    isGreyedOut = 0;
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
     if (data_ov004_021707e8.pageCount_6_ == 0) {
-        var9 = FindMenuObject_ov004_0215e47c(arg0, 3);
-        if (var9 != 0) var9->unknown_c_ &= ~4;
+        object = FindMenuObject_ov004_0215e47c(menu, 3);
+        if (object != 0) object->flags_c_ &= ~4;
     } else {
-        var9 = FindMenuObject_ov004_0215e47c(arg0, 3);
-        if (var9 != 0) var9->unknown_c_ |= 4;
+        object = FindMenuObject_ov004_0215e47c(menu, 3);
+        if (object != 0) object->flags_c_ |= 4;
     }
 
     if (data_ov004_02170b90.pageCount_23f_ != 0) {
-        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x3a);
-        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x11e);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x3a);
-        for (var5 = 0; var5 < 3; var5++) {
-            var9 = FindMenuObjectById_ov023_021f6880(var2, var5 + 0x65);
-            if (var9 != 0) var9->unknown_c_ &= ~8;
+        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x3a);
+        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x11e);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x3a);
+        for (j = 0; j < 3; j++) {
+            object = FindMenuObjectById_ov023_021f6880(objectList, j + 0x65);
+            if (object != 0) object->flags_c_ &= ~8;
         }
     #if !defined(jpn)
-    CenterMenuTextLabel_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
+    CenterMenuTextLabel_ov004_0215e574(menu, 0xc, 0xff, 0, 0);
 #endif
 
-        var14 = &data_ov004_02170b90;
-        if (var14->pageCount_23f_ <= 1) var14->nextDisplayOrderIndex_23c_ = 0;
-        var12 = var14->nextDisplayOrderIndex_23c_;
-        if (var12 >= 26) var12 = 0;
-        var4 = 0;
-        __clear(var13, 2);
-        var10 = 0;
-        for (var6 = var12; var6 < 26; var6++) {
-            var11 = gSkillSetDisplayOrder_ov004_0216fe90[var6];
-            var15 = &var14->skillSets_0_[var11 - 1];
-            if (!var15->unknown_15_) continue;
+        skillList = &data_ov004_02170b90;
+        if (skillList->pageCount_23f_ <= 1) skillList->nextDisplayOrderIndex_23c_ = 0;
+        displayOrderIndex = skillList->nextDisplayOrderIndex_23c_;
+        if (displayOrderIndex >= 26) displayOrderIndex = 0;
+        column = 0;
+        __clear(isColumnEnabled, 2);
+        isAnySkillSetShown = 0;
+        for (var6 = displayOrderIndex; var6 < 26; var6++) {
+            skill = gSkillSetDisplayOrder_ov004_0216fe90[var6];
+            skillSet = &skillList->skillSets_0_[skill - 1];
+            if (!skillSet->entryCount_15_) continue;
             {
-                int var16;
-                int var17;
-                SetMenuTextLabelStringId_ov004_0215e49c(arg0, var4 + 0xd, var6 + 0x19f);
+                int memberIndex;
+                int firstEntryLabelId;
+                SetMenuTextLabelStringId_ov004_0215e49c(menu, column + 0xd, var6 + 0x19f);
 #if !defined(jpn)
-                if (var4 == 0) {
-                    CenterMenuTextLabel_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0, 0);
+                if (column == 0) {
+                    CenterMenuTextLabel_ov004_0215e574(menu, column + 0xd, 0x80, 0, 0);
                 } else {
-                    CenterMenuTextLabel_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0x80, 0);
+                    CenterMenuTextLabel_ov004_0215e574(menu, column + 0xd, 0x80, 0x80, 0);
                 }
 #endif
-                var9 = FindMenuObjectById_ov023_021f6880(var2, var4 + 0xd);
-                if (var9 == 0) continue;
-                var16 = data_ov004_021707e8.memberIndex_1c_;
+                object = FindMenuObjectById_ov023_021f6880(objectList, column + 0xd);
+                if (object == 0) continue;
+                memberIndex = data_ov004_021707e8.memberIndex_1c_;
 #if defined(jpn)
-                if (var11 != data_ov004_021710a8[var16] && var11 <= 0xe) var7 = 3;
-                else var7 = 0xf;
-                if (var11 == 0xd && data_ov004_02171090[var16] == 1) var7 = 0xf;
+                if (skill != data_ov004_021710a8[memberIndex] && skill <= 0xe) colorIndex = 3;
+                else colorIndex = 0xf;
+                if (skill == 0xd && data_ov004_02171090[memberIndex] == 1) colorIndex = 0xf;
 #else
-                if (var11 != data_ov004_02170818[var16] && var11 <= 0xe) var7 = 3;
-                else var7 = 0xf;
-                if (var11 == 0xd && data_ov004_02170814[var16] == 1) var7 = 0xf;
+                if (skill != data_ov004_02170818[memberIndex] && skill <= 0xe) colorIndex = 3;
+                else colorIndex = 0xf;
+                if (skill == 0xd && data_ov004_02170814[memberIndex] == 1) colorIndex = 0xf;
 #endif
-                var9->inline_ov004_02161c18_45(var7);
-                if (var7 == 0xf) var13[var4] = 1;
+                object->inline_ov004_02161c18_45(colorIndex);
+                if (colorIndex == 0xf) isColumnEnabled[column] = 1;
 
-                for (var8 = 0; var8 < 7; var8++) {
-                    int var18 = var15->unknown_0_[var8];
-                    if (var18 < 0) break;
-                    var17 = 0xf;
-                    if (var4 == 1) var17 = 0x16;
-                    SetMenuTextLabelStringId_ov004_0215e49c(arg0, var17 + var8, var18);
-                    var9 = FindMenuObjectById_ov023_021f6880(var2, var17 + var8);
-                    if (var9 != 0 && func_ov023_021f6f10(var9) == 8) var9->inline_ov004_02161c18_45(var7);
+                for (entryIndex = 0; entryIndex < 7; entryIndex++) {
+                    int skillEntryId = skillSet->skillEntryIds_0_[entryIndex];
+                    if (skillEntryId < 0) break;
+                    firstEntryLabelId = 0xf;
+                    if (column == 1) firstEntryLabelId = 0x16;
+                    SetMenuTextLabelStringId_ov004_0215e49c(menu, firstEntryLabelId + entryIndex, skillEntryId);
+                    object = FindMenuObjectById_ov023_021f6880(objectList, firstEntryLabelId + entryIndex);
+                    if (object != 0 && func_ov023_021f6f10(object) == 8) object->inline_ov004_02161c18_45(colorIndex);
                 }
             }
-            var12 = var6 + 1;
-            var10 = 1;
-            if (++var4 == 2) break;
+            displayOrderIndex = var6 + 1;
+            isAnySkillSetShown = 1;
+            if (++column == 2) break;
         }
-        if (var10) {
-            int var19 = 0;
-            for (; var12 < 26; var12++) {
-                if (var14->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var12] - 1].unknown_15_) {
-                    var19 = 1;
+        if (isAnySkillSetShown) {
+            int hasMoreSkillSets = 0;
+            for (; displayOrderIndex < 26; displayOrderIndex++) {
+                if (skillList->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[displayOrderIndex] - 1].entryCount_15_) {
+                    hasMoreSkillSets = 1;
                     break;
                 }
             }
-            if (!var19) var12 = 26;
-            var14->nextDisplayOrderIndex_23c_ = var12;
+            if (!hasMoreSkillSets) displayOrderIndex = 26;
+            skillList->nextDisplayOrderIndex_23c_ = displayOrderIndex;
         }
-        if (var13[0] == 0 && var13[1] == 0) var3 = 1;
+        if (isColumnEnabled[0] == 0 && isColumnEnabled[1] == 0) isGreyedOut = 1;
     } else {
-        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x3a);
-        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x11e);
-        for (var5 = 0; var5 < 3; var5++) {
-            var9 = FindMenuObjectById_ov023_021f6880(var2, var5 + 0x65);
-            if (var9 != 0) var9->unknown_c_ |= 8;
+        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x3a);
+        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x11e);
+        for (j = 0; j < 3; j++) {
+            object = FindMenuObjectById_ov023_021f6880(objectList, j + 0x65);
+            if (object != 0) object->flags_c_ |= 8;
         }
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x1e2);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x1e3);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x1e2);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x1e3);
 #if !defined(jpn)
-        CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
-        CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(menu, 0x31, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(menu, 0x32, 0xff, 0, 0);
 #endif
     }
 
-    var0 = 0xf;
-    if (var3) var0 = 3;
-    var9 = FindMenuObjectById_ov023_021f6880(var2, 0xc);
-    if (var9 != 0 && func_ov023_021f6f10(var9) == 8) var9->inline_ov004_02161c18_45(var0);
-    for (var1 = 0; var1 < 4; var1++) {
-        var9 = FindMenuObjectById_ov023_021f6880(var2, var1 + 0x64);
-        if (var9 != 0 && func_ov023_021f6f10(var9) == 0x13) var9->inline_ov004_02161c18_45(var0);
+    titleColorIndex = 0xf;
+    if (isGreyedOut) titleColorIndex = 3;
+    object = FindMenuObjectById_ov023_021f6880(objectList, 0xc);
+    if (object != 0 && func_ov023_021f6f10(object) == 8) object->inline_ov004_02161c18_45(titleColorIndex);
+    for (i = 0; i < 4; i++) {
+        object = FindMenuObjectById_ov023_021f6880(objectList, i + 0x64);
+        if (object != 0 && func_ov023_021f6f10(object) == 0x13) object->inline_ov004_02161c18_45(titleColorIndex);
     }
-    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, var3);
+    SetAttributesPageNumbers_ov004_0215f6f4(menu, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, isGreyedOut);
     return 0;
 }

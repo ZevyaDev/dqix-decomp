@@ -63,7 +63,7 @@ func_ov012_0218a844 kind:function(arm,size=0x18c) addr:0x0218b2f0
 OpenProfileSpeechStyleWindow_ov012_0218a974 kind:function(arm,size=0x74) addr:0x0218b47c
 BuildProfileSpeechStyleText_ov012_0218a9ec kind:function(arm,size=0xd0) addr:0x0218b4f0
 func_ov012_0218aabc kind:function(arm,size=0x74) addr:0x0218b5c0
-func_ov012_0218b634 kind:function(arm,size=0x56c) addr:0x0218b634
+DrawGreetingKeyboard_ov012_0218ab34 kind:function(arm,size=0x56c) addr:0x0218b634
 func_ov012_0218bba0 kind:function(arm,size=0x14c) addr:0x0218bba0
 data_ov012_0218bcec kind:data(any) addr:0x0218bcec
 data_ov012_0218bcef kind:data(any) addr:0x0218bcef

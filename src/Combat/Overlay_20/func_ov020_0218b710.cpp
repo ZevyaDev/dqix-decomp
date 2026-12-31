@@ -177,7 +177,7 @@ struct Struct_ov020_0218b710_5 {
     short nextY_35a_;
     short nextTextX_35c_;
     short nextTextY_35e_;
-    short nextGlyphWidth_360_;
+    short nextCharacterAdvance_360_;
     short nextLineHeight_362_;
     char unknown_364_[0x365 - 0x364];
     unsigned char nextWindowId_365_;
@@ -324,7 +324,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         scene->nextTextY_35e_ = 0;
         scene->nextWidth_354_ = 0x20;
         scene->nextHeight_356_ = 0x18;
-        scene->nextGlyphWidth_360_ = 0xa;
+        scene->nextCharacterAdvance_360_ = 0xa;
         scene->nextLineHeight_362_ = 0xd;
         scene->unknown_369_ = 0;
         scene->unknown_36a_ = 1;

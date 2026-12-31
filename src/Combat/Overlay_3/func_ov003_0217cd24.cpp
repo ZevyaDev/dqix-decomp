@@ -18,8 +18,8 @@ struct TextWindowManager_0205cfd4;
 extern "C" ARM void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 struct BGLayer_02020cb8;
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-struct Sprite_02043368_2;
-struct SpriteAnimationList_02043368;
+struct Metatile_02043368_2;
+struct SpriteList_02043368;
 
 struct Struct_ov003_0217cd24 {
     char unknown_0_[Enum_ov003_0217cd24_52];
@@ -57,9 +57,9 @@ extern "C" ARM void func_ov003_0217cd24(void* arg0, SafeAllocator* arg1) {
     var0->pSpriteList_38_ = var0->pAllocator_a0_->Allocate(8);
 
     for (int var3 = 0; var3 < 7; var3++) {
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)var0->pMetatiles_34_ + var3 * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)var0->pMetatiles_34_ + var3 * 0x28)))->Reset();
     }
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)var0->pSpriteList_38_))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)var0->pSpriteList_38_))->Reset();
 
     void* var4 = var0->pAllocator_a0_->Allocate(0x800);
     var0->stringAllocator_a4_.CreateTypeA(var4, 0x800);

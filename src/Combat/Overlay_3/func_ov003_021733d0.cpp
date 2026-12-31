@@ -22,7 +22,7 @@ enum { Enum_ov003_021733d0_236 = 0xec };
 struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
 extern "C" int GetZone3D_02012fe4(void);
-extern "C" void func_02098630(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void AddGuestRecord_02098630(void* questersRest, void* guest, int isNewGuest, int isUpdatingLevel);
 
 int IsMainBrightnessTransitionActive(GameResources*);
 extern "C" void ClearKeptGuestNumbers_ov003_0216fb6c(char* guestRecords);
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov003_021733d0(unsigned char* arg0) {
         ClearKeptGuestNumbers_ov003_0216fb6c((char*)var1 + Enum_ov003_021733d0_2112);
         for (int var2 = 0; var2 < arg0[Enum_ov003_021733d0_213]; var2++) {
             void* var3 = (char*)*(int*)(arg0 + Enum_ov003_021733d0_208) + Enum_ov003_021733d0_1120 + (unsigned char)var2 * 0xe8;
-            func_02098630((char*)var1 + Enum_ov003_021733d0_2112, var3, 1, 0);
+            AddGuestRecord_02098630((char*)var1 + Enum_ov003_021733d0_2112, var3, 1, 0);
         }
         ClearKeptGuestNumbers_ov003_0216fb6c((char*)var1 + Enum_ov003_021733d0_2112);
     }

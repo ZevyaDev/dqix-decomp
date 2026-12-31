@@ -12,7 +12,7 @@ extern "C" int GetMessageWindow_020421a0();
 
 extern "C" int func_ov023_021fad20(const void* arg0, const char* arg1, const void** arg2, unsigned int* arg3);
 
-struct SpriteAnimationList_02043368;
+struct SpriteList_02043368;
 
 struct Struct_ov023_021f6d14_2 { unsigned int startOffset_0_; int unknown_4_; void* pPrevious_8_; void* pNext_c_; };
 struct Struct_ov023_021f6d14;
@@ -49,7 +49,7 @@ extern "C" ARM void LoadMenuObjectSpriteSet_ov023_021fab48(void* object, void* m
     if (func_ov023_021fad20(archive, gNANRExtension_ov023_021fec53, &file, &fileSize) != 0) {
         void* spriteList = ((SafeAllocator*)((char*)heap + 4))->Allocate(8);
         if (spriteList != 0) {
-            ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)spriteList))->Reset();
+            ((OBJSpriteSet::List*)((struct SpriteList_02043368*)spriteList))->Reset();
             *(void**)((char*)object + Enum_ov023_021fab48_96) = spriteList;
             ((OBJSpriteSet*)((char*)object + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)file), (int)fileSize, (SafeAllocator*)((char*)heap + 4));
         }

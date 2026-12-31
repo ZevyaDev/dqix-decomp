@@ -12,42 +12,42 @@ struct Struct_0200f1fc {
     int pStackPointer_14_;
     int pFrame_18_;
     char unknown_1c_[0x38 - 0x1c];
-    int unknown_38_;
+    int savedRegister7_38_;
     char unknown_3c_[0x48 - 0x3c];
-    int unknown_48_;
+    int savedRegister11_48_;
     char unknown_4c_[0x60 - 0x4c];
     int frameSize_60_;
     int stackPointerOffset_64_;
-    unsigned short unknown_68_;
-    unsigned char unknown_6a_;
-    unsigned char unknown_6b_;
-    unsigned char unknown_6c_;
+    unsigned short savedRegisterMask_68_;
+    unsigned char hasArgumentArea_6a_;
+    unsigned char hasFrameRegister_6b_;
+    unsigned char isFrameRegister7_6c_;
 };
 
-// USA: func_0200f1fc
-extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1) {
-    unsigned char* var0 = arg1->pUnwindData_4_;
-    unsigned char var1 = var0[0];
-    int var2 = var1 & 0x40;
-    arg0->unknown_6b_ = var2 ? 1 : 0;
-    arg0->unknown_6a_ = (var1 & 0x20) ? 1 : 0;
-    int var3 = var1 & 0x80;
-    arg0->unknown_6c_ = var3 ? 1 : 0;
-    unsigned char var4 = var0[1];
-    unsigned char* var5 = var0 + 2;
-    arg0->unknown_68_ = var4 << 4;
-    arg0->unknown_68_ = arg0->unknown_68_ | 0x4000;
-    var5 = (unsigned char*)ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->frameSize_60_);
-    if (var2 != 0) {
-        ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->stackPointerOffset_64_);
+// USA: SetUpFrameFromUnwindData_0200f1fc
+extern "C" ARM void SetUpFrameFromUnwindData_0200f1fc(Struct_0200f1fc* unwindContext, Struct_0200f1fc_2* unwindInfo) {
+    unsigned char* unwindData = unwindInfo->pUnwindData_4_;
+    unsigned char frameFlags = unwindData[0];
+    int frameRegisterFlag = frameFlags & 0x40;
+    unwindContext->hasFrameRegister_6b_ = frameRegisterFlag ? 1 : 0;
+    unwindContext->hasArgumentArea_6a_ = (frameFlags & 0x20) ? 1 : 0;
+    int register7Flag = frameFlags & 0x80;
+    unwindContext->isFrameRegister7_6c_ = register7Flag ? 1 : 0;
+    unsigned char savedRegisterBits = unwindData[1];
+    unsigned char* encodedSizes = unwindData + 2;
+    unwindContext->savedRegisterMask_68_ = savedRegisterBits << 4;
+    unwindContext->savedRegisterMask_68_ = unwindContext->savedRegisterMask_68_ | 0x4000;
+    encodedSizes = (unsigned char*)ReadUnsignedVariableLengthInt_0200d9e4(encodedSizes, &unwindContext->frameSize_60_);
+    if (frameRegisterFlag != 0) {
+        ReadUnsignedVariableLengthInt_0200d9e4(encodedSizes, &unwindContext->stackPointerOffset_64_);
     }
-    if (var2 != 0) {
-        if (var3 != 0) {
-            arg0->pFrame_18_ = arg0->unknown_38_;
+    if (frameRegisterFlag != 0) {
+        if (register7Flag != 0) {
+            unwindContext->pFrame_18_ = unwindContext->savedRegister7_38_;
         } else {
-            arg0->pFrame_18_ = arg0->unknown_48_;
+            unwindContext->pFrame_18_ = unwindContext->savedRegister11_48_;
         }
     } else {
-        arg0->pFrame_18_ = arg0->pStackPointer_14_;
+        unwindContext->pFrame_18_ = unwindContext->pStackPointer_14_;
     }
 }

@@ -11,7 +11,7 @@ struct Struct_ov027_021d96c4 {
 	unsigned short unknown_4_;
 };
 
-extern "C" void *func_ov027_021dd638(struct Struct_ov027_021d96c4 *arg0, void *arg1);
+extern "C" void *WriteMultibootPacketHeader_ov027_021dd638(struct Struct_ov027_021d96c4 *packetHeader, void *packet);
 extern "C" void SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void *packet);
 
 struct Struct_ov027_021e33ec_3 {
@@ -20,10 +20,10 @@ struct Struct_ov027_021e33ec_3 {
 
 extern struct Struct_ov027_021e33ec_3 gMultibootParent_ov027_021e33ec;
 
-// USA: func_ov027_021d96c4
-extern "C" ARM void func_ov027_021d96c4(unsigned char arg0, int arg1) {
-	struct Struct_ov027_021d96c4 var0;
-	var0.packetType_0_ = arg0;
-	func_ov027_021dd638(&var0, gMultibootParent_ov027_021e33ec.pMultibootParent_0_);
-	SendMultibootParentPacket_ov027_021dab00(6, arg1, gMultibootParent_ov027_021e33ec.pMultibootParent_0_);
+// USA: SendMultibootDatalessPacket_ov027_021d96c4
+extern "C" ARM void SendMultibootDatalessPacket_ov027_021d96c4(unsigned char packetType, int childMask) {
+	struct Struct_ov027_021d96c4 packetHeader;
+	packetHeader.packetType_0_ = packetType;
+	WriteMultibootPacketHeader_ov027_021dd638(&packetHeader, gMultibootParent_ov027_021e33ec.pMultibootParent_0_);
+	SendMultibootParentPacket_ov027_021dab00(6, childMask, gMultibootParent_ov027_021e33ec.pMultibootParent_0_);
 }

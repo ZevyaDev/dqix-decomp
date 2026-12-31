@@ -45,7 +45,7 @@ int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, in
 int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
 void AddRoundEndHPOrMPAction_ov000_0215c758(void* battle, short* combatantIndices, int combatantCount, int changeKind, short* newValues, short* amounts,
                          unsigned long long* resultFlags);
-short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, int action, int isCriticalHit, int defeatFlags);
+short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, int actionData, int isCriticalHit, int defeatFlags);
 int GetEnemyLevel_ov000_02159dbc(void* battle, int combatantIndex);
 Struct_ov000_0215a23c_3* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* arg0);

@@ -146,10 +146,10 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* func_0202ae18(void);
 extern "C" Struct_020a95a4_2* GetZone3D_02012fe4(void);
 extern "C" Struct_020a95a4_3* GetQuestManager_02094d6c(void);
-extern "C" void func_020a93e0(char* arg0);
+extern "C" void LoadPresetPattyMemberNames_020a93e0(char* partyData);
 extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
 extern "C" int RemoveHeldItem_020838c4(struct Struct_020838c4* memberData, int itemId);
-extern "C" void func_020a093c(struct Struct_0208660c* arg0, int arg1, int arg2, short arg3);
+extern "C" void InitItemBag_020a093c(struct Struct_0208660c* bag, int itemIds, int counts, short slotCount);
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
 extern "C" void InitEquipmentBag_0207c258(void* bag);
 extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
@@ -176,7 +176,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     GetGameResources();
     Struct_020a95a4_3* var3 = GetQuestManager_02094d6c();
 #if !defined(jpn)
-    func_020a93e0((char*)arg0);
+    LoadPresetPattyMemberNames_020a93e0((char*)arg0);
 #endif
 
     for (int var4 = 0; var4 < arg0->ownPartyCount_1d11_; var4++) {
@@ -213,7 +213,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     memcpy(var1->unknown_f78_, arg0->ownPartyOrder_1d0d_, 4);
     var1->unknown_f7c_ = arg0->ownPartyCount_1d11_;
     memcpy(var1->unknown_0_, arg0->itemBag_1d5c_, sizeof(arg0->itemBag_1d5c_));
-    func_020a093c((struct Struct_0208660c*)var1->unknown_0_, (int)var1->unknown_c_, (int)var1->unknown_13c_, 0x98);
+    InitItemBag_020a093c((struct Struct_0208660c*)var1->unknown_0_, (int)var1->unknown_c_, (int)var1->unknown_13c_, 0x98);
     RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var1->unknown_0_, 0x5612, 0x63);
 
     int var9 = 0;
@@ -229,7 +229,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     }
 
     memcpy(var1->unknown_e04_, arg0->importantBag_2b08_, sizeof(arg0->importantBag_2b08_));
-    func_020a093c((struct Struct_0208660c*)var1->unknown_e04_, (int)var1->unknown_e10_, (int)var1->unknown_ecc_, 0x5e);
+    InitItemBag_020a093c((struct Struct_0208660c*)var1->unknown_e04_, (int)var1->unknown_e10_, (int)var1->unknown_ecc_, 0x5e);
     var1->gold_f6c_ = arg0->gold_2c30_;
     var1->depositedGold_f68_ = arg0->depositedGold_2c34_;
     var1->extraRosterSlots_f70_ = arg0->extraRosterSlots_2c38_;

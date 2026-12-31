@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct TouchRect_ov031_02248d8e { unsigned short left_0_, top_2_, right_4_, bottom_6_; };
-struct Struct_ov031_02248e12 { unsigned short unknown_0_; unsigned short unknown_2_[3]; };
+struct Struct_ov031_02248e12 { unsigned short coordinate_0_; unsigned short unknown_2_[3]; };
 extern TouchRect_ov031_02248d8e gOptionsTouchRects_ov031_02248dfa[3];
 extern Struct_ov031_02248e12 gOptionsCursorPositions_ov031_02248e12[];
 extern Struct_ov031_02248e12 data_ov031_02248e16[];
@@ -15,25 +15,25 @@ extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
 extern "C" void func_ov031_022296b8(int);
 extern "C" void ShowCornerCursor_ov031_022237dc(int, int, int, int);
 
-// USA: func_ov031_0222938c
-extern "C" ARM void func_ov031_0222938c() {
-    unsigned int var0 = 0;
-    TouchRect_ov031_02248d8e* var1 = gOptionsTouchRects_ov031_02248dfa;
+// USA: HandleOptionsPageInput_ov031_0222938c
+extern "C" ARM void HandleOptionsPageInput_ov031_0222938c() {
+    unsigned int i = 0;
+    TouchRect_ov031_02248d8e* touchRect = gOptionsTouchRects_ov031_02248dfa;
     do {
-        if (IsTouchPressInRect_ov031_0223d49c(var1)) {
+        if (IsTouchPressInRect_ov031_0223d49c(touchRect)) {
             SetButtonBarChoice_ov031_02222e20(1);
-            unsigned char var2 = var0;
-            unsigned short var3 = gOptionsCursorPositions_ov031_02248e12[var2].unknown_0_;
-            unsigned short var4 = data_ov031_02248e16[var2].unknown_0_;
-            unsigned short var5 = data_ov031_02248e14[var2].unknown_0_;
-            unsigned short var6 = data_ov031_02248e18[var2].unknown_0_;
-            gOptionsPage_ov031_02290c5c = var0;
-            ShowCornerCursor_ov031_022237dc(var3, var4, var5, var6);
+            unsigned char cursorPositionIndex = i;
+            unsigned short left = gOptionsCursorPositions_ov031_02248e12[cursorPositionIndex].coordinate_0_;
+            unsigned short right = data_ov031_02248e16[cursorPositionIndex].coordinate_0_;
+            unsigned short top = data_ov031_02248e14[cursorPositionIndex].coordinate_0_;
+            unsigned short bottom = data_ov031_02248e18[cursorPositionIndex].coordinate_0_;
+            gOptionsPage_ov031_02290c5c = i;
+            ShowCornerCursor_ov031_022237dc(left, right, top, bottom);
             return;
         }
-        ++var0;
-        ++var1;
-    } while (var0 < 3);
+        ++i;
+        ++touchRect;
+    } while (i < 3);
     if (AreKeysPressed_ov031_0223d354(1)) {
         SetButtonBarChoice_ov031_02222e20(1);
         return;

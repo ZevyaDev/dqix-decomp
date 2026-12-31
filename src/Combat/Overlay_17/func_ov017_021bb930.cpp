@@ -4,8 +4,8 @@
 
 extern "C" void func_0208be8c(void);
 
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 
 struct Struct_ov017_021bb930 {
     char unknown_0_[4];
@@ -18,7 +18,7 @@ struct Struct_ov017_021bb930 {
 
 struct Struct_ov017_021bb930_2 {
     char unknown_0_[0x3c];
-    struct SpriteAnimationList_0205a254* unknown_3c_;
+    struct SpriteList_0205a254* unknown_3c_;
 };
 
 struct Struct_ov017_021bb930_3 {
@@ -38,7 +38,7 @@ struct Struct_ov017_021bb930_3 {
 extern "C" ARM void func_ov017_021bb930(struct Struct_ov017_021bb930_3* arg0) {
     if (arg0->unknown_fe_ != 0 && arg0->pSpriteSet_168_ != NULL) {
         GameState* var0 = GameState::GetInstance();
-        struct SpriteAnimationList_0205a254* var1 = arg0->pSpriteSet_168_->unknown_3c_;
+        struct SpriteList_0205a254* var1 = arg0->pSpriteSet_168_->unknown_3c_;
         if (var1 != NULL) {
             struct Struct_ov017_021bb930* var2;
             unsigned int var3;
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_021bb930(struct Struct_ov017_021bb930_3* arg0) {
                 var2->unknown_15_ |= 0x8;
             }
             var3 = var0->GetTickCount();
-            ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)var1))->UpdateAll(var3);
+            ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)var1))->UpdateAll(var3);
             var2 = ((Struct_ov017_021bb930*)((OBJSpriteSet::List*)(var1))->GetSprite(1));
             if (var2 != NULL) {
                 var2->drawX_4_ = 0xd8;

@@ -32,9 +32,9 @@ struct Struct_02015ef4;
 
 struct Struct_02015ef4_6 {
     unsigned short unknown_0_;
-    short unknown_2_;
+    short itemIDOrRank_2_;
     unsigned short unknown_4_0_ : 2;
-    unsigned short unknown_4_2_ : 2;
+    unsigned short lootType_4_2_ : 2;
     unsigned short unknown_4_4_ : 12;
 };
 
@@ -52,22 +52,22 @@ struct Struct_02015ef4_8 {
     Vector3i unknown_0_;
     short unknown_c_;
     unsigned short lidAngle_e_;
-    unsigned short unknown_10_;
-    short unknown_12_;
+    unsigned short stateTimer_10_;
+    short loadTaskId_12_;
     signed char openerObjectIndex_14_;
     char unknown_15_;
-    unsigned char unknown_16_;
+    unsigned char state_16_;
     unsigned char chestType_17_;
-    unsigned char unknown_18_;
-    unsigned char unknown_19_;
+    unsigned char isClosedAfterOpening_18_;
+    unsigned char spriteRiseOffset_19_;
     char unknown_1a_[2];
     unsigned short containerId_1c_;
     char unknown_1e_[2];
-    Struct_02012fa4* unknown_20_;
+    Struct_02012fa4* pSprite_20_;
 };
 
 extern "C" int AdvanceChestLidOpening_02015ae4(Struct_02015ef4_8*);
-extern "C" int func_02015cd0(Struct_02015ef4_8*);
+extern "C" int AdvanceChestLidSettling_02015cd0(Struct_02015ef4_8*);
 extern "C" void* GetGrottoContainer_02094d5c(Struct_02015ef4_3*, int);
 extern "C" void HideOpenerChestLootSprites_020159c0(Struct_020159c0_2*, int);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
@@ -83,151 +83,151 @@ struct Struct_020e6e88 {
 extern Struct_020e6e88 gGoldSpritePath_020e6e88;
 extern char data_020ef20b[];
 
-// USA: func_02015ef4
-extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_02015ef4_8* var1 = &reinterpret_cast<Struct_02015ef4_8*>(arg0->unknown_47c_)[arg1];
-    LootableContainerManager* var2 = LootableContainerManager::GetMainInstance();
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    int var4 = var0->GetProtagonist()->obj3D_.unknown_4_;
-    int var5 = var0->GetUnknownGameObject()->obj3D_.unknown_4_;
-    int var6 = 0;
-    arg0->unk_23bc[1] = 0;
-    if (var1->unknown_16_ == 0 || var1->unknown_16_ == 8) {
-        if (var1->unknown_20_) {
-            ((SPRSprite*)((Struct_02012fa4*)var1->unknown_20_))->Release();
-            var1->unknown_20_ = 0;
+// USA: UpdateChestAndDrawLootSprite_02015ef4
+extern "C" ARM int UpdateChestAndDrawLootSprite_02015ef4(Zone3D* zone, int chestIndex) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_02015ef4_8* chest = &reinterpret_cast<Struct_02015ef4_8*>(zone->unknown_47c_)[chestIndex];
+    LootableContainerManager* containerManager = LootableContainerManager::GetMainInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int protagonistObjectIndex = gameState->GetProtagonist()->obj3D_.unknown_4_;
+    int leaderObjectIndex = gameState->GetUnknownGameObject()->obj3D_.unknown_4_;
+    int isLootSpriteShown = 0;
+    zone->unk_23bc[1] = 0;
+    if (chest->state_16_ == 0 || chest->state_16_ == 8) {
+        if (chest->pSprite_20_) {
+            ((SPRSprite*)((Struct_02012fa4*)chest->pSprite_20_))->Release();
+            chest->pSprite_20_ = 0;
         }
         return -1;
     }
-    unsigned int var7 = var0->GetEffectiveDeltaTime();
-    int var8 = var0->GetTickCount() + 1;
-    if (var1->unknown_16_ == 2) {
-        arg0->unk_23bc[1] = 1;
-        AdvanceChestLidOpening_02015ae4(var1);
-        Struct_02015ef4_6* var9 = 0;
-        if (var1->chestType_17_ == 0 || var1->chestType_17_ == 1) {
-            var9 = (Struct_02015ef4_6*)var2->GetContainerByID(var1->containerId_1c_, 0);
-        } else if (var1->chestType_17_ == 2) {
-            var9 = (Struct_02015ef4_6*)GetGrottoContainer_02094d5c((Struct_02015ef4_3*)arg0->unknown_struct_2724_, var1->containerId_1c_);
+    unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+    int alphaStep = gameState->GetTickCount() + 1;
+    if (chest->state_16_ == 2) {
+        zone->unk_23bc[1] = 1;
+        AdvanceChestLidOpening_02015ae4(chest);
+        Struct_02015ef4_6* container = 0;
+        if (chest->chestType_17_ == 0 || chest->chestType_17_ == 1) {
+            container = (Struct_02015ef4_6*)containerManager->GetContainerByID(chest->containerId_1c_, 0);
+        } else if (chest->chestType_17_ == 2) {
+            container = (Struct_02015ef4_6*)GetGrottoContainer_02094d5c((Struct_02015ef4_3*)zone->unknown_struct_2724_, chest->containerId_1c_);
         }
-        if (!var9) {
-            var1->unknown_16_ = 8;
+        if (!container) {
+            chest->state_16_ = 8;
             return 0;
         }
-        HideOpenerChestLootSprites_020159c0((Struct_020159c0_2*)arg0, (signed char)var4);
-        if (var1->openerObjectIndex_14_ == var5) {
-            if (var9->unknown_4_2_ == 1) {
-                Struct_020e6e88 var10 = gGoldSpritePath_020e6e88;
-                var1->unknown_12_ = var3->QueueLoadFile(var10.unknown_0_, 0);
-                var1->unknown_16_ = 4;
+        HideOpenerChestLootSprites_020159c0((Struct_020159c0_2*)zone, (signed char)protagonistObjectIndex);
+        if (chest->openerObjectIndex_14_ == leaderObjectIndex) {
+            if (container->lootType_4_2_ == 1) {
+                Struct_020e6e88 goldSpritePath = gGoldSpritePath_020e6e88;
+                chest->loadTaskId_12_ = backgroundLoader->QueueLoadFile(goldSpritePath.unknown_0_, 0);
+                chest->state_16_ = 4;
                 return 0;
-            } else if (var9->unknown_4_2_ == 2) {
-                Struct_02015ef4_7* var11 = (Struct_02015ef4_7*)FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_struct_2754_, var9->unknown_2_);
-                if (var11 && var11->itemId_18_ != 0x5617) {
-                    int var12 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var11, 0);
-                    char var13[0x50];
-                    sprintf(var13, data_020ef20b, (signed char)var11->graphicLetter_12_4_, var12);
-                    var1->unknown_12_ = var3->QueueLoadFile(var13, 0);
-                    var1->unknown_16_ = 4;
+            } else if (container->lootType_4_2_ == 2) {
+                Struct_02015ef4_7* item = (Struct_02015ef4_7*)FindItemData_020dedd0((ItemTable_0201099c_10*)zone->unknown_struct_2754_, container->itemIDOrRank_2_);
+                if (item && item->itemId_18_ != 0x5617) {
+                    int graphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)item, 0);
+                    char itemSpritePath[0x50];
+                    sprintf(itemSpritePath, data_020ef20b, (signed char)item->graphicLetter_12_4_, graphicNumber);
+                    chest->loadTaskId_12_ = backgroundLoader->QueueLoadFile(itemSpritePath, 0);
+                    chest->state_16_ = 4;
                     return 0;
                 }
             }
         }
-        var1->unknown_20_ = 0;
-        var1->unknown_16_ = 5;
-    } else if (var1->unknown_16_ == 4) {
-        arg0->unk_23bc[1] = 1;
-        AdvanceChestLidOpening_02015ae4(var1);
-        if (var3->GetTaskStatus(var1->unknown_12_) == 0) return 0;
-        void* var14 = 0;
-        unsigned int var15 = 0;
-        var3->GetLoadedFileByID(var1->unknown_12_, &var14, &var15);
-        GameResources* var16 = GetGameResources();
-        QueueNode_02015438** var17 = (QueueNode_02015438**)var16->unknown_ptr_array_36fc[0];
-        if (var14 && GetQueueHeadType_02046b24(var17) != 4) {
-            Struct_02012fa4* var18 = &reinterpret_cast<Struct_02012fa4*>((arg0->unk_5f0 + 0x10))[var1->openerObjectIndex_14_];
-            var1->unknown_20_ = var18;
-            ((SPRSprite*)(var18))->Reset();
-            var1->unknown_20_->unknown_84_2_ = 1;
-            char var19[0x70];
-            ((TextureArena*)((TextureVRAMArea_02015ef4_5*)arg0->textureArena_50_))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)var19));
-            ((TextureArena*)(var19))->Restore();
-            ((SPRSprite*)(var1->unknown_20_))->LoadFromSPR((const void*)((int)var14), var15, (SafeAllocator*)((int)arg0->pAllocator_68_));
-            ((TextureArena*)(var19))->Save();
-            *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220) = 0x1f;
-            var1->unknown_19_ = 0;
+        chest->pSprite_20_ = 0;
+        chest->state_16_ = 5;
+    } else if (chest->state_16_ == 4) {
+        zone->unk_23bc[1] = 1;
+        AdvanceChestLidOpening_02015ae4(chest);
+        if (backgroundLoader->GetTaskStatus(chest->loadTaskId_12_) == 0) return 0;
+        void* fileData = 0;
+        unsigned int fileSize = 0;
+        backgroundLoader->GetLoadedFileByID(chest->loadTaskId_12_, &fileData, &fileSize);
+        GameResources* gameResources = GetGameResources();
+        QueueNode_02015438** queue = (QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0];
+        if (fileData && GetQueueHeadType_02046b24(queue) != 4) {
+            Struct_02012fa4* openerSprite = &reinterpret_cast<Struct_02012fa4*>((zone->unk_5f0 + 0x10))[chest->openerObjectIndex_14_];
+            chest->pSprite_20_ = openerSprite;
+            ((SPRSprite*)(openerSprite))->Reset();
+            chest->pSprite_20_->isStagedFromAllocator_84_2_ = 1;
+            char textureArena[0x70];
+            ((TextureArena*)((TextureVRAMArea_02015ef4_5*)zone->textureArena_50_))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)textureArena));
+            ((TextureArena*)(textureArena))->Restore();
+            ((SPRSprite*)(chest->pSprite_20_))->LoadFromSPR((const void*)((int)fileData), fileSize, (SafeAllocator*)((int)zone->pAllocator_68_));
+            ((TextureArena*)(textureArena))->Save();
+            *reinterpret_cast<int*>((zone->unk_5f0 + 0x10) + 0x220) = 0x1f;
+            chest->spriteRiseOffset_19_ = 0;
         } else {
-            var1->unknown_20_ = 0;
+            chest->pSprite_20_ = 0;
         }
-        var3->RemoveTask(var1->unknown_12_);
-        var1->unknown_12_ = -1;
-        var1->unknown_16_ = 5;
-    } else if (var1->unknown_16_ == 5) {
-        arg0->unk_23bc[1] = 1;
-        if (var1->unknown_10_ > 0xd) var6 = 1;
-        if (AdvanceChestLidOpening_02015ae4(var1)) {
-            var1->unknown_10_ = 0;
-            var1->unknown_16_ = 6;
+        backgroundLoader->RemoveTask(chest->loadTaskId_12_);
+        chest->loadTaskId_12_ = -1;
+        chest->state_16_ = 5;
+    } else if (chest->state_16_ == 5) {
+        zone->unk_23bc[1] = 1;
+        if (chest->stateTimer_10_ > 0xd) isLootSpriteShown = 1;
+        if (AdvanceChestLidOpening_02015ae4(chest)) {
+            chest->stateTimer_10_ = 0;
+            chest->state_16_ = 6;
         }
-    } else if (var1->unknown_16_ == 6) {
-        arg0->unk_23bc[1] = 1;
-        var6 = 1;
-        var1->unknown_10_ += var7;
-        if (var1->unknown_10_ > 500) {
-            var1->unknown_16_ = 7;
-            var1->unknown_10_ = 0;
+    } else if (chest->state_16_ == 6) {
+        zone->unk_23bc[1] = 1;
+        isLootSpriteShown = 1;
+        chest->stateTimer_10_ += deltaTime;
+        if (chest->stateTimer_10_ > 500) {
+            chest->state_16_ = 7;
+            chest->stateTimer_10_ = 0;
         }
-    } else if (var1->unknown_16_ == 7) {
-        arg0->unk_23bc[1] = 1;
-        var6 = 1;
-        if (var1->unknown_18_ == 1) {
-            if (func_02015cd0(var1)) {
-                var1->lidAngle_e_ = 0x647a;
-                var1->unknown_16_ = 1;
-                if (var1->unknown_20_) {
-                    ((SPRSprite*)((Struct_02012fa4*)var1->unknown_20_))->Release();
-                    var1->unknown_20_ = 0;
+    } else if (chest->state_16_ == 7) {
+        zone->unk_23bc[1] = 1;
+        isLootSpriteShown = 1;
+        if (chest->isClosedAfterOpening_18_ == 1) {
+            if (AdvanceChestLidSettling_02015cd0(chest)) {
+                chest->lidAngle_e_ = 0x647a;
+                chest->state_16_ = 1;
+                if (chest->pSprite_20_) {
+                    ((SPRSprite*)((Struct_02012fa4*)chest->pSprite_20_))->Release();
+                    chest->pSprite_20_ = 0;
                 }
             }
-        } else if (func_02015cd0(var1)) {
-            var1->lidAngle_e_ = 0x4000;
-            var1->unknown_16_ = 8;
-            if (var1->unknown_20_) {
-                ((SPRSprite*)((Struct_02012fa4*)var1->unknown_20_))->Release();
-                var1->unknown_20_ = 0;
+        } else if (AdvanceChestLidSettling_02015cd0(chest)) {
+            chest->lidAngle_e_ = 0x4000;
+            chest->state_16_ = 8;
+            if (chest->pSprite_20_) {
+                ((SPRSprite*)((Struct_02012fa4*)chest->pSprite_20_))->Release();
+                chest->pSprite_20_ = 0;
             }
         }
     }
-    if (static_cast<unsigned char*>(GetGameResources()->unknown_ptr_array_3afc[0x22])[3] != 0) var6 = 0;
-    if (var1->unknown_20_ && var6) {
-        arg0->unk_23bc[1] = 1;
-        int var20 = 0;
-        int var21 = 0;
-        void* var22 = func_020100bc(var0);
-        if (var22) func_0202ec84(var22, (Struct_02015ef4*)var1, &var20, &var21);
-        var20 -= 12;
-        var21 -= 0x28;
-        if (var1->unknown_19_ < 10) var1->unknown_19_++;
-        if (var1->unknown_16_ == 7 && var1->unknown_20_) {
-            if (var8 < *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220)) {
-                *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220) -= var8;
+    if (static_cast<unsigned char*>(GetGameResources()->unknown_ptr_array_3afc[0x22])[3] != 0) isLootSpriteShown = 0;
+    if (chest->pSprite_20_ && isLootSpriteShown) {
+        zone->unk_23bc[1] = 1;
+        int screenX = 0;
+        int screenY = 0;
+        void* camera = func_020100bc(gameState);
+        if (camera) func_0202ec84(camera, (Struct_02015ef4*)chest, &screenX, &screenY);
+        screenX -= 12;
+        screenY -= 0x28;
+        if (chest->spriteRiseOffset_19_ < 10) chest->spriteRiseOffset_19_++;
+        if (chest->state_16_ == 7 && chest->pSprite_20_) {
+            if (alphaStep < *reinterpret_cast<int*>((zone->unk_5f0 + 0x10) + 0x220)) {
+                *reinterpret_cast<int*>((zone->unk_5f0 + 0x10) + 0x220) -= alphaStep;
             } else {
-                *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220) = 0;
-                var1->unknown_20_ = 0;
+                *reinterpret_cast<int*>((zone->unk_5f0 + 0x10) + 0x220) = 0;
+                chest->pSprite_20_ = 0;
                 return 0;
             }
         }
-        if (var20 >= -24 && var20 < 256 && var21 >= -24 && var21 < 192) {
-            int var23 = *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220);
-            var1->unknown_20_->alpha_82_ = var23;
-            int var24 = var20;
-            int var25 = var21 - var1->unknown_19_;
-            Struct_02012fa4* var26 = var1->unknown_20_;
-            var26->unknown_1c_[0] = var24 << 12;
-            var26->unknown_1c_[1] = var25 << 12;
-            var26->unknown_1c_[2] = 0;
-            ((SPRSprite*)((SPRSprite_02015ef4_2*)var1->unknown_20_))->DrawAnimatedNoRotation(1);
+        if (screenX >= -24 && screenX < 256 && screenY >= -24 && screenY < 192) {
+            int alpha = *reinterpret_cast<int*>((zone->unk_5f0 + 0x10) + 0x220);
+            chest->pSprite_20_->alpha_82_ = alpha;
+            int spriteX = screenX;
+            int spriteY = screenY - chest->spriteRiseOffset_19_;
+            Struct_02012fa4* lootSprite = chest->pSprite_20_;
+            lootSprite->unknown_1c_[0] = spriteX << 12;
+            lootSprite->unknown_1c_[1] = spriteY << 12;
+            lootSprite->unknown_1c_[2] = 0;
+            ((SPRSprite*)((SPRSprite_02015ef4_2*)chest->pSprite_20_))->DrawAnimatedNoRotation(1);
         }
     }
     return 0;

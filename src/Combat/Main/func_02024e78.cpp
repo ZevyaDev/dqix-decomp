@@ -51,7 +51,7 @@ extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3 *image, int x, int y);
 extern "C" void UpdateMinimapBlink_0202441c(Struct_0202441c *subScreenDisplay);
 extern "C" int IsMarkerMemberVisible_020243b8(void *subScreenDisplay, int memberIndex);
-extern "C" int func_02024d48(Struct_020236dc* arg0, int arg1);
+extern "C" int IsMarkerShownInBlinkPhase_02024d48(Struct_020236dc* marker, int isBlinkPhase);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 
@@ -98,11 +98,11 @@ extern "C" ARM void DrawFixedMinimap_02024e78(void *subScreenDisplay) {
         if (subScreenDisplayView->flags_5a4_ & 1) {
             if (inline_02024518(marker->destinationObjIndex_e_)) continue;
         }
-        if (!func_02024d48(marker, subScreenDisplayView->isBlinkPhase_9c0_)) continue;
+        if (!IsMarkerShownInBlinkPhase_02024d48(marker, subScreenDisplayView->isBlinkPhase_9c0_)) continue;
         DrawMetatileAt_0202756c(subScreenDisplay, (markerX - 4) << 12, (markerY - 4) << 12, marker->metatileIndex_c_, marker->destinationObjIndex_e_, 0, marker->palette_d_,
                                  0xff, 0x1000, 0x1000);
     }
-    func_02023b5c(subScreenDisplay, subScreenDisplayView->mapOffsetX_18_ << 3, subScreenDisplayView->mapOffsetY_1c_ << 3, -4, -4, 0);
+    DrawMinimapTreasureMarkers_02023b5c(subScreenDisplay, subScreenDisplayView->mapOffsetX_18_ << 3, subScreenDisplayView->mapOffsetY_1c_ << 3, -4, -4, 0);
     DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, subScreenDisplayView->mapOffsetX_18_ << 3, subScreenDisplayView->mapOffsetY_1c_ << 3, -4, -4, 0);
 }
 
@@ -186,10 +186,10 @@ extern "C" ARM void DrawVerticallyCenteredMinimap_020251bc(void *subScreenDispla
         if (subScreenDisplayView->flags_5a4_ & 1) {
             if (inline_02024518(marker->destinationObjIndex_e_)) continue;
         }
-        if (!func_02024d48(marker, subScreenDisplayView->isBlinkPhase_9c0_)) continue;
+        if (!IsMarkerShownInBlinkPhase_02024d48(marker, subScreenDisplayView->isBlinkPhase_9c0_)) continue;
         DrawMetatileAt_0202756c(subScreenDisplay, (markerX - 4) * 0x1000, (markerY + 0x5c) * 0x1000, marker->metatileIndex_c_, marker->destinationObjIndex_e_, 0,
                                  marker->palette_d_, 0xff, 0x1000, 0x1000);
     }
-    func_02023b5c(subScreenDisplay, subScreenDisplayView->mapOffsetX_18_ * 8, subScreenDisplayView->leaderMapY_48_, -4, 0x5c, 0);
+    DrawMinimapTreasureMarkers_02023b5c(subScreenDisplay, subScreenDisplayView->mapOffsetX_18_ * 8, subScreenDisplayView->leaderMapY_48_, -4, 0x5c, 0);
     DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, subScreenDisplayView->mapOffsetX_18_ * 8, subScreenDisplayView->leaderMapY_48_, -4, 0x5c, 0);
 }

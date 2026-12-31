@@ -42,7 +42,7 @@ extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int r
 extern "C" void CreateJoinedPartyMembers_ov017_021b0a7c(Struct_ov017_021b0288_2* joinTask);
 extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 extern "C" void* func_0202ae24(void);
-extern "C" void* func_0205e854(struct Struct_0205e854* arg0);
+extern "C" void* AcceptAllPacketKinds_0205e854(struct Struct_0205e854* packetQueue);
 
 // USA: ApplyJoinPlayerStates_ov017_021b0288
 extern "C" ARM int ApplyJoinPlayerStates_ov017_021b0288(Struct_ov017_021b0288_2* joinTask) {
@@ -92,7 +92,7 @@ extern "C" ARM int ApplyJoinPlayerStates_ov017_021b0288(Struct_ov017_021b0288_2*
         CreateJoinedPartyMembers_ov017_021b0a7c(joinTask);
         SendJoinLeaveProgress_ov017_021d0b30(2, 0, 0);
         if (joinTask->joinRole_9_ != 2) return 0xb;
-        func_0205e854((Struct_0205e854*)func_0202ae24());
+        AcceptAllPacketKinds_0205e854((Struct_0205e854*)func_0202ae24());
         return 6;
     }
     return joinTask->step_a_;

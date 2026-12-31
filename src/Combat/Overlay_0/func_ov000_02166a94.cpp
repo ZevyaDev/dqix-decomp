@@ -55,7 +55,7 @@ extern "C" void func_ov000_0218214c(void*, SafeAllocator*, const void*);
 extern "C" char* GetBattleNumberPopups_02039e70();
 extern "C" void ResetBattleNumberPopups_02039e7c(void*);
 extern "C" void LoadBattleNumberPopupSprites_02039f04(char*, int, const void*);
-extern "C" void func_020d6d18(Struct_020d6d18_2*);
+extern "C" void InitCombatantSlots_020d6d18(Struct_020d6d18_2*);
 extern "C" void func_020d6d90(Struct_020d6d90_3*, const void*, SafeAllocator*, char*);
 extern "C" void func_020d76fc(Struct_020d76fc*);
 extern "C" void func_020d771c(unsigned char*);
@@ -156,7 +156,7 @@ extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a9
     LoadBattleNumberPopupSprites_02039f04(battleNumberPopups, (int)sixthAllocator, g_fileScratchSpace);
     ((TextureArena*)(textureArenas->textureArena_230_))->Save();
     battleScene->pCombatantSlots_ea4_ = sixthAllocator->Allocate(0xa48);
-    func_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
+    InitCombatantSlots_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
     func_020d6d90((Struct_020d6d90_3*)battleScene->pCombatantSlots_ea4_, g_fileScratchSpace, sixthAllocator, textureArenas->textureArena_230_);
     func_020d76fc((Struct_020d76fc*)battleScene->pCombatantSlots_ea4_);
     func_020d771c((unsigned char*)battleScene->pCombatantSlots_ea4_);

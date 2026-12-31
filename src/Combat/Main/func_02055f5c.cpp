@@ -24,7 +24,7 @@ struct Struct_020546c8 {
 };
 extern "C" void* GetBeffSpawnPlacement_02055090(Struct_020546c8*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
-extern "C" void func_02058c88(Struct_02055ed0_3*);
+extern "C" void ResetBeffParticle_02058c88(Struct_02055ed0_3*);
 
 #define ToBamAngle(degF) ((int)(4096.0f * (3.14159274f * ((degF) / 180.0f))))
 
@@ -111,7 +111,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
             emitter->baseScale_40_ = emitter->pObject_2c_->GetScale();
         }
 
-        func_02058c88((struct Struct_02055ed0_3*)particle);
+        ResetBeffParticle_02058c88((struct Struct_02055ed0_3*)particle);
 
         Vector3fix keyframePosition;
         keyframePosition.x = (int)((((Struct_02055f5c_5*)keyframe)->pKeyframeData_0_)->x_4_ * 4096.0f);
@@ -166,7 +166,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
             particle = GetFreeBeffParticle_02055ed0(emitter);
             if (particle == 0) continue;
 
-            func_02058c88((struct Struct_02055ed0_3*)particle);
+            ResetBeffParticle_02058c88((struct Struct_02055ed0_3*)particle);
 
             int radiusRandom = rand() % 90;
             float radiusRatio = (float)(radiusRandom + 10) / 100.0f;

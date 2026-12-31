@@ -84,7 +84,7 @@ void* memset(void*, int, unsigned int);
 void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(Struct_ov026_021d8ba0_4*, int);
 void ClearPanelCommand_ov000_0217f518(Struct_ov026_021d8ba0_6*);
 void GetPartyMemberCommand_ov000_02162c14(BattleScene_ov000_02160da0*, int, Struct_ov026_021d8ba0*);
-void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
+void SendPartyMemberCommand_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 }
 
 // USA: RestartBattleCommandInput_ov026_021dbf04
@@ -109,7 +109,7 @@ extern "C" ARM void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_0
         if (panel != NULL) {
             ClearPanelCommand_ov000_0217f518(panel);
             GetPartyMemberCommand_ov000_02162c14(battleScene, memberIndex, &command);
-            func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, memberIndex, &command, 0, -1, 0);
+            SendPartyMemberCommand_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, memberIndex, &command, 0, -1, 0);
         }
     }
 

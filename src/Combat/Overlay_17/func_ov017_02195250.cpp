@@ -2,31 +2,31 @@
 
 #include "Combat/NameEntryQueue.h"
 
-// USA: func_ov017_02195250
-extern "C" ARM void func_ov017_02195250(void *arg0, void *arg1) {
-    Struct_ov017_02195250_2 *var0 = (Struct_ov017_02195250_2 *) arg0;
-    Struct_ov017_021941fc *var1           = (Struct_ov017_021941fc *) arg1;
+// USA: QueueJoinRequest_ov017_02195250
+extern "C" ARM void QueueJoinRequest_ov017_02195250(void *gameResources, void *joiningPlayer) {
+    Struct_ov017_02195250_2 *joinRecordHolder = (Struct_ov017_02195250_2 *) gameResources;
+    Struct_ov017_021941fc *joinRequest           = (Struct_ov017_021941fc *) joiningPlayer;
 
-    if (var0->pJoinRecord_441c_->state_0_ == 2 && var0->pJoinRecord_441c_->joinRequest_2_.joiningPlayerIndex_0_ == var1->joiningPlayerIndex_0_) {
-        var1->isJoinInProgress_e_ = 1;
+    if (joinRecordHolder->pJoinRecord_441c_->state_0_ == 2 && joinRecordHolder->pJoinRecord_441c_->joinRequest_2_.joiningPlayerIndex_0_ == joinRequest->joiningPlayerIndex_0_) {
+        joinRequest->isJoinInProgress_e_ = 1;
     } else {
-        var1->isJoinInProgress_e_ = 0;
+        joinRequest->isJoinInProgress_e_ = 0;
     }
-    for (int var2 = 0; var2 < var0->joinRequestCount_42f0_; var2++) {
-        if (var1->joiningPlayerIndex_0_ == var0->joinRequests_42f1_[var2].joiningPlayerIndex_0_) {
-            CopyJoinRequest_ov017_02195214(&var0->joinRequests_42f1_[var2], var1);
+    for (int i = 0; i < joinRecordHolder->joinRequestCount_42f0_; i++) {
+        if (joinRequest->joiningPlayerIndex_0_ == joinRecordHolder->joinRequests_42f1_[i].joiningPlayerIndex_0_) {
+            CopyJoinRequest_ov017_02195214(&joinRecordHolder->joinRequests_42f1_[i], joinRequest);
             return;
         }
     }
 
     {
-        Struct_ov017_02195250 *var3 = var0->pJoinRecord_441c_;
-        if (var3->state_0_ == 1 && var3->joinRequest_2_.joiningPlayerIndex_0_ == var1->joiningPlayerIndex_0_) {
-            var3->state_0_ = 0;
-            var3->joinMode_1_  = 0;
+        Struct_ov017_02195250 *joinRecord = joinRecordHolder->pJoinRecord_441c_;
+        if (joinRecord->state_0_ == 1 && joinRecord->joinRequest_2_.joiningPlayerIndex_0_ == joinRequest->joiningPlayerIndex_0_) {
+            joinRecord->state_0_ = 0;
+            joinRecord->joinMode_1_  = 0;
         }
     }
-    if (var0->joinRequestCount_42f0_ < 3) {
-        CopyJoinRequest_ov017_02195214(&var0->joinRequests_42f1_[var0->joinRequestCount_42f0_++], var1);
+    if (joinRecordHolder->joinRequestCount_42f0_ < 3) {
+        CopyJoinRequest_ov017_02195214(&joinRecordHolder->joinRequests_42f1_[joinRecordHolder->joinRequestCount_42f0_++], joinRequest);
     }
 }

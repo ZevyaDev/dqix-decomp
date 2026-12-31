@@ -8,7 +8,7 @@ struct Struct_02087c84;
 extern "C" int ChangeMagicalMendingBuff_02087c84(struct Struct_02087c84* stats, int stages);
 void UpdateCombatantMagicalMending(int unused, int combatantId);
 struct Struct_ov024_021dee84_4;
-extern "C" unsigned short SelectMagicalMendingBuffMessage_ov024_021e9990(Struct_ov024_021dee84_4* actionRunner, int targetIndex, int action, unsigned char isLowering, signed char buff);
+extern "C" unsigned short SelectMagicalMendingBuffMessage_ov024_021e9990(Struct_ov024_021dee84_4* actionRunner, int targetIndex, int actionData, unsigned char isLowering, signed char buff);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);

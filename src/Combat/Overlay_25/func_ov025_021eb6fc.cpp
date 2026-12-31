@@ -29,34 +29,34 @@ extern "C" unsigned char* GetActionActor_ov000_02160094(BattleAction_ov000_02154
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov025_021eb6fc
-extern "C" ARM void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1) {
-    if ((arg0->flags_1c4_ & 8) && arg1 == 0) {
+// USA: PlayAttackSound_ov025_021eb6fc
+extern "C" ARM void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_9* bactResources, int isForced) {
+    if ((bactResources->flags_1c4_ & 8) && isForced == 0) {
         return;
     }
-    short* var0 = (short*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-    Struct_ov025_021eb6fc* var1 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), *var0);
-    if (IsAttackAction_ov000_02163690(*(unsigned short*)var0)) {
-        arg1 = 1;
-    } else if (var1 != 0 && var1->targetSide_9_0_ == 1 && var1->effectType_18_5_ == 1 && var1->actionType_19_4_ != 2) {
-        arg1 = 1;
+    short* action = (short*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
+    Struct_ov025_021eb6fc* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), *action);
+    if (IsAttackAction_ov000_02163690(*(unsigned short*)action)) {
+        isForced = 1;
+    } else if (actionData != 0 && actionData->targetSide_9_0_ == 1 && actionData->effectType_18_5_ == 1 && actionData->actionType_19_4_ != 2) {
+        isForced = 1;
     }
-    if (arg1 != 0) {
-        unsigned char* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var0, 0);
-        if (var2 != 0) {
-            int var3 = *(unsigned short*)(var2 + 0x20);
-            int var4;
-            if (var3 >= 0 && var3 <= 3) {
-                var4 = 1;
+    if (isForced != 0) {
+        unsigned char* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+        if (actor != 0) {
+            int actorIndex = *(unsigned short*)(actor + 0x20);
+            int isPartyActor;
+            if (actorIndex >= 0 && actorIndex <= 3) {
+                isPartyActor = 1;
             } else {
-                var4 = 0;
+                isPartyActor = 0;
             }
-            if (var4) {
+            if (isPartyActor) {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 7, 0);
             } else {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 8, 0);
             }
         }
     }
-    arg0->flags_1c4_ |= 8;
+    bactResources->flags_1c4_ |= 8;
 }

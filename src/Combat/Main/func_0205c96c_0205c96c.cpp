@@ -20,7 +20,7 @@ extern "C" void func_02046c78(void* arg0, void* arg1, int arg2, int arg3, int ar
 extern "C" void func_02045f3c(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);
 #endif
 
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a254;
 struct Struct_0205c96c {
     char unknown_0_[4];
     unsigned short drawX_4_;
@@ -47,7 +47,7 @@ extern "C" ARM void DrawChoiceList_0205c96c(unsigned char* choiceList, int arg1)
     int cursorColumn;
     int cursorRow;
     void* spriteSet;
-    struct SpriteAnimationList_0205a254* spriteList;
+    struct SpriteList_0205a254* spriteList;
     unsigned short cursorSpriteId;
     struct Struct_0205c96c* cursorSprite;
 
@@ -105,7 +105,7 @@ extern "C" ARM void DrawChoiceList_0205c96c(unsigned char* choiceList, int arg1)
     x = cursorColumn * *(int*)(choiceList + 0xd4) + (x - 0x10);
     y = cursorRow * *(int*)(choiceList + 0xd8) + (firstRowY - 2);
     spriteSet = *(void**)(messageWindow + RG(0x2d8, 0x228));
-    spriteList = *(struct SpriteAnimationList_0205a254**)(messageWindow + RG(0x2e0, 0x230));
+    spriteList = *(struct SpriteList_0205a254**)(messageWindow + RG(0x2e0, 0x230));
     cursorSpriteId = *(unsigned short*)(messageWindow + RG(0x2e4, 0x234));
     if (spriteSet == NULL || spriteList == NULL) {
         return;

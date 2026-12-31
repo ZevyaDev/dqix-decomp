@@ -8,7 +8,7 @@ extern "C" void MergeEnemyGroup_ov000_02161e30(void* battleScene, int combatantI
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearActionResult_ov000_0215fd7c(void* result);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
-extern "C" void func_02088f68(struct Struct_02088f68* arg0);
+extern "C" void SetLeftBattle_02088f68(struct Struct_02088f68* stats);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021e0d00 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
@@ -60,7 +60,7 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 		return var2;
 	}
 	var0->gameObject_0_.currentStats_->primaryStats.currHP = 0;
-	func_02088f68((struct Struct_02088f68*)var0->gameObject_0_.currentStats_);
+	SetLeftBattle_02088f68((struct Struct_02088f68*)var0->gameObject_0_.currentStats_);
 	void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 	if (!var3) return 0;
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, 0);

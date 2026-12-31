@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0222938c();
+extern "C" void HandleOptionsPageInput_ov031_0222938c();
 extern "C" void func_ov031_02229480();
-extern "C" void func_ov031_02229484();
+extern "C" void HandleOptionsPageChoice_ov031_02229484();
 
 // USA: func_ov031_02229378
 extern "C" ARM void func_ov031_02229378() {
-	func_ov031_0222938c();
+	HandleOptionsPageInput_ov031_0222938c();
 	func_ov031_02229480();
-	func_ov031_02229484();
+	HandleOptionsPageChoice_ov031_02229484();
 }

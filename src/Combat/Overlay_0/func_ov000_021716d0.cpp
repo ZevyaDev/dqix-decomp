@@ -54,7 +54,7 @@ struct Struct_ov000_021716d0_4 {
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
 extern "C" int GetSkillAdjustedMPCost_020dd290(void* member, unsigned int mpCost);
-extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* actionData, void* panel);
 extern "C" int* FindPanelActionData_ov000_02170cf8(void* panel, int actionId);
 extern "C" void __clear(void* arg0, int arg1);
 #if !defined(jpn)
@@ -99,17 +99,17 @@ extern "C" ARM void ChoosePanelAbility_ov000_021716d0(Struct_ov000_021716d0_4* p
     commandState->actionId_1e_ = panel->abilities_1a4_[abilityIndex]->id_4_0_;
     commandState->windowStackTop_10_++;
     commandState->windowStack_8_[commandState->windowStackTop_10_] = StartPanelTargetSelection_ov000_02171210(panel->abilities_1a4_[abilityIndex], panel);
-    int* action = FindPanelActionData_ov000_02170cf8(panel, commandState->actionId_1e_);
-    if (action == NULL) return;
+    int* actionData = FindPanelActionData_ov000_02170cf8(panel, commandState->actionId_1e_);
+    if (actionData == NULL) return;
 
 #if defined(jpn)
-    SetSpriteText_0203c108((struct Struct_0203c108_3*)panel->unknown_50_, (char*)*action);
+    SetSpriteText_0203c108((struct Struct_0203c108_3*)panel->unknown_50_, (char*)*actionData);
 #else
     char expandedName[0x80];
     __clear(expandedName, 0x80);
     char capitalizedName[0x80];
     __clear(capitalizedName, 0x80);
-    ExpandInflectionTags_020e4864(*action, expandedName, 1, 0, 0, 0);
+    ExpandInflectionTags_020e4864(*actionData, expandedName, 1, 0, 0, 0);
     CopyCapitalizedText_0206819c(expandedName, capitalizedName, 0);
     SetSpriteText_0203c108((struct Struct_0203c108_3*)panel->unknown_50_, capitalizedName);
 #endif

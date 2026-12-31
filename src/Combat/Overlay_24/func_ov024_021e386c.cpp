@@ -44,7 +44,7 @@ static inline int inline_ov024_021ddf5c(int arg0) {
 }
 
 // USA: ApplyConfusionStatus_ov024_021e386c
-extern "C" ARM unsigned long long ApplyConfusionStatus_ov024_021e386c(struct Struct_ov024_021e386c_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e386c_5* action, int amount) {
+extern "C" ARM unsigned long long ApplyConfusionStatus_ov024_021e386c(struct Struct_ov024_021e386c_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e386c_5* actionData, int amount) {
     if (amount <= 0) return 0;
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
@@ -53,8 +53,8 @@ extern "C" ARM unsigned long long ApplyConfusionStatus_ov024_021e386c(struct Str
     int roll = NextRandomMax((struct Random*)actionRunner->pBattle_10_, 100);
     float chance = 100.0f;
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
-        if (inline_ov024_021ddf5c(attackerIndex)) chance = action->hitChances_14_.minHitChance_0_7_;
-        else chance = action->hitChances_14_.enemyHitChance_0_0_;
+        if (inline_ov024_021ddf5c(attackerIndex)) chance = actionData->hitChances_14_.minHitChance_0_7_;
+        else chance = actionData->hitChances_14_.enemyHitChance_0_0_;
         chance = chance * (inline_ov000_0215a908_5(target)->confusionSusceptibility_4a_ / 100.0f);
     }
     if (roll >= chance) return 0;

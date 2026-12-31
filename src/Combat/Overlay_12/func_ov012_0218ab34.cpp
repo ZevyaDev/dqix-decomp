@@ -4,8 +4,8 @@
 struct Struct_ov003_0215f4e4_2 {
     short x_0_;
     short y_2_;
-    const char* unknown_4_;
-    const char* unknown_8_;
+    const char* pLabel_4_;
+    const char* pShiftedLabel_8_;
     unsigned char layoutMask_c_;
     unsigned char keyKind_d_;
     unsigned char sizeType_e_;
@@ -14,7 +14,7 @@ struct Struct_ov003_0215f4e4_2 {
 };
 
 struct Struct_ov012_0218ab34 {
-    Struct_ov003_0215f4e4_2* unknown_0_;
+    Struct_ov003_0215f4e4_2* pKeys_0_;
     short unknown_4_;
     short keyCount_6_;
 };
@@ -28,9 +28,9 @@ struct Struct_ov003_0215f4e4 {
     int textLengthLimit_14_;
     int repeatTimer_18_;
     short repeatedKey_1c_;
-    unsigned char unknown_1e_;
+    unsigned char activeLayout_1e_;
     unsigned char font_1f_;
-    unsigned char unknown_20_;
+    unsigned char isShiftOn_20_;
 };
 
 struct Struct_ov012_0218ab34_2 {
@@ -50,8 +50,8 @@ struct Struct_ov012_0218ab34_3 {
     Struct_ov003_0215f4e4* pKeyboard_0_;
     Struct_ov012_0218ab34* pKeyList_4_;
     char unknown_8_[0xac - 0x8];
-    char unknown_ac_[0x133c - 0xac];
-    char unknown_133c_[4];
+    char windowManager_ac_[0x133c - 0xac];
+    char stringList_133c_[4];
 };
 
 extern "C" Struct_ov012_0218ab34_2* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
@@ -67,66 +67,66 @@ extern "C" void FillTextWindowRect_0204f914(Struct_ov012_0218ab34_2* textWindow,
 struct TextWindow_0204fbf8_2;
 extern "C" void LoadTextWindowCharacterData_0204fbf8(struct TextWindow_0204fbf8_2* textWindow);
 
-// USA: func_ov012_0218ab34
-extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
+// USA: DrawGreetingKeyboard_ov012_0218ab34
+extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218ab34_3* profileMenu, int textBuffer)
 {
-    if (arg1 != 0)
+    if (textBuffer != 0)
         return;
 
-    Struct_ov012_0218ab34_2* var0 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_ac_, 0xe);
-    if (var0 == NULL)
+    Struct_ov012_0218ab34_2* textWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)profileMenu->windowManager_ac_, 0xe);
+    if (textWindow == NULL)
         return;
 
-    short var1 = var0->tileX_ac_ * 8;
-    short var2 = var0->tileY_ae_ * 8;
-    const char* var3 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, 0xe);
-    int var4 = (0xf0 - func_020420e8(var3, 1)) >> 1;
+    short windowX = textWindow->tileX_ac_ * 8;
+    short windowY = textWindow->tileY_ae_ * 8;
+    const char* title = FindStringInList_02072a68((struct StringList_02072a68_2*)profileMenu->stringList_133c_, 0xe);
+    int titleX = (0xf0 - func_020420e8(title, 1)) >> 1;
 
-    Struct_ov003_0215f4e4* var5 = arg0->pKeyboard_0_;
-    Struct_ov012_0218ab34* var6 = arg0->pKeyList_4_;
-    unsigned char var7;
-    unsigned char var8;
-    int var9;
-    Struct_ov003_0215f4e4_2* var10;
-    int var11;
-    int var12;
-    var12 = var5->font_1f_;
-    var7 = var5->unknown_1e_;
-    var8 = var5->unknown_20_;
-    var9 = var6->keyCount_6_;
-    var10 = var6->unknown_0_;
+    Struct_ov003_0215f4e4* keyboard = profileMenu->pKeyboard_0_;
+    Struct_ov012_0218ab34* keyList = profileMenu->pKeyList_4_;
+    unsigned char activeLayout;
+    unsigned char isShiftOn;
+    int keyCount;
+    Struct_ov003_0215f4e4_2* key;
+    int i;
+    int font;
+    font = keyboard->font_1f_;
+    activeLayout = keyboard->activeLayout_1e_;
+    isShiftOn = keyboard->isShiftOn_20_;
+    keyCount = keyList->keyCount_6_;
+    key = keyList->pKeys_0_;
 
-    short var13;
-    short var14;
+    short textWidth;
+    short textHeight;
     short var15;
-    short var16;
+    short buttonHeight;
 
-    if (var0->pCharacterData_8_ != NULL)
-        memset(var0->pCharacterData_8_, 0, 0x7800);
-    SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)var0, var0->characterDataOffset_a0_, 0xe);
-    DrawTextWindowFrame_0204ecb4(var0, 0, 0, 0x1e, 0x12, 0);
-    func_0204f41c(var0, var4, 6, var3, 0xc, 0xf, &var13, &var14, var12);
-    DrawTextWindowHorizontalLine_0204f3bc(var0, 0x18);
+    if (textWindow->pCharacterData_8_ != NULL)
+        memset(textWindow->pCharacterData_8_, 0, 0x7800);
+    SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)textWindow, textWindow->characterDataOffset_a0_, 0xe);
+    DrawTextWindowFrame_0204ecb4(textWindow, 0, 0, 0x1e, 0x12, 0);
+    func_0204f41c(textWindow, titleX, 6, title, 0xc, 0xf, &textWidth, &textHeight, font);
+    DrawTextWindowHorizontalLine_0204f3bc(textWindow, 0x18);
 
-    for (var11 = 0; var11 < var9; var11++, var10++) {
-        if ((var10->layoutMask_c_ & var7) == 0)
+    for (i = 0; i < keyCount; i++, key++) {
+        if ((key->layoutMask_c_ & activeLayout) == 0)
             continue;
 
-        const char* var17 = var10->unknown_4_;
-        const char* var18 = var17;
-        if (var8 != 0 || (var7 & 2) != 0)
-            var18 = var10->unknown_8_;
-        if (var10->keyKind_d_ != 0)
-            var18 = var17;
+        const char* label = key->pLabel_4_;
+        const char* shownLabel = label;
+        if (isShiftOn != 0 || (activeLayout & 2) != 0)
+            shownLabel = key->pShiftedLabel_8_;
+        if (key->keyKind_d_ != 0)
+            shownLabel = label;
 
-        int var19 = func_020420e8(var18, 1);
-        GetButtonSize_ov003_0215ec68(var10->sizeType_e_, &var15, &var16);
-        short var20 = var10->x_0_ - var1;
-        short var21 = var10->y_2_ - var2;
-        FillTextWindowRect_0204f914(var0, 4, var20 + 1, var21 + 1, var15 + var20 - 1, var16 + var21 - 1);
-        var15 = (var15 - var19) >> 1;
-        func_0204f41c(var0, var15 + var20, var21 + 2, var18, 0xc, 0xf, &var13, &var14, var12);
+        int labelWidth = func_020420e8(shownLabel, 1);
+        GetButtonSize_ov003_0215ec68(key->sizeType_e_, &var15, &buttonHeight);
+        short buttonX = key->x_0_ - windowX;
+        short buttonY = key->y_2_ - windowY;
+        FillTextWindowRect_0204f914(textWindow, 4, buttonX + 1, buttonY + 1, var15 + buttonX - 1, buttonHeight + buttonY - 1);
+        var15 = (var15 - labelWidth) >> 1;
+        func_0204f41c(textWindow, var15 + buttonX, buttonY + 2, shownLabel, 0xc, 0xf, &textWidth, &textHeight, font);
     }
 
-    LoadTextWindowCharacterData_0204fbf8((struct TextWindow_0204fbf8_2*)var0);
+    LoadTextWindowCharacterData_0204fbf8((struct TextWindow_0204fbf8_2*)textWindow);
 }

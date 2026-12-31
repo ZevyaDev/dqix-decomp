@@ -18,7 +18,7 @@ struct Struct_0203c108_3 {
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* actionData, void* panel);
 
 struct Struct_ov000_02171e60_2 {
     char unknown_0_[0xf7c];
@@ -70,8 +70,8 @@ extern "C" ARM void ChoosePanelItem_ov000_02171e60(struct Struct_ov000_02171e60*
         SetSpriteText_0203c108(&panel->commandText_50_, ((char*)((StringList*)(panel->pStringList_4_))->GetString(5)));
         return;
     }
-    void* action = FindActionData_02079e2c((char*)GetActionTables_020797dc(), item->unknown_16_);
-    if (action == NULL) {
+    void* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), item->unknown_16_);
+    if (actionData == NULL) {
         panel->windowStackTop_18_++;
         panel->windowStack_10_[panel->windowStackTop_18_] = 0xe;
         panel->enemyTargetSlot_1d_ = 0;
@@ -79,7 +79,7 @@ extern "C" ARM void ChoosePanelItem_ov000_02171e60(struct Struct_ov000_02171e60*
         return;
     }
     panel->windowStackTop_18_++;
-    panel->windowStack_10_[panel->windowStackTop_18_] = StartPanelTargetSelection_ov000_02171210(action, panel);
+    panel->windowStack_10_[panel->windowStackTop_18_] = StartPanelTargetSelection_ov000_02171210(actionData, panel);
     if (panel->windowStack_10_[panel->windowStackTop_18_] == 0x13) {
         panel->allyTargetRow_21_ = 0;
         panel->targetMemberIndex_2e_ = panel->memberIndex_4c_;

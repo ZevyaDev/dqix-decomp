@@ -9,7 +9,7 @@ struct YesNoWindow_020e2490;
 extern "C" void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* spriteList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex);
 struct BGLayer_02020cb8;
 extern "C" void InitTextWindow_0204c684(void*);
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 
 struct Struct_ov003_021544ec {
     char unknown_0_[4];
@@ -37,7 +37,7 @@ struct Struct_ov003_021544ec_2 {
     MenuLayout_0207f7f0* pMenuLayout_18_;
     struct YesNoWindow_020e2490* pYesNoWindow_1c_;
     int* pVocations_20_;
-    struct Sprite_02043368_2* pMetatiles_24_;
+    struct Metatile_02043368_2* pMetatiles_24_;
     void* pSpriteList_28_;
     char unknown_2c_[0x90 - 0x2c];
     char levelEntries_90_[0xfc - 0x90];
@@ -61,7 +61,7 @@ extern "C" ARM void AllocateAbbeyMenuBuffers_ov003_021544ec(struct Struct_ov003_
         abbey->pWindows_14_ = (char*)allocator->Allocate(0x2a0);
         abbey->pMenuLayout_18_ = static_cast<MenuLayout_0207f7f0*>(allocator->Allocate(Enum_ov003_021544ec_128));
         abbey->pVocations_20_ = (int*)allocator->Allocate(0x30);
-        abbey->pMetatiles_24_ = (struct Sprite_02043368_2*)allocator->Allocate(0x190);
+        abbey->pMetatiles_24_ = (struct Metatile_02043368_2*)allocator->Allocate(0x190);
         abbey->pSpriteList_28_ = allocator->Allocate(8);
         abbey->pYesNoWindow_1c_ = (struct YesNoWindow_020e2490*)allocator->Allocate(0x24);
         InitYesNoWindow_020e2490(abbey->pYesNoWindow_1c_, 0, 1, abbey->pSpriteList_28_, allocator, Enum_ov003_021544ec_4, 0x40);
@@ -85,7 +85,7 @@ extern "C" ARM void AllocateAbbeyMenuBuffers_ov003_021544ec(struct Struct_ov003_
             abbey->pVocations_20_[i] = 0;
         }
         for (unsigned char i = 0; i < 10; i++) {
-            ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)abbey->pMetatiles_24_ + i * 0x28)))->Reset();
+            ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)abbey->pMetatiles_24_ + i * 0x28)))->Reset();
         }
         GameState::GetInstance();
         struct Struct_ov003_021544ec* vocationDisplay = abbey->pVocationDisplay_4_;

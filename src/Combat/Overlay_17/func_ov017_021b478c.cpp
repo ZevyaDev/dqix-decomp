@@ -63,7 +63,7 @@ extern "C" ARM void StartZoneMonsterLoad_ov017_021b478c(Struct_ov017_021b478c* t
 #endif
     GameState* gameState;
     BackgroundLoader* loader;
-    struct Struct_02095924_2* zoneList;
+    struct Struct_02095924_2* mapList;
     Zone3D* zone;
     int zoneId;
     Struct_ov017_021b478c_2* zoneMap;
@@ -72,11 +72,11 @@ extern "C" ARM void StartZoneMonsterLoad_ov017_021b478c(Struct_ov017_021b478c* t
 
     gameState = GameState::GetInstance();
     loader = BackgroundLoader::GetInstance();
-    zoneList = (struct Struct_02095924_2*)func_02011584(gameState);
+    mapList = (struct Struct_02095924_2*)func_02011584(gameState);
     zone = GetZone3D_02012fe4();
     activeGrotto = &zone->grotto_;
     zoneId = task->pActiveZone_8_->zoneId_0_;
-    zoneMap = func_02099950(zoneList, zoneId);
+    zoneMap = func_02099950(mapList, zoneId);
 
     activeZoneBytes = (char*)task->pActiveZone_8_;
     ClearZoneMonsterIds_0209bffc(activeZoneBytes + Enum_ov017_021b478c_68);

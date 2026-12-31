@@ -91,7 +91,7 @@ extern "C" void func_020e3468(WirelessLock_0208ab34_2*, int);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void *);
 extern "C" void GetZone3D_02012fe4();
 extern "C" void QueueZoneReload_ov017_0219bd1c(int, int, int, int);
-extern "C" void func_ov017_021921fc(void *, int, int);
+extern "C" void PlacePartyAtPosition_ov017_021921fc(void *, int, int);
 extern "C" int IsJinglePlaying_0209ca2c(void *);
 extern "C" void StopJingle_0209c7fc(void *);
 struct NPC_0203e2c4_2;
@@ -206,7 +206,7 @@ extern "C" ARM void UpdateInnSleep_ov003_0215d4fc(Struct_ov003_02154af4_3 *inn) 
             ReloadFieldObjects_ov017_021a2fa0((void *) GetGameResources());
             GetZone3D_02012fe4();
             QueueZoneReload_ov017_0219bd1c(1, 0, 0, 0);
-            func_ov017_021921fc((char *) currentLeader + 0x44, *(short *) ((char *) currentLeader + 0xae), 1);
+            PlacePartyAtPosition_ov017_021921fc((char *) currentLeader + 0x44, *(short *) ((char *) currentLeader + 0xae), 1);
             inn->step_3b8_ = inn->step_3b8_ + 1;
         }
     }

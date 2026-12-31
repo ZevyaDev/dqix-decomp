@@ -177,7 +177,7 @@ void DestroySkillEntriesPanel_ov013_02186fa0(Struct_ov023_021f1234* panel);
 void ApplySkillPointAllocation_ov013_02184c8c(Struct_ov023_021f1234_5* allocationWindows, void* member);
 unsigned char LearnNewSkillEntries_0209a678(char* skillTable, void* partyMember, unsigned short* outLearnedSkillEntryIds);
 void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
-void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
+void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, int isLevelApplied, int isAppliedImmediately, int isFullRestore);
 void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short* learnedSkillEntryIds, int learnedSkillEntryCount);
@@ -346,7 +346,7 @@ extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struc
                     phaseState->learnedSkillEntryCount_e2_ = LearnNewSkillEntries_0209a678(phaseState->skillTable_e8_, partyMember, phaseState->learnedSkillEntryIds_74_);
                     CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char*)partyMember), 0);
                 }
-                func_ov017_021cc730(memberIndex, 0, 0, 1);
+                QueuePartyMemberVocationProgressPacket_ov017_021cc730(memberIndex, 0, 0, 1);
                 QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
                 if (phaseState->learnedSkillEntryCount_e2_ != 0)

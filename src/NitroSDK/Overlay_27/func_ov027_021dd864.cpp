@@ -9,18 +9,18 @@ struct Struct_ov027_021e3424_5 {
 
 extern Struct_ov027_021e3424_5 gMultibootFragmentReceiver_ov027_021e3424;
 
-// USA: func_ov027_021dd864
-extern "C" ARM int func_ov027_021dd864(int arg0) {
-    unsigned short var0 = 0;
-    unsigned int var1;
-    int var2 = gMultibootFragmentReceiver_ov027_021e3424.fragmentCount_c_;
-    if (var2 <= 0) goto allSet;
+// USA: HasAllMultibootFragments_ov027_021dd864
+extern "C" ARM int HasAllMultibootFragments_ov027_021dd864(int childId) {
+    unsigned short fragmentIndex = 0;
+    unsigned int receivedFragmentMask;
+    int fragmentCount = gMultibootFragmentReceiver_ov027_021e3424.fragmentCount_c_;
+    if (fragmentCount <= 0) goto allSet;
     {
-        var1 = *(unsigned int*)(gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ + (arg0 - 1) * 4 + 0x1e0);
+        receivedFragmentMask = *(unsigned int*)(gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ + (childId - 1) * 4 + 0x1e0);
         do {
-            if (!(var1 & (1 << var0))) return 0;
-            var0++;
-        } while (var0 < var2);
+            if (!(receivedFragmentMask & (1 << fragmentIndex))) return 0;
+            fragmentIndex++;
+        } while (fragmentIndex < fragmentCount);
     }
 allSet:
     return 1;

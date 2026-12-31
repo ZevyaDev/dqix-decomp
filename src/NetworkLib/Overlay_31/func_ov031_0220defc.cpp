@@ -18,10 +18,10 @@ extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
 extern "C" int ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
 extern "C" void StoreFoundAccessPoint_ov031_0220ec5c(int, unsigned short);
-extern "C" void func_ov031_0220d9c8(short, short, int, int, int);
+extern "C" void CallAccessPointRequestCallback_ov031_0220d9c8(short, short, int, int, int);
 extern "C" unsigned int func_ov031_0220db38(unsigned int);
 extern "C" unsigned int func_ov031_0220db64(unsigned int);
-extern "C" int func_ov031_0220d8f4(unsigned short);
+extern "C" int FindNextSearchChannel_ov031_0220d8f4(unsigned short);
 extern "C" int StartWirelessSearch_020d5340(int, WirelessSearchSettings_02101680*);
 extern "C" int StopWirelessSearch_020d5490(int);
 extern "C" int ResetAccessPointWireless_ov031_0220db6c();
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
                 if ((int)arg0->unknown_e_ > 0) {
                     do {
                         StoreFoundAccessPoint_ov031_0220ec5c(arg0->pFoundAccessPoints_10_[var1], arg0->signalStrengths_50_[var1]);
-                        func_ov031_0220d9c8(7, 0, arg0->pFoundAccessPoints_10_[var1], (int)arg0, 0x71a);
+                        CallAccessPointRequestCallback_ov031_0220d9c8(7, 0, arg0->pFoundAccessPoints_10_[var1], (int)arg0, 0x71a);
                         ++var1;
                     } while (var1 < arg0->unknown_e_);
                 }
@@ -58,10 +58,10 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
                     if (var3 != 0) {
                         unsigned int var4 = gAccessPointConnection_ov031_0224e53c->unknown_2284_;
                         if (var4 % var3 == 0)
-                            func_ov031_0220d9c8(8, 0, var4, 0, 0x728);
+                            CallAccessPointRequestCallback_ov031_0220d9c8(8, 0, var4, 0, 0x728);
                     }
                 }
-                int var5 = func_ov031_0220d8f4(32 - func_ov031_0220db64(arg0->unknown_a_));
+                int var5 = FindNextSearchChannel_ov031_0220d8f4(32 - func_ov031_0220db64(arg0->unknown_a_));
                 gAccessPointConnection_ov031_0224e53c->unknown_2288_.channelMask_6_ = (1 << var5) >> 1;
             }
             InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,

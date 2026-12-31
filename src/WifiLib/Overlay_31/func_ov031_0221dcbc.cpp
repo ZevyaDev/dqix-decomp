@@ -22,7 +22,7 @@ extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
 extern "C" void WriteAOSSMessageBody_ov031_0221dfd4(int, void*, const void*, short*, short*, signed char*);
 extern "C" int ApplyAOSSCipher_ov031_0221e354(void*, int, const char*, int);
-extern "C" void func_ov031_0221e028(void*, int, int, int, signed char, signed char, const void*);
+extern "C" void WriteAOSSPacketHeader_ov031_0221e028(void*, int, int, int, signed char, signed char, const void*);
 extern "C" int SendAOSSPacket_ov031_0221e080(const void*, int, int, int);
 
 // USA: SendAOSSFirstMessage_ov031_0221dcbc
@@ -55,7 +55,7 @@ extern "C" THUMB int SendAOSSFirstMessage_ov031_0221dcbc(int addresses, const vo
         if (message) FreeAOSSMemory_ov031_0221c4ac((int)message);
         return -1;
     }
-    func_ov031_0221e028(packet, 0x1000, packetFields.bodyLength_4_, packetFields.packetFlags_2_, packetFields.checksum_0_, 0x11, &packetFields.messageId_6_);
+    WriteAOSSPacketHeader_ov031_0221e028(packet, 0x1000, packetFields.bodyLength_4_, packetFields.packetFlags_2_, packetFields.checksum_0_, 0x11, &packetFields.messageId_6_);
     packetFields.bodyLength_4_ += 24;
     SendAOSSPacket_ov031_0221e080(packet, packetFields.bodyLength_4_, 255, socket);
     if (message) FreeAOSSMemory_ov031_0221c4ac((int)message);

@@ -57,7 +57,7 @@ struct Struct_ov017_0219344c {
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
 extern "C" void ClearWallCollision_02033f2c(Struct_02033f2c* object);
-extern "C" int func_ov017_0218df50(void* arg0, void* arg1);
+extern "C" int CollideObjectWithNPCs_ov017_0218df50(void* object, void* isNPCPushed);
 extern "C" int UpdatePotOrBarrelContact_ov017_0218dfd8(Struct_ov017_0219344c_2* object);
 extern "C" int GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
 extern "C" int IsObstaclePushDisabled_02039dcc(unsigned char* object);
@@ -70,7 +70,7 @@ extern "C" int SetMotion_02033b88(Struct_02010604* object, int motion);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void StopGesture_020531f0(GameObject* gameObject);
 extern "C" unsigned char* GetChest_020177a8(unsigned char* zone, int index);
-extern "C" void func_ov017_0218daa8(void* arg0, Struct_ov009_0218aa28* arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void ScaleLeaderSpeedTowardPosition_ov017_0218daa8(void* gameResources, Struct_ov009_0218aa28* position, int speedScale, int dotThreshold, unsigned char isInputIgnored);
 extern "C" unsigned char* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 
 #define SETUP_PROBE()                                          \
@@ -167,7 +167,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
         if (stepCount == 2 && i == 0 && hasHitNPC != NULL && hasHitObstacle != NULL) {
             stepEntryPosition = object->position_;
             stepFallbackPosition = &stepEntryPosition;
-            hasHitNPCAtMidPosition |= func_ov017_0218df50(object, 0);
+            hasHitNPCAtMidPosition |= CollideObjectWithNPCs_ov017_0218df50(object, 0);
             hasHitObstacleAtMidPosition |= hasHitNPCAtMidPosition;
             hasHitObstacleAtMidPosition |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
             Vector3i pushedPosition = object->position_;
@@ -185,7 +185,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
                     break;
                 }
                 if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)object)) {
-                    *hasHitNPC |= func_ov017_0218df50(object, 0);
+                    *hasHitNPC |= CollideObjectWithNPCs_ov017_0218df50(object, 0);
                     *hasHitObstacle |= *hasHitNPC;
                     *hasHitObstacle |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
                     if (*hasHitObstacle != 0) {
@@ -198,7 +198,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
             Vector3fix_Add(&nextPosition, &stepOffset, &nextPosition);
             object->position_ = nextPosition;
             if (hasHitNPC != NULL && hasHitObstacle != NULL) {
-                *hasHitNPC |= func_ov017_0218df50(object, 0);
+                *hasHitNPC |= CollideObjectWithNPCs_ov017_0218df50(object, 0);
                 *hasHitObstacle |= *hasHitNPC;
                 *hasHitObstacle |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
                 if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)object) && *hasHitObstacle != 0) {
@@ -273,12 +273,12 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
         if (prompt->kind_0_ == 2) {
             unsigned char* chest = GetChest_020177a8(zoneForPrompt, prompt->targetIndex_2_);
             if (chest != NULL) {
-                func_ov017_0218daa8(gameResourcesForPrompt, (Struct_ov009_0218aa28*)chest, 0xccc, 0, 0);
+                ScaleLeaderSpeedTowardPosition_ov017_0218daa8(gameResourcesForPrompt, (Struct_ov009_0218aa28*)chest, 0xccc, 0, 0);
             }
         } else if (chestWallHitCount == 0 && recheckChestWallHitCount == 0 && prompt->kind_0_ == 5) {
             unsigned char* potOrBarrel = GetPotOrBarrel_0201777c((Zone3D_02017098*)zoneForPrompt, prompt->targetIndex_2_);
             if (potOrBarrel != NULL) {
-                func_ov017_0218daa8(gameResourcesForPrompt, (Struct_ov009_0218aa28*)(potOrBarrel + 0x24), 0xc51, 0, 0);
+                ScaleLeaderSpeedTowardPosition_ov017_0218daa8(gameResourcesForPrompt, (Struct_ov009_0218aa28*)(potOrBarrel + 0x24), 0xc51, 0, 0);
             }
         }
     }

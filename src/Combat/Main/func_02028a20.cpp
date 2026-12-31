@@ -59,15 +59,15 @@ extern "C" ARM void func_02028a20(int arg0, int arg1, const unsigned char* arg2)
         if (var8 == NULL) {
             return;
         }
-        var4 = var8->unknown_2_;
-        var5 = var8->unknown_3_;
+        var4 = var8->glyphWidth_2_;
+        var5 = var8->glyphHeight_3_;
     } else if ((unsigned int)(data_020ef74c[0].unknown_c_ - 5) <= 1) {
         Struct_0203bebc* var8 = GetFontSetForFontSize_020429bc(12);
         if (var8 == NULL) {
             return;
         }
-        var4 = var8->unknown_2_;
-        var5 = var8->unknown_3_;
+        var4 = var8->glyphWidth_2_;
+        var5 = var8->glyphHeight_3_;
         var6 = 12;
         var7 = 13;
     }

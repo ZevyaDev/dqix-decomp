@@ -12,7 +12,6 @@
 #endif
 
 #if defined(jpn)
-#define func_ov006_021580b8 func_ov006_02159668
 #define LOW_REGION(j,u) (j)
 #else
 #define LOW_REGION(j,u) (u)
@@ -27,8 +26,8 @@ struct BGLayer_0204b8d0;
 struct MenuLayout_0207fcb8;
 struct MenuLayout_0207fd00;
 struct MenuLayout_0207fd44_2;
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 struct YesNoWindow_020e28dc;
 struct YesNoWindow_020e2794_2;
 struct Struct_02075db0;
@@ -52,7 +51,7 @@ struct Struct_ov006_021580b8_2 {
     short drawX_4_;
     short drawY_6_;
     char unknown_8_[0xd];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 struct Struct_ov006_02156e54_2 {
@@ -177,118 +176,118 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char hasHostDisconnected_434_;
 };
 
-// USA: func_ov006_021580b8
-extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
+// USA: DrawKrakPotMenu_ov006_021580b8
+extern "C" ARM void DrawKrakPotMenu_ov006_021580b8(KrakPotMenu_ov006_02157a60* menu)
 {
-    if (arg0->state_38f_ != 0)
+    if (menu->state_38f_ != 0)
     {
-        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0))
-            func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[26], 2, 0x61, 0x64, 1);
-        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1))
+        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)menu->unknown_14_, 0))
+            func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[26], 2, 0x61, 0x64, 1);
+        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)menu->unknown_14_, 1))
         {
-            func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
-            if (arg0->blinkTimer_42c_ > 0x1f)
-                func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[28], 0x78, 0xb6, 0x63, 1);
+            func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
+            if (menu->blinkTimer_42c_ > 0x1f)
+                func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[28], 0x78, 0xb6, 0x63, 1);
         }
         else
         {
-            arg0->blinkTimer_42c_ = 0;
+            menu->blinkTimer_42c_ = 0;
         }
-        DrawKrakPotItemSprites_ov006_02154a60(arg0->unknown_10_);
-        ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_54_))->PrepareIndexBuffer((void*)(0));
-        void* var0 = ((void*)((BGLayer*)((BGLayer_0204af14*)arg0->unknown_54_))->GetSprite(arg0->bgSpriteIndex_397_));
-        if (var0 != 0)
-            ((BGLayer*)(arg0->unknown_54_))->BlitSprite((const BGLayer::Sprite*)(var0), 0, 0, 0xffff);
+        DrawKrakPotItemSprites_ov006_02154a60(menu->unknown_10_);
+        ((BGLayer*)((BGLayer_0204b010*)menu->unknown_54_))->PrepareIndexBuffer((void*)(0));
+        void* bgSprite = ((void*)((BGLayer*)((BGLayer_0204af14*)menu->unknown_54_))->GetSprite(menu->bgSpriteIndex_397_));
+        if (bgSprite != 0)
+            ((BGLayer*)(menu->unknown_54_))->BlitSprite((const BGLayer::Sprite*)(bgSprite), 0, 0, 0xffff);
 #if !defined(jpn)
-        if (arg0->bgSpriteIndex_397_ == 1)
+        if (menu->bgSpriteIndex_397_ == 1)
         {
-            unsigned int var1 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-            unsigned char var2 = 1;
-            switch (var1)
+            unsigned int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+            unsigned char languageSpriteIndex = 1;
+            switch (language)
             {
             case 2:
-                var2 = 3;
+                languageSpriteIndex = 3;
                 break;
             case 4:
-                var2 = 4;
+                languageSpriteIndex = 4;
                 break;
             case 3:
-                var2 = 5;
+                languageSpriteIndex = 5;
                 break;
             case 5:
-                var2 = 6;
+                languageSpriteIndex = 6;
                 break;
             }
-            if (var2 > 1)
-                ((BGLayer*)((BGLayer_0204b8d0*)arg0->unknown_54_))->BlitSpriteByIndex(var2, 0, 0, 0x16, 2, 9, 2, 0xffff);
+            if (languageSpriteIndex > 1)
+                ((BGLayer*)((BGLayer_0204b8d0*)menu->unknown_54_))->BlitSpriteByIndex(languageSpriteIndex, 0, 0, 0x16, 2, 9, 2, 0xffff);
         }
 #endif
-        void* var3 = arg0->unknown_14_;
-        ClearMenuLayoutBGScreenData_0207fcb8((MenuLayout_0207fcb8*)var3);
-        DrawMenuLayoutWindows_0207fd00((MenuLayout_0207fd00*)var3);
-        FillBGUnderMenuLayoutWindows_0207fe80(var3, 2, 1, 1);
-        ((BGLayer*)(arg0->unknown_54_))->CleanIndexBufferCache((const void*)(0));
-        FlushMenuLayoutBGScreenData_0207fd44((MenuLayout_0207fd44_2*)var3);
-        if (arg0->unknown_394_ & 0x200)
+        void* menuLayout = menu->unknown_14_;
+        ClearMenuLayoutBGScreenData_0207fcb8((MenuLayout_0207fcb8*)menuLayout);
+        DrawMenuLayoutWindows_0207fd00((MenuLayout_0207fd00*)menuLayout);
+        FillBGUnderMenuLayoutWindows_0207fe80(menuLayout, 2, 1, 1);
+        ((BGLayer*)(menu->unknown_54_))->CleanIndexBufferCache((const void*)(0));
+        FlushMenuLayoutBGScreenData_0207fd44((MenuLayout_0207fd44_2*)menuLayout);
+        if (menu->unknown_394_ & 0x200)
         {
-            arg0->blinkTimer_42c_ = 0;
-            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->PlaySpriteAnimation(1);
-            Struct_ov006_021580b8_2* var4 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(0));
-            if (var4 != 0)
-                var4->unknown_15_ &= ~8;
-            var4 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(1));
-            if (var4 != 0)
-                var4->unknown_15_ |= 8;
-            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)arg0->pSpriteList_28_))->UpdateAll(arg0->unknown_34c_);
-            var4 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(1));
-            if (var4 != 0)
+            menu->blinkTimer_42c_ = 0;
+            ((OBJSpriteSet::List*)((SpriteList_0205a254*)menu->pSpriteList_28_))->PlaySpriteAnimation(1);
+            Struct_ov006_021580b8_2* sprite = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)menu->pSpriteList_28_))->GetSprite(0));
+            if (sprite != 0)
+                sprite->flags_15_ &= ~8;
+            sprite = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)menu->pSpriteList_28_))->GetSprite(1));
+            if (sprite != 0)
+                sprite->flags_15_ |= 8;
+            ((OBJSpriteSet::List*)((SpriteList_0205a330*)menu->pSpriteList_28_))->UpdateAll(menu->unknown_34c_);
+            sprite = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)menu->pSpriteList_28_))->GetSprite(1));
+            if (sprite != 0)
             {
-                var4->drawX_4_ = 0xd7;
-                var4->drawY_6_ = 0x96;
+                sprite->drawX_4_ = 0xd7;
+                sprite->drawY_6_ = 0x96;
             }
-            ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawAll();
+            ((OBJSpriteSet*)(menu->spriteSet_ac_))->DrawAll();
         }
         else
         {
-            Struct_ov006_021580b8_2* var5 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(1));
-            if (var5 != 0)
-                var5->unknown_15_ &= ~8;
+            Struct_ov006_021580b8_2* savingSprite = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)menu->pSpriteList_28_))->GetSprite(1));
+            if (savingSprite != 0)
+                savingSprite->flags_15_ &= ~8;
         }
-        if (arg0->messageId_37e_ < 0)
+        if (menu->messageId_37e_ < 0)
         {
-            if (arg0->unknown_18_ != 0 && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_18_))
-                DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)arg0->unknown_18_, arg0->spriteSet_ac_);
+            if (menu->unknown_18_ != 0 && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)menu->unknown_18_))
+                DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)menu->unknown_18_, menu->spriteSet_ac_);
             else
-                DrawKrakPotMenuCursorSprite_ov006_021585c4(arg0);
+                DrawKrakPotMenuCursorSprite_ov006_021585c4(menu);
         }
-        func_ov006_0215868c(arg0);
-        func_ov006_021587d0(arg0);
-        func_ov006_02158914(arg0);
-        arg0->isQuantityLowered_431_ = 0;
-        arg0->isQuantityRaised_430_ = 0;
+        func_ov006_0215868c(menu);
+        func_ov006_021587d0(menu);
+        func_ov006_02158914(menu);
+        menu->isQuantityLowered_431_ = 0;
+        menu->isQuantityRaised_430_ = 0;
     }
-    if (arg0->isResultShown_3b4_ != 0)
+    if (menu->isResultShown_3b4_ != 0)
     {
-        unsigned char var6 = arg0->state_38f_;
-        if (var6 != 8 && var6 != 11)
+        unsigned char state = menu->state_38f_;
+        if (state != 8 && state != 11)
             return;
-        short var7;
-        short var8;
-        func_020807c4(arg0->unknown_14_, 0x12, &var7, &var8);
-        Struct_ov006_021580b8* var9 = &arg0->pMetatiles_24_[17];
-        if (var9 != 0)
+        short windowX;
+        short windowY;
+        func_020807c4(menu->unknown_14_, 0x12, &windowX, &windowY);
+        Struct_ov006_021580b8* iconBackgroundMetatile = &menu->pMetatiles_24_[17];
+        if (iconBackgroundMetatile != 0)
         {
-            var9->positionX_14_ = (var7 + 4) << 12;
-            var9->positionY_18_ = (var8 + 4) << 12;
-            var9->unknown_22_ = 0x32;
-            var9->unknown_26_ = 1;
-            ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var9));
+            iconBackgroundMetatile->positionX_14_ = (windowX + 4) << 12;
+            iconBackgroundMetatile->positionY_18_ = (windowY + 4) << 12;
+            iconBackgroundMetatile->unknown_22_ = 0x32;
+            iconBackgroundMetatile->unknown_26_ = 1;
+            ((OBJSpriteSet*)(menu->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(iconBackgroundMetatile));
         }
-        unsigned int var10 = func_0203be4c(func_0203bd08());
-        arg0->unknown_3b8_.unknown_4c_ = 0;
-        arg0->unknown_3b8_.pOAMEntries_14_ = var10 + 0x1b8;
-        arg0->unknown_3b8_.unknown_44_ = 0x37;
-        SetOBJSPRSpriteScale_02076988((int*)&arg0->unknown_3b8_, 0x1000, 0x1000);
-        DrawOBJSPRSprite_02075db0((Struct_02075db0*)&arg0->unknown_3b8_, var7 + 8, var8 + 8);
+        unsigned int subOAMBuffer = func_0203be4c(func_0203bd08());
+        menu->unknown_3b8_.unknown_4c_ = 0;
+        menu->unknown_3b8_.pOAMEntries_14_ = subOAMBuffer + 0x1b8;
+        menu->unknown_3b8_.unknown_44_ = 0x37;
+        SetOBJSPRSpriteScale_02076988((int*)&menu->unknown_3b8_, 0x1000, 0x1000);
+        DrawOBJSPRSprite_02075db0((Struct_02075db0*)&menu->unknown_3b8_, windowX + 8, windowY + 8);
     }
 }

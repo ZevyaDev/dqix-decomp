@@ -64,51 +64,51 @@ struct Struct_ov014_02184dcc {
 
 extern "C" bool ResetMonsterHauntsLoad_ov014_02188d10(Struct_ov014_021845ec* monsterHaunts);
 
-// USA: func_ov014_02184f78
-extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3) {
-    if (arg0->state_7c_ == 0)
+// USA: StartMonsterPageLoad_ov014_02184f78
+extern "C" ARM void StartMonsterPageLoad_ov014_02184f78(Struct_ov014_02184dcc* monsterPage, Struct_ov014_02184f78* monsterListItem, Struct_020a95a4_5* monsterListEntry, bool isNewMonster) {
+    if (monsterPage->state_7c_ == 0)
         return;
-    if (arg1 == NULL || arg2 == NULL) {
-        arg0->unknown_48_ = arg1;
+    if (monsterListItem == NULL || monsterListEntry == NULL) {
+        monsterPage->unknown_48_ = monsterListItem;
         return;
     }
 
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_6c_ >= 0) {
-        var0->RemoveTask(arg0->loadTaskId_6c_);
-        arg0->loadTaskId_6c_ = -1;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (monsterPage->loadTaskId_6c_ >= 0) {
+        backgroundLoader->RemoveTask(monsterPage->loadTaskId_6c_);
+        monsterPage->loadTaskId_6c_ = -1;
     }
-    for (int var1 = 0; var1 < 5; var1++) {
-        short var2 = arg0->loadTaskIds_86_[var1];
-        if (var2 >= 0) {
-            BackgroundLoader::GetInstance()->RemoveTask(var2);
-            arg0->loadTaskIds_86_[var1] = -1;
+    for (int i = 0; i < 5; i++) {
+        short loadTaskId = monsterPage->loadTaskIds_86_[i];
+        if (loadTaskId >= 0) {
+            BackgroundLoader::GetInstance()->RemoveTask(loadTaskId);
+            monsterPage->loadTaskIds_86_[i] = -1;
         }
     }
-    ResetMonsterHauntsLoad_ov014_02188d10(&arg0->monsterHaunts_1c_);
-    arg0->step_7f_ = 0;
-    arg0->textPage_80_ = 0;
-    arg0->unknown_48_ = arg1;
-    arg0->pMonsterListEntry_50_ = arg2;
-    arg0->pDropItemNames_60_[0][0] = '\0';
-    arg0->pDropItemNames_60_[1][0] = '\0';
-    arg0->pText_68_[0] = '\0';
-    arg0->flags_81_ |= 1;
-    arg0->flags_81_ &= ~8;
-    arg0->unknown_82_2_ = arg3;
-    if (!arg0->unknown_48_->isDefeated_13_1_) {
-        arg0->flags_81_ &= ~1;
-        arg0->flags_81_ |= 0x10;
-        arg0->flags_81_ &= ~4;
-        arg0->isButtonIconPending_93_ = false;
+    ResetMonsterHauntsLoad_ov014_02188d10(&monsterPage->monsterHaunts_1c_);
+    monsterPage->step_7f_ = 0;
+    monsterPage->textPage_80_ = 0;
+    monsterPage->unknown_48_ = monsterListItem;
+    monsterPage->pMonsterListEntry_50_ = monsterListEntry;
+    monsterPage->pDropItemNames_60_[0][0] = '\0';
+    monsterPage->pDropItemNames_60_[1][0] = '\0';
+    monsterPage->pText_68_[0] = '\0';
+    monsterPage->flags_81_ |= 1;
+    monsterPage->flags_81_ &= ~8;
+    monsterPage->unknown_82_2_ = isNewMonster;
+    if (!monsterPage->unknown_48_->isDefeated_13_1_) {
+        monsterPage->flags_81_ &= ~1;
+        monsterPage->flags_81_ |= 0x10;
+        monsterPage->flags_81_ &= ~4;
+        monsterPage->isButtonIconPending_93_ = false;
         return;
     }
 
-    arg0->flags_81_ &= ~0x10;
-    if (arg0->unknown_70_ >= 0) {
-        var0->RemoveTask(arg0->unknown_70_);
-        arg0->unknown_70_ = -1;
+    monsterPage->flags_81_ &= ~0x10;
+    if (monsterPage->unknown_70_ >= 0) {
+        backgroundLoader->RemoveTask(monsterPage->unknown_70_);
+        monsterPage->unknown_70_ = -1;
     }
-    arg0->unknown_7e_ = 0;
-    arg0->isButtonIconPending_93_ = true;
+    monsterPage->unknown_7e_ = 0;
+    monsterPage->isButtonIconPending_93_ = true;
 }

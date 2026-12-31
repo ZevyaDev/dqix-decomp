@@ -24,26 +24,26 @@ struct Struct_ov031_02290ca0_4 {
 };
 extern struct Struct_ov031_02290ca0_4 gConnectionSettingsPage_ov031_02290ca0;
 
-// USA: func_ov031_0222f20c
-extern "C" ARM void func_ov031_0222f20c(int arg0) {
-	if (IsConnectionSettingsItemEnabled_ov031_0222fd9c(arg0) == 0) {
+// USA: ChooseConnectionSettingsItem_ov031_0222f20c
+extern "C" ARM void ChooseConnectionSettingsItem_ov031_0222f20c(int item) {
+	if (IsConnectionSettingsItemEnabled_ov031_0222fd9c(item) == 0) {
 		PlayWifiSetupSoundEffect_ov031_02236878(9);
 		return;
 	}
-	switch (arg0) {
+	switch (item) {
 	case 2:
 	case 3:
 		PlayWifiSetupSoundEffect_ov031_02236878(6);
-		ApplyAutoIPAddressChoice_ov031_0222f38c((unsigned char)(((arg0 - 2) ^ 1) != 0));
+		ApplyAutoIPAddressChoice_ov031_0222f38c((unsigned char)(((item - 2) ^ 1) != 0));
 		return;
 	case 7:
 	case 8:
 		PlayWifiSetupSoundEffect_ov031_02236878(6);
-		func_ov031_0222f3f8((unsigned char)(((arg0 - 7) ^ 1) != 0));
+		func_ov031_0222f3f8((unsigned char)(((item - 7) ^ 1) != 0));
 		return;
 	default:
-		gConnectionSettingsPage_ov031_02290ca0.pWork_8_[0x40] = (unsigned char)arg0;
-		if (arg0 == 0xb || arg0 == 0xc) {
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_[0x40] = (unsigned char)item;
+		if (item == 0xb || item == 0xc) {
 			func_ov031_02230ca4();
 			if (func_ov031_02230df0() == 0) {
 				PlayWifiSetupSoundEffect_ov031_02236878(9);
@@ -51,16 +51,16 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 				SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02230e90);
 				return;
 			}
-			if (arg0 == 0xb) PlayWifiSetupSoundEffect_ov031_02236878(6);
+			if (item == 0xb) PlayWifiSetupSoundEffect_ov031_02236878(6);
 			else PlayWifiSetupSoundEffect_ov031_02236878(0xe);
-		} else if (arg0 == 0xd) {
+		} else if (item == 0xd) {
 			func_ov031_02230ca4();
 			PlayWifiSetupSoundEffect_ov031_02236878(7);
 		} else {
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
-			unsigned char var0 = (&gConnectionSettingsItemRows_ov031_02249054)[arg0];
-			int var1 = GetVisibleConnectionSettingsRow_ov031_022305a4(var0);
-			SetConnectionSettingsRowButton_ov031_0222fe30(0, 1, var1);
+			unsigned char row = (&gConnectionSettingsItemRows_ov031_02249054)[item];
+			int visibleRow = GetVisibleConnectionSettingsRow_ov031_022305a4(row);
+			SetConnectionSettingsRowButton_ov031_0222fe30(0, 1, visibleRow);
 			PlaceConnectionSettingsRowSprites_ov031_02230120();
 		}
 		DisableScrollBarInput_ov031_0223521c();

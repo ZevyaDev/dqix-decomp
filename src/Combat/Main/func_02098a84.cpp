@@ -13,7 +13,7 @@ struct Struct_02098630 {
     unsigned char unknown_14_[0xe8 - 0x14];
 };
 
-extern "C" struct Struct_02098630* func_02098834(struct Struct_02098630* arg0, struct Struct_02098630* arg1);
+extern "C" struct Struct_02098630* CopyGuestRecord_02098834(struct Struct_02098630* destination, struct Struct_02098630* source);
 extern "C" void ResetGuestRecord_02098364(void* guest);
 
 struct Struct_02098a84 {
@@ -25,123 +25,123 @@ struct Struct_02098a84 {
     int keptGuestCount_1b74_;
 };
 
-// USA: func_02098a84
-extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
-    Struct_02098630* var0 = arg0->unknown_0_;
-    if (arg0->unknown_1b38_ == 0) {
+// USA: MakeRoomForGuest_02098a84
+extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
+    Struct_02098630* guestRecords = questersRest->unknown_0_;
+    if (questersRest->unknown_1b38_ == 0) {
         return 0;
     }
 
-    int var1 = 0;
-    int var2 = var1;
-    int var3 = var1 - 1;
-    int var4 = 1;
-    for (int var5 = var1; var5 < 0x1e; var5++) {
-        struct Struct_02098630* var6 = &var0[var5];
-        if (var6->unknown_10_0_ == 0) {
-            var3 = var5;
+    int i = 0;
+    int vacatedSlotIndex = i;
+    int firstFreeSlotIndex = i - 1;
+    int hasNoMovableGuest = 1;
+    for (int j = i; j < 0x1e; j++) {
+        struct Struct_02098630* checkedGuest = &guestRecords[j];
+        if (checkedGuest->unknown_10_0_ == 0) {
+            firstFreeSlotIndex = j;
             break;
         }
-        if (var6->unknown_c_4_ == 9 || var6->unknown_c_4_ == 10) {
+        if (checkedGuest->unknown_c_4_ == 9 || checkedGuest->unknown_c_4_ == 10) {
             continue;
         }
-        if (func_02098e3c(arg0, var6->unknown_10_2_) == 0) {
-            var4 = 0;
+        if (func_02098e3c(questersRest, checkedGuest->unknown_10_2_) == 0) {
+            hasNoMovableGuest = 0;
         }
     }
 
-    if (var3 == 0) {
+    if (firstFreeSlotIndex == 0) {
         return 0;
     }
 
-    if (var3 != -1) {
-        if (var4) {
-            if (var3 < 6) {
-                return var3;
+    if (firstFreeSlotIndex != -1) {
+        if (hasNoMovableGuest) {
+            if (firstFreeSlotIndex < 6) {
+                return firstFreeSlotIndex;
             }
-            func_02098834(&var0[var3], &var0[arg0->keptGuestCount_1b74_]);
-            ResetGuestRecord_02098364(&var0[arg0->keptGuestCount_1b74_]);
-            return arg0->keptGuestCount_1b74_;
+            CopyGuestRecord_02098834(&guestRecords[firstFreeSlotIndex], &guestRecords[questersRest->keptGuestCount_1b74_]);
+            ResetGuestRecord_02098364(&guestRecords[questersRest->keptGuestCount_1b74_]);
+            return questersRest->keptGuestCount_1b74_;
         }
-        var1 = var3;
+        i = firstFreeSlotIndex;
     } else {
-        for (int var7 = 0x1d; var7 >= 0; var7--) {
-            struct Struct_02098630* var8 = &var0[var7];
-            if (var8->unknown_c_4_ == 9 || var8->unknown_c_4_ == 10) {
+        for (int j = 0x1d; j >= 0; j--) {
+            struct Struct_02098630* lastGuest = &guestRecords[j];
+            if (lastGuest->unknown_c_4_ == 9 || lastGuest->unknown_c_4_ == 10) {
                 continue;
             }
-            if (func_02098e3c(arg0, var8->unknown_10_2_) == 0) {
-                var1 = var7;
+            if (func_02098e3c(questersRest, lastGuest->unknown_10_2_) == 0) {
+                i = j;
                 break;
             }
         }
     }
 
-    for (int var9 = var1 - 1; var9 >= 0; var9--) {
-        struct Struct_02098630* var10 = &var0[var9];
-        if (var10->unknown_c_4_ == 9 || var10->unknown_c_4_ == 10) {
+    for (int j = i - 1; j >= 0; j--) {
+        struct Struct_02098630* movedGuest = &guestRecords[j];
+        if (movedGuest->unknown_c_4_ == 9 || movedGuest->unknown_c_4_ == 10) {
             continue;
         }
-        if (func_02098e3c(arg0, var10->unknown_10_2_) == 0) {
-            var2 = var9;
-            func_02098834(&var0[var1], var10);
-            var1 = var9;
+        if (func_02098e3c(questersRest, movedGuest->unknown_10_2_) == 0) {
+            vacatedSlotIndex = j;
+            CopyGuestRecord_02098834(&guestRecords[i], movedGuest);
+            i = j;
         }
     }
-    struct Struct_02098630* var11 = &var0[var2];
-    ResetGuestRecord_02098364(var11);
+    struct Struct_02098630* vacatedGuest = &guestRecords[vacatedSlotIndex];
+    ResetGuestRecord_02098364(vacatedGuest);
 
-    struct Struct_02098630* var12;
-    for (var1 = 0; var1 < 6; var1++) {
-        if (var0[var1].unknown_c_4_ == 9 || var0[var1].unknown_c_4_ == 10) {
+    struct Struct_02098630* suiteGuest;
+    for (i = 0; i < 6; i++) {
+        if (guestRecords[i].unknown_c_4_ == 9 || guestRecords[i].unknown_c_4_ == 10) {
             continue;
         }
-        var12 = &var0[var1];
-        if (func_02098e3c(arg0, var12->unknown_10_2_) == 0) {
-            var12->unknown_c_4_ = 2;
+        suiteGuest = &guestRecords[i];
+        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+            suiteGuest->unknown_c_4_ = 2;
         }
     }
-    for (var1 = 6; var1 < 12; var1++) {
-        if (var0[var1].unknown_c_4_ == 9 || var0[var1].unknown_c_4_ == 10) {
+    for (i = 6; i < 12; i++) {
+        if (guestRecords[i].unknown_c_4_ == 9 || guestRecords[i].unknown_c_4_ == 10) {
             continue;
         }
-        var12 = &var0[var1];
-        if (func_02098e3c(arg0, var12->unknown_10_2_) == 0) {
-            var12->unknown_c_4_ = 3;
+        suiteGuest = &guestRecords[i];
+        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+            suiteGuest->unknown_c_4_ = 3;
         }
     }
-    for (var1 = 12; var1 < 18; var1++) {
-        if (var0[var1].unknown_c_4_ == 9 || var0[var1].unknown_c_4_ == 10) {
+    for (i = 12; i < 18; i++) {
+        if (guestRecords[i].unknown_c_4_ == 9 || guestRecords[i].unknown_c_4_ == 10) {
             continue;
         }
-        var12 = &var0[var1];
-        if (func_02098e3c(arg0, var12->unknown_10_2_) == 0) {
-            var12->unknown_c_4_ = 4;
+        suiteGuest = &guestRecords[i];
+        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+            suiteGuest->unknown_c_4_ = 4;
         }
     }
-    for (var1 = 18; var1 < 24; var1++) {
-        if (var0[var1].unknown_c_4_ == 9 || var0[var1].unknown_c_4_ == 10) {
+    for (i = 18; i < 24; i++) {
+        if (guestRecords[i].unknown_c_4_ == 9 || guestRecords[i].unknown_c_4_ == 10) {
             continue;
         }
-        var12 = &var0[var1];
-        if (func_02098e3c(arg0, var12->unknown_10_2_) == 0) {
-            var12->unknown_c_4_ = 5;
+        suiteGuest = &guestRecords[i];
+        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+            suiteGuest->unknown_c_4_ = 5;
         }
     }
-    for (var1 = 24; var1 < 0x1e; var1++) {
-        if (var0[var1].unknown_c_4_ == 9 || var0[var1].unknown_c_4_ == 10) {
+    for (i = 24; i < 0x1e; i++) {
+        if (guestRecords[i].unknown_c_4_ == 9 || guestRecords[i].unknown_c_4_ == 10) {
             continue;
         }
-        var12 = &var0[var1];
-        if (func_02098e3c(arg0, var12->unknown_10_2_) == 0) {
-            var12->unknown_c_4_ = 6;
+        suiteGuest = &guestRecords[i];
+        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+            suiteGuest->unknown_c_4_ = 6;
         }
     }
 
-    if (var2 < 6) {
-        return var2;
+    if (vacatedSlotIndex < 6) {
+        return vacatedSlotIndex;
     }
-    func_02098834(var11, &var0[arg0->keptGuestCount_1b74_]);
-    ResetGuestRecord_02098364(&var0[arg0->keptGuestCount_1b74_]);
-    return arg0->keptGuestCount_1b74_;
+    CopyGuestRecord_02098834(vacatedGuest, &guestRecords[questersRest->keptGuestCount_1b74_]);
+    ResetGuestRecord_02098364(&guestRecords[questersRest->keptGuestCount_1b74_]);
+    return questersRest->keptGuestCount_1b74_;
 }

@@ -3,7 +3,7 @@
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 
-extern "C" void func_ov017_021b6790(void* arg0);
+extern "C" void ResetPattyMenuTask_ov017_021b6790(void* task);
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
 // USA: QueuePattyMenuAfterEvent_ov017_021b6728
@@ -13,7 +13,7 @@ extern "C" ARM void QueuePattyMenuAfterEvent_ov017_021b6728(char* gameResources,
 #else
  enum {Enum_ov017_021b6728_2816=0xb00, Enum_ov017_021b6728_1788=0x6fc};
 #endif
-	func_ov017_021b6790(*(void**)(gameResources + 0x3000 + Enum_ov017_021b6728_2816));
+	ResetPattyMenuTask_ov017_021b6790(*(void**)(gameResources + 0x3000 + Enum_ov017_021b6728_2816));
 	AppendToQueue_020469b4((struct Queue_0201bdac_2*)*(void**)(gameResources + 0x3000 + Enum_ov017_021b6728_1788),
 	                 (struct QueueNode_0201bdac*)*(void**)(gameResources + 0x3000 + Enum_ov017_021b6728_2816));
 	if (arg1 == 1) {

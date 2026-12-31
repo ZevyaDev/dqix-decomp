@@ -9,7 +9,7 @@
 extern "C" unsigned short CalculateHalfwordChecksum_ov027_021dab38(unsigned short* halfwords, int length);
 extern "C" void func_020ca390(int val, void* dst, unsigned int size);
 extern "C" void Memcpy16Bit_020ca3b8(int src, void* dst, int size);
-extern "C" void func_ov027_021db124(void);
+extern "C" void BeginMultibootConsoleListSend_ov027_021db124(void);
 extern "C" int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags);
 
 struct Struct_0202bc00 { unsigned char unknown_0_[0x16]; };
@@ -65,7 +65,7 @@ extern unsigned char data_ov027_021dd9e8[8];
 // USA: func_ov027_021db154
 extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned char arg2) {
     if (gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_26_ != gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_->unknown_4b4_) {
-        func_ov027_021db124();
+        BeginMultibootConsoleListSend_ov027_021db124();
     }
 
     gMultibootHostInfoSender_ov027_021dd940.unknown_44_ = (gMultibootHostInfoSender_ov027_021dd940.unknown_44_ & ~3) | 2;

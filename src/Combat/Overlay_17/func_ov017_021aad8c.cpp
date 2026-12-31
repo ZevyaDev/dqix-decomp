@@ -19,8 +19,8 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void* FindMenuLayoutWindow_02081da8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void* menuLayout, int windowId, int textId, short* outX, short* outY);
 extern "C" int GetMessageWindow_020421a0(void);
-struct SpriteAnimationList_0205a330;
-struct SpriteAnimationList_0205a254;
+struct SpriteList_0205a330;
+struct SpriteList_0205a254;
 
 struct Struct_ov017_021aad8c_3 {
     char unknown_0_[4];
@@ -75,16 +75,16 @@ extern "C" ARM void DrawDeadPartyMenuTask2D_ov017_021aad8c(struct Struct_ov017_0
     if (spriteSet != NULL && spriteList != NULL) {
         GameState* gameState = GameState::GetInstance();
         unsigned int tickCount = gameState->GetTickCount();
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)spriteList))->UpdateAll(tickCount);
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)spriteList))->PlaySpriteAnimation(cursorSpriteId);
+        ((OBJSpriteSet::List*)((struct SpriteList_0205a330*)spriteList))->UpdateAll(tickCount);
+        ((OBJSpriteSet::List*)((struct SpriteList_0205a254*)spriteList))->PlaySpriteAnimation(cursorSpriteId);
 
-        struct Struct_ov017_021aad8c_3* cursorSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)spriteList))->GetSprite(cursorSpriteId));
+        struct Struct_ov017_021aad8c_3* cursorSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteList_0205a254*)spriteList))->GetSprite(cursorSpriteId));
         if (cursorSprite != NULL) cursorSprite->flags_15_ |= 8;
 
         short spriteX;
         short spriteY = cursorY;
         spriteX = cursorX;
-        struct Struct_ov017_021aad8c_3* positionedSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)spriteList))->GetSprite(cursorSpriteId));
+        struct Struct_ov017_021aad8c_3* positionedSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteList_0205a254*)spriteList))->GetSprite(cursorSpriteId));
         if (positionedSprite != NULL) {
             positionedSprite->x_4_ = spriteX;
             positionedSprite->y_6_ = spriteY;

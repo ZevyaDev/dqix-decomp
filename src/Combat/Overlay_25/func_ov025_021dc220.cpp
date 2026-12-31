@@ -35,52 +35,52 @@ struct Struct_ov025_021dc220_2 {
 
 struct Struct_ov025_021dc220_3 {
     char unknown_0_[0x10];
-    struct Struct_ov025_021dc220_2* unknown_10_;
+    struct Struct_ov025_021dc220_2* pFirstActor_10_;
 };
 
-// USA: func_ov025_021dc220
-extern "C" ARM void func_ov025_021dc220(void* arg0) {
-    struct Struct_ov025_021dc220* var0 = (struct Struct_ov025_021dc220*)arg0;
-    GameState* var1 = GameState::GetInstance();
-    void* var2 = GetCurrentBattleAction_ov000_02160f20(arg0);
-    short var3 = -1;
+// USA: PrepareActionActors_ov025_021dc220
+extern "C" ARM void PrepareActionActors_ov025_021dc220(void* battleScene) {
+    struct Struct_ov025_021dc220* sceneView = (struct Struct_ov025_021dc220*)battleScene;
+    GameState* gameState = GameState::GetInstance();
+    void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+    short targetIndex = -1;
 
-    if (IsCurrentActionTargetSingledOut_ov000_021627fc(arg0)) {
+    if (IsCurrentActionTargetSingledOut_ov000_021627fc(battleScene)) {
         *(int*)(data_ov025_021ef404 + 4) = 1;
-        var0->step_eac_ = 6;
+        sceneView->step_eac_ = 6;
         {
-            void* var4 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)var2, 0);
-            if (var4 != NULL) {
-                var3 = *(short*)((char*)var4 + 0xe);
+            void* target = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)action, 0);
+            if (target != NULL) {
+                targetIndex = *(short*)((char*)target + 0xe);
             }
         }
     } else {
-        var0->step_eac_ = 3;
+        sceneView->step_eac_ = 3;
     }
 
-    if (var2 != NULL) {
-        struct Struct_ov025_021dc220_3* var5 = (struct Struct_ov025_021dc220_3*)var2;
-        struct Struct_ov025_021dc220_2* var6 = var5->unknown_10_;
-        int var7 = 1;
-        while (var6 != NULL) {
-            GameObject* var8 = var1->GetCombatantByIndex(var6->combatantIndex_20_);
-            if (var8 != NULL) {
-                StopCombatantSidestep_02049ae4((unsigned char*)var8);
-                if (var3 >= 0) {
-                    int var9 = var7;
-                    if (IsCombatantFacingFixed_02048c10((unsigned char*)var8) || var0->isActorTargetViewActive_e78_ == 0) {
-                        var9 = 0;
+    if (action != NULL) {
+        struct Struct_ov025_021dc220_3* actionView = (struct Struct_ov025_021dc220_3*)action;
+        struct Struct_ov025_021dc220_2* actor = actionView->pFirstActor_10_;
+        int isTurnedByDefault = 1;
+        while (actor != NULL) {
+            GameObject* actorCombatant = gameState->GetCombatantByIndex(actor->combatantIndex_20_);
+            if (actorCombatant != NULL) {
+                StopCombatantSidestep_02049ae4((unsigned char*)actorCombatant);
+                if (targetIndex >= 0) {
+                    int isTurnedToTarget = isTurnedByDefault;
+                    if (IsCombatantFacingFixed_02048c10((unsigned char*)actorCombatant) || sceneView->isActorTargetViewActive_e78_ == 0) {
+                        isTurnedToTarget = 0;
                     }
-                    if (var9) {
+                    if (isTurnedToTarget) {
                         if (_ZZ21inline_ov025_021dcf14vE1s != 0) {
-                            SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)var8, var3);
+                            SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)actorCombatant, targetIndex);
                         } else {
-                            FaceGameObject_02033920(var8, var3, 1);
+                            FaceGameObject_02033920(actorCombatant, targetIndex, 1);
                         }
                     }
                 }
             }
-            var6 = var6->pNext_30_;
+            actor = actor->pNext_30_;
         }
     }
 }

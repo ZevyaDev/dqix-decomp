@@ -21,7 +21,7 @@ extern "C" ARM void func_020a0644(Struct_0209ebe4_2* arg0, int arg1, int arg2) {
         var0 = arg0->pBattle_4_->defeatRecordCount_8e07_;
         for (var1 = 0; var1 < var0; var1++) {
             var3 = &arg0->pBattle_4_->defeatRecords_5c60_[var1];
-            if (var3 && func_0209e1cc(arg0, var3, Enum_0209ebe4_1, arg2)) {
+            if (var3 && TestDefeatRecordInactivityOrStance_0209e1cc(arg0, var3, Enum_0209ebe4_1, arg2)) {
                 memcpy(&arg0->matchingRecords_9c_[arg0->matchingRecordCount_98_++], var3, 0x40);
             }
         }
@@ -31,7 +31,7 @@ extern "C" ARM void func_020a0644(Struct_0209ebe4_2* arg0, int arg1, int arg2) {
         var2 = arg0->matchingRecords_9c_;
         for (var1 = 0; var1 < arg0->matchingRecordCount_98_; var1++) {
             var3 = &var2[var1];
-            if (func_0209e1cc(arg0, var3, Enum_0209ebe4_1, arg2)) {
+            if (TestDefeatRecordInactivityOrStance_0209e1cc(arg0, var3, Enum_0209ebe4_1, arg2)) {
                 int var4 = arg0->keptRecordCount_49c_;
                 arg0->keptRecordCount_49c_ = arg0->keptRecordCount_49c_ + 1;
                 memcpy(&arg0->keptRecords_4a0_[var4], var3, 0x40);

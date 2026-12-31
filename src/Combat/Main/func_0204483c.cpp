@@ -11,7 +11,7 @@ extern "C" ARM const char* func_020449a4(struct Struct_0204483c_2* arg0, const c
 extern "C" ARM void func_02044974(struct Struct_0204483c* arg0, int arg1);
 extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
 extern "C" ARM int ParseDecimal_02005a94(const char* string);
-extern "C" ARM void func_020457e8(struct Struct_0204483c_2* arg0, int arg1);
+extern "C" ARM void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageWindow, int waitTime);
 
 extern char data_020f00a3[];
 
@@ -55,7 +55,7 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
                 if (var7 < 0) {
                     var7 = 0;
                 }
-                func_020457e8(arg0, var7);
+                QueueMessageWaitTime_020457e8(arg0, var7);
                 func_02044974(var2, Enum_0204483c_65306);
             } else {
                 var5 = 0;

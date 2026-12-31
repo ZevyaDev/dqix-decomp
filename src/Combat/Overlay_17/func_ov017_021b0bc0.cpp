@@ -38,14 +38,14 @@ extern "C" signed char GetPartyLeaderObjectIndex_02039888(void*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void SetFieldItemSpotSetIndex_020120d4(unsigned char*, unsigned char);
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
-extern "C" void func_0201206c(void*, int);
+extern "C" void SetSharedRandomNumber_0201206c(void*, int);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigned short, int);
 extern "C" void* func_0205ec34(void);
 extern "C" void ClearFlagRange_0206dfe8(void*, int, int);
 extern "C" void func_0206e70c(char*);
 extern "C" void ApplyStoryRecord_0206df14(unsigned char*);
 extern "C" float GetHostDayTimer_020103e8(GameState*);
-extern "C" void func_ov017_0219bcac(unsigned char);
+extern "C" void SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void* GetQuestManager_02094d6c();
 extern "C" void* func_020965f8();
@@ -223,7 +223,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         memcpy((char*)gameState + 0x5e6c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
 #endif
         memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)gameState, 0), worldState->zoneIdAndPositions_2a4_, sizeof(worldState->zoneIdAndPositions_2a4_));
-        func_0201206c(gameState, worldState->unknown_2c4_);
+        SetSharedRandomNumber_0201206c(gameState, worldState->unknown_2c4_);
 #if defined(jpn)
         inline_ov017_021b0bc0_2(var9, worldState->guestTotal_2c8_);
         inline_ov017_021b0bc0_5(var9, worldState->suiteGuestBits_2cc_);
@@ -255,7 +255,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         LightingManager* lightingManager = LightingManager::GetInstance();
         lightingManager->dayNightTimer_ = gameState->GetDayTimer();
         lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();
-        func_ov017_0219bcac(1);
+        SetZoneEntryToCurrentPlace_ov017_0219bcac(1);
         GetZoneEntry_0200fd0c(gameState)[0xa] = 0;
         GetQuestManager_02094d6c();
         func_020965f8();

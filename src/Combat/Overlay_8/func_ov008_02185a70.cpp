@@ -114,7 +114,7 @@ void InitAccoladeDisplay_ov023_021eb138(Struct_ov008_02185a70* display, int kind
 void AllocateAccoladeDisplayBuffers_ov023_021eb080(Struct_ov008_02185a70* display, SafeAllocator* allocator);
 void SetAccoladeDisplayEntries_ov023_021eb564(Struct_ov008_02185a70* display, void* entries, int entryCount);
 void DestroyAccoladeDisplay_ov023_021eb26c(Struct_ov008_02185a70* display);
-void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
+void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* battleRecords);
 int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_021842a0_2* battleRecords);
 int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
 void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
@@ -174,7 +174,7 @@ extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* 
         battleRecords->pAccoladeDisplay_b08_ = NULL;
         battleRecords->pDisplayEntry_b0c_ = NULL;
         battleRecords->flags_b18_ &= ~0x200000;
-        func_ov008_02186964(battleRecords);
+        ConfigureBattleRecordsMenuCursor_ov008_02186964(battleRecords);
         int flags = battleRecords->flags_b18_;
         if ((flags & 0x8000) || (flags & 2))
             battleRecords->flags_b18_ &= ~0x200;
@@ -222,7 +222,7 @@ extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* 
         battleRecords->flags_b18_ |= 0x20000;
         if (battleRecords->flags_b18_ & 2)
             battleRecords->listId_b28_ = 7;
-        func_ov008_02186964(battleRecords);
+        ConfigureBattleRecordsMenuCursor_ov008_02186964(battleRecords);
         battleRecords->step_b11_ = 1;
     }
 }

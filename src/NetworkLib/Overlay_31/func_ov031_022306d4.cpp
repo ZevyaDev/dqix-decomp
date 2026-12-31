@@ -5,7 +5,7 @@ extern "C" void EnableScrollBarInput_ov031_02235204();
 extern "C" void FreeCursorSprites_ov031_022238cc();
 extern "C" int FastIntModulus(int, int);
 extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120();
-extern "C" void func_ov031_0222f9ec();
+extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec();
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int);
 extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4();
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int, void*);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_022306d4(void* arg0) {
         return;
     }
     gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ -= var0;
-    func_ov031_0222f9ec();
+    DrawConnectionSettingsRows_ov031_0222f9ec();
     SetScrollBarThumbOffset_ov031_022351f8(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ * 55 / 145);
     EnableScrollBarInput_ov031_02235204();
     UpdateConnectionSettingsCursor_ov031_022308d4();

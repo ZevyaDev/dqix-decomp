@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_0200e830 {
-    void* unknown_0_;
-    void* unknown_4_;
+    void* pThrownObject_0_;
+    void* pThrownType_4_;
     void* unknown_8_;
     void* unknown_c_;
     long unknown_10_;
@@ -21,7 +21,7 @@ struct Struct_0200d958_13 {
 };
 
 struct Struct_0200e830_2 {
-    unsigned char* unknown_0_;
+    unsigned char* pThrownType_0_;
     void* pThrownObject_4_;
     void* pDestructor_8_;
     Struct_0200e830* pCatchRecord_c_;
@@ -41,25 +41,25 @@ struct Struct_0200e830_3 {
 };
 
 struct Struct_0200e830_4 {
-    Struct_0200e830_3 unknown_0_;
-    Struct_0200e830_2 unknown_18_;
+    Struct_0200e830_3 unwindInfo_0_;
+    Struct_0200e830_2 unwindContext_18_;
 };
 
 extern "C" unsigned char GetUnwindActionKind_0200dbdc(const Struct_0200e830_4* unwindState);
-extern "C" unsigned char func_0200dbf8(Struct_0200e830_4* arg0);
+extern "C" unsigned char AdvanceToNextUnwindAction_0200dbf8(Struct_0200e830_4* unwindState);
 extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
 
-// USA: func_0200e830
-extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_0200e830_3* arg1) {
-    Struct_0200e830_4 var0;
-    unsigned char var1;
-    Struct_0200e830* var2;
-    long var3;
+// USA: RestoreCaughtException_0200e830
+extern "C" ARM Struct_0200e830* RestoreCaughtException_0200e830(Struct_0200e830_2* unwindContext, Struct_0200e830_3* unwindInfo) {
+    Struct_0200e830_4 unwindState;
+    unsigned char actionKind;
+    Struct_0200e830* catchRecord;
+    long catchRecordOffset;
 
-    var0.unknown_0_ = *arg1;
-    var0.unknown_18_ = *arg0;
-    for (var1 = GetUnwindActionKind_0200dbdc(&var0);; var1 = func_0200dbf8(&var0)) {
-        switch (var1) {
+    unwindState.unwindInfo_0_ = *unwindInfo;
+    unwindState.unwindContext_18_ = *unwindContext;
+    for (actionKind = GetUnwindActionKind_0200dbdc(&unwindState);; actionKind = AdvanceToNextUnwindAction_0200dbf8(&unwindState)) {
+        switch (actionKind) {
             case 13:
                 break;
 
@@ -88,12 +88,12 @@ extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_02
         break;
     }
 
-    ReadSignedVariableLengthInt_0200d958(var0.unknown_0_.pAction_8_ + 1, &var3);
-    var2 = (Struct_0200e830*)(var0.unknown_18_.pFrame_18_ + var3);
-    arg0->unknown_0_ = (unsigned char*)var2->unknown_4_;
-    arg0->pThrownObject_4_ = var2->unknown_0_;
-    arg0->pDestructor_8_ = 0;
-    arg0->pCatchRecord_c_ = var2;
+    ReadSignedVariableLengthInt_0200d958(unwindState.unwindInfo_0_.pAction_8_ + 1, &catchRecordOffset);
+    catchRecord = (Struct_0200e830*)(unwindState.unwindContext_18_.pFrame_18_ + catchRecordOffset);
+    unwindContext->pThrownType_0_ = (unsigned char*)catchRecord->pThrownType_4_;
+    unwindContext->pThrownObject_4_ = catchRecord->pThrownObject_0_;
+    unwindContext->pDestructor_8_ = 0;
+    unwindContext->pCatchRecord_c_ = catchRecord;
 
-    return var2;
+    return catchRecord;
 }

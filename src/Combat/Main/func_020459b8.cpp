@@ -32,7 +32,7 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
         return 0;
     }
     unsigned char* var0 = data_02107800.unknown_0_;
-    unsigned char* var1 = arg0->unknown_17b8_;
+    unsigned char* var1 = arg0->glyphSlotUseCounts_17b8_;
     Struct_0204166c* var2 = arg0->glyphSlots_9b8_;
     int var3 = arg0->func_02042a90(arg0->unknown_2cc_, 4);
     if (var3 < 0) {

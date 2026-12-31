@@ -19,8 +19,8 @@ struct Struct_ov023_021e67f4_2 {
 };
 
 struct TextWindowManager_0205d81c;
-struct SpriteAnimationList_0205a254;
-struct SpriteAnimationList_0205a330;
+struct SpriteList_0205a254;
+struct SpriteList_0205a330;
 
 extern "C" Struct_ov023_021e67f4_3* GetCursorTextWindow_0205d8c4(struct TextWindowManager_0205d81c* windowManager);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
@@ -64,12 +64,12 @@ extern "C" ARM void func_ov023_021e67f4(Struct_ov023_021e67f4* arg0)
     short var2 = var0->tileY_ae_ * 8;
     var1 += var0->cursorMarkX_bc_;
     var2 += var0->cursorMarkY_be_;
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_1360_))->PlaySpriteAnimation(0);
-    Struct_ov023_021e67f4_2* var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
+    ((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->PlaySpriteAnimation(0);
+    Struct_ov023_021e67f4_2* var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
     if (var3 != NULL)
         var3->unknown_15_ |= 8;
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)arg0->pSpriteList_1360_))->UpdateAll(arg0->ticks_13a4_);
-    var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->pSpriteList_1360_))->UpdateAll(arg0->ticks_13a4_);
+    var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
     if (var3 != NULL)
     {
         var3->drawX_4_ = var1 - 8;

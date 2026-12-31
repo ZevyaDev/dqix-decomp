@@ -5,7 +5,7 @@
 #include "Resource/PAC.h"
 
 
-struct Sprite_02043368_2;
+struct Metatile_02043368_2;
 
 
 struct Struct_020534ac;
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov012_021862fc(char* arg0) {
     int var0 = (int)BackgroundLoader::GetInstance();
 
     for (int var1 = 0; var1 < 3; var1++) {
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(*(char**)(arg0 + 0x1000 + 0x36c) + var1 * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(*(char**)(arg0 + 0x1000 + 0x36c) + var1 * 0x28)))->Reset();
     }
 
     ((OBJSpriteSet*)(*(char**)(arg0 + 0x1000 + 0x368)))->Reset();

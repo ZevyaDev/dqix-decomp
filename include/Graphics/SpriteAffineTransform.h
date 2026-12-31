@@ -17,7 +17,7 @@ struct Struct_0205b174 {
     unsigned short unknown_0_;
 };
 
-struct Sprite_0205ac40_2 {
+struct Metatile_0205ac40_2 {
     unsigned short oamCount_0_;
     unsigned short unknown_2_;
     Struct_0205b174* unknown_4_;

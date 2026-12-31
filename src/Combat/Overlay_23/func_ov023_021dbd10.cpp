@@ -23,45 +23,45 @@ struct Struct_ov023_021ff9e0_2 {
 };
 extern struct Struct_ov023_021ff9e0_2 data_ov023_021ff9e0;
 
-// USA: func_ov023_021dbd10
-extern "C" ARM void func_ov023_021dbd10(void* arg0, struct Struct_ov023_021dbd10_2* arg1) {
-    struct Struct_ov023_021dbd10* var0;
-    if (!arg0 || !arg1) return;
+// USA: InitItemInfoPanelLayoutGroups_ov023_021dbd10
+extern "C" ARM void InitItemInfoPanelLayoutGroups_ov023_021dbd10(void* layout, struct Struct_ov023_021dbd10_2* itemData) {
+    struct Struct_ov023_021dbd10* group;
+    if (!layout || !itemData) return;
 
-    int var1 = (arg1->category_8_0_ <= 7) ? 1 : 0;
-    if (var1) {
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x9);
-        if (var0) var0->flags_16_ &= ~1;
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x1c);
-        if (var0) var0->flags_16_ &= ~1;
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x1b);
-        if (var0) var0->flags_16_ &= ~1;
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0xb);
-        if (var0) var0->flags_16_ &= ~1;
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x2a);
-        if (var0) var0->flags_16_ &= ~1;
-        var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x2c);
-        if (var0) var0->flags_16_ &= ~1;
+    int isEquipment = (itemData->category_8_0_ <= 7) ? 1 : 0;
+    if (isEquipment) {
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x9);
+        if (group) group->flags_16_ &= ~1;
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x1c);
+        if (group) group->flags_16_ &= ~1;
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x1b);
+        if (group) group->flags_16_ &= ~1;
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0xb);
+        if (group) group->flags_16_ &= ~1;
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x2a);
+        if (group) group->flags_16_ &= ~1;
+        group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x2c);
+        if (group) group->flags_16_ &= ~1;
         return;
     }
 
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x14);
-    if (var0) var0->flags_16_ &= ~1;
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x13);
-    if (var0) var0->flags_16_ &= ~1;
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x10);
-    if (var0) var0->flags_16_ &= ~1;
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0x12);
-    if (var0) var0->flags_16_ &= ~1;
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0xf);
-    if (var0) var0->flags_16_ &= ~1;
-    var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0xe);
-    if (var0) var0->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x14);
+    if (group) group->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x13);
+    if (group) group->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x10);
+    if (group) group->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0x12);
+    if (group) group->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0xf);
+    if (group) group->flags_16_ &= ~1;
+    group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0xe);
+    if (group) group->flags_16_ &= ~1;
 
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x19, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x24)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x17, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x1a, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x25)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x18, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x15, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x26)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x16, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x27)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x19, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x24)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x17, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x1a, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x25)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x18, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x15, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x26)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x16, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x27)), 0xa, 0xf);
 }

@@ -14,7 +14,7 @@ struct Struct_ov023_021dd974 {
     signed char loadedSpriteSet_77d_;
 };
 
-extern "C" void func_ov023_021dfb4c(void* arg0);
+extern "C" void UpdateItemInfoPanelLoad_ov023_021dfb4c(void* panel);
 extern "C" void FinishItemInfoPanelSpriteSetLoad_ov023_021ddae4(void* panel);
 extern "C" void DrawItemInfoPanelSprites_ov023_021dc520(void* panel);
 extern "C" void DrawItemInfoPanelRecipeFrame_ov023_021dd404(void* panel);
@@ -25,7 +25,7 @@ extern "C" int SetItemInfoPanelBrightness_ov023_021ddbb8(void* panel, int bright
 extern "C" ARM void func_ov023_021dd974(void* arg0) {
     Struct_ov023_021dd974* var0 = (Struct_ov023_021dd974*)arg0;
     if (!(var0->flags_774_ & 0x4000)) {
-        func_ov023_021dfb4c(arg0);
+        UpdateItemInfoPanelLoad_ov023_021dfb4c(arg0);
     }
     FinishItemInfoPanelSpriteSetLoad_ov023_021ddae4(arg0);
 

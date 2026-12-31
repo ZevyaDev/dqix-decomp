@@ -4,8 +4,8 @@
 #include "Memory/SafeAllocator.h"
 
 struct SpriteSet_0205ac40;
-struct Sprite_0205ac40_2;
-struct SpriteAnimationList_0205a254;
+struct Metatile_0205ac40_2;
+struct SpriteList_0205a254;
 
 struct Struct_02000c9c_6 {
     int unknown_0_;
@@ -51,11 +51,11 @@ struct Struct_ov023_021d9c7c {
 struct KeyMenuCursor_ov009_02188c2c {
     int unknown_0_;
     int pageCount_4_;
-    int unknown_8_, unknown_c_;
+    int unknown_8_, rowCount_c_;
     unsigned char unknown_10_;
     unsigned char unknown_11_[3];
     int unknown_14_;
-    int unknown_18_, unknown_1c_;
+    int column_18_, row_1c_;
     int* unknown_20_;
     int* unknown_24_;
     int* unknown_28_;
@@ -63,7 +63,7 @@ struct KeyMenuCursor_ov009_02188c2c {
     unsigned int unknown_30_;
     short unknown_34_;
     unsigned char unknown_36_[6];
-    unsigned char unknown_3c_;
+    unsigned char hasColumnWrap_3c_;
     unsigned char hasRowWrap_3d_;
     unsigned char unknown_3e_[2];
 };
@@ -101,11 +101,11 @@ struct CompanionCreationMenu_ov009_021842a0 {
     Struct_ov023_021d9c7c windowManagers_1f8_[2];
     unsigned char unknown_370_[0x7d8 - 0x370];
     SpriteSet_0205ac40* unknown_7d8_;
-    Sprite_0205ac40_2* unknown_7dc_;
-    SpriteAnimationList_0205a254* unknown_7e0_;
+    Metatile_0205ac40_2* unknown_7dc_;
+    SpriteList_0205a254* unknown_7e0_;
     SpriteSet_0205ac40* unknown_7e4_;
-    Sprite_0205ac40_2* unknown_7e8_;
-    SpriteAnimationList_0205a254* unknown_7ec_;
+    Metatile_0205ac40_2* unknown_7e8_;
+    SpriteList_0205a254* unknown_7ec_;
     unsigned char unknown_7f0_[0x7f8 - 0x7f0];
     void* pShownModel_7f8_;
     void* pNextModel_7fc_;
@@ -126,7 +126,7 @@ struct CompanionCreationMenu_ov009_021842a0 {
     unsigned char choiceIndex_d84_;
     unsigned char unknown_d85_[3];
     void* pMemberData_d88_;
-    int unknown_d8c_;
+    int touchTarget_d8c_;
     int loadTaskId_d90_;
     unsigned char loadState_d94_;
     unsigned char isCompanion_d95_;

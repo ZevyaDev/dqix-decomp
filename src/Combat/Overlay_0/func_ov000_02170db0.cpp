@@ -60,7 +60,7 @@ struct Struct_ov000_02170db0 {
 };
 
 extern "C" struct Struct_ov000_02170cf8* FindPanelActionData_ov000_02170cf8(struct Struct_ov000_02170db0_3* panel, int actionId);
-extern "C" struct Struct_ov000_02170db0* func_ov000_02171d90(struct Struct_ov000_02170db0_3* arg0, int arg1);
+extern "C" struct Struct_ov000_02170db0* FindPanelItemData_ov000_02171d90(struct Struct_ov000_02170db0_3* panel, int itemId);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 #if defined(jpn)
 extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170db0_3* panel);
@@ -77,8 +77,8 @@ extern char data_ov000_02183ff4[];
 
 // USA: RefreshPartyMemberPanelCommandText_ov000_02170db0
 extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Struct_ov000_02170db0_3* panel) {
-    struct Struct_ov000_02170cf8* action = FindPanelActionData_ov000_02170cf8(panel, panel->actionId_26_);
-    struct Struct_ov000_02170db0* item = func_ov000_02171d90(panel, panel->itemId_2c_);
+    struct Struct_ov000_02170cf8* actionData = FindPanelActionData_ov000_02170cf8(panel, panel->actionId_26_);
+    struct Struct_ov000_02170db0* item = FindPanelItemData_ov000_02171d90(panel, panel->itemId_2c_);
     GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
     if (member == NULL) {
         return;
@@ -105,15 +105,15 @@ extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Str
         } else {
             SetSpriteText_0203c108(&panel->commandText_50_, data_ov000_02183ff4);
         }
-    } else if (action != NULL) {
+    } else if (actionData != NULL) {
 #if defined(jpn)
-        SetSpriteText_0203c108(&panel->commandText_50_, (char*)action->unknown_0_);
+        SetSpriteText_0203c108(&panel->commandText_50_, (char*)actionData->unknown_0_);
 #else
         char expandedActionName[0x80];
         char capitalizedActionName[0x80];
         __clear(expandedActionName, sizeof(expandedActionName));
         __clear(capitalizedActionName, sizeof(capitalizedActionName));
-        ExpandInflectionTags_020e4864(action->unknown_0_, expandedActionName, 1, 0, 0, 0);
+        ExpandInflectionTags_020e4864(actionData->unknown_0_, expandedActionName, 1, 0, 0, 0);
         CopyCapitalizedText_0206819c(expandedActionName, capitalizedActionName, 0);
         SetSpriteText_0203c108(&panel->commandText_50_, capitalizedActionName);
 #endif

@@ -38,7 +38,7 @@ struct Struct_ov000_0217c158_3 {
     Struct_ov000_0217c158_2* items_3f0_[0x10];
 };
 
-extern "C" int func_0205dd08(Struct_ov000_0217c158* arg0);
+extern "C" int GetTouchedTextWindowPageStep_0205dd08(Struct_ov000_0217c158* windowManager);
 extern "C" void ChangeMenuCursorPage_0205c4a8(struct MenuCursor_0205c4a8* cursor, int pageStep);
 extern "C" int GetMenuCursorIndex_0205bb84(struct MenuCursor_0205bb84* cursor);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc* cursor, int index);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov000_0217c158(Struct_ov000_0217c158_3* arg0) {
     int var4;
     Struct_ov000_0217c158* var5;
 
-    var0 = func_0205dd08(arg0->pWindowManager_38_);
+    var0 = GetTouchedTextWindowPageStep_0205dd08(arg0->pWindowManager_38_);
     if (var0 == 0) {
         return 0;
     }

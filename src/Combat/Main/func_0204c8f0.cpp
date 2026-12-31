@@ -20,11 +20,11 @@ struct Struct_0204c8f0 {
     short spriteWidth_c8_;                    // 0xc8
 };
 
-// USA: func_0204c8f0
-extern "C" ARM void func_0204c8f0(struct Struct_0204c8f0* arg0) {
-    if (arg0->pBGLayer_4_ == NULL) return;
-    if (!(arg0->flags_c5_ & 1) || arg0->state_9c_ == 0) return;
-    if (arg0->flags_c5_ & 0x20) return;
+// USA: DrawTextWindow_0204c8f0
+extern "C" ARM void DrawTextWindow_0204c8f0(struct Struct_0204c8f0* textWindow) {
+    if (textWindow->pBGLayer_4_ == NULL) return;
+    if (!(textWindow->flags_c5_ & 1) || textWindow->state_9c_ == 0) return;
+    if (textWindow->flags_c5_ & 0x20) return;
 
-    ((BGLayer*)((struct Struct_0204b878*)arg0->pBGLayer_4_))->BlitSprite((const BGLayer::Sprite*)((int)((char*)arg0 + 0xc8)), 0, 0, arg0->tileX_ac_, arg0->tileY_ae_, arg0->spriteWidth_c8_, arg0->shownRows_c0_, arg0->palette_c2_);
+    ((BGLayer*)((struct Struct_0204b878*)textWindow->pBGLayer_4_))->BlitSprite((const BGLayer::Sprite*)((int)((char*)textWindow + 0xc8)), 0, 0, textWindow->tileX_ac_, textWindow->tileY_ae_, textWindow->spriteWidth_c8_, textWindow->shownRows_c0_, textWindow->palette_c2_);
 }

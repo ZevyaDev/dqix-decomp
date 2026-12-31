@@ -54,9 +54,9 @@ extern "C" unsigned short GetLevel_0202053c(void*);
 extern "C" GlobalFlags_02012de8* func_020d6c00(void);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 #if defined(jpn)
-extern "C" void func_02022644(Struct_02020554*);
+extern "C" void CancelMapDisplayLoads_02022bb0(Struct_02020554*);
 #else
-extern "C" void func_02022bb0(Struct_02020554*);
+extern "C" void CancelMapDisplayLoads_02022bb0(Struct_02020554*);
 #endif
 extern "C" void UpdateTreasureMapInfoMinimapLoad_020e0688(Struct_02020554*);
 extern "C" void UpdateTreasureMarkerLoad_02026694(Struct_02020554*);
@@ -111,9 +111,9 @@ extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDi
     }
     if (func_02046708(func_020d6c00(), 1)) {
 #if defined(jpn)
-        func_02022644(subScreenDisplay);
+        CancelMapDisplayLoads_02022bb0(subScreenDisplay);
 #else
-        func_02022bb0(subScreenDisplay);
+        CancelMapDisplayLoads_02022bb0(subScreenDisplay);
 #endif
     } else {
         if (subScreenDisplay->isMinimapLoadPending_9c5_ && subScreenDisplay->isTreasureMapInfoVisible_764_) UpdateTreasureMapInfoMinimapLoad_020e0688(subScreenDisplay);

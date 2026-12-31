@@ -12,7 +12,7 @@
 
 extern "C" void* func_0202ae24(void);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
+extern "C" int GetMemberVoiceOfVocationFlag_ov017_0218d4ec(void* gameResources, int memberIndex);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d25f4 {
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov017_021d25f4(int arg0) {
 
     var3->memberIndex_0_ = (unsigned char)arg0;
     var3->unknown_1_0_ = *(unsigned char*)((char*)var6 + 0x56c);
-    int var7 = func_ov017_0218d4ec((void*)var0, arg0);
+    int var7 = GetMemberVoiceOfVocationFlag_ov017_0218d4ec((void*)var0, arg0);
     var3->unknown_1_1_ = (var7 != 0);
 
     QueueOutgoingPacket_0205e330(var1, &var2, 0);

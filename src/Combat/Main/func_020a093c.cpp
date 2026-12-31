@@ -2,9 +2,9 @@
 
 struct Struct_0208660c { int pItemIds_0_; int pCounts_4_; short slotCount_8_; };
 
-// USA: func_020a093c
-extern "C" ARM void func_020a093c(struct Struct_0208660c* arg0, int arg1, int arg2, short arg3) {
-    arg0->pItemIds_0_ = arg1;
-    arg0->pCounts_4_ = arg2;
-    arg0->slotCount_8_ = arg3;
+// USA: InitItemBag_020a093c
+extern "C" ARM void InitItemBag_020a093c(struct Struct_0208660c* bag, int itemIds, int counts, short slotCount) {
+    bag->pItemIds_0_ = itemIds;
+    bag->pCounts_4_ = counts;
+    bag->slotCount_8_ = slotCount;
 }

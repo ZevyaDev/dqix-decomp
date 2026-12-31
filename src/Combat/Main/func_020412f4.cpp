@@ -10,7 +10,7 @@ struct Struct_ov001_021592bc {
 struct Struct_02040bcc;
 
 void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
-extern "C" void func_02041538(struct Struct_02040bcc* arg0);
+extern "C" void StopNPCModelMovement_02041538(struct Struct_02040bcc* modelObject);
 
 struct Struct_020412f4 {
     char unknown_0_[0x44];
@@ -34,6 +34,6 @@ extern "C" ARM void MoveNPCModelTowardTarget_020412f4(struct Struct_020412f4* mo
         modelObject->position_44_ = newPosition;
     } else {
         modelObject->position_44_ = modelObject->targetPosition_b4_;
-        func_02041538((struct Struct_02040bcc*)modelObject);
+        StopNPCModelMovement_02041538((struct Struct_02040bcc*)modelObject);
     }
 }

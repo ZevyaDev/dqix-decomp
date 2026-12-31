@@ -75,8 +75,8 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
             modelObject->isModelSwapPending_1864_3_ = 0;
         }
     }
-    Struct_ov023_021fc7c8* model = &modelObject->characterModels_20_[modelObject->shownModelIndex_1864_0_];
-    Vector3i rotation = GetCharacterModelRotation_ov023_021e613c(model);
+    Struct_ov023_021fc7c8* characterModel = &modelObject->characterModels_20_[modelObject->shownModelIndex_1864_0_];
+    Vector3i rotation = GetCharacterModelRotation_ov023_021e613c(characterModel);
     int angleToFront = fix32ReduceAngle0To2Pi(0x1eb - rotation.y);
     int newAngle = 0;
     if (g_keyManager.TestKeysHeld(0x200) && g_keyManager.TestKeysHeld(0x100))
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
         if (modelObject->pRotateLeftCallback_1868_ != NULL)
         {
             (*modelObject->pRotateLeftCallback_1868_)(menu);
-            rotation = GetCharacterModelRotation_ov023_021e613c(model);
+            rotation = GetCharacterModelRotation_ov023_021e613c(characterModel);
         }
         else
         {
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
         if (modelObject->pRotateRightCallback_186c_ != NULL)
         {
             (*modelObject->pRotateRightCallback_186c_)(menu);
-            rotation = GetCharacterModelRotation_ov023_021e613c(model);
+            rotation = GetCharacterModelRotation_ov023_021e613c(characterModel);
         }
         else
         {
@@ -160,5 +160,5 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
             rotation.y = fix32ReduceAngle0To2Pi(rotation.y);
         }
     }
-    SetCharacterModelRotation_ov023_021e6088(model, (Struct_ov009_02188454*)&rotation);
+    SetCharacterModelRotation_ov023_021e6088(characterModel, (Struct_ov009_02188454*)&rotation);
 }

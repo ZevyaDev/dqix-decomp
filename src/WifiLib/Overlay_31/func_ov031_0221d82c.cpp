@@ -5,7 +5,7 @@ struct Struct_ov031_0221d82c {
     unsigned char unknown_1_;
     unsigned short length_2_;
     unsigned short nextOffset_4_;
-    unsigned char unknown_6_[1];
+    unsigned char contents_6_[1];
 };
 struct Struct_ov031_0224e720 {
     unsigned char unknown_0_[0x80];
@@ -24,39 +24,39 @@ extern "C" unsigned int func_ov031_0221d8e8(unsigned char*, int);
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 
-// USA: func_ov031_0221d82c
-extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e720* arg1) {
-    Memset_ov031_0221e52c(arg1, 0, sizeof(Struct_ov031_0224e720));
-    Struct_ov031_0221d82c* var0 = (Struct_ov031_0221d82c*)arg0;
+// USA: ReadAOSSFirstReplyRecords_ov031_0221d82c
+extern "C" THUMB int ReadAOSSFirstReplyRecords_ov031_0221d82c(unsigned char* records, Struct_ov031_0224e720* recordContents) {
+    Memset_ov031_0221e52c(recordContents, 0, sizeof(Struct_ov031_0224e720));
+    Struct_ov031_0221d82c* record = (Struct_ov031_0221d82c*)records;
     for (;;) {
-        int var1 = SwapBytes16_ov031_0221e638(var0->length_2_);
-        if (var1 <= 0) return -1;
-        switch (var0->type_0_) {
+        int contentsLength = SwapBytes16_ov031_0221e638(record->length_2_);
+        if (contentsLength <= 0) return -1;
+        switch (record->type_0_) {
         case 0:
-            Memcpy_ov031_0221e51c(arg1->unknown_0_, var0->unknown_6_, var1);
+            Memcpy_ov031_0221e51c(recordContents->unknown_0_, record->contents_6_, contentsLength);
             break;
         case 1:
-            Memcpy_ov031_0221e51c(arg1->unknown_80_, var0->unknown_6_, var1);
+            Memcpy_ov031_0221e51c(recordContents->unknown_80_, record->contents_6_, contentsLength);
             break;
         case 2:
-            Memcpy_ov031_0221e51c(arg1->unknown_100_, var0->unknown_6_, var1);
+            Memcpy_ov031_0221e51c(recordContents->unknown_100_, record->contents_6_, contentsLength);
             break;
         case 3:
         case 4:
-            var1 = SwapBytes16_ov031_0221e638(var0->unknown_6_[0]);
-            if (var1 <= 0) return -2;
+            contentsLength = SwapBytes16_ov031_0221e638(record->contents_6_[0]);
+            if (contentsLength <= 0) return -2;
             break;
         case 5:
-            gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
+            gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(record->contents_6_, contentsLength));
             break;
         case 6:
-            gAOSSSession_ov031_0224e6e0.subnetMask_38_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
+            gAOSSSession_ov031_0224e6e0.subnetMask_38_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(record->contents_6_, contentsLength));
             break;
         default:
             return -1;
         }
-        if (var0->nextOffset_4_ == 0) break;
-        var0 = (Struct_ov031_0221d82c*)(arg0 + SwapBytes16_ov031_0221e638(var0->nextOffset_4_));
+        if (record->nextOffset_4_ == 0) break;
+        record = (Struct_ov031_0221d82c*)(records + SwapBytes16_ov031_0221e638(record->nextOffset_4_));
     }
     return 0;
 }

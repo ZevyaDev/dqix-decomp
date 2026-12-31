@@ -18,16 +18,16 @@ struct Struct_02098630 {
     struct Struct_02098834_3 unknown_6c_;
 };
 
-// USA: func_02098834
-extern "C" ARM struct Struct_02098630* func_02098834(struct Struct_02098630* arg0, struct Struct_02098630* arg1) {
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_b_ = arg1->unknown_b_;
-    arg0->unknown_c_ = arg1->unknown_c_;
-    arg0->unknown_10_ = arg1->unknown_10_;
-    arg0->unknown_14_ = arg1->unknown_14_;
-    arg0->unknown_1a_ = arg1->unknown_1a_;
-    arg0->unknown_38_ = arg1->unknown_38_;
-    arg0->unknown_50_ = arg1->unknown_50_;
-    arg0->unknown_6c_ = arg1->unknown_6c_;
-    return arg0;
+// USA: CopyGuestRecord_02098834
+extern "C" ARM struct Struct_02098630* CopyGuestRecord_02098834(struct Struct_02098630* destination, struct Struct_02098630* source) {
+    destination->unknown_0_ = source->unknown_0_;
+    destination->unknown_b_ = source->unknown_b_;
+    destination->unknown_c_ = source->unknown_c_;
+    destination->unknown_10_ = source->unknown_10_;
+    destination->unknown_14_ = source->unknown_14_;
+    destination->unknown_1a_ = source->unknown_1a_;
+    destination->unknown_38_ = source->unknown_38_;
+    destination->unknown_50_ = source->unknown_50_;
+    destination->unknown_6c_ = source->unknown_6c_;
+    return destination;
 }

@@ -17,8 +17,8 @@ extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157
 
 extern "C" int Vector3fix_Distance(struct Struct_ov001_02157570* arg0, struct Struct_ov001_02157570* arg1);
 extern "C" int fix32_Divide(int arg0, int arg1);
-extern "C" int func_ov001_021573c0(void* arg0);
-extern "C" void func_ov001_02156c14(void* arg0, void* arg1, int* arg2, int arg3, int arg4);
+extern "C" int AdvanceEventMotionPathOneFrame_ov001_021573c0(void* pathToAdvance);
+extern "C" void BuildEventMotionPath_ov001_02156c14(void* motionPath, void* points, int* segmentDurations, int pointCount, int distancePerFrame);
 
 struct Struct_ov001_02157668 {
     struct Struct_ov001_02157570 orbitPoints_0_[16];
@@ -29,62 +29,62 @@ struct Struct_ov001_02157668 {
     struct Struct_ov001_02157570_2 targetPath_524_;
 };
 
-// USA: func_ov001_02157668
-extern "C" ARM int func_ov001_02157668(struct Struct_ov001_02157668* arg0) {
-    int var0[16];
-    int var1[16];
-    struct Struct_ov001_02157570 var2;
-    struct Struct_ov001_02157570 var3;
-    struct Struct_ov001_02157570 var4;
-    struct Struct_ov001_02157570 var5;
-    int var6;
-    int var7;
+// USA: BuildEventCameraMotionPaths_ov001_02157668
+extern "C" ARM int BuildEventCameraMotionPaths_ov001_02157668(struct Struct_ov001_02157668* cameraMotion) {
+    int segmentDurations[16];
+    int segmentDistances[16];
+    struct Struct_ov001_02157570 previousOrbitPoint;
+    struct Struct_ov001_02157570 nextOrbitPoint;
+    struct Struct_ov001_02157570 previousTargetPoint;
+    struct Struct_ov001_02157570 nextTargetPoint;
+    int i;
+    int pathLength;
 
-    if (arg0->pointCount_180_ <= 0) {
+    if (cameraMotion->pointCount_180_ <= 0) {
         return 1;
     }
 
-    var7 = 0;
-    for (var6 = 0; var6 < arg0->pointCount_180_ - 1; var6++) {
-        var1[var6] = Vector3fix_Distance(&arg0->orbitPoints_0_[var6], &arg0->orbitPoints_0_[var6 + 1]);
-        var7 += var1[var6];
+    pathLength = 0;
+    for (i = 0; i < cameraMotion->pointCount_180_ - 1; i++) {
+        segmentDistances[i] = Vector3fix_Distance(&cameraMotion->orbitPoints_0_[i], &cameraMotion->orbitPoints_0_[i + 1]);
+        pathLength += segmentDistances[i];
     }
-    for (var6 = 0; var6 < arg0->pointCount_180_ - 1; var6++) {
-        var0[var6] = arg0->duration_184_ / (arg0->pointCount_180_ - 1);
+    for (i = 0; i < cameraMotion->pointCount_180_ - 1; i++) {
+        segmentDurations[i] = cameraMotion->duration_184_ / (cameraMotion->pointCount_180_ - 1);
     }
-    func_ov001_02156c14(&arg0->orbitPath_188_, arg0->orbitPoints_0_, var0, arg0->pointCount_180_, 0);
+    BuildEventMotionPath_ov001_02156c14(&cameraMotion->orbitPath_188_, cameraMotion->orbitPoints_0_, segmentDurations, cameraMotion->pointCount_180_, 0);
 
-    var7 = 0;
+    pathLength = 0;
     while (1) {
-        GetEventMotionPathPoint_ov001_02157570(&arg0->orbitPath_188_, &var2);
-        if (func_ov001_021573c0(&arg0->orbitPath_188_) != 0) {
+        GetEventMotionPathPoint_ov001_02157570(&cameraMotion->orbitPath_188_, &previousOrbitPoint);
+        if (AdvanceEventMotionPathOneFrame_ov001_021573c0(&cameraMotion->orbitPath_188_) != 0) {
             break;
         }
-        GetEventMotionPathPoint_ov001_02157570(&arg0->orbitPath_188_, &var3);
-        var7 += Vector3fix_Distance(&var2, &var3);
+        GetEventMotionPathPoint_ov001_02157570(&cameraMotion->orbitPath_188_, &nextOrbitPoint);
+        pathLength += Vector3fix_Distance(&previousOrbitPoint, &nextOrbitPoint);
     }
-    func_ov001_02156c14(&arg0->orbitPath_188_, arg0->orbitPoints_0_, var0, arg0->pointCount_180_, fix32_Divide(var7, arg0->duration_184_ << 12));
+    BuildEventMotionPath_ov001_02156c14(&cameraMotion->orbitPath_188_, cameraMotion->orbitPoints_0_, segmentDurations, cameraMotion->pointCount_180_, fix32_Divide(pathLength, cameraMotion->duration_184_ << 12));
 
-    var7 = 0;
-    for (var6 = 0; var6 < arg0->pointCount_180_ - 1; var6++) {
-        var1[var6] = Vector3fix_Distance(&arg0->targetPoints_c0_[var6], &arg0->targetPoints_c0_[var6 + 1]);
-        var7 += var1[var6];
+    pathLength = 0;
+    for (i = 0; i < cameraMotion->pointCount_180_ - 1; i++) {
+        segmentDistances[i] = Vector3fix_Distance(&cameraMotion->targetPoints_c0_[i], &cameraMotion->targetPoints_c0_[i + 1]);
+        pathLength += segmentDistances[i];
     }
-    for (var6 = 0; var6 < arg0->pointCount_180_ - 1; var6++) {
-        var0[var6] = arg0->duration_184_ / (arg0->pointCount_180_ - 1);
+    for (i = 0; i < cameraMotion->pointCount_180_ - 1; i++) {
+        segmentDurations[i] = cameraMotion->duration_184_ / (cameraMotion->pointCount_180_ - 1);
     }
-    func_ov001_02156c14(&arg0->targetPath_524_, arg0->targetPoints_c0_, var0, arg0->pointCount_180_, 0);
+    BuildEventMotionPath_ov001_02156c14(&cameraMotion->targetPath_524_, cameraMotion->targetPoints_c0_, segmentDurations, cameraMotion->pointCount_180_, 0);
 
-    var7 = 0;
+    pathLength = 0;
     while (1) {
-        GetEventMotionPathPoint_ov001_02157570(&arg0->targetPath_524_, &var4);
-        if (func_ov001_021573c0(&arg0->targetPath_524_) != 0) {
+        GetEventMotionPathPoint_ov001_02157570(&cameraMotion->targetPath_524_, &previousTargetPoint);
+        if (AdvanceEventMotionPathOneFrame_ov001_021573c0(&cameraMotion->targetPath_524_) != 0) {
             break;
         }
-        GetEventMotionPathPoint_ov001_02157570(&arg0->targetPath_524_, &var5);
-        var7 += Vector3fix_Distance(&var4, &var5);
+        GetEventMotionPathPoint_ov001_02157570(&cameraMotion->targetPath_524_, &nextTargetPoint);
+        pathLength += Vector3fix_Distance(&previousTargetPoint, &nextTargetPoint);
     }
-    func_ov001_02156c14(&arg0->targetPath_524_, arg0->targetPoints_c0_, var0, arg0->pointCount_180_, fix32_Divide(var7, arg0->duration_184_ << 12));
+    BuildEventMotionPath_ov001_02156c14(&cameraMotion->targetPath_524_, cameraMotion->targetPoints_c0_, segmentDurations, cameraMotion->pointCount_180_, fix32_Divide(pathLength, cameraMotion->duration_184_ << 12));
 
     return 0;
 }

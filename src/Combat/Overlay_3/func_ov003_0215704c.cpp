@@ -46,7 +46,7 @@ void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
 void SendPartyMemberBodyAppearance_ov017_021c4418(int, int);
 void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int, int, int);
 void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int);
-void func_ov017_021cc730(int, int, int, int);
+void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int, int, int, int);
 void CalculatePartyMemberStats_02083e28(void *, int);
 void func_ov003_02155740(void *);
 void *GetQuestManager_02094d6c(void);
@@ -265,7 +265,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             SendPartyMemberBodyAppearance_ov017_021c4418(abbey->memberIndex_1f7_, -1);
             QueuePartyMemberSeedBonusesPacket_ov017_021cf078(abbey->memberIndex_1f7_, (unsigned char) GetSelectedVocation_ov003_02156034(abbey), 0);
             QueuePartyMemberSkillPointsPackets_ov017_021ccc34(abbey->memberIndex_1f7_);
-            func_ov017_021cc730(abbey->memberIndex_1f7_, 1, 0, 0);
+            QueuePartyMemberVocationProgressPacket_ov017_021cc730(abbey->memberIndex_1f7_, 1, 0, 0);
         }
         void *partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c((GameState *)gameState, abbey->memberIndex_1f7_);
         if (partyMemberBase != 0) {

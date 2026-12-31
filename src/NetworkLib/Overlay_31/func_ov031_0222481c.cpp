@@ -8,8 +8,8 @@ struct Struct_ov031_0222481c {
     char unknown_11d_;
     signed char touchedKeyIndex_11e_;
     char unknown_11f_[3];
-    unsigned char unknown_122_;
-    unsigned char unknown_123_;
+    unsigned char eraseKeyHeldFrameCount_122_;
+    unsigned char isEraseKeyEnabled_123_;
 };
 extern Struct_ov031_0222481c* gKeyboard_ov031_02250bfc;
 extern Struct_ov031_022493b8_3 gFullScreenTouchRect_ov031_022493b8;
@@ -24,66 +24,66 @@ extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_022489c4_3*, Struct_ov
 extern "C" void func_ov031_02224a20(int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
-// USA: func_ov031_0222481c
-extern "C" ARM void func_ov031_0222481c() {
-    Struct_ov031_022493b8_3 var0;
+// USA: HandleKeyboardTouchHold_ov031_0222481c
+extern "C" ARM void HandleKeyboardTouchHold_ov031_0222481c() {
+    Struct_ov031_022493b8_3 touchRect;
     if (!IsTouchHeldInRect_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) goto clear;
     {
-        int var1 = 0;
-        Struct_ov031_022489c4_3* var2 = gKeyboardKeyPositions_ov031_02248a0c;
+        int keyIndex = 0;
+        Struct_ov031_022489c4_3* keyPosition = gKeyboardKeyPositions_ov031_02248a0c;
         do {
-            MakeTouchRect_ov031_0223cb34(var2, &data_ov031_022489c8, &var0);
-            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var1) goto clear;
-                func_ov031_02224a20(var1);
+            MakeTouchRect_ov031_0223cb34(keyPosition, &data_ov031_022489c8, &touchRect);
+            if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != keyIndex) goto clear;
+                func_ov031_02224a20(keyIndex);
                 goto reset;
             }
-            var1++;
-            var2++;
-        } while (var1 < 47);
+            keyIndex++;
+            keyPosition++;
+        } while (keyIndex < 47);
     }
     {
-        Struct_ov031_022489c4_3* var3 = gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc;
-        Struct_ov031_022489c4_3* var4 = data_ov031_022489ec;
-        int var5 = 2;
+        Struct_ov031_022489c4_3* specialKeySize = gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc;
+        Struct_ov031_022489c4_3* specialKeyPosition = data_ov031_022489ec;
+        int specialKeyIndex = 2;
         do {
-            MakeTouchRect_ov031_0223cb34(var4, var3, &var0);
-            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var5 + 47) goto clear;
-                func_ov031_02224a20(var5 + 47);
-                if (var5 != 3) return;
-                gKeyboard_ov031_02250bfc->unknown_122_++;
-                if (gKeyboard_ov031_02250bfc->unknown_122_ < 40) return;
-                if (!gKeyboard_ov031_02250bfc->unknown_123_) {
+            MakeTouchRect_ov031_0223cb34(specialKeyPosition, specialKeySize, &touchRect);
+            if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != specialKeyIndex + 47) goto clear;
+                func_ov031_02224a20(specialKeyIndex + 47);
+                if (specialKeyIndex != 3) return;
+                gKeyboard_ov031_02250bfc->eraseKeyHeldFrameCount_122_++;
+                if (gKeyboard_ov031_02250bfc->eraseKeyHeldFrameCount_122_ < 40) return;
+                if (!gKeyboard_ov031_02250bfc->isEraseKeyEnabled_123_) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
                     gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = -1;
                     return;
                 }
                 gKeyboard_ov031_02250bfc->keyCode_11c_ = 0x80;
-                gKeyboard_ov031_02250bfc->unknown_122_ -= 7;
+                gKeyboard_ov031_02250bfc->eraseKeyHeldFrameCount_122_ -= 7;
                 return;
             }
-            var5++;
-            var3++;
-            var4++;
-        } while (var5 < 4);
+            specialKeyIndex++;
+            specialKeySize++;
+            specialKeyPosition++;
+        } while (specialKeyIndex < 4);
     }
     {
-        Struct_ov031_022489c4_3* var6 = gKeyboardButtonPositions_ov031_022489dc;
-        int var7 = 0;
+        Struct_ov031_022489c4_3* buttonPosition = gKeyboardButtonPositions_ov031_022489dc;
+        int buttonIndex = 0;
         do {
-            MakeTouchRect_ov031_0223cb34(var6, &data_ov031_022489c4, &var0);
-            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var7 + 51) goto clear;
-                func_ov031_02224a20(var7 + 51);
+            MakeTouchRect_ov031_0223cb34(buttonPosition, &data_ov031_022489c4, &touchRect);
+            if (IsTouchHeldInRect_ov031_0223d414(&touchRect)) {
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != buttonIndex + 51) goto clear;
+                func_ov031_02224a20(buttonIndex + 51);
                 goto reset;
             }
-            var7++;
-            var6++;
-        } while (var7 < 2);
+            buttonIndex++;
+            buttonPosition++;
+        } while (buttonIndex < 2);
     }
 clear:
     func_ov031_02224a20(-1);
 reset:
-    gKeyboard_ov031_02250bfc->unknown_122_ = 0;
+    gKeyboard_ov031_02250bfc->eraseKeyHeldFrameCount_122_ = 0;
 }

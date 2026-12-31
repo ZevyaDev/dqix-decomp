@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_022415b4(void* arg0, unsigned int arg1);
+extern "C" void ZeroBytes_ov031_022415b4(void* destination, unsigned int length);
 extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, unsigned int length);
 extern "C" int GetStringLength_ov031_022415a8(const char* string);
 extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
@@ -72,13 +72,13 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         data_ov031_02290fc0 = 1;
         goto fail;
     }
-    func_ov031_022415b4(var8, sizeof(Struct_ov031_02218098_2));
+    ZeroBytes_ov031_022415b4(var8, sizeof(Struct_ov031_02218098_2));
     var8->unknown_30_ = (Struct_ov031_02240890_2*)data_ov031_02290fc4(sizeof(Struct_ov031_02240890_2), 4);
     if (var8->unknown_30_ == 0) {
         data_ov031_02290fc0 = 1;
         goto fail;
     }
-    func_ov031_022415b4(var8->unknown_30_, sizeof(Struct_ov031_02240890_2));
+    ZeroBytes_ov031_022415b4(var8->unknown_30_, sizeof(Struct_ov031_02240890_2));
     var8->unknown_30_->pBuffer_18_ = arg2;
     var8->unknown_30_->bufferSize_c_ = arg3;
 
@@ -205,7 +205,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
             data_ov031_02290fc0 = 1;
             goto fail;
         }
-        func_ov031_022415b4(var8->unknown_20_, sizeof(Struct_ov031_02240890));
+        ZeroBytes_ov031_022415b4(var8->unknown_20_, sizeof(Struct_ov031_02240890));
         var8->unknown_20_->pHostName_800_ = (char*)data_ov031_02290fc4(var14 + 1, 4);
         if (var8->unknown_20_->pHostName_800_ == 0) {
             data_ov031_02290fc0 = 1;

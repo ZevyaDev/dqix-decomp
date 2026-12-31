@@ -5,7 +5,7 @@
 #endif
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern int data_ov023_021ff9e0[];
 extern "C" void __clear(void* arg0, int arg1);
@@ -37,9 +37,9 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
         char textWindow[0xe0];
         InitTextWindow_0204c684(textWindow);
         #if defined(jpn)
-        if (func_ov023_021ddc34(textWindow, 5, 1, 0xe, 2)) {
+        if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 5, 1, 0xe, 2)) {
 #else
-        if (func_ov023_021ddc34(textWindow, 4, 1, 0xf, 2)) {
+        if (PrepareItemInfoPanelTextWindow_ov023_021ddc34(textWindow, 4, 1, 0xf, 2)) {
 #endif
             itemData = *(void**)(panelBytes + 0x50);
             if (data_ov023_021ff9e0[DATA_FLAG] && itemData) {

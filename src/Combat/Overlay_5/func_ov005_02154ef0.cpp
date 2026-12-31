@@ -52,60 +52,60 @@ extern "C" void func_ov005_0215a7ec(Struct_ov005_02153954* arg0);
 extern "C" void DrawEquipMenuEquippedItemRows_ov005_0215a418(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_02153954* equipMenuUI);
 
-// USA: func_ov005_02154ef0
-extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
-    if (arg0->unknown_3db8_ == 1)
+// USA: DrawEquipMenuUI_ov005_02154ef0
+extern "C" ARM void DrawEquipMenuUI_ov005_02154ef0(Struct_ov005_02153954* equipMenuUI) {
+    if (equipMenuUI->unknown_3db8_ == 1)
         return;
-    if (arg0->unknown_3db8_ != 0) {
-        if (arg0->unknown_3db8_ == 3) {
-            int var0 = GameState::GetInstance()->GetTickCount();
-            if (var0 == 0)
-                var0 = 1;
-            if (arg0->unknown_3df0_ > 0) {
-                arg0->unknown_3df1_ -= var0;
-                if (arg0->unknown_3df1_ <= 0) {
-                    if (!(arg0->flags_3dcc_ & 0x1000)) {
-                        arg0->flags_3dcc_ |= 0x1000;
-                        arg0->unknown_3df1_ += 30;
+    if (equipMenuUI->unknown_3db8_ != 0) {
+        if (equipMenuUI->unknown_3db8_ == 3) {
+            int tickCount = GameState::GetInstance()->GetTickCount();
+            if (tickCount == 0)
+                tickCount = 1;
+            if (equipMenuUI->unknown_3df0_ > 0) {
+                equipMenuUI->unknown_3df1_ -= tickCount;
+                if (equipMenuUI->unknown_3df1_ <= 0) {
+                    if (!(equipMenuUI->flags_3dcc_ & 0x1000)) {
+                        equipMenuUI->flags_3dcc_ |= 0x1000;
+                        equipMenuUI->unknown_3df1_ += 30;
                     } else {
-                        arg0->flags_3dcc_ &= ~0x1000;
-                        arg0->unknown_3df1_ += 30;
-                        arg0->unknown_3df0_--;
+                        equipMenuUI->flags_3dcc_ &= ~0x1000;
+                        equipMenuUI->unknown_3df1_ += 30;
+                        equipMenuUI->unknown_3df0_--;
                     }
                 }
             }
-            arg0->unknown_3df2_ -= var0;
-            if (arg0->unknown_3df2_ <= 0) {
-                if (!(arg0->flags_3dcc_ & 0x2000)) {
-                    arg0->flags_3dcc_ |= 0x2000;
-                    arg0->unknown_3df2_ += 30;
+            equipMenuUI->unknown_3df2_ -= tickCount;
+            if (equipMenuUI->unknown_3df2_ <= 0) {
+                if (!(equipMenuUI->flags_3dcc_ & 0x2000)) {
+                    equipMenuUI->flags_3dcc_ |= 0x2000;
+                    equipMenuUI->unknown_3df2_ += 30;
                 } else {
-                    arg0->flags_3dcc_ &= ~0x2000;
-                    arg0->unknown_3df2_ += 30;
+                    equipMenuUI->flags_3dcc_ &= ~0x2000;
+                    equipMenuUI->unknown_3df2_ += 30;
                 }
             }
         }
-        if (!(arg0->flags_3dcc_ & 0x1000))
-            DrawSelectionFrame_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
-        if (!(arg0->flags_3dcc_ & 0x2000))
-            DrawEquipMenuEquippedItemArrows_ov005_0215a37c(arg0);
-        DrawEquipMenuItemPanel_ov005_0215a720(arg0);
-        func_ov005_0215a2c8(arg0);
-        DrawEquipMenuSortButton_ov005_0215a3bc(arg0);
-        func_ov005_0215aa44(arg0);
-        DrawEquipMenuItemCounts_ov005_0215acc0(arg0);
-        ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)arg0->unknown_ee4_);
-        DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_ee4_);
-        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_ee4_);
+        if (!(equipMenuUI->flags_3dcc_ & 0x1000))
+            DrawSelectionFrame_ov005_021537bc(equipMenuUI->unknown_1a34_, 0, 0x7fff);
+        if (!(equipMenuUI->flags_3dcc_ & 0x2000))
+            DrawEquipMenuEquippedItemArrows_ov005_0215a37c(equipMenuUI);
+        DrawEquipMenuItemPanel_ov005_0215a720(equipMenuUI);
+        func_ov005_0215a2c8(equipMenuUI);
+        DrawEquipMenuSortButton_ov005_0215a3bc(equipMenuUI);
+        func_ov005_0215aa44(equipMenuUI);
+        DrawEquipMenuItemCounts_ov005_0215acc0(equipMenuUI);
+        ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)equipMenuUI->unknown_ee4_);
+        DrawTextWindows_0205d228((TextWindowManager_0205d228*)equipMenuUI->unknown_ee4_);
+        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)equipMenuUI->unknown_ee4_);
     }
-    UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(arg0);
-    if (arg0->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_e64_))
-        DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)arg0->unknown_e64_, (void*)arg0->unknown_e68_);
-    func_ov005_0215a7ec(arg0);
-    DrawEquipMenuEquippedItemRows_ov005_0215a418(arg0);
-    if (!(arg0->flags_3dcc_ & 0x200) && arg0->unknown_3e04_ <= 0) {
-        DrawEquipMenuEquippedItemNames_ov005_0215b0a0(arg0);
+    UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(equipMenuUI);
+    if (equipMenuUI->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)equipMenuUI->unknown_e64_))
+        DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)equipMenuUI->unknown_e64_, (void*)equipMenuUI->unknown_e68_);
+    func_ov005_0215a7ec(equipMenuUI);
+    DrawEquipMenuEquippedItemRows_ov005_0215a418(equipMenuUI);
+    if (!(equipMenuUI->flags_3dcc_ & 0x200) && equipMenuUI->unknown_3e04_ <= 0) {
+        DrawEquipMenuEquippedItemNames_ov005_0215b0a0(equipMenuUI);
         return;
     }
-    arg0->unknown_3e04_--;
+    equipMenuUI->unknown_3e04_--;
 }

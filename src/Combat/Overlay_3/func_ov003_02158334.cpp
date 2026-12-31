@@ -38,46 +38,46 @@ struct MenuLayout_02080cc0;
 extern "C" void SetMenuLayoutTextColor_02080cc0(MenuLayout_02080cc0*, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(Struct_ov003_02158334_2*, int);
 
-// USA: func_ov003_02158334
-extern "C" ARM void func_ov003_02158334(Struct_ov003_02158334_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = 3;
-    int var2 = 10;
+// USA: OpenAbbeyMemberListWindow_ov003_02158334
+extern "C" ARM void OpenAbbeyMemberListWindow_ov003_02158334(Struct_ov003_02158334_3* abbey) {
+    GameState* gameState = GameState::GetInstance();
+    int windowId = 3;
+    int textId = 10;
 
-    switch (arg0->memberCount_1f6_) {
+    switch (abbey->memberCount_1f6_) {
     case 3:
-        var1 = 4;
-        var2 = 0xc;
+        windowId = 4;
+        textId = 0xc;
         break;
     case 4:
-        var1 = 5;
-        var2 = 0xf;
+        windowId = 5;
+        textId = 0xf;
         break;
     }
 
-    Struct_ov003_02158334_2* var3 = arg0->pMenuLayout_18_;
-    for (unsigned char var4 = 0; var4 < arg0->memberCount_1f6_; var4++) {
-        Struct_ov000_0215ab88* var5 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->partyOrder_1f2_[var4]);
-        if (var5 != NULL) {
-            int var6 = 0xf;
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var3, var2, (int)var5->unknown_134_->name_0_);
+    Struct_ov003_02158334_2* menuLayout = abbey->pMenuLayout_18_;
+    for (unsigned char i = 0; i < abbey->memberCount_1f6_; i++) {
+        Struct_ov000_0215ab88* member = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c(gameState, abbey->partyOrder_1f2_[i]);
+        if (member != NULL) {
+            int color = 0xf;
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, textId, (int)member->unknown_134_->name_0_);
 
-            int var7 = var5->unknown_134_->maxHP_30_;
-            float var8;
-            if (var7 == 0.0f) {
-                var8 = 0.0f;
+            int maxHP = member->unknown_134_->maxHP_30_;
+            float hpRatio;
+            if (maxHP == 0.0f) {
+                hpRatio = 0.0f;
             } else {
-                int var9 = var5->unknown_130_->unknown_4_;
-                var8 = (float)var9 / var7;
+                int currHP = member->unknown_130_->unknown_4_;
+                hpRatio = (float)currHP / maxHP;
             }
-            if (var8 <= 0.25f) var6 = 0xd;
-            if (var8 <= 0.08f) var6 = 0xb;
-            if (var5->unknown_130_->unknown_0_ & 1) var6 = 9;
+            if (hpRatio <= 0.25f) color = 0xd;
+            if (hpRatio <= 0.08f) color = 0xb;
+            if (member->unknown_130_->unknown_0_ & 1) color = 9;
 
-            SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)var3, var2, var6);
+            SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)menuLayout, textId, color);
         }
-        var2 = (short)(var2 + 1);
+        textId = (short)(textId + 1);
     }
 
-    OpenMenuLayoutWindow_020813ec(var3, var1);
+    OpenMenuLayoutWindow_020813ec(menuLayout, windowId);
 }

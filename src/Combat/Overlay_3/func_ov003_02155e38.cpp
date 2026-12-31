@@ -25,7 +25,7 @@ extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStat
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
-extern "C" void func_ov017_021cc730(int arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern "C" void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, unsigned char isLevelApplied, unsigned char isAppliedImmediately, unsigned char isFullRestore);
 extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned short vocation, unsigned char recalculateStats);
 extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -58,7 +58,7 @@ extern "C" ARM void ApplyAbbeyRevocation_ov003_02155e38(void* abbeyAddress) {
         return;
     }
     signed char packetMemberIndex = *(signed char*)(abbey + Enum_ov003_02155e38_503);
-    func_ov017_021cc730(packetMemberIndex, 1, 0, 0);
+    QueuePartyMemberVocationProgressPacket_ov017_021cc730(packetMemberIndex, 1, 0, 0);
     QueuePartyMemberSeedBonusesPacket_ov017_021cf078(packetMemberIndex, (unsigned char)vocation, 0);
     QueuePartyMemberSkillPointsPackets_ov017_021ccc34(packetMemberIndex);
     QueuePartyMemberStatusPacket_ov017_021c9e00(packetMemberIndex, 1, 0, 1);

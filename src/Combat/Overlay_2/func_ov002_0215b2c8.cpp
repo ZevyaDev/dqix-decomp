@@ -18,8 +18,8 @@ extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void ClearItemSortList_ov023_021e1318(struct ItemSortList_ov002_0215505c_2 *sortList);
 extern "C" void LoadItemSortList_ov023_021e133c(void *sortList, void *allocator, int scriptData, int scriptSize, int idFilter, short idFilterCount);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
-extern "C" void func_ov023_021e1474(struct Struct_ov002_0215b2c8 *arg0,
-                                                                                              struct ItemTable_0201099c_10 *arg1);
+extern "C" void FillItemSortListEntryData_ov023_021e1474(struct Struct_ov002_0215b2c8 *sortList,
+                                                                                              struct ItemTable_0201099c_10 *itemTable);
 extern "C" char gItemSortListPath_ov002_0216cf83[];
 extern "C" char gItemSortListFileName_ov002_0216cf99[];
 
@@ -66,7 +66,7 @@ extern "C" ARM void LoadFieldMenuItemSortList_ov002_0215b2c8(char *menu) {
     }
     BackgroundLoader::RemoveLockGlobal();
     ResetItemSortOrder_ov023_021e1518(sortListBase + 0x800);
-    func_ov023_021e1474(
+    FillItemSortListEntryData_ov023_021e1474(
         (struct Struct_ov002_0215b2c8 *) (sortListBase + 0x800), (struct ItemTable_0201099c_10 *) (menu + 0x3ec + 0x400));
     *(void **) (menu + 0x2534) = ((SafeAllocator *) (menu + 0x850))->Allocate(0x140);
     *(void **) (menu + 0x2538) = ((SafeAllocator *) (menu + 0x850))->Allocate(0xa0);

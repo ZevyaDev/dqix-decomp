@@ -146,7 +146,7 @@ extern const signed char gDefeatRecordEquipmentSlots_ov000_02182a7c[9];
 static inline int inline_ov000_021554f4_8(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: RecordEnemyDefeat_ov000_021554f4
-extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* battle, int targetIndex, int attackerIndex, Struct_ov000_021554f4_7* action, unsigned char isCriticalHit, int defeatFlags) {
+extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* battle, int targetIndex, int attackerIndex, Struct_ov000_021554f4_7* actionData, unsigned char isCriticalHit, int defeatFlags) {
     GameState* gameState = GameState::GetInstance();
     Party_02048150* party = (Party_02048150*)GetParty_02010828(GameState::GetInstance());
     Struct_ov000_021554f4_2* enemy = GetEnemyByIndex_0200fea4(gameState, targetIndex);
@@ -205,7 +205,7 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
     defeatRecord->weaponType_24_ = 0;
     defeatRecord->isRegularMapBoss_25_ = battle->pBattleSetup_8e18_->isRegularMapBoss_24_;
     defeatRecord->isLegacyMapBoss_26_ = battle->pBattleSetup_8e18_->isLegacyMapBoss_25_;
-    if (action) defeatRecord->actionId_14_ = action->id_4_0_;
+    if (actionData) defeatRecord->actionId_14_ = actionData->id_4_0_;
     if (inline_ov000_021554f4_8(attackerIndex)) {
         GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, attackerIndex);
         if (!member) return;
