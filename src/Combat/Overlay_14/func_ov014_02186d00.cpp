@@ -101,7 +101,7 @@ extern "C" void SetLayoutGroupText_ov023_021e23d0(void*, int, int, unsigned char
 struct Struct_0201099c_3;
 extern "C" struct Struct_ov003_0215d4fc* func_ov014_021842a0(void*, short);
 struct Struct_ov014_02185c90_3;
-extern "C" void* func_ov014_021893c4(Struct_ov014_02185c90_3*, int);
+extern "C" void* GetMonsterHauntsEntry_ov014_021893c4(Struct_ov014_02185c90_3*, int);
 extern "C" struct Struct_ov000_021700dc* GetMonsterHaunt_ov014_0218940c(void*, int, void*);
 extern "C" int* func_ov014_02189430(void*, int, void*);
 extern "C" void DrawLayoutElements_ov023_021e257c(void*);
@@ -224,7 +224,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                     ClrBit0(var18, 0x10);
                     int var27;
                     short var28;
-                    struct Struct_ov014_02185c90_5* var29 = (struct Struct_ov014_02185c90_5*)func_ov014_021893c4((Struct_ov014_02185c90_3*)arg0->monsterHaunts_1c_, -1);
+                    struct Struct_ov014_02185c90_5* var29 = (struct Struct_ov014_02185c90_5*)GetMonsterHauntsEntry_ov014_021893c4((Struct_ov014_02185c90_3*)arg0->monsterHaunts_1c_, -1);
                     if (var29) {
                         var28 = 0xe;
                         for (var27 = 0; var27 < 2; var27++) {

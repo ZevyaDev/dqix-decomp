@@ -20,8 +20,8 @@ struct Struct_ov002_0215707c {
 
 struct Struct_02000c9c_63 {
     char unknown_0_[0xc00];
-    Struct_ov002_0215707c unknown_c00_;
-    Struct_ov002_0215707c* inline_ov002_0215707c() { return &unknown_c00_; }
+    Struct_ov002_0215707c importantBag_c00_;
+    Struct_ov002_0215707c* inline_ov002_0215707c() { return &importantBag_c00_; }
 };
 
 struct Struct_ov002_0215707c_2 {

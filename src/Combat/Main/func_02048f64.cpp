@@ -46,7 +46,7 @@ struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(Struct_02033834_2*, int);
-extern "C" Vector3i func_ov025_021ee488(Vector3i* arg0, int arg1, int arg2);
+extern "C" Vector3i GetSplinePosition_ov025_021ee488(Vector3i* outPosition, int points, int pointCount);
 
 static inline CellPosition_02048cf0 inline_02048e2c_2(const int& arg0) {
     return GetCellPosition_ov000_0216f74c(const_cast<int*>(&arg0));
@@ -139,7 +139,7 @@ extern "C" ARM void MoveCombatantAlongPath_02048f64(Struct_02048e2c* combatant) 
 
     Vector3i newPosition;
     if (remainingStep > 4) {
-        newPosition = func_ov025_021ee488(pathPoints, pointCount, pathProgress + progressStep);
+        newPosition = GetSplinePosition_ov025_021ee488(pathPoints, pointCount, pathProgress + progressStep);
     } else {
         newPosition = pathPoints[lastCellIndex];
         if (IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant) && (combatant->pBattleState_13c_->flags_20_ & 0x40)) {

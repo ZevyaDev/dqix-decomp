@@ -18,7 +18,7 @@ extern "C" int IsNodeInQueue_02046b38(struct Queue_02046b38* queue, struct Queue
 
 struct Struct_020e3b8c {
     char unknown_0_[0x14];
-    int unknown_14_[2];
+    int loadTaskIds_14_[2];
 };
 extern "C" void func_020e3ed8(struct Struct_020e3b8c* arg0);
 

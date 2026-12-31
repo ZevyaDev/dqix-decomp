@@ -22,7 +22,7 @@ struct Struct_ov017_021d2368_3 {
 #else
     unsigned char unknown1_3_[0x288 - 3];
 #endif
-    Struct_ov017_021d2368_2* unknown_288_;
+    Struct_ov017_021d2368_2* pWorldState_288_;
 };
 
 extern "C" ARM void func_ov017_021d2368(int arg0, unsigned char* arg1, int arg2, unsigned char* arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov017_021d2368(int arg0, unsigned char* arg1, int arg2,
     GameResources* var1 = (GameResources*)arg3;
     Struct_ov017_021d2368_3* var2 = (Struct_ov017_021d2368_3*)var1->unknown_ptr_array_3afc[13];
     if (!var2->unknown_2_) return;
-    Struct_ov017_021d2368_2* var3 = var2->unknown_288_;
+    Struct_ov017_021d2368_2* var3 = var2->pWorldState_288_;
     if (var3 == NULL) return;
     unsigned int var4 = var0->unknown_4_2_;
     int var5 = sizeof(var0->unknown_6_);

@@ -53,7 +53,7 @@ struct Struct_ov003_02154af4_3 {
 
 struct Struct_01ff91ac_29 {
     char unknown_0_[0xb3c];
-    int unknown_b3c_;
+    int questersRestLevel_b3c_;
 };
 
 struct Struct_ov003_0215d150 {
@@ -62,7 +62,7 @@ struct Struct_ov003_0215d150 {
 };
 
 static inline Struct_01ff91ac_29 *inline_ov003_0215d150(Struct_ov003_0215d150 *arg0) { return &arg0->unknown_1840_; }
-static inline int inline_ov003_0215d150_2(Struct_01ff91ac_29 *arg0) { return arg0->unknown_b3c_; }
+static inline int inline_ov003_0215d150_2(Struct_01ff91ac_29 *arg0) { return arg0->questersRestLevel_b3c_; }
 
 extern "C" Struct_ov003_0215d150_2 *GetMessageWindow_020421a0();
 extern "C" int *func_0202ae18();

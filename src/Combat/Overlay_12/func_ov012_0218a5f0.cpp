@@ -93,10 +93,10 @@ struct Struct_ov012_0218a5f0
 struct Struct_01ff91ac_16
 {
     char unknown_0_[0x54];
-    Struct_ov012_0218a5f0 unknown_54_;
+    Struct_ov012_0218a5f0 keyCursor_54_;
     char unknown_74_[0x1290 - 0x74];
 
-    Struct_ov012_0218a5f0* inline_ov012_0218a5f0() { return &unknown_54_; }
+    Struct_ov012_0218a5f0* inline_ov012_0218a5f0() { return &keyCursor_54_; }
 };
 
 struct Struct_ov012_0218a5f0_2

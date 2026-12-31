@@ -8,9 +8,9 @@ void BlockCurrentContext(BlockedContextList* p);
 
 struct Struct_ov031_02206368 {
     char unknown_0_[0x100];
-    unsigned short unknown_100_;
+    unsigned short writeOffset_100_;
     char unknown_102_[0x104 - 0x100 - 2];
-    char unknown_104_;
+    char waitingContexts_104_;
 };
 
 struct Struct_ov031_02206368_2 {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_02206368(Struct_ov031_02206368_2* arg0, int arg1, 
     for (;;) {
         var2 = GetFreeSendBufferLength_ov031_022063ec(arg0);
         if (var2 >= arg2) {
-            *arg3 = var0->unknown_100_;
+            *arg3 = var0->writeOffset_100_;
             if (var2 >= arg1) {
                 var2 = arg1;
             }
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov031_02206368(Struct_ov031_02206368_2* arg0, int arg1, 
             var2 = 0;
             break;
         }
-        BlockCurrentContext((BlockedContextList*)&var0->unknown_104_);
+        BlockCurrentContext((BlockedContextList*)&var0->waitingContexts_104_);
     }
     SetIRQInterruptState(var1);
     return var2;

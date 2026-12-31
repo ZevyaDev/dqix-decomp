@@ -3,8 +3,8 @@
 struct Struct_020a2908;
 extern "C" ARM struct Struct_020a2908* CopyCameraView_020a2928(struct Struct_020a2908* destination, struct Struct_020a2908* source);
 
-// USA: func_020a2908
-extern "C" ARM void func_020a2908(unsigned char* arg0, struct Struct_020a2908* arg1) {
-    CopyCameraView_020a2928((struct Struct_020a2908*)(arg0 + 0x298), arg1);
-    arg0[0x245] |= 4;
+// USA: SetFollowCameraBlendView_020a2908
+extern "C" ARM void SetFollowCameraBlendView_020a2908(unsigned char* camera, struct Struct_020a2908* cameraView) {
+    CopyCameraView_020a2928((struct Struct_020a2908*)(camera + 0x298), cameraView);
+    camera[0x245] |= 4;
 }

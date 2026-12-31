@@ -8,7 +8,7 @@ extern "C" int func_ov031_0223a288(int arg0);
 
 struct Struct_ov031_0223b0c0 {
 	unsigned short unknown_0_;
-	unsigned short unknown_2_;
+	unsigned short blockIndex_2_;
 	unsigned char unknown_4_[0x40];
 };
 
@@ -24,7 +24,7 @@ struct Struct_ov031_0223b0c0_2 {
 	unsigned char unknown_a92_;
 	unsigned char unknown_a93_;
 	unsigned char unknown_a94_[0xab0 - 0xa94];
-	Struct_ov031_0223b0c0* unknown_ab0_;
+	Struct_ov031_0223b0c0* pOutgoingMessage_ab0_;
 };
 
 extern Struct_ov031_0223b0c0_2* gSettingsTransfer_ov031_02290d20;
@@ -32,13 +32,13 @@ extern Struct_ov031_0223b0c0_2* gSettingsTransfer_ov031_02290d20;
 // USA: func_ov031_0223b0c0
 extern "C" ARM void func_ov031_0223b0c0(unsigned short arg0, unsigned short arg1, const void* arg2) {
 	if (gSettingsTransfer_ov031_02290d20->unknown_a93_ == 1) {
-		gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_0_ = arg0;
-		gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_2_ = arg1;
-		VectorizedInvertedMemcpy(arg2, gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_4_, 0x40);
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_0_ = arg0;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->blockIndex_2_ = arg1;
+		VectorizedInvertedMemcpy(arg2, gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_4_, 0x40);
 	} else {
 		gSettingsTransfer_ov031_02290d20->unknown_204_++;
-		gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_0_ = 0xbc;
-		gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_4_[0] = gSettingsTransfer_ov031_02290d20->unknown_a92_;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_0_ = 0xbc;
+		gSettingsTransfer_ov031_02290d20->pOutgoingMessage_ab0_->unknown_4_[0] = gSettingsTransfer_ov031_02290d20->unknown_a92_;
 	}
 
 	if (GetWirelessState_ov031_02239be8() != 5) {

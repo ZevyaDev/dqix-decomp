@@ -37,14 +37,14 @@ struct Struct_ov031_02244e44 {
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_[6];
-    signed short unknown_a_;
-    void** unknown_c_;
+    signed short addressLength_a_;
+    void** pAddresses_c_;
 };
 struct Struct_ov031_02291e04_4 {
     unsigned char unknown_0_[2];
     unsigned char unknown_2_;
     unsigned char unknown_3_[5];
-    unsigned short unknown_8_;
+    unsigned short port_8_;
 #if defined(jpn)
     unsigned char unknown_a_[6];
     Struct_ov031_022075a4* pHostName_34_;
@@ -139,11 +139,11 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         if (!var5) { arg0->sessionStep_35_ = 5; break; }
         Struct_ov031_02207230 var6;
         memset(&var6, 0, 8);
-        unsigned short var7 = data_ov031_02291e04.unknown_8_;
+        unsigned short var7 = data_ov031_02291e04.port_8_;
         var6.unknown_0_ = 8;
         var6.unknown_1_ = 2;
         var6.port_2_ = ((var7 >> 8) & 0xff) | ((var7 << 8) & 0xff00);
-        VectorizedInvertedMemcpy(*var5->unknown_c_, var6.unknown_4_, var5->unknown_a_);
+        VectorizedInvertedMemcpy(*var5->pAddresses_c_, var6.unknown_4_, var5->addressLength_a_);
         GetCurrentTimestamp();
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         int var8 = ConnectSocket_ov031_02207230(arg0->unknown_42c_, &var6);

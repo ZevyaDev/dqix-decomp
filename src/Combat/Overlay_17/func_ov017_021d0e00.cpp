@@ -10,13 +10,13 @@
 #endif
 
 extern "C" void* func_0202ae24(void);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d0e00 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_;
+    unsigned char memberIndex_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_[14];
 };
@@ -25,8 +25,8 @@ struct Struct_ov017_021d0e00 {
 extern "C" ARM void func_ov017_021d0e00(int arg0) {
     void* var0 = func_0202ae24();
     struct Struct_ov017_021d0e00 var1;
-    var1.unknown_0_ = 0x18;
-    unsigned char* var2 = &var1.unknown_4_;
+    var1.kind_0_ = 0x18;
+    unsigned char* var2 = &var1.memberIndex_4_;
 
     GameState* var3 = GameState::GetInstance();
     GameObject* var4 = var3->GetPartyMemberByIndex(arg0);

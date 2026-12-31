@@ -6,7 +6,7 @@ unsigned int SetIRQInterruptState(int mask);
 struct Struct_020ceeb4 {
     int unknown_0_;
     int unknown_4_;
-    struct Struct_020ceeb4* unknown_8_;
+    struct Struct_020ceeb4* pNext_8_;
 };
 
 // USA: func_020ceeb4
@@ -24,14 +24,14 @@ extern "C" ARM void func_020ceeb4(struct Struct_020ceeb4** arg0, struct Struct_0
         do {
             if (var1 == arg1) {
                 if (var1 == var2) {
-                    *arg0 = var1->unknown_8_;
+                    *arg0 = var1->pNext_8_;
                 } else {
-                    var2->unknown_8_ = var1->unknown_8_;
+                    var2->pNext_8_ = var1->pNext_8_;
                 }
                 break;
             }
             var2 = var1;
-            var1 = var1->unknown_8_;
+            var1 = var1->pNext_8_;
         } while (var1 != NULL);
     }
     SetIRQInterruptState(var0);

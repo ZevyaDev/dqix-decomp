@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 struct Struct_ov031_0221f324 {
-    short unknown_0_;
-    short unknown_2_;
+    short request_0_;
+    short result_2_;
 };
 struct Struct_ov031_0224f670 {
     unsigned char unknown_0_[0x28];
@@ -29,9 +29,9 @@ static inline int inline_ov031_0221f324(int arg0, int arg1, int arg2) {
 // USA: func_ov031_0221f324
 extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
     if (!arg0) return;
-    switch (arg0->unknown_0_) {
+    switch (arg0->request_0_) {
     case 1:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 4) {
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 3;
                 if (gSimpleStartWirelessCallback_ov031_0224f6f0) gSimpleStartWirelessCallback_ov031_0224f6f0(6, 0);
@@ -52,7 +52,7 @@ extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
         }
         break;
     case 3:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 6) {
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 5;
                 if (gSimpleStartWirelessCallback_ov031_0224f6f0) gSimpleStartWirelessCallback_ov031_0224f6f0(8, 0);
@@ -63,7 +63,7 @@ extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
         }
         break;
     case 5:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 8) {
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 7;
                 if (gSimpleStartWirelessCallback_ov031_0224f6f0) gSimpleStartWirelessCallback_ov031_0224f6f0(12, 0);
@@ -74,7 +74,7 @@ extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
         }
         break;
     case 4:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 4) {
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 3;
                 if (gSimpleStartWirelessCallback_ov031_0224f6f0) gSimpleStartWirelessCallback_ov031_0224f6f0(10, 0);
@@ -100,7 +100,7 @@ extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
         }
         break;
     case 6:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 4) {
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 3;
                 if (gSimpleStartWirelessCallback_ov031_0224f6f0) gSimpleStartWirelessCallback_ov031_0224f6f0(14, 0);
@@ -128,7 +128,7 @@ extern "C" THUMB void func_ov031_0221f324(Struct_ov031_0221f324 *arg0) {
         }
         break;
     case 2:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 2) {
                 ReleaseAccessPointConnection_ov031_0220ca88();
                 gSimpleStartState_ov031_0224f670.unknown_2c_ = 0;

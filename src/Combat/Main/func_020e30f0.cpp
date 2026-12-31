@@ -17,7 +17,7 @@ struct WirelessLock_0208ab34_2 {
 
 struct Struct_020e30f0 {
     char unknown_0_[0xfc0];
-    int unknown_fc0_;
+    int isRecordShareFailed_fc0_;
 };
 
 extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
@@ -32,7 +32,7 @@ extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
     WirelessLock_0208ab34_2* var1 = arg0;
     int var2;
     for (var2 = 0; var2 < 8; var2++, var1++) {
-        if (var1->state_2_ == 2 && ((Struct_020e30f0*)var0)->unknown_fc0_ == 0) {
+        if (var1->state_2_ == 2 && ((Struct_020e30f0*)var0)->isRecordShareFailed_fc0_ == 0) {
             if (var1->unknown_3_ <= 0x1e) {
                 var1->unknown_3_ = var1->unknown_3_ + 1;
             } else {

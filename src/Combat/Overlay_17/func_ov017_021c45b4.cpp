@@ -12,9 +12,9 @@ extern "C" void* ConvertMemberNameToGlyphIndices_02052a10(char* member);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c45b4 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_;
+    unsigned char memberIndex_4_;
     char unknown_5_[15];
 };
 
@@ -26,8 +26,8 @@ extern "C" ARM void func_ov017_021c45b4(int arg0) {
     if (!var2) return;
 
     struct Struct_ov017_021c45b4 var3;
-    var3.unknown_0_ = 3;
-    var3.unknown_4_ = (unsigned char)arg0;
+    var3.kind_0_ = 3;
+    var3.memberIndex_4_ = (unsigned char)arg0;
 #if defined(jpn)
     char* var4 = *(char**)((char*)var2 + 0x134);
 #else

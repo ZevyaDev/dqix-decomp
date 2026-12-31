@@ -2,7 +2,7 @@
 
 struct Struct_0200fd38_4 {
     char unknown_0_[0x21];
-    unsigned char unknown_21_;
+    unsigned char stance_21_;
 };
 
 struct Struct_ov024_021eda78_3 {
@@ -40,11 +40,11 @@ struct Struct_ov024_021eda78_2;
 extern "C" int func_ov024_021edca4(Struct_ov024_021eda78_2*);
 
 static inline int inline_ov024_021eda78(struct Struct_ov024_021eda78_3* arg0) {
-    return arg0->unknown_138_->unknown_21_ == 1;
+    return arg0->unknown_138_->stance_21_ == 1;
 }
 
 static inline int inline_ov024_021eda78_2(struct Struct_ov024_021eda78_3* arg0) {
-    return arg0->unknown_138_->unknown_21_ == 2;
+    return arg0->unknown_138_->stance_21_ == 2;
 }
 
 // USA: HasStanceOrMagicalEffect_ov024_021eda78

@@ -6,7 +6,7 @@ extern "C" void func_ov031_0222c71c(void);
 
 struct Struct_ov031_0222ca64 {
     unsigned char unknown_0_[0x38];
-    void* unknown_38_;
+    void* pRowScrollTask_38_;
     unsigned char unknown_3c_[0x1d];
     unsigned char unknown_59_;
 };
@@ -26,6 +26,6 @@ extern "C" ARM void func_ov031_0222ca64(void) {
     } else {
         PlayWifiSetupSoundEffect_ov031_02236878(0x13);
         void* var0 = AddTask_ov031_0223e218(NULL, (void*)func_ov031_0222c71c, NULL, 0x78);
-        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = var0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = var0;
     }
 }

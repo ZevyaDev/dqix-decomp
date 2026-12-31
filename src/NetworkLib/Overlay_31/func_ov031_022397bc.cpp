@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_022397bc_2 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_; };
+struct Struct_ov031_022397bc_2 { unsigned short unknown_0_; unsigned short errorCode_2_; unsigned short unknown_4_; };
 struct Struct_ov031_022397bc { char unknown_0_[0x40]; int unknown_40_; int unknown_44_; char unknown_48_[0x1398]; char unknown_13e0_[1]; };
 struct Struct_ov031_02290d18_12 { void (*unknown_0_)(unsigned int, void*, ...); Struct_ov031_022397bc* pWirelessSession_4_; };
 extern Struct_ov031_02290d18_12 data_ov031_02290d18;
@@ -13,8 +13,8 @@ extern "C" int StartWirelessRecordShare_020d5d34(void*, int, int, int, int);
 
 // USA: func_ov031_022397bc
 extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
-    if (arg0->unknown_2_) {
-        SetWirelessError_ov031_022393e4(arg0->unknown_2_);
+    if (arg0->errorCode_2_) {
+        SetWirelessError_ov031_022393e4(arg0->errorCode_2_);
         SetWirelessState_ov031_02239368(9);
         return;
     }

@@ -10,7 +10,7 @@ extern "C" void AppendBoundedText_020d3108(Struct_020d3108* output, char* text, 
 struct Struct_020d3160 {
     unsigned long remainingLength_0_;
     char* pDestination_4_;
-    char* unknown_8_;
+    char* pDestinationStart_8_;
 };
 
 static inline void inline_020d3160(Struct_020d3160* arg0, char arg1) {
@@ -41,7 +41,7 @@ extern "C" ARM int func_020d3160(char* arg0, unsigned long arg1, const char* arg
     const char* var4 = arg2;
 
     struct Struct_020d3160 var5;
-    var5.remainingLength_0_ = arg1, var5.pDestination_4_ = var5.unknown_8_ = arg0;
+    var5.remainingLength_0_ = arg1, var5.pDestination_4_ = var5.pDestinationStart_8_ = arg0;
 
     while (*var4) {
         if ((unsigned int)(((unsigned char)*var4 ^ 0x20) - 0xA1) < 0x3C) {
@@ -184,7 +184,7 @@ extern "C" ARM int func_020d3160(char* arg0, unsigned long arg1, const char* arg
                 ++var4;
             } break;
             case 'n': {
-                int var17 = var5.pDestination_4_ - var5.unknown_8_;
+                int var17 = var5.pDestination_4_ - var5.pDestinationStart_8_;
                 if (var6 & Enum_020d3160_256)
                     ;
                 else if (var6 & Enum_020d3160_64)
@@ -343,8 +343,8 @@ extern "C" ARM int func_020d3160(char* arg0, unsigned long arg1, const char* arg
     if (var5.remainingLength_0_ > 0) {
         *var5.pDestination_4_ = '\0';
     } else if (arg1 > 0) {
-        var5.unknown_8_[arg1 - 1] = '\0';
+        var5.pDestinationStart_8_[arg1 - 1] = '\0';
     }
 
-    return var5.pDestination_4_ - var5.unknown_8_;
+    return var5.pDestination_4_ - var5.pDestinationStart_8_;
 }

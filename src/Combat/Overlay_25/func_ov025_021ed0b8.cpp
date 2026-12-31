@@ -14,17 +14,17 @@ struct Struct_ov025_021ebb90_6 {
 extern "C" void CopyResultDisplay_ov025_021ecb90(struct Struct_ov025_021ebb90_6* destination, struct Struct_ov025_021ebb90_6* source);
 
 struct Struct_ov025_021ed0b8 {
-    struct Struct_ov025_021ebb90_6 unknown_0_[12];
-    unsigned char unknown_300_;
+    struct Struct_ov025_021ebb90_6 resultDisplays_0_[12];
+    unsigned char displayCount_300_;
 };
 
-// USA: func_ov025_021ed0b8
-extern "C" ARM void func_ov025_021ed0b8(struct Struct_ov025_021ed0b8* arg0, struct Struct_ov025_021ebb90_6* arg1) {
-    int var0;
-    for (var0 = 0; var0 < 12; var0++) {
-        if (arg0->unknown_0_[var0].pAction_0_ == 0) {
-            CopyResultDisplay_ov025_021ecb90(&arg0->unknown_0_[var0], arg1);
-            arg0->unknown_300_++;
+// USA: AddResultDisplay_ov025_021ed0b8
+extern "C" ARM void AddResultDisplay_ov025_021ed0b8(struct Struct_ov025_021ed0b8* resultDisplays, struct Struct_ov025_021ebb90_6* resultDisplay) {
+    int i;
+    for (i = 0; i < 12; i++) {
+        if (resultDisplays->resultDisplays_0_[i].pAction_0_ == 0) {
+            CopyResultDisplay_ov025_021ecb90(&resultDisplays->resultDisplays_0_[i], resultDisplay);
+            resultDisplays->displayCount_300_++;
             return;
         }
     }

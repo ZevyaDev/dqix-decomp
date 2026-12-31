@@ -15,9 +15,9 @@ struct Struct_ov017_021cbdcc {
 };
 
 struct Struct_ov017_021cbdcc_2 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	Struct_ov017_021cbdcc unknown_4_;
+	Struct_ov017_021cbdcc body_4_;
 	unsigned char unknown_e_[6];
 };
 
@@ -35,11 +35,11 @@ extern "C" ARM void func_ov017_021cbdcc(void) {
 	if (!var3) return;
 
 	Struct_ov017_021cbdcc_2 var4;
-	var4.unknown_0_ = 0x7e;
+	var4.kind_0_ = 0x7e;
 	void* var5 = *(void**)((char*)var3 + 0x8000 + 0xe18);
 	unsigned short var6 = *(unsigned short*)((char*)var5 + 8);
 
-	Struct_ov017_021cbdcc* var7 = &var4.unknown_4_;
+	Struct_ov017_021cbdcc* var7 = &var4.body_4_;
 	unsigned char* var8 = var7->unknown_2_;
 	int var9 = 0;
 	var7->unknown_0_ = var6;

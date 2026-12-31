@@ -12,7 +12,7 @@ enum { Enum_ov008_0218747c_29956 = 0x72c4, Enum_ov008_0218747c_24 = 0x14 };
 #else
 enum { Enum_ov008_0218747c_29956 = 0x7504, Enum_ov008_0218747c_24 = 0x18 };
 #endif
-struct Struct_01ff91ac_37 { char unknown_0_[Enum_ov008_0218747c_29956]; Struct_ov008_0218747c unknown_7504_; };
+struct Struct_01ff91ac_37 { char unknown_0_[Enum_ov008_0218747c_29956]; Struct_ov008_0218747c records_7504_; };
 struct Struct_ov008_0218747c_2 {
     char unknown_0_[0xb10];
     signed char state_b10_;
@@ -33,7 +33,7 @@ extern "C" int GetLocalWirelessState_0202ba00(int*);
 extern "C" void GetElapsedMultiplayerTime_020104cc(GameState_020104cc*, unsigned short*, unsigned char*, unsigned char*);
 extern "C" void AddPlayTimeHours_020ac614(PlayTime_020ac4f8*, int);
 extern "C" void AddPlayTimeMinutes_020ac644(PlayTime_020ac4f8*, int);
-static inline Struct_ov008_0218747c* inline_ov008_0218747c(GameState* arg0) { return &((Struct_01ff91ac_37*)arg0)->unknown_7504_; }
+static inline Struct_ov008_0218747c* inline_ov008_0218747c(GameState* arg0) { return &((Struct_01ff91ac_37*)arg0)->records_7504_; }
 
 // USA: UpdateBattleRecordsPlayTime_ov008_0218747c
 extern "C" ARM void UpdateBattleRecordsPlayTime_ov008_0218747c(Struct_ov008_0218747c_2* battleRecords, int playTimeIndex) {

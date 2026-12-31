@@ -14,7 +14,7 @@ extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures,
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsFollowCameraRecentering_020a2cc4(unsigned char* camera);
 extern "C" void SetFollowCameraRecentering_020a2cd8(unsigned char* camera, int isRecentering);
-extern "C" void func_020a2908(unsigned char* arg0, struct Struct_020a2908* arg1);
+extern "C" void SetFollowCameraBlendView_020a2908(unsigned char* camera, struct Struct_020a2908* cameraView);
 extern "C" void func_020a296c(unsigned char* arg0, struct Struct_020a2908* arg1);
 extern "C" void DisableZoneCameraTurning_020a28d0(unsigned char* camera);
 extern "C" void EnableZoneCameraTurning_020a28c4(unsigned char* camera);
@@ -64,7 +64,7 @@ extern "C" ARM void ApplyZoneCameraFeature_ov017_021982ac(void) {
                 if (IsFollowCameraRecentering_020a2cc4(camera)) {
                     SetFollowCameraRecentering_020a2cd8(camera, 0);
                 }
-                func_020a2908(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);
+                SetFollowCameraBlendView_020a2908(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);
                 isViewOverridden = 1;
             } else if (cameraMode == 5) {
                 func_020a296c(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);

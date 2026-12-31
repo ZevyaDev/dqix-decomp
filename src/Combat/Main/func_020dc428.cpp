@@ -12,7 +12,7 @@ extern "C" void GetExistingPartyOrder_020dc4d0(signed char* outPartyOrder, signe
 
 struct Struct_020dc428 {
     unsigned char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
 };
 struct Struct_020dc428_2 {
     unsigned char unknown_0_[Enum_020dc428_336];
@@ -37,7 +37,7 @@ extern "C" ARM int func_020dc428(void) {
             int var5;
             struct Struct_020dc428* var6 = ((struct Struct_020dc428_2*)var4)->pPartyMemberData_150_;
             if (var6 != 0) {
-                var5 = var6->unknown_56b_0_ != 0;
+                var5 = var6->npcCompanionKind_56b_0_ != 0;
             } else {
                 var5 = 0;
             }

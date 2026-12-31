@@ -4,7 +4,7 @@
 
 struct TextureVRAMArea_0203d028;
 
-struct Struct_020e7d30 { int unknown_0_; int unknown_4_; };
+struct Struct_020e7d30 { int space_0_; int unknown_4_; };
 extern unsigned int data_020e7c18[];
 extern struct Struct_020e7d30 gPartyMemberSlotTextureArenaSizes_020e7d30[];
 extern struct Struct_020e7d30 data_020e7d34[];
@@ -24,7 +24,7 @@ extern "C" ARM int func_02054464(char* arg0, SafeAllocator* arg1, char* arg2) {
         if (var1 != 0) {
             var2 = arg1->Allocate(var1);
             ((SafeAllocator*)(arg0 + 4 + var0 * 0x14))->CreateTypeA(var2, var1);
-            ((TextureArena*)(arg0 + 0xcc + var0 * 0x70))->Initialize(gPartyMemberSlotTextureArenaSizes_020e7d30[var0].unknown_0_, data_020e7d34[var0].unknown_0_);
+            ((TextureArena*)(arg0 + 0xcc + var0 * 0x70))->Initialize(gPartyMemberSlotTextureArenaSizes_020e7d30[var0].space_0_, data_020e7d34[var0].space_0_);
         } else {
             ((SafeAllocator*)(arg0 + 4 + var0 * 0x14))->ResetAllocatorPointer();
         }

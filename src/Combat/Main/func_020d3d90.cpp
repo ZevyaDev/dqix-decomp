@@ -6,7 +6,7 @@ struct Struct_020d3d90_2 {
 #else
     unsigned char unknown1_0_[0x10];
 #endif
-    unsigned char unknown_10_0_ : 3;
+    unsigned char npcCompanionKind_10_0_ : 3;
     unsigned char : 5;
 #if defined(jpn)
     unsigned char unknown_c_[0x14];
@@ -25,7 +25,7 @@ extern "C" ARM struct Struct_020d3d90_2* func_020d3d90(struct Struct_020d3d90* a
     struct Struct_020d3d90_2* var0 = arg0->unknown_0_;
     int var1;
     for (var1 = 0; var1 < arg0->unknown_b4_; var1++) {
-        if (var0->unknown_10_0_ == arg1) return var0;
+        if (var0->npcCompanionKind_10_0_ == arg1) return var0;
         var0++;
     }
     return NULL;
