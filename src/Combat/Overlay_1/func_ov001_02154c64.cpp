@@ -18,7 +18,7 @@ struct Struct_ov001_02154c64_2 {
     char unknown_0_;
     char unknown_1_[0x24 - 0x1];
     int unknown_24_;
-    struct Struct_ov001_02154c64_2* unknown_28_;
+    struct Struct_ov001_02154c64_2* pNext_28_;
     unsigned char unknown_2c_;
 };
 
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov001_02154c64(struct Struct_ov001_02154c64_3* arg0) {
                 return var3;
             }
         }
-        var5 = var5->unknown_28_;
+        var5 = var5->pNext_28_;
     }
 
     if (arg0->unknown_d8_[0] != 0) {

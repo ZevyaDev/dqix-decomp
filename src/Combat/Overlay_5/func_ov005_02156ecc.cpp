@@ -34,9 +34,9 @@ struct Struct_ov005_02153ba4 {
     unsigned char unknown_3_;
     void* unknown_4_;
     Struct_ov005_02155d6c_2* pItemSprite_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int x_c_;
+    int y_10_;
+    int sprDataOffset_14_;
     short unknown_18_;
 };
 

@@ -15,8 +15,8 @@ struct Struct_0204e3e0_2 {
 
 struct Struct_0204e3e0 {
     int unknown_0_;
-    char unknown_4_;
-    signed char unknown_5_0_ : 6;
+    char width_4_;
+    signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
 };
 
@@ -162,8 +162,8 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
             var17 = GetFontGlyph_020425b4(var20, arg5);
             int var24 = GetFontKerning_020425e4(var5, var6, arg5);
             var5 = var6;
-            var16 = var17->unknown_4_ + 1 + var24;
-            var12 += var17->unknown_5_0_;
+            var16 = var17->width_4_ + 1 + var24;
+            var12 += var17->codeLength_5_0_;
         } else {
             var12++;
         }

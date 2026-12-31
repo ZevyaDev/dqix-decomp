@@ -33,9 +33,9 @@ struct Struct_ov005_02153ba4 {
     unsigned char unknown_3_;
     void* unknown_4_;
     Struct_ov005_02155d6c_2* pItemSprite_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int x_c_;
+    int y_10_;
+    int sprDataOffset_14_;
     short unknown_18_;
 };
 
@@ -230,9 +230,9 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
         arg0->itemSlots_2d90_[var5].unknown_3_ = 0;
         arg0->itemSlots_2d90_[var5].unknown_4_ = NULL;
         arg0->itemSlots_2d90_[var5].pItemSprite_8_ = NULL;
-        arg0->itemSlots_2d90_[var5].unknown_c_ = 0;
-        arg0->itemSlots_2d90_[var5].unknown_10_ = 0;
-        arg0->itemSlots_2d90_[var5].unknown_14_ = -1;
+        arg0->itemSlots_2d90_[var5].x_c_ = 0;
+        arg0->itemSlots_2d90_[var5].y_10_ = 0;
+        arg0->itemSlots_2d90_[var5].sprDataOffset_14_ = -1;
         arg0->itemSlots_2d90_[var5].unknown_18_ = -1;
     }
     GameState* var6 = GameState::GetInstance();

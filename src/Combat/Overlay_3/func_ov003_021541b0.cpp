@@ -36,13 +36,13 @@ struct Struct_ov003_021541b0 {
     int loadTaskId_50_;
     int unknown_54_;
     unsigned char isSubScreenTaken_58_;
-    signed char unknown_59_;
+    signed char memberIndex_59_;
     unsigned char state_5a_;
     unsigned char step_5b_;
     unsigned char unknown_5c_;
     unsigned char loadFlags_5d_;
 
-    bool inline_ov003_021541b0() const { return unknown_59_ >= 0 && unknown_59_ <= 3; }
+    bool inline_ov003_021541b0() const { return memberIndex_59_ >= 0 && memberIndex_59_ <= 3; }
 };
 
 // USA: UpdateVocationDisplayLoad_ov003_021541b0

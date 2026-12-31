@@ -56,7 +56,7 @@ struct Struct_ov000_02161e30 {
 struct Struct_ov000_02161e30_2 {
     unsigned short currHP_0_, currMP_2_, maxHP_4_, maxMP_6_;
     char unknown_8_[0x1d];
-    unsigned char unknown_25_;
+    unsigned char nameSuffixIndex_25_;
 };
 struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
@@ -87,7 +87,7 @@ extern "C" void func_ov000_02161bec(unsigned char*);
 static inline void* inline_ov000_02161e30(Struct_02048934* arg0) { return arg0->baseStats_2c_; }
 static inline int inline_ov000_02161e30_2(Struct_0208ab34_3* arg0) { SDK_NULL_ASSERT(arg0); return arg0->monsterKindCount_1_6_; }
 
-static inline unsigned char inline_ov000_02161e30_3(Struct_ov000_0215ab88* arg0) { SDK_NULL_ASSERT(arg0); return arg0->pCurrentStats_138_->unknown_25_; }
+static inline unsigned char inline_ov000_02161e30_3(Struct_ov000_0215ab88* arg0) { SDK_NULL_ASSERT(arg0); return arg0->pCurrentStats_138_->nameSuffixIndex_25_; }
 
 // USA: MergeEnemyGroup_ov000_02161e30
 extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battleScene, int combatantIndex, int monsterId) {

@@ -38,7 +38,7 @@ struct Struct_ov000_021707f0_4 {
 };
 struct Struct_ov000_021707f0_5 {
     char unknown_0_[0x11c];
-    Struct_ov000_021707f0_4 unknown_11c_;
+    Struct_ov000_021707f0_4 spriteSet_11c_;
     Struct_ov000_021707f0_3* pMetatiles_170_;
     char unknown_174_[8];
     int selectedMemberIndex_17c_;
@@ -50,7 +50,7 @@ struct Struct_ov000_021707f0_5 {
     signed char windowStack_1d60_[8];
     signed char windowStackTop_1d68_;
 
-    Struct_ov000_021707f0_4* inline_ov000_021707f0() { return &unknown_11c_; }
+    Struct_ov000_021707f0_4* inline_ov000_021707f0() { return &spriteSet_11c_; }
 };
 struct Struct_ov000_021707f0 {
     char unknown_0_[0x38];

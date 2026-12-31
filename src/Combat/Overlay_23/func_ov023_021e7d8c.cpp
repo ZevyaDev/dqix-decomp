@@ -36,7 +36,7 @@ struct Struct_ov023_021fd75c {
 #else
 struct Struct_ov023_021fd75c {
     char unknown_0_[0x32];
-    Struct_ov023_021e7d8c_2 unknown_32_;
+    Struct_ov023_021e7d8c_2 windowYs_32_;
     char unknown_38_[0x6c - 0x38];
 };
 #endif
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov023_021e7d8c(Struct_ov023_021e7d8c* arg0)
 #if defined(jpn)
     *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.unknown_8_;
 #else
-    *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.unknown_32_;
+    *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.windowYs_32_;
 #endif
     for (unsigned char var3 = 0; var3 < 3; var3++)
     {

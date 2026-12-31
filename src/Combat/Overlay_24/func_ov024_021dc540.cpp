@@ -15,11 +15,11 @@ struct Struct_ov024_021dc540_2 {
     struct Struct_ov024_021dc540 unknown_24_;
 };
 
-struct Struct_ov024_021dc540_3 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021dc540_3 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 
 struct Struct_ov024_021dc540_4 {
     char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pTarget_c_;
     void* unknown_10_;
 };
 
@@ -66,7 +66,7 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021dc540(struct St
         SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x22);
     }
     ReduceCombatantMP_ov000_0215a124(arg0->unknown_10_, arg1, var6);
-    struct Struct_ov024_021dc540_3* var8 = (struct Struct_ov024_021dc540_3*)((char*)arg0->unknown_c_ + 0x1c);
-    SetActionResult_ov000_0215ccbc(arg0->unknown_10_, var4, var1, -var6, inline_ov024_021dc540(var1), var7, var5, var8->unknown_0_7_ != 0);
+    struct Struct_ov024_021dc540_3* var8 = (struct Struct_ov024_021dc540_3*)((char*)arg0->pTarget_c_ + 0x1c);
+    SetActionResult_ov000_0215ccbc(arg0->unknown_10_, var4, var1, -var6, inline_ov024_021dc540(var1), var7, var5, var8->isCriticalHit_0_7_ != 0);
     return var4;
 }

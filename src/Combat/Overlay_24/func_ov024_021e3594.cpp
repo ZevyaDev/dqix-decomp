@@ -3,8 +3,8 @@
 #include "GameState/GameState.h"
 #include "Util/Random.h"
 
-struct Struct_ov024_021e3594 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021e3594_2 { char unknown_0_[0x1c]; struct Struct_ov024_021e3594 unknown_1c_; };
+struct Struct_ov024_021e3594 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
+struct Struct_ov024_021e3594_2 { char unknown_0_[0x1c]; struct Struct_ov024_021e3594 flags_1c_; };
 struct Struct_ov024_021e3594_3 { char unknown_0_[0xc]; struct Struct_ov024_021e3594_2* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e3594_4 {
 	char unknown_0_[4];
@@ -40,7 +40,7 @@ extern "C" ARM unsigned long long func_ov024_021e3594(struct Struct_ov024_021e35
 		if (arg3->unknown_4_0_ != 0xad) {
 			unsigned char var4 = ((struct Struct_ov024_021e3594_5*)var0->currentStats_)->unknown_50_;
 			if (var4 == 0) return 0;
-			if (!arg0->pTarget_c_->unknown_1c_.unknown_0_7_) {
+			if (!arg0->pTarget_c_->flags_1c_.isCriticalHit_0_7_) {
 				float var5 = var4;
 				if (var1 >= var4) return 0;
 			}

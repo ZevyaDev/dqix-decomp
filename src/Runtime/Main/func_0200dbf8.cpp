@@ -47,7 +47,7 @@ struct Struct_0200dbf8_2 {
 
 struct Struct_0200d958_4 {
     long unknown_0_;
-    unsigned long unknown_4_;
+    unsigned long vttAddress_4_;
 };
 
 extern "C" char* func_0200f1a0(Struct_0200d958_3* arg0, Struct_0200dbf8* arg1);
@@ -157,7 +157,7 @@ static inline char* inline_0200dbf8_14(char* arg0) {
     Struct_0200d958_4 var2;
     arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
-    var2.unknown_4_ = arg0[0] | (arg0[1] << 8) | (arg0[2] << 16) | (arg0[3] << 24);
+    var2.vttAddress_4_ = arg0[0] | (arg0[1] << 8) | (arg0[2] << 16) | (arg0[3] << 24);
     arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 4, &var2.unknown_0_);
     return arg0 + 4;
 }

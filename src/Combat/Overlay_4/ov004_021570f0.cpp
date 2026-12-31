@@ -1980,7 +1980,7 @@ extern "C" ARM int func_ov004_021599b4(void* arg0) {
 #define func_ov004_02159bcc func_ov004_0215ac28
 #endif
 
-struct Struct_ov004_02159a2c { char unknown_0_[0x32]; short unknown_32_[4]; short unknown_3a_; };
+struct Struct_ov004_02159a2c { char unknown_0_[0x32]; short memberSelection_32_[4]; short memberCount_3a_; };
 
 struct Struct_ov004_0216fb50 { int unknown_0_[4]; };
 extern Struct_ov004_0216fb50 data_ov004_0216fb50;
@@ -2005,9 +2005,9 @@ extern "C" ARM int func_ov004_02159a2c(void* arg0) {
     if (var5) {
         Struct_ov004_0216fb50 var6 = data_ov004_0216fb50;
         Struct_ov004_02159a2c* var7 = ((Struct_ov004_02159a2c*)data_ov004_021707e0);
-        int var8 = var7->unknown_3a_;
+        int var8 = var7->memberCount_3a_;
         for (var0 = 0; var0 < var8; var0++) {
-            var6.unknown_0_[var0] = var7->unknown_32_[var0];
+            var6.unknown_0_[var0] = var7->memberSelection_32_[var0];
         }
         int var9;
         for (var9 = 0; var9 < var8; var9++) {

@@ -74,7 +74,7 @@ struct Struct_ov005_02153ba4 {
     unsigned char unknown_3_;
     void* unknown_4_;
     Struct_ov005_0215b520* pItemSprite_8_;
-    int unknown_c_, unknown_10_, unknown_14_;
+    int x_c_, y_10_, sprDataOffset_14_;
     short unknown_18_;
 };
 extern "C" void RequestItemInfoPanelItem_ov023_021dcba4(void*, short);

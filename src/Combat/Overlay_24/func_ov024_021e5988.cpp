@@ -14,7 +14,7 @@ extern "C" void SetActionResult_ov000_0215ccbc(void* battle, void* result, GameO
                             short amount, short currHP, short currMP, unsigned long long flags, unsigned char isCriticalHit);
 extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int listIndex);
 
-struct Struct_ov024_021e5988_5 { char unknown_0_[0x18]; unsigned char unknown_18_; };
+struct Struct_ov024_021e5988_5 { char unknown_0_[0x18]; unsigned char resultCount_18_; };
 struct Struct_ov024_021e5988_6 { char unknown_0_[0xc]; short unknown_c_; };
 struct Struct_ov024_021e5988 { char unknown_0_[0x22]; short unknown_22_; };
 struct Struct_ov024_021e5988_2 { unsigned int unknown_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov024_021e5988(struct Struct_ov024_021e5988_4* arg0, in
 	}
 	int var3 = 0;
 	int var4 = 0;
-	for (int var5 = 0; var5 < var0->unknown_18_; var5++) {
+	for (int var5 = 0; var5 < var0->resultCount_18_; var5++) {
 		struct Struct_ov024_021e5988_6* var6 = (struct Struct_ov024_021e5988_6*)GetTargetResult_ov000_0215fff4(var0, var5, var4);
 		if (var6) var3 += var6->unknown_c_;
 	}

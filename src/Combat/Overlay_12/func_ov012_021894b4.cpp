@@ -36,7 +36,7 @@ struct Struct_01ff8b48_12
 #else
     char unknown_0_[0x569c];
 #endif
-    Struct_ov012_021894b4 unknown_569c_;
+    Struct_ov012_021894b4 profile_569c_;
 };
 
 struct Struct_ov012_021894b4_2
@@ -100,7 +100,7 @@ extern "C" const char gProfileBirthdayFormat_ov012_0218b305[];
 
 static inline Struct_ov012_021894b4* inline_ov012_021894b4(GameState* arg0)
 {
-    return &((Struct_01ff8b48_12*)arg0)->unknown_569c_;
+    return &((Struct_01ff8b48_12*)arg0)->profile_569c_;
 }
 
 // USA: BuildProfileSettingsText_ov012_021894b4

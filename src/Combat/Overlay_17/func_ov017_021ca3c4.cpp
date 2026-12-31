@@ -32,13 +32,13 @@ struct Struct_ov017_021ca3c4_4 {
     unsigned char unknown_0_[8];
     unsigned short unknown_8_;
     unsigned char unknown_a_[0x158 - 0xa];
-    Struct_ov017_021ca3c4_3 unknown_158_[8];
+    Struct_ov017_021ca3c4_3 enemyCurrentStats_158_[8];
 };
 
 struct Struct_ov017_021ca3c4_5 {
     unsigned char unknown_0_[2];
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0x18 - 0xb];
 };
@@ -46,7 +46,7 @@ struct Struct_ov017_021ca3c4_5 {
 struct Struct_ov017_021ca3c4_6 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
     Struct_ov017_021ca3c4_5 unknown_4_[4];
@@ -74,13 +74,13 @@ extern "C" ARM void func_ov017_021ca3c4(Struct_ov017_021ca3c4_6* arg0) {
     Struct_ov017_021ca3c4_4* var2 = (Struct_ov017_021ca3c4_4*)func_ov017_021b8478(var1);
     void* var3 = func_0202ae24();
 
-    for (int var4 = 0; var4 < arg0->unknown_1_4_; var4++) {
+    for (int var4 = 0; var4 < arg0->enemyGroupCount_1_4_; var4++) {
         Struct_ov017_021ca3c4_5* var5 = &arg0->unknown_4_[var4];
         Struct_ov017_021ca3c4_2 var6;
-        for (int var7 = 0; var7 < var5->unknown_a_0_; var7++) {
+        for (int var7 = 0; var7 < var5->enemyCount_a_0_; var7++) {
             unsigned char var8 = var5->unknown_2_[var7];
             if (var8 >= 8) continue;
-            Struct_ov017_021ca3c4_3* var9 = &var2->unknown_158_[var8];
+            Struct_ov017_021ca3c4_3* var9 = &var2->enemyCurrentStats_158_[var8];
             Struct_ov017_021ca3c4* var10 = &var6.unknown_4_;
 
             var6.unknown_0_ = 0x5c;

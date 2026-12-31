@@ -18,7 +18,7 @@ struct Struct_020d4c7c_2
     unsigned short halfwordCount_0_;
     char unknown_2_[0x3c - 0x2];
     unsigned short unknown_3c_;
-    unsigned short unknown_3e_;
+    unsigned short elementCount_3e_;
     unsigned char unknown_40_[1];
 };
 
@@ -35,7 +35,7 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
         var0.elementCount_0_ = 0;
         return var0;
     }
-    var0.elementCount_0_ = arg0->unknown_3e_;
+    var0.elementCount_0_ = arg0->elementCount_3e_;
     if (var0.elementCount_0_ == 0)
         return var0;
     if (var0.elementCount_0_ > 16)

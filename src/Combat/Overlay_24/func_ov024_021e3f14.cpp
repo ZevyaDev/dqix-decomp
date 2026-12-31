@@ -21,10 +21,10 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, struct Struct_o
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, struct ActionResult_ov000_021584e8* result, GameObject* combatant, int amount,
     struct Struct_ov024_021e3f14_3 flags, int isCriticalHit);
 
-struct Struct_ov024_021e3f14 { char unknown_0_[0x24]; unsigned char unknown_24_; };
+struct Struct_ov024_021e3f14 { char unknown_0_[0x24]; unsigned char tensionStage_24_; };
 struct Struct_ov024_021e3f14_2 {
     char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pTarget_c_;
     void* unknown_10_;
 };
 
@@ -52,7 +52,7 @@ extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f
     if (HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0) || HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)var0)) {
         LowerTensionStage_02087704(var0->currentStats_);
         int var4 = 0;
-        unsigned char var5 = ((struct Struct_ov024_021e3f14*)var0->currentStats_)->unknown_24_;
+        unsigned char var5 = ((struct Struct_ov024_021e3f14*)var0->currentStats_)->tensionStage_24_;
         switch (var5) {
         case 0: var4 = 0x17f; break;
         case 1: var4 = 0x180; break;
@@ -65,7 +65,7 @@ extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f
     }
     if (var2) {
         SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var1, var0, 0, var3, 0);
-        AppendTargetResult_ov000_0215ffc4(arg0->unknown_c_, var1, 1);
+        AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_, var1, 1);
         ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
     }
     return 0;

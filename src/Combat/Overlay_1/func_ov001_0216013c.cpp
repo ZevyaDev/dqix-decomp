@@ -22,7 +22,7 @@ extern int gStandAnimationName_ov001_02165769;
 
 struct Struct_ov001_0216013c_2 {
     char unknown_0_[0x14];
-    void* unknown_14_;
+    void* pSprite_14_;
 };
 
 // USA: func_ov001_0216013c
@@ -38,11 +38,11 @@ extern "C" ARM int func_ov001_0216013c(int arg0) {
         if (var1 == 0) {
             return 0;
         }
-        if (((struct Struct_ov001_0216013c_2*)var1)->unknown_14_ != 0) {
-            SetNPCSpriteWalkAnimationEnabled_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 0);
+        if (((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_ != 0) {
+            SetNPCSpriteWalkAnimationEnabled_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_, 0);
         }
-        if (((struct Struct_ov001_0216013c_2*)var1)->unknown_14_ != 0) {
-            SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 1.0f);
+        if (((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_ != 0) {
+            SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_, 1.0f);
         }
     } else if (var0 == 1 || var0 == 0 || (unsigned int)(var0 - 4) <= 1) {
         void* var2 = 0;

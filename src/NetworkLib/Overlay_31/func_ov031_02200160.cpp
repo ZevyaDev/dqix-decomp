@@ -812,12 +812,12 @@ struct Struct_ov031_02201364_3 {
     unsigned char unknown_c_[0x1c - 0xc];
     unsigned int unknown_1c_;
     unsigned char unknown_20_[0x4c - 0x20];
-    Struct_ov031_02201364_2* unknown_4c_;
+    Struct_ov031_02201364_2* pSendBuffer_4c_;
 };
 
 // USA: func_ov031_02201364
 extern "C" ARM void func_ov031_02201364(unsigned char* arg0, unsigned int arg1, Struct_ov031_02201364_3* arg2) {
-    Struct_ov031_02201364_2* var0 = arg2->unknown_4c_;
+    Struct_ov031_02201364_2* var0 = arg2->pSendBuffer_4c_;
     var0->unknown_22_.unknown_0_ = 8;
     var0->unknown_22_.unknown_4_ = (unsigned int)gContextScheduler_02111304.activeContext;
     var0->unknown_22_.unknown_2_ = 0;
@@ -835,20 +835,20 @@ extern "C" ARM void func_ov031_02201364(unsigned char* arg0, unsigned int arg1, 
 
 struct Struct_ov031_02201414 {
     unsigned char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short localPort_a_;
     unsigned char unknown_c_[0xc];
     unsigned short unknown_18_;
     unsigned char unknown_1a_[2];
     unsigned int unknown_1c_;
     unsigned char unknown_20_[0x2c];
-    unsigned char* unknown_4c_;
+    unsigned char* pSendBuffer_4c_;
 };
 
 #define SwapBytes16_02201414(v) (unsigned short)(((v) >> 8) | ((v) << 8))
 
 // USA: func_ov031_02201414
 extern "C" ARM void func_ov031_02201414(void* arg0, unsigned int arg1, Struct_ov031_02201414* arg2) {
-    unsigned char* var0 = arg2->unknown_4c_ + 0x22;
+    unsigned char* var0 = arg2->pSendBuffer_4c_ + 0x22;
     int var1 = (unsigned short)(gLocalIPAddress_ov031_0224c9d0 >> 16);
     *(unsigned short*)(var0 - 0xc) = SwapBytes16_02201414(var1);
     int var2 = (unsigned short)gLocalIPAddress_ov031_0224c9d0;
@@ -862,7 +862,7 @@ extern "C" ARM void func_ov031_02201414(void* arg0, unsigned int arg1, Struct_ov
     *(unsigned short*)(var0 + 0x4) = SwapBytes16_02201414(var3);
     *(unsigned short*)(var0 - 0x2) = *(unsigned short*)(var0 + 0x4);
     *(unsigned short*)(var0 + 0x2) = SwapBytes16_02201414(arg2->unknown_18_);
-    *(unsigned short*)(var0 + 0x0) = SwapBytes16_02201414(arg2->unknown_a_);
+    *(unsigned short*)(var0 + 0x0) = SwapBytes16_02201414(arg2->localPort_a_);
     *(unsigned short*)(var0 + 0x6) = 0;
     unsigned int var4 = AddBytesToChecksum_ov031_022005b4(var0 - 0xc, 0x14, 0);
     var4 = AddBytesToChecksum_ov031_022005b4((unsigned char*)arg0, arg1, var4);
@@ -877,7 +877,7 @@ struct Struct_ov031_02201550 {
     unsigned char unknown_0_[0x8];
     unsigned char unknown_8_;
     unsigned char unknown_9_;
-    unsigned short unknown_a_;
+    unsigned short localPort_a_;
     unsigned char unknown_c_[0xc];
     unsigned short unknown_18_;
     unsigned char unknown_1a_[2];
@@ -890,7 +890,7 @@ struct Struct_ov031_02201550 {
     unsigned char unknown_40_[4];
     unsigned int unknown_44_;
     unsigned char unknown_48_[4];
-    unsigned char* unknown_4c_;
+    unsigned char* pSendBuffer_4c_;
 };
 
 #define SwapBytes16_02201550(v) (unsigned short)(((v) >> 8) | ((v) << 8))
@@ -903,7 +903,7 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
     if (gContextScheduler_02111304.activeContext == &data_ov031_0224cbe8) {
         var0 = data_ov031_0224ce92;
     } else {
-        var0 = arg2->unknown_4c_ + 0x22;
+        var0 = arg2->pSendBuffer_4c_ + 0x22;
     }
     if (arg3 & 2) {
         var1 = 0x18;
@@ -921,7 +921,7 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
     *(unsigned short*)(var0 - 0x6) = SwapBytes16_02201550(var4);
     *(unsigned short*)(var0 - 0x4) = 0x600;
     *(unsigned short*)(var0 - 0x2) = SwapBytes16_02201550(var2);
-    *(unsigned short*)(var0 + 0x0) = SwapBytes16_02201550(arg2->unknown_a_);
+    *(unsigned short*)(var0 + 0x0) = SwapBytes16_02201550(arg2->localPort_a_);
     *(unsigned short*)(var0 + 0x2) = SwapBytes16_02201550(arg2->unknown_18_);
     var3 = (unsigned short)(arg2->unknown_28_ >> 16);
     *(unsigned short*)(var0 + 0x4) = SwapBytes16_02201550(var3);

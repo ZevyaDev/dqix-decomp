@@ -92,7 +92,7 @@ struct Struct_020a95a4_5 {
     unsigned char unknown_0_[0x454];
     unsigned char heldItems_454_[0x10];
     unsigned char unknown_464_[0x568 - 0x464];
-    short unknown_568_;
+    short objectIndex_568_;
     unsigned char unknown_56a_[RG(0x94c - 0x56a, 0x8b4 - 0x56a)];
     int unknown_94c_;
     unsigned char unknown_950_[0x964 - 0x950];
@@ -185,21 +185,21 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         Struct_020a95a4_5* var7 = NULL;
         int var8;
         for (var8 = 0; var8 < 4; var8++) {
-            if (var5 == arg1[var8].unknown_568_) {
+            if (var5 == arg1[var8].objectIndex_568_) {
                 var7 = &arg1[var8];
                 break;
             }
         }
         if (var7 == NULL) {
             for (var8 = 0; var8 < 4; var8++) {
-                if (arg1[var8].unknown_568_ < 0) {
+                if (arg1[var8].objectIndex_568_ < 0) {
                     var7 = &arg1[var8];
                 }
             }
         }
         if (var7 != NULL) {
             BuildPartyMemberData_02082d6c(var7, var6);
-            var7->unknown_568_ = var5;
+            var7->objectIndex_568_ = var5;
             memcpy(var7->heldItems_454_, &arg0->heldItems_1d12_[var4], 0x10);
             RemoveHeldItem_020838c4((struct Struct_020838c4*)var7, 0x5612);
             if (var5 == 0) {

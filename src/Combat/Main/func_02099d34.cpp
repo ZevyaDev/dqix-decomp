@@ -9,7 +9,7 @@ struct Struct_02099d34 {
     unsigned short fourColorSkinPalettes_48_[8][4];
     unsigned short eightColorSkinPalettes_88_[8][8];
     unsigned short unknown_108_[8][2];
-    unsigned short unknown_128_;
+    unsigned short edgeColor_128_;
 };
 
 extern unsigned short data_02109928[10][2] __attribute__((aligned(4)));

@@ -13,7 +13,7 @@ struct Struct_02057fd8_4 {
     unsigned char unknown_3c_[0xac];
     Matrix4x3 transform_e8_;
 };
-struct Struct_02055660 { void* unknown_0_; Struct_02057fd8_4* pEffectInstance_4_; int unknown_8_, unknown_c_; };
+struct Struct_02055660 { void* pAllocator_0_; Struct_02057fd8_4* pEffectInstance_4_; int pObject_8_, pBeffResource_c_; };
 struct Struct_02057fd8_5 {
     unsigned char isFixedView_0_0_ : 1, unknown_0_1_ : 1, isClipped_0_2_ : 1, unknown_0_3_ : 1;
     unsigned char unknown_0_4_ : 1, unknown_0_5_ : 1, isWrappedWithShip_0_6_ : 1, isWrappedWithStarflight_0_7_ : 1;

@@ -44,8 +44,8 @@ struct Struct_0203d028_2 {
 #else
     char unknown1_3ac_[0x7e78 - 0x3ac];
 #endif
-    struct Struct_0203d028_5 unknown_7e78_;
-    struct Struct_0203d028_5* inline_0203d028() { return &unknown_7e78_; }
+    struct Struct_0203d028_5 pendingNPCPosition_7e78_;
+    struct Struct_0203d028_5* inline_0203d028() { return &pendingNPCPosition_7e78_; }
 };
 
 struct Struct_020652b4 { int unknown_0_; };

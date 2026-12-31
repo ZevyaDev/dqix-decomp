@@ -20,7 +20,7 @@ extern "C" struct Struct_ov000_02170ffc_2* func_02053c6c(unsigned char* arg0);
 
 struct Struct_0203c108_3 {
     char unknown_0_[0x14];
-    short unknown_14_;
+    short slotIndex_14_;
 };
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 

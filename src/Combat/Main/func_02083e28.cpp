@@ -81,7 +81,7 @@ struct PartyMemberData_02083e28_3 {
     unsigned short defense_72_;
     unsigned short agility_74_;
     char unknown_76_[2];
-    struct Struct_02083e28_10 unknown_78_;
+    struct Struct_02083e28_10 charmMagicalMightAndMagicalMending_78_;
     unsigned char unknown_7c_[0x18];
     char unknown_94_[0x100];
     struct ItemData_0208358c_2 equipment_194_[11];
@@ -137,15 +137,15 @@ static inline void inline_02083e28(unsigned char* arg0, struct Struct_02083e28 a
 }
 
 static inline void inline_02083e28_2(struct PartyMemberData_02083e28_3* arg0, unsigned short arg1) {
-    arg0->unknown_78_.unknown_0_0_ = arg1;
+    arg0->charmMagicalMightAndMagicalMending_78_.unknown_0_0_ = arg1;
 }
 
 static inline void inline_02083e28_3(struct PartyMemberData_02083e28_3* arg0, unsigned short arg1) {
-    arg0->unknown_78_.unknown_1_2_ = arg1;
+    arg0->charmMagicalMightAndMagicalMending_78_.unknown_1_2_ = arg1;
 }
 
 static inline void inline_02083e28_4(struct PartyMemberData_02083e28_3* arg0, unsigned short arg1) {
-    arg0->unknown_78_.unknown_2_4_ = arg1;
+    arg0->charmMagicalMightAndMagicalMending_78_.unknown_2_4_ = arg1;
 }
 
 // USA: CalculatePartyMemberStats_02083e28

@@ -36,11 +36,11 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 struct Struct_ov024_021df454 {
     char unknown_0_[0x1c];
     unsigned char unknown_1c_0_ : 7;
-    unsigned char unknown_1c_7_ : 1;
+    unsigned char isCriticalHit_1c_7_ : 1;
 };
 struct Struct_ov024_021df454_3 {
     char unknown_0_[0xc];
-    Struct_ov024_021df454* unknown_c_;
+    Struct_ov024_021df454* pTarget_c_;
     void* unknown_10_;
 };
 struct Struct_ov024_021df454_4 {
@@ -134,6 +134,6 @@ extern "C" ARM void* func_ov024_021df454(Struct_ov024_021df454_3* arg0, int arg1
     void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var3) return 0;
     AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var3, (unsigned short)var2);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, arg0->unknown_c_->unknown_1c_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
     return var3;
 }

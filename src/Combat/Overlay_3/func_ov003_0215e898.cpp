@@ -11,7 +11,7 @@ struct Struct_ov003_0215e898_2 {
 struct Struct_ov003_0215e898 {
     char unknown_0_[8];
     struct Struct_ov003_0215e898_2* unknown_8_;
-    short unknown_c_;
+    short keyGridCapacity_c_;
     short unknown_e_;
 };
 
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov003_0215e898(struct Struct_ov003_0215e898* arg0, stru
     if (arg0->unknown_8_ == 0) {
         return;
     }
-    if (arg0->unknown_c_ <= arg0->unknown_e_) {
+    if (arg0->keyGridCapacity_c_ <= arg0->unknown_e_) {
         return;
     }
     var0 = &arg0->unknown_8_[arg0->unknown_e_];

@@ -27,11 +27,11 @@ struct Struct_0206d8e8_2 {
 
 struct Struct_0206d8e8 {
     unsigned char unknown_0_[0x44];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x5c - 0x46];
     struct Struct_0206d8e8_2* unknown_5c_;
     unsigned char unknown_60_[0x70 - 0x60];
-    struct Struct_0206d8e8* unknown_70_;
+    struct Struct_0206d8e8* pNextForNPC_70_;
 };
 
 // USA: func_0206d8e8
@@ -43,10 +43,10 @@ extern "C" ARM int func_0206d8e8(void* arg0) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;

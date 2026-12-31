@@ -39,9 +39,9 @@ struct NPC_0203de84_2 {
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
 
 struct Struct_0203e524 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short positionX_0_;
+    short positionY_2_;
+    short positionZ_4_;
 };
 
 // USA: func_0203e524
@@ -62,9 +62,9 @@ extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Posi
             struct Struct_0203de84 var6;
             var1 = *(unsigned char*)var4;
             GetNPCPosition_020406f8(&var6, (struct NPC_0203de84_2*)var3);
-            arg2->unknown_0_ = (short)((int)var6.unknown_0_[0] >> 4);
-            arg2->unknown_2_ = (short)((int)var6.unknown_0_[1] >> 4);
-            arg2->unknown_4_ = (short)((int)var6.unknown_0_[2] >> 4);
+            arg2->positionX_0_ = (short)((int)var6.unknown_0_[0] >> 4);
+            arg2->positionY_2_ = (short)((int)var6.unknown_0_[1] >> 4);
+            arg2->positionZ_4_ = (short)((int)var6.unknown_0_[2] >> 4);
         }
     }
     return var1;

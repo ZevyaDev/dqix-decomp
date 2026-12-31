@@ -194,7 +194,7 @@ struct ActiveZone_020fdd44 {
 struct NPCManager_0203dce4_2;
 struct Position_02028460_3;
 struct Struct_0203e524 {
-    short unknown_0_, unknown_2_, unknown_4_;
+    short positionX_0_, positionY_2_, positionZ_4_;
 };
 struct Struct_02087574;
 struct Struct_02087574_2 {

@@ -13,15 +13,15 @@ struct Struct_02097668 {
 
 struct Struct_02097628_2 {
     unsigned int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int itemCount_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
-    struct Struct_02097668* unknown_8_;
+    struct Struct_02097668* pItems_8_;
 };
 
 // USA: func_02097668
 extern "C" ARM struct Struct_02097668* func_02097668(struct Struct_02097628_2* arg0, int arg1) {
-    unsigned short var0 = arg0->unknown_4_0_;
-    struct Struct_02097668* var1 = arg0->unknown_8_;
+    unsigned short var0 = arg0->itemCount_4_0_;
+    struct Struct_02097668* var1 = arg0->pItems_8_;
     short var2 = 0x7fff;
     struct Struct_02097668* var3 = 0;
     unsigned short var4;

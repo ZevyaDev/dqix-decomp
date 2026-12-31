@@ -40,7 +40,7 @@ extern "C" void GetPartyMemberCommand_ov000_02162c14(void* battleScene, int memb
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
 struct Struct_ov017_021ca1a4 { char unknown_0_[4]; unsigned short unknown_4_; };
-struct Struct_ov017_021ca1a4_2 { char unknown_0_[8]; unsigned short unknown_8_; };
+struct Struct_ov017_021ca1a4_2 { char unknown_0_[8]; unsigned short fieldMonsterId_8_; };
 
 // USA: func_ov017_021ca1a4
 extern "C" ARM void func_ov017_021ca1a4(int arg0, struct Struct_ov017_021ca1a4* arg1, void* arg2, char* arg3) {
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021ca1a4(int arg0, struct Struct_ov017_021ca1a4* 
     void* var2 = func_ov017_021b8468(var0);
     if (!var1 || !var2) return;
 
-    if (((struct Struct_ov017_021ca1a4_2*)var1)->unknown_8_ != arg1->unknown_4_) return;
+    if (((struct Struct_ov017_021ca1a4_2*)var1)->fieldMonsterId_8_ != arg1->unknown_4_) return;
 
     if (IsProtagonistBattleOwner_020a36a8((struct BattleSetup_020a36a8*)var1)) {
         int var3;
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021ca1a4(int arg0, struct Struct_ov017_021ca1a4* 
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)var1, var3 & 0xff) && arg0 != var3) {
                 GetPartyMemberCommand_ov000_02162c14(var2, var3, &var4);
                 int var5 = *(int*)((char*)var2 + var3 * 4 + Enum_ov017_021ca1a4_21748);
-                func_ov017_021c6814(((struct Struct_ov017_021ca1a4_2*)var1)->unknown_8_, (unsigned short)var3, &var4, (unsigned char)(var5 & 0xff), (signed char)arg0, 0);
+                func_ov017_021c6814(((struct Struct_ov017_021ca1a4_2*)var1)->fieldMonsterId_8_, (unsigned short)var3, &var4, (unsigned char)(var5 & 0xff), (signed char)arg0, 0);
             }
         }
     } else {

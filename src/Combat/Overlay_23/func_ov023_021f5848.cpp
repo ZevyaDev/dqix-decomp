@@ -23,7 +23,7 @@ struct Struct_ov023_021f5848_2 {
     char unknown_0_[0xf8];
     short unknown_f8_;
     char unknown_fa_[2];
-    unsigned short unknown_fc_;
+    unsigned short saleUnitPrice_fc_;
     char unknown_fe_[0xe];
     struct Struct_ov023_021f5848 unknown_10c_;
 };
@@ -38,7 +38,7 @@ struct Struct_ov023_021fff08_6 {
 };
 extern struct Struct_ov023_021fff08_6 data_ov023_021fff08;
 
-struct Struct_ov023_021f5848_3 { char unknown_0_[0x1a]; unsigned short unknown_1a_; };
+struct Struct_ov023_021f5848_3 { char unknown_0_[0x1a]; unsigned short sellPrice_1a_; };
 
 // USA: func_ov023_021f5848
 extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
@@ -61,10 +61,10 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
         float var3 = ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat();
         float var4 = ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat();
         struct Random* var5 = GetBTRandom();
-        unsigned short var6 = var2->unknown_1a_;
+        unsigned short var6 = var2->sellPrice_1a_;
         float var7 = NextRandomFloatBetween(var5, var3, var4);
         int var8 = (int)((float)var6 * var7);
-        if (var8 >= data_ov023_021fff08.pDqvcBlock_c_->unknown_fc_ || (data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
+        if (var8 >= data_ov023_021fff08.pDqvcBlock_c_->saleUnitPrice_fc_ || (data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
             data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 1;
         } else {
             data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;

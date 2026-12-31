@@ -31,14 +31,14 @@ struct Struct_ov017_021c6534_4 {
     unsigned char unknown_0_[8];
     unsigned short unknown_8_;
     unsigned char unknown_a_[0x2a - 0x0a];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
 };
 
 struct Struct_ov017_021c6534_5 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[0xa - 0x2];
     unsigned char unknown_a_0_ : 4;
-    unsigned char unknown_a_4_ : 4;
+    unsigned char aliveEnemyCount_a_4_ : 4;
     unsigned char unknown_b_;
     unsigned char unknown_c_[0x18 - 0x0c];
 };
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     void* var2 = GetBattle_ov017_021b8470(var0);
     if (!var2) return;
 
-    if (var1->unknown_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
+    if (var1->ownerObjectIndex_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
     Struct_ov017_021c6534_2* var3 = &arg1->unknown_4_;
     if (var1->unknown_8_ != var3->unknown_0_) return;
 
@@ -89,11 +89,11 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
         var11->unknown_0_ = var3->unknown_2_[var10];
         var11->unknown_b_ = var3->unknown_8_[var10];
         var11->unknown_a_0_ = var5[var10];
-        var11->unknown_a_4_ = var6[var10];
+        var11->aliveEnemyCount_a_4_ = var6[var10];
         if (var11->unknown_0_ != 0) {
             var7++;
             var8 += var11->unknown_a_0_;
-            var9 += var11->unknown_a_4_;
+            var9 += var11->aliveEnemyCount_a_4_;
         }
     }
     var4->unknown_1_4_ = var7;

@@ -11,7 +11,7 @@ extern "C" int GetMenuHaloObject_ov017_021bdbe4(unsigned char* gameResources);
 extern "C" int GetMenuWingsObject_ov017_021bdbd8(unsigned char* gameResources);
 extern "C" void DrawCharacterModel_ov023_021e5628(void* characterModel, void* wingsAndHalo);
 
-struct Struct_ov023_021e3084 { void* unknown_0_; void* unknown_4_; };
+struct Struct_ov023_021e3084 { void* unknown_0_; void* pHaloObject_4_; };
 
 #if defined(jpn)
 enum { Enum_ov023_021e3084_308 = 0x130, Enum_ov023_021e3084_1588 = 0x56c, Enum_ov023_021e3084_296 = 0x124 };
@@ -46,10 +46,10 @@ extern "C" ARM void func_ov023_021e3084(void* arg0) {
     GameResources* var1 = GetGameResources();
     Struct_ov023_021e3084 var2;
     if (var1 == NULL) {
-        var2.unknown_4_ = NULL;
+        var2.pHaloObject_4_ = NULL;
         var2.unknown_0_ = NULL;
     } else {
-        var2.unknown_4_ = (void*)GetMenuHaloObject_ov017_021bdbe4((unsigned char*)var1);
+        var2.pHaloObject_4_ = (void*)GetMenuHaloObject_ov017_021bdbe4((unsigned char*)var1);
         var2.unknown_0_ = (void*)GetMenuWingsObject_ov017_021bdbd8((unsigned char*)var1);
     }
 

@@ -26,7 +26,7 @@ extern "C" void func_0203c5a8(void*, void*, void*, int);
 #endif
 struct Struct_0203c108_3 {
     char unknown_0_[0x14];
-    short unknown_14_;
+    short slotIndex_14_;
 };
 
 // USA: SetSpriteText_0203c108
@@ -48,10 +48,10 @@ extern "C" ARM void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText,
         char formattedText[0x100];
         __clear(formattedText, 0x100);
         sprintf(formattedText, text);
-        short oldSlot = spriteText->unknown_14_;
+        short oldSlot = spriteText->slotIndex_14_;
         RetainSpriteTextSlot_0203c6b8((struct SpriteTextManager_0203c108*)gSpriteTextManager_02105244, oldSlot);
         ClearSpriteText_0203c198((char*)spriteText);
-        func_0203c5a8(gSpriteTextManager_02105244, formattedText, &spriteText->unknown_14_);
+        func_0203c5a8(gSpriteTextManager_02105244, formattedText, &spriteText->slotIndex_14_);
         func_0203c6fc((struct Struct_0203c108_2*)gSpriteTextManager_02105244, oldSlot);
 #endif
     }

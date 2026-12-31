@@ -53,7 +53,7 @@ struct Struct_ov023_021e868c_3 {
 
 struct Struct_01ff91ac_27 {
     char unknown_0_[0x5400];
-    Struct_ov023_021e868c unknown_5400_;
+    Struct_ov023_021e868c profile_5400_;
 };
 
 struct Struct_01ff91ac_28 {
@@ -67,7 +67,7 @@ struct Struct_01ff91ac_28 {
 
 static inline Struct_ov023_021e868c* inline_ov003_02172e84(GameState* arg0)
 {
-    return &((Struct_01ff91ac_28*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_01ff91ac_28*)arg0)->unknown_29c_.profile_5400_;
 }
 
 extern "C" int GetMessageWindow_020421a0();

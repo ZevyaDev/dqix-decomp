@@ -96,9 +96,9 @@ struct Struct_0201099c_6 {
 struct Struct_01ff8b48 {
     char unknown_0_[0x30];
     unsigned short unknown_30_;
-    unsigned short unknown_32_;
-    unsigned short unknown_34_;
-    unsigned short unknown_36_;
+    unsigned short maxMP_32_;
+    unsigned short attack_34_;
+    unsigned short defense_36_;
 };
 
 struct ItemData_0201099c_9 {
@@ -182,11 +182,11 @@ static inline short inline_02086f24_4(const Struct_02086f24* arg0, int arg1) { r
 
 static inline unsigned short inline_02086f24_5(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_30_; }
 
-static inline unsigned short inline_02086f24_6(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_32_; }
+static inline unsigned short inline_02086f24_6(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->maxMP_32_; }
 
-static inline unsigned short inline_02086f24_7(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_34_; }
+static inline unsigned short inline_02086f24_7(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->attack_34_; }
 
-static inline unsigned short inline_02086f24_8(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_36_; }
+static inline unsigned short inline_02086f24_8(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->defense_36_; }
 
 // USA: func_02086f24
 extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, SafeAllocator* arg2) {

@@ -40,9 +40,9 @@ struct Struct_ov005_02153ba4 {
     unsigned char unknown_3_;
     Struct_ov005_02155d6c* unknown_4_;
     Struct_ov005_02155d6c_2* pItemSprite_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int x_c_;
+    int y_10_;
+    int sprDataOffset_14_;
     short unknown_18_;
 };
 
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
     if (var0 != 0) {
         if (arg0->unknown_3dab_ == 1) {
             Struct_ov005_02153ba4* var1 = &arg0->itemSlots_2d90_[arg0->unknown_3d78_];
-            if (var1->unknown_14_ == 0) {
+            if (var1->sprDataOffset_14_ == 0) {
                 ((SPRSprite*)((Struct_02012fa4*)&arg0->unknown_3cf0_))->Release();
                 ((TextureArena*)((TextureVRAMArea_0203d028*)&arg0->draggedItemTextureArena_d84_))->Reset();
                 ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Restore();
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 ((SPRSprite*)(&arg0->unknown_3cf0_))->LoadFromSPR((const void*)(arg0->unknown_3d8c_), (SafeAllocator*)(&arg0->unknown_208_));
                 ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Save();
             }
-            var1->unknown_14_ = -1;
+            var1->sprDataOffset_14_ = -1;
             var1->unknown_3_ = 0;
             memset(arg0->unknown_3d8c_, 0, 0x200);
             arg0->unknown_3db7_--;
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
             Struct_ov005_02153ba4* var2 = &arg0->itemSlots_2d90_[arg0->unknown_3dac_];
             Struct_ov005_02155d6c* var3 = var2->unknown_4_;
             Struct_ov005_02155d6c_2* var4 = var2->pItemSprite_8_;
-            if (var2->unknown_14_ == 0) {
+            if (var2->sprDataOffset_14_ == 0) {
                 ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var2);
                 ((TextureArena*)((char*)var3))->Restore();
                 arg0->unknown_28_[arg0->unknown_3dac_].Reset();
@@ -113,8 +113,8 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
             }
             var4->unknown_82_ = 0x1f;
             var4->unknown_80_ = 0x7fff;
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var4, var2->unknown_c_, var2->unknown_10_, 0);
-            var2->unknown_14_ = -1;
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var4, var2->x_c_, var2->y_10_, 0);
+            var2->sprDataOffset_14_ = -1;
             var2->unknown_3_ = 0;
             memset(arg0->unknown_3d94_, 0, 0x200);
             arg0->unknown_3db7_--;
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                     break;
                 Struct_ov005_02153ba4* var8 = &arg0->itemSlots_2d90_[var7];
                 Struct_ov005_02155d6c* var9 = var8->unknown_4_;
-                int var10 = var8->unknown_14_;
+                int var10 = var8->sprDataOffset_14_;
                 Struct_ov005_02155d6c_2* var11 = var8->pItemSprite_8_;
                 if (var10 >= 0) {
                     ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var8);
@@ -143,8 +143,8 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 }
                 var11->unknown_82_ = 0x1f;
                 var11->unknown_80_ = 0x7fff;
-                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var11, var8->unknown_c_, var8->unknown_10_, 0);
-                var8->unknown_14_ = -1;
+                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var11, var8->x_c_, var8->y_10_, 0);
+                var8->sprDataOffset_14_ = -1;
                 var8->unknown_3_ = 0;
                 var6++;
             }
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                     var13++;
                     continue;
                 }
-                int var18 = var15->unknown_14_;
+                int var18 = var15->sprDataOffset_14_;
                 if (var18 >= 0) {
                     ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var15);
                     ((TextureArena*)((char*)var16))->Restore();
@@ -183,8 +183,8 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 }
                 var17->unknown_82_ = 0x1f;
                 var17->unknown_80_ = 0x7fff;
-                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var17, var15->unknown_c_, var15->unknown_10_, 0);
-                var15->unknown_14_ = -1;
+                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var17, var15->x_c_, var15->y_10_, 0);
+                var15->sprDataOffset_14_ = -1;
                 var15->unknown_3_ = 0;
                 var13++;
             }

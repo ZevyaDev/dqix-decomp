@@ -40,9 +40,9 @@ typedef short         Type_0200d958;
 typedef unsigned char Type_0200d958_2;
 
 typedef struct Struct_0200d958_6 {
-    void* unknown_0_;
+    void* pThrownObject_0_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pDestructor_8_;
     void* unknown_c_;
     long  unknown_10_;
     void* unknown_14_;
@@ -57,7 +57,7 @@ typedef struct Struct_0200d958_6 {
 #define DTORCALL_VTTOBJECT(dtor, objptr, vttptr) (((void (*)(void*, void*))dtor)(objptr, vttptr))
 
 typedef struct Struct_0200d958_7 {
-    unsigned long  unknown_0_[16];
+    unsigned long  registers_0_[16];
     char*          unknown_40_;
     unsigned long  unknown_44_;
     unsigned long  unknown_48_;
@@ -93,7 +93,7 @@ typedef struct Struct_0200df80_2 {
 
 #define __FunctionPointer(info, context, fp)          (fp)
 #define __LocalVariable(context, offset)              ((context)->pFrame_18_ + (offset))
-#define __Register(context, regno)                    ((context)->frameState_1c_.unknown_0_[regno])
+#define __Register(context, regno)                    ((context)->frameState_1c_.registers_0_[regno])
 
 inline char* __DecodeAddress(char* arg0, void** arg1) {
     unsigned long var0;
@@ -577,11 +577,11 @@ inline void inline_0200df80_9(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
 
     if (arg0) {
         var2 = (Struct_0200d958_6*)__LocalVariable(arg2, var1);
-        if (var2->unknown_8_) {
-            if (arg2->pThrownObject_4_ == var2->unknown_0_) {
-                arg2->pDestructor_8_ = var2->unknown_8_;
+        if (var2->pDestructor_8_) {
+            if (arg2->pThrownObject_4_ == var2->pThrownObject_0_) {
+                arg2->pDestructor_8_ = var2->pDestructor_8_;
             } else
-                DTORCALL_COMPLETE(var2->unknown_8_, var2->unknown_0_);
+                DTORCALL_COMPLETE(var2->pDestructor_8_, var2->pThrownObject_0_);
         }
     }
 

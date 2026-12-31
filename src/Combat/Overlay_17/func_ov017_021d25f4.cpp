@@ -26,7 +26,7 @@ struct Struct_ov017_021d25f4 {
 struct Struct_ov017_021d25f4_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021d25f4 unknown_4_;
+    struct Struct_ov017_021d25f4 body_4_;
 };
 
 // USA: func_ov017_021d25f4
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov017_021d25f4(int arg0) {
     void* var1 = func_0202ae24();
     struct Struct_ov017_021d25f4_2 var2;
     var2.unknown_0_ = 0x20;
-    struct Struct_ov017_021d25f4* var3 = &var2.unknown_4_;
+    struct Struct_ov017_021d25f4* var3 = &var2.body_4_;
 
     GameState* var4 = GameState::GetInstance();
     if (var4 == 0) return;

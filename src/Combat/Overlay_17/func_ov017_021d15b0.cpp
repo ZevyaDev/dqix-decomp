@@ -28,9 +28,9 @@ struct Struct_ov017_021d15b0_3 {
     Struct_ov017_021d15b0 unknown_74c0_[3];
 };
 #if defined(jpn)
-struct Struct_ov017_021d15b0_4 { char unknown_0_[0x3964]; void* unknown_3b84_; };
+struct Struct_ov017_021d15b0_4 { char unknown_0_[0x3964]; void* pBattleRecordsTask_3b84_; };
 #else
-struct Struct_ov017_021d15b0_4 { char unknown_0_[0x3b84]; void* unknown_3b84_; };
+struct Struct_ov017_021d15b0_4 { char unknown_0_[0x3b84]; void* pBattleRecordsTask_3b84_; };
 #endif
 struct Struct_ov017_021d1118 {
     char unknown_0_[4];
@@ -48,7 +48,7 @@ extern "C" void func_ov017_021a99dc(void*, void*, int, int, int);
 
 // USA: func_ov017_021d15b0
 extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, Struct_ov017_021d15b0_3* arg2, Struct_ov017_021d15b0_4* arg3, LocalWireless_0202c1a4* arg4) {
-    void* var0 = arg3->unknown_3b84_;
+    void* var0 = arg3->pBattleRecordsTask_3b84_;
     int var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (!arg1->unknown_13_7_) {
         if (var1 == arg1->unknown_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);

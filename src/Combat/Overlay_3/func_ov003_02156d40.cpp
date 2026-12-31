@@ -25,12 +25,12 @@ struct Struct_ov003_02156d40 {
 #else
     char unknown1_0_[0x36];
 #endif
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct Struct_ov003_02156d40_2 {
     char unknown_0_[0xf7c];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 struct Struct_ov003_02156d40_3 {
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
     }
     if (arg0->step_1f9_ == 2) {
         arg0->windowId_1e6_ = 3;
-        switch (var1->unknown_f7c_) {
+        switch (var1->memberCount_f7c_) {
             case 3: arg0->windowId_1e6_ = 4; break;
             case 4: arg0->windowId_1e6_ = 5; break;
         }
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
             arg0->memberCursorTextId_1e2_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, arg0->windowId_1e6_);
             arg0->currentTextId_1e8_ = arg0->memberCursorTextId_1e2_;
         }
-        var2->unknown_36_ = arg0->memberCursorTextId_1e2_;
+        var2->cursorTextId_36_ = arg0->memberCursorTextId_1e2_;
         func_ov003_02158334(arg0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->pCursorTextId_8_   = 0;

@@ -73,7 +73,7 @@ struct Struct_ov012_021863fc_13
 struct Struct_01ff8b48_6
 {
     char unknown_0_[0x5400];
-    Struct_ov012_021863fc_13 unknown_5400_;
+    Struct_ov012_021863fc_13 profile_5400_;
 };
 
 struct Struct_01ff8b48_7
@@ -167,7 +167,7 @@ extern "C" const char gProfileSharedSpritePath_ov012_0218b2d3[];
 
 static inline Struct_ov012_021863fc_13* inline_ov012_021863fc(GameState* arg0)
 {
-    return &((Struct_01ff8b48_7*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_01ff8b48_7*)arg0)->unknown_29c_.profile_5400_;
 }
 
 #if defined(jpn)
@@ -243,7 +243,7 @@ struct Struct_ov012_021863fc_10
 
 static inline Struct_ov012_021863fc_13* inline_ov012_021863fc_2(GameState* arg0)
 {
-    return &((Struct_01ff8b48_8*)arg0)->unknown_3c_.unknown_5400_;
+    return &((Struct_01ff8b48_8*)arg0)->unknown_3c_.profile_5400_;
 }
 
 extern "C" void func_ov012_021856c8(Struct_ov012_021863fc_8* arg0);

@@ -3,7 +3,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 
-struct Struct_ov001_021658b8_8 { char unknown_0_[0x8c]; unsigned char unknown_8c_; char unknown_8d_[0x9c - 0x8c - 1]; unsigned char unknown_9c_; };
+struct Struct_ov001_021658b8_8 { char unknown_0_[0x8c]; unsigned char unknown_8c_; char unknown_8d_[0x9c - 0x8c - 1]; unsigned char messageTerminator_9c_; };
 extern Struct_ov001_021658b8_8 data_ov001_021658b8;
 
 struct Struct_ov001_021658d8;
@@ -23,6 +23,6 @@ extern "C" ARM int func_ov001_0215e444(void* arg0) {
     if (var1 == NULL) return 0;
     if (var1->pText_4_ == 0) return 0;
     memcpy(data_ov001_02165944, (void*)var1->pText_4_, 0x11);
-    data_ov001_021658b8.unknown_9c_ = 0;
+    data_ov001_021658b8.messageTerminator_9c_ = 0;
     return 1;
 }

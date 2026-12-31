@@ -81,7 +81,7 @@ struct Struct_02066a6c_3 { char unknown_0_[4]; signed char unknown_4_; };
 struct Struct_02066a6c_4 {
     char unknown_0_[12]; int unknown_c_; int unknown_10_; short unknown_14_; short unknown_16_; Struct_02066a6c_3* unknown_18_;
 };
-struct Struct_02066a6c_6 { short unknown_0_; short unknown_2_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown_14_; int unknown_18_; };
+struct Struct_02066a6c_6 { short unknown_0_; short unknown_2_; int unknown_4_; int state_8_; int unknown_c_; int widthScale_10_; int heightScale_14_; int unknown_18_; };
 struct Struct_02042b98_3 { char unknown_0_[0x440]; Struct_02066a6c_6* unknown_440_; };
 struct Struct_02066a6c_2;
 struct Struct_02066a6c_7 {
@@ -127,10 +127,10 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
         var20 -= 19;
         var11->unknown_440_ = &arg0->unknown_930_;
         if (var11->unknown_440_) {
-            var11->unknown_440_->unknown_10_ = 4096;
-            var11->unknown_440_->unknown_14_ = 4096;
+            var11->unknown_440_->widthScale_10_ = 4096;
+            var11->unknown_440_->heightScale_14_ = 4096;
         }
-        if (var11->unknown_440_) var11->unknown_440_->unknown_8_ = 2;
+        if (var11->unknown_440_) var11->unknown_440_->state_8_ = 2;
         if (arg1) SetWindowFramePosition_02042c24(var11, var19, var20);
         else {
             SetWindowFramePosition_02042c24(var11, (short)(var19 + var17), (short)(var20 + var18));

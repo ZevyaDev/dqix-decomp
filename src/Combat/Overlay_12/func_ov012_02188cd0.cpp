@@ -41,7 +41,7 @@ struct Struct_ov012_02188cd0_3
 struct Struct_01ff8b48_10
 {
     char unknown_0_[0x5400];
-    Struct_ov012_02188cd0_3 unknown_5400_;
+    Struct_ov012_02188cd0_3 profile_5400_;
 };
 
 struct Struct_01ff8b48_11
@@ -114,7 +114,7 @@ extern "C" char gSoundEffectManager_02108760[];
 
 static inline Struct_ov012_02188cd0_3* inline_ov012_02188cd0(GameState* arg0)
 {
-    return &((Struct_01ff8b48_11*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_01ff8b48_11*)arg0)->unknown_29c_.profile_5400_;
 }
 
 // USA: UpdateProfileGreetingInput_ov012_02188cd0
