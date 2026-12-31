@@ -3,9 +3,9 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov024_021dc540 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -51,10 +51,10 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021dc540(struct St
     if (arg4 > var2) arg4 = var2;
     unsigned short var3;
     if (arg6 && arg4 > 0) {
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
+        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
     } else {
         arg4 = 0;
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
     }
     struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var4) return 0;

@@ -9,23 +9,23 @@ struct Struct_ov017_021d3950_3 {
 };
 
 struct Struct_ov017_021d3950 {
-    unsigned int unknown_0_0_ : 9;
+    unsigned int respawnCountdown_0_0_ : 9;
     unsigned int unknown_1_1_ : 8;
-    unsigned int unknown_2_1_ : 8;
-    unsigned int unknown_3_1_ : 4;
+    unsigned int itemMask_2_1_ : 8;
+    unsigned int respawnPeriod_3_1_ : 4;
     unsigned int unknown_3_5_ : 2;
     unsigned int unknown_3_7_ : 1;
 };
 
 struct Struct_ov017_021d3950_2 {
     unsigned int unknown_0_0_ : 16;
-    unsigned int unknown_2_0_ : 7;
+    unsigned int spotIndex_2_0_ : 7;
     unsigned int unknown_2_7_ : 9;
     unsigned int unknown_4_0_ : 21;
-    unsigned int unknown_6_5_ : 8;
+    unsigned int itemMask_6_5_ : 8;
     unsigned int unknown_7_5_ : 3;
     char unknown_8_[0x6c - 8];
-    struct Struct_ov017_021d3950_2* unknown_6c_;
+    struct Struct_ov017_021d3950_2* pNext_6c_;
 };
 
 struct Struct_0208e7a4 {
@@ -46,18 +46,18 @@ extern "C" ARM int func_ov017_021d3950(Struct_ov017_021d3950_3* arg0) {
     GameState* var0 = GameState::GetInstance();
     Struct_0208e7a4* var1 = GetFieldItemSpots_0208e0a8();
     Struct_ov017_021d3950* var2 = GetFieldItemSpotByIndex_020120b8((char*)var0, arg0->unknown_3_);
-    if (var2 != NULL && (arg0->unknown_2_ & var2->unknown_2_1_) != 0) {
-        var2->unknown_2_1_ = ~arg0->unknown_2_ & var2->unknown_2_1_;
-        var2->unknown_0_0_ = var2->unknown_3_1_ * 30;
+    if (var2 != NULL && (arg0->unknown_2_ & var2->itemMask_2_1_) != 0) {
+        var2->itemMask_2_1_ = ~arg0->unknown_2_ & var2->itemMask_2_1_;
+        var2->respawnCountdown_0_0_ = var2->respawnPeriod_3_1_ * 30;
         Struct_ov017_021d3950_2* var3 = func_0208e7a4(var1, arg0->unknown_3_);
         if (var3 == NULL) {
             return 1;
         }
-        var3->unknown_6_5_ = ~arg0->unknown_2_ & var3->unknown_6_5_;
+        var3->itemMask_6_5_ = ~arg0->unknown_2_ & var3->itemMask_6_5_;
         Struct_ov017_021d3950_2* var4;
         int var5 = 0;
-        for (var4 = var1->unknown_4_; var4 != NULL; var4 = var4->unknown_6c_, var5++) {
-            if (var4->unknown_2_0_ == arg0->unknown_3_) {
+        for (var4 = var1->unknown_4_; var4 != NULL; var4 = var4->pNext_6c_, var5++) {
+            if (var4->spotIndex_2_0_ == arg0->unknown_3_) {
                 break;
             }
         }

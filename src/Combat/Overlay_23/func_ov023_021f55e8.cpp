@@ -4,9 +4,9 @@
 struct Struct_0201c1c8;
 
 struct Struct_ov023_021f55e8_2 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
+    unsigned int year_0_0_ : 12;
+    unsigned int month_1_4_ : 4;
+    unsigned int day_2_0_ : 5;
     unsigned int unknown_2_5_ : 11;
 };
 
@@ -28,8 +28,8 @@ extern struct Struct_ov023_021fff08_2 data_ov023_021fff08;
 extern "C" ARM int func_ov023_021f55e8(void* arg0) {
     struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
     if (data_ov023_021fff08.unknown_2_ == 0) return 1;
-    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.unknown_0_0_ = ((Script::Parameter*)var0)->ToInt();
-    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.unknown_1_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
-    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.unknown_2_0_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
+    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.year_0_0_ = ((Script::Parameter*)var0)->ToInt();
+    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.month_1_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
+    data_ov023_021fff08.pDqvcBlock_c_->unknown_f4_.day_2_0_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
     return 1;
 }

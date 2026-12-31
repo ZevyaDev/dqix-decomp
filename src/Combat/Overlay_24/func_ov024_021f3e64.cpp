@@ -18,9 +18,9 @@ struct Struct_ov024_021e2bd0_4 {
     unsigned int unknown_18_;
     char unknown_1c_[0x3c];
     unsigned int unknown_58_0_ : 21;
-    signed int unknown_5a_5_ : 3;
-    signed int unknown_5b_0_ : 3;
-    signed int unknown_5b_3_ : 3;
+    signed int breathResistanceBuff_5a_5_ : 3;
+    signed int blockChanceBuff_5b_0_ : 3;
+    signed int evasionBuff_5b_3_ : 3;
 };
 
 extern unsigned short gInitialPartyCombatantIndices_ov024_021fea3c[4];
@@ -84,9 +84,9 @@ extern "C" ARM int func_ov024_021f3e64(int* arg0, int arg1, int arg2, int* arg3,
             || var8->currentStats_->magicalMightBuff > 0
             || var8->currentStats_->magicalMendingBuff != 0
             || var8->currentStats_->spellResistanceBuff_5a_2_ > 0
-            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5a_5_ != 0
-            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5b_0_ != 0
-            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5b_3_ != 0) var6 = 1;
+            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->breathResistanceBuff_5a_5_ != 0
+            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->blockChanceBuff_5b_0_ != 0
+            || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->evasionBuff_5b_3_ != 0) var6 = 1;
     }
     if (!var6) return 0;
     *arg3 = var5;

@@ -23,8 +23,8 @@ struct Struct_ov031_0223f528 {
 	unsigned char unknown_0_[4];
 	int unknown_4_;
 	unsigned char unknown_8_[8];
-	void* unknown_10_;
-	int unknown_14_;
+	void* pEncodedContents_10_;
+	int contentsSize_14_;
 };
 
 struct Struct_ov031_0223f528_2 {
@@ -74,8 +74,8 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	}
 
 	var3->unknown_4_ = 3;
-	var3->unknown_10_ = var2;
-	var3->unknown_14_ = ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_;
+	var3->pEncodedContents_10_ = var2;
+	var3->contentsSize_14_ = ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_;
 	if (StartDownloadRequest_ov031_0223f188((Struct_ov031_0223f188*)var3, var4)) {
 		return 1;
 	}

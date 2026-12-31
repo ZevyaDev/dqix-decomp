@@ -19,9 +19,9 @@ typedef int Type_020b0a1c_2;
 #define NNS_G2D_BINBLK_SIG_FINFDATA 0x46494e46
 
 struct Struct_020b27c8_3 {
-    Type_020b11c8 unknown_0_;
+    Type_020b11c8 signature_0_;
     Type_020b0a1c unknown_4_;
-    Type_020b0a1c unknown_6_;
+    Type_020b0a1c version_6_;
     Type_020b11c8 unknown_8_;
     Type_020b0a1c unknown_c_;
     Type_020b0a1c unknown_e_;
@@ -57,7 +57,7 @@ extern "C" void func_020b291c(void* arg0);
 
 static inline Type_020b0a1c_2 inline_020b27c8(const Struct_020b27c8_3* arg0, Type_020b11c8 arg1) {
     if (arg0 != NULL) {
-        if (arg0->unknown_0_ == arg1) {
+        if (arg0->signature_0_ == arg1) {
             return TRUE;
         }
     }
@@ -66,7 +66,7 @@ static inline Type_020b0a1c_2 inline_020b27c8(const Struct_020b27c8_3* arg0, Typ
 
 static inline Type_020b0a1c_2 inline_020b27c8_2(const Struct_020b27c8_3* arg0, Type_020b0a1c arg1) {
     if (arg0 != NULL) {
-        if (arg0->unknown_6_ >= arg1) {
+        if (arg0->version_6_ >= arg1) {
             return TRUE;
         }
     }

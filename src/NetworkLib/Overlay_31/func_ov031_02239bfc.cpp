@@ -2,9 +2,9 @@
 
 struct Struct_ov031_02239bfc {
     unsigned char unknown_0_[0x58];
-    unsigned long unknown_58_;
-    unsigned short unknown_5c_;
-    unsigned short unknown_5e_;
+    unsigned long randomValue_58_;
+    unsigned short decidedChannel_5c_;
+    unsigned short lowestBratio_5e_;
 };
 
 struct Struct_ov031_02290d18_19 {
@@ -25,10 +25,10 @@ static inline unsigned long inline_0202d6c8() { return *(volatile unsigned long*
 extern "C" ARM int func_ov031_02239bfc(void) {
     unsigned short var0[3];
     GetMACAddress_020c99ac(var0);
-    data_ov031_02290d18.unknown_4_->unknown_58_ = var0[0] + inline_0202d6c8() + var0[1] + var0[2];
-    data_ov031_02290d18.unknown_4_->unknown_58_ = data_ov031_02290d18.unknown_4_->unknown_58_ * 69069 + 12345;
-    data_ov031_02290d18.unknown_4_->unknown_5c_ = 0;
-    data_ov031_02290d18.unknown_4_->unknown_5e_ = 101;
+    data_ov031_02290d18.unknown_4_->randomValue_58_ = var0[0] + inline_0202d6c8() + var0[1] + var0[2];
+    data_ov031_02290d18.unknown_4_->randomValue_58_ = data_ov031_02290d18.unknown_4_->randomValue_58_ * 69069 + 12345;
+    data_ov031_02290d18.unknown_4_->decidedChannel_5c_ = 0;
+    data_ov031_02290d18.unknown_4_->lowestBratio_5e_ = 101;
     SetWirelessState_ov031_02239368(3);
     unsigned short var1 = MeasureNextWirelessChannel_ov031_02239cd4(1);
     if (var1 == 0x18) {

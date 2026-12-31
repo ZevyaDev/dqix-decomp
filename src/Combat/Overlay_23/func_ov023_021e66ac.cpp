@@ -18,7 +18,7 @@ struct Struct_ov023_021e66ac_3 {
     unsigned int unknown_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
     unsigned int unknown_4_0_ : 9;
-    signed int unknown_5_1_ : 10;
+    signed int locationId_5_1_ : 10;
     unsigned int unknown_6_3_ : 13;
 };
 
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov023_021e66ac(void* arg0) {
         memcpy(var0->unknown_1400_, var8, var9);
     }
 
-    if (var2->unknown_5_1_ != 300) {
+    if (var2->locationId_5_1_ != 300) {
         return;
     }
 

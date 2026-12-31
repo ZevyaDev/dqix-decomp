@@ -59,8 +59,8 @@ struct Struct_ov023_021f5ad8
     struct Struct_ov023_021f5ad8_2
     {
         char unknown_0_[0x1b48];
-        unsigned int unknown_1b48_;
-        unsigned int unknown_1b4c_;
+        unsigned int suiteGuestBits_1b48_;
+        unsigned int suiteGuestEventBits_1b4c_;
         char unknown_1b50_[0x11];
         unsigned char unknown_1b61_;
     } unknown_840_;
@@ -78,10 +78,10 @@ extern "C" ARM int func_ov023_021f5ad8(Script::Parameter* arg0, int arg1)
     {
         int var2 = arg0->ToInt();
         arg0++;
-        if (!(var0->unknown_1b48_ & (1 << var2)))
+        if (!(var0->suiteGuestBits_1b48_ & (1 << var2)))
         {
-            var0->unknown_1b48_ |= 1 << var2;
-            var0->unknown_1b4c_ |= 1 << var2;
+            var0->suiteGuestBits_1b48_ |= 1 << var2;
+            var0->suiteGuestEventBits_1b4c_ |= 1 << var2;
             var0->unknown_1b61_ = 1;
             data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_0_ |= 0x200;
         }

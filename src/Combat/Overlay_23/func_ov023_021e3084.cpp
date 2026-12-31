@@ -21,11 +21,11 @@ enum { Enum_ov023_021e3084_308 = 0x134, Enum_ov023_021e3084_1588 = 0x634, Enum_o
 
 struct Struct_ov023_021e3084_2 {
     unsigned char unknown_0_[Enum_ov023_021e3084_296];
-    void* unknown_128_;
+    void* pShownModel_128_;
     unsigned char unknown_12c_[Enum_ov023_021e3084_308 - Enum_ov023_021e3084_296 - sizeof(void*)];
     int unknown_134_;
     unsigned char unknown_138_[Enum_ov023_021e3084_1588 - Enum_ov023_021e3084_308 - sizeof(int)];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 // USA: func_ov023_021e3084
@@ -35,11 +35,11 @@ extern "C" ARM void func_ov023_021e3084(void* arg0) {
 
     if (var0->unknown_134_ > 0) {
         if (--var0->unknown_134_ == 0) {
-            var0->unknown_634_ |= 8;
+            var0->flags_634_ |= 8;
         }
     }
 
-    if ((var0->unknown_634_ & 0x20) == 0) {
+    if ((var0->flags_634_ & 0x20) == 0) {
         return;
     }
 
@@ -53,9 +53,9 @@ extern "C" ARM void func_ov023_021e3084(void* arg0) {
         var2.unknown_0_ = (void*)GetMenuWingsObject_ov017_021bdbd8((unsigned char*)var1);
     }
 
-    if (var0->unknown_128_ != NULL) {
+    if (var0->pShownModel_128_ != NULL) {
         GXFIFO_MATRIX_PUSH = 0;
-        DrawCharacterModel_ov023_021e5628(var0->unknown_128_, &var2);
+        DrawCharacterModel_ov023_021e5628(var0->pShownModel_128_, &var2);
         GXFIFO_MATRIX_POP = 1;
     }
 }

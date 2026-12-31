@@ -24,7 +24,7 @@ extern "C" void ResetNPC_02040504(int* npc);
 struct Struct_0203dd10;
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10* npcManager, unsigned int index, int npc);
 
-struct Struct_ov001_02161754 { int unknown_0_; int unknown_4_; char unknown_8_[8]; };
+struct Struct_ov001_02161754 { int objectType_0_; int objectIndex_4_; char unknown_8_[8]; };
 struct Struct_ov001_02165880_47 { char unknown_0_[4]; struct Struct_ov001_02161754* unknown_4_; };
 extern Struct_ov001_02165880_47 data_ov001_02165880;
 
@@ -34,13 +34,13 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
     if (var0 < 0) {
         return 0;
     }
-    if (data_ov001_02165880.unknown_4_[var0].unknown_0_ != 6 && data_ov001_02165880.unknown_4_[var0].unknown_0_ != 2) {
+    if (data_ov001_02165880.unknown_4_[var0].objectType_0_ != 6 && data_ov001_02165880.unknown_4_[var0].objectType_0_ != 2) {
         return 0;
     }
 
     void* var1 = GetNPCManager_0203cf4c();
     struct NPCManager_0203dce4_2* var2 = (struct NPCManager_0203dce4_2*)var1;
-    struct NPC_0203dce4* var3 = GetNPCByIndex_0203dce4(var2, data_ov001_02165880.unknown_4_[var0].unknown_4_);
+    struct NPC_0203dce4* var3 = GetNPCByIndex_0203dce4(var2, data_ov001_02165880.unknown_4_[var0].objectIndex_4_);
     if (var3 == NULL) {
         return 0;
     }
@@ -64,6 +64,6 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
     }
 
     ResetNPC_02040504(&var3->flags_0_);
-    SetNPCByIndex_0203dd10((Struct_0203dd10*)var2, data_ov001_02165880.unknown_4_[var0].unknown_4_, 0);
+    SetNPCByIndex_0203dd10((Struct_0203dd10*)var2, data_ov001_02165880.unknown_4_[var0].objectIndex_4_, 0);
     return 1;
 }
