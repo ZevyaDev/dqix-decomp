@@ -47,10 +47,10 @@ struct Struct_ov003_0217d53c_4 {
 
 struct Struct_ov003_0217d6ac {
     unsigned char unknown_0_[RG(0x1840, 0x860)];
-    struct Struct_ov003_0217d53c_4 unknown_1840_;
+    struct Struct_ov003_0217d53c_4 questersRest_1840_;
 };
 
-static inline struct Struct_ov003_0217d53c_4 *inline_ov003_0216e714_2(struct Struct_ov003_0217d6ac *arg0) { return &arg0->unknown_1840_; }
+static inline struct Struct_ov003_0217d53c_4 *inline_ov003_0216e714_2(struct Struct_ov003_0217d6ac *arg0) { return &arg0->questersRest_1840_; }
 static inline int inline_ov003_0217d6ac(struct Struct_ov003_0217d53c_4 *arg0) { return arg0->questersRestLevel_b3c_; }
 
 struct Struct_ov003_0217d6ac_3 {

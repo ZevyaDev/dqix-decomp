@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov015_0218bae8 { void* unknown_0_; int unknown_4_; int entryCount_8_; };
+struct Struct_ov015_0218bae8 { void* pEntries_0_; int unknown_4_; int entryCount_8_; };
 extern "C" void* func_ov015_0218bae8(struct Struct_ov015_0218bae8* arg0, int arg1);
 
 struct Struct_ov015_02193160 {

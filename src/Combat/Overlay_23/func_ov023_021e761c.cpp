@@ -5,9 +5,9 @@
 namespace {
 struct Struct_ov023_021e761c {
     unsigned char unknown_0_[0x78];
-    Struct_ov023_021d9c7c unknown_78_;
+    Struct_ov023_021d9c7c windowManager_78_;
     unsigned char unknown_134_[0x5dc - 0x78 - sizeof(Struct_ov023_021d9c7c)];
-    int unknown_5dc_;
+    int isLoaded_5dc_;
 };
 }
 
@@ -30,11 +30,11 @@ extern "C" void func_ov023_021e7868(void* arg0);
 // JPN: func_ov023_021e7868
 extern "C" ARM void func_ov023_021e761c(void *arg0) {
 	Struct_ov023_021e761c* var0 = static_cast<Struct_ov023_021e761c*>(arg0);
-	if (var0->unknown_5dc_ == 0) return;
+	if (var0->isLoaded_5dc_ == 0) return;
 
-	ClearTextWindowManagerBGScreenData_0205d1e0(((TextWindowManager_0205d1e0*)(&var0->unknown_78_)));
-	DrawTextWindows_0205d228(((TextWindowManager_0205d228*)(&var0->unknown_78_)));
-	FlushTextWindowManagerBGScreenData_0205d274(((TextWindowManager_0205d274*)(&var0->unknown_78_)));
+	ClearTextWindowManagerBGScreenData_0205d1e0(((TextWindowManager_0205d1e0*)(&var0->windowManager_78_)));
+	DrawTextWindows_0205d228(((TextWindowManager_0205d228*)(&var0->windowManager_78_)));
+	FlushTextWindowManagerBGScreenData_0205d274(((TextWindowManager_0205d274*)(&var0->windowManager_78_)));
 
 #if !defined(jpn)
 	char* var1 = static_cast<char*>(arg0);

@@ -23,7 +23,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
 struct Struct_ov003_021696f4 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
 };
 
 struct Struct_ov003_021696f4_2 {
@@ -31,7 +31,7 @@ struct Struct_ov003_021696f4_2 {
     signed char unknown_4ef_[4];
     signed char unknown_4f3_[4];
     char unknown_4f7_[Enum_ov003_021696f4_1276 - Enum_ov003_021696f4_1271];
-    struct Struct_ov003_021696f4 unknown_4fc_;
+    struct Struct_ov003_021696f4 digitKeyCursor_4fc_;
 };
 
 // USA: func_ov003_021696f4
@@ -53,17 +53,17 @@ extern "C" ARM void func_ov003_021696f4(struct Struct_ov003_021696f4_2* arg0, in
     }
     if (arg1 <= var3) var1 = 0;
 
-    InitKeyMenuCursor_0205bef8((struct KeyMenuCursor_0205bef8*)&arg0->unknown_4fc_);
+    InitKeyMenuCursor_0205bef8((struct KeyMenuCursor_0205bef8*)&arg0->digitKeyCursor_4fc_);
     if (var1) {
         int var5 = arg0->unknown_4f3_[arg1];
-        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->unknown_4fc_, 1, var5 + 1, 0);
-        arg0->unknown_4fc_.unknown_4_ = 1;
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_4fc_, var5 + 1);
-        SetMenuCursorIndex_0205bb04(&arg0->unknown_4fc_, var5 - var0);
+        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->digitKeyCursor_4fc_, 1, var5 + 1, 0);
+        arg0->digitKeyCursor_4fc_.pageCount_4_ = 1;
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->digitKeyCursor_4fc_, var5 + 1);
+        SetMenuCursorIndex_0205bb04(&arg0->digitKeyCursor_4fc_, var5 - var0);
     } else {
-        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->unknown_4fc_, 1, 10, 0);
-        arg0->unknown_4fc_.unknown_4_ = 1;
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_4fc_, 10);
-        SetMenuCursorIndex_0205bb04(&arg0->unknown_4fc_, 9 - var0);
+        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->digitKeyCursor_4fc_, 1, 10, 0);
+        arg0->digitKeyCursor_4fc_.pageCount_4_ = 1;
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->digitKeyCursor_4fc_, 10);
+        SetMenuCursorIndex_0205bb04(&arg0->digitKeyCursor_4fc_, 9 - var0);
     }
 }

@@ -12,7 +12,7 @@ struct Struct_ov006_02153a78 {
     unsigned short unknown_b_0_ : 4;
     unsigned short unknown_b_4_ : 4;
 };
-struct Struct_ov006_0215759c { char unknown_0_[0x18]; short unknown_18_; };
+struct Struct_ov006_0215759c { char unknown_0_[0x18]; short itemId_18_; };
 struct Struct_ov006_0215759c_2 { SafeAllocator unknown_0_; char unknown_14_[0x24]; };
 extern "C" {
 void* GetParty_02010828(GameState*);
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov006_0215759c(Struct_ov006_0215759c* arg0, Struct_ov00
     InitItemTable_020de824(var2.unknown_14_);
     ResetItemContext_0207cbe8(&var2);
     ResetItemContext_0207cbe8(&var2);
-    AddItem_0207d300(&var2, arg0->unknown_18_, (signed char)arg2, 0);
+    AddItem_0207d300(&var2, arg0->itemId_18_, (signed char)arg2, 0);
     DestroyItemContext_0207cc0c(&var2);
     for (unsigned char var3 = 0; var3 < arg2; var3++) {
         for (unsigned char var4 = 0; var4 < arg1->unknown_a_0_; var4++) RemoveItemFromBagsOrHeldItems_02086d88(var1, arg1->unknown_4_);

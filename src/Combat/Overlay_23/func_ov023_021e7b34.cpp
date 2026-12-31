@@ -14,8 +14,8 @@ struct Struct_0204ae44;
 
 struct Struct_ov023_021e7b34 {
     char unknown_0_[8];
-    int unknown_8_;
-    void* unknown_c_;
+    int bufferSize_8_;
+    void* pIndexBuffer_c_;
 };
 
 // USA: func_ov023_021e7b34
@@ -28,8 +28,8 @@ extern "C" ARM int func_ov023_021e7b34(Struct_ov023_021e7b34_2* arg0, int arg1) 
     if (var2 == NULL) return 1;
     ((BGLayer::Sprite*)((Struct_0204ae44*)var2))->SwitchPalette((unsigned short)(arg1 + 0xc));
     Struct_ov023_021e7b34* var3 = (Struct_ov023_021e7b34*)var2;
-    void* var4 = var3->unknown_c_;
-    int var5 = var3->unknown_8_;
+    void* var4 = var3->pIndexBuffer_c_;
+    int var5 = var3->bufferSize_8_;
     CleanInvalidateCacheRange((const void*)(var4), var5);
     LoadToSubBG1ScreenData((const void*)((int)var4), 0, var5);
     return 0;

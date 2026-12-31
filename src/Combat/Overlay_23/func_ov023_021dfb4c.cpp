@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(void* panel, int itemId);
 extern "C" void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
-struct Struct_ov023_021fdaa8 { int unknown_0_; int unknown_4_; };
+struct Struct_ov023_021fdaa8 { int handlerAddress_0_; int thisAdjustment_4_; };
 extern Struct_ov023_021fdaa8 data_ov023_021fdaa8[];
 
 // USA: func_ov023_021dfb4c
@@ -39,19 +39,19 @@ extern "C" ARM void func_ov023_021dfb4c(void* arg0) {
     Struct_ov023_021fdaa8* var3 = data_ov023_021fdaa8;
 
     while (*(int*)((char*)arg0 + Enum_ov023_021dfb4c_1876) >= 0 &&
-           var3[*(int*)((char*)arg0 + Enum_ov023_021dfb4c_1876)].unknown_0_ != 0) {
+           var3[*(int*)((char*)arg0 + Enum_ov023_021dfb4c_1876)].handlerAddress_0_ != 0) {
         int var4 = *(int*)((char*)arg0 + Enum_ov023_021dfb4c_1876);
         Struct_ov023_021fdaa8* var5 = &var3[var4];
-        int var6 = var5->unknown_4_;
+        int var6 = var5->thisAdjustment_4_;
         int var7 = *(int*)((char*)arg0 + Enum_ov023_021dfb4c_1876);
 
         char* var8 = (char*)arg0 + (var6 >> 1);
         int (*var9)(void*);
         if (var6 & 1) {
             void* var10 = *(void**)var8;
-            var9 = *(int(**)(void*))((char*)var10 + var5->unknown_0_);
+            var9 = *(int(**)(void*))((char*)var10 + var5->handlerAddress_0_);
         } else {
-            var9 = (int(*)(void*))var5->unknown_0_;
+            var9 = (int(*)(void*))var5->handlerAddress_0_;
         }
 
         int var11 = var9(var8);

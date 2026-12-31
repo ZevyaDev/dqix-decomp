@@ -8,7 +8,7 @@ extern "C" int GetEventActorState_ov001_0215ab20(void*);
 struct Struct_ov001_02159250 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void func_ov001_02159250(void* arg0, int arg1, Struct_ov001_02159250 arg2);
 
-struct Struct_ov001_02165880_36 { char unknown_0_[0x24]; void* unknown_24_; };
+struct Struct_ov001_02165880_36 { char unknown_0_[0x24]; void* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_36 data_ov001_02165880;
 
 // USA: func_ov001_0215dfc4
@@ -34,6 +34,6 @@ extern "C" ARM int func_ov001_0215dfc4(void* arg0, int arg1) {
     if (arg1 >= 4) {
         var2.unknown_8_ += (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
     }
-    func_ov001_02159250(data_ov001_02165880.unknown_24_, var1, var2);
+    func_ov001_02159250(data_ov001_02165880.pCameraCommandPlayer_24_, var1, var2);
     return 1;
 }

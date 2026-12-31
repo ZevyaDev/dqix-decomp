@@ -9,7 +9,7 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, G
 
 struct Struct_ov001_02160c78 {
 	unsigned char unknown_0_[0xd4];
-	unsigned char unknown_d4_0_ : 1;
+	unsigned char isHidden_d4_0_ : 1;
 };
 
 // USA: func_ov001_02160c78
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov001_02160c78(char* arg0) {
 	if (var4 == 0) return 0;
 	struct Struct_ov001_02160c78* var5 = *(struct Struct_ov001_02160c78**)((char*)var4 + 0x18);
 	if (var5 == 0) return 0;
-	var5->unknown_d4_0_ = 1;
+	var5->isHidden_d4_0_ = 1;
 	SetGameObjectByIndex_0200fd38(var0, var3, *(GameObject**)((char*)var4 + 0x18));
 	return 1;
 }

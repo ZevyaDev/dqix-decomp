@@ -5,11 +5,11 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov002_02154944 {
     char unknown_0_[6];
-    unsigned short unknown_6_;
+    unsigned short currMP_6_;
 };
 
 // USA: func_ov002_02154944
@@ -22,7 +22,7 @@ extern "C" ARM short func_ov002_02154944(void* arg0, int arg1, int arg2, unsigne
     func_02053c6c((unsigned char*)var0);
 
     unsigned short var1 = var0->baseStats_->primaryStats.maxMP;
-    unsigned short var2 = (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->unknown_6_;
+    unsigned short var2 = (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->currMP_6_;
     int var3 = var2 + arg2;
     int var4;
 
@@ -38,6 +38,6 @@ extern "C" ARM short func_ov002_02154944(void* arg0, int arg1, int arg2, unsigne
         var4 = var3 - var2;
     }
 
-    (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->unknown_6_ = var2 + var4;
+    (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->currMP_6_ = var2 + var4;
     return (short)var4;
 }

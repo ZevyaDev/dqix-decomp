@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov015_0218bae8 { void* unknown_0_; int unknown_4_; int entryCount_8_; };
+struct Struct_ov015_0218bae8 { void* pEntries_0_; int unknown_4_; int entryCount_8_; };
 
 #pragma optimize_for_size off
 // USA: func_ov015_0218bae8
@@ -12,5 +12,5 @@ extern "C" ARM void* func_ov015_0218bae8(struct Struct_ov015_0218bae8* arg0, int
 ret0:
     return NULL;
 good:
-    return (char*)arg0->unknown_0_ + arg1 * 0xc;
+    return (char*)arg0->pEntries_0_ + arg1 * 0xc;
 }

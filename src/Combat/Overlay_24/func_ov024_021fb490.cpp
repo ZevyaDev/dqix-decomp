@@ -53,8 +53,8 @@ struct Struct_ov024_021fb490_3 {
     unsigned char unknown_13c_[0x144 - 0x13c];
     struct Struct_ov024_021fb490_2* pMonsterData_144_;
     unsigned char unknown_148_[0x17c - 0x148];
-    unsigned char unknown_17c_;
-    unsigned char inline_ov024_021fb490() const { return unknown_17c_; }
+    unsigned char groupIndex_17c_;
+    unsigned char inline_ov024_021fb490() const { return groupIndex_17c_; }
 };
 struct Struct_ov024_021fb490_4 {
     unsigned char unknown_0_[0x3ec];

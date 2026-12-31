@@ -34,10 +34,10 @@ struct Struct_ov003_0215db2c {
 
 struct Struct_ov003_0215db2c_2 {
     int unknown_0_;
-    struct Struct_ov003_0215db2c unknown_4_[1];
+    struct Struct_ov003_0215db2c touchCursor_4_[1];
 };
 
-static inline struct Struct_ov003_0215db2c* inline_ov003_0215db2c(struct Struct_ov003_0215db2c_2* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_4_; }
+static inline struct Struct_ov003_0215db2c* inline_ov003_0215db2c(struct Struct_ov003_0215db2c_2* arg0) { SDK_NULL_ASSERT(arg0); return arg0->touchCursor_4_; }
 
 // USA: RefreshInnWindowText_ov003_0215db2c
 extern "C" ARM void RefreshInnWindowText_ov003_0215db2c(char* inn) {

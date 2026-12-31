@@ -5,9 +5,9 @@
 float CalculatePhysicalDamage(int attack, int defense, struct Random* random);
 
 struct Struct_ov024_021d8ad8 {
-    struct Random* unknown_0_;
+    struct Random* pBattle_0_;
 
-    struct Random* inline_ov024_021d8ad8() { return unknown_0_; }
+    struct Random* inline_ov024_021d8ad8() { return pBattle_0_; }
 };
 
 static inline unsigned short inline_ov024_021d8ad8_2(GameObject* arg0) {

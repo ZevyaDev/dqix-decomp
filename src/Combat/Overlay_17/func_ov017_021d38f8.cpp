@@ -19,10 +19,10 @@ struct Struct_ov017_021d38f8 {
 struct Struct_ov017_021d38f8_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021d38f8 unknown_4_;
+    Struct_ov017_021d38f8 body_4_;
     unsigned char unknown_c_[8];
 
-    Struct_ov017_021d38f8* inline_ov017_021d38f8() { return &unknown_4_; }
+    Struct_ov017_021d38f8* inline_ov017_021d38f8() { return &body_4_; }
 };
 
 // USA: SendFieldItemSpotAction_ov017_021d38f8

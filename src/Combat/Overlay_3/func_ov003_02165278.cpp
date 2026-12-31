@@ -33,7 +33,7 @@ struct Struct_ov003_02165278_2 {
     char unknown_0_[RG(0x324, 0x20c)];
     struct MenuLayout_0207fe44* pMenuLayout_324_;
     char unknown_328_[RG(0x38c - 0x328, 0x274 - 0x210)];
-    struct SpriteAnimationList_0205a254* unknown_38c_;
+    struct SpriteAnimationList_0205a254* pAllocatedSpriteList_38c_;
     char unknown_390_[RG(0x464 - 0x390, 0x28c - 0x278)];
     unsigned int flags_464_;
     char unknown_468_[0x484 - 0x468];
@@ -101,11 +101,11 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
         if (UpdateSaveProgress_020aad1c((char*)arg0 + RG(0x4b4, 0x2dc), &g_fileScratchSpace, 10, 0) == 1) {
-            struct SpriteAnimation_0205a254_2* var5 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_38c_))->GetSprite(0));
+            struct SpriteAnimation_0205a254_2* var5 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(0));
             if (var5 != NULL) {
                 var5->unknown_15_ |= 8;
             }
-            var5 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_38c_))->GetSprite(1));
+            var5 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(1));
             if (var5 != NULL) {
                 var5->unknown_15_ &= ~8;
             }

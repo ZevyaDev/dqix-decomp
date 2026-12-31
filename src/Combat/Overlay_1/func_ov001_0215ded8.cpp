@@ -7,7 +7,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(int actorIndex);
 extern "C" void* QueueCameraTargetCommand_ov001_02158f30(void* cameraCommandPlayer, Struct_ov001_02158efc targetX);
 
-struct Struct_ov001_02165880_35 { char unknown_0_[0x24]; void* unknown_24_; };
+struct Struct_ov001_02165880_35 { char unknown_0_[0x24]; void* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_35 data_ov001_02165880;
 
 // USA: func_ov001_0215ded8
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov001_0215ded8(void* arg0, int arg1) {
     if (arg1 >= 4) {
         var3.z_8_ += (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
     }
-    void* var6 = data_ov001_02165880.unknown_24_;
+    void* var6 = data_ov001_02165880.pCameraCommandPlayer_24_;
     QueueCameraTargetCommand_ov001_02158f30(var6, var3);
     return 1;
 }

@@ -25,8 +25,8 @@ public:
     void* unknown_14_;
     void* unknown_18_;
     int unknown_1c_;
-    unsigned short unknown_20_;
-    Struct_ov023_021f9f78_2* unknown_24_;
+    unsigned short moveCapacity_20_;
+    Struct_ov023_021f9f78_2* pMoves_24_;
 
     virtual void inline_ov023_021f9f78(void* arg0);
 };
@@ -48,9 +48,9 @@ extern "C" ARM void func_ov023_021f9f78(Struct_ov023_021f9f78* arg0, void* arg1)
     Type_ov023_021f9f78 var1 = gNullMemberFunctionPointer_020e6d5c;
     var0.unknown_0_[0] = var1;
     var0.unknown_0_[2] = var1;
-    for (int var2 = 0; var2 < arg0->unknown_20_; var2++)
+    for (int var2 = 0; var2 < arg0->moveCapacity_20_; var2++)
     {
-        if (arg0->unknown_24_[var2].unknown_2_ != 0)
-            (arg0->*var0.unknown_0_[arg0->unknown_24_[var2].unknown_2_])(arg1, &arg0->unknown_24_[var2]);
+        if (arg0->pMoves_24_[var2].unknown_2_ != 0)
+            (arg0->*var0.unknown_0_[arg0->pMoves_24_[var2].unknown_2_])(arg1, &arg0->pMoves_24_[var2]);
     }
 }

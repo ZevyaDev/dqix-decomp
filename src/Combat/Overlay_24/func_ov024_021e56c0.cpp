@@ -17,29 +17,29 @@ extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int 
 struct Struct_ov024_021e56c0_2 { char unknown_0_[0x24]; short unknown_24_; };
 struct Struct_ov024_021e56c0_3 {
     char unknown_0_[8];
-    struct Struct_ov024_021e56c0_2* unknown_8_;
+    struct Struct_ov024_021e56c0_2* pActor_8_;
     char unknown_c_[4];
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 
 // USA: func_ov024_021e56c0
 extern "C" ARM void func_ov024_021e56c0(struct Struct_ov024_021e56c0_3* arg0, int arg1, int arg2, int arg3) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
     if (!var0) return;
     int var1 = arg3 >> 3;
     if (var1 <= 0) return;
     short var2 = 0;
-    short var3 = RestoreCombatantMP_ov000_0215a1d4(arg0->unknown_10_, arg1, var1, &var2);
-    arg0->unknown_8_->unknown_24_ = var3;
-    struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    short var3 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg1, var1, &var2);
+    arg0->pActor_8_->unknown_24_ = var3;
+    struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var4) return;
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var4, 0x214);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, 0x214);
     struct Struct_ov024_021e56c0 var5;
     var5.lowBits_0_ = 0;
     var5.highBits_4_ = 0;
-    SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x22);
-    SetActionResult_ov000_0215ccbc((int)arg0->unknown_10_, var4, var0, -var1,
+    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x22);
+    SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var4, var0, -var1,
         var0->currentStats_->primaryStats.currHP, var3, var5, 0);
-    AppendActorResult_ov000_0215fe84(arg0->unknown_8_, var4, 2);
-    ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
+    AppendActorResult_ov000_0215fe84(arg0->pActor_8_, var4, 2);
+    ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
 }

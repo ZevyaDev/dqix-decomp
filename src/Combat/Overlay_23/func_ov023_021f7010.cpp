@@ -9,7 +9,7 @@ extern char gDataPathFormat_ov023_021fe4e0;
 
 struct Struct_ov023_021f7010 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int pFileName_10_;
     char unknown_14_[0x1c - 0x14];
     int unknown_1c_;
 };
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov023_021f7010(Struct_ov023_021f7010* arg0, int arg1) {
         return arg0->unknown_1c_;
     }
     int var3 = (int)BackgroundLoader::GetInstance();
-    sprintf(var0, &gDataPathFormat_ov023_021fe4e0, arg0->unknown_10_);
+    sprintf(var0, &gDataPathFormat_ov023_021fe4e0, arg0->pFileName_10_);
     int var4 = ((BackgroundLoader*)(var3))->QueueLoadFile((const char*)((int)var0), (SafeAllocator*)(0));
     SetMenuLoadTaskId_ov023_021f6bb0(var1, var4);
     return 1;
