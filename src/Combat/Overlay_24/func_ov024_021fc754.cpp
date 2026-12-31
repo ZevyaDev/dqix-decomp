@@ -54,8 +54,8 @@ struct Struct_ov024_021fc754_4 {
     unsigned char unknown_0_[4];
     short unknown_4_;
     unsigned char unknown_6_[0x7c - 6];
-    GameObject* unknown_7c_[8];
-    int unknown_9c_;
+    GameObject* enemies_7c_[8];
+    int enemyCount_9c_;
 };
 extern "C" int TrySelectTacticOption_ov024_021fe698(Struct_ov024_021fc754_4*, int);
 extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fc754_4*, ActionEffectList_ov024_021f6a1c*, int, int);
@@ -64,8 +64,8 @@ extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fc754_4*, Act
 extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
     if (!TrySelectTacticOption_ov024_021fe698(arg0, 1)) return;
     int var0 = 0;
-    for (int var1 = 0; var1 < arg0->unknown_9c_; var1++) {
-        GameObject* var2 = arg0->unknown_7c_[var1];
+    for (int var1 = 0; var1 < arg0->enemyCount_9c_; var1++) {
+        GameObject* var2 = arg0->enemies_7c_[var1];
         if (!var2) continue;
         int var3 = 0;
         Struct_ov024_021ff026 var4 = gInitialStatusEffectWeights_ov024_021ff026;

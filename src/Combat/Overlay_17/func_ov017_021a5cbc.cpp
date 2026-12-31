@@ -65,7 +65,7 @@ extern "C" void OpenTextWindow_0205d304(Struct_ov017_021a5cbc_3*, const char*, i
 #endif
 );
 extern "C" void UpdateTextWindowManager_0205d0e0(Struct_ov017_021a5cbc_3*, unsigned int);
-extern const unsigned char data_ov017_021d6a8c[];
+extern const unsigned char gPutMapAwayButtonBGLayerSettings_ov017_021d6a8c[];
 extern const char gTopMenuBGPath_ov017_021d76e8[];
 extern const char gTreasureMapFieldSpritePath_ov017_021d76fb[];
 extern const char gTreasureMapFieldSpriteFileName_ov017_021d770c[];
@@ -82,8 +82,8 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
     if ((*reinterpret_cast<void**>(gameResources->unknown_4094 + 0x120)) || !(*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x12c))) return;
     if ((*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x124)) == 0) {
         gameResources->allocator_array_38[16].Reset();
-        Struct_ov017_021a5cbc bgIndices = *(const Struct_ov017_021a5cbc*)(data_ov017_021d6a8c + 2);
-        Struct_ov017_021a5cbc priorities = *(const Struct_ov017_021a5cbc*)data_ov017_021d6a8c;
+        Struct_ov017_021a5cbc bgIndices = *(const Struct_ov017_021a5cbc*)(gPutMapAwayButtonBGLayerSettings_ov017_021d6a8c + 2);
+        Struct_ov017_021a5cbc priorities = *(const Struct_ov017_021a5cbc*)gPutMapAwayButtonBGLayerSettings_ov017_021d6a8c;
         for (int i = 0; i < 2; ++i) {
             Struct_ov017_021a5ad0* bgLayer = &reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094)[i];
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);

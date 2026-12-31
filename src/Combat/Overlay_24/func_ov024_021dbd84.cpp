@@ -19,27 +19,27 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 struct Struct_ov024_021dbd84_7 {
     unsigned int unknown_0_0_ : 10;
     unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
-struct Struct_ov024_021dbd84 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021dbd84 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021dbd84_2 {
     char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pTarget_c_;
     void* pBattle_10_;
-    int unknown_14_;
+    int successCount_14_;
     char unknown_18_[0x75 - 0x18];
-    unsigned char unknown_75_;
+    unsigned char isEffectApplied_75_;
 };
-struct Struct_ov024_021dbd84_3 { unsigned int unknown_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
+struct Struct_ov024_021dbd84_3 { unsigned int id_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
 struct Struct_ov024_021dbd84_4 {
     char unknown_0_[4];
-    struct Struct_ov024_021dbd84_3 unknown_4_;
+    struct Struct_ov024_021dbd84_3 idWord_4_;
     char unknown_8_[0x20 - 8];
-    struct Struct_ov024_021dbd84_7 unknown_20_;
+    struct Struct_ov024_021dbd84_7 messageIds_20_;
     struct Struct_ov024_021dbd84_7 unknown_24_;
 };
-struct Struct_ov024_021dbd84_5 { char unknown_0_[0x14]; int unknown_14_; };
+struct Struct_ov024_021dbd84_5 { char unknown_0_[0x14]; int statusFlags_14_; };
 
 // USA: ApplySleepEffect_ov024_021dbd84
 extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd84_2* arg0, int arg1, int arg2, struct Struct_ov024_021dbd84_4* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -54,22 +54,22 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
     unsigned short var4 = SelectSleepMessage_ov024_021e929c((struct Struct_ov024_021dbd84_6*)arg0, arg2, var1);
     int var5 = HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0);
     if (var1) {
-        if (arg3->unknown_4_.unknown_0_0_ == 0x233) var4 = arg3->unknown_20_.unknown_2_4_;
-        if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dbd84_5*)var0->currentStats_)->unknown_14_, 0x10)) {
+        if (arg3->idWord_4_.id_0_0_ == 0x233) var4 = arg3->messageIds_20_.thirdMessageId_2_4_;
+        if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dbd84_5*)var0->currentStats_)->statusFlags_14_, 0x10)) {
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2b);
         }
         SetSleep_02088338((unsigned char*)var0->currentStats_);
         SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0xe);
-        arg0->unknown_14_++;
+        arg0->successCount_14_++;
         if (var5) AddTensionLostResult_ov024_021e8cfc(arg0, var0, 0, 0);
     } else {
-        arg0->unknown_75_ = 0;
+        arg0->isEffectApplied_75_ = 0;
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;
-    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->unknown_c_, &var4);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var4);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var4);
-    struct Struct_ov024_021dbd84* var7 = (struct Struct_ov024_021dbd84*)((char*)arg0->unknown_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2.unknown1_0_, var7->unknown_0_7_ != 0);
+    struct Struct_ov024_021dbd84* var7 = (struct Struct_ov024_021dbd84*)((char*)arg0->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2.unknown1_0_, var7->isCriticalHit_0_7_ != 0);
     return var6;
 }

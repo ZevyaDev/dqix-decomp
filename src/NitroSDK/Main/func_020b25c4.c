@@ -15,7 +15,7 @@ typedef struct Struct_020b23a8 {
     const Struct_020b1540_3* unknown_0_;
     const Struct_020b1020* pFont_4_;
     int unknown_8_;
-    int unknown_c_;
+    int lineSpacing_c_;
 } Struct_020b23a8;
 
 typedef struct Struct_020b23a8_2 {
@@ -46,7 +46,7 @@ static inline Struct_020b1020_2 inline_020b25c4(const Struct_020b1020* arg0, int
 }
 
 static inline Struct_020b1020_2 inline_020b25c4_2(const Struct_020b23a8* arg0, const Type_020b1020* arg1) {
-    return inline_020b25c4(arg0->pFont_4_, arg0->unknown_8_, arg0->unknown_c_, arg1);
+    return inline_020b25c4(arg0->pFont_4_, arg0->unknown_8_, arg0->lineSpacing_c_, arg1);
 }
 
 // USA: func_020b25c4

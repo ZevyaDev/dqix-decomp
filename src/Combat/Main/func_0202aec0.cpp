@@ -42,8 +42,8 @@ struct Struct_0202aec0_2 {
 
 struct Struct_0202aec0_3 {
     int unknown_0_;
-    unsigned short unknown_4_[11];
-    unsigned short unknown_1a_;
+    unsigned short deviceName_4_[11];
+    unsigned short deviceNameLength_1a_;
     unsigned char unknown_1c_[0x38];
 };
 
@@ -68,8 +68,8 @@ extern "C" ARM void ResetLocalWireless_0202aec0(Struct_0202aec0_2* wireless) {
     memset(wireless->unknown_fc4_, 0, 0x40);
 
     GetUserSettings_020c99c8(&userSettings);
-    wireless->unknown_1000_.playerNameLength_28_ = userSettings.unknown_1a_;
-    func_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.unknown_4_, wireless->unknown_1000_.playerNameLength_28_);
+    wireless->unknown_1000_.playerNameLength_28_ = userSettings.deviceNameLength_1a_;
+    func_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.deviceName_4_, wireless->unknown_1000_.playerNameLength_28_);
 
     wireless->unknown_1000_.unknown_29_ = wireless->unknown_1000_.unknown_29_ & ~8;
     wireless->unknown_1000_.unknown_34_ = 0;

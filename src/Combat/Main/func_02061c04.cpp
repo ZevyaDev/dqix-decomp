@@ -85,7 +85,7 @@ void *GetBTRandom();
 struct Random;
 int NextRandomBetween(Random*, int, int);
 int NextRandomMax(Random*, int);
-extern short data_020e7de8[14];
+extern short gQuestRandomItemIds_020e7de8[14];
 extern "C" void *memmove(void *arg0, const void *arg1, unsigned int arg2);
 struct Struct_02061c04_10 {
     short zoneId_0_, eventId_2_, syncEventId_4_, doneFlagOffset_6_;
@@ -1016,7 +1016,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         unsigned short var125 = 14;
         int var126 = 14;
         unsigned short *var127 = var10;
-        unsigned short *var128 = (unsigned short *)data_020e7de8;
+        unsigned short *var128 = (unsigned short *)gQuestRandomItemIds_020e7de8;
         do {
             *var127 = *var128;
             ++var128;

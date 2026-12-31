@@ -23,8 +23,8 @@ struct BGLayer_02020cb8_2;
 extern char gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca;
 
 struct Struct_ov020_0218d944 { unsigned int firstEntryIndex_0_, unknown_4_, unknown_8_; };
-extern Struct_ov020_0218d944 data_ov020_0218d950;
-extern Struct_ov020_0218d944 data_ov020_0218d944;
+extern Struct_ov020_0218d944 gLogoMainBGEntryIndices_ov020_0218d950;
+extern Struct_ov020_0218d944 gLogoSubBGEntryIndices_ov020_0218d944;
 
 struct Struct_ov020_0218cf8c {
 #if defined(jpn)
@@ -90,8 +90,8 @@ extern "C" ARM void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(struct Struct_
         entryFiles[i] = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&filename), (unsigned int*)(&entrySizes[i]));
     }
 
-    Struct_ov020_0218d944 mainEntryIndices = data_ov020_0218d950;
-    Struct_ov020_0218d944 subEntryIndices = data_ov020_0218d944;
+    Struct_ov020_0218d944 mainEntryIndices = gLogoMainBGEntryIndices_ov020_0218d950;
+    Struct_ov020_0218d944 subEntryIndices = gLogoSubBGEntryIndices_ov020_0218d944;
 
     int loadedMainEntryCount = 0;
     int loadedSubEntryCount = 0;

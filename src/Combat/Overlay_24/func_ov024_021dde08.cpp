@@ -18,8 +18,8 @@ struct Struct_ov024_021dde08_2 {
     unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
-struct Struct_ov024_021dde08_3 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021dde08_4 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
+struct Struct_ov024_021dde08_3 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
+struct Struct_ov024_021dde08_4 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021dde08 {
     char unknown_0_[0x20];
     struct Struct_ov024_021dde08_2 messageIds_20_;
@@ -30,7 +30,7 @@ struct Struct_ov024_021dde08 {
 
 // USA: ApplyEvasionBuffEffect_ov024_021dde08
 extern "C" ARM void* ApplyEvasionBuffEffect_ov024_021dde08(struct Struct_ov024_021dde08_4* arg0, int arg1, int arg2, struct Struct_ov024_021dde08* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	int var1 = 0;
 	if (arg6 != 0) {
@@ -50,11 +50,11 @@ extern "C" ARM void* ApplyEvasionBuffEffect_ov024_021dde08(struct Struct_ov024_0
 	} else {
 		var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
-	void* var5 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+	void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var5) return 0;
-	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->unknown_c_, &var4);
-	AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var5, var4);
-	struct Struct_ov024_021dde08_3* var6 = (struct Struct_ov024_021dde08_3*)((char*)arg0->unknown_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var5, var0, 0, 0, 0, var6->unknown_0_7_ != 0);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var4);
+	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var4);
+	struct Struct_ov024_021dde08_3* var6 = (struct Struct_ov024_021dde08_3*)((char*)arg0->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var6->isCriticalHit_0_7_ != 0);
 	return var5;
 }

@@ -32,12 +32,12 @@ struct Struct_0201099c_24
 struct Struct_020bc2f0_4
 {
     void* unknown_0_;
-    Struct_020bc2f0_3* unknown_4_;
+    Struct_020bc2f0_3* pGroup_4_;
     void* unknown_8_;
     Struct_0201099c_24 unknown_c_;
     Struct_0201099c_24 unknown_14_;
     Struct_020bc180_2 unknown_1c_;
-    unsigned char unknown_2c_;
+    unsigned char state_2c_;
     unsigned char unknown_2d_;
     unsigned char unknown_2e_;
     unsigned char unknown_2f_;
@@ -113,7 +113,7 @@ extern "C" ARM void func_020bc2f0()
         AdvanceVolumeFade_020c0260(&var0->unknown_1c_);
 
         var3 = inline_020bc2f0(var0->unknown_40_) + inline_020bc2f0(var0->unknown_41_)
-            + inline_020bc2f0(var0->unknown_4_->unknown_20_)
+            + inline_020bc2f0(var0->pGroup_4_->unknown_20_)
             + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->unknown_1c_) >> 8);
 
         if (var3 < -32768)
@@ -127,7 +127,7 @@ extern "C" ARM void func_020bc2f0()
             var0->unknown_3e_ = (short)var3;
         }
 
-        if (var0->unknown_2c_ == 2)
+        if (var0->state_2c_ == 2)
         {
             if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&var0->unknown_1c_))
                 StopSoundSlotNow_020bc6fc((Struct_020bc2f0_2*)var0);

@@ -17,7 +17,7 @@ struct Struct_ov026_021daec8 {
 };
 
 struct Struct_02049b54_3 {
-    Vector3fix unknown_0_;
+    Vector3fix position_0_;
 };
 
 extern "C" int GetResources_0200fb8c(int* gameState);
@@ -52,7 +52,7 @@ extern "C" ARM void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30
             __clear(&facedPoint, sizeof(facedPoint));
             facedPoint.z = eyeZ;
 
-            Vector3fix lineupPosition = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)enemy).unknown_0_;
+            Vector3fix lineupPosition = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)enemy).position_0_;
             lineupPosition.y = 0;
 
             Vector3fix direction;

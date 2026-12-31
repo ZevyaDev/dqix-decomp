@@ -30,8 +30,8 @@ struct Struct_02055ccc_4 {
     char unknown_8_[0x28];
     void* pBeffResource_30_;
     char unknown_34_[0x70];
-    float unknown_a4_[3];
-    float unknown_b0_;
+    float launchValueSteps_a4_[3];
+    float baseDirectionStepX_b0_;
     float unknown_b4_;
     float unknown_b8_;
     unsigned short unknown_bc_[3];
@@ -54,13 +54,13 @@ extern "C" ARM void func_02055ccc(struct Struct_02055ccc_4* arg0) {
             continue;
         *(unsigned short*)((char*)arg0 + 0xbc + var1 * 2) = *(unsigned short*)((char*)arg0 + 0xbc + var1 * 2) + 1;
         if (arg0->unknown_bc_[var1] >= var0->unknown_10_[var1]) {
-            arg0->unknown_a4_[var1] = 0;
+            arg0->launchValueSteps_a4_[var1] = 0;
             continue;
         }
         Struct_02055ccc_2* var3 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x80 + var1 * 12))->GetNthElement(arg0->unknown_bc_[var1]);
         if (var3 == 0)
             continue;
-        arg0->unknown_a4_[var1] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var2, (Struct_020557a4*)var3);
+        arg0->launchValueSteps_a4_[var1] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var2, (Struct_020557a4*)var3);
     }
 
     if (var0->unknown_13_ <= 1)
@@ -74,13 +74,13 @@ extern "C" ARM void func_02055ccc(struct Struct_02055ccc_4* arg0) {
         return;
     arg0->unknown_c2_ = arg0->unknown_c2_ + 1;
     if (arg0->unknown_c2_ >= var0->unknown_13_) {
-        arg0->unknown_b0_ = arg0->unknown_b4_ = arg0->unknown_b8_ = 0;
+        arg0->baseDirectionStepX_b0_ = arg0->unknown_b4_ = arg0->unknown_b8_ = 0;
         return;
     }
     Struct_02055ccc_2* var5 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xa4))->GetNthElement(arg0->unknown_c2_);
     if (var5 == 0)
         return;
-    arg0->unknown_b0_ = (var5->unknown_0_->unknown_4_ - var4->unknown_0_->unknown_4_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
+    arg0->baseDirectionStepX_b0_ = (var5->unknown_0_->unknown_4_ - var4->unknown_0_->unknown_4_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
     arg0->unknown_b4_ = (var5->unknown_0_->unknown_8_ - var4->unknown_0_->unknown_8_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
     arg0->unknown_b8_ = (var5->unknown_0_->unknown_c_ - var4->unknown_0_->unknown_c_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
 }

@@ -18,7 +18,7 @@ extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSi
 
 extern const char gQuestCodeFormat_ov004_021707b0[];
 struct Struct_ov004_02171048_5 { char unknown_0_[4]; char* unknown_4_; };
-extern Struct_ov004_02171048_5 data_ov004_02171048;
+extern Struct_ov004_02171048_5 gAdventureLogUpload_ov004_02171048;
 
 // USA: func_ov004_0216f4fc
 extern "C" ARM int func_ov004_0216f4fc(void* arg0) {
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov004_0216f4fc(void* arg0) {
         var7 += Enum_ov004_0216f4fc_16384;
         FormatToSizedBuffer_020c7170(var0, 0xd, gQuestCodeFormat_ov004_021707b0, *(long long*)(var7 + 0x48));
 
-        var2 = data_ov004_02171048.unknown_4_ + 0xe;
+        var2 = gAdventureLogUpload_ov004_02171048.unknown_4_ + 0xe;
         var3 = var0;
         for (var4 = 0; var4 < 3; var4++) {
             memcpy(var2, var3, 4);
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov004_0216f4fc(void* arg0) {
             var3 += 4;
             if (var4 != 2) *var2++ = '-';
         }
-        *(char**)((char*)var5 + 0x20) = data_ov004_02171048.unknown_4_ + 0xe;
+        *(char**)((char*)var5 + 0x20) = gAdventureLogUpload_ov004_02171048.unknown_4_ + 0xe;
     }
 
     var6 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x14);

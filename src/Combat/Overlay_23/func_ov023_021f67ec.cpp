@@ -14,7 +14,7 @@ struct Struct_ov023_021f67ec_2 {
 };
 
 struct Struct_ov023_021f67ec {
-    struct Struct_ov023_021f67ec_2* unknown_0_;
+    struct Struct_ov023_021f67ec_2* pHead_0_;
 };
 
 // USA: RemoveMenuObject_ov023_021f67ec
@@ -24,7 +24,7 @@ extern "C" ARM void RemoveMenuObject_ov023_021f67ec(struct Struct_ov023_021f67ec
     struct Struct_ov023_021f67ec_2* next = object->pNext_18_;
     if (previous) previous->pNext_18_ = next;
     if (next) next->pPrevious_14_ = previous;
-    if (objectList->unknown_0_ == object) objectList->unknown_0_ = next;
+    if (objectList->pHead_0_ == object) objectList->pHead_0_ = next;
     object->pPrevious_14_ = 0;
     object->pNext_18_ = 0;
     object->inline_ov023_021f67ec_5(objectList);

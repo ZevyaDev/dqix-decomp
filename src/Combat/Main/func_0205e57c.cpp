@@ -18,9 +18,9 @@ struct Struct_0205e1e4_2 {
     struct Struct_0205e1e4_2* unknown_18_;
 };
 struct Struct_0205e1e4 {
-    struct Struct_0205e1e4_2* unknown_0_;
+    struct Struct_0205e1e4_2* pHead_0_;
     struct Struct_0205e1e4_2* unknown_4_;
-    int unknown_8_;
+    int nodeCount_8_;
 };
 extern "C" struct Struct_0205e1e4_2* PopPacketNode_0205e1e4(struct Struct_0205e1e4* list);
 

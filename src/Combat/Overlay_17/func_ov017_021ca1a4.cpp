@@ -25,10 +25,10 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 
 struct Struct_ov017_021c6814 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char commandType_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
-    signed char unknown_4_;
+    signed char targetMemberIndex_4_;
     unsigned char unknown_5_;
     unsigned short itemId_6_;
     unsigned short actionId_8_;

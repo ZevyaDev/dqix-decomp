@@ -11,10 +11,10 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 
 struct Struct_ov017_021c6814 {
 	unsigned char unknown_0_;
-	unsigned char unknown_1_;
+	unsigned char commandType_1_;
 	unsigned char unknown_2_;
 	unsigned char unknown_3_;
-	signed char unknown_4_;
+	signed char targetMemberIndex_4_;
 	unsigned char unknown_5_;
 	unsigned short itemId_6_;
 	unsigned short actionId_8_;
@@ -54,11 +54,11 @@ extern "C" ARM void func_ov017_021c6814(unsigned short arg0, unsigned short arg1
 	var2->unknown_0_ = arg0;
 	var2->unknown_2_ = arg1;
 	var2->unknown_9_ = arg2->unknown_0_;
-	var2->unknown_a_ = arg2->unknown_1_;
+	var2->unknown_a_ = arg2->commandType_1_;
 	var2->unknown_b_ = arg2->unknown_2_;
 	var2->unknown_c_ = arg2->unknown_3_;
 	var2->unknown_4_ = arg2->itemId_6_;
-	var2->unknown_8_ = arg2->unknown_4_;
+	var2->unknown_8_ = arg2->targetMemberIndex_4_;
 	var2->unknown_6_ = arg2->actionId_8_;
 	var2->unknown_d_0_ = arg3;
 

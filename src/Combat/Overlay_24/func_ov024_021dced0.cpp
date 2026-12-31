@@ -18,9 +18,9 @@ struct Struct_ov024_021dced0_3 {
     unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
-struct Struct_ov024_021dced0_4 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021dced0_4 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021dced0_5 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; char unknown_14_[0x75 - 0x14]; unsigned char isEffectApplied_75_; };
-struct Struct_ov024_021dced0 { char unknown_0_[0x20]; struct Struct_ov024_021dced0_3 unknown_20_; struct Struct_ov024_021dced0_3 unknown_24_; };
+struct Struct_ov024_021dced0 { char unknown_0_[0x20]; struct Struct_ov024_021dced0_3 messageIds_20_; struct Struct_ov024_021dced0_3 resultMessageIds_24_; };
 
 // USA: ApplySpellcastingBlockedEffect_ov024_021dced0
 extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct_ov024_021dced0_5* arg0, int arg1, int arg2, struct Struct_ov024_021dced0* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -31,11 +31,11 @@ extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct
 		if (IsSpellcastingBlocked_ov024_021dd010((struct Struct_ov024_021dced0_2*)var0)) {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, 0x19, 0x1a);
 		} else {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
+			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 		}
 		func_020888a4((unsigned char*)var0->currentStats_);
 	} else {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 		arg0->isEffectApplied_75_ = 0;
 	}
 	void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
@@ -43,6 +43,6 @@ extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct
 	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, var1);
 	struct Struct_ov024_021dced0_4* var3 = (struct Struct_ov024_021dced0_4*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var2, var0, 0, 0, 0, var3->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var2, var0, 0, 0, 0, var3->isCriticalHit_0_7_ != 0);
 	return var2;
 }

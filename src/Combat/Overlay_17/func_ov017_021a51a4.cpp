@@ -71,7 +71,7 @@ struct Struct_ov017_021d6a80 {
     short leftEdges_0_[5];
 };
 
-extern Struct_ov017_021d6a80 data_ov017_021d6a80;
+extern Struct_ov017_021d6a80 gPutMapAwayButtonLeftEdges_ov017_021d6a80;
 
 struct Struct_ov017_021a51a4 {
     char unknown_0_[0xac];
@@ -168,7 +168,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     }
     grotto = (unsigned char*)gameState->GetGrottoStruct();
 #if !defined(jpn)
-    Struct_ov017_021d6a80 buttonLeftEdges = data_ov017_021d6a80;
+    Struct_ov017_021d6a80 buttonLeftEdges = gPutMapAwayButtonLeftEdges_ov017_021d6a80;
     language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
 #endif
     int isPutMapAwayTouched;

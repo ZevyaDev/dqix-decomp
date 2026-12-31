@@ -21,13 +21,13 @@ extern const Vector3fix gFixedViewCameraEyePosition_ov017_021d6420;
 extern const Vector3fix gFixedViewCameraUpVector_ov017_021d642c;
 
 struct Struct_ov017_02195ecc {
-    unsigned int unknown_0_[2];
+    unsigned int flags_0_[2];
 #if defined(jpn)
     char unknown_8_[0x34ec - 0x8];
 #else
     char unknown1_8_[0x36fc - 0x8];
 #endif
-    int unknown_36fc_;
+    int pTaskQueue_36fc_;
 };
 
 // USA: DrawWithFixedView_ov017_02195ecc
@@ -54,12 +54,12 @@ extern "C" ARM void DrawWithFixedView_ov017_02195ecc(Struct_ov017_02195ecc* reso
 
     if (drawFlags & 1) {
         Struct_02057a6c* effectManager = GetEffectManager_02057924();
-        if (TestFlags04((GameResources*)(resources->unknown_0_), 0x20) == 0) {
+        if (TestFlags04((GameResources*)(resources->flags_0_), 0x20) == 0) {
             DrawFixedViewEffects_02057a6c(effectManager);
         }
     }
     if (drawFlags & 2) {
-        func_ov017_021a3af0(resources->unknown_36fc_);
+        func_ov017_021a3af0(resources->pTaskQueue_36fc_);
     }
 
     SetRenderConfigView_ov017_02196048((int*)&savedEye, (int*)&savedUp, (int*)&savedTarget);

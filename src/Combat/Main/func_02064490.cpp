@@ -17,7 +17,7 @@ struct Struct_02064490 {
 
 struct Struct_02064490_2 {
     char unknown_0_[0x47c];
-    struct Struct_02064490* unknown_47c_;
+    struct Struct_02064490* pTriggers_47c_;
     char unknown_480_[0x492 - 0x480];
     unsigned char unknown_492_;
 };
@@ -27,7 +27,7 @@ extern "C" int IsConditionMet_0205faf4(void*, struct Struct_02064490_3*, void*);
 // USA: FindMatchingTrigger_02064490
 extern "C" ARM struct Struct_02064490* FindMatchingTrigger_02064490(struct Struct_02064490_2* flagManager, int triggerType, void* triggerResult) {
     struct Struct_02064490* var0;
-    for (var0 = flagManager->unknown_47c_; var0 != NULL; var0 = var0->pNextType_14_) {
+    for (var0 = flagManager->pTriggers_47c_; var0 != NULL; var0 = var0->pNextType_14_) {
         if (var0->triggerType_6_ == triggerType) break;
     }
     if (var0 == NULL) return NULL;

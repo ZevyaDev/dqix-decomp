@@ -4,7 +4,7 @@
 struct Struct_ov000_0215f67c {
     struct Random unknown_0_;
     char unknown_20_[0x8df8];
-    int* unknown_8e18_;
+    int* pBattleSetup_8e18_;
 };
 
 extern unsigned short gInitialSideCombatantIndices_ov000_02182bb4[8];
@@ -47,7 +47,7 @@ extern "C" ARM unsigned short func_ov000_0215f67c(struct Struct_ov000_0215f67c* 
         var5[2] = 0xde;
         var5[3] = 0x394;
         var8 = 4;
-        if (!IsScriptedBattle_020a3694(arg0->unknown_8e18_)) {
+        if (!IsScriptedBattle_020a3694(arg0->pBattleSetup_8e18_)) {
             var5[4] = 0x395;
             var8 = 5;
         }

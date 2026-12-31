@@ -4,8 +4,8 @@
 
 struct Struct_020dbdc0 {
     char unknown_0_[0xc];
-    int unknown_c_;
-    int unknown_10_;
+    int loadTaskId_c_;
+    int loadState_10_;
 };
 
 static inline void inline_020dbf70(int& arg0) {
@@ -15,7 +15,7 @@ static inline void inline_020dbf70(int& arg0) {
 
 // USA: func_020dbf70
 extern "C" ARM void func_020dbf70(struct Struct_020dbdc0* arg0) {
-    if (arg0->unknown_c_ < 0) return;
-    inline_020dbf70(arg0->unknown_c_);
-    arg0->unknown_10_ = 0;
+    if (arg0->loadTaskId_c_ < 0) return;
+    inline_020dbf70(arg0->loadTaskId_c_);
+    arg0->loadState_10_ = 0;
 }

@@ -64,7 +64,7 @@ extern "C" unsigned short gPartyMemberCardPaletteColor_ov002_0216cc86[];
 
 struct Struct_ov002_02164d14 {
     char unknown_0_[0x60];
-    int unknown_60_;
+    int rowCount_60_;
 };
 // USA: UpdateAttributesMemberListWindow_ov002_02164d14
 extern "C" ARM void UpdateAttributesMemberListWindow_ov002_02164d14(char *menu) {
@@ -98,8 +98,8 @@ extern "C" ARM void UpdateAttributesMemberListWindow_ov002_02164d14(char *menu) 
             if (memberBase != NULL && IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11 *) memberBase)) companionCount++;
         }
         memberCount -= companionCount;
-        if (memberCount + 1 != (var5 - 1)->unknown_60_) isListStale = 1;
-        if ((var5 - 1)->unknown_60_ <= *(short *) (menu + OFF_SEL_02164d14)) isListStale = 1;
+        if (memberCount + 1 != (var5 - 1)->rowCount_60_) isListStale = 1;
+        if ((var5 - 1)->rowCount_60_ <= *(short *) (menu + OFF_SEL_02164d14)) isListStale = 1;
         if (isListStale) {
             *(unsigned int *) (menu + OFF_FLAGS_02164d14) &= ~4;
             *(short *) (menu + OFF_SEL_02164d14) = -1;

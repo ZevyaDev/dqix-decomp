@@ -6,7 +6,7 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int GetMessageWindow_020421a0(void);
 
 struct Struct_ov004_02171048_7 { char unknown_0_[0x4]; unsigned char* unknown_4_; };
-extern Struct_ov004_02171048_7 data_ov004_02171048;
+extern Struct_ov004_02171048_7 gAdventureLogUpload_ov004_02171048;
 
 // USA: func_ov004_0216f788
 extern "C" ARM int func_ov004_0216f788(void* arg0) {
@@ -18,10 +18,10 @@ extern "C" ARM int func_ov004_0216f788(void* arg0) {
     char* var0 = (char*)GameState::GetInstance() + Enum_ov004_0216f788_9088 + Enum_ov004_0216f788_16384;
     char var1[0x40];
     memcpy(var1, var0 + 4, 0x40);
-    if (data_ov004_02171048.unknown_4_[0x32] == 0) {
+    if (gAdventureLogUpload_ov004_02171048.unknown_4_[0x32] == 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x65);
-        data_ov004_02171048.unknown_4_[0x31] = 1;
-    } else if (data_ov004_02171048.unknown_4_[0x33] == 0) {
+        gAdventureLogUpload_ov004_02171048.unknown_4_[0x31] = 1;
+    } else if (gAdventureLogUpload_ov004_02171048.unknown_4_[0x33] == 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x66);
         *(int*)((char*)GetMessageWindow_020421a0() + Enum_ov004_0216f788_712) = 1;
     } else {
