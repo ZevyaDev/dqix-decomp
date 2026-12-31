@@ -12,7 +12,7 @@ struct Struct_020b1938 {
     int tilesPerRow_10_;
 };
 
-extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
+extern "C" void func_020ca458(unsigned int value, void* dest, int count);
 
 // USA: func_020b1938
 extern "C" ARM void func_020b1938(struct Struct_020b1938* arg0, unsigned int arg1) {

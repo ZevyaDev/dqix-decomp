@@ -31,14 +31,14 @@ struct Struct_02039fec_2 {
 };
 struct Struct_0203a5e8 {
     unsigned char unknown_0_[2];
-    short unknown_2_;
-    signed char unknown_4_;
-    signed char unknown_5_;
+    short offsetY_2_;
+    signed char offsetX_4_;
+    signed char framesLeft_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char kind_7_;
     short unknown_8_;
     short unknown_a_;
-    Struct_02015ef4 unknown_c_;
+    Struct_02015ef4 worldPosition_c_;
 };
 struct Struct_0203a5e8_2 {
     unsigned char unknown_0_[0x550];
@@ -64,11 +64,11 @@ extern "C" ARM void func_0203a5e8(Struct_02039fec_2* arg0, int arg1) {
         __clear(var8, sizeof(var8));
         __clear(var9, sizeof(var9));
         for (int var10 = 0; var10 < 16; var10++) {
-            if (var1->unknown_550_[var10].unknown_5_ > 0) {
+            if (var1->unknown_550_[var10].framesLeft_5_ > 0) {
                 int var11, var12 = 0;
-                func_0202ec84(var4, &var1->unknown_550_[var10].unknown_c_, &var11, &var12);
-                var11 += var1->unknown_550_[var10].unknown_4_;
-                var12 += var1->unknown_550_[var10].unknown_2_;
+                func_0202ec84(var4, &var1->unknown_550_[var10].worldPosition_c_, &var11, &var12);
+                var11 += var1->unknown_550_[var10].offsetX_4_;
+                var12 += var1->unknown_550_[var10].offsetY_2_;
                 var9[var10] = var12;
                 if (var12 < 36) var12 = 36;
                 else if (var12 > 196) var12 = 196;
@@ -84,8 +84,8 @@ extern "C" ARM void func_0203a5e8(Struct_02039fec_2* arg0, int arg1) {
             else if (var16 > 196) var16 = 196;
             for (int var17 = 0; var17 < 16; var17++) {
                 if (var17 == arg1) continue;
-                if (var1->unknown_550_[var17].unknown_5_ <= 0 || var1->unknown_550_[var17].unknown_5_ >= 35) continue;
-                if (var0->unknown_7_ == 4 && var1->unknown_550_[var17].unknown_7_ == 4) continue;
+                if (var1->unknown_550_[var17].framesLeft_5_ <= 0 || var1->unknown_550_[var17].framesLeft_5_ >= 35) continue;
+                if (var0->kind_7_ == 4 && var1->unknown_550_[var17].kind_7_ == 4) continue;
                 if (abs(var2 + var7[arg1] - var7[var17]) < 8 && abs(var16 - var8[var17]) < 14) {
                     var14 = true;
                     break;
@@ -105,10 +105,10 @@ extern "C" ARM void func_0203a5e8(Struct_02039fec_2* arg0, int arg1) {
             }
         }
     }
-    if (var0->unknown_4_ == -127) {
-        var0->unknown_4_ = 0;
-        var0->unknown_2_ = 0;
+    if (var0->offsetX_4_ == -127) {
+        var0->offsetX_4_ = 0;
+        var0->offsetY_2_ = 0;
     }
-    var0->unknown_4_ += var2;
-    var0->unknown_2_ += var3;
+    var0->offsetX_4_ += var2;
+    var0->offsetY_2_ += var3;
 }

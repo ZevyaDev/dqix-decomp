@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
 
-extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
+extern "C" void VectorizedInvertedMemcpy(void* src, void* dst, int n);
 
 struct Struct_020c0290 {
     unsigned short unknown_0_;

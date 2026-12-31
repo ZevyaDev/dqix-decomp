@@ -5,12 +5,12 @@ extern "C" void __clear(void* arg0, int arg1);
 struct Struct_02071da4_2 {
     short unknown_0_;
     short unknown_2_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    unsigned short unknown_a_0_ : 4;
-    unsigned short unknown_a_4_ : 4;
-    unsigned short unknown_b_0_ : 4;
+    short firstIngredientId_4_;
+    short secondIngredientId_6_;
+    short thirdIngredientId_8_;
+    unsigned short firstIngredientCount_a_0_ : 4;
+    unsigned short secondIngredientCount_a_4_ : 4;
+    unsigned short thirdIngredientCount_b_0_ : 4;
     unsigned short unknown_b_4_ : 4;
     char unknown_c_[0x14];
 };
@@ -57,30 +57,30 @@ extern "C" ARM struct Struct_02071da4_2* func_02071da4(struct Struct_02071da4* a
     for (var5 = 0; var5 < var3; var5++) {
         var4 = &var2[var5];
         var6 = 0;
-        var6 += (var4->unknown_4_ > 0);
-        var6 += (var4->unknown_6_ > 0);
-        var6 += (var4->unknown_8_ > 0);
+        var6 += (var4->firstIngredientId_4_ > 0);
+        var6 += (var4->secondIngredientId_6_ > 0);
+        var6 += (var4->thirdIngredientId_8_ > 0);
         if (var6 == var0) {
             __clear(var12, 3);
             for (var8 = 0; var8 < var6; var8++) {
                 short var17 = arg1[var8];
                 var13 = arg2[var8];
-                if (var17 == var4->unknown_4_) {
-                    var14 = var4->unknown_a_0_;
+                if (var17 == var4->firstIngredientId_4_) {
+                    var14 = var4->firstIngredientCount_a_0_;
                     if (var13 % var14 == 0) {
                         var12[0] = var13 / var14;
                     } else {
                         break;
                     }
-                } else if (var17 == var4->unknown_6_) {
-                    var15 = var4->unknown_a_4_;
+                } else if (var17 == var4->secondIngredientId_6_) {
+                    var15 = var4->secondIngredientCount_a_4_;
                     if (var13 % var15 == 0) {
                         var12[1] = var13 / var15;
                     } else {
                         break;
                     }
-                } else if (var17 == var4->unknown_8_) {
-                    var16 = var4->unknown_b_0_;
+                } else if (var17 == var4->thirdIngredientId_8_) {
+                    var16 = var4->thirdIngredientCount_b_0_;
                     if (var13 % var16 == 0) {
                         var12[2] = var13 / var16;
                     } else {

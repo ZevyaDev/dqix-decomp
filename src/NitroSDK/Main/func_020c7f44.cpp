@@ -4,12 +4,12 @@
 
 struct Struct_020c7f44
 {
-    BlockedContextList unknown_0_;
-    BlockedContextList unknown_8_;
-    void** unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
+    BlockedContextList blockedEnqueuers_0_;
+    BlockedContextList blockedDequeuers_8_;
+    void** pEntries_10_;
+    int capacity_14_;
+    int headIndex_18_;
+    int count_1c_;
 };
 
 // USA: func_020c7f44
@@ -18,7 +18,7 @@ extern "C" ARM int func_020c7f44(Struct_020c7f44* arg0, void* arg1, int arg2)
     int var0 = DisableIRQInterrupts();
 
     int var1;
-    if ((var1 = arg0->unknown_14_) <= arg0->unknown_1c_)
+    if ((var1 = arg0->capacity_14_) <= arg0->count_1c_)
     {
         do
         {
@@ -27,15 +27,15 @@ extern "C" ARM int func_020c7f44(Struct_020c7f44* arg0, void* arg1, int arg2)
                 SetIRQInterruptState(var0);
                 return false;
             }
-            BlockCurrentContext(&arg0->unknown_0_);
-        } while ((var1 = arg0->unknown_14_) <= arg0->unknown_1c_);
+            BlockCurrentContext(&arg0->blockedEnqueuers_0_);
+        } while ((var1 = arg0->capacity_14_) <= arg0->count_1c_);
     }
 
-    arg0->unknown_18_ = (arg0->unknown_18_ + var1 - 1) % var1;
-    arg0->unknown_10_[arg0->unknown_18_] = arg1;
-    arg0->unknown_1c_++;
+    arg0->headIndex_18_ = (arg0->headIndex_18_ + var1 - 1) % var1;
+    arg0->pEntries_10_[arg0->headIndex_18_] = arg1;
+    arg0->count_1c_++;
 
-    UnblockContexts(&arg0->unknown_8_);
+    UnblockContexts(&arg0->blockedDequeuers_8_);
 
     SetIRQInterruptState(var0);
     return true;

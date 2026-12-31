@@ -39,35 +39,35 @@ struct Struct_ov003_02175504_2 {
 #else
     unsigned char unknown1_0_[0x848];
 #endif
-    short unknown_848_[12];
+    short itemIds_848_[12];
     unsigned char unknown_860_[0x14];
-    ItemTable_0201099c_10 unknown_874_;
+    ItemTable_0201099c_10 itemTable_874_;
     unsigned char unknown_88c_[0x10];
-    MenuLayout_0207fdcc_2* unknown_89c_;
+    MenuLayout_0207fdcc_2* pMenuLayout_89c_;
     unsigned char unknown_8a0_[0xff8 - 0x8a0];
-    int unknown_ff8_;
+    int pCursorTextId_ff8_;
     unsigned char unknown_ffc_[2];
-    short unknown_ffe_;
+    short windowId_ffe_;
     unsigned char unknown_1000_[0xc];
-    short unknown_100c_;
+    short sellKindCursorTextId_100c_;
     unsigned char unknown_100e_[2];
     short unknown_1010_;
-    short unknown_1012_;
-    short unknown_1014_;
+    short categoryCursorTextId_1012_;
+    short page_1014_;
 };
 
 // USA: func_ov003_02175504
 extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
-    MenuLayout_0207fdcc_2 *var0     = arg0->unknown_89c_;
+    MenuLayout_0207fdcc_2 *var0     = arg0->pMenuLayout_89c_;
     unsigned char var1  = 6;
     unsigned char *var2 = FindMenuLayoutWindow_02081da8(var0, 3);
     if (var2) {
         if (!IsTextWindowReady_0204c7cc(var2)) return;
         short var3 = 7;
-        short var4 = (short) (arg0->unknown_1014_ * 6);
+        short var4 = (short) (arg0->page_1014_ * 6);
         for (unsigned char var5 = 0; var5 < 6; var5++) {
-            Struct_020dee58 *var6 = FindItemData_020dedd0(&arg0->unknown_874_,
-                                                                                arg0->unknown_848_[var4]);
+            Struct_020dee58 *var6 = FindItemData_020dedd0(&arg0->itemTable_874_,
+                                                                                arg0->itemIds_848_[var4]);
             if (var6) {
                 short var7, var8;
                 GetMenuLayoutTextPosition_020809c4(var0, 3, var3, &var7, &var8);
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
         }
         return;
     }
-    if (arg0->unknown_100c_ == 0x77) {
+    if (arg0->sellKindCursorTextId_100c_ == 0x77) {
         Struct_ov003_02175504 *var10 = 0;
         var2                   = FindMenuLayoutWindow_02081da8(var0, 0x15);
         if (var2 && IsTextWindowReady_0204c7cc(var2)) var10 = (Struct_ov003_02175504 *) var2;
@@ -94,15 +94,15 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
             var11     = (short) (var11 << 3) + 3;
             var12     = (short) (var12 << 3) + 3;
 #if defined(jpn)
-            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, data_ov003_0217e34d[(arg0->unknown_1012_ + (var1 - 0x124)) & 0xff], var1);
+            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, data_ov003_0217e34d[(arg0->categoryCursorTextId_1012_ + (var1 - 0x124)) & 0xff], var1);
 #else
-            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, gEquipmentCategoryIconMetatiles_ov003_0217fabd[(arg0->unknown_1012_ + (var1 - 0x124)) & 0xff], var1);
+            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, gEquipmentCategoryIconMetatiles_ov003_0217fabd[(arg0->categoryCursorTextId_1012_ + (var1 - 0x124)) & 0xff], var1);
 #endif
             return;
         }
     }
-    if (arg0->unknown_ff8_ == 0) return;
-    if (arg0->unknown_ffe_ < 0) return;
+    if (arg0->pCursorTextId_ff8_ == 0) return;
+    if (arg0->windowId_ffe_ < 0) return;
     var2 = FindMenuLayoutWindow_02081da8(var0, 0xe);
     if (!var2) return;
     if (!IsTextWindowOpen_0204c7e0(var2)) return;

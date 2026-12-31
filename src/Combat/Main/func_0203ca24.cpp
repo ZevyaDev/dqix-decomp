@@ -30,7 +30,7 @@ struct Struct_0203ca24_3 {
     char unknown_60_[0x94 - 0x60];
     unsigned char unknown_94_;
     char unknown_95_[0x98 - 0x95];
-    int leaderPositionX_98_;
+    int talkerPositionX_98_;
 };
 
 // USA: func_0203ca24
@@ -58,7 +58,7 @@ extern "C" ARM void func_0203ca24(struct Struct_0203ca24_3* arg0, void* arg1) {
     }
 
 pathB:
-    if (arg0->leaderPositionX_98_ > arg0->positionX_4_) {
+    if (arg0->talkerPositionX_98_ > arg0->positionX_4_) {
         memcpy(var0, gTalkDownRightAnimationName_020efd54, 11);
     } else {
         memcpy(var0, gTalkDownLeftAnimationName_020efd60, 11);
