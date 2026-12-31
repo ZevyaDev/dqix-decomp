@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov015_0218bb14 { int pName_0_; int unknown_4_; };
+struct Struct_ov015_0218bb14 { int pName_0_; int pFirstEntry_4_; };
 struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
 
 // USA: func_ov015_0218bb14

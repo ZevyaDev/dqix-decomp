@@ -155,7 +155,7 @@ struct MessageWindow_02021b84 {
 
 struct Struct_0204500c_2 {
     char* unknown_0_;
-    char* unknown_4_;
+    char* pPluralText_4_;
     int unknown_8_;
 };
 

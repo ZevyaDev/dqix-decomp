@@ -11,7 +11,7 @@ struct EffectResource_02057de0 {
 
 struct EffectManager_02057de0_2 {
     struct EffectResource_02057de0* pEffectResources_0_;
-    int unknown_4_;
+    int effectResourceCount_4_;
 };
 
 extern "C" int LoadEffectResource_02057de0(EffectManager_02057de0_2* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize);

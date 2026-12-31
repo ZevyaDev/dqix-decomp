@@ -33,7 +33,7 @@ struct Struct_ov015_02192700_4 {
     struct Struct_ov015_02192700_4* pNext_4_;
 };
 
-struct Struct_ov015_0218bb14 { char* pName_0_; int unknown_4_; };
+struct Struct_ov015_0218bb14 { char* pName_0_; int pFirstEntry_4_; };
 struct Struct_ov015_0218bb14_2 { void* unknown_0_; struct Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
 
 struct Struct_ov015_02192700_5 {

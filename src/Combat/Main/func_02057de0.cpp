@@ -12,7 +12,7 @@ struct EffectResource_02057de0 {
 
 struct EffectManager_02057de0_2 {
     struct EffectResource_02057de0* pEffectResources_0_;
-    int unknown_4_;
+    int effectResourceCount_4_;
 };
 
 // USA: LoadEffectResource_02057de0
@@ -24,5 +24,5 @@ extern "C" ARM int LoadEffectResource_02057de0(EffectManager_02057de0_2* effectM
     EffectResource_02057de0** link = &effectManager->pEffectResources_0_;
     while (*link != NULL) link = &(*link)->pNext_1ec_;
     *link = effect;
-    return effectManager->unknown_4_++;
+    return effectManager->effectResourceCount_4_++;
 }

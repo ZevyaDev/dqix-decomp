@@ -7,7 +7,7 @@ struct Struct_ov031_02290ca0_15 {
 	unsigned char unknown_1_;
 	unsigned char unknown_2_;
 	unsigned char unknown_3_;
-	unsigned short unknown_4_;
+	unsigned short scrollY_4_;
 };
 
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov031_02230330(void) {
 	if (!IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) return 0xe;
 
 	{
-		int var1 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 0x1d);
+		int var1 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
 		int var2 = 0;
 		var0 = data_ov031_02248f60;
 		do {
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_02230330(void) {
 		} while (var2 < 4);
 	}
 	{
-		int var3 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 0x1d);
+		int var3 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
 		int var4 = 0;
 		do {
 			if (var3 == 2) {
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov031_02230330(void) {
 		} while (var4 < 4);
 	}
 	{
-		int var6 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 0x1d);
+		int var6 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
 		int var7 = 0;
 		do {
 			if (var6 == 6) {

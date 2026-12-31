@@ -11,8 +11,8 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
     *(volatile unsigned int*)0x04000444 = 0;
     DrawCharacterModel_ov023_021e5628(var0->pShownModel_7f8_, 0);
     if (var0->flags_d9c_ & 0x200) {
-        var0->unknown_878_.Draw(true);
-        var0->unknown_cd8_.Draw(true);
+        var0->wingsModel_878_.Draw(true);
+        var0->effectModel_cd8_.Draw(true);
     }
     *(volatile unsigned int*)0x04000448 = 1;
 }

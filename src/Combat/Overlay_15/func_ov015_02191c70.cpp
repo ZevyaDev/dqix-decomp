@@ -15,7 +15,7 @@ struct Struct_ov015_02191c70_2 {
     unsigned char unknown_7_;
     Struct_ov015_02191c70_2* pNext_8_;
 };
-struct Struct_ov015_0218bb14 { int pName_0_; Struct_ov015_02191c70_2* unknown_4_; };
+struct Struct_ov015_0218bb14 { int pName_0_; Struct_ov015_02191c70_2* pFirstEntry_4_; };
 struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
 struct Struct_ov015_02191c70_3 {
     char unknown_0_[0x2c];
@@ -58,7 +58,7 @@ extern "C" ARM void LoadViewerPreset_ov015_02191c70(Struct_ov015_02191c70_3* sce
         }
         scene->pFirstModelNode_2c_ = 0;
     }
-    Struct_ov015_02191c70_2* presetEntry = preset->unknown_4_;
+    Struct_ov015_02191c70_2* presetEntry = preset->pFirstEntry_4_;
     int savedMenuPage;
     Struct_ov015_02191c70* newNode;
     Struct_ov015_0218f02c* model = 0;

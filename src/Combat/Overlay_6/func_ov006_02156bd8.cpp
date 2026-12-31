@@ -96,7 +96,7 @@ struct Struct_ov006_02154614 {
     EffectLoader_020dbd9c unknown_12a0_;
     short ingredientId_12b8_;
     signed char itemCategory_12ba_;
-    unsigned char unknown_12bb_;
+    unsigned char ingredientCount_12bb_;
     unsigned char unknown_12bc_;
     unsigned char unknown_12bd_;
 };

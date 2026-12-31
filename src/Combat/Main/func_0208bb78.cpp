@@ -21,7 +21,7 @@ struct QuestDisplay_0208bb78 {
     unsigned short displayFlags_da_;
 };
 typedef void (QuestDisplay_0208bb78::*Type_01ff8b48_6)();
-struct Struct_020e8ce4 { Type_01ff8b48_6 unknown_0_[5]; };
+struct Struct_020e8ce4 { Type_01ff8b48_6 stateHandlers_0_[5]; };
 #if defined(jpn)
 extern Struct_020e8ce4 data_020e8e00;
 #else
@@ -58,9 +58,9 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
 #else
         Struct_020e8ce4 stateHandlers = data_020e8ce4;
 #endif
-        stateHandlers.unknown_0_[4] = gNullMemberFunctionPointer_020e6d5c;
-        if (!stateHandlers.unknown_0_[display->unknown_d4_]) return 1;
-        (display->*stateHandlers.unknown_0_[display->unknown_d4_])();
+        stateHandlers.stateHandlers_0_[4] = gNullMemberFunctionPointer_020e6d5c;
+        if (!stateHandlers.stateHandlers_0_[display->unknown_d4_]) return 1;
+        (display->*stateHandlers.stateHandlers_0_[display->unknown_d4_])();
     }
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);

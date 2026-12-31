@@ -30,7 +30,7 @@ union Struct_020675fc {
 };
 struct Struct_020675fc_2 {
     unsigned char unknown_0_[Enum_020675fc_2456];
-    int unknown_998_;
+    int isOpen_998_;
     unsigned char unknown_99c_[0xe9c];
     int unknown_1838_;
     unsigned char unknown_183c_[Enum_020675fc_288];
@@ -47,7 +47,7 @@ extern unsigned char data_020e7e08[];
 
 // USA: func_020675fc
 extern "C" ARM void func_020675fc(Struct_020675fc_2* arg0) {
-    if (!arg0->unknown_998_) return;
+    if (!arg0->isOpen_998_) return;
     NPC_0203dce4* var0 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1838_);
     if (var0 && arg0->unknown_19b7_) {
         GameResources* var1 = GetGameResources();
