@@ -12,7 +12,7 @@ extern "C" {
 
 struct Struct_ov023_021fa9a4 {
     char unknown_0_[0x1c];
-    int unknown_1c_;
+    int state_1c_;
 };
 
 // USA: func_ov023_021fa9a4
@@ -32,5 +32,5 @@ extern "C" ARM int func_ov023_021fa9a4(struct Struct_ov023_021fa9a4* arg0, void*
         SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
         return 2;
     }
-    return arg0->unknown_1c_;
+    return arg0->state_1c_;
 }

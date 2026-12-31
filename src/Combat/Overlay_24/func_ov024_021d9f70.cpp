@@ -4,7 +4,7 @@
 extern "C" void* GetPartyMemberDataByIndex_ov000_02153710(void*, short);
 extern "C" int GetEnemyLevel_ov000_02159dbc(void*, short);
 
-struct Struct_ov024_021d9f70 { struct Random* unknown_0_; };
+struct Struct_ov024_021d9f70 { struct Random* pBattle_0_; };
 
 // USA: func_ov024_021d9f70
 extern "C" ARM int func_ov024_021d9f70(struct Struct_ov024_021d9f70* arg0, unsigned short arg1, int arg2, int arg3, int arg4, int arg5) {
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov024_021d9f70(struct Struct_ov024_021d9f70* arg0, unsig
 	}
 	float var1;
 	if (var0) {
-		char* var2 = (char*)GetPartyMemberDataByIndex_ov000_02153710(arg0->unknown_0_, (short)arg1);
+		char* var2 = (char*)GetPartyMemberDataByIndex_ov000_02153710(arg0->pBattle_0_, (short)arg1);
 		if (var2 == NULL) {
 			return arg5;
 		}
@@ -27,10 +27,10 @@ extern "C" ARM int func_ov024_021d9f70(struct Struct_ov024_021d9f70* arg0, unsig
 		unsigned short var4 = *(unsigned short*)(var2 + var3 * 2 + 0x16c);
 		var1 = var4;
 	} else {
-		int var5 = GetEnemyLevel_ov000_02159dbc(arg0->unknown_0_, (short)arg1);
+		int var5 = GetEnemyLevel_ov000_02159dbc(arg0->pBattle_0_, (short)arg1);
 		var1 = var5;
 	}
-	struct Random* var6 = arg0->unknown_0_;
+	struct Random* var6 = arg0->pBattle_0_;
 	float var7 = 150.0f + var1 * (var1 / 26.0f);
 	float var8 = NextRandomFloatBetween(var6, -0.1f, 0.1f);
 	float var9 = var7 + var7 * var8;

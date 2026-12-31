@@ -12,7 +12,7 @@ public:
     const char* unknown_10_;
     void* unknown_14_;
     void* unknown_18_;
-    int unknown_1c_;
+    int state_1c_;
 
     virtual void inline_ov023_021fa2f4(void* arg0);
 };
@@ -32,5 +32,5 @@ extern "C" ARM void func_ov023_021fa2f4(Struct_ov023_021fa2f4* arg0, void* arg1)
         data_ov023_021fea0c_dup[3] = gNullMemberFunctionPointer_020e6d5c;
         data_ov023_021fff28 |= 1;
     }
-    arg0->unknown_1c_ = (arg0->*data_ov023_021fea0c[arg0->unknown_1c_])(arg1);
+    arg0->state_1c_ = (arg0->*data_ov023_021fea0c[arg0->state_1c_])(arg1);
 }

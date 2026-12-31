@@ -2,7 +2,7 @@
 #include <GameState/GameState.h>
 #include <Combat/Overlay_0/GetCombatantByID.h>
 
-struct Struct_ov024_021f3a04 { char unknown_0_[0x2c]; short unknown_2c_; };
+struct Struct_ov024_021f3a04 { char unknown_0_[0x2c]; short coveringCombatantIndex_2c_; };
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int, int);
 extern "C" float GetHPRatio_ov024_021db358(GameObject*);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int, short*, int, int);
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov024_021f3a04(int* arg0, int arg1, void*, int* arg3, sh
         GameObject* var7 = GetCombatantByID(*arg0, var1[var6]);
         if (!var7) continue;
         if (GetHPRatio_ov024_021db358(var7) >= 0.5f) continue;
-        if (((Struct_ov024_021f3a04*)var7->currentStats_)->unknown_2c_ > 0) continue;
+        if (((Struct_ov024_021f3a04*)var7->currentStats_)->coveringCombatantIndex_2c_ > 0) continue;
         int var8 = *arg3;
         *arg3 = var8 + 1;
         arg4[var8] = var1[var6];

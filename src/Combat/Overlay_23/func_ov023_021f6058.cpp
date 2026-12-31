@@ -14,7 +14,7 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 extern int gDownloadScriptOpcodes_ov023_021fe34c;
 
-struct Struct_ov023_021fff08_13 { char unknown_0_[0x8]; char* unknown_8_; char* pDqvcBlock_c_; };
+struct Struct_ov023_021fff08_13 { char unknown_0_[0x8]; char* pWifiSaveBlock_8_; char* pDqvcBlock_c_; };
 extern struct Struct_ov023_021fff08_13 data_ov023_021fff08;
 
 struct Struct_ov023_021f6058 {
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned c
     Struct_ov023_021f6058* var5 = (Struct_ov023_021f6058*)(var4 + Enum_ov023_021f6058_24172);
     arg0 = (unsigned char*)var4 + Enum_ov023_021f6058_25472;
     data_ov023_021fff08.pDqvcBlock_c_ = (char*)var5;
-    data_ov023_021fff08.unknown_8_ = (char*)arg0;
+    data_ov023_021fff08.pWifiSaveBlock_8_ = (char*)arg0;
     var5->unknown_10c_0_ &= ~0x240;
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
     ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);

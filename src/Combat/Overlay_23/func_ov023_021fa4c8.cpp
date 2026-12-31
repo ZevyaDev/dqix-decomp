@@ -10,7 +10,7 @@ extern "C" void LoadMenuObjectStringList_ov023_021fa644(void* object, void* menu
 
 struct Struct_ov023_021fa4c8 {
     char unknown_0_[0x1c];
-    int unknown_1c_;
+    int state_1c_;
 };
 
 // USA: func_ov023_021fa4c8
@@ -30,5 +30,5 @@ extern "C" ARM int func_ov023_021fa4c8(struct Struct_ov023_021fa4c8* arg0, void*
         SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
         return 2;
     }
-    return arg0->unknown_1c_;
+    return arg0->state_1c_;
 }

@@ -15,12 +15,12 @@ extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int ar
 #endif
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 
-struct Struct_ov025_021e5e1c { char unknown_0_[8]; void* unknown_8_; };
+struct Struct_ov025_021e5e1c { char unknown_0_[8]; void* pText_8_; };
 
 // USA: func_ov025_021e5e1c
 extern "C" ARM void func_ov025_021e5e1c(struct Struct_ov025_021e5e1c* arg0) {
     int var0 = GetMessageWindow_020421a0();
-    void* var1 = arg0->unknown_8_;
+    void* var1 = arg0->pText_8_;
 #if defined(jpn)
     StartMessage_0204500c((void*)var0, var1, 0);
 #else

@@ -20,7 +20,7 @@ struct Struct_ov024_021f1330_2 {
 	signed int unknown_1_4_ : 3;
 	signed int unknown_1_7_ : 3;
 	signed int unknown_2_2_ : 3;
-	signed int unknown_2_5_ : 3;
+	signed int breathResistanceBuff_2_5_ : 3;
 };
 
 // USA: func_ov024_021f1330
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov024_021f1330(int* arg0, int arg1, int arg2, int* arg3,
 		GameObject* var4 = GetCombatantByID(*arg0, var1.unknown_0_[var3]);
 		if (!var4) continue;
 		struct Struct_ov024_021f1330_2* var5 = (struct Struct_ov024_021f1330_2*)((char*)var4->currentStats_ + 0x58);
-		if (var5->unknown_2_5_ >= 2) continue;
+		if (var5->breathResistanceBuff_2_5_ >= 2) continue;
 		int var6 = *arg3;
 		*arg3 = var6 + 1;
 		arg4[var6] = var1.unknown_0_[var3];

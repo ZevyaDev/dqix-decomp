@@ -7,7 +7,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" int IsReverseCycleOnFewMembers_ov024_021ede2c(int* targetSelector);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
-struct Struct_ov024_021f4294 { char unknown_0_[0x47]; unsigned char unknown_47_; };
+struct Struct_ov024_021f4294 { char unknown_0_[0x47]; unsigned char sleepSusceptibility_47_; };
 
 extern unsigned short gInitialPartyCombatantIndices_ov024_021fec44;
 
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov024_021f4294(int* arg0, int arg1, int arg2, int* arg3,
 		GameObject* var7 = GetCombatantByID(*arg0, var0[var6]);
 		if (!var7) continue;
 		if (IsAsleep_020882f8((unsigned char*)var7->currentStats_)) continue;
-		int var8 = ((struct Struct_ov024_021f4294*)var7->currentStats_)->unknown_47_;
+		int var8 = ((struct Struct_ov024_021f4294*)var7->currentStats_)->sleepSusceptibility_47_;
 		if (var8 <= 0) continue;
 		int var9 = *arg3;
 		*arg3 = var9 + 1;

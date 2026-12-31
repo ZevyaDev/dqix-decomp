@@ -3,7 +3,7 @@
 struct Struct_ov024_021e6060_2 {
     char unknown_0_[0x2c];
     unsigned int unknown_2c_0_ : 10;
-    unsigned int unknown_2d_2_ : 4;
+    unsigned int afterEffectType_2d_2_ : 4;
     unsigned int unknown_2d_6_ : 18;
 };
 
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov024_021e6060(Struct_ov024_021e6060* arg0, int arg1, S
         gActionAfterEffectMethods_ov024_021ff3f8[7] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_02200144[1] |= 1;
     }
-    if (arg2->unknown_2d_2_ >= 0xb) return;
-    if (gActionAfterEffectMethods_ov024_021ff3f8[arg2->unknown_2d_2_] == 0) return;
-    (arg0->*gActionAfterEffectMethods_ov024_021ff3f8[arg2->unknown_2d_2_])(arg1, arg2, arg3);
+    if (arg2->afterEffectType_2d_2_ >= 0xb) return;
+    if (gActionAfterEffectMethods_ov024_021ff3f8[arg2->afterEffectType_2d_2_] == 0) return;
+    (arg0->*gActionAfterEffectMethods_ov024_021ff3f8[arg2->afterEffectType_2d_2_])(arg1, arg2, arg3);
 }
