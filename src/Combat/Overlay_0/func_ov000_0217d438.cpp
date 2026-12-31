@@ -56,7 +56,7 @@ extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void* battleUI);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
+extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* gameObject);
 extern "C" void SetPanelTacticOrStatusText_ov000_02170ffc(void* panel);
 extern "C" int RefreshBattleTacticsMemberMenuText_ov000_02177798(void* battleUI);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();

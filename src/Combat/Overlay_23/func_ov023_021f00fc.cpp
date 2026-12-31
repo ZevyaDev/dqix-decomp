@@ -67,7 +67,7 @@ extern "C" Struct_ov023_021f00fc_2* FindBattleEndMemberRecord_ov023_021f0360(voi
 extern "C" unsigned int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
 extern "C" void func_ov017_021cd4c8(unsigned short, unsigned short, signed char);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
+extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);

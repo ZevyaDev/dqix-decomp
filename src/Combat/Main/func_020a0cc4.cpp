@@ -13,7 +13,7 @@ struct NitroHandle;
 NitroHandle* NitroHandle_FindBySignature(const char* sig, int a);
 void NitroHandle_ReleaseFileTables(NitroHandle* h);
 
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 struct Struct_020a0cc4;
 

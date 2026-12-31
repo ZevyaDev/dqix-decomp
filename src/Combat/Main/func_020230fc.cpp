@@ -22,7 +22,7 @@ struct Canvas_020200c0_4 {
 };
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsigned int rectCount, short* rectXs, short* rectYs, short* rectWidths, short* rectHeights);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);

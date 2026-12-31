@@ -27,8 +27,8 @@ struct Struct_ov031_02210bec {
 };
 
 extern Struct_ov031_02210bec* gDataTransferConnection_ov031_0224e588;
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
 extern "C" int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* message);
 extern "C" int ReceiveDataTransferMessage_ov031_022104e4(unsigned char* buffer);

@@ -29,7 +29,7 @@ struct Struct_0203bdf4 {
 #endif
 
 extern Struct_0203bdf4* gSpriteTextManager_02105244;
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_02042764(const unsigned char* arg0, char* arg1, int arg2);
 
 #if defined(jpn)

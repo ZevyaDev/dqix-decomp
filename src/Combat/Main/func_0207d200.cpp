@@ -20,7 +20,7 @@ extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId,
 
 extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 extern AllocatorUnion gMainHeap_02114e20;
 

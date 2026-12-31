@@ -140,7 +140,7 @@ extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
 extern "C" int func_020e12ec(char* arg0, const char* arg1);
 #endif
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void SetItemInfoPanelShown_ov023_021dcd90(Struct_ov006_02154614_2* panel, unsigned char isShown);

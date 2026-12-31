@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_02010088;
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 struct ActionEffectList_ov024_021f6a1c;

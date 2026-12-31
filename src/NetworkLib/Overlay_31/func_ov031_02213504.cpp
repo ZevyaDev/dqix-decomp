@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM void func_ov031_02215778(int arg0, void* arg1);
 extern "C" void* GetAccessPointSSID_ov031_0220f084(int outSSIDLength);

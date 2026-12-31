@@ -17,7 +17,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex);
 extern "C" short CountUsedEquipmentBagSlots_0207c638(void* bag, unsigned int category);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 struct PartyMemberData_0207d300;
 extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberData);
 struct ItemBag_020a0b8c;

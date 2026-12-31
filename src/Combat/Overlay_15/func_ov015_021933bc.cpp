@@ -48,7 +48,7 @@ struct Struct_ov015_02190acc
 };
 
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218c03c_2* model);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void FreeViewerMenuTables_ov015_0218b828(Struct_02000c9c_53* menuTables);
 
 extern AllocatorUnion gMainHeap_02114e20;

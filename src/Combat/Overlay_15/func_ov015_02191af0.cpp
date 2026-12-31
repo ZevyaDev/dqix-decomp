@@ -12,7 +12,7 @@
 
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov015_02191af0 { void* pModel_0_; Struct_ov015_02191af0* pNext_4_; };

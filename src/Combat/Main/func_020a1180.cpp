@@ -18,7 +18,7 @@ struct Struct_020a1180 {
 };
 extern "C" void ClearAccoladeEntry_020a1380(struct Struct_020a1180* entry);
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_020a1180_2;
 struct Struct_020a1568;

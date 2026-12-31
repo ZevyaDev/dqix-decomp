@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov031_02211484(int arg0, unsigned int arg1);
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
 extern "C" void* QueueDataTransferRequest_ov031_0220f518(void* request);
 
 struct Struct_ov031_02211310 {

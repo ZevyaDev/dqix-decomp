@@ -51,7 +51,7 @@ extern "C" char **FindActionData_02079e2c(ActionTables_02108e10 *actionTables, i
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" void func_020474a8(void *arg0, int arg1, char *arg2, char *arg3);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_020d2ff0(const char *arg0);
+extern "C" int func_020d2ff0(const char *string);
 
 extern "C" char data_ov002_0216da6e[];
 extern "C" char data_ov002_0216da84[];

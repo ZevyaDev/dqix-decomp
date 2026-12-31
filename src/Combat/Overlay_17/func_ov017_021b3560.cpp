@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_020534ac;
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 struct Struct_02082828_2;
 extern "C" void InitPartyMemberEquipmentItems_02083508(struct Struct_02082828_2* memberData);
 extern "C" int LoadItemsByIds_020deef4(int items, int fileData, int fileSize, short* itemIds, short itemIdCount);

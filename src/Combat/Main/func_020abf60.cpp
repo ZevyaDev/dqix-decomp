@@ -18,7 +18,7 @@ enum { Enum_020abf60_30192 = 0x75f0 };
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
+extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 struct Struct_02097430_2;
 struct Struct_02097430 {

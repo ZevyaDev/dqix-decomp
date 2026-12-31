@@ -4,7 +4,7 @@
 #define func_0200b454 func_0200b318
 #endif
 
-extern "C" ARM double func_0200b454(double arg0);
+extern "C" ARM double func_0200b454(double x);
 extern "C" ARM double GetAbsoluteValue_02008f3c(double value);
 extern "C" ARM double ScaleByPowerOfTwo_0200aae4(double value, int powerOfTwo);
 

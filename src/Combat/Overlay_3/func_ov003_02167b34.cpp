@@ -41,7 +41,7 @@ struct Struct_ov003_02167b34_3 {
     signed char memberIndex_76_;
 };
 
-extern "C" void* func_02053c6c(unsigned char* arg0);
+extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void FillMemberInfoPanelProfile_ov003_02167e28(Struct_ov003_02167b34_3* memberInfoPanel, BaseCombatStats* name, int gender, unsigned char vocation, int revocationCount, int level, int experience);
 extern "C" void FillMemberInfoPanelSkills_ov003_02167fa4(Struct_ov003_02167b34_3* memberInfoPanel, int vocation, unsigned char* skillPoints);

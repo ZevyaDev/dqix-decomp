@@ -56,7 +56,7 @@ extern "C" void PushScriptFloat_ov017_021d4ad8(Struct_ov017_021d4e38_2* scriptVM
 
 extern "C" void ExitProgram_0200159c(int arg0) __attribute__((noreturn));
 extern "C" void FlushStream_02001878(void* stream);
-extern "C" float _d2f(double arg0);
+extern "C" float _d2f(double v);
 extern "C" double ComputeSine_02009424(double angle);
 extern "C" double ComputeCosine_02008dcc(double angle);
 extern int data_020eec2c;

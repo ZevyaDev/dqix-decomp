@@ -31,7 +31,7 @@ extern "C" void ResetJoinLock_020e358c(struct Struct_020e358c* joinLock);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void GetPartyMemberObjectIndices_02010890(GameState* gameState, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, char* name);
 extern "C" void ClearRecentBattleIds_ov017_021972cc(char* gameResources);
 extern "C" void ClearJoiningPlayerMask_ov017_02195520(void* gameResources);

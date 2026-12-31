@@ -16,7 +16,7 @@ struct Struct_ov000_02170ffc_2 {
 };
 
 struct Struct_0201099c_3;
-extern "C" struct Struct_ov000_02170ffc_2* func_02053c6c(unsigned char* arg0);
+extern "C" struct Struct_ov000_02170ffc_2* func_02053c6c(unsigned char* gameObject);
 
 struct Struct_0203c108_3 {
     char unknown_0_[0x14];

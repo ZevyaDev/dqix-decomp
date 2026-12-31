@@ -17,7 +17,7 @@ struct Struct_0201c3a4 { int unknown_0_; void* unknown_4_; };
 
 struct Struct_0201d530 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_020a825c { unsigned int unknown_0_[4]; };
 struct Struct_020a7f88_2 {

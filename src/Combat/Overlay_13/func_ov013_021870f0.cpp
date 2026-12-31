@@ -23,7 +23,7 @@ struct PacEntry_02020aec;
 extern "C" void LoadStringList_020728ac(void* stringList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize, int, int, int);
 struct Struct_0208df10;
 extern "C" void ClearSkillEntryList_0208df10(Struct_0208df10* skillEntries);
-extern "C" void* func_02053c6c(unsigned char* arg0);
+extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" signed char GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 struct Struct_0208df20;
 extern "C" void LoadSkillEntryList_0208df20(Struct_0208df20* skillEntries, void* allocator, int skillNameFile, int skillNameFileSize, int skills, void* skillCount);

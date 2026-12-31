@@ -13,7 +13,7 @@
 
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void GetExistingPartyOrder_020dc4d0(signed char* outPartyOrder, signed char* outCount);
 

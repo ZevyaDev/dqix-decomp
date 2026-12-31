@@ -4,7 +4,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" int func_020420e8(char* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern char gXOffsetTagFormat_020efe91;

@@ -7,7 +7,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 struct Struct_02052e2c;
 extern "C" short* GetAppearance_02052e2c(Struct_02052e2c* gameObject);
 struct ItemData_02015ef4_4 {

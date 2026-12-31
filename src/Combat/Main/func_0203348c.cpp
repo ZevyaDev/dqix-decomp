@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Graphics/Vector.h"
 
-extern "C" float _fflt(int arg0);
+extern "C" float _fflt(int v);
 
 struct Struct_0203348c {
     char unknown_0_[0x24];

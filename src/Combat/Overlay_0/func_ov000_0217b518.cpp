@@ -73,7 +73,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8*
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
+extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
 extern "C" void ChoosePanelSpell_ov000_02171458(Struct_ov000_0217b518_3* panel);
 extern "C" void ClosePanelMenuWindow_ov000_0217629c(Struct_ov000_0217b518_3* panel);

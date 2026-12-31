@@ -14,7 +14,7 @@ struct Struct_ov015_02190d7c;
 extern "C" void PushViewerMenuPage_ov015_021931b4(struct Struct_ov015_02190d7c* scene, int menuPage);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 struct Struct_ov015_02190d7c_2;
 extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* scene);

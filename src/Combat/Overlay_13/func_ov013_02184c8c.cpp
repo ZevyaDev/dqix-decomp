@@ -12,7 +12,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 
 // USA: ApplySkillPointAllocation_ov013_02184c8c
 extern "C" ARM void ApplySkillPointAllocation_ov013_02184c8c(unsigned char* allocationWindows, unsigned char* member) {

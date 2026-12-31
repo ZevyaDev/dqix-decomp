@@ -7,7 +7,7 @@
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 struct GameState;
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void ClearSpellTable_0209a804(int* table);
 struct SpellTable_0201099c_18 { void* unknown_0_; };
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18* table, void* block);

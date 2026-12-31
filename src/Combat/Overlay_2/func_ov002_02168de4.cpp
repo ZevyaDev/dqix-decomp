@@ -29,7 +29,7 @@ extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberInde
 extern "C" void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short *learnedSkillEntryIds, int learnedSkillEntryCount);
 extern "C" void ResetStringList_020727d8(StringList_020727d8 *stringList);
 extern "C" void func_02073864(void *arg0, void *arg1, const char *arg2, short *arg3, unsigned short arg4, unsigned char arg5);
-extern "C" void *func_02053c6c(unsigned char *arg0);
+extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);
 extern "C" void SetSkillEntriesPanelSkill_ov013_0218782c(void *panel, signed char memberIndex, unsigned char skillRow);
 extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void *panel);

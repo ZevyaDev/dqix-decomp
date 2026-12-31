@@ -11,7 +11,7 @@ enum { Enum_ov003_021580d8_512 = 0x118 };
 enum { Enum_ov003_021580d8_512 = 0x200 };
 #endif
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern char gStringFormat_ov003_0217fce0;
 
 struct Struct_ov003_021580d8 {

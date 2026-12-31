@@ -17,7 +17,7 @@ struct Struct_ov031_02215528 {
 	unsigned int unknown_4_;
 };
 
-extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
+extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM unsigned int ReadIPAddress_ov031_022155e8(unsigned char* ipAddress);
 extern "C" ARM unsigned int func_ov031_0221563c(int arg0);

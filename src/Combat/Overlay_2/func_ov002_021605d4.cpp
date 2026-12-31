@@ -14,7 +14,7 @@ struct TextBuffer_ov002_0215b8c8 {
 struct MessageWindow_020465c0;
 
 extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
-extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
+extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void __clear(void *arg0, unsigned long arg1);
 extern "C" void AppendCenteredText_ov002_0215b8c8(TextBuffer_ov002_0215b8c8 *textBuffer, const char *text, int font);
 extern "C" void func_02041fac(char *arg0, int arg1, int arg2);

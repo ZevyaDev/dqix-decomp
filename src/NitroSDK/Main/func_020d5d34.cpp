@@ -32,7 +32,7 @@ struct WirelessRecordShare_020d5d34
 };
 
 extern "C" int CheckWirelessState_020d424c(int stateCount, ...);
-extern "C" void func_020ca458(unsigned long arg0, void* arg1, unsigned long arg2);
+extern "C" void func_020ca458(unsigned long value, void* dst, unsigned long size);
 extern "C" int SetWirelessReceiveCallback_020d4770(unsigned short receiverIndex, Type_020d42e0 callback, void* callbackData);
 extern "C" int func_020d59bc(Type_020d42e0 arg0, void* arg1, const unsigned short* arg2,
                              unsigned short arg3, unsigned short arg4, unsigned short arg5,

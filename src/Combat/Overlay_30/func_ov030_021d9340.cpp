@@ -16,7 +16,7 @@ struct Struct_02054280;
 extern "C" void ResetPartyMemberSlot_02054280(Struct_02054280*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void func_02020554(void* arg0);
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedMemset(void* dst, int value, unsigned int length);
 struct BGLayer_02020cb8;
 extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char* gameResources);
 struct Struct_02046958;

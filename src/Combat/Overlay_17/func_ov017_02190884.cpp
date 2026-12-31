@@ -54,7 +54,7 @@ struct Struct_ov017_021d61dc {
 };
 
 extern "C" GlobalFlags_02012de8* func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
+extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" void GetLeaderGroupOfMember_020dc548(signed char memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" LocalWireless_0202c1a4* func_0202ae18();

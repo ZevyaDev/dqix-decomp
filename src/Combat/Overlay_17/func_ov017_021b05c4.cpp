@@ -29,7 +29,7 @@ struct Struct_ov017_021b05c4 {
 };
 
 extern "C" void SendReturnZone_ov017_021d0d58(void);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0202ae24(void);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 extern "C" void* SendPartyMemberDetails_ov017_021b0fe0(int memberIndex, int arg1);

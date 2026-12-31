@@ -73,9 +73,9 @@ struct Struct_ov000_021759f4 {
     unsigned char unknown_eb4_;
 };
 
-extern "C" struct BattleSetup_020a36a8* func_ov017_021b8478(void* arg0);
+extern "C" struct BattleSetup_020a36a8* func_ov017_021b8478(void* battleManager);
 extern "C" int IsProtagonistBattleOwner_020a36a8(struct BattleSetup_020a36a8* battleSetup);
-extern "C" struct Struct_ov000_021759f4* func_ov017_021b8468(void* arg0);
+extern "C" struct Struct_ov000_021759f4* func_ov017_021b8468(void* battleManager);
 extern "C" struct Struct_ov000_021643d4_8* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void func_ov017_021c9cd8(unsigned char arg0);

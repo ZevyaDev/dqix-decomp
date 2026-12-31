@@ -48,7 +48,7 @@ extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_021
 extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(Struct_ov009_021863d0* characterModel);
 extern "C" void func_ov009_02188bf8(unsigned char*, int, short*, short*);
 extern "C" void SetCharacterModelScale_ov023_021e5e68(Struct_ov009_021863d0* characterModel, int widthScale, int heightScale);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 
 // USA: ShowNextCompanionModel_ov009_02188454
 extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_2* menu) {

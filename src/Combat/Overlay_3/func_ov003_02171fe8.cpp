@@ -9,12 +9,12 @@
 
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void func_ov003_02170a7c(char *arg0, char *arg1);
-extern "C" void func_020426bc(const char *arg0, char *arg1, int arg2);
+extern "C" void func_020426bc(const char *text, char *outGlyphIndices, int font);
 extern "C" void *GetZone3D_02012fe4(void);
 extern "C" int func_ov003_021725a4(void *arg0, void *arg1);
 
 struct Struct_02000c9c_8;
-extern "C" int func_0200fb08(Struct_02000c9c_8 *arg0);
+extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
 extern "C" int func_0209890c(void *arg0, void *arg1);
 #if defined(jpn)
 extern "C" void *func_0202ae18(void);

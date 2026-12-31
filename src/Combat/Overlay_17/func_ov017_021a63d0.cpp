@@ -32,7 +32,7 @@ extern "C" void AllocateBGLayerStagingMemory_ov017_021a5ad0(struct Struct_ov017_
 extern "C" void FreeBGLayerStagingMemory_ov017_021a5b08(struct Struct_ov017_021a5ad0* bgLayers, int layerCount);
 
 struct Struct_02000c9c_8;
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
 
 struct TextWindowManager_0205d1e0;
 struct TextWindowManager_0205d228;

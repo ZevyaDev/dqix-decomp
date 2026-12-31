@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void Mat4x3_WriteIdentity(void* arg0);
+extern "C" void Mat4x3_WriteIdentity(void* mtx);
 
 struct Struct_02056b48 {
     unsigned char unknown_0_[0x04];

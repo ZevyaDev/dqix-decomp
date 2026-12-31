@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern char gStringFormat_ov002_0216d2fc[];
 
 // USA: SetAccoladeEntryName_ov002_02168d10

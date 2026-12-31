@@ -2,8 +2,8 @@
 
 #include "Combat/DistanceSort.h"
 
-extern "C" int _fls(int arg0, int arg1);
-extern "C" int _fgr(int arg0, int arg1);
+extern "C" int _fls(int a, int b);
+extern "C" int _fgr(int a, int b);
 
 // USA: SortParticlesByDistance_02056c3c
 extern "C" ARM void SortParticlesByDistance_02056c3c(void* emitter, struct Struct_02056c3c* distanceEntries, const int first, const int last) {

@@ -9,7 +9,7 @@
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 
 extern "C" void* GetEffectManager_02057924();
