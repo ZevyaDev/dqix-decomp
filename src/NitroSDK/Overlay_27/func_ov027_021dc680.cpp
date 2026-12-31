@@ -30,18 +30,18 @@ struct Struct_ov027_021dc680_3 {
 	unsigned char unknown_1a_[0x500 - 0x1a];
 	unsigned short unknown_500_;
 	unsigned short unknown_502_;
-	unsigned char* unknown_504_;
+	unsigned char* pReceiveBuffer_504_;
 	unsigned char unknown_508_[4];
 	unsigned char unknown_50c_;
 	unsigned char unknown_50d_;
 	unsigned char unknown_50e_[0x518 - 0x50e];
-	unsigned short unknown_518_;
-	unsigned short unknown_51a_;
+	unsigned short sendBufferSize_518_;
+	unsigned short receiveBufferSize_51a_;
 	unsigned char unknown_51c_[0x52c - 0x51c];
 	unsigned short unknown_52c_;
 	unsigned char unknown_52e_[2];
 	unsigned short unknown_530_[4];
-	unsigned short unknown_538_[16];
+	unsigned short gameName_538_[16];
 	unsigned char unknown_558_[0x1e00 - 0x558];
 };
 
@@ -79,7 +79,7 @@ static inline void inline_ov027_021dc680(Struct_ov027_021dc680_3* arg0, const St
 		}
 	}
 	{
-		unsigned short* var2 = arg0->unknown_538_;
+		unsigned short* var2 = arg0->gameName_538_;
 		for (var0 = 0; var0 < 16; var0++) {
 			unsigned short var3 = *gameName;
 			if (var3 == 0) break;
@@ -128,10 +128,10 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	}
 	var0->unknown_500_ = 0x100;
 	var0->unknown_502_ = 8;
-	var0->unknown_518_ = 0;
-	var0->unknown_51a_ = 0;
+	var0->sendBufferSize_518_ = 0;
+	var0->receiveBufferSize_51a_ = 0;
 	var0->unknown_52c_ = 1;
-	var0->unknown_504_ = var1->unknown_400_;
+	var0->pReceiveBuffer_504_ = var1->unknown_400_;
 	var0->unknown_e_ = 0;
 	var0->unknown_12_ = 0;
 	var0->unknown_16_ = 1;

@@ -20,12 +20,12 @@ public:
     void* unknown_14_;
     void* unknown_18_;
     int unknown_1c_;
-    Struct_02000c9c_75 unknown_20_[2];
-    int unknown_1860_;
+    Struct_02000c9c_75 characterModels_20_[2];
+    int savedFieldOfView_1860_;
     unsigned char unknown_1864_0_ : 1;
     unsigned char unknown_1864_1_ : 1;
     unsigned char unknown_1864_2_ : 1;
-    unsigned char unknown_1864_3_ : 1;
+    unsigned char isModelSwapPending_1864_3_ : 1;
     void (**unknown_1868_)(void* script);
     void (**unknown_186c_)(void* script);
 
@@ -132,8 +132,8 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     arg0->unknown_a_ = 0;
     arg0->unknown_10_ = NULL;
     arg0->unknown_1864_0_ = 0;
-    arg0->unknown_1860_ = 0;
-    arg0->unknown_1864_3_ = 0;
+    arg0->savedFieldOfView_1860_ = 0;
+    arg0->isModelSwapPending_1864_3_ = 0;
     arg0->unknown_1864_1_ = 0;
     arg0->unknown_1864_2_ = 0;
     arg0->unknown_1868_ = NULL;
@@ -151,23 +151,23 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     ((TextureArena*)((TextureVRAMArea_0203d028*)var3))->Reset();
     ((TextureArena*)(var3))->Restore();
     for (int var4 = 0; var4 < 2; var4++) {
-        InitCharacterModel_ov023_021e4e8c(&arg0->unknown_20_[var4]);
-        CreateCharacterModelAllocators_ov023_021e4f64(&arg0->unknown_20_[var4], &var1->unknown_4_);
-        InitCharacterModelTextureArenas_ov023_021e4fd8(&arg0->unknown_20_[var4]);
-        SetCharacterModelItemTable_ov023_021e6198(&arg0->unknown_20_[var4], var2);
-        SetCharacterModelFemaleStandDisabled_ov023_021e6150(&arg0->unknown_20_[var4], 1);
+        InitCharacterModel_ov023_021e4e8c(&arg0->characterModels_20_[var4]);
+        CreateCharacterModelAllocators_ov023_021e4f64(&arg0->characterModels_20_[var4], &var1->unknown_4_);
+        InitCharacterModelTextureArenas_ov023_021e4fd8(&arg0->characterModels_20_[var4]);
+        SetCharacterModelItemTable_ov023_021e6198(&arg0->characterModels_20_[var4], var2);
+        SetCharacterModelFemaleStandDisabled_ov023_021e6150(&arg0->characterModels_20_[var4], 1);
     }
     ((TextureArena*)(var3))->Save();
 
-    SetCharacterModelFacing_ov023_021e60e0(&arg0->unknown_20_[0], 0x1eb);
-    SetCharacterModelFacing_ov023_021e60e0(&arg0->unknown_20_[1], 0x1eb);
+    SetCharacterModelFacing_ov023_021e60e0(&arg0->characterModels_20_[0], 0x1eb);
+    SetCharacterModelFacing_ov023_021e60e0(&arg0->characterModels_20_[1], 0x1eb);
     if (arg5 >= 0)
         func_ov023_021fc71c(arg0, arg5, 0);
 
     char* var5 = GetFollowCamera_020100f8((char*)GameState::GetInstance());
     SetCameraEye_0202e5c0((Camera_0202e5c0*)var5, 0xb666, 0xb800, 0x42ccc);
     SetCameraTarget_0202e5c8((unsigned char*)var5, 0xb666, 0xb800, 0);
-    arg0->unknown_1860_ = GetCameraFieldOfView_0202e9ec(var5);
+    arg0->savedFieldOfView_1860_ = GetCameraFieldOfView_0202e9ec(var5);
     SetCameraFieldOfView_0202e9a4((Struct_0202df68*)var5, 0xf000);
     DisableCameraFollow_020a27a0(var5);
     return 1;

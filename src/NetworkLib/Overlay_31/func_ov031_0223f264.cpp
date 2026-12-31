@@ -21,13 +21,13 @@ extern "C" ARM int GetBase64TextLength_ov031_0223e438(int sourceLength);
 
 struct Struct_ov031_0223f264 {
 	unsigned char unknown_0_[4];
-	int unknown_4_;
+	int requestKind_4_;
 	unsigned char unknown_8_[8];
-	void* unknown_10_;
-	int unknown_14_;
-	void* unknown_18_;
-	void* unknown_1c_;
-	void* unknown_20_;
+	void* pEntries_10_;
+	int entryCount_14_;
+	void* pResponseBuffer_18_;
+	void* pEncodedOffset_1c_;
+	void* pEncodedEntryCount_20_;
 };
 
 // USA: func_ov031_0223f264
@@ -80,12 +80,12 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 	if (!AddHTTPFormField_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {
 		goto fail;
 	}
-	var9->unknown_4_ = 2;
-	var9->unknown_10_ = arg0;
-	var9->unknown_1c_ = var4;
-	var9->unknown_20_ = var7;
-	var9->unknown_14_ = arg2;
-	var9->unknown_18_ = var2;
+	var9->requestKind_4_ = 2;
+	var9->pEntries_10_ = arg0;
+	var9->pEncodedOffset_1c_ = var4;
+	var9->pEncodedEntryCount_20_ = var7;
+	var9->entryCount_14_ = arg2;
+	var9->pResponseBuffer_18_ = var2;
 	if (StartDownloadRequest_ov031_0223f188(var9, var10)) {
 		return (void*)1;
 	}

@@ -66,12 +66,12 @@ struct Struct_020d5684
 
 struct Struct_020d5684_2
 {
-    unsigned short unknown_0_;
+    unsigned short command_0_;
     unsigned short unknown_2_;
-    unsigned long* unknown_4_;
-    unsigned long unknown_8_;
-    unsigned long* unknown_c_;
-    unsigned long unknown_10_;
+    unsigned long* pReceiveBuffer_4_;
+    unsigned long receiveBufferHalfSize_8_;
+    unsigned long* pSendBuffer_c_;
+    unsigned long sendBufferSize_10_;
     Struct_020d5684_3 unknown_14_;
     Struct_020d5684 unknown_30_;
 };
@@ -118,11 +118,11 @@ extern "C" ARM int func_020d5684(Type_020d42e0 arg0, unsigned short* arg1, unsig
     {
         Struct_020d5684_2 var3;
         func_020ca3ec(0, &var3, sizeof(Struct_020d5684_2));
-        var3.unknown_0_ = 0xe;
-        var3.unknown_4_ = (unsigned long*)arg1;
-        var3.unknown_8_ = arg2 / 2;
-        var3.unknown_c_ = (unsigned long*)arg3;
-        var3.unknown_10_ = arg4;
+        var3.command_0_ = 0xe;
+        var3.pReceiveBuffer_4_ = (unsigned long*)arg1;
+        var3.receiveBufferHalfSize_8_ = arg2 / 2;
+        var3.pSendBuffer_c_ = (unsigned long*)arg3;
+        var3.sendBufferSize_10_ = arg4;
         func_020ca3ec(0, &var3.unknown_14_, sizeof(Struct_020d5684_3));
         func_020ca408(arg5, &var3.unknown_30_, sizeof(Struct_020d5684));
         var0 = SendWirelessRequest_020d4168(&var3, sizeof(Struct_020d5684_2));

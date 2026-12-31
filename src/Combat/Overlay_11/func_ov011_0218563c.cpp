@@ -8,11 +8,11 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_0218563c_2 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    int unknown_10_;
-    int unknown_14_;
-    ScriptValue_ov011_02184c30 unknown_18_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    int fileNameType_10_;
+    int pFileName_14_;
+    ScriptValue_ov011_02184c30 genderMode_18_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -45,10 +45,10 @@ struct Struct_ov011_0218563c {
 
 // USA: func_ov011_0218563c
 extern "C" ARM int func_ov011_0218563c(struct Struct_ov011_0218563c_2* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
+    int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2;
-    if (arg0->unknown_10_ == 2) var2 = arg0->unknown_14_;
+    if (arg0->fileNameType_10_ == 2) var2 = arg0->pFileName_14_;
     else var2 = 0;
     if (var2 == 0) return 0;
 
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov011_0218563c(struct Struct_ov011_0218563c_2* arg0) {
     void* var4 = func_ov011_021845f8(var3, var1);
     if (var4 == 0) return 0;
 
-    int var5 = func_ov011_02184c30(&arg0->unknown_18_);
+    int var5 = func_ov011_02184c30(&arg0->genderMode_18_);
 
     ((SafeAllocator*)((char*)var4 + 4))->GetSizeWithLargestBlockRemoved();
     void* var6 = ((SafeAllocator*)((char*)var4 + 4))->Allocate(sizeof(Struct_ov011_0218563c));

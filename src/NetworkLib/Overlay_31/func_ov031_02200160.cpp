@@ -1459,14 +1459,14 @@ struct Struct_ov031_0220242c {
     unsigned char unknown_9_[0x1b];
     unsigned int unknown_24_;
     unsigned char unknown_28_[4];
-    unsigned short unknown_2c_;
+    unsigned short remoteWindow_2c_;
     unsigned short unknown_2e_;
-    unsigned int unknown_30_;
+    unsigned int acknowledgedSequence_30_;
     unsigned int unknown_34_;
     unsigned char unknown_38_[4];
-    unsigned int unknown_3c_;
-    unsigned char* unknown_40_;
-    unsigned int unknown_44_;
+    unsigned int receiveBufferSize_3c_;
+    unsigned char* pReceiveBuffer_40_;
+    unsigned int receivedLength_44_;
 };
 
 struct Struct_ov031_0220242c_2 {
@@ -1491,14 +1491,14 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
     }
     unsigned int var1 = ((unsigned int)Swap16_0220242c(arg1->acknowledgedPositionHigh_8_) << 16) | Swap16_0220242c(arg1->acknowledgedPositionLow_a_);
     unsigned char var2 = arg1->flags_d_;
-    if ((int)(var1 - var0->unknown_30_) > 0)
-        var0->unknown_30_ = var1;
+    if ((int)(var1 - var0->acknowledgedSequence_30_) > 0)
+        var0->acknowledgedSequence_30_ = var1;
     unsigned int var3 = ((unsigned int)Swap16_0220242c(arg1->dataPositionHigh_4_) << 16) | Swap16_0220242c(arg1->dataPositionLow_6_);
     if (var0->unknown_8_ == 4 && var0->unknown_24_ != var3) {
         SendAcknowledgement_ov031_02201f84((int)var0, 0);
         return;
     }
-    var0->unknown_2c_ = Swap16_0220242c(arg1->unknown_e_);
+    var0->remoteWindow_2c_ = Swap16_0220242c(arg1->unknown_e_);
     switch (var0->unknown_8_) {
     case 0:
     case 2:
@@ -1514,8 +1514,8 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
             break;
     case 4:
         ++var0->unknown_34_;
-        unsigned int var4 = var0->unknown_3c_;
-        unsigned int var5 = var4 - var0->unknown_44_;
+        unsigned int var4 = var0->receiveBufferSize_3c_;
+        unsigned int var5 = var4 - var0->receivedLength_44_;
         int var6;
         if (arg2 > var5) {
             var6 = 0;
@@ -1526,8 +1526,8 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
         if (arg2) {
             int var7 = DisableIRQInterrupts();
             int var8 = (arg1->headerLength_c_ & 0xf0) / 4;
-            VectorizedInvertedMemcpy((unsigned char*)arg1 + var8, var0->unknown_40_ + var0->unknown_44_, arg2);
-            var0->unknown_44_ += arg2;
+            VectorizedInvertedMemcpy((unsigned char*)arg1 + var8, var0->pReceiveBuffer_40_ + var0->receivedLength_44_, arg2);
+            var0->receivedLength_44_ += arg2;
             var0->unknown_24_ += arg2;
             SetIRQInterruptState(var7);
             if (var0->unknown_4_ == 2) {

@@ -25,18 +25,18 @@ struct Struct_020bf79c_3 {
     char unknown_a8_[0x18];
     unsigned char unknown_c0_;
     unsigned char unknown_c1_;
-    unsigned char unknown_c2_;
+    unsigned char channelCount_c2_;
     unsigned char unknown_c3_;
     unsigned short unknown_c4_;
     unsigned short unknown_c6_;
-    unsigned int unknown_c8_;
+    unsigned int loopStartPosition_c8_;
     unsigned int unknown_cc_;
-    unsigned int unknown_d0_;
-    unsigned int unknown_d4_;
-    unsigned int unknown_d8_;
-    unsigned int unknown_dc_;
-    unsigned int unknown_e0_;
-    unsigned int unknown_e4_;
+    unsigned int dataOffset_d0_;
+    unsigned int blockCount_d4_;
+    unsigned int blockSize_d8_;
+    unsigned int blockSampleCount_dc_;
+    unsigned int lastBlockSize_e0_;
+    unsigned int lastBlockSampleCount_e4_;
     char unknown_e8_[0x10];
     Struct_020bf79c unknown_f8_[6];
     int unknown_110_0_ : 1;
@@ -55,9 +55,9 @@ struct Struct_020bf79c_3 {
     unsigned char unknown_126_[6];
     void* unknown_12c_;
     unsigned int unknown_130_;
-    Type_01ff8b48_3 unknown_134_;
-    void* unknown_138_;
-    void* unknown_13c_;
+    Type_01ff8b48_3 bufferCallback_134_;
+    void* pBufferCallbackData_138_;
+    void* endCallback_13c_;
     void* unknown_140_;
     int unknown_144_;
     int unknown_148_;
@@ -66,7 +66,7 @@ struct Struct_020bf79c_3 {
     int unknown_154_;
     int unknown_158_;
     int unknown_15c_;
-    unsigned int unknown_160_;
+    unsigned int samplePosition_160_;
     void* unknown_164_;
     void* unknown_168_;
     Type_01ff8b48_2 unknown_16c_;
@@ -160,18 +160,18 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
             break;
         }
 
-        var4 = var0->unknown_160_ / var0->unknown_dc_;
+        var4 = var0->samplePosition_160_ / var0->blockSampleCount_dc_;
 
-        if (var4 < var0->unknown_d4_ - 1) {
-            var5 = var0->unknown_d8_;
-            var6 = var0->unknown_dc_;
+        if (var4 < var0->blockCount_d4_ - 1) {
+            var5 = var0->blockSize_d8_;
+            var6 = var0->blockSampleCount_dc_;
         } else {
-            var5 = var0->unknown_e0_;
-            var6 = var0->unknown_e4_;
+            var5 = var0->lastBlockSize_e0_;
+            var6 = var0->lastBlockSampleCount_e4_;
         }
 
-        var7 = var0->unknown_160_;
-        var7 -= var4 * var0->unknown_dc_;
+        var7 = var0->samplePosition_160_;
+        var7 -= var4 * var0->blockSampleCount_dc_;
 
         var10 = var3;
         if (var0->unknown_c0_ != 0) {
@@ -191,7 +191,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
         if (var7 + var10 >= var6) {
             var10 = var6 - var7;
 
-            if (var4 >= var0->unknown_d4_ - 1) {
+            if (var4 >= var0->blockCount_d4_ - 1) {
                 if (var0->unknown_c1_) {
                     var1 = 1;
                 } else {
@@ -228,8 +228,8 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
         }
 
         var9 = var8;
-        var9 += var4 * var0->unknown_d8_ * var0->unknown_c2_;
-        var9 += var0->unknown_d0_;
+        var9 += var4 * var0->blockSize_d8_ * var0->channelCount_c2_;
+        var9 += var0->dataOffset_d0_;
 
         for (var13 = 0; var13 < arg0->unknown_10_; var13++) {
             void* var15;
@@ -237,7 +237,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
 
             var15 = var16 = (unsigned char*)(arg0->unknown_14_[var13]) + var2;
 
-            if (var13 < var0->unknown_c2_) {
+            if (var13 < var0->channelCount_c2_) {
                 int var17;
 
                 if (var0->unknown_c0_ == 2) {
@@ -305,24 +305,24 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
         }
 
         if (var1) {
-            var0->unknown_160_ = var0->unknown_c8_;
+            var0->samplePosition_160_ = var0->loopStartPosition_c8_;
         } else {
-            var0->unknown_160_ += var10;
+            var0->samplePosition_160_ += var10;
         }
 
         var2 += var11;
 
         var3 -= var11;
 
-        if (var0->unknown_110_5_ && var0->unknown_13c_) {
+        if (var0->unknown_110_5_ && var0->endCallback_13c_) {
             func_020bf658((struct Struct_020bf658_2*)var0);
         }
     }
 
-    if (var0->unknown_134_ != NULL) {
-        var0->unknown_134_(arg0->unknown_c_, arg0->unknown_10_, arg0->unknown_14_, arg0->unknown_2c_,
+    if (var0->bufferCallback_134_ != NULL) {
+        var0->bufferCallback_134_(arg0->unknown_c_, arg0->unknown_10_, arg0->unknown_14_, arg0->unknown_2c_,
                              var0->unknown_c0_ == 0 ? Enum_020bf79c_0 : Enum_020bf79c_1,
-                             var0->unknown_138_);
+                             var0->pBufferCallbackData_138_);
     }
 
     for (var13 = 0; var13 < arg0->unknown_10_; var13++) {

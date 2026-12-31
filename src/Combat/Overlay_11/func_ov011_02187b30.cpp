@@ -15,11 +15,11 @@ struct ScriptValue_ov011_02184c30 {
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 
 struct Struct_ov011_02187b30_2 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    ScriptValue_ov011_02184c30 unknown_10_;
-    int unknown_18_;
-    int unknown_1c_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    ScriptValue_ov011_02184c30 textureNodeId_10_;
+    int fileNameType_18_;
+    int pFileName_1c_;
 };
 
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
@@ -39,11 +39,11 @@ struct Struct_ov011_02187b30 { void* unknown_0_; char unknown_4_[0xcc - 4]; };
 
 // USA: func_ov011_02187b30
 extern "C" ARM int func_ov011_02187b30(struct Struct_ov011_02187b30_2* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
-    int var2 = func_ov011_02184c30(&arg0->unknown_10_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
+    int var1 = func_ov011_02184c30(&arg0->heapId_8_);
+    int var2 = func_ov011_02184c30(&arg0->textureNodeId_10_);
     int var3;
-    if (arg0->unknown_18_ == 2) var3 = arg0->unknown_1c_;
+    if (arg0->fileNameType_18_ == 2) var3 = arg0->pFileName_1c_;
     else var3 = 0;
     if (var3 == 0) return 0;
 

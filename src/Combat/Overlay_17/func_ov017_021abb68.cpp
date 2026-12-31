@@ -13,8 +13,8 @@ struct Struct_ov017_021ab860 {
 	unsigned char unknown_c_;
 	unsigned char unknown_d_;
 	unsigned char unknown_e_[2];
-	SafeAllocator unknown_10_;
-	int unknown_24_;
+	SafeAllocator allocator_10_;
+	int loadTaskId_24_;
 };
 
 // USA: func_ov017_021abb68
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov017_021abb68(Struct_ov017_021ab860* arg0, unsigned ch
 	arg0->unknown_8_ = 0;
 	arg0->unknown_a_ = 0;
 	arg0->unknown_c_ = arg1;
-	arg0->unknown_24_ = -1;
+	arg0->loadTaskId_24_ = -1;
 	arg0->unknown_d_ = 0;
-	arg0->unknown_10_.ResetAllocatorPointer();
+	arg0->allocator_10_.ResetAllocatorPointer();
 }

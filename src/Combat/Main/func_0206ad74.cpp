@@ -98,21 +98,21 @@ struct Struct_0206ad74 {
     unsigned char unknown_0_[0x50];
     char* unknown_50_;
     unsigned char unknown_54_[0x74-0x54];
-    int unknown_74_;
-    int unknown_78_;
+    int firstShownCodeIndex_74_;
+    int typingPosition_78_;
     unsigned char unknown_7c_[8];
     int unknown_84_;
     int unknown_88_;
     unsigned char unknown_8c_[0x912-0x8c];
-    unsigned char unknown_912_;
+    unsigned char textSoundTicks_912_;
     unsigned char unknown_913_[0x934-0x913];
-    short unknown_934_;
-    short unknown_936_;
+    short speakerNameFrameWidth_934_;
+    short speakerNameFrameHeight_936_;
     unsigned char unknown_938_[0x1882-0x938];
     unsigned short unknown_1882_[64];
     char unknown_1902_[64];
     unsigned short unknown_1942_;
-    short unknown_1944_;
+    short speakerNameWidth_1944_;
     short unknown_1946_;
     unsigned char unknown_1948_[0x19c2-0x1948];
     unsigned char unknown_19c2_;
@@ -127,7 +127,7 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     int var1 = 0;
     arg0->unknown_84_ = 0;
     arg0->unknown_88_ = 0;
-    arg0->unknown_1944_ = 0;
+    arg0->speakerNameWidth_1944_ = 0;
     arg0->unknown_1942_ = 0;
     arg0->unknown_1946_ = 0;
     unsigned char var2 = arg0->unknown_19c2_;
@@ -167,24 +167,24 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
                     arg0->unknown_1942_++;
                     int var16 = var15->width_4_;
                     int var17 = var15->codeLength_5_0_;
-                    arg0->unknown_1944_ += var16 + 1;
+                    arg0->speakerNameWidth_1944_ += var16 + 1;
                     var7 += var17;
                 } else {
                     arg0->unknown_1942_++;
                     var7++;
-                    arg0->unknown_1944_ += var0;
+                    arg0->speakerNameWidth_1944_ += var0;
                 }
             }
             arg0->unknown_1946_ = var14 - var9;
             arg0->unknown_1946_ += 3;
             arg0->unknown_1946_ += var4 - 2;
-            arg0->unknown_912_ = 4;
-            short var18 = 8 - (arg0->unknown_1944_ & 7);
-            arg0->unknown_934_ = arg0->unknown_1944_ + 18 + var18;
-            arg0->unknown_936_ = 22;
+            arg0->textSoundTicks_912_ = 4;
+            short var18 = 8 - (arg0->speakerNameWidth_1944_ & 7);
+            arg0->speakerNameFrameWidth_934_ = arg0->speakerNameWidth_1944_ + 18 + var18;
+            arg0->speakerNameFrameHeight_936_ = 22;
         } else arg0->unknown_19c2_ = var2;
     } else {
-        if (var10 || var11) arg0->unknown_912_ = 3;
+        if (var10 || var11) arg0->textSoundTicks_912_ = 3;
         else arg0->unknown_1946_ = -1;
     }
     if (!arg0->unknown_19c2_ && var1) var3 = strcmp(arg0->unknown_1902_, var5);
@@ -201,8 +201,8 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     } else if (arg0->unknown_1942_) {
         arg0->unknown_84_ = arg0->unknown_1946_;
         arg0->unknown_88_ = arg0->unknown_1942_ + var4 + 3;
-        arg0->unknown_74_ = arg0->unknown_1942_ + var4 + 3;
-        arg0->unknown_78_ = arg0->unknown_1942_ + var4 + 3;
+        arg0->firstShownCodeIndex_74_ = arg0->unknown_1942_ + var4 + 3;
+        arg0->typingPosition_78_ = arg0->unknown_1942_ + var4 + 3;
         arg0->unknown_1942_++;
         return;
     }

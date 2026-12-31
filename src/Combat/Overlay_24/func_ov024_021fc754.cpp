@@ -26,16 +26,16 @@ struct Struct_ov024_021fc754_6 {
     unsigned int unknown_14_;
     unsigned int unknown_18_;
     unsigned char unknown_1c_[0x58 - 0x1c];
-    signed int unknown_58_0_ : 3;
-    signed int unknown_58_3_ : 3;
-    signed int unknown_58_6_ : 3;
+    signed int attackBuff_58_0_ : 3;
+    signed int defenseBuff_58_3_ : 3;
+    signed int agilityBuff_58_6_ : 3;
     signed int unknown_59_1_ : 3;
     signed int unknown_59_4_ : 3;
-    signed int unknown_59_7_ : 3;
-    signed int unknown_5a_2_ : 3;
-    signed int unknown_5a_5_ : 3;
-    signed int unknown_5b_0_ : 3;
-    signed int unknown_5b_3_ : 3;
+    signed int magicalMendingBuff_59_7_ : 3;
+    signed int spellResistanceBuff_5a_2_ : 3;
+    signed int breathResistanceBuff_5a_5_ : 3;
+    signed int blockChanceBuff_5b_0_ : 3;
+    signed int evasionBuff_5b_3_ : 3;
     unsigned int unknown_5b_6_ : 2;
 };
 static inline Struct_ov024_021fc754_6* inline_ov024_021fc754(GameObject* arg0) {
@@ -97,16 +97,16 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
             if (var6) var3 += var7;
         }
         Struct_ov024_021fefd6 var8 = gInitialStatBuffWeights_ov024_021fefd6;
-        var8.unknown_0_[0].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_0_;
-        var8.unknown_0_[1].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_3_;
-        var8.unknown_0_[2].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_6_;
+        var8.unknown_0_[0].unknown_0_ = inline_ov024_021fc754(var2)->attackBuff_58_0_;
+        var8.unknown_0_[1].unknown_0_ = inline_ov024_021fc754(var2)->defenseBuff_58_3_;
+        var8.unknown_0_[2].unknown_0_ = inline_ov024_021fc754(var2)->agilityBuff_58_6_;
         var8.unknown_0_[3].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_1_;
         var8.unknown_0_[4].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_4_;
-        var8.unknown_0_[5].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_7_;
-        var8.unknown_0_[6].unknown_0_ = inline_ov024_021fc754(var2)->unknown_5a_2_;
-        var8.unknown_0_[7].unknown_0_ = inline_ov024_021fc754(var2)->unknown_5a_5_;
-        var8.unknown_0_[8].unknown_0_ = inline_ov024_021fc754(var2)->unknown_5b_0_;
-        var8.unknown_0_[9].unknown_0_ = inline_ov024_021fc754(var2)->unknown_5b_3_;
+        var8.unknown_0_[5].unknown_0_ = inline_ov024_021fc754(var2)->magicalMendingBuff_59_7_;
+        var8.unknown_0_[6].unknown_0_ = inline_ov024_021fc754(var2)->spellResistanceBuff_5a_2_;
+        var8.unknown_0_[7].unknown_0_ = inline_ov024_021fc754(var2)->breathResistanceBuff_5a_5_;
+        var8.unknown_0_[8].unknown_0_ = inline_ov024_021fc754(var2)->blockChanceBuff_5b_0_;
+        var8.unknown_0_[9].unknown_0_ = inline_ov024_021fc754(var2)->evasionBuff_5b_3_;
         for (int var9 = 0; var9 < 10; var9++) {
             int var10 = var8.unknown1_0_[var9 * 2];
             int var11 = var8.unknown1_0_[var9 * 2 + 1];

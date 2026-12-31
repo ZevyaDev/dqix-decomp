@@ -107,16 +107,16 @@ extern "C" void SetNPCPlacement_02040530(int* npc, int placement);
 
 struct Struct_0203d028_10 {
     char unknown_0_[0xac];
-    unsigned short unknown_ac_;
+    unsigned short flags_ac_;
     char unknown_ae_[2];
-    int unknown_b0_;
+    int targetFacing_b0_;
     char unknown_b4_[0xc];
-    int unknown_c0_;
-    unsigned char unknown_c4_;
+    int idleTime_c0_;
+    unsigned char animationIndex_c4_;
     char unknown_c5_[3];
-    int unknown_c8_;
-    int unknown_cc_;
-    int unknown_d0_;
+    int moveSpeed_c8_;
+    int pAnimationName_cc_;
+    int animationFlags_d0_;
     unsigned char unknown_d4_;
 };
 extern "C" void func_02041244(struct Struct_0203d028_10* arg0);
