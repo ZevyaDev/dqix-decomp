@@ -57,7 +57,7 @@ struct Struct_ov017_021bec00 {
     short rotationY_1c_, lastScriptedBattleId_1e_;
     int unknown_20_[4];
     char unknown_30_[0x6c-0x30];
-    short unknown_6c_;
+    short ladderFeatureId_6c_;
     char unknown_6e_[2];
 };
 struct Struct_ov017_021bec00_2 {
@@ -149,7 +149,7 @@ extern "C" ARM void UpdateGrottoNamePopupTask_ov017_021bec00(Struct_ov017_021bec
                 zoneEntry->unknown_20_[3] = -1;
                 zoneEntry->lastScriptedBattleId_1e_ = -1;
                 zoneEntry->hasEntrySound_c_ = 0;
-                zoneEntry->unknown_6c_ = -1;
+                zoneEntry->ladderFeatureId_6c_ = -1;
                 zoneEntry->zoneId_0_ = (unsigned short&)activeGrotto->unknown_274_;
                 Vector3fix position = *(Vector3fix*)&activeGrotto->unknown_264_[1];
                 zoneEntry->positionX_10_ = position.x;

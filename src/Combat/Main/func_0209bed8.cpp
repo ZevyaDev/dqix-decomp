@@ -13,9 +13,9 @@ struct Struct_0209c08c {
 extern "C" void AddZoneMonsterId_0209c08c(struct Struct_0209c08c* monsterIds, unsigned short monsterId);
 
 struct Struct_0209bed8 {
-    struct Struct_0209c08c* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    struct Struct_0209c08c* pMonsterIds_0_;
+    unsigned short chapterStep_4_;
+    unsigned short zoneId_6_;
     void* unknown_8_;
 };
 
@@ -27,7 +27,7 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
         return true;
     }
     int var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (var0 != gZoneMonsterIdsScriptContext_02109bc8->unknown_6_) {
+    if (var0 != gZoneMonsterIdsScriptContext_02109bc8->zoneId_6_) {
         return true;
     }
 
@@ -42,7 +42,7 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
     int var8 = var5 * 100 + var6;
 
     int var9 = 0;
-    if (var7 <= gZoneMonsterIdsScriptContext_02109bc8->unknown_4_ && gZoneMonsterIdsScriptContext_02109bc8->unknown_4_ <= var8) {
+    if (var7 <= gZoneMonsterIdsScriptContext_02109bc8->chapterStep_4_ && gZoneMonsterIdsScriptContext_02109bc8->chapterStep_4_ <= var8) {
         gZoneMonsterIdsScriptContext_02109bc8->unknown_8_ = 0;
         var9 = 1;
     } else if (var3 == 0 && var4 == 0 && var5 == 0 && var6 == 0) {
@@ -55,10 +55,10 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
             unsigned short var12 = (unsigned short)(var11 >> 16);
             unsigned short var13 = (unsigned short)var11;
             if (var12 != 0) {
-                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->unknown_0_, var12);
+                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->pMonsterIds_0_, var12);
             }
             if (var13 != 0) {
-                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->unknown_0_, var13);
+                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->pMonsterIds_0_, var13);
             }
         }
     }

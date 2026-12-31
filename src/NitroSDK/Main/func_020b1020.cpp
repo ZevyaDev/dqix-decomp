@@ -10,7 +10,7 @@ typedef struct Struct_020b27c8 {
 } Struct_020b27c8;
 
 typedef struct Struct_020b1020 {
-    Struct_020b27c8* unknown_0_;
+    Struct_020b27c8* pFontData_0_;
 } Struct_020b1020;
 
 typedef struct Struct_020b1020_2 {
@@ -21,7 +21,7 @@ typedef struct Struct_020b1020_2 {
 int func_020b0f00(const Struct_020b1020* arg0, int arg1, const void* arg2, const void** arg3);
 
 static inline int inline_020b1020(const Struct_020b1020* arg0) {
-    return arg0->unknown_0_->unknown_1_;
+    return arg0->pFontData_0_->unknown_1_;
 }
 
 // USA: func_020b1020

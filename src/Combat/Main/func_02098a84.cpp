@@ -21,8 +21,8 @@ struct Struct_02098a84 {
     unsigned char unknown_1b30_[8];
     int unknown_1b38_;
     unsigned char unknown_1b3c_[0x1b68 - 0x1b3c];
-    unsigned int unknown_1b68_[3];
-    int unknown_1b74_;
+    unsigned int keptGuestNumbers_1b68_[3];
+    int keptGuestCount_1b74_;
 };
 
 // USA: func_02098a84
@@ -59,9 +59,9 @@ extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
             if (var3 < 6) {
                 return var3;
             }
-            func_02098834(&var0[var3], &var0[arg0->unknown_1b74_]);
-            ResetGuestRecord_02098364(&var0[arg0->unknown_1b74_]);
-            return arg0->unknown_1b74_;
+            func_02098834(&var0[var3], &var0[arg0->keptGuestCount_1b74_]);
+            ResetGuestRecord_02098364(&var0[arg0->keptGuestCount_1b74_]);
+            return arg0->keptGuestCount_1b74_;
         }
         var1 = var3;
     } else {
@@ -141,7 +141,7 @@ extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
     if (var2 < 6) {
         return var2;
     }
-    func_02098834(var11, &var0[arg0->unknown_1b74_]);
-    ResetGuestRecord_02098364(&var0[arg0->unknown_1b74_]);
-    return arg0->unknown_1b74_;
+    func_02098834(var11, &var0[arg0->keptGuestCount_1b74_]);
+    ResetGuestRecord_02098364(&var0[arg0->keptGuestCount_1b74_]);
+    return arg0->keptGuestCount_1b74_;
 }

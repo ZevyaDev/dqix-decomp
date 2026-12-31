@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov027_021dd638 {
-    unsigned char unknown_0_;
+    unsigned char packetType_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
@@ -10,8 +10,8 @@ struct Struct_ov027_021dd638 {
 // USA: func_ov027_021dd638
 extern "C" ARM int func_ov027_021dd638(Struct_ov027_021dd638* arg0, unsigned char* arg1) {
     unsigned char* var0 = arg1;
-    *var0++ = arg0->unknown_0_;
-    switch (arg0->unknown_0_) {
+    *var0++ = arg0->packetType_0_;
+    switch (arg0->packetType_0_) {
     case 1:
     case 2:
     case 3:

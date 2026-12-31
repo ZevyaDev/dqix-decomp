@@ -25,11 +25,11 @@ struct Struct_0202aec0 {
 };
 
 struct Struct_0202aec0_2 {
-    int unknown_0_;
-    short unknown_4_;
+    int state_0_;
+    short sessionId_4_;
     short unknown_6_;
     int unknown_8_;
-    int unknown_c_;
+    int foundHostCount_c_;
     unsigned char unknown_10_[0x780];
     unsigned char unknown_790_[0x28];
     unsigned char unknown_7b8_[8];
@@ -53,10 +53,10 @@ extern "C" int _ZZ15inline_0202c04cvE1s;
 extern "C" ARM void ResetLocalWireless_0202aec0(Struct_0202aec0_2* wireless) {
     Struct_0202aec0_3 userSettings;
 
-    wireless->unknown_0_ = 0;
-    wireless->unknown_4_ = 0;
+    wireless->state_0_ = 0;
+    wireless->sessionId_4_ = 0;
     wireless->unknown_8_ = 0;
-    wireless->unknown_c_ = 0;
+    wireless->foundHostCount_c_ = 0;
     wireless->unknown_fc0_ = 0;
     wireless->unknown_1000_.unknown_4_ = 0;
     wireless->unknown_1000_.unknown_8_ = -1;

@@ -33,7 +33,7 @@ struct Struct_ov017_021b7284_9 {
     Struct_01ff91ac_23 battleSetup_1c_;
     unsigned char unknown_20_;
     unsigned char timeOfDayIndex_21_;
-    unsigned short unknown_22_;
+    unsigned short protagonistObjectIndex_22_;
     unsigned short battleId_24_;
     unsigned char unknown_26_[2];
     int scriptedBattleId_28_;
@@ -46,7 +46,7 @@ struct Struct_ov017_021b7284_9 {
     int unknown_48_;
     int unknown_4c_;
     unsigned char unknown_50_;
-    unsigned char unknown_51_;
+    unsigned char surpriseSide_51_;
     unsigned char unknown_52_[0x6ac - 0x52];
     void* pBattleScene_6ac_;
     Struct_01ff91ac_22* pBattle_6b0_;
@@ -329,7 +329,7 @@ done:
                 joinedMembers[party->memberObjectIndices_f78_[i]] = 1;
             }
             int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
-            StartBattleWithMembers_ov017_021b848c(battleManager, joinedMembers, protagonistIndex, 0, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_, 1, battleManager->scriptedBattleId_28_);
+            StartBattleWithMembers_ov017_021b848c(battleManager, joinedMembers, protagonistIndex, 0, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->surpriseSide_51_, 1, battleManager->scriptedBattleId_28_);
         } else {
             BattleJoinRecord_0207d7f4* battleJoinTable = GetBattleJoinTable_0207d78c();
             int isJoiningLate = IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_) != 0 ? 1 : 0;
@@ -339,7 +339,7 @@ done:
             if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
                 int memberIndex = GetProtagonistObjectIndex_020100a8(gameState);
                 int ownerObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
-                SetBattleJoinDecision_0207d7f4(battleJoinTable, battleManager->battleId_24_, memberIndex, 1, ownerObjectIndex, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_);
+                SetBattleJoinDecision_0207d7f4(battleJoinTable, battleManager->battleId_24_, memberIndex, 1, ownerObjectIndex, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->surpriseSide_51_);
                 if (IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_)) {
                     BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, battleManager->battleId_24_);
                     if (record != NULL) {
@@ -354,12 +354,12 @@ done:
                     battleManager->unknown_4c_ = 1;
                     battleManager->state_6b4_ = 2;
                 } else {
-                    startNotice.unknown_4_ = battleManager->unknown_22_;
+                    startNotice.unknown_4_ = battleManager->protagonistObjectIndex_22_;
                     startNotice.battleId_0_ = battleManager->battleId_24_;
                     startNotice.battleZoneId_2_ = GetBattleZoneId_0204bd7c(groundAttributes);
                     startNotice.isShipEncounter_5_ = battleManager->isShipEncounter_42_;
                     startNotice.encounterGroupId_6_ = battleManager->encounterGroupId_44_;
-                    startNotice.unknown_8_ = battleManager->unknown_51_;
+                    startNotice.unknown_8_ = battleManager->surpriseSide_51_;
                     startNotice.unknown_9_ = battleManager->unknown_48_ != 0;
                     startNotice.scriptedBattleId_a_ = battleManager->scriptedBattleId_28_;
                     startNotice.timeOfDayIndex_c_ = battleManager->timeOfDayIndex_21_;

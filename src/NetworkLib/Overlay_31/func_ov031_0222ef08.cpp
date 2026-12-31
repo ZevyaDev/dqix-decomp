@@ -12,7 +12,7 @@ struct Struct_ov031_0222ef08 {
 };
 
 struct Struct_ov031_02290ca0_3 {
-	unsigned char unknown_0_;
+	unsigned char cursorItem_0_;
 	unsigned char unknown_1_[3];
 	unsigned short scrollY_4_;
 	unsigned char unknown_6_[2];
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		return;
 	}
 	if (AreKeysPressed_ov031_0223d354(1) != 0) {
-		func_ov031_0222f20c(gConnectionSettingsPage_ov031_02290ca0.unknown_0_);
+		func_ov031_0222f20c(gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_);
 		return;
 	}
 	if (AreKeysPressed_ov031_0223d354(2) != 0) {

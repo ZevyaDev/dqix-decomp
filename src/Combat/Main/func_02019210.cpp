@@ -61,7 +61,7 @@ extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
                 Struct_02018fbc_2* var11 = var9;
                 int var12;
                 for (int var13 = 0; var13 < var10; var13++, var11++) {
-                    var12 = var8.unknown_904_ << 12;
+                    var12 = var8.scale_904_ << 12;
                     UnpackCollisionTriangle_02031188(var11, &var8.triangles_0_[var13][0]);
                     Vector3fixMultiplyScalar(&var11->unknown_0_, var12, &var11->unknown_0_);
                     Vector3fixMultiplyScalar(&var11->unknown_c_, var12, &var11->unknown_c_);
@@ -69,12 +69,12 @@ extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
                 }
                 Vector3fix var14 = var2;
                 Vector3fix var15 = var3;
-                Vector3fix_Subtract(&var2, &var8.unknown_908_, &var14);
-                Vector3fix_Subtract(&var3, &var8.unknown_908_, &var15);
+                Vector3fix_Subtract(&var2, &var8.origin_908_, &var14);
+                Vector3fix_Subtract(&var3, &var8.origin_908_, &var15);
                 Vector3fix var16;
                 if (func_020319d8(var9, var10, &var14, &var15, &var16) >= 0) {
                     if (PushSphereOutOfWalls_020315b8(var9, var10, &var16, arg3, &var16, 0) >= 0) {
-                        Vector3fix_Add(&var16, &var8.unknown_908_, &var3);
+                        Vector3fix_Add(&var16, &var8.origin_908_, &var3);
                         var0 = var3;
                     }
                 }

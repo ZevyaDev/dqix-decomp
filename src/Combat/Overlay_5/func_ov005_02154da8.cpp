@@ -10,9 +10,9 @@ enum { Enum_ov005_02154da8_6636 = 0x19ec };
 struct Struct_ov023_021dad8c_3;
 struct Struct_ov005_02154da8;
 struct Struct_ov023_021dad8c_2 {
-    Struct_ov023_021dad8c_3* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    Struct_ov023_021dad8c_3* pEntries_0_;
+    unsigned short entryCapacity_4_;
+    unsigned short entryCount_6_;
 };
 
 struct Struct_ov005_02154da8_2 {

@@ -20,7 +20,7 @@ extern unsigned char gConnectionSettingsItemRows_ov031_02249054;
 struct Struct_ov031_02290ca0_4 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_[7];
-	unsigned char* unknown_8_;
+	unsigned char* pWork_8_;
 };
 extern struct Struct_ov031_02290ca0_4 gConnectionSettingsPage_ov031_02290ca0;
 
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 		func_ov031_0222f3f8((unsigned char)(((arg0 - 7) ^ 1) != 0));
 		return;
 	default:
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_[0x40] = (unsigned char)arg0;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_[0x40] = (unsigned char)arg0;
 		if (arg0 == 0xb || arg0 == 0xc) {
 			func_ov031_02230ca4();
 			if (func_ov031_02230df0() == 0) {

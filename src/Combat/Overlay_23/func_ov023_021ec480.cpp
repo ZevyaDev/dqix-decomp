@@ -63,10 +63,10 @@ struct Struct_ov023_021ec480_4 {
 struct Struct_ov023_021ec480 {
     void* unknown_0_;
     char unknown_4_[0x18];
-    char* unknown_1c_;
+    char* pMessageBuffer_1c_;
     void* unknown_20_;
-    int unknown_24_;
-    unsigned char unknown_28_;
+    int entryCount_24_;
+    unsigned char entryIndex_28_;
     char unknown_29_;
     char unknown_2a_[0x10];
     unsigned char unknown_3a_;
@@ -74,19 +74,19 @@ struct Struct_ov023_021ec480 {
     unsigned int unknown_3c_;
     unsigned int unknown_40_;
     Struct_ov023_021ec480_3 unknown_44_[2];
-    Struct_ov023_021ec480_3 unknown_84_[2];
+    Struct_ov023_021ec480_3 textLayers_84_[2];
     char unknown_c4_[0xbc];
     char unknown_180_[3][0xe0];
     void* unknown_420_;
     void* unknown_424_;
     void* unknown_428_;
     void* unknown_42c_;
-    unsigned char unknown_430_;
-    unsigned char unknown_431_;
-    unsigned char unknown_432_;
+    unsigned char kind_430_;
+    unsigned char state_431_;
+    unsigned char step_432_;
     unsigned char unknown_433_;
     int unknown_434_;
-    unsigned short unknown_438_;
+    unsigned short flags_438_;
 };
 
 struct Struct_ov023_021ec480_2 {
@@ -141,42 +141,42 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
 #endif
     GameResources* resources = GetGameResources();
     Struct_ov023_021ec480_4* messageWindow = GetMessageWindow_020421a0();
-    if (arg0->unknown_432_ >= 1 && arg0->unknown_432_ <= 3 && TrySkipAccoladeAnimation_ov023_021ed064(arg0))
+    if (arg0->step_432_ >= 1 && arg0->step_432_ <= 3 && TrySkipAccoladeAnimation_ov023_021ed064(arg0))
     {
-        arg0->unknown_432_ = 4;
+        arg0->step_432_ = 4;
         return;
     }
-    unsigned char step = arg0->unknown_432_;
+    unsigned char step = arg0->step_432_;
     if (step == 0)
     {
         if (IsBrightnessTransitionActive(resources))
             return;
-        if (!(arg0->unknown_438_ & GUIDE_WINDOW_NO_DIMMING))
+        if (!(arg0->flags_438_ & GUIDE_WINDOW_NO_DIMMING))
         {
-            if (arg0->unknown_84_[1].unknown_1c_0_ == 0)
+            if (arg0->textLayers_84_[1].unknown_1c_0_ == 0)
                 ColorEffect_ConfigureBrightnessAdjust(REG_BLDCNT, 0x17, -8);
             else
                 ColorEffect_ConfigureBrightnessAdjust(REG_BLDCNT_SUB, 0x17, -8);
         }
         int soundSet = 0x8c;
-        if (arg0->unknown_430_ == 2 || (arg0->unknown_430_ == 7 && (arg0->unknown_438_ & GUIDE_WINDOW_MAIN_SCREEN)))
+        if (arg0->kind_430_ == 2 || (arg0->kind_430_ == 7 && (arg0->flags_438_ & GUIDE_WINDOW_MAIN_SCREEN)))
             soundSet = 0x1b4;
         LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, soundSet, soundSet);
         StartAccoladeBanner_ov023_021ecbbc(arg0);
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 1)
     {
-        if (arg0->unknown_438_ & GUIDE_WINDOW_OPENING)
+        if (arg0->flags_438_ & GUIDE_WINDOW_OPENING)
             return;
         func_ov023_021ed194(arg0);
-        arg0->unknown_438_ |= GUIDE_WINDOW_TITLE_SCROLLING;
+        arg0->flags_438_ |= GUIDE_WINDOW_TITLE_SCROLLING;
         PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 0, 0);
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 2)
     {
-        if (arg0->unknown_438_ & GUIDE_WINDOW_TITLE_SCROLLING)
+        if (arg0->flags_438_ & GUIDE_WINDOW_TITLE_SCROLLING)
             return;
         OpenAccoladeDescriptionWindow_ov023_021ed354(arg0);
         OpenAccoladeAwardWindow_ov023_021ed4b8(arg0);
@@ -185,83 +185,83 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
         for (int i = 0; i < 2; i++)
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_c4_, windowIds[i], 0);
         QueueJingle_0209c830((MusicManager_02109bf4_2*)gMusicManager_02109bf4, 0x40);
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 3)
     {
-        arg0->unknown_438_ |= GUIDE_WINDOW_SHOWN;
+        arg0->flags_438_ |= GUIDE_WINDOW_SHOWN;
         step++;
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 4)
     {
-        if (!(arg0->unknown_438_ & GUIDE_WINDOW_SHOWN))
+        if (!(arg0->flags_438_ & GUIDE_WINDOW_SHOWN))
             return;
-        if (arg0->unknown_438_ & GUIDE_WINDOW_UNK_400)
+        if (arg0->flags_438_ & GUIDE_WINDOW_UNK_400)
         {
             void* flagManager = func_0205ec34();
-            if (arg0->unknown_28_ == arg0->unknown_24_ - 1 && func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119a) &&
+            if (arg0->entryIndex_28_ == arg0->entryCount_24_ - 1 && func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119a) &&
                 IsJinglePlaying_0209ca2c(gMusicManager_02109bf4))
                 return;
         }
         if (inline_ov023_021ec480(arg0))
-            arg0->unknown_432_++;
+            arg0->step_432_++;
     }
     if (step == 5)
     {
-        int nextEntryIndex = arg0->unknown_28_ + 1;
-        if (nextEntryIndex < arg0->unknown_24_)
+        int nextEntryIndex = arg0->entryIndex_28_ + 1;
+        if (nextEntryIndex < arg0->entryCount_24_)
         {
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_c4_, 1);
-            arg0->unknown_28_ = nextEntryIndex;
-            arg0->unknown_432_ = 1;
+            arg0->entryIndex_28_ = nextEntryIndex;
+            arg0->step_432_ = 1;
             StartAccoladeBanner_ov023_021ecbbc(arg0);
             return;
         }
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 6)
     {
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_c4_, 0);
         UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
-        if (!(arg0->unknown_438_ & GUIDE_WINDOW_NO_DIMMING))
+        if (!(arg0->flags_438_ & GUIDE_WINDOW_NO_DIMMING))
         {
-            if (arg0->unknown_84_[1].unknown_1c_0_ == 0)
+            if (arg0->textLayers_84_[1].unknown_1c_0_ == 0)
                 ColorEffect_ConfigureBrightnessAdjust(REG_BLDCNT, 0x17, 0);
             else
                 ColorEffect_ConfigureBrightnessAdjust(REG_BLDCNT_SUB, 0x17, 0);
         }
-        if (arg0->unknown_430_ == 0 || arg0->unknown_430_ == 1)
+        if (arg0->kind_430_ == 0 || arg0->kind_430_ == 1)
             ColorEffect_ConfigureAlphaBlend(REG_BLDCNT, 1, 2, 0xf, 0x1f);
-        if (arg0->unknown_438_ & GUIDE_WINDOW_UNK_400)
+        if (arg0->flags_438_ & GUIDE_WINDOW_UNK_400)
         {
             void* flagManager = func_0205ec34();
             if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119a))
             {
-                arg0->unknown_432_++;
+                arg0->step_432_++;
                 return;
             }
         }
-        else if (arg0->unknown_438_ & GUIDE_WINDOW_UNK_800)
+        else if (arg0->flags_438_ & GUIDE_WINDOW_UNK_800)
         {
-            arg0->unknown_432_ = 10;
+            arg0->step_432_ = 10;
             return;
         }
-        arg0->unknown_431_ = 2;
-        arg0->unknown_432_ = 0;
+        arg0->state_431_ = 2;
+        arg0->step_432_ = 0;
     }
     if (step == 7)
     {
-        if (arg0->unknown_84_[1].unknown_1c_0_ == 0)
+        if (arg0->textLayers_84_[1].unknown_1c_0_ == 0)
         {
-            memset(arg0->unknown_1c_, 0, Enum_ov023_021ec480_2400);
-            AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1000));
-            AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
+            memset(arg0->pMessageBuffer_1c_, 0, Enum_ov023_021ec480_2400);
+            AppendText_02042058(arg0->pMessageBuffer_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1000));
+            AppendText_02042058(arg0->pMessageBuffer_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
             messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
-            StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0);
+            StartMessage_0204500c(messageWindow, arg0->pMessageBuffer_1c_, 0);
 #else
-            StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0, 0xe3);
+            StartMessage_0204500c(messageWindow, arg0->pMessageBuffer_1c_, 0, 0xe3);
 #endif
             messageWindow->unknown_19b2_ = 0;
             messageWindow->unknown_19c8_ = 0;
@@ -276,48 +276,48 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
                 SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_c4_, windowIds[i], 0);
         }
         QueueJingle_0209c830((MusicManager_02109bf4_2*)gMusicManager_02109bf4, 0x40);
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 8)
     {
         messageWindow->unknown_19ae_ = 0;
         if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4))
             return;
-        arg0->unknown_432_++;
+        arg0->step_432_++;
         step++;
     }
     if (step == 9)
     {
-        if (arg0->unknown_438_ & GUIDE_WINDOW_UNK_800)
+        if (arg0->flags_438_ & GUIDE_WINDOW_UNK_800)
         {
             if (inline_ov023_021ec480(arg0))
             {
-                arg0->unknown_432_++;
+                arg0->step_432_++;
                 step++;
             }
         }
         else
         {
             step = 11;
-            arg0->unknown_432_ = 11;
+            arg0->step_432_ = 11;
         }
     }
     if (step == 10)
     {
-        memset(arg0->unknown_1c_, 0, Enum_ov023_021ec480_2400);
-        AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1001));
-        AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
+        memset(arg0->pMessageBuffer_1c_, 0, Enum_ov023_021ec480_2400);
+        AppendText_02042058(arg0->pMessageBuffer_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1001));
+        AppendText_02042058(arg0->pMessageBuffer_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
         messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
-        StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0);
+        StartMessage_0204500c(messageWindow, arg0->pMessageBuffer_1c_, 0);
 #else
-        StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, arg0->pMessageBuffer_1c_, 0, 0xe3);
 #endif
         messageWindow->unknown_19b2_ = 0;
         messageWindow->unknown_19c8_ = 0;
         messageWindow->unknown_19ae_ = 0;
         QueueJingle_0209c830((MusicManager_02109bf4_2*)gMusicManager_02109bf4, 0x40);
-        arg0->unknown_432_++;
+        arg0->step_432_++;
     }
     if (step == 11)
     {
@@ -326,15 +326,15 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
             return;
         if (!inline_ov023_021ec480(arg0))
             return;
-        if (arg0->unknown_84_[1].unknown_1c_0_ == 0)
+        if (arg0->textLayers_84_[1].unknown_1c_0_ == 0)
         {
             ResetMessageWindow_02043204((char*)messageWindow);
-            arg0->unknown_431_ = 2;
-            arg0->unknown_432_ = 0;
+            arg0->state_431_ = 2;
+            arg0->step_432_ = 0;
             return;
         }
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_c4_, 0);
-        arg0->unknown_431_ = 2;
-        arg0->unknown_432_ = 0;
+        arg0->state_431_ = 2;
+        arg0->step_432_ = 0;
     }
 }

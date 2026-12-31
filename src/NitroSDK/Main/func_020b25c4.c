@@ -8,7 +8,7 @@ typedef struct Struct_020b27c8 Struct_020b27c8;
 typedef struct Struct_020b1540_3 Struct_020b1540_3;
 
 typedef struct Struct_020b1020 {
-    Struct_020b27c8* unknown_0_;
+    Struct_020b27c8* pFontData_0_;
 } Struct_020b1020;
 
 typedef struct Struct_020b23a8 {

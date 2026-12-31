@@ -36,9 +36,9 @@ struct Struct_ov004_02167b78 {
     unsigned int unknown_8_;
 };
 struct Struct_ov004_02171024 {
-    void* unknown_0_;
-    struct Struct_ov004_02167b78* unknown_4_;
-    void* unknown_8_;
+    void* pSingularText_0_;
+    struct Struct_ov004_02167b78* pNoun_4_;
+    void* pPluralText_8_;
 };
 extern struct Struct_ov004_02171024 gItemNounBuffers_ov004_02171024;
 
@@ -91,15 +91,15 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
                 SetMessageString_02046574((struct Struct_02046574_2*)var2, 1, *(char**)((char*)var6 + 4));
             }
 #else
-            if (gItemNounBuffers_ov004_02171024.unknown_4_ != 0 && gItemNounBuffers_ov004_02171024.unknown_0_ != 0 && gItemNounBuffers_ov004_02171024.unknown_8_ != 0) {
-                InitNoun_020e46c4(gItemNounBuffers_ov004_02171024.unknown_4_);
-                gItemNounBuffers_ov004_02171024.unknown_4_->unknown_0_ = gItemNounBuffers_ov004_02171024.unknown_0_;
-                gItemNounBuffers_ov004_02171024.unknown_4_->unknown_4_ = gItemNounBuffers_ov004_02171024.unknown_8_;
-                memset(gItemNounBuffers_ov004_02171024.unknown_0_, 0, 0x80);
-                memset(gItemNounBuffers_ov004_02171024.unknown_8_, 0, 0x80);
+            if (gItemNounBuffers_ov004_02171024.pNoun_4_ != 0 && gItemNounBuffers_ov004_02171024.pSingularText_0_ != 0 && gItemNounBuffers_ov004_02171024.pPluralText_8_ != 0) {
+                InitNoun_020e46c4(gItemNounBuffers_ov004_02171024.pNoun_4_);
+                gItemNounBuffers_ov004_02171024.pNoun_4_->unknown_0_ = gItemNounBuffers_ov004_02171024.pSingularText_0_;
+                gItemNounBuffers_ov004_02171024.pNoun_4_->unknown_4_ = gItemNounBuffers_ov004_02171024.pPluralText_8_;
+                memset(gItemNounBuffers_ov004_02171024.pSingularText_0_, 0, 0x80);
+                memset(gItemNounBuffers_ov004_02171024.pPluralText_8_, 0, 0x80);
             }
-            func_020dcf7c(arg1->unknown_2_, gItemNounBuffers_ov004_02171024.unknown_4_);
-            *(void**)((char*)var2 + 0x18) = gItemNounBuffers_ov004_02171024.unknown_4_;
+            func_020dcf7c(arg1->unknown_2_, gItemNounBuffers_ov004_02171024.pNoun_4_);
+            *(void**)((char*)var2 + 0x18) = gItemNounBuffers_ov004_02171024.pNoun_4_;
 #endif
             SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, arg1->unknown_0_);
         }

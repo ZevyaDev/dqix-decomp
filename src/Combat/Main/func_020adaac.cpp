@@ -17,7 +17,7 @@ struct Struct_020968d0 {
 };
 struct Struct_020adaac {
     char unknown_0_[0x44];
-    Vector3i unknown_44_;
+    Vector3i position_44_;
     char unknown_50_[4];
     int unknown_54_;
     char unknown_58_[0x5a];
@@ -26,12 +26,12 @@ struct Struct_020adaac {
     char unknown_b6_[0x7e];
     int unknown_134_;
     char unknown_138_[0xc];
-    int unknown_144_;
-    int unknown_148_;
+    int moveSpeed_144_;
+    int turnSpeed_148_;
     char unknown_14c_[0x18];
-    Vector3i unknown_164_;
+    Vector3i middlePosition_164_;
     char unknown_170_[4];
-    Vector3i unknown_174_;
+    Vector3i rearPosition_174_;
     char unknown_180_[0x1c];
     unsigned char unknown_19c_;
     char unknown_19d_[3];
@@ -55,13 +55,13 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
     void* var1 = GetGameResources();
     int var2;
     GetZone3D_02012fe4();
-    SetObject3DPosition_020407b4((Struct_02040774_2*)arg0, arg0->unknown_44_.x, 0xa000, arg0->unknown_44_.z);
-    Vector3i var3 = arg0->unknown_164_;
+    SetObject3DPosition_020407b4((Struct_02040774_2*)arg0, arg0->position_44_.x, 0xa000, arg0->position_44_.z);
+    Vector3i var3 = arg0->middlePosition_164_;
     var3.y = 0xa000;
-    arg0->unknown_164_ = var3;
-    Vector3i var4 = arg0->unknown_174_;
+    arg0->middlePosition_164_ = var3;
+    Vector3i var4 = arg0->rearPosition_174_;
     var4.y = 0xa000;
-    arg0->unknown_174_ = var4;
+    arg0->rearPosition_174_ = var4;
     arg0->unknown_134_ = 0;
     if (g_keyManager.IsUpHeld() && g_keyManager.IsLeftHeld()) {
         arg0->unknown_134_ = 1;
@@ -104,7 +104,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
         int var7 = arg0->unknown_54_;
         var2 = fix32ReduceAngle0To2Pi(var2);
         var7 = fix32ReduceAngle0To2Pi(var7);
-        int var8 = arg0->unknown_148_;
+        int var8 = arg0->turnSpeed_148_;
         int var9 = fix32SignedAngleDistance(var7, var2);
         if (var9 > 0) {
             if (var9 < var8) var7 = var2;
@@ -117,6 +117,6 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
         if (IsTouchDragged_020968d0(var5, 0) || !var5->isTouchActive_224_)
             SetFacingInstantly_02033874((Struct_02033834*)arg0, var7);
     }
-    arg0->unknown_b2_ = arg0->unknown_144_;
-    arg0->unknown_b4_ = arg0->unknown_144_;
+    arg0->unknown_b2_ = arg0->moveSpeed_144_;
+    arg0->unknown_b4_ = arg0->moveSpeed_144_;
 }

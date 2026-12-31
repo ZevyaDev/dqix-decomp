@@ -88,7 +88,7 @@ struct Struct_ov017_021ab860_4 {
     short lastScriptedBattleId_1e_;
     int eventId_20_, arrivalEventId_24_, scriptedBattleId_28_, battleZoneId_2c_;
     char unknown_30_[0x6c - 0x30];
-    short unknown_6c_;
+    short ladderFeatureId_6c_;
     char unknown_6e_[2];
 };
 
@@ -179,7 +179,7 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
             zoneEntry->battleZoneId_2c_ = -1;
             zoneEntry->lastScriptedBattleId_1e_ = -1;
             zoneEntry->hasEntrySound_c_ = 0;
-            zoneEntry->unknown_6c_ = -1;
+            zoneEntry->ladderFeatureId_6c_ = -1;
             zoneEntry->zoneId_0_ = data_ov017_021d83b0.exitZoneId_8_;
             zoneEntry->position_10_ = data_ov017_021d83bc;
             zoneEntry->rotationY_1c_ = data_ov017_021d83b0.exitRotationY_18_;

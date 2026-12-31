@@ -3,7 +3,7 @@
 
 struct Struct_020def98_2 {
     void *unknown_0_;
-    void *unknown_4_;
+    void *pName_4_;
     unsigned char unknown_8_[0x20 - 8];
 };
 
@@ -15,15 +15,15 @@ struct Struct_020df6cc {
 // USA: func_020df6cc
 extern "C" ARM int func_020df6cc(void *arg0, Struct_020def98_2 *arg1, int arg2, Struct_020def98_2 *arg3)
 {
-    void *var0 = arg1->unknown_4_;
+    void *var0 = arg1->pName_4_;
     void *var1 = arg1->unknown_0_;
     memcpy(arg1, arg3, sizeof(Struct_020def98_2));
-    arg1->unknown_4_ = var0;
+    arg1->pName_4_ = var0;
     arg1->unknown_0_ = var1;
 
     {
-        void *var2 = arg1->unknown_4_;
-        void *var3 = arg3->unknown_4_;
+        void *var2 = arg1->pName_4_;
+        void *var3 = arg3->pName_4_;
         if (var2 != NULL) {
             if (var3 == NULL) {
                 *(char*)var2 = 0;

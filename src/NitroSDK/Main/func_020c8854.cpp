@@ -8,8 +8,8 @@ struct Struct_020c8768;
 extern "C" Struct_020c8768* func_020c8768(Struct_020c8768* arg0, Struct_020c8768* arg1);
 
 struct Struct_020c87ac {
-    struct Struct_020c87ac* unknown_0_;
-    struct Struct_020c87ac* unknown_4_;
+    struct Struct_020c87ac* pPrevious_0_;
+    struct Struct_020c87ac* pNext_4_;
     unsigned int unknown_8_;
 };
 
@@ -48,7 +48,7 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
     if (var2 != 0) {
         do {
             if (arg2 <= (int)var2->unknown_8_) break;
-            var2 = var2->unknown_4_;
+            var2 = var2->pNext_4_;
         } while (var2 != 0);
     }
     if (var2 == 0) {
@@ -62,13 +62,13 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
         var2->unknown_8_ = arg2;
         struct Struct_020c87ac* var5 = (struct Struct_020c87ac*)((char*)var2 + arg2);
         var5->unknown_8_ = var4;
-        var5->unknown_0_ = var2->unknown_0_;
-        var5->unknown_4_ = var2->unknown_4_;
-        if (var5->unknown_4_ != 0) {
-            var5->unknown_4_->unknown_0_ = var5;
+        var5->pPrevious_0_ = var2->pPrevious_0_;
+        var5->pNext_4_ = var2->pNext_4_;
+        if (var5->pNext_4_ != 0) {
+            var5->pNext_4_->pPrevious_0_ = var5;
         }
-        if (var5->unknown_0_ != 0) {
-            var5->unknown_0_->unknown_4_ = var5;
+        if (var5->pPrevious_0_ != 0) {
+            var5->pPrevious_0_->pNext_4_ = var5;
         } else {
             var1->unknown_4_ = var5;
         }

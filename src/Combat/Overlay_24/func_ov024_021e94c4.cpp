@@ -12,8 +12,8 @@ struct Struct_ov024_021e94c4 {
 struct Struct_ov024_021e94c4_2 {
     char unknown_0_[0x24];
     unsigned int : 10;
-    unsigned int unknown_25_2_ : 10;
-    unsigned int unknown_26_4_ : 10;
+    unsigned int partyMessageId_25_2_ : 10;
+    unsigned int enemyMessageId_26_4_ : 10;
     unsigned int : 2;
 };
 
@@ -49,5 +49,5 @@ extern "C" ARM int func_ov024_021e94c4(Struct_ov024_021e94c4* arg0, int arg1,
 
         }
     }
-    return SelectPartyOrEnemyMessage_ov024_021da644(arg1, arg2->unknown_25_2_, arg2->unknown_26_4_);
+    return SelectPartyOrEnemyMessage_ov024_021da644(arg1, arg2->partyMessageId_25_2_, arg2->enemyMessageId_26_4_);
 }

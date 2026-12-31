@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0224e5a4_2 {
-	int unknown_0_;
-	int unknown_4_;
+	int errorKind_0_;
+	int errorCode_4_;
 };
 extern Struct_ov031_0224e5a4_2 gNetworkError_ov031_0224e5a4;
 
 // USA: func_ov031_022119d0
 extern "C" ARM int func_ov031_022119d0(int *arg0, int *arg1) {
 	if (arg0 != 0) {
-		*arg0 = gNetworkError_ov031_0224e5a4.unknown_4_;
+		*arg0 = gNetworkError_ov031_0224e5a4.errorCode_4_;
 	}
 	if (arg1 != 0) {
-		switch (gNetworkError_ov031_0224e5a4.unknown_0_) {
+		switch (gNetworkError_ov031_0224e5a4.errorKind_0_) {
 			case 2:
 			case 3:
 			case 4:
@@ -55,5 +55,5 @@ extern "C" ARM int func_ov031_022119d0(int *arg0, int *arg1) {
 				break;
 		}
 	}
-	return gNetworkError_ov031_0224e5a4.unknown_0_;
+	return gNetworkError_ov031_0224e5a4.errorKind_0_;
 }

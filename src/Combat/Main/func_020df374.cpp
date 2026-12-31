@@ -4,7 +4,7 @@
 
 struct Struct_020def98 {
     void* unknown_0_;
-    void* unknown_4_;
+    void* pName_4_;
     unsigned int unknown_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
     unsigned int unknown_9_1_ : 23;

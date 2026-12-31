@@ -13,7 +13,7 @@ struct Struct_020c04e8 {
     unsigned long unknown_0_, unknown_4_, unknown_8_, unknown_c_;
     unsigned long long unknown_10_;
     union {
-        unsigned long unknown_18_[16];
+        unsigned long blockBuffer_18_[16];
         unsigned char unknown1_18_[64];
     };
 };
@@ -40,7 +40,7 @@ extern "C" ARM void func_020c04e8(Struct_020c04e8* arg0) {
     var2 = arg0->unknown_4_;
     var3 = arg0->unknown_8_;
     var4 = arg0->unknown_c_;
-    var5 = arg0->unknown_18_;
+    var5 = arg0->blockBuffer_18_;
     var6 = gDigest128RoundConstants_020f2050;
 
     var7 = var5;

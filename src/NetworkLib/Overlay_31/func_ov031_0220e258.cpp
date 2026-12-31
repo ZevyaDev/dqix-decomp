@@ -21,7 +21,7 @@ struct Struct_ov031_0220e258 {
     unsigned short pendingRequest_2280_;
     unsigned short unknown_2282_;
     char unknown_2284_[0x74];
-    unsigned short unknown_22f8_;
+    unsigned short detailCode_22f8_;
 };
 extern Struct_ov031_0220e258* gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
         break;
     }
     case 1:
-        gAccessPointConnection_ov031_0224e53c->unknown_22f8_ = arg0->unknown_e_;
+        gAccessPointConnection_ov031_0224e53c->detailCode_22f8_ = arg0->unknown_e_;
     case 6:
     case 11:
     case 12:

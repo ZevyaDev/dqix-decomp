@@ -14,7 +14,7 @@ struct Struct_ov005_021556e4
     unsigned int unknown_12_4_ : 8;
     unsigned int unknown_13_4_ : 4;
     int unknown_14_;
-    short unknown_18_;
+    short itemId_18_;
     unsigned short unknown_1a_;
 };
 
@@ -78,7 +78,7 @@ extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg
     case 3:
         var4[0] = 'a';
         var4[1] = 0;
-        if (var1 != NULL && var1->unknown_18_ > -1)
+        if (var1 != NULL && var1->itemId_18_ > -1)
         {
             int var6 = (int)GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, arg0->gender_3b_) / 100;
             if ((unsigned int)var6 >= 10)
@@ -88,7 +88,7 @@ extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg
             if (var8 == 0)
                 return false;
             var4[0] = var8;
-            if (var6 == 3 && arg0->gender_3b_ == 0 && var0->unknown_18_ == 0x2329)
+            if (var6 == 3 && arg0->gender_3b_ == 0 && var0->itemId_18_ == 0x2329)
                 var4[0] = 'f';
         }
         break;

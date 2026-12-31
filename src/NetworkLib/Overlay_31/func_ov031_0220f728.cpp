@@ -10,7 +10,7 @@ struct Struct_ov031_0220f728_2 {
 
 struct Struct_ov031_0220f728 {
     unsigned char unknown_0_[0x24];
-    struct Struct_ov031_0220f728_2* unknown_24_;
+    struct Struct_ov031_0220f728_2* pCurrentRequest_24_;
 };
 
 extern struct Struct_ov031_0220f728* gDataTransferWorker_ov031_0224e580;
@@ -21,9 +21,9 @@ extern "C" void EndDataTransferRequest_ov031_0220fed8(void);
 // USA: func_ov031_0220f728
 extern "C" ARM void func_ov031_0220f728(void) {
     if (BeginDataTransferRequest_ov031_0220fe44(0)) {
-        struct Struct_ov031_0220f728_2* var0 = gDataTransferWorker_ov031_0224e580->unknown_24_;
+        struct Struct_ov031_0220f728_2* var0 = gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_;
         var0->unknown_24_ = *var0->unknown_c_;
-        var0 = gDataTransferWorker_ov031_0224e580->unknown_24_;
+        var0 = gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_;
         var0->unknown_20_ = 1;
     }
     EndDataTransferRequest_ov031_0220fed8();

@@ -15,7 +15,7 @@ struct Struct_020b27c8 {
 };
 
 struct Struct_020b1020 {
-    Struct_020b27c8* unknown_0_;
+    Struct_020b27c8* pFontData_0_;
 };
 
 struct Struct_020b23a8 {
@@ -39,7 +39,7 @@ extern "C" int func_020b0f00(const Struct_020b1020* arg0, int arg1, const void* 
 extern "C" void func_020b23a8(const Struct_020b23a8* arg0, int arg1, int arg2, int arg3, const void* arg4, const void** arg5, Struct_020b245c arg6);
 
 static inline int inline_020b1020(const Struct_020b1020* arg0) {
-    return arg0->unknown_0_->unknown_1_;
+    return arg0->pFontData_0_->unknown_1_;
 }
 
 static inline int inline_020b245c(const Struct_020b23a8* arg0, const void* arg1, const void** arg2) {

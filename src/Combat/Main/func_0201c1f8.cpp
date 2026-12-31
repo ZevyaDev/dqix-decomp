@@ -4,7 +4,7 @@
 struct Struct_0201c1f8;
 struct Struct_0201c1f8_2 {
     unsigned short unknown_0_, unknown_2_;
-    unsigned char unknown_4_;
+    unsigned char groupIndex_4_;
     char unknown_5_[8], unknown_d_[28];
     unsigned char unknown_29_0_ : 3;
     unsigned char unknown_29_3_ : 1;
@@ -34,7 +34,7 @@ extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
     var0.unknown_0_ = 0;
     var0.unknown_2_ = 0;
     var0.unknown_5_[0] = 0;
-    var0.unknown_4_ = 0;
+    var0.groupIndex_4_ = 0;
     var0.unknown_29_0_ = 0;
     var0.unknown_29_4_ = 1;
     var0.unknown_29_3_ = 0;

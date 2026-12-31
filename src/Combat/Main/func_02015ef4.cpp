@@ -41,11 +41,11 @@ struct Struct_02015ef4_6 {
 struct Struct_02015ef4_7 {
     char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 20;
-    unsigned int unknown_12_4_ : 8;
+    unsigned int graphicLetter_12_4_ : 8;
     unsigned int unknown_13_4_ : 4;
     short unknown_14_;
     short unknown_16_;
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_02015ef4_8 {
@@ -124,10 +124,10 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
                 return 0;
             } else if (var9->unknown_4_2_ == 2) {
                 Struct_02015ef4_7* var11 = (Struct_02015ef4_7*)FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_struct_2754_, var9->unknown_2_);
-                if (var11 && var11->unknown_18_ != 0x5617) {
+                if (var11 && var11->itemId_18_ != 0x5617) {
                     int var12 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var11, 0);
                     char var13[0x50];
-                    sprintf(var13, data_020ef20b, (signed char)var11->unknown_12_4_, var12);
+                    sprintf(var13, data_020ef20b, (signed char)var11->graphicLetter_12_4_, var12);
                     var1->unknown_12_ = var3->QueueLoadFile(var13, 0);
                     var1->unknown_16_ = 4;
                     return 0;

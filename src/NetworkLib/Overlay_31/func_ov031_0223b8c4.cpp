@@ -16,10 +16,10 @@ struct Struct_ov031_0223b8c4 {
 
 struct Struct_ov031_0223b8c4_2 {
     char unknown_0_[0x200];
-    Struct_ov031_0223b8c4 unknown_200_;
-    Struct_ov031_0223b8c4 unknown_210_;
+    Struct_ov031_0223b8c4 frontNode_200_;
+    Struct_ov031_0223b8c4 backNode_210_;
     int unknown_220_;
-    void* unknown_224_;
+    void* pFreeStack_224_;
 };
 
 extern Struct_ov031_0223b8c4_2* gOAMRangeAllocators_ov031_02290d28;
@@ -35,12 +35,12 @@ static inline Struct_ov031_0223b8c4_2* inline_ov031_0223b8c4(int arg0) {
 
 // USA: func_ov031_0223b8c4
 extern "C" ARM Struct_ov031_0223b8c4* func_ov031_0223b8c4(int arg0, int arg1, int arg2) {
-    Struct_ov031_0223b8c4* var0 = PopPointerFromStack_ov031_0223bfa0(inline_ov031_0223b8c4(arg0)->unknown_224_);
+    Struct_ov031_0223b8c4* var0 = PopPointerFromStack_ov031_0223bfa0(inline_ov031_0223b8c4(arg0)->pFreeStack_224_);
     Struct_ov031_0223b8c4* var1;
     unsigned int var2 = DisableSpecificInterrupts(1);
     if (arg2) {
-        var1 = &inline_ov031_0223b8c4(arg0)->unknown_200_;
-        if (var1 != &inline_ov031_0223b8c4(arg0)->unknown_210_) {
+        var1 = &inline_ov031_0223b8c4(arg0)->frontNode_200_;
+        if (var1 != &inline_ov031_0223b8c4(arg0)->backNode_210_) {
             do {
                 Struct_ov031_0223b8c4* var3 = var1->unknown_4_;
                 unsigned char* var4 = var1->unknown_8_ + var1->unknown_c_ * 8;
@@ -50,12 +50,12 @@ extern "C" ARM Struct_ov031_0223b8c4* func_ov031_0223b8c4(int arg0, int arg1, in
                     break;
                 }
                 var1 = var3;
-            } while (var1 != &gOAMRangeAllocators_ov031_02290d28[arg0].unknown_210_);
+            } while (var1 != &gOAMRangeAllocators_ov031_02290d28[arg0].backNode_210_);
         }
-        if (var1 == &gOAMRangeAllocators_ov031_02290d28[arg0].unknown_210_) func_020c9be0();
+        if (var1 == &gOAMRangeAllocators_ov031_02290d28[arg0].backNode_210_) func_020c9be0();
     } else {
-        var1 = &inline_ov031_0223b8c4(arg0)->unknown_210_;
-        if (var1 != &inline_ov031_0223b8c4(arg0)->unknown_200_) {
+        var1 = &inline_ov031_0223b8c4(arg0)->backNode_210_;
+        if (var1 != &inline_ov031_0223b8c4(arg0)->frontNode_200_) {
             do {
                 Struct_ov031_0223b8c4* var5 = var1->unknown_0_;
                 unsigned char* var6 = var1->unknown_8_ - arg1 * 8;
@@ -65,9 +65,9 @@ extern "C" ARM Struct_ov031_0223b8c4* func_ov031_0223b8c4(int arg0, int arg1, in
                     break;
                 }
                 var1 = var5;
-            } while (var1 != &gOAMRangeAllocators_ov031_02290d28[arg0].unknown_200_);
+            } while (var1 != &gOAMRangeAllocators_ov031_02290d28[arg0].frontNode_200_);
         }
-        if (var1 == &gOAMRangeAllocators_ov031_02290d28[arg0].unknown_200_) func_020c9be0();
+        if (var1 == &gOAMRangeAllocators_ov031_02290d28[arg0].frontNode_200_) func_020c9be0();
     }
     EnableSpecificInterrupts(var2);
     var0->unknown_c_ = arg1;

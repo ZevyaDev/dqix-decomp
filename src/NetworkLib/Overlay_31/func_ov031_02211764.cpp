@@ -2,7 +2,7 @@
 
 extern "C" int func_ov031_022119d0(int* arg0, int* arg1);
 
-struct Struct_ov031_0224e598 { int unknown_0_; int unknown_4_; };
+struct Struct_ov031_0224e598 { int errorKind_0_; int errorCode_4_; };
 extern Struct_ov031_0224e598 gDataTransferError_ov031_0224e598;
 
 // USA: func_ov031_02211764
@@ -10,10 +10,10 @@ extern "C" ARM int func_ov031_02211764(int* arg0, int* arg1) {
     int var0 = func_ov031_022119d0(arg0, arg1);
     if (var0 != 0) return var0;
     if (arg0 != 0) {
-        *arg0 = gDataTransferError_ov031_0224e598.unknown_4_;
+        *arg0 = gDataTransferError_ov031_0224e598.errorCode_4_;
     }
     if (arg1 != 0) {
-        switch (gDataTransferError_ov031_0224e598.unknown_0_) {
+        switch (gDataTransferError_ov031_0224e598.errorKind_0_) {
         case 0:
             *arg1 = 0;
             break;
@@ -27,5 +27,5 @@ extern "C" ARM int func_ov031_02211764(int* arg0, int* arg1) {
             break;
         }
     }
-    return gDataTransferError_ov031_0224e598.unknown_0_;
+    return gDataTransferError_ov031_0224e598.errorKind_0_;
 }

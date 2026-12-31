@@ -3,9 +3,9 @@
 
 struct Struct_020cd494
 {
-    Struct_020cd494* unknown_0_;
+    Struct_020cd494* pNext_0_;
     void (*unknown_4_)(void* object);
-    void* unknown_8_;
+    void* pObject_8_;
 };
 
 int DisableIRQInterrupts();
@@ -31,9 +31,9 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
 
             while (var7)
             {
-                Struct_020cd494* var8 = var7->unknown_0_;
+                Struct_020cd494* var8 = var7->pNext_0_;
                 const unsigned int var9 = (unsigned int)var7->unknown_4_;
-                const unsigned int var10 = (unsigned int)var7->unknown_8_;
+                const unsigned int var10 = (unsigned int)var7->pObject_8_;
 
                 if (var10 == 0 && var9 >= var2 && var9 < var3 ||
                     var10 >= var2 && var10 < var3)
@@ -44,16 +44,16 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
                     }
                     else
                     {
-                        var1->unknown_0_ = var7;
+                        var1->pNext_0_ = var7;
                     }
                     if (var6 == var7)
                     {
                         var6 = gGlobalDestructorList_020f33b0 = var8;
                     }
-                    var1 = var7, var7->unknown_0_ = NULL;
+                    var1 = var7, var7->pNext_0_ = NULL;
                     if (var5)
                     {
-                        var5->unknown_0_ = var8;
+                        var5->pNext_0_ = var8;
                     }
                 }
                 else
@@ -72,10 +72,10 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
 
         do
         {
-            Struct_020cd494* var11 = var0->unknown_0_;
+            Struct_020cd494* var11 = var0->pNext_0_;
             if (var0->unknown_4_)
             {
-                var0->unknown_4_(var0->unknown_8_);
+                var0->unknown_4_(var0->pObject_8_);
             }
             var0 = var11;
         } while (var0);

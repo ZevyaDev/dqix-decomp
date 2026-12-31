@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0220fb28_3 {
-    int unknown_0_;
-    unsigned int unknown_4_;
-    int unknown_8_;
+    int messageSize_0_;
+    unsigned int signature_4_;
+    int messageType_8_;
     int unknown_c_;
     int unknown_10_;
 };
@@ -16,7 +16,7 @@ struct Struct_ov031_0220fb28 {
 
 struct Struct_ov031_0220fb28_2 {
     unsigned char unknown_0_[0x24];
-    Struct_ov031_0220fb28* unknown_24_;
+    Struct_ov031_0220fb28* pCurrentRequest_24_;
     unsigned char unknown_28_[8];
     int unknown_30_;
 };
@@ -33,11 +33,11 @@ extern "C" void EndDataTransferRequest_ov031_0220fed8();
 extern "C" ARM void func_ov031_0220fb28() {
     unsigned char var0[0x414];
     Struct_ov031_0220fb28_3* var1 = (Struct_ov031_0220fb28_3*)var0;
-    func_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_8_, var1);
-    var1->unknown_0_ = 0x14;
-    var1->unknown_4_ = 0x44535359;
-    var1->unknown_8_ = 0xd0;
-    var1->unknown_c_ = gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_4_;
+    func_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_8_, var1);
+    var1->messageSize_0_ = 0x14;
+    var1->signature_4_ = 0x44535359;
+    var1->messageType_8_ = 0xd0;
+    var1->unknown_c_ = gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_4_;
     if ((var1->unknown_10_ = gDataTransferWorker_ov031_0224e580->unknown_30_) == 0) return;
     if (BeginDataTransferRequest_ov031_0220fe44((int)func_ov031_0220ff34)) {
         if (SendDataTransferMessage_ov031_0220ff18(var1)) WaitForDataTransferReply_ov031_0220fea0();

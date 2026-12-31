@@ -13,14 +13,14 @@ struct Struct_020b0e6c_2 {
 };
 
 struct Struct_020b0e6c {
-    struct Struct_020b0e6c_2* unknown_0_;   // 0x0
+    struct Struct_020b0e6c_2* pFontData_0_;   // 0x0
 };
 
 extern "C" int func_020b0d80(struct Struct_020b0e6c_3*, unsigned int);
 
 // USA: func_020b0e6c
 extern "C" ARM int func_020b0e6c(struct Struct_020b0e6c* arg0, unsigned int arg1) {
-    struct Struct_020b0e6c_3* var0 = arg0->unknown_0_->unknown_10_;
+    struct Struct_020b0e6c_3* var0 = arg0->pFontData_0_->unknown_10_;
     if (var0 != NULL) {
         do {
             if (var0->unknown_0_ <= arg1 && arg1 <= var0->unknown_2_) {
