@@ -48,7 +48,7 @@ struct Struct_ov000_02166540_2 {
         };
         struct {
             unsigned char unknown1_0_[0x278];
-            Struct_ov000_02166540_9 unknown_278_;
+            Struct_ov000_02166540_9 monsterTableView_278_;
         };
     };
 };
@@ -98,7 +98,7 @@ extern "C" ARM void SpawnBattleEnemy_ov000_02166540(Struct_ov000_02161c0c_3* bat
     if (combatantIndex < 0xc0 || combatantIndex > 0xc7) return;
     GameState* gameState = GameState::GetInstance();
     void* gameResources = GetGameResources();
-    Struct_ov000_02166540_9* monsterTableView = &battleScene->pBattleSetup_2a0_->unknown_278_;
+    Struct_ov000_02166540_9* monsterTableView = &battleScene->pBattleSetup_2a0_->monsterTableView_278_;
     int enemySlot = combatantIndex - 0xc0;
     Struct_ov000_02166540_4* enemyModel = 0;
     for (int i = 0; i < 4; i++) {

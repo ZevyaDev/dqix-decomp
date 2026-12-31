@@ -41,11 +41,11 @@ struct DisplayWindow_020439b0_4;
 extern "C" void ApplyDisplayWindow_020e2c34(struct DisplayWindow_020439b0_4* displayWindow);
 
 struct Struct_020439b0_5 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
-    short unknown_6_;
-    int unknown_8_;
+    short x_0_;
+    short y_2_;
+    short width_4_;
+    short height_6_;
+    int state_8_;
 };
 
 struct Struct_02042b98_3 {
@@ -120,19 +120,19 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
 
                 }
 
-                if (messageWindow->unknown_19c4_ != 0 && messageWindow->unknown_19c3_ != 0) {
+                if (messageWindow->hasSpeakerName_19c4_ != 0 && messageWindow->unknown_19c3_ != 0) {
                     struct Struct_02042b98_3* var8 = (Struct_02042b98_3*)(window + Enum_020439b0_6624);
                     var8->unknown_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2352));
-                    int var9 = (var8->unknown_440_ != 0) ? (var8->unknown_440_->unknown_8_ == 2) : 0;
+                    int var9 = (var8->unknown_440_ != 0) ? (var8->unknown_440_->state_8_ == 2) : 0;
                     if (var9) {
                         short var10, var11, var12, var13;
                         if (var8->unknown_440_ != 0) {
-                            var10 = var8->unknown_440_->unknown_0_;
-                            var11 = var8->unknown_440_->unknown_2_;
+                            var10 = var8->unknown_440_->x_0_;
+                            var11 = var8->unknown_440_->y_2_;
                         }
                         if (var8->unknown_440_ != 0) {
-                            var12 = var8->unknown_440_->unknown_4_;
-                            var13 = var8->unknown_440_->unknown_6_;
+                            var12 = var8->unknown_440_->width_4_;
+                            var13 = var8->unknown_440_->height_6_;
                         }
                         SetRect_0204408c(&var4.unknown1_0_, var10 + offsetX, var11 + offsetY, var12, var13);
                         func_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var4);
@@ -236,7 +236,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
     {
         int i;
         for (i = 0; i < 2; i++) {
-            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->unknown_1964_[i], 0);
+            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->displayWindows_1964_[i], 0);
         }
     }
 
@@ -270,10 +270,10 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         }
     }
 
-    if ((*(Struct_020439b0_5*)(window + Enum_020439b0_2324)).unknown_8_ >= 2) {
-        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->unknown_1964_[0], 4, 0x76, 0xf8, 0x46);
+    if ((*(Struct_020439b0_5*)(window + Enum_020439b0_2324)).state_8_ >= 2) {
+        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->displayWindows_1964_[0], 4, 0x76, 0xf8, 0x46);
         if ((*(unsigned char*)(window + Enum_020439b0_6498)) != 0) {
-            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->unknown_1964_[0], 1);
+            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->displayWindows_1964_[0], 1);
         }
     }
 
@@ -282,14 +282,14 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         int y = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_;
         int width = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).width_4_;
         int height = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).height_6_;
-        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->unknown_1964_[1], x + 2, y + 2, width - 4, height - 4);
+        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->displayWindows_1964_[1], x + 2, y + 2, width - 4, height - 4);
         if ((*(unsigned char*)(window + Enum_020439b0_6498)) != 0) {
-            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->unknown_1964_[1], 1);
+            SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->displayWindows_1964_[1], 1);
         }
     }
 
     int i;
     for (i = 0; i < 2; i++) {
-        ApplyDisplayWindow_020e2c34((DisplayWindow_020439b0_4*)&messageWindow->unknown_1964_[i]);
+        ApplyDisplayWindow_020e2c34((DisplayWindow_020439b0_4*)&messageWindow->displayWindows_1964_[i]);
     }
 }

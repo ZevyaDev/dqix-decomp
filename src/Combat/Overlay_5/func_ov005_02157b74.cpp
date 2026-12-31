@@ -68,14 +68,14 @@ struct Struct_ov005_02157b74 {
 
 struct Struct_ov005_02157b74_2 {
     char unknown_0_[0xdf4];
-    void* unknown_df4_;
+    void* pItemTable_df4_;
     char unknown_df8_[LOW_REGION(0x19ac - 0xdf8, 0x1a34 - 0xdf8)];
     char unknown_1a34_[0x2d90 - 0x1a34];
     Struct_ov005_02157b74 unknown_2d90_[0x18];
     char unknown_3030_[0x3da8 - 0x3030];
     unsigned char unknown_3da8_;
     unsigned char unknown_3da9_;
-    unsigned char unknown_3daa_;
+    unsigned char bagIconStep_3daa_;
     unsigned char unknown_3dab_;
     unsigned short unknown_3dac_;
     char unknown_3dae_[0x3dbb - 0x3dae];
@@ -84,7 +84,7 @@ struct Struct_ov005_02157b74_2 {
     char unknown_3dbd_[0x3dcc - 0x3dbd];
     unsigned int unknown_3dcc_;
     unsigned char unknown_3dd0_;
-    unsigned char unknown_3dd1_;
+    unsigned char messageCode_3dd1_;
     unsigned char unknown_3dd2_;
 };
 
@@ -146,11 +146,11 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     if (arg1 == 0xffff) {
         int var6 = data_ov005_0215cd40[arg0->unknown_3dbc_];
         short var7 = GetEquippedItem_02052df8((Struct_02052df8*)var5, var6);
-        Struct_ov005_02157b74_5* var8 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)var7);
+        Struct_ov005_02157b74_5* var8 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var7);
         if (var8 == 0) return;
 
         if (var8->unknown_a_2_ == 1) {
-            arg0->unknown_3dd1_ = 0xc;
+            arg0->messageCode_3dd1_ = 0xc;
             arg0->unknown_3dcc_ |= 0x8000;
             return;
         }
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         }
         SetEquippedItem_02052d7c(var5, var6, -1);
         void* var10 = func_02053c6c((unsigned char*)var5);
-        Struct_ov005_02157b74_5* var11 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)var9);
+        Struct_ov005_02157b74_5* var11 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var9);
         if (var11 != 0) {
             SetEquipment_0208358c(var10, var11, var3);
         } else {
@@ -177,10 +177,10 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         }
         if (var7 == 0x4680) {
             if (func_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
-                if (arg0->unknown_3dd1_ == 0xa && arg2 != 0) {
+                if (arg0->messageCode_3dd1_ == 0xa && arg2 != 0) {
                     arg0->unknown_3dd2_ = 0xe;
                 } else {
-                    arg0->unknown_3dd1_ = 0xe;
+                    arg0->messageCode_3dd1_ = 0xe;
                 }
             }
         }
@@ -201,7 +201,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
             for (int var12 = 8; var12 < 0x18; var12++) {
                 if (var7 == arg0->unknown_2d90_[var12].unknown_0_ && arg0->unknown_2d90_[var12].unknown_2_ == 1) {
                     arg0->unknown_3dcc_ |= 0x40;
-                    arg0->unknown_3daa_ = 0;
+                    arg0->bagIconStep_3daa_ = 0;
                     break;
                 }
             }
@@ -212,7 +212,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         return;
     }
 
-    Struct_ov005_02157b74_5* var13 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)arg1);
+    Struct_ov005_02157b74_5* var13 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)arg1);
     if (var13 == 0) return;
 
     unsigned int var14 = var13->unknown_12_4_;
@@ -232,30 +232,30 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     int var16 = GetEquipRestrictions_020dd4c4(var5->unknown_4_, var13);
     if (var16 != 0) {
         if (var16 & 0x100) {
-            arg0->unknown_3dd1_ = 5;
+            arg0->messageCode_3dd1_ = 5;
             return;
         }
         if (var16 & 0x80) {
-            arg0->unknown_3dd1_ = 2;
+            arg0->messageCode_3dd1_ = 2;
             if (GetEquippedItem_02052df8((Struct_02052df8*)var5, 9) == 0x4680) {
-                arg0->unknown_3dd1_ = 7;
+                arg0->messageCode_3dd1_ = 7;
             }
             return;
         }
         if (var16 & 0x10) {
-            arg0->unknown_3dd1_ = 6;
+            arg0->messageCode_3dd1_ = 6;
             return;
         }
         if (var16 & 2) {
-            arg0->unknown_3dd1_ = 4;
+            arg0->messageCode_3dd1_ = 4;
             return;
         }
         if (var16 & 1) {
-            arg0->unknown_3dd1_ = 3;
+            arg0->messageCode_3dd1_ = 3;
             return;
         }
         if (var16 & 4) {
-            arg0->unknown_3dd1_ = 1;
+            arg0->messageCode_3dd1_ = 1;
         }
         return;
     }
@@ -263,9 +263,9 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     short var17 = GetEquippedItem_02052df8((Struct_02052df8*)var5, var15);
     if (var17 == (short)arg1) return;
 
-    Struct_ov005_02157b74_5* var18 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)var17);
+    Struct_ov005_02157b74_5* var18 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var17);
     if (var18 != 0 && var18->unknown_a_2_ == 1) {
-        arg0->unknown_3dd1_ = 0xc;
+        arg0->messageCode_3dd1_ = 0xc;
         arg0->unknown_3dcc_ |= 0x8000;
         return;
     }
@@ -273,7 +273,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     if (var15 >= 0) {
         if (var17 == 0x4680) {
             if (func_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
-                arg0->unknown_3dd1_ = 0xe;
+                arg0->messageCode_3dd1_ = 0xe;
             }
         }
         SetEquippedItem_02052d7c(var5, var15, (unsigned short)arg1);
@@ -288,17 +288,17 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     }
 
     if (var14 == 0x62) {
-        Struct_ov005_02157b74_6* var20 = FindItemWithSameGraphicNumbers_020deda4((int)arg0->unknown_df4_, 0x61, (Struct_020deda4*)var13);
+        Struct_ov005_02157b74_6* var20 = FindItemWithSameGraphicNumbers_020deda4((int)arg0->pItemTable_df4_, 0x61, (Struct_020deda4*)var13);
         if (var20 != 0) {
             GetAppearance_02052e2c((Struct_02052e2c*)var5)->unknown_16_ = var20->unknown_18_;
         }
     }
 
     if (var13->unknown_a_2_ == 1) {
-        if (arg0->unknown_3dd1_ == 0xe) {
+        if (arg0->messageCode_3dd1_ == 0xe) {
             arg0->unknown_3dd2_ = 0xe;
         }
-        arg0->unknown_3dd1_ = 0xd;
+        arg0->messageCode_3dd1_ = 0xd;
         arg0->unknown_3dcc_ |= 0x8000;
         SetStatusFlags_020483f0((unsigned char*)var5, 4);
         QueuePartyMemberStatusPacket_ov017_021c9e00(var4, 0, 0, 1);
@@ -340,7 +340,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     for (int var25 = 8; var25 < 0x18; var25++) {
         if (var17 == arg0->unknown_2d90_[var25].unknown_0_ && arg0->unknown_2d90_[var25].unknown_2_ == 1) {
             arg0->unknown_3dcc_ |= 0x40;
-            arg0->unknown_3daa_ = 0;
+            arg0->bagIconStep_3daa_ = 0;
             break;
         }
     }

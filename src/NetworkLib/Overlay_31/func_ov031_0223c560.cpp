@@ -8,12 +8,12 @@ struct Struct_020b1d48_2 {
     unsigned char unknown_d_[3];
     int unknown_10_;
     void* unknown_14_;
-    Struct_020b1d48_2* unknown_18_;
-    void* unknown_1c_;
-    int unknown_20_;
-    int unknown_24_;
+    Struct_020b1d48_2* pTextLayer_18_;
+    void* pFont_1c_;
+    int characterSpacing_20_;
+    int lineSpacing_24_;
     int unknown_28_;
-    void* unknown_2c_;
+    void* pTask_2c_;
 };
 struct Struct_020b1d48 { unsigned char unknown_0_[8]; };
 struct Struct_ov031_0223c560 {
@@ -53,14 +53,14 @@ extern "C" ARM Struct_020b1d48_2* OpenScreenTextLayer_ov031_0223c560(int isSubSc
     }
     func_020b1e94(textLayer, textLayer->unknown_28_, widthInTiles, heightInTiles, 4);
     void* font = &gScreenTextSystem_ov031_02290d38->unknown_0_[fontIndex];
-    textLayer->unknown_18_ = textLayer;
-    textLayer->unknown_1c_ = font;
-    textLayer->unknown_20_ = 1;
-    textLayer->unknown_24_ = 1;
+    textLayer->pTextLayer_18_ = textLayer;
+    textLayer->pFont_1c_ = font;
+    textLayer->characterSpacing_20_ = 1;
+    textLayer->lineSpacing_24_ = 1;
     void* screenBase = isSubScreen == 1 ? GetSubBG0ScreenBase() : GetMainBG0ScreenBase();
     int firstCharacter = gScreenTextLayerFirstCharacters_ov031_022493ac[isSubScreen];
     func_020b1f48(screenBase, widthInTiles, heightInTiles, 0, 0, 0x20, firstCharacter, 0xf);
     FillTextLayer_ov031_0223ca40(textLayer, 0);
-    textLayer->unknown_2c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223c6d8, &gScreenTextSystem_ov031_02290d38->unknown_67c_[isSubScreen], 0xc8);
+    textLayer->pTask_2c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223c6d8, &gScreenTextSystem_ov031_02290d38->unknown_67c_[isSubScreen], 0xc8);
     return textLayer;
 }

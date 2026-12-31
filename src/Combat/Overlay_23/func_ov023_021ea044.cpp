@@ -21,7 +21,7 @@ extern "C" ARM int func_ov023_021ea044(void* arg0) {
     BattleRecords_02061c04 var1;
     GetBattleRecords_020ac4c0(&var1);
 
-    PlayTime_020ac4f8 var2 = GetPlayTimeWithElapsedTime_ov023_021e8fe8(var1.unknown_68_.multiplayerTime_4_, 1);
+    PlayTime_020ac4f8 var2 = GetPlayTimeWithElapsedTime_ov023_021e8fe8(var1.playTimes_68_.multiplayerTime_4_, 1);
 
     SetScriptRefInt_ov017_021d6134(&var0[0], var2.hours_0_);
     SetScriptRefInt_ov017_021d6134(&var0[1], var2.minutes_2_);

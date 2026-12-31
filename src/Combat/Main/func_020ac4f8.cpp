@@ -35,7 +35,7 @@ extern "C" ARM int AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded) {
     hours = 0;
     minutes = 0;
     seconds = 0;
-    var6 = &records.unknown_68_;
+    var6 = &records.playTimes_68_;
     GetElapsedPlayTime_020103f0((struct GameState_020103f0*)gameState, &hours, &minutes, &seconds);
 
     AddPlayTimeHours_020ac614(&records.playTimes_0_.playTime_0_, hours);

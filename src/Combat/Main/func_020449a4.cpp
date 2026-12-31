@@ -2,7 +2,7 @@
 
 struct Struct_020449a4 {
     char unknown_0_[0x1860];
-    int unknown_1860_;
+    int characterWidth_1860_;
     int lineHeight_1864_;
     char unknown_1868_[0x19b1 - 0x1868];
     unsigned char isFrameVisible_19b1_;
@@ -105,7 +105,7 @@ extern "C" ARM const char* func_020449a4(Struct_020449a4* arg0, const char* arg1
             }
             int var11 = ParseDecimal_02005a94(arg1 + (var8 + 1));
             if (var11 <= 0) var11 = 16;
-            arg0->unknown_1860_ = var10;
+            arg0->characterWidth_1860_ = var10;
             arg0->lineHeight_1864_ = var11;
             arg1 += var9 + 1;
         } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00c3)) {

@@ -90,7 +90,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
             func_0206cb14(window, 10, var2[var3]);
         }
         memset(window->unknown_1752_, 0xff01, sizeof(window->unknown_1752_));
-        window->unknown_19c4_ = 0;
+        window->hasSpeakerName_19c4_ = 0;
         window->unknown_19c3_ = 0;
         window->unknown_1772_ = 0;
         window->unknown_1774_ = 0;
@@ -115,7 +115,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_1730_ = 0xc;
         window->lineHeight_1864_ = 0x10;
         window->unknown_174c_ = 0x7fff;
-        window->unknown_9a4_ = 3;
+        window->lineCount_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
         window->isTextCentered_19b8_ = 0;
         window->isFrameVisible_19b1_ = 1;
@@ -196,7 +196,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->hasNextPageMarker_19ca_ = 1;
         window->isScrolling_19b4_ = 0;
         for (int var7 = 0; var7 < 2; var7++) {
-            SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var7].unknown_0_, 0);
+            SetDisplayWindowEnabled_020e2cc4(&window->displayWindows_1964_[var7].unknown_0_, 0);
         }
         if (window->pTextureArena_1e28_ != 0) ((TextureArena*)(window->pTextureArena_1e28_))->Reset();
     }
@@ -255,7 +255,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         }
         memset(window->unknown_1882_, 0xff01, sizeof(window->unknown_1882_));
         memset(window->unknown_1902_, 0, sizeof(window->unknown_1902_));
-        window->unknown_19c4_ = 0;
+        window->hasSpeakerName_19c4_ = 0;
         window->unknown_19c3_ = 0;
         window->unknown_1942_ = 0;
         window->unknown_1944_ = 0;
@@ -281,7 +281,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_1860_ = 0xc;
         window->lineHeight_1864_ = 0x10;
         window->unknown_187c_ = 0x7fff;
-        window->unknown_9a4_ = 3;
+        window->lineCount_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
         InitFrameRect_02042fcc(&window->unknown_930_);
         window->isTextCentered_19b8_ = 0;
@@ -367,7 +367,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->hasNextPageMarker_19ca_ = 1;
         window->isScrolling_19b4_ = 0;
         for (int var24 = 0; var24 < 2; var24++) {
-            SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var24], 0);
+            SetDisplayWindowEnabled_020e2cc4(&window->displayWindows_1964_[var24], 0);
         }
         if (window->pTextureArena_1e28_ != 0) {
             ((TextureArena*)(window->pTextureArena_1e28_))->Reset();

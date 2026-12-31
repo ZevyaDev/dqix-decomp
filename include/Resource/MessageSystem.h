@@ -63,7 +63,7 @@ struct MessageWindow_02021b84 {
     int isOpen_998_;
     int textSoundType_99c_;
     int messageState_9a0_;
-    int unknown_9a4_;
+    int lineCount_9a4_;
     unsigned char unknown_878_[8];
     int unknown_880_;
     int unknown_9b4_;
@@ -102,7 +102,7 @@ struct MessageWindow_02021b84 {
     unsigned char pauseTicks_1960_;
     unsigned char pauseTicksLeft_1961_;
     unsigned char unknown_1790_[4];
-    Struct_0204500c unknown_1964_[2];
+    Struct_0204500c displayWindows_1964_[2];
     unsigned char waitIndex_19ac_;
     unsigned char unknown_17dd_;
     unsigned char nextPageMarkerCounter_19ae_;
@@ -127,7 +127,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_17f2_;
     unsigned char unknown_17f3_;
     unsigned char unknown_19c3_;
-    unsigned char unknown_19c4_;
+    unsigned char hasSpeakerName_19c4_;
     unsigned char isFastText_19c5_;
     unsigned char isRevivalSkipped_19c6_;
     unsigned char isAilmentCureSkipped_19c7_;
@@ -212,7 +212,7 @@ struct MessageWindow_02021b84 {
     int isOpen_998_;
     int textSoundType_99c_;
     int messageState_9a0_;
-    int unknown_9a4_;
+    int lineCount_9a4_;
     unsigned char unknown_9a8_[0x8];
     int unknown_9b0_;
     int unknown_9b4_;
@@ -253,7 +253,7 @@ struct MessageWindow_02021b84 {
     unsigned char pauseTicks_1960_;
     unsigned char pauseTicksLeft_1961_;
     unsigned char unknown_1962_[2];
-    DisplayWindow_020439b0 unknown_1964_[2];
+    DisplayWindow_020439b0 displayWindows_1964_[2];
     unsigned char waitIndex_19ac_;
     unsigned char unknown_19ad_;
     unsigned char nextPageMarkerCounter_19ae_;
@@ -277,7 +277,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_19c1_;
     unsigned char unknown_19c2_;
     unsigned char unknown_19c3_;
-    unsigned char unknown_19c4_;
+    unsigned char hasSpeakerName_19c4_;
     unsigned char isFastText_19c5_;
     unsigned char isRevivalSkipped_19c6_;
     unsigned char isAilmentCureSkipped_19c7_;

@@ -20,13 +20,13 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     subScreenDisplay->mapOffsetY_1c_ = 0;
     subScreenDisplay->pImages_20_ = 0;
     subScreenDisplay->imageCount_24_ = 0;
-    subScreenDisplay->unknown_28_ = 0;
+    subScreenDisplay->imageCapacity_28_ = 0;
     subScreenDisplay->pPieces_2c_ = 0;
     subScreenDisplay->pieceCount_30_ = 0;
-    subScreenDisplay->unknown_34_ = 0;
+    subScreenDisplay->pieceCapacity_34_ = 0;
     subScreenDisplay->mapScale_38_ = 0x1000;
     int initialTile = 0x1000 - 0x1400;
-    subScreenDisplay->unknown_3c_ = initialTile;
+    subScreenDisplay->leaderColumn_3c_ = initialTile;
     subScreenDisplay->unknown_40_ = initialTile;
     subScreenDisplay->floorMapScreen_6c_ = 0;
     subScreenDisplay->floorMapFirstTile_70_ = 0;
@@ -36,7 +36,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     subScreenDisplay->pZoneGroups_754_ = 0;
     subScreenDisplay->flags_5a4_ = subScreenDisplay->flags_5a4_ & 1;
     subScreenDisplay->unknown_0_ = 0;
-    subScreenDisplay->unknown_a9c_ = 0;
+    subScreenDisplay->pWorldMapEntries_a9c_ = 0;
 
     for (int i = 0; i < 4; i++) {
         subScreenDisplay->unknown_560_[i] = -1;
@@ -49,20 +49,20 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
 
     subScreenDisplay->partyCount_75c_ = 0;
     subScreenDisplay->unknown_75d_ = 0;
-    subScreenDisplay->unknown_77a_ = 0;
-    subScreenDisplay->unknown_77c_ = 0;
-    subScreenDisplay->unknown_9b4_ = 0;
+    subScreenDisplay->treasureZoneCount_77a_ = 0;
+    subScreenDisplay->pTreasureZones_77c_ = 0;
+    subScreenDisplay->markerPulseTimeMs_9b4_ = 0;
     subScreenDisplay->unknown_760_ = 0;
     subScreenDisplay->isTreasureMapInfoVisible_764_ = 0;
-    subScreenDisplay->unknown_766_ = 0;
+    subScreenDisplay->minTurns_766_ = 0;
     subScreenDisplay->hasTreasureMapImage_768_ = 1;
 
     func_0202445c(subScreenDisplay);
 
-    subScreenDisplay->unknown_9bc_ = 0;
+    subScreenDisplay->blinkTimer_9bc_ = 0;
     subScreenDisplay->isBlinkPhase_9c0_ = 0;
     data_020fdc4c.blinkTimer_c_ = 0;
-    subScreenDisplay->unknown_aa0_ = 0;
+    subScreenDisplay->shipMapPositionCount_aa0_ = 0;
 
     VectorizedMemset(subScreenDisplay->unknown_aa2_, 0, 0x100);
 }

@@ -6,13 +6,13 @@ struct Struct_0203a588_2;
 
 struct MessageWindow_020444e0 {
     char unknown_0_[0x38];
-    void* unknown_38_;
+    void* pCanvasWindow_38_;
 #if defined(jpn)
     char unknown_3c_[0x868 - 0x3c];
 #else
     char unknown1_3c_[0x998 - 0x3c];
 #endif
-    void* unknown_998_;
+    void* isOpen_998_;
 };
 
 struct Struct_ov000_02160c84 {
@@ -90,7 +90,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
     }
     GameState::GetInstance()->GetTickCount();
     struct MessageWindow_020444e0* messageWindow = GetMessageWindow_020421a0();
-    if (messageWindow->unknown_998_) {
+    if (messageWindow->isOpen_998_) {
         DrawMessageWindow_020444e0(messageWindow);
     }
 }

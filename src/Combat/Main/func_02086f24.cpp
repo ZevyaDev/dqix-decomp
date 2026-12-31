@@ -35,20 +35,20 @@ struct PattyMember_0201099c_20 {
     unsigned char isJoiningParty_0_7_ : 1;
     unsigned char color_1_0_ : 4;
     unsigned char unknown_1_4_ : 1;
-    unsigned char unknown_1_5_ : 3;
+    unsigned char npcCompanionKind_1_5_ : 3;
     unsigned char levels_2_[13];
     unsigned char unknown_f_[13];
     int experience_1c_[13];
-    int unknown_50_;
-    unsigned short unknown_54_;
+    int vocation_50_;
+    unsigned short takenVocations_54_;
     char unknown_56_[2];
-    Struct_02086f24_3 unknown_58_[13][3];
+    Struct_02086f24_3 seedBonuses_58_[13][3];
     unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
     unsigned char unknown_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
-    unsigned char unknown_13f_0_ : 3;
+    unsigned char presetIndex_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
     unsigned char name_140_[12];
     Struct_02086f24_3 stats_14c_[4];
@@ -170,8 +170,8 @@ extern const char data_020f1150[];
 #define FX_F32_TO_FX16(x) ((short)(((x) > 0) ? (short)((x) * 4096.0f + 0.5f) : (short)((x) * 4096.0f - 0.5f)))
 
 static inline void inline_02086f24(PattyMember_0201099c_20* arg0, int arg1) {
-    arg0->unknown_54_ |= 1 << arg1;
-    arg0->unknown_50_ = arg1;
+    arg0->takenVocations_54_ |= 1 << arg1;
+    arg0->vocation_50_ = arg1;
 }
 
 static inline int inline_02086f24_2(int arg0) { return arg0 / 8; }
@@ -219,7 +219,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     if (var11 != NULL) {
         var0.unknown_0_6_ = 1;
         var0.color_1_0_ = var11->color_3e_;
-        var0.unknown_13f_0_ = var11->specialPresetNumber_3f_;
+        var0.presetIndex_13f_0_ = var11->specialPresetNumber_3f_;
         inline_02086f24(&var0, var11->vocation_3d_);
 #if defined(jpn)
         sprintf((char*)var0.name_140_, data_020f1150, var11->pName_4_);

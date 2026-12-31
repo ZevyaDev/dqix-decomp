@@ -12,8 +12,8 @@ struct Struct_ov017_021adcb0 {
 	unsigned char unknown_10_;
 	unsigned char unknown_11_;
 	unsigned short unknown_12_;
-	int unknown_14_;
-	int unknown_18_;
+	int partyMemberIndex_14_;
+	int monsterId_18_;
 };
 
 // USA: func_ov017_021c2744
@@ -23,8 +23,8 @@ extern "C" ARM void func_ov017_021c2744(Struct_ov017_021adcb0* arg0) {
 	arg0->unknown_10_ = 0;
 	arg0->unknown_8_ = 0x7d0;
 	arg0->unknown_11_ = 0;
-	arg0->unknown_14_ = 0;
-	arg0->unknown_18_ = -1;
+	arg0->partyMemberIndex_14_ = 0;
+	arg0->monsterId_18_ = -1;
 	arg0->unknown_12_ = 0;
 	arg0->unknown_c_ = 0;
 }

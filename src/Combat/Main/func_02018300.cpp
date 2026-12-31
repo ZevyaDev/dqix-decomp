@@ -15,7 +15,7 @@ struct SoundEffectManager_02108760;
 struct Struct_02018300_3;
 struct Struct_02018300_4 {
     char unknown_0_[0xb2];
-    short unknown_b2_;
+    short moveSpeed_b2_;
 };
 struct Struct_020e6e74 { int unknown_0_[5]; };
 struct Struct_02018300_5 {
@@ -128,7 +128,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     }
     if (isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
         GameObject* protagonist = GameState::GetInstance()->GetProtagonist();
-        ((Struct_02018300_4*)protagonist)->unknown_b2_ = 0;
+        ((Struct_02018300_4*)protagonist)->moveSpeed_b2_ = 0;
         DisablePlayerControl_020397cc((Struct_02018300_3*)protagonist, 1);
         zone->unk_830[0] = 8;
         return;

@@ -107,7 +107,7 @@ struct GameResources
     } substruct_array_3c04[4];
     void* unknown_ptr_array_3ca4[4]; // jpn: offset 3a84
     char unknown_3cb4[0x4080 - 0x3cb4];
-    int unknown_4080_;
+    int isGestureMenuActive_4080_;
     char unknown_4084_[0x4088 - 0x4084];
     void* unknown_ptr_array_4088[3]; // jpn: offset 3e68
     char unknown_4094[0x130];

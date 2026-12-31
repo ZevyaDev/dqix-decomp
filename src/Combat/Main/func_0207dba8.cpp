@@ -16,10 +16,10 @@ extern "C" void StartJoinedBattle_0207dcf0(int battleId);
 extern "C" void EndBattleAndNotifyPlayers_ov017_021c9c64(int battleId, int isFieldMonsterKept);
 
 struct Struct_0207d798 {
-    unsigned short unknown_0_;
-    short unknown_2_;
-    signed char unknown_4_;
-    char unknown_5_;
+    unsigned short battleId_0_;
+    short battleZoneId_2_;
+    signed char ownerObjectIndex_4_;
+    char surpriseSide_5_;
     unsigned short unknown_6_;
     signed char unknown_8_[4];
 };
@@ -37,8 +37,8 @@ extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
     int var5 = var2;
     int var6 = -1;
     for (; var2 < 4; var2++, var1++) {
-        unsigned short var7 = var1->unknown_0_;
-        if (var7 != 0 && var1->unknown_4_ < 0) {
+        unsigned short var7 = var1->battleId_0_;
+        if (var7 != 0 && var1->ownerObjectIndex_4_ < 0) {
             if (var1->unknown_6_ < 0x3e8) {
                 var1->unknown_6_ = var1->unknown_6_ + var0->GetEffectiveDeltaTime();
             } else {
@@ -61,10 +61,10 @@ extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
         int var12;
         for (var12 = var5; var12 < 4; var11++, var12++) {
             signed char* var13 = var11->unknown_8_;
-            if (var11->unknown_0_ == 0) continue;
+            if (var11->battleId_0_ == 0) continue;
             if (var13[var10] != var6) continue;
             var13[var10] = (signed char)var5;
-            StartJoinedBattle_0207dcf0(var11->unknown_0_);
+            StartJoinedBattle_0207dcf0(var11->battleId_0_);
         }
     }
 }

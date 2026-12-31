@@ -17,16 +17,16 @@ struct Struct_ov024_021dd534_2 {
     short unknown_30_;
 };
 
-struct Struct_ov024_021dd534_3 { unsigned short unknown_0_0_ : 6; unsigned short unknown_0_6_ : 3; unsigned short unknown_1_1_ : 7; };
+struct Struct_ov024_021dd534_3 { unsigned short unknown_0_0_ : 6; unsigned short dazzleType_0_6_ : 3; unsigned short unknown_1_1_ : 7; };
 
 struct Struct_ov024_021dd534_4 {
     char unknown_0_[0x14];
     int unknown_14_;
     char unknown_18_[0xa];
-    struct Struct_ov024_021dd534_3 unknown_22_;
+    struct Struct_ov024_021dd534_3 statusFields_22_;
 };
 
-struct Struct_ov024_021dd534_5 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021dd534_5 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 
 struct Struct_ov024_021dd534_6 {
     char unknown_0_[0xc];
@@ -63,7 +63,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2b);
         }
         SetDazzle_02088854((unsigned char*)var0->currentStats_);
-        ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->unknown_22_.unknown_0_6_ = (unsigned char)var3;
+        ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->statusFields_22_.dazzleType_0_6_ = (unsigned char)var3;
     } else {
         var1 = func_ov024_021e9198(arg0, arg2, var3, 0);
         if (var1 == 0) {
@@ -76,6 +76,6 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
     ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var1);
     struct Struct_ov024_021dd534_5* var5 = (struct Struct_ov024_021dd534_5*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var2, var5->unknown_0_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var2, var5->isCriticalHit_0_7_ != 0);
     return var4;
 }

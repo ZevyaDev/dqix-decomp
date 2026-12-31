@@ -30,7 +30,7 @@ struct Struct_ov001_02158ae4_3 {
     Vector3i unknown_144_;
     Vector3i unknown_150_;
     char unknown_15c_[0x8c8];
-    int unknown_a24_;
+    int isEyePlacedByOrbit_a24_;
 };
 struct Struct_ov000_0216df00 { int unknown_0_; Vector3i eye_4_; Vector3i unknown_10_; };
 extern "C" void* func_020100bc(GameState*);
@@ -99,8 +99,8 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
         var2->eye_4_ = arg0->unknown_4c_;
         SetCameraOrbitFromEye_0202eab8(var2);
     }
-    if (arg0->unknown_a24_) {
+    if (arg0->isEyePlacedByOrbit_a24_) {
         SetCameraOrbit_0202e5d8(var2, arg0->unknown_64_, arg0->unknown_68_, arg0->unknown_6c_);
-        arg0->unknown_a24_ = 0;
+        arg0->isEyePlacedByOrbit_a24_ = 0;
     }
 }

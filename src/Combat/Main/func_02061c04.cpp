@@ -244,8 +244,8 @@ extern "C" int GetStoryProgress_0201081c(char*);
 struct Struct_01ff91ac_6 { unsigned int unknown_0_; unsigned short unknown_4_, unknown_6_, unknown_8_; };
 struct Struct_ov009_0218aa28 { int unknown_0_, unknown_4_, unknown_8_; };
 struct Struct_02061c04_29 { int unknown_0_[3]; };
-struct Struct_02061c04_30 { unsigned int unknown_0_0_ : 7; unsigned int unknown_0_7_ : 4; unsigned int unknown_1_3_ : 5;
-                          unsigned int unknown_2_0_ : 5; unsigned int unknown_2_5_ : 6; };
+struct Struct_02061c04_30 { unsigned int year_0_0_ : 7; unsigned int month_0_7_ : 4; unsigned int day_1_3_ : 5;
+                          unsigned int hour_2_0_ : 5; unsigned int minute_2_5_ : 6; };
 union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknown_0_0_ : 9; unsigned int unknown_1_1_ : 2; unsigned int unknown_1_3_ : 3; } unknown1_0_; };
 struct Struct_02061c04_32 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 1; unsigned int unknown_1_3_ : 21; };
 struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
@@ -279,15 +279,15 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     struct Struct_ov009_0218aa28 var15;
     struct Struct_ov009_0218aa28 var16;
     struct Struct_02061c04_6 {
-        short unknown_0_;
+        short recipeId_0_;
         short unknown_2_;
-        unsigned int unknown_4_;
+        unsigned int alchemyCount_4_;
         unsigned short unknown_8_, unknown_a_, unknown_c_;
         unsigned char unknown_e_, unknown_f_;
-        short unknown_10_;
+        short recoveryAmount_10_;
         unsigned char unknown_12_, unknown_13_;
         struct Struct_02061c04_4 unknown_14_;
-        struct Struct_02061c04_30 unknown_24_;
+        struct Struct_02061c04_30 timestamp_24_;
     } var17;
     case 0x64: {
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 1);
@@ -468,13 +468,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0x7f: {
         GetCurrentDate_020cf0fc((int)&var1);
         GetCurrentTime_020cf1a8((int)&var2);
-        var17.unknown_24_.unknown_0_0_ = var1.unknown_0_;
-        var17.unknown_24_.unknown_0_7_ = var1.unknown_4_;
-        var17.unknown_24_.unknown_1_3_ = var1.unknown_8_;
-        var17.unknown_24_.unknown_2_0_ = var2.unknown_0_;
-        var17.unknown_24_.unknown_2_5_ = var2.unknown_4_;
+        var17.timestamp_24_.year_0_0_ = var1.unknown_0_;
+        var17.timestamp_24_.month_0_7_ = var1.unknown_4_;
+        var17.timestamp_24_.day_1_3_ = var1.unknown_8_;
+        var17.timestamp_24_.hour_2_0_ = var2.unknown_0_;
+        var17.timestamp_24_.minute_2_5_ = var2.unknown_4_;
         void *var48 = GetQuestManager_02094d6c();
-        *(unsigned int *)((char *)var48 + action->unknown_2_ * 4 + 0x178) = *(unsigned int *)&var17.unknown_24_;
+        *(unsigned int *)((char *)var48 + action->unknown_2_ * 4 + 0x178) = *(unsigned int *)&var17.timestamp_24_;
         func_02095cfc((int)var48, action->unknown_2_);
         return 1;
     }
@@ -804,8 +804,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var17.unknown_14_.unknown_0_ = -1;
         var17.unknown_14_.unknown_2_ &= ~2;
         var17.unknown_14_.unknown_2_ &= ~0xfffcu;
-        var17.unknown_0_ = action->unknown_2_;
-        if (GetAlchemyRecipeStates_020ac2d4(0, &var17.unknown_0_, &var17.unknown_14_.unknown_0_, 1)) {
+        var17.recipeId_0_ = action->unknown_2_;
+        if (GetAlchemyRecipeStates_020ac2d4(0, &var17.recipeId_0_, &var17.unknown_14_.unknown_0_, 1)) {
             var17.unknown_14_.unknown_2_ |= 2;
             SetAlchemyRecipeStates_020ac104(&g_fileScratchSpace, &var17.unknown_14_.unknown_0_, 1);
         }
@@ -1284,12 +1284,12 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0xd5: {
         var17.unknown_e_ = 0;
         var17.unknown_f_ = 0;
-        var17.unknown_10_ = 0;
+        var17.recoveryAmount_10_ = 0;
         var17.unknown_12_ = 0;
         var17.unknown_13_ = 0;
         var17.unknown_e_ = (action->unknown_4_ == 0);
         var17.unknown_f_ = (action->unknown_6_ == 0);
-        var17.unknown_10_ = action->unknown_8_;
+        var17.recoveryAmount_10_ = action->unknown_8_;
         var17.unknown_12_ = (action->unknown_a_ == 0);
         void *var186 = GetGameResources();
         func_ov017_0218d7b0((unsigned char*)var186, (char*)&var17.unknown_e_);
@@ -1418,23 +1418,23 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             void *var216 = ((GameState*)var211)->GetProtagonist();
             if (var216)
                 var215 = *(*(unsigned short **)((char *)var216 + 0x134) + 0x18);
-            var17.unknown_4_ = 0;
-            GetAlchemyCount_020ac0b4((void *)&var17.unknown_4_);
-            func_020643e0((Struct_02061c04_24*)&var213->unknown_0_, (Struct_02061c04_24*)&var212->playTimes_0_.playTime_0_);
-            func_020643e0((Struct_02061c04_24*)&var213->unknown_4_, (Struct_02061c04_24*)&var212->playTimes_0_.multiplayerTime_4_);
-            var213->unknown_8_0_ = var212->battleVictoryCount_8_0_;
-            var213->unknown_a_1_ = GetDefeatedMonsterListCompletion_020a0870(var212);
-            var213->unknown_b_0_ = GetAlchenomiconCompletion_020a090c(var212);
-            var213->unknown_c_0_ = var17.unknown_4_;
-            var213->unknown_e_1_ = GetItemListCompletion_020a08a4(var212);
-            var213->unknown_f_0_ = GetWardrobeCompletion_020a08d8(var212);
-            var213->unknown_10_0_ = var212->accoladeCount_10_0_;
-            var213->unknown_11_1_ = var212->completedGrottoCount_d_6_;
-            var213->unknown_14_0_ = var212->completedQuestCount_b_0_;
-            var213->unknown_15_0_ = var212->canvassedGuestCount_11_1_;
-            var213->unknown_16_6_ = var215;
-            var213->unknown_18_0_ = var212->unknown_40_0_;
-            var213->unknown_1c_ = *(unsigned int *)((char *)var214 + 0xf6c) + *(unsigned int *)((char *)var214 + 0xf68);
+            var17.alchemyCount_4_ = 0;
+            GetAlchemyCount_020ac0b4((void *)&var17.alchemyCount_4_);
+            func_020643e0((Struct_02061c04_24*)&var213->playTime_0_, (Struct_02061c04_24*)&var212->playTimes_0_.playTime_0_);
+            func_020643e0((Struct_02061c04_24*)&var213->multiplayerTime_4_, (Struct_02061c04_24*)&var212->playTimes_0_.multiplayerTime_4_);
+            var213->battleVictoryCount_8_0_ = var212->battleVictoryCount_8_0_;
+            var213->defeatedMonsterListCompletion_a_1_ = GetDefeatedMonsterListCompletion_020a0870(var212);
+            var213->alchenomiconCompletion_b_0_ = GetAlchenomiconCompletion_020a090c(var212);
+            var213->alchemyCount_c_0_ = var17.alchemyCount_4_;
+            var213->itemListCompletion_e_1_ = GetItemListCompletion_020a08a4(var212);
+            var213->wardrobeCompletion_f_0_ = GetWardrobeCompletion_020a08d8(var212);
+            var213->accoladeCount_10_0_ = var212->accoladeCount_10_0_;
+            var213->completedGrottoCount_11_1_ = var212->completedGrottoCount_d_6_;
+            var213->completedQuestCount_14_0_ = var212->completedQuestCount_b_0_;
+            var213->canvassedGuestCount_15_0_ = var212->canvassedGuestCount_11_1_;
+            var213->maxHP_16_6_ = var215;
+            var213->partyWipeCount_18_0_ = var212->unknown_40_0_;
+            var213->totalGold_1c_ = *(unsigned int *)((char *)var214 + 0xf6c) + *(unsigned int *)((char *)var214 + 0xf68);
             var213->unknown_1b_0_ = 1;
         }
         return 1;

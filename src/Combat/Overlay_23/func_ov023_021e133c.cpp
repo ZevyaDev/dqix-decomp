@@ -11,7 +11,7 @@ struct Struct_0201f040_3;
 struct Struct_ov023_021ffa34_3 {
 	short unknown_0_;
 	int unknown_4_;
-	int unknown_8_;
+	int pAllocator_8_;
 	void* unknown_c_;
 };
 extern struct Struct_ov023_021ffa34_3 gItemSortListScriptContext_ov023_021ffa34;
@@ -22,7 +22,7 @@ extern "C" ARM void LoadItemSortList_ov023_021e133c(void* sortList, void* alloca
 	char script[0x430];
 	if (scriptData != 0 && scriptSize != 0) {
 		gItemSortListScriptContext_ov023_021ffa34.unknown_c_ = sortList;
-		gItemSortListScriptContext_ov023_021ffa34.unknown_8_ = (int)allocator;
+		gItemSortListScriptContext_ov023_021ffa34.pAllocator_8_ = (int)allocator;
 		gItemSortListScriptContext_ov023_021ffa34.unknown_4_ = idFilter;
 		gItemSortListScriptContext_ov023_021ffa34.unknown_0_ = idFilterCount;
 		((Script*)((struct Struct_0201f040*)script))->Initialize();

@@ -135,7 +135,7 @@ struct Struct_ov000_02165490_9 {
 
 struct Struct_ov000_02165490_14 {
     char unknown_0_[0x81b0];
-    Struct_ov000_02165490_5 unknown_81b0_;
+    Struct_ov000_02165490_5 encounter_81b0_;
 };
 
 struct Struct_ov000_02165490_10 {
@@ -197,7 +197,7 @@ static inline char* inline_ov000_02165490_2(Struct_ov000_02165490* arg0) {
 
 static inline Struct_ov000_02165490_5* inline_ov000_02165490_3(Struct_ov000_02165490_14* arg0) {
     SDK_NULL_ASSERT(arg0);
-    return &arg0->unknown_81b0_;
+    return &arg0->encounter_81b0_;
 }
 
 struct Struct_ov000_02165490_12 {

@@ -42,7 +42,7 @@ struct Struct_02046574_2 {
     char unknown_0_[0x868];
     int unknown_998_;
     char unknown_86c_[0xf76];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
     char unknown_17e3_[0xb];
     unsigned char unknown_19be_;
 };
@@ -52,7 +52,7 @@ struct Struct_02046574_2 {
     char unknown_0_[0x998];
     int unknown_998_;
     char unknown_99c_[0x1016];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0xb];
     unsigned char unknown_19be_;
 };
@@ -122,7 +122,7 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
             StartMessage_0204500c(var9, var13, 0, 0xe3);
 #endif
             var9->unknown_998_ = 1;
-            var9->unknown_19b2_ = 0;
+            var9->hasTextSound_19b2_ = 0;
             var9->unknown_19be_ = 1;
         }
         SetMainBrightness(var8, 0, 1);

@@ -58,7 +58,7 @@ struct ActionListEntry_ov024_021f9874 {
 
 struct Struct_ov024_021f9874_2 {
     unsigned int unknown_0_0_ : 4;
-    unsigned int unknown_0_4_ : 5;
+    unsigned int weaponType_0_4_ : 5;
     unsigned int unknown_1_1_ : 23;
 };
 
@@ -467,7 +467,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         int firstTargetIndex;
         int targetMP;
         if (memberData != 0 && *(short*)(memberData + 0x2ac) > 0 &&
-            ((struct Struct_ov024_021f9874_2*)(memberData + 0x29c))->unknown_0_4_ == 3 &&
+            ((struct Struct_ov024_021f9874_2*)(memberData + 0x29c))->weaponType_0_4_ == 3 &&
             !HasZeroMPCost_ov024_021eadfc(tacticAI->pMember_8_) &&
             (firstTargetIndex = effects->effects_0_[0].targetIndex_6_, firstTargetIndex >= 0) && firstTargetIndex < 8 &&
             tacticAI->enemies_7c_[firstTargetIndex] != 0 &&

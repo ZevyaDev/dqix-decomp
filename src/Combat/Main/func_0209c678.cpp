@@ -6,8 +6,8 @@ struct MusicManager_02109bf4_4 {
     unsigned char unknown_0_[0xb0];
     int musicState_b0_;               // 0xb0
     unsigned char unknown_b4_[0x8]; // 0xb4
-    void* unknown_bc_;           // 0xbc
-    void* unknown_c0_;           // 0xc0
+    void* musicHandle_bc_;           // 0xbc
+    void* battleMusicHandle_c0_;           // 0xc0
     unsigned char unknown_c4_[0x4]; // 0xc4
     unsigned char unknown_c8_0_ : 1;    // 0xc8 bit0
     unsigned char unknown_c8_1_ : 1;    // bit1
@@ -18,8 +18,8 @@ struct MusicManager_02109bf4_4 {
 extern "C" ARM void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration) {
     if (manager->unknown_c8_2_) return;
     if (manager->musicState_b0_ == 1) {
-        StopSequence_0203ac10(manager, &manager->unknown_bc_, fadeDuration);
+        StopSequence_0203ac10(manager, &manager->musicHandle_bc_, fadeDuration);
     } else if (manager->musicState_b0_ == 2) {
-        StopSequence_0203ac10(manager, &manager->unknown_c0_, fadeDuration);
+        StopSequence_0203ac10(manager, &manager->battleMusicHandle_c0_, fadeDuration);
     }
 }

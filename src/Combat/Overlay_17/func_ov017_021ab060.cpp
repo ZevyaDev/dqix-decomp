@@ -6,18 +6,18 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 struct Struct_ov017_021aa59c_4 {
     char unknown_0_[0x18];
-    void* unknown_18_;
+    void* pMenuLayout_18_;
     char unknown_1c_[0x4c - 0x1c];
-    short unknown_4c_;
+    short cursorTextId_4c_;
 };
 
 // USA: func_ov017_021ab060
 extern "C" ARM void func_ov017_021ab060(Struct_ov017_021aa59c_4* arg0) {
     int var0 = 2;
-    if (arg0->unknown_4c_ == 1) {
+    if (arg0->cursorTextId_4c_ == 1) {
         var0 = 5;
     }
-    void* var1 = arg0->unknown_18_;
+    void* var1 = arg0->pMenuLayout_18_;
     int var2;
     HideMenuLayoutWindowTexts_02080b54(var1, 1);
     for (var2 = 0; var2 < 3; var2++) {

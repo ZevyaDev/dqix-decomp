@@ -71,7 +71,7 @@ struct Struct_ov026_021dc8fc {
     char unknown_49a_[Enum_02000c9c_F_2384 - 0x49a];
     int vocation_950_;
 };
-struct Struct_ov017_021af66c_5 { char unknown_0_[Enum_02000c9c_F_336]; Struct_ov026_021dc8fc* unknown_150_; };
+struct Struct_ov017_021af66c_5 { char unknown_0_[Enum_02000c9c_F_336]; Struct_ov026_021dc8fc* pPartyMemberData_150_; };
 struct Struct_ov026_021dc8fc_2 { unsigned short unknown_0_, actionId_2_; char unknown_4_[6]; unsigned short listOrder_a_; };
 struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_, actionId_2_; };
 struct Struct_0208ab34_3 { char unknown_0_[0xf78]; unsigned char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
@@ -123,7 +123,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     int actionCount = 0;
     memset(actionIds, -1, sizeof(actionIds));
     for (int itemId = 0x56f9; itemId <= 0x5712; ++itemId) {
-        short* heldItems = ((Struct_ov017_021af66c_5*)member)->unknown_150_->heldItems_454_;
+        short* heldItems = ((Struct_ov017_021af66c_5*)member)->pPartyMemberData_150_->heldItems_454_;
         int isHeld = 0;
         for (int i = 0; i < 8; ++i) {
             if (itemId == heldItems[i]) { isHeld = 1; break; }
@@ -155,7 +155,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
         }
     }
     int spellCount;
-    if (((Struct_ov017_021af66c_5*)member)->unknown_150_->vocation_950_ == 0)
+    if (((Struct_ov017_021af66c_5*)member)->pPartyMemberData_150_->vocation_950_ == 0)
         spellCount = CollectLearnedSpellIds_020839dc((PartyMemberData_020839dc*)memberData, spellIds, 0x80);
     else spellCount = CollectVocationSpellIds_0209ab7c(spellTable, member, spellIds);
     for (int i = 0; i < spellCount; ++i) {

@@ -58,7 +58,7 @@ struct Struct_ov000_0215ab88 {
     unsigned char unknown_88_[0x13];
     int unknown_9c_[0x42];
     int unknown_1a4_[0x93];
-    int unknown_3f0_[0x10];
+    int items_3f0_[0x10];
     short unknown_430_;
     short unknown_432_;
     int unknown_434_;
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov000_0216ff28(struct Struct_ov000_0215ab88* arg0) {
         arg0->unknown_1a4_[var0] = 0;
     }
     for (var0 = 0; var0 < 0x10; var0++) {
-        arg0->unknown_3f0_[var0] = 0;
+        arg0->items_3f0_[var0] = 0;
     }
     arg0->unknown_8_.unknown_1c_0_ = 0;
 }

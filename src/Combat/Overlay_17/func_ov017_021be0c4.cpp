@@ -34,7 +34,7 @@ struct Struct_02046574_2 {
 #endif
     unsigned char unknown_19ae_;
     char unknown_19af_[3];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 struct Struct_ov017_021be0c4_2 {
 #if defined(jpn)
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateGrottoDiscoveryTask_ov017_021be0c4(Struct_ov017_021be0
             SetMessageString_02046574(messageWindow, 0, (char*)gameState->GetUnknownGameObject()->baseStats_);
             StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, text, 0, 0xe3);
 #endif
-            messageWindow->unknown_19b2_ = 0;
+            messageWindow->hasTextSound_19b2_ = 0;
             messageWindow->unknown_998_ = 1;
             int* wireless = func_0202ae18();
             if (IsLocalWirelessOn_0202b7d8(wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {

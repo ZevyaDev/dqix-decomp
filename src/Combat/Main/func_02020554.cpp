@@ -43,7 +43,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
 #else
     VectorizedMemset(arg0, 0, 0xc30);
 #endif
-    arg0->unknown_9c1_ = 0;
+    arg0->mode_9c1_ = 0;
     arg0->step_9c2_ = 0;
     arg0->isLoading_9c3_ = 0;
     arg0->isSubScreenFadeInPending_9c4_ = 0;
@@ -69,8 +69,8 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_774_ = 0;
     arg0->hasLoadedTreasureMarkers_779_ = 0;
     arg0->isTreasureMarkerShown_9ba_ = 0;
-    arg0->unknown_77c_ = 0;
-    arg0->unknown_780_ = 0;
+    arg0->pTreasureZones_77c_ = 0;
+    arg0->treasureMarkerCount_780_ = 0;
     ClearTreasureMarkers_02026644((char *) arg0);
 
     arg0->isTreasureMarkerLoadPending_9b8_  = 0;
@@ -88,7 +88,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->treasureMapImageLoadTaskId_a00_ = -1;
     arg0->treasureMapMinimapSpriteLoadTaskId_a04_ = -1;
     arg0->unknown_a08_ = -1;
-    arg0->unknown_a0c_ = -1;
+    arg0->minimapLoadTaskId_a0c_ = -1;
     arg0->grottoMapSpriteLoadTaskId_a10_ = -1;
     arg0->floorLabelLoadTaskId_a14_ = -1;
     arg0->floorMapCharacterLoadTaskId_a18_ = -1;

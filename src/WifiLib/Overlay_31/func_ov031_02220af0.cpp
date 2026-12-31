@@ -4,7 +4,7 @@ struct Struct_ov031_02207204 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    unsigned int unknown_4_;
+    unsigned int ipAddress_4_;
 };
 struct Struct_ov031_0224f670_17 {
     char unknown_0_;
@@ -111,7 +111,7 @@ extern "C" THUMB int func_ov031_02220af0() {
             var0.unknown_0_ = 8;
             var0.unknown_1_ = 2;
             var0.unknown_2_ = 0x1e6;
-            var0.unknown_4_ = 0;
+            var0.ipAddress_4_ = 0;
             var3 = func_ov031_02207204((void*)var2, &var0);
             if (var3 < 0) {
                 var3 = -2;

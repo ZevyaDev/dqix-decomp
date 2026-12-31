@@ -17,8 +17,8 @@ struct Struct_ov017_02198f84 {
     Vector3i position_10_;
     short rotationY_1c_;
     unsigned char unknown_1e_[0x3c - 0x1e];
-    Vector3i unknown_3c_;
-    Vector3i unknown_48_;
+    Vector3i arrivalPosition_3c_;
+    Vector3i arrivalPosition_48_;
     Vector3i unknown_54_;
 };
 
@@ -88,8 +88,8 @@ extern "C" ARM void OpenPromptDoors_ov017_02198f84(Struct_ov017_02198f84_3* game
                     door->typeData_2c_.unknown1_0_.unknown_c_[0] = zoneEntry->position_10_;
                     door->typeData_2c_.unknown1_0_.unknown_3c_ = zoneEntry->rotationY_1c_;
                     door->typeData_2c_.unknown1_0_.unknown_3e_ = zoneEntry->unknown_b_;
-                    door->typeData_2c_.unknown1_0_.unknown_c_[1] = zoneEntry->unknown_3c_;
-                    door->typeData_2c_.unknown1_0_.unknown_c_[2] = zoneEntry->unknown_48_;
+                    door->typeData_2c_.unknown1_0_.unknown_c_[1] = zoneEntry->arrivalPosition_3c_;
+                    door->typeData_2c_.unknown1_0_.unknown_c_[2] = zoneEntry->arrivalPosition_48_;
                     door->typeData_2c_.unknown1_0_.unknown_c_[3] = zoneEntry->unknown_54_;
                     zoneEntry->isZoneChangeRequested_2_ = 0;
                 }
