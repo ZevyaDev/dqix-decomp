@@ -22,7 +22,7 @@ struct Struct_0204cd60 {
     char unknown_b8_[2];
     short unknown_ba_;
     short unknown_bc_;
-    short unknown_be_;
+    short cursorMarkY_be_;
     char unknown_c0_[5];
     unsigned char flags_c5_;
     unsigned char unknown_c6_;
@@ -96,7 +96,7 @@ extern char data_020f02f1[];
 
 static inline void inline_01ff8b48(Struct_0204cd60* arg0, short arg1, short arg2) {
     arg0->unknown_bc_ = arg1;
-    arg0->unknown_be_ = arg2;
+    arg0->cursorMarkY_be_ = arg2;
 }
 
 // USA: func_0204cd60
@@ -435,7 +435,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             short var65 = arg0->unknown_c_[var23] - 8;
             short var66 = arg0->unknown_30_[var23] - 1;
             arg0->unknown_bc_ = var65;
-            arg0->unknown_be_ = var66;
+            arg0->cursorMarkY_be_ = var66;
             DrawTextWindowCursorMark_0204fa0c(arg0, var65, var66);
         }
     }

@@ -23,8 +23,8 @@ struct Struct_ov017_021b38c8_5 {
 #else
     char unknown1_0_[0x154];
 #endif
-    Struct_ov017_021b38c8_4* unknown_154_;
-    Struct_ov017_021b38c8_4* inline_ov017_021b38c8_2() { return unknown_154_; }
+    Struct_ov017_021b38c8_4* pModelMemory_154_;
+    Struct_ov017_021b38c8_4* inline_ov017_021b38c8_2() { return pModelMemory_154_; }
 };
 struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short armItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
 struct Struct_ov017_021b38c8 {

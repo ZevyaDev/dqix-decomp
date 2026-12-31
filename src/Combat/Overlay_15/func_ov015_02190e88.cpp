@@ -37,7 +37,7 @@ struct Struct_ov015_0218c03c_2
 struct Struct_ov015_02190e88
 {
     Struct_ov015_0218c03c_2* unknown_0_;
-    Struct_ov015_02190e88* unknown_4_;
+    Struct_ov015_02190e88* pNext_4_;
 };
 
 struct Struct_02029988_2
@@ -146,7 +146,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
                     FreeViewerModelBuffers_ov015_0218f0c4(var3->unknown_0_);
                     func_02012da4(&gMainHeap_02114e20, var3->unknown_0_);
                     Struct_ov015_02190e88* var4 = var3;
-                    var3 = var3->unknown_4_;
+                    var3 = var3->pNext_4_;
                     func_02012da4(&gMainHeap_02114e20, var4);
                 }
                 arg0->unknown_2c_ = NULL;

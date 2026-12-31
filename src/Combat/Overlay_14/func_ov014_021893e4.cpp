@@ -9,11 +9,11 @@ struct Struct_ov014_021893e4_2 {
 
 struct Struct_ov014_021893e4 {
 	short unknown_0_;
-	unsigned short unknown_2_0_ : 12;
+	unsigned short firstHauntIndex_2_0_ : 12;
 };
 
 // USA: func_ov014_021893e4
 extern "C" ARM int* func_ov014_021893e4(struct Struct_ov014_021893e4_2* arg0, struct Struct_ov014_021893e4* arg1) {
 	if (!arg1) return NULL;
-	return arg0->pData_c_ + arg0->groupCount_0_ + arg1->unknown_2_0_;
+	return arg0->pData_c_ + arg0->groupCount_0_ + arg1->firstHauntIndex_2_0_;
 }

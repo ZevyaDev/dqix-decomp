@@ -6,7 +6,7 @@
 
 struct Struct_ov025_021e66cc {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct Struct_ov025_021e66cc_2 {
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
 
     if (data_ov025_021ef988.commandStep_20_ == 0) {
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->unknown_10_->unknown_20_);
+        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->unknown_10_->combatantIndex_20_);
         if (var2 == NULL) {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;

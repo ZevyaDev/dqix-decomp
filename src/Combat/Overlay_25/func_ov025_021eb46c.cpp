@@ -15,7 +15,7 @@ struct Struct_ov025_021eb46c_2 {
 
 struct Struct_ov025_021eb46c_3 {
     char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
 };
 
 struct Struct_ov025_021eb46c_4 {
@@ -24,14 +24,14 @@ struct Struct_ov025_021eb46c_4 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov025_021eb46c_3* unknown_150_;
+    Struct_ov025_021eb46c_3* pPartyMemberData_150_;
 };
 
 struct Struct_ov025_021eb46c_5 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short resourceId_4_;
     char unknown_6_[2];
     Struct_ov025_021eb46c_5* unknown_8_;
 };
@@ -89,7 +89,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                     var11 = false;
                 }
                 if (var11 && var10 != NULL) {
-                    int var12 = var10->unknown_150_ != NULL ? var10->unknown_150_->unknown_56b_0_ : 0;
+                    int var12 = var10->pPartyMemberData_150_ != NULL ? var10->pPartyMemberData_150_->npcCompanionKind_56b_0_ : 0;
                     if (var12 == 1) {
                         sprintf(var1, gCompanionMagicAnimationPath_ov025_021ef8fc);
                         arg0->unknown_1cc_ = var5->QueueLoadFile(var1, var7);
@@ -127,7 +127,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                             var14->obj3D_.LoadFromCCHROrCMOTArchive(&var2, NULL);
                             var15->unknown_0_ = 0;
                             var15->unknown_2_ = var6;
-                            var15->unknown_4_ = var2.packageID;
+                            var15->resourceId_4_ = var2.packageID;
                             AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)arg0, (Struct_ov025_021e267c_3*)var15);
                         }
                     }

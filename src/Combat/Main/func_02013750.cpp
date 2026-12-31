@@ -23,7 +23,7 @@ extern "C" void ReleaseZoneSprites_02012fa4(char* sprites);
 
 struct Struct_02013750_2 {
     char unknown_0_[(IS_JPN ? 0x74 : 0x54)];
-    SafeAllocator unknown_54_;
+    SafeAllocator internalAllocator_54_;
 };
 
 struct Struct_02013750_3 {
@@ -69,9 +69,9 @@ extern "C" ARM void func_02013750(void* arg0, int arg1) {
         var0->unknown_2730_.ResetAllocatorPointer();
     }
     Struct_02013750_2* var1 = (Struct_02013750_2*)arg0;
-    if (var1->unknown_54_.GetSignedAllocator() == NULL) {
+    if (var1->internalAllocator_54_.GetSignedAllocator() == NULL) {
         return;
     }
-    var1->unknown_54_.Destroy();
-    var1->unknown_54_.ResetAllocatorPointer();
+    var1->internalAllocator_54_.Destroy();
+    var1->internalAllocator_54_.ResetAllocatorPointer();
 }

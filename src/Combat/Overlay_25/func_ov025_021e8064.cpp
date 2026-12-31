@@ -8,7 +8,7 @@ enum { Enum_ov025_021e8064_12 = 0xc };
 
 struct Struct_ov025_021e8064 {
     char unknown_0_[0x1e];
-    unsigned short unknown_1e_;
+    unsigned short reviveSoundEffectIndex_1e_;
 };
 
 struct Struct_ov025_021e8064_2 {
@@ -20,12 +20,12 @@ struct Struct_ov025_021e8064_2 {
 
 struct Struct_ov025_021ef988_31 {
     char unknown_0_[Enum_ov025_021e8064_12];
-    struct Struct_ov025_021e8064_2* unknown_c_;
+    struct Struct_ov025_021e8064_2* pBACTState_c_;
 };
 extern struct Struct_ov025_021ef988_31 data_ov025_021ef988;
 
 // USA: func_ov025_021e8064
 extern "C" ARM int func_ov025_021e8064(void* arg0) {
-    data_ov025_021ef988.unknown_c_->inline_ov025_021e8064()->unknown_1e_ =*(unsigned short*)((char*)arg0 + 8);
+    data_ov025_021ef988.pBACTState_c_->inline_ov025_021e8064()->reviveSoundEffectIndex_1e_ =*(unsigned short*)((char*)arg0 + 8);
     return 1;
 }

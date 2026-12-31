@@ -42,7 +42,7 @@ extern struct Struct_021127e0* data_021142c0;
 
 struct Struct_020d2220 {
     void* unknown_0_;
-    int unknown_4_;
+    int commandId_4_;
     void* unknown_8_;
 };
 
@@ -68,7 +68,7 @@ extern "C" ARM void func_020d2220(void) {
     func_020d2a48(&data_021127e0);
     var1 = (struct Struct_020d2220*)func_020d2404(1);
     if (var1 == 0) return;
-    var1->unknown_4_ = 0x1d;
+    var1->commandId_4_ = 0x1d;
     var1->unknown_8_ = data_021142c0;
     func_020d248c((Struct_020d217c_2*)var1);
     SendSoundCommands_020d24c4(1);

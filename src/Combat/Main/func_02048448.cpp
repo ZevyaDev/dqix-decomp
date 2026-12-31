@@ -15,7 +15,7 @@ struct Struct_02048448 {
 
 struct Struct_02048448_2 {
     char unknown_0_[0x4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x130 - 0x6];
     struct Struct_02048448* pStatus_130_;
 };
@@ -23,7 +23,7 @@ struct Struct_02048448_2 {
 // USA: func_02048448
 extern "C" ARM int func_02048448(struct Struct_02048448_2* arg0, int arg1) {
     GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_4_);
+    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->objectIndex_4_);
     if (var1 != NULL) {
         unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
         if (var2 != NULL) {

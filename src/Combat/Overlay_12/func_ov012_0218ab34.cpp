@@ -16,7 +16,7 @@ struct Struct_ov003_0215f4e4_2 {
 struct Struct_ov012_0218ab34 {
     Struct_ov003_0215f4e4_2* unknown_0_;
     short unknown_4_;
-    short unknown_6_;
+    short keyCount_6_;
 };
 
 struct Struct_ov003_0215f4e4 {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     var12 = var5->font_1f_;
     var7 = var5->unknown_1e_;
     var8 = var5->unknown_20_;
-    var9 = var6->unknown_6_;
+    var9 = var6->keyCount_6_;
     var10 = var6->unknown_0_;
 
     short var13;

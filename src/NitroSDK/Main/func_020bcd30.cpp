@@ -9,8 +9,8 @@ struct Struct_020bcd30 {
     char unknown_0_[0x20];
     int unknown_20_;
     char unknown_24_[4];
-    int unknown_28_;
-    int unknown_2c_;
+    int channelBufferSize_28_;
+    int blockCount_2c_;
     int unknown_30_;
     int unknown_34_;
     int unknown_38_;
@@ -28,7 +28,7 @@ typedef int (*Type_020bcd30)(void*, int, int*, unsigned int, int, int);
 
 // USA: func_020bcd30
 extern "C" ARM void func_020bcd30(Struct_020bcd30* arg0, void* arg1) {
-    unsigned int var0 = _u32_div_f(arg0->unknown_28_, arg0->unknown_2c_);
+    unsigned int var0 = _u32_div_f(arg0->channelBufferSize_28_, arg0->blockCount_2c_);
     int var1 = var0 * arg0->unknown_38_;
     int var2 = 0;
     if (arg0->unknown_48_ > 0) {
@@ -44,7 +44,7 @@ extern "C" ARM void func_020bcd30(Struct_020bcd30* arg0, void* arg1) {
 
     int var6 = arg0->unknown_38_ + 1;
     arg0->unknown_38_ = var6;
-    if (var6 >= arg0->unknown_2c_) {
+    if (var6 >= arg0->blockCount_2c_) {
         arg0->unknown_38_ = 0;
     }
 }

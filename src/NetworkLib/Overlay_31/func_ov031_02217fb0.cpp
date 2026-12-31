@@ -11,7 +11,7 @@ struct Struct_ov031_02217fb0_3 {
 struct Struct_ov031_02217fb0 {
     unsigned char unknown_0_[0xa08];
     Struct_ov031_02217fb0_3 unknown_a08_;
-    int unknown_a30_;
+    int contentLength_a30_;
     int unknown_a34_;
 };
 struct Struct_ov031_02217fb0_2 {
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_02217fb0(Struct_ov031_02217fb0_2* arg0) {
     signed char var6 = *var5;
     *var5 = 0;
     LockMutex(&arg0->unknown_1000_.unknown_a08_.unknown_10_);
-    arg0->unknown_1000_.unknown_a30_ = ParseDecimal_02005a94((signed char*)(var3 + var4));
+    arg0->unknown_1000_.contentLength_a30_ = ParseDecimal_02005a94((signed char*)(var3 + var4));
     UnlockMutex(&arg0->unknown_1000_.unknown_a08_.unknown_10_);
     *var5 = var6;
     return 1;

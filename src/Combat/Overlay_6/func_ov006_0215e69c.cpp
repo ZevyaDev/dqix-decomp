@@ -32,9 +32,9 @@ struct Struct_ov006_0215e69c_2 {
     unsigned short flags_ae2_;
     char unknown_ae4_[0x12a0 - 0xae4];
 #endif
-    Struct_ov006_0215e69c unknown_12a0_;
+    Struct_ov006_0215e69c effectLoader_12a0_;
 
-    Struct_ov006_0215e69c* inline_ov006_0215e69c_2() { return &unknown_12a0_; }
+    Struct_ov006_0215e69c* inline_ov006_0215e69c_2() { return &effectLoader_12a0_; }
 };
 
 struct Struct_ov006_0215e69c_3 {

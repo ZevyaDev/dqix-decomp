@@ -5,7 +5,7 @@ extern void *gMultibootParent_ov027_021e33ec;
 struct Struct_ov027_021da8d4_3 {
 	int unknown_0_[3];
 	unsigned short unknown_c_[3];
-	unsigned short unknown_12_;
+	unsigned short blockCount_12_;
 };
 
 struct Struct_ov027_021da8d4 {
@@ -24,7 +24,7 @@ struct Struct_ov027_021da8d4_2 {
 
 // USA: func_ov027_021da8d4
 extern "C" ARM int func_ov027_021da8d4(Struct_ov027_021da8d4_2 *arg0, Struct_ov027_021da8d4_3 *arg1, unsigned int arg2, void *arg3) {
-	if (arg2 >= arg1->unknown_12_) {
+	if (arg2 >= arg1->blockCount_12_) {
 		return 0;
 	}
 	signed char var0 = 2;

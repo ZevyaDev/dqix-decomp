@@ -25,12 +25,12 @@ extern "C" void SetMenuGridPageNumbers_ov023_021f65b4(void*, void*, short, short
 struct Struct_ov004_0217101c_2 {
 #if defined(jpn)
     void** unknown_0_;
-    struct Struct_ov004_0217101c* unknown1_0_;
+    struct Struct_ov004_0217101c* pQuestList_0_;
 #else
-    struct Struct_ov004_0217101c* unknown1_0_;
+    struct Struct_ov004_0217101c* pQuestList_0_;
     void** unknown_4_;
 #endif
-    struct Struct_ov004_0217101c* inline_ov004_02165f2c() { return unknown1_0_; }
+    struct Struct_ov004_0217101c* inline_ov004_02165f2c() { return pQuestList_0_; }
 };
 extern struct Struct_ov004_0217101c_2 gQuestList_ov004_0217101c;
 

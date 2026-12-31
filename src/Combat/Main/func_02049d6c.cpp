@@ -16,7 +16,7 @@ struct Struct_02049d6c {
 
 struct Struct_02049d6c_2 {
     unsigned char unknown_0_[0x44];
-    unsigned int unknown_44_[3];
+    unsigned int position_44_[3];
     unsigned char unknown_50_[0xec];
     struct Struct_02049d6c* pBattleState_13c_;
 };
@@ -32,6 +32,6 @@ extern "C" ARM void func_02049d6c(struct Struct_02049d6c_2* arg0) {
     var1.unknown_0_[0] = arg0->pBattleState_13c_->unknown_4_;
     var1.unknown_0_[2] = arg0->pBattleState_13c_->unknown_c_;
     unsigned int var2 = arg0->pBattleState_13c_->unknown_8_;
-    _ZN8Vector3iaSERKS_((int*)arg0->unknown_44_, (int*)&var1);
+    _ZN8Vector3iaSERKS_((int*)arg0->position_44_, (int*)&var1);
     SetFacingInstantly_02033874((struct Struct_02033834*)arg0, var2);
 }

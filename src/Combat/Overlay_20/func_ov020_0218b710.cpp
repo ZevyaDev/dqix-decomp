@@ -198,7 +198,7 @@ struct Struct_ov020_0218b710_5 {
     char unknown_49c_[0x4e4 - 0x49c];
     int timerMs_4e4_;
     char unknown_4e8_[0x4fc - 0x4e8];
-    int unknown_4fc_;
+    int subFadeRemainingMs_4fc_;
 };
 
 #if defined(jpn)
@@ -212,7 +212,7 @@ struct Struct_ov020_0218b710_7 {
 
 static inline int inline_ov020_0218b710(Struct_ov020_0218b710_5* arg0) { return arg0->timerMs_4e4_ > 0; }
 
-static inline int inline_ov020_0218b710_2(Struct_ov020_0218b710_5* arg0) { return arg0->unknown_4fc_ > 0; }
+static inline int inline_ov020_0218b710_2(Struct_ov020_0218b710_5* arg0) { return arg0->subFadeRemainingMs_4fc_ > 0; }
 
 #define START_FADE(self, target, frames)                                               \
     SetSceneMainBrightnessWithDurationMs_ov020_0218d7ac((Struct_ov020_0218b710*)(self), (target), (frames)); \

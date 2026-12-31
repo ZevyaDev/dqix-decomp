@@ -46,7 +46,7 @@ struct Struct_ov024_021f9030_6 {
 #else
     char unknown1_0_[0x94c];
 #endif
-    int unknown_94c_;
+    int tactic_94c_;
 };
 
 struct Struct_ov024_021f9030_7 {
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
     GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     Struct_ov024_021f9030_6* var2 = (Struct_ov024_021f9030_6*)func_02053c6c((unsigned char*)var1);
     ActionTables_02108e10* var3 = GetActionTables_020797dc();
-    unsigned char var4 = (signed char)var2->unknown_94c_;
+    unsigned char var4 = (signed char)var2->tactic_94c_;
     if (var4 >= 5) {
         return;
     }

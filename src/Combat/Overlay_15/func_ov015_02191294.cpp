@@ -27,7 +27,7 @@ struct Struct_ov015_0218c03c_2
 struct Struct_ov015_02190e88
 {
     Struct_ov015_0218c03c_2* unknown_0_;
-    Struct_ov015_02190e88* unknown_4_;
+    Struct_ov015_02190e88* pNext_4_;
 };
 
 struct Struct_02029988_2
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
             int var2 = var1->unknown_44_;
             if (arg0->unknown_19f_)
             {
-                for (Struct_ov015_02190e88* var3 = arg0->unknown_2c_; var3 != NULL; var3 = var3->unknown_4_)
+                for (Struct_ov015_02190e88* var3 = arg0->unknown_2c_; var3 != NULL; var3 = var3->pNext_4_)
                 {
                     if (var2 == 0)
                         var3->unknown_0_->unknown_44_ = 1;
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         {
             if (arg0->unknown_19f_)
             {
-                for (Struct_ov015_02190e88* var5 = arg0->unknown_2c_; var5 != NULL; var5 = var5->unknown_4_)
+                for (Struct_ov015_02190e88* var5 = arg0->unknown_2c_; var5 != NULL; var5 = var5->pNext_4_)
                     func_ov015_0218f364(var5->unknown_0_, GetTextMenuEntryText_02029560(var4));
             }
             else

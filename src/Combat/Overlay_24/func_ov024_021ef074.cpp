@@ -8,7 +8,7 @@ extern "C" int CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(int battle, 
 struct Struct_ov024_021ef074 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
 };
 
 struct Struct_ov024_021ef074_2 {
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov024_021ef074(struct Struct_ov024_021ef074_3* arg0, int
     if (var0 == 0) return 0;
     struct Struct_ov024_021fea1c_2 var1 = data_ov024_021fea1c[1];
     short var2 = 0;
-    for (int var3 = 0; var3 < var0->unknown_1_4_; var3++) {
+    for (int var3 = 0; var3 < var0->enemyGroupCount_1_4_; var3++) {
         struct Struct_ov024_021fed1c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
         int var5 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)arg0->unknown_0_, var4.unknown_0_, 8, var3 & 0xff, 1);
         if (var5 <= 0) continue;

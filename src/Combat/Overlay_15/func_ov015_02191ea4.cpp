@@ -16,7 +16,7 @@ struct Struct_ov015_02191ea4 {
 
 struct Struct_ov015_02191ea4_2 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_02191ea4* unknown_2c_;
+    struct Struct_ov015_02191ea4* pModelList_2c_;
     char unknown_30_[0x34 - 0x2c - 4];
     int pSelectedModel_34_;
     char unknown_38_[0x1a4 - 0x34 - 4];
@@ -26,7 +26,7 @@ struct Struct_ov015_02191ea4_2 {
 // USA: func_ov015_02191ea4
 extern "C" ARM void func_ov015_02191ea4(struct Struct_ov015_02191ea4_2* arg0, int arg1) {
     int var0;
-    struct Struct_ov015_02191ea4* var1 = arg0->unknown_2c_;
+    struct Struct_ov015_02191ea4* var1 = arg0->pModelList_2c_;
     if (var1 == 0) {
         return;
     }

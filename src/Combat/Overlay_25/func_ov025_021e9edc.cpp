@@ -23,12 +23,12 @@ struct Struct_ov025_021e9edc_2 {
 
 struct Struct_ov025_021e9edc_3 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_ov025_021e9edc_4 {
     char unknown_0_[0x130];
-    Struct_ov025_021e9edc_3* unknown_130_;
+    Struct_ov025_021e9edc_3* pStatus_130_;
 };
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov025_021e9edc(void* arg0) {
         if (var7 != 0 && var8 != 0) {
             SetPartyMemberPanelHP_ov000_02176134((Struct_ov000_02176134*)var7, var6);
             var7->currHP_c_ = var6;
-            var8->unknown_130_->unknown_4_ = var6;
+            var8->pStatus_130_->currHP_4_ = var6;
         }
     }
 }

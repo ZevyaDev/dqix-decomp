@@ -29,7 +29,7 @@ struct Struct_ov008_02188f5c {
 
 struct Struct_ov012_0218adac_2 {
     char unknown_0_[LOW_REGION(0x543c, 0x569c)];
-    Struct_ov008_02188f5c unknown_569c_;
+    Struct_ov008_02188f5c profile_569c_;
 };
 
 struct Struct_ov012_02185ab8 {
@@ -87,9 +87,9 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
     const Struct_ov008_02188f5c* var2;
 
     if (arg2 == -1) {
-        var2 = &((Struct_ov012_0218adac_2*)var0)->unknown_569c_;
+        var2 = &((Struct_ov012_0218adac_2*)var0)->profile_569c_;
     } else {
-        memcpy(&var1, &((Struct_ov012_0218adac_2*)var0)->unknown_569c_, sizeof(var1));
+        memcpy(&var1, &((Struct_ov012_0218adac_2*)var0)->profile_569c_, sizeof(var1));
         var1.speechStyle_2_5_ = arg2;
         var2 = &var1;
     }

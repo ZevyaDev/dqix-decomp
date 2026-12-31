@@ -54,12 +54,12 @@ extern "C" void ClearShownQuestList_ov004_021660f4();
 struct Struct_ov004_0217101c_2 {
 #if defined(jpn)
     void** unknown_0_;
-    Struct_ov004_02166198_2* unknown1_0_;
+    Struct_ov004_02166198_2* pQuestList_0_;
 #else
-    Struct_ov004_02166198_2* unknown1_0_;
+    Struct_ov004_02166198_2* pQuestList_0_;
     void** unknown_4_;
 #endif
-    Struct_ov004_02166198_2* inline_ov004_02166198() { return unknown1_0_; }
+    Struct_ov004_02166198_2* inline_ov004_02166198() { return pQuestList_0_; }
 };
 extern Struct_ov004_0217101c_2 gQuestList_ov004_0217101c;
 #if defined(jpn)

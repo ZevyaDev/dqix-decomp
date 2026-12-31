@@ -13,7 +13,7 @@ struct Struct_ov025_021ef988_14 {
 struct Struct_ov025_021e509c {
     char unknown_0_[8];
     unsigned char unknown_8_;
-    unsigned char unknown_9_;
+    unsigned char parentSlotIndex_9_;
     char unknown_a_[2];
     const char* unknown_c_;
 };
@@ -37,7 +37,7 @@ extern Struct_ov025_021ef988_14 data_ov025_021ef988;
 extern "C" ARM int func_ov025_021e509c(Struct_ov025_021e509c* arg0) {
     void* var0 = GetEffectManager_02057924();
     int* var1 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_8_);
-    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_9_);
+    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->parentSlotIndex_9_);
     if (var1 == 0 || var2 == 0) {
         return 1;
     }

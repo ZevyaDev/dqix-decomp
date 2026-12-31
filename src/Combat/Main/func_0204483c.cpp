@@ -4,7 +4,7 @@
 struct Struct_0204483c_2;
 
 struct Struct_0204483c {
-    unsigned char* unknown_0_;
+    unsigned char* pOutput_0_;
 };
 
 extern "C" ARM const char* func_020449a4(struct Struct_0204483c_2* arg0, const char* arg1);
@@ -20,7 +20,7 @@ enum Enum_0204483c { Enum_0204483c_65281 = 0xff01, Enum_0204483c_65304 = 0xff18,
 // USA: func_0204483c
 extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* arg1, struct Struct_0204483c arg2) {
     const char* var0;
-    if (arg1 == 0 || arg2.unknown_0_ == 0) {
+    if (arg1 == 0 || arg2.pOutput_0_ == 0) {
         return;
     }
     arg1 = func_020449a4(arg0, arg1);
@@ -65,8 +65,8 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
                 continue;
             }
         }
-        unsigned char* var8 = arg2.unknown_0_;
-        arg2.unknown_0_ = var8 + 1;
+        unsigned char* var8 = arg2.pOutput_0_;
+        arg2.pOutput_0_ = var8 + 1;
         *var8 = *arg1++;
     }
     func_02044974(&arg2, Enum_0204483c_65281);

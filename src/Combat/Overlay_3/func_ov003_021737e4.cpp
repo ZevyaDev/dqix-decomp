@@ -22,7 +22,7 @@ struct Struct_ov003_021737e4 {
     void* unknown_4_;
     void* pCharacterData_8_;
     char unknown_c_[0xa8 - 0xc];
-    short unknown_a8_;
+    short width_a8_;
     short height_aa_;
     char unknown_ac_[0xb4 - 0xac];
     short characterAdvance_b4_;
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
         Struct_ov003_021737e4 var9;
         InitTextWindow_0204c684(&var9);
         var9.pCharacterData_8_ = (char*)var8 + 0x10;
-        var9.unknown_a8_ = 0x20;
+        var9.width_a8_ = 0x20;
         var9.height_aa_ = 8;
         var9.characterAdvance_b4_ = 0xc;
         var9.lineHeight_b6_ = 0xc;
@@ -229,7 +229,7 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
         Struct_ov003_021737e4 var30;
         InitTextWindow_0204c684(&var30);
         var30.pCharacterData_8_ = (char*)var29 + 0x10;
-        var30.unknown_a8_ = 0x20;
+        var30.width_a8_ = 0x20;
         var30.height_aa_ = 8;
         var30.characterAdvance_b4_ = 0xc;
         var30.lineHeight_b6_ = 0xc;

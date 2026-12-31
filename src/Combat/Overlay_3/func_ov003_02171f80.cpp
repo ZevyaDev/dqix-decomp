@@ -16,7 +16,7 @@ struct Struct_ov003_02170d88_13 {
 	unsigned char unknown_0_[0x8];
 	unsigned char unknown_8_[0x32][0x8];
 	unsigned char unknown_198_[0x198 - (0x8 + 0x32 * 0x8)];
-	unsigned char unknown1_198_;
+	unsigned char recentPlayerCount_198_;
 };
 
 // USA: func_ov003_02171f80
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov003_02171f80(struct Struct_ov003_02170d88_13* arg0) {
 	while (var2 < 0x32) {
 		if (func_0209859c((struct Struct_0209859c*)(var0 + Enum_ov003_02171f80_2112), var1) == NULL) {
 			memset(var1, 0, 8);
-			arg0->unknown1_198_ -= 1;
+			arg0->recentPlayerCount_198_ -= 1;
 		}
 		var2++;
 		var1 += 8;

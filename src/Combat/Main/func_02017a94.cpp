@@ -22,7 +22,7 @@ extern "C" struct Struct_02017a94_2* FindFirstBMDJEntry_0201b600(Struct_02017a94
 
 struct Struct_02017a94_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short flags_2_;
     unsigned char unknown_4_[0x2b];
 };
 
@@ -36,7 +36,7 @@ struct Struct_02017a94_3 {
 
 struct Struct_02017a94_4 {
     unsigned char unknown_0_[0x0c];
-    unsigned int unknown_c_;
+    unsigned int zoneId_c_;
     unsigned char unknown_10_[0x30 - 0x10];
     unsigned int unknown_30_;
 };
@@ -66,7 +66,7 @@ extern "C" ARM void func_02017a94(Zone3D* arg0) {
                     struct Struct_02017a94_2* var5 =
                         FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)arg0, var2, var3);
                     if (var5 != NULL) {
-                        var5->unknown_2_ &= ~4;
+                        var5->flags_2_ &= ~4;
                     }
                 }
             }
@@ -76,11 +76,11 @@ extern "C" ARM void func_02017a94(Zone3D* arg0) {
                         FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)arg0, var2, var4 - 0x80);
                     struct Struct_02017a94_3* var7;
                     if (var6 != NULL) {
-                        var6->unknown_2_ |= 4;
-                        if ((var6->unknown_2_ & 8) != 0) {
+                        var6->flags_2_ |= 4;
+                        if ((var6->flags_2_ & 8) != 0) {
                             unsigned int var8;
                             unsigned short var9;
-                            var6->unknown_2_ |= 1;
+                            var6->flags_2_ |= 1;
                             var7 = (struct Struct_02017a94_3*)
                                 GetFirstZoneFeatureOfType_0201e838((unsigned char*)&arg0->substruct_6c_, 2);
                             while (var7 != NULL) {
@@ -98,7 +98,7 @@ extern "C" ARM void func_02017a94(Zone3D* arg0) {
             }
         }
         struct Struct_02017a94_4 var10;
-        var10.unknown_c_ = arg0->currentZoneID_;
+        var10.zoneId_c_ = arg0->currentZoneID_;
         RunTriggerActionsOfType_02064b24(var1, 3, 0x6c, &var10);
         RunTriggerActionsOfType_02064b24(var1, 0x14, 0x6c, &var10);
         arg0->unk_276c[0x281d - 0x276c] = 0;

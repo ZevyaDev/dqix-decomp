@@ -46,7 +46,7 @@ struct Struct_ov025_021e9d14_5 {
 
 struct Struct_ov025_021e9d14_6 {
     char unknown_0_[0x10];
-    struct Struct_ov025_021e9d14_5* unknown_10_;
+    struct Struct_ov025_021e9d14_5* pFirstActor_10_;
 };
 
 struct Struct_ov025_021e9d14 {
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
     }
     GameState* var2 = GameState::GetInstance();
     char* var3 = (char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-    struct Struct_ov025_021e9d14_5* var4 = var1->unknown_10_;
+    struct Struct_ov025_021e9d14_5* var4 = var1->pFirstActor_10_;
     if (GetActorResult_ov000_0215feb4((char*)var4, 0, 5) != NULL) {
         return;
     }

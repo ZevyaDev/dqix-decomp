@@ -16,7 +16,7 @@ extern "C" unsigned char* GetMessageWindow_020421a0();
 
 struct Struct_ov025_021db7f8 {
     unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char idlePose_0_4_ : 4;
 };
 
 struct Struct_ov025_021db7f8_2 {
@@ -42,8 +42,8 @@ extern "C" ARM void func_ov025_021db7f8(Struct_ov025_021db7f8_2* arg0) {
         GameObject* var5 = var0->GetCombatantByIndex(*var3);
         if (var5) {
             Struct_ov025_021db7f8* var6 = (Struct_ov025_021db7f8*)((char*)var5 + 0xc1);
-            if (var6->unknown_0_4_ == 1 || var6->unknown_0_4_ == 6) {
-                var6->unknown_0_4_ = 0;
+            if (var6->idlePose_0_4_ == 1 || var6->idlePose_0_4_ == 6) {
+                var6->idlePose_0_4_ = 0;
             }
             SetCombatantPendingResult_0204a00c((unsigned char*)var5, 0);
         }

@@ -32,12 +32,12 @@ struct Struct_ov025_021e44fc_2 {
 
 struct Struct_ov025_021e44fc_3 {
     char unknown_0_[6];
-    unsigned short unknown_6_;
+    unsigned short currMP_6_;
 };
 
 struct Struct_ov025_021e44fc_4 {
     char unknown_0_[0x130];
-    struct Struct_ov025_021e44fc_3* unknown_130_;
+    struct Struct_ov025_021e44fc_3* pStatus_130_;
 };
 
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
@@ -72,7 +72,7 @@ found:
         var3->unknown_0_.currMP_e_ = var6;
     }
     if (var5 != 0) {
-        var5->unknown_130_->unknown_6_ = var0->unknown_24_;
+        var5->pStatus_130_->currMP_6_ = var0->unknown_24_;
     }
     return 1;
 }

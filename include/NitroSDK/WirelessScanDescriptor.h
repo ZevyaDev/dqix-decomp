@@ -5,7 +5,7 @@ struct Struct_ov031_0220ec04_3 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
     unsigned char unknown_4_[6];
-    unsigned short unknown_a_;
+    unsigned short ssidLength_a_;
     unsigned char unknown_c_[32];
     unsigned short unknown_2c_;
     unsigned short unknown_2e_;

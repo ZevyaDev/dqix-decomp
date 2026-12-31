@@ -5,7 +5,7 @@ struct Struct_ov003_0215e9a4 {
     signed char unknown_1_;
     signed char unknown_2_;
     char unknown_3_;
-    short* unknown_4_;
+    short* pKeyIds_4_;
 };
 
 struct Struct_ov003_0215e930 {

@@ -20,7 +20,7 @@ struct Struct_ov024_021fb91c_4 {
     unsigned int unknown_14_0_ : 28;
     unsigned int unknown_17_4_ : 4;
     unsigned int unknown_18_0_ : 5;
-    unsigned int unknown_18_5_ : 7;
+    unsigned int effectType_18_5_ : 7;
     unsigned int unknown_19_4_ : 20;
 };
 struct Struct_ov024_021fb91c_5 {
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
         int var12 = var10->currentStats_->primaryStats.currHP;
         int var13 = var10->currentStats_->primaryStats.maxHP;
         if (var0->unknown_4_0_ == 0x1fa) var11 = 0.4f * (float)var13;
-        if (var0->unknown_18_5_ == 14) {
+        if (var0->effectType_18_5_ == 14) {
             if ((float)var12 / (float)var13 > 0.08f) continue;
             unsigned int var14 = inline_ov024_021fb91c(var3);
             unsigned int var15 = var3->currentStats_->primaryStats.currHP;

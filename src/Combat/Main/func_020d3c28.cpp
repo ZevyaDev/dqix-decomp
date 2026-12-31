@@ -20,7 +20,7 @@ extern int data_020f22f4;
 
 struct Struct_02061c04_12 {
     unsigned char unknown_0_[Enum_020d3c28_180];
-    int unknown_b4_;
+    int companionCount_b4_;
 };
 
 // USA: func_020d3c28
@@ -28,7 +28,7 @@ extern "C" ARM void func_020d3c28(struct Struct_02061c04_12* arg0) {
     int var0;
     int var1;
     memset(arg0, 0, Enum_020d3c28_180);
-    arg0->unknown_b4_ = 0;
+    arg0->companionCount_b4_ = 0;
     BackgroundLoader::AddLockGlobal();
 #if defined(jpn)
     var1 = (int)LoadFileIntoMemory(gNPCCompanionTablePath_jpn_020f244c, g_fileScratchSpace, (unsigned int*)&var0);

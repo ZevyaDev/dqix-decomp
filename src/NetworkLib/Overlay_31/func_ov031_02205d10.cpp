@@ -5,7 +5,7 @@
 struct Struct_ov031_02205d10 {
     unsigned char unknown_0_[0xf8];
     int unknown_f8_;
-    unsigned short unknown_fc_;
+    unsigned short consumeThreshold_fc_;
 };
 struct Struct_ov031_02205d10_2 {
     unsigned char unknown_0_[8];
@@ -65,6 +65,6 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     if (var8) var10 = func_ov031_02205b48(var0, var4, var3, var5, var6);
     else var10 = 0;
     if (var10 <= 0) return var10;
-    if (var1->unknown_f8_ >= var1->unknown_fc_) func_ov031_02205ebc(var0);
+    if (var1->unknown_f8_ >= var1->consumeThreshold_fc_) func_ov031_02205ebc(var0);
     return var10;
 }

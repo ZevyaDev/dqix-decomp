@@ -54,7 +54,7 @@ struct Struct_ov017_02196430 {
     char unknown_ac_[0xbe - 0xac];
     unsigned char motion_be_;
     char unknown_bf_[0xc3 - 0xbf];
-    unsigned char unknown_c3_;
+    unsigned char battleCooldown_c3_;
     char unknown_c4_[0x130 - 0xc4];
     int state_130_;
     char unknown_134_[0x166 - 0x134];
@@ -66,7 +66,7 @@ struct Struct_ov017_02196430 {
     char unknown_17e_[Enum_ov017_02196430_396 - 0x17e];
     unsigned int memberFlags_18c_;
 
-    int inline_ov017_02196430() const { return unknown_c3_; }
+    int inline_ov017_02196430() const { return battleCooldown_c3_; }
 };
 
 struct Struct_ov017_02196430_2 {

@@ -8,10 +8,10 @@ struct Struct_020dfb48 {
 };
 
 struct Struct_020df850_5 {
-    unsigned short unknown_0_;
+    unsigned short groupCount_0_;
     unsigned short unknown_2_;
     int unknown_4_;
-    struct Struct_020dfb48 *unknown_8_;
+    struct Struct_020dfb48 *pGroups_8_;
 };
 
 // USA: func_020dfb48
@@ -23,9 +23,9 @@ extern "C" ARM void *func_020dfb48(struct Struct_020df850_5 *arg0, int arg1, Typ
     int var4;
     int var5;
 
-    var0 = arg0->unknown_8_;
+    var0 = arg0->pGroups_8_;
     if (var0 == NULL || arg2 == NULL) return NULL;
-    var1 = arg0->unknown_0_;
+    var1 = arg0->groupCount_0_;
     if (var1 == 0) return NULL;
     var2 = 0;
     var3 = var1 - 1;
