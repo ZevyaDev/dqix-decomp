@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
 struct Struct_020b1b54_2 {
-    unsigned char* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    unsigned char unknown_c_;
+    unsigned char* pCharacterData_0_;
+    int widthInTiles_4_;
+    int heightInTiles_8_;
+    unsigned char bitsPerPixel_c_;
     unsigned char unknown_d_[3];
-    unsigned int unknown_10_;
+    unsigned int fittingOBJSizeShifts_10_;
 };
 
 union Struct_020b1b54 {
@@ -21,13 +21,13 @@ extern "C" unsigned int func_020b10b4(unsigned int arg0, unsigned int arg1, unsi
 extern "C" void func_020b11c8(void* arg0, int arg1, int arg2, int arg3, int arg4, unsigned int arg5, int arg6);
 
 static inline int inline_020b1540(const struct Struct_020b1b54_2* arg0) {
-    return 8 * 8 * arg0->unknown_c_ / 8;
+    return 8 * 8 * arg0->bitsPerPixel_c_ / 8;
 }
 
 static inline unsigned int inline_020b19b8(const struct Struct_020b1b54_2* arg0, int arg1) {
     unsigned int var0 = (unsigned int)arg1;
 
-    if (arg0->unknown_c_ == 4) {
+    if (arg0->bitsPerPixel_c_ == 4) {
         var0 = (var0 << 4) | var0;
         var0 |= var0 << 8;
         var0 |= var0 << 16;
@@ -51,7 +51,7 @@ extern "C" ARM void func_020b1b54(const struct Struct_020b1b54_2* arg0, int arg1
 
     var10 = inline_020b19b8(arg0, arg1);
 
-    var11.unknown_0_ = arg0->unknown_10_;
+    var11.unknown_0_ = arg0->fittingOBJSizeShifts_10_;
 
     {
         const int var12 = arg2 & ~7;
@@ -59,16 +59,16 @@ extern "C" ARM void func_020b1b54(const struct Struct_020b1b54_2* arg0, int arg1
         const int var14 = (var8 + 7) & ~7;
         const int var15 = (var9 + 7) & ~7;
 
-        const int var16 = arg0->unknown_4_;
-        const int var17 = arg0->unknown_8_;
+        const int var16 = arg0->widthInTiles_4_;
+        const int var17 = arg0->heightInTiles_8_;
         const int var18 = (int)var11.unknown1_0_.unknown_0_0_;
         const int var19 = (int)var11.unknown1_0_.unknown_1_0_;
 
         const int var20 = inline_020b1540(arg0);
-        const int var21 = (int)arg0->unknown_10_ * var20;
-        const int var22 = arg0->unknown_c_;
+        const int var21 = (int)arg0->fittingOBJSizeShifts_10_ * var20;
+        const int var22 = arg0->bitsPerPixel_c_;
         const int var23 = var12 / 8;
-        unsigned char* const var24 = arg0->unknown_0_;
+        unsigned char* const var24 = arg0->pCharacterData_0_;
         unsigned char* var25;
 
         var7 = var13 / 8;

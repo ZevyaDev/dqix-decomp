@@ -14,7 +14,7 @@ struct Struct_ov023_021db110 {
 };
 
 struct Struct_ov023_021db110_2 {
-    struct Struct_ov023_021db110 unknown_0_[3];
+    struct Struct_ov023_021db110 sparkles_0_[3];
     unsigned long long unknown_18_;
     short unknown_20_;
     short unknown_22_;
@@ -34,15 +34,15 @@ extern "C" ARM void func_ov023_021db110(struct Struct_ov023_021db110_2* arg0) {
 
     int var1;
     for (var1 = 0; var1 < 3; var1++) {
-        arg0->unknown_0_[var1].unknown_0_--;
-        if (arg0->unknown_0_[var1].unknown_0_ <= 0) arg0->unknown_0_[var1].unknown_0_ = 0;
+        arg0->sparkles_0_[var1].unknown_0_--;
+        if (arg0->sparkles_0_[var1].unknown_0_ <= 0) arg0->sparkles_0_[var1].unknown_0_ = 0;
     }
 
     arg0->unknown_22_--;
     if (arg0->unknown_22_ <= 0) {
         arg0->unknown_22_ = 0;
         for (int var2 = 0; var2 < 3; var2++) {
-            struct Struct_ov023_021db110* var3 = &arg0->unknown_0_[var2];
+            struct Struct_ov023_021db110* var3 = &arg0->sparkles_0_[var2];
             if (var3->unknown_0_ > 0) continue;
             if (rand() % 5 != 0) continue;
 
@@ -52,9 +52,9 @@ extern "C" ARM void func_ov023_021db110(struct Struct_ov023_021db110_2* arg0) {
 
             for (int var4 = 0; var4 < 3; var4++) {
                 if (var2 == var4) continue;
-                if (arg0->unknown_0_[var4].unknown_0_ <= 0) continue;
-                if (abs(var3->unknown_4_ - arg0->unknown_0_[var4].unknown_4_) > 12) continue;
-                if (abs(var3->unknown_6_ - arg0->unknown_0_[var4].unknown_6_) <= 12) {
+                if (arg0->sparkles_0_[var4].unknown_0_ <= 0) continue;
+                if (abs(var3->unknown_4_ - arg0->sparkles_0_[var4].unknown_4_) > 12) continue;
+                if (abs(var3->unknown_6_ - arg0->sparkles_0_[var4].unknown_6_) <= 12) {
                     var3->unknown_0_ = 0;
                     break;
                 }

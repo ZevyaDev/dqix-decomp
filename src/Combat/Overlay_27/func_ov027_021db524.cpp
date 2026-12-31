@@ -31,15 +31,15 @@ struct Struct_ov027_021dd8ec {
 extern Struct_ov027_021dd8ec data_ov027_021dd8ec;
 
 struct Struct_ov027_021db524 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short eventType_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
-    unsigned short unknown_10_;
+    unsigned short remoteConsoleIndex_10_;
 };
 
 struct Struct_0202db64;
@@ -67,9 +67,9 @@ extern "C" int SetWirelessNotificationCallback_020d472c(void* callback);
 
 // USA: func_ov027_021db524
 extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
-    switch (arg0->unknown_0_) {
+    switch (arg0->commandId_0_) {
     case 0:
-        if (arg0->unknown_2_ != 0) {
+        if (arg0->result_2_ != 0) {
             Type_ov027_021db524 var0 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
             var0(0x100, arg0);
         } else {
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
         break;
 
     case 0x1d:
-        if (arg0->unknown_2_ != 0) {
+        if (arg0->result_2_ != 0) {
             Type_ov027_021db524 var1 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
             var1(0x100, arg0);
         } else {
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
 
     case 0x19:
         if (*(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) == 0) {
-            if (arg0->unknown_2_ != 0) {
+            if (arg0->result_2_ != 0) {
                 Type_ov027_021db524 var3 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
                 var3(0x100, arg0);
             } else {
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
                     data_ov027_021dd8ec.unknown_c_));
             }
         } else {
-            if (arg0->unknown_2_ != 0) {
+            if (arg0->result_2_ != 0) {
                 *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) = 0;
                 {
                     Type_ov027_021db524 var4 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
@@ -117,11 +117,11 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
         break;
 
     case 8:
-        if (arg0->unknown_2_ != 0) {
+        if (arg0->result_2_ != 0) {
             Type_ov027_021db524 var5 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
             var5(0x100, arg0);
         } else {
-            switch (arg0->unknown_8_) {
+            switch (arg0->eventType_8_) {
             case 0:
                 *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) = 0;
                 *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x528) = 0;
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
 
             case 7: {
                 if (*(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) == 1) break;
-                *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) |= 1 << arg0->unknown_10_;
+                *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) |= 1 << arg0->remoteConsoleIndex_10_;
                 {
                     Type_ov027_021db524 var6 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
                     var6(0, arg0);
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
             }
 
             case 9: {
-                *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) &= ~(1 << arg0->unknown_10_);
+                *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) &= ~(1 << arg0->remoteConsoleIndex_10_);
                 {
                     Type_ov027_021db524 var10 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
                     var10(1, arg0);
@@ -227,7 +227,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
             }
         }
         gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50c] = 0;
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             {
                 Type_ov027_021db524 var18 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
                 var18(2, arg0);
@@ -236,7 +236,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
                 Type_ov027_021db524 var19 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
                 var19(0x19, 0);
             }
-        } else if (arg0->unknown_2_ == 0xa) {
+        } else if (arg0->result_2_ == 0xa) {
             Type_ov027_021db524 var20 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
             var20(0x2a, arg0);
         } else {
@@ -253,7 +253,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
 
     case 1:
         if (*(int*)(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + 0x1320) == 0) {
-            if (arg0->unknown_2_ != 0) {
+            if (arg0->result_2_ != 0) {
                 *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) = 0;
                 {
                     Type_ov027_021db524 var23 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
@@ -267,7 +267,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
         } else {
             SetWirelessReceiveCallback_020d4770(1, 0, 0);
             SetWirelessNotificationCallback_020d472c(0);
-            if (arg0->unknown_2_ != 0) {
+            if (arg0->result_2_ != 0) {
                 *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) = 0;
                 {
                     Type_ov027_021db524 var24 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
@@ -280,7 +280,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
         break;
 
     case 2:
-        if (arg0->unknown_2_ != 0) {
+        if (arg0->result_2_ != 0) {
             *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x526) = 0;
             {
                 Type_ov027_021db524 var25 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
         break;
 
     case 13:
-        if (arg0->unknown_2_ != 0) break;
+        if (arg0->result_2_ != 0) break;
         *(unsigned short*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x52a) &= ~arg0->unknown_a_;
         break;
 

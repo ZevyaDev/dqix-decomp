@@ -57,20 +57,20 @@ struct Struct_020d42e0
 struct Struct_020d42e0_2
 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short receiverIndex_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
     const unsigned short* unknown_14_;
     unsigned short unknown_18_;
-    unsigned short unknown_1a_;
-    Type_020d42e0 unknown_1c_;
-    void* unknown_20_;
+    unsigned short sequenceNumber_1a_;
+    Type_020d42e0 pCallback_1c_;
+    void* pCallbackData_20_;
     unsigned short unknown_24_;
     unsigned short unknown_26_;
 };
@@ -103,9 +103,9 @@ struct Struct_020d42e0_3
     unsigned short unknown_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short eventType_8_;
     unsigned char unknown_a_[6];
-    unsigned short unknown_10_;
+    unsigned short remoteConsoleIndex_10_;
     unsigned short unknown_12_;
     unsigned char unknown_14_[24];
     unsigned short unknown_2c_;
@@ -118,8 +118,8 @@ struct Struct_020d42e0_4
     unsigned short unknown_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short eventType_8_;
+    unsigned short localConsoleIndex_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
     unsigned char unknown_10_[6];
@@ -186,8 +186,8 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         {
             Struct_020d42e0_2* const var3 = (Struct_020d42e0_2*)var0;
             var0->unknown_0_ = 0xf;
-            if (var3->unknown_1c_ != NULL)
-                var3->unknown_1c_(var3);
+            if (var3->pCallback_1c_ != NULL)
+                var3->pCallback_1c_(var3);
         }
     }
     else
@@ -225,8 +225,8 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
             if (var0->unknown_0_ == 8)
             {
                 Struct_020d42e0_3* const var14 = (Struct_020d42e0_3*)var0;
-                var6 = var14->unknown_8_;
-                var7 = var14->unknown_10_;
+                var6 = var14->eventType_8_;
+                var7 = var14->remoteConsoleIndex_10_;
                 var8 = 0;
                 var10 = var14->unknown_a_;
                 var11 = var14->unknown_14_;
@@ -237,9 +237,9 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
             else if (var0->unknown_0_ == 0xc)
             {
                 Struct_020d42e0_4* const var15 = (Struct_020d42e0_4*)var0;
-                var6 = var15->unknown_8_;
+                var6 = var15->eventType_8_;
                 var7 = 0;
-                var8 = var15->unknown_a_;
+                var8 = var15->localConsoleIndex_a_;
                 var10 = var15->unknown_10_;
                 var11 = NULL;
                 var9 = var15->unknown_c_;

@@ -10,12 +10,12 @@ extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 
 struct Struct_ov017_021c949c {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short zoneId_4_;
     unsigned char unknown_6_[2];
-    short unknown_8_;
-    short unknown_a_;
-    int unknown_c_;
-    int unknown_10_;
+    short facing_8_;
+    short positionY_a_;
+    int positionX_c_;
+    int positionZ_10_;
 };
 
 // USA: func_ov017_021c949c
@@ -29,13 +29,13 @@ extern "C" ARM void func_ov017_021c949c(int arg0, Struct_ov017_021c949c* arg1) {
     if (!FindPacketFieldMonster_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
 
     Vector3i var1;
-    var1.x = arg1->unknown_c_;
-    var1.y = arg1->unknown_a_ << 4;
-    var1.z = arg1->unknown_10_;
-    short var2 = arg1->unknown_8_;
+    var1.x = arg1->positionX_c_;
+    var1.y = arg1->positionY_a_ << 4;
+    var1.z = arg1->positionZ_10_;
+    short var2 = arg1->facing_8_;
 
     int var3 = GetZone3D_02012fe4();
-    if (arg1->unknown_4_ == *(unsigned short*)var3 && *(int*)((char*)var3 + Enum_ov017_021c949c_1060) == 0) {
+    if (arg1->zoneId_4_ == *(unsigned short*)var3 && *(int*)((char*)var3 + Enum_ov017_021c949c_1060) == 0) {
         var1.y = GetGroundHeight_02018fbc(var3, &var1);
     }
 

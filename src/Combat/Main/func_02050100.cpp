@@ -22,11 +22,11 @@ struct Struct_02050100_2 {
     char unknown_ac_[0xc5 - 0xac];
     unsigned char flags_c5_;
     char unknown_c6_[0xd8 - 0xc6];
-    unsigned char unknown_d8_0_ : 1;
-    unsigned char unknown_d8_1_ : 1;
+    unsigned char isPageNumberShown_d8_0_ : 1;
+    unsigned char isPageNumberRedrawPending_d8_1_ : 1;
     unsigned char unknown_d8_2_ : 6;
-    unsigned char unknown_d9_;
-    unsigned char unknown_da_;
+    unsigned char page_d9_;
+    unsigned char pageCount_da_;
 };
 struct Struct_02050100_3 { int unknown_0_; signed char unknown_4_; };
 extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
@@ -46,8 +46,8 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
 #if defined(jpn)
     unsigned char var0;
 #endif
-    if (!arg0->unknown_d8_0_) return;
-    if (!arg0->unknown_d8_1_ && arg1) return;
+    if (!arg0->isPageNumberShown_d8_0_) return;
+    if (!arg0->isPageNumberRedrawPending_d8_1_ && arg1) return;
     if (!arg0->pBGLayer_4_ || !arg0->pCharacterData_8_) return;
     int var1 = arg0->pBGLayer_4_->unknown_1c_0_;
     int var2 = arg0->pBGLayer_4_->unknown_1c_4_;
@@ -62,7 +62,7 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     if (arg0->flags_c5_ & 0x10) var4 -= 3;
     short var6 = 0, var7 = 0;
     short var8;
-    signed char var9 = (signed char)arg0->unknown_da_;
+    signed char var9 = (signed char)arg0->pageCount_da_;
     int var10 = 2;
     while (var9 != 0) { var9 = (signed char)(var9 + 1) / 10; }
     if (var9 > 2) var10 = var9;
@@ -72,10 +72,10 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     int var11 = var4 + 8;
     FillTextWindowRect_0204f914(arg0, var0, var8, var4, var8 + var10 * 8 + 1, var11);
     unsigned char var12 = var10;
-    func_0204f7e8(arg0, var8, var4, arg0->unknown_d9_ + 1, 8, 15, &var6, &var7, 1, var12, 0, 0);
+    func_0204f7e8(arg0, var8, var4, arg0->page_d9_ + 1, 8, 15, &var6, &var7, 1, var12, 0, 0);
     var8 = var5 + 8;
     FillTextWindowRect_0204f914(arg0, var0, var8, var4, var8 + var10 * 8 + 1, var11);
-    func_0204f7e8(arg0, var8, var4, arg0->unknown_da_, 8, 15, &var6, &var7, 0, var12, 0, 0);
+    func_0204f7e8(arg0, var8, var4, arg0->pageCount_da_, 8, 15, &var6, &var7, 0, var12, 0, 0);
     func_02050678(arg0, var5 - 4, var4, data_020f0336, 8, 15, &var6, &var7);
 #else
     short var13 = (short)((short)(arg0->height_aa_ << 3) - 13);
@@ -85,7 +85,7 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     short var17;
     int var18;
     int var19;
-    signed char var20 = (signed char)arg0->unknown_da_;
+    signed char var20 = (signed char)arg0->pageCount_da_;
     int var21 = 2;
     while (var20 != 0) { var20 = (signed char)(var20 + 1) / 10; }
     if (var20 > 2) var21 = var20;
@@ -100,15 +100,15 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     int var24 = var13 + 9;
     FillTextWindowRect_0204f914(arg0, var18, var17 - 14, var13, var17, var24);
     unsigned char var25 = var21;
-    func_0204f7e8(arg0, var17, var13, arg0->unknown_d9_ + 1, 8, 15, &var15, &var16, 1, var25, 0, 0);
+    func_0204f7e8(arg0, var17, var13, arg0->page_d9_ + 1, 8, 15, &var15, &var16, 1, var25, 0, 0);
     short var26 = var14 + var19;
     FillTextWindowRect_0204f914(arg0, var18, var26, var13, var26 + 14, var24);
-    func_0204f7e8(arg0, var26 + 1, var13, arg0->unknown_da_, 8, 15, &var15, &var16, 0, var25, 0, 0);
+    func_0204f7e8(arg0, var26 + 1, var13, arg0->pageCount_da_, 8, 15, &var15, &var16, 0, var25, 0, 0);
 #endif
     if (arg1) {
         Type_02050100 var27 = ((Type_02050100)GetCharVRAMLoadProc(var1, var2));
         CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
         var27(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
     }
-    arg0->unknown_d8_1_ = 0;
+    arg0->isPageNumberRedrawPending_d8_1_ = 0;
 }

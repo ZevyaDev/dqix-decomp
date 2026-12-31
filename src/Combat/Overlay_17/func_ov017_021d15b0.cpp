@@ -4,11 +4,11 @@
 struct LocalWireless_0202c1a4;
 struct PlayerId_ov017_021d1118_8 { unsigned char bytes_0_[6]; };
 struct Struct_ov017_021d15b0 {
-    PlayerId_ov017_021d1118_8 unknown_0_;
-    signed char unknown_6_;
+    PlayerId_ov017_021d1118_8 playerId_0_;
+    signed char senderId_6_;
     unsigned char unknown_7_;
-    unsigned char unknown_8_;
-    signed char unknown_9_;
+    unsigned char byteOffset_8_;
+    signed char recordIndex_9_;
 };
 struct Struct_ov017_021d15b0_2 {
     PlayerId_ov017_021d1118_8 unknown_0_;
@@ -58,10 +58,10 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
         if (arg1->unknown_12_2_ != 1) return;
         Struct_ov017_021d15b0* var2 = arg2->unknown_74c0_;
         for (int var3 = 0; var3 < 3; var3++, var2++) {
-            if (var2->unknown_6_ == arg0) return;
-            if (var2->unknown_6_ < 0) {
+            if (var2->senderId_6_ == arg0) return;
+            if (var2->senderId_6_ < 0) {
                 memcpy(var2, arg1->unknown_4_, arg1->unknown_13_2_);
-                var2->unknown_6_ = arg0;
+                var2->senderId_6_ = arg0;
                 return;
             }
         }
@@ -71,13 +71,13 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
     if (arg1->unknown_12_2_ == 0 && var1 != arg1->unknown_12_0_) return;
     Struct_ov017_021d15b0* var4 = arg2->unknown_74c0_;
     for (int var5 = 0; var5 < 3; var5++, var4++) {
-        if (var4->unknown_6_ != arg0) continue;
-        if (var4->unknown_9_ < 0) {
+        if (var4->senderId_6_ != arg0) continue;
+        if (var4->recordIndex_9_ < 0) {
             Struct_ov017_021d15b0_2* var6 = arg2->unknown_7200_;
             int var7;
             for (var7 = 0; var7 < 16; var7++, var6++) {
                 if (var6->unknown_13_6_) {
-                    PlayerId_ov017_021d1118_8 var8 = var4->unknown_0_;
+                    PlayerId_ov017_021d1118_8 var8 = var4->playerId_0_;
                     int var9;
                     for (int var10 = 0; var10 < 6; var10++) {
                         if (var8.bytes_0_[var10] != var6->unknown_0_.bytes_0_[var10]) {
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
                     var9 = 1;
 compared:
                     if (var9) {
-                        var4->unknown_9_ = var7;
+                        var4->recordIndex_9_ = var7;
                         var4->unknown_7_ = 1;
                         break;
                     }
@@ -96,13 +96,13 @@ compared:
             }
             if (var7 == 16) return;
         }
-        Struct_ov017_021d15b0_2* var11 = &arg2->unknown_7200_[var4->unknown_9_];
-        memcpy(var11->unknown_14_ + var4->unknown_8_, arg1->unknown_4_, arg1->unknown_13_2_);
-        var4->unknown_8_ += arg1->unknown_13_2_;
+        Struct_ov017_021d15b0_2* var11 = &arg2->unknown_7200_[var4->recordIndex_9_];
+        memcpy(var11->unknown_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->unknown_13_2_);
+        var4->byteOffset_8_ += arg1->unknown_13_2_;
         if (!arg1->unknown_13_6_) return;
         var4->unknown_7_ = 0;
-        var4->unknown_8_ = 0;
-        var4->unknown_9_ = -1;
+        var4->byteOffset_8_ = 0;
+        var4->recordIndex_9_ = -1;
         return;
     }
 }

@@ -9,8 +9,8 @@
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
@@ -23,10 +23,10 @@ struct Struct_ov017_021c7ebc {
 
 struct Struct_ov017_021c7ebc_2 {
 	unsigned char unknown_0_[4];
-	unsigned short unknown_4_;
-	unsigned short unknown_6_;
-	unsigned int unknown_8_;
-	unsigned int unknown_c_;
+	unsigned short fieldMonsterId_4_;
+	unsigned short memberIndex_6_;
+	unsigned int packedEffectCounts_8_;
+	unsigned int packedEffectCounts_c_;
 	unsigned char unknown_10_;
 };
 
@@ -56,11 +56,11 @@ extern "C" ARM void func_ov017_021c7ebc(int arg0, Struct_ov017_021c7ebc_2* arg1,
 	if (!GetBattle_ov017_021b8470(var1)) return;
 	int var3 = GetProtagonistObjectIndex_020100a8(arg2);
 	if (var2->unknown_2a_ == var3) return;
-	if (var2->unknown_8_ != arg1->unknown_4_) return;
-	GameObject* var4 = arg2->GetCombatantByIndex(arg1->unknown_6_);
+	if (var2->unknown_8_ != arg1->fieldMonsterId_4_) return;
+	GameObject* var4 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
 	if (!var4) return;
-	Struct_ov017_021c7ebc_3* var5 = (Struct_ov017_021c7ebc_3*)&arg1->unknown_8_;
-	Struct_ov017_021c7ebc_4* var6 = (Struct_ov017_021c7ebc_4*)&arg1->unknown_c_;
+	Struct_ov017_021c7ebc_3* var5 = (Struct_ov017_021c7ebc_3*)&arg1->packedEffectCounts_8_;
+	Struct_ov017_021c7ebc_4* var6 = (Struct_ov017_021c7ebc_4*)&arg1->packedEffectCounts_c_;
 	if (arg1->unknown_10_ == 1) {
 #if defined(jpn)
 		Struct_ov017_021c7ebc_5* var7 = (Struct_ov017_021c7ebc_5*)((unsigned char*)(var4->currentStats_) + 0x70);

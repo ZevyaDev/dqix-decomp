@@ -15,8 +15,8 @@ struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 struct Struct_0201c3a4 { unsigned char unknown_0_[0x8]; };
 
 struct Struct_ov000_0216c144 {
-    int unknown_0_;
-    int unknown_4_;
+    int opcode_0_;
+    int pNext_4_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     char* unknown_c_;
@@ -25,9 +25,9 @@ struct Struct_ov000_0216c144 {
 // USA: func_ov000_0216c144
 extern "C" ARM int func_ov000_0216c144(struct Struct_0201c1c8* arg0, int arg1) {
     struct Struct_ov000_0216c144* var0 = (struct Struct_ov000_0216c144*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216c144));
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = 0;
-    var0->unknown_0_ = 0x5b;
+    var0->opcode_0_ = 0;
+    var0->pNext_4_ = 0;
+    var0->opcode_0_ = 0x5b;
     var0->unknown_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
     var0->unknown_9_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
     if (arg1 >= 3) {

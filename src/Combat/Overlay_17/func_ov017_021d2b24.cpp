@@ -21,12 +21,12 @@ struct Vector3i;
 
 struct Struct_ov017_021d2b24 {
     char unknown_0_[4];
-    unsigned char unknown_4_;
+    unsigned char objectIndex_4_;
     unsigned char unknown_5_;
     char unknown_6_[2];
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int positionX_8_;
+    int positionY_c_;
+    int positionZ_10_;
 };
 
 struct Struct_ov017_021d2b24_2 {
@@ -41,11 +41,11 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
     unsigned char* var0 = (unsigned char*)arg3;
     GameState* var1 = GameState::GetInstance();
 
-    if (arg1->unknown_4_ == 0xce) {
-        func_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)var1 + Enum_ov017_021d2b24_32608), arg1->unknown_8_, arg1->unknown_c_, arg1->unknown_10_);
+    if (arg1->objectIndex_4_ == 0xce) {
+        func_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)var1 + Enum_ov017_021d2b24_32608), arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
     }
 
-    GameObject* var2 = var1->GetPartyMemberByIndex(arg1->unknown_4_);
+    GameObject* var2 = var1->GetPartyMemberByIndex(arg1->objectIndex_4_);
     if (var2 == NULL) {
         return;
     }
@@ -61,19 +61,19 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
     }
 
     ResetFollowTrail_02039d24((unsigned char*)var2);
-    SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->unknown_8_, arg1->unknown_c_, arg1->unknown_10_);
+    SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
 
     if (arg1->unknown_5_ != 0) {
         struct Struct_ov017_021c3e18 var5;
-        func_ov017_021c3f68(&var5, arg1->unknown_8_, arg1->unknown_c_, arg1->unknown_10_);
+        func_ov017_021c3f68(&var5, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
         *(Vector3i*)((int*)((char*)var2 + 0xd4)) = *(Vector3i const*)((int*)&var5);
         *(unsigned char*)((char*)var2 + 0xe0) |= 0x20;
     }
 
     *(unsigned short*)((char*)var2 + 0xac) = 0;
 
-    if (arg1->unknown_4_ == 0xce) {
-        SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->unknown_8_, arg1->unknown_c_, arg1->unknown_10_);
+    if (arg1->objectIndex_4_ == 0xce) {
+        SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
     }
 }
 
