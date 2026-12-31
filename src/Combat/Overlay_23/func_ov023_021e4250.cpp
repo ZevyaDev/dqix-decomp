@@ -8,8 +8,8 @@
 #define INDEX_OFFSET 0x950
 #endif
 
-// USA: func_ov023_021e4250
-extern "C" ARM unsigned char func_ov023_021e4250(char* arg0) {
-	char* var0 = *(char**)(arg0 + SUB_POINTER_OFFSET);
-	return *(unsigned char*)(var0 + *(int*)(var0 + INDEX_OFFSET) + 0x186);
+// USA: GetPartyMemberRevocationCount_ov023_021e4250
+extern "C" ARM unsigned char GetPartyMemberRevocationCount_ov023_021e4250(char* partyMember) {
+	char* partyMemberData = *(char**)(partyMember + SUB_POINTER_OFFSET);
+	return *(unsigned char*)(partyMemberData + *(int*)(partyMemberData + INDEX_OFFSET) + 0x186);
 }

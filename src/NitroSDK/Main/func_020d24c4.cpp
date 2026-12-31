@@ -24,7 +24,7 @@ extern unsigned char gSoundCommandPool_02112a60[0x1800];
 
 int SendCommandToArm7(int command, int data, bool error);
 extern "C" void SignalSoundCommandsToArm7_020d2880();
-extern "C" void* func_020d22f4(unsigned long arg0);
+extern "C" void* ReclaimFinishedSoundCommandBatch_020d22f4(unsigned long flags);
 
 // USA: SendSoundCommands_020d24c4
 extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
@@ -39,7 +39,7 @@ extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
             return false;
         }
         do {
-            func_020d22f4(1);
+            ReclaimFinishedSoundCommandBatch_020d22f4(1);
         } while (gSoundCommandQueue_02112780.outstandingBatchCount_1c_ >= 8);
         if (gSoundCommandQueue_02112780.pPendingHead_8_ == NULL) {
             SetIRQInterruptState(priorState);
@@ -55,7 +55,7 @@ extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
         while (gSoundCommandQueue_02112780.outstandingBatchCount_1c_ >= 8 ||
                SendCommandToArm7(7, (int)gSoundCommandQueue_02112780.pPendingHead_8_, false) < 0) {
             SetIRQInterruptState(priorState);
-            func_020d22f4(0);
+            ReclaimFinishedSoundCommandBatch_020d22f4(0);
             priorState = DisableIRQInterrupts();
             CleanInvalidateCacheRange((const void*)(gSoundCommandPool_02112a60), sizeof(gSoundCommandPool_02112a60));
             if (gSoundCommandQueue_02112780.pPendingHead_8_ == NULL) {

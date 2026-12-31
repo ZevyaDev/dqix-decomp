@@ -150,7 +150,7 @@ extern "C" void func_ov000_0216118c(void*, int);
 extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void*, int);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" Struct_020d6ec8* GetCombatantSlots_ov000_02163524(void*);
-extern "C" void func_020d6f44(Struct_020d6ec8*);
+extern "C" void ResetCombatantSlots_020d6f44(Struct_020d6ec8*);
 extern "C" void ShowCombatantStatusEffects_020d738c(void*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
@@ -637,7 +637,7 @@ state1:
         MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
         {
             Struct_020d6ec8* combatantSlots = GetCombatantSlots_ov000_02163524(battleScene);
-            func_020d6f44(combatantSlots);
+            ResetCombatantSlots_020d6f44(combatantSlots);
             ShowCombatantStatusEffects_020d738c(combatantSlots);
         }
         if (battle->turnCount_8e20_ > 0) {

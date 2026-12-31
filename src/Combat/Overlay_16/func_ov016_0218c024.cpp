@@ -21,12 +21,12 @@ int NitroVM_PrepareReadFileByPath(NitroVM*, char const*);
 void NitroVM_FinishRead(NitroVM*);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
-extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
+extern "C" unsigned int GetMovieAudioBlockSampleCount_ov016_0218e6a8(void* decoder);
 extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
-extern "C" void* func_ov016_0218e660(void* arg0);
+extern "C" void* GetMovieSampleRate_ov016_0218e660(void* decoder);
 extern "C" unsigned int GetMovieFrameAudioBlockCount_ov016_0218e750(void* decoder);
-extern "C" int func_ov016_0218e6c0(void* arg0);
-extern "C" void func_ov016_0218e6e4(void* arg0);
+extern "C" int LoadNextMovieFrame_ov016_0218e6c0(void* decoder);
+extern "C" void DecodeNextMovieFrame_ov016_0218e6e4(void* decoder);
 extern "C" void SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int DecodeMovieAudioBlock_ov016_0218e768(void* decoder, void* destination);
@@ -63,9 +63,9 @@ struct Struct_ov016_0218c04c {
 #else
 	unsigned char unknown_10_;
 	char unknown_11_;
-	short unknown_12_;
+	short musicIndex_12_;
 #endif
-	unsigned int unknown_14_;
+	unsigned int musicDelayMs_14_;
 };
 
 #if defined(jpn)
@@ -168,8 +168,8 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 
 		var5 = 0;
 		var6 = GetMovieFrameCount_ov016_0218e690(var11);
-		var13 = func_ov016_0218e6a8(var11);
-		var7 = (int)(((unsigned long long)(unsigned int)func_ov016_0218e660(var11) << 24) /
+		var13 = GetMovieAudioBlockSampleCount_ov016_0218e6a8(var11);
+		var7 = (int)(((unsigned long long)(unsigned int)GetMovieSampleRate_ov016_0218e660(var11) << 24) /
 			((unsigned long long)var13 * GetMovieFrameRate_ov016_0218e678(var11)));
 		gMovieAudioBufferBlockCount_ov016_0219d0e4 = (var7 + 1) * 7;
 		gMovieLeftAudioBuffer_ov016_0219d0f0 = (short*)data_ov016_0219d0c8->Allocate(gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
@@ -197,18 +197,18 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		var9 = (float)GetMovieFrameRate_ov016_0218e678(var11) / 16777216.0f;
 		var10 = 0;
 
-		while (func_ov016_0218e6c0(var11)) {
+		while (LoadNextMovieFrame_ov016_0218e6c0(var11)) {
 			if (gIsMovieMusicStarted_ov016_0219d0d0 == 0) {
 				Struct_ov016_0218c04c* var22 = gPlayingMovieEntry_ov016_0219d0f4;
 				unsigned long long var23 = (GetCurrentTimestamp() << 6) / 0x82ea;
-				if (gMovieStartTime_ov016_0219d100 + var22->unknown_14_ <= var23) {
+				if (gMovieStartTime_ov016_0219d100 + var22->musicDelayMs_14_ <= var23) {
 #if defined(jpn)
 					PlayStream_0203ad14(&gMusicManager_02109bf4, var22->unknown_10_, 0, 0);
 #else
 					if (var22->unknown_10_ != 0) {
-						PlayStream_0203ad14(&gMusicManager_02109bf4, var22->unknown_12_, 0, 0);
+						PlayStream_0203ad14(&gMusicManager_02109bf4, var22->musicIndex_12_, 0, 0);
 					} else {
-						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)var22->unknown_12_, &data_ov016_0219d0cc);
+						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)var22->musicIndex_12_, &data_ov016_0219d0cc);
 					}
 #endif
 					UpdateSound_020bbd9c();
@@ -238,11 +238,11 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 #endif
 				gIsMovieSuspended_ov016_0219d0f8 = 0;
 			}
-			func_ov016_0218e6e4(var11);
+			DecodeNextMovieFrame_ov016_0218e6e4(var11);
 			var18++;
 
 			if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
-				if (func_ov016_0218e660(var11) != 0) {
+				if (GetMovieSampleRate_ov016_0218e660(var11) != 0) {
 					unsigned long long var24 = GetMovieFrameAudioBlockCount_ov016_0218e750(var11);
 					int var25 = 0;
 					for (; var25 < var24; var25++) {
@@ -260,15 +260,15 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 						gMovieDecodedAudioBlockCount_ov016_0219d110 = gMovieDecodedAudioBlockCount_ov016_0219d110 + 1;
 					}
 					if (var12 == 0 && var18 >= 6) {
-						StartMovieAudio_ov016_0218bce8(func_ov016_0218e660(var11), var13);
+						StartMovieAudio_ov016_0218bce8(GetMovieSampleRate_ov016_0218e660(var11), var13);
 						var12 = 1;
 					}
 				}
 			}
-			if (var18 >= 6 || func_ov016_0218e660(var11) == 0) {
+			if (var18 >= 6 || GetMovieSampleRate_ov016_0218e660(var11) == 0) {
 				int var29 = (int)(gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108);
 				if (gIsMovieSuspended_ov016_0219d0f8 != 0 ||
-					(var29 <= (var7 + 1) * 3 && var8 == 0 && func_ov016_0218e660(var11) != 0)) {
+					(var29 <= (var7 + 1) * 3 && var8 == 0 && GetMovieSampleRate_ov016_0218e660(var11) != 0)) {
 					SkipMovieFrame_ov016_0218e72c(var11);
 					var8 = 1;
 				} else {
@@ -323,7 +323,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 							if (gMovieAudioWritePosition_ov016_0219d0e8 == gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13) {
 								gMovieAudioWritePosition_ov016_0219d0e8 = 0;
 							}
-							StartMovieAudio_ov016_0218bce8(func_ov016_0218e660(var11), var13);
+							StartMovieAudio_ov016_0218bce8(GetMovieSampleRate_ov016_0218e660(var11), var13);
 						}
 					} else if (var30 & 2) {
 						var4 = true;
@@ -413,7 +413,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 			UpdateSound_020bbd9c();
 		}
 #else
-		if (gPlayingMovieEntry_ov016_0219d0f4->unknown_12_ > -1) {
+		if (gPlayingMovieEntry_ov016_0219d0f4->musicIndex_12_ > -1) {
 			if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			} else {

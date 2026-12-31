@@ -3,14 +3,14 @@
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void*, int);
 extern "C" int IsPanelShown_ov000_0217f5dc(void*);
 
-// USA: func_ov000_0217608c
-extern "C" ARM int func_ov000_0217608c(void* arg0) {
-    int var0 = 0;
-    for (int var1 = 0; var1 < 4; var1++) {
-        void* var2 = FindPartyMemberPanel_ov000_02161318(arg0, var1);
-        if (var2) {
-            if (IsPanelShown_ov000_0217f5dc(var2)) var0++;
+// USA: CountShownPartyMemberPanels_ov000_0217608c
+extern "C" ARM int CountShownPartyMemberPanels_ov000_0217608c(void* battleUI) {
+    int shownCount = 0;
+    for (int i = 0; i < 4; i++) {
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, i);
+        if (panel) {
+            if (IsPanelShown_ov000_0217f5dc(panel)) shownCount++;
         }
     }
-    return var0;
+    return shownCount;
 }

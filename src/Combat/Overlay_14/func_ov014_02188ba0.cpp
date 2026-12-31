@@ -8,15 +8,15 @@ struct Struct_ov014_02188ba0 {
 	char* pStringData_10_;
 };
 
-// USA: func_ov014_02188ba0
-extern "C" ARM char* func_ov014_02188ba0(struct Struct_ov014_02188ba0* arg0, char* arg1, char* arg2) {
+// USA: FixMonsterHauntsStringPointer_ov014_02188ba0
+extern "C" ARM char* FixMonsterHauntsStringPointer_ov014_02188ba0(struct Struct_ov014_02188ba0* monsterHaunts, char* initial, char* fallback) {
 	int var0 = 1;
-	int var1 = (int)(arg1 - (char*)0);
-	if (var1 != -1 && arg0->pStringData_10_ != NULL) {
+	int offset = (int)(initial - (char*)0);
+	if (offset != -1 && monsterHaunts->pStringData_10_ != NULL) {
 		var0 = 0;
 	}
 	if (var0 == 0) {
-		arg2 = arg0->pStringData_10_ + var1;
+		fallback = monsterHaunts->pStringData_10_ + offset;
 	}
-	return arg2;
+	return fallback;
 }

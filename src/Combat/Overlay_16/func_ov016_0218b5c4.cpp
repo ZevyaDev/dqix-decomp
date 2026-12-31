@@ -71,8 +71,8 @@ extern "C" void SetMainDisplayAndBGMode_020c391c(int displayMode, int bgMode, in
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void SetPrintMode_02028d68(int mode);
-extern "C" void func_02028ddc(void* arg0);
-extern "C" void func_02028dec(int);
+extern "C" void SetGlyphBitmapBuffer_02028ddc(void* bitmap);
+extern "C" void InitGlyphBitmapScreen_02028dec(int);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void SetOrthographicProjection_020c5770(int top, int bottom, int left, int right, int nearPlane, int farPlane, int matrixScale, int isLoadedAsProjection, void* projectionMatrix);
 extern "C" int SetMainScreenOnTop_ov016_0218bc70(int isOnTop);
@@ -96,7 +96,7 @@ extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
 extern "C" void UpdateInput_02012efc();
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
-extern "C" void func_02029060();
+extern "C" void ClearGlyphBitmap_02029060();
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void FlushScreenBitmap_02029088();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
@@ -173,8 +173,8 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     allocator->allocator_0_.CreateTypeB(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x100000), 0x100000, 4);
     void* screenBitmap = allocator->allocator_0_.Allocate(0x6000);
     SetPrintMode_02028d68(3);
-    func_02028ddc(screenBitmap);
-    func_02028dec(0);
+    SetGlyphBitmapBuffer_02028ddc(screenBitmap);
+    InitGlyphBitmapScreen_02028dec(0);
     Set3DClearColorAndDepth_020c5588(0, 0x10, 0x7fff, 0x3f, 0);
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
     *(volatile unsigned int*)0x400044c = 0;
@@ -233,7 +233,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             allocator->isRepeating_94_ = 0;
             break;
         }
-        func_02029060();
+        ClearGlyphBitmap_02029060();
         UpdateTextMenu_02029988(&allocator->movieMenu_14_, 1);
         FlushScreenBitmap_02029088();
         Swap3DBuffers_020d86d0(0, 1);
@@ -265,7 +265,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
         BackgroundLoader::RemoveLockGlobal();
     }
 #endif
-    func_02029060();
+    ClearGlyphBitmap_02029060();
     FlushScreenBitmap_02029088();
     Swap3DBuffers_020d86d0(0, 1);
 
@@ -326,5 +326,5 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     allocator->allocator_0_.Destroy();
     func_02012da4(&gMainHeap_02114e20, allocatorHeader);
     LoadFileTables_020a0c0c();
-    func_02028ddc(0);
+    SetGlyphBitmapBuffer_02028ddc(0);
 }

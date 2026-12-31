@@ -127,7 +127,7 @@ extern "C" {
 void func_020972e0(Struct_020974b0* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
 int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f7f0* menuLayout);
 void func_020abf60(Struct_020974b0* arg0);
-void func_ov014_02187488(Struct_ov014_02186bc8* arg0);
+void MarkDefeatedMonsterListItems_ov014_02187488(Struct_ov014_02186bc8* defeatedMonsterList);
 Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 }
 
@@ -309,7 +309,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
     {
         func_020abf60(&defeatedMonsterList->monsterList_a4_);
         func_020abf38(defeatedMonsterList->pMonsterListEntries_dc_);
-        func_ov014_02187488(defeatedMonsterList);
+        MarkDefeatedMonsterListItems_ov014_02187488(defeatedMonsterList);
         BG0CNTSUB = (BG0CNTSUB & ~3);
         BG1CNTSUB = (BG1CNTSUB & ~3) | 1;
         BG2CNTSUB = (BG2CNTSUB & ~3) | 2;

@@ -174,7 +174,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skil
 extern "C" void ResumeAnimation_0203400c(GameObject_02032e58* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
-extern "C" void func_020398a4(unsigned char* arg0);
+extern "C" void ResumePartyMemberFollowing_020398a4(unsigned char* partyMember);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" int TintPartyMemberPalettes_ov017_0218fcf8(int gameResources, int memberIndex, int color);
@@ -391,7 +391,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                 partyMember->obj3D_.SetField9e(0);
                 TintPartyMemberPalettes_ov017_0218fcf8(gameResources, i, 0);
                 ResetFollowTrail_02039d24((unsigned char*)partyMember);
-                func_020398a4((unsigned char*)partyMember);
+                ResumePartyMemberFollowing_020398a4((unsigned char*)partyMember);
                 func_02039758(partyMember, 0);
 
                 if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {

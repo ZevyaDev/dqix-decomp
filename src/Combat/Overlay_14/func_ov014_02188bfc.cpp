@@ -17,13 +17,13 @@ struct Struct_ov014_02188bfc {
 struct Struct_ov014_021845ec;
 extern "C" bool ResetMonsterHauntsLoad_ov014_02188d10(Struct_ov014_021845ec*);
 struct Struct_ov014_021844c4;
-extern "C" bool func_ov014_02188bd0(Struct_ov014_021844c4*);
+extern "C" bool ClearMonsterHaunts_ov014_02188bd0(Struct_ov014_021844c4*);
 extern "C" bool UpdateMonsterHauntsLoad_ov014_02188c34(Struct_ov014_02188bfc* monsterHaunts);
 
 // USA: StartMonsterHauntsLoad_ov014_02188bfc
 extern "C" ARM bool StartMonsterHauntsLoad_ov014_02188bfc(Struct_ov014_02188bfc* monsterHaunts, SafeAllocator* allocator, short monsterListId) {
     ResetMonsterHauntsLoad_ov014_02188d10((Struct_ov014_021845ec*)monsterHaunts);
-    func_ov014_02188bd0((Struct_ov014_021844c4*)monsterHaunts);
+    ClearMonsterHaunts_ov014_02188bd0((Struct_ov014_021844c4*)monsterHaunts);
     monsterHaunts->monsterListId_14_ = monsterListId;
     monsterHaunts->pAllocator_1c_ = allocator;
     monsterHaunts->step_16_ = 1;

@@ -2,7 +2,7 @@
 
 extern "C" void ResetSpriteTextManager_0203c304(char* spriteTextManager);
 
-// USA: func_0203c4c4
-extern "C" ARM void func_0203c4c4(char* arg0) {
-    ResetSpriteTextManager_0203c304(arg0);
+// USA: ResetSpriteTextManager_0203c4c4
+extern "C" ARM void ResetSpriteTextManager_0203c4c4(char* spriteTextManager) {
+    ResetSpriteTextManager_0203c304(spriteTextManager);
 }

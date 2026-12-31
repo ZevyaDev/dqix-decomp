@@ -57,7 +57,7 @@ extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int del
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
-extern "C" void func_ov000_02170ffc(void* arg0);
+extern "C" void SetPanelTacticOrStatusText_ov000_02170ffc(void* panel);
 extern "C" int RefreshBattleTacticsMemberMenuText_ov000_02177798(void* battleUI);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void RestartPartyCommandInput_ov000_0217fa60(void* battleUI);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
                     struct Struct_ov000_0217d438* var4 = func_02053c6c((unsigned char*)var3);
                     if ((signed char)var4->unknown_94c_ != arg0->unknown_1d6c_) {
                         var4->unknown_94c_ = arg0->unknown_1d6c_;
-                        func_ov000_02170ffc(var2);
+                        SetPanelTacticOrStatusText_ov000_02170ffc(var2);
                         RefreshBattleTacticsMemberMenuText_ov000_02177798(arg0);
                     }
                 }
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
                     continue;
                 }
                 var8->unknown_94c_ = arg0->unknown_1d6c_;
-                func_ov000_02170ffc(var5);
+                SetPanelTacticOrStatusText_ov000_02170ffc(var5);
             }
             SendPartyTacticsAndPositions_ov017_021c847c();
             RestartPartyCommandInput_ov000_0217fa60(arg0);

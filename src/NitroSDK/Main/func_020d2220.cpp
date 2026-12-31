@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020d2820(void);
+extern "C" void RegisterSoundIPCCommandHandler_020d2820(void);
 extern "C" void func_020d2a48(void*);
 struct Struct_020d217c_2;
 extern "C" void func_020d248c(Struct_020d217c_2*);
@@ -50,7 +50,7 @@ struct Struct_020d2220 {
 extern "C" ARM void func_020d2220(void) {
     int var0;
     struct Struct_020d2220* var1;
-    func_020d2820();
+    RegisterSoundIPCCommandHandler_020d2820();
     gSoundCommandQueue_02112780.pFreeHead_0_ = gSoundCommandPool_02112a60;
     for (var0 = 0; var0 < 255; var0++) {
         gSoundCommandPool_02112a60[var0].unknown_0_ = &gSoundCommandPool_02112a60[var0 + 1];

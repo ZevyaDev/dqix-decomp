@@ -10,7 +10,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021e05e4 { char unknown_0_[0x18]; int unknown_18_; };
 struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* pCurrentStats_138_; };
-extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
+extern "C" int IsEnraged_ov024_021e05e4(struct Struct_ov024_021e04e0* combatant);
 
 struct Struct_ov024_021e04e0_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021e04e0_3 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; int unknown_14_; };
@@ -19,7 +19,7 @@ struct Struct_ov024_021e04e0_3 { char unknown_0_[0xc]; void* unknown_c_; void* u
 extern "C" ARM void* func_ov024_021e04e0(struct Struct_ov024_021e04e0_3* arg0, short arg1, int arg2) {
 	GameObject* var0 = GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_, arg2);
 	if (!var0) return 0;
-	if (func_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
+	if (IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
 		*(short*)((char*)var0->currentStats_ + 0x2e) = arg1;
 		SetEnemyHasNewRageTarget_020488ac((unsigned char*)var0, 1);
 		QueueRageAction_ov000_0215a908(arg0->unknown_10_, arg2);

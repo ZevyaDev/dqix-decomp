@@ -7,7 +7,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 
 struct Struct_02000c9c_11;
 extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
-extern "C" int func_02075ca0();
+extern "C" int IsCardReadManagerIdle_02075ca0();
 extern "C" void FinishSaveMemoryAccess_02075cb8();
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
@@ -71,7 +71,7 @@ extern "C" ARM int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCo
         }
         progressView->copyStep_1_ = 1;
     } else if (progressView->copyStep_1_ == 1) {
-        if (func_02075ca0() == 0) {
+        if (IsCardReadManagerIdle_02075ca0() == 0) {
             return 0;
         }
         FinishSaveMemoryAccess_02075cb8();
@@ -99,7 +99,7 @@ extern "C" ARM int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCo
         progressView->copyStep_1_ = 2;
         return 4;
     } else if (progressView->copyStep_1_ == 2) {
-        if (func_02075ca0() == 0) {
+        if (IsCardReadManagerIdle_02075ca0() == 0) {
             return 4;
         }
         FinishSaveMemoryAccess_02075cb8();

@@ -31,7 +31,7 @@ struct Struct_ov017_021b8c70;
 extern "C" void ResetZoneTriggerLoadTask_ov017_021b8c70(Struct_ov017_021b8c70*);
 extern "C" void func_ov017_021bac58(void* arg0);
 struct Struct_ov017_0219bfb4;
-extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4*);
+extern "C" void ResetChurchTask_ov017_021ba90c(Struct_ov017_0219bfb4*);
 struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c*);
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
@@ -211,7 +211,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021bf410(*(void**)(resourcesBase + R(0x3510, (0x3000 + 0x720))));
     ResetZoneTriggerLoadTask_ov017_021b8c70((Struct_ov017_021b8c70*)(*(void**)(resourcesBase + R(0x3514, (0x3000 + 0x724)))));
     func_ov017_021bac58(*(void**)(resourcesBase + R(0x3518, (0x3000 + 0x728))));
-    func_ov017_021ba90c((Struct_ov017_0219bfb4*)(*(void**)(resourcesBase + R(0x351c, (0x3000 + 0x72c)))));
+    ResetChurchTask_ov017_021ba90c((Struct_ov017_0219bfb4*)(*(void**)(resourcesBase + R(0x351c, (0x3000 + 0x72c)))));
 
     ResetQueueNode_0204693c((QueueNode_0204693c*)(*(void**)(resourcesBase + R(0x3520, (0x3000 + 0x730)))));
     **(unsigned char**)(resourcesBase + R(0x3520, (0x3000 + 0x730))) = 0x11;

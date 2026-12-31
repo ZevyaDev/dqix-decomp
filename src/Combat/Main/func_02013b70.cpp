@@ -6,8 +6,8 @@
 #include "Graphics/LightingManager.h"
 #include "Graphics/SPRSprite.h"
 
-extern "C" void func_020133cc(Struct_020133cc* arg0);
-extern "C" void func_02013d24(Zone3D* arg0);
+extern "C" void InitPotOrBarrel_020133cc(Struct_020133cc* potOrBarrelMemory);
+extern "C" void SetPotAndBarrelSprites_02013d24(Zone3D* zone);
 
 // USA: CreatePotsAndBarrels_02013b70
 extern "C" ARM void CreatePotsAndBarrels_02013b70(Zone3D* zone, SafeAllocator* allocator)
@@ -35,7 +35,7 @@ extern "C" ARM void CreatePotsAndBarrels_02013b70(Zone3D* zone, SafeAllocator* a
 
         Struct_020133cc* potOrBarrel = &((Struct_020133cc*)zone->unknown_478_)[(unsigned char)zone->unknown_476_];
 
-        func_020133cc((Struct_020133cc*)((int)(potOrBarrel)));
+        InitPotOrBarrel_020133cc((Struct_020133cc*)((int)(potOrBarrel)));
         ((SPRSprite*)(&potOrBarrel->sprites_8_[0]))->Reset();
         potOrBarrel->sprites_8_[0].tint_80_ = diffuseColor;
         ((SPRSprite*)(&potOrBarrel->sprites_8_[1]))->Reset();
@@ -58,7 +58,7 @@ extern "C" ARM void CreatePotsAndBarrels_02013b70(Zone3D* zone, SafeAllocator* a
         zone->unknown_476_ = (char)((unsigned char)zone->unknown_476_ + 1);
     }
 
-    func_02013d24(zone);
+    SetPotAndBarrelSprites_02013d24(zone);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

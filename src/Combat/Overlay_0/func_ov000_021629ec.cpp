@@ -12,7 +12,7 @@ struct Combatant_02048c90;
 extern "C" void ClearCombatantPath_02048c90(struct Combatant_02048c90* combatant);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" void SetCombatantTarget_02049458(unsigned char* combatant, unsigned char targetIndex);
-extern "C" void func_0204947c(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetCombatantFallbackTarget_0204947c(unsigned char* combatant, unsigned char targetIndex);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char* combatant, unsigned char cell);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short* indices, int maxCount, int arg3);
@@ -35,7 +35,7 @@ extern "C" ARM void ResetAllCombatantMovement_ov000_021629ec(struct Struct_ov000
             ClearCombatantPath_02048c90((struct Combatant_02048c90*)combatant);
             StopCombatantSidestep_02049ae4((unsigned char*)combatant);
             SetCombatantTarget_02049458((unsigned char*)combatant, 0xff);
-            func_0204947c((unsigned char*)combatant, 0xff);
+            SetCombatantFallbackTarget_0204947c((unsigned char*)combatant, 0xff);
             SetCombatantReservedCell_020493dc((unsigned char*)combatant, 0xff);
         }
     }

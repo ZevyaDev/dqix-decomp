@@ -17,16 +17,16 @@ extern "C" void ShowItemDescriptionWindow_ov000_021781f8(void*, void*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void BuildBattleWeaponListText_ov000_0217831c(void*, void*);
 struct TextWindowManager_0205d5d0;
-// USA: func_ov000_0217819c
-extern "C" ARM void func_ov000_0217819c(void* arg0) {
-    void* var0 = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)arg0);
-    ShowItemDescriptionWindow_ov000_021781f8(arg0, var0);
-    void* var1 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(var1, 0, REGION_OFFSET_1);
-    BuildBattleWeaponListText_ov000_0217831c(arg0, var1);
+// USA: RefreshBattleWeaponListText_ov000_0217819c
+extern "C" ARM void RefreshBattleWeaponListText_ov000_0217819c(void* battleUI) {
+    void* panel = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)battleUI);
+    ShowItemDescriptionWindow_ov000_021781f8(battleUI, panel);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    BuildBattleWeaponListText_ov000_0217831c(battleUI, textBuffer);
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 7, (int)var1, 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 7, (int)textBuffer, 1);
 #else
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 7, (int)var1, 1, 0);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 7, (int)textBuffer, 1, 0);
 #endif
 }

@@ -37,7 +37,7 @@ struct Struct_ov023_021e4bc8 {
 };
 extern "C" MessageWindow_02045cac* GetMessageWindow_020421a0();
 extern "C" void ClearMessageGlyphs_02045cac(MessageWindow_02045cac*);
-extern "C" int func_ov023_021e4250(char*);
+extern "C" int GetPartyMemberRevocationCount_ov023_021e4250(char*);
 extern "C" {
 void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02045cac*, const char*, unsigned short*, int);
 int GetHaloObject_ov017_021bdbcc(GameResources*);
@@ -75,7 +75,7 @@ extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e
             ConvertTextToMessageGlyphs_02045d14(var2, (const char*)((int)((StringList*)(var0))->GetString(var11)), arg0->unknown_53c_[var8], 10);
             char var12[3];
             var12[0] = -24;
-            var12[1] = func_ov023_021e4250((char*)var9) + 0x3f;
+            var12[1] = GetPartyMemberRevocationCount_ov023_021e4250((char*)var9) + 0x3f;
             var12[2] = 0;
             ConvertTextToMessageGlyphs_02045d14(var2, var12, arg0->unknown_558_[var8], 10);
             UpdateMessageWindowGraphics_020439b0(var2, 0);

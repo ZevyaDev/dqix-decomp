@@ -25,7 +25,7 @@ extern "C" int GetCombatantTarget_02049468(unsigned char*);
 extern "C" int GetCombatantNearestOpponent_0204948c(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
-extern "C" void func_0204947c(unsigned char*, unsigned char);
+extern "C" void SetCombatantFallbackTarget_0204947c(unsigned char*, unsigned char);
 extern "C" int func_ov000_02162864(void*, int);
 extern "C" int func_ov000_02162908(void*, int, int*);
 extern "C" int CollectCombatantEntries_ov025_021e1048(void*, Struct_ov025_021dfce0*);
@@ -48,8 +48,8 @@ extern "C" ARM void ClearCombatantPathsAndUpdateTargets_ov025_021dfce0(Struct_ov
         }
         if (GetCombatantNearestOpponent_0204948c((unsigned char*)combatant) != 0xff) {
             GameObject* nearestOpponent = gameState->GetCombatantByIndex(GetCombatantNearestOpponent_0204948c((unsigned char*)combatant));
-            if (!nearestOpponent) func_0204947c((unsigned char*)combatant, 0xff);
-            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)nearestOpponent)) func_0204947c((unsigned char*)combatant, 0xff);
+            if (!nearestOpponent) SetCombatantFallbackTarget_0204947c((unsigned char*)combatant, 0xff);
+            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)nearestOpponent)) SetCombatantFallbackTarget_0204947c((unsigned char*)combatant, 0xff);
         }
     }
     for (int i = 0; i < combatantCount; i++) {
@@ -83,6 +83,6 @@ extern "C" ARM void ClearCombatantPathsAndUpdateTargets_ov025_021dfce0(Struct_ov
                 nearestDistance = distance;
             }
         }
-        func_0204947c((unsigned char*)currentCombatant, targetIndex);
+        SetCombatantFallbackTarget_0204947c((unsigned char*)currentCombatant, targetIndex);
     }
 }

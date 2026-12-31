@@ -5,22 +5,22 @@ extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyO
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 
 struct Struct_ov000_02183650 {
-    signed char unknown_0_[4];
+    signed char memberIndices_0_[4];
 };
 
 extern Struct_ov000_02183650 gInitialPartyMemberIndices_ov000_02183650;
 
-// USA: func_ov000_0217edd4
-extern "C" ARM void func_ov000_0217edd4(void* arg0, signed char* arg1, signed char* arg2) {
-    Struct_ov000_02183650 var0 = gInitialPartyMemberIndices_ov000_02183650;
-    signed char var1[4];
-    int var2 = (signed char)GetPartyOrder_020114ec((char*)GameState::GetInstance(), var1);
-    memcpy(&var0, var1, var2);
-    *arg2 = 0;
-    for (int var3 = 0; var3 < var2; var3++) {
-        if (FindPartyMemberPanel_ov000_02161318(arg0, var0.unknown_0_[var3]) != NULL) {
-            arg1[*arg2] = var0.unknown_0_[var3];
-            (*arg2)++;
+// USA: GetPanelPartyMemberIndices_ov000_0217edd4
+extern "C" ARM void GetPanelPartyMemberIndices_ov000_0217edd4(void* battleUI, signed char* outMemberIndices, signed char* outMemberCount) {
+    Struct_ov000_02183650 memberIndices = gInitialPartyMemberIndices_ov000_02183650;
+    signed char partyOrder[4];
+    int memberCount = (signed char)GetPartyOrder_020114ec((char*)GameState::GetInstance(), partyOrder);
+    memcpy(&memberIndices, partyOrder, memberCount);
+    *outMemberCount = 0;
+    for (int i = 0; i < memberCount; i++) {
+        if (FindPartyMemberPanel_ov000_02161318(battleUI, memberIndices.memberIndices_0_[i]) != NULL) {
+            outMemberIndices[*outMemberCount] = memberIndices.memberIndices_0_[i];
+            (*outMemberCount)++;
         }
     }
 }

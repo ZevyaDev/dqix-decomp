@@ -59,7 +59,7 @@ extern "C" void InitCanvas_0205b20c(struct Struct_ov000_02174738_6* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
-extern "C" void func_ov000_02174a38(void* arg0, int arg1);
+extern "C" void SetPartyMemberPanelExpanded_ov000_02174a38(void* panel, int isExpanded);
 
 extern "C" void SetPartyMemberPanelMember_ov000_021710ac(struct Struct_ov000_02174738_3* panel, int memberIndex, int isProtagonist);
 extern "C" void RefreshPartyMemberPanel_ov000_02171138(void* panel);
@@ -108,7 +108,7 @@ checkvalid:
             continue;
         }
         SetPartyMemberPanelMember_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
-        func_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        SetPartyMemberPanelExpanded_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         RefreshPartyMemberPanel_ov000_02171138(panel);
         data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
         PositionPartyMemberPanels_ov000_02174b14(battleUI);
@@ -216,7 +216,7 @@ checkvalid:
             continue;
         }
         SetPartyMemberPanelMember_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
-        func_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        SetPartyMemberPanelExpanded_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         RefreshPartyMemberPanel_ov000_02171138(panel);
         data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
         PositionPartyMemberPanels_ov000_02174b14(battleUI);

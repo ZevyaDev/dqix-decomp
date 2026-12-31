@@ -31,7 +31,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov000_0217636c_3 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
 };
 
 struct Struct_ov000_0217636c {
@@ -60,44 +60,44 @@ struct Struct_ov000_0215ab88 {
     int unknown_48_;
 };
 
-extern "C" void func_ov000_02176500(struct Struct_ov000_0215ab88* arg0, void* arg1, int arg2);
+extern "C" void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_0215ab88* panel, void* text, int hasFrame);
 
-// USA: func_ov000_0217636c
-extern "C" ARM void func_ov000_0217636c(struct Struct_ov000_0215ab88* arg0, int arg1) {
-    struct Struct_ov000_0217636c* var0 = arg0->unknown_38_;
-    if (var0 != 0) {
-        int var1 = arg0->unknown_44_;
-        int var2 = arg0->unknown_48_;
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)var0, 1);
-        EnableTouchMenuCursor_0205cef8(var0);
-        EnableKeyMenuCursor_0205cf04(var0);
-        SetMenuCursorsGrid_0205cf28((unsigned char*)var0, 2, 3, 0);
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&var0->unknown_4_, 6);
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&var0->unknown_54_, 6);
-        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)&var0->unknown_4_, 0);
-        SetMenuCursorIndex_0205bb04(&var0->unknown_54_, 0);
-        var0->unknown_4_.unknown_4_ = 1;
-        var0->unknown_54_.unknown_4_ = 1;
-        var0->nextWidth_a0_ = 2;
-        var0->nextHeight_a2_ = 1;
-        var0->nextX_a4_ = (var1 >> 3) + 9;
-        var0->nextY_a6_ = (var2 >> 3) + 1;
-        var0->nextTextX_a8_ = 0xc;
-        var0->nextTextY_aa_ = 0xe;
-        var0->nextCharacterAdvance_ac_ = 0xa;
-        var0->nextLineHeight_ae_ = 0xe;
-        var0->nextWindowId_b1_ = 0xd;
-        void* var3 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+// USA: OpenPanelCommandMenuWindow_ov000_0217636c
+extern "C" ARM void OpenPanelCommandMenuWindow_ov000_0217636c(struct Struct_ov000_0215ab88* panel, int arg1) {
+    struct Struct_ov000_0217636c* windowManager = panel->unknown_38_;
+    if (windowManager != 0) {
+        int panelX = panel->unknown_44_;
+        int panelY = panel->unknown_48_;
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)windowManager, 1);
+        EnableTouchMenuCursor_0205cef8(windowManager);
+        EnableKeyMenuCursor_0205cf04(windowManager);
+        SetMenuCursorsGrid_0205cf28((unsigned char*)windowManager, 2, 3, 0);
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&windowManager->unknown_4_, 6);
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&windowManager->unknown_54_, 6);
+        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)&windowManager->unknown_4_, 0);
+        SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, 0);
+        windowManager->unknown_4_.pageCount_4_ = 1;
+        windowManager->unknown_54_.pageCount_4_ = 1;
+        windowManager->nextWidth_a0_ = 2;
+        windowManager->nextHeight_a2_ = 1;
+        windowManager->nextX_a4_ = (panelX >> 3) + 9;
+        windowManager->nextY_a6_ = (panelY >> 3) + 1;
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 0xe;
+        windowManager->nextCharacterAdvance_ac_ = 0xa;
+        windowManager->nextLineHeight_ae_ = 0xe;
+        windowManager->nextWindowId_b1_ = 0xd;
+        void* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
-        memset(var3, 0, 0x800);
+        memset(textBuffer, 0, 0x800);
 #else
-        memset(var3, 0, 0x960);
+        memset(textBuffer, 0, 0x960);
 #endif
-        func_ov000_02176500(arg0, var3, arg1);
+        BuildPanelCommandMenuText_ov000_02176500(panel, textBuffer, arg1);
 #if defined(jpn)
-        OpenTextWindow_0205d304(arg0->unknown_38_, var3, 0, 1, 0, 1, 0);
+        OpenTextWindow_0205d304(panel->unknown_38_, textBuffer, 0, 1, 0, 1, 0);
 #else
-        OpenTextWindow_0205d304(arg0->unknown_38_, var3, 0, 1, 0, 1, 0, 0);
+        OpenTextWindow_0205d304(panel->unknown_38_, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
     }
 }

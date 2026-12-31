@@ -119,7 +119,7 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* func_020d6c00(void);
-extern "C" void func_02019568(void* arg0, int arg1);
+extern "C" void SaveAndApplyBMDJEntryVisibility_02019568(void* zone, int arg1);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
@@ -309,7 +309,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
     GetParty_02010828(partyGameState);
     func_020d6c00();
     if (!(eventEntry.flags_44_ & 0x400)) {
-        func_02019568(zone, isZoneEntryEvent);
+        SaveAndApplyBMDJEntryVisibility_02019568(zone, isZoneEntryEvent);
     }
     *((char*)func_0205ec34() + 0x490) = -1;
     if (eventEntry.isEvsptLv5Event_7_ != 0) {

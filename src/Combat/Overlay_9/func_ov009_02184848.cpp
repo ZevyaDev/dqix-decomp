@@ -23,7 +23,7 @@ extern "C" void ClearMessageGlyphs_02045cac(struct MessageWindow_02045cac* windo
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void* GetSpriteTextManager_0203bd14();
-extern "C" void func_0203c4c4(char* arg0);
+extern "C" void ResetSpriteTextManager_0203c4c4(char* spriteTextManager);
 struct BGLayer_0204b010;
 struct BGLayer_02020cb8_3;
 struct TextWindowManager_0205d048;
@@ -51,7 +51,7 @@ extern "C" ARM void DestroyCompanionCreation_ov009_02184848(CompanionCreationMen
     if (*(void**)(menuBytes + R(0x7a8,0x7e4)) != 0) {
         ((OBJSpriteSet*)(*(void**)(menuBytes + R(0x7a8,0x7e4))))->Destroy();
     }
-    func_0203c4c4((char*)GetSpriteTextManager_0203bd14());
+    ResetSpriteTextManager_0203c4c4((char*)GetSpriteTextManager_0203bd14());
 
     {
         void* bgLayers[6];

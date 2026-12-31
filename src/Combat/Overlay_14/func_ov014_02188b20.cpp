@@ -9,7 +9,7 @@ struct Struct_ov014_02188b20 {
     char* pData_c_;
 };
 
-extern "C" int func_ov014_02188ba0(struct Struct_ov014_02188b20* arg0, int arg1, int arg2);
+extern "C" int FixMonsterHauntsStringPointer_ov014_02188ba0(struct Struct_ov014_02188b20* monsterHaunts, int initial, int fallback);
 
 // USA: func_ov014_02188b20
 extern "C" ARM int func_ov014_02188b20(struct Struct_ov014_02188b20* arg0, int arg1) {
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov014_02188b20(struct Struct_ov014_02188b20* arg0, int a
     int var9 = 0;
 
     while (var9 < var7) {
-        *var8 = func_ov014_02188ba0(arg0, *var8, var6);
+        *var8 = FixMonsterHauntsStringPointer_ov014_02188ba0(arg0, *var8, var6);
         var8++;
         var9++;
     }

@@ -6,7 +6,7 @@
 struct TextWindowManager_0205d048;
 struct BGLayer_02020cb8_3;
 extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d048* windowManager);
-extern "C" void func_ov000_02170054(void* arg0);
+extern "C" void ResetPartyMemberPanelTextsAndCommand_ov000_02170054(void* panel);
 
 #if defined(jpn)
 #define SLOT_BYTES 0x488
@@ -101,7 +101,7 @@ extern "C" ARM void UnloadBattleUI_ov000_02172720(Struct_ov000_02172720* battleU
     }
 #endif
     for (int i = 0; i < 4; i++) {
-        func_ov000_02170054(&battleUI->panels_958_[i]);
+        ResetPartyMemberPanelTextsAndCommand_ov000_02170054(&battleUI->panels_958_[i]);
     }
     func_ov000_02172850(battleUI);
     battleUI->flags_1d72_ &= 0x40;

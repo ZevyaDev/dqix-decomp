@@ -112,7 +112,7 @@ extern "C" void CloseResultPanel_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8cb4(void*, void*);
 extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
-extern "C" void func_ov023_021d8e4c(Struct_ov023_021f03a0_2*, int, Struct_ov023_021f0a5c_2*, Struct_ov023_021f0a5c_2*);
+extern "C" void SetResultPanelLevelUp_ov023_021d8e4c(Struct_ov023_021f03a0_2*, int, Struct_ov023_021f0a5c_2*, Struct_ov023_021f0a5c_2*);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
@@ -241,7 +241,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
         Struct_ov023_021f0a5c_2* requestedLevelEntry;
         requestedLevelEntry = &battleScene->levelEntries_5770_[levelUpMemberIndex].requestedLevelEntry_0_;
         displayedGains = &battleScene->levelEntries_5770_[levelUpMemberIndex].levelUpGains_28_;
-        if (battleScene->pResultPanel_5588_) func_ov023_021d8e4c(battleScene->pResultPanel_5588_, levelUpMemberIndex, requestedLevelEntry, displayedGains);
+        if (battleScene->pResultPanel_5588_) SetResultPanelLevelUp_ov023_021d8e4c(battleScene->pResultPanel_5588_, levelUpMemberIndex, requestedLevelEntry, displayedGains);
 #if defined(jpn)
         Struct_ov023_021f03a0* var34 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, levelUpMemberIndex);
         if (var34) {

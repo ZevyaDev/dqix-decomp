@@ -28,7 +28,7 @@ extern "C" short* GetAppearance_02052e2c(struct Struct_02052e2c* gameObject);
 extern "C" void BuildPattyMember_020830cc(void* memberData, void* pattyMember);
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void InitPartyMemberData_02082828(void* memberData);
-extern "C" void func_020545ac(short* arg0);
+extern "C" void ClearModelMemoryMemberIndex_020545ac(short* modelMemory);
 extern "C" void RemovePartyMember_ov017_02190264(int gameResources, int memberIndex);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
@@ -58,7 +58,7 @@ extern "C" ARM int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberInde
     InitPartyMemberData_02082828(memberData);
     short* modelMemory = *(short**)((char*)partyMemberBase + Enum_ov017_021b6d60_340);
     if (modelMemory != NULL) {
-        func_020545ac(modelMemory);
+        ClearModelMemoryMemberIndex_020545ac(modelMemory);
     }
     RemovePartyMember_ov017_02190264(gameResources, memberIndex);
     RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);

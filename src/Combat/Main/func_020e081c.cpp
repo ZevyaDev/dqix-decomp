@@ -64,7 +64,7 @@ extern "C" void UploadTreasureMapBG_02020cb8(void*, int);
 extern "C" void UploadTreasureMapBG_02020cb8(void*, int*);
 #endif
 extern "C" void RemoveLoadTask_02022b90(void*, int*);
-extern "C" void func_02021410(Struct_02021410*, int, int);
+extern "C" void SetSubScreenFadeInPending_02021410(Struct_02021410*, int, int);
 extern const char gTreasureMapBGPath_020f2b78[];
 
 static inline SafeAllocator* inline_02021578(GameResources* arg0, int arg1) {
@@ -128,7 +128,7 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
         UploadTreasureMapBG_02020cb8(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2556));
 #endif
         RemoveLoadTask_02022b90(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2568));
-        func_02021410((Struct_02021410*)subScreenDisplay, 1, 3);
+        SetSubScreenFadeInPending_02021410((Struct_02021410*)subScreenDisplay, 1, 3);
         *(unsigned char*)(subScreenDisplay + Enum_020e081c_2499) = 0;
         ++*(signed char*)(subScreenDisplay + Enum_020e081c_2498);
     }

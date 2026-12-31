@@ -3,9 +3,9 @@
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void func_ov017_021bdb78(int arg0);
-extern "C" void func_ov017_02191e5c(int arg0, int arg1, short arg2, unsigned char arg3, unsigned short arg4);
+extern "C" void SetCombatantAlphaAndTint_ov017_02191e5c(int gameResources, int combatantIndex, short alphaScale, unsigned char value, unsigned short color);
 
-extern "C" void func_ov017_0218f80c(int arg0, int arg1);
+extern "C" void StagePartyMemberTextures_ov017_0218f80c(int gameResources, int memberIndex);
 
 // USA: RefreshCombatantTint_ov017_02191f4c
 extern "C" ARM void RefreshCombatantTint_ov017_02191f4c(int gameResources, int combatantIndex) {
@@ -22,9 +22,9 @@ extern "C" ARM void RefreshCombatantTint_ov017_02191f4c(int gameResources, int c
 		func_ov017_021bdb78(combatantIndex);
 		return;
 	}
-	func_ov017_02191e5c(gameResources, combatantIndex, 0x1000, 0, 0);
+	SetCombatantAlphaAndTint_ov017_02191e5c(gameResources, combatantIndex, 0x1000, 0, 0);
 	int isPartyMemberIndex = (combatantIndex >= 0 && combatantIndex <= 3);
 	if (isPartyMemberIndex) {
-		func_ov017_0218f80c(gameResources, combatantIndex);
+		StagePartyMemberTextures_ov017_0218f80c(gameResources, combatantIndex);
 	}
 }

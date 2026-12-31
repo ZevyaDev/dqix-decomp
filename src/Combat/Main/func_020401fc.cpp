@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02040258;
-extern "C" ARM void func_02040258(struct Struct_02040258* arg0);
+extern "C" ARM void ClearNPCSpriteSlot_02040258(struct Struct_02040258* slot);
 
 struct NPCSpriteCache_0203d028_6 {
     unsigned int slotCount_0_;
@@ -20,6 +20,6 @@ extern "C" ARM void InitNPCSpriteCache_020401fc(struct NPCSpriteCache_0203d028_6
     spriteCache->unknown_5_ = 0;
     spriteCache->pSlots_8_ = allocator->Allocate(spriteCache->slotCount_0_ * 0x3c);
     for (i = 0; i < spriteCache->slotCount_0_; i++) {
-        func_02040258((struct Struct_02040258*)((char*)spriteCache->pSlots_8_ + i * 0x3c));
+        ClearNPCSpriteSlot_02040258((struct Struct_02040258*)((char*)spriteCache->pSlots_8_ + i * 0x3c));
     }
 }

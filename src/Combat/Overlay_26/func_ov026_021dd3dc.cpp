@@ -52,7 +52,7 @@ extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_o
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
+extern "C" int IsParalysed_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int RollFleeSuccess_ov000_0215f7a8(Struct_ov000_02161e30*, short*, unsigned char);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
@@ -162,7 +162,7 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
                 GameObject* joinedMember = gameState->GetCombatantByIndex(joinedIndex);
                 if (!joinedMember) continue;
                 if (IsDead_02010088((Struct_02010088*)joinedMember)) continue;
-                if (func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)joinedMember)) continue;
+                if (IsParalysed_ov026_021dce1c((Struct_ov026_021dc8fc_4*)joinedMember)) continue;
                 if (IsAsleep_020882f8((unsigned char*)((Struct_ov017_021af66c_5*)joinedMember)->pCurrentStats_138_)) continue;
                 if ((((Struct_ov017_021af66c_5*)joinedMember)->pCurrentStats_138_->statusFlags_14_ & 0x80000) == 0) {
                     ableMemberIndices.combatantIndices_0_[ableMemberCount] = joinedIndex;

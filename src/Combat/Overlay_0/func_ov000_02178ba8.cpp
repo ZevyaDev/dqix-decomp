@@ -33,7 +33,7 @@ struct TextWindowManager_0205d81c {
 
 struct Struct_ov000_02178ba8 {
     char unknown_0_[REGION_OFFSET_0];
-    void* unknown_5c_;
+    void* pTextBuffer_5c_;
 };
 
 struct Struct_ov000_02178ba8_2 {
@@ -60,45 +60,45 @@ extern "C" void OpenTextWindow_0205d304(TextWindowManager_0205d81c* windowManage
 #endif
 extern "C" void PositionAttachedWindowPair_ov000_02176210(TextWindowManager_0205d81c* windowManager, int windowId, int attachedWindowId);
 
-// USA: func_ov000_02178ba8
-extern "C" ARM void func_ov000_02178ba8(Struct_ov000_02178ba8_3* arg0, Struct_ov000_02178ba8_2* arg1, int arg2, int arg3) {
-    func_ov000_02178d28(arg0, arg1);
-    int var0 = arg1->x_44_;
-    int var1 = arg1->y_48_;
-    ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
-    TextWindowManager_0205d81c* var2 = &arg0->windowManager_188_;
+// USA: OpenPanelSpellListMenu_ov000_02178ba8
+extern "C" ARM void OpenPanelSpellListMenu_ov000_02178ba8(Struct_ov000_02178ba8_3* battleUI, Struct_ov000_02178ba8_2* panel, int panelCount, int enemyTargetCount) {
+    func_ov000_02178d28(battleUI, panel);
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
+    TextWindowManager_0205d81c* windowManager = &battleUI->windowManager_188_;
 #if defined(jpn)
-    var2->unknown_a0_ = 0xd;
+    windowManager->unknown_a0_ = 0xd;
 #else
-    var2->unknown_a0_ = 0x10;
+    windowManager->unknown_a0_ = 0x10;
 #endif
-    var2->unknown_a2_ = 9;
+    windowManager->unknown_a2_ = 9;
 #if defined(jpn)
-    var2->unknown_a4_ = (var0 >> 3) + 9;
+    windowManager->unknown_a4_ = (panelX >> 3) + 9;
 #else
-    var2->unknown_a4_ = (var0 >> 3) + 0x10;
+    windowManager->unknown_a4_ = (panelX >> 3) + 0x10;
 #endif
-    var2->unknown_a6_ = var1 >> 3;
-    var2->unknown_a8_ = 0xc;
-    var2->unknown_aa_ = 8;
-    var2->unknown_ac_ = 0xa;
-    var2->unknown_ae_ = 0xc;
-    var2->unknown_b1_ = 0xf;
-    int var3 = 0;
-    if (GetMenuCursorItemCount_0205bafc(&var2->unknown_54_) > 4) {
-        var3 = 1;
+    windowManager->unknown_a6_ = panelY >> 3;
+    windowManager->unknown_a8_ = 0xc;
+    windowManager->unknown_aa_ = 8;
+    windowManager->unknown_ac_ = 0xa;
+    windowManager->unknown_ae_ = 0xc;
+    windowManager->unknown_b1_ = 0xf;
+    int hasPageArrows = 0;
+    if (GetMenuCursorItemCount_0205bafc(&windowManager->unknown_54_) > 4) {
+        hasPageArrows = 1;
     }
-    void* var4 = GetMessageWindow_020421a0()->unknown_5c_;
-    memset(var4, 0, REGION_OFFSET_1);
-    BuildSpellListText_ov000_02178f28(arg0, arg1, var4);
+    void* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    BuildSpellListText_ov000_02178f28(battleUI, panel, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var2, var4, 0, 0, var3, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 0, hasPageArrows, 1, 0);
 #else
-    OpenTextWindow_0205d304(var2, var4, 0, 0, var3, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 0, hasPageArrows, 1, 0, 0);
 #endif
-    TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c(var2, 0x22);
-    if (var5 != NULL) {
-        var5->palette_c2_ = 0;
+    TextWindow_0205d0e0* window = FindTextWindow_0205d81c(windowManager, 0x22);
+    if (window != NULL) {
+        window->palette_c2_ = 0;
     }
-    PositionAttachedWindowPair_ov000_02176210(&arg0->windowManager_188_, 0xf, 0x22);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 0xf, 0x22);
 }

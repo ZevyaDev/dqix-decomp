@@ -96,7 +96,7 @@ struct Struct_ov006_02154614 {
 struct MenuLayout_0207fc6c;
 
 typedef void (Struct_ov006_02154614::*Type_02000c9c_7)();
-struct Struct_ov006_0215ff94 { Type_02000c9c_7 unknown_0_[3]; };
+struct Struct_ov006_0215ff94 { Type_02000c9c_7 stateMethods_0_[3]; };
 extern struct Struct_ov006_0215ff94 gInitialKrakPotMainScreenStateMethods_ov006_0215ff94;
 extern Type_02000c9c_7 gNullMemberFunctionPointer_020e6d5c;
 
@@ -106,19 +106,19 @@ extern "C" void FinishItemSpriteLoads_ov006_02156fdc(Struct_ov006_02154614* krak
 extern "C" void func_ov006_02156d70(Struct_ov006_02154614* arg0);
 extern "C" void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614* krakPotMainScreen);
 
-// USA: func_ov006_021549ac
-extern "C" ARM void func_ov006_021549ac(Struct_ov006_02154614* arg0, int arg1) {
-    LoadKrakPotMainScreenBG_ov006_02156bd8(arg0);
-    MenuLayout_0207fc6c* var0 = (MenuLayout_0207fc6c*)arg0->unknown_1d4_;
-    if (var0 != 0)
-        UpdateMenuLayoutWindows_0207fc6c(var0, arg1);
-    FinishItemSpriteLoads_ov006_02156fdc(arg0);
-    func_ov006_02156d70(arg0);
-    struct Struct_ov006_0215ff94 var1;
-    var1 = gInitialKrakPotMainScreenStateMethods_ov006_0215ff94;
-    var1.unknown_0_[2] = gNullMemberFunctionPointer_020e6d5c;
-    if (var1.unknown_0_[arg0->unknown_adc_] != 0) {
-        (arg0->*var1.unknown_0_[arg0->unknown_adc_])();
-        UpdateKrakPotAnimations_ov006_02155068(arg0);
+// USA: UpdateKrakPotMainScreen_ov006_021549ac
+extern "C" ARM void UpdateKrakPotMainScreen_ov006_021549ac(Struct_ov006_02154614* krakPotMainScreen, int ticks) {
+    LoadKrakPotMainScreenBG_ov006_02156bd8(krakPotMainScreen);
+    MenuLayout_0207fc6c* menuLayout = (MenuLayout_0207fc6c*)krakPotMainScreen->unknown_1d4_;
+    if (menuLayout != 0)
+        UpdateMenuLayoutWindows_0207fc6c(menuLayout, ticks);
+    FinishItemSpriteLoads_ov006_02156fdc(krakPotMainScreen);
+    func_ov006_02156d70(krakPotMainScreen);
+    struct Struct_ov006_0215ff94 stateMethods;
+    stateMethods = gInitialKrakPotMainScreenStateMethods_ov006_0215ff94;
+    stateMethods.stateMethods_0_[2] = gNullMemberFunctionPointer_020e6d5c;
+    if (stateMethods.stateMethods_0_[krakPotMainScreen->unknown_adc_] != 0) {
+        (krakPotMainScreen->*stateMethods.stateMethods_0_[krakPotMainScreen->unknown_adc_])();
+        UpdateKrakPotAnimations_ov006_02155068(krakPotMainScreen);
     }
 }

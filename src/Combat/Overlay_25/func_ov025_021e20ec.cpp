@@ -2,12 +2,12 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov025_021e20ec {
-    void* unknown_0_;
-    int unknown_4_;
+    void* pNodes_0_;
+    int nodeCount_4_;
 };
 
-// USA: func_ov025_021e20ec
-extern "C" ARM void* func_ov025_021e20ec(struct Struct_ov025_021e20ec* arg0, SafeAllocator* arg1) {
-    arg0->unknown_4_ = 0x51;
-    return arg0->unknown_0_ = arg1->Allocate(arg0->unknown_4_ * 0xc);
+// USA: AllocatePathfinderNodes_ov025_021e20ec
+extern "C" ARM void* AllocatePathfinderNodes_ov025_021e20ec(struct Struct_ov025_021e20ec* pathfinder, SafeAllocator* allocator) {
+    pathfinder->nodeCount_4_ = 0x51;
+    return pathfinder->pNodes_0_ = allocator->Allocate(pathfinder->nodeCount_4_ * 0xc);
 }

@@ -32,7 +32,7 @@ Zone3D* GetZone3D_02012fe4();
 void LoadChestModels_02018d28(Zone3D*, SafeAllocator*, void*, unsigned int);
 void GetEffectManager_02057924();
 void SetItemSpotMarkerObject_0208f36c(void*, Object3D*);
-void func_02013d24(Zone3D*);
+void SetPotAndBarrelSprites_02013d24(Zone3D*);
 int sprintf(char*, const char*, ...);
 }
 
@@ -123,5 +123,5 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     ((Struct_02012fa4**)zone->unk_480)[3] = &gameResources->substruct_array_2b90[8];
     ((Struct_02012fa4**)zone->unk_480)[4] = &gameResources->substruct_array_2b90[9];
     ((Struct_02012fa4**)zone->unk_480)[5] = &gameResources->substruct_array_2b90[10];
-    func_02013d24(zone);
+    SetPotAndBarrelSprites_02013d24(zone);
 }

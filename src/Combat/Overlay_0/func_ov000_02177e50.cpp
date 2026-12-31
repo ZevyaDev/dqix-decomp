@@ -26,38 +26,38 @@ struct Struct_ov000_02177e50 {
     int y_48_;
 };
 
-// USA: func_ov000_02177e50
-extern "C" ARM void func_ov000_02177e50(void* arg0, struct Struct_ov000_02177e50* arg1, int arg2, int arg3) {
-    char* var0 = (char*)arg0;
-    if (arg1 == 0) {
+// USA: OpenBattleWeaponTypeMenu_ov000_02177e50
+extern "C" ARM void OpenBattleWeaponTypeMenu_ov000_02177e50(void* battleUI, struct Struct_ov000_02177e50* panel, int panelCount, int enemyTargetCount) {
+    char* battleUIBytes = (char*)battleUI;
+    if (panel == 0) {
         return;
     }
-    int var1 = arg1->x_44_;
-    int var2 = arg1->y_48_;
-    ConfigureBattleMenuCursors_ov000_0217c638(var0, arg2, arg3);
-    char* var3 = var0 + 0x188;
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    ConfigureBattleMenuCursors_ov000_0217c638(battleUIBytes, panelCount, enemyTargetCount);
+    char* windowManager = battleUIBytes + 0x188;
 #if defined(jpn)
-    *(short*)(var3 + 0xa0) = 9;
+    *(short*)(windowManager + 0xa0) = 9;
 #else
-    *(short*)(var3 + 0xa0) = 0xb;
+    *(short*)(windowManager + 0xa0) = 0xb;
 #endif
-    *(short*)(var3 + 0xa2) = 9;
-    *(short*)(var3 + 0xa4) = (var1 >> 3) + 9;
-    *(short*)(var3 + 0xa6) = var2 >> 3;
-    *(short*)(var3 + 0xa8) = 0xc;
-    *(short*)(var3 + 0xaa) = 8;
-    *(short*)(var3 + 0xac) = 0xa;
-    *(short*)(var3 + 0xae) = 0xd;
-    *(unsigned char*)(var3 + 0xb1) = 6;
-    void* var4;
-    int var5 = *(int*)(var3 + 0x58);
-    var4 = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(var4, 0, REGION_OFFSET_1);
-    func_ov000_02177f74(var0, var4);
-    int var6 = (var5 > 1) ? 1 : 0;
+    *(short*)(windowManager + 0xa2) = 9;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + 9;
+    *(short*)(windowManager + 0xa6) = panelY >> 3;
+    *(short*)(windowManager + 0xa8) = 0xc;
+    *(short*)(windowManager + 0xaa) = 8;
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0xd;
+    *(unsigned char*)(windowManager + 0xb1) = 6;
+    void* textBuffer;
+    int pageCount = *(int*)(windowManager + 0x58);
+    textBuffer = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    func_ov000_02177f74(battleUIBytes, textBuffer);
+    int hasPageArrows = (pageCount > 1) ? 1 : 0;
 #if defined(jpn)
-    OpenTextWindow_0205d304(var0 + 0x188, var4, 0, 0, var6, 1, 0);
+    OpenTextWindow_0205d304(battleUIBytes + 0x188, textBuffer, 0, 0, hasPageArrows, 1, 0);
 #else
-    OpenTextWindow_0205d304(var3, var4, 0, 0, var6, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 0, hasPageArrows, 1, 0, 0);
 #endif
 }

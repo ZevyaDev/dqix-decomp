@@ -17,7 +17,7 @@
 
 struct Struct_ov014_02188d48 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 12;
+    unsigned short firstHauntIndex_2_0_ : 12;
     unsigned short unknown_3_4_ : 4;
 };
 
@@ -54,7 +54,7 @@ extern "C" bool func_ov014_02188b20(Struct_ov014_02188d48_3* arg0, bool arg1);
 extern "C" void func_ov014_02189244(Struct_ov014_02188d48_4* arg0, Struct_ov014_02188d48_4* arg1, char* arg2, int arg3);
 extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
 extern "C" Struct_ov014_02188d48* BinarySearchMonsterHaunts_ov014_021892d4(Struct_ov014_02188d48_3* monsterHaunts, int key, int (*getKey)(Struct_ov014_02188d48* entry));
-extern "C" char* func_ov014_02188ba0(Struct_ov014_02188d48_3* arg0, char* arg1, char* arg2);
+extern "C" char* FixMonsterHauntsStringPointer_ov014_02188ba0(Struct_ov014_02188d48_3* monsterHaunts, char* initial, char* fallback);
 extern "C" char* func_0205ec34();
 extern "C" bool func_0206dfb0(int, unsigned char*, int arg2);
 extern "C" void* GetZone3D_02012fe4();
@@ -120,7 +120,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var9 = (unsigned short*)(var8 + var2.entryCount_2_);
             var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.zoneIdCount_4_) - (char*)var2.pData_c_ + 3) & ~3));
             var11 = var4->unknown_3_4_;
-            var13 = var8 + var4->unknown_2_0_;
+            var13 = var8 + var4->firstHauntIndex_2_0_;
             var12 = 0;
             var14 = var13;
             for (int var17 = 0; var17 < var11; var17++, var14++)
@@ -151,7 +151,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
                 memcpy(var16, var4, sizeof(Struct_ov014_02188d48));
                 memcpy(var18, var13, var11 * sizeof(Struct_ov014_02188d48_2));
                 var20 = var18;
-                ((Struct_ov014_02188d48*)var16)->unknown_2_0_ = 0;
+                ((Struct_ov014_02188d48*)var16)->firstHauntIndex_2_0_ = 0;
 
                 var21 = 0;
                 var23 = 0;
@@ -163,7 +163,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
                     memcpy(var25, var10 + var20->unknown_0_, sizeof(char*));
                     var20->unknown_0_ = var23;
                     var20->unknown_2_1_ = var21;
-                    *var25 = func_020da150(arg1, func_ov014_02188ba0(&var2, *var25, NULL));
+                    *var25 = func_020da150(arg1, FixMonsterHauntsStringPointer_ov014_02188ba0(&var2, *var25, NULL));
 
                     var28 = var22 == 0;
                     var24 = var19;

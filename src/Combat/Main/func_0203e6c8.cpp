@@ -2,50 +2,50 @@
 
 struct Struct_0203e6c8 {
     unsigned short* pColors_0_;      // 0x0
-    unsigned short unknown_4_;  // 0x4
+    unsigned short colorCapacity_4_;  // 0x4
     unsigned short colorCount_6_;     // 0x6
     unsigned short searchSpan_8_;      // 0x8
     unsigned short colorMask_a_;      // 0xa
 };
 
-// USA: func_0203e6c8
-extern "C" ARM int func_0203e6c8(Struct_0203e6c8* arg0, unsigned int arg1) {
-    unsigned int var0;
-    int var1, var2;
-    if (!(arg1 & 0x8000)) return 0;
-    var1 = 0;
-    var2 = arg0->searchSpan_8_;
-    var0 = (unsigned short)(arg1 & arg0->colorMask_a_);
-    for (; var2 > 0; ) {
-        int var3;
-        var2 >>= 1;
-        var3 = var1 + var2;
-        if ((unsigned int)var3 < arg0->colorCount_6_) {
-            unsigned short var4 = arg0->pColors_0_[var3];
-            int var5;
-            if (var0 == var4) var5 = 0;
-            else if (var0 < var4) var5 = -1;
-            else var5 = 1;
-            if (var5 == 0) return var3;
-            if (var5 >= 0) var1 += var2;
+// USA: FindOrInsertPaletteColor_0203e6c8
+extern "C" ARM int FindOrInsertPaletteColor_0203e6c8(Struct_0203e6c8* palette, unsigned int color) {
+    unsigned int maskedColor;
+    int base, searchSpan;
+    if (!(color & 0x8000)) return 0;
+    base = 0;
+    searchSpan = palette->searchSpan_8_;
+    maskedColor = (unsigned short)(color & palette->colorMask_a_);
+    for (; searchSpan > 0; ) {
+        int index;
+        searchSpan >>= 1;
+        index = base + searchSpan;
+        if ((unsigned int)index < palette->colorCount_6_) {
+            unsigned short paletteColor = palette->pColors_0_[index];
+            int comparison;
+            if (maskedColor == paletteColor) comparison = 0;
+            else if (maskedColor < paletteColor) comparison = -1;
+            else comparison = 1;
+            if (comparison == 0) return index;
+            if (comparison >= 0) base += searchSpan;
         }
     }
     {
-        unsigned short* var6;
-        unsigned int var7 = arg0->colorCount_6_;
-        if (var7 >= arg0->unknown_4_) return -1;
-        var6 = &arg0->pColors_0_[var7];
-        while (var7 > (unsigned int)(var1 + 1)) {
-            *var6 = var6[-1];
-            var6--;
-            var7--;
+        unsigned short* position;
+        unsigned int colorCount = palette->colorCount_6_;
+        if (colorCount >= palette->colorCapacity_4_) return -1;
+        position = &palette->pColors_0_[colorCount];
+        while (colorCount > (unsigned int)(base + 1)) {
+            *position = position[-1];
+            position--;
+            colorCount--;
         }
-        *var6 = var0;
-        arg0->colorCount_6_++;
-        if (arg0->searchSpan_8_ < arg0->colorCount_6_) {
-            volatile unsigned short* var8 = &arg0->searchSpan_8_;
-            *var8 = *var8 << 1;
+        *position = maskedColor;
+        palette->colorCount_6_++;
+        if (palette->searchSpan_8_ < palette->colorCount_6_) {
+            volatile unsigned short* paletteSearchSpan = &palette->searchSpan_8_;
+            *paletteSearchSpan = *paletteSearchSpan << 1;
         }
-        return var1 + 1;
+        return base + 1;
     }
 }

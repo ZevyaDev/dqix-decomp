@@ -100,7 +100,7 @@ extern "C" void func_ov000_02171b3c(Struct_ov000_02171b3c*);
 extern "C" void SetPanelItem_ov000_02171b68(void*, int, void*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
-extern "C" int func_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
+extern "C" int IsParalysed_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
 extern "C" Struct_ov026_021dc8fc_2* FindSkillEntry_0209a594(void*, int);
 extern "C" int CollectVocationSpellIds_0209ab7c(SpellTable_0209a9dc_2*, GameObject*, unsigned char*);
 
@@ -223,7 +223,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     if (combatant) {
         if (IsAsleep_020882f8((unsigned char*)combatant->currentStats_) ||
             ((Struct_ov026_021dc8fc_3*)combatant->currentStats_)->inactiveCause_22_2_ ||
-            func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)combatant)) {
+            IsParalysed_ov026_021dce1c((Struct_ov026_021dc8fc_4*)combatant)) {
             panel->isInParty_87_ = 0;
             panel->windowStack_10_[panel->windowStackTop_18_] = 100;
         } else if (isInParty) panel->isInParty_87_ = 1;

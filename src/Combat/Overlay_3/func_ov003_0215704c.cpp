@@ -16,7 +16,7 @@ int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 void ResetVocationDisplayLoadStep_ov003_0215385c(void *);
 void ShowAbbeyVocationList_ov003_02158480(void *);
 void ResetKeyRepeat_0208203c(void *);
-void func_ov003_021538f4(void *, int);
+void RequestVocationDisplay_ov003_021538f4(void *, int);
 int GetSelectedVocation_ov003_02156034(void *);
 void *GetResources_0200fb8c(void *);
 int _Z31IsSubBrightnessTransitionActiveP13GameResources(void *);
@@ -156,7 +156,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
     } else if (step == 1) {
         abbey->pCursorTextId_8_ = &abbey->vocationCursorTextId_1e4_;
         int isReady    = 1;
-        func_ov003_021538f4(vocationDisplay, GetSelectedVocation_ov003_02156034(abbey));
+        RequestVocationDisplay_ov003_021538f4(vocationDisplay, GetSelectedVocation_ov003_02156034(abbey));
         if (vocationDisplay->loadFlags_5d_ & 1) {
             isReady = 0;
         }

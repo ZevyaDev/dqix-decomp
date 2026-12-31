@@ -10,7 +10,7 @@ enum { Enum_ov025_021e267c_12 = 0xc };
 #include "World/Object3D.h"
 
 extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
-extern "C" unsigned char func_ov025_021e8ba4(void* arg0);
+extern "C" unsigned char GetBACTResourceLevel_ov025_021e8ba4(void* bactResources);
 struct ObjectArchiveLoadInfo;
 
 struct Struct_ov025_021e267c;
@@ -62,7 +62,7 @@ extern "C" ARM void ApplyGameObjectCharaFile_ov025_021e267c(int objectIndex, int
     loadInfo.unknown_4_ = fileData;
     loadInfo.unknown_8_ = fileSize;
     loadInfo.unknown_10_ = 1;
-    unsigned char level = func_ov025_021e8ba4(levelResources);
+    unsigned char level = GetBACTResourceLevel_ov025_021e8ba4(levelResources);
     loadInfo.unknown_1c_ = level + 4;
     object->obj3D_.LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))animCallback);
     if (currentAnimationName) {

@@ -43,7 +43,7 @@ struct Struct_ov016_0218f16c_3 {
     int unknown_20_;
 };
 extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
-extern "C" void* func_ov016_0218fe30();
+extern "C" void* GetMovieByteClampTable_ov016_0218fe30();
 extern "C" void func_ov016_0219c514(Struct_ov016_0218f16c_3*);
 extern "C" void func_ov016_0218f6b8(Struct_ov016_0218f16c_2*);
 
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned sho
         var0.unknown_10_ = arg0->frameWidth_10_;
         var0.unknown_14_ = arg0->frameHeight_14_;
         var0.unknown_18_ = arg0->unknown_64_[arg0->frameReadIndex_c4_];
-        var0.unknown_1c_ = func_ov016_0218fe30();
+        var0.unknown_1c_ = GetMovieByteClampTable_ov016_0218fe30();
         if (arg3 == 2) var0.unknown_20_ = 0;
         else var0.unknown_20_ = 1;
         func_ov016_0219c514(&var0);

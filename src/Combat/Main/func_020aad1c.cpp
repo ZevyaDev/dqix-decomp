@@ -23,7 +23,7 @@ extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalF
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 void SetBrightness(struct GameResources* res, int a, int b);
 extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
-extern "C" int func_02075ca0();
+extern "C" int IsCardReadManagerIdle_02075ca0();
 extern "C" void FinishSaveMemoryAccess_02075cb8();
 
 struct SaveProgress_020aad1c {
@@ -72,7 +72,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
             }
         }
     } else if (progress->step_0_ == 1) {
-        if (func_02075ca0() == 0) {
+        if (IsCardReadManagerIdle_02075ca0() == 0) {
             return 0;
         }
         FinishSaveMemoryAccess_02075cb8();
@@ -90,7 +90,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
             progress->step_0_ = 2;
         }
     } else if (progress->step_0_ == 2) {
-        if (func_02075ca0() == 0) {
+        if (IsCardReadManagerIdle_02075ca0() == 0) {
             return 0;
         }
         FinishSaveMemoryAccess_02075cb8();
@@ -106,7 +106,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
             progress->step_0_ = 3;
         }
     } else if (progress->step_0_ == 3) {
-        if (func_02075ca0() == 0) {
+        if (IsCardReadManagerIdle_02075ca0() == 0) {
             return 0;
         }
         FinishSaveMemoryAccess_02075cb8();

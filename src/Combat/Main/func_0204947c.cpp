@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_0204947c
-extern "C" ARM void func_0204947c(unsigned char* arg0, unsigned char arg1) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x13c);
-    if (var0 != 0) {
-        var0[0x4d] = arg1;
+// USA: SetCombatantFallbackTarget_0204947c
+extern "C" ARM void SetCombatantFallbackTarget_0204947c(unsigned char* combatant, unsigned char targetIndex) {
+    unsigned char* battleState = *(unsigned char**)(combatant + 0x13c);
+    if (battleState != 0) {
+        battleState[0x4d] = targetIndex;
     }
 }

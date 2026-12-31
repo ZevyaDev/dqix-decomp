@@ -31,7 +31,7 @@ struct Struct_020133cc
 {
     unsigned short containerId_0_;
     short state_2_;
-    short unknown_4_;
+    short breakTicks_4_;
     unsigned char unknown_6_[2];
     Struct_02012fa4 sprites_8_[2];
     Struct_02012fa4 pieces_118_[4];

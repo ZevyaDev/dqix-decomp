@@ -15,7 +15,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void func_ov006_021585ac(void* arg0);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern char gMusicManager_02109bf4[];
-extern "C" void func_ov006_021549ac(void* arg0, int arg1);
+extern "C" void UpdateKrakPotMainScreen_ov006_021549ac(void* krakPotMainScreen, int ticks);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c* menuLayout, int ticks);
 extern "C" void TypeKrakPotMessage_ov006_0215a00c(void* menu, int arg1);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
@@ -94,7 +94,7 @@ extern "C" ARM int UpdateKrakPotMenu_ov006_02157d7c(struct Struct_ov006_02157d7c
     if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4) == 0)
         menu->isJinglePlaying_42f_ = 0;
 
-    func_ov006_021549ac(menu->pKrakPotMainScreen_10_, tickCount);
+    UpdateKrakPotMainScreen_ov006_021549ac(menu->pKrakPotMainScreen_10_, tickCount);
 
     MenuLayout_0207fc6c* menuLayout = (MenuLayout_0207fc6c*)menu->pMenuLayout_14_;
     if (menuLayout != 0)

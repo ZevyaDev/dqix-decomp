@@ -22,12 +22,12 @@ struct Struct_ov000_02176500 {
 
 struct Struct_ov000_02176500_2 {
     char unknown_0_[0x138];
-    struct Struct_ov000_02176500* unknown_138_;
+    struct Struct_ov000_02176500* pCurrentStats_138_;
 };
 
 struct Struct_ov000_02176500_3 {
     char unknown_0_[4];
-    struct Struct_0201099c_3* unknown_4_;
+    struct Struct_0201099c_3* pStringList_4_;
     char unknown_8_[0x1c - 0x8];
     signed char commandType_1c_;
     char unknown_1d_[0x4c - 0x1d];
@@ -36,38 +36,38 @@ struct Struct_ov000_02176500_3 {
 
 extern int gMemberCommandMenuOrder_ov000_021834f8[6];
 
-// USA: func_ov000_02176500
-extern "C" ARM void func_ov000_02176500(struct Struct_ov000_02176500_3* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL || arg0->unknown_4_ == NULL) {
+// USA: BuildPanelCommandMenuText_ov000_02176500
+extern "C" ARM void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_02176500_3* panel, char* text, int hasFrame) {
+    if (text == NULL || panel->pStringList_4_ == NULL) {
         return;
     }
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->memberIndex_4c_);
-    if (var0 == NULL) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
+    if (partyMember == NULL) {
         return;
     }
     int var1 = 0;
-    if (((struct Struct_ov000_02176500_2*)var0)->unknown_138_->unknown_3b_3_) {
+    if (((struct Struct_ov000_02176500_2*)partyMember)->pCurrentStats_138_->unknown_3b_3_) {
         var1 = 1;
     }
-    int var2 = arg0->commandType_1c_;
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var2, 8, 5, 5, 5);
+    int selectedCommandType = panel->commandType_1c_;
+    if (hasFrame) {
+        AppendFrameTag_02041c08(text, selectedCommandType, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var2);
-    for (int var3 = 0; var3 < 6; var3++) {
-        int var4 = gMemberCommandMenuOrder_ov000_021834f8[var3];
-        if (var1 == 0 && var4 == 5) {
-            AppendTextColorTag_02041e70(arg1, 3);
+    AppendCursorTag_02041ea4(text, selectedCommandType);
+    for (int i = 0; i < 6; i++) {
+        int commandType = gMemberCommandMenuOrder_ov000_021834f8[i];
+        if (var1 == 0 && commandType == 5) {
+            AppendTextColorTag_02041e70(text, 3);
         }
-        AppendMenuEntry_02041b70(arg1, var4, (const char*)((int)((StringList*)(arg0->unknown_4_))->GetString((short)(var4 + 0x7534))));
-        if (var3 == 5) {
+        AppendMenuEntry_02041b70(text, commandType, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString((short)(commandType + 0x7534))));
+        if (i == 5) {
             return;
         }
-        if (var3 & 1) {
-            AppendText_02042058(arg1, (const char*)((int)((StringList*)(arg0->unknown_4_))->GetString(0)));
+        if (i & 1) {
+            AppendText_02042058(text, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString(0)));
         } else {
-            AppendXPositionTag_02041a28(arg1, 0x45);
+            AppendXPositionTag_02041a28(text, 0x45);
         }
-        AppendTextColorTag_02041e70(arg1, 0xf);
+        AppendTextColorTag_02041e70(text, 0xf);
     }
 }

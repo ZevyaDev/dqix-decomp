@@ -4,7 +4,7 @@
 #include "Util/Random.h"
 
 extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, int resetFieldOfView, int resetTurns);
-extern "C" void func_ov000_0216d234(void* arg0, void* arg1, void* arg2);
+extern "C" void BuildUprightTransform_ov000_0216d234(void* direction, void* position, void* transform);
 
 struct Struct_0202ecc8 { unsigned int unknown_0_[12]; };
 struct Struct_0202ecc8_2;
@@ -50,7 +50,7 @@ extern "C" ARM void AimBattleCameraBetweenCombatants_ov000_0216da34(struct Struc
         midpoint = actorPosition;
     }
     struct Struct_0202ecc8 transform;
-    func_ov000_0216d234(&direction, &midpoint, &transform);
+    BuildUprightTransform_ov000_0216d234(&direction, &midpoint, &transform);
     SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)camera, &transform);
     EnableCameraTransform_0202ecec((unsigned char*)camera);
     Vector3i cameraTarget = gBattleCameraTargetOffset_ov000_02183274;
