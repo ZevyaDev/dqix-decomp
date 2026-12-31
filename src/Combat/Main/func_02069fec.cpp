@@ -29,7 +29,7 @@ extern char gJingleTag_020f092a[];
 extern char gSoundEffectTag_020f092f[];
 struct Struct_020e7e04_2 {
     char unknown_0_[0x24];
-    unsigned short unknown_24_[2];
+    unsigned short soundEffectIds_24_[2];
 };
 extern struct Struct_020e7e04_2 data_020e7e04;
 
@@ -141,8 +141,8 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                         var21++;
                     }
                     short var23[2];
-                    var23[0] = data_020e7e04.unknown_24_[0];
-                    var23[1] = data_020e7e04.unknown_24_[1];
+                    var23[0] = data_020e7e04.soundEffectIds_24_[0];
+                    var23[1] = data_020e7e04.soundEffectIds_24_[1];
                     unsigned short var24 = 0xff4b;
                     unsigned short var25 = 0;
                     while (var23[var25] >= 0) {

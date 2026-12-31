@@ -4,7 +4,7 @@
 struct Struct_02068418 {
     int unknown_0_;
     char unknown_4_;
-    signed char unknown_5_0_ : 6;
+    signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];
 };
@@ -32,7 +32,7 @@ extern "C" ARM void func_02068418(void* arg0, char* arg1, char* arg2, unsigned c
         }
         struct Struct_02068418* var1 = FindFontGlyph_0204254c((int)arg1, arg3);
         if (var1 != 0) {
-            int var2 = var1->unknown_5_0_;
+            int var2 = var1->codeLength_5_0_;
             memcpy(arg2, arg1, var2);
             arg1 += var2;
             arg2 += var2;

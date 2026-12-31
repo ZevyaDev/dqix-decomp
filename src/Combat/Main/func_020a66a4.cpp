@@ -26,7 +26,7 @@ struct Struct_020a66a4_2 {
 
 struct Struct_020a66a4_3 {
     char unknown_0_[Enum_020a66a4_1816];
-    void* unknown_718_;
+    void* pBattleManager_718_;
 };
 
 // USA: func_020a66a4
@@ -42,7 +42,7 @@ extern "C" ARM void func_020a66a4(struct Struct_020a66a4_2* arg0) {
     var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var1);
     GetQueueHead_02046b1c((struct Queue_02046b1c*)var1);
     struct Struct_020a66a4_3* var6 = (struct Struct_020a66a4_3*)((char*)arg0 + 0x3000);
-    var4 = var6->unknown_718_;
+    var4 = var6->pBattleManager_718_;
     var3 = GetEffectManager_02057924(var6);
     if (var0 == NULL) return;
     if (var2 == 0xa && *((unsigned char*)var4 + 3) != 0) {

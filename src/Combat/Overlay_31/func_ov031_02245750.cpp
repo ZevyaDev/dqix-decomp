@@ -18,7 +18,7 @@ extern Struct_ov031_02291e04_5 data_ov031_02291e04;
 struct Struct_ov031_02245750 {
 	char unknown_0_[4];
 	int unknown_4_;
-	int unknown_8_;
+	int level_8_;
 	unsigned char unknown_c_[8];
 };
 
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov031_02245750(void* arg0, Struct_ov031_02245750* arg1) 
 	char* var2 = var1 + 0x3000;
 	unsigned char* var3 = *(unsigned char**)(var2 + Enum_ov031_02245750_2888);
 	var3[0x28] = (unsigned char)var0;
-	var3[0x29] = (unsigned char)arg1->unknown_8_;
+	var3[0x29] = (unsigned char)arg1->level_8_;
 	VectorizedInvertedMemcpy(arg1->unknown_c_, var3 + 0x2a, 8);
 	return 1;
 }

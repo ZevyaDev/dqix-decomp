@@ -21,7 +21,7 @@ struct Struct_020bf520_2 {
 
 struct Struct_02110560 {
     char unknown_0_[0x4c0];
-    BlockedContextList unknown_4c0_;
+    BlockedContextList blockedContexts_4c0_;
     char unknown_4c8_[0x4e0 - 0x4c8];
     SignedAllocatorList unknown_4e0_;
 };
@@ -75,5 +75,5 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
     var0->unknown_11c_++;
     var2->unknown_4e0_.InsertAtEnd((SignedAllocatorHeader*)var1);
 
-    UnblockContexts(&var2->unknown_4c0_);
+    UnblockContexts(&var2->blockedContexts_4c0_);
 }

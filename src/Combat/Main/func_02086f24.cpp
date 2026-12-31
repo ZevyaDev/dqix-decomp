@@ -128,7 +128,7 @@ struct ItemTable_0201099c_10 {
 
 struct Struct_02086f24_4 {
     unsigned char unknown_0_[0xf70];
-    unsigned int unknown_f70_;
+    unsigned int extraRosterSlots_f70_;
 };
 
 struct Struct_02086f24_5;
@@ -300,9 +300,9 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     }
     if (var13) {
         var13 = AddPattyMember_02086778(arg0, &var0, 1, 0);
-        arg0->unknown_f70_++;
-        if (arg0->unknown_f70_ > 4) {
-            arg0->unknown_f70_ = 4;
+        arg0->extraRosterSlots_f70_++;
+        if (arg0->extraRosterSlots_f70_ > 4) {
+            arg0->extraRosterSlots_f70_ = 4;
         }
     }
     var4.Destroy();

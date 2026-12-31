@@ -9,7 +9,7 @@ extern Struct_ov031_0224926a gStepIndicatorPositions_ov031_0224926a[];
 extern unsigned char gStepIndicatorSpriteIds_ov031_0224924c[][5];
 extern unsigned char gStepIndicatorPaletteNumbers_ov031_0224925b[][5];
 
-struct Struct_ov031_0223690c { void* unknown_0_[5]; void* unknown_14_; int unknown_18_; };
+struct Struct_ov031_0223690c { void* unknown_0_[5]; void* pTask_14_; int unknown_18_; };
 struct Struct_ov031_02290d04 { char unknown_0_[4]; Struct_ov031_0223690c* unknown_4_; };
 extern Struct_ov031_02290d04 gSubBG1ScreenData_ov031_02290d04;
 
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_0223690c(int arg0) {
 		SetSpriteModeAndPalette_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0, *var1++);
 		var2++;
 	} while (var2 < 5);
-	gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_14_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02236a08, 0, 0x78);
+	gSubBG1ScreenData_ov031_02290d04.unknown_4_->pTask_14_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02236a08, 0, 0x78);
 	LoadSubBG1Screen_ov031_022373b4(arg0);
 	PlayWifiSetupSoundEffect_ov031_02236878(0xd);
 }

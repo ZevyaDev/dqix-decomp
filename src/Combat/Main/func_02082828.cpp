@@ -8,7 +8,7 @@ struct Struct_02082828_5 {
     unsigned int unknown_3_6_ : 2;
 };
 struct Struct_02082cdc {
-    Struct_02082828_5 unknown_0_[3];
+    Struct_02082828_5 bonuses_0_[3];
 };
 struct Struct_02082828 {
     unsigned char attributeSusceptibilities_0_[0x16];

@@ -59,7 +59,7 @@ struct Struct_ov031_02291e04_4 {
 };
 struct Struct_ov031_02244e44_2 {
     unsigned char unknown_0_[6];
-    unsigned char unknown_6_;
+    unsigned char recency_6_;
     unsigned char unknown_7_;
 };
 struct Struct_ov031_02244e44_3 {
@@ -68,8 +68,8 @@ struct Struct_ov031_02244e44_3 {
 #else
     unsigned char unknown1_0_[0x7fb0];
 #endif
-    Struct_ov031_02244e44_2 unknown_7fb0_[8];
-    Struct_ov031_02244e44_2* inline_ov031_02244e44() { return unknown_7fb0_; }
+    Struct_ov031_02244e44_2 recentAccessPoints_7fb0_[8];
+    Struct_ov031_02244e44_2* inline_ov031_02244e44() { return recentAccessPoints_7fb0_; }
 };
 struct Struct_ov031_02249594 { int unknown_0_; int unknown_4_; };
 struct Struct_ov031_02244e44_4 { unsigned char unknown_0_[0x14]; };
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
                     Struct_ov031_02244e44_2* var13 = ((Struct_ov031_02244e44_3*)GameState::GetInstance())->inline_ov031_02244e44();
                     for (int var14 = 0; var14 < 8; var14++, var13++) {
                         if (!memcmp(var13, data_ov031_02291e04.unknown_18_->unknown_4_, 6)) {
-                            if (!data_ov031_02291e04.unknown_2_) var13->unknown_6_ = 0xff;
+                            if (!data_ov031_02291e04.unknown_2_) var13->recency_6_ = 0xff;
                             else memset(var13, 0, 8);
                             break;
                         }

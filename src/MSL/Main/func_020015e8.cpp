@@ -20,7 +20,7 @@ struct Struct_02111304_2 {
 struct Struct_020f2e60 {
     void (*unknown_0_)();
     int unknown_4_;
-    int unknown_8_;
+    int exitHandlerCount_8_;
     int unknown_c_;
 };
 
@@ -46,11 +46,11 @@ extern "C" ARM void func_020015e8() {
     }
 
     Struct_020f2e60* const var0 = &gExitState_020f2e60;
-    if (var0->unknown_8_ > 0) {
+    if (var0->exitHandlerCount_8_ > 0) {
         void (**const var1)() = gExitHandlers_020f2e70;
         do {
-            var1[--var0->unknown_8_]();
-        } while (var0->unknown_8_ > 0);
+            var1[--var0->exitHandlerCount_8_]();
+        } while (var0->exitHandlerCount_8_ > 0);
     }
 
     if (--gRuntimeLockDepths_020f2f94 == 0) {

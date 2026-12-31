@@ -28,7 +28,7 @@ struct Struct_020d135c_2 {
 struct Struct_02112148 {
     int unknown_0_;
     volatile unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short lockOwnerId_6_;
 };
 
 struct Struct_020d135c_3 {
@@ -57,7 +57,7 @@ extern "C" ARM int func_020d135c() {
         return false;
     }
 
-    AcquireGBABusWithIRQDisabled_020d14e4(data_02112148.unknown_6_, &var1);
+    AcquireGBABusWithIRQDisabled_020d14e4(data_02112148.lockOwnerId_6_, &var1);
     {
         int var4[2];
         unsigned char var5;
@@ -72,6 +72,6 @@ extern "C" ARM int func_020d135c() {
         }
         func_020d14b0(var4);
     }
-    func_020d1540(data_02112148.unknown_6_, &var1);
+    func_020d1540(data_02112148.lockOwnerId_6_, &var1);
     return var0;
 }

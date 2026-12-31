@@ -14,7 +14,7 @@ unsigned int SetIRQInterruptState(int mask);
 
 struct Struct_020d6610 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short storedConsoleMask_2_;
     unsigned char unknown_4_[0x1fc];
 };
 
@@ -52,6 +52,6 @@ extern "C" ARM void func_020d6610(struct Struct_020d5fd0* arg0, int arg1, int ar
     }
     unsigned int var4 = DisableIRQInterrupts();
     arg0->buffers_0_[var2].unknown_0_ &= ~var0;
-    arg0->buffers_0_[var2].unknown_2_ |= var0;
+    arg0->buffers_0_[var2].storedConsoleMask_2_ |= var0;
     SetIRQInterruptState(var4);
 }

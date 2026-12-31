@@ -2,7 +2,7 @@
 
 extern "C" int func_020bb984(unsigned short* arg0);
 
-struct Struct_020bb964 { int unknown_0_; unsigned int unknown_4_; };
+struct Struct_020bb964 { int unknown_0_; unsigned int capacity_4_; };
 extern "C" unsigned short func_020bb964(Struct_020bb964* arg0, unsigned int arg1);
 
 struct Struct_020bbc78 {

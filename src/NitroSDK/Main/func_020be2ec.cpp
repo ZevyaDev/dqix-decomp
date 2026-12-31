@@ -15,7 +15,7 @@ extern "C" void func_020be4d4(int arg0, int arg1, int arg2, int arg3);
 
 struct Struct_02110374 {
     char unknown_0_[0x38];
-    unsigned int unknown_38_;
+    unsigned int entryCount_38_;
 };
 extern struct Struct_02110374 gSoundFileHeader_02110374;
 
@@ -34,7 +34,7 @@ extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* 
 #else
     struct Struct_02110374* var2 = (struct Struct_02110374*)0x02110374;
 #endif
-    unsigned int var3 = var2->unknown_38_;
+    unsigned int var3 = var2->entryCount_38_;
     unsigned int var4 = var3 * 4;
     var0 = var4 * 2;
     if (arg1 == NULL) {

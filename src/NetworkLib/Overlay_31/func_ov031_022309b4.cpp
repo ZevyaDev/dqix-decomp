@@ -2,7 +2,7 @@
 
 struct Struct_ov031_022309b4 {
     unsigned char unknown_0_[0x38];
-    int unknown_38_;
+    int pRowScrollTask_38_;
     unsigned char unknown_3c_[6];
     unsigned char unknown_42_;
     unsigned char unknown_43_[4];
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
                 break;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-            gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
+            gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
             return;
         } else if (arg0 == 3) {
             if (gConnectionSettingsPage_ov031_02290ca0.unknown_2_ < 3) {
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
                 break;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-            gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
+            gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
             return;
         }
         var1 = 2;

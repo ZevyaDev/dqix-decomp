@@ -19,7 +19,7 @@ struct Struct_02071da4 {
     char unknown_0_[4];
     struct Struct_02071da4_2* unknown_4_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short entryCount_a_;
 };
 
 // USA: func_02071da4
@@ -53,7 +53,7 @@ extern "C" ARM struct Struct_02071da4_2* func_02071da4(struct Struct_02071da4* a
     }
 
     var2 = arg0->unknown_4_;
-    var3 = arg0->unknown_a_;
+    var3 = arg0->entryCount_a_;
     for (var5 = 0; var5 < var3; var5++) {
         var4 = &var2[var5];
         var6 = 0;

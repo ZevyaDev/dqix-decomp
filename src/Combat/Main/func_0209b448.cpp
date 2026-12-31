@@ -12,7 +12,7 @@ struct Struct_0209b448_3 {
     unsigned int unknown_1_7_ : 3;
     unsigned int unknown_2_2_ : 3;
     unsigned int unknown_2_5_ : 3;
-    unsigned int unknown_3_0_ : 3;
+    unsigned int threeKindsWeight_3_0_ : 3;
     unsigned int unknown_3_3_ : 5;
     int unknown_4_;
 };
@@ -100,13 +100,13 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
         arg2->monsterCounts_6_[0] = 1;
         arg2->monsterIds_0_[0] = 0x10;
     } else {
-        var10 = var21->unknown_2_2_ + var21->unknown_2_5_ + var21->unknown_3_0_;
+        var10 = var21->unknown_2_2_ + var21->unknown_2_5_ + var21->threeKindsWeight_3_0_;
         var12 = rand() % var10 + 1;
         if (var12 <= var21->unknown_2_2_) {
             var13 = 1;
         } else if (var12 <= var21->unknown_2_2_ + var21->unknown_2_5_) {
             var13 = 2;
-        } else if (var12 <= var21->unknown_2_2_ + var21->unknown_2_5_ + var21->unknown_3_0_) {
+        } else if (var12 <= var21->unknown_2_2_ + var21->unknown_2_5_ + var21->threeKindsWeight_3_0_) {
             var13 = 3;
         }
         var20 = 0;

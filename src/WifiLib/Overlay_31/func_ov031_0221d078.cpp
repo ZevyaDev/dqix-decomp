@@ -2,13 +2,13 @@
 
 struct Struct_ov031_0224eda8 {
     int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int keyLength_4_;
     char unknown_8_[0x28];
     char unknown_30_[4][0x40];
 };
 struct Struct_ov031_0224f008 {
     int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int keyLength_4_;
     char unknown_8_[0x28];
     char unknown_30_[0x40];
 };
@@ -56,40 +56,40 @@ extern "C" THUMB int func_ov031_0221d078(Struct_ov031_0221d078_2* arg0) {
     arg0->unknown_0_ = gAOSSSession_ov031_0224e6e0.unknown_2c_ & gAOSSSession_ov031_0224e6e0.unknown_30_;
     Memset_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));
     if (arg0->unknown_0_ & 1) {
-        Memcpy_ov031_0221e51c(var0->unknown_0_[0], var1->unknown_30_[0], var1->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_0_[1], var1->unknown_30_[1], var1->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_0_[2], var1->unknown_30_[2], var1->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_0_[3], var1->unknown_30_[3], var1->unknown_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_0_[0], var1->unknown_30_[0], var1->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_0_[1], var1->unknown_30_[1], var1->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_0_[2], var1->unknown_30_[2], var1->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_0_[3], var1->unknown_30_[3], var1->keyLength_4_);
         if (func_ov031_0221d270(var1->unknown_8_, GetStringLength_ov031_0221e650(var1->unknown_8_)) != 0) {
             goto fail;
         }
         Memcpy_ov031_0221e51c(var0->unknown_18_, var1->unknown_8_, GetStringLength_ov031_0221e650(var1->unknown_8_));
     }
     if (arg0->unknown_0_ & 2) {
-        Memcpy_ov031_0221e51c(var0->unknown_39_[0], var2->unknown_30_[0], var2->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_39_[1], var2->unknown_30_[1], var2->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_39_[2], var2->unknown_30_[2], var2->unknown_4_);
-        Memcpy_ov031_0221e51c(var0->unknown_39_[3], var2->unknown_30_[3], var2->unknown_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_39_[0], var2->unknown_30_[0], var2->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_39_[1], var2->unknown_30_[1], var2->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_39_[2], var2->unknown_30_[2], var2->keyLength_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_39_[3], var2->unknown_30_[3], var2->keyLength_4_);
         if (func_ov031_0221d270(var2->unknown_8_, GetStringLength_ov031_0221e650(var2->unknown_8_)) != 0) {
             goto fail;
         }
         Memcpy_ov031_0221e51c(var0->unknown_71_, var2->unknown_8_, GetStringLength_ov031_0221e650(var2->unknown_8_));
     }
     if (arg0->unknown_0_ & 4) {
-        if (func_ov031_0221d270(var3->unknown_30_, var3->unknown_4_ - 1) != 0) {
+        if (func_ov031_0221d270(var3->unknown_30_, var3->keyLength_4_ - 1) != 0) {
             goto fail;
         }
-        Memcpy_ov031_0221e51c(var0->unknown_92_, var3->unknown_30_, var3->unknown_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_92_, var3->unknown_30_, var3->keyLength_4_);
         if (func_ov031_0221d270(var3->unknown_8_, GetStringLength_ov031_0221e650(var3->unknown_8_)) != 0) {
             goto fail;
         }
         Memcpy_ov031_0221e51c(var0->unknown_d2_, var3->unknown_8_, GetStringLength_ov031_0221e650(var3->unknown_8_));
     }
     if (arg0->unknown_0_ & 8) {
-        if (func_ov031_0221d270(var4->unknown_30_, var4->unknown_4_ - 1) != 0) {
+        if (func_ov031_0221d270(var4->unknown_30_, var4->keyLength_4_ - 1) != 0) {
             goto fail;
         }
-        Memcpy_ov031_0221e51c(var0->unknown_f3_, var4->unknown_30_, var4->unknown_4_);
+        Memcpy_ov031_0221e51c(var0->unknown_f3_, var4->unknown_30_, var4->keyLength_4_);
         if (func_ov031_0221d270(var4->unknown_8_, GetStringLength_ov031_0221e650(var4->unknown_8_)) != 0) {
             goto fail;
         }

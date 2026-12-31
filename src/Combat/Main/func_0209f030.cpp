@@ -3,7 +3,7 @@
 
 struct Struct_0209f030_3 {
     unsigned char unknown_0_[0x16];
-    unsigned short unknown_16_;
+    unsigned short turnCount_16_;
     unsigned char unknown_18_[0x28];
 };
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_0209f030(struct Struct_0209f030_2* arg0, int arg1, int 
             if (var2 == NULL) {
                 continue;
             }
-            var3 = var2->unknown_16_;
+            var3 = var2->turnCount_16_;
             if (arg3 != 0) {
                 if (var3 < arg2) {
                     continue;
@@ -55,7 +55,7 @@ extern "C" ARM void func_0209f030(struct Struct_0209f030_2* arg0, int arg1, int 
     memset(arg0->unknown_49c_.unknown_4_, 0, 0x400);
     for (int var5 = 0; var5 < arg0->unknown_98_.unknown_0_; var5++) {
         Struct_0209f030_3* var6 = &arg0->unknown_98_.unknown_4_[var5];
-        unsigned short var7 = var6->unknown_16_;
+        unsigned short var7 = var6->turnCount_16_;
         int var8;
         if (arg3 != 0) {
             if (var7 < arg2) {

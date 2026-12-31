@@ -23,7 +23,7 @@ struct Struct_020cf294_8 {
 
 struct Struct_020cf294_9 {
     unsigned int unknown_0_0_ : 8;
-    unsigned int unknown_1_0_ : 5;
+    unsigned int month_1_0_ : 5;
     unsigned int unknown_1_5_ : 3;
     unsigned int unknown_2_0_ : 6;
     unsigned int unknown_2_6_ : 2;
@@ -34,7 +34,7 @@ struct Struct_020cf294_10 {
     unsigned int unknown_0_0_ : 6;
     unsigned int unknown_0_6_ : 1;
     unsigned int unknown_0_7_ : 1;
-    unsigned int unknown_1_0_ : 7;
+    unsigned int minute_1_0_ : 7;
     unsigned int unknown_1_7_ : 1;
     unsigned int unknown_2_0_ : 7;
     unsigned int unknown_2_7_ : 9;
@@ -149,7 +149,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var4->year_0_ = func_020cf7e4(var5->unknown_0_0_);
-            var4->month_4_ = func_020cf7e4(var5->unknown_1_0_);
+            var4->month_4_ = func_020cf7e4(var5->month_1_0_);
             var4->day_8_ = func_020cf7e4(var5->unknown_2_0_);
             var4->unknown_c_ = ComputeWeekday_020cfc00(var4);
         } break;
@@ -158,7 +158,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294_10* var7 = &RTC_BUF->unknown_0_.unknown_4_;
 
             var6->unknown_0_ = func_020cf7e4(var7->unknown_0_0_);
-            var6->unknown_4_ = func_020cf7e4(var7->unknown_1_0_);
+            var6->unknown_4_ = func_020cf7e4(var7->minute_1_0_);
             var6->unknown_8_ = func_020cf7e4(var7->unknown_2_0_);
         } break;
         case 2: {
@@ -166,7 +166,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var8->year_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
-            var8->month_4_ = func_020cf7e4(var9->unknown_1_0_);
+            var8->month_4_ = func_020cf7e4(var9->month_1_0_);
             var8->day_8_ = func_020cf7e4(var9->unknown_2_0_);
             var8->unknown_c_ = ComputeWeekday_020cfc00(var8);
         }
@@ -175,7 +175,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
                 Struct_020cf294_10* var11 = &RTC_BUF->unknown_0_.unknown_4_;
 
                 var10->unknown_0_ = func_020cf7e4(var11->unknown_0_0_);
-                var10->unknown_4_ = func_020cf7e4(var11->unknown_1_0_);
+                var10->unknown_4_ = func_020cf7e4(var11->minute_1_0_);
                 var10->unknown_8_ = func_020cf7e4(var11->unknown_2_0_);
             }
             break;

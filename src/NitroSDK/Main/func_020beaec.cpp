@@ -9,7 +9,7 @@ extern "C" void func_020bf484(int arg0, void* arg1, struct Struct_020bf484* arg2
 extern "C" void func_020bf1a0(void* arg0);
 
 struct Struct_020beaec {
-    unsigned char unknown_0_;
+    unsigned char playerChannelCount_0_;
     unsigned char unknown_1_[16];
     unsigned char unknown_11_[7];
 };
@@ -43,8 +43,8 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
         if (var1 == NULL)
             continue;
 
-        var2->unknown_124_ = var1->unknown_0_;
-        for (var5 = 0; var5 < var1->unknown_0_; var5++) {
+        var2->unknown_124_ = var1->playerChannelCount_0_;
+        for (var5 = 0; var5 < var1->playerChannelCount_0_; var5++) {
             var2->unknown_126_[var5] = var1->unknown_1_[var5];
         }
 

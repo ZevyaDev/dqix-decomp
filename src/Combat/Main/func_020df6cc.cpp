@@ -8,7 +8,7 @@ struct Struct_020def98_2 {
 };
 
 struct Struct_020df6cc {
-    unsigned short unknown_0_0_ : 15;
+    unsigned short equipRecordCount_0_0_ : 15;
     unsigned short unknown_1_7_ : 1;
 };
 
@@ -35,7 +35,7 @@ extern "C" ARM int func_020df6cc(void *arg0, Struct_020def98_2 *arg1, int arg2, 
 
     if (arg1->unknown_0_ != NULL && arg3->unknown_0_ != NULL) {
         memcpy(arg1->unknown_0_, arg3->unknown_0_, 0x20);
-        ((Struct_020df6cc*)((char*)arg0 + 2))->unknown_0_0_++;
+        ((Struct_020df6cc*)((char*)arg0 + 2))->equipRecordCount_0_0_++;
     }
 
     return 1;

@@ -16,7 +16,7 @@ struct Struct_ov031_022379f0 {
     Struct_02001aec_2 unknown_1300_[16];
     Type_02001aec_2 callback_1370_;
     unsigned char unknown_1374_[0x814];
-    unsigned long long unknown_1b88_;
+    unsigned long long startTimestamp_1b88_;
     void* pTask_1b90_;
     unsigned char unknown_1b94_[2];
     unsigned char unknown_1b96_;
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_022379f0(void* arg0) {
     char* var5;
     char* var6;
 
-    if (var0 < var1->unknown_1b88_ + 0x17f898) {
+    if (var0 < var1->startTimestamp_1b88_ + 0x17f898) {
         return;
     }
     var4 = 0;

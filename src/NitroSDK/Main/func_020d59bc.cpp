@@ -21,14 +21,14 @@ struct Struct_020d59bc {
 
 struct Struct_020d59bc_2 {
     char unknown_0_[4];
-    struct Struct_020d59bc* unknown_4_;
+    struct Struct_020d59bc* pStatus_4_;
 };
 
 // USA: func_020d59bc
 extern "C" ARM int func_020d59bc(int arg0, int arg1, const void* arg2, unsigned int arg3,
                                  unsigned short arg4, unsigned short arg5, unsigned short arg6) {
     int var0 = 1;
-    struct Struct_020d59bc* var1 = ((struct Struct_020d59bc_2*)GetWirelessDriver_020d41d8())->unknown_4_;
+    struct Struct_020d59bc* var1 = ((struct Struct_020d59bc_2*)GetWirelessDriver_020d41d8())->pStatus_4_;
     int var2 = CheckWirelessState_020d424c(2, 9, 0xa);
     if (var2 != 0) {
         return var2;

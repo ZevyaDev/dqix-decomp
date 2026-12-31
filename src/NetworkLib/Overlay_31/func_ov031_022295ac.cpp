@@ -19,7 +19,7 @@ struct Struct_ov031_02290c5c_5 {
 	unsigned char isOptionChosen_1_;
 	char unknown_2_[2];
 	void* pLoadedFile_4_;
-	void* unknown_8_;
+	void* pOAMEntry_8_;
 };
 extern Struct_ov031_02290c5c_5 gOptionsPage_ov031_02290c5c;
 
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_022295ac(void) {
 	if (IsBrightnessFadeActive_ov031_0223c054(0)) return;
 	if (!IsButtonBarNotClosing_ov031_02222e54()) return;
 
-	FreeOAMEntry_ov031_0223da58(gOptionsPage_ov031_02290c5c.unknown_8_);
+	FreeOAMEntry_ov031_0223da58(gOptionsPage_ov031_02290c5c.pOAMEntry_8_);
 	FreeCursorSprites_ov031_022238cc();
 	CloseSubScreenMessage_ov031_02223440();
 	FreeLoadedFile_ov031_0223b710(gOptionsPage_ov031_02290c5c.pLoadedFile_4_);

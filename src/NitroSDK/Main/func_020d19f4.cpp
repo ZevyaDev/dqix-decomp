@@ -23,7 +23,7 @@ struct Struct_020d19f4 {
 
 struct Struct_020d19f4_2 {
     unsigned char unknown_0_[0xc0];
-    Struct_020d19f4* volatile unknown_c0_;
+    Struct_020d19f4* volatile pTask_c0_;
     Struct_020d19f4 unknown_c4_;
 };
 
@@ -48,10 +48,10 @@ extern "C" ARM void func_020d19f4(void* arg0) {
         VectorizedMemset(&var1, 0, sizeof(Struct_020d19f4));
         {
             int var2 = DisableIRQInterrupts();
-            while (!var0->unknown_c0_) {
+            while (!var0->pTask_c0_) {
                 BlockCurrentContext(NULL);
             }
-            *(Struct_020d19f4_3*)&var1 = *(Struct_020d19f4_3*)var0->unknown_c0_;
+            *(Struct_020d19f4_3*)&var1 = *(Struct_020d19f4_3*)var0->pTask_c0_;
             SetIRQInterruptState(var2);
         }
 
@@ -70,7 +70,7 @@ extern "C" ARM void func_020d19f4(void* arg0) {
             if (gGBASlotWorkerContext_02112328.unknown_0_ == NULL) {
                 break;
             }
-            var0->unknown_c0_ = NULL;
+            var0->pTask_c0_ = NULL;
             SetIRQInterruptState(var3);
         }
     }

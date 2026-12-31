@@ -23,7 +23,7 @@ struct Struct_020b23a8 {
 
 struct Struct_020b23a8_2 {
     Type_ov002_0215ab60 unknown_0_;
-    Type_ov002_0215ab60 unknown_1_;
+    Type_ov002_0215ab60 y_1_;
 };
 
 static inline Type_020b23a8 inline_020b23a8(const Struct_020b1020* arg0) {
@@ -51,7 +51,7 @@ extern "C" ARM void func_020b23a8(const Struct_020b23a8* arg0, int arg1, int arg
         {
             int var5 = func_020b1d70(arg0->unknown_0_, (struct Struct_020b1d70_2**)var2, arg1, arg2, arg3, var3) + var1;
             arg1 += var5 * arg6.unknown_0_;
-            arg2 += var5 * arg6.unknown_1_;
+            arg2 += var5 * arg6.y_1_;
         }
     }
 

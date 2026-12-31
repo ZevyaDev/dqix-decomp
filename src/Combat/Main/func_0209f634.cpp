@@ -5,7 +5,7 @@ struct Struct_0209f634_4 {
     char unknown_0_[0x12];
     short unknown_12_;
     char unknown_14_[0x10];
-    unsigned char unknown_24_;
+    unsigned char weaponType_24_;
     char unknown_25_[0x1b];
 };
 
@@ -49,7 +49,7 @@ extern "C" ARM void func_0209f634(Struct_0209f634_3* arg0, int arg1, int arg2) {
             if (var3 == NULL) continue;
             int var4 = 0;
             if (var3->unknown_12_ >= 7 && var3->unknown_12_ <= 18) var4 = 1;
-            if (!var4 && var3->unknown_24_ == arg2) {
+            if (!var4 && var3->weaponType_24_ == arg2) {
                 int var5 = arg0->unknown_98_++;
                 memcpy(&arg0->unknown_9c_.unknown_0_[var5], var3, var0);
             }
@@ -65,7 +65,7 @@ extern "C" ARM void func_0209f634(Struct_0209f634_3* arg0, int arg1, int arg2) {
             Struct_0209f634_4* var8 = &var6->unknown_0_[var7];
             int var9 = 0;
             if (var8->unknown_12_ >= 7 && var8->unknown_12_ <= 18) var9 = 1;
-            if (!var9 && var8->unknown_24_ == arg2) {
+            if (!var9 && var8->weaponType_24_ == arg2) {
                 int var10 = arg0->unknown_9c_.unknown_400_;
                 int var11 = var6->unknown_400_;
                 var6->unknown_400_ = var11 + 1;

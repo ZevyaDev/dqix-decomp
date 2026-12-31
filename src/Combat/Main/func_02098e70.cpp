@@ -3,7 +3,7 @@
 struct Struct_02098e70 {
     char unknown_0_[0xc];
     unsigned int unknown_c_0_ : 4;
-    unsigned int unknown_c_4_ : 4;
+    unsigned int suiteNumber_c_4_ : 4;
     char unknown_d_[0xe8 - 0x10];
 };
 
@@ -12,7 +12,7 @@ extern "C" ARM int func_02098e70(struct Struct_02098e70* arg0) {
     int var0 = 0;
     int var1;
     for (var1 = 0; var1 < 30; var1++) {
-        if (arg0[var1].unknown_c_4_ == 9) {
+        if (arg0[var1].suiteNumber_c_4_ == 9) {
             var0++;
         }
     }

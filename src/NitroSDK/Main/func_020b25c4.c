@@ -20,12 +20,12 @@ typedef struct Struct_020b23a8 {
 
 typedef struct Struct_020b23a8_2 {
     signed char unknown_0_;
-    signed char unknown_1_;
+    signed char y_1_;
 } Struct_020b23a8_2;
 
 typedef struct Struct_020b1020_2 {
     int unknown_0_;
-    int unknown_4_;
+    int height_4_;
 } Struct_020b1020_2;
 
 typedef char Type_020b1020;
@@ -59,20 +59,20 @@ ARM void func_020b25c4(const Struct_020b23a8* arg0, int arg1, int arg2, int arg3
         if (arg4 & Enum_020b25c4_16) {
             const int var1 = -(var0.unknown_0_ + 1) / 2;
             arg1 += var1 * arg6.unknown_0_;
-            arg2 += var1 * arg6.unknown_1_;
+            arg2 += var1 * arg6.y_1_;
         } else if (arg4 & Enum_020b25c4_32) {
             const int var2 = -var0.unknown_0_;
             arg1 += var2 * arg6.unknown_0_;
-            arg2 += var2 * arg6.unknown_1_;
+            arg2 += var2 * arg6.y_1_;
         }
 
         if (arg4 & Enum_020b25c4_2) {
-            const int var3 = -(var0.unknown_4_ + 1) / 2;
-            arg1 += var3 * -arg6.unknown_1_;
+            const int var3 = -(var0.height_4_ + 1) / 2;
+            arg1 += var3 * -arg6.y_1_;
             arg2 += var3 * arg6.unknown_0_;
         } else if (arg4 & Enum_020b25c4_4) {
-            const int var4 = -var0.unknown_4_;
-            arg1 += var4 * -arg6.unknown_1_;
+            const int var4 = -var0.height_4_;
+            arg1 += var4 * -arg6.y_1_;
             arg2 += var4 * arg6.unknown_0_;
         }
     }
