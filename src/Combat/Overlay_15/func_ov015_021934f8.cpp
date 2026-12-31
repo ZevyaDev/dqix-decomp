@@ -127,7 +127,7 @@ extern "C" void UpdateMessageWindowGraphics_020439b0(void*, int);
 extern "C" void BuildViewerMenu_ov015_02192700(void*);
 extern "C" void func_02012de4(AllocatorUnion*);
 extern "C" void UpdateInput_02012efc();
-extern "C" void func_020bc028(int);
+extern "C" void StopAllSoundSlots_020bc028(int);
 extern "C" void func_ov015_02190e88(void*);
 extern "C" void func_ov015_02191294(void*);
 extern "C" void func_ov015_02191668(void*);
@@ -307,7 +307,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
             isExiting = 0;
         if (isExiting)
         {
-            func_020bc028(0);
+            StopAllSoundSlots_020bc028(0);
             break;
         }
         if (g_keyManager.TestKeysPressed(8))

@@ -25,7 +25,7 @@ struct Struct_02108d70_4 {
     char unknown_1c_[0x20 - 0x1c];
     int unknown_20_;
 };
-extern struct Struct_02108d70_4 data_02108d70;
+extern struct Struct_02108d70_4 gEventListScriptContext_02108d70;
 
 struct Struct_02071488 {
     char unknown_0_[7];
@@ -39,10 +39,10 @@ struct Struct_02071488 {
 extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg2, struct Struct_02071488* arg3) {
     char var0[0x430];
 
-    data_02108d70.unknown_20_ = (int)arg3;
-    data_02108d70.unknown_18_ = arg2;
-    data_02108d70.unknown_c_ = 0;
-    data_02108d70.unknown_4_ = 0;
+    gEventListScriptContext_02108d70.unknown_20_ = (int)arg3;
+    gEventListScriptContext_02108d70.unknown_18_ = arg2;
+    gEventListScriptContext_02108d70.unknown_c_ = 0;
+    gEventListScriptContext_02108d70.unknown_4_ = 0;
 
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
     ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gEventListScriptOpcodes_020f0b80);
@@ -54,14 +54,14 @@ extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg
     if (arg2 >= 0x5208 && arg2 < 0x9c40) {
         arg3->unknown_7_ = 1;
         if (arg3->doneFlagOffset_46_ >= 0) {
-            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + data_02108d70.unknown_2_;
+            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + gEventListScriptContext_02108d70.unknown_2_;
         }
     } else if (arg2 >= 0x9c40) {
         arg3->isQuestEvent_8_ = 1;
         if (arg3->doneFlagOffset_46_ >= 0) {
-            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + data_02108d70.unknown_6_;
+            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + gEventListScriptContext_02108d70.unknown_6_;
         }
     }
 
-    return data_02108d70.unknown_c_;
+    return gEventListScriptContext_02108d70.unknown_c_;
 }

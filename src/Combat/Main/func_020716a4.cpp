@@ -36,7 +36,7 @@ struct Struct_02108d70_5 {
     char unknown_24_[4];
     int unknown_28_;
 };
-extern struct Struct_02108d70_5 data_02108d70;
+extern struct Struct_02108d70_5 gEventListScriptContext_02108d70;
 
 // USA: func_020716a4
 extern "C" ARM int func_020716a4(struct Struct_0201c1c8* arg0, int arg1) {
@@ -50,7 +50,7 @@ extern "C" ARM int func_020716a4(struct Struct_0201c1c8* arg0, int arg1) {
     GameState* var7;
 
     var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (data_02108d70.unknown_14_ != var0) {
+    if (gEventListScriptContext_02108d70.unknown_14_ != var0) {
         return 1;
     }
 

@@ -17,7 +17,7 @@ struct Struct_ov031_02290e4c {
 };
 
 extern Struct_ov031_02249408 gAccessPointInfoTemplate_ov031_02249408;
-Struct_ov031_02290e4c data_ov031_02290e4c;
+Struct_ov031_02290e4c gDownloadAccessPointRecord_ov031_02290e4c;
 extern "C" int func_ov031_02212274(void* arg0);
 extern "C" void WriteDecimalDigits_ov031_0223fb98(char* outText, unsigned int value);
 extern "C" void Memcpy_ov031_0223fb74(void* destination, const void* source, unsigned int length);
@@ -26,17 +26,17 @@ extern "C" int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed 
 // USA: func_ov031_0223e8d4
 extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
     Struct_ov031_02249408 var0 = gAccessPointInfoTemplate_ov031_02249408;
-    if (func_ov031_02212274(&data_ov031_02290e4c)) {
-        int var1 = data_ov031_02290e4c.unknown_0_;
+    if (func_ov031_02212274(&gDownloadAccessPointRecord_ov031_02290e4c)) {
+        int var1 = gDownloadAccessPointRecord_ov031_02290e4c.unknown_0_;
         if (var1 >= 0 && var1 < 10)
             var0.unknown_0_[1] = var1 + '0';
         else if (var1 >= 10 && var1 < 100)
             WriteDecimalDigits_ov031_0223fb98(var0.unknown_0_, var1);
-        if (data_ov031_02290e4c.unknown_0_ == 4 || data_ov031_02290e4c.unknown_0_ == 8) {
-            var1 = data_ov031_02290e4c.unknown_4_;
+        if (gDownloadAccessPointRecord_ov031_02290e4c.unknown_0_ == 4 || gDownloadAccessPointRecord_ov031_02290e4c.unknown_0_ == 8) {
+            var1 = gDownloadAccessPointRecord_ov031_02290e4c.unknown_4_;
             if (var1 >= 0 && var1 < 10)
                 var0.unknown_3_ = var1 + '0';
-            Memcpy_ov031_0223fb74(var0.unknown_4_, data_ov031_02290e4c.unknown_8_, 9);
+            Memcpy_ov031_0223fb74(var0.unknown_4_, gDownloadAccessPointRecord_ov031_02290e4c.unknown_8_, 9);
         }
         EncodeBase64_ov031_0223e454(arg0, (const signed char*)&var0, sizeof(var0));
         return 1;

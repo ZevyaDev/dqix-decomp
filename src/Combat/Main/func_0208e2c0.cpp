@@ -16,12 +16,12 @@ struct Struct_02108ff4 {
     unsigned char unknown_2_;
     unsigned char unknown_3_;
 };
-extern Struct_02108ff4 data_02108ff4[];
+extern Struct_02108ff4 gFieldItemSpotPresets_02108ff4[];
 
 // USA: func_0208e2c0
 extern "C" ARM int func_0208e2c0(char* arg0) {
     unsigned char* var0 = (unsigned char*)GameState::GetInstance();
-    Struct_02108ff4* var1 = data_02108ff4;
+    Struct_02108ff4* var1 = gFieldItemSpotPresets_02108ff4;
     int var2 = ((Script::Parameter*)((Struct_0201c1c8*)arg0))->ToInt();
     arg0 += 8;
     unsigned char var3 = (unsigned char)var2;

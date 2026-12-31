@@ -13,7 +13,7 @@ struct Struct_ov031_0224e1d0 {
     int unknown_24_;
 };
 
-extern Struct_ov031_0224e1d0 data_ov031_0224e1d0;
+extern Struct_ov031_0224e1d0 gIPStackStartupSettings_ov031_0224e1d0;
 
 // USA: func_ov031_022066b4
 extern "C" ARM int func_ov031_022066b4(int arg0) {
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov031_022066b4(int arg0) {
         int var3 = var0->unknown_2e_;
         if (var3 != 0 && var0->unknown_2c_ != 0) {
             int var4 = var0->unknown_2c_;
-            int var5 = data_ov031_0224e1d0.unknown_24_;
+            int var5 = gIPStackStartupSettings_ov031_0224e1d0.unknown_24_;
             if (var3 > var4) {
                 var3 = var4;
             }
@@ -33,10 +33,10 @@ extern "C" ARM int func_ov031_022066b4(int arg0) {
             }
             var2 = var3 * 2;
         } else {
-            var2 = data_ov031_0224e1d0.unknown_24_ * 2;
+            var2 = gIPStackStartupSettings_ov031_0224e1d0.unknown_24_ * 2;
         }
     } else {
-        var2 = data_ov031_0224e1d0.unknown_24_ * 2;
+        var2 = gIPStackStartupSettings_ov031_0224e1d0.unknown_24_ * 2;
     }
     SetIRQInterruptState(var1);
     if (var2 > 0) {

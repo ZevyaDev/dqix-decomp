@@ -13,14 +13,14 @@ struct Struct_ov031_02290da0_3 {
     unsigned char unknown_14_[0xc];
     void (*unknown_20_)(void*);
 };
-extern struct Struct_ov031_02290da0_3 data_ov031_02290da0;
+extern struct Struct_ov031_02290da0_3 gDownloadCleanupCallback_ov031_02290da0;
 
 // USA: func_ov031_0223e868
 extern "C" ARM void func_ov031_0223e868(void) {
     func_ov031_0223e348();
     func_ov031_0223fa08();
     func_ov031_0223fa5c();
-    data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pToken_8_);
-    data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pURL_10_);
-    data_ov031_02290da0.unknown_0_();
+    gDownloadCleanupCallback_ov031_02290da0.unknown_20_(gDownloadCleanupCallback_ov031_02290da0.pToken_8_);
+    gDownloadCleanupCallback_ov031_02290da0.unknown_20_(gDownloadCleanupCallback_ov031_02290da0.pURL_10_);
+    gDownloadCleanupCallback_ov031_02290da0.unknown_0_();
 }

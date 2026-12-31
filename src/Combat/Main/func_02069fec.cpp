@@ -18,12 +18,12 @@ struct Struct_020e7f84 {
     int (*unknown_4_)(char**, char*);
 };
 
-extern struct Struct_020e7f84 data_020e7f84[];
+extern struct Struct_020e7f84 gTextTagHandlers_020e7f84[];
 
 struct Struct_020e7e74 {
     char* unknown_0_[6];
 };
-extern struct Struct_020e7e74 data_020e7e74;
+extern struct Struct_020e7e74 gSkippedFacilityTags_020e7e74;
 extern char gSoundEffectVolumeTag_020f091b[];
 extern char gJingleTag_020f092a[];
 extern char gSoundEffectTag_020f092f[];
@@ -78,7 +78,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
             if (var7 != 0) {
                 char* var8 = var1 + 1;
                 int var9 = 0;
-                struct Struct_020e7f84* var10 = data_020e7f84;
+                struct Struct_020e7f84* var10 = gTextTagHandlers_020e7f84;
                 while (var10->unknown_0_ != 0 && var10->unknown_4_ != 0) {
                     if (StringStartsWithIgnoreCase_020d85dc(var8, var10->unknown_0_)) {
                         int var11 = func_020d2ff0(var10->unknown_0_);
@@ -93,7 +93,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                 if (var9) continue;
 
                 {
-                    struct Struct_020e7e74 var13 = data_020e7e74;
+                    struct Struct_020e7e74 var13 = gSkippedFacilityTags_020e7e74;
                     char** var14 = var13.unknown_0_;
                     while (*var14 != 0) {
                         if (StringStartsWith_020d857c((signed char*)var1, (signed char*)*var14)) {

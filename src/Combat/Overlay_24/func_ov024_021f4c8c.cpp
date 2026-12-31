@@ -8,13 +8,13 @@ extern "C" int IsReverseCycleOnFewMembers_ov024_021ede2c(int* targetSelector);
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 
-extern unsigned short data_ov024_021febb4;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021febb4;
 
 // USA: func_ov024_021f4c8c
 extern "C" ARM int func_ov024_021f4c8c(int* arg0, int arg1, int arg2, int* arg3, void* arg4) {
 	unsigned short var0[4];
 	unsigned short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021febb4;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021febb4;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

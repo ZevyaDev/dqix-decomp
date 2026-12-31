@@ -43,7 +43,7 @@ extern "C" void SetLocalWirelessLinkError_0202c848(int);
 extern "C" int func_0202d0e0();
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
 extern "C" int func_020c0290(Struct_021016e0*);
-extern "C" int func_0202cddc();
+extern "C" int StartWirelessChannelSearch_0202cddc();
 static inline int inline_0202cefc(Struct_021016e0* arg0) { return arg0->unknown_40_ == 1; }
 
 // USA: func_0202cefc
@@ -89,5 +89,5 @@ finished:
             }
         }
     }
-    if (!func_0202cddc()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
+    if (!StartWirelessChannelSearch_0202cddc()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
 }

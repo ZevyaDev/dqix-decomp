@@ -9,11 +9,11 @@ extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5
 
 struct Struct_ov024_021f5ce4 { int unknown_0_; };
 struct Struct_ov024_021fed9c { short unknown_0_[8]; };
-extern struct Struct_ov024_021fed9c data_ov024_021fed9c;
+extern struct Struct_ov024_021fed9c gInitialEnemyCombatantIndices_ov024_021fed9c;
 
 // USA: func_ov024_021f5ce4
 extern "C" ARM int func_ov024_021f5ce4(struct Struct_ov024_021f5ce4* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-    struct Struct_ov024_021fed9c var0 = data_ov024_021fed9c;
+    struct Struct_ov024_021fed9c var0 = gInitialEnemyCombatantIndices_ov024_021fed9c;
     int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var0.unknown_0_, 8, 1);
     if (var1 <= 0) return 0;
     *arg3 = 0;

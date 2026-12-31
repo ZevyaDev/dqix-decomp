@@ -11,7 +11,7 @@ struct Struct_ov031_02290f8c;
 void UnlockMutex(Mutex*);
 
 struct Struct_021103b0_4 { int unknown_0_; unsigned char* unknown_4_; };
-extern struct Struct_021103b0_4 data_021103b0;
+extern struct Struct_021103b0_4 gStreamPlayerState_021103b0;
 extern int data_02110a28;
 
 struct Struct_020bf484 {
@@ -30,8 +30,8 @@ extern "C" ARM void func_020bf484(int arg0, void* arg1, struct Struct_020bf484* 
     }
 
     LockMutex((Mutex*)&data_02110a28);
-    if (data_021103b0.unknown_4_ != 0) {
-        LockMutex((Mutex*)(data_021103b0.unknown_4_ + 0x4c8));
+    if (gStreamPlayerState_021103b0.unknown_4_ != 0) {
+        LockMutex((Mutex*)(gStreamPlayerState_021103b0.unknown_4_ + 0x4c8));
     }
 
     func_020bf1a0(arg2);
@@ -44,7 +44,7 @@ extern "C" ARM void func_020bf484(int arg0, void* arg1, struct Struct_020bf484* 
     }
 
     UnlockMutex((Mutex*)&data_02110a28);
-    if (data_021103b0.unknown_4_ != 0) {
-        UnlockMutex((Mutex*)(data_021103b0.unknown_4_ + 0x4c8));
+    if (gStreamPlayerState_021103b0.unknown_4_ != 0) {
+        UnlockMutex((Mutex*)(gStreamPlayerState_021103b0.unknown_4_ + 0x4c8));
     }
 }

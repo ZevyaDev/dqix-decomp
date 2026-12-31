@@ -10,7 +10,7 @@ struct Struct_020d4c7c
         unsigned char unknown_1_;
         unsigned char unknown_2_[2];
         unsigned char* unknown_4_;
-    } unknown_4_[16];
+    } elements_4_[16];
 };
 
 struct Struct_020d4c7c_2
@@ -46,10 +46,10 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
     for (var2 = 0; var2 < var0.elementCount_0_; var2++)
     {
         unsigned char var5;
-        var0.unknown_4_[var2].unknown_0_ = var1[0];
-        var0.unknown_4_[var2].unknown_1_ = var1[1];
-        var0.unknown_4_[var2].unknown_4_ = (unsigned char*)&var1[2];
-        var5 = var0.unknown_4_[var2].unknown_1_ + 2;
+        var0.elements_4_[var2].unknown_0_ = var1[0];
+        var0.elements_4_[var2].unknown_1_ = var1[1];
+        var0.elements_4_[var2].unknown_4_ = (unsigned char*)&var1[2];
+        var5 = var0.elements_4_[var2].unknown_1_ + 2;
         var3 += var5;
         if (var3 > var4)
         {

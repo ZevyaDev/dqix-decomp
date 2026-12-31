@@ -13,7 +13,7 @@ extern "C" void func_ov031_02213204(int arg0, void* arg1);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_02233d84(void* arg0);
 
-extern unsigned char data_ov031_022491d8[0xc];
+extern unsigned char gInitialConnectionTestSettings_ov031_022491d8[0xc];
 
 struct Struct_ov031_02290cd0_2 {
 	unsigned char unknown_0_;
@@ -26,7 +26,7 @@ extern Struct_ov031_02290cd0_2 gConnectionTestPage_ov031_02290cd0;
 extern "C" ARM void func_ov031_02233b34(void) {
 	unsigned char* var0 = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
 	unsigned char var1[0xc];
-	func_020ca408(data_ov031_022491d8, var1, 0xc);
+	func_020ca408(gInitialConnectionTestSettings_ov031_022491d8, var1, 0xc);
 
 	int var2;
 	GetWifiSetupPageArguments_ov031_02227520(0, &var2);

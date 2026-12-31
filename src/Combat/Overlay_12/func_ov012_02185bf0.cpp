@@ -18,7 +18,7 @@ typedef void (Struct_ov012_02185bf0::*Type_ov012_02185bf0)(void* dest, int alt);
 extern Type_ov012_02185bf0 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov012_0218b088 { Type_ov012_02185bf0 textBuilders_0_[16]; };
-extern struct Struct_ov012_0218b088 data_ov012_0218b088;
+extern struct Struct_ov012_0218b088 gProfileWindowTextMethods_ov012_0218b088;
 
 // USA: RebuildProfileWindowText_ov012_02185bf0
 extern "C" ARM void RebuildProfileWindowText_ov012_02185bf0(char* profileMenu, int windowId, int hasCursorMark) {
@@ -34,7 +34,7 @@ extern "C" ARM void RebuildProfileWindowText_ov012_02185bf0(char* profileMenu, i
     void* textBuffer = *(void**)(profileMenu + 0x1000 + Enum_ov012_02185bf0_884);
     memset(textBuffer, 0, Enum_ov012_02185bf0_2400);
 
-    struct Struct_ov012_0218b088 builderTable = data_ov012_0218b088;
+    struct Struct_ov012_0218b088 builderTable = gProfileWindowTextMethods_ov012_0218b088;
     Type_ov012_02185bf0 nullBuilder = gNullMemberFunctionPointer_020e6d5c;
     builderTable.textBuilders_0_[0] = nullBuilder;
     builderTable.textBuilders_0_[15] = nullBuilder;

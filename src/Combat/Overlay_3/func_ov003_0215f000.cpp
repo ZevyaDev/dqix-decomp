@@ -37,7 +37,7 @@ struct Struct_ov003_0215e930;
 extern "C" struct Struct_ov003_0215e930* func_ov003_0215e8f4(struct Struct_ov003_0215e8f4* arg0);
 extern "C" int func_ov003_0215e930(struct Struct_ov003_0215e930* arg0, short arg1, signed char* arg2, signed char* arg3);
 extern "C" void func_ov003_0215e9ec(struct Struct_ov003_0215e8f4* arg0, int arg1, int arg2);
-extern "C" int func_ov003_0215ef54(struct Struct_ov003_0215e8f4* arg0);
+extern "C" int PressSelectedKeyboardKey_ov003_0215ef54(struct Struct_ov003_0215e8f4* keyboard);
 extern "C" int func_ov003_0215eeb8(struct Struct_ov003_0215e8f4* arg0);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 
@@ -137,7 +137,7 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
         unsigned char isBButtonDeleteEnabled = keyboard->isBButtonDeleteEnabled_23_;
         if (g_keyManager.TestKeysPressed(1)
             || (isLButtonEnabled && g_keyManager.TestKeysPressed(0x200))) {
-            keyboardEvent = func_ov003_0215ef54(keyboard);
+            keyboardEvent = PressSelectedKeyboardKey_ov003_0215ef54(keyboard);
         } else if (isBButtonDeleteEnabled && g_keyManager.TestKeysPressed(2)) {
             keyboardEvent = func_ov003_0215eeb8(keyboard);
         } else {
@@ -168,7 +168,7 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
         found:
             if (touchedKey != 0) {
                 keyboard->pSelectedKey_0_ = touchedKey;
-                keyboardEvent = func_ov003_0215ef54(keyboard);
+                keyboardEvent = PressSelectedKeyboardKey_ov003_0215ef54(keyboard);
             }
         }
     }

@@ -3,7 +3,7 @@
 	.global func_ov016_021909cc
 	.global data_ov016_02191d78
 	.global data_ov016_02193e78
-	.global data_ov016_02195f78
+	.global gMovieFrameDecodeCode_ov016_02195f78
 	.global func_ov016_0219c514
 	.global data_ov016_0219ca60
 	.global data_ov016_0219cbe0
@@ -1385,7 +1385,7 @@ data_ov016_02193e78:
 	.word 0x01010101, 0x01010101, 0x01010101, 0x01010101
 	.word 0x01010101, 0x01010101, 0x01010101, 0x01010101
 
-data_ov016_02195f78:
+gMovieFrameDecodeCode_ov016_02195f78:
 	.word 0xea0005ba, 0x00000100, 0x0000009e, 0x000049e8
 	.word 0x00004a94, 0x00004c20, 0x00004d60, 0x00004f74
 	.word 0x000050b4, 0x000052b8, 0x000053e8, 0x00004a04

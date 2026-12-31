@@ -13,7 +13,7 @@ extern "C" void func_ov027_021dd3cc(void* arg0);
 extern "C" void func_ov027_021dd330(void* arg0, unsigned int arg1);
 
 extern unsigned char* gMultibootParent_ov027_021e33ec;
-extern unsigned char data_ov027_021dd924;
+extern unsigned char gNextMultibootFileNumber_ov027_021dd924;
 
 // USA: RegisterMultibootFile_ov027_021da38c
 extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* segmentBuffer) {
@@ -67,7 +67,7 @@ extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* se
 
     func_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset));
 
-    unsigned char fileNumber = data_ov027_021dd924;
+    unsigned char fileNumber = gNextMultibootFileNumber_ov027_021dd924;
     unsigned char nextFileNumber = fileNumber + 1;
     char* segmentCache = (char*)segmentBuffer + 0x1e8;
     char* romAreaOffsets = (char*)segmentBuffer + 0x258;
@@ -77,7 +77,7 @@ extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* se
     *(void**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd44) = segmentBuffer;
     *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd54) = segmentCache;
     *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd58) = romAreaOffsets;
-    data_ov027_021dd924 = nextFileNumber;
+    gNextMultibootFileNumber_ov027_021dd924 = nextFileNumber;
 
     char* slotSegmentCache = *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd54);
     if (*(int*)(slotSegmentCache + 0x6c) != 0) {

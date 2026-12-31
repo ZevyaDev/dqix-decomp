@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern int gExistingExceptionHandler_02111588[3];
-extern char data_021115b4;
+extern char gExceptionProcessorContext_021115b4;
 extern int data_0211158c;
 extern int data_02111590;
 extern "C" void func_020c89f8();
@@ -22,7 +22,7 @@ extern "C" ARM void func_020c8bd4()
             mov sp, r0
             stmdb sp!, {r1, r2}
             bl func_020c89f8
-            ldr r0, =data_021115b4
+            ldr r0, =gExceptionProcessorContext_021115b4
             ldr r1, =data_0211158c
             ldr r1, [r1]
             ldr r12, =data_02111590

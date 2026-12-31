@@ -4,7 +4,7 @@
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 
 struct Struct_ov023_021fd72c { int dayCounts_0_[12]; };
-extern struct Struct_ov023_021fd72c data_ov023_021fd72c;
+extern struct Struct_ov023_021fd72c gMonthDayCounts_ov023_021fd72c;
 
 // USA: UpdateBirthDateArrowFlags_ov023_021e61f4
 extern "C" ARM void UpdateBirthDateArrowFlags_ov023_021e61f4(void* profileMenu) {
@@ -13,7 +13,7 @@ extern "C" ARM void UpdateBirthDateArrowFlags_ov023_021e61f4(void* profileMenu) 
 #else
  enum {Enum_ov023_021e61f4_5035=0x13ab, Enum_ov023_021e61f4_5116=0x13fc, Enum_ov023_021e61f4_5118=0x13fe, Enum_ov023_021e61f4_5119=0x13ff};
 #endif
-    struct Struct_ov023_021fd72c monthDayCounts = data_ov023_021fd72c;
+    struct Struct_ov023_021fd72c monthDayCounts = gMonthDayCounts_ov023_021fd72c;
     char* profileMenuBytes = (char*)profileMenu;
     *(unsigned char*)(profileMenuBytes + Enum_ov023_021e61f4_5035) = 0;
 

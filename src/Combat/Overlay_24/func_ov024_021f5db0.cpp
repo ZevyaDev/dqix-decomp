@@ -7,7 +7,7 @@ extern "C" int CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(int battle, 
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
 struct Struct_ov024_021fee1c { unsigned short unknown_0_[8]; };
-extern struct Struct_ov024_021fee1c data_ov024_021fee1c;
+extern struct Struct_ov024_021fee1c gInitialEnemyGroupCombatantIndices_ov024_021fee1c;
 
 struct Struct_ov024_021f5db0 {
 	int unknown_0_;
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov024_021f5db0(int* arg0, int arg1, int arg2, int* arg3,
 	if (var1 >= 3) return 0;
 
 	struct Struct_ov024_021f5db0 var2;
-	var2.unknown_4_ = data_ov024_021fee1c;
+	var2.unknown_4_ = gInitialEnemyGroupCombatantIndices_ov024_021fee1c;
 	var2.unknown_0_ = 1;
 
 	int var3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(*arg0, var2.unknown_4_.unknown_0_, 8, var1 & 0xff);

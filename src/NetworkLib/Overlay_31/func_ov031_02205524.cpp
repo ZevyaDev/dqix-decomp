@@ -47,7 +47,7 @@ struct Struct_ov031_02205524 {
     unsigned short unknown_8_, unknown_a_, unknown_c_, unknown_e_;
     Struct_ov031_022054fc unknown_10_, unknown_14_;
 };
-extern Struct_ov031_02205524_3* data_ov031_0224e1cc;
+extern Struct_ov031_02205524_3* gSharedSendSocket_ov031_0224e1cc;
 extern "C" int func_ov031_02205648(int, void*, Struct_ov031_022054fc*);
 extern "C" int func_ov031_02205620(int, Struct_ov031_02205620*, int);
 
@@ -77,6 +77,6 @@ extern "C" ARM int func_ov031_02205524(Struct_ov031_02205524_3* arg0, Struct_ov0
         var0 = func_ov031_02205620(var0, &var2->unknown_f8_, arg1->unknown_c_);
         var2->unknown_108_ = 0;
         var2->unknown_104_ = 0;
-    } else arg0->unknown_68_ = data_ov031_0224e1cc->unknown_68_;
+    } else arg0->unknown_68_ = gSharedSendSocket_ov031_0224e1cc->unknown_68_;
     return var0;
 }

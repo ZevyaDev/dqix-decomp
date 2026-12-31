@@ -165,7 +165,7 @@ extern "C" void func_ov023_021dad78(void* arg0);
 extern "C" void InitSelectionFrame_ov005_021536e0(void* frame);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" unsigned char func_ov005_0215a948(void* arg0, int arg1);
-extern "C" unsigned char func_ov005_0215a918(void* arg0, int arg1);
+extern "C" unsigned char GetEquipMenuSlot_ov005_0215a918(void* equipMenuUI, int row);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
@@ -295,7 +295,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     int var14 = var12->unknown_4e8_;
     for (int var15 = 0; var15 < 8; var15++) {
         unsigned char var16 = func_ov005_0215a948(arg0, var15);
-        int var17 = func_ov005_0215a918(arg0, var15);
+        int var17 = GetEquipMenuSlot_ov005_0215a918(arg0, var15);
         int var18 = CountUsedEquipmentBagSlots_0207c638(var7 + 0x1d4, var16);
         short var19[4];
         __clear(var19, sizeof(var19));

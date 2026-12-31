@@ -31,7 +31,7 @@ struct Struct_ov031_022496c4 {
 	unsigned short consumeThreshold_4_;
 	char unknown_6_[0x12];
 };
-extern Struct_ov031_022496c4 data_ov031_022496c4;
+extern Struct_ov031_022496c4 gConnectionSocketSettings_ov031_022496c4;
 extern int gLocalIPAddress_ov031_0224c9d0;
 
 struct Struct_ov031_02204e38_2 {
@@ -90,8 +90,8 @@ extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
 
 	packetSizeLimit = stackConfig->packetSizeLimit_30_ != 0 ? stackConfig->packetSizeLimit_30_ : 0x240;
 	receiveBufferSize = stackConfig->receiveBufferSize_34_ != 0 ? stackConfig->receiveBufferSize_34_ : 0x10c0;
-	data_ov031_022496c4.receiveBufferSize_2_ = receiveBufferSize;
-	data_ov031_022496c4.consumeThreshold_4_ = receiveBufferSize / 2;
+	gConnectionSocketSettings_ov031_022496c4.receiveBufferSize_2_ = receiveBufferSize;
+	gConnectionSocketSettings_ov031_022496c4.consumeThreshold_4_ = receiveBufferSize / 2;
 	stackSettings->segmentSizeLimit_24_ = packetSizeLimit - 0x28;
 	gLocalIPAddress_ov031_0224c9d0 = 0;
 

@@ -4,17 +4,17 @@
 
 struct Struct_02013fb4;
 extern "C" int gZoneNPCScriptContext_02108ce0;
-extern Script::OpcodeLookupEntry data_020f05f8[];
+extern Script::OpcodeLookupEntry gZoneNPCScriptOpcodes_020f05f8[];
 
-// USA: func_02064e2c
-extern "C" ARM int func_02064e2c(int arg0, int arg1, int arg2, Struct_02013fb4* arg3, int arg4) {
-    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 8)) = arg0;
-    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 4)) = arg1;
-    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 0)) = arg2;
-    Script var0;
-    var0.Initialize();
-    var0.SetOpcodeLookup(data_020f05f8);
-    var0.Load(arg3, arg4);
-    var0.Execute();
+// USA: RunZoneNPCScript_02064e2c
+extern "C" ARM int RunZoneNPCScript_02064e2c(int npcDataList, int placementList, int allocator, Struct_02013fb4* fileData, int fileSize) {
+    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 8)) = npcDataList;
+    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 4)) = placementList;
+    *((int*)((char*)&gZoneNPCScriptContext_02108ce0 + 0)) = allocator;
+    Script script;
+    script.Initialize();
+    script.SetOpcodeLookup(gZoneNPCScriptOpcodes_020f05f8);
+    script.Load(fileData, fileSize);
+    script.Execute();
     return 1;
 }

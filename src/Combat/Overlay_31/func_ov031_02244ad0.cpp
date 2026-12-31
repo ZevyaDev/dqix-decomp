@@ -112,7 +112,7 @@ extern int data_ov031_0224e1c8;
 extern "C" int GetAccessPointConnectionState_ov031_0220d540();
 extern "C" void func_ov031_02245858(int, unsigned char);
 extern "C" void func_ov031_0224586c(int);
-extern "C" void func_ov031_0224587c(Struct_ov031_022495d4*);
+extern "C" void StartWirelessConnectContext_ov031_0224587c(Struct_ov031_022495d4*);
 unsigned long long GetCurrentTimestamp();
 extern "C" int func_ov031_0220f368(unsigned char*, unsigned char*);
 extern "C" void SetFoundAccessPointListLocked_ov031_0220eb88(int);
@@ -148,7 +148,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
                 Struct_ov031_022495d4 wirelessSettings = data_ov031_022495d4;
                 memcpy(&data_ov031_02291ea8, &wirelessSettings, sizeof(wirelessSettings));
                 func_ov031_0224586c(1);
-                func_ov031_0224587c(&data_ov031_02291ea8);
+                StartWirelessConnectContext_ov031_0224587c(&data_ov031_02291ea8);
                 if (connectOptionsOwner->connectOptions_7d1c_.hasCustomTimeout_0_4_)
                     wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)connectOptionsOwner->connectOptions_7d1c_.timeoutSeconds_2_) >> 6);
                 else wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;
@@ -325,7 +325,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
                 Struct_ov031_022495d4 wirelessSettings = data_ov031_022495d4;
                 memcpy(&data_ov031_02291ea8, &wirelessSettings, sizeof(wirelessSettings));
                 func_ov031_0224586c(1);
-                func_ov031_0224587c(&data_ov031_02291ea8);
+                StartWirelessConnectContext_ov031_0224587c(&data_ov031_02291ea8);
                 if (connectOptionsOwner->connectOptions_7ff0_.hasCustomTimeout_0_4_)
                     wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)connectOptionsOwner->connectOptions_7ff0_.timeoutSeconds_2_) >> 6);
                 else wirelessSession->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;

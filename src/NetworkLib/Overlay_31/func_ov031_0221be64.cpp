@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern unsigned char gUserIdScrambleByteOrder_ov031_022460c4[];
-extern unsigned char data_ov031_022460cc[];
+extern unsigned char gUserIdScrambleNibbleTable_ov031_022460cc[];
 
 // USA: MakeFallbackUserId_ov031_0221be64
 extern "C" ARM unsigned long long MakeFallbackUserId_ov031_0221be64(unsigned int variationNumber, unsigned int macAddressLowBytes, unsigned int isOtherMACPrefix, unsigned int arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM unsigned long long MakeFallbackUserId_ov031_0221be64(unsigned int
 	substitutedByte = userIdBits.unknown1_0_;
 	substitutionCount = 0;
 	do {
-		*substitutedByte = (data_ov031_022460cc[(*substitutedByte >> 4) & 0xf] << 4) | data_ov031_022460cc[*substitutedByte & 0xf];
+		*substitutedByte = (gUserIdScrambleNibbleTable_ov031_022460cc[(*substitutedByte >> 4) & 0xf] << 4) | gUserIdScrambleNibbleTable_ov031_022460cc[*substitutedByte & 0xf];
 		substitutedByte++;
 		substitutionCount++;
 	} while (substitutionCount < 5);

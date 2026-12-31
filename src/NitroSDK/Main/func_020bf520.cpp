@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 
 struct Struct_020bf520 {
     char unknown_0_[0x11c];
@@ -29,8 +29,8 @@ struct Struct_02110560 {
 struct Struct_021103b0_5 { int unknown_0_; Struct_02110560* unknown_4_; };
 
 extern SignedAllocatorList data_02110a40;
-extern Struct_02110560 data_02110560;
-extern Struct_021103b0_5 data_021103b0;
+extern Struct_02110560 gStreamWorker_02110560;
+extern Struct_021103b0_5 gStreamPlayerState_021103b0;
 
 extern "C" SignedAllocatorHeader* func_020bf418(void);
 extern "C" void func_020bf458(SignedAllocatorHeader* arg0);
@@ -68,9 +68,9 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
     }
     var1->unknown_2c_ = arg3;
 
-    var2 = &data_02110560;
-    if (arg0 == 0 && data_021103b0.unknown_4_)
-        var2 = data_021103b0.unknown_4_;
+    var2 = &gStreamWorker_02110560;
+    if (arg0 == 0 && gStreamPlayerState_021103b0.unknown_4_)
+        var2 = gStreamPlayerState_021103b0.unknown_4_;
 
     var0->unknown_11c_++;
     var2->unknown_4e0_.InsertAtEnd((SignedAllocatorHeader*)var1);

@@ -23,7 +23,7 @@ struct Struct_ov031_0224e234_3 {
     int packetSizeLimit_70_, receiveBufferSize_74_;
 };
 extern Struct_ov031_0224e234_3 gResolvedHostAddress_ov031_0224e234;
-extern char data_ov031_0224e274;
+extern char gIPStackConfigStorage_ov031_0224e274;
 extern "C" void* func_ov031_022075f4(unsigned int);
 extern "C" void func_ov031_02207620(void*);
 extern "C" void func_ov031_02204dbc(void*);
@@ -42,5 +42,5 @@ extern "C" ARM void StartIPStack_ov031_0220764c(Struct_ov031_0220764c* startupSe
     gResolvedHostAddress_ov031_0224e234.socketCommandCount_60_ = 0x40;
     gResolvedHostAddress_ov031_0224e234.packetSizeLimit_70_ = startupSettings->packetSizeLimit_2c_;
     gResolvedHostAddress_ov031_0224e234.receiveBufferSize_74_ = startupSettings->receiveBufferSize_30_;
-    func_ov031_02204dbc(&data_ov031_0224e274);
+    func_ov031_02204dbc(&gIPStackConfigStorage_ov031_0224e274);
 }

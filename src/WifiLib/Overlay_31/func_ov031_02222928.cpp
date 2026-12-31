@@ -58,7 +58,7 @@ int gSimpleStartState_ov031_0224f670;
 void (*gSimpleStartWirelessCallback_ov031_0224f6f0)(int, int);
 
 extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
-extern ProcessorContext data_ov031_0224f71c;
+extern ProcessorContext gSimpleStartWorkerContext_ov031_0224f71c;
 extern Struct_ov031_0224f7dc gSimpleStartResult_ov031_0224f7dc;
 
 extern "C" {
@@ -97,7 +97,7 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
         data_ov031_0224f6e8 = -9;
         return -9;
     }
-    PopulateContext(&data_ov031_0224f71c, (unsigned int)func_ov031_02220ed4, 0,
+    PopulateContext(&gSimpleStartWorkerContext_ov031_0224f71c, (unsigned int)func_ov031_02220ed4, 0,
                     (unsigned int)data_ov031_0224f6a0 + (gSimpleStartParameters_ov031_0224b114.unknown_8_ & ~7),
                     gSimpleStartParameters_ov031_0224b114.unknown_8_, arg0);
     data_ov031_0224f6a8 = 1;
@@ -105,7 +105,7 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
     data_ov031_0224f680 = 0;
     __builtin__clear(&gSimpleStartResult_ov031_0224f7dc, sizeof(gSimpleStartResult_ov031_0224f7dc));
     ReportSimpleStartStatus_ov031_02222af0();
-    MarkContextReadyAndSwitch(&data_ov031_0224f71c);
+    MarkContextReadyAndSwitch(&gSimpleStartWorkerContext_ov031_0224f71c);
     data_ov031_0224f6d4 = 1;
     return 1;
 }

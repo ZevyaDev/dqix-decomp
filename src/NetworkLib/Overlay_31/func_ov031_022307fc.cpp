@@ -21,18 +21,18 @@ struct Struct_ov031_02290ca0_20 {
 extern const Struct_ov031_02248f78 gConnectionSettingsItemCursorIndices_ov031_02248f78;
 extern const Struct_ov031_02249002 gConnectionSettingsCursorPositions_ov031_02249002[];
 extern Struct_ov031_02290ca0_20 gConnectionSettingsPage_ov031_02290ca0;
-extern "C" void func_ov031_02223720(int, int, int, int);
+extern "C" void ShowPairedCursor_ov031_02223720(int, int, int, int);
 
 // USA: ShowConnectionSettingsCursor_ov031_022307fc
 extern "C" ARM void ShowConnectionSettingsCursor_ov031_022307fc(void) {
     Struct_ov031_02248f78 itemCursorIndices = gConnectionSettingsItemCursorIndices_ov031_02248f78;
     int cursorIndex = itemCursorIndices.cursorIndices_0_[gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_];
     if (cursorIndex >= 3) {
-        func_ov031_02223720(3, gConnectionSettingsCursorPositions_ov031_02249002[cursorIndex].left_0_,
+        ShowPairedCursor_ov031_02223720(3, gConnectionSettingsCursorPositions_ov031_02249002[cursorIndex].left_0_,
             gConnectionSettingsCursorPositions_ov031_02249002[cursorIndex].right_4_, gConnectionSettingsCursorPositions_ov031_02249002[cursorIndex].top_2_);
         return;
     }
     Struct_ov031_02249002 cursorPosition = gConnectionSettingsCursorPositions_ov031_02249002[cursorIndex];
     cursorPosition.top_2_ += gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_ * 29;
-    func_ov031_02223720(1, cursorPosition.left_0_, cursorPosition.right_4_, cursorPosition.top_2_);
+    ShowPairedCursor_ov031_02223720(1, cursorPosition.left_0_, cursorPosition.right_4_, cursorPosition.top_2_);
 }

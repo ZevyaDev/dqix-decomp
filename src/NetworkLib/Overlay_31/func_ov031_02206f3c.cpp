@@ -5,7 +5,7 @@ extern void SleepCurrentContext(unsigned int milliseconds);
 
 extern int gLocalIPAddress_ov031_0224c9d0;
 extern int data_ov031_0224e1c8;
-extern int data_ov031_0224e1c4;
+extern int gRequestedIPAddress_ov031_0224e1c4;
 
 // USA: PollLocalIPAddress_ov031_02206f3c
 extern "C" ARM int PollLocalIPAddress_ov031_02206f3c(void) {
@@ -17,8 +17,8 @@ extern "C" ARM int PollLocalIPAddress_ov031_02206f3c(void) {
 			}
 		}
 	} else {
-		if (data_ov031_0224e1c4 == 0) {
-			data_ov031_0224e1c4 = localIPAddress;
+		if (gRequestedIPAddress_ov031_0224e1c4 == 0) {
+			gRequestedIPAddress_ov031_0224e1c4 = localIPAddress;
 		}
 	}
 	return gLocalIPAddress_ov031_0224c9d0;

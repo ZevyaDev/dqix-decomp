@@ -10,7 +10,7 @@ extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void OpenConnectionSettingsPage_ov031_0222ea24(void);
-extern "C" void func_ov031_02228024(void);
+extern "C" void OpenWifiSetupMenuPage_ov031_02228024(void);
 
 // USA: func_ov031_02233fac
 extern "C" ARM void func_ov031_02233fac(void) {
@@ -29,5 +29,5 @@ extern "C" ARM void func_ov031_02233fac(void) {
         SetWifiSetupFrameHandler_ov031_022274c0((int)OpenConnectionSettingsPage_ov031_0222ea24);
         return;
     }
-    SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228024);
+    SetWifiSetupFrameHandler_ov031_022274c0((int)OpenWifiSetupMenuPage_ov031_02228024);
 }

@@ -33,7 +33,7 @@ struct Struct_020e6fa8 { Struct_02014d80_5 entries_0_[5]; };
 #endif
 extern const Struct_020e6fa8 data_020e6fa8;
 extern "C" const char* func_0201f368(Struct_0201f368*, int);
-extern "C" void func_020e2fc0(Nitro3DRenderCommandHandler*);
+extern "C" void ApplyUprightBillboardMatrix_020e2fc0(Nitro3DRenderCommandHandler*);
 
 // USA: LoadBMDJModel_02014d80
 extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct_02012ff0* slot, Struct_02014a24* record) {
@@ -69,7 +69,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
                 zone->texturePaletteMemory_ += Nitro3D_GetTextureBlock4Length((const Nitro3DTextureSet*)(textureSet));
             }
             Nitro3DRenderContext* renderContext = modelSlot->pModel_4_->unknown_flags_a8_0_ ? &modelSlot->pModel_4_->renderContext_ : 0;
-            if (renderContext) Nitro3D_SetRenderHook(renderContext, func_020e2fc0, 0, 8, 1);
+            if (renderContext) Nitro3D_SetRenderHook(renderContext, ApplyUprightBillboardMatrix_020e2fc0, 0, 8, 1);
             if (!(modelRecord->flags_2_ & 0x20) && isOutsideEvent) lightingManager->ModelTransformTintBrightnessContrast(modelSlot->pModel_4_->rawInternalModel_);
             for (Zone3D::Model3DListNode* modelNode = zone->firstModel_418_; modelNode; modelNode = modelNode->pNext_) {
                 modelSlot->pModel_4_->ApplyTexturesFromModel(&modelNode->model_);

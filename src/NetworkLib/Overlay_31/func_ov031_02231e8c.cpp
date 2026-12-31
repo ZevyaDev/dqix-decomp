@@ -9,7 +9,7 @@ extern "C" void HideScreenLayers_ov031_0223cbbc(int isSubScreen, int layerMask);
 extern "C" int EndSimpleStart_ov031_02227ba4(void);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
-extern "C" void func_ov031_02233248(void);
+extern "C" void OpenSetupMethodPage_ov031_02233248(void);
 extern "C" void func_ov031_02231140(void);
 
 extern unsigned char gIsSimpleStartReady_ov031_02290cb8;
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_02231e8c(void) {
 	if (gIsSimpleStartReady_ov031_02290cb8 == 0) {
 		EndSimpleStart_ov031_02227ba4();
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 1);
-		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
+		SetWifiSetupFrameHandler_ov031_022274c0((int)OpenSetupMethodPage_ov031_02233248);
 		return;
 	}
 	SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);

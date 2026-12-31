@@ -3,7 +3,7 @@
 struct Struct_020de5b0_3 { unsigned int equipDataAddress_0_; char unknown_4_[0x20 - 0x4]; };
 struct Struct_020de5b0 { unsigned short unknown_0_; char unknown_2_[0xc - 0x2]; struct Struct_020de5b0_3* pEntries_c_; };
 struct Struct_020de5b0_2;
-extern "C" int func_020de5fc(struct Struct_020de5b0_2* arg0);
+extern "C" int OverrideItemActionIds_020de5fc(struct Struct_020de5b0_2* itemTable);
 
 // USA: PrepareLoadedItemTable_020de5b0
 extern "C" ARM int PrepareLoadedItemTable_020de5b0(struct Struct_020de5b0* itemTable) {
@@ -17,6 +17,6 @@ extern "C" ARM int PrepareLoadedItemTable_020de5b0(struct Struct_020de5b0* itemT
         if (equipDataIndex != -1) equipDataAddress = (unsigned int)(equipRecords + equipDataIndex);
         item->equipDataAddress_0_ = equipDataAddress;
     }
-    func_020de5fc((struct Struct_020de5b0_2*)itemTable);
+    OverrideItemActionIds_020de5fc((struct Struct_020de5b0_2*)itemTable);
     return 1;
 }

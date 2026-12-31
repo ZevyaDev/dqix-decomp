@@ -16,7 +16,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021d689c { int unknown_0_; int unknown_4_; };
 struct Struct_ov017_021d6758 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern Struct_ov017_021d689c data_ov017_021d689c[];
+extern Struct_ov017_021d689c gLayoutAllocatorSizes_ov017_021d689c[];
 extern Struct_ov017_021d689c data_ov017_021d68a0[];
 extern Struct_ov017_021d6758 gLayoutTextureArenaSizes_ov017_021d6758[];
 extern Struct_ov017_021d6758 data_ov017_021d6760[];
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov017_021a09c8(char* arg0) {
     int var0;
     for (int var1 = 0; (var0 = data_ov017_021d68a0[var1].unknown_0_) != 0; var1++) {
         void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0);
-        int var3 = data_ov017_021d689c[var1].unknown_0_;
+        int var3 = gLayoutAllocatorSizes_ov017_021d689c[var1].unknown_0_;
         ((SafeAllocator*)((arg0 + 0x38) + var3 * 0x14))->CreateTypeA(var2, var0);
     }
 

@@ -25,7 +25,7 @@ struct TextWindow_0205cf78_2;
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
 struct Struct_ov017_021999fc;
-extern "C" void func_ov017_0219a388(Struct_ov017_021999fc* arg0);
+extern "C" void OpenPartyTrickWindows_ov017_0219a388(Struct_ov017_021999fc* gameResources);
 
 struct Struct_ov017_021d643c {
     unsigned char unknown_0_[2];
@@ -181,7 +181,7 @@ extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* 
             BG2CNT = BG2CNT & ~3;
             BG3CNT = (BG3CNT & ~3) | 3;
             DISPCNT = (DISPCNT & ~0x1f00) | 0x1700;
-            func_ov017_0219a388(gameResources);
+            OpenPartyTrickWindows_ov017_0219a388(gameResources);
             gameResources->gestureMenuLoadStep_4078_++;
         }
     }

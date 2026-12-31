@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern short data_020e8a24[8];
+extern short gEquipmentBagCapacities_020e8a24[8];
 
 struct Struct_0207c258 {
     char unknown_0_[0xbd0];
@@ -34,7 +34,7 @@ extern "C" ARM void func_0207c258(struct Struct_0207c258* arg0) {
     arg0->unknown_bf0_[7] = (unsigned char*)(var2 + 0xb90);
 
     for (var0 = 0; var0 < 8; var0++) {
-        arg0->unknown_c10_[var0] = data_020e8a24[var0];
+        arg0->unknown_c10_[var0] = gEquipmentBagCapacities_020e8a24[var0];
         arg0->unknown_c20_[var0] = (unsigned char)var0;
     }
 

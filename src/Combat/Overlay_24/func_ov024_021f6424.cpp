@@ -7,13 +7,13 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned 
 extern "C" int IsReverseCycleOnFewMembers_ov024_021ede2c(int* targetSelector);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
-extern unsigned short data_ov024_021feb04;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feb04;
 
 // USA: func_ov024_021f6424
 extern "C" ARM int func_ov024_021f6424(int* arg0, int arg1, int arg2, int* arg3, void* arg4) {
 	unsigned short var0[4];
 	unsigned short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021feb04;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feb04;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

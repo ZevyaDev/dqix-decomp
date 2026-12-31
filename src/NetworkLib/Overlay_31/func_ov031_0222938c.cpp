@@ -2,7 +2,7 @@
 
 struct TouchRect_ov031_02248d8e { unsigned short left_0_, top_2_, right_4_, bottom_6_; };
 struct Struct_ov031_02248e12 { unsigned short unknown_0_; unsigned short unknown_2_[3]; };
-extern TouchRect_ov031_02248d8e data_ov031_02248dfa[3];
+extern TouchRect_ov031_02248d8e gOptionsTouchRects_ov031_02248dfa[3];
 extern Struct_ov031_02248e12 gOptionsCursorPositions_ov031_02248e12[];
 extern Struct_ov031_02248e12 data_ov031_02248e16[];
 extern Struct_ov031_02248e12 data_ov031_02248e14[];
@@ -18,7 +18,7 @@ extern "C" void ShowCornerCursor_ov031_022237dc(int, int, int, int);
 // USA: func_ov031_0222938c
 extern "C" ARM void func_ov031_0222938c() {
     unsigned int var0 = 0;
-    TouchRect_ov031_02248d8e* var1 = data_ov031_02248dfa;
+    TouchRect_ov031_02248d8e* var1 = gOptionsTouchRects_ov031_02248dfa;
     do {
         if (IsTouchPressInRect_ov031_0223d49c(var1)) {
             SetButtonBarChoice_ov031_02222e20(1);

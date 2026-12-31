@@ -27,7 +27,7 @@ struct Struct_ov031_0224e688 {
 };
 
 extern char gHTTPDateTemplate_ov031_0224a224[];
-extern const char* data_ov031_0224a1f4[12];
+extern const char* gMonthNames_ov031_0224a1f4[12];
 extern Struct_ov031_0224e688 data_ov031_0224e688;
 extern int gErrorNumber_020f3390;
 
@@ -70,7 +70,7 @@ extern "C" ARM int SyncServerTimeFromHTTPDate_ov031_0221a218(const char* dateTex
     date.month_4_ = 13;
     i = 0;
     do {
-        if (strcmp(data_ov031_0224a1f4[i], &dateTextCopy[8]) == 0) {
+        if (strcmp(gMonthNames_ov031_0224a1f4[i], &dateTextCopy[8]) == 0) {
             date.month_4_ = i + 1;
             break;
         }

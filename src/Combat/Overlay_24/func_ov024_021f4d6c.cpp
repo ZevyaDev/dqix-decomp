@@ -11,11 +11,11 @@ extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combat
 struct Struct_ov024_021f4d6c { int unknown_0_; };
 
 struct Struct_ov024_021feba4 { short unknown_0_[4]; };
-extern struct Struct_ov024_021feba4 data_ov024_021feba4;
+extern struct Struct_ov024_021feba4 gInitialPartyCombatantIndices_ov024_021feba4;
 
 // USA: func_ov024_021f4d6c
 extern "C" ARM int func_ov024_021f4d6c(struct Struct_ov024_021f4d6c* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    struct Struct_ov024_021feba4 var0 = data_ov024_021feba4;
+    struct Struct_ov024_021feba4 var0 = gInitialPartyCombatantIndices_ov024_021feba4;
     int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, var0.unknown_0_, 4, 1);
     if (var1 <= 0) return 0;
     if (!IsReverseCycleOnFewMembers_ov024_021ede2c(arg0)) return 0;

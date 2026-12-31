@@ -9,8 +9,8 @@ struct Struct_ov031_02249ad4_2 {
 };
 
 extern Struct_ov031_02249ad4_2 gSSIDXorKeys_ov031_02249ad4;
-extern const unsigned char data_ov031_0224609c[13];
-extern const unsigned char data_ov031_022460ac[16];
+extern const unsigned char gSSIDDerivedKeyByteOrder_ov031_0224609c[13];
+extern const unsigned char gSSIDDerivedKeyNibbleTable_ov031_022460ac[16];
 
 // USA: func_ov031_02215948
 extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char* arg1) {
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
     VectorizedInvertedMemcpy(arg1, var5, 13);
     {
         unsigned char* var6 = var5;
-        const unsigned char* var7 = data_ov031_0224609c;
+        const unsigned char* var7 = gSSIDDerivedKeyByteOrder_ov031_0224609c;
         int var8 = 0;
         do {
             unsigned char var9 = *var6;
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
         do {
             int var13 = (arg1[var12] >> 4) & 15;
             int var14 = arg1[var12] & 15;
-            arg1[var12] = (data_ov031_022460ac[var13] << 4) | data_ov031_022460ac[var14];
+            arg1[var12] = (gSSIDDerivedKeyNibbleTable_ov031_022460ac[var13] << 4) | gSSIDDerivedKeyNibbleTable_ov031_022460ac[var14];
             var12++;
         } while (var12 < 13);
     }

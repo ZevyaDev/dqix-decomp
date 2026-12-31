@@ -4,7 +4,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov004_02170038 { unsigned int unknown_0_[0x88 / 4]; };
-extern struct Struct_ov004_02170038 data_ov004_02170038;
+extern struct Struct_ov004_02170038 gMedalMenuCallbacks_ov004_02170038;
 extern "C" void SetMenuCallbacks_ov011_02184a24(void* menu, void* callbacks, int callbackCount);
 
 extern "C" void* GetNPCManager_0203cf4c(void);
@@ -24,7 +24,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 
 // USA: func_ov004_02168684
 extern "C" ARM void func_ov004_02168684(SafeAllocator* arg0, void* arg1) {
-    struct Struct_ov004_02170038 var0 = data_ov004_02170038;
+    struct Struct_ov004_02170038 var0 = gMedalMenuCallbacks_ov004_02170038;
     void* var1 = arg0->Allocate(0x88);
     memcpy(var1, &var0, 0x88);
     SetMenuCallbacks_ov011_02184a24(arg1, var1, 0x22);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern int data_ov031_02249418;
-extern int data_ov031_02290f08;
+extern int gDownloadCountResponseBuffer_ov031_02290f08;
 
 struct Struct_ov031_0223edb4;
 extern "C" int CreateDownloadRequest_ov031_0223ede0(void** outContext, void** outRequest, void* action, void* responseBuffer, int responseBufferSize, int optionalLogText);
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov031_0223f1e8(int arg0) {
     struct Struct_ov031_0223edb4* var1;
     int var2 = 0x80;
     int var3 = 0;
-    if (CreateDownloadRequest_ov031_0223ede0((void**)&var0, (void**)&var1, &data_ov031_02249418, &data_ov031_02290f08, var2, var3) == 0) {
+    if (CreateDownloadRequest_ov031_0223ede0((void**)&var0, (void**)&var1, &data_ov031_02249418, &gDownloadCountResponseBuffer_ov031_02290f08, var2, var3) == 0) {
         return 0;
     }
     var0->unknown_4_ = 1;

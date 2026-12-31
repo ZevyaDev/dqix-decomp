@@ -6,7 +6,7 @@ extern "C" int func_ov031_02207dd4(unsigned char**);
 extern "C" void func_ov031_02207e24(char*, const char*, int);
 extern "C" int func_ov031_02207e90(unsigned char*, int);
 
-extern const char* data_ov031_02249704[];
+extern const char* gCertificateIdentifiers_ov031_02249704[];
 
 struct Struct_ov031_02207f10 {
     char unknown_0_[0x458];
@@ -109,7 +109,7 @@ extern "C" ARM int ParseCertificateElement_ov031_02207f10(Struct_ov031_02207f10*
         unsigned char* identifierBytes = position;
         identifierIndex = 0;
         do {
-            const char* knownIdentifier = data_ov031_02249704[identifierIndex];
+            const char* knownIdentifier = gCertificateIdentifiers_ov031_02249704[identifierIndex];
             if (memcmp(identifierBytes, knownIdentifier, strlen(knownIdentifier)) == 0) {
                 switch (identifierIndex) {
                 case 1:

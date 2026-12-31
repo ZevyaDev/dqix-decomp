@@ -19,14 +19,14 @@ extern int gWirelessConnectState_ov031_02291f24;
 extern int gFoundAccessPointDescription_ov031_02292040;
 extern int data_ov032_02292500;
 
-// USA: func_ov031_0224587c
-extern "C" ARM void func_ov031_0224587c(void* arg0) {
+// USA: StartWirelessConnectContext_ov031_0224587c
+extern "C" ARM void StartWirelessConnectContext_ov031_0224587c(void* connectSettings) {
     if (gWirelessConnectContext_ov031_02291f80.uniqueID != 0) {
         if (!IsContextInactive(&gWirelessConnectContext_ov031_02291f80)) {
             return;
         }
     }
-    *(int*)((char*)&gWirelessConnectParameters_ov031_0224c954 + 4) = (int)arg0;
+    *(int*)((char*)&gWirelessConnectParameters_ov031_0224c954 + 4) = (int)connectSettings;
     InitValueQueue_020c7de4((ValueQueue_ov031_0224e204*)&gWirelessConnectEvents_ov031_02291f60, (int)&gWirelessConnectEventBuffer_ov031_02291f44, 3);
     *(int*)((char*)&gWirelessConnectState_ov031_02291f24 + 0x1c) = 0;
     *(int*)((char*)&gWirelessConnectState_ov031_02291f24 + 0x18) = 0;

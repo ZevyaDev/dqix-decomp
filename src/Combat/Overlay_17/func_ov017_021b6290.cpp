@@ -94,7 +94,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
                     void* battleSetup = func_ov017_021b8478(battleManager);
                     if (battleSetup) scriptedBattle = (Struct_02074060*)((char*)battleSetup + 0x10);
                 }
-                if (func_0207416c(scriptedBattle, task->scriptedBattleId_fe_, fileData, fileSize)) battleMusicIndex = scriptedBattle->battleMusicIndex_e_;
+                if (RunScriptedBattleScript_0207416c(scriptedBattle, task->scriptedBattleId_fe_, fileData, fileSize)) battleMusicIndex = scriptedBattle->battleMusicIndex_e_;
                 loader->RemoveTask(task->loadTaskId_100_);
                 task->loadTaskId_100_ = BackgroundLoader::TaskStatus_Invalid;
             }

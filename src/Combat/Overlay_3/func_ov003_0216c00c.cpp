@@ -65,7 +65,7 @@ extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
 
 extern "C" void StartTagMode_ov003_02170d88(void* tagMode);
-extern "C" int func_ov003_021727c8(char* arg0);
+extern "C" int UpdateCanvassingScreen_ov003_021727c8(char* canvassingScreen);
 extern "C" void CloseCanvassingScreen_ov003_02173d40(char* canvassingScreen);
 
 extern "C" void GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
@@ -364,7 +364,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
                 *(int*)(reception + 0x1000 + 0x280) = 0xb4;
             }
         }
-        if (func_ov003_021727c8(reception + 0xda0) == 0) {
+        if (UpdateCanvassingScreen_ov003_021727c8(reception + 0xda0) == 0) {
         *(unsigned char*)(reception + 0x1000 + 0x27b) = 1;
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x10080);
         *(unsigned char*)(reception + 0x1000 + 0x27e) = 0;
@@ -875,7 +875,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
                 *(int*)(reception + 0x1000 + 0x3f0) = 0xb4;
             }
         }
-        if (func_ov003_021727c8(reception + 0x31c + 0xc00) == 0) {
+        if (UpdateCanvassingScreen_ov003_021727c8(reception + 0x31c + 0xc00) == 0) {
         *(unsigned char*)(reception + 0x1000 + 0x3eb) = 1;
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x10080);
         *(unsigned char*)(reception + 0x1000 + 0x3ee) = 0;

@@ -21,7 +21,7 @@ struct Struct_ov023_021ffa44 {
     int unknown_0_;
     void (*unknown_4_)(void*, void*, unsigned);
 };
-extern struct Struct_ov023_021ffa44 data_ov023_021ffa44;
+extern struct Struct_ov023_021ffa44 gCachedCharVRAMLoadProc_ov023_021ffa44;
 
 struct Struct_ov023_021e8270 {
     unsigned char unknown_0_0_ : 4;
@@ -59,12 +59,12 @@ extern "C" ARM void func_ov023_021e8270(char* arg0) {
     func_ov023_021e709c(var1, var8, var9);
     func_ov023_021e709c(var1, var8, var9 + 1);
 
-    if (!(data_ov023_021ffa44.unknown_0_ & 1)) {
+    if (!(gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ & 1)) {
         struct Struct_ov023_021e8270* var10 = (struct Struct_ov023_021e8270*)((char*)var6 + 0x1c);
-        data_ov023_021ffa44.unknown_4_ = (void(*)(void*, void*, unsigned))((void*)GetCharVRAMLoadProc(var10->unknown_0_0_, var10->unknown_0_4_));
-        data_ov023_021ffa44.unknown_0_ |= 1;
+        gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_4_ = (void(*)(void*, void*, unsigned))((void*)GetCharVRAMLoadProc(var10->unknown_0_0_, var10->unknown_0_4_));
+        gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ |= 1;
     }
     CleanInvalidateCacheRange((const void*)(var2), var4);
-    data_ov023_021ffa44.unknown_4_(var2, (void*)var3, var4);
+    gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_4_(var2, (void*)var3, var4);
     CleanCacheRange(var2, var4);
 }

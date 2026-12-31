@@ -10,12 +10,12 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned 
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(struct Struct_ov024_021dced0_2* combatant);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-extern unsigned short data_ov024_021feae4;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feae4;
 
 // USA: func_ov024_021f6150
 extern "C" ARM int func_ov024_021f6150(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
     unsigned short var0[4];
-    unsigned short* var1 = &data_ov024_021feae4;
+    unsigned short* var1 = &gInitialPartyCombatantIndices_ov024_021feae4;
     unsigned short* var2 = var0;
     int var3 = 4;
     do {

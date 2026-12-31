@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern int data_020e8db8[];
+extern int gNPCGroupPlacementIdBases_020e8db8[];
 
-// USA: func_020982a4
-extern "C" ARM int func_020982a4(int arg0, int arg1) {
-    return data_020e8db8[arg1];
+// USA: GetNPCGroupPlacementIdBase_020982a4
+extern "C" ARM int GetNPCGroupPlacementIdBase_020982a4(int arg0, int groupIndex) {
+    return gNPCGroupPlacementIdBases_020e8db8[groupIndex];
 }

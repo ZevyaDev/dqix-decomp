@@ -11,7 +11,7 @@ extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicat
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 
 extern unsigned char gAOSSPage_ov031_02290c80;
-extern "C" void func_ov031_02233248(void);
+extern "C" void OpenSetupMethodPage_ov031_02233248(void);
 extern "C" void func_ov031_0222b450(void);
 
 // USA: func_ov031_0222b290
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_0222b290(void) {
 
     if (gAOSSPage_ov031_02290c80 == 0) {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 1);
-        SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
+        SetWifiSetupFrameHandler_ov031_022274c0((int)OpenSetupMethodPage_ov031_02233248);
     } else {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b450);

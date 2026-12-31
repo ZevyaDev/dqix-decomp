@@ -49,7 +49,7 @@ extern "C" int func_ov017_021b3444(struct Struct_ov017_021b2fac* arg0);
 extern "C" int QueuePartyMemberModelFiles_ov017_021b38c8(struct Struct_ov017_021b2fac* task);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" int LoadPartyMemberEquipmentData_ov017_021b3560(struct Struct_ov017_021b2fac* task);
-extern "C" void func_ov017_021b3678(struct Struct_ov017_021b2fac* arg0);
+extern "C" void QueuePartyMemberItemBattleParamsLoad_ov017_021b3678(struct Struct_ov017_021b2fac* task);
 extern "C" int LoadPartyMemberItemBattleParams_ov017_021b3780(struct Struct_ov017_021b2fac* task);
 extern "C" int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov017_021b2fac* task);
 extern "C" void TintPartyMemberPalettes_ov017_0218fcf8(int, int, int);
@@ -144,7 +144,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
     if (task->step_a_ == 1) {
         if (LoadPartyMemberEquipmentData_ov017_021b3560(task) != 0) {
             task->step_a_ = 2;
-            func_ov017_021b3678(task);
+            QueuePartyMemberItemBattleParamsLoad_ov017_021b3678(task);
         }
         return;
     }

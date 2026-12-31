@@ -38,8 +38,8 @@ extern "C" void func_ov000_0216f708(void* arg0, int arg1);
 extern "C" void func_ov000_0216f710(void* arg0, int arg1);
 
 extern int gPartyLineupFacingTable_ov000_02183158[][4];
-extern struct Struct_ov000_021830b4 data_ov000_021830e4;
-extern struct Struct_ov000_021830b4 data_ov000_021830b4;
+extern struct Struct_ov000_021830b4 gInitialPartyLineupPosition_ov000_021830e4;
+extern struct Struct_ov000_021830b4 gInitialPartyLineupFacing_ov000_021830b4;
 
 // USA: ArrangePartyLineup_ov000_021675a0
 extern "C" ARM void ArrangePartyLineup_ov000_021675a0(struct Struct_ov000_021675a0_2* battleScene) {
@@ -66,8 +66,8 @@ extern "C" ARM void ArrangePartyLineup_ov000_021675a0(struct Struct_ov000_021675
     for (i = 0; i < memberCount; i++) {
         GameObject* member = gameState->GetCombatantByIndex(memberIndices[i]);
         if (member != NULL) {
-            struct Struct_ov000_021830b4 position = data_ov000_021830e4;
-            struct Struct_ov000_021830b4 rotation = data_ov000_021830b4;
+            struct Struct_ov000_021830b4 position = gInitialPartyLineupPosition_ov000_021830e4;
+            struct Struct_ov000_021830b4 rotation = gInitialPartyLineupFacing_ov000_021830b4;
             position.x_0_ = x;
             rotation.y_4_ = gPartyLineupFacingTable_ov000_02183158[memberCount - 1][i];
             SetCombatantLineupPosition_02049b20((unsigned char*)member, (int*)&position);

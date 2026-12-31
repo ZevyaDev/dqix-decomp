@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void SetGameObjectPolygonID_ov017_021923e0(void* gameObject, unsigned int polygonID);
-extern unsigned short data_ov017_021d618e[8];
+extern unsigned short gInitialPartyMemberPartObjectIndices_ov017_021d618e[8];
 
 // USA: SetPartyMemberPolygonID_ov017_0219230c
 extern "C" ARM void SetPartyMemberPolygonID_ov017_0219230c(int gameResources, int memberIndex, unsigned int polygonID) {
@@ -21,7 +21,7 @@ extern "C" ARM void SetPartyMemberPolygonID_ov017_0219230c(int gameResources, in
     int i;
     int copiesLeft = 8;
     unsigned short* copyTarget = (unsigned short*)partObjectIndices;
-    unsigned short* copySource = data_ov017_021d618e;
+    unsigned short* copySource = gInitialPartyMemberPartObjectIndices_ov017_021d618e;
     do {
         unsigned short copiedIndex = *copySource;
         copySource++;

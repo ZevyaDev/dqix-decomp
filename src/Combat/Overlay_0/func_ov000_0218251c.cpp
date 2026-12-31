@@ -28,7 +28,7 @@ extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
 
 extern const Struct_ov000_021836d0 gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
-extern const signed char data_ov000_021836d5[][2];
+extern const signed char gChainDisplaySpritePositions_ov000_021836d5[][2];
 extern const signed char data_ov000_021836d6[][2];
 
 static inline void inline_ov000_0218251c(Struct_ov000_0218251c* arg0) {
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
                 var39 = 0x1c;
                 var40 = 12;
             }
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var40], (var28 + data_ov000_021836d5[var39][0]) << 12,
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var40], (var28 + gChainDisplaySpritePositions_ov000_021836d5[var39][0]) << 12,
                           (var38 + data_ov000_021836d6[var39][0]) << 12, (var29 - 1) << 12);
             arg0->unknown_0_[var40].unknown_82_ = 0x1f;
             inline_ov000_0218251c(&arg0->unknown_0_[var40]);
@@ -250,7 +250,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
 
         int var46 = var26.unknown_0_[var25];
         unsigned char var47 = var46 + 4;
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[4], (var42 + data_ov000_021836d5[var47][0]) << 12,
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[4], (var42 + gChainDisplaySpritePositions_ov000_021836d5[var47][0]) << 12,
                       data_ov000_021836d6[var47][0] << 12, 0);
         arg0->unknown_0_[4].unknown_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[4]);
@@ -260,7 +260,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         if (var23 == 3) {
             var49++;
         }
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var48], (var42 + data_ov000_021836d5[var49][0]) << 12,
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var48], (var42 + gChainDisplaySpritePositions_ov000_021836d5[var49][0]) << 12,
                       data_ov000_021836d6[var49][0] << 12, -0x1000);
         arg0->unknown_0_[var48].unknown_82_ = 0x1f;
         inline_ov000_0218251c(&arg0->unknown_0_[var48]);

@@ -9,7 +9,7 @@
 
 extern "C" char* func_020da150(SafeAllocator* arg0, const char* arg1);
 
-extern Struct_0206f01c_2* data_02108d14;
+extern Struct_0206f01c_2* gLoadedMonsterTable_02108d14;
 
 // USA: func_0206f230
 extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator* arg1,
@@ -35,7 +35,7 @@ extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator*
     int var13;
     struct Struct_0206ef40* var14;
 
-    data_02108d14 = arg0;
+    gLoadedMonsterTable_02108d14 = arg0;
     if (arg5 == 0) {
         return;
     }

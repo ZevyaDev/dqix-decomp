@@ -9,7 +9,7 @@ struct Struct_0214e33c {
     void* unknown_8_;
     void* unknown_c_;
 };
-extern struct Struct_0214e33c data_0214e33c;
+extern struct Struct_0214e33c gBattleQuestMessageScriptContext_0214e33c;
 
 struct Struct_020d78e0 {
     short unknown_0_;
@@ -24,7 +24,7 @@ extern "C" ARM void func_020d78e0(void** arg0, void* arg1) {
     while (*var0 != NULL) {
         var0 = (void**)((char*)*var0 + 8);
     }
-    struct Struct_020d78e0* var1 = (struct Struct_020d78e0*)((SafeAllocator*)data_0214e33c.unknown_8_)->Allocate(0xc);
+    struct Struct_020d78e0* var1 = (struct Struct_020d78e0*)((SafeAllocator*)gBattleQuestMessageScriptContext_0214e33c.unknown_8_)->Allocate(0xc);
     *var0 = var1;
     if (var1 == NULL) return;
     var1->unknown_0_ = -1;

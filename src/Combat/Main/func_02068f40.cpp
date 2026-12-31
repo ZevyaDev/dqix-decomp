@@ -8,7 +8,7 @@ extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char*
 extern "C" char* func_02068e1c(char* arg0, char* arg1, char* arg2, char* arg3);
 extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1);
 
-extern char data_020e833c[];
+extern char gConditionTagHandlers_020e833c[];
 extern char gConditionTag_020f08ff[];
 
 struct Struct_02068f40 {
@@ -34,7 +34,7 @@ extern "C" ARM int func_02068f40(void* arg0, char* arg1, char* arg2, unsigned ch
         if (var5 == '<' && StringStartsWithIgnoreCase_020d85dc(arg1, gConditionTag_020f08ff) != 0
             && func_020424ac(arg1) != 0) {
             char* var6 = arg1;
-            Struct_02068f40* var7 = (Struct_02068f40*)data_020e833c;
+            Struct_02068f40* var7 = (Struct_02068f40*)gConditionTagHandlers_020e833c;
             while (var7->unknown_10_ != 0) {
                 __clear(var0, 0x30);
                 func_02068ea0(var7->unknown_0_, var0);

@@ -44,7 +44,7 @@ struct Struct_ov024_021f9660_3 {
 };
 typedef void (Struct_ov024_021f9660_3::*Type_ov024_021f9660)();
 struct Struct_ov024_021ffeac { Type_ov024_021f9660 evaluators_0_[79]; };
-extern Struct_ov024_021ffeac data_ov024_021ffeac;
+extern Struct_ov024_021ffeac gActionEvaluateMethods_ov024_021ffeac;
 extern unsigned int gIsActionHandlerTableInitialized_ov024_02200150;
 extern Type_ov024_021f9660 gNullMemberFunctionPointer_020e6d5c;
 extern "C" void* func_02053c6c(unsigned char*);
@@ -58,23 +58,23 @@ extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f966
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     if (!(gIsActionHandlerTableInitialized_ov024_02200150 & 1)) {
         Type_ov024_021f9660 nullEvaluator = gNullMemberFunctionPointer_020e6d5c;
-        data_ov024_021ffeac.evaluators_0_[0] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[11] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[12] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[29] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[30] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[31] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[34] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[35] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[44] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[45] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[52] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[57] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[58] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[59] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[60] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[65] = nullEvaluator;
-        data_ov024_021ffeac.evaluators_0_[66] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[0] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[11] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[12] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[29] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[30] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[31] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[34] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[35] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[44] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[45] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[52] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[57] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[58] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[59] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[60] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[65] = nullEvaluator;
+        gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[66] = nullEvaluator;
         gIsActionHandlerTableInitialized_ov024_02200150 |= 1;
     }
     for (int i = 0; i < tacticAI->candidateCount_174_; ++i) {
@@ -93,7 +93,7 @@ extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f966
         tacticAI->option_38_ = 0;
         tacticAI->statusOption_3c_ = 0;
         Type_ov024_021f9660 evaluator = gNullMemberFunctionPointer_020e6d5c;
-        if (action->effectType_18_5_ <= 78) evaluator = data_ov024_021ffeac.evaluators_0_[action->effectType_18_5_];
+        if (action->effectType_18_5_ <= 78) evaluator = gActionEvaluateMethods_ov024_021ffeac.evaluators_0_[action->effectType_18_5_];
         if (evaluator != 0) (tacticAI->*evaluator)();
     }
 }

@@ -24,7 +24,7 @@ extern "C" char* GetEquipMenu_ov017_021a193c(int*);
 struct PartyMember_02052e14;
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14*);
 
-extern const unsigned char data_ov005_0215cc1c[];
+extern const unsigned char gEquipMenuSlots_ov005_0215cc1c[];
 
 #define G3_MTX_PUSH  (*(volatile int*)0x04000444)
 #define G3_MTX_POP   (*(volatile int*)0x04000448)
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov005_0215a418(Struct_ov005_0215a418* arg0) {
         ((SPRSprite*)(&arg0->unknown_1a70_[var6 + 5]))->DrawTextureScaleTranslate(0, 1);
         G3_MTX_POP = 1;
         Struct_ov005_0215a418_2* var11 = &arg0->unknown_1a70_[var6 + 7 + var4];
-        if (var3[data_ov005_0215cc1c[var4]] > 0) {
+        if (var3[gEquipMenuSlots_ov005_0215cc1c[var4]] > 0) {
             var11 = &arg0->unknown_1a70_[var6 + 6];
         }
         G3_MTX_PUSH = 0;

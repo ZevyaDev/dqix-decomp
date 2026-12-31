@@ -10,11 +10,11 @@ struct Struct_02108da8 {
     int unknown_4_;
 };
 
-extern struct Struct_02108da8 data_02108da8;
+extern struct Struct_02108da8 gShopScriptContext_02108da8;
 
 // USA: func_0207236c
 extern "C" ARM int func_0207236c(Script::Parameter* arg0) {
     const Script::Parameter* var0 = arg0;
-    func_020724f4(data_02108da8.unknown_4_, data_02108da8.unknown_0_, (unsigned short)var0[0].ToInt());
+    func_020724f4(gShopScriptContext_02108da8.unknown_4_, gShopScriptContext_02108da8.unknown_0_, (unsigned short)var0[0].ToInt());
     return 1;
 }

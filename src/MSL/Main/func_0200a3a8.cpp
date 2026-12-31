@@ -21,8 +21,8 @@ extern "C" void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
 extern "C" int func_0200aa74(double arg0);
 
-extern float data_020eecc4;
-extern double data_020eef34[];
+extern float gFloatInfinity_020eecc4;
+extern double gPowersOfTen_020eef34[];
 extern const char gDoubleOverflowDigits_020ef048[];
 
 // USA: ConvertDecimalToDouble_0200a3a8
@@ -35,7 +35,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
         case '0':
             return func_02008da4(0.0, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
         case 'I':
-            return func_02008da4(data_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+            return func_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
         case 'N': {
             double notANumber;
             unsigned long long* notANumberBits = (unsigned long long*)&notANumber;
@@ -67,7 +67,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
             Struct_020026b4 overflowDecimal;
             func_020098fc(&overflowDecimal, gDoubleOverflowDigits_020ef048, 308);
             if (func_02009dfc(&overflowDecimal, &digitDecimal)) {
-                return func_02008da4(data_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+                return func_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
             }
         }
 
@@ -88,7 +88,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
                 digitGroup = digitGroup * 10 + *digitCursor;
             }
 
-            shiftedResult = result * data_020eef34[groupLength - 1];
+            shiftedResult = result * gPowersOfTen_020eef34[groupLength - 1];
             nextResult = shiftedResult + digitGroup;
             if (digitGroup != 0 && shiftedResult == nextResult) {
                 break;

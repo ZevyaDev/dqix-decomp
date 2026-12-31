@@ -6,7 +6,7 @@ extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" int FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 
 struct Struct_ov003_0217f5c0 { unsigned int unknown_0_[16]; };
-extern struct Struct_ov003_0217f5c0 data_ov003_0217f5c0;
+extern struct Struct_ov003_0217f5c0 gGuestMenuStateHandlers_ov003_0217f5c0;
 struct Struct_020e6d5c_17 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_020e6d5c_17 gNullMemberFunctionPointer_020e6d5c;
 struct Struct_ov003_0216e124 { unsigned int unknown_0_; unsigned int unknown_4_; };
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov003_0216e124(struct Struct_ov003_0216e124_2* arg0) {
     }
 
     struct Struct_ov003_0217f5c0 var1;
-    var1 = data_ov003_0217f5c0;
+    var1 = gGuestMenuStateHandlers_ov003_0217f5c0;
     struct Struct_020e6d5c_17* var2 = &gNullMemberFunctionPointer_020e6d5c;
     unsigned int var3 = var2->unknown_4_;
     unsigned int var4 = var2->unknown_0_;

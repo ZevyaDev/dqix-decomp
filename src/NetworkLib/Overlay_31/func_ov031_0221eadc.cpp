@@ -25,11 +25,11 @@ struct Struct_ov031_0224f4e0_2;
 
 #define DEBUG_PRINTF(...) ((void)0)
 
-extern Struct_ov031_0224f5c0 data_ov031_0224f5c0;
+extern Struct_ov031_0224f5c0 gAOSSCipherSettings_ov031_0224f5c0;
 extern Struct_ov031_0224f4e0_2 gAOSSWirelessEvents_ov031_0224f4e0;
-extern Struct_ov031_0224f500 data_ov031_0224f500 __attribute__((aligned(32)));
+extern Struct_ov031_0224f500 gAOSSAccessPointDescription_ov031_0224f500 __attribute__((aligned(32)));
 namespace DuplicatePool {
-    extern "C" Struct_ov031_0224f500 data_ov031_0224f500;
+    extern "C" Struct_ov031_0224f500 gAOSSAccessPointDescription_ov031_0224f500;
 }
 extern "C" ARM void ClearFoundAccessPointList_ov031_0220eadc(void);
 extern "C" int StartAOSSAccessPointSearch_ov031_0221f02c(int, unsigned char*, int, unsigned int);
@@ -58,18 +58,18 @@ extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221ea
         connectFlags = 0xc0000;
     }
     connectFlags |= 0x30000;
-    VectorizedMemset(&data_ov031_0224f5c0, 0, sizeof(Struct_ov031_0224f5c0));
+    VectorizedMemset(&gAOSSCipherSettings_ov031_0224f5c0, 0, sizeof(Struct_ov031_0224f5c0));
     if (connectSettings->cipherKeyLength_28_ == 5) {
-        data_ov031_0224f5c0.securityType_0_ = 1;
+        gAOSSCipherSettings_ov031_0224f5c0.securityType_0_ = 1;
     } else if (connectSettings->cipherKeyLength_28_ == 13) {
-        data_ov031_0224f5c0.securityType_0_ = 2;
+        gAOSSCipherSettings_ov031_0224f5c0.securityType_0_ = 2;
     } else if (connectSettings->cipherKeyLength_28_ == 16) {
-        data_ov031_0224f5c0.securityType_0_ = 3;
+        gAOSSCipherSettings_ov031_0224f5c0.securityType_0_ = 3;
     } else {
         return -1;
     }
-    data_ov031_0224f5c0.keyIndex_1_ = keyIndex;
-    VectorizedInvertedMemcpy(connectSettings->cipherKey_2c_, (unsigned char*)&data_ov031_0224f5c0 + (keyIndex * 0x14 + 2), connectSettings->cipherKeyLength_28_);
+    gAOSSCipherSettings_ov031_0224f5c0.keyIndex_1_ = keyIndex;
+    VectorizedInvertedMemcpy(connectSettings->cipherKey_2c_, (unsigned char*)&gAOSSCipherSettings_ov031_0224f5c0 + (keyIndex * 0x14 + 2), connectSettings->cipherKeyLength_28_);
     ClearFoundAccessPointList_ov031_0220eadc();
     if (!StartAOSSAccessPointSearch_ov031_0221f02c(0, connectSettings->ssid_4_, connectSettings->ssidLength_0_, 0x30bffe)) goto done;
     failedConnectCount = 0;
@@ -87,14 +87,14 @@ extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221ea
         case 5:
             if (!hasFoundAccessPoint) {
                 CancelAlarm(&searchTimeoutAlarm);
-                if (CopyFoundAccessPoints_ov031_0221efe8(&data_ov031_0224f500, 1) != 1) {
+                if (CopyFoundAccessPoints_ov031_0221efe8(&gAOSSAccessPointDescription_ov031_0224f500, 1) != 1) {
                     isWaiting = 0;
                     break;
                 }
-                func_ov031_0221e774(connectSettings, &data_ov031_0224f500);
-                for (i = 0; i < DuplicatePool::data_ov031_0224f500.ssidLength_a_; i++) {
+                func_ov031_0221e774(connectSettings, &gAOSSAccessPointDescription_ov031_0224f500);
+                for (i = 0; i < DuplicatePool::gAOSSAccessPointDescription_ov031_0224f500.ssidLength_a_; i++) {
                 }
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) {
+                if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSCipherSettings_ov031_0224f5c0, connectFlags)) {
                     isWaiting = 0;
                     break;
                 }
@@ -102,8 +102,8 @@ extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221ea
             }
             break;
         case 10:
-            func_ov031_0221e774(connectSettings, &data_ov031_0224f500);
-            if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) isWaiting = 0;
+            func_ov031_0221e774(connectSettings, &gAOSSAccessPointDescription_ov031_0224f500);
+            if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSCipherSettings_ov031_0224f5c0, connectFlags)) isWaiting = 0;
             break;
         case 12:
             isWaiting = 0;
@@ -111,7 +111,7 @@ extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221ea
             break;
         case 13:
             if (++failedConnectCount < 3) {
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) isWaiting = 0;
+                if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSCipherSettings_ov031_0224f5c0, connectFlags)) isWaiting = 0;
             } else {
                 isWaiting = 0;
             }
@@ -130,6 +130,6 @@ extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221ea
     CancelAlarm(&searchTimeoutAlarm);
     while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &event, 0) == 1) {}
 done:
-    func_ov031_0221e798(connectResult, &data_ov031_0224f500, result == 0);
+    func_ov031_0221e798(connectResult, &gAOSSAccessPointDescription_ov031_0224f500, result == 0);
     return result;
 }

@@ -34,7 +34,7 @@ extern "C" void FreeViewerMenuTables_ov015_0218b828();
 void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outLen);
 
 extern int gCharacterViewerMenuPath_ov015_02193fc8;
-extern void* data_ov015_02194560;
+extern void* gCharacterViewerMenuTables_ov015_02194560;
 extern int data_ov015_02193fa0;
 
 // USA: func_ov015_0218ba44
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov015_0218ba44(void* arg0, const char* arg1) {
     }
 
     if (var1 != 0) {
-        data_ov015_02194560 = arg0;
+        gCharacterViewerMenuTables_ov015_02194560 = arg0;
 
         struct Struct_0201f040 var2;
         ((Script*)&var2)->Initialize();

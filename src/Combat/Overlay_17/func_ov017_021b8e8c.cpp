@@ -123,7 +123,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
 extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
-extern "C" int func_ov017_021ba810(const void* arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" int RunTalkScript_ov017_021ba810(const void* fileData, unsigned int fileSize, int npcId, int storyStep, int scriptKey, int talkCount, int zoneTalkCount);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" unsigned char* GetFacilityTags_0206f504(void);
 extern "C" void ClearFacilityTags_0206f510(char* facilityTags);
@@ -274,7 +274,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         unsigned short npcId = talkTask->pNPCData_114_->npcId_0_;
         int talkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts, 0x80);
         int zoneTalkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
-        char* text = (char*)func_ov017_021ba810(fileData, fileSize, npcId, storyStep, talkTask->scriptKey_124_, talkCount, zoneTalkCount);
+        char* text = (char*)RunTalkScript_ov017_021ba810(fileData, fileSize, npcId, storyStep, talkTask->scriptKey_124_, talkCount, zoneTalkCount);
         if (text == NULL) {
             loader->RemoveTask(talkTask->loadTaskId_120_);
             talkTask->loadTaskId_120_ = -1;

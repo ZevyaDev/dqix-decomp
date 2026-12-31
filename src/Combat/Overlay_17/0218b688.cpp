@@ -289,7 +289,7 @@ extern "C" int LoadEventRecord_02071574(unsigned int, Struct_02071488*);
 extern "C" int func_02011610(void* arg0);
 extern "C" int func_02011628(void* arg0);
 extern "C" void func_02011634(void* arg0);
-extern "C" void func_020bc028(int arg0);
+extern "C" void StopAllSoundSlots_020bc028(int fadeDuration);
 extern "C" void func_020d84e0();
 extern "C" void StopLocalWireless_0202aff4(void* wireless);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(void* window);
@@ -916,7 +916,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         }
         if (isExiting != 0) {
             if (GetGameMode_0200fb9c((char*)gameState) != 2) {
-                func_020bc028(0);
+                StopAllSoundSlots_020bc028(0);
             }
             func_020d84e0();
             StopLocalWireless_0202aff4(wireless);

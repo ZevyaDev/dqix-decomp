@@ -19,7 +19,7 @@ struct Struct_020f2c14 {
     char unknown_3c_[0xc];
 };
 extern char gOffsetBoneName_020ee9b8[];
-extern int data_020ef0e8;
+extern int gIsBillboardUpAxisStale_020ef0e8;
 extern "C" void func_020e2fa8(int*, int, int, int);
 extern "C" void* func_020e2fb0(void*);
 static inline int inline_020e2d54(Struct_020e2d54* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_c_; }
@@ -83,11 +83,11 @@ extern "C" ARM void SendBillboardMatrix_020e2d54(int isFreeBillboard, Nitro3DRen
             geometryCommands->diagonal_0_[1].w = scaling.y;
             geometryCommands->diagonal_0_[2].w = scaling.z;
         }
-        if (isFreeBillboard == 0 && (clipMatrix.rows[1].y || clipMatrix.rows[1].z) && data_020ef0e8) {
+        if (isFreeBillboard == 0 && (clipMatrix.rows[1].y || clipMatrix.rows[1].z) && gIsBillboardUpAxisStale_020ef0e8) {
             Vector3fix_Normalize(&clipMatrix.rows[1].xyz, &geometryCommands->yAxis_18_);
             geometryCommands->zAxis_24_.y = -geometryCommands->yAxis_18_.z;
             geometryCommands->zAxis_24_.z = geometryCommands->yAxis_18_.y;
-            data_020ef0e8 = 0;
+            gIsBillboardUpAxisStale_020ef0e8 = 0;
         }
         func_020ca430(geometryCommands, (void*)0x04000400, 0x48);
     }

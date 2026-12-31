@@ -7,7 +7,7 @@ static inline int inline_020b1ec0(int arg0) {
 }
 
 extern const unsigned char gFittingOBJSizeShifts_020e91e0[32];
-extern int data_020e91d4;
+extern int gOBJTileCanvasDrawProcs_020e91d4;
 
 struct Struct_020b1d48_2;
 extern "C" void func_020b1d48(Struct_020b1d48_2*, int, int, int, int, int, int);
@@ -24,5 +24,5 @@ extern "C" ARM void func_020b1ec0(void* arg0, int arg1, int arg2, int arg3, int 
     int var5 = (var4 & ~0xff00) | ((unsigned)(*(var2 + var0 * 2 + 1)) << 24 >> 16);
     var3 = var5;
 
-    func_020b1d48((Struct_020b1d48_2*)arg0, arg1, arg2, arg3, arg4, (int)&data_020e91d4, var5);
+    func_020b1d48((Struct_020b1d48_2*)arg0, arg1, arg2, arg3, arg4, (int)&gOBJTileCanvasDrawProcs_020e91d4, var5);
 }

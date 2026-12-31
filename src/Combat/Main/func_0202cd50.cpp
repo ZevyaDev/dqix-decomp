@@ -3,7 +3,7 @@
 extern char gLocalWirelessLink_021015a0;
 extern char gWirelessSearchSettings_02101680;
 extern char data_0210168a;
-extern "C" int func_0202cddc(void);
+extern "C" int StartWirelessChannelSearch_0202cddc(void);
 extern "C" void VectorizedMemset(void*, int, int);
 
 struct Struct_0202cd50 { unsigned short unknown_0_, unknown_2_, unknown_4_; };
@@ -22,7 +22,7 @@ extern "C" ARM int func_0202cd50(int (*arg0)(void), Struct_0202cd50* arg1, int a
     } else {
         VectorizedMemset(&data_0210168a, 0xff, 6);
     }
-    if (func_0202cddc() == 0) {
+    if (StartWirelessChannelSearch_0202cddc() == 0) {
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         return 0;
     }
