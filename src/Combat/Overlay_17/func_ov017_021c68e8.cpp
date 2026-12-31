@@ -25,14 +25,14 @@ extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void func_ov000_02162c90(char* arg0, int arg1, int arg2);
 
 struct Struct_ov000_02162aac {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    signed char unknown_4_;
+    unsigned char windowId_0_;
+    unsigned char commandType_1_;
+    unsigned char enemyTargetGroupIndex_2_;
+    unsigned char enemyTargetCombatantIndex_3_;
+    signed char targetMemberIndex_4_;
     char unknown_5_;
-    short unknown_6_;
-    unsigned short unknown_8_;
+    short itemId_6_;
+    unsigned short actionId_8_;
 };
 
 extern "C" void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov000_02162aac* arg2);
@@ -83,15 +83,15 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
 
     struct Struct_ov000_02162aac var4;
     int var5 = 1;
-    var4.unknown_0_ = arg1->unknown_d_;
-    var4.unknown_1_ = arg1->unknown_e_;
-    var4.unknown_2_ = arg1->unknown_f_;
-    var4.unknown_3_ = arg1->unknown_10_;
-    var4.unknown_6_ = arg1->itemId_8_;
-    var4.unknown_4_ = arg1->targetMemberIndex_c_;
-    var4.unknown_8_ = arg1->actionId_a_;
+    var4.windowId_0_ = arg1->unknown_d_;
+    var4.commandType_1_ = arg1->unknown_e_;
+    var4.enemyTargetGroupIndex_2_ = arg1->unknown_f_;
+    var4.enemyTargetCombatantIndex_3_ = arg1->unknown_10_;
+    var4.itemId_6_ = arg1->itemId_8_;
+    var4.targetMemberIndex_4_ = arg1->targetMemberIndex_c_;
+    var4.actionId_8_ = arg1->actionId_a_;
 
-    if (var4.unknown_1_ != 6 && var4.unknown_0_ != 0xd) {
+    if (var4.commandType_1_ != 6 && var4.windowId_0_ != 0xd) {
         if (GetCompanionByIndex_0200ff58(arg2, arg1->memberIndex_6_) != NULL) {
             GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->memberIndex_6_);
             if (var6 != NULL) {

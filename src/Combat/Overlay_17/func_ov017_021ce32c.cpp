@@ -14,14 +14,14 @@ extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 
 struct Struct_ov017_021ce32c {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	unsigned short unknown_4_;
-	unsigned char unknown_6_;
-	unsigned char unknown_7_;
-	unsigned char unknown_8_;
-	unsigned char unknown_9_;
-	unsigned char unknown_a_;
+	unsigned short memberIndex_4_;
+	unsigned char leaderObjectIndex_6_;
+	unsigned char followerIndex_7_;
+	unsigned char followedObjectIndex_8_;
+	unsigned char followLineIndex_9_;
+	unsigned char partyOrderIndex_a_;
 	unsigned char unknown_b_[9];
 };
 
@@ -38,12 +38,12 @@ extern "C" ARM void func_ov017_021ce32c(int arg0) {
 		return;
 	}
 	Struct_ov017_021ce32c var2;
-	var2.unknown_0_ = 0x26;
-	var2.unknown_4_ = arg0;
-	var2.unknown_6_ = GetLeaderObjectIndex_020546a8(var1);
-	var2.unknown_7_ = GetFollowerIndex_020546bc(var1);
-	var2.unknown_8_ = GetFollowedObjectIndex_02039860(var1);
-	var2.unknown_9_ = GetFollowLineIndex_02039874(var1);
-	var2.unknown_a_ = *(unsigned char*)((char*)var1 + Enum_ov017_021ce32c_722);
+	var2.kind_0_ = 0x26;
+	var2.memberIndex_4_ = arg0;
+	var2.leaderObjectIndex_6_ = GetLeaderObjectIndex_020546a8(var1);
+	var2.followerIndex_7_ = GetFollowerIndex_020546bc(var1);
+	var2.followedObjectIndex_8_ = GetFollowedObjectIndex_02039860(var1);
+	var2.followLineIndex_9_ = GetFollowLineIndex_02039874(var1);
+	var2.partyOrderIndex_a_ = *(unsigned char*)((char*)var1 + Enum_ov017_021ce32c_722);
 	QueueOutgoingPacket_0205e330(var0, &var2, 0);
 }

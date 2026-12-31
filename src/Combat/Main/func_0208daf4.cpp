@@ -20,16 +20,16 @@ struct Struct_0201c3a4 {
 struct Vector3i;
 
 struct Struct_0208daf4 {
-    unsigned char unknown_0_;
+    unsigned char eventId_0_;
     char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short zoneId_2_;
     unsigned char unknown_4_[0x10];
     unsigned char unknown_14_;
     char unknown_15_[3];
     float unknown_18_;
-    int unknown_1c_[3];
-    unsigned short unknown_28_;
-    unsigned short unknown_2a_;
+    int position_1c_[3];
+    unsigned short facing_28_;
+    unsigned short eventZoneId_2a_;
 };
 
 struct Struct_02108fc8 {
@@ -60,9 +60,9 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
         return 0;
     }
 
-    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_0_ = (unsigned char)var0;
-    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_2_ = (unsigned short)var1;
-    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_2a_ = (unsigned short)var2;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->eventId_0_ = (unsigned char)var0;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->zoneId_2_ = (unsigned short)var1;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->eventZoneId_2a_ = (unsigned short)var2;
 
     var4 = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(arg0 + 3)))->ToString();
     memcpy(gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_4_, var4, 0x10);
@@ -73,8 +73,8 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
 
     gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_18_ = ((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 5)))->ToFloat();
 
-    var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_1c_);
-    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
+    var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.unknown_8_->position_1c_);
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->facing_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
 
     gZoneEntryEventScriptContext_02108fc8.unknown_0_ = 1;
     return 1;

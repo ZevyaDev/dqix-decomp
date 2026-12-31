@@ -19,10 +19,10 @@ extern const char gCallToArmsStringPath_020f1368[];
 extern const char gCallToArmsStringFileName_020f1382[];
 
 struct Struct_02092f80 {
-    SafeAllocator unknown_0_;
-    StringTable_020dfec0 unknown_14_;
+    SafeAllocator allocator_0_;
+    StringTable_020dfec0 stringList_14_;
     unsigned char unknown_20_[0xc];
-    int unknown_2c_;
+    int loadTaskId_2c_;
     unsigned char unknown_30_[0x34 - 0x30];
     unsigned char unknown_34_;
     unsigned char unknown_35_;
@@ -37,20 +37,20 @@ extern "C" ARM void func_02092f80(Struct_02092f80* arg0) {
 
     if (var1 == 0) {
 #if defined(jpn)
-        arg0->unknown_2c_ = var0->QueueLoadFile(gCallToArmsStringPath_jpn_020f143c, NULL);
+        arg0->loadTaskId_2c_ = var0->QueueLoadFile(gCallToArmsStringPath_jpn_020f143c, NULL);
 #else
-        arg0->unknown_2c_ = var0->QueueLoadFileInGP2(gCallToArmsStringPath_020f1368, gCallToArmsStringFileName_020f1382, NULL);
+        arg0->loadTaskId_2c_ = var0->QueueLoadFileInGP2(gCallToArmsStringPath_020f1368, gCallToArmsStringFileName_020f1382, NULL);
 #endif
         arg0->unknown_35_++;
     } else if (var1 == 1) {
-        if (var0->GetTaskStatus(arg0->unknown_2c_)) {
+        if (var0->GetTaskStatus(arg0->loadTaskId_2c_)) {
             void* var2;
             unsigned int var3;
-            var0->GetLoadedFileByID(arg0->unknown_2c_, &var2, &var3);
-            arg0->unknown_0_.Reset();
-            ((StringList*)(&arg0->unknown_14_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_0_), (const void*)(var2), var3);
-            var0->RemoveTask(arg0->unknown_2c_);
-            arg0->unknown_2c_ = -1;
+            var0->GetLoadedFileByID(arg0->loadTaskId_2c_, &var2, &var3);
+            arg0->allocator_0_.Reset();
+            ((StringList*)(&arg0->stringList_14_))->LoadFromMemory((SafeAllocator*)(&arg0->allocator_0_), (const void*)(var2), var3);
+            var0->RemoveTask(arg0->loadTaskId_2c_);
+            arg0->loadTaskId_2c_ = -1;
             arg0->unknown_35_++;
         }
     } else if (var1 == 2) {
