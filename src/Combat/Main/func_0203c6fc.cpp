@@ -34,40 +34,40 @@ struct Struct_0203c108_2 {
 
 // USA: ReleaseSpriteTextSlot_0203c6fc
 #if defined(jpn)
-extern "C" ARM void func_0203cbe4(struct Struct_0203c108_2* spriteTextManager, const short* slotIndex)
+extern "C" ARM void func_0203cbe4(struct Struct_0203c108_2* arg0, const short* arg1)
 #else
-extern "C" ARM void ReleaseSpriteTextSlot_0203c6fc(struct Struct_0203c108_2* spriteTextManager, short slotIndex)
+extern "C" ARM void ReleaseSpriteTextSlot_0203c6fc(struct Struct_0203c108_2* arg0, short arg1)
 #endif
 {
 #if defined(jpn)
-    if (slotIndex == NULL) return;
-    for (int slot = 0; slot < 10; ++slot) {
-        short refCount = slotIndex[slot];
-        if (refCount < 0) continue;
-        Struct_0203c6fc* var2 = &spriteTextManager->unknown_4_[refCount];
-        Struct_0203c6fc* var3 = &spriteTextManager->unknown_4_[refCount + 1];
+    if (arg1 == NULL) return;
+    for (int var0 = 0; var0 < 10; ++var0) {
+        short var1 = arg1[var0];
+        if (var1 < 0) continue;
+        Struct_0203c6fc* var2 = &arg0->unknown_4_[var1];
+        Struct_0203c6fc* var3 = &arg0->unknown_4_[var1 + 1];
         if (var2->unknown_e_ != 0 && var3->unknown_e_ != 0) {
             --var2->unknown_e_;
             --var3->unknown_e_;
             if (var2->unknown_e_ == 0 && var3->unknown_e_ == 0) {
-                spriteTextManager->unknown_612_ -= 2;
+                arg0->unknown_612_ -= 2;
             }
         }
     }
 #else
-    struct Struct_0203c6fc* slot;
-    int refCount;
-    if (slotIndex < 0) {
+    struct Struct_0203c6fc* var0;
+    int var1;
+    if (arg1 < 0) {
         return;
     }
-    slot = &spriteTextManager->slots_4_[slotIndex];
-    refCount = slot->refCount_24_;
-    if (refCount == 0) {
+    var0 = &arg0->slots_4_[arg1];
+    var1 = var0->refCount_24_;
+    if (var1 == 0) {
         return;
     }
-    slot->refCount_24_ = refCount - 1;
-    if (((refCount - 1) & 0xff) == 0) {
-        spriteTextManager->usedSlotCount_512_--;
+    var0->refCount_24_ = var1 - 1;
+    if (((var1 - 1) & 0xff) == 0) {
+        arg0->usedSlotCount_512_--;
     }
 #endif
 }
