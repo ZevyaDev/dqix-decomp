@@ -14,7 +14,7 @@ struct Struct_ov027_021dbdec {
 
 struct Struct_ov027_021dbdec_2 {
     unsigned short commandId_0_;
-    unsigned short unknown_2_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short eventType_8_;
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     switch (var0->commandId_0_) {
     case 0:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
             var1->eventCallback_51c_(0x15, var0);
@@ -126,7 +126,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 0x1d:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
             gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_0_ = var1->unknown_440_;
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 10:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
             switch (var0->eventType_8_) {
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 11:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
             arg0 = (void*)var1->unknown_520_;
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 12:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->unknown_5e0_ = 0;
             var1->eventCallback_51c_(0xb, var0);
         } else {
@@ -299,9 +299,9 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
 
     case 15:
         var1->unknown_50c_ = 0;
-        if (var0->unknown_2_ == 0) {
+        if (var0->result_2_ == 0) {
             var1->eventCallback_51c_(8, var0);
-        } else if (var0->unknown_2_ == 9) {
+        } else if (var0->result_2_ == 9) {
             var1->eventCallback_51c_(0x29, var0);
         } else {
             var1->eventCallback_51c_(0x12, var0);
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 1:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->unknown_526_ = 0;
             var1->eventCallback_51c_(0x100, var0);
         } else {
@@ -323,7 +323,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         return;
 
     case 2:
-        if (var0->unknown_2_ != 0) {
+        if (var0->result_2_ != 0) {
             var1->unknown_526_ = 0;
             var1->eventCallback_51c_(0x100, var0);
         } else {

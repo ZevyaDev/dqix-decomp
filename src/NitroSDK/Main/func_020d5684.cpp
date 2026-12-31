@@ -29,7 +29,7 @@ struct Struct_020d424c
 struct Struct_020d424c_2
 {
     void* unknown_0_;
-    Struct_020d424c* unknown_4_;
+    Struct_020d424c* pStatus_4_;
 };
 
 struct Struct_020d5684_3
@@ -91,7 +91,7 @@ extern "C" ARM int func_020d5684(Type_020d42e0 arg0, unsigned short* arg1, unsig
 {
     int var0;
     Struct_020d424c_2* const var1 = GetWirelessDriver_020d41d8();
-    Struct_020d424c* const var2 = var1->unknown_4_;
+    Struct_020d424c* const var2 = var1->pStatus_4_;
     var0 = CheckWirelessState_020d424c(2, 7, 8);
     if (var0 != 0)
         return var0;

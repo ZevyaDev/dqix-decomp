@@ -36,10 +36,10 @@ struct Struct_ov016_0218f16c_3 {
     const unsigned char* pChromaBuffer_4_;
     unsigned char* pProcessedLumaBuffer_8_;
     unsigned char* pProcessedChromaBuffer_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int frameWidth_10_;
+    int frameHeight_14_;
     unsigned int unknown_18_;
-    void* unknown_1c_;
+    void* pClampTable_1c_;
     int unknown_20_;
 };
 extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
@@ -64,10 +64,10 @@ extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned sho
         var0.pChromaBuffer_4_ = arg0->pChromaBuffers_60_[arg0->frameReadIndex_c4_];
         var0.pProcessedLumaBuffer_8_ = arg0->pProcessedLumaBuffer_68_;
         var0.pProcessedChromaBuffer_c_ = arg0->pProcessedChromaBuffer_6c_;
-        var0.unknown_10_ = arg0->frameWidth_10_;
-        var0.unknown_14_ = arg0->frameHeight_14_;
+        var0.frameWidth_10_ = arg0->frameWidth_10_;
+        var0.frameHeight_14_ = arg0->frameHeight_14_;
         var0.unknown_18_ = arg0->unknown_64_[arg0->frameReadIndex_c4_];
-        var0.unknown_1c_ = GetMovieByteClampTable_ov016_0218fe30();
+        var0.pClampTable_1c_ = GetMovieByteClampTable_ov016_0218fe30();
         if (arg3 == 2) var0.unknown_20_ = 0;
         else var0.unknown_20_ = 1;
         func_ov016_0219c514(&var0);

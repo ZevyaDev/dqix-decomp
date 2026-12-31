@@ -23,7 +23,7 @@ typedef void (*Type_01ff8b48_3)(int status, int numChannels, void* buffer[], uns
 struct Struct_020bf79c_3 {
     char unknown_0_[0xa8];
     char unknown_a8_[0x18];
-    unsigned char unknown_c0_;
+    unsigned char sampleFormat_c0_;
     unsigned char unknown_c1_;
     unsigned char channelCount_c2_;
     unsigned char unknown_c3_;
@@ -38,7 +38,7 @@ struct Struct_020bf79c_3 {
     unsigned int lastBlockSize_e0_;
     unsigned int lastBlockSampleCount_e4_;
     char unknown_e8_[0x10];
-    Struct_020bf79c unknown_f8_[6];
+    Struct_020bf79c decodeStates_f8_[6];
     int unknown_110_0_ : 1;
     int unknown_110_1_ : 1;
     int unknown_110_2_ : 1;
@@ -77,15 +77,15 @@ struct Struct_020bf79c_2 {
     void* unknown_0_[2];
     Struct_020bf79c_3* pPlayer_8_;
     int unknown_c_;
-    int unknown_10_;
-    void* unknown_14_[6];
-    unsigned int unknown_2c_;
+    int channelCount_10_;
+    void* pBuffers_14_[6];
+    unsigned int bufferSize_2c_;
 };
 
 struct Struct_021103b0_6 {
     int unknown_0_;
     unsigned char* unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pReadBuffer_8_;
 };
 
 extern const signed char gNibbleDecodeStepIndexChanges_020e9338[16];
@@ -151,11 +151,11 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
 
     var2 = 0;
 
-    var3 = arg0->unknown_2c_;
+    var3 = arg0->bufferSize_2c_;
     while (var3 > 0) {
         if (var0->unknown_110_5_) {
-            for (var13 = 0; var13 < arg0->unknown_10_; var13++) {
-                VectorizedMemset((unsigned char*)(arg0->unknown_14_[var13]) + var2, 0, var3);
+            for (var13 = 0; var13 < arg0->channelCount_10_; var13++) {
+                VectorizedMemset((unsigned char*)(arg0->pBuffers_14_[var13]) + var2, 0, var3);
             }
             break;
         }
@@ -174,7 +174,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
         var7 -= var4 * var0->blockSampleCount_dc_;
 
         var10 = var3;
-        if (var0->unknown_c0_ != 0) {
+        if (var0->sampleFormat_c0_ != 0) {
             var10 >>= 1;
         }
 
@@ -202,7 +202,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
 
         var8 = var7;
         var11 = var10;
-        switch (var0->unknown_c0_) {
+        switch (var0->sampleFormat_c0_) {
         case 0:
             var12 = var11;
             break;
@@ -231,18 +231,18 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
         var9 += var4 * var0->blockSize_d8_ * var0->channelCount_c2_;
         var9 += var0->dataOffset_d0_;
 
-        for (var13 = 0; var13 < arg0->unknown_10_; var13++) {
+        for (var13 = 0; var13 < arg0->channelCount_10_; var13++) {
             void* var15;
             void* var16;
 
-            var15 = var16 = (unsigned char*)(arg0->unknown_14_[var13]) + var2;
+            var15 = var16 = (unsigned char*)(arg0->pBuffers_14_[var13]) + var2;
 
             if (var13 < var0->channelCount_c2_) {
                 int var17;
 
-                if (var0->unknown_c0_ == 2) {
+                if (var0->sampleFormat_c0_ == 2) {
                     LockMutex(&gNibbleDecodeBufferMutex_021103c8);
-                    var16 = gStreamPlayerState_021103b0.unknown_8_;
+                    var16 = gStreamPlayerState_021103b0.pReadBuffer_8_;
                 }
 
                 var17 = var0->readFunction_16c_(var0, var16, var12, var9 + var13 * var5);
@@ -252,15 +252,15 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                     var10 = 0;
                     var1 = 0;
                     var0->unknown_110_5_ = 1;
-                    if (var0->unknown_c0_ == 2) {
+                    if (var0->sampleFormat_c0_ == 2) {
                         UnlockMutex(&gNibbleDecodeBufferMutex_021103c8);
                     }
                     break;
                 }
 
-                if (var0->unknown_c0_ == 2) {
-                    Struct_020bf79c* var18 = &var0->unknown_f8_[var13];
-                    unsigned char* var19 = gStreamPlayerState_021103b0.unknown_8_;
+                if (var0->sampleFormat_c0_ == 2) {
+                    Struct_020bf79c* var18 = &var0->decodeStates_f8_[var13];
+                    unsigned char* var19 = gStreamPlayerState_021103b0.pReadBuffer_8_;
                     short* var20 = (short*)var15;
                     unsigned int var21;
                     unsigned int var22;
@@ -294,7 +294,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                 if (var0->unknown_110_6_) {
                     VectorizedMemset(var15, 0, var11);
                 } else {
-                    VectorizedInvertedMemcpy((unsigned char*)(arg0->unknown_14_[0]) + var2, var15, var11);
+                    VectorizedInvertedMemcpy((unsigned char*)(arg0->pBuffers_14_[0]) + var2, var15, var11);
                 }
             }
         }
@@ -320,13 +320,13 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
     }
 
     if (var0->bufferCallback_134_ != NULL) {
-        var0->bufferCallback_134_(arg0->unknown_c_, arg0->unknown_10_, arg0->unknown_14_, arg0->unknown_2c_,
-                             var0->unknown_c0_ == 0 ? Enum_020bf79c_0 : Enum_020bf79c_1,
+        var0->bufferCallback_134_(arg0->unknown_c_, arg0->channelCount_10_, arg0->pBuffers_14_, arg0->bufferSize_2c_,
+                             var0->sampleFormat_c0_ == 0 ? Enum_020bf79c_0 : Enum_020bf79c_1,
                              var0->pBufferCallbackData_138_);
     }
 
-    for (var13 = 0; var13 < arg0->unknown_10_; var13++) {
-        CleanInvalidateCacheRange((const void*)(arg0->unknown_14_[var13]), arg0->unknown_2c_);
+    for (var13 = 0; var13 < arg0->channelCount_10_; var13++) {
+        CleanInvalidateCacheRange((const void*)(arg0->pBuffers_14_[var13]), arg0->bufferSize_2c_);
     }
 
     if (arg0->unknown_c_ == 0) {

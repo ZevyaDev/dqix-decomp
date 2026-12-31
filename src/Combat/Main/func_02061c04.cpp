@@ -250,7 +250,7 @@ union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknow
 struct Struct_02061c04_32 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 1; unsigned int unknown_1_3_ : 21; };
 struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
 
-struct Struct_02061c04_4 { short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_, unknown_c_, unknown_e_; };
+struct Struct_02061c04_4 { short recipeId_0_; unsigned short unknown_2_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_, unknown_c_, unknown_e_; };
 
 static inline char *inline_02061c04(void *arg0) { return (char *)arg0 + REGION_VALUE(0x2c4, 0x104); }
 static inline char *inline_02061c04_2(char *arg0) { return arg0 + REGION_VALUE(0x7000, 0x7400); }
@@ -801,13 +801,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     case 0xa1: {
         var17.unknown_14_.unknown_2_ &= ~1;
-        var17.unknown_14_.unknown_0_ = -1;
+        var17.unknown_14_.recipeId_0_ = -1;
         var17.unknown_14_.unknown_2_ &= ~2;
         var17.unknown_14_.unknown_2_ &= ~0xfffcu;
         var17.recipeId_0_ = action->unknown_2_;
-        if (GetAlchemyRecipeStates_020ac2d4(0, &var17.recipeId_0_, &var17.unknown_14_.unknown_0_, 1)) {
+        if (GetAlchemyRecipeStates_020ac2d4(0, &var17.recipeId_0_, &var17.unknown_14_.recipeId_0_, 1)) {
             var17.unknown_14_.unknown_2_ |= 2;
-            SetAlchemyRecipeStates_020ac104(&g_fileScratchSpace, &var17.unknown_14_.unknown_0_, 1);
+            SetAlchemyRecipeStates_020ac104(&g_fileScratchSpace, &var17.unknown_14_.recipeId_0_, 1);
         }
         return 1;
     }
@@ -1433,7 +1433,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             var213->completedQuestCount_14_0_ = var212->completedQuestCount_b_0_;
             var213->canvassedGuestCount_15_0_ = var212->canvassedGuestCount_11_1_;
             var213->maxHP_16_6_ = var215;
-            var213->partyWipeCount_18_0_ = var212->unknown_40_0_;
+            var213->partyWipeCount_18_0_ = var212->partyWipeCount_40_0_;
             var213->totalGold_1c_ = *(unsigned int *)((char *)var214 + 0xf6c) + *(unsigned int *)((char *)var214 + 0xf68);
             var213->unknown_1b_0_ = 1;
         }

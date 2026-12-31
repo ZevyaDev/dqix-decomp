@@ -12,7 +12,7 @@ struct Struct_020d424c
 struct Struct_020d424c_2
 {
     void* unknown_0_;
-    Struct_020d424c* unknown_4_;
+    Struct_020d424c* pStatus_4_;
 };
 
 struct Struct_020d49c4
@@ -48,8 +48,8 @@ extern "C" ARM const Struct_020d49c4* func_020d49c4(const void* arg0, unsigned s
         return NULL;
     if (arg1 < 1 || arg1 > 15)
         return NULL;
-    InvalidateDataCacheRange(&var2->unknown_4_->unknown_182_, 2);
-    if (!(var2->unknown_4_->unknown_182_ & (1 << arg1)))
+    InvalidateDataCacheRange(&var2->pStatus_4_->unknown_182_, 2);
+    if (!(var2->pStatus_4_->unknown_182_ & (1 << arg1)))
         return NULL;
     if (var0->entryCount_4_ == 0)
         return NULL;

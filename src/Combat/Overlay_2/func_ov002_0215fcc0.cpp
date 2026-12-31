@@ -8,7 +8,7 @@ struct MessageWindow_020465c0;
 struct Struct_0201099c_3;
 struct Struct_ov002_0215fcc0 {
     int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
     unsigned short currMP_6_;
 };
 struct Struct_ov002_0216ca30 {
@@ -86,7 +86,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     ClearMessageParams_02046380(messageWindow);
     struct Struct_ov002_0216ca30 valueXPositions = gTacticsStatValueXPositions_ov002_0216ca30;
     int statValues[7]         = {
-        (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->unknown_4_,
+        (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->currHP_4_,
         member->baseStats_->primaryStats.maxHP,
         (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->currMP_6_,
         member->baseStats_->primaryStats.maxMP,

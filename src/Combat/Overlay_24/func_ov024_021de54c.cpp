@@ -21,11 +21,11 @@ struct Struct_ov024_021de54c_3 { char unknown_0_[0x1c]; unsigned char unknown_1c
 struct Struct_ov024_021de54c_4 { char unknown_0_[0xc]; struct Struct_ov024_021de54c_3* pTarget_c_; void* unknown_10_; int unknown_14_; };
 struct Struct_ov024_021de54c_5 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int actionId_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	char unknown_8_[0x18];
-	struct Struct_ov024_021de54c_2 unknown_20_;
-	struct Struct_ov024_021de54c_2 unknown_24_;
+	struct Struct_ov024_021de54c_2 messageIds_20_;
+	struct Struct_ov024_021de54c_2 resultMessageIds_24_;
 };
 struct Struct_ov024_021de54c {
 	char unknown_0_[0x130];
@@ -46,14 +46,14 @@ extern "C" ARM void* func_ov024_021de54c(struct Struct_ov024_021de54c_4* arg0, i
 	struct Struct_ov024_021de54c* var0 = (struct Struct_ov024_021de54c*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
 	if (!var0) return 0;
 	unsigned short var1;
-	if (ApplySeed_02084a64(var0->pPartyMemberData_150_, arg3->unknown_4_0_) > 0) {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
+	if (ApplySeed_02084a64(var0->pPartyMemberData_150_, arg3->actionId_4_0_) > 0) {
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.unknown_2_4_, arg3->resultMessageIds_24_.unknown_0_0_);
 		CalculatePartyMemberStats_02083e28(var0->pPartyMemberData_150_, 0);
 		RefreshPartyMemberCombatStats_02089494(var0->pCurrentStats_138_, var0->pStatus_130_, var0->pBaseStats_134_);
 		ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
 		arg0->unknown_14_++;
 	} else {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.unknown_2_4_);
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
 	}
 	void* var2 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 	if (!var2) return 0;

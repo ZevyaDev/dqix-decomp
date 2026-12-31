@@ -7,7 +7,7 @@ extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 
 struct Struct_ov003_0215eeb8 {
     char unknown_0_[8];
-    void* unknown_8_;
+    void* pText_8_;
     char unknown_c_[4];
     int textBufferSize_10_;
     char unknown_14_[0x1f - 0x14];
@@ -16,7 +16,7 @@ struct Struct_ov003_0215eeb8 {
 
 // USA: func_ov003_0215eeb8
 extern "C" ARM int func_ov003_0215eeb8(struct Struct_ov003_0215eeb8* arg0) {
-    void* var0 = arg0->unknown_8_;
+    void* var0 = arg0->pText_8_;
     unsigned char var1 = arg0->unknown_1f_;
     char var2[0x100];
     int var3;

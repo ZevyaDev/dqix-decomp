@@ -22,7 +22,7 @@ struct Struct_ov031_02215ce0_6 {
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned long unknown_4_;
-    unsigned short unknown_8_;
+    unsigned short settingsId_8_;
     unsigned char unknown_a_;
     union {
         unsigned char unknown_b_;
@@ -31,7 +31,7 @@ struct Struct_ov031_02215ce0_6 {
     unsigned short unknown_c_;
     unsigned short unknown_e_;
     union {
-        unsigned short unknown_10_[56];
+        unsigned short encryptedSettings_10_[56];
         struct {
             unsigned short unknown_0_[4];
             unsigned short unknown_8_[8];
@@ -154,7 +154,7 @@ ARM void func_ov031_02215ce0(void* arg0) {
                     int var3 = 0;
                     var2 = 0;
                     if (var2 < gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a88_) {
-                        unsigned short var4 = var0->unknown_10_[var1]->unknown_40_.unknown_8_;
+                        unsigned short var4 = var0->unknown_10_[var1]->unknown_40_.settingsId_8_;
                         do {
                             unsigned short var5 = gAccessPointSettingsScanWork_ov031_0224e5d8->entryIds_1a68_[var2];
                             if (var5 == var4) {
@@ -170,7 +170,7 @@ ARM void func_ov031_02215ce0(void* arg0) {
                         unsigned short var8;
                         Struct_ov031_02215ce0_5* var9;
                         unsigned short var10;
-                        VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_40_.unknown_10_,
+                        VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_40_.encryptedSettings_10_,
                             &gAccessPointSettingsScanWork_ov031_0224e5d8->accessPointSettings_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_], 0x70);
                         VectorizedInvertedMemcpy(&magic, var6, 4);
                         VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_4_ + 2, var6 + 4, 4);
@@ -187,7 +187,7 @@ ARM void func_ov031_02215ce0(void* arg0) {
                             VectorizedMemset(&var9->accessPointSettings_1348_[var9->unknown_1a8c_], 0, 0x70);
                         } else {
                             var9->entryScores_1a48_[var9->unknown_1a8c_] = func_ov031_02215ccc((unsigned char)var0->unknown_10_[var1]->unknown_2_);
-                            gAccessPointSettingsScanWork_ov031_0224e5d8->entryIds_1a68_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_] = var0->unknown_10_[var1]->unknown_40_.unknown_8_;
+                            gAccessPointSettingsScanWork_ov031_0224e5d8->entryIds_1a68_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_] = var0->unknown_10_[var1]->unknown_40_.settingsId_8_;
                             gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_ = (gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_ + 1) % 16;
                             ++gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a88_;
                             var9 = gAccessPointSettingsScanWork_ov031_0224e5d8;

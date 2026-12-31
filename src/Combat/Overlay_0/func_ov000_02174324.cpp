@@ -5,7 +5,7 @@ struct Struct_ov000_02174324 {
     char unknown_0_[0x25];
     unsigned char unknown_25_;
     char unknown_26_[0x28 - 0x26];
-    unsigned int unknown_28_;
+    unsigned int statusFlags_28_;
     char unknown_2c_[0x2f - 0x2c];
     unsigned char unknown_2f_;
 };
@@ -44,13 +44,13 @@ extern "C" ARM int func_ov000_02174324(struct Struct_ov000_02174324_3* arg0, int
 
     int var1 = 0;
     int var2 = 0;
-    unsigned int var3 = var0->unknown_28_;
+    unsigned int var3 = var0->statusFlags_28_;
     unsigned char var4;
     unsigned char var5;
 
     while (gPartyMemberPanelStatusIconFlags_ov000_02183460[var1] != 0) {
         unsigned int var6 = gPartyMemberPanelStatusIconFlags_ov000_02183460[var1];
-        if (var0->unknown_28_ & var6) {
+        if (var0->statusFlags_28_ & var6) {
             if (var6 == 2 && var0->unknown_2f_ != 2 && var1 == 4) {
                 var1++;
                 continue;

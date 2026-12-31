@@ -3,10 +3,10 @@
 
 struct Struct_ov024_021ea584_3 {
     unsigned char unknown_0_[0x8e50];
-    short unknown_8e50_;
-    short unknown_8e52_;
+    short chainTargetIndex_8e50_;
+    short chainActionId_8e52_;
     unsigned char unknown_8e54_[4];
-    int unknown_8e58_;
+    int pChainAction_8e58_;
     unsigned char unknown_8e5c_[0x26];
     signed char chainSide_8e82_;
     signed char unknown_8e83_;
@@ -60,17 +60,17 @@ extern "C" ARM void func_ov024_021ea584(Struct_ov024_021ea584* arg0, int arg1, i
     if (arg3->isChainable_2f_3_) {
         if (inline_ov000_02169850(arg1)) {
             if (arg0->pBattle_10_->chainSide_8e82_ != 1) arg0->pBattle_10_->unknown_8e83_ = 0;
-            else if (arg0->pBattle_10_->unknown_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
+            else if (arg0->pBattle_10_->pChainAction_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
             arg0->pBattle_10_->chainSide_8e82_ = 1;
         } else {
             if (arg0->pBattle_10_->chainSide_8e82_ != 2) arg0->pBattle_10_->unknown_8e83_ = 0;
-            else if (arg0->pBattle_10_->unknown_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
+            else if (arg0->pBattle_10_->pChainAction_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
             arg0->pBattle_10_->chainSide_8e82_ = 2;
         }
-        if (arg3->id_4_0_ != arg0->pBattle_10_->unknown_8e52_) arg0->pBattle_10_->unknown_8e83_ = 0;
-        arg0->pBattle_10_->unknown_8e52_ = arg3->id_4_0_;
-        if (arg2 != arg0->pBattle_10_->unknown_8e50_) arg0->pBattle_10_->unknown_8e83_ = 0;
-        arg0->pBattle_10_->unknown_8e50_ = arg2;
-        arg0->pBattle_10_->unknown_8e58_ = arg0->pCurrentAction_4_;
+        if (arg3->id_4_0_ != arg0->pBattle_10_->chainActionId_8e52_) arg0->pBattle_10_->unknown_8e83_ = 0;
+        arg0->pBattle_10_->chainActionId_8e52_ = arg3->id_4_0_;
+        if (arg2 != arg0->pBattle_10_->chainTargetIndex_8e50_) arg0->pBattle_10_->unknown_8e83_ = 0;
+        arg0->pBattle_10_->chainTargetIndex_8e50_ = arg2;
+        arg0->pBattle_10_->pChainAction_8e58_ = arg0->pCurrentAction_4_;
     } else ResetActionChain_ov000_0215cd80(arg0->pBattle_10_);
 }

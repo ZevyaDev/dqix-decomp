@@ -15,11 +15,11 @@ extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021ca6dc {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
-    unsigned short unknown_0_6_ : 3;
-    unsigned short unknown_1_1_ : 3;
-    unsigned short unknown_1_4_ : 2;
+    unsigned short poisonType_0_0_ : 2;
+    unsigned short inactiveCause_0_2_ : 4;
+    unsigned short dazzleType_0_6_ : 3;
+    unsigned short fourceType_1_1_ : 3;
+    unsigned short enthrallKind_1_4_ : 2;
     unsigned short unknown_1_6_ : 2;
 };
 
@@ -72,16 +72,16 @@ extern "C" ARM void func_ov017_021ca6dc(void* arg0, struct Struct_ov017_021ca6dc
         return;
     }
     struct Struct_ov017_021ca6dc_2* var3 = (struct Struct_ov017_021ca6dc_2*)((char*)var0 + 0x158 + var2 * 0xa4);
-    unsigned char var4 = arg1->unknown_8_.unknown_0_0_;
-    var3->statusFields_22_.unknown_0_0_ = var4;
-    unsigned char var5 = arg1->unknown_8_.unknown_0_2_;
-    var3->statusFields_22_.unknown_0_2_ = var5;
-    unsigned char var6 = arg1->unknown_8_.unknown_0_6_;
-    var3->statusFields_22_.unknown_0_6_ = var6;
-    unsigned char var7 = arg1->unknown_8_.unknown_1_1_;
+    unsigned char var4 = arg1->unknown_8_.poisonType_0_0_;
+    var3->statusFields_22_.poisonType_0_0_ = var4;
+    unsigned char var5 = arg1->unknown_8_.inactiveCause_0_2_;
+    var3->statusFields_22_.inactiveCause_0_2_ = var5;
+    unsigned char var6 = arg1->unknown_8_.dazzleType_0_6_;
+    var3->statusFields_22_.dazzleType_0_6_ = var6;
+    unsigned char var7 = arg1->unknown_8_.fourceType_1_1_;
     SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var3, var7);
-    unsigned char var8 = arg1->unknown_8_.unknown_1_4_;
-    var3->statusFields_22_.unknown_1_4_ = var8;
+    unsigned char var8 = arg1->unknown_8_.enthrallKind_1_4_;
+    var3->statusFields_22_.enthrallKind_1_4_ = var8;
     var3->tensionStage_24_ = arg1->tensionStage_a_;
     var3->nameSuffixIndex_25_ = arg1->nameSuffixIndex_b_;
     var3->maxHP_4_ = arg1->maxHP_c_;

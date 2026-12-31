@@ -20,11 +20,11 @@ struct Struct_ov024_021e1cbc_7 { unsigned short unknown_0_; char unknown_2_[0x18
 struct Struct_ov024_021e1cbc_8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 2; unsigned char unknown_0_6_ : 2; };
 struct Struct_ov024_021e1cbc_9 {
     char unknown_0_[0x81b1];
-    Struct_ov024_021e1cbc_8 unknown_81b1_;
+    Struct_ov024_021e1cbc_8 encounterCounts_81b1_;
     char unknown_81b2_[2];
-    Struct_ov024_021e1cbc_7 unknown_81b4_[4];
+    Struct_ov024_021e1cbc_7 enemyGroups_81b4_[4];
     char unknown_8214_[0x8e18 - 0x81b4 - 4 * 0x18];
-    char* unknown_8e18_;
+    char* pBattleSetup_8e18_;
 };
 
 struct Struct_ov024_021e1cbc { char unknown_0_[0x1a]; unsigned short unknown_1a_; unsigned short unknown_1c_; };
@@ -44,9 +44,9 @@ extern "C" ARM void* func_ov024_021e1cbc(Struct_ov024_021e1cbc_3* arg0, int arg1
 	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	int var1 = 0;
-	char* var2 = arg0->pBattle_10_->unknown_8e18_;
-	for (int var3 = 0; var3 < arg0->pBattle_10_->unknown_81b1_.unknown_0_4_; var3++) {
-		Struct_ov024_021e1cbc_4* var4 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2 + 0x684), arg0->pBattle_10_->unknown_81b4_[var3].unknown_0_);
+	char* var2 = arg0->pBattle_10_->pBattleSetup_8e18_;
+	for (int var3 = 0; var3 < arg0->pBattle_10_->encounterCounts_81b1_.unknown_0_4_; var3++) {
+		Struct_ov024_021e1cbc_4* var4 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2 + 0x684), arg0->pBattle_10_->enemyGroups_81b4_[var3].unknown_0_);
 		if (var4 && var4->unknown_8_) var1 = 1;
 	}
 	if (!var1) {

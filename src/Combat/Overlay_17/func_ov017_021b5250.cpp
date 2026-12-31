@@ -27,10 +27,10 @@ extern char data_ov017_021d7bc3;
 
 struct Struct_ov017_021b5250_2 {
     char unknown_0_[0x10];
-    SafeAllocator* unknown_10_;
-    SafeAllocator* unknown_14_;
+    SafeAllocator* pMonsterAllocator_10_;
+    SafeAllocator* pStringAllocator_14_;
     char unknown_18_[Enum_ov017_021b5250_68 - 0x18];
-    Struct_0209c0c0 unknown_44_;
+    Struct_0209c0c0 monsterIds_44_;
     char unknown_5e_[Enum_ov017_021b5250_760 - Enum_ov017_021b5250_68 - sizeof(Struct_0209c0c0)];
     char unknown_2f8_[12];
 };
@@ -60,13 +60,13 @@ extern "C" ARM void func_ov017_021b5250(Struct_ov017_021b5250* arg0) {
             Struct_ov017_021b5250_2* var3 = arg0->pActiveZone_8_;
             unsigned short var4[12];
             __clear(var4, sizeof(var4));
-            short var5 = (short)CopyZoneMonsterIds_0209c0c0(&var3->unknown_44_, (Struct_0209c0c0*)var4);
+            short var5 = (short)CopyZoneMonsterIds_0209c0c0(&var3->monsterIds_44_, (Struct_0209c0c0*)var4);
             char* var6 = arg0->pActiveZone_8_->unknown_2f8_;
             ClearMonsterTable_0206efc4(var6);
             Struct_ov017_021b5250_2* var7 = arg0->pActiveZone_8_;
-            func_0206f230(var6, var7->unknown_10_, (Struct_0206efd8*)var2, var1, (short*)var4, var5
+            func_0206f230(var6, var7->pMonsterAllocator_10_, (Struct_0206efd8*)var2, var1, (short*)var4, var5
 #if !defined(jpn)
-                , var7->unknown_14_, arg0->pPaddingSizes_14_
+                , var7->pStringAllocator_14_, arg0->pPaddingSizes_14_
 #endif
             );
         }

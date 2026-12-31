@@ -797,9 +797,9 @@ extern "C" ARM void SendIPPacket_ov031_0220116c(unsigned char* payload, unsigned
 }
 
 struct Struct_ov031_02201364 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short messageType_0_;
+    unsigned short checksum_2_;
+    unsigned short contextAddressLow_4_;
     unsigned short unknown_6_;
 };
 struct Struct_ov031_02201364_2 {
@@ -818,9 +818,9 @@ struct Struct_ov031_02201364_3 {
 // USA: func_ov031_02201364
 extern "C" ARM void func_ov031_02201364(unsigned char* arg0, unsigned int arg1, Struct_ov031_02201364_3* arg2) {
     Struct_ov031_02201364_2* var0 = arg2->pSendBuffer_4c_;
-    var0->unknown_22_.unknown_0_ = 8;
-    var0->unknown_22_.unknown_4_ = (unsigned int)gContextScheduler_02111304.activeContext;
-    var0->unknown_22_.unknown_2_ = 0;
+    var0->unknown_22_.messageType_0_ = 8;
+    var0->unknown_22_.contextAddressLow_4_ = (unsigned int)gContextScheduler_02111304.activeContext;
+    var0->unknown_22_.checksum_2_ = 0;
     unsigned short var1 = inline_ov031_02201364();
     arg2->unknown_a_ = var1;
     var0->unknown_22_.unknown_6_ = var1;
@@ -829,7 +829,7 @@ extern "C" ARM void func_ov031_02201364(unsigned char* arg0, unsigned int arg1, 
     var3 = AddBytesToChecksum_ov031_022005b4(arg0, arg1, var3);
     int var4 = FinishChecksum_ov031_02200668((unsigned short)var3);
     int var5 = var4 << 8;
-    var0->unknown_22_.unknown_2_ = (var4 >> 8) | var5;
+    var0->unknown_22_.checksum_2_ = (var4 >> 8) | var5;
     SendIPPacket_ov031_0220116c(var2, 8, arg0, arg1, arg2->unknown_1c_, 1);
 }
 
@@ -1453,7 +1453,7 @@ extern "C" ARM void func_ov031_02202334(void* arg0, Struct_ov031_02202334_2* arg
 }
 
 struct Struct_ov031_0220242c {
-    ProcessorContext* unknown_0_;
+    ProcessorContext* pContext_0_;
     int unknown_4_;
     unsigned char unknown_8_;
     unsigned char unknown_9_[0x1b];
@@ -1508,7 +1508,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
         var0->unknown_8_ = 4;
         if (var0->unknown_4_ == 1) {
             var0->unknown_4_ = 0;
-            MarkContextReadyAndSwitch(var0->unknown_0_);
+            MarkContextReadyAndSwitch(var0->pContext_0_);
         }
         if (!arg2)
             break;
@@ -1532,7 +1532,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
             SetIRQInterruptState(var7);
             if (var0->unknown_4_ == 2) {
                 var0->unknown_4_ = 0;
-                MarkContextReadyAndSwitch(var0->unknown_0_);
+                MarkContextReadyAndSwitch(var0->pContext_0_);
             }
         }
         if (var6 && (var2 & 1)) {
@@ -1541,7 +1541,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
             SendFinishAndAcknowledgement_ov031_02201f98((int)var0, 0);
             if (!arg2 && var0->unknown_4_ == 2) {
                 var0->unknown_4_ = 0;
-                MarkContextReadyAndSwitch(var0->unknown_0_);
+                MarkContextReadyAndSwitch(var0->pContext_0_);
             }
         } else if (arg2) {
             SendAcknowledgement_ov031_02201f84((int)var0, 0);
@@ -1555,7 +1555,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
             var0->unknown_8_ = 0;
             if (var0->unknown_4_ == 2) {
                 var0->unknown_4_ = 0;
-                MarkContextReadyAndSwitch(var0->unknown_0_);
+                MarkContextReadyAndSwitch(var0->pContext_0_);
             }
         } else {
             if (arg2) {
@@ -1570,7 +1570,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
         var0->unknown_8_ = 0;
         if (var0->unknown_4_ == 2) {
             var0->unknown_4_ = 0;
-            MarkContextReadyAndSwitch(var0->unknown_0_);
+            MarkContextReadyAndSwitch(var0->pContext_0_);
         }
         break;
     default:
@@ -1583,7 +1583,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
 }
 
 struct Struct_ov031_02202744 {
-	ProcessorContext* unknown_0_;
+	ProcessorContext* pContext_0_;
 	int unknown_4_;
 	unsigned char unknown_8_;
 	unsigned char unknown_9_[0x24 - 0x9];
@@ -1606,7 +1606,7 @@ extern "C" ARM void func_ov031_02202744(int arg0, int arg1, int arg2) {
 		var0->unknown_8_ = 0;
 		if (var0->unknown_4_ != 2) return;
 		var0->unknown_4_ = 0;
-		MarkContextReadyAndSwitch(var0->unknown_0_);
+		MarkContextReadyAndSwitch(var0->pContext_0_);
 		return;
 	case 4:
 		var0->unknown_24_++;

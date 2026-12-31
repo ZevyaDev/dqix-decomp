@@ -22,7 +22,7 @@ struct Struct_ov023_021ffa34_2 {
     short unknown_2_;
     short* pIdFilter_4_;
     int unknown_8_;
-    void* unknown_c_;
+    void* pSortList_c_;
 };
 extern struct Struct_ov023_021ffa34_2 gItemSortListScriptContext_ov023_021ffa34;
 
@@ -50,6 +50,6 @@ extern "C" ARM int func_ov023_021e11ec(void* arg0) {
     var4.nameSortIndex_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
     var4.category_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x18)))->ToInt();
     var4.subcategory_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x20)))->ToInt();
-    func_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, &var4);
+    func_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.pSortList_c_, &var4);
     return 1;
 }

@@ -28,12 +28,12 @@ extern "C" int func_020d2ff0(const char*);
 
 struct Struct_ov008_02188730 {
     unsigned char unknown_0_[0x14];
-    int unknown_14_, unknown_18_;
+    int unknown_14_, positionY_18_;
     unsigned char unknown_1c_[6];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     unsigned char unknown_23_[2];
-    signed char unknown_25_;
-    signed char unknown_26_;
+    signed char paletteIndex_25_;
+    signed char priority_26_;
     unsigned char unknown_27_;
 };
 struct Struct_ov008_02188730_2 {
@@ -71,7 +71,7 @@ extern "C" {
                     continue;
                 Struct_ov008_02188730* var3 = &arg0->pMetatiles_734_[var2];
                 var3->unknown_14_ = 0x10000;
-                var3->unknown_18_ = ((var0 % 6) << 16) + 0x8000;
+                var3->positionY_18_ = ((var0 % 6) << 16) + 0x8000;
                 int var4 = GetMenuCursorIndex_0205bb84(arg0->unknown_750_) - arg0->firstVisibleIndex_b29_;
                 unsigned short var5 = 1;
                 if (var4 == var1)
@@ -92,14 +92,14 @@ extern "C" {
             GameState* var7 = GameState::GetInstance();
             GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var7, GetProtagonistObjectIndex_020100a8(var7));
             var6->unknown_14_ = ((func_020d2ff0(var8->unknown_134_) >> 1) * 10 + 0x74) << 12;
-            var6->unknown_18_ = 0;
+            var6->positionY_18_ = 0;
 #else
             var6->unknown_14_ = arg0->subMetatileX_b2c_;
-            var6->unknown_18_ = 0x4000;
+            var6->positionY_18_ = 0x4000;
 #endif
-            var6->unknown_26_ = 1;
-            var6->unknown_25_ = 0;
-            var6->unknown_22_ = 0x7f;
+            var6->priority_26_ = 1;
+            var6->paletteIndex_25_ = 0;
+            var6->destinationObjIndex_22_ = 0x7f;
             ((OBJSpriteSet*)(arg0->pSubSpriteSet_73c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var6));
         }
     }

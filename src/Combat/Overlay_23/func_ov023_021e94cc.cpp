@@ -12,10 +12,10 @@ extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 struct Struct_ov023_021e94cc {
     ScriptValue_ov001_0215f344 memberRef_0_; // offset 0
     ScriptValue_ov001_0215f344 statIndex_8_;  // offset 8
-    ScriptValue_ov001_0216089c unknown_10_;             // offset 0x10
+    ScriptValue_ov001_0216089c statRef_10_;             // offset 0x10
 };
 
-struct Struct_ov023_021e94cc_2 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 10; unsigned int unknown_2_4_ : 10; };
+struct Struct_ov023_021e94cc_2 { unsigned int firstStat_0_0_ : 10; unsigned int secondStat_1_2_ : 10; unsigned int thirdStat_2_4_ : 10; };
 
 struct Struct_ov023_021e94cc_3 {
     struct Struct_ov023_021e94cc_2 strengthAgilityAndResilience_0_;   // offset 0
@@ -40,63 +40,63 @@ extern "C" ARM int func_ov023_021e94cc(Struct_ov023_021e94cc* arg0) {
     int var2 = GetScriptValueAsInt_ov017_021d60f4(&arg0->statIndex_8_);
     switch (var2) {
     case 0: {
-        unsigned short var3 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.unknown_0_0_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var3);
+        unsigned short var3 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.firstStat_0_0_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var3);
         break;
     }
     case 1: {
-        unsigned short var4 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.unknown_1_2_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var4);
+        unsigned short var4 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.secondStat_1_2_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var4);
         break;
     }
     case 2: {
-        unsigned short var5 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.unknown_2_4_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var5);
+        unsigned short var5 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->strengthAgilityAndResilience_0_.thirdStat_2_4_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var5);
         break;
     }
     case 3: {
-        unsigned short var6 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.unknown_0_0_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var6);
+        unsigned short var6 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.firstStat_0_0_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var6);
         break;
     }
     case 4: {
-        unsigned short var7 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.unknown_1_2_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var7);
+        unsigned short var7 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.secondStat_1_2_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var7);
         break;
     }
     case 5: {
-        unsigned short var8 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.unknown_2_4_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var8);
+        unsigned short var8 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->deftnessCharmAndMagicalMending_4_.thirdStat_2_4_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var8);
         break;
     }
     case 6: {
-        unsigned short var9 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->magicalMightMaxHPAndMaxMP_8_.unknown_0_0_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var9);
+        unsigned short var9 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->magicalMightMaxHPAndMaxMP_8_.firstStat_0_0_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var9);
         break;
     }
     case 7: {
         unsigned short var10 = var1->baseStats_->primaryStats.maxHP;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var10);
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var10);
         break;
     }
     case 8: {
         unsigned short var11 = var1->baseStats_->primaryStats.maxMP;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var11);
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var11);
         break;
     }
     case 9: {
         unsigned short var12 = var1->baseStats_->primaryStats.attack;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var12);
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var12);
         break;
     }
     case 10: {
         unsigned short var13 = var1->baseStats_->primaryStats.defense;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var13);
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var13);
         break;
     }
     case 11: {
-        unsigned short var14 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->styles_c_.unknown_0_0_;
-        SetScriptRefInt_ov017_021d6134(&arg0->unknown_10_, var14);
+        unsigned short var14 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->styles_c_.firstStat_0_0_;
+        SetScriptRefInt_ov017_021d6134(&arg0->statRef_10_, var14);
         break;
     }
     }

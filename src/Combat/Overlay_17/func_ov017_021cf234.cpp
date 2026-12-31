@@ -14,9 +14,9 @@ struct Struct_ov017_021cf234 {
 };
 
 struct Struct_ov017_021cf234_2 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstSeedBonus_0_0_ : 10;
+    unsigned int secondSeedBonus_1_2_ : 10;
+    unsigned int thirdSeedBonus_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -45,15 +45,15 @@ extern "C" ARM void func_ov017_021cf234(int arg0, struct Struct_ov017_021cf234_3
     unsigned int var3 = ((struct Struct_ov017_021cf234*)&arg1->vocationMemberIndexAndRecalculateStats_10_)->unknown_0_0_;
     unsigned char var4 = (unsigned char)var3;
     unsigned char* var5 = var2 + Enum_ov017_021cf234_2128 + var4 * 0xc;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->unknown_0_0_ = arg1->strengthAgilityAndResilienceBonuses_4_.unknown_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->unknown_1_2_ = arg1->strengthAgilityAndResilienceBonuses_4_.unknown_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->unknown_2_4_ = arg1->strengthAgilityAndResilienceBonuses_4_.unknown_2_4_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->unknown_0_0_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.unknown_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->unknown_1_2_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.unknown_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->unknown_2_4_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.unknown_2_4_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->unknown_0_0_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.unknown_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->unknown_1_2_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.unknown_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->unknown_2_4_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.unknown_2_4_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->firstSeedBonus_0_0_ = arg1->strengthAgilityAndResilienceBonuses_4_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->secondSeedBonus_1_2_ = arg1->strengthAgilityAndResilienceBonuses_4_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->thirdSeedBonus_2_4_ = arg1->strengthAgilityAndResilienceBonuses_4_.thirdSeedBonus_2_4_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->firstSeedBonus_0_0_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->secondSeedBonus_1_2_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->thirdSeedBonus_2_4_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.thirdSeedBonus_2_4_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->firstSeedBonus_0_0_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->secondSeedBonus_1_2_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->thirdSeedBonus_2_4_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.thirdSeedBonus_2_4_;
 
     unsigned int var6 = (arg1->vocationMemberIndexAndRecalculateStats_10_ << 20) >> 31;
     if (var6) {

@@ -40,11 +40,11 @@ struct Struct_ov017_021cb2f4_4 {
 
 struct Struct_ov017_021cb2f4 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x2a - 0xa];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
     unsigned char unknown_2b_[0x158 - 0x2b];
-    Struct_ov017_021cb2f4_4 unknown_158_[8];
+    Struct_ov017_021cb2f4_4 enemyCurrentStats_158_[8];
 };
 
 // USA: func_ov017_021cb2f4
@@ -59,12 +59,12 @@ extern "C" ARM void func_ov017_021cb2f4(int arg0, Struct_ov017_021cb2f4_3* arg1,
     Struct_ov017_021cb2f4* var2 = *(Struct_ov017_021cb2f4**)((unsigned char*)var1 + 0x8000 + 0xe18);
     if (!var2) return;
     int var3 = GetProtagonistObjectIndex_020100a8(arg2);
-    if (var2->unknown_2a_ == var3) return;
-    if (var2->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    if (var2->ownerObjectIndex_2a_ == var3) return;
+    if (var2->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
     int var4 = (int)arg1->combatantIndex_6_ - 0xc0;
     if (var4 < 0) return;
     if (var4 >= 8) return;
-    Struct_ov017_021cb2f4_4* var5 = &var2->unknown_158_[var4];
+    Struct_ov017_021cb2f4_4* var5 = &var2->enemyCurrentStats_158_[var4];
     if (arg1->isEffectTurns_12_ == 1) {
         var5->unknown_5c_[0] = (unsigned char)arg1->packedEffectCounts_8_.unknown_0_0_;
         var5->unknown_5c_[1] = (unsigned char)arg1->packedEffectCounts_8_.unknown_0_3_;

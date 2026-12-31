@@ -108,7 +108,7 @@ struct Struct_ov017_021d1118_6 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov017_021d1118_5* unknown_150_;
+    Struct_ov017_021d1118_5* pPartyMemberData_150_;
 };
 
 struct Struct_ov017_021d1118_7 {
@@ -164,7 +164,7 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
         revocationCount = 0;
         protagonist = (Struct_ov017_021d1118_6*)gameState->GetProtagonist();
         if (protagonist) {
-            memberData = protagonist->unknown_150_;
+            memberData = protagonist->pPartyMemberData_150_;
             gender = memberData->gender_49c_0_;
             revocationCount = memberData->unknown_186_[memberData->vocation_950_];
         }

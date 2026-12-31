@@ -25,8 +25,8 @@ struct Struct_ov024_021e0d00_2 {
 struct Struct_ov024_021e0d00_3 {
 	GameObject gameObject_0_;
 	char unknown_13c_[0x188 - 0x13c];
-	unsigned short unknown_188_;
-	unsigned short unknown_18a_;
+	unsigned short maxHP_188_;
+	unsigned short maxMP_18a_;
 };
 
 struct Struct_ov024_021e0d00_4 {
@@ -52,10 +52,10 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 		if (!var2) return 0;
 		ClearActionResult_ov000_0215fd7c(var2);
 		var2->pNext_20_ = 0;
-		var2->currHP_e_ = var0->unknown_188_;
-		var2->currMP_10_ = var0->unknown_18a_;
-		var2->maxHP_12_ = var0->unknown_188_;
-		var2->maxMP_14_ = var0->unknown_18a_;
+		var2->currHP_e_ = var0->maxHP_188_;
+		var2->currMP_10_ = var0->maxMP_18a_;
+		var2->maxHP_12_ = var0->maxHP_188_;
+		var2->maxMP_14_ = var0->maxMP_18a_;
 		AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, (unsigned short)arg3->unknown_24_0_);
 		return var2;
 	}

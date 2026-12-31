@@ -6,7 +6,7 @@ struct Struct_0201ecd4 {
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     char* pFileName_4_;
-    Struct_0201ecd4* unknown_8_;
+    Struct_0201ecd4* pNextVariant_8_;
 };
 struct Struct_020fdc40_3 { Struct_0201ecd4* pCurrentEntry_0_; SafeAllocator* pAllocator_4_; int unknown_8_; };
 extern Struct_020fdc40_3 data_020fdc40;
@@ -28,9 +28,9 @@ extern "C" ARM int func_0201ecd4(Script::Parameter* arg0, int arg1) {
     }
     var0->unknown_3_ = 0;
     if (arg1 >= 4) var0->unknown_3_ = arg0->ToInt();
-    var0->unknown_8_ = 0;
+    var0->pNextVariant_8_ = 0;
     Struct_0201ecd4* var2 = data_020fdc40.pCurrentEntry_0_;
-    while (var2->unknown_8_) var2 = var2->unknown_8_;
-    var2->unknown_8_ = var0;
+    while (var2->pNextVariant_8_) var2 = var2->pNextVariant_8_;
+    var2->pNextVariant_8_ = var0;
     return 1;
 }

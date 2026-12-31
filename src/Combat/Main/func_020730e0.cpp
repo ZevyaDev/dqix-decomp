@@ -40,7 +40,7 @@ struct Struct_020730e0_4 {
 };
 struct Struct_020730e0 {
     unsigned char unknown_0_[0x14];
-    struct Struct_020730e0_3 unknown_14_;
+    struct Struct_020730e0_3 genderAndColors_14_;
     struct Struct_020730e0_4 unknown_15_;
 };
 
@@ -83,7 +83,7 @@ extern "C" ARM void ApplyPartyMemberPartColors_020730e0(int memberIndex, int par
         if (!equippedItem) {
             return;
         }
-        skinColorPairCount = GetItemSkinColorPairCount_020de2a4((struct Struct_020730e0_2*)equippedItem, 1, appearance->unknown_14_.gender_0_0_);
+        skinColorPairCount = GetItemSkinColorPairCount_020de2a4((struct Struct_020730e0_2*)equippedItem, 1, appearance->genderAndColors_14_.gender_0_0_);
     }
 
     partObject = gameState->GetGameObjectByIndex(partObjectIndices[partIndex]);
@@ -98,15 +98,15 @@ extern "C" ARM void ApplyPartyMemberPartColors_020730e0(int memberIndex, int par
         case 6:
         case 7:
             partModel = partObject->obj3D_.pModel_;
-            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 4);
+            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->genderAndColors_14_.skinColor_0_1_, 4);
             break;
         case 4:
             partModel = partObject->obj3D_.pModel_;
-            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 0x10);
+            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->genderAndColors_14_.skinColor_0_1_, 0x10);
             break;
         case 2:
             partModel = partObject->obj3D_.pModel_;
-            ApplyCharacterModelColors_02099e18(partModel, appearance->unknown_14_.skinColor_0_1_, appearance->unknown_15_.hairColor_0_0_, appearance->unknown_14_.eyeColor_0_4_);
+            ApplyCharacterModelColors_02099e18(partModel, appearance->genderAndColors_14_.skinColor_0_1_, appearance->unknown_15_.hairColor_0_0_, appearance->genderAndColors_14_.eyeColor_0_4_);
             break;
         default:
             break;

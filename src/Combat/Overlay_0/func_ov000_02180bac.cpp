@@ -14,8 +14,8 @@ extern const int gWirelessMenuSpriteYPositions_ov000_021836a0[];
 
 struct Struct_ov000_02180bac {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x22 - 0x1c];
     unsigned char destinationObjIndex_22_;
     char unknown_23_[0x26 - 0x23];
@@ -46,8 +46,8 @@ extern "C" ARM void func_ov000_02180bac(struct Struct_ov000_02180bac_2* arg0) {
     ((BGLayer*)((struct Struct_0204bbb4*)arg0->unknown_8c4_))->BlitSpriteByIndexRepeated(4, 1, 4, 0, 0, 0x20, 1, 0xffff);
     if (arg0->unknown_934_ != 3) {
         struct Struct_ov000_02180bac* var0 = &arg0->pMetatiles_170_[19];
-        var0->unknown_14_ = arg0->metatileSlideX_930_ << 12;
-        var0->unknown_18_ = 0x2000;
+        var0->positionX_14_ = arg0->metatileSlideX_930_ << 12;
+        var0->positionY_18_ = 0x2000;
 #if defined(jpn)
         var0->destinationObjIndex_22_ = 0x44;
 #else
@@ -63,8 +63,8 @@ extern "C" ARM void func_ov000_02180bac(struct Struct_ov000_02180bac_2* arg0) {
         if (arg0->unknown_1a_ < 0) {
             arg0->unknown_1a_ = 0;
         }
-        var2->unknown_14_ = 0xc8000;
-        var2->unknown_18_ = gWirelessMenuSpriteYPositions_ov000_021836a0[var3] << 12;
+        var2->positionX_14_ = 0xc8000;
+        var2->positionY_18_ = gWirelessMenuSpriteYPositions_ov000_021836a0[var3] << 12;
 #if defined(jpn)
         var2->destinationObjIndex_22_ = 0x78;
 #else

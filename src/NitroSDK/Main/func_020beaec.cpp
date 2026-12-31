@@ -16,7 +16,7 @@ struct Struct_020beaec {
 
 struct Struct_02110a4c_2 {
     char unknown_0_[0x124];
-    unsigned char unknown_124_;
+    unsigned char playerChannelCount_124_;
     unsigned char unknown_125_;
     unsigned char unknown_126_[6];
     void* unknown_12c_;
@@ -43,13 +43,13 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
         if (var1 == NULL)
             continue;
 
-        var2->unknown_124_ = var1->playerChannelCount_0_;
+        var2->playerChannelCount_124_ = var1->playerChannelCount_0_;
         for (var5 = 0; var5 < var1->playerChannelCount_0_; var5++) {
             var2->unknown_126_[var5] = var1->unknown_1_[var5];
         }
 
         if (arg0 != NULL) {
-            var4 = 512 * 4 * var2->unknown_124_;
+            var4 = 512 * 4 * var2->playerChannelCount_124_;
             var3 = AllocateSoundHeapMemory_020bda58(arg0, var4, (Type_020bbf84)func_020bf484, (int)var2, 0);
             if (var3 == NULL)
                 return 0;

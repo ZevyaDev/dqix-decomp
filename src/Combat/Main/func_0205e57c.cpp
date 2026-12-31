@@ -15,7 +15,7 @@ extern "C" struct LocalWirelessPacket_0205e330_3* CopyLocalWirelessPacket_0205e3
 
 struct Struct_0205e1e4_2 {
     char unknown_0_[0x18];
-    struct Struct_0205e1e4_2* unknown_18_;
+    struct Struct_0205e1e4_2* pNext_18_;
 };
 struct Struct_0205e1e4 {
     struct Struct_0205e1e4_2* pHead_0_;

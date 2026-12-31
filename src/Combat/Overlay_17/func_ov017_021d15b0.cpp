@@ -39,7 +39,7 @@ struct Struct_ov017_021d1118 {
     unsigned char unknown_12_2_ : 2;
     unsigned char unknown_12_4_ : 4;
     unsigned char unknown_13_0_ : 2;
-    unsigned char unknown_13_2_ : 4;
+    unsigned char length_13_2_ : 4;
     unsigned char unknown_13_6_ : 1;
     unsigned char unknown_13_7_ : 1;
 };
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
     void* var0 = arg3->pBattleRecordsTask_3b84_;
     int var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (!arg1->unknown_13_7_) {
-        if (var1 == arg1->recipientIndex_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);
+        if (var1 == arg1->recipientIndex_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->length_13_2_, arg1->unknown_13_6_);
         return;
     }
     if (arg1->unknown_13_0_ == 2) {
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
         for (int var3 = 0; var3 < 3; var3++, var2++) {
             if (var2->senderId_6_ == arg0) return;
             if (var2->senderId_6_ < 0) {
-                memcpy(var2, arg1->unknown_4_, arg1->unknown_13_2_);
+                memcpy(var2, arg1->unknown_4_, arg1->length_13_2_);
                 var2->senderId_6_ = arg0;
                 return;
             }
@@ -97,8 +97,8 @@ compared:
             if (var7 == 16) return;
         }
         Struct_ov017_021d15b0_2* var11 = &arg2->unknown_7200_[var4->recordIndex_9_];
-        memcpy(var11->unknown_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->unknown_13_2_);
-        var4->byteOffset_8_ += arg1->unknown_13_2_;
+        memcpy(var11->unknown_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->length_13_2_);
+        var4->byteOffset_8_ += arg1->length_13_2_;
         if (!arg1->unknown_13_6_) return;
         var4->unknown_7_ = 0;
         var4->byteOffset_8_ = 0;

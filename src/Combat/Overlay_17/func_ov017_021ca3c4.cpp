@@ -20,8 +20,8 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021ca3c4_3 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short currHP_0_;
+    unsigned short currMP_2_;
     unsigned char unknown_4_[0x10];
     unsigned int unknown_14_;
     unsigned int unknown_18_;
@@ -86,8 +86,8 @@ extern "C" ARM void func_ov017_021ca3c4(Struct_ov017_021ca3c4_6* arg0) {
             var6.unknown_0_ = 0x5c;
             var10->fieldMonsterId_0_ = var2->unknown_8_;
             var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
-            var10->currHP_4_ = var9->unknown_0_;
-            var10->currMP_6_ = var9->unknown_2_;
+            var10->currHP_4_ = var9->currHP_0_;
+            var10->currMP_6_ = var9->currMP_2_;
             var10->statusFlags_8_ = var9->unknown_14_;
             var10->timedEffectFlags_c_ = var9->unknown_18_;
             QueueOutgoingPacket_0205e330(var3, &var6, 0);

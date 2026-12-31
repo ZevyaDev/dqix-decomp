@@ -25,7 +25,7 @@ struct Struct_021015a0_2 {
     unsigned char unknown_0_[4];
     unsigned short unknown_4_;
     unsigned char unknown_6_[0xa];
-    int unknown_10_;
+    int linkState_10_;
     unsigned char unknown_14_[8];
     int unknown_1c_;
     unsigned char unknown_20_[0x24];
@@ -50,12 +50,12 @@ static inline int inline_0202cefc(Struct_021016e0* arg0) { return arg0->unknown_
 extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
     if (arg0->errorCode_2_ != 0) {
         SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
-        gLocalWirelessLink_021015a0.unknown_10_ = 9;
+        gLocalWirelessLink_021015a0.linkState_10_ = 9;
         return;
     }
-    if (gLocalWirelessLink_021015a0.unknown_10_ != 2) {
+    if (gLocalWirelessLink_021015a0.linkState_10_ != 2) {
         gLocalWirelessLink_021015a0.unknown_4_ = 0;
-        if (!RequestLocalWirelessHostSearchStop_0202d0e0()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
+        if (!RequestLocalWirelessHostSearchStop_0202d0e0()) gLocalWirelessLink_021015a0.linkState_10_ = 9;
         return;
     }
     if (arg0->resultKind_8_ != 4 && arg0->resultKind_8_ == 5) {
@@ -84,10 +84,10 @@ finished:
         if (var1) {
             if (gLocalWirelessLink_021015a0.pHostFoundCallback_44_) gLocalWirelessLink_021015a0.pHostFoundCallback_44_(&gSelectedWirelessHost_021016e0);
             if (gLocalWirelessLink_021015a0.unknown_4_ != 0) {
-                if (!RequestLocalWirelessHostSearchStop_0202d0e0()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
+                if (!RequestLocalWirelessHostSearchStop_0202d0e0()) gLocalWirelessLink_021015a0.linkState_10_ = 9;
                 return;
             }
         }
     }
-    if (!StartWirelessChannelSearch_0202cddc()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
+    if (!StartWirelessChannelSearch_0202cddc()) gLocalWirelessLink_021015a0.linkState_10_ = 9;
 }

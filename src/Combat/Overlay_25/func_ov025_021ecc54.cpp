@@ -65,7 +65,7 @@ struct ActionActor_ov000_02160094 {
 
 struct Struct_ov025_021ecc54 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char actorCount_8_;
     unsigned char targetCount_9_;
 };
 
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
 
     arg0->unknown_306_ = 0;
     var0[0] = arg1->unknown_0_->targetCount_9_;
-    var0[1] = arg1->unknown_0_->unknown_8_;
+    var0[1] = arg1->unknown_0_->actorCount_8_;
 
     for (int var2 = 0; var2 < 2; var2++) {
         if (arg1->unknown_26_ & gResultDisplaySideSkipFlags_ov025_021ef010[var2]) continue;

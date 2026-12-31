@@ -62,7 +62,7 @@ struct Struct_ov000_02179cdc_4 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov000_02179cdc_3* unknown_150_;
+    Struct_ov000_02179cdc_3* pPartyMemberData_150_;
 };
 
 extern unsigned short gVocationCoupDeGraceActionIds_ov000_02183510[];
@@ -111,7 +111,7 @@ extern "C" ARM void ShowPanelCoupDeGraceDescription_ov000_02179cdc(Struct_ov000_
     if (partyMember == 0) {
         return;
     }
-    Struct_0209a678* actionData = FindPanelActionData_ov000_02170cf8(panel, gVocationCoupDeGraceActionIds_ov000_02183510[partyMember->unknown_150_->vocation_950_]);
+    Struct_0209a678* actionData = FindPanelActionData_ov000_02170cf8(panel, gVocationCoupDeGraceActionIds_ov000_02183510[partyMember->pPartyMemberData_150_->vocation_950_]);
     GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, panel->unknown_4c_);
     if (partyMemberBase == 0) {
         return;

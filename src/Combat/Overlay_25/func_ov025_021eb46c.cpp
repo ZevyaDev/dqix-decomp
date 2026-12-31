@@ -39,7 +39,7 @@ struct Struct_ov025_021eb46c_5 {
 struct Struct_ov025_021e9778 {
     char unknown_0_[0x10];
     SafeAllocator* unknown_10_[8];
-    unsigned char unknown_30_;
+    unsigned char resourceLevel_30_;
     char unknown_31_[0x1c4 - 0x31];
     unsigned int flags_1c4_;
     int unknown_1c8_;
@@ -74,7 +74,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
     if (arg0->flags_1c4_ & 2) {
         BackgroundLoader* var5 = BackgroundLoader::GetInstance();
         int var6;
-        SafeAllocator* var7 = arg0->unknown_10_[arg0->unknown_30_];
+        SafeAllocator* var7 = arg0->unknown_10_[arg0->resourceLevel_30_];
 
         if (arg0->unknown_1c8_ == 0) {
             Struct_ov025_021eb46c_2* var8 = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
@@ -123,7 +123,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                             var2.unk_18 = 0;
                             var2.packageID = 0;
                             var2.allocator = var7;
-                            var2.packageID = gBACTState_ov025_021ef994->unknown_30_ + 4;
+                            var2.packageID = gBACTState_ov025_021ef994->resourceLevel_30_ + 4;
                             var14->obj3D_.LoadFromCCHROrCMOTArchive(&var2, NULL);
                             var15->unknown_0_ = 0;
                             var15->unknown_2_ = var6;

@@ -4,7 +4,7 @@ struct Struct_020bf658 { unsigned int unknown_0_; unsigned int unknown_4_; };
 
 struct Struct_020bf658_2 {
     char unknown_0_[0xc0];
-    unsigned char unknown_c0_;
+    unsigned char sampleFormat_c0_;
     char unknown_c1_[0xc4 - 0xc1];
     unsigned short sampleRate_c4_;
     char unknown_c6_[0x110 - 0xc6];
@@ -41,7 +41,7 @@ extern "C" ARM void func_020bf658(struct Struct_020bf658_2* arg0) {
     var5 = (unsigned int*)func_020bd5e4(var1.unknown_0_);
     if (var5 == 0) return;
 
-    var2 = arg0->unknown_c0_;
+    var2 = arg0->sampleFormat_c0_;
     var3 = arg0->sampleRate_c4_;
     arg0->unknown_168_(arg0);
 
@@ -55,17 +55,17 @@ extern "C" ARM void func_020bf658(struct Struct_020bf658_2* arg0) {
     if (var3 != var4) return;
 
     if (var2 == 0) {
-        if (arg0->unknown_c0_ != 0) return;
+        if (arg0->sampleFormat_c0_ != 0) return;
     }
     if (var2 != 0) {
-        if (arg0->unknown_c0_ == 0) return;
+        if (arg0->sampleFormat_c0_ == 0) return;
     }
 
     arg0->streamIndex_144_ = var1.unknown_0_;
     var7 = (unsigned long long)arg0->sampleRate_c4_ * (unsigned long long)var1.unknown_4_;
     arg0->samplePosition_160_ = (int)(var7 / 1000);
 
-    if (arg0->samplePosition_160_ != 0 && arg0->unknown_c0_ == 2) {
+    if (arg0->samplePosition_160_ != 0 && arg0->sampleFormat_c0_ == 2) {
         arg0->unknown_110_ |= 0x10;
     } else {
         arg0->unknown_110_ &= ~0x10;

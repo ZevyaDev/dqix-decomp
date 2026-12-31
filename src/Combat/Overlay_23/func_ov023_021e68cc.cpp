@@ -11,12 +11,12 @@ struct Struct_ov023_021e68cc_3 {
 
 struct Struct_ov023_021e68cc {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x22 - 0x1c];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x25 - 0x23];
-    unsigned char unknown_25_;
+    unsigned char paletteIndex_25_;
     char unknown_26_[0x28 - 0x26];
 };
 
@@ -89,16 +89,16 @@ extern "C" ARM void func_ov023_021e68cc(Struct_ov023_021e68cc_2* arg0) {
             }
             Struct_ov023_021e68cc* var11 = &arg0->pMetatiles_1364_[var9];
             int var12 = var6 + var8;
-            var11->unknown_14_ = var1;
-            var11->unknown_18_ = var12 << 12;
-            var11->unknown_22_ = var3++;
-            var11->unknown_25_ = 7;
+            var11->positionX_14_ = var1;
+            var11->positionY_18_ = var12 << 12;
+            var11->destinationObjIndex_22_ = var3++;
+            var11->paletteIndex_25_ = 7;
             if (var2 == arg0->pressedArrowIndex_13a8_) {
-                var11->unknown_14_ = var1;
-                var11->unknown_18_ = (var12 - var10) << 12;
+                var11->positionX_14_ = var1;
+                var11->positionY_18_ = (var12 - var10) << 12;
             }
             if (!(arg0->enabledArrowFlags_13ab_ & (1 << var2)))
-                var11->unknown_25_ = 0xd;
+                var11->paletteIndex_25_ = 0xd;
             ((OBJSpriteSet*)(arg0->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
             var2++;
         }

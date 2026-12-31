@@ -36,11 +36,11 @@ struct Struct_020bc2f0_4
     void* unknown_8_;
     Struct_0201099c_24 unknown_c_;
     Struct_0201099c_24 unknown_14_;
-    Struct_020bc180_2 unknown_1c_;
+    Struct_020bc180_2 volumeFade_1c_;
     unsigned char state_2c_;
-    unsigned char unknown_2d_;
+    unsigned char isCommandBatchDone_2d_;
     unsigned char unknown_2e_;
-    unsigned char unknown_2f_;
+    unsigned char isCommandPending_2f_;
     unsigned long batchNumber_30_;
     unsigned short unknown_34_;
     unsigned short unknown_36_;
@@ -48,8 +48,8 @@ struct Struct_020bc2f0_4
     unsigned short unknown_3a_;
     unsigned char slotIndex_3c_;
     unsigned char unknown_3d_;
-    short unknown_3e_;
-    unsigned char unknown_40_;
+    short appliedDecibelTenths_3e_;
+    unsigned char volume_40_;
     unsigned char unknown_41_;
     unsigned short unknown_42_;
 };
@@ -95,13 +95,13 @@ extern "C" ARM void func_020bc2f0()
     {
         var1 = inline_020bc2f0_2(var0);
 
-        if (!var0->unknown_2d_)
+        if (!var0->isCommandBatchDone_2d_)
         {
             if (IsSoundCommandBatchDone_020d2718(var0->batchNumber_30_))
-                var0->unknown_2d_ = 1;
+                var0->isCommandBatchDone_2d_ = 1;
         }
 
-        if (var0->unknown_2d_)
+        if (var0->isCommandBatchDone_2d_)
         {
             if ((var2 & (1 << var0->slotIndex_3c_)) == 0)
             {
@@ -110,33 +110,33 @@ extern "C" ARM void func_020bc2f0()
             }
         }
 
-        AdvanceVolumeFade_020c0260(&var0->unknown_1c_);
+        AdvanceVolumeFade_020c0260(&var0->volumeFade_1c_);
 
-        var3 = inline_020bc2f0(var0->unknown_40_) + inline_020bc2f0(var0->unknown_41_)
+        var3 = inline_020bc2f0(var0->volume_40_) + inline_020bc2f0(var0->unknown_41_)
             + inline_020bc2f0(var0->pGroup_4_->unknown_20_)
-            + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->unknown_1c_) >> 8);
+            + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->volumeFade_1c_) >> 8);
 
         if (var3 < -32768)
             var3 = -32768;
         else if (var3 > 32767)
             var3 = 32767;
 
-        if (var3 != var0->unknown_3e_)
+        if (var3 != var0->appliedDecibelTenths_3e_)
         {
             func_020d1e70(var0->slotIndex_3c_, var3);
-            var0->unknown_3e_ = (short)var3;
+            var0->appliedDecibelTenths_3e_ = (short)var3;
         }
 
         if (var0->state_2c_ == 2)
         {
-            if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&var0->unknown_1c_))
+            if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&var0->volumeFade_1c_))
                 StopSoundSlotNow_020bc6fc((Struct_020bc2f0_2*)var0);
         }
 
-        if (var0->unknown_2f_)
+        if (var0->isCommandPending_2f_)
         {
             func_020d1e30(var0->slotIndex_3c_);
-            var0->unknown_2f_ = 0;
+            var0->isCommandPending_2f_ = 0;
         }
     } while ((var0 = var1) != NULL);
 }

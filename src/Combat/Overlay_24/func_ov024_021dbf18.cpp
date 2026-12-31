@@ -4,8 +4,8 @@
 
 struct Struct_ov024_021dbf18 {
 	unsigned int unknown_0_0_ : 10;
-	unsigned int unknown_1_2_ : 10;
-	unsigned int unknown_2_4_ : 10;
+	unsigned int secondMessageId_1_2_ : 10;
+	unsigned int thirdMessageId_2_4_ : 10;
 	unsigned int unknown_3_6_ : 2;
 };
 
@@ -53,7 +53,7 @@ extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf
 		var1 = 0x173;
 	}
 	if (!var2) {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.unknown_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var4) return 0;

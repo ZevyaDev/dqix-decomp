@@ -14,9 +14,9 @@ struct Struct_ov017_021c4854 {
 };
 
 struct Struct_ov017_021c4854_2 {
-	int unknown_0_;
-	int unknown_4_;
-	int unknown_8_;
+	int x_0_;
+	int y_4_;
+	int z_8_;
 };
 
 struct Struct_ov017_021c4854_3 {
@@ -40,9 +40,9 @@ extern "C" ARM void func_ov017_021c4854(struct Struct_ov017_021c4854* arg0, unsi
 	var3->zoneId_0_ = var0;
 	var3->mapType_2_ = arg1;
 	var3->bossMonsterId_4_ = arg2;
-	var3->positionX_6_ = arg3->unknown_0_ >> 5;
-	var3->positionY_8_ = arg3->unknown_4_ >> 5;
-	var3->positionZ_a_ = arg3->unknown_8_ >> 5;
+	var3->positionX_6_ = arg3->x_0_ >> 5;
+	var3->positionY_8_ = arg3->y_4_ >> 5;
+	var3->positionZ_a_ = arg3->z_8_ >> 5;
 	var3->facing_c_ = arg4;
 	var3->unknown_3_ = arg5;
 	QueueOutgoingPacket_0205e330(var1, var2, 0);

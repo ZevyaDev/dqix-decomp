@@ -37,11 +37,11 @@ struct Struct_ov025_021dee20_2 {
 
 struct Struct_ov025_021dee20_3 {
     unsigned char unknown_0_[0x20];
-    unsigned short unknown_20_;
-    unsigned short unknown_22_;
-    unsigned short unknown_24_;
+    unsigned short combatantIndex_20_;
+    unsigned short currHP_22_;
+    unsigned short currMP_24_;
     unsigned char unknown_26_[0x30 - 0x26];
-    int unknown_30_;
+    int pNext_30_;
 };
 
 struct Struct_ov025_021dee20 {
@@ -79,10 +79,10 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
         return;
     }
     InitActionActor_ov000_0215fe64(var5);
-    ((struct Struct_ov025_021dee20_3*)var5)->unknown_30_ = 0;
-    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->unknown_20_ = var0.combatantIndex_0_;
-    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->unknown_22_ = var4->currentStats_->primaryStats.currHP;
-    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->unknown_24_ = var4->currentStats_->primaryStats.currMP;
+    ((struct Struct_ov025_021dee20_3*)var5)->pNext_30_ = 0;
+    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->combatantIndex_20_ = var0.combatantIndex_0_;
+    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->currHP_22_ = var4->currentStats_->primaryStats.currHP;
+    ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->currMP_24_ = var4->currentStats_->primaryStats.currMP;
     var2->targetCount_9_ = 1;
 
     var2->pFirstTarget_14_ = var1->Allocate(0x24);

@@ -7,7 +7,7 @@ struct Struct_0204f41c_2 {
 
 struct Struct_0204f41c {
     int unknown_0_;
-    signed char unknown_4_;
+    signed char width_4_;
     signed char codeLength_5_0_ : 6;
 };
 
@@ -97,7 +97,7 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
         Struct_0204f41c* var9 = FindFontGlyph_0204254c((int)var4, arg8);
         if (var9 != NULL) {
             DrawTextWindowGlyph_0204df9c(arg0, var9, arg1, arg2, var5, arg8);
-            var8 = var9->unknown_4_ + 1;
+            var8 = var9->width_4_ + 1;
             short var10 = arg2 + var0;
             short var11 = arg1 + var8;
             if (*arg6 < var11) *arg6 = var11;

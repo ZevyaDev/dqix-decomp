@@ -12,7 +12,7 @@ struct Struct_ov000_02169bf0 {
     unsigned short* pIdList_0_;
     unsigned short idCount_4_;
     unsigned int unknown_8_;
-    struct Struct_ov000_02169bf0* unknown_c_;
+    struct Struct_ov000_02169bf0* pNext_c_;
 };
 
 struct Struct_ov000_02184264_3 {
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
     if (var4 == 0) {
         gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
     } else {
-        var4->unknown_c_ = var0;
+        var4->pNext_c_ = var0;
         gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
     }
     if (!gBACTParseState_ov000_02184264.pFirstEntry_0_) {
