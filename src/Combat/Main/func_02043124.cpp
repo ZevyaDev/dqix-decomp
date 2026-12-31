@@ -20,7 +20,7 @@ struct Struct_02043124 {
     char unknown_0_[IS_JPN ? 4 : 0x38];
     CanvasWindow_020e1cb8* pCanvasWindow_38_;
     char unknown_3c_[IS_JPN ? 0x860 : 0x95c];
-    int unknown_998_, unknown_99c_, messageState_9a0_;
+    int isOpen_998_, unknown_99c_, messageState_9a0_;
     char unknown_9a4_[IS_JPN ? 0xf89 : 0x1028];
     unsigned char isDrawnOnBG_19cc_;
 };
@@ -29,7 +29,7 @@ struct Struct_02043124 {
 // USA: CloseMessageWindow_02043124
 extern "C" ARM void CloseMessageWindow_02043124(Struct_02043124* window) {
     window->messageState_9a0_ = 0;
-    window->unknown_998_ = 0;
+    window->isOpen_998_ = 0;
     if (window->isDrawnOnBG_19cc_) {
         window->isDrawnOnBG_19cc_ = 0;
         #if defined(jpn)

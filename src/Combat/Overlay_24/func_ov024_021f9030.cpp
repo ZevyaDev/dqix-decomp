@@ -11,7 +11,7 @@ public:
 };
 
 struct Struct_ov024_021f9030_3 {
-    unsigned short unknown_0_;
+    unsigned short currHP_0_;
     char unknown_2_[0x16];
     unsigned int unknown_18_;
 };
@@ -30,14 +30,14 @@ struct GameObject {
 struct Struct_02053dc0;
 
 struct Struct_ov024_021f9030_4 {
-    unsigned short unknown_0_;
-    signed char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned short actionId_0_;
+    signed char targetIndex_2_;
+    unsigned char targetGroup_3_;
 };
 
 struct Struct_ov024_021f9030_5 {
     char unknown_0_[0x8e18];
-    unsigned char* unknown_8e18_;
+    unsigned char* pBattleSetup_8e18_;
 };
 
 struct Struct_ov024_021f9030_6 {
@@ -51,9 +51,9 @@ struct Struct_ov024_021f9030_6 {
 
 struct Struct_ov024_021f9030_7 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 20;
     unsigned int isMPFree_b_4_ : 1;
     unsigned int unknown_b_5_ : 3;
@@ -68,7 +68,7 @@ struct Struct_ov024_021f9030_7 {
 };
 
 struct Struct_ov024_021f9030 {
-    short unknown_0_;
+    short actionId_0_;
     char unknown_2_;
     unsigned char unknown_3_;
 };
@@ -164,7 +164,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
     for (var16 = 0; var16 < 4; var16++) {
         GameObject* var17 = GetPartyMemberBaseByIndex_0200ff1c(var0, var16);
         if (var17 == 0) continue;
-        if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->unknown_8e18_, var16)) continue;
+        if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->pBattleSetup_8e18_, var16)) continue;
         if (HasLeftBattle_ov024_021e6798(var17)) continue;
         if (*var17->unknown_130_ & 1) continue;
         if (var17->unknown_138_->unknown_18_ & 0x800) {
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
         }
         Struct_ov024_021f9030_4* var18 = GetBattleCommand_02053dc0((Struct_02053dc0*)var17);
         if (var18 == 0) continue;
-        unsigned short var19 = var18->unknown_0_;
+        unsigned short var19 = var18->actionId_0_;
         if (var19 == 0x201) {
             var9 = 1;
             continue;
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
     }
     for (var16 = 0; var16 < arg0->candidateCount_174_; var16++) {
         Struct_ov024_021f9030* var20 = &arg0->candidates_178_[var16];
-        Struct_ov024_021f9030_7* var21 = FindActionData_02079e2c((char*)var3, var20->unknown_0_);
+        Struct_ov024_021f9030_7* var21 = FindActionData_02079e2c((char*)var3, var20->actionId_0_);
         int var22 = 0;
         if (var21->effectType_18_5_ == 2) {
             if (CanUseTacticAction_ov024_021f8874(arg0, var21, var1, &var22)) {
@@ -197,7 +197,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
         if (!CanUseTacticAction_ov024_021f8874(arg0, var21, var1, &var22)) continue;
         if (arg0->tactic_6_ == 4 && var22 != 0) continue;
         for (int var23 = 0; var23 < 10; var23++) {
-            if (var5.unknown_0_[var23] == var21->unknown_4_0_) {
+            if (var5.unknown_0_[var23] == var21->id_4_0_) {
                 var6[var23] = 1;
                 var7[var23] = var22;
                 break;
@@ -210,17 +210,17 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
             if (arg0->lowestHPMemberIndex_128_ != arg0->memberIndex_4_ && arg0->memberHPRatio_114_[arg0->lowestHPMemberIndex_128_] < var24) goto skipRevive;
         }
         Struct_ov024_021f9030_4* var25 = GetBattleCommand_02053dc0((Struct_02053dc0*)var1);
-        var25->unknown_0_ = 0x201;
+        var25->actionId_0_ = 0x201;
         *arg3 = 0x201;
-        var25->unknown_3_ = 0;
-        var25->unknown_2_ = var1->unknown_4_;
+        var25->targetGroup_3_ = 0;
+        var25->targetIndex_2_ = var1->unknown_4_;
         return;
     }
 skipRevive:
     if (var6[1] && arg0->enemyCount_9c_ <= 1 && (var12 || var13 || var14)) {
         GameObject* var26 = arg0->enemies_7c_[0];
         arg0->pActionData_64c_ = FindActionData_02079e2c((char*)var3, 0x45);
-        arg0->mpCost_650_ = arg0->pActionData_64c_->unknown_8_0_;
+        arg0->mpCost_650_ = arg0->pActionData_64c_->mpCost_8_0_;
         float var27;
         float var28;
         float var29;
@@ -230,12 +230,12 @@ skipRevive:
         var29 = 0;
         var30 = -1;
         EstimateActionDamage_ov024_021fa7ec(arg0, &var27, &var28, &var29, &var30, 0, 0, 0, var26, 0);
-        if (var28 > var26->unknown_138_->unknown_0_) {
+        if (var28 > var26->unknown_138_->currHP_0_) {
             Struct_ov024_021f9030_4* var31 = GetBattleCommand_02053dc0((Struct_02053dc0*)var1);
-            var31->unknown_0_ = 0x45;
+            var31->actionId_0_ = 0x45;
             *arg3 = 0x45;
-            var31->unknown_3_ = var26->unknown_17c_;
-            var31->unknown_2_ = var26->unknown_4_;
+            var31->targetGroup_3_ = var26->unknown_17c_;
+            var31->targetIndex_2_ = var26->unknown_4_;
             return;
         }
     }
@@ -245,10 +245,10 @@ skipRevive:
             var32 = 0x87;
         }
         Struct_ov024_021f9030_4* var33 = GetBattleCommand_02053dc0((Struct_02053dc0*)var1);
-        var33->unknown_0_ = (unsigned short)var32;
+        var33->actionId_0_ = (unsigned short)var32;
         *arg3 = (unsigned short)var32;
-        var33->unknown_3_ = 0;
-        var33->unknown_2_ = var1->unknown_4_;
+        var33->targetGroup_3_ = 0;
+        var33->targetIndex_2_ = var1->unknown_4_;
         return;
     }
     if (!var6[7] && !var6[8] && !var6[6]) return;
@@ -273,8 +273,8 @@ skipRevive:
     }
     if (var36 == 0) return;
     Struct_ov024_021f9030_4* var37 = GetBattleCommand_02053dc0((Struct_02053dc0*)var1);
-    var37->unknown_0_ = (unsigned short)var36;
+    var37->actionId_0_ = (unsigned short)var36;
     *arg3 = (unsigned short)var36;
-    var37->unknown_3_ = 0;
-    var37->unknown_2_ = var36 == 0xb6 ? var1->unknown_4_ : arg0->lowestHPMemberIndex_128_;
+    var37->targetGroup_3_ = 0;
+    var37->targetIndex_2_ = var36 == 0xb6 ? var1->unknown_4_ : arg0->lowestHPMemberIndex_128_;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_022489c4 { unsigned short unknown_0_, unknown_2_; };
+struct Struct_ov031_022489c4 { unsigned short xOrWidth_0_, unknown_2_; };
 struct Struct_ov031_022493b8 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 extern Struct_ov031_022493b8 gFullScreenTouchRect_ov031_022493b8;
 extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_022489c4*, Struct_ov031_022489c4*, Struct_ov031_022493b8*);

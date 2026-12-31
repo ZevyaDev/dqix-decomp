@@ -42,7 +42,7 @@ struct Struct_ov009_0218742c_9 {
     int vocation_950_;
 };
 struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 packedStats_14c_[5]; char unknown_160_[0xdc]; };
-struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char unknown_3c_[0x18]; };
+struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char attributeSusceptibilities_3c_[0x18]; };
 struct Struct_ov009_0218742c_3 { unsigned short spellId_0_; unsigned short level_2_; };
 struct Struct_ov009_0218742c_4 { char unknown_0_[0x10c]; Struct_ov009_0218742c_3 spellsByVocation_10c_[13][20]; char unknown_51c_[0x34]; };
 struct Struct_ov009_0218742c_5 {
@@ -202,7 +202,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             unsigned int var12;
             void* var13 = LoadFileIntoMemory(var9, g_fileScratchSpace, &var12);
             if (var13) ReadLevelEntries_02082490(&var11, var13, var12, menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_], 0);
-            SetLevelStats_02083cbc(menu->pMemberData_d88_, &var11, var11.unknown_3c_);
+            SetLevelStats_02083cbc(menu->pMemberData_d88_, &var11, var11.attributeSusceptibilities_3c_);
             BackgroundLoader::RemoveLockGlobal();
             short* var14 = menu->pMemberData_d88_->equippedItems_488_;
             for (int var15 = 0; var15 < 7; ++var15) {
@@ -262,7 +262,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             unsigned int levelFileSize;
             void* levelFile = LoadFileIntoMemory(levelFileName, g_fileScratchSpace, &levelFileSize);
             if (levelFile) ReadLevelEntries_02082490(&levelEntries, levelFile, levelFileSize, memberData->levels_16c_[menu->vocation_da2_], 0);
-            SetLevelStats_02083cbc(memberData, &levelEntries, levelEntries.unknown_3c_);
+            SetLevelStats_02083cbc(memberData, &levelEntries, levelEntries.attributeSusceptibilities_3c_);
             BackgroundLoader::RemoveLockGlobal();
             short* equippedItems = memberData->equippedItems_488_;
             for (int i = 0; i < 7; ++i) {

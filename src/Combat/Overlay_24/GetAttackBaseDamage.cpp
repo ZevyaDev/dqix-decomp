@@ -31,14 +31,14 @@ struct Struct_ov024_021e7bc0_4 {
 };
 
 struct Struct_ov024_021e7bc0_5 {
-    short unknown_0_;
-    short unknown_2_;
+    short actionId_0_;
+    short scalingStat_2_;
     short minScalingStat_4_;
     short maxScalingStat_6_;
 };
 
 struct Struct_ov024_021e7bc0_6 {
-    Struct_ov024_021e7bc0_5 unknown_0_[7];
+    Struct_ov024_021e7bc0_5 actionStatRanges_0_[7];
 };
 
 struct Struct_ov024_021e7bc0_7 {
@@ -107,17 +107,17 @@ ARM int GetAttackBaseDamage(int* param_1, int attackerId, int defenderId, int* p
                     var10 = 1;
                 }
                 Struct_ov024_021e7bc0_6 var11 = gInitialActionStatRangeTable_ov024_021fe8b6;
-                var11.unknown_0_[0].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
-                var11.unknown_0_[1].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
-                var11.unknown_0_[2].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
-                var11.unknown_0_[3].unknown_2_ = inline_ov024_021e7bc0_2(var6);
-                var11.unknown_0_[4].unknown_2_ = inline_ov024_021e7bc0_2(var6);
-                var11.unknown_0_[5].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0_3(var6);
-                for (int var12 = 0; var11.unknown_0_[var12].unknown_0_ != -1; var12++) {
-                    if (var11.unknown_0_[var12].unknown_0_ == ARG3->id_4_0_) {
-                        var9 = var11.unknown_0_[var12].unknown_2_;
-                        var0 = var11.unknown_0_[var12].minScalingStat_4_;
-                        var1 = var11.unknown_0_[var12].maxScalingStat_6_;
+                var11.actionStatRanges_0_[0].scalingStat_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
+                var11.actionStatRanges_0_[1].scalingStat_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
+                var11.actionStatRanges_0_[2].scalingStat_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
+                var11.actionStatRanges_0_[3].scalingStat_2_ = inline_ov024_021e7bc0_2(var6);
+                var11.actionStatRanges_0_[4].scalingStat_2_ = inline_ov024_021e7bc0_2(var6);
+                var11.actionStatRanges_0_[5].scalingStat_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0_3(var6);
+                for (int var12 = 0; var11.actionStatRanges_0_[var12].actionId_0_ != -1; var12++) {
+                    if (var11.actionStatRanges_0_[var12].actionId_0_ == ARG3->id_4_0_) {
+                        var9 = var11.actionStatRanges_0_[var12].scalingStat_2_;
+                        var0 = var11.actionStatRanges_0_[var12].minScalingStat_4_;
+                        var1 = var11.actionStatRanges_0_[var12].maxScalingStat_6_;
                         var10 = 1;
                         break;
                     }

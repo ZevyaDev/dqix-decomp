@@ -20,7 +20,7 @@ struct Struct_ov025_021e2980_2 {
     unsigned char unknown_a_;
 };
 struct Struct_ov025_021e2980_3 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     unsigned char unknown_ac_[0x12];
     unsigned char motion_be_;
 };
@@ -84,19 +84,19 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
         for (int var5 = 0; var5 < var4; var5++) {
             Struct_ov025_021e2980_3* var6 = (Struct_ov025_021e2980_3*)var0->GetGameObjectByIndex(var3[var5]);
             if (!var6) continue;
-            if (var6->unknown_0_.unknown_0_ & 0x80) {
+            if (var6->obj3D_0_.unknown_0_ & 0x80) {
                 ClearCombatantPath_02048c90((Combatant_02048c90*)var6);
                 StopCombatantSidestep_02049ae4((unsigned char*)var6);
                 int var7 = var6->motion_be_;
                 if (var7 != 0 && var7 != 4 && var7 != 6)
                     SetMotion_02033b88((Struct_02010604*)var6, 0);
             }
-            var6->unknown_0_.SetAnimationPlaybackSpeed(0x1000, 0);
-            var6->unknown_0_.SkipAnimationTransition();
-            if (!var6->unknown_0_.MaybeSetRegularAnimation(command->pAnimationName_8_, command->unknown_c_) &&
+            var6->obj3D_0_.SetAnimationPlaybackSpeed(0x1000, 0);
+            var6->obj3D_0_.SkipAnimationTransition();
+            if (!var6->obj3D_0_.MaybeSetRegularAnimation(command->pAnimationName_8_, command->unknown_c_) &&
                 strcmp(command->pAnimationName_8_, gMagicAnimationName_ov025_021ef7d9) == 0) {
-                if (!var6->unknown_0_.MaybeSetRegularAnimation(gMagicVariantAnimationName_ov025_021ef7df, command->unknown_c_))
-                    var6->unknown_0_.MaybeSetRegularAnimation(gMagicInAnimationName_ov025_021ef7e6, command->unknown_c_);
+                if (!var6->obj3D_0_.MaybeSetRegularAnimation(gMagicVariantAnimationName_ov025_021ef7df, command->unknown_c_))
+                    var6->obj3D_0_.MaybeSetRegularAnimation(gMagicInAnimationName_ov025_021ef7e6, command->unknown_c_);
             }
         }
         LightingManager* var8 = LightingManager::GetInstance();

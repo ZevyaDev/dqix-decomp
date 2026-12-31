@@ -28,7 +28,7 @@ extern "C" int func_020d2ff0(const char*);
 
 struct Struct_ov008_02188730 {
     unsigned char unknown_0_[0x14];
-    int unknown_14_, unknown_18_;
+    int positionX_14_, unknown_18_;
     unsigned char unknown_1c_[6];
     unsigned char unknown_22_;
     unsigned char unknown_23_[2];
@@ -70,7 +70,7 @@ extern "C" {
                 if (var2 == 0xff)
                     continue;
                 Struct_ov008_02188730* var3 = &arg0->pMetatiles_734_[var2];
-                var3->unknown_14_ = 0x10000;
+                var3->positionX_14_ = 0x10000;
                 var3->unknown_18_ = ((var0 % 6) << 16) + 0x8000;
                 int var4 = GetMenuCursorIndex_0205bb84(arg0->unknown_750_) - arg0->firstVisibleIndex_b29_;
                 unsigned short var5 = 1;
@@ -91,10 +91,10 @@ extern "C" {
 #if defined(jpn)
             GameState* var7 = GameState::GetInstance();
             GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var7, GetProtagonistObjectIndex_020100a8(var7));
-            var6->unknown_14_ = ((func_020d2ff0(var8->unknown_134_) >> 1) * 10 + 0x74) << 12;
+            var6->positionX_14_ = ((func_020d2ff0(var8->unknown_134_) >> 1) * 10 + 0x74) << 12;
             var6->unknown_18_ = 0;
 #else
-            var6->unknown_14_ = arg0->subMetatileX_b2c_;
+            var6->positionX_14_ = arg0->subMetatileX_b2c_;
             var6->unknown_18_ = 0x4000;
 #endif
             var6->unknown_26_ = 1;

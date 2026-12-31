@@ -35,7 +35,7 @@ struct Struct_020a9b2c_4 {
 
 struct Struct_020a9b2c_5 {
     unsigned char unknown_0_[0x1000];
-    Struct_020a9b2c_4 unknown_1000_;
+    Struct_020a9b2c_4 questersRestTail_1000_;
 };
 
 struct Struct_020a9b2c_6 {
@@ -54,11 +54,11 @@ extern "C" ARM int RestoreQuestersRest_020a9b2c(Struct_020a9b2c_3* questersRestD
     Struct_020a9b2c* questersRestTail = &var0->questersRestTail_c00_;
     Struct_020a9b2c_6* zone = static_cast<Struct_020a9b2c_6*>(GetZone3D_02012fe4());
     Struct_020a9b2c_5* questersRest = &zone->questersRest_840_;
-    questersRest->unknown_1000_.occupiedSlotCount_b38_ = questersRestTail->occupiedSlotCount_d98_;
-    questersRest->unknown_1000_.guestTotal_b34_ = questersRestTail->guestTotal_d9c_;
-    questersRest->unknown_1000_.unknown_b44_ = questersRestTail->unknown_da0_;
-    questersRest->unknown_1000_.questersRestLevel_b3c_ = questersRestTail->questersRestLevel_da4_ & 0xff;
-    questersRest->unknown_1000_.hasNewSuiteGuest_b61_ = questersRestTail->hasNewSuiteGuest_da6_ != 0;
+    questersRest->questersRestTail_1000_.occupiedSlotCount_b38_ = questersRestTail->occupiedSlotCount_d98_;
+    questersRest->questersRestTail_1000_.guestTotal_b34_ = questersRestTail->guestTotal_d9c_;
+    questersRest->questersRestTail_1000_.unknown_b44_ = questersRestTail->unknown_da0_;
+    questersRest->questersRestTail_1000_.questersRestLevel_b3c_ = questersRestTail->questersRestLevel_da4_ & 0xff;
+    questersRest->questersRestTail_1000_.hasNewSuiteGuest_b61_ = questersRestTail->hasNewSuiteGuest_da6_ != 0;
     VectorizedInvertedMemcpy(questersRestData, questersRest, 0x1b30);
     return 1;
 }

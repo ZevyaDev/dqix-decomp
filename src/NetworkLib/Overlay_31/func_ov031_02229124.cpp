@@ -3,7 +3,7 @@
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/Graphics.h"
 #include "NitroSDK/LoadToVRAM.h"
-struct Struct_ov031_02229124 { unsigned char unknown_0_[16][0x20]; };
+struct Struct_ov031_02229124 { unsigned char palettes_0_[16][0x20]; };
 struct Struct_ov031_02290c5c_2 { void* unknown_0_; Struct_ov031_02229124* pLoadedFile_4_; int unknown_8_; };
 typedef void (*Type_01ff8b48_7)(const void*, unsigned int, unsigned int);
 extern "C" void LoadFileToVRAM_ov031_022234d8(const char*, Type_01ff8b48_7);
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov031_02229124() {
     unsigned int var8 = var6[0];
     var2 = 0;
     if (var7 == 0 && var8 == 0) {
-        var0 = var3->unknown_0_[6];
-        var1 = var3->unknown_0_[2];
+        var0 = var3->palettes_0_[6];
+        var1 = var3->palettes_0_[2];
         do {
             VectorizedInvertedMemcpy(var0, var1, 0x20);
             ++var2;

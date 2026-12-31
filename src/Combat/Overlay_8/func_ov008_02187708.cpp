@@ -271,7 +271,7 @@ struct Struct_ov008_021842a0_2 {
     int subMetatileX_b2c_;
     const void* pOwnerName_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
-    void* unknown_b38_;
+    void* pProfileStrings_b38_;
     void* pAccoladeNames_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
 };
@@ -427,9 +427,9 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
         }
         else
         {
-            if (battleRecords->unknown_b38_ != NULL)
+            if (battleRecords->pProfileStrings_b38_ != NULL)
             {
-                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->unknown_b38_, (short)(titleId + 20000));
+                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->pProfileStrings_b38_, (short)(titleId + 20000));
             }
             else
             {

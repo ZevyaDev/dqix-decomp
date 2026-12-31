@@ -250,7 +250,7 @@ union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknow
 struct Struct_02061c04_32 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 1; unsigned int unknown_1_3_ : 21; };
 struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
 
-struct Struct_02061c04_4 { short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_, unknown_c_, unknown_e_; };
+struct Struct_02061c04_4 { short unknown_0_; unsigned short unknown_2_; unsigned short storyChapter_4_, unknown_6_, unknown_8_, storyChapter_a_, unknown_c_, unknown_e_; };
 
 static inline char *inline_02061c04(void *arg0) { return (char *)arg0 + REGION_VALUE(0x2c4, 0x104); }
 static inline char *inline_02061c04_2(char *arg0) { return arg0 + REGION_VALUE(0x7000, 0x7400); }
@@ -282,7 +282,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         short recipeId_0_;
         short unknown_2_;
         unsigned int alchemyCount_4_;
-        unsigned short unknown_8_, unknown_a_, unknown_c_;
+        unsigned short storyChapter_8_, unknown_a_, unknown_c_;
         unsigned char unknown_e_, unknown_f_;
         short recoveryAmount_10_;
         unsigned char unknown_12_, unknown_13_;
@@ -520,11 +520,11 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0x84: {
         GameState *var52 = GameState::GetInstance();
-        var17.unknown_14_.unknown_a_ = GetStoryChapter_0201079c((char*)var52);
+        var17.unknown_14_.storyChapter_a_ = GetStoryChapter_0201079c((char*)var52);
         var17.unknown_14_.unknown_c_ = GetStoryStep_020107d0((char*)var52);
         var17.unknown_14_.unknown_e_ = GetStorySubStep_02010804((char*)var52);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
-        if (var17.unknown_14_.unknown_a_ != action->unknown_4_)
+        if (var17.unknown_14_.storyChapter_a_ != action->unknown_4_)
             ClearStoryChapterFlags_0206e080((char*)flagManager, *((unsigned char *)flagManager + 0x332));
         if (var17.unknown_14_.unknown_c_ != action->unknown_6_)
             ClearStoryStepFlags_0206e0d0((char*)flagManager, *((unsigned char *)flagManager + 0x332));
@@ -645,12 +645,12 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var70 = ((SafeAllocator *)((char *)var69 + 0x164))->Allocate(0x30);
         if (var70) {
             GetZone3D_02012fe4();
-            struct Struct_02061c04_9 { short unknown_0_, unknown_2_; int unknown_4_, unknown_8_, unknown_c_, unknown_10_; int *unknown_14_; } *var71 = (struct Struct_02061c04_9 *)action;
+            struct Struct_02061c04_9 { short unknown_0_, unknown_2_; int areaId_4_, maxCornerX_8_, maxCornerY_c_, unknown_10_; int *unknown_14_; } *var71 = (struct Struct_02061c04_9 *)action;
             char *var72 = (char *)var70;
-            *(short *)(var72 + 0) = (short)var71->unknown_4_;
-            *(int *)(var72 + 0x14) = var71->unknown_8_;
+            *(short *)(var72 + 0) = (short)var71->areaId_4_;
+            *(int *)(var72 + 0x14) = var71->maxCornerX_8_;
             *(int *)(var72 + 0x1c) = var71->unknown_10_;
-            *(int *)(var72 + 0x18) = var71->unknown_c_;
+            *(int *)(var72 + 0x18) = var71->maxCornerY_c_;
             int *var73 = var71->unknown_14_;
             *(int *)(var72 + 0x20) = var73[1];
             *(int *)(var72 + 0x28) = var73[3];
@@ -716,7 +716,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     case 0x94: {
         GameState *var84 = GameState::GetInstance();
-        var17.unknown_14_.unknown_4_ = GetStoryChapter_0201079c((char*)var84);
+        var17.unknown_14_.storyChapter_4_ = GetStoryChapter_0201079c((char*)var84);
         var17.unknown_14_.unknown_6_ = GetStoryStep_020107d0((char*)var84);
         var17.unknown_14_.unknown_8_ = GetStorySubStep_02010804((char*)var84);
         action->unknown_2_ = 5;
@@ -1297,7 +1297,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0xd6: {
         GameState *var187 = GameState::GetInstance();
-        var17.unknown_8_ = GetStoryChapter_0201079c((char*)var187);
+        var17.storyChapter_8_ = GetStoryChapter_0201079c((char*)var187);
         var17.unknown_a_ = GetStoryStep_020107d0((char*)var187);
         var17.unknown_c_ = GetStorySubStep_02010804((char*)var187);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);

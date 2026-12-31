@@ -97,7 +97,7 @@ struct Struct_ov008_021842a0_2 {
 #endif
     const void* pOwnerName_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
-    void* unknown_b38_;
+    void* pProfileStrings_b38_;
     void* pAccoladeNames_b3c_;
     PlayTime_020ac4f8 unknown_b40_[2];
 };

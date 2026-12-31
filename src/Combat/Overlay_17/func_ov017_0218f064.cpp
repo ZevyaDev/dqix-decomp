@@ -44,9 +44,9 @@ static inline Struct_ov017_0218f064_2* inline_ov017_0218f064(Zone3D* arg0) { SDK
 #endif
 struct Struct_ov017_0218f064_4 { char unknown_0_[0x10]; Vector3i position_10_; short rotationY_1c_; };
 struct Struct_ov017_0218f064_5 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[4];
-    unsigned short unknown_b0_, unknown_b2_, maxMoveSpeed_b4_;
+    unsigned short turnSpeed_b0_, unknown_b2_, maxMoveSpeed_b4_;
 #if defined(jpn)
     char unknown_b6_[0x148 - 0xb6];
 #else
@@ -163,7 +163,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         hasPartObjects = 0;
     }
     if (!partyMember) func_020c9be0();
-    partyMember->unknown_0_.unknown_4_ = (short)memberIndex;
+    partyMember->obj3D_0_.unknown_4_ = (short)memberIndex;
     partyMember->pModelMemory_154_ = var6;
     var6->unknown_0_ = (short)memberIndex;
     SetGameObjectByIndex_0200fd38(gameState, memberIndex, (GameObject*)partyMember);
@@ -198,13 +198,13 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1c, (GameObject*)var20);
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1d, (GameObject*)var21);
     }
-    partyMember->unknown_b0_ = 0x324;
+    partyMember->turnSpeed_b0_ = 0x324;
     partyMember->maxMoveSpeed_b4_ = 0x189;
-    partyMember->unknown_0_.SetHeight(0x1800);
-    partyMember->unknown_0_.SetRadius(0x1000);
-    partyMember->unknown_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d73a4, 0);
-    partyMember->unknown_0_.position_ = zoneEntry->position_10_;
-    SetObject3DRotation_0203db34((unsigned char*)partyMember, partyMember->unknown_0_.rotation_.x, zoneEntry->rotationY_1c_, partyMember->unknown_0_.rotation_.z);
+    partyMember->obj3D_0_.SetHeight(0x1800);
+    partyMember->obj3D_0_.SetRadius(0x1000);
+    partyMember->obj3D_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d73a4, 0);
+    partyMember->obj3D_0_.position_ = zoneEntry->position_10_;
+    SetObject3DRotation_0203db34((unsigned char*)partyMember, partyMember->obj3D_0_.rotation_.x, zoneEntry->rotationY_1c_, partyMember->obj3D_0_.rotation_.z);
     SetMotion_02033b88((Struct_02010604*)partyMember, 0);
     if (kind == 0x4000) {
 #if defined(jpn)

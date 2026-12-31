@@ -36,7 +36,7 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 
 extern int gTextWindowMenuObjectVtable_ov023_021fe604;
 
-struct Struct_ov011_02185318 { void* unknown_0_; char unknown_4_[0x110 - 4]; };
+struct Struct_ov011_02185318 { void* pVtable_0_; char unknown_4_[0x110 - 4]; };
 
 // USA: func_ov011_02185318
 extern "C" ARM int func_ov011_02185318(struct Struct_ov011_02185318_2* arg0) {
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov011_02185318(struct Struct_ov011_02185318_2* arg0) {
     if (var9 == 0) return 0;
 
     struct Struct_ov011_02185318 var10;
-    var10.unknown_0_ = &gTextWindowMenuObjectVtable_ov023_021fe604;
+    var10.pVtable_0_ = &gTextWindowMenuObjectVtable_ov023_021fe604;
     memcpy(var9, &var10, sizeof(Struct_ov011_02185318));
 
     if (InitMenuWindow_ov023_021f7da0((struct Struct_ov011_02185318_3*)var9, var7, var0, var1, var2, var3, var4, var5, var6) == 0) return 0;

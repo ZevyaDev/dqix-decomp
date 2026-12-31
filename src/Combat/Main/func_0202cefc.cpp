@@ -33,7 +33,7 @@ struct Struct_021015a0_2 {
 };
 struct Struct_02101640 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_;
+    unsigned int gameId_8_;
 };
 extern Struct_021015a0_2 gLocalWirelessLink_021015a0;
 extern unsigned char gWirelessScanBuffer_02101b80[0x400];
@@ -71,7 +71,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
                 int var3 = 0;
                 if (var2->gameInfoLength_3c_ >= 0x10) var3 = inline_0202cefc(var2);
                 if (var3 == 0) continue;
-                if (var2->unknown_44_ != gWirelessHostSettings_02101640.unknown_8_) continue;
+                if (var2->unknown_44_ != gWirelessHostSettings_02101640.gameId_8_) continue;
                 switch (var2->unknown_4b_ & 3) {
                 case 1:
                     VectorizedInvertedMemcpy(var2, &gSelectedWirelessHost_021016e0, 0xc0);

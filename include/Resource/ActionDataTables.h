@@ -46,9 +46,9 @@ extern "C" int func_02079808(void* arg0, Struct_02079808* arg1);
 
 struct ActionTables_02108e10 {
     Struct_02079a58 actionTable_0_;
-    Struct_02079a58 unknown_c_;
+    Struct_02079a58 battleActionTable_c_;
     Struct_02079bac_2 damageTable_18_;
-    Struct_02079bac_2 unknown_24_;
+    Struct_02079bac_2 battleDamageTable_24_;
 };
 
 extern "C" ActionTables_02108e10* GetActionTables_020797dc();

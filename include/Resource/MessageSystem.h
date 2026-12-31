@@ -110,7 +110,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_17e0_;
     unsigned char isFrameVisible_19b1_;
     unsigned char hasTextSound_19b2_;
-    unsigned char unknown_19b3_;
+    unsigned char isTextSoundStarted_19b3_;
     unsigned char isScrolling_19b4_;
     unsigned char unknown_19b5_;
     unsigned char isTurningNPC_19b6_;
@@ -261,7 +261,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_19b0_;
     unsigned char isFrameVisible_19b1_;
     unsigned char hasTextSound_19b2_;
-    unsigned char unknown_19b3_;
+    unsigned char isTextSoundStarted_19b3_;
     unsigned char isScrolling_19b4_;
     unsigned char unknown_19b5_;
     unsigned char isTurningNPC_19b6_;

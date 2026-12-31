@@ -16,71 +16,71 @@ struct Struct_020b1d70_3 {
 
 struct Struct_020b1d70_2 {
     unsigned char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short fallbackGlyphIndex_2_;
     unsigned char unknown_4_[4];
-    struct Struct_020b1d70_3* unknown_8_;
+    struct Struct_020b1d70_3* pGlyphData_8_;
 };
 
 struct Struct_020b1d70_4 {
-    signed char unknown_0_;
-    unsigned char unknown_1_;
-    signed char unknown_2_;
+    signed char leftSpacing_0_;
+    unsigned char glyphWidth_1_;
+    signed char characterWidth_2_;
 };
 
 struct Struct_020b1d70;
 
 struct Struct_020b1d70_5 {
-    void (*unknown_0_)(struct Struct_020b1d70* paramA, struct Struct_020b1d70_2** paramB, int a, int b, int e, void* loc);
+    void (*pDrawGlyphFunction_0_)(struct Struct_020b1d70* paramA, struct Struct_020b1d70_2** paramB, int a, int b, int e, void* loc);
 };
 
 struct Struct_020b1d70 {
     unsigned char unknown_0_[0x14];
-    struct Struct_020b1d70_5* unknown_14_;
+    struct Struct_020b1d70_5* pDrawProcs_14_;
 };
 
 struct Struct_020b1d70_6 {
-    struct Struct_020b1d70_4* unknown_0_;
-    void* unknown_4_;
+    struct Struct_020b1d70_4* pGlyphWidths_0_;
+    void* pGlyphBits_4_;
 };
 
 // USA: func_020b1d70
 extern "C" ARM int func_020b1d70(struct Struct_020b1d70* arg0, struct Struct_020b1d70_2** arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
     int var0 = func_020b0e6c((struct Struct_020b0e6c*)arg1, arg5);
     if (var0 == 0xffff) {
-        var0 = (*arg1)->unknown_2_;
+        var0 = (*arg1)->fallbackGlyphIndex_2_;
     }
 
     struct Struct_020b1d70_4* var1 = (struct Struct_020b1d70_4*)func_020b0eb4((struct Struct_020b0eb4**)arg1, var0);
 
     struct Struct_020b1d70_6 var2;
-    var2.unknown_0_ = var1;
-    var2.unknown_4_ = (char*)(*arg1)->unknown_8_ + 8 + var0 * (*arg1)->unknown_8_->bytesPerGlyph_2_;
+    var2.pGlyphWidths_0_ = var1;
+    var2.pGlyphBits_4_ = (char*)(*arg1)->pGlyphData_8_ + 8 + var0 * (*arg1)->pGlyphData_8_->bytesPerGlyph_2_;
 
-    struct Struct_020b1d70_3* var3 = (*arg1)->unknown_8_;
+    struct Struct_020b1d70_3* var3 = (*arg1)->pGlyphData_8_;
     switch (var3->unknown_7_) {
     case 0:
     case 7:
-        arg2 += var1->unknown_0_;
+        arg2 += var1->leftSpacing_0_;
         break;
     case 1:
     case 2:
         arg2 -= var3->pixelsPerGlyphRow_0_;
-        arg3 += var1->unknown_0_;
+        arg3 += var1->leftSpacing_0_;
         break;
     case 3:
     case 4:
-        arg2 -= var1->unknown_0_ + var1->unknown_1_;
+        arg2 -= var1->leftSpacing_0_ + var1->glyphWidth_1_;
         arg3 -= var3->glyphHeight_1_;
         break;
     case 5:
     case 6:
-        arg3 -= var1->unknown_0_ + var3->glyphHeight_1_;
+        arg3 -= var1->leftSpacing_0_ + var3->glyphHeight_1_;
         break;
     default:
         break;
     }
 
-    arg0->unknown_14_->unknown_0_(arg0, arg1, arg2, arg3, arg4, &var2);
+    arg0->pDrawProcs_14_->pDrawGlyphFunction_0_(arg0, arg1, arg2, arg3, arg4, &var2);
 
-    return var2.unknown_0_->unknown_2_;
+    return var2.pGlyphWidths_0_->characterWidth_2_;
 }

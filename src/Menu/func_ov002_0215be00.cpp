@@ -14,11 +14,11 @@ struct TextWindowEntry_ov002_0216cb48 {
 struct TextWindowManager_ov002_0215be00 {
     unsigned char unknown_0_[0xa0];
     short nextWidth_a0_, nextHeight_a2_, nextX_a4_, nextY_a6_;
-    short unknown_a8_, unknown_aa_, unknown_ac_, nextLineHeight_ae_;
-    unsigned char unknown_b0_, nextWindowId_b1_, unknown_b2_[3], unknown_b5_, unknown_b6_, fontSize_b7_;
-    inline void inline_ov002_0215be00(short arg0, short arg1) { unknown_a8_ = arg0; unknown_aa_ = arg1; }
+    short nextTextX_a8_, nextTextY_aa_, nextCharacterAdvance_ac_, nextLineHeight_ae_;
+    unsigned char unknown_b0_, nextWindowId_b1_, unknown_b2_[3], isNextWindowTransparent_b5_, unknown_b6_, fontSize_b7_;
+    inline void inline_ov002_0215be00(short arg0, short arg1) { nextTextX_a8_ = arg0; nextTextY_aa_ = arg1; }
     inline void inline_ov002_0215be00_2(short arg0, short arg1) { nextWidth_a0_ = arg0; nextHeight_a2_ = arg1; }
-    inline void inline_ov002_0215be00_3(short arg0, short arg1) { unknown_ac_ = arg0; nextLineHeight_ae_ = arg1; }
+    inline void inline_ov002_0215be00_3(short arg0, short arg1) { nextCharacterAdvance_ac_ = arg0; nextLineHeight_ae_ = arg1; }
 };
 struct Struct_ov002_0215be00_2 {
     unsigned char unknown_0_[Enum_ov002_0215be00_3784];
@@ -42,7 +42,7 @@ extern "C" ARM void SetNextTextWindow_ov002_0215be00(Struct_ov002_0215be00_2* me
         windowManager->inline_ov002_0215be00(windowEntry->textX_1_, windowEntry->textY_2_);
         windowManager->inline_ov002_0215be00_2(windowEntry->width_3_, windowEntry->height_4_);
         windowManager->inline_ov002_0215be00_3(windowEntry->characterAdvance_5_, windowEntry->lineHeight_6_);
-        windowManager->unknown_b5_ = 1;
+        windowManager->isNextWindowTransparent_b5_ = 1;
         if (windowEntry->windowId_0_ == Enum_ov002_0215be00_21) {
             short menuEntries[9], menuEntryCount;
             short heightReduction = 0;

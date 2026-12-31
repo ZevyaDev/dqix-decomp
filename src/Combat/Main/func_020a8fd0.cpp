@@ -40,7 +40,7 @@ struct Struct_020a8fd0 {
     unsigned int unknown_1_4_ : 19;
     unsigned int isResolved_3_7_ : 1;
     struct Struct_020a8fd0_3* pEntries_4_;
-    void* unknown_8_;
+    void* pTrailingBlock_8_;
 };
 
 static inline void inline_020a8fd0(struct Struct_020a8fd0_3* arg0, struct Struct_020a8fd0_3* arg1) {
@@ -74,7 +74,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
     if (fileData != 0) {
         memcpy(&fileTable, fileData, 4);
         fileTable.pEntries_4_ = (struct Struct_020a8fd0_3*)((char*)fileData + 4);
-        fileTable.unknown_8_ = (char*)fileData + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&fileTable) + 4);
+        fileTable.pTrailingBlock_8_ = (char*)fileData + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&fileTable) + 4);
         if (!fileTable.isResolved_3_7_) {
             func_020a8f70((struct Struct_020a8f70*)&fileTable, 0);
             fileTable.isResolved_3_7_ = 1;

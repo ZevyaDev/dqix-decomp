@@ -8,8 +8,8 @@ extern int gMessageWindowSoundHandle_02107820;
 
 // USA: func_02045688
 ARM void MessageWindow_02021b84::func_02045688() {
-    if (unknown_19b3_ && hasTextSound_19b2_) {
+    if (isTextSoundStarted_19b3_ && hasTextSound_19b2_) {
         StopSoundEffect_0205eabc(&gSoundEffectManager_02108760, &gMessageWindowSoundHandle_02107820, 0);
-        unknown_19b3_ = 0;
+        isTextSoundStarted_19b3_ = 0;
     }
 }

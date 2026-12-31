@@ -10,9 +10,9 @@ struct Struct_020cf294 {
     int unknown_c_;
 };
 struct Struct_020cf294_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int hour_0_;
+    unsigned int minute_4_;
+    unsigned int second_8_;
 };
 struct Struct_020cf294_8 {
     int unknown_0_;
@@ -22,21 +22,21 @@ struct Struct_020cf294_8 {
 };
 
 struct Struct_020cf294_9 {
-    unsigned int unknown_0_0_ : 8;
+    unsigned int year_0_0_ : 8;
     unsigned int month_1_0_ : 5;
     unsigned int unknown_1_5_ : 3;
-    unsigned int unknown_2_0_ : 6;
+    unsigned int day_2_0_ : 6;
     unsigned int unknown_2_6_ : 2;
     unsigned int unknown_3_0_ : 3;
     unsigned int unknown_3_3_ : 5;
 };
 struct Struct_020cf294_10 {
-    unsigned int unknown_0_0_ : 6;
+    unsigned int hour_0_0_ : 6;
     unsigned int unknown_0_6_ : 1;
     unsigned int unknown_0_7_ : 1;
     unsigned int minute_1_0_ : 7;
     unsigned int unknown_1_7_ : 1;
-    unsigned int unknown_2_0_ : 7;
+    unsigned int second_2_0_ : 7;
     unsigned int unknown_2_7_ : 9;
 };
 struct Struct_020cf020 {
@@ -80,8 +80,8 @@ union Struct_020cf294_5 {
 };
 
 union Struct_020cf294_6 {
-    Struct_020cf294* unknown_0_;
-    Struct_020cf294_2* unknown1_0_;
+    Struct_020cf294* pDate_0_;
+    Struct_020cf294_2* pTime_0_;
     Struct_020cf294_8* unknown2_0_;
     int* unknown3_0_;
 };
@@ -145,38 +145,38 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
         var0 = 0;
         switch (gClockState_02111818.unknown_c_.requestType_14_) {
         case 0: {
-            Struct_020cf294* var4 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown_0_;
+            Struct_020cf294* var4 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pDate_0_;
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
-            var4->year_0_ = func_020cf7e4(var5->unknown_0_0_);
+            var4->year_0_ = func_020cf7e4(var5->year_0_0_);
             var4->month_4_ = func_020cf7e4(var5->month_1_0_);
-            var4->day_8_ = func_020cf7e4(var5->unknown_2_0_);
+            var4->day_8_ = func_020cf7e4(var5->day_2_0_);
             var4->unknown_c_ = ComputeWeekday_020cfc00(var4);
         } break;
         case 1: {
-            Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown1_0_;
+            Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pTime_0_;
             Struct_020cf294_10* var7 = &RTC_BUF->unknown_0_.unknown_4_;
 
-            var6->unknown_0_ = func_020cf7e4(var7->unknown_0_0_);
-            var6->unknown_4_ = func_020cf7e4(var7->minute_1_0_);
-            var6->unknown_8_ = func_020cf7e4(var7->unknown_2_0_);
+            var6->hour_0_ = func_020cf7e4(var7->hour_0_0_);
+            var6->minute_4_ = func_020cf7e4(var7->minute_1_0_);
+            var6->second_8_ = func_020cf7e4(var7->second_2_0_);
         } break;
         case 2: {
-            Struct_020cf294* var8 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown_0_;
+            Struct_020cf294* var8 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pDate_0_;
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var8->year_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
             var8->month_4_ = func_020cf7e4(var9->month_1_0_);
-            var8->day_8_ = func_020cf7e4(var9->unknown_2_0_);
+            var8->day_8_ = func_020cf7e4(var9->day_2_0_);
             var8->unknown_c_ = ComputeWeekday_020cfc00(var8);
         }
             {
-                Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.pDestinations_8_[1].unknown1_0_;
+                Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.pDestinations_8_[1].pTime_0_;
                 Struct_020cf294_10* var11 = &RTC_BUF->unknown_0_.unknown_4_;
 
-                var10->unknown_0_ = func_020cf7e4(var11->unknown_0_0_);
-                var10->unknown_4_ = func_020cf7e4(var11->minute_1_0_);
-                var10->unknown_8_ = func_020cf7e4(var11->unknown_2_0_);
+                var10->hour_0_ = func_020cf7e4(var11->hour_0_0_);
+                var10->minute_4_ = func_020cf7e4(var11->minute_1_0_);
+                var10->second_8_ = func_020cf7e4(var11->second_2_0_);
             }
             break;
         case 3:

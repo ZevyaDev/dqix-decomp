@@ -4,9 +4,9 @@
 
 struct Struct_ov001_02158494 {
     int unknown_0_;
-    Vector3fix unknown_4_;
+    Vector3fix shakeOffset_4_;
     char unknown_10_[0xc];
-    int unknown_1c_;
+    int duration_1c_;
 };
 
 struct Struct_ov001_02158494_2 {
@@ -24,17 +24,17 @@ struct Struct_ov001_02158494_2 {
 
 // USA: func_ov001_02158494
 extern "C" ARM int func_ov001_02158494(Struct_ov001_02158494* arg0, Struct_ov001_02158494_2* arg1) {
-    int var0 = arg0->unknown_1c_;
+    int var0 = arg0->duration_1c_;
     if (var0 <= -1) {
         arg1->isShaking_134_ = 1;
         memcpy(&arg1->unshakenEye_144_, &arg1->eye_4c_, sizeof(Vector3fix));
         memcpy(&arg1->unshakenTarget_150_, &arg1->target_58_, sizeof(Vector3fix));
         if (arg1->shakeFrameCount_44_ % 4 == 0) {
-            Vector3fix_Add(&arg1->eye_4c_, &arg0->unknown_4_, &arg1->eye_4c_);
-            Vector3fix_Add(&arg1->target_58_, &arg0->unknown_4_, &arg1->target_58_);
+            Vector3fix_Add(&arg1->eye_4c_, &arg0->shakeOffset_4_, &arg1->eye_4c_);
+            Vector3fix_Add(&arg1->target_58_, &arg0->shakeOffset_4_, &arg1->target_58_);
         } else if (arg1->shakeFrameCount_44_ % 4 == 2) {
-            Vector3fix_Subtract(&arg1->eye_4c_, &arg0->unknown_4_, &arg1->eye_4c_);
-            Vector3fix_Subtract(&arg1->target_58_, &arg0->unknown_4_, &arg1->target_58_);
+            Vector3fix_Subtract(&arg1->eye_4c_, &arg0->shakeOffset_4_, &arg1->eye_4c_);
+            Vector3fix_Subtract(&arg1->target_58_, &arg0->shakeOffset_4_, &arg1->target_58_);
         }
         arg1->shakeFrameCount_44_++;
     } else {
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov001_02158494(Struct_ov001_02158494* arg0, Struct_ov001
         }
         if (arg1->shakeFrameCount_44_ <= 0) {
             arg1->isShaking_134_ = 1;
-            memcpy(&arg1->shakeOffset_138_, &arg0->unknown_4_, sizeof(Vector3fix));
+            memcpy(&arg1->shakeOffset_138_, &arg0->shakeOffset_4_, sizeof(Vector3fix));
         }
         memcpy(&arg1->unshakenEye_144_, &arg1->eye_4c_, sizeof(Vector3fix));
         memcpy(&arg1->unshakenTarget_150_, &arg1->target_58_, sizeof(Vector3fix));
@@ -56,9 +56,9 @@ extern "C" ARM int func_ov001_02158494(Struct_ov001_02158494* arg0, Struct_ov001
             Vector3fix_Subtract(&arg1->eye_4c_, &arg1->shakeOffset_138_, &arg1->eye_4c_);
             Vector3fix_Subtract(&arg1->target_58_, &arg1->shakeOffset_138_, &arg1->target_58_);
             Vector3fix var1;
-            Vector3fixDivideScalar(&arg0->unknown_4_, arg0->unknown_1c_ << 12, &var1);
+            Vector3fixDivideScalar(&arg0->shakeOffset_4_, arg0->duration_1c_ << 12, &var1);
             Vector3fixMultiplyScalar(&var1, arg1->shakeFrameCount_44_ << 12, &var1);
-            Vector3fix_Subtract(&var1, &arg1->shakeOffset_138_, &arg0->unknown_4_);
+            Vector3fix_Subtract(&var1, &arg1->shakeOffset_138_, &arg0->shakeOffset_4_);
         }
         arg1->shakeFrameCount_44_++;
     }

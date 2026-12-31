@@ -118,7 +118,7 @@ struct Struct_ov008_021842a0_2 {
     int subMetatileX_b2c_;
     const void* pOwnerName_b30_;
     void* pRecordsSummary_b34_;
-    void* unknown_b38_;
+    void* pProfileStrings_b38_;
 #if !defined(jpn)
     void* pAccoladeNames_b3c_;
 #endif
@@ -176,7 +176,7 @@ extern "C" ARM void InitBattleRecords_ov008_021843f8(Struct_ov008_021842a0_2* ba
     battleRecords->subMetatileX_b2c_ = 0;
     battleRecords->pOwnerName_b30_ = NULL;
     battleRecords->pRecordsSummary_b34_ = NULL;
-    battleRecords->unknown_b38_ = NULL;
+    battleRecords->pProfileStrings_b38_ = NULL;
 #if !defined(jpn)
     battleRecords->pAccoladeNames_b3c_ = NULL;
 #endif

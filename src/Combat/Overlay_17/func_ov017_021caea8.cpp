@@ -20,14 +20,14 @@ struct Struct_ov017_021caea8 {
 struct Struct_ov017_021caea8_4 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov017_021caea8 unknown_4_[3];
+    Struct_ov017_021caea8 enemyGroups_4_[3];
 };
 struct Struct_ov017_021caea8_5 {
     unsigned char unknown_0_[0x36];
-    unsigned short unknown_36_;
+    unsigned short transformMonsterId_36_;
     unsigned char unknown_38_[0x5c - 0x38];
     unsigned char unknown_5c_[20];
     unsigned char unknown_70_[0x7f - 0x70];
@@ -36,7 +36,7 @@ struct Struct_ov017_021caea8_5 {
 };
 struct Struct_ov017_021caea8_6 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x158 - 0xa];
     Struct_ov017_021caea8_5 enemyCurrentStats_158_[8];
 };
@@ -54,9 +54,9 @@ struct Struct_ov017_021caea8_2 {
     unsigned char unknown_f_;
 };
 struct Struct_ov017_021caea8_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021caea8_2 unknown_4_;
+    Struct_ov017_021caea8_2 body_4_;
 };
 extern "C" void* func_ov017_021b8478(void*);
 extern "C" void* func_0202ae24();
@@ -68,17 +68,17 @@ extern "C" ARM void func_ov017_021caea8(Struct_ov017_021caea8_4* arg0) {
     GameResources* var0 = GetGameResources();
     Struct_ov017_021caea8_6* var1 = (Struct_ov017_021caea8_6*)func_ov017_021b8478(var0->unknown_ptr_3718);
     void* var2 = func_0202ae24();
-    for (int var3 = 0; var3 < arg0->unknown_1_4_; var3++) {
-        Struct_ov017_021caea8* var4 = &arg0->unknown_4_[var3];
+    for (int var3 = 0; var3 < arg0->enemyGroupCount_1_4_; var3++) {
+        Struct_ov017_021caea8* var4 = &arg0->enemyGroups_4_[var3];
         Struct_ov017_021caea8_3 var5;
         Struct_ov017_021caea8_3 var6;
         for (int var7 = 0; var7 < var4->enemyCount_a_0_; var7++) {
             unsigned char var8 = var4->unknown_2_[var7];
             if (var8 >= 8) continue;
             Struct_ov017_021caea8_5* var9 = &var1->enemyCurrentStats_158_[var8];
-            Struct_ov017_021caea8_2* var10 = &var5.unknown_4_;
-            var5.unknown_0_ = 0x60;
-            var10->fieldMonsterId_0_ = var1->unknown_8_;
+            Struct_ov017_021caea8_2* var10 = &var5.body_4_;
+            var5.kind_0_ = 0x60;
+            var10->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
             var10->combatantIndex_2_ = var4->unknown_2_[var7] + 0xc0;
             var10->isEffectTurns_e_ = 1;
             var10->packedEffectCounts_4_.unknown_0_0_ = var9->unknown_5c_[0];
@@ -101,11 +101,11 @@ extern "C" ARM void func_ov017_021caea8(Struct_ov017_021caea8_4* arg0) {
             var10->packedEffectCounts_8_.unknown_2_5_ = var9->unknown_5c_[17];
             var10->packedEffectCounts_8_.unknown_3_0_ = var9->unknown_5c_[18];
             var10->packedEffectCounts_8_.unknown_3_3_ = var9->unknown_5c_[19];
-            var10->transformMonsterId_c_ = var9->unknown_36_;
+            var10->transformMonsterId_c_ = var9->transformMonsterId_36_;
             QueueOutgoingPacket_0205e330(var2, &var5, 0);
-            var10 = &var6.unknown_4_;
-            var6.unknown_0_ = 0x60;
-            var10->fieldMonsterId_0_ = var1->unknown_8_;
+            var10 = &var6.body_4_;
+            var6.kind_0_ = 0x60;
+            var10->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
             var10->combatantIndex_2_ = var4->unknown_2_[var7] + 0xc0;
             var10->isEffectTurns_e_ = 0;
             var10->packedEffectCounts_4_.unknown_0_0_ = var9->unknown_7f_[0];

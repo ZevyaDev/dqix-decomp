@@ -66,7 +66,7 @@ struct Struct_ov017_021bb27c {
 #endif
     unsigned short arrivalEventId_44ac_;
 };
-struct Struct_ov017_021d6c20 { int eventId_0_; Vector3fix unknown_4_, unknown_10_, partyPosition_1c_; };
+struct Struct_ov017_021d6c20 { int eventId_0_; Vector3fix boxCenter_4_, boxHalfExtent_10_, partyPosition_1c_; };
 extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" int* func_0202ae18();
 extern "C" Struct_ov017_021bb27c_4* GetZone3D_02012fe4();
@@ -192,9 +192,9 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (partyPlacement->eventId_0_ != eventTask->unknown_8_) continue;
         GameObject* currentLeader = gameState->GetUnknownGameObject();
         Vector3fix leaderPosition = currentLeader->obj3D_.position_;
-        if (fix32abs(leaderPosition.x - partyPlacement->unknown_4_.x) > partyPlacement->unknown_10_.x) break;
-        if (fix32abs(leaderPosition.y - partyPlacement->unknown_4_.y) > partyPlacement->unknown_10_.y) break;
-        if (fix32abs(leaderPosition.z - partyPlacement->unknown_4_.z) > partyPlacement->unknown_10_.z) break;
+        if (fix32abs(leaderPosition.x - partyPlacement->boxCenter_4_.x) > partyPlacement->boxHalfExtent_10_.x) break;
+        if (fix32abs(leaderPosition.y - partyPlacement->boxCenter_4_.y) > partyPlacement->boxHalfExtent_10_.y) break;
+        if (fix32abs(leaderPosition.z - partyPlacement->boxCenter_4_.z) > partyPlacement->boxHalfExtent_10_.z) break;
         PlacePartyAtPosition_ov017_021921fc(&partyPlacement->partyPosition_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
     }
     eventTask->luidaEventScene_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;

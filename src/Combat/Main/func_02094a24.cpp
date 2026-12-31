@@ -2,9 +2,9 @@
 #include "std_library_functions.h"
 
 struct Struct_020421c4_4 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, tailFontSetSize_10_;
+    int pBuffer_0_, pTailFontSet_4_, bufferSize_8_, headFontSetSize_c_, tailFontSetSize_10_;
     int loadTaskIds_14_[8];
-    int unknown_34_, unknown_38_, unknown_3c_, tailFontSetId_40_;
+    int requestedFontSetId_34_, nextRequestedFontSetId_38_, headFontSetId_3c_, tailFontSetId_40_;
     unsigned char unknown_44_[0x10];
     unsigned char loadTaskCount_54_, nextLoadTaskCount_55_, unknown_56_, unknown_57_;
     unsigned char unknown_58_[9];
@@ -13,18 +13,18 @@ struct Struct_020421c4_4 {
 
 // USA: func_02094a24
 extern "C" ARM void func_02094a24(struct Struct_020421c4_4* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
+    arg0->pBuffer_0_ = 0;
+    arg0->pTailFontSet_4_ = 0;
+    arg0->bufferSize_8_ = 0;
+    arg0->headFontSetSize_c_ = 0;
     arg0->tailFontSetSize_10_ = 0;
     for (int var0 = 0; var0 < 8; var0++) {
         arg0->loadTaskIds_14_[var0] = -1;
     }
-    arg0->unknown_3c_ = -1;
+    arg0->headFontSetId_3c_ = -1;
     arg0->tailFontSetId_40_ = -1;
-    arg0->unknown_38_ = -1;
-    arg0->unknown_34_ = -1;
+    arg0->nextRequestedFontSetId_38_ = -1;
+    arg0->requestedFontSetId_34_ = -1;
     memset(arg0->unknown_44_, 0, 0x10);
     arg0->nextLoadTaskCount_55_ = 0;
     arg0->loadTaskCount_54_ = 0;

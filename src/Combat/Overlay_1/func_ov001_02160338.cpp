@@ -5,7 +5,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" void ApplyLightingToModelTree_ov001_021601f8(void* entry, void* bmdjData);
 
-struct Struct_ov001_02160338 { char unknown_0_[0x44]; int unknown_44_; char unknown_48_[0x54 - 0x48]; struct Struct_ov001_02160338* pNext_54_; };
+struct Struct_ov001_02160338 { char unknown_0_[0x44]; int pEntries_44_; char unknown_48_[0x54 - 0x48]; struct Struct_ov001_02160338* pNext_54_; };
 struct Struct_ov001_02160338_2 { 
 #if defined(jpn)
     char unknown_0_[0x430];
@@ -26,8 +26,8 @@ extern "C" ARM int func_ov001_02160338(void* arg0) {
     if (var0->unknown_410_ == 1) {
         Struct_ov001_02160338* var2 = var0->firstBMDJStruct_41c_;
         while (var2 != NULL) {
-            if (var2->unknown_44_ != 0) {
-                ApplyLightingToModelTree_ov001_021601f8((void*)var2->unknown_44_, (char*)var2 + 4);
+            if (var2->pEntries_44_ != 0) {
+                ApplyLightingToModelTree_ov001_021601f8((void*)var2->pEntries_44_, (char*)var2 + 4);
             }
             var2 = var2->pNext_54_;
         }

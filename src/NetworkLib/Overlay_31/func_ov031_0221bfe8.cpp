@@ -7,7 +7,7 @@ struct Struct_ov031_0221bfe8 {
     unsigned short userIdSeed_12_;
 };
 struct Struct_020cf294 { unsigned int year_0_; unsigned int month_4_; unsigned int day_8_; unsigned int unknown_c_; };
-struct Struct_020cf294_2 { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
+struct Struct_020cf294_2 { unsigned int hour_0_; unsigned int minute_4_; unsigned int second_8_; };
 
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(Struct_ov031_0221bfe8* credentials);
 extern "C" void InitializeClock_020cf020(void);

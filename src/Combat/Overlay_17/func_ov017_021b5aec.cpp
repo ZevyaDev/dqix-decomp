@@ -13,7 +13,7 @@
 
 
 struct PotOrBarrel_0201777c {
-    unsigned short unknown_0_;
+    unsigned short containerId_0_;
     short state_2_;
     char unknown_4_[0x20];
     Vector3fix position_24_;
@@ -84,7 +84,7 @@ extern "C" ARM int CollectPotOrBarrelLoot_ov017_021b5aec(Struct_ov017_021b5aec_2
     int hasLoot = 0;
     unsigned short listPosition = 0;
     unsigned short containerId = 0;
-    LootableContainerManager::Container* container = containerManager->GetContainerByID(potOrBarrel->unknown_0_, &listPosition);
+    LootableContainerManager::Container* container = containerManager->GetContainerByID(potOrBarrel->containerId_0_, &listPosition);
     if (container != 0) {
         containerId = container->uniqueID;
         isLooted = func_0206dfb0((int)flagManager, flagManager + 0x8c, containerId + 0x79e);

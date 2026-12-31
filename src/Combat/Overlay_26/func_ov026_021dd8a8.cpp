@@ -63,7 +63,7 @@ struct Struct_ov017_021af66c_5 {
 
 struct Struct_ov026_021dd8a8_4 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov026_021dd8a8 {
@@ -201,7 +201,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
         currentSetup = func_ov017_021b8478(battleManager);
     }
     if (currentSetup != NULL) {
-        scriptedBattleId = currentSetup->unknown_c_;
+        scriptedBattleId = currentSetup->scriptedBattleId_c_;
     }
     isTargetPlural = 0;
     if (groupEnemyCounts[0] > 1 || isGroupRepeated[0] == 1) {
