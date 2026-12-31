@@ -15,10 +15,10 @@ extern "C" void func_0205e804(struct Struct_0205e804* arg0, int arg1);
 
 struct Struct_ov017_021d3dcc {
     char unknown_0_[0x11];
-    unsigned char unknown_11_0_ : 4;
-    unsigned char unknown_11_4_ : 3;
+    unsigned char chunkSize_11_0_ : 4;
+    unsigned char targetObjectIndex_11_4_ : 3;
     unsigned char unknown_11_7_ : 1;
-    unsigned short unknown_12_;
+    unsigned short chunkOffset_12_;
 };
 
 // USA: func_ov017_021d3dcc
@@ -28,12 +28,12 @@ extern "C" ARM void func_ov017_021d3dcc(int arg0, struct Struct_ov017_021d3dcc* 
 #else
  enum {Enum_ov017_021d3dcc_2112=0x840};
 #endif
-    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->unknown_11_4_) {
+    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->targetObjectIndex_11_4_) {
         return;
     }
     char* var0 = (char*)GetZone3D_02012fe4();
     char* var1 = var0 + Enum_ov017_021d3dcc_2112;
-    func_02098efc(var1, arg1->unknown_12_, (const void*)((char*)arg1 + 4), arg1->unknown_11_0_);
+    func_02098efc(var1, arg1->chunkOffset_12_, (const void*)((char*)arg1 + 4), arg1->chunkSize_11_0_);
     if (!arg1->unknown_11_7_) {
         return;
     }

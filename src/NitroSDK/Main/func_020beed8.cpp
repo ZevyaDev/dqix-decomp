@@ -7,8 +7,8 @@ struct Struct_020bcc4c;
 struct Struct_020bc9d0_2;
 
 struct Struct_020beed8_2 {
-    unsigned int unknown_0_;
-    unsigned char unknown_4_;
+    unsigned int fileId_0_;
+    unsigned char volume_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_;
     unsigned char unknown_7_;
@@ -90,9 +90,9 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     if (var0 == NULL)
         return 0;
 
-    func_020bffc4(var0, arg1->unknown_0_);
+    func_020bffc4(var0, arg1->fileId_0_);
 
-    if (!var0->openFunction_164_(var0, arg1->unknown_0_)) {
+    if (!var0->openFunction_164_(var0, arg1->fileId_0_)) {
         func_020beeac((struct Struct_020beeac_2*)var0);
         return 0;
     }
@@ -124,7 +124,7 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     var0->streamIndex_144_ = arg4;
 
     var0->appliedVolume_15c_ = 0;
-    var0->volume_154_ = arg1->unknown_4_;
+    var0->volume_154_ = arg1->volume_4_;
     var0->unknown_158_ = 127;
 
     ResetVolumeFade_020c01ec((struct Struct_020beed8*)var0->unknown_e8_);

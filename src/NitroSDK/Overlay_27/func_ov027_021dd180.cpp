@@ -3,9 +3,9 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_ov027_021dd180_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    void* unknown_8_;
+    unsigned int romOffset_0_;
+    unsigned int size_4_;
+    void* pData_8_;
     unsigned int unknown_c_;
 };
 
@@ -27,9 +27,9 @@ extern "C" ARM int func_ov027_021dd180(Struct_ov027_021dd180* arg0, unsigned int
     if (var1 < var0) {
         do {
             if (var1->unknown_c_ >= 2) {
-                int var4 = arg1 - var1->unknown_0_;
-                if (var4 >= 0 && var4 + arg3 <= var1->unknown_4_) {
-                    VectorizedInvertedMemcpy((char*)var1->unknown_8_ + var4, arg2, arg3);
+                int var4 = arg1 - var1->romOffset_0_;
+                if (var4 >= 0 && var4 + arg3 <= var1->size_4_) {
+                    VectorizedInvertedMemcpy((char*)var1->pData_8_ + var4, arg2, arg3);
                     arg0->unknown_0_ = 0;
                     var2 = 1;
                     break;

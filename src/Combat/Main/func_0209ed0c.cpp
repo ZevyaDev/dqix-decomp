@@ -42,7 +42,7 @@ struct Struct_0209ed0c_2 {
 
 struct Struct_0209ed0c_3 {
     int unknown_0_;
-    char* unknown_4_;
+    char* pBattle_4_;
     char unknown_8_[0x90];
     Struct_0209ed0c_2 unknown_98_;
     Struct_0209ed0c_2 unknown_49c_;
@@ -57,10 +57,10 @@ extern "C" ARM void func_0209ed0c(Struct_0209ed0c_3* arg0, int arg1, int arg2)
     if (arg1 == 0) {
         var1 = 0;
         arg0->unknown_98_.unknown_0_ = 0;
-        var0 = *(unsigned char*)(arg0->unknown_4_ + 0x8e07);
+        var0 = *(unsigned char*)(arg0->pBattle_4_ + 0x8e07);
         while (var1 < var0) {
             int var2 = 1;
-            Struct_0209ed0c* var3 = (Struct_0209ed0c*)(arg0->unknown_4_ + 0x5c60) + var1;
+            Struct_0209ed0c* var3 = (Struct_0209ed0c*)(arg0->pBattle_4_ + 0x5c60) + var1;
             if (var3 != NULL && func_0209e1cc(arg0, var3, var2, arg2)) {
                 int var4 = arg0->unknown_98_.unknown_0_;
                 arg0->unknown_98_.unknown_0_ = arg0->unknown_98_.unknown_0_ + 1;

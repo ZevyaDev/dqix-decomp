@@ -22,7 +22,7 @@ struct Struct_020b1300 {
 };
 
 struct Struct_020b1300_2 {
-    const Type_020b1300* unknown_0_;
+    const Type_020b1300* pGlyphBits_0_;
     Type_ov002_0215ab60 unknown_4_;
     Type_020b1300 unknown_5_;
     Type_020b1300 unknown_6_[2];
@@ -32,7 +32,7 @@ extern "C" Type_020b11c8 func_020b29f8(Struct_020b1300_2* arg0, int arg1);
 
 static inline void inline_020b1300(Struct_020b1300_2* arg0, const void* arg1) {
     arg0->unknown_4_ = 0;
-    arg0->unknown_0_ = (const Type_020b1300*)arg1;
+    arg0->pGlyphBits_0_ = (const Type_020b1300*)arg1;
     arg0->unknown_5_ = 0;
 }
 

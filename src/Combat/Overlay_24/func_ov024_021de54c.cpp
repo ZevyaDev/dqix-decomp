@@ -29,16 +29,16 @@ struct Struct_ov024_021de54c_5 {
 };
 struct Struct_ov024_021de54c {
 	char unknown_0_[0x130];
-	char* unknown_130_;
-	char* unknown_134_;
-	char* unknown_138_;
+	char* pStatus_130_;
+	char* pBaseStats_134_;
+	char* pCurrentStats_138_;
 #if defined(jpn)
 	char unknown_13c_[8];
 #else
 	char unknown1_13c_[0x14];
 #endif
 
-	unsigned char* unknown_150_;
+	unsigned char* pPartyMemberData_150_;
 };
 
 // USA: func_ov024_021de54c
@@ -46,10 +46,10 @@ extern "C" ARM void* func_ov024_021de54c(struct Struct_ov024_021de54c_4* arg0, i
 	struct Struct_ov024_021de54c* var0 = (struct Struct_ov024_021de54c*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
 	if (!var0) return 0;
 	unsigned short var1;
-	if (ApplySeed_02084a64(var0->unknown_150_, arg3->unknown_4_0_) > 0) {
+	if (ApplySeed_02084a64(var0->pPartyMemberData_150_, arg3->unknown_4_0_) > 0) {
 		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
-		CalculatePartyMemberStats_02083e28(var0->unknown_150_, 0);
-		func_02089494(var0->unknown_138_, var0->unknown_130_, var0->unknown_134_);
+		CalculatePartyMemberStats_02083e28(var0->pPartyMemberData_150_, 0);
+		func_02089494(var0->pCurrentStats_138_, var0->pStatus_130_, var0->pBaseStats_134_);
 		ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
 		arg0->unknown_14_++;
 	} else {

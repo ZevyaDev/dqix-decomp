@@ -10,11 +10,11 @@ extern "C" int func_ov017_021a5a48(void* arg0);
 
 struct Struct_ov017_021d01e4 {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    signed char unknown_5_;
-    signed char unknown_6_;
+    unsigned char messageKind_4_;
+    signed char giverMemberIndex_5_;
+    signed char receiverMemberIndex_6_;
     unsigned char unknown_7_;
-    short unknown_8_;
+    short itemId_8_;
 };
 
 struct Struct_ov017_021d01e4_2 {
@@ -38,9 +38,9 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
     unsigned char* var0 = (unsigned char*)GetParty_02010828(arg2);
     unsigned char* var1 = var0 + 0xf78;
     unsigned char var2 = var0[0xf7c];
-    int var3 = arg1->unknown_5_;
-    int var4 = arg1->unknown_6_;
-    int var5 = arg1->unknown_8_;
+    int var3 = arg1->giverMemberIndex_5_;
+    int var4 = arg1->receiverMemberIndex_6_;
+    int var5 = arg1->itemId_8_;
     int var6 = 0;
     int var7 = 0;
     for (int var8 = 0; var8 < var2; var8++) {
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
 
     struct Struct_ov017_021a85d4* var10 = arg3->unknown_3b9c_;
     void* var11 = arg3->unknown_371c_;
-    switch (arg1->unknown_4_) {
+    switch (arg1->messageKind_4_) {
     case 0:
         break;
     case 1:

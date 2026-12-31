@@ -29,10 +29,10 @@ struct Struct_020d49c4_2
 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short entryCount_4_;
+    unsigned short entrySize_6_;
     unsigned short unknown_8_;
-    Struct_020d49c4 unknown_a_[1];
+    Struct_020d49c4 entries_a_[1];
 };
 
 extern "C" int CheckWirelessDriverStarted_020d41e8();
@@ -51,16 +51,16 @@ extern "C" ARM const Struct_020d49c4* func_020d49c4(const void* arg0, unsigned s
     InvalidateDataCacheRange(&var2->unknown_4_->unknown_182_, 2);
     if (!(var2->unknown_4_->unknown_182_ & (1 << arg1)))
         return NULL;
-    if (var0->unknown_4_ == 0)
+    if (var0->entryCount_4_ == 0)
         return NULL;
-    var1[0] = (Struct_020d49c4*)var0->unknown_a_;
+    var1[0] = (Struct_020d49c4*)var0->entries_a_;
     int var3 = 0;
     do
     {
         if (var1[var3]->unknown_4_ == arg1)
             return var1[var3];
         var3++;
-        var1[var3] = (Struct_020d49c4*)((unsigned long)var1[var3 - 1] + var0->unknown_6_);
-    } while (var3 < var0->unknown_4_);
+        var1[var3] = (Struct_020d49c4*)((unsigned long)var1[var3 - 1] + var0->entrySize_6_);
+    } while (var3 < var0->entryCount_4_);
     return NULL;
 }

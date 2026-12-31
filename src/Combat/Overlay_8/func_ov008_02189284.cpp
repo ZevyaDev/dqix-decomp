@@ -17,9 +17,9 @@
 
 struct Struct_ov008_02189284 {
     char unknown_0_[0x1f4];
-    void* unknown_1f4_;
-    void* unknown_1f8_;
-    void* unknown_1fc_;
+    void* pSpriteSet_1f4_;
+    void* pMetatiles_1f8_;
+    void* pSpriteList_1fc_;
     SafeAllocator unknown_200_[6];
 };
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocat
     arg0->unknown_200_[3].CreateTypeA(arg1->Allocate(0x800), 0x800);
     arg0->unknown_200_[4].CreateTypeA(arg1->Allocate(R(0x1c00, 0x2400)), R(0x1c00, 0x2400));
     arg0->unknown_200_[5].CreateTypeA(arg1->Allocate(0x5400), 0x5400);
-    arg0->unknown_1f8_ = arg1->Allocate(0x140);
-    arg0->unknown_1f4_ = arg1->Allocate(0x54);
-    arg0->unknown_1fc_ = arg1->Allocate(0x8);
+    arg0->pMetatiles_1f8_ = arg1->Allocate(0x140);
+    arg0->pSpriteSet_1f4_ = arg1->Allocate(0x54);
+    arg0->pSpriteList_1fc_ = arg1->Allocate(0x8);
 }

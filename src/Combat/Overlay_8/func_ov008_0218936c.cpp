@@ -25,17 +25,17 @@ extern "C" void func_ov008_0218b084(void* arg0);
 
 struct Struct_ov008_0218936c {
     char unknown_0_[R(0xe95, 0xe99)];
-    signed char unknown_e99_;
-    signed char unknown_e9a_;
-    signed char unknown_e9b_;
+    signed char state_e99_;
+    signed char step_e9a_;
+    signed char viewState_e9b_;
     char unknown_e9c_[R(0xeb0 - 0xe98, 0xeb8 - 0xe9c)];
-    unsigned char unknown_eb8_;
+    unsigned char isFinished_eb8_;
 };
 
 // USA: func_ov008_0218936c
 extern "C" ARM unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1) {
     UpdateTextWindowManager_0205d0e0((char*)arg0 + 0x18);
-    switch (arg0->unknown_e99_) {
+    switch (arg0->state_e99_) {
     case 0:
         UpdateBattleRecordsDialogLoad_ov008_021895a8(arg0);
         break;
@@ -43,10 +43,10 @@ extern "C" ARM unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, un
         UpdateBattleRecordsDialog_ov008_02189c70(arg0);
         break;
     case 2:
-        arg0->unknown_e9a_ = 0;
+        arg0->step_e9a_ = 0;
         break;
     }
-    switch (arg0->unknown_e9b_) {
+    switch (arg0->viewState_e9b_) {
     case 0:
         func_ov008_0218af80(arg0);
         break;
@@ -57,5 +57,5 @@ extern "C" ARM unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, un
         func_ov008_0218b084(arg0);
         break;
     }
-    return arg0->unknown_eb8_;
+    return arg0->isFinished_eb8_;
 }

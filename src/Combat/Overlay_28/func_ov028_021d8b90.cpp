@@ -2,10 +2,10 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov028_021d98b8 {
-    float unknown_0_;
-    unsigned int unknown_4_;
+    float scrollSpeed_0_;
+    unsigned int pLines_4_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short maxLineCount_a_;
 };
 
 struct VRAMBankSwitch_020979c0 {

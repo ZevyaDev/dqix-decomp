@@ -5,9 +5,9 @@
 struct Struct_020c0cd0
 {
     int digestSize_0_;
-    int unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
+    int blockSize_4_;
+    void* pContext_8_;
+    void* pDigestBuffer_c_;
     void (*unknown_10_)(void* context);
     void (*unknown_14_)(void* context, const void* input, unsigned long length);
     void (*unknown_18_)(void* context, void* digest);
@@ -25,11 +25,11 @@ extern "C" ARM void func_020c0cd0(void* arg0, const void* arg1, int arg2, const 
     if (arg0 == NULL || arg1 == NULL || arg2 == 0 || arg3 == NULL || arg4 == 0 || arg5 == NULL)
         return;
 
-    if (arg4 > arg5->unknown_4_)
+    if (arg4 > arg5->blockSize_4_)
     {
-        arg5->unknown_10_(arg5->unknown_8_);
-        arg5->unknown_14_(arg5->unknown_8_, arg3, arg4);
-        arg5->unknown_18_(arg5->unknown_8_, var0);
+        arg5->unknown_10_(arg5->pContext_8_);
+        arg5->unknown_14_(arg5->pContext_8_, arg3, arg4);
+        arg5->unknown_18_(arg5->pContext_8_, var0);
         arg3 = var0;
         arg4 = arg5->digestSize_0_;
     }
@@ -37,19 +37,19 @@ extern "C" ARM void func_020c0cd0(void* arg0, const void* arg1, int arg2, const 
 
     for (var4 = 0; var4 < arg4; var4++)
         var1[var4] = var3[var4] ^ 0x36;
-    for (; var4 < arg5->unknown_4_; var4++)
+    for (; var4 < arg5->blockSize_4_; var4++)
         var1[var4] = 0x36;
-    arg5->unknown_10_(arg5->unknown_8_);
-    arg5->unknown_14_(arg5->unknown_8_, var1, arg5->unknown_4_);
-    arg5->unknown_14_(arg5->unknown_8_, arg1, arg2);
-    arg5->unknown_18_(arg5->unknown_8_, arg5->unknown_c_);
+    arg5->unknown_10_(arg5->pContext_8_);
+    arg5->unknown_14_(arg5->pContext_8_, var1, arg5->blockSize_4_);
+    arg5->unknown_14_(arg5->pContext_8_, arg1, arg2);
+    arg5->unknown_18_(arg5->pContext_8_, arg5->pDigestBuffer_c_);
 
     for (var4 = 0; var4 < arg4; var4++)
         var2[var4] = var3[var4] ^ 0x5c;
-    for (; var4 < arg5->unknown_4_; var4++)
+    for (; var4 < arg5->blockSize_4_; var4++)
         var2[var4] = 0x5c;
-    arg5->unknown_10_(arg5->unknown_8_);
-    arg5->unknown_14_(arg5->unknown_8_, var2, arg5->unknown_4_);
-    arg5->unknown_14_(arg5->unknown_8_, arg5->unknown_c_, arg5->digestSize_0_);
-    arg5->unknown_18_(arg5->unknown_8_, arg0);
+    arg5->unknown_10_(arg5->pContext_8_);
+    arg5->unknown_14_(arg5->pContext_8_, var2, arg5->blockSize_4_);
+    arg5->unknown_14_(arg5->pContext_8_, arg5->pDigestBuffer_c_, arg5->digestSize_0_);
+    arg5->unknown_18_(arg5->pContext_8_, arg0);
 }
