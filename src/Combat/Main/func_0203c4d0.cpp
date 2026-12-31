@@ -61,7 +61,7 @@ extern "C" ARM void func_0203c4d0(Struct_0203bdf4* arg0, int arg1, const short* 
 
 struct Struct_0203c05c_2 {
     char unknown_0_[0x22];
-    short unknown_22_;
+    short characterIndex_22_;
 };
 
 struct Struct_0203c05c {
@@ -70,8 +70,8 @@ struct Struct_0203c05c {
     unsigned short unknown_6_;
 };
 
-extern "C" void func_0203c05c(struct Struct_0203c05c_2* arg0, struct Struct_0203c05c* arg1,
-                                int arg2, int arg3, int arg4, int arg5);
+extern "C" void WriteSpriteTextOAMEntries_0203c05c(struct Struct_0203c05c_2* slot, struct Struct_0203c05c* oamEntries,
+                                int priority, int x, int y, int paletteIndex);
 
 struct Struct_0203c4d0 {
     unsigned char unknown_0_[0xc];
@@ -102,7 +102,7 @@ extern "C" ARM void func_0203c4d0(void* arg0, short arg1, int arg2, int arg3, in
     var6 = (var5->unknown_500_.paletteOffset_c_ >> 5) + arg5;
     var6 = var6 & 0xf;
 
-    func_0203c05c(
+    WriteSpriteTextOAMEntries_0203c05c(
         (struct Struct_0203c05c_2*)((char*)var5 + 4 + arg1 * 0x28),
         var5->pOAMEntries_0_ + var5->unknown_500_.oamEntryIndex_10_,
         arg2, arg3, arg4,

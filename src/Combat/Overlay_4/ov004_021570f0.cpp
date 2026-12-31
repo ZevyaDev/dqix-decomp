@@ -1546,7 +1546,7 @@ struct Struct_ov004_0216fb28 { unsigned char categoryIcons_0_[9]; };
 extern const Struct_ov004_0216fb28 data_ov004_0216fb28 __attribute__((aligned(4)));
 extern const Vector3i gDQVCItemGridCursorOffset_ov004_0216fb34;
 extern "C" void* FindMenuTextLabel_ov004_02156f04(void*, int);
-extern "C" void SetMenuObjectSpriteIndex_ov023_021fb27c(void*, int);
+extern "C" void SetMenuObjectSpriteId_ov023_021fb27c(void*, int);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20*, short, unsigned int, unsigned int);
 extern "C" int ShowSelectedDQVCItemInfo_ov004_02158bd4(void*);
 
@@ -1578,9 +1578,9 @@ extern "C" ARM int ShowDQVCItemPage_ov004_02158fec(void* menu) {
                         nameLabel->pText_20_ = item->pName_4_;
                         Struct_ov004_02158fec* iconSprite = ((Struct_ov004_02158fec*)FindMenuSprite_ov004_02156fa0(menu, i + 0x14a));
                         if (item->category_8_0_ == 0) {
-                            if (iconSprite) SetMenuObjectSpriteIndex_ov023_021fb27c(iconSprite, (unsigned short)(item->subcategory_8_4_ + 0x26));
+                            if (iconSprite) SetMenuObjectSpriteId_ov023_021fb27c(iconSprite, (unsigned short)(item->subcategory_8_4_ + 0x26));
                         } else {
-                            if (iconSprite) SetMenuObjectSpriteIndex_ov023_021fb27c(iconSprite, (unsigned short)(categoryIcons.categoryIcons_0_[item->category_8_0_] + 9));
+                            if (iconSprite) SetMenuObjectSpriteId_ov023_021fb27c(iconSprite, (unsigned short)(categoryIcons.categoryIcons_0_[item->category_8_0_] + 9));
                         }
                     }
                     nameLabel->inline_ov004_02158fec_55(color);
@@ -2092,7 +2092,7 @@ extern "C" ARM int func_ov004_02159bcc(void* arg0) {
 #undef func_ov004_02159bcc
 
 extern "C" void InitEquipStatComparison_020dd7ac(void* comparison);
-extern "C" void func_020ddaf4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void CompareEquipStat_020ddaf4(int comparison, int memberIndex, int candidateItem, int statIndex, int currentValue, int candidateValue);
 extern "C" void SetItemInfoPanelMember_ov023_021fbdf4(struct Struct_ov004_02158bd4* itemInfoPanel, int memberIndex);
 
 typedef void (*Type_01ff8b48_11)(void*, int);
@@ -2125,9 +2125,9 @@ extern "C" ARM int ShowDQVCBuyerEquipComparison_ov004_02159ce0(void* menu) {
 
     unsigned short currentStat, newStat;
     if (category == 0) {
-        func_020ddaf4((int)&comparison, memberIndex, (int)item, 0, (int)&currentStat, (int)&newStat);
+        CompareEquipStat_020ddaf4((int)&comparison, memberIndex, (int)item, 0, (int)&currentStat, (int)&newStat);
     } else {
-        func_020ddaf4((int)&comparison, memberIndex, (int)item, statLabelIndex, (int)&currentStat, (int)&newStat);
+        CompareEquipStat_020ddaf4((int)&comparison, memberIndex, (int)item, statLabelIndex, (int)&currentStat, (int)&newStat);
         statLabelIndex = 3;
     }
 
@@ -2660,7 +2660,7 @@ extern "C" ARM int SelectDQVCSaleItem_ov004_0215aaf0(void* menu) {
     QueueMenuScriptEntry_ov011_021848a0(menu, 0x6c);
     return 0;
 }
-extern "C" void SetMenuObjectSpriteIndex_ov023_021fb27c(void* object, int spriteIndex);
+extern "C" void SetMenuObjectSpriteId_ov023_021fb27c(void* object, int spriteId);
 
 // USA: func_ov004_0215ad34
 extern "C" ARM int func_ov004_0215ad34(void* arg0) {
@@ -2676,7 +2676,7 @@ extern "C" ARM int func_ov004_0215ad34(void* arg0) {
         void* var4 = FindMenuSprite_ov004_02156fa0(arg0, var2 + 0x2d);
         if (var4 != NULL) {
             signed char var5 = *(signed char*)(((char*)data_ov004_021707e0) + var2 + 0x3f);
-            SetMenuObjectSpriteIndex_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
+            SetMenuObjectSpriteId_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
         }
     }
     *(signed char*)(((char*)data_ov004_021707e0) + 0x3e) = 0;
@@ -2724,7 +2724,7 @@ extern "C" ARM int func_ov004_0215aea8(void* arg0) {
     void* var4 = FindMenuSprite_ov004_02156fa0(arg0, *(unsigned char*)(((char*)data_ov004_021707e0) + 0x3e) + 0x2d);
     if (var4) {
         signed char var5 = var1[var2];
-        SetMenuObjectSpriteIndex_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
+        SetMenuObjectSpriteId_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
     }
     return 0;
 }
@@ -2745,7 +2745,7 @@ extern "C" ARM int func_ov004_0215af14(void* arg0) {
     void* var4 = FindMenuSprite_ov004_02156fa0(arg0, *(unsigned char*)(((char*)data_ov004_021707e0) + 0x3e) + 0x2d);
     if (var4) {
         signed char var5 = var1[var2];
-        SetMenuObjectSpriteIndex_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
+        SetMenuObjectSpriteId_ov023_021fb27c(var4, (unsigned short)(var5 + 0x1a));
     }
     return 0;
 }
@@ -4524,9 +4524,9 @@ extern "C" ARM int ShowDQVCEquipComparison_ov004_0215cec4(void* menu) {
                 InitEquipStatComparison_020dd7ac(&comparison);
                 unsigned short currentStat, newStat;
                 if (item->category_8_0_ == 0) {
-                    func_020ddaf4((int)&comparison, memberIndex, (int)item, 0, (int)&currentStat, (int)&newStat);
+                    CompareEquipStat_020ddaf4((int)&comparison, memberIndex, (int)item, 0, (int)&currentStat, (int)&newStat);
                 } else {
-                    func_020ddaf4((int)&comparison, memberIndex, (int)item, 1, (int)&currentStat, (int)&newStat);
+                    CompareEquipStat_020ddaf4((int)&comparison, memberIndex, (int)item, 1, (int)&currentStat, (int)&newStat);
                 }
 
                 Struct_ov004_0215cec4_5* currentStatNumber = (Struct_ov004_0215cec4_5*)FindMenuNumber_ov004_02156f38(menu, j + 0x1c6);

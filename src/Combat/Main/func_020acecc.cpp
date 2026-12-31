@@ -85,7 +85,7 @@ struct Struct_020acecc_6
 
 extern "C" void func_020ad1f8(Struct_020acecc_2* arg0, int arg1, int arg2);
 extern "C" Struct_020acecc_3* func_0201b78c(Struct_020acecc_2* arg0, Vector3i* arg1);
-extern "C" void func_020adfa8(Struct_020acecc_5* arg0);
+extern "C" void PlaceStarflightCarsInLine_020adfa8(Struct_020acecc_5* starflight);
 
 extern Struct_ov017_021d82fc_4 data_ov017_021d82fc;
 extern int gSoundEffectManager_02108760;
@@ -136,11 +136,11 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
             }
             starflight->obj3D_0_.position_ = starflightPosition;
             SetFacingInstantly_02033874((struct Struct_02033834*)starflight, 0x3244);
-            func_020adfa8(starflight);
+            PlaceStarflightCarsInLine_020adfa8(starflight);
         } else {
             starflight->obj3D_0_.position_ = zone->starflightState_27b4_.starflightPosition_4_;
             SetFacingInstantly_02033874((struct Struct_02033834*)starflight, zone->starflightState_27b4_.starflightFacing_10_);
-            func_020adfa8(starflight);
+            PlaceStarflightCarsInLine_020adfa8(starflight);
         }
         SetFlags04((GameResources*)gameResources, 0x10044);
         ClearFlags04((GameResources*)gameResources, 0x40000);

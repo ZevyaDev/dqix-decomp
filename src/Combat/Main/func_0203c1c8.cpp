@@ -27,12 +27,12 @@ struct Struct_0203c1c8 {
 };
 
 #if defined(jpn)
-extern "C" int func_0203c284(const Struct_0203c1c8* arg0);
+extern "C" int GetSpriteTextWidth_0203c284(const Struct_0203c1c8* spriteText);
 extern "C" void func_0203c4d0(Struct_0203bdf4* arg0, int arg1, const short* arg2, int arg3,
                             int arg4, int arg5, int arg6, int arg7,
                             int arg8, int arg9, int arg10);
 #else
-extern "C" ARM unsigned char func_0203c284(char* arg0);
+extern "C" ARM unsigned char GetSpriteTextWidth_0203c284(char* spriteText);
 extern "C" void func_0203c4d0(void*, short, int, int, int, int);
 #endif
 
@@ -46,9 +46,9 @@ extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
     if (gSpriteTextManager_02105244 == NULL) return;
 
 #if defined(jpn)
-    int var0 = func_0203c284(arg0);
+    int var0 = GetSpriteTextWidth_0203c284(arg0);
 #else
-    unsigned char var0 = func_0203c284((char*)arg0);
+    unsigned char var0 = GetSpriteTextWidth_0203c284((char*)arg0);
 #endif
     int var1 = var0 >> 1;
     int var2 = arg0->unknown1_0_;

@@ -26,7 +26,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void StopGesture_020531f0(void* gameObject);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_020e11a4(void);
+extern "C" void ReleaseInputLock_020e11a4(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateEvacOfferTask_020d9870(struct Struct_020d9870* task) {
             StopGesture_020531f0(currentLeader);
             DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         }
-        func_020e11a4();
+        ReleaseInputLock_020e11a4();
         ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, &data_020f29cc, 0);

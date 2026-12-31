@@ -12,32 +12,32 @@ struct Struct_ov002_02154944 {
     unsigned short currMP_6_;
 };
 
-// USA: func_ov002_02154944
-extern "C" ARM short func_ov002_02154944(void* arg0, int arg1, int arg2, unsigned char* arg3) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-    if (var0 == 0) {
+// USA: RestorePartyMemberMP_ov002_02154944
+extern "C" ARM short RestorePartyMemberMP_ov002_02154944(void* actionContext, int memberIndex, int amount, unsigned char* outResult) {
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (member == 0) {
         return 0;
     }
 
-    func_02053c6c((unsigned char*)var0);
+    func_02053c6c((unsigned char*)member);
 
-    unsigned short var1 = var0->baseStats_->primaryStats.maxMP;
-    unsigned short var2 = (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->currMP_6_;
-    int var3 = var2 + arg2;
-    int var4;
+    unsigned short maxMP = member->baseStats_->primaryStats.maxMP;
+    unsigned short currMP = (*(struct Struct_ov002_02154944**)((char*)member + 0x130))->currMP_6_;
+    int newMP = currMP + amount;
+    int restored;
 
-    if (var3 >= var1) {
-        var4 = var1 - var2;
-        if (var4 == 0) {
-            *arg3 = 0;
+    if (newMP >= maxMP) {
+        restored = maxMP - currMP;
+        if (restored == 0) {
+            *outResult = 0;
         } else {
-            *arg3 = 3;
+            *outResult = 3;
         }
     } else {
-        *arg3 = 3;
-        var4 = var3 - var2;
+        *outResult = 3;
+        restored = newMP - currMP;
     }
 
-    (*(struct Struct_ov002_02154944**)((char*)var0 + 0x130))->currMP_6_ = var2 + var4;
-    return (short)var4;
+    (*(struct Struct_ov002_02154944**)((char*)member + 0x130))->currMP_6_ = currMP + restored;
+    return (short)restored;
 }

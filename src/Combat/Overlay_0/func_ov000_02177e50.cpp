@@ -13,7 +13,7 @@
 extern "C" int GetMessageWindow_020421a0();
 
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_02177f74(void* arg0, void* arg1);
+extern "C" void BuildBattleWeaponTypeMenuText_ov000_02177f74(void* battleUI, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -53,7 +53,7 @@ extern "C" ARM void OpenBattleWeaponTypeMenu_ov000_02177e50(void* battleUI, stru
     int pageCount = *(int*)(windowManager + 0x58);
     textBuffer = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
     memset(textBuffer, 0, REGION_OFFSET_1);
-    func_ov000_02177f74(battleUIBytes, textBuffer);
+    BuildBattleWeaponTypeMenuText_ov000_02177f74(battleUIBytes, textBuffer);
     int hasPageArrows = (pageCount > 1) ? 1 : 0;
 #if defined(jpn)
     OpenTextWindow_0205d304(battleUIBytes + 0x188, textBuffer, 0, 0, hasPageArrows, 1, 0);

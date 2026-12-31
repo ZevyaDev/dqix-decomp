@@ -52,7 +52,7 @@ extern "C" void *GetQuestManager_02094d6c(void);
 extern "C" int func_020961b0(void *arg0, int arg1);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
 struct Struct_02061c04_7;
-extern "C" void func_020d9ae8(Struct_02061c04_7 *arg0, int arg1);
+extern "C" void ResetQuestMessageTask_020d9ae8(Struct_02061c04_7 *task, int stringIndex);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2 *queue, QueueNode_0201bdac *node);
@@ -63,9 +63,9 @@ extern "C" void SetScriptFlag_0206eb64(unsigned char *flagManager, int scriptFla
 extern "C" void func_ov017_021c1a98(void *arg0, int arg1);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
-extern "C" void func_020ae6e8(int arg0);
-extern "C" void func_020ae730(int arg0);
-extern "C" void func_020ae7d4(int arg0);
+extern "C" void SetBoduraGrassVisible_020ae6e8(int isVisible);
+extern "C" void SetBadCaveLadderAvailable_020ae730(int isAvailable);
+extern "C" void SetHexagonPassageOpen_020ae7d4(int isOpen);
 extern "C" void func_020ae880(int arg0);
 extern "C" void SendReturnZone_ov017_021d0d58();
 struct Queue_02038598_5;
@@ -78,7 +78,7 @@ struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
 extern "C" void QueueStarflightBoardingTask_ov017_021a6b9c(void*, int);
-extern "C" void * func_02064904(void*, int, unsigned int);
+extern "C" void * FindAcceptedQuestValue_02064904(void*, int, unsigned int);
 extern "C" void ResetFieldMenuTask_ov017_021a5568(void *fieldMenuTask);
 extern "C" void func_ov017_021a55a4(unsigned char*, unsigned char, unsigned char);
 void *GetBTRandom();
@@ -104,7 +104,7 @@ extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void);
 struct Struct_02061c04_11;
 extern "C" void ResetTalkNPCAndReplies_ov017_021b994c(Struct_02061c04_11*);
 extern "C" void SendTalkNPCQueryOrReply_ov017_021d079c(unsigned char, unsigned char, unsigned short);
-extern "C" void func_020ae990(int arg0);
+extern "C" void SetGortressGeneratorEffectHidden_020ae990(int isHidden);
 extern "C" void SetToggledBMDJEntryVisibility_020aea40(int groupIndex, int isHidden);
 extern "C" void RemoveNPCCompanions_ov017_02191484(void *gameResources);
 extern "C" void ClearNPCCompanionTable_020d3c08(char*);
@@ -124,7 +124,7 @@ struct Struct_02061c04_14 { unsigned int unknown_0_0_ : 17; unsigned int unknown
 struct FlagManager_0205faf4_3;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 struct Struct_02061c04_15;
-extern "C" void func_020d9dec(Struct_02061c04_15*, int);
+extern "C" void ResetQuestCancelTask_020d9dec(Struct_02061c04_15*, int);
 struct Struct_02061c04_16;
 extern "C" void func_020d9fb4(Struct_02061c04_16*, int);
 extern "C" void * GetParty_02010828(GameState*);
@@ -152,7 +152,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion *allocator, void *block);
 extern "C" void *func_02086f24(void *arg0, unsigned char arg1, SafeAllocator *arg2);
-extern "C" void func_020aee04(unsigned short arg0, unsigned char arg1);
+extern "C" void SetQuarantombWandLightVisible_020aee04(unsigned short isBlue, unsigned char isVisible);
 extern struct Struct_02109bf4 {
     char unknown_0_[0xc8];
     unsigned char unknown_c8_0_ : 2;
@@ -446,7 +446,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             void *var42 = *(void **)((char *)var41 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, 0x119d, 1);
             void *var43 = *(void **)((char *)var41 + 0x3000 + REGION_VALUE(0x9a0, 0xbc0));
-            func_020d9ae8((Struct_02061c04_7 *)var43, 1);
+            ResetQuestMessageTask_020d9ae8((Struct_02061c04_7 *)var43, 1);
             AppendToQueue_020469b4((Queue_0201bdac_2 *)var42, (QueueNode_0201bdac *)var43);
         }
         return 1;
@@ -458,7 +458,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var45 = GetGameResources();
         void *var46 = *(void **)((char *)var45 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var47 = *(void **)((char *)var45 + 0x3000 + REGION_VALUE(0x99c, 0xbbc));
-        func_020d9dec((Struct_02061c04_15*)var47, 0);
+        ResetQuestCancelTask_020d9dec((Struct_02061c04_15*)var47, 0);
         func_020d9fb4((Struct_02061c04_16*)var47, 0);
         *(int *)((char *)var47 + 0x10) = action->unknown_2_;
         if (*((unsigned char *)var47 + 2) == 0)
@@ -858,16 +858,16 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0xa7: {
         unsigned char var99 = ((unsigned char *)action)[2];
         if (var99 == 0)
-            func_020ae6e8(((unsigned char *)action)[4]);
+            SetBoduraGrassVisible_020ae6e8(((unsigned char *)action)[4]);
         else if (var99 == 6)
-            func_020ae730(((unsigned char *)action)[4]);
+            SetBadCaveLadderAvailable_020ae730(((unsigned char *)action)[4]);
         return 1;
     }
     case 0xa8:
         return 1;
     case 0xa9:
         if (((unsigned char *)action)[2] == 0)
-            func_020ae7d4(((unsigned char *)action)[4]);
+            SetHexagonPassageOpen_020ae7d4(((unsigned char *)action)[4]);
         return 1;
     case 0xaa:
         func_020ae880((unsigned char)action->unknown_2_);
@@ -963,7 +963,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         *(unsigned short *)((char *)flagManager + 0x2ca) = 0;
         return 1;
     case 0xbc: {
-        void *var118 = func_02064904(flagManager, action->unknown_2_, action->unknown_4_);
+        void *var118 = FindAcceptedQuestValue_02064904(flagManager, action->unknown_2_, action->unknown_4_);
         if (var118) {
             switch (action->unknown_8_) {
             case 0:
@@ -1006,7 +1006,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0xbe: {
         if (!FindAcceptedQuest_02096134((QuestManager_0205faf4_7 *)GetQuestManager_02094d6c(), action->unknown_2_))
             break;
-        void *var124 = func_02064904(flagManager, action->unknown_2_, action->unknown_4_);
+        void *var124 = FindAcceptedQuestValue_02064904(flagManager, action->unknown_2_, action->unknown_4_);
         if (!var124)
             return 0;
         *(unsigned short *)var124 = NextRandomBetween((Random*)GetBTRandom(), action->unknown_6_, action->unknown_8_);
@@ -1132,7 +1132,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xc7:
-        func_020ae990(action->unknown_2_ & 0xff);
+        SetGortressGeneratorEffectHidden_020ae990(action->unknown_2_ & 0xff);
         return 1;
     case 0xc8:
         return 1;
@@ -1349,7 +1349,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return (int)var198;
     }
     case 0xdc:
-        func_020aee04(action->unknown_2_, ((unsigned char *)action)[4]);
+        SetQuarantombWandLightVisible_020aee04(action->unknown_2_, ((unsigned char *)action)[4]);
         return 1;
     case 0xdd: {
         void *var200 = GetGameResources();

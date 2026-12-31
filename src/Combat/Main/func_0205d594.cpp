@@ -6,8 +6,8 @@ struct Struct_0205d304_2 {
     unsigned char bgIndex_1c_4_ : 4;
 };
 
-// USA: func_0205d594
-extern "C" ARM void func_0205d594(struct Struct_0205d304_2* arg0, unsigned char* arg1, unsigned char* arg2) {
-    *arg1 = arg0->isSubScreen_1c_0_;
-    *arg2 = arg0->bgIndex_1c_4_;
+// USA: GetBGLayerScreenAndIndex_0205d594
+extern "C" ARM void GetBGLayerScreenAndIndex_0205d594(struct Struct_0205d304_2* bgLayer, unsigned char* outIsSubScreen, unsigned char* outBGIndex) {
+    *outIsSubScreen = bgLayer->isSubScreen_1c_0_;
+    *outBGIndex = bgLayer->bgIndex_1c_4_;
 }

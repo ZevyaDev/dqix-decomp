@@ -19,7 +19,7 @@ struct Struct_0202343c_4 {
     char unknown_0_[0x14];
     int scrollMode_14_;
     char unknown_18_[0x44 - 0x18];
-    int leaderMapX_44_;
+    int centerMapX_44_;
     int centerMapY_48_;
 };
 
@@ -30,7 +30,7 @@ extern "C" ARM void UpdateMinimapBGScroll_02027438(struct Struct_0202343c_4* sub
     }
     switch (subScreenDisplay->scrollMode_14_) {
     case 0: {
-        int centerMapX = subScreenDisplay->leaderMapX_44_;
+        int centerMapX = subScreenDisplay->centerMapX_44_;
         int tilePhaseX = TILE_PHASE02027438(centerMapX);
         int centerMapY = subScreenDisplay->centerMapY_48_;
         int tilePhaseY = TILE_PHASE02027438(centerMapY);

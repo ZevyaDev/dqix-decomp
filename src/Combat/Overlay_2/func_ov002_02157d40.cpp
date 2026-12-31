@@ -108,7 +108,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7* manager
 struct GameObject;
 extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
-extern "C" int func_02048448(struct Struct_ov002_02157d40_3* arg0, int arg1);
+extern "C" int HasEnoughMP_02048448(struct Struct_ov002_02157d40_3* member, int mpCost);
 
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -322,7 +322,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
         if (menu->unknown_1c26_ == 0xd7) {
             menu->messageId_1c28_ = 0x233b;
         }
-        if (func_02048448((struct Struct_ov002_02157d40_3*)member, (unsigned short)actionData->mpCost_8_0_) == 0) {
+        if (HasEnoughMP_02048448((struct Struct_ov002_02157d40_3*)member, (unsigned short)actionData->mpCost_8_0_) == 0) {
             menu->messageId_1c28_ = 0x232f;
             menu->secondMessageId_1c2a_ = -1;
             menu->hasPendingMessage_248a_ = 0;

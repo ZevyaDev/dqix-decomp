@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0204c87c;
-extern "C" void func_0204e998(struct Struct_0204c87c* arg0);
+extern "C" void FillTextWindowScreenData_0204e998(struct Struct_0204c87c* textWindow);
 extern "C" void RedrawTextWindowPageNumber_02050100(void* textWindow, int isVRAMUpdated);
 
 // USA: UpdateTextWindow_0204c87c
@@ -16,10 +16,10 @@ extern "C" ARM void UpdateTextWindow_0204c87c(unsigned char* textWindow) {
         case 1:
             *(short*)(textWindow + 0xc0) = *(short*)(textWindow + 0xaa);
             *(int*)(textWindow + 0x9c) = *(int*)(textWindow + 0x9c) + 1;
-            func_0204e998((struct Struct_0204c87c*)textWindow);
+            FillTextWindowScreenData_0204e998((struct Struct_0204c87c*)textWindow);
             break;
         case 2:
-            func_0204e998((struct Struct_0204c87c*)textWindow);
+            FillTextWindowScreenData_0204e998((struct Struct_0204c87c*)textWindow);
             break;
         case 4:
             *(int*)(textWindow + 0x9c) = 3;

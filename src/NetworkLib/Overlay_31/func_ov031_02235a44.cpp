@@ -25,7 +25,7 @@ typedef struct Struct_020d4c7c_2
     unsigned char ssid_c_[32];
     unsigned short flags_2c_;
     unsigned char unknown_2e_[0x3c - 0x2e];
-    unsigned short unknown_3c_;
+    unsigned short gameInfoLength_3c_;
 } Struct_020d4c7c_2;
 
 typedef struct Struct_ov031_02235a44_2
@@ -67,7 +67,7 @@ extern "C" ARM void StoreFoundAccessPoints_ov031_02235a44(Struct_ov031_02235a44_
     InvalidateDataCacheRange(gAccessPointSearch_ov031_02290cf8 + 0xf00, 0x400);
     for (i = 0; i < searchResult->foundCount_e_; i++) {
         description = searchResult->pDescriptions_10_[i];
-        if (description->ssid_c_[0] == 0 || description->unknown_3c_ != 0) continue;
+        if (description->ssid_c_[0] == 0 || description->gameInfoLength_3c_ != 0) continue;
         for (j = 0; j < 20; j++) {
             if (memcmp(description->address_4_, accessPoints[j].address_20_, 6) == 0) break;
         }

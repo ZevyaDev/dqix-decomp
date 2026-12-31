@@ -59,7 +59,7 @@ struct Struct_ov015_0218c03c_2
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int GetItemSkinColorPairCount_020de2a4(Struct_020730e0_2* itemData, int isPCModel, int gender);
 extern "C" Struct_02099d34* GetCharacterPalettes_02099cac();
-extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void ApplyModelSkinColor_02099d34(void* model, int skinColorPairCount, int skinColor, int skinPaletteOffset);
 
 // USA: ApplyViewerPartSkinColor_ov015_0218c3a4
 extern "C" ARM void ApplyViewerPartSkinColor_ov015_0218c3a4(Struct_ov015_0218c03c_2* model, int partIndex)
@@ -115,7 +115,7 @@ extern "C" ARM void ApplyViewerPartSkinColor_ov015_0218c3a4(Struct_ov015_0218c03
     Model3D* partModel = model->pModelObjects_24_[partIndex].pModel_;
     unsigned char skinColor = model->skinColor_3e_;
     if (partIndex == 4)
-        func_02099d34(partModel, skinColorPairCount, skinColor, 0x10);
+        ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, skinColor, 0x10);
     else
-        func_02099d34(partModel, skinColorPairCount, skinColor, 4);
+        ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, skinColor, 4);
 }

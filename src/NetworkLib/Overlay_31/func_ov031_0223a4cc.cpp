@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_02238694(void* arg0);
+extern "C" void InitDownloadPlay_ov031_02238694(void* downloadPlayState);
 extern "C" void ResetSettingsTransferMessages_ov031_0223b07c(void);
 extern "C" int ReadConnectionSettings_ov031_0221aff8(int settingsBuffer);
 extern "C" int GetConnectionSettings_ov031_02236474(void);
@@ -12,7 +12,7 @@ struct Struct_ov031_0223a4cc { int pMultibootFilePath_0_; int pTitle_4_; int pDe
 // USA: func_ov031_0223a4cc
 extern "C" ARM void func_ov031_0223a4cc(void* arg0, struct Struct_ov031_0223a4cc* arg1) {
     gSettingsTransfer_ov031_02290d20 = (unsigned char*)arg0;
-    func_ov031_02238694((char*)arg0 + 0xb00);
+    InitDownloadPlay_ov031_02238694((char*)arg0 + 0xb00);
     *(unsigned short*)(gSettingsTransfer_ov031_02290d20 + 0x648) = 0;
     *(unsigned short*)(gSettingsTransfer_ov031_02290d20 + 0x64a) = 0;
     gSettingsTransfer_ov031_02290d20[0xa90] = 1;

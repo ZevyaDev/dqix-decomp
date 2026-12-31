@@ -17,10 +17,10 @@
 extern "C" void func_ov002_0216c28c(void *arg0, int arg1);
 
 struct Struct_ov002_0216c2d8 {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     char unknown_1_;
     short amount_2_;
-    unsigned char unknown_4_;
+    unsigned char isReplyPending_4_;
     char unknown_5_;
 };
 
@@ -29,36 +29,36 @@ struct Struct_ov002_0216c2d8_2 {
     unsigned char targetCount_ccb_;
 };
 
-// USA: func_ov002_0216c2d8
-extern "C" ARM void func_ov002_0216c2d8(char *arg0, signed char *arg1, struct Struct_ov002_0216c2d8 *arg2, struct Struct_ov002_0216c2d8 *arg3,
-                                        int arg4) {
-    struct Struct_ov002_0216c2d8 *var0 = (struct Struct_ov002_0216c2d8 *) (arg0 + ARRAY_A_OFFSET);
-    struct Struct_ov002_0216c2d8 *var1 = (struct Struct_ov002_0216c2d8 *) (arg0 + ARRAY_B_OFFSET);
-    int var2;
-    for (var2 = 0; var2 < arg4; var2++) {
-        for (int var3 = 0; var3 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->targetCount_ccb_; var3++) {
-            if (*(signed char *) (arg0 + var3 + KEYS_OFFSET) == arg1[var2]) {
-                var0[var3].amount_2_ = arg2[var2].amount_2_;
-                var0[var3].unknown_0_ = arg2[var2].unknown_0_;
-                var0[var3].unknown_4_ = 0;
-                var1[var3].amount_2_ = arg3[var2].amount_2_;
-                var1[var3].unknown_0_ = arg3[var2].unknown_0_;
-                var1[var3].unknown_4_ = 0;
+// USA: HandleMemberRecoveryReply_ov002_0216c2d8
+extern "C" ARM void HandleMemberRecoveryReply_ov002_0216c2d8(char *menu, signed char *memberIndices, struct Struct_ov002_0216c2d8 *replyEffectResults, struct Struct_ov002_0216c2d8 *replySecondEffectResults,
+                                        int memberCount) {
+    struct Struct_ov002_0216c2d8 *effectResults = (struct Struct_ov002_0216c2d8 *) (menu + ARRAY_A_OFFSET);
+    struct Struct_ov002_0216c2d8 *addedEffectResults = (struct Struct_ov002_0216c2d8 *) (menu + ARRAY_B_OFFSET);
+    int i;
+    for (i = 0; i < memberCount; i++) {
+        for (int j = 0; j < ((struct Struct_ov002_0216c2d8_2 *) (menu + 0x1000))->targetCount_ccb_; j++) {
+            if (*(signed char *) (menu + j + KEYS_OFFSET) == memberIndices[i]) {
+                effectResults[j].amount_2_ = replyEffectResults[i].amount_2_;
+                effectResults[j].result_0_ = replyEffectResults[i].result_0_;
+                effectResults[j].isReplyPending_4_ = 0;
+                addedEffectResults[j].amount_2_ = replySecondEffectResults[i].amount_2_;
+                addedEffectResults[j].result_0_ = replySecondEffectResults[i].result_0_;
+                addedEffectResults[j].isReplyPending_4_ = 0;
             }
         }
     }
 
-    int var4 = 0;
-    for (var2 = 0; var2 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->targetCount_ccb_; var2++) {
-        var4 += var0[var2].unknown_4_;
+    int pendingReplyCount = 0;
+    for (i = 0; i < ((struct Struct_ov002_0216c2d8_2 *) (menu + 0x1000))->targetCount_ccb_; i++) {
+        pendingReplyCount += effectResults[i].isReplyPending_4_;
     }
-    if (var4 == 0) {
-        func_ov002_0216c28c(arg0, 0x15);
+    if (pendingReplyCount == 0) {
+        func_ov002_0216c28c(menu, 0x15);
     }
-    if (var0[0].unknown_0_ != 3) {
-        *(unsigned char *) (arg0 + FLAGS_OFFSET) = 0;
-        *(unsigned char *) (arg0 + FLAGS_OFFSET + 1) = 0;
-        memset(arg0 + FLAGS_OFFSET + 2, 0, 0xc);
-        *(int *) (arg0 + FLAGS_OFFSET + 14) = 0;
+    if (effectResults[0].result_0_ != 3) {
+        *(unsigned char *) (menu + FLAGS_OFFSET) = 0;
+        *(unsigned char *) (menu + FLAGS_OFFSET + 1) = 0;
+        memset(menu + FLAGS_OFFSET + 2, 0, 0xc);
+        *(int *) (menu + FLAGS_OFFSET + 14) = 0;
     }
 }

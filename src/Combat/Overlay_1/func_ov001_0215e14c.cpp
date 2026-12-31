@@ -3,7 +3,7 @@
 #include "Combat/Overlay_1/EventArgs.h"
 
 extern "C" int GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_020a2b38(void* arg0, int* arg1, int* arg2, int* arg3);
+extern "C" void GetSavedFollowCameraView_020a2b38(void* camera, int* eye, int* target, int* orbit);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" void QueueCameraMoveCommand_ov001_02158f64(void* cameraCommandPlayer, Struct_ov001_02158efc eye, Struct_ov001_02158efc target, int duration, int isEyePlacedByOrbit, unsigned char isSnappedToEnd);
 
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov001_0215e14c(void* arg0) {
         return 0;
     }
     Struct_ov001_02158efc var1, var2, var3;
-    func_020a2b38((void*)var0, (int*)&var1, (int*)&var2, (int*)&var3);
+    GetSavedFollowCameraView_020a2b38((void*)var0, (int*)&var1, (int*)&var2, (int*)&var3);
     int var4 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     QueueCameraMoveCommand_ov001_02158f64(data_ov001_02165880.pCameraCommandPlayer_24_, var1, var2, var4, 0, 0);
     return 1;

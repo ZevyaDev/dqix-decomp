@@ -7,16 +7,16 @@ struct Struct_0202e95c {
     char unknown_0_[0x212];
     unsigned short panAngle_212_;
     unsigned short panSpeed_214_;
-    unsigned short unknown_216_;
+    unsigned short panUpdateCount_216_;
 };
 
-// USA: func_0202e95c
-extern "C" ARM void func_0202e95c(Struct_0202e95c* arg0, short arg1, unsigned short arg2) {
-    if (arg2 != 0) {
-        arg0->panSpeed_214_ = arg1;
-        arg0->unknown_216_ = arg2;
+// USA: SetCameraPan_0202e95c
+extern "C" ARM void SetCameraPan_0202e95c(Struct_0202e95c* camera, short panAngleOrSpeed, unsigned short panUpdateCount) {
+    if (panUpdateCount != 0) {
+        camera->panSpeed_214_ = panAngleOrSpeed;
+        camera->panUpdateCount_216_ = panUpdateCount;
         return;
     }
-    ResetCameraPan_0202e98c((struct Struct_0202e95c_2*)arg0);
-    arg0->panAngle_212_ = arg1;
+    ResetCameraPan_0202e98c((struct Struct_0202e95c_2*)camera);
+    camera->panAngle_212_ = panAngleOrSpeed;
 }

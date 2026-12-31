@@ -8,7 +8,7 @@ int NextRandomMax(Random*, int);
 float NextRandomFloat01(Random*);
 int fix32ReduceAngle0To2Pi(int);
 void Vector3fixMultiplyScalar(const Vector3i*, int, Vector3i*);
-extern "C" int func_ov000_0216f728(unsigned short*);
+extern "C" int IsFrizzToKafrizzAction_ov000_0216f728(unsigned short*);
 extern "C" void SetCameraOrbitFromArray_0202e694(void*, int*);
 extern "C" {
 void Vector3fix_Subtract(const Vector3i*, const Vector3i*, Vector3i*);
@@ -71,7 +71,7 @@ extern "C" ARM void StartActorTargetCamera_ov000_0216e678(Struct_ov000_0216e678*
         int isYawOffsetSkipped;
         Random* orbitRandom = camera->pBattle_21c_;
         int orbitIndex = NextRandomMax(orbitRandom, 4);
-        isYawOffsetSkipped = func_ov000_0216f728(camera->pAction_27c_);
+        isYawOffsetSkipped = IsFrizzToKafrizzAction_ov000_0216f728(camera->pAction_27c_);
         Vector3i newOrbit(initialOrbits.orbits_0_[orbitIndex]);
         if (targetHeight > 0x2800) {
             cameraTarget.y = targetHeight / 2;

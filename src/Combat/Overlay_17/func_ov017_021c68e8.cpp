@@ -35,7 +35,7 @@ struct Struct_ov000_02162aac {
     unsigned short actionId_8_;
 };
 
-extern "C" void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov000_02162aac* arg2);
+extern "C" void ApplyMemberCommandToPanel_ov000_02162aac(void* battleScene, int memberIndex, struct Struct_ov000_02162aac* command);
 
 struct Struct_ov017_021c68e8 {
     unsigned char unknown_0_[8];
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
     }
 
     if (var5) {
-        func_ov000_02162aac(var2, arg1->memberIndex_6_, &var4);
+        ApplyMemberCommandToPanel_ov000_02162aac(var2, arg1->memberIndex_6_, &var4);
     }
     SetMemberInputDone_ov000_02162c90((char*)var2, (signed char)arg1->senderIndex_11_2_, arg1->unknown_11_0_ ? 1 : 0);
     if (arg1->unknown_11_1_) {

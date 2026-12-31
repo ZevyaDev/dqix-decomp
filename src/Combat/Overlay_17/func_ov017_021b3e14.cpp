@@ -46,7 +46,7 @@ struct LocalWireless_0202b2f0;
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" int func_0202be08(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerBattleRunning_0202be08(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 struct PartyMember_02054000;
 extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
 extern "C" int func_02053c6c(unsigned char* gameObject);
@@ -301,7 +301,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
             if (companion != NULL) {
                 objectIndex = GetLeaderObjectIndex_020546a8(companion);
             }
-            int var40 = func_0202be08(localWireless, objectIndex);
+            int var40 = IsLocalWirelessPlayerBattleRunning_0202be08(localWireless, objectIndex);
             if (*member->pStatus_130_ & 1) {
                 if (var40 == 0) {
                     member->memberFlags_18c_ |= 1;

@@ -7,15 +7,15 @@ extern char data_ov001_02164d10[];
 struct Struct_ov001_02158828 {
     int type_0_;
     unsigned char unknown_4_[0xc];
-    unsigned char unknown_10_[0xc];
+    unsigned char target_10_[0xc];
     int unknown_1c_;
     int unknown_20_;
-    int unknown_24_;
+    int isSnappedToEnd_24_;
     char unknown_28_[0x20];
     void* pNextCommand_48_;
 };
 
-extern "C" ARM void func_ov001_02158828(struct Struct_ov001_02158828* arg0);
+extern "C" ARM void ClearCameraCommand_ov001_02158828(struct Struct_ov001_02158828* command);
 
 struct Struct_ov001_021588e4 {
     Struct_ov001_02158828* pCommands_0_;
@@ -127,6 +127,6 @@ extern "C" ARM void ResetCameraCommandPlayer_ov001_021588e4(Struct_ov001_021588e
         return;
     }
     for (int i = 0; i < cameraCommandPlayer->commandCount_4_; i++) {
-        func_ov001_02158828(&cameraCommandPlayer->pCommands_0_[i]);
+        ClearCameraCommand_ov001_02158828(&cameraCommandPlayer->pCommands_0_[i]);
     }
 }

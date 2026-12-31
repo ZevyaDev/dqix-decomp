@@ -9,7 +9,7 @@ struct Struct_02033f6c {
 
 extern "C" void func_02033f7c(struct Struct_02033f6c* arg0, struct Struct_02033f6c* arg1);
 
-// USA: func_02033f6c
-extern "C" ARM void func_02033f6c(void* arg0, struct Struct_02033f6c* arg1) {
-    func_02033f7c((struct Struct_02033f6c*)((char*)arg0 + 0x114), arg1);
+// USA: SetGroundAttributes_02033f6c
+extern "C" ARM void SetGroundAttributes_02033f6c(void* object, struct Struct_02033f6c* groundAttributes) {
+    func_02033f7c((struct Struct_02033f6c*)((char*)object + 0x114), groundAttributes);
 }

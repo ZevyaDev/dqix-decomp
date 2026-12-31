@@ -11,7 +11,7 @@
 
 extern "C" void* func_0205ec34(void);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" int func_0206eaec(unsigned char* arg0, int arg1, int arg2);
+extern "C" int IsBMDJEntryVisibilityBitSet_0206eaec(unsigned char* flagManager, int bmdjId, int bitIndex);
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures, unsigned int type);
 extern "C" int RunTriggerActionsOfType_02064b24(void* flagManager, int triggerType, unsigned short actionType, void* triggerResult);
 
@@ -21,7 +21,7 @@ struct Struct_02017a94_2;
 extern "C" struct Struct_02017a94_2* FindFirstBMDJEntry_0201b600(Struct_02017a94*, int, unsigned short);
 
 struct Struct_02017a94_2 {
-    unsigned short unknown_0_;
+    unsigned short id_0_;
     unsigned short flags_2_;
     unsigned char unknown_4_[0x2b];
 };
@@ -41,13 +41,13 @@ struct Struct_02017a94_4 {
     unsigned int unknown_30_;
 };
 
-// USA: func_02017a94
-extern "C" ARM void func_02017a94(Zone3D* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == NULL) {
+// USA: RestoreBMDJEntryVisibilityAndDoorFlags_02017a94
+extern "C" ARM void RestoreBMDJEntryVisibilityAndDoorFlags_02017a94(Zone3D* zone) {
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == NULL) {
         return;
     }
-    if (GetZoneEntry_0200fd0c(var0) == NULL) {
+    if (GetZoneEntry_0200fd0c(gameState) == NULL) {
         return;
     }
 #if defined(jpn)
@@ -55,52 +55,52 @@ extern "C" ARM void func_02017a94(Zone3D* arg0) {
 #else
     enum { Enum_02017a94_10269 = 0x281d };
 #endif
-    unsigned char* var1 = (unsigned char*)func_0205ec34();
-    int var2;
-    int var3;
-    int var4;
-    if (var1 != NULL && *(unsigned char*)((char*)arg0 + Enum_02017a94_10269) != 0) {
-        for (var2 = 0; var2 < 2; var2++) {
-            for (var3 = 0; var3 < 0x7f; var3++) {
-                if (func_0206eaec(var1, (unsigned char)var2, (short)var3)) {
-                    struct Struct_02017a94_2* var5 =
-                        FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)arg0, var2, var3);
-                    if (var5 != NULL) {
-                        var5->flags_2_ &= ~4;
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
+    int bmdjId;
+    int entryId;
+    int bitIndex;
+    if (flagManager != NULL && *(unsigned char*)((char*)zone + Enum_02017a94_10269) != 0) {
+        for (bmdjId = 0; bmdjId < 2; bmdjId++) {
+            for (entryId = 0; entryId < 0x7f; entryId++) {
+                if (IsBMDJEntryVisibilityBitSet_0206eaec(flagManager, (unsigned char)bmdjId, (short)entryId)) {
+                    struct Struct_02017a94_2* shownEntry =
+                        FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)zone, bmdjId, entryId);
+                    if (shownEntry != NULL) {
+                        shownEntry->flags_2_ &= ~4;
                     }
                 }
             }
-            for (var4 = 0x80; var4 < 0xff; var4++) {
-                if (func_0206eaec(var1, (unsigned char)var2, (short)var4)) {
-                    struct Struct_02017a94_2* var6 =
-                        FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)arg0, var2, var4 - 0x80);
-                    struct Struct_02017a94_3* var7;
-                    if (var6 != NULL) {
-                        var6->flags_2_ |= 4;
-                        if ((var6->flags_2_ & 8) != 0) {
-                            unsigned int var8;
-                            unsigned short var9;
-                            var6->flags_2_ |= 1;
-                            var7 = (struct Struct_02017a94_3*)
-                                GetFirstZoneFeatureOfType_0201e838((unsigned char*)&arg0->substruct_6c_, 2);
-                            while (var7 != NULL) {
-                                if (var7->bmdjEntryId_2d_ == var6->unknown_0_) {
-                                    var8 = var7->doorFlagsAndSoundIndex_2e_;
-                                    var9 = (unsigned short)(((var8 << 16) >> 20) | 1);
-                                    var7->doorFlagsAndSoundIndex_2e_ = (var8 & 0xffff000f) | ((unsigned int)(var9 << 20) >> 16);
+            for (bitIndex = 0x80; bitIndex < 0xff; bitIndex++) {
+                if (IsBMDJEntryVisibilityBitSet_0206eaec(flagManager, (unsigned char)bmdjId, (short)bitIndex)) {
+                    struct Struct_02017a94_2* hiddenEntry =
+                        FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)zone, bmdjId, bitIndex - 0x80);
+                    struct Struct_02017a94_3* door;
+                    if (hiddenEntry != NULL) {
+                        hiddenEntry->flags_2_ |= 4;
+                        if ((hiddenEntry->flags_2_ & 8) != 0) {
+                            unsigned int doorFlagsAndSoundIndex;
+                            unsigned short doorFlags;
+                            hiddenEntry->flags_2_ |= 1;
+                            door = (struct Struct_02017a94_3*)
+                                GetFirstZoneFeatureOfType_0201e838((unsigned char*)&zone->substruct_6c_, 2);
+                            while (door != NULL) {
+                                if (door->bmdjEntryId_2d_ == hiddenEntry->id_0_) {
+                                    doorFlagsAndSoundIndex = door->doorFlagsAndSoundIndex_2e_;
+                                    doorFlags = (unsigned short)(((doorFlagsAndSoundIndex << 16) >> 20) | 1);
+                                    door->doorFlagsAndSoundIndex_2e_ = (doorFlagsAndSoundIndex & 0xffff000f) | ((unsigned int)(doorFlags << 20) >> 16);
                                     break;
                                 }
-                                var7 = var7->pNext_70_;
+                                door = door->pNext_70_;
                             }
                         }
                     }
                 }
             }
         }
-        struct Struct_02017a94_4 var10;
-        var10.zoneId_c_ = arg0->currentZoneID_;
-        RunTriggerActionsOfType_02064b24(var1, 3, 0x6c, &var10);
-        RunTriggerActionsOfType_02064b24(var1, 0x14, 0x6c, &var10);
-        arg0->unk_276c[0x281d - 0x276c] = 0;
+        struct Struct_02017a94_4 triggerResult;
+        triggerResult.zoneId_c_ = zone->currentZoneID_;
+        RunTriggerActionsOfType_02064b24(flagManager, 3, 0x6c, &triggerResult);
+        RunTriggerActionsOfType_02064b24(flagManager, 0x14, 0x6c, &triggerResult);
+        zone->unk_276c[0x281d - 0x276c] = 0;
     }
 }

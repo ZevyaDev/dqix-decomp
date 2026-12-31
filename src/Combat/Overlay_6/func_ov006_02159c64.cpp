@@ -12,7 +12,7 @@ struct Struct_ov006_02158cfc {
     unsigned int unknown_12_6_:1;
     unsigned int unknown_12_7_:9;
     char unknown_14_[8];
-    Struct_ov006_02158cfc* unknown_1c_;
+    Struct_ov006_02158cfc* pNext_1c_;
 };
 struct Struct_02071ffc_4 { Struct_ov006_02158cfc* pFirstRecipe_0_; };
 struct Struct_ov006_02158cfc_2 {
@@ -45,32 +45,32 @@ extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(Struct_ov006_02158cfc_2*);
 extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(Struct_ov006_02158cfc_2*);
 
-// USA: func_ov006_02159c64
-extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
-    Struct_ov006_02158cfc* var0 = GetKrakPotPageRecipe_ov006_02158d8c(arg0, arg0->recipeTextId_36a_ - 0x29);
-    if (!var0) return;
-    if (!var0->unknown_12_6_) {
-        arg0->recipeTextId_36a_ = -1;
-        arg0->previousCursorTextId_35e_ = -1;
-        var0 = 0;
+// USA: ToggleKrakPotSortOrder_ov006_02159c64
+extern "C" ARM void ToggleKrakPotSortOrder_ov006_02159c64(Struct_ov006_02158cfc_2* menu) {
+    Struct_ov006_02158cfc* recipe = GetKrakPotPageRecipe_ov006_02158d8c(menu, menu->recipeTextId_36a_ - 0x29);
+    if (!recipe) return;
+    if (!recipe->unknown_12_6_) {
+        menu->recipeTextId_36a_ = -1;
+        menu->previousCursorTextId_35e_ = -1;
+        recipe = 0;
     }
-    arg0->sortOrder_386_ = !arg0->sortOrder_386_;
-    short var1 = 0;
-    FilterAndSortAlchemyRecipeList_02071ffc(&arg0->recipeList_14c_, arg0->categoryFilter_384_, arg0->subcategoryFilter_385_, arg0->sortOrder_386_, 16, &var1);
-    arg0->pPageFirstRecipe_30_ = arg0->pFirstRecipe_2c_ = arg0->recipeList_14c_.pFirstRecipe_0_;
-    if (!var0) var0 = arg0->pPageFirstRecipe_30_;
-    ResetRecipeListPages_ov006_02158cac(arg0);
+    menu->sortOrder_386_ = !menu->sortOrder_386_;
+    short recipeCount = 0;
+    FilterAndSortAlchemyRecipeList_02071ffc(&menu->recipeList_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 16, &recipeCount);
+    menu->pPageFirstRecipe_30_ = menu->pFirstRecipe_2c_ = menu->recipeList_14c_.pFirstRecipe_0_;
+    if (!recipe) recipe = menu->pPageFirstRecipe_30_;
+    ResetRecipeListPages_ov006_02158cac(menu);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-    short var2 = 0;
-    for (Struct_ov006_02158cfc* var3 = arg0->pPageFirstRecipe_30_; var3; var3 = var3->unknown_1c_) {
-        if (var3 == var0) break;
-        ++var2;
+    short recipeIndex = 0;
+    for (Struct_ov006_02158cfc* listedRecipe = menu->pPageFirstRecipe_30_; listedRecipe; listedRecipe = listedRecipe->pNext_1c_) {
+        if (listedRecipe == recipe) break;
+        ++recipeIndex;
     }
-    short var4 = var2 % 16;
-    arg0->page_388_ = var2 / 16;
-    func_ov006_02158cfc(arg0, var0);
-    arg0->recipeTextId_36a_ = var4 + 0x29;
-    ClearMenuLayoutWindowHighlights_020804fc(arg0->unknown_14_, 9);
-    DrawRecipeListPage_ov006_0215f7e8(arg0);
-    ShowKrakPotSortOrder_ov006_0215fcf0(arg0);
+    short rowIndex = recipeIndex % 16;
+    menu->page_388_ = recipeIndex / 16;
+    func_ov006_02158cfc(menu, recipe);
+    menu->recipeTextId_36a_ = rowIndex + 0x29;
+    ClearMenuLayoutWindowHighlights_020804fc(menu->unknown_14_, 9);
+    DrawRecipeListPage_ov006_0215f7e8(menu);
+    ShowKrakPotSortOrder_ov006_0215fcf0(menu);
 }

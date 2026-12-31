@@ -6,22 +6,22 @@ enum { Enum_ov000_02163894_30524 = 0x773c };
 #endif
 #include "Util/Random.h"
 
-// USA: func_ov000_02163894
-extern "C" ARM void func_ov000_02163894(char* arg0) {
-    int var0 = 0;
-    for (int var1 = 0; var1 < 4; var1++) {
-        if (*(signed char*)(arg0 + Enum_ov000_02163894_30524 + var1) >= 0) {
-            var0++;
+// USA: ShuffleDelayedStartAnimations_ov000_02163894
+extern "C" ARM void ShuffleDelayedStartAnimations_ov000_02163894(char* battleScene) {
+    int filledSlotCount = 0;
+    for (int i = 0; i < 4; i++) {
+        if (*(signed char*)(battleScene + Enum_ov000_02163894_30524 + i) >= 0) {
+            filledSlotCount++;
         }
     }
-    if (var0 <= 1) {
+    if (filledSlotCount <= 1) {
         return;
     }
-    int var2 = NextRandomBetween(GetBTRandom(), 2, 10);
-    for (int var3 = 1; var3 < var2; var3++) {
-        int var4 = var3 % var0;
-        signed char var5 = *(signed char*)(arg0 + Enum_ov000_02163894_30524);
-        *(signed char*)(arg0 + Enum_ov000_02163894_30524) = *(signed char*)(arg0 + Enum_ov000_02163894_30524 + var4);
-        *(signed char*)(arg0 + Enum_ov000_02163894_30524 + var4) = var5;
+    int swapLimit = NextRandomBetween(GetBTRandom(), 2, 10);
+    for (int i = 1; i < swapLimit; i++) {
+        int slotIndex = i % filledSlotCount;
+        signed char firstMemberIndex = *(signed char*)(battleScene + Enum_ov000_02163894_30524);
+        *(signed char*)(battleScene + Enum_ov000_02163894_30524) = *(signed char*)(battleScene + Enum_ov000_02163894_30524 + slotIndex);
+        *(signed char*)(battleScene + Enum_ov000_02163894_30524 + slotIndex) = firstMemberIndex;
     }
 }

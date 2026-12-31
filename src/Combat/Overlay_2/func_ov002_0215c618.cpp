@@ -38,7 +38,7 @@ struct Struct_ov002_0215b458 {
 };
 struct Struct_ov002_0215b458_2 {
     struct Struct_ov002_0215b458_2 *pNext_0_;
-    struct Struct_ov002_0215b458 *pItem_4_;
+    struct Struct_ov002_0215b458 *pItemData_4_;
 };
 struct Struct_ov002_0215b458_3 {
     short *pItemIds_0_;
@@ -92,7 +92,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
     func_020a0bcc((struct Struct_020a0bcc *) var4);
 
     for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x400); var7 != NULL; var7 = var7->pNext_0_) {
-        struct Struct_ov002_0215b458 *var12 = var7->pItem_4_;
+        struct Struct_ov002_0215b458 *var12 = var7->pItemData_4_;
         if (var12 == NULL) continue;
         short var13 = var12->itemId_18_;
         for (short var14 = 0; var14 < var5; var14++) {

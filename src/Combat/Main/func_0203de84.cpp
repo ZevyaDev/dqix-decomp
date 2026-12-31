@@ -17,7 +17,7 @@ struct Struct_0203de84_3;
 struct Struct_0203de84_4;
 
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
-extern "C" int func_02040adc(struct Struct_0203de84_3* arg0);
+extern "C" int GetNPCSpritePolygonID_02040adc(struct Struct_0203de84_3* npc);
 extern "C" int DrawNPC_02040910(struct Struct_0203de84_4* npc, int camera);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 
@@ -69,6 +69,6 @@ extern "C" ARM void func_0203de84(void* arg0) {
         if (var8 != NULL && var8->GetFlag(0x10) != 0) continue;
         GetNPCPosition_020406f8(&var5, (struct NPC_0203de84_2*)var0->npcs_c_[var6]);
         DrawShadow_0208f87c(&var5, var3, 0x1000, var4,
-            func_02040adc((struct Struct_0203de84_3*)var0->npcs_c_[var6]));
+            GetNPCSpritePolygonID_02040adc((struct Struct_0203de84_3*)var0->npcs_c_[var6]));
     }
 }

@@ -105,7 +105,7 @@ struct Struct_0205faf4_8 { unsigned int unknown_0_0_:9, unknown_1_1_:1, unknown_
 extern "C" struct Struct_0205faf4_8* FindAcceptedQuest_02096134(struct QuestManager_0205faf4_7* questManager, int questId);
 extern "C" int func_0206474c(struct Struct_0203d028_2* arg0, int arg1, int arg2);
 extern "C" int func_0206483c(struct Struct_0203d028_2* arg0, char* arg1);
-extern "C" void* func_02064904(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* FindAcceptedQuestValue_02064904(void* flagManager, int questId, unsigned int valueIndex);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
@@ -703,7 +703,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         return var99;
     }
     case 78: {
-        unsigned short* var100 = (unsigned short*)func_02064904(flagManager, CU16(2), CU16(4));
+        unsigned short* var100 = (unsigned short*)FindAcceptedQuestValue_02064904(flagManager, CU16(2), CU16(4));
         if (var100 != NULL) {
             switch (CU16(8)) {
             case 0: return *var100 >= CU16(6);

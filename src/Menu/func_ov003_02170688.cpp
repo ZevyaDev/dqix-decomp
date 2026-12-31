@@ -21,15 +21,15 @@ struct Struct_ov003_02170688_3 {
     Struct_ov003_02170688_2* pQuestersRest_170_;
 };
 struct Struct_02098e70;
-extern "C" int func_02098e70(Struct_02098e70*);
+extern "C" int CountFirstRoyalSuiteGuests_02098e70(Struct_02098e70*);
 struct Struct_02098eac;
-extern "C" int func_02098eac(Struct_02098eac*);
+extern "C" int CountSecondRoyalSuiteGuests_02098eac(Struct_02098eac*);
 
 extern "C" ARM void SortGuestList_ov003_02170688(Struct_ov003_02170688_3* guestList) {
     Struct_ov003_02170688_2* questersRest = guestList->pQuestersRest_170_;
     int guestCount = questersRest->occupiedSlotCount_1b38_;
-    int firstRoyalSuiteGuestCount = func_02098e70((Struct_02098e70*)questersRest);
-    int royalSuiteGuestCount = firstRoyalSuiteGuestCount + func_02098eac((Struct_02098eac*)questersRest);
+    int firstRoyalSuiteGuestCount = CountFirstRoyalSuiteGuests_02098e70((Struct_02098e70*)questersRest);
+    int royalSuiteGuestCount = firstRoyalSuiteGuestCount + CountSecondRoyalSuiteGuests_02098eac((Struct_02098eac*)questersRest);
     int placedRoyalGuestCount = 0;
     for (int i = 0; i < guestCount; ++i) {
         Struct_ov003_02170688* guest = guestList->pGuests_f4_[i];

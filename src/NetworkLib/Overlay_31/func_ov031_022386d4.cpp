@@ -39,7 +39,7 @@ extern struct Struct_ov031_022386d4_3* gDownloadPlayState_ov031_02290d14;
 
 extern "C" void GetUserSettings_020c99c8(void* buffer);
 extern "C" void* VectorizedInvertedMemcpy(void* src, void* dst, int n);
-extern "C" int func_ov027_021dc680(void* arg0, struct Struct_ov031_022386d4* arg1, void* arg2, unsigned short arg3, int arg4);
+extern "C" int InitMultibootParent_ov027_021dc680(void* wirelessBuffer, struct Struct_ov031_022386d4* consoleInfo, void* gameId, unsigned short sessionId, int dmaChannel);
 extern "C" void func_020c9be0(void);
 extern "C" int SetMultibootTransferSettings_ov027_021dc8d4(int parentPacketSize, int maxChildCount);
 extern "C" void func_ov023_021d8a40(void* arg0);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
 	struct Struct_ov031_022386d4_2 var2 = {0};
 	gDownloadPlayState_ov031_02290d14->unknown_0_ = var2;
 	gDownloadPlayState_ov031_02290d14->pWirelessBuffer_1b140_ = gDownloadPlayState_ov031_02290d14->unknown_10040_;
-	if (func_ov027_021dc680(gDownloadPlayState_ov031_02290d14->pWirelessBuffer_1b140_, &var1, arg0, arg1, 2) != 0) {
+	if (InitMultibootParent_ov027_021dc680(gDownloadPlayState_ov031_02290d14->pWirelessBuffer_1b140_, &var1, arg0, arg1, 2) != 0) {
 		func_020c9be0();
 	}
 	SetMultibootTransferSettings_ov027_021dc8d4(0x100, 1);

@@ -5,7 +5,7 @@
 
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
-extern "C" void func_0203fd5c(void* arg0, void* arg1, int arg2, void* arg3);
+extern "C" void ParseNPCSpriteFile_0203fd5c(void* spriteData, void* fileName, int allocator, void* fileData);
 
 extern char gNPCSpritePathFormat_020efe50[];
 
@@ -18,7 +18,7 @@ extern "C" ARM void LoadNPCSpriteData_0203fce0(void* spriteData, char* spriteNam
         BackgroundLoader::AddLockGlobal();
         void* fileData = LoadFileIntoMemory(path, g_fileScratchSpace, (unsigned int*)0);
         if (fileData != NULL) {
-            func_0203fd5c(spriteData, path, allocator, fileData);
+            ParseNPCSpriteFile_0203fd5c(spriteData, path, allocator, fileData);
         }
         BackgroundLoader::RemoveLockGlobal();
     }

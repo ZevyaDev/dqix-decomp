@@ -75,7 +75,7 @@ extern "C" void LoadToMainObjVRAM(const void*, unsigned int, unsigned int);
 extern "C" void LoadToSubObjVRAM(const void*, unsigned int, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_020945ac(Struct_02093b90_2*);
+extern "C" void RemoveFirstNotice_020945ac(Struct_02093b90_2*);
 
 static inline unsigned char* inline_02093b90(Struct_02093b90_2* arg0) { return arg0->text_348_; }
 
@@ -183,6 +183,6 @@ extern "C" ARM void UpdateNoticeQueue_02093b90(Struct_02093b90_2* noticeQueue, i
         }
         func_02012da4(&gMainHeap_02114e20,blankCharacterData);
     }
-    func_020945ac(noticeQueue);
+    RemoveFirstNotice_020945ac(noticeQueue);
     noticeQueue->displayTicks_3ca_=0;
 }

@@ -19,7 +19,7 @@ struct Struct_0202e6c0 {
     int keyControlMode_218_;
 };
 
-extern "C" void func_0202e784(struct Camera_0202e6a8* arg0, int arg1);
+extern "C" void AddCameraYaw_0202e784(struct Camera_0202e6a8* camera, int yaw);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" int func_0202e7f8(void* arg0);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
@@ -83,10 +83,10 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
 
     if ((camera->keyControlMode_218_ == 1 && isRHeld == 0 && camera->keyControlMode_218_ == 1 && isLHeld == 0) || (camera->keyControlMode_218_ == 2 && isYHeld == 0)) {
         if (isLeftHeld) {
-            func_0202e784((struct Camera_0202e6a8*)camera, -(int)(4096.0f * (0.05f * speedScale)));
+            AddCameraYaw_0202e784((struct Camera_0202e6a8*)camera, -(int)(4096.0f * (0.05f * speedScale)));
         }
         if (isRightHeld) {
-            func_0202e784((struct Camera_0202e6a8*)camera, (int)(4096.0f * (0.05f * speedScale)));
+            AddCameraYaw_0202e784((struct Camera_0202e6a8*)camera, (int)(4096.0f * (0.05f * speedScale)));
         }
         if (isUpHeld) {
             fix32_t distance = GetCameraDistance_0202e800(camera);

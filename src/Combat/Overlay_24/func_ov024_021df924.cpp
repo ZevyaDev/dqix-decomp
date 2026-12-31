@@ -111,10 +111,10 @@ extern "C" int AddItemToPartyMember_0207ccf0(void* itemContext, int itemId, int 
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" void SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov024_021df924_5* entries, int count);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0720(Struct_020a0720* arg0, unsigned int arg1);
-extern "C" void func_0209fffc(Struct_0209fffc* arg0, unsigned int arg1);
-extern "C" void func_020a0750(Struct_020a0750* arg0, unsigned int arg1);
-extern "C" void func_020a0038(Struct_020a0038* arg0, unsigned int arg1);
+extern "C" void AddStealAttemptCount_020a0720(Struct_020a0720* records, unsigned int count);
+extern "C" void AddStealAttemptCountToSecondRecords_0209fffc(Struct_0209fffc* secondRecords, unsigned int count);
+extern "C" void AddSuccessfulStealCount_020a0750(Struct_020a0750* records, unsigned int count);
+extern "C" void AddSuccessfulStealCountToSecondRecords_020a0038(Struct_020a0038* secondRecords, unsigned int count);
 extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -214,12 +214,12 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     char var26[0xb0];
     GetBattleRecords_020ac4c0(var26);
     char* var27 = var26 + 0x68;
-    func_020a0720((Struct_020a0720*)var26, 1);
-    func_0209fffc((Struct_0209fffc*)var27, 1);
+    AddStealAttemptCount_020a0720((Struct_020a0720*)var26, 1);
+    AddStealAttemptCountToSecondRecords_0209fffc((Struct_0209fffc*)var27, 1);
     unsigned short var28;
     if (var3) {
-        func_020a0750((Struct_020a0750*)var26, 1);
-        func_020a0038((Struct_020a0038*)var27, 1);
+        AddSuccessfulStealCount_020a0750((Struct_020a0750*)var26, 1);
+        AddSuccessfulStealCountToSecondRecords_020a0038((Struct_020a0038*)var27, 1);
         var28 = arg3->unknown_24_.unknown_0_0_;
     } else if (!var9) {
         var28 = 0x25a;

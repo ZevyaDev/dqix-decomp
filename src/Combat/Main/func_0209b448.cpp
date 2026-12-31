@@ -60,7 +60,7 @@ struct Struct_0209b448_2 {
     short monsterCounts_6_[3];
 };
 
-extern "C" struct Struct_0209b448_3* func_0209b944(struct Struct_0209b448_5* arg0, int arg1, int arg2, int* arg3);
+extern "C" struct Struct_0209b448_3* FindBattleEncounterFieldMonsterByIndex_0209b944(struct Struct_0209b448_5* groups, int entryIndex, int groupId, int* outGroupIndex);
 extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 extern const int data_020e8e74[6][3];
@@ -94,7 +94,7 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
     var22 = GetBTRandom();
     var13 = 1;
     var14 = 0;
-    var21 = func_0209b944(arg0, 0, arg1, &var14);
+    var21 = FindBattleEncounterFieldMonsterByIndex_0209b944(arg0, 0, arg1, &var14);
     if (var21 == NULL) {
         var13 = 1;
         arg2->monsterCounts_6_[0] = 1;

@@ -92,10 +92,10 @@ struct Struct_020e7980 {
 };
 
 struct Struct_0203e624 {
-    unsigned short* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short* pColors_0_;
+    unsigned short colorCapacity_4_;
+    unsigned short colorCount_6_;
+    unsigned short searchSpan_8_;
     unsigned short unknown_a_;
 };
 

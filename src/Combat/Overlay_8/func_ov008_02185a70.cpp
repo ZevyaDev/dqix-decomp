@@ -118,7 +118,7 @@ void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* ba
 int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_021842a0_2* battleRecords);
 int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
 void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
-void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, void* arg1);
+void OpenBattleRecordsCountsWindow_ov008_02187a70(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
 void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
 void BuildBattleRecordsMenuEntries_ov008_02186cec(Struct_ov008_021842a0_2* battleRecords);
 }
@@ -203,7 +203,7 @@ extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* 
         SetMainBrightness(gameResources, 0, 0xf);
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, NULL);
         OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
-        func_ov008_02187a70(battleRecords, NULL);
+        OpenBattleRecordsCountsWindow_ov008_02187a70(battleRecords, NULL);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);
         for (int i = 0; i < 6; i++)
         {

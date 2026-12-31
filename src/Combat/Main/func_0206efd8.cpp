@@ -22,7 +22,7 @@ extern "C" ARM void func_0206efd8(void* arg0, void* arg1) {
 #else
     void* var1 = ExtractFileFromGP2((const char*)(&gMonsterDataPath_020f0a64), (const char*)(&gMonsterDataFileName_020f0a7a), (unsigned int*)(&var0));
 #endif
-    func_0206f01c(static_cast<Struct_0206ef48*>(arg0), static_cast<SafeAllocator*>(arg1),
+    LoadMonsterTable_0206f01c(static_cast<Struct_0206ef48*>(arg0), static_cast<SafeAllocator*>(arg1),
                    static_cast<Struct_0206efd8*>(var1), var0);
     BackgroundLoader::RemoveLockGlobal();
 }

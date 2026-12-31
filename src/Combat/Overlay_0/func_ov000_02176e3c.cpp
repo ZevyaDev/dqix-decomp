@@ -19,20 +19,20 @@ extern "C" void RefreshBattlePartyCommandMenuText_ov000_02177330(void*);
 extern "C" void RefreshBattleMiscMenuText_ov000_02177558(void*);
 extern "C" void RefreshBattleTacticsMemberMenuText_ov000_02177798(void*);
 extern "C" void RefreshBattleTacticsMenuText_ov000_02177a7c(void*);
-extern "C" void func_ov000_02177cb8(void*);
+extern "C" void RefreshPartyMemberWeaponListText_ov000_02177cb8(void*);
 extern "C" void RefreshBattleWeaponTypeMenuText_ov000_02177f28(void*);
 extern "C" void RefreshBattleWeaponListText_ov000_0217819c(void*);
 extern "C" void RefreshBattleLineUpMenuText_ov000_021785fc(void*);
 extern "C" int HasCursorFrame_ov000_0217542c(void*);
 extern "C" void RefreshPanelCommandMenuText_ov000_02176498(void* panel, int hasFrame);
-extern "C" void func_ov000_021788d8(void*, int, int);
+extern "C" void RefreshPanelEnemyTargetListText_ov000_021788d8(void*, int, int);
 extern "C" void RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
-extern "C" void func_ov000_02179128(void* arg0, int arg1, int arg2);
-extern "C" void func_ov000_021795e0(void* arg0, int arg1, int arg2);
+extern "C" void RefreshPanelAbilityListText_ov000_02179128(void* battleUI, int panelCount, int enemyTargetCount);
+extern "C" void RefreshPanelItemListText_ov000_021795e0(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void RefreshPanelAllyTargetMenuText_ov000_02179a14(void*, int, int);
-extern "C" void func_ov000_02179c6c(void*, int);
-extern "C" void func_ov000_0217a0a4(Struct_ov000_02176e3c* arg0, int arg1);
-extern "C" void func_ov000_0217a628(void*, int, int);
+extern "C" void RefreshCoupDeGraceMenuText_ov000_02179c6c(void*, int);
+extern "C" void RefreshCoOpDeGraceMenuText_ov000_0217a0a4(Struct_ov000_02176e3c* battleUI, int panel);
+extern "C" void RefreshPartyEnemyTargetListText_ov000_0217a628(void*, int, int);
 
 // USA: RebuildBattleMenuWindowText_ov000_02176e3c
 extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_02176e3c* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, unsigned char hasCursorMark) {
@@ -66,7 +66,7 @@ extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217
         RefreshBattleTacticsMenuText_ov000_02177a7c(battleUI);
         break;
     case 5:
-        func_ov000_02177cb8(battleUI);
+        RefreshPartyMemberWeaponListText_ov000_02177cb8(battleUI);
         break;
     case 6:
         RefreshBattleWeaponTypeMenuText_ov000_02177f28(battleUI);
@@ -83,16 +83,16 @@ extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217
         }
         break;
     case 14:
-        func_ov000_021788d8(battleUI, panel, enemyTargetCount);
+        RefreshPanelEnemyTargetListText_ov000_021788d8(battleUI, panel, enemyTargetCount);
         break;
     case 15:
         RefreshSpellListText_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
         break;
     case 16:
-        func_ov000_02179128(battleUI, panelCount, enemyTargetCount);
+        RefreshPanelAbilityListText_ov000_02179128(battleUI, panelCount, enemyTargetCount);
         break;
     case 17:
-        func_ov000_021795e0(battleUI, panelCount, enemyTargetCount);
+        RefreshPanelItemListText_ov000_021795e0(battleUI, panelCount, enemyTargetCount);
         break;
     case 18:
     case 19:
@@ -100,13 +100,13 @@ extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217
         RefreshPanelAllyTargetMenuText_ov000_02179a14(battleUI, panel, panelCount);
         break;
     case 21:
-        func_ov000_02179c6c(battleUI, panel);
+        RefreshCoupDeGraceMenuText_ov000_02179c6c(battleUI, panel);
         break;
     case 23:
-        func_ov000_0217a0a4(battleUI, panel);
+        RefreshCoOpDeGraceMenuText_ov000_0217a0a4(battleUI, panel);
         break;
     case 25:
-        func_ov000_0217a628(battleUI, panel, enemyTargetCount);
+        RefreshPartyEnemyTargetListText_ov000_0217a628(battleUI, panel, enemyTargetCount);
         break;
     }
     battleUI->cursorChange_118_ = savedCursorChange;

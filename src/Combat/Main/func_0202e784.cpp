@@ -7,10 +7,10 @@ struct Camera_0202e6a8 {
 
 extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8*, int);
 
-// USA: func_0202e784
-extern "C" ARM void func_0202e784(struct Camera_0202e6a8* arg0, int arg1) {
-    arg1 += arg0->yaw_70_;
-    if ((float)arg1 < 0.0f) arg1 += 0x6488;
-    if (arg1 > 0x6488) arg1 += -0x6488;
-    SetCameraYaw_0202e6a8(arg0, arg1);
+// USA: AddCameraYaw_0202e784
+extern "C" ARM void AddCameraYaw_0202e784(struct Camera_0202e6a8* camera, int yaw) {
+    yaw += camera->yaw_70_;
+    if ((float)yaw < 0.0f) yaw += 0x6488;
+    if (yaw > 0x6488) yaw += -0x6488;
+    SetCameraYaw_0202e6a8(camera, yaw);
 }

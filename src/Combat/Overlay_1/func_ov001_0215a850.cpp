@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 #include "std_library_functions.h"
 
-extern "C" void func_ov001_0215a79c(void);
+extern "C" void ClearEventScriptState_ov001_0215a79c(void);
 extern "C" void ResetEventState_ov001_0215a8dc(void);
 
 struct Struct_ov001_02165880_2 { char unknown_0_[4]; void* pEventObjectSlots_4_; void* pCameraCommands_8_; char unknown_c_[0x1c - 0xc]; void* pActorStates_1c_; void* pActorStateCommands_20_; void* pCameraCommandPlayer_24_; };
@@ -25,6 +25,6 @@ extern "C" ARM void InitEventBuffers_ov001_0215a850(SafeAllocator* allocator) {
     void* eventObjectSlots = allocator->Allocate(eventObjectSlotsSize);
     data_ov001_02165880.pEventObjectSlots_4_ = eventObjectSlots;
     memset(eventObjectSlots, 0, 0x200);
-    func_ov001_0215a79c();
+    ClearEventScriptState_ov001_0215a79c();
     ResetEventState_ov001_0215a8dc();
 }

@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Util/Random.h"
 
-extern "C" int func_ov000_02154f30(struct Random* arg0, int arg1, int arg2, short* arg3);
+extern "C" int PickTargetForEnemy_ov000_02154f30(struct Random* battle, int actorIndex, int targetCount, short* targetIndices);
 
 struct ActionData_ov024_021ed8c0 {
 	char unknown_0_[0x1c];
@@ -42,7 +42,7 @@ extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targ
 	short pickedCount = 0;
 	struct Struct_ov024_021fec5c picks = gInitialPickedTargetIndices_ov024_021fec5c;
 	for (int i = 0; i < pickCount; i++) {
-		int targetIndex = func_ov000_02154f30(*targetSelector, actorIndex, *count, targetIndices);
+		int targetIndex = PickTargetForEnemy_ov000_02154f30(*targetSelector, actorIndex, *count, targetIndices);
 		if (targetIndex < 0) break;
 		picks.targetIndices_0_[pickedCount] = targetIndex;
 		pickedCount++;

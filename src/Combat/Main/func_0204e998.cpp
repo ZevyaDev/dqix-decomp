@@ -13,21 +13,21 @@ struct Struct_0204c87c {
     unsigned short *pScreenData_d4_;     // 0xd4 (buffer)
 };
 
-// USA: func_0204e998
-extern "C" ARM void func_0204e998(struct Struct_0204c87c *arg0) {
-    unsigned short var0;
-    unsigned short *var1;
-    short var2, var3;
-    if ((arg0->flags_c5_ & 1) && arg0->pScreenData_d4_ != NULL) {
-        var1 = arg0->pScreenData_d4_;
-        var0 = arg0->characterDataOffset_a0_ >> 5;
-        for (var2 = 0; var2 < arg0->height_aa_; var2++) {
-            for (var3 = 0; var3 < arg0->width_a8_; var3++) {
-                var1[var3] = var0;
-                var0++;
+// USA: FillTextWindowScreenData_0204e998
+extern "C" ARM void FillTextWindowScreenData_0204e998(struct Struct_0204c87c *textWindow) {
+    unsigned short characterIndex;
+    unsigned short *rowEntries;
+    short i, j;
+    if ((textWindow->flags_c5_ & 1) && textWindow->pScreenData_d4_ != NULL) {
+        rowEntries = textWindow->pScreenData_d4_;
+        characterIndex = textWindow->characterDataOffset_a0_ >> 5;
+        for (i = 0; i < textWindow->height_aa_; i++) {
+            for (j = 0; j < textWindow->width_a8_; j++) {
+                rowEntries[j] = characterIndex;
+                characterIndex++;
             }
-            var1 += arg0->width_a8_;
+            rowEntries += textWindow->width_a8_;
         }
-        arg0->state_9c_++;
+        textWindow->state_9c_++;
     }
 }

@@ -8,7 +8,7 @@
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
-extern "C" void func_0202edb4(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartCameraTargetMotion_0202edb4(char* camera, int destination, int initialSpeed, int maxSpeed, int acceleration);
 
 struct Struct_ov025_021e7248 {
     char unknown_0_[0x14];
@@ -33,6 +33,6 @@ extern "C" ARM int func_ov025_021e7248(struct Struct_ov025_021e7248* arg0) {
     }
     GameState* var1 = GameState::GetInstance();
     char* var2 = (char*)func_020100bc(var1);
-    func_0202edb4(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
+    StartCameraTargetMotion_0202edb4(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
     return 1;
 }

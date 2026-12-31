@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define data_ov000_02183674 data_ov000_02184730
-#define func_ov000_02171ffc func_ov000_02173834
 #endif
 #include <globaldefs.h>
 #include "GameState/GameState.h"
@@ -109,7 +108,7 @@ extern "C" int IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(Struct_ov000_02180
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
 extern "C" int GetPartyMemberPanelHPLevel_ov000_02174e34(int, int);
 extern "C" Struct_0203c1c8* func_ov000_02174e1c(void*, int);
-extern "C" int func_ov000_02171ffc(Struct_ov000_02180ca8_5*);
+extern "C" int GetPanelCommandTargetScope_ov000_02171ffc(Struct_ov000_02180ca8_5*);
 #if defined(jpn)
 extern "C" void func_0203c1c8(Struct_0203c1c8*, int);
 #else
@@ -189,7 +188,7 @@ extern "C" ARM void DrawPanelCommandStatus_ov000_02180ca8(Struct_ov000_02180ca8_
         if (inline_ov000_02180ca8(targetMemberIndex))  {
             targetText = func_ov000_02174e1c(battleUI, targetMemberIndex);
         }
-        switch (func_ov000_02171ffc(panel))  {
+        switch (GetPanelCommandTargetScope_ov000_02171ffc(panel))  {
             case 3:
             targetText = &battleUI->allTargetsText_1b6c_;
             break;

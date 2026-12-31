@@ -38,7 +38,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void SetVector3iComponents_ov017_021c3f68(struct Struct_ov017_021c3e18* vec, int x, int y, int z);
 extern "C" void* func_ov017_021b8468(void* battleManager);
-extern "C" void* func_ov000_021677d8(void* arg0, int arg1);
+extern "C" void* GetMemberFieldPosition_ov000_021677d8(void* battleScene, int memberObjectIndex);
 extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 
@@ -67,7 +67,7 @@ extern "C" ARM void SendPartyPositions_ov017_021c3e18(unsigned char isMoveInstan
         if (battleManager->isRunning_3_ != 0) {
             void* battleScene = func_ov017_021b8468(battleManager);
             if (battleScene != NULL) {
-                position = *(Vector3i*)func_ov000_021677d8(battleScene, memberObjectIndex);
+                position = *(Vector3i*)GetMemberFieldPosition_ov000_021677d8(battleScene, memberObjectIndex);
             }
         }
         SendPartyMemberPosition_ov017_021d2ad0(member->obj3D_.unknown_4_, position.x, position.y, position.z, isMoveInstant);

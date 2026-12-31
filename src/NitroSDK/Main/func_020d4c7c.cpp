@@ -17,7 +17,7 @@ struct Struct_020d4c7c_2
 {
     unsigned short halfwordCount_0_;
     char unknown_2_[0x3c - 0x2];
-    unsigned short unknown_3c_;
+    unsigned short gameInfoLength_3c_;
     unsigned short elementCount_3e_;
     unsigned char unknown_40_[1];
 };
@@ -30,7 +30,7 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
     int var2;
     unsigned char var3;
     unsigned char var4;
-    if (arg0->unknown_3c_ != 0)
+    if (arg0->gameInfoLength_3c_ != 0)
     {
         var0.elementCount_0_ = 0;
         return var0;

@@ -6,22 +6,22 @@ extern Struct_ov001_02164624* gEventObjectSlots_ov001_02165884;
 
 struct Struct_ov001_0215a094 { int opcode_0_; char unknown_4_[0x38]; int pNext_3c_; };
 
-// USA: func_ov001_0215a094
-extern "C" ARM int func_ov001_0215a094(char* arg0) {
-	Struct_ov001_0215a094* var0 = *(Struct_ov001_0215a094**)(arg0 + 0x18);
-	if (var0 != 0) {
-		if (var0->pNext_3c_ == 0 && var0->opcode_0_ == 0xc) {
+// USA: ClearAnimationStopWaitAndCheckCommandsFinished_ov001_0215a094
+extern "C" ARM int ClearAnimationStopWaitAndCheckCommandsFinished_ov001_0215a094(char* actorState) {
+	Struct_ov001_0215a094* firstAnimationCommand = *(Struct_ov001_0215a094**)(actorState + 0x18);
+	if (firstAnimationCommand != 0) {
+		if (firstAnimationCommand->pNext_3c_ == 0 && firstAnimationCommand->opcode_0_ == 0xc) {
 			if (gEventObjectSlots_ov001_02165884 != 0) {
-				int var1 = HasEventActorAnimationStopped_ov001_02164624(gEventObjectSlots_ov001_02165884, *(int*)(arg0 + 0x70));
-				if (var1 != 0) {
-					*(void**)(arg0 + 0x1c) = 0;
-					*(void**)(arg0 + 0x18) = 0;
+				int hasAnimationStopped = HasEventActorAnimationStopped_ov001_02164624(gEventObjectSlots_ov001_02165884, *(int*)(actorState + 0x70));
+				if (hasAnimationStopped != 0) {
+					*(void**)(actorState + 0x1c) = 0;
+					*(void**)(actorState + 0x18) = 0;
 				}
 			}
 		}
 	}
-	return (*(void**)(arg0 + 0x8) == 0 && *(void**)(arg0 + 0x10) == 0 &&
-	        *(void**)(arg0 + 0x18) == 0 && *(void**)(arg0 + 0x20) == 0 &&
-	        *(void**)(arg0 + 0x28) == 0 && *(void**)(arg0 + 0x30) == 0 &&
-	        *(void**)(arg0 + 0x38) == 0 && *(void**)(arg0 + 0x40) == 0) ? 1 : 0;
+	return (*(void**)(actorState + 0x8) == 0 && *(void**)(actorState + 0x10) == 0 &&
+	        *(void**)(actorState + 0x18) == 0 && *(void**)(actorState + 0x20) == 0 &&
+	        *(void**)(actorState + 0x28) == 0 && *(void**)(actorState + 0x30) == 0 &&
+	        *(void**)(actorState + 0x38) == 0 && *(void**)(actorState + 0x40) == 0) ? 1 : 0;
 }

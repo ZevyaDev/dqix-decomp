@@ -64,7 +64,7 @@ extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
 extern "C" Struct_ov000_0217e870* FindPartyMemberPanel_ov000_02161318(Struct_ov004_021707e8*, int);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
-extern "C" void func_ov000_02171c04(Struct_ov000_0217e870*);
+extern "C" void RefreshPanelEquippedItems_ov000_02171c04(Struct_ov000_0217e870*);
 extern "C" Struct_ov000_02179cdc_2* GetLastOpenedTextWindow_0205d888(TextWindowManager_0205d0e0_2*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov004_021707e8*, int, int);
@@ -98,7 +98,7 @@ extern "C" ARM void UpdateBattleMenuMessage_ov000_0217eb28(Struct_ov004_021707e8
             equippedMemberPanel->windowStack_10_[equippedMemberPanel->windowStackTop_18_] = 0x64;
             equippedMemberPanel->flags_24_ &= ~4;
         }
-        func_ov000_02171c04(equippedMemberPanel);
+        RefreshPanelEquippedItems_ov000_02171c04(equippedMemberPanel);
         Struct_ov000_02179cdc_2* textWindow = GetLastOpenedTextWindow_0205d888((TextWindowManager_0205d0e0_2*)battleUI->unknown_188_);
         while (textWindow) {
             if (textWindow->id_c4_ == 2) break;

@@ -18,14 +18,14 @@ enum { Enum_020ae53c_17496 = 0x4458 };
 
 extern "C" void* func_0205ec34(void);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
-extern "C" void func_020aee04(int arg0, int arg1);
+extern "C" void SetQuarantombWandLightVisible_020aee04(int isBlue, int isVisible);
 
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
-extern "C" void func_020ae6e8(int arg0);
-extern "C" void func_020ae730(int arg0);
-extern "C" void func_020ae7d4(int arg0);
+extern "C" void SetBoduraGrassVisible_020ae6e8(int isVisible);
+extern "C" void SetBadCaveLadderAvailable_020ae730(int isAvailable);
+extern "C" void SetHexagonPassageOpen_020ae7d4(int isOpen);
 extern "C" void func_020ae880(int arg0);
-extern "C" void func_020ae990(int arg0);
+extern "C" void SetGortressGeneratorEffectHidden_020ae990(int isHidden);
 extern "C" void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void);
 extern "C" void SetZoneBMDJEntryVisible_020ae694(int, int, unsigned short);
 extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
@@ -38,11 +38,11 @@ extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
     GetZone3D_02012fe4();
     *(int*)((unsigned char*)gameResourcesBytes + Enum_020ae53c_17496) = isSendAllowed;
 
-    func_020ae6e8(!func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x33e));
-    func_020ae730((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x344));
-    func_020ae7d4((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x347));
+    SetBoduraGrassVisible_020ae6e8(!func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x33e));
+    SetBadCaveLadderAvailable_020ae730((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x344));
+    SetHexagonPassageOpen_020ae7d4((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x347));
     func_020ae880((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x34a));
-    func_020ae990((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x36c));
+    SetGortressGeneratorEffectHidden_020ae990((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x36c));
     ApplyEventFlagsToToggledBMDJEntries_020ae9f0();
 
     isSendAllowed = func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x385);
@@ -52,6 +52,6 @@ extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
         }
         SetAndSendEventFlag_020ae4ec(0x47, isSendAllowed != 0);
     }
-    func_020aee04(0, func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x386));
+    SetQuarantombWandLightVisible_020aee04(0, func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x386));
     *(int*)(gameResourcesBytes + Enum_020ae53c_17496) = 1;
 }

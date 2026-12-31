@@ -11,7 +11,7 @@
 
 extern "C" char* GetMessageWindow_020421a0(void);
 struct TextureVRAMArea_0203d028;
-extern "C" void func_020440b8(char* arg0, void* arg1, void* arg2);
+extern "C" void LoadMessageWindowFrameFromArchive_020440b8(char* messageWindow, void* allocator, void* iconArchiveFile);
 
 extern char gDataBinPathFormat_ov017_021d7504[];
 extern char gIconArchiveFileName_ov017_021d7510[];
@@ -48,7 +48,7 @@ extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameR
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    func_020440b8(messageWindow, allocator, g_fileScratchSpace);
+    LoadMessageWindowFrameFromArchive_020440b8(messageWindow, allocator, g_fileScratchSpace);
     if (isIconsOnly) {
         archive.Destroy();
         ((TextureArena*)(textureArena))->Save();

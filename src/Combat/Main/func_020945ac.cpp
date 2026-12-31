@@ -25,27 +25,27 @@ struct Struct_02093428_5 {
 #endif
     signed char noticeCount_3cb_;
     signed char unknown_3cc_;
-    unsigned char unknown_3cd_;
+    unsigned char flags_3cd_;
 };
 
-// USA: func_020945ac
-extern "C" ARM void func_020945ac(Struct_02093428_5* arg0) {
-    if (arg0->noticeCount_3cb_ <= 0) {
+// USA: RemoveFirstNotice_020945ac
+extern "C" ARM void RemoveFirstNotice_020945ac(Struct_02093428_5* noticeQueue) {
+    if (noticeQueue->noticeCount_3cb_ <= 0) {
         return;
     }
-    int var0 = arg0->noticeCount_3cb_ - 1;
-    for (int var1 = 0; var1 < var0; var1++) {
-        VectorizedInvertedMemcpy(&arg0->notices_0_[var1 + 1], &arg0->notices_0_[var1], sizeof(Notice_02093980));
+    int remainingCount = noticeQueue->noticeCount_3cb_ - 1;
+    for (int i = 0; i < remainingCount; i++) {
+        VectorizedInvertedMemcpy(&noticeQueue->notices_0_[i + 1], &noticeQueue->notices_0_[i], sizeof(Notice_02093980));
     }
-    for (int var2 = var0; var2 < 8; var2++) {
-        ResetNotice_02093980((char*)&arg0->notices_0_[var2]);
+    for (int i = remainingCount; i < 8; i++) {
+        ResetNotice_02093980((char*)&noticeQueue->notices_0_[i]);
     }
-    if (arg0->noticeCount_3cb_ > 0) {
-        arg0->noticeCount_3cb_ = arg0->noticeCount_3cb_ - 1;
+    if (noticeQueue->noticeCount_3cb_ > 0) {
+        noticeQueue->noticeCount_3cb_ = noticeQueue->noticeCount_3cb_ - 1;
     }
-    if (arg0->noticeCount_3cb_ > 0) {
-        arg0->unknown_3cd_ = (arg0->unknown_3cd_ | 1) & ~4;
+    if (noticeQueue->noticeCount_3cb_ > 0) {
+        noticeQueue->flags_3cd_ = (noticeQueue->flags_3cd_ | 1) & ~4;
     } else {
-        arg0->unknown_3cd_ = arg0->unknown_3cd_ & ~4;
+        noticeQueue->flags_3cd_ = noticeQueue->flags_3cd_ & ~4;
     }
 }

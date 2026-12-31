@@ -21,36 +21,36 @@ struct Struct_020a7f88_2 {
 };
 
 struct Struct_020a825c_2 {
-    struct Struct_020a7f88_2* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    struct Struct_020a7f88_2* pDestinations_0_;
+    unsigned short destinationCapacity_4_;
+    unsigned short destinationCount_6_;
 };
 
-// USA: func_020a825c
-extern "C" ARM void func_020a825c(struct Struct_020a825c_2* arg0, struct Struct_020a7f88_2* arg1) {
-    struct Struct_020a7f88_2* var0;
-    unsigned short var1;
-    unsigned short var2;
-    if (arg1 == 0) {
+// USA: AddTeleportDestination_020a825c
+extern "C" ARM void AddTeleportDestination_020a825c(struct Struct_020a825c_2* destinationList, struct Struct_020a7f88_2* destination) {
+    struct Struct_020a7f88_2* addedDestination;
+    unsigned short destinationCount;
+    unsigned short destinationCapacity;
+    if (destination == 0) {
         return;
     }
-    var1 = arg0->unknown_6_;
-    var2 = arg0->unknown_4_;
-    if (var2 <= var1) {
+    destinationCount = destinationList->destinationCount_6_;
+    destinationCapacity = destinationList->destinationCapacity_4_;
+    if (destinationCapacity <= destinationCount) {
         return;
     }
-    var0 = &arg0->unknown_0_[var1];
-    var0->dqLocationId_0_ = arg1->dqLocationId_0_;
-    var0->listIndex_1_ = arg1->listIndex_1_;
-    var0->unknown_2_ = arg1->unknown_2_;
-    var0->unknown_3_ = arg1->unknown_3_;
-    var0->pName_4_ = arg1->pName_4_;
-    var0->arrivalPoint_8_ = arg1->arrivalPoint_8_;
-    var0->zoneId_18_ = arg1->zoneId_18_;
-    var0->shipZoneId_1a_ = arg1->shipZoneId_1a_;
-    var0->shipFeatureId_1c_ = arg1->shipFeatureId_1c_;
-    var0->shipX_20_ = arg1->shipX_20_;
-    var0->shipZ_24_ = arg1->shipZ_24_;
-    var0->pNext_28_ = arg1->pNext_28_;
-    arg0->unknown_6_++;
+    addedDestination = &destinationList->pDestinations_0_[destinationCount];
+    addedDestination->dqLocationId_0_ = destination->dqLocationId_0_;
+    addedDestination->listIndex_1_ = destination->listIndex_1_;
+    addedDestination->unknown_2_ = destination->unknown_2_;
+    addedDestination->unknown_3_ = destination->unknown_3_;
+    addedDestination->pName_4_ = destination->pName_4_;
+    addedDestination->arrivalPoint_8_ = destination->arrivalPoint_8_;
+    addedDestination->zoneId_18_ = destination->zoneId_18_;
+    addedDestination->shipZoneId_1a_ = destination->shipZoneId_1a_;
+    addedDestination->shipFeatureId_1c_ = destination->shipFeatureId_1c_;
+    addedDestination->shipX_20_ = destination->shipX_20_;
+    addedDestination->shipZ_24_ = destination->shipZ_24_;
+    addedDestination->pNext_28_ = destination->pNext_28_;
+    destinationList->destinationCount_6_++;
 }

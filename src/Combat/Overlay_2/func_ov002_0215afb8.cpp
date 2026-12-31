@@ -18,9 +18,9 @@ extern "C" struct TextWindow_0205d0e0 *GetCursorTextWindow_0205d8c4(struct TextW
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char *textWindow);
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2 {
+struct Sprite_0205a254_2 {
     unsigned char unknown_0_[0x15];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254 *spriteList, int spriteId, short x, short y);
 
@@ -54,7 +54,7 @@ struct Struct_ov002_0215afb8 {
 // USA: DrawMenuCursorSprite_ov002_0215afb8
 extern "C" ARM void DrawMenuCursorSprite_ov002_0215afb8(char *menuBytes) {
     Struct_ov002_0215afb8* menu = ((Struct_ov002_0215afb8*)(menuBytes));
-    struct SpriteAnimation_0205a254_2 *sprite;
+    struct Sprite_0205a254_2 *sprite;
 
     if (!(menu->flags_247c_ & 4)) return;
 
@@ -71,9 +71,9 @@ extern "C" ARM void DrawMenuCursorSprite_ov002_0215afb8(char *menuBytes) {
     y += cursorWindow->unknown_be_;
     struct SpriteList_0205a254 *spriteList = menu->pSpriteList_1a6c_;
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
-    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
-        sprite->unknown_15_ |= 8;
+        sprite->flags_15_ |= 8;
     }
     ((OBJSpriteSet::List*)(((SpriteList_0205a330*)(spriteList))))->UpdateAll(menu->ticks_1ba0_);
     SetSpriteDrawPosition_020e27ec(spriteList, 0, x - 8, y - 2);

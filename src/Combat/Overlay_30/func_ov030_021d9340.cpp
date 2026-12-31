@@ -92,11 +92,11 @@ struct Struct_ov017_02192700_2;
 extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2*, int);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(void* node, int protagonistObjectIndex);
 struct Struct_02061c04_15;
-extern "C" void func_020d9dec(Struct_02061c04_15*, int);
+extern "C" void ResetQuestCancelTask_020d9dec(Struct_02061c04_15*, int);
 struct Struct_020dac40_2;
 extern "C" void ResetRoomSelectTask_020dac68(Struct_020dac40_2*);
 struct Struct_0201bdac_3;
-extern "C" void func_020d9850(Struct_0201bdac_3*);
+extern "C" void ResetEvacOfferTask_020d9850(Struct_0201bdac_3*);
 struct Struct_020d8080;
 extern "C" void ResetTreasureMapTask_020d8080(Struct_020d8080*);
 struct Struct_020dbc5c;
@@ -307,9 +307,9 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     ResetSafePassageTask_ov017_021c2b28(*(void**)(resourcesBase + R(0x3990, (0x3000 + 0xbb0))), 0, 0);
     ResetPartyMemberMessageTask_ov017_021c316c((Struct_ov017_02192700_2*)(*(void**)(resourcesBase + R(0x3994, (0x3000 + 0xbb4)))), 0);
     ResetBattleRecordsTask_ov017_021a967c(*(void**)(resourcesBase + R(0x3964, (0x3000 + 0xb84))), 0);
-    func_020d9dec((Struct_02061c04_15*)(*(void**)(resourcesBase + R(0x399c, (0x3000 + 0xbbc)))), 1);
+    ResetQuestCancelTask_020d9dec((Struct_02061c04_15*)(*(void**)(resourcesBase + R(0x399c, (0x3000 + 0xbbc)))), 1);
     ResetRoomSelectTask_020dac68((Struct_020dac40_2*)(*(void**)(resourcesBase + R(0x39a4, (0x3000 + 0xbc4)))));
-    func_020d9850((Struct_0201bdac_3*)(*(void**)(resourcesBase + R(0x3998, (0x3000 + 0xbb8)))));
+    ResetEvacOfferTask_020d9850((Struct_0201bdac_3*)(*(void**)(resourcesBase + R(0x3998, (0x3000 + 0xbb8)))));
     ResetTreasureMapTask_020d8080((Struct_020d8080*)(*(void**)(resourcesBase + R(0x3984, (0x3000 + 0xba4)))));
 
     for (int var17 = 0; var17 < 3; var17++) {

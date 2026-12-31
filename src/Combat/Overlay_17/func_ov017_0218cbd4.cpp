@@ -73,7 +73,7 @@ extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void UpdateFieldItemSpots_0208ec78(void*);
 extern "C" void func_0208f4e4(unsigned char*);
 extern "C" void* func_0208a9b4();
-extern "C" void func_0208b088(Struct_0208b088*);
+extern "C" void UpdateWalkingEffects_0208b088(Struct_0208b088*);
 extern "C" void UpdateNPCs_0203dd20(Struct_0203dd20_2*);
 extern "C" void func_ov017_0218d06c(GameResources*);
 extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
@@ -163,7 +163,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
             UpdateFieldItemSpots_0208ec78(GetFieldItemSpotMarkers_0208e9e8());
             func_0208f4e4((unsigned char*)zone->unk_2664);
         }
-        if (!((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) func_0208b088((Struct_0208b088*)func_0208a9b4());
+        if (!((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) UpdateWalkingEffects_0208b088((Struct_0208b088*)func_0208a9b4());
         UpdateNPCs_0203dd20(npcManager);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         func_ov017_0218d06c(gameResources);

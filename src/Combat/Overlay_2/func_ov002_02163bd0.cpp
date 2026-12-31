@@ -36,12 +36,12 @@ extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
-extern "C" int func_020dcc20(int arg0, int arg1);
+extern "C" int IsPartyMemberCountEqual_020dcc20(int memberCount, int isNPCCompanionExcluded);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int IsInParty_02086ef0(struct Party_02048150 *party, int objectIndex);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
 extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
-extern "C" int func_020dcbbc(unsigned char *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int IsAnyPartyMemberReachable_020dcbbc(unsigned char *memberList, int memberCount, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
@@ -116,7 +116,7 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
         } else {
             *(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xae9, 0xc21)) = 4;
         }
-        if (!func_020dcc20(*(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb31, 0xc6d)), 1)) {
+        if (!IsPartyMemberCountEqual_020dcc20(*(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb31, 0xc6d)), 1)) {
             *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xb6, 0x1b00 + 0xee))        = -1;
             *(signed char *) (menu + 0x1000 + REGIONAL_OFFSET(0xae9, 0xc21)) = -1;
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
             if (IsTextWindowTouched_0205df38(L(menu), Enum_ov002_02163bd0_13)) isItemWindowTouched = 1;
         }
         if (*(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb88, 0xcc4)) != 0 ||
-            func_020dcbbc((unsigned char *) (menu + REGIONAL_OFFSET(0x32c + 0x1800, 0x68 + 0x1c00)),
+            IsAnyPartyMemberReachable_020dcbbc((unsigned char *) (menu + REGIONAL_OFFSET(0x32c + 0x1800, 0x68 + 0x1c00)),
                                                   *(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb31, 0xc6d)), 0, 0, 0))
         {
             *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa94, 0xbcc)) = 1;

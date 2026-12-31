@@ -26,29 +26,29 @@ struct Struct_ov000_0216733c_2 {
     struct Struct_ov000_0216733c texturePaletteStateCurrent_60_;
 };
 
-// USA: func_ov000_0216733c
-extern "C" ARM void func_ov000_0216733c(char* arg0) {
+// USA: AllocateEnemyPaletteSlots_ov000_0216733c
+extern "C" ARM void AllocateEnemyPaletteSlots_ov000_0216733c(char* battleScene) {
     (int)GetGameResources();
-    struct Struct_ov000_0216733c_2* var0 = (struct Struct_ov000_0216733c_2*)(arg0 + REGION_OFFSET_0);
-    var0->texturePaletteStateCurrent_60_ = var0->texturePaletteStateBase_58_;
-    ((TextureArena*)(arg0 + REGION_OFFSET_0))->Restore();
+    struct Struct_ov000_0216733c_2* enemyTextureArena = (struct Struct_ov000_0216733c_2*)(battleScene + REGION_OFFSET_0);
+    enemyTextureArena->texturePaletteStateCurrent_60_ = enemyTextureArena->texturePaletteStateBase_58_;
+    ((TextureArena*)(battleScene + REGION_OFFSET_0))->Restore();
 
-    unsigned char var1 = *(unsigned char*)(*(char**)(arg0 + REGION_OFFSET_1) + 0x8000 + 0x1b0);
-    int var2 = var1;
-    int var3;
-    if (var2 > 5) {
-        var3 = 0x100;
-        *(unsigned char*)(arg0 + 0x5000 + REGION_OFFSET_2) = 8;
+    unsigned char encounterEnemyCount = *(unsigned char*)(*(char**)(battleScene + REGION_OFFSET_1) + 0x8000 + 0x1b0);
+    int enemyCount = encounterEnemyCount;
+    int slotSize;
+    if (enemyCount > 5) {
+        slotSize = 0x100;
+        *(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_2) = 8;
     } else {
-        *(unsigned char*)(arg0 + 0x5000 + REGION_OFFSET_2) = 5;
-        var3 = 0x190;
+        *(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_2) = 5;
+        slotSize = 0x190;
     }
 
-    int var4;
-    for (var4 = 0; var4 < *(unsigned char*)(arg0 + 0x5000 + REGION_OFFSET_2); var4++) {
-        *(int*)(arg0 + var4 * 4 + 0x5000 + REGION_OFFSET_3) = ((int)FrameAllocateTexturePaletteVRAM(var3, 0, 0));
+    int i;
+    for (i = 0; i < *(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_2); i++) {
+        *(int*)(battleScene + i * 4 + 0x5000 + REGION_OFFSET_3) = ((int)FrameAllocateTexturePaletteVRAM(slotSize, 0, 0));
     }
 
-    ((TextureArena*)(arg0 + REGION_OFFSET_0))->Save();
-    *(unsigned char*)(arg0 + 0x5000 + REGION_OFFSET_4) = 0;
+    ((TextureArena*)(battleScene + REGION_OFFSET_0))->Save();
+    *(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_4) = 0;
 }

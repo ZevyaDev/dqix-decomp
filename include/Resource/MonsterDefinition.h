@@ -59,5 +59,5 @@ int ResolveMonsterDataStrings_0206ef48(Struct_0206ef48*, Struct_0206ef40*);
 
 
 extern "C" char* func_0206ef94(Struct_0206ef48*, char*, char*);
-extern "C" void func_0206f01c(Struct_0206ef48*, SafeAllocator*, Struct_0206efd8*, unsigned int);
+extern "C" void LoadMonsterTable_0206f01c(Struct_0206ef48*, SafeAllocator*, Struct_0206efd8*, unsigned int);
 extern "C" int GetMonsterDataId_0206ef40(void*);

@@ -33,7 +33,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int CountWeaponTypeMenuRows_ov000_0218155c(void*);
 extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int,int,int,TextWindowManager_0205d81c*);
 extern "C" void ResetCallToArms_02092aa4(CallToArms_02092aa4*, int);
-extern "C" void func_02092a74(SafeAllocator*,SafeAllocator*);
+extern "C" void CreateCallToArmsAllocator_02092a74(SafeAllocator*,SafeAllocator*);
 extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*,int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -113,7 +113,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
             battleUI->windowStackTop_1d68_++;battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]=9;
             battleUI->allocator_1af8_.Reset();
             ResetCallToArms_02092aa4((CallToArms_02092aa4*)&battleUI->callToArms_7c_, (signed char)battleUI->selectedMemberIndex_17c_);
-            func_02092a74(&battleUI->callToArms_7c_,&battleUI->allocator_1af8_);
+            CreateCallToArmsAllocator_02092a74(&battleUI->callToArms_7c_,&battleUI->allocator_1af8_);
             battleUI->callToArmsFlags_b3_|=8;
             break;
         }

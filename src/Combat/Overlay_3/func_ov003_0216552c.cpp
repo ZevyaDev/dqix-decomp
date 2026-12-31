@@ -17,7 +17,7 @@ struct Vector3i;
 extern "C" void GetCameraOrbit_0202e7d4(unsigned char* camera, int* yaw, int* height, int* distance);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 struct Camera_0202e6a8;
-extern "C" void func_0202e784(struct Camera_0202e6a8* arg0, int arg1);
+extern "C" void AddCameraYaw_0202e784(struct Camera_0202e6a8* camera, int yaw);
 struct Struct_0202e6c0;
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
 struct Camera_0202e71c;
@@ -101,7 +101,7 @@ extern "C" ARM void UpdateStopInvitingFriends_ov003_0216552c(Struct_ov003_021655
                 if (camera != NULL) {
                     *(Vector3i*)camera->eye_4_ = *(Vector3i const*)savedEye;
                     *(Vector3i*)camera->target_10_ = *(Vector3i const*)savedTarget;
-                    func_0202e784((struct Camera_0202e6a8*)camera, yaw);
+                    AddCameraYaw_0202e784((struct Camera_0202e6a8*)camera, yaw);
                     SetCameraHeight_0202e6c0((struct Struct_0202e6c0*)camera, height);
                     SetCameraDistance_0202e71c((struct Camera_0202e71c*)camera, distance);
                     camera->orbitAngle_220_ = yaw;

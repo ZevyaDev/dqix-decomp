@@ -118,7 +118,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     func_ov000_02171614((Struct_ov000_02171614*)panel);
     short actionIds[0x11f];
     unsigned char spellIds[0x42];
-    Struct_ov026_021dc8fc_5* actions[0xd5];
+    Struct_ov026_021dc8fc_5* actionDataPointers[0xd5];
     int heldItemIds[8];
     int actionCount = 0;
     memset(actionIds, -1, sizeof(actionIds));
@@ -163,18 +163,18 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
         if (spellEntry && spellEntry->actionId_2_) actionIds[actionCount++] = spellEntry->actionId_2_;
     }
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
-    for (int i = 0; i < actionCount; ++i) actions[i] = FindActionData_02079e2c((char*)actionTables, actionIds[i]);
+    for (int i = 0; i < actionCount; ++i) actionDataPointers[i] = FindActionData_02079e2c((char*)actionTables, actionIds[i]);
     int spellIndex = 0;
     int actionIndex;
     int abilityIndex = 0;
     for (actionIndex = 0; actionIndex < actionCount; ++actionIndex) {
-        Struct_ov026_021dc8fc_5* action = actions[actionIndex];
-        if (action && (action->usableContexts_9_2_ & 2)) {
-            if (action->actionType_19_4_ == 2) {
-                func_ov000_02171640((Struct_ov000_02171640*)panel, spellIndex, (int)action);
+        Struct_ov026_021dc8fc_5* actionData = actionDataPointers[actionIndex];
+        if (actionData && (actionData->usableContexts_9_2_ & 2)) {
+            if (actionData->actionType_19_4_ == 2) {
+                func_ov000_02171640((Struct_ov000_02171640*)panel, spellIndex, (int)actionData);
                 ++spellIndex;
-            } else if (action->actionType_19_4_ == 1) {
-                SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)panel, abilityIndex, (int)action);
+            } else if (actionData->actionType_19_4_ == 1) {
+                SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)panel, abilityIndex, (int)actionData);
                 ++abilityIndex;
             }
         }

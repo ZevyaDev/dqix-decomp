@@ -5,14 +5,14 @@ struct Struct_02042c68_2 {
     int waitTimers_186c_[4];
 };
 
-// USA: func_02045824
-extern "C" ARM void func_02045824(struct Struct_02042c68_2* arg0, int arg1, int arg2) {
-    int var0;
-    if (arg2 == -1) {
-        for (var0 = 0; var0 < 4; var0++) {
-            arg0->waitTimers_186c_[var0] = arg1;
+// USA: SetMessageWaitTimer_02045824
+extern "C" ARM void SetMessageWaitTimer_02045824(struct Struct_02042c68_2* window, int waitTime, int timerIndex) {
+    int i;
+    if (timerIndex == -1) {
+        for (i = 0; i < 4; i++) {
+            window->waitTimers_186c_[i] = waitTime;
         }
     } else {
-        arg0->waitTimers_186c_[arg2] = arg1;
+        window->waitTimers_186c_[timerIndex] = waitTime;
     }
 }

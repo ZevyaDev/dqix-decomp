@@ -20,100 +20,100 @@ extern char gCenterTextTag_020f00b6[];
 extern char gLineHeightTag_020f00bc[];
 extern char data_020f00c3[];
 
-// USA: func_020449a4
-extern "C" ARM const char* func_020449a4(Struct_020449a4* arg0, const char* arg1) {
-    int var0 = 1;
-    while (var0) {
-        if (StringStartsWithIgnoreCase_020d85dc(arg1, gMessageWindowRectTag_020f00a9)) {
-            int var1;
-            int var2;
-            int var3;
-            int var4;
-            int var5;
-            int var6;
-            var3 = 6;
-            var4 = var3;
-            var2 = 0;
-            while (arg1[var4] != '>') {
-                if (!arg1[var4]) return arg1 + var4;
-                var4++;
+// USA: ApplyTextStartTags_020449a4
+extern "C" ARM const char* ApplyTextStartTags_020449a4(Struct_020449a4* window, const char* text) {
+    int isTagFound = 1;
+    while (isTagFound) {
+        if (StringStartsWithIgnoreCase_020d85dc(text, gMessageWindowRectTag_020f00a9)) {
+            int width;
+            int isRectIncomplete;
+            int rectOffset;
+            int rectTagEnd;
+            int x;
+            int y;
+            rectOffset = 6;
+            rectTagEnd = rectOffset;
+            isRectIncomplete = 0;
+            while (text[rectTagEnd] != '>') {
+                if (!text[rectTagEnd]) return text + rectTagEnd;
+                rectTagEnd++;
             }
-            var5 = ParseDecimal_02005a94(arg1 + 6);
-            while (arg1[var3] != ',') {
-                if (arg1[var3] == '>') {
-                    arg1 += var3 + 1;
-                    var2 = 1;
+            x = ParseDecimal_02005a94(text + 6);
+            while (text[rectOffset] != ',') {
+                if (text[rectOffset] == '>') {
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var3++;
+                rectOffset++;
             }
-            if (var2) return arg1;
-            var3++;
-            var6 = ParseDecimal_02005a94(arg1 + var3);
-            while (arg1[var3] != ',') {
-                if (arg1[var3] == '>') {
-                    arg1 += var3 + 1;
-                    var2 = 1;
+            if (isRectIncomplete) return text;
+            rectOffset++;
+            y = ParseDecimal_02005a94(text + rectOffset);
+            while (text[rectOffset] != ',') {
+                if (text[rectOffset] == '>') {
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var3++;
+                rectOffset++;
             }
-            if (var2) return arg1;
-            var3++;
-            var1 = ParseDecimal_02005a94(arg1 + var3);
-            while (arg1[var3] != ',') {
-                if (arg1[var3] == '>') {
-                    arg1 += var3 + 1;
-                    var2 = 1;
+            if (isRectIncomplete) return text;
+            rectOffset++;
+            width = ParseDecimal_02005a94(text + rectOffset);
+            while (text[rectOffset] != ',') {
+                if (text[rectOffset] == '>') {
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var3++;
+                rectOffset++;
             }
-            if (var2) return arg1;
-            int var7 = ParseDecimal_02005a94(arg1 + (var3 + 1));
-            if (var5 < 0) var5 = 0;
-            if (var5 > 256) var5 = 256;
-            if (var6 < 0) var6 = 0;
-            if (var6 > 192) var6 = 192;
-            if (var1 < 0) var1 = 256 - var5;
-            if (var1 > 256) var1 = 256 - var5;
-            if (var7 < 0) var7 = 192 - var6;
-            if (var7 > 192) var7 = 192 - var6;
-            SetMessageWindowRect_02042b98(arg0, var5, var6, var1, var7);
-            arg1 += var4 + 1;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00b0)) {
-            arg0->isFrameVisible_19b1_ = 0;
-            arg1 += 5;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, gCenterTextTag_020f00b6)) {
-            arg0->isTextCentered_19b8_ = 1;
-            arg1 += 5;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, gLineHeightTag_020f00bc)) {
-            int var8 = 6;
-            int var9 = var8;
-            while (arg1[var9] != '>') {
-                if (!arg1[var9]) return arg1 + var9;
-                var9++;
+            if (isRectIncomplete) return text;
+            int height = ParseDecimal_02005a94(text + (rectOffset + 1));
+            if (x < 0) x = 0;
+            if (x > 256) x = 256;
+            if (y < 0) y = 0;
+            if (y > 192) y = 192;
+            if (width < 0) width = 256 - x;
+            if (width > 256) width = 256 - x;
+            if (height < 0) height = 192 - y;
+            if (height > 192) height = 192 - y;
+            SetMessageWindowRect_02042b98(window, x, y, width, height);
+            text += rectTagEnd + 1;
+        } else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f00b0)) {
+            window->isFrameVisible_19b1_ = 0;
+            text += 5;
+        } else if (StringStartsWithIgnoreCase_020d85dc(text, gCenterTextTag_020f00b6)) {
+            window->isTextCentered_19b8_ = 1;
+            text += 5;
+        } else if (StringStartsWithIgnoreCase_020d85dc(text, gLineHeightTag_020f00bc)) {
+            int glyphSizeOffset = 6;
+            int glyphSizeTagEnd = glyphSizeOffset;
+            while (text[glyphSizeTagEnd] != '>') {
+                if (!text[glyphSizeTagEnd]) return text + glyphSizeTagEnd;
+                glyphSizeTagEnd++;
             }
-            int var10 = ParseDecimal_02005a94(arg1 + 6);
-            if (var10 <= 0) var10 = 12;
-            while (arg1[var8] != ',') {
-                if (arg1[var8] == '>') {
-                    arg1 += var8 + 1;
+            int characterWidth = ParseDecimal_02005a94(text + 6);
+            if (characterWidth <= 0) characterWidth = 12;
+            while (text[glyphSizeOffset] != ',') {
+                if (text[glyphSizeOffset] == '>') {
+                    text += glyphSizeOffset + 1;
                     break;
                 }
-                var8++;
+                glyphSizeOffset++;
             }
-            int var11 = ParseDecimal_02005a94(arg1 + (var8 + 1));
-            if (var11 <= 0) var11 = 16;
-            arg0->characterWidth_1860_ = var10;
-            arg0->lineHeight_1864_ = var11;
-            arg1 += var9 + 1;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00c3)) {
-            arg0->unknown_19bb_ = 0;
-            arg1 += 6;
+            int lineHeight = ParseDecimal_02005a94(text + (glyphSizeOffset + 1));
+            if (lineHeight <= 0) lineHeight = 16;
+            window->characterWidth_1860_ = characterWidth;
+            window->lineHeight_1864_ = lineHeight;
+            text += glyphSizeTagEnd + 1;
+        } else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f00c3)) {
+            window->unknown_19bb_ = 0;
+            text += 6;
         } else {
-            var0 = 0;
+            isTagFound = 0;
         }
     }
-    return arg1;
+    return text;
 }

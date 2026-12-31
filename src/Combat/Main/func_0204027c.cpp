@@ -18,7 +18,7 @@ struct Struct_0204027c {
 struct NPCSpriteCache_0204027c_2;
 extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
 extern "C" void LoadNPCSpriteData_0203fce0(void* spriteData, char* spriteName, int allocator);
-extern "C" void func_0203fd5c(void* arg0, void* arg1, int arg2, void* arg3);
+extern "C" void ParseNPCSpriteFile_0203fd5c(void* spriteData, void* fileName, int allocator, void* fileData);
 
 // USA: AcquireNPCSpriteSlot_0204027c
 extern "C" ARM int AcquireNPCSpriteSlot_0204027c(struct Struct_0204027c* spriteCache, const char* name, int allocator, void* fileData) {
@@ -47,7 +47,7 @@ extern "C" ARM int AcquireNPCSpriteSlot_0204027c(struct Struct_0204027c* spriteC
         return -1;
     }
     if (fileData != NULL) {
-        func_0203fd5c((char*)&spriteCache->pSlots_8_[slotIndex] + 0x10, (void*)name, allocator, fileData);
+        ParseNPCSpriteFile_0203fd5c((char*)&spriteCache->pSlots_8_[slotIndex] + 0x10, (void*)name, allocator, fileData);
     } else {
         LoadNPCSpriteData_0203fce0((char*)&spriteCache->pSlots_8_[slotIndex] + 0x10, (char*)name, allocator);
     }

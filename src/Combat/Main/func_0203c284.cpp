@@ -50,14 +50,14 @@ struct Struct_0203c1c8 {
 extern Struct_0203bdf4* gSpriteTextManager_02105244;
 extern "C" int func_020d2ff0(const char* string);
 
-extern "C" ARM int func_0203c284(const Struct_0203c1c8* arg0) {
+extern "C" ARM int GetSpriteTextWidth_0203c284(const Struct_0203c1c8* spriteText) {
     Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
     if (var0 == NULL) return 0;
     Struct_0203bdf4_2* var1;
     int var2 = 0;
     var1 = var0->slots_4_;
     for (int var3 = 0; var3 < 10; ++var3) {
-        short var4 = arg0->unknown_0_[var3];
+        short var4 = spriteText->unknown_0_[var3];
         if (var4 >= 0) ++var2;
         int var5 = func_020d2ff0(var1[var4].unknown_4_);
         switch (var5) {
@@ -66,7 +66,7 @@ extern "C" ARM int func_0203c284(const Struct_0203c1c8* arg0) {
             case 6: ++var3; var2 += 2; break;
         }
     }
-    return var2 * arg0->unknown_20_;
+    return var2 * spriteText->unknown_20_;
 }
 #else
 
@@ -78,15 +78,15 @@ struct Struct_0203c284 {
     char unknown_22_[6];
 };
 
-// USA: func_0203c284
-extern "C" ARM unsigned char func_0203c284(char* arg0) {
-    char* var6 = (char*)gSpriteTextManager_02105244;
-    if (var6 == NULL) return 0;
+// USA: GetSpriteTextWidth_0203c284
+extern "C" ARM unsigned char GetSpriteTextWidth_0203c284(char* spriteText) {
+    char* spriteTextManager = (char*)gSpriteTextManager_02105244;
+    if (spriteTextManager == NULL) return 0;
     {
-        struct Struct_0203c284* var7 = (struct Struct_0203c284*)(var6 + 4);
-        short var8 = *(short*)(arg0 + 0x14);
-        if (var8 < 0) return 0;
-        return var7[var8].textWidth_21_;
+        struct Struct_0203c284* slots = (struct Struct_0203c284*)(spriteTextManager + 4);
+        short slotIndex = *(short*)(spriteText + 0x14);
+        if (slotIndex < 0) return 0;
+        return slots[slotIndex].textWidth_21_;
     }
 }
 

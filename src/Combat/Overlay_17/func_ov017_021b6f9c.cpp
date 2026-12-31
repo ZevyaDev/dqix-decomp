@@ -39,7 +39,7 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 struct Struct_020a3578;
-extern "C" void func_020a3578(Struct_020a3578* arg0);
+extern "C" void ResetBattleSetup_020a3578(Struct_020a3578* battleSetup);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -79,7 +79,7 @@ extern "C" ARM void TearDownBattle_ov017_021b6f9c(char* battleManager) {
     QueuePartyBattleIdPackets_ov017_021c3f70(0);
 
     allocator->ResetAllocatorPointer();
-    func_020a3578((Struct_020a3578*)(battleManager + 0x1c));
+    ResetBattleSetup_020a3578((Struct_020a3578*)(battleManager + 0x1c));
 
     *(int*)(battleManager + 0x6ac) = 0;
     *(int*)(battleManager + 0x6b0) = 0;

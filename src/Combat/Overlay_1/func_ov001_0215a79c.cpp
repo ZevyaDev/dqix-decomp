@@ -7,17 +7,17 @@ extern struct Struct_ov001_021658b8 data_ov001_021658b8;
 extern int data_ov001_021659a8[0xe9];
 extern int gEventScriptSoundHandles_ov001_02165958[0x10];
 
-// USA: func_ov001_0215a79c
-extern "C" ARM void func_ov001_0215a79c(void) {
+// USA: ClearEventScriptState_ov001_0215a79c
+extern "C" ARM void ClearEventScriptState_ov001_0215a79c(void) {
     data_ov001_021658b8.unknown_e8_ = 0;
     data_ov001_021658b8.unknown_ec_ = 0;
     data_ov001_021658b8.unknown_e0_ = 0;
-    for (int var0 = 0; var0 < 0xe9; var0++) {
-        data_ov001_021659a8[var0] = 0;
+    for (int i = 0; i < 0xe9; i++) {
+        data_ov001_021659a8[i] = 0;
     }
     data_ov001_021658b8.isPlayingCameraCommands_e4_ = 0;
-    for (int var1 = 0; var1 < 0x10; var1++) {
-        ClearSoundHandle_020bc078(&gEventScriptSoundHandles_ov001_02165958[var1]);
+    for (int i = 0; i < 0x10; i++) {
+        ClearSoundHandle_020bc078(&gEventScriptSoundHandles_ov001_02165958[i]);
     }
     data_ov001_021658b8.pSaveProgress_4b4_ = 0;
     data_ov001_021658b8.pScratchBuffer_4b8_ = 0;

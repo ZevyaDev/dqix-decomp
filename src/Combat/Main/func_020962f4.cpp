@@ -8,7 +8,7 @@
 
 struct FlagManager_0205faf4_3;
 struct Struct_020962f4 {
-    unsigned int unknown_0_0_ : 9;
+    unsigned int questId_0_0_ : 9;
     unsigned int unknown_1_1_ : 23;
     unsigned int unknown_4_[3];
 };
@@ -16,29 +16,29 @@ struct Struct_020962f4_2 { unsigned char acceptedQuestCount_0_; char unknown_1_[
 extern "C" FlagManager_0205faf4_3* func_0205ec34();
 extern "C" void SetQuestState_0206e164(FlagManager_0205faf4_3*, int, int);
 
-// USA: func_020962f4
-extern "C" ARM int func_020962f4(Struct_020962f4_2* arg0, Struct_020962f4 arg1) {
-    Struct_020962f4 var0[8];
-    if (arg0->acceptedQuestCount_0_ >= 8) return 0;
-    if (!arg0->acceptedQuestCount_0_) memcpy(arg0->acceptedQuests_4_, &arg1, 16);
+// USA: AddAcceptedQuest_020962f4
+extern "C" ARM int AddAcceptedQuest_020962f4(Struct_020962f4_2* questManager, Struct_020962f4 acceptedQuest) {
+    Struct_020962f4 acceptedQuestsCopy[8];
+    if (questManager->acceptedQuestCount_0_ >= 8) return 0;
+    if (!questManager->acceptedQuestCount_0_) memcpy(questManager->acceptedQuests_4_, &acceptedQuest, 16);
     else {
-        memcpy(var0, arg0->acceptedQuests_4_, 128);
-        unsigned char var1 = 0;
-        unsigned char var2 = arg0->acceptedQuestCount_0_ - 1;
-        while (var2 - var1 > 1) {
-            unsigned char var3 = (var2 + var1) / 2;
-            if (arg1.unknown_0_0_ == arg0->acceptedQuests_4_[var3].unknown_0_0_) return 0;
-            if (arg0->acceptedQuests_4_[var3].unknown_0_0_ < arg1.unknown_0_0_) var1 = var3;
-            else if (arg0->acceptedQuests_4_[var3].unknown_0_0_ > arg1.unknown_0_0_) var2 = var3;
+        memcpy(acceptedQuestsCopy, questManager->acceptedQuests_4_, 128);
+        unsigned char insertIndex = 0;
+        unsigned char high = questManager->acceptedQuestCount_0_ - 1;
+        while (high - insertIndex > 1) {
+            unsigned char mid = (high + insertIndex) / 2;
+            if (acceptedQuest.questId_0_0_ == questManager->acceptedQuests_4_[mid].questId_0_0_) return 0;
+            if (questManager->acceptedQuests_4_[mid].questId_0_0_ < acceptedQuest.questId_0_0_) insertIndex = mid;
+            else if (questManager->acceptedQuests_4_[mid].questId_0_0_ > acceptedQuest.questId_0_0_) high = mid;
         }
-        if (arg0->acceptedQuests_4_[var1].unknown_0_0_ <= arg1.unknown_0_0_) {
-            if (arg0->acceptedQuests_4_[var2].unknown_0_0_ < arg1.unknown_0_0_) var1 = var2 + 1;
-            else var1 = var2;
+        if (questManager->acceptedQuests_4_[insertIndex].questId_0_0_ <= acceptedQuest.questId_0_0_) {
+            if (questManager->acceptedQuests_4_[high].questId_0_0_ < acceptedQuest.questId_0_0_) insertIndex = high + 1;
+            else insertIndex = high;
         }
-        if (var1 < arg0->acceptedQuestCount_0_) memcpy(&arg0->acceptedQuests_4_[var1 + 1], &var0[var1], (arg0->acceptedQuestCount_0_ - var1) * 16);
-        memcpy(&arg0->acceptedQuests_4_[var1], &arg1, 16);
+        if (insertIndex < questManager->acceptedQuestCount_0_) memcpy(&questManager->acceptedQuests_4_[insertIndex + 1], &acceptedQuestsCopy[insertIndex], (questManager->acceptedQuestCount_0_ - insertIndex) * 16);
+        memcpy(&questManager->acceptedQuests_4_[insertIndex], &acceptedQuest, 16);
     }
-    SetQuestState_0206e164(func_0205ec34(), arg1.unknown_0_0_, 2);
-    ++arg0->acceptedQuestCount_0_;
+    SetQuestState_0206e164(func_0205ec34(), acceptedQuest.questId_0_0_, 2);
+    ++questManager->acceptedQuestCount_0_;
     return 1;
 }

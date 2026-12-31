@@ -18,21 +18,21 @@ struct Struct_020976e0_2 {
     struct Struct_02097720* pItems_8_;
 };
 
-// USA: func_02097720
-extern "C" ARM struct Struct_02097720* func_02097720(struct Struct_020976e0_2* arg0, int arg1) {
-    unsigned short var0 = arg0->itemCount_4_0_;
-    struct Struct_02097720* var1 = arg0->pItems_8_;
-    short var2 = 0x7fff;
-    struct Struct_02097720* var3 = 0;
-    unsigned short var4;
-    for (var4 = 0; var4 < var0; var4++) {
-        struct Struct_02097720* var5 = &var1[var4];
-        if (!var5->isOmitted_13_2_ && var5->isIncluded_13_0_) {
-            if (var5->nameSortOrder_e_ > arg1 && var2 > var5->nameSortOrder_e_) {
-                var2 = var5->nameSortOrder_e_;
-                var3 = var5;
+// USA: FindNextMonsterListItemByNameOrder_02097720
+extern "C" ARM struct Struct_02097720* FindNextMonsterListItemByNameOrder_02097720(struct Struct_020976e0_2* monsterList, int previousNameSortOrder) {
+    unsigned short itemCount = monsterList->itemCount_4_0_;
+    struct Struct_02097720* items = monsterList->pItems_8_;
+    short nextNameSortOrder = 0x7fff;
+    struct Struct_02097720* nextItem = 0;
+    unsigned short i;
+    for (i = 0; i < itemCount; i++) {
+        struct Struct_02097720* item = &items[i];
+        if (!item->isOmitted_13_2_ && item->isIncluded_13_0_) {
+            if (item->nameSortOrder_e_ > previousNameSortOrder && nextNameSortOrder > item->nameSortOrder_e_) {
+                nextNameSortOrder = item->nameSortOrder_e_;
+                nextItem = item;
             }
         }
     }
-    return var3;
+    return nextItem;
 }

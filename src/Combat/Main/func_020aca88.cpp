@@ -39,8 +39,8 @@ extern "C" void GetZone3D_02012fe4();
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void ResumeMovementUpdate_02033fdc(struct Struct_02033fdc* object);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
-extern "C" void func_020adfa8(struct Struct_020aca88* arg0);
-extern "C" void func_020da1ac(void* arg0);
+extern "C" void PlaceStarflightCarsInLine_020adfa8(struct Struct_020aca88* starflight);
+extern "C" void ResetVehicleEffects_020da1ac(void* vehicleEffects);
 
 extern const char data_020f1c08[];
 extern const char data_020f1c20[];
@@ -176,11 +176,11 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         starflightPart->EnableFlag(0x180);
         SetGameObjectByIndex_0200fd38(gameState, 0xcd, (GameObject*)starflightPart);
 
-        func_020adfa8(starflight);
+        PlaceStarflightCarsInLine_020adfa8(starflight);
         SafeAllocator* effectAllocator = (SafeAllocator*)allocator->Allocate(0x14);
         effectAllocator->ResetAllocatorPointer();
         effectAllocator->CreateTypeA(allocator->Allocate(0x3c00), 0x3c00);
-        func_020da1ac(&data_ov017_021d82fc);
+        ResetVehicleEffects_020da1ac(&data_ov017_021d82fc);
         data_ov017_021d82fc.pAllocator_0_ = effectAllocator;
         data_ov017_021d82fc.pTextureArena_4_ = textureArena;
     }

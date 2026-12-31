@@ -23,8 +23,8 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c 
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" int func_ov002_02154f4c(unsigned char *arg0);
-extern "C" int func_020dcc20(int arg0, int arg1);
-extern "C" int func_020dcbbc(unsigned char *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int IsPartyMemberCountEqual_020dcc20(int memberCount, int isNPCCompanionExcluded);
+extern "C" int IsAnyPartyMemberReachable_020dcbbc(unsigned char *memberList, int memberCount, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
@@ -74,14 +74,14 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             memberCount   = *(unsigned char *) (menu + 0x1b37);
             memberList = (unsigned char *) (menu + 0x32 + 0x1b00);
         }
-        if (targetScope != 7 && !func_020dcc20(memberCount, 0)) {
+        if (targetScope != 7 && !IsPartyMemberCountEqual_020dcc20(memberCount, 0)) {
             *(short *) (menu + 0x1ab4) = -1;
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             return;
         }
         int isBenediction = 0;
         if (*(short *) (menu + 0x1aee) == 0xd1) isBenediction = 1;
-        if (*(unsigned char *) (menu + 0x1b88) != 0 || func_020dcbbc(memberList, memberCount, 1, 1, isBenediction)) {
+        if (*(unsigned char *) (menu + 0x1b88) != 0 || IsAnyPartyMemberReachable_020dcbbc(memberList, memberCount, 1, 1, isBenediction)) {
             *(int *) (menu + 0x1a94) = 1;
             RebuildMenuWindowText_ov002_0215b9a4(menu, *(int *) (menu + 0x1a80) & 0xff, 0);
         }
@@ -208,14 +208,14 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             memberCount   = *(unsigned char *) (menu + 0x1000 + 0xc73);
             memberList = (unsigned char *) (menu + 0x6e + 0x1c00);
         }
-        if (targetScope != 7 && !func_020dcc20(memberCount, 0)) {
+        if (targetScope != 7 && !IsPartyMemberCountEqual_020dcc20(memberCount, 0)) {
             *(short *) (menu + 0x1b00 + 0xec) = -1;
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             return;
         }
         int isBenediction = 0;
         if (*(short *) (menu + 0x1c00 + 0x26) == 0xd1) isBenediction = 1;
-        if (*(unsigned char *) (menu + 0x1000 + 0xcc4) != 0 || func_020dcbbc(memberList, memberCount, 1, 1, isBenediction)) {
+        if (*(unsigned char *) (menu + 0x1000 + 0xcc4) != 0 || IsAnyPartyMemberReachable_020dcbbc(memberList, memberCount, 1, 1, isBenediction)) {
             *(int *) (menu + 0x1000 + 0xbcc) = 1;
             RebuildMenuWindowText_ov002_0215b9a4(menu, *(int *) (menu + 0x1000 + 0xbb8) & 0xff, 0);
         }

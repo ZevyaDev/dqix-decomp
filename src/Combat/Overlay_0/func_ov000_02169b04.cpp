@@ -9,12 +9,12 @@ struct Struct_ov000_02169b04 {
     struct Struct_ov000_02169b04_2* pCommands_8_;
 };
 
-// USA: func_ov000_02169b04
-extern "C" ARM struct Struct_ov000_02169b04_2* func_ov000_02169b04(struct Struct_ov000_02169b04* arg0, int arg1) {
-    struct Struct_ov000_02169b04_2* var0 = arg0->pCommands_8_;
-    while (var0) {
-        if (var0->unknown_0_ == arg1) return var0;
-        var0 = var0->unknown_4_;
+// USA: FindBACTCommand_ov000_02169b04
+extern "C" ARM struct Struct_ov000_02169b04_2* FindBACTCommand_ov000_02169b04(struct Struct_ov000_02169b04* bactEntry, int opcode) {
+    struct Struct_ov000_02169b04_2* command = bactEntry->pCommands_8_;
+    while (command) {
+        if (command->unknown_0_ == opcode) return command;
+        command = command->unknown_4_;
     }
     return NULL;
 }

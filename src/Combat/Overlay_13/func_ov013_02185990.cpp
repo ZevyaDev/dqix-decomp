@@ -27,7 +27,7 @@ struct Struct_0205c77c;
 extern "C" void func_0205c77c(struct Struct_0205c77c* arg0, int arg1);
 
 extern "C" void OpenChoiceList_0205cd28(unsigned char* choiceList);
-extern "C" void func_0205cd94(unsigned char* arg0);
+extern "C" void ExpandChoiceListFrame_0205cd94(unsigned char* choiceList);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -73,7 +73,7 @@ extern "C" ARM void OpenSkillPointAllocationChoiceList_ov013_02185990(unsigned c
     func_0205c77c((struct Struct_0205c77c*)(var0 + LOW_REGION(0x3d4, 0x4)), 1);
 
     OpenChoiceList_0205cd28(var0 + LOW_REGION(0x3d0, 0));
-    func_0205cd94(var0 + LOW_REGION(0x3d0, 0));
+    ExpandChoiceListFrame_0205cd94(var0 + LOW_REGION(0x3d0, 0));
 
     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
 

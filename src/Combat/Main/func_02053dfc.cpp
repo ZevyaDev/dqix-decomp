@@ -14,11 +14,11 @@ struct Struct_02053dfc {
     struct Struct_02053dfc_2* pBattleCommand_19c_;
 };
 
-// USA: func_02053dfc
-extern "C" ARM int func_02053dfc(struct Struct_02053dfc* arg0) {
-    struct Struct_02053dfc_2* var0 = arg0->pBattleCommand_19c_;
-    if (var0 != 0) {
-        return var0->aliveTurnCount_8_;
+// USA: GetAliveTurnCount_02053dfc
+extern "C" ARM int GetAliveTurnCount_02053dfc(struct Struct_02053dfc* partyMember) {
+    struct Struct_02053dfc_2* battleCommand = partyMember->pBattleCommand_19c_;
+    if (battleCommand != 0) {
+        return battleCommand->aliveTurnCount_8_;
     }
     return 0;
 }

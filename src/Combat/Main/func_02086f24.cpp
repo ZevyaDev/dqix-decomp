@@ -152,7 +152,7 @@ extern "C" int LoadItemDataById_020def44(int item, int fileData, int fileSize, s
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6* table, SafeAllocator* allocator, Struct_02013fb4* scriptData, int scriptSize);
-extern "C" int func_0209ab20(Struct_02086f24_7* arg0, int arg1, int arg2, unsigned char* arg3);
+extern "C" int CollectSpellIdsForVocationAndLevel_0209ab20(Struct_02086f24_7* table, int vocation, int level, unsigned char* spellIds);
 extern "C" int AddPattyMember_02086778(Struct_02086f24_4* party, PattyMember_0201099c_20* pattyMember, unsigned char arg2, unsigned char arg3);
 
 extern const char* gItemDataPath_020f2a38;
@@ -287,7 +287,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         if (var18 != NULL) {
             ClearSpellTable_0209a804((int*)&var10);
             BuildSpellTable_0209a8b4(&var10, &var4, (Struct_02013fb4*)var18, var9);
-            int var19 = func_0209ab20((Struct_02086f24_7*)&var10, var12, var0.levels_2_[var12], var7);
+            int var19 = CollectSpellIdsForVocationAndLevel_0209ab20((Struct_02086f24_7*)&var10, var12, var0.levels_2_[var12], var7);
             unsigned char* var20 = var7;
             for (int var21 = 0; var21 < var19; var21++) {
                 int var22 = *var20;

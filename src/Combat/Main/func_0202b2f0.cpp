@@ -44,11 +44,11 @@ extern "C" unsigned short GetOwnConsoleIndex_0202df58();
 extern "C" void* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" int GetLocalWirelessLinkState_0202d6a8();
-extern "C" int func_0202d8e8();
+extern "C" int PickLocalWirelessHostChannel_0202d8e8();
 extern "C" void StartLocalWirelessLinkHosting_0202db64(int, int, int);
 extern "C" void UpdateLocalWirelessHostInfo_0202bc00(LocalWireless_0202b2f0*, int);
 extern "C" void ExchangeLocalWirelessPlayerRecords_0202bf40(LocalWireless_0202b2f0*);
-extern "C" void func_0202c04c(LocalWireless_0202b2f0*);
+extern "C" void UpdateOwnLocalWirelessPlayerRecord_0202c04c(LocalWireless_0202b2f0*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0*);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(LocalWireless_0202b2f0*);
 extern "C" signed char FindConsoleByProtagonistObjectIndex_0202bcbc(LocalWireless_0202b2f0*, int);
@@ -87,7 +87,7 @@ extern "C" ARM void func_0202b2f0(LocalWireless_0202b2f0* arg0) {
     }
     switch (GetLocalWirelessLinkState_0202d6a8()) {
     case 7: {
-        int var7 = func_0202d8e8();
+        int var7 = PickLocalWirelessHostChannel_0202d8e8();
         arg0->unknown_4_++;
         StartLocalWirelessLinkHosting_0202db64(4, arg0->unknown_4_, var7);
         break;
@@ -106,11 +106,11 @@ extern "C" ARM void func_0202b2f0(LocalWireless_0202b2f0* arg0) {
     case 5:
         UpdateLocalWirelessHostInfo_0202bc00(arg0, 1);
         ExchangeLocalWirelessPlayerRecords_0202bf40(arg0);
-        func_0202c04c(arg0);
+        UpdateOwnLocalWirelessPlayerRecord_0202c04c(arg0);
         break;
     case 6:
         ExchangeLocalWirelessPlayerRecords_0202bf40(arg0);
-        func_0202c04c(arg0);
+        UpdateOwnLocalWirelessPlayerRecord_0202c04c(arg0);
         break;
     }
     if (arg0->unknown_fc0_) {

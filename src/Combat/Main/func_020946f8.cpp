@@ -12,22 +12,22 @@ enum {
     Enum_020946f8_768 = 0x300
 };
 
-// USA: func_020946f8
-extern "C" ARM void func_020946f8(Struct_02094654_2* arg0, int arg1, int arg2, int arg3,
-                            int arg4, int arg5, int arg6, int arg7, int arg8,
-                            int arg9, int arg10, int arg11) {
-    if (arg6 == Enum_020946f8_256 || arg6 == Enum_020946f8_768) {
-        if (arg4 == Enum_020946f8_3) {
-            arg0->attributes_0_ = (arg2 & 0xff) | (arg11 << 25) | (arg4 << 10) | (arg5 << 12) | arg7 | ((arg1 & 0x1ff) << 16) | arg6;
+// USA: WriteOAMEntry_020946f8
+extern "C" ARM void WriteOAMEntry_020946f8(Struct_02094654_2* oamEntry, int x, int y, int priority,
+                            int objMode, int isMosaicEnabled, int transformFlags, int oamShapeSize, int is256Color,
+                            int tileIndex, int paletteIndex, int affineIndex) {
+    if (transformFlags == Enum_020946f8_256 || transformFlags == Enum_020946f8_768) {
+        if (objMode == Enum_020946f8_3) {
+            oamEntry->attributes_0_ = (y & 0xff) | (affineIndex << 25) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
         } else {
-            arg0->attributes_0_ = (arg2 & 0xff) | ((arg11 << 25) | (arg8 << 13)) | (arg4 << 10) | (arg5 << 12) | arg7 | ((arg1 & 0x1ff) << 16) | arg6;
+            oamEntry->attributes_0_ = (y & 0xff) | ((affineIndex << 25) | (is256Color << 13)) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
         }
     } else {
-        if (arg4 == Enum_020946f8_3) {
-            arg0->attributes_0_ = (arg2 & 0xff) | (arg4 << 10) | (arg5 << 12) | arg7 | ((arg1 & 0x1ff) << 16) | arg6;
+        if (objMode == Enum_020946f8_3) {
+            oamEntry->attributes_0_ = (y & 0xff) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
         } else {
-            arg0->attributes_0_ = (arg2 & 0xff) | (arg8 << 13) | (arg4 << 10) | (arg5 << 12) | arg7 | ((arg1 & 0x1ff) << 16) | arg6;
+            oamEntry->attributes_0_ = (y & 0xff) | (is256Color << 13) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
         }
     }
-    arg0->tileAttributes_4_ = arg9 | (arg3 << 10) | (arg10 << 12);
+    oamEntry->tileAttributes_4_ = tileIndex | (priority << 10) | (paletteIndex << 12);
 }

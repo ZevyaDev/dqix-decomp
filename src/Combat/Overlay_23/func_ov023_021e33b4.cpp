@@ -138,7 +138,6 @@ extern const char data_ov023_021fdc94[];
 #define data_ov023_021fdca4 data_ov023_021fcf60
 #define data_ov023_021fdcc4 data_ov023_021fcf75
 #define data_ov023_021fdc94 data_ov023_021fcf50
-#define func_ov005_0215ae7c func_ov005_0215c33c
 struct Struct_ov005_02154da8_2;
 extern "C" void func_ov005_02154da8(Struct_ov005_02154da8_2*, int, int);
 extern const char* data_020f2bcc;
@@ -192,7 +191,7 @@ void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
 void InitEquipMenuUITextureArenas_ov005_02153b20(void* equipMenuUI);
 int LoadEquipMenuUI_ov005_0215436c(void* equipMenuUI);
 void BuildEquipMenuDigitGlyphs_ov005_0215a960(void* equipMenuUI);
-void func_ov005_0215ae7c(void* arg0);
+void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(void* equipMenuUI);
 void LoadItemTableByCategories_020dea64(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* categories, int categoryCount);
 void InitMessageGlyphs_020432c4(void* window);
 void ClearMessageParams_02046380(void* window);
@@ -454,7 +453,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
         if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)
         {
             BuildEquipMenuDigitGlyphs_ov005_0215a960(equipMenu->pEquipMenuUI_0_);
-            func_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
+            ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
         }
         func_020c555c((int)data_ov023_021fdc94);
         func_ov023_021e3d3c(equipMenu->layout_d4_, 0x11, 1);

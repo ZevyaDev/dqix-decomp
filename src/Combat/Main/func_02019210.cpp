@@ -5,83 +5,83 @@
 #include "World/Bounds3D.h"
 #include "Graphics/Vector.h"
 
-// USA: func_02019210
-extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
-                                       const Vector3fix* arg2, int arg3) {
-    Vector3fix var0;
-    Vector3fix_Add(arg1, arg2, &var0);
-    Vector3fix_Length(arg2);
+// USA: GetMoveEndStoppedByWalls_02019210
+extern "C" ARM Vector3fix GetMoveEndStoppedByWalls_02019210(Zone3D* zone, const Vector3fix* position,
+                                       const Vector3fix* movement, int sphereRadius) {
+    Vector3fix movedPosition;
+    Vector3fix_Add(position, movement, &movedPosition);
+    Vector3fix_Length(movement);
 
-    BoundingBox_02018fbc var1;
-    if (var0.x < arg1->x) {
-        var1.maxCorner_0_.x = arg1->x;
-        var1.minCorner_c_.x = var0.x;
+    BoundingBox_02018fbc searchBox;
+    if (movedPosition.x < position->x) {
+        searchBox.maxCorner_0_.x = position->x;
+        searchBox.minCorner_c_.x = movedPosition.x;
     } else {
-        var1.maxCorner_0_.x = var0.x;
-        var1.minCorner_c_.x = arg1->x;
+        searchBox.maxCorner_0_.x = movedPosition.x;
+        searchBox.minCorner_c_.x = position->x;
     }
-    if (var0.y < arg1->y) {
-        var1.maxCorner_0_.y = arg1->y;
-        var1.minCorner_c_.y = var0.y;
+    if (movedPosition.y < position->y) {
+        searchBox.maxCorner_0_.y = position->y;
+        searchBox.minCorner_c_.y = movedPosition.y;
     } else {
-        var1.maxCorner_0_.y = var0.y;
-        var1.minCorner_c_.y = arg1->y;
+        searchBox.maxCorner_0_.y = movedPosition.y;
+        searchBox.minCorner_c_.y = position->y;
     }
-    if (var0.z < arg1->z) {
-        var1.maxCorner_0_.z = arg1->z;
-        var1.minCorner_c_.z = var0.z;
+    if (movedPosition.z < position->z) {
+        searchBox.maxCorner_0_.z = position->z;
+        searchBox.minCorner_c_.z = movedPosition.z;
     } else {
-        var1.maxCorner_0_.z = var0.z;
-        var1.minCorner_c_.z = arg1->z;
+        searchBox.maxCorner_0_.z = movedPosition.z;
+        searchBox.minCorner_c_.z = position->z;
     }
 
-    Vector3fix var2 = *arg1;
-    Vector3fix var3;
-    Vector3fix_Add(arg1, arg2, &var3);
-    if (arg3 > 0) {
-        Vector3fix var4;
-        Vector3fix_Normalize(&var3, &var4);
-        Vector3fix var5;
-        Vector3fixMultiplyScalar(&var4, arg3, &var5);
-        Vector3fix_Add(&var3, &var5, &var3);
+    Vector3fix startPosition = *position;
+    Vector3fix endPosition;
+    Vector3fix_Add(position, movement, &endPosition);
+    if (sphereRadius > 0) {
+        Vector3fix endDirection;
+        Vector3fix_Normalize(&endPosition, &endDirection);
+        Vector3fix radiusOffset;
+        Vector3fixMultiplyScalar(&endDirection, sphereRadius, &radiusOffset);
+        Vector3fix_Add(&endPosition, &radiusOffset, &endPosition);
     }
 
-    int var6;
-    if (arg0->isInMainGrottoFloor_23b8_) {
-        var6 = (int)(((float)(arg1->x + 0x4000) / 4096.0f) / 8.0f)
-             + ((int)(((float)(arg1->z + 0x4000) / 4096.0f) / 8.0f) << 4);
+    int grottoTile;
+    if (zone->isInMainGrottoFloor_23b8_) {
+        grottoTile = (int)(((float)(position->x + 0x4000) / 4096.0f) / 8.0f)
+             + ((int)(((float)(position->z + 0x4000) / 4096.0f) / 8.0f) << 4);
     }
 
-    for (int var7 = 0; var7 < arg0->unknown_82c_; var7++) {
-        if (!arg0->isInMainGrottoFloor_23b8_ || var6 == var7) {
-            Struct_02018fbc_3 var8;
-            Struct_02018fbc_2 var9[96];
-            int var10 = GetCollisionTriangles_02017d90(arg0, var7, &var8, var1, 0);
-            if (var10 > 0) {
-                Struct_02018fbc_2* var11 = var9;
-                int var12;
-                for (int var13 = 0; var13 < var10; var13++, var11++) {
-                    var12 = var8.scale_904_ << 12;
-                    UnpackCollisionTriangle_02031188(var11, &var8.triangles_0_[var13][0]);
-                    Vector3fixMultiplyScalar(&var11->firstVertex_0_, var12, &var11->firstVertex_0_);
-                    Vector3fixMultiplyScalar(&var11->secondVertex_c_, var12, &var11->secondVertex_c_);
-                    Vector3fixMultiplyScalar(&var11->thirdVertex_18_, var12, &var11->thirdVertex_18_);
+    for (int i = 0; i < zone->unknown_82c_; i++) {
+        if (!zone->isInMainGrottoFloor_23b8_ || grottoTile == i) {
+            Struct_02018fbc_3 packedTriangles;
+            Struct_02018fbc_2 triangles[96];
+            int triangleCount = GetCollisionTriangles_02017d90(zone, i, &packedTriangles, searchBox, 0);
+            if (triangleCount > 0) {
+                Struct_02018fbc_2* triangle = triangles;
+                int scale;
+                for (int j = 0; j < triangleCount; j++, triangle++) {
+                    scale = packedTriangles.scale_904_ << 12;
+                    UnpackCollisionTriangle_02031188(triangle, &packedTriangles.triangles_0_[j][0]);
+                    Vector3fixMultiplyScalar(&triangle->firstVertex_0_, scale, &triangle->firstVertex_0_);
+                    Vector3fixMultiplyScalar(&triangle->secondVertex_c_, scale, &triangle->secondVertex_c_);
+                    Vector3fixMultiplyScalar(&triangle->thirdVertex_18_, scale, &triangle->thirdVertex_18_);
                 }
-                Vector3fix var14 = var2;
-                Vector3fix var15 = var3;
-                Vector3fix_Subtract(&var2, &var8.origin_908_, &var14);
-                Vector3fix_Subtract(&var3, &var8.origin_908_, &var15);
-                Vector3fix var16;
-                if (func_020319d8(var9, var10, &var14, &var15, &var16) >= 0) {
-                    if (PushSphereOutOfWalls_020315b8(var9, var10, &var16, arg3, &var16, 0) >= 0) {
-                        Vector3fix_Add(&var16, &var8.origin_908_, &var3);
-                        var0 = var3;
+                Vector3fix segmentStart = startPosition;
+                Vector3fix segmentEnd = endPosition;
+                Vector3fix_Subtract(&startPosition, &packedTriangles.origin_908_, &segmentStart);
+                Vector3fix_Subtract(&endPosition, &packedTriangles.origin_908_, &segmentEnd);
+                Vector3fix hitPoint;
+                if (FindHighestWallTriangleHit_020319d8(triangles, triangleCount, &segmentStart, &segmentEnd, &hitPoint) >= 0) {
+                    if (PushSphereOutOfWalls_020315b8(triangles, triangleCount, &hitPoint, sphereRadius, &hitPoint, 0) >= 0) {
+                        Vector3fix_Add(&hitPoint, &packedTriangles.origin_908_, &endPosition);
+                        movedPosition = endPosition;
                     }
                 }
             }
         }
     }
-    return var0;
+    return movedPosition;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

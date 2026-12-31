@@ -8,16 +8,16 @@ struct Struct_ov001_0215758c_2 {
 struct Struct_ov001_0215758c {
 	struct Struct_ov001_0215758c_2 orbitPoints_0_[16];
 	struct Struct_ov001_0215758c_2 targetPoints_c0_[16];
-	int unknown_180_;
+	int pointCount_180_;
 };
 
-// USA: func_ov001_0215758c
-extern "C" ARM int func_ov001_0215758c(struct Struct_ov001_0215758c* arg0, struct Struct_ov001_0215758c_2 arg1, struct Struct_ov001_0215758c_2 arg2) {
-	if (arg0->unknown_180_ >= 16) {
+// USA: AddEventCameraMotionPoint_ov001_0215758c
+extern "C" ARM int AddEventCameraMotionPoint_ov001_0215758c(struct Struct_ov001_0215758c* cameraMotion, struct Struct_ov001_0215758c_2 orbit, struct Struct_ov001_0215758c_2 target) {
+	if (cameraMotion->pointCount_180_ >= 16) {
 		return 1;
 	}
-	memcpy(&arg0->orbitPoints_0_[arg0->unknown_180_], &arg1, 0xc);
-	memcpy(&arg0->targetPoints_c0_[arg0->unknown_180_], &arg2, 0xc);
-	arg0->unknown_180_++;
+	memcpy(&cameraMotion->orbitPoints_0_[cameraMotion->pointCount_180_], &orbit, 0xc);
+	memcpy(&cameraMotion->targetPoints_c0_[cameraMotion->pointCount_180_], &target, 0xc);
+	cameraMotion->pointCount_180_++;
 	return 0;
 }

@@ -8,15 +8,15 @@ struct Struct_ov001_02157964_2 {
 struct Struct_ov001_02157964 {
 	struct Struct_ov001_02157964_2 points_0_[16];
 	int unknown_c0_;
-	int unknown_c4_;
+	int pointCount_c4_;
 };
 
-// USA: func_ov001_02157964
-extern "C" ARM int func_ov001_02157964(struct Struct_ov001_02157964* arg0, struct Struct_ov001_02157964_2 arg1) {
-	if (arg0->unknown_c4_ >= 16) {
+// USA: AddActorMotionPoint_ov001_02157964
+extern "C" ARM int AddActorMotionPoint_ov001_02157964(struct Struct_ov001_02157964* actorMotion, struct Struct_ov001_02157964_2 position) {
+	if (actorMotion->pointCount_c4_ >= 16) {
 		return 1;
 	}
-	memcpy(&arg0->points_0_[arg0->unknown_c4_], &arg1, 0xc);
-	arg0->unknown_c4_++;
+	memcpy(&actorMotion->points_0_[actorMotion->pointCount_c4_], &position, 0xc);
+	actorMotion->pointCount_c4_++;
 	return 0;
 }

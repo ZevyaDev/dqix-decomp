@@ -20,7 +20,7 @@ extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov000_0216872c(void* arg0, int arg1, int arg2);
+extern "C" void SetJoinedBattleMasks_ov000_0216872c(void* battleScene, int activeMemberMask, int livingEnemyMask);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void StartBattleWithMembers_ov017_021b848c(void* battleManager, void* joinedMembers, int ownerObjectIndex, int isJoiningLate, int battleZoneId, int surpriseSide, int isStartMessageShown, int scriptedBattleId);
 
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov017_021cbcc0(int arg0, Struct_ov017_021cbcc0_2* arg1,
     if (!(arg1->battleMemberMask_c_ & (1 << var9))) return;
 
     *(unsigned char*)((char*)var6 + 0x8e48) = (unsigned char)var2;
-    func_ov000_0216872c(var7, var3, var4);
+    SetJoinedBattleMasks_ov000_0216872c(var7, var3, var4);
 
     unsigned char var10[4];
     __clear(var10, 4);

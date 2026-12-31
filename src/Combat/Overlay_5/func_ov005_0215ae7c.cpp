@@ -4,7 +4,6 @@
 #include "Resource/StringList.h"
 
 #if defined(jpn)
-#define func_ov005_0215ae7c func_ov005_0215c33c
 #define LOW_REGION(j,u) (j)
 #else
 #define LOW_REGION(j,u) (u)
@@ -34,8 +33,8 @@ struct Struct_ov005_02153954
     char unknown_df8_[LOW_REGION(0x3d7c,0x3e04) - 0xdf8];
     signed char unknown_3e04_;
     char unknown_3e05_[0x3e84 - 0x3e05];
-    unsigned short unknown_3e84_[8][LOW_REGION(0xa,0x40)];
-    unsigned char unknown_4284_[8];
+    unsigned short equippedNameGlyphCodes_3e84_[8][LOW_REGION(0xa,0x40)];
+    unsigned char hasLineBreak_4284_[8];
 };
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -57,69 +56,69 @@ extern "C" void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* arg0
 extern "C" const unsigned char data_ov005_0215cc04[8];
 extern "C" char data_ov005_0215ce08[];
 
-// USA: func_ov005_0215ae7c
-extern "C" ARM void func_ov005_0215ae7c(Struct_ov005_02153954* arg0)
+// USA: ConvertEquipMenuEquippedItemNames_ov005_0215ae7c
+extern "C" ARM void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(Struct_ov005_02153954* equipMenuUI)
 {
-    MessageWindow_02021b84* var0 = GetMessageWindow_020421a0();
-    GameState* var1 = GameState::GetInstance();
-    PartyMember_02052e14* var2 =
-        (PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c(var1, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_);
-    if (var2 == NULL)
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    GameState* gameState = GameState::GetInstance();
+    PartyMember_02052e14* partyMember =
+        (PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_);
+    if (partyMember == NULL)
         return;
-    short* var3 = GetEquippedItems_02052e14(var2);
-    for (int var4 = 0; var4 < 8; var4++)
+    short* equippedItems = GetEquippedItems_02052e14(partyMember);
+    for (int i = 0; i < 8; i++)
     {
 #if defined(jpn)
-        func_020471d0(var0, 0xa, arg0->unknown_3e84_[var4], 0xa);
+        func_020471d0(messageWindow, 0xa, equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0xa);
 #else
-        ReleaseGlyphCodes_020462d0(var0, arg0->unknown_3e84_[var4], 0x40);
+        ReleaseGlyphCodes_020462d0(messageWindow, equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0x40);
 #endif
-        for (int var5 = 0; var5 < LOW_REGION(0xa,0x40); var5++)
-            arg0->unknown_3e84_[var4][var5] = 0xffff;
+        for (int j = 0; j < LOW_REGION(0xa,0x40); j++)
+            equipMenuUI->equippedNameGlyphCodes_3e84_[i][j] = 0xffff;
 #if !defined(jpn)
-        arg0->unknown_4284_[var4] = 0;
+        equipMenuUI->hasLineBreak_4284_[i] = 0;
 #endif
     }
-    for (int var6 = 0; var6 < 8; var6++)
+    for (int i = 0; i < 8; i++)
     {
-        short var7 = var3[data_ov005_0215cc04[var6]];
-        ItemData_0201099c_9* var8 = FindItemData_020dedd0(arg0->unknown_df4_, var7);
+        short itemId = equippedItems[data_ov005_0215cc04[i]];
+        ItemData_0201099c_9* itemData = FindItemData_020dedd0(equipMenuUI->unknown_df4_, itemId);
 #if defined(jpn)
-        if (var8 != NULL)
+        if (itemData != NULL)
         {
-            ConvertTextToMessageGlyphs_02045d14(var0, var8->pName_4_, arg0->unknown_3e84_[var6], 0xa);
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, itemData->pName_4_, equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0xa);
         }
-        else if (var7 <= 0)
+        else if (itemId <= 0)
         {
-            ConvertTextToMessageGlyphs_02045d14(var0, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x2ee0), arg0->unknown_3e84_[var6], 0xa);
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x2ee0), equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0xa);
         }
         else
         {
-            ConvertTextToMessageGlyphs_02045d14(var0, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x32c7), arg0->unknown_3e84_[var6], 0xa);
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x32c7), equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0xa);
         }
 #else
-        char var9[0x80];
-        __clear(var9, sizeof(var9));
-        if (var8 != NULL)
+        char wrappedName[0x80];
+        __clear(wrappedName, sizeof(wrappedName));
+        if (itemData != NULL)
         {
-            char var10[0x80];
-            __clear(var10, sizeof(var10));
-            CopyCapitalizedText_0206819c(var8->pName_4_, var10, 0);
-            func_02046608(var0, 0, var10, var9, 0x58, 0, 0);
+            char capitalizedName[0x80];
+            __clear(capitalizedName, sizeof(capitalizedName));
+            CopyCapitalizedText_0206819c(itemData->pName_4_, capitalizedName, 0);
+            func_02046608(messageWindow, 0, capitalizedName, wrappedName, 0x58, 0, 0);
         }
-        else if (var7 <= 0)
+        else if (itemId <= 0)
         {
-            func_02046608(var0, 0, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x2ee0), var9, 0x58, 0, 0);
+            func_02046608(messageWindow, 0, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x2ee0), wrappedName, 0x58, 0, 0);
         }
         else
         {
-            func_02046608(var0, 0, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x32c7), var9, 0x58, 0, 0);
+            func_02046608(messageWindow, 0, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x32c7), wrappedName, 0x58, 0, 0);
         }
-        if (func_020d2f88(var9, data_ov005_0215ce08))
-            arg0->unknown_4284_[var6] = 1;
-        ConvertTextToMessageGlyphs_02045d14(var0, var9, arg0->unknown_3e84_[var6], 0);
+        if (func_020d2f88(wrappedName, data_ov005_0215ce08))
+            equipMenuUI->hasLineBreak_4284_[i] = 1;
+        ConvertTextToMessageGlyphs_02045d14(messageWindow, wrappedName, equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0);
 #endif
-        UpdateMessageWindowGraphics_020439b0(var0, 0);
-        arg0->unknown_3e04_ = 2;
+        UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
+        equipMenuUI->unknown_3e04_ = 2;
     }
 }

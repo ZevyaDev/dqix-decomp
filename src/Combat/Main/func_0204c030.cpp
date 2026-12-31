@@ -2,11 +2,11 @@
 #include "Graphics/Vector.h"
 
 struct Struct_0204c030_6 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
-extern "C" void func_0204c608(Struct_0204c030_6* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetBoundingBoxCorner_0204c608(Struct_0204c030_6* corner, int x, int y, int z);
 
 struct Struct_0204c030_3 {
     Struct_0204c030_6 maxCorner_0_;
@@ -45,8 +45,8 @@ struct Struct_0204c030_5 {
     short inline_0204c030() const { return coordinates_0_[maxXIndex_19_4_]; }
     short inline_0204c030_2() const { return coordinates_0_[maxYIndex_1a_0_]; }
     short inline_0204c030_3() const { return coordinates_0_[maxZIndex_1a_4_]; }
-    void inline_0204c030_4(Struct_0204c030_6* arg0) const { func_0204c608(arg0, inline_0204c030_7(), inline_0204c030_8(), inline_0204c030_9()); }
-    void inline_0204c030_5(Struct_0204c030_6* arg0) const { func_0204c608(arg0, inline_0204c030(), inline_0204c030_2(), inline_0204c030_3()); }
+    void inline_0204c030_4(Struct_0204c030_6* arg0) const { SetBoundingBoxCorner_0204c608(arg0, inline_0204c030_7(), inline_0204c030_8(), inline_0204c030_9()); }
+    void inline_0204c030_5(Struct_0204c030_6* arg0) const { SetBoundingBoxCorner_0204c608(arg0, inline_0204c030(), inline_0204c030_2(), inline_0204c030_3()); }
     Struct_0204c030_3 inline_0204c030_6() const {
         Struct_0204c030_3 var0;
         inline_0204c030_4(&var0.minCorner_c_);
@@ -86,16 +86,16 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
     Vector3fix_Subtract((Vector3i*)&arg2.minCorner_c_, &arg0->unknown_30_, (Vector3i*)&arg2.minCorner_c_);
     Vector3fix_Subtract((Vector3i*)&arg2.maxCorner_0_, &arg0->unknown_30_, (Vector3i*)&arg2.maxCorner_0_);
     if (!AreBoundingBoxesOverlapping_0203109c(&arg2, &arg0->unknown_18_)) return 0;
-    arg2.minCorner_c_.unknown_0_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.minCorner_c_.unknown_4_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.minCorner_c_.unknown_8_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.unknown_0_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.unknown_4_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.unknown_8_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.minCorner_c_.x_0_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.minCorner_c_.y_4_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.minCorner_c_.z_8_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.maxCorner_0_.x_0_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.maxCorner_0_.y_4_ >>= arg0->unknown_0_->unknown_4_;
+    arg2.maxCorner_0_.z_8_ >>= arg0->unknown_0_->unknown_4_;
     int var1[7] = {0, 1, 2, 3, 4, 5, 6};
     int var2 = 0;
-    int var3 = (arg2.maxCorner_0_.unknown_0_ + arg2.minCorner_c_.unknown_0_) / 2;
-    int var4 = (arg2.maxCorner_0_.unknown_8_ + arg2.minCorner_c_.unknown_8_) / 2;
+    int var3 = (arg2.maxCorner_0_.x_0_ + arg2.minCorner_c_.x_0_) / 2;
+    int var4 = (arg2.maxCorner_0_.z_8_ + arg2.minCorner_c_.z_8_) / 2;
     if (arg0->unknown_48_ <= 7) {
         var2 = arg0->unknown_48_;
     } else {

@@ -10,7 +10,7 @@ extern "C" void func_020695f4(void* arg0, unsigned int arg1, unsigned int arg2, 
 extern "C" void func_02069fec(void* arg0, unsigned int arg1, unsigned int arg2);
 
 struct Struct_0204500c_3;
-extern "C" void func_0206a974(struct Struct_0204500c_3* arg0, const char* arg1, int arg2);
+extern "C" void LoadFirstMessagePage_0206a974(struct Struct_0204500c_3* window, const char* text, int wrapWidth);
 
 // USA: ProcessMessageText_02067e98
 extern "C" ARM void ProcessMessageText_02067e98(unsigned char* arg0, int arg1) {
@@ -24,6 +24,6 @@ extern "C" ARM void ProcessMessageText_02067e98(unsigned char* arg0, int arg1) {
     func_02069234(arg0, var0, var1, (arg0 + 0x1000)[0x9dc]);
     func_020695f4(arg0, var1, var0, (arg0 + 0x1000)[0x9dc]);
     func_02069fec(arg0, var0, var1);
-    func_0206a974((struct Struct_0204500c_3*)arg0, (const char*)var1, 0xe3);
+    LoadFirstMessagePage_0206a974((struct Struct_0204500c_3*)arg0, (const char*)var1, 0xe3);
     *(int*)(arg0 + 0x9a0) = 5;
 }

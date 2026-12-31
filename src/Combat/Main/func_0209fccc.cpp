@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0209fccc {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
 };
 
 struct Struct_0209d44c {
@@ -9,14 +9,14 @@ struct Struct_0209d44c {
     char* pBattle_4_;
 };
 
-// USA: func_0209fccc
-extern "C" ARM int func_0209fccc(struct Struct_0209d44c* arg0, int arg1) {
-    struct Struct_0209fccc* var0 = *(struct Struct_0209fccc**)(arg0->pBattle_4_ + 0x8e18);
-    if (var0 == NULL) {
+// USA: GetBattleStartZoneIdOrNumber_0209fccc
+extern "C" ARM int GetBattleStartZoneIdOrNumber_0209fccc(struct Struct_0209d44c* script, int isZoneNumberRequested) {
+    struct Struct_0209fccc* battleSetup = *(struct Struct_0209fccc**)(script->pBattle_4_ + 0x8e18);
+    if (battleSetup == NULL) {
         return -1;
     }
-    if (arg1 == 0) {
-        return var0->unknown_0_;
+    if (isZoneNumberRequested == 0) {
+        return battleSetup->zoneId_0_;
     }
-    return var0->unknown_0_ / 100;
+    return battleSetup->zoneId_0_ / 100;
 }

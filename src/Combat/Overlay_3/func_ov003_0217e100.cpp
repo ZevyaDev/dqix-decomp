@@ -22,7 +22,7 @@ struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 
 struct SpriteList_0205a330;
 
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov003_0217e100(void* arg0) {
     if (var10 == NULL) return;
 
     ((OBJSpriteSet::List*)(var10))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* var11 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
+    Sprite_0205a254_2* var11 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
     if (var11 != NULL) {
         *(unsigned char*)((char*)var11 + 0x15) |= 8;
     }
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov003_0217e100(void* arg0) {
     int var12 = (int)var0->GetTickCount();
     ((OBJSpriteSet::List*)((SpriteList_0205a330*)var10))->UpdateAll(var12);
 
-    var11 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
+    var11 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
     if (var11 != NULL) {
         *(short*)((char*)var11 + 0x4) = (short)((int)var4 << 3) - 4;
         *(short*)((char*)var11 + 0x6) = var9 + 2;

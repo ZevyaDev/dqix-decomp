@@ -2,7 +2,7 @@
 #include <GameState/GameState.h>
 #include <Graphics/Vector.h>
 
-extern "C" int func_ov000_0216f728(unsigned short*);
+extern "C" int IsFrizzToKafrizzAction_ov000_0216f728(unsigned short*);
 extern "C" void SetCameraOrbitFromArray_0202e694(void*, int*);
 extern "C" int GetCameraRoll_0202e88c(void*);
 extern "C" void SetCameraRoll_0202e874(unsigned char*, int);
@@ -92,7 +92,7 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
         wantedDistance = gBattleCameraDistanceTable_ov000_02183268[viewIndex];
         wantedHeight = gBattleCameraHeightTable_ov000_02183298[viewIndex];
     }
-    int isYawOffsetSkipped = func_ov000_0216f728(camera->pAction_27c_);
+    int isYawOffsetSkipped = IsFrizzToKafrizzAction_ov000_0216f728(camera->pAction_27c_);
     if (targetHeight > 0x2800) {
         wantedCameraTarget.y = targetHeight / 2;
         if (wantedCameraTarget.y < 0x2800) wantedCameraTarget.y = 0x2800;

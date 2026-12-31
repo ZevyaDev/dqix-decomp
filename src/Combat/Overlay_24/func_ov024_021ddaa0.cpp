@@ -5,7 +5,7 @@
 struct Struct_02087e18;
 struct Struct_02087e6c;
 
-extern "C" int func_02087e18(Struct_02087e18*, unsigned char);
+extern "C" int CanChangeBreathResistanceBuff_02087e18(Struct_02087e18*, unsigned char);
 extern "C" int ChangeBreathResistanceBuff_02087e6c(struct Struct_02087e6c* stats, int stages);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -51,7 +51,7 @@ extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struc
         if (var3 > 2) var3 = 2;
         int var4 = 0;
         if (var3 < 0) var4 = 1;
-        if (func_02087e18((struct Struct_02087e18*)var0->currentStats_, var4)) {
+        if (CanChangeBreathResistanceBuff_02087e18((struct Struct_02087e18*)var0->currentStats_, var4)) {
             var2 = ChangeBreathResistanceBuff_02087e6c((struct Struct_02087e6c*)var0->currentStats_, (signed char)var3);
             var1 = 1;
         }

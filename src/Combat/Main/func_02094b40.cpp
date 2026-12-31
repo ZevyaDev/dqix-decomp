@@ -11,9 +11,9 @@ extern "C" ARM void ClearLoadedFontSets_02094b40(FontLoader_0208cb08* loader) {
     loader->unknown_3c_ = -1;
     loader->unknown_c_ = 0;
     loader->unknown_63_ = 0;
-    loader->unknown_40_ = -1;
+    loader->tailFontSetId_40_ = -1;
     loader->unknown_10_ = 0;
     loader->unknown_64_ = 0;
-    memset(loader->unknown_44_, 0, sizeof(loader->unknown_44_));
+    memset(loader->eventFontName_44_, 0, sizeof(loader->eventFontName_44_));
 #endif
 }

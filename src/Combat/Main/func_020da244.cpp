@@ -18,12 +18,12 @@ struct Struct_020da244 {
     Struct_020da244_2 effectLoads_14_[4];
 };
 
-extern "C" void func_020dabd0(void* arg0);
+extern "C" void RemoveVehicleEffectResources_020dabd0(void* vehicleEffects);
 extern "C" void ResetEffectLoad_020da2e4(unsigned char* effectLoad);
 
 // USA: UnloadVehicleEffects_020da244
 extern "C" ARM void UnloadVehicleEffects_020da244(Struct_020da244* vehicleEffects) {
-    func_020dabd0(vehicleEffects);
+    RemoveVehicleEffectResources_020dabd0(vehicleEffects);
     Struct_020da244_2* effectLoad = vehicleEffects->effectLoads_14_;
     int loader = (int)BackgroundLoader::GetInstance();
     if (loader != 0) {

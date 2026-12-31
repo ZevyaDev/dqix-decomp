@@ -20,20 +20,20 @@ struct Struct_02048448_2 {
     struct Struct_02048448* pStatus_130_;
 };
 
-// USA: func_02048448
-extern "C" ARM int func_02048448(struct Struct_02048448_2* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->objectIndex_4_);
-    if (var1 != NULL) {
-        unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-        if (var2 != NULL) {
-            if (HasLearnedSkillEntry_02083b00(var2, 0x106)) {
-                arg1 = (int)(0.75f + 0.75f * (float)arg1);
-                if (arg1 <= 0) {
-                    arg1 = 0;
+// USA: HasEnoughMP_02048448
+extern "C" ARM int HasEnoughMP_02048448(struct Struct_02048448_2* member, int mpCost) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, member->objectIndex_4_);
+    if (partyMemberBase != NULL) {
+        unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMemberBase);
+        if (memberData != NULL) {
+            if (HasLearnedSkillEntry_02083b00(memberData, 0x106)) {
+                mpCost = (int)(0.75f + 0.75f * (float)mpCost);
+                if (mpCost <= 0) {
+                    mpCost = 0;
                 }
             }
         }
     }
-    return arg1 <= arg0->pStatus_130_->currMP_6_ ? 1 : 0;
+    return mpCost <= member->pStatus_130_->currMP_6_ ? 1 : 0;
 }

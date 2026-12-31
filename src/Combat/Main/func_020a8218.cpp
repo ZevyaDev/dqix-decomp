@@ -9,10 +9,10 @@ struct Struct_020a8218 {
     unsigned short destinationCount_6_;      // 0x6
 };
 
-// USA: func_020a8218
-extern "C" ARM void func_020a8218(struct Struct_020a8218* arg0, int arg1, int arg2) {
-    if (arg1 == 0 || arg2 == 0) return;
-    arg0->pDestinations_0_ = data_02109fe0->Allocate(arg2 * 0x2c);
-    arg0->destinationCapacity_4_ = (unsigned short)arg2;
-    arg0->destinationCount_6_ = 0;
+// USA: AllocateTeleportDestinations_020a8218
+extern "C" ARM void AllocateTeleportDestinations_020a8218(struct Struct_020a8218* destinationList, int allocator, int destinationCapacity) {
+    if (allocator == 0 || destinationCapacity == 0) return;
+    destinationList->pDestinations_0_ = data_02109fe0->Allocate(destinationCapacity * 0x2c);
+    destinationList->destinationCapacity_4_ = (unsigned short)destinationCapacity;
+    destinationList->destinationCount_6_ = 0;
 }

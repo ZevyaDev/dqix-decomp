@@ -17,7 +17,7 @@ struct BattleJoinRecord_0207d7f4 {
     signed char unknown_8_[4];
 };
 
-extern "C" void* func_0207d9f4(unsigned char* arg0, int arg1);
+extern "C" void* FindBattleJoinRecordByMember_0207d9f4(unsigned char* battleJoinTable, int memberIndex);
 extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
 extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void* func_0202ae18(void);
@@ -37,7 +37,7 @@ extern "C" ARM int SetBattleJoinDecision_0207d7f4(struct BattleJoinRecord_0207d7
     int i;
 
     if (isJoining != 0) {
-        record = (struct BattleJoinRecord_0207d7f4*)func_0207d9f4((unsigned char*)battleJoinTable, memberIndex);
+        record = (struct BattleJoinRecord_0207d7f4*)FindBattleJoinRecordByMember_0207d9f4((unsigned char*)battleJoinTable, memberIndex);
         if (record != NULL && record->unknown_0_ != battleId) {
             ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)record);
         }

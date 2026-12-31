@@ -24,7 +24,7 @@ struct Struct_0206b224 {
     void* pPageStart_54_;
     unsigned char* pPageBreak_58_;
     char unknown_5c_[4];
-    void* pFirstTextBuffer_60_;
+    void* pWorkBuffer_60_;
 };
 
 // USA: LoadNextMessagePage_0206b224
@@ -48,8 +48,8 @@ extern "C" ARM void LoadNextMessagePage_0206b224(struct Struct_0206b224* window)
 
     CopyMessagePage_0206aa28(window);
 #if !defined(jpn)
-    WrapMessageText_0206b974(window, 1, window->pGlyphText_50_, window->pFirstTextBuffer_60_, 0xe3, 0, 1, 1);
-    int wrappedLength = func_020d2ff0((const char*)window->pFirstTextBuffer_60_);
-    memcpy(window->pGlyphText_50_, window->pFirstTextBuffer_60_, wrappedLength);
+    WrapMessageText_0206b974(window, 1, window->pGlyphText_50_, window->pWorkBuffer_60_, 0xe3, 0, 1, 1);
+    int wrappedLength = func_020d2ff0((const char*)window->pWorkBuffer_60_);
+    memcpy(window->pGlyphText_50_, window->pWorkBuffer_60_, wrappedLength);
 #endif
 }

@@ -5,14 +5,14 @@ struct Struct_0209da08 {
     char* pBattle_4_;
 };
 
-// USA: func_0209fc9c
-extern "C" ARM int func_0209fc9c(struct Struct_0209da08* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)(arg0->pBattle_4_ + 0x8d5c);
-    if (var0 == NULL) {
+// USA: GetQuestBattleCounter_0209fc9c
+extern "C" ARM int GetQuestBattleCounter_0209fc9c(struct Struct_0209da08* script, int counterIndex) {
+    unsigned char* counters = (unsigned char*)(script->pBattle_4_ + 0x8d5c);
+    if (counters == NULL) {
         return 0;
     }
-    if (arg1 < 0 && arg1 >= 10) {
+    if (counterIndex < 0 && counterIndex >= 10) {
         return 0;
     }
-    return var0[arg1];
+    return counters[counterIndex];
 }

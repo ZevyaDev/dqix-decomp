@@ -26,7 +26,7 @@ struct Struct_020730e0_2;
 extern "C" int GetItemSkinColorPairCount_020de2a4(struct Struct_020730e0_2* itemData, int isPCModel, int gender);
 
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
-extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void ApplyModelSkinColor_02099d34(void* model, int skinColorPairCount, int skinColor, int skinPaletteOffset);
 extern "C" void ApplyCharacterModelColors_02099e18(void* model, int skinColor, int hairColor, int eyeColor);
 
 struct Struct_020730e0_3 {
@@ -98,11 +98,11 @@ extern "C" ARM void ApplyPartyMemberPartColors_020730e0(int memberIndex, int par
         case 6:
         case 7:
             partModel = partObject->obj3D_.pModel_;
-            func_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 4);
+            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 4);
             break;
         case 4:
             partModel = partObject->obj3D_.pModel_;
-            func_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 0x10);
+            ApplyModelSkinColor_02099d34(partModel, skinColorPairCount, appearance->unknown_14_.skinColor_0_1_, 0x10);
             break;
         case 2:
             partModel = partObject->obj3D_.pModel_;

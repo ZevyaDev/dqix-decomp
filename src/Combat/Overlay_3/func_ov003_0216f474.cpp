@@ -31,8 +31,8 @@ extern "C" Struct_ov003_0216f474 *FindGuestListLayoutGroup_ov003_0216f414(Struct
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int func_02098970(Struct_02098970 *arg0, Struct_02098970_2 *arg1);
 extern "C" void ClearKeptGuestNumbers_ov003_0216fb6c(char *guestRecords);
-extern "C" int func_02098e70(Struct_02098e70 *arg0);
-extern "C" int func_02098eac(Struct_02098eac *arg0);
+extern "C" int CountFirstRoyalSuiteGuests_02098e70(Struct_02098e70 *questersRest);
+extern "C" int CountSecondRoyalSuiteGuests_02098eac(Struct_02098eac *questersRest);
 
 extern int gSoundEffectManager_02108760;
 
@@ -198,8 +198,8 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             guestList->flags_20_ |= 8;
             guestList->step_2_ = 0x64;
         } else {
-            int firstRoyalSuiteGuestCount = func_02098e70((Struct_02098e70 *) (zone + Enum_ov003_0216f474_2112));
-            int secondRoyalSuiteGuestCount = func_02098eac((Struct_02098eac *) (zone + Enum_ov003_0216f474_2112));
+            int firstRoyalSuiteGuestCount = CountFirstRoyalSuiteGuests_02098e70((Struct_02098e70 *) (zone + Enum_ov003_0216f474_2112));
+            int secondRoyalSuiteGuestCount = CountSecondRoyalSuiteGuests_02098eac((Struct_02098eac *) (zone + Enum_ov003_0216f474_2112));
             if (firstRoyalSuiteGuestCount + secondRoyalSuiteGuestCount >= 6) {
                 REGION_NOTIFY(guestList, 0x21, movedGuest);
                 messageWindow->isOpen_998_ = 1;

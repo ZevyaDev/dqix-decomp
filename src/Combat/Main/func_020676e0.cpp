@@ -44,7 +44,7 @@ extern Type_02000c9c_11 data_020f08b8[2];
 #endif
 extern "C" void UpdateChoiceList_0205c904(unsigned char*, int);
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char*);
-extern "C" void func_0205cd94(unsigned char*);
+extern "C" void ExpandChoiceListFrame_0205cd94(unsigned char*);
 extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" int IsCameraTurningEnabled_020a27c4(Struct_020676e0*);
@@ -58,7 +58,7 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     if (!window->hasChoiceList_19ba_) return;
     UpdateChoiceList_0205c904(window->choiceList_90_, numTicks);
     if (!IsChoiceListFrameExpanded_0205cde8(window->choiceList_90_)) {
-        func_0205cd94(window->choiceList_90_);
+        ExpandChoiceListFrame_0205cd94(window->choiceList_90_);
         return;
     }
     int isTouchAccepted = 1;

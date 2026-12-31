@@ -8,7 +8,7 @@ struct Struct_0205e804 {
     } unknown_124_;
 };
 
-// USA: func_0205e804
-extern "C" ARM void func_0205e804(struct Struct_0205e804* arg0, int arg1) {
-    arg0->unknown_124_.unknown_1400_[(unsigned int)arg1 >> 3] &= ~(1 << (arg1 % 8));
+// USA: StopAcceptingPacketKind_0205e804
+extern "C" ARM void StopAcceptingPacketKind_0205e804(struct Struct_0205e804* packetQueue, int kind) {
+    packetQueue->unknown_124_.unknown_1400_[(unsigned int)kind >> 3] &= ~(1 << (kind % 8));
 }

@@ -13,11 +13,11 @@ extern "C" void RemoveEventSyncEntry_020e3994(struct EventSyncEntry_020e385c* en
 struct Struct_020e3b44 {
     unsigned int eventId_0_;
     unsigned char type_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char playerMask_5_;
+    unsigned char finishedPlayerMask_6_;
     unsigned char unknown_7_;
 };
-extern "C" void func_020e3b44(struct Struct_020e3b44* arg0, int arg1, struct Struct_020e3b44 arg2);
+extern "C" void SetEventSyncEntry_020e3b44(struct Struct_020e3b44* entry, int entryIndex, struct Struct_020e3b44 newEntry);
 
 struct Struct_ov017_021cec70 {
     char unknown_0_[4];
@@ -55,6 +55,6 @@ extern "C" ARM void func_ov017_021cec70(int arg0, struct Struct_ov017_021cec70* 
             RemoveEventSyncEntry_020e3994(var0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
             return;
         }
-        func_020e3b44((struct Struct_020e3b44*)var0, var3, arg1->unknown_8_);
+        SetEventSyncEntry_020e3b44((struct Struct_020e3b44*)var0, var3, arg1->unknown_8_);
     }
 }

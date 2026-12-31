@@ -21,26 +21,26 @@ struct Struct_020adfa8 {
     int rearFacing_180_;
 };
 
-// USA: func_020adfa8
-extern "C" ARM void func_020adfa8(Struct_020adfa8* arg0) {
-    Vector3i var0 = arg0->position_44_;
-    int var1 = arg0->targetFacing_ae_;
-    Vector3i var2;
-    int var3 = fix32cos(var1);
-    var2.x = fix32sin(var1);
-    var2.y = 0;
-    var2.z = var3;
-    Vector3fix_Normalize(&var2, &var2);
-    Vector3i var4;
-    SetVector3iComponents_020ad1f0((struct Struct_020acecc_7*)&var4, -var2.x, -var2.y, -var2.z);
-    Vector3i var5;
-    Vector3fixMultiplyScalar(&var4, 0x1ccc, &var5);
-    Vector3i var6;
-    Vector3fix_Add(&var0, &var5, &var6);
-    arg0->middlePosition_164_ = var6;
-    Vector3i var7;
-    Vector3fix_Add(&var6, &var5, &var7);
-    arg0->rearPosition_174_ = var7;
-    arg0->middleFacing_170_ = var1;
-    arg0->rearFacing_180_ = var1;
+// USA: PlaceStarflightCarsInLine_020adfa8
+extern "C" ARM void PlaceStarflightCarsInLine_020adfa8(Struct_020adfa8* starflight) {
+    Vector3i frontPosition = starflight->position_44_;
+    int facing = starflight->targetFacing_ae_;
+    Vector3i direction;
+    int cosine = fix32cos(facing);
+    direction.x = fix32sin(facing);
+    direction.y = 0;
+    direction.z = cosine;
+    Vector3fix_Normalize(&direction, &direction);
+    Vector3i backwardDirection;
+    SetVector3iComponents_020ad1f0((struct Struct_020acecc_7*)&backwardDirection, -direction.x, -direction.y, -direction.z);
+    Vector3i carOffset;
+    Vector3fixMultiplyScalar(&backwardDirection, 0x1ccc, &carOffset);
+    Vector3i middlePosition;
+    Vector3fix_Add(&frontPosition, &carOffset, &middlePosition);
+    starflight->middlePosition_164_ = middlePosition;
+    Vector3i rearPosition;
+    Vector3fix_Add(&middlePosition, &carOffset, &rearPosition);
+    starflight->rearPosition_174_ = rearPosition;
+    starflight->middleFacing_170_ = facing;
+    starflight->rearFacing_180_ = facing;
 }

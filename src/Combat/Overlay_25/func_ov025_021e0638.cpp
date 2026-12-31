@@ -119,7 +119,7 @@ extern "C" int GetCombatantPathCellCount_02049444(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void func_ov025_021e2114(unsigned char*, void*, int);
 extern "C" void SetCombatantPath_02049410(Struct_02049410*, void*, int);
-extern "C" void func_02049a74(Struct_02048f64*);
+extern "C" void StartCombatantSidestep_02049a74(Struct_02048f64*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
 extern "C" void ClearCombatantSidestepAfterPath_0204950c(unsigned char*);
 extern "C" void SetCombatantSidestepAfterPath_020494f8(unsigned char*);
@@ -375,7 +375,7 @@ found:
             isSidestepBarred = 1;
         }
         if (IsCombatantOnBattlefield_02049ee8(combatants[i].pCombatant_8_) != 0 && isSidestepBarred == 0 && battleScene[Enum_ov025_021e0638_3704] != 0) {
-            func_02049a74((Struct_02048f64*)combatants[i].pCombatant_8_);
+            StartCombatantSidestep_02049a74((Struct_02048f64*)combatants[i].pCombatant_8_);
         } else {
             StopCombatantSidestep_02049ae4(combatants[i].pCombatant_8_);
         }

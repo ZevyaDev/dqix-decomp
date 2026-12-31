@@ -18,7 +18,7 @@ enum { Enum_020134e0_0 = 0, Enum_020134e0_0_2 = 0 };
 struct Struct_020134e0_2;
 extern "C" void func_02094d00(Struct_020134e0_2*);
 extern "C" void ReleaseZoneSprites_02012fa4(char* sprites);
-extern "C" void func_020982b4(void* arg0);
+extern "C" void ResetQuestersRest_020982b4(void* questersRest);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 extern "C" int GetTitleState_0201201c(void* gameState);
 struct GameState_02000c9c_12;
@@ -100,7 +100,7 @@ extern "C" ARM void ResetZone_020134e0(char* zone) {
 
     if (GetTitleState_0201201c(gameState) == 5 || GetGameMode_0200fb9c((char*)gameState) == 4 ||
         GetGameMode_0200fb9c((char*)gameState) == 2) {
-        func_020982b4(zone + 0x840 + Enum_020134e0_0);
+        ResetQuestersRest_020982b4(zone + 0x840 + Enum_020134e0_0);
         *(short*)(zone + 0x27b4 + Enum_020134e0_0_2) = 2;
         *(short*)(zone + 0x27b6 + Enum_020134e0_0_2) = 0;
         *(short*)(zone + 0x2784 + Enum_020134e0_0_2) = 0;

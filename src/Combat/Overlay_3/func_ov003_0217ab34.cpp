@@ -86,7 +86,7 @@ extern "C" int UpdateKeyRepeat_02081f20(void* keyRepeat, unsigned int elapsedFra
 extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(void* shop);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(void* shop);
 extern "C" int UpdateShopYesNoChoice_ov003_021764f4(void* shop);
-extern "C" void func_ov003_02175df4(void* arg0);
+extern "C" void RemoveSoldItem_ov003_02175df4(void* shop);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
@@ -289,7 +289,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
                 return;
             }
             ReceiveShopSaleGold_ov003_02175d78((char*)shop);
-            func_ov003_02175df4(shop);
+            RemoveSoldItem_ov003_02175df4(shop);
             shop->messageId_1036_ = 0xe;
             shop->state_103e_ = 4;
             shop->step_103f_ = 1;

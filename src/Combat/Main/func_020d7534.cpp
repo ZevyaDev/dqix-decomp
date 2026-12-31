@@ -6,7 +6,7 @@ struct Struct_020a2be8;
 struct Vector3i;
 
 struct Struct_020d7534 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" void func_020d74a4(void* arg0, int arg1, struct Struct_020d7534 arg2);
+extern "C" void SetCombatantEffectSlotPosition_020d74a4(void* combatantSlots, int slotIndex, struct Struct_020d7534 position);
 
 extern "C" void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int ticks);
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_020d7534(struct Struct_020d7534_2* arg0) {
             if (var5 != 0) {
                 struct Struct_020d7534 var6 = *(struct Struct_020d7534*)((char*)var5 + 0x84);
                 var6.unknown_4_ = ((Object3D*)((struct Struct_020a2be8*)var5))->GetHeight();
-                func_020d74a4(arg0, var2, var6);
+                SetCombatantEffectSlotPosition_020d74a4(arg0, var2, var6);
 
                 if (arg0[var2].effectId_d0_ == 4) {
                     struct Struct_020d7534_2* var7 = &arg0[var2];

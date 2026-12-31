@@ -9,7 +9,7 @@
 
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 struct Struct_ov003_0216dee4;
 
 extern "C" void func_ov003_021705d4(void* arg0, short* arg1, short* arg2);
@@ -30,7 +30,7 @@ extern "C" ARM void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList) 
     if (rowMarkX != 0 && rowMarkY != 0) {
 #if defined(jpn)
         ((OBJSpriteSet::List*)(spriteList))->MaybePauseSpriteAnimation(2);
-        SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(2));
+        Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(2));
         if (sprite != NULL) *(unsigned char*)((char*)sprite + 0x15) |= 8;
         SetSpriteDrawPosition_020e27ec(spriteList, 2, rowMarkX, rowMarkY);
         ((OBJSpriteSet*)(guestList + 0x68))->DrawAll();
@@ -38,7 +38,7 @@ extern "C" ARM void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList) 
         DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)(guestList + 0x68), 8, rowMarkX, rowMarkY, -1, 1, 3);
 #endif
     } else {
-        SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(2));
+        Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(2));
         if (sprite != NULL) {
             *(unsigned char*)((char*)sprite + 0x15) &= ~8;
         }
@@ -49,7 +49,7 @@ extern "C" ARM void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList) 
     if (menuMarkX != 0 && menuMarkY != 0) {
 #if defined(jpn)
         ((OBJSpriteSet::List*)(spriteList))->MaybePauseSpriteAnimation(3);
-        SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(3));
+        Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(3));
         if (sprite != NULL) *(unsigned char*)((char*)sprite + 0x15) |= 8;
         SetSpriteDrawPosition_020e27ec(spriteList, 3, menuMarkX, menuMarkY);
         ((OBJSpriteSet*)(guestList + 0x68))->DrawAll();
@@ -57,7 +57,7 @@ extern "C" ARM void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList) 
         DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)(guestList + 0x68), 8, menuMarkX, menuMarkY, -1, 1, 3);
 #endif
     } else {
-        SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(3));
+        Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(3));
         if (sprite != NULL) {
             *(unsigned char*)((char*)sprite + 0x15) &= ~8;
         }

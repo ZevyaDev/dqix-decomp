@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_02089160
-extern "C" ARM int func_02089160(unsigned char* arg0) {
-    return (((int*)arg0)[5] & 1) == 0;
+// USA: CanGainKnightWatch_02089160
+extern "C" ARM int CanGainKnightWatch_02089160(unsigned char* stats) {
+    return (((int*)stats)[5] & 1) == 0;
 }

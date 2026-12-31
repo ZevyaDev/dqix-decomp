@@ -68,7 +68,7 @@ extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void ApplyFieldMonsterData_020795e8(Struct_020795e8*, Struct_020795e8_2*);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
-extern "C" void func_02076cc4(Struct_02076cc4*, int);
+extern "C" void SetFieldMonsterAlertMarkSprite_02076cc4(Struct_02076cc4*, int);
 extern "C" int AllocateFieldMonsterId_ov017_021a1944();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void SendFieldMonsterSpawn_ov017_021c8f3c(int, int);
@@ -113,7 +113,7 @@ extern "C" ARM int SpawnFieldMonster_ov017_021a2128(Struct_ov017_021a2128* gameR
     int objectScale = (int)(((long long)scale * 0x10a + 0x800) >> 12);
     monster->obj3D_0_.SetScale(objectScale, objectScale, objectScale);
     SetFieldMonsterState_02076ccc(monster, 0);
-    func_02076cc4((Struct_02076cc4*)monster, (int)&gameResources->alertMarkSprite_31f0_);
+    SetFieldMonsterAlertMarkSprite_02076cc4((Struct_02076cc4*)monster, (int)&gameResources->alertMarkSprite_31f0_);
     monster->id_16a_ = AllocateFieldMonsterId_ov017_021a1944();
     monster->monsterFlags_17d_ |= monsterFlags;
     monster->obj3D_0_.MakeVisible();

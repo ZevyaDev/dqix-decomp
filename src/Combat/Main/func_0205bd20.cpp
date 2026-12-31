@@ -8,11 +8,11 @@ struct Struct_0205bd20 {
     unsigned char isTouched_4e_;
 };
 
-// USA: func_0205bd20
-extern "C" ARM int func_0205bd20(struct Struct_0205bd20* arg0, int arg1) {
-    int var0 = 0;
-    if (g_touchInput.pressed_ != 0 && arg0->isTouched_4e_ == 1 && arg0->isTouchedAgain_4c_ != 0) {
-        var0 = 1;
+// USA: IsTouchMenuCursorEntryTouchedAgain_0205bd20
+extern "C" ARM int IsTouchMenuCursorEntryTouchedAgain_0205bd20(struct Struct_0205bd20* cursor, int arg1) {
+    int isTouchedAgain = 0;
+    if (g_touchInput.pressed_ != 0 && cursor->isTouched_4e_ == 1 && cursor->isTouchedAgain_4c_ != 0) {
+        isTouchedAgain = 1;
     }
-    return var0;
+    return isTouchedAgain;
 }

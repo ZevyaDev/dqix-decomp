@@ -6,26 +6,26 @@ extern "C" void ResetVehicleEffectLoad_020da22c(struct Struct_020da1ac* effectLo
 extern "C" void* GetEffectManager_02057924(void*);
 extern "C" void RemoveEffectResource_02057f00(void*, int);
 
-// USA: func_020da1ac
-extern "C" ARM void func_020da1ac(void* arg0) {
-    void* var0 = GetEffectManager_02057924(arg0);
-    if (var0) {
-        RemoveEffectResource_02057f00(var0, 0x14);
-        RemoveEffectResource_02057f00(var0, 0x15);
-        RemoveEffectResource_02057f00(var0, 0x16);
+// USA: ResetVehicleEffects_020da1ac
+extern "C" ARM void ResetVehicleEffects_020da1ac(void* vehicleEffects) {
+    void* effectManager = GetEffectManager_02057924(vehicleEffects);
+    if (effectManager) {
+        RemoveEffectResource_02057f00(effectManager, 0x14);
+        RemoveEffectResource_02057f00(effectManager, 0x15);
+        RemoveEffectResource_02057f00(effectManager, 0x16);
     }
-    char* var1 = (char*)arg0 + 0x14;
-    unsigned char var2 = 0;
-    while (var2 < 4) {
-        ResetVehicleEffectLoad_020da22c((struct Struct_020da1ac*)var1);
-        var2++;
-        var1 += 0xc;
+    char* effectLoad = (char*)vehicleEffects + 0x14;
+    unsigned char i = 0;
+    while (i < 4) {
+        ResetVehicleEffectLoad_020da22c((struct Struct_020da1ac*)effectLoad);
+        i++;
+        effectLoad += 0xc;
     }
-    *(int*)((char*)arg0 + 0x0) = 0;
-    *(int*)((char*)arg0 + 0x4) = 0;
-    *(unsigned char*)((char*)arg0 + 0xc) = 0;
-    *(unsigned char*)((char*)arg0 + 0xd) = 0;
-    *(unsigned char*)((char*)arg0 + 0xe) = 0;
-    *(unsigned char*)((char*)arg0 + 0xf) = 0;
-    *(unsigned char*)((char*)arg0 + 0x11) = 0;
+    *(int*)((char*)vehicleEffects + 0x0) = 0;
+    *(int*)((char*)vehicleEffects + 0x4) = 0;
+    *(unsigned char*)((char*)vehicleEffects + 0xc) = 0;
+    *(unsigned char*)((char*)vehicleEffects + 0xd) = 0;
+    *(unsigned char*)((char*)vehicleEffects + 0xe) = 0;
+    *(unsigned char*)((char*)vehicleEffects + 0xf) = 0;
+    *(unsigned char*)((char*)vehicleEffects + 0x11) = 0;
 }

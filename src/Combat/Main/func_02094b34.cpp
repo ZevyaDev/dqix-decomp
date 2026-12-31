@@ -35,8 +35,8 @@ extern "C" ARM void RequestFontLoad_02094b34(FontLoader_0208cb08* loader, int fo
     loader->requestedFontSetId_34_ = fontSetIds[0];
     loader->nextRequestedFontSetId_38_ = fontSetIds[1];
     loader->loadState_56_ = 0;
-    loader->unknown_57_ = 0;
-    loader->unknown_61_ = isPackArchive;
-    loader->unknown_62_ = isSecondPackArchive;
+    loader->loadStep_57_ = 0;
+    loader->isPackArchive_61_ = isPackArchive;
+    loader->isNextPackArchive_62_ = isSecondPackArchive;
 #endif
 }

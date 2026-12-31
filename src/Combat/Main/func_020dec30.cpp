@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020de3f4(int arg0, int arg1, int arg2, int arg3, char* arg4, char* arg5, char* arg6, void** arg7);
+extern "C" void GetItemCategoryFilter_020de3f4(int isEquipment, int categoryGroup, int category, int subcategory, char* firstCategory, char* lastCategory, char* subcategoryFilter, void** itemFilter);
 
 typedef int (*Type_020dec30)(void*, int, int, int);
 
@@ -25,7 +25,7 @@ extern "C" ARM int GetNthCollectibleItemByCategory_020dec30(void* itemTable, int
     char lastCategory = -1;
     char subcategoryFilter = -1;
     void* itemFilter = 0;
-    func_020de3f4(isEquipment, categoryGroup, category, subcategory, &firstCategory, &lastCategory, &subcategoryFilter, &itemFilter);
+    GetItemCategoryFilter_020de3f4(isEquipment, categoryGroup, category, subcategory, &firstCategory, &lastCategory, &subcategoryFilter, &itemFilter);
     if (itemFilter == 0) {
         return 0;
     }

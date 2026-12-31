@@ -28,7 +28,7 @@ extern "C" int* GetQuestManager_02094d6c(void);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_02095b30(int* arg0, int arg1);
+extern "C" void MarkAvailableQuests_02095b30(int* questManager, int isStoryProgressChecked);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 
@@ -105,7 +105,7 @@ extern "C" ARM int OpenQuestList_ov004_02166844(void* menu) {
     memcpy(((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->savedQuestStates_51_, flagManager + 0x2cc, 0x66);
     ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->pSavedQuestRecords_b8_ = *(int*)((char*)questManager + 0xa0);
     LoadQuestRecords_020956b8((Struct_020956b8*)questManager, (SafeAllocator*)(heap + 4));
-    func_02095b30(questManager, 1);
+    MarkAvailableQuests_02095b30(questManager, 1);
 
     gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = 0;
     gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = ((SafeAllocator*)(heap + 4))->Allocate(0x20);

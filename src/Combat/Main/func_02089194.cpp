@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02089194
-extern "C" ARM void func_02089194(unsigned char* arg0) {
-    ((int*)arg0)[6] &= ~0x800;
-    arg0[0x7c] = 0;
-    arg0[0x9f] = 0;
+// USA: ClearKnightWatch_02089194
+extern "C" ARM void ClearKnightWatch_02089194(unsigned char* stats) {
+    ((int*)stats)[6] &= ~0x800;
+    stats[0x7c] = 0;
+    stats[0x9f] = 0;
 }

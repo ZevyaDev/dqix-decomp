@@ -75,7 +75,7 @@ extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned 
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 
 struct Struct_020340b4;
-extern "C" void func_020340b4(struct Struct_020340b4* arg0);
+extern "C" void SetHasNotLeftOwnPit_020340b4(struct Struct_020340b4* object);
 
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void ClearMessageParams_02046380(void* window);
@@ -400,7 +400,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
         }
         GameObject* currentLeader = gameState->GetUnknownGameObject();
         if (currentLeader != NULL) {
-            func_020340b4((struct Struct_020340b4*)currentLeader);
+            SetHasNotLeftOwnPit_020340b4((struct Struct_020340b4*)currentLeader);
         }
         SendPitfallEvent_ov017_021d360c(0, GetProtagonistObjectIndex_020100a8(gameState), zone->currentZoneID_0_, pitPosition);
         taskData->step_0_ = 3;

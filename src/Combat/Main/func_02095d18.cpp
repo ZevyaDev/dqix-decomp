@@ -203,9 +203,9 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
         if (var35 + arg0->unknown_10_ <= *(unsigned int*)arg0->unknown_8_) {
             arg0->unknown_4_ = (char*)arg0->unknown_0_ + (*(unsigned int*)arg0->unknown_8_ - var35);
             var36 = (char*)arg0->unknown_4_;
-            arg0->unknown_40_ = arg0->requestedFontSetId_34_;
+            arg0->tailFontSetId_40_ = arg0->requestedFontSetId_34_;
             arg0->unknown_10_ = var35;
-            arg0->unknown_64_ = arg0->unknown_61_;
+            arg0->unknown_64_ = arg0->isPackArchive_61_;
             var37 = 1;
         }
         break;
@@ -213,7 +213,7 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
         if (var35 + arg0->unknown_10_ <= *(unsigned int*)arg0->unknown_8_) {
             arg0->unknown_3c_ = arg0->requestedFontSetId_34_;
             arg0->unknown_c_ = var35;
-            arg0->unknown_63_ = arg0->unknown_61_;
+            arg0->unknown_63_ = arg0->isPackArchive_61_;
             var37 = 1;
         }
         break;
@@ -221,9 +221,9 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
         if (var35 + arg0->unknown_c_ <= *(unsigned int*)arg0->unknown_8_) {
             arg0->unknown_4_ = (char*)arg0->unknown_0_ + (*(unsigned int*)arg0->unknown_8_ - var35);
             var36 = (char*)arg0->unknown_4_;
-            arg0->unknown_40_ = arg0->requestedFontSetId_34_;
+            arg0->tailFontSetId_40_ = arg0->requestedFontSetId_34_;
             arg0->unknown_10_ = var35;
-            arg0->unknown_64_ = arg0->unknown_61_;
+            arg0->unknown_64_ = arg0->isPackArchive_61_;
             var37 = 1;
         }
         break;
@@ -257,8 +257,8 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
                 memset(arg0->unknown_59_, 0, 8);
             }
             if (arg0->requestedFontSetId_34_ != 1000) {
-                arg0->unknown_58_ = 0;
-                memset(arg0->unknown_44_, 0, 0x10);
+                arg0->storyChapter_58_ = 0;
+                memset(arg0->eventFontName_44_, 0, 0x10);
             }
         }
     }

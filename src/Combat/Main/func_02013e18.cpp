@@ -23,7 +23,7 @@ extern "C" {
     int _ZN6Zone3D27FinishZoneAMDJLoad_020146fcEv(void*);
     int FinishZoneAtmosphericEffectsLoad_0201498c(void*);
     int SetUpGrottoZoneExits_0201a600(void*);
-    void func_02017a94(Zone3D*);
+    void RestoreBMDJEntryVisibilityAndDoorFlags_02017a94(Zone3D*);
     int func_0201b5b0(int);
     int func_0201b5d8(int);
     void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
@@ -99,6 +99,6 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
     unsigned char* zoneTail = (unsigned char*)zone + 0x2000;
     zoneTail[Enum_02013e18_956] = 1;
     MarkDoorEntries_02018ab8(zone);
-    func_02017a94(zone);
+    RestoreBMDJEntryVisibilityAndDoorFlags_02017a94(zone);
     return 1;
 }

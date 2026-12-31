@@ -493,7 +493,7 @@ struct Struct_0206b224 {
     void* pPageStart_54_;
     unsigned char* pPageBreak_58_;
     char unknown_5c_[4];
-    void* pFirstTextBuffer_60_;
+    void* pWorkBuffer_60_;
 };
 
 struct Struct_0206cc50 {
@@ -581,13 +581,13 @@ extern "C" void func_0206cf44(unsigned char* arg0);
 extern "C" void func_02044f5c(Struct_02066cf0_3* arg0, int* arg1, int* arg2);
 extern "C" int func_02067ea0(Struct_02067ea0* arg0, int arg1, int arg2, unsigned short* arg3, unsigned short* arg4,
                                  int arg5, int arg6);
-extern "C" void func_0204459c(void* arg0, int arg1);
+extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
 extern "C" void func_020653e4(int arg0, int arg1);
 extern "C" void* func_020100bc(GameState*);
 extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 extern "C" void UpdateChoiceList_0205c904(unsigned char*, int);
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char*);
-extern "C" void func_0205cd94(unsigned char*);
+extern "C" void ExpandChoiceListFrame_0205cd94(unsigned char*);
 extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" int IsCameraTurningEnabled_020a27c4(Struct_020676e0*);
 extern "C" int IsInputCooldownOver_ov017_021a4e70(unsigned char*);
@@ -1680,7 +1680,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         var2 += window->unknown_1730_;
     }
 
-    func_0204459c(window, isTextWindowPass);
+    DrawNextPageMarker_0204459c(window, isTextWindowPass);
     window->unknown_c_ = var18;
 
     if (!window->unknown_17ff_0_) return;
@@ -1780,7 +1780,7 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     if (!window->hasChoiceList_19ba_) return;
     UpdateChoiceList_0205c904(window->choiceList_90_, numTicks);
     if (!IsChoiceListFrameExpanded_0205cde8(window->choiceList_90_)) {
-        func_0205cd94(window->choiceList_90_);
+        ExpandChoiceListFrame_0205cd94(window->choiceList_90_);
         return;
     }
     int isTouchAccepted = 1;

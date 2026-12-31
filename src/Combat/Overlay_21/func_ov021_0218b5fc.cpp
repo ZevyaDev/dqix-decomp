@@ -86,7 +86,7 @@ extern "C" void func_020c555c(int edgeColors);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void InitMessageWindow_02042c68(void* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
-extern "C" void func_020440a4(void* arg0);
+extern "C" void LoadMessageWindowFrameFromFile_020440a4(void* messageWindow);
 extern "C" void InitMessageGlyphs_020432c4(void* window);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -211,7 +211,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
     void* messageWindow = GetMessageWindow_020421a0();
     InitMessageWindow_02042c68(messageWindow);
     CloseMessageWindow_02043124(messageWindow);
-    func_020440a4(messageWindow);
+    LoadMessageWindowFrameFromFile_020440a4(messageWindow);
     *(char**)((char*)messageWindow + Enum_ov021_0218b5fc_7720) = scene->textureArena_44_;
     ((TextureArena*)((TextureVRAMArea_0203d028*)scene->textureArena_44_))->Reset();
     ((TextureArena*)(scene->textureArena_44_))->Restore();

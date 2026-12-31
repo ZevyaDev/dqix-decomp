@@ -139,20 +139,20 @@ struct Struct_020887d0;
 extern "C" int HasLifeFource_020887d0(Struct_020887d0*);
 struct ModifiableCombatStats_02088660;
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
-extern "C" float func_02085968(char*);
-extern "C" float func_02085818(unsigned char* arg0);
+extern "C" float GetWeaponBeastDamageMultiplier_02085968(char*);
+extern "C" float GetWeaponDragonDamageMultiplier_02085818(unsigned char* memberData);
 extern "C" float GetWeaponBugDamageMultiplier_02085a10(char*);
 struct Struct_02085a48;
-extern "C" float func_02085a48(Struct_02085a48*);
+extern "C" float GetWeaponBirdDamageMultiplier_02085a48(Struct_02085a48*);
 extern "C" float GetWeaponPlantDamageMultiplier_020859d8(char*);
-extern "C" float func_020859a0(char*);
-extern "C" float func_02085930(char*);
-extern "C" float func_02085850(unsigned char* arg0);
-extern "C" float func_020858f8(unsigned char* arg0);
+extern "C" float GetWeaponMaterialDamageMultiplier_020859a0(char*);
+extern "C" float GetWeaponMachineDamageMultiplier_02085930(char*);
+extern "C" float GetWeaponZombieDamageMultiplier_02085850(unsigned char* memberData);
+extern "C" float GetWeaponDemonDamageMultiplier_020858f8(unsigned char* memberData);
 struct Struct_02085a80;
-extern "C" float func_02085a80(Struct_02085a80*);
-extern "C" float func_020858c0(unsigned char* arg0);
-extern "C" float func_02085888(unsigned char* arg0);
+extern "C" float GetWeaponElementalDamageMultiplier_02085a80(Struct_02085a80*);
+extern "C" float GetWeaponHumanoidDamageMultiplier_020858c0(unsigned char* memberData);
+extern "C" float GetWeaponAquaticDamageMultiplier_02085888(unsigned char* memberData);
 struct Struct_ov024_021fa7ec_5;
 extern "C" int HasFireBarrier_ov024_021fb430(Struct_ov024_021fa7ec_5*);
 struct Struct_ov024_021fa7ec_6;
@@ -167,7 +167,7 @@ extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
 extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char* memberData);
-extern "C" int func_02085128(unsigned char* arg0);
+extern "C" int IsMetalDamageBonusWeaponEquipped_02085128(unsigned char* memberData);
 
 struct Struct_ov024_021fefa0 { float chainMultipliers_0_[4]; };
 extern struct Struct_ov024_021fefa0 data_ov024_021fefa0;
@@ -253,40 +253,40 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
 
     if (member && (actionData->flags_10_ & 0x40000)) {
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 1, 0)) {
-            damageMultiplier = damageMultiplier * func_02085968((char*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponBeastDamageMultiplier_02085968((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 2, 0)) {
-            damageMultiplier = damageMultiplier * func_02085818(member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponDragonDamageMultiplier_02085818(member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 3, 0)) {
             damageMultiplier = damageMultiplier * GetWeaponBugDamageMultiplier_02085a10((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 4, 0)) {
-            damageMultiplier = damageMultiplier * func_02085a48((Struct_02085a48*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponBirdDamageMultiplier_02085a48((Struct_02085a48*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 5, 0)) {
             damageMultiplier = damageMultiplier * GetWeaponPlantDamageMultiplier_020859d8((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 6, 0)) {
-            damageMultiplier = damageMultiplier * func_020859a0((char*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponMaterialDamageMultiplier_020859a0((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 7, 0)) {
-            damageMultiplier = damageMultiplier * func_02085930((char*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponMachineDamageMultiplier_02085930((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 8, 0)) {
-            damageMultiplier = damageMultiplier * func_02085850(member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponZombieDamageMultiplier_02085850(member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 9, 0)) {
-            damageMultiplier = damageMultiplier * func_020858f8(member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponDemonDamageMultiplier_020858f8(member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 10, 0)) {
-            damageMultiplier = damageMultiplier * func_02085a80((Struct_02085a80*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponElementalDamageMultiplier_02085a80((Struct_02085a80*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 11, 0)) {
-            damageMultiplier = damageMultiplier * func_020858c0(member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponHumanoidDamageMultiplier_020858c0(member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 12, 0)) {
-            damageMultiplier = damageMultiplier * func_02085888(member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponAquaticDamageMultiplier_02085888(member->pPartyMemberData_150_);
         }
     }
 
@@ -416,7 +416,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
             if ((actionData->flags_10_ & 0x40000) && IsOneDamageWeaponEquipped_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
                 minimumDamage = 1.0f;
             }
-            if ((actionData->flags_10_ & 0x40000) && func_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+            if ((actionData->flags_10_ & 0x40000) && IsMetalDamageBonusWeaponEquipped_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {
                 averageDamage += 1.0f;
                 minimumDamage += 1.0f;
             }

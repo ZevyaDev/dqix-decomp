@@ -7,14 +7,14 @@ struct Struct_02072398 {
     short stringFileNumber_2_;
     short unknown_4_[18];
     unsigned short pricePercent_28_;
-    unsigned char unknown_2a_;
+    unsigned char shopKind_2a_;
     unsigned char unknown_2b_;
 };
 
 struct Struct_02072560 {
-    struct Struct_02072398* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    struct Struct_02072398* pShopRecords_0_;
+    short recordCapacity_4_;
+    short recordCount_6_;
 };
 
 struct Struct_02108da8_2 {
@@ -22,7 +22,7 @@ struct Struct_02108da8_2 {
     struct Struct_02072560* unknown_4_;
 };
 
-extern "C" void func_02072560(struct Struct_02072560* arg0, struct Struct_02072398* arg1);
+extern "C" void AppendShopRecord_02072560(struct Struct_02072560* shopTable, struct Struct_02072398* shopRecord);
 
 extern Struct_02108da8_2 gShopScriptContext_02108da8;
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_02072398(Script::Parameter* arg0, int arg1) {
         var1++;
     }
     var0.pricePercent_28_ = 100;
-    var0.unknown_2a_ = 0;
+    var0.shopKind_2a_ = 0;
     var0.shopId_0_ = (arg0++)->ToInt();
     var0.stringFileNumber_2_ = (arg0++)->ToInt();
     arg1 -= 2;
@@ -52,8 +52,8 @@ extern "C" ARM int func_02072398(Script::Parameter* arg0, int arg1) {
         arg1--;
     }
     if (arg1 != 0) {
-        var0.unknown_2a_ = arg0[0].ToInt();
+        var0.shopKind_2a_ = arg0[0].ToInt();
     }
-    func_02072560(gShopScriptContext_02108da8.unknown_4_, &var0);
+    AppendShopRecord_02072560(gShopScriptContext_02108da8.unknown_4_, &var0);
     return 1;
 }

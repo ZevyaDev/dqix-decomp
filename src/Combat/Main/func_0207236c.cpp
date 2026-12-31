@@ -3,7 +3,7 @@
 
 struct Struct_0201c1c8;
 
-extern "C" void func_020724f4(int arg0, int arg1, int arg2);
+extern "C" void AllocateShopTable_020724f4(int shopTable, int allocator, int capacity);
 
 struct Struct_02108da8 {
     int unknown_0_;
@@ -15,6 +15,6 @@ extern struct Struct_02108da8 gShopScriptContext_02108da8;
 // USA: func_0207236c
 extern "C" ARM int func_0207236c(Script::Parameter* arg0) {
     const Script::Parameter* var0 = arg0;
-    func_020724f4(gShopScriptContext_02108da8.unknown_4_, gShopScriptContext_02108da8.unknown_0_, (unsigned short)var0[0].ToInt());
+    AllocateShopTable_020724f4(gShopScriptContext_02108da8.unknown_4_, gShopScriptContext_02108da8.unknown_0_, (unsigned short)var0[0].ToInt());
     return 1;
 }

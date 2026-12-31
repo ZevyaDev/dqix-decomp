@@ -68,7 +68,7 @@ extern "C" Struct_ov000_0217e558_5* FindPartyMemberPanel_ov000_02161318(Struct_o
 extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(Struct_ov000_0217e558_5*);
 
 extern "C" Struct_ov000_0217e558_4* FindActionData_02079e2c(char*, int);
-extern "C" void func_ov000_02175b54(Struct_ov000_0217e558*);
+extern "C" void StartCoOpDeGraceTargetSelection_ov000_02175b54(Struct_ov000_0217e558*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217e558*, int, int, int, int, int);
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
         if (!var6) return;
         Struct_ov000_0217e558_4* var7 = FindActionData_02079e2c((char*)var6, arg0->unknown_10_[arg0->unknown_1d6d_]);
         if (!var7) return;
-        func_ov000_02175b54(arg0);
+        StartCoOpDeGraceTargetSelection_ov000_02175b54(arg0);
         GameState* var8 = GameState::GetInstance();
         Struct_ov000_0217e558_3* var9 = (Struct_ov000_0217e558_3*)GetParty_02010828(var8);
         Struct_ov000_0217e558_5* var10 = FindPartyMemberPanel_ov000_02161318(arg0, GetProtagonistObjectIndex_020100a8(var8));

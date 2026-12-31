@@ -114,7 +114,7 @@ extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov000_02163b14(void* arg0, void* arg1);
 extern "C" void func_ov000_02163b40(void* arg0);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
-extern "C" void func_02046968(Struct_02046968* arg0);
+extern "C" void AdvanceQueue_02046968(Struct_02046968* queue);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ApplyPlayerControlRequest_02039830(void* object);
 extern "C" void CloseChoiceListInstantly_0205ce94(unsigned char* choiceList);
@@ -222,7 +222,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
         SetFlags04(gameResources, task->savedDisplayFlags_38_);
     }
     task->isJoining_b_ = 0;
-    func_02046968((Struct_02046968*)queue);
+    AdvanceQueue_02046968((Struct_02046968*)queue);
     Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
     int isControlRestored = 1;
     if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {

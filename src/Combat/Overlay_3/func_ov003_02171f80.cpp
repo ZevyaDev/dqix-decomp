@@ -9,7 +9,7 @@ enum { Enum_ov003_02171f80_2112 = 0x840 };
 
 
 struct Struct_0209859c;
-extern "C" struct Struct_0209859c* func_0209859c(struct Struct_0209859c* arg0, void* arg1);
+extern "C" struct Struct_0209859c* FindGuestRecordByPlayerId_0209859c(struct Struct_0209859c* questersRest, void* playerId);
 extern "C" void* GetZone3D_02012fe4(void* arg0);
 
 struct Struct_ov003_02170d88_13 {
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov003_02171f80(struct Struct_ov003_02170d88_13* arg0) {
 	unsigned char* var1 = arg0->unknown_8_[0];
 	int var2 = 0;
 	while (var2 < 0x32) {
-		if (func_0209859c((struct Struct_0209859c*)(var0 + Enum_ov003_02171f80_2112), var1) == NULL) {
+		if (FindGuestRecordByPlayerId_0209859c((struct Struct_0209859c*)(var0 + Enum_ov003_02171f80_2112), var1) == NULL) {
 			memset(var1, 0, 8);
 			arg0->recentPlayerCount_198_ -= 1;
 		}

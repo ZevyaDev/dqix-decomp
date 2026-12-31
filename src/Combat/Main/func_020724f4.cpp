@@ -2,20 +2,20 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020724f4 {
-    void* pEntries_0_;
-    unsigned short entryCapacity_4_;
-    unsigned short entryCount_6_;
+    void* pShopRecords_0_;
+    unsigned short recordCapacity_4_;
+    unsigned short recordCount_6_;
 };
 
-// USA: func_020724f4
-extern "C" ARM void func_020724f4(Struct_020724f4* arg0, SafeAllocator* arg1, unsigned int arg2) {
-    if (arg0->pEntries_0_ != NULL) {
+// USA: AllocateShopTable_020724f4
+extern "C" ARM void AllocateShopTable_020724f4(Struct_020724f4* shopTable, SafeAllocator* allocator, unsigned int capacity) {
+    if (shopTable->pShopRecords_0_ != NULL) {
         return;
     }
-    arg0->entryCount_6_ = 0;
-    arg0->entryCapacity_4_ = arg2;
-    arg0->pEntries_0_ = arg1->Allocate(arg2 * 0x2c);
-    for (unsigned short var0 = 0; var0 < arg2; var0++) {
-        *(short*)((char*)arg0->pEntries_0_ + var0 * 0x2c) = -1;
+    shopTable->recordCount_6_ = 0;
+    shopTable->recordCapacity_4_ = capacity;
+    shopTable->pShopRecords_0_ = allocator->Allocate(capacity * 0x2c);
+    for (unsigned short i = 0; i < capacity; i++) {
+        *(short*)((char*)shopTable->pShopRecords_0_ + i * 0x2c) = -1;
     }
 }

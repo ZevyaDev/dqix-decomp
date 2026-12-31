@@ -15,15 +15,15 @@ extern int gEventListScriptOpcodes_020f0b80;
 
 struct Struct_02108d70_4 {
     short unknown_0_;
-    unsigned short unknown_2_;
-    short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short middleRangeDoneFlagBase_2_;
+    short entryCount_4_;
+    unsigned short questDoneFlagBase_6_;
     char unknown_8_[0xc - 0x8];
-    int unknown_c_;
+    int isEventFound_c_;
     char unknown_10_[0x18 - 0x10];
-    int unknown_18_;
+    int eventId_18_;
     char unknown_1c_[0x20 - 0x1c];
-    int unknown_20_;
+    int pEventRecord_20_;
 };
 extern struct Struct_02108d70_4 gEventListScriptContext_02108d70;
 
@@ -43,33 +43,33 @@ struct Struct_02071488 {
     short doneFlagOffset_46_;
 };
 
-// USA: func_02071488
-extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg2, struct Struct_02071488* arg3) {
-    char var0[0x430];
+// USA: RunEventListScript_02071488
+extern "C" ARM int RunEventListScript_02071488(struct Struct_02013fb4* fileData, int fileSize, int eventId, struct Struct_02071488* eventRecord) {
+    char runner[0x430];
 
-    gEventListScriptContext_02108d70.unknown_20_ = (int)arg3;
-    gEventListScriptContext_02108d70.unknown_18_ = arg2;
-    gEventListScriptContext_02108d70.unknown_c_ = 0;
-    gEventListScriptContext_02108d70.unknown_4_ = 0;
+    gEventListScriptContext_02108d70.pEventRecord_20_ = (int)eventRecord;
+    gEventListScriptContext_02108d70.eventId_18_ = eventId;
+    gEventListScriptContext_02108d70.isEventFound_c_ = 0;
+    gEventListScriptContext_02108d70.entryCount_4_ = 0;
 
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gEventListScriptOpcodes_020f0b80);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg0, arg1);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    ((Script*)((struct Struct_0201f040*)runner))->Initialize();
+    ((Script*)((struct Struct_0201f040*)runner))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gEventListScriptOpcodes_020f0b80);
+    ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
+    ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 
-    arg3->unknown_7_ = 0;
-    arg3->isQuestEvent_8_ = 0;
-    if (arg2 >= 0x5208 && arg2 < 0x9c40) {
-        arg3->unknown_7_ = 1;
-        if (arg3->doneFlagOffset_46_ >= 0) {
-            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + gEventListScriptContext_02108d70.unknown_2_;
+    eventRecord->unknown_7_ = 0;
+    eventRecord->isQuestEvent_8_ = 0;
+    if (eventId >= 0x5208 && eventId < 0x9c40) {
+        eventRecord->unknown_7_ = 1;
+        if (eventRecord->doneFlagOffset_46_ >= 0) {
+            eventRecord->doneFlagOffset_46_ = eventRecord->doneFlagOffset_46_ + gEventListScriptContext_02108d70.middleRangeDoneFlagBase_2_;
         }
-    } else if (arg2 >= 0x9c40) {
-        arg3->isQuestEvent_8_ = 1;
-        if (arg3->doneFlagOffset_46_ >= 0) {
-            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + gEventListScriptContext_02108d70.unknown_6_;
+    } else if (eventId >= 0x9c40) {
+        eventRecord->isQuestEvent_8_ = 1;
+        if (eventRecord->doneFlagOffset_46_ >= 0) {
+            eventRecord->doneFlagOffset_46_ = eventRecord->doneFlagOffset_46_ + gEventListScriptContext_02108d70.questDoneFlagBase_6_;
         }
     }
 
-    return gEventListScriptContext_02108d70.unknown_c_;
+    return gEventListScriptContext_02108d70.isEventFound_c_;
 }

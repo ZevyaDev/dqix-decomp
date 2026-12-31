@@ -21,7 +21,7 @@ extern "C" void ResetGameSpeedAndDeltaTime_02010124(GameState_0200f3a4_9* gameSt
 extern "C" void ClearTreasureMapRequest_020118fc(void* gameState);
 extern "C" void* func_020d6c00();
 struct Struct_0200f3a4_10;
-extern "C" void func_02046730(Struct_0200f3a4_10* arg0);
+extern "C" void ResetGlobalFlags_02046730(Struct_0200f3a4_10* globalFlags);
 struct Struct_0200f3a4_11;
 extern "C" void ResetPalTimer_0200fad4(Struct_0200f3a4_11* timer);
 
@@ -303,7 +303,7 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     *(int*)(var1 + J(0x71f0)) = 0;
     *(int*)(var1 + J(0x71f4)) = 0;
 
-    func_02046730((Struct_0200f3a4_10*)func_020d6c00());
+    ResetGlobalFlags_02046730((Struct_0200f3a4_10*)func_020d6c00());
 
     memset(var1 + J(0x7504), 0, 0xec);
     memset(var1 + J(0x75f0), 0, 0x4d0);

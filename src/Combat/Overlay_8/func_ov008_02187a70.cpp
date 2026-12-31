@@ -33,29 +33,29 @@ struct Struct_ov008_02187a70 {
     unsigned char nextWindowId_1e1_;
     char unknown_1e2_[0x1e5 - 0x1e2];
     unsigned char unknown_1e5_;
-    unsigned char unknown_1e6_;
+    unsigned char isNextWindowFrameless_1e6_;
     unsigned char fontSize_1e7_;
 };
 
-// USA: func_ov008_02187a70
-extern "C" ARM void func_ov008_02187a70(Struct_ov008_02187a70* arg0, int arg1) {
-    arg0->nextWidth_1d0_ = 0x12;
-    arg0->nextHeight_1d2_ = R(0xc,0xb);
-    arg0->nextX_1d4_ = 0xd;
-    arg0->nextY_1d6_ = 3;
-    arg0->nextTextX_1d8_ = 2;
-    arg0->nextTextY_1da_ = 1;
-    arg0->nextCharacterAdvance_1dc_ = 0xa;
-    arg0->nextLineHeight_1de_ = 0xf;
-    arg0->fontSize_1e7_ = 0xa;
-    arg0->nextWindowId_1e1_ = 3;
-    arg0->unknown_1e5_ = 1;
-    arg0->unknown_1e6_ = 1;
-    memset(arg0->pTextBuffer_b8_, 0, R(0x800,0x960));
-    AppendBattleRecordsCounts_ov008_02187b20(arg0, arg0->pTextBuffer_b8_, arg1);
+// USA: OpenBattleRecordsCountsWindow_ov008_02187a70
+extern "C" ARM void OpenBattleRecordsCountsWindow_ov008_02187a70(Struct_ov008_02187a70* battleRecords, int clearRecords) {
+    battleRecords->nextWidth_1d0_ = 0x12;
+    battleRecords->nextHeight_1d2_ = R(0xc,0xb);
+    battleRecords->nextX_1d4_ = 0xd;
+    battleRecords->nextY_1d6_ = 3;
+    battleRecords->nextTextX_1d8_ = 2;
+    battleRecords->nextTextY_1da_ = 1;
+    battleRecords->nextCharacterAdvance_1dc_ = 0xa;
+    battleRecords->nextLineHeight_1de_ = 0xf;
+    battleRecords->fontSize_1e7_ = 0xa;
+    battleRecords->nextWindowId_1e1_ = 3;
+    battleRecords->unknown_1e5_ = 1;
+    battleRecords->isNextWindowFrameless_1e6_ = 1;
+    memset(battleRecords->pTextBuffer_b8_, 0, R(0x800,0x960));
+    AppendBattleRecordsCounts_ov008_02187b20(battleRecords, battleRecords->pTextBuffer_b8_, clearRecords);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->pTextBuffer_b8_, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304((char*)battleRecords + 0x130, battleRecords->pTextBuffer_b8_, 0, 0, 0, 0, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->pTextBuffer_b8_, 0, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304((char*)battleRecords + 0x130, battleRecords->pTextBuffer_b8_, 0, 0, 0, 0, 0, 0);
 #endif
 }

@@ -28,7 +28,7 @@ struct Struct_020da77c_2 {
     unsigned char effectKind_e_;
 };
 
-extern "C" void func_020dabd0(void*);
+extern "C" void RemoveVehicleEffectResources_020dabd0(void*);
 extern "C" Struct_020da1ac* func_020daa20(unsigned char*);
 extern "C" void ResetVehicleEffectLoad_020da22c(Struct_020da1ac*);
 
@@ -43,7 +43,7 @@ extern "C" ARM int StartVehicleEffectLoad_020da77c(Struct_020da77c_2* vehicleEff
     if (!loader) return 0;
     if (vehicleEffects->flags_d_ & 1) return 0;
     if (vehicleEffects->effectKind_e_ != 0) {
-        func_020dabd0(vehicleEffects);
+        RemoveVehicleEffectResources_020dabd0(vehicleEffects);
     }
     allocator = vehicleEffects->pAllocator_0_;
     if (!allocator) return 0;

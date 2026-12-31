@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 
-extern "C" void func_0207051c(void* arg0, unsigned short arg1, int arg2);
+extern "C" void DrawColorFade_0207051c(void* colorFade, unsigned short color, int alpha);
 
 struct Struct_020707c8 {
     unsigned char unknown_0_;
@@ -28,7 +28,7 @@ extern "C" ARM void UpdateColorFade_020707c8(struct Struct_020707c8* colorFade) 
         colorFade->unknown_8_ = 0;
         if (colorFade->targetLevel_4_ == 1) colorFade->unknown_0_ = 0;
     }
-    func_0207051c(colorFade, colorFade->color_2_, (int)colorFade->level_c_);
+    DrawColorFade_0207051c(colorFade, colorFade->color_2_, (int)colorFade->level_c_);
     if (colorFade->unknown_8_ > 0) return;
     if (colorFade->clearFadeFrames_10_ <= 0) return;
     colorFade->unknown_8_ = (int)((float)colorFade->clearFadeFrames_10_ * 16.66699981689453f);

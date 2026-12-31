@@ -76,7 +76,7 @@ extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_02193dc4_3* zone, int blockIndex, Struct_ov017_02193dc4_4* packedTriangles, Struct_ov017_02193dc4 searchBox, Struct_ov017_02193dc4_2* object);
 extern "C" void ClearWallCollision_02033f2c(struct Struct_02033f2c* object);
-extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
+extern "C" void SetGroundAttributes_02033f6c(void* object, Struct_02033f6c* groundAttributes);
 
 // USA: UpdateStarflightGroundAttributes_ov017_02193dc4
 extern "C" ARM int UpdateStarflightGroundAttributes_ov017_02193dc4(Struct_ov017_02193dc4_2* starflight) {
@@ -136,7 +136,7 @@ extern "C" ARM int UpdateStarflightGroundAttributes_ov017_02193dc4(Struct_ov017_
                 if (collisionEntry != NULL && (collisionResource = collisionEntry->pResource_24_) != NULL && (collision = collisionResource->pCollision_4_) != NULL) {
                     if (collision->unknown_0_->unknown_0_ == 3) {
                         Struct_02033f6c groundAttributes = collision->pTriangleAttributes_14_[packedTriangles.groundAttributeIndices_920_[groundTriangleIndex]];
-                        func_02033f6c(starflight, &groundAttributes);
+                        SetGroundAttributes_02033f6c(starflight, &groundAttributes);
                     }
                 }
             }

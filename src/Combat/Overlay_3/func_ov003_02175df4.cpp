@@ -35,7 +35,7 @@ extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int i
 
 struct Struct_ov003_02175df4 {
     char unknown_0_[0x8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
 };
 
 struct Struct_ov003_02175df4_2 {
@@ -55,38 +55,38 @@ struct Struct_ov003_02175df4_2 {
     signed char quantity_103c_;
 };
 
-// USA: func_ov003_02175df4
-extern "C" ARM int func_ov003_02175df4(Struct_ov003_02175df4_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = (char*)GetParty_02010828(var0);
-    if (arg0->sellKindCursorTextId_100c_ == 0x77) {
-        return RemoveEquipmentFromBag_0207c484((struct EquipmentBag_0207c484*)(var1 + 0x1d4), arg0->itemId_103a_, arg0->quantity_103c_, arg0->pSelectedItem_8_->unknown_8_0_);
+// USA: RemoveSoldItem_ov003_02175df4
+extern "C" ARM int RemoveSoldItem_ov003_02175df4(Struct_ov003_02175df4_2* shop) {
+    GameState* gameState = GameState::GetInstance();
+    char* party = (char*)GetParty_02010828(gameState);
+    if (shop->sellKindCursorTextId_100c_ == 0x77) {
+        return RemoveEquipmentFromBag_0207c484((struct EquipmentBag_0207c484*)(party + 0x1d4), shop->itemId_103a_, shop->quantity_103c_, shop->pSelectedItem_8_->category_8_0_);
     }
-    int var2;
-    switch (arg0->memberCount_1030_) {
+    int ownerWindowId;
+    switch (shop->memberCount_1030_) {
     case 1:
-        var2 = 0x11;
+        ownerWindowId = 0x11;
         break;
     case 2:
-        var2 = 0x12;
+        ownerWindowId = 0x12;
         break;
     case 3:
-        var2 = 0x13;
+        ownerWindowId = 0x13;
         break;
     case 4:
-        var2 = 0x14;
+        ownerWindowId = 0x14;
         break;
     }
-    short var3 = arg0->ownerCursorTextId_1010_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_89c_, var2);
-    if (arg0->memberCount_1030_ > var3) {
-        GameObject* var4 = var0->GetPartyMemberByIndex(arg0->memberIndices_101c_[var3]);
-        if (var4 == NULL) {
+    short ownerIndex = shop->ownerCursorTextId_1010_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(shop->pMenuLayout_89c_, ownerWindowId);
+    if (shop->memberCount_1030_ > ownerIndex) {
+        GameObject* member = gameState->GetPartyMemberByIndex(shop->memberIndices_101c_[ownerIndex]);
+        if (member == NULL) {
             return 0;
         }
-        short var5 = arg0->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_89c_, 0x15);
-        RemoveHeldItemByIndex_0208386c(func_02053c6c((unsigned char*)var4), (signed char)var5);
+        short heldItemIndex = shop->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(shop->pMenuLayout_89c_, 0x15);
+        RemoveHeldItemByIndex_0208386c(func_02053c6c((unsigned char*)member), (signed char)heldItemIndex);
         return 1;
     }
-    RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var1, arg0->itemId_103a_, arg0->quantity_103c_);
+    RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)party, shop->itemId_103a_, shop->quantity_103c_);
     return 1;
 }

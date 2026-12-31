@@ -2,7 +2,7 @@
 #include "Graphics/OBJSpriteSet.h"
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 #if defined(jpn)
 extern "C" void SetSpriteDrawPosition_020e27ec(SpriteList_0205a254*, int, short, short);
 #endif
@@ -17,10 +17,10 @@ extern "C" ARM void DrawGuestListCursor_ov003_0217033c(char* guestList) {
     short x, y;
     GetGuestListCursorPosition_ov003_021703f0(guestList, &x, &y);
 
-    SpriteAnimation_0205a254_2* sprite;
+    Sprite_0205a254_2* sprite;
     if (x != 0 && y != 0) {
         ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
-        sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
         if (sprite != NULL) {
             *(unsigned char*)((char*)sprite + 0x15) |= 8;
         }
@@ -31,7 +31,7 @@ extern "C" ARM void DrawGuestListCursor_ov003_0217033c(char* guestList) {
         short spriteX, spriteY;
         spriteY = y;
         spriteX = x;
-        sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
         if (sprite != NULL) {
             *(short*)((char*)sprite + 0x4) = spriteX;
             *(short*)((char*)sprite + 0x6) = spriteY;
@@ -40,7 +40,7 @@ extern "C" ARM void DrawGuestListCursor_ov003_0217033c(char* guestList) {
         ((OBJSpriteSet*)(guestList + 0x68))->DrawAll();
         return;
     }
-    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
         *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }

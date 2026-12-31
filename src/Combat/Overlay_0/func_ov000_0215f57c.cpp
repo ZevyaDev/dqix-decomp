@@ -4,7 +4,7 @@
 
 struct Struct_020891b0 {
     unsigned char unknown_0_[0x3c];
-    unsigned char unknown_3c_0_ : 1;
+    unsigned char isExtraActionPatternFlipped_3c_0_ : 1;
 };
 
 struct Struct_ov000_0215f57c {
@@ -26,7 +26,7 @@ struct Struct_ov000_02182a6c {
 };
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" void func_020891b0(struct Struct_020891b0* arg0);
+extern "C" void FlipExtraActionPattern_020891b0(struct Struct_020891b0* stats);
 
 extern struct Struct_ov000_02182a6c gInitialEnemyExtraActionCounts_ov000_02182a6c;
 
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov000_0215f57c(struct Random* arg0, int arg1) {
     }
     struct Struct_ov000_0215f57c_2* var0 = (struct Struct_ov000_0215f57c_2*)GetEnemyByIndex_0200fea4(GameState::GetInstance(), arg1);
     struct Struct_ov000_0215f57c* var1 = var0->unknown_148_;
-    int var2 = var0->unknown_138_->unknown_3c_0_ ? 1 : 0;
+    int var2 = var0->unknown_138_->isExtraActionPatternFlipped_3c_0_ ? 1 : 0;
     int var3 = NextRandomMax(arg0, 2);
     struct Struct_ov000_02182a6c var4 = gInitialEnemyExtraActionCounts_ov000_02182a6c;
     var4.unknown_0_[1] = var3 != 0;
@@ -48,6 +48,6 @@ extern "C" ARM int func_ov000_0215f57c(struct Random* arg0, int arg1) {
     var4.unknown_0_[6] = var2 != 0 ? 0 : 1;
     var4.unknown_0_[7] = var2 == 0 ? 2 : 0;
     int var5 = var4.unknown_0_[var1->unknown_11_0_];
-    func_020891b0(var0->unknown_138_);
+    FlipExtraActionPattern_020891b0(var0->unknown_138_);
     return var5;
 }

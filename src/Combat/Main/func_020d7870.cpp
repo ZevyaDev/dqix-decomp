@@ -12,7 +12,7 @@ struct Struct_0214e33c {
     short unknown_0_;
     short unknown_2_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pAllocator_8_;
     void* unknown_c_;
 };
 extern struct Struct_0214e33c gBattleQuestMessageScriptContext_0214e33c;
@@ -22,7 +22,7 @@ extern int data_020f2308;
 extern "C" ARM void func_020d7870(void* arg0, void* arg1, struct Struct_02013fb4* arg2, int arg3, unsigned char arg4) {
     char var0[0x430];
     gBattleQuestMessageScriptContext_0214e33c.unknown_c_ = arg0;
-    gBattleQuestMessageScriptContext_0214e33c.unknown_8_ = arg1;
+    gBattleQuestMessageScriptContext_0214e33c.pAllocator_8_ = arg1;
     if (arg4 == 0) {
         gBattleQuestMessageScriptContext_0214e33c.unknown_4_ = (char*)arg0 + 4;
         gBattleQuestMessageScriptContext_0214e33c.unknown_0_ = *(short*)((char*)arg0 + 0x14);

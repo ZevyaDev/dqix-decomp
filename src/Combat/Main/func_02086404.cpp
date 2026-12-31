@@ -38,7 +38,7 @@ struct PattyMember_0201099c_20 {
     Appearance_020827c4 appearance_160_;
     unsigned char unknown_17c_[0xc0];
 };
-extern "C" void func_02082cdc(Struct_02082cdc*);
+extern "C" void ClearSeedBonus_02082cdc(Struct_02082cdc*);
 extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 
 // USA: InitPattyMember_02086404
@@ -51,7 +51,7 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
         pattyMember->experience_1c_[i] = 0;
         pattyMember->levels_2_[i] = 1;
         pattyMember->unknown_f_[i] = 0;
-        func_02082cdc(&pattyMember->seedBonuses_58_[i]);
+        ClearSeedBonus_02082cdc(&pattyMember->seedBonuses_58_[i]);
     }
     pattyMember->vocation_50_ = 0;
     pattyMember->takenVocations_54_ = 0;

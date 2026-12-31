@@ -12,28 +12,28 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" int sprintf(char*, const char*, ...);
 #endif
 
-// USA: func_02094b2c
-extern "C" ARM void func_02094b2c(FontLoader_0208cb08* arg0, int arg1, const char* arg2, unsigned char arg3,
-                               unsigned char arg4) {
+// USA: RequestEventFontLoad_02094b2c
+extern "C" ARM void RequestEventFontLoad_02094b2c(FontLoader_0208cb08* loader, int fontSetId, const char* eventFontName, unsigned char isPackArchive,
+                               unsigned char isNextPackArchive) {
 #if defined(jpn)
-    if (arg0->requestedFontSetId_34_ >= 0) return;
-    if (!arg2) return;
-    int var0 = func_020d2ff0(arg2);
-    if (!var0) return;
-    if (var0 >= 16) return;
-    if (arg0->unknown_40_ == 1000) {
-        int var1 = func_020d2ff0(arg0->unknown_44_);
-        if (var1 == var0 && memcmp(arg0->unknown_44_, arg2, var1) == 0) return;
+    if (loader->requestedFontSetId_34_ >= 0) return;
+    if (!eventFontName) return;
+    int nameLength = func_020d2ff0(eventFontName);
+    if (!nameLength) return;
+    if (nameLength >= 16) return;
+    if (loader->tailFontSetId_40_ == 1000) {
+        int loadedNameLength = func_020d2ff0(loader->eventFontName_44_);
+        if (loadedNameLength == nameLength && memcmp(loader->eventFontName_44_, eventFontName, loadedNameLength) == 0) return;
     }
-    memset(arg0->unknown_44_, 0, sizeof(arg0->unknown_44_));
-    sprintf(arg0->unknown_44_, arg2);
-    arg0->unknown_58_ = 0;
-    CancelFontLoad_02094ab0(arg0);
-    arg0->requestedFontSetId_34_ = arg1;
-    arg0->nextRequestedFontSetId_38_ = 1000;
-    arg0->loadState_56_ = 0;
-    arg0->unknown_57_ = 0;
-    arg0->unknown_61_ = arg3;
-    arg0->unknown_62_ = arg4;
+    memset(loader->eventFontName_44_, 0, sizeof(loader->eventFontName_44_));
+    sprintf(loader->eventFontName_44_, eventFontName);
+    loader->storyChapter_58_ = 0;
+    CancelFontLoad_02094ab0(loader);
+    loader->requestedFontSetId_34_ = fontSetId;
+    loader->nextRequestedFontSetId_38_ = 1000;
+    loader->loadState_56_ = 0;
+    loader->loadStep_57_ = 0;
+    loader->isPackArchive_61_ = isPackArchive;
+    loader->isNextPackArchive_62_ = isNextPackArchive;
 #endif
 }

@@ -72,7 +72,7 @@ extern "C" void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_9* bactReso
 extern "C" int func_ov025_021eb46c(Struct_ov025_021e9778* arg0);
 extern "C" int UpdateBACTEffectLoads_ov025_021eb204(Struct_ov025_021e9778_2* state);
 extern "C" void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e9778_3* bactResources);
-extern "C" void func_ov025_021ebb90(Struct_ov025_021e9778_4* arg0);
+extern "C" void UpdateResultDisplays_ov025_021ebb90(Struct_ov025_021e9778_4* resultDisplays);
 extern "C" void func_ov025_021e9a94(Struct_ov025_021e9778_5* arg0);
 extern "C" char* strcpy(char* arg0, const char* arg1);
 
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
         (*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)) = (*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->pNext_4_;
     }
     UpdateBACTActionMessages_ov025_021e9b2c((Struct_ov025_021e9778_3*)state);
-    func_ov025_021ebb90((Struct_ov025_021e9778_4*)(stateBytes + 0x22c));
+    UpdateResultDisplays_ov025_021ebb90((Struct_ov025_021e9778_4*)(stateBytes + 0x22c));
     data_ov025_021ef9a4 &= ~4;
     if ((*(int*)(stateBytes + 0x224)) != 0) {
         func_ov025_021e9a94((Struct_ov025_021e9778_5*)state);

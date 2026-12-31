@@ -29,8 +29,8 @@ extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" unsigned char IsOnLadder_02039d7c(char*);
 extern "C" void __clear(void*, int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_020a7f40(unsigned char*);
-extern "C" void func_020a7f34(unsigned char*);
+extern "C" void DisableShipControl_020a7f40(unsigned char*);
+extern "C" void EnableShipControl_020a7f34(unsigned char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 
 // USA: UpdateMenuIconTouch_ov017_0219a6b8
@@ -63,7 +63,7 @@ extern "C" ARM void UpdateMenuIconTouch_ov017_0219a6b8(GameResources* gameResour
             g_touchInput.GetTouchPoint(&pressedX, &pressedY);
             if (gameResources->unknown_3634_[spriteIndex] < pressedX && pressedX < gameResources->unknown_3634_[spriteIndex] + width && gameResources->unknown_3646_[spriteIndex] < pressedY && pressedY < gameResources->unknown_3646_[spriteIndex] + height) {
                 DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
-                if (ship && zoneId == 0x2710) func_020a7f40(ship);
+                if (ship && zoneId == 0x2710) DisableShipControl_020a7f40(ship);
                 gameResources->unknown_3658_[spriteIndex] = 1;
             }
         } else if (g_touchInput.isRepeatValid_ && (g_touchInput.currentReading_.isHeld)) {
@@ -84,17 +84,17 @@ extern "C" ARM void UpdateMenuIconTouch_ov017_0219a6b8(GameResources* gameResour
         } else if (g_touchInput.released_) {
             if (gameResources->unknown_3658_[spriteIndex]) {
                 EnablePlayerControl_020397c0(currentLeader);
-                if (ship && zoneId == 0x2710) func_020a7f34(ship);
+                if (ship && zoneId == 0x2710) EnableShipControl_020a7f34(ship);
             }
             if (gameResources->unknown_3658_[spriteIndex] == 1) {
                 gameResources->unknown_42e3_[1] = 1;
                 EnablePlayerControl_020397c0(currentLeader);
-                if (ship && zoneId == 0x2710) func_020a7f34(ship);
+                if (ship && zoneId == 0x2710) EnableShipControl_020a7f34(ship);
             }
             gameResources->unknown_3658_[spriteIndex] = 0;
         } else if (gameResources->unknown_3658_[spriteIndex]) {
             EnablePlayerControl_020397c0(currentLeader);
-            if (ship && zoneId == 0x2710) func_020a7f34(ship);
+            if (ship && zoneId == 0x2710) EnableShipControl_020a7f34(ship);
             gameResources->unknown_3658_[spriteIndex] = 0;
         }
         if (gameResources->unknown_3658_[spriteIndex]) return;

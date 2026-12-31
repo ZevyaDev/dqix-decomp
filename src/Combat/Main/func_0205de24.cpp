@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0205d304_2;
-extern "C" void func_0205d594(struct Struct_0205d304_2* arg0, unsigned char* arg1, unsigned char* arg2);
+extern "C" void GetBGLayerScreenAndIndex_0205d594(struct Struct_0205d304_2* bgLayer, unsigned char* outIsSubScreen, unsigned char* outBGIndex);
 
 struct TextWindow_0205de24 {
     char unknown_0_[0x4];
@@ -29,7 +29,7 @@ extern "C" ARM void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0
     unsigned char layerIsSubScreen, layerBGIndex;
     while (i < windowManager->bgLayerCount_b2_) {
         layer = windowManager->pBGLayers_98_ + i * 0x20;
-        func_0205d594((struct Struct_0205d304_2*)layer, &layerIsSubScreen, &layerBGIndex);
+        GetBGLayerScreenAndIndex_0205d594((struct Struct_0205d304_2*)layer, &layerIsSubScreen, &layerBGIndex);
         if (layerIsSubScreen == isSubScreen && layerBGIndex == bgIndex) {
             nextWindow->pBGLayer_4_ = layer;
             return;

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_0208977c;
-extern "C" void func_0208977c(struct Struct_0208977c* arg0);
+extern "C" void ClearCoverIndices_0208977c(struct Struct_0208977c* stats);
 
 struct Struct_ov000_0215d588 {
     char unknown_0_[0x138];
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov000_0215d588(struct Struct_ov000_0215d588_3* arg0) {
         GameState* var5 = GameState::GetInstance();
         Struct_ov000_0215d588* var6 = (Struct_ov000_0215d588*)var5->GetCombatantByIndex(var4);
         if (var6 != NULL) {
-            func_0208977c(var6->pCurrentStats_138_);
+            ClearCoverIndices_0208977c(var6->pCurrentStats_138_);
         }
     }
 }

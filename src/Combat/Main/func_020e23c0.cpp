@@ -8,10 +8,10 @@ struct Struct_020e23c0_2 {
 };
 struct Struct_020e23c0 {
     char unknown_0_[4];
-    struct Struct_020e23c0_2* unknown_4_;
+    struct Struct_020e23c0_2* pLayout_4_;
 };
 
-// USA: func_020e23c0
-extern "C" ARM int func_020e23c0(struct Struct_020e23c0* arg0, int arg1, int arg2, int arg3, short arg4, short arg5) {
-    return FillCanvasRect_0205b734(arg0->unknown_4_->pCanvas_4_, arg2, arg3, arg4, arg5, arg1);
+// USA: FillCanvasWindowRect_020e23c0
+extern "C" ARM int FillCanvasWindowRect_020e23c0(struct Struct_020e23c0* canvasWindow, int pixelValue, int left, int top, short right, short bottom) {
+    return FillCanvasRect_0205b734(canvasWindow->pLayout_4_->pCanvas_4_, left, top, right, bottom, pixelValue);
 }

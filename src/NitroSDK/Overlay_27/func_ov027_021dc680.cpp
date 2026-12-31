@@ -21,19 +21,19 @@ struct Struct_ov027_021dc680_3 {
 	unsigned char unknown_0_[8];
 	unsigned int gameId_8_;
 	unsigned short sessionId_c_;
-	unsigned short unknown_e_;
-	unsigned short unknown_10_;
-	unsigned short unknown_12_;
-	unsigned short unknown_14_;
+	unsigned short isVisibleToSearch_e_;
+	unsigned short maxChildCount_10_;
+	unsigned short isMultiboot_12_;
+	unsigned short isKeySharing_14_;
 	unsigned short unknown_16_;
 	unsigned short unknown_18_;
 	unsigned char unknown_1a_[0x500 - 0x1a];
-	unsigned short unknown_500_;
-	unsigned short unknown_502_;
+	unsigned short parentPacketSize_500_;
+	unsigned short childPacketSize_502_;
 	unsigned char* pReceiveBuffer_504_;
 	unsigned char unknown_508_[4];
-	unsigned char unknown_50c_;
-	unsigned char unknown_50d_;
+	unsigned char isSending_50c_;
+	unsigned char isWirelessRunning_50d_;
 	unsigned char unknown_50e_[0x518 - 0x50e];
 	unsigned short sendBufferSize_518_;
 	unsigned short receiveBufferSize_51a_;
@@ -47,11 +47,11 @@ struct Struct_ov027_021dc680_3 {
 
 struct Struct_ov027_021dc680 {
 	unsigned char unknown_0_[0x400];
-	unsigned char unknown_400_[0x1300 - 0x400];
-	Struct_ov027_021dc680_2 unknown_1300_;
-	unsigned short unknown_1316_;
+	unsigned char receiveBuffer_400_[0x1300 - 0x400];
+	Struct_ov027_021dc680_2 consoleInfo_1300_;
+	unsigned short isInitialized_1316_;
 	int unknown_1318_;
-	int unknown_131c_;
+	int isSendStartPending_131c_;
 	unsigned char unknown_1320_[0x1340 - 0x1320];
 };
 
@@ -96,54 +96,54 @@ extern "C" void func_020ca3ec(int arg0, void* arg1, unsigned int arg2);
 extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" unsigned int func_ov027_021dc618(void);
 
-// USA: func_ov027_021dc680
-extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2* arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4) {
-	Struct_ov027_021dc680_3* var0;
-	Struct_ov027_021dc680* var1;
-	int var2;
+// USA: InitMultibootParent_ov027_021dc680
+extern "C" ARM int InitMultibootParent_ov027_021dc680(void* wirelessBuffer, const Struct_ov027_021dc680_2* consoleInfo, unsigned int gameId, unsigned int sessionId, unsigned int dmaChannel) {
+	Struct_ov027_021dc680_3* wirelessWork;
+	Struct_ov027_021dc680* parent;
+	int priorState;
 
-	if (gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ != 0 && gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1316_ != 0) {
+	if (gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ != 0 && gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->isInitialized_1316_ != 0) {
 		return 2;
 	}
-	var0 = (Struct_ov027_021dc680_3*)(((unsigned int)arg0 + 31) & ~31);
-	var1 = (Struct_ov027_021dc680*)(((unsigned int)var0 + sizeof(Struct_ov027_021dc680_3) + 31) & ~31);
-	if (arg3 == 0x10000) {
-		arg3 = GetNextClockSeededSequenceNumber_020d4dd4();
+	wirelessWork = (Struct_ov027_021dc680_3*)(((unsigned int)wirelessBuffer + 31) & ~31);
+	parent = (Struct_ov027_021dc680*)(((unsigned int)wirelessWork + sizeof(Struct_ov027_021dc680_3) + 31) & ~31);
+	if (sessionId == 0x10000) {
+		sessionId = GetNextClockSeededSequenceNumber_020d4dd4();
 	}
-	var2 = DisableIRQInterrupts();
+	priorState = DisableIRQInterrupts();
 	data_ov027_021dd8f2 = 0xffff;
 	data_ov027_021dd8ec = 5;
 	data_ov027_021dd8ee = 40;
 	data_ov027_021dd8f0 = 40;
 	data_ov027_021dd8f8 = 1;
-	gMultibootWireless_ov027_021e33e0.dmaChannel_0_ = arg4;
-	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ = var0;
-	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ = var1;
-	func_020ca3ec(0, var0, sizeof(Struct_ov027_021dc680_3));
-	func_020ca390(0, var1, sizeof(Struct_ov027_021dc680));
-	inline_ov027_021dc680(var0, arg1);
-	VectorizedInvertedMemcpy(arg1, &var1->unknown_1300_, sizeof(Struct_ov027_021dc680_2));
-	if (arg1->deviceNameLength_1_ < 10) {
-		var1->unknown_1300_.deviceName_2_[arg1->deviceNameLength_1_] = 0;
+	gMultibootWireless_ov027_021e33e0.dmaChannel_0_ = dmaChannel;
+	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ = wirelessWork;
+	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ = parent;
+	func_020ca3ec(0, wirelessWork, sizeof(Struct_ov027_021dc680_3));
+	func_020ca390(0, parent, sizeof(Struct_ov027_021dc680));
+	inline_ov027_021dc680(wirelessWork, consoleInfo);
+	VectorizedInvertedMemcpy(consoleInfo, &parent->consoleInfo_1300_, sizeof(Struct_ov027_021dc680_2));
+	if (consoleInfo->deviceNameLength_1_ < 10) {
+		parent->consoleInfo_1300_.deviceName_2_[consoleInfo->deviceNameLength_1_] = 0;
 	}
-	var0->unknown_500_ = 0x100;
-	var0->unknown_502_ = 8;
-	var0->sendBufferSize_518_ = 0;
-	var0->receiveBufferSize_51a_ = 0;
-	var0->unknown_52c_ = 1;
-	var0->pReceiveBuffer_504_ = var1->unknown_400_;
-	var0->unknown_e_ = 0;
-	var0->unknown_12_ = 0;
-	var0->unknown_16_ = 1;
-	var0->unknown_14_ = 0;
-	var0->gameId_8_ = arg2;
-	var0->sessionId_c_ = arg3;
-	var0->unknown_18_ = func_ov027_021dc618() + 200;
-	var0->unknown_10_ = 15;
-	var0->unknown_50c_ = 0;
-	var0->unknown_50d_ = 0;
-	var1->unknown_1316_ = 1;
-	var1->unknown_131c_ = 0;
-	SetIRQInterruptState(var2);
+	wirelessWork->parentPacketSize_500_ = 0x100;
+	wirelessWork->childPacketSize_502_ = 8;
+	wirelessWork->sendBufferSize_518_ = 0;
+	wirelessWork->receiveBufferSize_51a_ = 0;
+	wirelessWork->unknown_52c_ = 1;
+	wirelessWork->pReceiveBuffer_504_ = parent->receiveBuffer_400_;
+	wirelessWork->isVisibleToSearch_e_ = 0;
+	wirelessWork->isMultiboot_12_ = 0;
+	wirelessWork->unknown_16_ = 1;
+	wirelessWork->isKeySharing_14_ = 0;
+	wirelessWork->gameId_8_ = gameId;
+	wirelessWork->sessionId_c_ = sessionId;
+	wirelessWork->unknown_18_ = func_ov027_021dc618() + 200;
+	wirelessWork->maxChildCount_10_ = 15;
+	wirelessWork->isSending_50c_ = 0;
+	wirelessWork->isWirelessRunning_50d_ = 0;
+	parent->isInitialized_1316_ = 1;
+	parent->isSendStartPending_131c_ = 0;
+	SetIRQInterruptState(priorState);
 	return 0;
 }

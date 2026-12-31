@@ -9,7 +9,7 @@
 
 struct Struct_ov014_021845ec;
 extern "C" int ResetMonsterHauntsLoad_ov014_02188d10(struct Struct_ov014_021845ec* monsterHaunts);
-extern "C" void func_ov014_02188d48(void* arg0, int arg1, void* arg2, unsigned int arg3, short arg4);
+extern "C" void BuildMonsterHaunts_ov014_02188d48(void* monsterHaunts, int allocator, void* fileData, unsigned int fileSize, short monsterListId);
 extern "C" int UpdateMonsterHauntsLoad_ov014_02188c34(void* monsterHaunts);
 
 extern int gMonsterHauntsFilePaths_ov014_021897c4;
@@ -35,7 +35,7 @@ extern "C" ARM int UpdateMonsterHauntsLoad_ov014_02188c34(void* monsterHaunts) {
     case 3: {
         int fileData = 0, fileSize = 0;
         ((BackgroundLoader*)(backgroundLoader))->GetLoadedFileByID((int)(*(int*)(monsterHauntsBytes + 0x18)), (void**)(&fileData), (unsigned int*)(&fileSize));
-        func_ov014_02188d48(monsterHauntsBytes, *(int*)(monsterHauntsBytes + 0x1c), (void*)fileData, (unsigned int)fileSize, *(short*)(monsterHauntsBytes + 0x14));
+        BuildMonsterHaunts_ov014_02188d48(monsterHauntsBytes, *(int*)(monsterHauntsBytes + 0x1c), (void*)fileData, (unsigned int)fileSize, *(short*)(monsterHauntsBytes + 0x14));
         ResetMonsterHauntsLoad_ov014_02188d10((struct Struct_ov014_021845ec*)monsterHauntsBytes);
         return 1;
     }

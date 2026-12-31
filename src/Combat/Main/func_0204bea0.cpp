@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_0204bea0
-extern "C" ARM int func_0204bea0(unsigned short* arg0) {
-    unsigned short var0 = arg0[0];
-    unsigned short var1 = var0 & 0x1f;
-    unsigned short var2 = (var0 & 0x3e0) >> 5;
-    unsigned short var3 = (var0 & 0x7c00) >> 10;
-    return var1 * 100 + 20000 + var2 * 10 + var3;
+// USA: GetWallLandingZoneId_0204bea0
+extern "C" ARM int GetWallLandingZoneId_0204bea0(unsigned short* wallAttributes) {
+    unsigned short packedId = wallAttributes[0];
+    unsigned short hundreds = packedId & 0x1f;
+    unsigned short tens = (packedId & 0x3e0) >> 5;
+    unsigned short ones = (packedId & 0x7c00) >> 10;
+    return hundreds * 100 + 20000 + tens * 10 + ones;
 }

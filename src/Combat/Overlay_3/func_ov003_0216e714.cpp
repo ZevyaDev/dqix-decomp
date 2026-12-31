@@ -20,7 +20,7 @@ extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
 extern "C" void func_0204f41c(void *arg0, short arg1, short arg2, void *arg3, int arg4, int arg5, short *arg6, short *arg7, int arg8);
 struct Struct_0201099c_3;
 extern "C" int func_020420e8(void *arg0, int arg1);
-extern "C" void func_0204e038(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void DrawTextWindowGlyphBitmap_0204e038(void *textWindow, char *glyph, int x, int y, int width, int height, int highNibbleColor, int lowNibbleColor);
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
 struct BGLayer_02020cb8_2;
@@ -380,11 +380,11 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(zone)) > 8) {
                 char *arrowGlyph = FindGlyphForFontSize_02042a50(8, gLeftArrowText_ov003_021802b9);
                 if (arrowGlyph != 0) {
-                    func_0204e038(&textWindow, arrowGlyph, 0xc, 0xb2, 8, 8, 0xf0, 0xf);
+                    DrawTextWindowGlyphBitmap_0204e038(&textWindow, arrowGlyph, 0xc, 0xb2, 8, 8, 0xf0, 0xf);
                 }
                 arrowGlyph = FindGlyphForFontSize_02042a50(8, gRightArrowText_ov003_021802bc);
                 if (arrowGlyph != 0) {
-                    func_0204e038(&textWindow, arrowGlyph, 0xee, 0xb2, 8, 8, 0xf0, 0xf);
+                    DrawTextWindowGlyphBitmap_0204e038(&textWindow, arrowGlyph, 0xee, 0xb2, 8, 8, 0xf0, 0xf);
                 }
                 func_0204f41c(&textWindow, 0x7e, 0xaf, gPageSeparatorText_ov003_0217f5bc, 8, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guestList->page_0_);

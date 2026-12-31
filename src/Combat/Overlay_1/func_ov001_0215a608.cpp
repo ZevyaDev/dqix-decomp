@@ -2,20 +2,20 @@
 #include "std_library_functions.h"
 #include "Combat/Overlay_1/EventArgs.h"
 
-struct Struct_ov001_0215a608 { int opcode_0_; int unknown_4_, unknown_8_, unknown_c_; int duration_10_; };
+struct Struct_ov001_0215a608 { int opcode_0_; int scaleX_4_, unknown_8_, unknown_c_; int duration_10_; };
 
 extern "C" struct Struct_ov001_0215a608* AppendActorScaleCommand_ov001_02159fd4(void);
 
-// USA: func_ov001_0215a608
-extern "C" ARM int func_ov001_0215a608(void* arg0, Struct_ov001_02158efc arg1, int arg2) {
-    struct Struct_ov001_0215a608* var0 = AppendActorScaleCommand_ov001_02159fd4();
-    if (var0 == NULL) return (int)var0;
-    if (arg2 <= 0) {
-        var0->opcode_0_ = 0x10;
+// USA: QueueActorScaleCommand_ov001_0215a608
+extern "C" ARM int QueueActorScaleCommand_ov001_0215a608(void* actorState, Struct_ov001_02158efc scale, int duration) {
+    struct Struct_ov001_0215a608* command = AppendActorScaleCommand_ov001_02159fd4();
+    if (command == NULL) return (int)command;
+    if (duration <= 0) {
+        command->opcode_0_ = 0x10;
     } else {
-        var0->opcode_0_ = 0x11;
+        command->opcode_0_ = 0x11;
     }
-    memcpy(&var0->unknown_4_, &arg1, 0xc);
-    var0->duration_10_ = arg2;
-    return arg2;
+    memcpy(&command->scaleX_4_, &scale, 0xc);
+    command->duration_10_ = duration;
+    return duration;
 }

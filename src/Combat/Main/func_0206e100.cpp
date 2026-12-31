@@ -2,13 +2,13 @@
 
 extern "C" void SetQuestState_0206e164(int flagManager, int questId, int state);
 
-// USA: func_0206e100
-extern "C" ARM void func_0206e100(int arg0, int arg1) {
-    if (arg1 >= 0xcc) {
+// USA: MarkQuestCompleted_0206e100
+extern "C" ARM void MarkQuestCompleted_0206e100(int flagManager, int questId) {
+    if (questId >= 0xcc) {
         return;
     }
-    if (arg1 < 0) {
+    if (questId < 0) {
         return;
     }
-    SetQuestState_0206e164(arg0, arg1, 3);
+    SetQuestState_0206e164(flagManager, questId, 3);
 }

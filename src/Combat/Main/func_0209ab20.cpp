@@ -3,7 +3,7 @@
 struct Struct_0209ab20_2 { unsigned short spellId_0_; unsigned short requiredLevel_2_; };
 struct Struct_0209ab20_3 {
     unsigned char unknown_0_[0xc];
-    struct Struct_0209ab20_2 unknown_c_[17];
+    struct Struct_0209ab20_2 listEntries_c_[17];
 };
 struct Struct_0209ab20 {
     unsigned char unknown_0_[0x100];
@@ -12,20 +12,20 @@ struct Struct_0209ab20 {
     int listEntryCounts_51c_[16];
 };
 struct Struct_02086f24_7 {
-    struct Struct_0209ab20* unknown_0_;
+    struct Struct_0209ab20* pBlock_0_;
 };
 
-// USA: func_0209ab20
-extern "C" ARM int func_0209ab20(struct Struct_02086f24_7* arg0, int arg1, int arg2, unsigned char* arg3) {
-    int var0;
-    int var1 = 0;
-    for (var0 = 0; var0 < arg0->unknown_0_->listEntryCounts_51c_[arg1]; var0++) {
-        unsigned short var2 = arg0->unknown_0_->vocationSpellLists_100_[arg1].unknown_c_[var0].requiredLevel_2_;
-        unsigned short var3 = arg0->unknown_0_->vocationSpellLists_100_[arg1].unknown_c_[var0].spellId_0_;
-        if (var2 <= arg2) {
-            arg3[var1] = (unsigned char)var3;
-            var1++;
+// USA: CollectSpellIdsForVocationAndLevel_0209ab20
+extern "C" ARM int CollectSpellIdsForVocationAndLevel_0209ab20(struct Struct_02086f24_7* table, int vocation, int level, unsigned char* spellIds) {
+    int i;
+    int spellCount = 0;
+    for (i = 0; i < table->pBlock_0_->listEntryCounts_51c_[vocation]; i++) {
+        unsigned short requiredLevel = table->pBlock_0_->vocationSpellLists_100_[vocation].listEntries_c_[i].requiredLevel_2_;
+        unsigned short spellId = table->pBlock_0_->vocationSpellLists_100_[vocation].listEntries_c_[i].spellId_0_;
+        if (requiredLevel <= level) {
+            spellIds[spellCount] = (unsigned char)spellId;
+            spellCount++;
         }
     }
-    return var1;
+    return spellCount;
 }

@@ -5,7 +5,7 @@ struct Struct_0209db28 {
     int eventId_8c_;
 };
 
-// USA: func_0209fe08
-extern "C" ARM void func_0209fe08(struct Struct_0209db28* arg0, int arg1) {
-    arg0->eventId_8c_ = arg1;
+// USA: SetQuestBattleEventId_0209fe08
+extern "C" ARM void SetQuestBattleEventId_0209fe08(struct Struct_0209db28* script, int eventId) {
+    script->eventId_8c_ = eventId;
 }

@@ -37,7 +37,7 @@ struct Struct_ov000_021554f4_11 {
 struct Struct_ov000_021554f4_12 {
     unsigned short currHP_0_;
     char unknown_2_[0x14 - 0x2];
-    Struct_ov000_021554f4_11 statusFlags_14_;
+    Struct_ov000_021554f4_11 statusAndTimedEffectFlags_14_;
     char unknown_1c_[0x21 - 0x1c];
     unsigned char stance_21_;
     Struct_ov000_021554f4_9 statusFields_22_;
@@ -73,7 +73,7 @@ struct Struct_ov000_021554f4_2 {
 };
 
 struct Struct_ov000_021554f4_3 {
-    Struct_ov000_021554f4_11 statusFlags_0_[2];
+    Struct_ov000_021554f4_11 statusAndTimedEffectFlags_0_[2];
     short monsterId_10_;
     short attackerIndex_12_;
     unsigned short actionId_14_;
@@ -176,10 +176,10 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
     Struct_ov000_021554f4_2* attacker = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(attackerIndex);
     defeatRecord = &battle->defeatRecords_5c60_[battle->defeatRecordCount_8e07_++];
     memset(defeatRecord, 0, sizeof(*defeatRecord));
-    unsigned int timedEffectFlags = enemy->inline_ov000_021554f4_7()->statusFlags_14_.timedEffectFlags_4_;
+    unsigned int timedEffectFlags = enemy->inline_ov000_021554f4_7()->statusAndTimedEffectFlags_14_.timedEffectFlags_4_;
     if (enemy->isRageMessagePending_181_) timedEffectFlags &= ~0x1000;
-    defeatRecord->statusFlags_0_[0].statusFlags_0_ = enemy->inline_ov000_021554f4_7()->statusFlags_14_.statusFlags_0_;
-    defeatRecord->statusFlags_0_[0].timedEffectFlags_4_ = timedEffectFlags;
+    defeatRecord->statusAndTimedEffectFlags_0_[0].statusFlags_0_ = enemy->inline_ov000_021554f4_7()->statusAndTimedEffectFlags_14_.statusFlags_0_;
+    defeatRecord->statusAndTimedEffectFlags_0_[0].timedEffectFlags_4_ = timedEffectFlags;
     defeatRecord->statusTypes_18_[0].poisonType_0_0_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4();
     defeatRecord->statusTypes_18_[0].inactiveCause_0_2_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
     defeatRecord->statusTypes_18_[0].dazzleType_0_6_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();
@@ -187,8 +187,8 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
     defeatRecord->stancesAndTension_1c_[0].tensionStage_0_4_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_6();
     defeatRecord->statusTypes_18_[0].fourceType_1_1_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_4();
     defeatRecord->buffStages_28_[0] = enemy->inline_ov000_021554f4_7()->buffStages_58_;
-    defeatRecord->statusFlags_0_[1].statusFlags_0_ = attacker->inline_ov000_021554f4_7()->statusFlags_14_.statusFlags_0_;
-    defeatRecord->statusFlags_0_[1].timedEffectFlags_4_ = attacker->inline_ov000_021554f4_7()->statusFlags_14_.timedEffectFlags_4_;
+    defeatRecord->statusAndTimedEffectFlags_0_[1].statusFlags_0_ = attacker->inline_ov000_021554f4_7()->statusAndTimedEffectFlags_14_.statusFlags_0_;
+    defeatRecord->statusAndTimedEffectFlags_0_[1].timedEffectFlags_4_ = attacker->inline_ov000_021554f4_7()->statusAndTimedEffectFlags_14_.timedEffectFlags_4_;
     defeatRecord->statusTypes_18_[1].poisonType_0_0_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4();
     defeatRecord->statusTypes_18_[1].inactiveCause_0_2_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
     defeatRecord->statusTypes_18_[1].dazzleType_0_6_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();

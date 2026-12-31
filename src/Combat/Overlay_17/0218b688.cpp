@@ -246,7 +246,7 @@ extern "C" void InitSubScreenDisplay_02020554(void* subScreenDisplay);
 extern "C" void* GetNoticeQueue_020936f8();
 extern "C" void InitNoticeQueue_020938f0(void* noticeQueueBytes);
 extern "C" void ResetNoticeQueue_020939ac(void* noticeQueue);
-extern "C" void func_0206ebf4(char*);
+extern "C" void ClearTalkCounts_0206ebf4(char*);
 extern "C" void* GetBattleJoinTable_0207d78c();
 struct Struct_0207d798;
 extern "C" void ResetBattleJoinTable_0207d798(Struct_0207d798*);
@@ -811,7 +811,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     *(int*)(gameResources->pSubScreenDisplay_36d0_ + 0x5a4) |= 1;
     void* noticeQueue = GetNoticeQueue_020936f8();
     InitNoticeQueue_020938f0(noticeQueue);
-    func_0206ebf4((char*)gameResources->unknown_44c4_);
+    ClearTalkCounts_0206ebf4((char*)gameResources->unknown_44c4_);
     void* battleJoinTable = GetBattleJoinTable_0207d78c();
     ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
     char* lightingManager = (char*)LightingManager::GetInstance();

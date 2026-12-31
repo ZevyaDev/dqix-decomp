@@ -8,7 +8,7 @@ struct Struct_ov023_021e1de8_2 {
 
 struct Struct_ov023_021e1de8 {
     int unknown_0_;
-    struct Struct_ov023_021e1de8_2* pItem_4_;
+    struct Struct_ov023_021e1de8_2* pItemData_4_;
     short unknown_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
@@ -41,17 +41,17 @@ extern "C" ARM short CountCollectedWardrobeEntries_ov023_021e1de8(struct Struct_
         struct Struct_ov023_021e1de8* entries = sortList->pEntries_4_;
         for (short i = 0; i < entryCount; i++) {
             struct Struct_ov023_021e1de8* entry = &entries[i];
-            if (entry->isCollected_e_1_ && entry->pItem_4_ != 0) {
+            if (entry->isCollected_e_1_ && entry->pItemData_4_ != 0) {
                 if (category >= 0 && subcategory >= 0) {
-                    if (entry->pItem_4_->category_8_0_ == category && entry->pItem_4_->subcategory_8_4_ == subcategory) {
+                    if (entry->pItemData_4_->category_8_0_ == category && entry->pItemData_4_->subcategory_8_4_ == subcategory) {
                         collectedCount = collectedCount + 1;
                     }
                 } else if (category >= 0) {
-                    if (entry->pItem_4_->category_8_0_ == category) {
+                    if (entry->pItemData_4_->category_8_0_ == category) {
                         collectedCount = collectedCount + 1;
                     }
                 } else if (subcategory >= 0) {
-                    if (entry->pItem_4_->subcategory_8_4_ == subcategory) {
+                    if (entry->pItemData_4_->subcategory_8_4_ == subcategory) {
                         collectedCount = collectedCount + 1;
                     }
                 }

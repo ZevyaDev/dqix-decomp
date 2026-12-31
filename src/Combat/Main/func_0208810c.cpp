@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
-// USA: func_0208810c
-extern "C" ARM int func_0208810c(unsigned char* arg0) {
-    int var0 = *(int*)(arg0 + 0x14);
-    if (var0 & 1) {
+// USA: CanReachSuperHighTension_0208810c
+extern "C" ARM int CanReachSuperHighTension_0208810c(unsigned char* stats) {
+    int statusFlags = *(int*)(stats + 0x14);
+    if (statusFlags & 1) {
         return 0;
     }
-    if (var0 & 0x1000000) {
+    if (statusFlags & 0x1000000) {
         return 0;
     }
-    if (var0 & 0x10) {
+    if (statusFlags & 0x10) {
         return 0;
     }
-    if (var0 & 0x80000) {
+    if (statusFlags & 0x80000) {
         return 0;
     }
-    return (var0 & 0x8) == 0;
+    return (statusFlags & 0x8) == 0;
 }

@@ -6,8 +6,8 @@ enum { Enum_02054234_396 = 0x180 };
 enum { Enum_02054234_396 = 0x18c };
 #endif
 
-// USA: func_02054234
-extern "C" ARM void func_02054234(void* arg0) {
-    unsigned int* var0 = (unsigned int*)((char*)arg0 + Enum_02054234_396);
-    *var0 = (*var0 & ~0x80) | 0x100;
+// USA: DeferPartyMemberAliveState_02054234
+extern "C" ARM void DeferPartyMemberAliveState_02054234(void* partyMember) {
+    unsigned int* memberFlags = (unsigned int*)((char*)partyMember + Enum_02054234_396);
+    *memberFlags = (*memberFlags & ~0x80) | 0x100;
 }

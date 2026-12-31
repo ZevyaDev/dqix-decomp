@@ -37,7 +37,7 @@ extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
 extern "C" unsigned int GetMovieITCMSize_ov016_0218fc78(void);
 extern "C" unsigned int GetMovieDTCMSize_ov016_0218fc84(void);
 extern "C" void InitMovieITCMAllocator_ov016_0218fc8c(unsigned int freeITCMStart, unsigned int freeITCMSize);
-extern "C" void func_ov016_0218fcac(unsigned int arg0, unsigned int arg1);
+extern "C" void InitMovieDTCMAllocator_ov016_0218fcac(unsigned int freeDTCMStart, unsigned int freeDTCMSize);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int GetMovieAudioBlockSampleCount_ov016_0218e6a8(void* decoder);
@@ -360,7 +360,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		freeDTCMSize = GetMovieDTCMSize_ov016_0218fc84();
 	}
 	InitMovieITCMAllocator_ov016_0218fc8c(GetFreeMemoryStart_020c8534(3), freeITCMSize);
-	func_ov016_0218fcac(GetFreeMemoryStart_020c8534(4), freeDTCMSize);
+	InitMovieDTCMAllocator_ov016_0218fcac(GetFreeMemoryStart_020c8534(4), freeDTCMSize);
 	NitroVM_Initialize(&topScreenMachine);
 	NitroVM_Initialize(&bottomScreenMachine);
 

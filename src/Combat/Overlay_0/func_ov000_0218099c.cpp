@@ -6,7 +6,7 @@ enum { Enum_ov000_0218099c_7538 = 0x1d72 };
 #endif
 
 extern "C" int OpenNextMemberCommandMenu_ov000_0217f62c(void* battleUI);
-extern "C" void func_ov000_02180594(void* arg0, int arg1, int arg2);
+extern "C" void UpdateSlidePositions_ov000_02180594(void* battleUI, int ticks, int allocator);
 
 struct Struct_ov000_0218099c {
     char unknown_0_[0x24];
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov000_0218099c(void* arg0, int arg1) {
                 if (!OpenNextMemberCommandMenu_ov000_0217f62c(var0)) {
                     return;
                 }
-                func_ov000_02180594(var0, arg1, 0);
+                UpdateSlidePositions_ov000_02180594(var0, arg1, 0);
                 *(unsigned short*)(var0 + Enum_ov000_0218099c_7538) &= ~0x8;
                 *(unsigned short*)(var0 + Enum_ov000_0218099c_7538) = (*(unsigned short*)(var0 + Enum_ov000_0218099c_7538) | 0x10) & ~0x20;
                 return;

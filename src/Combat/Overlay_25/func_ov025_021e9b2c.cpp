@@ -35,7 +35,7 @@ extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(vo
 extern "C" void ResetTargetArrows_ov025_021df9b0(void* targetArrows);
 struct BattleScene_ov000_02163a7c;
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
-extern "C" void* func_ov000_02169b04(struct Struct_ov000_02169b04* arg0, int arg1);
+extern "C" void* FindBACTCommand_ov000_02169b04(struct Struct_ov000_02169b04* bactEntry, int opcode);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" Struct_ov025_021e9b2c* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
@@ -66,8 +66,8 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
         bactResources->flags_1c4_ &= ~0x10;
         if (!(data_ov025_021ef9a4 & 0x20)) {
             data_ov025_021ef9a4 |= 0x20;
-            if (!((bactResources->pBACTEntry_0_ != NULL && func_ov000_02169b04(bactResources->pBACTEntry_0_, 0x69) != NULL) ||
-                  func_ov000_02169b04(bactResources->pBACTEntry_0_, 0x89) != NULL)) {
+            if (!((bactResources->pBACTEntry_0_ != NULL && FindBACTCommand_ov000_02169b04(bactResources->pBACTEntry_0_, 0x69) != NULL) ||
+                  FindBACTCommand_ov000_02169b04(bactResources->pBACTEntry_0_, 0x89) != NULL)) {
                 ApplyActorMPResults_ov025_021e9d14(bactResources);
             }
             int hasNoResultMessage = 1;

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_0203979c
-extern "C" ARM void func_0203979c(unsigned char* arg0, unsigned int arg1) {
+// USA: SetPartyMemberFlags_0203979c
+extern "C" ARM void SetPartyMemberFlags_0203979c(unsigned char* partyMember, unsigned int flagMask) {
 #if defined(jpn)
-    arg0[0x1c2] |= arg1;
+    partyMember[0x1c2] |= flagMask;
 #else
-    arg0[0x1ce] |= arg1;
+    partyMember[0x1ce] |= flagMask;
 #endif
 }

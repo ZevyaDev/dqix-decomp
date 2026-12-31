@@ -16,7 +16,7 @@ struct Struct_02055660 { void* pAllocator_0_; void* pEffectInstance_4_; int pObj
 
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);
-extern "C" int func_02055660(Struct_02055660* arg0, int arg1, int arg2, int arg3);
+extern "C" int StartBeffEffect_02055660(Struct_02055660* beffEffect, int beffResource, int object, int allocator);
 extern const Vector3fix gCombatantEffectModelScale_020ee20c;
 extern const Vector3fix gCombatantEffectSharedModelScale_020ee200;
 
@@ -177,7 +177,7 @@ extern "C" ARM void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int 
         combatantSlotsView->slots_0_[combatantIndex].velocity_c0_ = params.velocity_20_;
         combatantSlotsView->slots_0_[combatantIndex].flags_cc_.unknown_0_1_ = params.flags_11_.isFixedView_0_0_ != 0;
         InitBeffEffect_0205563c(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffectWords_0_);
-        func_02055660(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffect_0_, (int)&effect->beffResource_c0_, (int)&effect->object_14_, (int)&combatantSlotsView->allocator_a28_);
+        StartBeffEffect_02055660(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffect_0_, (int)&effect->beffResource_c0_, (int)&effect->object_14_, (int)&combatantSlotsView->allocator_a28_);
         Matrix4x3 startTransform;
         Mat4x3_WriteIdentity(&startTransform);
         Mat4x3_ApplyTranslation(&startTransform, &startTransform, params.position_2c_.x, params.position_2c_.y, params.position_2c_.z);

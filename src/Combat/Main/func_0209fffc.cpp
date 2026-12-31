@@ -6,11 +6,11 @@ struct Struct_0209fffc {
     unsigned int unknown_a_0_ : 16;
 };
 
-// USA: func_0209fffc
-extern "C" ARM void func_0209fffc(struct Struct_0209fffc* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->stealAttemptCount_8_0_ + arg1;
-    if (var0 > 0xffff) {
-        var0 = 0xffff;
+// USA: AddStealAttemptCountToSecondRecords_0209fffc
+extern "C" ARM void AddStealAttemptCountToSecondRecords_0209fffc(struct Struct_0209fffc* secondRecords, unsigned int count) {
+    unsigned int newCount = secondRecords->stealAttemptCount_8_0_ + count;
+    if (newCount > 0xffff) {
+        newCount = 0xffff;
     }
-    arg0->stealAttemptCount_8_0_ = var0;
+    secondRecords->stealAttemptCount_8_0_ = newCount;
 }

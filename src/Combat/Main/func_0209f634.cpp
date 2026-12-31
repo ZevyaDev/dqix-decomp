@@ -3,7 +3,7 @@
 
 struct Struct_0209f634_4 {
     char unknown_0_[0x12];
-    short unknown_12_;
+    short attackerIndex_12_;
     char unknown_14_[0x10];
     unsigned char weaponType_24_;
     char unknown_25_[0x1b];
@@ -13,66 +13,66 @@ struct Struct_0209f634 {
     union {
         struct {
             char unknown_0_[0x5c60];
-            Struct_0209f634_4 unknown_5c60_[256];
+            Struct_0209f634_4 defeatRecords_5c60_[256];
         };
         struct {
             char unknown1_0_[0x8e07];
-            unsigned char unknown_8e07_;
+            unsigned char defeatRecordCount_8e07_;
         };
     };
 };
 
 struct Struct_0209f634_2 {
-    Struct_0209f634_4 unknown_0_[16];
-    int unknown_400_;
+    Struct_0209f634_4 records_0_[16];
+    int keptRecordCount_400_;
 };
 
 struct Struct_0209f634_3 {
     int unknown_0_;
     Struct_0209f634* pBattle_4_;
     char unknown_8_[0x90];
-    int unknown_98_;
-    Struct_0209f634_2 unknown_9c_;
+    int matchingRecordCount_98_;
+    Struct_0209f634_2 matchingRecords_9c_;
     Struct_0209f634_4 keptRecords_4a0_[16];
 };
 
-// USA: func_0209f634
-extern "C" ARM void func_0209f634(Struct_0209f634_3* arg0, int arg1, int arg2) {
-    int var0 = sizeof(Struct_0209f634_4);
-    if (arg1 == 0) {
-        int var1;
-        int var2;
-        arg0->unknown_98_ = 0;
-        var1 = arg0->pBattle_4_->unknown_8e07_;
-        for (var2 = 0; var2 < var1; var2++) {
-            Struct_0209f634_4* var3 = &arg0->pBattle_4_->unknown_5c60_[var2];
-            if (var3 == NULL) continue;
-            int var4 = 0;
-            if (var3->unknown_12_ >= 7 && var3->unknown_12_ <= 18) var4 = 1;
-            if (!var4 && var3->weaponType_24_ == arg2) {
-                int var5 = arg0->unknown_98_++;
-                memcpy(&arg0->unknown_9c_.unknown_0_[var5], var3, var0);
+// USA: FilterDefeatRecordsByWeaponType_0209f634
+extern "C" ARM void FilterDefeatRecordsByWeaponType_0209f634(Struct_0209f634_3* script, int isNarrowingMatches, int weaponType) {
+    int recordSize = sizeof(Struct_0209f634_4);
+    if (isNarrowingMatches == 0) {
+        int defeatRecordCount;
+        int i;
+        script->matchingRecordCount_98_ = 0;
+        defeatRecordCount = script->pBattle_4_->defeatRecordCount_8e07_;
+        for (i = 0; i < defeatRecordCount; i++) {
+            Struct_0209f634_4* record = &script->pBattle_4_->defeatRecords_5c60_[i];
+            if (record == NULL) continue;
+            int isAttackerExcluded = 0;
+            if (record->attackerIndex_12_ >= 7 && record->attackerIndex_12_ <= 18) isAttackerExcluded = 1;
+            if (!isAttackerExcluded && record->weaponType_24_ == weaponType) {
+                int matchIndex = script->matchingRecordCount_98_++;
+                memcpy(&script->matchingRecords_9c_.records_0_[matchIndex], record, recordSize);
             }
         }
         return;
     }
-    arg0->unknown_9c_.unknown_400_ = 0;
-    memset(arg0->keptRecords_4a0_, 0, 0x400);
+    script->matchingRecords_9c_.keptRecordCount_400_ = 0;
+    memset(script->keptRecords_4a0_, 0, 0x400);
     {
-        Struct_0209f634_2* var6 = &arg0->unknown_9c_;
-        int var7;
-        for (var7 = 0; var7 < arg0->unknown_98_; var7++) {
-            Struct_0209f634_4* var8 = &var6->unknown_0_[var7];
-            int var9 = 0;
-            if (var8->unknown_12_ >= 7 && var8->unknown_12_ <= 18) var9 = 1;
-            if (!var9 && var8->weaponType_24_ == arg2) {
-                int var10 = arg0->unknown_9c_.unknown_400_;
-                int var11 = var6->unknown_400_;
-                var6->unknown_400_ = var11 + 1;
-                memcpy(&arg0->keptRecords_4a0_[var10], var8, var0);
+        Struct_0209f634_2* matchingRecords = &script->matchingRecords_9c_;
+        int i;
+        for (i = 0; i < script->matchingRecordCount_98_; i++) {
+            Struct_0209f634_4* matchingRecord = &matchingRecords->records_0_[i];
+            int isMatchingAttackerExcluded = 0;
+            if (matchingRecord->attackerIndex_12_ >= 7 && matchingRecord->attackerIndex_12_ <= 18) isMatchingAttackerExcluded = 1;
+            if (!isMatchingAttackerExcluded && matchingRecord->weaponType_24_ == weaponType) {
+                int keptIndex = script->matchingRecords_9c_.keptRecordCount_400_;
+                int keptRecordCount = matchingRecords->keptRecordCount_400_;
+                matchingRecords->keptRecordCount_400_ = keptRecordCount + 1;
+                memcpy(&script->keptRecords_4a0_[keptIndex], matchingRecord, recordSize);
             }
         }
     }
-    arg0->unknown_98_ = arg0->unknown_9c_.unknown_400_;
-    memcpy(arg0->unknown_9c_.unknown_0_, arg0->keptRecords_4a0_, 0x400);
+    script->matchingRecordCount_98_ = script->matchingRecords_9c_.keptRecordCount_400_;
+    memcpy(script->matchingRecords_9c_.records_0_, script->keptRecords_4a0_, 0x400);
 }

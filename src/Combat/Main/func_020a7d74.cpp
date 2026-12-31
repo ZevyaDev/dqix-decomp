@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_02033f5c(unsigned char* arg0);
+extern "C" int HasWallCollision_02033f5c(unsigned char* object);
 extern "C" void* GetWallAttributes_02033fc4(void* object);
-extern "C" int func_0204be78(unsigned short* arg0);
+extern "C" int CanDisembarkAtWall_0204be78(unsigned short* wallAttributes);
 struct Struct_02033f44;
 extern "C" void* GetCollidedWallTriangle_02033f44(Struct_02033f44*);
-extern "C" int func_0204bea0(unsigned short* arg0);
-extern "C" int func_0204be90(unsigned short* arg0);
+extern "C" int GetWallLandingZoneId_0204bea0(unsigned short* wallAttributes);
+extern "C" int GetWallLandingKind_0204be90(unsigned short* wallAttributes);
 
 struct Struct_020a7d74 {
     char unknown_0_[0x24];
@@ -29,14 +29,14 @@ extern "C" ARM int func_020a7d74(struct Struct_020a7d74_2* arg0, int* arg1, int*
     if (arg0->unknown_134_ == 0) {
         var1 = 0;
     }
-    if (func_02033f5c((unsigned char*)arg0) == 0) {
+    if (HasWallCollision_02033f5c((unsigned char*)arg0) == 0) {
         var1 = 0;
     }
     unsigned short* var2 = (unsigned short*)GetWallAttributes_02033fc4(arg0);
     if (var2 == 0) {
         var1 = 0;
     }
-    if (func_0204be78(var2) == 0) {
+    if (CanDisembarkAtWall_0204be78(var2) == 0) {
         var1 = 0;
     }
     if (var1 == 0) {
@@ -71,7 +71,7 @@ extern "C" ARM int func_020a7d74(struct Struct_020a7d74_2* arg0, int* arg1, int*
     if (arg0->unknown_138_ < 0x28) {
         return 0;
     }
-    *arg1 = func_0204bea0(var2);
-    *arg2 = func_0204be90(var2);
+    *arg1 = GetWallLandingZoneId_0204bea0(var2);
+    *arg2 = GetWallLandingKind_0204be90(var2);
     return 1;
 }

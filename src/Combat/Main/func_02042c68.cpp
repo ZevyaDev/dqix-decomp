@@ -23,7 +23,7 @@ extern "C" void SetWindowFrameSize_02042c3c(struct Struct_02042b98* frame, int w
 extern "C" void CloseMessageWindow_02043124(void* window);
 
 struct Struct_02042c68_2;
-extern "C" void func_02045824(struct Struct_02042c68_2* arg0, int arg1, int arg2);
+extern "C" void SetMessageWaitTimer_02045824(struct Struct_02042c68_2* window, int waitTime, int timerIndex);
 
 struct Struct_02042b98_2;
 extern "C" void SetTextBounds_02042c54(struct Struct_02042b98_2* bounds, int left, int top, int right, int bottom);
@@ -111,7 +111,7 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
         *(int*)(window + 0x1738) = 0;
     }
 #else
-    func_02045824((struct Struct_02042c68_2*)window, 0, -1);
+    SetMessageWaitTimer_02045824((struct Struct_02042c68_2*)window, 0, -1);
 #endif
 
     *(unsigned char*)(window + REGION_OFFSET(0x17e8, 0x19b8)) = 0;

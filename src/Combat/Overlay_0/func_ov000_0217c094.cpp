@@ -15,7 +15,7 @@ struct Struct_ov000_02184294_9 {
 extern Struct_ov000_02184294_9 data_ov000_02184294;
 
 extern "C" void ClosePartyMemberPanelMenusUnderTactics_ov000_02175628(void* battleUI);
-extern "C" void func_ov000_021756b8(void* arg0);
+extern "C" void ReopenPartyMemberPanelMenusUnderTactics_ov000_021756b8(void* battleUI);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov000_0217c094(char* arg0) {
     ClosePartyMemberPanelMenusUnderTactics_ov000_02175628(data_ov000_02184294.pBattleUI_8_);
     int var0 = g_keyManager.TestKeysPressed(0x802);
     if (var0 != 0 || g_touchInput.pressed_ != 0) {
-        func_ov000_021756b8(data_ov000_02184294.pBattleUI_8_);
+        ReopenPartyMemberPanelMenusUnderTactics_ov000_021756b8(data_ov000_02184294.pBattleUI_8_);
         char* var1 = arg0 + 8;
         signed char var2 = *(signed char*)(var1 + 0x10);
         *(unsigned char*)(var1 + var2 + 8) = 0;

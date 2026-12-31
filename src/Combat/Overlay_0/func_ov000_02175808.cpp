@@ -38,7 +38,7 @@ struct Struct_ov000_021735d0_3 {
 struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_ov000_02175808 { char unknown_0_[0x10]; unsigned char unknown_10_[8]; signed char windowStackTop_18_; };
 extern "C" void __clear(void*, unsigned long);
-extern "C" void func_ov000_021757ac(Struct_ov000_021735d0_3*, unsigned short);
+extern "C" void AddCoOpDeGraceAction_ov000_021757ac(Struct_ov000_021735d0_3*, unsigned short);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" Struct_ov000_02175808* FindPartyMemberPanel_ov000_02161318(Struct_ov000_021735d0_3*, int);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
@@ -65,14 +65,14 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     }
     for (signed char var6 = 0; var6 < 13; ++var6) {
         if (var0[var6]) {
-            func_ov000_021757ac(arg0, gVocationCoOpDeGraceActionIds_ov000_0218342a[var6]);
+            AddCoOpDeGraceAction_ov000_021757ac(arg0, gVocationCoOpDeGraceActionIds_ov000_0218342a[var6]);
             ++var1;
         }
     }
     if (!var1) return;
     GameState* var7 = GameState::GetInstance();
     arg0->selectedMemberIndex_17c_ = GetProtagonistObjectIndex_020100a8(var7);
-    func_ov000_021757ac(arg0, 0);
+    AddCoOpDeGraceAction_ov000_021757ac(arg0, 0);
     Struct_ov000_02175808_4* var8 = (Struct_ov000_02175808_4*)GetParty_02010828(var7);
     unsigned char var9 = var8->memberCount_f7c_;
     for (unsigned char var10 = 0; var10 < var9; ++var10) {

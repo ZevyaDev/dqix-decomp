@@ -36,10 +36,10 @@ struct Struct_ov031_022258b4_2 {
 
 NumericKeypad_ov031_022258b4* gNumericKeypad_ov031_02250c00;
 
-extern const unsigned char gCancelAndOKButtonPaletteNumbers_ov031_02248c70[2];
+extern const unsigned char gCancelAndOKButtonPaletteIndices_ov031_02248c70[2];
 extern const unsigned char gNumericKeypadSpecialKeySpriteIds_ov031_02248c74[2];
 extern const unsigned char gCancelAndOKButtonSpriteIds_ov031_02248c78[2];
-extern const unsigned char gNumericKeypadKeyPaletteNumbers_ov031_02248c7c[2];
+extern const unsigned char gNumericKeypadKeyPaletteIndices_ov031_02248c7c[2];
 extern const unsigned char data_ov031_02248c80[3];
 extern const unsigned char data_ov031_02248c84[3];
 extern const Struct_ov031_022489c4 data_ov031_02248c88 = {28, 20};
@@ -82,7 +82,7 @@ extern "C" ARM int AreKeysPressed_ov031_0223d354(int keys);
 extern "C" ARM int AreKeysReleased_ov031_0223d3d4(int keys);
 extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(Struct_ov031_022266b0* textLayer, int x, int y, void* sprite, int priority);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
-extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
+extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteIndex);
 extern "C" Struct_020b0a1c_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8* sprite, int entryIndex);
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int isSubScreen, int spriteId, int oamEntries);
 extern "C" void FreeSpriteTextLayer_ov031_0223c534(Struct_ov031_02226d48*);
@@ -619,7 +619,7 @@ extern "C" ARM void func_ov031_02226910(int arg0, int arg1) {
         return;
     }
     if (arg0 < 10) {
-        unsigned char var0 = gNumericKeypadKeyPaletteNumbers_ov031_02248c7c[arg1];
+        unsigned char var0 = gNumericKeypadKeyPaletteIndices_ov031_02248c7c[arg1];
         Struct_020b0a1c_2* var1 = gNumericKeypad_ov031_02250c00->keySprites_10_[arg0];
         var1->attributes_0_ &= ~0xc00;
         var1->tileAttributes_4_ = (var1->tileAttributes_4_ & ~0xf000) | (var0 << 12);
@@ -627,13 +627,13 @@ extern "C" ARM void func_ov031_02226910(int arg0, int arg1) {
     }
     int var2 = arg0 - 10;
     if (var2 < 2) {
-        unsigned char var3 = gNumericKeypadKeyPaletteNumbers_ov031_02248c7c[arg1];
+        unsigned char var3 = gNumericKeypadKeyPaletteIndices_ov031_02248c7c[arg1];
         Struct_020b0a1c_2* var4 = gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var2];
         var4->attributes_0_ &= ~0xc00;
         var4->tileAttributes_4_ = (var4->tileAttributes_4_ & ~0xf000) | (var3 << 12);
         return;
     }
-    SetSpriteModeAndPalette_ov031_0223bb58(gNumericKeypad_ov031_02250c00->buttonSprites_40_[arg0 - 0xc], -1, 0, gCancelAndOKButtonPaletteNumbers_ov031_02248c70[arg1]);
+    SetSpriteModeAndPalette_ov031_0223bb58(gNumericKeypad_ov031_02250c00->buttonSprites_40_[arg0 - 0xc], -1, 0, gCancelAndOKButtonPaletteIndices_ov031_02248c70[arg1]);
 }
 
 // USA: ShowNumericKeypadCursor_ov031_022269d8

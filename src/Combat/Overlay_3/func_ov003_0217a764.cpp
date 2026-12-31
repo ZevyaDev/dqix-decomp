@@ -40,7 +40,7 @@ extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
-extern "C" int func_ov003_02175df4(void* arg0);
+extern "C" int RemoveSoldItem_ov003_02175df4(void* shop);
 extern "C" int GetShopSellLimit_ov003_02179da8(void* item, int isInBags);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 
@@ -166,7 +166,7 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
         if (choice != -1) {
             if (choice != 1) return;
             ReceiveShopSaleGold_ov003_02175d78((char*)shop);
-            func_ov003_02175df4(shop);
+            RemoveSoldItem_ov003_02175df4(shop);
             *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_0217a764_0)) = 0xe;
             *(unsigned char*)(shop + (0x1000 + 0x3e - Enum_ov003_0217a764_0)) = 4;
             *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 1;

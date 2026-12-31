@@ -11,10 +11,10 @@ struct Struct_ov001_02158348 {
 };
 
 struct Struct_ov001_0215758c;
-extern "C" int func_ov001_0215758c(struct Struct_ov001_0215758c* arg0, struct Struct_ov001_0215758c_2 arg1, struct Struct_ov001_0215758c_2 arg2);
+extern "C" int AddEventCameraMotionPoint_ov001_0215758c(struct Struct_ov001_0215758c* cameraMotion, struct Struct_ov001_0215758c_2 orbit, struct Struct_ov001_0215758c_2 target);
 
 // USA: func_ov001_02158348
 extern "C" ARM int func_ov001_02158348(struct Struct_ov001_02158348* arg0, char* arg1) {
-	func_ov001_0215758c((struct Struct_ov001_0215758c*)(arg1 + 0x15c), arg0->orbit_4_, arg0->target_10_);
+	AddEventCameraMotionPoint_ov001_0215758c((struct Struct_ov001_0215758c*)(arg1 + 0x15c), arg0->orbit_4_, arg0->target_10_);
 	return 0;
 }

@@ -59,11 +59,11 @@ extern "C" ARM int func_02095384(int arg0, int arg1, Struct_02095384_2* arg2) {
         sprintf(var4, data_020f14ca, var3->unknown_59_);
         break;
     case 1000:
-        if (var3->unknown_44_[0] != 0) {
-            sprintf(var4, data_020f14d4, var3->unknown_44_);
+        if (var3->eventFontName_44_[0] != 0) {
+            sprintf(var4, data_020f14d4, var3->eventFontName_44_);
         } else {
             unsigned char var7 = GetStoryChapter_0201079c((char*)GameState::GetInstance());
-            var3->unknown_58_ = var7;
+            var3->storyChapter_58_ = var7;
             sprintf(var4, data_020f14db, GetChapterFileLetter_ov017_0218d2c4(var7));
         }
         break;

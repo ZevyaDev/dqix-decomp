@@ -27,8 +27,8 @@ struct QueueNode_0201bdac { char unknown_0_[2]; unsigned char isQueued_2_; char 
 struct Queue_0201bdac_2 { QueueNode_0201bdac* pHead_0_; QueueNode_0201bdac* pTail_4_; };
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
-struct Struct_0201bdac_3 { unsigned char unknown_0_; unsigned char unknown_1_[7]; unsigned char unknown_8_; };
-extern "C" void func_020d9850(Struct_0201bdac_3* arg0);
+struct Struct_0201bdac_3 { unsigned char type_0_; unsigned char unknown_1_[7]; unsigned char step_8_; };
+extern "C" void ResetEvacOfferTask_020d9850(Struct_0201bdac_3* task);
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
@@ -64,7 +64,7 @@ extern "C" ARM void RunPendingZoneRequests_0201bdac(unsigned char* zone) {
     }
     if (pendingRequests & 2) {
         Struct_0201bdac_3* evacOfferTask = *(Struct_0201bdac_3**)(gameResources + 0x3000 + Enum_0201bdac_3000);
-        func_020d9850(evacOfferTask);
+        ResetEvacOfferTask_020d9850(evacOfferTask);
         AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)evacOfferTask);
         *(zone + 0x2000 + Enum_0201bdac_1860) &= ~2;
         return;

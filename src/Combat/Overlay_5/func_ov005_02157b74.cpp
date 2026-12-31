@@ -121,7 +121,7 @@ extern "C" int GetEquipmentBagItemCount_0207c7a0(char* bag, short itemId, int ca
 extern "C" int FindEquipmentBagItemSlot_0207caa4(char* bag, short itemId, int category);
 extern "C" void RemoveEquipmentFromBag_0207c484(char* bag, short itemId, int count, int category);
 struct Struct_0207cb38;
-extern "C" void func_0207cb38(Struct_0207cb38*, int, int, int, char);
+extern "C" void SetEquipmentBagSlot_0207cb38(Struct_0207cb38*, int, int, int, char);
 extern "C" void func_ov023_021e4e1c(void* arg0, int arg1, short arg2, int arg3);
 extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(void* frame, int x, int y);
 extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(void* frame, int width, int height);
@@ -319,7 +319,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         int var24 = FindEquipmentBagItemSlot_0207caa4(var0 + 0x1d4, arg1, var21);
         RemoveEquipmentFromBag_0207c484(var0 + 0x1d4, arg1, 1, var21);
         if (var24 >= 0) {
-            func_0207cb38((Struct_0207cb38*)(var0 + 0x1d4), var24, var21, var17, 1);
+            SetEquipmentBagSlot_0207cb38((Struct_0207cb38*)(var0 + 0x1d4), var24, var21, var17, 1);
         } else {
             AddEquipmentToBag_0207c378(var0 + 0x1d4, var17, 1, var21);
         }

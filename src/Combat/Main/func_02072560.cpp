@@ -9,28 +9,28 @@ struct Struct_02072398 {
     short stringFileNumber_2_;
     struct Struct_02072560_2 unknown_4_;
     unsigned short pricePercent_28_;
-    unsigned char unknown_2a_;
+    unsigned char shopKind_2a_;
     unsigned char unknown_2b_;
 };
 
 struct Struct_02072560 {
-    struct Struct_02072398* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    struct Struct_02072398* pShopRecords_0_;
+    short recordCapacity_4_;
+    short recordCount_6_;
 };
 
-// USA: func_02072560
-extern "C" ARM void func_02072560(struct Struct_02072560* arg0, struct Struct_02072398* arg1) {
-    struct Struct_02072398* var0;
-    if (arg0->unknown_4_ <= arg0->unknown_6_) {
+// USA: AppendShopRecord_02072560
+extern "C" ARM void AppendShopRecord_02072560(struct Struct_02072560* shopTable, struct Struct_02072398* shopRecord) {
+    struct Struct_02072398* slot;
+    if (shopTable->recordCapacity_4_ <= shopTable->recordCount_6_) {
         return;
     }
-    var0 = &arg0->unknown_0_[arg0->unknown_6_];
-    var0->shopId_0_ = arg1->shopId_0_;
-    var0->stringFileNumber_2_ = arg1->stringFileNumber_2_;
-    var0->unknown_4_ = arg1->unknown_4_;
-    var0->pricePercent_28_ = arg1->pricePercent_28_;
-    var0->unknown_2a_ = arg1->unknown_2a_;
-    var0->unknown_2b_ = arg1->unknown_2b_;
-    arg0->unknown_6_++;
+    slot = &shopTable->pShopRecords_0_[shopTable->recordCount_6_];
+    slot->shopId_0_ = shopRecord->shopId_0_;
+    slot->stringFileNumber_2_ = shopRecord->stringFileNumber_2_;
+    slot->unknown_4_ = shopRecord->unknown_4_;
+    slot->pricePercent_28_ = shopRecord->pricePercent_28_;
+    slot->shopKind_2a_ = shopRecord->shopKind_2a_;
+    slot->unknown_2b_ = shopRecord->unknown_2b_;
+    shopTable->recordCount_6_++;
 }

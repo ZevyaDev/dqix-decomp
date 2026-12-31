@@ -15,7 +15,7 @@ enum { Enum_ov003_0216ddfc_223 = 0xdf };
 #include "Graphics/OBJSpriteSet.h"
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
 struct SpriteList_0205a330;
@@ -31,7 +31,7 @@ extern "C" ARM void DrawInnReceptionSaveIcon_ov003_0216ddfc(char* reception) {
         struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
         if (spriteList != 0) {
             ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(1);
-            struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
+            struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
             if (sprite != 0) {
                 *(unsigned char*)((char*)sprite + 0x15) |= 8;
             }
@@ -50,7 +50,7 @@ extern "C" ARM void DrawInnReceptionSaveIcon_ov003_0216ddfc(char* reception) {
 
     struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + Enum_ov003_0216ddfc_4776);
     if (spriteList == 0) return;
-    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
+    struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
     if (sprite != 0) {
         *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }

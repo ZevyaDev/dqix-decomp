@@ -24,7 +24,7 @@ struct Struct_ov000_02154f30_2 {
 struct Struct_ov000_02154f30_3 {
     char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 26;
-    unsigned int unknown_13_2_ : 1;
+    unsigned int isRecentActorFavored_13_2_ : 1;
     unsigned int unknown_13_3_ : 5;
 };
 
@@ -37,11 +37,11 @@ struct Struct_ov000_02154f30_4 {
 };
 
 struct Struct_ov000_02182ca4 {
-    int unknown_0_[4];
+    int weights_0_[4];
 };
 
 struct Struct_ov000_02182c94 {
-    short unknown_0_[8];
+    short combatantIndices_0_[8];
 };
 
 extern "C" int IsEnraged_ov000_02155154(GameObject* combatant);
@@ -51,56 +51,56 @@ extern "C" int HasVanish_ov000_0215516c(GameObject* combatant);
 extern struct Struct_ov000_02182ca4 gInitialTargetWeights_ov000_02182ca4;
 extern struct Struct_ov000_02182c94 gInitialCandidateCombatantIndices_ov000_02182c94;
 
-// USA: func_ov000_02154f30
-extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2, short* arg3) {
-    struct Struct_ov000_02154f30_4* var0 = (struct Struct_ov000_02154f30_4*)GetEnemyByIndex_0200fea4(GameState::GetInstance(), arg1);
-    struct Struct_ov000_02154f30_3* var1 = var0->pMonsterBattleData_148_;
-    struct Struct_ov000_02182ca4 var2 = gInitialTargetWeights_ov000_02182ca4;
-    int var3 = 0;
-    if (IsEnraged_ov000_02155154((GameObject*)var0)) {
-        short var4 = var0->pCurrentStats_138_->rageTargetIndex_2e_;
-        GameState* var5 = GameState::GetInstance();
-        GameObject* var6 = var5->GetCombatantByIndex(var4);
-        if (var6 != NULL && !IsDead_02010088((struct Struct_02010088*)var6) && !HasLeftBattle_ov000_02153c0c(var6)) {
-            return var0->pCurrentStats_138_->rageTargetIndex_2e_;
+// USA: PickTargetForEnemy_ov000_02154f30
+extern "C" ARM short PickTargetForEnemy_ov000_02154f30(struct Random* battle, int actorIndex, int targetCount, short* targetIndices) {
+    struct Struct_ov000_02154f30_4* actor = (struct Struct_ov000_02154f30_4*)GetEnemyByIndex_0200fea4(GameState::GetInstance(), actorIndex);
+    struct Struct_ov000_02154f30_3* monsterBattleData = actor->pMonsterBattleData_148_;
+    struct Struct_ov000_02182ca4 weights = gInitialTargetWeights_ov000_02182ca4;
+    int totalWeight = 0;
+    if (IsEnraged_ov000_02155154((GameObject*)actor)) {
+        short rageTargetIndex = actor->pCurrentStats_138_->rageTargetIndex_2e_;
+        GameState* gameState = GameState::GetInstance();
+        GameObject* rageTarget = gameState->GetCombatantByIndex(rageTargetIndex);
+        if (rageTarget != NULL && !IsDead_02010088((struct Struct_02010088*)rageTarget) && !HasLeftBattle_ov000_02153c0c(rageTarget)) {
+            return actor->pCurrentStats_138_->rageTargetIndex_2e_;
         }
     }
-    struct Struct_ov000_02182c94 var7 = gInitialCandidateCombatantIndices_ov000_02182c94;
-    unsigned char var8 = 0;
-    for (int var9 = 0; var9 < arg2; var9++) {
-        short var10 = arg3[var9];
-        GameState* var11 = GameState::GetInstance();
-        GameObject* var12 = var11->GetCombatantByIndex(var10);
-        if (var12 == NULL || IsDead_02010088((struct Struct_02010088*)var12) || HasLeftBattle_ov000_02153c0c(var12)) {
+    struct Struct_ov000_02182c94 candidateIndices = gInitialCandidateCombatantIndices_ov000_02182c94;
+    unsigned char candidateCount = 0;
+    for (int i = 0; i < targetCount; i++) {
+        short combatantIndex = targetIndices[i];
+        GameState* gameState = GameState::GetInstance();
+        GameObject* candidate = gameState->GetCombatantByIndex(combatantIndex);
+        if (candidate == NULL || IsDead_02010088((struct Struct_02010088*)candidate) || HasLeftBattle_ov000_02153c0c(candidate)) {
             continue;
         }
-        var2.unknown_0_[var8] = (unsigned short)((struct Struct_ov000_02154f30_4*)var12)->pBaseStats_134_->isInBackLine_3f_6_ == 0 ? 2 : 1;
-        if (var1->unknown_13_2_ == 1) {
-            struct Struct_ov000_02154f30_2* var13 = var0->pCurrentStats_138_;
-            short var14 = arg3[var9];
-            if (var14 == var13->lastActorIndex_32_) {
-                var2.unknown_0_[var8] += 2;
+        weights.weights_0_[candidateCount] = (unsigned short)((struct Struct_ov000_02154f30_4*)candidate)->pBaseStats_134_->isInBackLine_3f_6_ == 0 ? 2 : 1;
+        if (monsterBattleData->isRecentActorFavored_13_2_ == 1) {
+            struct Struct_ov000_02154f30_2* actorStats = actor->pCurrentStats_138_;
+            short candidateIndex = targetIndices[i];
+            if (candidateIndex == actorStats->lastActorIndex_32_) {
+                weights.weights_0_[candidateCount] += 2;
             }
-            if (var14 == var13->previousActorIndex_34_) {
-                var2.unknown_0_[var8] += 1;
+            if (candidateIndex == actorStats->previousActorIndex_34_) {
+                weights.weights_0_[candidateCount] += 1;
             }
         }
-        var3 += var2.unknown_0_[var8];
-        var7.unknown_0_[var8] = arg3[var9];
-        if (HasVanish_ov000_0215516c(var12)) {
-            var2.unknown_0_[var8] >>= 1;
+        totalWeight += weights.weights_0_[candidateCount];
+        candidateIndices.combatantIndices_0_[candidateCount] = targetIndices[i];
+        if (HasVanish_ov000_0215516c(candidate)) {
+            weights.weights_0_[candidateCount] >>= 1;
         }
-        var8++;
+        candidateCount++;
     }
-    if (var8 == 0) {
+    if (candidateCount == 0) {
         return -1;
     }
-    int var15 = NextRandomMax(arg0, var3) + 1;
-    for (int var16 = 0; var16 < var8; var16++) {
-        if (var2.unknown_0_[var16] >= var15) {
-            return var7.unknown_0_[var16];
+    int roll = NextRandomMax(battle, totalWeight) + 1;
+    for (int i = 0; i < candidateCount; i++) {
+        if (weights.weights_0_[i] >= roll) {
+            return candidateIndices.combatantIndices_0_[i];
         }
-        var15 -= var2.unknown_0_[var16];
+        roll -= weights.weights_0_[i];
     }
-    return var7.unknown_0_[NextRandomMax(arg0, var8)];
+    return candidateIndices.combatantIndices_0_[NextRandomMax(battle, candidateCount)];
 }

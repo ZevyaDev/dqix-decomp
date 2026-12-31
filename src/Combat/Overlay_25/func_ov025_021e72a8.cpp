@@ -14,7 +14,7 @@ enum { Enum_ov025_021e72a8_24576 = 0x6000, Enum_ov025_021e72a8_4053 = 0xfd5 };
 #endif
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" int func_0202ed7c(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int StartCameraEyeMotion_0202ed7c(char* camera, int destination, int initialSpeed, int maxSpeed, int acceleration);
 
 struct Struct_ov025_021e72a8 {
     char unknown_0_[0x14];
@@ -31,6 +31,6 @@ extern "C" ARM int func_ov025_021e72a8(struct Struct_ov025_021e72a8* arg0) {
     }
     GameState* var1 = GameState::GetInstance();
     char* var2 = (char*)func_020100bc(var1);
-    func_0202ed7c(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
+    StartCameraEyeMotion_0202ed7c(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
     return 1;
 }

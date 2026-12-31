@@ -10,10 +10,10 @@ struct Struct_0202ee38 {
     int stepDivisor_24_;
 };
 
-// USA: func_020a0db8
-extern "C" ARM void func_020a0db8(struct Struct_0202ee38* arg0, int* arg1, int* arg2, int arg3) {
-    arg0->currentValue_4_ = *(const Vector3i*)arg1;
-    arg0->targetValue_10_ = *(const Vector3i*)arg2;
-    arg0->stepDivisor_24_ = arg3;
-    arg0->motionType_0_ = 2;
+// USA: StartEasedCameraMotion_020a0db8
+extern "C" ARM void StartEasedCameraMotion_020a0db8(struct Struct_0202ee38* motion, int* startValue, int* targetValue, int stepDivisor) {
+    motion->currentValue_4_ = *(const Vector3i*)startValue;
+    motion->targetValue_10_ = *(const Vector3i*)targetValue;
+    motion->stepDivisor_24_ = stepDivisor;
+    motion->motionType_0_ = 2;
 }

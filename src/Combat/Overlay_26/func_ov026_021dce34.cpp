@@ -113,7 +113,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearPitfallTime_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" void func_ov000_02168644(char*, int);
-extern "C" void func_02039894(unsigned char*);
+extern "C" void PausePartyMemberFollowing_02039894(unsigned char*);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
@@ -214,7 +214,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             fieldPositions[memberIndex].unknown_c_ = member->obj3D_.rotation_.y;
             hasAddedMember = 1;
             func_ov000_02168644((char*)battleScene, memberIndex);
-            func_02039894((unsigned char*)member);
+            PausePartyMemberFollowing_02039894((unsigned char*)member);
             func_ov000_02167fb0(battleScene, member);
             if (member->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(wireless)) {
                 SyncDayTimerWithHost_ov017_0219c774(battleZone->pZoneMap_8_, 0, 0);

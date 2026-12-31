@@ -23,7 +23,7 @@ struct Struct_0207959c;
 struct Struct_0207958c;
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18(void);
-extern "C" void func_0207dba8(void* arg0);
+extern "C" void UpdateBattleJoinTable_0207dba8(void* battleJoinTable);
 extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void RemovePendingBattleJoin_ov000_0215fb04(void* battle, int memberIndex);
 extern "C" void SubmitFieldMonsterDespawnVote_ov017_02192654(int playerIndex, int fieldMonsterId, int isDespawnAllowed);
@@ -34,7 +34,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void ClearLocalWirelessPlayerDisconnected_0202c600(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_0202c718(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" Struct_0207da94* GetBattleJoinTable_0207d78c(void);
 extern "C" void ClearVoiceOfVocationFlags_ov017_0218d500(void* gameResources);
@@ -90,15 +90,15 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
     if (playerIndex == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) || playerIndex == GetOwnPartyLeaderObjectIndex_020100b0(gameState) ||
         playerIndex == GetProtagonistObjectIndex_020100a8(gameState)) {
         ClearLocalWirelessPlayerDisconnected_0202c600(wireless, playerIndex);
-        func_0202c718(wireless, playerIndex);
+        ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(wireless, playerIndex);
         return;
     }
 
     Struct_0207da94* battleJoinTable = GetBattleJoinTable_0207d78c();
-    func_0207dba8(battleJoinTable);
+    UpdateBattleJoinTable_0207dba8(battleJoinTable);
     ClearVoiceOfVocationFlags_ov017_0218d500(gameResources);
     ClearLocalWirelessPlayerDisconnected_0202c600(wireless, playerIndex);
-    func_0202c718(wireless, playerIndex);
+    ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(wireless, playerIndex);
     if (isJoinCleared) {
         RemoveLocalWirelessPlayer_0202c21c(wireless, playerIndex);
     }

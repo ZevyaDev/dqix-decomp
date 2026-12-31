@@ -3,7 +3,6 @@
 #define func_ov005_02155d6c func_ov005_0215735c
 #define func_ov005_0215a2c8 func_ov005_0215b81c
 #define func_ov005_0215aa44 func_ov005_0215bf64
-#define func_ov005_0215ae7c func_ov005_0215c33c
 #else
 #define R(j,u) (u)
 #endif
@@ -15,7 +14,7 @@ extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWind
 extern "C" void UpdateEquipMenuSortOrderBG_ov005_0215a620(void* equipMenuUI);
 struct DisplayWindow_020439b0;
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
-extern "C" void func_ov005_0215ae7c(void* arg0);
+extern "C" void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(void* equipMenuUI);
 struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* displayWindow, int isEnabled);
@@ -38,7 +37,7 @@ extern "C" ARM void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI) {
     }
 
     if (*(int*)(equipMenuUIBytes + 0x3000 + R(0xd44, 0xdcc)) & 0x200) {
-        func_ov005_0215ae7c(equipMenuUI);
+        ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(equipMenuUI);
         *(int*)(equipMenuUIBytes + 0x3000 + R(0xd44, 0xdcc)) &= ~0x200;
     }
 

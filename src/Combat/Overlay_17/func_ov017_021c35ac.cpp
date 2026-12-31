@@ -24,7 +24,7 @@ extern "C" void* GetWirelessLockTable_020e2ff8(void);
 extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
-extern "C" void func_0202c778(unsigned char* arg0);
+extern "C" void SetVisitWorldHostInfo_0202c778(unsigned char* wireless);
 extern "C" int StartHostChannelMeasurement_0202b7ec(void* wireless);
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void* packetQueue);
 struct Struct_020e3004;
@@ -35,7 +35,7 @@ extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
-extern "C" void func_0202b828(unsigned char* arg0);
+extern "C" void BeginLocalWirelessHosting_0202b828(unsigned char* wireless);
 extern "C" void func_020d84dc(void);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
@@ -60,7 +60,7 @@ extern "C" ARM void StartLocalWirelessHosting_ov017_021c35ac(void) {
 #if defined(jpn)
 
 #else
-    func_0202c778((unsigned char*)wireless);
+    SetVisitWorldHostInfo_0202c778((unsigned char*)wireless);
 #endif
 
     StartHostChannelMeasurement_0202b7ec(wireless);
@@ -74,7 +74,7 @@ extern "C" ARM void StartLocalWirelessHosting_ov017_021c35ac(void) {
     int name = *(int*)((char*)protagonist + 0x134);
     SetLocalWirelessPlayerName_0202c360(wireless, name);
     func_0202b2f0(wireless);
-    func_0202b828((unsigned char*)wireless);
+    BeginLocalWirelessHosting_0202b828((unsigned char*)wireless);
     ClearFlags00((GameResources*)gameResources, 2);
     func_020d84dc();
     RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);

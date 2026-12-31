@@ -12,12 +12,12 @@ struct Struct_020db3a8 {
     unsigned char isMainScreenForced_54_;
 };
 
-// USA: func_020db3a8
-extern "C" ARM int func_020db3a8(Struct_020db3a8* arg0) {
-    if (arg0->isMainScreenForced_54_ == 1 && ((*(unsigned short*)0x4000304 & 0x8000) >> 15) == 1) {
+// USA: UsesAlternateLoadingPaletteIndex_020db3a8
+extern "C" ARM int UsesAlternateLoadingPaletteIndex_020db3a8(Struct_020db3a8* indicator) {
+    if (indicator->isMainScreenForced_54_ == 1 && ((*(unsigned short*)0x4000304 & 0x8000) >> 15) == 1) {
         return 1;
     }
-    int var0 = (int)GetGameResources();
-    int var1 = *(int*)(var0 + Enum_020db3a8_14104);
-    return *(unsigned char*)(var1 + 3) != 0;
+    int gameResources = (int)GetGameResources();
+    int battleManager = *(int*)(gameResources + Enum_020db3a8_14104);
+    return *(unsigned char*)(battleManager + 3) != 0;
 }

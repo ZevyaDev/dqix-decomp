@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020de524(int arg0, int arg1, void** arg2);
+extern "C" void GetItemGraphicNumberFilter_020de524(int maleGraphicNumber, int femaleGraphicNumber, void** itemFilter);
 
 typedef int (*Type_020ded1c)(void*, int, int, int);
 
@@ -18,7 +18,7 @@ extern "C" ARM int func_020ded1c(struct Struct_020ded1c* arg0, int arg1, int arg
     int var1;
     char* var2;
     int var3;
-    func_020de524(arg2, arg3, &var0);
+    GetItemGraphicNumberFilter_020de524(arg2, arg3, &var0);
     if (var0 == NULL) return 0;
     var1 = arg0->count_0_;
     var2 = (char*)arg0->pItems_c_;

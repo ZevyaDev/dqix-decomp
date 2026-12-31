@@ -1320,7 +1320,7 @@ func_ov031_022311fc kind:function(arm,size=0x34) addr:0x022311fc
 func_ov031_02231230 kind:function(arm,size=0x2c) addr:0x02231230
 func_ov031_0223125c kind:function(arm,size=0x28) addr:0x0223125c
 func_ov031_02231284 kind:function(arm,size=0x20) addr:0x02231284
-func_ov031_022312a4 kind:function(arm,size=0x38) addr:0x022312a4
+ChooseSimpleStartCancelOnBPressOrLidClose_ov031_022312a4 kind:function(arm,size=0x38) addr:0x022312a4
 func_ov031_022312dc kind:function(arm,size=0x4) addr:0x022312dc
 func_ov031_022312e0 kind:function(arm,size=0x2c) addr:0x022312e0
 func_ov031_0223130c kind:function(arm,size=0x20) addr:0x0223130c
@@ -1336,7 +1336,7 @@ func_ov031_02231614 kind:function(arm,size=0x34) addr:0x02231614
 func_ov031_02231648 kind:function(arm,size=0x2c) addr:0x02231648
 func_ov031_02231674 kind:function(arm,size=0x28) addr:0x02231674
 func_ov031_0223169c kind:function(arm,size=0x20) addr:0x0223169c
-func_ov031_022316bc kind:function(arm,size=0x38) addr:0x022316bc
+ChooseSimpleStartCancelOnBPressOrLidClose_ov031_022316bc kind:function(arm,size=0x38) addr:0x022316bc
 func_ov031_022316f4 kind:function(arm,size=0x4) addr:0x022316f4
 func_ov031_022316f8 kind:function(arm,size=0x2c) addr:0x022316f8
 func_ov031_02231724 kind:function(arm,size=0x20) addr:0x02231724
@@ -1361,7 +1361,7 @@ func_ov031_02231cb4 kind:function(arm,size=0x54) addr:0x02231cb4
 func_ov031_02231d08 kind:function(arm,size=0x40) addr:0x02231d08
 func_ov031_02231d48 kind:function(arm,size=0x28) addr:0x02231d48
 func_ov031_02231d70 kind:function(arm,size=0x20) addr:0x02231d70
-func_ov031_02231d90 kind:function(arm,size=0x38) addr:0x02231d90
+ChooseSimpleStartCancelOnBPressOrLidClose_ov031_02231d90 kind:function(arm,size=0x38) addr:0x02231d90
 func_ov031_02231dc8 kind:function(arm,size=0x4) addr:0x02231dc8
 func_ov031_02231dcc kind:function(arm,size=0x2c) addr:0x02231dcc
 func_ov031_02231df8 kind:function(arm,size=0x20) addr:0x02231df8
@@ -1412,7 +1412,7 @@ func_ov031_022334e8 kind:function(arm,size=0x28) addr:0x022334e8
 func_ov031_02233510 kind:function(arm,size=0x14) addr:0x02233510
 HandleSetupMethodInput_ov031_02233524 kind:function(arm,size=0x184) addr:0x02233524
 func_ov031_022336a8 kind:function(arm,size=0x4) addr:0x022336a8
-func_ov031_022336ac kind:function(arm,size=0x54) addr:0x022336ac
+HandleSetupMethodChoice_ov031_022336ac kind:function(arm,size=0x54) addr:0x022336ac
 func_ov031_02233700 kind:function(arm,size=0x20) addr:0x02233700
 func_ov031_02233720 kind:function(arm,size=0x64) addr:0x02233720
 func_ov031_02233784 kind:function(arm,size=0x130) addr:0x02233784
@@ -1479,7 +1479,7 @@ func_ov031_02234a08 kind:function(arm,size=0x34) addr:0x02234a08
 func_ov031_02234a3c kind:function(arm,size=0x2c) addr:0x02234a3c
 func_ov031_02234a68 kind:function(arm,size=0x28) addr:0x02234a68
 func_ov031_02234a90 kind:function(arm,size=0x14) addr:0x02234a90
-func_ov031_02234aa4 kind:function(arm,size=0x38) addr:0x02234aa4
+ChooseUSBConnectorSearchBackOnBPressOrLidClose_ov031_02234aa4 kind:function(arm,size=0x38) addr:0x02234aa4
 func_ov031_02234adc kind:function(arm,size=0x4) addr:0x02234adc
 func_ov031_02234ae0 kind:function(arm,size=0x4c) addr:0x02234ae0
 func_ov031_02234b2c kind:function(arm,size=0x20) addr:0x02234b2c
@@ -1507,8 +1507,8 @@ SetScrollBarThumbOffset_ov031_022351f8 kind:function(arm,size=0xc) addr:0x022351
 EnableScrollBarInput_ov031_02235204 kind:function(arm,size=0x18) addr:0x02235204
 DisableScrollBarInput_ov031_0223521c kind:function(arm,size=0x18) addr:0x0223521c
 func_ov031_02235234 kind:function(arm,size=0x184) addr:0x02235234
-func_ov031_022353b8 kind:function(arm,size=0xd0) addr:0x022353b8
-func_ov031_02235488 kind:function(arm,size=0x78) addr:0x02235488
+DragScrollBarThumb_ov031_022353b8 kind:function(arm,size=0xd0) addr:0x022353b8
+UpdateScrollBarDragSound_ov031_02235488 kind:function(arm,size=0x78) addr:0x02235488
 func_ov031_02235500 kind:function(arm,size=0x2c) addr:0x02235500
 func_ov031_0223552c kind:function(arm,size=0x68) addr:0x0223552c
 GetTouchedScrollBarPart_ov031_02235594 kind:function(arm,size=0x8c) addr:0x02235594
@@ -1517,7 +1517,7 @@ GetScrollBarPartRect_ov031_0223566c kind:function(arm,size=0xd8) addr:0x0223566c
 MoveScrollBarThumb_ov031_02235744 kind:function(arm,size=0x3c) addr:0x02235744
 func_ov031_02235780 kind:function(arm,size=0x34) addr:0x02235780
 FreeAccessPointSearch_ov031_022357b4 kind:function(arm,size=0x34) addr:0x022357b4
-func_ov031_022357e8 kind:function(arm,size=0xcc) addr:0x022357e8
+StartAccessPointSearch_ov031_022357e8 kind:function(arm,size=0xcc) addr:0x022357e8
 RequestAccessPointSearch_ov031_022358b4 kind:function(arm,size=0x34) addr:0x022358b4
 func_ov031_022358e8 kind:function(arm,size=0x9c) addr:0x022358e8
 GetFoundAccessPoints_ov031_02235984 kind:function(arm,size=0x5c) addr:0x02235984
@@ -1577,7 +1577,7 @@ func_ov031_022372b0 kind:function(arm,size=0xd8) addr:0x022372b0
 IsStepIndicatorNotClosing_ov031_02237388 kind:function(arm,size=0x2c) addr:0x02237388
 LoadSubBG1Screen_ov031_022373b4 kind:function(arm,size=0x48) addr:0x022373b4
 func_ov031_022373fc kind:function(arm,size=0x4c) addr:0x022373fc
-func_ov031_02237448 kind:function(arm,size=0x184) addr:0x02237448
+StartUSBConnectorSearch_ov031_02237448 kind:function(arm,size=0x184) addr:0x02237448
 RequestUSBConnectorSearch_ov031_022375cc kind:function(arm,size=0x34) addr:0x022375cc
 func_ov031_02237600 kind:function(arm,size=0xe4) addr:0x02237600
 SetUSBConnectorSearchCallback_ov031_022376e4 kind:function(arm,size=0x18) addr:0x022376e4
@@ -1600,7 +1600,7 @@ func_ov031_022384bc kind:function(arm,size=0x3c) addr:0x022384bc
 func_ov031_022384f8 kind:function(arm,size=0x90) addr:0x022384f8
 func_ov031_02238588 kind:function(arm,size=0x5c) addr:0x02238588
 func_ov031_022385e4 kind:function(arm,size=0xb0) addr:0x022385e4
-func_ov031_02238694 kind:function(arm,size=0x40) addr:0x02238694
+InitDownloadPlay_ov031_02238694 kind:function(arm,size=0x40) addr:0x02238694
 func_ov031_022386d4 kind:function(arm,size=0x120) addr:0x022386d4
 StartDownloadPlay_ov031_022387f4 kind:function(arm,size=0x48) addr:0x022387f4
 LoadAndRegisterMultibootFile_ov031_0223883c kind:function(arm,size=0xd4) addr:0x0223883c
@@ -1624,22 +1624,22 @@ SetWirelessState_ov031_02239368 kind:function(arm,size=0x7c) addr:0x02239368
 SetWirelessError_ov031_022393e4 kind:function(arm,size=0x20) addr:0x022393e4
 func_ov031_02239404 kind:function(arm,size=0x44) addr:0x02239404
 func_ov031_02239448 kind:function(arm,size=0x6c) addr:0x02239448
-func_ov031_022394b4 kind:function(arm,size=0x64) addr:0x022394b4
+SendPreHostingCallbackResult_ov031_022394b4 kind:function(arm,size=0x64) addr:0x022394b4
 func_ov031_02239518 kind:function(arm,size=0x38) addr:0x02239518
 RequestWirelessHosting_ov031_02239550 kind:function(arm,size=0x64) addr:0x02239550
 func_ov031_022395b4 kind:function(arm,size=0x170) addr:0x022395b4
-func_ov031_02239724 kind:function(arm,size=0x98) addr:0x02239724
+StartWirelessExchange_ov031_02239724 kind:function(arm,size=0x98) addr:0x02239724
 func_ov031_022397bc kind:function(arm,size=0x12c) addr:0x022397bc
-func_ov031_022398e8 kind:function(arm,size=0x3c) addr:0x022398e8
+StartWirelessKeySharing_ov031_022398e8 kind:function(arm,size=0x3c) addr:0x022398e8
 func_ov031_02239924 kind:function(arm,size=0x30) addr:0x02239924
 func_ov031_02239954 kind:function(arm,size=0x30) addr:0x02239954
 func_ov031_02239984 kind:function(arm,size=0x54) addr:0x02239984
-func_ov031_022399d8 kind:function(arm,size=0x28) addr:0x022399d8
+RequestWirelessHostingStop_ov031_022399d8 kind:function(arm,size=0x28) addr:0x022399d8
 func_ov031_02239a00 kind:function(arm,size=0x24) addr:0x02239a00
 func_ov031_02239a24 kind:function(arm,size=0x50) addr:0x02239a24
 func_ov031_02239a74 kind:function(arm,size=0x30) addr:0x02239a74
 func_ov031_02239aa4 kind:function(arm,size=0x34) addr:0x02239aa4
-func_ov031_02239ad8 kind:function(arm,size=0x38) addr:0x02239ad8
+RequestDisconnectFromWirelessHost_ov031_02239ad8 kind:function(arm,size=0x38) addr:0x02239ad8
 func_ov031_02239b10 kind:function(arm,size=0x24) addr:0x02239b10
 func_ov031_02239b34 kind:function(arm,size=0x30) addr:0x02239b34
 func_ov031_02239b64 kind:function(arm,size=0x34) addr:0x02239b64
@@ -1651,7 +1651,7 @@ func_ov031_02239bfc kind:function(arm,size=0xd8) addr:0x02239bfc
 MeasureNextWirelessChannel_ov031_02239cd4 kind:function(arm,size=0x9c) addr:0x02239cd4
 func_ov031_02239d70 kind:function(arm,size=0xd8) addr:0x02239d70
 func_ov031_02239e48 kind:function(arm,size=0x20) addr:0x02239e48
-func_ov031_02239e68 kind:function(arm,size=0x78) addr:0x02239e68
+PickWirelessHostChannel_ov031_02239e68 kind:function(arm,size=0x78) addr:0x02239e68
 func_ov031_02239ee0 kind:function(arm,size=0xe8) addr:0x02239ee0
 func_ov031_02239fc8 kind:function(arm,size=0x78) addr:0x02239fc8
 func_ov031_0223a040 kind:function(arm,size=0x20) addr:0x0223a040
@@ -1998,7 +1998,7 @@ data_ov031_02248976 kind:data(any) addr:0x02248976
 gLocalizedFileNameLanguageLetters_ov031_02248990 kind:data(any) addr:0x02248990
 gPairedCursorSpriteIds_ov031_02248998 kind:data(any) addr:0x02248998
 gSignalStrengthSpriteIds_ov031_022489a4 kind:data(any) addr:0x022489a4
-gKeyboardKeyPaletteNumbers_ov031_022489ac kind:data(any) addr:0x022489ac
+gKeyboardKeyPaletteIndices_ov031_022489ac kind:data(any) addr:0x022489ac
 data_ov031_022489b0 kind:data(any) addr:0x022489b0
 gCancelAndOKButtonSpriteIds_ov031_022489b4 kind:data(any) addr:0x022489b4
 gKeyboardButtonKeyCodes_ov031_022489b8 kind:data(any) addr:0x022489b8
@@ -2021,10 +2021,10 @@ gKeyboardKeyPositions_ov031_02248a0c kind:data(any) addr:0x02248a0c
 gKeyboardCursorPositions_ov031_02248ac8 kind:data(any) addr:0x02248ac8
 data_ov031_02248aca kind:data(any) addr:0x02248aca
 gKeyboardNextKeys_ov031_02248b9c kind:data(any) addr:0x02248b9c
-gCancelAndOKButtonPaletteNumbers_ov031_02248c70 kind:data(any) addr:0x02248c70
+gCancelAndOKButtonPaletteIndices_ov031_02248c70 kind:data(any) addr:0x02248c70
 gNumericKeypadSpecialKeySpriteIds_ov031_02248c74 kind:data(any) addr:0x02248c74
 gCancelAndOKButtonSpriteIds_ov031_02248c78 kind:data(any) addr:0x02248c78
-gNumericKeypadKeyPaletteNumbers_ov031_02248c7c kind:data(any) addr:0x02248c7c
+gNumericKeypadKeyPaletteIndices_ov031_02248c7c kind:data(any) addr:0x02248c7c
 data_ov031_02248c80 kind:data(any) addr:0x02248c80
 data_ov031_02248c84 kind:data(any) addr:0x02248c84
 data_ov031_02248c88 kind:data(any) addr:0x02248c88
@@ -2042,7 +2042,7 @@ gNumericKeypadCursorPositions_ov031_02248d02 kind:data(any) addr:0x02248d02
 gNumericKeypadNextKeys_ov031_02248d3a kind:data(any) addr:0x02248d3a
 gNumericKeypadDigitCharacters_ov031_02248d74 kind:data(any) addr:0x02248d74
 gAOSSDeviceName_ov031_02248d80 kind:data(any) addr:0x02248d80
-gWifiSetupMenuChosenButtonPaletteNumbers_ov031_02248d8c kind:data(any) addr:0x02248d8c
+gWifiSetupMenuChosenButtonPaletteIndices_ov031_02248d8c kind:data(any) addr:0x02248d8c
 gWifiSetupMenuTouchRects_ov031_02248d8e kind:data(any) addr:0x02248d8e
 gWifiSetupMenuCursorPositions_ov031_02248d9e kind:data(any) addr:0x02248d9e
 data_ov031_02248da0 kind:data(any) addr:0x02248da0
@@ -2057,7 +2057,7 @@ gOptionsCursorPositions_ov031_02248e12 kind:data(any) addr:0x02248e12
 data_ov031_02248e14 kind:data(any) addr:0x02248e14
 data_ov031_02248e16 kind:data(any) addr:0x02248e16
 data_ov031_02248e18 kind:data(any) addr:0x02248e18
-gAccessPointListChosenButtonPaletteNumber_ov031_02248e2c kind:data(any) addr:0x02248e2c
+gAccessPointListChosenButtonPaletteIndex_ov031_02248e2c kind:data(any) addr:0x02248e2c
 gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d kind:data(any) addr:0x02248e2d
 gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43 kind:data(any) addr:0x02248e43
 gAccessPointListTouchRects_ov031_02248e5c kind:data(any) addr:0x02248e5c
@@ -2076,7 +2076,7 @@ gAddressEntryDigitXPositions_ov031_02248f20 kind:data(any) addr:0x02248f20
 data_ov031_02248f2c kind:data(any) addr:0x02248f2c
 gConnectionErrorCodeXPositions_ov031_02248f3c kind:data(any) addr:0x02248f3c
 gConnectionErrorCodeYPositions_ov031_02248f3e kind:data(any) addr:0x02248f3e
-gConnectionSettingsChosenButtonPaletteNumbers_ov031_02248f58 kind:data(any) addr:0x02248f58
+gConnectionSettingsChosenButtonPaletteIndices_ov031_02248f58 kind:data(any) addr:0x02248f58
 gConnectionSettingsChoiceItems_ov031_02248f5c kind:data(any) addr:0x02248f5c
 data_ov031_02248f60 kind:data(any) addr:0x02248f60
 data_ov031_02248f68 kind:data(any) addr:0x02248f68
@@ -2096,7 +2096,7 @@ gConnectionSettingsRowItems_ov031_0224903c kind:data(any) addr:0x0224903c
 gConnectionSettingsScrollBG2Offsets_ov031_02249048 kind:data(any) addr:0x02249048
 gConnectionSettingsItemRows_ov031_02249054 kind:data(any) addr:0x02249054
 gConnectionListSetupMethodSpriteIds_ov031_02249060 kind:data(any) addr:0x02249060
-gConnectionListPaletteNumbers_ov031_02249064 kind:data(any) addr:0x02249064
+gConnectionListPaletteIndices_ov031_02249064 kind:data(any) addr:0x02249064
 gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c kind:data(any) addr:0x0224906c
 gConnectionListSpritePositions_ov031_02249082 kind:data(any) addr:0x02249082
 data_ov031_02249084 kind:data(any) addr:0x02249084
@@ -2106,7 +2106,7 @@ data_ov031_022490d4 kind:data(any) addr:0x022490d4
 data_ov031_022490d6 kind:data(any) addr:0x022490d6
 data_ov031_022490d8 kind:data(any) addr:0x022490d8
 gEraseDialogDigitPositions_ov031_0224910c kind:data(any) addr:0x0224910c
-gSetupMethodChosenButtonPaletteNumbers_ov031_02249114 kind:data(any) addr:0x02249114
+gSetupMethodChosenButtonPaletteIndices_ov031_02249114 kind:data(any) addr:0x02249114
 gSetupMethodAndConnectionSettingsChosenButtonPaletteFileName_ov031_02249118 kind:data(any) addr:0x02249118
 gSetupMethodNextItems_ov031_0224912e kind:data(any) addr:0x0224912e
 gSetupMethodConnectionNumberDigitPositions_ov031_02249150 kind:data(any) addr:0x02249150
@@ -2124,7 +2124,7 @@ data_ov031_022491fc kind:data(any) addr:0x022491fc
 gInitialAccessPointSearchSettings_ov031_02249204 kind:data(any) addr:0x02249204
 gZeroIPAddress_ov031_02249248 kind:data(any) addr:0x02249248
 gStepIndicatorSpriteIds_ov031_0224924c kind:data(any) addr:0x0224924c
-gStepIndicatorPaletteNumbers_ov031_0224925b kind:data(any) addr:0x0224925b
+gStepIndicatorPaletteIndices_ov031_0224925b kind:data(any) addr:0x0224925b
 gStepIndicatorPositions_ov031_0224926a kind:data(any) addr:0x0224926a
 gEmptyUSBConnectorAddress_ov031_02249280 kind:data(any) addr:0x02249280
 gUSBConnectorSSID_ov031_02249288 kind:data(any) addr:0x02249288

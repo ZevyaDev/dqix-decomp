@@ -6,7 +6,7 @@ extern "C" int func_02088890(unsigned char* arg0);
 struct Struct_ov024_021dced0_2;
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(struct Struct_ov024_021dced0_2* combatant);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
-extern "C" void func_020888a4(unsigned char* arg0);
+extern "C" void SetSpellcastingBlock_020888a4(unsigned char* stats);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -33,7 +33,7 @@ extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct
 		} else {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 		}
-		func_020888a4((unsigned char*)var0->currentStats_);
+		SetSpellcastingBlock_020888a4((unsigned char*)var0->currentStats_);
 	} else {
 		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 		arg0->isEffectApplied_75_ = 0;

@@ -30,7 +30,7 @@ extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" int BeginLocalWirelessHostSearch_0202b800(int* wireless);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
-extern "C" void func_0202c410(void* arg0);
+extern "C" void SetTagModeHostInfo_0202c410(void* wireless);
 
 struct LocalWireless_0202b2f0;
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -56,7 +56,7 @@ extern "C" ARM void StartTagModeHostSearch_ov003_02171854(char* tagMode) {
     BeginLocalWirelessHostSearch_0202b800((int*)wireless);
     SetLocalWirelessPlayerName_0202c360(wireless, *(int*)((char*)protagonist + 0x134));
     func_0202b2f0(wireless);
-    func_0202c410(wireless);
+    SetTagModeHostInfo_0202c410(wireless);
     RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)wireless, 0xf);
     UpdateLocalWirelessPlayerCount_0202c288(wireless);
 

@@ -7,24 +7,24 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void SetZoneBMDJEntryVisible_020ae694(int isVisible, int bmdjId, unsigned short entryId);
 extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
-// USA: func_020ae730
-extern "C" ARM void func_020ae730(int arg0) {
+// USA: SetBadCaveLadderAvailable_020ae730
+extern "C" ARM void SetBadCaveLadderAvailable_020ae730(int isAvailable) {
     if (((Zone3D*)GetZone3D_02012fe4())->currentZoneID_ != 0x1edd) {
         return;
     }
-    Zone3D* var0 = (Zone3D*)GetZone3D_02012fe4();
-    Struct_020134e0::Struct_02018300* var1 = GetZoneFeature_0201e664((Struct_020134e0*)(&var0->substruct_6c_), 3);
-    Struct_020134e0::Struct_02018300* var2 = GetZoneFeature_0201e664((Struct_020134e0*)(&var0->substruct_6c_), 4);
-    if (var1 == NULL || var2 == NULL) {
+    Zone3D* zone = (Zone3D*)GetZone3D_02012fe4();
+    Struct_020134e0::Struct_02018300* ladderFootFeature = GetZoneFeature_0201e664((Struct_020134e0*)(&zone->substruct_6c_), 3);
+    Struct_020134e0::Struct_02018300* ladderTopFeature = GetZoneFeature_0201e664((Struct_020134e0*)(&zone->substruct_6c_), 4);
+    if (ladderFootFeature == NULL || ladderTopFeature == NULL) {
         return;
     }
-    if (arg0 != 0) {
-        var1->triggerFlags_28_ &= ~8;
-        var2->triggerFlags_28_ &= ~8;
+    if (isAvailable != 0) {
+        ladderFootFeature->triggerFlags_28_ &= ~8;
+        ladderTopFeature->triggerFlags_28_ &= ~8;
     } else {
-        var1->triggerFlags_28_ |= 8;
-        var2->triggerFlags_28_ |= 8;
+        ladderFootFeature->triggerFlags_28_ |= 8;
+        ladderTopFeature->triggerFlags_28_ |= 8;
     }
-    SetZoneBMDJEntryVisible_020ae694(arg0, 0, 0x10);
-    SetAndSendEventFlag_020ae4ec(6, arg0 != 0);
+    SetZoneBMDJEntryVisible_020ae694(isAvailable, 0, 0x10);
+    SetAndSendEventFlag_020ae4ec(6, isAvailable != 0);
 }

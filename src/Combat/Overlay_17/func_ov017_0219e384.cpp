@@ -283,7 +283,7 @@ extern "C" int IsOnLadder_02039d7c(char* object);
 struct Vector3i;
 extern "C" void ApplyQuestersRestLevelToZoneEntry_02097cac(void* questersRest);
 struct Struct_0208f944;
-extern "C" void func_0208f944(Struct_0208f944*);
+extern "C" void UpdateZoneEntryAndActiveGrotto_0208f944(Struct_0208f944*);
 extern "C" void func_020a696c(void* arg0, int arg1, int arg2);
 struct Struct_02095924_2;
 extern "C" void* func_02099950(Struct_02095924_2*, int);
@@ -358,7 +358,7 @@ struct Struct_0208f3a8;
 extern "C" void func_0208f3a8(Struct_0208f3a8*);
 extern "C" void LoadZoneTriggers_0206461c(void* flagManager, void* currentMap);
 extern "C" void* GetQuestManager_02094d6c(void);
-extern "C" void func_02095b30(void* arg0, int arg1);
+extern "C" void MarkAvailableQuests_02095b30(void* questManager, int isStoryProgressChecked);
 extern "C" void SetUpQuestersRestZone_02097ec8(void* questersRest);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" void func_ov017_0219e180(void* arg0, int arg1);
@@ -387,10 +387,10 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 extern "C" void func_ov017_021d23bc(unsigned short arg0);
 extern "C" void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle);
 struct Struct_020a27cc;
-extern "C" void func_020a27cc(Struct_020a27cc*);
+extern "C" void SetFarFollowCameraView_020a27cc(Struct_020a27cc*);
 struct Struct_020a2800;
 extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800*);
-extern "C" void func_020a2830(void* arg0);
+extern "C" void SetOceanFollowCameraView_020a2830(void* camera);
 struct Struct_020a2868;
 extern "C" void func_020a2868(Struct_020a2868*);
 struct Struct_0204a170;
@@ -464,7 +464,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			unsigned char* currentMap;
 
 			ApplyQuestersRestLevelToZoneEntry_02097cac((void*)questersRest);
-			func_0208f944((Struct_0208f944*)activeGrotto);
+			UpdateZoneEntryAndActiveGrotto_0208f944((Struct_0208f944*)activeGrotto);
 			currentZoneId = zone->currentZoneID_;
 			func_020a696c(gameResources, zoneEntry->zoneId_0_, currentZoneId);
 			zoneMap = func_02099950((Struct_02095924_2*)mapList, zoneEntry->zoneId_0_);
@@ -835,7 +835,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
 			func_0208f3a8((Struct_0208f3a8*)itemSpotMarkers);
 			LoadZoneTriggers_0206461c(flagManager, (unsigned char*)zone->pUnknownStruct_8_);
-			func_02095b30(GetQuestManager_02094d6c(), 0);
+			MarkAvailableQuests_02095b30(GetQuestManager_02094d6c(), 0);
 		}
 		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 			struct Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, zone->currentZoneID_);
@@ -935,13 +935,13 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			}
 			switch (((unsigned int)currentMap[0xc] << 25) >> 30) {
 			case 0:
-				func_020a27cc((Struct_020a27cc*)camera);
+				SetFarFollowCameraView_020a27cc((Struct_020a27cc*)camera);
 				break;
 			case 1:
 				SetDefaultFollowCameraView_020a2800((Struct_020a2800*)camera);
 				break;
 			case 2:
-				func_020a2830(camera);
+				SetOceanFollowCameraView_020a2830(camera);
 				break;
 			case 3:
 				func_020a2868((Struct_020a2868*)camera);

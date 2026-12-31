@@ -15,14 +15,14 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* buffer);
 
 struct TextWindowManager_0205d5d0;
-// USA: func_ov000_02177cb8
-extern "C" ARM int func_ov000_02177cb8(void* arg0) {
-	void* var0 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-	memset(var0, 0, REGION_OFFSET_1);
-	BuildPartyMemberWeaponListText_ov000_02177d04(arg0, var0);
+// USA: RefreshPartyMemberWeaponListText_ov000_02177cb8
+extern "C" ARM int RefreshPartyMemberWeaponListText_ov000_02177cb8(void* battleUI) {
+	void* textBuffer = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+	memset(textBuffer, 0, REGION_OFFSET_1);
+	BuildPartyMemberWeaponListText_ov000_02177d04(battleUI, textBuffer);
 #if defined(jpn)
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 5, (int)var0, 1);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 5, (int)textBuffer, 1);
 #else
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 5, (int)var0, 1, 0);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 5, (int)textBuffer, 1, 0);
 #endif
 }

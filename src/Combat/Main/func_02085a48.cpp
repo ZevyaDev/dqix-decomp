@@ -7,10 +7,10 @@ struct Struct_02085a48 {
     int packedWeaponDamageMultipliers_304_;
 };
 
-// USA: func_02085a48
-extern "C" ARM float func_02085a48(struct Struct_02085a48* arg0) {
-    if (arg0->weaponItemId_2ac_ <= 0) {
+// USA: GetWeaponBirdDamageMultiplier_02085a48
+extern "C" ARM float GetWeaponBirdDamageMultiplier_02085a48(struct Struct_02085a48* memberData) {
+    if (memberData->weaponItemId_2ac_ <= 0) {
         return 1.0f;
     }
-    return (float)((arg0->packedWeaponDamageMultipliers_304_ << 26) >> 26) / 10.0f;
+    return (float)((memberData->packedWeaponDamageMultipliers_304_ << 26) >> 26) / 10.0f;
 }

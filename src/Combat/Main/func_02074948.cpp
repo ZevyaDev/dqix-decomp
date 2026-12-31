@@ -2,9 +2,9 @@
 
 extern float data_020e88d0[];
 
-// USA: func_02074948
-extern "C" ARM float func_02074948(int arg0) {
-    if (arg0 < 0) arg0 = 0;
-    if (arg0 > 4) arg0 = 4;
-    return data_020e88d0[arg0];
+// USA: GetHitFalloffMultiplier_02074948
+extern "C" ARM float GetHitFalloffMultiplier_02074948(int hitIndex) {
+    if (hitIndex < 0) hitIndex = 0;
+    if (hitIndex > 4) hitIndex = 4;
+    return data_020e88d0[hitIndex];
 }

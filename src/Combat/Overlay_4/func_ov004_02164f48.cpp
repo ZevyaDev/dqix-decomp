@@ -19,7 +19,7 @@ struct Struct_020985ec {
     unsigned int unknown_10_;
     unsigned char unknown_14_[0xd4];
 };
-extern "C" struct Struct_020985ec* func_020985ec(struct Struct_020985ec* arg0, int arg1);
+extern "C" struct Struct_020985ec* FindGuestRecordByGuestNumber_020985ec(struct Struct_020985ec* questersRest, int guestNumber);
 
 // USA: func_ov004_02164f48
 extern "C" ARM int func_ov004_02164f48(void* arg0) {
@@ -99,7 +99,7 @@ extern "C" ARM int func_ov004_02164f48(void* arg0) {
 #else
             struct Struct_020985ec* var12 = (struct Struct_020985ec*)((char*)GetZone3D_02012fe4() + 0x840);
 #endif
-            struct Struct_020985ec* var13 = func_020985ec(var12, var11);
+            struct Struct_020985ec* var13 = FindGuestRecordByGuestNumber_020985ec(var12, var11);
             if (var13) {
                 ((unsigned char*)var13)[0xb] &= ~0x80;
             }

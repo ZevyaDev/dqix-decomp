@@ -49,7 +49,7 @@ struct Struct_ov000_02184288 {
 };
 extern struct Struct_ov000_02184288 data_ov000_02184288;
 
-extern "C" void func_ov000_02172850(Struct_ov000_02172720* arg0);
+extern "C" void RestoreSubScreenFromBattleUI_ov000_02172850(Struct_ov000_02172720* battleUI);
 
 // USA: UnloadBattleUI_ov000_02172720
 extern "C" ARM void UnloadBattleUI_ov000_02172720(Struct_ov000_02172720* battleUI) {
@@ -103,7 +103,7 @@ extern "C" ARM void UnloadBattleUI_ov000_02172720(Struct_ov000_02172720* battleU
     for (int i = 0; i < 4; i++) {
         ResetPartyMemberPanelTextsAndCommand_ov000_02170054(&battleUI->panels_958_[i]);
     }
-    func_ov000_02172850(battleUI);
+    RestoreSubScreenFromBattleUI_ov000_02172850(battleUI);
     battleUI->flags_1d72_ &= 0x40;
     data_ov000_02184288.pBattleUI_8_ = 0;
 }

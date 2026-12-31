@@ -2,8 +2,8 @@
 
 struct Struct_ov025_021ebb90_6 {
     int pAction_0_;
-    unsigned char unknown_4_0_ : 6;
-    unsigned char unknown_4_6_ : 2;
+    unsigned char entryIndex_4_0_ : 6;
+    unsigned char entryKind_4_6_ : 2;
     unsigned char shownListOrder_5_;
     unsigned char flags_6_;
     unsigned char unknown_7_;
@@ -172,12 +172,12 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             }
 
             var1.pAction_0_ = (int)arg1->unknown_0_;
-            var1.unknown_4_0_ = var3;
-            var1.unknown_4_6_ = gResultDisplaySides_ov025_021ef008[var2];
+            var1.entryIndex_4_0_ = var3;
+            var1.entryKind_4_6_ = gResultDisplaySides_ov025_021ef008[var2];
             if (arg1->unknown_26_ & 0x10) {
-                var1.unknown_4_6_ = 2;
+                var1.entryKind_4_6_ = 2;
             } else if (arg1->unknown_26_ & 0x20) {
-                var1.unknown_4_6_ = 3;
+                var1.entryKind_4_6_ = 3;
             }
             var1.shownListOrder_5_ = 6;
             var1.duration_c_ = arg1->duration_4_;

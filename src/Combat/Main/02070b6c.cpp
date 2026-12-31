@@ -12,10 +12,10 @@ union Struct_02070b6c {
 
 struct Struct_02070b6c_2 {
     unsigned int entryCount_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
+    unsigned int trailingBlockSize_1_4_ : 19;
     unsigned int isResolved_3_7_ : 1;
     Struct_02070b6c* pEntries_4_;
-    void* unknown_8_;
+    void* pTrailingBlock_8_;
 };
 
 struct Struct_02070a30;
@@ -41,7 +41,7 @@ extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* tabl
     if (fileData) {
         memcpy(&fileTable, fileData, 4);
         fileTable.pEntries_4_ = (Struct_02070b6c*)((char*)fileData + 4);
-        fileTable.unknown_8_ = (char*)fileData + (GetMonsterBattleDataEntriesSize_02070af4((Struct_02070a30*)&fileTable) + 4);
+        fileTable.pTrailingBlock_8_ = (char*)fileData + (GetMonsterBattleDataEntriesSize_02070af4((Struct_02070a30*)&fileTable) + 4);
         if (!fileTable.isResolved_3_7_) {
             func_02070b0c((Struct_02070b0c*)&fileTable, 0);
             fileTable.isResolved_3_7_ = 1;

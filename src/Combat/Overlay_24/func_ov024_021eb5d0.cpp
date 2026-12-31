@@ -324,7 +324,7 @@ int GetAttackBaseDamage(int*, int, int, int*, int*);
 extern "C" void ResetDamageState_ov024_021da550(int* damageState);
 extern "C" int func_ov024_021da55c(int* arg0, void* arg1, unsigned short arg2, unsigned short arg3, int arg4, struct Struct_ov024_021eaa50_2* arg5, int arg6);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
-extern "C" float func_02074948(int arg0);
+extern "C" float GetHitFalloffMultiplier_02074948(int hitIndex);
 extern "C" int CalculateFollowUpHitDamage_ov024_021e67c8(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex);
 extern "C" int CalculateFinalHitDamage_ov024_021e6948(struct Struct_ov024_021ea4d0* actionRunner, int targetIndex, int firstHitDamage, int earlierHitCount);
 extern "C" int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021eaa50_2* actionData, unsigned short baseDamage);
@@ -748,7 +748,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
                     }
                 }
                 if (isHitFalloffApplied != 0) {
-                    float falloffMultiplier = func_02074948((signed char)hitIndex);
+                    float falloffMultiplier = GetHitFalloffMultiplier_02074948((signed char)hitIndex);
                     damage = (int)((float)damage * falloffMultiplier);
                 }
                 if (appliedActionData->idWord_4_.id_0_0_ == 0x79) damage = (int)(0.8f * (float)damage);

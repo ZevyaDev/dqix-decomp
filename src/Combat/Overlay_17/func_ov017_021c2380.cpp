@@ -24,7 +24,7 @@ extern "C" Struct_ov017_021c2380* GetPitfallZoneIdAndPosition_020120a0(char* gam
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020340d4(Struct_020340d4* arg0);
 extern "C" void func_020340c4(Struct_020340c4* arg0);
-extern "C" void func_020340b4(Struct_020340b4* arg0);
+extern "C" void SetHasNotLeftOwnPit_020340b4(Struct_020340b4* object);
 extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" void SetPitfallTime_02034044(unsigned char* object, int pitfallTime);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
@@ -81,7 +81,7 @@ extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex
         return 0;
     }
     if (hasNotLeftOwnPit) {
-        func_020340b4((Struct_020340b4*)object);
+        SetHasNotLeftOwnPit_020340b4((Struct_020340b4*)object);
         return 0;
     }
 

@@ -56,7 +56,7 @@ extern "C" Struct_ov017_02191508_6* func_02053c6c(unsigned char* gameObject);
 extern "C" void SetLevelStats_02083cbc(void* memberData, void* levelEntry, void* arg2);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
-extern "C" void func_02083c18(char* arg0);
+extern "C" void ClearLearnedSkillEntriesAndSpells_02083c18(char* memberData);
 extern "C" void LearnSpell_02083b60(unsigned char* memberData, int spellId);
 
 extern char gStringFormat_020ef078[];
@@ -108,7 +108,7 @@ extern "C" ARM void ApplyNPCCompanionRecord_ov017_02191508(int memberIndex, Stru
     }
     partyMemberBase->pStatus_130_->currMP_6_ = partyMemberBase->pBaseStats_134_->primaryStats.maxMP;
     SetVocation_02083ca0((unsigned char*)memberData, 0);
-    func_02083c18((char*)memberData);
+    ClearLearnedSkillEntriesAndSpells_02083c18((char*)memberData);
     memberData->levels_16c_ = companionRecord->level_12_;
     LearnSpell_02083b60((unsigned char*)memberData, companionRecord->spellId_13_);
 }

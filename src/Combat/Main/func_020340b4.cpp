@@ -5,7 +5,7 @@ struct Struct_020340b4 {
     unsigned char flags_c2_;
 };
 
-// USA: func_020340b4
-extern "C" ARM void func_020340b4(struct Struct_020340b4* arg0) {
-    arg0->flags_c2_ |= 0x80;
+// USA: SetHasNotLeftOwnPit_020340b4
+extern "C" ARM void SetHasNotLeftOwnPit_020340b4(struct Struct_020340b4* object) {
+    object->flags_c2_ |= 0x80;
 }

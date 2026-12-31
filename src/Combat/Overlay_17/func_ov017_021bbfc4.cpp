@@ -113,7 +113,7 @@ void SetBrightness(GameResources*, int, int);
 extern "C" Struct_ov017_021bbfc4_2* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
 extern "C" void InitZoneEntry_02070378(char*);
-extern "C" int func_02071488(Struct_02013fb4*, int, int, Struct_02071488*);
+extern "C" int RunEventListScript_02071488(Struct_02013fb4*, int, int, Struct_02071488*);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void* func_0205ec34();
@@ -192,7 +192,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
             eventTask->isFinished_1_ = 1;
             return eventTask->state_a_;
         }
-    } else if (!func_02071488((Struct_02013fb4*)fileData, fileSize, eventTask->eventId_8_, &eventTask->eventEntry_c_)) {
+    } else if (!RunEventListScript_02071488((Struct_02013fb4*)fileData, fileSize, eventTask->eventId_8_, &eventTask->eventEntry_c_)) {
         SetBrightness(gameResources, 0, 0x28);
         backgroundLoader->RemoveTask(eventTask->loadTaskId_74_);
         EndEventTask_ov017_021bb27c(eventTask);

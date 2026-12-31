@@ -47,7 +47,7 @@ extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(char* camera, int comb
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void AimBattleCameraAtTargets_ov000_0216e250(char* camera, int* targetIndices, int targetCount);
 extern "C" void ResetBattleCamera_ov000_0216d370(char* camera, int resetRoll, int resetFieldOfView, int resetTurns);
-extern "C" void func_ov000_0216f2b8(char* arg0);
+extern "C" void LimitBattleCameraEye_ov000_0216f2b8(char* camera);
 
 // USA: RunBACTSetCameraViewCommand_ov025_021e3c80
 extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3c80* command, BattleAction_ov000_0215440c_2* action) {
@@ -176,6 +176,6 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
     }
     data_ov025_021ef988.flags_1c_ |= 8;
     *(int*)(data_ov025_021ef988.pBACTState_c_ + 0x224) = 0;
-    func_ov000_0216f2b8(battleCamera);
+    LimitBattleCameraEye_ov000_0216f2b8(battleCamera);
     return 1;
 }

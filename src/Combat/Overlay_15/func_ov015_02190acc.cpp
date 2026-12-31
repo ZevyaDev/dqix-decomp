@@ -5,7 +5,7 @@ struct Struct_ov015_0218c03c_2
     char pScene_0_[0x3a];
     unsigned char unknown_3a_;
     char gender_3b_[0x44 - 0x3b];
-    int unknown_44_;
+    int animationFlags_44_;
     int unknown_48_;
 };
 
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
     if (arg0->unknown_194_ == 1)
     {
         DrawFormattedScreenText_020290e8(0x91, 0x26, gStepChangeHelpLabel_ov015_021942ba);
-        if (arg0->unknown_30_->unknown_44_ == 0)
+        if (arg0->unknown_30_->animationFlags_44_ == 0)
             DrawFormattedScreenText_020290e8(0x91, 0x34, gNoLoopHelpLabel_ov015_021942c8);
         else
             DrawFormattedScreenText_020290e8(0x91, 0x34, gLoopHelpLabel_ov015_021942d4);

@@ -25,7 +25,7 @@ struct Struct_ov004_02167434 {
 
 struct Struct_0205d594 {
     char unknown_0_[0x2cc];
-    unsigned char unknown_2cc_[1];
+    unsigned char questStates_2cc_[1];
 };
 
 struct QuestManager_02065990_3;
@@ -55,7 +55,7 @@ static inline Struct_ov004_02167434* inline_ov004_02167434() {
 #endif
 }
 
-static inline unsigned char* inline_ov004_02167434_2(struct Struct_0205d594* arg0) { return arg0->unknown_2cc_; }
+static inline unsigned char* inline_ov004_02167434_2(struct Struct_0205d594* arg0) { return arg0->questStates_2cc_; }
 
 // USA: CancelSelectedQuest_ov004_02167434
 extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {

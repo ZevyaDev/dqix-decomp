@@ -6,7 +6,7 @@ struct BattleAction_ov000_0215440c;
 struct ActionTarget_ov000_021600f8;
 struct Struct_ov024_021e6104_5 { int lowBits_0_; int highBits_4_; };
 
-extern "C" int func_020850fc(unsigned char* arg0);
+extern "C" int IsHPRecoveryWeaponEquipped_020850fc(unsigned char* memberData);
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" short HealCombatant_ov000_0215a16c(void* battle, int combatantIndex, int amount, short* healedAmount);
@@ -51,7 +51,7 @@ static inline int inline_ov024_021ddf5c(int arg0) {
 extern "C" ARM int func_ov024_021e6104(struct Struct_ov024_021e6104_4* arg0, int arg1, struct Struct_ov024_021e6104_3* arg2) {
     GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
     if (!var0) return 0;
-    if ((arg2->flags_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && func_020850fc(((struct Struct_ov024_021e6104_2*)var0)->pPartyMemberData_150_)) {
+    if ((arg2->flags_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && IsHPRecoveryWeaponEquipped_020850fc(((struct Struct_ov024_021e6104_2*)var0)->pPartyMemberData_150_)) {
         int var1 = 0;
         for (int var2 = 0; var2 < arg0->pCurrentAction_4_->targetCount_9_; var2++) {
             struct ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, var2);

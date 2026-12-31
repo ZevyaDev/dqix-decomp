@@ -4,20 +4,20 @@ extern "C" int RefreshBattlePartyCommandMenuText_ov000_02177330(void* battleUI);
 extern "C" int RefreshBattleMiscMenuText_ov000_02177558(void* battleUI);
 extern "C" int RefreshBattleTacticsMemberMenuText_ov000_02177798(void* battleUI);
 extern "C" int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI);
-extern "C" int func_ov000_02177cb8(void* arg0);
+extern "C" int RefreshPartyMemberWeaponListText_ov000_02177cb8(void* battleUI);
 extern "C" int RefreshBattleWeaponTypeMenuText_ov000_02177f28(void* battleUI);
 extern "C" int RefreshBattleWeaponListText_ov000_0217819c(void* battleUI);
 extern "C" int RefreshBattleLineUpMenuText_ov000_021785fc(void* battleUI);
 extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" void RefreshPanelCommandMenuText_ov000_02176498(void* panel, int hasFrame);
-extern "C" void func_ov000_021788d8(void* arg0, int arg1, int arg2);
+extern "C" void RefreshPanelEnemyTargetListText_ov000_021788d8(void* battleUI, int panel, int enemyTargetCount);
 extern "C" int RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
-extern "C" int func_ov000_02179128(void* arg0, int arg1, int arg2);
-extern "C" int func_ov000_021795e0(void* arg0, int arg1, int arg2);
+extern "C" int RefreshPanelAbilityListText_ov000_02179128(void* battleUI, int panelCount, int enemyTargetCount);
+extern "C" int RefreshPanelItemListText_ov000_021795e0(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void RefreshPanelAllyTargetMenuText_ov000_02179a14(void* battleUI, int panel, int panelCount);
-extern "C" void func_ov000_02179c6c(void* arg0, int arg1);
-extern "C" void func_ov000_0217a0a4(void* arg0);
-extern "C" void func_ov000_0217a628(void* arg0, int arg1, int arg2);
+extern "C" void RefreshCoupDeGraceMenuText_ov000_02179c6c(void* battleUI, int panel);
+extern "C" void RefreshCoOpDeGraceMenuText_ov000_0217a0a4(void* battleUI);
+extern "C" void RefreshPartyEnemyTargetListText_ov000_0217a628(void* battleUI, int panel, int enemyTargetCount);
 
 // USA: UpdateBattleMenuWindowText_ov000_02177038
 extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount) {
@@ -38,7 +38,7 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
         RefreshBattleTacticsMenuText_ov000_02177a7c(battleUI);
         break;
     case 5:
-        func_ov000_02177cb8(battleUI);
+        RefreshPartyMemberWeaponListText_ov000_02177cb8(battleUI);
         break;
     case 6:
         RefreshBattleWeaponTypeMenuText_ov000_02177f28(battleUI);
@@ -55,16 +55,16 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
         }
         break;
     case 14:
-        func_ov000_021788d8(battleUI, panel, enemyTargetCount);
+        RefreshPanelEnemyTargetListText_ov000_021788d8(battleUI, panel, enemyTargetCount);
         break;
     case 15:
         RefreshSpellListText_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
         break;
     case 16:
-        func_ov000_02179128(battleUI, panelCount, enemyTargetCount);
+        RefreshPanelAbilityListText_ov000_02179128(battleUI, panelCount, enemyTargetCount);
         break;
     case 17:
-        func_ov000_021795e0(battleUI, panelCount, enemyTargetCount);
+        RefreshPanelItemListText_ov000_021795e0(battleUI, panelCount, enemyTargetCount);
         break;
     case 18:
     case 19:
@@ -72,13 +72,13 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
         RefreshPanelAllyTargetMenuText_ov000_02179a14(battleUI, panel, panelCount);
         break;
     case 21:
-        func_ov000_02179c6c(battleUI, panel);
+        RefreshCoupDeGraceMenuText_ov000_02179c6c(battleUI, panel);
         break;
     case 23:
-        func_ov000_0217a0a4(battleUI);
+        RefreshCoOpDeGraceMenuText_ov000_0217a0a4(battleUI);
         break;
     case 25:
-        func_ov000_0217a628(battleUI, panel, enemyTargetCount);
+        RefreshPartyEnemyTargetListText_ov000_0217a628(battleUI, panel, enemyTargetCount);
         break;
     }
 }

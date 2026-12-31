@@ -7,7 +7,7 @@ extern "C" void SetStoryStep_020107a8(char* gameState, int step);
 extern "C" void SetStorySubStep_020107dc(char* gameState, int subStep);
 extern "C" void SetStoryProgress_02010810(char* gameState, int progress);
 struct Struct_020a99d0_3;
-extern "C" void func_020a99d0(struct Struct_020a99d0_3* arg0, struct Struct_020a99d0_3* arg1);
+extern "C" void CopyFlagManager_020a99d0(struct Struct_020a99d0_3* destination, struct Struct_020a99d0_3* source);
 
 struct Struct_020a9a50 {
     int storyChapter_0_;
@@ -32,7 +32,7 @@ extern "C" ARM int LoadStoryData_020a9a50(Struct_020a9a50* storyData, char* flag
         memcpy(flagManager + 0x2cc, (char*)storyData + 0x2dc, 0x66);
         *(unsigned char*)(flagManager + 0x332) = storyData->storyRecordIndex_342_;
     } else {
-        func_020a99d0((struct Struct_020a99d0_3*)flagManager, (struct Struct_020a99d0_3*)((char*)storyData + 0x10));
+        CopyFlagManager_020a99d0((struct Struct_020a99d0_3*)flagManager, (struct Struct_020a99d0_3*)((char*)storyData + 0x10));
     }
     return 1;
 }

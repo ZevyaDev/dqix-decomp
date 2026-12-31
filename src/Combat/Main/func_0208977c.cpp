@@ -6,8 +6,8 @@ struct Struct_0208977c {
     short coveringCombatantIndex_2c_;
 };
 
-// USA: func_0208977c
-extern "C" ARM void func_0208977c(struct Struct_0208977c* arg0) {
-    arg0->coveredCombatantIndex_2a_ = -1;
-    arg0->coveringCombatantIndex_2c_ = -1;
+// USA: ClearCoverIndices_0208977c
+extern "C" ARM void ClearCoverIndices_0208977c(struct Struct_0208977c* stats) {
+    stats->coveredCombatantIndex_2a_ = -1;
+    stats->coveringCombatantIndex_2c_ = -1;
 }

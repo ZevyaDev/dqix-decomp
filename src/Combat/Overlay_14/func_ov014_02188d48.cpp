@@ -18,14 +18,14 @@
 struct Struct_ov014_02188d48 {
     unsigned short unknown_0_;
     unsigned short firstHauntIndex_2_0_ : 12;
-    unsigned short unknown_3_4_ : 4;
+    unsigned short hauntCount_3_4_ : 4;
 };
 
 struct Struct_ov014_02188d48_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 11;
-    unsigned short unknown_3_4_ : 4;
+    unsigned short nameIndex_0_;
+    unsigned short isVisited_2_0_ : 1;
+    unsigned short firstZoneIdIndex_2_1_ : 11;
+    unsigned short zoneIdCount_3_4_ : 4;
 };
 
 struct Struct_ov014_02188d48_3 {
@@ -33,8 +33,8 @@ struct Struct_ov014_02188d48_3 {
     unsigned short entryCount_2_;
     unsigned short zoneIdCount_4_;
     unsigned short stringCount_6_;
-    unsigned int unknown_8_0_ : 31;
-    unsigned int unknown_b_7_ : 1;
+    unsigned int stringDataSize_8_0_ : 31;
+    unsigned int isOpen_b_7_ : 1;
     Struct_ov014_02188d48* pData_c_;
     char* pStringData_10_;
 };
@@ -49,7 +49,7 @@ struct Struct_ov014_02188bfc : public Struct_ov014_02188d48_3 {
 struct Struct_ov014_02188d48_4;
 struct Zone3D_0201bb78;
 
-extern "C" unsigned int func_ov014_0218934c(Struct_ov014_02188d48_3* arg0);
+extern "C" unsigned int GetMonsterHauntsDataSize_ov014_0218934c(Struct_ov014_02188d48_3* monsterHaunts);
 extern "C" bool func_ov014_02188b20(Struct_ov014_02188d48_3* arg0, bool arg1);
 extern "C" void OpenMonsterHauntsFile_ov014_02189244(Struct_ov014_02188d48_4* monsterHaunts, Struct_ov014_02188d48_4* fileData, char* outIsAlreadyOpen, int groupCallback);
 extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
@@ -62,145 +62,145 @@ extern "C" char* func_020da150(SafeAllocator* arg0, const char* arg1);
 extern "C" bool func_0201b588(int arg0);
 extern "C" bool HasVisitedZone_0201bb78(Zone3D_0201bb78* zone, unsigned int zoneId);
 
-// USA: func_ov014_02188d48
-extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3, short arg4) {
-    if (arg1 == NULL || arg2 == NULL || arg3 == 0)
+// USA: BuildMonsterHaunts_ov014_02188d48
+extern "C" ARM bool BuildMonsterHaunts_ov014_02188d48(Struct_ov014_02188bfc* monsterHaunts, SafeAllocator* allocator, void* fileData, unsigned int fileSize, short monsterListId) {
+    if (allocator == NULL || fileData == NULL || fileSize == 0)
         return false;
 
-    if (arg4 < 0) {
-        if (arg1 != NULL && arg2 != NULL) {
-            unsigned int var0;
-            unsigned int var1;
+    if (monsterListId < 0) {
+        if (allocator != NULL && fileData != NULL) {
+            unsigned int dataSize;
+            unsigned int stringDataSize;
 
-            memcpy(arg0, arg2, 0xc);
-            var0 = func_ov014_0218934c(arg0);
-            var1 = arg0->unknown_8_0_;
-            if (var0 != 0)
-                arg0->pData_c_ = (Struct_ov014_02188d48*)arg1->Allocate(var0);
+            memcpy(monsterHaunts, fileData, 0xc);
+            dataSize = GetMonsterHauntsDataSize_ov014_0218934c(monsterHaunts);
+            stringDataSize = monsterHaunts->stringDataSize_8_0_;
+            if (dataSize != 0)
+                monsterHaunts->pData_c_ = (Struct_ov014_02188d48*)allocator->Allocate(dataSize);
             else
-                arg0->pData_c_ = NULL;
-            if (var1 != 0)
-                arg0->pStringData_10_ = (char*)arg1->Allocate(var1);
+                monsterHaunts->pData_c_ = NULL;
+            if (stringDataSize != 0)
+                monsterHaunts->pStringData_10_ = (char*)allocator->Allocate(stringDataSize);
             else
-                arg0->pStringData_10_ = NULL;
-            if (arg0->pData_c_ != NULL)
-                memcpy(arg0->pData_c_, (char*)arg2 + 0xc, var0);
-            if (arg0->pStringData_10_ != NULL)
-                memcpy(arg0->pStringData_10_, (char*)arg2 + (func_ov014_0218934c(arg0) + 0xc), var1);
-            arg0->unknown_b_7_ = true;
+                monsterHaunts->pStringData_10_ = NULL;
+            if (monsterHaunts->pData_c_ != NULL)
+                memcpy(monsterHaunts->pData_c_, (char*)fileData + 0xc, dataSize);
+            if (monsterHaunts->pStringData_10_ != NULL)
+                memcpy(monsterHaunts->pStringData_10_, (char*)fileData + (GetMonsterHauntsDataSize_ov014_0218934c(monsterHaunts) + 0xc), stringDataSize);
+            monsterHaunts->isOpen_b_7_ = true;
         }
-        func_ov014_02188b20(arg0, false);
+        func_ov014_02188b20(monsterHaunts, false);
     } else {
-        Struct_ov014_02188d48_3 var2;
-        bool var3;
-        Struct_ov014_02188d48* var4;
+        Struct_ov014_02188d48_3 fileHaunts;
+        bool isAlreadyOpen;
+        Struct_ov014_02188d48* monsterHauntsEntry;
 
-        memset(&var2, 0, sizeof(var2));
-        OpenMonsterHauntsFile_ov014_02189244((Struct_ov014_02188d48_4*)&var2, (Struct_ov014_02188d48_4*)arg2, (char*)&var3, NULL);
-        var4 = BinarySearchMonsterHaunts_ov014_021892d4(&var2, arg4, func_ov014_02188b18);
-        if (var4 != NULL) {
-            char* var5;
-            bool var6;
-            void* var7;
-            Struct_ov014_02188d48_2* var8;
-            unsigned short* var9;
-            char** var10;
-            int var11;
-            int var12;
-            Struct_ov014_02188d48_2* var13;
-            Struct_ov014_02188d48_2* var14;
-            Struct_ov014_02188d48_3 var15;
-            char* var16;
+        memset(&fileHaunts, 0, sizeof(fileHaunts));
+        OpenMonsterHauntsFile_ov014_02189244((Struct_ov014_02188d48_4*)&fileHaunts, (Struct_ov014_02188d48_4*)fileData, (char*)&isAlreadyOpen, NULL);
+        monsterHauntsEntry = BinarySearchMonsterHaunts_ov014_021892d4(&fileHaunts, monsterListId, func_ov014_02188b18);
+        if (monsterHauntsEntry != NULL) {
+            char* flagManager;
+            bool hasVisitedGrotto;
+            void* zone;
+            Struct_ov014_02188d48_2* allHaunts;
+            unsigned short* allZoneIds;
+            char** allHauntNames;
+            int hauntCount;
+            int totalZoneIdCount;
+            Struct_ov014_02188d48_2* firstHaunt;
+            Struct_ov014_02188d48_2* fileHaunt;
+            Struct_ov014_02188d48_3 builtHaunts;
+            char* buffer;
 
-            var5 = func_0205ec34();
-            var6 = func_0206dfb0((int)var5, (unsigned char*)(var5 + 0x8c), 0x79d) != false;
-            var7 = GetZone3D_02012fe4();
+            flagManager = func_0205ec34();
+            hasVisitedGrotto = func_0206dfb0((int)flagManager, (unsigned char*)(flagManager + 0x8c), 0x79d) != false;
+            zone = GetZone3D_02012fe4();
 
-            var8 = (Struct_ov014_02188d48_2*)(var2.pData_c_ + var2.groupCount_0_);
-            var9 = (unsigned short*)(var8 + var2.entryCount_2_);
-            var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.zoneIdCount_4_) - (char*)var2.pData_c_ + 3) & ~3));
-            var11 = var4->unknown_3_4_;
-            var13 = var8 + var4->firstHauntIndex_2_0_;
-            var12 = 0;
-            var14 = var13;
-            for (int var17 = 0; var17 < var11; var17++, var14++)
-                var12 += var14->unknown_3_4_;
+            allHaunts = (Struct_ov014_02188d48_2*)(fileHaunts.pData_c_ + fileHaunts.groupCount_0_);
+            allZoneIds = (unsigned short*)(allHaunts + fileHaunts.entryCount_2_);
+            allHauntNames = (char**)((char*)fileHaunts.pData_c_ + (((char*)(allZoneIds + fileHaunts.zoneIdCount_4_) - (char*)fileHaunts.pData_c_ + 3) & ~3));
+            hauntCount = monsterHauntsEntry->hauntCount_3_4_;
+            firstHaunt = allHaunts + monsterHauntsEntry->firstHauntIndex_2_0_;
+            totalZoneIdCount = 0;
+            fileHaunt = firstHaunt;
+            for (int i = 0; i < hauntCount; i++, fileHaunt++)
+                totalZoneIdCount += fileHaunt->zoneIdCount_3_4_;
 
-            var15.groupCount_0_ = 1;
-            var15.entryCount_2_ = var11;
-            var15.zoneIdCount_4_ = var12;
-            var15.stringCount_6_ = var11;
-            var15.unknown_8_0_ = 0;
-            var16 = (char*)arg1->Allocate(func_ov014_0218934c(&var15));
-            var15.pData_c_ = (Struct_ov014_02188d48*)var16;
-            var15.pStringData_10_ = NULL;
-            if (var16 != NULL) {
-                Struct_ov014_02188d48_2* var18;
-                unsigned short* var19;
-                Struct_ov014_02188d48_2* var20;
-                int var21;
-                int var22;
-                int var23;
-                unsigned short* var24;
-                char** var25;
-                bool var26;
+            builtHaunts.groupCount_0_ = 1;
+            builtHaunts.entryCount_2_ = hauntCount;
+            builtHaunts.zoneIdCount_4_ = totalZoneIdCount;
+            builtHaunts.stringCount_6_ = hauntCount;
+            builtHaunts.stringDataSize_8_0_ = 0;
+            buffer = (char*)allocator->Allocate(GetMonsterHauntsDataSize_ov014_0218934c(&builtHaunts));
+            builtHaunts.pData_c_ = (Struct_ov014_02188d48*)buffer;
+            builtHaunts.pStringData_10_ = NULL;
+            if (buffer != NULL) {
+                Struct_ov014_02188d48_2* haunts;
+                unsigned short* zoneIds;
+                Struct_ov014_02188d48_2* haunt;
+                int firstZoneIdIndex;
+                int zoneIdCount;
+                int nameIndex;
+                unsigned short* zoneId;
+                char** hauntName;
+                bool hasSwapped;
 
-                var18 = (Struct_ov014_02188d48_2*)(var16 + sizeof(Struct_ov014_02188d48));
-                var19 = (unsigned short*)(var18 + var11);
-                var25 = (char**)(var16 + (((char*)(var19 + var12) - var16 + 3) & ~3));
-                memcpy(var16, var4, sizeof(Struct_ov014_02188d48));
-                memcpy(var18, var13, var11 * sizeof(Struct_ov014_02188d48_2));
-                var20 = var18;
-                ((Struct_ov014_02188d48*)var16)->firstHauntIndex_2_0_ = 0;
+                haunts = (Struct_ov014_02188d48_2*)(buffer + sizeof(Struct_ov014_02188d48));
+                zoneIds = (unsigned short*)(haunts + hauntCount);
+                hauntName = (char**)(buffer + (((char*)(zoneIds + totalZoneIdCount) - buffer + 3) & ~3));
+                memcpy(buffer, monsterHauntsEntry, sizeof(Struct_ov014_02188d48));
+                memcpy(haunts, firstHaunt, hauntCount * sizeof(Struct_ov014_02188d48_2));
+                haunt = haunts;
+                ((Struct_ov014_02188d48*)buffer)->firstHauntIndex_2_0_ = 0;
 
-                var21 = 0;
-                var23 = 0;
-                for (int var27 = 0; var27 < var11; var27++) {
-                    bool var28;
+                firstZoneIdIndex = 0;
+                nameIndex = 0;
+                for (int i = 0; i < hauntCount; i++) {
+                    bool isVisited;
 
-                    var22 = var20->unknown_3_4_;
-                    memcpy(var19, var9 + var20->unknown_2_1_, var22 * sizeof(unsigned short));
-                    memcpy(var25, var10 + var20->unknown_0_, sizeof(char*));
-                    var20->unknown_0_ = var23;
-                    var20->unknown_2_1_ = var21;
-                    *var25 = func_020da150(arg1, FixMonsterHauntsStringPointer_ov014_02188ba0(&var2, *var25, NULL));
+                    zoneIdCount = haunt->zoneIdCount_3_4_;
+                    memcpy(zoneIds, allZoneIds + haunt->firstZoneIdIndex_2_1_, zoneIdCount * sizeof(unsigned short));
+                    memcpy(hauntName, allHauntNames + haunt->nameIndex_0_, sizeof(char*));
+                    haunt->nameIndex_0_ = nameIndex;
+                    haunt->firstZoneIdIndex_2_1_ = firstZoneIdIndex;
+                    *hauntName = func_020da150(allocator, FixMonsterHauntsStringPointer_ov014_02188ba0(&fileHaunts, *hauntName, NULL));
 
-                    var28 = var22 == 0;
-                    var24 = var19;
-                    for (int var29 = 0; var29 < var22; var29++, var24++) {
-                        var28 = (func_0201b588(*var24) && var6) || HasVisitedZone_0201bb78((Zone3D_0201bb78*)var7, *var24);
-                        if (var28)
+                    isVisited = zoneIdCount == 0;
+                    zoneId = zoneIds;
+                    for (int j = 0; j < zoneIdCount; j++, zoneId++) {
+                        isVisited = (func_0201b588(*zoneId) && hasVisitedGrotto) || HasVisitedZone_0201bb78((Zone3D_0201bb78*)zone, *zoneId);
+                        if (isVisited)
                             break;
                     }
-                    var20->unknown_2_0_ = var28;
+                    haunt->isVisited_2_0_ = isVisited;
 
-                    var19 += var22;
-                    var25++;
-                    var21 += var22;
-                    var20++;
-                    var23++;
+                    zoneIds += zoneIdCount;
+                    hauntName++;
+                    firstZoneIdIndex += zoneIdCount;
+                    haunt++;
+                    nameIndex++;
                 }
 
                 do {
-                    var26 = false;
-                    var20 = var18;
-                    for (int var30 = 0; var30 < var11 - 1; var30++, var20++) {
-                        if (!var20[0].unknown_2_0_ && var20[1].unknown_2_0_) {
-                            Struct_ov014_02188d48_2 var31;
-                            memcpy(&var31, &var20[0], sizeof(Struct_ov014_02188d48_2));
-                            memcpy(&var20[0], &var20[1], sizeof(Struct_ov014_02188d48_2));
-                            memcpy(&var20[1], &var31, sizeof(Struct_ov014_02188d48_2));
-                            var26 = true;
+                    hasSwapped = false;
+                    haunt = haunts;
+                    for (int i = 0; i < hauntCount - 1; i++, haunt++) {
+                        if (!haunt[0].isVisited_2_0_ && haunt[1].isVisited_2_0_) {
+                            Struct_ov014_02188d48_2 savedHaunt;
+                            memcpy(&savedHaunt, &haunt[0], sizeof(Struct_ov014_02188d48_2));
+                            memcpy(&haunt[0], &haunt[1], sizeof(Struct_ov014_02188d48_2));
+                            memcpy(&haunt[1], &savedHaunt, sizeof(Struct_ov014_02188d48_2));
+                            hasSwapped = true;
                         }
                     }
-                } while (var26);
+                } while (hasSwapped);
             } else {
-                var15.groupCount_0_ = 0;
-                var15.entryCount_2_ = 0;
-                var15.zoneIdCount_4_ = 0;
-                var15.stringCount_6_ = 0;
+                builtHaunts.groupCount_0_ = 0;
+                builtHaunts.entryCount_2_ = 0;
+                builtHaunts.zoneIdCount_4_ = 0;
+                builtHaunts.stringCount_6_ = 0;
             }
-            memcpy(arg0, &var15, sizeof(Struct_ov014_02188d48_3));
+            memcpy(monsterHaunts, &builtHaunts, sizeof(Struct_ov014_02188d48_3));
         }
     }
     return true;

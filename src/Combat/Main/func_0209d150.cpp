@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0209f030(void*, int, int, int);
+extern "C" void FilterDefeatRecordsByTurn_0209f030(void*, int, int, int);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetQuestBattleScript_0209dccc();
 
@@ -11,6 +11,6 @@ extern "C" ARM int func_0209d150(char* arg0) {
     int var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 8);
     int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 0x10);
-    func_0209f030(var0, var1, var2, var3);
+    FilterDefeatRecordsByTurn_0209f030(var0, var1, var2, var3);
     return 1;
 }

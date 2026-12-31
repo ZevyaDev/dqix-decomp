@@ -27,7 +27,7 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
 
 struct Struct_ov011_02186548;
-extern "C" int func_ov023_021fcdd4(struct Struct_ov011_02186548* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int InitModelMenuObject_ov023_021fcdd4(struct Struct_ov011_02186548* object, int menu, int id, int heapId, int textureNodeId, int fileName);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov011_02187b30(struct Struct_ov011_02187b30_2* arg0) {
     var7.unknown_0_ = &data_ov024_021ff6b8;
     memcpy(var6, &var7, sizeof(var7));
 
-    if (func_ov023_021fcdd4((struct Struct_ov011_02186548*)var6, (int)var4, var0, var1, var2, var3) == 0) return 0;
+    if (InitModelMenuObject_ov023_021fcdd4((struct Struct_ov011_02186548*)var6, (int)var4, var0, var1, var2, var3) == 0) return 0;
 
     void* var8 = GetMenuObjectList_ov011_021849c8(var4);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var8, (struct MenuObject_ov004_0215c30c_2*)var6);

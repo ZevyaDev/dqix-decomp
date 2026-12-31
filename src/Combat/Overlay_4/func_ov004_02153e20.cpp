@@ -29,8 +29,8 @@ struct Struct_ov004_02153e20_2 {
 };
 
 struct Struct_ov004_02153e20_3 {
-    Struct_ov004_02153e20_3* unknown_0_;
-    Struct_ov004_02153e20_2* unknown_4_;
+    Struct_ov004_02153e20_3* pNext_0_;
+    Struct_ov004_02153e20_2* pItemData_4_;
 };
 
 struct Struct_ov004_02153e20_4 {
@@ -82,64 +82,64 @@ extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(void* grid, void* 
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 extern "C" int ShowSelectedWardrobeItemInfo_ov004_02153d8c(void* menu);
 
-// USA: func_ov004_02153e20
-extern "C" ARM int func_ov004_02153e20(void* arg0) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
-    short var1, var2;
-    Struct_ov004_02153e20_4* var3 = (Struct_ov004_02153e20_4*)FindMenuObjectById_ov023_021f6880(var0, 0x2c);
-    if (!var3) return 0;
-    if (func_ov023_021f6f10(var3) != 7) return 0;
-    var1 = var3->page_5c_;
-    var2 = var3->pageCount_5e_;
-    Struct_ov004_02153e20_7* var4 = (Struct_ov004_02153e20_7*)FindMenuObjectById_ov023_021f6880(var0, 0x39);
-    if (!var4) return 0;
-    if (func_ov023_021f6f10(var4) != 0x12) return 0;
-    Struct_ov004_02153e20_3** var5 = var4->inline_ov004_02153e20_60();
-    if (!var5) return 0;
-    Struct_ov004_02153e20_3* var6 = *var5;
-    if (!var6) return 0;
-    unsigned char* var7 = func_0205ec34();
+// USA: ShowWardrobePage_ov004_02153e20
+extern "C" ARM int ShowWardrobePage_ov004_02153e20(void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    short page, pageCount;
+    Struct_ov004_02153e20_4* grid = (Struct_ov004_02153e20_4*)FindMenuObjectById_ov023_021f6880(objectList, 0x2c);
+    if (!grid) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
+    page = grid->page_5c_;
+    pageCount = grid->pageCount_5e_;
+    Struct_ov004_02153e20_7* sortListObject = (Struct_ov004_02153e20_7*)FindMenuObjectById_ov023_021f6880(objectList, 0x39);
+    if (!sortListObject) return 0;
+    if (func_ov023_021f6f10(sortListObject) != 0x12) return 0;
+    Struct_ov004_02153e20_3** sortList = sortListObject->inline_ov004_02153e20_60();
+    if (!sortList) return 0;
+    Struct_ov004_02153e20_3* entry = *sortList;
+    if (!entry) return 0;
+    unsigned char* flagManager = func_0205ec34();
 
-    short var8 = var1 * 16;
-    short var9 = 0;
-    while (var6) {
-        if (var9 == var8) break;
-        var9++;
-        var6 = var6->unknown_0_;
+    short firstEntryIndex = page * 16;
+    short entryIndex = 0;
+    while (entry) {
+        if (entryIndex == firstEntryIndex) break;
+        entryIndex++;
+        entry = entry->pNext_0_;
     }
 
-    for (short var10 = 0; var10 < 16; var10++) {
-        int var11 = var10 + 0x1a;
-        Struct_ov004_02153e20_5* var12 = (Struct_ov004_02153e20_5*)FindMenuObjectById_ov023_021f6880(var0, var11);
-        if (var12 && func_ov023_021f6f10(var12) == 8) {
-            var12->pText_20_ = 0;
-            var12->flags_c_ &= ~8;
-            if (!var6) {
-                SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)var3, 0, (unsigned short)(var10 >> 1), (unsigned short)(var10 & 1));
-                var12->flags_c_ |= 8;
+    for (short i = 0; i < 16; i++) {
+        int textLabelId = i + 0x1a;
+        Struct_ov004_02153e20_5* textLabel = (Struct_ov004_02153e20_5*)FindMenuObjectById_ov023_021f6880(objectList, textLabelId);
+        if (textLabel && func_ov023_021f6f10(textLabel) == 8) {
+            textLabel->pText_20_ = 0;
+            textLabel->flags_c_ &= ~8;
+            if (!entry) {
+                SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)grid, 0, (unsigned short)(i >> 1), (unsigned short)(i & 1));
+                textLabel->flags_c_ |= 8;
             } else {
-                SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)var3, (unsigned short)var11, (unsigned short)(var10 >> 1), (unsigned short)(var10 & 1));
-                Struct_ov004_02153e20_2* var13 = var6->unknown_4_;
-                if (var13) {
-                    int var14 = (unsigned short)((var13->obtainedFlagNumberBits_c_ << 9) >> 21);
-                    if (var14 > 0) {
-                        if (func_0206dfb0((int)var7, var7 + 0x8c, var14 + 0x76 + 0xc00)) {
-                            var12->pText_20_ = var13->pName_4_;
+                SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)grid, (unsigned short)textLabelId, (unsigned short)(i >> 1), (unsigned short)(i & 1));
+                Struct_ov004_02153e20_2* itemData = entry->pItemData_4_;
+                if (itemData) {
+                    int obtainedFlagNumber = (unsigned short)((itemData->obtainedFlagNumberBits_c_ << 9) >> 21);
+                    if (obtainedFlagNumber > 0) {
+                        if (func_0206dfb0((int)flagManager, flagManager + 0x8c, obtainedFlagNumber + 0x76 + 0xc00)) {
+                            textLabel->pText_20_ = itemData->pName_4_;
                         }
                     }
                 }
-                var6 = var6->unknown_0_;
+                entry = entry->pNext_0_;
             }
         }
     }
 
-    MoveMenuGridCursorToFilledCell_ov023_021f9d14(var3, arg0);
-    Struct_ov004_02153e20_6* var15 = (Struct_ov004_02153e20_6*)FindMenuObjectById_ov023_021f6880(var0, 3);
-    if (!var15) return 0;
-    if (func_ov023_021f6f10(var15) != 6) return 0;
-    var15->page_104_ = var1;
-    var15->pageCount_106_ = var2;
-    RedrawMenuWindow_ov023_021f809c(var15, arg0);
-    ShowSelectedWardrobeItemInfo_ov004_02153d8c(arg0);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
+    Struct_ov004_02153e20_6* window = (Struct_ov004_02153e20_6*)FindMenuObjectById_ov023_021f6880(objectList, 3);
+    if (!window) return 0;
+    if (func_ov023_021f6f10(window) != 6) return 0;
+    window->page_104_ = page;
+    window->pageCount_106_ = pageCount;
+    RedrawMenuWindow_ov023_021f809c(window, menu);
+    ShowSelectedWardrobeItemInfo_ov004_02153d8c(menu);
     return 0;
 }

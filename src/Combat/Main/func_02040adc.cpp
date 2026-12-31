@@ -7,14 +7,14 @@ struct Struct_02040adc {
 
 struct Struct_0203de84_3 {
     char unknown_0_[0x14];
-    struct Struct_02040adc* unknown_14_;
+    struct Struct_02040adc* pSprite_14_;
 };
 
-// USA: func_02040adc
-extern "C" ARM int func_02040adc(struct Struct_0203de84_3* arg0) {
-    struct Struct_02040adc* var0 = arg0->unknown_14_;
-    if (var0 != 0) {
-        return var0->polygonId_2e_;
+// USA: GetNPCSpritePolygonID_02040adc
+extern "C" ARM int GetNPCSpritePolygonID_02040adc(struct Struct_0203de84_3* npc) {
+    struct Struct_02040adc* sprite = npc->pSprite_14_;
+    if (sprite != 0) {
+        return sprite->polygonId_2e_;
     }
     return 0x3d;
 }

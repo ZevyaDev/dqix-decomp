@@ -22,7 +22,7 @@ struct Struct_02070b6c_3;
 extern "C" int GetPartyOrderEntry_02011518(void* gameState, unsigned int index);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_02053dfc(struct Struct_02053dfc* arg0);
+extern "C" int GetAliveTurnCount_02053dfc(struct Struct_02053dfc* partyMember);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 
@@ -167,7 +167,7 @@ extern "C" ARM void RollBattleDrops_ov023_021f454c(struct Struct_ov023_021f454c_
             if (partyMember == 0) continue;
             if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, partyMemberIndex)) continue;
             if (IsDead_02010088((struct Struct_02010088*)partyMember)) continue;
-            if ((float)(unsigned int)func_02053dfc((struct Struct_02053dfc*)partyMember) / turnCount < 0.5f) continue;
+            if ((float)(unsigned int)GetAliveTurnCount_02053dfc((struct Struct_02053dfc*)partyMember) / turnCount < 0.5f) continue;
             if (!HasLearnedSkillEntry_02083b00(partyMember->pPartyMemberData_150_, 0xa4)) continue;
             dropChancePercent = GetLevel_0202053c(partyMember);
             drop->memberIndex_5_ = partyMemberIndex;
@@ -288,7 +288,7 @@ extern "C" ARM void RollBattleDrops_ov023_021f454c(struct Struct_ov023_021f454c_
             if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, k)) continue;
             struct Struct_ov023_021f454c* recipient = (struct Struct_ov023_021f454c*)GetPartyMemberBaseByIndex_0200ff1c(gameState, k);
             if (recipient == 0) continue;
-            if (!((float)(unsigned int)func_02053dfc((struct Struct_02053dfc*)recipient) / turnCount < 0.5f)) {
+            if (!((float)(unsigned int)GetAliveTurnCount_02053dfc((struct Struct_02053dfc*)recipient) / turnCount < 0.5f)) {
                 battleScene->dropRecipientMask_5901_ |= 1 << k;
             }
         }

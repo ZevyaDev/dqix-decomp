@@ -64,7 +64,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
-extern "C" void func_020a7f40(unsigned char* arg0);
+extern "C" void DisableShipControl_020a7f40(unsigned char* ship);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
@@ -79,7 +79,7 @@ extern "C" int GetMessageChoice_020457e0(void* window);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void VectorizedMemset(void*, int, int);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_020a7f34(unsigned char* arg0);
+extern "C" void EnableShipControl_020a7f34(unsigned char* ship);
 
 // USA: UpdateShipPromptTask_ov017_021a9454
 extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2* task) {
@@ -93,7 +93,7 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
         struct Struct_0214e34c* timedMessageQueue = GetTimedMessageQueue_020d7a50();
         ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
         void* stoppedShip = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
-        func_020a7f40((unsigned char*)stoppedShip);
+        DisableShipControl_020a7f40((unsigned char*)stoppedShip);
 
         int isInsideBoatPrompt = task->isInsideBoatPrompt_10_;
         char* textBuffer = messageWindow->pTextBuffer_5c_;
@@ -163,6 +163,6 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
 
     ResetMessageWindow_02043204((char*)messageWindow);
     void* ship = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
-    func_020a7f34((unsigned char*)ship);
+    EnableShipControl_020a7f34((unsigned char*)ship);
     task->isFinished_1_ = 1;
 }

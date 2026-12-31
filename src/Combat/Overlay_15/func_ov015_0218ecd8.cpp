@@ -3,7 +3,7 @@
 
 struct Struct_0208b5b4 { int unknown_0_, unknown_4_, unknown_8_; };
 
-extern "C" void func_0208b5b4(struct Struct_0208b5b4 arg0, struct Struct_0208b5b4 arg1, short arg2, unsigned short arg3);
+extern "C" void DrawBoxSidesFromBase_0208b5b4(struct Struct_0208b5b4 basePositionAndWidth, struct Struct_0208b5b4 height, short depth, unsigned short rotationY);
 extern "C" void _ZN8Object3D4DrawEb(void* arg0);
 
 // USA: func_ov015_0218ecd8
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov015_0218ecd8(void* arg0) {
         var1.unknown_4_ = *(short*)((char*)*(void**)((char*)arg0 + 0x10) + 0xe);
         var1.unknown_8_ = var1.unknown_0_;
         Nitro3DRenderConfig::SubmitToFifo();
-        func_0208b5b4(var0, var1, 0, 0x7fff);
+        DrawBoxSidesFromBase_0208b5b4(var0, var1, 0, 0x7fff);
     }
     *(volatile unsigned int*)0x04000444 = 0;
     _ZN8Object3D4DrawEb(*(void**)((char*)arg0 + 0x24));

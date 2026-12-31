@@ -247,7 +247,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_02184a4c_12* battleRecords, int clearRecords);
 struct Struct_ov008_02184a4c_13;
 extern "C" void OpenBattleRecordsHeadingWindow_ov008_02187664(Struct_ov008_02184a4c_13*, int);
-extern "C" void func_ov008_02187a70(Struct_ov008_02184a4c_12* arg0, int arg1);
+extern "C" void OpenBattleRecordsCountsWindow_ov008_02187a70(Struct_ov008_02184a4c_12* battleRecords, int clearRecords);
 extern "C" void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_02184a4c_12* battleRecords, int clearRecords);
 struct TextWindowManager_0205d81c;
 extern "C" Struct_ov008_02184a4c_10* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
@@ -653,7 +653,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
     } else if (step == 0xff) {
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, 0);
         OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
-        func_ov008_02187a70(battleRecords, 0);
+        OpenBattleRecordsCountsWindow_ov008_02187a70(battleRecords, 0);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, 0);
         for (int i = 0; i < 6; i++) {
             Struct_ov008_02184a4c_10* window = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)battleRecords->windowManager_130_, (unsigned char)i);

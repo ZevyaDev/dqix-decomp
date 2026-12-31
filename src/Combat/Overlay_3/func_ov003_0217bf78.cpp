@@ -48,7 +48,7 @@ extern "C" void LoadEnemyAppearanceModel_ov003_0217c974(Struct_ov003_0217bf78_2 
 extern "C" void SetCameraOrbitFromArray_0202e694(void *camera, int *orbit);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState *gameState, int index, GameObject *object);
 extern "C" void func_ov003_0217ca84(Struct_ov003_0217bf78_2 *arg0, unsigned short arg1);
-extern "C" void func_020a64e8(void);
+extern "C" void ClearSubBG1_020a64e8(void);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" int func_ov003_0217c2a0(int arg0);
 extern "C" void SetUpEnemyAppearanceBG_ov003_0217cb3c(Struct_ov003_0217bf78_2 *legacyBossMapGift, int isMainScreen, int isScriptBG);
@@ -105,7 +105,7 @@ extern "C" ARM void SetUpEnemyAppearance_ov003_0217bf78(Struct_ov003_0217bf78_2 
             legacyBossMapGift->state_140_  = 4;
             legacyBossMapGift->step_141_ = 0;
         }
-        if (legacyBossMapGift->pScrollingBackground_160_ != 0) func_020a64e8();
+        if (legacyBossMapGift->pScrollingBackground_160_ != 0) ClearSubBG1_020a64e8();
         ((Object3D*)legacyBossMapGift->enemyModel_80_)->MakeHidden();
         Set3DClearColorAndDepth_020c5588(0, 0x1f, 0x7fff, 0, 0);
         *(volatile unsigned int *) 0x4000000 = (*(volatile unsigned int *) 0x4000000 & ~0x1f00) | 0x100;

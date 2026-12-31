@@ -181,7 +181,7 @@ extern "C" {
 void SetMenuCursorIndex_0205bb04(Struct_ov009_02186e00_2* cursor, int index);
 int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
 void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
-void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, Struct_ov008_021843f8_2* arg1);
+void OpenBattleRecordsCountsWindow_ov008_02187a70(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* battleRecords);
 int func_ov008_02186b18(Struct_ov008_021842a0_2* arg0, int arg1, int arg2);
@@ -228,7 +228,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     {
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, CLEAR_RECORDS);
         OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)CLEAR_RECORDS);
-        func_ov008_02187a70(battleRecords, CLEAR_RECORDS);
+        OpenBattleRecordsCountsWindow_ov008_02187a70(battleRecords, CLEAR_RECORDS);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, CLEAR_RECORDS);
         for (int i = 0; i < 5; i++)
         {
@@ -342,7 +342,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     {
         OpenPlayTimeWindows_ov008_0218712c(battleRecords, NULL);
         OpenBattleRecordsHeadingWindow_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)NULL);
-        func_ov008_02187a70(battleRecords, NULL);
+        OpenBattleRecordsCountsWindow_ov008_02187a70(battleRecords, NULL);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);
         for (int i = 0; i < 6; i++)
         {

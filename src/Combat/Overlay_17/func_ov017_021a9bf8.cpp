@@ -66,7 +66,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov017_021a9f58(int);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_020e11a4();
+extern "C" void ReleaseInputLock_020e11a4();
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" unsigned char GetTreasureMapCount_02011804(GameState* gameState);
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
     } else if (task->step_8_ == 1) {
         if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
-        func_020e11a4();
+        ReleaseInputLock_020e11a4();
         char* messageWindow = GetMessageWindow_020421a0();
         char* textBuffer = (*reinterpret_cast<char**>(messageWindow + Enum_ov017_021a9bf8_96));
 #if defined(jpn)

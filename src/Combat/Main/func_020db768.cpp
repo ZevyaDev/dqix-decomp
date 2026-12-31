@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020db3a8;
-extern "C" int func_020db3a8(Struct_020db3a8* arg0);
+extern "C" int UsesAlternateLoadingPaletteIndex_020db3a8(Struct_020db3a8* indicator);
 extern "C" int IsLoadingSlimeOrange_020de13c(unsigned char* slime);
 extern "C" int IsLoadingSlimeGray_020de148(unsigned char* slime);
 extern "C" void UpdateLoadingSlime_020ddea0(void* slime, unsigned short frame, unsigned char oamIndex, void* characterIndex, unsigned char isSubScreen, int paletteIndex);
@@ -26,7 +26,7 @@ extern "C" ARM void UpdateLoadingSlimes_020db768(Struct_020db5ec* indicator, voi
             characterIndex = (char*)slimeCharacterIndex + 8;
         }
         int paletteIndex = 0xf;
-        if (func_020db3a8((Struct_020db3a8*)indicator)) paletteIndex = 0xe;
+        if (UsesAlternateLoadingPaletteIndex_020db3a8((Struct_020db3a8*)indicator)) paletteIndex = 0xe;
         UpdateLoadingSlime_020ddea0(slime, indicator->animationFrame_6e_, (unsigned char)(i * 4 + 4), characterIndex, indicator->isSubScreen_3c_, paletteIndex);
     }
 }

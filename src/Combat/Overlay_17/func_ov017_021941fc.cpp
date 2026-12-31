@@ -202,8 +202,8 @@ extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021cc198(unsigned char arg0, int arg1);
 extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, void* joiningPlayerName);
-extern "C" void func_0202c69c(struct LocalWireless_0202b2f0* arg0, int arg1);
-extern "C" void func_0202c718(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void ClearLocalWirelessPlayerOutOfParty_0202c69c(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
+extern "C" void ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
@@ -236,7 +236,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, in
 extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void* eventTask, unsigned char memberIndex, int isVisible, int isBlockedByEvent);
 extern "C" void HandleReceivedPackets_ov017_021d48f0(void);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
-extern "C" void func_0207dba8(void* arg0);
+extern "C" void UpdateBattleJoinTable_0207dba8(void* battleJoinTable);
 extern int gShipZoneSentPosition_ov017_021d63f0;
 extern int gShipZoneSentRotation_ov017_021d63d8;
 extern int gSkyZoneSentPosition_ov017_021d63e4;
@@ -366,8 +366,8 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                 SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x800);
                 func_ov017_021cc198(joinRequest[0], 1);
                 SendJoinLeaveProgress_ov017_021d0b30(0, joinRequest[0], joinRequest + 2);
-                func_0202c69c(wireless, joinRequest[0]);
-                func_0202c718(wireless, joinRequest[0]);
+                ClearLocalWirelessPlayerOutOfParty_0202c69c(wireless, joinRequest[0]);
+                ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(wireless, joinRequest[0]);
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] = 1;
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1] = 0;
                 CopyJoinRequest_ov017_02195214((Struct_ov017_021941fc *) (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2),
@@ -597,5 +597,5 @@ dispatched:
     }
     }
     HandleReceivedPackets_ov017_021d48f0();
-    func_0207dba8(GetBattleJoinTable_0207d78c());
+    UpdateBattleJoinTable_0207dba8(GetBattleJoinTable_0207d78c());
 }

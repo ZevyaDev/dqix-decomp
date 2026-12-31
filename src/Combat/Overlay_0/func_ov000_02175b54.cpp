@@ -22,29 +22,29 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" int StartPanelTargetSelection_ov000_02171210(void* actionData, void* panel);
 
-// USA: func_ov000_02175b54
-extern "C" ARM void func_ov000_02175b54(void* arg0) {
-    ActionTables_02108e10* var0 = GetActionTables_020797dc();
-    if (var0 == 0) {
+// USA: StartCoOpDeGraceTargetSelection_ov000_02175b54
+extern "C" ARM void StartCoOpDeGraceTargetSelection_ov000_02175b54(void* battleUI) {
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    if (actionTables == 0) {
         return;
     }
-    signed char var1 = *((signed char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_1);
-    signed short var2 = *(signed short*)((char*)arg0 + var1 * 2 + 0x10);
-    void* var3 = FindActionData_02079e2c((char*)var0, var2);
-    if (var3 == 0) {
+    signed char coOpActionRow = *((signed char*)battleUI + REGION_OFFSET_0 + REGION_OFFSET_1);
+    signed short actionId = *(signed short*)((char*)battleUI + coOpActionRow * 2 + 0x10);
+    void* actionData = FindActionData_02079e2c((char*)actionTables, actionId);
+    if (actionData == 0) {
         return;
     }
-    GameState* var4 = GameState::GetInstance();
-    unsigned char* var5 = (unsigned char*)GetParty_02010828(var4);
-    signed char var6 = *(signed char*)(var5 + 0xf00 + 0x78);
-    char* var7 = (char*)FindPartyMemberPanel_ov000_02161318(arg0, var6);
-    if (var7 == 0) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    signed char memberIndex = *(signed char*)(party + 0xf00 + 0x78);
+    char* panel = (char*)FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+    if (panel == 0) {
         return;
     }
-    signed char var8 = *((signed char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_2);
-    *((char*)arg0 + 0x1000 + REGION_OFFSET_3) = (char)(var8 + 1);
-    int var9 = StartPanelTargetSelection_ov000_02171210(var3, var7);
-    signed char var10 = *((signed char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_2);
-    *((char*)arg0 + var10 + 0x1000 + REGION_OFFSET_4) = (char)var9;
-    *((char*)arg0 + 0x1c) = var7[0x1d];
+    signed char previousStackTop = *((signed char*)battleUI + REGION_OFFSET_0 + REGION_OFFSET_2);
+    *((char*)battleUI + 0x1000 + REGION_OFFSET_3) = (char)(previousStackTop + 1);
+    int windowId = StartPanelTargetSelection_ov000_02171210(actionData, panel);
+    signed char windowStackTop = *((signed char*)battleUI + REGION_OFFSET_0 + REGION_OFFSET_2);
+    *((char*)battleUI + windowStackTop + 0x1000 + REGION_OFFSET_4) = (char)windowId;
+    *((char*)battleUI + 0x1c) = panel[0x1d];
 }

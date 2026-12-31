@@ -20,8 +20,8 @@ struct Struct_ov003_021760cc_3 {
 struct Struct_ov003_021760cc_4 {
 #if defined(jpn)
     char unknown_0_[0x2c];
-    char *pAppendedText_2c_;
-    char *pMessageText_30_;
+    char *pWorkBuffer_2c_;
+    char *pSecondWorkBuffer_30_;
     char unknown_34_[0x868 - 0x34];
     int isOpen_868_;
     int textSoundType_86c_;
@@ -32,8 +32,8 @@ struct Struct_ov003_021760cc_4 {
     char unknown_14_[4];
     void *pItemNoun_18_;
     char unknown_1c_[0x60 - 0x1c];
-    char *pAppendedText_60_;
-    char *pMessageText_64_;
+    char *pWorkBuffer_60_;
+    char *pSecondWorkBuffer_64_;
     char unknown_68_[0x998 - 0x68];
     int isOpen_998_;
     int textSoundType_99c_;
@@ -171,9 +171,9 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *sh
             SetMessageString_02046574((Struct_02046574_2 *) var1, 2, var10);
             SetMessageString_02046574((Struct_02046574_2 *) var1, 3, var11);
             if (shop->flags_fc2_ & 0x200) {
-                char *var12 = var1->pAppendedText_2c_;
+                char *var12 = var1->pWorkBuffer_2c_;
                 AppendText_02042058(var12, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(var5));
-                char *var13 = var1->pMessageText_30_;
+                char *var13 = var1->pSecondWorkBuffer_30_;
                 memset(var13, 0, 0x800);
                 memcpy(var13, var12, 0x800);
                 StartMessage_0204500c(var1, var13, 0);
@@ -265,10 +265,10 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *sh
             }
             messageWindow->pItemNoun_18_ = &itemNoun;
             if (shop->flags_1046_ & 0x200) {
-                char *appendedText = messageWindow->pAppendedText_60_;
+                char *appendedText = messageWindow->pWorkBuffer_60_;
                 AppendText_02042058(
                     appendedText, ((StringList*)((Struct_0201099c_3 *) (shop->stringList_c_)))->GetString(messageId));
-                char *messageText = messageWindow->pMessageText_64_;
+                char *messageText = messageWindow->pSecondWorkBuffer_64_;
                 memset(messageText, 0, 0x960);
                 memcpy(messageText, appendedText, 0x960);
                 StartMessage_0204500c(messageWindow, messageText, 0, 0xe3);

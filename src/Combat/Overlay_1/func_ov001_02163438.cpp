@@ -2,7 +2,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" void* GetEventActorState_ov001_0215ab20(int actorIndex);
-extern "C" void* func_ov001_0215a69c(void* arg0, int arg1);
+extern "C" void* QueueActorSoundWaitCommand_ov001_0215a69c(void* actorState, int duration);
 
 // USA: func_ov001_02163438
 extern "C" ARM int func_ov001_02163438(void* arg0) {
@@ -12,6 +12,6 @@ extern "C" ARM int func_ov001_02163438(void* arg0) {
         return 0;
     }
     int var2 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
-    func_ov001_0215a69c(var1, var2);
+    QueueActorSoundWaitCommand_ov001_0215a69c(var1, var2);
     return 1;
 }

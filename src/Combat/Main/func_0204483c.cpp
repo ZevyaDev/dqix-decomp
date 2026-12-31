@@ -7,8 +7,8 @@ struct Struct_0204483c {
     unsigned char* pOutput_0_;
 };
 
-extern "C" ARM const char* func_020449a4(struct Struct_0204483c_2* arg0, const char* arg1);
-extern "C" ARM void func_02044974(struct Struct_0204483c* arg0, int arg1);
+extern "C" ARM const char* ApplyTextStartTags_020449a4(struct Struct_0204483c_2* window, const char* text);
+extern "C" ARM void WriteTextControlCode_02044974(struct Struct_0204483c* output, int controlCode);
 extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
 extern "C" ARM int ParseDecimal_02005a94(const char* string);
 extern "C" ARM void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageWindow, int waitTime);
@@ -23,7 +23,7 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
     if (arg1 == 0 || arg2.pOutput_0_ == 0) {
         return;
     }
-    arg1 = func_020449a4(arg0, arg1);
+    arg1 = ApplyTextStartTags_020449a4(arg0, arg1);
     for (;;) {
         Enum_0204483c var1;
         Struct_0204483c* var2 = &arg2;
@@ -34,12 +34,12 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
         }
         signed char var4 = arg1[1];
         if ((var3 == '\\' && var4 == 'n') || (var3 == '\r' && var4 == '\n')) {
-            func_02044974(var2, var1);
+            WriteTextControlCode_02044974(var2, var1);
             arg1 += 2;
             continue;
         }
         if (var3 == '\n') {
-            func_02044974(var2, var1);
+            WriteTextControlCode_02044974(var2, var1);
             arg1 += 1;
             continue;
         }
@@ -56,7 +56,7 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
                     var7 = 0;
                 }
                 QueueMessageWaitTime_020457e8(arg0, var7);
-                func_02044974(var2, Enum_0204483c_65306);
+                WriteTextControlCode_02044974(var2, Enum_0204483c_65306);
             } else {
                 var5 = 0;
             }
@@ -69,5 +69,5 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
         arg2.pOutput_0_ = var8 + 1;
         *var8 = *arg1++;
     }
-    func_02044974(&arg2, Enum_0204483c_65281);
+    WriteTextControlCode_02044974(&arg2, Enum_0204483c_65281);
 }

@@ -131,7 +131,7 @@ extern "C" int sprintf(char*, const char*, ...);
 extern "C" void SetLevelStats_02083cbc(Struct_ov000_02166e5c_6*, Struct_ov000_02166e5c_5*, void*);
 extern "C" void CalculatePartyMemberStats_02083e28(Struct_ov000_02166e5c_6*, int);
 extern "C" void SetVocation_02083ca0(unsigned char*, int);
-extern "C" void func_02083c18(char*);
+extern "C" void ClearLearnedSkillEntriesAndSpells_02083c18(char*);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
 extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char*, unsigned char);
 struct Struct_02010604;
@@ -237,7 +237,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     aquila->pStatus_130_->maxHP = aquila->pBaseStats_134_->primaryStats.maxHP;
     aquila->pStatus_130_->maxMP = aquila->pBaseStats_134_->primaryStats.maxMP;
     SetVocation_02083ca0((unsigned char*)memberData, 0);
-    func_02083c18((char*)memberData);
+    ClearLearnedSkillEntriesAndSpells_02083c18((char*)memberData);
     LearnSpell_02083b60((unsigned char*)memberData, companionRecord->spellId_13_);
     memberData->levels_16c_[0] = companionRecord->level_12_;
     memberData->color_56a_ = 0xb;

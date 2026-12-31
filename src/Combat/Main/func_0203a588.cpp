@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02039e7c;
-extern "C" void func_02039ee8(struct Struct_02039e7c* arg0);
+extern "C" void ResetBattleNumberPopup_02039ee8(struct Struct_02039e7c* popup);
 
 struct Struct_0203a588 {
     char unknown_0_[5];
@@ -19,7 +19,7 @@ extern "C" ARM void ClearShownBattleNumberPopups_0203a588(struct Struct_0203a588
     int i;
     for (i = 0; i < 16; i++) {
         if (popups->popups_550_[i].framesLeft_5_ < 0x23) {
-            func_02039ee8((struct Struct_02039e7c*)&popups->popups_550_[i]);
+            ResetBattleNumberPopup_02039ee8((struct Struct_02039e7c*)&popups->popups_550_[i]);
         }
     }
 }

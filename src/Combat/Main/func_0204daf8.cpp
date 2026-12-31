@@ -42,7 +42,7 @@ extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_0204daf8* textWindo
 extern "C" void DrawTextWindowPageArrows_0204fae8(Struct_0204daf8* textWindow);
 extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204daf8* textWindow, short x, short y);
 extern "C" void func_0204f284(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, int arg4, unsigned char arg5, unsigned char arg6);
-extern "C" void func_0204e038(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, short arg4, short arg5, unsigned char arg6, unsigned char arg7);
+extern "C" void DrawTextWindowGlyphBitmap_0204e038(Struct_0204daf8* textWindow, char* glyph, short x, short y, short width, short height, unsigned char highNibbleColor, unsigned char lowNibbleColor);
 
 extern char gFontSizeTag_jpn_020f0270[];
 extern char data_020f0276[];
@@ -493,10 +493,10 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         short var84 = var36 + arg0->unknown_30_[var22] - (var26 + 5);
         if (var30 != 0) {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f030f);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
         } else {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f030f);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
         }
     }
     if (var23 >= 0) {
@@ -504,10 +504,10 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         short var84 = var36 + arg0->unknown_30_[var23] + (var4 + var27);
         if (var31 != 0) {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f030f);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
         } else {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f030f);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
         }
     }
     if (var24 >= 0) {
@@ -515,10 +515,10 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         short var84 = var36 + arg0->unknown_30_[var24] - (var28 + 5);
         if (var32 != 0) {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f0312);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
         } else {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f0312);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
         }
     }
     if (var25 >= 0) {
@@ -526,10 +526,10 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         short var84 = var36 + arg0->unknown_30_[var25] + (var4 + var29);
         if (var33 != 0) {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f0312);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xd0, 0xd);
         } else {
             char* var85 = FindGlyphForFontSize_02042a50(12, data_020f0312);
-            if (var85 != 0) func_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
+            if (var85 != 0) DrawTextWindowGlyphBitmap_0204e038(arg0, var85, var83, var84, 12, 12, 0xf0, 0xf);
         }
     }
     if (var13 > 0 && var14 > 0) {

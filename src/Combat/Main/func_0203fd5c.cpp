@@ -9,24 +9,24 @@ extern unsigned short gSpriteTextureSizes_020e7a0c[];
 struct Struct_0203fd5c {
     unsigned short offsetX_0_;
     unsigned short offsetY_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    int unknown_8_;
+    unsigned short logWidth_4_;
+    unsigned short logHeight_6_;
+    int size_8_;
     char* pData_c_;
 };
 
 struct Struct_0203fd5c_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    Struct_0203fd5c* unknown_8_;
-    unsigned int unknown_c_;
-    char* unknown_10_;
+    unsigned short width_0_;
+    unsigned short height_2_;
+    unsigned short numPieces_4_;
+    Struct_0203fd5c* pPieces_8_;
+    unsigned int dataSize_c_;
+    char* pData_10_;
 };
 
 struct Struct_0203fd5c_3 {
     char* pName_0_;
-    unsigned int unknown_4_;
+    unsigned int frameCount_4_;
     void* pNextFrameIndices_8_;
     void* pFrameDurations_c_;
     void* pFrameTextureIndices_10_;
@@ -46,111 +46,111 @@ struct Struct_0203fd5c_4 {
     unsigned int largestTextureSize_24_;
 };
 
-// USA: func_0203fd5c
-extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAllocator* arg2, char* arg3) {
-    char* var0 = arg1 + strlen(arg1);
-    if (var0[-1] == 'r') {
-        int var1 = 0;
-        Struct_0203fd5c_2* var2;
-        Struct_0203fd5c* var3;
-        unsigned int var4;
-        int var5;
-        unsigned int var6;
-        unsigned int var7;
-        int var8;
-        unsigned int var9;
-        char var10[0x1e];
+// USA: ParseNPCSpriteFile_0203fd5c
+extern "C" ARM void ParseNPCSpriteFile_0203fd5c(Struct_0203fd5c_4* spriteData, char* fileName, SafeAllocator* allocator, char* fileData) {
+    char* nameEnd = fileName + strlen(fileName);
+    if (nameEnd[-1] == 'r') {
+        int fileOffset = 0;
+        Struct_0203fd5c_2* texture;
+        Struct_0203fd5c* piece;
+        unsigned int j;
+        int i;
+        unsigned int k;
+        unsigned int pieceCount;
+        int fileColorCount;
+        unsigned int textureDataOffset;
+        char animationName[0x1e];
 
-        memcpy(&arg0->numTextures_6_, arg3 + var1, 2);
-        memcpy(&arg0->textureFormat_4_, arg3 + (var1 + 2), 2);
-        var1 += 4;
-        arg0->pTextures_8_ = (Struct_0203fd5c_2*)arg2->Allocate(arg0->numTextures_6_ * sizeof(Struct_0203fd5c_2));
-        var5 = 0;
-        arg0->largestPieceCount_20_ = 0;
-        arg0->largestTextureSize_24_ = 0;
-        var2 = arg0->pTextures_8_;
-        for (; var5 < arg0->numTextures_6_; var5++, var2++) {
-            memcpy(&var2->unknown_0_, arg3 + var1, 2);
-            memcpy(&var2->unknown_2_, arg3 + (var1 + 2), 2);
-            memcpy(&var7, arg3 + (var1 + 4), 4);
-            var1 += 8;
-            var2->unknown_4_ = var7;
-            if (arg0->largestPieceCount_20_ < var7)
-                arg0->largestPieceCount_20_ = var7;
-            var2->unknown_8_ = (Struct_0203fd5c*)arg2->Allocate(var7 * sizeof(Struct_0203fd5c));
-            var4 = 0;
-            var2->unknown_c_ = 0;
-            var3 = var2->unknown_8_;
-            for (; var4 < var7; var4++, var3++) {
-                memcpy(&var3->offsetX_0_, arg3 + var1, 2);
-                memcpy(&var3->offsetY_2_, arg3 + (var1 + 2), 2);
-                memcpy(&var3->unknown_4_, arg3 + (var1 + 4), 2);
-                memcpy(&var3->unknown_6_, arg3 + (var1 + 6), 2);
-                var1 += 8;
-                int var11 = gSpriteTextureSizes_020e7a0c[var3->unknown_4_] * gSpriteTextureSizes_020e7a0c[var3->unknown_6_];
-                if (arg0->textureFormat_4_ == 3)
-                    var3->unknown_8_ = var11 / 2;
+        memcpy(&spriteData->numTextures_6_, fileData + fileOffset, 2);
+        memcpy(&spriteData->textureFormat_4_, fileData + (fileOffset + 2), 2);
+        fileOffset += 4;
+        spriteData->pTextures_8_ = (Struct_0203fd5c_2*)allocator->Allocate(spriteData->numTextures_6_ * sizeof(Struct_0203fd5c_2));
+        i = 0;
+        spriteData->largestPieceCount_20_ = 0;
+        spriteData->largestTextureSize_24_ = 0;
+        texture = spriteData->pTextures_8_;
+        for (; i < spriteData->numTextures_6_; i++, texture++) {
+            memcpy(&texture->width_0_, fileData + fileOffset, 2);
+            memcpy(&texture->height_2_, fileData + (fileOffset + 2), 2);
+            memcpy(&pieceCount, fileData + (fileOffset + 4), 4);
+            fileOffset += 8;
+            texture->numPieces_4_ = pieceCount;
+            if (spriteData->largestPieceCount_20_ < pieceCount)
+                spriteData->largestPieceCount_20_ = pieceCount;
+            texture->pPieces_8_ = (Struct_0203fd5c*)allocator->Allocate(pieceCount * sizeof(Struct_0203fd5c));
+            j = 0;
+            texture->dataSize_c_ = 0;
+            piece = texture->pPieces_8_;
+            for (; j < pieceCount; j++, piece++) {
+                memcpy(&piece->offsetX_0_, fileData + fileOffset, 2);
+                memcpy(&piece->offsetY_2_, fileData + (fileOffset + 2), 2);
+                memcpy(&piece->logWidth_4_, fileData + (fileOffset + 4), 2);
+                memcpy(&piece->logHeight_6_, fileData + (fileOffset + 6), 2);
+                fileOffset += 8;
+                int pixelCount = gSpriteTextureSizes_020e7a0c[piece->logWidth_4_] * gSpriteTextureSizes_020e7a0c[piece->logHeight_6_];
+                if (spriteData->textureFormat_4_ == 3)
+                    piece->size_8_ = pixelCount / 2;
                 else
-                    var3->unknown_8_ = var11;
-                var3->pData_c_ = arg3 + var1;
-                var1 += var3->unknown_8_;
-                var2->unknown_c_ += var3->unknown_8_;
+                    piece->size_8_ = pixelCount;
+                piece->pData_c_ = fileData + fileOffset;
+                fileOffset += piece->size_8_;
+                texture->dataSize_c_ += piece->size_8_;
             }
-            if (arg0->largestTextureSize_24_ < var2->unknown_c_)
-                arg0->largestTextureSize_24_ = var2->unknown_c_;
-            var2->unknown_10_ = (char*)arg2->Allocate(var2->unknown_c_);
-            var4 = 0;
-            var9 = 0;
-            var3 = var2->unknown_8_;
-            for (; var4 < var7; var4++, var3++) {
-                char* var12 = var3->pData_c_;
-                var3->pData_c_ = var2->unknown_10_ + var9;
-                memcpy(var3->pData_c_, var12, var3->unknown_8_);
-                var9 += var3->unknown_8_;
+            if (spriteData->largestTextureSize_24_ < texture->dataSize_c_)
+                spriteData->largestTextureSize_24_ = texture->dataSize_c_;
+            texture->pData_10_ = (char*)allocator->Allocate(texture->dataSize_c_);
+            j = 0;
+            textureDataOffset = 0;
+            piece = texture->pPieces_8_;
+            for (; j < pieceCount; j++, piece++) {
+                char* sourcePixels = piece->pData_c_;
+                piece->pData_c_ = texture->pData_10_ + textureDataOffset;
+                memcpy(piece->pData_c_, sourcePixels, piece->size_8_);
+                textureDataOffset += piece->size_8_;
             }
         }
 
-        memcpy(&var8, arg3 + var1, 4);
-        var1 += 4;
-        arg0->paletteColorCount_c_ = var8;
-        if (arg0->paletteColorCount_c_ <= 0x10)
-            arg0->paletteColorCount_c_ = 0x10;
-        else if (arg0->paletteColorCount_c_ <= 0x100)
-            arg0->paletteColorCount_c_ = 0x100;
-        arg0->paletteVRAMOffset_14_ = (unsigned short)((int)FrameAllocateTexturePaletteVRAM(arg0->paletteColorCount_c_ * 2, 0, 0)) << 3;
-        arg0->pPaletteColors_10_ = (unsigned short*)arg2->Allocate(arg0->paletteColorCount_c_ * 2);
-        memcpy(arg0->pPaletteColors_10_, arg3 + var1, arg0->paletteColorCount_c_ * 2);
-        var1 += var8 * 2;
-        memcpy(&arg0->animationCount_18_, arg3 + (var1 + 0x1e), 4);
-        var1 += 0x22;
-        arg0->pAnimations_1c_ = (Struct_0203fd5c_3*)arg2->Allocate(arg0->animationCount_18_ * sizeof(Struct_0203fd5c_3));
-        for (var4 = 0; var4 < arg0->animationCount_18_; var4++) {
-            Struct_0203fd5c_3* var13 = &arg0->pAnimations_1c_[var4];
-            memcpy(var10, arg3 + var1, 0x1e);
-            var1 += 0x1e;
-            int var14 = strlen(var10) + 1;
-            if (var14 % 4 != 0)
-                var14 = (var14 / 4 + 1) * 4;
-            char* var15 = (char*)arg2->Allocate(var14);
-            var13->pName_0_ = var15;
-            strcpy(var15, var10);
+        memcpy(&fileColorCount, fileData + fileOffset, 4);
+        fileOffset += 4;
+        spriteData->paletteColorCount_c_ = fileColorCount;
+        if (spriteData->paletteColorCount_c_ <= 0x10)
+            spriteData->paletteColorCount_c_ = 0x10;
+        else if (spriteData->paletteColorCount_c_ <= 0x100)
+            spriteData->paletteColorCount_c_ = 0x100;
+        spriteData->paletteVRAMOffset_14_ = (unsigned short)((int)FrameAllocateTexturePaletteVRAM(spriteData->paletteColorCount_c_ * 2, 0, 0)) << 3;
+        spriteData->pPaletteColors_10_ = (unsigned short*)allocator->Allocate(spriteData->paletteColorCount_c_ * 2);
+        memcpy(spriteData->pPaletteColors_10_, fileData + fileOffset, spriteData->paletteColorCount_c_ * 2);
+        fileOffset += fileColorCount * 2;
+        memcpy(&spriteData->animationCount_18_, fileData + (fileOffset + 0x1e), 4);
+        fileOffset += 0x22;
+        spriteData->pAnimations_1c_ = (Struct_0203fd5c_3*)allocator->Allocate(spriteData->animationCount_18_ * sizeof(Struct_0203fd5c_3));
+        for (j = 0; j < spriteData->animationCount_18_; j++) {
+            Struct_0203fd5c_3* animation = &spriteData->pAnimations_1c_[j];
+            memcpy(animationName, fileData + fileOffset, 0x1e);
+            fileOffset += 0x1e;
+            int nameSize = strlen(animationName) + 1;
+            if (nameSize % 4 != 0)
+                nameSize = (nameSize / 4 + 1) * 4;
+            char* nameCopy = (char*)allocator->Allocate(nameSize);
+            animation->pName_0_ = nameCopy;
+            strcpy(nameCopy, animationName);
         }
-        for (var6 = 0; var6 < arg0->animationCount_18_; var6++) {
-            Struct_0203fd5c_3* var16 = &arg0->pAnimations_1c_[var6];
-            memcpy(&var16->unknown_4_, arg3 + var1, 4);
-            unsigned int var17 = var16->unknown_4_;
-            unsigned int var18 = var17 * 4;
-            var1 += 4;
-            var16->pNextFrameIndices_8_ = arg2->Allocate(var18);
-            var16->pFrameDurations_c_ = arg2->Allocate(var18);
-            var16->pFrameTextureIndices_10_ = arg2->Allocate(var18);
-            memcpy(var16->pNextFrameIndices_8_, arg3 + var1, var18);
-            var1 += var17 * 4;
-            memcpy(var16->pFrameDurations_c_, arg3 + var1, var18);
-            var1 += var17 * 4;
-            memcpy(var16->pFrameTextureIndices_10_, arg3 + var1, var18);
-            var1 += var17 * 4;
+        for (k = 0; k < spriteData->animationCount_18_; k++) {
+            Struct_0203fd5c_3* animation = &spriteData->pAnimations_1c_[k];
+            memcpy(&animation->frameCount_4_, fileData + fileOffset, 4);
+            unsigned int frameCount = animation->frameCount_4_;
+            unsigned int frameTableSize = frameCount * 4;
+            fileOffset += 4;
+            animation->pNextFrameIndices_8_ = allocator->Allocate(frameTableSize);
+            animation->pFrameDurations_c_ = allocator->Allocate(frameTableSize);
+            animation->pFrameTextureIndices_10_ = allocator->Allocate(frameTableSize);
+            memcpy(animation->pNextFrameIndices_8_, fileData + fileOffset, frameTableSize);
+            fileOffset += frameCount * 4;
+            memcpy(animation->pFrameDurations_c_, fileData + fileOffset, frameTableSize);
+            fileOffset += frameCount * 4;
+            memcpy(animation->pFrameTextureIndices_10_, fileData + fileOffset, frameTableSize);
+            fileOffset += frameCount * 4;
         }
-        arg0->unknown_0_ = 1;
+        spriteData->unknown_0_ = 1;
     }
 }

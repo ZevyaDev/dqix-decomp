@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_02056b48(void* arg0);
+extern "C" void ResetBeffEmitterAnimation_02056b48(void* emitter);
 
 struct Struct_020556dc {
     unsigned char unknown_0_[0xc];
@@ -29,7 +29,7 @@ struct Struct_020556dc {
 
 // USA: func_02056d10
 extern "C" ARM void func_02056d10(struct Struct_020556dc* arg0) {
-    func_02056b48(arg0);
+    ResetBeffEmitterAnimation_02056b48(arg0);
     arg0->pBeffResource_30_ = 0;
     arg0->pObject_2c_ = 0;
     arg0->pAllocator_28_ = 0;

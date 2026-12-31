@@ -76,7 +76,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" void ResetEventTask_ov017_021baedc(void*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
-extern "C" Struct_0206ea7c_2* func_0206ea7c(Struct_0206ea7c*, int);
+extern "C" Struct_0206ea7c_2* GetPendingStoryRecord_0206ea7c(Struct_0206ea7c*, int);
 extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202c1a4*);
 extern "C" void SendEventTaskEvent_ov017_021bc6e0(Struct_ov017_021cd748_7*, int, int);
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
             }
             if (var8 && IsLocalWirelessGuest_0202c540(arg4)) {
                 Struct_0206ea7c* var9 = func_0205ec34();
-                Struct_0206ea7c_2* var10 = func_0206ea7c(var9, var9->unknown_332_);
+                Struct_0206ea7c_2* var10 = GetPendingStoryRecord_0206ea7c(var9, var9->unknown_332_);
                 var2->unknown_178_0_ = 0;
                 var2->unknown_178_1_ = 0;
                 var2->storyChapter_179_ = 0;

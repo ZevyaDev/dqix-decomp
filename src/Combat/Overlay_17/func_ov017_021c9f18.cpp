@@ -30,8 +30,8 @@ struct Struct_ov017_021c9f18_2 {
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" void CalculatePartyMemberStats_02083e28(void*, int);
 extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void*);
-extern "C" void func_02054224(void*);
-extern "C" void func_02054234(void*);
+extern "C" void DeferPartyMemberDeathState_02054224(void*);
+extern "C" void DeferPartyMemberAliveState_02054234(void*);
 extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int);
 extern "C" void SetPanelShownOnStatsChange_02026f08(unsigned char*, int, int);
 extern "C" void MarkPartyMemberStatsChanged_02026f20(int, int);
@@ -74,8 +74,8 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
             if (arg1->currHP_6_ == 0) var1->memberFlags_18c_ |= 1;
             else var1->memberFlags_18c_ &= ~1;
         } else {
-            if (arg1->currHP_6_ == 0) func_02054224(var1);
-            else func_02054234(var1);
+            if (arg1->currHP_6_ == 0) DeferPartyMemberDeathState_02054224(var1);
+            else DeferPartyMemberAliveState_02054234(var1);
         }
     }
     if (arg1->redrawPanels_4_5_ != 0) RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);

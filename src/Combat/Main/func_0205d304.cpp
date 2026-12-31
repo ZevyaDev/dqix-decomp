@@ -14,11 +14,11 @@ struct Struct_0204aa28;
 
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c*, int);
 extern "C" void SetTextWindowMargins_0204c770(char*, void*);
-extern "C" void func_0205d594(struct Struct_0205d304_2*, unsigned char*, unsigned char*);
+extern "C" void GetBGLayerScreenAndIndex_0205d594(struct Struct_0205d304_2*, unsigned char*, unsigned char*);
 #if defined(jpn)
-extern "C" void func_0204d790(void* arg0, const char* arg1, unsigned int arg2, int arg3, unsigned char arg4, unsigned char arg5);
+extern "C" void func_0204d790(void* textWindow, const char* text, unsigned int characterDataOffset, int arg3, unsigned char isVerticallyCentered, unsigned char isSizedToText);
 #else
-extern "C" void func_0204c980(void* arg0, const char* arg1, unsigned int arg2, int arg3, unsigned char arg4, unsigned char arg5, unsigned char arg6);
+extern "C" void OpenTextWindowWithText_0204c980(void* textWindow, const char* text, unsigned int characterDataOffset, int arg3, unsigned char isVerticallyCentered, unsigned char isSizedToText, unsigned char font);
 #endif
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(struct KeyMenuCursor_0205bf3c*);
 extern "C" void SetTouchMenuCursorEntryRects_0205d904(unsigned char*);
@@ -100,17 +100,17 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
 
     if (windowManager->textWindowCount_b4_ != 0) {
         hasSameLayerWindow = 0;
-        func_0205d594((struct Struct_0205d304_2*)textWindow->pBGLayer_4_, &isSubScreen, &bgIndex);
+        GetBGLayerScreenAndIndex_0205d594((struct Struct_0205d304_2*)textWindow->pBGLayer_4_, &isSubScreen, &bgIndex);
         for (earlierIndex = windowManager->textWindowCount_b4_ - 1; earlierIndex >= 0; earlierIndex--) {
             earlierWindow = &windowManager->pTextWindows_9c_[earlierIndex];
-            func_0205d594((struct Struct_0205d304_2*)earlierWindow->pBGLayer_4_, &earlierIsSubScreen, &earlierBGIndex);
+            GetBGLayerScreenAndIndex_0205d594((struct Struct_0205d304_2*)earlierWindow->pBGLayer_4_, &earlierIsSubScreen, &earlierBGIndex);
             if (isSubScreen == earlierIsSubScreen && bgIndex == earlierBGIndex) {
                 earlierWindow = &windowManager->pTextWindows_9c_[earlierIndex];
                 characterDataOffset = earlierWindow->characterDataOffset_a0_ + earlierWindow->characterDataSize_a4_;
 #if defined(jpn)
                 func_0204d790(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText);
 #else
-                func_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
+                OpenTextWindowWithText_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
 #endif
                 hasSameLayerWindow = 1;
                 break;
@@ -121,7 +121,7 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
 #if defined(jpn)
             func_0204d790(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText);
 #else
-            func_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
+            OpenTextWindowWithText_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
 #endif
         }
         textWindow->flags_c5_ &= ~0x20;
@@ -134,7 +134,7 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
 #if defined(jpn)
         func_0204d790(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText);
 #else
-        func_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
+        OpenTextWindowWithText_0204c980(textWindow, text, characterDataOffset, arg2, isVerticallyCentered, isSizedToText, font);
 #endif
         textWindow->flags_c5_ &= ~0x20;
     }

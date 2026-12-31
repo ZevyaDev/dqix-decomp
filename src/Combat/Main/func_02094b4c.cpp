@@ -35,7 +35,7 @@ extern "C" ARM int UpdateFontLoad_02094b4c(FontLoader_0208cb08* loader) {
             }
         }
         loader->loadState_56_ = 0;
-        loader->unknown_57_ = 0;
+        loader->loadStep_57_ = 0;
         return 0;
     }
     if (!(data_02109400 & 1)) {

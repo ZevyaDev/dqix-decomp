@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_0205a148;
-extern "C" void func_0205a148(struct Struct_0205a148* arg0);
+extern "C" void DrawCombatantEffectSlot_0205a148(struct Struct_0205a148* slot);
 
 struct Struct_020d7638 {
     unsigned char unknown_0_[0xd0];
@@ -31,6 +31,6 @@ extern "C" ARM void func_020d7638(struct Struct_020d7638* arg0) {
         if (!var2) continue;
         if (!((Object3D*)((unsigned char*)var2))->IsVisible()) continue;
         if (!((struct Struct_020d7638_2*)var2)->drawSuccessful_41_5_) continue;
-        func_0205a148((struct Struct_0205a148*)&arg0[var1]);
+        DrawCombatantEffectSlot_0205a148((struct Struct_0205a148*)&arg0[var1]);
     }
 }

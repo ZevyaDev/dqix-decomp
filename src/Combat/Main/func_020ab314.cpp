@@ -82,8 +82,8 @@ extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
 extern "C" void RestoreQuestersRest_020a9b2c(void*);
 extern "C" void RestoreDQVCNews_020a9ba4(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
-extern "C" void func_020a9d78(void*);
-extern "C" void func_020a9e30(void*);
+extern "C" void RestoreQuickSaveZoneEntry_020a9d78(void*);
+extern "C" void RestoreQuickSaveGrottoProgress_020a9e30(void*);
 
 // USA: LoadSaveDataAndImage_020ab314
 extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuickSave) {
@@ -139,8 +139,8 @@ extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuic
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020ab314_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
-        func_020a9d78(body->zoneEntry_695c_);
-        func_020a9e30(body->unknown_6d4c_);
+        RestoreQuickSaveZoneEntry_020a9d78(body->zoneEntry_695c_);
+        RestoreQuickSaveGrottoProgress_020a9e30(body->unknown_6d4c_);
     }
     memcpy(((Struct_020ab314_2*)GameState::GetInstance())->playTimeRecords_71fc_, body->playTimeRecords_6978_, 0x2c4);
     memcpy(((Struct_020ab314_2*)GameState::GetInstance())->dqvcBlock_5e6c_, body->dqvcBlock_6c3c_, 0x110);

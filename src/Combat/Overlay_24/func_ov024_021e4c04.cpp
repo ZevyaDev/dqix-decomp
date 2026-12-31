@@ -97,7 +97,7 @@ extern "C" void SetDazzle_02088854(unsigned char*);
 extern "C" void SetSleep_02088338(unsigned char*);
 extern "C" void ClearAlmaMater_02088b34(unsigned char*);
 extern "C" void SetConfusion_020883cc(unsigned char*);
-extern "C" void func_020888a4(unsigned char*);
+extern "C" void SetSpellcastingBlock_020888a4(unsigned char*);
 extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*, int, int);
 extern "C" void SetInactive_02088474(void*, int, int);
 extern "C" void SetEnvenomated_02088560(unsigned char*);
@@ -241,7 +241,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
                 if (IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)combatant)) spellcastingBlockMessageId = 0x1a;
                 AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, spellcastingBlockMessageId);
                 isEffectApplied = 1;
-                func_020888a4((unsigned char*)combatant->currentStats_);
+                SetSpellcastingBlock_020888a4((unsigned char*)combatant->currentStats_);
             }
         }
 

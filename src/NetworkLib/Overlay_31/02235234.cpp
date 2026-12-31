@@ -17,7 +17,7 @@ extern Struct_ov031_02235234* gScrollBar_ov031_02290cf4;
 
 extern "C" ARM int GetTouchedScrollBarPart_ov031_02235594(void);
 extern "C" ARM void func_ov031_0223552c(void);
-extern "C" ARM void func_ov031_022353b8(void);
+extern "C" ARM void DragScrollBarThumb_ov031_022353b8(void);
 extern "C" ARM int func_ov031_02235620(int);
 extern "C" ARM int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" ARM void SetWifiSetupSoundEffectVolume_ov031_0223689c(unsigned char);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		}
 		break;
 	case 1:
-		func_ov031_022353b8();
+		DragScrollBarThumb_ov031_022353b8();
 		break;
 	case 2:
 		if (func_ov031_02235620(2) != 2) {

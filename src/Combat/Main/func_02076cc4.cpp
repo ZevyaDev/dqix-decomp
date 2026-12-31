@@ -5,7 +5,7 @@ struct Struct_02076cc4 {
     int pAlertMarkSprite_16c_;
 };
 
-// USA: func_02076cc4
-extern "C" ARM void func_02076cc4(struct Struct_02076cc4* arg0, int arg1) {
-    arg0->pAlertMarkSprite_16c_ = arg1;
+// USA: SetFieldMonsterAlertMarkSprite_02076cc4
+extern "C" ARM void SetFieldMonsterAlertMarkSprite_02076cc4(struct Struct_02076cc4* monster, int alertMarkSprite) {
+    monster->pAlertMarkSprite_16c_ = alertMarkSprite;
 }

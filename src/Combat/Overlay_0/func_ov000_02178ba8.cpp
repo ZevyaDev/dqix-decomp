@@ -50,7 +50,7 @@ struct Struct_ov000_02178ba8_3 {
 extern "C" Struct_ov000_02178ba8* GetMessageWindow_020421a0();
 extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" void func_ov000_02178d28(Struct_ov000_02178ba8_3* arg0, Struct_ov000_02178ba8_2* arg1);
+extern "C" void ShowPanelSpellDescription_ov000_02178d28(Struct_ov000_02178ba8_3* battleUI, Struct_ov000_02178ba8_2* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_02178ba8_2* panel, int panelCount, int enemyTargetCount);
 extern "C" void BuildSpellListText_ov000_02178f28(Struct_ov000_02178ba8_3* battleUI, Struct_ov000_02178ba8_2* panel, void* buffer);
 #if defined(jpn)
@@ -62,7 +62,7 @@ extern "C" void PositionAttachedWindowPair_ov000_02176210(TextWindowManager_0205
 
 // USA: OpenPanelSpellListMenu_ov000_02178ba8
 extern "C" ARM void OpenPanelSpellListMenu_ov000_02178ba8(Struct_ov000_02178ba8_3* battleUI, Struct_ov000_02178ba8_2* panel, int panelCount, int enemyTargetCount) {
-    func_ov000_02178d28(battleUI, panel);
+    ShowPanelSpellDescription_ov000_02178d28(battleUI, panel);
     int panelX = panel->x_44_;
     int panelY = panel->y_48_;
     ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);

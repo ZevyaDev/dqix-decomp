@@ -34,8 +34,8 @@
 
 
 struct SpriteList_02043368 {
-    int pAnimations_0_;
-    unsigned short animationCount_4_;
+    int pSprites_0_;
+    unsigned short spriteCount_4_;
 };
 struct TextureVRAMArea_0203d028;
 struct StringTable_0201099c_14;
@@ -79,7 +79,7 @@ extern "C" void CloseMessageWindow_02043124(MessageWindow_02021b84* window);
 extern "C" void SetMessageWindowTextureArena_02042b30(void* window, void* textureArena);
 extern "C" void InitMessageGlyphs_020432c4(MessageWindow_02021b84* window);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_020440b8(char* arg0, void* arg1, void* arg2);
+extern "C" void LoadMessageWindowFrameFromArchive_020440b8(char* messageWindow, void* allocator, void* iconArchiveFile);
 extern "C" void ClearPrintScreenBuffer_0202ad30();
 extern "C" void LoadScreenBufferToMainBG1_0202adf0();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
@@ -302,7 +302,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
     NarcHandle narc;
     if (narc.Initialize(gArchiveMountName_ov019_0218c2d4, g_fileScratchSpace)) {
         ((TextureArena*)(iconTextureArena))->Restore();
-        func_020440b8((char*)messageWindow, &allocator, g_fileScratchSpace);
+        LoadMessageWindowFrameFromArchive_020440b8((char*)messageWindow, &allocator, g_fileScratchSpace);
         ((TextureArena*)(iconTextureArena))->Save();
         narc.Destroy();
     }

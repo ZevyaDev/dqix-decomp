@@ -3,32 +3,32 @@
 #include "Memory/SafeAllocator.h"
 #include "std_library_functions.h"
 
-// USA: func_0206f01c
-extern "C" ARM void func_0206f01c(Struct_0206ef48* arg0, SafeAllocator* arg1,
-                                 Struct_0206efd8* arg2, unsigned int arg3) {
-    int var0;
-    int var1;
-    if (arg1 == NULL || arg2 == NULL) return;
+// USA: LoadMonsterTable_0206f01c
+extern "C" ARM void LoadMonsterTable_0206f01c(Struct_0206ef48* monsterTable, SafeAllocator* allocator,
+                                 Struct_0206efd8* fileData, unsigned int fileSize) {
+    int entriesSize;
+    int stringsSize;
+    if (allocator == NULL || fileData == NULL) return;
 
-    memcpy(&arg0->table_0_.header_0_, &arg2->header_0_, sizeof(Struct_0206f01c));
-    var0 = GetMonsterTableEntriesSize_0206f0f8(&arg0->table_0_.header_0_);
-    var1 = arg0->table_0_.header_0_.stringsSize_1_4_;
-    if (var0) {
-        arg0->table_0_.pEntries_4_ = static_cast<Struct_0206ef40*>(arg1->Allocate(var0));
+    memcpy(&monsterTable->table_0_.header_0_, &fileData->header_0_, sizeof(Struct_0206f01c));
+    entriesSize = GetMonsterTableEntriesSize_0206f0f8(&monsterTable->table_0_.header_0_);
+    stringsSize = monsterTable->table_0_.header_0_.stringsSize_1_4_;
+    if (entriesSize) {
+        monsterTable->table_0_.pEntries_4_ = static_cast<Struct_0206ef40*>(allocator->Allocate(entriesSize));
     } else {
-        arg0->table_0_.pEntries_4_ = NULL;
+        monsterTable->table_0_.pEntries_4_ = NULL;
     }
-    arg0->pStrings_8_ = var1 ? static_cast<char*>(arg1->Allocate(var1)) : NULL;
-    if (arg0->table_0_.pEntries_4_ != NULL) {
-        memcpy(arg0->table_0_.pEntries_4_, arg2 + 1, var0);
+    monsterTable->pStrings_8_ = stringsSize ? static_cast<char*>(allocator->Allocate(stringsSize)) : NULL;
+    if (monsterTable->table_0_.pEntries_4_ != NULL) {
+        memcpy(monsterTable->table_0_.pEntries_4_, fileData + 1, entriesSize);
     }
-    if (arg0->pStrings_8_ != NULL) {
-        memcpy(arg0->pStrings_8_, reinterpret_cast<char*>(arg2) +
-               (GetMonsterTableEntriesSize_0206f0f8(&arg0->table_0_.header_0_) + sizeof(Struct_0206f01c)), var1);
+    if (monsterTable->pStrings_8_ != NULL) {
+        memcpy(monsterTable->pStrings_8_, reinterpret_cast<char*>(fileData) +
+               (GetMonsterTableEntriesSize_0206f0f8(&monsterTable->table_0_.header_0_) + sizeof(Struct_0206f01c)), stringsSize);
     }
 
     if (reinterpret_cast<void*>(ResolveMonsterDataStrings_0206ef48) != NULL) {
-        ForEachMonsterData_0206f110(arg0, ResolveMonsterDataStrings_0206ef48);
+        ForEachMonsterData_0206f110(monsterTable, ResolveMonsterDataStrings_0206ef48);
     }
-    arg0->table_0_.header_0_.isResolved_3_7_ = 1;
+    monsterTable->table_0_.header_0_.isResolved_3_7_ = 1;
 }

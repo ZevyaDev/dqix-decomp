@@ -6,7 +6,7 @@ struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
 extern "C" int CanRaiseTension_020881c4(unsigned char*);
-extern "C" int func_0208810c(unsigned char*);
+extern "C" int CanReachSuperHighTension_0208810c(unsigned char*);
 extern "C" void SetTension_02088220(void*, int);
 extern "C" int RaiseTension_02088208(void*, int);
 extern "C" void SetSuperHighTension_02088150(void*);
@@ -40,7 +40,7 @@ extern "C" ARM void* ApplyTensionEffect_ov024_021dc93c(Struct_ov024_021dc93c_2* 
    if(var5==0x151){
     if(CanRaiseTension_020881c4((unsigned char*)var0->currentStats_))var2=1;
    }else if(var5==0x152){
-    if(func_0208810c((unsigned char*)var0->currentStats_))var2=1;
+    if(CanReachSuperHighTension_0208810c((unsigned char*)var0->currentStats_))var2=1;
    }
    int var6;
    int var7=arg3->stages_30_;

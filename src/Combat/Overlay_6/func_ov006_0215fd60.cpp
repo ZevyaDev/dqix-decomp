@@ -7,7 +7,7 @@ enum { Enum_ov006_0215fd60_332 = 0x14c };
 #endif
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_02071da4(void* arg0, short* arg1, unsigned char* arg2, int arg3);
+extern "C" void FindAlchemyRecipeByIngredients_02071da4(void* recipeList, short* ingredientIds, unsigned char* ingredientCounts, int outBatchCount);
 
 // USA: func_ov006_0215fd60
 extern "C" ARM void func_ov006_0215fd60(void* arg0, short* arg1, unsigned char* arg2, int arg3) {
@@ -33,5 +33,5 @@ extern "C" ARM void func_ov006_0215fd60(void* arg0, short* arg1, unsigned char* 
 			}
 		}
 	}
-	func_02071da4((char*)arg0 + Enum_ov006_0215fd60_332, var0, var1, arg3);
+	FindAlchemyRecipeByIngredients_02071da4((char*)arg0 + Enum_ov006_0215fd60_332, var0, var1, arg3);
 }

@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-// USA: func_020d9808
-extern "C" ARM int func_020d9808(int* arg0, int* arg1, int* arg2) {
-    int var0 = *arg1;
-    int var1 = *arg0;
-    if (var1 <= var0) {
-        var1 = var0;
+// USA: ClampInt_020d9808
+extern "C" ARM int ClampInt_020d9808(int* value, int* minimum, int* maximum) {
+    int minimumValue = *minimum;
+    int clampedValue = *value;
+    if (clampedValue <= minimumValue) {
+        clampedValue = minimumValue;
     }
-    if (var1 >= *arg2) {
-        var1 = *arg2;
+    if (clampedValue >= *maximum) {
+        clampedValue = *maximum;
     }
-    return var1;
+    return clampedValue;
 }

@@ -185,8 +185,8 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
-extern "C" int func_020e37e8(unsigned char*);
-extern "C" void func_020e3798(unsigned char*);
+extern "C" int IsJoinLockGranted_020e37e8(unsigned char*);
+extern "C" void ReleaseOwnJoinLock_020e3798(unsigned char*);
 extern "C" void func_020e36f0(unsigned char*);
 extern "C" int IsAnyPartyMemberCommandPending_ov000_0217fb98(void*);
 extern "C" void SetMemberInputDone_ov000_02162c90(char*, int, int);
@@ -199,7 +199,7 @@ extern "C" void func_ov017_021cefe0(unsigned short, unsigned char, unsigned char
 extern "C" void func_ov017_021cf650(unsigned short, int, int);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 extern "C" void func_02053dd0(Struct_02053dd0*);
-extern "C" void func_ov000_021637c8(void*);
+extern "C" void ClearDelayedStartAnimations_ov000_021637c8(void*);
 
 extern "C" {
 int* func_0202ae18();
@@ -263,7 +263,7 @@ void func_ov000_0215d588(Struct_ov000_02161e30*);
 void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
 void LoadPartyLineupScene_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
 int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
-void func_ov000_02163894( BattleScene_ov000_02160da0*);
+void ShuffleDelayedStartAnimations_ov000_02163894( BattleScene_ov000_02160da0*);
 void UpdateDelayedStartAnimations_ov000_02163928( BattleScene_ov000_02160da0*);
 }
 
@@ -1021,8 +1021,8 @@ state1:
                     SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x200);
                 }
             }
-            if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_) && func_020e37e8(var26)) {
-                func_020e3798(var26);
+            if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_) && IsJoinLockGranted_020e37e8(var26)) {
+                ReleaseOwnJoinLock_020e3798(var26);
             }
         }
         func_ov000_0216258c(battleScene);
@@ -1201,7 +1201,7 @@ state1:
         if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
-        if (func_020e37e8(var26) != 0 || func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200) == 0) {
+        if (IsJoinLockGranted_020e37e8(var26) != 0 || func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200) == 0) {
             ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x200);
             if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
                 battleScene->step_eac_ = 8;
@@ -1329,8 +1329,8 @@ state1:
         ((SafeAllocator*)(battleScene->unknown_30_))->Reset();
         battleScene->actionIndex_55d8_ = 0;
         func_ov000_0215d588(battle);
-        if (IsLocalWirelessOn_0202b7d8(wireless) && func_020e37e8(var26)) {
-            func_020e3798(var26);
+        if (IsLocalWirelessOn_0202b7d8(wireless) && IsJoinLockGranted_020e37e8(var26)) {
+            ReleaseOwnJoinLock_020e3798(var26);
         }
         if (battleScene->fleeResult_5950_ == 1) {
             QueueTurnProcessingLoad_ov000_02160da0(battleScene);
@@ -1341,10 +1341,10 @@ state1:
         if (backgroundLoader->GetNumQueuedTasks() > 0) {
             return;
         }
-        func_ov000_021637c8(battleScene);
+        ClearDelayedStartAnimations_ov000_021637c8(battleScene);
         LoadPartyLineupScene_ov026_021dc440((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, 0);
         UpdatePartyLineupScene_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_);
-        func_ov000_02163894(battleScene);
+        ShuffleDelayedStartAnimations_ov000_02163894(battleScene);
         battleScene->step_eac_ = 7;
     } else if (battleScene->step_eac_ == 7) {
         UpdateDelayedStartAnimations_ov000_02163928(battleScene);

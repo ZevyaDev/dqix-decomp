@@ -48,7 +48,7 @@ extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
 extern "C" int HasRestorativeRainstorm_ov000_02158324(GameObject* combatant);
 extern "C" void ClearRestorativeRainstorm_02088bd4(unsigned char* stats);
 extern "C" int HasKnightWatch_ov000_02156af0(GameObject* combatant);
-extern "C" void func_02089194(unsigned char* arg0);
+extern "C" void ClearKnightWatch_02089194(unsigned char* stats);
 extern "C" int HasSoulAsylum_ov000_02156b08(GameObject* combatant);
 extern "C" void ClearSoulAsylum_020890a4(unsigned char* stats);
 extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int unused, int index);
@@ -137,7 +137,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
                 stats->knightWatchWearOffCount_9f_--;
                 if (gHighEffectWearOffChances_ov000_02182ad4[stats->knightWatchWearOffCount_9f_] > knightWatchRoll) {
                     stats->knightWatchWearOffCount_9f_ = 0;
-                    func_02089194((unsigned char*)combatant->currentStats_);
+                    ClearKnightWatch_02089194((unsigned char*)combatant->currentStats_);
                     messageIdList[messageTotal] = 0x249;
                     messageTotal++;
                     messageCountList[wornOffCount]++;

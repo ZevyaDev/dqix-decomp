@@ -73,7 +73,7 @@ extern "C" void UpdateInput_02012efc();
 void LockStagedTextureVRAMCopying();
 void UpdateVRAMStagingVRAMBanks();
 void UnlockStagedTextureVRAMCopying();
-extern "C" void func_020440a4(void* arg0);
+extern "C" void LoadMessageWindowFrameFromFile_020440a4(void* messageWindow);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void ClearMessageGlyphs_02045cac(MessageWindow_02045cac* window);
 extern "C" void InitChoiceList_0205c790(char* choiceList);
@@ -436,7 +436,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
     char* messageWindow = GetMessageWindow_020421a0();
     InitMessageWindow_02042c68(messageWindow);
     CloseMessageWindow_02043124(messageWindow);
-    func_020440a4(messageWindow);
+    LoadMessageWindowFrameFromFile_020440a4(messageWindow);
 #if defined(jpn)
     *(char**)(messageWindow + 0x1c4c) = scene->textureArena_244_;
 #else

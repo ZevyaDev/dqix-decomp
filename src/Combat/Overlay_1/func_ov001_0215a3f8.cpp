@@ -3,12 +3,12 @@
 
 extern "C" void* AppendActorPositionCommand_ov001_02159f14(void*);
 
-// USA: func_ov001_0215a3f8
-extern "C" ARM void* func_ov001_0215a3f8(void* arg0, int arg1, int arg2, int arg3) {
-    void* var0 = AppendActorPositionCommand_ov001_02159f14(arg0);
-    if (var0 != NULL) {
-        *(int*)var0 = 5;
-        var0 = memcpy((char*)var0 + 4, &arg1, 0xc);
+// USA: QueueActorPathPointCommand_ov001_0215a3f8
+extern "C" ARM void* QueueActorPathPointCommand_ov001_0215a3f8(void* actorState, int positionX, int positionY, int positionZ) {
+    void* command = AppendActorPositionCommand_ov001_02159f14(actorState);
+    if (command != NULL) {
+        *(int*)command = 5;
+        command = memcpy((char*)command + 4, &positionX, 0xc);
     }
-    return var0;
+    return command;
 }

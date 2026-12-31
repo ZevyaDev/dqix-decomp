@@ -8,9 +8,9 @@ enum { Enum_ov017_021d03a0_17237 = 0x4355 };
 #include "GameState/GameState.h"
 
 extern "C" void GetLeaderGroupOfMember_020dc548(int memberIndex, signed char* outMembers, signed char* outCount);
-extern "C" void func_0203979c(unsigned char* arg0, unsigned int arg1);
+extern "C" void SetPartyMemberFlags_0203979c(unsigned char* partyMember, unsigned int flagMask);
 extern "C" int TestPartyMemberFlags_02039790(void* partyMember, int flagMask);
-extern "C" void func_020397ac(unsigned char* arg0, unsigned int arg1);
+extern "C" void ClearPartyMemberFlags_020397ac(unsigned char* partyMember, unsigned int flagMask);
 
 struct Struct_ov017_021d03a0 {
     unsigned char unknown_0_[4];
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov017_021d03a0(int arg0, struct Struct_ov017_021d03a0* 
     if (arg1->unknown_4_ != 0) {
         ((Object3D*)((unsigned char*)var0))->EnableFlag(0x400);
         if (arg1->unknown_6_ != 0) {
-            func_0203979c((unsigned char*)var0, 0x20);
+            SetPartyMemberFlags_0203979c((unsigned char*)var0, 0x20);
         }
         return;
     }
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov017_021d03a0(int arg0, struct Struct_ov017_021d03a0* 
         if (var1 != 0) {
             ((Object3D*)((unsigned char*)var1))->DisableFlag(0x400);
             if (TestPartyMemberFlags_02039790((void*)var1, 0x20) != 0) {
-                func_020397ac((unsigned char*)var1, 0x20);
+                ClearPartyMemberFlags_020397ac((unsigned char*)var1, 0x20);
                 *(arg3 + Enum_ov017_021d03a0_17237) |= 1 << (arg0 & 0xff);
             }
         }

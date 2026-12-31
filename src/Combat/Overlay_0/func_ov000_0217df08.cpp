@@ -33,7 +33,7 @@ struct Struct_ov000_0217df08_8 {
     signed char livingMemberCount_31_;
     char unknown_32_[0x5c - 0x32];
     char* pTextBuffer_5c_;
-    char* pFirstTextBuffer_60_;
+    char* pWorkBuffer_60_;
     char unknown_64_[0x998 - 0x64];
     int isOpen_998_;
 };
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 InitNoun_020e46c4(&var32);
                 const char* var34 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(6);
                 char* var35 = var23->pTextBuffer_5c_;
-                char* var36 = var23->pFirstTextBuffer_60_;
+                char* var36 = var23->pWorkBuffer_60_;
                 memset(var35, 0, 0x960);
                 memset(var36, 0, 0x960);
                 int var37 = -1;

@@ -26,7 +26,7 @@ struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
 struct SpriteList_0205a330;
@@ -44,7 +44,7 @@ extern "C" ARM void DrawInnReceptionCursorSprite_ov003_0216dcf0(char* reception)
         struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + 0x1000 + Enum_ov003_0216dcf0_680);
         if (spriteList == 0) return;
         ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
-        struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
         if (sprite != 0) {
             *(unsigned char*)((char*)sprite + 0x15) |= 8;
         }
@@ -56,7 +56,7 @@ extern "C" ARM void DrawInnReceptionCursorSprite_ov003_0216dcf0(char* reception)
 
     struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(reception + 0x1000 + Enum_ov003_0216dcf0_680);
     if (spriteList == 0) return;
-    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != 0) {
         *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }

@@ -33,7 +33,7 @@ struct Struct_ov002_0215b458 {
 };
 struct Struct_ov002_0215b458_2 {
     struct Struct_ov002_0215b458_2 *pNext_0_;
-    struct Struct_ov002_0215b458 *pItem_4_;
+    struct Struct_ov002_0215b458 *pItemData_4_;
 };
 struct Struct_ov002_0215b458_3 {
     short *pItemIds_0_;
@@ -76,7 +76,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept)
     func_020a0bcc((struct Struct_020a0bcc *) bag);
 
     for (entry = *(struct Struct_ov002_0215b458_2 **) (sortListBase + 0x800); entry != NULL; entry = entry->pNext_0_) {
-        struct Struct_ov002_0215b458 *item = entry->pItem_4_;
+        struct Struct_ov002_0215b458 *item = entry->pItemData_4_;
         if (item == NULL) continue;
         short itemId = item->itemId_18_;
         for (short i = 0; i < usedSlotCount; i++) {

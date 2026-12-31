@@ -12,8 +12,8 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" ARM void func_0209651c(FontLoader_0208cb08* arg0) {
     arg0->requestedFontSetId_34_ = arg0->nextRequestedFontSetId_38_;
     arg0->nextRequestedFontSetId_38_ = -1;
-    arg0->unknown_61_ = arg0->unknown_62_;
-    arg0->unknown_62_ = 0;
+    arg0->isPackArchive_61_ = arg0->isNextPackArchive_62_;
+    arg0->isNextPackArchive_62_ = 0;
     unsigned char var0 = arg0->unknown_55_;
     arg0->unknown_54_ = var0;
     for (unsigned char var1 = 0; var1 < arg0->unknown_55_; var1++) {
@@ -23,10 +23,10 @@ extern "C" ARM void func_0209651c(FontLoader_0208cb08* arg0) {
     }
     if (arg0->requestedFontSetId_34_ < 0 || arg0->unknown_54_ == 0) {
         arg0->loadState_56_ = 1;
-        arg0->unknown_57_ = 0;
+        arg0->loadStep_57_ = 0;
     } else {
         arg0->loadState_56_ = 0;
-        arg0->unknown_57_ = 1;
+        arg0->loadStep_57_ = 1;
     }
 }
 
@@ -35,7 +35,7 @@ extern "C" ARM int func_020965c0(FontLoader_0208cb08* arg0, int arg1) {
     int var0 = 0;
     if (arg1 >= 0) {
         if (arg0->unknown_3c_ == arg1) var0 = 1;
-        if (arg0->unknown_40_ == arg1) {
+        if (arg0->tailFontSetId_40_ == arg1) {
             char var1[8];
             var0 = 1;
             __clear(var1, 8);
@@ -45,7 +45,7 @@ extern "C" ARM int func_020965c0(FontLoader_0208cb08* arg0, int arg1) {
                 }
             } else {
                 unsigned char var2 = GetStoryChapter_0201079c((char*)GameState::GetInstance());
-                if (var2 != arg0->unknown_58_) var0 = 0;
+                if (var2 != arg0->storyChapter_58_) var0 = 0;
             }
         }
     }

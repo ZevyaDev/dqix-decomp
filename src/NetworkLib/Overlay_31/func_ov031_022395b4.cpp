@@ -27,7 +27,7 @@ extern const char gWirelessChildDisconnectedLogFormat_ov031_0224c378[];
 extern const char gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4[];
 extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" void SetWirelessState_ov031_02239368(int);
-extern "C" int func_ov031_02239724(void);
+extern "C" int StartWirelessExchange_ov031_02239724(void);
 extern "C" int func_020d559c(int arg0, unsigned int arg1);
 
 // USA: func_ov031_022395b4
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
         data_ov031_02290d18.unknown_4_->unknown_52_ &= ~var0;
         break;
     case 0:
-        if (func_ov031_02239724() == 0) SetWirelessState_ov031_02239368(9);
+        if (StartWirelessExchange_ov031_02239724() == 0) SetWirelessState_ov031_02239368(9);
         break;
     case 2:
         break;

@@ -21,8 +21,8 @@ public:
     virtual void inline_0208ab34_2(int);
     char unknown_4_[2];
     unsigned char damageInterval_6_;
-    unsigned char unknown_7_[17];
-    unsigned char unknown_18_[17];
+    unsigned char damageProgress_7_[17];
+    unsigned char effectRunLengths_18_[17];
 };
 extern "C" int* func_0202ae18();
 extern "C" WirelessLockTable_0208ab34* GetWirelessLockTable_020e2ff8();
@@ -35,44 +35,44 @@ extern "C" void ReleaseWirelessLock_020e3428(void*, int);
 extern unsigned char data_020e8cc6[];
 extern unsigned char gShortWalkingEffectRunBonuses_020e8cc5[];
 
-// USA: func_0208ab34
-extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
-    Struct_0208ab34_3* var0 = (Struct_0208ab34_3*)GetParty_02010828(GameState::GetInstance());
-    int* var1 = func_0202ae18();
-    int var2 = 0;
-    int var3 = 0;
-    WirelessLockTable_0208ab34* var4 = GetWirelessLockTable_020e2ff8();
-    for (int var5 = 0; var5 < var0->memberCount_f7c_; ++var5) {
-        int var6 = GetWirelessLockStatus_020e34bc(var4, 1);
-        int var7 = var0->memberObjectIndices_f78_[var5];
-        if ((!IsLocalWirelessOn_0202b7d8(var1) ||
-             (IsLocalWirelessOn_0202b7d8(var1) && var6 != 1)) &&
-            !arg0->inline_0208ab34(var7, arg1)) {
-            for (int var8 = 0; var8 < 3; ++var8) {
-                if (arg0->unknown_18_[var7] == gShortWalkingEffectRunBonuses_020e8cc5[var8 * 2])
-                    arg0->unknown_7_[var7] += data_020e8cc6[var8 * 2];
+// USA: UpdateWalkingDamage_0208ab34
+extern "C" ARM void UpdateWalkingDamage_0208ab34(Struct_0208ab34_4* walkingDamage, void* isFloorDamagePrevented) {
+    Struct_0208ab34_3* party = (Struct_0208ab34_3*)GetParty_02010828(GameState::GetInstance());
+    int* wireless = func_0202ae18();
+    int hasDamagedMember = 0;
+    int isLockReleaseNeeded = 0;
+    WirelessLockTable_0208ab34* lockTable = GetWirelessLockTable_020e2ff8();
+    for (int i = 0; i < party->memberCount_f7c_; ++i) {
+        int lockStatus = GetWirelessLockStatus_020e34bc(lockTable, 1);
+        int objectIndex = party->memberObjectIndices_f78_[i];
+        if ((!IsLocalWirelessOn_0202b7d8(wireless) ||
+             (IsLocalWirelessOn_0202b7d8(wireless) && lockStatus != 1)) &&
+            !walkingDamage->inline_0208ab34(objectIndex, isFloorDamagePrevented)) {
+            for (int j = 0; j < 3; ++j) {
+                if (walkingDamage->effectRunLengths_18_[objectIndex] == gShortWalkingEffectRunBonuses_020e8cc5[j * 2])
+                    walkingDamage->damageProgress_7_[objectIndex] += data_020e8cc6[j * 2];
             }
-            arg0->unknown_18_[var7] = 0;
+            walkingDamage->effectRunLengths_18_[objectIndex] = 0;
         } else {
-            if (arg0->damageInterval_6_ <= arg0->unknown_7_[var7]) {
-                if (var6 != 2 && var6 != 1)
-                    QueueWirelessLockRequest_020e3368((unsigned char*)var4, 1);
-                if (var6 == 1) {
-                    arg0->unknown_7_[var7] = 0;
-                    var3 = 1;
-                    if (arg0->inline_0208ab34(var7, arg1)) {
-                        var2 = 1;
-                        arg0->inline_0208ab34_2(var7);
+            if (walkingDamage->damageInterval_6_ <= walkingDamage->damageProgress_7_[objectIndex]) {
+                if (lockStatus != 2 && lockStatus != 1)
+                    QueueWirelessLockRequest_020e3368((unsigned char*)lockTable, 1);
+                if (lockStatus == 1) {
+                    walkingDamage->damageProgress_7_[objectIndex] = 0;
+                    isLockReleaseNeeded = 1;
+                    if (walkingDamage->inline_0208ab34(objectIndex, isFloorDamagePrevented)) {
+                        hasDamagedMember = 1;
+                        walkingDamage->inline_0208ab34_2(objectIndex);
                     }
-                } else if ((unsigned int)(var6 - 3) <= 2) {
-                    func_020e3468((WirelessLock_0208ab34_2*)var4, 1);
+                } else if ((unsigned int)(lockStatus - 3) <= 2) {
+                    func_020e3468((WirelessLock_0208ab34_2*)lockTable, 1);
                 }
             } else {
-                ++arg0->unknown_7_[var7];
-                if (arg0->unknown_18_[var7] < 0xff) ++arg0->unknown_18_[var7];
+                ++walkingDamage->damageProgress_7_[objectIndex];
+                if (walkingDamage->effectRunLengths_18_[objectIndex] < 0xff) ++walkingDamage->effectRunLengths_18_[objectIndex];
             }
         }
     }
-    if (var2) StartWalkingDamageFlash_0208ad1c(arg0);
-    if (var3) ReleaseWirelessLock_020e3428(var4, 1);
+    if (hasDamagedMember) StartWalkingDamageFlash_0208ad1c(walkingDamage);
+    if (isLockReleaseNeeded) ReleaseWirelessLock_020e3428(lockTable, 1);
 }

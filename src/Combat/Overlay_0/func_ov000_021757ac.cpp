@@ -6,18 +6,18 @@ struct Struct_ov000_021735d0_3 {
     signed char unknown_1a_;
 };
 
-// USA: func_ov000_021757ac
-extern "C" ARM void func_ov000_021757ac(Struct_ov000_021735d0_3* arg0, unsigned short arg1) {
-    int var0 = 0;
-    unsigned short* var1 = arg0->unknown_10_;
-    signed char var2;
-    signed char var3 = arg0->unknown_1a_;
-    for (var2 = 0; var2 < var3; var2++) {
-        if (arg1 == var1[var2]) {
-            var0 = 1;
+// USA: AddCoOpDeGraceAction_ov000_021757ac
+extern "C" ARM void AddCoOpDeGraceAction_ov000_021757ac(Struct_ov000_021735d0_3* battleUI, unsigned short actionId) {
+    int isListed = 0;
+    unsigned short* actionIds = battleUI->unknown_10_;
+    signed char i;
+    signed char actionCount = battleUI->unknown_1a_;
+    for (i = 0; i < actionCount; i++) {
+        if (actionId == actionIds[i]) {
+            isListed = 1;
         }
     }
-    if (!var0) {
-        var1[arg0->unknown_1a_++] = arg1;
+    if (!isListed) {
+        actionIds[battleUI->unknown_1a_++] = actionId;
     }
 }

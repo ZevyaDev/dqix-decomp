@@ -15,7 +15,7 @@ extern "C" int InitCameraCommandPlayer_ov001_021588bc(struct Struct_ov001_021588
 struct Struct_ov001_02159d44;
 extern "C" int InitEventActorState_ov001_02159d44(struct Struct_ov001_02159d44* actorState, void* commands, int commandCount);
 
-extern "C" void func_ov001_0215a79c(void);
+extern "C" void ClearEventScriptState_ov001_0215a79c(void);
 
 struct Struct_ov001_02165880_3 { char unknown_0_[8]; int pCameraCommands_8_; char unknown_c_[0x10]; char* pActorStates_1c_; void* pActorStateCommands_20_; struct Struct_ov001_021588bc* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_3 data_ov001_02165880;
@@ -27,5 +27,5 @@ extern "C" ARM void ResetEventState_ov001_0215a8dc(void) {
     for (int i = 0; i < 0x18; i++) {
         InitEventActorState_ov001_02159d44((struct Struct_ov001_02159d44*)(data_ov001_02165880.pActorStates_1c_ + i * 0x588), data_ov001_02165880.pActorStateCommands_20_, 0x1c);
     }
-    func_ov001_0215a79c();
+    ClearEventScriptState_ov001_0215a79c();
 }

@@ -9,13 +9,13 @@ struct Struct_02081498 {
     unsigned char horizontalLineCount_14_;
 };
 
-// USA: func_02081530
-extern "C" ARM void func_02081530(void* arg0, void* arg1, struct Struct_02081498* arg2) {
-    unsigned char var0;
-    if (arg2 == NULL) {
+// USA: DrawMenuLayoutWindowHorizontalLines_02081530
+extern "C" ARM void DrawMenuLayoutWindowHorizontalLines_02081530(void* menuLayout, void* textWindow, struct Struct_02081498* windowEntry) {
+    unsigned char i;
+    if (windowEntry == NULL) {
         return;
     }
-    for (var0 = 0; var0 < arg2->horizontalLineCount_14_; var0++) {
-        DrawTextWindowHorizontalLine_0204f3bc(arg1, arg2->pHorizontalLineYs_4_[var0]);
+    for (i = 0; i < windowEntry->horizontalLineCount_14_; i++) {
+        DrawTextWindowHorizontalLine_0204f3bc(textWindow, windowEntry->pHorizontalLineYs_4_[i]);
     }
 }

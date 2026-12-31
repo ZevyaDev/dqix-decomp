@@ -29,9 +29,9 @@ struct MenuLayout_0207fdcc_2;
 struct YesNoWindow_020e28dc;
 struct SpriteList_0205a254;
 struct SpriteList_0205a330;
-struct SpriteAnimation_0205a254_2 {
+struct Sprite_0205a254_2 {
     char unknown_0_[0x15];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 extern "C" unsigned char* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2* menuLayout, int windowId);
@@ -78,13 +78,13 @@ extern "C" ARM void func_ov003_0216039c(Struct_ov003_0216039c* arg0) {
     var1 -= 0x10;
     var2 -= 3;
     ((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(0));
+    Sprite_0205a254_2* var3 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(0));
     if (var3 != NULL) {
-        var3->unknown_15_ |= 8;
+        var3->flags_15_ |= 8;
     }
-    var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(1));
+    var3 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(1));
     if (var3 != NULL) {
-        var3->unknown_15_ &= ~8;
+        var3->flags_15_ &= ~8;
     }
     ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->pAllocatedSpriteList_38c_))->UpdateAll(arg0->ticks_460_);
     SetSpriteDrawPosition_020e27ec(arg0->pAllocatedSpriteList_38c_, 0, var1, var2);

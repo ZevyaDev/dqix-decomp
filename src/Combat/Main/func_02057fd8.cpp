@@ -46,7 +46,7 @@ struct Struct_02057fd8_2 {
 };
 struct Struct_02057fd8_3 { unsigned char unknown_0_[8]; Struct_02057fd8 effectSlots_8_[16]; };
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
-extern "C" int func_02055660(Struct_02055660*, int, int, int);
+extern "C" int StartBeffEffect_02055660(Struct_02055660*, int, int, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 Nitro3DRenderContext* GetModel3DContext(Model3D*);
 extern "C" void func_020e2fdc(Nitro3DRenderCommandHandler*);
@@ -114,7 +114,7 @@ extern "C" ARM int StartEffectInFreeSlot_02057fd8(Struct_02057fd8_3* effectManag
         COPY_REACTION_FLAGS_02057FD8();
         SetGameObjectByIndex_0200fd38(gameState, objectIndex, reinterpret_cast<GameObject*>(&effect->object_14_));
         InitBeffEffect_0205563c(&effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffectWords_0_);
-        func_02055660(&effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_, reinterpret_cast<int>(effect->beffResource_c0_), reinterpret_cast<int>(&effect->object_14_), effect->pAllocator_4_);
+        StartBeffEffect_02055660(&effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_, reinterpret_cast<int>(effect->beffResource_c0_), reinterpret_cast<int>(&effect->object_14_), effect->pAllocator_4_);
         Matrix4x3 startTransform __attribute__((aligned(4)));
         Mat4x3_WriteIdentity(&startTransform);
         Mat4x3_ApplyTranslation(&startTransform, &startTransform, params->position_2c_.x, params->position_2c_.y, params->position_2c_.z);

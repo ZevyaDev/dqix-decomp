@@ -17,7 +17,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void ClearFieldActionEffectResult_ov002_02153e90(char *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
 extern "C" int RollFieldRestoreAmount_ov002_021538e4(char *actionContext, char *actionData, void *damageData, int casterIndex);
-extern "C" int func_ov002_02154944(char *arg0, int arg1, int arg2, unsigned char *arg3);
+extern "C" int RestorePartyMemberMP_ov002_02154944(char *actionContext, int memberIndex, int amount, unsigned char *outResult);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
 // USA: func_ov002_021544f4
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov002_021544f4(char *arg0, char *arg1, char *arg2, int a
             *(short *) (var6 + 2) = var8;
             var6[0]               = 3;
         } else {
-            *(short *) (var6 + 2) = func_ov002_02154944(arg0, var7, var8, var6);
+            *(short *) (var6 + 2) = RestorePartyMemberMP_ov002_02154944(arg0, var7, var8, var6);
         }
         if (var6[0] == 0) continue;
         if (IsLocalWirelessOn_0202b7d8(var1) && IsInParty_02086ef0(var0, var7)) {

@@ -8,7 +8,7 @@
 #endif
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
 struct SpriteList_0205a330;
@@ -21,7 +21,7 @@ extern "C" ARM void DrawSaveQuillSprite_ov002_0215b0a8(char* menu) {
     }
     struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)(*(char**)(menu + REGION_VALUE(0x19c0, 0x1a68)) + 0x3c);
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
-    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != 0) {
         *(unsigned char*)((char*)sprite + 0x15) |= 8;
     }

@@ -12,61 +12,61 @@ extern "C" int func_020de31c(struct Struct_020de31c* arg0, int arg1);
 struct Struct_020de36c;
 extern "C" int func_020de36c(struct Struct_020de36c* arg0, int arg1, int arg2, int arg3);
 
-// USA: func_020de3f4
+// USA: GetItemCategoryFilter_020de3f4
 #pragma optimize_for_size off
-extern "C" ARM void func_020de3f4(int arg0, int arg1, int arg2, int arg3, char* arg4, char* arg5, char* arg6, void** arg7) {
-    *arg4 = (char)arg2;
-    *arg5 = (char)-1;
-    *arg6 = (char)arg3;
-    *arg7 = 0;
+extern "C" ARM void GetItemCategoryFilter_020de3f4(int isEquipment, int categoryGroup, int category, int subcategory, char* firstCategory, char* lastCategory, char* subcategoryFilter, void** itemFilter) {
+    *firstCategory = (char)category;
+    *lastCategory = (char)-1;
+    *subcategoryFilter = (char)subcategory;
+    *itemFilter = 0;
 
-    if (arg0 != 0) {
-        switch (arg1) {
+    if (isEquipment != 0) {
+        switch (categoryGroup) {
             case 0:
-                *arg4 = 0;
-                *arg5 = 7;
+                *firstCategory = 0;
+                *lastCategory = 7;
                 break;
             case 1:
-                *arg4 = 0;
+                *firstCategory = 0;
                 break;
             case 2:
-                *arg4 = 1;
-                *arg5 = 6;
+                *firstCategory = 1;
+                *lastCategory = 6;
                 break;
             case 3:
-                *arg4 = 7;
+                *firstCategory = 7;
                 break;
         }
     } else {
-        switch (arg1) {
+        switch (categoryGroup) {
             case 0:
-                *arg4 = 8;
-                *arg5 = 9;
+                *firstCategory = 8;
+                *lastCategory = 9;
                 break;
             case 1:
-                *arg4 = 8;
+                *firstCategory = 8;
                 break;
             case 2:
-                *arg4 = 9;
+                *firstCategory = 9;
                 break;
         }
     }
 
-    if (*arg4 == -1) {
-        if (*arg6 == -1) {
-            *arg7 = 0;
+    if (*firstCategory == -1) {
+        if (*subcategoryFilter == -1) {
+            *itemFilter = 0;
         } else {
-            *arg7 = (void*)&func_020de334;
+            *itemFilter = (void*)&func_020de334;
         }
     } else {
-        if (*arg6 == -1) {
-            if (*arg5 == -1) {
-                *arg7 = (void*)&func_020de31c;
+        if (*subcategoryFilter == -1) {
+            if (*lastCategory == -1) {
+                *itemFilter = (void*)&func_020de31c;
             } else {
-                *arg7 = (void*)&func_020de34c;
+                *itemFilter = (void*)&func_020de34c;
             }
         } else {
-            *arg7 = (void*)&func_020de36c;
+            *itemFilter = (void*)&func_020de36c;
         }
     }
 }

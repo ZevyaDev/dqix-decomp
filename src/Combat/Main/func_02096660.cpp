@@ -21,12 +21,12 @@ extern "C" ARM int func_02096660(FontLoader_0208cb08* arg0, int arg1, Struct_020
     switch (arg2->unknown_4_) {
         case 8:
             if (arg3 + arg0->unknown_10_ <= (unsigned int)*(int*)arg0->unknown_8_) {
-                ClearLoadedFontSet_02094b38(arg0, arg0->unknown_40_);
+                ClearLoadedFontSet_02094b38(arg0, arg0->tailFontSetId_40_);
                 var1 = (char*)arg0->unknown_0_ + (*(int*)arg0->unknown_8_ - arg3);
                 arg0->unknown_4_ = var1;
-                arg0->unknown_40_ = arg1;
+                arg0->tailFontSetId_40_ = arg1;
                 arg0->unknown_10_ = arg3;
-                arg0->unknown_64_ = arg0->unknown_61_;
+                arg0->unknown_64_ = arg0->isPackArchive_61_;
                 var0 = 1;
             }
             break;
@@ -35,18 +35,18 @@ extern "C" ARM int func_02096660(FontLoader_0208cb08* arg0, int arg1, Struct_020
                 ClearLoadedFontSet_02094b38(arg0, arg0->unknown_3c_);
                 arg0->unknown_3c_ = arg1;
                 arg0->unknown_c_ = arg3;
-                arg0->unknown_63_ = arg0->unknown_61_;
+                arg0->unknown_63_ = arg0->isPackArchive_61_;
                 var0 = 1;
             }
             break;
         case 12:
             if (arg3 + arg0->unknown_c_ <= (unsigned int)*(int*)arg0->unknown_8_) {
-                ClearLoadedFontSet_02094b38(arg0, arg0->unknown_40_);
+                ClearLoadedFontSet_02094b38(arg0, arg0->tailFontSetId_40_);
                 var1 = (char*)arg0->unknown_0_ + (*(int*)arg0->unknown_8_ - arg3);
                 arg0->unknown_4_ = var1;
-                arg0->unknown_40_ = arg1;
+                arg0->tailFontSetId_40_ = arg1;
                 arg0->unknown_10_ = arg3;
-                arg0->unknown_64_ = arg0->unknown_61_;
+                arg0->unknown_64_ = arg0->isPackArchive_61_;
                 var0 = 1;
             }
             break;

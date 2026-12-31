@@ -13,8 +13,8 @@ struct Struct_020444bc {
     int messageState_9a0_;
 };
 
-// USA: func_020444bc
-extern "C" ARM void func_020444bc(struct Struct_020444bc* arg0) {
-    arg0->messageState_9a0_ = 5;
-    arg0->typingPosition_78_ = arg0->typingPosition_78_ + 1;
+// USA: ResumeMessageTyping_020444bc
+extern "C" ARM void ResumeMessageTyping_020444bc(struct Struct_020444bc* messageWindow) {
+    messageWindow->messageState_9a0_ = 5;
+    messageWindow->typingPosition_78_ = messageWindow->typingPosition_78_ + 1;
 }

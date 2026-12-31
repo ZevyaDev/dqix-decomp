@@ -4,12 +4,12 @@
 
 extern "C" void* AppendActorRotationCommand_ov001_02159f54(void*);
 
-// USA: func_ov001_0215a44c
-extern "C" ARM void* func_ov001_0215a44c(void* arg0, Struct_ov001_02158efc arg1) {
-    void* var0 = AppendActorRotationCommand_ov001_02159f54(arg0);
-    if (var0 != NULL) {
-        *(int*)var0 = 7;
-        var0 = memcpy((char*)var0 + 4, &arg1, 0xc);
+// USA: QueueActorRotationCommand_ov001_0215a44c
+extern "C" ARM void* QueueActorRotationCommand_ov001_0215a44c(void* actorState, Struct_ov001_02158efc rotation) {
+    void* command = AppendActorRotationCommand_ov001_02159f54(actorState);
+    if (command != NULL) {
+        *(int*)command = 7;
+        command = memcpy((char*)command + 4, &rotation, 0xc);
     }
-    return var0;
+    return command;
 }

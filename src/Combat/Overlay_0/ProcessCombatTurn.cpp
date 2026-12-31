@@ -141,7 +141,7 @@ struct BattleAction_ov000_0215767c_7;
 extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*, ActionActor_ov000_0215767c_6*);
 extern "C" int func_ov000_0215f57c(void* arg0, int arg1);
 extern "C" void ApplyStanceActions_ov000_0215f110(char*);
-extern "C" void func_ov000_0215f1ac(void* arg0);
+extern "C" void ReorderPlannedActions_ov000_0215f1ac(void* battle);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
 struct GameObject;
@@ -457,7 +457,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
     }
 
     ApplyStanceActions_ov000_0215f110((char*)arg0);
-    func_ov000_0215f1ac(arg0);
+    ReorderPlannedActions_ov000_0215f1ac(arg0);
 
     for (var0 = 0; var0 < arg0->unknown_8e7c_; var0++) {
         Struct_ov000_0215767c_10* var61 = &arg0->unknown_8e78_[var0];

@@ -21,7 +21,7 @@ struct Enemy_ov000_02154a04_2 { char unknown_0_[0x17c]; unsigned char groupIndex
 
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Random*, short*, int, int);
-extern "C" short func_ov000_02154f30(Random*, short, int, short*);
+extern "C" short PickTargetForEnemy_ov000_02154f30(Random*, short, int, short*);
 extern "C" void func_ov000_02153d10(Random*, short*);
 extern "C" void func_ov000_02153d78(Random*, short, short*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
@@ -43,7 +43,7 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
     } else if (targetSide == 1) {
         if (targetScope == 2 || targetScope == 5) {
             int partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, targetIndices, 8, 1);
-            targetIndices[0] = func_ov000_02154f30(battle, (short)actorIndex, partyCount, targetIndices);
+            targetIndices[0] = PickTargetForEnemy_ov000_02154f30(battle, (short)actorIndex, partyCount, targetIndices);
             count = 1;
         } else if (targetScope == 4) {
             count = CollectPartyCombatantIndices_ov000_0215e9fc(battle, targetIndices, 8, 1);

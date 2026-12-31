@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov027_021dcef8(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
+extern "C" int SendMultibootPacketCommand_ov027_021dcef8(int callback, int packet, int packetSize, int arg3, unsigned short childMask);
 
 extern "C" void func_ov027_021dbdec(void);
 
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov027_021dcf44(int arg0, int arg1, int arg2) {
 	switch (var3) {
 	case 1: {
 		unsigned short var4 = (*(unsigned short*)(var0 + 0x52c) == 0) ? 0x3e8 : 0;
-		int var5 = func_ov027_021dcef8(*(int*)(var0 + 0x508), arg0, var1, var4, var2);
+		int var5 = SendMultibootPacketCommand_ov027_021dcef8(*(int*)(var0 + 0x508), arg0, var1, var4, var2);
 		if (var5 == 2) {
 			gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50c] = 1;
 		}
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov027_021dcf44(int arg0, int arg1, int arg2) {
 		return var5;
 	}
 	case 2: {
-		int var6 = func_ov027_021dcef8((int)&func_ov027_021dbdec, arg0, var1, 0, var2);
+		int var6 = SendMultibootPacketCommand_ov027_021dcef8((int)&func_ov027_021dbdec, arg0, var1, 0, var2);
 		if (var6 == 2) {
 			gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50c] = 1;
 		}

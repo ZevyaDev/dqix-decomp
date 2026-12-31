@@ -69,7 +69,7 @@ struct Struct_ov017_021a3544;
 extern "C" void func_ov017_021b4710(Struct_ov017_021a3544* arg0, void* arg1);
 extern "C" void func_ov017_021acce4(void*, void*);
 struct Struct_020dbcc4;
-extern "C" void func_020dbcc4(struct Struct_020dbcc4* arg0, void* arg1);
+extern "C" void UpdateGuestRecordsSendTask_020dbcc4(struct Struct_020dbcc4* task, void* queue);
 extern "C" void UpdateRoomSelectTask_020dac94(void* task, void*);
 struct Struct_ov017_021a3544_2;
 extern "C" void func_ov017_021a7b38(Struct_ov017_021a3544_2* arg0, void* arg1);
@@ -282,7 +282,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateRoomSelectTask_020dac94(task, queue);
         break;
     case 76:
-        func_020dbcc4((Struct_020dbcc4*)task, queue);
+        UpdateGuestRecordsSendTask_020dbcc4((Struct_020dbcc4*)task, queue);
         break;
     case 77:
         UpdateVocationLevelTask_020e3c94(task, queue);

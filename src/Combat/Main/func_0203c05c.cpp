@@ -2,7 +2,7 @@
 
 struct Struct_0203c05c_2 {
     char unknown_0_[0x22];
-    short unknown_22_;
+    short characterIndex_22_;
 };
 
 struct Struct_0203c05c {
@@ -11,19 +11,19 @@ struct Struct_0203c05c {
     unsigned short unknown_6_;
 };
 
-// USA: func_0203c05c
-extern "C" ARM void func_0203c05c(struct Struct_0203c05c_2* arg0, struct Struct_0203c05c* arg1,
-                                    int arg2, int arg3, int arg4, int arg5) {
-    short var0 = arg0->unknown_22_;
-    int var1;
-    if (var0 < 0) {
+// USA: WriteSpriteTextOAMEntries_0203c05c
+extern "C" ARM void WriteSpriteTextOAMEntries_0203c05c(struct Struct_0203c05c_2* slot, struct Struct_0203c05c* oamEntries,
+                                    int priority, int x, int y, int paletteIndex) {
+    short characterIndex = slot->characterIndex_22_;
+    int i;
+    if (characterIndex < 0) {
         return;
     }
-    for (var1 = 0; var1 < 4; var1++) {
-        arg1->attributes_0_ = 0x80000000 | 0x4000 | (arg4 & 0xff) | ((arg3 & 0x1ff) << 16);
-        arg1->tileAttributes_4_ = (unsigned short)(var0 | ((arg2 & 3) << 10) | ((arg5 & 0xf) << 12));
-        arg1++;
-        arg3 += 0x20;
-        var0 = (short)(var0 + 2);
+    for (i = 0; i < 4; i++) {
+        oamEntries->attributes_0_ = 0x80000000 | 0x4000 | (y & 0xff) | ((x & 0x1ff) << 16);
+        oamEntries->tileAttributes_4_ = (unsigned short)(characterIndex | ((priority & 3) << 10) | ((paletteIndex & 0xf) << 12));
+        oamEntries++;
+        x += 0x20;
+        characterIndex = (short)(characterIndex + 2);
     }
 }

@@ -16,14 +16,14 @@ extern "C" int func_0201b5d8(int arg0);
 
 struct Struct_0208f944 {
     char unknown_0_[IS_JPN ? 0x280 : 0x260];
-    unsigned char unknown_260_;
+    unsigned char isNamePopupSkipped_260_;
     char unknown_261_;
-    unsigned char unknown_262_;
+    unsigned char isZoneRedirectPending_262_;
     char unknown_263_[5];
-    unsigned int unknown_268_;
-    unsigned int unknown_26c_;
-    unsigned int unknown_270_;
-    unsigned short unknown_274_;
+    unsigned int redirectPositionX_268_;
+    unsigned int redirectPositionY_26c_;
+    unsigned int redirectPositionZ_270_;
+    unsigned short redirectZoneId_274_;
 };
 
 struct Struct_0208f944_2 {
@@ -39,45 +39,45 @@ struct Struct_0208f944_2 {
     unsigned short rotationY_1c_;
 };
 
-// USA: func_0208f944
-extern "C" ARM void func_0208f944(struct Struct_0208f944* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_0208f944_2* var1 = (struct Struct_0208f944_2*)GetZoneEntry_0200fd0c(var0);
-    struct GrottoStruct* var2 = var0->GetGrottoStruct();
-    void* var3 = GetZone3D_02012fe4();
-    int var4 = var1->zoneId_0_;
-    int var5 = *(unsigned short*)var3;
+// USA: UpdateZoneEntryAndActiveGrotto_0208f944
+extern "C" ARM void UpdateZoneEntryAndActiveGrotto_0208f944(struct Struct_0208f944* activeGrotto) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_0208f944_2* zoneEntry = (struct Struct_0208f944_2*)GetZoneEntry_0200fd0c(gameState);
+    struct GrottoStruct* grotto = gameState->GetGrottoStruct();
+    void* zone = GetZone3D_02012fe4();
+    int destinationZoneId = zoneEntry->zoneId_0_;
+    int currentZoneId = *(unsigned short*)zone;
 
-    if (arg0->unknown_262_ != 0 && var4 != 0xc3b5) {
-        var1->zoneId_0_ = arg0->unknown_274_;
-        var1->hasPosition_7_ = 1;
-        var1->rotationY_1c_ = 0x3244;
-        var1->positionX_10_ = arg0->unknown_268_;
-        var1->positionY_14_ = arg0->unknown_26c_;
-        var1->positionZ_18_ = arg0->unknown_270_;
-        var1->isSetupSkipped_a_ = 0;
-        var4 = arg0->unknown_274_;
+    if (activeGrotto->isZoneRedirectPending_262_ != 0 && destinationZoneId != 0xc3b5) {
+        zoneEntry->zoneId_0_ = activeGrotto->redirectZoneId_274_;
+        zoneEntry->hasPosition_7_ = 1;
+        zoneEntry->rotationY_1c_ = 0x3244;
+        zoneEntry->positionX_10_ = activeGrotto->redirectPositionX_268_;
+        zoneEntry->positionY_14_ = activeGrotto->redirectPositionY_26c_;
+        zoneEntry->positionZ_18_ = activeGrotto->redirectPositionZ_270_;
+        zoneEntry->isSetupSkipped_a_ = 0;
+        destinationZoneId = activeGrotto->redirectZoneId_274_;
     }
 
-    arg0->unknown_262_ = 0;
+    activeGrotto->isZoneRedirectPending_262_ = 0;
 
-    if (!func_0201b588(var4)) {
-        if (func_0201b588(var5)) {
-            if (var4 < 0x7530 || var4 > 0x9c3f) {
-                ((DetailedTreasureMapData*)arg0)->Clear();
+    if (!func_0201b588(destinationZoneId)) {
+        if (func_0201b588(currentZoneId)) {
+            if (destinationZoneId < 0x7530 || destinationZoneId > 0x9c3f) {
+                ((DetailedTreasureMapData*)activeGrotto)->Clear();
             }
         }
     }
 
-    if (func_0201b588(var4) && !func_0201b588(var5)) {
-        signed char var6 = var2->unknown_8;
-        if (var6 != -1) {
-            if (!func_0201b5d8(var4)) {
-                int var7 = var4 % 20;
-                var1->zoneId_0_ = (unsigned short)((var7 + 0x1c40 + 0x8000) + var6 * 20);
+    if (func_0201b588(destinationZoneId) && !func_0201b588(currentZoneId)) {
+        signed char floorZoneSetIndex = grotto->unknown_8;
+        if (floorZoneSetIndex != -1) {
+            if (!func_0201b5d8(destinationZoneId)) {
+                int floor = destinationZoneId % 20;
+                zoneEntry->zoneId_0_ = (unsigned short)((floor + 0x1c40 + 0x8000) + floorZoneSetIndex * 20);
             }
         }
     }
 
-    arg0->unknown_260_ = 0;
+    activeGrotto->isNamePopupSkipped_260_ = 0;
 }

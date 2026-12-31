@@ -16,9 +16,9 @@ extern "C" void SuspendMapDisplay_020dc2bc();
 
 struct Struct_ov008_0218af80 {
     char unknown_0_[0x228];
-    char unknown_228_[0x288 - 0x228];
-    char unknown_288_[0x2a8 - 0x288];
-    char unknown_2a8_[0xdcc - 0x2a8];
+    char battleRecordsAllocator_228_[0x288 - 0x228];
+    char accoladeNames_288_[0x2a8 - 0x288];
+    char battleRecords_2a8_[0xdcc - 0x2a8];
     int isSubScreenOnly_dcc_;
     char unknown_dd0_[R(0xdd4 - 0xdd0, 0xdd8 - 0xdd0)];
     char* pOwnerName_dd8_;
@@ -26,8 +26,8 @@ struct Struct_ov008_0218af80 {
     char unknown_de0_[0xde4 - 0xde0];
     char* pAccoladeNames_de4_;
     char unknown_de8_[0xdf6 - 0xde8];
-    char unknown_df6_[0xe04 - 0xdf6];
-    char unknown_e04_[0xe9b - 0xe04];
+    char playerName_df6_[0xe04 - 0xdf6];
+    char recordsSummary_e04_[0xe9b - 0xe04];
     unsigned char viewState_e9b_;
     signed char viewStep_e9c_;
     char unknown_e9d_[R(0xeb4 - 0xe99, 0xebc - 0xe9d)];
@@ -38,33 +38,33 @@ struct Struct_ov008_0218af80 {
     unsigned char unknown_ec0_3_ : 5;
 };
 
-// USA: func_ov008_0218af80
-extern "C" ARM void func_ov008_0218af80(Struct_ov008_0218af80* arg0) {
-    GameResources* var0 = GetGameResources();
-    if (arg0->viewStep_e9c_ == 0 && arg0->isStringListLoaded_ec0_1_ && !IsBrightnessTransitionActive(var0)) {
+// USA: OpenBattleRecordsDialogView_ov008_0218af80
+extern "C" ARM void OpenBattleRecordsDialogView_ov008_0218af80(Struct_ov008_0218af80* battleRecordsDialog) {
+    GameResources* gameResources = GetGameResources();
+    if (battleRecordsDialog->viewStep_e9c_ == 0 && battleRecordsDialog->isStringListLoaded_ec0_1_ && !IsBrightnessTransitionActive(gameResources)) {
         LoadOverlay_020a1940(OVERLAY_ID(8));
-        InitBattleRecords_ov008_021843f8(arg0->unknown_2a8_);
-        arg0->isSubScreenOnly_dcc_ = 1;
-        func_ov008_021842a0(arg0->unknown_2a8_, arg0->unknown_228_);
-        SetBattleRecordsState_ov008_02184a3c(arg0->unknown_2a8_, 1);
-        arg0->pAccoladeNames_de4_ = arg0->unknown_288_;
-        char* var1 = arg0->pGuest_ebc_;
-        char* var2;
-        if (var1 == NULL) {
-            var1 = arg0->unknown_df6_;
-            var2 = arg0->unknown_e04_;
+        InitBattleRecords_ov008_021843f8(battleRecordsDialog->battleRecords_2a8_);
+        battleRecordsDialog->isSubScreenOnly_dcc_ = 1;
+        func_ov008_021842a0(battleRecordsDialog->battleRecords_2a8_, battleRecordsDialog->battleRecordsAllocator_228_);
+        SetBattleRecordsState_ov008_02184a3c(battleRecordsDialog->battleRecords_2a8_, 1);
+        battleRecordsDialog->pAccoladeNames_de4_ = battleRecordsDialog->accoladeNames_288_;
+        char* ownerName = battleRecordsDialog->pGuest_ebc_;
+        char* recordsSummary;
+        if (ownerName == NULL) {
+            ownerName = battleRecordsDialog->playerName_df6_;
+            recordsSummary = battleRecordsDialog->recordsSummary_e04_;
         } else {
-            var2 = var1 + 0x38;
+            recordsSummary = ownerName + 0x38;
         }
-        arg0->pOwnerName_dd8_ = var1;
-        arg0->pRecordsSummary_ddc_ = var2;
-        arg0->viewStep_e9c_ = arg0->viewStep_e9c_ + 1;
+        battleRecordsDialog->pOwnerName_dd8_ = ownerName;
+        battleRecordsDialog->pRecordsSummary_ddc_ = recordsSummary;
+        battleRecordsDialog->viewStep_e9c_ = battleRecordsDialog->viewStep_e9c_ + 1;
         return;
     }
-    if (arg0->viewStep_e9c_ == 1 && arg0->isStringListLoaded_ec0_1_ && arg0->hasLoadedAccoladeNames_ec0_2_) {
+    if (battleRecordsDialog->viewStep_e9c_ == 1 && battleRecordsDialog->isStringListLoaded_ec0_1_ && battleRecordsDialog->hasLoadedAccoladeNames_ec0_2_) {
         SuspendMapDisplay_020dc2bc();
-        SetSubBrightness(var0, -16, 15);
-        arg0->viewState_e9b_ = 1;
-        arg0->viewStep_e9c_ = 0;
+        SetSubBrightness(gameResources, -16, 15);
+        battleRecordsDialog->viewState_e9b_ = 1;
+        battleRecordsDialog->viewStep_e9c_ = 0;
     }
 }

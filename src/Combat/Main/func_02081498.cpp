@@ -21,7 +21,7 @@ struct Struct_02081498 {
     char unknown_8_[0x14 - 8];
     unsigned char horizontalLineCount_14_;
 };
-extern "C" void func_02081530(void* arg0, void* arg1, struct Struct_02081498* arg2);
+extern "C" void DrawMenuLayoutWindowHorizontalLines_02081530(void* menuLayout, void* textWindow, struct Struct_02081498* windowEntry);
 
 // USA: func_02081498
 extern "C" ARM void func_02081498(void* arg0, void* arg1, struct Struct_020813ec_3* arg2) {
@@ -30,5 +30,5 @@ extern "C" ARM void func_02081498(void* arg0, void* arg1, struct Struct_020813ec
     if (arg2->flags_15_ & 1) {
         DrawTextWindowPageArrows_0204fae8(arg1);
     }
-    func_02081530(arg0, arg1, (struct Struct_02081498*)arg2);
+    DrawMenuLayoutWindowHorizontalLines_02081530(arg0, arg1, (struct Struct_02081498*)arg2);
 }

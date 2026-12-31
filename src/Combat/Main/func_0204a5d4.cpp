@@ -5,7 +5,7 @@ struct Struct_0204a5d4 {
     int anchorObjectIndex_260_;
 };
 
-// USA: func_0204a5d4
-extern "C" ARM void func_0204a5d4(struct Struct_0204a5d4* arg0, int arg1) {
-    arg0->anchorObjectIndex_260_ = arg1;
+// USA: SetBoneCameraAnchor_0204a5d4
+extern "C" ARM void SetBoneCameraAnchor_0204a5d4(struct Struct_0204a5d4* camera, int objectIndex) {
+    camera->anchorObjectIndex_260_ = objectIndex;
 }

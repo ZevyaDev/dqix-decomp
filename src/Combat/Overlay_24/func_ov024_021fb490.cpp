@@ -88,7 +88,7 @@ struct Struct_ov024_021dd028_5;
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" void* GetActionTables_020797dc();
 extern "C" void* FindActionDamageData_02079ee0(void*, int);
-extern "C" float func_02074948(int);
+extern "C" float GetHitFalloffMultiplier_02074948(int);
 extern "C" float _fmul(float, float);
 extern "C" int _fgeq(float, float);
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
@@ -197,7 +197,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
             if (enemy->pCurrentStats_138_[0x14 / 4] & 0x200) isRankingSkipped = 1;
         }
         if (targetScope != 2 && (tacticAI->evaluation_25c_.pActionData_3f0_->flags_10_ & 0x20000)) {
-            weightedDamages[enemyIndex] = _fmul(weightedDamages[enemyIndex], func_02074948((signed char)falloffIndex));
+            weightedDamages[enemyIndex] = _fmul(weightedDamages[enemyIndex], GetHitFalloffMultiplier_02074948((signed char)falloffIndex));
             falloffIndex++;
         }
         Struct_ov024_021fb490_8 effect;

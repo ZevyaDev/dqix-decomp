@@ -22,7 +22,7 @@ struct Struct_020e30f0 {
 
 extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
-extern "C" void func_020e3328(void* arg0, int arg1);
+extern "C" void RequestOwnWirelessLock_020e3328(void* lockTable, int lockId);
 
 // USA: func_020e30f0
 extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
@@ -59,10 +59,10 @@ extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
             if (var9 == 1 || var9 == 4 || var9 == 5) {
                 *var5 = 0;
             } else if (var9 != 2) {
-                func_020e3328(arg0, var7);
+                RequestOwnWirelessLock_020e3328(arg0, var7);
             }
         } else {
-            func_020e3328(arg0, var7);
+            RequestOwnWirelessLock_020e3328(arg0, var7);
         }
     }
 }

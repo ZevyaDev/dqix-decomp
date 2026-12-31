@@ -41,8 +41,8 @@ struct Struct_020421c4_5 {
     void* pGlyphText_1c_;
     char unknown_20_[8];
     void* pTextBuffer_28_;
-    void* pFirstTextBuffer_2c_;
-    void* pSecondTextBuffer_30_;
+    void* pWorkBuffer_2c_;
+    void* pSecondWorkBuffer_30_;
     char unknown_34_[0x14];
     void* unknown_48_;
     char unknown_4c_[0x1d8];
@@ -193,8 +193,8 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     data_02107778->pGlyphCodes_18_ = data_02107750;
     data_02107778->pGlyphText_1c_ = data_02107774;
     data_02107778->pTextBuffer_28_ = data_0210775c;
-    data_02107778->pFirstTextBuffer_2c_ = data_0210777c;
-    data_02107778->pSecondTextBuffer_30_ = data_02107748;
+    data_02107778->pWorkBuffer_2c_ = data_0210777c;
+    data_02107778->pSecondWorkBuffer_30_ = data_02107748;
 }
 
 void force_data_into_file_section(void)
@@ -211,8 +211,8 @@ struct Struct_020421c4_5 {
     void* pGlyphText_50_;
     char unknown_54_[8];
     void* pTextBuffer_5c_;
-    void* pFirstTextBuffer_60_;
-    void* pSecondTextBuffer_64_;
+    void* pWorkBuffer_60_;
+    void* pSecondWorkBuffer_64_;
     char unknown_68_[0x26c];
     void* pSpriteAllocator_2d4_;
 };
@@ -221,10 +221,10 @@ struct Struct_02107800 {
     void* unknown_0_;
     void* pWindowTiles_4_;
     void* pGlyphCodes_8_;
-    void* pSecondTextBuffer_c_;
+    void* pSecondWorkBuffer_c_;
     void* pFontSet_10_;
     void* pMessageText_14_;
-    void* pFirstTextBuffer_18_;
+    void* pWorkBuffer_18_;
     struct Struct_020421c4_5* pMessageWindow_1c_;
     char unknown_20_[4];
     void* pTextBuffer_24_;
@@ -268,8 +268,8 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     data_02107800.pGlyphCodes_8_ = allocator->Allocate(0x280);
     data_02107800.pGlyphText_28_ = allocator->Allocate(0x280);
     data_02107800.pTextBuffer_24_ = allocator->Allocate(0x960);
-    data_02107800.pFirstTextBuffer_18_ = allocator->Allocate(0x960);
-    data_02107800.pSecondTextBuffer_c_ = allocator->Allocate(0x960);
+    data_02107800.pWorkBuffer_18_ = allocator->Allocate(0x960);
+    data_02107800.pSecondWorkBuffer_c_ = allocator->Allocate(0x960);
     func_02042944(allocator);
     BackgroundLoader::AddLockGlobal();
 
@@ -317,8 +317,8 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     data_02107800.pMessageWindow_1c_->unknown_4c_ = data_02107800.pGlyphCodes_8_;
     data_02107800.pMessageWindow_1c_->pGlyphText_50_ = data_02107800.pGlyphText_28_;
     data_02107800.pMessageWindow_1c_->pTextBuffer_5c_ = data_02107800.pTextBuffer_24_;
-    data_02107800.pMessageWindow_1c_->pFirstTextBuffer_60_ = data_02107800.pFirstTextBuffer_18_;
-    data_02107800.pMessageWindow_1c_->pSecondTextBuffer_64_ = data_02107800.pSecondTextBuffer_c_;
+    data_02107800.pMessageWindow_1c_->pWorkBuffer_60_ = data_02107800.pWorkBuffer_18_;
+    data_02107800.pMessageWindow_1c_->pSecondWorkBuffer_64_ = data_02107800.pSecondWorkBuffer_c_;
     gpcReader.Reset();
     ZeroDestroyGPCPointer(&gpcReader.pGPCFile);
 }

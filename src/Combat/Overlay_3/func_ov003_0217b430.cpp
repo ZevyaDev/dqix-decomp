@@ -51,7 +51,7 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2 *men
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char *shop);
 extern "C" int UpdateShopYesNoChoice_ov003_021764f4(unsigned char *shop);
 extern "C" void ReceiveShopSaleGold_ov003_02175d78(char *shop);
-extern "C" void func_ov003_02175df4(void *arg0);
+extern "C" void RemoveSoldItem_ov003_02175df4(void *shop);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
@@ -260,7 +260,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         if (choice == -1) goto fail7;
         if (choice != 1) return;
         ReceiveShopSaleGold_ov003_02175d78((char *) shop);
-        func_ov003_02175df4(shop);
+        RemoveSoldItem_ov003_02175df4(shop);
         *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36)          = 0xe;
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3e)  = 7;
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f)  = 1;

@@ -106,7 +106,7 @@ extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int PushSphereOutOfWalls_020315b8(Struct_020312bc* triangles, int triangleCount, Vector3fix* sphereCenter, fix32_t sphereRadius, Vector3fix* outSphereCenter, Vector3i* previousPosition);
-extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
+extern "C" void SetGroundAttributes_02033f6c(void* object, Struct_02033f6c* groundAttributes);
 extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
 extern "C" void SetWallCollision_02033edc(Struct_02033edc_2* object, Struct_02033edc* wallTriangle);
 
@@ -186,7 +186,7 @@ extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_020
                             if (collisionEntry != NULL && (collisionResource = collisionEntry->pResource_24_) != NULL && (collision = collisionResource->pCollision_4_) != NULL) {
                                 if (collision->unknown_0_->unknown_0_ == 3) {
                                     Struct_02033f6c groundAttributes = collision->pTriangleAttributes_14_[packedTriangles->groundAttributeIndices_920_[groundTriangleIndex]];
-                                    func_02033f6c(object, &groundAttributes);
+                                    SetGroundAttributes_02033f6c(object, &groundAttributes);
                                 }
                             }
                         }

@@ -11,54 +11,54 @@ struct Struct_0209f968 {
     unsigned char unknown_18_[0x28];
 };
 
-// USA: func_0209f968
-extern "C" ARM void func_0209f968(void *arg0, int arg1, int arg2, int arg3) {
-    Struct_0209e5b4_3 *var0 = static_cast<Struct_0209e5b4_3 *>(arg0);
-    int var1                = sizeof(Struct_0209e5b4);
-    int var2                = *reinterpret_cast<int *>(var0->unknown_4_ + 0x8e20);
-    if (arg1 != 0) {
-        var0->unknown_98_.unknown_0_ = 0;
-        int var3         = var0->unknown_4_[0x8e07];
-        for (int var4 = 0; var4 < var2; var4++) {
-            for (int var5 = 0; var5 < 4; var5++) {
-                var0->unknown_49c_.unknown_0_ = 0;
-                memset(var0->unknown_49c_.unknown_4_, 0, sizeof(var0->unknown_49c_.unknown_4_));
-                for (int var6 = 0; var6 < var3; var6++) {
-                    Struct_0209f968 *var7 =
-                        reinterpret_cast<Struct_0209f968 *>(var0->unknown_4_ + 0x5c60 + var6 * var1);
-                    if (var7 != NULL && var7->turnCount_16_ == var4 && var7->attackerIndex_12_ == var5 && var7->actionId_14_ == arg2) {
-                        int var8 = var0->unknown_49c_.unknown_0_++;
-                        memcpy(&var0->unknown_49c_.unknown_4_[var8], var7, var1);
+// USA: FilterDefeatRecordsByActionDefeatCount_0209f968
+extern "C" ARM void FilterDefeatRecordsByActionDefeatCount_0209f968(void *script, int isTestingAllRecords, int actionId, int minCount) {
+    Struct_0209e5b4_3 *questBattleScript = static_cast<Struct_0209e5b4_3 *>(script);
+    int recordSize                = sizeof(Struct_0209e5b4);
+    int turnCount                = *reinterpret_cast<int *>(questBattleScript->pBattle_4_ + 0x8e20);
+    if (isTestingAllRecords != 0) {
+        questBattleScript->matchingRecordList_98_.recordCount_0_ = 0;
+        int defeatRecordCount         = questBattleScript->pBattle_4_[0x8e07];
+        for (int i = 0; i < turnCount; i++) {
+            for (int j = 0; j < 4; j++) {
+                questBattleScript->keptRecordList_49c_.recordCount_0_ = 0;
+                memset(questBattleScript->keptRecordList_49c_.records_4_, 0, sizeof(questBattleScript->keptRecordList_49c_.records_4_));
+                for (int k = 0; k < defeatRecordCount; k++) {
+                    Struct_0209f968 *record =
+                        reinterpret_cast<Struct_0209f968 *>(questBattleScript->pBattle_4_ + 0x5c60 + k * recordSize);
+                    if (record != NULL && record->turnCount_16_ == i && record->attackerIndex_12_ == j && record->actionId_14_ == actionId) {
+                        int groupRecordIndex = questBattleScript->keptRecordList_49c_.recordCount_0_++;
+                        memcpy(&questBattleScript->keptRecordList_49c_.records_4_[groupRecordIndex], record, recordSize);
                     }
                 }
-                if (var0->unknown_49c_.unknown_0_ >= arg3 && var0->unknown_49c_.unknown_0_ + var0->unknown_98_.unknown_0_ < 16) {
-                    memcpy(&var0->unknown_98_.unknown_4_[var0->unknown_98_.unknown_0_], var0->unknown_49c_.unknown_4_,
-                           var0->unknown_49c_.unknown_0_ * var1);
-                    var0->unknown_98_.unknown_0_ += var0->unknown_49c_.unknown_0_;
+                if (questBattleScript->keptRecordList_49c_.recordCount_0_ >= minCount && questBattleScript->keptRecordList_49c_.recordCount_0_ + questBattleScript->matchingRecordList_98_.recordCount_0_ < 16) {
+                    memcpy(&questBattleScript->matchingRecordList_98_.records_4_[questBattleScript->matchingRecordList_98_.recordCount_0_], questBattleScript->keptRecordList_49c_.records_4_,
+                           questBattleScript->keptRecordList_49c_.recordCount_0_ * recordSize);
+                    questBattleScript->matchingRecordList_98_.recordCount_0_ += questBattleScript->keptRecordList_49c_.recordCount_0_;
                 }
             }
         }
     } else {
-        var0->unknown_49c_.unknown_0_ = 0;
-        memset(var0->unknown_49c_.unknown_4_, 0, sizeof(var0->unknown_49c_.unknown_4_));
-        for (int var9 = 0; var9 < var2; var9++) {
-            for (int var10 = 0; var10 < 4; var10++) {
-                int var11 = 0;
-                Struct_0209e5b4 var12[16] = {};
-                for (int var13 = 0; var13 < var0->unknown_98_.unknown_0_; var13++) {
-                    Struct_0209f968 *var14 =
-                        reinterpret_cast<Struct_0209f968 *>(&var0->unknown_98_.unknown_4_[var13]);
-                    if (var14->turnCount_16_ == var9 && var14->attackerIndex_12_ == var10 && var14->actionId_14_ == arg2) {
-                        memcpy(&var12[var11++], var14, var1);
+        questBattleScript->keptRecordList_49c_.recordCount_0_ = 0;
+        memset(questBattleScript->keptRecordList_49c_.records_4_, 0, sizeof(questBattleScript->keptRecordList_49c_.records_4_));
+        for (int i = 0; i < turnCount; i++) {
+            for (int j = 0; j < 4; j++) {
+                int groupRecordCount = 0;
+                Struct_0209e5b4 groupRecords[16] = {};
+                for (int k = 0; k < questBattleScript->matchingRecordList_98_.recordCount_0_; k++) {
+                    Struct_0209f968 *matchingRecord =
+                        reinterpret_cast<Struct_0209f968 *>(&questBattleScript->matchingRecordList_98_.records_4_[k]);
+                    if (matchingRecord->turnCount_16_ == i && matchingRecord->attackerIndex_12_ == j && matchingRecord->actionId_14_ == actionId) {
+                        memcpy(&groupRecords[groupRecordCount++], matchingRecord, recordSize);
                     }
                 }
-                if (var11 >= arg3 && var11 + var0->unknown_49c_.unknown_0_ < 16) {
-                    memcpy(&var0->unknown_49c_.unknown_4_[var0->unknown_49c_.unknown_0_], var12, var11 * var1);
-                    var0->unknown_49c_.unknown_0_ += var11;
+                if (groupRecordCount >= minCount && groupRecordCount + questBattleScript->keptRecordList_49c_.recordCount_0_ < 16) {
+                    memcpy(&questBattleScript->keptRecordList_49c_.records_4_[questBattleScript->keptRecordList_49c_.recordCount_0_], groupRecords, groupRecordCount * recordSize);
+                    questBattleScript->keptRecordList_49c_.recordCount_0_ += groupRecordCount;
                 }
             }
         }
-        var0->unknown_98_.unknown_0_ = var0->unknown_49c_.unknown_0_;
-        memcpy(var0->unknown_98_.unknown_4_, var0->unknown_49c_.unknown_4_, sizeof(var0->unknown_49c_.unknown_4_));
+        questBattleScript->matchingRecordList_98_.recordCount_0_ = questBattleScript->keptRecordList_49c_.recordCount_0_;
+        memcpy(questBattleScript->matchingRecordList_98_.records_4_, questBattleScript->keptRecordList_49c_.records_4_, sizeof(questBattleScript->keptRecordList_49c_.records_4_));
     }
 }

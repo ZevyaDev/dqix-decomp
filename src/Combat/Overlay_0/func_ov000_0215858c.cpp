@@ -120,9 +120,9 @@ extern "C" void ClearBlockChanceBuff_020880e4(void* stats);
 extern "C" int HasEvasionBuff_ov000_021563ec(GameObject* combatant);
 extern "C" void ClearEvasionBuff_02087ff0(void* stats);
 extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
-extern "C" void func_020890f4(unsigned char* arg0);
+extern "C" void ClearZeroMPCost_020890f4(unsigned char* stats);
 extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
-extern "C" void func_02089144(unsigned char* arg0);
+extern "C" void ClearRoughNTumble_02089144(unsigned char* stats);
 extern "C" int HasTwocusPocus_ov000_021599dc(GameObject* combatant);
 extern "C" void ClearTwocusPocus_02088d9c(unsigned char* stats);
 
@@ -521,7 +521,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         stats->unknown_9b_ = stats->unknown_9b_ - 1;
         if (gLowEffectWearOffChances_ov000_02182bd4[stats->unknown_9b_] > (float)NextRandomMax(battle, 100) / 100.0f) {
             stats->unknown_9b_ = 0;
-            func_020890f4((unsigned char*)combatant->currentStats_);
+            ClearZeroMPCost_020890f4((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1c5, 0);
         }
     }
@@ -534,7 +534,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         stats->unknown_9c_ = stats->unknown_9c_ - 1;
         if (gLowEffectWearOffChances_ov000_02182bd4[stats->unknown_9c_] > (float)NextRandomMax(battle, 100) / 100.0f) {
             stats->unknown_9c_ = 0;
-            func_02089144((unsigned char*)combatant->currentStats_);
+            ClearRoughNTumble_02089144((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1da, 0);
         }
     }

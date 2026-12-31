@@ -16,7 +16,7 @@ struct Struct_020dc920 {
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" int func_0202be08(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerBattleRunning_0202be08(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int func_0202be70(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" int func_0202bed8(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" char* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
@@ -40,12 +40,12 @@ extern "C" ARM int IsPartyMemberReachable_020dc920(int memberIndex, int isWirele
                 }
             }
             if (isWirelessStatusChecked != 0 && memberIndex != GetProtagonistObjectIndex_020100a8(gameState)) {
-                if (func_0202be08(wireless, memberIndex))
+                if (IsLocalWirelessPlayerBattleRunning_0202be08(wireless, memberIndex))
                     return 0;
                 char* companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);
                 if (companion != NULL) {
                     int leaderObjectIndex = GetLeaderObjectIndex_020546a8(companion);
-                    if (func_0202be08(wireless, leaderObjectIndex)) {
+                    if (IsLocalWirelessPlayerBattleRunning_0202be08(wireless, leaderObjectIndex)) {
                         if (leaderObjectIndex != GetProtagonistObjectIndex_020100a8(gameState))
                             return 0;
                     }

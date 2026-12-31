@@ -14,61 +14,61 @@ struct Struct_02099d34 {
 
 extern unsigned short data_02109928[10][2] __attribute__((aligned(4)));
 
-// USA: func_02099d34
-extern "C" ARM void func_02099d34(Model3D* arg0, int arg1, unsigned int arg2, int arg3) {
-    Nitro3DTextureSet* var0;
-    unsigned char* var1;
-    int var2;
-    int var3;
-    Struct_02099d34* var4;
-    unsigned char* var5;
-    int var6;
+// USA: ApplyModelSkinColor_02099d34
+extern "C" ARM void ApplyModelSkinColor_02099d34(Model3D* model, int skinColorPairCount, unsigned int skinColor, int skinPaletteOffset) {
+    Nitro3DTextureSet* textureSet;
+    unsigned char* skinPalette;
+    int skinColorCount;
+    int skinPaletteSize;
+    Struct_02099d34* characterPalettes;
+    unsigned char* paletteData;
+    int remainingSize;
 
-    if (arg2 > 8) {
+    if (skinColor > 8) {
         return;
     }
-    if (arg0 == NULL) {
+    if (model == NULL) {
         return;
     }
-    var0 = arg0->GetTEX0();
-    if (var0 == NULL) {
+    textureSet = model->GetTEX0();
+    if (textureSet == NULL) {
         return;
     }
 
-    var1 = NULL;
-    var2 = 0;
-    var4 = (Struct_02099d34*)data_02109928;
+    skinPalette = NULL;
+    skinColorCount = 0;
+    characterPalettes = (Struct_02099d34*)data_02109928;
 
-    switch (arg1) {
+    switch (skinColorPairCount) {
     case 1:
-        var1 = (unsigned char*)&var4->twoColorSkinPalettes_28_[arg2];
-        var2 = 2;
+        skinPalette = (unsigned char*)&characterPalettes->twoColorSkinPalettes_28_[skinColor];
+        skinColorCount = 2;
         break;
     case 2:
-        var1 = (unsigned char*)&var4->fourColorSkinPalettes_48_[arg2];
-        var2 = 4;
+        skinPalette = (unsigned char*)&characterPalettes->fourColorSkinPalettes_48_[skinColor];
+        skinColorCount = 4;
         break;
     case 4:
-        var1 = (unsigned char*)&var4->eightColorSkinPalettes_88_[arg2];
-        var2 = 8;
+        skinPalette = (unsigned char*)&characterPalettes->eightColorSkinPalettes_88_[skinColor];
+        skinColorCount = 8;
         break;
     }
-var3 = var2 * 2;
-    var5 = (unsigned char*)var0 + var0->block4Offset;
-    var6 = var0->block4NumEightBytes << 3;
-    if ((unsigned int)var6 > 0x20) {
-        int var7 = var6 & 0x1f;
-        var5 += var7;
-        var6 -= var7;
+skinPaletteSize = skinColorCount * 2;
+    paletteData = (unsigned char*)textureSet + textureSet->block4Offset;
+    remainingSize = textureSet->block4NumEightBytes << 3;
+    if ((unsigned int)remainingSize > 0x20) {
+        int unalignedSize = remainingSize & 0x1f;
+        paletteData += unalignedSize;
+        remainingSize -= unalignedSize;
     }
 
-    while (var6 > 0) {
-        memcpy(var5 + arg3, var1, var3);
-        var6 -= 0x20;
+    while (remainingSize > 0) {
+        memcpy(paletteData + skinPaletteOffset, skinPalette, skinPaletteSize);
+        remainingSize -= 0x20;
     }
 
-    unsigned int var8 = var0->block4Offset;
-    unsigned int var9 = var0->block4NumEightBytes << 3;
-    CleanInvalidateCacheRange((const void*)((const void*)((unsigned char*)var0 + var8)), var9);
-    StageTexFilePaletteData(var0, true);
+    unsigned int paletteDataOffset = textureSet->block4Offset;
+    unsigned int paletteDataSize = textureSet->block4NumEightBytes << 3;
+    CleanInvalidateCacheRange((const void*)((const void*)((unsigned char*)textureSet + paletteDataOffset)), paletteDataSize);
+    StageTexFilePaletteData(textureSet, true);
 }

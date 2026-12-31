@@ -4,7 +4,7 @@
 
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_020854e8(unsigned char* arg0);
+extern "C" int IsMagicAbsorbingEquipmentEquipped_020854e8(unsigned char* memberData);
 extern "C" short RestoreCombatantMP_ov000_0215a1d4(void* battle, int combatantIndex, int amount, short* restoredAmount);
 extern "C" void QueueMPAbsorptionAction_ov000_0215acb8(void* battle, int combatantIndex, int absorbedMP, int currMP);
 
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, in
     struct Struct_ov024_021e556c_5* var3 = (struct Struct_ov024_021e556c_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     if (var3 == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)var3)) return;
-    if (!func_020854e8(var3->pPartyMemberData_150_)) return;
+    if (!IsMagicAbsorbingEquipmentEquipped_020854e8(var3->pPartyMemberData_150_)) return;
     short var4 = 0;
     short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg3->unknown_8_.mpCost_0_0_, &var4);
     QueueMPAbsorptionAction_ov000_0215acb8(arg0->pBattle_10_, arg2, var4, var5);

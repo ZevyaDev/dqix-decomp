@@ -23,10 +23,10 @@ extern "C" void SetBoneCameraObject_0204a3f0(struct BoneCamera_0204a3f0_2* camer
 
 extern "C" void SetBoneCameraEyeBone_0204a440(char* camera, const char* boneName);
 extern "C" void SetBoneCameraTargetBone_0204a464(char* camera, const char* boneName);
-extern "C" void func_0204a488(char* arg0, const char* arg1);
+extern "C" void SetBoneCameraFollowerBone_0204a488(char* camera, const char* boneName);
 
 struct Struct_0204a5dc;
-extern "C" void func_0204a5dc(struct Struct_0204a5dc* arg0, int arg1);
+extern "C" void SetBoneCameraFollower_0204a5dc(struct Struct_0204a5dc* camera, int followerObject);
 
 // USA: func_ov001_02160768
 extern "C" ARM int func_ov001_02160768(char* arg0) {
@@ -57,8 +57,8 @@ extern "C" ARM int func_ov001_02160768(char* arg0) {
 	SetBoneCameraObject_0204a3f0((struct BoneCamera_0204a3f0_2*)var12, (struct Struct_0204a3f0*)var10);
 	SetBoneCameraEyeBone_0204a440((char*)var12, (const char*)var4);
 	SetBoneCameraTargetBone_0204a464((char*)var12, (const char*)var5);
-	func_0204a488((char*)var12, (const char*)var6);
-	func_0204a5dc((struct Struct_0204a5dc*)var12, (int)var11);
+	SetBoneCameraFollowerBone_0204a488((char*)var12, (const char*)var6);
+	SetBoneCameraFollower_0204a5dc((struct Struct_0204a5dc*)var12, (int)var11);
 
 	((Object3D*)((unsigned char*)var10))->EnableFlag(1);
 	((Object3D*)((unsigned char*)var10))->EnableFlag(0x20);

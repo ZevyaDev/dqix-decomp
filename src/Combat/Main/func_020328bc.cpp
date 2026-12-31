@@ -24,7 +24,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
         } else if (var0 >= 0x20 && var0 < 0x7e) {
             var1 = var0;
         } else if (var0 >= 0xa2 && var0 <= 0xf7) {
-            var1 = func_02032e24(var0, gShiftJISSymbolTable_020e74ec, 0xab);
+            var1 = FindShiftJISCode_02032e24(var0, gShiftJISSymbolTable_020e74ec, 0xab);
         } else if (var0 >= 0xff61 && var0 <= 0xff9f) {
             var1 = var0 - 0xfec0;
         } else if (var0 == 0x4edd) {
@@ -37,7 +37,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
             } else if (var0 >= 0xff41 && var0 <= 0xff5a) {
                 var1 = var0 - 0x7cc0;
             } else {
-                var1 = func_02032e24(var0, gShiftJISPunctuationTable_020e74c8, 0x54);
+                var1 = FindShiftJISCode_02032e24(var0, gShiftJISPunctuationTable_020e74c8, 0x54);
             }
         } else if (var0 >= 0x3000 && var0 <= 0x30fe) {
             if (var0 >= 0x3041 && var0 <= 0x3093) {
@@ -46,7 +46,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
                 var1 = var0 + 0x529f;
                 if (var0 >= 0x30e0) var1++;
             } else {
-                var1 = func_02032e24(var0, data_020e74bc, 0x6c);
+                var1 = FindShiftJISCode_02032e24(var0, data_020e74bc, 0x6c);
             }
         } else if (var0 >= 0x391 && var0 <= 0x3a9) {
             var1 = var0 + 0x800e;
@@ -68,9 +68,9 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
         } else if (var0 == 0x451) {
             var1 = 0x8476;
         } else if (var0 >= 0x2500 && var0 <= 0x254b) {
-            var1 = func_02032e24(var0, gShiftJISLineSymbolTable_020e743c, 0x20);
+            var1 = FindShiftJISCode_02032e24(var0, gShiftJISLineSymbolTable_020e743c, 0x20);
         } else if ((var0 >= 0x2010 && var0 <= 0x2312) || (var0 >= 0x25a0 && var0 <= 0x266f)) {
-            var1 = func_02032e24(var0, data_020e752c, 0xa0);
+            var1 = FindShiftJISCode_02032e24(var0, data_020e752c, 0xa0);
         } else {
             var1 = 0x8140;
         }

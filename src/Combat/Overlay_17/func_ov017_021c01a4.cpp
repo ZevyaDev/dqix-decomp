@@ -12,7 +12,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 struct CallToArms_02092aa4;
 extern "C" void ResetCallToArms_02092aa4(CallToArms_02092aa4*, int);
-extern "C" void func_02092a74(SafeAllocator* arg0, SafeAllocator* arg1);
+extern "C" void CreateCallToArmsAllocator_02092a74(SafeAllocator* allocator, SafeAllocator* parentAllocator);
 extern "C" int ReleaseFileTablesForSpace_020a0cc4(int neededSize);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" int UpdateCallToArms_02092bcc(struct CallToArms_02092aa4* callToArms, int ticks);
@@ -57,7 +57,7 @@ extern "C" ARM void UpdateCallToArmsTask_ov017_021c01a4(struct Struct_ov017_021c
             return;
         }
         ResetCallToArms_02092aa4(gCallToArms_ov017_021d8474, task->callerIndex_20_);
-        func_02092a74((SafeAllocator*)gCallToArms_ov017_021d8474, &task->allocator_8_);
+        CreateCallToArmsAllocator_02092a74((SafeAllocator*)gCallToArms_ov017_021d8474, &task->allocator_8_);
         task->step_1c_++;
     } else if (task->step_1c_ == 1) {
         if (UpdateCallToArms_02092bcc(gCallToArms_ov017_021d8474, GameState::GetInstance()->GetTickCount())) {

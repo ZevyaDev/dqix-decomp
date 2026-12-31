@@ -61,7 +61,7 @@ extern "C" void CloneMonsterModelTemplate_02072adc(Struct_02072adc*, Struct_0207
 extern "C" int GetGroundHeight_02018fbc(Struct_0208fa8c*, Vector3i*);
 extern "C" Struct_0209be84_2* FindFieldEncounterMonster_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_02076cc4(Struct_02076cc4*, int);
+extern "C" void SetFieldMonsterAlertMarkSprite_02076cc4(Struct_02076cc4*, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void PlaceSummonedMonsterBeforeMember_0207964c(GameObject*);
@@ -110,7 +110,7 @@ extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(void*, Struct_ov
     SetFacingInstantly_02033874((Struct_02033834*)monster, pendingFieldMonsterSpawn->facingAngle_14_);
     monster->obj3D_.SetScale(scale, scale, scale);
     Struct_ov017_021d46a4_2* const sprites = &gameResources->sprites_2b90_;
-    func_02076cc4((Struct_02076cc4*)monster, (int)sprites->alertMarkSprite_660_);
+    SetFieldMonsterAlertMarkSprite_02076cc4((Struct_02076cc4*)monster, (int)sprites->alertMarkSprite_660_);
     Struct_ov017_021d46a4* fieldMonster = (Struct_ov017_021d46a4*)monster;
     fieldMonster->id_16a_ = pendingFieldMonsterSpawn->fieldMonsterId_4_;
     fieldMonster->encounterGroupId_168_ = pendingFieldMonsterSpawn->encounterGroupId_8_7_;

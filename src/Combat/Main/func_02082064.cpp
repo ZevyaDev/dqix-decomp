@@ -10,7 +10,7 @@ static int gIsHigherLevelReached_02108ee8;
 static unsigned int gReadLevelCount_02108ef8;
 
 struct Struct_02082064_2 {
-    unsigned int unknown_0_;
+    unsigned int requiredExperience_0_;
     unsigned short levelAndSkillPoints_4_;
     unsigned short unknown_6_;
     unsigned int strengthAgilityAndResilience_8_;
@@ -18,7 +18,7 @@ struct Struct_02082064_2 {
     unsigned int magicalMightMaxHPAndMaxMP_10_;
 };
 
-extern "C" void func_020823e4(struct Struct_02082064_2 *arg0, struct Struct_02082064_2 *arg1);
+extern "C" void CopyLevelEntry_020823e4(struct Struct_02082064_2 *destination, struct Struct_02082064_2 *source);
 
 // USA: func_02082064
 extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
@@ -36,7 +36,7 @@ extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
         var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
         var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
         var0.skillPoints_4_7_ = (arg0++)->ToInt();
-        func_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->reachedLevelEntry_14_, (Struct_02082064_2 *) &var0);
+        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->reachedLevelEntry_14_, (Struct_02082064_2 *) &var0);
         gIsHigherLevelReached_02108ee8 = 1;
     }
     if (gReadLevelCount_02108ef8 == gRequestedLevel_02108ef0) {
@@ -50,18 +50,18 @@ extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
         var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
         var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
         var0.skillPoints_4_7_ = (arg0++)->ToInt();
-        func_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->requestedLevelEntry_0_, (Struct_02082064_2 *) &var0);
+        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->requestedLevelEntry_0_, (Struct_02082064_2 *) &var0);
     }
     return 1;
 }
 
-// USA: func_020823e4
-extern "C" ARM void func_020823e4(struct Struct_02082064_2 *arg0, struct Struct_02082064_2 *arg1) {
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->levelAndSkillPoints_4_ = arg1->levelAndSkillPoints_4_;
-    arg0->strengthAgilityAndResilience_8_ = arg1->strengthAgilityAndResilience_8_;
-    arg0->deftnessCharmAndMagicalMending_c_ = arg1->deftnessCharmAndMagicalMending_c_;
-    arg0->magicalMightMaxHPAndMaxMP_10_ = arg1->magicalMightMaxHPAndMaxMP_10_;
+// USA: CopyLevelEntry_020823e4
+extern "C" ARM void CopyLevelEntry_020823e4(struct Struct_02082064_2 *destination, struct Struct_02082064_2 *source) {
+    destination->requiredExperience_0_ = source->requiredExperience_0_;
+    destination->levelAndSkillPoints_4_ = source->levelAndSkillPoints_4_;
+    destination->strengthAgilityAndResilience_8_ = source->strengthAgilityAndResilience_8_;
+    destination->deftnessCharmAndMagicalMending_c_ = source->deftnessCharmAndMagicalMending_c_;
+    destination->magicalMightMaxHPAndMaxMP_10_ = source->magicalMightMaxHPAndMaxMP_10_;
 }
 
 struct Struct_0201c1c8;

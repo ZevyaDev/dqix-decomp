@@ -16,7 +16,7 @@ extern "C" int GetOBJCharBoundaryShift_0209378c(int);
 extern "C" unsigned int GetOBJVRAMSize_020937f0(int);
 extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" Struct_02094654_2* GetScreenOAMBuffer_02093704(int);
-extern "C" void func_020946f8(Struct_02094654_2*, int, int, int, int, int, int, int, int, int, int, int);
+extern "C" void WriteOAMEntry_020946f8(Struct_02094654_2*, int, int, int, int, int, int, int, int, int, int, int);
 
 // USA: DrawWirelessSignalIcon_02094654
 extern "C" ARM void DrawWirelessSignalIcon_02094654(Struct_02094654* noticeQueue) {
@@ -28,6 +28,6 @@ extern "C" ARM void DrawWirelessSignalIcon_02094654(Struct_02094654* noticeQueue
         int signalStrength = GetWirelessSignalStrength_020d4ac8();
         Struct_02094654_2* oamEntry = GetScreenOAMBuffer_02093704(noticeQueue->isSubScreen_3c8_7_);
         tileIndex += signalStrength * tilesPerFrame;
-        func_020946f8(oamEntry, 0, 0, 0, 0, 0, 0, 0x40000000, 0, tileIndex, 15, 0);
+        WriteOAMEntry_020946f8(oamEntry, 0, 0, 0, 0, 0, 0, 0x40000000, 0, tileIndex, 15, 0);
     }
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov001_02158828;
-extern "C" void func_ov001_02158828(struct Struct_ov001_02158828* arg0);
+extern "C" void ClearCameraCommand_ov001_02158828(struct Struct_ov001_02158828* command);
 
 struct Struct_ov001_02158e8c {
     char unknown_0_[0x30];
@@ -18,16 +18,16 @@ extern "C" ARM void* FinishCameraCommandAndGetNext_ov001_02158e8c(struct Struct_
     switch (listIndex) {
         case 0:
             if (cameraCommandPlayer->pViewLoopCommand_30_ == 0) {
-                func_ov001_02158828(command);
+                ClearCameraCommand_ov001_02158828(command);
             }
             break;
         case 1:
             if (cameraCommandPlayer->pOrbitLoopCommand_34_ == 0) {
-                func_ov001_02158828(command);
+                ClearCameraCommand_ov001_02158828(command);
             }
             break;
         case 2:
-            func_ov001_02158828(command);
+            ClearCameraCommand_ov001_02158828(command);
             break;
         default:
             break;

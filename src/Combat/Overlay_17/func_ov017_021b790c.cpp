@@ -90,7 +90,7 @@ struct Struct_ov017_021b790c_2 {
 
 struct Struct_ov017_021b790c_3 {
     char unknown_0_[0xfc0];
-    int unknown_fc0_;
+    int isRecordShareFailed_fc0_;
 };
 
 struct Struct_ov017_021b790c_4 {
@@ -211,9 +211,9 @@ extern "C" void UpdateZone_02015438(void* zone);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
 extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c* effectManager);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_020a27cc(Struct_020a27cc* arg0);
+extern "C" void SetFarFollowCameraView_020a27cc(Struct_020a27cc* camera);
 extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800* camera);
-extern "C" void func_020a2830(void* arg0);
+extern "C" void SetOceanFollowCameraView_020a2830(void* camera);
 void SetMainBrightness(GameResources* res, int level, int b);
 extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 extern "C" void TearDownBattle_ov017_021b6f9c(Struct_ov017_021b790c_4* battleManager);
@@ -243,7 +243,7 @@ extern "C" void SendBattlePresenceQueryOrReply_ov017_021cbf18(unsigned char isRe
 extern "C" void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b790c_4* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(void* gameResources);
 extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup, int partyMemberIndex);
-extern "C" void func_02039758(void* arg0, int arg1);
+extern "C" void SetEncounterBlockState_02039758(void* partyMember, int encounterBlockState);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
@@ -393,13 +393,13 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         int followCamera = GetFollowCamera_020100f8((char*)gameState);
         switch ((*(Struct_ov017_021b790c_7**)(zone + 8))->cameraPreset_c_5_) {
         case 0:
-            func_020a27cc((Struct_020a27cc*)followCamera);
+            SetFarFollowCameraView_020a27cc((Struct_020a27cc*)followCamera);
             break;
         case 1:
             SetDefaultFollowCameraView_020a2800((Struct_020a2800*)followCamera);
             break;
         case 2:
-            func_020a2830((void*)followCamera);
+            SetOceanFollowCameraView_020a2830((void*)followCamera);
             break;
         default:
             SetDefaultFollowCameraView_020a2800((Struct_020a2800*)followCamera);
@@ -477,7 +477,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             SendBattlePresenceQueryOrReply_ov017_021cbf18(0, battleManager->battleId_24_);
             battleManager->unknown_6c7_ = 1;
             battleManager->unknown_6c8_ = 0;
-        } else if (battleManager->unknown_6c7_ != 0 && wireless->unknown_fc0_ == 0) {
+        } else if (battleManager->unknown_6c7_ != 0 && wireless->isRecordShareFailed_fc0_ == 0) {
             battleManager->unknown_6c8_ += gameState->GetEffectiveDeltaTime();
             if (battleManager->unknown_6c8_ > 3000) {
                 if (battleManager->unknown_6c7_ == 1) {
@@ -494,14 +494,14 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         }
         if (*(unsigned char*)(gameResources + 0x4000 + SCENE_EVENT_FLAG_021b790c) != 0) {
             CancelBattleJoin_ov017_021b86f8(battleManager, battleManager->battleId_24_, 0, 0);
-            func_02039758(object, 0);
+            SetEncounterBlockState_02039758(object, 0);
             TearDownBattle_ov017_021b6f9c(battleManager);
             battleManager->isFinished_1_ = 1;
         }
     } else if (state == 3) {
         if (messageWindow->unknown_998_ == 0) return;
         EnablePlayerControl_020397c0(object);
-        func_02039758(object, 0);
+        SetEncounterBlockState_02039758(object, 0);
         TearDownBattle_ov017_021b6f9c(battleManager);
         battleManager->isFinished_1_ = 1;
     } else if (state == 1) {

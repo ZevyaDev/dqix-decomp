@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define data_ov026_021de802 data_ov026_021ded1e
-#define func_ov000_02171ffc func_ov000_02173834
 #endif
 #include <globaldefs.h>
 #include "Graphics/SPRSprite.h"
@@ -107,7 +106,7 @@ int func_ov000_0217fd60(void* arg0, int arg1);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyGroupCombatantIndices_ov000_02153e78(Struct_ov000_02161e30* battle, short* indices, int maxCount, int groupIndex, int filterFlags);
-int func_ov000_02171ffc(Struct_ov026_021d8ba0_6* arg0);
+int GetPanelCommandTargetScope_ov000_02171ffc(Struct_ov026_021d8ba0_6* panel);
 double ComputeSine_02009424(double angle);
 void __clear(void* arg0, int arg1);
 }
@@ -201,7 +200,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
         if (targetIndex < 0) continue;
         targetGroupIndex = GetEnemyTargetGroupIndex_ov000_021761c8(battleScene->unknown_3760_, targetIndex);
         targetIndex = GetEnemyTargetCombatantIndex_ov000_021761ec(battleScene->unknown_3760_, targetIndex);
-        switch (func_ov000_02171ffc(panel)) {
+        switch (GetPanelCommandTargetScope_ov000_02171ffc(panel)) {
         case 3:
             targetCounts[i] = enemyCount;
             if (memberIndex != battleScene->selectedMemberIndex_38dc_) {
@@ -282,7 +281,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
         if (cursorTargetIndex < 0) continue;
         cursorGroupIndex = GetEnemyTargetGroupIndex_ov000_021761c8(battleScene->unknown_3760_, cursorTargetIndex);
         cursorTargetIndex = GetEnemyTargetCombatantIndex_ov000_021761ec(battleScene->unknown_3760_, cursorTargetIndex);
-        targetScope = func_ov000_02171ffc(cursorPanel);
+        targetScope = GetPanelCommandTargetScope_ov000_02171ffc(cursorPanel);
         Struct_ov026_021de802 targetIndices;
         targetIndices = gInitialCursorTargetCombatantIndices_ov026_021de822;
         targetCount = 0;

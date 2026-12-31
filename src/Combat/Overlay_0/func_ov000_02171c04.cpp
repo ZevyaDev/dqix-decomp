@@ -38,45 +38,45 @@ extern "C" {
     void SetPanelItem_ov000_02171b68(Struct_ov000_02171c04_3*, int, Struct_ov000_02171c04*);
 }
 
-// USA: func_ov000_02171c04
-extern "C" ARM void func_ov000_02171c04(Struct_ov000_02171c04_3* arg0)
+// USA: RefreshPanelEquippedItems_ov000_02171c04
+extern "C" ARM void RefreshPanelEquippedItems_ov000_02171c04(Struct_ov000_02171c04_3* panel)
 {
-    signed char var0 = arg0->memberIndex_4c_;
-    int var1 = var0 >= 0 && var0 <= 3;
-    if (var1) {
-        char* var2 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
-        if (var2 && func_02053c6c(var2)) {
-            arg0->itemCount_86_ = 0;
-            for (signed char var3 = 0; var3 < 16; ++var3) {
-                Struct_ov000_02171c04* var4 = arg0->items_3f0_[var3];
-                if (!var4)
+    signed char memberIndex = panel->memberIndex_4c_;
+    int isPartyMemberIndex = memberIndex >= 0 && memberIndex <= 3;
+    if (isPartyMemberIndex) {
+        char* partyMember = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+        if (partyMember && func_02053c6c(partyMember)) {
+            panel->itemCount_86_ = 0;
+            for (signed char i = 0; i < 16; ++i) {
+                Struct_ov000_02171c04* heldItem = panel->items_3f0_[i];
+                if (!heldItem)
                     break;
-                int var5 = var4->category_8_0_ <= 7;
-                if (var5)
+                int isHeldItemEquipment = heldItem->category_8_0_ <= 7;
+                if (isHeldItemEquipment)
                     break;
-                ++arg0->itemCount_86_;
+                ++panel->itemCount_86_;
             }
-            unsigned char var6 = (arg0->itemCount_86_ + 3) & ~3;
-            for (unsigned char var7 = var6; var7 < 16; ++var7)
-                arg0->items_3f0_[var7] = NULL;
-            unsigned char var8[8];
-            unsigned int var9 = sizeof(var8);
-            unsigned char* var10 = var8;
-            const unsigned char* var11 = data_ov000_02183380;
+            unsigned char itemIndex = (panel->itemCount_86_ + 3) & ~3;
+            for (unsigned char i = itemIndex; i < 16; ++i)
+                panel->items_3f0_[i] = NULL;
+            unsigned char equipmentOrder[8];
+            unsigned int bytesLeft = sizeof(equipmentOrder);
+            unsigned char* equipmentOrderEntry = equipmentOrder;
+            const unsigned char* sourceEntry = data_ov000_02183380;
             do {
-                unsigned char var12 = *var11;
-                *var10 = var12;
-                ++var11;
-                ++var10;
-            } while (--var9);
-            for (unsigned char var13 = 0; var13 < 8; ++var13) {
-                Struct_ov000_02171c04_2* var14 = *reinterpret_cast<Struct_ov000_02171c04_2**>(var2 + Enum_ov000_02171c04_336);
-                Struct_ov000_02171c04* var15 = &var14->equipment_194_[var8[var13]];
-                if (var15 && var15->itemId_18_ > 0) {
-                    int var16 = var15->category_8_0_ <= 7;
-                    if (var16) {
-                        SetPanelItem_ov000_02171b68(arg0, var6, var15);
-                        ++var6;
+                unsigned char equipmentSlot = *sourceEntry;
+                *equipmentOrderEntry = equipmentSlot;
+                ++sourceEntry;
+                ++equipmentOrderEntry;
+            } while (--bytesLeft);
+            for (unsigned char i = 0; i < 8; ++i) {
+                Struct_ov000_02171c04_2* memberData = *reinterpret_cast<Struct_ov000_02171c04_2**>(partyMember + Enum_ov000_02171c04_336);
+                Struct_ov000_02171c04* equippedItem = &memberData->equipment_194_[equipmentOrder[i]];
+                if (equippedItem && equippedItem->itemId_18_ > 0) {
+                    int isEquipment = equippedItem->category_8_0_ <= 7;
+                    if (isEquipment) {
+                        SetPanelItem_ov000_02171b68(panel, itemIndex, equippedItem);
+                        ++itemIndex;
                     }
                 }
             }

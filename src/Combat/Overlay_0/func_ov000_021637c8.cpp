@@ -10,8 +10,8 @@
 
 #include "std_library_functions.h"
 
-// USA: func_ov000_021637c8
-extern "C" ARM void func_ov000_021637c8(void* arg0) {
-    memset((char*)arg0 + REGION_OFFSET_0, -1, 4);
-    memset((char*)arg0 + REGION_OFFSET_1, 0, 4);
+// USA: ClearDelayedStartAnimations_ov000_021637c8
+extern "C" ARM void ClearDelayedStartAnimations_ov000_021637c8(void* battleScene) {
+    memset((char*)battleScene + REGION_OFFSET_0, -1, 4);
+    memset((char*)battleScene + REGION_OFFSET_1, 0, 4);
 }

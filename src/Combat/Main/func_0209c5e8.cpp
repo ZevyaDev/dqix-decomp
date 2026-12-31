@@ -22,7 +22,7 @@ struct MusicManager_0209c5e8 {
 struct MusicManager_02109bf4_4;
 struct MusicManager_0203aba8;
 
-extern "C" int func_0209c140();
+extern "C" int IsOwnPartyDead_0209c140();
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void StopSequence_0203ac10(void* manager, void* handle, int fadeDuration);
 extern "C" int PlaySequence_0203aba8(struct MusicManager_0203aba8* manager, void* sequenceIndex, void* handle);
@@ -30,7 +30,7 @@ extern "C" int PlaySequence_0203aba8(struct MusicManager_0203aba8* manager, void
 // USA: RestartMusic_0209c5e8
 extern "C" ARM void RestartMusic_0209c5e8(struct MusicManager_0209c5e8* manager) {
     if (manager->unknown_c8_.unknown_0_2_) return;
-    if (func_0209c140() != 0) {
+    if (IsOwnPartyDead_0209c140() != 0) {
         StopMusic_0209c678((struct MusicManager_02109bf4_4*)manager, 0);
         return;
     }

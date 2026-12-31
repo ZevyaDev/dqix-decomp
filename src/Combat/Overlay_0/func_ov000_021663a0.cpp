@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Resource/GameResources.h"
 
-extern "C" void func_ov000_0216733c(struct Struct_ov000_021663a0_2* arg0);
+extern "C" void AllocateEnemyPaletteSlots_ov000_0216733c(struct Struct_ov000_021663a0_2* battleScene);
 extern "C" void SpawnBattleEnemy_ov000_02166540(struct Struct_ov000_021663a0_2* battleScene, int combatantIndex, int monsterId, int groupIndex);
 extern "C" void func_0203232c(int* arg0, int arg1);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
@@ -10,7 +10,7 @@ extern "C" int IsCombatantImmobile_02048bd0(unsigned char* combatant);
 
 struct Struct_ov000_021663a0_3 {
     unsigned short monsterId_0_;
-    unsigned char unknown_2_[8];
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
@@ -34,7 +34,7 @@ struct Struct_ov000_021663a0_5 {
 
 struct Struct_ov000_021663a0 {
     char unknown_0_[0x2c];
-    int unknown_2c_;
+    int isJoiningLate_2c_;
 };
 
 struct Struct_ov000_021663a0_2 {
@@ -47,43 +47,43 @@ struct Struct_ov000_021663a0_2 {
     struct Struct_ov000_021663a0* pBattleSetup_2a0_;
 };
 
-// USA: func_ov000_021663a0
-extern "C" ARM void func_ov000_021663a0(struct Struct_ov000_021663a0_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: SpawnBattleEnemies_ov000_021663a0
+extern "C" ARM void SpawnBattleEnemies_ov000_021663a0(struct Struct_ov000_021663a0_2* battleScene) {
+    GameState* gameState = GameState::GetInstance();
     GetGameResources();
-    struct Struct_ov000_021663a0_4* var1 = &arg0->pBattle_29c_->encounter_81b0_;
-    int var2 = 0;
-    func_ov000_0216733c(arg0);
-    unsigned char var3[8];
-    int var4[8];
-    if (arg0->pBattleSetup_2a0_->unknown_2c_ != 0) {
-        unsigned char* var5 = var3;
-        for (int var6 = 0; var6 < 8; var6++) {
-            *var5 = arg0->pBattle_29c_->enemyLineup_8de0_[var6];
-            var5++;
+    struct Struct_ov000_021663a0_4* encounter = &battleScene->pBattle_29c_->encounter_81b0_;
+    int enemyCount = 0;
+    AllocateEnemyPaletteSlots_ov000_0216733c(battleScene);
+    unsigned char savedEnemyLineup[8];
+    int enemyIndices[8];
+    if (battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ != 0) {
+        unsigned char* savedLineupEntry = savedEnemyLineup;
+        for (int i = 0; i < 8; i++) {
+            *savedLineupEntry = battleScene->pBattle_29c_->enemyLineup_8de0_[i];
+            savedLineupEntry++;
         }
     }
-    for (int var7 = 0; var7 < var1->enemyGroupCount_1_4_; var7++) {
-        struct Struct_ov000_021663a0_3* var8 = &var1->enemyGroups_4_[var7];
-        for (int var9 = 0; var9 < var8->enemyCount_a_0_; var9++) {
-            int var10 = var8->unknown_2_[var9] + 0xc0;
-            SpawnBattleEnemy_ov000_02166540(arg0, var10, var8->monsterId_0_, var7);
-            var4[var2++] = var10;
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        struct Struct_ov000_021663a0_3* enemyGroup = &encounter->enemyGroups_4_[i];
+        for (int j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+            int combatantIndex = enemyGroup->enemySlots_2_[j] + 0xc0;
+            SpawnBattleEnemy_ov000_02166540(battleScene, combatantIndex, enemyGroup->monsterId_0_, i);
+            enemyIndices[enemyCount++] = combatantIndex;
         }
     }
-    if (arg0->pBattleSetup_2a0_->unknown_2c_ != 0) {
-        unsigned char* var11 = var3;
-        for (int var12 = 0; var12 < 8; var12++) {
-            arg0->pBattle_29c_->enemyLineup_8de0_[var12] = *var11;
-            var11++;
+    if (battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ != 0) {
+        unsigned char* savedLineupEntry = savedEnemyLineup;
+        for (int i = 0; i < 8; i++) {
+            battleScene->pBattle_29c_->enemyLineup_8de0_[i] = *savedLineupEntry;
+            savedLineupEntry++;
         }
     }
-    func_0203232c(var4, var2);
-    for (int var13 = 0; var13 < var2; var13++) {
-        GameObject* var14 = GetEnemyByIndex_0200fea4(var0, var4[var13]);
-        if (var14 != 0 && arg0->pBattleSetup_2a0_->unknown_2c_ == 0 && !IsCombatantImmobile_02048bd0((unsigned char*)var14)) {
-            var14->obj3D_.SetInheritedAlpha(0);
-            ((unsigned char*)var14)[0x183] = 0x10 / var2 * var13 + 5;
+    func_0203232c(enemyIndices, enemyCount);
+    for (int i = 0; i < enemyCount; i++) {
+        GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, enemyIndices[i]);
+        if (enemy != 0 && battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0 && !IsCombatantImmobile_02048bd0((unsigned char*)enemy)) {
+            enemy->obj3D_.SetInheritedAlpha(0);
+            ((unsigned char*)enemy)[0x183] = 0x10 / enemyCount * i + 5;
         }
     }
 }

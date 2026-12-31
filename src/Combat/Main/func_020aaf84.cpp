@@ -101,7 +101,7 @@ extern "C" int func_020a95a4(void*, void*, unsigned char*);
 extern "C" int LoadStoryData_020a9a50(void*, void*, int);
 extern "C" void RestoreQuestersRest_020a9b2c(void*);
 extern "C" void RestoreTreasureMaps_020a9c14(void*);
-extern "C" void func_020a9e30(void*);
+extern "C" void RestoreQuickSaveGrottoProgress_020a9e30(void*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" int ReadSaveHeader_020a94f8(Struct_020a94f8_2*, int);
 extern "C" void* func_020d6c00();
@@ -112,7 +112,7 @@ extern "C" Struct_020aaf84_5* GetQuestManager_02094d6c();
 extern "C" void* GetPartyMemberDataByIndex_020108d8(char*, int);
 extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
 extern "C" void RestoreDQVCNews_020a9ba4(void*);
-extern "C" void func_020a9d78(void*);
+extern "C" void RestoreQuickSaveZoneEntry_020a9d78(void*);
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" void func_020865ec(char*);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
@@ -189,8 +189,8 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_6*)GameState::GetInstance())->unknown_543c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
-        func_020a9d78(body->zoneEntry_695c_);
-        func_020a9e30(&body->unknown_6d4c_);
+        RestoreQuickSaveZoneEntry_020a9d78(body->zoneEntry_695c_);
+        RestoreQuickSaveGrottoProgress_020a9e30(&body->unknown_6d4c_);
     } else {
         heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());
@@ -278,8 +278,8 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
-        func_020a9d78(body->zoneEntry_695c_);
-        func_020a9e30(&body->unknown_6d4c_);
+        RestoreQuickSaveZoneEntry_020a9d78(body->zoneEntry_695c_);
+        RestoreQuickSaveGrottoProgress_020a9e30(&body->unknown_6d4c_);
     } else if (isGuestSave) {
         heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());

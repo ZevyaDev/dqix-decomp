@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02089144
-extern "C" ARM void func_02089144(unsigned char* arg0) {
-    ((int*)arg0)[6] &= ~0x400;
-    arg0[0x79] = 0;
-    arg0[0x9c] = 0;
+// USA: ClearRoughNTumble_02089144
+extern "C" ARM void ClearRoughNTumble_02089144(unsigned char* stats) {
+    ((int*)stats)[6] &= ~0x400;
+    stats[0x79] = 0;
+    stats[0x9c] = 0;
 }

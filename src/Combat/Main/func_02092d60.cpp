@@ -13,7 +13,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" void* func_ov000_021677d8(void* arg0, int arg1);
+extern "C" void* GetMemberFieldPosition_ov000_021677d8(void* battleScene, int memberObjectIndex);
 
 extern "C" void* GetZone3D_02012fe4(void);
 
@@ -47,7 +47,7 @@ extern "C" ARM void SendCallToArmsState_02092d60(struct Struct_02092d60_3* callT
         if (queueHeadType == 0xa) {
             void* battleScene = GetBattleScene_ov000_02160130();
             if (battleScene != 0) {
-                void* fieldPosition = func_ov000_021677d8(battleScene, currentLeader->obj3D_.unknown_4_);
+                void* fieldPosition = GetMemberFieldPosition_ov000_021677d8(battleScene, currentLeader->obj3D_.unknown_4_);
                 if (fieldPosition != 0) {
                     *(Vector3i*)&callerPosition.x_0_ = *(Vector3i const*)((int*)fieldPosition);
                 }

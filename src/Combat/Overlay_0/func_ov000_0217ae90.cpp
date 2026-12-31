@@ -49,7 +49,7 @@ extern "C" {
 void GetZone3D_02012fe4();
 void* GetListedEnemyCount_ov000_02174504(Struct_ov000_0217ab8c_2*);
 int func_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
-void UpdatePanelUsableAbilities_ov000_0217c32c(void*);void func_ov000_02171c04(void*);
+void UpdatePanelUsableAbilities_ov000_0217c32c(void*);void RefreshPanelEquippedItems_ov000_02171c04(void*);
 }
 
 // USA: UpdatePanelCommandMenu_ov000_0217ae90
@@ -113,7 +113,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
         case 4:
             panel->cursorMarkRebuildWindowId_43d_=panel->commandState_8_.windowStack_8_[panel->commandState_8_.windowStackTop_10_];
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760,1,0);
-            func_ov000_02171c04(panel);
+            RefreshPanelEquippedItems_ov000_02171c04(panel);
             if(panel->itemCount_86_){
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=17;commandState->itemIndex_1a_=0;
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];

@@ -38,7 +38,7 @@ extern "C" void SetMotionIfDifferent_02033b68(Struct_02033b68*, int);
 struct Struct_02048f64_3;
 extern "C" void ResetCombatantSidestep_02049520(Struct_02048f64_3*);
 struct Struct_02048f64;
-extern "C" void func_02049a74(Struct_02048f64*);
+extern "C" void StartCombatantSidestep_02049a74(Struct_02048f64*);
 struct Combatant_02048c90;
 extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
@@ -144,7 +144,7 @@ extern "C" ARM void MoveCombatantAlongPath_02048f64(Struct_02048e2c* combatant) 
         newPosition = pathPoints[lastCellIndex];
         if (IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant) && (combatant->pBattleState_13c_->flags_20_ & 0x40)) {
             ResetCombatantSidestep_02049520((Struct_02048f64_3*)combatant);
-            func_02049a74((Struct_02048f64*)combatant);
+            StartCombatantSidestep_02049a74((Struct_02048f64*)combatant);
         }
         ClearCombatantPath_02048c90((Combatant_02048c90*)combatant);
         ((Object3D*)combatant)->SetAnimationPlaybackSpeed(0x1000, 500);

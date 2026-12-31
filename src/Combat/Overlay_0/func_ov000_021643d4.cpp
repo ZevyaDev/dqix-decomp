@@ -219,7 +219,7 @@ extern "C" void func_ov017_0219dffc(void*, int);
 struct Struct_02053da0;
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void func_ov000_02161300(Struct_ov000_021643d4_7* arg0, int arg1);
-extern "C" void func_02039894(unsigned char*);
+extern "C" void PausePartyMemberFollowing_02039894(unsigned char*);
 extern "C" int IsLocalWirelessGuest_0202c540(int wireless);
 extern "C" void SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 extern "C" void SendDayTimer_ov017_021cdaa0();
@@ -305,7 +305,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
                 int radius = ((Object3D*)object)->GetRadius();
                 int averageRadius = (radius + ((Object3D*)monster)->GetRadius()) / 2;
                 Vector3fixMultiplyScalar(&direction, distance - (averageRadius + 0x1000), &movement);
-                position = func_02019210(zone, &position, &movement, ((Object3D*)object)->GetRadius() / 2);
+                position = GetMoveEndStoppedByWalls_02019210(zone, &position, &movement, ((Object3D*)object)->GetRadius() / 2);
                 position.y = GetGroundHeight_02018fbc(zone, &position);
                 object->position_44_ = position;
             }
@@ -414,7 +414,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         partyMember->battleStartZoneId_15c_ = ((Object3D*)partyMember)->GetField06();
         SetBattleCommand_02053da0((char*)partyMember, (Struct_02053da0*)&battleScene->battleCommands_5728_[i]);
         func_ov000_02161300(battleScene, i);
-        func_02039894((unsigned char*)partyMember);
+        PausePartyMemberFollowing_02039894((unsigned char*)partyMember);
         if (partyMember->unknown_0_ & 0x1000) {
             SetPartyMemberFieldAbsence_02053ec8(partyMember, 1);
         }

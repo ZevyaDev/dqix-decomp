@@ -19,7 +19,7 @@ extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup,
 extern "C" void SendBattleAbort_ov017_021c8b78(unsigned short battleId);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov000_0215f03c(struct Struct_02000c9c_33* arg0);
-extern "C" void func_ov000_021663a0(struct Struct_ov000_021640dc_4* arg0);
+extern "C" void SpawnBattleEnemies_ov000_021663a0(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void SetUpCombatants_ov000_02164d74(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void func_ov000_021674f4(unsigned char* arg0, int arg1);
 extern "C" unsigned char* func_0208a9b4(void);
@@ -116,7 +116,7 @@ extern "C" ARM void FinishBattleSetup_ov000_021640dc(struct Struct_ov000_021640d
     if (battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ != GetProtagonistObjectIndex_020100a8(gameState)) {
         func_ov000_0215f03c(battleScene->pBattle_29c_);
     }
-    func_ov000_021663a0(battleScene);
+    SpawnBattleEnemies_ov000_021663a0(battleScene);
     SetUpCombatants_ov000_02164d74(battleScene);
     battleScene->pBattleSetup_2a0_->isLateJoinPending_30_ = 0;
     func_ov000_021674f4((unsigned char*)battleScene, battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0);

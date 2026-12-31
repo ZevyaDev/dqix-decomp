@@ -179,7 +179,7 @@ struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" int TintPartyMemberPalettes_ov017_0218fcf8(int gameResources, int memberIndex, int color);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
-extern "C" void func_02039758(void* arg0, int arg1);
+extern "C" void SetEncounterBlockState_02039758(void* partyMember, int encounterBlockState);
 
 struct LocalWireless_0202b2f0;
 struct LocalWireless_0202c1a4;
@@ -216,8 +216,8 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderIndex, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
 
 extern "C" void* GetJoinLock_020e3580(void);
-extern "C" int func_020e37e8(unsigned char* arg0);
-extern "C" void func_020e3798(unsigned char* arg0);
+extern "C" int IsJoinLockGranted_020e37e8(unsigned char* joinLock);
+extern "C" void ReleaseOwnJoinLock_020e3798(unsigned char* joinLock);
 
 extern "C" void func_ov017_021c8c04(int, int, int);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
@@ -392,7 +392,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                 TintPartyMemberPalettes_ov017_0218fcf8(gameResources, i, 0);
                 ResetFollowTrail_02039d24((unsigned char*)partyMember);
                 ResumePartyMemberFollowing_020398a4((unsigned char*)partyMember);
-                func_02039758(partyMember, 0);
+                SetEncounterBlockState_02039758(partyMember, 0);
 
                 if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
                     int protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
@@ -666,8 +666,8 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         unsigned char* var67 = (unsigned char*)GetJoinLock_020e3580();
-        if (func_020e37e8(var67)) {
-            func_020e3798(var67);
+        if (IsJoinLockGranted_020e37e8(var67)) {
+            ReleaseOwnJoinLock_020e3798(var67);
         }
     }
 

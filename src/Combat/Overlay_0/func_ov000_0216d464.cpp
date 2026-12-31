@@ -14,7 +14,7 @@ int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8* camera, int yaw);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" void SetCameraDistance_0202e71c(struct Camera_0202e71c* camera, int distance);
-extern "C" void func_ov000_0216f2b8(void* arg0);
+extern "C" void LimitBattleCameraEye_ov000_0216f2b8(void* camera);
 
 struct Struct_ov000_0216d464 {
     unsigned char unknown_0_[0x238];
@@ -45,6 +45,6 @@ extern "C" ARM void UpdateBattleCamera_ov000_0216d464(struct Struct_ov000_0216d4
         }
         SetCameraDistance_0202e71c((struct Camera_0202e71c*)camera, newDistance);
     }
-    func_ov000_0216f2b8(camera);
+    LimitBattleCameraEye_ov000_0216f2b8(camera);
     FadeCombatantsNearCamera_ov000_0216f3d4(camera);
 }

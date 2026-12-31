@@ -7,14 +7,14 @@ struct Struct_02098e70 {
     char unknown_d_[0xe8 - 0x10];
 };
 
-// USA: func_02098e70
-extern "C" ARM int func_02098e70(struct Struct_02098e70* arg0) {
-    int var0 = 0;
-    int var1;
-    for (var1 = 0; var1 < 30; var1++) {
-        if (arg0[var1].suiteNumber_c_4_ == 9) {
-            var0++;
+// USA: CountFirstRoyalSuiteGuests_02098e70
+extern "C" ARM int CountFirstRoyalSuiteGuests_02098e70(struct Struct_02098e70* questersRest) {
+    int guestCount = 0;
+    int i;
+    for (i = 0; i < 30; i++) {
+        if (questersRest[i].suiteNumber_c_4_ == 9) {
+            guestCount++;
         }
     }
-    return var0;
+    return guestCount;
 }

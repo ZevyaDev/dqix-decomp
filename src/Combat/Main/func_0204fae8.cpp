@@ -10,7 +10,7 @@ struct Struct_0204fae8 {
     unsigned char unknown_ac_[0xc5 - 0xac];
     unsigned char flags_c5_;
 };
-extern "C" void func_0204e038(Struct_0204fae8*, char*, int, int, int, int, int, int);
+extern "C" void DrawTextWindowGlyphBitmap_0204e038(Struct_0204fae8*, char*, int, int, int, int, int, int);
 extern char data_020f0303[];
 extern char gRightArrowText_020f0306[];
 // USA: DrawTextWindowPageArrows_0204fae8
@@ -25,8 +25,8 @@ extern "C" ARM void DrawTextWindowPageArrows_0204fae8(Struct_0204fae8* textWindo
     x += 4;
     x -= framelessOffset;
     char* arrowGlyph = FindGlyphForFontSize_02042a50(8, data_020f0303);
-    if (arrowGlyph) func_0204e038(textWindow, arrowGlyph, x, y, 8, 8, 0xf0, 0xf);
+    if (arrowGlyph) DrawTextWindowGlyphBitmap_0204e038(textWindow, arrowGlyph, x, y, 8, 8, 0xf0, 0xf);
     x = (short)((short)(textWindow->width_a8_ << 3) - 10) + framelessOffset;
     arrowGlyph = FindGlyphForFontSize_02042a50(8, gRightArrowText_020f0306);
-    if (arrowGlyph) func_0204e038(textWindow, arrowGlyph, (short)(x - 1), y, 8, 8, 0xf0, 0xf);
+    if (arrowGlyph) DrawTextWindowGlyphBitmap_0204e038(textWindow, arrowGlyph, (short)(x - 1), y, 8, 8, 0xf0, 0xf);
 }

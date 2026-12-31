@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov001_021570b4(void* arg0);
+extern "C" int AdvanceEventMotionPathByDistance_ov001_021570b4(void* pathToAdvance);
 
 struct Struct_ov001_02157570_2 {
 	unsigned char unknown_0_[0x38c];
@@ -21,10 +21,10 @@ extern "C" ARM void UpdateEventCameraMotion_ov001_02157890(char* cameraMotion, s
 	if (*(int*)(cameraMotion + 0x8c0) != 0) {
 		int isOrbitPathFinished = 0;
 		int isTargetPathFinished = 0;
-		if (func_ov001_021570b4(cameraMotion + 0x188) != 0) {
+		if (AdvanceEventMotionPathByDistance_ov001_021570b4(cameraMotion + 0x188) != 0) {
 			isOrbitPathFinished = 1;
 		}
-		if (func_ov001_021570b4(cameraMotion + 0x524) != 0) {
+		if (AdvanceEventMotionPathByDistance_ov001_021570b4(cameraMotion + 0x524) != 0) {
 			isTargetPathFinished = 1;
 		}
 		if (isOrbitPathFinished != 0 && isTargetPathFinished != 0) {

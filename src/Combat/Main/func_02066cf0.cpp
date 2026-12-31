@@ -94,7 +94,7 @@ extern "C" int func_02067ea0(Struct_02066cf0_3* arg0, int arg1, int arg2, unsign
 extern "C" void func_02066934(Struct_02066cf0_3* arg0, int arg1, Struct_02066cf0_2* arg2, short arg3, short arg4, int arg5);
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, Struct_02066cf0_2* arg3, short arg4, short arg5, int arg6);
 extern "C" void DrawGlyphQuad_020417b0(Struct_02066cf0_2* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
-extern "C" void func_0204459c(void* arg0, int arg1);
+extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
 extern "C" void func_020653e4(int arg0, int arg1);
 extern int gMessageGlyphPaletteAddress_021077fc;
 
@@ -292,7 +292,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         var2 += window->unknown_1730_;
     }
 
-    func_0204459c(window, isTextWindowPass);
+    DrawNextPageMarker_0204459c(window, isTextWindowPass);
     window->unknown_c_ = var18;
 
     if (!window->unknown_17ff_0_) return;
@@ -395,7 +395,7 @@ extern "C" void func_020675fc(void* arg0);
 extern "C" void DrawMessageGlyph_020654b8(void* window, int textWindow, void* glyphSlot, short x, short y, int textColor);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
-extern "C" void func_0204459c(void* arg0, int arg1);
+extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
 extern "C" void func_020653e4(int arg0, int arg1);
 
 extern short data_020e7e54[];
@@ -651,7 +651,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         }
     }
 
-    func_0204459c(window, isTextWindowPass);
+    DrawNextPageMarker_0204459c(window, isTextWindowPass);
     window->drawnCodeCount_40_ = typingPosition;
 
     if (!window->unknown_19ce_) return;

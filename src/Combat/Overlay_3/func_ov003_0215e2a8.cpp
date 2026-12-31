@@ -27,7 +27,7 @@ extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 extern "C" int GetMessageWindow_020421a0(void);
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 
 struct SpriteList_0205a330;
 
@@ -64,7 +64,7 @@ extern "C" ARM void DrawInnMenuCursorSprite_ov003_0215e2a8(char* inn) {
     if (spriteList == NULL) return;
 
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
         *(unsigned char*)((char*)sprite + 0x15) |= 8;
     }
@@ -72,7 +72,7 @@ extern "C" ARM void DrawInnMenuCursorSprite_ov003_0215e2a8(char* inn) {
     int tickCount = (int)gameState->GetTickCount();
     ((OBJSpriteSet::List*)((SpriteList_0205a330*)spriteList))->UpdateAll(tickCount);
 
-    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
         *(short*)((char*)sprite + 0x4) = x;
         *(short*)((char*)sprite + 0x6) = y;

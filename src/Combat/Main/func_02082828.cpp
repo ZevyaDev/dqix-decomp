@@ -84,7 +84,7 @@ struct PartyMemberData_02082828_4 {
     unsigned short unknown_962_;
 };
 extern "C" void InitModifiableCombatStats_020891cc(void*);
-extern "C" void func_02082cdc(Struct_02082cdc*);
+extern "C" void ClearSeedBonus_02082cdc(Struct_02082cdc*);
 extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 extern "C" void CopyAttributeSusceptibilities_02082d38(Struct_02082828*, Struct_02082828*);
 extern "C" void InitPartyMemberEquipmentItems_02083508(Struct_02082828_2*);
@@ -123,7 +123,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->levelStats_91c_[2].unknown_1_2_ = 1;
     memset(memberData->unknown_934_, 100, 22);
     InitModifiableCombatStats_020891cc(memberData->unknown_94_);
-    for (int i = 0; i < 13; i++) func_02082cdc(&memberData->seedBonuses_850_[i]);
+    for (int i = 0; i < 13; i++) ClearSeedBonus_02082cdc(&memberData->seedBonuses_850_[i]);
     InitAppearance_020827c4(&memberData->appearance_488_);
     memset(memberData->unknown_4a4_, -1, 192);
     memberData->levelStats_91c_[0].unknown_0_0_ = 0;

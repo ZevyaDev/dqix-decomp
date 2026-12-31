@@ -129,8 +129,8 @@ extern "C" void func_02012de4(AllocatorUnion*);
 extern "C" void UpdateInput_02012efc();
 extern "C" void StopAllSoundSlots_020bc028(int);
 extern "C" void UpdateViewerMenuPage_ov015_02190e88(void*);
-extern "C" void func_ov015_02191294(void*);
-extern "C" void func_ov015_02191668(void*);
+extern "C" void UpdateViewerMotionMenu_ov015_02191294(void*);
+extern "C" void UpdateViewerOptionMenu_ov015_02191668(void*);
 extern "C" void func_ov015_02190d7c(void*);
 extern "C" void DrawCharaViewer_ov015_021901c8(void*);
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
@@ -318,10 +318,10 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
             UpdateViewerMenuPage_ov015_02190e88(scene);
             break;
         case 1:
-            func_ov015_02191294(scene);
+            UpdateViewerMotionMenu_ov015_02191294(scene);
             break;
         case 2:
-            func_ov015_02191668(scene);
+            UpdateViewerOptionMenu_ov015_02191668(scene);
             break;
         }
         func_ov015_02190d7c(scene);

@@ -3,7 +3,7 @@
 
 extern "C" int ApplySeed_02084a64(unsigned char* memberData, int actionId);
 extern "C" void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
-extern "C" void func_02089494(char* arg0, char* arg1, char* arg2);
+extern "C" void RefreshPartyMemberCombatStats_02089494(char* currentStats, char* status, char* baseStats);
 void ApplyCombatantBuffs(int world, int id);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -49,7 +49,7 @@ extern "C" ARM void* func_ov024_021de54c(struct Struct_ov024_021de54c_4* arg0, i
 	if (ApplySeed_02084a64(var0->pPartyMemberData_150_, arg3->unknown_4_0_) > 0) {
 		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
 		CalculatePartyMemberStats_02083e28(var0->pPartyMemberData_150_, 0);
-		func_02089494(var0->pCurrentStats_138_, var0->pStatus_130_, var0->pBaseStats_134_);
+		RefreshPartyMemberCombatStats_02089494(var0->pCurrentStats_138_, var0->pStatus_130_, var0->pBaseStats_134_);
 		ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
 		arg0->unknown_14_++;
 	} else {

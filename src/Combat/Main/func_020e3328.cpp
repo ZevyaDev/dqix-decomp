@@ -9,11 +9,11 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void RequestWirelessLock_020e321c(void*, int, int);
 
-// USA: func_020e3328
-extern "C" ARM void func_020e3328(void* arg0, int arg1) {
-    void* var0 = func_0202ae18();
-    if (IsLocalWirelessOn_0202b7d8((int*)var0)) {
-        int var1 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)(var0));
-        RequestWirelessLock_020e321c(arg0, arg1, var1 & 0xff);
+// USA: RequestOwnWirelessLock_020e3328
+extern "C" ARM void RequestOwnWirelessLock_020e3328(void* lockTable, int lockId) {
+    void* wireless = func_0202ae18();
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        int protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)(wireless));
+        RequestWirelessLock_020e321c(lockTable, lockId, protagonistObjectIndex & 0xff);
     }
 }

@@ -6,18 +6,18 @@ struct Struct_020a99d0 { unsigned short unknown_0_[6]; };
 struct Struct_020a99d0_2 { unsigned char unknown_0_[102]; };
 
 struct Struct_020a99d0_3 {
-    struct Struct_020a99d0_4 unknown_0_;
+    struct Struct_020a99d0_4 storyRecords_0_;
     struct Struct_020a99d0_5 unknown_8c_;
     struct Struct_020a99d0 unknown_2c0_;
-    struct Struct_020a99d0_2 unknown_2cc_;
+    struct Struct_020a99d0_2 questStates_2cc_;
     unsigned char storyRecordIndex_332_;
 };
 
-// USA: func_020a99d0
-extern "C" ARM void func_020a99d0(struct Struct_020a99d0_3* arg0, struct Struct_020a99d0_3* arg1) {
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_8c_ = arg1->unknown_8c_;
-    arg0->unknown_2c0_ = arg1->unknown_2c0_;
-    arg0->unknown_2cc_ = arg1->unknown_2cc_;
-    arg0->storyRecordIndex_332_ = arg1->storyRecordIndex_332_;
+// USA: CopyFlagManager_020a99d0
+extern "C" ARM void CopyFlagManager_020a99d0(struct Struct_020a99d0_3* destination, struct Struct_020a99d0_3* source) {
+    destination->storyRecords_0_ = source->storyRecords_0_;
+    destination->unknown_8c_ = source->unknown_8c_;
+    destination->unknown_2c0_ = source->unknown_2c0_;
+    destination->questStates_2cc_ = source->questStates_2cc_;
+    destination->storyRecordIndex_332_ = source->storyRecordIndex_332_;
 }

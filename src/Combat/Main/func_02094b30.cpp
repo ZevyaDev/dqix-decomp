@@ -18,19 +18,19 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" ARM void RequestSingleFontLoad_02094b30(FontLoader_0208cb08* loader, int fontSetId, int isPackArchive) {
 #if defined(jpn)
     if (fontSetId < 0 || loader->requestedFontSetId_34_ >= 0 || loader->unknown_3c_ == fontSetId) return;
-    if (loader->unknown_40_ == fontSetId) {
+    if (loader->tailFontSetId_40_ == fontSetId) {
         int isLoaded = 1;
         char fontName[8] = {};
-        switch (loader->unknown_40_) {
+        switch (loader->tailFontSetId_40_) {
         case Enum_02094b30_5000:
             if (memcmp(fontName, loader->unknown_59_, func_020952f4(fontName)) != 0) {
                 isLoaded = 0;
             }
             break;
         case Enum_02094b30_1000: {
-            int variant = GetStoryChapter_0201079c((char*)GameState::GetInstance());
-            variant &= 0xff;
-            if (variant != loader->unknown_58_) {
+            int storyChapter = GetStoryChapter_0201079c((char*)GameState::GetInstance());
+            storyChapter &= 0xff;
+            if (storyChapter != loader->storyChapter_58_) {
                 isLoaded = 0;
             }
             break;
@@ -41,7 +41,7 @@ extern "C" ARM void RequestSingleFontLoad_02094b30(FontLoader_0208cb08* loader, 
     CancelFontLoad_02094ab0(loader);
     loader->requestedFontSetId_34_ = fontSetId;
     loader->loadState_56_ = 0;
-    loader->unknown_57_ = 0;
-    loader->unknown_61_ = isPackArchive;
+    loader->loadStep_57_ = 0;
+    loader->isPackArchive_61_ = isPackArchive;
 #endif
 }

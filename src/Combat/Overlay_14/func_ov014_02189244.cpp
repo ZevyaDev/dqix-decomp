@@ -3,7 +3,7 @@
 
 struct Struct_ov014_02188d48_4 { int unknown_0_; int unknown_4_; int unknown_8_; int pData_c_; int pStringData_10_; };
 
-extern "C" int func_ov014_0218934c(Struct_ov014_02188d48_4* arg0);
+extern "C" int GetMonsterHauntsDataSize_ov014_0218934c(Struct_ov014_02188d48_4* monsterHaunts);
 extern "C" void func_ov014_021891f0(Struct_ov014_02188d48_4* arg0, int arg1);
 
 // USA: OpenMonsterHauntsFile_ov014_02189244
@@ -12,7 +12,7 @@ extern "C" ARM int OpenMonsterHauntsFile_ov014_02189244(Struct_ov014_02188d48_4*
 	if (fileData == NULL) return 0;
 	memcpy(monsterHaunts, fileData, 0xc);
 	monsterHaunts->pData_c_ = (int)fileData + 0xc;
-	int dataSize = func_ov014_0218934c(monsterHaunts);
+	int dataSize = GetMonsterHauntsDataSize_ov014_0218934c(monsterHaunts);
 	monsterHaunts->pStringData_10_ = (int)fileData + (dataSize + 0xc);
 	if ((unsigned int)monsterHaunts->unknown_8_ >> 31) {
 		*outIsAlreadyOpen = 1;

@@ -10,37 +10,37 @@ extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberI
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 
-// USA: func_ov000_021756b8
-extern "C" ARM void func_ov000_021756b8(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetParty_02010828(var0);
-    unsigned char var2 = var1[0xf7c];
-    unsigned char var3;
-    for (var3 = 0; var3 < var2; var3++) {
-        signed char var4 = *((signed char*)var1 + var3 + 0xf00 + 0x78);
-        GameObject* var5 = var0->GetPartyMemberByIndex(var4);
-        if (var5 == 0) {
+// USA: ReopenPartyMemberPanelMenusUnderTactics_ov000_021756b8
+extern "C" ARM void ReopenPartyMemberPanelMenusUnderTactics_ov000_021756b8(void* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    unsigned char memberCount = party[0xf7c];
+    unsigned char i;
+    for (i = 0; i < memberCount; i++) {
+        signed char memberIndex = *((signed char*)party + i + 0xf00 + 0x78);
+        GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+        if (member == 0) {
             continue;
         }
-        int var6 = func_02053c6c((unsigned char*)var5);
+        int memberData = func_02053c6c((unsigned char*)member);
 #if defined(jpn)
         enum { Enum_ov000_021756b8_2380 = 0x8b4 };
 #else
         enum { Enum_ov000_021756b8_2380 = 0x94c };
 #endif
-        int var7 = *(int*)(var6 + Enum_ov000_021756b8_2380);
-        signed char var8 = (signed char)var7;
-        if (var8 == 5) {
+        int tacticWord = *(int*)(memberData + Enum_ov000_021756b8_2380);
+        signed char tactic = (signed char)tacticWord;
+        if (tactic == 5) {
             continue;
         }
-        void* var9 = FindPartyMemberPanel_ov000_02161318(arg0, var4);
-        if (var9 == 0) {
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+        if (panel == 0) {
             continue;
         }
-        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var9) == 0) {
-            signed char var10 = *((signed char*)var9 + 0x18);
-            unsigned char* var11 = (unsigned char*)var9 + var10;
-            var11[0x10] = 0xd;
+        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel) == 0) {
+            signed char windowStackTop = *((signed char*)panel + 0x18);
+            unsigned char* panelAtStackTop = (unsigned char*)panel + windowStackTop;
+            panelAtStackTop[0x10] = 0xd;
         }
     }
 }

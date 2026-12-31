@@ -43,7 +43,7 @@ extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void func_020416c0(struct Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(struct MessageWindow_02021b84* window, int x, int y, int width, int height);
 extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68*);
-extern "C" void func_02045824(struct Struct_02042c68_2*, int, int);
+extern "C" void SetMessageWaitTimer_02045824(struct Struct_02042c68_2*, int, int);
 extern "C" void InitMessageBGLayers_02044d0c(void);
 extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c*);
 extern "C" void func_0206831c(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
@@ -52,7 +52,7 @@ extern "C" void func_02068f40(struct MessageWindow_02021b84* arg0, const char* a
 extern "C" void func_02069234(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
 extern "C" void func_020695f4(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
 extern "C" void func_02069fec(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
-extern "C" void func_0206a974(struct Struct_0204500c_3*, const char*, int);
+extern "C" void LoadFirstMessagePage_0206a974(struct Struct_0204500c_3*, const char*, int);
 extern "C" unsigned char* GetCanvasWindowLayout_020e1b24(void*);
 extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
@@ -297,7 +297,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->waitIndex_19ac_ = 0;
         window->unknown_19ad_ = 0;
         window->pauseTicks_1960_ = 0;
-        func_02045824((struct Struct_02042c68_2*)window, 0, -1);
+        SetMessageWaitTimer_02045824((struct Struct_02042c68_2*)window, 0, -1);
         window->isShaking_19c0_ = 0;
         window->timerTicksLeft_195d_ = 0x1e;
         window->unknown_19c1_ = 0;
@@ -332,7 +332,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         func_02069234(window, var21, var22, window->unknown_19dc_);
         func_020695f4(window, var22, var21, window->unknown_19dc_);
         func_02069fec(window, var21, var22);
-        func_0206a974((struct Struct_0204500c_3*)window, var22, arg3);
+        LoadFirstMessagePage_0206a974((struct Struct_0204500c_3*)window, var22, arg3);
         SetMessageWindowRect_02042b98(window, 2, 0x74, 0xfc, 0x4a);
         window->unknown_1858_ = 2;
         window->unknown_185c_ = 0x7e;

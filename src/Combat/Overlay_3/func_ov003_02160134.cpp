@@ -37,7 +37,7 @@ extern "C" void func_ov003_0216039c(void* arg0);
 struct Struct_ov003_02160134;
 extern "C" void DrawMemberInfoPanel_ov003_02167548(struct Struct_ov003_02160134* memberInfoPanel);
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 struct SpriteList_0205a330;
 extern "C" void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
@@ -69,13 +69,13 @@ extern "C" ARM void DrawPattyPavoMenu_ov003_02160134(char* pattyMenu) {
     ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(1);
 
     spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
-    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    struct Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
     if (sprite != NULL) {
         *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }
 
     spriteList = *(struct SpriteList_0205a254**)(pattyMenu + Enum_ov003_02160134_908);
-    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
+    sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(1));
     if (sprite != NULL) {
         *(unsigned char*)((char*)sprite + 0x15) |= 8;
     }

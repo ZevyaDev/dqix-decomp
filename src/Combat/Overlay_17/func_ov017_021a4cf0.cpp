@@ -18,7 +18,7 @@ struct NPCManager_0203dce4_2;
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2* npcManager, int index);
 extern "C" int GetNPCData_02040528(int* npc);
 extern "C" int* GetQuestManager_02094d6c(void);
-extern "C" void func_02095924(int* arg0, int arg1);
+extern "C" void UpdateNPCQuestAvailability_02095924(int* questManager, int npcId);
 extern "C" void* func_0205ec34(void* arg0);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov017_021a4cf0(char* arg0) {
     }
     int* var5 = GetQuestManager_02094d6c();
     unsigned short var6 = *(unsigned short*)var3;
-    func_02095924(var5, var6 & 0xff);
+    UpdateNPCQuestAvailability_02095924(var5, var6 & 0xff);
     GameState* var7 = GameState::GetInstance();
     unsigned short var8 = *(unsigned short*)var3;
     *(int*)((char*)var7 + 0x5000 + Enum_ov017_021a4cf0_1828) = var8;

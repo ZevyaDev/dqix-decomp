@@ -9,7 +9,7 @@ struct Struct_ov027_021d9e9c_3
 {
     unsigned long unknown_0_;
     unsigned long unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pData_8_;
     unsigned long unknown_c_;
 };
 
@@ -17,7 +17,7 @@ struct Struct_ov027_021d9e9c_4
 {
     unsigned long unknown_0_;
     char unknown_4_[0xc];
-    char unknown_10_[4];
+    char signature_10_[4];
     unsigned long signatureLength_14_;
     void* pHandle_18_;
     char unknown_1c_[0x14];
@@ -36,9 +36,9 @@ struct Struct_ov027_021d9e9c_5
     unsigned long unknown_38_;
     unsigned long secondSize_3c_;
     char unknown_40_[0x20];
-    unsigned long unknown_60_;
+    unsigned long cardControl_60_;
     char unknown_64_[0x1c];
-    unsigned long unknown_80_;
+    unsigned long romSize_80_;
     char unknown_84_[0x160 - 0x84];
 };
 
@@ -49,9 +49,9 @@ static inline const Struct_ov027_021d9e9c_5* inline_ov027_021d9e9c()
 
 struct Struct_ov027_021d9e9c
 {
-    unsigned long unknown_0_;
-    unsigned long unknown_4_;
-    unsigned long unknown_8_;
+    unsigned long headerRomOffset_0_;
+    unsigned long romOffset_4_;
+    unsigned long secondRomOffset_8_;
     unsigned long unknown_c_;
 };
 
@@ -78,159 +78,159 @@ extern "C"
     void func_ov027_021da314(const Struct_ov027_021d9e9c_2* arg0, unsigned long arg1, unsigned long arg2, int arg3);
 }
 
-// USA: func_ov027_021d9e9c
-extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long arg2)
+// USA: LoadMultibootSegments_ov027_021d9e9c
+extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void* segmentBuffer, unsigned long bufferSize)
 {
-    int var0 = false;
-    if (arg2 >= SEGMENT_BUFFER_MIN)
+    int isLoaded = false;
+    if (bufferSize >= SEGMENT_BUFFER_MIN)
     {
-        int var1 = false;
-        unsigned long var2 = arg2;
-        unsigned char* var3 = (unsigned char*)arg1;
-        Struct_ov027_021d9e9c_4* var4 = NULL;
-        Struct_ov027_021d9e9c* var5 = NULL;
-        Struct_ov027_021d9e9c_5* var6 = (Struct_ov027_021d9e9c_5*)arg1;
-        int var7;
-        unsigned long var8;
-        NitroVM var9;
+        int isOwnRomRead = false;
+        unsigned long remainingSize = bufferSize;
+        unsigned char* writePosition = (unsigned char*)segmentBuffer;
+        Struct_ov027_021d9e9c_4* segmentCache = NULL;
+        Struct_ov027_021d9e9c* romAreaOffsets = NULL;
+        Struct_ov027_021d9e9c_5* romHeader = (Struct_ov027_021d9e9c_5*)segmentBuffer;
+        int romStartPosition;
+        unsigned long romSize;
+        NitroVM machine;
 
-        var3 += sizeof(Struct_ov027_021d9e9c_5);
-        var2 -= sizeof(Struct_ov027_021d9e9c_5);
+        writePosition += sizeof(Struct_ov027_021d9e9c_5);
+        remainingSize -= sizeof(Struct_ov027_021d9e9c_5);
 
-        if (arg0 != NULL)
+        if (openFile != NULL)
         {
-            var7 = arg0->fileInfo.cursorPos - arg0->fileInfo.startOffset;
-            if (NitroVM_ReadSync(arg0, var6, sizeof(Struct_ov027_021d9e9c_5)) < (int)sizeof(Struct_ov027_021d9e9c_5))
-                var2 = 0;
-            var8 = var6->unknown_80_;
-            if (var8 == 0)
-                var8 = 0x01000000;
+            romStartPosition = openFile->fileInfo.cursorPos - openFile->fileInfo.startOffset;
+            if (NitroVM_ReadSync(openFile, romHeader, sizeof(Struct_ov027_021d9e9c_5)) < (int)sizeof(Struct_ov027_021d9e9c_5))
+                remainingSize = 0;
+            romSize = romHeader->romSize_80_;
+            if (romSize == 0)
+                romSize = 0x01000000;
         }
         else
         {
-            var8 = inline_ov027_021d9e9c()->unknown_80_;
-            if (var8 == 0)
-                var8 = 0x01000000;
-            var1 = true;
-            NitroVM_Initialize(&var9);
-            NitroVM_PrepareRead(&var9, NitroHandle_FindBySignature(gROMSignature_ov027_021dd8e8, 3), 0, var8 + 0x88,
+            romSize = inline_ov027_021d9e9c()->romSize_80_;
+            if (romSize == 0)
+                romSize = 0x01000000;
+            isOwnRomRead = true;
+            NitroVM_Initialize(&machine);
+            NitroVM_PrepareRead(&machine, NitroHandle_FindBySignature(gROMSignature_ov027_021dd8e8, 3), 0, romSize + 0x88,
                                 (unsigned int)-1);
-            arg0 = &var9;
-            var7 = arg0->fileInfo.cursorPos - arg0->fileInfo.startOffset;
-            VectorizedInvertedMemcpy(inline_ov027_021d9e9c(), var6, sizeof(Struct_ov027_021d9e9c_5));
-            var6->unknown_60_ |= 0x406000;
+            openFile = &machine;
+            romStartPosition = openFile->fileInfo.cursorPos - openFile->fileInfo.startOffset;
+            VectorizedInvertedMemcpy(inline_ov027_021d9e9c(), romHeader, sizeof(Struct_ov027_021d9e9c_5));
+            romHeader->cardControl_60_ |= 0x406000;
         }
 
-        if (var2 >= 0x88)
+        if (remainingSize >= 0x88)
         {
-            NitroVM_Seek(arg0, var7 + var8, 0);
-            NitroVM_ReadSync(arg0, var3, 0x88);
-            var3 += 0x88;
-            var2 -= 0x88;
+            NitroVM_Seek(openFile, romStartPosition + romSize, 0);
+            NitroVM_ReadSync(openFile, writePosition, 0x88);
+            writePosition += 0x88;
+            remainingSize -= 0x88;
         }
         else
         {
-            var2 = 0;
+            remainingSize = 0;
         }
 
-        if (var2 >= sizeof(Struct_ov027_021d9e9c_4))
+        if (remainingSize >= sizeof(Struct_ov027_021d9e9c_4))
         {
-            var4 = (Struct_ov027_021d9e9c_4*)var3;
-            func_ov027_021dd104(var4);
-            var3 += sizeof(Struct_ov027_021d9e9c_4);
-            var2 -= sizeof(Struct_ov027_021d9e9c_4);
-            func_ov027_021dd118(var4, 0, sizeof(Struct_ov027_021d9e9c_5), var6, 3);
+            segmentCache = (Struct_ov027_021d9e9c_4*)writePosition;
+            func_ov027_021dd104(segmentCache);
+            writePosition += sizeof(Struct_ov027_021d9e9c_4);
+            remainingSize -= sizeof(Struct_ov027_021d9e9c_4);
+            func_ov027_021dd118(segmentCache, 0, sizeof(Struct_ov027_021d9e9c_5), romHeader, 3);
             {
-                int var10;
-                const char* var11 = (const char*)arg0->linkedHandle;
-                for (var10 = 0; var10 < 3 && var11[var10] != '\0'; ++var10)
+                int i;
+                const char* signature = (const char*)openFile->linkedHandle;
+                for (i = 0; i < 3 && signature[i] != '\0'; ++i)
                 {
                 }
-                VectorizedInvertedMemcpy(var11, var4->unknown_10_, var10);
-                var4->signatureLength_14_ = var10;
-                var4->pHandle_18_ = (void*)var11;
+                VectorizedInvertedMemcpy(signature, segmentCache->signature_10_, i);
+                segmentCache->signatureLength_14_ = i;
+                segmentCache->pHandle_18_ = (void*)signature;
             }
         }
         else
         {
-            var2 = 0;
+            remainingSize = 0;
         }
 
-        if (var2 >= 0x10)
+        if (remainingSize >= 0x10)
         {
-            var5 = (Struct_ov027_021d9e9c*)var3;
-            var5->unknown_0_ = 0;
-            var5->unknown_4_ = var6->romOffset_20_ + (var7 + arg0->fileInfo.startOffset);
-            var5->unknown_8_ = var6->secondRomOffset_30_ + (var7 + arg0->fileInfo.startOffset);
-            var3 += 0x10;
-            var2 -= 0x10;
+            romAreaOffsets = (Struct_ov027_021d9e9c*)writePosition;
+            romAreaOffsets->headerRomOffset_0_ = 0;
+            romAreaOffsets->romOffset_4_ = romHeader->romOffset_20_ + (romStartPosition + openFile->fileInfo.startOffset);
+            romAreaOffsets->secondRomOffset_8_ = romHeader->secondRomOffset_30_ + (romStartPosition + openFile->fileInfo.startOffset);
+            writePosition += 0x10;
+            remainingSize -= 0x10;
         }
         else
         {
-            var2 = 0;
+            remainingSize = 0;
         }
 
-        if (var2 >= var6->size_2c_ + var6->secondSize_3c_)
+        if (remainingSize >= romHeader->size_2c_ + romHeader->secondSize_3c_)
         {
-            const int var12 = arg0->fileInfo.startOffset;
-            NitroVM_Seek(arg0, var5->unknown_4_ - var12, 0);
-            NitroVM_ReadSync(arg0, var3, var6->size_2c_);
-            func_ov027_021dd118(var4, var5->unknown_4_, var6->size_2c_, var3, 3);
-            const unsigned long var13 = var6->size_2c_;
-            NitroVM_Seek(arg0, var5->unknown_8_ - var12, 0);
-            NitroVM_ReadSync(arg0, var3 + var13, var6->secondSize_3c_);
-            func_ov027_021dd118(var4, var5->unknown_8_, var6->secondSize_3c_, var3 + var13, 3);
-            var0 = true;
+            const int fileStartOffset = openFile->fileInfo.startOffset;
+            NitroVM_Seek(openFile, romAreaOffsets->romOffset_4_ - fileStartOffset, 0);
+            NitroVM_ReadSync(openFile, writePosition, romHeader->size_2c_);
+            func_ov027_021dd118(segmentCache, romAreaOffsets->romOffset_4_, romHeader->size_2c_, writePosition, 3);
+            const unsigned long firstSegmentSize = romHeader->size_2c_;
+            NitroVM_Seek(openFile, romAreaOffsets->secondRomOffset_8_ - fileStartOffset, 0);
+            NitroVM_ReadSync(openFile, writePosition + firstSegmentSize, romHeader->secondSize_3c_);
+            func_ov027_021dd118(segmentCache, romAreaOffsets->secondRomOffset_8_, romHeader->secondSize_3c_, writePosition + firstSegmentSize, 3);
+            isLoaded = true;
         }
-        else if (var2 >= 0xcc00)
+        else if (remainingSize >= 0xcc00)
         {
-            unsigned long var14;
-            const unsigned long var15 = arg0->fileInfo.startOffset;
-            var14 = var5->unknown_4_;
-            NitroVM_Seek(arg0, var14 - var15, 0);
-            NitroVM_ReadSync(arg0, var3, 0x4400);
-            func_ov027_021dd118(var4, var14, 0x4400, var3, 3);
-            var3 += 0x4400;
-            var14 += 0x4400;
-            NitroVM_Seek(arg0, var14 - var15, 0);
-            NitroVM_ReadSync(arg0, var3, 0x4400);
-            func_ov027_021dd118(var4, var14, 0x4400, var3, 2);
-            var3 += 0x4400;
-            var14 += 0x4400;
-            NitroVM_Seek(arg0, var14 - var15, 0);
-            NitroVM_ReadSync(arg0, var3, 0x4400);
-            func_ov027_021dd118(var4, var14, 0x4400, var3, 2);
-            var0 = true;
+            unsigned long blockRomOffset;
+            const unsigned long fileStartOffset = openFile->fileInfo.startOffset;
+            blockRomOffset = romAreaOffsets->romOffset_4_;
+            NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
+            NitroVM_ReadSync(openFile, writePosition, 0x4400);
+            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 3);
+            writePosition += 0x4400;
+            blockRomOffset += 0x4400;
+            NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
+            NitroVM_ReadSync(openFile, writePosition, 0x4400);
+            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
+            writePosition += 0x4400;
+            blockRomOffset += 0x4400;
+            NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
+            NitroVM_ReadSync(openFile, writePosition, 0x4400);
+            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
+            isLoaded = true;
         }
 
-        NitroVM_Seek(arg0, var7, 0);
+        NitroVM_Seek(openFile, romStartPosition, 0);
 
-        if (var1)
+        if (isOwnRomRead)
         {
-            NitroVM_FinishRead(&var9);
-            if (var0)
+            NitroVM_FinishRead(&machine);
+            if (isLoaded)
             {
-                Struct_ov027_021d9e9c_2 var16;
-                const unsigned long(*var17)[2] = data_ov027_021dd8e4;
-                var16.romOffset_0_ = var6->romOffset_20_;
-                var16.pSourceBase_4_ = (unsigned char*)(var6->loadAddress_28_ - var6->romOffset_20_);
-                var16.pDestinationBase_8_ = var4->cachedRanges_30_[1].unknown_8_ - var6->romOffset_20_;
-                var16.size_c_ = arg2;
-                func_ov027_021da314(&var16, SECURE_AREA_START, SECURE_AREA_END, true);
-                if ((*var17)[1] != 0)
+                Struct_ov027_021d9e9c_2 secureAreaCopy;
+                const unsigned long(*copiedRange)[2] = data_ov027_021dd8e4;
+                secureAreaCopy.romOffset_0_ = romHeader->romOffset_20_;
+                secureAreaCopy.pSourceBase_4_ = (unsigned char*)(romHeader->loadAddress_28_ - romHeader->romOffset_20_);
+                secureAreaCopy.pDestinationBase_8_ = segmentCache->cachedRanges_30_[1].pData_8_ - romHeader->romOffset_20_;
+                secureAreaCopy.size_c_ = bufferSize;
+                func_ov027_021da314(&secureAreaCopy, SECURE_AREA_START, SECURE_AREA_END, true);
+                if ((*copiedRange)[1] != 0)
                 {
                     do
                     {
-                        func_ov027_021da314(&var16, (*var17)[0], (*var17)[0] + (*var17)[1], false);
-                    } while ((*++var17)[1] != 0);
+                        func_ov027_021da314(&secureAreaCopy, (*copiedRange)[0], (*copiedRange)[0] + (*copiedRange)[1], false);
+                    } while ((*++copiedRange)[1] != 0);
                 }
-                unsigned char* var18 = var4->cachedRanges_30_[1].unknown_8_;
-                var18 += (unsigned long)AutoloadCallback - var6->loadAddress_28_;
-                *(unsigned long*)var18 = 0xe12fff1e;
+                unsigned char* autoloadCallbackCode = segmentCache->cachedRanges_30_[1].pData_8_;
+                autoloadCallbackCode += (unsigned long)AutoloadCallback - romHeader->loadAddress_28_;
+                *(unsigned long*)autoloadCallbackCode = 0xe12fff1e;
             }
         }
-        if (var0)
-            CleanInvalidateCacheRange((const void*)(arg1), arg2);
+        if (isLoaded)
+            CleanInvalidateCacheRange((const void*)(segmentBuffer), bufferSize);
     }
-    return var0;
+    return isLoaded;
 }

@@ -3,61 +3,61 @@
 #include "Combat/ManagerSelection.h"
 #include "std_library_functions.h"
 
-// USA: func_0209f498
-extern "C" ARM void func_0209f498(void *arg0, int arg1) {
-    Struct_0209e5b4_3 *var0 = static_cast<Struct_0209e5b4_3 *>(arg0);
-    int var1                = sizeof(Struct_0209e5b4);
-    if (arg1 == 0) {
-        int var2;
-        var0->unknown_98_.unknown_0_ = 0;
-        var2             = var0->unknown_4_[0x8e07];
-        for (int var3 = 0; var3 < var2; ++var3) {
-            Struct_0209e5b4 *var4 = reinterpret_cast<Struct_0209e5b4 *>(var0->unknown_4_ + 0x5c60) + var3;
-            if (var4 != NULL) {
-                int var5 = 0;
-                if (var4->attackerIndex_12_ >= 7 && var4->attackerIndex_12_ <= 18) {
-                    var5 = 1;
+// USA: FilterDefeatRecordsByUnequippedAttacker_0209f498
+extern "C" ARM void FilterDefeatRecordsByUnequippedAttacker_0209f498(void *script, int isNarrowingMatches) {
+    Struct_0209e5b4_3 *questBattleScript = static_cast<Struct_0209e5b4_3 *>(script);
+    int recordSize                = sizeof(Struct_0209e5b4);
+    if (isNarrowingMatches == 0) {
+        int defeatRecordCount;
+        questBattleScript->matchingRecordList_98_.recordCount_0_ = 0;
+        defeatRecordCount             = questBattleScript->pBattle_4_[0x8e07];
+        for (int i = 0; i < defeatRecordCount; ++i) {
+            Struct_0209e5b4 *record = reinterpret_cast<Struct_0209e5b4 *>(questBattleScript->pBattle_4_ + 0x5c60) + i;
+            if (record != NULL) {
+                int isAttackerExcluded = 0;
+                if (record->attackerIndex_12_ >= 7 && record->attackerIndex_12_ <= 18) {
+                    isAttackerExcluded = 1;
                 }
-                if (var5 != 0) {
+                if (isAttackerExcluded != 0) {
                     continue;
                 }
-                int var6 = 0;
-                for (int var7 = 0; var7 < 8; ++var7) {
-                    if (var4->equippedItemIds_30_[var7] > 0) {
-                        var6 = 1;
+                int hasEquippedItem = 0;
+                for (int j = 0; j < 8; ++j) {
+                    if (record->equippedItemIds_30_[j] > 0) {
+                        hasEquippedItem = 1;
                         break;
                     }
                 }
-                if (var6 == 0) {
-                    int var8 = var0->unknown_98_.unknown_0_++;
-                    memcpy(&var0->unknown_98_.unknown_4_[var8], var4, var1);
+                if (hasEquippedItem == 0) {
+                    int matchIndex = questBattleScript->matchingRecordList_98_.recordCount_0_++;
+                    memcpy(&questBattleScript->matchingRecordList_98_.records_4_[matchIndex], record, recordSize);
                 }
             }
         }
         return;
     }
-    var0->unknown_49c_.unknown_0_ = 0;
-    memset(var0->unknown_49c_.unknown_4_, 0, sizeof(var0->unknown_49c_.unknown_4_));
-    for (int var9 = 0; var9 < var0->unknown_98_.unknown_0_; ++var9) {
-        Struct_0209e5b4 *var10 = &var0->unknown_98_.unknown_4_[var9];
-        int var11            = 0;
-        if (var10->attackerIndex_12_ >= 7 && var10->attackerIndex_12_ <= 18) {
-            var11 = 1;
+    questBattleScript->keptRecordList_49c_.recordCount_0_ = 0;
+    memset(questBattleScript->keptRecordList_49c_.records_4_, 0, sizeof(questBattleScript->keptRecordList_49c_.records_4_));
+    for (int i = 0; i < questBattleScript->matchingRecordList_98_.recordCount_0_; ++i) {
+        Struct_0209e5b4 *matchingRecord = &questBattleScript->matchingRecordList_98_.records_4_[i];
+        int isMatchingAttackerExcluded            = 0;
+        if (matchingRecord->attackerIndex_12_ >= 7 && matchingRecord->attackerIndex_12_ <= 18) {
+            isMatchingAttackerExcluded = 1;
         }
-        if (var11 == 0) {
-            int var12 = 0;
-            for (int var13 = 0; var13 < 8; ++var13) {
-                if (var10->equippedItemIds_30_[var13] > 0) {
-                    var12 = 1;
+        if (isMatchingAttackerExcluded == 0) {
+            int isAnyItemEquipped = 0;
+            for (int j = 0; j < 8; ++j) {
+                if (matchingRecord->equippedItemIds_30_[j] > 0) {
+                    isAnyItemEquipped = 1;
                     break;
                 }
             }
-            if (var12 == 0) {
-                int var14 = var0->unknown_49c_.unknown_0_++;
-                memcpy(&var0->unknown_49c_.unknown_4_[var14], var10, var1);
+            if (isAnyItemEquipped == 0) {
+                int keptIndex = questBattleScript->keptRecordList_49c_.recordCount_0_++;
+                memcpy(&questBattleScript->keptRecordList_49c_.records_4_[keptIndex], matchingRecord, recordSize);
             }
         }
     }
-    var0->unknown_98_.unknown_0_ = var0->unknown_49c_.unknown_0_;
-    memcpy(var0->unknown_98_.unknown_4_, var0->unknown_49c_.unknown_4_, sizeof(var0->unknown_98_.unknown_4_));
+    questBattleScript->matchingRecordList_98_.recordCount_0_ = questBattleScript->keptRecordList_49c_.recordCount_0_;
+    memcpy(questBattleScript->matchingRecordList_98_.records_4_, questBattleScript->keptRecordList_49c_.records_4_, sizeof(questBattleScript->matchingRecordList_98_.records_4_));
 }

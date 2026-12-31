@@ -44,7 +44,7 @@ struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
 extern "C" void func_ov002_0216c28c(char* arg0, int arg1);
 struct Struct_ov002_0216acf0;
-extern "C" void func_020444bc(Struct_ov002_0216acf0*);
+extern "C" void ResumeMessageTyping_020444bc(Struct_ov002_0216acf0*);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int memberIndex);
 struct Struct_ov002_0216acf0_2;
@@ -329,7 +329,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                     *(unsigned int*)(partyMemberBase + RG(0x18c, 0x180)) &= ~1;
                     U8(RG(0x2523, 0x2353)) = 1;
                     if (*(int*)(messageWindow + RG(0x9a0, 0x870)) == 2 && S32(RG(0x2530, 0x2360)) >= 1000) {
-                        func_020444bc((Struct_ov002_0216acf0*)messageWindow);
+                        ResumeMessageTyping_020444bc((Struct_ov002_0216acf0*)messageWindow);
                         PlaySoundEffect_0205eaa0((Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 1, 0);
                         U8(RG(0x2522, 0x2352)) = 0;
                         U8(RG(0x2523, 0x2353)) = 0;

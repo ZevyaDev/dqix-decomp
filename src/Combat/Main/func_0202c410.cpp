@@ -9,25 +9,25 @@ enum { Enum_0202c410_29950 = 0x74fe };
 
 #include "GameState/GameState.h"
 
-// USA: func_0202c410
-extern "C" ARM void func_0202c410(void* arg0) {
-    *((unsigned char*)arg0 + 0x1029) |= Enum_0202c410_72;
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1[6];
-    unsigned char* var2 = var1;
-    unsigned char* var3 = (unsigned char*)var0 + Enum_0202c410_29950;
-    int var4 = 6;
+// USA: SetTagModeHostInfo_0202c410
+extern "C" ARM void SetTagModeHostInfo_0202c410(void* wireless) {
+    *((unsigned char*)wireless + 0x1029) |= Enum_0202c410_72;
+    GameState* gameState = GameState::GetInstance();
+    unsigned char playerId[6];
+    unsigned char* destination = playerId;
+    unsigned char* source = (unsigned char*)gameState + Enum_0202c410_29950;
+    int remainingByteCount = 6;
     do {
-        unsigned char* var5 = var2++;
-        unsigned char var6 = *var3++;
-        *var5 = var6;
-    } while (--var4);
-    var2 = (unsigned char*)arg0 + 0x102c;
-    var3 = var1;
-    var4 = 6;
+        unsigned char* playerIdByte = destination++;
+        unsigned char byteValue = *source++;
+        *playerIdByte = byteValue;
+    } while (--remainingByteCount);
+    destination = (unsigned char*)wireless + 0x102c;
+    source = playerId;
+    remainingByteCount = 6;
     do {
-        unsigned char* var7 = var2++;
-        unsigned char var8 = *var3++;
-        *var7 = var8;
-    } while (--var4);
+        unsigned char* hostInfoByte = destination++;
+        unsigned char byteValue = *source++;
+        *hostInfoByte = byteValue;
+    } while (--remainingByteCount);
 }

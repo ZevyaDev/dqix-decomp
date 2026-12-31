@@ -30,7 +30,7 @@ struct Struct_020a299c_2 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_02032124(struct Struct_ov009_0218aa28* arg0, struct Struct_020a299c_3* arg1);
+extern "C" int GetSignedDistanceToPlane_02032124(struct Struct_ov009_0218aa28* point, struct Struct_020a299c_3* plane);
 int fix32abs(int x);
 extern "C" int fix32_Divide(int arg0, int arg1);
 int fix32SignedAngleDistance(int a, int b);
@@ -53,7 +53,7 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
     struct Struct_ov009_0218aa28 var0 = arg2->position_44_;
     struct Struct_ov009_0218aa28 var1;
     __clear(&var1, 0xc);
-    int var2 = func_02032124(&var0, (struct Struct_020a299c_3*)&arg0->unknown_298_);
+    int var2 = GetSignedDistanceToPlane_02032124(&var0, (struct Struct_020a299c_3*)&arg0->unknown_298_);
     if (var2 > 0) {
         int var3 = fix32_Divide(fix32abs(var2), arg0->unknown_298_.blendLength_10_);
         if (var3 > 0x1000) {

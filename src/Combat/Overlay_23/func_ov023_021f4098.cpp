@@ -21,7 +21,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
 struct Struct_02053dfc;
-extern "C" int func_02053dfc(struct Struct_02053dfc* arg0);
+extern "C" int GetAliveTurnCount_02053dfc(struct Struct_02053dfc* partyMember);
 
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 
@@ -66,7 +66,7 @@ extern "C" ARM int CalculateExperienceShare_ov023_021f4098(void* battleScene, in
         if (IsPartyMemberInBattle_020a35e0(*(unsigned char**)((char*)battleScene + Enum_ov023_021f4098_672), i)) {
             GameObject* battleMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
             if (battleMember != 0 && IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)battleMember) == 0) {
-                aliveTurnCounts[i] = (float)(unsigned int)func_02053dfc((struct Struct_02053dfc*)battleMember);
+                aliveTurnCounts[i] = (float)(unsigned int)GetAliveTurnCount_02053dfc((struct Struct_02053dfc*)battleMember);
                 levels[i] = (float)(unsigned int)GetLevel_0202053c(battleMember);
             }
         }

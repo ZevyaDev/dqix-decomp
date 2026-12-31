@@ -6,11 +6,11 @@
 #include "Resource/CharacterCreationUI.h"
 #include "Graphics/SpriteAffineTransform.h"
 
-struct SpriteAnimation_0205a254_2 {
+struct Sprite_0205a254_2 {
     unsigned char unknown_0_[8];
-    unsigned short index_8_;
+    unsigned short id_8_;
     unsigned char unknown_a_[11];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
     unsigned char unknown_16_[2];
 };
 struct TextWindow_0205d0e0 {
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* ar
             short var2 = (short)(((var1 - 1) << 4) + 0x2b);
             ((OBJSpriteSet::List*)(arg0->unknown_7e0_))->SetSpriteOBJIndex(0, 0x78);
             ((OBJSpriteSet::List*)(arg0->unknown_7e0_))->PlaySpriteAnimation(0);
-            SpriteAnimation_0205a254_2* var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_7e0_))->GetSprite(0));
-            if (var3 != NULL) var3->unknown_15_ |= 8;
+            Sprite_0205a254_2* var3 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_7e0_))->GetSprite(0));
+            if (var3 != NULL) var3->flags_15_ |= 8;
             unsigned int var4 = var0->GetTickCount();
             ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->unknown_7e0_))->UpdateAll(var4);
             SetSpriteDrawPosition_020e27ec(arg0->unknown_7e0_, 0, 0x6c, var2);
@@ -54,8 +54,8 @@ extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* ar
     var7 = (short)(var7 + var5->unknown_be_);
     ((OBJSpriteSet::List*)(arg0->unknown_7ec_))->SetSpriteOBJIndex(0, 0x3f);
     ((OBJSpriteSet::List*)(arg0->unknown_7ec_))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* var8 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_7ec_))->GetSprite(0));
-    if (var8 != NULL) var8->unknown_15_ |= 8;
+    Sprite_0205a254_2* var8 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_7ec_))->GetSprite(0));
+    if (var8 != NULL) var8->flags_15_ |= 8;
     unsigned int var9 = var0->GetTickCount();
     ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->unknown_7ec_))->UpdateAll(var9);
     SetSpriteDrawPosition_020e27ec(arg0->unknown_7ec_, 0, (short)(var6 - 8), (short)(var7 - 2));
@@ -66,7 +66,7 @@ struct Struct_02000c9c_8;
 extern "C" ARM unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
 
 struct SpriteList_0205a254;
-struct SpriteAnimation_0205a254_2;
+struct Sprite_0205a254_2;
 extern "C" ARM void SetSpriteDrawPosition_020e27ec(struct SpriteList_0205a254* spriteList, int spriteId, short x, short y);
 
 struct SpriteList_0205a330;
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov023_021da9b4(void* arg0) {
             if (var15 == 4) var12 = 0x64;
             ((OBJSpriteSet::List*)(var16))->SetSpriteOBJIndex(0, 0x78);
             ((OBJSpriteSet::List*)(var16))->PlaySpriteAnimation(0);
-            struct SpriteAnimation_0205a254_2* var17 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var16))->GetSprite(0));
+            struct Sprite_0205a254_2* var17 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(var16))->GetSprite(0));
             if (var17 != NULL) {
                 *(unsigned char*)((char*)var17 + 0x15) |= 8;
             }
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov023_021da9b4(void* arg0) {
     struct SpriteList_0205a254* var22 = *(struct SpriteList_0205a254**)((char*)arg0 + 0x7ec);
     ((OBJSpriteSet::List*)(var22))->SetSpriteOBJIndex(0, 0x78);
     ((OBJSpriteSet::List*)(var22))->PlaySpriteAnimation(0);
-    struct SpriteAnimation_0205a254_2* var23 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var22))->GetSprite(0));
+    struct Sprite_0205a254_2* var23 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(var22))->GetSprite(0));
     if (var23 != NULL) {
         *(unsigned char*)((char*)var23 + 0x15) |= 8;
     }

@@ -28,11 +28,11 @@
 
 
 struct Struct_020a99d0_3 {
-    unsigned short unknown_0_[70];
+    unsigned short storyRecords_0_[70];
     unsigned char unknown_8c_[0x15f];
     unsigned char unknown_1eb_[0xd5];
     unsigned short unknown_2c0_[6];
-    unsigned char unknown_2cc_[102];
+    unsigned char questStates_2cc_[102];
     unsigned char storyRecordIndex_332_;
 };
 
@@ -375,7 +375,7 @@ extern "C" int func_0201b588(int arg0);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
-extern "C" void func_020a99d0(Struct_020a99d0_3* arg0, Struct_020a99d0_3* arg1);
+extern "C" void CopyFlagManager_020a99d0(Struct_020a99d0_3* destination, Struct_020a99d0_3* source);
 extern "C" int WriteWifiSaveBlock_020ac7b4(int isSecondCopy);
 extern "C" void SendReturnZone_ov017_021d0d58(void);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
@@ -628,7 +628,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             story.storyStep_4_ = GetStoryStep_020107d0((char*)gameState);
             story.storySubStep_8_ = GetStorySubStep_02010804((char*)gameState);
             story.storyProgress_c_ = GetStoryProgress_0201081c((char*)gameState);
-            func_020a99d0(&story.flagManager_10_, flagManager);
+            CopyFlagManager_020a99d0(&story.flagManager_10_, flagManager);
             WriteSaveMemory_02075acc((char*)&scratchBuffer->storyData_2cac_ - fileOrigin, &story, sizeof(story), 0);
         }
     }

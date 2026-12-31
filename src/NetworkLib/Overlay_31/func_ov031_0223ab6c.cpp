@@ -7,7 +7,7 @@
 
 extern "C" int GetWirelessState_ov031_02239be8(void);
 extern "C" int func_ov031_02239bfc(void);
-extern "C" int func_ov031_02239e68(void);
+extern "C" int PickWirelessHostChannel_ov031_02239e68(void);
 extern "C" int ResetWirelessOrMarkFailed_ov031_0223a358(void);
 extern "C" int func_020c9be0(void);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0223ab6c(void) {
 		func_ov031_02239bfc();
 		break;
 	case 7: {
-		int var0 = func_ov031_02239e68();
+		int var0 = PickWirelessHostChannel_ov031_02239e68();
 		gSettingsTransfer_ov031_02290d20->channel_64a_ = (unsigned short)var0;
 		gSettingsTransfer_ov031_02290d20->unknown_a98_ = 0;
 		gSettingsTransfer_ov031_02290d20->unknown_a90_ = 3;

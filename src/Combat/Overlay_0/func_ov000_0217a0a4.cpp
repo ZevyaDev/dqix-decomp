@@ -34,12 +34,12 @@ struct TextWindow_0205d0e0 {
 
 struct Struct_ov000_0217a0a4 {
     char unknown_0_[0x188];
-    char unknown_188_[REGION_OFFSET_2 - 0x188];
+    char windowManager_188_[REGION_OFFSET_2 - 0x188];
     unsigned short flags_1d72_;
     char unknown_1d74_[REGION_OFFSET_3 - REGION_OFFSET_4];
-    unsigned char unknown_1d79_;
+    unsigned char isDescriptionRewriteEnabled_1d79_;
     char unknown_1d7a_[REGION_OFFSET_5 - REGION_OFFSET_6];
-    unsigned char unknown_1d81_;
+    unsigned char windowRebuildStep_1d81_;
 };
 
 extern "C" int GetMessageWindow_020421a0();
@@ -48,33 +48,33 @@ extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindow
 extern "C" void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_0217a0a4*, int, void*);
 extern "C" void ShowCoOpDeGraceDescription_ov000_0217a19c(struct Struct_ov000_0217a0a4*, int);
 
-// USA: func_ov000_0217a0a4
-extern "C" ARM void func_ov000_0217a0a4(struct Struct_ov000_0217a0a4* arg0) {
-    void* var0 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(var0, 0, REGION_OFFSET_1);
-    BuildCoOpDeGraceMenuText_ov000_0217a2dc(arg0, 0, var0);
+// USA: RefreshCoOpDeGraceMenuText_ov000_0217a0a4
+extern "C" ARM void RefreshCoOpDeGraceMenuText_ov000_0217a0a4(struct Struct_ov000_0217a0a4* battleUI) {
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    BuildCoOpDeGraceMenuText_ov000_0217a2dc(battleUI, 0, textBuffer);
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->unknown_188_, 0x17, (int)var0, 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)battleUI->windowManager_188_, 0x17, (int)textBuffer, 1);
 #else
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->unknown_188_, 0x17, (int)var0, 1, 0);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)battleUI->windowManager_188_, 0x17, (int)textBuffer, 1, 0);
 #endif
-    if (arg0->unknown_1d81_) {
-        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)arg0->unknown_188_, 0, 0x18);
-        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)arg0->unknown_188_, 0, 0x19);
-        struct TextWindow_0205d0e0* var1 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_188_, 0x17);
-        if (var1) {
-            var1->unknown_c5_ &= ~0x40;
-            var1->palette_c2_ = 0;
+    if (battleUI->windowRebuildStep_1d81_) {
+        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x18);
+        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x19);
+        struct TextWindow_0205d0e0* menuWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)battleUI->windowManager_188_, 0x17);
+        if (menuWindow) {
+            menuWindow->unknown_c5_ &= ~0x40;
+            menuWindow->palette_c2_ = 0;
         }
-        arg0->flags_1d72_ &= ~0x100;
+        battleUI->flags_1d72_ &= ~0x100;
     }
-    if (arg0->unknown_1d79_) {
-        ShowCoOpDeGraceDescription_ov000_0217a19c(arg0, 0);
+    if (battleUI->isDescriptionRewriteEnabled_1d79_) {
+        ShowCoOpDeGraceDescription_ov000_0217a19c(battleUI, 0);
     } else {
-        struct TextWindow_0205d0e0* var2 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_188_, 0x18);
-        if (var2) {
-            var2->palette_c2_ = 0;
+        struct TextWindow_0205d0e0* descriptionWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)battleUI->windowManager_188_, 0x18);
+        if (descriptionWindow) {
+            descriptionWindow->palette_c2_ = 0;
         }
-        arg0->unknown_1d79_ = 1;
+        battleUI->isDescriptionRewriteEnabled_1d79_ = 1;
     }
 }

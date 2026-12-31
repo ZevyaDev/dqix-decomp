@@ -16,7 +16,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
 
 struct Struct_020db3a8;
-extern "C" int func_020db3a8(struct Struct_020db3a8* arg0);
+extern "C" int UsesAlternateLoadingPaletteIndex_020db3a8(struct Struct_020db3a8* indicator);
 
 void CleanCacheRange(const void* addr, unsigned int size);
 
@@ -77,7 +77,7 @@ extern "C" ARM void ShowLoadingIndicator_020db3f4(struct Struct_020db3f4* indica
     int paletteOffset = 0x1e0;
     int backdropCharacterDataOffset = objVRAMSize - 0x800;
 
-    if (func_020db3a8((struct Struct_020db3a8*)indicator) != 0) {
+    if (UsesAlternateLoadingPaletteIndex_020db3a8((struct Struct_020db3a8*)indicator) != 0) {
         paletteOffset = 0x1c0;
     }
 

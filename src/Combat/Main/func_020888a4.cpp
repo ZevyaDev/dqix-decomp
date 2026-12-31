@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020888a4
-extern "C" ARM void func_020888a4(unsigned char* arg0) {
-    arg0[0x60] = 6;
-    arg0[0x83] = 0;
-    *(int*)(arg0 + 0x14) |= 0x100;
+// USA: SetSpellcastingBlock_020888a4
+extern "C" ARM void SetSpellcastingBlock_020888a4(unsigned char* stats) {
+    stats[0x60] = 6;
+    stats[0x83] = 0;
+    *(int*)(stats + 0x14) |= 0x100;
 }

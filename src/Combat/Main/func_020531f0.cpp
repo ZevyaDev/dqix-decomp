@@ -41,7 +41,7 @@ struct Struct_020531f0_2 {
     signed char unknown_17e_;
     signed char unknown_17f_;
     int animationLoadTaskId_180_;
-    signed char unknown_184_;
+    signed char loopEndRequestCount_184_;
     signed char unknown_185_;
     signed char unknown_186_;
     char unknown_187_[0x190 - 0x187];
@@ -78,7 +78,7 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
     gameObject->animationLoadTaskId_180_ = -1;
     gameObject->unknown_17e_ = 0;
     gameObject->unknown_17f_ = 0;
-    gameObject->unknown_184_ = 0;
+    gameObject->loopEndRequestCount_184_ = 0;
 
     if (gameObject->spriteLoadTaskId_194_ > -1) {
         backgroundLoader->RemoveTask(gameObject->spriteLoadTaskId_194_);

@@ -46,7 +46,7 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 struct Struct_0205a244;
-extern "C" void func_020a64e8(void* arg0);
+extern "C" void ClearSubBG1_020a64e8(void* scrollingBackground);
 struct BGControlSave_02074bd0;
 extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* save);
 struct BGControlSave_02074bf4;
@@ -86,7 +86,7 @@ extern "C" ARM void CloseCanvassingScreen_ov003_02173d40(Struct_ov003_02173d40* 
     messageWindow[0x1000 + Enum_ov003_02173d40_2494] = 0;
     ((OBJSpriteSet::List*)(canvassingScreen->pSpriteList_12c_))->Destroy();
     ((OBJSpriteSet*)(canvassingScreen->spriteSet_130_))->Destroy();
-    func_020a64e8(canvassingScreen->scrollingBackground_d8_);
+    ClearSubBG1_020a64e8(canvassingScreen->scrollingBackground_d8_);
     *(volatile int*)0x4001010 = 0;
     RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)canvassingScreen->bgControlSave_fa_);
     RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)canvassingScreen->subBGControlSave_10c_);

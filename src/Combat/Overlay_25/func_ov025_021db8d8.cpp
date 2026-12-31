@@ -86,7 +86,7 @@ extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
-extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b04(struct Struct_ov000_02169b04*, int);
+extern "C" struct Struct_ov000_02169b04_2* FindBACTCommand_ov000_02169b04(struct Struct_ov000_02169b04*, int);
 extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b54(struct Struct_ov000_02169b54*, int);
 extern "C" struct Struct_ov025_021db8d8* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2*, int);
 extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
@@ -143,10 +143,10 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
     int isCameraScripted = 0;
     bactEntry = battleScene->pBACTEntry_2a8_;
     if (bactEntry) {
-        struct Struct_ov000_02169b04_2* shotCommand = func_ov000_02169b04(bactEntry, 0xc);
+        struct Struct_ov000_02169b04_2* shotCommand = FindBACTCommand_ov000_02169b04(bactEntry, 0xc);
         isCameraCommandChecked = 1;
-        resetDisplaysCommand = func_ov000_02169b04(bactEntry, 0x3d);
-        queueDisplaysCommand = func_ov000_02169b04(bactEntry, 7);
+        resetDisplaysCommand = FindBACTCommand_ov000_02169b04(bactEntry, 0x3d);
+        queueDisplaysCommand = FindBACTCommand_ov000_02169b04(bactEntry, 7);
         if (shotCommand && ((resetDisplaysCommand && shotCommand == func_ov000_02169b54((struct Struct_ov000_02169b54*)resetDisplaysCommand, 0xc)) ||
                      (queueDisplaysCommand && shotCommand == func_ov000_02169b54((struct Struct_ov000_02169b54*)queueDisplaysCommand, 0xc)))) {
             isCameraCommandChecked = 0;
@@ -154,9 +154,9 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         if (isCameraCommandChecked) {
             if (shotCommand && shotCommand->shotKind_8_ != 0xa) {
                 isCameraScripted = 1;
-            } else if (func_ov000_02169b04(bactEntry, 0x20)) {
+            } else if (FindBACTCommand_ov000_02169b04(bactEntry, 0x20)) {
                 isCameraScripted = 1;
-            } else if (func_ov000_02169b04(bactEntry, 0x22)) {
+            } else if (FindBACTCommand_ov000_02169b04(bactEntry, 0x22)) {
                 isCameraScripted = 1;
             }
         }

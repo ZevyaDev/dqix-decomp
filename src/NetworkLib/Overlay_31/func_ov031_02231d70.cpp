@@ -2,7 +2,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern "C" void func_ov031_02231f54(void);
-extern "C" void func_ov031_02231d90(void);
+extern "C" void ChooseSimpleStartCancelOnBPressOrLidClose_ov031_02231d90(void);
 extern "C" void func_ov031_02231dc8(void);
 extern "C" void func_ov031_02231dcc(void);
 
@@ -10,7 +10,7 @@ extern "C" void func_ov031_02231dcc(void);
 extern "C" ARM void func_ov031_02231d70(void) {
 	SleepCurrentContext(10);
 	func_ov031_02231f54();
-	func_ov031_02231d90();
+	ChooseSimpleStartCancelOnBPressOrLidClose_ov031_02231d90();
 	func_ov031_02231dc8();
 	func_ov031_02231dcc();
 }

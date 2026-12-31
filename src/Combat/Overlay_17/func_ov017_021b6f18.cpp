@@ -5,14 +5,14 @@
 struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 struct Struct_020a3578;
-extern "C" void func_020a3578(struct Struct_020a3578* arg0);
+extern "C" void ResetBattleSetup_020a3578(struct Struct_020a3578* battleSetup);
 
 // USA: ResetBattleManager_ov017_021b6f18
 extern "C" ARM void ResetBattleManager_ov017_021b6f18(char* battleManager) {
 	ResetQueueNode_0204693c((struct QueueNode_0204693c*)battleManager);
 	battleManager[0] = 0xa;
 	((SafeAllocator*)(battleManager + 8))->ResetAllocatorPointer();
-	func_020a3578((struct Struct_020a3578*)(battleManager + 0x1c));
+	ResetBattleSetup_020a3578((struct Struct_020a3578*)(battleManager + 0x1c));
 
 	*(int*)(battleManager + 0x6ac) = 0;
 	*(int*)(battleManager + 0x6b0) = 0;

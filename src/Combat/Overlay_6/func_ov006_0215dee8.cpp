@@ -144,7 +144,7 @@ extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* re
 extern "C" void GetRecipeIngredientHeldCounts_ov006_02153b9c(void* recipeBook, short recipeId, unsigned char* ingredientHeldCounts);
 extern "C" void ShowKrakPotRecipeInfo_ov006_021555b0(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts);
 extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_02159c64(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ToggleKrakPotSortOrder_ov006_02159c64(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         unsigned char listInput = func_ov006_02159bb0(menu);
         if (listInput == 1)
         {
-            func_ov006_02159c64(menu);
+            ToggleKrakPotSortOrder_ov006_02159c64(menu);
             return;
         }
         if (listInput == 4)

@@ -27,43 +27,43 @@ struct Struct_02042804 {
     unsigned int unknown_8_;
     KerningPair_020425e4 *pKerningPairs_c_;
     FontGlyph_0204254c *pGlyphs_10_;
-    void *unknown_14_;
+    void *pGlyphStrings_14_;
 };
 
 struct Struct_02042804_2 {
     unsigned char unknown_0_[12];
-    void *unknown_c_;
+    void *pBitmap_c_;
 };
 
-// USA: func_02042804
-extern "C" ARM void func_02042804(void *arg0, const char *arg1, int *arg2, int *arg3) {
-    SafeAllocator *var0 = static_cast<SafeAllocator *>(arg0);
-    char var1[64];
-    __clear(var1, sizeof(var1));
-    sprintf(var1, gFontInfoPathFormat_020f0049, arg1);
-    unsigned int var2 = 0;
-    LoadFileIntoMemory(var1, g_fileScratchSpace, &var2);
-    if (var2 != 0) {
-        *arg2 = reinterpret_cast<int>(var0->Allocate(var2));
-        memcpy(reinterpret_cast<void *>(*arg2), g_fileScratchSpace, var2);
-        Struct_02042804 *var3 = reinterpret_cast<Struct_02042804 *>(*arg2);
-        char *var4               = reinterpret_cast<char *>(var3);
-        var3->pKerningPairs_c_             = reinterpret_cast<KerningPair_020425e4 *>(var4 + reinterpret_cast<int>(var3->pKerningPairs_c_));
-        var3->pGlyphs_10_          = reinterpret_cast<FontGlyph_0204254c *>(var4 + reinterpret_cast<int>(var3->pGlyphs_10_));
-        var3->unknown_14_        = var4 + reinterpret_cast<int>(var3->unknown_14_);
-        for (unsigned int var5 = 0; var5 < var3->glyphCount_4_; ++var5) {
-            var3->pGlyphs_10_[var5].unknown_0_ = reinterpret_cast<int>(var4 + var3->pGlyphs_10_[var5].unknown_0_);
+// USA: LoadFont_02042804
+extern "C" ARM void LoadFont_02042804(void *startupAllocator, const char *fontName, int *outFontInfo, int *outFontBitmap) {
+    SafeAllocator *allocator = static_cast<SafeAllocator *>(startupAllocator);
+    char path[64];
+    __clear(path, sizeof(path));
+    sprintf(path, gFontInfoPathFormat_020f0049, fontName);
+    unsigned int fileSize = 0;
+    LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
+    if (fileSize != 0) {
+        *outFontInfo = reinterpret_cast<int>(allocator->Allocate(fileSize));
+        memcpy(reinterpret_cast<void *>(*outFontInfo), g_fileScratchSpace, fileSize);
+        Struct_02042804 *fontInfo = reinterpret_cast<Struct_02042804 *>(*outFontInfo);
+        char *fontInfoBytes               = reinterpret_cast<char *>(fontInfo);
+        fontInfo->pKerningPairs_c_             = reinterpret_cast<KerningPair_020425e4 *>(fontInfoBytes + reinterpret_cast<int>(fontInfo->pKerningPairs_c_));
+        fontInfo->pGlyphs_10_          = reinterpret_cast<FontGlyph_0204254c *>(fontInfoBytes + reinterpret_cast<int>(fontInfo->pGlyphs_10_));
+        fontInfo->pGlyphStrings_14_        = fontInfoBytes + reinterpret_cast<int>(fontInfo->pGlyphStrings_14_);
+        for (unsigned int i = 0; i < fontInfo->glyphCount_4_; ++i) {
+            fontInfo->pGlyphs_10_[i].unknown_0_ = reinterpret_cast<int>(fontInfoBytes + fontInfo->pGlyphs_10_[i].unknown_0_);
         }
     }
 
-    memset(var1, 0, sizeof(var1));
-    sprintf(var1, gFontBitmapPathFormat_020f0061, arg1);
-    var2 = 0;
-    LoadFileIntoMemory(var1, g_fileScratchSpace, &var2);
-    if (var2 != 0) {
-        *arg3 = reinterpret_cast<int>(var0->Allocate(var2));
-        memcpy(reinterpret_cast<void *>(*arg3), g_fileScratchSpace, var2);
-        Struct_02042804_2 *var6 = reinterpret_cast<Struct_02042804_2 *>(*arg3);
-        var6->unknown_c_            = reinterpret_cast<char *>(var6) + reinterpret_cast<int>(var6->unknown_c_);
+    memset(path, 0, sizeof(path));
+    sprintf(path, gFontBitmapPathFormat_020f0061, fontName);
+    fileSize = 0;
+    LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
+    if (fileSize != 0) {
+        *outFontBitmap = reinterpret_cast<int>(allocator->Allocate(fileSize));
+        memcpy(reinterpret_cast<void *>(*outFontBitmap), g_fileScratchSpace, fileSize);
+        Struct_02042804_2 *fontBitmap = reinterpret_cast<Struct_02042804_2 *>(*outFontBitmap);
+        fontBitmap->pBitmap_c_            = reinterpret_cast<char *>(fontBitmap) + reinterpret_cast<int>(fontBitmap->pBitmap_c_);
     }
 }

@@ -19,9 +19,9 @@ struct Struct_ov015_0218c03c_2
     short motionEntryIndex_38_;
     unsigned char unknown_3a_;
     char gender_3b_[0x44 - 0x3b];
-    int unknown_44_;
+    int animationFlags_44_;
     int unknown_48_;
-    int unknown_4c_;
+    int savedFrameRate_4c_;
 };
 
 struct Struct_ov015_02190e88
@@ -66,145 +66,145 @@ extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* 
 extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" void func_ov015_0219015c(Struct_ov015_0219015c_2* arg0, int arg1);
 
-// USA: func_ov015_02191294
-extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
+// USA: UpdateViewerMotionMenu_ov015_02191294
+extern "C" ARM void UpdateViewerMotionMenu_ov015_02191294(Struct_ov015_02190acc* scene)
 {
-    if (UpdateViewerCameraControl_ov015_021925a8(arg0))
+    if (UpdateViewerCameraControl_ov015_021925a8(scene))
         return;
     if (g_keyManager.TestKeysReleased(0x20) || g_keyManager.TestKeysReleased(0x10) ||
         g_keyManager.TestKeysReleased(0x100))
     {
-        arg0->unknown_2bc_ = 0x1e;
-        arg0->unknown_2c0_ = 0;
+        scene->unknown_2bc_ = 0x1e;
+        scene->unknown_2c0_ = 0;
     }
     if (g_keyManager.TestKeysPressed(1))
     {
         if (g_keyManager.TestKeysHeld(0x100))
         {
-            Struct_ov015_0218c03c_2* var0 = arg0->unknown_30_;
-            var0->unknown_3a_ = var0->unknown_3a_ == 0;
-            arg0->isRedrawNeeded_350_ = 1;
+            Struct_ov015_0218c03c_2* model = scene->unknown_30_;
+            model->unknown_3a_ = model->unknown_3a_ == 0;
+            scene->isRedrawNeeded_350_ = 1;
             return;
         }
         if (g_keyManager.TestKeysHeld(0x200))
         {
-            Struct_ov015_0218c03c_2* var1 = arg0->unknown_30_;
-            int var2 = var1->unknown_44_;
-            if (arg0->unknown_19f_)
+            Struct_ov015_0218c03c_2* model = scene->unknown_30_;
+            int animationFlags = model->animationFlags_44_;
+            if (scene->unknown_19f_)
             {
-                for (Struct_ov015_02190e88* var3 = arg0->unknown_2c_; var3 != NULL; var3 = var3->pNext_4_)
+                for (Struct_ov015_02190e88* modelNode = scene->unknown_2c_; modelNode != NULL; modelNode = modelNode->pNext_4_)
                 {
-                    if (var2 == 0)
-                        var3->pModel_0_->unknown_44_ = 1;
+                    if (animationFlags == 0)
+                        modelNode->pModel_0_->animationFlags_44_ = 1;
                     else
-                        var3->pModel_0_->unknown_44_ = 0;
+                        modelNode->pModel_0_->animationFlags_44_ = 0;
                 }
             }
-            else if (var2 == 0)
+            else if (animationFlags == 0)
             {
-                var1->unknown_44_ = 1;
+                model->animationFlags_44_ = 1;
             }
             else
             {
-                var1->unknown_44_ = 0;
+                model->animationFlags_44_ = 0;
             }
         }
-        func_ov015_0219011c((Struct_ov015_0219011c*)arg0->unknown_30_, arg0->unknown_30_->unknown_4c_);
-        arg0->unknown_30_->motionEntryIndex_38_ = GetTextMenuCursorRow_ov015_02191284(&arg0->unknown_2c4_);
-        void* var4 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, GetTextMenuCursorRow_ov015_02191284(&arg0->unknown_2c4_));
-        if (var4 != NULL)
+        func_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
+        scene->unknown_30_->motionEntryIndex_38_ = GetTextMenuCursorRow_ov015_02191284(&scene->unknown_2c4_);
+        void* textMenuEntry = GetTextMenuEntry_0202a9ac((Struct_02029634*)&scene->unknown_2c4_, GetTextMenuCursorRow_ov015_02191284(&scene->unknown_2c4_));
+        if (textMenuEntry != NULL)
         {
-            if (arg0->unknown_19f_)
+            if (scene->unknown_19f_)
             {
-                for (Struct_ov015_02190e88* var5 = arg0->unknown_2c_; var5 != NULL; var5 = var5->pNext_4_)
-                    func_ov015_0218f364(var5->pModel_0_, GetTextMenuEntryText_02029560(var4));
+                for (Struct_ov015_02190e88* modelNode = scene->unknown_2c_; modelNode != NULL; modelNode = modelNode->pNext_4_)
+                    func_ov015_0218f364(modelNode->pModel_0_, GetTextMenuEntryText_02029560(textMenuEntry));
             }
             else
             {
-                func_ov015_0218f364(arg0->unknown_30_, GetTextMenuEntryText_02029560(var4));
+                func_ov015_0218f364(scene->unknown_30_, GetTextMenuEntryText_02029560(textMenuEntry));
             }
         }
-        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
-        arg0->isRedrawNeeded_350_ = 1;
+        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)scene->unknown_30_);
+        scene->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeysPressed(2))
     {
-        func_ov015_0219011c((Struct_ov015_0219011c*)arg0->unknown_30_, arg0->unknown_30_->unknown_4c_);
-        arg0->unknown_30_->unknown_3a_ = 0;
-        arg0->unknown_30_->motionEntryIndex_38_ = -1;
-        arg0->unknown_30_->unknown_44_ = 0;
-        arg0->unknown_30_->unknown_4c_ = 0;
-        arg0->unknown_194_ = 0;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
+        func_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
+        scene->unknown_30_->unknown_3a_ = 0;
+        scene->unknown_30_->motionEntryIndex_38_ = -1;
+        scene->unknown_30_->animationFlags_44_ = 0;
+        scene->unknown_30_->savedFrameRate_4c_ = 0;
+        scene->unknown_194_ = 0;
+        BuildViewerMenu_ov015_02192700(scene, 0);
         return;
     }
     if (g_keyManager.TestKeysPressed(0x100))
     {
-        if (arg0->unknown_30_->unknown_3a_)
-            arg0->isRedrawNeeded_350_ = 1;
+        if (scene->unknown_30_->unknown_3a_)
+            scene->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeyRepeat(0x20))
     {
         if (g_keyManager.TestKeysHeld(0x100))
         {
-            func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, -0x28);
+            func_ov015_0219015c((Struct_ov015_0219015c_2*)scene->unknown_30_, -0x28);
         }
         else
         {
-            short var6 = arg0->unknown_2c4_.firstSelectableIndex_5c_;
-            int var7 = arg0->unknown_2c4_.cursorIndex_60_ - 8;
-            if (var7 < var6)
-                var7 = var6;
-            arg0->unknown_2c4_.cursorIndex_60_ = var7;
+            short firstSelectableIndex = scene->unknown_2c4_.firstSelectableIndex_5c_;
+            int cursorIndexAbove = scene->unknown_2c4_.cursorIndex_60_ - 8;
+            if (cursorIndexAbove < firstSelectableIndex)
+                cursorIndexAbove = firstSelectableIndex;
+            scene->unknown_2c4_.cursorIndex_60_ = cursorIndexAbove;
         }
-        arg0->isRedrawNeeded_350_ = 1;
+        scene->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeyRepeat(0x10))
     {
         if (g_keyManager.TestKeysHeld(0x100))
         {
-            func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, 0x28);
+            func_ov015_0219015c((Struct_ov015_0219015c_2*)scene->unknown_30_, 0x28);
         }
         else
         {
-            short var8 = arg0->unknown_2c4_.lastSelectableIndex_5e_;
-            int var9 = arg0->unknown_2c4_.cursorIndex_60_ + 8;
-            if (var9 > var8)
-                var9 = var8;
-            arg0->unknown_2c4_.cursorIndex_60_ = var9;
+            short lastSelectableIndex = scene->unknown_2c4_.lastSelectableIndex_5e_;
+            int cursorIndexBelow = scene->unknown_2c4_.cursorIndex_60_ + 8;
+            if (cursorIndexBelow > lastSelectableIndex)
+                cursorIndexBelow = lastSelectableIndex;
+            scene->unknown_2c4_.cursorIndex_60_ = cursorIndexBelow;
         }
-        arg0->isRedrawNeeded_350_ = 1;
+        scene->isRedrawNeeded_350_ = 1;
         return;
     }
     if (g_keyManager.TestKeysHeld(0x20))
     {
         if (!g_keyManager.TestKeysHeld(0x100))
             return;
-        if (arg0->unknown_2c0_ < arg0->unknown_2bc_)
+        if (scene->unknown_2c0_ < scene->unknown_2bc_)
         {
-            arg0->unknown_2c0_++;
+            scene->unknown_2c0_++;
             return;
         }
-        arg0->unknown_2c0_ = 0;
-        arg0->unknown_2bc_ -= 10;
-        func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, -0x28);
-        arg0->isRedrawNeeded_350_ = 1;
+        scene->unknown_2c0_ = 0;
+        scene->unknown_2bc_ -= 10;
+        func_ov015_0219015c((Struct_ov015_0219015c_2*)scene->unknown_30_, -0x28);
+        scene->isRedrawNeeded_350_ = 1;
         return;
     }
     if (!g_keyManager.TestKeysHeld(0x10))
         return;
     if (!g_keyManager.TestKeysHeld(0x100))
         return;
-    if (arg0->unknown_2c0_ < arg0->unknown_2bc_)
+    if (scene->unknown_2c0_ < scene->unknown_2bc_)
     {
-        arg0->unknown_2c0_++;
+        scene->unknown_2c0_++;
         return;
     }
-    arg0->unknown_2c0_ = 0;
-    arg0->unknown_2bc_ -= 10;
-    func_ov015_0219015c((Struct_ov015_0219015c_2*)arg0->unknown_30_, 0x28);
-    arg0->isRedrawNeeded_350_ = 1;
+    scene->unknown_2c0_ = 0;
+    scene->unknown_2bc_ -= 10;
+    func_ov015_0219015c((Struct_ov015_0219015c_2*)scene->unknown_30_, 0x28);
+    scene->isRedrawNeeded_350_ = 1;
 }

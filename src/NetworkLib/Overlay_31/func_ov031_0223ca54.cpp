@@ -2,7 +2,7 @@
 
 extern "C" void* GetSpriteOAMEntry_ov031_0223baa0(void* sprite, int entryIndex);
 extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex);
-extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
+extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteIndex);
 struct OAMAllocation_ov031_02222ce4;
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 extern "C" void func_020b20b0(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);

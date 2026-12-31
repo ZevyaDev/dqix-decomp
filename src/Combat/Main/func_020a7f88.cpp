@@ -9,7 +9,7 @@
 
 struct Struct_020a7f88;
 extern "C" void ResetArrivalPoint_020a810c(Struct_020a7f88* arrivalPoint);
-extern "C" void func_020a8128(unsigned char* arg0);
+extern "C" void ResetTeleportDestination_020a8128(unsigned char* destination);
 
 struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
@@ -27,8 +27,8 @@ struct Struct_020a7f88_2 {
     unsigned short zoneId_18_, shipZoneId_1a_, shipFeatureId_1c_, unknown_1e_;
     unsigned int shipX_20_, shipZ_24_, pNext_28_;
 };
-struct Struct_020a825c_2 { Struct_020a7f88_2* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
-extern "C" void func_020a825c(Struct_020a825c_2* arg0, Struct_020a7f88_2* arg1);
+struct Struct_020a825c_2 { Struct_020a7f88_2* pDestinations_0_; unsigned short destinationCapacity_4_; unsigned short destinationCount_6_; };
+extern "C" void AddTeleportDestination_020a825c(Struct_020a825c_2* destinationList, Struct_020a7f88_2* destination);
 
 struct Struct_02109fe0_2 { SafeAllocator* pAllocator_0_; Struct_020a825c_2* pDestinationList_4_; };
 extern Struct_02109fe0_2 data_02109fe0;
@@ -38,8 +38,8 @@ extern const char gStringFormat_020f1b94;
 extern "C" ARM int func_020a7f88(unsigned char* arg0) {
     Struct_020a7f88_2 var0;
     ResetArrivalPoint_020a810c((Struct_020a7f88*)&var0.arrivalPoint_8_);
-    func_020a8128((unsigned char*)&var0);
-    func_020a8128((unsigned char*)&var0);
+    ResetTeleportDestination_020a8128((unsigned char*)&var0);
+    ResetTeleportDestination_020a8128((unsigned char*)&var0);
 
     var0.dqLocationId_0_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)arg0))->ToInt();
     var0.unknown_2_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x8)))->ToInt();
@@ -64,6 +64,6 @@ extern "C" ARM int func_020a7f88(unsigned char* arg0) {
     sprintf((char*)var0.pName_4_, &gStringFormat_020f1b94, var1);
     ((char*)var0.pName_4_)[var3] = 0;
 
-    func_020a825c(data_02109fe0.pDestinationList_4_, &var0);
+    AddTeleportDestination_020a825c(data_02109fe0.pDestinationList_4_, &var0);
     return 1;
 }
