@@ -205,7 +205,7 @@ struct Struct_ov006_02158478_2 {
 
 struct Struct_ov009_02184a18_2 {
     char unknown_0_[4];
-    int unknown_4_[0x14];
+    int touchCursor_4_[0x14];
     int unknown_54_[0x10];
     unsigned char unknown_94_[4];
 };
@@ -484,7 +484,7 @@ struct Struct_ov009_0218742c_9 {
     int vocation_950_;
 };
 
-struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 unknown_14c_[5]; char unknown_160_[0xdc]; };
+struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 packedStats_14c_[5]; char unknown_160_[0xdc]; };
 
 struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char unknown_3c_[0x18]; };
 
@@ -599,7 +599,7 @@ struct Struct_ov009_021842a0_8 {
 
 struct Struct_ov009_021885b8 {
     unsigned char unknown_0_[0x568];
-    short unknown_568_;
+    short objectIndex_568_;
 };
 
 struct Struct_ov009_021842a0_9 {
@@ -646,13 +646,13 @@ struct Struct_ov009_02187b34_4 {
 struct Struct_ov005_0215840c_5 { char unknown_0_[0x488]; Struct_ov009_02187b34_4 unknown_488_; };
 
 struct Struct_ov009_02189854 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_;
+    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, rowCount_1c_;
 };
 
 struct Struct_ov009_02189854_2 {
     unsigned char unknown_0_[0xbb0];
     unsigned char unknown_bec_[12];
-    int unknown_bf8_;
+    int cursorRowCount_bf8_;
     unsigned char unknown_bfc_[0xc2c - 0xbfc];
     Struct_ov009_02189854 cursorLayout_c2c_;
     short unknown_c4c_, unknown_c4e_, unknown_c50_, cursorHeight_c52_;
@@ -749,7 +749,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void*, const void*, unsigned int);
-extern "C" void func_ov023_021e5e68(void*, int, int);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(void*, int, int);
 extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -921,7 +921,7 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7e8_ = (Sprite_0205ac40_2*)arg1->Allocate(0x3e8);
     var0->unknown_7ec_ = (SpriteAnimationList_0205a254*)arg1->Allocate(8);
-    if (var0->unknown_d95_ != 0) return;
+    if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
     var0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
     var0->unknown_b4_->ResetAllocatorPointer();
@@ -1136,7 +1136,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
     {
         Struct_ov006_02158478_2* var1 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)&arg0->unknown_1f8_[1]);
         if (var1 != NULL && IsTextWindowReady_0204c7cc((unsigned char*)var1) != 0 && !(var1->unknown_c5_ & 2))
-            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.unknown_4_, -1);
+            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.touchCursor_4_, -1);
     }
     UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[0], var0);
     arg0->unknown_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);
@@ -1268,8 +1268,8 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
     *(volatile unsigned int*)0x04000444 = 0;
     DrawCharacterModel_ov023_021e5628(var0->pShownModel_7f8_, 0);
     if (var0->flags_d9c_ & 0x200) {
-        var0->unknown_878_.Draw(true);
-        var0->unknown_cd8_.Draw(true);
+        var0->wingsModel_878_.Draw(true);
+        var0->effectModel_cd8_.Draw(true);
     }
     *(volatile unsigned int*)0x04000448 = 1;
 }
@@ -1645,8 +1645,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         equippedItems.itemIds_0_[3] = hairstyleItemId;
         memcpy(appearance, &equippedItems, 0x14);
         appearance->unknown_16_ = -1;
-        func_ov023_021e5e68(menu->unknown_7f0_[0], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->unknown_7f0_[1], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->unknown_7f0_[0], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->unknown_7f0_[1], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
 
         if (menu->unknown_da2_ != 0)
         {
@@ -1917,9 +1917,9 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var2 == -3)
         {
-            if (arg0->unknown_d95_ == 1)
+            if (arg0->isCompanion_d95_ == 1)
                 arg0->flags_d9c_ &= ~0x400;
-            else if (arg0->unknown_d95_ == 0)
+            else if (arg0->isCompanion_d95_ == 0)
                 *((unsigned char*)var0 + 0x6174) = 0;
             SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
             return;
@@ -2306,7 +2306,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
     }
 }
 
-inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->unknown_14c_; }
+inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->packedStats_14c_; }
 
 extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu) {
     GameState* gameState = GameState::GetInstance();
@@ -2696,8 +2696,8 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
             Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->unknown_488_;
             unsigned char var11 = arg0->unknown_da4_[var9];
             func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
             arg0->unknown_d9c_ &= ~0x20000;
         }
         arg0->unknown_d9c_ &= ~4;
@@ -2709,7 +2709,7 @@ extern "C" ARM void func_ov009_021885b8(Struct_ov009_02184a18* arg0) {
     if (var0->flags_d9c_ & 2) {
         void* var1 = var0->pNextModel_7fc_;
         Struct_ov009_021885b8* var2 = (Struct_ov009_021885b8*)var0->pMemberData_d88_;
-        StartCharacterModelLoad_ov023_021e5974(var1, var2, var2->unknown_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(var1, var2, var2->objectIndex_568_, 0, 0);
         var0->flags_d9c_ = (var0->flags_d9c_ | 4) & ~2;
     }
 }
@@ -2809,8 +2809,8 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     else if (step == 2)
     {
         func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
     else if (step == 5)
     {
@@ -3262,7 +3262,7 @@ extern "C" int func_ov009_0218a8b4(Struct_ov009_02189854_2* arg0, int arg1, int 
         int var6 = var3->unknown_10_;
         int var7 = var3->unknown_14_;
         int var8 = var3->unknown_18_;
-        int var9 = var3->unknown_1c_;
+        int var9 = var3->rowCount_1c_;
         int var10 = -4;
         for (int var11 = 0; var11 < var9; ++var11) {
             for (int var12 = 0; var12 < var8; ++var12) {
@@ -3297,7 +3297,7 @@ extern "C" int func_ov009_0218a8b4(Struct_ov009_02189854_2* arg0, int arg1, int 
                 var4 = var3->unknown_8_;
         }
 
-        int var17 = arg0->unknown_bf8_;
+        int var17 = arg0->cursorRowCount_bf8_;
         int var18 = GetMenuCursorItemCount_0205bafc(arg0->unknown_bec_);
         if (var17 == 1 && var18 == 8 && var10 >= 0 && var10 != 0x65 && var10 != 0x6c) {
             ConfigureStepCursor_ov009_02188c2c((CompanionCreationMenu_ov009_021842a0*)arg0);
@@ -3337,7 +3337,7 @@ extern "C" ARM int func_ov009_0218aab0(CompanionCreationMenu_ov009_021842a0* arg
         var1 = arg0->nameLengths_d8a_[arg0->gender_da3_] - 1;
     } else if (memcmp(var0, data_ov009_0218bc85, 2) == 0) {
     } else if (memcmp(var0, data_ov009_0218bc88, 2) == 0) {
-        if (arg0->unknown_d95_ == 1) {
+        if (arg0->isCompanion_d95_ == 1) {
             func_ov009_0218b850(arg0);
             arg0->flags_d9c_ |= 0x8000;
         }

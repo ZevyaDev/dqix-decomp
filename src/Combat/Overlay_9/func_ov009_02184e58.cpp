@@ -703,7 +703,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void func_ov023_021e5e68(void* arg0, short arg1, short arg2);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, short widthScale, short heightScale);
 extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void func_ov023_021da274(void* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
@@ -951,8 +951,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         equippedItems.itemIds_0_[3] = hairstyleItemId;
         memcpy(appearance, &equippedItems, 0x14);
         appearance->unknown_16_ = -1;
-        func_ov023_021e5e68(MODEL0, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(MODEL1, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(MODEL0, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(MODEL1, appearance->widthScale_18_, appearance->heightScale_1a_);
 
         if (menu->vocation_da2_ != 0)
         {
@@ -1315,9 +1315,9 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var2 == -3)
         {
-            if (arg0->unknown_d95_ == 1)
+            if (arg0->isCompanion_d95_ == 1)
                 arg0->flags_d9c_ &= ~0x400;
-            else if (arg0->unknown_d95_ == 0)
+            else if (arg0->isCompanion_d95_ == 0)
                 #if defined(jpn)
                 *((unsigned char*)var0 + 0x6174) = 0;
 #else

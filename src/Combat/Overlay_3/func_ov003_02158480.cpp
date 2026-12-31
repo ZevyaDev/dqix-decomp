@@ -17,8 +17,8 @@ struct Struct_ov003_02158334_3 {
 #else
     char unknown1_24_[0x1f2 - 0x24];
 #endif
-    unsigned char unknown_1f2_[4];
-    unsigned char unknown_1f6_;
+    unsigned char partyOrder_1f2_[4];
+    unsigned char memberCount_1f6_;
     signed char memberIndex_1f7_;
 };
 

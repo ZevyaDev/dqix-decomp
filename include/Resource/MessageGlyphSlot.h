@@ -38,8 +38,8 @@ struct Struct_0204166c {
     unsigned char unknown_16_2_ : 1;
     unsigned char unknown_16_3_ : 1;
     unsigned char unknown_16_4_ : 4;
-    unsigned char unknown_17_;
-    FontGlyph_020420e8* unknown2_18_;
+    unsigned char glyphIndex_17_;
+    FontGlyph_020420e8* pGlyph_18_;
 #endif
 };
 

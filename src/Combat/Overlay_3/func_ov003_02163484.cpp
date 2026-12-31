@@ -68,7 +68,7 @@ struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" Struct_ov003_0216253c * GetPattyMemberByIndex_ov003_02160bd0(void*, int);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
-extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
@@ -111,7 +111,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
                 *(unsigned int *) ((int) pattyMenu + REGION_OFF_464) |= 0x800000;
             }
         }
-        if (func_ov003_02160854(pattyMenu) != 0) {
+        if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0) {
             int pattyMemberIndex = pattyMenu->partWithCursorTextId_494_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, pattyMenu->activeWindowId_488_);
             pattyMemberIndex += pattyMenu->pageIndex_49f_ * 4;
             Struct_ov003_0216253c *pattyMember = GetPattyMemberByIndex_ov003_02160bd0(pattyMenu, pattyMemberIndex);

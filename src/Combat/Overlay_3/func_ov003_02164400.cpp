@@ -45,7 +45,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void func_ov003_021612c0(void* arg0);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(void* pattyMenu);
-extern "C" int func_ov003_02160854(void* arg0);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(void* pattyMenu);
 extern "C" void func_ov003_0215f698(void* arg0, void* arg1);
 struct Struct_ov003_02164400_2;
 extern "C" void* func_ov003_0215f650(struct Struct_ov003_02164400_2* arg0, struct Struct_ov003_02164400_2* arg1);
@@ -348,7 +348,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         if (isRedrawn == 0 && inline_ov003_02164400(menu, 0x1000000)) {
             RefreshVisitWorldList_ov003_021666c4(menu);
         }
-        if (func_ov003_02160854(menu) != 0) {
+        if (IsPattyMenuConfirmPressed_ov003_02160854(menu) != 0) {
             int firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short*)(menu + HI(0x488)));
             *(short*)(menu + HI(0x498)) = *(short*)(menu + HI(0x496)) - firstTextId;
             *(short*)(menu + HI(0x498)) = *(short*)(menu + HI(0x498)) + (((signed char)menu[HI(0x4a0)]) << 2);

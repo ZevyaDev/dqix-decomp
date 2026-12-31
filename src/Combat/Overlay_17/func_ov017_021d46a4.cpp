@@ -66,7 +66,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void PlaceSummonedMonsterBeforeMember_0207964c(GameObject*);
 extern "C" Struct_020795e8_2* FindFieldMonsterData_0206ef18(void*, int);
-extern "C" void func_020795e8(Struct_020795e8*, Struct_020795e8_2*);
+extern "C" void ApplyFieldMonsterData_020795e8(Struct_020795e8*, Struct_020795e8_2*);
 
 // USA: SpawnFieldMonsterFromPackets_ov017_021d46a4
 extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* pendingFieldMonsterSpawn) {
@@ -122,7 +122,7 @@ extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(void*, Struct_ov
     SetFieldMonsterState_02076ccc(monster, pendingFieldMonsterSpawn->state_1c_);
     PlaceSummonedMonsterBeforeMember_0207964c(monster);
     Struct_020795e8_2* fieldMonsterData = FindFieldMonsterData_0206ef18(activeZone->fieldMonsterList_304_, (short)pendingFieldMonsterSpawn->monsterId_a_);
-    if (fieldMonsterData) func_020795e8((Struct_020795e8*)monster, fieldMonsterData);
+    if (fieldMonsterData) ApplyFieldMonsterData_020795e8((Struct_020795e8*)monster, fieldMonsterData);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

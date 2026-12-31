@@ -17,7 +17,7 @@ struct LocalWireless_0202c1a4;
 struct Struct_ov017_021be40c {
     unsigned char unknown_0_[0x10];
     Vector3i unknown_10_;
-    int unknown_1c_;
+    int entranceZoneId_1c_;
 };
 
 struct Struct_ov017_021cfb0c {
@@ -46,7 +46,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
 extern "C" int func_0201b588(int arg0);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
-extern "C" void func_ov017_021be40c(struct Struct_ov017_021be40c* arg0);
+extern "C" void ResetGuestGrottoExitTask_ov017_021be40c(struct Struct_ov017_021be40c* task);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
 // USA: func_ov017_021cfb0c
@@ -101,9 +101,9 @@ extern "C" ARM void func_ov017_021cfb0c(int arg0, void* arg1, GameState* arg2, s
     }
 
     var6 = arg3->unknown_3ca4_;
-    func_ov017_021be40c(var6);
+    ResetGuestGrottoExitTask_ov017_021be40c(var6);
     var6->unknown_10_ = var7;
-    var6->unknown_1c_ = var2->unknown_c_;
+    var6->entranceZoneId_1c_ = var2->unknown_c_;
     AppendToQueue_020469b4((Queue_0201bdac_2*)var4, (QueueNode_0201bdac*)var6);
 }
 

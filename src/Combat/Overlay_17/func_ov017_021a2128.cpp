@@ -66,7 +66,7 @@ extern "C" Struct_ov017_021a2128_2* FindFieldEncounterMonster_0209be84(FieldEnco
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3fix*);
 extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_020795e8(Struct_020795e8*, Struct_020795e8_2*);
+extern "C" void ApplyFieldMonsterData_020795e8(Struct_020795e8*, Struct_020795e8_2*);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void func_02076cc4(Struct_02076cc4*, int);
 extern "C" int AllocateFieldMonsterId_ov017_021a1944();
@@ -109,7 +109,7 @@ extern "C" ARM int SpawnFieldMonster_ov017_021a2128(Struct_ov017_021a2128* gameR
     monster->obj3D_0_.SetRadius(monsterData->radius_c_ << 2);
     monster->obj3D_0_.SetHeight(monsterData->height_e_);
     Struct_020795e8_2* appliedFieldMonsterData = (Struct_020795e8_2*)FindFieldMonsterData_0206ef18(activeZone->fieldMonsterList_304_, (short)monsterId);
-    if (appliedFieldMonsterData) func_020795e8((Struct_020795e8*)monster, appliedFieldMonsterData);
+    if (appliedFieldMonsterData) ApplyFieldMonsterData_020795e8((Struct_020795e8*)monster, appliedFieldMonsterData);
     int objectScale = (int)(((long long)scale * 0x10a + 0x800) >> 12);
     monster->obj3D_0_.SetScale(objectScale, objectScale, objectScale);
     SetFieldMonsterState_02076ccc(monster, 0);

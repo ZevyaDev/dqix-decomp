@@ -57,7 +57,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160b50(void *);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
-extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
 
@@ -94,7 +94,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
         pattyMenu->pCursorTextId_470_ = &pattyMenu->menuCursorTextId_48a_;
         SetMenuLayoutWindowPalette_02080c68(menuLayout, pattyMenu->activeWindowId_488_, 0);
         short *messageIds = &pattyMenu->messageId_484_;
-        if (func_ov003_02160854(pattyMenu) != 0) {
+        if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)pattyMenu->keyRepeat_308_);
             pattyMenu->pCursorTextId_470_ = 0;

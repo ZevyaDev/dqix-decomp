@@ -21,7 +21,7 @@ enum { Enum_ov003_02161344_912 = 0x390 };
 struct Struct_020676e0;
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsCameraTurningEnabled_020a27c4(struct Struct_020676e0* camera);
-extern "C" int func_ov003_02160854(void* arg0);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(void* pattyMenu);
 
 struct Struct_ov003_02160a68;
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(struct Struct_ov003_02160a68* pattyMenu);
@@ -52,7 +52,7 @@ extern "C" ARM int UpdatePattyMenuYesNoChoice_ov003_02161344(char* pattyMenu) {
         isLPressed = (g_keyManager.TestKeysPressed(0x200) != 0) ? 1 : 0;
     }
 
-    if (func_ov003_02160854(pattyMenu) != 0 || isLPressed != 0) {
+    if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0 || isLPressed != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         answer = -1;
         if (*(short*)(pattyMenu + Enum_ov003_02161344_1180) == 0x2c) {

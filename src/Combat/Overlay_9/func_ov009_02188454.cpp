@@ -47,7 +47,7 @@ struct Struct_ov009_02188454;
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_02188454*);
 extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(Struct_ov009_021863d0* characterModel);
 extern "C" void func_ov009_02188bf8(unsigned char*, int, short*, short*);
-extern "C" void func_ov023_021e5e68(Struct_ov009_021863d0* arg0, int arg1, int arg2);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(Struct_ov009_021863d0* characterModel, int widthScale, int heightScale);
 extern "C" int func_020d2ff0(const char* arg0);
 
 // USA: ShowNextCompanionModel_ov009_02188454
@@ -88,8 +88,8 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
             Struct_ov009_02187b34* appearance = &menu->pMemberData_d88_->appearance_488_;
             unsigned char bodyType = menu->unknown_da4_[gender];
             func_ov009_02188bf8((unsigned char*)menu, bodyType, &appearance->widthScale_18_, &appearance->heightScale_1a_);
-            func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
-            func_ov023_021e5e68(menu->unknown_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(menu->unknown_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
             menu->flags_d9c_ &= ~0x20000;
         }
         menu->flags_d9c_ &= ~4;

@@ -159,7 +159,7 @@ extern "C" Struct_02099a68* func_02011584(void* arg0);
 extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
 extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);
-extern "C" void func_ov000_0215d414(Struct_01ff91ac_22* arg0, Struct_ov017_021b7284_3* arg1);
+extern "C" void SetUpBattleEnemyGroups_ov000_0215d414(Struct_01ff91ac_22* battle, Struct_ov017_021b7284_3* enemySetup);
 extern "C" void InitBattleScene_ov000_02160140(void* battleScene);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
 extern "C" void func_ov000_021605d0(unsigned char* arg0, Struct_ov000_021605d0* arg1);
@@ -292,7 +292,7 @@ done:
     enemySetup.monsterCounts_c_[0] = chosenEncounter.monsterCounts_8_[0];
     enemySetup.monsterCounts_c_[1] = chosenEncounter.monsterCounts_8_[1];
     enemySetup.monsterCounts_c_[2] = chosenEncounter.monsterCounts_8_[2];
-    func_ov000_0215d414(battleManager->pBattle_6b0_, &enemySetup);
+    SetUpBattleEnemyGroups_ov000_0215d414(battleManager->pBattle_6b0_, &enemySetup);
 #if defined(jpn)
     battleManager->pBattleScene_6ac_ = battleManager->allocator_8_.Allocate(0x79fc);
 #else

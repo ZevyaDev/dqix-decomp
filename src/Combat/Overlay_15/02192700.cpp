@@ -108,7 +108,7 @@ struct Struct_ov015_02192700_9;
 extern "C" void func_ov015_0219313c(Struct_ov015_02192700_9*, int, int);
 struct Struct_ov015_02192700_10;
 extern "C" void func_ov015_02193150(Struct_ov015_02192700_10*, int);
-extern "C" void func_0202a6c4(struct Struct_ov015_02192700_2* arg0);
+extern "C" void UpdateTextMenuLayout_0202a6c4(struct Struct_ov015_02192700_2* menu);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" struct Struct_ov015_02192700_7* func_ov015_0218f344(void* arg0);
 
@@ -425,7 +425,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
         }
         func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
         func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, scene->pageCursorRows_268_[scene->menuPage_1a4_]);
-        func_0202a6c4(&scene->textMenu_2c4_);
+        UpdateTextMenuLayout_0202a6c4(&scene->textMenu_2c4_);
         OpenTextMenu_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     } else {
         struct Struct_ov015_02192700_7* countedPackage;
@@ -458,7 +458,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
         }
         func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
         func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, 0);
-        func_0202a6c4(&scene->textMenu_2c4_);
+        UpdateTextMenuLayout_0202a6c4(&scene->textMenu_2c4_);
         OpenTextMenu_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     }
 

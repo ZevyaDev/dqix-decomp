@@ -17,11 +17,11 @@ extern "C" ARM void ClearGlyphEntry_0204166c(Struct_0204166c* arg0) {
     arg0->unknown_16_1_ = 0;
     arg0->unknown_16_2_ = 0;
 #else
-    arg0->unknown2_18_ = NULL;
+    arg0->pGlyph_18_ = NULL;
     arg0->isUploadPending_16_0_ = 0;
     arg0->unknown_16_1_ = 0;
     arg0->unknown_16_2_ = 0;
     arg0->unknown_16_3_ = 0;
-    arg0->unknown_17_ = 0;
+    arg0->glyphIndex_17_ = 0;
 #endif
 }

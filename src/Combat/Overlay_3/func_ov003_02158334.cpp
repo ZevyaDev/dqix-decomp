@@ -12,8 +12,8 @@ struct Struct_020200c0 {
 };
 
 struct Struct_ov003_02158334 {
-    char unknown_0_[0x30];
-    unsigned short unknown_30_;
+    char name_0_[0x30];
+    unsigned short maxHP_30_;
 };
 
 struct Struct_ov000_0215ab88 {
@@ -28,8 +28,8 @@ struct Struct_ov003_02158334_3 {
     char unknown_0_[0x18];
     Struct_ov003_02158334_2* pMenuLayout_18_;
     char unknown_1c_[Enum_ov003_02158334_498 - 0x1c];
-    unsigned char unknown_1f2_[4];
-    unsigned char unknown_1f6_;
+    unsigned char partyOrder_1f2_[4];
+    unsigned char memberCount_1f6_;
 };
 
 struct MenuLayout_02080f8c;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov003_02158334(Struct_ov003_02158334_3* arg0) {
     int var1 = 3;
     int var2 = 10;
 
-    switch (arg0->unknown_1f6_) {
+    switch (arg0->memberCount_1f6_) {
     case 3:
         var1 = 4;
         var2 = 0xc;
@@ -56,13 +56,13 @@ extern "C" ARM void func_ov003_02158334(Struct_ov003_02158334_3* arg0) {
     }
 
     Struct_ov003_02158334_2* var3 = arg0->pMenuLayout_18_;
-    for (unsigned char var4 = 0; var4 < arg0->unknown_1f6_; var4++) {
-        Struct_ov000_0215ab88* var5 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_1f2_[var4]);
+    for (unsigned char var4 = 0; var4 < arg0->memberCount_1f6_; var4++) {
+        Struct_ov000_0215ab88* var5 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->partyOrder_1f2_[var4]);
         if (var5 != NULL) {
             int var6 = 0xf;
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var3, var2, (int)var5->unknown_134_->unknown_0_);
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var3, var2, (int)var5->unknown_134_->name_0_);
 
-            int var7 = var5->unknown_134_->unknown_30_;
+            int var7 = var5->unknown_134_->maxHP_30_;
             float var8;
             if (var7 == 0.0f) {
                 var8 = 0.0f;

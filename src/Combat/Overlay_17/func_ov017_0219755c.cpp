@@ -6,7 +6,7 @@ struct Queue_02046b1c;
 extern "C" int GetQueueHead_02046b1c(struct Queue_02046b1c* queue);
 extern "C" void TryStartLadderClimb_ov017_021975e4(void* gameResources);
 extern "C" void UpdateDoorInteraction_ov017_02197a64(void* gameResources);
-extern "C" void func_ov017_0219814c(void* arg0);
+extern "C" void UpdateOccupiedTriggerFeature_ov017_0219814c(void* arg0);
 extern "C" void ApplyZoneCameraFeature_ov017_021982ac(void* gameResources);
 extern "C" void func_ov017_021983e0(void* arg0);
 extern "C" void func_ov017_021984f4(void* arg0);
@@ -35,7 +35,7 @@ extern "C" ARM void UpdateZoneFeatureInteractions_ov017_0219755c(unsigned char* 
 
 	TryStartLadderClimb_ov017_021975e4(gameResources);
 	UpdateDoorInteraction_ov017_02197a64(gameResources);
-	func_ov017_0219814c(gameResources);
+	UpdateOccupiedTriggerFeature_ov017_0219814c(gameResources);
 	ApplyZoneCameraFeature_ov017_021982ac(gameResources);
 	func_ov017_021983e0(gameResources);
 	func_ov017_021984f4(gameResources);

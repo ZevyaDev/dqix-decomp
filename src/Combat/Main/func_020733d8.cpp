@@ -38,7 +38,7 @@ extern "C" int GetPartyLeaderObjectIndex_02039888(void* object);
 
 extern "C" void func_02034104(void* arg0, GameObject* arg1);
 
-struct Struct_02028430_2 { unsigned char unknown_0_; unsigned char unknown_1_[0xF]; };
+struct Struct_02028430_2 { unsigned char id_0_; unsigned char unknown_1_[0xF]; };
 struct Struct_02028430 { unsigned char unknown_0_[2]; unsigned char nodeCount_2_; unsigned char unknown_3_; struct Struct_02028430_2* pNodes_4_; };
 extern "C" struct Struct_02028430_2* GetNodeGraphNodeByIndex_02028430(struct Struct_02028430* graph, int nodeIndex);
 

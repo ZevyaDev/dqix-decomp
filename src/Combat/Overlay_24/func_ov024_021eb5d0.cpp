@@ -277,7 +277,7 @@ extern "C" int CollectPartyActionTargets_ov000_021540c8(void*, void*, int);
 extern "C" int func_ov000_0215440c(void* arg0, void* arg1, void* arg2);
 extern "C" int func_ov024_021eaa50(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50* arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
 extern "C" short func_ov000_0215cda0(void* arg0);
-extern "C" int func_ov024_021e8dc0(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, short* arg3, int arg4);
+extern "C" int RepeatTargetIndicesPerHit_ov024_021e8dc0(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* actionData, short* targetIndices, int arg4);
 extern "C" int GetLevel_0202053c(void* gameObject);
 struct Random;
 float NextRandomFloatScaled(Random*, float, float, int);
@@ -376,7 +376,7 @@ extern "C" struct Struct_ov024_021eb5d0_7* GetActionActor_ov000_02160094(BattleA
 extern "C" void ClearSuperHighTension_020881ac(void* stats);
 extern "C" void ClearTension_02088234(void* stats);
 extern "C" void func_ov024_021e80e4(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eb5d0_9* arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3, int arg4, struct Struct_ov024_021eaa50_2* arg5);
-extern "C" unsigned short func_ov024_021e99d8(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eb5d0_9* arg1, struct Struct_ov024_021eaa50_2* arg2);
+extern "C" unsigned short SelectActionMessage_ov024_021e99d8(struct Struct_ov024_021ea4d0* actionRunner, struct Struct_ov024_021eb5d0_9* action, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" int ConsumeBattleItem_020ddb38(int memberIndex, int itemIndex, void* panel, void* random);
@@ -483,7 +483,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         targetCount = targetCount + 1;
     }
     actionRunner->hasExtraAttack_78_ = 0;
-    targetCount = func_ov024_021e8dc0(actionRunner, actorIndex, actionData, targetIndices.combatantIndices_0_, targetCount);
+    targetCount = RepeatTargetIndicesPerHit_ov024_021e8dc0(actionRunner, actorIndex, actionData, targetIndices.combatantIndices_0_, targetCount);
     damageState.flags_4_ = 0;
     actionRunner->successCount_14_ = 0;
     actionRunner->firstAffectedTargetIndex_44_ = -1;
@@ -1003,7 +1003,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
     if (actionRunner->hasActionMessage_6e_ == 0) {
         func_ov024_021e80e4(actionRunner, action, actionData, (damageState.flags_4_ & 2) != 0, hasCounterattack, messageActionData);
     }
-    action->messageId_18_ = func_ov024_021e99d8(actionRunner, action, actionData);
+    action->messageId_18_ = SelectActionMessage_ov024_021e99d8(actionRunner, action, actionData);
     if ((action->flags_a_ & 1) != 0) {
         action->criticalMessageId_22_ = SelectPartyOrEnemyMessage_ov024_021da644(action->pFirstActor_10_->combatantIndex_20_, actionData->unknown_28_.partyCriticalMessageId_2_4_, actionData->unknown_2c_.enemyCriticalMessageId_0_0_);
     }

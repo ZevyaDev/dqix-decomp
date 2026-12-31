@@ -17,7 +17,7 @@ extern "C" int ClearMenuLayoutWindowHighlights_020804fc(void *menuLayout, int wi
 extern "C" int SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char*, int, int);
 struct Struct_020813ec_3;
 extern "C" int func_02081498(void*, void*, Struct_020813ec_3*);
-extern "C" int func_02081574(void *arg0, void *arg1, void *arg2);
+extern "C" int DrawMenuLayoutWindowTexts_02081574(void *menuLayout, void *textWindow, void *windowEntry);
 struct TextWindow_0204fbf8_2;
 extern "C" int LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
 
@@ -44,7 +44,7 @@ extern "C" ARM int OpenMenuLayoutWindow_020813ec(void *menuLayout, int windowId)
     if (window != 0) {
         SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)window, characterDataOffset, windowId);
         func_02081498(menuLayout, (void *)window, (Struct_020813ec_3*)windowEntry);
-        func_02081574(menuLayout, (void *)window, (void *)windowEntry);
+        DrawMenuLayoutWindowTexts_02081574(menuLayout, (void *)window, (void *)windowEntry);
         LoadTextWindowCharacterData_0204fbf8((TextWindow_0204fbf8_2*)window);
     }
 

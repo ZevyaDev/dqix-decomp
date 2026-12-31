@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02028430_2 {
-    unsigned char unknown_0_;
+    unsigned char id_0_;
     unsigned char unknown_1_[0xF];
 };
 

@@ -228,7 +228,7 @@ extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char* combatantSlots,
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" void func_ov000_02167434(unsigned char* arg0, int arg1);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, int isSet, int combatantIndex, unsigned char flags);
-extern "C" void func_02054028(void* arg0, int arg1);
+extern "C" void SetPartyMemberNoTextureTimer_02054028(void* partyMember, int timer);
 extern "C" int GetResources_0200fb8c(int* gameState);
 void SetMainBrightness(GameResources* resources, int brightness, int duration);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
@@ -880,7 +880,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 }
             }
             if (combatant->obj3D_.unknown_0_ & 0x100) {
-                func_02054028(combatant, 0x64);
+                SetPartyMemberNoTextureTimer_02054028(combatant, 0x64);
             } else {
                 combatant->obj3D_.SetNoTextureTimer(2);
             }

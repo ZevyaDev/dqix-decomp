@@ -13,27 +13,27 @@ struct Struct_ov017_021be40c {
 	int unknown_10_;                    // 0x10
 	int unknown_14_;                    // 0x14
 	int unknown_18_;                    // 0x18
-	int unknown_1c_;                    // 0x1c
-	int unknown_20_;                    // 0x20
-	SafeAllocator unknown_24_;    // 0x24
-	unsigned char unknown_38_;          // 0x38
+	int entranceZoneId_1c_;                    // 0x1c
+	int loadTaskId_20_;                    // 0x20
+	SafeAllocator allocator_24_;    // 0x24
+	unsigned char memberObjectMask_38_;          // 0x38
 	unsigned char unknown_39_;          // 0x39
-	unsigned char unknown_3a_[0x10];    // 0x3a
+	unsigned char pendingGrotto_3a_[0x10];    // 0x3a
 };
 
-// USA: func_ov017_021be40c
-extern "C" ARM void func_ov017_021be40c(Struct_ov017_021be40c* arg0) {
-	ResetQueueNode_0204693c(&arg0->unknown_0_);
-	arg0->unknown_0_.type_0_ = 0x4e;
-	arg0->unknown_8_ = 0;
-	arg0->unknown_c_ = 0;
-	arg0->unknown_20_ = -1;
-	arg0->unknown_1c_ = 0;
-	arg0->unknown_38_ = 0;
-	arg0->unknown_24_.ResetAllocatorPointer();
-	arg0->unknown_10_ = 0;
-	arg0->unknown_14_ = 0;
-	arg0->unknown_18_ = 0;
-	arg0->unknown_39_ = 0;
-	VectorizedMemset(arg0->unknown_3a_, 0, 0x10);
+// USA: ResetGuestGrottoExitTask_ov017_021be40c
+extern "C" ARM void ResetGuestGrottoExitTask_ov017_021be40c(Struct_ov017_021be40c* task) {
+	ResetQueueNode_0204693c(&task->unknown_0_);
+	task->unknown_0_.type_0_ = 0x4e;
+	task->unknown_8_ = 0;
+	task->unknown_c_ = 0;
+	task->loadTaskId_20_ = -1;
+	task->entranceZoneId_1c_ = 0;
+	task->memberObjectMask_38_ = 0;
+	task->allocator_24_.ResetAllocatorPointer();
+	task->unknown_10_ = 0;
+	task->unknown_14_ = 0;
+	task->unknown_18_ = 0;
+	task->unknown_39_ = 0;
+	VectorizedMemset(task->pendingGrotto_3a_, 0, 0x10);
 }

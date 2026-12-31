@@ -11,70 +11,70 @@ extern "C" int ParseDecimal_02005a94(void* string);
 extern char* gFacilityTagStrings_020f0afc[];
 
 struct Struct_0206f550 {
-    unsigned char unknown_0_[4];
-    int unknown_4_;
-    short unknown_8_[4];
+    unsigned char facilityTypes_0_[4];
+    int tagCount_4_;
+    short tagValues_8_[4];
 };
 
-// USA: func_0206f550
-extern "C" ARM int func_0206f550(struct Struct_0206f550* arg0, char* arg1, char* arg2) {
-    unsigned char* var0 = (unsigned char*)arg1;
-    int var1;
-    char* var2;
-    int var3;
-    unsigned char var4;
-    unsigned char var5;
-    char** var6;
+// USA: ParseFacilityTags_0206f550
+extern "C" ARM int ParseFacilityTags_0206f550(struct Struct_0206f550* facilityTags, char* text, char* outText) {
+    unsigned char* readPosition = (unsigned char*)text;
+    int isFacilityTag;
+    char* tagString;
+    int tagLength;
+    unsigned char facilityType;
+    unsigned char character;
+    char** tagStrings;
 
-    if (arg1 == 0) return 0;
-    if (arg2 == 0) return 0;
-    arg0->unknown_4_ = 0;
-    while ((var5 = *var0) != 0) {
-        if (var5 == '<') {
-            var1 = 0;
-            if (arg0->unknown_4_ < 4) {
-                var4 = 1;
-                var6 = gFacilityTagStrings_020f0afc;
-                while (var4 < 13) {
-                    var2 = var6[var4];
-                    var3 = func_020d2ff0(var2);
-                    if (memcmp(var0, var2, var3) == 0) {
-                        if (var4 == 4 || (unsigned char)(var4 + 0xff) <= 1) {
-                            var0 += var3;
-                            arg0->unknown_8_[arg0->unknown_4_] = (short)ParseDecimal_02005a94(var0);
+    if (text == 0) return 0;
+    if (outText == 0) return 0;
+    facilityTags->tagCount_4_ = 0;
+    while ((character = *readPosition) != 0) {
+        if (character == '<') {
+            isFacilityTag = 0;
+            if (facilityTags->tagCount_4_ < 4) {
+                facilityType = 1;
+                tagStrings = gFacilityTagStrings_020f0afc;
+                while (facilityType < 13) {
+                    tagString = tagStrings[facilityType];
+                    tagLength = func_020d2ff0(tagString);
+                    if (memcmp(readPosition, tagString, tagLength) == 0) {
+                        if (facilityType == 4 || (unsigned char)(facilityType + 0xff) <= 1) {
+                            readPosition += tagLength;
+                            facilityTags->tagValues_8_[facilityTags->tagCount_4_] = (short)ParseDecimal_02005a94(readPosition);
                         }
-                        var1 = 1;
-                        arg0->unknown_0_[arg0->unknown_4_] = var4;
-                        arg0->unknown_4_++;
+                        isFacilityTag = 1;
+                        facilityTags->facilityTypes_0_[facilityTags->tagCount_4_] = facilityType;
+                        facilityTags->tagCount_4_++;
                         break;
                     }
-                    var4++;
+                    facilityType++;
                 }
             }
-            if (var1) {
-                while ((var5 = *var0) != '>') {
-                    if (var5 == 0) return arg0->unknown_4_;
-                    var0++;
+            if (isFacilityTag) {
+                while ((character = *readPosition) != '>') {
+                    if (character == 0) return facilityTags->tagCount_4_;
+                    readPosition++;
                 }
-                var0++;
+                readPosition++;
             } else {
-                while ((var5 = *var0) != '>') {
-                    *arg2 = var5;
-                    var5 = *var0;
-                    if (var5 == 0) return arg0->unknown_4_;
-                    var0++;
-                    arg2++;
+                while ((character = *readPosition) != '>') {
+                    *outText = character;
+                    character = *readPosition;
+                    if (character == 0) return facilityTags->tagCount_4_;
+                    readPosition++;
+                    outText++;
                 }
-                *arg2++ = var5;
-                var0++;
+                *outText++ = character;
+                readPosition++;
             }
         } else {
-            if ((var5 >= 0x81 && var5 <= 0x9f) || (var5 >= 0xe0 && var5 <= 0xea)) {
-                *arg2++ = var5;
-                var0++;
+            if ((character >= 0x81 && character <= 0x9f) || (character >= 0xe0 && character <= 0xea)) {
+                *outText++ = character;
+                readPosition++;
             }
-            *arg2++ = *var0++;
+            *outText++ = *readPosition++;
         }
     }
-    return arg0->unknown_4_;
+    return facilityTags->tagCount_4_;
 }

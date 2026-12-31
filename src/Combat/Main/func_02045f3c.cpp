@@ -69,7 +69,7 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
         if (var3->bitmapIndex_8_ < 0) {
             break;
         }
-        unsigned char var9 = var3->unknown_17_;
+        unsigned char var9 = var3->glyphIndex_17_;
         var5 += GetFontKerning_020425e4(var8, var9, arg8);
         var8 = var9;
         var3->x_c_ = var5;
@@ -84,8 +84,8 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
         } else {
             DrawGlyphQuad_020417b0(var3, arg4, 0, 31);
         }
-        if (var3->unknown2_18_) {
-            var5 += var3->unknown2_18_->width_4_ + 1;
+        if (var3->pGlyph_18_) {
+            var5 += var3->pGlyph_18_->width_4_ + 1;
         }
     }
     *(volatile int*)0x04000448 = 1;

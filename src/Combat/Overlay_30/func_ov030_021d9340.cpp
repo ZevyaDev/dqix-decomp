@@ -104,7 +104,7 @@ extern "C" void func_020dbc9c(Struct_020dbc5c*);
 struct VocationLevelTask_020e3b8c_2;
 extern "C" void ResetVocationLevelTask_020e3c34(VocationLevelTask_020e3b8c_2*);
 struct Struct_ov017_021be40c;
-extern "C" void func_ov017_021be40c(Struct_ov017_021be40c*);
+extern "C" void ResetGuestGrottoExitTask_ov017_021be40c(Struct_ov017_021be40c*);
 extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" void func_ov017_021a5b48(unsigned char* arg0);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -319,7 +319,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
         ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)(resourcesBase + R(0x39e4, (0x3c00 + 4)) + i * 0x28));
     }
 
-    func_ov017_021be40c((Struct_ov017_021be40c*)(*(void**)(resourcesBase + R(0x3a84, (0x3000 + 0xca4)))));
+    ResetGuestGrottoExitTask_ov017_021be40c((Struct_ov017_021be40c*)(*(void**)(resourcesBase + R(0x3a84, (0x3000 + 0xca4)))));
     ResetGestureMenu_ov017_021996fc(resourcesBase);
     func_ov017_021a5b48(resourcesBase);
 

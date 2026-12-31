@@ -6,14 +6,14 @@ extern "C" void DrawTextWindowCursorMark_0204fa0c(void* textWindow, short x, sho
 
 struct Struct_02081574 {
     char unknown_0_[0x6];
-    short unknown_6_;
-    short unknown_8_;
+    short x_6_;
+    short y_8_;
     char unknown_a_[0x12 - 0xa];
-    unsigned char unknown_12_;
-    unsigned char unknown_13_0_ : 4;
+    unsigned char entryType_12_;
+    unsigned char fontSize_13_0_ : 4;
     unsigned char unknown_13_4_ : 4;
     char unknown_14_[0x2a - 0x14];
-    unsigned char unknown_2a_;
+    unsigned char flags_2a_;
 };
 
 #if defined(jpn)
@@ -23,9 +23,9 @@ enum { Enum_02081574_54 = 0x36, Enum_02081574_52 = 0x34 };
 #endif
 
 struct Struct_02081574_2 {
-    short* unknown_0_;
+    short* pTextIds_0_;
     char unknown_4_[0x13 - 4];
-    unsigned char unknown_13_;
+    unsigned char textCount_13_;
 };
 
 struct MenuLayoutTextEntryList_0207f524 {
@@ -35,44 +35,44 @@ struct MenuLayoutTextEntryList_0207f524 {
 
 struct Struct_02081574_3 {
     void* unknown_0_;
-    MenuLayoutTextEntryList_0207f524 unknown_4_;
+    MenuLayoutTextEntryList_0207f524 textEntries_4_;
     char unknown_c_[Enum_02081574_52 - 0xc];
-    short unknown_34_;
-    short unknown_36_;
+    short cursorMarkOffset_34_;
+    short cursorTextId_36_;
 };
 
 typedef void (Struct_02081574_3::*Type_0204cd60)(void*, Struct_02081574*);
 extern Type_0204cd60 gMenuLayoutTextEntryDrawMethods_020e8a54[];
 
-// USA: func_02081574
-extern "C" ARM void func_02081574(void* arg0, void* arg1, void* arg2) {
-    Struct_02081574_3* var0 = static_cast<Struct_02081574_3*>(arg0);
-    Struct_02081574_2* var1 = static_cast<Struct_02081574_2*>(arg2);
-    struct Struct_02081574* var2;
-    short var3;
-    unsigned char var4;
-    if (arg2 == NULL) {
+// USA: DrawMenuLayoutWindowTexts_02081574
+extern "C" ARM void DrawMenuLayoutWindowTexts_02081574(void* menuLayout, void* textWindow, void* windowEntry) {
+    Struct_02081574_3* menuLayoutView = static_cast<Struct_02081574_3*>(menuLayout);
+    Struct_02081574_2* windowEntryView = static_cast<Struct_02081574_2*>(windowEntry);
+    struct Struct_02081574* textEntry;
+    short textId;
+    unsigned char i;
+    if (windowEntry == NULL) {
         return;
     }
-    for (var4 = 0; var4 < var1->unknown_13_; var4++) {
-        var3 = var1->unknown_0_[var4];
-        var2 = (struct Struct_02081574*)FindMenuLayoutTextEntry_0207f6ac(&var0->unknown_4_, var3);
-        if (var2 != NULL) {
-            if (var0->unknown_36_ == var3) {
-                short var5 = var2->unknown_8_;
-                short var6 = (short)(var2->unknown_6_ - var0->unknown_34_);
-                switch (var2->unknown_13_0_) {
+    for (i = 0; i < windowEntryView->textCount_13_; i++) {
+        textId = windowEntryView->pTextIds_0_[i];
+        textEntry = (struct Struct_02081574*)FindMenuLayoutTextEntry_0207f6ac(&menuLayoutView->textEntries_4_, textId);
+        if (textEntry != NULL) {
+            if (menuLayoutView->cursorTextId_36_ == textId) {
+                short cursorY = textEntry->y_8_;
+                short cursorX = (short)(textEntry->x_6_ - menuLayoutView->cursorMarkOffset_34_);
+                switch (textEntry->fontSize_13_0_) {
                 case 8:
-                    var5 = (short)(var5 - 1);
+                    cursorY = (short)(cursorY - 1);
                     break;
                 case 0xc:
-                    var5 = (short)(var5 + 1);
+                    cursorY = (short)(cursorY + 1);
                     break;
                 }
-                DrawTextWindowCursorMark_0204fa0c(arg1, var6, var5);
+                DrawTextWindowCursorMark_0204fa0c(textWindow, cursorX, cursorY);
             }
-            if (!(var2->unknown_2a_ & 1)) {
-                (var0->*gMenuLayoutTextEntryDrawMethods_020e8a54[var2->unknown_12_])(arg1, var2);
+            if (!(textEntry->flags_2a_ & 1)) {
+                (menuLayoutView->*gMenuLayoutTextEntryDrawMethods_020e8a54[textEntry->entryType_12_])(textWindow, textEntry);
             }
         }
     }
