@@ -9,7 +9,7 @@ extern "C" short func_ov000_0215cda0(void*);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,int,int,int);
 struct Struct_ov024_021fe6ec { int unknown_0_[3]; };
-extern Struct_ov024_021fe6ec data_ov024_021fe6ec;
+extern Struct_ov024_021fe6ec gLootGuaranteePercentages_ov024_021fe6ec;
 struct Struct_ov024_021e2298_4 { unsigned short unknown_0_; char unknown_2_[0x14]; unsigned char unknown_16_; unsigned char unknown_17_; };
 struct Struct_ov024_021e2298_5 {unsigned char unknown_0_0_:4;unsigned char unknown_0_4_:2;unsigned char unknown_0_6_:2;};
 struct Struct_ov024_021e2298_6 {char unknown_0_[0x81b1];Struct_ov024_021e2298_5 unknown_81b1_;char unknown_81b2_[2];Struct_ov024_021e2298_4 unknown_81b4_[4];char unknown_8214_[0x8e18-0x81b4-4*0x18];char* unknown_8e18_;};
@@ -23,7 +23,7 @@ extern "C" ARM void* func_ov024_021e2298(Struct_ov024_021e2298_2* arg0,int arg1,
     Struct_ov024_021e2298_6* var1=arg0->unknown_10_;
     if(arg0->unknown_6e_==0){
         char* var2=var1->unknown_8e18_+0x284;
-        Struct_ov024_021fe6ec var3=data_ov024_021fe6ec;
+        Struct_ov024_021fe6ec var3=gLootGuaranteePercentages_ov024_021fe6ec;
         int var4=NextRandomMax((Random*)var1,100);
         int var5=0;
         for(;var5<3;var5++){

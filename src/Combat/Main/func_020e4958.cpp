@@ -24,7 +24,7 @@ struct Struct_020eea50 {
 extern Struct_020eea50 data_020eea50[];
 struct Struct_020eea08 { char unknown_0_[6]; };
 extern Struct_020eea08 gGermanArticleTable_020eea08[];
-extern char data_020f2dcf[];
+extern char gSpaceText_020f2dcf[];
 
 // USA: func_020e4958
 extern "C" ARM void func_020e4958(char** arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
@@ -54,7 +54,7 @@ extern "C" ARM void func_020e4958(char** arg0, int arg1, int arg2, int arg3, int
                     if (arg5 != -1) {
                         var5 += sprintf(var5, gGermanArticleTable_020eea08[var7->unknown_0_[arg5]].unknown_0_);
                         var4 += var7->unknown_8_ + 1;
-                        if (*var4 != ' ') var5 += sprintf(var5, data_020f2dcf);
+                        if (*var4 != ' ') var5 += sprintf(var5, gSpaceText_020f2dcf);
                     } else {
                         if (*(var4 += var8 + 1) == ' ') var4++;
                     }

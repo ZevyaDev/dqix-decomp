@@ -104,14 +104,14 @@ RunCharaViewer_ov015_021934f8 kind:function(arm,size=0x7a4) addr:0x02194058
 gCharacterModelExtension_ov015_02193cd4 kind:data(any) addr:0x02194804
 data_ov015_0219480c kind:data(any) addr:0x0219480c
 gViewerHairModelVariantLetterTable_ov015_02193ce5 kind:data(any) addr:0x02194815
-data_ov015_02193cf0 kind:data(any) addr:0x02194820
+gViewerMonsterModelScale_ov015_02193cf0 kind:data(any) addr:0x02194820
 data_ov015_0219482c kind:data(any) addr:0x0219482c
-data_ov015_02193d08 kind:data(any) addr:0x02194838
+gViewerEffectModelScale_ov015_02193d08 kind:data(any) addr:0x02194838
 data_ov015_02194844 kind:data(any) addr:0x02194844
 data_ov015_02194850 kind:data(any) addr:0x02194850
 data_ov015_0219485c kind:data(any) addr:0x0219485c
 data_ov015_02194868 kind:data(any) addr:0x02194868
-data_ov015_02193d64 kind:data(any) addr:0x02194878
+gViewerDollColorPartIndices_ov015_02193d64 kind:data(any) addr:0x02194878
 data_ov015_02193d80 kind:data(any) addr:0x02194894
 data_ov015_02193d48 kind:data(any) addr:0x021948b0
 data_ov015_02193d9c kind:data(any) addr:0x021948cc

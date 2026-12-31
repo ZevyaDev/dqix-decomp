@@ -13,7 +13,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021fe728 { short unknown_0_[8]; };
 extern struct Struct_ov024_021fe728 gInitialCombatantIndices_ov024_021fe728;
-extern unsigned char data_ov024_021fe758[4][4];
+extern unsigned char gFormationPercentagesByTotalPartyLevel_ov024_021fe758[4][4];
 
 struct Struct_ov024_021e20c0 {
     unsigned char unknown_0_0_ : 7;
@@ -60,7 +60,7 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
         var8 = 1;
     }
     unsigned char var9 = NextRandomMax((struct Random*)arg0->unknown_10_, 100);
-    unsigned char* var10 = data_ov024_021fe758[var8];
+    unsigned char* var10 = gFormationPercentagesByTotalPartyLevel_ov024_021fe758[var8];
     unsigned char var11;
     for (var11 = 0; var11 < 4; var11++) {
         if (var10[var11] > var9) break;

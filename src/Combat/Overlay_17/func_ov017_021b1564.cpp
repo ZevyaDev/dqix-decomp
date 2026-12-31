@@ -130,7 +130,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern char gMusicManager_02109bf4[];
 extern AllocatorUnion gMainHeap_02114e20;
-extern Struct_ov017_021b1564* data_ov017_021d83ec;
+extern Struct_ov017_021b1564* gKrakPotMenu_ov017_021d83ec;
 #define REG_MAIN_DISPLAY (*(volatile unsigned int*)0x04000000)
 #define REG_SUB_DISPLAY (*(volatile unsigned int*)0x04001000)
 
@@ -201,8 +201,8 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         task->allocator_8_.CreateTypeA(bufferStart, Enum_ov017_021b1564_248832);
         task->allocator_8_.Reset();
         task->pBankSwitch_1c_ = (VRAMBankSwitch_020979c0*)task->allocator_8_.Allocate(0x20);
-        data_ov017_021d83ec = (Struct_ov017_021b1564*)task->allocator_8_.Allocate(0x438);
-        if (!task->pBankSwitch_1c_ || !data_ov017_021d83ec) {
+        gKrakPotMenu_ov017_021d83ec = (Struct_ov017_021b1564*)task->allocator_8_.Allocate(0x438);
+        if (!task->pBankSwitch_1c_ || !gKrakPotMenu_ov017_021d83ec) {
             LoadFileTables_020a0c0c();
             task->isFinished_1_ = 1;
             if (camera) EnableCameraTurning_020a27ac(camera);
@@ -212,9 +212,9 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         PushSubOverlay_020a1ef0(1);
         SetMainScreenOnTop_ov017_021b1ca8(1);
         InitVRAMBankSwitch_020979c0(task->pBankSwitch_1c_, 2);
-        InitKrakPotMenu_ov006_02157a60(data_ov017_021d83ec);
-        if (task->isOpenedFromRecordsMenu_49_) data_ov017_021d83ec->flags_394_ |= 2;
-        AllocateKrakPotMenuBuffers_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
+        InitKrakPotMenu_ov006_02157a60(gKrakPotMenu_ov017_021d83ec);
+        if (task->isOpenedFromRecordsMenu_49_) gKrakPotMenu_ov017_021d83ec->flags_394_ |= 2;
+        AllocateKrakPotMenuBuffers_ov006_021576a0(gKrakPotMenu_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
         ++task->state_48_;
         return;
     } else if (task->state_48_ == 3) {
@@ -241,13 +241,13 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
     } else if (task->state_48_ == 4) {
         SuspendNPCGraphics_0203d008((unsigned char*)GetNPCManager_0203cf4c());
         unsigned int tickCount = GameState::GetInstance()->GetTickCount();
-        if (!UpdateKrakPotMenu_ov006_02157d7c(data_ov017_021d83ec, tickCount)) return;
-        task->hasHostDisconnected_4a_ = data_ov017_021d83ec->hasHostDisconnected_434_;
+        if (!UpdateKrakPotMenu_ov006_02157d7c(gKrakPotMenu_ov017_021d83ec, tickCount)) return;
+        task->hasHostDisconnected_4a_ = gKrakPotMenu_ov017_021d83ec->hasHostDisconnected_434_;
         ++task->state_48_;
         return;
     } else if (task->state_48_ == 5) {
         if (task->isOpenedFromRecordsMenu_49_) {
-            ReleaseKrakPotMenu_ov006_02157cc0(data_ov017_021d83ec);
+            ReleaseKrakPotMenu_ov006_02157cc0(gKrakPotMenu_ov017_021d83ec);
             RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
             FreeKrakPotTaskMemory_ov017_021b14ec(task);
             LoadFileTables_020a0c0c();
@@ -256,8 +256,8 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
             return;
         }
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, 7);
-        ReleaseKrakPotMenu_ov006_02157cc0(data_ov017_021d83ec);
-        data_ov017_021d83ec = 0;
+        ReleaseKrakPotMenu_ov006_02157cc0(gKrakPotMenu_ov017_021d83ec);
+        gKrakPotMenu_ov017_021d83ec = 0;
         SetMainScreenOnTop_ov017_021b1ca8(0);
         RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
         RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)task->bgControlSave_20_);

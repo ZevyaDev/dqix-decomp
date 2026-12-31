@@ -136,7 +136,7 @@ static float data_021075ec = data_021075f0 + data_020efd94;
 static char data_020efda4[] = "stand_up";
 static char data_020efdad[] = "stand_down";
 static char data_020efdb8[] = "stand_left";
-Struct_021075f4 data_021075f4;
+Struct_021075f4 gNPCManager_021075f4;
 const Vector3i data_020e7968 = { 0, 0, 0 };
 const Vector3i data_020e7974 = { 0, 0x1000, 0 };
 const Struct_020e7980 data_020e7980 = { { 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8 } };

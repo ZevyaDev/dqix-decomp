@@ -16,10 +16,10 @@ extern "C" void func_020440b8(char* arg0, void* arg1, void* arg2);
 extern char gDataBinPathFormat_ov017_021d7504[];
 extern char gIconArchiveFileName_ov017_021d7510[];
 extern char gArchiveMountName_ov017_021d751b[];
-extern char data_ov017_021d7577[];
-extern char data_ov017_021d7584[];
-extern char data_ov017_021d758d[];
-extern char data_ov017_021d75a2[];
+extern char gCoffinModelFileName_ov017_021d7577[];
+extern char gShadowModelFileName_ov017_021d7584[];
+extern char gCommonSpritePath_ov017_021d758d[];
+extern char gCommonBGPalettePath_ov017_021d75a2[];
 
 // USA: LoadCommonFieldResources_ov017_0219ba0c
 extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly) {
@@ -58,11 +58,11 @@ extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameR
     archive.Destroy();
 
     ((Model3D*)gameResources->unknown_ptr_36c8)->Clear();
-    if (GetFileInNarc(g_fileScratchSpace, data_ov017_021d7577, &archiveFile, &archiveFileSize, 0)) {
+    if (GetFileInNarc(g_fileScratchSpace, gCoffinModelFileName_ov017_021d7577, &archiveFile, &archiveFileSize, 0)) {
         ((Model3D*)gameResources->unknown_ptr_36c8)->CopyAndProcessRawFile(&allocator->allocUnion, archiveFile, archiveFileSize, Model3D::TextureStagingMode_Normal);
     }
     ((Object3D*)gameResources->unknown_ptr_36cc)->Initialize();
-    if (GetFileInNarc(g_fileScratchSpace, data_ov017_021d7584, &archiveFile, &archiveFileSize, 0)) {
+    if (GetFileInNarc(g_fileScratchSpace, gShadowModelFileName_ov017_021d7584, &archiveFile, &archiveFileSize, 0)) {
         ObjectArchiveLoadInfo loadInfo;
         loadInfo.fileData = archiveFile;
         loadInfo.unk_8 = archiveFileSize;
@@ -72,7 +72,7 @@ extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameR
     }
     ((TextureArena*)(textureArena))->Save();
 
-    if (!LoadFileIntoMemory(data_ov017_021d758d, g_fileScratchSpace, &fileSize)) {
+    if (!LoadFileIntoMemory(gCommonSpritePath_ov017_021d758d, g_fileScratchSpace, &fileSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -84,7 +84,7 @@ extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameR
     memcpy(buffer, g_fileScratchSpace, fileSize);
     *(void**)((char*)gameResources + 0x30) = buffer;
     *(unsigned int*)((char*)gameResources + 0x34) = fileSize;
-    if (!LoadFileIntoMemory(data_ov017_021d75a2, g_fileScratchSpace, &fileSize)) {
+    if (!LoadFileIntoMemory(gCommonBGPalettePath_ov017_021d75a2, g_fileScratchSpace, &fileSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }

@@ -26,7 +26,7 @@ struct Struct_ov031_022439d8 {
 	int bossTableLoadTaskId_3a0_;
 };
 
-extern SafeAllocator data_ov031_02291e3c;
+extern SafeAllocator gWirelessSessionAllocator_ov031_02291e3c;
 extern "C" void func_ov023_021f5b9c(void* arg0, void* arg1, int arg2, void* arg3);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" GlobalFlags_02038598_4* func_020d6c00(void);
@@ -54,9 +54,9 @@ extern "C" ARM int CloseWirelessSession_ov031_022439d8(Struct_ov031_022439d8* wi
 		backgroundLoader->RemoveTask(wirelessSession->bossTableLoadTaskId_3a0_);
 		wirelessSession->bossTableLoadTaskId_3a0_ = -1;
 	}
-	SignedAllocatorHeader* allocatorHeader = data_ov031_02291e3c.GetSignedAllocator();
+	SignedAllocatorHeader* allocatorHeader = gWirelessSessionAllocator_ov031_02291e3c.GetSignedAllocator();
 	if (allocatorHeader != 0) {
-		data_ov031_02291e3c.Destroy();
+		gWirelessSessionAllocator_ov031_02291e3c.Destroy();
 		((SafeAllocator*)wirelessSession)->Free(allocatorHeader);
 	}
 	allocatorHeader = ((SafeAllocator*)wirelessSession)->GetSignedAllocator();

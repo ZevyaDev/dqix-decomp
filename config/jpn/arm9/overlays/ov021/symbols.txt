@@ -3,4 +3,4 @@ DestroyHeroCreationScene_ov021_0218b5c4 kind:function(arm,size=0x38) addr:0x0218
 RunHeroCreationScene_ov021_0218b5fc kind:function(arm,size=0x4e8) addr:0x0218c21c
 UpdateHeroCreationScene_ov021_0218baf8 kind:function(arm,size=0x38) addr:0x0218c704
 DrawHeroCreationScene_ov021_0218bb30 kind:function(arm,size=0x94) addr:0x0218c73c
-data_ov021_0218bbc4 kind:data(any) addr:0x0218c7d0
+gHeroCreationEdgeColors_ov021_0218bbc4 kind:data(any) addr:0x0218c7d0

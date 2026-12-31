@@ -67,8 +67,8 @@ struct Struct_ov000_02183028 {
     int effectFileNumbers_0_[3];
     int inline_ov000_02166a94(int arg0) const { return effectFileNumbers_0_[arg0]; }
 };
-extern int data_ov000_021838fc[];
-extern Struct_ov000_02183028 data_ov000_02183028;
+extern int gBattleHitEffectIds_ov000_021838fc[];
+extern Struct_ov000_02183028 gTargetArrowModelFileNumbers_ov000_02183028;
 
 // USA: LoadCommonBattleGraphics_ov000_02166a94
 extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a94_3* battleScene) {
@@ -101,12 +101,12 @@ extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a9
     effectIndex = 0;
     fileAllocator = fileAllocators;
     resourceAllocator = resourceAllocators;
-    for (; data_ov000_021838fc[effectIndex] >= 0; ++effectIndex, ++fileAllocator, ++resourceAllocator) {
+    for (; gBattleHitEffectIds_ov000_021838fc[effectIndex] >= 0; ++effectIndex, ++fileAllocator, ++resourceAllocator) {
         if (GetFileInNarc(g_fileScratchSpace, gBattleHitEffectFileNameTable_ov000_02183910[effectIndex], &fileData, &fileSize, 0)) {
             void* effectFileData = (*fileAllocator)->Allocate(fileSize);
             if (effectFileData) {
                 memcpy(effectFileData, fileData, fileSize);
-                LoadEffectResource_02057de0(effectManager, data_ov000_021838fc[effectIndex], *resourceAllocator, (int)effectFileData, fileSize);
+                LoadEffectResource_02057de0(effectManager, gBattleHitEffectIds_ov000_021838fc[effectIndex], *resourceAllocator, (int)effectFileData, fileSize);
             }
         }
     }
@@ -119,8 +119,8 @@ extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a9
     Struct_ov000_02183028* effectFileNumberTable;
     long i;
     Object3D* targetArrow;
-    for (i = 0; data_ov000_02183028.effectFileNumbers_0_[i] > 0; ++i) {
-        effectFileNumberTable = &data_ov000_02183028;
+    for (i = 0; gTargetArrowModelFileNumbers_ov000_02183028.effectFileNumbers_0_[i] > 0; ++i) {
+        effectFileNumberTable = &gTargetArrowModelFileNumbers_ov000_02183028;
         sprintf(filename, gTargetArrowModelFileNameFormat_ov000_02183a7a, effectFileNumberTable->inline_ov000_02166a94(i));
         GetFileInNarc(g_fileScratchSpace, filename, &fileData, &fileSize, 0);
         if (fileData) {

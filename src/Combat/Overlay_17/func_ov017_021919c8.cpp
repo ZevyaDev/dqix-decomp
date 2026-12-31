@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern int data_ov017_021d6298[14];
+extern int gInitialCombatantObjectIndices_ov017_021d6298[14];
 
 // USA: SetCombatantAlpha_ov017_021919c8
 extern "C" ARM void SetCombatantAlpha_ov017_021919c8(int gameResources, int combatantIndex, short alphaScale) {
 	int objectIndices[14];
 	struct Struct_ov017_021919c8 { int objectIndices_0_[14]; };
-	*(struct Struct_ov017_021919c8*)objectIndices = *(struct Struct_ov017_021919c8*)data_ov017_021d6298;
+	*(struct Struct_ov017_021919c8*)objectIndices = *(struct Struct_ov017_021919c8*)gInitialCombatantObjectIndices_ov017_021d6298;
 	int partIndexOffset = combatantIndex * 12;
 	objectIndices[0] = combatantIndex;
 	objectIndices[1] = partIndexOffset + 0x13;

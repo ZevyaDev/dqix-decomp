@@ -57,7 +57,7 @@ extern const char* gArrivalEffectPaths_ov017_021d771c[3];
 extern AllocatorUnion gMainHeap_02114e20;
 extern unsigned char gArrivalEffectTimings_ov017_021d6aa8[9];
 extern Vector3i data_ov017_021d6ab4;
-extern char gArrivalEffectAnimationName_ov017_021d7778[], data_ov017_021d777a[];
+extern char gArrivalEffectAnimationName_ov017_021d7778[], gDefaultArrivalEffectAnimationName_ov017_021d777a[];
 extern char gSoundEffectManager_02108760;
 extern unsigned char data_ov017_021d6aa9[9], data_ov017_021d6aaa[9];
 
@@ -118,7 +118,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         params.isFixedView_11_0_ = 0; params.isViewRelative_11_1_ = 0; params.isClipped_11_2_ = 1; params.isLoopDisabled_11_3_ = 0;
         params.isLifetimeOverridden_11_4_ = 0; params.isKeptAlive_11_5_ = 0; params.isWrappedWithShip_11_6_ = 0; params.isWrappedWithStarflight_11_7_ = 0;
         if (task->arrivalKind_c_ == 2) sprintf(params.animName_0_, gArrivalEffectAnimationName_ov017_021d7778);
-        else sprintf(params.animName_0_, data_ov017_021d777a);
+        else sprintf(params.animName_0_, gDefaultArrivalEffectAnimationName_ov017_021d777a);
         params.position_2c_ = currentLeader->obj3D_.position_;
         params.scale_44_ = effectScale;
         params.animationFlags_10_ = 1;

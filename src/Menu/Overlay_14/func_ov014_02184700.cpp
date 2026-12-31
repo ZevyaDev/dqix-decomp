@@ -30,7 +30,7 @@ void* FindMonsterInfo_02097224(void*, short);
 extern void* data_ov014_02189800[4];
 extern Type_02000c9c_9 gNullMemberFunctionPointer_020e6d5c;
 extern Type_02000c9c_9 data_ov014_021895a0[];
-extern Type_02000c9c_9 data_ov014_021895b0[];
+extern Type_02000c9c_9 gMonsterPageStateMethods_ov014_021895b0[];
 extern const char gStandAnimationName_ov014_021895c8[];
 extern const char gRunAnimationName_ov014_021895ce[];
 }
@@ -108,5 +108,5 @@ extern "C" ARM void UpdateMonsterPage_ov014_02184700(Struct_ov014_02184700_3* mo
         data_ov014_021895a0[4] = gNullMemberFunctionPointer_020e6d5c;
         data_ov014_02189800[1] = (void*)(initFlags | 1);
     }
-    if (data_ov014_021895b0[monsterPage->state_7c_]) (monsterPage->*data_ov014_021895b0[monsterPage->state_7c_])();
+    if (gMonsterPageStateMethods_ov014_021895b0[monsterPage->state_7c_]) (monsterPage->*gMonsterPageStateMethods_ov014_021895b0[monsterPage->state_7c_])();
 }

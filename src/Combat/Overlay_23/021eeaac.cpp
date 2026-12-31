@@ -45,10 +45,10 @@ extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*
 extern "C" int* _ZZ21inline_ov023_021f4c04vE1s;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern char data_ov023_021fe1d8;
-extern char data_ov023_021fe1ee;
-extern char data_ov023_021fe200;
-extern char data_ov023_021fe218;
+extern char gBattleResultStringPath_ov023_021fe1d8;
+extern char gBattleResultStringFileName_ov023_021fe1ee;
+extern char gSkillTablePath_ov023_021fe200;
+extern char gSpellTablePath_ov023_021fe218;
 #if defined(jpn)
 extern char data_ov023_021fd49e[];
 #endif
@@ -80,7 +80,7 @@ extern "C" ARM int UpdateBattleEndLoadPhase_ov023_021eeaac(char* battleScene) {
 #if defined(jpn)
         phaseState[1] = backgroundLoader->QueueLoadFile(data_ov023_021fd49e, NULL);
 #else
-        phaseState[1] = backgroundLoader->QueueLoadFileInGP2(&data_ov023_021fe1d8, &data_ov023_021fe1ee, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFileInGP2(&gBattleResultStringPath_ov023_021fe1d8, &gBattleResultStringFileName_ov023_021fe1ee, NULL);
 #endif
 
         phaseState[0]++;
@@ -198,7 +198,7 @@ extern "C" ARM int UpdateBattleEndLoadPhase_ov023_021eeaac(char* battleScene) {
                 }
             }
         }
-        phaseState[1] = backgroundLoader->QueueLoadFile(&data_ov023_021fe200, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFile(&gSkillTablePath_ov023_021fe200, NULL);
         phaseState[0]++;
     } else if (phaseState[0] == 3) {
         if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {
@@ -210,7 +210,7 @@ extern "C" ARM int UpdateBattleEndLoadPhase_ov023_021eeaac(char* battleScene) {
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(phaseState + 0xe8 / 4));
         BuildSkillTable_0209a470((SkillTable_0209a470*)(phaseState + 0xe8 / 4), allocator, (Struct_02013fb4*)scriptData, scriptSize);
         backgroundLoader->RemoveTask(phaseState[1]);
-        phaseState[1] = backgroundLoader->QueueLoadFile(&data_ov023_021fe218, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFile(&gSpellTablePath_ov023_021fe218, NULL);
         phaseState[0]++;
     } else if (phaseState[0] == 4) {
         if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {

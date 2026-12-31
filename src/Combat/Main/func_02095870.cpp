@@ -16,7 +16,7 @@ struct Struct_02109404_7 {
     unsigned short unknown_6_;
 };
 extern struct Struct_02109404_7 data_02109404;
-extern short data_020f13d8;
+extern short gLookedUpQuestNumber_020f13d8;
 extern char gQuestScriptOpcodes_020f13fc[];
 
 // USA: func_02095870
@@ -26,7 +26,7 @@ extern "C" ARM int func_02095870(void* arg0, struct Struct_02013fb4* arg1, int a
     data_02109404.unknown_6_ = 0;
     data_02109404.unknown_1_ = 0;
     data_02109404.unknown_2_ = 0;
-    data_020f13d8 = (short)arg3;
+    gLookedUpQuestNumber_020f13d8 = (short)arg3;
 
     if (arg3 <= 0) {
         return 1;

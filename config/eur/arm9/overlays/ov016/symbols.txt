@@ -121,9 +121,9 @@ data_ov016_0219cff7 kind:data(any) addr:0x0219cff7
 data_ov016_0219d011 kind:data(any) addr:0x0219d011
 data_ov016_0219d022 kind:data(any) addr:0x0219d022
 gTitleBGPath_ov016_0219d030 kind:data(any) addr:0x0219d030
-data_ov016_0219d044 kind:data(any) addr:0x0219d044
+gMovieListScriptOpcodes_ov016_0219d044 kind:data(any) addr:0x0219d044
 gMovieListPath_ov016_0219d054 kind:data(any) addr:0x0219d054
-data_ov016_0219d06d kind:data(any) addr:0x0219d06d
+gNewlineText_ov016_0219d06d kind:data(any) addr:0x0219d06d
 gEscapedNewline_ov016_0219d06f kind:data(any) addr:0x0219d06f
 gMovieReaderBaseVtable_ov016_0219d07c kind:data(any) addr:0x0219d07c
 gMovieFileReaderVtable_ov016_0219d0a0 kind:data(any) addr:0x0219d0a0
@@ -148,7 +148,7 @@ data_ov016_0219d178 kind:bss addr:0x0219d178
 data_ov016_0219d180 kind:bss addr:0x0219d180
 data_ov016_0219d188 kind:bss addr:0x0219d188
 data_ov016_0219d190 kind:bss addr:0x0219d190
-data_ov016_0219d1bc kind:bss addr:0x0219d1bc
+gLoadingMovieList_ov016_0219d1bc kind:bss addr:0x0219d1bc
 gMovieDecoderTCMAllocator_ov016_0219d1c0 kind:bss addr:0x0219d1c0
 data_ov016_0219d0c4 kind:bss addr:0x0219d0c4
 gIsMovieMusicStarted_ov016_0219d0d0 kind:bss addr:0x0219d0d0

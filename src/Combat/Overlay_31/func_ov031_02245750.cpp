@@ -3,7 +3,7 @@
 #include "NitroSDK/Memory.h"
 #include "Resource/GameResources.h"
 
-extern const char data_ov031_0224c94e[];
+extern const char gDQ9Signature_ov031_0224c94e[];
 
 struct Struct_ov031_02291e04_5 {
 #if defined(jpn)
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov031_02245750(void* arg0, Struct_ov031_02245750* arg1) 
 #else
  enum {Enum_ov031_02245750_2888=0xb48};
 #endif
-	if (strstr((char*)arg1, data_ov031_0224c94e) == NULL) return 0;
+	if (strstr((char*)arg1, gDQ9Signature_ov031_0224c94e) == NULL) return 0;
 	int var0 = 0;
 	while (var0 < 0xe) {
 		if (data_ov031_02291e04.unknown_28_[var0] == arg1->unknown_4_) break;

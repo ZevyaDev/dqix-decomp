@@ -142,8 +142,8 @@ extern AllocatorUnion gMainHeap_02114e20;
 #if defined(jpn)
 extern const char data_ov017_021d7bd4[];
 #else
-extern const char data_ov017_021d7798[];
-extern const char data_ov017_021d77b2[];
+extern const char gStarflightStringPath_ov017_021d7798[];
+extern const char gStarflightStringFileName_ov017_021d77b2[];
 #endif
 
 // USA: UpdateStarflightPromptTask_ov017_021a7378
@@ -168,7 +168,7 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
 #if defined(jpn)
             task->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7bd4, NULL);
 #else
-            task->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d7798, data_ov017_021d77b2, NULL);
+            task->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gStarflightStringPath_ov017_021d7798, gStarflightStringFileName_ov017_021d77b2, NULL);
 #endif
             task->allocator_25c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a7378_5120), Enum_ov017_021a7378_5120);
             task->step_8_ = 1;

@@ -33,7 +33,7 @@ extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
 extern "C" unsigned int GetSubBG0ScreenBase(void);
 extern "C" unsigned int GetMainBG2ScreenBase(void);
 
-extern const char* data_ov023_021fda78[];
+extern const char* gItemInfoPanelFileExtensions_ov023_021fda78[];
 
 // USA: LoadItemInfoPanelBackground_ov023_021dfecc
 extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
@@ -99,7 +99,7 @@ extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
                 ResetLayout_ov023_021e20c0(panelBytes + 0xcc);
                 ((SafeAllocator*)panelBytes)->Reset();
                 for (unsigned char i = 0; i < 4; i++) {
-                    if (FindFilesInNarcBySubstring((const void*)panelArchive, data_ov023_021fda78[i],
+                    if (FindFilesInNarcBySubstring((const void*)panelArchive, gItemInfoPanelFileExtensions_ov023_021fda78[i],
                             (const void**)&panelFile, (unsigned int*)&panelFileSize, 1) != 0) {
                         if (i != 3) {
                             ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)panelFile));

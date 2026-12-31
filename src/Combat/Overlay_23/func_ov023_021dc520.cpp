@@ -48,7 +48,7 @@ struct Struct_ov023_021dc520 {
     unsigned char unknown_79b_2_:6;
 };
 extern Struct_ov023_021ff9e0_6 data_ov023_021ff9e0;
-extern Struct_ov023_021ffa0c data_ov023_021ffa0c[3];
+extern Struct_ov023_021ffa0c gItemInfoPanelSparkles_ov023_021ffa0c[3];
 extern unsigned char data_ov023_021fd565[2][2];
 extern "C" void* func_0203bd08();
 extern "C" Struct_ov023_021dc520_3* func_0203be40(void*);
@@ -77,8 +77,8 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
     }
     if (data_ov023_021ff9e0.hasFiveStars_50_) {
         for (int i = 0; i < 3; ++i) {
-            short stepsLeft = data_ov023_021ffa0c[i].stepsLeft_0_;
-            Struct_ov023_021ffa0c* sparkle = &data_ov023_021ffa0c[i];
+            short stepsLeft = gItemInfoPanelSparkles_ov023_021ffa0c[i].stepsLeft_0_;
+            Struct_ov023_021ffa0c* sparkle = &gItemInfoPanelSparkles_ov023_021ffa0c[i];
             int sparkleFrame = 0;
             float progress;
             if (i == 2) {

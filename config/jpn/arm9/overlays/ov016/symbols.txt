@@ -111,7 +111,7 @@ data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
 data_ov016_0219cee9 kind:data(any) addr:0x0219cee9
 data_ov016_0219ceef kind:data(any) addr:0x0219ceef
 gTitleBGPath_ov016_jpn_0219cf00 kind:data(any) addr:0x0219cf00
-data_ov016_0219d044 kind:data(any) addr:0x0219cf14
+gMovieListScriptOpcodes_ov016_0219d044 kind:data(any) addr:0x0219cf14
 gMovieListPath_ov016_0219d054 kind:data(any) addr:0x0219cf24
 gMovieReaderBaseVtable_ov016_0219d07c kind:data(any) addr:0x0219cf48
 gMovieFileReaderVtable_ov016_0219d0a0 kind:data(any) addr:0x0219cf6c
@@ -120,7 +120,7 @@ data_ov016_0219cfb4 kind:bss addr:0x0219cfb4
 gMovieFrameAlarm_ov016_0219d118 kind:bss addr:0x0219cff4
 data_ov016_0219d144 kind:bss addr:0x0219d020
 data_ov016_0219d190 kind:bss addr:0x0219d068
-data_ov016_0219d1bc kind:bss addr:0x0219d094
+gLoadingMovieList_ov016_0219d1bc kind:bss addr:0x0219d094
 gMovieDecoderTCMAllocator_ov016_0219d1c0 kind:bss addr:0x0219d098
 
 gTwoScreenMovieBufferIndex_ov016_0219d148 kind:bss addr:0x0219d024

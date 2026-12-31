@@ -55,8 +55,8 @@ extern "C" void SetUpEnemyAppearanceBG_ov003_0217cb3c(Struct_ov003_0217bf78_2 *l
 extern "C" void LoadExtraSoundSet_0205ebc0(void *manager, int soundSetToLoad, int soundSet);
 
 extern char gEnemyModelArchivePath_ov003_02180bef[];
-extern char data_ov003_02180cf8[];
-extern char data_ov003_02180d08[];
+extern char gEnemyAppearanceModelFileName_ov003_02180cf8[];
+extern char gEnemyAppearanceScriptBGPath_ov003_02180d08[];
 extern char gEnemyAppearanceBGPath_ov003_02180c07[];
 extern Vector3i data_ov003_02180ce0;
 extern int data_ov003_02180cec[3];
@@ -69,8 +69,8 @@ extern "C" ARM void SetUpEnemyAppearance_ov003_0217bf78(Struct_ov003_0217bf78_2 
 
     if (legacyBossMapGift->step_141_ == 0) {
         GameState *gameState          = GameState::GetInstance();
-        legacyBossMapGift->modelLoadTaskId_130_            = backgroundLoader->QueueLoadFileInGP2(gEnemyModelArchivePath_ov003_02180bef, data_ov003_02180cf8, 0);
-        legacyBossMapGift->scriptBGLoadTaskId_138_            = backgroundLoader->QueueLoadFile(data_ov003_02180d08, 0);
+        legacyBossMapGift->modelLoadTaskId_130_            = backgroundLoader->QueueLoadFileInGP2(gEnemyModelArchivePath_ov003_02180bef, gEnemyAppearanceModelFileName_ov003_02180cf8, 0);
+        legacyBossMapGift->scriptBGLoadTaskId_138_            = backgroundLoader->QueueLoadFile(gEnemyAppearanceScriptBGPath_ov003_02180d08, 0);
         legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_            = backgroundLoader->QueueLoadFile(gEnemyAppearanceBGPath_ov003_02180c07, 0);
         Struct_ov003_0217bf78 *camera = (Struct_ov003_0217bf78*)func_020100bc(gameState);
         DisableCameraFollow_020a27a0(camera);

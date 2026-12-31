@@ -127,7 +127,7 @@ extern char data_ov026_021df465[];
 #endif
 
 extern char data_ov026_021dedee[];
-extern Struct_ov000_02182c74 data_ov026_021de6bc;
+extern Struct_ov000_02182c74 gInitialFleeingCombatantIndices_ov026_021de6bc;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: UpdateFleeAttempt_ov026_021db090
@@ -164,7 +164,7 @@ extern "C" ARM void UpdateFleeAttempt_ov026_021db090(BattleScene_ov000_02160da0*
 #endif
         __clear(memberName, sizeof(memberName));
         partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(battleScene->pBattle_29c_, partyIndices, 4, 0);
-        fleeingIndices = data_ov026_021de6bc;
+        fleeingIndices = gInitialFleeingCombatantIndices_ov026_021de6bc;
 #if defined(jpn)
         fleeingCount = 0;
         fleeingMemberCount = 0;

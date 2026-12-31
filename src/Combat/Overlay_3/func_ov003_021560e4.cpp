@@ -69,23 +69,23 @@ void BuildAbbeyVocationList_ov003_02156054(void*);
 void LoadLayout_ov023_021e20f0(void*, void*, void*, unsigned int);
 }
 
-extern const char data_ov003_0217fce4[];
-extern const char data_ov003_0217fcfe[];
-extern const char data_ov003_0217fd0f[];
-extern const char data_ov003_0217fd23[];
-extern const char data_ov003_0217fd33[];
-extern const char data_ov003_0217fd46[];
-extern const char data_ov003_0217fd60[];
-extern const char data_ov003_0217fd68[];
-extern const char data_ov003_0217fd7e[];
-extern const char data_ov003_0217fd90[];
-extern const char data_ov003_0217fdaa[];
+extern const char gAbbeyStringPath_ov003_0217fce4[];
+extern const char gAbbeyStringFileName_ov003_0217fcfe[];
+extern const char gTopMenuSpritePath_ov003_0217fd0f[];
+extern const char gTopMenuSpriteFileName_ov003_0217fd23[];
+extern const char gTopMenuBGPath_ov003_0217fd33[];
+extern const char gAbbeyMenuLayoutPath_ov003_0217fd46[];
+extern const char gAbbeyMenuLayoutFileNamePrefix_ov003_0217fd60[];
+extern const char gAbbeyLayoutPath_ov003_0217fd68[];
+extern const char gAbbeyLayoutFileName_ov003_0217fd7e[];
+extern const char gAbbeyVocationStringPath_ov003_0217fd90[];
+extern const char gAbbeyVocationStringFileName_ov003_0217fdaa[];
 struct Struct_ov003_0217f29c {
     unsigned char layerSettings_0_[2];
 };
-extern const Struct_ov003_0217f29c data_ov003_0217f29c[];
+extern const Struct_ov003_0217f29c gAbbeyBGLayerSettings_ov003_0217f29c[];
 extern const short data_ov003_0217f2a0[];
-extern const short data_ov003_0217f2ae[];
+extern const short gAbbeyVocationTextFirstIds_ov003_0217f2ae[];
 
 struct Struct_02000c9c_82 {
     unsigned char unknown_0_0_ : 4;
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
 #if defined(jpn)
             abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(data_ov003_0217e554, 0);
 #else
-            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fce4, data_ov003_0217fcfe, 0);
+            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gAbbeyStringPath_ov003_0217fce4, gAbbeyStringFileName_ov003_0217fcfe, 0);
 #endif
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
 #if defined(jpn)
             abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(data_ov003_0217e56e, 0);
 #else
-            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fd0f, data_ov003_0217fd23, 0);
+            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gTopMenuSpritePath_ov003_0217fd0f, gTopMenuSpriteFileName_ov003_0217fd23, 0);
 #endif
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }
@@ -239,8 +239,8 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             abbey->taskID_1d0_ = -1;
             allocators = (char*)abbey->pAllocators_0_;
             _ZN13SafeAllocator5ResetEv(allocators + 0x14);
-            Struct_ov003_0217f29c bgIndices = data_ov003_0217f29c[0];
-            Struct_ov003_0217f29c priorities = data_ov003_0217f29c[1];
+            Struct_ov003_0217f29c bgIndices = gAbbeyBGLayerSettings_ov003_0217f29c[0];
+            Struct_ov003_0217f29c priorities = gAbbeyBGLayerSettings_ov003_0217f29c[1];
             for (unsigned char i = 0; i < 2; i++) {
                 BGLayer_02020cb8* bgLayer = abbey->pBGLayers_10_ + i;
                 ((BGLayer*)(bgLayer))->ConfigureTextMode(0);
@@ -253,7 +253,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             *(volatile unsigned short*)0x400000a = (*(volatile unsigned short*)0x400000a & 0x43) | 0x1e00;
             *(volatile unsigned short*)0x400000c = (*(volatile unsigned short*)0x400000c & 0x43) | 0x1f00;
             ColorEffect_ConfigureAlphaBlend(0x4000050, 4, 1, 10, 6);
-            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(data_ov003_0217fd33, 0);
+            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov003_0217fd33, 0);
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }
     } else if (step == 4) {
@@ -282,7 +282,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
 #if defined(jpn)
             func_02080654(abbey->pMenuLayout_18_, allocators + 0x28, data_ov003_0217e595);
 #else
-            func_0207f914(abbey->pMenuLayout_18_, allocators + 0x28, data_ov003_0217fd46, data_ov003_0217fd60);
+            func_0207f914(abbey->pMenuLayout_18_, allocators + 0x28, gAbbeyMenuLayoutPath_ov003_0217fd46, gAbbeyMenuLayoutFileNamePrefix_ov003_0217fd60);
 #endif
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }
@@ -316,7 +316,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
         if (CountAbbeyVocations_ov003_0215570c(abbey) >= 9) {
             for (unsigned char i = 0; i < 12; i++) {
                 for (int j = 0; j < 3; j++) {
-                    int textId = i + data_ov003_0217f2ae[j];
+                    int textId = i + gAbbeyVocationTextFirstIds_ov003_0217f2ae[j];
                     short textX, textY;
                     GetMenuLayoutTextOffset_02080828(menuLayout, textId, &textX, &textY);
                     SetMenuLayoutTextOffset_02080854(menuLayout, textId, textX, (short)(textY - 1));
@@ -326,7 +326,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
 #if defined(jpn)
             abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(data_ov003_0217e5b3, 0);
 #else
-        abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fd68, data_ov003_0217fd7e, 0);
+        abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gAbbeyLayoutPath_ov003_0217fd68, gAbbeyLayoutFileName_ov003_0217fd7e, 0);
 #endif
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 7) {
@@ -345,7 +345,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
 #if defined(jpn)
             abbey->taskID_1d0_ = backgroundLoader->QueueLoadFile(data_ov003_0217e5c9, 0);
 #else
-            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fd90, data_ov003_0217fdaa, 0);
+            abbey->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gAbbeyVocationStringPath_ov003_0217fd90, gAbbeyVocationStringFileName_ov003_0217fdaa, 0);
 #endif
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }

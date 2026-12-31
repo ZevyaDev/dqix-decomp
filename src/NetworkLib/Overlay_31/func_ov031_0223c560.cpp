@@ -25,7 +25,7 @@ struct Struct_ov031_0223c560 {
 struct Struct_ov031_022493b0 { unsigned short unknown_0_; unsigned short unknown_2_; };
 extern Struct_ov031_0223c560* gScreenTextSystem_ov031_02290d38;
 extern Struct_ov031_022493b0 gScreenTextLayerHeights_ov031_022493b2[];
-extern Struct_ov031_022493b0 data_ov031_022493b0[];
+extern Struct_ov031_022493b0 gScreenTextLayerWidths_ov031_022493b0[];
 extern const unsigned short gScreenTextLayerFirstCharacters_ov031_022493ac[];
 extern "C" int AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" void func_020b1e94(Struct_020b1d48_2*, int, int, int, int);
@@ -41,7 +41,7 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 // USA: OpenScreenTextLayer_ov031_0223c560
 extern "C" ARM Struct_020b1d48_2* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex) {
     unsigned short heightInTiles = gScreenTextLayerHeights_ov031_022493b2[isSubScreen].unknown_0_;
-    unsigned short widthInTiles = data_ov031_022493b0[isSubScreen].unknown_0_;
+    unsigned short widthInTiles = gScreenTextLayerWidths_ov031_022493b0[isSubScreen].unknown_0_;
     Struct_020b1d48_2* textLayer = &gScreenTextSystem_ov031_02290d38->unknown_610_[isSubScreen];
     textLayer->unknown_28_ = AllocateZeroedMemory_ov031_0223cf4c(widthInTiles * heightInTiles * 0x20, 0x20);
     if (isSubScreen == 1) {

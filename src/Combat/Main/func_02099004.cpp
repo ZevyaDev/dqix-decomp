@@ -18,7 +18,7 @@ struct Struct_02099004 {
     char messageText_8_[3][0x26];
 };
 struct Struct_021098e8 { unsigned char textFlags_0_; unsigned char unknown_1_[3]; Struct_02099004* unknown_4_; char* unknown_8_; };
-extern Struct_021098e8 data_021098e8;
+extern Struct_021098e8 gProfileTextScriptContext_021098e8;
 extern const char gPageTag_jpn_020f1670[];
 extern const char data_020f1677[];
 extern const char data_020f1683[];
@@ -36,29 +36,29 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
     int var5;
 
     (params++)->ToInt();
-    if (data_021098e8.unknown_4_->speechStyle_2_5_ != (params++)->ToInt()) return 0;
+    if (gProfileTextScriptContext_021098e8.unknown_4_->speechStyle_2_5_ != (params++)->ToInt()) return 0;
     void* var6 = GetMessageWindow_020421a0();
     (params++)->ToInt();
     const char* var7 = (params++)->ToString();
-    if (!data_021098e8.unknown_4_->isAgeShown_3_7_) {
+    if (!gProfileTextScriptContext_021098e8.unknown_4_->isAgeShown_3_7_) {
         var7 = (params++)->ToString();
     } else params++;
-    if (data_021098e8.textFlags_0_ & 0x10) var7 += 9;
-    func_020474a8(var6, 12, var7, data_021098e8.unknown_8_);
-    char* var8 = data_021098e8.unknown_8_;
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 0x10) var7 += 9;
+    func_020474a8(var6, 12, var7, gProfileTextScriptContext_021098e8.unknown_8_);
+    char* var8 = gProfileTextScriptContext_021098e8.unknown_8_;
     char* var9 = var8 + strlen(var8);
     memcpy(var2, gPageTag_jpn_020f1670, sizeof(var2));
     func_020474a8(var6, 12, data_020f1677, var3);
     memcpy(var0, data_020f1683, sizeof(var0));
     memcpy(var1, data_020f1686, sizeof(var1));
-    if ((data_021098e8.textFlags_0_ & 0x20) && !(data_021098e8.unknown_4_->messageText_8_[0][0] == '\x81' && data_021098e8.unknown_4_->messageText_8_[0][1] == 'E')) {
+    if ((gProfileTextScriptContext_021098e8.textFlags_0_ & 0x20) && !(gProfileTextScriptContext_021098e8.unknown_4_->messageText_8_[0][0] == '\x81' && gProfileTextScriptContext_021098e8.unknown_4_->messageText_8_[0][1] == 'E')) {
         memcpy(var9, var2, sizeof(var2));
         var9 += sizeof(var2);
         int var10 = strlen(var3);
         memcpy(var9, var3, var10);
         var9 += var10;
 
-        memcpy(var9, data_021098e8.unknown_4_->messageText_8_[0], 0x26);
+        memcpy(var9, gProfileTextScriptContext_021098e8.unknown_4_->messageText_8_[0], 0x26);
         for (var4 = 0; var4 < 0x13; var4++) {
             if (var9[var4 * 2] == '\x81' && (var9 + var4 * 2)[1] == 'E') {
                 memset(var9 = var9 + var4 * 2, 0, (0x13 - var4) * 2);
@@ -69,7 +69,7 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
         memcpy(var9 + 0x28, var1, sizeof(var1));
         var9 += 0x2a;
 
-        memcpy(var9, data_021098e8.unknown_4_->messageText_8_[1], 0x26);
+        memcpy(var9, gProfileTextScriptContext_021098e8.unknown_4_->messageText_8_[1], 0x26);
         for (var5 = 0; var5 < 0x13; var5++) {
             if (var9[var5 * 2] == '\x81' && (var9 + var5 * 2)[1] == 'E') {
                 memset(var9 = var9 + var5 * 2, 0, (0x13 - var5) * 2);
@@ -80,7 +80,7 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
         memcpy(var9 + 0x28, var1, sizeof(var1));
         var9 += 0x2a;
 
-        memcpy(var9, data_021098e8.unknown_4_->messageText_8_[2], 0x26);
+        memcpy(var9, gProfileTextScriptContext_021098e8.unknown_4_->messageText_8_[2], 0x26);
         for (var4 = 0; var4 < 0x13; var4++) {
             if (var9[var4 * 2] == '\x81' && (var9 + var4 * 2)[1] == 'E') {
                 memset(var9 = var9 + var4 * 2, 0, (0x13 - var4) * 2);
@@ -95,23 +95,23 @@ label0:
     const char* var12 = params[1].ToString();
     const char* var13 = params[2].ToString();
     const char* var14 = params[3].ToString();
-    if (data_021098e8.textFlags_0_ & 2) {
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 2) {
         memcpy(var9, var2, sizeof(var2));
         var9 += sizeof(var2);
         func_020474a8(var6, 12, var11, var9);
         var9 += strlen(var9);
-    } else if (data_021098e8.textFlags_0_ & 4) {
+    } else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 4) {
         memcpy(var9, var2, sizeof(var2));
         var9 += sizeof(var2);
         func_020474a8(var6, 12, var12, var9);
         var9 += strlen(var9);
-    } else if (data_021098e8.textFlags_0_ & 8) {
+    } else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 8) {
         memcpy(var9, var2, sizeof(var2));
         var9 += sizeof(var2);
         func_020474a8(var6, 12, var13, var9);
         var9 += strlen(var9);
     }
-    if (data_021098e8.textFlags_0_ & 1) {
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 1) {
         memcpy(var9, var2, sizeof(var2));
         var9 += sizeof(var2);
         func_020474a8(var6, 12, var14, var9);
@@ -132,8 +132,8 @@ struct Struct_02099004 {
     char messageText_8_[1];
 };
 struct Struct_021098e8 { unsigned char textFlags_0_; unsigned char unknown_1_[3]; char* unknown_4_; Struct_02099004* unknown_8_; };
-extern Struct_021098e8 data_021098e8;
-extern unsigned char data_020e8dac[2];
+extern Struct_021098e8 gProfileTextScriptContext_021098e8;
+extern unsigned char gNewlineText_020e8dac[2];
 struct Struct_020e8dae { char characters_0_[7]; };
 extern const Struct_020e8dae gPageTag_020e8dae;
 extern "C" int GetMessageWindow_020421a0();
@@ -146,16 +146,16 @@ extern "C" int func_02042764(const char*, char*, int);
 // USA: RunWriteProfileTextCommand_02099004
 extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params, int numParams) {
     (params++)->ToInt();
-    if (data_021098e8.unknown_8_->speechStyle_2_5_ != (params++)->ToInt()) return 0;
+    if (gProfileTextScriptContext_021098e8.unknown_8_->speechStyle_2_5_ != (params++)->ToInt()) return 0;
     int var0 = GetMessageWindow_020421a0();
     (params++)->ToInt();
     const char* var1 = (params++)->ToString();
-    if (!data_021098e8.unknown_8_->isAgeShown_3_7_) {
+    if (!gProfileTextScriptContext_021098e8.unknown_8_->isAgeShown_3_7_) {
         var1 = (params++)->ToString();
     } else params++;
-    if (data_021098e8.textFlags_0_ & 0x10) var1 += 17;
-    func_02046608(var0, 12, var1, data_021098e8.unknown_4_, 0xe3, 0, 1);
-    char* var2 = data_021098e8.unknown_4_;
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 0x10) var1 += 17;
+    func_02046608(var0, 12, var1, gProfileTextScriptContext_021098e8.unknown_4_, 0xe3, 0, 1);
+    char* var2 = gProfileTextScriptContext_021098e8.unknown_4_;
     char* var3 = var2 + strlen(var2);
     Struct_020e8dae var4 = gPageTag_020e8dae;
     int var5 = func_020d2ff0(var4.characters_0_);
@@ -165,10 +165,10 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
     const char* var9 = ((char*)GetGameString((eGameString)(0x3ea)));
     func_02046608(var0, 12, var9, var6, 0xe3, 0, 1);
     char var10[2];
-    var10[0] = data_020e8dac[0];
-    var10[1] = data_020e8dac[1];
+    var10[0] = gNewlineText_020e8dac[0];
+    var10[1] = gNewlineText_020e8dac[1];
     const char* var11;
-    if ((data_021098e8.textFlags_0_ & 0x20) && (var11 = data_021098e8.unknown_8_->messageText_8_)[0]) {
+    if ((gProfileTextScriptContext_021098e8.textFlags_0_ & 0x20) && (var11 = gProfileTextScriptContext_021098e8.unknown_8_->messageText_8_)[0]) {
         memcpy(var3, var4.characters_0_, var5);
         var3 += var5;
         int var12 = strlen(var6);
@@ -194,12 +194,12 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
     const char* christmasLine = params[2].ToString();
     const char* birthdayLine = params[3].ToString();
     const char* chosenLine = 0;
-    if (data_021098e8.textFlags_0_ & 2) chosenLine = newYearLine;
-    else if (data_021098e8.textFlags_0_ & 4) chosenLine = valentineLine;
-    else if (data_021098e8.textFlags_0_ & 8) chosenLine = christmasLine;
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 2) chosenLine = newYearLine;
+    else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 4) chosenLine = valentineLine;
+    else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 8) chosenLine = christmasLine;
     if (chosenLine) func_02098f70((int*)&var3, (void*)chosenLine, (int)var4.characters_0_, var5);
     chosenLine = 0;
-    if (data_021098e8.textFlags_0_ & 1) chosenLine = birthdayLine;
+    if (gProfileTextScriptContext_021098e8.textFlags_0_ & 1) chosenLine = birthdayLine;
     if (chosenLine) func_02098f70((int*)&var3, (void*)chosenLine, (int)var4.characters_0_, var5);
     return 1;
 }

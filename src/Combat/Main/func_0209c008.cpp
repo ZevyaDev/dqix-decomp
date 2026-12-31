@@ -22,7 +22,7 @@ struct Struct_0201f040_2;
 
 struct Struct_0201f040_3;
 
-extern int data_020f16f8;
+extern int gZoneMonsterIdsScriptOpcodes_020f16f8;
 
 struct Struct_0209c008 {
     void* pMonsterIds_0_;
@@ -43,7 +43,7 @@ extern "C" ARM void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct St
 
     struct Struct_0201f040 runner;
     ((Script*)&runner)->Initialize();
-    ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f16f8);
+    ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gZoneMonsterIdsScriptOpcodes_020f16f8);
     ((Script*)((struct Struct_0201f040_2*)&runner))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
 }

@@ -112,9 +112,9 @@ struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
 
 extern char data_ov003_0217fca0[];
-extern char data_ov003_0217fcb5[];
-extern char data_ov003_0217fcc7[];
-extern char data_ov003_0217fcd5[];
+extern char gVocationDisplayBGPath_ov003_0217fcb5[];
+extern char gVocationDisplayBGFileName_ov003_0217fcc7[];
+extern char gVocationDescriptionFormat_ov003_0217fcd5[];
 extern char data_ov003_0217fcde[];
 extern short data_ov003_0217f288[];
 
@@ -138,7 +138,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
         __clear(var1, 0x18);
         sprintf(var1, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
         vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)var0)->QueueLoadFile(var1, (SafeAllocator*)0);
-        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)var0)->QueueLoadFile(data_ov003_0217fcb5, (SafeAllocator*)0);
+        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)var0)->QueueLoadFile(gVocationDisplayBGPath_ov003_0217fcb5, (SafeAllocator*)0);
         vocationDisplay->step_5c_++;
     } else if (vocationDisplay->step_5c_ == 1) {
         if (((BackgroundLoader*)var0)->GetTaskStatus(vocationDisplay->loadTaskId_50_) == 0) return;
@@ -270,7 +270,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
         __clear(filename, 0x18);
         sprintf(filename, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
         vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(filename, (SafeAllocator*)0);
-        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2(data_ov003_0217fcb5, data_ov003_0217fcc7, (SafeAllocator*)0);
+        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2(gVocationDisplayBGPath_ov003_0217fcb5, gVocationDisplayBGFileName_ov003_0217fcc7, (SafeAllocator*)0);
         vocationDisplay->step_5c_++;
     } else if (vocationDisplay->step_5c_ == 1) {
         if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(vocationDisplay->loadTaskId_50_) == 0) return;
@@ -357,7 +357,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 char* descriptionEnd = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)(stringId + 2)));
                 char* descriptionMiddle = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)(stringId + 1)));
                 char* descriptionStart = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)stringId));
-                sprintf(description, data_ov003_0217fcd5, descriptionStart, descriptionMiddle, descriptionEnd);
+                sprintf(description, gVocationDescriptionFormat_ov003_0217fcd5, descriptionStart, descriptionMiddle, descriptionEnd);
                 func_02046608(GetMessageWindow_020421a0(), 0xc, description, text, 0xdc, 0, 1);
                 SetLayoutGroupText_ov023_021e23d0(layout, 7, (int)text, 0xc, 0xf);
                 SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)data_ov003_0217fcde, 0xc, 0xf);

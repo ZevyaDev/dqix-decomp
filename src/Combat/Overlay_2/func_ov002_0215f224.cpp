@@ -26,7 +26,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int func_020420e8(const char* arg0, int arg1);
 
-extern int data_ov002_0216d2a8;
+extern int gPageNumberFormat_ov002_0216d2a8;
 
 #if defined(jpn)
 #define RG(u, j) (j)
@@ -93,7 +93,7 @@ extern "C" ARM void BuildTeleportDestinationListWindowText_ov002_0215f224(char* 
         int page = *(int*)(windowManager + 0x68);
         char pageText[4];
         __clear(pageText, 4);
-        sprintf(pageText, (const char*)&data_ov002_0216d2a8, page + 1, pageCount);
+        sprintf(pageText, (const char*)&gPageNumberFormat_ov002_0216d2a8, page + 1, pageCount);
         int pageTextWidth = func_020420e8(pageText, 0);
         int evenPageTextWidth = pageTextWidth + (pageTextWidth & 1);
         int pageTextX = (0x78 - evenPageTextWidth) >> 1;

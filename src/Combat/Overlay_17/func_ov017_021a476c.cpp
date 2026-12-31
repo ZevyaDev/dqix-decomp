@@ -117,9 +117,9 @@ struct Struct_ov017_021a476c_7 {
     unsigned char flags_8c_[1];
 };
 
-signed char data_ov017_021d76d8 = -1;
+signed char gInteractionMemberIndex_ov017_021d76d8 = -1;
 short data_ov017_021d76da = -1;
-unsigned short data_ov017_021d83a8;
+unsigned short gTalkTargetScriptKey_ov017_021d83a8;
 
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -161,18 +161,18 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
     void* wireless = func_0202ae18();
 
     data_ov017_021d76da = -1;
-    data_ov017_021d83a8 = 0;
-    data_ov017_021d76d8 = -1;
+    gTalkTargetScriptKey_ov017_021d83a8 = 0;
+    gInteractionMemberIndex_ov017_021d76d8 = -1;
     *(int*)((char*)gameState + Enum_ov017_021a476c_22308) = -1;
 
     if (gameResources->unknown_4491_ == 0 && !IsQueueEmpty_02046b08((void**)gameResources->pTaskQueue_36fc_)) {
-        FindTalkTargetNPC_ov017_021a4e88(0, &data_ov017_021d83a8);
+        FindTalkTargetNPC_ov017_021a4e88(0, &gTalkTargetScriptKey_ov017_021d83a8);
         return;
     }
     if (IsLocalWirelessOn_0202b7d8((int*)wireless) && gameResources->pJoinRecord_441c_->state_0_ != 0) {
         return;
     }
-    data_ov017_021d76da = FindTalkTargetNPC_ov017_021a4e88(1, &data_ov017_021d83a8);
+    data_ov017_021d76da = FindTalkTargetNPC_ov017_021a4e88(1, &gTalkTargetScriptKey_ov017_021d83a8);
     if (data_ov017_021d76da >= 0) {
         Struct_ov017_021a476c_3* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, data_ov017_021d76da);
         if (npc != NULL) {
@@ -325,18 +325,18 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
     none:
         nearestMemberIndex = -1;
     done:
-        data_ov017_021d76d8 = nearestMemberIndex;
-        if (data_ov017_021d76d8 >= 0) {
-            targetMember = (Struct_ov017_021a476c_10*)gameState->GetPartyMemberByIndex(data_ov017_021d76d8);
+        gInteractionMemberIndex_ov017_021d76d8 = nearestMemberIndex;
+        if (gInteractionMemberIndex_ov017_021d76d8 >= 0) {
+            targetMember = (Struct_ov017_021a476c_10*)gameState->GetPartyMemberByIndex(gInteractionMemberIndex_ov017_021d76d8);
             flagManager = func_0205ec34();
             if (targetMember->battleId_1b2_ == 0) {
-                if (!func_ov017_0218d4ec(gameResources, data_ov017_021d76d8) ||
+                if (!func_ov017_0218d4ec(gameResources, gInteractionMemberIndex_ov017_021d76d8) ||
                     !func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x799)) {
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&memberPrompt);
                     memberPrompt.kind_0_ = 0xa;
                     memberPrompt.angleOffset_10_ = fix32abs(GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)&currentLeader->obj3D_0_.position_, (short)currentLeader->obj3D_0_.rotation_.y, (Struct_ov009_0218aa28*)&targetMember->obj3D_0_.position_));
                     if (memberPrompt.angleOffset_10_ < 0x1922) {
-                        memberPrompt.targetIndex_2_ = data_ov017_021d76d8;
+                        memberPrompt.targetIndex_2_ = gInteractionMemberIndex_ov017_021d76d8;
                         SubmitInteractionPrompt_ov017_0219b33c(gameResources, &memberPrompt);
                     }
                 }

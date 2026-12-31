@@ -16,7 +16,7 @@ struct Struct_02108fc0 {
     Struct_0208d550* pQuestMessages_4_;
 };
 
-extern Struct_02108fc0 data_02108fc0;
+extern Struct_02108fc0 gQuestMessageScriptContext_02108fc0;
 
 extern "C" void LoadQuestMessages_0208d860(Struct_0208d550* questMessages, SafeAllocator* allocator,
                                            const void* fileData, unsigned int fileSize,

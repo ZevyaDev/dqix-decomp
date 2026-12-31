@@ -135,7 +135,7 @@ extern "C" void QuickSortByKey_020749ac(void* entries, int first, int last, int 
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void ExpandInflectionTags_020e4864(void* text, void* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 
-extern signed char data_ov013_02187dc8[];
+extern signed char gIconSkillIds_ov013_02187dc8[];
 extern char gDecimalFormat_ov013_02187ec3;
 
 struct Struct_ov013_02187a58_4 {
@@ -191,8 +191,8 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     struct Struct_ov013_02187a58_3* firstEntry =
         FindSkillEntryById_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[0].id_0_);
     int iconIndex = 0;
-    while (data_ov013_02187dc8[iconIndex] >= 0) {
-        if (data_ov013_02187dc8[iconIndex] == firstEntry->skill_3_1_) {
+    while (gIconSkillIds_ov013_02187dc8[iconIndex] >= 0) {
+        if (gIconSkillIds_ov013_02187dc8[iconIndex] == firstEntry->skill_3_1_) {
             panelBytes[0x6a] = (unsigned char)iconIndex;
             break;
         }

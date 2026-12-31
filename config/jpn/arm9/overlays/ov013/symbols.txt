@@ -36,14 +36,14 @@ ReloadSkillEntriesPanel_ov013_021878b0 kind:function(arm,size=0x164) addr:0x0218
 DrawSkillEntriesPanelText_ov013_02187a58 kind:function(arm,size=0x2a8) addr:0x02188a24
 data_ov013_02188ccc kind:data(any) addr:0x02188ccc
 data_ov013_02188cd0 kind:data(any) addr:0x02188cd0
-data_ov013_02187dac kind:data(any) addr:0x02188cd4
+gSkillPointAllocationStatValueXPositions_ov013_02187dac kind:data(any) addr:0x02188cd4
 data_ov013_02188ce0 kind:data(any) addr:0x02188ce0
 data_ov013_02188cf0 kind:data(any) addr:0x02188cf0
 data_ov013_02188d20 kind:data(any) addr:0x02188d20
 gTopMenuBGPath_ov013_02187e29 kind:data(any) addr:0x02188d39
 data_ov013_02188d4c kind:data(any) addr:0x02188d4c
-data_ov013_02187e44 kind:data(any) addr:0x02188ddc
-data_ov013_02187e45 kind:data(any) addr:0x02188ddd
+gEmptyTitleText_ov013_02187e44 kind:data(any) addr:0x02188ddc
+gNewlineText_ov013_02187e45 kind:data(any) addr:0x02188ddd
 data_ov013_02188de0 kind:data(any) addr:0x02188de0
 data_ov013_02188dfa kind:data(any) addr:0x02188dfa
 gSkillEntriesPanelBGPath_ov013_02187eaf kind:data(any) addr:0x02188e11

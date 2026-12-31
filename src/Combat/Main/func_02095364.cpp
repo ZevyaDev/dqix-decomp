@@ -21,8 +21,8 @@ struct Struct_02109418_2 {
     Struct_02095364* unknown_a8_;
 };
 extern Struct_02109404_3 data_02109404 __attribute__((aligned(4)));
-extern Struct_02109418_2 data_02109418;
-extern short data_020f13d8;
+extern Struct_02109418_2 gQuestManager_02109418;
+extern short gLookedUpQuestNumber_020f13d8;
 
 // USA: func_02095364
 extern "C" ARM int func_02095364(Script::Parameter* arg0) {
@@ -35,7 +35,7 @@ extern "C" ARM int func_02095364(Script::Parameter* arg0) {
     unsigned short var2 = arg0[7].ToInt();
     unsigned short var3 = arg0[8].ToInt();
     unsigned short var4 = arg0[9].ToInt();
-    Struct_02095364* var5 = data_02109418.unknown_a8_;
+    Struct_02095364* var5 = gQuestManager_02109418.unknown_a8_;
     if (var5 != 0) {
         int var6 = data_02109404.unknown_6_;
         var5[var6].unknown_0_0_ = var0;
@@ -45,7 +45,7 @@ extern "C" ARM int func_02095364(Script::Parameter* arg0) {
         var5[var6].unknown_1_4_ = var4;
     }
     int var7 = data_02109404.unknown_6_ + 1;
-    int var8 = data_020f13d8;
+    int var8 = gLookedUpQuestNumber_020f13d8;
     data_02109404.unknown_6_ = var7;
     if (var8 >= 0 && var0 == var8)
         data_02109404.unknown_2_ = var3 != 0;

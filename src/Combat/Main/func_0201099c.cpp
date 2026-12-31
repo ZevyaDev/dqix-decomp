@@ -203,13 +203,13 @@ extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStat
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char data_020ef08c[];
-extern char data_020ef0a5[];
-extern const Struct_020e6d64 data_020e6d64;
-extern const Struct_020e6d98 data_020e6d98[];
+extern char gStartingPattyMemberNameStringFileName_020ef0a5[];
+extern const Struct_020e6d64 gInitialUsedNameStringIds_020e6d64;
+extern const Struct_020e6d98 gPattyBodyScalesByGender_020e6d98[];
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern const char data_020e6d6c[];
-extern const char data_020ef0b5[];
+extern const char gVocationLevelDataPathFormat_020ef0b5[];
 extern const Struct_020e6d74 data_020e6d74[];
 #if defined(jpn)
 extern const Struct_020e6d98 data_020e763c[];
@@ -224,7 +224,7 @@ static inline const Struct_020e6d98* inline_0201099c(int arg0) {
 #if defined(jpn)
     return &data_020e763c[arg0];
 #else
-    return &data_020e6d98[arg0];
+    return &gPattyBodyScalesByGender_020e6d98[arg0];
 #endif
 }
 
@@ -273,13 +273,13 @@ extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameS
     stringList.Reset();
     BackgroundLoader::AddLockGlobal();
     unsigned int stringFileSize = 0;
-    void* stringFileData = ExtractFileFromGP2((const char*)(data_020ef08c), (const char*)(data_020ef0a5), (unsigned int*)(&stringFileSize));
+    void* stringFileData = ExtractFileFromGP2((const char*)(data_020ef08c), (const char*)(gStartingPattyMemberNameStringFileName_020ef0a5), (unsigned int*)(&stringFileSize));
     if (stringFileData != NULL) {
         stringList.LoadFromMemory((SafeAllocator*)(&stringAllocator), (const void*)(stringFileData), stringFileSize);
     }
     BackgroundLoader::RemoveLockGlobal();
 
-    Struct_020e6d64 usedStringIds = data_020e6d64;
+    Struct_020e6d64 usedStringIds = gInitialUsedNameStringIds_020e6d64;
 #endif
     Struct_0201099c_6 presetTable;
     SafeAllocator presetAllocator;
@@ -442,7 +442,7 @@ extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameS
 #if defined(jpn)
             sprintf(path, data_020eeff3, i);
 #else
-            sprintf(path, data_020ef0b5, i);
+            sprintf(path, gVocationLevelDataPathFormat_020ef0b5, i);
 #endif
             if (LoadFileIntoMemory(path, g_fileScratchSpace, &scriptSize) != NULL) {
                 LevelEntries_0201099c_2* memberLevelEntries = &levelEntries;

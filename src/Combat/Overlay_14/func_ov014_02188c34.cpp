@@ -12,7 +12,7 @@ extern "C" int ResetMonsterHauntsLoad_ov014_02188d10(struct Struct_ov014_021845e
 extern "C" void func_ov014_02188d48(void* arg0, int arg1, void* arg2, unsigned int arg3, short arg4);
 extern "C" int UpdateMonsterHauntsLoad_ov014_02188c34(void* monsterHaunts);
 
-extern int data_ov014_021897c4;
+extern int gMonsterHauntsFilePaths_ov014_021897c4;
 
 // USA: UpdateMonsterHauntsLoad_ov014_02188c34
 extern "C" ARM int UpdateMonsterHauntsLoad_ov014_02188c34(void* monsterHaunts) {
@@ -22,9 +22,9 @@ extern "C" ARM int UpdateMonsterHauntsLoad_ov014_02188c34(void* monsterHaunts) {
     switch (step) {
     case 1:
 #if defined(jpn)
-        *(int*)(monsterHauntsBytes + 0x18) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)(*(int*)&data_ov014_021897c4), (SafeAllocator*)(0));
+        *(int*)(monsterHauntsBytes + 0x18) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)(*(int*)&gMonsterHauntsFilePaths_ov014_021897c4), (SafeAllocator*)(0));
 #else
-        *(int*)(monsterHauntsBytes + 0x18) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_ov014_021897c4 + 4)), (const char*)(*(int*)&data_ov014_021897c4), (SafeAllocator*)(0));
+        *(int*)(monsterHauntsBytes + 0x18) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(*(int*)((char*)&gMonsterHauntsFilePaths_ov014_021897c4 + 4)), (const char*)(*(int*)&gMonsterHauntsFilePaths_ov014_021897c4), (SafeAllocator*)(0));
 #endif
         *(short*)(monsterHauntsBytes + 0x16) = 2;
         return UpdateMonsterHauntsLoad_ov014_02188c34(monsterHauntsBytes);

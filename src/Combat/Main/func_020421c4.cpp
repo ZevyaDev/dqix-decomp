@@ -60,13 +60,13 @@ void* data_0210775c;
 void* data_02107758;
 void* data_02107754;
 void* data_02107750;
-int data_02107820;
+int gMessageWindowSoundHandle_02107820;
 void* data_02107748;
 void* data_02107744;
 void* data_02107800;
 void* data_0210777c;
 
-extern SafeAllocator data_0210783c;
+extern SafeAllocator gMessageWindowSpriteAllocator_0210783c;
 extern char data_020f0025;
 extern char data_020f0038;
 extern char data_020f0050;
@@ -109,7 +109,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     unsigned int loadBufferSize;
 
     allocation = allocator->Allocate(0x400);
-    data_0210783c.CreateTypeA(allocation, 0x400);
+    gMessageWindowSpriteAllocator_0210783c.CreateTypeA(allocation, 0x400);
     data_02107778 = (struct Struct_020421c4_5*)allocator->Allocate(0x1c50);
     data_02107770 = allocator->Allocate(0x1000);
     data_02107778->unknown_0_ = allocator->Allocate(0xe0);
@@ -168,9 +168,9 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    data_0210783c.Reset();
+    gMessageWindowSpriteAllocator_0210783c.Reset();
     messageWindow = data_02107778;
-    messageWindow->pSpriteAllocator_224_ = &data_0210783c;
+    messageWindow->pSpriteAllocator_224_ = &gMessageWindowSpriteAllocator_0210783c;
     allocation = allocator->Allocate(0x68);
     func_02094a24((struct Struct_020421c4_4*)allocation);
     func_0209564c(allocation, allocator);
@@ -199,7 +199,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
 
 void force_data_into_file_section(void)
 {
-    data_02107820 = 0;
+    gMessageWindowSoundHandle_02107820 = 0;
 }
 #else
 struct Struct_020421c4_5 {
@@ -232,7 +232,7 @@ struct Struct_02107800 {
 };
 
 extern struct Struct_02107800 data_02107800;
-extern SafeAllocator data_0210783c;
+extern SafeAllocator gMessageWindowSpriteAllocator_0210783c;
 extern char data_020f000b;
 extern char data_020f0023;
 extern char gFontFileName_020f003f;
@@ -260,7 +260,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     unsigned int loadBufferSize;
 
     allocation = allocator->Allocate(0x400);
-    data_0210783c.CreateTypeA(allocation, 0x400);
+    gMessageWindowSpriteAllocator_0210783c.CreateTypeA(allocation, 0x400);
     data_02107800.pMessageWindow_1c_ = (struct Struct_020421c4_5*)allocator->Allocate(0x1e2c);
     data_02107800.unknown_0_ = allocator->Allocate(0xf99);
     data_02107800.pMessageWindow_1c_->unknown_34_ = allocator->Allocate(0xe0);
@@ -302,9 +302,9 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    data_0210783c.Reset();
+    gMessageWindowSpriteAllocator_0210783c.Reset();
     messageWindow = data_02107800.pMessageWindow_1c_;
-    messageWindow->pSpriteAllocator_2d4_ = &data_0210783c;
+    messageWindow->pSpriteAllocator_2d4_ = &gMessageWindowSpriteAllocator_0210783c;
     allocation = allocator->Allocate(0x68);
     func_02094a24((struct Struct_020421c4_4*)allocation);
     func_02094a20(allocation, allocator);

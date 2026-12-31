@@ -34,10 +34,10 @@ void _Z15CleanCacheRangePKvj(const void*,unsigned int);
 void CloseMenuLayoutWindows_0207fe44(void*);
 void func_ov003_02167a5c(void*,int,int);
 }
-extern char data_ov003_021800a4[];
-extern char data_ov003_021800bb[];
-extern char data_ov003_021800d5[];
-extern unsigned short data_ov003_0217f4dc[];
+extern char gMemberInfoPanelBGPath_ov003_021800a4[];
+extern char gMemberInfoPanelMenuLayoutPath_ov003_021800bb[];
+extern char gMemberInfoPanelMenuLayoutFileNamePrefix_ov003_021800d5[];
+extern unsigned short gMemberInfoPanelPaletteColor_ov003_0217f4dc[];
 #if defined(jpn)
 extern char data_ov003_0217e87f[];
 #endif
@@ -73,7 +73,7 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
         *(volatile unsigned short*)0x400100a = (*(volatile unsigned short*)0x400100a & 0x43) | 0xf00;
         *(volatile unsigned short*)0x4001050 = 0;
         backgroundLoader->MaybeFreeAllocations();
-        memberInfoPanel->loadTaskId_64_ = backgroundLoader->QueueLoadFile(data_ov003_021800a4,0);
+        memberInfoPanel->loadTaskId_64_ = backgroundLoader->QueueLoadFile(gMemberInfoPanelBGPath_ov003_021800a4,0);
         memberInfoPanel->loadStep_75_++;
         var0=0;
     } else if (memberInfoPanel->loadStep_75_ == 1) {
@@ -125,7 +125,7 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
 #if defined(jpn)
         func_02080654(memberInfoPanel->pMenuLayout_10_,allocators+2,data_ov003_0217e87f);
 #else
-        func_0207f914(memberInfoPanel->pMenuLayout_10_,allocators+2,data_ov003_021800bb,data_ov003_021800d5);
+        func_0207f914(memberInfoPanel->pMenuLayout_10_,allocators+2,gMemberInfoPanelMenuLayoutPath_ov003_021800bb,gMemberInfoPanelMenuLayoutFileNamePrefix_ov003_021800d5);
 #endif
         memberInfoPanel->loadStep_75_++;
         var0=0;
@@ -140,12 +140,12 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
         *(volatile unsigned short*)0x400100c = (*(volatile unsigned short*)0x400100c & ~3) | 2;
         *(volatile unsigned short*)0x400100e = (*(volatile unsigned short*)0x400100e & ~3) | 3;
         *(volatile unsigned int*)0x4001000 = (*(volatile unsigned int*)0x4001000 & ~0x1f00) | 0x1300;
-        CleanInvalidateCacheRange((const void*)(data_ov003_0217f4dc), 2);
-        LoadToSubBGStandardPalette(data_ov003_0217f4dc,2,2);
-        _Z15CleanCacheRangePKvj(data_ov003_0217f4dc,2);
-        CleanInvalidateCacheRange((const void*)(data_ov003_0217f4dc), 2);
-        LoadToSubBGStandardPalette(data_ov003_0217f4dc,0x22,2);
-        _Z15CleanCacheRangePKvj(data_ov003_0217f4dc,2);
+        CleanInvalidateCacheRange((const void*)(gMemberInfoPanelPaletteColor_ov003_0217f4dc), 2);
+        LoadToSubBGStandardPalette(gMemberInfoPanelPaletteColor_ov003_0217f4dc,2,2);
+        _Z15CleanCacheRangePKvj(gMemberInfoPanelPaletteColor_ov003_0217f4dc,2);
+        CleanInvalidateCacheRange((const void*)(gMemberInfoPanelPaletteColor_ov003_0217f4dc), 2);
+        LoadToSubBGStandardPalette(gMemberInfoPanelPaletteColor_ov003_0217f4dc,0x22,2);
+        _Z15CleanCacheRangePKvj(gMemberInfoPanelPaletteColor_ov003_0217f4dc,2);
         SetMenuLayoutWindowArray_0207f7f0(memberInfoPanel->pMenuLayout_10_,memberInfoPanel->pTextWindows_c_,4);
         MenuLayout_0207f7f0* menuLayout=memberInfoPanel->pMenuLayout_10_;
         menuLayout->pBGLayers_2c_=memberInfoPanel->pBGLayers_8_;

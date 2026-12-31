@@ -224,7 +224,7 @@ extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
 
 struct Struct_ov000_021688dc { unsigned char unknown_0_0_ : 2; unsigned char unknown_0_2_ : 6; };
 
-extern Struct_ov000_02183218 data_ov000_02183218;
+extern Struct_ov000_02183218 gDefaultPartyOrder_ov000_02183218;
 extern int data_ov000_02183b0c;
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
@@ -323,7 +323,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
         gameState->SetTimeOfDay((TimeOfDay)2);
 
         int count = 1;
-        partyOrder = data_ov000_02183218;
+        partyOrder = gDefaultPartyOrder_ov000_02183218;
         SetPartyOrder_020114c0((char*)gameState, count, &partyOrder);
 
         SafeAllocator* sourceAllocator = inline_ov000_02164fac((GameResources*)gameResources, 3);

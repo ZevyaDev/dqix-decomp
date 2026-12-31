@@ -60,7 +60,7 @@ extern char gMonsterFileNameFormat_ov015_021940fe;
 extern char gEnemyModelArchivePath_ov015_02194105;
 extern char gCCHRExtension_ov015_0219411d;
 extern char gCMOTExtension_ov015_02194123;
-extern struct Struct_ov015_02193cf0 data_ov015_02193cf0;
+extern struct Struct_ov015_02193cf0 gViewerMonsterModelScale_ov015_02193cf0;
 extern int gSoundEffectManager_02108760;
 
 // USA: LoadViewerMonsterModel_ov015_0218dbec
@@ -124,7 +124,7 @@ extern "C" ARM int LoadViewerMonsterModel_ov015_0218dbec(Struct_ov015_0218dbec_3
                 loadInfo.unk_10 = 1;
                 model->pModelObjects_24_->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
             }
-            Struct_ov015_02193cf0 scale = data_ov015_02193cf0;
+            Struct_ov015_02193cf0 scale = gViewerMonsterModelScale_ov015_02193cf0;
             model->pModelObjects_24_->SetScale((const Vector3fix*)&scale);
             model->pModelObjects_24_->MaybeSetBCFGAnimation(0, model->animationFlags_44_);
         } else {

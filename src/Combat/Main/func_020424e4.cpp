@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern int data_0210782c[];
+extern int gLoadedFontInfos_0210782c[];
 
 struct FontGlyph_020424e4_2 {
     int code_0_;
@@ -18,7 +18,7 @@ extern "C" ARM int FindFontGlyphIndex_020424e4(int text, int font) {
     if (text == 0) {
         return -1;
     }
-    fontInfo = (char*)data_0210782c[font];
+    fontInfo = (char*)gLoadedFontInfos_0210782c[font];
     for (i = 0; i < *(unsigned int*)(fontInfo + 4); i++) {
         struct FontGlyph_020424e4_2* glyph = *(struct FontGlyph_020424e4_2**)(fontInfo + 0x10) + i;
         if (memcmp((const void*)(glyph->code_0_), (const void*)(text), glyph->codeLength_5_0_) == 0) {

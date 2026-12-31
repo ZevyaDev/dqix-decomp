@@ -8,7 +8,7 @@
 #include "Resource/Script.h"
 
 extern char data_020f1628[];
-extern Script::OpcodeLookupEntry data_020f15e8[];
+extern Script::OpcodeLookupEntry gSkillTableScriptOpcodes_020f15e8[];
 
 struct Struct_0209a348 { void* pEntries_0_; };
 extern struct Struct_0209a348* gLoadingSkillTable_02109ba4;
@@ -25,7 +25,7 @@ extern "C" ARM void LoadSkillTable_0209a348(struct Struct_0209a348* table, void*
         table->pEntries_0_ = entries;
         gLoadingSkillTable_02109ba4 = table;
         runner.Initialize();
-        runner.SetOpcodeLookup(data_020f15e8);
+        runner.SetOpcodeLookup(gSkillTableScriptOpcodes_020f15e8);
         runner.Load(scriptData, scriptSize);
         runner.Execute();
         gLoadingSkillTable_02109ba4 = NULL;

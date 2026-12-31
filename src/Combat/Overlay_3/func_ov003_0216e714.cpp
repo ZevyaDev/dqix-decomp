@@ -31,8 +31,8 @@ extern char gGuestListBGFileName_ov003_0218029b[];
 extern char gHighlightedStringFormat_ov003_021802a7[];
 extern char gStringFormat_ov003_021802b3[];
 extern char gDecimalFormat_ov003_021802b6[];
-extern char data_ov003_021802b9[];
-extern char data_ov003_021802bc[];
+extern char gLeftArrowText_ov003_021802b9[];
+extern char gRightArrowText_ov003_021802bc[];
 extern char gPageSeparatorText_ov003_0217f5bc[];
 
 struct Struct_01ff8b48_17 {
@@ -378,11 +378,11 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                 func_0204f41c(&textWindow, 0xf4 - func_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
             }
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(zone)) > 8) {
-                char *arrowGlyph = FindGlyphForFontSize_02042a50(8, data_ov003_021802b9);
+                char *arrowGlyph = FindGlyphForFontSize_02042a50(8, gLeftArrowText_ov003_021802b9);
                 if (arrowGlyph != 0) {
                     func_0204e038(&textWindow, arrowGlyph, 0xc, 0xb2, 8, 8, 0xf0, 0xf);
                 }
-                arrowGlyph = FindGlyphForFontSize_02042a50(8, data_ov003_021802bc);
+                arrowGlyph = FindGlyphForFontSize_02042a50(8, gRightArrowText_ov003_021802bc);
                 if (arrowGlyph != 0) {
                     func_0204e038(&textWindow, arrowGlyph, 0xee, 0xb2, 8, 8, 0xf0, 0xf);
                 }

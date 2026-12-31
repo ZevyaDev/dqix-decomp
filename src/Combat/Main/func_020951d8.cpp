@@ -22,7 +22,7 @@ struct Struct_0210941c {
     unsigned int unknown_c_;
 };
 extern struct Struct_0210941c data_0210941c[];
-extern unsigned char data_02109418[];
+extern unsigned char gQuestManager_02109418[];
 
 struct Struct_020951d8 {
     unsigned short questId_0_0_ : 9;
@@ -48,7 +48,7 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
     struct Struct_0201c1c8* cancellableParam = &params[2];
     params += 3;
     int isCancellable = ((Script::Parameter*)cancellableParam)->ToInt();
-    int acceptedQuestCount = data_02109418[0];
+    int acceptedQuestCount = gQuestManager_02109418[0];
     struct Struct_0210941c* acceptedQuests = data_0210941c;
     if (data_02109404.unknown_0_ == 0) {
         int i;
@@ -86,6 +86,6 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
     }
     record->flagCount_1_3_ = flagCount;
     record->itemCount_1c_ = itemCount;
-    AddQuestCancelRecord_02095910((struct Struct_020951d8_2*)&data_02109418, record);
+    AddQuestCancelRecord_02095910((struct Struct_020951d8_2*)&gQuestManager_02109418, record);
     return 1;
 }

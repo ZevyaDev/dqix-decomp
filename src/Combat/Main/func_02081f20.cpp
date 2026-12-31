@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-extern unsigned short __attribute__((aligned(4))) data_020e8a84[];
+extern unsigned short __attribute__((aligned(4))) gKeyRepeatDirectionKeys_020e8a84[];
 
 struct RepeatedKey_02081f20 {
     unsigned short key_0_;
@@ -25,7 +25,7 @@ extern "C" ARM unsigned short UpdateKeyRepeat_02081f20(struct KeyRepeat_02081f20
     if (keyRepeat->unknown_0_->key_0_ == 0) {
         unsigned short directionKeys[4];
         {
-            const unsigned short* source = data_020e8a84;
+            const unsigned short* source = gKeyRepeatDirectionKeys_020e8a84;
             unsigned short* destination = directionKeys;
             int remaining = 4;
             do {

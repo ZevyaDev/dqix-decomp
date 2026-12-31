@@ -71,7 +71,7 @@ extern "C" int func_ov031_02217fb0(void*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(int);
 extern "C" void StartConnectionClose_ov031_022033e8();
 extern "C" void WaitForConnectionClose_ov031_02203424();
-extern char data_ov031_02249d84[];
+extern char gCertificateAuthorities_ov031_02249d84[];
 extern int gLocalIPAddress_ov031_0224c9d0;
 
 // USA: RunHTTPRequest_ov031_02218098
@@ -98,7 +98,7 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
         secureConnection->pFilterCertificateErrors_810_ = func_ov031_02218798;
         secureConnection->pHostName_800_ = request->unknown_1000_.pHostName_124_;
         connection->pSecureConnection_c_ = secureConnection;
-        func_ov031_02207d60(data_ov031_02249d84, (void*)12);
+        func_ov031_02207d60(gCertificateAuthorities_ov031_02249d84, (void*)12);
         func_ov031_0220aa68(1);
     }
     SetConnectionEndpoints_ov031_022031bc(0, request->unknown_1000_.port_134_, serverAddress);

@@ -30,19 +30,19 @@ extern "C" void func_02080654(Struct_0207f914*, int, int);
 #endif
 
 extern int gMusicManager_02109bf4;
-extern char data_ov006_0216026c[];
-extern char data_ov006_02160286[];
-extern char data_ov006_02160297[];
-extern char data_ov006_021602ab[];
+extern char gKrakPotStringPath_ov006_0216026c[];
+extern char gKrakPotStringFileName_ov006_02160286[];
+extern char gAlchemyRecipeListPath_ov006_02160297[];
+extern char gAlchemyRecipeListFileName_ov006_021602ab[];
 extern char data_ov006_021602bb[];
-extern char data_ov006_021602d2[];
-extern char data_ov006_021602e7[];
-extern char data_ov006_021602f8[];
-extern char data_ov006_0216030a[];
-extern char data_ov006_02160318[];
-extern char data_ov006_0216032e[];
-extern char data_ov006_02160340[];
-extern char data_ov006_02160359[];
+extern char gKrakPotLayoutPath_ov006_021602d2[];
+extern char gKrakPotLayoutFileName_ov006_021602e7[];
+extern char gKrakPotSpritePath_ov006_021602f8[];
+extern char gKrakPotSpriteFileName_ov006_0216030a[];
+extern char gItemNamePath_ov006_02160318[];
+extern char gItemNameFileName_ov006_0216032e[];
+extern char gKrakPotMenuLayoutPath_ov006_02160340[];
+extern char gKrakPotMenuLayoutFileNamePrefix_ov006_02160359[];
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 struct Struct_0209c3b4_2;
@@ -209,7 +209,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         }
     }
     else if (step == 2) {
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_0216026c, data_ov006_02160286, data_ov006_021615ce);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(gKrakPotStringPath_ov006_0216026c, gKrakPotStringFileName_ov006_02160286, data_ov006_021615ce);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 3) {
@@ -227,7 +227,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         }
     }
     else if (step == 4) {
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160297, data_ov006_021602ab, data_ov006_021615e8);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(gAlchemyRecipeListPath_ov006_02160297, gAlchemyRecipeListFileName_ov006_021602ab, data_ov006_021615e8);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 5) {
@@ -309,7 +309,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
             SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, (SafeAllocator*)((char*)allocators + 0x50), (int)menu->unknown_8_, 0x600);
             *(unsigned int*)((char*)textWindow + 4) = (unsigned int)menu->unknown_1c_;
         }
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602d2, data_ov006_021602e7, data_ov006_02161617);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(gKrakPotLayoutPath_ov006_021602d2, gKrakPotLayoutFileName_ov006_021602e7, data_ov006_02161617);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 9) {
@@ -344,7 +344,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         menu->pSpriteSetMetatiles_ec_ = (int)menu->pMetatiles_24_;
         menu->metatileCount_f8_ = 0x1d;
         menu->pSpriteList_e8_ = *(int*)((char*)menu->unknown_18_ + 0x20);
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602f8, data_ov006_0216030a, data_ov006_0216162c);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(gKrakPotSpritePath_ov006_021602f8, gKrakPotSpriteFileName_ov006_0216030a, data_ov006_0216162c);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 0xb) {
@@ -371,7 +371,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         }
     }
     else if (step == 0xc) {
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160318, data_ov006_0216032e, data_ov006_02161641);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(gItemNamePath_ov006_02160318, gItemNameFileName_ov006_0216032e, data_ov006_02161641);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 0xd) {
@@ -400,7 +400,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
 #if defined(jpn)
         func_02080654((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02161657);
 #else
-        func_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02160340, (int)data_ov006_02160359);
+        func_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)gKrakPotMenuLayoutPath_ov006_02160340, (int)gKrakPotMenuLayoutFileNamePrefix_ov006_02160359);
 #endif
         menu->step_390_ = menu->step_390_ + 1;
     }

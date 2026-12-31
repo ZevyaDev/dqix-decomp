@@ -5,7 +5,7 @@
 extern Struct_020e743c gShiftJISSymbolTable_020e74ec[];
 extern Struct_020e743c data_020e74c8[];
 extern Struct_020e743c data_020e74bc[];
-extern Struct_020e743c data_020e743c[];
+extern Struct_020e743c gShiftJISLineSymbolTable_020e743c[];
 extern Struct_020e743c data_020e752c[];
 
 // USA: func_020328bc
@@ -68,7 +68,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
         } else if (var0 == 0x451) {
             var1 = 0x8476;
         } else if (var0 >= 0x2500 && var0 <= 0x254b) {
-            var1 = func_02032e24(var0, data_020e743c, 0x20);
+            var1 = func_02032e24(var0, gShiftJISLineSymbolTable_020e743c, 0x20);
         } else if ((var0 >= 0x2010 && var0 <= 0x2312) || (var0 >= 0x25a0 && var0 <= 0x266f)) {
             var1 = func_02032e24(var0, data_020e752c, 0xa0);
         } else {

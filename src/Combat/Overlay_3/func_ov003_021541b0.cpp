@@ -23,8 +23,8 @@ struct BGLayer_02020cb8_2;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
-extern char data_ov003_0217fcb5[];
-extern char data_ov003_0217fcc7[];
+extern char gVocationDisplayBGPath_ov003_0217fcb5[];
+extern char gVocationDisplayBGFileName_ov003_0217fcc7[];
 
 struct Struct_ov003_021541b0 {
     SafeAllocator* pAllocator_0_;
@@ -80,9 +80,9 @@ extern "C" ARM void UpdateVocationDisplayLoad_ov003_021541b0(struct Struct_ov003
         ((BGLayer*)((struct BGLayer_0204af38*)vocationDisplay->bgLayer_18_))->AllocateSprites(14, (SafeAllocator*)(allocator));
         ((BGLayer*)((struct BGLayer_0204b12c*)vocationDisplay->bgLayer_18_))->AllocateIndexBuffer((SafeAllocator*)(allocator));
 #if defined(jpn)
-        vocationDisplay->loadTaskId_50_ = backgroundLoader->QueueLoadFile(data_ov003_0217fcb5, 0);
+        vocationDisplay->loadTaskId_50_ = backgroundLoader->QueueLoadFile(gVocationDisplayBGPath_ov003_0217fcb5, 0);
 #else
-        vocationDisplay->loadTaskId_50_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fcb5, data_ov003_0217fcc7, 0);
+        vocationDisplay->loadTaskId_50_ = backgroundLoader->QueueLoadFileInGP2(gVocationDisplayBGPath_ov003_0217fcb5, gVocationDisplayBGFileName_ov003_0217fcc7, 0);
 #endif
         vocationDisplay->step_5b_++;
     } else if (vocationDisplay->step_5b_ == 3) {

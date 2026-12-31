@@ -89,8 +89,8 @@ extern "C" char* FindFontGlyph_0204254c(int, int);
 extern "C" void __clear(void*, int);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
 extern "C" void func_ov006_02159fb0(struct Struct_ov006_02159fb0*);
-extern char data_ov006_0215ffd2[];
-extern char data_ov006_0215ffea[];
+extern char gIngredientNounMessageIds_ov006_0215ffd2[];
+extern char gSilentKrakPotMessageIds_ov006_0215ffea[];
 #if defined(jpn)
 extern "C" void SetMessageString_02046574(struct MessageWindow_020465c0*, int, char*);
 extern "C" void func_020474a8(struct MessageWindow_020465c0*, int, const char*, char*);
@@ -159,7 +159,7 @@ extern "C" ARM void TypeKrakPotMessage_ov006_0215a00c(struct Struct_ov006_0215a0
         SetMessageString_02046574(messageWindow, 3, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->unknown_300_.ingredientIds_78_[1])));
         SetMessageString_02046574(messageWindow, 4, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->unknown_300_.ingredientIds_78_[2])));
 #else
-        short* ingredientMessageIds = (short*)data_ov006_0215ffd2;
+        short* ingredientMessageIds = (short*)gIngredientNounMessageIds_ov006_0215ffd2;
         for (var2 = 0; ; var2++) {
             short ingredientMessageId = *ingredientMessageIds;
             if (ingredientMessageId < 0) break;
@@ -283,7 +283,7 @@ extern "C" ARM void TypeKrakPotMessage_ov006_0215a00c(struct Struct_ov006_0215a0
 #else
         menu->messageTextSoundMode_3b0_ = 1;
 
-        short* silentMessageIds = (short*)data_ov006_0215ffea;
+        short* silentMessageIds = (short*)gSilentKrakPotMessageIds_ov006_0215ffea;
         for (;;) {
             short silentMessageId = *silentMessageIds;
             if (silentMessageId < 0) break;

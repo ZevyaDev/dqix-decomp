@@ -90,7 +90,7 @@ static inline Struct_ov004_0216ba70_3* inline_ov004_0216ba70_27(GameState* arg0)
     return &((Struct_ov004_0216ba70_5*)arg0)->unknown_3e80_.saveSummary_4000_;
 }
 struct Struct_ov004_0217017a { short y_0_; short height_2_; };
-extern Struct_ov004_0217017a data_ov004_0217017a[];
+extern Struct_ov004_0217017a gAdventureLogWindowSpans_ov004_0217017a[];
 
 static inline void inline_ov004_0216ba70_28(Struct_ov004_0216ba70* arg0, int arg1) {
     const Type_ov004_0216ba70& var0 = arg0->inline_ov004_0216ba70_29();
@@ -352,7 +352,7 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
 
     int characterDataOffset = data_ov004_02171034.unknown_c_;
     if (memberCount >= 1 && memberCount <= 4) {
-        Struct_ov004_0217017a* windowSpan = &data_ov004_0217017a[memberCount - 1];
+        Struct_ov004_0217017a* windowSpan = &gAdventureLogWindowSpans_ov004_0217017a[memberCount - 1];
         DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 6, windowSpan->y_0_, 0x1a, windowSpan->height_2_, 0, 1, 0);
     }
 

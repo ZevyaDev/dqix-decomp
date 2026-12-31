@@ -17,7 +17,7 @@ extern "C" void* ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void SetLevelStats_02083cbc(void* memberData, void* levelEntry, void* arg2);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 
-extern char data_020f1019[];
+extern char gVocationLevelDataPathFormat_020f1019[];
 struct Struct_02082fc4 { unsigned int unknown_0_[5]; };
 struct Struct_02082fc4_2 { unsigned char unknown_0_[0x18]; };
 struct Struct_02082fc4_3 {
@@ -30,7 +30,7 @@ struct Struct_02082fc4_3 {
 // USA: func_02082fc4
 extern "C" ARM void func_02082fc4(void* arg0, void* arg1) {
     char var0[0x18];
-    sprintf(var0, data_020f1019, *(int*)((char*)arg0 + Enum_02082fc4_2384));
+    sprintf(var0, gVocationLevelDataPathFormat_020f1019, *(int*)((char*)arg0 + Enum_02082fc4_2384));
     BackgroundLoader::AddLockGlobal();
     unsigned int var1;
     void* var2 = LoadFileIntoMemory(var0, &g_fileScratchSpace, &var1);

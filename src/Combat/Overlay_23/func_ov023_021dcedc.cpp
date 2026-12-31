@@ -36,9 +36,9 @@ extern Struct_ov023_021ff9e0_7 data_ov023_021ff9e0;
 extern char gTimesSignText_ov023_021fdb2d[];
 extern char gTwoDigitDecimalFormat_ov023_021fdb31[];
 extern char gThreeDigitDecimalFormat_ov023_021fdb35[];
-extern char data_ov023_021fdb39[];
+extern char gOpenParenthesisText_ov023_021fdb39[];
 extern char gDecimalFormat_ov023_021fdb3b[];
-extern char data_ov023_021fdb3e[];
+extern char gCloseParenthesisText_ov023_021fdb3e[];
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" void CopyCapitalizedText_0206819c(const char*, char*, int);
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
 #else
             inline_ov023_021dcedc(arg1, 0xa1, var10, var2, 8, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb39);
+            sprintf(var2, gOpenParenthesisText_ov023_021fdb39);
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_192, var10, var2, 10, var9);
             sprintf(var2, gDecimalFormat_ov023_021fdb3b, var8);
 #if defined(jpn)
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
 #else
             inline_ov023_021dcedc(arg1, 0xc3, var10, var2, 8, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb3e);
+            sprintf(var2, gCloseParenthesisText_ov023_021fdb3e);
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_200, var10, var2, 10, var9);
         } else {
             short var14 = var4 * 14;

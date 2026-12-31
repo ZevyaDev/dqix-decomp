@@ -21,7 +21,7 @@ enum { Enum_020897b4_2384 = 0x950 };
 struct Struct_02013fb4;
 struct SpellTable_02086f24_6 { void* pBlock_0_; };
 
-extern char data_020f1019[];
+extern char gVocationLevelDataPathFormat_020f1019[];
 extern char data_020f102e[];
 
 extern "C" int func_02053c6c(unsigned char* arg0);
@@ -73,7 +73,7 @@ extern "C" ARM void SetVocationLevel_020897b4(unsigned char memberIndex, unsigne
     BackgroundLoader::AddLockGlobal();
 
     if (levelFileData == 0) {
-        sprintf(path, data_020f1019, vocation);
+        sprintf(path, gVocationLevelDataPathFormat_020f1019, vocation);
         if (LoadFileIntoMemory(path, &g_fileScratchSpace, &fileSize) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return;

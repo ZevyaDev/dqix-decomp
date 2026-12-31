@@ -65,9 +65,9 @@ extern "C" ARM void SetMessageNumber_020465c0(struct MessageWindow_020465c0* win
 
 extern char gDecimalFormat_ov013_02187e3c;
 extern char gLevelTextFormat_ov013_02187e3f;
-extern char data_ov013_02187e44;
-extern char data_ov013_02187e45;
-extern short data_ov013_02187dac[];
+extern char gEmptyTitleText_ov013_02187e44;
+extern char gNewlineText_ov013_02187e45;
+extern short gSkillPointAllocationStatValueXPositions_ov013_02187dac[];
 
 // USA: BuildSkillPointAllocationStatusWindowText_ov013_02185e40
 extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Struct_ov013_021846a0_2* allocationWindows, char* buffer) {
@@ -150,9 +150,9 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     AppendText_02042058(buffer, header);
 #endif
 #if defined(jpn)
-    func_02042638(buffer, &data_ov013_02187e44, 0x10);
+    func_02042638(buffer, &gEmptyTitleText_ov013_02187e44, 0x10);
 #else
-    func_02041fac(buffer, (int)&data_ov013_02187e44, 0x10);
+    func_02041fac(buffer, (int)&gEmptyTitleText_ov013_02187e44, 0x10);
 #endif
 
     void* messageWindow = GetMessageWindow_020421a0();
@@ -177,14 +177,14 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
         int label = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(labelStringId++));
         AppendText_02042058(buffer, (const char*)label);
 
-        short valueX = data_ov013_02187dac[i];
+        short valueX = gSkillPointAllocationStatValueXPositions_ov013_02187dac[i];
         AppendXPositionTag_02041a28(buffer, valueX);
 
         int valueText = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(valueStringId++));
         AppendText_02042058(buffer, (const char*)valueText);
 
         if (i != 4) {
-            AppendText_02042058(buffer, &data_ov013_02187e45);
+            AppendText_02042058(buffer, &gNewlineText_ov013_02187e45);
         }
     }
 }

@@ -9,8 +9,8 @@ extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 extern const char data_ov000_02184184[];
-extern const char data_ov000_02184186[];
-extern const char data_ov000_02184188[];
+extern const char gComboChainLevelTwoSpriteSuffix_ov000_02184186[];
+extern const char gComboChainLevelThreeSpriteSuffix_ov000_02184188[];
 extern const char gComboLineSpriteSuffix_ov000_0218418a[];
 extern const char gComboTimesSignSpriteSuffix_ov000_02184190[];
 extern const char gComboMultiplierOnePointTwoSpriteSuffix_ov000_02184193[];
@@ -100,8 +100,8 @@ extern "C" ARM void func_ov000_0218214c(Struct_02012fa4* arg0, SafeAllocator* ar
 
     var9 = 2;
     var6[0].unknown_0_ = data_ov000_02184184;
-    var6[1].unknown_0_ = data_ov000_02184186;
-    var6[2].unknown_0_ = data_ov000_02184188;
+    var6[1].unknown_0_ = gComboChainLevelTwoSpriteSuffix_ov000_02184186;
+    var6[2].unknown_0_ = gComboChainLevelThreeSpriteSuffix_ov000_02184188;
     var6[3].unknown_0_ = gComboLineSpriteSuffix_ov000_0218418a;
     var6[4].unknown_0_ = gComboTimesSignSpriteSuffix_ov000_02184190;
     if (var10 == 1) {

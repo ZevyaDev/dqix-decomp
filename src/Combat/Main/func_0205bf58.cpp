@@ -35,7 +35,7 @@ extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c*);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" void ChangeMenuCursorPage_0205c4a8(MenuCursor_0205c4a8*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(KeyMenuCursor_0205bf3c*, int);
-extern const Struct_020e7db8 data_020e7db8;
+extern const Struct_020e7db8 gKeyMenuDirectionKeys_020e7db8;
 extern const Struct_020e7dc4 gKeyMenuCursorSteps_020e7dc4;
 extern const Struct_020e7db0 gKeyMenuVerticalKeyFlags_020e7db0, gKeyMenuHorizontalKeyFlags_020e7db4;
 
@@ -46,7 +46,7 @@ extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, 
     if (cursor->rowCount_c_ <= 0) return 0;
     unsigned char repeatDelay = cursor->repeatDelay_39_;
     unsigned char repeatInterval = cursor->repeatInterval_3a_;
-    Struct_020e7db8 directionKeys = data_020e7db8;
+    Struct_020e7db8 directionKeys = gKeyMenuDirectionKeys_020e7db8;
     int i = 0;
     while (directionKeys.unknown_0_[i] != 0xffff && cursor->heldKey_34_ == 0) {
         unsigned short key = directionKeys.unknown_0_[i];

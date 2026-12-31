@@ -68,7 +68,7 @@ void SetSubBrightness(GameResources*, int, int);
 int IsSubBrightnessTransitionActive(GameResources*);
 extern "C" void SetBG0SubControl_0208c9cc(int, int, int, int, int);
 extern "C" void LoadQuestDisplay_0208bf78(Struct_0208cb08_5*);
-extern char data_020f11a2[], data_020f11b3[], data_020f11c0[], data_020f11da[];
+extern char gQuestDisplayOpeningSpritePath_020f11a2[], gQuestDisplayOpeningSpriteFileName_020f11b3[], gQuestDisplayStringPath_020f11c0[], gQuestDisplayStringFileName_020f11da[];
 
 #if defined(jpn)
 extern char data_020f129e[], data_020f12b2[];
@@ -119,7 +119,7 @@ extern "C" ARM void UpdateQuestDisplayOpening_0208cb08(Struct_0208cb08_5* displa
 #if defined(jpn)
         display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f129e, 0);
 #else
-        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f11a2, data_020f11b3, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(gQuestDisplayOpeningSpritePath_020f11a2, gQuestDisplayOpeningSpriteFileName_020f11b3, 0);
 #endif
         ++display->subStep_d5_;
     } else if (display->subStep_d5_ == 4) {
@@ -145,7 +145,7 @@ extern "C" ARM void UpdateQuestDisplayOpening_0208cb08(Struct_0208cb08_5* displa
 #if defined(jpn)
         display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f12b2, 0);
 #else
-        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f11c0, data_020f11da, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(gQuestDisplayStringPath_020f11c0, gQuestDisplayStringFileName_020f11da, 0);
 #endif
         ++display->subStep_d5_;
     } else if (display->subStep_d5_ == 6) {

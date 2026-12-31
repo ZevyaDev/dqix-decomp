@@ -35,7 +35,7 @@ struct Struct_ov031_02243518 {
     char unknown_43a_[2];
     char unknown_43c_[0x600];
 };
-extern SafeAllocator data_ov031_02291e3c;
+extern SafeAllocator gWirelessSessionAllocator_ov031_02291e3c;
 extern "C" void VectorizedMemset(void*, int, unsigned int);
 
 // USA: func_ov031_02243518
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov031_02243518(Struct_ov031_02243518* arg0, int arg1) {
     arg0->pNextFileData_48_ = 0;
     arg0->unknown_4c_ = 0;
     VectorizedMemset(arg0->unknown_50_, 0, 0x2c0);
-    data_ov031_02291e3c.ResetAllocatorPointer();
+    gWirelessSessionAllocator_ov031_02291e3c.ResetAllocatorPointer();
     arg0->allocator_0_.ResetAllocatorPointer();
     arg0->unknown_14_.ResetAllocatorPointer();
     arg0->pParentAllocator_28_ = 0;

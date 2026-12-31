@@ -71,8 +71,8 @@ struct Struct_ov009_02189a4c {
     unsigned char isOpen_5_;
 };
 extern const char* data_020f285c;
-extern const char* data_020f2858;
-extern char data_ov009_0218aca0[];
+extern const char* gBannedWordListPath_020f2858;
+extern char gCentSignReplacementText_ov009_0218aca0[];
 extern "C" void func_ov009_021847ec(Struct_ov009_02189a4c_5*);
 extern "C" int func_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 extern "C" void __clear(void*, unsigned int);
@@ -115,7 +115,7 @@ extern "C" ARM void CheckCompanionCreationName_ov009_02189a4c(Struct_ov009_02184
     fileSizes[1] = 0;
     LoadFileIntoMemory(data_020f285c, g_fileScratchSpace, &fileSizes[0]);
     unsigned int wordListOffset = (fileSizes[0] + 511) & ~511;
-    LoadFileIntoMemory(data_020f2858, g_fileScratchSpace + wordListOffset, &fileSizes[1]);
+    LoadFileIntoMemory(gBannedWordListPath_020f2858, g_fileScratchSpace + wordListOffset, &fileSizes[1]);
     ((StringList*)(&menu->bannedWordChecker_fc_.stringList_0_))->Reset();
     ((StringList::NATData*)((&menu->bannedWordChecker_fc_)))->LoadFromMemory((void*)(g_fileScratchSpace + wordListOffset), fileSizes[1]);
     memset((&menu->bannedWordChecker_fc_.patternTable_18_), 0, 12);
@@ -241,7 +241,7 @@ exact_done:
             normalizedDest += copyLength;
         } else if (glyphIndex == crossedCGlyphIndex) {
             int crossedCCodeLength = fontGlyph->codeLength_5_0_;
-            memcpy(normalizedDest, data_ov009_0218aca0, 1);
+            memcpy(normalizedDest, gCentSignReplacementText_ov009_0218aca0, 1);
             nameText += crossedCCodeLength;
             normalizedDest++;
         } else {

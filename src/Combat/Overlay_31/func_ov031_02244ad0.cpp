@@ -103,7 +103,7 @@ unsigned char data_ov031_02291e04;
 #define data_ov031_02291ea8 data_ov031_02292aa8
 #define data_ov031_0224957c data_ov031_0224a170
 #endif
-extern SafeAllocator data_ov031_02291e3c;
+extern SafeAllocator gWirelessSessionAllocator_ov031_02291e3c;
 extern const Struct_ov031_022495d4 data_ov031_022495d4;
 extern Struct_ov031_02245fb0 gDefaultAccessPointAddress_ov031_02245fb0;
 extern Struct_ov031_022495d4 data_ov031_02291ea8;
@@ -144,7 +144,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
             if (!inline_ov031_02244ad0()) {
                 int descriptionCapacity = 22;
                 if (connectOptionsOwner->connectOptions_7d1c_.hasCustomCapacity_0_3_) descriptionCapacity = connectOptionsOwner->connectOptions_7d1c_.customCapacity_1_;
-                func_ov031_02245858((int)data_ov031_02291e3c.Allocate(descriptionCapacity * 208 + 0x230c), descriptionCapacity);
+                func_ov031_02245858((int)gWirelessSessionAllocator_ov031_02291e3c.Allocate(descriptionCapacity * 208 + 0x230c), descriptionCapacity);
                 Struct_ov031_022495d4 wirelessSettings = data_ov031_022495d4;
                 memcpy(&data_ov031_02291ea8, &wirelessSettings, sizeof(wirelessSettings));
                 func_ov031_0224586c(1);
@@ -321,7 +321,7 @@ extern "C" ARM void RunAccessPointConnection_ov031_02244ad0(Struct_02245528* wir
             if (!initialized) {
                 int descriptionCapacity = 22;
                 if (connectOptionsOwner->connectOptions_7ff0_.hasCustomCapacity_0_3_) descriptionCapacity = connectOptionsOwner->connectOptions_7ff0_.customCapacity_1_;
-                func_ov031_02245858((int)data_ov031_02291e3c.Allocate(descriptionCapacity * 208 + 0x230c), descriptionCapacity);
+                func_ov031_02245858((int)gWirelessSessionAllocator_ov031_02291e3c.Allocate(descriptionCapacity * 208 + 0x230c), descriptionCapacity);
                 Struct_ov031_022495d4 wirelessSettings = data_ov031_022495d4;
                 memcpy(&data_ov031_02291ea8, &wirelessSettings, sizeof(wirelessSettings));
                 func_ov031_0224586c(1);

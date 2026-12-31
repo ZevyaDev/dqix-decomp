@@ -30,7 +30,7 @@ extern "C" void SetTextBounds_02042c54(struct Struct_02042b98_2* bounds, int lef
 
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 
-extern int data_02107820;
+extern int gMessageWindowSoundHandle_02107820;
 
 #if defined(jpn)
 #define REGION_OFFSET(jpnOffset, usaOffset) jpnOffset
@@ -171,7 +171,7 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
 #else
     *(unsigned char*)(window + 0x19ce) = 0;
 #endif
-    ClearSoundHandle_020bc078(&data_02107820);
+    ClearSoundHandle_020bc078(&gMessageWindowSoundHandle_02107820);
 
 #if defined(jpn)
     *(unsigned char*)(window + 0x17ff) &= ~4;

@@ -46,7 +46,7 @@ extern "C" void AddQuestRecord_020958fc(struct Struct_02109418* questManager, st
 
 struct Struct_02109404_2 { unsigned char unknown_0_[0xc]; SafeAllocator* pAllocator_c_; };
 extern Struct_02109404_2 data_02109404;
-extern Struct_02109418 data_02109418;
+extern Struct_02109418 gQuestManager_02109418;
 
 // USA: func_02094fe4
 extern "C" ARM int func_02094fe4(struct Struct_0201c1c8* arg0, int arg1) {
@@ -88,6 +88,6 @@ extern "C" ARM int func_02094fe4(struct Struct_0201c1c8* arg0, int arg1) {
     int var14 = 0;
     ParseConditionsAndActions_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
 
-    AddQuestRecord_020958fc(&data_02109418, var9);
+    AddQuestRecord_020958fc(&gQuestManager_02109418, var9);
     return 1;
 }

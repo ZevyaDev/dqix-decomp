@@ -44,13 +44,13 @@ struct Struct_02053634 {
 };
 
 struct Struct_020e7c94 { short gestureId_0_; short soundEffectIndex_2_; };
-extern struct Struct_020e7c94 data_020e7c94[];
+extern struct Struct_020e7c94 gGestureSoundEffects_020e7c94[];
 
-extern char data_020f0477;
+extern char gGestureAnimationName_020f0477;
 extern char gGestureInAnimationName_020f047e;
 extern int gSoundEffectManager_02108760;
 extern char gGestureLoopAnimationName_020f0481;
-extern char data_020f0486;
+extern char gGestureOutAnimationName_020f0486;
 
 #if defined(jpn)
 #define OBJECT_OFFSET(offset) ((offset) - 0xc)
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
             if (((Object3D*)gameObjectBytes)->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))0) == 0) {
                 goto loadFail;
             }
-            if (((Object3D*)gameObjectBytes)->MaybeSetRegularAnimation(&data_020f0477, 1) == 0) {
+            if (((Object3D*)gameObjectBytes)->MaybeSetRegularAnimation(&gGestureAnimationName_020f0477, 1) == 0) {
                 if (((Object3D*)gameObjectBytes)->MaybeSetRegularAnimation(&gGestureInAnimationName_020f047e, 1) == 0) {
                     StopGesture_020531f0(gameObjectBytes);
                     return;
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                 }
             }
 
-            struct Struct_020e7c94* gestureSound = data_020e7c94;
+            struct Struct_020e7c94* gestureSound = gGestureSoundEffects_020e7c94;
             for (; gestureSound->gestureId_0_ > 0; gestureSound++) {
                 if (gestureSound->gestureId_0_ != GetCurrentGestureId_02053604((signed char*)gameObjectBytes)) continue;
                 void* handle = 0;
@@ -252,7 +252,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
             if (isLoopEnding == 0) {
                 return;
             }
-            if (((Object3D*)gameObjectBytes)->MaybeSetRegularAnimation(&data_020f0486, 1) == 0) {
+            if (((Object3D*)gameObjectBytes)->MaybeSetRegularAnimation(&gGestureOutAnimationName_020f0486, 1) == 0) {
                 StopGesture_020531f0(gameObjectBytes);
                 return;
             }

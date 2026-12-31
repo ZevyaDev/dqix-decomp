@@ -4,7 +4,7 @@ extern "C" void func_ov031_0223c150();
 extern "C" void ColorEffect_ConfigureBrightnessAdjust(unsigned short* dst, int flag, int value);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 
-extern unsigned char data_ov031_022493a0[];
+extern unsigned char gBrightnessFadeModeTable_ov031_022493a0[];
 
 struct BrightnessFade_ov031_0223c078 {
 	unsigned int pTask_0_;
@@ -19,10 +19,10 @@ extern BrightnessFade_ov031_0223c078* gBrightnessFades_ov031_02290d34;
 // USA: StartBrightnessFade_ov031_0223c078
 extern "C" ARM int StartBrightnessFade_ov031_0223c078(int mode, int useSubScreen, int layerMask, int duration) {
 	signed char startBrightnessByMode[4];
-	startBrightnessByMode[0] = data_ov031_022493a0[0x8];
-	startBrightnessByMode[1] = data_ov031_022493a0[0x9];
-	startBrightnessByMode[2] = data_ov031_022493a0[0xa];
-	startBrightnessByMode[3] = data_ov031_022493a0[0xb];
+	startBrightnessByMode[0] = gBrightnessFadeModeTable_ov031_022493a0[0x8];
+	startBrightnessByMode[1] = gBrightnessFadeModeTable_ov031_022493a0[0x9];
+	startBrightnessByMode[2] = gBrightnessFadeModeTable_ov031_022493a0[0xa];
+	startBrightnessByMode[3] = gBrightnessFadeModeTable_ov031_022493a0[0xb];
 
 	BrightnessFade_ov031_0223c078* fade = (useSubScreen == 1) ? gBrightnessFades_ov031_02290d34 : (BrightnessFade_ov031_0223c078*)((char*)gBrightnessFades_ov031_02290d34 + 0xc);
 	if (fade->isActive_9_ != 0) {

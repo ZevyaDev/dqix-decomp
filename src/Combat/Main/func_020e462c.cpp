@@ -9,7 +9,7 @@ extern "C" int func_020d2ff0(const char* arg0);
 
 extern char gStringFormat_020f2dc8;
 extern char gApostropheTag_020f2dcb;
-extern char data_020f2dcf;
+extern char gSpaceText_020f2dcf;
 
 // USA: AppendNameWithArticle_020e462c
 extern "C" ARM char* AppendNameWithArticle_020e462c(char* outText, char* article, char* name) {
@@ -27,7 +27,7 @@ extern "C" ARM char* AppendNameWithArticle_020e462c(char* outText, char* article
         isSpaceNeeded = 1;
     flagDone:
         if (isSpaceNeeded != 0) {
-            outText += sprintf(outText, &data_020f2dcf);
+            outText += sprintf(outText, &gSpaceText_020f2dcf);
         }
     }
     outText += sprintf(outText, name);

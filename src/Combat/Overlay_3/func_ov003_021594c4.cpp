@@ -70,9 +70,9 @@ extern char gChurchStringPathFormat_ov003_0217fe2d[];
 extern char gChurchStringFileNameFormat_ov003_0217fe48[];
 #endif
 extern char gPenSpritePath_ov003_0217fe5a[];
-extern const Struct_ov003_0217f380 data_ov003_0217f380;
+extern const Struct_ov003_0217f380 gChurchBGLayerSettings_ov003_0217f380;
 extern char gTopMenuBGPath_ov003_0217fe6b[];
-extern char data_ov003_0217fe7e[];
+extern char gEmptyOptionName_ov003_0217fe7e[];
 
 struct Struct_ov003_021594c4_2 {
     SafeAllocator unknown_0_[4];
@@ -163,8 +163,8 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
             UpdateChurchFontLoad_ov003_02159464(church);
             return;
         }
-        Struct_ov003_021594c4_4 var7 = data_ov003_0217f380.bgIndices_2_;
-        Struct_ov003_021594c4_4 var8 = data_ov003_0217f380.priorities_0_;
+        Struct_ov003_021594c4_4 var7 = gChurchBGLayerSettings_ov003_0217f380.bgIndices_2_;
+        Struct_ov003_021594c4_4 var8 = gChurchBGLayerSettings_ov003_0217f380.priorities_0_;
         Struct_ov003_021594c4* var9;
         for (int var10 = 0; var10 < 2; var10++) {
             var9 = &church->bgLayers_1b0_[var10];
@@ -264,7 +264,7 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
         unsigned char var31 = 0x3f;
         for (int var32 = 0; var32 < 6; var32++) {
             const char* var33 = ((StringList*)((Struct_0201099c_3*)church->stringList_64_))->GetString((short)var32);
-            if (CompareStrings_020d3018(data_ov003_0217fe7e, var33) == 0) {
+            if (CompareStrings_020d3018(gEmptyOptionName_ov003_0217fe7e, var33) == 0) {
                 var31 &= ~(1 << var32);
             }
         }
@@ -325,8 +325,8 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
             UpdateChurchFontLoad_ov003_02159464(church);
             return;
         }
-        Struct_ov003_021594c4_4 bgIndices = data_ov003_0217f380.bgIndices_2_;
-        Struct_ov003_021594c4_4 priorities = data_ov003_0217f380.priorities_0_;
+        Struct_ov003_021594c4_4 bgIndices = gChurchBGLayerSettings_ov003_0217f380.bgIndices_2_;
+        Struct_ov003_021594c4_4 priorities = gChurchBGLayerSettings_ov003_0217f380.priorities_0_;
         Struct_ov003_021594c4* bgLayer;
         for (int i = 0; i < 2; i++) {
             bgLayer = &church->bgLayers_1b0_[i];
@@ -426,7 +426,7 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
         unsigned char optionMask = 0x3f;
         for (int i = 0; i < 6; i++) {
             const char* optionName = ((StringList*)((Struct_0201099c_3*)church->stringList_64_))->GetString((short)i);
-            if (CompareStrings_020d3018(data_ov003_0217fe7e, optionName) == 0) {
+            if (CompareStrings_020d3018(gEmptyOptionName_ov003_0217fe7e, optionName) == 0) {
                 optionMask &= ~(1 << i);
             }
         }

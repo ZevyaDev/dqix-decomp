@@ -29,11 +29,11 @@ extern const char gTwoToMinus5Digits_020ef00c[];
 extern const char gTwoToMinus4Digits_020ef014[];
 extern const char gTwoToMinus3Digits_020ef018[];
 extern const char gTwoToMinus2Digits_020ef01c[];
-extern const char data_020ef020[];
-extern const char data_020ef024[];
-extern const char data_020ef028[];
+extern const char gTwoToMinus1Digits_020ef020[];
+extern const char gTwoTo0Digits_020ef024[];
+extern const char gTwoTo1Digits_020ef028[];
 extern const char data_020ef02c[];
-extern const char data_020ef030[];
+extern const char gTwoTo3Digits_020ef030[];
 extern const char gTwoTo4Digits_020ef034[];
 extern const char gTwoTo5Digits_020ef038[];
 extern const char gTwoTo6Digits_020ef03c[];
@@ -77,19 +77,19 @@ extern "C" ARM void ConvertPowerOfTwoToDecimal_02009998(Struct_020026b4* decimal
             func_020098fc(decimal, gTwoToMinus2Digits_020ef01c, -1);
             return;
         case -1:
-            func_020098fc(decimal, data_020ef020, -1);
+            func_020098fc(decimal, gTwoToMinus1Digits_020ef020, -1);
             return;
         case 0:
-            func_020098fc(decimal, data_020ef024, 0);
+            func_020098fc(decimal, gTwoTo0Digits_020ef024, 0);
             return;
         case 1:
-            func_020098fc(decimal, data_020ef028, 0);
+            func_020098fc(decimal, gTwoTo1Digits_020ef028, 0);
             return;
         case 2:
             func_020098fc(decimal, data_020ef02c, 0);
             return;
         case 3:
-            func_020098fc(decimal, data_020ef030, 0);
+            func_020098fc(decimal, gTwoTo3Digits_020ef030, 0);
             return;
         case 4:
             func_020098fc(decimal, gTwoTo4Digits_020ef034, 1);
@@ -118,9 +118,9 @@ extern "C" ARM void ConvertPowerOfTwoToDecimal_02009998(Struct_020026b4* decimal
             squaredDecimal = *decimal;
 
             if (binaryExponent > 0) {
-                func_020098fc(&factorDecimal, data_020ef028, 0);
+                func_020098fc(&factorDecimal, gTwoTo1Digits_020ef028, 0);
             } else {
-                func_020098fc(&factorDecimal, data_020ef020, -1);
+                func_020098fc(&factorDecimal, gTwoToMinus1Digits_020ef020, -1);
             }
 
             func_02009778(decimal, &squaredDecimal, &factorDecimal);

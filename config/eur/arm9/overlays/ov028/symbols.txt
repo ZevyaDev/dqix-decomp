@@ -35,7 +35,7 @@ gInitialStaffRollStateMethods_ov028_021d9a34 kind:data(any) addr:0x021d9a34
 __sinit_ov028_021d9a54 kind:function(arm,size=0x2c) addr:0x021d9a54
 .p__sinit_ov028_021d9a54 kind:data(word) addr:0x021d9a80
 data_ov028_021d9aa0 kind:data(any) addr:0x021d9aa0
-data_ov028_021d9ac0 kind:data(any) addr:0x021d9ac0
+gStaffRollScriptOpcodes_ov028_021d9ac0 kind:data(any) addr:0x021d9ac0
 data_ov028_021d9ae0 kind:bss addr:0x021d9ae0
 gStaffRollVCounterAlarm_ov028_021d9aec kind:bss addr:0x021d9aec
 gStaffRollPlayer_ov028_021d9b14 kind:bss addr:0x021d9b14

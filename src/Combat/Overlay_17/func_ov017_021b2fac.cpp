@@ -75,7 +75,7 @@ enum { Enum_ov017_021b2fac_184 = 0xa4, Enum_ov017_021b2fac_36 = 0x20, Enum_ov017
 enum { Enum_ov017_021b2fac_184 = 0xb8, Enum_ov017_021b2fac_36 = 0x24, Enum_ov017_021b2fac_17 = 0x11 };
 #endif
 extern char data_ov017_021d7a78[];
-extern char data_ov017_021d7a8c[];
+extern char gNPCCompanionTableFileName_ov017_021d7a8c[];
 extern char data_ov017_021d7a9c[];
 
 // USA: UpdatePartyMemberModelLoadTask_ov017_021b2fac
@@ -126,7 +126,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
 #if defined(jpn)
             task->loadTaskId_10_ = loader->QueueLoadFile(data_ov017_021d7a78, 0);
 #else
-            task->loadTaskId_10_ = loader->QueueLoadFileInGP2(data_ov017_021d7a78, data_ov017_021d7a8c, 0);
+            task->loadTaskId_10_ = loader->QueueLoadFileInGP2(data_ov017_021d7a78, gNPCCompanionTableFileName_ov017_021d7a8c, 0);
 #endif
             task->step_a_ = 4;
         } else if (func_ov017_021b3444(task) != 0) {

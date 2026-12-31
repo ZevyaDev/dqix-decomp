@@ -13,7 +13,7 @@ extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2*);
 struct Struct_020dbfa4;
 extern "C" void PlayLoadedEffect_020dbfa4(struct Struct_020dbfa4*, int);
 
-extern char data_ov006_02160087[];
+extern char gKrakPotEffectInAnimationName_ov006_02160087[];
 
 struct Struct_ov006_021571fc {
     unsigned char unknown_0_;
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov006_021571fc(char* arg0) {
     InitEffectParams_02078484((struct EffectParams_02078398_2*)&var0);
     var0.unknown_11_2_ = 0;
     var0.unknown_12_ = 0;
-    strcpy((char*)&var0, data_ov006_02160087);
+    strcpy((char*)&var0, gKrakPotEffectInAnimationName_ov006_02160087);
     var0.unknown_44_ = 0x10a;
     var0.unknown_48_ = 0x10a;
     var0.unknown_4c_ = 0x10a;

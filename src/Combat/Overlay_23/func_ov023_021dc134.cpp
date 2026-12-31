@@ -41,7 +41,7 @@ struct Struct_ov023_021ff9e0_3 {
 #endif
 };
 extern struct Struct_ov023_021ff9e0_3 data_ov023_021ff9e0;
-extern char data_ov023_021ffa0c;
+extern char gItemInfoPanelSparkles_ov023_021ffa0c;
 
 struct Struct_ov023_021dc134 {
     unsigned char unknown_0_0_ : 1;
@@ -162,5 +162,5 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
 
     *(unsigned short*)(panelBytes + Enum_ov023_021dc134_1908) |= 8;
 
-    func_ov023_021db0d4(&data_ov023_021ffa0c, 0);
+    func_ov023_021db0d4(&gItemInfoPanelSparkles_ov023_021ffa0c, 0);
 }

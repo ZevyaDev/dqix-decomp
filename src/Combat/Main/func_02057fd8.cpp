@@ -51,7 +51,7 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 Nitro3DRenderContext* GetModel3DContext(Model3D*);
 extern "C" void func_020e2fdc(Nitro3DRenderCommandHandler*);
 extern const char gOffsetBoneName_020e7d90[];
-extern const Vector3i data_020e7d84;
+extern const Vector3i gEffectSharedModelScale_020e7d84;
 
 #define COPY_REACTION_FLAGS_02057FD8() \
     effectManager->effectSlots_8_[i].flags_cc_.unknown_0_1_ = params->flags_11_.isFixedView_0_0_ != 0; \
@@ -120,7 +120,7 @@ extern "C" ARM int StartEffectInFreeSlot_02057fd8(Struct_02057fd8_3* effectManag
         Mat4x3_ApplyTranslation(&startTransform, &startTransform, params->position_2c_.x, params->position_2c_.y, params->position_2c_.z);
         Struct_02057fd8_4* effectInstance = effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_;
         effectInstance->transform_e8_ = startTransform;
-        Vector3i sharedModelScale = data_020e7d84;
+        Vector3i sharedModelScale = gEffectSharedModelScale_020e7d84;
         effect->object_14_.SetScale(&sharedModelScale);
         if (params->flags_11_.unknown_0_3_ && effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_) effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_->isLooped_c_ = 0;
         if (params->flags_11_.unknown_0_4_ && effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_) effectManager->effectSlots_8_[i].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_->lifetime_8_ = params->lifetime_18_;

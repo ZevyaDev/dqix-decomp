@@ -48,7 +48,7 @@ extern "C" ARM unsigned char func_0200fb08(Struct_02000c9c_8* arg0);
 #define data_ov023_021fd75c data_ov023_021fd760
 #endif
 extern Struct_ov023_021fd75c_2 data_ov023_021fd75c;
-extern char data_ov023_021fddb0;
+extern char gXPositionTagPrefix_ov023_021fddb0;
 extern char gDecimalFormat_ov023_021fddb4;
 
 struct Struct_01ff8b48_15 { char unknown_0_[0x38]; int unknown_38_; int unknown_3c_; };
@@ -83,8 +83,8 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
     func_02046608(((void*)(var1)), 0xa, ((void*)(var6)), var0->unknown_5d8_, 0x100, 0, 0);
 
     int var7, var8;
-    char* var9 = strstr(var0->unknown_5d8_, &data_ov023_021fddb0);
-    char* var10 = strstr(var9 + 1, &data_ov023_021fddb0);
+    char* var9 = strstr(var0->unknown_5d8_, &gXPositionTagPrefix_ov023_021fddb0);
+    char* var10 = strstr(var9 + 1, &gXPositionTagPrefix_ov023_021fddb0);
     var7 = 0x82; var8 = 0xb4;
     int var11 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
     switch (var11) {

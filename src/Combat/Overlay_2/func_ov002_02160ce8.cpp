@@ -18,7 +18,7 @@ extern "C" int AppendFilledRectTag_02041bac(char *buffer, int colorIndex, int x,
 extern "C" int AppendHorizontalLineTag_02041cc0(char *buffer, int y);
 extern "C" void *__clear(void *arg0, int arg1);
 
-extern "C" char data_ov002_0216d2b3[];
+extern "C" char gEmptyTitleText_ov002_0216d2b3[];
 
 // USA: BuildVolumeSettingsWindowText_ov002_02160ce8
 extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *menu, char *buffer, int hasFrame) {
@@ -44,7 +44,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0xfa6));
     AppendPositionTag_02041a90(buffer, (0xf0 - func_020420e8(title, 0)) >> 1, 4);
     AppendText_02042058(buffer, title);
-    func_02041fac(buffer, (int) data_ov002_0216d2b3, 0x10);
+    func_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
     labelStringId = 0x11f8;
     for (row = 0; row < 3; row++) {
         if (row == 2) {

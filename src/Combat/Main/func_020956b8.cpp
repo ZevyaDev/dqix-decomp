@@ -20,11 +20,11 @@ struct Struct_0201f040_2;
 struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
-extern short data_020f13d8;
+extern short gLookedUpQuestNumber_020f13d8;
 extern const char gQuestRecordsPath_020f1474[];
-extern Script::OpcodeLookupEntry data_020f141c[];
+extern Script::OpcodeLookupEntry gQuestRecordScriptOpcodes_020f141c[];
 extern Script::OpcodeLookupEntry data_020f1444[];
-extern char data_020f13dc[];
+extern char gQuestMessageCountScriptOpcodes_020f13dc[];
 
 // USA: LoadQuestRecords_020956b8
 extern "C" ARM void LoadQuestRecords_020956b8(struct Struct_020956b8* questManager, SafeAllocator* allocator) {
@@ -51,7 +51,7 @@ extern "C" ARM void LoadQuestRecords_020956b8(struct Struct_020956b8* questManag
         data_02109404 = 0;
         Script runner;
         runner.Initialize();
-        runner.SetOpcodeLookup(data_020f141c);
+        runner.SetOpcodeLookup(gQuestRecordScriptOpcodes_020f141c);
         runner.Load(fileData, fileSize);
         runner.Execute();
     }
@@ -66,7 +66,7 @@ extern "C" ARM void RunQuestCancelScript_0209576c(Struct_020956b8* questManager,
         questManager->pCancelRecords_a4_ = NULL;
         data_02109404 = isAllQuestsIncluded;
         data_02109406 = 0;
-        data_020f13d8 = -1;
+        gLookedUpQuestNumber_020f13d8 = -1;
         Script runner;
         runner.Initialize();
         runner.SetOpcodeLookup(data_020f1444);
@@ -82,10 +82,10 @@ extern "C" ARM int CountQuestMessages_020957f4(void* questManager, struct Struct
     data_0210940a = 0;
     data_02109405 = 1;
     data_02109406 = 0;
-    data_020f13d8 = -1;
+    gLookedUpQuestNumber_020f13d8 = -1;
 
     ((Script*)((struct Struct_0201f040*)runner))->Initialize();
-    ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f13dc);
+    ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gQuestMessageCountScriptOpcodes_020f13dc);
     ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 

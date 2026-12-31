@@ -157,8 +157,8 @@ inline Struct_ov023_021ed9f8& inline_ov023_021f4c04() {
 }
 
 extern MusicManager_02109bf4_4 gMusicManager_02109bf4;
-extern const char data_ov023_021fe1d8[];
-extern const char data_ov023_021fe1ee[];
+extern const char gBattleResultStringPath_ov023_021fe1d8[];
+extern const char gBattleResultStringFileName_ov023_021fe1ee[];
 #if defined(jpn)
 extern const char data_ov023_021fd49e[];
 extern "C" void func_02073864(void*, void*, const char*, int, int, int);
@@ -251,7 +251,7 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
 #else
         BackgroundLoader::AddLockGlobal();
         fileSize = 0;
-        void* scriptData = ExtractFileFromGP2((const char*)(data_ov023_021fe1d8), (const char*)(data_ov023_021fe1ee), (unsigned int*)(&fileSize));
+        void* scriptData = ExtractFileFromGP2((const char*)(gBattleResultStringPath_ov023_021fe1d8), (const char*)(gBattleResultStringFileName_ov023_021fe1ee), (unsigned int*)(&fileSize));
         if (scriptData != NULL) {
             LoadStringList_020728ac(battleScene->resultStringList_5904_, battleScene->unknown_30_, scriptData, fileSize, 0, 0, 0);
         }
