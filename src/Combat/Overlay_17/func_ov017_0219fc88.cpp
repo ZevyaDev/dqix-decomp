@@ -21,7 +21,18 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 
 struct Struct_02071488 {
-    char unknown_0_[0x46];
+    unsigned char unknown_0_;
+    unsigned char storyStep_1_;
+    char unknown_2_[2];
+    unsigned char unknown_4_;
+    unsigned char hasPosition_5_;
+    unsigned char isSentToGuests_6_;
+    unsigned char unknown_7_;
+    unsigned char isQuestEvent_8_;
+    char unknown_9_[3];
+    unsigned short syncEventId_c_;
+    unsigned short zoneId_e_;
+    char unknown_10_[0x46 - 0x10];
     short doneFlagOffset_46_;
     char unknown_48_[0x68 - 0x48];
 };

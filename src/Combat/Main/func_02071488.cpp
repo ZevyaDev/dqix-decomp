@@ -28,10 +28,18 @@ struct Struct_02108d70_4 {
 extern struct Struct_02108d70_4 gEventListScriptContext_02108d70;
 
 struct Struct_02071488 {
-    char unknown_0_[7];
+    unsigned char unknown_0_;
+    unsigned char storyStep_1_;
+    char unknown_2_[2];
+    unsigned char unknown_4_;
+    unsigned char hasPosition_5_;
+    unsigned char isSentToGuests_6_;
     unsigned char unknown_7_;
     unsigned char isQuestEvent_8_;
-    char unknown_9_[0x46 - 0x9];
+    char unknown_9_[3];
+    unsigned short syncEventId_c_;
+    unsigned short zoneId_e_;
+    char unknown_10_[0x46 - 0x10];
     short doneFlagOffset_46_;
 };
 

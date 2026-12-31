@@ -7,7 +7,9 @@ struct Struct_0202c288 {
 };
 struct LocalWireless_0202b2f0 {
     int unknown_0_;
-    char unknown_4_[0x1000 - 4];
+    char unknown_4_[0xfc0 - 4];
+    int unknown_fc0_;
+    char unknown_fc4_[0x1000 - 0xfc4];
     struct Struct_0202c288 unknown_1000_;
 };
 

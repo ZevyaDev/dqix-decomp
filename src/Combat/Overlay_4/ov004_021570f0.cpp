@@ -4936,9 +4936,7 @@ struct Struct_ov004_0216fb20 { unsigned char unknown_0_[8]; };
 extern Struct_ov004_0216fb20 data_ov004_0216fb20;
 extern int gItemCategoryEquipmentSlots_ov004_0216fc1c[];
 struct Entry { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_0_ : 4; unsigned int unknown_8_4_ : 28; };
-struct Struct_ov000_021540fc_2 { unsigned int unknown_0_0_ : 27; unsigned int unknown_3_3_ : 1; unsigned int unknown_3_4_ : 1;
-              unsigned int unknown_3_5_ : 1;  unsigned int unknown_3_6_ : 2; };
-struct Struct_ov000_0215b278 { unsigned int unknown_0_; Struct_ov000_021540fc_2 unknown_4_; };
+struct Struct_ov000_0215b278 { unsigned int unknown_0_; Struct_ov004_02159fcc unknown_4_; };
 struct Struct_ov004_0215dd3c { unsigned char gender_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
 #if defined(jpn)
 
@@ -4966,9 +4964,9 @@ extern "C" ARM int func_ov004_0215dd3c(void* arg0) {
         if (var8) {
             char* var9 = *(char**)var8;
             if (var9) {
-                if (!((Struct_ov000_0215b278*)var9)->unknown_4_.unknown_3_5_) {
-                    int var10 = ((Struct_ov000_0215b278*)var9)->unknown_4_.unknown_3_3_ ? 1 : 0;
-                    var5[1] = ((Struct_ov000_0215b278*)var9)->unknown_4_.unknown_3_4_ ? 1 : 0;
+                if (!((Struct_ov000_0215b278*)var9)->unknown_4_.isGenderLockedWithAward_3_5_) {
+                    int var10 = ((Struct_ov000_0215b278*)var9)->unknown_4_.isEquippableByMale_3_3_ ? 1 : 0;
+                    var5[1] = ((Struct_ov000_0215b278*)var9)->unknown_4_.isEquippableByFemale_3_4_ ? 1 : 0;
                     var5[0] = var10;
 #if defined(jpn)
                     unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x144) + 0x49c))->gender_0_0_;

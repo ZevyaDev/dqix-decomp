@@ -14,7 +14,8 @@
 
 struct PotOrBarrel_0201777c {
     unsigned short unknown_0_;
-    char unknown_2_[0x22];
+    short unknown_2_;
+    char unknown_4_[0x20];
     Vector3fix position_24_;
 };
 

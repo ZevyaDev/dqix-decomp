@@ -61,7 +61,7 @@ static inline bool inline_ov000_021537b8(short arg0) { return arg0 >= 0 && arg0 
 // USA: RaiseFeelTheBurnTension_ov000_0215b5a0
 extern "C" ARM void RaiseFeelTheBurnTension_ov000_0215b5a0(Struct_ov000_0215b5a0_2* battle, BattleAction_ov000_0215440c* action) {
     short targetIndices[8] = {-1};
-    static const int sSleepChance[4] = {100, 50, 25, 25};
+    static const int sTensionRaiseChance[4] = {100, 50, 25, 25};
     short targetCount = 0;
     for (int i = 0; i < action->targetCount_9_; i++) {
         Struct_ov000_0215b5a0_5* target = GetActionTarget_ov000_021600f8(action, i);
@@ -89,7 +89,7 @@ extern "C" ARM void RaiseFeelTheBurnTension_ov000_0215b5a0(Struct_ov000_0215b5a0
         if (inline_ov000_0215b5a0(combatant)->statusFlags_14_ & 0x1000000) continue;
         if (!CanRaiseTension_020881c4((unsigned char*)combatant->currentStats_)) continue;
         int tensionStage = inline_ov000_0215b5a0(combatant)->tensionStage_24_;
-        if (NextRandomMax(&battle->random_0_, 100) >= sSleepChance[tensionStage]) continue;
+        if (NextRandomMax(&battle->random_0_, 100) >= sTensionRaiseChance[tensionStage]) continue;
 
         newAction = GetNextBattleAction_ov000_0215e9d8(battle);
         if (!newAction) continue;

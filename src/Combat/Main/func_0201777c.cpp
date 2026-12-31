@@ -1,7 +1,9 @@
 #include <globaldefs.h>
 
 struct PotOrBarrel_0201777c {
-    char unknown_0_[0x368];
+    unsigned short unknown_0_;
+    short unknown_2_;
+    char unknown_4_[0x364];
 };
 
 struct Zone3D_02017098 {

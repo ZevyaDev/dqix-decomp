@@ -2,11 +2,11 @@
 #include "Resource/Script.h"
 
 #if defined(jpn)
-struct Struct_02107800 {
+struct Struct_020428c4 {
     int* unknown_0_;
 };
 
-extern Struct_02107800 data_02107800;
+extern Struct_020428c4 data_02107800;
 
 // JPN: func_020428c4
 extern "C" ARM int func_020428c4(Script::Parameter* arg0) {

@@ -14,13 +14,13 @@ struct Struct_ov008_02187278 {
     unsigned char gender_16_0_ : 1;
 };
 
-struct Struct_ov008_021842a0_2 {
+struct Struct_ov008_02187708_3 {
     char unknown_0_[0xa0];
     char unknown_a0_[0x18];
     char unknown_b8_[0xb2c - 0xb8];
     const void* unknown_b2c_;
     Struct_ov008_02187278* unknown_b30_;
-    void* pRecordsSummary_b34_;
+    void* unknown_b34_;
     void* unknown_b38_;
 };
 
@@ -78,18 +78,18 @@ extern "C" void ClearMessageParams_02046380(MessageWindow_02021b84* window);
 extern "C" void func_020474a8(MessageWindow_02021b84* arg0, int arg1, const char* arg2, char* arg3);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 
-static inline bool inline_ov008_02187708_2(const Struct_ov008_021842a0_2* arg0)
+static inline bool inline_ov008_02187708_2(const Struct_ov008_02187708_3* arg0)
 {
     return arg0->unknown_b2c_ != NULL;
 }
 
-static inline unsigned int inline_ov008_02187708_3(const Struct_ov008_021842a0_2* arg0)
+static inline unsigned int inline_ov008_02187708_3(const Struct_ov008_02187708_3* arg0)
 {
     return arg0->unknown_b30_->gender_16_0_;
 }
 
 // JPN: AppendBattleRecordsHeading_ov008_02187708
-extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_021842a0_2* battleRecords, char* buffer, Struct_ov008_021843f8_2* clearRecords)
+extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02187708_3* battleRecords, char* buffer, Struct_ov008_021843f8_2* clearRecords)
 {
     if (buffer == NULL)
         return;
@@ -140,9 +140,9 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
         }
         else
         {
-            if (battleRecords->pRecordsSummary_b34_ != NULL)
+            if (battleRecords->unknown_b34_ != NULL)
             {
-                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->pRecordsSummary_b34_, (short)(titleId + 20000));
+                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->unknown_b34_, (short)(titleId + 20000));
             }
             else
             {

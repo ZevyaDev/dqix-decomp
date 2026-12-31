@@ -1,7 +1,9 @@
 #include <globaldefs.h>
 
 struct LocalWireless_0202b2f0 {
-    char unknown_0_[0x1038];
+    char unknown_0_[0xfc0];
+    int unknown_fc0_;
+    char unknown_fc4_[0x1038 - 0xfc4];
     signed char protagonistObjectIndexByConsole_1038_[16];
 };
 struct Struct_0202bcf8;

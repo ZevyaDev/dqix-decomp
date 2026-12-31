@@ -66,13 +66,13 @@ struct Struct_ov015_021934f8_3 {
     char unknown_19c_[0x1a4 - 0x19c];
     int menuPage_1a4_;
     char unknown_1a8_[0x22c - 0x1a8];
-    unsigned long long msSinceFPSUpdate_230_;
-    unsigned long long passEndMicroseconds_238_;
-    unsigned long long updateEndMicroseconds_240_;
-    unsigned long long averageFrameMicroseconds_248_;
-    float fps_250_;
-    char unknown_254_[0x268 - 0x250];
-    char pageCursorRows_26c_[0x52];
+    unsigned long long msSinceFPSUpdate_22c_;
+    unsigned long long passEndMicroseconds_234_;
+    unsigned long long updateEndMicroseconds_23c_;
+    unsigned long long averageFrameMicroseconds_244_;
+    float fps_24c_;
+    char unknown_250_[0x268 - 0x250];
+    char pageCursorRows_268_[0x52];
 };
 
 extern "C" void SetResources_0200fb84(int*, int);
@@ -222,7 +222,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     Set3DClearColorAndDepth_020c5588(0x594a, 0x10, 0x7fff, 0, 0);
     func_ov015_0218b810((struct Struct_ov015_0218b810*)&scene->menuTables_3c_);
     func_ov015_0218ba44(&scene->menuTables_3c_, 0);
-    memset(scene->pageCursorRows_26c_, 0, 0x52);
+    memset(scene->pageCursorRows_268_, 0, 0x52);
 
     scene->itemTableAllocator_88_.ResetAllocatorPointer();
 #if defined(jpn)
@@ -330,24 +330,24 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
         PlayPendingSound_0203aa08(&gSoundEffectManager_02108760);
         UpdateSound_020bbd9c();
 
-        unsigned long long previousUpdateEndMicroseconds = scene->updateEndMicroseconds_240_;
-        scene->updateEndMicroseconds_240_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
-        if (scene->passEndMicroseconds_238_ < scene->updateEndMicroseconds_240_)
+        unsigned long long previousUpdateEndMicroseconds = scene->updateEndMicroseconds_23c_;
+        scene->updateEndMicroseconds_23c_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
+        if (scene->passEndMicroseconds_234_ < scene->updateEndMicroseconds_23c_)
         {
-            unsigned long long frameMicroseconds = scene->updateEndMicroseconds_240_ - scene->passEndMicroseconds_238_;
-            scene->averageFrameMicroseconds_248_ = (frameMicroseconds + scene->averageFrameMicroseconds_248_) >> 1;
+            unsigned long long frameMicroseconds = scene->updateEndMicroseconds_23c_ - scene->passEndMicroseconds_234_;
+            scene->averageFrameMicroseconds_244_ = (frameMicroseconds + scene->averageFrameMicroseconds_244_) >> 1;
         }
-        if (previousUpdateEndMicroseconds < scene->updateEndMicroseconds_240_)
+        if (previousUpdateEndMicroseconds < scene->updateEndMicroseconds_23c_)
         {
-            scene->msSinceFPSUpdate_230_ += _ll_udiv(scene->updateEndMicroseconds_240_ - previousUpdateEndMicroseconds, 1000);
-            if (scene->msSinceFPSUpdate_230_ > 1000)
+            scene->msSinceFPSUpdate_22c_ += _ll_udiv(scene->updateEndMicroseconds_23c_ - previousUpdateEndMicroseconds, 1000);
+            if (scene->msSinceFPSUpdate_22c_ > 1000)
             {
-                scene->msSinceFPSUpdate_230_ = 0;
-                scene->fps_250_ = 1000000.0f / func_0200c76c(scene->averageFrameMicroseconds_248_);
+                scene->msSinceFPSUpdate_22c_ = 0;
+                scene->fps_24c_ = 1000000.0f / func_0200c76c(scene->averageFrameMicroseconds_244_);
             }
         }
         backgroundLoader->RemoveAllLocks();
-        scene->passEndMicroseconds_238_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
+        scene->passEndMicroseconds_234_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
         if (ReadBrightnessRegister_020c39c8((unsigned short volatile*)MASTER_BRIGHT) > -16)
             WaitForVBlank_020c9820();
         GetCurrentTimestamp();

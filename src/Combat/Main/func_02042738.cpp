@@ -6,12 +6,12 @@ struct Struct_02042738 {
     unsigned int* unknown_48_;
 };
 
-struct Struct_02107800 {
+struct Struct_02042738_2 {
     char unknown_0_[0x38];
     struct Struct_02042738* unknown_38_;
 };
 
-extern Struct_02107800 data_02107800;
+extern Struct_02042738_2 data_02107800;
 extern "C" int func_0204290c(unsigned int* arg0, unsigned char arg1);
 extern "C" int func_02043014(int arg0, void* arg1);
 

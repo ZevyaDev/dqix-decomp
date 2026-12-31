@@ -61,7 +61,7 @@ struct Struct_ov017_021af66c_5 {
     void* pMonsterBattleData_148_;
 };
 
-struct Struct_ov026_021d8ba0_8 {
+struct Struct_ov026_021dd8a8_4 {
     char unknown_0_[0xc];
     int unknown_c_;
 };
@@ -92,7 +92,7 @@ struct Struct_ov023_021f4c04 {
 extern "C" void __clear(void*, int);
 extern "C" void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
 extern "C" void InitEnemyNoun_020e4ce8(Struct_ov026_021db090_3*, GameObject*, int);
-extern "C" Struct_ov026_021d8ba0_8* func_ov017_021b8478(void*);
+extern "C" Struct_ov026_021dd8a8_4* func_ov017_021b8478(void*);
 extern "C" void* func_ov017_021b8468(void*);
 extern "C" void GetBattleString_020dd0b0(int, char*);
 extern "C" void StartMessage_0204500c(Struct_ov023_021f4c04*, char*, int, int);
@@ -141,7 +141,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
     int partyCount;
     void* battleUI;
     GameResources* gameResources;
-    Struct_ov026_021d8ba0_8* currentSetup;
+    Struct_ov026_021dd8a8_4* currentSetup;
     char* textBuffer;
     int isGroupListed;
     int stringIndex;

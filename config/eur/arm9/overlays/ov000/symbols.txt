@@ -850,7 +850,7 @@ gInitialSideCombatantIndices_ov000_02182bb4 kind:data(any) addr:0x02182bb4
 data_ov000_02182bc4 kind:data(any) addr:0x02182bc4
 gLowEffectWearOffChances_ov000_02182bd4 kind:data(any) addr:0x02182bd4
 @892 kind:data(any) addr:0x02182be4 local
-sSleepChance$893 kind:data(any) addr:0x02182bf4 local
+sTensionRaiseChance$893 kind:data(any) addr:0x02182bf4 local
 gFleeChanceTable_ov000_02182c04 kind:data(any) addr:0x02182c04
 gInitialEnemyCombatantIndices_ov000_02182c14 kind:data(any) addr:0x02182c14
 gInitialEnemyCombatantIndices_ov000_02182c24 kind:data(any) addr:0x02182c24

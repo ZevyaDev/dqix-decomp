@@ -3,7 +3,7 @@
 
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void*);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
-extern "C" void* QueueCameraTargetShakeCommand_ov001_02159210(void* cameraCommandPlayer, Struct_ov001_02158efc offsetX, int offsetY);
+extern "C" void* QueueCameraTargetShakeCommand_ov001_02159210(void* cameraCommandPlayer, Struct_ov001_02158efc offset, int duration);
 
 struct Struct_ov001_02165880_32 { char unknown_0_[0x24]; void* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_32 data_ov001_02165880;

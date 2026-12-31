@@ -55,7 +55,7 @@ static inline Struct_ov004_02167434* inline_ov004_02167434() {
 #endif
 }
 
-extern "C" static inline unsigned char* func_0205d594(struct Struct_0205d594* arg0) { return arg0->unknown_2cc_; }
+static inline unsigned char* inline_ov004_02167434_2(struct Struct_0205d594* arg0) { return arg0->unknown_2cc_; }
 
 // USA: CancelSelectedQuest_ov004_02167434
 extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
@@ -69,7 +69,7 @@ extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
     CancelQuest_02095d30(questManager, questId, 1);
 
     unsigned char stateByteIndex = questId >> 1;
-    unsigned char* questStates = func_0205d594(flagManager);
+    unsigned char* questStates = inline_ov004_02167434_2(flagManager);
     unsigned char keptNibbleMask = (unsigned char)(questId & 1) == 0 ? 0xf0 : 0xf;
     unsigned char questStateBits = questStates[stateByteIndex] & ~keptNibbleMask;
     inline_ov004_02167434()->savedQuestStates_51_[stateByteIndex] &= keptNibbleMask;

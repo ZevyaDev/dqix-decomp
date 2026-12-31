@@ -24,8 +24,8 @@ struct Struct_ov001_021588e4 {
     int pLastViewCommand_c_;
     int pFirstOrbitCommand_10_;
     int pLastOrbitCommand_14_;
-    int pFirstShakeCommand_18_;
-    int pLastShakeCommand_1c_;
+    int unknown_18_;
+    int unknown_1c_;
     int pFirstShakeCommand_20_;
     int pLastShakeCommand_24_;
     int unknown_28_;
@@ -116,8 +116,8 @@ extern "C" ARM void ResetCameraCommandPlayer_ov001_021588e4(Struct_ov001_021588e
     cameraCommandPlayer->pLastViewCommand_c_ = 0;
     cameraCommandPlayer->pFirstOrbitCommand_10_ = 0;
     cameraCommandPlayer->pLastOrbitCommand_14_ = 0;
-    cameraCommandPlayer->pFirstShakeCommand_18_ = 0;
-    cameraCommandPlayer->pLastShakeCommand_1c_ = 0;
+    cameraCommandPlayer->unknown_18_ = 0;
+    cameraCommandPlayer->unknown_1c_ = 0;
     cameraCommandPlayer->pFirstShakeCommand_20_ = 0;
     cameraCommandPlayer->pLastShakeCommand_24_ = 0;
     cameraCommandPlayer->unknown_28_ = 0;
