@@ -50,19 +50,19 @@ struct Struct_ov003_02170b74_2 {
 };
 
 struct Struct_ov003_02170b74 {
-    unsigned char unknown_0_;
+    unsigned char state_0_;
     char unknown_1_[3];
-    unsigned int unknown_4_;
+    unsigned int phaseTimeLeft_4_;
     unsigned char unknown_8_[0x190];
     unsigned char unknown_198_;
     char unknown_199_[Enum_ov003_02170b74_1120 - 0x199];
-    Struct_ov003_02170b74_2 unknown_460_[3];
+    Struct_ov003_02170b74_2 guests_460_[3];
     unsigned char unknown_718_;
     char unknown_719_[3];
     int unknown_71c_;
     int unknown_720_;
     int unknown_724_;
-    int unknown_728_;
+    int pGuestList_728_;
     int unknown_72c_;
     char unknown_730_;
     signed char unknown_731_;
@@ -70,30 +70,30 @@ struct Struct_ov003_02170b74 {
     unsigned char unknown_733_;
     unsigned char unknown_734_;
     char unknown_735_[3];
-    int unknown_738_;
+    int suiteGuestBits_738_;
 };
 
 // USA: func_ov003_02170b74
 extern "C" ARM void func_ov003_02170b74(struct Struct_ov003_02170b74* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
+    arg0->state_0_ = 0;
+    arg0->phaseTimeLeft_4_ = 0;
     memset(arg0->unknown_8_, 0, 0x190);
     arg0->unknown_198_ = 0;
     arg0->unknown_71c_ = 0;
     arg0->unknown_720_ = 0;
     arg0->unknown_724_ = 0;
-    arg0->unknown_728_ = 0;
+    arg0->pGuestList_728_ = 0;
     arg0->unknown_718_ = 0;
     arg0->unknown_72c_ = 0;
     arg0->unknown_731_ = 2;
     arg0->unknown_732_ = 3;
     arg0->unknown_733_ = 0;
     arg0->unknown_734_ = 0;
-    arg0->unknown_738_ = 0;
+    arg0->suiteGuestBits_738_ = 0;
 
     for (int var0 = 0; var0 < 3; var0++) {
-        Struct_ov003_02170b74_2* var1 = &arg0->unknown_460_[var0];
-        memset(arg0->unknown_460_[var0].unknown_0_, 0, 0xb);
+        Struct_ov003_02170b74_2* var1 = &arg0->guests_460_[var0];
+        memset(arg0->guests_460_[var0].unknown_0_, 0, 0xb);
         var1->unknown_c_0_ = 0;
         var1->unknown_c_4_ = 0;
         var1->unknown_b_0_ = 0;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov003_02170b74(struct Struct_ov003_02170b74* arg0) {
         var1->unknown_73_6_ = 0;
         var1->unknown_71_1_ = 300;
         var1->unknown_72_3_ = 706;
-        arg0->unknown_460_[var0].unknown_74_ = 0;
+        arg0->guests_460_[var0].unknown_74_ = 0;
         InitAppearance_020827c4((struct Appearance_020827c4*)var1->appearance_1a_);
         VectorizedMemset(var1->unknown_38_, 0, 0x18);
         VectorizedMemset(var1->unknown_50_, 0, 0x1c);

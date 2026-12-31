@@ -33,17 +33,17 @@ struct Struct_0203fd5c_3 {
 };
 
 struct Struct_0203fd5c_4 {
-    int unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    Struct_0203fd5c_2* unknown_8_;
-    int unknown_c_;
-    unsigned short* unknown_10_;
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
-    Struct_0203fd5c_3* unknown_1c_;
-    unsigned int unknown_20_;
-    unsigned int unknown_24_;
+    int isLoaded_0_;
+    unsigned short textureFormat_4_;
+    unsigned short numTextures_6_;
+    Struct_0203fd5c_2* pTextures_8_;
+    int paletteColorCount_c_;
+    unsigned short* pPaletteColors_10_;
+    unsigned int paletteVRAMOffset_14_;
+    unsigned int animationCount_18_;
+    Struct_0203fd5c_3* pAnimations_1c_;
+    unsigned int largestPieceCount_20_;
+    unsigned int largestTextureSize_24_;
 };
 
 // USA: func_0203fd5c
@@ -61,22 +61,22 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
         unsigned int var9;
         char var10[0x1e];
 
-        memcpy(&arg0->unknown_6_, arg3 + var1, 2);
-        memcpy(&arg0->unknown_4_, arg3 + (var1 + 2), 2);
+        memcpy(&arg0->numTextures_6_, arg3 + var1, 2);
+        memcpy(&arg0->textureFormat_4_, arg3 + (var1 + 2), 2);
         var1 += 4;
-        arg0->unknown_8_ = (Struct_0203fd5c_2*)arg2->Allocate(arg0->unknown_6_ * sizeof(Struct_0203fd5c_2));
+        arg0->pTextures_8_ = (Struct_0203fd5c_2*)arg2->Allocate(arg0->numTextures_6_ * sizeof(Struct_0203fd5c_2));
         var5 = 0;
-        arg0->unknown_20_ = 0;
-        arg0->unknown_24_ = 0;
-        var2 = arg0->unknown_8_;
-        for (; var5 < arg0->unknown_6_; var5++, var2++) {
+        arg0->largestPieceCount_20_ = 0;
+        arg0->largestTextureSize_24_ = 0;
+        var2 = arg0->pTextures_8_;
+        for (; var5 < arg0->numTextures_6_; var5++, var2++) {
             memcpy(&var2->unknown_0_, arg3 + var1, 2);
             memcpy(&var2->unknown_2_, arg3 + (var1 + 2), 2);
             memcpy(&var7, arg3 + (var1 + 4), 4);
             var1 += 8;
             var2->unknown_4_ = var7;
-            if (arg0->unknown_20_ < var7)
-                arg0->unknown_20_ = var7;
+            if (arg0->largestPieceCount_20_ < var7)
+                arg0->largestPieceCount_20_ = var7;
             var2->unknown_8_ = (Struct_0203fd5c*)arg2->Allocate(var7 * sizeof(Struct_0203fd5c));
             var4 = 0;
             var2->unknown_c_ = 0;
@@ -88,7 +88,7 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
                 memcpy(&var3->unknown_6_, arg3 + (var1 + 6), 2);
                 var1 += 8;
                 int var11 = gSpriteTextureSizes_020e7a0c[var3->unknown_4_] * gSpriteTextureSizes_020e7a0c[var3->unknown_6_];
-                if (arg0->unknown_4_ == 3)
+                if (arg0->textureFormat_4_ == 3)
                     var3->unknown_8_ = var11 / 2;
                 else
                     var3->unknown_8_ = var11;
@@ -96,8 +96,8 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
                 var1 += var3->unknown_8_;
                 var2->unknown_c_ += var3->unknown_8_;
             }
-            if (arg0->unknown_24_ < var2->unknown_c_)
-                arg0->unknown_24_ = var2->unknown_c_;
+            if (arg0->largestTextureSize_24_ < var2->unknown_c_)
+                arg0->largestTextureSize_24_ = var2->unknown_c_;
             var2->unknown_10_ = (char*)arg2->Allocate(var2->unknown_c_);
             var4 = 0;
             var9 = 0;
@@ -112,20 +112,20 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
 
         memcpy(&var8, arg3 + var1, 4);
         var1 += 4;
-        arg0->unknown_c_ = var8;
-        if (arg0->unknown_c_ <= 0x10)
-            arg0->unknown_c_ = 0x10;
-        else if (arg0->unknown_c_ <= 0x100)
-            arg0->unknown_c_ = 0x100;
-        arg0->unknown_14_ = (unsigned short)((int)FrameAllocateTexturePaletteVRAM(arg0->unknown_c_ * 2, 0, 0)) << 3;
-        arg0->unknown_10_ = (unsigned short*)arg2->Allocate(arg0->unknown_c_ * 2);
-        memcpy(arg0->unknown_10_, arg3 + var1, arg0->unknown_c_ * 2);
+        arg0->paletteColorCount_c_ = var8;
+        if (arg0->paletteColorCount_c_ <= 0x10)
+            arg0->paletteColorCount_c_ = 0x10;
+        else if (arg0->paletteColorCount_c_ <= 0x100)
+            arg0->paletteColorCount_c_ = 0x100;
+        arg0->paletteVRAMOffset_14_ = (unsigned short)((int)FrameAllocateTexturePaletteVRAM(arg0->paletteColorCount_c_ * 2, 0, 0)) << 3;
+        arg0->pPaletteColors_10_ = (unsigned short*)arg2->Allocate(arg0->paletteColorCount_c_ * 2);
+        memcpy(arg0->pPaletteColors_10_, arg3 + var1, arg0->paletteColorCount_c_ * 2);
         var1 += var8 * 2;
-        memcpy(&arg0->unknown_18_, arg3 + (var1 + 0x1e), 4);
+        memcpy(&arg0->animationCount_18_, arg3 + (var1 + 0x1e), 4);
         var1 += 0x22;
-        arg0->unknown_1c_ = (Struct_0203fd5c_3*)arg2->Allocate(arg0->unknown_18_ * sizeof(Struct_0203fd5c_3));
-        for (var4 = 0; var4 < arg0->unknown_18_; var4++) {
-            Struct_0203fd5c_3* var13 = &arg0->unknown_1c_[var4];
+        arg0->pAnimations_1c_ = (Struct_0203fd5c_3*)arg2->Allocate(arg0->animationCount_18_ * sizeof(Struct_0203fd5c_3));
+        for (var4 = 0; var4 < arg0->animationCount_18_; var4++) {
+            Struct_0203fd5c_3* var13 = &arg0->pAnimations_1c_[var4];
             memcpy(var10, arg3 + var1, 0x1e);
             var1 += 0x1e;
             int var14 = strlen(var10) + 1;
@@ -135,8 +135,8 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             var13->unknown_0_ = var15;
             strcpy(var15, var10);
         }
-        for (var6 = 0; var6 < arg0->unknown_18_; var6++) {
-            Struct_0203fd5c_3* var16 = &arg0->unknown_1c_[var6];
+        for (var6 = 0; var6 < arg0->animationCount_18_; var6++) {
+            Struct_0203fd5c_3* var16 = &arg0->pAnimations_1c_[var6];
             memcpy(&var16->unknown_4_, arg3 + var1, 4);
             unsigned int var17 = var16->unknown_4_;
             unsigned int var18 = var17 * 4;
@@ -151,6 +151,6 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             memcpy(var16->unknown_10_, arg3 + var1, var18);
             var1 += var17 * 4;
         }
-        arg0->unknown_0_ = 1;
+        arg0->isLoaded_0_ = 1;
     }
 }

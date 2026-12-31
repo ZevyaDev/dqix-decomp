@@ -26,13 +26,13 @@ struct Struct_020d39dc_3 {
 #else
     char unknown_0_[16];
 #endif
-    struct Struct_020d39dc unknown_10_;
-    unsigned char unknown_11_;
-    unsigned char unknown_12_;
-    unsigned char unknown_13_;
-    struct Struct_020d39dc_2 unknown_14_;
-    struct Struct_020d39dc_2 unknown_18_;
-    struct Struct_020d39dc_2 unknown_1c_;
+    struct Struct_020d39dc npcCompanionKindAndPartyMemberFlag_10_;
+    unsigned char chrModelNumber_11_;
+    unsigned char level_12_;
+    unsigned char spellId_13_;
+    struct Struct_020d39dc_2 strengthAgilityAndResilience_14_;
+    struct Struct_020d39dc_2 deftnessCharmAndMagicalMending_18_;
+    struct Struct_020d39dc_2 magicalMightMaxHPAndMaxMP_1c_;
     unsigned short unknown_20_;
     unsigned short unknown_22_;
 };
@@ -45,27 +45,27 @@ extern struct Struct_020d3cf0* data_021142c4;
 extern "C" ARM int func_020d39dc(Script::Parameter* arg0, int arg1) {
     struct Struct_020d39dc_3 var0;
 
-    var0.unknown_10_.unknown_0_0_ = (arg0++)->ToInt();
-    var0.unknown_11_ = (arg0++)->ToInt();
+    var0.npcCompanionKindAndPartyMemberFlag_10_.unknown_0_0_ = (arg0++)->ToInt();
+    var0.chrModelNumber_11_ = (arg0++)->ToInt();
     strcpy(var0.unknown_0_, (arg0++)->ToString());
-    var0.unknown_10_.unknown_0_3_ = (arg0++)->ToInt();
-    var0.unknown_10_.unknown_0_4_ = (arg0++)->ToInt();
-    var0.unknown_12_ = (arg0++)->ToInt();
-    var0.unknown_10_.unknown_0_7_ = (arg0++)->ToInt();
+    var0.npcCompanionKindAndPartyMemberFlag_10_.unknown_0_3_ = (arg0++)->ToInt();
+    var0.npcCompanionKindAndPartyMemberFlag_10_.unknown_0_4_ = (arg0++)->ToInt();
+    var0.level_12_ = (arg0++)->ToInt();
+    var0.npcCompanionKindAndPartyMemberFlag_10_.unknown_0_7_ = (arg0++)->ToInt();
 
-    var0.unknown_14_.unknown_0_0_ = (arg0++)->ToInt();
-    var0.unknown_14_.unknown_2_4_ = (arg0++)->ToInt();
-    var0.unknown_14_.unknown_1_2_ = (arg0++)->ToInt();
+    var0.strengthAgilityAndResilience_14_.unknown_0_0_ = (arg0++)->ToInt();
+    var0.strengthAgilityAndResilience_14_.unknown_2_4_ = (arg0++)->ToInt();
+    var0.strengthAgilityAndResilience_14_.unknown_1_2_ = (arg0++)->ToInt();
 
-    var0.unknown_18_.unknown_0_0_ = (arg0++)->ToInt();
-    var0.unknown_18_.unknown_1_2_ = (arg0++)->ToInt();
-    var0.unknown_18_.unknown_2_4_ = (arg0++)->ToInt();
+    var0.deftnessCharmAndMagicalMending_18_.unknown_0_0_ = (arg0++)->ToInt();
+    var0.deftnessCharmAndMagicalMending_18_.unknown_1_2_ = (arg0++)->ToInt();
+    var0.deftnessCharmAndMagicalMending_18_.unknown_2_4_ = (arg0++)->ToInt();
 
-    var0.unknown_1c_.unknown_0_0_ = (arg0++)->ToInt();
-    var0.unknown_1c_.unknown_1_2_ = (arg0++)->ToInt();
-    var0.unknown_1c_.unknown_2_4_ = (arg0++)->ToInt();
+    var0.magicalMightMaxHPAndMaxMP_1c_.unknown_0_0_ = (arg0++)->ToInt();
+    var0.magicalMightMaxHPAndMaxMP_1c_.unknown_1_2_ = (arg0++)->ToInt();
+    var0.magicalMightMaxHPAndMaxMP_1c_.unknown_2_4_ = (arg0++)->ToInt();
 
-    var0.unknown_13_ = (arg0++)->ToInt();
+    var0.spellId_13_ = (arg0++)->ToInt();
     var0.unknown_20_ = (arg0++)->ToInt();
     var0.unknown_22_ = (arg0++)->ToInt();
 

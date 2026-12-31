@@ -7,17 +7,17 @@ struct Struct_0203a48c_2 {
 };
 
 struct Struct_0203a48c {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    unsigned short number_0_;
+    unsigned short offsetY_2_;
+    unsigned char offsetX_4_;
+    unsigned char framesLeft_5_;
+    unsigned char digitCount_6_;
+    unsigned char kind_7_;
+    unsigned short frameScaleVelocity_8_;
+    unsigned short frameScale_a_;
+    int worldPositionX_c_;
+    int worldPositionY_10_;
+    int worldPositionZ_14_;
 };
 
 struct Struct_0203a48c_3 {
@@ -44,17 +44,17 @@ extern "C" ARM void func_0203a48c(Struct_0203a48c_3* arg0, int arg1, Struct_0203
     }
 
     var2 = &arg0->unknown_550_[arg0->unknown_6d4_];
-    var2->unknown_5_ = 0x25;
-    var2->unknown_0_ = arg1;
-    var2->unknown_c_ = arg2->unknown_0_;
-    var2->unknown_10_ = arg2->unknown_4_;
-    var2->unknown_14_ = arg2->unknown_8_;
-    var2->unknown_4_ = arg4;
-    var2->unknown_2_ = arg5;
-    var2->unknown_6_ = var1;
-    var2->unknown_8_ = 0x358 - 0x25;
-    var2->unknown_a_ = 0x1333;
-    var2->unknown_7_ = arg3;
+    var2->framesLeft_5_ = 0x25;
+    var2->number_0_ = arg1;
+    var2->worldPositionX_c_ = arg2->unknown_0_;
+    var2->worldPositionY_10_ = arg2->unknown_4_;
+    var2->worldPositionZ_14_ = arg2->unknown_8_;
+    var2->offsetX_4_ = arg4;
+    var2->offsetY_2_ = arg5;
+    var2->digitCount_6_ = var1;
+    var2->frameScaleVelocity_8_ = 0x358 - 0x25;
+    var2->frameScale_a_ = 0x1333;
+    var2->kind_7_ = arg3;
 
     arg0->unknown_6d4_ = arg0->unknown_6d4_ + 1;
     if (arg0->unknown_6d4_ >= 0x10) {

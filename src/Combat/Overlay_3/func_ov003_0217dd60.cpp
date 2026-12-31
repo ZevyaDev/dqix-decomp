@@ -9,25 +9,25 @@ struct Struct_0201099c_3;
 
 struct Struct_ov003_0217dd60 {
     char unknown_0_[0x8];
-    int unknown_8_;
+    int touchCursorPageCount_8_;
     char unknown_c_[0x58 - 0xc];
-    int unknown_58_;
+    int keyCursorPageCount_58_;
     char unknown_5c_[0x68 - 0x5c];
-    int unknown_68_;
+    int keyCursorPage_68_;
     char unknown_6c_[0x94 - 0x6c];
     unsigned char unknown_94_;
     unsigned char unknown_95_;
     char unknown_96_[0xa0 - 0x96];
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
     char unknown_b2_[0xb5 - 0xb2];
     unsigned char unknown_b5_;
 };
@@ -95,33 +95,33 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
     GetZone3D_02012fe4();
     struct MessageWindow_020465c0* var1 = (struct MessageWindow_020465c0*)GetMessageWindow_020421a0();
     SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)arg0->unknown_8c_, 0, 1);
-    arg0->unknown_8c_->unknown_b1_ = 0;
+    arg0->unknown_8c_->nextWindowId_b1_ = 0;
     {
         struct Struct_ov003_0217dd60* var2 = arg0->unknown_8c_;
-        var2->unknown_a0_ = 14;
-        var2->unknown_a2_ = 11;
+        var2->nextWidth_a0_ = 14;
+        var2->nextHeight_a2_ = 11;
     }
     {
         struct Struct_ov003_0217dd60* var3 = arg0->unknown_8c_;
-        var3->unknown_a4_ = 9;
-        var3->unknown_a6_ = 2;
+        var3->nextX_a4_ = 9;
+        var3->nextY_a6_ = 2;
     }
     {
         struct Struct_ov003_0217dd60* var4 = arg0->unknown_8c_;
-        var4->unknown_a8_ = 13;
-        var4->unknown_aa_ = 6;
+        var4->nextTextX_a8_ = 13;
+        var4->nextTextY_aa_ = 6;
     }
     {
         struct Struct_ov003_0217dd60* var5 = arg0->unknown_8c_;
-        var5->unknown_ac_ = 10;
-        var5->unknown_ae_ = 13;
+        var5->nextCharacterAdvance_ac_ = 10;
+        var5->nextLineHeight_ae_ = 13;
     }
     arg0->unknown_8c_->unknown_b5_ = 1;
     EnableKeyMenuCursor_0205cf04(arg0->unknown_8c_);
     EnableTouchMenuCursor_0205cef8(arg0->unknown_8c_);
     int var6;
     int var7;
-    int var8 = arg0->unknown_8c_->unknown_68_;
+    int var8 = arg0->unknown_8c_->keyCursorPage_68_;
     __clear(var0, 0x400);
     var6 = (var8 + 1) * 6;
     if (var6 > arg0->unknown_2c_) {
@@ -152,8 +152,8 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
     }
     int var10 = arg0->unknown_2e_;
     struct Struct_ov003_0217dd60* var11 = arg0->unknown_8c_;
-    var11->unknown_8_ = var10;
-    var11->unknown_58_ = var10;
+    var11->touchCursorPageCount_8_ = var10;
+    var11->keyCursorPageCount_58_ = var10;
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)((char*)var11 + 4), 1, 6, 0);
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)((char*)var11 + 0x54), 1, 6, 0);
     unsigned char var12 = arg0->unknown_2c_;
@@ -169,39 +169,39 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
     GetMessageWindow_020421a0();
     SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)arg0->unknown_90_, 0, 1);
     int var14 = arg0->unknown_10_;
-    arg0->unknown_90_->unknown_b1_ = 0;
+    arg0->unknown_90_->nextWindowId_b1_ = 0;
     short var15 = (short)(var14 >> 3);
     {
         struct Struct_ov003_0217dd60* var16 = arg0->unknown_90_;
-        var16->unknown_a0_ = var15;
-        var16->unknown_a2_ = 11;
+        var16->nextWidth_a0_ = var15;
+        var16->nextHeight_a2_ = 11;
     }
     {
         struct Struct_ov003_0217dd60* var17 = arg0->unknown_90_;
-        var17->unknown_a4_ = (32 - var15) >> 1;
-        var17->unknown_a6_ = 2;
+        var17->nextX_a4_ = (32 - var15) >> 1;
+        var17->nextY_a6_ = 2;
     }
     {
         struct Struct_ov003_0217dd60* var18 = arg0->unknown_90_;
-        var18->unknown_a8_ = 12;
-        var18->unknown_aa_ = 6;
+        var18->nextTextX_a8_ = 12;
+        var18->nextTextY_aa_ = 6;
     }
     {
         struct Struct_ov003_0217dd60* var19 = arg0->unknown_90_;
-        var19->unknown_ac_ = 10;
-        var19->unknown_ae_ = 13;
+        var19->nextCharacterAdvance_ac_ = 10;
+        var19->nextLineHeight_ae_ = 13;
     }
     if (arg0->unknown_32_ > 1) {
         struct Struct_ov003_0217dd60* var20 = arg0->unknown_90_;
-        var20->unknown_a0_ = var15;
-        var20->unknown_a2_ = 12;
+        var20->nextWidth_a0_ = var15;
+        var20->nextHeight_a2_ = 12;
     }
     arg0->unknown_90_->unknown_b5_ = 1;
     EnableKeyMenuCursor_0205cf04(arg0->unknown_90_);
     EnableTouchMenuCursor_0205cef8(arg0->unknown_90_);
     int var21;
     int var22;
-    int var23 = arg0->unknown_90_->unknown_68_;
+    int var23 = arg0->unknown_90_->keyCursorPage_68_;
     __clear(var13, 0x400);
     var21 = (var23 + 1) * 6;
     if (var21 > arg0->unknown_30_) {
@@ -229,8 +229,8 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
     }
     int var26 = arg0->unknown_32_;
     struct Struct_ov003_0217dd60* var27 = arg0->unknown_90_;
-    var27->unknown_8_ = var26;
-    var27->unknown_58_ = var26;
+    var27->touchCursorPageCount_8_ = var26;
+    var27->keyCursorPageCount_58_ = var26;
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)((char*)var27 + 4), 1, 6, 0);
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)((char*)var27 + 0x54), 1, 6, 0);
     unsigned char var28 = arg0->unknown_30_;

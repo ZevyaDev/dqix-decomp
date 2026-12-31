@@ -8,13 +8,13 @@ struct Struct_020d3cf0_2 { unsigned char unknown_0_[16]; };
 
 struct Struct_020d39dc_3 {
     struct Struct_020d3cf0_2 unknown_0_;
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
-    unsigned char unknown_12_;
-    unsigned char unknown_13_;
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
-    unsigned int unknown_1c_;
+    unsigned char npcCompanionKindAndPartyMemberFlag_10_;
+    unsigned char chrModelNumber_11_;
+    unsigned char level_12_;
+    unsigned char spellId_13_;
+    unsigned int strengthAgilityAndResilience_14_;
+    unsigned int deftnessCharmAndMagicalMending_18_;
+    unsigned int magicalMightMaxHPAndMaxMP_1c_;
     unsigned short unknown_20_;
     unsigned short unknown_22_;
 };
@@ -37,13 +37,13 @@ extern "C" ARM void func_020d3cf0(struct Struct_020d3cf0* arg0, struct Struct_02
     arg0->unknown_b4_ = var0 + 1;
 #endif
     var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_10_ = arg1->unknown_10_;
-    var1->unknown_11_ = arg1->unknown_11_;
-    var1->unknown_12_ = arg1->unknown_12_;
-    var1->unknown_13_ = arg1->unknown_13_;
-    var1->unknown_14_ = arg1->unknown_14_;
-    var1->unknown_18_ = arg1->unknown_18_;
-    var1->unknown_1c_ = arg1->unknown_1c_;
+    var1->npcCompanionKindAndPartyMemberFlag_10_ = arg1->npcCompanionKindAndPartyMemberFlag_10_;
+    var1->chrModelNumber_11_ = arg1->chrModelNumber_11_;
+    var1->level_12_ = arg1->level_12_;
+    var1->spellId_13_ = arg1->spellId_13_;
+    var1->strengthAgilityAndResilience_14_ = arg1->strengthAgilityAndResilience_14_;
+    var1->deftnessCharmAndMagicalMending_18_ = arg1->deftnessCharmAndMagicalMending_18_;
+    var1->magicalMightMaxHPAndMaxMP_1c_ = arg1->magicalMightMaxHPAndMaxMP_1c_;
     var1->unknown_20_ = arg1->unknown_20_;
     var1->unknown_22_ = arg1->unknown_22_;
 }
