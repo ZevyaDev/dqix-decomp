@@ -15,9 +15,9 @@ extern "C" double CopySignToValue_02008da4(double value, double signSource);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
 extern "C" double RaiseToPower_020095a4(double base, double exponent);
 extern "C" void ConvertDigitsToDecimal_020098fc(Struct_020026b4* decimal, const char* digitText, short exponent);
-extern "C" int func_02009d1c(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
-extern "C" int func_02009dfc(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
-extern "C" void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
+extern "C" int AreDecimalsEqual_02009d1c(const Struct_020026b4* firstDecimal, const Struct_020026b4* secondDecimal);
+extern "C" int IsFirstDecimalSmaller_02009dfc(const Struct_020026b4* firstDecimal, const Struct_020026b4* secondDecimal);
+extern "C" void SubtractDecimals_02009edc(Struct_020026b4* differenceDecimal, const Struct_020026b4* minuendDecimal, const Struct_020026b4* subtrahendDecimal);
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
 extern "C" int ClassifyDouble_0200aa74(double value);
 
@@ -66,7 +66,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
         {
             Struct_020026b4 overflowDecimal;
             ConvertDigitsToDecimal_020098fc(&overflowDecimal, gDoubleOverflowDigits_020ef048, 308);
-            if (func_02009dfc(&overflowDecimal, &digitDecimal)) {
+            if (IsFirstDecimalSmaller_02009dfc(&overflowDecimal, &digitDecimal)) {
                 return CopySignToValue_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
             }
         }
@@ -117,11 +117,11 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
 
             ConvertDoubleToDecimal_0200a180(&resultDecimal, result);
 
-            if (func_02009d1c(&resultDecimal, &digitDecimal)) {
+            if (AreDecimalsEqual_02009d1c(&resultDecimal, &digitDecimal)) {
                 goto done;
             }
 
-            if (func_02009dfc(&resultDecimal, &digitDecimal)) {
+            if (IsFirstDecimalSmaller_02009dfc(&resultDecimal, &digitDecimal)) {
                 isResultTooSmall = 1;
             }
 
@@ -139,9 +139,9 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
 
                 ConvertDoubleToDecimal_0200a180(&neighborDecimal, neighbor);
 
-                if (isResultTooSmall && !func_02009dfc(&neighborDecimal, &digitDecimal)) {
+                if (isResultTooSmall && !IsFirstDecimalSmaller_02009dfc(&neighborDecimal, &digitDecimal)) {
                     break;
-                } else if (!isResultTooSmall && !func_02009dfc(&digitDecimal, &neighborDecimal)) {
+                } else if (!isResultTooSmall && !IsFirstDecimalSmaller_02009dfc(&digitDecimal, &neighborDecimal)) {
                     resultDifference = resultDecimal;
                     resultDecimal = neighborDecimal;
                     neighborDecimal = resultDifference;
@@ -157,14 +157,14 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
                 result = neighbor;
             }
 
-            func_02009edc(&resultDifference, &digitDecimal, &resultDecimal);
-            func_02009edc(&neighborDifference, &neighborDecimal, &digitDecimal);
+            SubtractDecimals_02009edc(&resultDifference, &digitDecimal, &resultDecimal);
+            SubtractDecimals_02009edc(&neighborDifference, &neighborDecimal, &digitDecimal);
 
-            if (func_02009d1c(&resultDifference, &neighborDifference)) {
+            if (AreDecimalsEqual_02009d1c(&resultDifference, &neighborDifference)) {
                 if (*(unsigned long long*)&result & 1) {
                     result = neighbor;
                 }
-            } else if (!func_02009dfc(&resultDifference, &neighborDifference)) {
+            } else if (!IsFirstDecimalSmaller_02009dfc(&resultDifference, &neighborDifference)) {
                 result = neighbor;
             }
         }

@@ -28,23 +28,23 @@ struct Struct_02046f84 {
     int unknown_38_;
 };
 
-// USA: func_02046f84
-extern "C" ARM void func_02046f84(struct Struct_02046f84* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GetResources_0200fb8c((int*)var0);
-    void* var1 = func_020100bc(var0);
-    SetCameraRoll_0202e874((unsigned char*)var1, 0);
-    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)var1, 0xf000);
-    SetCameraOrbitFromEye_0202eab8(var1);
+// USA: EndBattleTransitionEffect_02046f84
+extern "C" ARM void EndBattleTransitionEffect_02046f84(struct Struct_02046f84* transitionEffect) {
+    GameState* gameState = GameState::GetInstance();
+    GetResources_0200fb8c((int*)gameState);
+    void* camera = func_020100bc(gameState);
+    SetCameraRoll_0202e874((unsigned char*)camera, 0);
+    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)camera, 0xf000);
+    SetCameraOrbitFromEye_0202eab8(camera);
 
-    if (arg0->unknown_38_ == 0) {
-        void* var2 = arg0->unknown_24_.GetSignedAllocator();
-        if (var2 != NULL) {
-            arg0->unknown_24_.Reset();
-            arg0->unknown_24_.Destroy();
-            func_02012da4(&gMainHeap_02114e20, var2);
+    if (transitionEffect->unknown_38_ == 0) {
+        void* heapBlock = transitionEffect->unknown_24_.GetSignedAllocator();
+        if (heapBlock != NULL) {
+            transitionEffect->unknown_24_.Reset();
+            transitionEffect->unknown_24_.Destroy();
+            func_02012da4(&gMainHeap_02114e20, heapBlock);
         }
     }
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
+    transitionEffect->unknown_0_ = 0;
+    transitionEffect->unknown_4_ = 0;
 }

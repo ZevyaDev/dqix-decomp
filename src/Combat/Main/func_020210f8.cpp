@@ -43,11 +43,11 @@ struct Struct_020211b0_3 {
 };
 
 struct Struct_020211b0 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char featureId_2_;
     unsigned char unknown_3_;
     short mapX_4_;
-    short unknown_6_;
+    short mapZ_6_;
 };
 
 struct Struct_020211b0_2 {
@@ -80,72 +80,72 @@ extern "C" ARM void LoadMinimapImages_020210f8(char *subScreenDisplay, int *load
     }
 }
 
-// USA: func_020211b0
+// USA: LoadShipMapPositions_020211b0
 #if defined(jpn)
 typedef int Type_020211b0;
 #else
 typedef int *Type_020211b0;
 #endif
-extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
-    BackgroundLoader *var0 = BackgroundLoader::GetInstance();
-    Struct_0200fd14 var1;
-    var1.pReadPosition_0_              = 0;
-    unsigned int var2 = 0;
+extern "C" ARM void LoadShipMapPositions_020211b0(char *subScreenDisplay, Type_020211b0 loadTaskId) {
+    BackgroundLoader *loader = BackgroundLoader::GetInstance();
+    Struct_0200fd14 reader;
+    reader.pReadPosition_0_              = 0;
+    unsigned int length = 0;
 #if defined(jpn)
-    var0->GetLoadedFileByID(arg1, (void **) &var1.pReadPosition_0_, &var2);
+    loader->GetLoadedFileByID(loadTaskId, (void **) &reader.pReadPosition_0_, &length);
 #else
-    var0->GetLoadedFileByID(*arg1, (void **) &var1.pReadPosition_0_, &var2);
+    loader->GetLoadedFileByID(*loadTaskId, (void **) &reader.pReadPosition_0_, &length);
 #endif
 
-    unsigned short var3[16];
-    unsigned char var4 = 0;
-    __clear(var3, sizeof(var3));
+    unsigned short listedZoneIds[16];
+    unsigned char listedZoneCount = 0;
+    __clear(listedZoneIds, sizeof(listedZoneIds));
 #if defined(jpn)
     enum { Enum_020211b0_1876 = 0x6a8 };
 #else
     enum { Enum_020211b0_1876 = 0x754 };
 #endif
-    for (Struct_020211b0_3 *var5 = *(Struct_020211b0_3 **) (arg0 + Enum_020211b0_1876); var5; var5 = var5->pNext_10_) {
-        for (int var6 = 0; var6 < var5->zoneCount_2_; var6++) {
-            unsigned short var7 = var5->pZoneIds_4_[var6];
-            if (var7 >= 20000 && var7 <= 29999) {
-                var3[var4++] = var7;
+    for (Struct_020211b0_3 *zoneGroup = *(Struct_020211b0_3 **) (subScreenDisplay + Enum_020211b0_1876); zoneGroup; zoneGroup = zoneGroup->pNext_10_) {
+        for (int i = 0; i < zoneGroup->zoneCount_2_; i++) {
+            unsigned short groupZoneId = zoneGroup->pZoneIds_4_[i];
+            if (groupZoneId >= 20000 && groupZoneId <= 29999) {
+                listedZoneIds[listedZoneCount++] = groupZoneId;
             }
         }
     }
 
-    if (var1.pReadPosition_0_) {
-        ((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_ = 0;
-        VectorizedMemset(((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_, 0, 0x100);
-        unsigned short var8 = 0;
-        ReadNextBytes_0200fd14(&var1, &var8, 2);
-        for (int var9 = 0; var9 < var8; var9++) {
-            unsigned short var10;
-            unsigned char var11;
-            short var12;
-            short var13;
-            ReadNextBytes_0200fd14(&var1, &var10, 2);
-            ReadNextBytes_0200fd14(&var1, &var11, 1);
-            ReadNextBytes_0200fd14(&var1, &var12, 2);
-            ReadNextBytes_0200fd14(&var1, &var13, 2);
-            int var14 = 0;
-            for (int var15 = 0; var15 < var4 && !var14; var15++) {
-                if (var10 == var3[var15]) var14 = 1;
+    if (reader.pReadPosition_0_) {
+        ((Struct_020211b0_2 *) subScreenDisplay)->shipMapPositionCount_aa0_ = 0;
+        VectorizedMemset(((Struct_020211b0_2 *) subScreenDisplay)->shipMapPositions_aa2_, 0, 0x100);
+        unsigned short recordCount = 0;
+        ReadNextBytes_0200fd14(&reader, &recordCount, 2);
+        for (int i = 0; i < recordCount; i++) {
+            unsigned short zoneId;
+            unsigned char featureId;
+            short mapX;
+            short mapZ;
+            ReadNextBytes_0200fd14(&reader, &zoneId, 2);
+            ReadNextBytes_0200fd14(&reader, &featureId, 1);
+            ReadNextBytes_0200fd14(&reader, &mapX, 2);
+            ReadNextBytes_0200fd14(&reader, &mapZ, 2);
+            int isZoneListed = 0;
+            for (int j = 0; j < listedZoneCount && !isZoneListed; j++) {
+                if (zoneId == listedZoneIds[j]) isZoneListed = 1;
             }
-            if (var14) {
-                Struct_020211b0 *var16 = &((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_[((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_++];
-                var16->unknown_0_          = var10;
-                var16->featureId_2_          = var11;
-                var16->mapX_4_          = var12;
-                var16->unknown_6_          = var13;
+            if (isZoneListed) {
+                Struct_020211b0 *shipMapPosition = &((Struct_020211b0_2 *) subScreenDisplay)->shipMapPositions_aa2_[((Struct_020211b0_2 *) subScreenDisplay)->shipMapPositionCount_aa0_++];
+                shipMapPosition->zoneId_0_          = zoneId;
+                shipMapPosition->featureId_2_          = featureId;
+                shipMapPosition->mapX_4_          = mapX;
+                shipMapPosition->mapZ_6_          = mapZ;
             }
         }
     }
 
 #if defined(jpn)
-    BackgroundLoader::GetInstance()->RemoveTask(arg1);
+    BackgroundLoader::GetInstance()->RemoveTask(loadTaskId);
 #else
-    BackgroundLoader::GetInstance()->RemoveTask(*arg1);
-    *arg1 = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(*loadTaskId);
+    *loadTaskId = -1;
 #endif
 }

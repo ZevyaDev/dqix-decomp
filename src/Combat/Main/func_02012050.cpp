@@ -6,10 +6,10 @@ struct Struct_02012050 {
 #else
     char unknown_0_[0x63D5];
 #endif
-    unsigned char unknown_63d5_;
+    unsigned char isPartyLineupSceneRequested_63d5_;
 };
 
-// USA: func_02012050
-extern "C" ARM void func_02012050(struct Struct_02012050* arg0) {
-    arg0->unknown_63d5_ = 0;
+// USA: ClearPartyLineupSceneRequest_02012050
+extern "C" ARM void ClearPartyLineupSceneRequest_02012050(struct Struct_02012050* gameState) {
+    gameState->isPartyLineupSceneRequested_63d5_ = 0;
 }

@@ -3,27 +3,27 @@
 struct Struct_02029988 {
     char unknown_0_[0x40];
     int value_40_;
-    int unknown_44_;
-    int unknown_48_;
+    int minValue_44_;
+    int maxValue_48_;
     unsigned short flags_4c_;
 };
 
-// USA: func_0202a678
-extern "C" ARM void func_0202a678(struct Struct_02029988* arg0, int arg1) {
-    int var0;
-    int var1;
-    arg0->value_40_ += arg1;
-    var1 = arg0->unknown_44_;
-    var0 = arg0->unknown_48_;
-    if (arg0->flags_4c_ & 0x100) {
-        var1 = arg0->unknown_48_;
-        var0 = arg0->unknown_44_;
+// USA: ChangeTextMenuEntryValue_0202a678
+extern "C" ARM void ChangeTextMenuEntryValue_0202a678(struct Struct_02029988* entry, int valueChange) {
+    int replacementAboveMax;
+    int replacementBelowMin;
+    entry->value_40_ += valueChange;
+    replacementBelowMin = entry->minValue_44_;
+    replacementAboveMax = entry->maxValue_48_;
+    if (entry->flags_4c_ & 0x100) {
+        replacementBelowMin = entry->maxValue_48_;
+        replacementAboveMax = entry->minValue_44_;
     }
-    if (arg0->value_40_ < arg0->unknown_44_) {
-        arg0->value_40_ = var1;
+    if (entry->value_40_ < entry->minValue_44_) {
+        entry->value_40_ = replacementBelowMin;
         return;
     }
-    if (arg0->unknown_48_ < arg0->value_40_) {
-        arg0->value_40_ = var0;
+    if (entry->maxValue_48_ < entry->value_40_) {
+        entry->value_40_ = replacementAboveMax;
     }
 }

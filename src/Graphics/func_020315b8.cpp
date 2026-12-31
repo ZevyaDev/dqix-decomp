@@ -10,7 +10,7 @@ struct Struct_020312bc {
 extern "C" int ComputeSegmentTriangleHit_02031b84(const Vector3fix*, const Vector3fix*, const Vector3fix*,
                               const Vector3fix*, const Vector3fix*, const Vector3fix*,
                               fix32_t*, fix32_t*, fix32_t*, fix32_t*);
-extern "C" Vector3fix func_02031d20(const Vector3fix*, const Vector3fix*,
+extern "C" Vector3fix ClampPointToTriangle_02031d20(const Vector3fix*, const Vector3fix*,
                                     const Vector3fix*, const Vector3fix*);
 
 extern "C" ARM int PushSphereOutOfWalls_020315b8(const Struct_020312bc* triangles, int triangleCount,
@@ -61,7 +61,7 @@ extern "C" ARM int PushSphereOutOfWalls_020315b8(const Struct_020312bc* triangle
                 ++segmentHitCount;
             } else if (hitResult == noHit && i >= 1) {
                 Vector3fix nearestPoint;
-                nearestPoint = func_02031d20(outSphereCenter, &firstVertex, &secondVertex, &thirdVertex);
+                nearestPoint = ClampPointToTriangle_02031d20(outSphereCenter, &firstVertex, &secondVertex, &thirdVertex);
                 Vector3fix nearestToCenter;
                 Vector3fix_Subtract(outSphereCenter, &nearestPoint, &nearestToCenter);
                 fix32_t distanceYSq = FIX32_MULTIPLY(nearestToCenter.y, nearestToCenter.y);

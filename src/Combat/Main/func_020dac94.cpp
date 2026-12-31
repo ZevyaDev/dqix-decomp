@@ -33,7 +33,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_020a1df8(int overlayEntry);
-extern "C" void func_020daeb0(void* arg0);
+extern "C" void AbortRoomSelectTask_020daeb0(void* task);
 
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateRoomSelectTask_020dac94(void* task, void*) {
             roomSelectTask->step_10_ = 2;
         }
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-            func_020daeb0(task);
+            AbortRoomSelectTask_020daeb0(task);
             roomSelectTask->step_10_ = 3;
         }
         return;

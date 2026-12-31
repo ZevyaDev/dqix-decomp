@@ -32,7 +32,7 @@ extern "C" void* GetEffectManager_02057924();
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2*);
 extern "C" void PlayEffect_02057fb4(void*, int, void*);
 extern "C" void* GetEffectSlotByObjectIndex_02058658(void*, int);
-extern "C" void func_0205a180(Struct_0205a180*);
+extern "C" void RestartEffectSlot_0205a180(Struct_0205a180*);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern char gStringFormat_020f2884[], gVehicleEffectAnimationName_020f2887[], gSoundEffectManager_02108760[];
 
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateVehicleEffects_020da31c(Struct_020da31c_3* vehicleEffe
             } else {
                 Struct_0205a180* replayedEffectSlot = (Struct_0205a180*)GetEffectSlotByObjectIndex_02058658(effectManager, 0xd0);
                 if (replayedEffectSlot) {
-                    func_0205a180(replayedEffectSlot);
+                    RestartEffectSlot_0205a180(replayedEffectSlot);
                     PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 1, 0);
                 }
             }

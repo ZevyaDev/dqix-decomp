@@ -51,7 +51,7 @@ struct Struct_ov017_021bb27c_7 {
     char unknown1_1a_[0x7c - 0x1a];
 #endif
     SafeAllocator eventAllocator_7c_;
-    char unknown_90_[0xa]; unsigned char isBattleTransitionQueued_9a_; char unknown_9b_[0x34]; unsigned char unknown_cf_;
+    char unknown_90_[0xa]; unsigned char isBattleTransitionQueued_9a_; char unknown_9b_[0x34]; unsigned char luidaEventScene_cf_;
     char unknown_d0_[0x2d]; unsigned char unknown_fd_; char unknown_fe_; unsigned char isEventEnded_ff_;
     char unknown_100_[4]; unsigned char isMapDisplaySuspended_104_; char unknown_105_[3]; unsigned char unknown_108_;
     char unknown_109_[3]; unsigned char unknown_10c_; char unknown_10d_[9]; signed char starterMemberIndex_116_;
@@ -77,7 +77,7 @@ extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
-extern "C" void func_02053f04(void*);
+extern "C" void ClearSavedPartyMemberPlacement_02053f04(void*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" GlobalFlags_02038598_4* func_020d6c00();
@@ -137,7 +137,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         Struct_ov017_021bb27c_3* party = (Struct_ov017_021bb27c_3*)GetParty_02010828(gameState);
         for (int i = 0; i < party->memberCount_f7c_; i++) {
             Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->memberObjectIndices_f78_[i]);
-            if (partyMemberBase) { SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 0); func_02053f04(partyMemberBase); }
+            if (partyMemberBase) { SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 0); ClearSavedPartyMemberPlacement_02053f04(partyMemberBase); }
         }
         if (eventTask->isSentToGuests_12_) {
             GetOwnPartyLeaderObjectIndex_020100b0(gameState);
@@ -177,7 +177,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x400f);
     Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
     if (eventTask->isMapDisplaySuspended_104_ && !battleManager->isQueued_2_ && (!zoneEntry->isZoneChangeRequested_2_ || eventTask->unknown_10c_) &&
-        !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->unknown_16_ == 1 && eventTask->unknown_cf_ == 2)) {
+        !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->unknown_16_ == 1 && eventTask->luidaEventScene_cf_ == 2)) {
         RestartMapDisplay_020dc2d0(0);
     }
     eventTask->isEventEnded_ff_ = 1;
@@ -197,7 +197,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (fix32abs(leaderPosition.z - partyPlacement->unknown_4_.z) > partyPlacement->unknown_10_.z) break;
         PlacePartyAtPosition_ov017_021921fc(&partyPlacement->partyPosition_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
     }
-    eventTask->unknown_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;
+    eventTask->luidaEventScene_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;
     Struct_ov017_021bb27c* var24 = (Struct_ov017_021bb27c*)gameResources;
     if (eventTask->syncEventId_18_ == var24->arrivalEventId_44ac_) var24->arrivalEventId_44ac_ = 0;
     if (IsLocalWirelessOn_0202b7d8(wireless)) {

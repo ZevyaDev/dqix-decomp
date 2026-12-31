@@ -12,49 +12,49 @@ struct Struct_02041378 {
     fix32_t targetFacing_b0_;
 };
 
-// USA: func_02041378
-extern "C" ARM void func_02041378(void *arg0) {
-    Struct_02041378 *var0 = (Struct_02041378 *) arg0;
-    fix32_t var1                     = var0->targetFacing_b0_;
-    fix32_t var2                    = var0->obj3D_0_.rotation_.y;
-    if (var2 == var1) {
+// USA: TurnNPCModelTowardTargetFacing_02041378
+extern "C" ARM void TurnNPCModelTowardTargetFacing_02041378(void *object) {
+    Struct_02041378 *modelObject = (Struct_02041378 *) object;
+    fix32_t targetFacing                     = modelObject->targetFacing_b0_;
+    fix32_t facing                    = modelObject->obj3D_0_.rotation_.y;
+    if (facing == targetFacing) {
         return;
     }
 
-    fix32_t var3;
-    if (var2 < var1) {
-        var3 = var1 - var2;
-        if (var3 > 0x3244) {
-            var3 -= FIX_2PI;
+    fix32_t angleToTargetOrNewFacing;
+    if (facing < targetFacing) {
+        angleToTargetOrNewFacing = targetFacing - facing;
+        if (angleToTargetOrNewFacing > 0x3244) {
+            angleToTargetOrNewFacing -= FIX_2PI;
         }
-    } else if (var1 < var2) {
-        var3 = -(var2 - var1);
-        if (var3 < -0x3244) {
-            var3 += FIX_2PI;
+    } else if (targetFacing < facing) {
+        angleToTargetOrNewFacing = -(facing - targetFacing);
+        if (angleToTargetOrNewFacing < -0x3244) {
+            angleToTargetOrNewFacing += FIX_2PI;
         }
     }
 
-    int var4 = 0;
-    if (var3 > 0) {
-        if (var3 < 0x333) {
-            var3 = var1;
+    int isTurning = 0;
+    if (angleToTargetOrNewFacing > 0) {
+        if (angleToTargetOrNewFacing < 0x333) {
+            angleToTargetOrNewFacing = targetFacing;
         } else {
-            var3 = fix32ReduceAngle0To2Pi(var2 + 0x333);
+            angleToTargetOrNewFacing = fix32ReduceAngle0To2Pi(facing + 0x333);
         }
-        var0->flags_ac_ |= 2;
-        var4 = 1;
-    } else if (var3 < 0) {
-        if (-var3 < 0x333) {
-            var3 = var1;
+        modelObject->flags_ac_ |= 2;
+        isTurning = 1;
+    } else if (angleToTargetOrNewFacing < 0) {
+        if (-angleToTargetOrNewFacing < 0x333) {
+            angleToTargetOrNewFacing = targetFacing;
         } else {
-            var3 = fix32ReduceAngle0To2Pi(var2 - 0x333);
+            angleToTargetOrNewFacing = fix32ReduceAngle0To2Pi(facing - 0x333);
         }
-        var0->flags_ac_ |= 2;
-        var4 = 1;
+        modelObject->flags_ac_ |= 2;
+        isTurning = 1;
     }
 
-    if (!var4) {
-        var0->flags_ac_ &= ~2;
+    if (!isTurning) {
+        modelObject->flags_ac_ &= ~2;
     }
-    SetObject3DRotation_0203db34((unsigned char *) arg0, var0->obj3D_0_.rotation_.x, var3, var0->obj3D_0_.rotation_.z);
+    SetObject3DRotation_0203db34((unsigned char *) object, modelObject->obj3D_0_.rotation_.x, angleToTargetOrNewFacing, modelObject->obj3D_0_.rotation_.z);
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_0203f430(void* arg0);
+extern "C" void StageNPCSpriteTextureData_0203f430(void* sprite);
 struct Struct_0203de2c;
 
 struct Struct_0203de2c_2 {
@@ -22,7 +22,7 @@ extern "C" ARM void StageAllNPCTextureData_0203de2c(struct Struct_0203de2c_3* np
         struct Struct_0203de2c_2* npc = npcManager->npcs_c_[i];
         if (npc == NULL) continue;
         if (npc->pSprite_14_ != NULL) {
-            func_0203f430(npc->pSprite_14_);
+            StageNPCSpriteTextureData_0203f430(npc->pSprite_14_);
         } else if (npc->pModelObject_18_ != NULL) {
             ((Object3D*)((struct Struct_0203de2c*)npc->pModelObject_18_))->StageTextureData();
         }

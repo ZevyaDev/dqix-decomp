@@ -39,16 +39,16 @@ struct Struct_ov000_0217a2dc {
 };
 
 // USA: BuildCoOpDeGraceMenuText_ov000_0217a2dc
-extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_0217a2dc* battleUI, int panel, char* text) {
+extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_0217a2dc* battleUI, int panel, char* textBuffer) {
     struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)((char*)battleUI + 0xb8);
     const char* coupDeGraceText = (const char*)((int)((StringList*)(stringList))->GetString(0x1f));
     const char* separatorText = (const char*)((int)((StringList*)(stringList))->GetString(0));
     signed char cursorIndex = battleUI->coOpActionRow_1d6d_;
-    AppendText_02042058(text, separatorText);
+    AppendText_02042058(textBuffer, separatorText);
 
     if (battleUI->windowRebuildStep_1d81_) {
         if (HasCursorFrame_ov000_0217542c(battleUI)) {
-            AppendFrameTag_02041c08(text, cursorIndex, 8, 5, 5, 5);
+            AppendFrameTag_02041c08(textBuffer, cursorIndex, 8, 5, 5, 5);
         }
         ActionTables_02108e10* actionTables = GetActionTables_020797dc();
         if (actionTables == NULL) {
@@ -57,19 +57,19 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
         for (int i = 0; i < battleUI->actionCount_1a_; i++) {
 #if defined(jpn)
             if (i == cursorIndex) {
-                AppendTextColorTag_02041e70(text, 5);
+                AppendTextColorTag_02041e70(textBuffer, 5);
             } else {
-                AppendTextColorTag_02041e70(text, 3);
+                AppendTextColorTag_02041e70(textBuffer, 3);
             }
 #else
             int colorIndex = 3;
             if (i == cursorIndex) {
                 colorIndex = 5;
             }
-            AppendTextColorTag_02041e70(text, colorIndex);
+            AppendTextColorTag_02041e70(textBuffer, colorIndex);
 #endif
             if (battleUI->actionIds_10_[i] == 0) {
-                AppendText_02042058(text, coupDeGraceText);
+                AppendText_02042058(textBuffer, coupDeGraceText);
             } else {
                 const char** actionData = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
                 if (actionData == NULL) {
@@ -79,28 +79,28 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
                 char plainActionName[0x40];
                 __clear(plainActionName, sizeof(plainActionName));
                 func_02041f50(*actionData, plainActionName);
-                AppendText_02042058(text, plainActionName);
+                AppendText_02042058(textBuffer, plainActionName);
 #else
-                AppendText_02042058(text, *actionData);
+                AppendText_02042058(textBuffer, *actionData);
 #endif
             }
             if (i == battleUI->actionCount_1a_ - 1) {
                 continue;
             }
-            AppendText_02042058(text, separatorText);
+            AppendText_02042058(textBuffer, separatorText);
         }
     } else {
         if (HasCursorFrame_ov000_0217542c(battleUI)) {
-            AppendFrameTag_02041c08(text, cursorIndex, 8, 5, 5, 5);
+            AppendFrameTag_02041c08(textBuffer, cursorIndex, 8, 5, 5, 5);
         }
-        AppendCursorTag_02041ea4(text, cursorIndex);
+        AppendCursorTag_02041ea4(textBuffer, cursorIndex);
         ActionTables_02108e10* actionTables = GetActionTables_020797dc();
         if (actionTables == NULL) {
             return;
         }
         for (int i = 0; i < battleUI->actionCount_1a_; i++) {
             if (battleUI->actionIds_10_[i] == 0) {
-                AppendMenuEntry_02041b70(text, i, coupDeGraceText);
+                AppendMenuEntry_02041b70(textBuffer, i, coupDeGraceText);
             } else {
                 const char** actionData = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
                 if (actionData == NULL) {
@@ -110,29 +110,29 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
                 char plainActionName[0x40];
                 __clear(plainActionName, sizeof(plainActionName));
                 func_02041f50(*actionData, plainActionName);
-                AppendMenuEntry_02041b70(text, i, plainActionName);
+                AppendMenuEntry_02041b70(textBuffer, i, plainActionName);
 #else
-                AppendMenuEntry_02041b70(text, i, *actionData);
+                AppendMenuEntry_02041b70(textBuffer, i, *actionData);
 #endif
             }
             if (i == battleUI->actionCount_1a_ - 1) {
                 continue;
             }
-            AppendText_02042058(text, separatorText);
+            AppendText_02042058(textBuffer, separatorText);
         }
     }
 
-    AppendTextColorTag_02041e70(text, 0xf);
+    AppendTextColorTag_02041e70(textBuffer, 0xf);
 #if defined(jpn)
     void* messageWindow = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
     SetMessageString_02046574(messageWindow, 0,
         (const char*)((int)((StringList*)(stringList))->GetString(0x21)));
-    AppendText_02042058(text, data_ov000_021851af);
+    AppendText_02042058(textBuffer, data_ov000_021851af);
 #else
     const char* titleText = (const char*)((int)((StringList*)(stringList))->GetString(0x21));
-    AppendPositionTag_02041a90(text, (0xb0 - func_020420e8(titleText, 0)) >> 1, 5);
-    AppendText_02042058(text, titleText);
-    AppendHorizontalLineTag_02041cc0(text, 0x11);
+    AppendPositionTag_02041a90(textBuffer, (0xb0 - func_020420e8(titleText, 0)) >> 1, 5);
+    AppendText_02042058(textBuffer, titleText);
+    AppendHorizontalLineTag_02041cc0(textBuffer, 0x11);
 #endif
 }

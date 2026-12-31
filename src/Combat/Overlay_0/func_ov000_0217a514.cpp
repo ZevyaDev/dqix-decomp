@@ -20,7 +20,7 @@ extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, i
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void BuildPartyEnemyTargetListText_ov000_0217a688(void* battleUI, void* panel, int enemyTargetCount, void* text);
+extern "C" void BuildPartyEnemyTargetListText_ov000_0217a688(void* battleUI, void* panel, int enemyTargetCount, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

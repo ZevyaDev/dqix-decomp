@@ -15,37 +15,37 @@ extern "C" void SendJoinLockCommand_ov017_021ced48(int command, unsigned char pl
 struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 
-// USA: func_020e35a0
-extern "C" ARM void func_020e35a0(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = ((int)GetGameResources());
-    int* var2 = func_0202ae18();
-    if (!IsLocalWirelessOn_0202b7d8(var2)) return;
+// USA: UpdateJoinLock_020e35a0
+extern "C" ARM void UpdateJoinLock_020e35a0(unsigned char* joinLock) {
+    GameState* gameState = GameState::GetInstance();
+    int gameResources = ((int)GetGameResources());
+    int* wireless = func_0202ae18();
+    if (!IsLocalWirelessOn_0202b7d8(wireless)) return;
 
-    if (IsNotLocalWirelessGuest_0202c508(var2)) {
-        int var3;
-        if (func_ov017_02195760(var1)) {
-            for (var3 = 0; var3 < 4; var3++) {
-                if (arg0[0] & (1 << var3)) {
-                    if (var3 == 0) {
-                        GrantJoinLock_020e3778(arg0);
+    if (IsNotLocalWirelessGuest_0202c508(wireless)) {
+        int i;
+        if (func_ov017_02195760(gameResources)) {
+            for (i = 0; i < 4; i++) {
+                if (joinLock[0] & (1 << i)) {
+                    if (i == 0) {
+                        GrantJoinLock_020e3778(joinLock);
                     } else {
-                        SendJoinLockCommand_ov017_021ced48(1, (unsigned char)var3);
+                        SendJoinLockCommand_ov017_021ced48(1, (unsigned char)i);
                     }
                 }
             }
-            arg0[1] |= arg0[0];
-            arg0[0] = 0;
+            joinLock[1] |= joinLock[0];
+            joinLock[0] = 0;
         }
-        for (var3 = 1; var3 < 4; var3++) {
-            if (!var0->GetGameObjectByIndex(var3) || IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)var2, var3)) {
-                arg0[0] &= ~(1 << var3);
-                arg0[1] &= ~(1 << var3);
+        for (i = 1; i < 4; i++) {
+            if (!gameState->GetGameObjectByIndex(i) || IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)wireless, i)) {
+                joinLock[0] &= ~(1 << i);
+                joinLock[1] &= ~(1 << i);
             }
         }
     } else {
-        if (IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)var2, 0)) {
-            arg0[2] = 1;
+        if (IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)wireless, 0)) {
+            joinLock[2] = 1;
         }
     }
 }

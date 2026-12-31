@@ -37,7 +37,7 @@ extern "C" void ParseNPCPlacementFile_0206da80(void*, int, int, int, int, SafeAl
 extern "C" void RunZoneNPCScript_02064e2c(int, int, int, Struct_02013fb4*, int);
 extern "C" void AddGuestNPCData_02064e88(void*, void*, SafeAllocator*);
 extern "C" void CreateZoneNPCs_0203d028(void*, int, SafeAllocator*, unsigned char*);
-extern "C" void func_0203e2c4(void*, unsigned short);
+extern "C" void RestoreNPCStates_0203e2c4(void*, unsigned short);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" Struct_ov017_021a2c14_2* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3i*);
@@ -118,7 +118,7 @@ extern "C" ARM int LoadZoneNPCs_ov017_021a2c14(GameResources* gameResources, Zon
     narc.Destroy();
     BackgroundLoader::RemoveLockGlobal();
     CreateZoneNPCs_0203d028(npcManager, 0, allocator, textureArena);
-    func_0203e2c4(npcManager, zoneId);
+    RestoreNPCStates_0203e2c4(npcManager, zoneId);
     void* zone = GetZone3D_02012fe4();
     for (int i = 0; i < 32; ++i) {
         Struct_ov017_021a2c14_2* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, i);

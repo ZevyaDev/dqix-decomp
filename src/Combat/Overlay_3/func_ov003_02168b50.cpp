@@ -59,7 +59,7 @@ struct Struct_ov003_02168b50_4 {
 
 extern "C" struct Struct_ov003_02168b50* GetMessageWindow_020421a0();
 extern "C" struct Struct_ov003_02168b50_2* GetFacilityTags_0206f504();
-extern "C" int func_02041fe8(char* arg0, int arg1);
+extern "C" int AppendTalkTag_02041fe8(char* buffer, int talkText);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
@@ -70,7 +70,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index,
 extern "C" void StartMessage_0204500c(void*, char*, int);
 #endif
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void OpenBankGoldWindow_ov003_0216982c(struct Struct_ov003_02168b50_4* bank);
 extern "C" void func_ov003_0216997c(struct Struct_ov003_02168b50_4* arg0);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateBankGreeting_ov003_02168b50(struct Struct_ov003_02168b
         memset(bank->pTextBuffer_7c_, 0, Enum_ov003_02168b50_2400);
         struct Struct_ov003_02168b50_2* facilityTags = GetFacilityTags_0206f504();
         if (facilityTags->talkText_10_[0] != 0) {
-            func_02041fe8(bank->pTextBuffer_7c_, (int)facilityTags->talkText_10_);
+            AppendTalkTag_02041fe8(bank->pTextBuffer_7c_, (int)facilityTags->talkText_10_);
         }
         AppendText_02042058(bank->pTextBuffer_7c_, (const char*)((int)((StringList*)(stringList))->GetString(0x3e8)));
         GameState* gameState = GameState::GetInstance();

@@ -218,9 +218,9 @@ Struct_ov023_021f1868_2* FindSkillEntry_0209a594(void* table, int skillEntryId);
 void ClearMessageParams_02046380(Struct_ov023_021f1868_3* window);
 void ExpandInflectionTags_020e4864(void* text, char* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 #if defined(jpn)
-void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int arg2);
+void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int isDrawnOnBG);
 #else
-void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int arg2, int arg3);
+void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 int IsMessageDismissed_ov023_021f4fc8();
 int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount);

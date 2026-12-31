@@ -26,7 +26,7 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 // USA: BuildPartyMemberWeaponListText_ov000_02177d04
-extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI, char* buffer) {
+extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI, char* textBuffer) {
     GameState* gameState = GameState::GetInstance();
     unsigned char memberCount = *((unsigned char*)GetParty_02010828(gameState) + 0xf7c);
     const char* separatorText = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0));
@@ -37,9 +37,9 @@ extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI
 #endif
 
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(buffer, cursorIndex);
+    AppendCursorTag_02041ea4(textBuffer, cursorIndex);
 
     for (unsigned char i = 0; i < memberCount; i++) {
         signed char memberIndex = *(signed char*)(battleUI + 0x70 + i);
@@ -51,23 +51,23 @@ extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI
         if (partyMember == 0) {
             continue;
         }
-        AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
-        AppendMenuEntry_02041b70(buffer, i, partyMember->baseStats_->unk);
-        AppendXPositionTag_02041a28(buffer, 0x46);
-        AppendHPColorTag_02041dd0(buffer, 0);
+        AppendHPColorTag_02041dd0(textBuffer, GetHPLevel_ov000_02170c7c(panel));
+        AppendMenuEntry_02041b70(textBuffer, i, partyMember->baseStats_->unk);
+        AppendXPositionTag_02041a28(textBuffer, 0x46);
+        AppendHPColorTag_02041dd0(textBuffer, 0);
         Struct_ov000_02177d04* weaponItemData = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)partyMember);
         if (weaponItemData != 0) {
 #if defined(jpn)
-            AppendText_02042058(buffer, weaponItemData->pName_4_);
+            AppendText_02042058(textBuffer, weaponItemData->pName_4_);
 #else
             char capitalizedName[0x100];
             __clear(capitalizedName, 0x100);
             CopyCapitalizedText_0206819c(weaponItemData->pName_4_, capitalizedName, 0);
-            AppendText_02042058(buffer, capitalizedName);
+            AppendText_02042058(textBuffer, capitalizedName);
 #endif
         }
         if (i != memberCount - 1) {
-            AppendText_02042058(buffer, separatorText);
+            AppendText_02042058(textBuffer, separatorText);
         }
     }
 }

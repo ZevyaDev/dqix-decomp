@@ -156,7 +156,7 @@ extern "C" void StartMessage_0204500c(Struct_ov023_021eefd0_9*, const char*, int
 
 extern "C" Struct_ov023_021eefd0_9* GetMessageWindow_020421a0();
 extern "C" void ClearMonsterTable_0206efc4(void* monsterTable);
-extern "C" void func_0206f200(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void LoadMonsterTableById_0206f200(int monsterTable, int allocator, int fileData, int fileSize, int monsterId);
 extern "C" void* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
@@ -176,7 +176,7 @@ void __clear(void* arg0, unsigned long arg1);
 Struct_ov023_021eefd0_3* func_ov017_021b8478(void* arg0);
 Struct_ov023_021eefd0_8 GetMonsterNoun_ov023_021ed804(Struct_ov023_021eefd0_8 monsterNoun, void* noun);
 #if !defined(jpn)
-void StartMessage_0204500c(Struct_ov023_021eefd0_9* window, const char* text, int arg2, int arg3);
+void StartMessage_0204500c(Struct_ov023_021eefd0_9* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 void* func_0202ae18();
 int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -211,7 +211,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
                     battleScene->workAllocator_30_.Reset();
                     monsterTable = _ZZ21inline_ov023_021f4c04vE1s->monsterTable_10c_;
                     ClearMonsterTable_0206efc4(monsterTable);
-                    func_0206f200((int)monsterTable, (int)&battleScene->workAllocator_30_, (int)loadedFile, fileSize, (short)battleScene->resultMonsterId_58ca_);
+                    LoadMonsterTableById_0206f200((int)monsterTable, (int)&battleScene->workAllocator_30_, (int)loadedFile, fileSize, (short)battleScene->resultMonsterId_58ca_);
                 }
                 backgroundLoader->RemoveTask(_ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_);
                 _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = -1;

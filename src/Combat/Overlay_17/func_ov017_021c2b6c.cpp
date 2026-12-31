@@ -17,7 +17,7 @@ struct TextureVRAMArea_02015ef4_5;
 
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
-extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize, TextureVRAMArea_02015ef4_5* textureVRAMArea);
+extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize, TextureVRAMArea_02015ef4_5* textureArena);
 extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(AllocatorTypeB_02114e20*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void PlayEffect_02057fb4(void*, int, void*);
@@ -50,7 +50,7 @@ struct Struct_ov017_021c2b6c_2 {
 struct Struct_ov017_021c2b6c {
     unsigned char unknown_0_[8];
     SafeAllocator allocator_8_;
-    unsigned char textureVRAMArea_1c_[0x70];
+    unsigned char textureArena_1c_[0x70];
     unsigned char state_8c_;
     unsigned char loadStep_8d_;
     unsigned char unknown_8e_[2];
@@ -75,15 +75,15 @@ extern "C" ARM void PlaySafePassageEffect_ov017_021c2b6c(Struct_ov017_021c2b6c* 
         void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
         task->allocator_8_.CreateTypeA(bufferStart, 0x8000);
         task->allocator_8_.Reset();
-        char* textureVRAMAreas = gameResources->unknown_2cc_;
-        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)(textureVRAMAreas + 0xc40)))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)task->textureVRAMArea_1c_));
+        char* textureArenas = gameResources->unknown_2cc_;
+        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)(textureArenas + 0xc40)))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)task->textureArena_1c_));
         fileSize = 0;
         void* fileData = LoadFileIntoNewAllocation(gSafePassageEffectPath_ov017_021d7f6c, &task->allocator_8_, &fileSize);
         if (fileData == 0) {
             task->state_8c_ = 3;
             return;
         }
-        AddEffectResource_02057e6c(effectManager, 0x11, &task->allocator_8_, (int)fileData, fileSize, (TextureVRAMArea_02015ef4_5*)task->textureVRAMArea_1c_);
+        AddEffectResource_02057e6c(effectManager, 0x11, &task->allocator_8_, (int)fileData, fileSize, (TextureVRAMArea_02015ef4_5*)task->textureArena_1c_);
         task->loadStep_8d_++;
     } else if (task->loadStep_8d_ == 1) {
         GameObject* caster = gameState->GetPartyMemberByIndex(task->casterIndex_95_);

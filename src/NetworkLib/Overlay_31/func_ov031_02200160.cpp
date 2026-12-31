@@ -276,8 +276,8 @@ extern "C" ARM void SetIPStackPeriodicFunction_ov031_02200524(int periodicFuncti
 	scavenger = (void (*)(void))periodicFunction;
 }
 
-// USA: func_ov031_02200534
-extern "C" ARM void func_ov031_02200534(void) {
+// USA: StopIPStackContexts_ov031_02200534
+extern "C" ARM void StopIPStackContexts_ov031_02200534(void) {
     RequestIPStackMaintenanceStop_ov031_022004d4();
     AwaitContextCompletion(&data_ov031_0224cb28);
     ShutdownContext(&data_ov031_0224cbe8);
@@ -490,9 +490,9 @@ extern "C" ARM void func_ov031_02200aa0(void* arg0, int arg1, void* arg2, void* 
 	MarkContextReadyAndSwitch(recv_waiter);
 }
 
-// USA: func_ov031_02200af8
-extern "C" ARM void* func_ov031_02200af8(unsigned int* arg0) {
-	int var0 = DisableIRQInterrupts();
+// USA: WaitForReceivedFrame_ov031_02200af8
+extern "C" ARM void* WaitForReceivedFrame_ov031_02200af8(unsigned int* outFrameLength) {
+	int priorState = DisableIRQInterrupts();
 	if (recv_tail == recv_head) {
 		do {
 			recv_waiter = gContextScheduler_02111304.activeContext;
@@ -500,33 +500,33 @@ extern "C" ARM void* func_ov031_02200af8(unsigned int* arg0) {
 			recv_waiter = 0;
 		} while (recv_tail == recv_head);
 	}
-	SetIRQInterruptState(var0);
+	SetIRQInterruptState(priorState);
 
-	unsigned char* var1 = lan_buf;
-	unsigned int var2;
+	unsigned char* frameBuffer = lan_buf;
+	unsigned int entryLength;
 	do {
 		if (lan_buflen - recv_tail < 2) {
 			recv_tail = 0;
 		}
-		var2 = *(unsigned short*)(var1 + recv_tail);
-		if (var2 == 0) {
+		entryLength = *(unsigned short*)(frameBuffer + recv_tail);
+		if (entryLength == 0) {
 			recv_tail = 0;
 		}
-	} while (var2 == 0);
+	} while (entryLength == 0);
 
-	*arg0 = var2 - 2;
+	*outFrameLength = entryLength - 2;
 	return lan_buf + recv_tail + 2;
 }
 
-// USA: func_ov031_02200bb8
-extern "C" ARM void func_ov031_02200bb8(void) {
-	int var0 = DisableIRQInterrupts();
+// USA: RemoveReceivedFrame_ov031_02200bb8
+extern "C" ARM void RemoveReceivedFrame_ov031_02200bb8(void) {
+	int priorState = DisableIRQInterrupts();
 	recv_tail = recv_tail +
 		*(unsigned short*)(lan_buf + recv_tail);
 	if (recv_tail >= lan_buflen) {
 		recv_tail = 0;
 	}
-	SetIRQInterruptState(var0);
+	SetIRQInterruptState(priorState);
 }
 
 struct Struct_ov031_02200bfc { unsigned int ipAddress_0_; unsigned char unknown_4_[6]; unsigned short unknown_a_; };
@@ -1129,15 +1129,15 @@ extern "C" ARM void ProcessEchoMessage_ov031_02201bb4(Struct_ov031_02201bb4* ipH
 }
 
 struct Struct_ov031_02201c84 {
-	int unknown_0_;
+	int pContext_0_;
 	unsigned char unknown_4_[0x8 - 4];
-	unsigned char unknown_8_;
+	unsigned char state_8_;
 	unsigned char unknown_9_;
 	unsigned short localPort_a_;
 	unsigned char unknown_c_[0x18 - 0xc];
-	unsigned short unknown_18_;
+	unsigned short remotePort_18_;
 	unsigned char unknown_1a_[0x1c - 0x1a];
-	int unknown_1c_;
+	int remoteIPAddress_1c_;
 };
 
 struct Struct_ov031_02201c84_2 {
@@ -1150,40 +1150,40 @@ struct Struct_ov031_02201c84_2 {
 struct Struct_01ff8300 { unsigned char unknown_0_[0x8]; void* unknown_8_; };
 
 struct Struct_ov031_02201c84_3 { unsigned char unknown_0_[0xc]; unsigned short sourceIPAddressHigh_c_; unsigned short sourceIPAddressLow_e_; };
-struct Struct_ov031_02201c84_4 { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov031_02201c84_4 { unsigned short sourcePort_0_; unsigned short destinationPort_2_; };
 
-// USA: func_ov031_02201c84
-extern "C" ARM void* func_ov031_02201c84(Struct_ov031_02201c84_3* arg0, Struct_ov031_02201c84_4* arg1) {
-	Struct_ov031_02201c84* var0;
-	Struct_ov031_02201c84_2* var1 = (Struct_ov031_02201c84_2*)gContextScheduler_02111304.firstContext;
-	if (var1) {
+// USA: FindConnectionAwaitingConnectRequest_ov031_02201c84
+extern "C" ARM void* FindConnectionAwaitingConnectRequest_ov031_02201c84(Struct_ov031_02201c84_3* ipHeader, Struct_ov031_02201c84_4* tcpHeader) {
+	Struct_ov031_02201c84* connection;
+	Struct_ov031_02201c84_2* context = (Struct_ov031_02201c84_2*)gContextScheduler_02111304.firstContext;
+	if (context) {
 	do {
-		var0 = var1->pConnection_a4_;
-		if (var0 && var0->unknown_0_ != 0) {
-			if (var0->unknown_8_ == 1) {
-				unsigned short var2 = arg1->unknown_2_;
-				unsigned short var3 = (unsigned short)((var2 >> 8) | (var2 << 8));
-				if (var0->localPort_a_ == var3) {
-					if (var0->unknown_18_ != 0) {
-						unsigned short var4 = arg1->unknown_0_;
-						unsigned short var5 = (unsigned short)((var4 >> 8) | (var4 << 8));
-						if (var0->unknown_18_ != var5) goto next;
+		connection = context->pConnection_a4_;
+		if (connection && connection->pContext_0_ != 0) {
+			if (connection->state_8_ == 1) {
+				unsigned short bigEndianDestinationPort = tcpHeader->destinationPort_2_;
+				unsigned short destinationPort = (unsigned short)((bigEndianDestinationPort >> 8) | (bigEndianDestinationPort << 8));
+				if (connection->localPort_a_ == destinationPort) {
+					if (connection->remotePort_18_ != 0) {
+						unsigned short bigEndianSourcePort = tcpHeader->sourcePort_0_;
+						unsigned short sourcePort = (unsigned short)((bigEndianSourcePort >> 8) | (bigEndianSourcePort << 8));
+						if (connection->remotePort_18_ != sourcePort) goto next;
 					}
-					if (var0->unknown_1c_ != 0) {
-						unsigned short var6 = arg0->sourceIPAddressLow_e_;
-						unsigned short var7 = arg0->sourceIPAddressHigh_c_;
-						unsigned short var8 = (unsigned short)((var7 >> 8) | (var7 << 8));
-						unsigned short var9 = (unsigned short)((var6 >> 8) | (var6 << 8));
-						unsigned int var10 = ((unsigned int)var8 << 0x10) | var9;
-						if (var0->unknown_1c_ != (int)var10) goto next;
+					if (connection->remoteIPAddress_1c_ != 0) {
+						unsigned short sourceAddressLow = ipHeader->sourceIPAddressLow_e_;
+						unsigned short sourceAddressHigh = ipHeader->sourceIPAddressHigh_c_;
+						unsigned short swappedAddressHigh = (unsigned short)((sourceAddressHigh >> 8) | (sourceAddressHigh << 8));
+						unsigned short swappedAddressLow = (unsigned short)((sourceAddressLow >> 8) | (sourceAddressLow << 8));
+						unsigned int sourceIPAddress = ((unsigned int)swappedAddressHigh << 0x10) | swappedAddressLow;
+						if (connection->remoteIPAddress_1c_ != (int)sourceIPAddress) goto next;
 					}
-					return var0;
+					return connection;
 				}
 			}
 		}
 	next:
-		var1 = var1->pNext_68_;
-	} while (var1);
+		context = context->pNext_68_;
+	} while (context);
 	}
 	return NULL;
 }
@@ -1404,13 +1404,13 @@ extern "C" ARM void func_ov031_0220225c(Struct_ov031_0220225c* arg0, void* arg1,
 	if (AnswerConnectRequestOnKnownConnection_ov031_022021d4(arg0, arg1, arg2) != 0) {
 		return;
 	}
-	void* var10 = func_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
+	void* var10 = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
 	if (var10 != NULL) {
 		AnswerConnectRequest_ov031_022020e8((Struct_ov031_022020e8*)arg0, (Struct_ov031_022020e8_2*)arg1, (Struct_ov031_022020e8_3*)var10);
 		return;
 	}
 	CycleCurrentPriorityContexts();
-	var10 = func_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
+	var10 = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
 	if (var10 == NULL) {
 		return;
 	}

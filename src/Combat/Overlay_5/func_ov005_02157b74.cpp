@@ -104,7 +104,7 @@ struct Struct_ov005_02157b74_3;
 extern "C" void SetPartyMemberModelReloadPending_ov005_021583fc(Struct_ov005_02157b74_3*, char);
 struct Struct_02052e2c;
 extern "C" Struct_ov005_02157b74_7* GetAppearance_02052e2c(Struct_02052e2c*);
-extern "C" int func_ov005_0215840c(Struct_ov005_02157b74_2* arg0, int arg1);
+extern "C" int UnequipOtherGenderItems_ov005_0215840c(Struct_ov005_02157b74_2* equipMenuUI, int memberIndex);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void AddEquipmentToBag_0207c378(char* bag, short itemId, int count, int category);
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
             GetAppearance_02052e2c((Struct_02052e2c*)var5)->armModelId_16_ = -1;
         }
         if (var7 == 0x4680) {
-            if (func_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
+            if (UnequipOtherGenderItems_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
                 if (arg0->messageCode_3dd1_ == 0xa && arg2 != 0) {
                     arg0->unknown_3dd2_ = 0xe;
                 } else {
@@ -272,7 +272,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
 
     if (var15 >= 0) {
         if (var17 == 0x4680) {
-            if (func_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
+            if (UnequipOtherGenderItems_ov005_0215840c(arg0, var5->unknown_4_) != 0) {
                 arg0->messageCode_3dd1_ = 0xe;
             }
         }

@@ -112,7 +112,7 @@ struct Struct_ov017_021b0bc0_3 {
     char spots_4_[0x190];
     char dqvcBlock_194_[0x110];
     char zoneIdAndPositions_2a4_[0x20];
-    int unknown_2c4_;
+    int sharedRandomNumber_2c4_;
     int guestTotal_2c8_;
     int suiteGuestBits_2cc_;
     unsigned short occupiedSlotCount_2d0_;
@@ -223,7 +223,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         memcpy((char*)gameState + 0x5e6c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
 #endif
         memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)gameState, 0), worldState->zoneIdAndPositions_2a4_, sizeof(worldState->zoneIdAndPositions_2a4_));
-        SetSharedRandomNumber_0201206c(gameState, worldState->unknown_2c4_);
+        SetSharedRandomNumber_0201206c(gameState, worldState->sharedRandomNumber_2c4_);
 #if defined(jpn)
         inline_ov017_021b0bc0_2(var9, worldState->guestTotal_2c8_);
         inline_ov017_021b0bc0_5(var9, worldState->suiteGuestBits_2cc_);

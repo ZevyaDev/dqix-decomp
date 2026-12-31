@@ -4,7 +4,7 @@
 #if defined(jpn)
 #define func_02053c6c func_02054fe4
 #endif
-struct Struct_020793c0_4 { unsigned int unknown_0_; };
+struct Struct_020793c0_4 { unsigned int statusFlags_0_; };
 struct Struct_020793c0 {
     Object3D unknown_0_;
     char unknown_ac_[0xc0-0xac];
@@ -14,7 +14,7 @@ struct Struct_020793c0 {
     char unknown_c4_[0x130-0xc4];
     Struct_020793c0_4* pStatus_130_;
 };
-struct Struct_020793c0_2 { char unknown_0_[0x56c]; unsigned char unknown_56c_; };
+struct Struct_020793c0_2 { char unknown_0_[0x56c]; unsigned char isHiddenFromMonsters_56c_; };
 extern "C" int GetFollowedObjectIndex_02039860(void*);
 extern "C" int GetPartyMemberMotion_020342ac(GameObject*);
 extern "C" Struct_020793c0_2* func_02053c6c(unsigned char*);
@@ -22,27 +22,27 @@ extern "C" int IsPlayerLoadingZone_02034340(void*);
 struct Struct_020793c0_3 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" Struct_020793c0_3 func_02034104(GameObject*);
 extern "C" int Vector3fix_Distance(const Vector3fix*, const Vector3fix*);
-// USA: func_020793c0
-extern "C" ARM short func_020793c0(Object3D* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    for (int var1 = 0; var1 < 4; ++var1) {
-        GameObject* var2 = var0->GetPartyMemberByIndex(var1);
-        if (!var2) {
-            if (var1 == 0) return -1;
+// USA: FindPartyMemberInRange_020793c0
+extern "C" ARM short FindPartyMemberInRange_020793c0(Object3D* monster, int maxDistance) {
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; ++i) {
+        GameObject* member = gameState->GetPartyMemberByIndex(i);
+        if (!member) {
+            if (i == 0) return -1;
             continue;
         }
-        if (GetFollowedObjectIndex_02039860(var2) != -1) continue;
-        if (!GetPartyMemberMotion_020342ac(var2)) continue;
-        if (arg0->GetField06() != var2->obj3D_.GetField06()) continue;
-        Struct_020793c0* var3 = (Struct_020793c0*)var2;
-        if (var3->animationIndex_c0_ == 6) continue;
-        if (var2->obj3D_.GetField06() != arg0->GetField06()) continue;
-        if (func_02053c6c((unsigned char*)var2)->unknown_56c_ != 0) continue;
-        if (var3->pStatus_130_->unknown_0_ & 1) continue;
-        if ((int)var3->battleCooldown_c3_ > 0) continue;
-        if (IsPlayerLoadingZone_02034340(var2)) continue;
-        Struct_020793c0_3 var4 = func_02034104(var2);
-        if (Vector3fix_Distance((Vector3fix*)&var4, &arg0->position_) < arg1) return (short)var1;
+        if (GetFollowedObjectIndex_02039860(member) != -1) continue;
+        if (!GetPartyMemberMotion_020342ac(member)) continue;
+        if (monster->GetField06() != member->obj3D_.GetField06()) continue;
+        Struct_020793c0* fieldMember = (Struct_020793c0*)member;
+        if (fieldMember->animationIndex_c0_ == 6) continue;
+        if (member->obj3D_.GetField06() != monster->GetField06()) continue;
+        if (func_02053c6c((unsigned char*)member)->isHiddenFromMonsters_56c_ != 0) continue;
+        if (fieldMember->pStatus_130_->statusFlags_0_ & 1) continue;
+        if ((int)fieldMember->battleCooldown_c3_ > 0) continue;
+        if (IsPlayerLoadingZone_02034340(member)) continue;
+        Struct_020793c0_3 memberPosition = func_02034104(member);
+        if (Vector3fix_Distance((Vector3fix*)&memberPosition, &monster->position_) < maxDistance) return (short)i;
     }
     return -1;
 }

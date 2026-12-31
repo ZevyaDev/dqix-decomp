@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_0200aa60
-extern "C" ARM int func_0200aa60(int arg0, ...) {
-    int var0 = *((int*)&arg0 + 1);
-    return var0 & 0x80000000;
+// USA: GetDoubleSignBit_0200aa60
+extern "C" ARM int GetDoubleSignBit_0200aa60(int value, ...) {
+    int highWord = *((int*)&value + 1);
+    return highWord & 0x80000000;
 }

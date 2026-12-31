@@ -68,7 +68,7 @@ extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, u
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_02017d7c(void* arg0);
+extern "C" void ClearBMDJEntryVisibilityRestoreRequest_02017d7c(void* zone);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -165,7 +165,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
         zoneEntry[0xc] = 0;
     }
 
-    func_02017d7c(zone);
+    ClearBMDJEntryVisibilityRestoreRequest_02017d7c(zone);
     ((unsigned char*)zoneEntry)[0x6e] |= 0x20;
     for (int i = 0; i < *(unsigned char*)(party + 0xf7c); i++) {
         GameObject* member = gameState->GetPartyMemberByIndex(*(unsigned char*)(party + i + 0xf78));

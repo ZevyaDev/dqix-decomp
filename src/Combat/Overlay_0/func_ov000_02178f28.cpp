@@ -18,23 +18,23 @@ struct Struct_ov000_02178f28 {
 };
 
 // USA: BuildSpellListText_ov000_02178f28
-extern "C" ARM void BuildSpellListText_ov000_02178f28(char* battleUI, struct Struct_ov000_02178f28* panel, char* buffer) {
-    if (panel != NULL && buffer != NULL) {
+extern "C" ARM void BuildSpellListText_ov000_02178f28(char* battleUI, struct Struct_ov000_02178f28* panel, char* textBuffer) {
+    if (panel != NULL && textBuffer != NULL) {
         int pageStartIndex, pageEndIndex;
         GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)(battleUI + 0x1dc), &pageStartIndex, &pageEndIndex);
         signed char pageStart = pageStartIndex;
         signed char pageEnd = pageEndIndex;
         signed char spellIndex = panel->spellIndex_20_;
         if (HasCursorFrame_ov000_0217542c(battleUI)) {
-            AppendFrameTag_02041c08(buffer, spellIndex - pageStart, 8, 5, 5, 5);
+            AppendFrameTag_02041c08(textBuffer, spellIndex - pageStart, 8, 5, 5, 5);
         }
-        AppendCursorTag_02041ea4(buffer, spellIndex - pageStart);
+        AppendCursorTag_02041ea4(textBuffer, spellIndex - pageStart);
         for (signed char i = pageStart; i < pageEnd; i++) {
             const char** spell = (const char**)GetPanelSpell_ov000_02171674(panel, i);
             if (spell == NULL) continue;
-            AppendMenuEntry_02041b70(buffer, i - pageStart, *spell);
+            AppendMenuEntry_02041b70(textBuffer, i - pageStart, *spell);
             if (i == pageEnd - 1) continue;
-            AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
         }
     }
 }

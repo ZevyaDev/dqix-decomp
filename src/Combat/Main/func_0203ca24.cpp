@@ -28,75 +28,75 @@ struct Struct_0203ca24_3 {
     char unknown_8_[0x5c - 0x8];
     int flags_5c_;
     char unknown_60_[0x94 - 0x60];
-    unsigned char unknown_94_;
+    unsigned char returnFramesLeft_94_;
     char unknown_95_[0x98 - 0x95];
     int talkerPositionX_98_;
 };
 
-// USA: func_0203ca24
-extern "C" ARM void func_0203ca24(struct Struct_0203ca24_3* arg0, void* arg1) {
-    char var0[20];
-    int var1;
-    int var2;
-    signed char var3;
+// USA: UpdateNPCSpriteTalkAnimation_0203ca24
+extern "C" ARM void UpdateNPCSpriteTalkAnimation_0203ca24(struct Struct_0203ca24_3* sprite, void* camera) {
+    char animationName[20];
+    int cameraYaw;
+    int sideYawLimit;
+    signed char previousDirection;
 
-    DisableCameraTurning_020a27b8((unsigned char*)arg1);
-    var1 = GetCameraYaw_0202e7f0(arg1);
-    var2 = _ffix(_fsub(25736.0f, _fflt(1608)));
-    memset(var0, 0, 19);
+    DisableCameraTurning_020a27b8((unsigned char*)camera);
+    cameraYaw = GetCameraYaw_0202e7f0(camera);
+    sideYawLimit = _ffix(_fsub(25736.0f, _fflt(1608)));
+    memset(animationName, 0, 19);
 
-    var3 = data_020efc18;
-    if (var3 > Enum_0203ca24_m1) {
-        if (var3 == 0) {
+    previousDirection = data_020efc18;
+    if (previousDirection > Enum_0203ca24_m1) {
+        if (previousDirection == 0) {
             goto pathB;
         }
     }
-    if (var1 >= 1608) {
-        if (var2 > var1) {
+    if (cameraYaw >= 1608) {
+        if (sideYawLimit > cameraYaw) {
             goto pathC;
         }
     }
 
 pathB:
-    if (arg0->talkerPositionX_98_ > arg0->positionX_4_) {
-        memcpy(var0, gTalkDownRightAnimationName_020efd54, 11);
+    if (sprite->talkerPositionX_98_ > sprite->positionX_4_) {
+        memcpy(animationName, gTalkDownRightAnimationName_020efd54, 11);
     } else {
-        memcpy(var0, gTalkDownLeftAnimationName_020efd60, 11);
+        memcpy(animationName, gTalkDownLeftAnimationName_020efd60, 11);
     }
     data_020efc18 = 0;
     goto tail;
 
 pathC:
-    if (var3 > Enum_0203ca24_m1) {
-        if (var3 == 1) {
+    if (previousDirection > Enum_0203ca24_m1) {
+        if (previousDirection == 1) {
             goto path1;
         }
     }
-    if (var1 >= 12868) {
+    if (cameraYaw >= 12868) {
         goto path2;
     }
 
 path1:
-    memcpy(var0, gTalkLeftDownAnimationName_020efd6c, 11);
+    memcpy(animationName, gTalkLeftDownAnimationName_020efd6c, 11);
     data_020efc18 = 1;
     goto tail;
 
 path2:
-    memcpy(var0, gTalkRightDownAnimationName_020efd78, 11);
+    memcpy(animationName, gTalkRightDownAnimationName_020efd78, 11);
     data_020efc18 = 2;
 
 tail:
-    if (arg0->flags_5c_ & 0x20) {
-        memcpy((char*)var0 + 11, gReturnAnimationSuffix_020efd84, 7);
-        var0[19] = 0;
-        arg0->unknown_94_--;
-        if (arg0->unknown_94_ == 0) {
-            SetNPCSpriteTalkAnimation_0203cedc((struct Struct_0203ca24*)arg0, 0, 0);
-            arg0->unknown_94_ = 0xf;
-            EnableCameraTurning_020a27ac(arg1);
+    if (sprite->flags_5c_ & 0x20) {
+        memcpy((char*)animationName + 11, gReturnAnimationSuffix_020efd84, 7);
+        animationName[19] = 0;
+        sprite->returnFramesLeft_94_--;
+        if (sprite->returnFramesLeft_94_ == 0) {
+            SetNPCSpriteTalkAnimation_0203cedc((struct Struct_0203ca24*)sprite, 0, 0);
+            sprite->returnFramesLeft_94_ = 0xf;
+            EnableCameraTurning_020a27ac(camera);
             data_020efc18 = -1;
         }
     }
 
-    SetNPCSpriteAnimationByName_0203f1e4((struct Struct_0203ca24_2*)arg0, var0);
+    SetNPCSpriteAnimationByName_0203f1e4((struct Struct_0203ca24_2*)sprite, animationName);
 }

@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-struct Struct_020e7918 { unsigned char unknown_0_, unknown_1_; };
+struct Struct_020e7918 { unsigned char animationNameIndex_0_, isMirrored_1_; };
 struct Struct_0203cbd8 {
-    char unknown_0_[0x50]; int unknown_50_, unknown_54_, unknown_58_, unknown_5c_, angle_60_;
+    char unknown_0_[0x50]; int flags_50_, unknown_54_, unknown_58_, flags_5c_, angle_60_;
     char unknown_64_[0x90 - 0x64]; int angleOffset_90_;
-    unsigned char unknown_94_, unknown_95_;
+    unsigned char unknown_94_, isGuestSprite_95_;
 };
 struct Struct_0203ca24_2;
 extern "C" int GetCameraYaw_0202e7f0(void*);
@@ -18,27 +18,27 @@ static inline Struct_020e7918* inline_0203cbd8_2(Struct_020e7918* arg0, int arg1
     return &arg0[arg1];
 }
 
-// USA: func_0203cbd8
-extern "C" ARM void func_0203cbd8(Struct_0203cbd8* arg0, void* arg1) {
-    int var0 = arg0->angle_60_ - GetCameraYaw_0202e7f0(arg1);
-    int var1 = arg0->unknown_50_ & 8;
-    if (var1) var0 += arg0->angleOffset_90_;
-    while (var0 < 0) var0 += 0x6488;
-    while (var0 >= 0x6488) var0 -= 0x6488;
-    Struct_020e7918* var2;
-    if (arg0->unknown_95_) {
-        var2 = inline_0203cbd8(data_020e7920, (fix32_Divide((var0 + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
-    } else if (!var1) {
-        if ((arg0->unknown_5c_ & 1) || (arg0->unknown_5c_ & 8)) {
-            var2 = inline_0203cbd8(gNPCFourDirectionWalkAnimations_020e7918, (fix32_Divide((var0 + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
+// USA: UpdateNPCSpriteDirectionAnimation_0203cbd8
+extern "C" ARM void UpdateNPCSpriteDirectionAnimation_0203cbd8(Struct_0203cbd8* sprite, void* camera) {
+    int relativeAngle = sprite->angle_60_ - GetCameraYaw_0202e7f0(camera);
+    int sleepFlag = sprite->flags_50_ & 8;
+    if (sleepFlag) relativeAngle += sprite->angleOffset_90_;
+    while (relativeAngle < 0) relativeAngle += 0x6488;
+    while (relativeAngle >= 0x6488) relativeAngle -= 0x6488;
+    Struct_020e7918* directionAnimation;
+    if (sprite->isGuestSprite_95_) {
+        directionAnimation = inline_0203cbd8(data_020e7920, (fix32_Divide((relativeAngle + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
+    } else if (!sleepFlag) {
+        if ((sprite->flags_5c_ & 1) || (sprite->flags_5c_ & 8)) {
+            directionAnimation = inline_0203cbd8(gNPCFourDirectionWalkAnimations_020e7918, (fix32_Divide((relativeAngle + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
         } else {
-            var2 = inline_0203cbd8(gNPCEightDirectionAnimations_020e7938, (fix32_Divide((var0 + 0x6488) * 8 + 0x3244, 0x6488) >> 12) & 7);
+            directionAnimation = inline_0203cbd8(gNPCEightDirectionAnimations_020e7938, (fix32_Divide((relativeAngle + 0x6488) * 8 + 0x3244, 0x6488) >> 12) & 7);
         }
     } else {
-        var2 = inline_0203cbd8_2(data_020e7928, (fix32_Divide((var0 + 0x6488) * 8 + 0x3244, 0x6488) >> 12) & 7, arg0, -var0);
+        directionAnimation = inline_0203cbd8_2(data_020e7928, (fix32_Divide((relativeAngle + 0x6488) * 8 + 0x3244, 0x6488) >> 12) & 7, sprite, -relativeAngle);
     }
-    if (!var2) return;
-    if (var2->unknown_1_) arg0->unknown_50_ |= 2;
-    else arg0->unknown_50_ &= ~2;
-    SetNPCSpriteAnimationByName_0203f1e4((Struct_0203ca24_2*)arg0, data_020efd00[var2->unknown_0_]);
+    if (!directionAnimation) return;
+    if (directionAnimation->isMirrored_1_) sprite->flags_50_ |= 2;
+    else sprite->flags_50_ &= ~2;
+    SetNPCSpriteAnimationByName_0203f1e4((Struct_0203ca24_2*)sprite, data_020efd00[directionAnimation->animationNameIndex_0_]);
 }

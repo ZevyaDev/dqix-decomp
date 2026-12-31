@@ -30,9 +30,9 @@ struct Struct_0206c82c {
     unsigned char unknown_0_[0x1f];
     unsigned char movementType_1f_;
     unsigned char unknown_20_[0x22 - 0x20];
-    unsigned char otherWaypointCount_22_;
+    unsigned char lastNodeIndex_22_;
     unsigned char unknown_23_[0x34 - 0x23];
-    struct Struct_0206c82c_2* pFirstWaypoint_34_;
+    struct Struct_0206c82c_2* pFirstNode_34_;
     unsigned char unknown_38_[0x44 - 0x38];
     unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
@@ -68,7 +68,7 @@ extern "C" ARM int func_0206c82c(void* arg0, int arg1) {
     var0->movementType_1f_ = 9;
     var1 = (arg1 - 1) / 3;
     var2 = 0;
-    var0->otherWaypointCount_22_ = (unsigned char)(var1 - 1);
+    var0->lastNodeIndex_22_ = (unsigned char)(var1 - 1);
     for (var3 = 0; var3 < var1; var3++) {
         var4 = (struct Struct_0206c82c_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x14);
         if (var4 == 0) {
@@ -77,13 +77,13 @@ extern "C" ARM int func_0206c82c(void* arg0, int arg1) {
         arg0 = (void*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var4->unknown_0_);
         var4->unknown_c_ = 0;
         if (var2 == 0) {
-            var0->pFirstWaypoint_34_ = var4;
+            var0->pFirstNode_34_ = var4;
         } else {
             var2->unknown_10_ = var4;
         }
         var2 = var4;
     }
-    var2->unknown_10_ = var0->pFirstWaypoint_34_;
+    var2->unknown_10_ = var0->pFirstNode_34_;
     var2->unknown_c_ = 1;
     return 1;
 }

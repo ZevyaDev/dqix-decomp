@@ -26,10 +26,10 @@ struct Struct_ov003_021672e4 {
     int loadTaskId_64_;
     int scrollX_68_;
     int scrollY_6c_;
-    int drawMethodIndex_70_;
+    int page_70_;
     unsigned char loadState_74_;
     unsigned char loadStep_75_;
-    unsigned char pattyMemberId_76_;
+    unsigned char memberIndex_76_;
 };
 
 // USA: InitMemberInfoPanel_ov003_021672e4
@@ -47,8 +47,8 @@ extern "C" ARM void InitMemberInfoPanel_ov003_021672e4(struct Struct_ov003_02167
     memberInfoPanel->savedSubScreenLayers_60_ = (*(volatile unsigned int*)0x4001000 & 0x1f00) >> 8;
     memberInfoPanel->loadTaskId_64_ = -1;
     memberInfoPanel->scrollX_68_ = memberInfoPanel->scrollY_6c_ = 0;
-    memberInfoPanel->drawMethodIndex_70_ = page;
+    memberInfoPanel->page_70_ = page;
     memberInfoPanel->loadState_74_ = 0;
     memberInfoPanel->loadStep_75_ = 0;
-    memberInfoPanel->pattyMemberId_76_ = (unsigned char)memberIndex;
+    memberInfoPanel->memberIndex_76_ = (unsigned char)memberIndex;
 }

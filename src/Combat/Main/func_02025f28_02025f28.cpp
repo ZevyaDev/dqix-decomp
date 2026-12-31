@@ -24,7 +24,7 @@ extern "C" void DrawMetatileAt_0202756c(void* subScreenDisplay, int positionX, i
         unsigned char destinationObjIndex, unsigned char priority, unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
-extern "C" void func_0202630c(void* arg0, int* arg1, int arg2);
+extern "C" void ClampWorldMapPosition_0202630c(void* subScreenDisplay, int* mapPosition, int margin);
 
 extern "C" int abs(int arg0);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
@@ -108,7 +108,7 @@ extern "C" ARM void DrawWorldMap_02025f28(unsigned char* subScreenDisplay) {
         struct Struct_ov026_021de6dc shipMapPosition = *(struct Struct_ov026_021de6dc*)((char*)zone + Enum_02025f28_10100);
         shipMapPosition.unknown_0_ += 0x80000;
         shipMapPosition.unknown_8_ += 0x60000;
-        func_0202630c(subScreenDisplay, (int*)&shipMapPosition, 0x7000);
+        ClampWorldMapPosition_0202630c(subScreenDisplay, (int*)&shipMapPosition, 0x7000);
         shipMapPosition.unknown_0_ -= 0x4000;
         shipMapPosition.unknown_8_ -= 0x4000;
         DrawMetatileAt_0202756c(subScreenDisplay, shipMapPosition.unknown_0_, shipMapPosition.unknown_8_, 0x19, 0x54, 0, 0xff, 0xff, 0x1000, 0x1000);
@@ -121,7 +121,7 @@ extern "C" ARM void DrawWorldMap_02025f28(unsigned char* subScreenDisplay) {
     int remainingBlendWeight = 0x10 - timerOrBlendWeight;
     ColorEffect_ConfigureAlphaBlend((unsigned int*)0x04001050, 0, 3, timerOrBlendWeight, remainingBlendWeight);
 
-    func_0202630c(subScreenDisplay, leaderMapPosition, 0x5000);
+    ClampWorldMapPosition_0202630c(subScreenDisplay, leaderMapPosition, 0x5000);
     leaderMapPosition[0] -= 0x4000;
     leaderMapPosition[2] -= 0x4000;
 

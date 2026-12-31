@@ -22,7 +22,7 @@ extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
 extern "C" void SetNoun_020e4b34(void *, const char *, void *, unsigned int, unsigned char, unsigned char, unsigned char,
                               unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void *window, void *text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void *window, void *text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void ResumeMessageTyping_020444bc(Struct_020444bc *messageWindow);
 extern "C" void ResetMessageWindow_02043204(char *window);
@@ -31,7 +31,7 @@ extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void *pattyMenu, int
 
 // USA: UpdatePattyMenuMessage_ov003_02160f4c
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void *window, void *text, int arg2);
+extern "C" void StartMessage_0204500c(void *window, void *text, int isDrawnOnBG);
 extern "C" ARM void UpdatePattyMenuMessage_ov003_02160f4c(unsigned char *pattyMenu) {
     unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
 

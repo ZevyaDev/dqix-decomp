@@ -9,9 +9,9 @@ extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4* node, Struct_0205
 
 struct Struct_020559cc {
     char unknown_0_[0x24];
-    unsigned char unknown_24_[3];
-    unsigned char unknown_27_[3];
-    unsigned char unknown_2a_[3];
+    unsigned char sizeScaleKeyCounts_24_[3];
+    unsigned char angleKeyCounts_27_[3];
+    unsigned char offsetKeyCounts_2a_[3];
 };
 
 struct Struct_020559cc_2 {
@@ -23,69 +23,69 @@ struct Struct_020559cc_2 {
     float sizeScaleSteps_64_[3];
     float angleSteps_70_[3];
     float offsetSteps_7c_[3];
-    unsigned short unknown_88_[3];
-    unsigned short unknown_8e_[3];
-    unsigned short unknown_94_[3];
+    unsigned short sizeScaleKeyIndices_88_[3];
+    unsigned short angleKeyIndices_8e_[3];
+    unsigned short offsetKeyIndices_94_[3];
 };
 
-// USA: func_020559cc
-extern "C" ARM void func_020559cc(struct Struct_020559cc_2* arg0) {
-    struct Struct_020559cc* var0 = (struct Struct_020559cc*)GetBeffEmitterTransformKeys_020550a8((struct Struct_020546c8*)arg0->pBeffResource_30_);
+// USA: AdvanceBeffEmitterTransformKeys_020559cc
+extern "C" ARM void AdvanceBeffEmitterTransformKeys_020559cc(struct Struct_020559cc_2* emitter) {
+    struct Struct_020559cc* emitterTransformKeys = (struct Struct_020559cc*)GetBeffEmitterTransformKeys_020550a8((struct Struct_020546c8*)emitter->pBeffResource_30_);
 
-    for (int var1 = 0; var1 < 3; var1++) {
-        unsigned char var2 = var0->unknown_24_[var1];
-        if (var2 <= 1) continue;
-        if (var2 <= arg0->unknown_88_[var1]) continue;
-        SignedAllocatorHeader* var3 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x8 + var1 * 12))->GetNthElement(arg0->unknown_88_[var1]);
-        if (var3 == NULL) continue;
-        if ((unsigned int)(**(int**)var3) >= (unsigned int)arg0->age_4_) continue;
-        arg0->unknown_88_[var1]++;
-        if (arg0->unknown_88_[var1] >= var0->unknown_24_[var1]) {
-            arg0->sizeScaleSteps_64_[var1] = 0;
+    for (int i = 0; i < 3; i++) {
+        unsigned char sizeScaleKeyCount = emitterTransformKeys->sizeScaleKeyCounts_24_[i];
+        if (sizeScaleKeyCount <= 1) continue;
+        if (sizeScaleKeyCount <= emitter->sizeScaleKeyIndices_88_[i]) continue;
+        SignedAllocatorHeader* sizeScaleNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x8 + i * 12))->GetNthElement(emitter->sizeScaleKeyIndices_88_[i]);
+        if (sizeScaleNode == NULL) continue;
+        if ((unsigned int)(**(int**)sizeScaleNode) >= (unsigned int)emitter->age_4_) continue;
+        emitter->sizeScaleKeyIndices_88_[i]++;
+        if (emitter->sizeScaleKeyIndices_88_[i] >= emitterTransformKeys->sizeScaleKeyCounts_24_[i]) {
+            emitter->sizeScaleSteps_64_[i] = 0;
             continue;
         }
-        SignedAllocatorHeader* var4 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x8 + var1 * 12))->GetNthElement(arg0->unknown_88_[var1]);
-        if (var4 == NULL) continue;
-        arg0->sizeScaleSteps_64_[var1] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var3, (Struct_020557a4*)var4);
+        SignedAllocatorHeader* nextSizeScaleNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x8 + i * 12))->GetNthElement(emitter->sizeScaleKeyIndices_88_[i]);
+        if (nextSizeScaleNode == NULL) continue;
+        emitter->sizeScaleSteps_64_[i] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)sizeScaleNode, (Struct_020557a4*)nextSizeScaleNode);
     }
 
-    for (int var5 = 0; var5 < 3; var5++) {
-        unsigned char var6 = var0->unknown_27_[var5];
-        if (var6 <= 1) continue;
-        if (var6 <= arg0->unknown_8e_[var5]) continue;
-        SignedAllocatorHeader* var7 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x2c + var5 * 12))->GetNthElement(arg0->unknown_8e_[var5]);
-        if (var7 == NULL) continue;
-        if ((unsigned int)(**(int**)var7) >= (unsigned int)arg0->age_4_) continue;
-        arg0->unknown_8e_[var5]++;
-        if (arg0->unknown_8e_[var5] >= var0->unknown_27_[var5]) {
-            arg0->angleSteps_70_[var5] = 0;
+    for (int i = 0; i < 3; i++) {
+        unsigned char angleKeyCount = emitterTransformKeys->angleKeyCounts_27_[i];
+        if (angleKeyCount <= 1) continue;
+        if (angleKeyCount <= emitter->angleKeyIndices_8e_[i]) continue;
+        SignedAllocatorHeader* angleNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x2c + i * 12))->GetNthElement(emitter->angleKeyIndices_8e_[i]);
+        if (angleNode == NULL) continue;
+        if ((unsigned int)(**(int**)angleNode) >= (unsigned int)emitter->age_4_) continue;
+        emitter->angleKeyIndices_8e_[i]++;
+        if (emitter->angleKeyIndices_8e_[i] >= emitterTransformKeys->angleKeyCounts_27_[i]) {
+            emitter->angleSteps_70_[i] = 0;
             continue;
         }
-        SignedAllocatorHeader* var8 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x2c + var5 * 12))->GetNthElement(arg0->unknown_8e_[var5]);
-        if (var8 == NULL) continue;
-        arg0->angleSteps_70_[var5] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var7, (Struct_020557a4*)var8);
+        SignedAllocatorHeader* nextAngleNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x2c + i * 12))->GetNthElement(emitter->angleKeyIndices_8e_[i]);
+        if (nextAngleNode == NULL) continue;
+        emitter->angleSteps_70_[i] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)angleNode, (Struct_020557a4*)nextAngleNode);
     }
 
-    for (int var9 = 0; var9 < 3; var9++) {
-        unsigned char var10 = var0->unknown_2a_[var9];
-        if (var10 <= 1) continue;
-        if (var10 <= arg0->unknown_94_[var9]) continue;
-        SignedAllocatorHeader* var11 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x50 + var9 * 12))->GetNthElement(arg0->unknown_94_[var9]);
-        if (var11 == NULL) continue;
-        if ((unsigned int)(**(int**)var11) >= (unsigned int)arg0->age_4_) continue;
-        arg0->unknown_94_[var9]++;
-        if (arg0->unknown_94_[var9] >= var0->unknown_2a_[var9]) {
-            arg0->offsetSteps_7c_[var9] = 0;
+    for (int i = 0; i < 3; i++) {
+        unsigned char offsetKeyCount = emitterTransformKeys->offsetKeyCounts_2a_[i];
+        if (offsetKeyCount <= 1) continue;
+        if (offsetKeyCount <= emitter->offsetKeyIndices_94_[i]) continue;
+        SignedAllocatorHeader* offsetNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x50 + i * 12))->GetNthElement(emitter->offsetKeyIndices_94_[i]);
+        if (offsetNode == NULL) continue;
+        if ((unsigned int)(**(int**)offsetNode) >= (unsigned int)emitter->age_4_) continue;
+        emitter->offsetKeyIndices_94_[i]++;
+        if (emitter->offsetKeyIndices_94_[i] >= emitterTransformKeys->offsetKeyCounts_2a_[i]) {
+            emitter->offsetSteps_7c_[i] = 0;
             continue;
         }
-        SignedAllocatorHeader* var12 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x50 + var9 * 12))->GetNthElement(arg0->unknown_94_[var9]);
-        if (var12 == NULL) continue;
-        arg0->offsetSteps_7c_[var9] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var11, (Struct_020557a4*)var12);
+        SignedAllocatorHeader* nextOffsetNode =
+            ((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x50 + i * 12))->GetNthElement(emitter->offsetKeyIndices_94_[i]);
+        if (nextOffsetNode == NULL) continue;
+        emitter->offsetSteps_7c_[i] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)offsetNode, (Struct_020557a4*)nextOffsetNode);
     }
 }

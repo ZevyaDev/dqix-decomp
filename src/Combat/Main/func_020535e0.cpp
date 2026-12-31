@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_020535e0
-extern "C" ARM int func_020535e0(int* arg0) {
+// USA: IsGestureAnimationLoadPending_020535e0
+extern "C" ARM int IsGestureAnimationLoadPending_020535e0(int* gameObject) {
 #if defined(jpn)
-    return arg0[0x5d] >= 0;
+    return gameObject[0x5d] >= 0;
 #else
-    return arg0[0x60] >= 0;
+    return gameObject[0x60] >= 0;
 #endif
 }

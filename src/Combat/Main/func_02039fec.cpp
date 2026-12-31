@@ -2,10 +2,10 @@
 
 struct Struct_02039fec {
     unsigned char unknown_0_[5];
-    signed char unknown_5_;
+    signed char framesLeft_5_;
     unsigned char unknown_6_[2];
-    short unknown_8_;
-    short unknown_a_;
+    short frameScaleVelocity_8_;
+    short frameScale_a_;
     unsigned char unknown_c_[0xc];
 };
 
@@ -18,23 +18,23 @@ struct Struct_02039fec_2 {
 
 extern "C" void SeparateBattleNumberPopup_0203a5e8(struct Struct_02039fec_2* popups, int popupIndex);
 
-// USA: func_02039fec
-extern "C" ARM void func_02039fec(struct Struct_02039fec_2* arg0) {
-    int var0 = arg0->headIndex_6d0_;
-    while (var0 != arg0->tailIndex_6d4_) {
-        struct Struct_02039fec* var1 = &arg0->popups_550_[var0];
-        var1->unknown_a_ += var1->unknown_8_;
-        var1->unknown_8_ = var1->unknown_8_ + ((0x1000 - var1->unknown_a_) >> 1);
-        var1->unknown_8_ = (short)(0.8f * var1->unknown_8_);
-        var1->unknown_5_--;
-        if (var1->unknown_5_ <= 0) {
-            int var2 = var0 + 1;
-            arg0->headIndex_6d0_ = var2;
-            if (var2 >= 16) arg0->headIndex_6d0_ = 0;
-        } else if (var1->unknown_5_ == 0x22) {
-            SeparateBattleNumberPopup_0203a5e8(arg0, var0);
+// USA: UpdateBattleNumberPopups_02039fec
+extern "C" ARM void UpdateBattleNumberPopups_02039fec(struct Struct_02039fec_2* popups) {
+    int popupIndex = popups->headIndex_6d0_;
+    while (popupIndex != popups->tailIndex_6d4_) {
+        struct Struct_02039fec* popup = &popups->popups_550_[popupIndex];
+        popup->frameScale_a_ += popup->frameScaleVelocity_8_;
+        popup->frameScaleVelocity_8_ = popup->frameScaleVelocity_8_ + ((0x1000 - popup->frameScale_a_) >> 1);
+        popup->frameScaleVelocity_8_ = (short)(0.8f * popup->frameScaleVelocity_8_);
+        popup->framesLeft_5_--;
+        if (popup->framesLeft_5_ <= 0) {
+            int nextHeadIndex = popupIndex + 1;
+            popups->headIndex_6d0_ = nextHeadIndex;
+            if (nextHeadIndex >= 16) popups->headIndex_6d0_ = 0;
+        } else if (popup->framesLeft_5_ == 0x22) {
+            SeparateBattleNumberPopup_0203a5e8(popups, popupIndex);
         }
-        var0++;
-        if (var0 >= 16) var0 = 0;
+        popupIndex++;
+        if (popupIndex >= 16) popupIndex = 0;
     }
 }

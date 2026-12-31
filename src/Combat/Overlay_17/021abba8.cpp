@@ -90,7 +90,7 @@ extern "C" int GetFontLoader_02094a00(void);
 extern "C" void CancelFontLoad_02094ab0(int loader);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureVRAMArea);
+extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureArena);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
@@ -154,11 +154,11 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
             loader->GetLoadedFileByID(task->loadTaskId_24_, &loadedFile, &fileSize);
             task->allocator_10_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x2800), 0x2800);
             task->allocator_10_.Reset();
-            TextureVRAMArea_0203d028* textureVRAMArea = (TextureVRAMArea_0203d028*)(*(char**)((char*)gameState->GetUnknownGameObject() + Enum_ov017_021abba8_340) + 0x568);
-            ((TextureArena*)(textureVRAMArea))->Reset();
+            TextureVRAMArea_0203d028* textureArena = (TextureVRAMArea_0203d028*)(*(char**)((char*)gameState->GetUnknownGameObject() + Enum_ov017_021abba8_340) + 0x568);
+            ((TextureArena*)(textureArena))->Reset();
             void* fileData = task->allocator_10_.Allocate(fileSize);
             memcpy(fileData, loadedFile, fileSize);
-            AddEffectResource_02057e6c(effectManager, 5, &task->allocator_10_, fileData, fileSize, textureVRAMArea);
+            AddEffectResource_02057e6c(effectManager, 5, &task->allocator_10_, fileData, fileSize, textureArena);
             loader->RemoveTask(task->loadTaskId_24_);
             task->step_8_++;
         }

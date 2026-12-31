@@ -2,11 +2,11 @@
 
 extern "C" int FindBACTEntryById_ov000_02169a58(void* bactEntry);
 
-// USA: func_02048ab4
-extern "C" ARM int func_02048ab4(void* arg0, int) {
-    void* var0 = *(void**)((char*)arg0 + 0x13c);
-    if (var0 == NULL) return 0;
-    void* var1 = *(void**)var0;
-    if (var1 == NULL) return 0;
-    return FindBACTEntryById_ov000_02169a58(var1);
+// USA: FindCombatantBACTEntry_02048ab4
+extern "C" ARM int FindCombatantBACTEntry_02048ab4(void* combatant, int) {
+    void* battleState = *(void**)((char*)combatant + 0x13c);
+    if (battleState == NULL) return 0;
+    void* firstBACTEntry = *(void**)battleState;
+    if (firstBACTEntry == NULL) return 0;
+    return FindBACTEntryById_ov000_02169a58(firstBACTEntry);
 }

@@ -45,8 +45,8 @@ extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
 #endif
 
 // USA: BuildPartyEnemyTargetListText_ov000_0217a688
-extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02178938* battleUI, void* panel, int enemyTargetCount, char* text) {
-    if (!text) return;
+extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02178938* battleUI, void* panel, int enemyTargetCount, char* textBuffer) {
+    if (!textBuffer) return;
     int cursorEntryIndex;
     unsigned int previousGroupIndex;
 #if defined(jpn)
@@ -81,8 +81,8 @@ extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02
 #else
     if (HasCursorFrame_ov000_0217542c(battleUI))
 #endif
-        AppendFrameTag_02041c08(text, cursorEntryIndex, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(text, cursorEntryIndex);
+        AppendFrameTag_02041c08(textBuffer, cursorEntryIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(textBuffer, cursorEntryIndex);
     for (int i = 0; i < enemyTargetCount; ++i) {
         int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
         if (previousGroupIndex == groupIndex) continue;
@@ -90,9 +90,9 @@ extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02
         int enemyCount = CountListedEnemiesInGroup_ov000_02175348(battleUI, groupIndex);
         if (!enemyCount) continue;
 #if defined(jpn)
-        if (hasListedGroup) AppendText_02042058(text, (const char*)((int)((StringList*)(&battleUI->stringList_b8_))->GetString(0)));
+        if (hasListedGroup) AppendText_02042058(textBuffer, (const char*)((int)((StringList*)(&battleUI->stringList_b8_))->GetString(0)));
 #else
-        if (hasListedGroup) AppendText_02042058(text, separatorText);
+        if (hasListedGroup) AppendText_02042058(textBuffer, separatorText);
 #endif
 #if defined(jpn)
         char enemyName[0x20];
@@ -142,10 +142,10 @@ extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02
         SetMessageNumber_020465c0(messageWindow, 0, enemyCount);
         func_02046608(messageWindow, 10, entryFormat, entryText, 0x100, 0, 0);
 #endif
-        AppendMenuEntry_02041b70(text, i, entryText);
+        AppendMenuEntry_02041b70(textBuffer, i, entryText);
         hasListedGroup = 1;
     }
 #if !defined(jpn)
-    AppendText_02042058(text, gListEndXPositionTag_ov000_02184060);
+    AppendText_02042058(textBuffer, gListEndXPositionTag_ov000_02184060);
 #endif
 }

@@ -43,7 +43,7 @@ extern "C" void* GetFieldItemSpots_0208e0a8();
 extern "C" int HasFieldItemSpots_0208e824(void*, char*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" Struct_020130b0* func_0201e844(void*, int, int);
+extern "C" Struct_020130b0* FindZoneFeatureByTypeAndId_0201e844(void*, int, int);
 extern "C" void func_020de848(void*);
 extern "C" int LoadItemTableByIds_020de9a4(void*, SafeAllocator*, void*, unsigned int, short*, unsigned short);
 extern "C" void CreatePotsAndBarrels_02013b70(Zone3D*, SafeAllocator*);
@@ -98,7 +98,7 @@ extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
                 chest->isClosedAfterOpening_18_ = 1;
             zone->numChests_++;
         } else if (container->containerType == 3) {
-            Struct_020130b0* feature = func_0201e844(((Struct_020134e0*)zone->substruct_6c_), 5, (unsigned short)container->unk_6);
+            Struct_020130b0* feature = FindZoneFeatureByTypeAndId_0201e844(((Struct_020134e0*)zone->substruct_6c_), 5, (unsigned short)container->unk_6);
             if (feature) *(unsigned short*)((char*)feature + 0x30) = container->uniqueID;
         }
     }

@@ -51,8 +51,8 @@ extern "C" void __clear(void* arg0, int arg1);
 struct NPCManager_0203dce4_2;
 extern "C" Struct_ov017_021a4e88_4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" void ResumeNPCMovement_02040648(unsigned int*);
-extern "C" void func_02040658(unsigned int*);
-extern "C" void func_02040bcc(char*);
+extern "C" void PauseNPCMovement_02040658(unsigned int*);
+extern "C" void StopNPCMovement_02040bcc(char*);
 struct Struct_0203de84;
 struct NPC_0203de84_2;
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84* outPosition, NPC_0203de84_2* npc);
@@ -131,13 +131,13 @@ extern "C" ARM int FindTalkTargetNPC_ov017_021a4e88(int isTalkAreaOptional, unsi
         if (isCollisionDisabled) {
             npc->flags_0_ |= 0x40000;
         }
-        func_02040658((unsigned int*)npc);
-        func_02040bcc((char*)npc);
+        PauseNPCMovement_02040658((unsigned int*)npc);
+        StopNPCMovement_02040bcc((char*)npc);
         if (placement->linkedNPCId_b_ != 0) {
             Struct_ov017_021a4e88_4* linkedNPC = FindNPCById_0203df78(npcManager, placement->linkedNPCId_b_);
             if (linkedNPC != NULL) {
-                func_02040658((unsigned int*)linkedNPC);
-                func_02040bcc((char*)linkedNPC);
+                PauseNPCMovement_02040658((unsigned int*)linkedNPC);
+                StopNPCMovement_02040bcc((char*)linkedNPC);
                 linkedNPC->flags_0_ |= 0x20000;
             }
         }

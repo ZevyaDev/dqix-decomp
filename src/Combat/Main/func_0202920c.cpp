@@ -1,51 +1,48 @@
 #include <globaldefs.h>
 #include "Graphics/GlyphBitmapContext.h"
 
-#if defined(jpn)
-#define func_0202920c func_02028dc4
-#endif
 
-// USA: func_0202920c
-extern "C" ARM void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4) {
+// USA: FillScreenBitmapRect_0202920c
+extern "C" ARM void FillScreenBitmapRect_0202920c(int colorIndex, int x, int y, int width, int height) {
     if (glyphBitmapContext.pBitmap_0_ == 0) return;
-    if (arg1 + arg3 < 0) return;
-    if (arg2 + arg4 < 0) return;
-    if (arg1 >= 0x100 || arg2 >= 0xc0) return;
-    if (arg1 < 0) {
-        arg3 = arg1 + arg3;
-        arg1 = 0;
+    if (x + width < 0) return;
+    if (y + height < 0) return;
+    if (x >= 0x100 || y >= 0xc0) return;
+    if (x < 0) {
+        width = x + width;
+        x = 0;
     }
-    if (arg1 + arg3 >= 0x100) arg3 = 0xff - arg1;
-    if (arg2 < 0) {
-        arg4 = arg2 + arg4;
-        arg2 = 0;
+    if (x + width >= 0x100) width = 0xff - x;
+    if (y < 0) {
+        height = y + height;
+        y = 0;
     }
-    if (arg2 + arg4 >= 0xc0) arg4 = 0xbf - arg2;
+    if (y + height >= 0xc0) height = 0xbf - y;
 
-    int var0;
-    unsigned char var1;
-    int var2;
-    unsigned char* var3;
-    int var4;
-    unsigned char* var5;
-    int var6;
+    int pixelX;
+    unsigned char highNibbleColor;
+    int lowNibbleColor;
+    unsigned char* rowStart;
+    int i;
+    unsigned char* destination;
+    int j;
 
-    var2 = arg0 & 0xff;
-    var1 = (var2 << 4) & 0xff;
-    var3 = (unsigned char*)glyphBitmapContext.pBitmap_0_ + arg2 * 0x80 + arg1 / 2;
+    lowNibbleColor = colorIndex & 0xff;
+    highNibbleColor = (lowNibbleColor << 4) & 0xff;
+    rowStart = (unsigned char*)glyphBitmapContext.pBitmap_0_ + y * 0x80 + x / 2;
 
-    for (var4 = 0; var4 < arg4; var4++) {
-        var5 = var3;
-        var0 = arg1;
-        for (var6 = 0; var6 < arg3; var6++) {
-            if (var0 & 1) {
-                *var5 = (*var5 & 0xf) | var1;
-                var5++;
+    for (i = 0; i < height; i++) {
+        destination = rowStart;
+        pixelX = x;
+        for (j = 0; j < width; j++) {
+            if (pixelX & 1) {
+                *destination = (*destination & 0xf) | highNibbleColor;
+                destination++;
             } else {
-                *var5 = (*var5 & 0xf0) | var2;
+                *destination = (*destination & 0xf0) | lowNibbleColor;
             }
-            var0++;
+            pixelX++;
         }
-        var3 += 0x80;
+        rowStart += 0x80;
     }
 }

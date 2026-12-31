@@ -25,7 +25,7 @@ extern Struct_ov031_022489c4_2 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern Struct_ov031_022489c4_2 data_ov031_022489c8;
 extern unsigned char* gKeyboardKeyCodeTables_ov031_0224b424[];
 extern Struct_ov031_022489c4_2 data_ov031_022489ec[2];
-extern Struct_ov031_022489c4_2 gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc[2];
+extern Struct_ov031_022489c4_2 gKeyboardSpaceAndEraseKeySizes_ov031_022489fc[2];
 extern unsigned char data_ov031_02248a04[];
 extern Struct_ov031_022489c4_2 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4_2 data_ov031_022489c4;
@@ -55,7 +55,7 @@ extern "C" ARM void HandleKeyboardTouchRelease_ov031_022244d4(void) {
             return;
         }
     }
-    Struct_ov031_022489c4_2* specialKeySize = gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc;
+    Struct_ov031_022489c4_2* specialKeySize = gKeyboardSpaceAndEraseKeySizes_ov031_022489fc;
     Struct_ov031_022489c4_2* specialKeyPosition = data_ov031_022489ec;
     for (i = 2; i < 4; i++, specialKeySize++, specialKeyPosition++) {
         MakeTouchRect_ov031_0223cb34(specialKeyPosition, specialKeySize, &touchRect);

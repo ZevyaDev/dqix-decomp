@@ -3,9 +3,9 @@
 extern int gErrorNumber_020f3390;
 
 // KEEP-NAME
-// USA: func_0200c9b4
+// USA: ComputeFloatSquareRoot_0200c9b4
 extern "C" ARM
-asm float func_0200c9b4(float x)
+asm float ComputeFloatSquareRoot_0200c9b4(float x)
 {
     stmdb sp!, {lr}
     mov r2, #0xff

@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-// USA: func_0202630c
-extern "C" ARM void func_0202630c(void* arg0, int* arg1, int arg2) {
-    if (arg1[0] <= arg2) {
-        arg1[0] = arg2;
+// USA: ClampWorldMapPosition_0202630c
+extern "C" ARM void ClampWorldMapPosition_0202630c(void* subScreenDisplay, int* mapPosition, int margin) {
+    if (mapPosition[0] <= margin) {
+        mapPosition[0] = margin;
     }
-    if (arg1[0] >= 0x100000 - arg2) {
-        arg1[0] = 0x100000 - arg2;
+    if (mapPosition[0] >= 0x100000 - margin) {
+        mapPosition[0] = 0x100000 - margin;
     }
-    if (arg1[2] <= arg2) {
-        arg1[2] = arg2;
+    if (mapPosition[2] <= margin) {
+        mapPosition[2] = margin;
     }
-    if (arg1[2] >= 0xC0000 - arg2) {
-        arg1[2] = 0xC0000 - arg2;
+    if (mapPosition[2] >= 0xC0000 - margin) {
+        mapPosition[2] = 0xC0000 - margin;
     }
 }

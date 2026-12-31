@@ -35,7 +35,7 @@ struct Struct_0202aec0_2 {
     unsigned char unknown_7b8_[8];
     unsigned char unknown_7c0_[0x400];
     unsigned char unknown_bc0_[0x400];
-    int unknown_fc0_;
+    int isRecordShareFailed_fc0_;
     unsigned char unknown_fc4_[0x3c];
     Struct_0202aec0 unknown_1000_;
 };
@@ -57,7 +57,7 @@ extern "C" ARM void ResetLocalWireless_0202aec0(Struct_0202aec0_2* wireless) {
     wireless->sessionId_4_ = 0;
     wireless->unknown_8_ = 0;
     wireless->foundHostCount_c_ = 0;
-    wireless->unknown_fc0_ = 0;
+    wireless->isRecordShareFailed_fc0_ = 0;
     wireless->unknown_1000_.unknown_4_ = 0;
     wireless->unknown_1000_.unknown_8_ = -1;
     memset(wireless->unknown_1000_.unknown_14_, 0, 0x24);
@@ -69,7 +69,7 @@ extern "C" ARM void ResetLocalWireless_0202aec0(Struct_0202aec0_2* wireless) {
 
     GetUserSettings_020c99c8(&userSettings);
     wireless->unknown_1000_.playerNameLength_28_ = userSettings.deviceNameLength_1a_;
-    func_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.deviceName_4_, wireless->unknown_1000_.playerNameLength_28_);
+    ConvertTextToShiftJIS_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.deviceName_4_, wireless->unknown_1000_.playerNameLength_28_);
 
     wireless->unknown_1000_.unknown_29_ = wireless->unknown_1000_.unknown_29_ & ~8;
     wireless->unknown_1000_.unknown_34_ = 0;

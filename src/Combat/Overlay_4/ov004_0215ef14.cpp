@@ -141,7 +141,7 @@ struct Struct_ov000_02179cdc_2 {
 
 struct Struct_ov004_02170b90_2 {
     struct Struct_ov000_02179cdc_2 skillSets_0_[26];
-    unsigned char unknown_23c_;
+    unsigned char nextDisplayOrderIndex_23c_;
     unsigned char unknown_23d_;
     unsigned char unknown_23e_;
     unsigned char pageCount_23f_;
@@ -150,55 +150,55 @@ struct Struct_ov004_02170b90_2 {
 extern struct Struct_ov004_02170b90_2 data_ov004_02170b90[];
 extern int gSkillSetDisplayOrder_ov004_0216fe90[] __attribute__((aligned(4)));
 
-// USA: func_ov004_0215ef9c
-extern "C" ARM void func_ov004_0215ef9c(int arg0) {
-    struct Struct_ov004_02170b90_2* var0 = &data_ov004_02170b90[arg0 ? 0 : 1];
-    if (var0->pageCount_23f_ <= 1) {
-        var0->unknown_23c_ = 0;
+// USA: MoveToPreviousSkillSetPage_ov004_0215ef9c
+extern "C" ARM void MoveToPreviousSkillSetPage_ov004_0215ef9c(int isAbilities) {
+    struct Struct_ov004_02170b90_2* skillList = &data_ov004_02170b90[isAbilities ? 0 : 1];
+    if (skillList->pageCount_23f_ <= 1) {
+        skillList->nextDisplayOrderIndex_23c_ = 0;
         return;
     }
-    int var1 = var0->unknown_23c_;
-    int var2 = 0;
-    if (var1 >= 26) {
-        var2 = 3;
+    int displayOrderIndex = skillList->nextDisplayOrderIndex_23c_;
+    int setNumberFromLastPage = 0;
+    if (displayOrderIndex >= 26) {
+        setNumberFromLastPage = 3;
     } else {
-        int var3 = 0;
-        while (var3 < 4) {
-            if (--var1 < 0) {
+        int skippedSetCount = 0;
+        while (skippedSetCount < 4) {
+            if (--displayOrderIndex < 0) {
                 break;
             }
-            if (var0->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var1] - 1].unknown_15_) {
-                var3++;
+            if (skillList->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[displayOrderIndex] - 1].unknown_15_) {
+                skippedSetCount++;
             }
         }
-        if (var1 < 0) {
-            var2 = 1;
+        if (displayOrderIndex < 0) {
+            setNumberFromLastPage = 1;
         }
     }
-    if (var2 >= 1) {
-        int var4 = 0;
-        for (int var5 = 0; var5 < 26; var5++) {
-            if (var0->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var5] - 1].unknown_15_) {
-                var4++;
-                if (var4 & 1) {
-                    var1 = var5;
+    if (setNumberFromLastPage >= 1) {
+        int shownSetCount = 0;
+        for (int i = 0; i < 26; i++) {
+            if (skillList->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[i] - 1].unknown_15_) {
+                shownSetCount++;
+                if (shownSetCount & 1) {
+                    displayOrderIndex = i;
                 }
             }
         }
-        int var6 = 0;
-        while (var6 < var2 - 1) {
-            if (--var1 < 0) {
+        int steppedSetCount = 0;
+        while (steppedSetCount < setNumberFromLastPage - 1) {
+            if (--displayOrderIndex < 0) {
                 break;
             }
-            if (var0->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var1] - 1].unknown_15_) {
-                var6++;
+            if (skillList->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[displayOrderIndex] - 1].unknown_15_) {
+                steppedSetCount++;
             }
         }
-        if (var1 < 0) {
-            var1 = 0;
+        if (displayOrderIndex < 0) {
+            displayOrderIndex = 0;
         }
     }
-    var0->unknown_23c_ = var1;
+    skillList->nextDisplayOrderIndex_23c_ = displayOrderIndex;
 }
 
 class Struct_ov004_0215f0c0_5 {

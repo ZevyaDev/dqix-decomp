@@ -73,130 +73,130 @@ struct Struct_ov005_02153954 {
 
 extern "C" void GetEquipMenuSelectionPosition_ov005_021553b4(Struct_ov005_02153954* equipMenuUI, int selectionIndex, int* outX, int* outY);
 
-// USA: func_ov005_021556e4
-extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
-    if (arg0->flags_3dcc_ & 0x80) {
-        if (arg0->unknown_3dab_ == 0) {
-            memset(arg0->unknown_3d8c_, 0, 0x200);
-            Struct_ov005_02153ba4* var0 = &arg0->itemSlots_2d90_[arg0->unknown_3d78_];
-            var0->sprDataOffset_14_ = -1;
-            Struct_ov005_021556e4* var1 = FindItemData_020dedd0(arg0->unknown_df4_, var0->itemId_0_);
-            if (var1 != NULL) {
-                char var2[0x80];
-                __clear(var2, sizeof(var2));
-                int var3 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, 0);
-                sprintf(var2, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var1->unknown_12_4_, var3);
-                if (LoadFileIntoMemory(var2, arg0->unknown_3d8c_, NULL))
-                    var0->sprDataOffset_14_ = 0;
-                int var4;
-                int var5;
-                GetEquipMenuSelectionPosition_ov005_021553b4(arg0, arg0->unknown_3d78_, &var4, &var5);
-                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)arg0->unknown_3cf0_, var4 << 12, var5 << 12, 0x2000);
-                arg0->unknown_3dab_++;
-                arg0->unknown_3db7_++;
+// USA: LoadEquipMenuItemIconFiles_ov005_021556e4
+extern "C" ARM void LoadEquipMenuItemIconFiles_ov005_021556e4(Struct_ov005_02153954* equipMenuUI) {
+    if (equipMenuUI->flags_3dcc_ & 0x80) {
+        if (equipMenuUI->unknown_3dab_ == 0) {
+            memset(equipMenuUI->unknown_3d8c_, 0, 0x200);
+            Struct_ov005_02153ba4* draggedCell = &equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_];
+            draggedCell->sprDataOffset_14_ = -1;
+            Struct_ov005_021556e4* draggedItem = FindItemData_020dedd0(equipMenuUI->unknown_df4_, draggedCell->itemId_0_);
+            if (draggedItem != NULL) {
+                char draggedIconPath[0x80];
+                __clear(draggedIconPath, sizeof(draggedIconPath));
+                int draggedGraphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)draggedItem, 0);
+                sprintf(draggedIconPath, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x7d1), (char)draggedItem->unknown_12_4_, draggedGraphicNumber);
+                if (LoadFileIntoMemory(draggedIconPath, equipMenuUI->unknown_3d8c_, NULL))
+                    draggedCell->sprDataOffset_14_ = 0;
+                int selectionX;
+                int selectionY;
+                GetEquipMenuSelectionPosition_ov005_021553b4(equipMenuUI, equipMenuUI->unknown_3d78_, &selectionX, &selectionY);
+                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)equipMenuUI->unknown_3cf0_, selectionX << 12, selectionY << 12, 0x2000);
+                equipMenuUI->unknown_3dab_++;
+                equipMenuUI->unknown_3db7_++;
             }
-            arg0->flags_3dcc_ &= ~0x80;
+            equipMenuUI->flags_3dcc_ &= ~0x80;
         }
-    } else if (arg0->flags_3dcc_ & 0x10) {
-        if (arg0->unknown_3da8_ == 0) {
-            memset(arg0->unknown_3d94_, 0, 0x200);
-            Struct_ov005_02153ba4* var6 = &arg0->itemSlots_2d90_[arg0->unknown_3dac_];
-            var6->sprDataOffset_14_ = -1;
-            Struct_ov005_021556e4* var7 = FindItemData_020dedd0(arg0->unknown_df4_, var6->itemId_0_);
-            if (var7 != NULL) {
-                char var8[0x80];
-                __clear(var8, sizeof(var8));
-                int var9 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var7, 0);
-                sprintf(var8, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var7->unknown_12_4_, var9);
-                if (LoadFileIntoMemory(var8, arg0->unknown_3d94_, NULL))
-                    var6->sprDataOffset_14_ = 0;
-                arg0->unknown_3da8_++;
-                arg0->unknown_3db7_++;
+    } else if (equipMenuUI->flags_3dcc_ & 0x10) {
+        if (equipMenuUI->unknown_3da8_ == 0) {
+            memset(equipMenuUI->unknown_3d94_, 0, 0x200);
+            Struct_ov005_02153ba4* changedCell = &equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3dac_];
+            changedCell->sprDataOffset_14_ = -1;
+            Struct_ov005_021556e4* changedItem = FindItemData_020dedd0(equipMenuUI->unknown_df4_, changedCell->itemId_0_);
+            if (changedItem != NULL) {
+                char changedIconPath[0x80];
+                __clear(changedIconPath, sizeof(changedIconPath));
+                int changedGraphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)changedItem, 0);
+                sprintf(changedIconPath, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x7d1), (char)changedItem->unknown_12_4_, changedGraphicNumber);
+                if (LoadFileIntoMemory(changedIconPath, equipMenuUI->unknown_3d94_, NULL))
+                    changedCell->sprDataOffset_14_ = 0;
+                equipMenuUI->unknown_3da8_++;
+                equipMenuUI->unknown_3db7_++;
             }
-            arg0->flags_3dcc_ &= ~0x10;
+            equipMenuUI->flags_3dcc_ &= ~0x10;
         }
-    } else if (arg0->flags_3dcc_ & 0x20) {
-        if (arg0->unknown_3da9_ == 0) {
-            for (int var10 = 0; var10 < 8; var10++) {
-                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)&arg0->itemSlots_2d90_[var10]);
-                arg0->itemSlots_2d90_[var10].sprDataOffset_14_ = -1;
+    } else if (equipMenuUI->flags_3dcc_ & 0x20) {
+        if (equipMenuUI->unknown_3da9_ == 0) {
+            for (int i = 0; i < 8; i++) {
+                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)&equipMenuUI->itemSlots_2d90_[i]);
+                equipMenuUI->itemSlots_2d90_[i].sprDataOffset_14_ = -1;
             }
-            arg0->unknown_3dae_ = 0;
-            arg0->unknown_3db0_ = 8;
-            arg0->unknown_3da9_++;
-            arg0->unknown_3db7_++;
-        } else if (arg0->unknown_3da9_ == 2) {
-            memset(arg0->unknown_3d90_, 0, 0x800);
-            int var11 = 0;
-            signed char var12 = 0;
-            for (int var13 = arg0->unknown_3dae_; var13 < arg0->unknown_3db0_; var13++) {
-                Struct_ov005_02153ba4* var14 = &arg0->itemSlots_2d90_[var13];
-                var14->sprDataOffset_14_ = -1;
-                Struct_ov005_021556e4* var15 = FindItemData_020dedd0(arg0->unknown_df4_, var14->itemId_0_);
-                if (var15 != NULL) {
-                    unsigned int var16 = 0;
-                    char var17[0x80];
-                    __clear(var17, sizeof(var17));
-                    int var18 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var15, 0);
-                    sprintf(var17, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var15->unknown_12_4_, var18);
-                    if (LoadFileIntoMemory(var17, arg0->unknown_3d90_ + var11, &var16)) {
-                        var14->sprDataOffset_14_ = var11;
-                        var16 = (var16 + 3) & ~3;
-                        var11 += var16;
+            equipMenuUI->unknown_3dae_ = 0;
+            equipMenuUI->unknown_3db0_ = 8;
+            equipMenuUI->unknown_3da9_++;
+            equipMenuUI->unknown_3db7_++;
+        } else if (equipMenuUI->unknown_3da9_ == 2) {
+            memset(equipMenuUI->unknown_3d90_, 0, 0x800);
+            int equipmentSprDataOffset = 0;
+            signed char equipmentCellCount = 0;
+            for (int i = equipMenuUI->unknown_3dae_; i < equipMenuUI->unknown_3db0_; i++) {
+                Struct_ov005_02153ba4* equipmentCell = &equipMenuUI->itemSlots_2d90_[i];
+                equipmentCell->sprDataOffset_14_ = -1;
+                Struct_ov005_021556e4* equipmentItem = FindItemData_020dedd0(equipMenuUI->unknown_df4_, equipmentCell->itemId_0_);
+                if (equipmentItem != NULL) {
+                    unsigned int equipmentIconSize = 0;
+                    char equipmentIconPath[0x80];
+                    __clear(equipmentIconPath, sizeof(equipmentIconPath));
+                    int equipmentGraphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)equipmentItem, 0);
+                    sprintf(equipmentIconPath, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x7d1), (char)equipmentItem->unknown_12_4_, equipmentGraphicNumber);
+                    if (LoadFileIntoMemory(equipmentIconPath, equipMenuUI->unknown_3d90_ + equipmentSprDataOffset, &equipmentIconSize)) {
+                        equipmentCell->sprDataOffset_14_ = equipmentSprDataOffset;
+                        equipmentIconSize = (equipmentIconSize + 3) & ~3;
+                        equipmentSprDataOffset += equipmentIconSize;
                     }
                 }
-                if (++var12 == 4)
+                if (++equipmentCellCount == 4)
                     break;
             }
-            if (arg0->unknown_3dae_ == arg0->unknown_3db0_) {
-                arg0->unknown_3da9_++;
-                arg0->flags_3dcc_ &= ~0x20;
+            if (equipMenuUI->unknown_3dae_ == equipMenuUI->unknown_3db0_) {
+                equipMenuUI->unknown_3da9_++;
+                equipMenuUI->flags_3dcc_ &= ~0x20;
             }
         }
-    } else if (arg0->flags_3dcc_ & 0x40) {
-        if (arg0->unknown_3daa_ == 0) {
-            for (int var19 = 8; var19 < 24; var19++) {
-                Struct_ov005_02153ba4* var20 = &arg0->itemSlots_2d90_[var19];
-                if (var20->unknown_3_ == 0) {
-                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var20);
-                    var20->sprDataOffset_14_ = -1;
+    } else if (equipMenuUI->flags_3dcc_ & 0x40) {
+        if (equipMenuUI->unknown_3daa_ == 0) {
+            for (int i = 8; i < 24; i++) {
+                Struct_ov005_02153ba4* releasedBagCell = &equipMenuUI->itemSlots_2d90_[i];
+                if (releasedBagCell->unknown_3_ == 0) {
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)releasedBagCell);
+                    releasedBagCell->sprDataOffset_14_ = -1;
                 }
             }
-            arg0->unknown_3db2_ = 8;
-            arg0->unknown_3db4_ = 24;
-            arg0->unknown_3daa_++;
-            arg0->unknown_3db7_++;
-        } else if (arg0->unknown_3daa_ == 2) {
-            memset(arg0->unknown_3d88_, 0, 0x800);
-            int var21 = 0;
-            signed char var22 = 0;
-            for (int var23 = arg0->unknown_3db2_; var23 < arg0->unknown_3db4_; var23++) {
-                Struct_ov005_02153ba4* var24 = &arg0->itemSlots_2d90_[var23];
-                var24->sprDataOffset_14_ = -1;
-                if (var24->unknown_3_ != 0)
+            equipMenuUI->unknown_3db2_ = 8;
+            equipMenuUI->unknown_3db4_ = 24;
+            equipMenuUI->unknown_3daa_++;
+            equipMenuUI->unknown_3db7_++;
+        } else if (equipMenuUI->unknown_3daa_ == 2) {
+            memset(equipMenuUI->unknown_3d88_, 0, 0x800);
+            int bagSprDataOffset = 0;
+            signed char bagCellCount = 0;
+            for (int i = equipMenuUI->unknown_3db2_; i < equipMenuUI->unknown_3db4_; i++) {
+                Struct_ov005_02153ba4* bagCell = &equipMenuUI->itemSlots_2d90_[i];
+                bagCell->sprDataOffset_14_ = -1;
+                if (bagCell->unknown_3_ != 0)
                     continue;
-                Struct_ov005_021556e4* var25 = FindItemData_020dedd0(arg0->unknown_df4_, var24->itemId_0_);
-                if (var25 != NULL) {
-                    unsigned int var26 = 0;
-                    char var27[0x80];
-                    __clear(var27, sizeof(var27));
-                    int var28 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var25, 0);
-                    sprintf(var27, ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d1), (char)var25->unknown_12_4_, var28);
-                    if (LoadFileIntoMemory(var27, arg0->unknown_3d88_ + var21, &var26)) {
-                        var24->sprDataOffset_14_ = var21;
-                        var26 = (var26 + 3) & ~3;
-                        var21 += var26;
+                Struct_ov005_021556e4* bagItem = FindItemData_020dedd0(equipMenuUI->unknown_df4_, bagCell->itemId_0_);
+                if (bagItem != NULL) {
+                    unsigned int bagIconSize = 0;
+                    char bagIconPath[0x80];
+                    __clear(bagIconPath, sizeof(bagIconPath));
+                    int bagGraphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)bagItem, 0);
+                    sprintf(bagIconPath, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x7d1), (char)bagItem->unknown_12_4_, bagGraphicNumber);
+                    if (LoadFileIntoMemory(bagIconPath, equipMenuUI->unknown_3d88_ + bagSprDataOffset, &bagIconSize)) {
+                        bagCell->sprDataOffset_14_ = bagSprDataOffset;
+                        bagIconSize = (bagIconSize + 3) & ~3;
+                        bagSprDataOffset += bagIconSize;
                     }
                 }
-                if (++var22 == 4)
+                if (++bagCellCount == 4)
                     break;
             }
-            arg0->unknown_3daa_++;
-            if (arg0->unknown_3db2_ == arg0->unknown_3db4_) {
-                for (int var29 = 8; var29 < 24; var29++)
-                    arg0->itemSlots_2d90_[var29].unknown_3_ = 0;
-                arg0->unknown_3daa_ = 4;
-                arg0->flags_3dcc_ &= ~0x40;
+            equipMenuUI->unknown_3daa_++;
+            if (equipMenuUI->unknown_3db2_ == equipMenuUI->unknown_3db4_) {
+                for (int i = 8; i < 24; i++)
+                    equipMenuUI->itemSlots_2d90_[i].unknown_3_ = 0;
+                equipMenuUI->unknown_3daa_ = 4;
+                equipMenuUI->flags_3dcc_ &= ~0x40;
             }
         }
     }

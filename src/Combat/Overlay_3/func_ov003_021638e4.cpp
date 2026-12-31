@@ -46,7 +46,7 @@ struct Struct_ov000_0215b278 {
 #endif
     unsigned char objectIndex_cd_;
     unsigned char gender_ce_;
-    unsigned char unknown_cf_;
+    unsigned char luidaEventScene_cf_;
 };
 
 struct Struct_0209a678_2 {
@@ -56,7 +56,7 @@ struct Struct_0209a678_2 {
 
 struct Struct_020bc1ec {
     char unknown_0_[8];
-    int unknown_8_;
+    int pMapListEntry_8_;
 };
 
 struct Struct_01ff91ac_30;
@@ -210,20 +210,20 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
             Struct_020bc1ec *zone   = GetZone3D_02012fe4();
             Struct_ov000_0215b278 *eventTask     = *(Struct_ov000_0215b278 **) (gameResources + 0x3000 + RES_NODE_C_021638e4);
             Struct_0209a678_2 *leaderAppearance = GetAppearance_02052e2c((Struct_02052e2c*)(gameState->GetGameObjectByIndex(GetOwnPartyLeaderObjectIndex_020100b0(gameState))));
-            SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->unknown_8_, 2);
+            SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->pMapListEntry_8_, 2);
             eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
             eventTask->gender_ce_ = leaderAppearance->unknown_14_0_;
             if (pattyMenu->flags_464_ & 0x40) {
                 pattyMenu->flags_464_ &= ~0x40;
                 if (IsLocalWirelessOn_0202b7d8(func_0202ae18()) != 0) {
-                    eventTask->unknown_cf_ = 2;
+                    eventTask->luidaEventScene_cf_ = 2;
                     AppendToQueue_020469b4((Queue_0201bdac_2*)taskQueue, (QueueNode_0201bdac*)eventTask);
                 }
                 if (IsTypeInQueue_02046b60((Queue_02038598_5*)taskQueue, 3) == 0) {
                     SetBrightness((GameResources*)gameResources, 0, 8);
                 }
             } else {
-                eventTask->unknown_cf_ = 3;
+                eventTask->luidaEventScene_cf_ = 3;
                 PrependToQueue_020469f8((Queue_020469f8*)taskQueue, (QueueNode_020469f8_2*)eventTask);
                 QueueZoneReload_ov017_0219bd1c(1, 0, 0, 1);
                 int *zoneEntry                         = GetZoneEntry_0200fd0c(gameState);

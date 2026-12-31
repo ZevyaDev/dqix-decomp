@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov003_0217dc40 func_ov003_0217c8e0
-#endif
 #include "Filesystem/BackgroundLoader.h"
 
 extern "C" int GetMessageWindow_020421a0(void);
@@ -23,19 +20,19 @@ struct Struct_ov003_0217dc40 {
     TextWindowManager_0205d6a0* pWindowManager_90_;
 };
 
-// USA: func_ov003_0217dc40
-extern "C" ARM void func_ov003_0217dc40(Struct_ov003_0217dc40* arg0) {
-    int var0 = GetMessageWindow_020421a0();
+// USA: CloseRoomSelectMenu_ov003_0217dc40
+extern "C" ARM void CloseRoomSelectMenu_ov003_0217dc40(Struct_ov003_0217dc40* roomSelectMenu) {
+    int messageWindow = GetMessageWindow_020421a0();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
 #if !defined(jpn)
-    int var1 = arg0->loadTaskId_c_;
-    if (var1 != -1) {
-        BackgroundLoader::GetInstance()->RemoveTask(var1);
+    int loadTaskId = roomSelectMenu->loadTaskId_c_;
+    if (loadTaskId != -1) {
+        BackgroundLoader::GetInstance()->RemoveTask(loadTaskId);
     }
 
 #endif
-    CloseTextWindows_0205d6a0(arg0->pWindowManager_90_, 0);
-    ResetMessageWindow_02043204((char*)var0);
-    DestroyRoomSelectMenu_ov003_0217db88(arg0);
+    CloseTextWindows_0205d6a0(roomSelectMenu->pWindowManager_90_, 0);
+    ResetMessageWindow_02043204((char*)messageWindow);
+    DestroyRoomSelectMenu_ov003_0217db88(roomSelectMenu);
 }

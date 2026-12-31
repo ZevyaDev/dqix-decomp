@@ -26,7 +26,7 @@ struct Struct_0208f588_2 {
 
 struct Struct_0208f588_3 {
     unsigned char unknown_0_[8];
-    struct Struct_0208f588_2* unknown_8_;
+    struct Struct_0208f588_2* pMapListEntry_8_;
 };
 
 struct Struct_0208f588_4 {
@@ -57,7 +57,7 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
     arg0->isLoaded_b4_ = 0;
     ((Object3D*)&arg0->unknown_8_)->Destroy();
     ((Object3D*)&arg0->unknown_8_)->Initialize();
-    if (GetZone3D_02012fe4()->unknown_8_->zoneType_c_0_ != 0) {
+    if (GetZone3D_02012fe4()->pMapListEntry_8_->zoneType_c_0_ != 0) {
         return 0;
     }
 

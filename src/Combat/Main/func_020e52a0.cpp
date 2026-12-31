@@ -14,40 +14,40 @@ struct Struct_020e52a0 {
 
 extern "C" unsigned short GetNounId_020e51fc(unsigned char* noun);
 
-// USA: func_020e52a0
-extern "C" ARM void* func_020e52a0(void* arg0, int arg1) {
-    struct Struct_020e52a0_2* var0;
-    struct Struct_020e52a0_2* var1;
-    int var2, var3, var4, var5, var6;
-    if (arg0 == 0) {
+// USA: BinarySearchNounTable_020e52a0
+extern "C" ARM void* BinarySearchNounTable_020e52a0(void* nounTable, int nounId) {
+    struct Struct_020e52a0_2* entries;
+    struct Struct_020e52a0_2* noun;
+    int count, mid, high, low, midKey;
+    if (nounTable == 0) {
         return 0;
     }
-    var0 = ((struct Struct_020e52a0*)arg0)->pEntries_4_;
-    if (var0 == 0 || (void*)GetNounId_020e51fc == 0) {
-        var1 = 0;
+    entries = ((struct Struct_020e52a0*)nounTable)->pEntries_4_;
+    if (entries == 0 || (void*)GetNounId_020e51fc == 0) {
+        noun = 0;
         goto found;
     }
-    var2 = ((struct Struct_020e52a0*)arg0)->entryCount_0_0_;
-    if (var2 == 0) {
-        var1 = 0;
+    count = ((struct Struct_020e52a0*)nounTable)->entryCount_0_0_;
+    if (count == 0) {
+        noun = 0;
         goto found;
     }
-    var5 = 0;
-    var4 = var2 - 1;
-    while (var5 <= var4) {
-        var3 = var5 + ((var4 - var5 + 1) >> 1);
-        var1 = &var0[var3];
-        var6 = GetNounId_020e51fc((unsigned char*)var1);
-        if (var6 == arg1) {
+    low = 0;
+    high = count - 1;
+    while (low <= high) {
+        mid = low + ((high - low + 1) >> 1);
+        noun = &entries[mid];
+        midKey = GetNounId_020e51fc((unsigned char*)noun);
+        if (midKey == nounId) {
             goto found;
         }
-        if (var6 > arg1) {
-            var4 = var3 - 1;
+        if (midKey > nounId) {
+            high = mid - 1;
         } else {
-            var5 = var3 + 1;
+            low = mid + 1;
         }
     }
-    var1 = 0;
+    noun = 0;
 found:
-    return var1 ? var1 : 0;
+    return noun ? noun : 0;
 }

@@ -21,11 +21,11 @@ struct Struct_0202e6c0 {
 
 extern "C" void AddCameraYaw_0202e784(struct Camera_0202e6a8* camera, int yaw);
 extern "C" int GetCameraDistance_0202e800(void* camera);
-extern "C" int func_0202e7f8(void* arg0);
+extern "C" int GetCameraHeight_0202e7f8(void* camera);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
-extern "C" void func_0202e9f4(void* arg0, struct Struct_ov009_0218aa28* arg1);
+extern "C" void GetCameraEyeToTargetOffset_0202e9f4(void* camera, struct Struct_ov009_0218aa28* offset);
 extern "C" void ComputeCameraOrbit_0202ea4c(struct Struct_0202ea4c* camera);
-extern "C" int func_0202e858(void* arg0, int arg1);
+extern "C" int AddCameraDistance_0202e858(void* camera, int distance);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char* camera, int* target);
 
 static inline fix32_t inline_02061c04_5(fix32_t arg0, fix32_t arg1) {
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
         }
         if (isUpHeld) {
             fix32_t distance = GetCameraDistance_0202e800(camera);
-            fix32_t height = func_0202e7f8(camera);
+            fix32_t height = GetCameraHeight_0202e7f8(camera);
             fix32_t heightSquared = inline_02061c04_5(height, height);
             fix32_t distanceSquared = inline_02061c04_5(distance, distance);
             fix32_t horizontalDistance = fix32_Sqrt(distanceSquared - heightSquared);
@@ -101,7 +101,7 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
         }
         if (isDownHeld) {
             fix32_t distance = GetCameraDistance_0202e800(camera);
-            fix32_t height = func_0202e7f8(camera);
+            fix32_t height = GetCameraHeight_0202e7f8(camera);
             fix32_t heightSquared = inline_02061c04_5(height, height);
             fix32_t distanceSquared = inline_02061c04_5(distance, distance);
             fix32_t horizontalDistance = fix32_Sqrt(distanceSquared - heightSquared);
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
 
     if ((camera->keyControlMode_218_ == 1 && isRHeld) || (camera->keyControlMode_218_ == 2 && isYHeld)) {
         Vector3fix moveOffset;
-        func_0202e9f4(camera, (struct Struct_ov009_0218aa28*)&moveOffset);
+        GetCameraEyeToTargetOffset_0202e9f4(camera, (struct Struct_ov009_0218aa28*)&moveOffset);
         moveOffset.y = 0;
         Vector3fix_Normalize(&moveOffset, &moveOffset);
         Vector3fixMultiplyScalar(&moveOffset, (int)(4096.0f * (0.2f * speedScale * distanceScale)), &moveOffset);
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
         Vector3fix lookTarget = target;
         int isHeightChanged;
         fix32_t verticalStep;
-        func_0202e9f4(camera, (struct Struct_ov009_0218aa28*)&moveOffset);
+        GetCameraEyeToTargetOffset_0202e9f4(camera, (struct Struct_ov009_0218aa28*)&moveOffset);
         moveOffset.y = 0;
         Vector3fix_Normalize(&moveOffset, &moveOffset);
         Vector3fixMultiplyScalar(&moveOffset, (int)(4096.0f * (0.2f * speedScale * distanceScale)), &moveOffset);
@@ -213,10 +213,10 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
     if (camera->keyControlMode_218_ == 1) {
         fix32_t distanceStep = (int)(4096.0f * (0.3f * speedScale * distanceScale));
         if (isAHeld) {
-            func_0202e858(camera, distanceStep);
+            AddCameraDistance_0202e858(camera, distanceStep);
         }
         if (isBHeld) {
-            func_0202e858(camera, -distanceStep);
+            AddCameraDistance_0202e858(camera, -distanceStep);
         }
     }
 
@@ -238,9 +238,9 @@ extern "C" ARM void UpdateKeyControlledCamera_020a2d14(struct Struct_0202e6c0* c
         } else if (isYHeld && isLHeld) {
             target.y -= verticalStep;
         } else if (isRHeld) {
-            func_0202e858(camera, distanceStep);
+            AddCameraDistance_0202e858(camera, distanceStep);
         } else if (isLHeld) {
-            func_0202e858(camera, -distanceStep);
+            AddCameraDistance_0202e858(camera, -distanceStep);
         }
     }
 

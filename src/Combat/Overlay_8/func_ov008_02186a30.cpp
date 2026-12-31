@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-extern "C" int func_ov008_02186b18(void* arg0, int arg1, int arg2);
+extern "C" int HandleBattleRecordsMenuTouch_ov008_02186b18(void* battleRecords, int touchX, int touchY);
 
 struct MenuCursor_0205bb04;
 extern "C" void SetMenuCursorIndex_0205bb04(struct MenuCursor_0205bb04*, int);
@@ -16,7 +16,7 @@ extern "C" ARM int UpdateBattleRecordsMenuInput_ov008_02186a30(void* battleRecor
 
     if (g_touchInput.pressed_ != 0) {
         isTouchUsed = 1;
-        entryIndex = func_ov008_02186b18(battleRecords, touchX, touchY);
+        entryIndex = HandleBattleRecordsMenuTouch_ov008_02186b18(battleRecords, touchX, touchY);
         if (entryIndex != -1) {
             SetMenuCursorIndex_0205bb04((struct MenuCursor_0205bb04*)((char*)battleRecords + 0x750), entryIndex);
         }

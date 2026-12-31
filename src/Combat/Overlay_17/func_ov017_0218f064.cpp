@@ -69,12 +69,12 @@ extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0();
 extern "C" void* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
-extern "C" void func_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
+extern "C" void InitNPCCompanionSlotAllocators_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" void InitPartyMember_02037d10(Struct_ov017_0218f064_5*);
 extern "C" void InitPlayer_02048104(Struct_02048104*);
 extern "C" void InitCompanion_02054664(Struct_02054664*);
 extern "C" int GetNextPartyOrderIndex_ov017_02192548();
-extern "C" void func_020415d8(Struct_020415d8*);
+extern "C" void InitNPCGameObject_020415d8(Struct_020415d8*);
 extern "C" void func_020c9be0();
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void SetObject3DRotation_0203db34(unsigned char*, int, int, int);
@@ -133,7 +133,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         SafeAllocator* var13 = &gameResources->allocator_array_38[var12];
         Struct_ov017_0218f064_8* var14 = &((Struct_ov017_0218f064_9*)gameResources)->unknown_2cc_[var12];
         DestroyPartyMemberSlotAllocators_020545b8(var6);
-        if (kind == 4) func_02054464(var6, var13, var14);
+        if (kind == 4) InitNPCCompanionSlotAllocators_02054464(var6, var13, var14);
         else InitPartyMemberSlotAllocators_020542b4(var6, var13, var14);
     }
     Struct_ov017_0218f064* var15 = (Struct_ov017_0218f064*)gameResources;
@@ -155,7 +155,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         if (partyMember) partyMember->partyOrderIndex_2d2_ = GetNextPartyOrderIndex_ov017_02192548();
     } else if (kind == 0x4000) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_760);
-        func_020415d8((Struct_020415d8*)partyMember);
+        InitNPCGameObject_020415d8((Struct_020415d8*)partyMember);
     } else if (kind == 4) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_724);
         InitCompanion_02054664((Struct_02054664*)partyMember);

@@ -8,8 +8,8 @@ extern char gUpMarkAboveTagFormat_020eff93;
 extern "C" int func_020d2ff0(const char* string);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
-// USA: func_02041ed8
-extern "C" ARM int func_02041ed8(char* arg0, int arg1, int arg2, int arg3) {
-    char* var0 = arg0 + func_020d2ff0(arg0);
-    return (var0 + sprintf(var0, &gUpMarkAboveTagFormat_020eff93, arg1, arg2, arg3)) - arg0;
+// USA: AppendUpMarkAboveTag_02041ed8
+extern "C" ARM int AppendUpMarkAboveTag_02041ed8(char* buffer, int entryIndex, int isPressed, int distance) {
+    char* end = buffer + func_020d2ff0(buffer);
+    return (end + sprintf(end, &gUpMarkAboveTagFormat_020eff93, entryIndex, isPressed, distance)) - buffer;
 }

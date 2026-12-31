@@ -259,58 +259,58 @@ extern "C" ARM char* FormatDoubleInHexadecimal_020026b4(long double value, char*
     return text;
 }
 
-// USA: func_02002b90
-extern "C" ARM void func_02002b90(Struct_020026b4* arg0, int arg1) {
-    char  var0;
-    char* var1;
-    int   var2;
+// USA: RoundPrintableDecimal_02002b90
+extern "C" ARM void RoundPrintableDecimal_02002b90(Struct_020026b4* decimal, int digitCount) {
+    char  digitValue;
+    char* digitCursor;
+    int   hasCarry;
 
-    if (arg1 < 0) {
+    if (digitCount < 0) {
     return_zero:
-        arg0->exponent_2_        = 0;
-        arg0->unknown_4_.unknown_0_ = 1;
-        *arg0->unknown_4_.unknown_1_  = '0';
+        decimal->exponent_2_        = 0;
+        decimal->unknown_4_.unknown_0_ = 1;
+        *decimal->unknown_4_.unknown_1_  = '0';
         return;
     }
 
-    if (arg1 >= arg0->unknown_4_.unknown_0_) {
+    if (digitCount >= decimal->unknown_4_.unknown_0_) {
         return;
     }
 
-    var1 = (char*)arg0->unknown_4_.unknown_1_ + arg1 + 1;
-    var0 = *--var1 - '0';
+    digitCursor = (char*)decimal->unknown_4_.unknown_1_ + digitCount + 1;
+    digitValue = *--digitCursor - '0';
 
-    if (var0 == 5) {
-        char* var3 = &((char*)arg0->unknown_4_.unknown_1_)[arg0->unknown_4_.unknown_0_];
+    if (digitValue == 5) {
+        char* droppedDigitCursor = &((char*)decimal->unknown_4_.unknown_1_)[decimal->unknown_4_.unknown_0_];
 
-        while (--var3 > var1 && *var3 == '0')
+        while (--droppedDigitCursor > digitCursor && *droppedDigitCursor == '0')
             ;
-        var2 = (var3 == var1) ? var1[-1] & 1 : 1;
+        hasCarry = (droppedDigitCursor == digitCursor) ? digitCursor[-1] & 1 : 1;
     } else {
-        var2 = (var0 > 5);
+        hasCarry = (digitValue > 5);
     }
 
-    while (arg1 != 0) {
-        var0 = *--var1 - '0' + var2;
+    while (digitCount != 0) {
+        digitValue = *--digitCursor - '0' + hasCarry;
 
-        if ((var2 = (var0 > 9)) != 0 || var0 == 0) {
-            --arg1;
+        if ((hasCarry = (digitValue > 9)) != 0 || digitValue == 0) {
+            --digitCount;
         } else {
-            *var1 = var0 + '0';
+            *digitCursor = digitValue + '0';
             break;
         }
     }
 
-    if (var2 != 0) {
-        arg0->exponent_2_ += 1;
-        arg0->unknown_4_.unknown_0_ = 1;
-        *arg0->unknown_4_.unknown_1_  = '1';
+    if (hasCarry != 0) {
+        decimal->exponent_2_ += 1;
+        decimal->unknown_4_.unknown_0_ = 1;
+        *decimal->unknown_4_.unknown_1_  = '1';
         return;
-    } else if (arg1 == 0) {
+    } else if (digitCount == 0) {
         goto return_zero;
     }
 
-    arg0->unknown_4_.unknown_0_ = arg1;
+    decimal->unknown_4_.unknown_0_ = digitCount;
 }
 
 // USA: FormatDoubleInDecimal_02002cb4
@@ -392,7 +392,7 @@ extern "C" ARM char* FormatDoubleInDecimal_02002cb4(long double value, char* tex
         case 'G':
 
             if (decimal.unknown_4_.unknown_0_ > conversion.precision_c_) {
-                func_02002b90(&decimal, conversion.precision_c_);
+                RoundPrintableDecimal_02002b90(&decimal, conversion.precision_c_);
             }
 
             if (decimal.exponent_2_ < -4 || decimal.exponent_2_ >= conversion.precision_c_) {
@@ -426,7 +426,7 @@ extern "C" ARM char* FormatDoubleInDecimal_02002cb4(long double value, char* tex
         e_format:
 
             if (decimal.unknown_4_.unknown_0_ > conversion.precision_c_ + 1) {
-                func_02002b90(&decimal, conversion.precision_c_ + 1);
+                RoundPrintableDecimal_02002b90(&decimal, conversion.precision_c_ + 1);
             }
 
             var4    = decimal.exponent_2_;
@@ -484,7 +484,7 @@ extern "C" ARM char* FormatDoubleInDecimal_02002cb4(long double value, char* tex
             }
 
             if (fractionDigitCount > conversion.precision_c_) {
-                func_02002b90(&decimal, decimal.unknown_4_.unknown_0_ - (fractionDigitCount - conversion.precision_c_));
+                RoundPrintableDecimal_02002b90(&decimal, decimal.unknown_4_.unknown_0_ - (fractionDigitCount - conversion.precision_c_));
 
                 if ((fractionDigitCount = -decimal.exponent_2_ + decimal.unknown_4_.unknown_0_ - 1) < 0) {
                     fractionDigitCount = 0;

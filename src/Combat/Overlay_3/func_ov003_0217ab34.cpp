@@ -66,9 +66,9 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" struct Struct_ov003_02179e18* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
-extern "C" unsigned short func_ov003_0217b200(void** arg0);
+extern "C" unsigned short GetRepeatedKey_ov003_0217b200(void** keyRepeat);
 extern "C" int CountItemInBags_02086bf4(char* party, int itemId);
-extern "C" int func_ov003_02179e18(struct Struct_ov003_02179e18* arg0);
+extern "C" int GetShopSellableCount_ov003_02179e18(struct Struct_ov003_02179e18* item);
 extern "C" void ReceiveShopSaleGold_ov003_02175d78(char* shop);
 
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
@@ -200,7 +200,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         }
         int keyEvent = UpdateKeyRepeat_02081f20(shop->keyRepeat_88c_, GameState::GetInstance()->GetTickCount());
         if ((unsigned short)(keyEvent + 0xffff) <= 1) {
-            unsigned short repeatedKey = func_ov003_0217b200((void**)shop->keyRepeat_88c_);
+            unsigned short repeatedKey = GetRepeatedKey_ov003_0217b200((void**)shop->keyRepeat_88c_);
             if (repeatedKey == 0x40) {
                 quantityDelta = 1;
             } else if (repeatedKey == 0x80) {
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         if (quantityDelta != 0) {
             int newQuantity = shop->quantity_103c_ + quantityDelta;
             int maxQuantity = CountItemInBags_02086bf4(party, shop->itemId_103a_);
-            int sellableCount = func_ov003_02179e18(shop->pSelectedItem_8_);
+            int sellableCount = GetShopSellableCount_ov003_02179e18(shop->pSelectedItem_8_);
             if (sellableCount < maxQuantity) {
                 maxQuantity = sellableCount;
             }

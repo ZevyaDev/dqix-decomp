@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_02029140 func_02028a20
-#endif
 
 extern "C" void InitTextWindow_0204c684(void*);
 extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
@@ -26,38 +23,38 @@ struct Struct_02029140 {
     char unknown_c6_[0xe0 - 0xc6];
 };
 
-// USA: func_02029140
-extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
+// USA: DrawScreenText_02029140
+extern "C" ARM void DrawScreenText_02029140(int x, int y, void* text) {
 #if defined(jpn)
     if (gScreenBitmap_020fe9a4 == 0) return;
 #else
     if (glyphBitmapContext.pBitmap_0_ == NULL) return;
 #endif
-    if (arg0 >= 0x100 || arg1 >= 0xc0) return;
-    if (arg2 == 0) return;
+    if (x >= 0x100 || y >= 0xc0) return;
+    if (text == 0) return;
 
-    Struct_02029140 var0;
-    InitTextWindow_0204c684(&var0);
+    Struct_02029140 textWindow;
+    InitTextWindow_0204c684(&textWindow);
 
-    unsigned char var1 = var0.flags_c5_;
-    var0.width_a8_ = 0x20;
-    var0.height_aa_ = 0x18;
-    unsigned char var2 = var1 & ~4;
+    unsigned char windowFlags = textWindow.flags_c5_;
+    textWindow.width_a8_ = 0x20;
+    textWindow.height_aa_ = 0x18;
+    unsigned char remainingFlags = windowFlags & ~4;
 #if defined(jpn)
-    var0.pCharacterData_8_ = gScreenBitmap_020fe9a4;
+    textWindow.pCharacterData_8_ = gScreenBitmap_020fe9a4;
 #else
-    var0.pCharacterData_8_ = glyphBitmapContext.pBitmap_0_;
+    textWindow.pCharacterData_8_ = glyphBitmapContext.pBitmap_0_;
 #endif
-    var0.flags_c5_ = var2 & ~0x10;
+    textWindow.flags_c5_ = remainingFlags & ~0x10;
 
 #if defined(jpn)
-    int var3 = *(((int*)&gScreenBitmap_020fe9a4) + 1);
+    int textColorIndex = *(((int*)&gScreenBitmap_020fe9a4) + 1);
 #else
-    int var3 = glyphBitmapContext.textColorIndex_4_;
+    int textColorIndex = glyphBitmapContext.textColorIndex_4_;
 #endif
-    unsigned char var4 = (&gScreenBitmapTextColorIndices_020e7380)[var3];
+    unsigned char colorIndex = (&gScreenBitmapTextColorIndices_020e7380)[textColorIndex];
 
-    short var5;
-    short var6;
-    func_0204f41c(&var0, (short)arg0, (short)arg1, arg2, 8, var4, &var5, &var6, 1);
+    short textWidth;
+    short textHeight;
+    func_0204f41c(&textWindow, (short)x, (short)y, text, 8, colorIndex, &textWidth, &textHeight, 1);
 }

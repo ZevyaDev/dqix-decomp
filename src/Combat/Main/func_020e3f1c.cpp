@@ -139,9 +139,9 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void CloseMessageWindow_02043124(void* window);
 

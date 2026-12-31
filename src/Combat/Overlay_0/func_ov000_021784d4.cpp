@@ -42,7 +42,7 @@ struct Struct_ov000_02178074_4 {
 extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
 
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_021784d4_2* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void BuildBattleLineUpMenuText_ov000_02178648(struct Struct_ov000_021784d4_2* battleUI, void* buffer);
+extern "C" void BuildBattleLineUpMenuText_ov000_02178648(struct Struct_ov000_021784d4_2* battleUI, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_021784d4* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

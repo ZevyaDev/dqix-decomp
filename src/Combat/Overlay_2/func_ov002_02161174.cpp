@@ -15,9 +15,9 @@ struct Struct_020466c8;
 extern "C" void SetMessageCanvasWindow_020466c8(struct Struct_020466c8* messageWindow, int canvasWindow);
 
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 
 struct Struct_ov002_02161174 { char unknown_0_[RG(0xbb8, 0xa80)]; int activeWindowId_bb8_; };

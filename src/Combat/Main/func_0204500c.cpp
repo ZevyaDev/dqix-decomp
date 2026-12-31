@@ -10,7 +10,7 @@
 
 #if defined(jpn)
 
-extern "C" void func_02044f3c(void*, const char*, int);
+extern "C" void ContinueMessage_02044f3c(void*, const char*, int);
 extern "C" void func_0206cb14(void*, int, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void*, int);
 extern "C" void func_02041bbc(Struct_0204166c*);
@@ -37,7 +37,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void* InitNoun_020e46c4(void*);
 extern "C" void func_020dcf7c(int, void*);
 extern "C" int func_020d2ff0(const char*);
-extern "C" void func_02044f3c(struct MessageWindow_02021b84* arg0, const char* arg1, int arg2);
+extern "C" void ContinueMessage_02044f3c(struct MessageWindow_02021b84* window, const char* text, int isDrawnOnBG);
 extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4*, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void func_020416c0(struct Struct_0204166c*);
@@ -67,7 +67,7 @@ extern int gSoundEffectManager_02108760;
 
 #if defined(jpn)
 // USA: StartMessage_0204500c
-extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int arg2) {
+extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int isDrawnOnBG) {
     if (text == 0) return;
     for (int var0 = 0; var0 < 4; var0++) {
         window->unknown_177c_[var0] = -1;
@@ -82,7 +82,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
     window->unknown_880_ = 0;
     window->unknown_1788_ = 12;
     if (window->messageState_9a0_ == 3) {
-        func_02044f3c(window, text, arg2);
+        ContinueMessage_02044f3c(window, text, isDrawnOnBG);
     } else {
         unsigned short var1 = window->unknown_1772_;
         unsigned short* var2 = window->unknown_1752_;
@@ -144,9 +144,9 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->isDrawnOnBG_19cc_ = 0;
         window->unknown_17ff_.unknown_0_0_ = 0;
         window->isCharacterDataClearPending_19cd_ = 0;
-        if (arg2 == 1) {
+        if (isDrawnOnBG == 1) {
             window->isDrawnOnBG_19cc_ = 1;
-        } else if (arg2 == 1) {
+        } else if (isDrawnOnBG == 1) {
 
             window->unknown_17ff_.unknown_0_0_ = 1;
         }
@@ -159,8 +159,8 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
             window->unknown_44_ = 0;
             ClearMessageTextTexture_0204394c((Struct_0204394c*)window->pTextureArena_1e28_);
         }
-        func_020698d8(window, window->unknown_1788_, text, window->unknown_2c_);
-        func_02069ecc((Struct_0204500c_5*)window, window->unknown_2c_, window->unknown_30_);
+        func_020698d8(window, window->unknown_1788_, text, window->pWorkBuffer_2c_);
+        func_02069ecc((Struct_0204500c_5*)window, window->pWorkBuffer_2c_, window->unknown_30_);
         func_0206c570(window, window->unknown_30_);
         SetMessageWindowRect_02042b98(window, 2, 0x74, 0xfc, 0x4a);
         window->unknown_1728_ = 2;
@@ -203,7 +203,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
 }
 #else
 // USA: StartMessage_0204500c
-extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window, const char* text, int arg2, int arg3) {
+extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window, const char* text, int isDrawnOnBG, int arg3) {
     GameState* var8 = GameState::GetInstance();
 
     short var9 = var8->unknown_7f58_;
@@ -247,7 +247,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
     window->unknown_195a_ = 8;
 
     if (window->messageState_9a0_ == 3) {
-        func_02044f3c(window, text, arg2);
+        ContinueMessage_02044f3c(window, text, isDrawnOnBG);
     } else {
         unsigned short var18 = window->unknown_1942_;
         for (unsigned short var19 = 0; var19 < var18; var19++) {
@@ -309,9 +309,9 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->isDrawnOnBG_19cc_ = 0;
         window->unknown_19ce_ = 0;
         window->isCharacterDataClearPending_19cd_ = 0;
-        if (arg2 == 1) {
+        if (isDrawnOnBG == 1) {
             window->isDrawnOnBG_19cc_ = 1;
-        } else if (arg2 == 1) {
+        } else if (isDrawnOnBG == 1) {
 
             window->unknown_19ce_ = 1;
         }
@@ -324,8 +324,8 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
             window->unknown_44_ = 0;
             ClearMessageTextTexture_0204394c((struct Struct_0204394c*)window->pTextureArena_1e28_);
         }
-        char* var21 = window->unknown_60_;
-        char* var22 = window->unknown_64_;
+        char* var21 = window->pWorkBuffer_60_;
+        char* var22 = window->pSecondWorkBuffer_64_;
         func_0206831c(window, text, var21);
         func_02068418(window, var21, var22, window->unknown_19dc_);
         func_02068f40(window, var22, var21, window->unknown_19dc_);

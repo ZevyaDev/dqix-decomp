@@ -72,7 +72,7 @@ extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" Struct_ov004_02169658_3* func_ov023_021f6524(void* arg0, int arg1);
 extern "C" Struct_ov004_02169658_3* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
 extern "C" Struct_ov004_02169658_3* FindMenuNumber_ov004_02168a38(void* menu, int id);
-extern "C" Struct_ov004_02169658_3* func_ov004_02168ad4(void* arg0, int arg1);
+extern "C" Struct_ov004_02169658_3* FindMenuAnimatedSprite_ov004_02168ad4(void* menu, int id);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 #if defined(jpn)
 extern "C" void func_ov004_02168ed8(void* arg0, int arg1, int arg2);
@@ -128,7 +128,7 @@ extern "C" ARM int ShowOwnRecords_ov004_02169658(struct Struct_ov004_02169658_2*
     Struct_ov004_02169658_3* firstNameLabel = FindMenuTextLabel_ov004_02168a6c(menu, 0xc8);
     firstNameLabel->inline_ov004_02169658_29(0);
     firstNameLabel->inline_ov004_02169658_11(0);
-    Struct_ov004_02169658_3* cursorSprite = func_ov004_02168ad4(menu, 2);
+    Struct_ov004_02169658_3* cursorSprite = FindMenuAnimatedSprite_ov004_02168ad4(menu, 2);
     struct Struct_ov004_021700e0 spritePosition = gPalsCursorPosition_ov004_021700e0;
     cursorSprite->inline_ov004_02169658_19(&spritePosition);
     gPalsMenu_ov004_02171030->isOwnRecordsShown_198_ = 1;

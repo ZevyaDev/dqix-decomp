@@ -38,9 +38,9 @@ extern "C" Struct_ov017_021aa1ac_2* GetMessageWindow_020421a0(void);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" int func_ov017_021aa080(void);
 

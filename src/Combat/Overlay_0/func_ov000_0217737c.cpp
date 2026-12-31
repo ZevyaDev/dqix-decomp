@@ -19,9 +19,9 @@ extern const Struct_ov000_021845c6 data_ov000_021845c6;
 #endif
 
 // USA: BuildBattlePartyCommandMenuText_ov000_0217737c
-extern "C" ARM void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleUI, char* text) {
+extern "C" ARM void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleUI, char* textBuffer) {
     char* battleUIBytes = (char*)battleUI;
-    if (text == 0) {
+    if (textBuffer == 0) {
         return;
     }
     int commandOrder[4];
@@ -37,9 +37,9 @@ extern "C" ARM void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleU
     int entryCount = 0;
 #endif
     if (HasCursorFrame_ov000_0217542c(battleUIBytes)) {
-        AppendFrameTag_02041c08(text, commandRow, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, commandRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(text, commandRow);
+    AppendCursorTag_02041ea4(textBuffer, commandRow);
     int separatorStringId = 0;
     for (int i = 0; i < 4; i++) {
         int command = commandOrder[i];
@@ -48,14 +48,14 @@ extern "C" ARM void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleU
         }
         if (entryCount != 0) {
             int separator = ((int)((StringList*)((struct Struct_0201099c_3*)(battleUIBytes + 0xb8)))->GetString(separatorStringId));
-            AppendText_02042058(text, (const char*)separator);
+            AppendText_02042058(textBuffer, (const char*)separator);
         }
 #if defined(jpn)
         char* commandName = commandNames.names_0_[command];
 #else
         int commandName = ((int)GetGameString((eGameString)(data_ov000_021834c4[command])));
 #endif
-        AppendMenuEntry_02041b70(text, entryCount, (const char*)commandName);
+        AppendMenuEntry_02041b70(textBuffer, entryCount, (const char*)commandName);
         entryCount++;
     }
 }

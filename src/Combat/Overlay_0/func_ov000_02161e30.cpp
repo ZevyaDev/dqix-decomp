@@ -19,7 +19,7 @@ struct Struct_ov000_02161e30_3 {
 };
 struct Struct_ov000_02161e30_4 {
     unsigned short monsterId_0_;
-    unsigned char isQueued_2_;
+    unsigned char enemySlots_2_;
     char unknown_3_[7];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char aliveEnemyCount_a_4_ : 4;
@@ -109,7 +109,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     encounter->enemyGroups_4_[groupIndex].aliveEnemyCount_a_4_ = 1;
     encounter->enemyGroups_4_[groupIndex].enemyCount_a_0_ = 1;
     encounter->enemyGroups_4_[groupIndex].monsterId_0_ = monsterId;
-    encounter->enemyGroups_4_[groupIndex].isQueued_2_ = combatantIndex - 0xc0;
+    encounter->enemyGroups_4_[groupIndex].enemySlots_2_ = combatantIndex - 0xc0;
     int isMonsterKindFound = 0;
     int monsterKindIndex = 0;
     for (int i = 0; i < encounter->monsterKindCount_1_6_; i++) {

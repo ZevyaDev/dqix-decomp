@@ -15,28 +15,28 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" void func_02050678(Struct_0208d42c*, short, short, const char*, int, unsigned char, short*, short*);
 #endif
 
-// USA: func_0208d42c
-extern "C" ARM void func_0208d42c(void*, Struct_0208d42c* arg1, short arg2, short arg3, int arg4, unsigned char arg5, unsigned char arg6, unsigned char arg7, unsigned char arg8) {
-    if (arg1) {
-        char var0[8];
-        short var1, var2;
-        short var3 = 0;
-        __clear(var0, 8);
+// USA: DrawQuestDisplayNumber_0208d42c
+extern "C" ARM void DrawQuestDisplayNumber_0208d42c(void*, Struct_0208d42c* textWindow, short x, short y, int number, unsigned char color, unsigned char digitCount, unsigned char isRightAligned, unsigned char isZeroPadded) {
+    if (textWindow) {
+        char numberText[8];
+        short textWidth, textHeight;
+        short offsetX = 0;
+        __clear(numberText, 8);
 #if defined(jpn)
-        if (arg8) {
-            if (arg6 == 2) sprintf(var0, gTwoDigitFormat_jpn_020f12e0, arg4);
-            else sprintf(var0, gFourDigitFormat_jpn_020f12e5, arg4);
-        } else sprintf(var0, data_020f129b, arg4);
-        int var4 = func_020d2ff0(var0);
-        if (arg7) var3 = (arg6 - var4) * 8;
-        func_02050678(arg1, arg2 + var3, arg3, var0, 8, arg5, &var1, &var2);
+        if (isZeroPadded) {
+            if (digitCount == 2) sprintf(numberText, gTwoDigitFormat_jpn_020f12e0, number);
+            else sprintf(numberText, gFourDigitFormat_jpn_020f12e5, number);
+        } else sprintf(numberText, data_020f129b, number);
+        int characterCount = func_020d2ff0(numberText);
+        if (isRightAligned) offsetX = (digitCount - characterCount) * 8;
+        func_02050678(textWindow, x + offsetX, y, numberText, 8, color, &textWidth, &textHeight);
 #else
-        if (arg8) {
-            if (arg6 == 2) sprintf(var0, &gTwoDigitFormat_020f120d, arg4);
-            else sprintf(var0, &gFourDigitFormat_020f1212, arg4);
-        } else sprintf(var0, &gDecimalFormat_020f1217, arg4);
-        if (arg7) var3 = -func_020420e8(var0, 0);
-        func_0204f41c(arg1, arg2 + var3, arg3, var0, 8, arg5, &var1, &var2, 0);
+        if (isZeroPadded) {
+            if (digitCount == 2) sprintf(numberText, &gTwoDigitFormat_020f120d, number);
+            else sprintf(numberText, &gFourDigitFormat_020f1212, number);
+        } else sprintf(numberText, &gDecimalFormat_020f1217, number);
+        if (isRightAligned) offsetX = -func_020420e8(numberText, 0);
+        func_0204f41c(textWindow, x + offsetX, y, numberText, 8, color, &textWidth, &textHeight, 0);
 #endif
     }
 }

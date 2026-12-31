@@ -55,13 +55,13 @@ struct Struct_02040c2c {
 
 struct Struct_0203c818_2;
 extern "C" void UpdateNPCSprite_0203c818(Struct_0203c818_2*, void*, int, int);
-extern "C" void func_02040f48(struct Struct_0203dd20* arg0, void* arg1);
+extern "C" void StartNPCWanderMovement_02040f48(struct Struct_0203dd20* npc, void* npcPosition);
 extern "C" int rand(void);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" void* GetCameraFieldOfViewPointer_0202ed6c(void* camera);
 
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
-extern "C" void func_0204117c(struct Struct_02040c2c_5* arg0, struct Position_02028460_3* arg1);
+extern "C" void StartNPCPathMovement_0204117c(struct Struct_02040c2c_5* npc, struct Position_02028460_3* npcPosition);
 extern "C" void UpdateNPCModelObject_02041298(struct Struct_02040c2c_4* modelObject, int deltaTime);
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
 extern "C" void GetNPCRotation_020407c4(struct Struct_020407c4* outRotation, struct Struct_020407c4_2* npc);
@@ -89,11 +89,11 @@ extern "C" ARM void UpdateNPC_02040c2c(struct Struct_0203dd20* npc, void* camera
                         switch (npc->pPlacement_c_->movementType_1f_) {
                         case 7:
                         case 8:
-                            func_02040f48(npc, &spritePosition);
+                            StartNPCWanderMovement_02040f48(npc, &spritePosition);
                             break;
                         case 9:
                         case 10:
-                            func_0204117c((struct Struct_02040c2c_5*)npc, (struct Position_02028460_3*)&spritePosition);
+                            StartNPCPathMovement_0204117c((struct Struct_02040c2c_5*)npc, (struct Position_02028460_3*)&spritePosition);
                             break;
                         }
                         if (npc->flags_0_ & 8) {
@@ -121,11 +121,11 @@ extern "C" ARM void UpdateNPC_02040c2c(struct Struct_0203dd20* npc, void* camera
                             switch (npc->pPlacement_c_->movementType_1f_) {
                             case 7:
                             case 8:
-                                func_02040f48(npc, &modelObject->obj3D_0_.position_);
+                                StartNPCWanderMovement_02040f48(npc, &modelObject->obj3D_0_.position_);
                                 break;
                             case 9:
                             case 10:
-                                func_0204117c((struct Struct_02040c2c_5*)npc, (struct Position_02028460_3*)&modelObject->obj3D_0_.position_);
+                                StartNPCPathMovement_0204117c((struct Struct_02040c2c_5*)npc, (struct Position_02028460_3*)&modelObject->obj3D_0_.position_);
                                 break;
                             }
                             if (npc->flags_0_ & 8) {

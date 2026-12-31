@@ -62,7 +62,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetQuestItemSteal_ov000_0215fa70(void* battle, short stealQuestId, short stealMonsterId, short stolenItemId);
 extern "C" void* func_0202ae18(void);
@@ -111,11 +111,11 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char*, int, int, int);
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
 extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(void* arg0, int isVisible);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
-extern "C" Struct_ov023_021f2e6c_9* func_0202ed64(void* arg0);
+extern "C" Struct_ov023_021f2e6c_9* GetCameraViewPointer_0202ed64(void* camera);
 extern "C" void InitBattleCamera_ov000_0216d2d0(void* camera);
 struct Struct_0202ed0c_2;
 struct Struct_0202ed0c;
-extern "C" void func_0202ed0c(Struct_0202ed0c_2*, Struct_0202ed0c*);
+extern "C" void SetCameraView_0202ed0c(Struct_0202ed0c_2*, Struct_0202ed0c*);
 
 extern "C" int* _ZZ21inline_ov023_021f4c04vE1s;
 extern char gMusicManager_02109bf4;
@@ -484,9 +484,9 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                             SetCombatantOffBattlefield_02049f3c(shownEnemy);
                             *(unsigned char*)(battleScene + Enum_ov023_021f2e6c_21950) = 0;
                             void* camera = GetBattleCamera_ov000_02160f14(battleScene);
-                            Struct_ov023_021f2e6c_9 savedCamera = *func_0202ed64(camera);
+                            Struct_ov023_021f2e6c_9 savedCamera = *GetCameraViewPointer_0202ed64(camera);
                             InitBattleCamera_ov000_0216d2d0(camera);
-                            func_0202ed0c((Struct_0202ed0c_2*)camera, (Struct_0202ed0c*)&savedCamera);
+                            SetCameraView_0202ed0c((Struct_0202ed0c_2*)camera, (Struct_0202ed0c*)&savedCamera);
                             InitEnemy_02048614(shownEnemy);
                             *(short*)(battleScene + Enum_ov023_021f2e6c_21946) = 0;
                             isFinished = 1;

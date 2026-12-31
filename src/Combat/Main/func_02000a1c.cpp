@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02000a1c  (semantic: NitroSDK crt0 do_autoload)
+// USA: LoadStartupSections_02000a1c  (semantic: NitroSDK crt0 do_autoload)
 extern "C" char BuildInfo[];
 extern "C" int AutoloadCallback();
 
-extern "C" ARM asm void func_02000a1c(void) {
+extern "C" ARM asm void LoadStartupSections_02000a1c(void) {
     ldr r0, =BuildInfo
     ldr r1, [r0, #0]
     ldr r2, [r0, #4]

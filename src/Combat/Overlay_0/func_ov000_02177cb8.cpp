@@ -12,7 +12,7 @@
 #include "std_library_functions.h"
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* buffer);
+extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* textBuffer);
 
 struct TextWindowManager_0205d5d0;
 // USA: RefreshPartyMemberWeaponListText_ov000_02177cb8

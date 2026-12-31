@@ -6,9 +6,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov005_02158878 func_ov005_02159e70
-#endif
 #include <std_library_functions.h>
 #include "Input/Input.h"
 
@@ -48,50 +45,50 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
 extern "C" int IsEquipMenuConfirmPressed_ov005_02157190(void* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
-// USA: func_ov005_02158878
-extern "C" ARM void func_ov005_02158878(Struct_ov005_02153954* arg0) {
-    UpdateTextWindowManager_0205d0e0(&arg0->unknown_ee4_);
-    if (arg0->unknown_3dd0_ == 0) {
-        OpenEquipMenuMessageWindow_ov005_021589f4(arg0);
-        arg0->unknown_3dd0_++;
+// USA: UpdateEquipMenuMessage_ov005_02158878
+extern "C" ARM void UpdateEquipMenuMessage_ov005_02158878(Struct_ov005_02153954* equipMenuUI) {
+    UpdateTextWindowManager_0205d0e0(&equipMenuUI->unknown_ee4_);
+    if (equipMenuUI->unknown_3dd0_ == 0) {
+        OpenEquipMenuMessageWindow_ov005_021589f4(equipMenuUI);
+        equipMenuUI->unknown_3dd0_++;
         return;
     }
-    if (arg0->unknown_3dd0_ == 1) {
-        if (IsTextWindowReady_0204c7cc((unsigned char*)(FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_ee4_, 0)))) {
-            if (arg0->unknown_3dd1_ == 0xc || arg0->unknown_3dd1_ == 0xd)
-                arg0->flags_3dcc_ |= 0x10000;
+    if (equipMenuUI->unknown_3dd0_ == 1) {
+        if (IsTextWindowReady_0204c7cc((unsigned char*)(FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&equipMenuUI->unknown_ee4_, 0)))) {
+            if (equipMenuUI->unknown_3dd1_ == 0xc || equipMenuUI->unknown_3dd1_ == 0xd)
+                equipMenuUI->flags_3dcc_ |= 0x10000;
         }
-        arg0->unknown_3dd0_++;
+        equipMenuUI->unknown_3dd0_++;
         return;
     }
-    if (arg0->unknown_3dd0_ != 2)
+    if (equipMenuUI->unknown_3dd0_ != 2)
         return;
-    int var0;
-    unsigned char var1;
-    var1 = g_touchInput.pressed_;
-    var0 = 0;
-    int var2 = IsEquipMenuConfirmPressed_ov005_02157190(arg0);
-    if (var2 | var1) {
-        PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, var0);
-        if (arg0->unknown_3dd2_ != 0) {
-            arg0->unknown_3dd1_ = arg0->unknown_3dd2_;
-            arg0->unknown_3dd2_ = 0;
-            memset(arg0->unknown_e10_, var0, LOW_REGION(0x800, 0x960));
-            BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
+    int isCloseRequested;
+    unsigned char isTouchPressed;
+    isTouchPressed = g_touchInput.pressed_;
+    isCloseRequested = 0;
+    int isConfirmPressed = IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI);
+    if (isConfirmPressed | isTouchPressed) {
+        PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, isCloseRequested);
+        if (equipMenuUI->unknown_3dd2_ != 0) {
+            equipMenuUI->unknown_3dd1_ = equipMenuUI->unknown_3dd2_;
+            equipMenuUI->unknown_3dd2_ = 0;
+            memset(equipMenuUI->unknown_e10_, isCloseRequested, LOW_REGION(0x800, 0x960));
+            BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->unknown_e10_);
 #if defined(jpn)
-            SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&arg0->unknown_ee4_, var0, (int)arg0->unknown_e10_, 1);
+            SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&equipMenuUI->unknown_ee4_, isCloseRequested, (int)equipMenuUI->unknown_e10_, 1);
 #else
-            SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&arg0->unknown_ee4_, var0, (int)arg0->unknown_e10_, 1, var0);
+            SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&equipMenuUI->unknown_ee4_, isCloseRequested, (int)equipMenuUI->unknown_e10_, 1, isCloseRequested);
 #endif
             return;
         }
-        var0 = 1;
+        isCloseRequested = 1;
     } else if (g_keyManager.TestKeysPressed(2)) {
-        var0 = 1;
+        isCloseRequested = 1;
     }
-    if (var0) {
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&arg0->unknown_ee4_, 0);
-        arg0->unknown_3dd0_ = 0;
-        arg0->unknown_3dd1_ = 0;
+    if (isCloseRequested) {
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&equipMenuUI->unknown_ee4_, 0);
+        equipMenuUI->unknown_3dd0_ = 0;
+        equipMenuUI->unknown_3dd1_ = 0;
     }
 }

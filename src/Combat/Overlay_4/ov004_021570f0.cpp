@@ -1977,7 +1977,6 @@ extern "C" ARM int func_ov004_021599b4(void* arg0) {
 
 #if defined(jpn)
 #define data_ov004_0216fb50 data_ov004_021702d8
-#define func_ov004_02159bcc func_ov004_0215ac28
 #endif
 
 struct Struct_ov004_02159a2c { char unknown_0_[0x32]; short memberSelection_32_[4]; short memberCount_3a_; };
@@ -1986,7 +1985,7 @@ struct Struct_ov004_0216fb50 { int unknown_0_[4]; };
 extern Struct_ov004_0216fb50 data_ov004_0216fb50;
 struct Struct_ov004_02159a2c_2 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 extern "C" int GetEquipRestrictions_020dd4c4(int, struct ItemData_020dd4c4_3*);
-extern "C" int func_ov004_02159bcc(void* arg0);
+extern "C" int PutPurchasedDQVCEquipmentInBag_ov004_02159bcc(void* menu);
 
 // USA: func_ov004_02159a2c
 extern "C" ARM int func_ov004_02159a2c(void* arg0) {
@@ -2014,7 +2013,7 @@ extern "C" ARM int func_ov004_02159a2c(void* arg0) {
             if (!GetEquipRestrictions_020dd4c4((signed char)var6.unknown_0_[var9], (ItemData_020dd4c4_3*)var4)) break;
         }
         if (var9 == var8) {
-            func_ov004_02159bcc(arg0);
+            PutPurchasedDQVCEquipmentInBag_ov004_02159bcc(arg0);
         } else {
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0x38b);
         }
@@ -2025,7 +2024,6 @@ extern "C" ARM int func_ov004_02159a2c(void* arg0) {
 }
 
 #undef data_ov004_0216fb50
-#undef func_ov004_02159bcc
 
 // USA: func_ov004_02159b74
 extern "C" ARM int func_ov004_02159b74(void* arg0) {
@@ -2043,13 +2041,10 @@ extern "C" ARM int func_ov004_02159b8c(void* arg0) {
     return 0;
 }
 
-#if defined(jpn)
-#define func_ov004_02159bcc func_ov004_0215ac28
-#endif
 
 struct Struct_ov004_02159bcc {
     SafeAllocator unknown_0_;
-    unsigned char unknown_14_[0x18];
+    unsigned char itemTable_14_[0x18];
     ItemTable_0201099c_10* pItemTable_2c_;
     void* unknown_30_;
     int unknown_34_;
@@ -2059,37 +2054,36 @@ extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" void DestroyItemContext_0207cc0c(char* itemContext);
 extern "C" int AddItemToEquipmentBag_0207d134(struct ItemContext_0207d134*, short, int);
 
-// USA: func_ov004_02159bcc
-extern "C" ARM int func_ov004_02159bcc(void* arg0) {
+// USA: PutPurchasedDQVCEquipmentInBag_ov004_02159bcc
+extern "C" ARM int PutPurchasedDQVCEquipmentInBag_ov004_02159bcc(void* menu) {
 #if !defined(jpn)
-    struct ItemTable_0201099c_10* var0 = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    if (var0 == NULL) return 0;
-    struct ItemData_0201099c_9* var1 = FindItemData_020dedd0(var0, *(short*)(((char*)data_ov004_021707e0) + 0xe));
-    if (var1 == NULL) return 0;
-    int var2 = ((int)FindNounInTable_020e5294(((char*)data_ov004_021707e0) + 0x8c, *(short*)((char*)var1 + 0x18)));
-    *(int*)((char*)(int)GetMessageWindow_020421a0() + 0x18) = var2;
+    struct ItemTable_0201099c_10* itemTable = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(menu, 5));
+    if (itemTable == NULL) return 0;
+    struct ItemData_0201099c_9* item = FindItemData_020dedd0(itemTable, *(short*)(((char*)data_ov004_021707e0) + 0xe));
+    if (item == NULL) return 0;
+    int itemNoun = ((int)FindNounInTable_020e5294(((char*)data_ov004_021707e0) + 0x8c, *(short*)((char*)item + 0x18)));
+    *(int*)((char*)(int)GetMessageWindow_020421a0() + 0x18) = itemNoun;
     ((char*)data_ov004_021707e0)[0x12] = (char)0xff;
 #endif
     if (*(unsigned char*)(((char*)data_ov004_021707e0) + 0x47) == 0) {
-        ItemTable_0201099c_10* var3 = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-        if (var3 != NULL) {
-            Struct_ov004_02159bcc var4;
-            InitItemTable_020de824(var4.unknown_14_);
-            ResetItemContext_0207cbe8((char*)&var4);
-            ResetItemContext_0207cbe8((char*)&var4);
-            var4.pItemTable_2c_ = var3;
-            AddItemToEquipmentBag_0207d134((ItemContext_0207d134*)(&var4), *(short*)(((char*)data_ov004_021707e0) + 0xe), *(signed char*)(((char*)data_ov004_021707e0) + 0x11));
-            DestroyItemContext_0207cc0c((char*)&var4);
+        ItemTable_0201099c_10* contextItemTable = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(menu, 5));
+        if (contextItemTable != NULL) {
+            Struct_ov004_02159bcc itemContext;
+            InitItemTable_020de824(itemContext.itemTable_14_);
+            ResetItemContext_0207cbe8((char*)&itemContext);
+            ResetItemContext_0207cbe8((char*)&itemContext);
+            itemContext.pItemTable_2c_ = contextItemTable;
+            AddItemToEquipmentBag_0207d134((ItemContext_0207d134*)(&itemContext), *(short*)(((char*)data_ov004_021707e0) + 0xe), *(signed char*)(((char*)data_ov004_021707e0) + 0x11));
+            DestroyItemContext_0207cc0c((char*)&itemContext);
         }
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x38c);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x38c);
         ((char*)data_ov004_021707e0)[R(0xa9, 0x9d)] = 0;
         return 0;
     }
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x2379);
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x2379);
     return 0;
 }
 
-#undef func_ov004_02159bcc
 
 extern "C" void InitEquipStatComparison_020dd7ac(void* comparison);
 extern "C" void CompareEquipStat_020ddaf4(int comparison, int memberIndex, int candidateItem, int statIndex, int currentValue, int candidateValue);
@@ -3631,10 +3625,10 @@ extern "C" ARM int PrepareDQVCScreen_ov004_0215bf94() {
     };
     struct Struct_ov004_0215bf94_3 {
         unsigned char unknown_0_[8];
-        Struct_ov004_0215bf94_2* pCurrentMap_8_;
+        Struct_ov004_0215bf94_2* pMapListEntry_8_;
     };
     Struct_ov004_0215bf94_3* zone = (Struct_ov004_0215bf94_3*)GetZone3D_02012fe4();
-    unsigned char musicIndex = zone->pCurrentMap_8_->baseMusicIndex_d_0_;
+    unsigned char musicIndex = zone->pMapListEntry_8_->baseMusicIndex_d_0_;
     PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, musicIndex);
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, ((Struct_ov004_0215bf94*)data_ov004_021707e0)->savedMusicVolumeLevel_2d_);
     SuspendMapDisplay_020dc2bc();
@@ -3806,8 +3800,8 @@ done:
 
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
-extern "C" void* func_ov004_0215c448(void* arg0);
-extern "C" void* func_ov004_0215c474(void* arg0);
+extern "C" void* ConstructSPRSpriteMenuObject_ov004_0215c448(void* object);
+extern "C" void* DestroySPRSpriteMenuObject_ov004_0215c474(void* object);
 extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 extern "C" ARM void* GetMenuObjectSprite_ov023_021f7318(void* object);
 extern "C" ARM void MarkMenuObjectSpriteLoaded_ov023_021f7320(void* object);
@@ -3834,12 +3828,12 @@ extern "C" ARM int AddDQVCShopkeeperSprite_ov004_0215c30c(void* menu) {
     if (object == 0) return 0;
 
     Struct_ov004_0215c30c_3 objectTemplate;
-    func_ov004_0215c448(&objectTemplate);
+    ConstructSPRSpriteMenuObject_ov004_0215c448(&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
 
     if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, 0x6a4, 6, 0, 0) == 0) {
         int var3 = 0;
-        func_ov004_0215c474(&objectTemplate);
+        DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
         return var3;
     }
 
@@ -3860,30 +3854,30 @@ extern "C" ARM int AddDQVCShopkeeperSprite_ov004_0215c30c(void* menu) {
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);
 
     int var8 = 0;
-    func_ov004_0215c474(&objectTemplate);
+    DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
     return var8;
 }
 
 struct SPRSpriteNames_0204719c;
 extern int gSPRSpriteMenuObjectVtable_ov023_021fe3e4;
 
-// USA: func_ov004_0215c448
-extern "C" ARM void* func_ov004_0215c448(void* arg0) {
-    SPRSpriteNames_0204719c* var0 = (SPRSpriteNames_0204719c*)((char*)arg0 + 0x34);
-    void* var1 = (char*)arg0 + 0x20;
-    *(void**)arg0 = &gSPRSpriteMenuObjectVtable_ov023_021fe3e4;
-    ((SPRSprite::Names*)(var0))->Reset();
-    ((SPRSprite*)(var1))->Reset();
-	return arg0;
+// USA: ConstructSPRSpriteMenuObject_ov004_0215c448
+extern "C" ARM void* ConstructSPRSpriteMenuObject_ov004_0215c448(void* object) {
+    SPRSpriteNames_0204719c* spriteNames = (SPRSpriteNames_0204719c*)((char*)object + 0x34);
+    void* sprite = (char*)object + 0x20;
+    *(void**)object = &gSPRSpriteMenuObjectVtable_ov023_021fe3e4;
+    ((SPRSprite::Names*)(spriteNames))->Reset();
+    ((SPRSprite*)(sprite))->Reset();
+	return object;
 }
 
 struct Struct_02012fa4;
 
-// USA: func_ov004_0215c474
-extern "C" ARM void* func_ov004_0215c474(void* arg0) {
-    ((SPRSprite*)((struct Struct_02012fa4*)((int)arg0 + 0x20)))->Release();
-    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((int)arg0 + 0x34)))->Reset();
-    return arg0;
+// USA: DestroySPRSpriteMenuObject_ov004_0215c474
+extern "C" ARM void* DestroySPRSpriteMenuObject_ov004_0215c474(void* object) {
+    ((SPRSprite*)((struct Struct_02012fa4*)((int)object + 0x20)))->Release();
+    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((int)object + 0x34)))->Reset();
+    return object;
 }
 
 // USA: func_ov004_0215c494
@@ -4022,8 +4016,8 @@ struct Struct_ov004_0215c774_4 {
     unsigned int month_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
 };
-extern "C" void* func_ov004_0215c448(void*);
-extern "C" void* func_ov004_0215c474(void*);
+extern "C" void* ConstructSPRSpriteMenuObject_ov004_0215c448(void*);
+extern "C" void* DestroySPRSpriteMenuObject_ov004_0215c474(void*);
 extern "C" int InitSPRSpriteMenuObject_ov023_021f6f20(void*, int, int, int, int, unsigned int);
 extern "C" void* GetMenuObjectSprite_ov023_021f7318(void*);
 extern "C" Struct_ov004_0215c774_3* FindMenuTextureNode_ov011_0218466c(void*, unsigned short);
@@ -4038,15 +4032,15 @@ extern "C" ARM int AddDQVCBackgroundSprite_ov004_0215c774(void* menu) {
     Struct_ov004_0215c774_2* object = (Struct_ov004_0215c774_2*)heap->allocator_4_.Allocate(sizeof(Struct_ov004_0215c774_2));
     if (object == 0) return 0;
     Struct_ov004_0215c774_2 objectTemplate;
-    func_ov004_0215c448(&objectTemplate);
+    ConstructSPRSpriteMenuObject_ov004_0215c448(&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
     if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, 0x640, 10, 0, 0) == 0) {
 #if defined(jpn)
         int var3 = 0;
-        func_ov004_0215c474(&objectTemplate);
+        DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
         return var3;
 #else
-        func_ov004_0215c474(&objectTemplate);
+        DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
         return 0;
 #endif
     }
@@ -4082,10 +4076,10 @@ extern "C" ARM int AddDQVCBackgroundSprite_ov004_0215c774(void* menu) {
     AppendMenuObject_ov023_021f67ac(((MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu)), &object->menuObject_0_);
 #if defined(jpn)
     int var12 = 0;
-    func_ov004_0215c474(&objectTemplate);
+    DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
     return var12;
 #else
-    func_ov004_0215c474(&objectTemplate);
+    DestroySPRSpriteMenuObject_ov004_0215c474(&objectTemplate);
     return 0;
 #endif
 }

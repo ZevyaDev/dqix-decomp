@@ -3,7 +3,7 @@
 
 struct Struct_021016e0 {
     unsigned char unknown_0_[0x3c];
-    unsigned short unknown_3c_;
+    unsigned short gameInfoLength_3c_;
     unsigned char unknown_3e_[2];
     unsigned short unknown_40_;
     unsigned char unknown_42_[2];
@@ -69,7 +69,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
                 if (gLocalWirelessLink_021015a0.pHostFoundCallback_44_) gLocalWirelessLink_021015a0.pHostFoundCallback_44_(var2);
             } else {
                 int var3 = 0;
-                if (var2->unknown_3c_ >= 0x10) var3 = inline_0202cefc(var2);
+                if (var2->gameInfoLength_3c_ >= 0x10) var3 = inline_0202cefc(var2);
                 if (var3 == 0) continue;
                 if (var2->unknown_44_ != gWirelessHostSettings_02101640.unknown_8_) continue;
                 switch (var2->unknown_4b_ & 3) {

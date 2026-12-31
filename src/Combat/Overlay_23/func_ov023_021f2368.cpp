@@ -30,9 +30,9 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 
 extern "C" int func_02053c6c(unsigned char* gameObject);

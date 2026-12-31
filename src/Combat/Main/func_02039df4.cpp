@@ -17,7 +17,7 @@ struct Struct_02037d88_8;
 
 struct Struct_02037d88_10 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0xc2 - 6];
     unsigned char unknown_c2_0_ : 5;
     unsigned char isInBattle_c2_5_ : 1;
@@ -26,17 +26,17 @@ struct Struct_02037d88_10 {
     unsigned char flags_1ce_;
 };
 
-// USA: func_02039df4
-extern "C" ARM void func_02039df4(struct Struct_02037d88_10* arg0) {
-    int var0;
-    GameObject* var1;
+// USA: HideCompanionInNoCompanionZone_02039df4
+extern "C" ARM void HideCompanionInNoCompanionZone_02039df4(struct Struct_02037d88_10* partyMember) {
+    int zoneGroup;
+    GameObject* companion;
 
-    if (arg0->isInBattle_c2_5_) return;
-    var1 = GetCompanionByIndex_0200ff58(GameState::GetInstance(), arg0->unknown_4_);
-    if (var1 == NULL) return;
-    var0 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06() / 100;
-    if (var0 != 0x2b && var0 != 0x2d && var0 != 0x40 && var0 != 0x29) return;
-    arg0->flags_1ce_ |= 4;
-    ((Object3D*)((struct Struct_02037d88_9*)arg0))->TransitionInheritedAlpha(0, 0);
-    ((Object3D*)((struct Struct_02037d88_8*)arg0))->SetInheritedAlpha(0);
+    if (partyMember->isInBattle_c2_5_) return;
+    companion = GetCompanionByIndex_0200ff58(GameState::GetInstance(), partyMember->objectIndex_4_);
+    if (companion == NULL) return;
+    zoneGroup = ((Object3D*)((struct Struct_02039df4*)partyMember))->GetField06() / 100;
+    if (zoneGroup != 0x2b && zoneGroup != 0x2d && zoneGroup != 0x40 && zoneGroup != 0x29) return;
+    partyMember->flags_1ce_ |= 4;
+    ((Object3D*)((struct Struct_02037d88_9*)partyMember))->TransitionInheritedAlpha(0, 0);
+    ((Object3D*)((struct Struct_02037d88_8*)partyMember))->SetInheritedAlpha(0);
 }

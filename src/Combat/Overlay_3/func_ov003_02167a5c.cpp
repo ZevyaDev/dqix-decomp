@@ -14,8 +14,8 @@ struct Struct_020e6d5c_15 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_020e6d5c_15 gNullMemberFunctionPointer_020e6d5c;
 struct Struct_ov003_02167a5c { unsigned int unknown_0_[2]; };
 
-struct Struct_ov003_02167a5c_2 { unsigned int unknown_0_; unsigned int thisAdjustment_4_; };
-struct Struct_ov003_0217f4f0 { struct Struct_ov003_02167a5c_2 unknown_0_[7]; };
+struct Struct_ov003_02167a5c_2 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
+struct Struct_ov003_0217f4f0 { struct Struct_ov003_02167a5c_2 drawMethods_0_[7]; };
 extern struct Struct_ov003_0217f4f0 gMemberPanelDrawMethods_ov003_0217f4f0;
 
 struct Struct_ov003_02167a5c_3 {
@@ -23,34 +23,34 @@ struct Struct_ov003_02167a5c_3 {
     struct MenuLayout_0207fe44* pMenuLayout_10_;
     char unknown_14_[Enum_ov003_02167a5c_112 - 0x14];
     int page_70_;
-    unsigned char unknown_74_;
+    unsigned char loadState_74_;
     char unknown_75_;
     signed char memberIndex_76_;
 };
 
-// USA: func_ov003_02167a5c
-extern "C" ARM void func_ov003_02167a5c(struct Struct_ov003_02167a5c_3* arg0, int arg1, int arg2) {
-    if (arg0->unknown_74_ == 0 || arg0->pMenuLayout_10_ == 0) return;
-    if (arg0->page_70_ == arg1 && arg0->memberIndex_76_ == arg2) return;
+// USA: ShowMemberInfoPanelPage_ov003_02167a5c
+extern "C" ARM void ShowMemberInfoPanelPage_ov003_02167a5c(struct Struct_ov003_02167a5c_3* memberInfoPanel, int page, int memberIndex) {
+    if (memberInfoPanel->loadState_74_ == 0 || memberInfoPanel->pMenuLayout_10_ == 0) return;
+    if (memberInfoPanel->page_70_ == page && memberInfoPanel->memberIndex_76_ == memberIndex) return;
 
-    if (arg0->page_70_ != arg1 || arg2 < 0) {
-        CloseMenuLayoutWindows_0207fe44(arg0->pMenuLayout_10_);
+    if (memberInfoPanel->page_70_ != page || memberIndex < 0) {
+        CloseMenuLayoutWindows_0207fe44(memberInfoPanel->pMenuLayout_10_);
     }
-    arg0->page_70_ = arg1;
-    arg0->memberIndex_76_ = (signed char)arg2;
+    memberInfoPanel->page_70_ = page;
+    memberInfoPanel->memberIndex_76_ = (signed char)memberIndex;
 
-    struct Struct_ov003_0217f4f0 var0;
-    var0 = gMemberPanelDrawMethods_ov003_0217f4f0;
-    *(struct Struct_ov003_02167a5c*)&var0.unknown_0_[0] = *(struct Struct_ov003_02167a5c*)&gNullMemberFunctionPointer_020e6d5c;
+    struct Struct_ov003_0217f4f0 drawMethods;
+    drawMethods = gMemberPanelDrawMethods_ov003_0217f4f0;
+    *(struct Struct_ov003_02167a5c*)&drawMethods.drawMethods_0_[0] = *(struct Struct_ov003_02167a5c*)&gNullMemberFunctionPointer_020e6d5c;
 
-    if (var0.unknown_0_[arg1].unknown_0_ == 0) return;
-    struct Struct_ov003_02167a5c_2* var1 = &var0.unknown_0_[arg1];
-    void* var2 = (char*)arg0 + ((int)var1->thisAdjustment_4_ >> 1);
-    void* var3;
-    if (var1->thisAdjustment_4_ & 1) {
-        var3 = *(void**)((char*)*(void**)var2 + var1->unknown_0_);
+    if (drawMethods.drawMethods_0_[page].handlerAddress_0_ == 0) return;
+    struct Struct_ov003_02167a5c_2* drawMethod = &drawMethods.drawMethods_0_[page];
+    void* adjustedThis = (char*)memberInfoPanel + ((int)drawMethod->thisAdjustment_4_ >> 1);
+    void* drawFunction;
+    if (drawMethod->thisAdjustment_4_ & 1) {
+        drawFunction = *(void**)((char*)*(void**)adjustedThis + drawMethod->handlerAddress_0_);
     } else {
-        var3 = (void*)var1->unknown_0_;
+        drawFunction = (void*)drawMethod->handlerAddress_0_;
     }
-    ((void(*)(void*))var3)(var2);
+    ((void(*)(void*))drawFunction)(adjustedThis);
 }

@@ -14,31 +14,31 @@ struct Struct_ov000_0217fd60_2 {
 
 struct Struct_ov000_0217fd60 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[4];
+    signed char panelOrder_6c_[4];
     char unknown_70_[0x958 - 0x70];
-    struct Struct_ov000_0217fd60_2 unknown_958_[4];
+    struct Struct_ov000_0217fd60_2 panels_958_[4];
 };
 
-// USA: func_ov000_0217fd60
-extern "C" ARM bool func_ov000_0217fd60(struct Struct_ov000_0217fd60* arg0, int arg1) {
-    bool var0 = false;
-    if (arg1 < 0) {
-        int var1;
-        for (var1 = 0; var1 < 4; var1++) {
-            struct Struct_ov000_0217fd60_2* var2 = &arg0->unknown_958_[arg0->unknown_6c_[var1]];
-            if (var2->memberIndex_4c_ >= 0) {
-                var0 |= (var2->flags_24_ & 1) != 0;
+// USA: IsPartyMemberPanelMenuActive_ov000_0217fd60
+extern "C" ARM bool IsPartyMemberPanelMenuActive_ov000_0217fd60(struct Struct_ov000_0217fd60* battleUI, int memberIndex) {
+    bool isActive = false;
+    if (memberIndex < 0) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            struct Struct_ov000_0217fd60_2* panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+            if (panel->memberIndex_4c_ >= 0) {
+                isActive |= (panel->flags_24_ & 1) != 0;
             }
         }
     } else {
-        int var3;
-        for (var3 = 0; var3 < 4; var3++) {
-            struct Struct_ov000_0217fd60_2* var4 = &arg0->unknown_958_[arg0->unknown_6c_[var3]];
-            if (arg1 == var4->memberIndex_4c_) {
-                var0 = (var4->flags_24_ & 1) != 0;
+        int i;
+        for (i = 0; i < 4; i++) {
+            struct Struct_ov000_0217fd60_2* panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+            if (memberIndex == panel->memberIndex_4c_) {
+                isActive = (panel->flags_24_ & 1) != 0;
                 break;
             }
         }
     }
-    return var0;
+    return isActive;
 }

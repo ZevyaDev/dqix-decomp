@@ -8,15 +8,15 @@ struct Struct_ov003_0215e5fc {
     unsigned short keyGridCount_e_;
 };
 
-// USA: func_ov003_0215e85c
-extern "C" ARM void func_ov003_0215e85c(struct Struct_ov003_0215e5fc* arg0, class SafeAllocator* arg1, int arg2) {
-    if (arg1 == NULL) {
+// USA: AllocateKeyGrids_ov003_0215e85c
+extern "C" ARM void AllocateKeyGrids_ov003_0215e85c(struct Struct_ov003_0215e5fc* keyList, class SafeAllocator* allocator, int keyGridCapacity) {
+    if (allocator == NULL) {
         return;
     }
-    if (arg2 < 0) {
+    if (keyGridCapacity < 0) {
         return;
     }
-    arg0->pKeyGrids_8_ = arg1->Allocate(arg2 * 8);
-    arg0->keyGridCapacity_c_ = arg2;
-    arg0->keyGridCount_e_ = 0;
+    keyList->pKeyGrids_8_ = allocator->Allocate(keyGridCapacity * 8);
+    keyList->keyGridCapacity_c_ = keyGridCapacity;
+    keyList->keyGridCount_e_ = 0;
 }

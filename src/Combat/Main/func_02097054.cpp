@@ -43,7 +43,7 @@ struct Struct_02097054_5;
 struct Struct_02097054_6;
 extern "C" int func_02096fd8(Struct_02096fd8*);
 extern "C" int func_02097000(Struct_02097000_2*, void (*)(Struct_02097000_2*, Struct_02097000*));
-extern "C" Struct_02097054_6* func_020971a8(Struct_02097054_5*, int, int (*)(Struct_02097054_6*));
+extern "C" Struct_02097054_6* BinarySearchMonsterInfoTable_020971a8(Struct_02097054_5*, int, int (*)(Struct_02097054_6*));
 extern "C" short func_02096f78(unsigned char*);
 extern "C" char* func_02096f80(Struct_02097054_3*, unsigned int, int);
 extern "C" char* func_020da150(SafeAllocator*, const char*);
@@ -63,7 +63,7 @@ extern "C" ARM void LoadMonsterInfo_02097054(Struct_02097054_4* monsterInfoTable
             fileData->isInitialized_7_7_ = 1;
         }
     }
-    Struct_02097054* fileEntry = (Struct_02097054*)func_020971a8((Struct_02097054_5*)&fileTable, monsterId, (int (*)(Struct_02097054_6*))func_02096f78);
+    Struct_02097054* fileEntry = (Struct_02097054*)BinarySearchMonsterInfoTable_020971a8((Struct_02097054_5*)&fileTable, monsterId, (int (*)(Struct_02097054_6*))func_02096f78);
     Struct_02097054* monsterInfo = (Struct_02097054*)allocator->Allocate(0x30);
     if (fileEntry == 0 || monsterInfo == 0) return;
     memcpy(monsterInfo, fileEntry, 0x30);

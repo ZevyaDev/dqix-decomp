@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02053cc4
-extern "C" ARM void func_02053cc4(unsigned char* arg0, int arg1) {
+// USA: SetOccupiedTriggerFeature_02053cc4
+extern "C" ARM void SetOccupiedTriggerFeature_02053cc4(unsigned char* gameObject, int triggerFeature) {
 #if defined(jpn)
-    *(int*)(arg0 + 0x17c) = arg1;
+    *(int*)(gameObject + 0x17c) = triggerFeature;
 #else
-    *(int*)(arg0 + 0x188) = arg1;
+    *(int*)(gameObject + 0x188) = triggerFeature;
 #endif
 }

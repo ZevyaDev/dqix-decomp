@@ -9,7 +9,7 @@ struct Struct_02011590 {
     unsigned char requestedMovie_63d6_;
 };
 
-// USA: func_02011590
-extern "C" ARM int func_02011590(struct Struct_02011590* arg0) {
-    return arg0->requestedMovie_63d6_ != 0;
+// USA: IsMovieRequested_02011590
+extern "C" ARM int IsMovieRequested_02011590(struct Struct_02011590* gameState) {
+    return gameState->requestedMovie_63d6_ != 0;
 }

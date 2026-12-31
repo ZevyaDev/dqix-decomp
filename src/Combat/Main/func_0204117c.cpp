@@ -13,8 +13,8 @@ struct Struct_020409b0 {
 extern "C" int StartNPCMoveToPosition_020409b0(struct Struct_020409b0* npc, int targetPosition);
 
 struct Struct_0204117c {
-    int unknown_0_, unknown_4_, z_8_;
-    int unknown_c_;
+    int x_0_, y_4_, z_8_;
+    int isActive_c_;
     struct Struct_0204117c* pNext_10_;
 };
 
@@ -29,39 +29,39 @@ struct Struct_0204117c_2 {
 
 struct Struct_02040c2c_5 {
     unsigned char unknown_0_[0xc];
-    struct Struct_0204117c_2* unknown_c_;
+    struct Struct_0204117c_2* pPlacement_c_;
 };
 
-// USA: func_0204117c
-extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Position_02028460_3* arg1) {
-    struct Struct_0204117c* var0 = arg0->unknown_c_->pFirstNode_34_;
-    while (var0 != NULL) {
-        if (var0->unknown_c_ != 0) {
-            if (Vector3fix_Distance((struct Position_02028460_3*)var0, arg1) != 0) {
-                StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)arg0, (int)var0);
+// USA: StartNPCPathMovement_0204117c
+extern "C" ARM void StartNPCPathMovement_0204117c(struct Struct_02040c2c_5* npc, struct Position_02028460_3* npcPosition) {
+    struct Struct_0204117c* node = npc->pPlacement_c_->pFirstNode_34_;
+    while (node != NULL) {
+        if (node->isActive_c_ != 0) {
+            if (Vector3fix_Distance((struct Position_02028460_3*)node, npcPosition) != 0) {
+                StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)npc, (int)node);
                 goto epilogue;
             }
             break;
         } else {
-            var0 = var0->pNext_10_;
+            node = node->pNext_10_;
         }
     }
-    var0->unknown_c_ = 0;
-    var0 = var0->pNext_10_;
-    if (arg0->unknown_c_->movementType_1f_ == 9) {
-        int var1 = rand() % arg0->unknown_c_->lastNodeIndex_22_;
-        int var2;
-        for (var2 = 0; var2 < var1; var2++) {
-            var0 = var0->pNext_10_;
+    node->isActive_c_ = 0;
+    node = node->pNext_10_;
+    if (npc->pPlacement_c_->movementType_1f_ == 9) {
+        int skippedNodeCount = rand() % npc->pPlacement_c_->lastNodeIndex_22_;
+        int i;
+        for (i = 0; i < skippedNodeCount; i++) {
+            node = node->pNext_10_;
         }
     }
     {
-        struct Position_02028460_3 var3;
-        var3.x_0_ = var0->unknown_0_;
-        var3.y_4_ = var0->unknown_4_;
-        var3.z_8_ = var0->z_8_;
-        var0->unknown_c_ = 1;
-        StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)arg0, (int)&var3);
+        struct Position_02028460_3 targetPosition;
+        targetPosition.x_0_ = node->x_0_;
+        targetPosition.y_4_ = node->y_4_;
+        targetPosition.z_8_ = node->z_8_;
+        node->isActive_c_ = 1;
+        StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)npc, (int)&targetPosition);
     }
 epilogue:;
 }

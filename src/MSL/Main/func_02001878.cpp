@@ -39,13 +39,13 @@ struct Struct_02001878_3 {
     void* unknown_44_;
 };
 
-extern "C" int func_0200173c(void);
-extern "C" int func_020017f0(Struct_02001878_3* arg0, unsigned int* arg1);
+extern "C" int FlushOpenStreams_0200173c(void);
+extern "C" int WriteStreamBuffer_020017f0(Struct_02001878_3* stream, unsigned int* outWrittenByteCount);
 
 // USA: FlushStream_02001878
 extern "C" ARM int FlushStream_02001878(Struct_02001878_3* stream) {
     if (stream == 0) {
-        return func_0200173c();
+        return FlushOpenStreams_0200173c();
     }
 
     if (stream->stateBits_8_.hasError_2_ != 0 || stream->modeBits_4_.streamKind_0_7_ == 0) {
@@ -69,7 +69,7 @@ extern "C" ARM int FlushStream_02001878(Struct_02001878_3* stream) {
         return 0;
     }
 
-    if (func_020017f0(stream, 0) != 0) {
+    if (WriteStreamBuffer_020017f0(stream, 0) != 0) {
         stream->stateBits_8_.hasError_2_ = 1;
         stream->unknown_24_ = 0;
         return -1;

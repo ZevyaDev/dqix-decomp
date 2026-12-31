@@ -109,7 +109,7 @@ extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c* queue);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" short CountOwnedItem_02086aec(Party_02053f7c* party, int itemId);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" void func_020113a8(void* arg0, int arg1, int arg2);
+extern "C" void SetOpenedChestBit_020113a8(void* gameState, int floor, int chestIndex);
 extern "C" void SetMotionIfDifferent_02033b68(Struct_02033b68* object, int motion);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void StartMiniMedalEffectLoad_ov017_0218d510(GameResources* gameResources, SafeAllocator* allocator);
@@ -263,7 +263,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         } else {
             DisablePlayerControl_020397cc((Struct_02018300_3*)member, 1);
             if (task->isGrottoChest_20_) {
-                func_020113a8(currentGameState, *(unsigned short*)zone % 20, task->chestIndex_a_);
+                SetOpenedChestBit_020113a8(currentGameState, *(unsigned short*)zone % 20, task->chestIndex_a_);
             }
             SetMotionIfDifferent_02033b68((Struct_02033b68*)member, 7);
             task->step_9_ = 1;

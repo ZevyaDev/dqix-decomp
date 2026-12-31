@@ -25,7 +25,7 @@ struct TextureVRAMArea_020432c4 {
 
 // USA: InitMessageGlyphs_020432c4
 extern "C" ARM void InitMessageGlyphs_020432c4(char* window) {
-    struct TextureVRAMArea_020432c4* textureVRAMArea = *(struct TextureVRAMArea_020432c4**)(window + (
+    struct TextureVRAMArea_020432c4* textureArena = *(struct TextureVRAMArea_020432c4**)(window + (
 #if defined(jpn)
 0x1c4c
 #else
@@ -34,8 +34,8 @@ extern "C" ARM void InitMessageGlyphs_020432c4(char* window) {
 ));
     int slot;
 
-    if (textureVRAMArea != 0) {
-        gMessageGlyphPaletteAddress_021077fc = textureVRAMArea->paletteAllocation_68_0_ << 3;
+    if (textureArena != 0) {
+        gMessageGlyphPaletteAddress_021077fc = textureArena->paletteAllocation_68_0_ << 3;
     }
 
     StageMemoryToVRAM(VRAMSubregion_TexturePalette, &gMessageGlyphPalette_020e7af8, gMessageGlyphPaletteAddress_021077fc, 0x20, true, true);

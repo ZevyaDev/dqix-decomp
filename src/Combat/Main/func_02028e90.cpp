@@ -6,8 +6,8 @@
 #include "NitroSDK/LoadToVRAM.h"
 #include "NitroSDK/Cache.h"
 
-// USA: func_02028e90
-extern "C" ARM void func_02028e90(void) {
+// USA: ClearScreenBitmapCharacterData_02028e90
+extern "C" ARM void ClearScreenBitmapCharacterData_02028e90(void) {
     if (glyphBitmapContext.pBitmap_0_ == 0) {
         return;
     }
@@ -15,21 +15,21 @@ extern "C" ARM void func_02028e90(void) {
     if (glyphBitmapContext.pBitmap_0_ != 0) {
         memset(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
     }
-    int var0 = data_020ef74c.mode_c_;
+    int mode = data_020ef74c.mode_c_;
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 256 * 192 / 2);
-    if (var0 == 3) {
+    if (mode == 3) {
         LoadToMainBG1CharacterData(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
         return;
     }
-    if (var0 == 4) {
+    if (mode == 4) {
         LoadToSubBG0CharacterData(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
         return;
     }
-    if (var0 == 5) {
+    if (mode == 5) {
         LoadToMainBG1CharacterData(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
         return;
     }
-    if (var0 == 6) {
+    if (mode == 6) {
         LoadToSubBG0CharacterData(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
         return;
     }

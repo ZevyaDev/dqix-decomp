@@ -6,10 +6,10 @@ struct Struct_020421c4_3 {
     char* pGlyphData_c_;
 };
 
-// USA: func_02042998
-extern "C" ARM void func_02042998(struct Struct_020421c4_3* arg0) {
-    if (arg0 != 0) {
-        arg0->pGlyphCodes_8_ = (char*)arg0 + (int)arg0->pGlyphCodes_8_;
-        arg0->pGlyphData_c_ = (char*)arg0 + (int)arg0->pGlyphData_c_;
+// USA: ResolveFontSetPointers_02042998
+extern "C" ARM void ResolveFontSetPointers_02042998(struct Struct_020421c4_3* fontSet) {
+    if (fontSet != 0) {
+        fontSet->pGlyphCodes_8_ = (char*)fontSet + (int)fontSet->pGlyphCodes_8_;
+        fontSet->pGlyphData_c_ = (char*)fontSet + (int)fontSet->pGlyphData_c_;
     }
 }

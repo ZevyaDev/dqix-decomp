@@ -113,7 +113,7 @@ extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void* func_0203bd08(void);
 extern "C" void InitPartyMemberData_02082828(int memberData);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(void* slot, void* sourceAllocator, void* textureArena);
-extern "C" void func_02048b0c(void* arg0, int arg1);
+extern "C" void MoveCombatStatsToStatus_02048b0c(void* partyMember, int isTensionKept);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
@@ -206,8 +206,8 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-extern "C" void func_0201bf38(unsigned char* arg0, int arg1, int arg2, int arg3, unsigned short arg4);
-extern "C" void func_0201bf70(unsigned char* arg0, int arg1);
+extern "C" void SetTreasureMapRewardRequest_0201bf38(unsigned char* zone, int isSet, int mapType, int qualityOrLegacyBossID, unsigned short seedOrLegacyBossLevel);
+extern "C" void SetEvacOfferRequest_0201bf70(unsigned char* zone, int isSet);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void func_ov017_02195530(unsigned char* arg0);
 struct GlobalFlags_02038598_4;
@@ -365,7 +365,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                 SetCombatantAppearanceFlags_ov017_02191aac(gameResources, 0, i, 4);
 
                 if (func_ov000_02160fd4(battleScene, 1) && battleScene[Enum_ov000_021688dc_30674] != 0) {
-                    func_02048b0c(partyMember, HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)partyMember + Enum_ov000_021688dc_336), 0x99) ? 1 : 0);
+                    MoveCombatStatsToStatus_02048b0c(partyMember, HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)partyMember + Enum_ov000_021688dc_336), 0x99) ? 1 : 0);
                     ResumeAnimation_0203400c((GameObject_02032e58*)partyMember);
                 }
 
@@ -631,10 +631,10 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     ClearFlags00((GameResources*)gameResources, 4);
 
     if (*(int*)(battleScene + Enum_ov000_021688dc_28196) != 0) {
-        func_0201bf38((unsigned char*)zone, 1, battleScene[Enum_ov000_021688dc_28202], battleScene[Enum_ov000_021688dc_28203], *(unsigned short*)(battleScene + Enum_ov000_021688dc_28204));
+        SetTreasureMapRewardRequest_0201bf38((unsigned char*)zone, 1, battleScene[Enum_ov000_021688dc_28202], battleScene[Enum_ov000_021688dc_28203], *(unsigned short*)(battleScene + Enum_ov000_021688dc_28204));
     }
     if (*(int*)(battleScene + Enum_ov000_021688dc_28216) != 0) {
-        func_0201bf70((unsigned char*)zone, 1);
+        SetEvacOfferRequest_0201bf70((unsigned char*)zone, 1);
     }
     if (*(int*)(battleScene + Enum_ov000_021688dc_28196) != 0 || *(int*)(battleScene + Enum_ov000_021688dc_28216) != 0) {
         DisableInputForDuration_020e1154((void*)0xfa0);

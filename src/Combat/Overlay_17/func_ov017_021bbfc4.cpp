@@ -33,9 +33,9 @@ struct Struct_02013fb4;
 struct Struct_020213fc;
 struct GroundAttributes_0204bd7c;
 struct Struct_02071488 {
-    unsigned char unknown_0_, storyStep_1_;
+    unsigned char storyChapter_0_, storyStep_1_;
     char unknown_2_[2];
-    unsigned char unknown_4_, hasPosition_5_, isSentToGuests_6_, unknown_7_, isQuestEvent_8_;
+    unsigned char unknown_4_, hasPosition_5_, isSentToGuests_6_, isMiddleRangeEvent_7_, isQuestEvent_8_;
     char unknown_9_[3];
     unsigned short syncEventId_c_, zoneId_e_;
     char unknown_10_[0x34];
@@ -241,7 +241,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
     int storyStep = GetStoryStep_020107d0((char*)gameState);
     int storyChapter = GetStoryChapter_0201079c((char*)gameState);
     int storyProgress = storyChapter * 1000 + storyStep;
-    unsigned int chapter = eventTask->eventEntry_c_.unknown_0_;
+    unsigned int chapter = eventTask->eventEntry_c_.storyChapter_0_;
     unsigned int entryStep = eventTask->eventEntry_c_.storyStep_1_;
     int entryProgress = chapter * 1000 + entryStep;
     if (!isZoneEntryNeeded && !eventTask->eventEntry_c_.isQuestEvent_8_ && chapter <= 19 && (chapter && entryStep) && storyProgress < entryProgress) {

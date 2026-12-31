@@ -39,7 +39,7 @@ struct Struct_ov017_021b24d0 {
 
 struct Struct_ov017_021b24d0_2 {
     char unknown_0_[0xc40];
-    char effectTextureVRAMArea_c40_[1];
+    char effectTextureArena_c40_[1];
 };
 
 struct Struct_ov017_021d83f0_6 {
@@ -98,7 +98,7 @@ extern "C" ARM int CreateMenuWhenLoaded_ov017_021b24d0(Struct_ov017_021b24d0_3* 
     }
     unsigned int bufferSize = menuTask->allocator_10_.GetMaxPossibleAllocation();
     CreateMenuHeap_ov011_021845c8(data_ov017_021d83f0.pCurrentMenu_4_, menuTask->allocator_10_.Allocate(bufferSize), bufferSize);
-    InitMenuTextureArena_ov011_02184640(data_ov017_021d83f0.pCurrentMenu_4_, ((Struct_ov017_021b24d0_2*)((char*)gameResources + Enum_ov017_021b24d0_716))->effectTextureVRAMArea_c40_);
+    InitMenuTextureArena_ov011_02184640(data_ov017_021d83f0.pCurrentMenu_4_, ((Struct_ov017_021b24d0_2*)((char*)gameResources + Enum_ov017_021b24d0_716))->effectTextureArena_c40_);
     loader->RemoveTask(menuTask->loadTaskId_c_);
 #if !defined(jpn)
     menuTask->loadTaskId_c_ = -1;

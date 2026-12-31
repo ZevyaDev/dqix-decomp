@@ -31,7 +31,7 @@ struct TimedMessageQueue_020d7aa0_2;
 struct Struct_02013fb4;
 struct Struct_ov017_021ac3b0_6 { unsigned short shelfIndex_0_; char unknown_2_[0x1e]; short facingAngle_20_; };
 struct Struct_ov017_021ac3b0_7 { char unknown_0_[5]; signed char areaLetter_5_; };
-struct Struct_ov017_021ac3b0_8 { unsigned short currentZoneID_0_; char unknown_2_[6]; Struct_ov017_021ac3b0_7* pMapRecord_8_; };
+struct Struct_ov017_021ac3b0_8 { unsigned short currentZoneID_0_; char unknown_2_[6]; Struct_ov017_021ac3b0_7* pMapListEntry_8_; };
 struct Struct_ov017_021ac3b0_9 {
     const char* pText_0_; const char* pRecipeText_4_; const char* pKnownText_8_;
     void* pRecipeIds_c_; unsigned short zoneId_10_; short shelfIndex_12_; unsigned char isRecipeBook_14_, flagIndex_15_, recipeCount_16_, isFound_17_;
@@ -135,15 +135,15 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
         ReleaseFileTablesForSpace_020a0cc4(0x2800);
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         SetFacing_02033834((Struct_02033834_2*)currentLeader, fix32ReduceAngle0To2Pi(task->pShelf_8_->facingAngle_20_));
-        Struct_ov017_021ac3b0_7* mapRecord = zone->pMapRecord_8_;
+        Struct_ov017_021ac3b0_7* mapListEntry = zone->pMapListEntry_8_;
         char gp2[0x50];
 #if defined(jpn)
-        sprintf(gp2, data_ov017_021d7e96, mapRecord->areaLetter_5_);
+        sprintf(gp2, data_ov017_021d7e96, mapListEntry->areaLetter_5_);
         task->loadTaskId_24_ = loader->QueueLoadFile(gp2, 0);
 #else
         char innerFile[0x40];
-        sprintf(gp2, gBookshelfScriptPathFormat_ov017_021d792f, mapRecord->areaLetter_5_);
-        sprintf(innerFile, gBookshelfScriptFileNameFormat_ov017_021d7949, mapRecord->areaLetter_5_);
+        sprintf(gp2, gBookshelfScriptPathFormat_ov017_021d792f, mapListEntry->areaLetter_5_);
+        sprintf(innerFile, gBookshelfScriptFileNameFormat_ov017_021d7949, mapListEntry->areaLetter_5_);
         task->loadTaskId_24_ = loader->QueueLoadFileInGP2(gp2, innerFile, 0);
 #endif
         task->step_28_++;

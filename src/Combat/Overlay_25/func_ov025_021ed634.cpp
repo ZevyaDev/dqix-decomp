@@ -111,15 +111,15 @@ class GameObject;
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void InitEnemyNoun_020e4ce8(void* noun, void* enemy, int arg2);
-extern "C" void func_02046504(char* arg0, char* arg1);
+extern "C" void SetMessageName_02046504(char* messageWindow, char* name);
 extern "C" void SetMessageActorIndex_020464dc(void*, signed char);
-extern "C" void func_0204653c(void* arg0, char* arg1);
+extern "C" void SetMessageName_0204653c(void* messageWindow, char* name);
 extern "C" int func_ov000_0215fb9c(int arg0, unsigned short arg1);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
-extern "C" void func_02046558(void* arg0, char* arg1);
+extern "C" void SetMessageName_02046558(void* messageWindow, char* name);
 extern "C" Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void SetActionNoun_020e4e38(void* noun, Struct_020e4e38* actionData);
-extern "C" void func_02046520(char* arg0, char* arg1);
+extern "C" void SetMessageName_02046520(char* messageWindow, char* name);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
@@ -133,7 +133,7 @@ extern "C" char* GetBattleMessageString_ov000_0216fcfc(void* messageStrings, int
 extern "C" unsigned int strlen(const char* arg0);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 
@@ -154,10 +154,10 @@ extern char data_ov025_021efbfc[];
 #endif
 
 #if defined(jpn)
-#define COPY_FIELD func_02046520
+#define COPY_FIELD SetMessageName_02046520
 #define STATE_OFFSET 0x870
 #else
-#define COPY_FIELD func_0204653c
+#define COPY_FIELD SetMessageName_0204653c
 #define STATE_OFFSET 0x9a0
 #endif
 
@@ -363,7 +363,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #if defined(jpn)
         func_020464e8((char*)messageWindow, emptyText);
 #else
-        func_02046504((char*)messageWindow, emptyText);
+        SetMessageName_02046504((char*)messageWindow, emptyText);
 #endif
 #if defined(jpn)
         if (var23 < 0) {
@@ -425,7 +425,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #endif
         } else {
 #if defined(jpn)
-            if (func_ov025_021ed5a4(targetIndex, var4)) func_02046520(messageWindow, var4);
+            if (func_ov025_021ed5a4(targetIndex, var4)) SetMessageName_02046520(messageWindow, var4);
         }
 
 #else
@@ -445,9 +445,9 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             if (enemy != 0 && enemy->pMonsterBattleData_148_ != 0) COPY_FIELD(messageWindow, enemy->pMonsterBattleData_148_ + 0x2c);
         }
 #if defined(jpn)
-        func_0204653c(messageWindow, emptyText);
+        SetMessageName_0204653c(messageWindow, emptyText);
 #else
-        func_02046558(messageWindow, emptyText);
+        SetMessageName_02046558(messageWindow, emptyText);
 #endif
         ActionTables_02108e10* actionTables = GetActionTables_020797dc();
         BattleAction_ov000_0215440c* action = messageQueue->pAction_164_;
@@ -459,7 +459,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
         }
         if (actionData != 0) {
 #if defined(jpn)
-            func_0204653c(messageWindow, *(char**)actionData);
+            SetMessageName_0204653c(messageWindow, *(char**)actionData);
 #else
             SetActionNoun_020e4e38(actionNoun, (Struct_020e4e38*)actionData);
             ((Struct_ov025_021ed634_2*)messageWindow)->pActionNoun_8_ = (int)actionNoun;
@@ -467,9 +467,9 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #endif
         }
 #if defined(jpn)
-        func_02046504(messageWindow, emptyText);
+        SetMessageName_02046504(messageWindow, emptyText);
 #else
-        func_02046520(messageWindow, emptyText);
+        SetMessageName_02046520(messageWindow, emptyText);
 #endif
 #if defined(jpn)
         if (actor != 0) {
@@ -490,11 +490,11 @@ found_entry:
                 void* var75 = GetPanelSpell_ov000_02171674(var73, *(signed char*)(var73 + 0x20));
                 void* var76 = GetPanelAbility_ov000_0217199c(var73, *(short*)(var73 + 0x1e));
                 if (*(signed char*)messageQueue->unknown_16c_ != 0) {
-                    func_02046504(messageWindow, messageQueue->unknown_16c_);
+                    SetMessageName_02046504(messageWindow, messageQueue->unknown_16c_);
                     if (*(short*)((char*)messageQueue->pAction_164_ + 4) != 0)
                         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, messageQueue->unknown_16c_);
-                } else if (var75 != 0) func_02046504(messageWindow, *(char**)var75);
-                else if (var76 != 0) func_02046504(messageWindow, *(char**)var76);
+                } else if (var75 != 0) SetMessageName_02046504(messageWindow, *(char**)var75);
+                else if (var76 != 0) SetMessageName_02046504(messageWindow, *(char**)var76);
             }
         }
 
@@ -530,7 +530,7 @@ found_entry:
             || (actionData != 0 && actionData->effect_18_5_ == 1 && messageId == 0x1b && noDamageCount >= 2)) {
             strcpy(var5, var4);
             strcat(var5, data_ov025_021efbfc);
-            func_02046520(messageWindow, var5);
+            SetMessageName_02046520(messageWindow, var5);
         }
 
 #else

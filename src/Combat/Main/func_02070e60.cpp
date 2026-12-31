@@ -11,23 +11,23 @@ struct Struct_02070b6c_3 {
 
 typedef int (*Type_02070e60)(struct Struct_02070b6c_4 *);
 
-// USA: func_02070e60
-extern "C" ARM struct Struct_02070b6c_4 *func_02070e60(struct Struct_02070b6c_3 *arg0, int arg1, Type_02070e60 arg2) {
-    struct Struct_02070b6c_4 *var0 = arg0->unknown_4_;
-    int var1;
-    int var2, var3;
-    if (var0 == NULL || arg2 == NULL) return NULL;
-    var1 = arg0->unknown_0_0_;
-    if (var1 == 0) return NULL;
-    var2 = 0;
-    var3 = var1 - 1;
-    while (var2 <= var3) {
-        int var4 = var2 + ((var3 - var2 + 1) >> 1);
-        struct Struct_02070b6c_4 *var5 = var0 + var4;
-        int var6 = arg2(var5);
-        if (var6 == arg1) return var5;
-        if (var6 > arg1) var3 = var4 - 1;
-        else var2 = var4 + 1;
+// USA: BinarySearchMonsterBattleDataTable_02070e60
+extern "C" ARM struct Struct_02070b6c_4 *BinarySearchMonsterBattleDataTable_02070e60(struct Struct_02070b6c_3 *table, int key, Type_02070e60 getKey) {
+    struct Struct_02070b6c_4 *entries = table->unknown_4_;
+    int count;
+    int low, high;
+    if (entries == NULL || getKey == NULL) return NULL;
+    count = table->unknown_0_0_;
+    if (count == 0) return NULL;
+    low = 0;
+    high = count - 1;
+    while (low <= high) {
+        int mid = low + ((high - low + 1) >> 1);
+        struct Struct_02070b6c_4 *midEntry = entries + mid;
+        int midKey = getKey(midEntry);
+        if (midKey == key) return midEntry;
+        if (midKey > key) high = mid - 1;
+        else low = mid + 1;
     }
     return NULL;
 }

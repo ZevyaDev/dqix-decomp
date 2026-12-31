@@ -10,8 +10,8 @@ struct Struct_02088f68 {
     unsigned short statusFields_22_;
     unsigned char tensionStage_24_;
     char unknown_25_[0x32 - 0x25];
-    short lastAttackerIndex_32_;
-    short previousAttackerIndex_34_;
+    short lastActorIndex_32_;
+    short previousActorIndex_34_;
     char unknown_36_[0x3b - 0x36];
     unsigned char unknown_3b_;
     char unknown_3c_[0x58 - 0x3c];
@@ -35,8 +35,8 @@ extern "C" ARM void SetLeftBattle_02088f68(struct Struct_02088f68* stats) {
     stats->unknown_3b_ &= ~0x8;
     stats->unknown_3b_ &= ~0xf0;
     stats->unknown_3b_ &= ~0x4;
-    stats->lastAttackerIndex_32_ = -1;
-    stats->previousAttackerIndex_34_ = -1;
+    stats->lastActorIndex_32_ = -1;
+    stats->previousActorIndex_34_ = -1;
     memset(stats->packedBuffStages_58_, 0, 4);
     memset(stats->effectTurns_5c_, 0, 0x23);
     memset(stats->wearOffCounts_7f_, 0, 0x23);

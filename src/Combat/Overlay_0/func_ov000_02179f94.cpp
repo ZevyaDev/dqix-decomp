@@ -41,7 +41,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void ShowCoOpDeGraceDescription_ov000_0217a19c(struct Struct_ov000_02179f94* battleUI, void* panel);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_02179f94* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_02179f94* battleUI, void* panel, void* text);
+extern "C" void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_02179f94* battleUI, void* panel, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct TextWindowManager_0205d81c* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

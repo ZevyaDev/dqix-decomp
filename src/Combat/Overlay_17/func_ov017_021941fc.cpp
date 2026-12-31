@@ -150,7 +150,7 @@ struct Struct_ov017_021941fc_2 {
     unsigned short unknown_2_5_ : 6;
     unsigned short isBattleRunning_3_3_ : 1;
     unsigned short hasPosition_3_4_ : 1;
-    unsigned short unknown_3_5_ : 1;
+    unsigned short isQueueEmptyOrExemptTaskRunning_3_5_ : 1;
     unsigned short isZoneLoading_3_6_ : 1;
     unsigned short isLeaderPosition_3_7_ : 1;
     unsigned short connectedConsoleMask_4_0_ : 16;
@@ -185,14 +185,14 @@ extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* wireless);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" int func_0202c758(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerDisconnectAnnounced_0202c758(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" void func_ov017_021cea34(int arg0);
-extern "C" void func_0202c6dc(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResources);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
 extern "C" void MarkHostLost_ov017_02195618(unsigned char* gameResources);
-extern "C" void func_020e35a0(unsigned char* arg0);
+extern "C" void UpdateJoinLock_020e35a0(unsigned char* joinLock);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
@@ -208,7 +208,7 @@ extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(struct LocalWireless_0
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" void func_ov017_02195494(void* arg0, int arg1, int arg2);
-extern "C" int func_0202bd68(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsMemberObjectAbsentOnAllConsoles_0202bd68(struct LocalWireless_0202b2f0* wireless, int memberObjectIndex);
 extern "C" void func_ov003_02167240(void* arg0);
 extern "C" int abs(int arg0);
 extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
@@ -325,11 +325,11 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         int var17 = -1;
         for (int i = 1; i < 4; i++) {
             if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, i) == 0) continue;
-            if (func_0202c758(wireless, i) != 0) continue;
+            if (IsLocalWirelessPlayerDisconnectAnnounced_0202c758(wireless, i) != 0) continue;
             QueueNotice_02094030(GetNoticeQueue_020936f8(), 3, var17, i);
             SendNotice_ov017_021d1810(3, var17, i);
             func_ov017_021cea34(i);
-            func_0202c6dc(wireless, i);
+            SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(wireless, i);
         }
     }
     if (func_02046708((struct GlobalFlags_02012de8*)globalFlags, 0x40000) == 0) {
@@ -342,12 +342,12 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
     } else {
         for (int i = 1; i < 4; i++) {
             if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, i) == 0) continue;
-            if (func_0202c758(wireless, i) != 0) continue;
+            if (IsLocalWirelessPlayerDisconnectAnnounced_0202c758(wireless, i) != 0) continue;
             func_ov017_021cea34(i);
-            func_0202c6dc(wireless, i);
+            SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(wireless, i);
         }
     }
-    func_020e35a0(var14);
+    UpdateJoinLock_020e35a0(var14);
     if ((*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] == 0) {
         if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
             if (var14[1] != 0) goto dispatched;
@@ -406,7 +406,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             if (joinMode == 1) *(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_741) = 1;
         }
     } else if ((*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] == 1) {
-        if (func_0202bd68(wireless, (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[2]) != 0) {
+        if (IsMemberObjectAbsentOnAllConsoles_0202bd68(wireless, (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[2]) != 0) {
             if ((*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1] == 2) {
                 void* pattyMenu = *(void**)(*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2816) + 0x24);
                 if (pattyMenu != NULL) func_ov003_02167240(pattyMenu);
@@ -528,16 +528,16 @@ dispatched:
     ownRecord->isBattleRunning_3_3_ = 0;
     ownRecord->isBattleRunning_3_3_ |= battleManager[3];
     ownRecord->isBattleRunning_3_3_ |= battleTransitionTask[3];
-    ownRecord->unknown_3_5_ = 1;
+    ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ = 1;
     if (IsQueueEmpty_02046b08(queue) == 0) {
-        ownRecord->unknown_3_5_ = 0;
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2812))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2828))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2832))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2852))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2856))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2952))[3];
-        ownRecord->unknown_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_3004))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ = 0;
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2812))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2828))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2832))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2852))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2856))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2952))[3];
+        ownRecord->isQueueEmptyOrExemptTaskRunning_3_5_ |= (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_3004))[3];
     }
     ownRecord->isZoneLoading_3_6_ = (*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_1804))[3];
     if (eventTask[Enum_ov017_021941fc_207] == 2) {

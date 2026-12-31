@@ -7,7 +7,7 @@ struct EffectParams_02078398_2 {
     unsigned char isFixedView_11_0_ : 1;
     unsigned char isViewRelative_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
-    unsigned char unknown_11_3_ : 1;
+    unsigned char isLoopDisabled_11_3_ : 1;
     unsigned char isLifetimeOverridden_11_4_ : 1;
     unsigned char isKeptAlive_11_5_ : 1;
     unsigned char isWrappedWithShip_11_6_ : 1;
@@ -49,7 +49,7 @@ extern "C" ARM void InitEffectParams_02078484(struct EffectParams_02078398_2* pa
     params->isFixedView_11_0_ = 0;
     params->isViewRelative_11_1_ = 0;
     params->isClipped_11_2_ = 1;
-    params->unknown_11_3_ = 0;
+    params->isLoopDisabled_11_3_ = 0;
     params->isLifetimeOverridden_11_4_ = 0;
     params->isKeptAlive_11_5_ = 0;
     params->isWrappedWithShip_11_6_ = 0;

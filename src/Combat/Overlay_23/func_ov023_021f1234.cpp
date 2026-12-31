@@ -162,7 +162,7 @@ void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 void InitSkillPointAllocationWindows_ov013_02184360(Struct_ov023_021f1234_5* allocationWindows, void* battleUI);
 void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(Struct_ov023_021f1234_5* allocationWindows, SafeAllocator* allocator);
 #if !defined(jpn)
-void StartMessage_0204500c(Struct_ov023_021f1234_4* window, const char* text, int arg2, int arg3);
+void StartMessage_0204500c(Struct_ov023_021f1234_4* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 #if defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021f1234_4*,const char*,int);

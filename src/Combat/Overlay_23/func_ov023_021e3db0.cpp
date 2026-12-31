@@ -17,7 +17,7 @@ extern "C" void RotateEquipMenuModel_ov023_021e463c(void* equipMenu, int tickCou
 extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);
 extern "C" void StartNextEquipMenuModelLoad_ov023_021e456c(void* menu);
 extern "C" void func_ov023_021e3e98(void* arg0);
-extern "C" void func_ov005_02154de8(void* arg0);
+extern "C" void UpdateEquipMenuUI_ov005_02154de8(void* equipMenuUI);
 
 struct Struct_ov023_021e3db0 {
     void* pEquipMenuUI_0_;
@@ -61,5 +61,5 @@ extern "C" ARM void UpdateOpenEquipMenu_ov023_021e3db0(struct Struct_ov023_021e3
     if (equipMenu->pEquipMenuUI_0_ == 0) {
         return;
     }
-    func_ov005_02154de8(equipMenu->pEquipMenuUI_0_);
+    UpdateEquipMenuUI_ov005_02154de8(equipMenu->pEquipMenuUI_0_);
 }

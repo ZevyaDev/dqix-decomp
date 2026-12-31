@@ -13,7 +13,7 @@ struct Struct_020577cc {
 };
 
 struct Struct_020577cc_2;
-extern "C" void func_02059c90(struct Struct_020577cc_2* arg0, unsigned short* arg1, unsigned short* arg2);
+extern "C" void GetBeffParticlePolygonCounts_02059c90(struct Struct_020577cc_2* particle, unsigned short* outTriangleCount, unsigned short* outQuadCount);
 
 // USA: CountBeffEmitterPolygons_020577cc
 extern "C" ARM void CountBeffEmitterPolygons_020577cc(struct Struct_020577cc* emitter, unsigned short* outTriangleCount, unsigned short* outQuadCount) {
@@ -25,7 +25,7 @@ extern "C" ARM void CountBeffEmitterPolygons_020577cc(struct Struct_020577cc* em
             continue;
         }
         unsigned short particleTriangleCount = 0, particleQuadCount = 0;
-        func_02059c90((struct Struct_020577cc_2*)particle, &particleTriangleCount, &particleQuadCount);
+        GetBeffParticlePolygonCounts_02059c90((struct Struct_020577cc_2*)particle, &particleTriangleCount, &particleQuadCount);
         particle = particle->pNext_148_;
         triangleCount = triangleCount + particleTriangleCount;
         quadCount = quadCount + particleQuadCount;

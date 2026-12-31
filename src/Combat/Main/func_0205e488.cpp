@@ -6,7 +6,7 @@
 
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
 extern "C" void* func_0202ae18(void);
-extern "C" int func_0205e218(void** arg0);
+extern "C" int IsPacketNodeListEmpty_0205e218(void** list);
 extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
@@ -21,7 +21,7 @@ extern "C" ARM int AreAllOutgoingPacketsSent_0205e488(void* packetQueue) {
     SaveAndDisableVCounterInterrupt_020d8654();
     int isAllSent = 0;
     void* wireless = func_0202ae18();
-    if (func_0205e218((void**)((char*)packetQueue + 0x150c))) {
+    if (IsPacketNodeListEmpty_0205e218((void**)((char*)packetQueue + 0x150c))) {
         isAllSent = 1;
         struct Struct_0205e488* ownRecord = (struct Struct_0205e488*)GetOwnLocalWirelessPlayerRecord_0202c19c(wireless);
         for (int i = 0; i < 5; i++) {

@@ -18,7 +18,7 @@ struct Struct_ov017_021c435c {
     unsigned char memberIndex_5_0_ : 4;
     unsigned char recipientIndex_5_4_ : 4;
     unsigned short zoneId_6_;
-    unsigned short battleStartZoneId_8_;
+    unsigned short savedZoneId_8_;
 };
 
 // USA: func_ov017_021c435c
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov017_021c435c(int arg0, struct Struct_ov017_021c435c* 
     GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0);
     if (!var1) return;
     unsigned short var2 = arg1->zoneId_6_;
-    if (arg1->unknown_4_ & 2) var2 = arg1->battleStartZoneId_8_;
+    if (arg1->unknown_4_ & 2) var2 = arg1->savedZoneId_8_;
     unsigned char* var3 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021c435c_1816);
     void* var4 = func_ov017_021b8478(var3);
     if (var3[2] != 0) {

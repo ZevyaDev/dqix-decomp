@@ -8,7 +8,7 @@
 #include "Resource/PAC.h"
 
 struct Struct_ov003_0216759c {
-    int characterData_0_; SafeAllocator* pAllocators_4_; BGLayer_02020cb8* pBGLayers_8_; TextWindow_0207f7f0_2* pTextWindows_c_; MenuLayout_0207f7f0* pMenuLayout_10_;
+    int pCharacterData_0_; SafeAllocator* pAllocators_4_; BGLayer_02020cb8* pBGLayers_8_; TextWindow_0207f7f0_2* pTextWindows_c_; MenuLayout_0207f7f0* pMenuLayout_10_;
 #if defined(jpn)
     char unknown_14_[0x34-0x14];
 #else
@@ -32,7 +32,7 @@ int UpdateMenuLayoutLoad_0207f9f4(void*);
 void LoadToSubBGStandardPalette(const void*,unsigned int,unsigned int);
 void _Z15CleanCacheRangePKvj(const void*,unsigned int);
 void CloseMenuLayoutWindows_0207fe44(void*);
-void func_ov003_02167a5c(void*,int,int);
+void ShowMemberInfoPanelPage_ov003_02167a5c(void*,int,int);
 }
 extern char gMemberInfoPanelBGPath_ov003_021800a4[];
 extern char gMemberInfoPanelMenuLayoutPath_ov003_021800bb[];
@@ -107,7 +107,7 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
             for (var0=0;var0<4;var0++) {
                 TextWindow_0207f7f0_2* textWindow=memberInfoPanel->pTextWindows_c_+var0;
                 InitTextWindow_0204c684(textWindow);
-                SetTextWindowBuffers_0204c7a8(textWindow,allocators+1,memberInfoPanel->characterData_0_,0x600);
+                SetTextWindowBuffers_0204c7a8(textWindow,allocators+1,memberInfoPanel->pCharacterData_0_,0x600);
                 textWindow->pBGLayer_4_=memberInfoPanel->pBGLayers_8_;
             }
             memberInfoPanel->loadStep_75_++;
@@ -157,7 +157,7 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
             CloseMenuLayoutWindows_0207fe44(memberInfoPanel->pMenuLayout_10_);
             signed char memberIndex=memberInfoPanel->memberIndex_76_;
             memberInfoPanel->memberIndex_76_=-1;
-            func_ov003_02167a5c(memberInfoPanel,memberInfoPanel->page_70_,memberIndex);
+            ShowMemberInfoPanelPage_ov003_02167a5c(memberInfoPanel,memberInfoPanel->page_70_,memberIndex);
         }
     }
     return var0;

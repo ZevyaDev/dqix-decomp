@@ -29,7 +29,7 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
-extern "C" void* func_ov004_02168ad4(void* arg0, int arg1);
+extern "C" void* FindMenuAnimatedSprite_ov004_02168ad4(void* menu, int id);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
@@ -213,7 +213,7 @@ extern "C" ARM int OpenPalsMenu_ov004_02168b44(void* menu) {
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x65);
     } else if (battleRecordsTask[9] != 0) {
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x67);
-        struct Struct_ov004_02168b44_7* cursorSprite = (struct Struct_ov004_02168b44_7*)func_ov004_02168ad4(menu, 2);
+        struct Struct_ov004_02168b44_7* cursorSprite = (struct Struct_ov004_02168b44_7*)FindMenuAnimatedSprite_ov004_02168ad4(menu, 2);
         struct Struct_ov004_021700d4 spritePosition = gPalsCursorPosition_ov004_021700d4;
         cursorSprite->inline_ov004_02168b44_8(&spritePosition);
     } else {

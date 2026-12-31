@@ -11,7 +11,7 @@
 #include "std_library_functions.h"
 
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
-extern "C" void BuildPanelAllyTargetMenuText_ov000_02179a70(void* battleUI, void* panel, int panelCount, void* text);
+extern "C" void BuildPanelAllyTargetMenuText_ov000_02179a70(void* battleUI, void* panel, int panelCount, void* textBuffer);
 extern "C" int GetMessageWindow_020421a0(void);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);

@@ -5,13 +5,13 @@ extern "C" void _ZN8Vector3iaSERKS_(int* arg0, int* arg1);
 extern "C" void PlaceCombatantOnCell_02048cf0(void* combatant, int isCurrentCellKept);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 
-struct Struct_020e7b18 { unsigned int unknown_0_[3]; };
+struct Struct_020e7b18 { unsigned int components_0_[3]; };
 extern "C" const struct Struct_020e7b18 gInitialCombatantCellPosition_020e7b18;
 
 struct Struct_02049d6c {
-    unsigned int unknown_0_, unknown_4_, unknown_8_, lineupZ_c_;
+    unsigned int unknown_0_, lineupX_4_, lineupFacing_8_, lineupZ_c_;
     unsigned char unknown_10_[0x10];
-    unsigned int unknown_20_;
+    unsigned int flags_20_;
 };
 
 struct Struct_02049d6c_2 {
@@ -21,17 +21,17 @@ struct Struct_02049d6c_2 {
     struct Struct_02049d6c* pBattleState_13c_;
 };
 
-// USA: func_02049d6c
-extern "C" ARM void func_02049d6c(struct Struct_02049d6c_2* arg0) {
-    if (arg0->pBattleState_13c_ == NULL) return;
-    PlaceCombatantOnCell_02048cf0(arg0, 0);
-    arg0->pBattleState_13c_->unknown_20_ &= ~0x21;
-    struct Struct_02049d6c* var0 = arg0->pBattleState_13c_;
-    var0->unknown_20_ |= 2;
-    struct Struct_020e7b18 var1 = gInitialCombatantCellPosition_020e7b18;
-    var1.unknown_0_[0] = arg0->pBattleState_13c_->unknown_4_;
-    var1.unknown_0_[2] = arg0->pBattleState_13c_->lineupZ_c_;
-    unsigned int var2 = arg0->pBattleState_13c_->unknown_8_;
-    _ZN8Vector3iaSERKS_((int*)arg0->position_44_, (int*)&var1);
-    SetFacingInstantly_02033874((struct Struct_02033834*)arg0, var2);
+// USA: MoveCombatantToLineupPositionInstantly_02049d6c
+extern "C" ARM void MoveCombatantToLineupPositionInstantly_02049d6c(struct Struct_02049d6c_2* combatant) {
+    if (combatant->pBattleState_13c_ == NULL) return;
+    PlaceCombatantOnCell_02048cf0(combatant, 0);
+    combatant->pBattleState_13c_->flags_20_ &= ~0x21;
+    struct Struct_02049d6c* battleState = combatant->pBattleState_13c_;
+    battleState->flags_20_ |= 2;
+    struct Struct_020e7b18 position = gInitialCombatantCellPosition_020e7b18;
+    position.components_0_[0] = combatant->pBattleState_13c_->lineupX_4_;
+    position.components_0_[2] = combatant->pBattleState_13c_->lineupZ_c_;
+    unsigned int angle = combatant->pBattleState_13c_->lineupFacing_8_;
+    _ZN8Vector3iaSERKS_((int*)combatant->position_44_, (int*)&position);
+    SetFacingInstantly_02033874((struct Struct_02033834*)combatant, angle);
 }

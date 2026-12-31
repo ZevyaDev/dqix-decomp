@@ -13,7 +13,7 @@
 extern "C" int GetMessageWindow_020421a0();
 
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* buffer);
+extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -45,12 +45,12 @@ extern "C" ARM void OpenBattlePartyMemberWeaponMenu_ov000_02177bf0(void* battleU
     *(short*)(windowManager + 0xac) = 0xa;
     *(short*)(windowManager + 0xae) = 0xc;
     *(unsigned char*)(windowManager + 0xb1) = 5;
-    void* text = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(text, 0, REGION_OFFSET_1);
-    BuildPartyMemberWeaponListText_ov000_02177d04(battleUIView, text);
+    void* textBuffer = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    BuildPartyMemberWeaponListText_ov000_02177d04(battleUIView, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(battleUIView + 0x188, text, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(battleUIView + 0x188, textBuffer, 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(battleUIView + 0x188, text, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(battleUIView + 0x188, textBuffer, 0, 0, 0, 1, 0, 0);
 #endif
 }

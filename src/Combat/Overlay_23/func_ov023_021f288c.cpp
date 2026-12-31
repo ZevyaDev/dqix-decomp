@@ -15,7 +15,7 @@ extern "C" void ClearMessageParams_02046380(void);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* func_0205ec34(void);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" int HasBattleLoot_ov023_021f4438(void* battleScene);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);

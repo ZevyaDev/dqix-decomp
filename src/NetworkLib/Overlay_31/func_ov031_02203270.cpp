@@ -2,8 +2,8 @@
 
 extern void* gContextScheduler_02111304;
 
-// USA: func_ov031_02203270
-extern "C" ARM void func_ov031_02203270(void* arg0) {
-	void* var0 = *((void**)&gContextScheduler_02111304 + 1);
-	*(int*)((char*)arg0 + 0xa4) = *(int*)((char*)var0 + 0xa4);
+// USA: CopyConnectionToContext_ov031_02203270
+extern "C" ARM void CopyConnectionToContext_ov031_02203270(void* context) {
+	void* activeContext = *((void**)&gContextScheduler_02111304 + 1);
+	*(int*)((char*)context + 0xa4) = *(int*)((char*)activeContext + 0xa4);
 }

@@ -33,7 +33,7 @@ struct Struct_ov027_021d9e9c_5
     unsigned long size_2c_;
     unsigned long secondRomOffset_30_;
     unsigned long unknown_34_;
-    unsigned long unknown_38_;
+    unsigned long secondLoadAddress_38_;
     unsigned long secondSize_3c_;
     char unknown_40_[0x20];
     unsigned long cardControl_60_;

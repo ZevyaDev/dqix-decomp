@@ -8,7 +8,7 @@
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void BuildBattleMiscMenuText_ov000_021775a4(void* battleUI, void* text);
+extern "C" void BuildBattleMiscMenuText_ov000_021775a4(void* battleUI, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

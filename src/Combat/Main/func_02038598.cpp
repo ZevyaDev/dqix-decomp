@@ -92,8 +92,8 @@ extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned char);
-extern "C" int func_02033ec8(Struct_02033ec8*);
-extern "C" void func_02038500(Struct_02038500*, int, int, int);
+extern "C" int IsGameObjectStepTargetCleared_02033ec8(Struct_02033ec8*);
+extern "C" void SetVector3fixComponents_02038500(Struct_02038500*, int, int, int);
 extern "C" void SetGameObjectStepTarget_02033e18(void*, int*, short);
 extern "C" int GetArrowSprites_ov017_0218d268(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -177,9 +177,9 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         Vector3fix position;
         Vector3fix targetPosition;
         if (ladderAction->isEnteredAtTop_3_ == 0) {
-            func_02038500((Struct_02038500*)&targetPosition, ladderAction->bottomCenter_c_.unknown_0_[0], ladderAction->bottomCenter_c_.unknown_0_[1] + 0x51, ladderAction->bottomCenter_c_.unknown_0_[2]);
+            SetVector3fixComponents_02038500((Struct_02038500*)&targetPosition, ladderAction->bottomCenter_c_.unknown_0_[0], ladderAction->bottomCenter_c_.unknown_0_[1] + 0x51, ladderAction->bottomCenter_c_.unknown_0_[2]);
         } else if (ladderAction->isEnteredAtTop_3_ == 1) {
-            func_02038500((Struct_02038500*)&targetPosition, ladderAction->loweredTopCenter_18_.unknown_0_[0], ladderAction->loweredTopCenter_18_.unknown_0_[1] - 0xa3, ladderAction->loweredTopCenter_18_.unknown_0_[2]);
+            SetVector3fixComponents_02038500((Struct_02038500*)&targetPosition, ladderAction->loweredTopCenter_18_.unknown_0_[0], ladderAction->loweredTopCenter_18_.unknown_0_[1] - 0xa3, ladderAction->loweredTopCenter_18_.unknown_0_[2]);
         }
 
         if (!object->gameObject_0_.obj3D_.HasAnimationStopped()) {
@@ -189,12 +189,12 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             int offsetZ = inline_02038598(deltaZ, normalizedAnimationTime);
             int offsetY = inline_02038598(deltaY, normalizedAnimationTime);
             int offsetX = inline_02038598(deltaX, normalizedAnimationTime);
-            func_02038500((Struct_02038500*)&position, ladderAction->fromPosition_24_.unknown_0_[0] + offsetX, ladderAction->fromPosition_24_.unknown_0_[1] + offsetY, ladderAction->fromPosition_24_.unknown_0_[2] + offsetZ);
+            SetVector3fixComponents_02038500((Struct_02038500*)&position, ladderAction->fromPosition_24_.unknown_0_[0] + offsetX, ladderAction->fromPosition_24_.unknown_0_[1] + offsetY, ladderAction->fromPosition_24_.unknown_0_[2] + offsetZ);
             object->gameObject_0_.obj3D_.position_ = position;
         }
 
         if (object->gameObject_0_.obj3D_.HasAnimationStopped()) {
-            func_02038500((Struct_02038500*)&position, targetPosition.x, targetPosition.y, targetPosition.z);
+            SetVector3fixComponents_02038500((Struct_02038500*)&position, targetPosition.x, targetPosition.y, targetPosition.z);
             object->gameObject_0_.obj3D_.position_ = position;
             ladderAction->phase_1_ = 2;
             object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_020efb4e, 0);
@@ -265,7 +265,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         }
 
         int heightRatio = fix32_Divide(position.y - ladderAction->bottomCenter_c_.unknown_0_[1], ladderAction->loweredTopCenter_18_.unknown_0_[1] - ladderAction->bottomCenter_c_.unknown_0_[1]);
-        func_02038500((Struct_02038500*)&position,
+        SetVector3fixComponents_02038500((Struct_02038500*)&position,
             ladderAction->bottomCenter_c_.unknown_0_[0] + inline_02038598(ladderAction->loweredTopCenter_18_.unknown_0_[0] - ladderAction->bottomCenter_c_.unknown_0_[0], heightRatio), position.y,
             ladderAction->bottomCenter_c_.unknown_0_[2] + inline_02038598(ladderAction->loweredTopCenter_18_.unknown_0_[2] - ladderAction->bottomCenter_c_.unknown_0_[2], heightRatio));
         object->gameObject_0_.obj3D_.position_ = position;
@@ -384,7 +384,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)object, 1);
         object->gameObject_0_.obj3D_.EnableFlag(0x80);
         SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)object, 1);
-        if (!func_02033ec8((struct Struct_02033ec8*)object)) goto Exit;
+        if (!IsGameObjectStepTargetCleared_02033ec8((struct Struct_02033ec8*)object)) goto Exit;
         unsigned char isPartyOrderRebuildPending = ladderAction->isPartyOrderRebuildPending_52_;
 
         ResetLadderAction_02038508(ladderAction);

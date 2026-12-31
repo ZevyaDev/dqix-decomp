@@ -70,7 +70,7 @@ extern "C" int func_020657c8(void* arg0, int arg1);
 extern "C" void func_020658ac(unsigned char*, unsigned int);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 struct Struct_020456d0;
-extern "C" void func_020456d0(Struct_020456d0*);
+extern "C" void UpdateNextPageMarker_020456d0(Struct_020456d0*);
 extern "C" void func_02065920(unsigned char*, unsigned int);
 extern "C" void UpdateMessageWindowChoice_020676e0(void* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -187,7 +187,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
             return;
         }
 
-        func_020456d0((Struct_020456d0*)windowView);
+        UpdateNextPageMarker_020456d0((Struct_020456d0*)windowView);
         if (window->func_020440cc() != 0) {
             REGION_FLAG(unknown_0_3_, isDismissed_19d1_) = 1;
             window->closeTicksLeft_1958_ = 5;

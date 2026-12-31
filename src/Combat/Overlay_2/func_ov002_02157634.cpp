@@ -139,7 +139,7 @@ extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char* menu, int holderIndex, int itemId, int heldItemIndex, unsigned char isConsumableOnly);
-extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
+extern "C" void RequestMemberRecovery_ov002_0216c42c(void* menu, void* request, void* actionData);
 extern "C" void BuildItemUseMessage_ov002_02159900(char* menu, char* request, int isEffectApplied);
 
 #if defined(jpn)
@@ -322,7 +322,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
                 }
             }
             if (hasTargetOutsideParty) {
-                func_ov002_0216c42c(menu, &request, actionData);
+                RequestMemberRecovery_ov002_0216c42c(menu, &request, actionData);
                 menu->isItemRequest_1cc6_ = 1;
                 menu->isFieldActionRequest_1cc7_ = 0;
                 InitFieldActionRequest_ov002_02157ce0(menu->request_1cc8_);

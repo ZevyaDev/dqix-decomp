@@ -5,29 +5,29 @@ struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" unsigned short GetOwnConsoleIndex_0202df58(void);
 
-// USA: func_0202bd68
-extern "C" ARM int func_0202bd68(struct LocalWireless_0202b2f0* arg0, int arg1) {
-    signed char* var0 = (signed char*)((char*)arg0 + 0x38);
-    int var1 = 0;
-    var0 += 0x1000;
-    for (; var1 < 4; var1++) {
-        if (var1 > 0) {
-            signed char var2 = *(signed char*)((char*)arg0 + var1 + 0x1038);
-            if (var2 == 0) continue;
+// USA: IsMemberObjectAbsentOnAllConsoles_0202bd68
+extern "C" ARM int IsMemberObjectAbsentOnAllConsoles_0202bd68(struct LocalWireless_0202b2f0* wireless, int memberObjectIndex) {
+    signed char* protagonistObjectIndexByConsole = (signed char*)((char*)wireless + 0x38);
+    int i = 0;
+    protagonistObjectIndexByConsole += 0x1000;
+    for (; i < 4; i++) {
+        if (i > 0) {
+            signed char protagonistObjectIndex = *(signed char*)((char*)wireless + i + 0x1038);
+            if (protagonistObjectIndex == 0) continue;
         }
-        if (!IsLocalWirelessPlayerJoined_0202c1c0(arg0, var0[var1])) continue;
+        if (!IsLocalWirelessPlayerJoined_0202c1c0(wireless, protagonistObjectIndexByConsole[i])) continue;
 
-        void* var3;
-        if (var1 == GetOwnConsoleIndex_0202df58()) {
-            var3 = (char*)arg0 + 0x7c0;
+        void* playerRecord;
+        if (i == GetOwnConsoleIndex_0202df58()) {
+            playerRecord = (char*)wireless + 0x7c0;
         } else {
-            var3 = GetLocalWirelessPlayerRecord_0202c178(arg0, var0[var1]);
+            playerRecord = GetLocalWirelessPlayerRecord_0202c178(wireless, protagonistObjectIndexByConsole[i]);
         }
-        if (var3 == 0) continue;
+        if (playerRecord == 0) continue;
 
-        unsigned int var4 = *(unsigned short*)((char*)var3 + 2);
-        unsigned int var5 = (var4 << 0x1b) >> 0x1c;
-        if (var5 & (1 << arg1)) {
+        unsigned int recordBits = *(unsigned short*)((char*)playerRecord + 2);
+        unsigned int memberObjectMask = (recordBits << 0x1b) >> 0x1c;
+        if (memberObjectMask & (1 << memberObjectIndex)) {
             return 0;
         }
     }

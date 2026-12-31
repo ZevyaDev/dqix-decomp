@@ -14,7 +14,7 @@ extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C
 struct Struct_ov000_021540fc {unsigned short unknown_0_;unsigned char targetIndex_2_,targetGroup_3_;};struct Struct_02053dc0;extern "C" Struct_ov000_021540fc* GetBattleCommand_02053dc0(Struct_02053dc0*);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char*,int);extern "C" void ReplaceUnavailableTargetIndex_ov000_02153cc0(int,int,int*);
 struct Random;extern "C" int GetTargetPickCount_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
-struct Struct_ov000_021540fc_2 {unsigned int unknown_0_0_:1,isAllEnemiesAttack_0_1_:1,unknown_0_2_:30;};struct Struct_ov000_02182ae4 {short combatantIndices_0_[8];};
+struct Struct_ov000_021540fc_2 {unsigned int isGroupAttack_0_0_:1,isAllEnemiesAttack_0_1_:1,unknown_0_2_:30;};struct Struct_ov000_02182ae4 {short combatantIndices_0_[8];};
 extern "C" {extern const Struct_ov000_02182ae4 gInitialPickedTargetIndices_ov000_02182b74;int func_ov000_02153f98(void*,int,int,short*);void func_ov000_02153aa4(void*,int,int*);void func_ov000_02153c24(void*,int*);int CollectEnemyGroupCombatantIndices_ov000_02153e78(void*,short*,int,int,int);int CollectEnemyCombatantIndices_ov000_0215eb1c(void*,short*,int,int);int CollectPartyCombatantIndices_ov000_0215e9fc(void*,short*,int,int);}
 // USA: CollectPartyMemberActionTargets_ov000_021540fc
 extern "C" ARM int CollectPartyMemberActionTargets_ov000_021540fc(Random* battle,int actorIndex,int actionId,short* targetIndices){
@@ -24,7 +24,7 @@ extern "C" ARM int CollectPartyMemberActionTargets_ov000_021540fc(Random* battle
  Struct_ov000_021540fc* battleCommand=GetBattleCommand_02053dc0((Struct_02053dc0*)member);if(!battleCommand)return 0;
  int targetCount=0;int targetSide=actionData->unknown_9_0_;int targetScope=actionData->targetScope_17_4_;
  if(targetScope==6){if(HasLearnedSkillEntry_02083b00(member->unknown_150_,0xe6))targetScope=3;else targetScope=2;}
- if(targetScope==5){Struct_ov000_021540fc_2* scopeChoice=(Struct_ov000_021540fc_2*)(member->unknown_150_+0x2f4);if(!scopeChoice)return 0;if(scopeChoice->isAllEnemiesAttack_0_1_)targetScope=3;else if(scopeChoice->unknown_0_0_)targetScope=4;else targetScope=2;}
+ if(targetScope==5){Struct_ov000_021540fc_2* scopeChoice=(Struct_ov000_021540fc_2*)(member->unknown_150_+0x2f4);if(!scopeChoice)return 0;if(scopeChoice->isAllEnemiesAttack_0_1_)targetScope=3;else if(scopeChoice->isGroupAttack_0_0_)targetScope=4;else targetScope=2;}
  if(targetScope==1){targetIndices[targetCount++]=actorIndex;}
  else if(targetSide==1){
   if(targetScope==2){int targetIndex=battleCommand->targetIndex_2_;func_ov000_02153aa4(battle,battleCommand->targetGroup_3_,&targetIndex);targetIndices[targetCount++]=targetIndex;}

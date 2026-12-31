@@ -3,8 +3,8 @@
 
 extern "C" void FillMemoryWithWord_01ff82e4(unsigned int data, void* dest, unsigned int size);
 
-// USA: func_01ff8218
-extern "C" ARM asm void func_01ff8218(void)
+// USA: RestartProgram_01ff8218
+extern "C" ARM asm void RestartProgram_01ff8218(void)
 {
     mov ip, #0x04000000
     str ip, [ip, #0x208]

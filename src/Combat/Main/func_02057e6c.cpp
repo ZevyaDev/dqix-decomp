@@ -4,7 +4,7 @@
 struct EffectResource_020553ac;
 extern "C" void ResetEffectResource_020553ac(struct EffectResource_020553ac* effect);
 struct Struct_02055558;
-extern "C" int func_02055558(struct Struct_02055558* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int InitPendingEffectResource_02055558(struct Struct_02055558* effect, int effectId, int allocator, int fileData, int fileSize, int textureArena);
 
 struct EffectResource_02057e6c {
     unsigned char unknown_0_[0x1ec];
@@ -17,11 +17,11 @@ struct EffectManager_02057e6c_2 {
 };
 
 // USA: AddEffectResource_02057e6c
-extern "C" ARM int AddEffectResource_02057e6c(EffectManager_02057e6c_2* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize, int textureVRAMArea) {
+extern "C" ARM int AddEffectResource_02057e6c(EffectManager_02057e6c_2* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize, int textureArena) {
     EffectResource_02057e6c* effect = (EffectResource_02057e6c*)allocator->Allocate(0x1f0);
     if (effect == NULL) return -1;
     ResetEffectResource_020553ac((struct EffectResource_020553ac*)effect);
-    if (func_02055558((struct Struct_02055558*)effect, effectId, (int)allocator, fileData, fileSize, textureVRAMArea) == 0) return -1;
+    if (InitPendingEffectResource_02055558((struct Struct_02055558*)effect, effectId, (int)allocator, fileData, fileSize, textureArena) == 0) return -1;
     EffectResource_02057e6c** link = &effectManager->pEffectResources_0_;
     while (*link != NULL) link = &(*link)->pNext_1ec_;
     *link = effect;

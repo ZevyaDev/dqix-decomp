@@ -50,7 +50,7 @@ extern "C" unsigned int* func_020d6c00();
 extern "C" void RestoreBMDJEntryVisibility_02019678(unsigned short* zone, int arg1);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char*);
-extern "C" int func_0201bfc0(unsigned char*, int);
+extern "C" int TestZoneFlag_0201bfc0(unsigned char*, int);
 extern "C" void DisableInputForDuration_020e1154(void*);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void RestoreSavedFollowCameraAngle_020a2744(char*);
@@ -61,8 +61,8 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 struct Struct_02011590;
-extern "C" int func_02011590(Struct_02011590*);
-extern "C" void func_020115f4(void*, unsigned short);
+extern "C" int IsMovieRequested_02011590(Struct_02011590*);
+extern "C" void SetNextEventIdAfterMovie_020115f4(void*, unsigned short);
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
 extern "C" void ResetEventTaskForNextEvent_ov017_021bb0c4(unsigned char*);
 extern "C" int RunTrigger_020649b0(void*, int, void*);
@@ -91,7 +91,7 @@ extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void PlacePartyAfterEvent_ov017_021bd704(void* eventEntry);
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void SendScriptedBattleQueryOrReply_ov017_021cdd70(unsigned short scriptedBattleId, unsigned short eventStatus, unsigned short eventId, unsigned short doneFlagOffset, unsigned short zoneId, unsigned short syncEventId, unsigned char recipientIndex);
-extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int selectedMemberId);
+extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int luidaEventScene, int selectedMemberId);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied);
@@ -271,7 +271,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         if (wingsObject != 0) {
             wingsObject->MakeVisible();
         }
-        if (func_0201bfc0((unsigned char*)cleanupZone, 1) || func_0201bfc0((unsigned char*)cleanupZone, 0)) {
+        if (TestZoneFlag_0201bfc0((unsigned char*)cleanupZone, 1) || TestZoneFlag_0201bfc0((unsigned char*)cleanupZone, 0)) {
             DisableInputForDuration_020e1154((void*)0x1388);
         }
     }
@@ -305,9 +305,9 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             ReloadFieldObjects_ov017_021a2fa0(gameResources);
         }
     }
-    if (!IsLocalWirelessOn_0202b7d8((int*)wireless) && func_02011590((Struct_02011590*)gameState)) {
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless) && IsMovieRequested_02011590((Struct_02011590*)gameState)) {
         if (eventTask->nextEventId_11a_) {
-            func_020115f4(gameState, eventTask->nextEventId_11a_);
+            SetNextEventIdAfterMovie_020115f4(gameState, eventTask->nextEventId_11a_);
         }
         EndEventTask_ov017_021bb27c(eventTask);
         eventTask->isFinished_1_ = 1;

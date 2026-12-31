@@ -13,7 +13,7 @@ extern "C" int UpdatePotOrBarrelContact_ov017_0218dfd8(GameObject*);
 extern "C" void UpdateGameObjectCollision_ov017_0219344c(GameObject*, int, const Vector3fix*, int, int*, int*);
 extern "C" Struct_ov017_0218e210* GetCollidedWallTriangle_02033f44(Struct_02033f44*);
 extern "C" int IsObstaclePushDisabled_02039dcc(unsigned char*);
-extern "C" void func_02039dbc(unsigned char*);
+extern "C" void EnableObstaclePush_02039dbc(unsigned char*);
 extern "C" void SetFacing_02033834(Struct_02033834_2*, int);
 
 // USA: MoveFieldPartyMember_ov017_0218e210
@@ -58,7 +58,7 @@ extern "C" ARM void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isC
             }
         }
     } else {
-        if (!wallTriangle) func_02039dbc((unsigned char*)partyMember);
+        if (!wallTriangle) EnableObstaclePush_02039dbc((unsigned char*)partyMember);
         if (wallTriangle && !IsObstaclePushDisabled_02039dcc((unsigned char*)partyMember)) {
             int isStillBlocked = 0;
             isStillTouchingNPC |= CollideObjectWithNPCs_ov017_0218df50(partyMember, 0);

@@ -27,7 +27,7 @@ extern const char gSideAndLeftFarCornerWallsGrottoTileName_020ef2ab[];
 extern const char gSideAndRightFarCornerWallsGrottoTileName_020ef2b0[];
 extern const char gThreeCornerWallsGrottoTileName_020ef2b5[];
 
-extern "C" void func_02019f6c(void* arg0, unsigned char* arg1, int arg2);
+extern "C" void RotateDirectionBitmasks_02019f6c(void* zone, unsigned char* directionBitmasks, int quarterTurns);
 
 static inline Struct_02019728 inline_02019728(const FloorMap* arg0, int arg1, int arg2) {
     Struct_02019728 var0;
@@ -127,14 +127,14 @@ extern "C" ARM int BuildGrottoTileMap_02019728(Zone3D* zone, int floor, Struct_0
 
             if (featurePlacements == 0) {
                 tile->pBMDJStruct_0_ = GetBMDJStructByIndex_020196fc(zone, bmdjIndex);
-                featurePlacement = func_0201e434(zoneFeatures, tileName);
+                featurePlacement = FindTileFeaturePlacementByTileName_0201e434(zoneFeatures, tileName);
                 if (featurePlacement != 0) {
-                    func_02019f24(&tile->featurePlacement_4_, featurePlacement);
+                    CopyTileFeaturePlacement_02019f24(&tile->featurePlacement_4_, featurePlacement);
                 }
             } else {
-                featurePlacement = func_0201e434(zoneFeatures, tileName);
+                featurePlacement = FindTileFeaturePlacementByTileName_0201e434(zoneFeatures, tileName);
                 if (featurePlacement != 0 && featurePlacements != 0) {
-                    func_02019f24(&(featurePlacements + row * 16)[column], featurePlacement);
+                    CopyTileFeaturePlacement_02019f24(&(featurePlacements + row * 16)[column], featurePlacement);
                 }
             }
 
@@ -168,13 +168,13 @@ extern "C" ARM int BuildGrottoTileMap_02019728(Zone3D* zone, int floor, Struct_0
 
             if (featurePlacements == 0) {
                 tile->rotationAngle_38_ = rotationAngle;
-                func_02019f6c(zone, tile->featurePlacement_4_.directionBitmasks, quarterTurns);
+                RotateDirectionBitmasks_02019f6c(zone, tile->featurePlacement_4_.directionBitmasks, quarterTurns);
                 tile->position_3c_.x = (int)(4096.0f * (8.0f * (float)column));
                 tile->position_3c_.y = 0;
                 tile->position_3c_.z = (int)(4096.0f * (8.0f * (float)row));
                 tile->rotation_14_ = rotation;
             } else {
-                func_02019f6c(zone, (featurePlacements + row * 16)[column].directionBitmasks, quarterTurns);
+                RotateDirectionBitmasks_02019f6c(zone, (featurePlacements + row * 16)[column].directionBitmasks, quarterTurns);
             }
         }
     }

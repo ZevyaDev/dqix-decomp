@@ -11,31 +11,31 @@ struct Struct_0200173c {
 
 struct Struct_020eebe0 {
     unsigned long unknown_0_;
-    Struct_0200173c unknown_4_;
+    Struct_0200173c modeBits_4_;
     unsigned char unknown_8_[0x44];
 };
 
 extern Struct_020eebe0 gStreamTable_020eebe0[];
 extern "C" int FlushStream_02001878(Struct_020eebe0* stream);
 
-// USA: func_0200173c
-extern "C" ARM int func_0200173c(void) {
-    int var0 = 0;
-    Struct_020eebe0* var1 = &gStreamTable_020eebe0[0];
-    int var2 = 1;
+// USA: FlushOpenStreams_0200173c
+extern "C" ARM int FlushOpenStreams_0200173c(void) {
+    int flushResult = 0;
+    Struct_020eebe0* stream = &gStreamTable_020eebe0[0];
+    int nextStreamIndex = 1;
 
     do {
-        if (var1->unknown_4_.streamKind_0_7_ != 0) {
-            if (FlushStream_02001878(var1) != 0) {
-                var0 = -1;
+        if (stream->modeBits_4_.streamKind_0_7_ != 0) {
+            if (FlushStream_02001878(stream) != 0) {
+                flushResult = -1;
             }
         }
-        if (var2 < 3) {
-            var1 = &gStreamTable_020eebe0[var2++];
+        if (nextStreamIndex < 3) {
+            stream = &gStreamTable_020eebe0[nextStreamIndex++];
         } else {
-            var1 = 0;
+            stream = 0;
         }
-    } while (var1 != 0);
+    } while (stream != 0);
 
-    return var0;
+    return flushResult;
 }

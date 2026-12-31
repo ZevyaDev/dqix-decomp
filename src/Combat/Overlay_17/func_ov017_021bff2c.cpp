@@ -7,7 +7,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 
 struct Struct_02033e2c;
-extern "C" void func_02033e2c(struct Struct_02033e2c* arg0);
+extern "C" void ClearGameObjectStepTarget_02033e2c(struct Struct_02033e2c* object);
 struct Struct_02033b58;
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58* object, unsigned char motion);
 
@@ -16,7 +16,7 @@ extern "C" ARM void StopLeaderAndRestoreControl_ov017_021bff2c(void) {
 	GameState* gameState = GameState::GetInstance();
 	GameObject* currentLeader = gameState->GetUnknownGameObject();
 	EnablePlayerControl_020397c0(currentLeader);
-	func_02033e2c((struct Struct_02033e2c*)currentLeader);
+	ClearGameObjectStepTarget_02033e2c((struct Struct_02033e2c*)currentLeader);
 	SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)currentLeader, 0);
 
 	void* gameResources = GetGameResources();

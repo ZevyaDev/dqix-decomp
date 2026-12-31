@@ -17,7 +17,7 @@ extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char r
 extern "C" void DrawCanvasGlyph_0205b36c(void* canvas, short glyph, int x, int y, unsigned char colorOrFontSize, unsigned char fontOrColor);
 
 // USA: DrawTextWindowGlyph_0204df9c
-extern "C" ARM void DrawTextWindowGlyph_0204df9c(Struct_0204df9c_2* textWindow, short glyph, int x, int y, unsigned char color, unsigned char fontSize) {
+extern "C" ARM void DrawTextWindowGlyph_0204df9c(Struct_0204df9c_2* textWindow, short glyph, int x, int y, unsigned char color, unsigned char font) {
     if (glyph == 0) return;
     Struct_0204df9c rect;
     rect.characterOffset_0_ = 0;
@@ -31,5 +31,5 @@ extern "C" ARM void DrawTextWindowGlyph_0204df9c(Struct_0204df9c_2* textWindow, 
     InitCanvas_0205b20c(&canvas);
     SetCanvasCharacterData_0205b220(&canvas, textWindow->pCharacterData_8_);
     SetCanvasRects_0205b228(&canvas, (int)&rect, 1);
-    DrawCanvasGlyph_0205b36c(&canvas, glyph, x, y, color, fontSize);
+    DrawCanvasGlyph_0205b36c(&canvas, glyph, x, y, color, font);
 }

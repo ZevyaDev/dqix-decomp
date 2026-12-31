@@ -6,7 +6,7 @@ struct Struct_020456d0 {
 #else
     char unknown_0_[0x9a0];
 #endif
-    int unknown_9a0_;
+    int messageState_9a0_;
     #if defined(jpn)
     char unknown_874_[0x17de - 0x874];
 #else
@@ -22,16 +22,16 @@ struct Struct_020456d0 {
     unsigned char hasNextPageMarker_19ca_;
 };
 
-// USA: func_020456d0
-extern "C" ARM void func_020456d0(struct Struct_020456d0* arg0) {
-    if (arg0->unknown_9a0_ == 1 || arg0->unknown_9a0_ == 3 || arg0->unknown_9a0_ == 2) {
-        if (arg0->hasNextPageMarker_19ca_ == 0) return;
-        arg0->nextPageMarkerCounter_19ae_ = arg0->nextPageMarkerCounter_19ae_ + 1;
-        arg0->nextPageMarkerCounter_19ae_ = arg0->nextPageMarkerCounter_19ae_ & 0x1f;
-        arg0->isNextPageMarkerVisible_19af_ = (arg0->nextPageMarkerCounter_19ae_ > 0xf) ? 1 : 0;
+// USA: UpdateNextPageMarker_020456d0
+extern "C" ARM void UpdateNextPageMarker_020456d0(struct Struct_020456d0* window) {
+    if (window->messageState_9a0_ == 1 || window->messageState_9a0_ == 3 || window->messageState_9a0_ == 2) {
+        if (window->hasNextPageMarker_19ca_ == 0) return;
+        window->nextPageMarkerCounter_19ae_ = window->nextPageMarkerCounter_19ae_ + 1;
+        window->nextPageMarkerCounter_19ae_ = window->nextPageMarkerCounter_19ae_ & 0x1f;
+        window->isNextPageMarkerVisible_19af_ = (window->nextPageMarkerCounter_19ae_ > 0xf) ? 1 : 0;
     } else {
-        arg0->nextPageMarkerCounter_19ae_ = 0;
-        arg0->isNextPageMarkerVisible_19af_ = 0;
+        window->nextPageMarkerCounter_19ae_ = 0;
+        window->isNextPageMarkerVisible_19af_ = 0;
     }
 }
 

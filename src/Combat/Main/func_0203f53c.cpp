@@ -82,7 +82,7 @@ extern "C" void func_020c51c0(int);
 extern "C" void func_020ca528(const void*, void*);
 extern "C" void func_02031278(void*);
 extern "C" void func_02031234(int);
-extern "C" void func_0203f98c(Struct_0203f53c*, Struct_0203f53c_4*, int, unsigned int,
+extern "C" void DrawNPCSpritePiece_0203f98c(Struct_0203f53c*, Struct_0203f53c_4*, int, unsigned int,
     unsigned short, unsigned short, unsigned short);
 extern Matrix3x3 gNPCSpriteRotationMatrix_020e79e8;
 extern Vector3i gNPCSpriteScale_020e79c0;
@@ -173,7 +173,7 @@ extern "C" ARM int DrawNPCSprite_0203f53c(Struct_0203f53c* sprite, void* camera,
     int pieceTextureOffset = sprite->textureVRAMOffset_4c_;
     Struct_0203f53c_4* piece = texture->pPieces_8_;
     for (; i < texture->numPieces_4_;) {
-        func_0203f98c(sprite, piece, pieceTextureOffset, slot->spriteData_10_.paletteVRAMOffset_14_,
+        DrawNPCSpritePiece_0203f98c(sprite, piece, pieceTextureOffset, slot->spriteData_10_.paletteVRAMOffset_14_,
             slot->spriteData_10_.textureFormat_4_, texture->width_0_, texture->height_2_);
         ++i;
         pieceTextureOffset += piece->size_8_;

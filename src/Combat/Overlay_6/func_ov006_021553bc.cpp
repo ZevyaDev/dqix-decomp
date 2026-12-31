@@ -12,7 +12,7 @@ extern "C" void ExpandInflectionTags_020e4864(const char*, char*, int, int, int,
 #endif
 extern "C" void func_ov023_021dceac(char*, int, int, unsigned char, unsigned char, unsigned char);
 extern "C" void SetItemInfoPanelQuantity_ov023_021dced4(Struct_02000c9c*, unsigned char);
-extern "C" void func_ov006_021571cc(Struct_ov006_021553bc*);
+extern "C" void DrawKrakPotIngredients_ov006_021571cc(Struct_ov006_021553bc*);
 
 // USA: ShowKrakPotChosenIngredients_ov006_021553bc
 extern "C" ARM void ShowKrakPotChosenIngredients_ov006_021553bc(Struct_ov006_02154614* krakPotMainScreen, short* ingredientIds, unsigned char* ingredientCounts) {
@@ -32,5 +32,5 @@ extern "C" ARM void ShowKrakPotChosenIngredients_ov006_021553bc(Struct_ov006_021
         }
     }
     SetItemInfoPanelQuantity_ov023_021dced4(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
-    func_ov006_021571cc((Struct_ov006_021553bc*)krakPotMainScreen);
+    DrawKrakPotIngredients_ov006_021571cc((Struct_ov006_021553bc*)krakPotMainScreen);
 }

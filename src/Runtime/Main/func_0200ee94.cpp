@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 typedef void (*Type_0200ee94)(void*);
-extern "C" void func_0200ee38(void*, void*, unsigned int, Type_0200ee94);
+extern "C" void DestroyArrayElementRange_0200ee38(void*, void*, unsigned int, Type_0200ee94);
 
 // USA: __cxa_vec_ctor
 extern "C" ARM void __cxa_vec_ctor(void* arg0, unsigned int arg1, unsigned int arg2, Type_0200ee94 arg3, Type_0200ee94 arg4) {
@@ -16,7 +16,7 @@ extern "C" ARM void __cxa_vec_ctor(void* arg0, unsigned int arg1, unsigned int a
                     } while (--arg1);
                 }
             } catch (...) {
-                func_0200ee38(arg0, var0, arg2, arg4);
+                DestroyArrayElementRange_0200ee38(arg0, var0, arg2, arg4);
                 throw;
             }
         } else {

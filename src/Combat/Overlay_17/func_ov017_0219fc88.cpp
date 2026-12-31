@@ -21,13 +21,13 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 
 struct Struct_02071488 {
-    unsigned char unknown_0_;
+    unsigned char storyChapter_0_;
     unsigned char storyStep_1_;
     char unknown_2_[2];
     unsigned char unknown_4_;
     unsigned char hasPosition_5_;
     unsigned char isSentToGuests_6_;
-    unsigned char unknown_7_;
+    unsigned char isMiddleRangeEvent_7_;
     unsigned char isQuestEvent_8_;
     char unknown_9_[3];
     unsigned short syncEventId_c_;

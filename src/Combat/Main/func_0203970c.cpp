@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-// USA: func_0203970c
-extern "C" ARM void func_0203970c(void* arg0, int arg1, int arg2) {
-    char* var0 = (char*)GetParty_02010828((GameState*)(GameState::GetInstance())) + arg1;
-    var0[0x2c8d] = (char)arg2;
+// USA: SetPartyTrickSlot_0203970c
+extern "C" ARM void SetPartyTrickSlot_0203970c(void* protagonist, int slotIndex, int trick) {
+    char* partyBytes = (char*)GetParty_02010828((GameState*)(GameState::GetInstance())) + slotIndex;
+    partyBytes[0x2c8d] = (char)trick;
 }

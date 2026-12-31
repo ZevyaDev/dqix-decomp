@@ -35,7 +35,7 @@ extern "C" void SendBattleAbort_ov017_021c8b78(unsigned short);
 extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
-extern "C" int func_020535e0(int*);
+extern "C" int IsGestureAnimationLoadPending_020535e0(int*);
 extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 extern "C" void ReviveHostProtagonistIfDead_ov017_021bd5d0(int);
@@ -110,7 +110,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
         if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i & 0xff)) {
             if (IsPerformingGesture_020535c8((signed char*)member)) StopGesture_020531f0(member);
         } else {
-            if (func_020535e0((int*)member)) StopGesture_020531f0(member);
+            if (IsGestureAnimationLoadPending_020535e0((int*)member)) StopGesture_020531f0(member);
         }
     }
     ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());

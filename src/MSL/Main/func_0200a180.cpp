@@ -11,7 +11,7 @@ struct Struct_020026b4 {
     } unknown_4_;
 };
 
-extern "C" int func_0200aa60(double arg0);
+extern "C" int GetDoubleSignBit_0200aa60(double value);
 extern "C" int ClassifyDouble_0200aa74(double value);
 extern "C" double SplitDoubleIntoFractionAndExponent_0200911c(double value, int* binaryExponent);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
@@ -27,7 +27,7 @@ static inline int inline_0200a180(double arg0) {
 
 // USA: ConvertDoubleToDecimal_0200a180
 extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value) {
-    char isNegative = (char)(func_0200aa60(value) != 0);
+    char isNegative = (char)(GetDoubleSignBit_0200aa60(value) != 0);
 
     if (value == 0) {
         decimal->unknown_0_ = isNegative;

@@ -348,8 +348,8 @@ struct Struct_02069878 {
     unsigned char unknown_0_[0x14];
     void* unknown_14_;
     unsigned char unknown_18_[0x2c - 0x18];
-    char* unknown_2c_;
-    char* unknown_30_;
+    char* pWorkBuffer_2c_;
+    char* pSecondWorkBuffer_30_;
     unsigned char unknown_34_[0x870 - 0x34];
     int unknown_870_;
     unsigned char unknown_874_[0x1788 - 0x874];
@@ -535,7 +535,7 @@ extern "C" void func_0206b61c(struct Struct_02065990* arg0);
 extern "C" int func_020657c8(struct Struct_020657c8_2* arg0, int arg1);
 extern "C" void func_020658ac(unsigned char* arg0, unsigned int arg1);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
-extern "C" void func_020456d0(Struct_020456d0*);
+extern "C" void UpdateNextPageMarker_020456d0(Struct_020456d0*);
 extern "C" void func_02065920(unsigned char* arg0, unsigned int arg1);
 extern "C" void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -1007,7 +1007,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
             return;
         }
 
-        func_020456d0((Struct_020456d0*)windowView);
+        UpdateNextPageMarker_020456d0((Struct_020456d0*)windowView);
         if (window->func_020440cc() != 0) {
             (window->unknown_17ff_.unknown_0_3_) = 1;
             window->closeTicksLeft_1958_ = 5;
@@ -2035,9 +2035,9 @@ extern "C" ARM void func_02067e58(void* arg0, int arg1) {
 extern "C" ARM void func_02069878(Struct_02069878* arg0, signed char* arg1) {
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
     memset(arg0->unknown_14_, 0, 0x800);
-    func_020698d8((Struct_020698d8*)arg0, arg0->unknown_1788_, arg1, arg0->unknown_2c_);
-    func_02069ecc((Struct_02069ecc*)arg0, arg0->unknown_2c_, arg0->unknown_30_);
-    func_0206c570(arg0, arg0->unknown_30_);
+    func_020698d8((Struct_020698d8*)arg0, arg0->unknown_1788_, arg1, arg0->pWorkBuffer_2c_);
+    func_02069ecc((Struct_02069ecc*)arg0, arg0->pWorkBuffer_2c_, arg0->pSecondWorkBuffer_30_);
+    func_0206c570(arg0, arg0->pSecondWorkBuffer_30_);
     arg0->unknown_870_ = 5;
 }
 

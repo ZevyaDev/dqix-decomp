@@ -43,39 +43,39 @@ struct Struct_ov003_02169594_2 {
 
 static inline struct Struct_ov003_02169594* inline_ov003_02169594(struct Struct_ov003_02169594_2* arg0, int arg1) { return &arg0->menuCursors_e8_[arg1]; }
 
-// USA: func_ov003_02169594
-extern "C" ARM void func_ov003_02169594(struct Struct_ov003_02169594_2* arg0) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
-    int var4;
+// USA: ConfigureBankMenuCursors_ov003_02169594
+extern "C" ARM void ConfigureBankMenuCursors_ov003_02169594(struct Struct_ov003_02169594_2* bank) {
+    int columnCount;
+    int rowCount;
+    int itemCount;
+    int pageCount;
+    int cursorIndex;
 
-    switch (arg0->cursorWindowId_194_) {
+    switch (bank->cursorWindowId_194_) {
     case 1:
-        var0 = 1;
-        var1 = 3;
-        var2 = 3;
-        var3 = 1;
-        var4 = arg0->menuCursorIndex_4ed_;
+        columnCount = 1;
+        rowCount = 3;
+        itemCount = 3;
+        pageCount = 1;
+        cursorIndex = bank->menuCursorIndex_4ed_;
         break;
     case 2:
-        var4 = arg0->digitCursorIndex_4ee_;
-        var0 = 4;
-        var1 = 1;
-        var2 = 4;
-        var3 = 1;
+        cursorIndex = bank->digitCursorIndex_4ee_;
+        columnCount = 4;
+        rowCount = 1;
+        itemCount = 4;
+        pageCount = 1;
         break;
     }
 
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)inline_ov003_02169594(arg0, 0), var0, var1, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)inline_ov003_02169594(arg0, 1), var0, var1, 0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(arg0, 0), var2);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(arg0, 1), var2);
-    inline_ov003_02169594(arg0, 0)->pageCount_4_ = var3;
-    inline_ov003_02169594(arg0, 1)->pageCount_4_ = var3;
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)inline_ov003_02169594(arg0, 0), var4);
-    SetMenuCursorIndex_0205bb04(inline_ov003_02169594(arg0, 1), var4);
-    struct Struct_ov003_02169594* var5 = inline_ov003_02169594(arg0, 1);
-    var5->hasColumnWrap_3c_ = 0;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)inline_ov003_02169594(bank, 0), columnCount, rowCount, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)inline_ov003_02169594(bank, 1), columnCount, rowCount, 0);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(bank, 0), itemCount);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)inline_ov003_02169594(bank, 1), itemCount);
+    inline_ov003_02169594(bank, 0)->pageCount_4_ = pageCount;
+    inline_ov003_02169594(bank, 1)->pageCount_4_ = pageCount;
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)inline_ov003_02169594(bank, 0), cursorIndex);
+    SetMenuCursorIndex_0205bb04(inline_ov003_02169594(bank, 1), cursorIndex);
+    struct Struct_ov003_02169594* keyCursor = inline_ov003_02169594(bank, 1);
+    keyCursor->hasColumnWrap_3c_ = 0;
 }

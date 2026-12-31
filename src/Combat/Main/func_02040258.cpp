@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0203fca0;
-extern "C" ARM void func_0203fca0(struct Struct_0203fca0* arg0);
+extern "C" ARM void ClearNPCSpriteData_0203fca0(struct Struct_0203fca0* spriteData);
 
 struct Struct_02040258 {
     unsigned char nameFirstCharacter_0_;
@@ -12,6 +12,6 @@ struct Struct_02040258 {
 // USA: ClearNPCSpriteSlot_02040258
 extern "C" ARM void ClearNPCSpriteSlot_02040258(struct Struct_02040258* slot) {
     slot->nameFirstCharacter_0_ = 0;
-    func_0203fca0((struct Struct_0203fca0*)((char*)slot + 0x10));
+    ClearNPCSpriteData_0203fca0((struct Struct_0203fca0*)((char*)slot + 0x10));
     slot->useCount_38_ = -1;
 }

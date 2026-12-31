@@ -6,9 +6,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov006_02154e58 func_ov006_021565b0
-#endif
 #include <std_library_functions.h>
 #include "Memory/SafeAllocator.h"
 #include "World/Object3D.h"
@@ -25,10 +22,10 @@ struct Struct_ov006_02154614_2 {
     char unknown_0_[LOW_REGION(0x6f0, 0x774)];
     unsigned short flags_774_;
     char unknown_776_[0x7];
-    signed char unknown_77d_;
+    signed char loadedSpriteSet_77d_;
     char unknown_77e_[0x1d];
     unsigned char unknown_79b_0_ : 1;
-    unsigned char unknown_79b_1_ : 1;
+    unsigned char isShown_79b_1_ : 1;
 };
 
 struct Struct_ov006_02156e54 {
@@ -117,36 +114,36 @@ extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void InitKrakPotCamera_ov006_021542f4(void* camera);
 
-// USA: func_ov006_02154e58
-extern "C" ARM void func_ov006_02154e58(Struct_ov006_02154614* arg0) {
-    if (!(arg0->flags_ae2_ & 0x1000))
+// USA: DrawKrakPotModels_ov006_02154e58
+extern "C" ARM void DrawKrakPotModels_ov006_02154e58(Struct_ov006_02154614* krakPotMainScreen) {
+    if (!(krakPotMainScreen->flags_ae2_ & 0x1000))
         return;
-    if ((arg0->flags_ae2_ & (0x40 | 8)) &&
-        ((arg0->flags_ae2_ & 8) || (arg0->itemInfoPanel_ae4_.flags_774_ & 4))) {
-        if (arg0->itemInfoPanel_ae4_.unknown_77d_ != 2)
+    if ((krakPotMainScreen->flags_ae2_ & (0x40 | 8)) &&
+        ((krakPotMainScreen->flags_ae2_ & 8) || (krakPotMainScreen->itemInfoPanel_ae4_.flags_774_ & 4))) {
+        if (krakPotMainScreen->itemInfoPanel_ae4_.loadedSpriteSet_77d_ != 2)
             return;
-        if (!arg0->itemInfoPanel_ae4_.unknown_79b_1_)
+        if (!krakPotMainScreen->itemInfoPanel_ae4_.isShown_79b_1_)
             return;
     }
-    if (arg0->itemInfoPanel_ae4_.unknown_77d_ == 2 && arg0->itemInfoPanel_ae4_.unknown_79b_1_ && (arg0->itemInfoPanel_ae4_.flags_774_ & 4)) {
+    if (krakPotMainScreen->itemInfoPanel_ae4_.loadedSpriteSet_77d_ == 2 && krakPotMainScreen->itemInfoPanel_ae4_.isShown_79b_1_ && (krakPotMainScreen->itemInfoPanel_ae4_.flags_774_ & 4)) {
         g_nitro3DRenderConfig.viewportArg = 0x46501313;
-        void* var0 = arg0->unknown_5cc_;
+        void* camera = krakPotMainScreen->unknown_5cc_;
         BG0CNT = BG0CNT & ~3;
         BG1CNT = (BG1CNT & ~3) | 1;
         BG2CNT = (BG2CNT & ~3) | 2;
-        if (var0 != 0) {
-            InitFollowCamera_020a2010(var0);
-            SetCameraTarget_0202e5c8((unsigned char*)arg0->unknown_5cc_, 0, -0x1e8f, 0);
-            SetCameraOrbit_0202e5d8(arg0->unknown_5cc_, 0, 0x2bae, 0x9199);
-            UpdateCamera_0202e0a4(arg0->unknown_5cc_);
-            DisableCameraFollow_020a27a0(arg0->unknown_5cc_);
+        if (camera != 0) {
+            InitFollowCamera_020a2010(camera);
+            SetCameraTarget_0202e5c8((unsigned char*)krakPotMainScreen->unknown_5cc_, 0, -0x1e8f, 0);
+            SetCameraOrbit_0202e5d8(krakPotMainScreen->unknown_5cc_, 0, 0x2bae, 0x9199);
+            UpdateCamera_0202e0a4(krakPotMainScreen->unknown_5cc_);
+            DisableCameraFollow_020a27a0(krakPotMainScreen->unknown_5cc_);
         }
-        arg0->unknown_12bd_ = 0;
+        krakPotMainScreen->unknown_12bd_ = 0;
     } else {
-        InitKrakPotCamera_ov006_021542f4(arg0->unknown_5cc_);
+        InitKrakPotCamera_ov006_021542f4(krakPotMainScreen->unknown_5cc_);
     }
-    arg0->unknown_238_.Draw(true);
-    arg0->potObject_2e4_.Draw(true);
-    arg0->unknown_390_.Draw(true);
-    arg0->effectObject_43c_.Draw(true);
+    krakPotMainScreen->unknown_238_.Draw(true);
+    krakPotMainScreen->potObject_2e4_.Draw(true);
+    krakPotMainScreen->unknown_390_.Draw(true);
+    krakPotMainScreen->effectObject_43c_.Draw(true);
 }

@@ -112,11 +112,11 @@ int _ZNK17ActiveGrottoClass13GetFloorCountEv(const Struct_0201a600_9* arg0);
 int _Z39GenerateGrottoObjectPositionOrientationPviiPiS0_PK24TileFeaturePlacementDatab(
     void* arg0, int arg1, int arg2, int* arg3, int* arg4, const void* arg5, bool arg6);
 int _ZNK8FloorMap16GetAdjacencyBitsEii(const Struct_0201a600_8* arg0, int arg1, int arg2);
-Struct_0201a600_6* func_0201ae8c(Struct_0201a600_6* arg0, Struct_0201a600_6* arg1);
+Struct_0201a600_6* CopyStairsTransform_0201ae8c(Struct_0201a600_6* destination, Struct_0201a600_6* source);
 Struct_0201a600_5* GetZoneEntry_0200fd0c(GameState* gameState);
 int GetGroundHeight_02018fbc(Struct_0201a600_3* zone, Vector3i* position);
 void __clear(void* arg0, int arg1);
-void func_02024d94(void* arg0, unsigned short arg1, Vector3i* arg2);
+void MarkFloorMapCellExplored_02024d94(void* subScreenDisplay, unsigned short zoneId, Vector3i* position);
 }
 
 extern const unsigned char data_020e6e44[15];
@@ -254,7 +254,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
             upStairsTransform.rotationAngle_30_ = 0x4b65;
             Mat3x3_WriteRotationY(&upStairsTransform.rotation_0_, -0x1000, 0);
         }
-        func_0201ae8c(&activeGrotto->floorMap_1c8_.upStairsTransform_14_, &upStairsTransform);
+        CopyStairsTransform_0201ae8c(&activeGrotto->floorMap_1c8_.upStairsTransform_14_, &upStairsTransform);
     }
 
     {
@@ -307,7 +307,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
                 __clear(&arrivalPosition, sizeof(arrivalPosition));
                 arrivalPosition.x = centerX;
                 arrivalPosition.z = centerZ;
-                func_02024d94(subScreenDisplay, zoneId, &arrivalPosition);
+                MarkFloorMapCellExplored_02024d94(subScreenDisplay, zoneId, &arrivalPosition);
                 if (zone->upStairsOrientation_23e9_ == 0) {
                     arrivalPosition.z -= 0x1800;
                     arrivalFacing = 0x3243;
@@ -359,7 +359,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
         if (isListedAdjacency) {
             downStairsTransform.position_24_.y = 0x666;
         }
-        func_0201ae8c(&activeGrotto->floorMap_1c8_.downStairsTransform_48_, &downStairsTransform);
+        CopyStairsTransform_0201ae8c(&activeGrotto->floorMap_1c8_.downStairsTransform_48_, &downStairsTransform);
 
         zoneExit.corners_4_[0] = centerX + 0xc00;
         zoneExit.corners_4_[1] = 0x800 + 0x1800;
@@ -406,7 +406,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
             __clear(&arrivalPosition, sizeof(arrivalPosition));
             arrivalPosition.x = centerX;
             arrivalPosition.z = centerZ;
-            func_02024d94(subScreenDisplay, zoneId, &arrivalPosition);
+            MarkFloorMapCellExplored_02024d94(subScreenDisplay, zoneId, &arrivalPosition);
             if (zone->downStairsOrientation_23e8_ == 0) {
                 arrivalPosition.z -= 0x1800;
                 arrivalFacing = 0x3243;

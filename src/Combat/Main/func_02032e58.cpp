@@ -39,8 +39,8 @@ extern "C" ARM void InitGameObject_02032e58(void *object) {
     gameObject->shakeOffset_ba_     = 0x199;
     gameObject->isMovementPaused_e0_2_ = 0;
     gameObject->isAnimationPaused_e0_1_ = 0;
-    func_02032fb8(&gameObject->groundAttributes_114_);
-    func_02032fb8(&gameObject->wallAttributes_11c_);
+    ClearTriangleAttributes_02032fb8(&gameObject->groundAttributes_114_);
+    ClearTriangleAttributes_02032fb8(&gameObject->wallAttributes_11c_);
     gameObject->isRemoteLeader_c1_2_ = 0;
     gameObject->isFadeOutPending_e0_3_ = 0;
     gameObject->hasMoveTarget_e0_4_ = 0;

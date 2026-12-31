@@ -12,9 +12,9 @@ struct Struct_ov000_0215fab0;
 struct Struct_ov017_021b88d0 {
     GameObject gameObject_0_;
     char unknown_13c_[Enum_ov017_021b88d0_348 - 0x13c];
-    int battleStartZoneId_15c_;
-    Vector3i battleStartPosition_160_;
-    Vector3i battleStartRotation_16c_;
+    int savedZoneId_15c_;
+    Vector3i savedPosition_160_;
+    Vector3i savedRotation_16c_;
 };
 
 struct Struct_ov017_021b88d0_2 {
@@ -82,9 +82,9 @@ extern "C" ARM void HandleBattleMemberJoin_ov017_021b88d0(struct Struct_ov017_02
             struct Struct_ov017_021b88d0* partyMemberBase =
                 (struct Struct_ov017_021b88d0*)GetPartyMemberBaseByIndex_0200ff1c(gameState, joiningMemberIndices[i]);
             if (partyMemberBase != 0) {
-                partyMemberBase->battleStartPosition_160_ = partyMemberBase->gameObject_0_.obj3D_.position_;
-                partyMemberBase->battleStartRotation_16c_ = partyMemberBase->gameObject_0_.obj3D_.rotation_;
-                partyMemberBase->battleStartZoneId_15c_ = partyMemberBase->gameObject_0_.obj3D_.GetField06();
+                partyMemberBase->savedPosition_160_ = partyMemberBase->gameObject_0_.obj3D_.position_;
+                partyMemberBase->savedRotation_16c_ = partyMemberBase->gameObject_0_.obj3D_.rotation_;
+                partyMemberBase->savedZoneId_15c_ = partyMemberBase->gameObject_0_.obj3D_.GetField06();
             }
         }
     } else if (battleManager->unknown_20_ == 0) {

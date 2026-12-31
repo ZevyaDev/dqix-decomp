@@ -17,8 +17,8 @@ extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern int data_ov000_021834e0[6];
 
 // USA: BuildBattleTacticsMenuText_ov000_02177ac8
-extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, char* text) {
-    if (text == NULL) {
+extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, char* textBuffer) {
+    if (textBuffer == NULL) {
         return;
     }
 #if defined(jpn)
@@ -39,21 +39,21 @@ extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, ch
     }
 #endif
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(text, tacticRow, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, tacticRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(text, tacticRow);
+    AppendCursorTag_02041ea4(textBuffer, tacticRow);
     for (int i = 0; i < 6; i++) {
         int tactic = data_ov000_021834e0[i];
-        AppendMenuEntry_02041b70(text, tactic, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(tactic + 30014))));
+        AppendMenuEntry_02041b70(textBuffer, tactic, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(tactic + 30014))));
         if (i == 5) {
             break;
         }
         int isRightColumn = i & 1;
         if (isRightColumn) {
-            AppendText_02042058(text, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
         }
         if (!isRightColumn) {
-            AppendXPositionTag_02041a28(text, columnWidth + 0x20);
+            AppendXPositionTag_02041a28(textBuffer, columnWidth + 0x20);
         }
     }
 }

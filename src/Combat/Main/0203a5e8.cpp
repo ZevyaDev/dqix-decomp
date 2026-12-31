@@ -17,10 +17,10 @@ extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 
 struct Struct_02039fec {
     unsigned char unknown_0_[5];
-    signed char unknown_5_;
+    signed char framesLeft_5_;
     unsigned char unknown_6_[2];
-    short unknown_8_;
-    short unknown_a_;
+    short frameScaleVelocity_8_;
+    short frameScale_a_;
     unsigned char unknown_c_[0xc];
 };
 struct Struct_02039fec_2 {

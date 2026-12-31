@@ -4,41 +4,41 @@
 
 extern "C" void ReadGameCard_01ff83a8(unsigned long romOffset, void* dst, long length);
 
-// USA: func_01ff8300
-extern "C" void func_01ff8300(void)
+// USA: ReloadProgramFromGameCard_01ff8300
+extern "C" void ReloadProgramFromGameCard_01ff8300(void)
 {
-    unsigned long var0 = 0x027ffe00;
-    const unsigned long var1 = *(unsigned long*)0x027ffc2c;
+    unsigned long headerAddress = 0x027ffe00;
+    const unsigned long programRomOffset = *(unsigned long*)0x027ffc2c;
 
-    if (var1 >= 0x8000)
+    if (programRomOffset >= 0x8000)
     {
-        ReadGameCard_01ff83a8(var1, (void*)var0, 0x160);
+        ReadGameCard_01ff83a8(programRomOffset, (void*)headerAddress, 0x160);
     }
 
     {
-        unsigned long var2 = *(unsigned long*)(var0 + 0x20);
-        unsigned long var3 = *(unsigned long*)(var0 + 0x28);
-        unsigned long var4 = *(unsigned long*)(var0 + 0x2c);
-        unsigned long var5 = *(unsigned long*)(var0 + 0x30);
-        unsigned long var6 = *(unsigned long*)(var0 + 0x38);
-        unsigned long var7 = *(unsigned long*)(var0 + 0x3c);
+        unsigned long romOffset = *(unsigned long*)(headerAddress + 0x20);
+        unsigned long loadAddress = *(unsigned long*)(headerAddress + 0x28);
+        unsigned long size = *(unsigned long*)(headerAddress + 0x2c);
+        unsigned long secondRomOffset = *(unsigned long*)(headerAddress + 0x30);
+        unsigned long secondLoadAddress = *(unsigned long*)(headerAddress + 0x38);
+        unsigned long secondSize = *(unsigned long*)(headerAddress + 0x3c);
 
-        int var8 = DisableIRQInterrupts();
+        int priorState = DisableIRQInterrupts();
         CleanDataCache();
         InvalidateDataCache();
-        SetIRQInterruptState(var8);
+        SetIRQInterruptState(priorState);
         InvalidateInstructionCache();
         DrainWriteBuffer();
 
-        var2 += var1;
-        if (var2 < 0x8000)
+        romOffset += programRomOffset;
+        if (romOffset < 0x8000)
         {
-            unsigned long var9 = 0x8000 - var2;
-            var2 = 0x8000;
-            var3 += var9;
-            var4 -= var9;
+            unsigned long skippedLength = 0x8000 - romOffset;
+            romOffset = 0x8000;
+            loadAddress += skippedLength;
+            size -= skippedLength;
         }
-        ReadGameCard_01ff83a8(var2, (void*)var3, var4);
-        ReadGameCard_01ff83a8(var5 + var1, (void*)var6, var7);
+        ReadGameCard_01ff83a8(romOffset, (void*)loadAddress, size);
+        ReadGameCard_01ff83a8(secondRomOffset + programRomOffset, (void*)secondLoadAddress, secondSize);
     }
 }

@@ -18,7 +18,7 @@ struct Struct_ov000_0215767c_2 {
     Struct_ov000_0215ce80_3 unknown_5c60_[16];
     char unknown_6060_[0x81b0 - 0x6060];
     unsigned char unknown_81b0_;
-    unsigned char livingEnemyCount_81b1_0_ : 4;
+    unsigned char aliveEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     short unknown_81b2_;
@@ -90,7 +90,7 @@ extern "C" ARM void InitBattle_ov000_0215ce80(Struct_ov000_0215767c_2* battle) {
     memset(battle->unknown_8e44_, 0, sizeof(battle->unknown_8e44_));
     memset(battle->unknown_8e84_, 0, sizeof(battle->unknown_8e84_));
     battle->unknown_81b0_ = 0;
-    battle->livingEnemyCount_81b1_0_ = 0;
+    battle->aliveEnemyCount_81b1_0_ = 0;
     battle->unknown_81b1_4_ = 0;
     battle->unknown_81b1_6_ = 0;
     battle->unknown_81b2_ = 0;

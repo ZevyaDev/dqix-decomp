@@ -83,7 +83,7 @@ extern "C" int func_0201c8a8(Script::Parameter* arg0, int arg1)
 extern "C" int func_0201c8d0(Script::Parameter* arg0, int arg1)
 {
     TileFeaturePlacementData var0;
-    var0.unknown_0_ = (arg0++)->ToInt();
+    var0.bmdjId_0_ = (arg0++)->ToInt();
     strcpy(var0.tilename, (arg0++)->ToString());
 
     for (int var1 = 0; var1 < 9; var1++)
@@ -662,7 +662,7 @@ void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocato
 void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
 {
     pTileFeaturePlacements_30_ = (TileFeaturePlacementData*)arg1->Allocate(arg0 * sizeof(TileFeaturePlacementData));
-    unknown_34_ = 0;
+    tileFeaturePlacementCount_34_ = 0;
     tileFeaturePlacementCapacity_38_ = arg0;
 }
 
@@ -695,15 +695,15 @@ void Struct_020134e0::AppendBMDJPlacement_0201e304(const Struct_020146fc& placem
 
 void Struct_020134e0::func_0201e3c4(const TileFeaturePlacementData& arg0)
 {
-    if (unknown_34_ >= tileFeaturePlacementCapacity_38_)
+    if (tileFeaturePlacementCount_34_ >= tileFeaturePlacementCapacity_38_)
         return;
 
-    TileFeaturePlacementData& var0 = pTileFeaturePlacements_30_[unknown_34_];
-    var0.unknown_0_ = arg0.unknown_0_;
+    TileFeaturePlacementData& var0 = pTileFeaturePlacements_30_[tileFeaturePlacementCount_34_];
+    var0.bmdjId_0_ = arg0.bmdjId_0_;
     COPY_ARRAY(var0.directionBitmasks, arg0.directionBitmasks);
     COPY_ARRAY(var0.tilename, arg0.tilename);
 
-    unknown_34_++;
+    tileFeaturePlacementCount_34_++;
 }
 
 void Struct_020134e0::func_0201e480(int arg0, SafeAllocator *arg1)

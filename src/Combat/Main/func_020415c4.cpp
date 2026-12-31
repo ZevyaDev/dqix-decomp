@@ -9,10 +9,10 @@ struct Struct_020415c4 {
     int targetFacing_b0_;
 };
 
-// USA: func_020415c4
-extern "C" ARM int func_020415c4(struct Struct_020415c4* arg0) {
-    if (arg0->flags_ac_ & 0x2) {
-        return arg0->targetFacing_b0_;
+// USA: GetNPCModelFacingAfterTurn_020415c4
+extern "C" ARM int GetNPCModelFacingAfterTurn_020415c4(struct Struct_020415c4* modelObject) {
+    if (modelObject->flags_ac_ & 0x2) {
+        return modelObject->targetFacing_b0_;
     }
-    return arg0->rotationY_54_;
+    return modelObject->rotationY_54_;
 }

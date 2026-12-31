@@ -15,7 +15,7 @@ enum { Enum_ov003_02169b30_1258 = 0x4ea };
 #endif
 
 
-extern "C" void func_ov003_02169594(void* arg0);
+extern "C" void ConfigureBankMenuCursors_ov003_02169594(void* bank);
 extern "C" int func_ov003_0216950c(void* arg0);
 extern "C" void func_ov003_0216a974(void* arg0, int arg1, int arg2);
 extern "C" void RefreshBankWindows_ov003_0216aa28(void* bank);
@@ -42,7 +42,7 @@ extern "C" ARM int RunBankMenu_ov003_02169b30(void* bank) {
     char* bankBytes = (char*)bank;
     unsigned char step = *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257);
     if (step == 0) {
-        func_ov003_02169594(bankBytes);
+        ConfigureBankMenuCursors_ov003_02169594(bankBytes);
         EnableTouchMenuCursor_0205cef8(bankBytes + Enum_ov003_02169b30_228);
         EnableKeyMenuCursor_0205cf04(bankBytes + Enum_ov003_02169b30_228);
         *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) = *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) + 1;

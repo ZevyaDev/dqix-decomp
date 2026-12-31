@@ -11,7 +11,7 @@ extern "C" void CancelItemInfoLoads_ov006_02155508(void* krakPotMainScreen);
 
 struct Struct_ov006_021571cc {
     unsigned char unknown_0_[Enum_ov006_02157184_1908];
-    unsigned short unknown_774_;
+    unsigned short flags_774_;
     unsigned char unknown_776_[Enum_ov006_02157184_1947 - Enum_ov006_02157184_1908 - 2];
     unsigned char unknown_79b_;
 };

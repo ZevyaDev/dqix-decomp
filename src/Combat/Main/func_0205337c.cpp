@@ -56,40 +56,40 @@ struct Struct_0205337c_2 {
     struct Struct_0205337c* pGestureSprite_190_;
 };
 
-// USA: func_0205337c
-extern "C" ARM void func_0205337c(struct Struct_0205337c_2* arg0) {
+// USA: DrawGestureSprite_0205337c
+extern "C" ARM void DrawGestureSprite_0205337c(struct Struct_0205337c_2* partyMember) {
     if (func_02046708((struct GlobalFlags_02012de8*)func_020d6c00(), 2)) return;
-    if (arg0->pGestureSprite_190_ == NULL) return;
+    if (partyMember->pGestureSprite_190_ == NULL) return;
 
-    void* var0 = func_020100bc(GameState::GetInstance());
+    void* camera = func_020100bc(GameState::GetInstance());
     *(volatile int*)0x4000444 = 0;
 
-    struct Struct_02015ef4 var1 = arg0->position_44_;
-    var1.unknown_4_ += 0x1b33;
+    struct Struct_02015ef4 worldPosition = partyMember->position_44_;
+    worldPosition.unknown_4_ += 0x1b33;
 
-    int var2, var3;
-    func_0202ec84(var0, &var1, &var2, &var3);
-    var2 -= 0xc;
-    var3 -= 0xc;
+    int screenX, screenY;
+    func_0202ec84(camera, &worldPosition, &screenX, &screenY);
+    screenX -= 0xc;
+    screenY -= 0xc;
 
-    int var4 = arg0->gestureQueue_178_.inline_0205337c_2();
-    signed char* var5 = arg0->gestureQueue_178_.inline_0205337c();
-    int var6 = var5[var4];
-    if (!(var6 != 0xc && var6 != 0xd && var6 != 0xe)) {
-        var2 -= 0xc;
-        var3 -= 6;
-    } else if (var6 == 0x1e) {
-        var3 += 4;
-        var2 += 4;
+    int gestureIndex = partyMember->gestureQueue_178_.inline_0205337c_2();
+    signed char* gestureIds = partyMember->gestureQueue_178_.inline_0205337c();
+    int gestureId = gestureIds[gestureIndex];
+    if (!(gestureId != 0xc && gestureId != 0xd && gestureId != 0xe)) {
+        screenX -= 0xc;
+        screenY -= 6;
+    } else if (gestureId == 0x1e) {
+        screenY += 4;
+        screenX += 4;
     }
 
-    int var7 = var2;
-    int var8 = var3;
-    struct Struct_0205337c* var9 = arg0->pGestureSprite_190_;
-    var9->positionX_1c_ = var7 << 12;
-    var9->positionY_20_ = var8 << 12;
-    var9->positionZ_24_ = -0xa000;
+    int spriteX = screenX;
+    int spriteY = screenY;
+    struct Struct_0205337c* gestureSprite = partyMember->pGestureSprite_190_;
+    gestureSprite->positionX_1c_ = spriteX << 12;
+    gestureSprite->positionY_20_ = spriteY << 12;
+    gestureSprite->positionZ_24_ = -0xa000;
 
-    ((SPRSprite*)((struct SPRSprite_02015ef4_2*)arg0->pGestureSprite_190_))->DrawAnimatedNoRotation(1);
+    ((SPRSprite*)((struct SPRSprite_02015ef4_2*)partyMember->pGestureSprite_190_))->DrawAnimatedNoRotation(1);
     *(volatile int*)0x4000448 = 1;
 }

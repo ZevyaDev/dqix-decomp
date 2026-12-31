@@ -50,7 +50,7 @@ struct Struct_02037d88_2 {
     signed char isSpriteLoadPending_185_;
     signed char isNextGestureLoadPending_186_;
     char unknown_187_[0x190 - 0x187];
-    int pSprite_190_;
+    int pGestureSprite_190_;
     int spriteLoadTaskId_194_;
 };
 
@@ -95,7 +95,7 @@ extern "C" ARM int StartGestureSequence_02052f44(struct Struct_02037d88_2* party
     partyMember->animationLoadTaskId_180_ = -1;
     partyMember->gestureStep_17e_ = 0;
     partyMember->loopEndRequestCount_184_ = 0;
-    partyMember->pSprite_190_ = 0;
+    partyMember->pGestureSprite_190_ = 0;
     partyMember->spriteLoadTaskId_194_ = -1;
     partyMember->isSpriteLoadPending_185_ = 0;
     partyMember->isNextGestureLoadPending_186_ = 0;

@@ -15,7 +15,7 @@ struct Struct_ov000_0215ab88 {
 
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x81b1];
-    unsigned char livingEnemyCount_81b1_0_ : 4;
+    unsigned char aliveEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     char unknown_81b2_[0x8e14 - 0x81b2];
     signed char battleOutcome_8e14_;
@@ -79,7 +79,7 @@ extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battl
         Struct_ov000_02182b04 partyIndices = data_ov000_02182bc4;
         if (CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.unknown_0_, 8, 9) <= 0) {
             battle->battleOutcome_8e14_ = 2;
-        } else if (battle->livingEnemyCount_81b1_0_ == 0) {
+        } else if (battle->aliveEnemyCount_81b1_0_ == 0) {
             battle->battleOutcome_8e14_ = 1;
         }
     }

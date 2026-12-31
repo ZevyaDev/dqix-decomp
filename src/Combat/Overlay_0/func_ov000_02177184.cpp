@@ -13,7 +13,7 @@ extern "C" void SetMenuCursorsGrid_0205cf28(unsigned char* cursors, int columnCo
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void SetCursorIndex_0205d7a0(unsigned char* windowManager, int index);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleUI, void* text);
+extern "C" void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleUI, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

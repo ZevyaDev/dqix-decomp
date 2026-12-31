@@ -5,32 +5,32 @@
 struct NPCSpriteCache_02040468;
 struct Struct_0203f430_5 {
     char unknown_0_[0x1c];
-    int unknown_1c_;
-    void* unknown_20_;
-    int unknown_24_;
+    int paletteColorCount_1c_;
+    void* pPaletteColors_20_;
+    int paletteVRAMOffset_24_;
 };
 extern "C" struct Struct_0203f430_5* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
 struct Struct_0203f430_2 {
     char unknown_0_[0x10];
-    unsigned int* unknown_10_;
+    unsigned int* pFrameTextureIndices_10_;
 };
 extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 
 struct Struct_0203f430_3 {
     char unknown_0_[8];
     unsigned int size_8_;
-    void* unknown_c_;
+    void* pData_c_;
 };
 
 struct Struct_0203f2b0_2;
 struct Struct_0203f430_4 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short numPieces_4_;
     char unknown_6_[2];
     struct Struct_0203f430_3* pPieces_8_;
-    int unknown_c_;
-    const void* unknown_10_;
+    int dataSize_c_;
+    const void* pData_10_;
 };
 extern "C" struct Struct_0203f430_4* func_0203f354(struct Struct_0203f2b0_2* arg0, unsigned int arg1);
 
@@ -54,32 +54,32 @@ struct Struct_0203f430 {
     short paletteStagingTaskID_5a_;
 };
 
-// USA: func_0203f430
-extern "C" ARM void func_0203f430(struct Struct_0203f430* arg0) {
-    struct Struct_0203f430_5* var0 = GetNPCSpriteSlot_02040468(arg0->pSpriteCache_0_, arg0->slotIndex_28_);
-    if (var0 == 0) return;
+// USA: StageNPCSpriteTextureData_0203f430
+extern "C" ARM void StageNPCSpriteTextureData_0203f430(struct Struct_0203f430* sprite) {
+    struct Struct_0203f430_5* slot = GetNPCSpriteSlot_02040468(sprite->pSpriteCache_0_, sprite->slotIndex_28_);
+    if (slot == 0) return;
 
-    struct Struct_0203f430_2* var1 = (struct Struct_0203f430_2*)func_0203f1c8((unsigned char*)var0 + 0x10, arg0->animationIndex_30_);
-    if (var1 == 0) return;
+    struct Struct_0203f430_2* animation = (struct Struct_0203f430_2*)func_0203f1c8((unsigned char*)slot + 0x10, sprite->animationIndex_30_);
+    if (animation == 0) return;
 
-    unsigned int var2 = var1->unknown_10_[arg0->currentFrameIndex_34_];
-    struct Struct_0203f430_4* var3 = func_0203f354((struct Struct_0203f2b0_2*)((char*)var0 + 0x10), var2);
-    if (var3 == 0 || var3->pPieces_8_ == 0) return;
+    unsigned int textureIndex = animation->pFrameTextureIndices_10_[sprite->currentFrameIndex_34_];
+    struct Struct_0203f430_4* texture = func_0203f354((struct Struct_0203f2b0_2*)((char*)slot + 0x10), textureIndex);
+    if (texture == 0 || texture->pPieces_8_ == 0) return;
 
-    struct Struct_0203f430_3* var4 = var3->pPieces_8_;
-    int var5;
-    for (var5 = 0; var5 < var3->unknown_4_; var5++, var4++) {
-        CleanInvalidateCacheRange((const void*)(var4->unknown_c_), var4->size_8_);
+    struct Struct_0203f430_3* piece = texture->pPieces_8_;
+    int i;
+    for (i = 0; i < texture->numPieces_4_; i++, piece++) {
+        CleanInvalidateCacheRange((const void*)(piece->pData_c_), piece->size_8_);
     }
 
-    CleanInvalidateCacheRange((const void*)(var0->unknown_20_), var0->unknown_1c_ << 1);
+    CleanInvalidateCacheRange((const void*)(slot->pPaletteColors_20_), slot->paletteColorCount_1c_ << 1);
 
-    if (var3->unknown_4_ != 0) {
-        CancelVRAMStagingOperation(arg0->imageStagingTaskID_58_);
-        arg0->imageStagingTaskID_58_ = StageMemoryToVRAM(VRAMSubregion_TextureImage, var3->unknown_10_, arg0->textureVRAMOffset_4c_, var3->unknown_c_, false, false);
+    if (texture->numPieces_4_ != 0) {
+        CancelVRAMStagingOperation(sprite->imageStagingTaskID_58_);
+        sprite->imageStagingTaskID_58_ = StageMemoryToVRAM(VRAMSubregion_TextureImage, texture->pData_10_, sprite->textureVRAMOffset_4c_, texture->dataSize_c_, false, false);
     }
-    CancelVRAMStagingOperation(arg0->paletteStagingTaskID_5a_);
-    arg0->paletteStagingTaskID_5a_ = StageMemoryToVRAM(VRAMSubregion_TexturePalette, var0->unknown_20_, var0->unknown_24_, var0->unknown_1c_ << 1, false, false);
-    arg0->displayedAnimationIndex_44_ = arg0->animationIndex_30_;
-    arg0->displayedFrameIndex_48_ = arg0->currentFrameIndex_34_;
+    CancelVRAMStagingOperation(sprite->paletteStagingTaskID_5a_);
+    sprite->paletteStagingTaskID_5a_ = StageMemoryToVRAM(VRAMSubregion_TexturePalette, slot->pPaletteColors_20_, slot->paletteVRAMOffset_24_, slot->paletteColorCount_1c_ << 1, false, false);
+    sprite->displayedAnimationIndex_44_ = sprite->animationIndex_30_;
+    sprite->displayedFrameIndex_48_ = sprite->currentFrameIndex_34_;
 }

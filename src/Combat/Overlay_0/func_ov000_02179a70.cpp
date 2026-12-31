@@ -45,25 +45,25 @@ struct Struct_ov000_02179a70_2 {
 };
 
 // USA: BuildPanelAllyTargetMenuText_ov000_02179a70
-extern "C" ARM void BuildPanelAllyTargetMenuText_ov000_02179a70(struct Struct_ov000_02179a70* battleUI, struct Struct_ov000_02179a70_2* panel, int panelCount, char* text) {
+extern "C" ARM void BuildPanelAllyTargetMenuText_ov000_02179a70(struct Struct_ov000_02179a70* battleUI, struct Struct_ov000_02179a70_2* panel, int panelCount, char* textBuffer) {
     if (panel == NULL) return;
 
     signed char allyTargetRow = panel->allyTargetRow_21_;
     int entryCount = 0;
 
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(text, allyTargetRow, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, allyTargetRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(text, allyTargetRow);
+    AppendCursorTag_02041ea4(textBuffer, allyTargetRow);
 
     struct Struct_ov000_02179a70_3* targetPanel;
     for (int i = 0; i < battleUI->allyTargetCount_78_; i++) {
         targetPanel = &battleUI->panels_958_[battleUI->allyTargetIndices_74_[i]];
         if (targetPanel->memberIndex_4c_ >= 0) {
             if (entryCount != 0) {
-                AppendText_02042058(text, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
+                AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
             }
-            AppendHPColorTag_02041dd0(text, GetHPLevel_ov000_02170c7c(targetPanel));
+            AppendHPColorTag_02041dd0(textBuffer, GetHPLevel_ov000_02170c7c(targetPanel));
 #if defined(jpn)
             char memberName[0x20];
 #else
@@ -71,7 +71,7 @@ extern "C" ARM void BuildPanelAllyTargetMenuText_ov000_02179a70(struct Struct_ov
 #endif
             __clear(memberName, sizeof(memberName));
             GetSpriteTextString_0203c248(targetPanel->nameText_68_, (int)memberName);
-            AppendMenuEntry_02041b70(text, entryCount, memberName);
+            AppendMenuEntry_02041b70(textBuffer, entryCount, memberName);
             entryCount++;
         }
     }

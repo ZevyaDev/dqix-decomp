@@ -6,7 +6,7 @@ enum { Enum_02039dbc_462 = 0x1c2 };
 enum { Enum_02039dbc_462 = 0x1ce };
 #endif
 
-// USA: func_02039dbc
-extern "C" ARM void func_02039dbc(unsigned char* arg0) {
-    arg0[Enum_02039dbc_462] &= ~8;
+// USA: EnableObstaclePush_02039dbc
+extern "C" ARM void EnableObstaclePush_02039dbc(unsigned char* partyMember) {
+    partyMember[Enum_02039dbc_462] &= ~8;
 }

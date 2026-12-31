@@ -6,7 +6,7 @@
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/Graphics.h"
 
-extern "C" void func_02028e90();
+extern "C" void ClearScreenBitmapCharacterData_02028e90();
 extern "C" void LoadScreenBitmapScreenData_02028f54();
 
 extern unsigned char gScreenBitmapPalette_020e7390[0x20];
@@ -26,6 +26,6 @@ extern "C" ARM void InitScreenBitmapBG_02028dec(int isSubScreen) {
         BG0CNTSUB = (BG0CNTSUB & 0x43) | 0x4;
         LoadToSubBGStandardPalette(glyphBitmapContext.pBitmap_0_, 0, 0x20);
     }
-    func_02028e90();
+    ClearScreenBitmapCharacterData_02028e90();
     LoadScreenBitmapScreenData_02028f54();
 }

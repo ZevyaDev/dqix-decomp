@@ -6,10 +6,10 @@ struct Struct_02027bac {
 #else
     unsigned char unknown_0_[0xa97];
 #endif
-    unsigned char unknown_a97_;
+    unsigned char partyPanelFlags_a97_;
 };
 
-// USA: func_02027bac
-extern "C" ARM void func_02027bac(struct Struct_02027bac* arg0, unsigned char arg1) {
-    arg0->unknown_a97_ |= arg1;
+// USA: SetPartyPanelFlags_02027bac
+extern "C" ARM void SetPartyPanelFlags_02027bac(struct Struct_02027bac* subScreenDisplay, unsigned char flagBits) {
+    subScreenDisplay->partyPanelFlags_a97_ |= flagBits;
 }

@@ -27,7 +27,7 @@ extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int 
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, void*, int);
 #else
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 struct Menu_ov004_02158dcc;

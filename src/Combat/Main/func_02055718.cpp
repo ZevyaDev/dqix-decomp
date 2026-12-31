@@ -7,21 +7,21 @@ extern "C" void SetBeffEmitterResources_020556cc(struct Struct_02055660_2* emitt
 extern "C" void StartBeffEmitter_02056d80(void* emitter);
 
 struct Struct_02055718 {
-    int unknown_0_;
+    int pAllocator_0_;
     void* pEffectInstance_4_;
     int pObject_8_;
     int pBeffResource_c_;
 };
 
-// USA: func_02055718
-extern "C" ARM int func_02055718(Struct_02055718* arg0, int arg1, int arg2) {
-    if (arg1 == 0) return 0;
-    if (arg2 == 0) return 0;
-    arg0->unknown_0_ = arg2;
-    arg0->pObject_8_ = arg1;
-    if (AllocateBeffEmitter_020556dc(&arg0->pEffectInstance_4_, (SafeAllocator*)arg0->unknown_0_)) {
-        SetBeffEmitterResources_020556cc((struct Struct_02055660_2*)arg0->pEffectInstance_4_, arg0->pBeffResource_c_, arg0->pObject_8_, arg0->unknown_0_);
-        StartBeffEmitter_02056d80(arg0->pEffectInstance_4_);
+// USA: StartLoadedBeffEffect_02055718
+extern "C" ARM int StartLoadedBeffEffect_02055718(Struct_02055718* beffEffect, int object, int allocator) {
+    if (object == 0) return 0;
+    if (allocator == 0) return 0;
+    beffEffect->pAllocator_0_ = allocator;
+    beffEffect->pObject_8_ = object;
+    if (AllocateBeffEmitter_020556dc(&beffEffect->pEffectInstance_4_, (SafeAllocator*)beffEffect->pAllocator_0_)) {
+        SetBeffEmitterResources_020556cc((struct Struct_02055660_2*)beffEffect->pEffectInstance_4_, beffEffect->pBeffResource_c_, beffEffect->pObject_8_, beffEffect->pAllocator_0_);
+        StartBeffEmitter_02056d80(beffEffect->pEffectInstance_4_);
     }
     return 1;
 }

@@ -11,37 +11,37 @@ typedef struct Struct_020026b4 {
     } unknown_4_;
 } Struct_020026b4;
 
-// USA: func_02009dfc
-extern "C" ARM int func_02009dfc(const Struct_020026b4* arg0, const Struct_020026b4* arg1) {
-    if (arg0->unknown_4_.unknown_1_[0] == 0) {
-        if (arg1->unknown_4_.unknown_1_[0] != 0)
+// USA: IsFirstDecimalSmaller_02009dfc
+extern "C" ARM int IsFirstDecimalSmaller_02009dfc(const Struct_020026b4* firstDecimal, const Struct_020026b4* secondDecimal) {
+    if (firstDecimal->unknown_4_.unknown_1_[0] == 0) {
+        if (secondDecimal->unknown_4_.unknown_1_[0] != 0)
             return 1;
         return 0;
     }
-    if (arg1->unknown_4_.unknown_1_[0] == 0)
+    if (secondDecimal->unknown_4_.unknown_1_[0] == 0)
         return 0;
 
-    if (arg0->exponent_2_ == arg1->exponent_2_) {
-        int var0;
-        int var1 = arg0->unknown_4_.unknown_0_;
+    if (firstDecimal->exponent_2_ == secondDecimal->exponent_2_) {
+        int i;
+        int comparedDigitCount = firstDecimal->unknown_4_.unknown_0_;
 
-        if (var1 > arg1->unknown_4_.unknown_0_)
-            var1 = arg1->unknown_4_.unknown_0_;
+        if (comparedDigitCount > secondDecimal->unknown_4_.unknown_0_)
+            comparedDigitCount = secondDecimal->unknown_4_.unknown_0_;
 
-        for (var0 = 0; var0 < var1; var0++) {
-            if (arg0->unknown_4_.unknown_1_[var0] < arg1->unknown_4_.unknown_1_[var0])
+        for (i = 0; i < comparedDigitCount; i++) {
+            if (firstDecimal->unknown_4_.unknown_1_[i] < secondDecimal->unknown_4_.unknown_1_[i])
                 return 1;
-            if (arg1->unknown_4_.unknown_1_[var0] < arg0->unknown_4_.unknown_1_[var0])
+            if (secondDecimal->unknown_4_.unknown_1_[i] < firstDecimal->unknown_4_.unknown_1_[i])
                 return 0;
         }
 
-        if (var1 == arg0->unknown_4_.unknown_0_) {
-            for (; var0 < arg1->unknown_4_.unknown_0_; var0++) {
-                if (arg1->unknown_4_.unknown_1_[var0] != 0)
+        if (comparedDigitCount == firstDecimal->unknown_4_.unknown_0_) {
+            for (; i < secondDecimal->unknown_4_.unknown_0_; i++) {
+                if (secondDecimal->unknown_4_.unknown_1_[i] != 0)
                     return 1;
             }
         }
         return 0;
     }
-    return arg0->exponent_2_ < arg1->exponent_2_;
+    return firstDecimal->exponent_2_ < secondDecimal->exponent_2_;
 }

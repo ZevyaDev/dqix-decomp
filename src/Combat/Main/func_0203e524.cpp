@@ -44,28 +44,28 @@ struct Struct_0203e524 {
     short positionZ_4_;
 };
 
-// USA: func_0203e524
-extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Position_02028460_3* arg1, struct Struct_0203e524* arg2) {
-    int var0 = 0x400000;
-    int var1 = -1;
-    int var2;
-    for (var2 = 0; var2 < 0x20; var2++) {
-        struct NPC_0203dce4* var3 = GetNPCByIndex_0203dce4(arg0, var2);
-        if (var3 == 0) continue;
-        if (var3->flags_0_ & 0x8000) continue;
-        void* var4 = GetNPCPlacement_02040538((struct NPC_0203e0a0*)var3);
-        if (var4 == 0) continue;
-        int var5 = Vector3fix_Distance(arg1, (struct Position_02028460_3*)((char*)var4 + 0x10));
-        if (var5 >= var0) continue;
-        var0 = var5;
+// USA: FindNearestNPC_0203e524
+extern "C" ARM int FindNearestNPC_0203e524(struct NPCManager_0203dce4_2* npcManager, struct Position_02028460_3* position, struct Struct_0203e524* outPosition) {
+    int nearestDistance = 0x400000;
+    int nearestNPCId = -1;
+    int i;
+    for (i = 0; i < 0x20; i++) {
+        struct NPC_0203dce4* npc = GetNPCByIndex_0203dce4(npcManager, i);
+        if (npc == 0) continue;
+        if (npc->flags_0_ & 0x8000) continue;
+        void* placement = GetNPCPlacement_02040538((struct NPC_0203e0a0*)npc);
+        if (placement == 0) continue;
+        int distance = Vector3fix_Distance(position, (struct Position_02028460_3*)((char*)placement + 0x10));
+        if (distance >= nearestDistance) continue;
+        nearestDistance = distance;
         {
-            struct Struct_0203de84 var6;
-            var1 = *(unsigned char*)var4;
-            GetNPCPosition_020406f8(&var6, (struct NPC_0203de84_2*)var3);
-            arg2->positionX_0_ = (short)((int)var6.unknown_0_[0] >> 4);
-            arg2->positionY_2_ = (short)((int)var6.unknown_0_[1] >> 4);
-            arg2->positionZ_4_ = (short)((int)var6.unknown_0_[2] >> 4);
+            struct Struct_0203de84 npcPosition;
+            nearestNPCId = *(unsigned char*)placement;
+            GetNPCPosition_020406f8(&npcPosition, (struct NPC_0203de84_2*)npc);
+            outPosition->positionX_0_ = (short)((int)npcPosition.unknown_0_[0] >> 4);
+            outPosition->positionY_2_ = (short)((int)npcPosition.unknown_0_[1] >> 4);
+            outPosition->positionZ_4_ = (short)((int)npcPosition.unknown_0_[2] >> 4);
         }
     }
-    return var1;
+    return nearestNPCId;
 }

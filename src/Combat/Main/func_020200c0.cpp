@@ -161,8 +161,8 @@ extern "C" void FillCanvasRect_0205b734(struct Canvas_020200c0_4* canvas, int le
 extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 extern "C" void func_0205b530(struct Canvas_020200c0_4* arg0, void* arg1, short arg2, short arg3, int arg4, int arg5);
-extern "C" void func_0205b674(struct Struct_020200c0_2* arg0, short arg1, int arg2, int arg3,
-                                         unsigned char arg4, unsigned char arg5, unsigned char arg6, unsigned char arg7);
+extern "C" void DrawCanvasNumber_0205b674(struct Struct_020200c0_2* canvas, short x, int y, int number,
+                                         unsigned char color, unsigned char digitCount, unsigned char isRightAligned, unsigned char font);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void InitNoun_020e46c4(void* noun);
@@ -240,7 +240,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
             }
         }
         DrawCanvasText_0205b234(&canvas, 0x20, 0x2b, levelLabel, 0xf, 0);
-        func_0205b674((Struct_020200c0_2*)&canvas, levelLabelWidth + 0x1b, 0x2b, GetLevel_0202053c(partyMemberBase), 0xf, 2, 1, 0);
+        DrawCanvasNumber_0205b674((Struct_020200c0_2*)&canvas, levelLabelWidth + 0x1b, 0x2b, GetLevel_0202053c(partyMemberBase), 0xf, 2, 1, 0);
         if (var15 != 0) {
             char revocationTag[7];
             __clear(revocationTag, 7);

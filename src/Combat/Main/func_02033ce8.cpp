@@ -18,14 +18,14 @@ struct Struct_02033b68 {
 };
 
 extern "C" void GetEffectManager_02057924(void);
-extern "C" void func_02033dd4(unsigned char* arg0);
+extern "C" void SetNextMotionAnimation_02033dd4(unsigned char* object);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 
 // USA: ApplyMotion_02033ce8
 extern "C" ARM void ApplyMotion_02033ce8(struct Struct_02033b68* object) {
     int isPartyMember;
     GetEffectManager_02057924();
-    func_02033dd4((unsigned char*)object);
+    SetNextMotionAnimation_02033dd4((unsigned char*)object);
 
     if (object->motion_be_ == 3 || object->motion_be_ == 4) {
         if (object->animationIndex_c0_ == 7 || object->animationIndex_c0_ == 8) {

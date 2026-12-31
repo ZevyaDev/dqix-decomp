@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0201e690 {
-    unsigned short unknown_0_;
+    unsigned short id_0_;
     char unknown_2_[0x72];
 };
 
@@ -11,17 +11,17 @@ struct Struct_0201afd0_4 {
     int featureCount_28_;
 };
 
-// USA: func_0201e690
-extern "C" ARM struct Struct_0201e690* func_0201e690(struct Struct_0201afd0_4* arg0, int arg1) {
-    struct Struct_0201e690* var0;
-    int var1;
-    if (arg1 < 0) {
+// USA: FindZoneFeatureById_0201e690
+extern "C" ARM struct Struct_0201e690* FindZoneFeatureById_0201e690(struct Struct_0201afd0_4* zoneFeatures, int featureId) {
+    struct Struct_0201e690* feature;
+    int i;
+    if (featureId < 0) {
         return 0;
     }
-    var0 = arg0->pFeatures_24_;
-    for (var1 = 0; var1 < arg0->featureCount_28_; var1++, var0++) {
-        if (var0->unknown_0_ == arg1) {
-            return var0;
+    feature = zoneFeatures->pFeatures_24_;
+    for (i = 0; i < zoneFeatures->featureCount_28_; i++, feature++) {
+        if (feature->id_0_ == featureId) {
+            return feature;
         }
     }
     return 0;

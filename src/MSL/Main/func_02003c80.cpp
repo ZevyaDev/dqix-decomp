@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" unsigned int func_02003418(void* arg0, void* arg1, const char* arg2, void* arg3);
+extern "C" unsigned int FormatArgumentListToWriter_02003418(void* writeText, void* bufferWriter, const char* format, void* formatArgs);
 extern "C" void func_02003c3c(void);
 
 struct Struct_02003c80 {
@@ -15,7 +15,7 @@ extern "C" ARM unsigned int FormatArgumentListToBuffer_02003c80(char* buffer, un
     bufferWriter.pBuffer_0_ = buffer;
     bufferWriter.bufferSize_4_ = bufferSize;
     bufferWriter.writtenLength_8_ = 0;
-    unsigned int formattedLength = func_02003418((void*)func_02003c3c, &bufferWriter, format, formatArgs);
+    unsigned int formattedLength = FormatArgumentListToWriter_02003418((void*)func_02003c3c, &bufferWriter, format, formatArgs);
     if (buffer == 0) {
         return formattedLength;
     }

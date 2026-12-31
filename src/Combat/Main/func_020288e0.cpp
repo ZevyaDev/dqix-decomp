@@ -23,7 +23,7 @@ struct Struct_020288e0_2 {
 #else
     char unknown1_0_[0x15c];
 #endif
-    int battleStartZoneId_15c_;
+    int savedZoneId_15c_;
 };
 
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
@@ -46,7 +46,7 @@ extern "C" ARM void ResetUnoccupiedActiveZones_020288e0(ActiveZone_020288e0* act
             if (!GetPartyMemberFieldAbsence_02053ed0(player)) {
                 if (((Object3D*)player)->GetField06() != zoneId) continue;
             } else {
-                if (zoneId != ((Struct_020288e0_2*)player)->battleStartZoneId_15c_) continue;
+                if (zoneId != ((Struct_020288e0_2*)player)->savedZoneId_15c_) continue;
             }
             isOccupied = true;
             break;

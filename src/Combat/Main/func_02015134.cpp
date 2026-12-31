@@ -13,7 +13,7 @@ void* GetFileFromNARCInMemory(const char* path);
 extern "C" void ClearBMDJCollision_0204bf30(void* collision);
 struct Struct_02015134_3;
 struct Struct_02015134_4;
-extern "C" void func_0204bf44(Struct_02015134_3*, void*, Struct_02015134_4*, unsigned int);
+extern "C" void InitBMDJCollision_0204bf44(Struct_02015134_3*, void*, Struct_02015134_4*, unsigned int);
 
 extern char data_020ef1ee;
 
@@ -32,7 +32,7 @@ extern "C" ARM int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slo
         void* collisionFileData = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)allocator), packedCollisionFile, &unpackedSize);
         if (collisionFileData == 0) return 0;
         ClearBMDJCollision_0204bf30(slotView->pContent_4_);
-        func_0204bf44((Struct_02015134_3*)slotView->pContent_4_, allocator, (Struct_02015134_4*)collisionFileData, unpackedSize);
+        InitBMDJCollision_0204bf44((Struct_02015134_3*)slotView->pContent_4_, allocator, (Struct_02015134_4*)collisionFileData, unpackedSize);
     }
     slotView->contentKind_0_ = 1;
     return 1;

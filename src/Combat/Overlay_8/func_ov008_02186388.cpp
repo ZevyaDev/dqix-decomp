@@ -127,8 +127,8 @@ struct Struct_ov008_021842a0_2 {
     unsigned char listId_b28_;
     unsigned char firstVisibleIndex_b29_;
     unsigned char isHostDisconnectHandled_b2a_;
-    int unknown_b2c_;
-    const void* unknown_b30_;
+    int subMetatileX_b2c_;
+    const void* pOwnerName_b30_;
     void* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* pAccoladeNames_b3c_;
@@ -184,7 +184,7 @@ void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, 
 void OpenBattleRecordsCountsWindow_ov008_02187a70(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void ConfigureBattleRecordsMenuCursor_ov008_02186964(Struct_ov008_021842a0_2* battleRecords);
-int func_ov008_02186b18(Struct_ov008_021842a0_2* arg0, int arg1, int arg2);
+int HandleBattleRecordsMenuTouch_ov008_02186b18(Struct_ov008_021842a0_2* battleRecords, int touchX, int touchY);
 }
 
 static inline Struct_ov008_021843f8* inline_ov008_021843f8(GameState* arg0)
@@ -321,7 +321,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
         g_touchInput.GetTouchPoint(&touchX, &touchY);
         if (g_touchInput.pressed_)
         {
-            int entryIndex = func_ov008_02186b18(battleRecords, touchX, touchY);
+            int entryIndex = HandleBattleRecordsMenuTouch_ov008_02186b18(battleRecords, touchX, touchY);
             if (entryIndex == -2)
                 isDismissed = 1;
             if (battleRecords->unknown_744_[entryIndex] == 7)

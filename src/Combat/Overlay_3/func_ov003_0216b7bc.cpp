@@ -42,11 +42,11 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearMessageParams_02046380(struct Struct_ov003_0216b7bc* window);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* arg0, int arg1);
-extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int arg2);
+extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int isDrawnOnBG);
 #else
 extern "C" void func_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* arg0, int arg1, int arg2, int arg3, int arg4);
 #endif

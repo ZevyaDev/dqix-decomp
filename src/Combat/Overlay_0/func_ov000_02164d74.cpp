@@ -65,12 +65,12 @@ struct Struct_ov000_02164d74_5 {
 struct Struct_02010604;
 
 extern "C" void GetCombatantSlots_ov000_02163524(void*);
-extern "C" void func_ov000_0217feb0(void* arg0, unsigned char arg1, int arg2);
+extern "C" void SetPartyMemberPanelInParty_ov000_0217feb0(void* battleUI, unsigned char isInParty, int memberIndex);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int memberIndex);
 extern "C" struct Struct_ov000_02164d74_4* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void func_02089560(char* arg0, char* arg1, char* arg2);
+extern "C" void InitPartyMemberCombatStatsForLateJoin_02089560(char* currentStats, char* status, char* baseStats);
 extern "C" void InitPartyMemberCombatStats_0208936c(char* currentStats, char* status, char* baseStats);
 void ApplyCombatantBuffs(int unused, int combatantId);
 extern "C" void AddPartyMemberPanel_ov000_02174738(void* battleUI, int memberIndex);
@@ -94,7 +94,7 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
     struct Struct_ov000_02164d74* party = (Struct_ov000_02164d74*)GetParty_02010828(gameState);
     int i;
     for (i = 0; i < party->memberCount_f7c_; i++) {
-        func_ov000_0217feb0(battleScene->battleUI_3760_, 1, party->memberObjectIndices_f78_[i]);
+        SetPartyMemberPanelInParty_ov000_0217feb0(battleScene->battleUI_3760_, 1, party->memberObjectIndices_f78_[i]);
     }
     REG_POWCNT1 |= 0x8000;
     for (i = 0; i < 4; i++) {
@@ -111,7 +111,7 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
         SetMotion_02033b88((Struct_02010604*)member, 0);
         member->obj3D_0_.SetField06(battleScene->currentZoneID_ec8_);
         if (battleScene->pBattleSetup_2a0_->isLateJoinPending_30_ != 0) {
-            func_02089560((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);
+            InitPartyMemberCombatStatsForLateJoin_02089560((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);
             ApplyCombatantBuffs(battleScene->pBattle_29c_, (short)i);
         } else {
             InitPartyMemberCombatStats_0208936c((char*)member->pCurrentStats_138_, member->pStatus_130_, member->pBaseStats_134_);

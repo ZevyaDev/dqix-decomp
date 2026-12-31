@@ -41,9 +41,9 @@ struct Metatile_02043368_2;
 extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 #if defined(jpn)
-extern "C" void func_020211b0(char* arg0, int arg1);
+extern "C" void LoadShipMapPositions_020211b0(char* subScreenDisplay, int loadTaskId);
 #else
-extern "C" void func_020211b0(char* arg0, int* arg1);
+extern "C" void LoadShipMapPositions_020211b0(char* subScreenDisplay, int* loadTaskId);
 #endif
 #if defined(jpn)
 #else
@@ -214,9 +214,9 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
     if (subScreenDisplay->step_9c2_ == REGION_VALUE(3, 4)) {
         if (loader->GetTaskStatus(subScreenDisplay->shipMapPositionsLoadTaskId_a30_) == 0) return;
 #if defined(jpn)
-        func_020211b0((char*)subScreenDisplay, subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
+        LoadShipMapPositions_020211b0((char*)subScreenDisplay, subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
 #else
-        func_020211b0((char*)subScreenDisplay, &subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
+        LoadShipMapPositions_020211b0((char*)subScreenDisplay, &subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
 #endif
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     }

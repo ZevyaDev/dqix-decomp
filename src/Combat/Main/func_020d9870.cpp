@@ -29,7 +29,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void ReleaseInputLock_020e11a4(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" int GetMessageChoice_020457e0(void* window);
 extern "C" void StartEvac_ov017_021ab860(short userObjectIndex, int isWholeParty);

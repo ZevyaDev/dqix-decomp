@@ -80,7 +80,7 @@ struct PackedTriangles_02017d90 {
     int unknown_914_;
     int rotation_918_;
     int unknown_91c_;
-    unsigned char groundAttributeIndices_920_[96];
+    unsigned char triangleAttributeIndices_920_[96];
 };
 
 struct Struct_ov017_02192b48_3 {
@@ -107,7 +107,7 @@ extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int PushSphereOutOfWalls_020315b8(Struct_020312bc* triangles, int triangleCount, Vector3fix* sphereCenter, fix32_t sphereRadius, Vector3fix* outSphereCenter, Vector3i* previousPosition);
 extern "C" void SetGroundAttributes_02033f6c(void* object, Struct_02033f6c* groundAttributes);
-extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
+extern "C" void SetWallAttributes_02033fa8(void* object, Struct_02033f6c* wallAttributes);
 extern "C" void SetWallCollision_02033edc(Struct_02033edc_2* object, Struct_02033edc* wallTriangle);
 
 // USA: CollideObjectWithTriangles_ov017_02192b48
@@ -185,7 +185,7 @@ extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_020
                             Struct_ov017_02192b48_6* collision;
                             if (collisionEntry != NULL && (collisionResource = collisionEntry->pResource_24_) != NULL && (collision = collisionResource->pCollision_4_) != NULL) {
                                 if (collision->unknown_0_->unknown_0_ == 3) {
-                                    Struct_02033f6c groundAttributes = collision->pTriangleAttributes_14_[packedTriangles->groundAttributeIndices_920_[groundTriangleIndex]];
+                                    Struct_02033f6c groundAttributes = collision->pTriangleAttributes_14_[packedTriangles->triangleAttributeIndices_920_[groundTriangleIndex]];
                                     SetGroundAttributes_02033f6c(object, &groundAttributes);
                                 }
                             }
@@ -254,8 +254,8 @@ extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_020
                 Struct_ov017_02192b48_6* collision;
                 if (collisionEntry != NULL && (collisionResource = collisionEntry->pResource_24_) != NULL && (collision = collisionResource->pCollision_4_) != NULL) {
                     if (collision->unknown_0_->unknown_0_ == 3) {
-                        Struct_02033f6c wallAttributes = collision->pTriangleAttributes_14_[packedTriangles->groundAttributeIndices_920_[wallTriangleIndex]];
-                        func_02033fa8(object, &wallAttributes);
+                        Struct_02033f6c wallAttributes = collision->pTriangleAttributes_14_[packedTriangles->triangleAttributeIndices_920_[wallTriangleIndex]];
+                        SetWallAttributes_02033fa8(object, &wallAttributes);
                     }
                 }
             }

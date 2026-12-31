@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_02011628
-extern "C" ARM unsigned short func_02011628(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: GetScriptedBattleIdAfterMovie_02011628
+extern "C" ARM unsigned short GetScriptedBattleIdAfterMovie_02011628(void* gameState) {
+    unsigned char* gameStateBytes = (unsigned char*)gameState;
 #if defined(jpn)
-    return *(unsigned short*)(var0 + 0x617a);
+    return *(unsigned short*)(gameStateBytes + 0x617a);
 #else
-    return *(unsigned short*)(var0 + 0x63da);
+    return *(unsigned short*)(gameStateBytes + 0x63da);
 #endif
 }

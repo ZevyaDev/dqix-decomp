@@ -3,8 +3,8 @@
 struct Struct_ov003_0215e510 {
     short x_0_;
     short y_2_;
-    int pCharacter_4_;
-    int pSecondCharacter_8_;
+    int pLabel_4_;
+    int pShiftedLabel_8_;
     unsigned char layoutMask_c_;
     unsigned char keyType_d_;
     unsigned char sizeType_e_;
@@ -15,30 +15,30 @@ struct Struct_ov003_0215e510 {
 };
 
 struct Struct_ov003_0215e790 {
-    struct Struct_ov003_0215e510* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    struct Struct_ov003_0215e510* pKeys_0_;
+    short keyCapacity_4_;
+    short keyCount_6_;
 };
 
-// USA: func_ov003_0215e790
-extern "C" ARM void func_ov003_0215e790(struct Struct_ov003_0215e790* arg0, struct Struct_ov003_0215e510* arg1) {
-    if (arg0->unknown_0_ == NULL) {
+// USA: AddKey_ov003_0215e790
+extern "C" ARM void AddKey_ov003_0215e790(struct Struct_ov003_0215e790* keyList, struct Struct_ov003_0215e510* key) {
+    if (keyList->pKeys_0_ == NULL) {
         return;
     }
-    if (arg0->unknown_4_ <= arg0->unknown_6_) {
+    if (keyList->keyCapacity_4_ <= keyList->keyCount_6_) {
         return;
     }
-    struct Struct_ov003_0215e510* var0 = &arg0->unknown_0_[arg0->unknown_6_];
-    var0->x_0_ = arg1->x_0_;
-    var0->y_2_ = arg1->y_2_;
-    var0->pCharacter_4_ = arg1->pCharacter_4_;
-    var0->pSecondCharacter_8_ = arg1->pSecondCharacter_8_;
-    var0->layoutMask_c_ = arg1->layoutMask_c_;
-    var0->keyType_d_ = arg1->keyType_d_;
-    var0->sizeType_e_ = arg1->sizeType_e_;
-    var0->unknown_f_ = arg1->unknown_f_;
-    var0->keyId_10_ = arg1->keyId_10_;
-    var0->unknown_12_ = arg1->unknown_12_;
-    var0->unknown_13_ = arg1->unknown_13_;
-    arg0->unknown_6_++;
+    struct Struct_ov003_0215e510* newKey = &keyList->pKeys_0_[keyList->keyCount_6_];
+    newKey->x_0_ = key->x_0_;
+    newKey->y_2_ = key->y_2_;
+    newKey->pLabel_4_ = key->pLabel_4_;
+    newKey->pShiftedLabel_8_ = key->pShiftedLabel_8_;
+    newKey->layoutMask_c_ = key->layoutMask_c_;
+    newKey->keyType_d_ = key->keyType_d_;
+    newKey->sizeType_e_ = key->sizeType_e_;
+    newKey->unknown_f_ = key->unknown_f_;
+    newKey->keyId_10_ = key->keyId_10_;
+    newKey->unknown_12_ = key->unknown_12_;
+    newKey->unknown_13_ = key->unknown_13_;
+    keyList->keyCount_6_++;
 }

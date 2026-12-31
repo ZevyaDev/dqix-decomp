@@ -23,7 +23,7 @@ struct Struct_ov017_0219dac4 {
 #else
     char unknown1_c3_[0x15c - 0xc3];
 #endif
-    int battleStartZoneId_15c_;
+    int savedZoneId_15c_;
 };
 
 extern "C" void _ZN8Object3D10SetField06Et(Object3D* arg0, int arg1);
@@ -60,12 +60,12 @@ extern "C" ARM void MoveMemberToZone_ov017_0219dac4(unsigned char* gameResources
         zoneId = 6401;
     }
 
-    if (member->battleStartZoneId_15c_ != -1 && GetPartyMemberFieldAbsence_02053ed0(member) != 3) {
-        member->battleStartZoneId_15c_ = zoneId;
+    if (member->savedZoneId_15c_ != -1 && GetPartyMemberFieldAbsence_02053ed0(member) != 3) {
+        member->savedZoneId_15c_ = zoneId;
         for (int i = 0; i < 4; i++) {
             Struct_ov017_0219dac4* battleCompanion = (Struct_ov017_0219dac4*)GetCompanionByIndex_0200ff58(gameState, i);
             if (battleCompanion != NULL && memberIndex == GetLeaderObjectIndex_020546a8(battleCompanion)) {
-                battleCompanion->battleStartZoneId_15c_ = zoneId;
+                battleCompanion->savedZoneId_15c_ = zoneId;
             }
         }
     }

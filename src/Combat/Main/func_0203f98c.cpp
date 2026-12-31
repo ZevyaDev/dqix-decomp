@@ -5,8 +5,8 @@ extern "C" void WriteTexCoords_0203fc28(int x, int y);
 extern unsigned short gSpriteTextureSizes_020e79d8[];
 
 struct Struct_0203f98c {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short x_0_;
+    unsigned short y_2_;
     unsigned short logWidth_4_;
     unsigned short logHeight_6_;
 
@@ -31,70 +31,70 @@ static inline void inline_0203f98c_4(int arg0, int arg1, int arg2, int arg3, int
     *(volatile unsigned int*)0x040004a4 = arg0 | (arg1 << 4) | arg2 | arg5 | (arg3 << 24) | (arg4 << 16);
 }
 
-// USA: func_0203f98c
-extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_0203f98c* arg1, unsigned int arg2, unsigned int arg3, unsigned short arg4, unsigned short arg5, unsigned short arg6) {
+// USA: DrawNPCSpritePiece_0203f98c
+extern "C" ARM void DrawNPCSpritePiece_0203f98c(struct Struct_0203f98c_2* sprite, struct Struct_0203f98c* piece, unsigned int textureVRAMOffset, unsigned int paletteVRAMOffset, unsigned short textureFormat, unsigned short textureWidth, unsigned short textureHeight) {
     *(volatile unsigned int*)0x04000444 = 0;
-    *(volatile unsigned int*)0x040004a8 = (arg2 >> 3) | (arg4 << 26) | 0x40000000 | (arg1->inline_0203f98c() << 20) | (arg1->inline_0203f98c_2() << 23) | 0x20000000;
-    inline_0203f98c_3(arg3, arg4);
-    inline_0203f98c_4(0, 0, 0xc0, arg0->polygonId_2e_, arg0->alpha_2c_, 0x8000);
+    *(volatile unsigned int*)0x040004a8 = (textureVRAMOffset >> 3) | (textureFormat << 26) | 0x40000000 | (piece->inline_0203f98c() << 20) | (piece->inline_0203f98c_2() << 23) | 0x20000000;
+    inline_0203f98c_3(paletteVRAMOffset, textureFormat);
+    inline_0203f98c_4(0, 0, 0xc0, sprite->polygonId_2e_, sprite->alpha_2c_, 0x8000);
 
-    unsigned int var0 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c()] << 12;
-    unsigned int var1 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c_2()] << 12;
-    unsigned int var2 = arg1->unknown_0_ << 12;
-    unsigned int var3 = arg1->unknown_2_ << 12;
+    unsigned int width = gSpriteTextureSizes_020e79d8[piece->inline_0203f98c()] << 12;
+    unsigned int height = gSpriteTextureSizes_020e79d8[piece->inline_0203f98c_2()] << 12;
+    unsigned int x = piece->x_0_ << 12;
+    unsigned int y = piece->y_2_ << 12;
 
-    if (arg0->flags_50_ & 2) {
-        var2 = (arg5 << 12) - (var0 + var2);
+    if (sprite->flags_50_ & 2) {
+        x = (textureWidth << 12) - (width + x);
     }
-    if (arg0->flags_50_ & 4) {
-        var3 = (arg6 << 12) - (var1 + var3);
+    if (sprite->flags_50_ & 4) {
+        y = (textureHeight << 12) - (height + y);
     }
 
-    *(volatile unsigned int*)0x04000470 = var2;
-    *(volatile unsigned int*)0x04000470 = var3;
+    *(volatile unsigned int*)0x04000470 = x;
+    *(volatile unsigned int*)0x04000470 = y;
     *(volatile unsigned int*)0x04000470 = 0;
-    *(volatile unsigned int*)0x0400046c = var0;
-    *(volatile unsigned int*)0x0400046c = var1;
+    *(volatile unsigned int*)0x0400046c = width;
+    *(volatile unsigned int*)0x0400046c = height;
     *(volatile unsigned int*)0x0400046c = 0x1000;
     *(volatile unsigned int*)0x04000500 = 1;
-    *(volatile unsigned int*)0x04000480 = arg0->color_2a_;
+    *(volatile unsigned int*)0x04000480 = sprite->color_2a_;
 
-    if (arg0->flags_50_ & 2) {
-        if (arg0->flags_50_ & 4) {
-            WriteTexCoords_0203fc28(var0, 0);
+    if (sprite->flags_50_ & 2) {
+        if (sprite->flags_50_ & 4) {
+            WriteTexCoords_0203fc28(width, 0);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            WriteTexCoords_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, height);
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            WriteTexCoords_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(width, height);
             *(volatile unsigned int*)0x04000494 = 0;
         } else {
-            WriteTexCoords_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(width, height);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            WriteTexCoords_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, height);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            WriteTexCoords_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(width, 0);
             *(volatile unsigned int*)0x04000494 = 0;
         }
     } else {
-        if (arg0->flags_50_ & 4) {
+        if (sprite->flags_50_ & 4) {
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            WriteTexCoords_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(width, 0);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            WriteTexCoords_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(width, height);
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            WriteTexCoords_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, height);
             *(volatile unsigned int*)0x04000494 = 0;
         } else {
-            WriteTexCoords_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, height);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            WriteTexCoords_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(width, height);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            WriteTexCoords_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(width, 0);
             *(volatile unsigned int*)0x04000494 = 0x1000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0;

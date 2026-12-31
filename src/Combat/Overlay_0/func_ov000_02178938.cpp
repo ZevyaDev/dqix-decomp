@@ -36,8 +36,8 @@ extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
 #endif
 
 // USA: BuildPanelEnemyTargetListText_ov000_02178938
-extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02178938* battleUI, Struct_ov000_02178938_2* panel, int enemyTargetCount, char* text) {
-    if (!text) return;
+extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02178938* battleUI, Struct_ov000_02178938_2* panel, int enemyTargetCount, char* textBuffer) {
+    if (!textBuffer) return;
     int previousGroupIndex = -1;
 #if defined(jpn)
     int cursorEntryIndex;
@@ -66,9 +66,9 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
 #endif
     previousGroupIndex = -1;
     if (hasFrame) {
-        AppendFrameTag_02041c08(text, cursorEntryIndex, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, cursorEntryIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(text, cursorEntryIndex);
+    AppendCursorTag_02041ea4(textBuffer, cursorEntryIndex);
     for (int i = 0; i < enemyTargetCount; i++) {
         int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
         if (previousGroupIndex != groupIndex) {
@@ -76,9 +76,9 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
             int enemyCount = CountListedEnemiesInGroup_ov000_02175348(battleUI, groupIndex);
             if (enemyCount) {
 #if defined(jpn)
-                if (hasListedGroup) AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
+                if (hasListedGroup) AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
 #else
-                if (hasListedGroup) AppendText_02042058(text, separatorText);
+                if (hasListedGroup) AppendText_02042058(textBuffer, separatorText);
 #endif
 #if defined(jpn)
                 char enemyName[0x20];
@@ -128,12 +128,12 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
                 SetMessageNumber_020465c0(messageWindow, 0, enemyCount);
                 func_02046608(messageWindow, 10, entryFormat, entryText, 256, 0, 0);
 #endif
-                AppendMenuEntry_02041b70(text, i, entryText);
+                AppendMenuEntry_02041b70(textBuffer, i, entryText);
                 hasListedGroup = 1;
             }
         }
     }
 #if !defined(jpn)
-    AppendText_02042058(text, gListEndXPositionTag_ov000_02184060);
+    AppendText_02042058(textBuffer, gListEndXPositionTag_ov000_02184060);
 #endif
 }

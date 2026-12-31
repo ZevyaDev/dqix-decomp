@@ -135,7 +135,7 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void OpenAlchenomiconTitle_ov006_0215fa1c(KrakPotMenu_ov006_02157a60* menu, int isCompletionShown);
-extern "C" void func_ov006_0215fb7c(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ShowKrakPotRecipeCategoryName_ov006_0215fb7c(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
@@ -143,7 +143,7 @@ extern "C" Struct_ov006_021537d0* GetKrakPotPageRecipe_ov006_02158d8c(void* menu
 extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
 extern "C" void GetRecipeIngredientHeldCounts_ov006_02153b9c(void* recipeBook, short recipeId, unsigned char* ingredientHeldCounts);
 extern "C" void ShowKrakPotRecipeInfo_ov006_021555b0(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts);
-extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" unsigned char GetKrakPotRecipeListInput_ov006_02159bb0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ToggleKrakPotSortOrder_ov006_02159c64(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
@@ -179,7 +179,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, 0);
         CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, 1);
         OpenAlchenomiconTitle_ov006_0215fa1c(menu, 0);
-        func_ov006_0215fb7c(menu);
+        ShowKrakPotRecipeCategoryName_ov006_0215fb7c(menu);
         ShowKrakPotSortOrder_ov006_0215fcf0(menu);
         menu->activeWindowId_36e_ = 9;
         if (menu->recipeTextId_36a_ < 0)
@@ -222,7 +222,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
             DrawRecipeListPage_ov006_0215f7e8(menu);
             return;
         }
-        unsigned char listInput = func_ov006_02159bb0(menu);
+        unsigned char listInput = GetKrakPotRecipeListInput_ov006_02159bb0(menu);
         if (listInput == 1)
         {
             ToggleKrakPotSortOrder_ov006_02159c64(menu);

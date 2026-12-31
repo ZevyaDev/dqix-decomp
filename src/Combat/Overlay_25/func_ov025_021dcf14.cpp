@@ -123,7 +123,7 @@ extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
-extern "C" void func_0204a0c8(unsigned char*);
+extern "C" void SetCombatantInheritedAlphaRestorePending_0204a0c8(unsigned char*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 struct Struct_ov025_021dce7c;
 extern "C" int func_ov025_021dce7c(unsigned char*, Struct_ov025_021dce7c*, int);
@@ -536,7 +536,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                             isPartyMember = 1;
                         }
                         if (isPartyMember || IsCombatantShownIncapacitated_02048c68((unsigned char*)combatant)) {
-                            func_0204a0c8((unsigned char*)combatant);
+                            SetCombatantInheritedAlphaRestorePending_0204a0c8((unsigned char*)combatant);
                         }
                     } else {
                         Vector3fix stepOffset = data_ov025_021eeee0;

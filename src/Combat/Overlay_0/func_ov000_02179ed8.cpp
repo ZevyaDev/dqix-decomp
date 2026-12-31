@@ -25,8 +25,8 @@ struct Struct_ov000_02179ed8 {
 };
 
 // USA: BuildCoupDeGraceMenuText_ov000_02179ed8
-extern "C" ARM void BuildCoupDeGraceMenuText_ov000_02179ed8(char* battleUI, struct Struct_ov000_02179ed8* panel, char* text) {
-    if (panel != NULL && text != NULL) {
+extern "C" ARM void BuildCoupDeGraceMenuText_ov000_02179ed8(char* battleUI, struct Struct_ov000_02179ed8* panel, char* textBuffer) {
+    if (panel != NULL && textBuffer != NULL) {
         int pageStartIndex, pageEndIndex;
         GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)(battleUI + 0x1dc), &pageStartIndex, &pageEndIndex);
         int shiftedPageStart = pageStartIndex << 24;
@@ -39,10 +39,10 @@ extern "C" ARM void BuildCoupDeGraceMenuText_ov000_02179ed8(char* battleUI, stru
 #endif
             signed char coupDeGraceRow = panel->coupDeGraceRow_23_;
             if (HasCursorFrame_ov000_0217542c(battleUI)) {
-                AppendFrameTag_02041c08(text, coupDeGraceRow - (shiftedPageStart >> 24), 8, 5, 5, 5);
+                AppendFrameTag_02041c08(textBuffer, coupDeGraceRow - (shiftedPageStart >> 24), 8, 5, 5, 5);
             }
-            AppendCursorTag_02041ea4(text, coupDeGraceRow - (shiftedPageStart >> 24));
-            AppendMenuEntry_02041b70(text, coupDeGraceRow - (shiftedPageStart >> 24), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(vocation + 0x63))));
+            AppendCursorTag_02041ea4(textBuffer, coupDeGraceRow - (shiftedPageStart >> 24));
+            AppendMenuEntry_02041b70(textBuffer, coupDeGraceRow - (shiftedPageStart >> 24), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(vocation + 0x63))));
         }
     }
 }

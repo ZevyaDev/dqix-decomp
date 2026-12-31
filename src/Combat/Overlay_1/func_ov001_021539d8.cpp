@@ -47,7 +47,7 @@ struct Struct_ov001_021539d8_11 {
     int positionY_48_;
     int positionZ_4c_;
     char unknown_50_[0x84];
-    unsigned char unknown_d4_0_ : 1;
+    unsigned char isHidden_d4_0_ : 1;
     char unknown_d5_[0x5b];
     unsigned int* pStatus_130_;
 };
@@ -301,7 +301,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
         case 4: {
             struct Struct_ov001_021539d8* modelNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
             if (modelNPC != 0 && modelNPC->pModelObject_18_ != 0) {
-                modelNPC->pModelObject_18_->unknown_d4_0_ = 1;
+                modelNPC->pModelObject_18_->isHidden_d4_0_ = 1;
                 SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, modelNPC->pModelObject_18_);
                 modelNPC->flags_0_ |= 0x10000;
                 BindEventActor_ov001_0215ab54(6, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);

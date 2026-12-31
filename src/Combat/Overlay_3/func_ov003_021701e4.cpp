@@ -3,7 +3,7 @@
 
 #if defined(jpn)
 extern "C" char* GetMessageWindow_020421a0(void);
-extern "C" void StartMessage_0204500c(char* window, int text, int arg2);
+extern "C" void StartMessage_0204500c(char* window, int text, int isDrawnOnBG);
 
 // JPN: func_ov003_021701e4
 extern "C" ARM void func_ov003_021701e4(void* arg0, int arg1) {

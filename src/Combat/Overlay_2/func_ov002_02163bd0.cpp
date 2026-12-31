@@ -31,7 +31,7 @@ struct ItemBag_02061c04_23;
 struct ItemBag_0207cf30_4;
 struct PartyMemberData_02083994;
 struct ItemTable_0201099c_10;
-extern "C" int func_ov002_02154f4c(unsigned char *arg0);
+extern "C" int PrepareTargetMemberList_ov002_02154f4c(unsigned char *menu);
 extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
@@ -74,7 +74,7 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
     GameState *gameState = GameState::GetInstance();
     int step     = *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa88, 0xbc0));
     if (step == 0) {
-        *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xb6, 0x1b00 + 0xee)) = func_ov002_02154f4c((unsigned char *) menu);
+        *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xb6, 0x1b00 + 0xee)) = PrepareTargetMemberList_ov002_02154f4c((unsigned char *) menu);
         if (gameState->GetProtagonist() != NULL) {
             int i;
             for (i = 0; i <= *(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb31, 0xc6d)); i++) {

@@ -7,11 +7,11 @@ struct Struct_ov003_0215e4e4 {
     unsigned short keyCount_6_;
 };
 
-// USA: func_ov003_0215e750
-extern "C" ARM void func_ov003_0215e750(struct Struct_ov003_0215e4e4* arg0, SafeAllocator* arg1, int arg2) {
-    if (arg1 == NULL) return;
-    if (arg2 < 0) return;
-    arg0->pKeys_0_ = arg1->Allocate(arg2 * 0x14);
-    arg0->keyCapacity_4_ = (unsigned short)arg2;
-    arg0->keyCount_6_ = 0;
+// USA: AllocateKeys_ov003_0215e750
+extern "C" ARM void AllocateKeys_ov003_0215e750(struct Struct_ov003_0215e4e4* keyList, SafeAllocator* allocator, int keyCapacity) {
+    if (allocator == NULL) return;
+    if (keyCapacity < 0) return;
+    keyList->pKeys_0_ = allocator->Allocate(keyCapacity * 0x14);
+    keyList->keyCapacity_4_ = (unsigned short)keyCapacity;
+    keyList->keyCount_6_ = 0;
 }

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_0202663c
-extern "C" ARM unsigned char func_0202663c(unsigned char* arg0) {
+// USA: IsTreasureMarkerShown_0202663c
+extern "C" ARM unsigned char IsTreasureMarkerShown_0202663c(unsigned char* subScreenDisplay) {
 #if defined(jpn)
-    return arg0[0x90e];
+    return subScreenDisplay[0x90e];
 #else
-    return arg0[0x9ba];
+    return subScreenDisplay[0x9ba];
 #endif
 }

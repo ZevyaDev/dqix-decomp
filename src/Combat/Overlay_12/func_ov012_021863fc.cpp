@@ -151,7 +151,7 @@ extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_3* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_3* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 
 extern "C" const char gProfileTitlePathFormat_ov012_0218b224[];
@@ -250,7 +250,7 @@ extern "C" void func_ov012_021856c8(Struct_ov012_021863fc_8* arg0);
 extern "C" void func_ov012_02185690(Struct_ov012_021863fc_8* arg0);
 extern "C" int func_ov012_02186f3c(Struct_ov012_021863fc_8* arg0);
 extern "C" void func_ov012_0218bba0(void* arg0, int arg1, int arg2);
-extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_4* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_4* window, const char* text, int isDrawnOnBG);
 extern "C" const char gProfileTitlePathFormat_ov012_jpn_0218bf66[];
 extern "C" const char gProfileStringPath_ov012_jpn_0218bf81[];
 extern "C" const char gTopMenuBGPath_ov012_jpn_0218bf9a[];

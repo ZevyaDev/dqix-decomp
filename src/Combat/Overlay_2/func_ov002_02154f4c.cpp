@@ -16,28 +16,28 @@ struct Struct_02061c04_21 {
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" void func_ov002_02154c30(void* arg0);
 
-// USA: func_ov002_02154f4c
-extern "C" ARM int func_ov002_02154f4c(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1[8];
-    unsigned char var2 = GetPartyOrder_020114ec((char*)var0, var1);
-    unsigned char var3 = 0;
-    unsigned char var4;
+// USA: PrepareTargetMemberList_ov002_02154f4c
+extern "C" ARM int PrepareTargetMemberList_ov002_02154f4c(unsigned char* menu) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char partyOrder[8];
+    unsigned char partyMemberCount = GetPartyOrder_020114ec((char*)gameState, partyOrder);
+    unsigned char memberCount = 0;
+    unsigned char i;
 
-    var1[var2] = 4;
-    for (var4 = 0; var4 < var2; var4++) {
-        if (var0->GetPartyMemberByIndex(var1[var4]) != NULL) {
-            ((Struct_02061c04_21*)(arg0 + var3 + 0x1000))->unknown_c68_[0] = var1[var4];
-            var3 = var3 + 1;
+    partyOrder[partyMemberCount] = 4;
+    for (i = 0; i < partyMemberCount; i++) {
+        if (gameState->GetPartyMemberByIndex(partyOrder[i]) != NULL) {
+            ((Struct_02061c04_21*)(menu + memberCount + 0x1000))->unknown_c68_[0] = partyOrder[i];
+            memberCount = memberCount + 1;
         }
     }
-    ((Struct_02061c04_21*)(arg0 + var3 + 0x1000))->unknown_c68_[0] = 4;
-    arg0[0x1000 + RG(0xc6d, 0xb31)] = var3;
+    ((Struct_02061c04_21*)(menu + memberCount + 0x1000))->unknown_c68_[0] = 4;
+    menu[0x1000 + RG(0xc6d, 0xb31)] = memberCount;
 
-    int var5;
-    for (var5 = 0; var5 < 4; var5++) {
-        memset(arg0 + RG(0xa70 + 0x1000, 0x19c8) + var5 * 16, 0, 4);
+    int j;
+    for (j = 0; j < 4; j++) {
+        memset(menu + RG(0xa70 + 0x1000, 0x19c8) + j * 16, 0, 4);
     }
-    func_ov002_02154c30(arg0 + RG(0xa70 + 0x1000, 0x19c8));
+    func_ov002_02154c30(menu + RG(0xa70 + 0x1000, 0x19c8));
     return 0;
 }

@@ -51,11 +51,11 @@ struct Struct_02057334
 extern "C" int HasBeffEmitterFinished_02057854(Struct_02057334_2*);
 extern "C" void ResetBeffParticle_02058c88(Struct_02055ed0_3*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
-extern "C" void func_02055c30(Struct_02055c30*);
+extern "C" void AdvanceBeffEmitterSpawnRateKeys_02055c30(Struct_02055c30*);
 extern "C" void StartBeffEmitter_02056d80(Struct_02057334_2*);
-extern "C" void func_020557a4(Struct_02057334_2*);
-extern "C" void func_020559cc(Struct_02057334_2*);
-extern "C" void func_02055ccc(Struct_02057334_2*);
+extern "C" void AdvanceBeffEmitterSizeKeys_020557a4(Struct_02057334_2*);
+extern "C" void AdvanceBeffEmitterTransformKeys_020559cc(Struct_02057334_2*);
+extern "C" void AdvanceBeffEmitterLaunchKeys_02055ccc(Struct_02057334_2*);
 extern "C" void UpdateBeffParticle_02059720(Struct_02055ed0_3*);
 extern "C" void SpawnBeffParticles_02055f5c(Struct_02057334_2*, int, int);
 
@@ -117,10 +117,10 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
                 emitter->baseDirection_164_[i] += (float)tickCount * emitter->baseDirectionSteps_b0_[i];
             }
             emitter->spawnRate_14c_ += emitter->spawnRateStep_9c_ * (float)tickCount;
-            func_020557a4(emitter);
-            func_020559cc(emitter);
-            func_02055c30((Struct_02055c30*)emitter);
-            func_02055ccc(emitter);
+            AdvanceBeffEmitterSizeKeys_020557a4(emitter);
+            AdvanceBeffEmitterTransformKeys_020559cc(emitter);
+            AdvanceBeffEmitterSpawnRateKeys_02055c30((Struct_02055c30*)emitter);
+            AdvanceBeffEmitterLaunchKeys_02055ccc(emitter);
         }
     }
     if (!HasBeffEmitterFinished_02057854(emitter) || !emitter->isEndingParticlesWithEmitter_38_)

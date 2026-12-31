@@ -9,10 +9,10 @@ struct Struct_ov003_02179e18 {
     unsigned short sellPrice_1a_;
 };
 
-// USA: func_ov003_02179e18
-extern "C" ARM unsigned int func_ov003_02179e18(struct Struct_ov003_02179e18* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetParty_02010828(var0);
-    unsigned int var2 = *(unsigned int*)((char*)var1 + 0xf6c);
-    return _u32_div_f(0x98967f - var2, arg0->sellPrice_1a_);
+// USA: GetShopSellableCount_ov003_02179e18
+extern "C" ARM unsigned int GetShopSellableCount_ov003_02179e18(struct Struct_ov003_02179e18* item) {
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    unsigned int gold = *(unsigned int*)((char*)party + 0xf6c);
+    return _u32_div_f(0x98967f - gold, item->sellPrice_1a_);
 }

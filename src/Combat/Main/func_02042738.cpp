@@ -3,12 +3,12 @@
 #if defined(jpn)
 struct Struct_02042738 {
     char unknown_0_[0x48];
-    unsigned int* unknown_48_;
+    unsigned int* pFuriganaGlyphWidths_48_;
 };
 
 struct Struct_02042738_2 {
     char unknown_0_[0x38];
-    struct Struct_02042738* unknown_38_;
+    struct Struct_02042738* pMessageWindow_38_;
 };
 
 extern Struct_02042738_2 data_02107800;
@@ -18,7 +18,7 @@ extern "C" int func_02043014(int arg0, void* arg1);
 // JPN: func_02042738
 extern "C" ARM int func_02042738(unsigned int arg0) {
     if (arg0 >= 0x50) return 0;
-    return func_0204290c(data_02107800.unknown_38_->unknown_48_, arg0);
+    return func_0204290c(data_02107800.pMessageWindow_38_->pFuriganaGlyphWidths_48_, arg0);
 }
 
 // JPN: func_02042764

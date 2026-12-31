@@ -54,5 +54,5 @@ struct GameObject_02032e58 {
 };
 
 
-extern "C" void func_02032fb8(Struct_02032fb8 *arg0);
+extern "C" void ClearTriangleAttributes_02032fb8(Struct_02032fb8 *triangleAttributes);
 extern "C" void InitGameObject_02032e58(void *object);

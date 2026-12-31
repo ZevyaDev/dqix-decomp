@@ -120,10 +120,10 @@ extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
 extern "C" void SendBattleState_ov017_021cdf80(char*, unsigned char);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-extern "C" void func_ov000_02181364(void*);
-extern "C" void func_ov000_021816e8(void*, int);
-extern "C" void func_ov000_02181694(void*, int);
-extern "C" void func_ov000_0217f5d0(void*);
+extern "C" void CollapseOwnPartyMemberPanels_ov000_02181364(void*);
+extern "C" void HideMemberPanels_ov000_021816e8(void*, int);
+extern "C" void ShowMemberPanels_ov000_02181694(void*, int);
+extern "C" void HidePanel_ov000_0217f5d0(void*);
 
 extern "C" {
 int* func_0202ae18();
@@ -276,15 +276,15 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
     }
     if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-            func_ov000_02181364(battleUI);
+            CollapseOwnPartyMemberPanels_ov000_02181364(battleUI);
             DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleUI, -1);
-            func_ov000_021816e8(battleUI, -1);
-            func_ov000_02181694(battleUI, 0);
+            HideMemberPanels_ov000_021816e8(battleUI, -1);
+            ShowMemberPanels_ov000_02181694(battleUI, 0);
         } else {
             for (int i = 1; i < 4; i++) {
                 Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)battleUI, i);
                 if (panel != 0) {
-                    func_ov000_0217f5d0(panel);
+                    HidePanel_ov000_0217f5d0(panel);
                     panel->unknown_10_[panel->windowStackTop_18_] = 100;
                 }
             }

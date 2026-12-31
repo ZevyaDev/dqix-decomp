@@ -24,7 +24,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void SetBoduraGrassVisible_020ae6e8(int isVisible);
 extern "C" void SetBadCaveLadderAvailable_020ae730(int isAvailable);
 extern "C" void SetHexagonPassageOpen_020ae7d4(int isOpen);
-extern "C" void func_020ae880(int arg0);
+extern "C" void SetTowerOfTradesBMDJEntryPair_020ae880(int isSecondPairShown);
 extern "C" void SetGortressGeneratorEffectHidden_020ae990(int isHidden);
 extern "C" void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void);
 extern "C" void SetZoneBMDJEntryVisible_020ae694(int, int, unsigned short);
@@ -41,7 +41,7 @@ extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
     SetBoduraGrassVisible_020ae6e8(!func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x33e));
     SetBadCaveLadderAvailable_020ae730((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x344));
     SetHexagonPassageOpen_020ae7d4((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x347));
-    func_020ae880((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x34a));
+    SetTowerOfTradesBMDJEntryPair_020ae880((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x34a));
     SetGortressGeneratorEffectHidden_020ae990((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x36c));
     ApplyEventFlagsToToggledBMDJEntries_020ae9f0();
 

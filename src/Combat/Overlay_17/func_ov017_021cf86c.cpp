@@ -45,7 +45,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void ShowGrottoEntrance_0208f748(void*, int);
-extern "C" void func_020113e0(Struct_020113e0*);
+extern "C" void SetAllOpenedChestBits_020113e0(Struct_020113e0*);
 extern "C" int func_0201b588(int);
 
 // USA: HandleGrottoInfoPacket_ov017_021cf86c
@@ -90,6 +90,6 @@ extern "C" ARM void HandleGrottoInfoPacket_ov017_021cf86c(void*, Struct_ov017_02
             ShowGrottoEntrance_0208f748(zone->grottoEntrance_2664_, 0);
         }
     }
-    if (grotto->unknown_0[0] && packet->unknown_7_.unknown1_0_.unknown_0_2_ && (grotto->activeMapData.GetDiscoveryState() == 2 || grotto->activeMapData.GetDiscoveryState() == 3)) func_020113e0((Struct_020113e0*)gameState);
-    if (func_0201b588(gameState->GetPartyMemberByIndex(0)->obj3D_.GetField06()) && packet->unknown_7_.unknown1_0_.unknown_0_2_) func_020113e0((Struct_020113e0*)gameState);
+    if (grotto->unknown_0[0] && packet->unknown_7_.unknown1_0_.unknown_0_2_ && (grotto->activeMapData.GetDiscoveryState() == 2 || grotto->activeMapData.GetDiscoveryState() == 3)) SetAllOpenedChestBits_020113e0((Struct_020113e0*)gameState);
+    if (func_0201b588(gameState->GetPartyMemberByIndex(0)->obj3D_.GetField06()) && packet->unknown_7_.unknown1_0_.unknown_0_2_) SetAllOpenedChestBits_020113e0((Struct_020113e0*)gameState);
 }

@@ -14,66 +14,66 @@ struct Struct_02044f3c {
 extern "C" void func_02069878(unsigned char* arg0, int arg1);
 extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c* arg0);
 
-extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
-    (arg0 + 0x1000)[0x7ed] = 1;
-    func_02069878(arg0, arg1);
-    if ((arg0 + 0x1000)[0x7fd] == 0 && arg2 == 1) {
-        (arg0 + 0x1000)[0x7de] = 0;
-        (arg0 + 0x1000)[0x7df] = 0;
-        (arg0 + 0x1000)[0x7fe] = 1;
-        *(int*)(arg0 + 0xc) = 0;
-        InitMessageBGLayers_02044d0c(arg0 + 0x1000);
+extern "C" ARM void ContinueMessage_02044f3c(unsigned char* window, int text, int isDrawnOnBG) {
+    (window + 0x1000)[0x7ed] = 1;
+    func_02069878(window, text);
+    if ((window + 0x1000)[0x7fd] == 0 && isDrawnOnBG == 1) {
+        (window + 0x1000)[0x7de] = 0;
+        (window + 0x1000)[0x7df] = 0;
+        (window + 0x1000)[0x7fe] = 1;
+        *(int*)(window + 0xc) = 0;
+        InitMessageBGLayers_02044d0c(window + 0x1000);
     }
-    (arg0 + 0x1000)[0x7fd] = 0;
-    ((Struct_02044f3c*)(arg0 + 0x1000 + 0x7ff))->unknown_0_0_ = 0;
-    if (arg2 == 1) {
-        (arg0 + 0x1000)[0x7fd] = 1;
-    } else if (arg2 == 1) {
-        ((Struct_02044f3c*)(arg0 + 0x1000 + 0x7ff))->unknown_0_0_ = 1;
+    (window + 0x1000)[0x7fd] = 0;
+    ((Struct_02044f3c*)(window + 0x1000 + 0x7ff))->unknown_0_0_ = 0;
+    if (isDrawnOnBG == 1) {
+        (window + 0x1000)[0x7fd] = 1;
+    } else if (isDrawnOnBG == 1) {
+        ((Struct_02044f3c*)(window + 0x1000 + 0x7ff))->unknown_0_0_ = 1;
     }
-    if ((arg0 + 0x1000)[0x7fd] != 0) {
-        (arg0 + 0x1000)[0x7fd] = 1;
-        (arg0 + 0x1000)[0x7de] = 0;
-        (arg0 + 0x1000)[0x7df] = 0;
-        (arg0 + 0x1000)[0x7fe] = 1;
-        *(int*)(arg0 + 0xc) = 0;
+    if ((window + 0x1000)[0x7fd] != 0) {
+        (window + 0x1000)[0x7fd] = 1;
+        (window + 0x1000)[0x7de] = 0;
+        (window + 0x1000)[0x7df] = 0;
+        (window + 0x1000)[0x7fe] = 1;
+        *(int*)(window + 0xc) = 0;
     }
-    if (((Struct_02044f3c*)(arg0 + 0x1000 + 0x7ff))->unknown_0_0_) {
-        *(int*)(arg0 + 0x10) = 0;
-        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xc4c));
+    if (((Struct_02044f3c*)(window + 0x1000 + 0x7ff))->unknown_0_0_) {
+        *(int*)(window + 0x10) = 0;
+        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(window + 0x1000 + 0xc4c));
     }
 }
 #else
-// USA: func_02044f3c
-extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
-    (arg0 + 0x1000)[0x9bd] = 1;
-    ProcessMessageText_02067e98(arg0, arg1);
-    if ((arg0 + 0x1000)[0x9cc] == 0 && arg2 == 1) {
-        (arg0 + 0x1000)[0x9ae] = 0;
-        (arg0 + 0x1000)[0x9af] = 0;
-        (arg0 + 0x1000)[0x9cd] = 1;
-        *(int*)(arg0 + 0x40) = 0;
-        InitMessageBGLayers_02044d0c(arg0 + 0x1000);
+// USA: ContinueMessage_02044f3c
+extern "C" ARM void ContinueMessage_02044f3c(unsigned char* window, int text, int isDrawnOnBG) {
+    (window + 0x1000)[0x9bd] = 1;
+    ProcessMessageText_02067e98(window, text);
+    if ((window + 0x1000)[0x9cc] == 0 && isDrawnOnBG == 1) {
+        (window + 0x1000)[0x9ae] = 0;
+        (window + 0x1000)[0x9af] = 0;
+        (window + 0x1000)[0x9cd] = 1;
+        *(int*)(window + 0x40) = 0;
+        InitMessageBGLayers_02044d0c(window + 0x1000);
     }
-    (arg0 + 0x1000)[0x9cc] = 0;
-    (arg0 + 0x1000)[0x9ce] = 0;
-    if (arg2 == 1) {
-        (arg0 + 0x1000)[0x9cc] = 1;
-    } else if (arg2 == 1) {
-        (arg0 + 0x1000)[0x9ce] = 1;
+    (window + 0x1000)[0x9cc] = 0;
+    (window + 0x1000)[0x9ce] = 0;
+    if (isDrawnOnBG == 1) {
+        (window + 0x1000)[0x9cc] = 1;
+    } else if (isDrawnOnBG == 1) {
+        (window + 0x1000)[0x9ce] = 1;
     }
-    if ((arg0 + 0x1000)[0x9cc] != 0) {
-        (arg0 + 0x1000)[0x9cc] = 1;
-        (arg0 + 0x1000)[0x9ae] = 0;
-        (arg0 + 0x1000)[0x9af] = 0;
-        (arg0 + 0x1000)[0x9cd] = 1;
-        *(int*)(arg0 + 0x40) = 0;
+    if ((window + 0x1000)[0x9cc] != 0) {
+        (window + 0x1000)[0x9cc] = 1;
+        (window + 0x1000)[0x9ae] = 0;
+        (window + 0x1000)[0x9af] = 0;
+        (window + 0x1000)[0x9cd] = 1;
+        *(int*)(window + 0x40) = 0;
     }
-    if ((arg0 + 0x1000)[0x9ce] != 0) {
-        *(int*)(arg0 + 0x44) = 0;
-        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xe28));
+    if ((window + 0x1000)[0x9ce] != 0) {
+        *(int*)(window + 0x44) = 0;
+        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(window + 0x1000 + 0xe28));
     }
-    ((char*)arg0)[0x30] = -1;
-    ((char*)arg0)[0x31] = -1;
+    ((char*)window)[0x30] = -1;
+    ((char*)window)[0x31] = -1;
 }
 #endif

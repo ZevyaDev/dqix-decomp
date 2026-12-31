@@ -76,8 +76,8 @@ static inline int inline_ov000_02156cc4_2(int arg0) {
 }
 
 // USA: BuildTacticsMemberListText_ov000_021777e4
-extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_021777e4_3* battleUI, char* buffer) {
-    if (buffer == NULL) return;
+extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_021777e4_3* battleUI, char* textBuffer) {
+    if (textBuffer == NULL) return;
 
     Struct_ov000_021777e4* panel;
     GameState* gameState;
@@ -100,9 +100,9 @@ extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_02177
     entryIndex = 0;
 
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(buffer, memberListRow, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, memberListRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(buffer, memberListRow);
+    AppendCursorTag_02041ea4(textBuffer, memberListRow);
 
     party = (Struct_ov000_021777e4_4*)GetParty_02010828(gameState);
     for (i = 0; i < party->memberCount_f7c_; i++) {
@@ -117,20 +117,20 @@ extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_02177
         __clear(memberName, sizeof(memberName));
         tactic = memberData->tactic_94c_;
 
-        AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
+        AppendHPColorTag_02041dd0(textBuffer, GetHPLevel_ov000_02170c7c(panel));
         GetSpriteTextString_0203c248(panel->nameText_68_, memberName);
-        AppendMenuEntry_02041b70(buffer, entryIndex, memberName);
-        AppendXPositionTag_02041a28(buffer, 0x4e);
-        AppendHPColorTag_02041dd0(buffer, 0);
-        AppendText_02042058(buffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString((short)(tactic + 0x753e)));
-        AppendText_02042058(buffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0));
+        AppendMenuEntry_02041b70(textBuffer, entryIndex, memberName);
+        AppendXPositionTag_02041a28(textBuffer, 0x4e);
+        AppendHPColorTag_02041dd0(textBuffer, 0);
+        AppendText_02042058(textBuffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString((short)(tactic + 0x753e)));
+        AppendText_02042058(textBuffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0));
         battleUI->memberIndices_1d74_[entryIndex] = memberIndex;
         entryIndex++;
     }
     battleUI->memberIndices_1d74_[entryIndex] = 4;
 #if defined(jpn)
-    AppendMenuEntry_02041b70(buffer, entryIndex, data_ov000_02185160);
+    AppendMenuEntry_02041b70(textBuffer, entryIndex, data_ov000_02185160);
 #else
-    AppendMenuEntry_02041b70(buffer, entryIndex, GetGameString((eGameString)(0x1a)));
+    AppendMenuEntry_02041b70(textBuffer, entryIndex, GetGameString((eGameString)(0x1a)));
 #endif
 }

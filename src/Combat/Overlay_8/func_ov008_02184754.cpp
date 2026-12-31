@@ -71,8 +71,8 @@ struct Struct_ov008_021842a0_2 {
     unsigned char listId_b28_;
     unsigned char firstVisibleIndex_b29_;
     unsigned char isHostDisconnectHandled_b2a_;
-    int unknown_b2c_;
-    const void* unknown_b30_;
+    int subMetatileX_b2c_;
+    const void* pOwnerName_b30_;
     void* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* pAccoladeNames_b3c_;

@@ -119,7 +119,7 @@ struct Struct_0203d028_10 {
     int animationFlags_d0_;
     unsigned char unknown_d4_;
 };
-extern "C" void func_02041244(struct Struct_0203d028_10* arg0);
+extern "C" void InitNPCModelObject_02041244(struct Struct_0203d028_10* modelObject);
 
 struct ObjectArchiveLoadInfo_0203d028_11 {
     int unknown_0_;
@@ -199,17 +199,17 @@ extern "C" void SetNPCRotation_0204085c(struct Struct_0203d028_16* npc, int x, i
 
 struct Struct_0203cec4;
 struct Struct_02037d88_8;
-struct Struct_02040540 { char unknown_0_[0xc]; unsigned int unknown_c_; };
+struct Struct_02040540 { char unknown_0_[0xc]; unsigned int flags_c_; };
 struct Struct_0203d028_17 {
     unsigned int flags_0_;
-    unsigned int unknown_4_;
+    unsigned int moveDelay_4_;
     unsigned int unknown_8_;
-    struct Struct_02040540* unknown_c_;
+    struct Struct_02040540* pPlacement_c_;
     unsigned int unknown_10_;
     struct Struct_0203cec4* pSprite_14_;
     struct Struct_02037d88_8* pModelObject_18_;
 };
-extern "C" void func_02040540(struct Struct_0203d028_17* arg0);
+extern "C" void ApplyNPCPlacementFlags_02040540(struct Struct_0203d028_17* npc);
 
 struct ObjectArchiveLoadInfo;
 
@@ -243,22 +243,22 @@ extern "C" int SetNPCModelAnimation_020415b0(NPCModel_0203d028_21*, int, int);
 
 extern "C" void TintNPCModelPalette_0203db44(void* arg0, void* npc, void* allocator);
 
-extern "C" void func_02041628(void* arg0, int arg1, int arg2);
-extern "C" void func_02041640(void* arg0, int arg1, int arg2);
+extern "C" void SetNPCGameObjectAnimationByIndex_02041628(void* gameObject, int animationIndex, int arg2);
+extern "C" void SetNPCGameObjectAnimation_02041640(void* gameObject, int animationName, int arg2);
 struct Vector3i;
 
 extern "C" int GetGroundHeight_02018fbc(void* zone, int* position);
 
-struct Struct_02040bfc { char unknown_0_[0x8c]; int unknown_8c_; };
-struct Struct_02040bfc_2 { char unknown_0_[0xc8]; int unknown_c8_; };
-struct Struct_02040bfc_3 { char unknown_0_[0x2ec]; int unknown_2ec_; };
+struct Struct_02040bfc { char unknown_0_[0x8c]; int moveSpeed_8c_; };
+struct Struct_02040bfc_2 { char unknown_0_[0xc8]; int moveSpeed_c8_; };
+struct Struct_02040bfc_3 { char unknown_0_[0x2ec]; int moveSpeed_2ec_; };
 struct Struct_0203d028_22 {
     char unknown_0_[0x14];
     struct Struct_02040bfc* pSprite_14_;
     struct Struct_02040bfc_2* pModelObject_18_;
     struct Struct_02040bfc_3* pGameObject_1c_;
 };
-extern "C" void func_02040bfc(struct Struct_0203d028_22* arg0, int arg1);
+extern "C" void SetNPCMoveSpeed_02040bfc(struct Struct_0203d028_22* npc, int moveSpeed);
 
 struct Struct_0203d028_23 {
     unsigned short npcId_0_;
@@ -388,7 +388,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
         if (npcData->npcType_2_ == 2) {
             npc->pModelObject_18_ = (struct Struct_0203d028_10*)allocator->Allocate(0xd8);
             if (npc->pModelObject_18_ == 0) goto abort_unlock;
-            func_02041244(npc->pModelObject_18_);
+            InitNPCModelObject_02041244(npc->pModelObject_18_);
             char chrPath[40];
             sprintf(chrPath, &data_020efdc4, npcData->resourceName_4_);
             void* chrFile = LoadFileIntoNewAllocation(chrPath, &(*allocator), &chrFileLength);
@@ -486,7 +486,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
         else if (npcData->npcType_2_ == 5) {
             npc->pModelObject_18_ = (struct Struct_0203d028_10*)allocator->Allocate(0xd8);
             if (npc->pModelObject_18_ == 0) goto abort_unlock;
-            func_02041244(npc->pModelObject_18_);
+            InitNPCModelObject_02041244(npc->pModelObject_18_);
             BackgroundLoader::FreeAllocationsGlobal();
 
             GPCReadPair reader;
@@ -582,7 +582,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
         if (placement != 0) {
             SetNPCPosition_02040774((struct NPC_0203d028_15*)npc, placement->positionX_10_, placement->positionY_14_, placement->positionZ_18_);
             SetNPCRotation_0204085c((struct Struct_0203d028_16*)npc, 0, placement->angle_1c_, 0);
-            func_02040540((struct Struct_0203d028_17*)npc);
+            ApplyNPCPlacementFlags_02040540((struct Struct_0203d028_17*)npc);
 
             if (hasNamedSprite == 0 && placement->animationFilePath_54_ != 0) {
                 char animationFilePath[60];
@@ -661,20 +661,20 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             }
             else if (npc->pGameObject_1c_ != 0) {
                 ((Object3D*)((struct Struct_0203d028_18*)npc->pGameObject_1c_))->SetScale(0x10a, 0x10a, 0x10a);
-                func_02041628(npc->pGameObject_1c_, placement->animationIndex_1e_, 0);
+                SetNPCGameObjectAnimationByIndex_02041628(npc->pGameObject_1c_, placement->animationIndex_1e_, 0);
                 if (npc->flags_0_ & 0x800) {
                     ((Object3D*)((unsigned char*)npc->pGameObject_1c_))->SetFlag16();
                     SetObject3DRotation_0203db34((unsigned char*)npc->pGameObject_1c_, 0x4b5c, placement->angle_1c_, 0);
                 }
                 if (placement->animationName_58_ != 0) {
-                    func_02041640(npc->pGameObject_1c_, placement->animationName_58_, 0);
+                    SetNPCGameObjectAnimation_02041640(npc->pGameObject_1c_, placement->animationName_58_, 0);
                 }
                 int position[3];
                 *(Vector3i*)position = *(Vector3i const*)((int*)((char*)npc->pGameObject_1c_ + 0x44));
                 position[1] = GetGroundHeight_02018fbc(zone, position);
                 *(Vector3i*)((int*)((char*)npc->pGameObject_1c_ + 0x44)) = *(Vector3i const*)position;
             }
-            func_02040bfc((struct Struct_0203d028_22*)npc, placement->moveSpeed_38_);
+            SetNPCMoveSpeed_02040bfc((struct Struct_0203d028_22*)npc, placement->moveSpeed_38_);
 
             inline_0203d028_6(npc->pSprite_14_, placement->angleOffset_3c_);
         }

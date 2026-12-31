@@ -102,7 +102,7 @@ Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 void* func_020100bc(GameState* arg0);
 int _ZNK8Object3D9GetHeightEv(Struct_ov000_0215ab88* arg0);
 int func_0202ec84(void* arg0, Struct_ov026_021dddcc* arg1, int* arg2, int* arg3);
-int func_ov000_0217fd60(void* arg0, int arg1);
+int IsPartyMemberPanelMenuActive_ov000_0217fd60(void* battleUI, int memberIndex);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyGroupCombatantIndices_ov000_02153e78(Struct_ov000_02161e30* battle, short* indices, int maxCount, int groupIndex, int filterFlags);
@@ -154,7 +154,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
     if (battleScene->unknown_ea8_ != 7 || battleScene->step_eac_ != 4) {
         return;
     }
-    if (func_ov000_0217fd60(battleScene->unknown_3760_, -1) == 0) {
+    if (IsPartyMemberPanelMenuActive_ov000_0217fd60(battleScene->unknown_3760_, -1) == 0) {
         return;
     }
     if (battleScene->unknown_7712_ != 0) {

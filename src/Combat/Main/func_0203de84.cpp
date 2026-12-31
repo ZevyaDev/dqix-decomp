@@ -43,32 +43,32 @@ struct Struct_0203de84_7 {
     char unknown_0_[0xc];
     struct Struct_0203de84_6* npcs_c_[0x20];
     char unknown_8c_[0x98 - 0x8c];
-    struct Struct_0203de84_4* flags_98_;
+    struct Struct_0203de84_4* hideFlags_98_;
 };
 
-// USA: func_0203de84
-extern "C" ARM void func_0203de84(void* arg0) {
-    struct Struct_0203de84_7* var0 = (struct Struct_0203de84_7*)arg0;
-    void* var1 = func_020100bc(GameState::GetInstance());
+// USA: DrawNPCs_0203de84
+extern "C" ARM void DrawNPCs_0203de84(void* manager) {
+    struct Struct_0203de84_7* npcManager = (struct Struct_0203de84_7*)manager;
+    void* camera = func_020100bc(GameState::GetInstance());
     GetGameResources();
-    struct Struct_0203de84_5* var2 = (struct Struct_0203de84_5*)GetZone3D_02012fe4();
-    unsigned short var3 = var2->shadowColor_38_;
-    int var4 = var2->shadowAlpha_3c_;
-    struct Struct_0203de84 var5;
-    int var6;
-    for (var6 = 0; var6 < 0x20; var6++) {
-        if (var0->npcs_c_[var6] == NULL) continue;
-        unsigned int var7 = var0->npcs_c_[var6]->flags_0_;
-        if (var7 & 0x8000) continue;
-        if (var0->flags_98_ != NULL && !(var7 & 0x10000)) continue;
-        if (!DrawNPC_02040910((struct Struct_0203de84_4*)var0->npcs_c_[var6], (int)var1))
+    struct Struct_0203de84_5* zone = (struct Struct_0203de84_5*)GetZone3D_02012fe4();
+    unsigned short shadowColor = zone->shadowColor_38_;
+    int shadowAlpha = zone->shadowAlpha_3c_;
+    struct Struct_0203de84 position;
+    int i;
+    for (i = 0; i < 0x20; i++) {
+        if (npcManager->npcs_c_[i] == NULL) continue;
+        unsigned int flags = npcManager->npcs_c_[i]->flags_0_;
+        if (flags & 0x8000) continue;
+        if (npcManager->hideFlags_98_ != NULL && !(flags & 0x10000)) continue;
+        if (!DrawNPC_02040910((struct Struct_0203de84_4*)npcManager->npcs_c_[i], (int)camera))
             continue;
-        if (var7 & 0x20) continue;
-        if (var7 & 0x40) continue;
-        Object3D* var8 = var0->npcs_c_[var6]->pModelObject_18_;
-        if (var8 != NULL && var8->GetFlag(0x10) != 0) continue;
-        GetNPCPosition_020406f8(&var5, (struct NPC_0203de84_2*)var0->npcs_c_[var6]);
-        DrawShadow_0208f87c(&var5, var3, 0x1000, var4,
-            GetNPCSpritePolygonID_02040adc((struct Struct_0203de84_3*)var0->npcs_c_[var6]));
+        if (flags & 0x20) continue;
+        if (flags & 0x40) continue;
+        Object3D* modelObject = npcManager->npcs_c_[i]->pModelObject_18_;
+        if (modelObject != NULL && modelObject->GetFlag(0x10) != 0) continue;
+        GetNPCPosition_020406f8(&position, (struct NPC_0203de84_2*)npcManager->npcs_c_[i]);
+        DrawShadow_0208f87c(&position, shadowColor, 0x1000, shadowAlpha,
+            GetNPCSpritePolygonID_02040adc((struct Struct_0203de84_3*)npcManager->npcs_c_[i]));
     }
 }

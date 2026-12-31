@@ -76,7 +76,7 @@ struct Struct_ov017_0219d250 {
 #else
     char unknown1_ac_[0x15c - 0xac];
 #endif
-    int battleStartZoneId_15c_;
+    int savedZoneId_15c_;
 };
 
 struct Struct_ov017_0219d250_2 {
@@ -153,7 +153,7 @@ extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
 extern "C" int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219d250_6* zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 extern "C" void* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(void* noticeQueue, int noticeId, int arg2, int memberIndex);
-extern "C" void func_0203e074(char*);
+extern "C" void ClearSavedNPCStates_0203e074(char*);
 extern "C" int GetZoneMusicIndex_0209cd50(int zoneId);
 struct Struct_0209cae8;
 extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
@@ -174,7 +174,7 @@ extern "C" void ClearMapTalkCounts_0206ebc8(void* talkCounts);
 extern "C" void ClearZoneTalkCounts_0206ebdc(unsigned char*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(Struct_ov017_0219d250_5* gameResources);
 extern "C" void SwitchAllocatorLayout_ov017_0219de70(Struct_ov017_0219d250_5* gameResources, Struct_ov017_0219d250_6* previousZoneMap, Struct_ov017_0219d250_6* zoneMap);
-extern "C" void func_02012040(void*);
+extern "C" void RequestPartyLineupScene_02012040(void*);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(Struct_ov017_0219d250_5* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern "C" void UpdateActiveGrottoForZoneChange_0208fa8c(void* activeGrotto);
@@ -285,14 +285,14 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                     if (IsLocalWirelessPlayerJoined_0202c1c0((LocalWireless_0202b2f0*)wirelessForPlayerCheck, i) &&
                         i != GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wirelessForPlayerCheck)) {
                         Struct_ov017_0219d250* partyMemberBase = (Struct_ov017_0219d250*)GetPartyMemberBaseByIndex_0200ff1c(gameStateForPlayerCheck, i);
-                        if (partyMemberBase != NULL && (destinationZoneId == partyMemberBase->obj3D_0_.GetField06() || destinationZoneId == partyMemberBase->battleStartZoneId_15c_)) {
+                        if (partyMemberBase != NULL && (destinationZoneId == partyMemberBase->obj3D_0_.GetField06() || destinationZoneId == partyMemberBase->savedZoneId_15c_)) {
                             isUnloadCheckNeeded = 0;
                             break;
                         }
                     }
                 }
                 Struct_ov017_0219d250* firstPartyMemberBase = (Struct_ov017_0219d250*)GetPartyMemberBaseByIndex_0200ff1c(gameStateForPlayerCheck, 0);
-                if (firstPartyMemberBase != NULL && (destinationZoneId == firstPartyMemberBase->obj3D_0_.GetField06() || destinationZoneId == firstPartyMemberBase->battleStartZoneId_15c_)) {
+                if (firstPartyMemberBase != NULL && (destinationZoneId == firstPartyMemberBase->obj3D_0_.GetField06() || destinationZoneId == firstPartyMemberBase->savedZoneId_15c_)) {
                     isUnloadCheckNeeded = 1;
                 }
                 if (isUnloadCheckForced) {
@@ -308,7 +308,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                         QueueNotice_02094030(GetNoticeQueue_020936f8(), 0x4e23, -1, 0);
                     }
                     zoneEntry->loadFlags_6e_ &= ~2;
-                    func_0203e074((char*)npcManager);
+                    ClearSavedNPCStates_0203e074((char*)npcManager);
                 }
                 if (GetZoneMusicIndex_0209cd50(zoneId) != GetMusicIndex_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4) &&
                     zoneEntry->eventId_20_ <= 0) {
@@ -321,7 +321,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         TimeOfDay currentTimeOfDay = gameState->GetTimeOfDay();
         if ((previousTimeOfDay == 0 && currentTimeOfDay != 0) || (previousTimeOfDay != 0 && currentTimeOfDay == 0)) {
             zoneEntry->loadFlags_6e_ &= ~2;
-            func_0203e074((char*)npcManager);
+            ClearSavedNPCStates_0203e074((char*)npcManager);
         }
     }
 
@@ -333,7 +333,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     eventTask->dayTimer_17c_ = -1.0f;
     if (zoneEntry->unknown_67_ != 0) {
         zoneEntry->loadFlags_6e_ &= ~2;
-        func_0203e074((char*)npcManager);
+        ClearSavedNPCStates_0203e074((char*)npcManager);
     }
     if (zoneMap == NULL) {
         zoneMap = func_020999d8((unsigned char*)mapList, 0);
@@ -392,7 +392,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         SwitchAllocatorLayout_ov017_0219de70(gameResources, previousZoneMap, zoneMap);
     }
     if (zoneMap->zoneType_c_0_ == 2 && zoneMap->zoneId_0_ != 0x170c) {
-        func_02012040(gameState);
+        RequestPartyLineupScene_02012040(gameState);
     }
     if (zoneEntry->isModelReloadPending_3_ != 0) {
         QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, GetProtagonistObjectIndex_020100a8(gameState), 1, 0, 0);

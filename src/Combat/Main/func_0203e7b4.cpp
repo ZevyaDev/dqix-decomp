@@ -1,50 +1,50 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
-struct Struct_0203e624 { unsigned short* pColors_0_; unsigned short colorCapacity_4_, colorCount_6_, searchSpan_8_, unknown_a_; };
+struct Struct_0203e624 { unsigned short* pColors_0_; unsigned short colorCapacity_4_, colorCount_6_, searchSpan_8_, colorMask_a_; };
 struct Struct_0203e6c8 { unsigned short* pColors_0_; unsigned short colorCapacity_4_, colorCount_6_, searchSpan_8_, colorMask_a_; };
 struct Struct_0203e63c { unsigned short* pColors_0_; unsigned short unknown_4_, colorCount_6_, searchSpan_8_, colorMask_a_; };
 extern "C" void ClearSortedPalette_0203e624(Struct_0203e624*);
 extern "C" int FindOrInsertPaletteColor_0203e6c8(Struct_0203e6c8*, unsigned int);
 extern "C" unsigned char FindPaletteColorIndex_0203e63c(Struct_0203e63c*, unsigned int);
-// USA: func_0203e7b4
-extern "C" ARM int func_0203e7b4(Struct_0203e624* arg0, unsigned short* arg1, unsigned char* arg2, unsigned short* arg3, int arg4, int arg5, int arg6, int arg7) {
-    ClearSortedPalette_0203e624(arg0);
-    if (!arg1 || !arg2 || !arg3) return 0;
-    arg0->pColors_0_ = arg1;
-    arg0->colorCapacity_4_ = arg4;
-    arg0->unknown_a_ = 0xfbde;
-    arg0->pColors_0_[0] = 0x3e0;
-    arg0->colorCount_6_++;
-    arg0->searchSpan_8_ = 1;
-    unsigned short* var0;
-    int var1;
-    int var2;
-    int var3;
-    var3 = arg6;
-    var0 = arg3;
-    for (var1 = var3; var1 != 0; ) {
-        unsigned short* var4 = var0;
-        for (var2 = arg5; var2 != 0; --var2) {
-            FindOrInsertPaletteColor_0203e6c8((Struct_0203e6c8*)arg0, *var4);
-            var4++;
+// USA: ConvertImageToPalettedBitmap_0203e7b4
+extern "C" ARM int ConvertImageToPalettedBitmap_0203e7b4(Struct_0203e624* palette, unsigned short* paletteColors, unsigned char* bitmap, unsigned short* sourcePixels, int colorCapacity, int width, int height, int sourceStride) {
+    ClearSortedPalette_0203e624(palette);
+    if (!paletteColors || !bitmap || !sourcePixels) return 0;
+    palette->pColors_0_ = paletteColors;
+    palette->colorCapacity_4_ = colorCapacity;
+    palette->colorMask_a_ = 0xfbde;
+    palette->pColors_0_[0] = 0x3e0;
+    palette->colorCount_6_++;
+    palette->searchSpan_8_ = 1;
+    unsigned short* sourceRow;
+    int rowsToScan;
+    int columnsLeft;
+    int rowsToWrite;
+    rowsToWrite = height;
+    sourceRow = sourcePixels;
+    for (rowsToScan = rowsToWrite; rowsToScan != 0; ) {
+        unsigned short* scannedPixel = sourceRow;
+        for (columnsLeft = width; columnsLeft != 0; --columnsLeft) {
+            FindOrInsertPaletteColor_0203e6c8((Struct_0203e6c8*)palette, *scannedPixel);
+            scannedPixel++;
         }
-        --var1;
-        var0 += arg7;
+        --rowsToScan;
+        sourceRow += sourceStride;
     }
-    CleanInvalidateCacheRange((const void*)(arg0->pColors_0_), arg0->colorCount_6_ * 2);
-    unsigned char* var5 = arg2;
-    for (; var3 != 0; ) {
-        unsigned char* var6 = var5;
-        unsigned short* var7 = arg3;
-        for (var2 = arg5; var2 != 0; --var2) {
-            *var6 = FindPaletteColorIndex_0203e63c((Struct_0203e63c*)arg0, *var7++);
-            var6++;
+    CleanInvalidateCacheRange((const void*)(palette->pColors_0_), palette->colorCount_6_ * 2);
+    unsigned char* bitmapRow = bitmap;
+    for (; rowsToWrite != 0; ) {
+        unsigned char* bitmapPixel = bitmapRow;
+        unsigned short* sourcePixel = sourcePixels;
+        for (columnsLeft = width; columnsLeft != 0; --columnsLeft) {
+            *bitmapPixel = FindPaletteColorIndex_0203e63c((Struct_0203e63c*)palette, *sourcePixel++);
+            bitmapPixel++;
         }
-        --var3;
-        var5 += arg5;
-        arg3 += arg7;
+        --rowsToWrite;
+        bitmapRow += width;
+        sourcePixels += sourceStride;
     }
-    CleanInvalidateCacheRange((const void*)(arg2), arg5 * arg6);
-    ClearSortedPalette_0203e624(arg0);
+    CleanInvalidateCacheRange((const void*)(bitmap), width * height);
+    ClearSortedPalette_0203e624(palette);
     return 1;
 }

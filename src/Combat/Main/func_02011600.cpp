@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_02011600
-extern "C" ARM void func_02011600(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: ClearNextEventIdAfterMovie_02011600
+extern "C" ARM void ClearNextEventIdAfterMovie_02011600(void* gameState) {
+    unsigned char* gameStateBytes = (unsigned char*)gameState;
 #if defined(jpn)
-    *(unsigned short*)(var0 + 0x6178) = 0;
+    *(unsigned short*)(gameStateBytes + 0x6178) = 0;
 #else
-    *(unsigned short*)(var0 + 0x63d8) = 0;
+    *(unsigned short*)(gameStateBytes + 0x63d8) = 0;
 #endif
 }

@@ -126,9 +126,9 @@ extern "C" Struct_ov003_0217cf10_9 *GetZone3D_02012fe4(void);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3 *object, int standStill);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(Struct_ov003_0217cf10_6 *window, const char *text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov003_0217cf10_6 *window, const char *text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(Struct_ov003_0217cf10_6 *window, const char *text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov003_0217cf10_6 *window, const char *text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8 *window, SafeAllocator *allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78 *windowManager, TextWindow_0205cf78_2 *textWindows, unsigned char textWindowCapacity);

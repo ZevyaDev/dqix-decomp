@@ -180,7 +180,7 @@ extern char gMusicManager_02109bf4[];
 // USA: OpenPanelMenu_ov000_02176634
 extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battleUI, Struct_ov000_02176634* panel, int windowId, int panelCount, int enemyTargetCount) {
 #if defined(jpn)
-    char* text;
+    char* textBuffer;
 #endif
     int panelX;
     int panelY;
@@ -193,7 +193,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     short itemId;
     int isWeaponCursed;
 #if !defined(jpn)
-    char* text;
+    char* textBuffer;
 #endif
     int partyMemberIndex;
     if (windowId < 0 || panel == NULL) {
@@ -263,26 +263,26 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     char memberName[0x20];
     __clear(memberName, 0x20);
     int nextWindowId;
-    text = GetMessageWindow_020421a0()->inline_ov000_02176634_2();
-    memset(text, 0, 0x800);
-    memset(text, 0, 0x800);
+    textBuffer = GetMessageWindow_020421a0()->inline_ov000_02176634_2();
+    memset(textBuffer, 0, 0x800);
+    memset(textBuffer, 0, 0x800);
     GetSpriteTextString_0203c248((char*)panel + 0x88, memberName);
     tileX = (panelX >> 3) + 9;
     tileY = (short)(panelY >> 3) + 1;
     switch (windowId) {
     case 0xc:
         nextWindowId = 0xc;
-        AppendText_02042058(text, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7554)));
+        AppendText_02042058(textBuffer, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7554)));
         break;
     case 0x29:
         nextWindowId = 0x29;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7558)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     case 0x2a:
         nextWindowId = 0x2a;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7557)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     case 0x2b: {
         Struct_ov000_02176634_4* memberPanel = FindPartyMemberPanel_ov000_02161318(battleUI, battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_]);
@@ -292,7 +292,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         }
         nextWindowId = 0x2b;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x23)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x23)), textBuffer);
         break;
     }
     case 0x1a: {
@@ -300,25 +300,25 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         Struct_ov000_02176634_2* ability = GetPanelAbility_ov000_0217199c(panel, panel->abilityIndex_1e_);
         if (ability != NULL && ability->afterEffectType_2d_2_ == 6) stringId = 0x22;
         nextWindowId = 0x1a;
-        AppendText_02042058(text, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)));
+        AppendText_02042058(textBuffer, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)));
         break;
     }
     case 0x1b:
         nextWindowId = 0x1b;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7545)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7547)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7547)), textBuffer);
         break;
     case 0x1c:
         nextWindowId = 0x1c;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7546)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7547)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7547)), textBuffer);
         break;
     case 0x1d:
         nextWindowId = 0x1d;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7548)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7548)), textBuffer);
         break;
     case 0x1e: {
         short stringId = 0x18;
@@ -332,7 +332,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
             }
         }
         nextWindowId = 0x1e;
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), textBuffer);
         break;
     }
     case 0x1f: {
@@ -346,7 +346,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
             }
         }
         nextWindowId = 0x1f;
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), textBuffer);
         break;
     }
     case 0x20: {
@@ -392,31 +392,31 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
                 battleUI->isJinglePlaying_1d7a_ = 1;
             }
         }
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), textBuffer);
         break;
     }
     case 0x25:
         nextWindowId = 0x25;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7545)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     case 0x26:
         nextWindowId = 0x26;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7546)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     case 0x27:
         nextWindowId = 0x27;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7556)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     case 0x28:
         nextWindowId = 0x28;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7559)));
-        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), text);
+        func_020474a8(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x7555)), textBuffer);
         break;
     default:
         return;
@@ -434,9 +434,9 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     itemNoun.pPluralText_4_ = pluralText;
     int nextWindowId;
     short stringId = 0x7554;
-    text = GetMessageWindow_020421a0()->pTextBuffer_5c_;
-    memset(text, 0, 0x960);
-    memset(text, 0, 0x960);
+    textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    memset(textBuffer, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
     InitPartyMemberNoun_020e4bf4(&memberNoun, panel->memberIndex_4c_);
     tileX = (panelX >> 3) + 9;
     tileY = (short)(panelY >> 3) + 1;
@@ -579,7 +579,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         return;
     }
 
-    func_02046608(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), text, 0xa4, 0, 0);
+    func_02046608(messageWindow, 10, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), textBuffer, 0xa4, 0, 0);
 #endif
     ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
     Struct_ov000_02176634_10* windowManager = &battleUI->windowManager_188_;
@@ -593,9 +593,9 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     windowManager->nextLineHeight_ae_ = 0x11;
     windowManager->nextWindowId_b1_ = nextWindowId;
 #if defined(jpn)
-    OpenTextWindow_0205d304(windowManager, text, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(windowManager, text, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
     ClearMessageParams_02046380(messageWindow);
 #endif
 }

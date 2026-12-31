@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" double GetAbsoluteValue_02008f3c(double value);
-extern "C" int func_02007a10(double*, double*, int, int, int, const int*);
+extern "C" int ReduceAngleDigitsToQuadrant_02007a10(double*, double*, int, int, int, const int*);
 
 extern const int gHalfPiMultipleHighWords_020e6aec[];
 extern const int gTwoOverPiDigits_020e6b6c[];
@@ -108,7 +108,7 @@ extern "C" ARM int ReduceAngleToQuadrant_02007028(double angle, double* reducedA
     while (angleDigits[digitCount - 1] == zero) {
         digitCount--;
     }
-    quadrant = func_02007a10(angleDigits, reducedAngle, firstDigitExponent, digitCount, 2, gTwoOverPiDigits_020e6b6c);
+    quadrant = ReduceAngleDigitsToQuadrant_02007a10(angleDigits, reducedAngle, firstDigitExponent, digitCount, 2, gTwoOverPiDigits_020e6b6c);
     if (highWord < 0) {
         reducedAngle[0] = -reducedAngle[0];
         reducedAngle[1] = -reducedAngle[1];

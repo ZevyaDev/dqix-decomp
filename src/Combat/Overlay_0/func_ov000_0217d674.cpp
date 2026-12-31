@@ -8,7 +8,7 @@ struct Struct_ov000_0217d674 {
 
 struct Struct_ov000_02178d28_2 {
     char unknown_0_[0x68];
-    int unknown_68_;
+    int weaponTypeMask_68_;
     char unknown_6c_[0x70 - 0x6c];
     signed char partyOrder_70_[0x17c - 0x70];
     int selectedMemberIndex_17c_;
@@ -62,9 +62,9 @@ extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         int memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
         battleUI->weaponTypeRow_1d6e_ = 0;
-        battleUI->unknown_68_ = GetMemberBagWeaponTypeMask_020dd3cc(memberIndex);
-        battleUI->unknown_68_ = AddEquippedWeaponTypeBit_ov000_0217c514(memberIndex, battleUI->unknown_68_);
-        if (battleUI->unknown_68_ == 0) {
+        battleUI->weaponTypeMask_68_ = GetMemberBagWeaponTypeMask_020dd3cc(memberIndex);
+        battleUI->weaponTypeMask_68_ = AddEquippedWeaponTypeBit_ov000_0217c514(memberIndex, battleUI->weaponTypeMask_68_);
+        if (battleUI->weaponTypeMask_68_ == 0) {
             battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;
             battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0x2b;
             OpenPanelMenu_ov000_02176634(battleUI, FindPartyMemberPanel_ov000_02161318(battleUI, battleUI->selectedMemberIndex_17c_), 0x2b, panelCount, enemyTargetCount);

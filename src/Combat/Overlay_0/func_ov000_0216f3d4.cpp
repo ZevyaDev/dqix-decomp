@@ -6,7 +6,7 @@ extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" float GetCombatantTargetAlpha_02049fec(char*);
 struct Combatant_02049f50;
 extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50*,int,int);
-extern "C" { int CollectCombatantIndices_ov000_02153e40(void*,short*,int,int); int func_02049fc0(void*); }
+extern "C" { int CollectCombatantIndices_ov000_02153e40(void*,short*,int,int); int IsCombatantAlphaChanging_02049fc0(void*); }
 struct Struct_ov000_0215b278 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; char unknown_22_[0xe]; Struct_ov000_0215b278* pNext_30_; };
 struct Struct_ov000_0215440c_6 { char unknown_0_[0xe]; short unknown_e_[4]; unsigned char unknown_16_,indexCount_17_; char unknown_18_[8]; Struct_ov000_0215440c_6* pNext_20_; };
 struct Struct_ov000_021537b8 { char unknown_0_[0x10]; Struct_ov000_0215b278* pFirstActor_10_; Struct_ov000_0215440c_6* pFirstTarget_14_; };
@@ -53,11 +53,11 @@ extern "C" ARM void FadeCombatantsNearCamera_ov000_0216f3d4(Struct_ov000_0216df0
             }
         }
         if(distanceSquared<=fadeOutDistance && !isKeptOpaque) {
-            if((!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()>0) || (func_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)>0.0f))
+            if((!IsCombatantAlphaChanging_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()>0) || (IsCombatantAlphaChanging_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)>0.0f))
                 FadeCombatantAlpha_02049f50((Combatant_02049f50*)combatant,0,fadeDuration);
         } else {
             if(distanceSquared>=fadeInDistance || fadeDuration==0 || isKeptOpaque) {
-                if(fadeDuration==0 || (!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()<31) || (func_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)<31.0f))
+                if(fadeDuration==0 || (!IsCombatantAlphaChanging_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()<31) || (IsCombatantAlphaChanging_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)<31.0f))
                     FadeCombatantAlpha_02049f50((Combatant_02049f50*)combatant,31,fadeDuration);
             }
         }

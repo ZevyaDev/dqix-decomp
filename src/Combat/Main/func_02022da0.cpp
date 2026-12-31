@@ -11,7 +11,7 @@ extern "C" void WaitForVBlank_020c9820(void);
 
 // JPN: func_02022da0
 extern "C" ARM int func_02022da0(void* arg0) {
-    char* var0 = GetMessageWindow_020421a0()->unknown_2c_;
+    char* var0 = GetMessageWindow_020421a0()->pWorkBuffer_2c_;
     char* var1 = (char*)0x06600000;
     VectorizedInvertedMemcpy(var1 + 0x2c20, var0, 0x480);
     DrawMapNamePlateText_020230fc(arg0, var0, 0);

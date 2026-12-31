@@ -44,7 +44,7 @@ struct Struct_ov001_02154974_5 {
 
 struct Struct_ov001_02154974_6 {
     char unknown_0_[0xd4];
-    unsigned char unknown_d4_0_ : 1;
+    unsigned char isHidden_d4_0_ : 1;
 };
 
 extern "C" {
@@ -109,7 +109,7 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
             ClearGameObjectByIndex_0200fd48(gameState, actorEntry->index_2_);
             struct Struct_ov001_02154974_5* modelNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
             if (modelNPC != 0 && modelNPC->pModelObject_18_ != 0) {
-                ((struct Struct_ov001_02154974_6*)modelNPC->pModelObject_18_)->unknown_d4_0_ = 0;
+                ((struct Struct_ov001_02154974_6*)modelNPC->pModelObject_18_)->isHidden_d4_0_ = 0;
                 modelNPC->flags_0_ &= ~0x10000;
             }
             break;

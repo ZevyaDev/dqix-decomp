@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void ApplyLightingToModelTree_ov001_021601f8(void* entry, void* arg1);
+extern "C" void ApplyLightingToModelTree_ov001_021601f8(void* entry, void* bmdjData);
 
 struct Struct_ov001_02165880_42 {
     int eveningToNight_0_;

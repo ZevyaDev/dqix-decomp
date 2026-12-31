@@ -22,8 +22,8 @@ struct Struct_ov017_021c2380 {
 
 extern "C" Struct_ov017_021c2380* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" int func_020340d4(Struct_020340d4* arg0);
-extern "C" void func_020340c4(Struct_020340c4* arg0);
+extern "C" int HasNotLeftOwnPit_020340d4(Struct_020340d4* object);
+extern "C" void ClearHasNotLeftOwnPit_020340c4(Struct_020340c4* object);
 extern "C" void SetHasNotLeftOwnPit_020340b4(Struct_020340b4* object);
 extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" void SetPitfallTime_02034044(unsigned char* object, int pitfallTime);
@@ -49,9 +49,9 @@ extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex
     }
 
     int hasNotLeftOwnPit = 0;
-    if (diggerObjectIndex == GetProtagonistObjectIndex_020100a8(gameState) && func_020340d4((Struct_020340d4*)object)) {
-        hasNotLeftOwnPit = func_020340d4((Struct_020340d4*)object);
-        func_020340c4((Struct_020340c4*)object);
+    if (diggerObjectIndex == GetProtagonistObjectIndex_020100a8(gameState) && HasNotLeftOwnPit_020340d4((Struct_020340d4*)object)) {
+        hasNotLeftOwnPit = HasNotLeftOwnPit_020340d4((Struct_020340d4*)object);
+        ClearHasNotLeftOwnPit_020340c4((Struct_020340c4*)object);
     }
     if (IsInPitfall_0203402c((Struct_0203402c*)object)) {
         return 0;

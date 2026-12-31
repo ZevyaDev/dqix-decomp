@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_0202920c func_02028dc4
 #else
 #define R(j,u) (u)
 #endif
@@ -8,9 +7,9 @@
 
 extern "C" int func_ov015_02190c98(void* arg0);
 extern "C" void ClearScreenBitmap_02029060();
-extern "C" void func_02028d58(int arg0);
+extern "C" void SetScreenTextColorIndex_02028d58(int textColorIndex);
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
-extern "C" void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void FillScreenBitmapRect_0202920c(int colorIndex, int x, int y, int width, int height);
 extern "C" void FlushScreenBitmap_02029088();
 extern "C" void func_020bbcb4();
 extern "C" void func_ov015_02190acc(void* arg0);
@@ -35,14 +34,14 @@ extern "C" ARM void RedrawViewerMenu_ov015_02190428(struct Struct_ov015_02190428
     if (!func_ov015_02190c98(scene)) return;
     ClearScreenBitmap_02029060();
     if (scene->menuState_330_ != 2) scene->isRedrawNeeded_350_ = 0;
-    func_02028d58(scene->textColor_354_);
+    SetScreenTextColorIndex_02028d58(scene->textColor_354_);
     UpdateTextMenu_02029988((char*)scene + 0x2c4, 1);
     scene->isPagingEnabled_334_ = 0;
-    func_02028d58(0);
-    func_0202920c(0xf, 0x81, 0x17, 6, 0x9e);
-    func_0202920c(1, 0x82, 0x18, 4, 0x9c);
+    SetScreenTextColorIndex_02028d58(0);
+    FillScreenBitmapRect_0202920c(0xf, 0x81, 0x17, 6, 0x9e);
+    FillScreenBitmapRect_0202920c(1, 0x82, 0x18, 4, 0x9c);
     int scrollBarY = (int)(24.0f + scene->scrollBarStep_34c_ * (float)(int)scene->firstVisibleIndex_328_);
-    func_0202920c(0xf, 0x82, scrollBarY, 4, scene->scrollBarHeight_348_);
+    FillScreenBitmapRect_0202920c(0xf, 0x82, scrollBarY, 4, scene->scrollBarHeight_348_);
     func_ov015_02190acc(scene);
     FlushScreenBitmap_02029088();
     func_020bbcb4();

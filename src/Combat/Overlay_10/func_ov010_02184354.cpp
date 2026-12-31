@@ -105,7 +105,7 @@ extern "C" void SendPitfallEvent_ov017_021d360c(int eventKind, unsigned char dig
 struct Struct_ov010_02184354_2 {
     unsigned short currentZoneID_0_;
     unsigned char unknown_2_[6];
-    struct Struct_ov010_02184354_3* pMapRecord_8_;
+    struct Struct_ov010_02184354_3* pMapListEntry_8_;
 };
 struct Struct_ov010_02184354_3 {
     unsigned char unknown_0_[0xc];
@@ -225,7 +225,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
         }
-        struct Struct_ov010_02184354_3* currentMap = zone->pMapRecord_8_;
+        struct Struct_ov010_02184354_3* currentMap = zone->pMapListEntry_8_;
         if (currentMap == NULL) {
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
@@ -244,7 +244,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
                 }
             }
         } else {
-            struct Struct_ov010_02184354_3* currentMap = zone->pMapRecord_8_;
+            struct Struct_ov010_02184354_3* currentMap = zone->pMapListEntry_8_;
             if (currentMap != NULL) {
                 if (currentMap->isPitfallAllowed_e_6_ == 0) isDiggingAllowed = 0;
                 taskData->isDiggingAllowed_1_ = isDiggingAllowed;

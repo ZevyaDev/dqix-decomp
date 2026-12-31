@@ -132,11 +132,11 @@ extern "C" ARM void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_0217c
         break;
     case 6: {
         rowCount = 4;
-        int categoryCount = CountWeaponTypeMenuRows_ov000_0218155c(battleUI);
-        itemCount = categoryCount;
+        int weaponTypeCount = CountWeaponTypeMenuRows_ov000_0218155c(battleUI);
+        itemCount = weaponTypeCount;
         index = battleUI->cursorPositions_1d69_[5];
-        if (categoryCount < 4) rowCount = categoryCount;
-        pageCount = (categoryCount + 3) / 4;
+        if (weaponTypeCount < 4) rowCount = weaponTypeCount;
+        pageCount = (weaponTypeCount + 3) / 4;
         break;
     }
     case 7: {

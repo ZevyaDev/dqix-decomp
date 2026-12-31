@@ -6,7 +6,7 @@ struct PlayerId_ov017_021d1118_8 { unsigned char bytes_0_[6]; };
 struct Struct_ov017_021d15b0 {
     PlayerId_ov017_021d1118_8 playerId_0_;
     signed char senderId_6_;
-    unsigned char unknown_7_;
+    unsigned char isReceivingRecord_7_;
     unsigned char byteOffset_8_;
     signed char recordIndex_9_;
 };
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
 compared:
                     if (var9) {
                         var4->recordIndex_9_ = var7;
-                        var4->unknown_7_ = 1;
+                        var4->isReceivingRecord_7_ = 1;
                         break;
                     }
                 }
@@ -100,7 +100,7 @@ compared:
         memcpy(var11->unknown_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->unknown_13_2_);
         var4->byteOffset_8_ += arg1->unknown_13_2_;
         if (!arg1->unknown_13_6_) return;
-        var4->unknown_7_ = 0;
+        var4->isReceivingRecord_7_ = 0;
         var4->byteOffset_8_ = 0;
         var4->recordIndex_9_ = -1;
         return;

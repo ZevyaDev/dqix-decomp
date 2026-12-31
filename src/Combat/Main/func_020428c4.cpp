@@ -3,14 +3,14 @@
 
 #if defined(jpn)
 struct Struct_020428c4 {
-    int* unknown_0_;
+    int* pFuriganaGlyphWidths_0_;
 };
 
 extern Struct_020428c4 data_02107800;
 
 // JPN: func_020428c4
 extern "C" ARM int func_020428c4(Script::Parameter* arg0) {
-    int* var0 = data_02107800.unknown_0_;
+    int* var0 = data_02107800.pFuriganaGlyphWidths_0_;
     for (int var1 = 0; var1 < 10; var1++) {
         var0[var1] = arg0->ToInt();
         arg0++;

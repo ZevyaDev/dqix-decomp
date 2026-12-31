@@ -12,7 +12,7 @@ struct Struct_0201edf0_2 {
     unsigned short visibilityFlags_6_;
     struct Struct_0201edf0 position_8_;
     unsigned short rotationX_14_;
-    unsigned short rotation_16_;
+    unsigned short rotationY_16_;
     unsigned short rotationZ_18_;
     unsigned short scaleX_1a_;
     unsigned short scaleY_1c_;
@@ -98,7 +98,7 @@ extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
     var0.position_8_.unknown_0_[1] = (int)(4096.0f * var2);
     var0.position_8_.unknown_0_[2] = (int)(4096.0f * var3);
     var0.rotationX_14_ = (int)(4096.0f * var6);
-    var0.rotation_16_ = (int)(4096.0f * var8);
+    var0.rotationY_16_ = (int)(4096.0f * var8);
     var0.rotationZ_18_ = (int)(4096.0f * var9);
     var0.scaleX_1a_ = (int)(4096.0f * var4);
     var0.scaleY_1c_ = (int)(4096.0f * var5);

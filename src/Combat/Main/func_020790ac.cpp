@@ -16,7 +16,7 @@ struct Struct_02039df4;
 
 struct Object3D;
 extern "C" int FindPartyMemberInView_02079238(Object3D* monster, int viewDistance);
-extern "C" short func_020793c0(Object3D* arg0, int arg1);
+extern "C" short FindPartyMemberInRange_020793c0(Object3D* monster, int maxDistance);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
 
 struct Struct_020790ac { int unknown_0_; int unknown_4_; int unknown_8_; };
@@ -54,8 +54,8 @@ extern "C" ARM void UpdateFieldMonsterSearch_020790ac(struct Struct_020790ac_2* 
     switch (monster->detectionMode_13a_) {
     case 1: memberIndex = FindPartyMemberInView_02079238((Object3D*)monster, 0x3800); break;
     case 2: memberIndex = FindPartyMemberInView_02079238((Object3D*)monster, 0x7800); break;
-    case 3: memberIndex = func_020793c0((Object3D*)monster, 0x3800); break;
-    case 4: memberIndex = func_020793c0((Object3D*)monster, 0x7800); break;
+    case 3: memberIndex = FindPartyMemberInRange_020793c0((Object3D*)monster, 0x3800); break;
+    case 4: memberIndex = FindPartyMemberInRange_020793c0((Object3D*)monster, 0x7800); break;
     default: break;
     }
     if (memberIndex == -1) return;

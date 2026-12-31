@@ -40,7 +40,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" unsigned short func_ov017_021a1a20(void);
 extern "C" void* func_02033fa0(void* arg0);
 struct Struct_0204be3c;
-extern "C" unsigned short func_0204be3c(struct Struct_0204be3c* arg0);
+extern "C" unsigned short GetEncounterGroupId_0204be3c(struct Struct_0204be3c* groundAttributes);
 extern "C" int RollSurpriseSide_ov017_021970a0(int surpriseSide);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(void* request, unsigned short monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
@@ -145,7 +145,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
     request.battleId_4_ = func_ov017_021a1a20();
     request.monsterIndex_2_ = 0xffff;
     request.isShipEncounter_e_ = 1;
-    request.encounterGroupId_10_ = func_0204be3c((struct Struct_0204be3c*)func_02033fa0(ship));
+    request.encounterGroupId_10_ = GetEncounterGroupId_0204be3c((struct Struct_0204be3c*)func_02033fa0(ship));
     request.surpriseSide_f_ = RollSurpriseSide_ov017_021970a0(0);
     SetTreasureMapBossFlags_ov017_021b6e70(&request, request.monsterIndex_2_);
     request.timeOfDayIndex_12_ = lightingManager->timeOfDayIndex_;

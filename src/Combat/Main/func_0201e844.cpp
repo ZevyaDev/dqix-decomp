@@ -3,21 +3,21 @@
 struct Struct_020130b0 {
     unsigned short unknown_0_;
     char unknown_2_[0x6e];
-    struct Struct_020130b0* unknown_70_;
+    struct Struct_020130b0* pNext_70_;
 };
 
-// USA: func_0201e844
-extern "C" ARM struct Struct_020130b0* func_0201e844(void* arg0, int arg1, int arg2) {
-    struct Struct_020130b0* var0;
-    if (arg2 < 0) {
+// USA: FindZoneFeatureByTypeAndId_0201e844
+extern "C" ARM struct Struct_020130b0* FindZoneFeatureByTypeAndId_0201e844(void* zoneFeatures, int type, int featureId) {
+    struct Struct_020130b0* feature;
+    if (featureId < 0) {
         return 0;
     }
-    var0 = *(struct Struct_020130b0**)((char*)arg0 + arg1 * 4 + 0x3c);
-    while (var0 != 0) {
-        if (var0->unknown_0_ == arg2) {
-            return var0;
+    feature = *(struct Struct_020130b0**)((char*)zoneFeatures + type * 4 + 0x3c);
+    while (feature != 0) {
+        if (feature->unknown_0_ == featureId) {
+            return feature;
         }
-        var0 = var0->unknown_70_;
+        feature = feature->pNext_70_;
     }
-    return var0;
+    return feature;
 }

@@ -9,7 +9,7 @@ struct Struct_ov001_02160a7c {
 #else
     char unknown1_0_[0xcc];
 #endif
- unsigned char unknown_cc_, objectIndex_cd_, gender_ce_, unknown_cf_; };
+ unsigned char luidaEventMode_cc_, objectIndex_cd_, gender_ce_, luidaEventScene_cf_; };
 
 // USA: func_ov001_02160a7c
 extern "C" ARM int func_ov001_02160a7c(char* arg0, int arg1) {
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov001_02160a7c(char* arg0, int arg1) {
     SetScriptRefInt_ov017_021d6134(arg0, var2->objectIndex_cd_);
     arg0 += 8;
     if (arg1 >= 2) {
-        SetScriptRefInt_ov017_021d6134(arg0, var2->unknown_cf_);
+        SetScriptRefInt_ov017_021d6134(arg0, var2->luidaEventScene_cf_);
         arg0 += 8;
     }
     if (arg1 >= 3) {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov001_02160a7c(char* arg0, int arg1) {
         arg0 += 8;
     }
     if (arg1 >= 4) {
-        unsigned char var3 = var2->unknown_cc_;
+        unsigned char var3 = var2->luidaEventMode_cc_;
         if (var3 == 2) {
             var0 = 0;
         } else if (var3 == 1) {

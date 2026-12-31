@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_02056d10(struct Struct_020556dc*);
+extern "C" void ResetBeffEmitter_02056d10(struct Struct_020556dc*);
 #include "Memory/SafeAllocator.h"
 
 
@@ -10,6 +10,6 @@ extern "C" ARM bool AllocateBeffEmitter_020556dc(void** outEmitter, SafeAllocato
     emitter = allocator->Allocate(0x170);
     *outEmitter = emitter;
     if (emitter == NULL) return false;
-    func_02056d10((struct Struct_020556dc*)(emitter));
+    ResetBeffEmitter_02056d10((struct Struct_020556dc*)(emitter));
     return true;
 }

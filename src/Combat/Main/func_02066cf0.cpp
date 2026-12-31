@@ -379,13 +379,13 @@ extern "C" bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" int GetMessageWindow_020421a0();
 struct Struct_020416cc_2;
-extern "C" int func_020416cc(struct Struct_020416cc_2* arg0);
+extern "C" int GetGlyphSlotCharacterCode_020416cc(struct Struct_020416cc_2* glyphSlot);
 extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5, unsigned char arg6);
 struct Struct_02066a6c_4;
 extern "C" void SetGlyphSlotPosition_02066ce0(struct Struct_02066a6c_4* glyphSlot, int x, int y, short z);
 extern "C" void DrawMessageWindowChoiceList_02044530(char* window, int isTextWindowPass);
 
-extern "C" void func_02044830(void*, int*, int*);
+extern "C" void GetCenteredMessageLinePositions_02044830(void*, int*, int*);
 
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void* __clear(void* arg0, int arg1);
@@ -556,7 +556,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     }
 
     if (window->unknown_19b8_) {
-        func_02044830(window, lineXs, lineYs);
+        GetCenteredMessageLinePositions_02044830(window, lineXs, lineYs);
         for (int i = 0; i < 0x10; i++) {
             lineYs[i] = window->textY_185c_;
         }
@@ -639,8 +639,8 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
                 }
             }
         } else if (window->pCanvasWindow_38_) {
-            int glyphBitmap = func_020416cc((Struct_020416cc_2*)glyphSlot);
-            func_020e2310((char*)window->pCanvasWindow_38_, 0, glyphX, glyphY - 0x74, glyphBitmap, 0xf, window->font_19dc_);
+            int characterText = GetGlyphSlotCharacterCode_020416cc((Struct_020416cc_2*)glyphSlot);
+            func_020e2310((char*)window->pCanvasWindow_38_, 0, glyphX, glyphY - 0x74, characterText, 0xf, window->font_19dc_);
         } else {
             SetGlyphSlotPosition_02066ce0((Struct_02066a6c_4*)glyphSlot, glyphX, glyphY, 0);
             DrawGlyphQuad_020417b0(glyphSlot, window->textColor_187c_, textBounds, textAlpha);

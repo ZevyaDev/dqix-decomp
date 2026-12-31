@@ -20,7 +20,7 @@ struct Struct_ov017_021c8c44_2 {
 #else
     unsigned char unknown1_ac_[0x15c - sizeof(Object3D)];
 #endif
-    int battleStartZoneId_15c_;
+    int savedZoneId_15c_;
     unsigned char unknown_160_[0x1b2 - 0x160];
     unsigned short battleId_1b2_;
 };
@@ -84,7 +84,7 @@ extern "C" ARM void HandleBattleReturnPacket_ov017_021c8c44(int protagonistObjec
             for (i = 0; i < 4; i++) {
                 Struct_ov017_021c8c44_2* member = (Struct_ov017_021c8c44_2*)gameState->GetPartyMemberByIndex(i);
                 if (member != NULL) {
-                    if (zoneId == member->obj3D_0_.GetField06() || zoneId == member->battleStartZoneId_15c_) {
+                    if (zoneId == member->obj3D_0_.GetField06() || zoneId == member->savedZoneId_15c_) {
                         memberIndicesInZone.memberIndices_0_[memberCount] = i;
                         memberCount++;
                     }

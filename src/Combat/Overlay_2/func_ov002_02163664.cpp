@@ -22,7 +22,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
-extern "C" int func_ov002_02154f4c(unsigned char *arg0);
+extern "C" int PrepareTargetMemberList_ov002_02154f4c(unsigned char *menu);
 extern "C" int IsPartyMemberCountEqual_020dcc20(int memberCount, int isNPCCompanionExcluded);
 extern "C" int IsAnyPartyMemberReachable_020dcbbc(unsigned char *memberList, int memberCount, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
@@ -44,7 +44,7 @@ extern "C" char gSoundEffectManager_02108760[];
 extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
     int step = *(int *) (menu + 0x1a88);
     if (step == 0) {
-        *(short *) (menu + 0x1ab4) = func_ov002_02154f4c((unsigned char *) menu);
+        *(short *) (menu + 0x1ab4) = PrepareTargetMemberList_ov002_02154f4c((unsigned char *) menu);
         GameObject *protagonist = GameState::GetInstance()->GetProtagonist();
         if (protagonist != NULL) {
             short lastTargetIndex = *(short *) (func_02053c6c((unsigned char *) protagonist) + 0x800 + 0xc6);
@@ -169,7 +169,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
 extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
     int step = *(int *) (menu + 0x1000 + 0xbc0);
     if (step == 0) {
-        *(short *) (menu + 0x1b00 + 0xec) = func_ov002_02154f4c((unsigned char *) menu);
+        *(short *) (menu + 0x1b00 + 0xec) = PrepareTargetMemberList_ov002_02154f4c((unsigned char *) menu);
         int memberCount                             = *(unsigned char *) (menu + 0x1000 + 0xc6d);
         unsigned char *memberList                = (unsigned char *) (menu + 0x68 + 0x1c00);
         if (*(short *) (menu + 0x1c00 + 0x26) < 0 && *(unsigned char *) (menu + 0x1000 + 0xc84) == 7) {

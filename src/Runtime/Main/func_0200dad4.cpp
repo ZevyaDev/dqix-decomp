@@ -15,10 +15,10 @@ struct Struct_0200dad4 {
     int unknown_14_;
 };
 
-extern "C" int func_0200f29c(Struct_0200dad4* arg0, char* arg1);
-extern "C" Struct_0200dad4_2* func_0200da70(Struct_0200dad4_2* arg0, unsigned long arg1,
-                                           char* arg2);
-extern "C" char* func_0200f2bc(char* arg0);
+extern "C" int SetUnwindTableBounds_0200f29c(Struct_0200dad4* unwindInfo, char* codeAddress);
+extern "C" Struct_0200dad4_2* FindUnwindTableEntry_0200da70(Struct_0200dad4_2* unwindTable, unsigned long entryCount,
+                                           char* codeAddress);
+extern "C" char* SkipUnwindDataHeader_0200f2bc(char* unwindData);
 extern "C" char* ReadUnsignedVariableLengthInt_0200d9e4(char* encodedValue, unsigned long* decodedValue);
 
 // USA: FindUnwindInfo_0200dad4
@@ -34,10 +34,10 @@ extern "C" ARM void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200dad4* 
     unwindInfo->pUnwindData_4_ = 0;
     unwindInfo->pAction_8_ = 0;
 
-    if (!func_0200f29c(unwindInfo, codeAddress))
+    if (!SetUnwindTableBounds_0200f29c(unwindInfo, codeAddress))
         return;
 
-    if (!(entry = func_0200da70(unwindInfo->pUnwindTableStart_c_,
+    if (!(entry = FindUnwindTableEntry_0200da70(unwindInfo->pUnwindTableStart_c_,
                                          unwindInfo->pUnwindTableEnd_10_ - unwindInfo->pUnwindTableStart_c_, codeAddress)))
         return;
 
@@ -49,7 +49,7 @@ extern "C" ARM void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200dad4* 
     unwindInfo->pFunctionStart_0_ = entry->pFunctionStart_0_;
     codeOffset = codeAddress - entry->pFunctionStart_0_;
 
-    rangeBytes = func_0200f2bc(unwindInfo->pUnwindData_4_);
+    rangeBytes = SkipUnwindDataHeader_0200f2bc(unwindInfo->pUnwindData_4_);
 
     for (rangeOffset = 0;;) {
         rangeBytes = ReadUnsignedVariableLengthInt_0200d9e4(rangeBytes, &gapSize);

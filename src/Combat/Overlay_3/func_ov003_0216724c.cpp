@@ -2,26 +2,26 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov003_0216724c {
-	void* characterData_0_;
-	SafeAllocator* unknown_4_;
+	void* pCharacterData_0_;
+	SafeAllocator* pAllocators_4_;
 };
 
-struct Struct_ov003_0217f4e4 { unsigned int unknown_0_[3]; };
+struct Struct_ov003_0217f4e4 { unsigned int allocatorSizes_0_[3]; };
 extern struct Struct_ov003_0217f4e4 gMemberPanelAllocatorSizes_ov003_0217f4e4;
 
-// USA: func_ov003_0216724c
-extern "C" ARM void func_ov003_0216724c(struct Struct_ov003_0216724c* arg0, SafeAllocator* arg1) {
-	int var0;
-	struct Struct_ov003_0217f4e4 var1;
-	if (arg1 == NULL) return;
-	arg0->unknown_4_ = (SafeAllocator*)arg1->Allocate(0x3c);
-	var1 = gMemberPanelAllocatorSizes_ov003_0217f4e4;
-	for (var0 = 0; var0 < 3; var0++) {
-		unsigned int var2 = var1.unknown_0_[var0];
-		void* var3 = arg1->Allocate(var2);
-		arg0->unknown_4_[var0].CreateTypeA(var3, var2);
+// USA: AllocateMemberInfoPanelBuffers_ov003_0216724c
+extern "C" ARM void AllocateMemberInfoPanelBuffers_ov003_0216724c(struct Struct_ov003_0216724c* memberInfoPanel, SafeAllocator* allocator) {
+	int i;
+	struct Struct_ov003_0217f4e4 allocatorSizes;
+	if (allocator == NULL) return;
+	memberInfoPanel->pAllocators_4_ = (SafeAllocator*)allocator->Allocate(0x3c);
+	allocatorSizes = gMemberPanelAllocatorSizes_ov003_0217f4e4;
+	for (i = 0; i < 3; i++) {
+		unsigned int size = allocatorSizes.allocatorSizes_0_[i];
+		void* buffer = allocator->Allocate(size);
+		memberInfoPanel->pAllocators_4_[i].CreateTypeA(buffer, size);
 	}
-	if (arg0->characterData_0_ == NULL) {
-		arg0->characterData_0_ = arg1->Allocate(0x4000);
+	if (memberInfoPanel->pCharacterData_0_ == NULL) {
+		memberInfoPanel->pCharacterData_0_ = allocator->Allocate(0x4000);
 	}
 }

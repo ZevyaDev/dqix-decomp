@@ -137,7 +137,7 @@ extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void PlayPendingSound_0203aa08(void*);
 extern "C" void UpdateSound_020bbd9c();
 extern "C" unsigned long long _ll_udiv(unsigned long long, unsigned long long);
-extern "C" float func_0200c76c(unsigned long long);
+extern "C" float ConvertUnsignedInt64ToFloat_0200c76c(unsigned long long);
 extern "C" int ReadBrightnessRegister_020c39c8(unsigned short volatile*);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0*);
 extern "C" void LoadScreenBitmapCharacterData_020290ac(int);
@@ -343,7 +343,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
             if (scene->msSinceFPSUpdate_22c_ > 1000)
             {
                 scene->msSinceFPSUpdate_22c_ = 0;
-                scene->fps_24c_ = 1000000.0f / func_0200c76c(scene->averageFrameMicroseconds_244_);
+                scene->fps_24c_ = 1000000.0f / ConvertUnsignedInt64ToFloat_0200c76c(scene->averageFrameMicroseconds_244_);
             }
         }
         backgroundLoader->RemoveAllLocks();

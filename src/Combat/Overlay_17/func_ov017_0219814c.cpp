@@ -35,7 +35,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures, unsigned int type);
 extern "C" int IsInsideZoneFeature_02094b9c(struct Struct_ov017_0219814c* feature, struct Struct_ov017_0219814c_2* position);
 extern "C" struct Struct_ov017_0219814c* GetOccupiedTriggerFeature_02053ccc(unsigned char* gameObject);
-extern "C" void func_02053cc4(unsigned char* arg0, int arg1);
+extern "C" void SetOccupiedTriggerFeature_02053cc4(unsigned char* gameObject, int triggerFeature);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 
@@ -82,5 +82,5 @@ extern "C" ARM void UpdateOccupiedTriggerFeature_ov017_0219814c(void) {
             RunDeferredTriggerActions_0206f81c(&triggerResult);
         }
     }
-    func_02053cc4((unsigned char*)currentLeader, (int)triggerFeature);
+    SetOccupiedTriggerFeature_02053cc4((unsigned char*)currentLeader, (int)triggerFeature);
 }

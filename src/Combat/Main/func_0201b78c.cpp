@@ -14,33 +14,33 @@ struct Struct_0201b78c {
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char*, unsigned int);
 int Vector3fix_Distance(const Vector3fix*, const Vector3fix*);
 
-// USA: func_0201b78c
-extern "C" ARM Struct_0201b78c* func_0201b78c(Zone3D* arg0, const Vector3fix* arg1) {
-    Struct_0201b78c* var0 = 0;
-    Struct_0201b78c* var1 = (Struct_0201b78c*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&arg0->substruct_6c_, 11);
-    Vector3fix var2;
-    var2.x = arg1->x * 6;
-    var2.y = arg1->y * 6;
-    var2.z = arg1->z * 6;
-    int var3 = 0x0ffff000;
-    int var4 = var3;
-    Struct_0201b78c* var5 = 0;
-    var2.x -= arg0->substruct_c_.unknown_38_;
-    var2.z -= arg0->substruct_c_.unknown_3c_;
-    while (var1) {
-        int var6 = Vector3fix_Distance(&var1->center_8_, &var2);
-        if (var6 < var3) {
-            if (var6 <= var1->radius_3c_) {
-                var3 = var6;
-                var0 = var1;
-            } else if (var6 < var4) {
-                var4 = var6;
-                var5 = var1;
+// USA: FindNearestStarflightLandingFeature_0201b78c
+extern "C" ARM Struct_0201b78c* FindNearestStarflightLandingFeature_0201b78c(Zone3D* zone, const Vector3fix* starflightPosition) {
+    Struct_0201b78c* nearestLandingFeatureInReach = 0;
+    Struct_0201b78c* landingFeature = (Struct_0201b78c*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&zone->substruct_6c_, 11);
+    Vector3fix zonePosition;
+    zonePosition.x = starflightPosition->x * 6;
+    zonePosition.y = starflightPosition->y * 6;
+    zonePosition.z = starflightPosition->z * 6;
+    int nearestDistanceInReach = 0x0ffff000;
+    int nearestDistanceOutOfReach = nearestDistanceInReach;
+    Struct_0201b78c* nearestLandingFeatureOutOfReach = 0;
+    zonePosition.x -= zone->substruct_c_.unknown_38_;
+    zonePosition.z -= zone->substruct_c_.unknown_3c_;
+    while (landingFeature) {
+        int distance = Vector3fix_Distance(&landingFeature->center_8_, &zonePosition);
+        if (distance < nearestDistanceInReach) {
+            if (distance <= landingFeature->radius_3c_) {
+                nearestDistanceInReach = distance;
+                nearestLandingFeatureInReach = landingFeature;
+            } else if (distance < nearestDistanceOutOfReach) {
+                nearestDistanceOutOfReach = distance;
+                nearestLandingFeatureOutOfReach = landingFeature;
             }
         }
-        var1 = var1->pNext_70_;
+        landingFeature = landingFeature->pNext_70_;
     }
-    if (var0) return var0;
-    if (!var5) var5 = 0;
-    return var5;
+    if (nearestLandingFeatureInReach) return nearestLandingFeatureInReach;
+    if (!nearestLandingFeatureOutOfReach) nearestLandingFeatureOutOfReach = 0;
+    return nearestLandingFeatureOutOfReach;
 }

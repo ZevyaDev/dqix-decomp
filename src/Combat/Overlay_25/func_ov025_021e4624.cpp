@@ -53,7 +53,7 @@ extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_
 extern "C" void ResetBACTCommandState_ov025_021e3158(struct Struct_ov025_021ef9a8* state);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
 extern "C" int PlayEffect_02057fb4(void*, int, void*);
-extern "C" void func_02057db8(void*, int);
+extern "C" void ClearEffectObjectByIndex_02057db8(void*, int);
 extern "C" void* GetEffectManager_02057924(void);
 
 extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
@@ -112,7 +112,7 @@ extern "C" ARM int RunBACTShootEffectCommand_ov025_021e4624(struct Struct_ov025_
         if (distance >= hitDistance) {
             return 0;
         }
-        func_02057db8(effectManager, data_ov025_021ef988.effectObjectIndex_24_);
+        ClearEffectObjectByIndex_02057db8(effectManager, data_ov025_021ef988.effectObjectIndex_24_);
         ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
         return 1;
     }

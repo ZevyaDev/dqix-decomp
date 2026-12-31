@@ -134,9 +134,9 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void AllocateQuestDisplay_0208b8c4(struct QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, unsigned int ticks);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
@@ -356,11 +356,11 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         talkTask->allocator_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xa000), 0xa000);
         AllocateQuestDisplay_0208b8c4((QuestDisplay_0208b8c4*)talkTask->display_30_, &talkTask->allocator_8_);
         char* text = *(char**)(messageWindow + Enum_ov017_021b8e8c_92);
-        int hasMessageScreenLayers = 1;
+        int isDrawnOnBG = 1;
         switch (zoneId) {
         case 1:
             if (talkTask->pNPCData_114_->npcId_0_ == 0xc8) {
-                hasMessageScreenLayers = 0;
+                isDrawnOnBG = 0;
             }
             break;
         case 0xc3b5:
@@ -369,15 +369,15 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         case 0xc4e1: {
             unsigned short npcId = talkTask->pNPCData_114_->npcId_0_;
             if (npcId == 0xd0 || npcId == 0x63 || npcId == 0xd3) {
-                hasMessageScreenLayers = 0;
+                isDrawnOnBG = 0;
             }
             break;
         }
         }
 #if defined(jpn)
-        StartMessage_0204500c(messageWindow, text, hasMessageScreenLayers);
+        StartMessage_0204500c(messageWindow, text, isDrawnOnBG);
 #else
-        StartMessage_0204500c(messageWindow, text, hasMessageScreenLayers, 0xe3);
+        StartMessage_0204500c(messageWindow, text, isDrawnOnBG, 0xe3);
 #endif
         *(int*)(messageWindow + Enum_ov017_021b8e8c_2456) = 1;
         *(unsigned char*)(messageWindow + Enum_ov017_021b8e8c_6578) = 1;

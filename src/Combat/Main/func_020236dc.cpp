@@ -60,7 +60,7 @@ extern "C" unsigned char GetPartyMemberMinimapZoneGroupNumber_02053f74(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetFollowLineIndex_02039874(void*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
-extern "C" int func_02021394(Struct_02021394_2*, int, int, short*, short*);
+extern "C" int FindShipMapPosition_02021394(Struct_02021394_2*, int, int, short*, short*);
 #if defined(jpn)
 #define data_020e704c data_020e78e8
 #endif
@@ -149,7 +149,7 @@ extern "C" ARM int CollectMinimapMarkers_020236dc(Struct_020236dc* markers, unsi
     if (isShipZoneListed && func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x2b)) {
         short shipMapX = 0;
         short shipMapZ = 0;
-        if (func_02021394(subScreenDisplay, (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_, (unsigned char)(*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_, &shipMapX, &shipMapZ)) {
+        if (FindShipMapPosition_02021394(subScreenDisplay, (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_, (unsigned char)(*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_, &shipMapX, &shipMapZ)) {
             Struct_020236dc* shipMarker = &markerList.pMarkers_0_[markerList.markerCount_4_];
             ++markerList.markerCount_4_;
             VectorizedMemset(shipMarker, 0, sizeof(*shipMarker));

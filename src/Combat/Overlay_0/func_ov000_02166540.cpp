@@ -85,7 +85,7 @@ extern "C" void BuildEnemyName_020488ec(char*);
 extern "C" char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 extern "C" void ReplaceEnemyMonsterBattleData_0204887c(Struct_0204887c*, char*);
 extern "C" void SetCombatantImmobile_02048bb8(unsigned char*);
-extern "C" void func_02048bf8(unsigned char*);
+extern "C" void SetCombatantFacingFixed_02048bf8(unsigned char*);
 extern "C" Struct_ov000_02166540_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
@@ -129,7 +129,7 @@ extern "C" ARM void SpawnBattleEnemy_ov000_02166540(Struct_ov000_02161c0c_3* bat
     Struct_ov000_02166540* modelBattleData = enemyModel->pMonsterBattleData_b0_;
     if (modelBattleData) {
         if (!modelBattleData->canMove_13_4_) SetCombatantImmobile_02048bb8((unsigned char*)enemy);
-        if (!modelBattleData->canTurn_1_7_) func_02048bf8((unsigned char*)enemy);
+        if (!modelBattleData->canTurn_1_7_) SetCombatantFacingFixed_02048bf8((unsigned char*)enemy);
     }
     Struct_ov000_02166540_3* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTableView->monsterTable_400_, (short)monsterId);
     if (monsterData) {

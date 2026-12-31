@@ -35,7 +35,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);

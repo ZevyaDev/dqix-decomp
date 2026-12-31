@@ -22,7 +22,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int CloseTopTextWindows_0205d6e4(void* windowManager, int count);
 extern "C" void AppendBankBalanceText_ov003_0216abd8(void* bank, void* buffer);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 
 // USA: func_ov003_02169430

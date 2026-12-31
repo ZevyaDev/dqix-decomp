@@ -9,10 +9,10 @@
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" int func_020855d0(unsigned char* arg0);
 extern "C" void* func_02033fa0(void* arg0);
-extern "C" int func_0204bdc0(unsigned short* arg0);
-extern "C" int func_0204bdd8(unsigned short* arg0);
-extern "C" int func_0204bdf0(unsigned short* arg0);
-extern "C" int func_0204be08(unsigned short* arg0);
+extern "C" int IsPoisonGround_0204bdc0(unsigned short* groundAttributes);
+extern "C" int IsElectrifiedGround_0204bdd8(unsigned short* groundAttributes);
+extern "C" int IsShieldFieldGround_0204bdf0(unsigned short* groundAttributes);
+extern "C" int IsLavaGround_0204be08(unsigned short* groundAttributes);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 
 #if defined(jpn)
@@ -36,16 +36,16 @@ extern "C" ARM int CanTakeFloorDamage_0208aa28(unsigned char* floorDamage, int o
     unsigned short* groundAttributes = (unsigned short*)func_02033fa0(object);
     switch (floorDamage[4]) {
         case 0:
-            if (!func_0204bdc0(groundAttributes)) return 0;
+            if (!IsPoisonGround_0204bdc0(groundAttributes)) return 0;
             break;
         case 1:
-            if (!func_0204bdd8(groundAttributes)) return 0;
+            if (!IsElectrifiedGround_0204bdd8(groundAttributes)) return 0;
             break;
         case 2:
-            if (!func_0204bdf0(groundAttributes)) return 0;
+            if (!IsShieldFieldGround_0204bdf0(groundAttributes)) return 0;
             break;
         case 3:
-            if (!func_0204be08(groundAttributes)) return 0;
+            if (!IsLavaGround_0204be08(groundAttributes)) return 0;
             break;
         default:
             break;

@@ -40,7 +40,7 @@ struct MessageWindow_02021b84 {
     unsigned short* unknown_20_;
     unsigned short* unknown_24_;
     unsigned char unknown_28_[4];
-    char* unknown_2c_;
+    char* pWorkBuffer_2c_;
     char* unknown_30_;
     unsigned int unknown_34_;
     unsigned int glyphCodeCount_6c_;
@@ -189,8 +189,8 @@ struct MessageWindow_02021b84 {
     unsigned short* pGlyphCodes_4c_;
     void* unknown_50_;
     unsigned char unknown_54_[0xc];
-    char* unknown_60_;
-    char* unknown_64_;
+    char* pWorkBuffer_60_;
+    char* pSecondWorkBuffer_64_;
     unsigned char unknown_68_[4];
     unsigned int glyphCodeCount_6c_;
     unsigned char unknown_70_[8];
@@ -310,7 +310,7 @@ struct MessageWindow_02021b84 {
 #endif
 
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(MessageWindow_02021b84* window, const char* text, int isDrawnOnBG, int arg3);
 #endif

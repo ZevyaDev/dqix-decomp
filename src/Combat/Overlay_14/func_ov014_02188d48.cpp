@@ -30,7 +30,7 @@ struct Struct_ov014_02188d48_2 {
 
 struct Struct_ov014_02188d48_3 {
     unsigned short groupCount_0_;
-    unsigned short entryCount_2_;
+    unsigned short hauntCount_2_;
     unsigned short zoneIdCount_4_;
     unsigned short stringCount_6_;
     unsigned int stringDataSize_8_0_ : 31;
@@ -117,7 +117,7 @@ extern "C" ARM bool BuildMonsterHaunts_ov014_02188d48(Struct_ov014_02188bfc* mon
             zone = GetZone3D_02012fe4();
 
             allHaunts = (Struct_ov014_02188d48_2*)(fileHaunts.pData_c_ + fileHaunts.groupCount_0_);
-            allZoneIds = (unsigned short*)(allHaunts + fileHaunts.entryCount_2_);
+            allZoneIds = (unsigned short*)(allHaunts + fileHaunts.hauntCount_2_);
             allHauntNames = (char**)((char*)fileHaunts.pData_c_ + (((char*)(allZoneIds + fileHaunts.zoneIdCount_4_) - (char*)fileHaunts.pData_c_ + 3) & ~3));
             hauntCount = monsterHauntsEntry->hauntCount_3_4_;
             firstHaunt = allHaunts + monsterHauntsEntry->firstHauntIndex_2_0_;
@@ -127,7 +127,7 @@ extern "C" ARM bool BuildMonsterHaunts_ov014_02188d48(Struct_ov014_02188bfc* mon
                 totalZoneIdCount += fileHaunt->zoneIdCount_3_4_;
 
             builtHaunts.groupCount_0_ = 1;
-            builtHaunts.entryCount_2_ = hauntCount;
+            builtHaunts.hauntCount_2_ = hauntCount;
             builtHaunts.zoneIdCount_4_ = totalZoneIdCount;
             builtHaunts.stringCount_6_ = hauntCount;
             builtHaunts.stringDataSize_8_0_ = 0;
@@ -196,7 +196,7 @@ extern "C" ARM bool BuildMonsterHaunts_ov014_02188d48(Struct_ov014_02188bfc* mon
                 } while (hasSwapped);
             } else {
                 builtHaunts.groupCount_0_ = 0;
-                builtHaunts.entryCount_2_ = 0;
+                builtHaunts.hauntCount_2_ = 0;
                 builtHaunts.zoneIdCount_4_ = 0;
                 builtHaunts.stringCount_6_ = 0;
             }

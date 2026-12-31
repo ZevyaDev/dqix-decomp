@@ -16,9 +16,9 @@ struct SavedNPCState_0203e0a0_2 {
     short z_4_;
     short angle_6_;
     unsigned short npcId_8_0_ : 9;
-    unsigned short unknown_9_1_ : 1;
+    unsigned short isRemoved_9_1_ : 1;
     unsigned short activeNodeIndex_9_2_ : 5;
-    unsigned short unknown_9_7_ : 1;
+    unsigned short hasBlueTalkPrompt_9_7_ : 1;
 };
 
 struct NPCManager_0203e0a0_3 {
@@ -30,29 +30,29 @@ struct NPCManager_0203e0a0_3 {
     unsigned short savedZoneId_1de_;
     unsigned short savedNPCCount_1e0_;
     unsigned short unknown_1e2_;
-    unsigned int unknown_1e4_;
+    unsigned int collisionDisabledMask_1e4_;
 };
 
 struct Struct_0203e0a0_4 {
     unsigned char unknown_0_[0xc];
-    unsigned int unknown_c_;
+    unsigned int isActive_c_;
     Struct_0203e0a0_4 *pNext_10_;
 };
 
 struct Struct_0203e0a0_5 {
     unsigned char unknown_0_[0xa];
     unsigned char unknown_a_0_ : 3;
-    unsigned char unknown_a_3_ : 3;
+    unsigned char promptMode_a_3_ : 3;
     unsigned char unknown_a_6_ : 2;
     unsigned char unknown_b_[0x29];
     Struct_0203e0a0_4 *pFirstNode_34_;
 };
 
 struct Struct_0203e2c4 {
-    short unknown_0_;
+    short x_0_;
     short y_2_;
     short z_4_;
-    unsigned char unknown_6_;
+    unsigned char npcId_6_;
 };
 
 struct Struct_02033834;
@@ -64,76 +64,76 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834 *object, int 
 extern "C" void SetNPCFacingInstantly_02040b2c(struct NPC_0203e2c4_2 *npc, int angle);
 extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15 *npc, int x, int y, int z);
 
-// USA: func_0203e2c4
-extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
-    NPCManager_0203e0a0_3 *var0 = static_cast<NPCManager_0203e0a0_3 *>(arg0);
-    if (var0->savedZoneId_1de_ == arg1) {
-        SavedNPCState_0203e0a0_2 *var1 = var0->savedStates_9e_;
-        for (int var2 = 0; var2 < var0->savedNPCCount_1e0_; ++var1, ++var2) {
-            NPC_0203dce4 **var3 = var0->npcs_c_;
-            for (unsigned int var4 = 0; var4 < var0->npcCount_8c_; ++var3, ++var4) {
-                NPC_0203dce4 *var5 = *var3;
-                unsigned short *var6 = (unsigned short *) GetNPCData_02040528(&var5->flags_0_);
-                void *var7 = GetNPCPlacement_02040538((NPC_0203e0a0 *) var5);
-                if (var6 == NULL || var7 == NULL) {
+// USA: RestoreNPCStates_0203e2c4
+extern "C" ARM void RestoreNPCStates_0203e2c4(void *manager, unsigned short zoneId) {
+    NPCManager_0203e0a0_3 *npcManager = static_cast<NPCManager_0203e0a0_3 *>(manager);
+    if (npcManager->savedZoneId_1de_ == zoneId) {
+        SavedNPCState_0203e0a0_2 *savedState = npcManager->savedStates_9e_;
+        for (int i = 0; i < npcManager->savedNPCCount_1e0_; ++savedState, ++i) {
+            NPC_0203dce4 **slot = npcManager->npcs_c_;
+            for (unsigned int j = 0; j < npcManager->npcCount_8c_; ++slot, ++j) {
+                NPC_0203dce4 *npc = *slot;
+                unsigned short *npcData = (unsigned short *) GetNPCData_02040528(&npc->flags_0_);
+                void *npcPlacement = GetNPCPlacement_02040538((NPC_0203e0a0 *) npc);
+                if (npcData == NULL || npcPlacement == NULL) {
                     continue;
                 }
-                if (*var6 != var1->npcId_8_0_) {
+                if (*npcData != savedState->npcId_8_0_) {
                     continue;
                 }
-                Vector3i var8;
-                var8.x = var1->x_0_ << 4;
-                var8.y = var1->y_2_ << 4;
-                var8.z = var1->z_4_ << 4;
-                short var9 = var1->angle_6_;
-                if (var5->pSprite_14_ != NULL) {
-                    *(Vector3i *) ((char*)var5->pSprite_14_ + 4) = var8;
-                } else if (var5->pModelObject_18_ != NULL) {
-                    *(Vector3i *) ((char*)var5->pModelObject_18_ + 0x44) = var8;
-                } else if (var5->pGameObject_1c_ != NULL) {
-                    *(Vector3i *) ((char*)var5->pGameObject_1c_ + 0x44) = var8;
-                    SetFacingInstantly_02033874((struct Struct_02033834 *) var5->pGameObject_1c_, var9);
+                Vector3i position;
+                position.x = savedState->x_0_ << 4;
+                position.y = savedState->y_2_ << 4;
+                position.z = savedState->z_4_ << 4;
+                short angle = savedState->angle_6_;
+                if (npc->pSprite_14_ != NULL) {
+                    *(Vector3i *) ((char*)npc->pSprite_14_ + 4) = position;
+                } else if (npc->pModelObject_18_ != NULL) {
+                    *(Vector3i *) ((char*)npc->pModelObject_18_ + 0x44) = position;
+                } else if (npc->pGameObject_1c_ != NULL) {
+                    *(Vector3i *) ((char*)npc->pGameObject_1c_ + 0x44) = position;
+                    SetFacingInstantly_02033874((struct Struct_02033834 *) npc->pGameObject_1c_, angle);
                 }
-                SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2 *) var5, var9);
-                SetNPCFacing_02040af0(var5, var9);
-                if (var1->unknown_9_1_) {
-                    var5->flags_0_ |= 0x8000;
+                SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2 *) npc, angle);
+                SetNPCFacing_02040af0(npc, angle);
+                if (savedState->isRemoved_9_1_) {
+                    npc->flags_0_ |= 0x8000;
                 }
-                Struct_0203e0a0_5 *var10 = (Struct_0203e0a0_5 *) GetNPCPlacement_02040538((NPC_0203e0a0 *) var5);
-                if (var10 != NULL) {
-                    Struct_0203e0a0_4 *var11 = var10->pFirstNode_34_;
-                    while (var11 != NULL) {
-                        if (var1->activeNodeIndex_9_2_ == 0) {
-                            var11->unknown_c_ = 1;
+                Struct_0203e0a0_5 *placement = (Struct_0203e0a0_5 *) GetNPCPlacement_02040538((NPC_0203e0a0 *) npc);
+                if (placement != NULL) {
+                    Struct_0203e0a0_4 *node = placement->pFirstNode_34_;
+                    while (node != NULL) {
+                        if (savedState->activeNodeIndex_9_2_ == 0) {
+                            node->isActive_c_ = 1;
                         } else {
-                            var11->unknown_c_ = 0;
+                            node->isActive_c_ = 0;
                         }
-                        var1->activeNodeIndex_9_2_--;
-                        var11 = var11->pNext_10_;
-                        if (var11 == var10->pFirstNode_34_) {
+                        savedState->activeNodeIndex_9_2_--;
+                        node = node->pNext_10_;
+                        if (node == placement->pFirstNode_34_) {
                             break;
                         }
                     }
                 }
-                if (var1->unknown_9_7_) {
-                    var10->unknown_a_3_ = 3;
+                if (savedState->hasBlueTalkPrompt_9_7_) {
+                    placement->promptMode_a_3_ = 3;
                 }
-                if (var0->unknown_1e4_ & (1U << var4)) {
-                    var5->flags_0_ |= 0x40000;
+                if (npcManager->collisionDisabledMask_1e4_ & (1U << j)) {
+                    npc->flags_0_ |= 0x40000;
                 }
                 break;
             }
         }
     }
-    var0->savedZoneId_1de_ = 0;
-    var0->unknown_1e4_ = 0;
-    GameState *var12 = GameState::GetInstance();
-    Struct_0203e2c4 *var13 = (Struct_0203e2c4 *) ((char *) var12 + Enum_0203e2c4_32376);
-    if (var13->unknown_6_ != 0xff) {
-        struct NPC_0203d028_15 *var14 = (struct NPC_0203d028_15 *) FindNPCById_0203df78(var0, var13->unknown_6_);
-        if (var14 != NULL) {
-            SetNPCPosition_02040774(var14, var13->unknown_0_ << 4, var13->y_2_ << 4, var13->z_4_ << 4);
+    npcManager->savedZoneId_1de_ = 0;
+    npcManager->collisionDisabledMask_1e4_ = 0;
+    GameState *gameState = GameState::GetInstance();
+    Struct_0203e2c4 *pendingNPCPosition = (Struct_0203e2c4 *) ((char *) gameState + Enum_0203e2c4_32376);
+    if (pendingNPCPosition->npcId_6_ != 0xff) {
+        struct NPC_0203d028_15 *pendingNPC = (struct NPC_0203d028_15 *) FindNPCById_0203df78(npcManager, pendingNPCPosition->npcId_6_);
+        if (pendingNPC != NULL) {
+            SetNPCPosition_02040774(pendingNPC, pendingNPCPosition->x_0_ << 4, pendingNPCPosition->y_2_ << 4, pendingNPCPosition->z_4_ << 4);
         }
-        var13->unknown_6_ = 0xff;
+        pendingNPCPosition->npcId_6_ = 0xff;
     }
 }

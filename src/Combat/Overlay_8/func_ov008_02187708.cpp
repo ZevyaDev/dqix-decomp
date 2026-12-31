@@ -18,10 +18,10 @@ struct Struct_ov008_02187708_3 {
     char unknown_0_[0xa0];
     char unknown_a0_[0x18];
     char unknown_b8_[0xb2c - 0xb8];
-    const void* unknown_b2c_;
-    Struct_ov008_02187278* unknown_b30_;
-    void* unknown_b34_;
-    void* unknown_b38_;
+    const void* pOwnerName_b2c_;
+    Struct_ov008_02187278* pRecordsSummary_b30_;
+    void* pProfileStringList_b34_;
+    void* pAccoladeNames_b38_;
 };
 
 struct Struct_ov005_0215840c_2 {
@@ -80,12 +80,12 @@ extern "C" void __clear(void* arg0, unsigned long arg1);
 
 static inline bool inline_ov008_02187708_2(const Struct_ov008_02187708_3* arg0)
 {
-    return arg0->unknown_b2c_ != NULL;
+    return arg0->pOwnerName_b2c_ != NULL;
 }
 
 static inline unsigned int inline_ov008_02187708_3(const Struct_ov008_02187708_3* arg0)
 {
-    return arg0->unknown_b30_->gender_16_0_;
+    return arg0->pRecordsSummary_b30_->gender_16_0_;
 }
 
 // JPN: AppendBattleRecordsHeading_ov008_02187708
@@ -116,10 +116,10 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02187
     }
     else
     {
-        if (battleRecords->unknown_b30_ != NULL)
-            titleId = battleRecords->unknown_b30_->titleId_14_;
+        if (battleRecords->pRecordsSummary_b30_ != NULL)
+            titleId = battleRecords->pRecordsSummary_b30_->titleId_14_;
         gender = inline_ov008_02187708_3(battleRecords);
-        SetMessageString_02046574(messageWindow, 1, battleRecords->unknown_b2c_);
+        SetMessageString_02046574(messageWindow, 1, battleRecords->pOwnerName_b2c_);
     }
     if (titleId > 0)
     {
@@ -129,9 +129,9 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02187
         unsigned int scriptSize = 0;
         if (titleId < 700)
         {
-            if (battleRecords->unknown_b38_ != NULL)
+            if (battleRecords->pAccoladeNames_b38_ != NULL)
             {
-                titleName = ((StringList*)((Struct_0201099c_3*)battleRecords->unknown_b38_))->GetString(titleId);
+                titleName = ((StringList*)((Struct_0201099c_3*)battleRecords->pAccoladeNames_b38_))->GetString(titleId);
             }
             else
             {
@@ -140,9 +140,9 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02187
         }
         else
         {
-            if (battleRecords->unknown_b34_ != NULL)
+            if (battleRecords->pProfileStringList_b34_ != NULL)
             {
-                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->unknown_b34_, (short)(titleId + 20000));
+                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->pProfileStringList_b34_, (short)(titleId + 20000));
             }
             else
             {
@@ -268,8 +268,8 @@ struct Struct_ov008_021842a0_2 {
     unsigned char listId_b28_;
     unsigned char firstVisibleIndex_b29_;
     unsigned char isHostDisconnectHandled_b2a_;
-    int unknown_b2c_;
-    const void* unknown_b30_;
+    int subMetatileX_b2c_;
+    const void* pOwnerName_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* pAccoladeNames_b3c_;
@@ -364,7 +364,7 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
     ClearMessageParams_02046380(messageWindow);
     Struct_ov008_02187708_2 protagonistNoun;
     Struct_ov008_02187708_2 ownerNoun;
-    const void* ownerName = battleRecords->unknown_b30_;
+    const void* ownerName = battleRecords->pOwnerName_b30_;
     if (ownerName == NULL)
     {
         char* profileBase = inline_ov008_02187708(gameState);
@@ -459,9 +459,9 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
         y = 2;
     if (clearRecords != NULL)
     {
-        battleRecords->unknown_b2c_ = (func_020420e8(textBuffer + 0x760, 0) + 0x10) << 12;
+        battleRecords->subMetatileX_b2c_ = (func_020420e8(textBuffer + 0x760, 0) + 0x10) << 12;
         if (y == 2)
-            battleRecords->unknown_b2c_ = 0xe0000;
+            battleRecords->subMetatileX_b2c_ = 0xe0000;
     }
     func_02041a5c(buffer, y);
     AppendText_02042058(buffer, textBuffer + 0x760);

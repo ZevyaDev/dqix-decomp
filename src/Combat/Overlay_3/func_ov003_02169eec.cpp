@@ -25,7 +25,7 @@ struct Struct_02000c9c_8;
 struct SoundEffectManager_02108760;
 struct TextWindowManager_0205cf1c;
 
-extern "C" void func_ov003_02169594(void* arg0);
+extern "C" void ConfigureBankMenuCursors_ov003_02169594(void* bank);
 extern "C" void func_ov003_021696f4(void* arg0, int arg1);
 extern "C" int func_ov003_02169674(void* arg0, int arg1, int arg2, void* arg3);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
@@ -135,7 +135,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
     int buttonTouchY;
 
     if (bank->inputStep_4e9_ == 0) {
-        func_ov003_02169594(bank);
+        ConfigureBankMenuCursors_ov003_02169594(bank);
         EnableTouchMenuCursor_0205cef8(bank->windowManager_e4_);
         EnableKeyMenuCursor_0205cf04(bank->windowManager_e4_);
         func_ov003_021696f4(bank, bank->digitCursorIndex_4ee_);

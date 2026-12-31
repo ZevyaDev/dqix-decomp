@@ -21,18 +21,18 @@ static inline void inline_0202e894(struct Struct_0202e894* arg0, struct Struct_0
     Vector3fix_Add((Vector3fix*)arg1, (Vector3fix*)&var0, (Vector3fix*)arg0);
 }
 
-// USA: func_0202e894
-extern "C" ARM void func_0202e894(void* arg0, int arg1) {
-    struct Struct_0202e894 var0;
-    struct Struct_0202e894 var1;
-    var0 = *(struct Struct_0202e894*)((char*)arg0 + 0x4);
-    var1 = *(struct Struct_0202e894*)((char*)arg0 + 0x10);
+// USA: TurnCamera_0202e894
+extern "C" ARM void TurnCamera_0202e894(void* camera, int turnAngle) {
+    struct Struct_0202e894 eye;
+    struct Struct_0202e894 target;
+    eye = *(struct Struct_0202e894*)((char*)camera + 0x4);
+    target = *(struct Struct_0202e894*)((char*)camera + 0x10);
 
-    inline_0202e894(&var1, &var0, arg1);
+    inline_0202e894(&target, &eye, turnAngle);
 
-    *(Vector3i*)((char*)arg0 + 0x10) = *(Vector3i*)&var1;
+    *(Vector3i*)((char*)camera + 0x10) = *(Vector3i*)&target;
 
-    SetCameraOrbitFromEye_0202eab8(arg0);
+    SetCameraOrbitFromEye_0202eab8(camera);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

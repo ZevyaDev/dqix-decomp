@@ -15,7 +15,7 @@ struct Struct_ov014_02188d48_2 {
 
 struct Struct_ov014_02188d48_3 {
     unsigned short groupCount_0_;
-    unsigned short entryCount_2_;
+    unsigned short hauntCount_2_;
     unsigned short zoneIdCount_4_;
     unsigned short stringCount_6_;
     unsigned int stringDataSize_8_0_ : 31;
@@ -31,6 +31,6 @@ static inline unsigned int inline_ov014_0218934c(unsigned int arg0) {
 // USA: GetMonsterHauntsDataSize_ov014_0218934c
 extern "C" ARM unsigned int GetMonsterHauntsDataSize_ov014_0218934c(Struct_ov014_02188d48_3* monsterHaunts) {
     unsigned int groupsSize = monsterHaunts->groupCount_0_ * sizeof(Struct_ov014_02188d48);
-    unsigned int zoneIdsEndOffset = monsterHaunts->entryCount_2_ * sizeof(Struct_ov014_02188d48_2) + monsterHaunts->zoneIdCount_4_ * sizeof(unsigned short) + groupsSize;
+    unsigned int zoneIdsEndOffset = monsterHaunts->hauntCount_2_ * sizeof(Struct_ov014_02188d48_2) + monsterHaunts->zoneIdCount_4_ * sizeof(unsigned short) + groupsSize;
     return inline_ov014_0218934c(zoneIdsEndOffset) - groupsSize + monsterHaunts->stringCount_6_ * sizeof(char*) + groupsSize;
 }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 extern "C" int AdvanceIPStackShutdown_ov031_02206d90(void);
-extern "C" void func_ov031_02200534(void);
-extern "C" int func_ov031_022050c4(void);
+extern "C" void StopIPStackContexts_ov031_02200534(void);
+extern "C" int FreeSocketCommandMemory_ov031_022050c4(void);
 extern "C" void SetIPStackPeriodicFunction_ov031_02200524(int periodicFunction);
 extern void SleepCurrentContext(unsigned int milliseconds);
 
@@ -37,9 +37,9 @@ extern "C" ARM int func_ov031_02206c44(void) {
 		} while (var0 == -26);
 	}
 
-	int var1 = func_ov031_022050c4();
+	int var1 = FreeSocketCommandMemory_ov031_022050c4();
 	if (var1 >= 0) {
-		func_ov031_02200534();
+		StopIPStackContexts_ov031_02200534();
 		SetIPStackPeriodicFunction_ov031_02200524(0);
 		if (gIPStackConfig_ov031_022496a4->unknown_28_ == 0) {
 			gIPStackConfig_ov031_022496a4->unknown_1c_(gIPStackStartupSettings_ov031_0224e1d0.unknown_1c_);

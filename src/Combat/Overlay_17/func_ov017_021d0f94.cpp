@@ -10,7 +10,7 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
-extern "C" int func_ov003_0217f278(int* arg0);
+extern "C" int GetInnReception_ov003_0217f278(int* task);
 
 extern "C" void ReceiveGuestRecord_ov003_02171fe8(void* tagMode, void* senderIndex, void* recordChunk, int chunkSize, unsigned char chunkOffset);
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021d0f94(void* arg0, struct Struct_ov017_021d0f94
     if (GetQueueHeadType_02046b24(var1) != 0x2a) return;
 
     int* var2 = *(int**)(arg3 + 0x3000 + Enum_ov017_021d0f94_2880);
-    int var3 = func_ov003_0217f278(var2);
+    int var3 = GetInnReception_ov003_0217f278(var2);
     if (var3 == 0) return;
 
     ReceiveGuestRecord_ov003_02171fe8((char*)var3 + Enum_ov017_021d0f94_2016, arg0, &arg1->recordChunk_7_, arg1->chunkSize_6_0_, arg1->chunkOffset_5_);

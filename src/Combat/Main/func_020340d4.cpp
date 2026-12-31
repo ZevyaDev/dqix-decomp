@@ -6,7 +6,7 @@ struct Struct_020340d4 {
     unsigned char hasNotLeftOwnPit_c2_7_ : 1;
 };
 
-// USA: func_020340d4
-extern "C" ARM int func_020340d4(struct Struct_020340d4* arg0) {
-    return arg0->hasNotLeftOwnPit_c2_7_;
+// USA: HasNotLeftOwnPit_020340d4
+extern "C" ARM int HasNotLeftOwnPit_020340d4(struct Struct_020340d4* object) {
+    return object->hasNotLeftOwnPit_c2_7_;
 }

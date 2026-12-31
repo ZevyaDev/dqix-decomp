@@ -10,25 +10,25 @@ struct Struct_ov003_0215e898_2 {
 
 struct Struct_ov003_0215e898 {
     char unknown_0_[8];
-    struct Struct_ov003_0215e898_2* unknown_8_;
+    struct Struct_ov003_0215e898_2* pKeyGrids_8_;
     short keyGridCapacity_c_;
-    short unknown_e_;
+    short keyGridCount_e_;
 };
 
-// USA: func_ov003_0215e898
-extern "C" ARM void func_ov003_0215e898(struct Struct_ov003_0215e898* arg0, struct Struct_ov003_0215e898_2* arg1) {
-    struct Struct_ov003_0215e898_2* var0;
-    if (arg0->unknown_8_ == 0) {
+// USA: AddKeyGrid_ov003_0215e898
+extern "C" ARM void AddKeyGrid_ov003_0215e898(struct Struct_ov003_0215e898* keyList, struct Struct_ov003_0215e898_2* keyGrid) {
+    struct Struct_ov003_0215e898_2* newKeyGrid;
+    if (keyList->pKeyGrids_8_ == 0) {
         return;
     }
-    if (arg0->keyGridCapacity_c_ <= arg0->unknown_e_) {
+    if (keyList->keyGridCapacity_c_ <= keyList->keyGridCount_e_) {
         return;
     }
-    var0 = &arg0->unknown_8_[arg0->unknown_e_];
-    var0->layoutMask_0_ = arg1->layoutMask_0_;
-    var0->columnCount_1_ = arg1->columnCount_1_;
-    var0->rowCount_2_ = arg1->rowCount_2_;
-    var0->keyCount_3_ = arg1->keyCount_3_;
-    var0->pKeyIds_4_ = arg1->pKeyIds_4_;
-    arg0->unknown_e_ = arg0->unknown_e_ + 1;
+    newKeyGrid = &keyList->pKeyGrids_8_[keyList->keyGridCount_e_];
+    newKeyGrid->layoutMask_0_ = keyGrid->layoutMask_0_;
+    newKeyGrid->columnCount_1_ = keyGrid->columnCount_1_;
+    newKeyGrid->rowCount_2_ = keyGrid->rowCount_2_;
+    newKeyGrid->keyCount_3_ = keyGrid->keyCount_3_;
+    newKeyGrid->pKeyIds_4_ = keyGrid->pKeyIds_4_;
+    keyList->keyGridCount_e_ = keyList->keyGridCount_e_ + 1;
 }

@@ -15,7 +15,7 @@ extern Struct_ov031_0222481c* gKeyboard_ov031_02250bfc;
 extern Struct_ov031_022493b8_3 gFullScreenTouchRect_ov031_022493b8;
 extern Struct_ov031_022489c4_3 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern Struct_ov031_022489c4_3 data_ov031_022489c8;
-extern Struct_ov031_022489c4_3 gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc[2];
+extern Struct_ov031_022489c4_3 gKeyboardSpaceAndEraseKeySizes_ov031_022489fc[2];
 extern Struct_ov031_022489c4_3 data_ov031_022489ec[2];
 extern Struct_ov031_022489c4_3 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4_3 data_ov031_022489c4;
@@ -43,7 +43,7 @@ extern "C" ARM void HandleKeyboardTouchHold_ov031_0222481c() {
         } while (keyIndex < 47);
     }
     {
-        Struct_ov031_022489c4_3* specialKeySize = gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc;
+        Struct_ov031_022489c4_3* specialKeySize = gKeyboardSpaceAndEraseKeySizes_ov031_022489fc;
         Struct_ov031_022489c4_3* specialKeyPosition = data_ov031_022489ec;
         int specialKeyIndex = 2;
         do {

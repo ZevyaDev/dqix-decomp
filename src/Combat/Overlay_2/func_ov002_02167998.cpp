@@ -52,7 +52,7 @@ extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenTacticsWindows_ov002_0215f6a4(void *menu);
 extern "C" void LoadPartyColorContrastColors_ov002_02161a8c(void);
-extern "C" void func_ov002_021619b4(int arg0, int arg1, int arg2);
+extern "C" void LoadTacticsVocationIcon_ov002_021619b4(int memberIndex, int spriteSet, int characterData);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 
@@ -83,7 +83,7 @@ extern "C" ARM void UpdateTacticsWindow_ov002_02167998(char *menu) {
         (*(int *) (menu + RG(0x1bc0, 0x1a88)))++;
         LoadPartyColorContrastColors_ov002_02161a8c();
 #if !defined(jpn)
-        func_ov002_021619b4(*(signed char *) (menu + 0x1c20), *(int *) (menu + 0x1a68), *(int *) (menu + 0x1bd8));
+        LoadTacticsVocationIcon_ov002_021619b4(*(signed char *) (menu + 0x1c20), *(int *) (menu + 0x1a68), *(int *) (menu + 0x1bd8));
 #endif
         return;
     }

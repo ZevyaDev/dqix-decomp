@@ -17,7 +17,7 @@ struct Struct_0203de84_4 {
 
 struct Struct_02040910 {
     char unknown_0_[0xd4];
-    unsigned char unknown_d4_0_ : 1;
+    unsigned char isHidden_d4_0_ : 1;
 };
 
 extern "C" void DrawPartyMember_ov017_0218eafc(int gameResources, int memberIndex);
@@ -33,7 +33,7 @@ extern "C" ARM int DrawNPC_02040910(struct Struct_0203de84_4* npc, int camera) {
     }
     if (npc->pModelObject_18_) {
         struct Struct_02040910* modelObject = (struct Struct_02040910*)npc->pModelObject_18_;
-        if (modelObject->unknown_d4_0_) {
+        if (modelObject->isHidden_d4_0_) {
             return 1;
         }
         return ((Object3D*)modelObject)->Draw(1);

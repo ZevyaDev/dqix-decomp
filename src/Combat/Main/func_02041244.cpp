@@ -16,16 +16,16 @@ struct Struct_0203d028_10 {
     unsigned char unknown_d4_;
 };
 
-// USA: func_02041244
-extern "C" ARM void func_02041244(struct Struct_0203d028_10* arg0) {
-    ((Object3D*)arg0)->Initialize();
-    arg0->flags_ac_ = 0;
-    arg0->targetFacing_b0_ = 0;
-    arg0->idleTime_c0_ = 0;
-    arg0->animationIndex_c4_ = 0;
-    arg0->pAnimationName_cc_ = 0;
-    arg0->moveSpeed_c8_ = 0x7a;
-    arg0->unknown_d4_ &= ~1;
-    arg0->unknown_d4_ &= ~2;
-    arg0->animationFlags_d0_ = 0;
+// USA: InitNPCModelObject_02041244
+extern "C" ARM void InitNPCModelObject_02041244(struct Struct_0203d028_10* modelObject) {
+    ((Object3D*)modelObject)->Initialize();
+    modelObject->flags_ac_ = 0;
+    modelObject->targetFacing_b0_ = 0;
+    modelObject->idleTime_c0_ = 0;
+    modelObject->animationIndex_c4_ = 0;
+    modelObject->pAnimationName_cc_ = 0;
+    modelObject->moveSpeed_c8_ = 0x7a;
+    modelObject->unknown_d4_ &= ~1;
+    modelObject->unknown_d4_ &= ~2;
+    modelObject->animationFlags_d0_ = 0;
 }

@@ -6,7 +6,7 @@ struct Struct_0202ef14_2 {
 
 extern "C" int IsCameraMotionActive_020a10a8(int*);
 extern "C" void UpdateCameraMotion_020a0dec(struct Struct_0202ef14_2*);
-extern "C" void func_0202e894(void*, int);
+extern "C" void TurnCamera_0202e894(void*, int);
 int fix32ReduceAngle0To2Pi(int);
 
 struct Struct_0202ef14 {
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
 
     if (*(unsigned short*)(cameraBytes + 0x210) != 0) {
         *(unsigned short*)(cameraBytes + 0x210) -= 1;
-        func_0202e894(cameraBytes, *(short*)(cameraBytes + 0x20e));
+        TurnCamera_0202e894(cameraBytes, *(short*)(cameraBytes + 0x20e));
     }
 
     if (*(unsigned short*)(cameraBytes + 0x216) != 0) {

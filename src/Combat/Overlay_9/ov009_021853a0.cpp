@@ -279,7 +279,7 @@ struct Struct_ov009_021842a0_4 {
     char unknown_c5a_[0xd90 - 0xc5a];
     int unknown_d90_;
     unsigned char unknown_d94_;
-    unsigned char unknown_d95_;
+    unsigned char isCompanion_d95_;
     char unknown_d96_[0xd9c - 0xd96];
     unsigned int unknown_d9c_;
     char unknown_da0_[0xdb6 - 0xda0];
@@ -427,7 +427,7 @@ struct Struct_ov009_021842a0_6 {
     char unknown_d8c_[0xd90 - 0xd8c];
     int unknown_d90_;
     unsigned char unknown_d94_;
-    unsigned char unknown_d95_;
+    unsigned char isCompanion_d95_;
     char unknown_d96_[0xd9c - 0xd96];
     unsigned int unknown_d9c_;
     char unknown_da0_[0xda2 - 0xda0];
@@ -1543,7 +1543,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         InitCharacterModelTextureArenas_ov023_021e4fd8(menu->unknown_7f0_[1]);
         SetCharacterModelItemTable_ov023_021e6198(menu->unknown_7f0_[1], (int)menu->unknown_c8_);
 
-        if (menu->unknown_d95_ == 0)
+        if (menu->isCompanion_d95_ == 0)
         {
             Enum_ov009_02185634 imageSpace = Enum_ov009_02185634_3072;
             Enum_ov009_02185634_B paletteSpace = Enum_ov009_02185634_B_48;
@@ -1597,7 +1597,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         menu->unknown_dac_[1] = 0;
         menu->unknown_dae_[0] = 0;
         menu->unknown_dae_[1] = 3;
-        if (menu->unknown_d95_ == 1)
+        if (menu->isCompanion_d95_ == 1)
         {
             menu->unknown_da6_[0] = 1;
             menu->unknown_da6_[1] = 1;
@@ -1686,7 +1686,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             appearance->unknown_2_ = 0x3f55;
             appearance->unknown_a_ = 0x43fe;
         }
-        if (menu->unknown_d95_ == 0)
+        if (menu->isCompanion_d95_ == 0)
         {
             appearance->unknown_0_ = 0x32cf;
             appearance->unknown_16_ = 0x36b7;
@@ -1729,7 +1729,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             int bgFileLength;
             loader->GetLoadedFileByID(menu->unknown_d90_, &bgPac, &bgPacLength);
             int bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPac));
-            if (menu->unknown_d95_ == 1)
+            if (menu->isCompanion_d95_ == 1)
                 bgFileCount--;
             for (int i = 0; i < bgFileCount; i++)
             {
@@ -1754,7 +1754,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             loader->RemoveTask(menu->unknown_d90_);
             menu->unknown_d90_ = -1;
             int isHero = 1;
-            if (menu->unknown_d95_ == 1)
+            if (menu->isCompanion_d95_ == 1)
                 isHero = 0;
             ((BGLayer*)((BGLayer_0204b8d0*)&menu->unknown_138_[0]))->BlitSpriteByIndex(isHero, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
             ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));

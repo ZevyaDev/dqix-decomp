@@ -7,7 +7,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215dae0(unsigned char *arg0);
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
-extern "C" int func_ov002_021573f8(void *arg0, int arg1);
+extern "C" int GetOrganiseItemsMemberIndex_ov002_021573f8(void *menu, int rowIndex);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
@@ -39,7 +39,7 @@ extern "C" ARM void UpdateOrganiseItemsMemberListWindow_ov002_021644a8(char *men
         *(int *) (menu + 0x22ac) |= 4;
         short previousCursorIndex = *(short *) (menu + 0x1ab8);
         *(short *) (menu + 0x1ab8) = GetCursorIndex_0205d794((Struct_0205c570*)(menu + 0xe20));
-        *(char *) (menu + 0x1ae8) = func_ov002_021573f8(menu, *(short *) (menu + 0x1ab8));
+        *(char *) (menu + 0x1ae8) = GetOrganiseItemsMemberIndex_ov002_021573f8(menu, *(short *) (menu + 0x1ab8));
         signed char memberIndex = *(signed char *) (menu + 0x1ae8);
         *(char *) (menu + 0x1ae9) = memberIndex;
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(menu + 0xe20), 0xe, 1);
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateOrganiseItemsMemberListWindow_ov002_021644a8(char *men
         *(int *) (menu + 0x247c) |= 4;
         short previousCursorIndex = *(short *) (menu + 0x1bf0);
         *(short *) (menu + 0x1bf0) = GetCursorIndex_0205d794((Struct_0205c570*)(menu + 0xec8));
-        *(char *) (menu + 0x1c20) = func_ov002_021573f8(menu, *(short *) (menu + 0x1bf0));
+        *(char *) (menu + 0x1c20) = GetOrganiseItemsMemberIndex_ov002_021573f8(menu, *(short *) (menu + 0x1bf0));
         signed char memberIndex = *(signed char *) (menu + 0x1c20);
         *(char *) (menu + 0x1c21) = memberIndex;
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(menu + 0xec8), 0xd, 1);

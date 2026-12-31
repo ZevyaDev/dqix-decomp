@@ -13,10 +13,10 @@ extern "C" void func_0202db08(unsigned short* arg0);
 extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, int dmaChannel);
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 
-// USA: func_0202d9e0
-extern "C" ARM int func_0202d9e0(void) {
-    int var0;
-    int var1;
+// USA: StartLocalWirelessLink_0202d9e0
+extern "C" ARM int StartLocalWirelessLink_0202d9e0(void) {
+    int startResult;
+    int isStarted;
 
     if (*(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xe) != 0) {
         return 0;
@@ -42,21 +42,21 @@ extern "C" ARM int func_0202d9e0(void) {
     *(int*)(&gLocalWirelessLink_021015a0 + 0x24) = 0;
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
 
-    var0 = StartWirelessDriver_020d4f7c((int)&gWirelessDriver_02103400, (int)&func_0202db08, 2);
-    if (var0 == 2) {
-        var1 = 1;
+    startResult = StartWirelessDriver_020d4f7c((int)&gWirelessDriver_02103400, (int)&func_0202db08, 2);
+    if (startResult == 2) {
+        isStarted = 1;
     } else {
-        SetLocalWirelessLinkError_0202c848(var0);
+        SetLocalWirelessLinkError_0202c848(startResult);
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 0xa;
-        var1 = 0;
+        isStarted = 0;
     }
 
-    if (var1 == 0) {
-        var1 = 0;
+    if (isStarted == 0) {
+        isStarted = 0;
     } else {
-        var1 = 1;
-        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xe) = var1;
+        isStarted = 1;
+        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xe) = isStarted;
     }
 
-    return var1;
+    return isStarted;
 }

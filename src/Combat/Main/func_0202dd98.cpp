@@ -8,9 +8,9 @@ extern "C" int EndLocalWirelessHostSearch_0202d0b4();
 extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d68d0(void*);
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
-extern "C" int func_0202d54c();
+extern "C" int RequestLocalWirelessGuestStop_0202d54c();
 extern "C" int StopWirelessRecordShare_020d5f88(void*);
-extern "C" int func_0202cca4();
+extern "C" int RequestLocalWirelessHostStop_0202cca4();
 
 static inline int inline_0202dd98() { return gLocalWirelessLink_021015a0.linkState_10_; }
 
@@ -36,7 +36,7 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
             gLocalWirelessLink_021015a0.linkState_10_ = linkState;
             int guestErrorCode = func_020d68d0(&gTwoByteWirelessRecordShare_021023c0);
             if (guestErrorCode) { SetLocalWirelessLinkError_0202c848(guestErrorCode); isGuestStopRequested = 0; }
-            else if (!func_0202d54c()) isGuestStopRequested = 0;
+            else if (!RequestLocalWirelessGuestStop_0202d54c()) isGuestStopRequested = 0;
             else isGuestStopRequested = 1;
         }
         if (!isGuestStopRequested) ResetLocalWirelessLink_0202dd28();
@@ -45,13 +45,13 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
     case 5:
         if (StopWirelessRecordShare_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 1:
-        if (!func_0202d54c()) ResetLocalWirelessLink_0202dd28();
+        if (!RequestLocalWirelessGuestStop_0202d54c()) ResetLocalWirelessLink_0202dd28();
         break;
     case 2: {
         int isHostStopRequested;
         int hostErrorCode = func_020d68d0(&gTwoByteWirelessRecordShare_021023c0);
         if (hostErrorCode) { SetLocalWirelessLinkError_0202c848(hostErrorCode); isHostStopRequested = 0; }
-        else if (func_0202cca4()) isHostStopRequested = 1;
+        else if (RequestLocalWirelessHostStop_0202cca4()) isHostStopRequested = 1;
         else { ResetLocalWirelessLink_0202dd28(); isHostStopRequested = 0; }
         if (!isHostStopRequested) ResetLocalWirelessLink_0202dd28();
         break;
@@ -59,7 +59,7 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
     case 4:
         if (StopWirelessRecordShare_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 0:
-        if (!func_0202cca4()) ResetLocalWirelessLink_0202dd28();
+        if (!RequestLocalWirelessHostStop_0202cca4()) ResetLocalWirelessLink_0202dd28();
         break;
     }
 }

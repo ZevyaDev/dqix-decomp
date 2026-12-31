@@ -16,7 +16,7 @@ struct SearchBox_02017d90_2 { Vector3i upperCorner_0_; Vector3i lowerCorner_c_; 
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
-extern "C" int func_0204c030(void*, PackedTriangles_02017d90*, SearchBox_02017d90_2);
+extern "C" int CollectCollisionTrianglesInBox_0204c030(void*, PackedTriangles_02017d90*, SearchBox_02017d90_2);
 
 // USA: GetCollisionTriangles_02017d90
 extern "C" ARM int GetCollisionTriangles_02017d90(Zone3D* zone, int blockIndex, PackedTriangles_02017d90* packedTriangles, SearchBox_02017d90_2 searchBox, Object3D* object) {
@@ -68,7 +68,7 @@ extern "C" ARM int GetCollisionTriangles_02017d90(Zone3D* zone, int blockIndex, 
         localBox.lowerCorner_c_.x -= object->GetRadius() / 2;
         localBox.lowerCorner_c_.y -= 0xa000;
         localBox.lowerCorner_c_.z -= object->GetRadius() / 2;
-        int tileTriangleCount = func_0204c030(tileCollision, packedTriangles, localBox);
+        int tileTriangleCount = CollectCollisionTrianglesInBox_0204c030(tileCollision, packedTriangles, localBox);
         packedTriangles->origin_908_ = origin;
         packedTriangles->rotation_918_ = rotation;
         return tileTriangleCount;
@@ -93,7 +93,7 @@ extern "C" ARM int GetCollisionTriangles_02017d90(Zone3D* zone, int blockIndex, 
     searchBox.upperCorner_0_.x += collisionEntry->upperMargin_64_.x;
     searchBox.upperCorner_0_.y += collisionEntry->upperMargin_64_.y;
     searchBox.upperCorner_0_.z += collisionEntry->upperMargin_64_.z;
-    int triangleCount = func_0204c030(collision, packedTriangles, searchBox);
+    int triangleCount = CollectCollisionTrianglesInBox_0204c030(collision, packedTriangles, searchBox);
     Vector3fix_Add(&packedTriangles->origin_908_, &entryPosition, &packedTriangles->origin_908_);
     int entryRotation = collisionEntry->rotation_6_;
     float roundedRotation;

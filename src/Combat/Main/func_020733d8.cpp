@@ -55,7 +55,7 @@ extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* s
 
 extern "C" void func_02073d50(struct Struct_020733d8_2* arg0, int arg1, int arg2, int arg3);
 extern "C" int IsNodeOccupiedByFieldMonster_02073d58(int nodeId, void* activeZone, int ignoredObjectIndex);
-extern "C" int func_02073dfc(unsigned char* arg0, Vector3i* arg1);
+extern "C" int IsPartyMemberNearPosition_02073dfc(unsigned char* activeZone, Vector3i* position);
 extern "C" void* PickFieldEncounterGroup_02073ec4(int areaMask, void* groups);
 extern "C" int PickEncounterMonster_02073fdc(void* encounterGroup);
 extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, Vector3i* spawnPosition, int angle, int nodeId, int monsterFlags);
@@ -443,7 +443,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
                 }
             }
 
-            if (func_02073dfc(activeZone, &spawnPosition) != 0 && inline_020733d8(activeZone) > 4) {
+            if (IsPartyMemberNearPosition_02073dfc(activeZone, &spawnPosition) != 0 && inline_020733d8(activeZone) > 4) {
                 spawnNodeId = -1;
                 break;
             }
@@ -453,7 +453,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
         if (spawnNodeId < 0) {
             continue;
         }
-        if (func_02073dfc(activeZone, &spawnPosition) != 0) {
+        if (IsPartyMemberNearPosition_02073dfc(activeZone, &spawnPosition) != 0) {
             continue;
         }
 

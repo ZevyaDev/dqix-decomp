@@ -29,35 +29,35 @@ extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" Vector3fix func_02034104(void*);
 extern "C" int FindNearestNodeGraphNodeIndexByAxisSum_02028524(Struct_02028430*, const Vector3fix&);
 
-// USA: func_020339c8
-extern "C" ARM void func_020339c8(Struct_020339c8* arg0) {
-    if (!arg0->hasNodeIndex_c2_6_) return;
-    ActiveZone_020fdd44* var0 = GetActiveZones_02027ca4();
-    ActiveZone_020fdd44* var1 = FindActiveZone_02028bd0(var0, arg0->GetField06());
-    if (!var1 || !var1->unknown_34_) return;
-    Struct_02028430_2* var2 = GetNodeGraphNodeByIndex_02028430(&var1->unknown_18_, arg0->nodeIndex_b8_);
-    if (!var2) return;
-    if (arg0->unknown_0_ & 0x1200) {
-        int var3 = FindNearestNodeGraphNodeIndexByAxisSum_02028524(&var1->unknown_18_, func_02034104(arg0));
-        if (var3 > -1) arg0->nodeIndex_b8_ = var3;
-    } else if (var2->unknown_2_) {
-        Vector3fix var4 = func_02034104(arg0);
-        Vector3fix var5;
-        var5.x = var2->unknown_4_.x << 12;
-        var5.y = var2->unknown_4_.y << 12;
-        var5.z = var2->unknown_4_.z << 12;
-        int var6 = Vector3fix_Distance(&var4, &var5);
-        int var7 = -1;
-        for (int var8 = 0; var8 < var2->unknown_2_; ++var8) {
-            Vector3fix var9;
-            var9.x = var2->unknown_c_[var8]->unknown_4_.x << 12;
-            var9.y = var2->unknown_c_[var8]->unknown_4_.y << 12;
-            var9.z = var2->unknown_c_[var8]->unknown_4_.z << 12;
-            if (Vector3fix_Distance(&var9, &var4) < var6) var7 = var2->unknown_c_[var8]->id_0_;
+// USA: UpdateGameObjectNodeIndex_020339c8
+extern "C" ARM void UpdateGameObjectNodeIndex_020339c8(Struct_020339c8* object) {
+    if (!object->hasNodeIndex_c2_6_) return;
+    ActiveZone_020fdd44* activeZones = GetActiveZones_02027ca4();
+    ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(activeZones, object->GetField06());
+    if (!activeZone || !activeZone->unknown_34_) return;
+    Struct_02028430_2* currentNode = GetNodeGraphNodeByIndex_02028430(&activeZone->unknown_18_, object->nodeIndex_b8_);
+    if (!currentNode) return;
+    if (object->unknown_0_ & 0x1200) {
+        int nearestIndex = FindNearestNodeGraphNodeIndexByAxisSum_02028524(&activeZone->unknown_18_, func_02034104(object));
+        if (nearestIndex > -1) object->nodeIndex_b8_ = nearestIndex;
+    } else if (currentNode->unknown_2_) {
+        Vector3fix position = func_02034104(object);
+        Vector3fix currentNodePosition;
+        currentNodePosition.x = currentNode->unknown_4_.x << 12;
+        currentNodePosition.y = currentNode->unknown_4_.y << 12;
+        currentNodePosition.z = currentNode->unknown_4_.z << 12;
+        int currentNodeDistance = Vector3fix_Distance(&position, &currentNodePosition);
+        int closerNodeId = -1;
+        for (int i = 0; i < currentNode->unknown_2_; ++i) {
+            Vector3fix linkedNodePosition;
+            linkedNodePosition.x = currentNode->unknown_c_[i]->unknown_4_.x << 12;
+            linkedNodePosition.y = currentNode->unknown_c_[i]->unknown_4_.y << 12;
+            linkedNodePosition.z = currentNode->unknown_c_[i]->unknown_4_.z << 12;
+            if (Vector3fix_Distance(&linkedNodePosition, &position) < currentNodeDistance) closerNodeId = currentNode->unknown_c_[i]->id_0_;
         }
-        if (var7 >= 0) {
-            int var10 = FindNodeGraphNodeIndex_020283fc((NodeGraph_020283fc*)&var1->unknown_18_, var7);
-            if (var10 > -1) arg0->nodeIndex_b8_ = var10;
+        if (closerNodeId >= 0) {
+            int closerNodeIndex = FindNodeGraphNodeIndex_020283fc((NodeGraph_020283fc*)&activeZone->unknown_18_, closerNodeId);
+            if (closerNodeIndex > -1) object->nodeIndex_b8_ = closerNodeIndex;
         }
     }
 }

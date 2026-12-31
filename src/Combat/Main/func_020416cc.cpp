@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020416cc {
-    int unknown_0_;
+    int code_0_;
 };
 
 struct Struct_020416cc_2 {
@@ -9,8 +9,8 @@ struct Struct_020416cc_2 {
     struct Struct_020416cc* pGlyph_18_;
 };
 
-// USA: func_020416cc
-extern "C" ARM int func_020416cc(struct Struct_020416cc_2* arg0) {
-    struct Struct_020416cc* var0 = arg0->pGlyph_18_;
-    return var0 != 0 ? var0->unknown_0_ : 0;
+// USA: GetGlyphSlotCharacterCode_020416cc
+extern "C" ARM int GetGlyphSlotCharacterCode_020416cc(struct Struct_020416cc_2* glyphSlot) {
+    struct Struct_020416cc* glyph = glyphSlot->pGlyph_18_;
+    return glyph != 0 ? glyph->code_0_ : 0;
 }

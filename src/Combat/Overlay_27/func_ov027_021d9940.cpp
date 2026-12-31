@@ -31,7 +31,7 @@ struct Struct_ov027_021d989c;
 extern "C" ARM void func_ov027_021d989c(Struct_ov027_021d989c* arg0);
 
 struct Struct_ov027_021d9940 {
-    unsigned char kind_0_;
+    unsigned char packetType_0_;
     unsigned short fileIndex_2_;
     unsigned short blockNumber_4_;
 };
@@ -85,7 +85,7 @@ extern "C" ARM int SendMultibootFileBlock_ov027_021d9940(void) {
     }
 
     Struct_ov027_021d9940 packetHeader;
-    packetHeader.kind_0_ = 4;
+    packetHeader.packetType_0_ = 4;
     unsigned char headerFileIndex = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
     packetHeader.fileIndex_2_ = headerFileIndex;
     headerFileIndex = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);

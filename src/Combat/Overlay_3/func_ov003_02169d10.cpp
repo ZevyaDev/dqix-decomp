@@ -27,8 +27,8 @@ extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
-extern "C" void func_02041ed8(char* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_02041f24(char* arg0, int arg1, int arg2, int arg3);
+extern "C" void AppendUpMarkAboveTag_02041ed8(char* buffer, int entryIndex, int isPressed, int distance);
+extern "C" void AppendDownMarkBelowTag_02041f24(char* buffer, int entryIndex, int isPressed, int distance);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
@@ -64,8 +64,8 @@ extern "C" ARM void BuildBankAmountText_ov003_02169d10(Struct_ov003_02169d10* ba
  #endif
     if (hasFrame)
         AppendFrameTag_02041c08(buffer, digitCursorIndex, 3, 0xb, 3, 0xa);
-    func_02041ed8(buffer, digitCursorIndex, bank->isUpArrowPressed_5a6_, 2);
-    func_02041f24(buffer, digitCursorIndex, bank->isDownArrowPressed_5a7_, 2);
+    AppendUpMarkAboveTag_02041ed8(buffer, digitCursorIndex, bank->isUpArrowPressed_5a6_, 2);
+    AppendDownMarkBelowTag_02041f24(buffer, digitCursorIndex, bank->isDownArrowPressed_5a7_, 2);
     AppendFontSizeTag_02041d9c(buffer, 0xc);
     for (int i = 0; i < 7; i++)
     {

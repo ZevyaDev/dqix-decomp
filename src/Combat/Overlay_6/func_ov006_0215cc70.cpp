@@ -106,7 +106,7 @@ extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* arg0);
 extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
-extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215cc70* arg1, int arg2);
+extern "C" void MakeKrakPotItem_ov006_0215759c(void* resultItem, Struct_ov006_0215cc70* recipe, int batchCount);
 extern "C" void BuildKrakPotItemLists_ov006_02158de0(Struct_ov006_0215cc70_3* menu);
 extern "C" unsigned int* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -132,7 +132,7 @@ extern "C" void PlayKrakPotAlchemiracleEffect_ov006_021571fc(char*);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
-extern "C" void func_ov006_0215728c(void*);
+extern "C" void EndKrakPotAlchemiracleEffect_ov006_0215728c(void*);
 
 static inline short* inline_ov006_0215cc70_2(Struct_ov006_0215cc70_3* arg0) { return (short*)((char*)arg0 + 0x382); }
 static inline short* inline_ov006_0215cc70_3(Struct_ov006_0215cc70_3* arg0) { return (short*)arg0; }
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                 } else {
                     RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
                 }
-                func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
+                MakeKrakPotItem_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
                 BuildKrakPotItemLists_ov006_02158de0(menu);
                 menu->itemListTextId_364_ = -1;
                 menu->step_390_++;
@@ -422,7 +422,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             krakPotMainScreen->flags_ae2_ &= ~0x800;
             messageId = 0x1f;
             if (menu->inline_ov006_0215cc70()) {
-                func_ov006_0215728c(menu->pKrakPotMainScreen_10_);
+                EndKrakPotAlchemiracleEffect_ov006_0215728c(menu->pKrakPotMainScreen_10_);
                 messageId = menu->protagonistGender_396_ + 0x1b;
             }
             menu->flags_394_ |= 0x20;
@@ -466,7 +466,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
 #endif
             OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0x12);
             RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
-            func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
+            MakeKrakPotItem_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
             BuildKrakPotItemLists_ov006_02158de0(menu);
             menu->itemListTextId_364_ = -1;
             menu->isJinglePlaying_42f_ = 1;

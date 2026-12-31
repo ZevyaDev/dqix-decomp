@@ -9,7 +9,7 @@ struct Struct_0201edf0_2 {
     unsigned short visibilityFlags_6_;
     struct Struct_0201edf0 position_8_;
     unsigned short rotationX_14_;
-    unsigned short rotation_16_;
+    unsigned short rotationY_16_;
     unsigned short rotationZ_18_;
     unsigned short scaleX_1a_;
     unsigned short scaleY_1c_;
@@ -38,7 +38,7 @@ extern "C" ARM void AddBMDJEntryRecord_0201f214(struct Struct_0201f214* bmdjData
     addedRecord->visibilityFlags_6_ = record->visibilityFlags_6_;
     addedRecord->position_8_ = record->position_8_;
     addedRecord->rotationX_14_ = record->rotationX_14_;
-    addedRecord->rotation_16_ = record->rotation_16_;
+    addedRecord->rotationY_16_ = record->rotationY_16_;
     addedRecord->rotationZ_18_ = record->rotationZ_18_;
     addedRecord->scaleX_1a_ = record->scaleX_1a_;
     addedRecord->scaleY_1c_ = record->scaleY_1c_;

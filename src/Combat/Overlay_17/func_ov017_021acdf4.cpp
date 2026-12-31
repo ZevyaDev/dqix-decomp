@@ -37,7 +37,7 @@ struct Struct_ov003_021638e4_2;
 #if defined(jpn)
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
-extern "C" void StartMessage_0204500c(void* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, const char* text, int isDrawnOnBG);
 extern "C" char data_ov017_021d7f3b;
 enum { Enum_ov017_021acdf4_17582 = 0x41fe, Enum_ov017_021acdf4_17584 = 0x4200, Enum_ov017_021acdf4_6578 = 0x17e2, Enum_ov017_021acdf4_2456 = 0x868, Enum_ov017_021acdf4_32648 = 0x7cb4, Enum_ov017_021acdf4_32636 = 0x7ca8 };
 #else
@@ -114,7 +114,7 @@ extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void CloseChoiceListInstantly_0205ce94(unsigned char* choiceList);
-extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureVRAMArea);
+extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureArena);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
@@ -149,7 +149,7 @@ extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void InitMemberNoun_020e4c74(void* noun, GameObject* member);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, int text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, int text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
@@ -231,8 +231,8 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                 return;
             }
         }
-        TextureVRAMArea_0203d028* textureVRAMArea = (TextureVRAMArea_0203d028*)((char (*)[0x70])gameResources->unknown_2cc_)[0x1c];
-        ((TextureArena*)(textureVRAMArea))->Reset();
+        TextureVRAMArea_0203d028* textureArena = (TextureVRAMArea_0203d028*)((char (*)[0x70])gameResources->unknown_2cc_)[0x1c];
+        ((TextureArena*)(textureArena))->Reset();
         unsigned int fileSize;
         void* fileData;
         loader->GetLoadedFileByID(task->loadTaskId_40_, &fileData, &fileSize);
@@ -246,7 +246,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
             CloseChoiceListInstantly_0205ce94(task->choiceList_44_);
         }
-        AddEffectResource_02057e6c(effectManager, 8, &task->allocator_8_, fileData, fileSize, textureVRAMArea);
+        AddEffectResource_02057e6c(effectManager, 8, &task->allocator_8_, fileData, fileSize, textureArena);
         loader->RemoveTask(task->loadTaskId_40_);
         task->state_1c_ = 1;
     } else if (task->state_1c_ == 1) {

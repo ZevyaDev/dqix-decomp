@@ -45,12 +45,12 @@ extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" Struct_0203e5d8* GetNPCManager_0203cf4c();
-extern "C" void func_0203e5d8(Struct_0203e5d8*, int);
+extern "C" void SetNPCSpriteCameraPitchEnabled_0203e5d8(Struct_0203e5d8*, int);
 extern "C" float GetColorFadeLevel_020709ac(unsigned char*);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void func_02047198(Struct_02046f84*);
-extern "C" void func_02046f84(Struct_02046f84*);
+extern "C" void EndBattleTransitionEffect_02046f84(Struct_02046f84*);
 extern "C" void InitTextureVRAM_ov017_0218d274(void* arg0);
 extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources*);
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
             SetSoundEffectVolume_0205e944(gSoundEffectManager_02108760, 127);
             SetFlags04(gameResources, 0x40);
             CloseMessageWindow_02043124(GetMessageWindow_020421a0());
-            func_0203e5d8(GetNPCManager_0203cf4c(), 0);
+            SetNPCSpriteCameraPitchEnabled_0203e5d8(GetNPCManager_0203cf4c(), 0);
             if ((int)GetColorFadeLevel_020709ac(colorFade) > 30 || abs(GetBrightness((GameResources*)gameResources, false)) == 16) {
                 SetMainBrightness(gameResources, -16, 0);
                 if (GetBrightness((GameResources*)gameResources, true) == 0) {
@@ -122,11 +122,11 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
             SetFlags00(gameResources, 4);
             SetGlobalFlags_020466e4(func_020d6c00(), 1);
             func_02047198(&task->transitionEffect_c_);
-            func_02046f84(&task->transitionEffect_c_);
+            EndBattleTransitionEffect_02046f84(&task->transitionEffect_c_);
             InitTextureVRAM_ov017_0218d274(gameResources);
             StageAllPartyMemberTextures_ov017_0218f79c(gameResources);
             StageMonsterModelTemplateTextures_ov017_021a2840(gameResources);
-            func_0203e5d8(GetNPCManager_0203cf4c(), 1);
+            SetNPCSpriteCameraPitchEnabled_0203e5d8(GetNPCManager_0203cf4c(), 1);
             task->isFinished_1_ = 1;
         }
     }

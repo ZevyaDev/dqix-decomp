@@ -101,84 +101,84 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 
-// USA: func_ov006_0215fb7c
-extern "C" ARM void func_ov006_0215fb7c(KrakPotMenu_ov006_02157a60* arg0) {
+// USA: ShowKrakPotRecipeCategoryName_ov006_0215fb7c
+extern "C" ARM void ShowKrakPotRecipeCategoryName_ov006_0215fb7c(KrakPotMenu_ov006_02157a60* menu) {
 #if defined(jpn)
-    void* var0 = *(void**)((char*)arg0 + 0xc);
+    void* menuLayout = *(void**)((char*)menu + 0xc);
 #else
-    void* var0 = arg0->unknown_14_;
+    void* menuLayout = menu->unknown_14_;
 #endif
-    short var1 = 0x2f;
-    switch (arg0->unknown_366_)
+    short stringId = 0x2f;
+    switch (menu->unknown_366_)
     {
     case 0x28:
-        var1 = 0x15;
+        stringId = 0x15;
         break;
     case 0x27:
-        var1 = 0x14;
+        stringId = 0x14;
         break;
     }
-    switch (arg0->subcategoryTextId_368_)
+    switch (menu->subcategoryTextId_368_)
     {
     case 0x48:
-        var1 = 0x1d;
+        stringId = 0x1d;
         break;
     case 0x49:
-        var1 = 0x1e;
+        stringId = 0x1e;
         break;
     case 0x4a:
-        var1 = 0x1f;
+        stringId = 0x1f;
         break;
     case 0x4b:
-        var1 = 0x20;
+        stringId = 0x20;
         break;
     case 0x4c:
-        var1 = 0x21;
+        stringId = 0x21;
         break;
     case 0x4d:
-        var1 = 0x22;
+        stringId = 0x22;
         break;
     case 0x4e:
-        var1 = 0x23;
+        stringId = 0x23;
         break;
     case 0x4f:
-        var1 = 0x24;
+        stringId = 0x24;
         break;
     case 0x50:
-        var1 = 0x25;
+        stringId = 0x25;
         break;
     case 0x51:
-        var1 = 0x26;
+        stringId = 0x26;
         break;
     case 0x52:
-        var1 = 0x27;
+        stringId = 0x27;
         break;
     case 0x53:
-        var1 = 0x28;
+        stringId = 0x28;
         break;
     case 0x40:
-        var1 = 0x17;
+        stringId = 0x17;
         break;
     case 0x41:
-        var1 = 0x18;
+        stringId = 0x18;
         break;
     case 0x42:
-        var1 = 0x19;
+        stringId = 0x19;
         break;
     case 0x43:
-        var1 = 0x1a;
+        stringId = 0x1a;
         break;
     case 0x44:
-        var1 = 0x1b;
+        stringId = 0x1b;
         break;
     case 0x45:
-        var1 = 0x1c;
+        stringId = 0x1c;
         break;
     }
-    SetMenuLayoutTextStringId_0208103c(var0, 0x59, var1);
-    CenterMenuLayoutText_0208108c(var0, 0x59);
-    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0xe, 1);
-    OpenMenuLayoutWindow_020813ec(var0, 0xe);
-    SetMenuLayoutWindowPalette_02080c68(var0, 0xe, 2);
-    ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)var0, 0xe);
+    SetMenuLayoutTextStringId_0208103c(menuLayout, 0x59, stringId);
+    CenterMenuLayoutText_0208108c(menuLayout, 0x59);
+    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menuLayout, 0xe, 1);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 0xe);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 0xe, 2);
+    ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)menuLayout, 0xe);
 }

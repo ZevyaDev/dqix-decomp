@@ -39,7 +39,7 @@ void func_ov000_02175fc8(void*);void func_ov000_02174d08(void*);void func_ov000_
 void* FindPartyMemberPanel_ov000_02161318(void*,int);
 void func_ov000_0217f304(void*,int,int,void*);void UpdateBattleMenu_ov000_0217c908(void*,int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,void*,int,int,int,int);
-int func_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
+int IsPartyMemberPanelMenuActive_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
 void UpdateSelectedMemberPanelMenu_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
 }
@@ -83,7 +83,7 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
         }
     }
     if(battleUI->flags_1d72_&0x400)func_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
-    if(!func_ov000_0217fd60(battleUI,-1)){
+    if(!IsPartyMemberPanelMenuActive_ov000_0217fd60(battleUI,-1)){
         if(battleUI->messageStep_1d70_&&battleUI->loadTaskId_90c_>=0){BackgroundLoader* loader=BackgroundLoader::GetInstance();loader->RemoveTask(battleUI->loadTaskId_90c_);battleUI->loadTaskId_90c_=-1;}
     }else{
         func_ov000_021751ac(battleUI);

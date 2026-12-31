@@ -136,7 +136,7 @@ extern "C" void SetBG0SubControl_0208c9cc(int, int, int, int, int);
 extern "C" void InitTextWindow_0204c684(Struct_0208bf78_2*);
 extern "C" FlagManager_0205faf4_3* func_0205ec34();
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0*);
-extern "C" void func_0208d42c(void*, Struct_0208bf78_2*, short, short, int, unsigned char, unsigned char, unsigned char, unsigned char);
+extern "C" void DrawQuestDisplayNumber_0208d42c(void*, Struct_0208bf78_2*, short, short, int, unsigned char, unsigned char, unsigned char, unsigned char);
 #if defined(jpn)
 extern "C" void func_02050678(void*, short, short, const char*, int, unsigned char, short*, short*);
 extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
@@ -362,11 +362,11 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
                 int day = timestamp.day_1_3_;
                 int hour = timestamp.hour_2_0_;
                 int minute = timestamp.minute_2_5_;
-                func_0208d42c(display, &textWindow, 0x5c, 0xa8, timestamp.year_0_0_ + 2000, 0xf, 4, 1, 0);
-                func_0208d42c(display, &textWindow, 0x82, 0xa8, timestamp.month_0_7_, 0xf, 2, 1, 0);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0x5c, 0xa8, timestamp.year_0_0_ + 2000, 0xf, 4, 1, 0);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0x82, 0xa8, timestamp.month_0_7_, 0xf, 2, 1, 0);
                 inline_0208bf78_6(&textWindow, 0x9a, 0xa8, day, 0xf);
-                func_0208d42c(display, &textWindow, 0xb7, 0xa8, hour, 0xf, 2, 1, 1);
-                func_0208d42c(display, &textWindow, 0xcf, 0xa8, minute, 0xf, 2, 1, 1);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xb7, 0xa8, hour, 0xf, 2, 1, 1);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xcf, 0xa8, minute, 0xf, 2, 1, 1);
             }
 #else
             if (idx) {
@@ -374,8 +374,8 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
                 char dateText[0x100] = {0};
                 sprintf(dateText, data_020f1197, timestamp.day_1_3_, ((int)((StringList*)(&display->stringList_4_))->GetString((short)(timestamp.month_0_7_ + 4))), timestamp.year_0_0_ + 2000);
                 func_0204f41c(&textWindow, 0xc6 - func_020420e8(dateText, 0), 0xa8, dateText, 8, 0xf, &textWidth, &textHeight, 0);
-                func_0208d42c(display, &textWindow, 0xd7, 0xa8, timestamp.hour_2_0_, 0xf, 2, 1, 1);
-                func_0208d42c(display, &textWindow, 0xda, 0xa8, timestamp.minute_2_5_, 0xf, 2, 0, 1);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xd7, 0xa8, timestamp.hour_2_0_, 0xf, 2, 1, 1);
+                DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xda, 0xa8, timestamp.minute_2_5_, 0xf, 2, 0, 1);
             }
 #endif
         }

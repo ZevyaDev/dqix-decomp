@@ -62,7 +62,7 @@ extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc* subScreenDisplay, int isHeld);
-extern "C" void func_02027bac(Struct_02027bac* arg0, unsigned char arg1);
+extern "C" void SetPartyPanelFlags_02027bac(Struct_02027bac* subScreenDisplay, unsigned char flagBits);
 extern "C" void SetupStorySoFarMenu_ov004_0216ae2c(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
 extern char gStorySoFarMenuFileName_ov017_021d76dc;
@@ -229,5 +229,5 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)menuTask);
     RestartMapDisplay_020dc2d0(3);
     SetSubScreenFadeInHeld_020213fc(gameResources->pSubScreenDisplay_36d0_, 1);
-    func_02027bac((Struct_02027bac*)gameResources->pSubScreenDisplay_36d0_, 1);
+    SetPartyPanelFlags_02027bac((Struct_02027bac*)gameResources->pSubScreenDisplay_36d0_, 1);
 }

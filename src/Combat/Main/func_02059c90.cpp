@@ -8,16 +8,16 @@ struct Struct_02059c90_2 {
 
 struct Struct_02059c90 {
     char unknown_0_[0x54];
-    struct Struct_02059c90_2* unknown_54_;
+    struct Struct_02059c90_2* rawInternalModel_54_;
 };
 
 struct Struct_020577cc_2 {
     char unknown_0_[0x84];
-    struct Struct_02059c90* unknown_84_;
+    struct Struct_02059c90* pModel_84_;
 };
 
-// USA: func_02059c90
-extern "C" ARM void func_02059c90(struct Struct_020577cc_2* arg0, unsigned short* arg1, unsigned short* arg2) {
-    *arg1 = arg0->unknown_84_->unknown_54_->numTriangles_28_;
-    *arg2 = arg0->unknown_84_->unknown_54_->numQuads_2a_;
+// USA: GetBeffParticlePolygonCounts_02059c90
+extern "C" ARM void GetBeffParticlePolygonCounts_02059c90(struct Struct_020577cc_2* particle, unsigned short* outTriangleCount, unsigned short* outQuadCount) {
+    *outTriangleCount = particle->pModel_84_->rawInternalModel_54_->numTriangles_28_;
+    *outQuadCount = particle->pModel_84_->rawInternalModel_54_->numQuads_2a_;
 }

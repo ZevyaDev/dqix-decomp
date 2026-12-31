@@ -20,8 +20,8 @@ extern "C" void ResetWirelessLock_020e303c(Struct_020e3004_2* lock);
 
 extern "C" void func_ov017_021ceae4(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 
-// USA: RequestWirelessLock_020e321c
-extern "C" ARM void RequestWirelessLock_020e321c(WirelessLock_0208ab34_2* locks, int lockId, unsigned char ownerObjectIndex) {
+// USA: RequestWirelessLockOfOwner_020e321c
+extern "C" ARM void RequestWirelessLockOfOwner_020e321c(WirelessLock_0208ab34_2* locks, int lockId, unsigned char ownerObjectIndex) {
     int* wireless = (int*)func_0202ae18();
     if (!IsLocalWirelessOn_0202b7d8(wireless)) return;
 

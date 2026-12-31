@@ -209,7 +209,7 @@ public:
     int featureCapacity_2c_;
 
     TileFeaturePlacementData* pTileFeaturePlacements_30_;
-    int unknown_34_;
+    int tileFeaturePlacementCount_34_;
     int tileFeaturePlacementCapacity_38_;
 
     Struct_02018300* pFirstFeatureByType_3c_[13];

@@ -11,9 +11,9 @@ struct SavedNPCState_0203e0a0_2 {
     short z_4_;
     short angle_6_;
     unsigned short npcId_8_0_ : 9;
-    unsigned short unknown_9_1_ : 1;
+    unsigned short isRemoved_9_1_ : 1;
     unsigned short activeNodeIndex_9_2_ : 5;
-    unsigned short unknown_9_7_ : 1;
+    unsigned short hasBlueTalkPrompt_9_7_ : 1;
 };
 
 struct NPCManager_0203e0a0_3 {
@@ -25,19 +25,19 @@ struct NPCManager_0203e0a0_3 {
     unsigned short savedZoneId_1de_;
     unsigned short savedNPCCount_1e0_;
     unsigned short unknown_1e2_;
-    unsigned int unknown_1e4_;
+    unsigned int collisionDisabledMask_1e4_;
 };
 
 struct Struct_0203e0a0_4 {
     unsigned char unknown_0_[0xc];
-    unsigned int unknown_c_;
+    unsigned int isActive_c_;
     Struct_0203e0a0_4 *pNext_10_;
 };
 
 struct Struct_0203e0a0_5 {
     unsigned char unknown_0_[0xa];
     unsigned char unknown_a_0_ : 3;
-    unsigned char unknown_a_3_ : 3;
+    unsigned char promptMode_a_3_ : 3;
     unsigned char unknown_a_6_ : 2;
     unsigned char unknown_b_[0x29];
     Struct_0203e0a0_4 *pFirstNode_34_;
@@ -78,13 +78,13 @@ extern "C" ARM void SaveNPCStates_0203e0a0(void *manager, unsigned short zoneId)
             if (npcData != NULL) {
                 savedState->npcId_8_0_ = *npcData;
             }
-            savedState->unknown_9_1_     = (npc->flags_0_ & 0x8000) != 0;
+            savedState->isRemoved_9_1_     = (npc->flags_0_ & 0x8000) != 0;
             savedState->activeNodeIndex_9_2_    = 0;
             Struct_0203e0a0_5 *placement = (Struct_0203e0a0_5 *) GetNPCPlacement_02040538((NPC_0203e0a0 *) npc);
             if (placement != NULL) {
                 Struct_0203e0a0_4 *node = placement->pFirstNode_34_;
                 while (node != NULL) {
-                    if (node->unknown_c_ != 0) {
+                    if (node->isActive_c_ != 0) {
                         break;
                     }
                     ++savedState->activeNodeIndex_9_2_;
@@ -94,9 +94,9 @@ extern "C" ARM void SaveNPCStates_0203e0a0(void *manager, unsigned short zoneId)
                     }
                 }
             }
-            savedState->unknown_9_7_ = placement->unknown_a_3_ == 3;
+            savedState->hasBlueTalkPrompt_9_7_ = placement->promptMode_a_3_ == 3;
             if (npc->flags_0_ & 0x40000) {
-                npcManager->unknown_1e4_ |= 1U << i;
+                npcManager->collisionDisabledMask_1e4_ |= 1U << i;
             }
             ++npcManager->savedNPCCount_1e0_;
         }

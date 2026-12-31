@@ -9,9 +9,9 @@ struct Struct_0202ed0c_4 {
 };
 
 struct Struct_0202ed0c {
-    struct Struct_0202ed0c_3 unknown_0_;
-    struct Struct_0202ed0c_3 unknown_c_;
-    struct Struct_0202ed0c_3 unknown_18_;
+    struct Struct_0202ed0c_3 eye_0_;
+    struct Struct_0202ed0c_3 target_c_;
+    struct Struct_0202ed0c_3 up_18_;
     struct Struct_0202ed0c_4 unknown_24_;
 };
 
@@ -23,10 +23,10 @@ struct Struct_0202ed0c_2 {
     struct Struct_0202ed0c_4 unknown_28_;
 };
 
-// USA: func_0202ed0c
-extern "C" ARM void func_0202ed0c(struct Struct_0202ed0c_2* arg0, struct Struct_0202ed0c* arg1) {
-    arg0->eye_4_ = arg1->unknown_0_;
-    arg0->target_10_ = arg1->unknown_c_;
-    arg0->up_1c_ = arg1->unknown_18_;
-    arg0->unknown_28_ = arg1->unknown_24_;
+// USA: SetCameraView_0202ed0c
+extern "C" ARM void SetCameraView_0202ed0c(struct Struct_0202ed0c_2* camera, struct Struct_0202ed0c* view) {
+    camera->eye_4_ = view->eye_0_;
+    camera->target_10_ = view->target_c_;
+    camera->up_1c_ = view->up_18_;
+    camera->unknown_28_ = view->unknown_24_;
 }

@@ -25,7 +25,7 @@ struct Struct_02037d88_8;
 struct Struct_02037d88_9;
 
 struct Struct_02037d88_10;
-extern "C" void func_02039df4(struct Struct_02037d88_10* arg0);
+extern "C" void HideCompanionInNoCompanionZone_02039df4(struct Struct_02037d88_10* partyMember);
 
 struct Struct_02037d88_11;
 extern "C" void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* partyMember);
@@ -46,7 +46,7 @@ struct FollowCamera_02037d88_12;
 extern "C" int StartFollowCameraZoomIn_020a2c70(struct FollowCamera_02037d88_12* camera);
 
 struct Struct_02037d88;
-extern "C" int func_02052e44(Struct_02037d88*, signed char);
+extern "C" int StartGesture_02052e44(Struct_02037d88*, signed char);
 
 struct Struct_02037d88_2;
 extern "C" int StartGestureSequence_02052f44(struct Struct_02037d88_2* partyMember, signed char* gestureIds, int idCount);
@@ -118,7 +118,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             ((Object3D*)((struct Struct_02037d88_9*)partyMember))->TransitionInheritedAlpha(0x1f, 0x64);
         }
     }
-    func_02039df4((struct Struct_02037d88_10*)partyMember);
+    HideCompanionInNoCompanionZone_02039df4((struct Struct_02037d88_10*)partyMember);
 
     if (partyMember->objectIndex_4_ == 0xce) {
         *(int*)((char*)gameState + 0x7f5c - Enum_02037d88_0_2) = partyMember->rotationY_54_;
@@ -187,15 +187,15 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             int isGestureStarted = 0;
             if (g_keyManager.TestKeysPressed(0x40)) {
                 signed char gestureId = party[0x2c8d];
-                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                isGestureStarted = StartGesture_02052e44((struct Struct_02037d88*)partyMember, gestureId);
                 partyMember->gestureDirection_260_ = 0;
             } else if (g_keyManager.TestKeysPressed(0x10)) {
                 signed char gestureId = party[0x2c8f];
-                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                isGestureStarted = StartGesture_02052e44((struct Struct_02037d88*)partyMember, gestureId);
                 partyMember->gestureDirection_260_ = 2;
             } else if (g_keyManager.TestKeysPressed(0x20)) {
                 signed char gestureId = party[0x2c8e];
-                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                isGestureStarted = StartGesture_02052e44((struct Struct_02037d88*)partyMember, gestureId);
                 partyMember->gestureDirection_260_ = 1;
             } else if (g_keyManager.TestKeysPressed(0x80)) {
                 isGestureStarted = StartGestureSequence_02052f44((struct Struct_02037d88_2*)partyMember, (signed char*)(party + 0x2c90), 4);

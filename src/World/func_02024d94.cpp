@@ -19,20 +19,20 @@ static inline ActiveGrottoClass *inline_02024d94_2(char *arg0) {
     return reinterpret_cast<ActiveGrottoClass *>(arg0 + Enum_02024d94_8192);
 }
 
-// USA: func_02024d94
-extern "C" ARM void func_02024d94(void *arg0, unsigned short arg1, Vector3i *arg2) {
-    GameState *var0        = GameState::GetInstance();
-    Zone3D *var1                = static_cast<Zone3D *>(GetZone3D_02012fe4());
-    unsigned char *var2 = reinterpret_cast<unsigned char *>(&var0->unk_6fc0[Enum_02024d94_12]) + ((arg1 % 20) - 1) * 32;
+// USA: MarkFloorMapCellExplored_02024d94
+extern "C" ARM void MarkFloorMapCellExplored_02024d94(void *subScreenDisplay, unsigned short zoneId, Vector3i *position) {
+    GameState *gameState        = GameState::GetInstance();
+    Zone3D *zone                = static_cast<Zone3D *>(GetZone3D_02012fe4());
+    unsigned char *exploredCells = reinterpret_cast<unsigned char *>(&gameState->unk_6fc0[Enum_02024d94_12]) + ((zoneId % 20) - 1) * 32;
 
-    int var3 = static_cast<int>((4.0f + static_cast<float>(arg2->x) / 4096.0f) / 8.0f);
-    int var4 = static_cast<int>((4.0f + static_cast<float>(arg2->z) / 4096.0f) / 8.0f);
-    if (var3 < 8) {
-        var2[var4 * 2] |= 1U << var3;
+    int cellColumn = static_cast<int>((4.0f + static_cast<float>(position->x) / 4096.0f) / 8.0f);
+    int cellRow = static_cast<int>((4.0f + static_cast<float>(position->z) / 4096.0f) / 8.0f);
+    if (cellColumn < 8) {
+        exploredCells[cellRow * 2] |= 1U << cellColumn;
     } else {
-        var2[var4 * 2 + 1] |= 1U << (var3 - 8);
+        exploredCells[cellRow * 2 + 1] |= 1U << (cellColumn - 8);
     }
 
-    WriteFloorMapScreen_02027974(arg0, reinterpret_cast<int>(inline_02024d94_2(inline_02024d94(var1))->floorMap_.pMapAdjacencyData),
-                  *reinterpret_cast<void **>(static_cast<char *>(arg0) + 0x6c));
+    WriteFloorMapScreen_02027974(subScreenDisplay, reinterpret_cast<int>(inline_02024d94_2(inline_02024d94(zone))->floorMap_.pMapAdjacencyData),
+                  *reinterpret_cast<void **>(static_cast<char *>(subScreenDisplay) + 0x6c));
 }

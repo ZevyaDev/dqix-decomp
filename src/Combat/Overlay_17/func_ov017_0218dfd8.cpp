@@ -15,7 +15,7 @@ struct Struct_ov017_0218dfd8 {
 
 struct PotOrBarrel_0201777c {
     unsigned short unknown_0_;
-    short unknown_2_;
+    short state_2_;
     char unknown_4_[0x20];
     Vector3fix position_24_;
     char unknown_30_[0x368 - 0x30];
@@ -76,7 +76,7 @@ extern "C" ARM int UpdatePotOrBarrelContact_ov017_0218dfd8(Struct_ov017_0218dfd8
     int facedIndex = -1;
     PotOrBarrel_0201777c* facedPotOrBarrel = NULL;
     for (int i = 0; i < zone->potOrBarrelCount_476_; potOrBarrel++, i++) {
-        if (potOrBarrel->unknown_2_ != 0) {
+        if (potOrBarrel->state_2_ != 0) {
             continue;
         }
         Vector3fix flatPosition = position;

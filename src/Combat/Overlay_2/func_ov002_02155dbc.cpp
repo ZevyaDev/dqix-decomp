@@ -28,7 +28,7 @@ extern "C" void func_ov002_0215aaa4(void *arg0);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 #endif
 #if !defined(jpn)
-extern "C" void func_ov002_021619b4(int arg0, int arg1, int arg2);
+extern "C" void LoadTacticsVocationIcon_ov002_021619b4(int memberIndex, int spriteSet, int characterData);
 #endif
 extern "C" void DrawTacticsWindowSprites_ov002_0215ab60(void *menu);
 extern "C" void DrawColorWindowSprites_ov002_0215ad70(void *menuBytes);
@@ -63,7 +63,7 @@ extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
         if (*(unsigned char *) (menu + 0x1000 + 0xc34) != 0) {
             RebuildMenuWindowText_ov002_0215b9a4(menu, 0x1b, 0);
             RebuildMenuWindowText_ov002_0215b9a4(menu, 0x1a, 0);
-            func_ov002_021619b4(*(signed char *) (menu + 0x1c00 + 0x20), *(int *) (menu + 0x1000 + LOW_REGION(0x9c0, 0xa68)),
+            LoadTacticsVocationIcon_ov002_021619b4(*(signed char *) (menu + 0x1c00 + 0x20), *(int *) (menu + 0x1000 + LOW_REGION(0x9c0, 0xa68)),
                                 *(int *) (menu + 0x1000 + 0xbd8));
             *(unsigned char *) (menu + 0x1000 + 0xc34) = 0;
         }

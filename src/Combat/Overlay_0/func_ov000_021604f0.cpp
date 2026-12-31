@@ -45,36 +45,36 @@ struct Struct_ov000_021604f0 {
     char unknown_0_[8];
     SafeAllocator allocators_8_[REGION_ALLOCATOR_COUNT];
     char unknown_6c_[REGION_OFFSET_0 - REGION_OFFSET_1];
-    char unknown_ec8_[REGION_OFFSET_2 - REGION_OFFSET_0];
-    char unknown_3760_[REGION_OFFSET_3 - REGION_OFFSET_2];
+    char zone_ec8_[REGION_OFFSET_2 - REGION_OFFSET_0];
+    char battleUI_3760_[REGION_OFFSET_3 - REGION_OFFSET_2];
     void* pAccoladeDisplay_55cc_;
     char unknown_55d0_[REGION_OFFSET_5 - REGION_OFFSET_4];
     int flags_55f4_;
     char unknown_55f8_[REGION_OFFSET_7 - REGION_OFFSET_6];
-    unsigned char unknown_7711_;
+    unsigned char isExtraSoundSetLoaded_7711_;
 };
 
-// USA: func_ov000_021604f0
-extern "C" ARM void func_ov000_021604f0(struct Struct_ov000_021604f0* arg0) {
-    if (arg0->unknown_7711_) {
+// USA: UnloadBattleScene_ov000_021604f0
+extern "C" ARM void UnloadBattleScene_ov000_021604f0(struct Struct_ov000_021604f0* battleScene) {
+    if (battleScene->isExtraSoundSetLoaded_7711_) {
         UnloadExtraSoundSet_0205eb80(gSoundEffectManager_02108760);
-        arg0->unknown_7711_ = 0;
+        battleScene->isExtraSoundSetLoaded_7711_ = 0;
     }
-    func_02013750(arg0->unknown_ec8_, 1);
-    if (!(arg0->flags_55f4_ & 0x800)) {
-        UnloadBattleUI_ov000_02172720(arg0->unknown_3760_);
+    func_02013750(battleScene->zone_ec8_, 1);
+    if (!(battleScene->flags_55f4_ & 0x800)) {
+        UnloadBattleUI_ov000_02172720(battleScene->battleUI_3760_);
     }
     ClearBattleActionTables_02079f9c((char*)GetActionTables_020797dc());
-    void* var0 = GetEffectManager_02057924();
-    for (int* var1 = gBattleEffectResourceIds_ov000_02182fe0; *var1 >= 0; var1++) {
-        RemoveEffectResource_02057f00(var0, *var1);
+    void* effectManager = GetEffectManager_02057924();
+    for (int* effectIdEntry = gBattleEffectResourceIds_ov000_02182fe0; *effectIdEntry >= 0; effectIdEntry++) {
+        RemoveEffectResource_02057f00(effectManager, *effectIdEntry);
     }
-    if (arg0->pAccoladeDisplay_55cc_ != NULL) {
-        DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_55cc_);
+    if (battleScene->pAccoladeDisplay_55cc_ != NULL) {
+        DestroyAccoladeDisplay_ov023_021eb26c(battleScene->pAccoladeDisplay_55cc_);
     }
-    for (int var2 = 0; var2 < REGION_ALLOCATOR_COUNT; var2++) {
-        if (arg0->allocators_8_[var2].GetSignedAllocator() != NULL) {
-            arg0->allocators_8_[var2].Destroy();
+    for (int i = 0; i < REGION_ALLOCATOR_COUNT; i++) {
+        if (battleScene->allocators_8_[i].GetSignedAllocator() != NULL) {
+            battleScene->allocators_8_[i].Destroy();
         }
     }
 }

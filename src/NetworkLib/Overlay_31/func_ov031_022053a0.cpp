@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 extern "C" void SetContextConnection_ov031_02203164(int connection);
-extern "C" void func_ov031_02203270(void* arg0);
+extern "C" void CopyConnectionToContext_ov031_02203270(void* context);
 extern "C" void ActivateConnection_ov031_0220321c(void);
 extern "C" void SetConnectionToUDP_ov031_02203190(void);
-extern "C" void func_ov031_02203288(int arg0);
+extern "C" void SetConnectionReceiveCallback_ov031_02203288(int receiveCallback);
 extern "C" void func_ov031_0220603c(void);
 
 struct Struct_ov031_022053a0 {
@@ -31,13 +31,13 @@ extern "C" ARM int func_ov031_022053a0(Struct_ov031_022053a0_2* arg0) {
     switch (var1) {
     case 0:
     case 4:
-        func_ov031_02203270((void*)(var2 + 0x20));
+        CopyConnectionToContext_ov031_02203270((void*)(var2 + 0x20));
         ActivateConnection_ov031_0220321c();
         break;
     case 1:
         ActivateConnection_ov031_0220321c();
         SetConnectionToUDP_ov031_02203190();
-        func_ov031_02203288((int)func_ov031_0220603c);
+        SetConnectionReceiveCallback_ov031_02203288((int)func_ov031_0220603c);
         break;
     case 2:
         SetConnectionToUDP_ov031_02203190();

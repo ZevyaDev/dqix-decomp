@@ -1,26 +1,26 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
 
-// USA: func_0203b97c
-extern "C" ARM void func_0203b97c(void*, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, const unsigned short* arg6, unsigned int arg7, unsigned int arg8, unsigned short arg9) {
-    int var0;
-    unsigned int var1;
-    int var2;
-    if (arg2 <= arg4 || arg3 <= arg5) return;
-    var1 = (unsigned int)arg2 >> 5;
-    for (unsigned int var3 = 0; var3 < arg8; var3++) {
-        var2 = arg5 + var3;
-        for (unsigned int var4 = 0; var4 < arg7; var4++) {
-            var0 = (var2 / 32) * var1;
-            int var5 = arg4 + var4;
-            if (var5 >= 0 && var2 >= 0 && arg2 > var5 && arg3 > var2) {
-                int var6 = var0 + var5 / 32;
-                unsigned int var7 = var5 + (var2 << 5) + var6 * 0x3e0;
-                unsigned short var8 = arg6[var4 + var3 * arg7];
-                arg1[var7] = var8;
-                arg1[var7] += arg9;
+// USA: CopyToScreenBuffer_0203b97c
+extern "C" ARM void CopyToScreenBuffer_0203b97c(void*, unsigned short* screenBuffer, int bufferWidth, int bufferHeight, int x, int y, const unsigned short* screenData, unsigned int width, unsigned int height, unsigned short firstTile) {
+    int blockRowStart;
+    unsigned int blocksPerRow;
+    int targetY;
+    if (bufferWidth <= x || bufferHeight <= y) return;
+    blocksPerRow = (unsigned int)bufferWidth >> 5;
+    for (unsigned int i = 0; i < height; i++) {
+        targetY = y + i;
+        for (unsigned int j = 0; j < width; j++) {
+            blockRowStart = (targetY / 32) * blocksPerRow;
+            int targetX = x + j;
+            if (targetX >= 0 && targetY >= 0 && bufferWidth > targetX && bufferHeight > targetY) {
+                int blockIndex = blockRowStart + targetX / 32;
+                unsigned int entryIndex = targetX + (targetY << 5) + blockIndex * 0x3e0;
+                unsigned short screenEntry = screenData[j + i * width];
+                screenBuffer[entryIndex] = screenEntry;
+                screenBuffer[entryIndex] += firstTile;
             }
         }
     }
-    CleanInvalidateCacheRange((const void*)(arg1), arg3 * (arg2 << 1));
+    CleanInvalidateCacheRange((const void*)(screenBuffer), bufferHeight * (bufferWidth << 1));
 }

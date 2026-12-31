@@ -31,7 +31,7 @@ struct EffectParams_02078398_2 {
     unsigned char isFixedView_11_0_ : 1;
     unsigned char isViewRelative_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
-    unsigned char unknown_11_3_ : 1;
+    unsigned char isLoopDisabled_11_3_ : 1;
     unsigned char isLifetimeOverridden_11_4_ : 1;
     unsigned char isKeptAlive_11_5_ : 1;
     unsigned char isWrappedWithShip_11_6_ : 1;
@@ -125,9 +125,9 @@ extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*
 
 extern "C" {
 void* GetEffectManager_02057924();
-int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureVRAMArea);
+int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureArena);
 void RemoveEffectResource_02057f00(void* effectManager, int effectId);
-int func_ov000_021759f4(void* arg0);
+int TryStartCoOpDeGrace_ov000_021759f4(void* battleUI);
 void func_ov000_02175808(void* arg0);
 void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0* battleScene, int selector, int isVisible);
 void ShuffleDelayedStartAnimations_ov000_02163894(BattleScene_ov000_02160da0* battleScene);
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
     GameResources* gameResources = GetGameResources();
 
     if (battleScene->unknown_7712_ == 0) {
-        if (func_ov000_021759f4(battleScene->unknown_3760_)) {
+        if (TryStartCoOpDeGrace_ov000_021759f4(battleScene->unknown_3760_)) {
             battleScene->unknown_774c_.Reset();
             ((TextureArena*)(&battleScene->unknown_7760_))->Reset();
             battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;

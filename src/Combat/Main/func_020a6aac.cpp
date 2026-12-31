@@ -46,7 +46,7 @@ extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shi
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 
-extern "C" void* func_0201b678(void* arg0, void* arg1);
+extern "C" void* FindNearestMooring_0201b678(void* zone, void* shipPosition);
 struct Struct_020a6aac;
 extern "C" int GetGroundHeight_02018fbc(Struct_020a6aac*, Vector3fix*);
 extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int* requestedPosition, short* requestedFacing, int isForced);
@@ -192,7 +192,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             ship->isControllable_154_ = 0;
             ship->obj3D_0_.SetScale(0x180, 0x180, 0x180);
             if (previousZoneId == 0x2710) {
-                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)func_0201b678(zone, &(*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipPosition_0_);
+                Struct_020a6aac_5* mooring = (Struct_020a6aac_5*)FindNearestMooring_0201b678(zone, &(*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipPosition_0_);
                 if (mooring != 0) {
                     Vector3i landingPosition = mooring->landingPosition_30_;
                     landingPosition.y = GetGroundHeight_02018fbc((Struct_020a6aac*)zone, &landingPosition);

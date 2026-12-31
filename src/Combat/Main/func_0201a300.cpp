@@ -12,7 +12,7 @@ struct Struct_0201a300_10;
 struct NodeGraph_0201a300_11;
 struct Struct_0201a300_12;
 struct Struct_020105a8;
-extern "C" void func_020280f8(Struct_0201a300_5*);
+extern "C" void ResetNodeGraph_020280f8(Struct_0201a300_5*);
 extern "C" void ResetNodeGraph_020280b0(Struct_0201a300_5*);
 extern "C" void AllocateNodeGraphNodes_020286fc(Struct_0201a300_6*, SafeAllocator*, int);
 extern "C" void AllocateNodeGraphLinks_02028754(Struct_0201a300_7*, SafeAllocator*, int);
@@ -58,7 +58,7 @@ extern "C" ARM int BuildGrottoNodeGraph_0201a300(Zone3D* zone, int floor, Struct
     }
     int remainingBytes = 0x1020 - ((nodeCount << 4) + (linkCount << 3));
     if (remainingBytes < 0) linkCount -= abs(remainingBytes / 8) + 1;
-    func_020280f8((Struct_0201a300_5*)&activeZone->nodeGraph_18_);
+    ResetNodeGraph_020280f8((Struct_0201a300_5*)&activeZone->nodeGraph_18_);
     ResetNodeGraph_020280b0((Struct_0201a300_5*)&activeZone->nodeGraph_18_);
     AllocateNodeGraphNodes_020286fc((Struct_0201a300_6*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, nodeCount);
     AllocateNodeGraphLinks_02028754((Struct_0201a300_7*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, linkCount);

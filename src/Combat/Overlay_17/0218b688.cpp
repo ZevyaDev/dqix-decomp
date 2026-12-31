@@ -213,7 +213,7 @@ extern "C" void SetStorySubStep_020107dc(char*, int);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" void GeneratePlayerId_020120f0(void* gameState);
 extern "C" int func_02032370(int arg0);
-extern "C" void func_02039768(GameObject* arg0, void* arg1);
+extern "C" void SetPartyTrickSlots_02039768(GameObject* protagonist, void* trickSlots);
 extern "C" short GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" int rand();
@@ -281,14 +281,14 @@ int IsBrightnessTransitionActive(GameResources*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 struct Vector3i;
 struct Struct_020115d0;
-extern "C" int func_020115d0(Struct_020115d0*);
-extern "C" int func_020115e8(void* arg0);
-extern "C" void func_02011600(void* arg0);
+extern "C" int HasNextEventIdAfterMovie_020115d0(Struct_020115d0*);
+extern "C" int GetNextEventIdAfterMovie_020115e8(void* gameState);
+extern "C" void ClearNextEventIdAfterMovie_02011600(void* gameState);
 struct Struct_02071488;
 extern "C" int LoadEventRecord_02071574(unsigned int, Struct_02071488*);
-extern "C" int func_02011610(void* arg0);
-extern "C" int func_02011628(void* arg0);
-extern "C" void func_02011634(void* arg0);
+extern "C" int HasScriptedBattleIdAfterMovie_02011610(void* gameState);
+extern "C" int GetScriptedBattleIdAfterMovie_02011628(void* gameState);
+extern "C" void ClearScriptedBattleIdAfterMovie_02011634(void* gameState);
 extern "C" void StopAllSoundSlots_020bc028(int fadeDuration);
 extern "C" void func_020d84e0();
 extern "C" void StopLocalWireless_0202aff4(void* wireless);
@@ -765,7 +765,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 char* party = (char*)GetParty_02010828(gameState);
                 GameObject* protagonist = gameState->GetProtagonist();
                 if (protagonist != 0) {
-                    func_02039768(protagonist, party + 0x2c8d);
+                    SetPartyTrickSlots_02039768(protagonist, party + 0x2c8d);
                 }
             }
         }
@@ -901,17 +901,17 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 *(Vector3i*)zoneEntry->position_10_ = *(Vector3i const*)((char*)currentLeader + 0x44);
                 zoneEntry->rotationY_1c_ = currentLeader->obj3D_.rotation_.y;
             }
-            if (func_020115d0((Struct_020115d0*)gameState) != 0) {
-                zoneEntry->eventId_20_ = func_020115e8(gameState);
-                func_02011600(gameState);
+            if (HasNextEventIdAfterMovie_020115d0((Struct_020115d0*)gameState) != 0) {
+                zoneEntry->eventId_20_ = GetNextEventIdAfterMovie_020115e8(gameState);
+                ClearNextEventIdAfterMovie_02011600(gameState);
                 if (LoadEventRecord_02071574((unsigned short)zoneEntry->eventId_20_, (Struct_02071488*)eventRecord) != 0) {
                     zoneEntry->zoneId_0_ = *(unsigned short*)(eventRecord + 0xe);
                     zoneEntry->unknown_7_ = 0;
                 }
             }
-            if (func_02011610(gameState) != 0) {
-                zoneEntry->scriptedBattleId_28_ = func_02011628(gameState);
-                func_02011634(gameState);
+            if (HasScriptedBattleIdAfterMovie_02011610(gameState) != 0) {
+                zoneEntry->scriptedBattleId_28_ = GetScriptedBattleIdAfterMovie_02011628(gameState);
+                ClearScriptedBattleIdAfterMovie_02011634(gameState);
             }
         }
         if (isExiting != 0) {

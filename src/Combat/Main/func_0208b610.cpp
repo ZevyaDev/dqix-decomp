@@ -11,8 +11,8 @@ extern "C" void func_02016d8c(void* arg0);
 fix32_t fix32cos(int x);
 fix32_t fix32sin(int x);
 extern "C" void func_0208b548(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned int arg7);
-extern "C" ARM void func_0208b588(unsigned int arg0, unsigned int arg1, unsigned int arg2,
-                                  unsigned int arg3, unsigned int arg4, unsigned int arg5);
+extern "C" ARM void SetPolygonAttributes_0208b588(unsigned int lights, unsigned int mode, unsigned int culling,
+                                  unsigned int polygonId, unsigned int alpha, unsigned int miscFlags);
 
 // USA: DrawBoxSides_0208b610
 extern "C" ARM void DrawBoxSides_0208b610(Vector3fix position, unsigned short color, int width, int height, int depth, short rotationY) {
@@ -29,7 +29,7 @@ extern "C" ARM void DrawBoxSides_0208b610(Vector3fix position, unsigned short co
     Nitro3DRenderConfig::SetObjectScale(&scale);
     Nitro3DRenderConfig::SubmitToFifo();
     func_0208b548(0, 0, 1, 1, 0, 0, 0, 0);
-    func_0208b588(0, 0, 3, 0, 0, 0);
+    SetPolygonAttributes_0208b588(0, 0, 3, 0, 0, 0);
     *(volatile unsigned int*)0x04000500 = 1;
     *(volatile unsigned int*)0x04000480 = color;
     *(volatile unsigned int*)0x0400048c = 0x08000800;

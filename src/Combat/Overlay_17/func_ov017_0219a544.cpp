@@ -8,7 +8,7 @@ enum { Enum_ov017_0219a544_16516 = 0x4084, Enum_ov017_0219a544_0 = 0 };
 #include "GameState/GameState.h"
 #include "Resource/StringList.h"
 
-extern "C" int func_02041f70(char* arg0, int arg1, int arg2);
+extern "C" int AppendSquareMarksTag_02041f70(char* buffer, int markCount, int markSize);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 struct Struct_0201099c_3;
 extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
@@ -22,7 +22,7 @@ extern int gPartyTrickWindowTextWidths_ov017_021d6460[4];
 extern "C" ARM void BuildPartyTrickWindowText_ov017_0219a544(unsigned char* gameResources, char* buffer, int windowId, int trick) {
 	if (!buffer) return;
 	if (windowId == 3 && trick > 0) {
-		func_02041f70(buffer, 3, 2);
+		AppendSquareMarksTag_02041f70(buffer, 3, 2);
 	}
 	int shownTrick = trick;
 	if (windowId == 3 && trick <= 0) {

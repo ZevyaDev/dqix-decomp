@@ -12,7 +12,7 @@
 #include "std_library_functions.h"
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, int panel, int enemyTargetCount, void* text);
+extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, int panel, int enemyTargetCount, void* textBuffer);
 struct TextWindowManager_0205d5d0;
 // USA: RefreshPanelEnemyTargetListText_ov000_021788d8
 extern "C" ARM void RefreshPanelEnemyTargetListText_ov000_021788d8(void* battleUI, int panel, int enemyTargetCount) {

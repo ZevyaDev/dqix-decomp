@@ -21,7 +21,7 @@ struct TextWindowManager_0205d81c;
 extern "C" void ShowPanelCoupDeGraceDescription_ov000_02179cdc(void* battleUI, void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void BuildCoupDeGraceMenuText_ov000_02179ed8(void* battleUI, void* panel, void* text);
+extern "C" void BuildCoupDeGraceMenuText_ov000_02179ed8(void* battleUI, void* panel, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

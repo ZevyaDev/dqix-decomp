@@ -5,17 +5,17 @@ struct Struct_ov031_0223ff38 {
     struct Struct_ov031_0223ff38* pNext_4_; /* 0x4 */
 };
 
-// USA: func_ov031_0223ff38
-extern "C" ARM struct Struct_ov031_0223ff38* func_ov031_0223ff38(struct Struct_ov031_0223ff38** arg0) {
-    struct Struct_ov031_0223ff38* var0 = *arg0;
-    if (var0 != NULL) {
-        if (var0 == var0->pPrevious_0_) {
-            *arg0 = NULL;
+// USA: RemoveFirstListEntry_ov031_0223ff38
+extern "C" ARM struct Struct_ov031_0223ff38* RemoveFirstListEntry_ov031_0223ff38(struct Struct_ov031_0223ff38** listHead) {
+    struct Struct_ov031_0223ff38* firstEntry = *listHead;
+    if (firstEntry != NULL) {
+        if (firstEntry == firstEntry->pPrevious_0_) {
+            *listHead = NULL;
         } else {
-            var0->pPrevious_0_->pNext_4_ = var0->pNext_4_;
-            var0->pNext_4_->pPrevious_0_ = var0->pPrevious_0_;
-            *arg0 = var0->pNext_4_;
+            firstEntry->pPrevious_0_->pNext_4_ = firstEntry->pNext_4_;
+            firstEntry->pNext_4_->pPrevious_0_ = firstEntry->pPrevious_0_;
+            *listHead = firstEntry->pNext_4_;
         }
     }
-    return var0;
+    return firstEntry;
 }

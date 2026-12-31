@@ -29,14 +29,14 @@ extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 // USA: BuildPanelAbilityListText_ov000_0217936c
-extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000_0217936c* battleUI, struct Struct_ov000_0217936c_2* panel, char* buffer) {
+extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000_0217936c* battleUI, struct Struct_ov000_0217936c_2* panel, char* textBuffer) {
 #if !defined(jpn)
     char expandedName[0x80];
     char capitalizedName[0x80];
 #endif
     int pageStartIndex;
     int pageEndIndex;
-    if (panel == NULL || buffer == NULL) {
+    if (panel == NULL || textBuffer == NULL) {
         return;
     }
     GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)battleUI->keyCursor_1dc_, &pageStartIndex, &pageEndIndex);
@@ -44,9 +44,9 @@ extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000
     short endIndex = pageEndIndex;
     short abilityIndex = panel->abilityIndex_1e_;
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(buffer, abilityIndex - startIndex, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, abilityIndex - startIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(buffer, abilityIndex - startIndex);
+    AppendCursorTag_02041ea4(textBuffer, abilityIndex - startIndex);
     for (short i = startIndex; i < endIndex; i++) {
         int* ability = GetPanelAbility_ov000_0217199c(panel, i);
         if (ability == NULL) {
@@ -54,25 +54,25 @@ extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000
         }
 #if defined(jpn)
         if (IsPanelAbilityUsable_ov000_0217c4e8(panel, i)) {
-            AppendTextColorTag_02041e70(buffer, 0xf);
+            AppendTextColorTag_02041e70(textBuffer, 0xf);
         } else {
-            AppendTextColorTag_02041e70(buffer, 3);
+            AppendTextColorTag_02041e70(textBuffer, 3);
         }
-        AppendMenuEntry_02041b70(buffer, i - startIndex, (const char*)*ability);
+        AppendMenuEntry_02041b70(textBuffer, i - startIndex, (const char*)*ability);
 #else
         int colorIndex = 3;
         if (IsPanelAbilityUsable_ov000_0217c4e8(panel, i)) {
             colorIndex = 0xf;
         }
-        AppendTextColorTag_02041e70(buffer, colorIndex);
+        AppendTextColorTag_02041e70(textBuffer, colorIndex);
         __clear(expandedName, sizeof(expandedName));
         __clear(capitalizedName, sizeof(capitalizedName));
         ExpandInflectionTags_020e4864(*ability, expandedName, 1, 0, 0, 0);
         CopyCapitalizedText_0206819c(expandedName, capitalizedName, 0);
-        AppendMenuEntry_02041b70(buffer, i - startIndex, expandedName);
+        AppendMenuEntry_02041b70(textBuffer, i - startIndex, expandedName);
 #endif
         if (i != endIndex - 1) {
-            AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
         }
     }
 }

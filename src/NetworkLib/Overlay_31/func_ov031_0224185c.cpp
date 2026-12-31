@@ -88,15 +88,15 @@ extern "C" int func_ov031_02241404(Struct_ov031_0224185c_6* arg0, int arg1, int 
 extern "C" void FreeSSLConnection_ov031_02241720(void* sslConnection);
 extern "C" int GetStringLength_ov031_022415a8(const char* string);
 extern "C" int func_ov031_022415e0(Struct_ov031_0224185c_6* arg0, int arg1, int* arg2, const char* arg3, int arg4);
-extern "C" Struct_ov031_0224185c_4* func_ov031_0223ff38(Struct_ov031_0224185c_4** arg0);
+extern "C" Struct_ov031_0224185c_4* RemoveFirstListEntry_ov031_0223ff38(Struct_ov031_0224185c_4** listHead);
 extern "C" int func_ov031_02242b5c(const char* arg0);
-extern "C" int func_ov031_02242dd4(signed char* arg0, int arg1);
+extern "C" int WriteDecimalDigits_ov031_02242dd4(signed char* outText, int value);
 extern "C" int func_ov031_02242bc4(signed char* arg0, int arg1);
 extern "C" int SendHTTPBytes_ov031_022414cc(Struct_ov031_0224185c_6* request, int socket, char* bytes, int length, int flags);
 extern "C" int ReceiveHTTPBytes_ov031_02241480(Struct_ov031_0224185c_6* request, int socket, void* buffer, int bufferSize, int flags);
 extern "C" int CopyHTTPHeaderBytes_ov031_022406f8(Struct_ov031_0224185c_3* response, char* destination, int position, int length);
 extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
-extern "C" int func_ov031_02242d3c(char* arg0, int arg1);
+extern "C" int ParseDecimal_ov031_02242d3c(char* text, int length);
 extern "C" int FindNextHTTPHeaderLine_ov031_022404e8(Struct_ov031_0224185c_3* response, int startPosition, int endPosition, int* outColonPosition);
 extern "C" int FindHTTPHeaderValue_ov031_022410d8(Struct_ov031_0224185c_3* response, const char* headerName, int* outValuePosition);
 extern "C" int CompareHTTPHeaderText_ov031_02240628(Struct_ov031_0224185c_3* response, int position, int endPosition, const char* text, int terminator);
@@ -298,7 +298,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         HTTP_SEND(data_ov031_0224c7c4, 2);
 
         {
-            Struct_ov031_0224185c_4* var26 = func_ov031_0223ff38(&var20->pHeaders_34_);
+            Struct_ov031_0224185c_4* var26 = RemoveFirstListEntry_ov031_0223ff38(&var20->pHeaders_34_);
             while (var26 != 0) {
                 var24 = GetStringLength_ov031_022415a8(var26->unknown_8_);
                 if (var24 != 0) HTTP_SEND(var26->unknown_8_, var24);
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 if (var24 != 0) HTTP_SEND(var26->unknown_c_, var24);
                 HTTP_SEND(data_ov031_0224c7c4, 2);
                 data_ov031_02290fc8(var26);
-                var26 = func_ov031_0223ff38(&var20->pHeaders_34_);
+                var26 = RemoveFirstListEntry_ov031_0223ff38(&var20->pHeaders_34_);
             }
         }
 
@@ -352,7 +352,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 HTTP_SEND(gURLEncodedContentTypeHeader_ov031_0224c7fc, 0x31);
             }
             HTTP_SEND(gContentLengthHeaderPrefix_ov031_0224c830, 0x10);
-            var3 = func_ov031_02242dd4(var0, var18);
+            var3 = WriteDecimalDigits_ov031_02242dd4(var0, var18);
             if (var3 != 0) HTTP_SEND((char*)var0, var3);
             HTTP_SEND(data_ov031_0224c7c4, 2);
         }
@@ -451,7 +451,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
 
         if (CopyHTTPHeaderBytes_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
         if (CompareTextIgnoreCase_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
-        if (func_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
+        if (ParseDecimal_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
         if (FindNextHTTPHeaderLine_ov031_022404e8(var22, 0xc, var22->headerLength_0_, &var4) < 0) goto done;
 
         var16 = FindHTTPHeaderValue_ov031_022410d8(var22, gContentLengthHeader_ov031_0224c860, &var3);
@@ -462,7 +462,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         if (var16 > 0x400) goto done;
         if (var16 > 0) {
             if (CopyHTTPHeaderBytes_ov031_022406f8(var22, data_ov031_02291a04, var3, var16) == 0) goto done;
-            var16 = func_ov031_02242d3c(data_ov031_02291a04, var16);
+            var16 = ParseDecimal_ov031_02242d3c(data_ov031_02291a04, var16);
             if (var16 < 0) goto done;
             var20->unknown_14_ = var16;
         } else {
@@ -476,7 +476,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             var6[0] = data_ov031_02291a04[5];
             var6[1] = data_ov031_02291a04[7];
             var6[2] = 0;
-            if (func_ov031_02242d3c(var6, 2) >= 11) {
+            if (ParseDecimal_ov031_02242d3c(var6, 2) >= 11) {
                 var14 = 1;
             } else {
                 var14 = 0;

@@ -13,12 +13,9 @@ extern "C" void DrawMessageWindowContents_02066cf0(void* window, int isTextWindo
 #define func_02044074 func_0204483c
 #endif
 extern "C" void func_02044074(struct Rect_02044074* arg0);
-#if defined(jpn)
-#define func_02043600 func_02043de0
-#endif
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 extern "C" void SetRect_0204408c(struct Rect_020439b0_7* rect, short x, short y, short width, short height);
-extern "C" void func_02043600(void* arg0, void* arg1);
+extern "C" void DrawMessageWindowFrame_02043600(void* textWindow, void* frameRect);
 #include "Resource/MessageUpdate.h"
 #include "Graphics/TextureArena.h"
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -115,7 +112,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 if (messageWindow->isFrameVisible_19b1_ != 0) {
                     SetMessageWindowRect_02042b98(window, 2, 0x74, 0xfc, 0x4a);
                     SetRect_0204408c(&frameRect.unknown1_0_, offsetX + 2, offsetY + 0x74, 0xfc, 0x4a);
-                    func_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &frameRect);
+                    DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &frameRect);
                     SetRect_0204408c(&frameRect.unknown1_0_, 2, 0x74, 0xfc, 0x4a);
 
                 }
@@ -135,7 +132,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                             var13 = var8->unknown_440_->height_6_;
                         }
                         SetRect_0204408c(&var4.unknown1_0_, var10 + offsetX, var11 + offsetY, var12, var13);
-                        func_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var4);
+                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var4);
                         SetRect_0204408c(&var4.unknown1_0_, var10, var11, var12, var13);
                     }
                     var8->unknown_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
@@ -145,7 +142,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                     if ((*(unsigned char*)(window + Enum_020439b0_6586)) != 0 && (*(unsigned char*)(window + Enum_020439b0_707)) != 0) {
                         SetRect_0204408c(&var5.unknown1_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).x_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_,
                             (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).width_4_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).height_6_);
-                        func_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var5);
+                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var5);
                     }
                 }
             }

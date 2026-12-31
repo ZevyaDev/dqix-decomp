@@ -9,7 +9,7 @@ extern "C" void FinishProgramExit_0200f368();
 
 struct Struct_020015e8 {
     unsigned char unknown_0_[0x6c];
-    int unknown_6c_;
+    int uniqueID_6c_;
 };
 
 struct Struct_02111304_2 {
@@ -18,7 +18,7 @@ struct Struct_02111304_2 {
 };
 
 struct Struct_020f2e60 {
-    void (*unknown_0_)();
+    void (*finalExitHook_0_)();
     int unknown_4_;
     int exitHandlerCount_8_;
     int unknown_c_;
@@ -32,34 +32,34 @@ extern int gRuntimeLockOwners_020f2f70;
 extern int gRuntimeLockDepths_020f2f94;
 extern Struct_020f2e60 gExitState_020f2e60;
 
-// USA: func_020015e8
-extern "C" ARM void func_020015e8() {
+// USA: RunExitHandlersAndFinishProgramExit_020015e8
+extern "C" ARM void RunExitHandlersAndFinishProgramExit_020015e8() {
     if (TryLockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8) == 0) {
-        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->unknown_6c_;
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->uniqueID_6c_;
         gRuntimeLockDepths_020f2f94 = 1;
-    } else if (gRuntimeLockOwners_020f2f70 == gContextScheduler_02111304.pActiveContext_4_->unknown_6c_) {
+    } else if (gRuntimeLockOwners_020f2f70 == gContextScheduler_02111304.pActiveContext_4_->uniqueID_6c_) {
         gRuntimeLockDepths_020f2f94++;
     } else {
         LockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8);
-        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->unknown_6c_;
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->uniqueID_6c_;
         gRuntimeLockDepths_020f2f94 = 1;
     }
 
-    Struct_020f2e60* const var0 = &gExitState_020f2e60;
-    if (var0->exitHandlerCount_8_ > 0) {
-        void (**const var1)() = gExitHandlers_020f2e70;
+    Struct_020f2e60* const exitState = &gExitState_020f2e60;
+    if (exitState->exitHandlerCount_8_ > 0) {
+        void (**const exitHandlers)() = gExitHandlers_020f2e70;
         do {
-            var1[--var0->exitHandlerCount_8_]();
-        } while (var0->exitHandlerCount_8_ > 0);
+            exitHandlers[--exitState->exitHandlerCount_8_]();
+        } while (exitState->exitHandlerCount_8_ > 0);
     }
 
     if (--gRuntimeLockDepths_020f2f94 == 0) {
         UnlockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8);
     }
 
-    if (gExitState_020f2e60.unknown_0_ != 0) {
-        gExitState_020f2e60.unknown_0_();
-        gExitState_020f2e60.unknown_0_ = 0;
+    if (gExitState_020f2e60.finalExitHook_0_ != 0) {
+        gExitState_020f2e60.finalExitHook_0_();
+        gExitState_020f2e60.finalExitHook_0_ = 0;
     }
 
     FlushStream_02001878(0);

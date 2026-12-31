@@ -4,9 +4,6 @@
 #else
 #define IS_JPN 0
 #endif
-#if defined(jpn)
-#define func_02052bfc func_02053fd8
-#endif
 
 int fix32abs(int x);
 extern "C" void UpdateNoTextureTimer_0205416c(void* partyMember);
@@ -15,7 +12,7 @@ extern "C" {
     void _ZN8Object3D14AdvanceEffectsEv(void* arg0);
     void UpdateGesture_02053634(void* gameObject);
     void UpdateCombatant_020489e8(void* combatant);
-    void func_02052bfc(void* arg0);
+    void UpdateHidingFromMonsters_02052bfc(void* partyMember);
 }
 
 struct Struct_02037d88_11 {
@@ -35,7 +32,7 @@ extern "C" ARM void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* pa
         UpdateGesture_02053634(partyMember);
     } else {
         UpdateCombatant_020489e8(partyMember);
-        func_02052bfc(partyMember);
+        UpdateHidingFromMonsters_02052bfc(partyMember);
     }
 
     if (partyMember->targetHeightOffset_1b4_ > 0 || partyMember->heightOffset_1b8_ > 0) {

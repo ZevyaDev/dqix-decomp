@@ -96,7 +96,7 @@ struct Struct_0203e624 {
     unsigned short colorCapacity_4_;
     unsigned short colorCount_6_;
     unsigned short searchSpan_8_;
-    unsigned short unknown_a_;
+    unsigned short colorMask_a_;
 };
 
 extern "C" Struct_0203e8f8_2* GetNPCSpriteSlotOfSprite_0203f008(Struct_0203f008* sprite);
@@ -109,7 +109,7 @@ extern "C" Vector3i GetNPCRotation_020407c4(Struct_0203e8f8* outRotation);
 extern "C" void ResetGeometryEngine_020c52e8(void);
 extern "C" void ResetMatrixStacks_020c5414(void);
 extern "C" void DrawPartyMember_ov017_0218eafc(GameResources* gameResources, int memberIndex);
-extern "C" int func_0203e7b4(Struct_0203e624* arg0, void* arg1, unsigned char* arg2, void* arg3, unsigned int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" int ConvertImageToPalettedBitmap_0203e7b4(Struct_0203e624* palette, void* paletteColors, unsigned char* bitmap, void* sourcePixels, unsigned int colorCapacity, int width, int height, int sourceStride, int sourceHeight);
 extern "C" unsigned int FindNPCSpriteDataAnimation_02040184(void* spriteData, const char* animationName);
 extern "C" unsigned int func_020d8524(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
@@ -266,7 +266,7 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
     {
         void* paletteColors = allocator->Allocate(slot->paletteColorCount_1c_ * 2);
         unsigned char* bitmap = (unsigned char*)allocator->Allocate(0x3c00);
-        if (paletteColors != 0 && bitmap != 0 && func_0203e7b4(&palette, paletteColors, bitmap, (void*)0x06870000, slot->paletteColorCount_1c_, 0xc0, 0x50, 0x100, 0x80))
+        if (paletteColors != 0 && bitmap != 0 && ConvertImageToPalettedBitmap_0203e7b4(&palette, paletteColors, bitmap, (void*)0x06870000, slot->paletteColorCount_1c_, 0xc0, 0x50, 0x100, 0x80))
         {
             const Struct_020e7990* view;
             unsigned int i;

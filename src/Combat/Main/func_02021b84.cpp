@@ -209,7 +209,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         ) = 0x2000;
 #if defined(jpn)
         MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
-        char* tileBuffer = messageWindow->unknown_2c_;
+        char* tileBuffer = messageWindow->pWorkBuffer_2c_;
         char* subOBJVRAM = (char*)0x06600000;
         VectorizedInvertedMemcpy(subOBJVRAM + 0x2bc0, tileBuffer, 0x540);
         func_02023218(subScreenDisplay, tileBuffer, 0, 0x540);

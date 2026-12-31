@@ -13,11 +13,11 @@ extern int gHTTPWorkerWakeBuffer_ov031_022918a0;
 extern ProcessorContext gHTTPWorkerContext_ov031_022918dc;
 extern "C" void func_ov031_0224185c(void);
 
-// USA: func_ov031_02240338
-extern "C" ARM int func_ov031_02240338(int arg0, int arg1) {
+// USA: StartHTTPWorker_ov031_02240338
+extern "C" ARM int StartHTTPWorker_ov031_02240338(int contextPriority, int stack) {
 	if (func_020c75a4()) {
 		InitValueQueue_020c7de4(&gHTTPWorkerWakeQueue_ov031_022918bc, (int)&gHTTPWorkerWakeBuffer_ov031_022918a0, 1);
-		PopulateContext(&gHTTPWorkerContext_ov031_022918dc, (unsigned int)func_ov031_0224185c, 0, arg1 + 0x2000, 0x2000, arg0);
+		PopulateContext(&gHTTPWorkerContext_ov031_022918dc, (unsigned int)func_ov031_0224185c, 0, stack + 0x2000, 0x2000, contextPriority);
 		MarkContextReadyAndSwitch(&gHTTPWorkerContext_ov031_022918dc);
 		return 1;
 	}

@@ -14,7 +14,7 @@ struct Struct_ov017_021a2fa0 {
 struct Struct_ov017_021a2fa0_2 {
     unsigned short currentZoneID_0_;
     char unknown_2_[6];
-    int pMapRecord_8_;
+    int pMapListEntry_8_;
 #if defined(jpn)
     char unknown_c_[0x26a4 - 0xc];
 #else
@@ -49,7 +49,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     GameState* gameState = GameState::GetInstance();
     Struct_ov017_021a2fa0_2* zone = GetZone3D_02012fe4();
     UnloadFieldObjects_ov017_021a316c(gameResources);
-    LoadZoneNPCs_ov017_021a2c14(gameResources, zone->pMapRecord_8_, zone->unknown_c_);
+    LoadZoneNPCs_ov017_021a2c14(gameResources, zone->pMapListEntry_8_, zone->unknown_c_);
     LoadShip_020a6728(gameResources, zone->currentZoneID_0_);
     LoadStarflight_020aca88(gameResources, zone->currentZoneID_0_);
 

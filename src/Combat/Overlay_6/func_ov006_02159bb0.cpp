@@ -14,32 +14,32 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 
-// USA: func_ov006_02159bb0
-extern "C" ARM unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0) {
-    int var0 = 0;
-    int var1 = 0;
-    int var2 = 0;
-    int var3 = 0;
-    short var4 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
-    if (var4 >= 0) {
-        if (var4 == 0x41)
-            var0 = 1;
-        var1 = var4 == 0x42 ? 1 : 0;
-        var2 = var4 == 0x13 ? 1 : 0;
-        var3 = var4 == 0x26 ? 1 : 0;
+// USA: GetKrakPotRecipeListInput_ov006_02159bb0
+extern "C" ARM unsigned char GetKrakPotRecipeListInput_ov006_02159bb0(KrakPotMenu_ov006_02157a60* menu) {
+    int isConfirmTouched = 0;
+    int isBackTouched = 0;
+    int isSortPressed = 0;
+    int isRecipeTogglePressed = 0;
+    short touchedGroupId = FindTouchedLayoutGroup_ov023_021e29d0(menu->unknown_100_);
+    if (touchedGroupId >= 0) {
+        if (touchedGroupId == 0x41)
+            isConfirmTouched = 1;
+        isBackTouched = touchedGroupId == 0x42 ? 1 : 0;
+        isSortPressed = touchedGroupId == 0x13 ? 1 : 0;
+        isRecipeTogglePressed = touchedGroupId == 0x26 ? 1 : 0;
     } else {
         if (g_keyManager.TestKeysPressed(4))
-            var2 = 1;
+            isSortPressed = 1;
         if (g_keyManager.TestKeysPressed(0x300))
-            var3 = 1;
+            isRecipeTogglePressed = 1;
     }
-    if (var2)
+    if (isSortPressed)
         return 1;
-    if (var0)
+    if (isConfirmTouched)
         return 2;
-    if (var1)
+    if (isBackTouched)
         return 3;
-    if (var3)
+    if (isRecipeTogglePressed)
         return 4;
     return 0;
 }

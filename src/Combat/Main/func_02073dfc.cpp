@@ -14,24 +14,24 @@ struct Struct_02039df4 { char unknown_0_[0x6]; unsigned short unknown_6_; };
 extern "C" struct Struct_02073dfc func_02034104(GameObject* arg0);
 struct Vector3i;
 
-// USA: func_02073dfc
-extern "C" ARM int func_02073dfc(unsigned short* arg0, struct Position_02028460_3* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1;
-    for (int var2 = 0; var2 < 4; var2++) {
-        var1 = var0->GetPartyMemberByIndex(var2);
-        if (var1 == 0) continue;
-        int var3 = ((Object3D*)((struct Struct_02039df4*)var1))->GetField06();
-        struct Struct_02073dfc var4 = func_02034104(var1);
-        if (*(int*)((char*)var1 + Enum_02073dfc_348) != -1) {
-            var3 = *(int*)((char*)var1 + Enum_02073dfc_348);
-            if (var2 == 0 || (var1->obj3D_.unknown_0_ & 0x1000)) {
-                *(Vector3i*)((int*)&var4) = *(Vector3i const*)((int*)((char*)var1 + Enum_02073dfc_352));
+// USA: IsPartyMemberNearPosition_02073dfc
+extern "C" ARM int IsPartyMemberNearPosition_02073dfc(unsigned short* activeZone, struct Position_02028460_3* position) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member;
+    for (int i = 0; i < 4; i++) {
+        member = gameState->GetPartyMemberByIndex(i);
+        if (member == 0) continue;
+        int memberZoneId = ((Object3D*)((struct Struct_02039df4*)member))->GetField06();
+        struct Struct_02073dfc memberPosition = func_02034104(member);
+        if (*(int*)((char*)member + Enum_02073dfc_348) != -1) {
+            memberZoneId = *(int*)((char*)member + Enum_02073dfc_348);
+            if (i == 0 || (member->obj3D_.unknown_0_ & 0x1000)) {
+                *(Vector3i*)((int*)&memberPosition) = *(Vector3i const*)((int*)((char*)member + Enum_02073dfc_352));
             }
         }
-        if (*arg0 == var3) {
-            int var5 = Vector3fix_Distance((const Vector3fix*)arg1, (const Vector3fix*)((struct Position_02028460_3*)&var4));
-            if (var5 < 0x3800) {
+        if (*activeZone == memberZoneId) {
+            int distance = Vector3fix_Distance((const Vector3fix*)position, (const Vector3fix*)((struct Position_02028460_3*)&memberPosition));
+            if (distance < 0x3800) {
                 return 1;
             }
         }

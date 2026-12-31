@@ -12,7 +12,7 @@ enum { Enum_ov003_02161438_792 = 0x318 };
 #endif
 
 extern "C" void* GetPattyMemberByIndex_ov003_02160bd0(void* unused, int index);
-extern "C" void func_ov003_02167a5c(void* arg0, int arg1, int arg2);
+extern "C" void ShowMemberInfoPanelPage_ov003_02167a5c(void* memberInfoPanel, int page, int memberIndex);
 
 // USA: ShowPattyMenuMemberInfo_ov003_02161438
 extern "C" ARM void ShowPattyMenuMemberInfo_ov003_02161438(void* pattyMenu) {
@@ -26,5 +26,5 @@ extern "C" ARM void ShowPattyMenuMemberInfo_ov003_02161438(void* pattyMenu) {
         signed char pattyMemberIdByte = *(signed char*)pattyMember;
         pattyMemberId = (pattyMemberIdByte << 26) >> 26;
     }
-    func_ov003_02167a5c(*(void**)((char*)pattyMenu + Enum_ov003_02161438_792), 6, pattyMemberId);
+    ShowMemberInfoPanelPage_ov003_02167a5c(*(void**)((char*)pattyMenu + Enum_ov003_02161438_792), 6, pattyMemberId);
 }

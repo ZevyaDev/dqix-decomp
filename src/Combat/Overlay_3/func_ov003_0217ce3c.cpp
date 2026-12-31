@@ -13,7 +13,7 @@ enum { Enum_ov003_0217ce3c_24 = 0x18 };
 
 
 struct Struct_ov003_0217ce3c;
-extern "C" void func_ov003_0217dc94(Struct_ov003_0217ce3c* arg0);
+extern "C" void UpdateRoomSelectMenuFontLoad_ov003_0217dc94(Struct_ov003_0217ce3c* roomSelectMenu);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 
 struct Struct_ov003_0217fbc8 { unsigned int unknown_0_[10]; };
@@ -36,7 +36,7 @@ struct Struct_ov003_0217ce3c_3 {
 // USA: func_ov003_0217ce3c
 extern "C" ARM int func_ov003_0217ce3c(struct Struct_ov003_0217ce3c_3* arg0) {
     GameState* var0 = GameState::GetInstance();
-    func_ov003_0217dc94((struct Struct_ov003_0217ce3c*)arg0);
+    UpdateRoomSelectMenuFontLoad_ov003_0217dc94((struct Struct_ov003_0217ce3c*)arg0);
     if (arg0->unknown_8_ & 1) return 1;
 
     unsigned int var1 = var0->GetTickCount();

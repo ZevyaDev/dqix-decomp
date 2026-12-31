@@ -25,15 +25,15 @@ struct Struct_020ef9d0 { signed char nextMotion_0_; char unknown_1_[12]; };
 extern Struct_020ef9d0 gNextMotionTable_020ef9d0[];
 extern "C" void UpdateGameObjectTurn_02033710(Struct_020332ac_2*);
 extern "C" void MoveGameObjectTowardStepTarget_02033e38(void*);
-extern "C" void func_0203348c(Struct_020332ac*);
+extern "C" void UpdateGameObjectMovement_0203348c(Struct_020332ac*);
 extern "C" void ApplyMotion_02033ce8(Struct_020332ac*);
-extern "C" void func_020339c8(Struct_020332ac*);
+extern "C" void UpdateGameObjectNodeIndex_020339c8(Struct_020332ac*);
 
 // USA: UpdateGameObject_020332ac
 extern "C" ARM void UpdateGameObject_020332ac(Struct_020332ac* object) {
     if (!object->isMovementPaused_e0_2_) {
         UpdateGameObjectTurn_02033710((Struct_020332ac_2*)object);
-        func_0203348c(object);
+        UpdateGameObjectMovement_0203348c(object);
         if (object->hasMoveTarget_e0_4_) {
             object->hasMoveTarget_e0_4_ = 0;
             if (object->isSnappingToMoveTarget_e0_5_) {
@@ -79,6 +79,6 @@ extern "C" ARM void UpdateGameObject_020332ac(Struct_020332ac* object) {
         if (cooldown < 0) cooldown = 0;
         object->battleCooldown_c3_ = cooldown;
     }
-    func_020339c8(object);
+    UpdateGameObjectNodeIndex_020339c8(object);
     object->AdvanceEffects();
 }

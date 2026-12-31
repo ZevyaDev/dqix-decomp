@@ -12,7 +12,7 @@ extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void ShowVocationSpells_ov004_02161514(void*);
 extern "C" void ShowSkillSetAbilities_ov004_02161c18(void*);
 extern "C" void ShowSkillSetTraits_ov004_02162108(void*);
-extern "C" void func_ov004_0215ef9c(int);
+extern "C" void MoveToPreviousSkillSetPage_ov004_0215ef9c(int);
 
 struct MenuWindow_ov004_0215fdfc;
 extern "C" void RedrawMenuWindow_ov023_021f809c(struct MenuWindow_ov004_0215fdfc*, void*);
@@ -47,11 +47,11 @@ extern "C" ARM int func_ov004_021613f8(void* arg0) {
         ShowVocationSpells_ov004_02161514(arg0);
         break;
     case 2:
-        func_ov004_0215ef9c(1);
+        MoveToPreviousSkillSetPage_ov004_0215ef9c(1);
         ShowSkillSetAbilities_ov004_02161c18(arg0);
         break;
     case 3:
-        func_ov004_0215ef9c(0);
+        MoveToPreviousSkillSetPage_ov004_0215ef9c(0);
         ShowSkillSetTraits_ov004_02162108(arg0);
         break;
     }

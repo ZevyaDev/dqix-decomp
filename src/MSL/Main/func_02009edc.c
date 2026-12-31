@@ -11,105 +11,105 @@ typedef struct Struct_020026b4 {
     } unknown_4_;
 } Struct_020026b4;
 
-// USA: func_02009edc
-ARM void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2) {
-    int var0, var1;
-    unsigned char *var2, *var3, *var4;
-    const unsigned char *var5, *var6, *var7;
+// USA: SubtractDecimals_02009edc
+ARM void SubtractDecimals_02009edc(Struct_020026b4* differenceDecimal, const Struct_020026b4* minuendDecimal, const Struct_020026b4* subtrahendDecimal) {
+    int alignedDigitCount, exponentDifference;
+    unsigned char *differenceDigits, *differenceCursor, *differenceEnd;
+    const unsigned char *subtrahendDigits, *subtrahendCursor, *firstDroppedDigit;
 
-    *arg0 = *arg1;
+    *differenceDecimal = *minuendDecimal;
 
-    if (arg2->unknown_4_.unknown_1_[0] == 0)
+    if (subtrahendDecimal->unknown_4_.unknown_1_[0] == 0)
         return;
 
-    var0 = arg0->unknown_4_.unknown_0_;
-    if (var0 < arg2->unknown_4_.unknown_0_)
-        var0 = arg2->unknown_4_.unknown_0_;
+    alignedDigitCount = differenceDecimal->unknown_4_.unknown_0_;
+    if (alignedDigitCount < subtrahendDecimal->unknown_4_.unknown_0_)
+        alignedDigitCount = subtrahendDecimal->unknown_4_.unknown_0_;
 
-    var1 = arg0->exponent_2_ - arg2->exponent_2_;
-    var0 += var1;
+    exponentDifference = differenceDecimal->exponent_2_ - subtrahendDecimal->exponent_2_;
+    alignedDigitCount += exponentDifference;
 
-    if (var0 > 32)
-        var0 = 32;
+    if (alignedDigitCount > 32)
+        alignedDigitCount = 32;
 
-    while (arg0->unknown_4_.unknown_0_ < var0)
-        arg0->unknown_4_.unknown_1_[arg0->unknown_4_.unknown_0_++] = 0;
+    while (differenceDecimal->unknown_4_.unknown_0_ < alignedDigitCount)
+        differenceDecimal->unknown_4_.unknown_1_[differenceDecimal->unknown_4_.unknown_0_++] = 0;
 
-    var2 = arg0->unknown_4_.unknown_1_;
-    var3 = var2 + var0;
+    differenceDigits = differenceDecimal->unknown_4_.unknown_1_;
+    differenceCursor = differenceDigits + alignedDigitCount;
 
-    if (arg2->unknown_4_.unknown_0_ + var1 < var0)
-        var3 = var2 + (arg2->unknown_4_.unknown_0_ + var1);
+    if (subtrahendDecimal->unknown_4_.unknown_0_ + exponentDifference < alignedDigitCount)
+        differenceCursor = differenceDigits + (subtrahendDecimal->unknown_4_.unknown_0_ + exponentDifference);
 
-    var5 = arg2->unknown_4_.unknown_1_;
-    var6 = var5 + (var3 - var2 - var1);
-    var7 = var6;
+    subtrahendDigits = subtrahendDecimal->unknown_4_.unknown_1_;
+    subtrahendCursor = subtrahendDigits + (differenceCursor - differenceDigits - exponentDifference);
+    firstDroppedDigit = subtrahendCursor;
 
-    while (var3 > var2 && var6 > var5) {
-        --var3;
-        --var6;
-        if (*var3 < *var6) {
-            unsigned char* var8 = var3 - 1;
-            while (*var8 == 0)
-                --var8;
-            while (var8 != var3) {
-                --*var8;
-                ++var8;
-                *var8 += 10;
+    while (differenceCursor > differenceDigits && subtrahendCursor > subtrahendDigits) {
+        --differenceCursor;
+        --subtrahendCursor;
+        if (*differenceCursor < *subtrahendCursor) {
+            unsigned char* borrowCursor = differenceCursor - 1;
+            while (*borrowCursor == 0)
+                --borrowCursor;
+            while (borrowCursor != differenceCursor) {
+                --*borrowCursor;
+                ++borrowCursor;
+                *borrowCursor += 10;
             }
         }
-        *var3 -= *var6;
+        *differenceCursor -= *subtrahendCursor;
     }
 
-    if (var7 - var5 < arg2->unknown_4_.unknown_0_) {
-        int var9 = 0;
-        if (*var7 < 5)
-            var9 = 1;
-        else if (*var7 == 5) {
-            const unsigned char* var10 = arg2->unknown_4_.unknown_1_ + arg2->unknown_4_.unknown_0_;
+    if (firstDroppedDigit - subtrahendDigits < subtrahendDecimal->unknown_4_.unknown_0_) {
+        int isExtraOneSubtracted = 0;
+        if (*firstDroppedDigit < 5)
+            isExtraOneSubtracted = 1;
+        else if (*firstDroppedDigit == 5) {
+            const unsigned char* subtrahendEnd = subtrahendDecimal->unknown_4_.unknown_1_ + subtrahendDecimal->unknown_4_.unknown_0_;
 
-            for (var6 = var7 + 1; var6 < var10; ++var6)
-                if (*var6 != 0)
+            for (subtrahendCursor = firstDroppedDigit + 1; subtrahendCursor < subtrahendEnd; ++subtrahendCursor)
+                if (*subtrahendCursor != 0)
                     goto done;
 
-            var3 = var2 + (var7 - var5) + var1 - 1;
+            differenceCursor = differenceDigits + (firstDroppedDigit - subtrahendDigits) + exponentDifference - 1;
 
-            if (*var3 & 1)
-                var9 = 1;
+            if (*differenceCursor & 1)
+                isExtraOneSubtracted = 1;
         }
-        if (var9) {
-            if (*var3 < 1) {
-                unsigned char* var11 = var3 - 1;
-                while (*var11 == 0)
-                    --var11;
-                while (var11 != var3) {
-                    --*var11;
-                    ++var11;
-                    *var11 += 10;
+        if (isExtraOneSubtracted) {
+            if (*differenceCursor < 1) {
+                unsigned char* extraBorrowCursor = differenceCursor - 1;
+                while (*extraBorrowCursor == 0)
+                    --extraBorrowCursor;
+                while (extraBorrowCursor != differenceCursor) {
+                    --*extraBorrowCursor;
+                    ++extraBorrowCursor;
+                    *extraBorrowCursor += 10;
                 }
             }
-            *var3 -= 1;
+            *differenceCursor -= 1;
         }
     }
 
 done:
-    for (var3 = var2; *var3 == 0; ++var3) {
+    for (differenceCursor = differenceDigits; *differenceCursor == 0; ++differenceCursor) {
     }
 
-    if (var3 > var2) {
-        unsigned char var12 = (unsigned char)(var3 - var2);
-        arg0->exponent_2_ -= var12;
-        var4 = var2 + arg0->unknown_4_.unknown_0_;
-        for (; var3 < var4; ++var3, ++var2)
-            *var2 = *var3;
-        arg0->unknown_4_.unknown_0_ -= var12;
+    if (differenceCursor > differenceDigits) {
+        unsigned char leadingZeroCount = (unsigned char)(differenceCursor - differenceDigits);
+        differenceDecimal->exponent_2_ -= leadingZeroCount;
+        differenceEnd = differenceDigits + differenceDecimal->unknown_4_.unknown_0_;
+        for (; differenceCursor < differenceEnd; ++differenceCursor, ++differenceDigits)
+            *differenceDigits = *differenceCursor;
+        differenceDecimal->unknown_4_.unknown_0_ -= leadingZeroCount;
     }
 
-    var2 = arg0->unknown_4_.unknown_1_;
-    for (var3 = var2 + arg0->unknown_4_.unknown_0_; var3 > var2;) {
-        --var3;
-        if (*var3 != 0)
+    differenceDigits = differenceDecimal->unknown_4_.unknown_1_;
+    for (differenceCursor = differenceDigits + differenceDecimal->unknown_4_.unknown_0_; differenceCursor > differenceDigits;) {
+        --differenceCursor;
+        if (*differenceCursor != 0)
             break;
     }
-    arg0->unknown_4_.unknown_0_ = (unsigned char)(var3 - var2 + 1);
+    differenceDecimal->unknown_4_.unknown_0_ = (unsigned char)(differenceCursor - differenceDigits + 1);
 }

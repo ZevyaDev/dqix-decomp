@@ -110,7 +110,7 @@ extern "C" int HasBannedWord_ov012_02184d80(void* arg0, const char* arg1);
 extern "C" void SetTextWindowVisible_0205def8(void* windowManager, int isVisible, int windowId);
 extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02189314* arg0);
 extern "C" Struct_ov012_02189314_3* GetMessageWindow_020421a0();
-extern "C" void StartMessage_0204500c(Struct_ov012_02189314_3* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov012_02189314_3* window, const char* text, int isDrawnOnBG);
 
 extern "C" const char data_ov012_0218bfc1[];
 extern "C" char gSoundEffectManager_02108760[];

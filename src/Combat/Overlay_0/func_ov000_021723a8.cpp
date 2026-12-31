@@ -37,7 +37,7 @@ extern "C" void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText);
 struct Struct_ov000_021723a8;
 extern "C" void RefreshPartyMemberPanelOrder_ov000_0217228c(struct Struct_ov000_021723a8* battleUI);
 extern "C" void func_ov000_0216ff28(void* arg0);
-extern "C" void func_ov000_0217feb0(struct Struct_ov000_021723a8* arg0, unsigned char arg1, int arg2);
+extern "C" void SetPartyMemberPanelInParty_ov000_0217feb0(struct Struct_ov000_021723a8* battleUI, unsigned char isInParty, int memberIndex);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(struct Struct_ov000_021723a8* battleUI);
 
 struct Struct_ov000_021723a8_2 {
@@ -257,8 +257,8 @@ extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* ba
         panel->pStringList_4_ = battleUI->stringList_b8_;
         panel->pItemTable_0_ = battleUI->itemTable_d0_;
     }
-    func_ov000_0217feb0(battleUI, 0, -1);
-    func_ov000_0217feb0(battleUI, 1, GetProtagonistObjectIndex_020100a8(gameState));
+    SetPartyMemberPanelInParty_ov000_0217feb0(battleUI, 0, -1);
+    SetPartyMemberPanelInParty_ov000_0217feb0(battleUI, 1, GetProtagonistObjectIndex_020100a8(gameState));
     PositionPartyMemberPanels_ov000_02174b14(battleUI);
     battleUI->pSlidePositions_1d7c_ = 0;
     battleUI->isBattleUnwinnable_1d78_ = 0;

@@ -15,19 +15,19 @@ struct Struct_0204c030_3 {
 
 struct Struct_0204c030_4 {
     int unknown_0_;
-    int unknown_4_;
-    short unknown_8_;
+    int scaleShift_4_;
+    short boundsMinX_8_;
     short unknown_a_;
-    short unknown_c_;
+    short boundsMinZ_c_;
     char unknown_e_[0x18 - 0x0e];
-    short unknown_18_;
+    short cellSize_18_;
     unsigned int columnCount_1c_;
     unsigned int rowCount_20_;
 };
 
 struct Struct_0204c030_5 {
     union {
-        Vector3s unknown_0_[4];
+        Vector3s verticesAndNormal_0_[4];
         short coordinates_0_[12];
     };
     unsigned char minXIndex_18_0_ : 4;
@@ -36,8 +36,8 @@ struct Struct_0204c030_5 {
     unsigned char maxXIndex_19_4_ : 4;
     unsigned char maxYIndex_1a_0_ : 4;
     unsigned char maxZIndex_1a_4_ : 4;
-    unsigned char unknown_1b_0_ : 1;
-    unsigned char unknown_1b_1_ : 7;
+    unsigned char isVisited_1b_0_ : 1;
+    unsigned char triangleAttributeIndex_1b_1_ : 7;
 
     short inline_0204c030_7() const { return coordinates_0_[minXIndex_18_0_]; }
     short inline_0204c030_8() const { return coordinates_0_[minYIndex_18_4_]; }
@@ -56,16 +56,16 @@ struct Struct_0204c030_5 {
 };
 
 struct Struct_0204c030 {
-    Struct_0204c030_4* unknown_0_;
-    Struct_0204c030_5* unknown_4_;
-    unsigned char* unknown_8_;
-    unsigned short* unknown_c_;
+    Struct_0204c030_4* pHeader_0_;
+    Struct_0204c030_5* pTriangles_4_;
+    unsigned char* pCellTriangleCounts_8_;
+    unsigned short* pCellFirstIndices_c_;
     unsigned short* pTriangleIndices_10_;
     int unknown_14_;
-    Struct_0204c030_3 unknown_18_;
-    Vector3i unknown_30_;
-    Vector3i unknown_3c_;
-    unsigned int unknown_48_;
+    Struct_0204c030_3 bounds_18_;
+    Vector3i origin_30_;
+    Vector3i rotation_3c_;
+    unsigned int cellCount_48_;
 };
 
 struct Struct_0204c030_2 {
@@ -73,105 +73,105 @@ struct Struct_0204c030_2 {
     int triangleCount_900_;
     int scale_904_;
     Vector3i origin_908_;
-    Vector3i unknown_914_;
-    unsigned char unknown_920_[96];
+    Vector3i rotation_914_;
+    unsigned char triangleAttributeIndices_920_[96];
 };
 
 extern "C" bool AreBoundingBoxesOverlapping_0203109c(const Struct_0204c030_3* box, const Struct_0204c030_3* otherBox);
 
-// USA: func_0204c030
-extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1, Struct_0204c030_3 arg2) {
+// USA: CollectCollisionTrianglesInBox_0204c030
+extern "C" ARM int CollectCollisionTrianglesInBox_0204c030(Struct_0204c030* collision, Struct_0204c030_2* packedTriangles, Struct_0204c030_3 searchBox) {
     static int sLastTotal;
-    Struct_0204c030_5* var0[192];
-    Vector3fix_Subtract((Vector3i*)&arg2.minCorner_c_, &arg0->unknown_30_, (Vector3i*)&arg2.minCorner_c_);
-    Vector3fix_Subtract((Vector3i*)&arg2.maxCorner_0_, &arg0->unknown_30_, (Vector3i*)&arg2.maxCorner_0_);
-    if (!AreBoundingBoxesOverlapping_0203109c(&arg2, &arg0->unknown_18_)) return 0;
-    arg2.minCorner_c_.x_0_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.minCorner_c_.y_4_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.minCorner_c_.z_8_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.x_0_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.y_4_ >>= arg0->unknown_0_->unknown_4_;
-    arg2.maxCorner_0_.z_8_ >>= arg0->unknown_0_->unknown_4_;
-    int var1[7] = {0, 1, 2, 3, 4, 5, 6};
-    int var2 = 0;
-    int var3 = (arg2.maxCorner_0_.x_0_ + arg2.minCorner_c_.x_0_) / 2;
-    int var4 = (arg2.maxCorner_0_.z_8_ + arg2.minCorner_c_.z_8_) / 2;
-    if (arg0->unknown_48_ <= 7) {
-        var2 = arg0->unknown_48_;
+    Struct_0204c030_5* visitedTriangles[192];
+    Vector3fix_Subtract((Vector3i*)&searchBox.minCorner_c_, &collision->origin_30_, (Vector3i*)&searchBox.minCorner_c_);
+    Vector3fix_Subtract((Vector3i*)&searchBox.maxCorner_0_, &collision->origin_30_, (Vector3i*)&searchBox.maxCorner_0_);
+    if (!AreBoundingBoxesOverlapping_0203109c(&searchBox, &collision->bounds_18_)) return 0;
+    searchBox.minCorner_c_.x_0_ >>= collision->pHeader_0_->scaleShift_4_;
+    searchBox.minCorner_c_.y_4_ >>= collision->pHeader_0_->scaleShift_4_;
+    searchBox.minCorner_c_.z_8_ >>= collision->pHeader_0_->scaleShift_4_;
+    searchBox.maxCorner_0_.x_0_ >>= collision->pHeader_0_->scaleShift_4_;
+    searchBox.maxCorner_0_.y_4_ >>= collision->pHeader_0_->scaleShift_4_;
+    searchBox.maxCorner_0_.z_8_ >>= collision->pHeader_0_->scaleShift_4_;
+    int searchedCells[7] = {0, 1, 2, 3, 4, 5, 6};
+    int searchedCellCount = 0;
+    int centerX = (searchBox.maxCorner_0_.x_0_ + searchBox.minCorner_c_.x_0_) / 2;
+    int centerZ = (searchBox.maxCorner_0_.z_8_ + searchBox.minCorner_c_.z_8_) / 2;
+    if (collision->cellCount_48_ <= 7) {
+        searchedCellCount = collision->cellCount_48_;
     } else {
-        int var5 = (int)((float)fix32_Divide(var4 - arg0->unknown_0_->unknown_c_, arg0->unknown_0_->unknown_18_) / 4096.0f);
-        if (var5 >= 0 && var5 < arg0->unknown_0_->rowCount_20_) {
-            bool var6 = false;
-            if (var5 % 2 == 0) {
-                int var7 = (int)((float)fix32_Divide(var3 - arg0->unknown_0_->unknown_8_, arg0->unknown_0_->unknown_18_) / 4096.0f);
-                if (var7 >= 0 && var7 < arg0->unknown_0_->columnCount_1c_) var6 = true;
-                if (var6) {
-                    int var8 = var5 * arg0->unknown_0_->columnCount_1c_ + var7 + var5 / 2;
-                    unsigned int var9 = arg0->unknown_0_->columnCount_1c_;
-                    var1[var2++] = var8;
-                    if (var5 > 0) {
-                        var1[var2++] = var8 - arg0->unknown_0_->columnCount_1c_;
-                        var1[var2++] = var8 - arg0->unknown_0_->columnCount_1c_ - 1;
+        int row = (int)((float)fix32_Divide(centerZ - collision->pHeader_0_->boundsMinZ_c_, collision->pHeader_0_->cellSize_18_) / 4096.0f);
+        if (row >= 0 && row < collision->pHeader_0_->rowCount_20_) {
+            bool isInGrid = false;
+            if (row % 2 == 0) {
+                int column = (int)((float)fix32_Divide(centerX - collision->pHeader_0_->boundsMinX_8_, collision->pHeader_0_->cellSize_18_) / 4096.0f);
+                if (column >= 0 && column < collision->pHeader_0_->columnCount_1c_) isInGrid = true;
+                if (isInGrid) {
+                    int cellIndex = row * collision->pHeader_0_->columnCount_1c_ + column + row / 2;
+                    unsigned int columnCount = collision->pHeader_0_->columnCount_1c_;
+                    searchedCells[searchedCellCount++] = cellIndex;
+                    if (row > 0) {
+                        searchedCells[searchedCellCount++] = cellIndex - collision->pHeader_0_->columnCount_1c_;
+                        searchedCells[searchedCellCount++] = cellIndex - collision->pHeader_0_->columnCount_1c_ - 1;
                     }
-                    if (var5 < arg0->unknown_0_->rowCount_20_ - 1) {
-                        var1[var2++] = var8 + arg0->unknown_0_->columnCount_1c_;
-                        var1[var2++] = var8 + arg0->unknown_0_->columnCount_1c_ + 1;
+                    if (row < collision->pHeader_0_->rowCount_20_ - 1) {
+                        searchedCells[searchedCellCount++] = cellIndex + collision->pHeader_0_->columnCount_1c_;
+                        searchedCells[searchedCellCount++] = cellIndex + collision->pHeader_0_->columnCount_1c_ + 1;
                     }
-                    if (var7 > 0) var1[var2++] = var8 - 1;
-                    if (var7 < var9 - 1) var1[var2++] = var8 + 1;
+                    if (column > 0) searchedCells[searchedCellCount++] = cellIndex - 1;
+                    if (column < columnCount - 1) searchedCells[searchedCellCount++] = cellIndex + 1;
                 }
             } else {
-                int var10 = (int)((float)fix32_Divide(var3 - arg0->unknown_0_->unknown_8_ + arg0->unknown_0_->unknown_18_ / 2, arg0->unknown_0_->unknown_18_) / 4096.0f);
-                if (var10 >= 0 && var10 < arg0->unknown_0_->columnCount_1c_ + 1) var6 = true;
-                if (var6) {
-                    int var11 = var5 * arg0->unknown_0_->columnCount_1c_ + var10 + var5 / 2;
-                    unsigned int var12 = arg0->unknown_0_->columnCount_1c_;
-                    var1[var2++] = var11;
-                    if (var5 > 0) {
-                        if (var10 > 0) var1[var2++] = var11 - var12 - 1;
-                        if (var10 < var12) var1[var2++] = var11 - var12;
+                int shiftedColumn = (int)((float)fix32_Divide(centerX - collision->pHeader_0_->boundsMinX_8_ + collision->pHeader_0_->cellSize_18_ / 2, collision->pHeader_0_->cellSize_18_) / 4096.0f);
+                if (shiftedColumn >= 0 && shiftedColumn < collision->pHeader_0_->columnCount_1c_ + 1) isInGrid = true;
+                if (isInGrid) {
+                    int shiftedCellIndex = row * collision->pHeader_0_->columnCount_1c_ + shiftedColumn + row / 2;
+                    unsigned int evenRowColumnCount = collision->pHeader_0_->columnCount_1c_;
+                    searchedCells[searchedCellCount++] = shiftedCellIndex;
+                    if (row > 0) {
+                        if (shiftedColumn > 0) searchedCells[searchedCellCount++] = shiftedCellIndex - evenRowColumnCount - 1;
+                        if (shiftedColumn < evenRowColumnCount) searchedCells[searchedCellCount++] = shiftedCellIndex - evenRowColumnCount;
                     }
-                    if (var5 < arg0->unknown_0_->rowCount_20_ - 1) {
-                        if (var10 > 0) var1[var2++] = var11 + var12;
-                        if (var10 < var12) var1[var2++] = var11 + var12 + 1;
+                    if (row < collision->pHeader_0_->rowCount_20_ - 1) {
+                        if (shiftedColumn > 0) searchedCells[searchedCellCount++] = shiftedCellIndex + evenRowColumnCount;
+                        if (shiftedColumn < evenRowColumnCount) searchedCells[searchedCellCount++] = shiftedCellIndex + evenRowColumnCount + 1;
                     }
-                    if (var10 > 0) var1[var2++] = var11 - 1;
-                    if (var10 < var12) var1[var2++] = var11 + 1;
+                    if (shiftedColumn > 0) searchedCells[searchedCellCount++] = shiftedCellIndex - 1;
+                    if (shiftedColumn < evenRowColumnCount) searchedCells[searchedCellCount++] = shiftedCellIndex + 1;
                 }
             }
         }
     }
-    int var13 = 0;
-    int var14 = 0;
-    for (int var15 = 0; var15 < var2; var15++) {
-        int var16 = var1[var15];
-        int var17 = arg0->unknown_8_[var16];
-        int var18 = arg0->unknown_c_[var16];
-        for (int var19 = 0; var19 < var17; var19++) {
-            Struct_0204c030_5* var20 = &arg0->unknown_4_[arg0->pTriangleIndices_10_[var18 + var19]];
-            if (!var20->unknown_1b_0_) {
-                var20->unknown_1b_0_ = 1;
-                var0[var13++] = var20;
-                if (var13 == 192) break;
-                Struct_0204c030_3 var21 = var20->inline_0204c030_6();
-                if (AreBoundingBoxesOverlapping_0203109c(&var21, &arg2)) {
-                    Vector3fix16Copy(&arg1->triangles_0_[var14][0], &var20->unknown_0_[0]);
-                    Vector3fix16Copy(&arg1->triangles_0_[var14][1], &var20->unknown_0_[1]);
-                    Vector3fix16Copy(&arg1->triangles_0_[var14][2], &var20->unknown_0_[2]);
-                    Vector3fix16Copy(&arg1->triangles_0_[var14][3], &var20->unknown_0_[3]);
-                    if (arg0->unknown_0_->unknown_0_ == 3) arg1->unknown_920_[var14] = var20->unknown_1b_1_;
-                    var14++;
-                    arg1->triangleCount_900_ = var14;
-                    if (var14 == 96) break;
+    int visitedCount = 0;
+    int triangleCount = 0;
+    for (int i = 0; i < searchedCellCount; i++) {
+        int searchedCell = searchedCells[i];
+        int cellTriangleCount = collision->pCellTriangleCounts_8_[searchedCell];
+        int cellFirstIndex = collision->pCellFirstIndices_c_[searchedCell];
+        for (int j = 0; j < cellTriangleCount; j++) {
+            Struct_0204c030_5* triangle = &collision->pTriangles_4_[collision->pTriangleIndices_10_[cellFirstIndex + j]];
+            if (!triangle->isVisited_1b_0_) {
+                triangle->isVisited_1b_0_ = 1;
+                visitedTriangles[visitedCount++] = triangle;
+                if (visitedCount == 192) break;
+                Struct_0204c030_3 triangleBox = triangle->inline_0204c030_6();
+                if (AreBoundingBoxesOverlapping_0203109c(&triangleBox, &searchBox)) {
+                    Vector3fix16Copy(&packedTriangles->triangles_0_[triangleCount][0], &triangle->verticesAndNormal_0_[0]);
+                    Vector3fix16Copy(&packedTriangles->triangles_0_[triangleCount][1], &triangle->verticesAndNormal_0_[1]);
+                    Vector3fix16Copy(&packedTriangles->triangles_0_[triangleCount][2], &triangle->verticesAndNormal_0_[2]);
+                    Vector3fix16Copy(&packedTriangles->triangles_0_[triangleCount][3], &triangle->verticesAndNormal_0_[3]);
+                    if (collision->pHeader_0_->unknown_0_ == 3) packedTriangles->triangleAttributeIndices_920_[triangleCount] = triangle->triangleAttributeIndex_1b_1_;
+                    triangleCount++;
+                    packedTriangles->triangleCount_900_ = triangleCount;
+                    if (triangleCount == 96) break;
                 }
             }
         }
-        if (var14 == 96) break;
+        if (triangleCount == 96) break;
     }
-    for (int var22 = 0; var22 < var13; var22++) var0[var22]->unknown_1b_0_ = 0;
-    if (sLastTotal != var14) sLastTotal = var14;
-    arg1->scale_904_ = 1 << arg0->unknown_0_->unknown_4_;
-    arg1->origin_908_ = arg0->unknown_30_;
-    arg1->unknown_914_ = arg0->unknown_3c_;
-    return var14;
+    for (int i = 0; i < visitedCount; i++) visitedTriangles[i]->isVisited_1b_0_ = 0;
+    if (sLastTotal != triangleCount) sLastTotal = triangleCount;
+    packedTriangles->scale_904_ = 1 << collision->pHeader_0_->scaleShift_4_;
+    packedTriangles->origin_908_ = collision->origin_30_;
+    packedTriangles->rotation_914_ = collision->rotation_3c_;
+    return triangleCount;
 }

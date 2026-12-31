@@ -66,7 +66,7 @@ extern "C" void LearnSpell_02083b60(unsigned char*, int);
 extern "C" void SetBoduraGrassVisible_020ae6e8(int isVisible);
 extern "C" void SetBadCaveLadderAvailable_020ae730(int isAvailable);
 extern "C" void SetHexagonPassageOpen_020ae7d4(int isOpen);
-extern "C" void func_020ae880(int arg0);
+extern "C" void SetTowerOfTradesBMDJEntryPair_020ae880(int isSecondPairShown);
 extern "C" void SendReturnZone_ov017_021d0d58();
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
@@ -96,9 +96,9 @@ struct Struct_02061c04_10 {
 };
 extern "C" void SendEventRequest_ov017_021cd6d8(Struct_02061c04_10 *eventRequest);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
-extern "C" void func_0202ea3c(unsigned char*);
+extern "C" void HoldCameraShake_0202ea3c(unsigned char*);
 struct Struct_0202ea20;
-extern "C" void func_0202ea20(Struct_0202ea20*);
+extern "C" void StopCameraShake_0202ea20(Struct_0202ea20*);
 extern "C" void *func_0208a9b4();
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void);
 struct Struct_02061c04_11;
@@ -870,7 +870,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             SetHexagonPassageOpen_020ae7d4(((unsigned char *)action)[4]);
         return 1;
     case 0xaa:
-        func_020ae880((unsigned char)action->unknown_2_);
+        SetTowerOfTradesBMDJEntryPair_020ae880((unsigned char)action->unknown_2_);
         return 1;
     case 0xab:
         return 1;
@@ -1040,9 +1040,9 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var133 = func_020100bc(var132);
         if (action->unknown_2_ != 0) {
             ShakeCamera_0202ea10((unsigned char*)var133, 0x333, 1);
-            func_0202ea3c((unsigned char*)var133);
+            HoldCameraShake_0202ea3c((unsigned char*)var133);
         } else {
-            func_0202ea20((Struct_0202ea20*)var133);
+            StopCameraShake_0202ea20((Struct_0202ea20*)var133);
         }
         return 1;
     }

@@ -8,7 +8,7 @@ struct Struct_ov000_0217feb0_2 {
 #else
     char unknown1_50_[0x87 - 0x50];
 #endif
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
     char unknown_88_[0x448 - 0x88];
 };
 
@@ -23,18 +23,18 @@ static inline struct Struct_ov000_0217feb0_2* inline_ov000_0217feb0(struct Struc
     return &arg0->panels_958_[arg0->unknown_6c_[arg1]];
 }
 
-// USA: func_ov000_0217feb0
-extern "C" ARM void func_ov000_0217feb0(struct Struct_ov000_0217feb0* arg0, unsigned char arg1, int arg2) {
-    if (arg2 < 0) {
-        for (int var0 = 0; var0 < 4; var0++) {
-            struct Struct_ov000_0217feb0_2* var1 = inline_ov000_0217feb0(arg0, var0);
-            var1->unknown_87_ = arg1;
+// USA: SetPartyMemberPanelInParty_ov000_0217feb0
+extern "C" ARM void SetPartyMemberPanelInParty_ov000_0217feb0(struct Struct_ov000_0217feb0* battleUI, unsigned char isInParty, int memberIndex) {
+    if (memberIndex < 0) {
+        for (int i = 0; i < 4; i++) {
+            struct Struct_ov000_0217feb0_2* panel = inline_ov000_0217feb0(battleUI, i);
+            panel->isInParty_87_ = isInParty;
         }
     } else {
-        for (int var2 = 0; var2 < 4; var2++) {
-            struct Struct_ov000_0217feb0_2* var3 = inline_ov000_0217feb0(arg0, var2);
-            if (arg2 == var3->memberIndex_4c_) {
-                var3->unknown_87_ = arg1;
+        for (int i = 0; i < 4; i++) {
+            struct Struct_ov000_0217feb0_2* panel = inline_ov000_0217feb0(battleUI, i);
+            if (memberIndex == panel->memberIndex_4c_) {
+                panel->isInParty_87_ = isInParty;
                 return;
             }
         }

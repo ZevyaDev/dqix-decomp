@@ -141,7 +141,7 @@ extern "C" int ScaleLeaderSpeedTowardPosition_ov017_0218daa8(void* gameResources
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_021a476c_9* gameResources, Struct_ov017_021a476c_6* candidate);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
-extern "C" unsigned int func_02039de8(unsigned char* arg0);
+extern "C" unsigned int IsPartyMemberLeaving_02039de8(unsigned char* partyMember);
 extern "C" Struct_ov017_021a476c_7* func_0205ec34(void);
 extern "C" int GetMemberVoiceOfVocationFlag_ov017_0218d4ec(void* gameResources, int memberIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
             if (GetFollowedObjectIndex_02039860(member) >= 0) {
                 continue;
             }
-            if (func_02039de8((unsigned char*)member)) {
+            if (IsPartyMemberLeaving_02039de8((unsigned char*)member)) {
                 continue;
             }
             if (!member->obj3D_0_.IsVisible()) {

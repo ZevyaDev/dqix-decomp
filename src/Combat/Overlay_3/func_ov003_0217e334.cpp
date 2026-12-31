@@ -12,18 +12,18 @@ extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 struct Struct_ov003_0217e300 {
     struct QueueNode_0204693c queueNode_0_;
     char unknown_4_[4];
-    int unknown_8_;
+    int state_8_;
     class SafeAllocator allocator_c_;
     int pBank_20_;
     unsigned char unknown_24_;
 };
 
-// USA: func_ov003_0217e334
-extern "C" ARM void func_ov003_0217e334(struct Struct_ov003_0217e300* arg0) {
-    ResetQueueNode_0204693c(&arg0->queueNode_0_);
-    arg0->queueNode_0_.type_0_ = 0x11;
-    arg0->unknown_8_ = 0;
-    arg0->allocator_c_.ResetAllocatorPointer();
-    arg0->pBank_20_ = 0;
-    arg0->unknown_24_ = 0xff;
+// USA: ResetBankTask_ov003_0217e334
+extern "C" ARM void ResetBankTask_ov003_0217e334(struct Struct_ov003_0217e300* task) {
+    ResetQueueNode_0204693c(&task->queueNode_0_);
+    task->queueNode_0_.type_0_ = 0x11;
+    task->state_8_ = 0;
+    task->allocator_c_.ResetAllocatorPointer();
+    task->pBank_20_ = 0;
+    task->unknown_24_ = 0xff;
 }

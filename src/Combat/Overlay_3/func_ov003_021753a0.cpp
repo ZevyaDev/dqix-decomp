@@ -30,33 +30,33 @@ struct Struct_ov003_021753a0 {
     unsigned int unknown_d_3_ : 21;
 };
 
-// USA: func_ov003_021753a0
+// USA: GetShopComparedEquipStat_ov003_021753a0
 #pragma opt_common_subs off
-extern "C" ARM int func_ov003_021753a0(char* arg0, int arg1, int arg2, int arg3) {
-    int var0 = 1;
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = GetGameObjectByIndex_0200ff94(var1, arg1);
-    if (var2 == 0) return var0;
+extern "C" ARM int GetShopComparedEquipStat_ov003_021753a0(char* shop, int memberIndex, int currentValue, int candidateValue) {
+    int isIntegerStat = 1;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetGameObjectByIndex_0200ff94(gameState, memberIndex);
+    if (partyMember == 0) return isIntegerStat;
 
-    int var3 = *(short*)(arg0 + Enum_ov003_021753a0_4096 + Enum_ov003_021753a0_58);
-    struct ItemData_0201099c_9* var4 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_021753a0_2164), var3);
-    if (var4 == 0) return var0;
+    int itemId = *(short*)(shop + Enum_ov003_021753a0_4096 + Enum_ov003_021753a0_58);
+    struct ItemData_0201099c_9* item = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + Enum_ov003_021753a0_2164), itemId);
+    if (item == 0) return isIntegerStat;
 
-    GetEquipRestrictions_020dd4c4((void*)arg1, var4);
+    GetEquipRestrictions_020dd4c4((void*)memberIndex, item);
 
-    EquipStatComparison_020dd7ac var5;
-    InitEquipStatComparison_020dd7ac(&var5);
-    FillEquipStatComparison_020dd8b4((int)&var5, arg1, (int)var4, 0);
+    EquipStatComparison_020dd7ac comparison;
+    InitEquipStatComparison_020dd7ac(&comparison);
+    FillEquipStatComparison_020dd8b4((int)&comparison, memberIndex, (int)item, 0);
 
-    int var6 = ((struct Struct_ov003_021753a0*)var4)->comparedStat_c_7_;
-    unsigned char var7 = gEquipStatComparisonIndices_ov003_0217fac8[var6];
-    GetComparedEquipStat_020dd9b4(&var5, var7, (void*)arg2, (void*)arg3);
+    int comparedStat = ((struct Struct_ov003_021753a0*)item)->comparedStat_c_7_;
+    unsigned char statIndex = gEquipStatComparisonIndices_ov003_0217fac8[comparedStat];
+    GetComparedEquipStat_020dd9b4(&comparison, statIndex, (void*)currentValue, (void*)candidateValue);
 
-    switch (var7) {
+    switch (statIndex) {
     case 3:
     case 4:
-        var0 = 0;
+        isIntegerStat = 0;
         break;
     }
-    return var0;
+    return isIntegerStat;
 }

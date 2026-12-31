@@ -23,7 +23,7 @@ struct Struct_0209dcdc_2 {
     unsigned char tensionStage_0_4_:4;
 };
 struct Struct_0209dcdc_3 {
-    unsigned long long statusFlags_0_[2];
+    unsigned long long statusAndTimedEffectFlags_0_[2];
     unsigned char unknown_10_[8];
     Struct_0209dcdc statusTypes_18_[2];
     Struct_0209dcdc_2 stancesAndTension_1c_[2];
@@ -41,16 +41,16 @@ extern "C" ARM int TestDefeatRecordPoisonBuffOrTension_0209dcdc(void* script, St
     if (isAttacker == 0) {
         poisonType = record->statusTypes_18_[0].poisonType_0_0_;
         tensionStage = record->stancesAndTension_1c_[0].tensionStage_0_4_;
-        unsigned long long enemyStatusFlags = record->statusFlags_0_[0];
-        statusFlags = enemyStatusFlags;
-        timedEffectFlags = enemyStatusFlags >> 32;
+        unsigned long long enemyStatusAndTimedEffectFlags = record->statusAndTimedEffectFlags_0_[0];
+        statusFlags = enemyStatusAndTimedEffectFlags;
+        timedEffectFlags = enemyStatusAndTimedEffectFlags >> 32;
         memcpy(&buffStages, &record->buffStages_28_[0], sizeof(buffStages));
     } else {
         poisonType = record->statusTypes_18_[1].poisonType_0_0_;
         tensionStage = record->stancesAndTension_1c_[1].tensionStage_0_4_;
-        unsigned long long attackerStatusFlags = record->statusFlags_0_[1];
-        statusFlags = attackerStatusFlags;
-        timedEffectFlags = attackerStatusFlags >> 32;
+        unsigned long long attackerStatusAndTimedEffectFlags = record->statusAndTimedEffectFlags_0_[1];
+        statusFlags = attackerStatusAndTimedEffectFlags;
+        timedEffectFlags = attackerStatusAndTimedEffectFlags >> 32;
         memcpy(&buffStages, &record->buffStages_28_[1], sizeof(buffStages));
     }
     if ((statusMask & 0x1) && (statusFlags & 2) && poisonType == 1) return 1;

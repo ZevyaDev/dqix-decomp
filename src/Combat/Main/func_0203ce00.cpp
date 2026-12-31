@@ -7,10 +7,10 @@ struct Struct_0203ce00 {
     int targetFacing_64_;
 };
 
-// USA: func_0203ce00
-extern "C" ARM int func_0203ce00(struct Struct_0203ce00* arg0) {
-    if (arg0->flags_5c_ & 0x2) {
-        return arg0->targetFacing_64_;
+// USA: GetSpriteFacingAfterTurn_0203ce00
+extern "C" ARM int GetSpriteFacingAfterTurn_0203ce00(struct Struct_0203ce00* sprite) {
+    if (sprite->flags_5c_ & 0x2) {
+        return sprite->targetFacing_64_;
     }
-    return arg0->angle_60_;
+    return sprite->angle_60_;
 }

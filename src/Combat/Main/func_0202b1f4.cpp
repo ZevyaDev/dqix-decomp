@@ -19,7 +19,7 @@ enum { Enum_0202b1f4_23752 = 0x5cc8 };
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
-extern "C" int func_0202b284(int arg0, int arg1);
+extern "C" int WaitForLocalWirelessLinkState_0202b284(int wireless, int awaitedLinkState);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 struct GameResources;
@@ -35,7 +35,7 @@ extern "C" ARM int WaitForLocalWirelessLinkIdle_0202b1f4(int* wireless) {
     if (func_02046708(globalFlags, 0x1000000)) {
         return 3;
     }
-    int status = func_0202b284((int)wireless, 1);
+    int status = WaitForLocalWirelessLinkState_0202b284((int)wireless, 1);
     if ((unsigned int)((status + 0xfe) & 0xff) > 1) {
         return status;
     }

@@ -113,10 +113,10 @@ extern "C" void ClearMessageParams_02046380(void *window);
 #if defined(jpn)
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2 *window, int index, char *text);
-extern "C" void StartMessage_0204500c(void *window, const char *text, int arg2);
+extern "C" void StartMessage_0204500c(void *window, const char *text, int isDrawnOnBG);
 extern char data_ov003_0217e930[];
 #else
-extern "C" void StartMessage_0204500c(void *window, const char *text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void *window, const char *text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8 *window, SafeAllocator *allocator,
                                                                            int characterData, unsigned int screenDataSize);

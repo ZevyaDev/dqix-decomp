@@ -58,9 +58,9 @@ struct ProfileMenu_ov012_02186a7c;
 extern "C" Struct_ov012_02187320* GetMessageWindow_020421a0();
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(Struct_ov012_02187320* window, const char* text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov012_02187320* window, const char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(Struct_ov012_02187320* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov012_02187320* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);

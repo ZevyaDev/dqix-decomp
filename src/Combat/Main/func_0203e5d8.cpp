@@ -15,19 +15,19 @@ struct Struct_0203e5d8 {
     struct Struct_0203e5d8_3* npcs_c_[0x20];
 };
 
-// USA: func_0203e5d8
-extern "C" ARM void func_0203e5d8(struct Struct_0203e5d8* arg0, int arg1) {
-    struct Struct_0203e5d8_3** var0 = arg0->npcs_c_;
-    int var1;
-    for (var1 = 0; var1 < 0x20; var1++, var0++) {
-        struct Struct_0203e5d8_3* var2 = *var0;
-        if (var2 != 0) {
-            struct Struct_0203e5d8_2* var3 = var2->pSprite_14_;
-            if (var3 != 0) {
-                if (arg1) {
-                    var3->flags_50_ &= ~0x10;
+// USA: SetNPCSpriteCameraPitchEnabled_0203e5d8
+extern "C" ARM void SetNPCSpriteCameraPitchEnabled_0203e5d8(struct Struct_0203e5d8* npcManager, int isEnabled) {
+    struct Struct_0203e5d8_3** slot = npcManager->npcs_c_;
+    int i;
+    for (i = 0; i < 0x20; i++, slot++) {
+        struct Struct_0203e5d8_3* npc = *slot;
+        if (npc != 0) {
+            struct Struct_0203e5d8_2* sprite = npc->pSprite_14_;
+            if (sprite != 0) {
+                if (isEnabled) {
+                    sprite->flags_50_ &= ~0x10;
                 } else {
-                    var3->flags_50_ |= 0x10;
+                    sprite->flags_50_ |= 0x10;
                 }
             }
         }

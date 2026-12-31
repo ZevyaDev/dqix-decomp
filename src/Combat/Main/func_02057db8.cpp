@@ -3,9 +3,9 @@
 
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
-// USA: func_02057db8
-extern "C" ARM void func_02057db8(void* arg0, int arg1) {
-    if (arg1 < 0xd0) return;
-    if (arg1 > 0xdf) return;
-    ClearGameObjectByIndex_0200fd48(GameState::GetInstance(), arg1);
+// USA: ClearEffectObjectByIndex_02057db8
+extern "C" ARM void ClearEffectObjectByIndex_02057db8(void* effectManager, int objectIndex) {
+    if (objectIndex < 0xd0) return;
+    if (objectIndex > 0xdf) return;
+    ClearGameObjectByIndex_0200fd48(GameState::GetInstance(), objectIndex);
 }

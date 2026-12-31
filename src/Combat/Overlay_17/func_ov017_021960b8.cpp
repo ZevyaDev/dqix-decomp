@@ -49,7 +49,7 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void DrawMessageWindow_020444e0(MessageWindow_020444e0*);
 extern "C" void func_ov017_0219ad84(Struct_ov017_021960b8*);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
-extern "C" void func_0205337c(GameObject*);
+extern "C" void DrawGestureSprite_0205337c(GameObject*);
 extern "C" unsigned char IsControllable_02039820(void*);
 extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void func_02096824(unsigned char*);
@@ -104,7 +104,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
             for (int i = 0; i < 4; i++) {
                 GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
                 if (member != NULL && member->obj3D_.GetFlag(1) == 0) {
-                    func_0205337c(member);
+                    DrawGestureSprite_0205337c(member);
                 }
             }
         }

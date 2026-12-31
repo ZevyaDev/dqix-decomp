@@ -79,11 +79,11 @@ extern "C" unsigned char GetWirelessSessionState_ov017_021b2024(Struct_ov004_021
 extern "C" unsigned char GetWirelessSessionStep_ov017_021b2038(Struct_ov004_021583a8_5* wirelessTask);
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG);
 #define FUNC_0204500C(g, b) StartMessage_0204500c(g, b, 0)
 enum { Enum_ov004_0216ed9c_2456 = 0x868, Enum_ov004_0216ed9c_2464 = 0x870, Enum_ov004_0216ed9c_92 = 0x28, Enum_ov004_0216ed9c_2400 = 0x800 };
 #else
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #define FUNC_0204500C(g, b) StartMessage_0204500c(g, b, 0, 0xe3)
 enum { Enum_ov004_0216ed9c_2456 = 0x998, Enum_ov004_0216ed9c_2464 = 0x9a0, Enum_ov004_0216ed9c_92 = 0x5c, Enum_ov004_0216ed9c_2400 = 0x960 };
 #endif

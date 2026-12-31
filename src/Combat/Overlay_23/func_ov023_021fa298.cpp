@@ -20,25 +20,25 @@ extern "C" int LoadStringListMenuObjectFile_ov023_021fa5a0(void*, int);
 #if defined(jpn)
 struct Struct_ov023_021f9724 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short type_4_;
+    unsigned short id_6_;
+    unsigned short heapId_8_;
+    unsigned short textureNodeId_a_;
     char unknown_c_[4];
-    int unknown_10_;
+    int pFileName_10_;
     char unknown_14_[0x14];
-    unsigned char unknown_28_;
+    unsigned char genderMode_28_;
 };
 
-extern "C" ARM int func_ov023_021f9724(struct Struct_ov023_021f9724* arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-    InitMenuObjectBase_ov023_021f6ed8(arg0);
-    arg0->unknown_4_ = 4;
-    arg0->unknown_6_ = arg2;
-    arg0->unknown_8_ = arg3;
-    arg0->unknown_a_ = 0;
-    arg0->unknown_10_ = arg4;
-    arg0->unknown_28_ = arg5;
-    LoadStringListMenuObjectFile_ov023_021fa5a0(arg0, arg1);
+extern "C" ARM int InitStringListMenuObject_ov023_jpn_021f9724(struct Struct_ov023_021f9724* object, int menu, int id, int heapId, int fileName, int genderMode) {
+    InitMenuObjectBase_ov023_021f6ed8(object);
+    object->type_4_ = 4;
+    object->id_6_ = id;
+    object->heapId_8_ = heapId;
+    object->textureNodeId_a_ = 0;
+    object->pFileName_10_ = fileName;
+    object->genderMode_28_ = genderMode;
+    LoadStringListMenuObjectFile_ov023_021fa5a0(object, menu);
     return 1;
 }
 #else

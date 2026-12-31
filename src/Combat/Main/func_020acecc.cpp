@@ -84,7 +84,7 @@ struct Struct_020acecc_6
 };
 
 extern "C" void func_020ad1f8(Struct_020acecc_2* arg0, int arg1, int arg2);
-extern "C" Struct_020acecc_3* func_0201b78c(Struct_020acecc_2* arg0, Vector3i* arg1);
+extern "C" Struct_020acecc_3* FindNearestStarflightLandingFeature_0201b78c(Struct_020acecc_2* zone, Vector3i* starflightPosition);
 extern "C" void PlaceStarflightCarsInLine_020adfa8(Struct_020acecc_5* starflight);
 
 extern Struct_ov017_021d82fc_4 data_ov017_021d82fc;
@@ -104,7 +104,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
     func_020ad1f8(zone, zoneId, previousZoneId);
 
     if (zoneEntry->isStarflightArrival_61_ != 0) {
-        Struct_020acecc_3* landingFeature = func_0201b78c(zone, &zone->starflightState_27b4_.starflightPosition_4_);
+        Struct_020acecc_3* landingFeature = FindNearestStarflightLandingFeature_0201b78c(zone, &zone->starflightState_27b4_.starflightPosition_4_);
         if (landingFeature != 0) {
             Vector3i landingPosition = landingFeature->position_8_;
             landingPosition.y = GetGroundHeight_02018fbc(zone, &landingPosition);

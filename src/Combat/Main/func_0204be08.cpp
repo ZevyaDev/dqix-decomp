@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0204be08
-extern "C" ARM int func_0204be08(unsigned short* arg0) {
-    return (arg0[1] & 0x1f) == 4;
+// USA: IsLavaGround_0204be08
+extern "C" ARM int IsLavaGround_0204be08(unsigned short* groundAttributes) {
+    return (groundAttributes[1] & 0x1f) == 4;
 }

@@ -120,9 +120,9 @@ void OpenAccoladeAwardWindow_ov023_021ed4b8(Struct_ov023_021ec480* display);
 void OpenAccoladesUnlockedWindow_ov023_021ed600(Struct_ov023_021ec480* display);
 void* func_0205ec34();
 #if defined(jpn)
-void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, int arg2);
+void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, int isDrawnOnBG);
 #else
-void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, int arg2, int arg3);
+void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 }
 

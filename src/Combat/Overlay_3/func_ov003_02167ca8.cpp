@@ -45,13 +45,13 @@ struct Struct_ov003_02167ca8_2 {
     void* unknown_0_[4];
     void* unknown_10_;
     char unknown_14_[0x46 - 0x14];
-    signed char unknown_46_;
+    signed char memberIndex_46_;
 };
 
 extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
     Struct_ov003_02167ca8_3* var0 = (Struct_ov003_02167ca8_3*)FindPattyMemberById_02086e50(
         (Struct_02086e50*)GetParty_02010828(GameState::GetInstance()),
-        arg0->unknown_46_);
+        arg0->memberIndex_46_);
     if (var0 == 0) {
         return;
     }

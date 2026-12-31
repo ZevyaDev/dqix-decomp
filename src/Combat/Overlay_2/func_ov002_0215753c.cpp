@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov002_0215a658(void* arg0, int arg1);
+extern "C" void OrganiseItems_ov002_0215a658(void* menu, int holderIndex);
 extern "C" void RemoveItemFromHolder_ov002_0215a7b4(void* menu, int holderIndex, int itemId, int heldItemIndex, int isConsumableOnly);
 
 // USA: func_ov002_0215753c
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov002_0215753c(unsigned char* arg0) {
     if (*(short*)(arg0 + 0x1ab8) >= 0) {
         signed char var1 = *(signed char*)(arg0 + 0x1ae8);
         var0 = 0x238e;
-        func_ov002_0215a658(arg0, var1);
+        OrganiseItems_ov002_0215a658(arg0, var1);
     }
 
     if (*(short*)(arg0 + 0x1aea) > 0) {
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov002_0215753c(unsigned char* arg0) {
     if (*(short*)(arg0 + 0x1b00 + 0xf0) >= 0) {
         signed char var6 = *(signed char*)(arg0 + 0x1c00 + 0x20);
         var5 = 0x238e;
-        func_ov002_0215a658(arg0, var6);
+        OrganiseItems_ov002_0215a658(arg0, var6);
     }
 
     if (*(short*)(arg0 + 0x1c00 + 0x22) > 0) {

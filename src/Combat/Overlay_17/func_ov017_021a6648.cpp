@@ -15,7 +15,7 @@ struct Struct_02018300_3;
 struct TextureVRAMArea_0203d028 { char unknown_0_[0x70]; };
 struct Struct_ov017_021a6648 {
     TextureVRAMArea_0203d028 unknown_0_[0x1c];
-    TextureVRAMArea_0203d028 effectTextureVRAMArea_c40_;
+    TextureVRAMArea_0203d028 effectTextureArena_c40_;
 };
 struct GlobalFlags_02038598_4;
 struct TimedMessageQueue_020d7aa0_2;
@@ -85,15 +85,15 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         loader->GetLoadedFileByID(task->loadTaskId_e_, &loadedFile, &fileSize);
         task->allocator_10_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x7000), 0x7000);
         task->allocator_10_.Reset();
-        Struct_ov017_021a6648* textureVRAMAreas = (Struct_ov017_021a6648*)gameResources->unknown_2cc_;
-        TextureVRAMArea_0203d028* textureVRAMArea = &textureVRAMAreas->effectTextureVRAMArea_c40_;
-        ((TextureArena*)(textureVRAMArea))->Reset();
+        Struct_ov017_021a6648* textureArenas = (Struct_ov017_021a6648*)gameResources->unknown_2cc_;
+        TextureVRAMArea_0203d028* textureArena = &textureArenas->effectTextureArena_c40_;
+        ((TextureArena*)(textureArena))->Reset();
         SaveTextureImageAllocationState((unsigned int*)(task->savedTextureImageState_24_));
         SaveTexturePaletteAllocationState((unsigned int*)(task->savedTexturePaletteState_4c_));
         void* fileData = task->allocator_10_.Allocate(fileSize);
         memcpy(fileData, loadedFile, fileSize);
         CleanInvalidateCacheRange((const void*)(fileData), fileSize);
-        AddEffectResource_02057e6c(effectManager, 0xc, &task->allocator_10_, fileData, fileSize, textureVRAMArea);
+        AddEffectResource_02057e6c(effectManager, 0xc, &task->allocator_10_, fileData, fileSize, textureArena);
         task->step_8_++;
     } else if (task->step_8_ == 2) {
         SetMainBrightness(gameResources, 0, 0x1e);

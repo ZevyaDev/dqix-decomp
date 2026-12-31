@@ -56,7 +56,7 @@ int func_ov000_0217f990(void*);
 Struct_ov000_0215ab88* FindPartyMemberPanel_ov000_02161318(void*, int);
 void OpenPanelMenu_ov000_02176634(void*, void*, int, int, int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*, int, int, int, int, int);
-void func_ov000_02180394(void*);
+void SetPanelFleeCommands_ov000_02180394(void*);
 }
 
 // USA: UpdatePartyCommandMenu_ov000_0217cb5c
@@ -111,7 +111,7 @@ extern "C" ARM void UpdatePartyCommandMenu_ov000_0217cb5c(Struct_ov000_0215767c_
             battleUI->windowStackTop_1d68_++;
             battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 11;
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->windowManager_188_, 1);
-            func_ov000_02180394(battleUI);
+            SetPanelFleeCommands_ov000_02180394(battleUI);
             break;
         }
     }

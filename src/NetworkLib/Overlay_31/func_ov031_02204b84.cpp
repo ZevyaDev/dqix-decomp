@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02204b50(char* arg0, char** arg1);
+extern "C" int ParseLeadingDecimal_ov031_02204b50(char* text, char** outDigitsEnd);
 
 // USA: func_ov031_02204b84
 extern "C" ARM int func_ov031_02204b84(char* arg0, unsigned int* arg1) {
@@ -9,7 +9,7 @@ extern "C" ARM int func_ov031_02204b84(char* arg0, unsigned int* arg1) {
     int var2 = 0;
     do {
         char* var3;
-        int var4 = func_ov031_02204b50(var1, &var3);
+        int var4 = ParseLeadingDecimal_ov031_02204b50(var1, &var3);
         if (var1 == var3)
             return 0;
         var1 = var3;

@@ -28,13 +28,13 @@ struct Struct_02108d70_4 {
 extern struct Struct_02108d70_4 gEventListScriptContext_02108d70;
 
 struct Struct_02071488 {
-    unsigned char unknown_0_;
+    unsigned char storyChapter_0_;
     unsigned char storyStep_1_;
     char unknown_2_[2];
     unsigned char unknown_4_;
     unsigned char hasPosition_5_;
     unsigned char isSentToGuests_6_;
-    unsigned char unknown_7_;
+    unsigned char isMiddleRangeEvent_7_;
     unsigned char isQuestEvent_8_;
     char unknown_9_[3];
     unsigned short syncEventId_c_;
@@ -57,10 +57,10 @@ extern "C" ARM int RunEventListScript_02071488(struct Struct_02013fb4* fileData,
     ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 
-    eventRecord->unknown_7_ = 0;
+    eventRecord->isMiddleRangeEvent_7_ = 0;
     eventRecord->isQuestEvent_8_ = 0;
     if (eventId >= 0x5208 && eventId < 0x9c40) {
-        eventRecord->unknown_7_ = 1;
+        eventRecord->isMiddleRangeEvent_7_ = 1;
         if (eventRecord->doneFlagOffset_46_ >= 0) {
             eventRecord->doneFlagOffset_46_ = eventRecord->doneFlagOffset_46_ + gEventListScriptContext_02108d70.middleRangeDoneFlagBase_2_;
         }

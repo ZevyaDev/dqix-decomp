@@ -38,7 +38,7 @@ extern "C" void SetCamera_020100c4(GameState*, int);
 extern "C" void HidePartyAndAimCameraAtEnemies_ov000_0216118c(void*, int);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
-extern "C" void func_02012050(Struct_02012050*);
+extern "C" void ClearPartyLineupSceneRequest_02012050(Struct_02012050*);
 extern "C" {
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
 int GetBattleCamera_ov000_02160f14(BattleScene_ov000_02160da0*);
@@ -127,7 +127,7 @@ extern "C" ARM int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocato
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 1);
         allocator->Reset();
         ClearGameObjectByIndex_0200fd48(gameState, 0xcf);
-        func_02012050((Struct_02012050*)gameState);
+        ClearPartyLineupSceneRequest_02012050((Struct_02012050*)gameState);
     }
     return 1;
 }

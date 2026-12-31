@@ -115,8 +115,8 @@ struct Struct_ov008_021842a0_2 {
     unsigned char listId_b28_;
     unsigned char firstVisibleIndex_b29_;
     unsigned char isHostDisconnectHandled_b2a_;
-    int unknown_b2c_;
-    const void* unknown_b30_;
+    int subMetatileX_b2c_;
+    const void* pOwnerName_b30_;
     void* pRecordsSummary_b34_;
     void* unknown_b38_;
 #if !defined(jpn)
@@ -173,8 +173,8 @@ extern "C" ARM void InitBattleRecords_ov008_021843f8(Struct_ov008_021842a0_2* ba
     battleRecords->listId_b28_ = 0;
     battleRecords->firstVisibleIndex_b29_ = 0;
     battleRecords->isHostDisconnectHandled_b2a_ = 0;
-    battleRecords->unknown_b2c_ = 0;
-    battleRecords->unknown_b30_ = NULL;
+    battleRecords->subMetatileX_b2c_ = 0;
+    battleRecords->pOwnerName_b30_ = NULL;
     battleRecords->pRecordsSummary_b34_ = NULL;
     battleRecords->unknown_b38_ = NULL;
 #if !defined(jpn)

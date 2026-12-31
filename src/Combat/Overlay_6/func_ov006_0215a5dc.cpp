@@ -9,7 +9,7 @@ enum { Enum_ov006_0215a5dc_16 = 0x10 };
 struct Struct_ov006_021553bc;
 
 extern "C" void func_ov006_021571b8(void* arg0, unsigned char arg1);
-extern "C" void func_ov006_021571cc(Struct_ov006_021553bc* arg0);
+extern "C" void DrawKrakPotIngredients_ov006_021571cc(Struct_ov006_021553bc* krakPotMainScreen);
 
 struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[Enum_ov006_0215a5dc_16];
@@ -21,5 +21,5 @@ struct KrakPotMenu_ov006_02157a60 {
 // USA: UpdateKrakPotNeededCounts_ov006_0215a5dc
 extern "C" ARM void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu) {
     func_ov006_021571b8(menu->unknown_10_, menu->quantity_38b_);
-    func_ov006_021571cc(menu->unknown_10_);
+    DrawKrakPotIngredients_ov006_021571cc(menu->unknown_10_);
 }

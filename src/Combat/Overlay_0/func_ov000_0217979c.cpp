@@ -32,8 +32,8 @@ struct Struct_ov000_0217979c_2 {
 };
 
 // USA: BuildPanelItemListText_ov000_0217979c
-extern "C" ARM void BuildPanelItemListText_ov000_0217979c(char* battleUI, struct Struct_ov000_0217979c_2* panel, char* buffer) {
-    if (panel == NULL || buffer == NULL) {
+extern "C" ARM void BuildPanelItemListText_ov000_0217979c(char* battleUI, struct Struct_ov000_0217979c_2* panel, char* textBuffer) {
+    if (panel == NULL || textBuffer == NULL) {
         return;
     }
     int pageStartIndex;
@@ -47,13 +47,13 @@ extern "C" ARM void BuildPanelItemListText_ov000_0217979c(char* battleUI, struct
     char* separatorText = ((char*)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0));
 #endif
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(buffer, itemIndex - pageStart, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, itemIndex - pageStart, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(buffer, itemIndex - pageStart);
+    AppendCursorTag_02041ea4(textBuffer, itemIndex - pageStart);
     for (signed char i = pageStart; i < pageEnd; i++) {
         struct Struct_ov000_0217979c* item = (struct Struct_ov000_0217979c*)GetPanelItem_ov000_02171b9c(panel, i);
         if (item == NULL) {
-            AppendMenuEntry_02041b70(buffer, i - pageStart, gEmptyEntryTag_ov000_02184069);
+            AppendMenuEntry_02041b70(textBuffer, i - pageStart, gEmptyEntryTag_ov000_02184069);
             continue;
         }
         char entryText[0x80];
@@ -77,12 +77,12 @@ extern "C" ARM void BuildPanelItemListText_ov000_0217979c(char* battleUI, struct
         CopyCapitalizedText_0206819c(item->pName_4_, capitalizedName, 0);
         AppendText_02042058(entryText, capitalizedName);
 #endif
-        AppendMenuEntry_02041b70(buffer, i - pageStart, entryText);
+        AppendMenuEntry_02041b70(textBuffer, i - pageStart, entryText);
         if (i != pageEnd - 1) {
 #if defined(jpn)
-            AppendText_02042058(buffer, ((char*)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
+            AppendText_02042058(textBuffer, ((char*)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
 #else
-            AppendText_02042058(buffer, separatorText);
+            AppendText_02042058(textBuffer, separatorText);
 #endif
         }
     }

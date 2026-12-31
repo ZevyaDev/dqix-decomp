@@ -8,8 +8,8 @@ struct Struct_020550f0 {
     void* pEmitterSettings_10_;
 };
 
-// USA: func_020550f0
-extern "C" ARM void* func_020550f0(struct Struct_020546c8* arg0) {
-    struct Struct_020550f0* var0 = (struct Struct_020550f0*)GetBeffFile_02055080(arg0);
-    return var0 == NULL ? NULL : var0->pEmitterSettings_10_;
+// USA: GetBeffEmitterSettings_020550f0
+extern "C" ARM void* GetBeffEmitterSettings_020550f0(struct Struct_020546c8* beffResource) {
+    struct Struct_020550f0* beffFile = (struct Struct_020550f0*)GetBeffFile_02055080(beffResource);
+    return beffFile == NULL ? NULL : beffFile->pEmitterSettings_10_;
 }

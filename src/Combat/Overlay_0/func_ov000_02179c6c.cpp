@@ -16,7 +16,7 @@ struct Struct_ov000_021735d0_3;
 struct Struct_ov000_021735d0_2;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(struct Struct_ov000_021735d0_3* battleUI);
 extern "C" void ShowPanelCoupDeGraceDescription_ov000_02179cdc(void* battleUI, int panel);
-extern "C" void BuildCoupDeGraceMenuText_ov000_02179ed8(void* battleUI, void* panel, void* text);
+extern "C" void BuildCoupDeGraceMenuText_ov000_02179ed8(void* battleUI, void* panel, void* textBuffer);
 struct TextWindowManager_0205d5d0;
 // USA: RefreshCoupDeGraceMenuText_ov000_02179c6c
 extern "C" ARM void RefreshCoupDeGraceMenuText_ov000_02179c6c(void* battleUI, int panel) {

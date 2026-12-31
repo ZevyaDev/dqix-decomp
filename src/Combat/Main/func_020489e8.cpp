@@ -20,7 +20,7 @@ extern "C" void MoveCombatantAlongPath_02048f64(void* combatant);
 extern "C" void UpdateCombatantSidestep_0204956c(void* combatant);
 
 struct Struct_020489e8_3;
-extern "C" void func_0204a054(struct Struct_020489e8_3* arg0);
+extern "C" void UpdateCombatantDelayedAnimation_0204a054(struct Struct_020489e8_3* combatant);
 
 struct Struct_020489e8_4 {
     char unknown_0_[0x10];
@@ -58,7 +58,7 @@ extern "C" ARM void UpdateCombatant_020489e8(struct Struct_020489e8_5* combatant
     }
     MoveCombatantAlongPath_02048f64(combatant);
     UpdateCombatantSidestep_0204956c(combatant);
-    func_0204a054((struct Struct_020489e8_3*)combatant);
+    UpdateCombatantDelayedAnimation_0204a054((struct Struct_020489e8_3*)combatant);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

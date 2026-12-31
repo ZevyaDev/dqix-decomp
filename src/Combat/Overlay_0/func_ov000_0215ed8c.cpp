@@ -27,7 +27,7 @@ struct Struct_ov000_0215ed8c_3 {
 };
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x81b1];
-    unsigned char livingEnemyCount_81b1_0_ : 4;
+    unsigned char aliveEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     char unknown_81b2_[2];

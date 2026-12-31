@@ -45,9 +45,9 @@ struct Struct_ov000_0215f7a8 {
 #else
     char unknown1_5c_[0x15c - 0x5c];
 #endif
-    int battleStartZoneId_15c_;
-    Vector3i battleStartPosition_160_;
-    Vector3i battleStartRotation_16c_;
+    int savedZoneId_15c_;
+    Vector3i savedPosition_160_;
+    Vector3i savedRotation_16c_;
 };
 
 struct Struct_ov000_021643d4_10 {
@@ -313,9 +313,9 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
             SendObjectPosition_ov017_021cee78(objectIndex, 0);
         }
     }
-    protagonist->battleStartPosition_160_ = protagonist->position_44_;
-    protagonist->battleStartRotation_16c_ = protagonist->rotation_50_;
-    protagonist->battleStartZoneId_15c_ = ((Object3D*)protagonist)->GetField06();
+    protagonist->savedPosition_160_ = protagonist->position_44_;
+    protagonist->savedRotation_16c_ = protagonist->rotation_50_;
+    protagonist->savedZoneId_15c_ = ((Object3D*)protagonist)->GetField06();
     SetPartyMemberFieldAbsence_02053ec8(protagonist, 1);
     if (monster) {
         if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
@@ -409,9 +409,9 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i)) continue;
         Struct_ov000_0215f7a8* partyMember = (Struct_ov000_0215f7a8*)gameState->GetPartyMemberByIndex(i);
         if (!partyMember) continue;
-        partyMember->battleStartPosition_160_ = partyMember->position_44_;
-        partyMember->battleStartRotation_16c_ = partyMember->rotation_50_;
-        partyMember->battleStartZoneId_15c_ = ((Object3D*)partyMember)->GetField06();
+        partyMember->savedPosition_160_ = partyMember->position_44_;
+        partyMember->savedRotation_16c_ = partyMember->rotation_50_;
+        partyMember->savedZoneId_15c_ = ((Object3D*)partyMember)->GetField06();
         SetBattleCommand_02053da0((char*)partyMember, (Struct_02053da0*)&battleScene->battleCommands_5728_[i]);
         func_ov000_02161300(battleScene, i);
         PausePartyMemberFollowing_02039894((unsigned char*)partyMember);

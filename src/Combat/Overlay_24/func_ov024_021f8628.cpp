@@ -29,8 +29,8 @@ struct Struct_ov024_021f8628 {
 
 // USA: CommandAttackOnWeakestEnemy_ov024_021f8628
 extern "C" ARM int CommandAttackOnWeakestEnemy_ov024_021f8628(char** tacticAI, void* memberIndex, struct Struct_02053dc0* partyMember, unsigned short* chosenActionId) {
-    struct Struct_ov024_021f8628_2* command = GetBattleCommand_02053dc0(partyMember);
-    if (!command) return 0;
+    struct Struct_ov024_021f8628_2* battleCommand = GetBattleCommand_02053dc0(partyMember);
+    if (!battleCommand) return 0;
 
     int targetIndex = 0;
     float lowestHPRatio = 1.1f;
@@ -52,9 +52,9 @@ extern "C" ARM int CommandAttackOnWeakestEnemy_ov024_021f8628(char** tacticAI, v
     }
     if (!hasTarget) return 0;
 
-    command->actionId_0_ = 1;
-    command->targetIndex_2_ = targetIndex;
-    command->targetGroup_3_ = targetGroup;
+    battleCommand->actionId_0_ = 1;
+    battleCommand->targetIndex_2_ = targetIndex;
+    battleCommand->targetGroup_3_ = targetGroup;
     *chosenActionId = 1;
     return 1;
 }

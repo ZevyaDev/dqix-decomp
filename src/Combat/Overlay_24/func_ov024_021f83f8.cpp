@@ -5,7 +5,7 @@ extern "C" void* GetBattleCommand_02053dc0(struct Struct_02053dc0* partyMember);
 
 extern "C" void EvaluateCandidateActions_ov024_021f9660(void* tacticAI);
 extern "C" int CommandAttackOnWeakestEnemy_ov024_021f8628(void* tacticAI, void* memberIndex, void* partyMember, void* chosenActionId);
-extern "C" int SetCommandFromRankedAction_ov024_021f691c(void* rankedAction, unsigned short* chosenActionId, void* command, int memberIndex);
+extern "C" int SetCommandFromRankedAction_ov024_021f691c(void* rankedAction, unsigned short* chosenActionId, void* battleCommand, int memberIndex);
 
 struct Struct_ov024_021f83f8 { char unknown_0_[4]; short memberIndex_4_; };
 

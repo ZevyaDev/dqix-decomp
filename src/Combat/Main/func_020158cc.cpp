@@ -12,21 +12,21 @@ extern "C" int UpdateChestAndDrawLootSprite_02015ef4(Zone3D*, int);
 extern const Vector3fix gChestSpriteViewTarget_020e6e08;
 extern const Vector3fix gChestSpriteViewUpVector_020e6e14;
 
-// USA: func_020158cc
-extern "C" ARM void func_020158cc(Zone3D* arg0) {
+// USA: UpdateChestsAndDrawLootSprites_020158cc
+extern "C" ARM void UpdateChestsAndDrawLootSprites_020158cc(Zone3D* zone) {
     if (LootableContainerManager::GetMainInstance() != NULL &&
-        arg0->pUnknownStruct_8_ != NULL) {
-        Vector3fix var0 = gChestSpriteViewTarget_020e6e08;
-        Vector3fix var1 = {0};
-        Vector3fix var2 = gChestSpriteViewUpVector_020e6e14;
+        zone->pUnknownStruct_8_ != NULL) {
+        Vector3fix targetPosition = gChestSpriteViewTarget_020e6e08;
+        Vector3fix eyePosition = {0};
+        Vector3fix upDirection = gChestSpriteViewUpVector_020e6e14;
         ResetGeometryEngine_020c52e8();
         ResetMatrixStacks_020c5414();
         *(volatile unsigned int*)0x04000440 = 0;
-        WriteAndLoadViewMatrix_020c57d4((int)&var1, (int)&var2, (int)&var0, 1, NULL);
+        WriteAndLoadViewMatrix_020c57d4((int)&eyePosition, (int)&upDirection, (int)&targetPosition, 1, NULL);
         SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000,
             -0x400000, 0x400000, 0x400000, 1, NULL);
         *(volatile unsigned int*)0x04000440 = 2;
-        for (int var3 = 0; var3 < arg0->numChests_; ++var3)
-            UpdateChestAndDrawLootSprite_02015ef4(arg0, var3);
+        for (int i = 0; i < zone->numChests_; ++i)
+            UpdateChestAndDrawLootSprite_02015ef4(zone, i);
     }
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_02000954  (semantic: NitroSDK crt0 INITi_CpuClear32)
-extern "C" ARM asm void func_02000954(unsigned int data, void* dst, unsigned int size) {
+// USA: FillMemoryWithWord_02000954  (semantic: NitroSDK crt0 INITi_CpuClear32)
+extern "C" ARM asm void FillMemoryWithWord_02000954(unsigned int data, void* dst, unsigned int size) {
     add ip, r1, r2
 top:
     cmp r1, ip

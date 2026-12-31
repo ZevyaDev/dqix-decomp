@@ -7,24 +7,24 @@ struct Struct_0202811c {
 
 struct Struct_02028104 {
     char unknown_0_[0x20];
-    int unknown_20_;
+    int hasOnlyEqualPairs_20_;
     char unknown_24_[1];
-    unsigned char unknown_25_;
+    unsigned char pairCount_25_;
     char unknown_26_[2];
-    struct Struct_0202811c* unknown_28_;
+    struct Struct_0202811c* pPairs_28_;
 };
 
-// USA: func_0202811c
-extern "C" ARM void func_0202811c(struct Struct_02028104* arg0) {
-    int var0;
-    struct Struct_0202811c* var1;
-    arg0->unknown_20_ = 1;
-    var1 = arg0->unknown_28_;
-    if (var1 == NULL) return;
-    for (var0 = 0; var0 < arg0->unknown_25_; var0++) {
-        struct Struct_0202811c* var2 = &var1[var0];
-        if (var2->unknown_0_ != var2->unknown_2_) {
-            arg0->unknown_20_ = 0;
+// USA: UpdateNodeGraphHasOnlyEqualPairs_0202811c
+extern "C" ARM void UpdateNodeGraphHasOnlyEqualPairs_0202811c(struct Struct_02028104* graph) {
+    int i;
+    struct Struct_0202811c* pairs;
+    graph->hasOnlyEqualPairs_20_ = 1;
+    pairs = graph->pPairs_28_;
+    if (pairs == NULL) return;
+    for (i = 0; i < graph->pairCount_25_; i++) {
+        struct Struct_0202811c* pair = &pairs[i];
+        if (pair->unknown_0_ != pair->unknown_2_) {
+            graph->hasOnlyEqualPairs_20_ = 0;
             return;
         }
     }

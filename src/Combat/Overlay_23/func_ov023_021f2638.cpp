@@ -19,9 +19,9 @@ struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
 extern "C" int func_0201b5d8(int arg0);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;

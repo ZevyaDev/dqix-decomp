@@ -1,10 +1,10 @@
 	.section .text
 	.arm
 
-	.global func_0200c76c
+	.global ConvertUnsignedInt64ToFloat_0200c76c
 
-// USA: func_0200c76c
-func_0200c76c:
+// USA: ConvertUnsignedInt64ToFloat_0200c76c
+ConvertUnsignedInt64ToFloat_0200c76c:
 	cmp r1, #0
 	bne _L010
 	movs r0, r0

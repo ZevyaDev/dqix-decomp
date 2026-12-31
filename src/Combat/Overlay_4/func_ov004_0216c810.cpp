@@ -73,7 +73,7 @@ extern "C" void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(void* object);
 extern "C" Struct_ov004_0216c810* GetMessageWindow_020421a0();
-extern "C" void StartMessage_0204500c(Struct_ov004_0216c810* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov004_0216c810* window, void* text, int isDrawnOnBG, int arg3);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
 extern "C" void ShowAdventureLog_ov004_0216ba70(void* menu);

@@ -27,7 +27,7 @@ struct Struct_ov024_021f691c_3 {
 };
 
 // USA: SetCommandFromRankedAction_ov024_021f691c
-extern "C" ARM int SetCommandFromRankedAction_ov024_021f691c(struct Struct_ov024_021f691c* rankedAction, unsigned short* chosenActionId, struct Struct_ov024_021f691c_2* command, int memberIndex) {
+extern "C" ARM int SetCommandFromRankedAction_ov024_021f691c(struct Struct_ov024_021f691c* rankedAction, unsigned short* chosenActionId, struct Struct_ov024_021f691c_2* battleCommand, int memberIndex) {
 	if (rankedAction->score_4_ > 0.0f) {
 		unsigned short actionId = rankedAction->actionId_0_;
 		if (rankedAction->itemIndex_2_ >= 0) {
@@ -42,10 +42,10 @@ extern "C" ARM int SetCommandFromRankedAction_ov024_021f691c(struct Struct_ov024
 				}
 			}
 		}
-		command->actionId_0_ = actionId;
+		battleCommand->actionId_0_ = actionId;
 		*chosenActionId = actionId;
-		if (rankedAction->targetGroup_a_ != 0xff) command->targetGroup_3_ = rankedAction->targetGroup_a_;
-		if (rankedAction->targetIndex_b_ != 0xff) command->targetIndex_2_ = rankedAction->targetIndex_b_;
+		if (rankedAction->targetGroup_a_ != 0xff) battleCommand->targetGroup_3_ = rankedAction->targetGroup_a_;
+		if (rankedAction->targetIndex_b_ != 0xff) battleCommand->targetIndex_2_ = rankedAction->targetIndex_b_;
 		return 1;
 	}
 	return 0;

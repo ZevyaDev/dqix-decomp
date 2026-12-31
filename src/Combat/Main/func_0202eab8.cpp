@@ -30,7 +30,7 @@ extern "C" float _fmul(float a, float b);
 extern "C" int _ffix(float value);
 extern "C" float _d2f(double value);
 extern "C" double ComputeFullCircleArctan_02009598(double numerator, double denominator);
-extern "C" float func_0200c9b4(float value);
+extern "C" float ComputeFloatSquareRoot_0200c9b4(float value);
 extern "C" void SetCameraOrbit_0202e5d8(struct Camera_0202eab8_2* camera, int angle, int height, int distance);
 
 // USA: SetCameraOrbitFromEye_0202eab8
@@ -48,7 +48,7 @@ extern "C" ARM void SetCameraOrbitFromEye_0202eab8(struct Camera_0202eab8_2* cam
     camera->yaw_70_ = _ffix(_fmul(4096.0f, yaw));
     camera->height_74_ = _ffix(_fmul(4096.0f, offset.y_4_));
 
-    float distance = func_0200c9b4(_fadd(_fmul(offset.z_8_, offset.z_8_),
+    float distance = ComputeFloatSquareRoot_0200c9b4(_fadd(_fmul(offset.z_8_, offset.z_8_),
                                     _fadd(_fmul(offset.x_0_, offset.x_0_), _fmul(offset.y_4_, offset.y_4_))));
     camera->distance_78_ = _ffix(_fmul(4096.0f, distance));
 

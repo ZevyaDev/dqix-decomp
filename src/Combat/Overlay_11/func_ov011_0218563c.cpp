@@ -28,7 +28,7 @@ struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
 #if defined(jpn)
-extern "C" int func_ov023_021f9724(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int InitStringListMenuObject_ov023_jpn_021f9724(void* object, int menu, int id, int heapId, int fileName, int genderMode);
 extern int gStringListMenuObjectVtable_ov023_021fea34;
 #else
 extern int data_ov024_021fea34;
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov011_0218563c(struct Struct_ov011_0218563c_2* arg0) {
     memcpy(var6, &var7, sizeof(Struct_ov011_0218563c));
 
 #if defined(jpn)
-    if (func_ov023_021f9724(var6, (int)var3, var0, var1, var2, var5) == 0) return 0;
+    if (InitStringListMenuObject_ov023_jpn_021f9724(var6, (int)var3, var0, var1, var2, var5) == 0) return 0;
 #else
     if (InitStringListMenuObject_ov023_021fa298((struct Struct_ov011_0218563c_3*)var6, (int)var3, var0, var1, 0, var2, var5) == 0) return 0;
 #endif

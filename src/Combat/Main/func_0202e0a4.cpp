@@ -36,7 +36,7 @@ struct Camera_0202e0a4 {
     short panAngle_212_;
 };
 extern "C" void UpdateCameraMotions_0202ef14(Camera_0202e0a4*);
-extern "C" void func_0202f0e0(Camera_0202e0a4*);
+extern "C" void UpdateCameraFieldOfViewTransition_0202f0e0(Camera_0202e0a4*);
 extern const Vector3i gCameraUpVector_020e73c0;
 
 static inline void inline_0202e0a4(Vector3i& arg0, Vector3i& arg1, short arg2) {
@@ -51,7 +51,7 @@ static inline void inline_0202e0a4(Vector3i& arg0, Vector3i& arg1, short arg2) {
 // USA: UpdateCamera_0202e0a4
 extern "C" ARM void UpdateCamera_0202e0a4(Camera_0202e0a4* camera) {
     UpdateCameraMotions_0202ef14(camera);
-    func_0202f0e0(camera);
+    UpdateCameraFieldOfViewTransition_0202f0e0(camera);
     camera->transformedEye_120_ = camera->eye_4_;
     camera->transformedTarget_12c_ = camera->target_10_;
     if (camera->flags_168_ & 1) {

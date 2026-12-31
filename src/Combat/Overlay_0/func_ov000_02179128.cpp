@@ -16,7 +16,7 @@ struct Struct_ov000_021735d0_3;
 struct Struct_ov000_021735d0_2;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(struct Struct_ov000_021735d0_3* battleUI);
 extern "C" void ShowPanelAbilityDescription_ov000_02179194(void* battleUI, void* panel);
-extern "C" void BuildPanelAbilityListText_ov000_0217936c(void* battleUI, void* panel, void* buffer);
+extern "C" void BuildPanelAbilityListText_ov000_0217936c(void* battleUI, void* panel, void* textBuffer);
 
 struct TextWindowManager_0205d5d0;
 // USA: RefreshPanelAbilityListText_ov000_02179128

@@ -2,7 +2,7 @@
 
 struct Struct_ov014_02188b20 {
     unsigned short groupCount_0_;
-    unsigned short entryCount_2_;
+    unsigned short hauntCount_2_;
     unsigned short zoneIdCount_4_;
     unsigned short stringCount_6_;
     char unknown_8_[0xc - 8];
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov014_02188b20(struct Struct_ov014_02188b20* arg0, int a
 
     unsigned short var0 = arg0->groupCount_0_;
     char* var1 = arg0->pData_c_;
-    unsigned short var2 = arg0->entryCount_2_;
+    unsigned short var2 = arg0->hauntCount_2_;
     char* var3 = var1 + var0 * 4;
     unsigned short var4 = arg0->zoneIdCount_4_;
     var3 = var3 + var2 * 4;

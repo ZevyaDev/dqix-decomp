@@ -8,53 +8,53 @@ static inline fix32_t inline_02031d20(fix32_t arg0, fix32_t arg1)
 }
 
 // Keep widened dot products: their spill/reload behavior is present in the original.
-extern "C" ARM Vector3fix func_02031d20(const Vector3fix* arg0, const Vector3fix* arg1,
-                                        const Vector3fix* arg2, const Vector3fix* arg3)
+extern "C" ARM Vector3fix ClampPointToTriangle_02031d20(const Vector3fix* point, const Vector3fix* firstVertex,
+                                        const Vector3fix* secondVertex, const Vector3fix* thirdVertex)
 {
-    Vector3fix var0, var1, var2;
-    Vector3fix_Subtract(arg2, arg1, &var0);
-    Vector3fix_Subtract(arg3, arg1, &var1);
-    Vector3fix_Subtract(arg0, arg1, &var2);
-    fix32_t var3 = Vector3fix_InnerProduct(&var0, &var2);
-    fix32_t var4 = Vector3fix_InnerProduct(&var1, &var2);
-    if (var3 <= 0 && var4 <= 0)
-        return *arg1;
-    Vector3fix var5;
-    Vector3fix_Subtract(arg0, arg2, &var5);
-    fix32_t var6 = Vector3fix_InnerProduct(&var0, &var5);
-    fix32_t var7 = Vector3fix_InnerProduct(&var1, &var5);
-    if (var6 >= 0 && var7 <= var6)
-        return *arg2;
-    fix32_t var8 = inline_02031d20(var3, var7) - inline_02031d20(var6, var4);
-    if (var8 <= 0 && var3 >= 0 && var6 <= 0) {
-        fix32_t var9 = fix32_Divide((fix32_t)var3, (fix32_t)(var3 - var6));
-        Vector3fix var10;
-        Vector3fixMultiplyScalar(&var0, var9, &var10);
-        Vector3fix_Add(arg1, &var10, &var10);
-        return var10;
+    Vector3fix firstEdge, secondEdge, firstVertexToPoint;
+    Vector3fix_Subtract(secondVertex, firstVertex, &firstEdge);
+    Vector3fix_Subtract(thirdVertex, firstVertex, &secondEdge);
+    Vector3fix_Subtract(point, firstVertex, &firstVertexToPoint);
+    fix32_t firstVertexFirstEdgeDot = Vector3fix_InnerProduct(&firstEdge, &firstVertexToPoint);
+    fix32_t firstVertexSecondEdgeDot = Vector3fix_InnerProduct(&secondEdge, &firstVertexToPoint);
+    if (firstVertexFirstEdgeDot <= 0 && firstVertexSecondEdgeDot <= 0)
+        return *firstVertex;
+    Vector3fix secondVertexToPoint;
+    Vector3fix_Subtract(point, secondVertex, &secondVertexToPoint);
+    fix32_t secondVertexFirstEdgeDot = Vector3fix_InnerProduct(&firstEdge, &secondVertexToPoint);
+    fix32_t secondVertexSecondEdgeDot = Vector3fix_InnerProduct(&secondEdge, &secondVertexToPoint);
+    if (secondVertexFirstEdgeDot >= 0 && secondVertexSecondEdgeDot <= secondVertexFirstEdgeDot)
+        return *secondVertex;
+    fix32_t thirdVertexWeight = inline_02031d20(firstVertexFirstEdgeDot, secondVertexSecondEdgeDot) - inline_02031d20(secondVertexFirstEdgeDot, firstVertexSecondEdgeDot);
+    if (thirdVertexWeight <= 0 && firstVertexFirstEdgeDot >= 0 && secondVertexFirstEdgeDot <= 0) {
+        fix32_t firstEdgeFraction = fix32_Divide((fix32_t)firstVertexFirstEdgeDot, (fix32_t)(firstVertexFirstEdgeDot - secondVertexFirstEdgeDot));
+        Vector3fix alongFirstEdge;
+        Vector3fixMultiplyScalar(&firstEdge, firstEdgeFraction, &alongFirstEdge);
+        Vector3fix_Add(firstVertex, &alongFirstEdge, &alongFirstEdge);
+        return alongFirstEdge;
     }
-    Vector3fix var11;
-    Vector3fix_Subtract(arg0, arg3, &var11);
-    fix32_t var12 = Vector3fix_InnerProduct(&var0, &var11);
-    fix32_t var13 = Vector3fix_InnerProduct(&var1, &var11);
-    if (var13 >= 0 && var12 <= var13)
-        return *arg3;
-    fix32_t var14 = inline_02031d20(var12, var4) - inline_02031d20(var3, var13);
-    if (var14 <= 0 && var4 >= 0 && var13 <= 0) {
-        fix32_t var15 = fix32_Divide((fix32_t)var4, (fix32_t)(var4 - var13));
-        Vector3fix var16;
-        Vector3fixMultiplyScalar(&var1, var15, &var16);
-        Vector3fix_Add(arg1, &var16, &var16);
-        return var16;
+    Vector3fix thirdVertexToPoint;
+    Vector3fix_Subtract(point, thirdVertex, &thirdVertexToPoint);
+    fix32_t thirdVertexFirstEdgeDot = Vector3fix_InnerProduct(&firstEdge, &thirdVertexToPoint);
+    fix32_t thirdVertexSecondEdgeDot = Vector3fix_InnerProduct(&secondEdge, &thirdVertexToPoint);
+    if (thirdVertexSecondEdgeDot >= 0 && thirdVertexFirstEdgeDot <= thirdVertexSecondEdgeDot)
+        return *thirdVertex;
+    fix32_t secondVertexWeight = inline_02031d20(thirdVertexFirstEdgeDot, firstVertexSecondEdgeDot) - inline_02031d20(firstVertexFirstEdgeDot, thirdVertexSecondEdgeDot);
+    if (secondVertexWeight <= 0 && firstVertexSecondEdgeDot >= 0 && thirdVertexSecondEdgeDot <= 0) {
+        fix32_t secondEdgeFraction = fix32_Divide((fix32_t)firstVertexSecondEdgeDot, (fix32_t)(firstVertexSecondEdgeDot - thirdVertexSecondEdgeDot));
+        Vector3fix alongSecondEdge;
+        Vector3fixMultiplyScalar(&secondEdge, secondEdgeFraction, &alongSecondEdge);
+        Vector3fix_Add(firstVertex, &alongSecondEdge, &alongSecondEdge);
+        return alongSecondEdge;
     }
-    fix32_t var17 = inline_02031d20(var6, var13) - inline_02031d20(var12, var7);
-    if (var17 <= 0 && var7 - var6 >= 0 && var12 - var13 >= 0) {
-        fix32_t var18 = fix32_Divide((fix32_t)(var7 - var6), (fix32_t)((var7 - var6) + (var12 - var13)));
-        Vector3fix var19;
-        Vector3fix_Subtract(arg3, arg2, &var19);
-        Vector3fixMultiplyScalar(&var19, var18, &var19);
-        Vector3fix_Add(arg2, &var19, &var19);
-        return var19;
+    fix32_t firstVertexWeight = inline_02031d20(secondVertexFirstEdgeDot, thirdVertexSecondEdgeDot) - inline_02031d20(thirdVertexFirstEdgeDot, secondVertexSecondEdgeDot);
+    if (firstVertexWeight <= 0 && secondVertexSecondEdgeDot - secondVertexFirstEdgeDot >= 0 && thirdVertexFirstEdgeDot - thirdVertexSecondEdgeDot >= 0) {
+        fix32_t oppositeEdgeFraction = fix32_Divide((fix32_t)(secondVertexSecondEdgeDot - secondVertexFirstEdgeDot), (fix32_t)((secondVertexSecondEdgeDot - secondVertexFirstEdgeDot) + (thirdVertexFirstEdgeDot - thirdVertexSecondEdgeDot)));
+        Vector3fix alongOppositeEdge;
+        Vector3fix_Subtract(thirdVertex, secondVertex, &alongOppositeEdge);
+        Vector3fixMultiplyScalar(&alongOppositeEdge, oppositeEdgeFraction, &alongOppositeEdge);
+        Vector3fix_Add(secondVertex, &alongOppositeEdge, &alongOppositeEdge);
+        return alongOppositeEdge;
     }
-    return *arg0;
+    return *point;
 }

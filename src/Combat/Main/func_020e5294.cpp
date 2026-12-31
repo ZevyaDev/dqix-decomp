@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/StringList.h"
 
-extern "C" void* func_020e52a0(void* arg0, int arg1);
+extern "C" void* BinarySearchNounTable_020e52a0(void* nounTable, int nounId);
 
 #if defined(jpn)
 #include "std_library_functions.h"
@@ -22,6 +22,6 @@ extern "C" ARM char* func_020e207c(Struct_0201099c_3* arg0, char* arg1, int arg2
 #else
 // USA: FindNounInTable_020e5294
 extern "C" ARM void* FindNounInTable_020e5294(void* nounTable, int nounId) {
-    return func_020e52a0(nounTable, nounId);
+    return BinarySearchNounTable_020e52a0(nounTable, nounId);
 }
 #endif

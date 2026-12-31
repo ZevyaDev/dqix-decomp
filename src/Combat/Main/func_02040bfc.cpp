@@ -2,12 +2,12 @@
 
 struct Struct_02040bfc {
     char unknown_0_[0x8c];
-    int unknown_8c_;
+    int moveSpeed_8c_;
 };
 
 struct Struct_02040bfc_2 {
     char unknown_0_[0xc8];
-    int unknown_c8_;
+    int moveSpeed_c8_;
 };
 
 struct Struct_02040bfc_3 {
@@ -16,7 +16,7 @@ struct Struct_02040bfc_3 {
 #else
     char unknown1_0_[0x2ec];
 #endif
-    int unknown_2ec_;
+    int moveSpeed_2ec_;
 };
 
 struct Struct_0203d028_22 {
@@ -26,17 +26,17 @@ struct Struct_0203d028_22 {
     struct Struct_02040bfc_3* pGameObject_1c_;
 };
 
-// USA: func_02040bfc
-extern "C" ARM void func_02040bfc(struct Struct_0203d028_22* arg0, int arg1) {
-    if (arg0->pSprite_14_ != 0) {
-        arg0->pSprite_14_->unknown_8c_ = arg1;
+// USA: SetNPCMoveSpeed_02040bfc
+extern "C" ARM void SetNPCMoveSpeed_02040bfc(struct Struct_0203d028_22* npc, int moveSpeed) {
+    if (npc->pSprite_14_ != 0) {
+        npc->pSprite_14_->moveSpeed_8c_ = moveSpeed;
         return;
     }
-    if (arg0->pModelObject_18_ != 0) {
-        arg0->pModelObject_18_->unknown_c8_ = arg1;
+    if (npc->pModelObject_18_ != 0) {
+        npc->pModelObject_18_->moveSpeed_c8_ = moveSpeed;
         return;
     }
-    if (arg0->pGameObject_1c_ != 0) {
-        arg0->pGameObject_1c_->unknown_2ec_ = arg1;
+    if (npc->pGameObject_1c_ != 0) {
+        npc->pGameObject_1c_->moveSpeed_2ec_ = moveSpeed;
     }
 }

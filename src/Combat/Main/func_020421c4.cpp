@@ -79,7 +79,7 @@ extern Script::OpcodeLookupEntry data_020efe20[];
 extern "C" void func_02094a24(struct Struct_020421c4_4*);
 extern "C" void func_0209564c(void*, SafeAllocator*);
 extern "C" void func_020952e4(int);
-extern "C" void func_02042998(struct Struct_020421c4_3*);
+extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
 
 inline void inline_020421c4(void* arg0, void* arg1, unsigned int arg2) {
     data_02107800 = arg0;
@@ -175,10 +175,10 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     func_02094a24((struct Struct_020421c4_4*)allocation);
     func_0209564c(allocation, allocator);
     func_020952e4((int)allocation);
-    func_02042998((struct Struct_020421c4_3*)0x01ff9760);
-    func_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset));
-    func_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset + var17));
-    func_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset + var17 + var18));
+    ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)0x01ff9760);
+    ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset));
+    ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset + var17));
+    ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9760 + fontOffset + var17 + var18));
     data_02107754 = (void*)0x01ff9760;
     if ((char*)0x01ff9760 + fontOffset != 0) {
         data_02107760 = (void*)((char*)0x01ff9760 + fontOffset);
@@ -218,7 +218,7 @@ struct Struct_020421c4_5 {
 };
 
 struct Struct_02107800 {
-    void* unknown_0_;
+    void* pScreenBuffer_0_;
     void* pWindowTiles_4_;
     void* pGlyphCodes_8_;
     void* pSecondWorkBuffer_c_;
@@ -237,11 +237,11 @@ extern char data_020f000b;
 extern char data_020f0023;
 extern char gFontFileName_020f003f;
 
-extern "C" void func_02042944(void*);
+extern "C" void LoadSmallAndLargeFonts_02042944(void*);
 extern "C" void func_02094a24(struct Struct_020421c4_4*);
 extern "C" void func_02094a20(void*, SafeAllocator*);
 extern "C" void func_02094a10(int);
-extern "C" void func_02042998(struct Struct_020421c4_3*);
+extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
 
 // USA: CreateMessageWindow_020421c4
 extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
@@ -262,7 +262,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     allocation = allocator->Allocate(0x400);
     gMessageWindowSpriteAllocator_0210783c.CreateTypeA(allocation, 0x400);
     data_02107800.pMessageWindow_1c_ = (struct Struct_020421c4_5*)allocator->Allocate(0x1e2c);
-    data_02107800.unknown_0_ = allocator->Allocate(0xf99);
+    data_02107800.pScreenBuffer_0_ = allocator->Allocate(0xf99);
     data_02107800.pMessageWindow_1c_->unknown_34_ = allocator->Allocate(0xe0);
     data_02107800.pMessageText_14_ = allocator->Allocate(0x960);
     data_02107800.pGlyphCodes_8_ = allocator->Allocate(0x280);
@@ -270,7 +270,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     data_02107800.pTextBuffer_24_ = allocator->Allocate(0x960);
     data_02107800.pWorkBuffer_18_ = allocator->Allocate(0x960);
     data_02107800.pSecondWorkBuffer_c_ = allocator->Allocate(0x960);
-    func_02042944(allocator);
+    LoadSmallAndLargeFonts_02042944(allocator);
     BackgroundLoader::AddLockGlobal();
 
     tileFileSize = 0;
@@ -309,7 +309,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     func_02094a24((struct Struct_020421c4_4*)allocation);
     func_02094a20(allocation, allocator);
     func_02094a10((int)allocation);
-    func_02042998((struct Struct_020421c4_3*)((char*)0x01ff9740 + fontOffset));
+    ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9740 + fontOffset));
     if ((char*)0x01ff9740 + fontOffset != 0) {
         data_02107800.pFontSet_10_ = (void*)((char*)0x01ff9740 + fontOffset);
     }

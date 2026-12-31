@@ -86,7 +86,7 @@ void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outSize);
 extern "C" void ClearStatusFlags_02048418(unsigned char* gameObject, unsigned short statusFlags);
 extern "C" void ClearTeleportDestinationList_020a8170(struct Struct_ov002_02157634_6* destinationList);
 extern "C" int GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
-extern "C" int func_0202663c(unsigned char* arg0);
+extern "C" int IsTreasureMarkerShown_0202663c(unsigned char* subScreenDisplay);
 extern "C" void InsertAfterQueueHead_02046a3c(struct Struct_ov002_02157d40_9* queue, struct Struct_ov002_02157d40_10* node);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
@@ -95,15 +95,15 @@ extern "C" void ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void SpendMP_02048350(struct Struct_ov002_02157d40_8* member, int mpCost);
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 extern "C" void SetMessageString_02046574(struct Struct_ov002_02157d40_6* window, int index, char* text);
-extern "C" int func_02026a28(struct Struct_ov002_02157d40_11* arg0);
-extern "C" int func_02026abc(struct Struct_ov002_02157d40_12* arg0);
+extern "C" int CountTreasureMarkersWithLoot_02026a28(struct Struct_ov002_02157d40_11* subScreenDisplay);
+extern "C" int CountTreasureMarkersWithLootLeft_02026abc(struct Struct_ov002_02157d40_12* subScreenDisplay);
 extern "C" void func_ov017_021c2688(unsigned char* arg0);
 extern "C" void StartTreasureMarkerLoad_02026678(char* subScreenDisplay);
 extern "C" int CanHideFromMonstersInZone_0201bc94(struct Struct_ov002_02157d40_4* zone);
 extern "C" void func_ov017_021d27a0(int, int, int);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
-extern "C" int func_02026a78(char* arg0);
+extern "C" int UpdateAllTreasureMarkersLootLeft_02026a78(char* subScreenDisplay);
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7* manager, int soundEffectIndex, int handle);
 struct GameObject;
 extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
@@ -127,7 +127,7 @@ extern "C" void LoadTeleportDestinationList_020a818c(void* destinationList, void
 extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
-extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
+extern "C" void RequestMemberRecovery_ov002_0216c42c(void* menu, void* request, void* actionData);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern "C" int SendPartyToTemple_ov017_0219ff58(int gameResources, int isFieldTravel, int isLoadQueued, int isPartyRestored);
@@ -406,7 +406,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     }
                 }
                 if (hasTargetOutsideParty) {
-                    func_ov002_0216c42c(menu, &scratch.request_c8_, actionData);
+                    RequestMemberRecovery_ov002_0216c42c(menu, &scratch.request_c8_, actionData);
                     menu->isItemRequest_1cc6_ = 0;
                     menu->isFieldActionRequest_1cc7_ = 1;
                     InitFieldActionRequest_ov002_02157ce0((char*)(menu->request_1cc8_));
@@ -620,7 +620,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 menu->hasPendingMessage_248a_ = 1;
                 menu->pendingMessageId_2488_ = 0x7548;
                 isCastDone = 0;
-            } else if (func_0202663c(subScreenDisplay) == 0) {
+            } else if (IsTreasureMarkerShown_0202663c(subScreenDisplay) == 0) {
                 func_ov016_0218b5c0(0, -1);
                 menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
                 StartTreasureMarkerLoad_02026678((char*)subScreenDisplay);
@@ -646,9 +646,9 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             } else {
                 if (func_0201b5b0(*zone) != 0) {
                     hasTreasureData = 0;
-                } else if (func_0202663c(subScreenDisplay) != 0) {
-                    menu->treasureCount_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
-                    menu->remainingTreasureCount_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
+                } else if (IsTreasureMarkerShown_0202663c(subScreenDisplay) != 0) {
+                    menu->treasureCount_2490_ = CountTreasureMarkersWithLoot_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
+                    menu->remainingTreasureCount_2494_ = CountTreasureMarkersWithLootLeft_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
                 } else {
                     ClearTreasureMarkers_02026644((char*)subScreenDisplay);
                     BackgroundLoader::AddLockGlobal();
@@ -657,9 +657,9 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     if (LoadTreasureMarkers_02026780(subScreenDisplay, treasureData, scratch.fileSize_8_) == 0) {
                         hasTreasureData = 0;
                     } else {
-                        func_02026a78((char*)subScreenDisplay);
-                        menu->treasureCount_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
-                        menu->remainingTreasureCount_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
+                        UpdateAllTreasureMarkersLootLeft_02026a78((char*)subScreenDisplay);
+                        menu->treasureCount_2490_ = CountTreasureMarkersWithLoot_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
+                        menu->remainingTreasureCount_2494_ = CountTreasureMarkersWithLootLeft_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
                     }
                     BackgroundLoader::RemoveLockGlobal();
                 }
@@ -785,7 +785,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             }
         }
         if (hasTargetOutsideParty) {
-            func_ov002_0216c42c(menu, &scratch.request_28_, actionData);
+            RequestMemberRecovery_ov002_0216c42c(menu, &scratch.request_28_, actionData);
             menu->isItemRequest_1cc6_ = 0;
             menu->isFieldActionRequest_1cc7_ = 1;
             InitFieldActionRequest_ov002_02157ce0((char*)(menu->request_1cc8_));

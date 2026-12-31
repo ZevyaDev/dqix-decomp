@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 // KEEP-NAME
-// USA: func_0200af90
+// USA: ConvertDoubleToUnsignedInt_0200af90
 extern "C" ARM
-asm unsigned int func_0200af90(double x)
+asm unsigned int ConvertDoubleToUnsignedInt_0200af90(double x)
 {
     tst r1, #0x80000000
     bne _L38

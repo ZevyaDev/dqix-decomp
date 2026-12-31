@@ -66,10 +66,10 @@ struct Struct_ov017_021af66c {
 #else
     unsigned char unknown1_3_[0xcc - 3];
 #endif
-    unsigned char unknown_cc_;
+    unsigned char luidaEventMode_cc_;
     unsigned char objectIndex_cd_;
     unsigned char gender_ce_;
-    unsigned char unknown_cf_;
+    unsigned char luidaEventScene_cf_;
 };
 
 struct Struct_ov017_021af66c_2 {
@@ -80,7 +80,7 @@ struct Struct_ov017_021af66c_2 {
 struct Struct_ov017_021af66c_3 {
     unsigned short currentZoneID_0_;
     unsigned char unknown_2_[6];
-    int pMapRecord_8_;
+    int pMapListEntry_8_;
 };
 
 struct LocalWireless_0202b2f0;
@@ -95,7 +95,7 @@ extern "C" void* func_0202ae18();
 extern "C" void EndLocalWirelessSession_ov017_021c37a4();
 extern "C" Struct_ov017_021af66c_3* GetZone3D_02012fe4();
 extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021af66c* node, int isRestart);
-extern "C" void SetUpLuidaEventTask_ov017_021bbae4(Struct_ov017_021af66c* eventTask, int mapRecord, int arg2);
+extern "C" void SetUpLuidaEventTask_ov017_021bbae4(Struct_ov017_021af66c* eventTask, int mapListEntry, int luidaEventMode);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* battleManager);
@@ -112,7 +112,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov000_02163b14(void* arg0, void* arg1);
-extern "C" void func_ov000_02163b40(void* arg0);
+extern "C" void AddPendingMembersToBattleIfCommandInputActive_ov000_02163b40(void* battleScene);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void AdvanceQueue_02046968(Struct_02046968* queue);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -177,18 +177,18 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
             Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
             if (eventTask->isQueued_2_ == 0) {
                 ResetEventTask_ov017_021baedc(eventTask, 1);
-                SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->pMapRecord_8_, 2);
+                SetUpLuidaEventTask_ov017_021bbae4(eventTask, zone->pMapListEntry_8_, 2);
                 eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
                 eventTask->gender_ce_ = currentLeader->pPartyMemberData_150_->gender_49c_0_;
-                eventTask->unknown_cc_ = 1;
-                eventTask->unknown_cf_ = 3;
+                eventTask->luidaEventMode_cc_ = 1;
+                eventTask->luidaEventScene_cf_ = 3;
                 AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)eventTask);
             }
             ClearFlags00(gameResources, 0x40);
         } else {
             QueueReturnHomeTask_ov017_0219577c(0, 0, 0);
             Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
-            if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {
+            if (eventTask->isQueued_2_ != 0 && eventTask->luidaEventScene_cf_ == 2) {
                 ClearNoticeQueue_02093a14(noticeQueue);
                 RestartMapDisplay_020dc2d0(0);
             }
@@ -209,7 +209,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
     if (battleManager->isQueued_2_ != 0) {
         void* battleScene = func_ov017_021b8468(battleManager);
         if (battleScene != 0) {
-            func_ov000_02163b40(battleScene);
+            AddPendingMembersToBattleIfCommandInputActive_ov000_02163b40(battleScene);
         }
     }
     if (task->isFinished_1_ == 0) {
@@ -225,7 +225,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
     AdvanceQueue_02046968((Struct_02046968*)queue);
     Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
     int isControlRestored = 1;
-    if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {
+    if (eventTask->isQueued_2_ != 0 && eventTask->luidaEventScene_cf_ == 2) {
         isControlRestored = 0;
     }
     if (isControlRestored) {

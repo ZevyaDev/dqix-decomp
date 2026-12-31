@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 struct Struct_02038500 {
-    int unknown_0_;
+    int x_0_;
     int y_4_;
     int z_8_;
 };
 
-// USA: func_02038500
-extern "C" ARM void func_02038500(struct Struct_02038500* arg0, int arg1, int arg2, int arg3) {
-    arg0->unknown_0_ = arg1;
-    arg0->y_4_ = arg2;
-    arg0->z_8_ = arg3;
+// USA: SetVector3fixComponents_02038500
+extern "C" ARM void SetVector3fixComponents_02038500(struct Struct_02038500* vec, int x, int y, int z) {
+    vec->x_0_ = x;
+    vec->y_4_ = y;
+    vec->z_8_ = z;
 }

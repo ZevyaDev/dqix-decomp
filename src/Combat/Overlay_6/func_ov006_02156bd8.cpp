@@ -24,10 +24,10 @@ struct Struct_ov006_02154614_2 {
     char unknown_0_[Enum_ov006_02156bd8_1908];
     unsigned short flags_774_;
     char unknown_776_[0x7];
-    signed char unknown_77d_;
+    signed char loadedSpriteSet_77d_;
     char unknown_77e_[0x1d];
     unsigned char unknown_79b_0_ : 1;
-    unsigned char unknown_79b_1_ : 1;
+    unsigned char isShown_79b_1_ : 1;
 };
 
 struct Struct_ov006_02156e54 {

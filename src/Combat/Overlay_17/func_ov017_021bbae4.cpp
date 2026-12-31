@@ -44,16 +44,16 @@ struct Struct_ov017_021bbae4 {
     short facing_60_;
     char fontName_62_[7];
     char unknown_69_[Enum_ov017_021bbae4_204 - 0x69];
-    unsigned char unknown_cc_;
+    unsigned char luidaEventMode_cc_;
 };
 
 // USA: SetUpLuidaEventTask_ov017_021bbae4
-extern "C" ARM void SetUpLuidaEventTask_ov017_021bbae4(struct Struct_ov017_021bbae4* eventTask, unsigned char* mapRecord, unsigned char arg2) {
+extern "C" ARM void SetUpLuidaEventTask_ov017_021bbae4(struct Struct_ov017_021bbae4* eventTask, unsigned char* mapListEntry, unsigned char luidaEventMode) {
     if (eventTask->isQueued_2_ != 0) {
         return;
     }
     ResetEventTask_ov017_021baedc(eventTask, 1);
-    eventTask->unknown_cc_ = arg2;
+    eventTask->luidaEventMode_cc_ = luidaEventMode;
 
     GameState* gameState = GameState::GetInstance();
     char* gameStateBytes = (char*)gameState;
@@ -66,8 +66,8 @@ extern "C" ARM void SetUpLuidaEventTask_ov017_021bbae4(struct Struct_ov017_021bb
     eventTask->unknown_10_ = 1;
     eventTask->hasPosition_11_ = 0;
 
-    eventTask->zoneId_1a_ = *(unsigned short*)mapRecord;
-    memcpy(eventTask->name_1e_, mapRecord + 5, 7);
+    eventTask->zoneId_1a_ = *(unsigned short*)mapListEntry;
+    memcpy(eventTask->name_1e_, mapListEntry + 5, 7);
 
     memcpy(eventTask->filename_3e_, gLuidaEventScriptFileName_ov017_021d7d8a, 0xc);
 

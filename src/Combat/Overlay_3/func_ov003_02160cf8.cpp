@@ -36,7 +36,7 @@ struct Struct_ov003_02160cf8_2 {
 };
 
 extern "C" void InitMemberInfoPanel_ov003_021672e4(struct Struct_ov003_02160cf8_2* memberInfoPanel, int page, int memberIndex);
-extern "C" void func_ov003_0216724c(struct Struct_ov003_02160cf8_2* arg0, SafeAllocator* arg1);
+extern "C" void AllocateMemberInfoPanelBuffers_ov003_0216724c(struct Struct_ov003_02160cf8_2* memberInfoPanel, SafeAllocator* allocator);
 extern "C" int UpdateMemberInfoPanelLoad_ov003_0216759c(struct Struct_ov003_02160cf8_2* memberInfoPanel);
 
 struct Struct_ov003_02160cf8 {
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov003_02160cf8(struct Struct_ov003_02160cf8* arg0) {
 			arg0->memberInfoPanelAllocator_23c_.Reset();
 			InitMemberInfoPanel_ov003_021672e4(arg0->pMemberInfoPanel_318_, 0, -1);
 			arg0->pMemberInfoPanel_318_->unknown_0_ = arg0->pCharacterData_398_;
-			func_ov003_0216724c(arg0->pMemberInfoPanel_318_, &arg0->memberInfoPanelAllocator_23c_);
+			AllocateMemberInfoPanelBuffers_ov003_0216724c(arg0->pMemberInfoPanel_318_, &arg0->memberInfoPanelAllocator_23c_);
 			arg0->step_4a8_++;
 		}
 	} else if (arg0->step_4a8_ == 2) {

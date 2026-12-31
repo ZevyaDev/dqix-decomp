@@ -99,7 +99,7 @@ extern "C" int GetBeffSizeKeys_02055168(Struct_020546c8*);
 extern "C" void* GetBeffEmitterTransformKeys_020550a8(Struct_020546c8*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void* GetBeffLaunchKeys_020550d8(Struct_020546c8*);
-extern "C" void* func_020550f0(Struct_020546c8*);
+extern "C" void* GetBeffEmitterSettings_020550f0(Struct_020546c8*);
 extern "C" void* GetBeffSpawnPlacement_02055090(Struct_020546c8*);
 extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4*, Struct_020557a4*);
 
@@ -196,7 +196,7 @@ extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
             emitter->baseDirectionSteps_b0_[2] = (secondKey->pKey_0_->directionZ_c_ - firstKey->pKey_0_->directionZ_c_) / (float)(secondKey->pKey_0_->frame_0_ - firstKey->pKey_0_->frame_0_);
         }
     }
-    Struct_02056d80_2* emitterSettings = (Struct_02056d80_2*)func_020550f0(emitter->pBeffResource_30_);
+    Struct_02056d80_2* emitterSettings = (Struct_02056d80_2*)GetBeffEmitterSettings_020550f0(emitter->pBeffResource_30_);
     emitter->age_4_ = 0;
     emitter->lifetime_8_ = emitterSettings->spawnDuration_0_ + emitterSettings->startDelay_1_;
     emitter->isLooped_c_ = emitterSettings->isLooped_2_;

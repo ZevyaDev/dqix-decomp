@@ -25,8 +25,8 @@ extern "C" void UpdateBattleWeaponTypeMenu_ov000_0217d87c(struct Struct_ov000_02
 extern "C" void UpdateBattleEquipItemMenu_ov000_0217db4c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217dcf0(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217de64(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_0217df08(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_0217e46c(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateEnemyStatusMessage_ov000_0217df08(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
+extern "C" void CancelFleeCommandOnInput_ov000_0217e46c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217e558(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void UpdateCoOpDeGraceTargetMenu_ov000_0217e870(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMenuMessage_ov000_0217eb28(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
@@ -80,10 +80,10 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         func_ov000_0217de64(battleUI, panelCount, enemyTargetCount);
         break;
     case 10:
-        func_ov000_0217df08(battleUI, panelCount, enemyTargetCount);
+        UpdateEnemyStatusMessage_ov000_0217df08(battleUI, panelCount, enemyTargetCount);
         break;
     case 11:
-        func_ov000_0217e46c(battleUI, panelCount, enemyTargetCount);
+        CancelFleeCommandOnInput_ov000_0217e46c(battleUI, panelCount, enemyTargetCount);
         break;
     case 23:
         func_ov000_0217e558(battleUI, panelCount, enemyTargetCount);

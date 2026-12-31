@@ -37,8 +37,8 @@ struct Struct_ov000_02176500_3 {
 extern int gMemberCommandMenuOrder_ov000_021834f8[6];
 
 // USA: BuildPanelCommandMenuText_ov000_02176500
-extern "C" ARM void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_02176500_3* panel, char* text, int hasFrame) {
-    if (text == NULL || panel->pStringList_4_ == NULL) {
+extern "C" ARM void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_02176500_3* panel, char* textBuffer, int hasFrame) {
+    if (textBuffer == NULL || panel->pStringList_4_ == NULL) {
         return;
     }
     GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
@@ -51,23 +51,23 @@ extern "C" ARM void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000
     }
     int selectedCommandType = panel->commandType_1c_;
     if (hasFrame) {
-        AppendFrameTag_02041c08(text, selectedCommandType, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, selectedCommandType, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(text, selectedCommandType);
+    AppendCursorTag_02041ea4(textBuffer, selectedCommandType);
     for (int i = 0; i < 6; i++) {
         int commandType = gMemberCommandMenuOrder_ov000_021834f8[i];
         if (var1 == 0 && commandType == 5) {
-            AppendTextColorTag_02041e70(text, 3);
+            AppendTextColorTag_02041e70(textBuffer, 3);
         }
-        AppendMenuEntry_02041b70(text, commandType, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString((short)(commandType + 0x7534))));
+        AppendMenuEntry_02041b70(textBuffer, commandType, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString((short)(commandType + 0x7534))));
         if (i == 5) {
             return;
         }
         if (i & 1) {
-            AppendText_02042058(text, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString(0)));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)(panel->pStringList_4_))->GetString(0)));
         } else {
-            AppendXPositionTag_02041a28(text, 0x45);
+            AppendXPositionTag_02041a28(textBuffer, 0x45);
         }
-        AppendTextColorTag_02041e70(text, 0xf);
+        AppendTextColorTag_02041e70(textBuffer, 0xf);
     }
 }

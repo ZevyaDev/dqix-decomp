@@ -3,53 +3,53 @@
 
 extern "C" void RotateDirectionBitmask_0201a108(void* zone, unsigned char* directionBitmask, int quarterTurns);
 
-// USA: func_02019f6c
-extern "C" ARM void func_02019f6c(void* arg0, unsigned char* arg1, int arg2) {
-    unsigned char var0[9];
-    int var1;
-    memcpy(var0, arg1, 9);
+// USA: RotateDirectionBitmasks_02019f6c
+extern "C" ARM void RotateDirectionBitmasks_02019f6c(void* zone, unsigned char* directionBitmasks, int quarterTurns) {
+    unsigned char unrotatedBitmasks[9];
+    int i;
+    memcpy(unrotatedBitmasks, directionBitmasks, 9);
 
-    switch (arg2) {
+    switch (quarterTurns) {
     case 1:
-        arg1[0] = var0[2];
-        arg1[1] = var0[5];
-        arg1[2] = var0[8];
-        arg1[3] = var0[1];
-        arg1[4] = var0[4];
-        arg1[5] = var0[7];
-        arg1[6] = var0[0];
-        arg1[7] = var0[3];
-        arg1[8] = var0[6];
-        for (var1 = 0; var1 < 9; var1++) {
-            RotateDirectionBitmask_0201a108(arg0, arg1 + var1, 1);
+        directionBitmasks[0] = unrotatedBitmasks[2];
+        directionBitmasks[1] = unrotatedBitmasks[5];
+        directionBitmasks[2] = unrotatedBitmasks[8];
+        directionBitmasks[3] = unrotatedBitmasks[1];
+        directionBitmasks[4] = unrotatedBitmasks[4];
+        directionBitmasks[5] = unrotatedBitmasks[7];
+        directionBitmasks[6] = unrotatedBitmasks[0];
+        directionBitmasks[7] = unrotatedBitmasks[3];
+        directionBitmasks[8] = unrotatedBitmasks[6];
+        for (i = 0; i < 9; i++) {
+            RotateDirectionBitmask_0201a108(zone, directionBitmasks + i, 1);
         }
         break;
     case 2:
-        arg1[0] = var0[8];
-        arg1[1] = var0[7];
-        arg1[2] = var0[6];
-        arg1[3] = var0[5];
-        arg1[4] = var0[4];
-        arg1[5] = var0[3];
-        arg1[6] = var0[2];
-        arg1[7] = var0[1];
-        arg1[8] = var0[0];
-        for (var1 = 0; var1 < 9; var1++) {
-            RotateDirectionBitmask_0201a108(arg0, arg1 + var1, 2);
+        directionBitmasks[0] = unrotatedBitmasks[8];
+        directionBitmasks[1] = unrotatedBitmasks[7];
+        directionBitmasks[2] = unrotatedBitmasks[6];
+        directionBitmasks[3] = unrotatedBitmasks[5];
+        directionBitmasks[4] = unrotatedBitmasks[4];
+        directionBitmasks[5] = unrotatedBitmasks[3];
+        directionBitmasks[6] = unrotatedBitmasks[2];
+        directionBitmasks[7] = unrotatedBitmasks[1];
+        directionBitmasks[8] = unrotatedBitmasks[0];
+        for (i = 0; i < 9; i++) {
+            RotateDirectionBitmask_0201a108(zone, directionBitmasks + i, 2);
         }
         break;
     case 3:
-        arg1[0] = var0[6];
-        arg1[1] = var0[3];
-        arg1[2] = var0[0];
-        arg1[3] = var0[7];
-        arg1[4] = var0[4];
-        arg1[5] = var0[1];
-        arg1[6] = var0[8];
-        arg1[7] = var0[5];
-        arg1[8] = var0[2];
-        for (var1 = 0; var1 < 9; var1++) {
-            RotateDirectionBitmask_0201a108(arg0, arg1 + var1, 3);
+        directionBitmasks[0] = unrotatedBitmasks[6];
+        directionBitmasks[1] = unrotatedBitmasks[3];
+        directionBitmasks[2] = unrotatedBitmasks[0];
+        directionBitmasks[3] = unrotatedBitmasks[7];
+        directionBitmasks[4] = unrotatedBitmasks[4];
+        directionBitmasks[5] = unrotatedBitmasks[1];
+        directionBitmasks[6] = unrotatedBitmasks[8];
+        directionBitmasks[7] = unrotatedBitmasks[5];
+        directionBitmasks[8] = unrotatedBitmasks[2];
+        for (i = 0; i < 9; i++) {
+            RotateDirectionBitmask_0201a108(zone, directionBitmasks + i, 3);
         }
         break;
     }

@@ -155,7 +155,7 @@ extern "C" void InitEquipmentBag_0207c258(void* bag);
 extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
-extern "C" void func_0207c6a8(unsigned char* arg0, unsigned int arg1, unsigned char arg2);
+extern "C" void SetEquipmentBagCategoryByte_0207c6a8(unsigned char* bag, unsigned int category, unsigned char value);
 extern "C" unsigned short* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
@@ -225,7 +225,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         memcpy(var11, &arg0->equipmentItemIds_1f30_[var9], var13 * 2);
         memcpy(var12, &arg0->equipmentCounts_2710_[var9], var13);
         var9 += var13;
-        func_0207c6a8(var1->unknown_1d4_, var10, arg0->unknown_2b00_[var10]);
+        SetEquipmentBagCategoryByte_0207c6a8(var1->unknown_1d4_, var10, arg0->unknown_2b00_[var10]);
     }
 
     memcpy(var1->unknown_e04_, arg0->importantBag_2b08_, sizeof(arg0->importantBag_2b08_));

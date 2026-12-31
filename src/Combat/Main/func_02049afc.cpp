@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02049afc
-extern "C" ARM int func_02049afc(unsigned char* arg0) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x13c);
-    if (var0 == 0) {
+// USA: HasCombatantSidestepStepsLeft_02049afc
+extern "C" ARM int HasCombatantSidestepStepsLeft_02049afc(unsigned char* combatant) {
+    unsigned char* battleState = *(unsigned char**)(combatant + 0x13c);
+    if (battleState == 0) {
         return 0;
     }
-    return var0[0x4f] != 0;
+    return battleState[0x4f] != 0;
 }

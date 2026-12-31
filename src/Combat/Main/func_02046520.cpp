@@ -8,7 +8,7 @@ enum { Enum_02046520_1004 = 0x2bc };
 enum { Enum_02046520_1004 = 0x3ec };
 #endif
 
-// USA: func_02046520
-extern "C" ARM void func_02046520(char* arg0, char* arg1) {
-    func_020464a4(arg1, arg0 + Enum_02046520_1004, 0x40);
+// USA: SetMessageName_02046520
+extern "C" ARM void SetMessageName_02046520(char* messageWindow, char* name) {
+    func_020464a4(name, messageWindow + Enum_02046520_1004, 0x40);
 }

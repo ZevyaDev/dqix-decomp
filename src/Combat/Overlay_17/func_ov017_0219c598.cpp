@@ -10,7 +10,7 @@ enum { Enum_ov017_0219c598_108 = 0x6c };
 
 extern "C" void* GetZone3D_02012fe4(void);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_020399b0(GameObject* arg0, unsigned short arg1, int* arg2, int arg3);
+extern "C" void PlacePartyMemberOnZoneEntry_020399b0(GameObject* partyMember, unsigned short zoneId, int* position, int facing);
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
@@ -59,14 +59,14 @@ extern "C" ARM void PlacePartyOnZoneEntry_ov017_0219c598(int* requestedPosition,
     for (i = 0; i < party[0xf7c]; i++) {
         GameObject* partyMember = gameState->GetPartyMemberByIndex((party + i)[0xf78]);
         if (partyMember != 0) {
-            func_020399b0(partyMember, *(unsigned short*)zone, placementPosition, reducedFacing);
+            PlacePartyMemberOnZoneEntry_020399b0(partyMember, *(unsigned short*)zone, placementPosition, reducedFacing);
         }
     }
 
     if (party[0xf7d] != 0) {
         GameObject* npcCompanion = gameState->GetPartyMemberByIndex(0xce);
         if (npcCompanion != 0) {
-            func_020399b0(npcCompanion, *(unsigned short*)zone, placementPosition, reducedFacing);
+            PlacePartyMemberOnZoneEntry_020399b0(npcCompanion, *(unsigned short*)zone, placementPosition, reducedFacing);
         }
     }
 }

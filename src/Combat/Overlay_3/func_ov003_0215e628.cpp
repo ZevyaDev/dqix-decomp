@@ -14,10 +14,10 @@ struct Struct_ov003_0215e4c8 {
     signed char keyCount_3_;
     short* unknown_4_;
 };
-extern "C" void func_ov003_0215e4c8(struct Struct_ov003_0215e4c8* arg0);
+extern "C" void InitKeyGrid_ov003_0215e4c8(struct Struct_ov003_0215e4c8* keyGrid);
 
 struct Struct_02000c9c_84;
-extern "C" void func_ov003_0215e898(struct Struct_02000c9c_84* arg0, struct Struct_ov003_0215e4c8* arg1);
+extern "C" void AddKeyGrid_ov003_0215e898(struct Struct_02000c9c_84* keyList, struct Struct_ov003_0215e4c8* keyGrid);
 
 struct Struct_ov003_02180cb8 {
     void* unknown_0_;
@@ -28,7 +28,7 @@ extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
 // USA: func_ov003_0215e628
 extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
     struct Struct_ov003_0215e4c8 var0;
-    func_ov003_0215e4c8(&var0);
+    InitKeyGrid_ov003_0215e4c8(&var0);
     var0.layoutMask_0_ = ((Script::Parameter*)&arg0[0])->ToInt();
     var0.columnCount_1_ = ((Script::Parameter*)&arg0[1])->ToInt();
     struct Struct_0201c1c8* var1 = &arg0[2];
@@ -44,6 +44,6 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
             var3++;
         }
     }
-    func_ov003_0215e898(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);
+    AddKeyGrid_ov003_0215e898(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);
     return 1;
 }

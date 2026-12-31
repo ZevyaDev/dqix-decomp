@@ -42,7 +42,7 @@ struct Struct_ov017_021bbc10 {
 #endif
     unsigned char isZoneEntryEvent_9c_;
     unsigned char unknown_9d_[0xcc - 0x9d];
-    unsigned char unknown_cc_;
+    unsigned char luidaEventMode_cc_;
     unsigned char objectIndex_cd_;
     unsigned char unknown_ce_[0xd0 - 0xce];
     unsigned char unknown_d0_[0x10];
@@ -65,7 +65,7 @@ extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
-extern "C" void func_02053ed8(void* arg0);
+extern "C" void SavePartyMemberPlacement_02053ed8(void* member);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" void PauseMovementUpdate_02033fcc(Struct_02033fcc*);
@@ -133,7 +133,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
             GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, *(unsigned char*)(party + i + 0xf78));
             if (partyMemberBase != NULL) {
                 SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 3);
-                func_02053ed8(partyMemberBase);
+                SavePartyMemberPlacement_02053ed8(partyMemberBase);
             }
         }
     }
@@ -163,10 +163,10 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
 
     if (eventTask->isZoneEntryEvent_9c_ != 0) {
         eventTask->loadTaskId_74_ = loader->QueueLoadFile(gZoneEntryEventListPath_ov017_021d7d9e, NULL);
-    } else if (eventTask->unknown_cc_ != 0) {
-        char* mapRecord = *(char**)((char*)GetZone3D_02012fe4() + 8);
-        if (gameState->GetGameObjectByIndex(eventTask->objectIndex_cd_) == NULL || strstr(mapRecord + 5, gQuestersRestZonePrefix_ov017_021d7db8) == NULL ||
-            strstr(mapRecord + 5, gQuestersRestLobbyZoneSuffix_ov017_021d7dbb) == NULL) {
+    } else if (eventTask->luidaEventMode_cc_ != 0) {
+        char* mapListEntry = *(char**)((char*)GetZone3D_02012fe4() + 8);
+        if (gameState->GetGameObjectByIndex(eventTask->objectIndex_cd_) == NULL || strstr(mapListEntry + 5, gQuestersRestZonePrefix_ov017_021d7db8) == NULL ||
+            strstr(mapListEntry + 5, gQuestersRestLobbyZoneSuffix_ov017_021d7dbb) == NULL) {
             SetBrightness(gameResources, 0, 0x28);
             EndEventTask_ov017_021bb27c(eventTask);
             eventTask->isFinished_1_ = 1;

@@ -17,7 +17,7 @@
 struct Struct_02018300_3;
 struct GameState_02010834;
 struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[28]; };
-struct Struct_ov017_021a6c2c_3 { char unknown_0_[0xc40]; TextureVRAMArea_0203d028 effectTextureVRAMArea_c40_; };
+struct Struct_ov017_021a6c2c_3 { char unknown_0_[0xc40]; TextureVRAMArea_0203d028 effectTextureArena_c40_; };
 struct Struct_02108760_5 { unsigned char unknown_0_[0xd0]; };
 struct Struct_ov017_021a6c2c_4 {
     unsigned short currentZoneID_0_;
@@ -119,12 +119,12 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
         loader->GetLoadedFileByID(task->loadTaskId_44_, &loadedFile, &fileSize);
         task->allocator_30_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x7000), 0x7000);
         task->allocator_30_.Reset();
-        TextureVRAMArea_0203d028* textureVRAMArea = &inline_ov017_021a6c2c(gameResources)->effectTextureVRAMArea_c40_;
-        ((TextureArena*)(textureVRAMArea))->Reset();
+        TextureVRAMArea_0203d028* textureArena = &inline_ov017_021a6c2c(gameResources)->effectTextureArena_c40_;
+        ((TextureArena*)(textureArena))->Reset();
         void* fileData = task->allocator_30_.Allocate(fileSize);
         memcpy(fileData, loadedFile, fileSize);
         CleanInvalidateCacheRange((const void*)(fileData), fileSize);
-        AddEffectResource_02057e6c(effectManager, 13, &task->allocator_30_, fileData, fileSize, textureVRAMArea);
+        AddEffectResource_02057e6c(effectManager, 13, &task->allocator_30_, fileData, fileSize, textureArena);
         loader->RemoveTask(task->loadTaskId_44_);
         task->loadTaskId_44_ = -1; task->elapsedTicks_c_ = 0; task->step_8_++;
     } else if (task->step_8_ == 3) {

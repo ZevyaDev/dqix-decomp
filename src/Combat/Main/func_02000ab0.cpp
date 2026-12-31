@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_02000ab0  (semantic: NitroSDK crt0 CP15 / protection-unit setup)
+// USA: InitializeMemoryRegionsAndCaches_02000ab0  (semantic: NitroSDK crt0 CP15 / protection-unit setup)
 
 extern "C" char data_027e0021[];
 extern "C" char gDTCMData_027e0000[];
 
-extern "C" ARM asm void func_02000ab0(void) {
+extern "C" ARM asm void InitializeMemoryRegionsAndCaches_02000ab0(void) {
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, =0xf9005
     bic r0, r0, r1

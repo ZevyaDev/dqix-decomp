@@ -66,7 +66,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* 
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(void* battle, short* indices, int maxCount, int arg3);
 extern "C" int CountActiveEffectSlots_02058618(void* arg0);
 extern "C" unsigned char* GetBattleNumberPopups_02039e70(void);
-extern "C" int func_0203a5d0(unsigned char* arg0);
+extern "C" int IsBattleNumberPopupQueueEmpty_0203a5d0(unsigned char* popups);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" int IsResultDisplayListEmpty_ov025_021ed0fc(void* resultDisplays);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
@@ -128,7 +128,7 @@ extern "C" ARM int TryFinishBattleActionPlayback_ov025_021dc940(Struct_ov025_021
     if (CountActiveEffectSlots_02058618(effectManager) > 0) {
         return 0;
     }
-    if (func_0203a5d0(GetBattleNumberPopups_02039e70()) == 0) {
+    if (IsBattleNumberPopupQueueEmpty_0203a5d0(GetBattleNumberPopups_02039e70()) == 0) {
         return 0;
     }
     if (IsBattleMessageQueueIdle_ov025_021ed2f4(battleScene->messageQueue_890_) == 0) {

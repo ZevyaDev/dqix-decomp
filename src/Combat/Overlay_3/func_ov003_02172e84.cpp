@@ -189,13 +189,13 @@ struct Struct_ov003_02172e84_7 {
 extern "C" Struct_ov003_02172e84_3 *GetMessageWindow_020421a0();
 extern "C" const char *FindStringInList_02072a68(StringList_02072a68_2 *stringList, int stringId);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int arg2);
+extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int isDrawnOnBG);
 extern char data_ov003_0217eb9b[];
 extern char gStringFormat_ov003_jpn_0217ebff[];
 extern char gProfileTitlePathFormat_ov003_jpn_0217ec02[];
 extern char data_ov003_0217ec1d[];
 #else
-extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" Struct_ov003_02172e84_6 *GetZone3D_02012fe4(void);
 extern "C" void __clear(void *arg0, int arg1);

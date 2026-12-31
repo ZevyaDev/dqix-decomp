@@ -50,7 +50,7 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void RestoreSavedFollowCameraAngle_020a2744(char* camera);
-extern "C" int func_ov003_0217c2a0(int arg0);
+extern "C" int SetMainScreenOnTop_ov003_0217c2a0(int isOnTop);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
 // USA: EndEnemyAppearance_ov003_0217c7a0
@@ -112,7 +112,7 @@ extern "C" ARM void EndEnemyAppearance_ov003_0217c7a0(Struct_ov003_0217c7a0_2* l
         SetCameraOrbitFromArray_0202e694(camera, legacyBossMapGift->savedCameraOrbit_150_);
         EnableCameraFollow_020a2794(camera);
         RestoreSavedFollowCameraAngle_020a2744((char*)camera);
-        func_ov003_0217c2a0(0);
+        SetMainScreenOnTop_ov003_0217c2a0(0);
         ClearGameObjectByIndex_0200fd48(gameState, 0xa0);
         legacyBossMapGift->isFinished_143_ = 1;
     }

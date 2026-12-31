@@ -31,7 +31,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" int func_ov002_021573f8(void *arg0, int arg1);
+extern "C" int GetOrganiseItemsMemberIndex_ov002_021573f8(void *menu, int rowIndex);
 extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void *GetParty_02010828(GameState *gameState);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateEverydayItemsWindow_ov002_02162964(char *arg0) {
                     *(unsigned char *) (arg0 + RG(0x1c32, 0x1afa)) = 0;
                     SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 4, 1);
                     *(short *) (arg0 + RG(0x1bf0, 0x1ab8)) = *(unsigned char *) (arg0 + RG(0x2521, 0x2351)) = 1;
-                    SEL                                = func_ov002_021573f8(arg0, 1);
+                    SEL                                = GetOrganiseItemsMemberIndex_ov002_021573f8(arg0, 1);
                     *(short *) (arg0 + RG(0x1c12, 0x1ada))         = 0;
                     *(short *) (arg0 + RG(0x1c28, 0x1af0))         = 0x238d;
                     *(short *) (arg0 + RG(0x1c2a, 0x1af2))         = -1;

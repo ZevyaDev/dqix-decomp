@@ -3,7 +3,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" ARM int func_ov031_0220547c(void* arg0);
-extern "C" ARM void func_ov031_02205524(void* arg0, void* arg1);
+extern "C" ARM void InitSocketFromSettings_ov031_02205524(void* socket, void* socketSettings);
 extern "C" ARM void func_ov031_022070c8(void* arg0);
 
 typedef void* (*Type_01ff8300_2)(int size);
@@ -18,7 +18,7 @@ extern "C" ARM void* AllocateSocket_ov031_02205414(void* socketSettings) {
     socket = gIPStackConfig_ov031_022496a4->pIPStackAllocateFunction_18_(socketSize);
     if (socket != NULL) {
         VectorizedMemset(socket, 0, socketSize);
-        func_ov031_02205524(socket, socketSettings);
+        InitSocketFromSettings_ov031_02205524(socket, socketSettings);
         func_ov031_022070c8(socket);
     }
     SetIRQInterruptState(priorState);

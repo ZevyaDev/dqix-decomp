@@ -171,12 +171,12 @@ extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void func_ov017_021b71d8(Struct_ov017_021b790c_4* arg0);
 extern "C" void SetUpBattle_ov017_021b7284(Struct_ov017_021b790c_4* battleManager);
 extern "C" int GetMusicState_0209ca68(char* manager);
-extern "C" void ResetBattleTransitionTask_ov017_021b621c(void* node, void* allocator, void* effectObject);
+extern "C" void InitBattleTransitionTask_ov017_021b621c(void* node, void* allocator, void* effectObject);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" void UpdateBattleScene_ov000_02160620(void* battleScene);
 extern "C" int IsBattleSceneFinished_ov000_02161264(void* battleScene);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void func_02054248(void* arg0);
+extern "C" void ApplyDeferredPartyMemberDeathState_02054248(void* partyMember);
 extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWipedOut);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
@@ -228,9 +228,9 @@ extern "C" void* GetColorFade_020704fc(void);
 extern "C" void StartColorFadeToColor_02070900(Struct_02070900_2* colorFade, Struct_02070900* color, unsigned int frames);
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8* colorFade);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetMessageWindowBottomLayout_02042b3c(void* messageWindow);
 #if defined(jpn)
@@ -272,7 +272,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         if (GetMusicState_0209ca68(gMusicManager_02109bf4) != 2) {
             Queue_020469f8* queue = *(Queue_020469f8**)(gameResources + 0x3000 + SCENE_NODES_021b790c);
             QueueNode_020469f8_2* node = *(QueueNode_020469f8_2**)(gameResources + 0x3000 + SCENE_NODE_021b790c);
-            ResetBattleTransitionTask_ov017_021b621c(node, 0, 0);
+            InitBattleTransitionTask_ov017_021b621c(node, 0, 0);
             *(unsigned short*)((char*)node + 0xfe) = battleManager->scriptedBattleId_28_;
             PrependToQueue_020469f8(queue, node);
         }
@@ -289,7 +289,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         for (i = 0; i < 4; i++) {
             GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(memberBaseGameState, i);
             if (partyMemberBase != NULL) {
-                func_02054248(partyMemberBase);
+                ApplyDeferredPartyMemberDeathState_02054248(partyMemberBase);
             }
         }
         if (battleManager->pBattle_6b0_->battleOutcome_8e14_ == 2) {

@@ -6,35 +6,35 @@ struct Struct_ov031_0224954c {
 
 extern Struct_ov031_0224954c gDecimalPlaceValues_ov031_0224954c;
 
-// USA: func_ov031_02242dd4
-extern "C" ARM int func_ov031_02242dd4(char* arg0, unsigned int arg1) {
-    Struct_ov031_0224954c var0 = gDecimalPlaceValues_ov031_0224954c;
-    unsigned int* var1 = var0.placeValues_0_;
-    int var2;
-    int var3 = 0;
-    var2 = 0;
-    bool var4 = false;
+// USA: WriteDecimalDigits_ov031_02242dd4
+extern "C" ARM int WriteDecimalDigits_ov031_02242dd4(char* outText, unsigned int value) {
+    Struct_ov031_0224954c placeValueTable = gDecimalPlaceValues_ov031_0224954c;
+    unsigned int* placeValues = placeValueTable.placeValues_0_;
+    int placeIndex;
+    int digitCount = 0;
+    placeIndex = 0;
+    bool hasDigit = false;
     do {
-        unsigned int var5 = var1[var2];
-        if (arg1 >= var5) {
-            unsigned int var6 = arg1 / var5;
-            unsigned int var7 = var6 * var5;
-            var4 = true;
-            if (arg0 != 0) {
-                arg0[var3] = var6 + '0';
+        unsigned int placeValue = placeValues[placeIndex];
+        if (value >= placeValue) {
+            unsigned int digit = value / placeValue;
+            unsigned int digitAmount = digit * placeValue;
+            hasDigit = true;
+            if (outText != 0) {
+                outText[digitCount] = digit + '0';
             }
-            arg1 -= var7;
-            var3++;
-        } else if (var4 != 0) {
-            if (arg0 != 0) {
-                arg0[var3] = '0';
+            value -= digitAmount;
+            digitCount++;
+        } else if (hasDigit != 0) {
+            if (outText != 0) {
+                outText[digitCount] = '0';
             }
-            var3++;
+            digitCount++;
         }
-        var2++;
-    } while (var2 < 9);
-    if (arg0 != 0) {
-        arg0[var3] = arg1 + '0';
+        placeIndex++;
+    } while (placeIndex < 9);
+    if (outText != 0) {
+        outText[digitCount] = value + '0';
     }
-    return var3 + 1;
+    return digitCount + 1;
 }

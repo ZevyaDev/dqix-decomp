@@ -9,39 +9,39 @@ extern unsigned int data_020e7c18[];
 extern struct Struct_020e7d30 gPartyMemberSlotTextureArenaSizes_020e7d30[];
 extern struct Struct_020e7d30 data_020e7d34[];
 
-// USA: func_02054464
-extern "C" ARM int func_02054464(char* arg0, SafeAllocator* arg1, char* arg2) {
-    int var0;
-    unsigned int var1;
-    void* var2;
+// USA: InitNPCCompanionSlotAllocators_02054464
+extern "C" ARM int InitNPCCompanionSlotAllocators_02054464(char* slot, SafeAllocator* sourceAllocator, char* textureArena) {
+    int i;
+    unsigned int blockSize;
+    void* block;
 
-    arg1->Reset();
-    ((TextureArena*)((struct TextureVRAMArea_0203d028*)arg2))->Reset();
-    ((TextureArena*)(arg2))->Restore();
+    sourceAllocator->Reset();
+    ((TextureArena*)((struct TextureVRAMArea_0203d028*)textureArena))->Reset();
+    ((TextureArena*)(textureArena))->Restore();
 
-    for (var0 = 0; var0 < 10; var0++) {
-        var1 = data_020e7c18[var0];
-        if (var1 != 0) {
-            var2 = arg1->Allocate(var1);
-            ((SafeAllocator*)(arg0 + 4 + var0 * 0x14))->CreateTypeA(var2, var1);
-            ((TextureArena*)(arg0 + 0xcc + var0 * 0x70))->Initialize(gPartyMemberSlotTextureArenaSizes_020e7d30[var0].space_0_, data_020e7d34[var0].space_0_);
+    for (i = 0; i < 10; i++) {
+        blockSize = data_020e7c18[i];
+        if (blockSize != 0) {
+            block = sourceAllocator->Allocate(blockSize);
+            ((SafeAllocator*)(slot + 4 + i * 0x14))->CreateTypeA(block, blockSize);
+            ((TextureArena*)(slot + 0xcc + i * 0x70))->Initialize(gPartyMemberSlotTextureArenaSizes_020e7d30[i].space_0_, data_020e7d34[i].space_0_);
         } else {
-            ((SafeAllocator*)(arg0 + 4 + var0 * 0x14))->ResetAllocatorPointer();
+            ((SafeAllocator*)(slot + 4 + i * 0x14))->ResetAllocatorPointer();
         }
     }
 
-    ((TextureArena*)(arg0 + 0x168 + 0x400))->Initialize(0x240, 0x20);
-    ((TextureArena*)(arg2))->Save();
+    ((TextureArena*)(slot + 0x168 + 0x400))->Initialize(0x240, 0x20);
+    ((TextureArena*)(textureArena))->Save();
 
-    var2 = arg1->Allocate(0x2000);
-    ((SafeAllocator*)(arg0 + 0x12c + 0x400))->CreateTypeA(var2, 0x2000);
+    block = sourceAllocator->Allocate(0x2000);
+    ((SafeAllocator*)(slot + 0x12c + 0x400))->CreateTypeA(block, 0x2000);
 
-    var2 = arg1->Allocate(0x5400);
-    ((SafeAllocator*)(arg0 + 0x540))->CreateTypeA(var2, 0x5400);
+    block = sourceAllocator->Allocate(0x5400);
+    ((SafeAllocator*)(slot + 0x540))->CreateTypeA(block, 0x5400);
 
-    var2 = arg1->Allocate(0x1000);
-    ((SafeAllocator*)(arg0 + 0x154 + 0x400))->CreateTypeA(var2, 0x1000);
+    block = sourceAllocator->Allocate(0x1000);
+    ((SafeAllocator*)(slot + 0x154 + 0x400))->CreateTypeA(block, 0x1000);
 
-    var2 = arg1->Allocate(0xc00);
-    ((SafeAllocator*)(arg0 + 0x1d8 + 0x400))->CreateTypeA(var2, 0xc00);
+    block = sourceAllocator->Allocate(0xc00);
+    ((SafeAllocator*)(slot + 0x1d8 + 0x400))->CreateTypeA(block, 0xc00);
 }

@@ -2,8 +2,8 @@
 
 struct Struct_ov003_0215ec90_2 {
     char unknown_0_[4];
-    int pCharacter_4_;
-    int pSecondCharacter_8_;
+    int pLabel_4_;
+    int pShiftedLabel_8_;
     char unknown_c_[3];
     unsigned char unknown_f_;
 };
@@ -33,7 +33,7 @@ extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
 
-extern unsigned char gKeyboardSecondCharacterLayouts_ov003_0217f3b0[];
+extern unsigned char gKeyboardShiftedLabelLayouts_ov003_0217f3b0[];
 
 // USA: TypeSelectedKeyboardCharacter_ov003_0215ec90
 extern "C" ARM int TypeSelectedKeyboardCharacter_ov003_0215ec90(struct Struct_ov003_0215ec90* keyboard) {
@@ -58,9 +58,9 @@ extern "C" ARM int TypeSelectedKeyboardCharacter_ov003_0215ec90(struct Struct_ov
 
         font = keyboard->font_1f_;
         text = keyboard->pText_8_;
-        keyCharacter = selectedKey->pCharacter_4_;
-        if (gKeyboardSecondCharacterLayouts_ov003_0217f3b0[keyboard->isShiftOn_20_] == keyboard->activeLayout_1e_) {
-            keyCharacter = selectedKey->pSecondCharacter_8_;
+        keyCharacter = selectedKey->pLabel_4_;
+        if (gKeyboardShiftedLabelLayouts_ov003_0217f3b0[keyboard->isShiftOn_20_] == keyboard->activeLayout_1e_) {
+            keyCharacter = selectedKey->pShiftedLabel_8_;
         }
         textWidthLimit = keyboard->textWidthLimit_c_;
         textLengthLimit = keyboard->textLengthLimit_14_;

@@ -3,8 +3,8 @@
 struct Struct_ov003_0215e498 {
     short x_0_;
     short y_2_;
-    int pCharacter_4_;
-    int pSecondCharacter_8_;
+    int pLabel_4_;
+    int pShiftedLabel_8_;
     unsigned char layoutMask_c_;
     unsigned char keyType_d_;
     unsigned char sizeType_e_;
@@ -12,15 +12,15 @@ struct Struct_ov003_0215e498 {
     short keyId_10_;
 };
 
-// USA: func_ov003_0215e498
-extern "C" ARM void func_ov003_0215e498(struct Struct_ov003_0215e498* arg0) {
-    arg0->y_2_ = 0;
-    arg0->x_0_ = 0;
-    arg0->pCharacter_4_ = 0;
-    arg0->pSecondCharacter_8_ = 0;
-    arg0->layoutMask_c_ = 0;
-    arg0->keyType_d_ = 0;
-    arg0->sizeType_e_ = 0;
-    arg0->unknown_f_ = 0;
-    arg0->keyId_10_ = -1;
+// USA: InitKeyboardKey_ov003_0215e498
+extern "C" ARM void InitKeyboardKey_ov003_0215e498(struct Struct_ov003_0215e498* key) {
+    key->y_2_ = 0;
+    key->x_0_ = 0;
+    key->pLabel_4_ = 0;
+    key->pShiftedLabel_8_ = 0;
+    key->layoutMask_c_ = 0;
+    key->keyType_d_ = 0;
+    key->sizeType_e_ = 0;
+    key->unknown_f_ = 0;
+    key->keyId_10_ = -1;
 }

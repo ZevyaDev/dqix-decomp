@@ -19,7 +19,7 @@ struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 
 struct Struct_02055718;
-extern "C" int func_02055718(struct Struct_02055718* arg0, int arg1, int arg2);
+extern "C" int StartLoadedBeffEffect_02055718(struct Struct_02055718* beffEffect, int object, int allocator);
 
 extern "C" void InitBeffResource_02054f80(void* beffResource);
 extern "C" int LoadBeffResource_02055180(void* beffResource, void* allocator, void* beffFile, void* beffFileSize);
@@ -119,7 +119,7 @@ extern "C" ARM int LoadViewerEffectModel_ov015_0218e02c(void* model, int* menuEn
         loadInfo.isCopiedToAllocator_10_ = isCopiedToAllocator;
         (*(Object3D**)((char*)model + 0x24))->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&loadInfo);
 
-        func_02055718(*(struct Struct_02055718**)((char*)model + 0x28),
+        StartLoadedBeffEffect_02055718(*(struct Struct_02055718**)((char*)model + 0x28),
                                     *(int*)((char*)model + 0x24), *(int*)((char*)model + 8));
 
         Vector3i scale = gViewerEffectModelScale_ov015_02193d08;

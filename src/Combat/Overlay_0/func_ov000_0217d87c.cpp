@@ -37,7 +37,7 @@ struct Struct_ov000_02178d28_2 {
     char unknown_0_[0x26];
     char itemIds_26_[0x66 - 0x26];
     short itemCount_66_;
-    int unknown_68_;
+    int weaponTypeMask_68_;
     char unknown_6c_[0x70 - 0x6c];
     signed char partyOrder_70_[0x17c - 0x70];
     int selectedMemberIndex_17c_;

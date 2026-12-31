@@ -44,7 +44,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
 extern "C" int GetListedEnemyGroupRow_ov000_021753d8(void* battleUI, int enemyTargetSlot);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
-extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, void* panel, int enemyTargetCount, void* text);
+extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, void* panel, int enemyTargetCount, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

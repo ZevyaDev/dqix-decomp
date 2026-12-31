@@ -17,7 +17,7 @@ struct LocalWireless_0202b000_2 {
 extern "C" void ResetLocalWireless_0202aec0(LocalWireless_0202b000_2*);
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654();
 extern "C" int GetNextClockSeededSequenceNumber_020d4dd4();
-extern "C" int func_0202d9e0();
+extern "C" int StartLocalWirelessLink_0202d9e0();
 extern "C" int SetWirelessNotificationCallback_020d472c(void*);
 extern "C" void SetWirelessScanGameId_0202d688(int);
 extern "C" int WaitForLocalWirelessLinkIdle_0202b1f4(LocalWireless_0202b000_2*, int);
@@ -32,7 +32,7 @@ extern "C" ARM unsigned char StartLocalWireless_0202b000(LocalWireless_0202b000_
     SaveAndDisableVCounterInterrupt_020d8654();
     wireless->sessionId_4_ = GetNextClockSeededSequenceNumber_020d4dd4();
     int waitCount = 0;
-    while (!func_0202d9e0()) {
+    while (!StartLocalWirelessLink_0202d9e0()) {
         waitCount++;
         if (waitCount > 5000) break;
         SleepCurrentContext(1);

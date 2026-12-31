@@ -1,9 +1,9 @@
 func_01ff8000 kind:function(arm,size=0x68) addr:0x01ff8000
 func_01ff8068 kind:function(arm,size=0x17c) addr:0x01ff8068
 ReloadAndRestartProgram_01ff81e4 kind:function(arm,size=0x34) addr:0x01ff81e4
-func_01ff8218 kind:function(arm,size=0xcc) addr:0x01ff8218
+RestartProgram_01ff8218 kind:function(arm,size=0xcc) addr:0x01ff8218
 FillMemoryWithWord_01ff82e4 kind:function(arm,size=0x1c) addr:0x01ff82e4
-func_01ff8300 kind:function(arm,size=0xa8) addr:0x01ff8300
+ReloadProgramFromGameCard_01ff8300 kind:function(arm,size=0xa8) addr:0x01ff8300
 ReadGameCard_01ff83a8 kind:function(arm,size=0xd8) addr:0x01ff83a8
 _Z26ConfigureDMATransferAtomicijjj kind:function(arm,size=0x40) addr:0x01ff8480
 _Z30ConfigureDMATransferSafeAtomicijjj kind:function(arm,size=0x70) addr:0x01ff84c0
@@ -37,8 +37,8 @@ _ZN18VRAMStagingManager23CommonVRAMRegionTaskSet5ResetEv kind:function(arm,size=
 _Z24SendStagedVRAMDataToVRAMPv kind:function(arm,size=0x14) addr:0x01ff96cc
 func_01ff96e0 kind:function(arm,size=0x14) addr:0x01ff96e0
 func_01ff96f4 kind:function(arm,size=0x14) addr:0x01ff96f4
-func_01ff9708 kind:function(arm,size=0x1c) addr:0x01ff9708
-func_01ff9724 kind:function(arm,size=0x14) addr:0x01ff9724
+ConstructVRAMRegionTaskSet_01ff96fc kind:function(arm,size=0x1c) addr:0x01ff9708
+ConstructVRAMStagingManager_01ff9718 kind:function(arm,size=0x14) addr:0x01ff9724
 func_01ff9738 kind:function(arm,size=0x14) addr:0x01ff9738
 data_01ff9760 kind:bss addr:0x01ff9760
 gIsOverlayLoadingOrUnloading_01ffd340 kind:bss addr:0x01ffd360

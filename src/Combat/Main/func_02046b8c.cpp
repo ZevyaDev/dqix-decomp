@@ -11,57 +11,57 @@ struct Struct_02046b8c {
     struct Struct_02046b8c_2* pTail_4_;
 };
 
-// USA: func_02046b8c
-extern "C" ARM void func_02046b8c(struct Struct_02046b8c* arg0, int arg1) {
-    struct Struct_02046b8c_2* var0;
-    struct Struct_02046b8c_2* var1;
-    struct Struct_02046b8c_2* var2 = arg0->pHead_0_;
-    struct Struct_02046b8c_2* var3 = var2;
-    while (var3 != 0) {
-        var3 = var3->pNext_4_;
+// USA: MoveTypeToQueueFront_02046b8c
+extern "C" ARM void MoveTypeToQueueFront_02046b8c(struct Struct_02046b8c* queue, int type) {
+    struct Struct_02046b8c_2* previous;
+    struct Struct_02046b8c_2* movedHead;
+    struct Struct_02046b8c_2* current = queue->pHead_0_;
+    struct Struct_02046b8c_2* node = current;
+    while (node != 0) {
+        node = node->pNext_4_;
     }
-    var0 = 0;
-    var1 = 0;
-    while (var2 != 0) {
-        struct Struct_02046b8c_2* var4 = var2->pNext_4_;
-        if (var2->type_0_ == arg1) {
-            if (var0 != 0) {
-                var0->pNext_4_ = var4;
+    previous = 0;
+    movedHead = 0;
+    while (current != 0) {
+        struct Struct_02046b8c_2* next = current->pNext_4_;
+        if (current->type_0_ == type) {
+            if (previous != 0) {
+                previous->pNext_4_ = next;
             } else {
-                arg0->pHead_0_ = var4;
+                queue->pHead_0_ = next;
             }
-            var2->pNext_4_ = 0;
-            if (var1 != 0) {
-                struct Struct_02046b8c_2* var5 = var1;
-                struct Struct_02046b8c_2* var6;
-                while ((var6 = var5->pNext_4_) != 0) {
-                    var5 = var6;
+            current->pNext_4_ = 0;
+            if (movedHead != 0) {
+                struct Struct_02046b8c_2* movedTail = movedHead;
+                struct Struct_02046b8c_2* nextMoved;
+                while ((nextMoved = movedTail->pNext_4_) != 0) {
+                    movedTail = nextMoved;
                 }
-                var5->pNext_4_ = var2;
+                movedTail->pNext_4_ = current;
             } else {
-                var1 = var2;
+                movedHead = current;
             }
         } else {
-            var0 = var2;
+            previous = current;
         }
-        var2 = var4;
+        current = next;
     }
-    if (var1 != 0) {
-        var3 = var1;
-        while (var3->pNext_4_ != 0) {
-            var3 = var3->pNext_4_;
+    if (movedHead != 0) {
+        node = movedHead;
+        while (node->pNext_4_ != 0) {
+            node = node->pNext_4_;
         }
-        struct Struct_02046b8c_2* var7 = arg0->pHead_0_;
-        var3->pNext_4_ = var7;
-        arg0->pHead_0_ = var1;
-        var3 = var1;
-        while (var3->pNext_4_ != 0) {
-            var3 = var3->pNext_4_;
+        struct Struct_02046b8c_2* remainingHead = queue->pHead_0_;
+        node->pNext_4_ = remainingHead;
+        queue->pHead_0_ = movedHead;
+        node = movedHead;
+        while (node->pNext_4_ != 0) {
+            node = node->pNext_4_;
         }
-        arg0->pTail_4_ = var3;
-        var3 = arg0->pHead_0_;
-        while (var3 != 0) {
-            var3 = var3->pNext_4_;
+        queue->pTail_4_ = node;
+        node = queue->pHead_0_;
+        while (node != 0) {
+            node = node->pNext_4_;
         }
     }
 }

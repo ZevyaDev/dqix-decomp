@@ -25,7 +25,7 @@ extern "C" void ResetMinimapOpaqueMetatileOBJModes_02026ebc(void* subScreenDispl
 extern "C" void DrawMapPartyMemberPanels_02027100(unsigned char* subScreenDisplay);
 
 extern "C" {
-    void func_0202720c(void* arg0);
+    void DrawTreasureMapNamePlate_0202720c(void* subScreenDisplay);
     void DrawWorldMap_02025f28(void* subScreenDisplay);
     void DrawGrottoFloorLabelAndStairs_02024000(void* subScreenDisplay);
     void DrawMapNamePlate_0202427c(void* subScreenDisplay);
@@ -34,7 +34,7 @@ extern "C" {
     void DrawVerticallyCenteredMinimap_020251bc(void* subScreenDisplay);
     void DrawVerticallyScrollingMinimap_0202555c(void* subScreenDisplay);
     void DrawSideViewMinimap_02025b0c(void* subScreenDisplay);
-    void func_020276dc(void* arg0);
+    void UpdatePartyHPLevelColors_020276dc(void* subScreenDisplay);
     void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 }
 
@@ -65,7 +65,7 @@ extern "C" ARM void DrawMapDisplay_020235c8(struct Struct_0202343c_3* subScreenD
     unsigned char mode = subScreenDisplay->mode_9c1_;
     switch (mode) {
     case 1:
-        func_0202720c(subScreenDisplay);
+        DrawTreasureMapNamePlate_0202720c(subScreenDisplay);
         break;
     case 4:
         DrawWorldMap_02025f28(subScreenDisplay);
@@ -94,7 +94,7 @@ extern "C" ARM void DrawMapDisplay_020235c8(struct Struct_0202343c_3* subScreenD
         break;
     }
 
-    func_020276dc(subScreenDisplay);
+    UpdatePartyHPLevelColors_020276dc(subScreenDisplay);
     if (!(subScreenDisplay->partyPanelFlags_a97_ & 1)) {
         DrawMapPartyMemberPanels_02027100((unsigned char*)subScreenDisplay);
     }

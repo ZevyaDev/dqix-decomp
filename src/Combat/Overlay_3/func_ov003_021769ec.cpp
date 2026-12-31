@@ -35,7 +35,7 @@ struct MenuLayout_02080fc4;
 extern "C" void SetMenuLayoutTextValue_02080fc4(struct MenuLayout_02080fc4* menuLayout, int textId, int value);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
 extern "C" int GetPartyMemberHPColor_020dcc98(int partyMemberIndex);
-extern "C" int func_ov003_021753a0(void* arg0, int arg1, void* arg2, void* arg3);
+extern "C" int GetShopComparedEquipStat_ov003_021753a0(void* shop, int memberIndex, void* currentValue, void* candidateValue);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, short windowId);
 
 extern int gItemCategoryEquipmentSlots_ov003_0217fb18[];
@@ -162,7 +162,7 @@ extern "C" ARM void ShowShopEquipComparison_ov003_021769ec(Struct_ov003_021769ec
                 } else {
                     unsigned short currentStat;
                     unsigned short newStat;
-                    if (func_ov003_021753a0(shop, memberIndex, &currentStat, &newStat) != 0) {
+                    if (GetShopComparedEquipStat_ov003_021753a0(shop, memberIndex, &currentStat, &newStat) != 0) {
                         int color = 0xf;
                         if (currentStat < newStat) {
                             color = 5;
@@ -179,7 +179,7 @@ extern "C" ARM void ShowShopEquipComparison_ov003_021769ec(Struct_ov003_021769ec
                     } else {
                         float currentChance;
                         float newChance;
-                        func_ov003_021753a0(shop, memberIndex, &currentChance, &newChance);
+                        GetShopComparedEquipStat_ov003_021753a0(shop, memberIndex, &currentChance, &newChance);
                         int color = 0xf;
                         if (currentChance < newChance) {
                             color = 5;

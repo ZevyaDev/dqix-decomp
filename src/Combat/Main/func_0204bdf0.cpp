@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0204bdf0
-extern "C" ARM int func_0204bdf0(unsigned short* arg0) {
-    return (arg0[1] & 0x1f) == 3;
+// USA: IsShieldFieldGround_0204bdf0
+extern "C" ARM int IsShieldFieldGround_0204bdf0(unsigned short* groundAttributes) {
+    return (groundAttributes[1] & 0x1f) == 3;
 }

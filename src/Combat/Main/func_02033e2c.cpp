@@ -5,7 +5,7 @@ struct Struct_02033e2c {
     short targetMoveStep_c6_;
 };
 
-// USA: func_02033e2c
-extern "C" ARM void func_02033e2c(struct Struct_02033e2c* arg0) {
-    arg0->targetMoveStep_c6_ = 0;
+// USA: ClearGameObjectStepTarget_02033e2c
+extern "C" ARM void ClearGameObjectStepTarget_02033e2c(struct Struct_02033e2c* object) {
+    object->targetMoveStep_c6_ = 0;
 }

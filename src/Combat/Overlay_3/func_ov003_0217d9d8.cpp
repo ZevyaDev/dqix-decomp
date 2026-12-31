@@ -12,7 +12,7 @@ enum { Enum_ov003_0217d9d8_2464 = 0x9a0 };
 
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov003_0217dd10(char* arg0, int arg1);
+extern "C" void StartRoomSelectMessage_ov003_0217dd10(char* roomSelectMenu, int stringId);
 extern "C" void ResetMessageWindow_02043204(char* window);
 
 struct Struct_ov003_0217d9d8 {
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov003_0217d9d8(struct Struct_ov003_0217d9d8* arg0) {
     signed char var1 = arg0->unknown_5_;
 
     if (var1 == 0) {
-        func_ov003_0217dd10((char*)arg0, 0x1869f);
+        StartRoomSelectMessage_ov003_0217dd10((char*)arg0, 0x1869f);
         *(int*)(var0 + Enum_ov003_0217d9d8_2456) = 1;
         arg0->unknown_5_ = 1;
         return;

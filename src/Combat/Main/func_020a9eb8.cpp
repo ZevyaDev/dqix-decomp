@@ -362,7 +362,7 @@ extern "C" Struct_020a95a4_5* func_02053c6c(unsigned char* gameObject);
 extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
-extern "C" unsigned char func_0207c694(unsigned char* arg0, unsigned int arg1);
+extern "C" unsigned char GetEquipmentBagCategoryByte_0207c694(unsigned char* bag, unsigned int category);
 extern "C" unsigned short* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" unsigned char GetMusicVolumeLevel_0209ca98(char* manager);
 extern "C" unsigned char GetSoundEffectVolumeLevel_0205ea18(unsigned char* manager);
@@ -381,7 +381,7 @@ extern "C" void SendReturnZone_ov017_021d0d58(void);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c(void);
-extern "C" int func_0203e524(NPCManager_0203dce4_2* arg0, Position_02028460_3* arg1, Struct_0203e524* arg2);
+extern "C" int FindNearestNPC_0203e524(NPCManager_0203dce4_2* npcManager, Position_02028460_3* position, Struct_0203e524* outPosition);
 extern "C" Struct_02087574_2* FindPattyMemberHeldItemRecord_02087574(Struct_02087574* party, int pattyMemberId);
 
 extern char gSaveFormatVersion_020f1bf0[];
@@ -527,7 +527,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
                 memcpy(&source->equipmentItemIds_1f30_[entryOffset], itemIds, capacity * 2);
                 memcpy(&source->equipmentCounts_2710_[entryOffset], counts, capacity);
                 entryOffset += capacity;
-                source->unknown_2b00_[i] = func_0207c694(partyToSave->unknown_1d4_, i);
+                source->unknown_2b00_[i] = GetEquipmentBagCategoryByte_0207c694(partyToSave->unknown_1d4_, i);
             }
             memcpy(source->importantBag_2b08_, partyToSave->unknown_e04_, sizeof(partyToSave->unknown_e04_));
             source->gold_2c30_ = partyToSave->gold_f6c_;
@@ -731,7 +731,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             zoneEntry.brokenPotOrBarrelMask_10_ = activeZone->unknown_2_4_;
         }
         zoneEntry.isMusicStopBlocked_14_ = gMusicManager_02109bf4.isMusicStopBlocked_c8_2_;
-        zoneEntry.nearestNPCId_15_ = func_0203e524(GetNPCManager_0203cf4c(), (Position_02028460_3*)&currentLeader->obj3D_.position_, &zoneEntry.nearestNPCPosition_16_);
+        zoneEntry.nearestNPCId_15_ = FindNearestNPC_0203e524(GetNPCManager_0203cf4c(), (Position_02028460_3*)&currentLeader->obj3D_.position_, &zoneEntry.nearestNPCPosition_16_);
         WriteSaveMemory_02075acc((char*)&scratchBuffer->zoneEntry_695c_ - fileOrigin, &zoneEntry, sizeof(zoneEntry), 0);
     }
 

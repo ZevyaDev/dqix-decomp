@@ -19,7 +19,7 @@ struct SpriteTextManager_0203c35c {
 };
 struct MessageWindow_0203c35c_2 {
     unsigned char unknown_0_[0x60];
-    unsigned short* unknown_60_;
+    unsigned short* pWorkBuffer_60_;
 };
 struct ColorScale_020e78c4 {
     float red_0_;
@@ -42,7 +42,7 @@ extern "C" ARM void LoadSpriteTextPalettes_0203c35c(SpriteTextManager_0203c35c* 
 #if defined(jpn)
     unsigned short* palettes = gSpriteTextManager_02105244->paletteBuffer_614_;
 #else
-    unsigned short* palettes = ((MessageWindow_0203c35c_2*)GetMessageWindow_020421a0())->unknown_60_;
+    unsigned short* palettes = ((MessageWindow_0203c35c_2*)GetMessageWindow_020421a0())->pWorkBuffer_60_;
 #endif
     unsigned int palettesSize = 0xe0;
     memset(palettes, 0, palettesSize);

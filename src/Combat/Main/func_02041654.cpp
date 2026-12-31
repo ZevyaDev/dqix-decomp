@@ -8,15 +8,15 @@ struct Struct_02041654 {
 #else
     char unknown1_58_[0x278];
 #endif
-    unsigned short unknown_2d0_;
+    unsigned short flags_2d0_;
     char unknown_2d2_[0x2];
     int targetFacing_2d4_;
 };
 
-// USA: func_02041654
-extern "C" ARM int func_02041654(struct Struct_02041654* arg0) {
-    if (arg0->unknown_2d0_ & 0x2) {
-        return arg0->targetFacing_2d4_;
+// USA: GetNPCGameObjectFacingAfterTurn_02041654
+extern "C" ARM int GetNPCGameObjectFacingAfterTurn_02041654(struct Struct_02041654* gameObject) {
+    if (gameObject->flags_2d0_ & 0x2) {
+        return gameObject->targetFacing_2d4_;
     }
-    return arg0->rotationY_54_;
+    return gameObject->rotationY_54_;
 }

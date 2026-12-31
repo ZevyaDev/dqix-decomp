@@ -60,7 +60,7 @@ struct Struct_ov000_0215ab88 {
     int unknown_48_;
 };
 
-extern "C" void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_0215ab88* panel, void* text, int hasFrame);
+extern "C" void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_0215ab88* panel, void* textBuffer, int hasFrame);
 
 // USA: OpenPanelCommandMenuWindow_ov000_0217636c
 extern "C" ARM void OpenPanelCommandMenuWindow_ov000_0217636c(struct Struct_ov000_0215ab88* panel, int arg1) {

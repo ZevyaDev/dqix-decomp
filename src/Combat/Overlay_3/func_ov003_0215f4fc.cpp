@@ -4,7 +4,7 @@
 
 struct Struct_ov003_0215f4fc {
     int unknown_0_;
-    const char* pCharacter_4_;
+    const char* pLabel_4_;
     char unknown_8_[0xc];
 };
 
@@ -29,7 +29,7 @@ extern "C" ARM Struct_ov003_0215f4fc* FindKeyByCharacter_ov003_0215f4fc(Struct_o
     keyCount = keyboard->pKeyList_4_->keyCount_6_;
     key = keyboard->pKeyList_4_->pKeys_0_;
     for (i = 0; i < keyCount; i++, key++) {
-        if (key->pCharacter_4_ != 0 && memcmp(key->pCharacter_4_, character, characterLength) == 0) {
+        if (key->pLabel_4_ != 0 && memcmp(key->pLabel_4_, character, characterLength) == 0) {
             return key;
         }
     }

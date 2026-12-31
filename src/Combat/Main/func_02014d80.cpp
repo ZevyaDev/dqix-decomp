@@ -32,7 +32,7 @@ struct Struct_020e6fa8 { Struct_02014d80_5 entries_0_[5]; };
 #define data_020e6fa8 data_020e784c
 #endif
 extern const Struct_020e6fa8 data_020e6fa8;
-extern "C" const char* func_0201f368(Struct_0201f368*, int);
+extern "C" const char* GetBMDJTextureFileName_0201f368(Struct_0201f368*, int);
 extern "C" void ApplyUprightBillboardMatrix_020e2fc0(Nitro3DRenderCommandHandler*);
 
 // USA: LoadBMDJModel_02014d80
@@ -80,7 +80,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
             int i;
             for (i = 0; i < 8; i++) {
                 if (modelRecord->textureFileMask_3_ & (1 << i)) {
-                    textureFileName = func_0201f368(&bmdj->unknown_4_, i);
+                    textureFileName = GetBMDJTextureFileName_0201f368(&bmdj->unknown_4_, i);
                     if (textureFileName) {
                         textureSourceNode = firstModelNode;
                         while (textureSourceNode) {

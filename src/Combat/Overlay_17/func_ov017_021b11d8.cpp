@@ -43,7 +43,7 @@ extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" int SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" int func_0202c648(int* arg0);
+extern "C" int HasLocalWirelessFailed_0202c648(int* wireless);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
@@ -100,7 +100,7 @@ extern "C" ARM void UpdatePlayerLeaveTask_ov017_021b11d8(void* task, void* queue
     if (step != 3) {
         return;
     }
-    if (func_0202c648((int*)wireless) != 0) {
+    if (HasLocalWirelessFailed_0202c648((int*)wireless) != 0) {
         goto done;
     }
     {

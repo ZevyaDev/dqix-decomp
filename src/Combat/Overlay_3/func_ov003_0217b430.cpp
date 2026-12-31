@@ -43,9 +43,9 @@ extern "C" void OpenShopQuantityWindow_ov003_02177208(char *shop);
 extern "C" void OpenShopTotalPriceWindow_ov003_0217726c(char *shop);
 extern "C" int GetShopQuantityTouchDelta_ov003_02178218(void *shop);
 extern "C" int UpdateKeyRepeat_02081f20(void *keyRepeat, int elapsedFrames);
-extern "C" unsigned short func_ov003_0217b200(void **arg0);
+extern "C" unsigned short GetRepeatedKey_ov003_0217b200(void **keyRepeat);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(void *bag, int itemId, int category);
-extern "C" unsigned int func_ov003_02179e18(struct Struct_ov003_02179e18 *arg0);
+extern "C" unsigned int GetShopSellableCount_ov003_02179e18(struct Struct_ov003_02179e18 *item);
 extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0207fdcc_2 *shop);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char *shop);
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         int elapsedFrames     = (int) currentGameState->GetTickCount();
         int keyEvent     = UpdateKeyRepeat_02081f20(shop + REGIONAL_OFFSET(0x808, 0x88c), elapsedFrames);
         if ((unsigned short) (keyEvent + 0xffff) <= 1) {
-            unsigned short repeatedKey = func_ov003_0217b200((void **) (shop + REGIONAL_OFFSET(0x808, 0x88c)));
+            unsigned short repeatedKey = GetRepeatedKey_ov003_0217b200((void **) (shop + REGIONAL_OFFSET(0x808, 0x88c)));
             if (repeatedKey == 0x40)
                 quantityDelta = 1;
             else if (repeatedKey == 0x80)
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         if (quantityDelta != 0) {
             int newQuantity          = *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3c) + quantityDelta;
             int maxQuantity           = GetEquipmentBagItemCount_0207c7a0(party + 0x1d4, *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a), 9);
-            unsigned int sellableCount = func_ov003_02179e18(*(struct Struct_ov003_02179e18 **) (shop + 8));
+            unsigned int sellableCount = GetShopSellableCount_ov003_02179e18(*(struct Struct_ov003_02179e18 **) (shop + 8));
             if ((int) sellableCount < maxQuantity) maxQuantity = (int) sellableCount;
             if (maxQuantity < newQuantity) newQuantity = maxQuantity;
             if (newQuantity <= 1) newQuantity = 1;

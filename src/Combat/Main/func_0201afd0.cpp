@@ -51,10 +51,10 @@ struct Struct_0201afd0_7;
 extern "C" void* func_0202ae18();
 extern "C" void GetElapsedPlaySeconds_020105a8(Struct_020105a8*, int*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
-extern "C" Struct_0201e690* func_0201e690(Struct_0201afd0_4*, int);
+extern "C" Struct_0201e690* FindZoneFeatureById_0201e690(Struct_0201afd0_4*, int);
 extern "C" void func_02094d00(Struct_020134e0_2*);
 extern "C" void func_02094cdc(Struct_0201afd0_5*, int, SafeAllocator*);
-extern "C" int func_02011430(Struct_02011430*, int, int);
+extern "C" int IsOpenedChestBitSet_02011430(Struct_02011430*, int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void func_02094d14(Struct_0201afd0_6*, Struct_0201afd0_7*, int);
 extern "C" void func_020de848(void*);
@@ -213,7 +213,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
         __clear(itemIds, sizeof(itemIds));
         itemIdCount = 0;
         for (chestIndex = 0; chestIndex < zone->numChests_; chestIndex++) {
-            Struct_020134e0::Struct_02018300* feature = (Struct_020134e0::Struct_02018300*)(func_0201e690((Struct_0201afd0_4*)(zoneFeatures), chestIndex));
+            Struct_020134e0::Struct_02018300* feature = (Struct_020134e0::Struct_02018300*)(FindZoneFeatureById_0201e690((Struct_0201afd0_4*)(zoneFeatures), chestIndex));
             const LootDistribution::Outcome* loot = lootDistribution.Sample(chestRanks[chestIndex]);
 
             if (loot != NULL) {
@@ -227,7 +227,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
                 chest->index_1a_ = chestIndex;
                 chest->containerId_1c_ = chestIndex;
                 chest->chestType_17_ = 2;
-                if (func_02011430((Struct_02011430*)(gameState), zone->currentGrottoFloor_23ba_, chestIndex)) {
+                if (IsOpenedChestBitSet_02011430((Struct_02011430*)(gameState), zone->currentGrottoFloor_23ba_, chestIndex)) {
                     chest->state_16_ = 8;
                     chest->lidAngle_e_ = 0x4000;
                 } else {

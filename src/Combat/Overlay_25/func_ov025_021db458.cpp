@@ -31,7 +31,7 @@ struct Struct_ov025_021db458_4 {
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(void* battle, short* indices, int maxCount, int arg3);
-extern "C" int func_02049afc(unsigned char* arg0);
+extern "C" int HasCombatantSidestepStepsLeft_02049afc(unsigned char* combatant);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" Struct_ov025_021db458* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" Struct_ov025_021db458_2* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
@@ -51,7 +51,7 @@ extern "C" ARM void SeparateSidesteppingCombatants_ov025_021db458(Struct_ov025_0
     for (int i = 0; i < combatantCount; i++) {
         GameObject* combatant = gameState->GetCombatantByIndex(combatantIndices[i]);
         if (!combatant) continue;
-        if (!func_02049afc((unsigned char*)combatant) || (action = battleScene->pAction_e94_) == 0) continue;
+        if (!HasCombatantSidestepStepsLeft_02049afc((unsigned char*)combatant) || (action = battleScene->pAction_e94_) == 0) continue;
         Struct_02014900 push;
         Struct_02014900 otherPosition;
         Struct_02014900 position;

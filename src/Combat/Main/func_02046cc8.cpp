@@ -20,7 +20,7 @@ extern "C" void SetObject3DPosition_020407b4(struct Struct_02040774_2* object, i
 
 // USA: LoadBattleTransitionObject_02046cc8
 extern "C" ARM int LoadBattleTransitionObject_02046cc8(void* transitionEffect) {
-    char* textureVRAMAreas;
+    char* textureArenas;
     void* gameResources;
     BackgroundLoader* loader;
     SafeAllocator* allocator;
@@ -44,10 +44,10 @@ extern "C" ARM int LoadBattleTransitionObject_02046cc8(void* transitionEffect) {
     loader = BackgroundLoader::GetInstance();
 
     if (loader->GetTaskStatus(*(int*)((char*)transitionEffect + 0xec)) != 0) {
-        textureVRAMAreas = (char*)gameResources + Enum_02046cc8_716;
+        textureArenas = (char*)gameResources + Enum_02046cc8_716;
         if (*(unsigned char*)((char*)transitionEffect + 0x1d) != 0) {
-            ((TextureArena*)((struct TextureVRAMArea_0203d028*)(textureVRAMAreas + 0xc40)))->Reset();
-            ((TextureArena*)(textureVRAMAreas + 0xc40))->Restore();
+            ((TextureArena*)((struct TextureVRAMArea_0203d028*)(textureArenas + 0xc40)))->Reset();
+            ((TextureArena*)(textureArenas + 0xc40))->Restore();
 
             loader->GetLoadedFileByID(*(int*)((char*)transitionEffect + 0xec), &fileData, &fileSize);
             if (fileData != NULL && allocator->GetSignedAllocator() != NULL) {
@@ -63,7 +63,7 @@ extern "C" ARM int LoadBattleTransitionObject_02046cc8(void* transitionEffect) {
                 SetObject3DPosition_020407b4((struct Struct_02040774_2*)object, 0, -0xa000, 0x1000);
                 object->MaybeSetBCFGAnimation(0, 0);
             }
-            ((TextureArena*)(textureVRAMAreas + 0xc40))->Save();
+            ((TextureArena*)(textureArenas + 0xc40))->Save();
         }
         loader->RemoveTask(*(int*)((char*)transitionEffect + 0xec));
         *(int*)((char*)transitionEffect + 0xec) = -1;

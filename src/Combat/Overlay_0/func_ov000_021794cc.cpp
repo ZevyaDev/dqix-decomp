@@ -20,7 +20,7 @@ extern "C" void ShowPanelItemDescription_ov000_0217964c(void* battleUI, void* pa
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void BuildPanelItemListText_ov000_0217979c(void* battleUI, void* panel, void* buffer);
+extern "C" void BuildPanelItemListText_ov000_0217979c(void* battleUI, void* panel, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

@@ -46,7 +46,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 
 struct Struct_0205e57c {
     unsigned char unknown_0_[0xfc0];
-    int unknown_fc0_;
+    int isRecordShareFailed_fc0_;
 };
 
 struct Struct_0205e57c_2 {
@@ -85,7 +85,7 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
     if (sSeq >= 0xfa) {
         sSeq = 0;
     }
-    if (((struct Struct_0205e57c*)var0)->unknown_fc0_ != 0) {
+    if (((struct Struct_0205e57c*)var0)->isRecordShareFailed_fc0_ != 0) {
         return;
     }
 

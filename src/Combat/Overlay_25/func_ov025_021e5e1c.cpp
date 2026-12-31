@@ -9,9 +9,9 @@ enum { Enum_ov025_021e5e1c_2481 = 0x9b1, Enum_ov025_021e5e1c_2482 = 0x9b2, Enum_
 
 extern "C" int GetMessageWindow_020421a0();
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 

@@ -193,7 +193,7 @@ extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, in
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if !defined(jpn)
-extern "C" void StartMessage_0204500c(void* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);

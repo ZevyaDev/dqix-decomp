@@ -5,19 +5,19 @@ struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" unsigned short GetOwnConsoleIndex_0202df58(void);
 
-// USA: func_0202be70
-extern "C" ARM int func_0202be70(struct LocalWireless_0202b2f0* arg0, int arg1) {
-    void* var0;
-    if (!IsLocalWirelessPlayerJoined_0202c1c0(arg0, arg1)) {
+// USA: IsLocalWirelessPlayerQueueEmptyOrExemptTaskRunning_0202be70
+extern "C" ARM int IsLocalWirelessPlayerQueueEmptyOrExemptTaskRunning_0202be70(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex) {
+    void* playerRecord;
+    if (!IsLocalWirelessPlayerJoined_0202c1c0(wireless, protagonistObjectIndex)) {
         return 0;
     }
-    if (arg1 == *(signed char*)((char*)arg0 + GetOwnConsoleIndex_0202df58() + 0x1000 + 0x38)) {
-        var0 = (char*)arg0 + 0x7c0;
+    if (protagonistObjectIndex == *(signed char*)((char*)wireless + GetOwnConsoleIndex_0202df58() + 0x1000 + 0x38)) {
+        playerRecord = (char*)wireless + 0x7c0;
     } else {
-        var0 = GetLocalWirelessPlayerRecord_0202c178(arg0, arg1);
+        playerRecord = GetLocalWirelessPlayerRecord_0202c178(wireless, protagonistObjectIndex);
     }
-    if (var0 == NULL) {
+    if (playerRecord == NULL) {
         return 0;
     }
-    return (((unsigned int)*(unsigned short*)((char*)var0 + 0x2) << 0x12) >> 31) != 0;
+    return (((unsigned int)*(unsigned short*)((char*)playerRecord + 0x2) << 0x12) >> 31) != 0;
 }

@@ -49,7 +49,7 @@ extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char
 extern "C" void __clear(void* arg0, unsigned int arg1);
 
 // USA: BuildBattleWeaponListText_ov000_0217831c
-extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_0217831c_3* battleUI, char* buffer)
+extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_0217831c_3* battleUI, char* textBuffer)
 {
     int pageStartIndex;
     int pageEndIndex;
@@ -70,9 +70,9 @@ extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_021783
         equippedItemId = weaponItemData->itemId_18_;
     }
     if (HasCursorFrame_ov000_0217542c(battleUI)) {
-        AppendFrameTag_02041c08(buffer, weaponListRow - pageStart, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(textBuffer, weaponListRow - pageStart, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(buffer, weaponListRow - pageStart);
+    AppendCursorTag_02041ea4(textBuffer, weaponListRow - pageStart);
     for (signed char i = pageStart; i < pageEnd; i++) {
         char entryText[0x40];
         __clear(entryText, sizeof(entryText));
@@ -98,9 +98,9 @@ extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_021783
             AppendXOffsetTag_02041acc(entryText, 8);
         }
         AppendText_02042058(entryText, itemName);
-        AppendMenuEntry_02041b70(buffer, entryIndex, entryText);
+        AppendMenuEntry_02041b70(textBuffer, entryIndex, entryText);
         if (i != pageEnd - 1) {
-            AppendText_02042058(buffer, separatorText);
+            AppendText_02042058(textBuffer, separatorText);
         }
         entryIndex++;
     }

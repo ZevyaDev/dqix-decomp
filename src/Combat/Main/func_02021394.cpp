@@ -17,17 +17,17 @@ struct Struct_02021394 {
 struct Struct_02021394_2 {
     unsigned char unknown_0_[Enum_02021394_2720];
     unsigned short shipMapPositionCount_aa0_;
-    struct Struct_02021394 unknown_aa2_[1];
+    struct Struct_02021394 shipMapPositions_aa2_[1];
 };
 
-// USA: func_02021394
-extern "C" ARM int func_02021394(struct Struct_02021394_2* arg0, int arg1, int arg2, short* arg3, short* arg4) {
-    int var0;
-    for (var0 = 0; var0 < arg0->shipMapPositionCount_aa0_; var0++) {
-        struct Struct_02021394* var1 = &arg0->unknown_aa2_[var0];
-        if (var1->zoneId_0_ == arg1 && var1->featureId_2_ == arg2) {
-            *arg3 = var1->mapX_4_;
-            *arg4 = var1->mapZ_6_;
+// USA: FindShipMapPosition_02021394
+extern "C" ARM int FindShipMapPosition_02021394(struct Struct_02021394_2* subScreenDisplay, int zoneId, int featureId, short* outX, short* outZ) {
+    int i;
+    for (i = 0; i < subScreenDisplay->shipMapPositionCount_aa0_; i++) {
+        struct Struct_02021394* shipMapPosition = &subScreenDisplay->shipMapPositions_aa2_[i];
+        if (shipMapPosition->zoneId_0_ == zoneId && shipMapPosition->featureId_2_ == featureId) {
+            *outX = shipMapPosition->mapX_4_;
+            *outZ = shipMapPosition->mapZ_6_;
             return 1;
         }
     }

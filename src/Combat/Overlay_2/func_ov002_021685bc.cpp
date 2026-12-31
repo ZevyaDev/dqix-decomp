@@ -21,9 +21,9 @@ extern "C" void *FindSkillEntry_0209a594(void *table, int skillEntryId);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void ExpandInflectionTags_020e4864(void *text, void *buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 #if defined(jpn)
-extern "C" void StartMessage_0204500c(void *window, char *text, int arg2);
+extern "C" void StartMessage_0204500c(void *window, char *text, int isDrawnOnBG);
 #else
-extern "C" void StartMessage_0204500c(void *window, char *text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(void *window, char *text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void *__clear(void *arg0, int arg1);

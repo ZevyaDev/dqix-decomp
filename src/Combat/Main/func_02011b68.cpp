@@ -57,7 +57,7 @@ struct KeyManager {
 #endif
     Struct_0200f3a4_11 palTimers_7f8c_[3];
 };
-extern "C" int func_02011fb4(unsigned char*, Struct_02011b68);
+extern "C" int ArePlayerIdsEqual_02011fb4(unsigned char*, Struct_02011b68);
 extern "C" void ResetPalTimer_0200fad4(Struct_0200f3a4_11*);
 
 // USA: UpdatePalSharedTimes_02011b68
@@ -80,7 +80,7 @@ extern "C" ARM void UpdatePalSharedTimes_02011b68(KeyManager* gameState) {
                 if (receiveSlot->senderId_6_ >= 0 && receiveSlot->senderId_6_ != gameState->protagonistObjectIndex_3ac_) {
                     isUntimed = 1;
                     for (int k = 0; k < 3; k++) {
-                        if (func_02011fb4(gameState->palTimers_7f8c_[k].playerId_0_.bytes_0_, playerId)) {
+                        if (ArePlayerIdsEqual_02011fb4(gameState->palTimers_7f8c_[k].playerId_0_.bytes_0_, playerId)) {
                             gameState->palTimers_7f8c_[k].flags_6_.isActive_0_0_ = 1;
                             isUntimed = 0;
                             break;
@@ -123,7 +123,7 @@ checkedKey:
             if (gameState->palTimers_7f8c_[i].elapsedSeconds_8_ >= 60.0f) {
                 Struct_02011b68_4* palRecord = gameState->palRecords_7200_;
                 for (int j = 0; j < 16; j++, palRecord++) {
-                    if (palRecord->isInUse_13_6_ && func_02011fb4(palRecord->playerId_0_.bytes_0_, gameState->palTimers_7f8c_[i].playerId_0_)) {
+                    if (palRecord->isInUse_13_6_ && ArePlayerIdsEqual_02011fb4(palRecord->playerId_0_.bytes_0_, gameState->palTimers_7f8c_[i].playerId_0_)) {
                         if (++palRecord->sharedTimeMinutes_11_ >= 60) {
                             if (palRecord->sharedTimeHours_12_0_ >= 9999) palRecord->sharedTimeMinutes_11_ = 59;
                             else {

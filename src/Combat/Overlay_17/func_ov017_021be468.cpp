@@ -17,7 +17,7 @@ struct Struct_ov017_021be468_5 {
     short pendingEntranceX_42_,pendingEntranceY_44_,pendingEntranceZ_46_; unsigned char pendingFloorZoneSetIndex_48_; unsigned char pendingStartingMonsterRank_49_0_:4,pendingEnviron_49_4_:4;
 };
 struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[10],savedImageState_28_[10],imageAllocation_50_,imageSize_54_,basePaletteState_58_[2],savedPaletteState_60_[2]; };
-struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 textureVRAMArea_568_; };
+struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 textureArena_568_; };
 struct Struct_ov017_021be468_7 {
 #if defined(jpn)
     char unknown1_0_[0x148];
@@ -46,7 +46,7 @@ struct Struct_ov017_021be468_4 {
 extern AllocatorUnion gMainHeap_02114e20; extern char gGuestGrottoExitEffectPath_ov017_021d7e80[]; extern char gSoundEffectManager_02108760[];
 extern "C" void func_0202ae18(); extern "C" void* GetEffectManager_02057924(); extern "C" unsigned char* GetZone3D_02012fe4();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*,int); extern "C" void SetZoneFlag_0201bf98(unsigned char*,int,int);
-extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*,int); extern "C" void func_02046b8c(void*,int); extern "C" void RemoveFromQueue_02046a8c(void*,void*);
+extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*,int); extern "C" void MoveTypeToQueueFront_02046b8c(void*,int); extern "C" void RemoveFromQueue_02046a8c(void*,void*);
 extern "C" void func_ov017_021d2738(unsigned char,unsigned char); extern "C" int IsQueueEmpty_02046b08(void**); 
 extern "C" void* GetFontLoader_02094a00(); extern "C" void CancelFontLoad_02094ab0(void*); extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*,unsigned int);
@@ -66,7 +66,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
     void* effectManager=GetEffectManager_02057924(); BackgroundLoader* loader=BackgroundLoader::GetInstance(); unsigned char* zone=GetZone3D_02012fe4();
     if(task->step_8_==0) {
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader,1); SetZoneFlag_0201bf98(zone,1,0);
-        if(IsTypeInQueue_02046b60(queue,3)) func_02046b8c(queue,3);
+        if(IsTypeInQueue_02046b60(queue,3)) MoveTypeToQueueFront_02046b8c(queue,3);
         else {
             if(IsTypeInQueue_02046b60(queue,0x34)) RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[28]);
             if(IsTypeInQueue_02046b60(queue,0x2e)) { RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[21]); func_ov017_021d2738((unsigned char)currentLeader->obj3D_.unknown_4_,0); }
@@ -81,10 +81,10 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
             {
                 unsigned int fileSize; void* loadedFileData; loader->GetLoadedFileByID(task->loadTaskId_20_,&loadedFileData,&fileSize);
                 task->allocator_24_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20,0x2800),0x2800); task->allocator_24_.Reset();
-                TextureVRAMArea_0203d028* textureVRAMArea=&((Struct_ov017_021be468_7*)gameState->GetUnknownGameObject())->pModelMemory_154_->textureVRAMArea_568_;
-                ((TextureArena*)(textureVRAMArea))->Reset();
+                TextureVRAMArea_0203d028* textureArena=&((Struct_ov017_021be468_7*)gameState->GetUnknownGameObject())->pModelMemory_154_->textureArena_568_;
+                ((TextureArena*)(textureArena))->Reset();
                 void* fileData=task->allocator_24_.Allocate(fileSize); memcpy(fileData,loadedFileData,fileSize);
-                AddEffectResource_02057e6c(effectManager,5,&task->allocator_24_,fileData,fileSize,textureVRAMArea); loader->RemoveTask(task->loadTaskId_20_); task->step_8_++;
+                AddEffectResource_02057e6c(effectManager,5,&task->allocator_24_,fileData,fileSize,textureArena); loader->RemoveTask(task->loadTaskId_20_); task->step_8_++;
             }
         }
     } else if(task->step_8_==2) {

@@ -5,9 +5,9 @@ struct Struct_020546c8;
 extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
 
 struct Struct_02055ccc {
-    int unknown_0_;
-    float unknown_4_;
-    float unknown_8_;
+    int frame_0_;
+    float directionX_4_;
+    float directionY_8_;
     float directionZ_c_;
 };
 
@@ -15,13 +15,13 @@ struct Struct_020557a4;
 extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4* node, Struct_020557a4* nextNode);
 
 struct Struct_02055ccc_2 {
-    Struct_02055ccc* unknown_0_;
+    Struct_02055ccc* pKey_0_;
 };
 
 struct Struct_02055ccc_3 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_[3];
-    unsigned char unknown_13_;
+    unsigned char launchValueKeyCounts_10_[3];
+    unsigned char baseDirectionKeyCount_13_;
 };
 
 struct Struct_02055ccc_4 {
@@ -31,56 +31,56 @@ struct Struct_02055ccc_4 {
     void* pBeffResource_30_;
     char unknown_34_[0x70];
     float launchValueSteps_a4_[3];
-    float baseDirectionStepX_b0_;
-    float unknown_b4_;
-    float unknown_b8_;
-    unsigned short unknown_bc_[3];
-    unsigned short unknown_c2_;
+    float baseDirectionXStep_b0_;
+    float baseDirectionYStep_b4_;
+    float baseDirectionZStep_b8_;
+    unsigned short launchValueKeyIndices_bc_[3];
+    unsigned short baseDirectionKeyIndex_c2_;
 };
 
-// USA: func_02055ccc
-extern "C" ARM void func_02055ccc(struct Struct_02055ccc_4* arg0) {
-    Struct_02055ccc_3* var0 = (Struct_02055ccc_3*)GetBeffLaunchKeys_020550d8((struct Struct_020546c8*)arg0->pBeffResource_30_);
+// USA: AdvanceBeffEmitterLaunchKeys_02055ccc
+extern "C" ARM void AdvanceBeffEmitterLaunchKeys_02055ccc(struct Struct_02055ccc_4* emitter) {
+    Struct_02055ccc_3* launchKeys = (Struct_02055ccc_3*)GetBeffLaunchKeys_020550d8((struct Struct_020546c8*)emitter->pBeffResource_30_);
 
-    for (int var1 = 0; var1 < 3; var1++) {
-        if (var0->unknown_10_[var1] <= 1)
+    for (int i = 0; i < 3; i++) {
+        if (launchKeys->launchValueKeyCounts_10_[i] <= 1)
             continue;
-        if (var0->unknown_10_[var1] <= arg0->unknown_bc_[var1])
+        if (launchKeys->launchValueKeyCounts_10_[i] <= emitter->launchValueKeyIndices_bc_[i])
             continue;
-        Struct_02055ccc_2* var2 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x80 + var1 * 12))->GetNthElement(arg0->unknown_bc_[var1]);
-        if (var2 == 0)
+        Struct_02055ccc_2* launchValueNode = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x80 + i * 12))->GetNthElement(emitter->launchValueKeyIndices_bc_[i]);
+        if (launchValueNode == 0)
             continue;
-        if ((unsigned int)var2->unknown_0_->unknown_0_ >= (unsigned int)arg0->age_4_)
+        if ((unsigned int)launchValueNode->pKey_0_->frame_0_ >= (unsigned int)emitter->age_4_)
             continue;
-        *(unsigned short*)((char*)arg0 + 0xbc + var1 * 2) = *(unsigned short*)((char*)arg0 + 0xbc + var1 * 2) + 1;
-        if (arg0->unknown_bc_[var1] >= var0->unknown_10_[var1]) {
-            arg0->launchValueSteps_a4_[var1] = 0;
+        *(unsigned short*)((char*)emitter + 0xbc + i * 2) = *(unsigned short*)((char*)emitter + 0xbc + i * 2) + 1;
+        if (emitter->launchValueKeyIndices_bc_[i] >= launchKeys->launchValueKeyCounts_10_[i]) {
+            emitter->launchValueSteps_a4_[i] = 0;
             continue;
         }
-        Struct_02055ccc_2* var3 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x80 + var1 * 12))->GetNthElement(arg0->unknown_bc_[var1]);
-        if (var3 == 0)
+        Struct_02055ccc_2* nextLaunchValueNode = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0x80 + i * 12))->GetNthElement(emitter->launchValueKeyIndices_bc_[i]);
+        if (nextLaunchValueNode == 0)
             continue;
-        arg0->launchValueSteps_a4_[var1] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var2, (Struct_020557a4*)var3);
+        emitter->launchValueSteps_a4_[i] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)launchValueNode, (Struct_020557a4*)nextLaunchValueNode);
     }
 
-    if (var0->unknown_13_ <= 1)
+    if (launchKeys->baseDirectionKeyCount_13_ <= 1)
         return;
-    if (var0->unknown_13_ <= arg0->unknown_c2_)
+    if (launchKeys->baseDirectionKeyCount_13_ <= emitter->baseDirectionKeyIndex_c2_)
         return;
-    Struct_02055ccc_2* var4 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xa4))->GetNthElement(arg0->unknown_c2_);
-    if (var4 == 0)
+    Struct_02055ccc_2* baseDirectionNode = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0xa4))->GetNthElement(emitter->baseDirectionKeyIndex_c2_);
+    if (baseDirectionNode == 0)
         return;
-    if ((unsigned int)var4->unknown_0_->unknown_0_ >= (unsigned int)arg0->age_4_)
+    if ((unsigned int)baseDirectionNode->pKey_0_->frame_0_ >= (unsigned int)emitter->age_4_)
         return;
-    arg0->unknown_c2_ = arg0->unknown_c2_ + 1;
-    if (arg0->unknown_c2_ >= var0->unknown_13_) {
-        arg0->baseDirectionStepX_b0_ = arg0->unknown_b4_ = arg0->unknown_b8_ = 0;
+    emitter->baseDirectionKeyIndex_c2_ = emitter->baseDirectionKeyIndex_c2_ + 1;
+    if (emitter->baseDirectionKeyIndex_c2_ >= launchKeys->baseDirectionKeyCount_13_) {
+        emitter->baseDirectionXStep_b0_ = emitter->baseDirectionYStep_b4_ = emitter->baseDirectionZStep_b8_ = 0;
         return;
     }
-    Struct_02055ccc_2* var5 = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xa4))->GetNthElement(arg0->unknown_c2_);
-    if (var5 == 0)
+    Struct_02055ccc_2* nextBaseDirectionNode = (Struct_02055ccc_2*)((SignedAllocatorList*)((char*)emitter->pBeffResource_30_ + 0xa4))->GetNthElement(emitter->baseDirectionKeyIndex_c2_);
+    if (nextBaseDirectionNode == 0)
         return;
-    arg0->baseDirectionStepX_b0_ = (var5->unknown_0_->unknown_4_ - var4->unknown_0_->unknown_4_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
-    arg0->unknown_b4_ = (var5->unknown_0_->unknown_8_ - var4->unknown_0_->unknown_8_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
-    arg0->unknown_b8_ = (var5->unknown_0_->directionZ_c_ - var4->unknown_0_->directionZ_c_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
+    emitter->baseDirectionXStep_b0_ = (nextBaseDirectionNode->pKey_0_->directionX_4_ - baseDirectionNode->pKey_0_->directionX_4_) / (float)(nextBaseDirectionNode->pKey_0_->frame_0_ - baseDirectionNode->pKey_0_->frame_0_);
+    emitter->baseDirectionYStep_b4_ = (nextBaseDirectionNode->pKey_0_->directionY_8_ - baseDirectionNode->pKey_0_->directionY_8_) / (float)(nextBaseDirectionNode->pKey_0_->frame_0_ - baseDirectionNode->pKey_0_->frame_0_);
+    emitter->baseDirectionZStep_b8_ = (nextBaseDirectionNode->pKey_0_->directionZ_c_ - baseDirectionNode->pKey_0_->directionZ_c_) / (float)(nextBaseDirectionNode->pKey_0_->frame_0_ - baseDirectionNode->pKey_0_->frame_0_);
 }

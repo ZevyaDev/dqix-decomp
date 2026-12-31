@@ -3,7 +3,7 @@
 
 struct Struct_0203c818_3;
 extern "C" void AdvanceNPCSpriteAnimation_0203f20c(Struct_0203c818_3*);
-extern "C" void func_0203ca24(void* arg0, void* arg1);
+extern "C" void UpdateNPCSpriteTalkAnimation_0203ca24(void* sprite, void* camera);
 struct Struct_0203c818;
 extern "C" void MoveNPCSpriteTowardTarget_0203c960(Struct_0203c818*);
 int fix32ReduceAngle0To2Pi(int angle);
@@ -26,7 +26,7 @@ extern "C" ARM void UpdateNPCSprite_0203c818(Struct_0203c818_2* sprite, void* ca
     AdvanceNPCSpriteAnimation_0203f20c((Struct_0203c818_3*)sprite);
 
     if ((sprite->flags_5c_ & 0x10) || (sprite->flags_5c_ & 0x20)) {
-        func_0203ca24(sprite, camera);
+        UpdateNPCSpriteTalkAnimation_0203ca24(sprite, camera);
     } else {
         int isTurning;
         int turnStep;

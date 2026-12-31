@@ -14,7 +14,7 @@ struct Struct_ov031_02290fbc {
 extern Struct_ov031_02290fbc gHTTPWorkerState_ov031_02290fbc;
 extern "C" int func_ov031_022402f4(void);
 extern "C" void func_ov031_0224030c(void);
-extern "C" int func_ov031_02240338(int, int);
+extern "C" int StartHTTPWorker_ov031_02240338(int, int);
 
 // USA: func_ov031_0223fcd4
 extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc_2 arg1, int arg2) {
@@ -38,7 +38,7 @@ extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc
         func_ov031_0224030c();
         return 0;
     }
-    if (func_ov031_02240338(arg2, (int)var0)) {
+    if (StartHTTPWorker_ov031_02240338(arg2, (int)var0)) {
         gHTTPWorkerState_ov031_02290fbc.unknown_0_ = 1;
         return 1;
     }

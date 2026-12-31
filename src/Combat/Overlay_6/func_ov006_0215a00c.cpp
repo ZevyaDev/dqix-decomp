@@ -88,7 +88,7 @@ extern "C" void func_02046608(struct MessageWindow_020465c0*, int, const char*, 
 extern "C" char* FindFontGlyph_0204254c(int, int);
 extern "C" void __clear(void*, int);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
-extern "C" void func_ov006_02159fb0(struct Struct_ov006_02159fb0*);
+extern "C" void UpdateKrakPotTextSound_ov006_02159fb0(struct Struct_ov006_02159fb0*);
 extern char gIngredientNounMessageIds_ov006_0215ffd2[];
 extern char gSilentKrakPotMessageIds_ov006_0215ffea[];
 #if defined(jpn)
@@ -294,6 +294,6 @@ extern "C" ARM void TypeKrakPotMessage_ov006_0215a00c(struct Struct_ov006_0215a0
             silentMessageIds++;
         }
 #endif
-        func_ov006_02159fb0((struct Struct_ov006_02159fb0*)menu);
+        UpdateKrakPotTextSound_ov006_02159fb0((struct Struct_ov006_02159fb0*)menu);
     }
 }

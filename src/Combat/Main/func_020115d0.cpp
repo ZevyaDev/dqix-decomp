@@ -9,7 +9,7 @@ struct Struct_020115d0 {
     unsigned short nextEventId_63d8_;
 };
 
-// USA: func_020115d0
-extern "C" ARM int func_020115d0(struct Struct_020115d0* arg0) {
-    return arg0->nextEventId_63d8_ != 0;
+// USA: HasNextEventIdAfterMovie_020115d0
+extern "C" ARM int HasNextEventIdAfterMovie_020115d0(struct Struct_020115d0* gameState) {
+    return gameState->nextEventId_63d8_ != 0;
 }

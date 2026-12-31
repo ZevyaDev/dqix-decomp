@@ -33,9 +33,9 @@ extern "C" Struct_ov025_021eb8e8* FindPartyMemberPanel_ov025_021dafd0(char* batt
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(Struct_ov025_021eb8e8* panel);
 extern "C" void SetPartyMemberPanelInactiveCause_ov000_0216ff20(char*, unsigned char);
 extern "C" void SetCombatantPendingResult_0204a00c(unsigned char* combatant, int result);
-extern "C" int func_0204a0f8(unsigned char* arg0);
-extern "C" void func_0204a0e0(unsigned char* arg0);
-extern "C" int func_0204a040(unsigned char* arg0);
+extern "C" int IsCombatantInheritedAlphaRestorePending_0204a0f8(unsigned char* combatant);
+extern "C" void ClearCombatantInheritedAlphaRestorePending_0204a0e0(unsigned char* combatant);
+extern "C" int GetCombatantPendingFaceTargetIndex_0204a040(unsigned char* combatant);
 extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char* combatant, int targetObjectIndex);
 extern "C" void FaceGameObject_02033920(GameObject* object, int targetObjectIndex, int isTurnAnimated);
 
@@ -67,12 +67,12 @@ extern "C" ARM void ApplyPendingCombatantUpdates_ov025_021eb8e8(Struct_ov025_021
             }
             SetCombatantPendingResult_0204a00c((unsigned char*)combatant, 0);
         }
-        if (func_0204a0f8((unsigned char*)combatant)) {
+        if (IsCombatantInheritedAlphaRestorePending_0204a0f8((unsigned char*)combatant)) {
             combatant->obj3D_.SetInheritedAlpha(0x1f);
-            func_0204a0e0((unsigned char*)combatant);
+            ClearCombatantInheritedAlphaRestorePending_0204a0e0((unsigned char*)combatant);
         }
-        if (func_0204a040((unsigned char*)combatant) != 0xff) {
-            FaceGameObject_02033920(combatant, func_0204a040((unsigned char*)combatant), 1);
+        if (GetCombatantPendingFaceTargetIndex_0204a040((unsigned char*)combatant) != 0xff) {
+            FaceGameObject_02033920(combatant, GetCombatantPendingFaceTargetIndex_0204a040((unsigned char*)combatant), 1);
             SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)combatant, 0xff);
         }
     }

@@ -10,7 +10,7 @@ extern unsigned char gPartyHPLevelColorIndices_020e703e[];
 extern unsigned short gPartyHPLevelColors_020e7044[] __attribute__((aligned(4)));
 
 struct Struct_020fdc4c_8 {
-    unsigned short unknown_0_;
+    unsigned short hpLevelColor_0_;
     char unknown_2_[0x12];
 };
 extern struct Struct_020fdc4c_8 data_020fdc4c;
@@ -23,36 +23,36 @@ struct Struct_020276dc {
     unsigned char hpLevelColorIndices_0_;
 };
 
-// USA: func_020276dc
-extern "C" ARM void func_020276dc(Struct_020276dc* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned var1;
-    unsigned short var2[4];
-    for (var1 = 0; var1 < 4; var1++) {
-        int var3;
-        int var4;
-        int var5;
-        unsigned char var6;
+// USA: UpdatePartyHPLevelColors_020276dc
+extern "C" ARM void UpdatePartyHPLevelColors_020276dc(Struct_020276dc* subScreenDisplay) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned i;
+    unsigned short hpLevelColors[4];
+    for (i = 0; i < 4; i++) {
+        int colorIndices;
+        int indexShift;
+        int previousColorIndex;
+        unsigned char colorIndex;
 
-        int var7;
+        int remainingCount;
 
-        if (GetPartyMemberBaseByIndex_0200ff1c(var0, var1) == 0) continue;
-        var6 = gPartyHPLevelColorIndices_020e703e[GetPartyMemberHPLevel_02027bd0(var1)];
-        var3 = arg0->hpLevelColorIndices_0_;
-        var4 = var1 << 1;
-        var5 = (var3 >> var4) & 3;
-        if (var5 == var6) continue;
+        if (GetPartyMemberBaseByIndex_0200ff1c(gameState, i) == 0) continue;
+        colorIndex = gPartyHPLevelColorIndices_020e703e[GetPartyMemberHPLevel_02027bd0(i)];
+        colorIndices = subScreenDisplay->hpLevelColorIndices_0_;
+        indexShift = i << 1;
+        previousColorIndex = (colorIndices >> indexShift) & 3;
+        if (previousColorIndex == colorIndex) continue;
 
-        arg0->hpLevelColorIndices_0_ &= ~(3 << var4);
-        arg0->hpLevelColorIndices_0_ |= var6 << var4;
+        subScreenDisplay->hpLevelColorIndices_0_ &= ~(3 << indexShift);
+        subScreenDisplay->hpLevelColorIndices_0_ |= colorIndex << indexShift;
         {
-            const unsigned short* var8 = gPartyHPLevelColors_020e7044;
-            unsigned short* var9 = var2;
-            var7 = 4;
-            do { *var9++ = *var8++; } while (--var7);
+            const unsigned short* sourceColor = gPartyHPLevelColors_020e7044;
+            unsigned short* destinationColor = hpLevelColors;
+            remainingCount = 4;
+            do { *destinationColor++ = *sourceColor++; } while (--remainingCount);
         }
-        data_020fdc4c.unknown_0_ = var2[var6];
+        data_020fdc4c.hpLevelColor_0_ = hpLevelColors[colorIndex];
         CleanInvalidateCacheRange((const void*)(data_020fdc50 - 4), 2);
-        LoadToSubObjStandardPalette((int)(data_020fdc50 - 4), var1 * 32 + 0x1e, 2);
+        LoadToSubObjStandardPalette((int)(data_020fdc50 - 4), i * 32 + 0x1e, 2);
     }
 }

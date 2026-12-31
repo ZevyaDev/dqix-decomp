@@ -14,17 +14,17 @@ struct Struct_0203fca0 {
     int largestTextureSize_24_;
 };
 
-// USA: func_0203fca0
-extern "C" ARM void func_0203fca0(struct Struct_0203fca0* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->textureFormat_4_ = 0;
-    arg0->numTextures_6_ = 0;
-    arg0->pTextures_8_ = 0;
-    arg0->paletteColorCount_c_ = 0;
-    arg0->pPaletteColors_10_ = 0;
-    arg0->paletteVRAMOffset_14_ = 0;
-    arg0->animationCount_18_ = 0;
-    arg0->pAnimations_1c_ = 0;
-    arg0->largestPieceCount_20_ = 0;
-    arg0->largestTextureSize_24_ = 0;
+// USA: ClearNPCSpriteData_0203fca0
+extern "C" ARM void ClearNPCSpriteData_0203fca0(struct Struct_0203fca0* spriteData) {
+    spriteData->unknown_0_ = 0;
+    spriteData->textureFormat_4_ = 0;
+    spriteData->numTextures_6_ = 0;
+    spriteData->pTextures_8_ = 0;
+    spriteData->paletteColorCount_c_ = 0;
+    spriteData->pPaletteColors_10_ = 0;
+    spriteData->paletteVRAMOffset_14_ = 0;
+    spriteData->animationCount_18_ = 0;
+    spriteData->pAnimations_1c_ = 0;
+    spriteData->largestPieceCount_20_ = 0;
+    spriteData->largestTextureSize_24_ = 0;
 }

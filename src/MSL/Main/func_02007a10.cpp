@@ -12,142 +12,142 @@ one    = 1.0,
 two24  = 1.67772160000000000000e+07,
 twon24 = 5.96046447753906250000e-08;
 
-// USA: func_02007a10
-extern "C" ARM int func_02007a10(double* arg0, double* arg1, int arg2, int arg3, int arg4, const int* arg5) {
-    int var0, var1, var2, var3, var4, var5, var6, var7[20], var8, var9, var10, var11, var12, var13;
-    double var14, var15, var16[20], var17[20], var18[20];
+// USA: ReduceAngleDigitsToQuadrant_02007a10
+extern "C" ARM int ReduceAngleDigitsToQuadrant_02007a10(double* angleDigits, double* reducedAngle, int firstDigitExponent, int digitCount, int precisionLevel, const int* twoOverPiDigits) {
+    int lastTermIndex, lastAngleDigitIndex, twoOverPiDigitOffset, lastHalfPiPartIndex, initialLastTermIndex, hasBorrow, quadrant, quotientDigits[20], i, j, k, lastTwoOverPiValueIndex, leadingTermExponent, roundUpKind;
+    double currentTerm, var15, twoOverPiValues[20], reducedAngleTerms[20], quotientTerms[20];
 
-    var4 = gAngleReductionLastTermIndices_020e6c74[arg4];
-    var3 = var4;
+    initialLastTermIndex = gAngleReductionLastTermIndices_020e6c74[precisionLevel];
+    lastHalfPiPartIndex = initialLastTermIndex;
 
-    var1 = arg3 - 1;
-    var2 = (arg2 - 3) / 24; if (var2 < 0) var2 = 0;
-    var12 = arg2 - 24 * (var2 + 1);
+    lastAngleDigitIndex = digitCount - 1;
+    twoOverPiDigitOffset = (firstDigitExponent - 3) / 24; if (twoOverPiDigitOffset < 0) twoOverPiDigitOffset = 0;
+    leadingTermExponent = firstDigitExponent - 24 * (twoOverPiDigitOffset + 1);
 
-    var9 = var2 - var1; var11 = var1 + var4;
-    for (var8 = 0; var8 <= var11; var8++, var9++) var16[var8] = (var9 < 0) ? zero : (double)arg5[var9];
+    j = twoOverPiDigitOffset - lastAngleDigitIndex; lastTwoOverPiValueIndex = lastAngleDigitIndex + initialLastTermIndex;
+    for (i = 0; i <= lastTwoOverPiValueIndex; i++, j++) twoOverPiValues[i] = (j < 0) ? zero : (double)twoOverPiDigits[j];
 
-    for (var8 = 0; var8 <= var4; var8++) {
-        for (var9 = 0, var15 = 0.0; var9 <= var1; var9++) var15 += arg0[var9] * var16[var1 + var8 - var9];
-        var18[var8] = var15;
+    for (i = 0; i <= initialLastTermIndex; i++) {
+        for (j = 0, var15 = 0.0; j <= lastAngleDigitIndex; j++) var15 += angleDigits[j] * twoOverPiValues[lastAngleDigitIndex + i - j];
+        quotientTerms[i] = var15;
     }
 
-    var0 = var4;
+    lastTermIndex = initialLastTermIndex;
 recompute:
-    for (var8 = 0, var9 = var0, var14 = var18[var0]; var9 > 0; var8++, var9--) {
-        var15    = (double)((int)(twon24 * var14));
-        var7[var8] = (int)(var14 - two24 * var15);
-        var14     = var18[var9 - 1] + var15;
+    for (i = 0, j = lastTermIndex, currentTerm = quotientTerms[lastTermIndex]; j > 0; i++, j--) {
+        var15    = (double)((int)(twon24 * currentTerm));
+        quotientDigits[i] = (int)(currentTerm - two24 * var15);
+        currentTerm     = quotientTerms[j - 1] + var15;
     }
 
-    var14  = ScaleByPowerOfTwo_0200aae4(var14, var12);
-    var14 -= 8.0 * RoundDownDouble_02008f5c(var14 * 0.125);
-    var6  = (int)var14;
-    var14 -= (double)var6;
-    var13 = 0;
-    if (var12 > 0) {
-        var8  = (var7[var0 - 1] >> (24 - var12)); var6 += var8;
-        var7[var0 - 1] -= var8 << (24 - var12);
-        var13 = var7[var0 - 1] >> (23 - var12);
+    currentTerm  = ScaleByPowerOfTwo_0200aae4(currentTerm, leadingTermExponent);
+    currentTerm -= 8.0 * RoundDownDouble_02008f5c(currentTerm * 0.125);
+    quadrant  = (int)currentTerm;
+    currentTerm -= (double)quadrant;
+    roundUpKind = 0;
+    if (leadingTermExponent > 0) {
+        i  = (quotientDigits[lastTermIndex - 1] >> (24 - leadingTermExponent)); quadrant += i;
+        quotientDigits[lastTermIndex - 1] -= i << (24 - leadingTermExponent);
+        roundUpKind = quotientDigits[lastTermIndex - 1] >> (23 - leadingTermExponent);
     }
-    else if (var12 == 0) var13 = var7[var0 - 1] >> 23;
-    else if (var14 >= 0.5) var13 = 2;
+    else if (leadingTermExponent == 0) roundUpKind = quotientDigits[lastTermIndex - 1] >> 23;
+    else if (currentTerm >= 0.5) roundUpKind = 2;
 
-    if (var13 > 0) {
-        var6 += 1; var5 = 0;
-        for (var8 = 0; var8 < var0; var8++) {
-            var9 = var7[var8];
-            if (var5 == 0) {
-                if (var9 != 0) {
-                    var5 = 1; var7[var8] = 0x1000000 - var9;
+    if (roundUpKind > 0) {
+        quadrant += 1; hasBorrow = 0;
+        for (i = 0; i < lastTermIndex; i++) {
+            j = quotientDigits[i];
+            if (hasBorrow == 0) {
+                if (j != 0) {
+                    hasBorrow = 1; quotientDigits[i] = 0x1000000 - j;
                 }
-            } else var7[var8] = 0xffffff - var9;
+            } else quotientDigits[i] = 0xffffff - j;
         }
-        if (var12 > 0) {
-            switch (var12) {
+        if (leadingTermExponent > 0) {
+            switch (leadingTermExponent) {
             case 1:
-                var7[var0 - 1] &= 0x7fffff; break;
+                quotientDigits[lastTermIndex - 1] &= 0x7fffff; break;
             case 2:
-                var7[var0 - 1] &= 0x3fffff; break;
+                quotientDigits[lastTermIndex - 1] &= 0x3fffff; break;
             }
         }
-        if (var13 == 2) {
-            var14 = one - var14;
-            if (var5 != 0) var14 -= ScaleByPowerOfTwo_0200aae4(one, var12);
+        if (roundUpKind == 2) {
+            currentTerm = one - currentTerm;
+            if (hasBorrow != 0) currentTerm -= ScaleByPowerOfTwo_0200aae4(one, leadingTermExponent);
         }
     }
 
-    if (var14 == zero) {
-        var9 = 0;
-        for (var8 = var0 - 1; var8 >= var4; var8--) var9 |= var7[var8];
-        if (var9 == 0) {
-            for (var10 = 1; var7[var4 - var10] == 0; var10++);
+    if (currentTerm == zero) {
+        j = 0;
+        for (i = lastTermIndex - 1; i >= initialLastTermIndex; i--) j |= quotientDigits[i];
+        if (j == 0) {
+            for (k = 1; quotientDigits[initialLastTermIndex - k] == 0; k++);
 
-            for (var8 = var0 + 1; var8 <= var0 + var10; var8++) {
-                var16[var1 + var8] = (double)arg5[var2 + var8];
-                for (var9 = 0, var15 = 0.0; var9 <= var1; var9++) var15 += arg0[var9] * var16[var1 + var8 - var9];
-                var18[var8] = var15;
+            for (i = lastTermIndex + 1; i <= lastTermIndex + k; i++) {
+                twoOverPiValues[lastAngleDigitIndex + i] = (double)twoOverPiDigits[twoOverPiDigitOffset + i];
+                for (j = 0, var15 = 0.0; j <= lastAngleDigitIndex; j++) var15 += angleDigits[j] * twoOverPiValues[lastAngleDigitIndex + i - j];
+                quotientTerms[i] = var15;
             }
-            var0 += var10;
+            lastTermIndex += k;
             goto recompute;
         }
     }
 
-    if (var14 == 0.0) {
-        var0 -= 1; var12 -= 24;
-        while (var7[var0] == 0) { var0--; var12 -= 24; }
+    if (currentTerm == 0.0) {
+        lastTermIndex -= 1; leadingTermExponent -= 24;
+        while (quotientDigits[lastTermIndex] == 0) { lastTermIndex--; leadingTermExponent -= 24; }
     } else {
-        var14 = ScaleByPowerOfTwo_0200aae4(var14, -var12);
-        if (var14 >= two24) {
-            var15 = (double)((int)(twon24 * var14));
-            var7[var0] = (int)(var14 - two24 * var15);
-            var0 += 1; var12 += 24;
-            var7[var0] = (int)var15;
-        } else var7[var0] = (int)var14;
+        currentTerm = ScaleByPowerOfTwo_0200aae4(currentTerm, -leadingTermExponent);
+        if (currentTerm >= two24) {
+            var15 = (double)((int)(twon24 * currentTerm));
+            quotientDigits[lastTermIndex] = (int)(currentTerm - two24 * var15);
+            lastTermIndex += 1; leadingTermExponent += 24;
+            quotientDigits[lastTermIndex] = (int)var15;
+        } else quotientDigits[lastTermIndex] = (int)currentTerm;
     }
 
-    var15 = ScaleByPowerOfTwo_0200aae4(one, var12);
-    for (var8 = var0; var8 >= 0; var8--) {
-        var18[var8] = var15 * (double)var7[var8]; var15 *= twon24;
+    var15 = ScaleByPowerOfTwo_0200aae4(one, leadingTermExponent);
+    for (i = lastTermIndex; i >= 0; i--) {
+        quotientTerms[i] = var15 * (double)quotientDigits[i]; var15 *= twon24;
     }
 
-    for (var8 = var0; var8 >= 0; var8--) {
-        for (var15 = 0.0, var10 = 0; var10 <= var3 && var10 <= var0 - var8; var10++) var15 += gHalfPiParts_020e6c84[var10] * var18[var8 + var10];
-        var17[var0 - var8] = var15;
+    for (i = lastTermIndex; i >= 0; i--) {
+        for (var15 = 0.0, k = 0; k <= lastHalfPiPartIndex && k <= lastTermIndex - i; k++) var15 += gHalfPiParts_020e6c84[k] * quotientTerms[i + k];
+        reducedAngleTerms[lastTermIndex - i] = var15;
     }
 
-    switch (arg4) {
+    switch (precisionLevel) {
     case 0:
         var15 = 0.0;
-        for (var8 = var0; var8 >= 0; var8--) var15 += var17[var8];
-        arg1[0] = (var13 == 0) ? var15 : -var15;
+        for (i = lastTermIndex; i >= 0; i--) var15 += reducedAngleTerms[i];
+        reducedAngle[0] = (roundUpKind == 0) ? var15 : -var15;
         break;
     case 1:
     case 2:
         var15 = 0.0;
-        for (var8 = var0; var8 >= 0; var8--) var15 += var17[var8];
-        arg1[0] = (var13 == 0) ? var15 : -var15;
-        var15 = var17[0] - var15;
-        for (var8 = 1; var8 <= var0; var8++) var15 += var17[var8];
-        arg1[1] = (var13 == 0) ? var15 : -var15;
+        for (i = lastTermIndex; i >= 0; i--) var15 += reducedAngleTerms[i];
+        reducedAngle[0] = (roundUpKind == 0) ? var15 : -var15;
+        var15 = reducedAngleTerms[0] - var15;
+        for (i = 1; i <= lastTermIndex; i++) var15 += reducedAngleTerms[i];
+        reducedAngle[1] = (roundUpKind == 0) ? var15 : -var15;
         break;
     case 3:
-        for (var8 = var0; var8 > 0; var8--) {
-            var15      = var17[var8 - 1] + var17[var8];
-            var17[var8]  += var17[var8 - 1] - var15;
-            var17[var8 - 1] = var15;
+        for (i = lastTermIndex; i > 0; i--) {
+            var15      = reducedAngleTerms[i - 1] + reducedAngleTerms[i];
+            reducedAngleTerms[i]  += reducedAngleTerms[i - 1] - var15;
+            reducedAngleTerms[i - 1] = var15;
         }
-        for (var8 = var0; var8 > 1; var8--) {
-            var15      = var17[var8 - 1] + var17[var8];
-            var17[var8]  += var17[var8 - 1] - var15;
-            var17[var8 - 1] = var15;
+        for (i = lastTermIndex; i > 1; i--) {
+            var15      = reducedAngleTerms[i - 1] + reducedAngleTerms[i];
+            reducedAngleTerms[i]  += reducedAngleTerms[i - 1] - var15;
+            reducedAngleTerms[i - 1] = var15;
         }
-        for (var15 = 0.0, var8 = var0; var8 >= 2; var8--) var15 += var17[var8];
-        if (var13 == 0) {
-            arg1[0] = var17[0]; arg1[1] = var17[1]; arg1[2] = var15;
+        for (var15 = 0.0, i = lastTermIndex; i >= 2; i--) var15 += reducedAngleTerms[i];
+        if (roundUpKind == 0) {
+            reducedAngle[0] = reducedAngleTerms[0]; reducedAngle[1] = reducedAngleTerms[1]; reducedAngle[2] = var15;
         } else {
-            arg1[0] = -var17[0]; arg1[1] = -var17[1]; arg1[2] = -var15;
+            reducedAngle[0] = -reducedAngleTerms[0]; reducedAngle[1] = -reducedAngleTerms[1]; reducedAngle[2] = -var15;
         }
     }
-    return var6 & 7;
+    return quadrant & 7;
 }

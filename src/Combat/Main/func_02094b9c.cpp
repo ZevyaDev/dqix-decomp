@@ -23,7 +23,7 @@ struct Struct_02032148 {
 };
 
 extern "C" ARM int IsPointInRotatedBoundingBox_020321e0(void* point, struct BoundingBox_02094b9c* box, short angle, int* pivot, int maxDistanceSq);
-extern "C" ARM int func_02032148(void* arg0, struct Struct_02032148* arg1, int arg2);
+extern "C" ARM int IsPointInCylinder_02032148(void* point, struct Struct_02032148* cylinder, int height);
 
 // USA: IsInsideZoneFeature_02094b9c
 extern "C" ARM int IsInsideZoneFeature_02094b9c(struct ZoneFeature_02094b9c_2* feature, void* position) {
@@ -55,7 +55,7 @@ extern "C" ARM int IsInsideZoneFeature_02094b9c(struct ZoneFeature_02094b9c_2* f
         cylinder.centerZ_8_ = feature->center_8_[2];
         cylinder.radius_c_ = feature->size_14_[0];
         cylinder.height_10_ = feature->size_14_[1];
-        isInVolume = func_02032148(position, &cylinder, cylinder.height_10_);
+        isInVolume = IsPointInCylinder_02032148(position, &cylinder, cylinder.height_10_);
     }
     if (isInVolume) {
         isInside = 1;

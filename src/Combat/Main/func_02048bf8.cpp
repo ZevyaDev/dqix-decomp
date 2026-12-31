@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_02048bf8
-extern "C" ARM void func_02048bf8(unsigned char* arg0) {
-    int* var0 = *(int**)(arg0 + 0x13c);
-    if (var0 != 0) {
-        var0[8] |= 0x200;
+// USA: SetCombatantFacingFixed_02048bf8
+extern "C" ARM void SetCombatantFacingFixed_02048bf8(unsigned char* combatant) {
+    int* battleState = *(int**)(combatant + 0x13c);
+    if (battleState != 0) {
+        battleState[8] |= 0x200;
     }
 }

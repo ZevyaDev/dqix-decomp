@@ -18,7 +18,7 @@ struct Struct_02048690 {
     unsigned char unknown_11_0_ : 1;
     unsigned char unknown_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
-    unsigned char unknown_11_3_ : 1;
+    unsigned char isLoopDisabled_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
@@ -91,7 +91,7 @@ extern "C" ARM void UpdateBattleEnemy_02048690(void* enemy) {
     effectParams.unknown_11_0_ = 0;
     effectParams.unknown_11_1_ = 0;
     effectParams.isClipped_11_2_ = 1;
-    effectParams.unknown_11_3_ = 0;
+    effectParams.isLoopDisabled_11_3_ = 0;
     effectParams.unknown_11_4_ = 0;
     effectParams.unknown_11_5_ = 0;
     effectParams.unknown_11_6_ = 0;

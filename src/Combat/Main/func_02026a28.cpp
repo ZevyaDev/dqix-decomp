@@ -2,7 +2,7 @@
 
 struct Struct_02026a28_2 {
     unsigned short containerType_0_;
-    unsigned short unknown_2_;
+    unsigned short hasLoot_2_;
     unsigned char unknown_4_[24];
 };
 
@@ -17,16 +17,16 @@ struct Struct_02026a28 {
     struct Struct_02026a28_2 treasureMarkers_78a_[1];
 };
 
-// USA: func_02026a28
-extern "C" ARM int func_02026a28(struct Struct_02026a28* arg0) {
-    unsigned char var0 = 0;
-    int var1;
-    for (var1 = 0; var1 < arg0->treasureMarkerCount_780_; var1++) {
-        if (arg0->treasureMarkers_78a_[var1].unknown_2_ == 1) {
-            if (arg0->treasureMarkers_78a_[var1].containerType_0_ != 5) {
-                var0 = var0 + 1;
+// USA: CountTreasureMarkersWithLoot_02026a28
+extern "C" ARM int CountTreasureMarkersWithLoot_02026a28(struct Struct_02026a28* subScreenDisplay) {
+    unsigned char treasureCount = 0;
+    int i;
+    for (i = 0; i < subScreenDisplay->treasureMarkerCount_780_; i++) {
+        if (subScreenDisplay->treasureMarkers_78a_[i].hasLoot_2_ == 1) {
+            if (subScreenDisplay->treasureMarkers_78a_[i].containerType_0_ != 5) {
+                treasureCount = treasureCount + 1;
             }
         }
     }
-    return var0;
+    return treasureCount;
 }

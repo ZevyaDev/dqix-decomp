@@ -16,11 +16,11 @@ struct Struct_02053da0 {
 };
 
 // USA: SetBattleCommand_02053da0
-extern "C" ARM void SetBattleCommand_02053da0(char* partyMember, struct Struct_02053da0* command) {
-    *(struct Struct_02053da0**)(partyMember + Enum_02053da0_412) = command;
-    command->unknown_0_ = 0;
-    command->unknown_2_ = 0;
-    command->unknown_3_ = 0;
-    command->unknown_4_ = 0;
-    command->unknown_8_ = 0;
+extern "C" ARM void SetBattleCommand_02053da0(char* partyMember, struct Struct_02053da0* battleCommand) {
+    *(struct Struct_02053da0**)(partyMember + Enum_02053da0_412) = battleCommand;
+    battleCommand->unknown_0_ = 0;
+    battleCommand->unknown_2_ = 0;
+    battleCommand->unknown_3_ = 0;
+    battleCommand->unknown_4_ = 0;
+    battleCommand->unknown_8_ = 0;
 }

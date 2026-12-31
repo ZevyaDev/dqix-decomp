@@ -3,12 +3,12 @@
 #include "World/BmdjScriptNode.h"
 #include "std_library_functions.h"
 
-// USA: func_0201e434
-extern "C" ARM TileFeaturePlacementData* func_0201e434(Struct_020134e0* arg0, const char* arg1) {
-    TileFeaturePlacementData* var0 = arg0->pTileFeaturePlacements_30_;
-    for (int var1 = 0; var1 < arg0->unknown_34_; var1++, var0++) {
-        if (strstr(var0->tilename, arg1) != NULL)
-            return var0;
+// USA: FindTileFeaturePlacementByTileName_0201e434
+extern "C" ARM TileFeaturePlacementData* FindTileFeaturePlacementByTileName_0201e434(Struct_020134e0* zoneFeatures, const char* tileName) {
+    TileFeaturePlacementData* featurePlacement = zoneFeatures->pTileFeaturePlacements_30_;
+    for (int i = 0; i < zoneFeatures->tileFeaturePlacementCount_34_; i++, featurePlacement++) {
+        if (strstr(featurePlacement->tilename, tileName) != NULL)
+            return featurePlacement;
     }
     return NULL;
 }

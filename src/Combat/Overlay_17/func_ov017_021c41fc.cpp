@@ -21,7 +21,7 @@ struct Struct_ov017_021c41fc {
     unsigned char memberIndex_1_0_ : 4;
     unsigned char recipientIndex_1_4_ : 4;
     unsigned short zoneId_2_;
-    unsigned short battleStartZoneId_4_;
+    unsigned short savedZoneId_4_;
 };
 
 struct Struct_ov017_021c41fc_2 {
@@ -55,9 +55,9 @@ extern "C" ARM void func_ov017_021c41fc(int arg0, int arg1) {
 
     int var5 = *(int*)((char*)var1 + Enum_ov017_021c41fc_348);
     if (var5 < 0) {
-        var4->battleStartZoneId_4_ = 0;
+        var4->savedZoneId_4_ = 0;
     } else {
-        var4->battleStartZoneId_4_ = (unsigned short)var5;
+        var4->savedZoneId_4_ = (unsigned short)var5;
         var4->unknown_0_ |= 2;
     }
 
@@ -69,11 +69,11 @@ extern "C" ARM void func_ov017_021c41fc(int arg0, int arg1) {
             var4->zoneId_2_ = 0x1901;
         }
 
-        if (var4->battleStartZoneId_4_ != 0) {
-            if (var4->battleStartZoneId_4_ == 0x2710) {
-                var4->battleStartZoneId_4_ = 0x170c;
-            } else if (var4->battleStartZoneId_4_ == 0x2710 + 0x64) {
-                var4->battleStartZoneId_4_ = 0x1901;
+        if (var4->savedZoneId_4_ != 0) {
+            if (var4->savedZoneId_4_ == 0x2710) {
+                var4->savedZoneId_4_ = 0x170c;
+            } else if (var4->savedZoneId_4_ == 0x2710 + 0x64) {
+                var4->savedZoneId_4_ = 0x1901;
             }
         }
     }

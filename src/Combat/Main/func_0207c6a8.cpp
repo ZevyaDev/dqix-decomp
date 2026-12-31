@@ -1,7 +1,7 @@
 #include <globaldefs.h>
-// USA: func_0207c6a8
-extern "C" ARM void func_0207c6a8(unsigned char* arg0, unsigned int arg1, unsigned char arg2) {
-    if (arg1 <= 7) {
-        *(arg0 + arg1 + 0xc28) = arg2;
+// USA: SetEquipmentBagCategoryByte_0207c6a8
+extern "C" ARM void SetEquipmentBagCategoryByte_0207c6a8(unsigned char* bag, unsigned int category, unsigned char value) {
+    if (category <= 7) {
+        *(bag + category + 0xc28) = value;
     }
 }

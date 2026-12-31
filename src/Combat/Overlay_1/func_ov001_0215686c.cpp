@@ -34,7 +34,7 @@ struct Struct_ov001_0215686c_2 {
 #else
     char unknown1_52_[0xcf - 0x52];
 #endif
-    unsigned char unknown_cf_;
+    unsigned char luidaEventScene_cf_;
     char unknown_d0_[0x104 - 0xd0];
     unsigned char isMapDisplaySuspended_104_;
     char unknown_105_[4];
@@ -115,7 +115,7 @@ cont:
     if (eventTask->eventId_16_ == 0xc69a || eventTask->eventId_16_ == 0xc9e1) {
         return;
     }
-    if (eventTask->eventId_16_ == 1 && eventTask->unknown_cf_ == 2) {
+    if (eventTask->eventId_16_ == 1 && eventTask->luidaEventScene_cf_ == 2) {
         if (eventTask->isSubBrightnessRestored_109_ != 0) {
             return;
         }

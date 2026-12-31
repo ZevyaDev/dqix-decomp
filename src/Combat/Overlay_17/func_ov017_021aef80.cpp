@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void* func_0202ae18(void);
-extern "C" int func_0202b900(void* arg0, void* arg1);
+extern "C" int ConnectToFoundHostById_0202b900(void* wireless, void* hostId);
 struct LocalWireless_0202bad4_2;
 struct FoundHost_0202bad4;
 extern "C" int GetFoundHostCount_0202bae4(void* wireless);
@@ -29,7 +29,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" ARM unsigned char ConnectToSelectedHost_ov017_021aef80(void* task) {
     GameResources* gameResources = GetGameResources();
     void* wireless = func_0202ae18();
-    int selectedHostIndex = func_0202b900(wireless, (char*)task + 9);
+    int selectedHostIndex = ConnectToFoundHostById_0202b900(wireless, (char*)task + 9);
     int i;
     for (i = 0; i < 6; i++);
 

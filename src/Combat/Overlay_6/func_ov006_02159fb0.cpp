@@ -8,20 +8,20 @@ struct Struct_ov006_02159fb0 {
     int messageTextSoundMode_3b0_;
 };
 
-extern "C" void func_ov006_02159f94(struct Struct_ov006_02159fb0* arg0);
-extern "C" void func_ov006_02159f0c(struct Struct_ov006_02159fb0* arg0);
+extern "C" void ResetKrakPotTextSound_ov006_02159f94(struct Struct_ov006_02159fb0* menu);
+extern "C" void PlayKrakPotTextSound_ov006_02159f0c(struct Struct_ov006_02159fb0* menu);
 
-// USA: func_ov006_02159fb0
-extern "C" ARM void func_ov006_02159fb0(struct Struct_ov006_02159fb0* arg0) {
-    if (arg0->messageTextSoundMode_3b0_ < 0) {
-        arg0->textSoundTimerMs_3a8_ = 0;
-        func_ov006_02159f94(arg0);
+// USA: UpdateKrakPotTextSound_ov006_02159fb0
+extern "C" ARM void UpdateKrakPotTextSound_ov006_02159fb0(struct Struct_ov006_02159fb0* menu) {
+    if (menu->messageTextSoundMode_3b0_ < 0) {
+        menu->textSoundTimerMs_3a8_ = 0;
+        ResetKrakPotTextSound_ov006_02159f94(menu);
         return;
     }
-    if (arg0->textSoundTimerMs_3a8_ > 0x3c) {
-        arg0->textSoundTimerMs_3a8_ = 0;
-        func_ov006_02159f94(arg0);
-        func_ov006_02159f0c(arg0);
+    if (menu->textSoundTimerMs_3a8_ > 0x3c) {
+        menu->textSoundTimerMs_3a8_ = 0;
+        ResetKrakPotTextSound_ov006_02159f94(menu);
+        PlayKrakPotTextSound_ov006_02159f0c(menu);
     }
-    arg0->textSoundTimerMs_3a8_ += GameState::GetInstance()->GetEffectiveDeltaTime();
+    menu->textSoundTimerMs_3a8_ += GameState::GetInstance()->GetEffectiveDeltaTime();
 }

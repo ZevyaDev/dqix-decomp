@@ -9,8 +9,8 @@ struct Struct_02033f6c {
 
 extern "C" void func_02033f7c(struct Struct_02033f6c* arg0, struct Struct_02033f6c* arg1);
 
-// USA: func_02033fa8
-extern "C" ARM void func_02033fa8(void* arg0, struct Struct_02033f6c* arg1) {
-    *((unsigned char*)arg0 + 0xe0) |= 0x80;
-    func_02033f7c((struct Struct_02033f6c*)((char*)arg0 + 0x11c), arg1);
+// USA: SetWallAttributes_02033fa8
+extern "C" ARM void SetWallAttributes_02033fa8(void* object, struct Struct_02033f6c* wallAttributes) {
+    *((unsigned char*)object + 0xe0) |= 0x80;
+    func_02033f7c((struct Struct_02033f6c*)((char*)object + 0x11c), wallAttributes);
 }

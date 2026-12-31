@@ -27,7 +27,7 @@ struct Struct_ov025_021eeff4 {
 
 extern "C" void ClearBattleEffectLoad_ov025_021eb3c0(struct Struct_ov025_021eb204* effectLoad);
 extern "C" void* GetEffectManager_02057924(void);
-extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, int textureVRAMArea);
+extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, int textureArena);
 
 extern struct Struct_ov025_021eeff4 data_ov025_021eeff4;
 extern struct Struct_ov025_021eeff0 gEffectNumberDigitCounts_ov025_021eeff0;
@@ -42,7 +42,7 @@ extern "C" ARM int UpdateBACTEffectLoads_ov025_021eb204(struct Struct_ov025_021e
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     void* effectManager = GetEffectManager_02057924();
     SafeAllocator* allocator = state->pAllocators_10_[state->resourceLevel_30_];
-    int textureVRAMArea = state->pTextureArenas_20_[state->resourceLevel_30_];
+    int textureArena = state->pTextureArenas_20_[state->resourceLevel_30_];
     for (unsigned char i = 0; i < 4; i++, effectLoad++) {
         if (effectLoad->loadState_9_ == 0) {
             continue;
@@ -75,7 +75,7 @@ extern "C" ARM int UpdateBACTEffectLoads_ov025_021eb204(struct Struct_ov025_021e
             unsigned int fileSize = 0;
             backgroundLoader->GetLoadedFileByID(effectLoad->loadTaskId_0_, &fileData, &fileSize);
             if (fileData != NULL) {
-                AddEffectResource_02057e6c(effectManager, effectLoad->effectId_4_, allocator, fileData, fileSize, textureVRAMArea);
+                AddEffectResource_02057e6c(effectManager, effectLoad->effectId_4_, allocator, fileData, fileSize, textureArena);
             }
             backgroundLoader->RemoveTask(effectLoad->loadTaskId_0_);
             ClearBattleEffectLoad_ov025_021eb3c0(effectLoad);

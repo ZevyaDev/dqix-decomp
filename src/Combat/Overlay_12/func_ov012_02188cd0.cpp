@@ -106,7 +106,7 @@ extern "C" void func_020426bc(const char* text, char* outGlyphIndices, int font)
 extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02188cd0* profileMenu);
 extern "C" Struct_ov012_02188cd0_4* GetMessageWindow_020421a0();
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" void StartMessage_0204500c(Struct_ov012_02188cd0_4* window, const char* text, int arg2, int arg3);
+extern "C" void StartMessage_0204500c(Struct_ov012_02188cd0_4* window, const char* text, int isDrawnOnBG, int arg3);
 
 extern "C" const char data_ov012_0218b2ea[];
 extern "C" const char data_ov012_0218b303[];

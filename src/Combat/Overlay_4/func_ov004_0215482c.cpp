@@ -13,7 +13,7 @@ struct Struct_ov004_0215482c {
     unsigned char sortOrder_7c_;
 };
 struct Struct_ov004_0216fa7c {
-    unsigned short unknown_0_[2];
+    unsigned short stringIds_0_[2];
 };
 extern Struct_ov004_0215482c* gWardrobeCompletion_ov004_021707c0;
 extern const Struct_ov004_0216fa7c gWardrobeSortLabelStringIds_ov004_0216fa7c;
@@ -38,40 +38,40 @@ public:
     virtual void* inline_ov004_0215482c_49();
 };
 
-// USA: func_ov004_0215482c
-extern "C" ARM int func_ov004_0215482c(void* arg0) {
-    short var0, var1, var2;
-    GetWardrobeCursorCategory_ov004_02153978(arg0, &var0, &var1, &var2);
+// USA: SortWardrobeAndSetLabels_ov004_0215482c
+extern "C" ARM int SortWardrobeAndSetLabels_ov004_0215482c(void* menu) {
+    short categoryGroup, category, subcategory;
+    GetWardrobeCursorCategory_ov004_02153978(menu, &categoryGroup, &category, &subcategory);
 
-    unsigned short var3 = 0x2c;
-    if (var0 != 0) {
-        if (var2 >= 0) {
-            var3 = var2 + 6;
-        } else if (var1 >= 0) {
-            var3 = var1 + 0x11;
-            if (var1 == 7) var3 = 0x18;
+    unsigned short titleStringId = 0x2c;
+    if (categoryGroup != 0) {
+        if (subcategory >= 0) {
+            titleStringId = subcategory + 6;
+        } else if (category >= 0) {
+            titleStringId = category + 0x11;
+            if (category == 7) titleStringId = 0x18;
         }
     }
 
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x34, titleStringId, 0xf);
 
-    Struct_ov004_0216fa7c var4 = gWardrobeSortLabelStringIds_ov004_0216fa7c;
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->sortOrder_7c_], 0xf);
+    Struct_ov004_0216fa7c sortLabelStringIds = gWardrobeSortLabelStringIds_ov004_0216fa7c;
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x35, sortLabelStringIds.stringIds_0_[gWardrobeCompletion_ov004_021707c0->sortOrder_7c_], 0xf);
 
-    int var5 = (gWardrobeCompletion_ov004_021707c0->sortOrder_7c_ == 0) ? 1 : 0;
+    int isSortedByType = (gWardrobeCompletion_ov004_021707c0->sortOrder_7c_ == 0) ? 1 : 0;
 
-    Struct_ov004_0215482c_2* var6 = (Struct_ov004_0215482c_2*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
-    if (var6) {
-        short var7, var8, var9;
-        GetWardrobeCursorCategory_ov004_02153978(arg0, &var9, &var8, &var7);
+    Struct_ov004_0215482c_2* sortListObject = (Struct_ov004_0215482c_2*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x39);
+    if (sortListObject) {
+        short sortSubcategory, sortCategory, sortCategoryGroup;
+        GetWardrobeCursorCategory_ov004_02153978(menu, &sortCategoryGroup, &sortCategory, &sortSubcategory);
 
-        void* var10 = var6->inline_ov004_0215482c_49();
-        if (var10) {
-            ResetItemSortOrder_ov023_021e1518(var10);
-            if (var5) {
-                SortWardrobeByType_ov023_021e1564(var10, var9, var8, var7);
+        void* sortList = sortListObject->inline_ov004_0215482c_49();
+        if (sortList) {
+            ResetItemSortOrder_ov023_021e1518(sortList);
+            if (isSortedByType) {
+                SortWardrobeByType_ov023_021e1564(sortList, sortCategoryGroup, sortCategory, sortSubcategory);
             } else {
-                SortWardrobeByName_ov023_021e15b4(var10, var9, var8, var7);
+                SortWardrobeByName_ov023_021e15b4(sortList, sortCategoryGroup, sortCategory, sortSubcategory);
             }
         }
     }

@@ -7,9 +7,9 @@
 #define RG(usa, jpn) (usa)
 #endif
 
-// USA: func_02041640
-extern "C" ARM void func_02041640(void* arg0, int arg1, int) {
-    int* var0 = (int*)((char*)arg0 + RG(0x2f4, 0x2e8));
-    *var0 = arg1;
-    ((Object3D*)arg0)->MaybeSetRegularAnimation((char const*)(*var0), 0);
+// USA: SetNPCGameObjectAnimation_02041640
+extern "C" ARM void SetNPCGameObjectAnimation_02041640(void* gameObject, int animationName, int) {
+    int* storedAnimationName = (int*)((char*)gameObject + RG(0x2f4, 0x2e8));
+    *storedAnimationName = animationName;
+    ((Object3D*)gameObject)->MaybeSetRegularAnimation((char const*)(*storedAnimationName), 0);
 }

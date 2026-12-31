@@ -8,8 +8,8 @@ extern char gDownMarkBelowTagFormat_020effbd;
 extern "C" int func_020d2ff0(const char* string);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
-// USA: func_02041f24
-extern "C" ARM int func_02041f24(char* arg0, int arg1, int arg2, int arg3) {
-    char* var0 = arg0 + func_020d2ff0(arg0);
-    return (var0 + sprintf(var0, &gDownMarkBelowTagFormat_020effbd, arg1, arg2, arg3)) - arg0;
+// USA: AppendDownMarkBelowTag_02041f24
+extern "C" ARM int AppendDownMarkBelowTag_02041f24(char* buffer, int entryIndex, int isPressed, int distance) {
+    char* end = buffer + func_020d2ff0(buffer);
+    return (end + sprintf(end, &gDownMarkBelowTagFormat_020effbd, entryIndex, isPressed, distance)) - buffer;
 }

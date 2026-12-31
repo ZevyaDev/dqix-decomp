@@ -93,9 +93,9 @@ struct Struct_ov008_021842a0_2 {
     unsigned char firstVisibleIndex_b29_;
     unsigned char isHostDisconnectHandled_b2a_;
 #if !defined(jpn)
-    int unknown_b2c_;
+    int subMetatileX_b2c_;
 #endif
-    const void* unknown_b30_;
+    const void* pOwnerName_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* pAccoladeNames_b3c_;

@@ -5,7 +5,7 @@
 #include "Resource/Brightness.h"
 #include "Graphics/BGLayer.h"
 
-extern "C" void func_020534ac(char* arg0);
+extern "C" void LoadGestureSprite_020534ac(char* partyMember);
 extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
@@ -46,7 +46,7 @@ extern "C" ARM void LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(unsigned
     for (int i = 0; i < 4; i++) {
         GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), i);
         if (partyMemberBase != 0) {
-            func_020534ac((char*)partyMemberBase);
+            LoadGestureSprite_020534ac((char*)partyMemberBase);
         }
     }
 
