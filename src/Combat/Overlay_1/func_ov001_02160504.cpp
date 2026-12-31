@@ -21,7 +21,7 @@ extern Struct_ov001_02164d14_2 gTimeOfDayDurations_ov001_02164d14;
 
 extern int gTimeOfDayStartTimes_ov001_02164d34[];
 
-struct Struct_ov001_02160504 { char unknown_0_[0x44]; int unknown_44_; char unknown_48_[0x54 - 0x48]; Struct_ov001_02160504* unknown_54_; };
+struct Struct_ov001_02160504 { char unknown_0_[0x44]; int pEntries_44_; char unknown_48_[0x54 - 0x48]; Struct_ov001_02160504* pNext_54_; };
 struct Struct_ov001_02160504_2 {
     
 #if defined(jpn)
@@ -30,9 +30,9 @@ struct Struct_ov001_02160504_2 {
     char unknown1_0_[0x410];
 #endif
 
-    int unknown_410_;
+    int lightingMode_410_;
     char unknown_414_[0x41c - 0x414];
-    Struct_ov001_02160504* unknown_41c_;
+    Struct_ov001_02160504* pFirstBMDJStruct_41c_;
     char unknown_420_[0x834 - 0x420];
     unsigned char unknown_834_;
 };
@@ -54,13 +54,13 @@ extern "C" ARM int func_ov001_02160504(void) {
         data_ov001_02165880.unknown_c_ |= 1;
     }
     var2->unknown_94_ = gTimeOfDayStartTimes_ov001_02164d34[var3];
-    if (var1->unknown_410_ == 1) {
-        Struct_ov001_02160504* var4 = var1->unknown_41c_;
+    if (var1->lightingMode_410_ == 1) {
+        Struct_ov001_02160504* var4 = var1->pFirstBMDJStruct_41c_;
         while (var4 != NULL) {
-            if (var4->unknown_44_ != 0) {
-                ApplyLightingToModelTree_ov001_021601f8((void*)var4->unknown_44_, (char*)var4 + 4);
+            if (var4->pEntries_44_ != 0) {
+                ApplyLightingToModelTree_ov001_021601f8((void*)var4->pEntries_44_, (char*)var4 + 4);
             }
-            var4 = var4->unknown_54_;
+            var4 = var4->pNext_54_;
         }
         var1->unknown_834_ = 1;
     }

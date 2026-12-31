@@ -21,16 +21,16 @@ extern "C" unsigned char _ZZ21inline_ov025_021dcf14vE1s;
 
 struct Struct_ov025_021dc220 {
     char unknown_0_[Enum_ov025_021dc220_3704];
-    unsigned char unknown_e78_;
+    unsigned char isActorTargetViewActive_e78_;
     char unknown_e79_[0x33];
-    int unknown_eac_;
+    int step_eac_;
 };
 
 struct Struct_ov025_021dc220_2 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[0xc];
-    struct Struct_ov025_021dc220_2* unknown_30_;
+    struct Struct_ov025_021dc220_2* pNext_30_;
 };
 
 struct Struct_ov025_021dc220_3 {
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov025_021dc220(void* arg0) {
 
     if (func_ov000_021627fc(arg0)) {
         *(int*)(data_ov025_021ef404 + 4) = 1;
-        var0->unknown_eac_ = 6;
+        var0->step_eac_ = 6;
         {
             void* var4 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)var2, 0);
             if (var4 != NULL) {
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov025_021dc220(void* arg0) {
             }
         }
     } else {
-        var0->unknown_eac_ = 3;
+        var0->step_eac_ = 3;
     }
 
     if (var2 != NULL) {
@@ -63,12 +63,12 @@ extern "C" ARM void func_ov025_021dc220(void* arg0) {
         struct Struct_ov025_021dc220_2* var6 = var5->unknown_10_;
         int var7 = 1;
         while (var6 != NULL) {
-            GameObject* var8 = var1->GetCombatantByIndex(var6->unknown_20_);
+            GameObject* var8 = var1->GetCombatantByIndex(var6->combatantIndex_20_);
             if (var8 != NULL) {
                 StopCombatantSidestep_02049ae4((unsigned char*)var8);
                 if (var3 >= 0) {
                     int var9 = var7;
-                    if (IsCombatantFacingFixed_02048c10((unsigned char*)var8) || var0->unknown_e78_ == 0) {
+                    if (IsCombatantFacingFixed_02048c10((unsigned char*)var8) || var0->isActorTargetViewActive_e78_ == 0) {
                         var9 = 0;
                     }
                     if (var9) {
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov025_021dc220(void* arg0) {
                     }
                 }
             }
-            var6 = var6->unknown_30_;
+            var6 = var6->pNext_30_;
         }
     }
 }

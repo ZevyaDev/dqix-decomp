@@ -56,7 +56,7 @@ extern "C" ARM void func_020aeb34(void) {
     if (var3 == NULL) return;
 
     for (var4 = 0; var4 < 4; var4++) {
-        var1[var4] = GetNPCByIndex_0203dce4(var0, var2->unknown_444a_[var4]);
+        var1[var4] = GetNPCByIndex_0203dce4(var0, var2->circlingNpcIndices_444a_[var4]);
         if (var1[var4] == NULL) return;
         func_02040648((unsigned int*)var1[var4]);
     }
@@ -73,15 +73,15 @@ extern "C" ARM void func_020aeb34(void) {
         return;
     }
 
-    var2->unknown_4454_ += 2 * (rand() % 13 - 6);
-    if (var2->unknown_4454_ > 0x2d) var2->unknown_4454_ = 0x2d;
-    if (var2->unknown_4454_ < 0x20) var2->unknown_4454_ = 0x20;
+    var2->circlingSpeed_4454_ += 2 * (rand() % 13 - 6);
+    if (var2->circlingSpeed_4454_ > 0x2d) var2->circlingSpeed_4454_ = 0x2d;
+    if (var2->circlingSpeed_4454_ < 0x20) var2->circlingSpeed_4454_ = 0x20;
 
     int var8 = 88006;
-    if (var3->unknown_6_ <= var2->unknown_4454_) {
+    if (var3->unknown_6_ <= var2->circlingSpeed_4454_) {
         var3->unknown_6_ += 0x6487;
     }
-    var3->unknown_6_ -= var2->unknown_4454_;
+    var3->unknown_6_ -= var2->circlingSpeed_4454_;
 
     int var9 = var3->unknown_6_;
 

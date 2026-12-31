@@ -11,11 +11,11 @@ struct Struct_020b16d8_2 {
 
 struct Struct_020b10b4 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char glyphHeight_1_;
     unsigned short unknown_2_;
     signed char unknown_4_;
     unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char glyphBitsPerPixel_6_;
     unsigned char unknown_7_;
 };
 
@@ -72,7 +72,7 @@ static inline int inline_020b1540(const struct Struct_020b16d8_2* arg0) {
 }
 
 static inline unsigned char inline_020b16d8(const struct Struct_020b16d8_3* arg0) {
-    return arg0->unknown_0_->unknown_8_->unknown_1_;
+    return arg0->unknown_0_->unknown_8_->glyphHeight_1_;
 }
 
 static inline unsigned char inline_020b16d8_2(const struct Struct_020b16d8_3* arg0) {
@@ -80,7 +80,7 @@ static inline unsigned char inline_020b16d8_2(const struct Struct_020b16d8_3* ar
 }
 
 static inline unsigned char inline_020b16d8_3(const struct Struct_020b16d8_3* arg0) {
-    return arg0->unknown_0_->unknown_8_->unknown_6_;
+    return arg0->unknown_0_->unknown_8_->glyphBitsPerPixel_6_;
 }
 
 // USA: func_020b16d8

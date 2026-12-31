@@ -5,8 +5,8 @@
 struct Struct_0201c1c8;
 
 struct Struct_ov023_021f5680 {
-    unsigned int unknown_0_0_ : 7;
-    unsigned int unknown_0_7_ : 25;
+    unsigned int remainingStock_0_0_ : 7;
+    unsigned int price_0_7_ : 25;
 };
 
 struct Struct_ov023_021f5680_2 {
@@ -42,9 +42,9 @@ extern "C" ARM int func_ov023_021f5680(struct Struct_0201c1c8* arg0) {
         if (data_ov023_021fff08.unknown_3_ == data_ov023_021fff1c[var4]) {
             struct Random* var5 = GetBTRandom();
             data_ov023_021fff08.pDqvcBlock_c_[var4].unknown_4_ = (short)var0;
-            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->unknown_0_7_ = var1;
+            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->price_0_7_ = var1;
             int var6 = NextRandomBetween(var5, var2, var3);
-            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->unknown_0_0_ = var6;
+            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->remainingStock_0_0_ = var6;
         }
     }
     data_ov023_021fff08.unknown_3_ = data_ov023_021fff08.unknown_3_ + 1;

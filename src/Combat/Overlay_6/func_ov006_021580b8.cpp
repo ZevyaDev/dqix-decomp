@@ -49,8 +49,8 @@ struct Struct_ov006_021580b8 {
 
 struct Struct_ov006_021580b8_2 {
     char unknown_0_[4];
-    short unknown_4_;
-    short unknown_6_;
+    short drawX_4_;
+    short drawY_6_;
     char unknown_8_[0xd];
     unsigned char unknown_15_;
 };
@@ -243,8 +243,8 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
             var4 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(1));
             if (var4 != 0)
             {
-                var4->unknown_4_ = 0xd7;
-                var4->unknown_6_ = 0x96;
+                var4->drawX_4_ = 0xd7;
+                var4->drawY_6_ = 0x96;
             }
             ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawAll();
         }

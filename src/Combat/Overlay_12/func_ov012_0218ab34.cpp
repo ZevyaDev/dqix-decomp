@@ -6,8 +6,8 @@ struct Struct_ov003_0215f4e4_2 {
     short y_2_;
     const char* unknown_4_;
     const char* unknown_8_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
+    unsigned char layoutMask_c_;
+    unsigned char keyKind_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     char unknown_10_[4];
@@ -109,14 +109,14 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     DrawTextWindowHorizontalLine_0204f3bc(var0, 0x18);
 
     for (var11 = 0; var11 < var9; var11++, var10++) {
-        if ((var10->unknown_c_ & var7) == 0)
+        if ((var10->layoutMask_c_ & var7) == 0)
             continue;
 
         const char* var17 = var10->unknown_4_;
         const char* var18 = var17;
         if (var8 != 0 || (var7 & 2) != 0)
             var18 = var10->unknown_8_;
-        if (var10->unknown_d_ != 0)
+        if (var10->keyKind_d_ != 0)
             var18 = var17;
 
         int var19 = func_020420e8(var18, 1);

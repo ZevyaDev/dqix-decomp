@@ -10,8 +10,8 @@ extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021c6534 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char enemyCount_0_0_ : 4;
+    unsigned char aliveEnemyCount_0_4_ : 4;
 };
 
 struct Struct_ov017_021c6534_2 {
@@ -74,12 +74,12 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     Struct_ov017_021c6534_6* var4 = (Struct_ov017_021c6534_6*)((char*)var2 + 0x1b0 + 0x8000);
     unsigned char var5[3];
     unsigned char var6[3];
-    var5[0] = var3->unknown_b_[0].unknown_0_0_;
-    var5[1] = var3->unknown_b_[1].unknown_0_0_;
-    var5[2] = var3->unknown_b_[2].unknown_0_0_;
-    var6[0] = var3->unknown_b_[0].unknown_0_4_;
-    var6[1] = var3->unknown_b_[1].unknown_0_4_;
-    var6[2] = var3->unknown_b_[2].unknown_0_4_;
+    var5[0] = var3->unknown_b_[0].enemyCount_0_0_;
+    var5[1] = var3->unknown_b_[1].enemyCount_0_0_;
+    var5[2] = var3->unknown_b_[2].enemyCount_0_0_;
+    var6[0] = var3->unknown_b_[0].aliveEnemyCount_0_4_;
+    var6[1] = var3->unknown_b_[1].aliveEnemyCount_0_4_;
+    var6[2] = var3->unknown_b_[2].aliveEnemyCount_0_4_;
 
     int var7 = 0;
     int var8 = 0;

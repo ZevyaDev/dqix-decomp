@@ -27,9 +27,9 @@ struct Struct_ov023_021f4438 {
 
 struct Struct_ov023_021f4438_2 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_;
+    unsigned char memberObjectIndex_f78_;
     char unknown_f79_[0xf7c - 0xf79];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 // USA: func_ov023_021f4438
@@ -43,9 +43,9 @@ extern "C" ARM int func_ov023_021f4438(Struct_ov023_021f4438* arg0) {
             Struct_ov023_021f4438_2* var3 = (Struct_ov023_021f4438_2*)GetParty_02010828(var1);
             int var4 = 0;
             int var5;
-            for (var5 = 0; var5 < var3->unknown_f7c_; var5++) {
+            for (var5 = 0; var5 < var3->memberCount_f7c_; var5++) {
                 Struct_ov023_021f4438_2* var6 = (Struct_ov023_021f4438_2*)((char*)var3 + var5);
-                if (arg0->unknown_5901_ & (1 << var6->unknown_f78_)) {
+                if (arg0->unknown_5901_ & (1 << var6->memberObjectIndex_f78_)) {
                     var4 = 1;
                     break;
                 }

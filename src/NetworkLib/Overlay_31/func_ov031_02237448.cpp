@@ -16,12 +16,12 @@ struct Struct_ov031_02237448 {
     unsigned char unknown_0_[0xf00];
     unsigned char unknown_f00_[0x400];
     unsigned char unknown_1300_[0x70];
-    int unknown_1370_;
+    int callback_1370_;
     union { Struct_ov031_02237448_3 unknown_1374_; Struct_ov031_02249294 unknown1_1374_; };
     unsigned short unknown_13b8_;
     unsigned char unknown_13ba_[0x7ce];
-    unsigned long long unknown_1b88_;
-    void* unknown_1b90_;
+    unsigned long long startTimestamp_1b88_;
+    void* pTask_1b90_;
 };
 struct Struct_ov031_02237448_2 {
     unsigned char unknown_0_[4];
@@ -49,9 +49,9 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" ARM int func_ov031_02237448(int arg0) {
     Struct_ov031_02237448_2 var0;
     gUSBConnectorSearch_ov031_02290d0c = (Struct_ov031_02237448*)AllocateZeroedMemory_ov031_0223cf4c(0x1ba0, 0x20);
-    gUSBConnectorSearch_ov031_02290d0c->unknown_1370_ = arg0;
+    gUSBConnectorSearch_ov031_02290d0c->callback_1370_ = arg0;
     unsigned long long var1 = GetCurrentTimestamp();
-    gUSBConnectorSearch_ov031_02290d0c->unknown_1b88_ = var1;
+    gUSBConnectorSearch_ov031_02290d0c->startTimestamp_1b88_ = var1;
     if (StartWirelessDriver_020d4f7c((int)gUSBConnectorSearch_ov031_02290d0c, (int)func_ov031_022376fc, 3) == 2) {
         Struct_ov031_02237448* var2;
         do {
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov031_02237448(int arg0) {
         gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_1d_ = 1;
         VectorizedInvertedMemcpy(var0.unknown_4_, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_20_, var0.unknown_1a_ << 1);
         if (RequestUSBConnectorSearch_ov031_022375cc()) {
-            gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ = AddTask_ov031_0223e218(0, (void*)func_ov031_022379f0, 0, 0x78);
+            gUSBConnectorSearch_ov031_02290d0c->pTask_1b90_ = AddTask_ov031_0223e218(0, (void*)func_ov031_022379f0, 0, 0x78);
             return 1;
         }
     }

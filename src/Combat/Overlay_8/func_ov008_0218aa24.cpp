@@ -28,15 +28,15 @@ struct Struct_ov008_0218aa24_4 {
 struct Struct_ov008_0218aa24_5 {
     char unknown_0_[0x16c];
     unsigned short unknown_16c_[(0x186 - 0x16c) / 2];
-    Struct_ov008_0218aa24_4 unknown_186_[0x49c - 0x186];
-    unsigned char unknown_49c_0_ : 1;
+    Struct_ov008_0218aa24_4 revocationCounts_186_[0x49c - 0x186];
+    unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49c_1_ : 7;
 #if defined(jpn)
     char unknown_49d_[0x8b8 - 0x49d];
 #else
     char unknown1_49d_[0x950 - 0x49d];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov008_0218aa24_7 {
@@ -177,8 +177,8 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             return;
         }
         Struct_ov008_0218aa24_5* var11 = var9->unknown_150_;
-        var3 = var11->unknown_950_;
-        var5 = var11->unknown_186_[var3].unknown_0_0_;
+        var3 = var11->vocation_950_;
+        var5 = var11->revocationCounts_186_[var3].unknown_0_0_;
         var4 = var11->unknown_16c_[var3];
         var7 = arg0->unknown_df2_;
         var6 = var10->unknown_56a_;
@@ -289,11 +289,11 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             return;
         }
         Struct_ov008_0218aa24_5* var31 = var29->unknown_150_;
-        var22 = var31->unknown_950_;
-        var25 = var31->unknown_186_[var22].unknown_0_0_;
+        var22 = var31->vocation_950_;
+        var25 = var31->revocationCounts_186_[var22].unknown_0_0_;
         var26 = var31->unknown_16c_[var22];
         var27 = arg0->unknown_df6_;
-        var24 = var31->unknown_49c_0_;
+        var24 = var31->gender_49c_0_;
         var23 = var30->unknown_56a_;
     } else {
         Struct_ov008_0218aa24_6* var32 = arg0->pGuest_ebc_;

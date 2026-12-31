@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-struct Struct_02000c9c_32 {char unknown_0_[0x34];unsigned short unknown_34_,unknown_36_;int inline_ov000_0215f7a8_3(){ return unknown_34_; }int inline_ov000_0215f7a8_2(){ return unknown_36_; }};
+struct Struct_02000c9c_32 {char unknown_0_[0x34];unsigned short attack_34_,defense_36_;int inline_ov000_0215f7a8_3(){ return attack_34_; }int inline_ov000_0215f7a8_2(){ return defense_36_; }};
 struct Struct_ov000_0215f7a8 {unsigned int unknown_0_;unsigned int deftness_4_0_:10,unknown_5_2_:22;};
 struct GameObject {char unknown_0_[0x134];Struct_02000c9c_32* unknown_134_;void* unknown_138_;
 #if defined(jpn)

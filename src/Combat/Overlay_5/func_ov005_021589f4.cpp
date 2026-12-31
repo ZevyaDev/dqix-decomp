@@ -20,9 +20,9 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov005_021589f4 {
     unsigned char unknown_0_[0xa0];
-    short unknown_a0_, unknown_a2_, unknown_a4_, unknown_a6_;
-    short unknown_a8_, unknown_aa_, unknown_ac_, unknown_ae_;
-    unsigned char unknown_b0_, unknown_b1_, unknown_b2_, unknown_b3_, unknown_b4_, unknown_b5_, unknown_b6_, unknown_b7_;
+    short unknown_a0_, unknown_a2_, unknown_a4_, nextY_a6_;
+    short unknown_a8_, unknown_aa_, unknown_ac_, nextLineHeight_ae_;
+    unsigned char unknown_b0_, unknown_b1_, unknown_b2_, unknown_b3_, unknown_b4_, unknown_b5_, unknown_b6_, fontSize_b7_;
 };
 
 struct Struct_ov005_021589f4_2 {
@@ -45,10 +45,10 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         arg0->unknown_ee4_.unknown_a2_ = 9;
         var1 = 0;
         arg0->unknown_ee4_.unknown_a4_ = 0;
-        arg0->unknown_ee4_.unknown_a6_ = 15;
+        arg0->unknown_ee4_.nextY_a6_ = 15;
         arg0->unknown_ee4_.unknown_ac_ = 12;
-        arg0->unknown_ee4_.unknown_ae_ = 20;
-        arg0->unknown_ee4_.unknown_b7_ = 12;
+        arg0->unknown_ee4_.nextLineHeight_ae_ = 20;
+        arg0->unknown_ee4_.fontSize_b7_ = 12;
         arg0->unknown_ee4_.unknown_a8_ = 12;
         arg0->unknown_ee4_.unknown_aa_ = 11;
     } else {
@@ -56,10 +56,10 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         arg0->unknown_ee4_.unknown_a2_ = 4;
 
         arg0->unknown_ee4_.unknown_a4_ = 4;
-        arg0->unknown_ee4_.unknown_a6_ = 10;
+        arg0->unknown_ee4_.nextY_a6_ = 10;
         arg0->unknown_ee4_.unknown_ac_ = 10;
-        arg0->unknown_ee4_.unknown_ae_ = 14;
-        arg0->unknown_ee4_.unknown_b7_ = 10;
+        arg0->unknown_ee4_.nextLineHeight_ae_ = 14;
+        arg0->unknown_ee4_.fontSize_b7_ = 10;
         arg0->unknown_ee4_.unknown_a8_ = 6;
         arg0->unknown_ee4_.unknown_aa_ = 9;
     }
@@ -89,10 +89,10 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         var9->unknown_a2_ = 9;
         var8 = 0;
         var9->unknown_a4_ = 0;
-        var9->unknown_a6_ = 15;
+        var9->nextY_a6_ = 15;
         var9->unknown_ac_ = 12;
-        var9->unknown_ae_ = 20;
-        var9->unknown_b7_ = 12;
+        var9->nextLineHeight_ae_ = 20;
+        var9->fontSize_b7_ = 12;
         var9->unknown_a8_ = 12;
         var9->unknown_aa_ = 11;
     } else {
@@ -100,10 +100,10 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         var9->unknown_a2_ = 5;
 
         var9->unknown_a4_ = 4;
-        var9->unknown_a6_ = 10;
+        var9->nextY_a6_ = 10;
         var9->unknown_ac_ = 10;
-        var9->unknown_ae_ = 14;
-        var9->unknown_b7_ = 10;
+        var9->nextLineHeight_ae_ = 14;
+        var9->fontSize_b7_ = 10;
         var9->unknown_a8_ = 6;
         var9->unknown_aa_ = 9;
     }

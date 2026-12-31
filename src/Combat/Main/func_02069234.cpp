@@ -10,11 +10,11 @@ struct Struct_02069234;
 
 struct Struct_02069234_2 {
     void* unknown_0_;
-    char* unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    char* pName_4_;
+    unsigned int category_8_0_ : 4;
     unsigned int : 28;
     char unknown_c_[0xc];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_02000c9c_23 {
@@ -173,9 +173,9 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                 if (var21 != 0) {
                     Struct_02069234_2* var22 = var21->unknown_150_->inline_02069234();
                     if (var22 != 0) {
-                        if (var22->unknown_18_ > 0) {
-                            if (var22->unknown_8_0_ == 0) {
-                                var0 += sprintf(var0, var22->unknown_4_);
+                        if (var22->itemId_18_ > 0) {
+                            if (var22->category_8_0_ == 0) {
+                                var0 += sprintf(var0, var22->pName_4_);
                             }
                         }
                     }

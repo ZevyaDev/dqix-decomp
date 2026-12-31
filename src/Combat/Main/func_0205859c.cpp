@@ -9,8 +9,8 @@ struct Struct_0205859c {
     int unknown_4_;
     unsigned char unknown_8_[0x10 * 0xd4];
     int unknown_d48_;
-    void* unknown_d4c_;
-    int unknown_d50_;
+    void* pLastKeptResource_d4c_;
+    int keptResourceCount_d50_;
 };
 
 // USA: func_0205859c
@@ -24,9 +24,9 @@ extern "C" ARM void func_0205859c(struct Struct_0205859c* arg0) {
         ResetEffectSlot_02059cc8(arg0->unknown_8_ + var2 * 0xd4);
     }
     arg0->unknown_d48_ = 0;
-    if (arg0->unknown_d4c_ != NULL) {
-        *(int*)((char*)arg0->unknown_d4c_ + 0x1ec) = 0;
-        arg0->unknown_4_ = arg0->unknown_d50_;
+    if (arg0->pLastKeptResource_d4c_ != NULL) {
+        *(int*)((char*)arg0->pLastKeptResource_d4c_ + 0x1ec) = 0;
+        arg0->unknown_4_ = arg0->keptResourceCount_d50_;
     } else {
         arg0->unknown_0_ = 0;
         arg0->unknown_4_ = 0;

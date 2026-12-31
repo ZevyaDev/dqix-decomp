@@ -25,9 +25,9 @@ extern "C" void SubmitInteractionPrompt_ov017_0219b33c(void* gameResources, void
 
 struct Struct_ov017_021984f4 {
     unsigned char unknown_0_[0x20];
-    short unknown_20_;
+    short facing_20_;
     unsigned char unknown_22_[0x70 - 0x22];
-    struct Struct_ov017_021984f4* unknown_70_;
+    struct Struct_ov017_021984f4* pNext_70_;
 };
 
 struct Struct_ov017_021984f4_2 {
@@ -67,9 +67,9 @@ extern "C" ARM void func_ov017_021984f4(void* arg0) {
     unsigned char var7 = 0;
     while (var3 != NULL) {
         if (IsInsideZoneFeature_02094b9c(var3, &var4) != 0) {
-            int var8 = (short)fix32ReduceAngle0To2Pi(var3->unknown_20_ + 0x3244);
+            int var8 = (short)fix32ReduceAngle0To2Pi(var3->facing_20_ + 0x3244);
             ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var8, 0xccc, -819, var7);
-            int var9 = fix32abs(fix32SignedAngleDistance(var1->obj3D_.rotation_.y, var3->unknown_20_));
+            int var9 = fix32abs(fix32SignedAngleDistance(var1->obj3D_.rotation_.y, var3->facing_20_));
             if ((float)var9 < 8364.19921875f) {
                 if (var9 < var5) {
                     var5 = var9;
@@ -82,6 +82,6 @@ extern "C" ARM void func_ov017_021984f4(void* arg0) {
                 }
             }
         }
-        var3 = var3->unknown_70_;
+        var3 = var3->pNext_70_;
     }
 }

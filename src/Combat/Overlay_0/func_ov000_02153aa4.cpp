@@ -11,8 +11,8 @@ extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 struct Struct_ov000_02153aa4 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
-    unsigned char unknown_a_4_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
+    unsigned char aliveEnemyCount_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
 };
 
@@ -50,9 +50,9 @@ extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1,
     __clear(var4, 0xc);
     int* var5 = var4;
     int var6 = 0;
-    if (var3[arg1].unknown_a_4_ == 0) {
+    if (var3[arg1].aliveEnemyCount_a_4_ == 0) {
         for (int var7 = 0; var7 < arg0->unknown_81b1_.unknown_0_4_; var7++) {
-            if (var3[var7].unknown_a_4_ != 0) {
+            if (var3[var7].aliveEnemyCount_a_4_ != 0) {
                 var5[var6++] = var7;
             }
         }
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1,
     var12 = &var3[arg1];
     var9 = var12->unknown_2_;
     var13 = var14;
-    for (var10 = 0; var10 < var12->unknown_a_0_; var10++) {
+    for (var10 = 0; var10 < var12->enemyCount_a_0_; var10++) {
         var11 = var9[var10] + 0xc0;
         GameObject* var15 = inline_ov000_02153aa4(var11);
         if (var15 != NULL && !IsDead_02010088((struct Struct_02010088*)var15) && !HasLeftBattle_ov000_02153c0c(var15)) {

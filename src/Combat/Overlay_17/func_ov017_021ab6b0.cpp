@@ -23,8 +23,8 @@ struct Struct_ov017_021d83b0 {
     unsigned short zoneId_6_;
     unsigned short exitZoneId_8_;
     int exitPositionX_c_;
-    int unknown_10_;
-    int unknown_14_;
+    int exitPositionY_10_;
+    int exitPositionZ_14_;
     short exitRotationY_18_;
 };
 extern Struct_ov017_021d83b0 data_ov017_021d83b0;
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov017_021ab6b0(Script::Parameter* arg0, int arg1) {
     data_ov017_021d83b0.exitZoneId_8_ = var4;
     data_ov017_021d83b0.exitRotationY_18_ = 4096.0f * var5;
     data_ov017_021d83b0.exitPositionX_c_ = 4096.0f * var6;
-    data_ov017_021d83b0.unknown_10_ = 4096.0f * var7;
-    data_ov017_021d83b0.unknown_14_ = 4096.0f * var8;
+    data_ov017_021d83b0.exitPositionY_10_ = 4096.0f * var7;
+    data_ov017_021d83b0.exitPositionZ_14_ = 4096.0f * var8;
     return 1;
 }

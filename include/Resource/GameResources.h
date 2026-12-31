@@ -125,9 +125,9 @@ struct GameResources
 #endif
     void* unknown_ptr_441c; // jpn: offset 416c
     char unknown_4420_[0x2a];
-    unsigned short unknown_444a_[4];
+    unsigned short circlingNpcIndices_444a_[4];
     char unknown_4452_[2];
-    int unknown_4454_;
+    int circlingSpeed_4454_;
     char unknown_4458_[0x34];
     struct TreasureMapLanguageDataOffsets* pTMapLanguageOffsets; // usa: offset 448c, jpn: offset 41dc
     char unknown_4490_[0x34];

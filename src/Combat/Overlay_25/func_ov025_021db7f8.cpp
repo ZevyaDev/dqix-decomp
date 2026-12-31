@@ -25,7 +25,7 @@ struct Struct_ov025_021db7f8_2 {
     char unknown_2a0_[Enum_ov025_021db7f8_3728 - Enum_ov025_021db7f8_672];
     unsigned char unknown_e90_;
     char unknown_e91_[3];
-    int unknown_e94_;
+    int pAction_e94_;
     char unknown_e98_[Enum_ov025_021db7f8_28668 - Enum_ov025_021db7f8_3736];
     char unknown_6ffc_[4];
 };
@@ -52,5 +52,5 @@ extern "C" ARM void func_ov025_021db7f8(Struct_ov025_021db7f8_2* arg0) {
     func_ov017_02195530((unsigned char*)GetGameResources());
     GetMessageWindow_020421a0()[Enum_ov025_021db7f8_6590] = 0;
     arg0->unknown_e90_ = 0;
-    arg0->unknown_e94_ = 0;
+    arg0->pAction_e94_ = 0;
 }

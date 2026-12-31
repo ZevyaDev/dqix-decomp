@@ -15,7 +15,7 @@ struct Struct_ov031_02216ca0_2 {
     char unknown_100c_[0x308];
     Struct_ov031_02216ca0* unknown_1314_;
     ProcessorContext unknown_1318_;
-    Mutex unknown_13e0_;
+    Mutex mutex_13e0_;
     int unknown_13f8_;
 };
 struct Struct_ov031_0224e5e8_9 { int unknown_0_; int unknown_4_; Struct_ov031_02216ca0_2* pWork_8_; };
@@ -65,25 +65,25 @@ extern "C" ARM void func_ov031_02216ca0() {
         unsigned long long var4 = GetCurrentTimestamp();
         if ((((GetCurrentTimestamp() - var4) << 6) / 33514ULL) < 5000ULL) {
           do {
-            LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+            LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
             if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13f8_ == 1) {
                 gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;
-                UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+                UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
                 func_ov031_02217598(20);
                 return;
             }
-            UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+            UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
             SleepCurrentContext(5000);
           } while ((((GetCurrentTimestamp() - var4) << 6) / 33514ULL) < 5000ULL);
         }
         ReleaseHTTPRequest_ov031_022183b4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_);
-        LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+        LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
         gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ = func_ov031_02216b90(var1);
         if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ != 0) {
             gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;
-            UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+            UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
             return;
         }
-        UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
+        UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
     }
 }

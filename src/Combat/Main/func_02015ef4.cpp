@@ -57,11 +57,11 @@ struct Struct_02015ef4_8 {
     signed char unknown_14_;
     char unknown_15_;
     unsigned char unknown_16_;
-    unsigned char unknown_17_;
+    unsigned char chestType_17_;
     unsigned char unknown_18_;
     unsigned char unknown_19_;
     char unknown_1a_[2];
-    unsigned short unknown_1c_;
+    unsigned short containerId_1c_;
     char unknown_1e_[2];
     Struct_02012fa4* unknown_20_;
 };
@@ -106,10 +106,10 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         arg0->unk_23bc[1] = 1;
         func_02015ae4(var1);
         Struct_02015ef4_6* var9 = 0;
-        if (var1->unknown_17_ == 0 || var1->unknown_17_ == 1) {
-            var9 = (Struct_02015ef4_6*)var2->GetContainerByID(var1->unknown_1c_, 0);
-        } else if (var1->unknown_17_ == 2) {
-            var9 = (Struct_02015ef4_6*)func_02094d5c((Struct_02015ef4_3*)arg0->unknown_struct_2724_, var1->unknown_1c_);
+        if (var1->chestType_17_ == 0 || var1->chestType_17_ == 1) {
+            var9 = (Struct_02015ef4_6*)var2->GetContainerByID(var1->containerId_1c_, 0);
+        } else if (var1->chestType_17_ == 2) {
+            var9 = (Struct_02015ef4_6*)func_02094d5c((Struct_02015ef4_3*)arg0->unknown_struct_2724_, var1->containerId_1c_);
         }
         if (!var9) {
             var1->unknown_16_ = 8;

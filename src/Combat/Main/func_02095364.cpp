@@ -10,8 +10,8 @@ struct Struct_02109404_3 {
 };
 struct Struct_02095364 {
     unsigned short unknown_0_0_ : 9;
-    unsigned short unknown_1_1_ : 1;
-    unsigned short unknown_1_2_ : 1;
+    unsigned short isNonStoryQuest_1_1_ : 1;
+    unsigned short isExtraQuest_1_2_ : 1;
     unsigned short unknown_1_3_ : 1;
     unsigned short unknown_1_4_ : 1;
     unsigned short unknown_1_5_ : 3;
@@ -39,9 +39,9 @@ extern "C" ARM int func_02095364(Script::Parameter* arg0) {
     if (var5 != 0) {
         int var6 = data_02109404.unknown_6_;
         var5[var6].unknown_0_0_ = var0;
-        var5[var6].unknown_1_1_ = var1;
+        var5[var6].isNonStoryQuest_1_1_ = var1;
         var5[var6].unknown_1_3_ = var2;
-        var5[var6].unknown_1_2_ = var3;
+        var5[var6].isExtraQuest_1_2_ = var3;
         var5[var6].unknown_1_4_ = var4;
     }
     int var7 = data_02109404.unknown_6_ + 1;

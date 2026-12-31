@@ -87,8 +87,8 @@ struct Struct_ov003_0215f4e4_2 {
     short y_2_;
     const char* unknown_4_;
     const char* unknown_8_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
+    unsigned char layoutMask_c_;
+    unsigned char keyKind_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     char unknown_10_[4];

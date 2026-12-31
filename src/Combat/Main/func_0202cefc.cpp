@@ -14,11 +14,11 @@ struct Struct_021016e0 {
 };
 struct Struct_0202cefc {
     unsigned char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
     unsigned char unknown_4_[4];
-    unsigned short unknown_8_;
+    unsigned short resultKind_8_;
     unsigned char unknown_a_[4];
-    unsigned short unknown_e_;
+    unsigned short foundHostCount_e_;
     Struct_021016e0* unknown_10_[1];
 };
 struct Struct_021015a0_2 {
@@ -48,8 +48,8 @@ static inline int inline_0202cefc(Struct_021016e0* arg0) { return arg0->unknown_
 
 // USA: func_0202cefc
 extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
-    if (arg0->unknown_2_ != 0) {
-        SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
+    if (arg0->errorCode_2_ != 0) {
+        SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
         gLocalWirelessLink_021015a0.unknown_10_ = 9;
         return;
     }
@@ -58,12 +58,12 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         if (!func_0202d0e0()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
         return;
     }
-    if (arg0->unknown_8_ != 4 && arg0->unknown_8_ == 5) {
-        if (arg0->unknown_e_ != 0) InvalidateDataCacheRange(gWirelessScanBuffer_02101b80, 0x400);
+    if (arg0->resultKind_8_ != 4 && arg0->resultKind_8_ == 5) {
+        if (arg0->foundHostCount_e_ != 0) InvalidateDataCacheRange(gWirelessScanBuffer_02101b80, 0x400);
         int var0;
         int var1 = 0;
         var0 = 0;
-        for (; var0 < arg0->unknown_e_; var0++) {
+        for (; var0 < arg0->foundHostCount_e_; var0++) {
             Struct_021016e0* var2 = arg0->unknown_10_[var0];
             if (gLocalWirelessLink_021015a0.unknown_1c_ != 0 && func_020c0290(var2)) {
                 if (gLocalWirelessLink_021015a0.unknown_44_) gLocalWirelessLink_021015a0.unknown_44_(var2);

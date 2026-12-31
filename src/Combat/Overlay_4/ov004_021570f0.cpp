@@ -1165,8 +1165,8 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
 struct Struct_ov004_02158a60 {
     unsigned char unknown_0_[0xf8];
-    short unknown_f8_;
-    unsigned short unknown_fa_;
+    short saleItemId_f8_;
+    unsigned short saleCount_fa_;
     unsigned char unknown_fc_[0x10];
     unsigned short unknown_10c_0_ : 13;
     unsigned short unknown_10d_5_ : 3;
@@ -1185,12 +1185,12 @@ struct Struct_ov004_02158a60_2 {
 // USA: func_ov004_02158a60
 extern "C" ARM int func_ov004_02158a60(void* arg0) {
     Struct_ov004_02158a60* var0 = &((Struct_ov004_02158a60_2*)GameState::GetInstance())->unknown_5e6c_;
-    short var1 = var0->unknown_f8_;
-    if (var1 > 0 || var0->unknown_fa_ != 0) {
+    short var1 = var0->saleItemId_f8_;
+    if (var1 > 0 || var0->saleCount_fa_ != 0) {
         void* var2 = (void*)GetMessageWindow_020421a0();
         ClearMessageParams_02046380(var2);
         struct ItemTable_0201099c_10* var3 = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-        struct ItemData_0201099c_9* var4 = FindItemData_020dedd0(var3, var0->unknown_f8_);
+        struct ItemData_0201099c_9* var4 = FindItemData_020dedd0(var3, var0->saleItemId_f8_);
 #if defined(jpn)
         char var5[80];
         ((StringList*)((((char*)data_ov004_021707e0) + 0x8c)))->GetAndCopyString(var5, *(short*)((char*)var4 + 0x18));

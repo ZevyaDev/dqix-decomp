@@ -7,12 +7,12 @@ struct Struct_ov000_02162cbc_3 {
     char unknown_0_[0x14];
     unsigned int statusFlags_14_;
     char unknown_18_[0x22 - 0x18];
-    unsigned short unknown_22_0_ : 2;
-    unsigned short unknown_22_2_ : 4;
+    unsigned short poisonType_22_0_ : 2;
+    unsigned short inactiveCause_22_2_ : 4;
 
     unsigned int inline_ov000_02162cbc() { return statusFlags_14_; }
-    unsigned char inline_ov000_02162cbc_2() { return unknown_22_2_; }
-    unsigned char inline_ov000_02162cbc_3() { return unknown_22_0_; }
+    unsigned char inline_ov000_02162cbc_2() { return inactiveCause_22_2_; }
+    unsigned char inline_ov000_02162cbc_3() { return poisonType_22_0_; }
 };
 
 struct Struct_ov000_02162cbc {

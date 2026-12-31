@@ -4,7 +4,7 @@ struct Struct_0200173c {
     unsigned int unknown_0_0_ : 2;
     unsigned int unknown_0_2_ : 3;
     unsigned int unknown_0_5_ : 2;
-    unsigned int unknown_0_7_ : 3;
+    unsigned int streamKind_0_7_ : 3;
     unsigned int unknown_1_2_ : 2;
     unsigned int unknown_1_4_ : 1;
 };
@@ -25,7 +25,7 @@ extern "C" ARM int func_0200173c(void) {
     int var2 = 1;
 
     do {
-        if (var1->unknown_4_.unknown_0_7_ != 0) {
+        if (var1->unknown_4_.streamKind_0_7_ != 0) {
             if (FlushStream_02001878(var1) != 0) {
                 var0 = -1;
             }

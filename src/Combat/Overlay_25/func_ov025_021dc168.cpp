@@ -15,9 +15,9 @@ extern "C" void func_ov025_021dc220(void* arg0);
 
 struct Struct_ov025_021dc168 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[0xe];
-    struct Struct_ov025_021dc168* unknown_30_;
+    struct Struct_ov025_021dc168* pNext_30_;
 };
 
 struct Struct_ov025_021dc168_2 {
@@ -53,12 +53,12 @@ extern "C" ARM void func_ov025_021dc168(struct Struct_ov025_021dc168_3* arg0) {
         struct Struct_ov025_021dc168* var5 = var4->unknown_10_;
         int var6 = 1;
         while (var5 != NULL) {
-            GameObject* var7 = var0->GetCombatantByIndex(var5->unknown_20_);
+            GameObject* var7 = var0->GetCombatantByIndex(var5->combatantIndex_20_);
             if (var7 != NULL && IsCombatantMovingAlongPath_0204936c((unsigned char*)var7)) {
                 var6 = 0;
                 break;
             }
-            var5 = var5->unknown_30_;
+            var5 = var5->pNext_30_;
         }
         if (var6) {
             func_ov025_021dc220(arg0);

@@ -2,8 +2,8 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov023_021f7784_2 {
-    int unknown_0_;
-    int unknown_4_;
+    int x_0_;
+    int y_4_;
     int unknown_8_;
 };
 
@@ -47,11 +47,11 @@ extern "C" ARM int func_ov023_021f7784(Struct_ov023_021f7784* arg0) {
         int var0 = GameState::GetInstance()->GetTickCount();
         int var1 = (unsigned short)var0;
         Struct_ov023_021f7784_2 var2 = arg0->inline_ov023_021f7784_22();
-        int var3 = var2.unknown_0_ - (var1 << 11);
-        var2.unknown_4_ += var1 << 11;
-        var2.unknown_0_ = var3;
-        if (var2.unknown_0_ < -0x100000) var2.unknown_0_ += 0x100000;
-        if (var2.unknown_4_ > 0x100000) var2.unknown_4_ -= 0x100000;
+        int var3 = var2.x_0_ - (var1 << 11);
+        var2.y_4_ += var1 << 11;
+        var2.x_0_ = var3;
+        if (var2.x_0_ < -0x100000) var2.x_0_ += 0x100000;
+        if (var2.y_4_ > 0x100000) var2.y_4_ -= 0x100000;
         arg0->inline_ov023_021f7784_21(&var2);
     }
 

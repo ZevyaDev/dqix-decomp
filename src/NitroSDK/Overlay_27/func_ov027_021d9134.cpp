@@ -10,7 +10,7 @@ struct Struct_ov027_021d9134_5 {
 
 struct Struct_ov027_021d9134_2 {
     unsigned int unknown_0_;
-    Struct_ov027_021d9134_5 unknown_4_;
+    Struct_ov027_021d9134_5 consoleInfo_4_;
     unsigned short unknown_1a_;
     unsigned char unknown_1c_;
 };
@@ -95,11 +95,11 @@ extern "C" ARM void func_ov027_021d9134(void* arg0, unsigned int arg1) {
             gMultibootParent_ov027_021e33ec->unknown_14a8_[arg1 - 1] = var3.unknown_0_;
             gMultibootParent_ov027_021e33ec->unknown_148a_[arg1 - 1] = var3.unknown_1a_;
 
-            VectorizedInvertedMemcpy(&var3.unknown_4_, &gMultibootParent_ov027_021e33ec->unknown_1340_[arg1 - 1],
+            VectorizedInvertedMemcpy(&var3.consoleInfo_4_, &gMultibootParent_ov027_021e33ec->unknown_1340_[arg1 - 1],
                                      sizeof(Struct_ov027_021d9134_5));
 
             gMultibootParent_ov027_021e33ec->unknown_1340_[arg1 - 1].unknown_0_4_ = arg1;
-            func_ov027_021d8c20(arg1, 0xa, (int)&var3.unknown_4_);
+            func_ov027_021d8c20(arg1, 0xa, (int)&var3.consoleInfo_4_);
         }
 
         if (var1 == 0xa) {

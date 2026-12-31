@@ -13,9 +13,9 @@ struct Struct_ov023_021dcedc {
     unsigned char unknown1_0_[0x77c];
 #endif
     signed char unknown_77c_;
-    signed char unknown_77d_;
+    signed char shownSpriteSet_77d_;
     unsigned char unknown_77e_[6];
-    const char* unknown_784_[3];
+    const char* ingredientNames_784_[3];
     unsigned char unknown_790_[3];
     unsigned char unknown_793_[3];
     unsigned char unknown_796_[3];
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
     void* var3 = GetMessageWindow_020421a0();
 #endif
     for (int var4 = 0; var4 < 3; var4++) {
-        const char* var5 = arg0->unknown_784_[var4];
+        const char* var5 = arg0->ingredientNames_784_[var4];
         if (!var5) continue;
         unsigned char var6 = arg0->unknown_799_ * arg0->unknown_790_[var4];
         unsigned char var7 = arg0->unknown_793_[var4];
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
         int var9 = 15;
         if (var6 > var7) var9 = 9;
         if (!var6) continue;
-        if (arg0->unknown_77d_ == 1) {
+        if (arg0->shownSpriteSet_77d_ == 1) {
             short var10 = var4 * 14 + 7;
 #if defined(jpn)
             short var11 = var10 + Enum_ov023_021dcedc_1;

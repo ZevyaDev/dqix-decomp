@@ -13,16 +13,16 @@
 
 struct Struct_ov000_0217193c {
 	unsigned char unknown_0_[REGION_OFFSET_0];
-	unsigned short unknown_84_;
+	unsigned short abilityCount_84_;
 	unsigned char unknown_86_[REGION_OFFSET_1 - REGION_OFFSET_2];
-	int unknown_1a4_[0x93];
+	int abilities_1a4_[0x93];
 };
 
 // USA: func_ov000_0217193c
 extern "C" ARM void func_ov000_0217193c(struct Struct_ov000_0217193c* arg0) {
 	int var0;
 	for (var0 = 0; var0 < 0x93; var0++) {
-		arg0->unknown_1a4_[var0] = 0;
+		arg0->abilities_1a4_[var0] = 0;
 	}
-	arg0->unknown_84_ = 0;
+	arg0->abilityCount_84_ = 0;
 }

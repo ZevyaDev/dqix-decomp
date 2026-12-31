@@ -20,9 +20,9 @@ struct Struct_ov000_02166804 {
     char unknown_0_[0x44 - sizeof(SafeAllocator)];
     SafeAllocator unknown_30_[2];
     char unknown_58_[REGION_OFFSET_0 - sizeof(struct TextureVRAMArea_0203d028) - 0x44 - sizeof(SafeAllocator)];
-    struct TextureVRAMArea_0203d028 unknown_154_[2];
+    struct TextureVRAMArea_0203d028 textureArenas_154_[2];
     char unknown_224_[REGION_OFFSET_1 - REGION_OFFSET_0 - sizeof(struct TextureVRAMArea_0203d028)];
-    void* unknown_eb8_[4];
+    void* pEnemyModels_eb8_[4];
 };
 
 static inline SafeAllocator* inline_ov000_02166804(struct Struct_ov000_02166804* arg0, int arg1) {
@@ -30,7 +30,7 @@ static inline SafeAllocator* inline_ov000_02166804(struct Struct_ov000_02166804*
 }
 
 static inline struct TextureVRAMArea_0203d028* inline_ov000_02166804_2(struct Struct_ov000_02166804* arg0, int arg1) {
-    return &arg0->unknown_154_[arg1];
+    return &arg0->textureArenas_154_[arg1];
 }
 
 // USA: func_ov000_02166804
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov000_02166804(struct Struct_ov000_02166804* arg0) {
         }
     }
     for (int var3 = 0; var3 < 4; var3++) {
-        arg0->unknown_eb8_[var3] = NULL;
+        arg0->pEnemyModels_eb8_[var3] = NULL;
     }
     SafeAllocator* var4 = inline_ov000_02166804(arg0, 1);
     struct TextureVRAMArea_0203d028* var5 = inline_ov000_02166804_2(arg0, 1);

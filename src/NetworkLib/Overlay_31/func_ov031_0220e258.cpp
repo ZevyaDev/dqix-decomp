@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0220e258_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
@@ -32,7 +32,7 @@ extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, void*, int, i
 
 // USA: func_ov031_0220e258
 extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
-    switch (arg0->unknown_2_) {
+    switch (arg0->result_2_) {
     case 0: {
         int var0 = arg0->unknown_8_;
         switch (var0) {

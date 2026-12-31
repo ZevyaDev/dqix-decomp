@@ -20,7 +20,7 @@ struct Struct_0201c1f8 {
     int unknown_8_;
     struct Struct_0201c4d4_2* unknown_c_;
     int unknown_10_;
-    int unknown_14_;
+    int recordCapacity_14_;
     int unknown_18_;
     int unknown_1c_;
 };
@@ -50,7 +50,7 @@ extern "C" ARM void func_0201c4d4(struct Struct_0201c1f8* arg0, struct Struct_02
     if (!arg0->unknown_c_) {
         return;
     }
-    if (arg0->unknown_10_ >= arg0->unknown_14_) {
+    if (arg0->unknown_10_ >= arg0->recordCapacity_14_) {
         return;
     }
 
