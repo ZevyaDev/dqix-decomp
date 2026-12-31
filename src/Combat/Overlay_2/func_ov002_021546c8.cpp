@@ -24,12 +24,12 @@ struct Struct_ov002_021546c8 {
 };
 
 struct Struct_ov002_021546c8_2 {
-    short unknown_0_;
-    signed char unknown_2_;
-    unsigned char unknown_3_;
+    short actionId_0_;
+    signed char casterIndex_2_;
+    unsigned char targetCount_3_;
     signed char unknown_4_[4];
-    struct Struct_ov002_021546c8 unknown_8_[4];
-    struct Struct_ov002_021546c8 unknown_20_[4];
+    struct Struct_ov002_021546c8 effectResults_8_[4];
+    struct Struct_ov002_021546c8 addedEffectResults_20_[4];
 };
 
 // USA: func_ov002_021546c8
@@ -45,18 +45,18 @@ extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_
     GameState *var0              = GameState::GetInstance();
     void *var1                    = func_0202ae18();
     int var2                    = 0;
-    struct Struct_ov002_021546c8 *var3 = arg1->unknown_8_;
-    if (arg3) var3 = arg1->unknown_20_;
+    struct Struct_ov002_021546c8 *var3 = arg1->effectResults_8_;
+    if (arg3) var3 = arg1->addedEffectResults_20_;
 
     int var4;
     for (var4 = 0; var4 < 4; var4++) {
         func_ov002_02153e90(&var3[var4]);
     }
 
-    for (var4 = 0; var4 < arg1->unknown_3_; var4++) {
+    for (var4 = 0; var4 < arg1->targetCount_3_; var4++) {
         struct Struct_ov002_021546c8 *var5 = &var3[var4];
         int var6                  = arg1->unknown_4_[var4];
-        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var6, arg1->unknown_2_)) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var6, arg1->casterIndex_2_)) {
             var5->unknown_0_ = 1;
             continue;
         }
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_
         }
         GameObject *var7 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
         if (var7 == NULL) continue;
-        var5->unknown_2_ = ApplySeed_02084a64(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), arg1->unknown_0_);
+        var5->unknown_2_ = ApplySeed_02084a64(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), arg1->actionId_0_);
         if (var5->unknown_2_ <= 0) continue;
         var5->unknown_0_ = 3;
         CalculatePartyMemberStats_02083e28(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), 0);

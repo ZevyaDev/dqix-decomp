@@ -15,25 +15,25 @@ struct Struct_ov024_021dced0_2;
 
 struct Struct_ov024_021eaa50_3 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 20;
-    unsigned int unknown_b_4_ : 1;
+    unsigned int isMPFree_b_4_ : 1;
     unsigned int unknown_b_5_ : 3;
     unsigned int unknown_c_;
     unsigned int flags_10_;
     unsigned int unknown_14_;
     unsigned int unknown_18_0_ : 12;
-    unsigned int unknown_19_4_ : 4;
+    unsigned int actionType_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
     unsigned int unknown_1c_;
     unsigned int unknown_20_;
     unsigned int unknown_24_;
     unsigned int unknown_28_;
     unsigned int unknown_2c_0_ : 10;
-    unsigned int unknown_2d_2_ : 4;
+    unsigned int afterEffectType_2d_2_ : 4;
     unsigned int unknown_2d_6_ : 18;
     char unknown_30_[2];
-    short unknown_32_;
+    short goldCost_32_;
 };
 
 struct Struct_ov024_021fe748 {
@@ -104,13 +104,13 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
     }
 
     int var9 = 0;
-    if (!HasZeroMPCost_ov024_021eadfc(var5) && arg3 == 0 && !var2->unknown_b_4_) {
-        short var10 = (short)var2->unknown_8_0_;
+    if (!HasZeroMPCost_ov024_021eadfc(var5) && arg3 == 0 && !var2->isMPFree_b_4_) {
+        short var10 = (short)var2->mpCost_8_0_;
         if (inline_ov000_02169850(var4)) {
             var10 = (short)GetSkillAdjustedMPCost_020dd290(
                 GetPartyMemberBaseByIndex_0200ff1c(var3, var4), (unsigned int)var10);
         }
-        if (var2->unknown_8_0_ < 0xff) {
+        if (var2->mpCost_8_0_ < 0xff) {
             if (var5->currentStats_->primaryStats.currMP < var10) var9 = 1;
         } else {
             if (var5->currentStats_->primaryStats.currMP == 0) var9 = 1;
@@ -118,7 +118,7 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
     }
     if (var9) {
         int var11 = 0x1f8;
-        if (var2->unknown_19_4_ == 1) var11 = 0x3a9;
+        if (var2->actionType_19_4_ == 1) var11 = 0x3a9;
         unsigned short var12 = *(unsigned short*)var1;
         *(unsigned short*)(var1 + 2) = var12;
         *(unsigned char*)(var1 + 9) = 0;
@@ -138,17 +138,17 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
         return var14;
     }
 
-    if (var2->unknown_2d_2_ == 6 && inline_ov000_02169850(var4)) {
+    if (var2->afterEffectType_2d_2_ == 6 && inline_ov000_02169850(var4)) {
         int var15 = 0;
         if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)*(char**)(var0 + 0x10), var4)) {
             void* var16 = GetParty_02010828(var3);
-            if (*(unsigned int*)((char*)var16 + 0xf6c) < var2->unknown_32_) var15 = 1;
+            if (*(unsigned int*)((char*)var16 + 0xf6c) < var2->goldCost_32_) var15 = 1;
         } else {
             GameObject* var17 = GetCompanionByIndex_0200ff58(var3, var4);
             if (var17 != 0) {
-                if (((int*)(*(char**)(var0 + 0x10) + 0x8e84))[0] < var2->unknown_32_) var15 = 1;
+                if (((int*)(*(char**)(var0 + 0x10) + 0x8e84))[0] < var2->goldCost_32_) var15 = 1;
             } else {
-                if (((int*)(*(char**)(var0 + 0x10) + 0x8e84))[var4] < var2->unknown_32_) var15 = 1;
+                if (((int*)(*(char**)(var0 + 0x10) + 0x8e84))[var4] < var2->goldCost_32_) var15 = 1;
             }
         }
         if (var15) {

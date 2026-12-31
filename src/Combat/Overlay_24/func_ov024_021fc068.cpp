@@ -48,23 +48,23 @@ struct Struct_ov024_021fc068 {
 };
 
 struct Struct_ov024_021fc068_2 {
-	struct Struct_ov024_021fc068* unknown_0_;
-	short unknown_4_;
+	struct Struct_ov024_021fc068* pBattle_0_;
+	short memberIndex_4_;
 	char unknown_6_[2];
-	struct Struct_ov024_021fc068_6* unknown_8_;
+	struct Struct_ov024_021fc068_6* pMember_8_;
 	char unknown_c_[0x128 - 0xc];
-	int unknown_128_;
+	int lowestHPMemberIndex_128_;
 	char unknown_12c_[0x64c - 0x12c];
-	struct Struct_ov024_021fc068_7* unknown_64c_;
+	struct Struct_ov024_021fc068_7* pAction_64c_;
 };
 
 struct Struct_ov024_021fc068_3 {
-	float unknown_0_;
+	float amount_0_;
 	unsigned char unknown_4_;
-	unsigned char unknown_5_;
-	unsigned char unknown_6_;
-	unsigned char unknown_7_;
-	unsigned char unknown_8_;
+	unsigned char isEnemyTarget_5_;
+	unsigned char targetIndex_6_;
+	unsigned char chance_7_;
+	unsigned char kind_8_;
 	char unknown_9_[3];
 };
 
@@ -75,12 +75,12 @@ struct Struct_ov024_021fc068_4 {
 
 // USA: func_ov024_021fc068
 extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
-	struct Struct_ov024_021fc068_6* var0 = arg0->unknown_8_;
+	struct Struct_ov024_021fc068_6* var0 = arg0->pMember_8_;
 	func_02053c6c((unsigned char*)var0);
 	GetActionTables_020797dc();
-	struct Struct_ov024_021fc068_7* var1 = arg0->unknown_64c_;
+	struct Struct_ov024_021fc068_7* var1 = arg0->pAction_64c_;
 	if (var1->unknown_9_0_ == 1) return;
-	GetCombatantByID((int)arg0->unknown_0_, (short)arg0->unknown_128_);
+	GetCombatantByID((int)arg0->pBattle_0_, (short)arg0->lowestHPMemberIndex_128_);
 	float var2 = 50.0f;
 	if (var1->unknown_4_0_ == 0x27) {
 		var2 = 100.0f;
@@ -91,18 +91,18 @@ extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
 	memset(&var3, 0, sizeof(var3));
 	memset(&var3, 0, sizeof(var3));
 	for (int var4 = 0; var4 < 4; var4++) {
-		if (!IsPartyMemberInBattle_020a35e0(arg0->unknown_0_->unknown_8e18_, var4)) continue;
-		if (var1->unknown_17_4_ == 1 && var4 != arg0->unknown_4_) continue;
-		struct Struct_ov024_021fc068_6* var5 = GetCombatantByID((int)arg0->unknown_0_, (short)var4);
+		if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->unknown_8e18_, var4)) continue;
+		if (var1->unknown_17_4_ == 1 && var4 != arg0->memberIndex_4_) continue;
+		struct Struct_ov024_021fc068_6* var5 = GetCombatantByID((int)arg0->pBattle_0_, (short)var4);
 		if (!var5) continue;
 		if (!IsDead_02010088((struct Struct_02010088*)var5)) continue;
 		if ((var1->unknown_10_ & 0x400) && (var5->pCurrentStats_138_->unknown_14_ & 0x200)) continue;
 		struct Struct_ov024_021fc068_3 var6;
-		var6.unknown_0_ = (float)(var5->pCurrentStats_138_->unknown_0_ / 2);
-		var6.unknown_5_ = 0;
-		var6.unknown_6_ = var4;
-		var6.unknown_7_ = (int)var2;
-		var6.unknown_8_ = 5;
+		var6.amount_0_ = (float)(var5->pCurrentStats_138_->unknown_0_ / 2);
+		var6.isEnemyTarget_5_ = 0;
+		var6.targetIndex_6_ = var4;
+		var6.chance_7_ = (int)var2;
+		var6.kind_8_ = 5;
 		AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&var3, &var6);
 		if (var1->unknown_17_4_ == 2 || var1->unknown_17_4_ == 1) {
 			RankCandidateAction_ov024_021f9874(arg0, &var3, 0, (unsigned char)var5->unknown_4_);
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
 		}
 	}
 	if (var1->unknown_17_4_ == 4 || var1->unknown_17_4_ == 3) {
-		GetCombatantByID((int)arg0->unknown_0_, 0);
+		GetCombatantByID((int)arg0->pBattle_0_, 0);
 		int var7 = (unsigned char)var0->unknown_4_;
 		if (var1->unknown_17_4_ == 3) var7 = 0xff;
 		RankCandidateAction_ov024_021f9874(arg0, &var3, 0, var7);

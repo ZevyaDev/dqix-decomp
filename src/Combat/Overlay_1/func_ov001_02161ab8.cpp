@@ -30,12 +30,12 @@ struct Struct_ov001_02161ab8_3 {
 };
 
 struct Struct_ov001_02161ab8_4 {
-    unsigned char unknown_0_0_ : 4;
+    unsigned char actorType_0_0_ : 4;
     unsigned char unknown_0_4_ : 4;
-    unsigned char unknown_1_;
-    short unknown_2_;
+    unsigned char actorIndex_1_;
+    short index_2_;
     char unknown_4_[0x34 - 0x4];
-    Struct_ov001_02161ab8_4* unknown_34_;
+    Struct_ov001_02161ab8_4* pNext_34_;
 };
 
 struct Struct_ov001_02161ab8_5 {
@@ -60,8 +60,8 @@ extern "C" ARM int func_ov001_02161ab8(char* arg0, int arg1) {
     Struct_ov001_02161ab8_5* var1 = (Struct_ov001_02161ab8_5*)GetGameResources()->unknown_ptr_array_371c[6];
     int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     Struct_ov001_02161ab8_4* var3;
-    for (var3 = var1->unknown_d0_; var3 != NULL; var3 = var3->unknown_34_) {
-        if (var3->unknown_1_ == var2) break;
+    for (var3 = var1->unknown_d0_; var3 != NULL; var3 = var3->pNext_34_) {
+        if (var3->actorIndex_1_ == var2) break;
     }
     if (var3 == NULL) {
         SetScriptRefInt_ov017_021d6134(arg0 + 8, -1);
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov001_02161ab8(char* arg0, int arg1) {
         SetScriptRefInt_ov017_021d6134(arg0 + 0x10, 0);
         return 1;
     }
-    if (var3->unknown_0_0_ == 10) {
+    if (var3->actorType_0_0_ == 10) {
         Struct_ov001_02161ab8_3* var7 = (Struct_ov001_02161ab8_3*)GetCompanionByIndex_0200ff58(var0, 0xce);
         if (var7 != NULL) {
             var4 = 0;
@@ -96,9 +96,9 @@ extern "C" ARM int func_ov001_02161ab8(char* arg0, int arg1) {
             var4 = inline_ov000_0215a908_2(var7->unknown_130_) <= 0 ? 1 : 0;
         }
     } else {
-        Struct_ov001_02161ab8_3* var9 = (Struct_ov001_02161ab8_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, var3->unknown_2_);
+        Struct_ov001_02161ab8_3* var9 = (Struct_ov001_02161ab8_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, var3->index_2_);
         if (var9 == NULL) return 0;
-        var6 = var3->unknown_2_;
+        var6 = var3->index_2_;
         Struct_ov001_02161ab8_2* var10 = var9->pPartyMemberData_150_;
         int var11;
         if (var10 != NULL) {

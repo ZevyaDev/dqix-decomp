@@ -14,7 +14,7 @@ struct Struct_0203de84 { int unknown_0_; int unknown_4_; int unknown_8_; };
 struct NPC_0203d028_15;
 struct Struct_020409b0;
 struct NPC_0203e2c4_2;
-struct Struct_020aeb34 { char unknown_0_[0x10]; int unknown_10_; int unknown_14_; int unknown_18_; short unknown_1c_; };
+struct Struct_020aeb34 { char unknown_0_[0x10]; int positionX_10_; int positionY_14_; int positionZ_18_; short angle_1c_; };
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
 
 extern "C" void* GetZone3D_02012fe4(void);
@@ -67,8 +67,8 @@ extern "C" ARM void func_020aeb34(void) {
         if (var3->unknown_6_ != 0) return;
         for (int var6 = 0; var6 < 4; var6++) {
             Struct_020aeb34* var7 = (Struct_020aeb34*)GetNPCPlacement_02040538((NPC_0203e0a0*)var1[var6]);
-            SetNPCPosition_02040774((struct NPC_0203d028_15*)var1[var6], var7->unknown_10_, var7->unknown_14_, var7->unknown_18_);
-            SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2*)var1[var6], var7->unknown_1c_);
+            SetNPCPosition_02040774((struct NPC_0203d028_15*)var1[var6], var7->positionX_10_, var7->positionY_14_, var7->positionZ_18_);
+            SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2*)var1[var6], var7->angle_1c_);
         }
         return;
     }

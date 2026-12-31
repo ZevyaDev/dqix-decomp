@@ -49,14 +49,14 @@ struct Struct_ov003_0217d53c {
 };
 
 struct Struct_ov003_0217d53c_2 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_[0x7 - 0x2];
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     unsigned char unknown_8_[0xc - 0x8];
-    unsigned char unknown_c_;
+    unsigned char hasEntrySound_c_;
     unsigned char unknown_d_[0x14 - 0xd];
-    int unknown_14_;
-    int unknown_18_;
+    int positionY_14_;
+    int positionZ_18_;
 };
 
 struct Struct_ov003_0217d53c_3 {
@@ -109,11 +109,11 @@ extern "C" ARM void func_ov003_0217d53c(Struct_ov003_0217d53c_3* arg0) {
         ResetZoneLoadTask_ov017_0219e310(var7, 0);
         Struct_ov003_0217d53c_2* var8 = (Struct_ov003_0217d53c_2*)GetZoneEntry_0200fd0c(var0);
         InitZoneEntry_02070378((char*)var8);
-        var8->unknown_0_ = 0xc3bc;
-        var8->unknown_7_ = 1;
-        var8->unknown_14_ = 0x266;
-        var8->unknown_18_ = -0x7b33;
-        var8->unknown_c_ = 1;
+        var8->zoneId_0_ = 0xc3bc;
+        var8->hasPosition_7_ = 1;
+        var8->positionY_14_ = 0x266;
+        var8->positionZ_18_ = -0x7b33;
+        var8->hasEntrySound_c_ = 1;
         AppendToQueue_020469b4(var3, (struct QueueNode_0201bdac*)var7);
         arg0->unknown_4_ = 4;
         arg0->unknown_5_ = 0;

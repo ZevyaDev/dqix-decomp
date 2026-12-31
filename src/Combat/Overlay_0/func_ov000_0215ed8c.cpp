@@ -20,9 +20,9 @@ struct Struct_ov000_0215ed8c_2 {
     char unknown_b_[0x18 - 0xb];
 };
 struct Struct_ov000_0215ed8c_3 {
-    unsigned char unknown_0_;
+    unsigned char nextNameSuffix_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short monsterId_2_;
     unsigned int unknown_4_;
 };
 struct Struct_ov000_0215767c_2 {
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
         var6 = var10->unknown_0_;
         int var11;
         for (var11 = 0; var11 < arg0->unknown_81b1_6_; ++var11) {
-            if (var6 == var2[var11].unknown_2_) break;
+            if (var6 == var2[var11].monsterId_2_) break;
         }
         var7 = var1[var5].unknown_2_;
         memset(var7, 0, 8);
@@ -70,14 +70,14 @@ extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
             if (var9) {
                 InitEnemyCombatStats_02089630(var8, &var9->unknown_2c_, IsScriptedBattle_020a3694((int*)arg0->unknown_8e18_) != 0);
                 for (;;) {
-                    if (!(var2[var11].unknown_4_ & (1 << var2[var11].unknown_0_))) break;
-                    ++var2[var11].unknown_0_;
-                    if (var2[var11].unknown_0_ >= 18) var2[var11].unknown_0_ = 1;
+                    if (!(var2[var11].unknown_4_ & (1 << var2[var11].nextNameSuffix_0_))) break;
+                    ++var2[var11].nextNameSuffix_0_;
+                    if (var2[var11].nextNameSuffix_0_ >= 18) var2[var11].nextNameSuffix_0_ = 1;
                 }
-                var8->unknown_25_ = var2[var11].unknown_0_;
+                var8->unknown_25_ = var2[var11].nextNameSuffix_0_;
                 var2[var11].unknown_4_ |= 1 << var8->unknown_25_;
-                ++var2[var11].unknown_0_;
-                if (var2[var11].unknown_0_ >= 18) var2[var11].unknown_0_ = 1;
+                ++var2[var11].nextNameSuffix_0_;
+                if (var2[var11].nextNameSuffix_0_ >= 18) var2[var11].nextNameSuffix_0_ = 1;
             }
             ++var3;
         }
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
     for (int var13 = 0; var13 < 4; ++var13) var2[var13].unknown_1_ = var4[var13];
     for (int var14 = 0; var14 < arg0->unknown_81b1_6_; ++var14) {
         if (var2[var14].unknown_1_ <= 1) {
-            int var15 = var2[var14].unknown_2_;
+            int var15 = var2[var14].monsterId_2_;
             int var16;
             for (var16 = 0; var16 < arg0->unknown_81b1_4_; ++var16) {
                 if (var15 == var1[var16].unknown_0_) break;

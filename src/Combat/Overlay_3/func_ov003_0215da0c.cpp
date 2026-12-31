@@ -34,9 +34,9 @@ struct Struct_ov003_0215da0c {
     char unknown_0_[0x64];
     char unknown_64_[Enum_ov003_0215da0c_152 - 0x64];
     char unknown_98_[Enum_ov003_0215da0c_952 - Enum_ov003_0215da0c_152];
-    unsigned char unknown_3b8_;
+    unsigned char step_3b8_;
     char unknown_3b9_[3];
-    unsigned char unknown_3bc_;
+    unsigned char state_3bc_;
     char unknown_3bd_[Enum_ov003_0215da0c_1008 - Enum_ov003_0215da0c_957];
     unsigned char unknown_3f0_;
     unsigned char unknown_3f1_;
@@ -66,11 +66,11 @@ extern "C" ARM void func_ov003_0215da0c(struct Struct_ov003_0215da0c* arg0) {
         var5 = 1;
     }
 
-    var3 = arg0->unknown_3b8_;
+    var3 = arg0->step_3b8_;
     if (var3 == 0) {
         if (arg0->unknown_3f3_) {
             ResetMessageWindow_02043204(var0);
-            arg0->unknown_3b8_++;
+            arg0->step_3b8_++;
             return;
         }
         int var6 = 0x442;
@@ -85,11 +85,11 @@ extern "C" ARM void func_ov003_0215da0c(struct Struct_ov003_0215da0c* arg0) {
             }
         }
         StartInnMessage_ov003_0215cab0(arg0, ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(var6)));
-        arg0->unknown_3b8_++;
+        arg0->step_3b8_++;
     }
     if (var3 == 1 && *(int*)(var0 + Enum_ov003_0215da0c_2456) == 0) {
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_98_, 1);
-        arg0->unknown_3bc_ = 5;
-        arg0->unknown_3b8_ = 0;
+        arg0->state_3bc_ = 5;
+        arg0->step_3b8_ = 0;
     }
 }

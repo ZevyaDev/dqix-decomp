@@ -18,11 +18,11 @@ struct Struct_0206d9d8 {
     unsigned char unknown_0_[0xa];
     unsigned char unknown_a_;
     unsigned char unknown_b_[0x20 - 0xb];
-    unsigned short unknown_20_;
+    unsigned short tintColor_20_;
     unsigned char unknown_22_[0x44 - 0x22];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
-    struct Struct_0206d9d8* unknown_70_;
+    struct Struct_0206d9d8* pNextForNPC_70_;
 };
 
 // USA: func_0206d9d8
@@ -37,10 +37,10 @@ extern "C" ARM int func_0206d9d8(void* arg0) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;
@@ -48,7 +48,7 @@ extern "C" ARM int func_0206d9d8(void* arg0) {
     var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
     var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    var0->unknown_20_ = (unsigned short)(var1 | (var2 << 5) | (var3 << 10));
+    var0->tintColor_20_ = (unsigned short)(var1 | (var2 << 5) | (var3 << 10));
     var0->unknown_a_ |= 0x80;
     return 1;
 }

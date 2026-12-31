@@ -4,7 +4,7 @@
 struct Struct_ov031_0221e6e8_2 {
     unsigned int unknown_0_;
     unsigned char unknown_4_[6];
-    unsigned short unknown_a_;
+    unsigned short ssidLength_a_;
     char unknown_c_[32];
     unsigned short unknown_2c_;
     unsigned short unknown_2e_;
@@ -31,7 +31,7 @@ extern "C" void Memcpy16Bit_020ca3b8(const void*, void*, unsigned int);
 
 // USA: func_ov031_0221e6e8
 extern "C" THUMB void func_ov031_0221e6e8(Struct_ov031_0221e6e8_2* arg0, Struct_ov031_0221e6e8* arg1) {
-    arg1->unknown_0_ = arg0->unknown_a_;
+    arg1->unknown_0_ = arg0->ssidLength_a_;
     Memcpy16Bit_020ca3b8(arg0->unknown_c_, arg1->unknown_4_, 32);
     arg1->unknown_24_ = arg0->unknown_36_;
     Memcpy16Bit_020ca3b8(arg0->unknown_4_, arg1->unknown_30_, 6);

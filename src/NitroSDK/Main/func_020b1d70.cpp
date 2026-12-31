@@ -7,9 +7,9 @@ struct Struct_020b0eb4;
 extern "C" void* func_020b0eb4(struct Struct_020b0eb4** arg0, unsigned int arg1);
 
 struct Struct_020b1d70_3 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned char pixelsPerGlyphRow_0_;
+    unsigned char glyphHeight_1_;
+    unsigned short bytesPerGlyph_2_;
     unsigned char unknown_4_[3];
     unsigned char unknown_7_;
 };
@@ -54,7 +54,7 @@ extern "C" ARM int func_020b1d70(struct Struct_020b1d70* arg0, struct Struct_020
 
     struct Struct_020b1d70_6 var2;
     var2.unknown_0_ = var1;
-    var2.unknown_4_ = (char*)(*arg1)->unknown_8_ + 8 + var0 * (*arg1)->unknown_8_->unknown_2_;
+    var2.unknown_4_ = (char*)(*arg1)->unknown_8_ + 8 + var0 * (*arg1)->unknown_8_->bytesPerGlyph_2_;
 
     struct Struct_020b1d70_3* var3 = (*arg1)->unknown_8_;
     switch (var3->unknown_7_) {
@@ -64,17 +64,17 @@ extern "C" ARM int func_020b1d70(struct Struct_020b1d70* arg0, struct Struct_020
         break;
     case 1:
     case 2:
-        arg2 -= var3->unknown_0_;
+        arg2 -= var3->pixelsPerGlyphRow_0_;
         arg3 += var1->unknown_0_;
         break;
     case 3:
     case 4:
         arg2 -= var1->unknown_0_ + var1->unknown_1_;
-        arg3 -= var3->unknown_1_;
+        arg3 -= var3->glyphHeight_1_;
         break;
     case 5:
     case 6:
-        arg3 -= var1->unknown_0_ + var3->unknown_1_;
+        arg3 -= var1->unknown_0_ + var3->glyphHeight_1_;
         break;
     default:
         break;
