@@ -9,9 +9,9 @@ struct Struct_ov015_0218b828_3
 {
     char* pLabel_0_;
     char* pFileName_4_;
-    unsigned short unknown_8_;
+    unsigned short entryId_8_;
     unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char nextMenuPage_b_;
 };
 
 struct Struct_ov015_0218b828

@@ -26,8 +26,8 @@ struct Struct_02039fec {
 struct Struct_02039fec_2 {
     unsigned char unknown_0_[0x550];
     struct Struct_02039fec unknown_550_[16];
-    int unknown_6d0_;
-    int unknown_6d4_;
+    int headIndex_6d0_;
+    int tailIndex_6d4_;
 };
 struct Struct_0203a5e8 {
     unsigned char unknown_0_[2];

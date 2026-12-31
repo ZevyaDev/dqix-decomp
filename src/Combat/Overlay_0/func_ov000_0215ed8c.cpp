@@ -5,7 +5,7 @@ struct Struct_ov000_0215ed8c_4 { char unknown_0_[0x25]; unsigned char unknown_25
 struct Struct_02070b6c_3 { char unknown_0_[4]; };
 struct Struct_0200f3a4_15 { char unknown_0_[0x58]; };
 struct Struct_02070b6c_4 { char unknown_0_[0x2c]; Struct_0200f3a4_15 unknown_2c_; };
-struct Struct_ov000_0215ed8c { char unknown_0_[0x400]; Struct_02070b6c_3 unknown_400_; };
+struct Struct_ov000_0215ed8c { char unknown_0_[0x400]; Struct_02070b6c_3 monsterBattleDataTable_400_; };
 struct Struct_020a95a4_8 {
     char unknown_0_[0x158];
     Struct_ov000_0215ed8c_4 unknown_158_[1];
@@ -15,7 +15,7 @@ struct Struct_020a95a4_8 {
 struct Struct_ov000_0215ed8c_2 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
 };
@@ -42,7 +42,7 @@ extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_0215ed8c_4*, Struct_0
 
 // USA: func_ov000_0215ed8c
 extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
-    Struct_02070b6c_3* var0 = &arg0->unknown_8e18_->unknown_284_.unknown_400_;
+    Struct_02070b6c_3* var0 = &arg0->unknown_8e18_->unknown_284_.monsterBattleDataTable_400_;
     Struct_ov000_0215ed8c_2* var1 = arg0->unknown_81b4_;
     Struct_ov000_0215ed8c_3* var2 = arg0->unknown_81fc_;
     unsigned char var3 = 0;
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
         }
         var7 = var1[var5].unknown_2_;
         memset(var7, 0, 8);
-        var4[var11] += var1[var5].unknown_a_0_;
-        for (int var12 = 0; var12 < var10->unknown_a_0_; ++var12) {
+        var4[var11] += var1[var5].enemyCount_a_0_;
+        for (int var12 = 0; var12 < var10->enemyCount_a_0_; ++var12) {
             var7[var12] = var3;
             var8 = &arg0->unknown_8e18_->unknown_158_[var3];
             var9 = FindMonsterBattleData_02070fd0(var0, var6);

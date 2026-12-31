@@ -39,11 +39,11 @@ struct Struct_020d424c_2
     unsigned short unknown_14_;
     unsigned short unknown_16_;
     Type_020d42e0 unknown_18_[0x2c];
-    Type_020d42e0 unknown_c8_;
+    Type_020d42e0 notificationCallback_c8_;
     Type_020d42e0 receiveCallbacks_cc_[16];
     void* receiveCallbackData_10c_[16];
-    unsigned long unknown_14c_;
-    unsigned short unknown_150_;
+    unsigned long connectedMask_14c_;
+    unsigned short localConsoleIndex_150_;
 };
 
 struct Struct_020d42e0
@@ -168,8 +168,8 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         {
             if (var0->unknown_2_ == 19)
                 func_020c9be0();
-            if (var1->unknown_c8_ != NULL)
-                var1->unknown_c8_(var0);
+            if (var1->notificationCallback_c8_ != NULL)
+                var1->notificationCallback_c8_(var0);
         }
         else if (var0->unknown_0_ == 0x82)
         {
@@ -177,7 +177,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
             if (var1->receiveCallbacks_cc_[var2->receiverIndex_6_] != NULL)
             {
                 var2->pCallbackData_1c_ = var1->receiveCallbackData_10c_[var2->receiverIndex_6_];
-                var2->connectedMask_22_ = var1->unknown_14c_;
+                var2->connectedMask_22_ = var1->connectedMask_14c_;
                 InvalidateDataCacheRange(var2->pReceiveBuffer_8_, var1->unknown_4_->unknown_72_);
                 var1->receiveCallbacks_cc_[var2->receiverIndex_6_](var2);
             }
@@ -249,10 +249,10 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
             if (var6 == 7 || var6 == 9 || var6 == 26)
             {
                 if (var6 == 7)
-                    var1->unknown_14c_ |= 1 << var7;
+                    var1->connectedMask_14c_ |= 1 << var7;
                 else
-                    var1->unknown_14c_ &= ~(1 << var7);
-                var1->unknown_150_ = var8;
+                    var1->connectedMask_14c_ &= ~(1 << var7);
+                var1->localConsoleIndex_150_ = var8;
                 VectorizedMemset(&data_02114330, 0, sizeof(Struct_02114330));
                 gWirelessIPC_021142e0.unknown_50_.commandId_0_ = 0x82;
                 gWirelessIPC_021142e0.unknown_50_.result_2_ = 0;
@@ -262,7 +262,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                 gWirelessIPC_021142e0.unknown_50_.packetSize_10_ = 0;
                 gWirelessIPC_021142e0.unknown_50_.remoteConsoleIndex_12_ = var7;
                 gWirelessIPC_021142e0.unknown_50_.localConsoleIndex_20_ = var8;
-                gWirelessIPC_021142e0.unknown_50_.connectedMask_22_ = var1->unknown_14c_;
+                gWirelessIPC_021142e0.unknown_50_.connectedMask_22_ = var1->connectedMask_14c_;
                 gWirelessIPC_021142e0.unknown_50_.sequenceNumber_1a_ = 0xffff;
                 gWirelessIPC_021142e0.unknown_50_.unknown_3c_ = var9;
                 VectorizedInvertedMemcpy(var10, data_02114344, sizeof(data_02114344));

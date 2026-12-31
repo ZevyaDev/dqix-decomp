@@ -5,7 +5,7 @@ struct Struct_ov031_0220defc {
     short unknown_0_; unsigned short unknown_2_; int unknown_4_;
     unsigned short unknown_8_, unknown_a_, unknown_c_;
     unsigned short unknown_e_;
-    int unknown_10_[16]; unsigned short unknown_50_[16];
+    int pFoundAccessPoints_10_[16]; unsigned short signalStrengths_50_[16];
 };
 struct Struct_ov031_0220defc_2 {
     unsigned char unknown_0_[0x2260]; int state_2260_; unsigned int unknown_2264_;
@@ -45,8 +45,8 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
                 int var1 = 0;
                 if ((int)arg0->unknown_e_ > 0) {
                     do {
-                        StoreFoundAccessPoint_ov031_0220ec5c(arg0->unknown_10_[var1], arg0->unknown_50_[var1]);
-                        func_ov031_0220d9c8(7, 0, arg0->unknown_10_[var1], (int)arg0, 0x71a);
+                        StoreFoundAccessPoint_ov031_0220ec5c(arg0->pFoundAccessPoints_10_[var1], arg0->signalStrengths_50_[var1]);
+                        func_ov031_0220d9c8(7, 0, arg0->pFoundAccessPoints_10_[var1], (int)arg0, 0x71a);
                         ++var1;
                     } while (var1 < arg0->unknown_e_);
                 }

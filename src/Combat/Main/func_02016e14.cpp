@@ -12,13 +12,13 @@
 #define func_02016d8c func_02016b2c
 #endif
 
-struct Struct_02016e14_2 { unsigned char unknown_0_; unsigned char unknown_1_; };
+struct Struct_02016e14_2 { unsigned char resourceId_0_; unsigned char bmdjId_1_; };
 
 struct Struct_02016e14_3 { char unknown_0_[0xc]; unsigned char unknown_c_0_ : 4; unsigned char unknown_c_4_ : 4; };
 
-struct Struct_02016e14_4 { short unknown_0_; short unknown_2_; Model3D* unknown_4_; };
+struct Struct_02016e14_4 { short contentKind_0_; short unknown_2_; Model3D* pContent_4_; };
 
-struct Struct_02016e14_5 { short unknown_0_; short unknown_2_; short unknown_4_; unsigned short unknown_6_; };
+struct Struct_02016e14_5 { short unknown_0_; short resourceId_2_; short unknown_4_; unsigned short visibilityFlags_6_; };
 
 struct Struct_02016e14_6 {
     char unknown_0_[0x8];
@@ -73,8 +73,8 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     if ((arg0->unknown_832_ != 0 || arg0->unknown_833_ != 0) && arg0->unknown_8_ != NULL) {
         unsigned int var4 = arg0->unknown_8_->unknown_c_0_;
         if (var4 == 0 || var4 == 7 || arg0->unknown_833_ != 0) {
-            if (!(var2->unknown_6_ & 0x10)) {
-                if (var2->unknown_6_ & (1 << var3)) {
+            if (!(var2->visibilityFlags_6_ & 0x10)) {
+                if (var2->visibilityFlags_6_ & (1 << var3)) {
                     arg2->flags_2_ &= ~4;
                 } else {
                     arg2->flags_2_ |= 4;
@@ -89,9 +89,9 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     Object3D* var6 = NULL;
     int var7 = 0;
     if (arg3 == 0 && !(arg2->flags_2_ & 4) && var1 != NULL) {
-        if (var1->unknown_0_ == 0) {
-            var5 = var1->unknown_4_;
-        } else if (var1->unknown_0_ == 2) {
+        if (var1->contentKind_0_ == 0) {
+            var5 = var1->pContent_4_;
+        } else if (var1->contentKind_0_ == 2) {
             var6 = arg2->pObject3D_54_;
             if (var6 != NULL) {
                 var5 = var6->pModel_;
@@ -127,17 +127,17 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
             var13->ApplyAmbientColorToModel(var5->rawInternalModel_);
 
             int var14 = 0;
-            if (var1->unknown_0_ == 0) {
+            if (var1->contentKind_0_ == 0) {
                 Nitro3DRenderConfig::SubmitToFifo();
                 var14 = var5->Draw(true);
-            } else if (var1->unknown_0_ == 2) {
+            } else if (var1->contentKind_0_ == 2) {
                 var6->AdvanceEffects();
                 var14 = var6->DrawSimple(true);
             }
 
             if (var14) {
-                arg0->unknown_27dc_[arg0->unknown_281c_].unknown_0_ = (unsigned char)var2->unknown_2_;
-                arg0->unknown_27dc_[arg0->unknown_281c_].unknown_1_ = (unsigned char)*(int*)arg1;
+                arg0->unknown_27dc_[arg0->unknown_281c_].resourceId_0_ = (unsigned char)var2->resourceId_2_;
+                arg0->unknown_27dc_[arg0->unknown_281c_].bmdjId_1_ = (unsigned char)*(int*)arg1;
                 arg0->unknown_281c_++;
             }
         }

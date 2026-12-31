@@ -4365,64 +4365,64 @@ extern "C" ARM int func_ov004_0215cd88(void* arg0) {
 	return 0;
 }
 
-struct Struct_ov004_0215cdac { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
+struct Struct_ov004_0215cdac { char unknown_0_[0x5c]; short page_5c_; short pageCount_5e_; };
 extern "C" int ShowDQVCItemPage_ov004_02158fec(void*);
 
 // USA: func_ov004_0215cdac
 extern "C" ARM int func_ov004_0215cdac(void* arg0) {
     Struct_ov004_0215cdac* var0 = ((Struct_ov004_0215cdac*)FindMenuGrid_ov004_02156ed0(arg0, 0x5b));
-    short var1 = var0->unknown_5c_;
-    short var2 = var0->unknown_5e_;
+    short var1 = var0->page_5c_;
+    short var2 = var0->pageCount_5e_;
     short var3 = var1 + 1;
     if (var2 <= var3) var3 = 0;
-    var0->unknown_5c_ = var3;
-    var0->unknown_5e_ = var2;
+    var0->page_5c_ = var3;
+    var0->pageCount_5e_ = var2;
     ShowDQVCItemPage_ov004_02158fec(arg0);
     return 0;
 }
 
-struct Struct_ov004_0215cdf0 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
+struct Struct_ov004_0215cdf0 { char unknown_0_[0x5c]; short page_5c_; short pageCount_5e_; };
 
 // USA: func_ov004_0215cdf0
 extern "C" ARM int func_ov004_0215cdf0(void* arg0) {
     Struct_ov004_0215cdf0* var0 = ((Struct_ov004_0215cdf0*)FindMenuGrid_ov004_02156ed0(arg0, 0x5b));
-    short var1 = var0->unknown_5c_;
-    short var2 = var0->unknown_5e_;
+    short var1 = var0->page_5c_;
+    short var2 = var0->pageCount_5e_;
     short var3 = var1 - 1;
     if (var3 < 0) var3 = var2 - 1;
-    var0->unknown_5c_ = var3;
-    var0->unknown_5e_ = var2;
+    var0->page_5c_ = var3;
+    var0->pageCount_5e_ = var2;
     ShowDQVCItemPage_ov004_02158fec(arg0);
     return 0;
 }
 
-struct Struct_ov004_0215ce38 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
+struct Struct_ov004_0215ce38 { char unknown_0_[0x5c]; short page_5c_; short pageCount_5e_; };
 extern "C" int ShowDQVCSaleItemPage_ov004_0215a738(void*);
 
 // USA: func_ov004_0215ce38
 extern "C" ARM int func_ov004_0215ce38(void* arg0) {
     Struct_ov004_0215ce38* var0 = ((Struct_ov004_0215ce38*)FindMenuGrid_ov004_02156ed0(arg0, 0x63));
-    short var1 = var0->unknown_5c_;
-    short var2 = var0->unknown_5e_;
+    short var1 = var0->page_5c_;
+    short var2 = var0->pageCount_5e_;
     short var3 = var1 + 1;
     if (var2 <= var3) var3 = 0;
-    var0->unknown_5c_ = var3;
-    var0->unknown_5e_ = var2;
+    var0->page_5c_ = var3;
+    var0->pageCount_5e_ = var2;
     ShowDQVCSaleItemPage_ov004_0215a738(arg0);
     return 0;
 }
 
-struct Struct_ov004_0215ce7c { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
+struct Struct_ov004_0215ce7c { char unknown_0_[0x5c]; short page_5c_; short pageCount_5e_; };
 
 // USA: func_ov004_0215ce7c
 extern "C" ARM int func_ov004_0215ce7c(void* arg0) {
     Struct_ov004_0215ce7c* var0 = ((Struct_ov004_0215ce7c*)FindMenuGrid_ov004_02156ed0(arg0, 0x63));
-    short var1 = var0->unknown_5c_;
-    short var2 = var0->unknown_5e_;
+    short var1 = var0->page_5c_;
+    short var2 = var0->pageCount_5e_;
     short var3 = var1 - 1;
     if (var3 < 0) var3 = var2 - 1;
-    var0->unknown_5c_ = var3;
-    var0->unknown_5e_ = var2;
+    var0->page_5c_ = var3;
+    var0->pageCount_5e_ = var2;
     ShowDQVCSaleItemPage_ov004_0215a738(arg0);
     return 0;
 }

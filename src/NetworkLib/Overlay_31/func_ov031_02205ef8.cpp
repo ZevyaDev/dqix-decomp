@@ -6,8 +6,8 @@
 struct Struct_ov031_02205ef8 {
     Struct_ov031_02205ef8* unknown_0_;
     unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned int unknown_8_;
+    unsigned short remotePort_6_;
+    unsigned int remoteIPAddress_8_;
     unsigned char unknown_c_[1];
 };
 
@@ -73,10 +73,10 @@ extern "C" ARM int func_ov031_02205ef8(Struct_ov031_02205ef8_3* arg0, void* arg1
         }
         VectorizedInvertedMemcpy(var1->unknown_c_, arg1, arg2);
         if (arg3 != NULL) {
-            *arg3 = var1->unknown_6_;
+            *arg3 = var1->remotePort_6_;
         }
         if (arg4 != NULL) {
-            *arg4 = var1->unknown_8_;
+            *arg4 = var1->remoteIPAddress_8_;
         }
         var2 = var1->unknown_4_;
         if (var0->unknown_fe_ == 0) {

@@ -52,7 +52,7 @@ struct Struct_ov026_021d8ba0_6 {
 struct Struct_ov026_021dce34_2 {
     unsigned short currentZoneID_0_;
     char unknown_2_[0x6];
-    int unknown_8_;
+    int pZoneMap_8_;
 };
 
 struct Struct_ov026_021dce34_3 { char unknown_0_[0x70]; };
@@ -217,7 +217,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             func_02039894((unsigned char*)member);
             func_ov000_02167fb0(battleScene, member);
             if (member->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(wireless)) {
-                SyncDayTimerWithHost_ov017_0219c774(battleZone->unknown_8_, 0, 0);
+                SyncDayTimerWithHost_ov017_0219c774(battleZone->pZoneMap_8_, 0, 0);
             }
         }
         AttachPartyMemberWeapon_ov017_021917f0(memberIndex, 1);

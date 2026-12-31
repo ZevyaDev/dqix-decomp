@@ -48,16 +48,16 @@ struct Struct_ov023_021e33b4_2 {
 struct Struct_ov023_021e33b4_3 {
     char unknown_0_[0x3c];
     void* pSpriteList_3c_;
-    void* unknown_40_;
+    void* pMetatiles_40_;
     char unknown_44_[0x4c - 0x44];
-    unsigned short unknown_4c_;
+    unsigned short metatileCount_4c_;
     char unknown_4e_[0x50 - 0x4e];
     unsigned char isSubScreen_50_;
 
     void inline_ov023_021e33b4(void* arg0, int arg1)
     {
-        unknown_40_ = arg0;
-        unknown_4c_ = arg1;
+        pMetatiles_40_ = arg0;
+        metatileCount_4c_ = arg1;
     }
 };
 

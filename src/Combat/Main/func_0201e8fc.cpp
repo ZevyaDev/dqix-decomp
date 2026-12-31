@@ -15,16 +15,16 @@ struct Struct_0201e8fc {
 
 struct Struct_0201e8fc_2 {
     unsigned char unknown_0_[0x80];
-    unsigned short unknown_80_;
+    unsigned short facingBoxCount_80_;
     unsigned char unknown_82_[2];
-    struct Struct_0201e8fc* unknown_84_;
+    struct Struct_0201e8fc* pFacingBoxes_84_;
 };
 
 // USA: func_0201e8fc
 extern "C" ARM void* func_0201e8fc(struct Struct_0201e8fc_2* arg0, struct Struct_ov009_0218aa28* arg1) {
     int var0;
-    for (var0 = 0; var0 < arg0->unknown_80_; var0++) {
-        struct Struct_0201e8fc* var1 = &arg0->unknown_84_[var0];
+    for (var0 = 0; var0 < arg0->facingBoxCount_80_; var0++) {
+        struct Struct_0201e8fc* var1 = &arg0->pFacingBoxes_84_[var0];
         Vector3fix var2;
         Matrix4x3 var3;
         BoundingBox_02018fbc var4;

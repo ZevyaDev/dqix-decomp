@@ -23,8 +23,8 @@ extern char gZoneMonsterIdsScriptPath_ov017_021d7b3a;
 struct Struct_ov017_021b498c {
     char unknown_0_[8];
     void* unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    int loadTaskId_c_;
+    unsigned char step_10_;
     char unknown_11_[3];
     int unknown_14_;
 };
@@ -33,13 +33,13 @@ struct Struct_ov017_021b498c {
 extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
     GameState::GetInstance();
     int var0 = (int)BackgroundLoader::GetInstance();
-    if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(arg0->unknown_c_))) {
+    if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(arg0->loadTaskId_c_))) {
         return;
     }
 
-    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var0))->GetDetailedTaskStatus((int)(arg0->unknown_c_)) == 2) {
+    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var0))->GetDetailedTaskStatus((int)(arg0->loadTaskId_c_)) == 2) {
         int var1, var2;
-        ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(arg0->unknown_c_), (void**)(&var2), (unsigned int*)(&var1));
+        ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(arg0->loadTaskId_c_), (void**)(&var2), (unsigned int*)(&var1));
         if (var2 != 0) {
             unsigned int var3;
             const void* var4;
@@ -54,8 +54,8 @@ extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
         }
     }
 
-    ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_c_));
-    arg0->unknown_c_ = -1;
-    arg0->unknown_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gZoneMonsterIdsScriptPath_ov017_021d7b3a), (SafeAllocator*)(0));
-    arg0->unknown_10_ = 3;
+    ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_c_));
+    arg0->loadTaskId_c_ = -1;
+    arg0->loadTaskId_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gZoneMonsterIdsScriptPath_ov017_021d7b3a), (SafeAllocator*)(0));
+    arg0->step_10_ = 3;
 }

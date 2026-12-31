@@ -19,8 +19,8 @@ struct Struct_ov025_021e58f0 {
 #else
     char unknown1_0_[0xec8];
 #endif
-    Zone3D unknown_ec8_;
-    short unknown_36ec_;
+    Zone3D zone_ec8_;
+    short zoneRotationY_36ec_;
 };
 
 struct Struct_ov025_021e58f0_2 {
@@ -52,7 +52,7 @@ extern Struct_ov025_021ef9a8 data_ov025_021ef9a8;
 // USA: func_ov025_021e58f0
 extern "C" ARM int func_ov025_021e58f0(Struct_ov025_021e58f0_3* arg0) {
     Struct_ov025_021e58f0* var0 = GetBattleScene_ov000_02160130();
-    Zone3D* var1 = &var0->unknown_ec8_;
+    Zone3D* var1 = &var0->zone_ec8_;
     Struct_ov025_021e58f0_2* var2 = func_ov017_021b8478(GetGameResources()->unknown_ptr_3718);
     if (data_ov025_021ef988.unknown_20_ == 0) {
         unsigned short var3 = var2->unknown_2_;
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov025_021e58f0(Struct_ov025_021e58f0_3* arg0) {
         var1->SwitchZone(var3, 0);
         data_ov025_021ef988.unknown_20_ = 1;
     } else if (data_ov025_021ef988.unknown_20_ == 1 && var1->unknown_424_ == 0) {
-        func_02018f6c((Struct_02018f6c_2*)var1, var0->unknown_36ec_);
+        func_02018f6c((Struct_02018f6c_2*)var1, var0->zoneRotationY_36ec_);
         ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
         return 1;
     }

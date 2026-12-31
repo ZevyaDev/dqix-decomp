@@ -16,7 +16,7 @@ struct Struct_ov000_02180594 {
 };
 
 struct Struct_ov000_021836b0 {
-    int unknown_0_[7];
+    int slideOffsets_0_[7];
 };
 
 extern Struct_ov000_021836b0 data_ov000_021836b0;
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov000_02180594(Struct_ov000_02180594_2* arg0, int arg1, 
     if (arg0->unknown_910_ < 5 && arg2 != 0 && arg0->pSlidePositions_1d7c_ == 0) {
         arg0->pSlidePositions_1d7c_ = (Struct_ov000_02180594*)arg2->Allocate(sizeof(Struct_ov000_02180594) * 7);
         for (var1 = 0; var1 < 7; var1++) {
-            arg0->pSlidePositions_1d7c_[var1].unknown_0_ = var0.unknown_0_[var1] + 0x100;
+            arg0->pSlidePositions_1d7c_[var1].unknown_0_ = var0.slideOffsets_0_[var1] + 0x100;
             arg0->pSlidePositions_1d7c_[var1].unknown_2_ = 8;
             arg0->pSlidePositions_1d7c_[var1].unknown_4_ = var1 * 2;
         }
@@ -97,7 +97,7 @@ extern "C" ARM int func_ov000_02180594(Struct_ov000_02180594_2* arg0, int arg1, 
             }
             if (arg0->pSlidePositions_1d7c_[0].unknown_0_ <= 0x48) {
                 for (var3 = 0; var3 < 7; var3++) {
-                    arg0->pSlidePositions_1d7c_[var3].unknown_0_ = var0.unknown_0_[var3] + 0x48;
+                    arg0->pSlidePositions_1d7c_[var3].unknown_0_ = var0.slideOffsets_0_[var3] + 0x48;
                 }
                 arg0->unknown_914_ = 0;
                 arg0->unknown_910_++;

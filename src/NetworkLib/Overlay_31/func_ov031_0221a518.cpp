@@ -12,9 +12,9 @@ struct Struct_ov031_0221a518 {
     void* unknown_0_;
     void* unknown_4_;
     unsigned char unknown_8_[0x1b38];
-    ProcessorContext unknown_1b40_;
+    ProcessorContext requestContext_1b40_;
     unsigned char unknown_1c08_[0x1c1c - 0x1c00];
-    void* unknown_1c24_;
+    void* pServiceInfo_1c24_;
 };
 struct Struct_ov031_0221a518_2 {
     const char* pURL_0_;
@@ -44,9 +44,9 @@ extern "C" void SetNetworkError_ov031_02211b08(int, int);
 
 // USA: func_ov031_0221a518
 extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
-    data_ov031_0224e69c->unknown_1c24_ = arg1;
+    data_ov031_0224e69c->pServiceInfo_1c24_ = arg1;
     VectorizedMemset(arg1, 0, 0x174);
-    if (data_ov031_0224e69c->unknown_1b40_.uniqueID && !IsContextInactive(&data_ov031_0224e69c->unknown_1b40_)) func_020c9be0();
+    if (data_ov031_0224e69c->requestContext_1b40_.uniqueID && !IsContextInactive(&data_ov031_0224e69c->requestContext_1b40_)) func_020c9be0();
     Struct_ov031_0221a518_2 var0;
     Struct_ov031_0221a518* var1 = data_ov031_0224e69c;
     var0.pURL_0_ = data_ov031_02249b54;
@@ -80,7 +80,7 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     }
     int var3 = GetContextPriority(gContextScheduler_02111304.activeContext);
     StartHTTPRequest_ov031_02217db4(data_ov031_0224e69c->unknown_8_, var3 - 1);
-    if (data_ov031_0224e69c->unknown_1b40_.uniqueID) return 1;
+    if (data_ov031_0224e69c->requestContext_1b40_.uniqueID) return 1;
     ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
     SetNetworkError_ov031_02211b08(9, -24100);
     return 0;

@@ -5,7 +5,7 @@ struct Struct_0200eca0_2 {
     void* unknown_4_;
     unsigned int unknown_8_;
     void* pCatchRecord_c_;
-    unsigned int unknown_10_;
+    unsigned int codeAddress_10_;
     void* unknown_14_;
     void* unknown_18_;
 };
@@ -42,7 +42,7 @@ extern "C" void RestoreRegistersAndJump_0200f2ec(Struct_0200eca0_2*, Struct_0200
 extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     Struct_0200eca0 var0;
     Struct_0200eca0_3 var1;
-    FindUnwindInfo_0200dad4(arg0->unknown_10_, &var0);
+    FindUnwindInfo_0200dad4(arg0->codeAddress_10_, &var0);
     if (!var0.pUnwindData_4_) CallExceptionFailureHandler_0200efb8();
     func_0200f1fc(arg0, &var0);
     if (arg0->unknown_0_) arg0->pCatchRecord_c_ = 0;

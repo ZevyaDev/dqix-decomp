@@ -14,11 +14,11 @@ struct Struct_020d424c_2
     unsigned short unknown_14_;
     unsigned short unknown_16_;
     Type_020d42e0 unknown_18_[0x2c];
-    Type_020d42e0 unknown_c8_;
+    Type_020d42e0 notificationCallback_c8_;
     Type_020d42e0 receiveCallbacks_cc_[16];
     void* receiveCallbackData_10c_[16];
-    unsigned long unknown_14c_;
-    unsigned short unknown_150_;
+    unsigned long connectedMask_14c_;
+    unsigned short localConsoleIndex_150_;
 };
 
 struct Struct_02114330

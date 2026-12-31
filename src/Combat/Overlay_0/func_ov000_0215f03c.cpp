@@ -40,7 +40,7 @@ struct Struct_ov000_0215f03c_4 {
 struct Struct_ov000_0215f03c_5 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
 };
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov000_0215f03c(Struct_ov000_0215f03c_7* arg0) {
         var8 = &var3[var4];
         int var9 = var8->unknown_0_;
         var5 = var8->unknown_2_;
-        for (var6 = 0; var6 < var8->unknown_a_0_; var6++) {
+        for (var6 = 0; var6 < var8->enemyCount_a_0_; var6++) {
             var7 = &var2[var5[var6]];
             Struct_ov000_0215f03c_6* var10 = FindMonsterBattleData_02070fd0(&var1->unknown_400_, var9);
             if (var10 != NULL) {

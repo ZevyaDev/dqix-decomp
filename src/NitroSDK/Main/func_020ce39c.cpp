@@ -11,9 +11,9 @@ typedef void (*Type_01ff8300_3)(int result, int* arg);
 
 struct Struct_020ce308 {
     int unknown_0_;
-    Type_01ff8300_3 unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
+    Type_01ff8300_3 callback_4_;
+    void* pCallbackUserdata_8_;
+    void* pResult_c_;
 };
 
 struct Struct_021117ec_5 {
@@ -34,8 +34,8 @@ extern "C" ARM void func_020ce39c(int* arg0, int arg1) {
             continue;
         }
         var0 = -0x10000;
-        gPowerControl_021117ec.unknown_1c_.unknown_4_ = func_020ce234;
-        gPowerControl_021117ec.unknown_1c_.unknown_8_ = (void*)&var0;
+        gPowerControl_021117ec.unknown_1c_.callback_4_ = func_020ce234;
+        gPowerControl_021117ec.unknown_1c_.pCallbackUserdata_8_ = (void*)&var0;
         for (var1 = 0; var1 < arg1; var1++) {
             func_020ce870(arg0[var1]);
         }

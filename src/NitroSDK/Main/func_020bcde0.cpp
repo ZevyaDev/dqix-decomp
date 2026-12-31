@@ -11,14 +11,14 @@ struct Struct_020bcde0 {
     int unknown_24_1_ : 1;
     int unknown_24_2_ : 30;
     char unknown_28_[0x40 - 0x28];
-    int unknown_40_;
+    int alarmIndex_40_;
     void* unknown_44_;
 };
 
 // USA: func_020bcde0
 extern "C" ARM void func_020bcde0(struct Struct_020bcde0* arg0) {
     if (!arg0->unknown_24_1_) return;
-    func_020d1f0c(arg0->unknown_44_, 0, 1 << arg0->unknown_40_, 0);
+    func_020d1f0c(arg0->unknown_44_, 0, 1 << arg0->alarmIndex_40_, 0);
     int var0 = func_020d26ec();
     SendSoundCommands_020d24c4(1);
     WaitForSoundCommandBatch_020d2680((unsigned int)(var0));

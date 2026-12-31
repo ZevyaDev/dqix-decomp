@@ -2,8 +2,8 @@
 
 struct Struct_ov004_02165f2c {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 2;
-    unsigned short unknown_2_2_ : 1;
+    unsigned short questState_2_0_ : 2;
+    unsigned short isExtraQuest_2_2_ : 1;
     unsigned short unknown_2_3_ : 13;
     unsigned int unknown_4_;
     struct Struct_ov004_02165f2c* unknown_8_;
@@ -76,15 +76,15 @@ extern "C" ARM void func_ov004_02165f2c(void) {
                 var1 = var2;
                 for (var6 = 0; var6 < var4; var6++) {
                     if (var1->unknown_8_ == 0) {
-                        if (var1->unknown_2_2_ && var9 == 1) {
-                            if (var1->unknown_2_0_ == 0 || var1->unknown_2_0_ == var9) {
+                        if (var1->isExtraQuest_2_2_ && var9 == 1) {
+                            if (var1->questState_2_0_ == 0 || var1->questState_2_0_ == var9) {
                                 if (var3 != 0)
                                     var3->unknown_8_ = var1;
                                 else
                                     var0->unknown_8_ = var1;
                                 var3 = var1;
                             }
-                        } else if (var9 == var1->unknown_2_0_) {
+                        } else if (var9 == var1->questState_2_0_) {
                             if (var3 != 0)
                                 var3->unknown_8_ = var1;
                             else

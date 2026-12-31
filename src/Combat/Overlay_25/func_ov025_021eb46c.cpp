@@ -41,7 +41,7 @@ struct Struct_ov025_021e9778 {
     SafeAllocator* unknown_10_[8];
     unsigned char unknown_30_;
     char unknown_31_[0x1c4 - 0x31];
-    unsigned int unknown_1c4_;
+    unsigned int flags_1c4_;
     int unknown_1c8_;
     int unknown_1cc_;
     int unknown_1d0_;
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
     void* var3;
     unsigned int var4;
 
-    if (arg0->unknown_1c4_ & 2) {
+    if (arg0->flags_1c4_ & 2) {
         BackgroundLoader* var5 = BackgroundLoader::GetInstance();
         int var6;
         SafeAllocator* var7 = arg0->unknown_10_[arg0->unknown_30_];
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                 }
             }
             if (arg0->unknown_1cc_ < 0) {
-                arg0->unknown_1c4_ &= ~2;
+                arg0->flags_1c4_ &= ~2;
                 return 0;
             }
             arg0->unknown_1c8_++;
@@ -135,7 +135,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
             }
             var5->RemoveTask(arg0->unknown_1cc_);
             memset(&arg0->unknown_1c8_, 0, 0x10);
-            arg0->unknown_1c4_ &= ~2;
+            arg0->flags_1c4_ &= ~2;
             return 0;
         }
         return 1;

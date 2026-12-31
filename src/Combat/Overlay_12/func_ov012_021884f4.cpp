@@ -24,8 +24,8 @@ enum {
 #include <globaldefs.h>
 
 struct Struct_ov012_021884f4 {
-    unsigned short unknown_0_0_ : 5;
-    unsigned short unknown_0_5_ : 11;
+    unsigned short dqLocationCount_0_0_ : 5;
+    unsigned short accoladeCount_0_5_ : 11;
 };
 
 extern "C" int func_ov012_02184384(unsigned short* arg0, int arg1);
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
         *(unsigned char*)(arg0 + Enum_ov012_021884f4_5024) = 0;
         *(int*)(arg0 + Enum_ov012_021884f4_5096) = 1;
 
-        unsigned int var1 = ((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->unknown_0_5_;
+        unsigned int var1 = ((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->accoladeCount_0_5_;
         int var2 = func_ov012_02184384(*(unsigned short**)(arg0 + Enum_ov012_021884f4_5064), var1);
         if (var2 < 0) {
             *(int*)(arg0 + Enum_ov012_021884f4_5096) = 0;
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
             *(unsigned char*)(arg0 + Enum_ov012_021884f4_4976) = 0;
             break;
         case 1: {
-            if (((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->unknown_0_5_ != 0) {
+            if (((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->accoladeCount_0_5_ != 0) {
                 *(unsigned char*)(arg0 + Enum_ov012_021884f4_4977) = 0xc;
                 *(unsigned char*)(arg0 + Enum_ov012_021884f4_4976) = 0;
             } else {

@@ -12,7 +12,7 @@ struct Struct_ov000_0215767c {
 
 struct Struct_ov000_02178d28 {
     char unknown_0_[0xe];
-    short unknown_e_;
+    short currMP_e_;
     char unknown_10_[0x20 - 0x10];
     signed char unknown_20_;
     char unknown_21_[0x44 - 0x21];
@@ -118,15 +118,15 @@ extern "C" ARM void func_ov000_02178d28(Struct_ov000_02178d28_2* arg0, Struct_ov
     int var9;
     if (HasZeroMPCost_ov000_02153a8c(var1)) {
         var9 = 0;
-    } else if (var2->unknown_4_0_ == 0x28 && arg1->unknown_e_ < 0x14) {
+    } else if (var2->unknown_4_0_ == 0x28 && arg1->currMP_e_ < 0x14) {
         var9 = 0x14;
     } else if (var2->unknown_8_0_ >= 0xff) {
-        var9 = arg1->unknown_e_;
+        var9 = arg1->currMP_e_;
     } else {
         var9 = GetSkillAdjustedMPCost_020dd290(var3, var2->unknown_8_0_);
     }
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var4, 0, var9);
-    SetMessageNumber_020465c0((MessageWindow_020465c0*)var4, 1, arg1->unknown_e_);
+    SetMessageNumber_020465c0((MessageWindow_020465c0*)var4, 1, arg1->currMP_e_);
 #if defined(jpn)
     SetMessageNumberWidth_020465f0((unsigned char*)var4, 0, 3);
     SetMessageNumberWidth_020465f0((unsigned char*)var4, 1, 3);

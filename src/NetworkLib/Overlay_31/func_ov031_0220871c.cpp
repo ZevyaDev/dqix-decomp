@@ -91,8 +91,8 @@ struct Struct_ov031_0220871c_2 {
 
 struct Struct_ov031_0220871c {
     unsigned long unknown_0_;
-    unsigned long unknown_4_;
-    unsigned long unknown_8_;
+    unsigned long month_4_;
+    unsigned long day_8_;
     int unknown_c_;
 };
 extern "C" int GetCurrentDate_020cf0fc(int);
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
     arg1 += 3;
     arg0->publicKeyAlgorithm_45c_ = -1;
     GetCurrentDate_020cf0fc((int)&var0);
-    arg0->currentDate_80c_ = ((var0.unknown_0_ + 2000) << 16) + (var0.unknown_4_ << 8) + var0.unknown_8_;
+    arg0->currentDate_80c_ = ((var0.unknown_0_ + 2000) << 16) + (var0.month_4_ << 8) + var0.day_8_;
     var1 = 0;
     arg0->unknown_6b0_[0] = 0;
     arg0->exponentLength_5a0_ = 0;

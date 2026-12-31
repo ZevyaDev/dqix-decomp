@@ -25,7 +25,7 @@ struct Struct_ov000_02167fb0 {
 #else
     char unknown1_0_[0x29c];
 #endif
-    void* unknown_29c_;
+    void* pBattle_29c_;
 };
 
 // USA: func_ov000_02167fb0
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov000_02167fb0(struct Struct_ov000_02167fb0* arg0, Game
     }
     GameState* var0 = GameState::GetInstance();
     short var1[0x10];
-    int var2 = CollectCombatantIndices_ov000_02153e40(arg0->unknown_29c_, var1, 0x10, 0);
+    int var2 = CollectCombatantIndices_ov000_02153e40(arg0->pBattle_29c_, var1, 0x10, 0);
     int var3[3];
     int* var4;
     int var5 = (arg1->obj3D_.unknown_4_ >= 0 && arg1->obj3D_.unknown_4_ <= 3) ? 1 : 0;

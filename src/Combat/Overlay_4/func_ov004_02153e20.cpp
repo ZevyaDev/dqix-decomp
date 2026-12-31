@@ -23,9 +23,9 @@ struct MenuGrid_ov004_02153e20;
 
 struct Struct_ov004_02153e20_2 {
     int unknown_0_;
-    int unknown_4_;
+    int pName_4_;
     int unknown_8_;
-    unsigned int unknown_c_;
+    unsigned int obtainedFlagNumberBits_c_;
 };
 
 struct Struct_ov004_02153e20_3 {
@@ -41,15 +41,15 @@ struct Struct_ov004_02153e20_4 {
 
 struct Struct_ov004_02153e20_5 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x13];
-    int unknown_20_;
+    int pText_20_;
 };
 
 struct Struct_ov004_02153e20_6 {
     char unknown_0_[0x104];
-    short unknown_104_;
-    short unknown_106_;
+    short page_104_;
+    short pageCount_106_;
 };
 
 class Struct_ov004_02153e20_7 {
@@ -112,19 +112,19 @@ extern "C" ARM int func_ov004_02153e20(void* arg0) {
         int var11 = var10 + 0x1a;
         Struct_ov004_02153e20_5* var12 = (Struct_ov004_02153e20_5*)FindMenuObjectById_ov023_021f6880(var0, var11);
         if (var12 && func_ov023_021f6f10(var12) == 8) {
-            var12->unknown_20_ = 0;
-            var12->unknown_c_ &= ~8;
+            var12->pText_20_ = 0;
+            var12->flags_c_ &= ~8;
             if (!var6) {
                 SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)var3, 0, (unsigned short)(var10 >> 1), (unsigned short)(var10 & 1));
-                var12->unknown_c_ |= 8;
+                var12->flags_c_ |= 8;
             } else {
                 SetMenuGridCell_ov023_021f9b30((MenuGrid_ov004_02153e20*)var3, (unsigned short)var11, (unsigned short)(var10 >> 1), (unsigned short)(var10 & 1));
                 Struct_ov004_02153e20_2* var13 = var6->unknown_4_;
                 if (var13) {
-                    int var14 = (unsigned short)((var13->unknown_c_ << 9) >> 21);
+                    int var14 = (unsigned short)((var13->obtainedFlagNumberBits_c_ << 9) >> 21);
                     if (var14 > 0) {
                         if (func_0206dfb0((int)var7, var7 + 0x8c, var14 + 0x76 + 0xc00)) {
-                            var12->unknown_20_ = var13->unknown_4_;
+                            var12->pText_20_ = var13->pName_4_;
                         }
                     }
                 }
@@ -137,8 +137,8 @@ extern "C" ARM int func_ov004_02153e20(void* arg0) {
     Struct_ov004_02153e20_6* var15 = (Struct_ov004_02153e20_6*)FindMenuObjectById_ov023_021f6880(var0, 3);
     if (!var15) return 0;
     if (func_ov023_021f6f10(var15) != 6) return 0;
-    var15->unknown_104_ = var1;
-    var15->unknown_106_ = var2;
+    var15->page_104_ = var1;
+    var15->pageCount_106_ = var2;
     RedrawMenuWindow_ov023_021f809c(var15, arg0);
     func_ov004_02153d8c(arg0);
     return 0;

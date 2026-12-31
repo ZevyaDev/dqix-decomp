@@ -84,18 +84,18 @@ struct Struct_ov008_02188d74
 {
     char unknown_0_[0x3c];
     void* pSpriteList_3c_;
-    Struct_ov006_021580b8* unknown_40_;
+    Struct_ov006_021580b8* pMetatiles_40_;
     char unknown_44_[4];
     unsigned int unknown_48_;
-    short unknown_4c_;
+    short metatileCount_4c_;
     unsigned short unknown_4e_;
     unsigned char isSubScreen_50_;
     char unknown_51_[3];
 
     void inline_ov008_02188d74(Struct_ov006_021580b8* arg0, short arg1)
     {
-        unknown_40_ = arg0;
-        unknown_4c_ = arg1;
+        pMetatiles_40_ = arg0;
+        metatileCount_4c_ = arg1;
     }
 };
 

@@ -15,7 +15,7 @@
 #endif
 
 struct Struct_ov023_021edc08_5 { unsigned int pSingularText_0_, pPluralText_4_, grammar_8_; };
-struct SkillTable_0200f3a4_8 { int unknown_0_, unknown_4_; };
+struct SkillTable_0200f3a4_8 { int unknown_0_, count_4_; };
 struct MusicManager_02109bf4_4;
 struct Struct_020d6f0c;
 struct Struct_020d6d18_2;

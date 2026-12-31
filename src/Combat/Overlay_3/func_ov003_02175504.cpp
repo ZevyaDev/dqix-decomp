@@ -29,8 +29,8 @@ extern unsigned char gEquipmentListIconMetatiles_ov003_0217fa9c[];
 
 struct Struct_ov003_02175504 {
     char unknown_0_[0xac];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 struct Struct_ov003_02175504_2 {
@@ -89,8 +89,8 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
         var2 = FindMenuLayoutWindow_02081da8(var0, 0x1e);
         if (var2 && IsTextWindowReady_0204c7cc(var2)) var10 = (Struct_ov003_02175504 *) var2;
         if (var10) {
-            int var11 = var10->unknown_ac_;
-            int var12 = var10->unknown_ae_;
+            int var11 = var10->tileX_ac_;
+            int var12 = var10->tileY_ae_;
             var11     = (short) (var11 << 3) + 3;
             var12     = (short) (var12 << 3) + 3;
 #if defined(jpn)

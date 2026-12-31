@@ -15,9 +15,9 @@ struct Struct_020bd190 {
     char unknown_0_[0x10];
     unsigned long unknown_10_;
     unsigned long unknown_14_;
-    unsigned long unknown_18_;
+    unsigned long recordListsOffset_18_;
     unsigned long unknown_1c_;
-    unsigned long unknown_20_;
+    unsigned long fileTableOffset_20_;
     unsigned long unknown_24_;
     unsigned long unknown_28_;
     unsigned long unknown_2c_;
@@ -52,7 +52,7 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
         if (arg0->pRecordLists_8c_ == NULL)
             return 0;
 
-        var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.unknown_18_, 0);
+        var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.recordListsOffset_18_, 0);
         if (!var0)
             return 0;
 
@@ -64,7 +64,7 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
         if (arg0->pFileTable_84_ == NULL)
             return 0;
 
-        var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.unknown_20_, 0);
+        var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.fileTableOffset_20_, 0);
         if (!var0)
             return 0;
 

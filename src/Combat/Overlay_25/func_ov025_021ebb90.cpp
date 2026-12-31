@@ -105,7 +105,7 @@ struct Struct_ov025_021ebb90_4 {
     struct Struct_ov009_0218aa28 scale_44_;
 };
 
-struct Struct_ov025_021ebb90_5 { unsigned char unknown_0_; unsigned char unknown_1_; };
+struct Struct_ov025_021ebb90_5 { unsigned char resultIndex_0_; unsigned char listOrder_1_; };
 
 struct Struct_02010604;
 struct Struct_0203a588_2;
@@ -506,8 +506,8 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
         int var65 = 0;
         for (int var66 = 0; var66 < 6; var66++) {
             for (int var67 = 0; var67 < var62[var66]; var67++) {
-                var9[var65].unknown_0_ = var67;
-                var9[var65].unknown_1_ = var66;
+                var9[var65].resultIndex_0_ = var67;
+                var9[var65].listOrder_1_ = var66;
                 var65++;
             }
         }
@@ -521,7 +521,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 if (!(var60 <= var70 && var70 < var61)) continue;
                 if (func_ov025_021ee438(arg0->pMessageQueue_30c_, arg0->pQueuedResult_308_) != 0 || var68 == 0) {
                     arg0->pQueuedResult_308_ = DisplayActionResult_ov025_021d8c30(var12, (void*)arg0->resultDisplays_0_[var17].pAction_0_, arg0->resultDisplays_0_[var17].unknown_4_6_,
-                                                    var9[var69].unknown_1_, arg0->resultDisplays_0_[var17].unknown_4_0_, var9[var69].unknown_0_, 0);
+                                                    var9[var69].listOrder_1_, arg0->resultDisplays_0_[var17].unknown_4_0_, var9[var69].resultIndex_0_, 0);
                     arg0->resultDisplays_0_[var17].shownResultCount_3a_++;
                     if (arg0->resultDisplays_0_[var17].flags_6_ & 0x20) {
                         SetMainBrightness(var13, 0, 0xf);

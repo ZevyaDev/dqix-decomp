@@ -18,8 +18,8 @@ struct Struct_ov027_021d9e9c_4
     unsigned long unknown_0_;
     char unknown_4_[0xc];
     char unknown_10_[4];
-    unsigned long unknown_14_;
-    void* unknown_18_;
+    unsigned long signatureLength_14_;
+    void* pHandle_18_;
     char unknown_1c_[0x14];
     Struct_ov027_021d9e9c_3 cachedRanges_30_[4];
 };
@@ -147,8 +147,8 @@ extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long 
                 {
                 }
                 VectorizedInvertedMemcpy(var11, var4->unknown_10_, var10);
-                var4->unknown_14_ = var10;
-                var4->unknown_18_ = (void*)var11;
+                var4->signatureLength_14_ = var10;
+                var4->pHandle_18_ = (void*)var11;
             }
         }
         else

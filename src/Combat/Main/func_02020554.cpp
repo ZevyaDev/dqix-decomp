@@ -47,7 +47,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->step_9c2_ = 0;
     arg0->isLoading_9c3_ = 0;
     arg0->isSubScreenFadeInPending_9c4_ = 0;
-    arg0->unknown_9c6_ = 0;
+    arg0->isSubScreenFadeInHeld_9c6_ = 0;
     arg0->unknown_a96_ = 0;
     ResetSubScreenDisplay_02020720(arg0);
 
@@ -65,7 +65,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_778_ = 0;
     arg0->isMinimapLoadPending_9c5_ = 0;
     arg0->unknown_76c_ = 0;
-    arg0->unknown_770_ = 0;
+    arg0->pBaseCharacterData_770_ = 0;
     arg0->unknown_774_ = 0;
     arg0->hasLoadedTreasureMarkers_779_ = 0;
     arg0->isTreasureMarkerShown_9ba_ = 0;
@@ -77,7 +77,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->treasureMarkerLoadStep_9b9_  = 0;
     arg0->subScreenFadeInDelay_9c8_  = 0;
     arg0->panelUpdateMask_55d_   = 0xf;
-    arg0->unknown_55e_  = 0;
+    arg0->panelRedrawMask_55e_  = 0;
     arg0->minimapSpriteLoadTaskId_9cc_ = -1;
 #if !defined(jpn)
     arg0->mapNameLoadTaskId_9f8_ = -1;

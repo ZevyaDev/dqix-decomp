@@ -9,7 +9,7 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 struct Struct_ov000_02154f30 {
     char unknown_0_[0x3c];
     unsigned int unknown_3c_0_ : 30;
-    unsigned int unknown_3f_6_ : 1;
+    unsigned int isInBackLine_3f_6_ : 1;
     unsigned int unknown_3f_7_ : 1;
 };
 
@@ -74,7 +74,7 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
         if (var12 == NULL || IsDead_02010088((struct Struct_02010088*)var12) || HasLeftBattle_ov000_02153c0c(var12)) {
             continue;
         }
-        var2.unknown_0_[var8] = (unsigned short)((struct Struct_ov000_02154f30_4*)var12)->pBaseStats_134_->unknown_3f_6_ == 0 ? 2 : 1;
+        var2.unknown_0_[var8] = (unsigned short)((struct Struct_ov000_02154f30_4*)var12)->pBaseStats_134_->isInBackLine_3f_6_ == 0 ? 2 : 1;
         if (var1->unknown_13_2_ == 1) {
             struct Struct_ov000_02154f30_2* var13 = var0->pCurrentStats_138_;
             short var14 = arg3[var9];

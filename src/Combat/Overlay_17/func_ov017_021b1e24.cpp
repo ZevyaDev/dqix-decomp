@@ -23,8 +23,8 @@ struct Struct_ov017_021b1e24_2 {
     char unknown_2c_[0x30 - 0x2c];
     int isFinished_30_;
     char unknown_34_[0x37c - 0x34];
-    int unknown_37c_;
-    int unknown_380_;
+    int pDownloadBuffer_37c_;
+    int downloadBufferSize_380_;
 };
 
 struct Struct_ov017_021b1e24_3 {
@@ -45,8 +45,8 @@ struct Struct_ov017_021b1e24_3 {
 };
 
 static inline void inline_ov017_021b1e24(Struct_ov017_021b1e24_2* arg0, int arg1, int arg2) {
-    arg0->unknown_37c_ = arg1;
-    arg0->unknown_380_ = arg2;
+    arg0->pDownloadBuffer_37c_ = arg1;
+    arg0->downloadBufferSize_380_ = arg2;
 }
 
 // USA: UpdateWirelessTask_ov017_021b1e24

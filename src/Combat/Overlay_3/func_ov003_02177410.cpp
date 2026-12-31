@@ -55,19 +55,19 @@ struct Struct_ov003_02177410_3 {
 
 struct Struct_ov003_02177410_4 {
     char unknown_0_[Enum_ov003_02177410_2204];
-    struct MenuLayout_0207fdcc_2* unknown_89c_;
+    struct MenuLayout_0207fdcc_2* pMenuLayout_89c_;
     char unknown_8a0_[Enum_ov003_02177410_4163 - Enum_ov003_02177410_2208];
-    signed char unknown_1043_;
+    signed char memberIndex_1043_;
 };
 
 // USA: func_ov003_02177410
 extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
     GameState* var0 = GameState::GetInstance();
-    struct MenuLayout_0207fdcc_2* var1 = arg0->unknown_89c_;
+    struct MenuLayout_0207fdcc_2* var1 = arg0->pMenuLayout_89c_;
     ShowMenuLayoutWindow_02080c20(var1, 0xe);
     SetMenuLayoutWindowPalette_02080c68(var1, 0xe, 0);
 
-    Struct_ov003_02177410_3* var2 = (Struct_ov003_02177410_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_1043_);
+    Struct_ov003_02177410_3* var2 = (Struct_ov003_02177410_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->memberIndex_1043_);
     if (var2 == NULL) {
         return;
     }

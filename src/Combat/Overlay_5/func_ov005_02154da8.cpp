@@ -17,9 +17,9 @@ struct Struct_ov023_021dad8c_2 {
 
 struct Struct_ov005_02154da8_2 {
     char unknown_0_[0x26c];
-    SafeAllocator unknown_26c_;
+    SafeAllocator equipItemTableAllocator_26c_;
     char unknown_280_[Enum_ov005_02154da8_6636 - 0x280];
-    Struct_ov023_021dad8c_2 unknown_19ec_;
+    Struct_ov023_021dad8c_2 equipItemTable_19ec_;
 };
 
 extern "C" void func_ov023_021dad78(Struct_ov023_021dad8c_2* arg0);
@@ -27,8 +27,8 @@ extern "C" void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAllocator
 
 // USA: func_ov005_02154da8
 extern "C" ARM void func_ov005_02154da8(Struct_ov005_02154da8_2* arg0, int arg1, int arg2) {
-    SafeAllocator* var0 = &arg0->unknown_26c_;
+    SafeAllocator* var0 = &arg0->equipItemTableAllocator_26c_;
     var0->Reset();
-    func_ov023_021dad78(&arg0->unknown_19ec_);
-    func_ov023_021dad8c(&arg0->unknown_19ec_, var0, (Struct_ov005_02154da8*)arg1, (void*)arg2);
+    func_ov023_021dad78(&arg0->equipItemTable_19ec_);
+    func_ov023_021dad8c(&arg0->equipItemTable_19ec_, var0, (Struct_ov005_02154da8*)arg1, (void*)arg2);
 }

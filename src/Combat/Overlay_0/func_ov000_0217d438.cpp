@@ -20,7 +20,7 @@ struct Struct_ov000_0217d438 {
 
 struct Struct_ov000_0217d438_2 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x4c - 0x25];
     int unknown_4c_;
 #if defined(jpn)
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
                 if (var7 == NULL) {
                     continue;
                 }
-                if (var5->unknown_24_ & 2) {
+                if (var5->flags_24_ & 2) {
                     continue;
                 }
                 if (!(var7->obj3D_.unknown_0_ & 0x1000)) {

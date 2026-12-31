@@ -2,7 +2,7 @@
 
 struct Struct_ov000_0217179c_2 {
     char unknown_0_[8];
-    struct Struct_ov000_0217179c_2* unknown_8_;
+    struct Struct_ov000_0217179c_2* pNext_8_;
 };
 struct Struct_ov000_0217179c {
     struct Struct_ov000_0217179c_2* unknown_0_;
@@ -20,14 +20,14 @@ extern "C" ARM void func_ov025_021e244c(struct Struct_ov000_0217179c* arg0, stru
     while (var0 != NULL) {
         if (var0 == arg1) {
             if (var1 != NULL) {
-                var1->unknown_8_ = var0->unknown_8_;
+                var1->pNext_8_ = var0->pNext_8_;
             } else {
-                arg0->unknown_0_ = var0->unknown_8_;
+                arg0->unknown_0_ = var0->pNext_8_;
             }
-            arg1->unknown_8_ = NULL;
+            arg1->pNext_8_ = NULL;
             return;
         }
         var1 = var0;
-        var0 = var0->unknown_8_;
+        var0 = var0->pNext_8_;
     }
 }
