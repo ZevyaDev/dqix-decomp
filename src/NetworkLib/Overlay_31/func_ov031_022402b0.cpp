@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_022402b0 { unsigned char unknown_0_[8]; void* unknown_8_; };
+struct Struct_ov031_022402b0 { unsigned char unknown_0_[8]; void* requestId_8_; };
 extern struct Struct_ov031_022402b0* data_ov031_02290fdc;
 extern "C" void func_ov031_02240210(void*);
 
@@ -9,7 +9,7 @@ extern "C" ARM void func_ov031_022402b0(void) {
 	struct Struct_ov031_022402b0* var0 = data_ov031_02290fdc;
 	if (var0 != NULL) {
 		do {
-			func_ov031_02240210(var0->unknown_8_);
+			func_ov031_02240210(var0->requestId_8_);
 			var0 = data_ov031_02290fdc;
 		} while (var0 != NULL);
 	}

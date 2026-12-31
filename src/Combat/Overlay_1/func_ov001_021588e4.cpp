@@ -5,7 +5,7 @@
 extern char data_ov001_02164d10[];
 
 struct Struct_ov001_02158828 {
-    int unknown_0_;
+    int type_0_;
     unsigned char unknown_4_[0xc];
     unsigned char unknown_10_[0xc];
     int unknown_1c_;

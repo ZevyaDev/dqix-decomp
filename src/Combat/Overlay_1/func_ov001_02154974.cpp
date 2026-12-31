@@ -28,7 +28,7 @@ struct Struct_ov001_02154974_3 {
     struct Struct_ov001_02154974* pActorEntries_d0_;
     struct Struct_ov001_02154974_2* pAnimationFiles_d4_;
     char unknown_d8_[0xf8 - 0xd8];
-    unsigned int unknown_f8_0_ : 27;
+    unsigned int scriptFlags_f8_0_ : 27;
 };
 
 struct Struct_ov001_02154974_4 {
@@ -142,16 +142,16 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
         func_ov001_0215acd4(actorEntry->actorIndex_1_);
     }
 
-    if (eventTask->unknown_f8_0_ == 0) {
+    if (eventTask->scriptFlags_f8_0_ == 0) {
         return;
     }
-    if (eventTask->unknown_f8_0_ & 1) {
+    if (eventTask->scriptFlags_f8_0_ & 1) {
         ClearFlags04(gameResources, 8);
     }
-    if (eventTask->unknown_f8_0_ & 2) {
+    if (eventTask->scriptFlags_f8_0_ & 2) {
         ClearFlags04(gameResources, 0x10);
     }
-    if (eventTask->unknown_f8_0_ & 4) {
+    if (eventTask->scriptFlags_f8_0_ & 4) {
         int i;
         for (i = 0; i < 4; i++) {
             GameObject* partyObject = gameState->GetGameObjectByIndex(i);
@@ -160,10 +160,10 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
             }
         }
     }
-    if (eventTask->unknown_f8_0_ & 8) {
+    if (eventTask->scriptFlags_f8_0_ & 8) {
         ClearFlags04(gameResources, 0x400);
     }
-    if (eventTask->unknown_f8_0_ & 0x20) {
+    if (eventTask->scriptFlags_f8_0_ & 0x20) {
         GetNPCManager_0203cf4c()->hideFlags_98_ &= ~2;
     }
 }

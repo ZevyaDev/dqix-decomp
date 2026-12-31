@@ -24,7 +24,7 @@ struct Struct_ov031_0222c01c {
 };
 
 struct Struct_ov031_02290c8c_7 {
-	unsigned char unknown_0_;
+	unsigned char cursorIndex_0_;
 	unsigned char unknown_1_;
 	unsigned short scrollY_2_;
 	Struct_ov031_0222c01c* pWork_4_;
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov031_0222c01c(void) {
 		PlayWifiSetupSoundEffect_ov031_02236878(7);
 		break;
 	case 1:
-		if (gAccessPointListPage_ov031_02290c8c.unknown_0_ == 4) {
+		if (gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ == 4) {
 			gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_54_ = 1;
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
 			func_ov031_0222cb5c();
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov031_0222c01c(void) {
 		}
 		{
 			int var1 = FastIntDivide(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
-			int var2 = gAccessPointListPage_ov031_02290c8c.unknown_0_ + var1;
+			int var2 = gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ + var1;
 			Struct_ov031_0222c01c* var3 = gAccessPointListPage_ov031_02290c8c.pWork_4_;
 			unsigned char* var4 = (unsigned char*)(var3->unknown_0_ + var2 * 0x2a);
 			if (var4[0x28] == 2) {

@@ -10,7 +10,7 @@ extern "C" void func_ov023_021e15b4(void* arg0, int arg1, int arg2, int arg3);
 
 struct Struct_ov004_0215482c {
     unsigned char unknown_0_[0x7c];
-    unsigned char unknown_7c_;
+    unsigned char sortOrder_7c_;
 };
 struct Struct_ov004_0216fa7c {
     unsigned short unknown_0_[2];
@@ -56,9 +56,9 @@ extern "C" ARM int func_ov004_0215482c(void* arg0) {
     SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
     Struct_ov004_0216fa7c var4 = gWardrobeSortLabelStringIds_ov004_0216fa7c;
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->unknown_7c_], 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->sortOrder_7c_], 0xf);
 
-    int var5 = (gWardrobeCompletion_ov004_021707c0->unknown_7c_ == 0) ? 1 : 0;
+    int var5 = (gWardrobeCompletion_ov004_021707c0->sortOrder_7c_ == 0) ? 1 : 0;
 
     Struct_ov004_0215482c_2* var6 = (Struct_ov004_0215482c_2*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
     if (var6) {

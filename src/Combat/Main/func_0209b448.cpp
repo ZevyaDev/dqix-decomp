@@ -52,7 +52,7 @@ struct Struct_0209b448 {
 #else
     unsigned char unknown1_0_[0x60];
 #endif
-    struct FieldEncounterGroupList_02073ec4_2 unknown_60_;
+    struct FieldEncounterGroupList_02073ec4_2 fieldEncounterGroups_60_;
 };
 
 struct Struct_0209b448_2 {
@@ -162,7 +162,7 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
         }
     }
 
-    var15 = FindFieldEncounterGroup_0209bd94(&arg3->unknown_60_, arg1);
+    var15 = FindFieldEncounterGroup_0209bd94(&arg3->fieldEncounterGroups_60_, arg1);
     if (var15 != NULL) {
         var4 = var15->maxMonsterCount_5_2_;
     } else {

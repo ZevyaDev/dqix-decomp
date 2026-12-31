@@ -10,7 +10,7 @@ struct Struct_ov031_0224e540 {
     int unknown_4_;
     int unknown_8_;
     char unknown_c_[0x24 - 0xc];
-    int unknown_24_;
+    int sendResultCode_24_;
 };
 
 extern struct Struct_ov031_0224e540 gIsWirelessSendInitialized_ov031_0224e540;
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_0220ef5c(void) {
         return;
     }
     gIsWirelessSendInitialized_ov031_0224e540.unknown_0_ = 1;
-    gIsWirelessSendInitialized_ov031_0224e540.unknown_24_ = 0;
+    gIsWirelessSendInitialized_ov031_0224e540.sendResultCode_24_ = 0;
     gIsWirelessSendInitialized_ov031_0224e540.unknown_8_ = 0;
     gIsWirelessSendInitialized_ov031_0224e540.unknown_4_ = 0;
     ZeroInitializeMutex((Mutex*)&gWirelessSendMutex_ov031_0224e54c);

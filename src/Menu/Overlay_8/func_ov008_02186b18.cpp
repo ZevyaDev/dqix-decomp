@@ -27,7 +27,7 @@ struct Struct_ov008_02186b18 {
     unsigned char unknown_b11_[7];
     unsigned int flags_b18_;
     unsigned char unknown_b1c_[0xb29 - 0xb1c];
-    unsigned char unknown_b29_;
+    unsigned char firstVisibleIndex_b29_;
 };
 
 extern char gSoundEffectManager_02108760[];
@@ -48,22 +48,22 @@ extern "C" {
             int var2 = (var1 << 4) + 8;
             int var3 = var2 + 16;
             if (arg2 > var2 && arg2 < var3 && arg1 > 16 && arg1 < R(136, 152))
-                return var1 + arg0->unknown_b29_;
+                return var1 + arg0->firstVisibleIndex_b29_;
         }
 
         if ((arg0->flags_b18_ & 0x10) && arg0->state_b10_ != 12 && arg1 >= 70 && arg1 < 82) {
-            int var4 = arg0->unknown_b29_;
+            int var4 = arg0->firstVisibleIndex_b29_;
             if (var4 != 0 && arg2 >= 0 && arg2 < 8) {
-                arg0->unknown_b29_ = var4 - 1;
-                int var5 = arg0->unknown_b29_ + 5;
+                arg0->firstVisibleIndex_b29_ = var4 - 1;
+                int var5 = arg0->firstVisibleIndex_b29_ + 5;
                 if (GetMenuCursorIndex_0205bb84(arg0->unknown_750_) > var5)
                     SetMenuCursorIndex_0205bb04(arg0->unknown_750_, var5);
                 return -1;
             }
             if ((unsigned int)var4 < 2 && arg2 >= 104 && arg2 < 112) {
                 if (var4 + 6 < arg0->entryCount_74c_)
-                    ++arg0->unknown_b29_;
-                int var6 = arg0->unknown_b29_;
+                    ++arg0->firstVisibleIndex_b29_;
+                int var6 = arg0->firstVisibleIndex_b29_;
                 if (GetMenuCursorIndex_0205bb84(arg0->unknown_750_) < var6)
                     SetMenuCursorIndex_0205bb04(arg0->unknown_750_, var6);
                 return -1;

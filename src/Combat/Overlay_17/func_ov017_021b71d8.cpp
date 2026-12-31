@@ -25,7 +25,7 @@ struct Struct_ov017_021b71d8_3 {
     unsigned char unknown_0_[0x8];
     SafeAllocator unknown_8_;
     unsigned char unknown_1c_[0x1c - 0x8 - sizeof(SafeAllocator)];
-    unsigned short unknown1_1c_;
+    unsigned short zoneId_1c_;
     unsigned char unknown_1e_[0x6b0 - 0x1e];
     Struct_ov017_021b71d8* pBattle_6b0_;
     unsigned char unknown_6b4_[0x6c0 - 0x6b4];
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov017_021b71d8(Struct_ov017_021b71d8_3* arg0) {
     func_02012de4(&gMainHeap_02114e20);
     ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021b71d8_128988);
     arg0->unknown_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021b71d8_128988), Enum_ov017_021b71d8_128988);
-    arg0->unknown1_1c_ = var0->unknown_0_;
+    arg0->zoneId_1c_ = var0->unknown_0_;
     arg0->pBattle_6b0_ = (Struct_ov017_021b71d8*)arg0->unknown_8_.Allocate(sizeof(Struct_ov017_021b71d8));
     func_ov000_0215ce80(arg0->pBattle_6b0_);
     for (int var1 = 0; var1 < arg0->unknown_6c3_; var1++) {

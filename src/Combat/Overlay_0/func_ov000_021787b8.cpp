@@ -14,16 +14,16 @@ struct Struct_ov000_02178074_4 {
 };
 struct Struct_ov000_021787b8_2 {
     char unknown_0_[0xa0];
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     unsigned char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
     char unknown_b2_[0xa];
 };
 struct Struct_ov000_021787b8_3 {
@@ -71,22 +71,22 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
     ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
     Struct_ov000_021787b8_2* var4 = &arg0->windowManager_188_;
 #if defined(jpn)
-    var4->unknown_a0_ = 1;
+    var4->nextWidth_a0_ = 1;
 #else
-    var4->unknown_a0_ = 0x10;
+    var4->nextWidth_a0_ = 0x10;
 #endif
-    var4->unknown_a2_ = 1;
-    var4->unknown_a4_ = (var0 >> 3) + 0xe;
+    var4->nextHeight_a2_ = 1;
+    var4->nextX_a4_ = (var0 >> 3) + 0xe;
 #if defined(jpn)
-    var4->unknown_a6_ = (var1 >> 3) + 1;
+    var4->nextY_a6_ = (var1 >> 3) + 1;
 #else
-    var4->unknown_a6_ = var1 >> 3;
+    var4->nextY_a6_ = var1 >> 3;
 #endif
-    var4->unknown_a8_ = 0xc;
-    var4->unknown_aa_ = 6;
-    var4->unknown_ac_ = 0xa;
-    var4->unknown_ae_ = 0x10;
-    var4->unknown_b1_ = 0xe;
+    var4->nextTextX_a8_ = 0xc;
+    var4->nextTextY_aa_ = 6;
+    var4->nextCharacterAdvance_ac_ = 0xa;
+    var4->nextLineHeight_ae_ = 0x10;
+    var4->nextWindowId_b1_ = 0xe;
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->unknown_244_, 1, var2, 0);
     arg0->unknown_244_.unknown_4_ = 1;
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_244_, var2);

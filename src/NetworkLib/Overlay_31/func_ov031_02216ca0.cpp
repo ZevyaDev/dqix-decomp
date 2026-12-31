@@ -6,7 +6,7 @@ struct Struct_ov031_02216ca0 {
     char unknown_0_[0x1020];
     int unknown_1020_;
     char unknown_1024_[0xb14];
-    ProcessorContext unknown_1b38_;
+    ProcessorContext context_1b38_;
 };
 struct Struct_ov031_02216ca0_2 {
     char unknown_0_[0x1004];
@@ -29,8 +29,8 @@ extern "C" int func_ov031_02216b90(int);
 extern "C" ARM void func_ov031_02216ca0() {
     int var0 = 0;
     while (true) {
-        if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->unknown_1b38_.uniqueID != 0)
-            AwaitContextCompletion(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->unknown_1b38_);
+        if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->context_1b38_.uniqueID != 0)
+            AwaitContextCompletion(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->context_1b38_);
         int var1;
         if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->unknown_1020_ != 8) {
             gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;

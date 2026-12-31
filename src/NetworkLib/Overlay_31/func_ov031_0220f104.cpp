@@ -9,7 +9,7 @@ struct Struct_ov031_0220f104 {
     char unknown_2264_[7];
     unsigned char unknown_226b_;
 };
-struct Struct_ov031_0224e540_4 { char unknown_0_[0x24]; int unknown_24_; };
+struct Struct_ov031_0224e540_4 { char unknown_0_[0x24]; int sendResultCode_24_; };
 extern "C" Struct_ov031_0220f104* GetAccessPointConnection_ov031_0220d60c();
 extern "C" int func_020d5bfc(int, void*, void*, unsigned int);
 extern Mutex gWirelessSendMutex_ov031_0224e54c;
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov031_0220f104(void* arg0, void* arg1, unsigned int arg2
         break;
     }
     BlockCurrentContext(&gWirelessSendWaitList_ov031_0224e544);
-    switch (gIsWirelessSendInitialized_ov031_0224e540.unknown_24_) {
+    switch (gIsWirelessSendInitialized_ov031_0224e540.sendResultCode_24_) {
     case 0:
         break;
     case 1:

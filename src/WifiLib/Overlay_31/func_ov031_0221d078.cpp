@@ -30,7 +30,7 @@ struct Struct_ov031_0224e6e0 {
 struct Struct_ov031_0221d078_2 {
     unsigned short unknown_0_;
     char unknown_2_[0x114];
-    unsigned char unknown_116_;
+    unsigned char resultCode_116_;
 };
 
 extern Struct_ov031_0224e6e0 gAOSSSession_ov031_0224e6e0;
@@ -95,7 +95,7 @@ extern "C" THUMB int func_ov031_0221d078(Struct_ov031_0221d078_2* arg0) {
         }
         Memcpy_ov031_0221e51c(var0->unknown_133_, var4->unknown_8_, GetStringLength_ov031_0221e650(var4->unknown_8_));
     }
-    arg0->unknown_116_ = 0;
+    arg0->resultCode_116_ = 0;
     return 0;
 fail:
     Memset_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));

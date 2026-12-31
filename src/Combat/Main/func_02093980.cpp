@@ -9,7 +9,7 @@ struct Notice_02093980 {
 #endif
     short noticeId_30_;
     signed char memberIndex_32_;
-    unsigned char unknown_33_;
+    unsigned char isSoundPlayed_33_;
 };
 
 #include "std_library_functions.h"
@@ -20,5 +20,5 @@ extern "C" ARM void ResetNotice_02093980(char* noticeBytes) {
     memset(notice->unknown_0_, 0, sizeof(notice->unknown_0_));
     notice->noticeId_30_ = -1;
     notice->memberIndex_32_ = -1;
-    notice->unknown_33_ = 0;
+    notice->isSoundPlayed_33_ = 0;
 }

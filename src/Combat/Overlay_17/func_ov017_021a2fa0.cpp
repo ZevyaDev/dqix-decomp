@@ -25,7 +25,7 @@ struct Struct_ov017_021a2fa0_2 {
 
 struct Struct_ov017_021a2fa0_3 {
     char unknown_0_[0xf7d];
-    unsigned char unknown_f7d_;
+    unsigned char npcCompanionKind_f7d_;
 };
 
 extern "C" Struct_ov017_021a2fa0_2* GetZone3D_02012fe4(void);
@@ -84,8 +84,8 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4432)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4564)));
 
     Struct_ov017_021a2fa0_3* party = (Struct_ov017_021a2fa0_3*)GetParty_02010828(gameState);
-    if (party->unknown_f7d_ != 0) {
-        QueueNPCCompanionLoad_ov017_021913d0(gameResources, party->unknown_f7d_);
+    if (party->npcCompanionKind_f7d_ != 0) {
+        QueueNPCCompanionLoad_ov017_021913d0(gameResources, party->npcCompanionKind_f7d_);
     } else {
         func_ov017_021ce494();
     }

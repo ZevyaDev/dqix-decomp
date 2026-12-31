@@ -12,7 +12,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct BattleRequest_ov017_021b7104 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char protagonistObjectIndex_1_;
     unsigned short monsterIndex_2_;
     unsigned short battleId_4_;
     unsigned char unknown_6_[2];
@@ -53,7 +53,7 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = GetGameResources();
 
-    battleManager->unknown_22_ = request->unknown_1_;
+    battleManager->unknown_22_ = request->protagonistObjectIndex_1_;
     battleManager->battleId_24_ = request->battleId_4_;
     battleManager->monsterIndex_26_ = request->monsterIndex_2_;
     battleManager->unknown_20_ = request->unknown_0_;

@@ -84,11 +84,11 @@ struct Struct_ov011_021869b8_3 {
 };
 
 struct Struct_ov011_021869b8_4 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x20 - 4];
     Struct_ov011_021869b8_3 unknown_20_;
 
-    Struct_ov011_021869b8_4() : unknown_0_(&data_ov024_021ff17c) {}
+    Struct_ov011_021869b8_4() : pVtable_0_(&data_ov024_021ff17c) {}
 };
 
 // USA: AddCurrentMenuItemInfoPanel_ov011_021869b8

@@ -4,7 +4,7 @@
 #include "NitroSDK/Graphics.h"
 #include "NitroSDK/LoadToVRAM.h"
 struct Struct_ov031_02229124 { unsigned char unknown_0_[16][0x20]; };
-struct Struct_ov031_02290c5c_2 { void* unknown_0_; Struct_ov031_02229124* unknown_4_; int unknown_8_; };
+struct Struct_ov031_02290c5c_2 { void* unknown_0_; Struct_ov031_02229124* pLoadedFile_4_; int unknown_8_; };
 typedef void (*Type_01ff8b48_7)(const void*, unsigned int, unsigned int);
 extern "C" void LoadFileToVRAM_ov031_022234d8(const char*, Type_01ff8b48_7);
 extern "C" int GetLocalizedPath_ov031_02223478(const char*);
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_02229124() {
     unsigned int var6[5];
     LoadFileToVRAM_ov031_022234d8(gOptionsMainBGCharacterDataFileName_ov031_0224b8f4, LoadToMainBG2CharacterData);
     LoadFileToVRAM_ov031_022234d8(gOptionsMainBGScreenDataFileName_ov031_0224b90c, LoadToMainBG2ScreenData);
-    gOptionsPage_ov031_02290c5c.unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.unknown_0_), 0, 4);
+    gOptionsPage_ov031_02290c5c.pLoadedFile_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.unknown_0_), 0, 4);
     var3 = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var4.unknown_0_), 0, 4);
     UnpackWifiCredentials_ov031_0221ae00(var6);
     unsigned int var7 = var6[1];

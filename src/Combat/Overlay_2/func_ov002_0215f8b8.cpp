@@ -25,8 +25,8 @@ extern "C" int func_020420e8(int arg0, int arg1);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 struct Struct_ov002_0216ca70 {
-    short unknown_0_;
-    short unknown_2_;
+    short positionColumnX_0_;
+    short colorColumnX_2_;
 };
 extern "C" struct Struct_ov002_0216ca70 gTacticsColumnXPositions_ov002_0216ca70[];
 extern "C" signed char gTacticsColumnEntryXOffsets_ov002_0216ca10[];
@@ -80,9 +80,9 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
         AppendMenuEntry_02041b70(
             buffer, entryIndex,
             (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(tacticStringId)));
-        AppendXPositionTag_02041a28(buffer, columnLayout->unknown_0_);
+        AppendXPositionTag_02041a28(buffer, columnLayout->positionColumnX_0_);
         AppendMenuEntry_02041b70(buffer, positionEntryIndex, positionEntryText);
-        AppendXPositionTag_02041a28(buffer, columnLayout->unknown_2_);
+        AppendXPositionTag_02041a28(buffer, columnLayout->colorColumnX_2_);
         AppendMenuEntry_02041b70(buffer, colorEntryIndex, colorEntryText);
         AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));
         entryIndex++;

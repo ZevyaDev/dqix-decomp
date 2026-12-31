@@ -29,7 +29,7 @@ struct TextWindow_0205d304_4 {
     char unknown_8_[0x98];
     unsigned int characterDataOffset_a0_;
     int characterDataSize_a4_;
-    struct Struct_0205d304_3 unknown_a8_[4];
+    struct Struct_0205d304_3 layout_a8_[4];
     char unknown_b8_[0xa];
     short palette_c2_;
     unsigned char id_c4_;
@@ -75,10 +75,10 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
     if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, windowManager->nextWindowId_b1_) != 0) return;
 
     textWindow = &windowManager->pTextWindows_9c_[windowManager->textWindowCount_b4_];
-    textWindow->unknown_a8_[0].inline_0205d304(windowManager->nextLayout_a0_[0].unknown_0_, windowManager->nextLayout_a0_[0].unknown_2_);
-    textWindow->unknown_a8_[1].inline_0205d304(windowManager->nextLayout_a0_[1].unknown_0_, windowManager->nextLayout_a0_[1].unknown_2_);
-    textWindow->unknown_a8_[2].inline_0205d304(windowManager->nextLayout_a0_[2].unknown_0_, windowManager->nextLayout_a0_[2].unknown_2_);
-    textWindow->unknown_a8_[3].inline_0205d304(windowManager->nextLayout_a0_[3].unknown_0_, windowManager->nextLayout_a0_[3].unknown_2_);
+    textWindow->layout_a8_[0].inline_0205d304(windowManager->nextLayout_a0_[0].unknown_0_, windowManager->nextLayout_a0_[0].unknown_2_);
+    textWindow->layout_a8_[1].inline_0205d304(windowManager->nextLayout_a0_[1].unknown_0_, windowManager->nextLayout_a0_[1].unknown_2_);
+    textWindow->layout_a8_[2].inline_0205d304(windowManager->nextLayout_a0_[2].unknown_0_, windowManager->nextLayout_a0_[2].unknown_2_);
+    textWindow->layout_a8_[3].inline_0205d304(windowManager->nextLayout_a0_[3].unknown_0_, windowManager->nextLayout_a0_[3].unknown_2_);
     if (hasPageArrows) {
         textWindow->flags_c5_ |= 8;
     } else {

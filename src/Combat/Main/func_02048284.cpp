@@ -4,12 +4,12 @@ struct Struct_02048284_3 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short currMP_6_;
 };
 
 struct Struct_02048284_2 {
     char unknown_0_[0x32];
-    unsigned short unknown_32_;
+    unsigned short maxMP_32_;
 };
 
 struct Struct_02048284 {
@@ -22,14 +22,14 @@ struct Struct_02048284 {
 extern "C" ARM int RestoreMP_02048284(struct Struct_02048284* member, int amount) {
     struct Struct_02048284_3* status = member->pStatus_130_;
     struct Struct_02048284_2* baseStats = member->pBaseStats_134_;
-    int missingMP = baseStats->unknown_32_ - status->unknown_6_;
+    int missingMP = baseStats->maxMP_32_ - status->currMP_6_;
     if (missingMP <= 0) {
         return 0;
     }
     if (missingMP <= amount) {
-        status->unknown_6_ = baseStats->unknown_32_;
+        status->currMP_6_ = baseStats->maxMP_32_;
         return missingMP;
     }
-    status->unknown_6_ = status->unknown_6_ + amount;
+    status->currMP_6_ = status->currMP_6_ + amount;
     return amount;
 }

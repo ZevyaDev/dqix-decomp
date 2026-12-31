@@ -35,8 +35,8 @@ struct Struct_ov004_02153e20_3 {
 
 struct Struct_ov004_02153e20_4 {
     char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
 struct Struct_ov004_02153e20_5 {
@@ -89,8 +89,8 @@ extern "C" ARM int func_ov004_02153e20(void* arg0) {
     Struct_ov004_02153e20_4* var3 = (Struct_ov004_02153e20_4*)FindMenuObjectById_ov023_021f6880(var0, 0x2c);
     if (!var3) return 0;
     if (func_ov023_021f6f10(var3) != 7) return 0;
-    var1 = var3->unknown_5c_;
-    var2 = var3->unknown_5e_;
+    var1 = var3->page_5c_;
+    var2 = var3->pageCount_5e_;
     Struct_ov004_02153e20_7* var4 = (Struct_ov004_02153e20_7*)FindMenuObjectById_ov023_021f6880(var0, 0x39);
     if (!var4) return 0;
     if (func_ov023_021f6f10(var4) != 0x12) return 0;

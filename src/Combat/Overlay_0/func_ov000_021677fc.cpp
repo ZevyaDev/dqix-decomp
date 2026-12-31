@@ -30,7 +30,7 @@ struct Struct_ov000_021677fc_3 {
 
 struct Struct_ov000_021677fc_4 {
     char unknown_0_[0x81b0];
-    struct Struct_ov000_021677fc_3 unknown_81b0_;
+    struct Struct_ov000_021677fc_3 encounter_81b0_;
     char unknown_81f8_[0x8de0 - 0x81b0 - sizeof(struct Struct_ov000_021677fc_3)];
     int enemyLineup_8de0_[8];
 };
@@ -69,7 +69,7 @@ extern "C" ARM void ArrangeEnemyLineup_ov000_021677fc(Struct_ov000_021677fc* bat
 #else
     camera = battleScene->unknown_18_ + 0xc00;
 #endif
-    groups = &battle->unknown_81b0_;
+    groups = &battle->encounter_81b0_;
     for (i = 0; i < groups->unknown_0_[0].enemyGroupCount_1_4_; i++) {
         group = &groups->unknown_0_[i];
         for (int j = 0; j < group->enemyCount_e_0_; j++) {

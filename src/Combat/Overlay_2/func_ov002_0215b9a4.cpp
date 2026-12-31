@@ -23,7 +23,7 @@ public:
 typedef void (Struct_ov002_0215b9a4::*Type_ov002_0215b9a4)(void *buf, int flag);
 
 struct Struct_ov002_0216cae8 {
-    int unknown_0_;
+    int windowId_0_;
     int unknown_4_;
 };
 
@@ -97,9 +97,9 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
     if (menu->isLinkedRedrawPending_1bcc_ == 0) {
         return;
     }
-    for (int i = 0; gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].unknown_0_ >= 0; i++) {
-        if (menu->activeWindowId_1bb8_ == gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].unknown_0_) {
-            int linkedWindowId = gLinkedRedrawWindowIds_ov002_0216caec[i].unknown_0_;
+    for (int i = 0; gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].windowId_0_ >= 0; i++) {
+        if (menu->activeWindowId_1bb8_ == gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].windowId_0_) {
+            int linkedWindowId = gLinkedRedrawWindowIds_ov002_0216caec[i].windowId_0_;
             memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);
             if (data_ov002_0216cfac[linkedWindowId] == 0) {
                 break;

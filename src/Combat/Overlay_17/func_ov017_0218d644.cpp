@@ -19,15 +19,15 @@ extern char data_ov017_021d739f;
 
 struct Struct_ov017_0218d644 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_0_:1, unknown_11_1_:1, unknown_11_2_:1, unknown_11_3_:1, unknown_11_4_:1, unknown_11_5_:1, unknown_11_6_:1, unknown_11_7_:1;
-    short unknown_12_;
-    short unknown_14_, unknown_16_, unknown_18_, unknown_1a_;
-    short unknown_1c_;
-    int unknown_20_, unknown_24_, unknown_28_;
-    int unknown_2c_[3];
-    int unknown_38_, unknown_3c_, unknown_40_;
-    int unknown_44_, unknown_48_, unknown_4c_;
+    short startDelay_12_;
+    short unknown_14_, unknown_16_, unknown_18_, soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
+    int unknown_20_, unknown_24_, velocityZ_28_;
+    int position_2c_[3];
+    int unknown_38_, unknown_3c_, rotationZ_40_;
+    int unknown_44_, unknown_48_, scaleZ_4c_;
 };
 
 // USA: func_ov017_0218d644
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov017_0218d644(GameResources* arg0, void* arg1, int arg
 
     struct Struct_ov017_0218d644 var1;
     var1.unknown_0_[0] = 0;
-    var1.unknown_10_ = 1;
+    var1.animationFlags_10_ = 1;
     var1.unknown_11_0_ = 0;
     var1.unknown_11_1_ = 0;
     var1.unknown_11_2_ = 1;
@@ -48,30 +48,30 @@ extern "C" ARM void func_ov017_0218d644(GameResources* arg0, void* arg1, int arg
     var1.unknown_14_ = -1;
     var1.unknown_16_ = -1;
     var1.unknown_18_ = -1;
-    var1.unknown_1a_ = -1;
-    var1.unknown_1c_ = -0x1000;
+    var1.soundEffectIndex_1a_ = -1;
+    var1.soundEffectTime_1c_ = -0x1000;
     var1.unknown_20_ = 0;
     var1.unknown_24_ = 0;
-    var1.unknown_28_ = 0;
-    var1.unknown_2c_[0] = 0;
-    var1.unknown_2c_[1] = 0;
-    var1.unknown_2c_[2] = 0;
+    var1.velocityZ_28_ = 0;
+    var1.position_2c_[0] = 0;
+    var1.position_2c_[1] = 0;
+    var1.position_2c_[2] = 0;
     var1.unknown_38_ = 0;
     var1.unknown_3c_ = 0;
-    var1.unknown_40_ = 0;
+    var1.rotationZ_40_ = 0;
     var1.unknown_44_ = 0x1000;
     var1.unknown_48_ = 0x1000;
-    var1.unknown_4c_ = 0x1000;
+    var1.scaleZ_4c_ = 0x1000;
     var1.unknown_11_2_ = 0;
-    var1.unknown_12_ = (short)arg2;
+    var1.startDelay_12_ = (short)arg2;
     strcpy(var1.unknown_0_, &data_ov017_021d739f);
 
     var1.unknown_44_ = 0x10a;
     var1.unknown_48_ = 0x10a;
-    var1.unknown_4c_ = 0x10a;
+    var1.scaleZ_4c_ = 0x10a;
 
     int* var2 = (int*)arg1;
-    func_ov017_0218cbcc(var1.unknown_2c_, var2[0], var2[1], var2[2]);
+    func_ov017_0218cbcc(var1.position_2c_, var2[0], var2[1], var2[2]);
     PlayLoadedEffect_020dbfa4(var0, (int)&var1);
     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x5f, 0);
 }

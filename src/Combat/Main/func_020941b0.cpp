@@ -8,7 +8,7 @@ struct Struct_02093b90_2 {
 #else
     char unknown1_0_[0x340];
 #endif
-    int unknown_340_;
+    int loadTaskId_340_;
     #if defined(jpn)
     char unknown_104_[0x138 - 0x104];
 #else
@@ -23,9 +23,9 @@ struct Struct_02093b90_2 {
 // USA: func_020941b0
 extern "C" ARM void func_020941b0(struct Struct_02093b90_2* arg0) {
     int var0 = (int)BackgroundLoader::GetInstance();
-    if (arg0->unknown_340_ >= 0) {
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_340_));
-        arg0->unknown_340_ = -1;
+    if (arg0->loadTaskId_340_ >= 0) {
+        ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_340_));
+        arg0->loadTaskId_340_ = -1;
     }
     arg0->unknown_3c8_ &= ~0x7f;
     arg0->unknown_3cd_0_ = 0;

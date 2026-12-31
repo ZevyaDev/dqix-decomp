@@ -12,7 +12,7 @@ struct Notice_02093980 {
 #endif
     short noticeId_30_;
     signed char memberIndex_32_;
-    unsigned char unknown_33_;
+    unsigned char isSoundPlayed_33_;
 };
 
 struct Struct_02093428_5 {

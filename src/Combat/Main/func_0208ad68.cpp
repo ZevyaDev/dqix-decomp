@@ -19,7 +19,7 @@ struct Struct_020482e0_2 {
 };
 struct Struct_020482e0 {
     char unknown_0_[0x130];
-    struct Struct_020482e0_2* unknown_130_;
+    struct Struct_020482e0_2* pStatus_130_;
 };
 extern "C" int ReduceHP_020482e0(struct Struct_020482e0* member, int amount, int canKill);
 
@@ -37,9 +37,9 @@ extern "C" ARM void func_0208ad68(void* arg0, int arg1) {
     int* var2 = *(int**)(var1 + Enum_0208ad68_1744);
     struct Struct_020482e0* var3 = (struct Struct_020482e0*)var0->GetPartyMemberByIndex(arg1);
     unsigned char var4 = ((unsigned char*)arg0)[5];
-    unsigned short var5 = var3->unknown_130_->currHP_4_;
+    unsigned short var5 = var3->pStatus_130_->currHP_4_;
     ReduceHP_020482e0(var3, var4, 0);
-    unsigned short var6 = var3->unknown_130_->currHP_4_;
+    unsigned short var6 = var3->pStatus_130_->currHP_4_;
     if (var5 != var6) {
         SetPanelShownOnStatsChange_02026f08((unsigned char*)var2, arg1, 1);
         MarkPartyMemberStatsChanged_02026f20((int)var2, arg1);

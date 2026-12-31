@@ -30,9 +30,9 @@ struct Struct_ov031_0221d450 {
 
 struct Struct_ov031_0221d3b0_2 {
     unsigned char unknown_0_[12];
-    Struct_ov031_0221d3b0 unknown_c_;
+    Struct_ov031_0221d3b0 payload_c_;
     Struct_ov031_0221d450 unknown_24_;
-    Struct_ov031_0221d3b0* inline_ov031_0221c5ac_2() { return &unknown_c_; }
+    Struct_ov031_0221d3b0* inline_ov031_0221c5ac_2() { return &payload_c_; }
 };
 
 struct Struct_ov031_0221d3b0_3 {

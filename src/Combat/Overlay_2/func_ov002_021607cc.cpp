@@ -5,10 +5,10 @@
 struct Struct_0201099c_3;
 
 struct Struct_ov002_0216caa4 {
-    int unknown_0_[8];
+    int yPositions_0_[8];
 };
 struct Struct_ov002_0216ca88 {
-    int unknown_0_[7];
+    int slots_0_[7];
 };
 
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -48,7 +48,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     char entryText[0x40];
     int i;
     for (i = 0; i < 7; i++) {
-        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[i] + 0x1b40);
+        signed char trick = *(signed char *) (menu + slotOffsets.slots_0_[i] + 0x1b40);
         int stringId;
         if (trick < 0) {
             stringId = 0x119d;
@@ -57,7 +57,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             stringId += 0x119d;
         }
         __clear(entryText, 0x40);
-        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+        AppendPositionTag_02041a90(buffer, 0x2b, rowY.yPositions_0_[i]);
         if (stringId != 0x119d) {
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString((short) stringId)));
@@ -70,7 +70,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     }
     AppendEntryOutlineTag_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
-    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+    AppendPositionTag_02041a90(buffer, 0x2b, rowY.yPositions_0_[i]);
     AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x11fa)));
 }
 #else
@@ -92,7 +92,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     char entryText[0x40];
     int i;
     for (i = 0; i < 7; i++) {
-        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[i] + 0x1c7c);
+        signed char trick = *(signed char *) (menu + slotOffsets.slots_0_[i] + 0x1c7c);
         int stringId;
         if (trick < 0) {
             stringId = 0x119d;
@@ -101,7 +101,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             stringId += 0x119d;
         }
         __clear(entryText, 0x40);
-        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+        AppendPositionTag_02041a90(buffer, 0x2b, rowY.yPositions_0_[i]);
         if (stringId != 0x119d) {
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) stringId)));
@@ -114,7 +114,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     }
     AppendEntryOutlineTag_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
-    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+    AppendPositionTag_02041a90(buffer, 0x2b, rowY.yPositions_0_[i]);
     AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
 }
 #endif

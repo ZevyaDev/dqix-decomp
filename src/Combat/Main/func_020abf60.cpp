@@ -35,7 +35,7 @@ struct Struct_020abf60 {
 
 struct Struct_020abe84_2 {
     unsigned char unknown_0_[Enum_020abf60_30192];
-    unsigned int unknown_75f0_[308];
+    unsigned int monsterListEntries_75f0_[308];
 };
 
 extern short gStoryBossMonsterIds_020e90d4[21];
@@ -52,7 +52,7 @@ extern "C" ARM int func_020abf60(void* arg0) {
         return 0;
     }
     SetFlag_0206df6c(var0, var0->unknown_8c_, 0x1143, 1);
-    unsigned int* var1 = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->unknown_75f0_;
+    unsigned int* var1 = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->monsterListEntries_75f0_;
     short* var2 = gStoryBossMonsterIds_020e90d4;
     int var3;
     for (var3 = 0; var3 < 0x15; var3++) {

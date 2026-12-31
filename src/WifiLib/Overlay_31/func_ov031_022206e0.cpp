@@ -9,8 +9,8 @@ struct Struct_ov031_0224fac0 {
     int unknown_44_;
 };
 struct Struct_ov031_0224f9f0 {
-    int unknown_0_;
-    int unknown_4_;
+    int receivedSecurityType_0_;
+    int keyNumber_4_;
     unsigned char unknown_8_[0x28];
     int unknown_30_;
     int unknown_34_;
@@ -51,7 +51,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                 var1 = 1;
                 break;
             case 0x202:
-                data_ov031_0224f9f0.unknown_0_ = SWAP16(*(unsigned short*)var6);
+                data_ov031_0224f9f0.receivedSecurityType_0_ = SWAP16(*(unsigned short*)var6);
                 break;
             case 0x203: {
                 int var7 = 0;
@@ -76,7 +76,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                 break;
             }
             case 0x205:
-                data_ov031_0224f9f0.unknown_4_ = SWAP16(*(unsigned short*)var6);
+                data_ov031_0224f9f0.keyNumber_4_ = SWAP16(*(unsigned short*)var6);
                 break;
             case 0x206:
             case 0x207:

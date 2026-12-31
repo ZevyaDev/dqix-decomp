@@ -2,8 +2,8 @@
 #include "std_library_functions.h"
 
 struct Struct_ov031_0224f9f0_2 {
-    int unknown_0_;
-    int unknown_4_;
+    int receivedSecurityType_0_;
+    int keyNumber_4_;
 };
 struct Struct_ov031_0224f7f0 {
     char unknown_0_[0xc];
@@ -54,16 +54,16 @@ extern "C" void func_ov031_022208b4(Struct_ov031_0224f804* arg0, const char* arg
 extern "C" THUMB int func_ov031_02220968() {
     int var0 = 1;
     strcpy(gSimpleStartResult_ov031_0224f7dc, data_ov031_0224f9c4);
-    switch (data_ov031_0224f9f0.unknown_0_) {
+    switch (data_ov031_0224f9f0.receivedSecurityType_0_) {
     case 0:
         data_ov031_0224f7f0.unknown_c_ = 0;
         break;
     case 1: {
-        if (data_ov031_0224f9f0.unknown_4_ == 0) {
+        if (data_ov031_0224f9f0.keyNumber_4_ == 0) {
             var0 = -7;
             break;
         }
-        data_ov031_0224f7f0.unknown_10_ = data_ov031_0224f9f0.unknown_4_;
+        data_ov031_0224f7f0.unknown_10_ = data_ov031_0224f9f0.keyNumber_4_;
         Struct_ov031_02220968_4 var1;
         const Struct_ov031_02220968_4* var2;
         const char (*var3)[0x28] = data_ov031_0224fa28;
