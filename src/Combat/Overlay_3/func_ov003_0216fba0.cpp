@@ -5,10 +5,10 @@ extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char
 
 struct Struct_ov003_0216fba0 {
     char unknown_0_[1];
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char state_1_;
+    unsigned char step_2_;
     char unknown_3_[0x3b - 3];
-    unsigned char unknown_3b_;
+    unsigned char blendAlpha_3b_;
     char unknown_3c_[0x48 - 0x3c];
 };
 
@@ -23,15 +23,15 @@ extern "C" ARM void func_ov003_0216fba0(Struct_ov003_0216fba0* arg0) {
     var0[2] = (var0[2] & ~3) | 1;
     var0[3] = (var0[3] & ~3) | 2;
 
-    unsigned char var2 = arg0->unknown_3b_;
+    unsigned char var2 = arg0->blendAlpha_3b_;
     ColorEffect_ConfigureAlphaBlend(var1, 0x18, 1, var2, 0x10 - var2);
 
     volatile unsigned int* var3 = (volatile unsigned int*)0x4000000;
     *var3 = (*var3 & ~0x1f00) | 0xf00;
 
-    arg0->unknown_3b_ -= 4;
-    if (arg0->unknown_3b_ == 0) {
-        arg0->unknown_1_ = 7;
-        arg0->unknown_2_ = 0;
+    arg0->blendAlpha_3b_ -= 4;
+    if (arg0->blendAlpha_3b_ == 0) {
+        arg0->state_1_ = 7;
+        arg0->step_2_ = 0;
     }
 }

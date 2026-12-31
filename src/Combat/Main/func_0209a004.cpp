@@ -13,8 +13,8 @@ struct Struct_0209a004 {
 };
 
 struct Struct_0209a004_2 {
-    struct Struct_0209a004 unknown_0_;
-    struct Struct_02099fe8* unknown_4_;
+    struct Struct_0209a004 header_0_;
+    struct Struct_02099fe8* pEntries_4_;
 };
 
 extern "C" int func_02099fe8(struct Struct_02099fe8*);
@@ -24,11 +24,11 @@ extern "C" ARM struct Struct_02099fe8* func_0209a004(void* arg0, int arg1) {
     struct Struct_0209a004_2* var0 = (struct Struct_0209a004_2*)arg0;
     struct Struct_02099fe8* var1;
     int var2, var3, var4, var5;
-    struct Struct_02099fe8* var6 = var0->unknown_4_;
+    struct Struct_02099fe8* var6 = var0->pEntries_4_;
     if (var6 == NULL || (void*)func_02099fe8 == NULL) {
         var1 = NULL;
     } else {
-        var5 = var0->unknown_0_.unknown_0_0_;
+        var5 = var0->header_0_.unknown_0_0_;
         if (var5 == 0) {
             var1 = NULL;
         } else {

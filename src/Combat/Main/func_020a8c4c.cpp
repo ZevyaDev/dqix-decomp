@@ -11,7 +11,7 @@ struct Struct_020a8c4c {
     char unknown_0_[4];
     unsigned char unknown_4_;
     char unknown_5_[7];
-    int unknown_c_;
+    int launchSpeed_c_;
 };
 
 // USA: func_020a8c4c
@@ -34,6 +34,6 @@ extern "C" ARM void func_020a8c4c(struct Struct_020a8c4c* arg0, unsigned char ar
         return;
     }
     arg0->unknown_4_ |= (1 << arg1);
-    *(short*)((char*)var3 + 0xac) = -arg0->unknown_c_;
+    *(short*)((char*)var3 + 0xac) = -arg0->launchSpeed_c_;
     *(unsigned char*)((char*)var3 + 0xc1) |= 8;
 }

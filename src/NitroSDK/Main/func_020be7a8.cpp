@@ -4,7 +4,7 @@ extern "C" void* func_020bd4b8(int arg0);
 extern "C" int GetLoadedSoundFile_020bd8ac(unsigned int fileId);
 
 struct Struct_020be7a8 { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_020be7a8_2 { char unknown_0_[0x1c]; unsigned int unknown_1c_; struct Struct_020be7a8 unknown_20_[1]; };
+struct Struct_020be7a8_2 { char unknown_0_[0x1c]; unsigned int entryCount_1c_; struct Struct_020be7a8 entries_20_[1]; };
 extern "C" struct Struct_020be7a8 *func_020c01ac(struct Struct_020be7a8_2 *arg0, int arg1);
 
 extern "C" int func_020be924(void *arg0, unsigned char arg1, unsigned short arg2, unsigned char arg3,

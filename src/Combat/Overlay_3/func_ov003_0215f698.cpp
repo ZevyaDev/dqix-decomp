@@ -27,9 +27,9 @@ struct FoundHost_0202bad4 {
 struct LocalWireless_0202bad4_2;
 
 struct Struct_ov003_0215f698_2 {
-    unsigned char unknown_0_0_ : 1;
-    unsigned char unknown_0_1_ : 6;
-    unsigned char unknown_0_7_ : 1;
+    unsigned char isFound_0_0_ : 1;
+    unsigned char memberCount_0_1_ : 6;
+    unsigned char isListed_0_7_ : 1;
     char unknown_1_[0x30];
     unsigned char unknown_31_[6];
 };
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698_2* arg0, sh
 
     struct Struct_ov003_0215f698_2* var11 = arg0;
     for (short var12 = 0; var12 < 10; var12++) {
-        var11->unknown_0_0_ = 0;
+        var11->isFound_0_0_ = 0;
         var11++;
     }
 
@@ -107,13 +107,13 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698_2* arg0, sh
             if (var14->unknown_43_ == 0 && memcmp(var11->unknown_31_, var14->unknown_4_, 6) == 0 && !var14->unknown_65_3_ && var14->unknown_65_4_ &&
                 var14->unknown_65_5_) {
                 char var17[0x30];
-                var11->unknown_0_7_ = 1;
-                var11->unknown_0_0_ = 1;
+                var11->isListed_0_7_ = 1;
+                var11->isFound_0_0_ = 1;
                 __clear(var17, 0x30);
                 func_02042764(var14->unknown_50_, var17, 1);
                 sprintf(var11->unknown_1_, var17);
                 memcpy(var11->unknown_31_, var14->unknown_4_, 6);
-                var11->unknown_0_1_ = var14->unknown_63_;
+                var11->memberCount_0_1_ = var14->unknown_63_;
                 var15 = 1;
                 break;
             }
@@ -122,13 +122,13 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698_2* arg0, sh
             var14->unknown_63_ > 0) {
             char var18[0x30];
             struct Struct_ov003_0215f698_2* var19 = &arg0[*arg1];
-            var19->unknown_0_7_ = 1;
-            var19->unknown_0_0_ = 1;
+            var19->isListed_0_7_ = 1;
+            var19->isFound_0_0_ = 1;
             __clear(var18, 0x30);
             func_02042764(var14->unknown_50_, var18, 1);
             sprintf(var19->unknown_1_, var18);
             memcpy(var19->unknown_31_, var14->unknown_4_, 6);
-            var19->unknown_0_1_ = var14->unknown_63_;
+            var19->memberCount_0_1_ = var14->unknown_63_;
             (*arg1)++;
         }
     }

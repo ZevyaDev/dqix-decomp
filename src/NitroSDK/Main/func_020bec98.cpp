@@ -3,7 +3,7 @@
 struct Struct_020bec98_2
 {
     char unknown_0_[0xc4];
-    unsigned short unknown_c4_;
+    unsigned short sampleRate_c4_;
     char unknown_c6_[0x9a];
     unsigned int unknown_160_;
 };
@@ -25,6 +25,6 @@ extern "C" ARM unsigned int func_020bec98(void* arg0)
     var1 = var0->unknown_0_;
     var2 = var1->unknown_160_;
     var2 *= 1000;
-    var2 /= (unsigned int)var1->unknown_c4_;
+    var2 /= (unsigned int)var1->sampleRate_c4_;
     return (unsigned int)var2;
 }

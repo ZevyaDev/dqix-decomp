@@ -11,7 +11,7 @@ struct Struct_ov000_0216aed0 {
     unsigned char unknown_b_;
     int maxHeight_c_;
     int minHeight_10_;
-    Vector3fix unknown_14_;
+    Vector3fix offsetOrPosition_14_;
     unsigned char unknown_20_;
 };
 struct Struct_ov000_02184264_4 {
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov000_0216aed0(Script::Parameter* arg0, int arg1)
         arg0->ToVec3fix(&var2);
     }
     var0->referenceSelectorOrAxis_a_ = var3;
-    var0->unknown_14_ = var2;
+    var0->offsetOrPosition_14_ = var2;
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;
 }

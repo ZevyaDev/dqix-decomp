@@ -3,7 +3,7 @@
 struct Struct_0208e7a4_2 {
     unsigned int unknown_0_;              // 0x0
     char unknown_4_[0x6c - 4];               // 0x4..0x6b
-    struct Struct_0208e7a4_2* unknown_6c_;        // 0x6c
+    struct Struct_0208e7a4_2* pNext_6c_;        // 0x6c
 };
 
 struct Struct_0208e7a4 {
@@ -18,7 +18,7 @@ extern "C" ARM struct Struct_0208e7a4_2* func_0208e7a4(struct Struct_0208e7a4* a
         if (arg1 == ((var0->unknown_0_ << 9) >> 25)) {
             return var0;
         }
-        var0 = var0->unknown_6c_;
+        var0 = var0->pNext_6c_;
     }
     return NULL;
 }

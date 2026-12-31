@@ -14,7 +14,7 @@ extern "C" int MoveMenuCursorToSelection_ov023_021f98e0(void*, void*);
 
 extern char* gTreasureMapScreen_ov004_02171010;
 
-struct Struct_ov004_02165910 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; char unknown_60_[0x61 - 0x5e - 2]; unsigned char unknown_61_; };
+struct Struct_ov004_02165910 { char unknown_0_[0x5c]; short unknown_5c_; short pageCount_5e_; char unknown_60_[0x61 - 0x5e - 2]; unsigned char unknown_61_; };
 
 #if defined(jpn)
 enum { Enum_ov004_02165910_6144 = 0x1900 };
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov004_02165910(void* arg0) {
                 short var3 = *(short*)((char*)gTreasureMapScreen_ov004_02171010 + Enum_ov004_02165910_6144 + 0xf8);
                 short var4 = *(short*)((char*)gTreasureMapScreen_ov004_02171010 + Enum_ov004_02165910_6144 + 0xf6);
                 var2->unknown_5c_ = var4;
-                var2->unknown_5e_ = var3;
+                var2->pageCount_5e_ = var3;
                 SetMenuGridCursorRow_ov023_021f9ba8(var2, (unsigned short)var0);
                 RefreshTreasureMapList_ov004_02164084(arg0);
                 SetMenuGridCursorRow_ov023_021f9ba8(var2, (unsigned short)var0);

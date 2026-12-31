@@ -12,7 +12,7 @@ struct Struct_ov000_02175be4 {
     char unknown_28_[6]; signed char targetMemberIndex_2e_;
 };
 struct Struct_ov000_02175be4_2 {
-    unsigned short unknown_0_[4]; signed char unknown_8_[4],unknown_c_[4];
+    unsigned short savedActionIds_0_[4]; signed char unknown_8_[4],unknown_c_[4];
     char unknown_10_[0xb]; signed char unknown_1b_; char unknown_1c_[8]; unsigned short unknown_24_;
 };
 struct Struct_ov000_02175be4_3 { unsigned short unknown_0_; unsigned char unknown_2_[4],unknown_6_,unknown_7_; };
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
         for (unsigned char var25=0;var25<4;var25++) {
             Struct_ov000_02175be4* var26=FindPartyMemberPanel_ov000_02161318(arg0,var25);
             if (var26) {
-                var26->actionId_26_=arg0->unknown_0_[var25];
+                var26->actionId_26_=arg0->savedActionIds_0_[var25];
                 var26->enemyTargetSlot_1d_=arg0->unknown_8_[var25];
                 var26->targetMemberIndex_2e_=arg0->unknown_c_[var25];
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var26);

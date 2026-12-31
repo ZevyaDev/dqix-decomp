@@ -5,11 +5,11 @@ extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 struct Struct_ov000_02180a64_3 {
     char unknown_0_[0x10];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0x1c - 0x19];
-    signed char unknown_1c_;
+    signed char commandType_1c_;
     char unknown_1d_[0x4c - 0x1d];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -58,11 +58,11 @@ extern "C" ARM void func_ov000_02180a64(Struct_ov000_02180a64_2* arg0) {
     var1 = 0;
     for (var3 = 0; var3 < 4; var3++) {
         var2 = &arg0->panels_958_[arg0->unknown_6c_[var3]];
-        if (var2->unknown_4c_ < 0) continue;
+        if (var2->memberIndex_4c_ < 0) continue;
         if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var2)) continue;
         var0++;
-        if (var2->unknown_10_[var2->unknown_18_] < 100) continue;
-        if (var2->unknown_1c_ == 6) var1++;
+        if (var2->unknown_10_[var2->windowStackTop_18_] < 100) continue;
+        if (var2->commandType_1c_ == 6) var1++;
     }
     if (var0 != var1) return;
     arg0->unknown_920_ = 0x100;

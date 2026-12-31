@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020b0d80 { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_020b0d80 { unsigned short characterCode_0_; unsigned short glyphIndex_2_; };
 
 // USA: func_020b0d80
 extern "C" ARM unsigned short func_020b0d80(void* arg0, unsigned short arg1) {
@@ -26,9 +26,9 @@ extern "C" ARM unsigned short func_020b0d80(void* arg0, unsigned short arg1) {
         if (var7 <= var8) {
             do {
                 Struct_020b0d80* var9 = var7 + (var8 - var7) / 2;
-                if (var9->unknown_0_ < arg1) var7 = var9 + 1;
-                else if (arg1 < var9->unknown_0_) var8 = var9 - 1;
-                else { var0 = var9->unknown_2_; break; }
+                if (var9->characterCode_0_ < arg1) var7 = var9 + 1;
+                else if (arg1 < var9->characterCode_0_) var8 = var9 - 1;
+                else { var0 = var9->glyphIndex_2_; break; }
             } while (var7 <= var8);
         }
         break;

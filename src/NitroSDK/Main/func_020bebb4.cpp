@@ -6,13 +6,13 @@ extern "C" int func_020beed8(void* arg0, void* arg1, unsigned char arg2, unsigne
 
 struct Struct_020bebb4 {
     char unknown_0_[5];
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char priority_5_;
+    unsigned char playerIndex_6_;
 };
 
 // USA: func_020bebb4
 extern "C" ARM int func_020bebb4(void* arg0, int arg1, int arg2) {
     struct Struct_020bebb4* var0 = (struct Struct_020bebb4*)func_020bd5e4((int)(arg1));
     if (var0 == NULL) return 0;
-    return func_020beed8(arg0, var0, var0->unknown_6_, var0->unknown_5_, arg1, arg2, 0, 0, 0, 0);
+    return func_020beed8(arg0, var0, var0->playerIndex_6_, var0->priority_5_, arg1, arg2, 0, 0, 0, 0);
 }

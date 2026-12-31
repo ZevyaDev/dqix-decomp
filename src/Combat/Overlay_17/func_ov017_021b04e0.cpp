@@ -17,7 +17,7 @@ enum { Enum_ov017_021b04e0_2384 = 0x950 };
 
 struct Struct_ov017_021b04e0 {
     char unknown_0_[0xa];
-    unsigned char unknown_a_;
+    unsigned char step_a_;
     char unknown_b_[0x21 - 0xb];
     unsigned char unknown_21_;
     unsigned char unknown_22_;
@@ -46,7 +46,7 @@ extern "C" ARM unsigned char func_ov017_021b04e0(struct Struct_ov017_021b04e0* a
         arg0->unknown_22_ = var3 + 1;
         GameObject* var5 = GetPartyMemberBaseByIndex_0200ff1c(var0, var4);
         if (var5 == NULL) {
-            return arg0->unknown_a_;
+            return arg0->step_a_;
         }
         int var6 = func_02053c6c((unsigned char*)var5);
         int var7 = *(int*)((char*)var6 + Enum_ov017_021b04e0_2384) & 0xff;
@@ -60,5 +60,5 @@ extern "C" ARM unsigned char func_ov017_021b04e0(struct Struct_ov017_021b04e0* a
             arg0->unknown_21_ = 0;
         }
     }
-    return arg0->unknown_a_;
+    return arg0->step_a_;
 }

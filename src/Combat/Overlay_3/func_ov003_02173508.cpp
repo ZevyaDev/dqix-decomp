@@ -22,25 +22,25 @@ extern "C" void SaveSubBGControl_02074b64(struct BGControlSave_02074b64* save);
 
 struct Struct_ov003_02173508 {
     char unknown_0_[Enum_ov003_02173508_237];
-    unsigned char unknown_ed_;
+    unsigned char subScreenState_ed_;
     unsigned char unknown_ee_;
-    unsigned char unknown_ef_;
+    unsigned char subScreenStep_ef_;
     char unknown_f0_[Enum_ov003_02173508_268 - Enum_ov003_02173508_240];
     char unknown_10c_[1];
     char unknown_10d_[Enum_ov003_02173508_292 - Enum_ov003_02173508_269];
-    int unknown_124_;
+    int savedSubScreenLayers_124_;
 };
 
 // USA: func_ov003_02173508
 extern "C" ARM void func_ov003_02173508(Struct_ov003_02173508* arg0) {
     (int)GetGameResources();
-    if (arg0->unknown_ef_ != 0) return;
+    if (arg0->subScreenStep_ef_ != 0) return;
 
     SuspendMapDisplay_020dc2bc();
     SaveSubBGControl_02074b64((struct BGControlSave_02074b64*)((char*)arg0 + Enum_ov003_02173508_268));
 
     volatile unsigned int* var0 = (volatile unsigned int*)0x4001000;
-    arg0->unknown_124_ = (*var0 & 0x1f00) >> 8;
+    arg0->savedSubScreenLayers_124_ = (*var0 & 0x1f00) >> 8;
     *var0 = (*var0 & ~0x1f00) | 0x1300;
 
     volatile unsigned short* var1 = (volatile unsigned short*)((char*)var0 + 0x8);
@@ -52,6 +52,6 @@ extern "C" ARM void func_ov003_02173508(Struct_ov003_02173508* arg0) {
     var1[0] = (var1[0] & 0x43) | 0xe00;
     var1[1] = (var1[1] & 0x43) | 0xf00;
 
-    arg0->unknown_ed_ = 1;
-    arg0->unknown_ef_ = 0;
+    arg0->subScreenState_ed_ = 1;
+    arg0->subScreenStep_ef_ = 0;
 }

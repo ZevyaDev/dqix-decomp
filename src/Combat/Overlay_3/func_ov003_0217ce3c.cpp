@@ -30,7 +30,7 @@ struct Struct_ov003_0217ce3c_3 {
     char unknown_a_[Enum_ov003_0217ce3c_20 - 0xa];
     int unknown_14_;
     char unknown_18_[Enum_ov003_0217ce3c_144 - Enum_ov003_0217ce3c_24];
-    void* unknown_90_;
+    void* pWindowManager_90_;
 };
 
 // USA: func_ov003_0217ce3c
@@ -40,8 +40,8 @@ extern "C" ARM int func_ov003_0217ce3c(struct Struct_ov003_0217ce3c_3* arg0) {
     if (arg0->unknown_8_ & 1) return 1;
 
     unsigned int var1 = var0->GetTickCount();
-    if (arg0->unknown_90_ != 0) {
-        arg0->unknown_14_ = UpdateTextWindowManager_0205d0e0(arg0->unknown_90_, var1);
+    if (arg0->pWindowManager_90_ != 0) {
+        arg0->unknown_14_ = UpdateTextWindowManager_0205d0e0(arg0->pWindowManager_90_, var1);
     }
 
     struct Struct_ov003_0217fbc8 var2;
