@@ -5,7 +5,7 @@ extern "C" int func_020d2eb0(struct Struct_020be53c* arg0);
 extern "C" void* func_020d2eec(void* arg0, int arg1);
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
+extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
 extern "C" int func_020bd7c4(int arg0, void* arg1, int arg2, int arg3);
 void CleanCacheRange(const void* addr, unsigned int size);
 struct Struct_020be4f4;

@@ -29,7 +29,7 @@ struct Struct_ov024_021dbd84_2 {
     void* pBattle_10_;
     int successCount_14_;
     char unknown_18_[0x75 - 0x18];
-    unsigned char isEffectApplied_75_;
+    unsigned char unknown_75_;
 };
 struct Struct_ov024_021dbd84_3 { unsigned int id_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
 struct Struct_ov024_021dbd84_4 {
@@ -63,7 +63,7 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
         arg0->successCount_14_++;
         if (var5) AddTensionLostResult_ov024_021e8cfc(arg0, var0, 0, 0);
     } else {
-        arg0->isEffectApplied_75_ = 0;
+        arg0->unknown_75_ = 0;
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;

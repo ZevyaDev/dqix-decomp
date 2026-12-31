@@ -10,7 +10,7 @@ extern "C" int func_020b1d70(struct Struct_020b1d70* arg0, struct Struct_020b1d7
 typedef Type_020b0a1c (*Type_020b23a8)(const void** ppChar);
 
 struct Struct_020b1020 {
-    void* pFontData_0_;
+    void* unknown_0_;
     Type_020b23a8 pReadCharacter_4_;
 };
 

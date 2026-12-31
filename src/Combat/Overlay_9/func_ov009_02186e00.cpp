@@ -154,7 +154,7 @@ extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(Struct_ov009_02186e00_2* cursor, int index);
-extern "C" void SelectKeyboardKey_ov003_0215f4e4(Struct_ov003_0215f4e4* keyboard, int arg1);
+extern "C" void SelectKeyboardKey_ov003_0215f4e4(Struct_ov003_0215f4e4* keyboard, int keyAction);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 
 extern char data_ov009_0218ad26[];

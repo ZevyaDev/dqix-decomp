@@ -18,7 +18,7 @@ struct Struct_ov024_021db994_2 {
     void* pBattle_10_;
     int successCount_14_;
     char unknown_18_[0x75 - 0x18];
-    unsigned char isEffectApplied_75_;
+    unsigned char unknown_75_;
 };
 struct Struct_ov024_021db994_3 { char unknown_0_[0x30]; short stages_30_; };
 
@@ -39,7 +39,7 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
     if (var4 < 0) var3 = 1;
     if (arg6 != 0) {
         if (!func_02087954((struct Struct_02087954*)var0->currentStats_, (unsigned char)var3)) {
-            arg0->isEffectApplied_75_ = 0;
+            arg0->unknown_75_ = 0;
         } else {
             var2 = ChangeAgilityBuff_020879a8((struct Struct_02087954*)var0->currentStats_, (signed char)var4);
             UpdateCombatantAgility((int)arg0->pBattle_10_, arg2);
@@ -47,7 +47,7 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
             arg0->successCount_14_++;
         }
     } else {
-        arg0->isEffectApplied_75_ = 0;
+        arg0->unknown_75_ = 0;
     }
     void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var5) return 0;

@@ -6,7 +6,7 @@ struct Struct_020bbf84_2;
 int NitroVM_ReadSync(NitroVM* vm, void* dst, int capacity);
 int NitroVM_Seek(NitroVM* vm, int position, int whence);
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* AllocateSoundHeapMemory_020bda58(Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
+extern "C" void* AllocateSoundHeapMemory_020bda58(Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
 extern "C" void func_020bd8f0(void*, void*, void*);
 extern "C" void func_020bd8fc(void*, void*, void*);
 extern "C" void func_020bd908(void*, void*, void*);

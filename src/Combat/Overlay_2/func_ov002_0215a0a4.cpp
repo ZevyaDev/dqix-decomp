@@ -60,7 +60,7 @@ struct Struct_ov002_0215a0a4 {
     unsigned char unknown_1c31_;
     unsigned char unknown_1c32_[Enum_ov002_0215a0a4_9352 - Enum_ov002_0215a0a4_7200 - 0x12];
     short pendingMessageId_2488_;
-    unsigned char hasPendingMessage_248a_;
+    unsigned char unknown_248a_;
 };
 struct Struct_ov002_0215a0a4_2 {
     unsigned char unknown_0_;
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
     SetMessageString_02046574(var8, 1, var9->unknown_0_);
     if (arg0->actionId_1c26_ == 0x1e || arg0->actionId_1c26_ == 0x1f || arg0->actionId_1c26_ == 0x20 ||
         arg0->actionId_1c26_ == 0x21 || arg0->actionId_1c26_ == 0x23 || arg0->actionId_1c26_ == 0x26 || arg0->actionId_1c26_ == 0x27) {
-        arg0->hasPendingMessage_248a_ = 1;
+        arg0->unknown_248a_ = 1;
         arg0->messageId_1c28_ = 0x232d;
         arg0->secondMessageId_1c2a_ = -1;
         GameObject* var11 = var7->GetPartyMemberByIndex(arg0->targetIndex_1c21_);
@@ -233,5 +233,5 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
     arg0->unknown_1c31_ = 1;
     memcpy(arg0->unknown_1000_.unknown_bd4_, arg0->unknown_1000_.unknown_bd0_, Enum_ov002_0215a0a4_2400);
     arg0->pendingMessageId_2488_ = -1;
-    arg0->hasPendingMessage_248a_ = 0;
+    arg0->unknown_248a_ = 0;
 }

@@ -53,8 +53,8 @@ extern "C" ARM void FillEquipMenuEquippedItemSlots_ov005_02155544(Struct_ov005_0
     GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, equipMenu->memberIndex_4fc_);
     short* equippedItems = GetEquippedItems_02052e14((PartyMember_02052e14*)member);
     for (int i = 0; i < 8; i++) {
-        Struct_ov005_02153ba4* itemSlot = &equipMenuUI->itemSlots_2d90_[i];
-        itemSlot->itemId_0_ = equippedItems[data_ov005_0215cbd4[i]];
-        itemSlot->unknown_2_ = 1;
+        Struct_ov005_02153ba4* cell = &equipMenuUI->itemSlots_2d90_[i];
+        cell->itemId_0_ = equippedItems[data_ov005_0215cbd4[i]];
+        cell->unknown_2_ = 1;
     }
 }

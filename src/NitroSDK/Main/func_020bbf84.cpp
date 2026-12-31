@@ -3,7 +3,7 @@
 
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
+extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
 
 extern "C" void* CreateSoundHeap_020bd914(void* memory, unsigned int size);
 

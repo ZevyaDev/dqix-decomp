@@ -3,7 +3,7 @@
 struct Struct_ov031_0222905c { unsigned int unknown_0_; unsigned short unknown_4_; };
 struct Struct_ov031_02290c5c {
     unsigned char cursorIndex_0_;
-    unsigned char isOptionChosen_1_;
+    unsigned char unknown_1_;
     unsigned char unknown_2_[6];
     Struct_ov031_0222905c* unknown_8_;
 };
@@ -25,7 +25,7 @@ extern unsigned short data_ov031_02248e18[];
 
 // USA: func_ov031_0222905c
 extern "C" ARM void func_ov031_0222905c(void) {
-    gOptionsPage_ov031_02290c5c.isOptionChosen_1_ = 0;
+    gOptionsPage_ov031_02290c5c.unknown_1_ = 0;
     func_ov031_02229124();
     ShowPageTitle_ov031_02223998(0x10);
     LoadSubBG1Screen_ov031_022373b4(3);

@@ -10,8 +10,8 @@ struct Struct_ov011_02186548 {
     char unknown_c_[4];
     int pFileName_10_;
     char unknown_14_[0xc];
-    int fontSetId_20_;
-    int nextFontSetId_24_;
+    int unknown_20_;
+    int unknown_24_;
     unsigned char unknown_28_;
     unsigned char unknown_29_;
 };

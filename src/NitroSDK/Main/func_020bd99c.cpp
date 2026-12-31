@@ -14,7 +14,7 @@ typedef void (*Type_020bd99c)(void*, int, int, int);
 // USA: ClearSoundHeap_020bd99c
 extern "C" ARM int ClearSoundHeap_020bd99c(struct Struct_020bd99c* heap) {
     SignedAllocatorList* allocationList;
-    int var1 = 0;
+    int hasCalledCallback = 0;
     allocationList = (SignedAllocatorList*)heap->allocationLists_4_.ElementBefore(NULL);
     if (allocationList != NULL) {
         do {
@@ -24,7 +24,7 @@ extern "C" ARM int ClearSoundHeap_020bd99c(struct Struct_020bd99c* heap) {
                     Type_020bd99c callback = *(Type_020bd99c*)((char*)allocation + 0xc);
                     if (callback != NULL) {
                         callback((char*)allocation + 0x20, *(int*)((char*)allocation + 8), *(int*)((char*)allocation + 0x10), *(int*)((char*)allocation + 0x14));
-                        var1 = 1;
+                        hasCalledCallback = 1;
                     }
                     allocation = allocationList->ElementBefore(allocation);
                 } while (allocation != NULL);
@@ -34,7 +34,7 @@ extern "C" ARM int ClearSoundHeap_020bd99c(struct Struct_020bd99c* heap) {
         } while (allocationList != NULL);
     }
     heap->pAllocator_0_->Free(3);
-    if (var1) {
+    if (hasCalledCallback) {
         func_020bdc60();
     }
     return AddSoundHeapAllocationList_020bdc24(heap);

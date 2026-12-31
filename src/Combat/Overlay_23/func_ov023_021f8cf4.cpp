@@ -30,7 +30,7 @@ struct Struct_ov023_021f8cf4 {
     unsigned short pageCount_5e_;
     unsigned char unknown_60_;
     unsigned char unknown_61_;
-    unsigned char isXConfirm_62_;
+    unsigned char unknown_62_;
 };
 
 // USA: func_ov023_021f8cf4
@@ -89,6 +89,6 @@ extern "C" ARM int func_ov023_021f8cf4(struct Struct_ov023_021f8cf4* arg0, void*
     arg0->pageCount_5e_ = 1;
     arg0->unknown_60_ = 1;
     arg0->unknown_61_ = 1;
-    arg0->isXConfirm_62_ = 0;
+    arg0->unknown_62_ = 0;
     return 1;
 }

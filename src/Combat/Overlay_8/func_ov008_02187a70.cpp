@@ -33,7 +33,7 @@ struct Struct_ov008_02187a70 {
     char unknown_1e0_[0x1e1 - 0x1e0];
     unsigned char nextWindowId_1e1_;
     char unknown_1e2_[0x1e5 - 0x1e2];
-    unsigned char isNextWindowTransparent_1e5_;
+    unsigned char unknown_1e5_;
     unsigned char unknown_1e6_;
     unsigned char fontSize_1e7_;
 };
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov008_02187a70(Struct_ov008_02187a70* arg0, int arg1) {
     arg0->nextLineHeight_1de_ = 0xf;
     arg0->fontSize_1e7_ = 0xa;
     arg0->nextWindowId_1e1_ = 3;
-    arg0->isNextWindowTransparent_1e5_ = 1;
+    arg0->unknown_1e5_ = 1;
     arg0->unknown_1e6_ = 1;
     memset(arg0->pTextBuffer_b8_, 0, R(0x800,0x960));
     AppendBattleRecordsCounts_ov008_02187b20(arg0, arg0->pTextBuffer_b8_, arg1);

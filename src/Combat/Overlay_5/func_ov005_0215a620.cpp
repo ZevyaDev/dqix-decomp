@@ -71,8 +71,8 @@ struct Struct_ov005_0215a620
     Type_02020cb8_2& inline_ov005_0215a620() { return unknown_3dd4_; }
 };
 
-// USA: UpdateEquipMenuCategoryBG_ov005_0215a620
-extern "C" ARM void UpdateEquipMenuCategoryBG_ov005_0215a620(Struct_ov005_0215a620* equipMenuUI) {
+// USA: UpdateEquipMenuSortOrderBG_ov005_0215a620
+extern "C" ARM void UpdateEquipMenuSortOrderBG_ov005_0215a620(Struct_ov005_0215a620* equipMenuUI) {
     if ((equipMenuUI->flags_3dcc_ & 0x800) == 0) return;
 
     unsigned char mode = equipMenuUI->mode_3db8_;
@@ -80,12 +80,12 @@ extern "C" ARM void UpdateEquipMenuCategoryBG_ov005_0215a620(Struct_ov005_0215a6
         ((BGLayer*)(&equipMenuUI->unknown_244_.bgLayers_c40_[0]))->BlitSpriteByIndex(0, Enum_ov005_0215a620_22, 22, Enum_ov005_0215a620_22, 22, Enum_ov005_0215a620_10, 2, 0xffff);
     } else {
         unsigned char categoryIndex = equipMenuUI->categoryIndex_3dbc_;
-        unsigned char* categorySpriteKinds = equipMenuUI->inline_ov005_0215a620();
-        unsigned char spriteKind = categorySpriteKinds[categoryIndex];
+        unsigned char* sortOrders = equipMenuUI->inline_ov005_0215a620();
+        unsigned char sortOrder = sortOrders[categoryIndex];
         unsigned int spriteIndex = 5;
-        if (spriteKind == 1) spriteIndex = 4;
-        else if (spriteKind == 2) spriteIndex = 2;
-        else if (spriteKind == 3) spriteIndex = 3;
+        if (sortOrder == 1) spriteIndex = 4;
+        else if (sortOrder == 2) spriteIndex = 2;
+        else if (sortOrder == 3) spriteIndex = 3;
         ((BGLayer*)(&equipMenuUI->unknown_244_.bgLayers_c40_[0]))->BlitSpriteByIndex(spriteIndex, 0, 0, Enum_ov005_0215a620_22, 22, Enum_ov005_0215a620_10, 2, 0xffff);
     }
     ((BGLayer*)((BGLayer_02020cb8_2*)&equipMenuUI->unknown_244_.bgLayers_c40_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));

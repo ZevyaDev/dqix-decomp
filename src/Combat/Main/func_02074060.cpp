@@ -18,6 +18,6 @@ extern "C" ARM int RunScriptedBattleCommand_02074060(Script::Parameter* params, 
     }
     gScriptedBattle_02108dd8->battleMusicIndex_e_ = (short)params->ToInt();
     gScriptedBattle_02108dd8->unknown_10_ = (short)(params + 1)->ToInt();
-    gScriptedBattle_02108dd8->unknown_12_ = 0;
+    gScriptedBattle_02108dd8->returnZoneId_12_ = 0;
     return 1;
 }

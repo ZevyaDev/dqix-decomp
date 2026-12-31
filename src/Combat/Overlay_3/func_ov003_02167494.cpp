@@ -24,8 +24,8 @@ struct Struct_ov003_02167494 {
     unsigned char loadState_74_;
 };
 
-// USA: UpdatePattyMemberInfoPanel_ov003_02167494
-extern "C" ARM void UpdatePattyMemberInfoPanel_ov003_02167494(struct Struct_ov003_02167494* memberInfoPanel, int ticks) {
+// USA: UpdateMemberInfoPanel_ov003_02167494
+extern "C" ARM void UpdateMemberInfoPanel_ov003_02167494(struct Struct_ov003_02167494* memberInfoPanel, int ticks) {
     if (memberInfoPanel->loadState_74_ == 0 || memberInfoPanel->pMenuLayout_10_ == 0) return;
 
     if (ticks == 0) ticks = 1;

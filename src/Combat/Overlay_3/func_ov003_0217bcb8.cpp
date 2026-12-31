@@ -19,10 +19,10 @@ struct Struct_ov003_02173c40 {
     int enemyAppearanceBGLoadTaskId_134_;
     int scriptBGLoadTaskId_138_;
     int enemyAppearanceScriptLoadTaskId_13c_;
-    unsigned char unknown_140_;
-    unsigned char unknown_141_;
-    unsigned char unknown_142_;
-    unsigned char unknown_143_;
+    unsigned char state_140_;
+    unsigned char step_141_;
+    unsigned char waitTimer_142_;
+    unsigned char isFinished_143_;
     unsigned char unknown_144_[0x160 - 0x144];
     int pScrollingBackground_160_;
 };
@@ -43,10 +43,10 @@ extern "C" ARM void ResetLegacyBossMapGift_ov003_0217bcb8(Struct_ov003_02173c40*
     legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_ = noTaskId;
     legacyBossMapGift->scriptBGLoadTaskId_138_ = noTaskId;
     legacyBossMapGift->enemyAppearanceScriptLoadTaskId_13c_ = noTaskId;
-    legacyBossMapGift->unknown_140_ = 0;
-    legacyBossMapGift->unknown_141_ = 0;
-    legacyBossMapGift->unknown_143_ = 0;
-    legacyBossMapGift->unknown_142_ = 0;
+    legacyBossMapGift->state_140_ = 0;
+    legacyBossMapGift->step_141_ = 0;
+    legacyBossMapGift->isFinished_143_ = 0;
+    legacyBossMapGift->waitTimer_142_ = 0;
     legacyBossMapGift->pScrollingBackground_160_ = 0;
     *(short*)((char*)legacyBossMapGift + 0x15c) = 0;
 }

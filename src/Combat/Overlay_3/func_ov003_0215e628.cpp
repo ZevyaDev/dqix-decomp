@@ -12,7 +12,7 @@ struct Struct_ov003_0215e4c8 {
     signed char columnCount_1_;
     signed char rowCount_2_;
     signed char keyCount_3_;
-    short* pKeyIds_4_;
+    short* unknown_4_;
 };
 extern "C" void func_ov003_0215e4c8(struct Struct_ov003_0215e4c8* arg0);
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
     var0.keyCount_3_ = var0.columnCount_1_ * var0.rowCount_2_;
     signed char var2 = var0.keyCount_3_;
     short* var3 = (short*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var2 * 2);
-    var0.pKeyIds_4_ = var3;
+    var0.unknown_4_ = var3;
     if (var3 != NULL) {
         for (int var4 = 0; var4 < var2; var4++) {
             *var3 = ((Script::Parameter*)(arg0++))->ToInt();

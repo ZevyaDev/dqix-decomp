@@ -5,7 +5,7 @@ struct QueueNode_0201bdac;
 struct QueueNode_0204693c { signed char type_0_, isFinished_1_, isQueued_2_, isRunning_3_; };
 struct Struct_ov017_021c12fc;
 
-extern "C" void ResetAbbeyTask_ov017_021c1350(struct Struct_ov017_021c12fc* task, unsigned char arg1, unsigned char arg2);
+extern "C" void ResetAbbeyTask_ov017_021c1350(struct Struct_ov017_021c12fc* task, unsigned char isVoiceOfVocation, unsigned char isPacketSkipped);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void SendVoiceOfVocationState_ov017_021c12b0(unsigned char isMenuOpen);
 

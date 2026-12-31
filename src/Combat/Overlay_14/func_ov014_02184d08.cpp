@@ -25,9 +25,9 @@ extern "C" ARM void SwitchMonsterPageToEmblem_ov014_02184d08(char* monsterPage) 
         ResetMonsterHauntsLoad_ov014_02188d10((Struct_ov014_021845ec*)(monsterPage + 0x1c));
         *(unsigned char*)(monsterPage + 0x7f) = 0;
     }
-    unsigned char emblemFlags = *(unsigned char*)(monsterPage + 0x81);
-    if (emblemFlags & 0x10) return;
-    *(unsigned char*)(monsterPage + 0x81) = emblemFlags | 0x10;
+    unsigned char updatedFlags = *(unsigned char*)(monsterPage + 0x81);
+    if (updatedFlags & 0x10) return;
+    *(unsigned char*)(monsterPage + 0x81) = updatedFlags | 0x10;
     int emblemBGLoadTaskId = *(int*)(monsterPage + 0x70);
     if (emblemBGLoadTaskId >= 0) {
         ((BackgroundLoader*)backgroundLoader)->RemoveTask(emblemBGLoadTaskId);

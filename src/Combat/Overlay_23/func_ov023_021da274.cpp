@@ -138,7 +138,7 @@ struct Struct_ov023_021da274_3 {
     char unknown_1d8_[0xc58 - 0x1d8];
     signed char step_c58_;
     char unknown_c59_[0xd95 - 0xc59];
-    unsigned char isCompanion_d95_;
+    unsigned char unknown_d95_;
     char unknown_d96_[0xd9c - 0xd96];
     unsigned int flags_d9c_;
     char unknown_da0_[3];
@@ -227,7 +227,7 @@ extern "C" ARM void func_ov023_021da274(Struct_ov023_021da274_3* arg0) {
             ((BGLayer*)(&arg0->unknown_198_))->CleanIndexBufferCache((const void*)(NULL));
         } else if (var23 == 9) {
             unsigned int var39 = 0;
-            if (arg0->isCompanion_d95_ == 0) var39 = 1;
+            if (arg0->unknown_d95_ == 0) var39 = 1;
             ((BGLayer*)(WIN(arg0->unknown_1b8_)))->BlitSpriteByIndex(var39, 0, 0, 0, 0xe, 0x20, 0xa, 0xffff);
             ((BGLayer*)(WIN(arg0->unknown_1b8_)))->BlitSpriteByIndex(2, 0, 0, 0x18, 9, 8, 7, 0xffff);
             ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_198_))->SetPaletteInRegion(2, 7, 0x1c, 0xc, 1);

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_0207ed48 {
-    unsigned int pTextIds_0_;
-    unsigned int pHorizontalLineYs_4_;
+    unsigned int unknown_0_;
+    unsigned int unknown_4_;
     short windowId_8_;
     short tileX_a_;
     short tileY_c_;
@@ -32,8 +32,8 @@ extern "C" ARM void AppendMenuLayoutWindowEntry_0207f018(struct Struct_0207f018*
         return;
     }
     var1 = &windowEntries->unknown_0_[var0];
-    var1->pTextIds_0_ = entry->pTextIds_0_;
-    var1->pHorizontalLineYs_4_ = entry->pHorizontalLineYs_4_;
+    var1->unknown_0_ = entry->unknown_0_;
+    var1->unknown_4_ = entry->unknown_4_;
     var1->windowId_8_ = entry->windowId_8_;
     var1->tileX_a_ = entry->tileX_a_;
     var1->tileY_c_ = entry->tileY_c_;

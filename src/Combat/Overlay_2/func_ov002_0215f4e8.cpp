@@ -21,7 +21,7 @@ extern "C" int AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
-extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *arg0);
+extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *menu);
 
 // USA: BuildMiscMenuWindowText_ov002_0215f4e8
 extern "C" ARM void BuildMiscMenuWindowText_ov002_0215f4e8(unsigned char *menu, char *buffer, int hasFrame) {

@@ -36,7 +36,7 @@ struct Struct_ov017_0219a388 {
     unsigned char unknown_b0_;
     unsigned char nextWindowId_b1_;
     unsigned char unknown_b2_[3];
-    unsigned char isNextWindowTransparent_b5_;
+    unsigned char unknown_b5_;
 };
 
 // USA: OpenPartyTrickWindows_ov017_0219a388
@@ -68,7 +68,7 @@ extern "C" ARM void OpenPartyTrickWindows_ov017_0219a388(unsigned char* gameReso
         windowManager->nextLineHeight_ae_ = 0xb;
         unsigned char windowId = windowIds.windowIds_0_[i];
         windowManager->nextWindowId_b1_ = windowId;
-        windowManager->isNextWindowTransparent_b5_ = 1;
+        windowManager->unknown_b5_ = 1;
         __clear(text, 0x80);
         func_ov017_0219a544(gameResources, text, windowId, (signed char)GetPartyTrickSlot_02039730(protagonist, slotIndices.slotIndices_0_[i]));
 #if defined(jpn)

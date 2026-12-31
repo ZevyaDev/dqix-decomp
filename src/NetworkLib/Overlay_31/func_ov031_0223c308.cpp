@@ -7,7 +7,7 @@ struct Struct_020b0e48 {
 struct Struct_ov031_0223c308 {
     Struct_020b0e48 unknown_0_[2];
     unsigned char unknown_10_[0x660];
-    void* pEntryPool_670_;
+    void* pFreeStack_670_;
     void* pFontFiles_674_[2];
 };
 
@@ -26,7 +26,7 @@ extern "C" ARM void InitScreenTextSystem_ov031_0223c308(void) {
     Struct_ov031_0223c308* screenTextSystem = (Struct_ov031_0223c308*)AllocateZeroedMemory_ov031_0223cf4c(0x680, 4);
 
     gScreenTextSystem_ov031_02290d38 = screenTextSystem;
-    gScreenTextSystem_ov031_02290d38->pEntryPool_670_ = (void*)CreateFilledPointerStack_ov031_0223beec(0x20, (int)screenTextSystem->unknown_10_, 0x30);
+    gScreenTextSystem_ov031_02290d38->pFreeStack_670_ = (void*)CreateFilledPointerStack_ov031_0223beec(0x20, (int)screenTextSystem->unknown_10_, 0x30);
 
     switch (GetWifiSetupLanguage_ov031_02227548()) {
     case 6: {

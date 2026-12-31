@@ -5,7 +5,7 @@
 struct Struct_ov014_02184a64_4 {
     char unknown_0_[0x13];
     unsigned char unknown_13_0_ : 1;
-    unsigned char isDefeated_13_1_ : 1;
+    unsigned char unknown_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
 };
 struct Struct_ov014_02184a64 {
@@ -49,11 +49,11 @@ extern const short gButtonIconElementIds_ov014_02189478[3];
 extern "C" ARM void DrawMonsterPageModelAndButtonIcons_ov014_02184a64(Struct_ov014_02184a64_3* monsterPage) {
     if (!monsterPage->state_7c_) return;
     if (!monsterPage->pMonsterListItem_48_ || !monsterPage->pMonsterListEntry_50_) return;
-    int isDefeated = monsterPage->pMonsterListItem_48_->isDefeated_13_1_;
+    int isDefeated = monsterPage->pMonsterListItem_48_->unknown_13_1_;
     if (!isDefeated) return;
     int isShownMonsterDefeated = 0, isShownMonsterFullyRecorded = 0;
     if (monsterPage->flags_81_ & 0x20) {
-        if (monsterPage->pPreviousMonsterListItem_4c_ && monsterPage->pPreviousMonsterListItem_4c_->isDefeated_13_1_) isShownMonsterDefeated = 1;
+        if (monsterPage->pPreviousMonsterListItem_4c_ && monsterPage->pPreviousMonsterListItem_4c_->unknown_13_1_) isShownMonsterDefeated = 1;
         if (monsterPage->pPreviousMonsterListEntry_54_ && monsterPage->pPreviousMonsterListEntry_54_->isFullyRecorded_1_2_) isShownMonsterFullyRecorded = 1;
     } else {
         if (isDefeated) isShownMonsterDefeated = 1;

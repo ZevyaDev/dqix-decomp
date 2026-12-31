@@ -13,12 +13,12 @@ struct Struct_02022bb0 {
 #else
     char unknown1_0_[0x9b8];
 #endif
-    unsigned char isTreasureMarkerLoadPending_9b8_;
+    unsigned char unknown_9b8_;
     char unknown_9b9_[8];
     unsigned char mode_9c1_;
-    unsigned char step_9c2_;
+    unsigned char unknown_9c2_;
     unsigned char isLoading_9c3_;
-    unsigned char isSubScreenFadeInPending_9c4_;
+    unsigned char unknown_9c4_;
     unsigned char isMinimapLoadPending_9c5_;
     char unknown_9c6_[6];
     int minimapSpriteLoadTaskId_9cc_;
@@ -51,11 +51,11 @@ struct Struct_02022bb0 {
 extern "C" ARM void func_02022bb0(void *arg0) {
     Struct_02022bb0 *var0 = (Struct_02022bb0 *) arg0;
     var0->isLoading_9c3_                  = 0;
-    var0->step_9c2_         = 0;
+    var0->unknown_9c2_         = 0;
     var0->isMinimapLoadPending_9c5_                 = 0;
-    var0->isTreasureMarkerLoadPending_9b8_                 = 0;
+    var0->unknown_9b8_                 = 0;
     var0->previousMode_a34_            = 0xff;
-    var0->isSubScreenFadeInPending_9c4_                 = 0;
+    var0->unknown_9c4_                 = 0;
 
     BackgroundLoader::GetInstance()->RemoveTask(var0->minimapSpriteLoadTaskId_9cc_);
     var0->minimapSpriteLoadTaskId_9cc_ = -1;

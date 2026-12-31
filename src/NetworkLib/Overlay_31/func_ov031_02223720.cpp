@@ -11,9 +11,9 @@ struct OAMAllocation_ov031_02222ce4 { unsigned char unknown_0_[8]; void* unknown
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 
 // USA: ShowPairedCursor_ov031_02223720
-extern "C" ARM void ShowPairedCursor_ov031_02223720(int pairIndex, int left, int right, int top) {
+extern "C" ARM void ShowPairedCursor_ov031_02223720(int cursorSpritePair, int left, int right, int top) {
 	FreeCursorSprites_ov031_022238cc();
-	unsigned char* spriteIds = &gPairedCursorSpriteIds_ov031_02248998[pairIndex * 2];
+	unsigned char* spriteIds = &gPairedCursorSpriteIds_ov031_02248998[cursorSpritePair * 2];
 	int i = 0;
 	int isSubScreen = 0;
 	int isFromFront = 1;

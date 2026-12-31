@@ -9,7 +9,7 @@ struct Struct_ov017_021b65e0 {
 	char unknown_1_[0x8 - 0x1];
 	SafeAllocator allocator_8_;
 	char unknown_1c_[0x1c - 0x8 - sizeof(SafeAllocator)];
-	unsigned char isPavo_1c_;
+	unsigned char unknown1_1c_;
 	unsigned char step_1d_;
 	unsigned char unknown_1e_;
 	unsigned char entryKind_1f_;
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov017_021b6790(Struct_ov017_021b65e0* arg0) {
 	arg0->unknown_0_ = 0x17;
 	arg0->pPattyMenu_24_ = 0;
 	arg0->entryKind_1f_ = 0;
-	arg0->isPavo_1c_ = 0;
+	arg0->unknown1_1c_ = 0;
 	arg0->allocator_8_.ResetAllocatorPointer();
 	arg0->step_1d_ = 0;
 	arg0->unknown_1e_ = 0xff;

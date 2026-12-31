@@ -112,7 +112,7 @@ data_ov015_02193d20 kind:data(any) addr:0x02193d20
 data_ov015_02193d2c kind:data(any) addr:0x02193d2c
 data_ov015_02193d38 kind:data(any) addr:0x02193d38
 data_ov015_02193d48 kind:data(any) addr:0x02193d48
-gViewerDollColorPartIndices_ov015_02193d64 kind:data(any) addr:0x02193d64
+gViewerDollSkinColorPartIndices_ov015_02193d64 kind:data(any) addr:0x02193d64
 data_ov015_02193d80 kind:data(any) addr:0x02193d80
 data_ov015_02193d9c kind:data(any) addr:0x02193d9c
 data_ov015_02193dc0 kind:data(any) addr:0x02193dc0

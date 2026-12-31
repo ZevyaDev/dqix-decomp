@@ -25,7 +25,7 @@ struct Struct_020d03fc_2 {
     int maxAttemptCount_30_;
     int unknown_34_;
     void (*unknown_38_)(void*);
-    void* handle_3c_;
+    void* pHandle_3c_;
     unsigned int unknown_40_;
     ProcessorContext cartridgeReadContext_48_;
     unsigned char unknown_110_[8];
@@ -53,7 +53,7 @@ static inline bool inline_020d03fc(const Struct_020d03fc_2* arg0) {
 
 static inline void inline_020d03fc_2(Struct_020d03fc_2* arg0, int arg1) {
     void (*const var0)(void*) = arg0->unknown_38_;
-    void* const var1 = arg0->handle_3c_;
+    void* const var1 = arg0->pHandle_3c_;
     {
         const int var2 = DisableIRQInterrupts();
         arg0->flags_120_ &= ~0x4c;

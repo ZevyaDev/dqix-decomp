@@ -9,8 +9,8 @@ enum { Enum_020ac234_15040 = 0x3ac0 };
 
 struct Struct_020ac234 {
     unsigned short recipeId_0_;
-    unsigned short isMade_2_0_ : 1;
-    unsigned short isKnown_2_1_ : 1;
+    unsigned short unknown_2_0_ : 1;
+    unsigned short unknown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
 };
 
@@ -22,8 +22,8 @@ extern "C" ARM int func_020ac234(struct Struct_020ac234* arg0) {
     for (var2 = 0; var2 < 0x1d7; var2++) {
         struct Struct_020ac234* var3 = &arg0[var2];
         var3->recipeId_0_ = (var1[var2] & 0xfffc) >> 2;
-        var3->isMade_2_0_ = (var1[var2] & 2) >> 1;
-        var3->isKnown_2_1_ = var1[var2] & 1;
+        var3->unknown_2_0_ = (var1[var2] & 2) >> 1;
+        var3->unknown_2_1_ = var1[var2] & 1;
     }
     return 1;
 }

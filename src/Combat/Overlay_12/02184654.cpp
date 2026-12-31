@@ -113,12 +113,12 @@ struct Struct_ov012_02184654_2
     unsigned int birthDay_2_0_ : 5;
     unsigned int speechStyle_2_5_ : 4;
     unsigned int gender_3_1_ : 1;
-    unsigned int isProfileSet_3_2_ : 1;
+    unsigned int unknown_3_2_ : 1;
     unsigned int unknown_3_3_ : 1;
     unsigned int unknown_3_4_ : 1;
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
-    unsigned int isAgeShown_3_7_ : 1;
+    unsigned int unknown_3_7_ : 1;
     unsigned int age_4_0_ : 9;
     int locationId_5_1_ : 10;
     int titleId_6_3_ : 11;
@@ -181,7 +181,7 @@ struct Struct_ov012_02184654_7
 };
 
 extern "C" void* func_0202ae18();
-extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
+extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void func_ov023_021e66ac(Struct_ov012_02184654_7* arg0);
@@ -212,12 +212,12 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
     arg0->unknown_13b0_ = (char*)var13 + 0x3c;
 
     void* var15;
-    if (!var12->isProfileSet_3_2_)
+    if (!var12->unknown_3_2_)
     {
         var12->birthYear_0_0_ = 2000;
         var12->birthMonth_1_4_ = 1;
         var12->birthDay_2_0_ = 1;
-        var12->isAgeShown_3_7_ = 1;
+        var12->unknown_3_7_ = 1;
         Struct_ov012_02184654_3* var16 = inline_ov012_02184654_2(var13, 1);
         int var17 = 0x50dc;
         var12->gender_3_1_ = var16->unknown_14_0_;
@@ -228,7 +228,7 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
             var17 += 0x32;
         var12->titleId_6_3_ = var17 + var18->unknown_950_ - 0x4e20;
         memset((char*)var12 + 8, 0, 0x74);
-        var12->isProfileSet_3_2_ = 1;
+        var12->unknown_3_2_ = 1;
     }
 
     var12->age_4_0_ = CalculateAge_02098f20(var12->birthYear_0_0_, var12->birthMonth_1_4_, var12->birthDay_2_0_);

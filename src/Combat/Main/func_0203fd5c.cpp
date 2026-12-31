@@ -33,7 +33,7 @@ struct Struct_0203fd5c_3 {
 };
 
 struct Struct_0203fd5c_4 {
-    int isLoaded_0_;
+    int unknown_0_;
     unsigned short textureFormat_4_;
     unsigned short numTextures_6_;
     Struct_0203fd5c_2* pTextures_8_;
@@ -151,6 +151,6 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             memcpy(var16->unknown_10_, arg3 + var1, var18);
             var1 += var17 * 4;
         }
-        arg0->isLoaded_0_ = 1;
+        arg0->unknown_0_ = 1;
     }
 }

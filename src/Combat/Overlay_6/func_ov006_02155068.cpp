@@ -107,7 +107,7 @@ extern char gAlchemyAnimationName_ov006_0216008b[];
 extern char data_ov006_02160092[];
 extern char data_ov006_02160094[];
 extern char gAlchemyOutAnimationName_ov006_02160096[];
-extern char gAlchemyOutEffectAnimationName_ov006_0216009e[];
+extern char gKrakPotEffectOutAnimationName_ov006_0216009e[];
 extern char gJoyAnimationName_ov006_021600a0[];
 extern char gStandAnimationName_ov006_021600a9[];
 
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614
             krakPotMainScreen->animationStep_ae1_ = 0;
             krakPotMainScreen->potObject_2e4_.StopCurrentAnimation();
             krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
-            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(gAlchemyOutEffectAnimationName_ov006_0216009e, 0);
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(gKrakPotEffectOutAnimationName_ov006_0216009e, 0);
             krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
             krakPotMainScreen->flags_ae2_ &= ~0x100;
             return;

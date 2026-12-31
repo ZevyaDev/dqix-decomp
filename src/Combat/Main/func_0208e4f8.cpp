@@ -3,10 +3,10 @@
 #include "Resource/GameResources.h"
 
 struct Struct_0208e4f8 {
-    int mapPrefix_0_;
+    int unknown_0_;
     int unknown_4_;
     short unknown_8_;
-    short isRespawnSettingsLoaded_a_;
+    short unknown_a_;
     int unknown_c_;
 };
 

@@ -25,14 +25,14 @@ extern "C" ARM void StartNextEquipMenuModelLoad_ov023_021e456c(void* menu) {
     GameState* gameState = GameState::GetInstance();
     GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, *(int*)(equipMenu + Enum_ov023_021e456c_1276));
     if (!partyMember) return;
-    int var3 = 0;
-    if (*(unsigned short*)(equipMenu + Enum_ov023_021e456c_1588) & 0x10) var3 = 1;
+    int isMemberSwitched = 0;
+    if (*(unsigned short*)(equipMenu + Enum_ov023_021e456c_1588) & 0x10) isMemberSwitched = 1;
     char* shownModelObject = (char*)GetCharacterModelObject_ov023_021e6194(*(int*)(equipMenu + Enum_ov023_021e456c_296));
     char* nextModelObject = (char*)GetCharacterModelObject_ov023_021e6194(*(int*)(equipMenu + Enum_ov023_021e456c_300));
     ((Object3D*)nextModelObject)->MaybeSetRegularAnimation((char const*)(*(int*)(shownModelObject + 0x14)), 0);
     ((Object3D*)((struct Struct_0208f410*)nextModelObject))->SetCurrentAnimationTime(*(unsigned int*)(shownModelObject + 0x1c));
     int memberData = func_02053c6c((unsigned char*)partyMember);
-    StartCharacterModelLoad_ov023_021e5974(*(int*)(equipMenu + Enum_ov023_021e456c_300), memberData, *(int*)(equipMenu + Enum_ov023_021e456c_1276), var3, 1);
+    StartCharacterModelLoad_ov023_021e5974(*(int*)(equipMenu + Enum_ov023_021e456c_300), memberData, *(int*)(equipMenu + Enum_ov023_021e456c_1276), isMemberSwitched, 1);
     *(unsigned short*)(equipMenu + Enum_ov023_021e456c_1588) &= ~4;
     *(unsigned short*)(equipMenu + Enum_ov023_021e456c_1588) &= ~0x10;
     *(int*)(equipMenu + Enum_ov023_021e456c_308) = 0;

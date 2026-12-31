@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0203fca0 {
-    int isLoaded_0_;
+    int unknown_0_;
     unsigned short textureFormat_4_;
     unsigned short numTextures_6_;
     int pTextures_8_;
@@ -16,7 +16,7 @@ struct Struct_0203fca0 {
 
 // USA: func_0203fca0
 extern "C" ARM void func_0203fca0(struct Struct_0203fca0* arg0) {
-    arg0->isLoaded_0_ = 0;
+    arg0->unknown_0_ = 0;
     arg0->textureFormat_4_ = 0;
     arg0->numTextures_6_ = 0;
     arg0->pTextures_8_ = 0;

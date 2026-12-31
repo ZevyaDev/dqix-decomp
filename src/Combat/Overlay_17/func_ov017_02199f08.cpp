@@ -27,7 +27,7 @@ extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void UpdateGestureMenuLoad_ov017_021999fc(unsigned char* gameResources);
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int pIndexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
 extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
 extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 

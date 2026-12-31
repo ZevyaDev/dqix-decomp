@@ -9,17 +9,17 @@ struct Struct_ov017_021c12fc {
     unsigned char unknown_4_[0x18];
     unsigned char step_1c_;
     unsigned char unknown_1d_;
-    unsigned char unknown_1e_;
+    unsigned char isVoiceOfVocation_1e_;
     unsigned char unknown_1f_;
 };
 
 // USA: ResetAbbeyTask_ov017_021c1350
-extern "C" ARM void ResetAbbeyTask_ov017_021c1350(Struct_ov017_021c12fc* task, unsigned char arg1, unsigned char arg2) {
+extern "C" ARM void ResetAbbeyTask_ov017_021c1350(Struct_ov017_021c12fc* task, unsigned char isVoiceOfVocation, unsigned char isPacketSkipped) {
     ResetQueueNode_0204693c(&task->queueNode_0_);
     task->queueNode_0_.type_0_ = 0x2e;
     gAbbeyMenu_ov017_021d8478 = 0;
     task->step_1c_ = 0;
-    task->unknown_1e_ = arg1;
-    task->unknown_1f_ = arg2;
+    task->isVoiceOfVocation_1e_ = isVoiceOfVocation;
+    task->unknown_1f_ = isPacketSkipped;
     task->unknown_1d_ = 0xff;
 }

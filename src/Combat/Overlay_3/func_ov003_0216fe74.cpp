@@ -25,7 +25,7 @@ extern "C" int SetTextWindowText_0205d5d0(struct TextWindowManager_0205d5d0* win
 #endif
 
 // USA: RefreshGuestMenuWindow_ov003_0216fe74
-extern "C" ARM void RefreshGuestMenuWindow_ov003_0216fe74(char* guestList, int isInRoyalSuite, int arg2, int entryIndex) {
+extern "C" ARM void RefreshGuestMenuWindow_ov003_0216fe74(char* guestList, int isInRoyalSuite, int menuCursorIndex, int entryIndex) {
     char* windowManager = *(char**)(guestList + 0x3c);
     if (windowManager == 0) {
         return;
@@ -86,14 +86,14 @@ extern "C" ARM void RefreshGuestMenuWindow_ov003_0216fe74(char* guestList, int i
         AppendFrameTag_02041c08(menuText, entryIndex, 8, 5, 5, 5);
     }
 
-    short windowWidth = func_ov003_0216df38(menuText, (struct Struct_0201099c_3*)(guestList + 0xdc), isInRoyalSuite);
+    short tileWidth = func_ov003_0216df38(menuText, (struct Struct_0201099c_3*)(guestList + 0xdc), isInRoyalSuite);
 
     windowManager = *(char**)(guestList + 0x3c);
-    *(short*)(windowManager + 0xa4) = (short)((0x20 - windowWidth) >> 1);
+    *(short*)(windowManager + 0xa4) = (short)((0x20 - tileWidth) >> 1);
     *(short*)(windowManager + 0xa6) = 6;
 
     windowManager = *(char**)(guestList + 0x3c);
-    *(short*)(windowManager + 0xa0) = windowWidth;
+    *(short*)(windowManager + 0xa0) = tileWidth;
     *(short*)(windowManager + 0xa2) = 9;
 
     SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)*(char**)(guestList + 0x3c), 0, (int)menuText, 1, 0);

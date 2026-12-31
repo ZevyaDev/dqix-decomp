@@ -9,7 +9,7 @@ struct Struct_ov017_021c0124 {
     unsigned char type_0_;
     unsigned char unknown_1_[7];
     SafeAllocator allocator_8_;
-    int unknown_1c_;
+    int step_1c_;
     unsigned char callerIndex_20_;
 };
 
@@ -19,6 +19,6 @@ extern "C" ARM void ResetCallToArmsTask_ov017_021c0124(Struct_ov017_021c0124* ta
     task->type_0_ = 0x20;
     task->allocator_8_.ResetAllocatorPointer();
     gCallToArms_ov017_021d8474 = 0;
-    task->unknown_1c_ = 0;
+    task->step_1c_ = 0;
     task->callerIndex_20_ = callerIndex;
 }

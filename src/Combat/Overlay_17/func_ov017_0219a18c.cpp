@@ -10,7 +10,7 @@ extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int pIndexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
 extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
 extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 

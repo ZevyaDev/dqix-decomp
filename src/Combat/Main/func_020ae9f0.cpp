@@ -10,8 +10,8 @@
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" void SetToggledBMDJEntryVisibility_020aea40(unsigned char groupIndex, unsigned char arg1);
+extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" void SetToggledBMDJEntryVisibility_020aea40(unsigned char groupIndex, unsigned char isHidden);
 extern unsigned short data_020e9138[];
 
 // USA: func_020ae9f0

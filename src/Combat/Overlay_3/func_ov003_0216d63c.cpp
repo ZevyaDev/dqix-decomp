@@ -46,7 +46,7 @@ struct Struct_ov003_0216d63c {
 	unsigned short step_6_;
 	unsigned short fontLoadStep_8_;
 	unsigned short entryMode_a_;
-	int spriteLoadTaskId_c_;
+	int loadTaskId_c_;
 	int cursorChange_10_;
 	char unknown_14_[Enum_ov003_0216d63c_1040 - 0x14];
 	char unknown_410_[Enum_ov003_0216d63c_2016 - Enum_ov003_0216d63c_1040];
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov003_0216d63c(struct Struct_ov003_0216d63c* arg0) {
 	arg0->fontLoadStep_8_ = 0;
 	arg0->flags_13ec_ = 0;
 	arg0->entryMode_a_ = 0;
-	arg0->spriteLoadTaskId_c_ = 0;
+	arg0->loadTaskId_c_ = 0;
 	arg0->cursorChange_10_ = 0;
 	ResetInn_ov003_0215c650(arg0->unknown_14_);
 	ResetGuestList_ov003_0216ffbc(arg0->unknown_410_);

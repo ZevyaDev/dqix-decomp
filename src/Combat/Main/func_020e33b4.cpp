@@ -19,7 +19,7 @@ struct Struct_020e3004_2 {
     unsigned char ownerObjectIndex_0_;
     unsigned char lockId_1_;
     unsigned char state_2_;
-    unsigned char unknown_3_;
+    unsigned char waitCount_3_;
 };
 extern "C" void ResetWirelessLock_020e303c(Struct_020e3004_2* lock);
 

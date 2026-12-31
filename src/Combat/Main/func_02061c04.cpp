@@ -105,7 +105,7 @@ struct Struct_02061c04_11;
 extern "C" void ResetTalkNPCAndReplies_ov017_021b994c(Struct_02061c04_11*);
 extern "C" void func_ov017_021d079c(unsigned char, unsigned char, unsigned short);
 extern "C" void func_020ae990(int arg0);
-extern "C" void SetToggledBMDJEntryVisibility_020aea40(int groupIndex, int arg1);
+extern "C" void SetToggledBMDJEntryVisibility_020aea40(int groupIndex, int isHidden);
 extern "C" void RemoveNPCCompanions_ov017_02191484(void *gameResources);
 extern "C" void ClearNPCCompanionTable_020d3c08(char*);
 struct Struct_02061c04_12;

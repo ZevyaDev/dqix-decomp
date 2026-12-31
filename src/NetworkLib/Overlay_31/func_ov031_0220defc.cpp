@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct WirelessSearchSettings_02101680 { void* pResultBuffer_0_; unsigned short resultBufferSize_4_; unsigned short channelMask_6_; };
+struct WirelessSearchSettings_02101680 { void* unknown_0_; unsigned short resultBufferSize_4_; unsigned short channelMask_6_; };
 struct Struct_ov031_0220defc {
     short unknown_0_; unsigned short unknown_2_; int unknown_4_;
     unsigned short unknown_8_, unknown_a_, unknown_c_;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
         case 6:
             gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ = 7;
             if (arg0->unknown_8_ == 5) {
-                InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.pResultBuffer_0_,
+                InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,
                                         gAccessPointConnection_ov031_0224e53c->unknown_2288_.resultBufferSize_4_);
                 int var1 = 0;
                 if ((int)arg0->unknown_e_ > 0) {
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
                 int var5 = func_ov031_0220d8f4(32 - func_ov031_0220db64(arg0->unknown_a_));
                 gAccessPointConnection_ov031_0224e53c->unknown_2288_.channelMask_6_ = (1 << var5) >> 1;
             }
-            InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.pResultBuffer_0_,
+            InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,
                                     gAccessPointConnection_ov031_0224e53c->unknown_2288_.resultBufferSize_4_);
             ++gAccessPointConnection_ov031_0224e53c->unknown_2284_;
             var0 = StartWirelessSearch_020d5340((int)func_ov031_0220defc, &gAccessPointConnection_ov031_0224e53c->unknown_2288_);

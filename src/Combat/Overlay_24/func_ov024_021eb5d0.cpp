@@ -370,7 +370,7 @@ extern "C" void func_ov024_021e6060(struct Struct_ov024_021ea4d0* arg0, int arg1
 extern "C" void func_ov024_021e6104(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* action);
 extern "C" int func_02085038(char*);
-extern "C" int GetVocationCoupDeGraceChance_ov000_02159d24(void* arg0, int actorIndex);
+extern "C" int GetVocationCoupDeGraceChance_ov000_02159d24(void* battle, int actorIndex);
 struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov024_021eb5d0_7* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void ClearSuperHighTension_020881ac(void* stats);

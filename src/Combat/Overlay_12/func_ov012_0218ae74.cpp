@@ -7,7 +7,7 @@ extern "C" int BuildProfileText_02099304(const char* profile, int profileName, i
 // USA: BuildProfilePageText_ov012_0218ae74
 extern "C" ARM int BuildProfilePageText_ov012_0218ae74(unsigned char* profileMenu, const char* profile) {
     profileMenu[0x1335] = 1;
-    int var0 = 1;
+    int hasPageTag = 1;
 
     memset(*(void**)(profileMenu + 0x1374), 0, 0x960);
 
@@ -18,7 +18,7 @@ extern "C" ARM int BuildProfilePageText_ov012_0218ae74(unsigned char* profileMen
     char* pageTag = strstr(pageText, (const char*)&gPageTag_ov012_0218b312);
 
     if (pageTag == 0) {
-        var0 = 0;
+        hasPageTag = 0;
         profileMenu[0x14bd] = 0;
         profileMenu[0x1334] = 0;
         profileMenu[0x1335] = 0;
@@ -32,5 +32,5 @@ extern "C" ARM int BuildProfilePageText_ov012_0218ae74(unsigned char* profileMen
     unsigned int pageTextLength = strlen(pageText);
     memcpy(*(void**)(profileMenu + 0x13bc), pageText, pageTextLength);
 
-    return var0;
+    return hasPageTag;
 }

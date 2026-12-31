@@ -47,21 +47,21 @@ extern "C" ARM int RunTalkScript_ov017_021ba810(const void* fileData, unsigned i
     if (!narc.Initialize(data_ov017_021d8489, static_cast<const unsigned char*>(fileData))) return 0;
     NitroVM_Initialize(&machine);
     unsigned int entrySize;
-    bool var6;
+    bool isEntryFound;
     unsigned int i = 0;
     sprintf(npcIdText, data_ov017_021d848d, npcId);
-    var6 = false;
+    isEntryFound = false;
     while (PrepareReadFileInNARCByID(&machine, &narc, i)) {
         NitroVM_WriteOutFilePath(&machine, filePath, sizeof(filePath));
         entrySize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
         NitroVM_FinishRead(&machine);
         if (strstr(filePath, npcIdText)) {
-            var6 = true;
+            isEntryFound = true;
             break;
         }
         ++i;
     }
-    if (!var6) {
+    if (!isEntryFound) {
         narc.Destroy();
         return 0;
     }

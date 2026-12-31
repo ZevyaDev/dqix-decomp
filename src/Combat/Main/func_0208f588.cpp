@@ -9,9 +9,9 @@ struct Struct_02000c9c_26 {
 
 struct Struct_0208f588 {
     int unknown_0_;
-    void* fileData_4_;
+    void* pFileData_4_;
     unsigned int fileSize_8_;
-    void* allocator_c_;
+    void* pAllocator_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
@@ -73,14 +73,14 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
     arg0->unknown_b5_ = 1;
 
     var2.unknown_0_ = 0;
-    var2.fileData_4_ = 0;
+    var2.pFileData_4_ = 0;
     var2.fileSize_8_ = 0;
     var2.unknown_10_ = 0;
     var2.unknown_14_ = 0;
     var2.unknown_18_ = 0;
     var2.packageID_1c_ = 0;
-    var2.allocator_c_ = arg1;
-    var2.fileData_4_ = arg0->unknown_0_;
+    var2.pAllocator_c_ = arg1;
+    var2.pFileData_4_ = arg0->unknown_0_;
     var2.fileSize_8_ = arg0->unknown_4_;
 
     ((TextureArena*)(arg2))->Restore();

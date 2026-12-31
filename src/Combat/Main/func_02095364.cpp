@@ -22,7 +22,7 @@ struct Struct_02109418_2 {
 };
 extern Struct_02109404_3 data_02109404 __attribute__((aligned(4)));
 extern Struct_02109418_2 gQuestManager_02109418;
-extern short gLookedUpQuestNumber_020f13d8;
+extern short gLookedUpQuestId_020f13d8;
 
 // USA: func_02095364
 extern "C" ARM int func_02095364(Script::Parameter* arg0) {
@@ -45,7 +45,7 @@ extern "C" ARM int func_02095364(Script::Parameter* arg0) {
         var5[var6].unknown_1_4_ = var4;
     }
     int var7 = data_02109404.unknown_6_ + 1;
-    int var8 = gLookedUpQuestNumber_020f13d8;
+    int var8 = gLookedUpQuestId_020f13d8;
     data_02109404.unknown_6_ = var7;
     if (var8 >= 0 && var0 == var8)
         data_02109404.unknown_2_ = var3 != 0;

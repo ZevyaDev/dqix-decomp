@@ -17,7 +17,7 @@ struct Struct_ov000_02182d8a { short chance_0_; short unknown_2_; };
 extern struct Struct_ov000_02182d8a data_ov000_02182d8a[];
 
 // USA: GetVocationCoupDeGraceChance_ov000_02159d24
-extern "C" ARM int GetVocationCoupDeGraceChance_ov000_02159d24(int arg0, int actorIndex) {
+extern "C" ARM int GetVocationCoupDeGraceChance_ov000_02159d24(int battle, int actorIndex) {
     GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), actorIndex);
     if (partyMember == 0) {
         return 0;

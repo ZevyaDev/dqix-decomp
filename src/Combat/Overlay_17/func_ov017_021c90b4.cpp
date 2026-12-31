@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov017_021c8f3c_2 {
-    unsigned short id_0_;
+    unsigned short fieldMonsterId_0_;
     unsigned short zoneId_2_;
     unsigned short unknown_4_;
     unsigned short monsterId_6_;
@@ -13,7 +13,7 @@ struct Struct_ov017_021c8f3c_2 {
 
 // USA: func_ov017_021c90b4
 extern "C" ARM void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1) {
-    arg0->id_0_ = arg1->id_0_;
+    arg0->fieldMonsterId_0_ = arg1->fieldMonsterId_0_;
     arg0->zoneId_2_ = arg1->zoneId_2_;
     arg0->unknown_4_ = arg1->unknown_4_;
     arg0->monsterId_6_ = arg1->monsterId_6_;

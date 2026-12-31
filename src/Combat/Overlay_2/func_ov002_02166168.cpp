@@ -26,7 +26,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
-extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *arg0);
+extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *menu);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources *gameResources, unsigned char isOpenedFromField);
 extern "C" void SaveMenuCursors_ov002_0215a878(char *menu);

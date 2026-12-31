@@ -9,7 +9,7 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c8f3c_2 {
-    unsigned short id_0_;
+    unsigned short fieldMonsterId_0_;
     unsigned short zoneId_2_;
     unsigned short unknown_4_0_ : 4;
     short unknown_4_4_ : 3;
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
     if (var3 == NULL) {
         return;
     }
-    var0.id_0_ = var3->unknown_16a_;
+    var0.fieldMonsterId_0_ = var3->unknown_16a_;
     var0.unknown_4_4_ = arg1;
     var0.zoneId_2_ = var3->unknown_0_.GetField06();
     var0.monsterId_6_ = var3->unknown_0_.unknown_2_;

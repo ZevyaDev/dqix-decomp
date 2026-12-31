@@ -3,8 +3,8 @@
 struct Struct_ov003_0215e498 {
     short x_0_;
     short y_2_;
-    int text_4_;
-    int alternateText_8_;
+    int pCharacter_4_;
+    int pSecondCharacter_8_;
     unsigned char layoutMask_c_;
     unsigned char keyType_d_;
     unsigned char sizeType_e_;
@@ -16,8 +16,8 @@ struct Struct_ov003_0215e498 {
 extern "C" ARM void func_ov003_0215e498(struct Struct_ov003_0215e498* arg0) {
     arg0->y_2_ = 0;
     arg0->x_0_ = 0;
-    arg0->text_4_ = 0;
-    arg0->alternateText_8_ = 0;
+    arg0->pCharacter_4_ = 0;
+    arg0->pSecondCharacter_8_ = 0;
     arg0->layoutMask_c_ = 0;
     arg0->keyType_d_ = 0;
     arg0->sizeType_e_ = 0;

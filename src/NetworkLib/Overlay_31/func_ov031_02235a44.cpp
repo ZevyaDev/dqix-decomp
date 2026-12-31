@@ -20,10 +20,10 @@ typedef struct Struct_020d4c7c_2
 {
     unsigned short halfwordCount_0_;
     unsigned short unknown_2_;
-    unsigned char unknown_4_[6];
+    unsigned char address_4_[6];
     unsigned short unknown_a_;
-    unsigned char unknown_c_[32];
-    unsigned short unknown_2c_;
+    unsigned char ssid_c_[32];
+    unsigned short flags_2c_;
     unsigned char unknown_2e_[0x3c - 0x2e];
     unsigned short unknown_3c_;
 } Struct_020d4c7c_2;
@@ -67,9 +67,9 @@ extern "C" ARM void StoreFoundAccessPoints_ov031_02235a44(Struct_ov031_02235a44_
     InvalidateDataCacheRange(gAccessPointSearch_ov031_02290cf8 + 0xf00, 0x400);
     for (i = 0; i < searchResult->foundCount_e_; i++) {
         description = searchResult->pDescriptions_10_[i];
-        if (description->unknown_c_[0] == 0 || description->unknown_3c_ != 0) continue;
+        if (description->ssid_c_[0] == 0 || description->unknown_3c_ != 0) continue;
         for (j = 0; j < 20; j++) {
-            if (memcmp(description->unknown_4_, accessPoints[j].address_20_, 6) == 0) break;
+            if (memcmp(description->address_4_, accessPoints[j].address_20_, 6) == 0) break;
         }
         if (j == 20) {
             for (j = 0; j < 20; j++) {
@@ -78,10 +78,10 @@ extern "C" ARM void StoreFoundAccessPoints_ov031_02235a44(Struct_ov031_02235a44_
             if (j == 20) return;
         }
         accessPoint = &accessPoints[j];
-        VectorizedInvertedMemcpy(description->unknown_4_, accessPoint->address_20_, 6);
-        VectorizedInvertedMemcpy(description->unknown_c_, accessPoint->ssid_0_, 0x20);
+        VectorizedInvertedMemcpy(description->address_4_, accessPoint->address_20_, 6);
+        VectorizedInvertedMemcpy(description->ssid_c_, accessPoint->ssid_0_, 0x20);
         accessPoint->signalStrength_26_ = searchResult->signalStrengths_50_[i];
-        if (!(description->unknown_2c_ & 0x10)) {
+        if (!(description->flags_2c_ & 0x10)) {
             accessPoint->securityType_28_ = 0;
             continue;
         }

@@ -5,7 +5,7 @@ struct Struct_ov003_0215ec90_2 {
     int pCharacter_4_;
     int pSecondCharacter_8_;
     char unknown_c_[3];
-    unsigned char isDisabled_f_;
+    unsigned char unknown_f_;
 };
 
 struct FontGlyph_0204254c {
@@ -52,7 +52,7 @@ extern "C" ARM int TypeSelectedKeyboardCharacter_ov003_0215ec90(struct Struct_ov
     int textLengthLimit;
     struct Struct_ov003_0215ec90_2* selectedKey = keyboard->pSelectedKey_0_;
     if (selectedKey != 0) {
-        if (selectedKey->isDisabled_f_ != 0) {
+        if (selectedKey->unknown_f_ != 0) {
             return 0xd;
         }
 

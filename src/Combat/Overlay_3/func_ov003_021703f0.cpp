@@ -23,13 +23,13 @@ struct Struct_ov003_021703f0 {
     char unknown_9_[0x3c - 0x9];
     struct TextWindowManager_0205d81c* pWindowManager_3c_;
     char unknown_40_[4];
-    unsigned char* pTextWindow_44_;
+    unsigned char* pTextWindows_44_;
 };
 
 // USA: GetGuestListCursorPosition_ov003_021703f0
 extern "C" ARM void GetGuestListCursorPosition_ov003_021703f0(struct Struct_ov003_021703f0* guestList, short* outX, short* outY) {
     if (guestList->state_1_ == 5) {
-        if (guestList->pTextWindow_44_ != 0 && IsTextWindowOpen_0204c7e0(guestList->pTextWindow_44_) != 0) {
+        if (guestList->pTextWindows_44_ != 0 && IsTextWindowOpen_0204c7e0(guestList->pTextWindows_44_) != 0) {
 #if defined(jpn)
             *outX = 0x2c;
             *outY = guestList->menuCursorIndex_8_ * 17 + 0x3a;

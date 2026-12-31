@@ -6,7 +6,7 @@ extern "C" int GetWirelessChannelMask_020d4aa8(void);
 extern "C" unsigned short func_020d4be8(void);
 
 struct WirelessSearchSettings_02101680 {
-    int pResultBuffer_0_;
+    int unknown_0_;
     unsigned short resultBufferSize_4_;
     unsigned short channelMask_6_;
     unsigned short unknown_8_;
@@ -56,7 +56,7 @@ extern "C" ARM int StartWirelessChannelSearch_0202cddc(void) {
     }
 
     gWirelessSearchSettings_02101680.unknown_8_ = func_020d4be8();
-    gWirelessSearchSettings_02101680.pResultBuffer_0_ = (int)&gWirelessScanBuffer_02101b80;
+    gWirelessSearchSettings_02101680.unknown_0_ = (int)&gWirelessScanBuffer_02101b80;
     gWirelessSearchSettings_02101680.resultBufferSize_4_ = 0x400;
     gWirelessSearchSettings_02101680.unknown_10_ = 1;
     gWirelessSearchSettings_02101680.unknown_12_ = 0;

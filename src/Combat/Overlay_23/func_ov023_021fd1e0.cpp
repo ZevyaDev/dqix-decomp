@@ -9,8 +9,8 @@ struct Struct_ov011_02186548 {
     char unknown_c_[4];
     int pFileName_10_;
     char unknown_14_[0xc];
-    int fontSetId_20_;
-    int nextFontSetId_24_;
+    int unknown_20_;
+    int unknown_24_;
     unsigned char unknown_28_;
     unsigned char unknown_29_;
 };
@@ -26,8 +26,8 @@ extern "C" ARM int func_ov023_021fd1e0(struct Struct_ov011_02186548* arg0, int a
     arg0->type_4_ = 0xd;
     arg0->id_6_ = arg2;
     arg0->heapId_8_ = arg3;
-    arg0->fontSetId_20_ = arg4->unknown_0_;
-    arg0->nextFontSetId_24_ = arg4->unknown_4_;
+    arg0->unknown_20_ = arg4->unknown_0_;
+    arg0->unknown_24_ = arg4->unknown_4_;
     arg0->unknown_28_ = arg5->unknown_0_;
     arg0->unknown_29_ = arg5->unknown_1_;
     return 1;

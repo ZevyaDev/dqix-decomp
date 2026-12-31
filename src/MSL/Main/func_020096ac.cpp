@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020096ac {
-    unsigned char sign_0_;
+    unsigned char unknown_0_;
     char unknown_1_;
     unsigned short exponent_2_;
     unsigned char digitCount_4_;
@@ -10,7 +10,7 @@ struct Struct_020096ac {
 
 // USA: SetDecimalFromUnsignedInteger_020096ac
 extern "C" ARM void SetDecimalFromUnsignedInteger_020096ac(Struct_020096ac* decimal, unsigned long long value) {
-    decimal->sign_0_ = 0;
+    decimal->unknown_0_ = 0;
     decimal->digitCount_4_ = 0;
     if (value != 0) {
         do {
