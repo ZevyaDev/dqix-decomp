@@ -20,8 +20,8 @@ struct Struct_ov017_021cd608_3 {
     unsigned short unknown_8_;
 };
 
-extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" int SetBattleRecords_020ac494(void* records);
@@ -49,8 +49,8 @@ struct Struct_ov017_021cd608_4 {
 };
 
 struct Struct_ov017_021cd608 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_[4];
+    unsigned short fieldMonsterId_0_;
+    unsigned short experienceLow_2_[4];
     unsigned char unknown_a_[4];
     unsigned char unknown_e_;
     unsigned char unknown_f_;
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
     struct Struct_ov017_021cd608_4 var4;
 
     struct Struct_ov017_021cd608_3* var5 = func_ov017_021b8478(var1);
-    if (var5->unknown_8_ != var2->unknown_0_) {
+    if (var5->unknown_8_ != var2->fieldMonsterId_0_) {
         return;
     }
     void* var6 = func_ov017_021b8468(var1);
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
         return;
     }
     for (var0 = 0; var0 < 4; var0++) {
-        var3[var0] = var2->unknown_2_[var0] + (var2->unknown_a_[var0] << 16);
+        var3[var0] = var2->experienceLow_2_[var0] + (var2->unknown_a_[var0] << 16);
     }
     if (var2->unknown_f_) {
         int var7 = GetProtagonistObjectIndex_020100a8(GameState::GetInstance());

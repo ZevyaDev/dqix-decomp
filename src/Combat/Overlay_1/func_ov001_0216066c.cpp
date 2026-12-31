@@ -17,9 +17,9 @@ struct Struct_0203d028_18;
 
 struct Struct_ov001_0216066c {
     int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_;
-    SafeAllocator* unknown_c_;
+    void* pFileData_4_;
+    unsigned int fileSize_8_;
+    SafeAllocator* pAllocator_c_;
     int unknown_10_;
     char unknown_14_[0xc];
 };
@@ -56,9 +56,9 @@ extern "C" ARM int func_ov001_0216066c(void* arg0) {
     }
     var6 = var5->Allocate(0xac);
     ((Object3D*)var6)->Initialize();
-    var1.unknown_4_ = var2;
-    var1.unknown_c_ = var5;
-    var1.unknown_8_ = var3;
+    var1.pFileData_4_ = var2;
+    var1.pAllocator_c_ = var5;
+    var1.fileSize_8_ = var3;
     var1.unknown_10_ = 1;
     ((Object3D*)((int)var6))->LoadFromCHRArchive((ObjectArchiveLoadInfo*)((int)&var1));
     BackgroundLoader::RemoveLockGlobal();

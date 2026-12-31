@@ -18,20 +18,20 @@ struct Struct_0201edf0_2 {
 
 struct Struct_0201f214 {
     char unknown_0_[0xc];
-    struct Struct_0201edf0_2* unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    struct Struct_0201edf0_2* pRecords_c_;
+    int entryCount_10_;
+    int entryCapacity_14_;
 };
 
 // USA: func_0201f214
 extern "C" ARM void func_0201f214(struct Struct_0201f214* arg0, struct Struct_0201edf0_2* arg1) {
-    int var0 = arg0->unknown_10_;
+    int var0 = arg0->entryCount_10_;
     struct Struct_0201edf0_2* var1;
-    if (arg0->unknown_14_ <= var0) {
+    if (arg0->entryCapacity_14_ <= var0) {
         return;
     }
-    arg0->unknown_10_ = var0 + 1;
-    var1 = &arg0->unknown_c_[var0];
+    arg0->entryCount_10_ = var0 + 1;
+    var1 = &arg0->pRecords_c_[var0];
     var1->unknown_0_ = arg1->unknown_0_;
     var1->unknown_2_ = arg1->unknown_2_;
     var1->unknown_4_ = arg1->unknown_4_;

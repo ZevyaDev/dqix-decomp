@@ -18,11 +18,11 @@ extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
 struct Struct_0206cb48 {
     unsigned char unknown_0_[0x38];
-    int unknown_38_;
+    int moveSpeed_38_;
     unsigned char unknown_3c_[0x44 - 0x3c];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
-    struct Struct_0206cb48* unknown_70_;
+    struct Struct_0206cb48* pNextForNPC_70_;
 };
 
 // USA: func_0206cb48
@@ -34,14 +34,14 @@ extern "C" ARM int func_0206cb48(void* arg0) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;
     }
-    var0->unknown_38_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
+    var0->moveSpeed_38_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
     return 1;
 }

@@ -2,7 +2,7 @@
 
 struct Struct_ov017_021b04c0 {
 	char unknown_0_[0xa];
-	unsigned char unknown_a_;
+	unsigned char step_a_;
 	char unknown_b_[0x21 - 0xb];
 	unsigned char unknown_21_;
 	unsigned char unknown_22_;
@@ -17,5 +17,5 @@ extern "C" ARM unsigned char func_ov017_021b04c0(Struct_ov017_021b04c0* arg0) {
 		arg0->unknown_22_ = 0;
 		return 7;
 	}
-	return arg0->unknown_a_;
+	return arg0->step_a_;
 }

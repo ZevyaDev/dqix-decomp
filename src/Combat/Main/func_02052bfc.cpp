@@ -35,9 +35,9 @@ struct Struct_0201bc94 {
 
 struct Struct_02052bfc {
     char unknown_0_[0x480];
-    uint64_t unknown_480_;
+    uint64_t hideStartTimestamp_480_;
     char unknown_488_[0x56c - 0x488];
-    unsigned char unknown_56c_;
+    unsigned char isHiddenFromMonsters_56c_;
     unsigned char unknown_56d_;
 };
 
@@ -70,16 +70,16 @@ extern "C" ARM void func_02052bfc(struct Struct_02052bfc_2* arg0) {
     unsigned char var5 = arg0->unknown_4_ & 0xff;
 
     if (!IsInParty_02086ef0(var3, var5)) return;
-    if (arg0->unknown_150_->unknown_56c_ == 0) return;
+    if (arg0->unknown_150_->isHiddenFromMonsters_56c_ == 0) return;
 
-    uint64_t var6 = GetCurrentTimestamp() - arg0->unknown_150_->unknown_480_;
+    uint64_t var6 = GetCurrentTimestamp() - arg0->unknown_150_->hideStartTimestamp_480_;
     long long var7 = _ll_udiv(var6 << 6, 0x1ff6210);
 
     if (!IsQueueEmpty_02046b08((void**)var2)) return;
     if (var7 < 0x12c && CanHideFromMonstersInZone_0201bc94(var4)) return;
 
     char var8[0x80];
-    arg0->unknown_150_->unknown_56c_ = 0;
+    arg0->unknown_150_->isHiddenFromMonsters_56c_ = 0;
     if (var5 == *(short*)((char*)var0->GetUnknownGameObject() + 4)) {
         if (arg0->unknown_150_->unknown_56d_ != 0) {
             #if defined(jpn)

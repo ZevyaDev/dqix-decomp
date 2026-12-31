@@ -15,15 +15,15 @@ extern "C" void func_0201bf84(unsigned char* arg0, int arg1);
 
 struct Struct_ov017_021cdb4c {
     char unknown_0_[4];
-    signed char unknown_4_;
+    signed char recipientIndex_4_;
     unsigned char unknown_5_;
-    unsigned short unknown_6_;
+    unsigned short flagIndex_6_;
     int unknown_8_;
 };
 
 // USA: func_ov017_021cdb4c
 extern "C" ARM void func_ov017_021cdb4c(void* arg0, struct Struct_ov017_021cdb4c* arg1, int arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
-    if (arg1->unknown_4_ >= 0 && arg1->unknown_4_ != GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
+    if (arg1->recipientIndex_4_ >= 0 && arg1->recipientIndex_4_ != GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
         return;
     }
 
@@ -39,13 +39,13 @@ extern "C" ARM void func_ov017_021cdb4c(void* arg0, struct Struct_ov017_021cdb4c
     case 6:
         break;
     case 1:
-        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->unknown_6_ + 0x212, arg1->unknown_8_);
+        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->flagIndex_6_ + 0x212, arg1->unknown_8_);
         break;
     case 8:
-        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->unknown_6_ + 0x79e, arg1->unknown_8_);
+        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->flagIndex_6_ + 0x79e, arg1->unknown_8_);
         break;
     case 7:
-        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->unknown_6_ + 0x33e, arg1->unknown_8_);
+        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->flagIndex_6_ + 0x33e, arg1->unknown_8_);
         func_0201bf84(var1, 1);
         break;
     default:

@@ -6,7 +6,7 @@ struct Struct_0201c3a4 { int unknown_0_; void* unknown_4_; };
 
 struct Struct_0201c470 { unsigned char unknown_0_[31]; };
 struct Struct_0201c3a4_2 { struct Struct_0201c470 unknown_0_; unsigned char unknown_1f_; };
-struct Struct_0201c470_2 { struct Struct_0201c3a4_2* unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_0201c470_2 { struct Struct_0201c3a4_2* pEntries_0_; int entryCapacity_4_; int unknown_8_; };
 extern "C" void func_0201c470(struct Struct_0201c470_2* arg0, struct Struct_0201c3a4_2* arg1);
 
 struct Struct_020fdc14_3 {

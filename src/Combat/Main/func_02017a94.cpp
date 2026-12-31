@@ -28,10 +28,10 @@ struct Struct_02017a94_2 {
 
 struct Struct_02017a94_3 {
     unsigned char unknown_0_[0x2d];
-    unsigned char unknown_2d_;
-    unsigned short unknown_2e_;
+    unsigned char bmdjEntryId_2d_;
+    unsigned short doorFlagsAndSoundIndex_2e_;
     unsigned char unknown_30_[0x70 - 0x30];
-    struct Struct_02017a94_3* unknown_70_;
+    struct Struct_02017a94_3* pNext_70_;
 };
 
 struct Struct_02017a94_4 {
@@ -84,13 +84,13 @@ extern "C" ARM void func_02017a94(Zone3D* arg0) {
                             var7 = (struct Struct_02017a94_3*)
                                 GetFirstZoneFeatureOfType_0201e838((unsigned char*)&arg0->substruct_6c_, 2);
                             while (var7 != NULL) {
-                                if (var7->unknown_2d_ == var6->unknown_0_) {
-                                    var8 = var7->unknown_2e_;
+                                if (var7->bmdjEntryId_2d_ == var6->unknown_0_) {
+                                    var8 = var7->doorFlagsAndSoundIndex_2e_;
                                     var9 = (unsigned short)(((var8 << 16) >> 20) | 1);
-                                    var7->unknown_2e_ = (var8 & 0xffff000f) | ((unsigned int)(var9 << 20) >> 16);
+                                    var7->doorFlagsAndSoundIndex_2e_ = (var8 & 0xffff000f) | ((unsigned int)(var9 << 20) >> 16);
                                     break;
                                 }
-                                var7 = var7->unknown_70_;
+                                var7 = var7->pNext_70_;
                             }
                         }
                     }

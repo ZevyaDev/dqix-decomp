@@ -10,16 +10,16 @@
 #endif
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021ccb58 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	char unknown_1_[3];
-	unsigned int unknown_4_[3];
-	unsigned short unknown_10_;
-	unsigned char unknown_12_;
+	unsigned int experience_4_[3];
+	unsigned short memberIndex_10_;
+	unsigned char firstVocation_12_;
 };
 
 // USA: func_ov017_021ccb58
@@ -32,13 +32,13 @@ extern "C" ARM void func_ov017_021ccb58(int arg0, int arg1) {
 
 	void* var3 = func_0202ae24();
 	Struct_ov017_021ccb58 var4;
-	var4.unknown_0_ = 0xd;
-	var4.unknown_10_ = (unsigned short)arg0;
-	var4.unknown_12_ = (unsigned char)arg1;
+	var4.kind_0_ = 0xd;
+	var4.memberIndex_10_ = (unsigned short)arg0;
+	var4.firstVocation_12_ = (unsigned char)arg1;
 	unsigned char var5 = 0;
 	while (var5 < 3) {
 		unsigned int var6 = *(unsigned int*)(var2 + (var5 + arg1) * 4 + 0x138);
-		var4.unknown_4_[var5] = var6;
+		var4.experience_4_[var5] = var6;
 		var5++;
 	}
 	QueueOutgoingPacket_0205e330(var3, &var4, 0);

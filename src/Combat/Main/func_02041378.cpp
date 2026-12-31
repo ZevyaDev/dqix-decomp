@@ -6,17 +6,17 @@
 extern "C" void SetObject3DRotation_0203db34(unsigned char *object, int x, int y, int z);
 
 struct Struct_02041378 {
-    Object3D unknown_0_;
-    unsigned short unknown_ac_;
+    Object3D obj3D_0_;
+    unsigned short flags_ac_;
     unsigned short unknown_ae_;
-    fix32_t unknown_b0_;
+    fix32_t targetFacing_b0_;
 };
 
 // USA: func_02041378
 extern "C" ARM void func_02041378(void *arg0) {
     Struct_02041378 *var0 = (Struct_02041378 *) arg0;
-    fix32_t var1                     = var0->unknown_b0_;
-    fix32_t var2                    = var0->unknown_0_.rotation_.y;
+    fix32_t var1                     = var0->targetFacing_b0_;
+    fix32_t var2                    = var0->obj3D_0_.rotation_.y;
     if (var2 == var1) {
         return;
     }
@@ -41,7 +41,7 @@ extern "C" ARM void func_02041378(void *arg0) {
         } else {
             var3 = fix32ReduceAngle0To2Pi(var2 + 0x333);
         }
-        var0->unknown_ac_ |= 2;
+        var0->flags_ac_ |= 2;
         var4 = 1;
     } else if (var3 < 0) {
         if (-var3 < 0x333) {
@@ -49,12 +49,12 @@ extern "C" ARM void func_02041378(void *arg0) {
         } else {
             var3 = fix32ReduceAngle0To2Pi(var2 - 0x333);
         }
-        var0->unknown_ac_ |= 2;
+        var0->flags_ac_ |= 2;
         var4 = 1;
     }
 
     if (!var4) {
-        var0->unknown_ac_ &= ~2;
+        var0->flags_ac_ &= ~2;
     }
-    SetObject3DRotation_0203db34((unsigned char *) arg0, var0->unknown_0_.rotation_.x, var3, var0->unknown_0_.rotation_.z);
+    SetObject3DRotation_0203db34((unsigned char *) arg0, var0->obj3D_0_.rotation_.x, var3, var0->obj3D_0_.rotation_.z);
 }

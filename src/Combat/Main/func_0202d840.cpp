@@ -6,22 +6,22 @@ extern "C" int MeasureNextWirelessChannel_0202d788(unsigned short);
 
 struct Struct_0202d840 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
     unsigned short unknown_4_[2];
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short channel_8_;
+    unsigned short bratio_a_;
 };
 
 // USA: func_0202d840
 extern "C" ARM void func_0202d840(struct Struct_0202d840* arg0) {
-    if (arg0->unknown_2_ != 0) {
-        SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
+    if (arg0->errorCode_2_ != 0) {
+        SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         return;
     }
     unsigned short var0 = *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6);
-    unsigned short var1 = arg0->unknown_a_;
-    unsigned short var2 = arg0->unknown_8_;
+    unsigned short var1 = arg0->bratio_a_;
+    unsigned short var2 = arg0->channel_8_;
     if (var0 > var1) {
         *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6) = var1;
         *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc) = 1 << (var2 - 1);

@@ -13,12 +13,12 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" int GetResources_0200fb8c(int* gameState);
 
 struct Struct_ov001_0215eb3c {
-    int unknown_0_[10];
-    int unknown_28_[10];
+    int textureImageStateBase_0_[10];
+    int textureImageStateCurrent_28_[10];
     int unknown_50_;
     int unknown_54_;
-    int unknown_58_[2];
-    int unknown_60_[2];
+    int texturePaletteStateBase_58_[2];
+    int texturePaletteStateCurrent_60_[2];
 };
 
 // USA: func_ov001_0215eb3c
@@ -56,21 +56,21 @@ extern "C" ARM int func_ov001_0215eb3c(void* arg0, int arg1) {
         var3 = (Struct_ov001_0215eb3c*)(var2 + 0xbd0);
         var4 = 0;
         for (var5 = 0; var5 < 10; var5++) {
-            var4 += abs(var3->unknown_0_[var5] - var3->unknown_28_[var5]);
+            var4 += abs(var3->textureImageStateBase_0_[var5] - var3->textureImageStateCurrent_28_[var5]);
         }
         var4 = 0;
         for (var5 = 0; var5 < 2; var5++) {
-            var4 += abs(var3->unknown_58_[var5] - var3->unknown_60_[var5]);
+            var4 += abs(var3->texturePaletteStateBase_58_[var5] - var3->texturePaletteStateCurrent_60_[var5]);
         }
         if (var7 >= 0) {
             var3 = (Struct_ov001_0215eb3c*)(var1 + Enum_ov001_0215eb3c_716 + var7 * 0x70);
             var4 = 0;
             for (var6 = 0; var6 < 10; var6++) {
-                var4 += abs(var3->unknown_0_[var6] - var3->unknown_28_[var6]);
+                var4 += abs(var3->textureImageStateBase_0_[var6] - var3->textureImageStateCurrent_28_[var6]);
             }
             var4 = 0;
             for (var6 = 0; var6 < 2; var6++) {
-                var4 += abs(var3->unknown_58_[var6] - var3->unknown_60_[var6]);
+                var4 += abs(var3->texturePaletteStateBase_58_[var6] - var3->texturePaletteStateCurrent_60_[var6]);
             }
         }
     }

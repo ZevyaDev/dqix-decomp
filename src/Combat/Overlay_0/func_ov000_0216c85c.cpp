@@ -13,10 +13,10 @@ extern struct BACTParseState_ov000_02184264_2 gBACTParseState_ov000_02184264;
 struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 
 struct Struct_ov000_0216c85c {
-    int unknown_0_;
+    int opcode_0_;
     int unknown_4_;
-    int unknown_8_;
-    unsigned short unknown_c_;
+    int selector_8_;
+    unsigned short slotIndex_c_;
     unsigned char unknown_e_;
 };
 
@@ -35,10 +35,10 @@ extern "C" ARM int func_ov000_0216c85c(struct Struct_0201c1c8* arg0, int arg1) {
     if (arg1 >= 3) {
         var3 = ((Script::Parameter*)&arg0[2])->ToInt();
     }
-    var0->unknown_8_ = var2;
-    var0->unknown_c_ = var1 - 0x1a;
+    var0->selector_8_ = var2;
+    var0->slotIndex_c_ = var1 - 0x1a;
     var0->unknown_e_ = var3;
-    var0->unknown_0_ = 0x73;
+    var0->opcode_0_ = 0x73;
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;
 }

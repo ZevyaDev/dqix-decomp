@@ -10,9 +10,9 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cc1f8 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	char unknown_1_[3];
-	unsigned char unknown_4_;
+	unsigned char memberIndex_4_;
 	unsigned char unknown_5_;
 	unsigned char unknown_6_[4];
 	unsigned char unknown_a_;
@@ -25,8 +25,8 @@ extern "C" ARM void func_ov017_021cc1f8(int arg0, const char* arg1, int arg2, in
 	if (arg0 == GetOwnPartyLeaderObjectIndex_020100b0(var0)) {
 		void* var1 = func_0202ae24();
 		struct Struct_ov017_021cc1f8 var2;
-		var2.unknown_0_ = 5;
-		var2.unknown_4_ = (unsigned char)arg0;
+		var2.kind_0_ = 5;
+		var2.memberIndex_4_ = (unsigned char)arg0;
 		int var3;
 		for (var3 = 0; var3 < arg2; var3++) {
 			var2.unknown_6_[var3] = arg1[var3];

@@ -5,11 +5,11 @@
 struct Struct_0201b678 {
     int unknown_0_;
     int unknown_4_;
-    Vector3fix unknown_8_;
+    Vector3fix center_8_;
     char unknown_14_[0x28];
-    int unknown_3c_;
+    int radius_3c_;
     char unknown_40_[0x30];
-    Struct_0201b678* unknown_70_;
+    Struct_0201b678* pNext_70_;
 };
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char*, unsigned int);
 int Vector3fix_Distance(const Vector3fix*, const Vector3fix*);
@@ -28,9 +28,9 @@ extern "C" ARM Struct_0201b678* func_0201b678(Zone3D* arg0, const Vector3fix* ar
     var2.x -= arg0->substruct_c_.unknown_38_;
     var2.z -= arg0->substruct_c_.unknown_3c_;
     while (var1) {
-        int var6 = Vector3fix_Distance(&var1->unknown_8_, &var2);
+        int var6 = Vector3fix_Distance(&var1->center_8_, &var2);
         if (var6 < var3) {
-            if (var6 <= var1->unknown_3c_) {
+            if (var6 <= var1->radius_3c_) {
                 var3 = var6;
                 var0 = var1;
             } else if (var6 < var4) {
@@ -38,7 +38,7 @@ extern "C" ARM Struct_0201b678* func_0201b678(Zone3D* arg0, const Vector3fix* ar
                 var5 = var1;
             }
         }
-        var1 = var1->unknown_70_;
+        var1 = var1->pNext_70_;
     }
     if (var0) return var0;
     if (!var5) var5 = 0;

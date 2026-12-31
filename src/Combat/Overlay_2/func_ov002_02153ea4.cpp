@@ -23,11 +23,11 @@ struct Struct_ov002_02153ea4 {
 
 struct Struct_ov002_02153ea4_2 {
     unsigned char unknown_0_[2];
-    signed char unknown_2_;
-    unsigned char unknown_3_;
+    signed char casterIndex_2_;
+    unsigned char targetCount_3_;
     signed char unknown_4_[4];
-    Struct_ov002_02153ea4 unknown_8_[4];
-    Struct_ov002_02153ea4 unknown_20_[4];
+    Struct_ov002_02153ea4 effectResults_8_[4];
+    Struct_ov002_02153ea4 addedEffectResults_20_[4];
 };
 
 extern "C" void func_ov002_02153e90(Struct_ov002_02153ea4 *arg0);
@@ -42,16 +42,16 @@ extern "C" ARM int func_ov002_02153ea4(void *arg0, Struct_ov002_02153ea4_2 *arg1
     Party_02048150 *var0 = (Party_02048150 *)GetParty_02010828(GameState::GetInstance());
     int *var1                         = func_0202ae18();
     int var2                    = 0;
-    Struct_ov002_02153ea4 *var3         = arg1->unknown_8_;
-    if (arg3) var3 = arg1->unknown_20_;
+    Struct_ov002_02153ea4 *var3         = arg1->effectResults_8_;
+    if (arg3) var3 = arg1->addedEffectResults_20_;
     for (int var4 = 0; var4 < 4; var4++) {
         func_ov002_02153e90(&var3[var4]);
     }
-    for (int var5 = 0; var5 < arg1->unknown_3_; var5++) {
+    for (int var5 = 0; var5 < arg1->targetCount_3_; var5++) {
         Struct_ov002_02153ea4 *var6 = &var3[var5];
         int var7           = arg1->unknown_4_[var5];
         if (!IsInParty_02086ef0(var0, var7)) var6->unknown_4_ = 1;
-        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var7, arg1->unknown_2_)) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var7, arg1->casterIndex_2_)) {
             var6->result_0_ = 1;
             continue;
         }

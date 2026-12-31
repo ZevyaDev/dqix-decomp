@@ -25,13 +25,13 @@ enum { Enum_ov030_021d8a40_14016 = 0x36c0, Enum_ov030_021d8a40_33 = 33, Enum_ov0
 
 struct Struct_ov030_021d8a40 {
     int unknown_0_;
-    SafeAllocator unknown_4_[10];
+    SafeAllocator allocators_4_[10];
     unsigned char unknown_cc_[0x52c - 0xcc];
-    SafeAllocator unknown_52c_;
-    SafeAllocator unknown_540_;
-    SafeAllocator unknown_554_;
+    SafeAllocator animationAllocator_52c_;
+    SafeAllocator extraAnimationAllocator_540_;
+    SafeAllocator archiveAllocator_554_;
     unsigned char unknown_568_[0x5d8 - 0x568];
-    SafeAllocator unknown_5d8_;
+    SafeAllocator allocator_5d8_;
 };
 
 struct Struct_ov030_021d8a40_2 {
@@ -282,15 +282,15 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         SafeAllocator* var85;
         Struct_ov030_021d8a40* var86 = var0->partyMemberSlots_12c8_;
         do {
-            var85 = var86->unknown_4_;
+            var85 = var86->allocators_4_;
             do {
                 var85->ResetAllocatorPointer();
                 var85++;
-            } while (var85 < var86->unknown_4_ + 10);
-            var86->unknown_52c_.ResetAllocatorPointer();
-            var86->unknown_540_.ResetAllocatorPointer();
-            var86->unknown_554_.ResetAllocatorPointer();
-            var86->unknown_5d8_.ResetAllocatorPointer();
+            } while (var85 < var86->allocators_4_ + 10);
+            var86->animationAllocator_52c_.ResetAllocatorPointer();
+            var86->extraAnimationAllocator_540_.ResetAllocatorPointer();
+            var86->archiveAllocator_554_.ResetAllocatorPointer();
+            var86->allocator_5d8_.ResetAllocatorPointer();
             var86++;
         } while (var86 < var0->partyMemberSlots_12c8_ + 4);
         var0->allocator_2b0c_.ResetAllocatorPointer();

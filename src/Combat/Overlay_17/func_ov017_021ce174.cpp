@@ -21,7 +21,7 @@ struct Struct_ov017_021ce174 {
     unsigned char unknown_4_0_ : 7;
     unsigned char unknown_4_7_ : 1;
     short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short flagIndex_8_;
 };
 
 // USA: func_ov017_021ce174
@@ -50,13 +50,13 @@ extern "C" ARM void func_ov017_021ce174(void* arg0, struct Struct_ov017_021ce174
         SetStorySubStep_020107dc(arg2, arg1->unknown_6_);
         break;
     case 3:
-        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->unknown_8_, arg1->unknown_6_);
+        SetFlag_0206df6c(var0, var0 + 0x8c, arg1->flagIndex_8_, arg1->unknown_6_);
         break;
     case 4:
-        SetFlag_0206df6c(var0, var0 + var0[0x332] * 0x1c + 0x3, arg1->unknown_8_, arg1->unknown_6_);
+        SetFlag_0206df6c(var0, var0 + var0[0x332] * 0x1c + 0x3, arg1->flagIndex_8_, arg1->unknown_6_);
         break;
     case 5:
-        SetFlag_0206df6c(var0, var0 + var0[0x332] * 0x1c + 0x10, arg1->unknown_8_, arg1->unknown_6_);
+        SetFlag_0206df6c(var0, var0 + var0[0x332] * 0x1c + 0x10, arg1->flagIndex_8_, arg1->unknown_6_);
         break;
     default:
         break;
