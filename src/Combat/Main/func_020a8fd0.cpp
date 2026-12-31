@@ -36,10 +36,10 @@ extern "C" struct Struct_020a8fd0_3* CopyMonsterBattleDataOverride_020a9304(stru
 extern "C" unsigned short func_020a8e80(struct Struct_020a8e80* arg0);
 
 struct Struct_020a8fd0 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
     unsigned int unknown_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
-    struct Struct_020a8fd0_3* unknown_4_;
+    unsigned int isResolved_3_7_ : 1;
+    struct Struct_020a8fd0_3* pEntries_4_;
     void* unknown_8_;
 };
 
@@ -49,89 +49,89 @@ static inline void inline_020a8fd0(struct Struct_020a8fd0_3* arg0, struct Struct
     CopyMonsterBattleDataOverride_020a9304(arg1, &var0);
 }
 
-// USA: func_020a8fd0
-extern "C" ARM void func_020a8fd0(struct Struct_020a8fd0* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3, short* arg4, short arg5) {
-    struct Struct_020a8fd0 var0;
-    int var1;
-    int var2;
-    short* var3;
-    int var4;
-    int var5;
-    int var6;
-    struct Struct_020a8fd0_3* var7;
-    int var8;
-    int var9;
-    struct Struct_020a8fd0_3* var10;
-    struct Struct_020a8fd0_3* var11;
-    int var12;
-    struct Struct_020a8fd0_3* var13;
-    int var14;
-    int var15;
-    int var16;
-    if (arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0 || arg5 <= 0) return;
-    memset(arg0, 0, sizeof(struct Struct_020a8fd0));
-    memset(&var0, 0, sizeof(struct Struct_020a8fd0));
-    if (arg2 != 0) {
-        memcpy(&var0, arg2, 4);
-        var0.unknown_4_ = (struct Struct_020a8fd0_3*)((char*)arg2 + 4);
-        var0.unknown_8_ = (char*)arg2 + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&var0) + 4);
-        if (!var0.unknown_3_7_) {
-            func_020a8f70((struct Struct_020a8f70*)&var0, 0);
-            var0.unknown_3_7_ = 1;
-            ((struct Struct_020a8fd0*)arg2)->unknown_3_7_ = 1;
+// USA: BuildMonsterBattleDataOverrides_020a8fd0
+extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8fd0* overrides, SafeAllocator* allocator, void* fileData, unsigned int fileSize, short* monsterIds, short monsterIdCount) {
+    struct Struct_020a8fd0 fileTable;
+    int sortEnd;
+    int entryCount;
+    short* monsterIdCursor;
+    int foundCount;
+    int countingIndex;
+    int idCount;
+    struct Struct_020a8fd0_3* destination;
+    int copyingIndex;
+    int forwardIndex;
+    struct Struct_020a8fd0_3* previousEntry;
+    struct Struct_020a8fd0_3* entry;
+    int lastBackwardSwapIndex;
+    struct Struct_020a8fd0_3* backwardEntry;
+    int lastSwapIndex;
+    int backwardIndex;
+    int sortStart;
+    if (allocator == 0 || fileData == 0 || fileSize == 0 || monsterIds == 0 || monsterIdCount <= 0) return;
+    memset(overrides, 0, sizeof(struct Struct_020a8fd0));
+    memset(&fileTable, 0, sizeof(struct Struct_020a8fd0));
+    if (fileData != 0) {
+        memcpy(&fileTable, fileData, 4);
+        fileTable.pEntries_4_ = (struct Struct_020a8fd0_3*)((char*)fileData + 4);
+        fileTable.unknown_8_ = (char*)fileData + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&fileTable) + 4);
+        if (!fileTable.isResolved_3_7_) {
+            func_020a8f70((struct Struct_020a8f70*)&fileTable, 0);
+            fileTable.isResolved_3_7_ = 1;
+            ((struct Struct_020a8fd0*)fileData)->isResolved_3_7_ = 1;
         }
     }
-    var4 = 0;
-    var3 = arg4;
-    var6 = arg5;
-    for (var5 = 0; var5 < var6; var5++, var3++) {
-        if (func_020a9288((struct Struct_020a8fd0_2*)&var0, *var3, (Type_020a8fd0)func_020a8e80) != 0) {
-            var4++;
+    foundCount = 0;
+    monsterIdCursor = monsterIds;
+    idCount = monsterIdCount;
+    for (countingIndex = 0; countingIndex < idCount; countingIndex++, monsterIdCursor++) {
+        if (func_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80) != 0) {
+            foundCount++;
         }
     }
-    arg0->unknown_4_ = (struct Struct_020a8fd0_3*)arg1->Allocate(var4 * sizeof(struct Struct_020a8fd0_3));
-    if (arg0->unknown_4_ != 0) {
-        arg0->unknown_0_0_ = var4;
-        var3 = arg4;
-        var7 = arg0->unknown_4_;
-        for (var8 = 0; var8 < var6; var8++, var3++) {
-            void* var17 = func_020a9288((struct Struct_020a8fd0_2*)&var0, *var3, (Type_020a8fd0)func_020a8e80);
-            if (var17 != 0) {
-                memcpy(var7, var17, sizeof(struct Struct_020a8fd0_3));
-                var7++;
+    overrides->pEntries_4_ = (struct Struct_020a8fd0_3*)allocator->Allocate(foundCount * sizeof(struct Struct_020a8fd0_3));
+    if (overrides->pEntries_4_ != 0) {
+        overrides->entryCount_0_0_ = foundCount;
+        monsterIdCursor = monsterIds;
+        destination = overrides->pEntries_4_;
+        for (copyingIndex = 0; copyingIndex < idCount; copyingIndex++, monsterIdCursor++) {
+            void* foundEntry = func_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80);
+            if (foundEntry != 0) {
+                memcpy(destination, foundEntry, sizeof(struct Struct_020a8fd0_3));
+                destination++;
             }
         }
     }
-    if (var4 < 2 || arg0 == 0) return;
-    var2 = arg0->unknown_0_0_;
-    if (arg0->unknown_4_ == 0 || var2 == 0) return;
-    var16 = 0;
-    var1 = var2 - 1;
+    if (foundCount < 2 || overrides == 0) return;
+    entryCount = overrides->entryCount_0_0_;
+    if (overrides->pEntries_4_ == 0 || entryCount == 0) return;
+    sortStart = 0;
+    sortEnd = entryCount - 1;
     for (;;) {
-        var14 = -1;
-        var11 = arg0->unknown_4_ + var16;
-        for (var9 = var16; var9 < var1; var9++) {
-            if (var11[0].monsterId_0_ > var11[1].monsterId_0_) {
-                var14 = var9;
-                inline_020a8fd0(&var11[0], &var11[1]);
+        lastSwapIndex = -1;
+        entry = overrides->pEntries_4_ + sortStart;
+        for (forwardIndex = sortStart; forwardIndex < sortEnd; forwardIndex++) {
+            if (entry[0].monsterId_0_ > entry[1].monsterId_0_) {
+                lastSwapIndex = forwardIndex;
+                inline_020a8fd0(&entry[0], &entry[1]);
             }
-            var11++;
+            entry++;
         }
-        if (var14 == -1) break;
-        var1 = var14;
-        var12 = -1;
-        var13 = arg0->unknown_4_ + var1;
-        for (var15 = var1; var15 > var16; var15--) {
-            var10 = var13 - 1;
-            if (var10->monsterId_0_ > var13->monsterId_0_) {
-                var12 = var15;
-                struct Struct_020a8fd0_3 var18 = *var13;
-                CopyMonsterBattleDataOverride_020a9304(var13, var10);
-                CopyMonsterBattleDataOverride_020a9304(var10, &var18);
+        if (lastSwapIndex == -1) break;
+        sortEnd = lastSwapIndex;
+        lastBackwardSwapIndex = -1;
+        backwardEntry = overrides->pEntries_4_ + sortEnd;
+        for (backwardIndex = sortEnd; backwardIndex > sortStart; backwardIndex--) {
+            previousEntry = backwardEntry - 1;
+            if (previousEntry->monsterId_0_ > backwardEntry->monsterId_0_) {
+                lastBackwardSwapIndex = backwardIndex;
+                struct Struct_020a8fd0_3 backwardSwapCopy = *backwardEntry;
+                CopyMonsterBattleDataOverride_020a9304(backwardEntry, previousEntry);
+                CopyMonsterBattleDataOverride_020a9304(previousEntry, &backwardSwapCopy);
             }
-            var13 = var10;
+            backwardEntry = previousEntry;
         }
-        if (var12 == -1) break;
-        var16 = var12;
+        if (lastBackwardSwapIndex == -1) break;
+        sortStart = lastBackwardSwapIndex;
     }
 }

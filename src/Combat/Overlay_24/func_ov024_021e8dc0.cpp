@@ -3,7 +3,7 @@
 #include "Util/Random.h"
 
 extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char* memberData);
-extern "C" int func_ov000_021564cc(struct Random* arg0, int arg1);
+extern "C" int RollExtraAttack_ov000_021564cc(struct Random* battle, int attackerIndex);
 
 struct Struct_ov024_021e8dc0 {
 	char unknown_0_[0x10];
@@ -71,7 +71,7 @@ extern "C" ARM int RepeatTargetIndicesPerHit_ov024_021e8dc0(struct Struct_ov024_
 		if (actionData->actionId_4_0_ == 1) {
 			struct Struct_ov024_021e8dc0_4* attackScopeFlags = (struct Struct_ov024_021e8dc0_4*)(partyMember->pPartyMemberData_150_ + 0x2f4);
 			if (!attackScopeFlags) return hitCount;
-			if (!attackScopeFlags->unknown_0_1_ && !attackScopeFlags->unknown_0_0_ && func_ov000_021564cc(actionRunner->pBattle_10_, actorIndex)) {
+			if (!attackScopeFlags->unknown_0_1_ && !attackScopeFlags->unknown_0_0_ && RollExtraAttack_ov000_021564cc(actionRunner->pBattle_10_, actorIndex)) {
 				actionRunner->unknown_78_ = 1;
 				actionRunner->isMultiHit_7a_ = 1;
 				hitCount++;

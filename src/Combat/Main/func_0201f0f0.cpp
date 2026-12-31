@@ -1,31 +1,31 @@
 #include <globaldefs.h>
 
 struct Struct_0201ec00_2 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned short recordId_0_;
+    unsigned char flags_2_;
+    unsigned char textureFileMask_3_;
     int unknown_4_;
-    int unknown_8_;
+    int pNextVariant_8_;
 };
 
 struct Struct_0201f0f0 {
-    struct Struct_0201ec00_2* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    struct Struct_0201ec00_2* pResourceRecords_0_;
+    int resourceRecordCount_4_;
+    int resourceRecordCapacity_8_;
 };
 
-// USA: func_0201f0f0
-extern "C" ARM void func_0201f0f0(struct Struct_0201f0f0* arg0, struct Struct_0201ec00_2* arg1) {
-    int var0 = arg0->unknown_4_;
-    struct Struct_0201ec00_2* var1;
-    if (arg0->unknown_8_ <= var0) {
+// USA: AddBMDJResourceRecord_0201f0f0
+extern "C" ARM void AddBMDJResourceRecord_0201f0f0(struct Struct_0201f0f0* bmdjData, struct Struct_0201ec00_2* record) {
+    int recordIndex = bmdjData->resourceRecordCount_4_;
+    struct Struct_0201ec00_2* addedRecord;
+    if (bmdjData->resourceRecordCapacity_8_ <= recordIndex) {
         return;
     }
-    arg0->unknown_4_ = var0 + 1;
-    var1 = &arg0->unknown_0_[var0];
-    var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_2_ = arg1->unknown_2_;
-    var1->unknown_3_ = arg1->unknown_3_;
-    var1->unknown_4_ = arg1->unknown_4_;
-    var1->unknown_8_ = arg1->unknown_8_;
+    bmdjData->resourceRecordCount_4_ = recordIndex + 1;
+    addedRecord = &bmdjData->pResourceRecords_0_[recordIndex];
+    addedRecord->recordId_0_ = record->recordId_0_;
+    addedRecord->flags_2_ = record->flags_2_;
+    addedRecord->textureFileMask_3_ = record->textureFileMask_3_;
+    addedRecord->unknown_4_ = record->unknown_4_;
+    addedRecord->pNextVariant_8_ = record->pNextVariant_8_;
 }

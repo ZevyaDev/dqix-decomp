@@ -6,10 +6,10 @@ struct Struct_ov023_021dced4 {
 #else
     char unknown_0_[0x799];
 #endif
-    unsigned char unknown_799_;
+    unsigned char quantity_799_;
 };
 
-// USA: func_ov023_021dced4
-extern "C" ARM void func_ov023_021dced4(void* arg0, unsigned char arg1) {
-    ((Struct_ov023_021dced4*)arg0)->unknown_799_ = arg1;
+// USA: SetItemInfoPanelQuantity_ov023_021dced4
+extern "C" ARM void SetItemInfoPanelQuantity_ov023_021dced4(void* panel, unsigned char quantity) {
+    ((Struct_ov023_021dced4*)panel)->quantity_799_ = quantity;
 }

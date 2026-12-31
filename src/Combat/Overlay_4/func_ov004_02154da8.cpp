@@ -14,7 +14,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" int SetMenuObjectConfirmScriptEntry_ov004_021537a8(void* menu, int objectId, int entryId);
-extern "C" int func_ov023_021e1de8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int CountCollectedWardrobeEntries_ov023_021e1de8(void* sortList, int categoryGroup, int category, int subcategory);
 
 class Struct_ov004_02154da8 {
 public:
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov004_02154da8(void* arg0) {
     unsigned short var2 = 0x1a;
     short var3 = 0;
     for (; var3 <= 0xb; var2++, var3++) {
-        if (func_ov023_021e1de8(var1, -1, 0, var3) == 0) {
+        if (CountCollectedWardrobeEntries_ov023_021e1de8(var1, -1, 0, var3) == 0) {
             SetMenuObjectConfirmScriptEntry_ov004_021537a8(arg0, var2, 0);
         }
     }

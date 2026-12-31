@@ -36,7 +36,7 @@ struct Struct_ov000_0216df00 { int unknown_0_; Vector3i eye_4_; Vector3i unknown
 extern "C" void* func_020100bc(GameState*);
 extern "C" void ResetCameraCommandPlayer_ov001_021588e4(Struct_ov001_02158ae4_3*);
 extern "C" void GetCameraOrbit_0202e7d4(unsigned char*, int*, int*, int*);
-extern "C" Struct_ov001_02158ae4* func_ov001_02158e8c(Struct_ov001_02158ae4_3*, Struct_ov001_02158ae4*, int);
+extern "C" Struct_ov001_02158ae4* FinishCameraCommandAndGetNext_ov001_02158e8c(Struct_ov001_02158ae4_3*, Struct_ov001_02158ae4*, int);
 extern "C" void SetCameraOrbit_0202e5d8(Struct_ov000_0216df00*, int, int, int);
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_ov000_0216df00*);
 typedef int (*Type_01ff8b48_10)(Struct_ov001_02158ae4*, Struct_ov001_02158ae4_3*);
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
                 var0 = 0;
                 break;
             }
-            var0 = func_ov001_02158e8c(arg0, var0, var8);
+            var0 = FinishCameraCommandAndGetNext_ov001_02158e8c(arg0, var0, var8);
         }
         *var9 = var0;
         if (!var0) *var10 = 0;

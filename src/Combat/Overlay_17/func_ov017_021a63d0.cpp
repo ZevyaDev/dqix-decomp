@@ -23,7 +23,7 @@ extern "C" void* func_020daf90(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_02015a2c_2;
-extern "C" int func_02015a2c(struct Struct_02015a2c_2* arg0);
+extern "C" int IsAnyChestOpening_02015a2c(struct Struct_02015a2c_2* zone);
 
 extern "C" int IsLoadingIndicatorShown_020db2d4(void* indicator);
 
@@ -94,7 +94,7 @@ extern "C" ARM void DrawPutMapAwayButton_ov017_021a63d0(unsigned char* gameResou
 
     if (IsInGrotto_020117f0(GameState::GetInstance()) != 0) return;
     if (*(int*)((char*)messageWindow + OFF_998) != 0) return;
-    if (func_02015a2c((struct Struct_02015a2c_2*)zone)) return;
+    if (IsAnyChestOpening_02015a2c((struct Struct_02015a2c_2*)zone)) return;
     if (IsLoadingIndicatorShown_020db2d4(loadingIndicator)) return;
 
     AllocateBGLayerStagingMemory_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + OFF_4094), 2, 0x800);

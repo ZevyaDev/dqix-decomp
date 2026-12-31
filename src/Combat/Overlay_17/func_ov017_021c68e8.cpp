@@ -19,7 +19,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" void func_ov000_02162b70(void* arg0, int arg1, unsigned char arg2);
+extern "C" void SetMemberCommandLocked_ov000_02162b70(void* battleScene, int memberIndex, unsigned char isCommandLocked);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void SetMemberInputDone_ov000_02162c90(char* battleScene, int memberIndex, int isInputDone);
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
 
     if (arg1->recipientIndex_12_ > -1 && arg1->recipientIndex_12_ != GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
         if (arg1->unknown_11_1_) {
-            func_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
+            SetMemberCommandLocked_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
         }
         return;
     }
@@ -112,6 +112,6 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
     }
     SetMemberInputDone_ov000_02162c90((char*)var2, (signed char)arg1->senderIndex_11_2_, arg1->unknown_11_0_ ? 1 : 0);
     if (arg1->unknown_11_1_) {
-        func_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
+        SetMemberCommandLocked_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
     }
 }

@@ -79,60 +79,60 @@ struct Struct_ov006_021537c8 {
     Struct_02071d60* unknown_0_;
 };
 
-// USA: func_ov006_02153f24
-extern "C" ARM short func_ov006_02153f24(Struct_ov006_021537c8* arg0, short arg1) {
-    Struct_ov006_021537d0* var0 = FindAlchemyRecipe_02071d60(arg0->unknown_0_, arg1);
-    if (var0 == 0)
+// USA: CalculateAlchemyRecipeChance_ov006_02153f24
+extern "C" ARM short CalculateAlchemyRecipeChance_ov006_02153f24(Struct_ov006_021537c8* recipeBook, short recipeId) {
+    Struct_ov006_021537d0* recipe = FindAlchemyRecipe_02071d60(recipeBook->unknown_0_, recipeId);
+    if (recipe == 0)
         return 0;
-    short var1 = 100;
-    if (var0->unknown_b_4_ != 0) {
-        GameObject* var2 = GameState::GetInstance()->GetProtagonist();
-        if (var2 != 0) {
-            unsigned short var3 = 0;
-            switch (var0->unknown_b_4_) {
+    short chance = 100;
+    if (recipe->unknown_b_4_ != 0) {
+        GameObject* protagonist = GameState::GetInstance()->GetProtagonist();
+        if (protagonist != 0) {
+            unsigned short statValue = 0;
+            switch (recipe->unknown_b_4_) {
             case 1:
-                var3 = var2->unknown_150_->unknown_0_0_;
+                statValue = protagonist->unknown_150_->unknown_0_0_;
                 break;
             case 2:
-                var3 = var2->unknown_150_->unknown_1_2_;
+                statValue = protagonist->unknown_150_->unknown_1_2_;
                 break;
             case 3:
-                var3 = var2->unknown_150_->unknown_2_4_;
+                statValue = protagonist->unknown_150_->unknown_2_4_;
                 break;
             case 4:
-                var3 = var2->unknown_150_->unknown_4_0_;
+                statValue = protagonist->unknown_150_->unknown_4_0_;
                 break;
             case 5:
-                var3 = var2->unknown_150_->unknown_5_2_;
+                statValue = protagonist->unknown_150_->unknown_5_2_;
                 break;
             case 6:
-                var3 = var2->unknown_150_->unknown_6_4_;
+                statValue = protagonist->unknown_150_->unknown_6_4_;
                 break;
             case 7:
-                var3 = var2->unknown_150_->unknown_8_0_;
+                statValue = protagonist->unknown_150_->unknown_8_0_;
                 break;
             case 8:
-                var3 = var2->unknown_134_->primaryStats.maxHP;
+                statValue = protagonist->unknown_134_->primaryStats.maxHP;
                 break;
             case 9:
-                var3 = var2->unknown_134_->primaryStats.maxMP;
+                statValue = protagonist->unknown_134_->primaryStats.maxMP;
                 break;
             }
-            unsigned int var4 = var0->unknown_c_0_;
-            unsigned int var5 = var0->unknown_d_2_;
-            float var6 = var5 - var4;
-            unsigned int var7 = var0->unknown_10_0_;
-            float var8 = var0->unknown_11_2_ - var7;
-            var1 = (int)(((float)var3 - var7) * (var6 / var8)) + var4;
-            if (var1 > 100)
-                var1 = 100;
-            else if (var1 < 0)
-                var1 = 0;
-            if (var1 <= var4)
-                var1 = var4;
-            if (var5 <= var1)
-                var1 = var5;
+            unsigned int minChance = recipe->unknown_c_0_;
+            unsigned int maxChance = recipe->unknown_d_2_;
+            float chanceRange = maxChance - minChance;
+            unsigned int statAtMinChance = recipe->unknown_10_0_;
+            float statRange = recipe->unknown_11_2_ - statAtMinChance;
+            chance = (int)(((float)statValue - statAtMinChance) * (chanceRange / statRange)) + minChance;
+            if (chance > 100)
+                chance = 100;
+            else if (chance < 0)
+                chance = 0;
+            if (chance <= minChance)
+                chance = minChance;
+            if (maxChance <= chance)
+                chance = maxChance;
         }
     }
-    return var1;
+    return chance;
 }

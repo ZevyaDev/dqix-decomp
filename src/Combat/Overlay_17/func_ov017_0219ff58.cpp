@@ -36,7 +36,7 @@ struct Struct_ov017_0219ff58_3 {
 };
 
 extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
-extern "C" void func_02011b3c(void* arg0, unsigned char arg1);
+extern "C" void SetRealmOfTheMightyFlags_02011b3c(void* gameState, unsigned char flagMask);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" int RestoreFullHP_02048260(struct Struct_02048260_2* member);
@@ -94,9 +94,9 @@ extern "C" ARM int SendPartyToTemple_ov017_0219ff58(unsigned char* gameResources
             }
         }
 
-        if (isFieldTravel != 0) func_02011b3c(gameState, 2);
-        if (isLoadQueued != 0) func_02011b3c(gameState, 4);
-        if (isPartyRestored != 0) func_02011b3c(gameState, 8);
+        if (isFieldTravel != 0) SetRealmOfTheMightyFlags_02011b3c(gameState, 2);
+        if (isLoadQueued != 0) SetRealmOfTheMightyFlags_02011b3c(gameState, 4);
+        if (isPartyRestored != 0) SetRealmOfTheMightyFlags_02011b3c(gameState, 8);
 
         Struct_ov017_0219ff58 templeZoneEntry;
         InitZoneEntry_02070378((char*)&templeZoneEntry);

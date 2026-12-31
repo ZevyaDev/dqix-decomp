@@ -5,7 +5,7 @@ int TryLockMutex(Mutex*);
 void LockMutex(Mutex*);
 void UnlockMutex(Mutex*);
 extern "C" void FlushStream_02001878(int stream);
-extern "C" void func_0200f368();
+extern "C" void FinishProgramExit_0200f368();
 
 struct Struct_020015e8 {
     unsigned char unknown_0_[0x6c];
@@ -63,5 +63,5 @@ extern "C" ARM void func_020015e8() {
     }
 
     FlushStream_02001878(0);
-    func_0200f368();
+    FinishProgramExit_0200f368();
 }

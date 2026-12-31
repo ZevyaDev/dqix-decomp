@@ -1,45 +1,45 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_022492e2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short left_0_;
+    unsigned short top_2_;
+    unsigned short right_4_;
+    unsigned short bottom_6_;
 };
 
-// USA: func_ov031_0223cc18
-extern "C" ARM void func_ov031_0223cc18(int arg0, int arg1, const Struct_ov031_022492e2* arg2) {
-    if (arg0 == 1) {
-        if (arg1 == 0) {
-            int var0 = arg2->unknown_0_;
-            int var1 = arg2->unknown_2_;
-            int var2 = arg2->unknown_4_;
-            int var3 = arg2->unknown_6_;
-            *(volatile unsigned short*)0x04001040 = ((var0 << 8) & 0xff00) | (var2 & 0xff);
-            *(volatile unsigned short*)0x04001044 = ((var1 << 8) & 0xff00) | (var3 & 0xff);
+// USA: SetWindowRect_ov031_0223cc18
+extern "C" ARM void SetWindowRect_ov031_0223cc18(int isSubScreen, int windowIndex, const Struct_ov031_022492e2* windowRect) {
+    if (isSubScreen == 1) {
+        if (windowIndex == 0) {
+            int subFirstLeft = windowRect->left_0_;
+            int subFirstTop = windowRect->top_2_;
+            int subFirstRight = windowRect->right_4_;
+            int subFirstBottom = windowRect->bottom_6_;
+            *(volatile unsigned short*)0x04001040 = ((subFirstLeft << 8) & 0xff00) | (subFirstRight & 0xff);
+            *(volatile unsigned short*)0x04001044 = ((subFirstTop << 8) & 0xff00) | (subFirstBottom & 0xff);
         } else {
-            int var4 = arg2->unknown_0_;
-            int var5 = arg2->unknown_2_;
-            int var6 = arg2->unknown_4_;
-            int var7 = arg2->unknown_6_;
-            *(volatile unsigned short*)0x04001042 = ((var4 << 8) & 0xff00) | (var6 & 0xff);
-            *(volatile unsigned short*)0x04001046 = ((var5 << 8) & 0xff00) | (var7 & 0xff);
+            int subSecondLeft = windowRect->left_0_;
+            int subSecondTop = windowRect->top_2_;
+            int subSecondRight = windowRect->right_4_;
+            int subSecondBottom = windowRect->bottom_6_;
+            *(volatile unsigned short*)0x04001042 = ((subSecondLeft << 8) & 0xff00) | (subSecondRight & 0xff);
+            *(volatile unsigned short*)0x04001046 = ((subSecondTop << 8) & 0xff00) | (subSecondBottom & 0xff);
         }
     } else {
-        if (arg1 == 0) {
-            int var8 = arg2->unknown_0_;
-            int var9 = arg2->unknown_2_;
-            int var10 = arg2->unknown_4_;
-            int var11 = arg2->unknown_6_;
-            *(volatile unsigned short*)0x04000040 = ((var8 << 8) & 0xff00) | (var10 & 0xff);
-            *(volatile unsigned short*)0x04000044 = ((var9 << 8) & 0xff00) | (var11 & 0xff);
+        if (windowIndex == 0) {
+            int mainFirstLeft = windowRect->left_0_;
+            int mainFirstTop = windowRect->top_2_;
+            int mainFirstRight = windowRect->right_4_;
+            int mainFirstBottom = windowRect->bottom_6_;
+            *(volatile unsigned short*)0x04000040 = ((mainFirstLeft << 8) & 0xff00) | (mainFirstRight & 0xff);
+            *(volatile unsigned short*)0x04000044 = ((mainFirstTop << 8) & 0xff00) | (mainFirstBottom & 0xff);
         } else {
-            int var12 = arg2->unknown_0_;
-            int var13 = arg2->unknown_2_;
-            int var14 = arg2->unknown_4_;
-            int var15 = arg2->unknown_6_;
-            *(volatile unsigned short*)0x04000042 = ((var12 << 8) & 0xff00) | (var14 & 0xff);
-            *(volatile unsigned short*)0x04000046 = ((var13 << 8) & 0xff00) | (var15 & 0xff);
+            int mainSecondLeft = windowRect->left_0_;
+            int mainSecondTop = windowRect->top_2_;
+            int mainSecondRight = windowRect->right_4_;
+            int mainSecondBottom = windowRect->bottom_6_;
+            *(volatile unsigned short*)0x04000042 = ((mainSecondLeft << 8) & 0xff00) | (mainSecondRight & 0xff);
+            *(volatile unsigned short*)0x04000046 = ((mainSecondTop << 8) & 0xff00) | (mainSecondBottom & 0xff);
         }
     }
 }

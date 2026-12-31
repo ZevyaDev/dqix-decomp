@@ -53,8 +53,8 @@ Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* arg0);
 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int func_02085230(unsigned char* arg0);
-extern "C" int func_ov000_02158324(GameObject* arg0);
-extern "C" int func_ov000_0215830c(GameObject* arg0);
+extern "C" int HasRestorativeRainstorm_ov000_02158324(GameObject* combatant);
+extern "C" int HasFocusPocus_ov000_0215830c(GameObject* combatant);
 extern "C" int GetLevel_0202053c(void* gameObject);
 extern "C" short HealCombatant_ov000_0215a16c(void* battle, int combatantIndex, int amount, short* healedAmount);
 extern "C" short RestoreCombatantMP_ov000_0215a1d4(void* battle, int combatantIndex, int amount, short* restoredAmount);
@@ -101,7 +101,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
             if (func_02085230(member->pMemberData_150_)) {
                 healAmount += 0x19;
             }
-            if (func_ov000_02158324((GameObject*)member)) {
+            if (HasRestorativeRainstorm_ov000_02158324((GameObject*)member)) {
                 int statusHealAmount = 10;
                 int halfLevel = GetLevel_0202053c(member) >> 1;
                 if (halfLevel > 10) {
@@ -135,7 +135,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
             continue;
         }
         int restoreAmount = 0;
-        if (func_ov000_0215830c((GameObject*)member)) {
+        if (HasFocusPocus_ov000_0215830c((GameObject*)member)) {
             restoreAmount = GetLevel_0202053c(member) / 10;
             if (restoreAmount < 3) {
                 restoreAmount = 3;
@@ -188,7 +188,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         if (enemy != 0) {
             int restoreAmount = 0;
             short restoredAmount = 0;
-            if (func_ov000_0215830c((GameObject*)enemy)) {
+            if (HasFocusPocus_ov000_0215830c((GameObject*)enemy)) {
                 restoreAmount = GetEnemyLevel_ov000_02159dbc(battle, combatantIndices[i]);
                 if (restoreAmount < 3) {
                     restoreAmount = 3;

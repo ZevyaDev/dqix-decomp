@@ -35,7 +35,7 @@ struct YesNoWindow_020e2794_2;
 extern "C" void DrawYesNoWindow_020e2794(struct YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet);
 extern "C" void func_ov003_0216039c(void* arg0);
 struct Struct_ov003_02160134;
-extern "C" void func_ov003_02167548(struct Struct_ov003_02160134* arg0);
+extern "C" void DrawMemberInfoPanel_ov003_02167548(struct Struct_ov003_02160134* memberInfoPanel);
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimation_0205a254_2;
 struct SpriteAnimationList_0205a330;
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov003_02160134(char* arg0) {
     func_ov003_0216039c(arg0);
 
     if (*(struct Struct_ov003_02160134**)(arg0 + Enum_ov003_02160134_792) != 0) {
-        func_ov003_02167548(*(struct Struct_ov003_02160134**)(arg0 + Enum_ov003_02160134_792));
+        DrawMemberInfoPanel_ov003_02167548(*(struct Struct_ov003_02160134**)(arg0 + Enum_ov003_02160134_792));
     }
 
     if (!(*(unsigned int*)(arg0 + Enum_ov003_02160134_1124) & 0x2000000)) return;

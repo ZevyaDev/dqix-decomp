@@ -2,18 +2,18 @@
 
 struct Struct_020130e0 {
     char unknown_0_[0x30];
-    struct Struct_020130e0* unknown_30_;
+    struct Struct_020130e0* pNextSibling_30_;
 };
 
-// USA: func_020130e0
-extern "C" ARM void func_020130e0(struct Struct_020130e0* arg0, struct Struct_020130e0* arg1) {
-    struct Struct_020130e0* var0 = arg0->unknown_30_;
-    if (var0 == 0) {
-        arg0->unknown_30_ = arg1;
+// USA: AppendSiblingBMDJEntry_020130e0
+extern "C" ARM void AppendSiblingBMDJEntry_020130e0(struct Struct_020130e0* firstEntry, struct Struct_020130e0* newEntry) {
+    struct Struct_020130e0* lastSibling = firstEntry->pNextSibling_30_;
+    if (lastSibling == 0) {
+        firstEntry->pNextSibling_30_ = newEntry;
         return;
     }
-    while (var0->unknown_30_ != 0) {
-        var0 = var0->unknown_30_;
+    while (lastSibling->pNextSibling_30_ != 0) {
+        lastSibling = lastSibling->pNextSibling_30_;
     }
-    var0->unknown_30_ = arg1;
+    lastSibling->pNextSibling_30_ = newEntry;
 }

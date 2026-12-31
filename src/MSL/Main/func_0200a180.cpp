@@ -18,7 +18,7 @@ extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
 extern "C" unsigned char CountSetBits64_0200a9cc(unsigned long long value);
 extern "C" void ConvertPowerOfTwoToDecimal_02009998(Struct_020026b4* decimal, long binaryExponent);
 extern "C" void SetDecimalFromUnsignedInteger_020096ac(Struct_020026b4* decimal, unsigned long long value);
-extern "C" void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
+extern "C" void MultiplyDecimals_02009778(Struct_020026b4* productDecimal, const Struct_020026b4* firstFactorDecimal, const Struct_020026b4* secondFactorDecimal);
 
 static inline int inline_0200a180(double arg0) {
     unsigned long long var0 = *(unsigned long long*)&arg0 | 0x0010000000000000ULL;
@@ -57,7 +57,7 @@ extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, do
 
         ConvertPowerOfTwoToDecimal_02009998(&powerOfTwoDecimal, binaryExponent - fractionBits);
         SetDecimalFromUnsignedInteger_020096ac(&fractionDecimal, (unsigned long long)MultiplyByPowerOfTwo_020091d8(fraction, fractionBits));
-        func_02009778(decimal, &fractionDecimal, &powerOfTwoDecimal);
+        MultiplyDecimals_02009778(decimal, &fractionDecimal, &powerOfTwoDecimal);
         decimal->unknown_0_ = isNegative;
     }
 }

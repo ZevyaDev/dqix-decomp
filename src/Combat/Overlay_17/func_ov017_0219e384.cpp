@@ -292,7 +292,7 @@ struct Struct_0209cae8;
 extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
 struct MusicManager_02109bf4_4;
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
-extern "C" int func_0203adfc(void* arg0, void* arg1);
+extern "C" int IsStreamPastStart_0203adfc(void* manager, void* handle);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -481,7 +481,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (task->isMusicRestarted_a_ != 0) {
 				StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
 			}
-			if (func_0203adfc(&gSoundEffectManager_02108760, 0) != 0) {
+			if (IsStreamPastStart_0203adfc(&gSoundEffectManager_02108760, 0) != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 				task->isMusicRestarted_a_ = 1;
 			}

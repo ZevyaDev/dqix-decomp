@@ -11,7 +11,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1
 extern "C" void* func_0205ec34(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
-extern "C" void func_0201bf84(unsigned char* arg0, int arg1);
+extern "C" void SetApplyEventFlagsToMapRequest_0201bf84(unsigned char* zone, int isSet);
 
 struct Struct_ov017_021cdb4c {
     char unknown_0_[4];
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov017_021cdb4c(void* arg0, struct Struct_ov017_021cdb4c
         break;
     case 7:
         SetFlag_0206df6c(var0, var0 + 0x8c, arg1->flagIndex_6_ + 0x33e, arg1->unknown_8_);
-        func_0201bf84(var1, 1);
+        SetApplyEventFlagsToMapRequest_0201bf84(var1, 1);
         break;
     default:
         break;

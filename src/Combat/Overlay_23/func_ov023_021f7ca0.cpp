@@ -15,15 +15,15 @@ struct Struct_ov023_021f7688_3 {
     unsigned char flags_c_;
 };
 
-// USA: func_ov023_021f7ca0
-extern "C" ARM void func_ov023_021f7ca0(struct Struct_ov023_021f7688_3* arg0, void* arg1) {
-    struct PacEntry_02020aec* var0 = (struct PacEntry_02020aec*)GetMenuDownloadBuffer_ov011_02184540((struct Struct_ov004_0215883c*)arg1);
-    unsigned int var1 = GetMenuDownloadBufferSize_ov011_02184548((struct Struct_ov004_0215883c_2*)arg1);
-    if (var0 != 0 && var1 != 0) {
-        if (arg0->flags_c_ & 0x2) {
-            ProcessBackgroundMenuObjectPAC_ov023_021f7b98((struct Struct_ov023_021f7688*)arg0, arg1, 1, var0, var1);
+// USA: LoadBackgroundMenuObjectFromDownloadBuffer_ov023_021f7ca0
+extern "C" ARM void LoadBackgroundMenuObjectFromDownloadBuffer_ov023_021f7ca0(struct Struct_ov023_021f7688_3* object, void* menu) {
+    struct PacEntry_02020aec* downloadBuffer = (struct PacEntry_02020aec*)GetMenuDownloadBuffer_ov011_02184540((struct Struct_ov004_0215883c*)menu);
+    unsigned int downloadBufferSize = GetMenuDownloadBufferSize_ov011_02184548((struct Struct_ov004_0215883c_2*)menu);
+    if (downloadBuffer != 0 && downloadBufferSize != 0) {
+        if (object->flags_c_ & 0x2) {
+            ProcessBackgroundMenuObjectPAC_ov023_021f7b98((struct Struct_ov023_021f7688*)object, menu, 1, downloadBuffer, downloadBufferSize);
         } else {
-            LoadBackgroundMenuObjectGraphics_ov023_021f7aac((struct Struct_ov023_021f7688*)arg0, arg1, var0, var1);
+            LoadBackgroundMenuObjectGraphics_ov023_021f7aac((struct Struct_ov023_021f7688*)object, menu, downloadBuffer, downloadBufferSize);
         }
     }
 }

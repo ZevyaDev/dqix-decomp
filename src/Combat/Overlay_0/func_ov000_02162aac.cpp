@@ -24,7 +24,7 @@ struct Struct_ov000_02162aac {
 };
 
 extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
-extern "C" void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void SetMemberPanelCommand_ov000_02174428(void* battleUI, int memberIndex, int windowId, int commandType, int enemyTargetSlot, int itemId, int targetMemberIndex, int actionId);
 
 // USA: func_ov000_02162aac
 extern "C" ARM void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov000_02162aac* arg2) {
@@ -52,5 +52,5 @@ extern "C" ARM void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov00
         }
         var4++;
     }
-    func_ov000_02174428((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, arg1, arg2->windowId_0_, arg2->commandType_1_, (signed char)var3, arg2->itemId_6_, arg2->targetMemberIndex_4_, arg2->actionId_8_);
+    SetMemberPanelCommand_ov000_02174428((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, arg1, arg2->windowId_0_, arg2->commandType_1_, (signed char)var3, arg2->itemId_6_, arg2->targetMemberIndex_4_, arg2->actionId_8_);
 }

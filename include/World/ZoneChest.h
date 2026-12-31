@@ -14,4 +14,4 @@ extern "C" BMDJEntry_02016874_2* FindDoorEntry_02018b34(Zone3D* zone, Struct_020
 extern "C" void MarkDoorEntries_02018ab8(Zone3D* zone);
 extern "C" void OpenDoor_02018300(Zone3D*, Struct_020134e0::Struct_02018300*, int, int, int);
 extern "C" void CloseDoor_0201874c(Zone3D*, Struct_020134e0::Struct_02018300*);
-extern "C" void func_02018918(Zone3D*, Struct_020134e0::Struct_02018300*);
+extern "C" void CloseDoorInstantly_02018918(Zone3D*, Struct_020134e0::Struct_02018300*);

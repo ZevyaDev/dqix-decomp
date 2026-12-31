@@ -145,7 +145,7 @@ extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void SetItemInfoPanelShown_ov023_021dcd90(Struct_ov006_02154614_2* panel, unsigned char isShown);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(Struct_ov006_02154614_2* panel, int itemId);
-extern "C" void func_ov023_021dced4(Struct_ov006_02154614_2* arg0, unsigned char arg1);
+extern "C" void SetItemInfoPanelQuantity_ov023_021dced4(Struct_ov006_02154614_2* panel, unsigned char quantity);
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
 extern "C" void ExpandInflectionTags_020e4864(const char* text, char* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
@@ -302,7 +302,7 @@ extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* kr
         func_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, 0, (int)ingredientNames[0], krakPotMainScreen->pRequestedRecipe_1b8_->firstIngredientCount_a_0_, krakPotMainScreen->pIngredientHeldCounts_1a8_[0], equippedCounts[0]);
         func_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, 1, (int)ingredientNames[1], krakPotMainScreen->pRequestedRecipe_1b8_->secondIngredientCount_a_4_, krakPotMainScreen->pIngredientHeldCounts_1a8_[1], equippedCounts[1]);
         func_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, 2, (int)ingredientNames[2], krakPotMainScreen->pRequestedRecipe_1b8_->thirdIngredientCount_b_0_, krakPotMainScreen->pIngredientHeldCounts_1a8_[2], equippedCounts[2]);
-        func_ov023_021dced4(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+        SetItemInfoPanelQuantity_ov023_021dced4(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
         int isMade = 0;
         if (krakPotMainScreen->pRecipeState_1c0_ != 0 && krakPotMainScreen->pRecipeState_1c0_->isMade_2_0_)
             isMade = 1;

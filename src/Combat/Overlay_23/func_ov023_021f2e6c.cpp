@@ -48,7 +48,7 @@ extern "C" Struct_ov023_021f2e6c_4* GetQuestManager_02094d6c(void);
 extern "C" unsigned char* GetMessageWindow_020421a0(void);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void* panel);
 extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
-extern "C" void func_ov000_0215fa84(void* arg0, short* arg1, short* arg2, short* arg3);
+extern "C" void GetQuestItemSteal_ov000_0215fa84(void* battle, short* stealQuestId, short* stealMonsterId, short* stolenItemId);
 struct QuestManager_0205faf4_7;
 extern "C" void* FindAcceptedQuest_02096134(QuestManager_0205faf4_7*, int);
 extern "C" void ClearMessageParams_02046380(unsigned char* window);
@@ -167,7 +167,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             short stealQuestId = 0;
             short stolenItemId = 0;
             short stealMonsterId = 0;
-            func_ov000_0215fa84(*(void**)(battleScene + Enum_ov023_021f2e6c_668), &stealQuestId, &stealMonsterId, &stolenItemId);
+            GetQuestItemSteal_ov000_0215fa84(*(void**)(battleScene + Enum_ov023_021f2e6c_668), &stealQuestId, &stealMonsterId, &stolenItemId);
             void* acceptedQuest = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)questManager, *(short*)(*(char**)(battleScene + Enum_ov023_021f2e6c_668) + 0x8e4a));
             if (stolenItemId != 0 && acceptedQuest != 0) {
                 ClearMessageParams_02046380(messageWindow);

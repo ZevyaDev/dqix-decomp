@@ -49,7 +49,7 @@ extern "C" void SetSubScreenMapLevel_02026470(void* display, int level);
 struct Sprite_02043368_2;
 struct PacEntry_02020aec;
 extern "C" void* GetSpriteTextManager_0203bd14();
-extern "C" int func_020233b8(void* arg0, int arg1);
+extern "C" int UploadTreasureMapNamePlate_020233b8(void* subScreenDisplay, int isWaitingForVBlank);
 extern "C" void* func_0203be4c(void);
 extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 #if defined(jpn)
@@ -219,7 +219,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
 #else
         char* subOBJVRAM = (char*)0x06600000;
         memcpy(subScreenDisplay->mapNameBackgroundTile_bf0_, subOBJVRAM + 0x2c00, 0x40);
-        func_020233b8(subScreenDisplay, 1);
+        UploadTreasureMapNamePlate_020233b8(subScreenDisplay, 1);
 #endif
         func_0203bd08();
         char* subOAMEntries = (char*)func_0203be4c() + 0x2e8;

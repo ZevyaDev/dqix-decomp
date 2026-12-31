@@ -155,7 +155,7 @@ extern "C" void SetMainDisplayAndBGMode_020c391c(int displayMode, int bgMode, in
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void func_020c51dc();
 extern "C" void ResetMatrixStacksToIdentity_020c537c();
-extern "C" void func_0202ac74();
+extern "C" void InitPrintTextGraphics_0202ac74();
 extern "C" void SetPrintMode_02028d68(int mode);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -314,7 +314,7 @@ extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 struct Struct_020579ec;
 extern "C" void LoadPendingEffectResources_020579ec(Struct_020579ec**);
 extern "C" void DrawPutMapAwayButton_ov017_021a63d0(void* gameResources);
-extern "C" void func_ov017_0219a18c(void* arg0);
+extern "C" void LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(void* gameResources);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void func_02027438(void* arg0);
 struct Struct_020275e4;
@@ -574,7 +574,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     priorityControlRegister[0] = (priorityControlRegister[0] & ~3) | 1;
     priorityControlRegister[1] = (priorityControlRegister[1] & ~3) | 2;
     priorityControlRegister[2] = (priorityControlRegister[2] & ~3);
-    func_0202ac74();
+    InitPrintTextGraphics_0202ac74();
     SetPrintMode_02028d68(3);
     InitializeTextureImageAllocation(4, 1);
     InitializeTexturePaletteVRAMAllocation((unsigned int)((void*)0x4000), 1);
@@ -980,7 +980,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         UpdateMessageWindowGraphics_020439b0(messageWindow, var66);
         LoadPendingEffectResources_020579ec((Struct_020579ec**)effectManager);
         DrawPutMapAwayButton_ov017_021a63d0(gameResources);
-        func_ov017_0219a18c(gameResources);
+        LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(gameResources);
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);
         func_02027438(gameResources->pSubScreenDisplay_36d0_);
 #if !defined(jpn)

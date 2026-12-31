@@ -32,7 +32,7 @@ extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" unsigned char UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void UpdateEquipMenuItemCommandSelection_ov005_02158f80(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215916c(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_02159208(Struct_ov005_02153954* arg0);
+extern "C" void StartEquipMenuItemMove_ov005_02159208(Struct_ov005_02153954* equipMenuUI);
 extern "C" void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02153954* equipMenuUI);
 extern "C" void CloseEquipMenuItemCommand_ov005_02159850(Struct_ov005_02153954* equipMenuUI);
 extern "C" void RefreshEquipMenuItemCommandText_ov005_02158ed0(Struct_ov005_02153954* equipMenuUI);
@@ -51,7 +51,7 @@ extern "C" ARM void UpdateEquipMenuItemCommand_ov005_02158e04(Struct_ov005_02153
         func_ov005_0215916c(equipMenuUI);
         break;
     case 2:
-        func_ov005_02159208(equipMenuUI);
+        StartEquipMenuItemMove_ov005_02159208(equipMenuUI);
         break;
     case 3:
         UpdateEquipMenuItemDiscard_ov005_02159274(equipMenuUI);

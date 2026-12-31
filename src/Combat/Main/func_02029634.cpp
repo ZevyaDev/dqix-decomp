@@ -12,8 +12,8 @@ struct Struct_02029634_3 {
 };
 struct Struct_02029634;
 struct Struct_02029634_2 { int unknown_0_; char unknown_4_[0x34]; int unknown_38_; };
-extern "C" int func_0202a9f4(Struct_02029634_3*);
-extern "C" int func_0202aa94(Struct_02029634_3*);
+extern "C" int IsTextMenuCursorUpHeld_0202a9f4(Struct_02029634_3*);
+extern "C" int IsTextMenuCursorDownHeld_0202aa94(Struct_02029634_3*);
 extern "C" Struct_02029634_2* GetTextMenuEntry_0202a9ac(Struct_02029634*, int);
 extern "C" void func_0202a91c(Struct_02029634_3*);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
@@ -33,7 +33,7 @@ extern "C" ARM void func_02029634(Struct_02029634_3* arg0, int arg1) {
             arg0->unknown_6a_ = 0;
         }
         if (arg0->unknown_6f_) arg0->unknown_6a_ += arg1;
-        if (func_0202a9f4(arg0)) {
+        if (IsTextMenuCursorUpHeld_0202a9f4(arg0)) {
             if (arg0->unknown_6a_ >= arg0->unknown_68_) {
                 arg0->unknown_6a_ = 0;
                 arg0->unknown_68_ -= 5;
@@ -48,7 +48,7 @@ extern "C" ARM void func_02029634(Struct_02029634_3* arg0, int arg1) {
                 arg0->unknown_6a_ = 0;
             }
             arg0->unknown_6f_ = 1;
-        } else if (func_0202aa94(arg0)) {
+        } else if (IsTextMenuCursorDownHeld_0202aa94(arg0)) {
             if (arg0->unknown_6a_ >= arg0->unknown_68_) {
                 arg0->unknown_6a_ = 0;
                 arg0->unknown_68_ -= 5;

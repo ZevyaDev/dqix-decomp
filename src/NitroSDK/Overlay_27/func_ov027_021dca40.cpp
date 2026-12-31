@@ -57,7 +57,7 @@ extern "C" void func_ov027_021dd5a4(int arg0);
 extern "C" void func_ov027_021dd5d4(void* arg0);
 extern "C" void func_ov027_021dadf0(void);
 extern "C" void func_020ca390(int val, void* dst, unsigned int size);
-extern "C" int func_ov027_021dc96c(void);
+extern "C" int StartMultibootWireless_ov027_021dc96c(void);
 extern "C" void func_ov027_021d8c94(void);
 extern "C" void func_ov027_021db524(void);
 extern "C" void VectorizedMemset(void* dst, int val, int size);
@@ -105,7 +105,7 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 		(unsigned short)((((gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_36_ + 0xe) * 15 + 0x29) & ~0x1f) << 1);
 
 	func_ov027_021dadf0();
-	var1 = func_ov027_021dc96c();
+	var1 = StartMultibootWireless_ov027_021dc96c();
 
 	SetIRQInterruptState(var3);
 	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_74c8_ = IsIPCCommandHandlerRegistered(0xf, IPCSide_Arm7);

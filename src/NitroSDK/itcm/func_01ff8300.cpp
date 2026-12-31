@@ -2,7 +2,7 @@
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/Interrupts.h"
 
-extern "C" void func_01ff83a8(unsigned long arg0, void* arg1, long arg2);
+extern "C" void ReadGameCard_01ff83a8(unsigned long romOffset, void* dst, long length);
 
 // USA: func_01ff8300
 extern "C" void func_01ff8300(void)
@@ -12,7 +12,7 @@ extern "C" void func_01ff8300(void)
 
     if (var1 >= 0x8000)
     {
-        func_01ff83a8(var1, (void*)var0, 0x160);
+        ReadGameCard_01ff83a8(var1, (void*)var0, 0x160);
     }
 
     {
@@ -38,7 +38,7 @@ extern "C" void func_01ff8300(void)
             var3 += var9;
             var4 -= var9;
         }
-        func_01ff83a8(var2, (void*)var3, var4);
-        func_01ff83a8(var5 + var1, (void*)var6, var7);
+        ReadGameCard_01ff83a8(var2, (void*)var3, var4);
+        ReadGameCard_01ff83a8(var5 + var1, (void*)var6, var7);
     }
 }

@@ -14,21 +14,21 @@ extern "C" ARM int AppendText_02042058(char* buffer, const char* text);
 struct StringList_02072a68_2;
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 
-// USA: func_ov012_02189fb0
-extern "C" ARM void func_ov012_02189fb0(char* arg0, char* arg1, int arg2) {
-    if (arg1 == 0) return;
+// USA: BuildProfileAgeSecretChoiceText_ov012_02189fb0
+extern "C" ARM void BuildProfileAgeSecretChoiceText_ov012_02189fb0(char* profileMenu, char* buffer, int hasFrame) {
+    if (buffer == 0) return;
 
-    int var0 = *(int*)(arg0 + Enum_ov012_02189fb0_5112);
-    if (arg2 != 0) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    int cursorIndex = *(int*)(profileMenu + Enum_ov012_02189fb0_5112);
+    if (hasFrame != 0) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    const char* var1 = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov012_02189fb0_4924), 0x10);
-    AppendMenuEntry_02041b70(arg1, 0, var1);
+    const char* yesText = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov012_02189fb0_4924), 0x10);
+    AppendMenuEntry_02041b70(buffer, 0, yesText);
 
-    AppendText_02042058(arg1, *(const char**)(arg0 + Enum_ov012_02189fb0_4984));
+    AppendText_02042058(buffer, *(const char**)(profileMenu + Enum_ov012_02189fb0_4984));
 
-    const char* var2 = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov012_02189fb0_4924), 0x11);
-    AppendMenuEntry_02041b70(arg1, 1, var2);
+    const char* noText = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov012_02189fb0_4924), 0x11);
+    AppendMenuEntry_02041b70(buffer, 1, noText);
 }

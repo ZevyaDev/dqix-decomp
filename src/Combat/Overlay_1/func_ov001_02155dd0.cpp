@@ -42,7 +42,7 @@ extern "C" void ResetNPC_02040504(int* npc);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
-extern "C" int func_0203adfc(void* arg0, void* arg1);
+extern "C" int IsStreamPastStart_0203adfc(void* manager, void* handle);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void SetCameraRoll_0202e874(unsigned char*, unsigned short);
 extern "C" void TransitionCameraFieldOfView_0202f0c4(void* camera, int halfAngle, int duration);
@@ -151,7 +151,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
     ResetMessageWindow_02043204(messageWindow);
     CloseMessageWindow_02043124(messageWindow);
     ClearFlags04(resources, 8);
-    if (func_0203adfc(gSoundEffectManager_02108760, 0) != 0) {
+    if (IsStreamPastStart_0203adfc(gSoundEffectManager_02108760, 0) != 0) {
         StopStream_0203ad88(gMusicManager_02109bf4, 0, 0);
     }
     ClearFlags04(resources, 0x2000);

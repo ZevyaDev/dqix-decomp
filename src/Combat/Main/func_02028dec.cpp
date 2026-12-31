@@ -7,7 +7,7 @@
 #include "NitroSDK/Graphics.h"
 
 extern "C" void func_02028e90();
-extern "C" void func_02028f54();
+extern "C" void LoadScreenBitmapScreenData_02028f54();
 
 extern unsigned char gScreenBitmapPalette_020e7390[0x20];
 
@@ -27,5 +27,5 @@ extern "C" ARM void InitGlyphBitmapScreen_02028dec(int arg0) {
         LoadToSubBGStandardPalette(glyphBitmapContext.pBitmap_0_, 0, 0x20);
     }
     func_02028e90();
-    func_02028f54();
+    LoadScreenBitmapScreenData_02028f54();
 }

@@ -18,50 +18,50 @@ enum
     Enum_01ff83a8_8388608 = 0x00800000
 };
 
-// USA: func_01ff83a8
-extern "C" void func_01ff83a8(unsigned int arg0, void* arg1, int arg2)
+// USA: ReadGameCard_01ff83a8
+extern "C" void ReadGameCard_01ff83a8(unsigned int romOffset, void* dst, int length)
 {
-    unsigned int* const var0 = (unsigned int*)(HW_ROM_HEADER_BUF + 0x60);
+    unsigned int* const headerCardControl = (unsigned int*)(HW_ROM_HEADER_BUF + 0x60);
 
-    const unsigned int var1 = (unsigned int)((*var0 & ~Enum_01ff83a8_117440512)
+    const unsigned int cardControl = (unsigned int)((*headerCardControl & ~Enum_01ff83a8_117440512)
         | (Enum_01ff83a8_16777216 | Enum_01ff83a8_0_2 | Enum_01ff83a8_2147483648 | Enum_01ff83a8_536870912));
 
-    int var2 = -(int)(arg0 & 511);
+    int dstOffset = -(int)(romOffset & 511);
 
     while (reg_CARD_CNT & Enum_01ff83a8_2147483648)
     {
     }
     reg_CARD_MASTERCNT = (unsigned int)(Enum_01ff83a8_0 | Enum_01ff83a8_128);
 
-    for (arg0 = (unsigned int)(arg0 + var2); var2 < arg2; arg0 += 512)
+    for (romOffset = (unsigned int)(romOffset + dstOffset); dstOffset < length; romOffset += 512)
     {
         (&reg_CARD_CMD)[0] = (unsigned char)(Enum_01ff83a8_183);
-        (&reg_CARD_CMD)[1] = (unsigned char)(arg0 >> 24);
-        (&reg_CARD_CMD)[2] = (unsigned char)(arg0 >> 16);
-        (&reg_CARD_CMD)[3] = (unsigned char)(arg0 >> 8);
-        (&reg_CARD_CMD)[4] = (unsigned char)(arg0 >> 0);
+        (&reg_CARD_CMD)[1] = (unsigned char)(romOffset >> 24);
+        (&reg_CARD_CMD)[2] = (unsigned char)(romOffset >> 16);
+        (&reg_CARD_CMD)[3] = (unsigned char)(romOffset >> 8);
+        (&reg_CARD_CMD)[4] = (unsigned char)(romOffset >> 0);
         (&reg_CARD_CMD)[5] = 0;
         (&reg_CARD_CMD)[6] = 0;
         (&reg_CARD_CMD)[7] = 0;
 
-        reg_CARD_CNT = var1;
+        reg_CARD_CNT = cardControl;
         for (;;)
         {
-            unsigned int var3 = reg_CARD_CNT;
+            unsigned int cardStatus = reg_CARD_CNT;
 
-            if ((var3 & Enum_01ff83a8_8388608))
+            if ((cardStatus & Enum_01ff83a8_8388608))
             {
-                const unsigned int var4 = reg_CARD_DATA;
+                const unsigned int dataWord = reg_CARD_DATA;
 
-                if ((var2 >= 0) && (var2 < arg2))
+                if ((dstOffset >= 0) && (dstOffset < length))
                 {
-                    *(unsigned int*)((unsigned int)arg1 + var2) = var4;
+                    *(unsigned int*)((unsigned int)dst + dstOffset) = dataWord;
                 }
 
-                var2 += sizeof(unsigned int);
+                dstOffset += sizeof(unsigned int);
             }
 
-            if (!(var3 & Enum_01ff83a8_2147483648))
+            if (!(cardStatus & Enum_01ff83a8_2147483648))
             {
                 break;
             }

@@ -7,7 +7,7 @@
 #endif
 
 
-// USA: func_ov000_02163338
-extern "C" ARM void func_ov000_02163338(unsigned char* arg0, unsigned char arg1) {
-    *(arg0 + 0x5000 + REGION_OFFSET_0) = arg1;
+// USA: SetFleeResult_ov000_02163338
+extern "C" ARM void SetFleeResult_ov000_02163338(unsigned char* battleScene, unsigned char fleeResult) {
+    *(battleScene + 0x5000 + REGION_OFFSET_0) = fleeResult;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-// USA: func_020103e8
-extern "C" ARM float func_020103e8(GameState* arg0) {
-    return arg0->unknown_3e0_;
+// USA: GetHostDayTimer_020103e8
+extern "C" ARM float GetHostDayTimer_020103e8(GameState* gameState) {
+    return gameState->unknown_3e0_;
 }

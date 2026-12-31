@@ -13,7 +13,7 @@ struct Struct_02048850;
 struct Struct_02048934 { char unknown_0_[0x2c]; char baseStats_2c_[1]; };
 struct Struct_ov000_02161e30_3 {
     unsigned char nextNameSuffix_0_;
-    char unknown_1_;
+    char enemyCount_1_;
     unsigned short monsterId_2_;
     unsigned int usedNameSuffixes_4_;
 };
@@ -76,7 +76,7 @@ extern "C" int* func_0202ae18();
 extern "C" Struct_02048934* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
-extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
+extern "C" void ClearMonsterKind_ov000_021620d8(Struct_ov000_02161e30_3*);
 extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char*, int);
 extern "C" void InitModifiableCombatStats_020891cc(Struct_ov000_02161e30_2*);
 extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_02161e30_2*, void*, int);
@@ -122,7 +122,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     if (!isMonsterKindFound) {
         monsterKindIndex = inline_ov000_02161e30_2(encounter);
         encounter->monsterKindCount_1_6_ = monsterKindIndex + 1;
-        func_ov000_021620d8(&encounter->monsterKinds_4c_[monsterKindIndex]);
+        ClearMonsterKind_ov000_021620d8(&encounter->monsterKinds_4c_[monsterKindIndex]);
         encounter->monsterKinds_4c_[monsterKindIndex].monsterId_2_ = monsterId;
         encounter->monsterKinds_4c_[monsterKindIndex].nextNameSuffix_0_ = 1;
     }

@@ -16,21 +16,21 @@ struct Struct_ov001_02157570 {
 
 extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 
-// USA: func_ov001_02157890
-extern "C" ARM void func_ov001_02157890(char* arg0, struct Struct_ov001_02157570* arg1, struct Struct_ov001_02157570* arg2) {
-	if (*(int*)(arg0 + 0x8c0) != 0) {
-		int var0 = 0;
-		int var1 = 0;
-		if (func_ov001_021570b4(arg0 + 0x188) != 0) {
-			var0 = 1;
+// USA: UpdateEventCameraMotion_ov001_02157890
+extern "C" ARM void UpdateEventCameraMotion_ov001_02157890(char* cameraMotion, struct Struct_ov001_02157570* outOrbit, struct Struct_ov001_02157570* outTarget) {
+	if (*(int*)(cameraMotion + 0x8c0) != 0) {
+		int isOrbitPathFinished = 0;
+		int isTargetPathFinished = 0;
+		if (func_ov001_021570b4(cameraMotion + 0x188) != 0) {
+			isOrbitPathFinished = 1;
 		}
-		if (func_ov001_021570b4(arg0 + 0x524) != 0) {
-			var1 = 1;
+		if (func_ov001_021570b4(cameraMotion + 0x524) != 0) {
+			isTargetPathFinished = 1;
 		}
-		if (var0 != 0 && var1 != 0) {
-			*(int*)(arg0 + 0x8c0) = 0;
+		if (isOrbitPathFinished != 0 && isTargetPathFinished != 0) {
+			*(int*)(cameraMotion + 0x8c0) = 0;
 		}
-		GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0x188), arg1);
-		GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0x524), arg2);
+		GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(cameraMotion + 0x188), outOrbit);
+		GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(cameraMotion + 0x524), outTarget);
 	}
 }

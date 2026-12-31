@@ -18,8 +18,8 @@ extern char gPrintMinusGlyphCharacter_020ef79a;
 extern char gPrintPalette_020e7170;
 extern char gPrintScreenBuffer_020fe9cc;
 
-// USA: func_0202ac74
-extern "C" ARM void func_0202ac74() {
+// USA: InitPrintTextGraphics_0202ac74
+extern "C" ARM void InitPrintTextGraphics_0202ac74() {
     LoadPrintGlyphTiles_0202ab34(&data_020ef788, 0x2, 0x28);
     LoadPrintGlyphTiles_0202ab34(&gPrintDigitGlyphCharacter_020ef78b, 0xc, 0x30);
     LoadPrintGlyphTiles_0202ab34(&gPrintEqualsGlyphCharacter_020ef78e, 0x1, 0x3d);

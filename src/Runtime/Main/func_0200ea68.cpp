@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_0200e984 { int unknown_0_, unknown_4_, unknown_8_; unsigned char* unknown_c_; };
+struct Struct_0200e984 { int acceptedTypeCount_0_, unknown_4_, unknown_8_; unsigned char* pAcceptedTypes_c_; };
 struct Struct_0200e984_2;
 struct Struct_0200ea68 { int unknown_0_[21]; };
 struct Struct_0200ea68_2 {
@@ -17,7 +17,7 @@ extern "C" int func_0200dbf8(Struct_0200ea68_4*);
 extern "C" unsigned char* ReadUnsignedVariableLengthInt_0200d9e4(unsigned char*, int*);
 extern "C" unsigned char* ReadSignedVariableLengthInt_0200d958(unsigned char*, int*);
 extern "C" int MatchThrownTypeToAcceptedType_0200eff0(void*, unsigned char*, Struct_0200e984_2*);
-extern "C" int func_0200e984(void*, Struct_0200e984*);
+extern "C" int MatchThrownTypeToTypeList_0200e984(void*, Struct_0200e984*);
 extern "C" void func_0200ea08(Struct_0200ea68_2*, Struct_0200ea68_3*, Struct_0200e984*, unsigned char*);
 extern "C" void CallExceptionFailureHandler_0200efb8();
 
@@ -52,10 +52,10 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
             goto done;
         }
         case 15: {
-            unsigned char* var6 = ReadUnsignedVariableLengthInt_0200d9e4(var0.unknown_0_.pAction_8_ + 1, &var2.unknown_0_);
+            unsigned char* var6 = ReadUnsignedVariableLengthInt_0200d9e4(var0.unknown_0_.pAction_8_ + 1, &var2.acceptedTypeCount_0_);
             var6 = ReadUnsignedVariableLengthInt_0200d9e4(var6, &var2.unknown_4_);
-            var2.unknown_c_ = ReadSignedVariableLengthInt_0200d958(var6, &var2.unknown_8_);
-            if (!func_0200e984(arg0->unknown_0_, &var2)) func_0200ea08(arg0, arg1, &var2, var0.unknown_0_.pAction_8_);
+            var2.pAcceptedTypes_c_ = ReadSignedVariableLengthInt_0200d958(var6, &var2.unknown_8_);
+            if (!MatchThrownTypeToTypeList_0200e984(arg0->unknown_0_, &var2)) func_0200ea08(arg0, arg1, &var2, var0.unknown_0_.pAction_8_);
             break;
         }
         case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 13: case 16: case 17: case 18: case 19:

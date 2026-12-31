@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 extern "C" unsigned int PollByteSwappedLocalIPAddress_ov031_02207500();
-extern "C" void func_ov031_02215690(void* arg0);
+extern "C" void ApplySavedDNSServers_ov031_02215690(void* connectionData);
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
 
 // USA: func_ov031_022153bc
 extern "C" ARM int func_ov031_022153bc(char* arg0) {
 	if ((int)PollByteSwappedLocalIPAddress_ov031_02207500() != 0) {
-		func_ov031_02215690(arg0);
+		ApplySavedDNSServers_ov031_02215690(arg0);
 		unsigned int var0 = *(unsigned char*)(arg0 + 0xd0c);
 		unsigned int var1 = (var0 << 26) >> 30;
 		return (var1 == 1) ? 0xf : 0xd;

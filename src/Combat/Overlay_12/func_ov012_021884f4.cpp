@@ -31,7 +31,7 @@ extern "C" int FindProfileTitleIndex_ov012_02184384(unsigned short* accoladeIds,
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
-extern "C" void func_ov012_0218a438(char* arg0);
+extern "C" void OpenProfileTitleCategoryWindow_ov012_0218a438(char* profileMenu);
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
 
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov012_021884f4_172), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218a438(arg0);
+        OpenProfileTitleCategoryWindow_ov012_0218a438(arg0);
 
         (*(unsigned char*)(arg0 + Enum_ov012_021884f4_4976))++;
         return;

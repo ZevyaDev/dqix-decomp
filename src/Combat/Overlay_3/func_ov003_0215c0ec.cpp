@@ -41,7 +41,7 @@ struct MessageWindow_020465c0;
 
 extern "C" void BuildChurchServiceMenuText_ov003_0215b6f0(struct Struct_ov003_0215c0ec_3* church, char* buffer, int hasFrame);
 extern "C" void BuildChurchMemberListText_ov003_0215b964(struct Struct_ov003_0215c0ec_3* church, char* buffer, int hasFrame);
-extern "C" void func_ov003_0215be70(struct Struct_ov003_0215c0ec_3* arg0, char* arg1, int arg2);
+extern "C" void BuildChurchYesNoText_ov003_0215be70(struct Struct_ov003_0215c0ec_3* church, char* buffer, int hasFrame);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
@@ -70,7 +70,7 @@ extern "C" ARM void RefreshChurchWindows_ov003_0215c0ec(struct Struct_ov003_0215
             BuildChurchMemberListText_ov003_0215b964(church, church->pTextBuffer_7c_, hasFrame);
             break;
         case 3:
-            func_ov003_0215be70(church, church->pTextBuffer_7c_, hasFrame);
+            BuildChurchYesNoText_ov003_0215be70(church, church->pTextBuffer_7c_, hasFrame);
             break;
         }
 #if defined(jpn)

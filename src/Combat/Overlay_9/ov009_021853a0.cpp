@@ -755,7 +755,7 @@ extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeA
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 extern "C" void LoadKeyList_ov003_0215e6f8(void* keyList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
-extern "C" unsigned char* func_ov003_0215f4fc(void*, const char*);
+extern "C" unsigned char* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void*, unsigned int);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void*, void*, int, int, int);
 extern "C" void func_ov023_021d99a4(void* arg0);

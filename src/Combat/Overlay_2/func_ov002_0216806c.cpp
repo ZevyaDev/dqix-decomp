@@ -29,7 +29,7 @@ extern "C" void LoadPartyColorContrastColors_ov002_02161a8c();
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 extern "C" int *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
-extern "C" void func_ov017_021d0dbc();
+extern "C" void SendPartyMemberColors_ov017_021d0dbc();
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
@@ -74,7 +74,7 @@ extern "C" ARM void UpdateColorWindow_ov002_0216806c(char *menu) {
             LoadPartyMemberColors_020dc7e8(7, -1);
             int *wireless = func_0202ae18();
             if (wireless != 0 && IsLocalWirelessOn_0202b7d8(wireless)) {
-                func_ov017_021d0dbc();
+                SendPartyMemberColors_ov017_021d0dbc();
             }
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
@@ -127,7 +127,7 @@ extern "C" ARM void UpdateColorWindow_ov002_0216806c(char *menu) {
             LoadPartyMemberColors_020dc7e8(7, -1);
             int *wireless = func_0202ae18();
             if (wireless != 0 && IsLocalWirelessOn_0202b7d8(wireless)) {
-                func_ov017_021d0dbc();
+                SendPartyMemberColors_ov017_021d0dbc();
             }
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);

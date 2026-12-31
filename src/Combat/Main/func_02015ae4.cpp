@@ -9,36 +9,36 @@ extern int gSoundEffectManager_02108760;
 struct Struct_02015ae4 {
     char unknown_0_[0xe];
     unsigned short lidAngle_e_;
-    unsigned short unknown_10_;
+    unsigned short stateTimer_10_;
 };
 
-// USA: func_02015ae4
-extern "C" ARM int func_02015ae4(Struct_02015ae4* arg0) {
-    unsigned short var0 = arg0->unknown_10_;
-    int var1 = 0xbff4;
-    if ((float)var0 <= (float)var1 / 4096.0f) {
-        if (var0 == 0) PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 13, 0);
-        else if (var0 == 16) PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 14, 0);
-        unsigned int var2 = arg0->unknown_10_;
-        int var3 = (arg0->unknown_10_ * var2) << 12;
-        int var4 = fix32_Divide(-7290, 0x8fee0);
-        arg0->lidAngle_e_ = FIX32_MULTIPLY(var4, var3) + 0x647a;
-        arg0->unknown_10_ = arg0->unknown_10_ + 1;
+// USA: AdvanceChestLidOpening_02015ae4
+extern "C" ARM int AdvanceChestLidOpening_02015ae4(Struct_02015ae4* chest) {
+    unsigned short previousTimer = chest->stateTimer_10_;
+    int swingDuration = 0xbff4;
+    if ((float)previousTimer <= (float)swingDuration / 4096.0f) {
+        if (previousTimer == 0) PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 13, 0);
+        else if (previousTimer == 16) PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 14, 0);
+        unsigned int swingTimer = chest->stateTimer_10_;
+        int squaredTimer = (chest->stateTimer_10_ * swingTimer) << 12;
+        int squaredTimerFactor = fix32_Divide(-7290, 0x8fee0);
+        chest->lidAngle_e_ = FIX32_MULTIPLY(squaredTimerFactor, squaredTimer) + 0x647a;
+        chest->stateTimer_10_ = chest->stateTimer_10_ + 1;
     } else {
-        unsigned int var5 = arg0->unknown_10_;
-        int var6 = 0xbff4;
-        int var7 = (int)(4096.0f * ((float)arg0->unknown_10_ - (float)var6 / 4096.0f));
-        int var8 = 0x17fe8;
-        if ((float)var5 <= (float)var8 / 4096.0f) {
-            int var9 = 0x1000 - fix32_Divide(var7, 0x17fe8);
-            int var10 = fix32_Divide(0xc90f, 0x17fe8);
-            int var11 = FIX32_MULTIPLY(var10, var7);
-            if (var11 > 0x647a) var11 = 0x647a;
-            int var12 = FIX32_MULTIPLY(fix32sin(var11), -0x101);
-            arg0->lidAngle_e_ = FIX32_MULTIPLY(var12, var9) + 0x4800;
-            arg0->unknown_10_ = arg0->unknown_10_ + 1;
+        unsigned int bounceTimer = chest->stateTimer_10_;
+        int bounceStart = 0xbff4;
+        int bounceTime = (int)(4096.0f * ((float)chest->stateTimer_10_ - (float)bounceStart / 4096.0f));
+        int bounceEnd = 0x17fe8;
+        if ((float)bounceTimer <= (float)bounceEnd / 4096.0f) {
+            int damping = 0x1000 - fix32_Divide(bounceTime, 0x17fe8);
+            int angularSpeed = fix32_Divide(0xc90f, 0x17fe8);
+            int phaseAngle = FIX32_MULTIPLY(angularSpeed, bounceTime);
+            if (phaseAngle > 0x647a) phaseAngle = 0x647a;
+            int bounceOffset = FIX32_MULTIPLY(fix32sin(phaseAngle), -0x101);
+            chest->lidAngle_e_ = FIX32_MULTIPLY(bounceOffset, damping) + 0x4800;
+            chest->stateTimer_10_ = chest->stateTimer_10_ + 1;
         } else {
-            arg0->lidAngle_e_ = 0x4800;
+            chest->lidAngle_e_ = 0x4800;
             return 1;
         }
     }

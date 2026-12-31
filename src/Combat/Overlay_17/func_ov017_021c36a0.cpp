@@ -22,7 +22,7 @@ extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void func_0202c778(unsigned char* arg0);
-extern "C" int func_0202b800(int* arg0);
+extern "C" int BeginLocalWirelessHostSearch_0202b800(int* wireless);
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void* packetQueue);
 struct Struct_020e3004;
 extern "C" void ResetWirelessLockTable_020e3004(struct Struct_020e3004* lockTable);
@@ -54,7 +54,7 @@ extern "C" ARM void StartLocalWirelessHostSearch_ov017_021c36a0(void) {
 #if !defined(jpn)
 	func_0202c778((unsigned char*)wireless);
 #endif
-	func_0202b800((int*)wireless);
+	BeginLocalWirelessHostSearch_0202b800((int*)wireless);
 	ResetLocalWirelessPacketQueue_0205e22c(packetQueue);
 	ResetWirelessLockTable_020e3004((struct Struct_020e3004*)lockTable);
 	ResetJoinLock_020e358c((struct Struct_020e358c*)joinLock);

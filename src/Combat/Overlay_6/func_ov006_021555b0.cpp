@@ -102,23 +102,23 @@ struct Struct_ov006_02154614 {
 #endif
 
 extern "C" void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02154614* krakPotMainScreen);
-extern "C" void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
+extern "C" void StartKrakPotRecipeInfoLoad_ov006_02155630(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts);
 
-// USA: func_ov006_021555b0
-extern "C" ARM void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3) {
-    if (arg1 == 0 || arg2 == 0) {
-        if (arg0->pRecipeState_1c0_ == arg2)
+// USA: ShowKrakPotRecipeInfo_ov006_021555b0
+extern "C" ARM void ShowKrakPotRecipeInfo_ov006_021555b0(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts) {
+    if (recipe == 0 || recipeState == 0) {
+        if (krakPotMainScreen->pRecipeState_1c0_ == recipeState)
             return;
-        CancelItemInfoLoads_ov006_02155508(arg0);
+        CancelItemInfoLoads_ov006_02155508(krakPotMainScreen);
         return;
     }
-    if (arg2 != 0 && !arg2->isKnown_2_1_) {
-        CancelItemInfoLoads_ov006_02155508(arg0);
+    if (recipeState != 0 && !recipeState->isKnown_2_1_) {
+        CancelItemInfoLoads_ov006_02155508(krakPotMainScreen);
         return;
     }
-    if (arg0->pShownRecipe_1b4_ != 0 && arg0->pShownRecipe_1b4_->recipeId_0_ == arg1->recipeId_0_)
+    if (krakPotMainScreen->pShownRecipe_1b4_ != 0 && krakPotMainScreen->pShownRecipe_1b4_->recipeId_0_ == recipe->recipeId_0_)
         return;
-    if (arg0->pRequestedRecipe_1b8_ != 0 && arg0->pRequestedRecipe_1b8_->recipeId_0_ == arg1->recipeId_0_)
+    if (krakPotMainScreen->pRequestedRecipe_1b8_ != 0 && krakPotMainScreen->pRequestedRecipe_1b8_->recipeId_0_ == recipe->recipeId_0_)
         return;
-    func_ov006_02155630(arg0, arg1, arg2, arg3);
+    StartKrakPotRecipeInfoLoad_ov006_02155630(krakPotMainScreen, recipe, recipeState, ingredientHeldCounts);
 }

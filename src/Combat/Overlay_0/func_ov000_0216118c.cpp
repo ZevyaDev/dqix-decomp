@@ -12,25 +12,25 @@ extern "C" void AimBattleCameraAtLineup_ov000_0216d600(void* camera, int isEnemy
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 
-struct Struct_ov000_0216118c { int unknown_0_[3]; };
+struct Struct_ov000_0216118c { int orbit_0_[3]; };
 
-// USA: func_ov000_0216118c
-extern "C" ARM void func_ov000_0216118c(void* arg0, int arg1) {
+// USA: HidePartyAndAimCameraAtEnemies_ov000_0216118c
+extern "C" ARM void HidePartyAndAimCameraAtEnemies_ov000_0216118c(void* battleScene, int hasFirstTurnZoomIn) {
     GameState::GetInstance();
     ((int)GetGameResources());
-    SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x26, 0);
-    AimBattleCameraAtLineup_ov000_0216d600((char*)arg0 + Enum_ov000_0216118c_3096, 1, 1, 0, 0, 0, 0, 1);
-    if (arg1 == 0) {
+    SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 0);
+    AimBattleCameraAtLineup_ov000_0216d600((char*)battleScene + Enum_ov000_0216118c_3096, 1, 1, 0, 0, 0, 0, 1);
+    if (hasFirstTurnZoomIn == 0) {
         return;
     }
-    int* var0 = *(int**)((char*)arg0 + Enum_ov000_0216118c_668);
-    if (*(int*)((char*)var0 + 0x8000 + 0xe20) != 0) {
+    int* battle = *(int**)((char*)battleScene + Enum_ov000_0216118c_668);
+    if (*(int*)((char*)battle + 0x8000 + 0xe20) != 0) {
         return;
     }
-    struct Struct_ov000_0216118c var1 = *(struct Struct_ov000_0216118c*)((char*)arg0 + Enum_ov000_0216118c_3208);
-    struct Struct_ov000_0216118c var2 = var1;
-    var2.unknown_0_[1] += 0x800;
-    var2.unknown_0_[2] += 0x3000;
-    SetCameraOrbitFromArray_0202e694((char*)arg0 + Enum_ov000_0216118c_3096, var2.unknown_0_);
-    SetCameraOrbitEasing_ov000_0216f1e4((char*)arg0 + Enum_ov000_0216118c_3096, var1.unknown_0_, 0xf33, 0);
+    struct Struct_ov000_0216118c targetOrbit = *(struct Struct_ov000_0216118c*)((char*)battleScene + Enum_ov000_0216118c_3208);
+    struct Struct_ov000_0216118c startOrbit = targetOrbit;
+    startOrbit.orbit_0_[1] += 0x800;
+    startOrbit.orbit_0_[2] += 0x3000;
+    SetCameraOrbitFromArray_0202e694((char*)battleScene + Enum_ov000_0216118c_3096, startOrbit.orbit_0_);
+    SetCameraOrbitEasing_ov000_0216f1e4((char*)battleScene + Enum_ov000_0216118c_3096, targetOrbit.orbit_0_, 0xf33, 0);
 }

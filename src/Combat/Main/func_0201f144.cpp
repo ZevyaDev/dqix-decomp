@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_0201f144
-extern "C" ARM void* func_0201f144(unsigned char* arg0, int arg1) {
-    if (arg1 < 0 || *(int*)(arg0 + 8) <= arg1) {
+// USA: GetBMDJResourceRecord_0201f144
+extern "C" ARM void* GetBMDJResourceRecord_0201f144(unsigned char* bmdjData, int recordIndex) {
+    if (recordIndex < 0 || *(int*)(bmdjData + 8) <= recordIndex) {
         return NULL;
     }
-    return *(unsigned char**)arg0 + arg1 * 0xc;
+    return *(unsigned char**)bmdjData + recordIndex * 0xc;
 }

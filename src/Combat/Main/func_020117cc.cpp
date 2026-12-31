@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 #include "Grotto/Main/GrottoStruct.h"
 
-// USA: func_020117cc
-extern "C" ARM void func_020117cc(char* arg0, DetailedTreasureMapData* arg1) {
+// USA: UpdateFollowedTreasureMap_020117cc
+extern "C" ARM void UpdateFollowedTreasureMap_020117cc(char* gameState, DetailedTreasureMapData* treasureMap) {
 #if defined(jpn)
-    ((GrottoStruct*)(arg0 + 0x6184))->LoadActiveMetadataFromDetailed((DetailedTreasureMapData*)arg1);
+    ((GrottoStruct*)(gameState + 0x6184))->LoadActiveMetadataFromDetailed((DetailedTreasureMapData*)treasureMap);
 #else
-    ((GrottoStruct*)(arg0 + 0x63e4))->LoadActiveMetadataFromDetailed((DetailedTreasureMapData*)arg1);
+    ((GrottoStruct*)(gameState + 0x63e4))->LoadActiveMetadataFromDetailed((DetailedTreasureMapData*)treasureMap);
 #endif
 #if defined(jpn)
-    ((TreasureMapMetadata*)(arg0 + 0x61d0))->SetInitialByteUnknownBit();
+    ((TreasureMapMetadata*)(gameState + 0x61d0))->SetInitialByteUnknownBit();
 #else
-    ((TreasureMapMetadata*)(arg0 + 0x6450))->SetInitialByteUnknownBit();
+    ((TreasureMapMetadata*)(gameState + 0x6450))->SetInitialByteUnknownBit();
 #endif
 }

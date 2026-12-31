@@ -74,7 +74,7 @@ extern "C" void ReceiveShopSaleGold_ov003_02175d78(char* shop);
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
 extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
 extern "C" void OpenShopItemInfoPanel_ov003_021748c4(void* shop);
-extern "C" void func_ov003_0217a14c(void* arg0);
+extern "C" void UpdateShopSellPage_ov003_0217a14c(void* shop);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int GetShopSellLimit_ov003_02179da8(void* item, int isInBags);
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
     if (shop->step_103f_ == 1) {
         short previousItemId = shop->itemId_103a_;
         shop->pCursorTextId_ff8_ = &shop->itemCursorTextId_100e_;
-        func_ov003_0217a14c(shop);
+        UpdateShopSellPage_ov003_0217a14c(shop);
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)shop->itemInfoPanel_3c_, shop->itemId_103a_);
         if (IsShopConfirmPressed_ov003_021765b4(shop) && previousItemId == shop->itemId_103a_) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

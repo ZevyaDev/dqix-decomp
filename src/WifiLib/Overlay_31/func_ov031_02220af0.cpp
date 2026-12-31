@@ -3,7 +3,7 @@
 struct Struct_ov031_02207204 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short port_2_;
     unsigned int ipAddress_4_;
 };
 struct Struct_ov031_0224f670_17 {
@@ -48,7 +48,7 @@ extern Struct_ov031_0224f9b0 data_ov031_0224f9b0;
 
 void SleepCurrentContext(unsigned int milliseconds);
 extern "C" ARM int CreateSocket_ov031_022071d8(int addressType, int socketKind);
-extern "C" int func_ov031_02207204(void* arg0, struct Struct_ov031_02207204* arg1);
+extern "C" int SetSocketLocalPort_ov031_02207204(void* socket, struct Struct_ov031_02207204* localAddress);
 extern "C" int func_ov031_0221fee4();
 extern "C" int func_ov031_0221fb90();
 extern "C" void ReportSimpleStartStatus_ov031_02222af0();
@@ -110,9 +110,9 @@ extern "C" THUMB int func_ov031_02220af0() {
             __builtin__clear(&var0, sizeof(var0));
             var0.unknown_0_ = 8;
             var0.unknown_1_ = 2;
-            var0.unknown_2_ = 0x1e6;
+            var0.port_2_ = 0x1e6;
             var0.ipAddress_4_ = 0;
-            var3 = func_ov031_02207204((void*)var2, &var0);
+            var3 = SetSocketLocalPort_ov031_02207204((void*)var2, &var0);
             if (var3 < 0) {
                 var3 = -2;
                 var6 = 1;

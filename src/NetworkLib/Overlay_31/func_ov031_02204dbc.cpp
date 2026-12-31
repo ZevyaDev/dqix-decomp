@@ -2,7 +2,7 @@
 
 extern "C" void ReferenceLibraryTag_02000b9c(int);
 extern "C" void StartIPStackFromConfig_ov031_02204e38(void);
-extern "C" int func_ov031_02204df8(void);
+extern "C" int CreateSocketCommandsAndSharedSendSocket_ov031_02204df8(void);
 extern void* gIPStackConfig_ov031_022496a4;
 
 // USA: func_ov031_02204dbc
@@ -13,5 +13,5 @@ extern "C" ARM int func_ov031_02204dbc(void* arg0) {
 	}
 	gIPStackConfig_ov031_022496a4 = arg0;
 	StartIPStackFromConfig_ov031_02204e38();
-	return func_ov031_02204df8();
+	return CreateSocketCommandsAndSharedSendSocket_ov031_02204df8();
 }

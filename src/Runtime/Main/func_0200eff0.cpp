@@ -2,7 +2,7 @@
 
 struct Struct_0200e984_2 {
     unsigned int caughtObjectOffset_0_;
-    unsigned char* unknown_4_;
+    unsigned char* pAcceptedType_4_;
 };
 
 // USA: MatchThrownTypeToAcceptedType_0200eff0

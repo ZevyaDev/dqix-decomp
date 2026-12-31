@@ -3,7 +3,7 @@
 
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
-extern "C" void func_ov017_0219a544(unsigned char* arg0, char* arg1, int arg2, int arg3);
+extern "C" void BuildPartyTrickWindowText_ov017_0219a544(unsigned char* gameResources, char* buffer, int windowId, int trick);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -70,7 +70,7 @@ extern "C" ARM void OpenPartyTrickWindows_ov017_0219a388(unsigned char* gameReso
         windowManager->nextWindowId_b1_ = windowId;
         windowManager->unknown_b5_ = 1;
         __clear(text, 0x80);
-        func_ov017_0219a544(gameResources, text, windowId, (signed char)GetPartyTrickSlot_02039730(protagonist, slotIndices.slotIndices_0_[i]));
+        BuildPartyTrickWindowText_ov017_0219a544(gameResources, text, windowId, (signed char)GetPartyTrickSlot_02039730(protagonist, slotIndices.slotIndices_0_[i]));
 #if defined(jpn)
         OpenTextWindow_0205d304(windowManager, text, 0, 0, 0, 1, 0);
 #else

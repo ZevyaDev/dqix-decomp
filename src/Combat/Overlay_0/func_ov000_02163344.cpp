@@ -17,13 +17,13 @@
 #endif
 
 
-// USA: func_ov000_02163344
-extern "C" ARM void func_ov000_02163344(void* arg0, int arg1, short arg2, unsigned char arg3, unsigned short arg4, unsigned short arg5) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    *(int*)(var0 + REGION_OFFSET_0) = arg1;
-    *(short*)(var0 + REGION_OFFSET_1) = arg2;
-    var0[REGION_OFFSET_2] = arg3;
-    var0[REGION_OFFSET_3] = (unsigned char)arg4;
-    *(unsigned short*)(var0 + REGION_OFFSET_4) = arg5;
-    *(unsigned int*)(var0 + REGION_OFFSET_5) |= 0x2000;
+// USA: SetBattleResult_ov000_02163344
+extern "C" ARM void SetBattleResult_ov000_02163344(void* battleScene, int totalGold, short turnCount, unsigned char livingMemberMask, unsigned short resultMessageKind, unsigned short resultMonsterId) {
+    unsigned char* battleSceneBytes = (unsigned char*)battleScene;
+    *(int*)(battleSceneBytes + REGION_OFFSET_0) = totalGold;
+    *(short*)(battleSceneBytes + REGION_OFFSET_1) = turnCount;
+    battleSceneBytes[REGION_OFFSET_2] = livingMemberMask;
+    battleSceneBytes[REGION_OFFSET_3] = (unsigned char)resultMessageKind;
+    *(unsigned short*)(battleSceneBytes + REGION_OFFSET_4) = resultMonsterId;
+    *(unsigned int*)(battleSceneBytes + REGION_OFFSET_5) |= 0x2000;
 }

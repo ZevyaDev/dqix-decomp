@@ -31,22 +31,22 @@ extern "C" void func_0203c1c8(Struct_0203c1c8* arg0);
 #define REGION_COUNT 1
 #endif
 
-// USA: func_ov000_021704d8
-extern "C" ARM void func_ov000_021704d8(Struct_0203c1c8* arg0, int* arg1, int* arg2, int* arg3) {
-    arg0->alignment_c_ = 2;
-    arg0->priority_10_ = 1;
-    int var0;
-    for (var0 = 0; var0 < REGION_COUNT; var0++) {
-        int var1 = arg1[var0];
-        int var2 = arg2[var0];
-        arg0->unknown_0_ = var1;
-        arg0->y_4_ = var2;
-        arg0->paletteIndex_8_ = arg3[var0];
+// USA: DrawPanelSpriteText_ov000_021704d8
+extern "C" ARM void DrawPanelSpriteText_ov000_021704d8(Struct_0203c1c8* spriteText, int* textXs, int* textYs, int* paletteIndices) {
+    spriteText->alignment_c_ = 2;
+    spriteText->priority_10_ = 1;
+    int i;
+    for (i = 0; i < REGION_COUNT; i++) {
+        int textX = textXs[i];
+        int textY = textYs[i];
+        spriteText->unknown_0_ = textX;
+        spriteText->y_4_ = textY;
+        spriteText->paletteIndex_8_ = paletteIndices[i];
 #if defined(jpn)
-        func_0203c1c8(arg0, 10);
+        func_0203c1c8(spriteText, 10);
 #else
-        func_0203c1c8(arg0);
+        func_0203c1c8(spriteText);
 #endif
     }
-    arg0->paletteIndex_8_ = 0;
+    spriteText->paletteIndex_8_ = 0;
 }

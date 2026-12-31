@@ -23,7 +23,7 @@ extern "C" void AddNodeGraphNode_02028170(Struct_0201a300_10*, Struct_0201a300_3
 extern "C" Struct_0201a300_3* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11*, int);
 extern "C" void AddNodeGraphLink_020281d8(Struct_0201a300_12*, Struct_0201a300*);
 extern "C" void func_02028214(Struct_01ff87a4*, SafeAllocator*);
-extern "C" void func_020105a8(Struct_020105a8*, int*);
+extern "C" void GetElapsedPlaySeconds_020105a8(Struct_020105a8*, int*);
 
 static inline unsigned int inline_0201a300(unsigned int arg0, unsigned int arg1) {
     SDK_ASSERT(arg0 < 16 && arg1 < 16);
@@ -113,7 +113,7 @@ extern "C" ARM int BuildGrottoNodeGraph_0201a300(Zone3D* zone, int floor, Struct
     }
     func_02028214(&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_);
     int elapsedSeconds;
-    func_020105a8((Struct_020105a8*)gameState, &elapsedSeconds);
+    GetElapsedPlaySeconds_020105a8((Struct_020105a8*)gameState, &elapsedSeconds);
     srand(elapsedSeconds);
     return 1;
 }

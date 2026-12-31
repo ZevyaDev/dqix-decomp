@@ -38,8 +38,8 @@ extern "C" int DecodeBase64_ov031_0223e54c(char*, const char*, int);
 extern "C" int func_ov031_0223f6ec(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" int ParseDownloadFileList_ov031_0223f76c(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" int func_ov031_0223f740(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
-extern "C" void func_ov031_0223fa0c();
-extern "C" void func_ov031_0223fa20();
+extern "C" void LockAuthenticationRequest_ov031_0223fa0c();
+extern "C" void UnlockAuthenticationRequest_ov031_0223fa20();
 extern "C" void func_ov031_02241060(Struct_ov031_0223ea84*);
 extern "C" void ClearAuthenticationBusy_ov031_0223faa8();
 extern "C" void func_ov031_0223fad4(void*);
@@ -149,9 +149,9 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
         data_ov031_02290dc0.unknown_0_(arg2->unknown_10_);
         break;
     }
-    func_ov031_0223fa0c();
+    LockAuthenticationRequest_ov031_0223fa0c();
     data_ov031_02290dc4 = -1;
-    func_ov031_0223fa20();
+    UnlockAuthenticationRequest_ov031_0223fa20();
     func_ov031_02241060(arg1);
     data_ov031_02290dc0.unknown_0_(arg2);
     ClearAuthenticationBusy_ov031_0223faa8();

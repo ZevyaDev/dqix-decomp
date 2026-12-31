@@ -9,7 +9,7 @@ enum { Enum_ov003_02168438_1244 = 0x4dc };
 
 struct Struct_ov003_02168438 { char unknown_0_[Enum_ov003_02168438_1244]; void* ticks_4dc_; char unknown_4e0_[0xc]; unsigned char state_4ec_; char unknown_4ed_[0xb2]; unsigned char flags_59f_; };
 
-extern "C" ARM void func_ov003_021694b8(void* arg0, int arg1);
+extern "C" ARM void UpdateBankWindows_ov003_021694b8(void* bank, int ticks);
 extern "C" ARM void func_ov003_021685dc(void* arg0);
 extern "C" ARM void func_ov003_0216adbc(void* arg0);
 extern "C" void UpdateBankLoad_ov003_02168654(void* bank);
@@ -26,7 +26,7 @@ extern "C" ARM int UpdateBank_ov003_02168438(struct Struct_ov003_02168438* bank,
     if (state != 0 && state != 3 && state != 4) {
         unsigned char flagsBeforeUpdate = bank->flags_59f_;
         if (!(flagsBeforeUpdate & 2) || (flagsBeforeUpdate & 4)) {
-            func_ov003_021694b8(bank, (int)ticks);
+            UpdateBankWindows_ov003_021694b8(bank, (int)ticks);
         }
     }
     if (bank->state_4ec_ != 0) {

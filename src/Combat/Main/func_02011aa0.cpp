@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-// USA: func_02011aa0
-extern "C" ARM void* func_02011aa0(char* arg0, unsigned int arg1) {
-    void* var0 = NULL;
-    if (arg1 <= 3) {
+// USA: GetTreasureMapRequestName_02011aa0
+extern "C" ARM void* GetTreasureMapRequestName_02011aa0(char* gameState, unsigned int partIndex) {
+    void* nameBuffer = NULL;
+    if (partIndex <= 3) {
         #if defined(jpn)
-        var0 = arg0 + 0x621e + arg1 * 0x20;
+        nameBuffer = gameState + 0x621e + partIndex * 0x20;
 #else
-        var0 = arg0 + 0x649e;
+        nameBuffer = gameState + 0x649e;
 #endif
     }
-    return var0;
+    return nameBuffer;
 }

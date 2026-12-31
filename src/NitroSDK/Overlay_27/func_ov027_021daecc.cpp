@@ -2,7 +2,7 @@
 
 extern "C" unsigned int GetMultibootGameID_ov027_021dd024(void);
 extern "C" unsigned short GetMultibootSessionID_ov027_021dd038(void);
-extern "C" void func_ov027_021dae1c(void);
+extern "C" void ResetMultibootHostInfoProgress_ov027_021dae1c(void);
 extern "C" int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags);
 
 struct Struct_ov027_021daecc {
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov027_021daecc(void) {
         var2 = var2->pNextHostInfo_4bc_;
     }
     gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_ = var2;
-    func_ov027_021dae1c();
+    ResetMultibootHostInfoProgress_ov027_021dae1c();
     gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_26_ = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_->unknown_4b4_;
     gMultibootHostInfoSender_ov027_021dd940.unknown_24_ = 2;
     return 1;

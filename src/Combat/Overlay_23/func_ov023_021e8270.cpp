@@ -14,7 +14,7 @@ extern "C" int GetTextWindowCharacterBase_02050064(void* textWindow);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
 extern "C" int func_020d2ff0(const char* string);
-extern "C" void func_ov023_021e709c(void* arg0, void* arg1, int arg2);
+extern "C" void DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(void* textWindow, void* glyphIndices, int characterIndex);
 void CleanCacheRange(void const*, unsigned int);
 
 struct Struct_ov023_021ffa44 {
@@ -55,9 +55,9 @@ extern "C" ARM void func_ov023_021e8270(char* arg0) {
         memcpy(var8, var7 + 8, var9);
     }
 
-    func_ov023_021e709c(var1, var8, var9 - 1);
-    func_ov023_021e709c(var1, var8, var9);
-    func_ov023_021e709c(var1, var8, var9 + 1);
+    DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(var1, var8, var9 - 1);
+    DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(var1, var8, var9);
+    DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(var1, var8, var9 + 1);
 
     if (!(gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ & 1)) {
         struct Struct_ov023_021e8270* var10 = (struct Struct_ov023_021e8270*)((char*)var6 + 0x1c);

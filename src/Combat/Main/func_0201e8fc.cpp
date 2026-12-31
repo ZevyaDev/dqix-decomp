@@ -4,7 +4,7 @@
 
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
 
-extern "C" ARM void func_0201ce78(int* arg0, int arg1, int arg2, int arg3);
+extern "C" ARM void SetVector3fixComponents_0201ce78(int* vec, int x, int y, int z);
 
 struct Struct_0201e8fc {
     Vector3fix center_0_;
@@ -39,8 +39,8 @@ extern "C" ARM void* func_0201e8fc(struct Struct_0201e8fc_2* arg0, struct Struct
         Mat4x3_ApplyToVector(&var2, &var3, &var2);
         Vector3fix_Add(&var2, &var1->center_0_, &var2);
 
-        func_0201ce78(&var4.minCorner_c_.x, var1->center_0_.x - var1->size_c_.x / 2, var1->center_0_.y - var1->size_c_.y / 2, var1->center_0_.z - var1->size_c_.z / 2);
-        func_0201ce78(&var4.maxCorner_0_.x, var1->center_0_.x + var1->size_c_.x / 2, var1->center_0_.y + var1->size_c_.y / 2, var1->center_0_.z + var1->size_c_.z / 2);
+        SetVector3fixComponents_0201ce78(&var4.minCorner_c_.x, var1->center_0_.x - var1->size_c_.x / 2, var1->center_0_.y - var1->size_c_.y / 2, var1->center_0_.z - var1->size_c_.z / 2);
+        SetVector3fixComponents_0201ce78(&var4.maxCorner_0_.x, var1->center_0_.x + var1->size_c_.x / 2, var1->center_0_.y + var1->size_c_.y / 2, var1->center_0_.z + var1->size_c_.z / 2);
 
         if (IsPointInBoundingBox_02031118(&var2, &var4) != 0)
             return var1;

@@ -35,7 +35,7 @@ typedef void (*Type_ov004_02164928)(char*, const void*, int, Struct_ov004_021649
 extern "C" unsigned char func_02090294(ActiveGrottoClass*);
 extern "C" void ShowGrottoEntrance_0208f748(char*, int*);
 extern "C" void func_ov017_021cfcec(unsigned char);
-extern "C" void func_02011408(void*);
+extern "C" void ClearOpenedChestBits_02011408(void*);
 extern "C" int* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
@@ -115,7 +115,7 @@ extern "C" ARM int SetOutForTreasureMap_ov004_02164928(void* menu) {
     }
     grottoForEntrance->unknown_0[3] = 0;
     func_ov017_021cfcec(1);
-    func_02011408(gameState);
+    ClearOpenedChestBits_02011408(gameState);
     int* wireless = func_0202ae18();
     if (IsLocalWirelessOn_0202b7d8(wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {
         SendGuestGrottoExit_ov017_021cfabc();

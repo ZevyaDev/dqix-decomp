@@ -100,7 +100,7 @@ struct SpriteAnimationList_0205a330;
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void* choiceList);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void* choiceList);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_0205ce50(unsigned char* arg0);
+extern "C" void CloseChoiceList_0205ce50(unsigned char* choiceList);
 extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
@@ -283,7 +283,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
         if (task->selectedStopId_10_ == task->currentStopId_c_) {
             *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
             func_ov017_021a933c(task, 0x65);
-            func_0205ce50(task->choiceList_2c_);
+            CloseChoiceList_0205ce50(task->choiceList_2c_);
             task->step_8_ = 6;
         } else {
             task->step_8_ = 99;
@@ -472,7 +472,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
         ResetMessageWindow_02043204(messageWindow);
     } else if (task->step_8_ == 100 && *(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 0) {
         ResetMessageWindow_02043204(messageWindow);
-        func_0205ce50(task->choiceList_2c_);
+        CloseChoiceList_0205ce50(task->choiceList_2c_);
         EnablePlayerControl_020397c0(gameState->GetProtagonist());
         ReleaseStarflightStopMenuTask_ov017_021a92a0(task);
         task->isFinished_1_ = 1;

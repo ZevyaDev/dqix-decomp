@@ -20,7 +20,7 @@ extern "C" void LoadToMainObjStandardPalette(const void*, unsigned int, unsigned
 extern "C" void LoadToSubObjStandardPalette(const void*, unsigned int, unsigned int);
 extern "C" int GetOBJCharBoundaryShift_0209378c(int);
 extern "C" unsigned int GetOBJVRAMSize_020937f0(int);
-extern "C" Struct_02094654_2* func_02093704(int);
+extern "C" Struct_02094654_2* GetScreenOAMBuffer_02093704(int);
 extern "C" void func_020946f8(Struct_02094654_2*, int, int, int, int, int, int, int, int, int, int, int);
 
 // USA: DrawNoticeText_020947f0
@@ -40,7 +40,7 @@ extern "C" ARM void DrawNoticeText_020947f0(Struct_020947f0* noticeQueue) {
     if (objVRAMSize) {
         unsigned int tileIndex = (objVRAMSize - 0x800) >> charBoundaryShift;
         int tilesPerSprite = 0x100 >> charBoundaryShift;
-        Struct_02094654_2* oamEntries = func_02093704(noticeQueue->isSubScreen_3c8_7_);
+        Struct_02094654_2* oamEntries = GetScreenOAMBuffer_02093704(noticeQueue->isSubScreen_3c8_7_);
         int spriteX = 0;
         for (unsigned char i = 0; i < 8; ++i) {
             func_020946f8(oamEntries + (i + 5), spriteX, 0, 0, 0, 0, 0, 0x80004000, 0, tileIndex, 15, 0);

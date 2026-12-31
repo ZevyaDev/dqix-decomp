@@ -135,7 +135,7 @@ extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, in
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" Struct_ov017_021a7378_2* FindAcceptedQuest_02096134(QuestManager_0205faf4_7* questManager, int questId);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_0205ce50(unsigned char* arg0);
+extern "C" void CloseChoiceList_0205ce50(unsigned char* choiceList);
 extern "C" void ReleaseStarflightPromptTask_ov017_021a79f0(Struct_ov017_021a7378_3* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -324,7 +324,7 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
         messageWindow->nextPageMarkerCounter_19ae_ = 0;
         if (messageWindow->messageState_9a0_ == 0) {
             ResetMessageWindow_02043204((char*)messageWindow);
-            func_0205ce50(task->choiceList_24_);
+            CloseChoiceList_0205ce50(task->choiceList_24_);
             EnableStarflightControl_020ae380((unsigned char*)GetStarflight_0200ffd0((Struct_0200ffd0*)gameState));
             ReleaseStarflightPromptTask_ov017_021a79f0(task);
             task->isFinished_1_ = 1;

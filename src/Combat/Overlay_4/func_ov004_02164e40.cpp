@@ -2,7 +2,7 @@
 #if defined(jpn)
 extern char data_ov004_02170e42;
 extern char data_ov004_02170598;
-extern "C" void* func_02011aa0(char*, unsigned int);
+extern "C" void* GetTreasureMapRequestName_02011aa0(char*, unsigned int);
 #endif
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
@@ -89,10 +89,10 @@ extern "C" ARM int func_ov004_02164e40(void* arg0) {
     SetMessageString_02046574((Struct_02046574_2*)var0, 2, var6);
     SetMessageString_02046574((Struct_02046574_2*)var0, 3, var7);
     SetMessageString_02046574((Struct_02046574_2*)var0, 4, var8);
-    SetMessageString_02046574((Struct_02046574_2*)var0, 5, (char*)func_02011aa0((char*)var1, 0));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 6, (char*)func_02011aa0((char*)var1, 1));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 7, (char*)func_02011aa0((char*)var1, 2));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 8, (char*)func_02011aa0((char*)var1, 3));
+    SetMessageString_02046574((Struct_02046574_2*)var0, 5, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 0));
+    SetMessageString_02046574((Struct_02046574_2*)var0, 6, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 1));
+    SetMessageString_02046574((Struct_02046574_2*)var0, 7, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 2));
+    SetMessageString_02046574((Struct_02046574_2*)var0, 8, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 3));
 #else
     char var19[0x40];
     VectorizedMemset(var19, 0, 0x40);

@@ -2,16 +2,16 @@
 
 extern "C" void* AppendCameraViewCommand_ov001_02158dcc(void*);
 
-struct Struct_ov001_02159250 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov001_02159250 { int x_0_, y_4_, z_8_; };
 
-// USA: func_ov001_02159250
-extern "C" ARM void func_ov001_02159250(void* arg0, int arg1, Struct_ov001_02159250 arg2) {
-    int* var0 = (int*)AppendCameraViewCommand_ov001_02158dcc(arg0);
-    if (var0 != NULL) {
-        var0[0] = 0x12;
-        var0[1] = arg2.unknown_0_;
-        var0[2] = arg2.unknown_4_;
-        var0[3] = arg2.unknown_8_;
-        *(int*)((char*)arg0 + 0xa20) = arg1;
+// USA: QueueCameraTrackActorCommand_ov001_02159250
+extern "C" ARM void QueueCameraTrackActorCommand_ov001_02159250(void* cameraCommandPlayer, int actorState, Struct_ov001_02159250 targetOffset) {
+    int* command = (int*)AppendCameraViewCommand_ov001_02158dcc(cameraCommandPlayer);
+    if (command != NULL) {
+        command[0] = 0x12;
+        command[1] = targetOffset.x_0_;
+        command[2] = targetOffset.y_4_;
+        command[3] = targetOffset.z_8_;
+        *(int*)((char*)cameraCommandPlayer + 0xa20) = actorState;
     }
 }

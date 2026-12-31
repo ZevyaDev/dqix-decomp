@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/DTCM.h"
 
-extern "C" void func_01ff82e4(unsigned int data, void* dest, unsigned int size);
+extern "C" void FillMemoryWithWord_01ff82e4(unsigned int data, void* dest, unsigned int size);
 
 // USA: func_01ff8218
 extern "C" ARM asm void func_01ff8218(void)
@@ -26,16 +26,16 @@ _wait_sub:
     ldr r4, [r3]
     ldr r1, =0x027ffd80
     mov r2, #0x80
-    bl func_01ff82e4
+    bl FillMemoryWithWord_01ff82e4
     str r4, [r3]
     ldr r1, =0x027fff80
     mov r2, #0x18
-    bl func_01ff82e4
+    bl FillMemoryWithWord_01ff82e4
     ldr r1, =0x027fff98
     strh r0, [r1]
     ldr r1, =0x027fff9c
     mov r2, #0x64
-    bl func_01ff82e4
+    bl FillMemoryWithWord_01ff82e4
     ldr r1, =0x04000180
 _wait_sub_clear:
     ldrh r0, [r1]

@@ -9,7 +9,7 @@
 extern "C" void* func_0202ae18(void);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
-extern "C" void func_020a8fd0(void* arg0, void* arg1, void* arg2, unsigned int arg3, short* arg4, int arg5);
+extern "C" void BuildMonsterBattleDataOverrides_020a8fd0(void* overrides, void* allocator, void* fileData, unsigned int fileSize, short* monsterIds, int monsterIdCount);
 extern "C" void FinishZoneMonsterLoad_ov017_021b5648(void* task);
 
 struct Struct_ov017_021b5458_2 {
@@ -104,7 +104,7 @@ extern "C" ARM void LoadMonsterBattleDataOverrides_ov017_021b5458(struct Struct_
             }
             activeZone = task->pActiveZone_8_;
             ClearMonsterBattleDataOverrides_020a8e88(activeZone->monsterBattleDataOverrides_30c_);
-            func_020a8fd0(activeZone->monsterBattleDataOverrides_30c_, task->pActiveZone_8_->pMonsterAllocator_10_, fileData, fileSize, monsterIds, monsterCount);
+            BuildMonsterBattleDataOverrides_020a8fd0(activeZone->monsterBattleDataOverrides_30c_, task->pActiveZone_8_->pMonsterAllocator_10_, fileData, fileSize, monsterIds, monsterCount);
         }
     }
 

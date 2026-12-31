@@ -10,7 +10,7 @@
 
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
-extern "C" void func_ov000_02163344(void* arg0, int arg1, short arg2, unsigned char arg3, unsigned short arg4, unsigned short arg5);
+extern "C" void SetBattleResult_ov000_02163344(void* battleScene, int totalGold, short turnCount, unsigned char livingMemberMask, unsigned short resultMessageKind, unsigned short resultMonsterId);
 typedef void (*Type_ov017_021cd2dc)(void*, int, unsigned short, unsigned int, unsigned short, unsigned short);
 
 struct Struct_ov017_021cd2dc {
@@ -45,5 +45,5 @@ extern "C" ARM void func_ov017_021cd2dc(int arg0, Struct_ov017_021cd2dc* arg1, i
     unsigned short var5 = arg1->totalGold_6_;
     unsigned short var6 = arg1->turnCount_8_;
 
-    ((Type_ov017_021cd2dc)func_ov000_02163344)(var2, var5, var6, arg1->livingMemberMask_a_0_, var3, var4);
+    ((Type_ov017_021cd2dc)SetBattleResult_ov000_02163344)(var2, var5, var6, arg1->livingMemberMask_a_0_, var3, var4);
 }

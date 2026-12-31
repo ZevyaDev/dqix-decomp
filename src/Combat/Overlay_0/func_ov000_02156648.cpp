@@ -10,7 +10,7 @@ unsigned char* unknown_150_;
 };
 class GameState {public:static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
-extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int IsDazzled_ov000_02156b20(GameObject*);
+extern "C" int HasKnightWatch_ov000_02156af0(GameObject*);extern "C" int HasSoulAsylum_ov000_02156b08(GameObject*);extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" void ClearSchizofanic_02088aa8(unsigned char*);extern "C" void ClearMistMe_02088af0(unsigned char*);
 extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
 struct Random {char unknown_0_[0x8e95];unsigned char unknown_8e95_;};int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
@@ -26,8 +26,8 @@ extern "C" ARM int RollActionHit_ov000_02156648(Random* battle,int attackerIndex
  GameState* gameState=GameState::GetInstance();GameObject* targetCombatant=GameState::GetInstance()->GetCombatantByIndex(targetIndex);
  battle->unknown_8e95_=0;
  if(actionData->id_4_0_!=0x150){
-  if(targetCombatant&&func_ov000_02156af0(targetCombatant)&&actionData->targetSide_9_0_==1){target->flags_1c_|=0x40;return 0;}
-  if(targetCombatant&&func_ov000_02156b08(targetCombatant)&&actionData->targetSide_9_0_==1){target->flags_1c_|=0x20;return 0;}
+  if(targetCombatant&&HasKnightWatch_ov000_02156af0(targetCombatant)&&actionData->targetSide_9_0_==1){target->flags_1c_|=0x40;return 0;}
+  if(targetCombatant&&HasSoulAsylum_ov000_02156b08(targetCombatant)&&actionData->targetSide_9_0_==1){target->flags_1c_|=0x20;return 0;}
  }
  if((actionData->unknown_10_&0x40)&&targetCombatant){
   if(targetCombatant->unknown_138_->statusFlags_14_&0x100000){action->flags_a_|=8;target->flags_1c_|=8;ClearSchizofanic_02088aa8((unsigned char*)targetCombatant->unknown_138_);return 0;}

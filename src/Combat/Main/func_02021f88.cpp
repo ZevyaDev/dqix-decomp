@@ -179,7 +179,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         subScreenDisplay->scrollMode_14_ = 0;
-        func_02020838(subScreenDisplay);
+        SetUpMinimapBackgrounds_02020838(subScreenDisplay);
         ResetBGVRAMManager_0203b66c(bgVRAMManager);
         allocator->Reset();
         ResetOAMManagerSpriteText_0203bd78(oamManager);

@@ -83,7 +83,7 @@ extern "C" void LoadViewerModelMotion_ov015_0218f308(Struct_ov015_0218c03c_2* mo
 extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* model);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218c03c_2* model);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" Struct_ov015_0218c03c_2* func_ov015_021919e4(Struct_ov015_02190acc* arg0, Struct_ov015_0218b828_3* arg1);
+extern "C" Struct_ov015_0218c03c_2* AddViewerModel_ov015_021919e4(Struct_ov015_02190acc* scene, Struct_ov015_0218b828_3* menuEntry);
 extern "C" void ResetCharaViewerCamera_ov015_02192544(Struct_ov015_02190acc* arg0);
 extern "C" void func_ov015_02190090(Struct_ov015_0218c03c_2* arg0);
 
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
                 }
                 arg0->unknown_2c_ = NULL;
             }
-            Struct_ov015_0218c03c_2* var5 = func_ov015_021919e4(arg0, var2);
+            Struct_ov015_0218c03c_2* var5 = AddViewerModel_ov015_021919e4(arg0, var2);
             if (var5 != NULL && !g_keyManager.TestKeysHeld(0x200))
             {
                 arg0->unknown_30_ = var5;

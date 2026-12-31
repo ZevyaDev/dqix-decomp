@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_02011b3c
-extern "C" ARM void func_02011b3c(void* arg0, unsigned char arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: SetRealmOfTheMightyFlags_02011b3c
+extern "C" ARM void SetRealmOfTheMightyFlags_02011b3c(void* gameState, unsigned char flagMask) {
+    unsigned char* gameStateBytes = (unsigned char*)gameState;
 #if defined(jpn)
-    (var0 + 0x6000)[0x17c] |= arg1;
+    (gameStateBytes + 0x6000)[0x17c] |= flagMask;
 #else
-    (var0 + 0x6000)[0x3dc] |= arg1;
+    (gameStateBytes + 0x6000)[0x3dc] |= flagMask;
 #endif
 }

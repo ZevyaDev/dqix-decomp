@@ -21,37 +21,37 @@ struct Struct_ov006_021571fc {
     unsigned char unknown_10_;
     unsigned char unknown_11_0_ : 1;
     unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
+    short startDelay_12_;
     short unknown_14_;
     short unknown_16_;
     short unknown_18_;
     short unknown_1a_;
     short unknown_1c_;
     short unknown_1e_;
-    int unknown_20_; int unknown_24_; int unknown_28_; int unknown_2c_; int unknown_30_;
-    int unknown_34_; int unknown_38_; int unknown_3c_; int unknown_40_;
-    int unknown_44_; int unknown_48_; int unknown_4c_;
+    int unknown_20_; int unknown_24_; int unknown_28_; int positionX_2c_; int positionY_30_;
+    int positionZ_34_; int unknown_38_; int unknown_3c_; int unknown_40_;
+    int scaleX_44_; int scaleY_48_; int scaleZ_4c_;
 };
 
-// USA: func_ov006_021571fc
-extern "C" ARM void func_ov006_021571fc(char* arg0) {
-    struct Struct_ov006_021571fc var0;
-    InitEffectParams_02078484((struct EffectParams_02078398_2*)&var0);
-    var0.unknown_11_2_ = 0;
-    var0.unknown_12_ = 0;
-    strcpy((char*)&var0, gKrakPotEffectInAnimationName_ov006_02160087);
-    var0.unknown_44_ = 0x10a;
-    var0.unknown_48_ = 0x10a;
-    var0.unknown_4c_ = 0x10a;
-    var0.unknown_2c_ = 0xc9 - 0x10a;
-    var0.unknown_30_ = (int)0xfffff554;
-    var0.unknown_34_ = 0x4526;
-    PlayLoadedEffect_020dbfa4((struct Struct_020dbfa4*)(arg0 + Enum_ov006_021571fc_4768), (int)&var0);
-    *(unsigned char*)(arg0 + Enum_ov006_021571fc_4796) = 1;
+// USA: PlayKrakPotAlchemiracleEffect_ov006_021571fc
+extern "C" ARM void PlayKrakPotAlchemiracleEffect_ov006_021571fc(char* krakPotMainScreen) {
+    struct Struct_ov006_021571fc effectParams;
+    InitEffectParams_02078484((struct EffectParams_02078398_2*)&effectParams);
+    effectParams.isClipped_11_2_ = 0;
+    effectParams.startDelay_12_ = 0;
+    strcpy((char*)&effectParams, gKrakPotEffectInAnimationName_ov006_02160087);
+    effectParams.scaleX_44_ = 0x10a;
+    effectParams.scaleY_48_ = 0x10a;
+    effectParams.scaleZ_4c_ = 0x10a;
+    effectParams.positionX_2c_ = 0xc9 - 0x10a;
+    effectParams.positionY_30_ = (int)0xfffff554;
+    effectParams.positionZ_34_ = 0x4526;
+    PlayLoadedEffect_020dbfa4((struct Struct_020dbfa4*)(krakPotMainScreen + Enum_ov006_021571fc_4768), (int)&effectParams);
+    *(unsigned char*)(krakPotMainScreen + Enum_ov006_021571fc_4796) = 1;
 }

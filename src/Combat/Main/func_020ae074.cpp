@@ -14,7 +14,7 @@ struct Struct_020ae074 : Object3D {
 struct Struct_02040774_2;
 extern "C" void DrawGameObject_02032fdc(Struct_020ae074*, int, int);
 extern "C" void SetObject3DRotation_0203db34(unsigned char*, int, int, int);
-extern "C" void func_020ae20c(void*, Struct_02040774_2*, int*, int);
+extern "C" void DrawStarflightShadow_020ae20c(void*, Struct_02040774_2*, int*, int);
 
 // USA: func_020ae074
 extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
@@ -38,10 +38,10 @@ extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
     }
     GameObject* var3 = var0->GetGameObjectByIndex(0xcc);
     Vector3fix var4 = arg0->position_;
-    func_020ae20c(arg0, (Struct_02040774_2*)var3, &var4.x, arg0->targetFacing_ae_);
+    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var3, &var4.x, arg0->targetFacing_ae_);
     GameObject* var5 = var0->GetGameObjectByIndex(0xcd);
-    func_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->middlePosition_164_.x, arg0->middleFacing_170_);
-    func_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->rearPosition_174_.x, arg0->rearFacing_180_);
+    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->middlePosition_164_.x, arg0->middleFacing_170_);
+    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->rearPosition_174_.x, arg0->rearFacing_180_);
     var1 = arg0->position_;
     var1.y -= arg0->swayOffset_150_;
     arg0->position_ = var1;

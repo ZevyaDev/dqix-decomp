@@ -11,38 +11,38 @@ extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int ind
 extern "C" int CountBagWeaponsOfTypes_020dd300(int weaponTypeMask);
 extern unsigned short gWeaponSkillUnlockEntryIds_020f29f4[];
 
-// USA: func_020dd3cc
-extern "C" ARM int func_020dd3cc(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (var1 == 0) {
+// USA: GetMemberBagWeaponTypeMask_020dd3cc
+extern "C" ARM int GetMemberBagWeaponTypeMask_020dd3cc(int partyMemberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyMemberIndex);
+    if (partyMember == 0) {
         return 0;
     }
-    unsigned int var2 = 0;
-    for (unsigned short var3 = 0; var3 <= 0xb; var3++) {
-        if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)var1 + Enum_020dd3cc_336), gWeaponSkillUnlockEntryIds_020f29f4[var3])) {
-            var2 |= 1u << var3;
+    unsigned int weaponTypeMask = 0;
+    for (unsigned short i = 0; i <= 0xb; i++) {
+        if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)partyMember + Enum_020dd3cc_336), gWeaponSkillUnlockEntryIds_020f29f4[i])) {
+            weaponTypeMask |= 1u << i;
         }
     }
-    unsigned char* var4 = *(unsigned char**)((char*)var1 + Enum_020dd3cc_336);
-    unsigned char var5 = (unsigned char)*(int*)(var4 + Enum_020dd3cc_2384);
-    for (unsigned char var6 = 0; var6 < 4; var6++) {
-        unsigned int var7 = GetVocationSkill_020dd11c(var5, var6);
-        if (var7 == 0) {
+    unsigned char* memberData = *(unsigned char**)((char*)partyMember + Enum_020dd3cc_336);
+    unsigned char vocation = (unsigned char)*(int*)(memberData + Enum_020dd3cc_2384);
+    for (unsigned char i = 0; i < 4; i++) {
+        unsigned int skill = GetVocationSkill_020dd11c(vocation, i);
+        if (skill == 0) {
             continue;
         }
-        if (var7 >= 1 && var7 <= 12) {
-            var2 |= 1u << (unsigned char)(var7 - 1);
+        if (skill >= 1 && skill <= 12) {
+            weaponTypeMask |= 1u << (unsigned char)(skill - 1);
         }
     }
-    for (unsigned int var8 = 0; var8 <= 0xb; var8++) {
-        unsigned int var9 = 1u << var8;
-        if (var2 & var9) {
-            unsigned int var10 = CountBagWeaponsOfTypes_020dd300(var9);
-            if (var10 == 0) {
-                var2 &= ~var9;
+    for (unsigned int i = 0; i <= 0xb; i++) {
+        unsigned int weaponTypeBit = 1u << i;
+        if (weaponTypeMask & weaponTypeBit) {
+            unsigned int weaponCount = CountBagWeaponsOfTypes_020dd300(weaponTypeBit);
+            if (weaponCount == 0) {
+                weaponTypeMask &= ~weaponTypeBit;
             }
         }
     }
-    return var2;
+    return weaponTypeMask;
 }

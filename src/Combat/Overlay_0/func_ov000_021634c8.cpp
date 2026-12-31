@@ -11,18 +11,18 @@
 #endif
 
 
-// USA: func_ov000_021634c8
-extern "C" ARM void func_ov000_021634c8(char* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < *(short*)(arg0 + REGION_OFFSET_0 + REGION_OFFSET_1); var0++) {
-        if (arg1 == *(short*)(arg0 + var0 * 2 + REGION_OFFSET_0 + REGION_OFFSET_2)) break;
+// USA: AddReflectingCombatant_ov000_021634c8
+extern "C" ARM void AddReflectingCombatant_ov000_021634c8(char* battleScene, int combatantIndex) {
+    int i;
+    for (i = 0; i < *(short*)(battleScene + REGION_OFFSET_0 + REGION_OFFSET_1); i++) {
+        if (combatantIndex == *(short*)(battleScene + i * 2 + REGION_OFFSET_0 + REGION_OFFSET_2)) break;
     }
-    if (var0 != *(short*)(arg0 + REGION_OFFSET_0 + REGION_OFFSET_1)) return;
+    if (i != *(short*)(battleScene + REGION_OFFSET_0 + REGION_OFFSET_1)) return;
     {
-        short* var1 = (short*)(arg0 + REGION_OFFSET_0 + REGION_OFFSET_1);
-        int var2 = *var1;
-        short* var3 = (short*)(arg0 + *(short*)(arg0 + REGION_OFFSET_0 + REGION_OFFSET_1) * 2 + REGION_OFFSET_0 + REGION_OFFSET_2);
-        *var1 = var2 + 1;
-        *var3 = (short)arg1;
+        short* reflectingCount = (short*)(battleScene + REGION_OFFSET_0 + REGION_OFFSET_1);
+        int previousCount = *reflectingCount;
+        short* listEntry = (short*)(battleScene + *(short*)(battleScene + REGION_OFFSET_0 + REGION_OFFSET_1) * 2 + REGION_OFFSET_0 + REGION_OFFSET_2);
+        *reflectingCount = previousCount + 1;
+        *listEntry = (short)combatantIndex;
     }
 }

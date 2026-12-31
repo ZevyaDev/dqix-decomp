@@ -108,7 +108,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(unsigned char*);
 extern "C" void RestartMapDisplay_020dc2d0(int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
 extern "C" void LoadPartyMemberColors_020dc7e8(int, int);
-extern "C" void func_ov017_021d0dbc(void);
+extern "C" void SendPartyMemberColors_ov017_021d0dbc(void);
 extern "C" void SendObjectPosition_ov017_021cee78(int, unsigned char);
 
 // USA: UpdateJoinPattyMember_ov003_02166a90
@@ -227,7 +227,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         LoadPartyMemberColors_020dc7e8(7, -1);
         int* wireless = (int*)func_0202ae18();
         if (wireless != 0 && IsLocalWirelessOn_0202b7d8(wireless) != 0) {
-            func_ov017_021d0dbc();
+            SendPartyMemberColors_ov017_021d0dbc();
         }
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
             SendObjectPosition_ov017_021cee78(menu->memberIndex_4a2_, 1);

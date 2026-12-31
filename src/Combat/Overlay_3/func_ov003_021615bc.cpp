@@ -68,7 +68,7 @@ struct BGLayer_02020cb8_2;
 struct MenuLayout_0207f7f0;
 struct TextWindow_0207f7f0_2;
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
-extern "C" unsigned char func_ov003_02160b50(void* arg0);
+extern "C" unsigned char GetMultiplayerRole_ov003_02160b50(void* pattyMenu);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, unsigned char c, int d);
@@ -380,7 +380,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         func_02081224(menuLayout, 0x19);
         func_02081224(menuLayout, 0x1a);
         func_02081224(menuLayout, 0x1b);
-        pattyMenu->multiplayerRole_49e_ = func_ov003_02160b50(pattyMenu);
+        pattyMenu->multiplayerRole_49e_ = GetMultiplayerRole_ov003_02160b50(pattyMenu);
 #endif
         char* flagManager = (char*)func_0205ec34();
         if (pattyMenu->flags_464_ & 0x10000) {
@@ -410,7 +410,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
             pattyMenu->flags_464_ |= 8;
         } else {
 #if defined(jpn)
-            pattyMenu->multiplayerRole_49e_ = func_ov003_02160b50(pattyMenu);
+            pattyMenu->multiplayerRole_49e_ = GetMultiplayerRole_ov003_02160b50(pattyMenu);
 #endif
             if (pattyMenu->multiplayerRole_49e_ != 0 && pattyMenu->multiplayerRole_49e_ != 1) {
                 if (pattyMenu->multiplayerRole_49e_ == 2) {

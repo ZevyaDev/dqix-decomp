@@ -17,7 +17,7 @@ struct StringList_02072a68_2;
 extern "C" StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* menu, int id);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
-extern "C" void func_ov004_0216950c(void* arg0);
+extern "C" void RemoveSelectedPal_ov004_0216950c(void* menu);
 extern "C" void RefreshPalsList_ov004_0216920c(void* menu);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
@@ -60,7 +60,7 @@ extern "C" ARM int ReplaceSelectedPal_ov004_0216a464(void* menu) {
     StringList_02072a68_2* stringList = FindMenuStringList_ov004_02168b08(menu, 3);
     int messageWindow = GetMessageWindow_020421a0();
     GetMenuGridCursorIndex_ov023_021f9bc8((char*)gridOrTask);
-    func_ov004_0216950c(menu);
+    RemoveSelectedPal_ov004_0216950c(menu);
 
     GameResources* gameResources = GetGameResources();
     gridOrTask = gameResources->unknown_ptr_array_3afc[34];

@@ -18,7 +18,7 @@ typedef struct Struct_020026b4_2 {
 } Struct_020026b4_2;
 
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
-extern "C" void func_0200966c(Struct_020026b4* arg0, int arg1);
+extern "C" void RoundDecimal_0200966c(Struct_020026b4* decimal, int digitCount);
 
 // USA: func_0200a300
 extern "C" ARM void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2) {
@@ -33,7 +33,7 @@ extern "C" ARM void func_0200a300(const Struct_020026b4_2* arg0, double arg1, St
     if (var0 > 32)
         var0 = 32;
 
-    func_0200966c(arg2, var0);
+    RoundDecimal_0200966c(arg2, var0);
 
     while (arg2->unknown_4_.unknown_0_ < var0)
         arg2->unknown_4_.unknown_1_[arg2->unknown_4_.unknown_0_++] = 0;

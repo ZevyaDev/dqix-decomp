@@ -8,8 +8,8 @@ extern "C" void func_ov031_02210618(void);
 bool IsContextInactive(ProcessorContext* context);
 void UnblockContexts(struct BlockedContextList* list);
 
-// USA: func_ov031_022101e0
-extern "C" ARM int func_ov031_022101e0(void) {
+// USA: StopDataTransferConnection_ov031_022101e0
+extern "C" ARM int StopDataTransferConnection_ov031_022101e0(void) {
 	if (gDataTransferConnection_ov031_0224e588 == NULL) {
 		return 1;
 	}

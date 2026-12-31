@@ -35,7 +35,7 @@ void _ZN13SafeAllocator5ResetEv(void *);
 void ResetAbbeyEffect_ov003_0215873c(void *);
 void *GetMessageWindow_020421a0(void);
 void ResetMessageWindow_02043204(void *);
-void func_ov003_02158a50(void *);
+void StartAbbeyEffect_ov003_02158a50(void *);
 void QueueJingle_0209c830(void *, int);
 void ApplyVocationChange_ov003_0215582c(void *);
 int GetQueueHeadType_02046b24(void *);
@@ -240,7 +240,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
     } else if (step == 6) {
         abbey->elapsedTicks_1d4_ = 0;
         ResetMessageWindow_02043204(GetMessageWindow_020421a0());
-        func_ov003_02158a50(abbey);
+        StartAbbeyEffect_ov003_02158a50(abbey);
         QueueJingle_0209c830(gMusicManager_02109bf4, 0x34);
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 7) {

@@ -101,7 +101,7 @@ extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void FlushScreenBitmap_02029088();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void func_020bbcb4();
-extern "C" void func_020290ac(int arg0);
+extern "C" void LoadScreenBitmapCharacterData_020290ac(int isSubScreen);
 extern "C" void func_020e57e0(Struct_020e57e0* arg0);
 extern "C" void func_020e57f4(int, int, Struct_02013fb4*, int);
 extern "C" int GetTitleState_0201201c(void* gameState);
@@ -239,7 +239,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
         Swap3DBuffers_020d86d0(0, 1);
         WaitForVBlank_020c9820();
         func_020bbcb4();
-        func_020290ac(0);
+        LoadScreenBitmapCharacterData_020290ac(0);
         WriteBrightnessRegister_020c39a0((short*)0x400006c, 0);
         WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
     }

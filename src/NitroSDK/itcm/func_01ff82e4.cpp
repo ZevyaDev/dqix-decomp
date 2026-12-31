@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_01ff82e4
-extern "C" ARM asm void func_01ff82e4(register unsigned int data, register void* destp, register unsigned int size)
+// USA: FillMemoryWithWord_01ff82e4
+extern "C" ARM asm void FillMemoryWithWord_01ff82e4(register unsigned int data, register void* destp, register unsigned int size)
 {
     add ip, r1, r2
 _loop:

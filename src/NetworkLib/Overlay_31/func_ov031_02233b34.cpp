@@ -18,28 +18,28 @@ extern unsigned char gInitialConnectionTestSettings_ov031_022491d8[0xc];
 struct Struct_ov031_02290cd0_2 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_[3];
-	int unknown_4_;
+	int isConnectionStarted_4_;
 };
 extern Struct_ov031_02290cd0_2 gConnectionTestPage_ov031_02290cd0;
 
-// USA: func_ov031_02233b34
-extern "C" ARM void func_ov031_02233b34(void) {
-	unsigned char* var0 = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
-	unsigned char var1[0xc];
-	func_020ca408(gInitialConnectionTestSettings_ov031_022491d8, var1, 0xc);
+// USA: StartTestPageConnection_ov031_02233b34
+extern "C" ARM void StartTestPageConnection_ov031_02233b34(void) {
+	unsigned char* connectionSettings = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
+	unsigned char testSettings[0xc];
+	func_020ca408(gInitialConnectionTestSettings_ov031_022491d8, testSettings, 0xc);
 
-	int var2;
-	GetWifiSetupPageArguments_ov031_02227520(0, &var2);
-	if (var2 == 2) {
-		var1[0xa] = 4;
+	int setupRoute;
+	GetWifiSetupPageArguments_ov031_02227520(0, &setupRoute);
+	if (setupRoute == 2) {
+		testSettings[0xa] = 4;
 	} else {
-		var1[0xa] = var0[0xf4] + 1;
+		testSettings[0xa] = connectionSettings[0xf4] + 1;
 	}
 
-	int var3 = func_ov031_02212d40(var1);
-	gConnectionTestPage_ov031_02290cd0.unknown_4_ = var3;
-	if (var3 != 0 && var2 == 0) {
-		func_ov031_02213204(var0[0xf4], var0);
+	int isStarted = func_ov031_02212d40(testSettings);
+	gConnectionTestPage_ov031_02290cd0.isConnectionStarted_4_ = isStarted;
+	if (isStarted != 0 && setupRoute == 0) {
+		func_ov031_02213204(connectionSettings[0xf4], connectionSettings);
 	}
 
 	AddTask_ov031_0223e218(0, (void*)func_ov031_02233d84, 0, 0x78);

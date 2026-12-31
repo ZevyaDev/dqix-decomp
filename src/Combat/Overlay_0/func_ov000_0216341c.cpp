@@ -13,10 +13,10 @@
 #endif
 
 
-// USA: func_ov000_0216341c
-extern "C" ARM void func_ov000_0216341c(void* arg0, unsigned char arg1, unsigned char arg2, short arg3) {
-    *(int*)((char*)arg0 + REGION_OFFSET_0) = 1;
-    *((unsigned char*)arg0 + REGION_OFFSET_1) = arg1;
-    *((unsigned char*)arg0 + REGION_OFFSET_2) = arg2;
-    *(short*)((char*)arg0 + REGION_OFFSET_3) = arg3;
+// USA: SetDroppedTreasureMap_ov000_0216341c
+extern "C" ARM void SetDroppedTreasureMap_ov000_0216341c(void* battleScene, unsigned char treasureMapType, unsigned char treasureMapLegacyBossID, short isTreasureMapLegacy) {
+    *(int*)((char*)battleScene + REGION_OFFSET_0) = 1;
+    *((unsigned char*)battleScene + REGION_OFFSET_1) = treasureMapType;
+    *((unsigned char*)battleScene + REGION_OFFSET_2) = treasureMapLegacyBossID;
+    *(short*)((char*)battleScene + REGION_OFFSET_3) = isTreasureMapLegacy;
 }

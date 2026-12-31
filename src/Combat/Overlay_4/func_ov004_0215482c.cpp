@@ -5,8 +5,8 @@ extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsi
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void* sortList);
-extern "C" void func_ov023_021e1564(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov023_021e15b4(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SortWardrobeByType_ov023_021e1564(void* sortList, int categoryGroup, int category, int subcategory);
+extern "C" void SortWardrobeByName_ov023_021e15b4(void* sortList, int categoryGroup, int category, int subcategory);
 
 struct Struct_ov004_0215482c {
     unsigned char unknown_0_[0x7c];
@@ -69,9 +69,9 @@ extern "C" ARM int func_ov004_0215482c(void* arg0) {
         if (var10) {
             ResetItemSortOrder_ov023_021e1518(var10);
             if (var5) {
-                func_ov023_021e1564(var10, var9, var8, var7);
+                SortWardrobeByType_ov023_021e1564(var10, var9, var8, var7);
             } else {
-                func_ov023_021e15b4(var10, var9, var8, var7);
+                SortWardrobeByName_ov023_021e15b4(var10, var9, var8, var7);
             }
         }
     }

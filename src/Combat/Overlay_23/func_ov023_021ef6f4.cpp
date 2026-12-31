@@ -55,7 +55,7 @@ extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
 extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
-extern "C" void func_020117cc(char*, DetailedTreasureMapData*);
+extern "C" void UpdateFollowedTreasureMap_020117cc(char*, DetailedTreasureMapData*);
 extern "C" void func_ov023_021ed988(char*, int);
 extern "C" Struct_ov023_021ef6f4_2* FindActionData_02079e2c(char*, int);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
@@ -213,7 +213,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
             messageWindow->isOpen_998_ = 1;
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             treasureMap->UpdateFollowingCompletion(true, 0);
-            func_020117cc((char*)gameState, treasureMap);
+            UpdateFollowedTreasureMap_020117cc((char*)gameState, treasureMap);
             StoreFollowedTreasureMap_02011744(gameState);
             if (treasureMap->legacy_.GetLearnedMove(treasureMap->legacy_.level_, -1)) phaseState->state_0_ = 9;
             else phaseState->state_0_ = 11;
@@ -221,7 +221,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
     } else if (phaseState->state_0_ == 8) {
         func_ov023_021ed988((char*)battleScene, 1500);
         treasureMap->UpdateFollowingCompletion(false, battleScene->turnCount_58cc_);
-        func_020117cc((char*)gameState, treasureMap);
+        UpdateFollowedTreasureMap_020117cc((char*)gameState, treasureMap);
         StoreFollowedTreasureMap_02011744(gameState);
         phaseState->state_0_ = 10;
     } else if (phaseState->state_0_ == 9) {

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_02159290
-extern "C" ARM void func_ov001_02159290(void* arg0) {
-	*(int*)((char*)arg0 + 0xa20) = 0;
+// USA: StopCameraActorTracking_ov001_02159290
+extern "C" ARM void StopCameraActorTracking_ov001_02159290(void* cameraCommandPlayer) {
+	*(int*)((char*)cameraCommandPlayer + 0xa20) = 0;
 }

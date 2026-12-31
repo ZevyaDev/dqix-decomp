@@ -11,7 +11,7 @@
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" void func_ov000_02162b90(void* arg0, int arg1, int arg2, int arg3, int arg4, signed char arg5, signed char arg6);
+extern "C" void SetMemberPanelActionAndTarget_ov000_02162b90(void* battleScene, int fieldMonsterId, int actionId, int enemyTargetGroupIndex, int enemyTargetCombatantIndex, signed char memberIndex, signed char targetMemberIndex);
 
 struct Struct_ov017_021c6b04 {
     unsigned char unknown_0_[8];
@@ -43,5 +43,5 @@ extern "C" ARM void func_ov017_021c6b04(int arg0, Struct_ov017_021c6b04_2* arg1,
     void* var3 = GetBattle_ov017_021b8470(var0);
     if (!var3) return;
     if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
-    func_ov000_02162b90(var2, *(short*)&arg1->fieldMonsterId_4_, arg1->actionId_6_, arg1->enemyTargetGroupIndex_8_, arg1->enemyTargetCombatantIndex_9_, arg1->memberIndex_a_, arg1->targetMemberIndex_b_);
+    SetMemberPanelActionAndTarget_ov000_02162b90(var2, *(short*)&arg1->fieldMonsterId_4_, arg1->actionId_6_, arg1->enemyTargetGroupIndex_8_, arg1->enemyTargetCombatantIndex_9_, arg1->memberIndex_a_, arg1->targetMemberIndex_b_);
 }

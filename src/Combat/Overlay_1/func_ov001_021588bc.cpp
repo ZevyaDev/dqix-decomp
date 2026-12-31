@@ -10,12 +10,12 @@ struct Struct_ov001_021588bc {
     int commandCount_4_;
 };
 
-extern "C" void func_ov001_02158880(struct Struct_ov001_021588bc* arg0);
+extern "C" void ClearCameraCommandPlayer_ov001_02158880(struct Struct_ov001_021588bc* cameraCommandPlayer);
 extern "C" int ResetCameraCommandPlayer_ov001_021588e4(struct Struct_ov001_021588bc* cameraCommandPlayer);
 
 // USA: InitCameraCommandPlayer_ov001_021588bc
 extern "C" ARM int InitCameraCommandPlayer_ov001_021588bc(struct Struct_ov001_021588bc* cameraCommandPlayer, int commands, int commandCount) {
-    func_ov001_02158880(cameraCommandPlayer);
+    ClearCameraCommandPlayer_ov001_02158880(cameraCommandPlayer);
     cameraCommandPlayer->pCommands_0_ = commands;
     cameraCommandPlayer->commandCount_4_ = commandCount;
     return ResetCameraCommandPlayer_ov001_021588e4(cameraCommandPlayer);

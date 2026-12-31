@@ -25,26 +25,26 @@ struct Struct_ov005_02153954 {
 
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
 
-// USA: func_ov005_02156e1c
-extern "C" ARM void func_ov005_02156e1c(Struct_ov005_02153954* arg0, int arg1, int arg2) {
-    if (arg0->unknown_3d78_ < 0)
+// USA: MoveEquipMenuDraggedItemToTouch_ov005_02156e1c
+extern "C" ARM void MoveEquipMenuDraggedItemToTouch_ov005_02156e1c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY) {
+    if (equipMenuUI->unknown_3d78_ < 0)
         return;
-    Vector3fix var0 = arg0->unknown_3cf0_.unknown_1c_;
-    int var1 = var0.x >> 12;
-    int var2 = var0.y >> 12;
-    int var3 = arg1 - 12;
-    if (var3 < 1)
-        var3 = 1;
-    if (var3 > 0xe7)
-        var3 = 0xe7;
-    int var4 = arg2 - 12;
-    if (var4 < 1)
-        var4 = 1;
-    if (var4 > 0xa7)
-        var4 = 0xa7;
-    if (abs(var1 - var3) < 3)
-        var3 = var1;
-    if (abs(var2 - var4) < 3)
-        var4 = var2;
-    SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_3cf0_, var3 << 12, var4 << 12, 0x2000);
+    Vector3fix position = equipMenuUI->unknown_3cf0_.unknown_1c_;
+    int currentX = position.x >> 12;
+    int currentY = position.y >> 12;
+    int newX = touchX - 12;
+    if (newX < 1)
+        newX = 1;
+    if (newX > 0xe7)
+        newX = 0xe7;
+    int newY = touchY - 12;
+    if (newY < 1)
+        newY = 1;
+    if (newY > 0xa7)
+        newY = 0xa7;
+    if (abs(currentX - newX) < 3)
+        newX = currentX;
+    if (abs(currentY - newY) < 3)
+        newY = currentY;
+    SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&equipMenuUI->unknown_3cf0_, newX << 12, newY << 12, 0x2000);
 }

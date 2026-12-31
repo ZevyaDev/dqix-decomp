@@ -11,10 +11,10 @@ union Struct_020026b4 {
     unsigned short unknown_0_[19];
 };
 
-extern "C" double func_02008da4(double arg0, double arg1);
+extern "C" double CopySignToValue_02008da4(double value, double signSource);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
 extern "C" double RaiseToPower_020095a4(double base, double exponent);
-extern "C" void func_020098fc(Struct_020026b4* arg0, const char* arg1, short arg2);
+extern "C" void ConvertDigitsToDecimal_020098fc(Struct_020026b4* decimal, const char* digitText, short exponent);
 extern "C" int func_02009d1c(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
 extern "C" int func_02009dfc(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
 extern "C" void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
@@ -28,14 +28,14 @@ extern const char gDoubleOverflowDigits_020ef048[];
 // USA: ConvertDecimalToDouble_0200a3a8
 extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* decimal) {
     if (decimal->unknown_4_ <= 0) {
-        return func_02008da4(0.0, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+        return CopySignToValue_02008da4(0.0, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
     }
 
     switch (decimal->digits_5_[0]) {
         case '0':
-            return func_02008da4(0.0, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+            return CopySignToValue_02008da4(0.0, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
         case 'I':
-            return func_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+            return CopySignToValue_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
         case 'N': {
             double notANumber;
             unsigned long long* notANumberBits = (unsigned long long*)&notANumber;
@@ -65,9 +65,9 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
 
         {
             Struct_020026b4 overflowDecimal;
-            func_020098fc(&overflowDecimal, gDoubleOverflowDigits_020ef048, 308);
+            ConvertDigitsToDecimal_020098fc(&overflowDecimal, gDoubleOverflowDigits_020ef048, 308);
             if (func_02009dfc(&overflowDecimal, &digitDecimal)) {
-                return func_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
+                return CopySignToValue_02008da4(gFloatInfinity_020eecc4, decimal->isNegative_0_ == 0 ? 1.0 : -1.0);
             }
         }
 

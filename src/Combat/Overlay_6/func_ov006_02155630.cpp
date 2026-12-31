@@ -102,33 +102,33 @@ struct Struct_ov006_02154614 {
 extern "C" void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void RequestItemInfoPanelSpriteSet_ov023_021dd4cc(Struct_ov006_02154614_2* panel, signed char spriteSet);
 
-// USA: func_ov006_02155630
-extern "C" ARM void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3) {
-    if (arg1 == 0 || arg2 == 0) {
-        CancelItemInfoLoads_ov006_02155508(arg0);
+// USA: StartKrakPotRecipeInfoLoad_ov006_02155630
+extern "C" ARM void StartKrakPotRecipeInfoLoad_ov006_02155630(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts) {
+    if (recipe == 0 || recipeState == 0) {
+        CancelItemInfoLoads_ov006_02155508(krakPotMainScreen);
         return;
     }
-    if (arg2 != 0 && !arg2->isKnown_2_1_) {
-        CancelItemInfoLoads_ov006_02155508(arg0);
+    if (recipeState != 0 && !recipeState->isKnown_2_1_) {
+        CancelItemInfoLoads_ov006_02155508(krakPotMainScreen);
         return;
     }
-    RequestItemInfoPanelSpriteSet_ov023_021dd4cc(&arg0->itemInfoPanel_ae4_, 1);
-    arg0->ingredientId_12b8_ = 0;
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_ad4_ >= 0) {
-        var0->RemoveTask(arg0->loadTaskId_ad4_);
-        arg0->loadTaskId_ad4_ = -1;
+    RequestItemInfoPanelSpriteSet_ov023_021dd4cc(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+    krakPotMainScreen->ingredientId_12b8_ = 0;
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (krakPotMainScreen->loadTaskId_ad4_ >= 0) {
+        loader->RemoveTask(krakPotMainScreen->loadTaskId_ad4_);
+        krakPotMainScreen->loadTaskId_ad4_ = -1;
     }
-    arg0->loadTaskId_ad4_ = -1;
-    arg0->itemInfoLoadStep_ade_ = 0;
-    arg0->pRequestedRecipe_1b8_ = arg1;
-    arg0->pRecipeState_1c0_ = arg2;
-    arg0->pIngredientHeldCounts_1a8_ = arg3;
-    arg0->flags_ae2_ = (arg0->flags_ae2_ | 2) & ~1;
-    if (arg0->bgLoadTaskId_ad8_ >= 0) {
-        var0->RemoveTask(arg0->bgLoadTaskId_ad8_);
-        arg0->bgLoadTaskId_ad8_ = -1;
+    krakPotMainScreen->loadTaskId_ad4_ = -1;
+    krakPotMainScreen->itemInfoLoadStep_ade_ = 0;
+    krakPotMainScreen->pRequestedRecipe_1b8_ = recipe;
+    krakPotMainScreen->pRecipeState_1c0_ = recipeState;
+    krakPotMainScreen->pIngredientHeldCounts_1a8_ = ingredientHeldCounts;
+    krakPotMainScreen->flags_ae2_ = (krakPotMainScreen->flags_ae2_ | 2) & ~1;
+    if (krakPotMainScreen->bgLoadTaskId_ad8_ >= 0) {
+        loader->RemoveTask(krakPotMainScreen->bgLoadTaskId_ad8_);
+        krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
     }
-    arg0->bgLoadTaskId_ad8_ = -1;
-    arg0->bgLoadStep_adf_ = 0;
+    krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
+    krakPotMainScreen->bgLoadStep_adf_ = 0;
 }

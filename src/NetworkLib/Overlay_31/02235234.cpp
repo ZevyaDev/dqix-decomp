@@ -15,7 +15,7 @@ struct Struct_ov031_02235234 {
 
 extern Struct_ov031_02235234* gScrollBar_ov031_02290cf4;
 
-extern "C" ARM int func_ov031_02235594(void);
+extern "C" ARM int GetTouchedScrollBarPart_ov031_02235594(void);
 extern "C" ARM void func_ov031_0223552c(void);
 extern "C" ARM void func_ov031_022353b8(void);
 extern "C" ARM int func_ov031_02235620(int);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		if (gScrollBar_ov031_02290cf4->isInputDisabled_1e_ != 0) {
 			break;
 		}
-		switch (func_ov031_02235594()) {
+		switch (GetTouchedScrollBarPart_ov031_02235594()) {
 		case 1:
 			if (gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_ != 0) {
 				PlayWifiSetupSoundEffect_ov031_02236878(0x16);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		if (func_ov031_02235620(2) != 2) {
 			gScrollBar_ov031_02290cf4->event_1d_ = 5;
 			gScrollBar_ov031_02290cf4->unknown_1c_ = 0;
-		} else if (func_ov031_02235594() == 2) {
+		} else if (GetTouchedScrollBarPart_ov031_02235594() == 2) {
 			func_ov031_02235500(2);
 		}
 		break;
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		if (func_ov031_02235620(3) != 3) {
 			gScrollBar_ov031_02290cf4->event_1d_ = 7;
 			gScrollBar_ov031_02290cf4->unknown_1c_ = 0;
-		} else if (func_ov031_02235594() == 3) {
+		} else if (GetTouchedScrollBarPart_ov031_02235594() == 3) {
 			func_ov031_02235500(3);
 		}
 		break;

@@ -101,7 +101,7 @@ extern "C" void* func_02053c6c(unsigned char*);
 extern "C" void SetEquipment_0208358c(void* memberData, Struct_ov005_02157b74_5* item, int explicitRecordIndex);
 extern "C" void UnequipCategory_02083738(void* memberData, int category);
 struct Struct_ov005_02157b74_3;
-extern "C" void func_ov005_021583fc(Struct_ov005_02157b74_3*, char);
+extern "C" void SetPartyMemberModelReloadPending_ov005_021583fc(Struct_ov005_02157b74_3*, char);
 struct Struct_02052e2c;
 extern "C" Struct_ov005_02157b74_7* GetAppearance_02052e2c(Struct_02052e2c*);
 extern "C" int func_ov005_0215840c(Struct_ov005_02157b74_2* arg0, int arg1);
@@ -169,7 +169,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         } else {
             UnequipCategory_02083738(var10, var8->category_8_0_);
             if (var8->category_8_0_ == 7) {
-                func_ov005_021583fc((Struct_ov005_02157b74_3*)var5, 1);
+                SetPartyMemberModelReloadPending_ov005_021583fc((Struct_ov005_02157b74_3*)var5, 1);
             }
         }
         if (var6 == 0) {
@@ -282,7 +282,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         CalculatePartyMemberStats_02083e28(var19, 0);
         QueuePartyMemberStatusPacket_ov017_021c9e00(var5->unknown_4_, 0, 0, 1);
         if (var13->category_8_0_ == 7) {
-            func_ov005_021583fc((Struct_ov005_02157b74_3*)var5, 1);
+            SetPartyMemberModelReloadPending_ov005_021583fc((Struct_ov005_02157b74_3*)var5, 1);
         }
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
     }

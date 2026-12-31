@@ -9,15 +9,15 @@
 #endif
 
 
-struct Struct_ov000_021633b8 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned char unknown_4_; signed char unknown_5_; };
+struct Struct_ov000_021633b8 { unsigned short itemId_0_; unsigned short unknown_2_; unsigned char dropSlot_4_; signed char memberIndex_5_; };
 
-// USA: func_ov000_021633b8
-extern "C" ARM void func_ov000_021633b8(char* arg0, struct Struct_ov000_021633b8* arg1) {
-    unsigned char* var0 = (unsigned char*)(arg0 + REGION_OFFSET_0);
-    unsigned char var1 = (*var0)++;
-    struct Struct_ov000_021633b8* var2 = (struct Struct_ov000_021633b8*)(arg0 + REGION_OFFSET_1) + var1;
-    var2->unknown_0_ = arg1->unknown_0_;
-    var2->unknown_2_ = arg1->unknown_2_;
-    var2->unknown_4_ = arg1->unknown_4_;
-    var2->unknown_5_ = arg1->unknown_5_;
+// USA: AddBattleDrop_ov000_021633b8
+extern "C" ARM void AddBattleDrop_ov000_021633b8(char* battleScene, struct Struct_ov000_021633b8* drop) {
+    unsigned char* dropCount = (unsigned char*)(battleScene + REGION_OFFSET_0);
+    unsigned char dropIndex = (*dropCount)++;
+    struct Struct_ov000_021633b8* dropEntry = (struct Struct_ov000_021633b8*)(battleScene + REGION_OFFSET_1) + dropIndex;
+    dropEntry->itemId_0_ = drop->itemId_0_;
+    dropEntry->unknown_2_ = drop->unknown_2_;
+    dropEntry->dropSlot_4_ = drop->dropSlot_4_;
+    dropEntry->memberIndex_5_ = drop->memberIndex_5_;
 }

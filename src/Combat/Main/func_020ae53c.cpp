@@ -26,7 +26,7 @@ extern "C" void func_020ae730(int arg0);
 extern "C" void func_020ae7d4(int arg0);
 extern "C" void func_020ae880(int arg0);
 extern "C" void func_020ae990(int arg0);
-extern "C" void func_020ae9f0(void);
+extern "C" void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void);
 extern "C" void SetZoneBMDJEntryVisible_020ae694(int, int, unsigned short);
 extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
@@ -43,7 +43,7 @@ extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
     func_020ae7d4((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x347));
     func_020ae880((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x34a));
     func_020ae990((unsigned char)func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x36c));
-    func_020ae9f0();
+    ApplyEventFlagsToToggledBMDJEntries_020ae9f0();
 
     isSendAllowed = func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x385);
     if (*GetZone3D_02012fe4() == 0x1cea) {

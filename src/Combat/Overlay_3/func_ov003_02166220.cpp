@@ -15,14 +15,14 @@ struct Struct_ov003_02165c9c_5;
 
 extern "C" int HideMenuLayoutWindowTexts_02080b54(void* menuLayout, int windowId);
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_ov003_02166164(Struct_ov003_02165c9c_5*, int, int);
+extern "C" void SetPattyMenuFlags_ov003_02166164(Struct_ov003_02165c9c_5*, int, int);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 #if defined(jpn)
 extern "C" short GetPattyMemberVocation_020865b0(PattyMember_0201099c_16*);
 #else
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16*);
 #endif
-extern "C" int func_ov003_0215f56c(Struct_ov003_0215f56c_3*);
+extern "C" int GetPattyMemberTextColor_ov003_0215f56c(Struct_ov003_0215f56c_3*);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
 extern "C" int ShowMenuLayoutText_02080b40(void*, int);
@@ -147,7 +147,7 @@ extern "C" ARM void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_021662
     vocationStringId = -1;
     revocationTextId = 0xcb;
     memset(pattyMenu->genderIconIds_468_, 0, 4);
-    func_ov003_02166164((Struct_ov003_02165c9c_5*)pattyMenu, pattyMemberCount > 4, 1);
+    SetPattyMenuFlags_ov003_02166164((Struct_ov003_02165c9c_5*)pattyMenu, pattyMemberCount > 4, 1);
 #if !defined(jpn)
     memset(pattyMenu->nameTexts_39c_, 0, sizeof(pattyMenu->nameTexts_39c_));
 #endif
@@ -167,7 +167,7 @@ extern "C" ARM void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_021662
         SetMenuLayoutTextStringById_02080fe0(menuLayout, (short)(nameTextId + 4), vocationStringId);
         SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, (short)(nameTextId + 8),
                                                              pattyMember->levels_2_[GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember)]);
-        color = func_ov003_0215f56c((Struct_ov003_0215f56c_3*)pattyMember);
+        color = GetPattyMemberTextColor_ov003_0215f56c((Struct_ov003_0215f56c_3*)pattyMember);
         if (nameTextId == ((struct Struct_ov003_02166220_5*)menuLayout)->cursorTextId_36_ && color == 0xf) {
             color = 0xa;
         }

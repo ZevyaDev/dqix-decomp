@@ -40,7 +40,7 @@ extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void*,
 extern "C" void func_020a7ce0(void* arg0);
 extern "C" int func_020a7d74(void* arg0, int* arg1, int* arg2);
 extern "C" int IsQueueEmpty_02046b08(void**);
-extern "C" int func_ov017_021a93f0(void* arg0, int arg1, int arg2);
+extern "C" int QueueShipPromptTask_ov017_021a93f0(void* gameResources, int destinationZoneId, int isInsideBoatPrompt);
 
 // USA: UpdateShipAndLanding_020a654c
 extern "C" ARM void UpdateShipAndLanding_020a654c(struct Struct_020a654c* gameResources) {
@@ -89,5 +89,5 @@ extern "C" ARM void UpdateShipAndLanding_020a654c(struct Struct_020a654c* gameRe
     if (IsQueueEmpty_02046b08((void**)gameResources->pTaskQueue_36fc_) == 0) {
         return;
     }
-    func_ov017_021a93f0(gameResources, landing.zoneId_4_, 0);
+    QueueShipPromptTask_ov017_021a93f0(gameResources, landing.zoneId_4_, 0);
 }

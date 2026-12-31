@@ -2,62 +2,62 @@
 
 struct Struct_ov023_021e1de8_2 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
-    unsigned int unknown_8_4_ : 5;
+    unsigned int category_8_0_ : 4;
+    unsigned int subcategory_8_4_ : 5;
 };
 
 struct Struct_ov023_021e1de8 {
     int unknown_0_;
-    struct Struct_ov023_021e1de8_2* unknown_4_;
+    struct Struct_ov023_021e1de8_2* pItem_4_;
     short unknown_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
     unsigned char unknown_e_0_ : 1;
-    unsigned char unknown_e_1_ : 1;
+    unsigned char isCollected_e_1_ : 1;
     unsigned char unknown_e_2_ : 6;
     unsigned char unknown_f_;
 };
 
 struct Struct_ov023_021e1de8_3 {
     char unknown_0_[4];
-    struct Struct_ov023_021e1de8* unknown_4_;
-    short unknown_8_;
+    struct Struct_ov023_021e1de8* pEntries_4_;
+    short entryCount_8_;
 };
 
-// USA: func_ov023_021e1de8
-extern "C" ARM short func_ov023_021e1de8(struct Struct_ov023_021e1de8_3* arg0, int arg1, int arg2, int arg3) {
-    short var0 = arg0->unknown_8_;
-    short var1 = 0;
-    switch (arg1) {
+// USA: CountCollectedWardrobeEntries_ov023_021e1de8
+extern "C" ARM short CountCollectedWardrobeEntries_ov023_021e1de8(struct Struct_ov023_021e1de8_3* sortList, int categoryGroup, int category, int subcategory) {
+    short entryCount = sortList->entryCount_8_;
+    short collectedCount = 0;
+    switch (categoryGroup) {
     case 0: {
-        for (short var2 = 0; var2 <= 7; var2++) {
-            var1 = var1 + func_ov023_021e1de8(arg0, -1, var2, -1);
+        for (short i = 0; i <= 7; i++) {
+            collectedCount = collectedCount + CountCollectedWardrobeEntries_ov023_021e1de8(sortList, -1, i, -1);
         }
-        return var1;
+        return collectedCount;
     }
     case 1:
     case 2:
     default: {
-        struct Struct_ov023_021e1de8* var3 = arg0->unknown_4_;
-        for (short var4 = 0; var4 < var0; var4++) {
-            struct Struct_ov023_021e1de8* var5 = &var3[var4];
-            if (var5->unknown_e_1_ && var5->unknown_4_ != 0) {
-                if (arg2 >= 0 && arg3 >= 0) {
-                    if (var5->unknown_4_->unknown_8_0_ == arg2 && var5->unknown_4_->unknown_8_4_ == arg3) {
-                        var1 = var1 + 1;
+        struct Struct_ov023_021e1de8* entries = sortList->pEntries_4_;
+        for (short i = 0; i < entryCount; i++) {
+            struct Struct_ov023_021e1de8* entry = &entries[i];
+            if (entry->isCollected_e_1_ && entry->pItem_4_ != 0) {
+                if (category >= 0 && subcategory >= 0) {
+                    if (entry->pItem_4_->category_8_0_ == category && entry->pItem_4_->subcategory_8_4_ == subcategory) {
+                        collectedCount = collectedCount + 1;
                     }
-                } else if (arg2 >= 0) {
-                    if (var5->unknown_4_->unknown_8_0_ == arg2) {
-                        var1 = var1 + 1;
+                } else if (category >= 0) {
+                    if (entry->pItem_4_->category_8_0_ == category) {
+                        collectedCount = collectedCount + 1;
                     }
-                } else if (arg3 >= 0) {
-                    if (var5->unknown_4_->unknown_8_4_ == arg3) {
-                        var1 = var1 + 1;
+                } else if (subcategory >= 0) {
+                    if (entry->pItem_4_->subcategory_8_4_ == subcategory) {
+                        collectedCount = collectedCount + 1;
                     }
                 }
             }
         }
-        return var1;
+        return collectedCount;
     }
     }
 }

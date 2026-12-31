@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 
 struct Struct_ov023_021f7688_3;
-extern "C" void func_ov023_021f7ca0(struct Struct_ov023_021f7688_3* arg0, void* arg1);
+extern "C" void LoadBackgroundMenuObjectFromDownloadBuffer_ov023_021f7ca0(struct Struct_ov023_021f7688_3* object, void* menu);
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
@@ -29,7 +29,7 @@ struct Struct_ov023_021f7688_2 {
 // USA: func_ov023_021f7688
 extern "C" ARM int func_ov023_021f7688(struct Struct_ov023_021f7688_2* arg0, void* arg1) {
     if (arg0->pFileName_10_ == 0) {
-        func_ov023_021f7ca0((struct Struct_ov023_021f7688_3*)arg0, arg1);
+        LoadBackgroundMenuObjectFromDownloadBuffer_ov023_021f7ca0((struct Struct_ov023_021f7688_3*)arg0, arg1);
         return 2;
     }
 

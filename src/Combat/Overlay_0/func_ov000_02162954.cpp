@@ -9,7 +9,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetEffectManager_02057924(void* arg0);
-extern "C" int func_ov000_02162908(void* arg0, int arg1, int* arg2);
+extern "C" int CollectActionTargetIndices_ov000_02162908(void* battleScene, int actionIndex, int* outTargetIndices);
 extern "C" int CollectEffectSlotsByEffectId_02058680(char* effectManager, int effectId, void** outSlots, int maxCount);
 
 // USA: IsDeathAnimationPlaying_ov000_02162954
@@ -18,7 +18,7 @@ extern "C" ARM int IsDeathAnimationPlaying_ov000_02162954(void* battleScene) {
     void* effectManager = GetEffectManager_02057924(gameState);
     int actionIndex = *(int*)((char*)battleScene + 0x5000 + REGION_OFFSET_0);
     int targetIndices[12];
-    int targetCount = func_ov000_02162908(battleScene, actionIndex, targetIndices);
+    int targetCount = CollectActionTargetIndices_ov000_02162908(battleScene, actionIndex, targetIndices);
     int targetSlot = 0;
     while (targetSlot < targetCount) {
         GameObject* target = gameState->GetCombatantByIndex(targetIndices[targetSlot]);

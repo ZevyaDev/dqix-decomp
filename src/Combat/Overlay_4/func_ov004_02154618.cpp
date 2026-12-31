@@ -9,19 +9,19 @@ struct Struct_ov004_021546c0 { short category_0_; short subcategory_2_; unsigned
 extern Struct_ov004_021546c0* gWardrobeCompletion_ov004_021707c0;
 extern "C" void GetWardrobeCompletionCounts_ov004_021546c0(Struct_ov004_021546c0* categoryEntries, int category, int subcategory, unsigned char* totalCount, unsigned char* collectedCount);
 
-// USA: func_ov004_02154618
-extern "C" ARM int func_ov004_02154618(void* arg0) {
-    short var0, var1, var2;
-    GetWardrobeCursorCategory_ov004_02153978(arg0, &var0, &var1, &var2);
-    unsigned short var3 = 0x19 + (unsigned short)var2;
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x27, 4, 0xf);
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x28, var3, 0xf);
+// USA: ShowCollectedWeaponCount_ov004_02154618
+extern "C" ARM int ShowCollectedWeaponCount_ov004_02154618(void* menu) {
+    short categoryGroup, category, subcategory;
+    GetWardrobeCursorCategory_ov004_02153978(menu, &categoryGroup, &category, &subcategory);
+    unsigned short numberCollectedStringId = 0x19 + (unsigned short)subcategory;
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x27, 4, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x28, numberCollectedStringId, 0xf);
 
-    unsigned char var4, var5;
-    GetWardrobeCompletionCounts_ov004_021546c0(gWardrobeCompletion_ov004_021707c0, var1, var2, &var4, &var5);
-    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x38, var5, 0xf);
+    unsigned char totalCount, collectedCount;
+    GetWardrobeCompletionCounts_ov004_021546c0(gWardrobeCompletion_ov004_021707c0, category, subcategory, &totalCount, &collectedCount);
+    SetMenuNumberLabelValue_ov023_021f64a8(menu, 0x38, collectedCount, 0xf);
 #if !defined(jpn)
-    MoveMenuObjectToEmptyTextLabel_ov004_021536e0(arg0, 0x38, 0x19);
+    MoveMenuObjectToEmptyTextLabel_ov004_021536e0(menu, 0x38, 0x19);
 #endif
     return 0;
 }

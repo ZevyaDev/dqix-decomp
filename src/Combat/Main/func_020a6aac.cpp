@@ -59,7 +59,7 @@ struct BMDJEntry_0201b600;
 struct BMDJEntry_02013380;
 extern "C" struct BMDJEntry_0201b600* FindFirstBMDJEntry_0201b600(Struct_02017a94*, int, unsigned short);
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
-extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, int arg3);
+extern "C" void UpdateShipDeckScenery_0201b8c8(struct Struct_02017a94* zone, int isEntry10Visible, int isEntry11Visible, int isShipAtSea);
 
 extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 
@@ -249,21 +249,21 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             ClearGameObjectByIndex_0200fd48(gameState, 0xc9);
             if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
                 if ((*(Struct_020236dc_3*)(zone->unk_276c + 8)).isShipAtSea_14_ == 0) {
-                    func_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
+                    UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
                 } else {
-                    func_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
+                    UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
                 }
             } else {
-                func_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
+                UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
                 (*(Struct_020236dc_3*)(zone->unk_276c + 8)).isShipAtSea_14_ = 1;
                 QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
             }
         } else {
             if ((*(Struct_020236dc_3*)(zone->unk_276c + 8)).isShipAtSea_14_ != 0) {
-                func_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
+                UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
                 QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
             } else {
-                func_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
+                UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
                 short shipZoneId = (short)(*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_;
                 short shipFeatureId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_;
                 QueueShipPositionPacket_ov017_021d1a18(shipZoneId, shipFeatureId, 0, 0);

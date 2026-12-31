@@ -2,12 +2,12 @@
 
 extern "C" void* AppendCameraOrbitCommand_ov001_02158e0c(int cameraCommandPlayer);
 
-// USA: func_ov001_0215911c
-extern "C" ARM void* func_ov001_0215911c(int arg0, int arg1) {
-	int* var0 = (int*)AppendCameraOrbitCommand_ov001_02158e0c(arg0);
-	if (var0) {
-		var0[0] = 0xc;
-		var0[7] = arg1;
+// USA: QueueSetCameraOrbitDistanceCommand_ov001_0215911c
+extern "C" ARM void* QueueSetCameraOrbitDistanceCommand_ov001_0215911c(int cameraCommandPlayer, int distance) {
+	int* command = (int*)AppendCameraOrbitCommand_ov001_02158e0c(cameraCommandPlayer);
+	if (command) {
+		command[0] = 0xc;
+		command[7] = distance;
 	}
-	return var0;
+	return command;
 }

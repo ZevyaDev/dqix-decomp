@@ -34,12 +34,12 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
                 Struct_02015554 *var12 = &var0->unknown_44_[var11];
                 if (var8->parentId_4_ == var12->id_0_) {
                     var9->pParent_28_ = var12;
-                    func_020130b0(reinterpret_cast<Struct_020130b0 *>(var12), reinterpret_cast<Struct_020130b0 *>(var9));
+                    AppendChildBMDJEntry_020130b0(reinterpret_cast<Struct_020130b0 *>(var12), reinterpret_cast<Struct_020130b0 *>(var9));
                     break;
                 }
             }
         } else if (var7 != 0) {
-            func_020130e0(reinterpret_cast<Struct_020130e0 *>(var0->unknown_44_), reinterpret_cast<Struct_020130e0 *>(var9));
+            AppendSiblingBMDJEntry_020130e0(reinterpret_cast<Struct_020130e0 *>(var0->unknown_44_), reinterpret_cast<Struct_020130e0 *>(var9));
         }
     }
 
@@ -69,7 +69,7 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
             var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var17->unknown_0_];
         } else {
             int var20 =
-                func_0201f1b0(reinterpret_cast<Struct_020177d4_3 *>(&var0->unknown_0_.unknown_4_), var17->resourceId_2_);
+                FindBMDJResourceRecordIndex_0201f1b0(reinterpret_cast<Struct_020177d4_3 *>(&var0->unknown_0_.unknown_4_), var17->resourceId_2_);
             if (var20 >= 0) var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var20];
         }
 

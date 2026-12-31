@@ -10,20 +10,20 @@ struct Struct_ov027_021e33e0_7 {
 
 extern Struct_ov027_021e33e0_7 gMultibootWireless_ov027_021e33e0;
 
-// USA: func_ov027_021dc8d4
-extern "C" ARM int func_ov027_021dc8d4(int arg0, int arg1) {
-	int var0 = DisableIRQInterrupts();
+// USA: SetMultibootTransferSettings_ov027_021dc8d4
+extern "C" ARM int SetMultibootTransferSettings_ov027_021dc8d4(int parentPacketSize, int maxChildCount) {
+	int priorState = DisableIRQInterrupts();
 	if (gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50d] != 0) {
-		SetIRQInterruptState(var0);
+		SetIRQInterruptState(priorState);
 		return 0;
 	}
-	if (!func_ov027_021dc864(arg0, 8, arg1)) {
-		SetIRQInterruptState(var0);
+	if (!func_ov027_021dc864(parentPacketSize, 8, maxChildCount)) {
+		SetIRQInterruptState(priorState);
 		return 0;
 	}
-	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x10) = (unsigned short)arg1;
-	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x500) = (unsigned short)arg0;
+	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x10) = (unsigned short)maxChildCount;
+	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x500) = (unsigned short)parentPacketSize;
 	*(unsigned short *)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x502) = 8;
-	SetIRQInterruptState(var0);
+	SetIRQInterruptState(priorState);
 	return 1;
 }

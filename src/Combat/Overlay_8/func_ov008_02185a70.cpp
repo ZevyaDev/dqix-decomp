@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 #include "Resource/FontBankLoader.h"
-#if defined(jpn)
-#define func_ov008_02188d74 func_ov008_02189a9c
-#endif
 
 #include <Memory/SafeAllocator.h>
 #include <World/Object3D.h>
@@ -118,7 +115,7 @@ void AllocateAccoladeDisplayBuffers_ov023_021eb080(Struct_ov008_02185a70* displa
 void SetAccoladeDisplayEntries_ov023_021eb564(Struct_ov008_02185a70* display, void* entries, int entryCount);
 void DestroyAccoladeDisplay_ov023_021eb26c(Struct_ov008_02185a70* display);
 void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
-int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0);
+int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_021842a0_2* battleRecords);
 int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
 void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
 void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, void* arg1);
@@ -195,7 +192,7 @@ extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* 
     {
         if (!UpdateFontLoad_02094b4c(fontLoader))
             return;
-        if (func_ov008_02188d74(battleRecords))
+        if (LoadBattleRecordsSubScreenSprites_ov008_02188d74(battleRecords))
         {
             battleRecords->step_b11_++;
             step++;

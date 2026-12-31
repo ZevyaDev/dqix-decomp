@@ -4,14 +4,14 @@ extern "C" int func_ov031_022056bc(void*, unsigned short);
 
 struct Struct_ov031_02207204 {
 	unsigned short unknown_0_;
-	unsigned short unknown_2_;
+	unsigned short port_2_;
 };
 
-// USA: func_ov031_02207204
-extern "C" ARM int func_ov031_02207204(void* arg0, struct Struct_ov031_02207204* arg1) {
-	unsigned int var0 = arg1->unknown_2_;
-	unsigned int var1 = ((int)var0 >> 8) & 0xff;
-	unsigned int var2 = (var0 << 8) & 0xff00;
-	unsigned short var3 = (unsigned short)(var1 | var2);
-	return func_ov031_022056bc(arg0, var3);
+// USA: SetSocketLocalPort_ov031_02207204
+extern "C" ARM int SetSocketLocalPort_ov031_02207204(void* socket, struct Struct_ov031_02207204* localAddress) {
+	unsigned int bigEndianPort = localAddress->port_2_;
+	unsigned int portLowByte = ((int)bigEndianPort >> 8) & 0xff;
+	unsigned int portHighByte = (bigEndianPort << 8) & 0xff00;
+	unsigned short localPort = (unsigned short)(portLowByte | portHighByte);
+	return func_ov031_022056bc(socket, localPort);
 }

@@ -119,8 +119,8 @@ extern "C" void ResetResultDisplay_ov025_021ebb24(struct Struct_ov025_021ebb90_6
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" void func_ov000_0216346c(char* arg0, int arg1);
-extern "C" void func_ov000_021634c8(char* arg0, int arg1);
+extern "C" void AddCoveringCombatant_ov000_0216346c(char* battleScene, int combatantIndex);
+extern "C" void AddReflectingCombatant_ov000_021634c8(char* battleScene, int combatantIndex);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" int DisplayActionResult_ov025_021d8c30(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex, int resultIndex, int isReplay);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
@@ -129,7 +129,7 @@ extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
-extern "C" void func_0203a588(struct Struct_0203a588_2* arg0);
+extern "C" void ClearShownBattleNumberPopups_0203a588(struct Struct_0203a588_2* popups);
 extern "C" void func_ov000_02182a44(void* arg0);
 struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
@@ -246,14 +246,14 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                             if (var26 != 0 && (var26->unknown_14_ >> 28 == 3 || var26->unknown_14_ >> 28 == 4)) {
                                 var30 = 1;
                             } else {
-                                func_ov000_0216346c((char*)var12, var28->unknown_e_[var31]);
+                                AddCoveringCombatant_ov000_0216346c((char*)var12, var28->unknown_e_[var31]);
                                 var29 = 1;
                             }
                         } else if (var10[var31] == 1 || var10[var31] == 2) {
                             if (var29 == 0) {
                                 if (var12[Enum_ov025_021ebb90_28414] == 0) var12[Enum_ov025_021ebb90_28414] = 1;
                                 if (var30 != 0 && arg0->resultDisplays_0_[var17].duration_c_ != 0) arg0->resultDisplays_0_[var17].flags_6_ |= 0x80;
-                                func_ov000_021634c8((char*)var12, var28->unknown_e_[var31 - 1]);
+                                AddReflectingCombatant_ov000_021634c8((char*)var12, var28->unknown_e_[var31 - 1]);
                                 *(short*)(var12 + Enum_ov025_021ebb90_28412) = GetLatestTargetCombatantIndex_ov000_0215ffa0(var28);
                             }
                             arg0->unknown_306_ = 1;
@@ -326,7 +326,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                             }
                         }
                         CloseMessageWindow_02043124(GetMessageWindow_020421a0());
-                        func_0203a588(GetBattleNumberPopups_02039e70());
+                        ClearShownBattleNumberPopups_0203a588(GetBattleNumberPopups_02039e70());
                         func_ov000_02182a44(var12 + Enum_ov025_021ebb90_28668);
                     }
                 }

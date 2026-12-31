@@ -55,7 +55,7 @@ extern "C" ARM signed char GetDQVCMemberIndexByRow_ov004_021570f0(int row) {
 #define func_ov024_021f6f10 func_ov023_021f6f10
 #endif
 
-extern "C" void* func_ov004_02156e68(void*, int);
+extern "C" void* GetMenuGridCursorObject_ov004_02156e68(void*, int);
 #if defined(jpn)
 #define func_ov024_021f6f10 func_ov023_021f6f10
 extern "C" int func_ov024_021f6f10(void*);
@@ -68,7 +68,7 @@ extern "C" signed char GetDQVCMemberIndexByRow_ov004_021570f0(int row);
 
 // USA: GetSelectedDQVCMemberIndex_ov004_02157128
 extern "C" ARM signed char GetSelectedDQVCMemberIndex_ov004_02157128(void* menu) {
-    void* cursorObject = func_ov004_02156e68(menu, 0x5f);
+    void* cursorObject = GetMenuGridCursorObject_ov004_02156e68(menu, 0x5f);
     if (!cursorObject) {
         return (signed char)(*(short*)(data_ov004_021707e0 + 0x3c));
     }
@@ -96,7 +96,7 @@ extern "C" ARM signed char GetSelectedDQVCMemberIndex_ov004_02157128(void* menu)
 
 // USA: IsDQVCSaleEquipmentBagShown_ov004_021571d8
 extern "C" ARM int IsDQVCSaleEquipmentBagShown_ov004_021571d8(int menu) {
-    if (((int)func_ov004_02156e68((void*)menu, 0x65)) != 0) {
+    if (((int)GetMenuGridCursorObject_ov004_02156e68((void*)menu, 0x65)) != 0) {
         return 1;
     }
     return 0;
@@ -113,7 +113,7 @@ extern "C" ARM int IsDQVCSaleEquipmentBagShown_ov004_021571d8(int menu) {
 
 extern "C" int rand(void);
 
-struct Struct_ov004_021571f4 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov004_021571f4 { int x_0_, y_4_, z_8_; };
 
 class Struct_ov004_021571f4_2 {
 public:
@@ -124,8 +124,8 @@ public:
 
 struct Struct_ov004_021571f4_3 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_[12];
-    int unknown_28_;
+    unsigned char columnHeights_1c_[12];
+    int placedObjectCount_28_;
 };
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -133,45 +133,45 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void**, int);
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" void StartMenuObjectMove_ov023_021fa078(void* objectMover, void* menu, unsigned short objectId, Struct_ov004_021571f4* targetPosition, int maxSpeed, int acceleration);
 
-// USA: func_ov004_021571f4
-extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
-    int var0 = arg1 - ((Struct_ov004_021571f4_3*)data_ov004_021707e0)->unknown_28_;
-    if (var0 == 0) return;
+// USA: DropDQVCProgressSlimes_ov004_021571f4
+extern "C" ARM void DropDQVCProgressSlimes_ov004_021571f4(void* menu, int connectionProgress) {
+    int newObjectCount = connectionProgress - ((Struct_ov004_021571f4_3*)data_ov004_021707e0)->placedObjectCount_28_;
+    if (newObjectCount == 0) return;
 
-    for (int var1 = 0; var1 < var0; var1++) {
-        int var2 = rand() % 12;
-        Struct_ov004_021571f4_3* var3 = ((Struct_ov004_021571f4_3*)data_ov004_021707e0);
-        while (var3->unknown_1c_[var2] >= 10) {
-            var2 = (var2 + 1) % 12;
+    for (int i = 0; i < newObjectCount; i++) {
+        int column = rand() % 12;
+        Struct_ov004_021571f4_3* screen = ((Struct_ov004_021571f4_3*)data_ov004_021707e0);
+        while (screen->columnHeights_1c_[column] >= 10) {
+            column = (column + 1) % 12;
         }
-        var3->unknown_1c_[var2]++;
+        screen->columnHeights_1c_[column]++;
 
-        Struct_ov004_021571f4_3* var4 = ((Struct_ov004_021571f4_3*)data_ov004_021707e0);
-        int var5 = var4->unknown_1c_[var2];
-        int var6 = var4->unknown_28_ + 0x578 + var1;
+        Struct_ov004_021571f4_3* updatedScreen = ((Struct_ov004_021571f4_3*)data_ov004_021707e0);
+        int columnHeight = updatedScreen->columnHeights_1c_[column];
+        int objectId = updatedScreen->placedObjectCount_28_ + 0x578 + i;
 
-        Struct_ov004_021571f4_2* var7 = ((Struct_ov004_021571f4_2*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(arg0)), var6));
-        if (var7 == 0 || func_ov023_021f6f10(var7) != 0) {
-            var7 = 0;
+        Struct_ov004_021571f4_2* droppedObject = ((Struct_ov004_021571f4_2*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(menu)), objectId));
+        if (droppedObject == 0 || func_ov023_021f6f10(droppedObject) != 0) {
+            droppedObject = 0;
         }
-        if (!var7) return;
+        if (!droppedObject) return;
 
-        Struct_ov004_021571f4 var8;
-        var8.unknown_0_ = (var2 * 21) << 12;
-        var8.unknown_4_ = (var5 * -19) << 12;
-        var8.unknown_8_ = 0;
-        var7->inline_ov004_021571f4_8(&var8);
+        Struct_ov004_021571f4 startPosition;
+        startPosition.x_0_ = (column * 21) << 12;
+        startPosition.y_4_ = (columnHeight * -19) << 12;
+        startPosition.z_8_ = 0;
+        droppedObject->inline_ov004_021571f4_8(&startPosition);
 
-        Struct_ov004_021571f4 var9;
-        var9.unknown_0_ = (var2 * 21) << 12;
-        var9.unknown_4_ = (0xc0 - var5 * 19) << 12;
-        var9.unknown_8_ = 0;
+        Struct_ov004_021571f4 targetPosition;
+        targetPosition.x_0_ = (column * 21) << 12;
+        targetPosition.y_4_ = (0xc0 - columnHeight * 19) << 12;
+        targetPosition.z_8_ = 0;
 
-        void* var10 = ((Struct_ov004_021571f4_2*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(arg0)), 0xffff));
-        if (!var10) return;
-        StartMenuObjectMove_ov023_021fa078(var10, arg0, var6, &var9, 0xd000, 0xd000);
+        void* objectMover = ((Struct_ov004_021571f4_2*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(menu)), 0xffff));
+        if (!objectMover) return;
+        StartMenuObjectMove_ov023_021fa078(objectMover, menu, objectId, &targetPosition, 0xd000, 0xd000);
     }
-    ((Struct_ov004_021571f4_3*)data_ov004_021707e0)->unknown_28_ = arg1;
+    ((Struct_ov004_021571f4_3*)data_ov004_021707e0)->placedObjectCount_28_ = connectionProgress;
 }
 
 #undef data_ov015_02193d14
@@ -191,106 +191,106 @@ extern "C" void ClearMessageParams_02046380(void* window);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
 
-// USA: func_ov004_02157374
-extern "C" ARM void func_ov004_02157374(void* arg0, int arg1, int arg2, char* arg3, unsigned char arg4) {
-    if (arg1 <= 0) return;
+// USA: WriteWirelessErrorText_ov004_02157374
+extern "C" ARM void WriteWirelessErrorText_ov004_02157374(void* menu, int errorCode, int errorKind, char* errorText, unsigned char isUnlistedErrorOnly) {
+    if (errorCode <= 0) return;
 
-    struct StringList_02072a68_2* var0 = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4);
-    int var1 = 0;
-    const char* var2;
+    struct StringList_02072a68_2* stringList = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(menu, 4);
+    int isUnlistedError = 0;
+    const char* errorString;
 
-    if ((arg1 >= 0x4e20 && arg1 <= 0x4e84) ||
-        (arg1 >= 0x4e86 && arg1 <= 0x4e8b) ||
-        (arg1 == 0x4e8d) ||
-        (arg1 >= 0x4e8f && arg1 <= 0x5207) ||
-        (arg1 >= 0xcb24 && arg1 <= 0xcb29) ||
-        (arg1 >= 0xcb2d && arg1 < 0xcb84) ||
-        (arg1 >= 0xcb88 && arg1 <= 0xcb8d) ||
-        (arg1 >= 0xcb91 && arg1 < 0xcbe8) ||
-        (arg1 >= 0xcbec && arg1 <= 0xcbf1) ||
-        (arg1 >= 0xcbf5 && arg1 < 0xccb0) ||
-        (arg1 >= 0xcf08 && arg1 < 0xd034)) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x64);
-    } else if ((arg1 == 0x4e85) || (arg1 >= 0x59d8 && arg1 < 0x5dc0)) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x65);
-    } else if (arg1 == 0x4e8c) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x66);
-    } else if (arg1 == 0x4e8e) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x67);
-    } else if (arg1 >= 0xc800 && arg1 < 0xc864) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x68);
-    } else if (arg1 >= 0xc350 && arg1 < 0xc3b4) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x69);
-    } else if ((arg1 >= 0xc738 && arg1 <= 0xc79e) ||
-               (arg1 >= 0xc7a0 && arg1 < 0xc800) ||
-               (arg1 >= 0xc864 && arg1 < 0xc8c8)) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x6a);
-    } else if (arg1 == 0xc79f) {
+    if ((errorCode >= 0x4e20 && errorCode <= 0x4e84) ||
+        (errorCode >= 0x4e86 && errorCode <= 0x4e8b) ||
+        (errorCode == 0x4e8d) ||
+        (errorCode >= 0x4e8f && errorCode <= 0x5207) ||
+        (errorCode >= 0xcb24 && errorCode <= 0xcb29) ||
+        (errorCode >= 0xcb2d && errorCode < 0xcb84) ||
+        (errorCode >= 0xcb88 && errorCode <= 0xcb8d) ||
+        (errorCode >= 0xcb91 && errorCode < 0xcbe8) ||
+        (errorCode >= 0xcbec && errorCode <= 0xcbf1) ||
+        (errorCode >= 0xcbf5 && errorCode < 0xccb0) ||
+        (errorCode >= 0xcf08 && errorCode < 0xd034)) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x64);
+    } else if ((errorCode == 0x4e85) || (errorCode >= 0x59d8 && errorCode < 0x5dc0)) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x65);
+    } else if (errorCode == 0x4e8c) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x66);
+    } else if (errorCode == 0x4e8e) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x67);
+    } else if (errorCode >= 0xc800 && errorCode < 0xc864) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x68);
+    } else if (errorCode >= 0xc350 && errorCode < 0xc3b4) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x69);
+    } else if ((errorCode >= 0xc738 && errorCode <= 0xc79e) ||
+               (errorCode >= 0xc7a0 && errorCode < 0xc800) ||
+               (errorCode >= 0xc864 && errorCode < 0xc8c8)) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x6a);
+    } else if (errorCode == 0xc79f) {
 #if defined(jpn)
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x6b);
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x6b);
 #else
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x6a);
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x6a);
 #endif
-    } else if ((arg1 >= 0xcb20 && arg1 <= 0xcb23) ||
-               (arg1 >= 0xcb2a && arg1 <= 0xcb2c) ||
-               (arg1 >= 0xcb84 && arg1 <= 0xcb87) ||
-               (arg1 >= 0xcb8e && arg1 <= 0xcb90) ||
-               (arg1 >= 0xcbe8 && arg1 <= 0xcbeb) ||
-               (arg1 >= 0xcbf2 && arg1 <= 0xcbf4) ||
-               (arg1 >= 0xccb0 && arg1 <= 0xccb3) ||
-               (arg1 >= 0xccba && arg1 <= 0xccbc) ||
-               (arg1 >= 0xcd14 && arg1 <= 0xcd17) ||
-               (arg1 >= 0xcd1e && arg1 <= 0xcd20) ||
-               (arg1 >= 0xcddc && arg1 <= 0xcddf) ||
-               (arg1 >= 0xcde6 && arg1 <= 0xcde8)) {
-        var2 = (const char*)FindStringInList_02072a68(var0, 0x6c);
+    } else if ((errorCode >= 0xcb20 && errorCode <= 0xcb23) ||
+               (errorCode >= 0xcb2a && errorCode <= 0xcb2c) ||
+               (errorCode >= 0xcb84 && errorCode <= 0xcb87) ||
+               (errorCode >= 0xcb8e && errorCode <= 0xcb90) ||
+               (errorCode >= 0xcbe8 && errorCode <= 0xcbeb) ||
+               (errorCode >= 0xcbf2 && errorCode <= 0xcbf4) ||
+               (errorCode >= 0xccb0 && errorCode <= 0xccb3) ||
+               (errorCode >= 0xccba && errorCode <= 0xccbc) ||
+               (errorCode >= 0xcd14 && errorCode <= 0xcd17) ||
+               (errorCode >= 0xcd1e && errorCode <= 0xcd20) ||
+               (errorCode >= 0xcddc && errorCode <= 0xcddf) ||
+               (errorCode >= 0xcde6 && errorCode <= 0xcde8)) {
+        errorString = (const char*)FindStringInList_02072a68(stringList, 0x6c);
     } else {
-        var1 = 1;
+        isUnlistedError = 1;
 #if defined(jpn)
-        if (arg2 == 1) {
-            var2 = (const char*)FindStringInList_02072a68(var0, 0x6d);
+        if (errorKind == 1) {
+            errorString = (const char*)FindStringInList_02072a68(stringList, 0x6d);
         }
 #endif
-        if (arg2 == 2) {
-            var2 = (const char*)FindStringInList_02072a68(var0, 0x70);
-        } else if (arg1 >= 0x7918 && arg1 < 0x7d00) {
-            var2 = (const char*)FindStringInList_02072a68(var0, 0x6f);
+        if (errorKind == 2) {
+            errorString = (const char*)FindStringInList_02072a68(stringList, 0x70);
+        } else if (errorCode >= 0x7918 && errorCode < 0x7d00) {
+            errorString = (const char*)FindStringInList_02072a68(stringList, 0x6f);
         } else {
-            var2 = (const char*)FindStringInList_02072a68(var0, 0x6e);
+            errorString = (const char*)FindStringInList_02072a68(stringList, 0x6e);
         }
     }
 
-    if (arg4 != 0) {
-        if (var1 == 0) return;
+    if (isUnlistedErrorOnly != 0) {
+        if (isUnlistedError == 0) return;
     }
-    if (var2 == 0) return;
+    if (errorString == 0) return;
 
-    void* var3 = (void*)GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var3);
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var3, 0, arg1);
-    memcpy(arg3, (void*)var2, strlen(var2));
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, errorCode);
+    memcpy(errorText, (void*)errorString, strlen(errorString));
 }
 
 extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" void func_ov023_021f6600(void* arg0, int arg1, int arg2);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 
-// USA: func_ov004_0215781c
-extern "C" ARM void func_ov004_0215781c(void* arg0) {
-    int var0 = GetWirelessSignalStrength_020d4ac8();
-    for (int var1 = 0; var1 < 4; var1++) {
-        if (var1 == var0) {
-            func_ov023_021f6600(arg0, var1 + 0x29, 8);
+// USA: ShowWirelessSignalStrength_ov004_0215781c
+extern "C" ARM void ShowWirelessSignalStrength_ov004_0215781c(void* menu) {
+    int signalStrength = GetWirelessSignalStrength_020d4ac8();
+    for (int i = 0; i < 4; i++) {
+        if (i == signalStrength) {
+            func_ov023_021f6600(menu, i + 0x29, 8);
         } else {
-            func_ov023_021f65d4(arg0, var1 + 0x29, 8);
+            func_ov023_021f65d4(menu, i + 0x29, 8);
         }
     }
 }
 
-// USA: func_ov004_02157874
-extern "C" ARM void func_ov004_02157874(void* arg0) {
-    for (int var0 = 0; var0 < 4; var0++) {
-        func_ov023_021f65d4(arg0, var0 + 0x29, 8);
+// USA: HideWirelessSignalStrength_ov004_02157874
+extern "C" ARM void HideWirelessSignalStrength_ov004_02157874(void* menu) {
+    for (int i = 0; i < 4; i++) {
+        func_ov023_021f65d4(menu, i + 0x29, 8);
     }
 }
 
@@ -860,8 +860,8 @@ struct Struct_ov004_021583a8_8 {
 };
 
 extern "C" void* UpdateWirelessTask_ov017_021b1e24(void*, int);
-extern "C" void func_ov004_02157374(void*, int, int, char*, unsigned char);
-extern "C" void func_ov004_021571f4(void*, int);
+extern "C" void WriteWirelessErrorText_ov004_02157374(void*, int, int, char*, unsigned char);
+extern "C" void DropDQVCProgressSlimes_ov004_021571f4(void*, int);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
 #else
@@ -872,7 +872,7 @@ extern "C" unsigned int strlen(const char*);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* memset(void*, int, unsigned int);
 struct StringList_02072a68_2;
-extern "C" void func_ov004_0215781c(void*);
+extern "C" void ShowWirelessSignalStrength_ov004_0215781c(void*);
 struct Struct_ov004_021583a8_2;
 extern "C" int GetWirelessErrorCode_ov017_021b1ffc(Struct_ov004_021583a8_2*);
 struct Struct_ov004_021583a8_3;
@@ -882,7 +882,7 @@ struct Struct_ov004_021583a8_4;
 extern "C" unsigned char GetWirelessSessionState_ov017_021b2024(struct Struct_ov004_021583a8_4*);
 struct Struct_ov004_021583a8_5;
 extern "C" unsigned char GetWirelessSessionStep_ov017_021b2038(struct Struct_ov004_021583a8_5*);
-extern "C" void func_ov004_02157874(void*);
+extern "C" void HideWirelessSignalStrength_ov004_02157874(void*);
 struct Struct_ov004_021583a8;
 extern "C" unsigned char GetWirelessResultFlags_ov017_021b1fe8(struct Struct_ov004_021583a8*);
 extern "C" void GetBattleRecords_020ac4c0(void*);
@@ -912,14 +912,14 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
     messageWindow = (Struct_ov004_021583a8_8*)((void*)GetMessageWindow_020421a0());
     int connectionStep = ((Struct_ov004_021583a8_7*)data_ov004_021707e0)->connectionStep_13_;
     if (connectionStep == 2) {
-        func_ov004_0215781c(menu);
+        ShowWirelessSignalStrength_ov004_0215781c(menu);
         errorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
         int errorKind = ((int)func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
         if (errorCode > 0 && sShown4 == 0) {
             if (sShown3 == 0) {
                 errorText = messageWindow->pTextBuffer_5c_;
                 memset(errorText, 0, Enum_ov004_021583a8_2400);
-                func_ov004_02157374(menu, errorCode, errorKind, errorText, (int)1);
+                WriteWirelessErrorText_ov004_02157374(menu, errorCode, errorKind, errorText, (int)1);
                 if (errorText[0] != 0) {
 #if defined(jpn)
                     StartMessage_0204500c(messageWindow, errorText, 0);
@@ -942,7 +942,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
         UpdateWirelessTask_ov017_021b1e24(wirelessTask, taskQueue);
         int connectionProgress = GetWirelessConnectionProgress_ov017_021b1fd4(wirelessTask) >> 12;
         if (sShown4 == 0) {
-            func_ov004_021571f4(menu, connectionProgress);
+            DropDQVCProgressSlimes_ov004_021571f4(menu, connectionProgress);
         }
         int sessionState = ((int)GetWirelessSessionState_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask));
         int sessionStep = ((int)GetWirelessSessionStep_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask));
@@ -983,7 +983,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
         if (messageWindow->messageState_9a0_ != 3) {
             return 1;
         }
-        func_ov004_02157874(menu);
+        HideWirelessSignalStrength_ov004_02157874(menu);
         char* messageText = messageWindow->pTextBuffer_5c_;
         memset(messageText, 0, Enum_ov004_021583a8_2400);
         char* reasonText = 0;
@@ -1024,7 +1024,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
             if (sShown4 == 0) {
                 int reportedErrorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
                 int reportedErrorKind = ((int)func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
-                func_ov004_02157374(menu, reportedErrorCode, reportedErrorKind, messageText, (int)0);
+                WriteWirelessErrorText_ov004_02157374(menu, reportedErrorCode, reportedErrorKind, messageText, (int)0);
                 messageText += strlen(messageText);
             }
             char* questionText = ((char*)FindStringInList_02072a68(stringList, 0x27));
@@ -1136,19 +1136,19 @@ extern "C" int IsDateTimeAfter_ov017_021b213c(Struct_ov004_021589e8 dateTime, St
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 
-// USA: func_ov004_021589e8
-extern "C" ARM int func_ov004_021589e8(void* arg0) {
-    char* var0 = (char*)GameState::GetInstance() + R(0xc, 0x26c) + 0x5c00;
-    Struct_ov004_021589e8 var1 = *(Struct_ov004_021589e8*)(var0 + 0xf4);
-    Struct_ov004_021589e8 var2 = *(Struct_ov004_021589e8*)(data_ov004_021707e0 + 0x18);
-    if (IsDateTimeAfter_ov017_021b213c(var1, var2) != 0) {
-        char* var3 = (char*)GetMessageWindow_020421a0();
-        ResetMessageWindow_02043204(var3);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x387);
+// USA: OpenDQVCItemListUnlessExpired_ov004_021589e8
+extern "C" ARM int OpenDQVCItemListUnlessExpired_ov004_021589e8(void* menu) {
+    char* dqvcBlock = (char*)GameState::GetInstance() + R(0xc, 0x26c) + 0x5c00;
+    Struct_ov004_021589e8 endDateTime = *(Struct_ov004_021589e8*)(dqvcBlock + 0xf4);
+    Struct_ov004_021589e8 openDateTime = *(Struct_ov004_021589e8*)(data_ov004_021707e0 + 0x18);
+    if (IsDateTimeAfter_ov017_021b213c(endDateTime, openDateTime) != 0) {
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        ResetMessageWindow_02043204(messageWindow);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x387);
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3a2);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x3a2);
     }
-    func_ov023_021f65d4(arg0, 2, 8);
+    func_ov023_021f65d4(menu, 2, 8);
     return 0;
 }
 
@@ -1733,11 +1733,11 @@ extern unsigned char gEquipmentListEntryIndices_ov004_0216fb10[8];
 
 struct Struct_ov004_0215951c {
     int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    void* pName_4_;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     char unknown_c_[0xc];
-    short unknown_18_;
+    short itemId_18_;
     char unknown_1a_[6];
 };
 
@@ -1759,60 +1759,60 @@ public:
     virtual void inline_ov004_0215951c_53(); virtual void inline_ov004_0215951c_54();
     virtual void inline_ov004_0215951c_55(int arg0);
     int unknown_4_[7];
-    void* unknown_20_;
+    void* pText_20_;
 };
 
-// USA: func_ov004_0215951c
-extern "C" ARM int func_ov004_0215951c(void* arg0) {
-    signed char var0 = GetSelectedDQVCMemberIndex_ov004_02157128(arg0);
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var1, var0);
-    if (!var2) return 0;
+// USA: ShowDQVCBuyerEquipment_ov004_0215951c
+extern "C" ARM int ShowDQVCBuyerEquipment_ov004_0215951c(void* menu) {
+    signed char memberIndex = GetSelectedDQVCMemberIndex_ov004_02157128(menu);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!member) return 0;
 
-    unsigned char* var3 = data_ov004_021707e0;
-    var3[0x12] = (unsigned char)var0;
+    unsigned char* screen = data_ov004_021707e0;
+    screen[0x12] = (unsigned char)memberIndex;
 
-    unsigned char var4[8];
-    int var5 = 8;
-    unsigned char* var6 = var4;
-    unsigned char* var7 = gEquipmentListEntryIndices_ov004_0216fb10;
+    unsigned char entryIndices[8];
+    int remainingCount = 8;
+    unsigned char* dstEntryIndex = entryIndices;
+    unsigned char* srcEntryIndex = gEquipmentListEntryIndices_ov004_0216fb10;
     do {
-        unsigned char var8 = *var7;
-        var7++;
-        *var6 = var8;
-        var6++;
-    } while (--var5);
+        unsigned char copiedEntryIndex = *srcEntryIndex;
+        srcEntryIndex++;
+        *dstEntryIndex = copiedEntryIndex;
+        dstEntryIndex++;
+    } while (--remainingCount);
 
-    int var9 = 0x384;
-    for (short var10 = 0; var10 < 8; var9++, var10++) {
-        int var11 = 3;
-        void* var12 = 0;
-        int var13 = var4[var10];
-        if (var13 != 0xff) {
-            Struct_ov004_0215951c* var14 = (Struct_ov004_0215951c*)(*(char**)((char*)var2 + Enum_ov004_0215951c_336) + 0x194);
-            Struct_ov004_0215951c* var15 = &var14[var13];
-            if (var15) {
-                if (var15->unknown_18_ > 0) {
-                    unsigned int var16 = var15->unknown_8_0_;
-                    if (var16 == 0xb) goto skip;
-                    var12 = var15->unknown_4_;
-                    if (!var12) goto skip;
-                    if (*(signed char*)var12 != 0) var11 = 0xf;
-                    else var12 = 0;
+    int textLabelId = 0x384;
+    for (short i = 0; i < 8; textLabelId++, i++) {
+        int colorIndex = 3;
+        void* itemName = 0;
+        int entryIndex = entryIndices[i];
+        if (entryIndex != 0xff) {
+            Struct_ov004_0215951c* equipment = (Struct_ov004_0215951c*)(*(char**)((char*)member + Enum_ov004_0215951c_336) + 0x194);
+            Struct_ov004_0215951c* equipmentEntry = &equipment[entryIndex];
+            if (equipmentEntry) {
+                if (equipmentEntry->itemId_18_ > 0) {
+                    unsigned int category = equipmentEntry->category_8_0_;
+                    if (category == 0xb) goto skip;
+                    itemName = equipmentEntry->pName_4_;
+                    if (!itemName) goto skip;
+                    if (*(signed char*)itemName != 0) colorIndex = 0xf;
+                    else itemName = 0;
                 }
             }
         }
     skip:
-        Struct_ov004_0215951c_2* var17 = (Struct_ov004_0215951c_2*)FindMenuTextLabel_ov004_02156f04(arg0, var9);
-        if (var17) {
-            var17->unknown_20_ = var12;
-            var17->inline_ov004_0215951c_55(var11);
+        Struct_ov004_0215951c_2* textLabel = (Struct_ov004_0215951c_2*)FindMenuTextLabel_ov004_02156f04(menu, textLabelId);
+        if (textLabel) {
+            textLabel->pText_20_ = itemName;
+            textLabel->inline_ov004_0215951c_55(colorIndex);
         }
     }
 
-    void* var18 = FindMenuWindow_ov004_02156f6c(arg0, 0x16);
-    if (var18) {
-        RedrawMenuWindow_ov023_021f809c(var18, arg0);
+    void* window = FindMenuWindow_ov004_02156f6c(menu, 0x16);
+    if (window) {
+        RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     return 0;
 }
@@ -2185,12 +2185,12 @@ extern "C" ARM int ShowDQVCBuyerEquipComparison_ov004_02159ce0(void* menu) {
     return 0;
 }
 
-extern "C" int func_ov004_0215951c(void*);
+extern "C" int ShowDQVCBuyerEquipment_ov004_0215951c(void*);
 extern "C" int ShowDQVCBuyerEquipComparison_ov004_02159ce0(void*);
 
 // USA: func_ov004_02159fb0
 extern "C" ARM int func_ov004_02159fb0(int arg0) {
-    func_ov004_0215951c((void*)arg0);
+    ShowDQVCBuyerEquipment_ov004_0215951c((void*)arg0);
     ShowDQVCBuyerEquipComparison_ov004_02159ce0((void*)arg0);
     return 0;
 }
@@ -3459,10 +3459,10 @@ enum { Enum_ov004_0215bc9c_92 = 0x28, Enum_ov004_0215bc9c_2400 = 0x800, Enum_ov0
 enum { Enum_ov004_0215bc9c_92 = 0x5c, Enum_ov004_0215bc9c_2400 = 0x960, Enum_ov004_0215bc9c_2456 = 0x998 };
 #endif
 
-extern "C" ARM void func_ov004_0215781c(void* arg0);
+extern "C" ARM void ShowWirelessSignalStrength_ov004_0215781c(void* menu);
 extern "C" ARM int GetWirelessConnectionProgress_ov017_021b1fd4(void* wirelessTask);
-extern "C" void func_ov004_021571f4(void* arg0, int arg1);
-extern "C" ARM void func_ov004_02157874(void* arg0);
+extern "C" void DropDQVCProgressSlimes_ov004_021571f4(void* menu, int connectionProgress);
+extern "C" ARM void HideWirelessSignalStrength_ov004_02157874(void* menu);
 extern "C" int GetWirelessErrorCode_ov017_021b1ffc(Struct_ov004_021583a8_2* wirelessTask);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
@@ -3481,10 +3481,10 @@ extern "C" ARM int UpdateDQVCSaleConnection_ov004_0215bc9c(void* menu) {
     unsigned char connectionStep = data_ov004_021707e0[0x13];
 
     if (connectionStep == 2) {
-        func_ov004_0215781c(menu);
+        ShowWirelessSignalStrength_ov004_0215781c(menu);
         UpdateWirelessTask_ov017_021b1e24(wirelessTask, (int)taskQueue);
         int connectionProgress = GetWirelessConnectionProgress_ov017_021b1fd4(wirelessTask) >> 12;
-        func_ov004_021571f4(menu, connectionProgress);
+        DropDQVCProgressSlimes_ov004_021571f4(menu, connectionProgress);
         GetWirelessSessionState_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask);
         GetWirelessSessionStep_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask);
         if (*(int*)(gameResources->unknown_4490_ + 4) == 0) {
@@ -3492,7 +3492,7 @@ extern "C" ARM int UpdateDQVCSaleConnection_ov004_0215bc9c(void* menu) {
         }
         goto returnOne;
     } else if (connectionStep == 3) {
-        func_ov004_02157874(menu);
+        HideWirelessSignalStrength_ov004_02157874(menu);
         char* messageText = *(char**)((char*)messageWindow + Enum_ov004_0215bc9c_92);
         memset(messageText, 0, Enum_ov004_0215bc9c_2400);
 
@@ -3509,7 +3509,7 @@ extern "C" ARM int UpdateDQVCSaleConnection_ov004_0215bc9c(void* menu) {
 
             int errorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
             int errorKind = func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask);
-            func_ov004_02157374(menu, errorCode, errorKind, messageText + reasonLength, 0);
+            WriteWirelessErrorText_ov004_02157374(menu, errorCode, errorKind, messageText + reasonLength, 0);
             strlen(messageText + reasonLength);
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x242d);
         }
@@ -3770,7 +3770,7 @@ extern "C" ARM int func_ov004_0215c250(void* arg0) {
     return 0;
 }
 
-extern "C" int func_ov004_021589e8(void*);
+extern "C" int OpenDQVCItemListUnlessExpired_ov004_021589e8(void*);
 
 // USA: func_ov004_0215c268
 extern "C" ARM int func_ov004_0215c268(void* arg0) {
@@ -3798,7 +3798,7 @@ extern "C" ARM int func_ov004_0215c268(void* arg0) {
 		goto done;
 	}
 skip:
-	func_ov004_021589e8(arg0);
+	OpenDQVCItemListUnlessExpired_ov004_021589e8(arg0);
 	var0 = 0;
 done:
 	return var0;

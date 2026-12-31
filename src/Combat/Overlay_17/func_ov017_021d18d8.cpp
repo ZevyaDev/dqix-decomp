@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02039df4;
-extern "C" void* func_020a86b8(int arg0, int arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4, unsigned char arg5, unsigned char arg6, unsigned char arg7);
+extern "C" void* ApplyZoneFeatureOccupancy_020a86b8(int senderIndex, int isSenderInSameZone, unsigned char featureKind, unsigned char bmdjId, unsigned char entryId, unsigned char occupancyChange, unsigned char playerIndex, unsigned char isInstant);
 
 struct Struct_ov017_021d18d8 {
     unsigned char unknown_0_[4];
@@ -23,5 +23,5 @@ extern "C" ARM void* func_ov017_021d18d8(int arg0, struct Struct_ov017_021d18d8*
     GameObject* var2 = arg2->GetUnknownGameObject();
     if (((Object3D*)((struct Struct_02039df4*)var0))->GetField06() != ((Object3D*)((struct Struct_02039df4*)var2))->GetField06()) var1 = 0;
     typedef void* (*Type_ov017_021d18d8)(int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, int);
-    return ((Type_ov017_021d18d8)func_020a86b8)(arg0, var1, arg1->featureKind_4_, arg1->bmdjId_5_, arg1->entryId_6_, arg1->occupancyChange_7_, arg1->playerIndex_8_, arg1->unknown_9_, arg1->unknown_c_);
+    return ((Type_ov017_021d18d8)ApplyZoneFeatureOccupancy_020a86b8)(arg0, var1, arg1->featureKind_4_, arg1->bmdjId_5_, arg1->entryId_6_, arg1->occupancyChange_7_, arg1->playerIndex_8_, arg1->unknown_9_, arg1->unknown_c_);
 }

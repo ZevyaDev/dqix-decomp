@@ -35,7 +35,7 @@ struct Struct_02014a24_2 {
     Struct_02012ff0 *unknown_40_;
 };
 
-extern "C" void *func_0201f144(unsigned char *arg0, int arg1);
+extern "C" void *GetBMDJResourceRecord_0201f144(unsigned char *bmdjData, int recordIndex);
 extern "C" void func_02012ff0(Struct_02012ff0 *arg0);
 extern "C" int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slot, Struct_02014a24* record);
 extern "C" int LoadBMDJObject3D_020151cc(Zone3D *zone, Struct_02012ff0 *slot, Struct_02014a24 *record);

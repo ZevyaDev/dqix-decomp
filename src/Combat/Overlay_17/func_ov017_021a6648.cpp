@@ -47,7 +47,7 @@ extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void UnloadExtraSoundSet_0205ebec(void*);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void RestartMapDisplay_020dc2d0(int);
-extern "C" void func_ov017_0219593c();
+extern "C" void QueuePavoTalkAndEndPattyMenu_ov017_0219593c();
 extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
@@ -146,7 +146,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 1);
         RestartMapDisplay_020dc2d0(0);
         if (task->unknown_a_) {
-            func_ov017_0219593c();
+            QueuePavoTalkAndEndPattyMenu_ov017_0219593c();
             ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
         }
         if (!task->unknown_b_ && IsTypeInQueue_02046b60(queue, 0xa)) {

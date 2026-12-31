@@ -12,13 +12,13 @@ extern Struct_ov031_022127c0* gDownloadClientWork_ov031_0224e5c0;
 extern "C" void func_020c9be0(void);
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
-// USA: func_ov031_022127c0
-extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
-	if (arg1 == 0) {
-		gDownloadClientWork_ov031_0224e5c0->pCallback_0_(arg0, arg1, arg2);
+// USA: ReportDownloadResult_ov031_022127c0
+extern "C" ARM void ReportDownloadResult_ov031_022127c0(void* requestKind, int requestResult, int returnCode) {
+	if (requestResult == 0) {
+		gDownloadClientWork_ov031_0224e5c0->pCallback_0_(requestKind, requestResult, returnCode);
 		return;
 	}
-	switch (arg1) {
+	switch (requestResult) {
 	case 1:
 		SetNetworkError_ov031_02211b08(9, 0xffff86e7);
 		break;
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 		SetNetworkError_ov031_02211b08(0xe, 0xffff86ca);
 		break;
 	case 5:
-		SetNetworkError_ov031_02211b08(0xe, 0xffff86e8 - arg2);
+		SetNetworkError_ov031_02211b08(0xe, 0xffff86e8 - returnCode);
 		break;
 	case 6:
 		break;
@@ -46,5 +46,5 @@ extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 		func_020c9be0();
 		break;
 	}
-	gDownloadClientWork_ov031_0224e5c0->pCallback_0_(arg0, arg1, arg2);
+	gDownloadClientWork_ov031_0224e5c0->pCallback_0_(requestKind, requestResult, returnCode);
 }

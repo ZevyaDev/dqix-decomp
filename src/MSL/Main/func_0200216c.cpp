@@ -15,9 +15,9 @@ enum Enum_02001bdc {
 typedef struct {
     unsigned char paddingKind_0_;
     unsigned char positiveSignKind_1_;
-    unsigned char unknown_2_;
+    unsigned char hasPrecision_2_;
     unsigned char hasHashFlag_3_;
-    unsigned char unknown_4_;
+    unsigned char argumentSizeKind_4_;
     unsigned char conversionLetter_5_;
     int minimumWidth_8_;
     int precision_c_;

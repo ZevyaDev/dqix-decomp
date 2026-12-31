@@ -9,7 +9,7 @@ typedef void (*Type_ov027_021d8c94)(int, int, int);
 extern void* gMultibootParent_ov027_021e33ec;
 
 extern "C" int func_ov027_021d9bdc(void);
-extern "C" void func_ov027_021d9e04(int arg0, short arg1);
+extern "C" void NotifyMultibootError_ov027_021d9e04(int childId, short errorCode);
 extern "C" unsigned int GetMultibootGameID_ov027_021dd024();
 extern "C" unsigned int GetMultibootSessionID_ov027_021dd038();
 extern "C" void func_020ca458(unsigned int value, void* dest, int count);
@@ -103,11 +103,11 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         unsigned short var14 = *(unsigned short*)((char*)arg1 + 0x2);
         switch (var14) {
         case 1: case 4: case 5: case 6: case 8: case 9:
-            func_ov027_021d9e04(0, 9);
+            NotifyMultibootError_ov027_021d9e04(0, 9);
             break;
         case 0: case 2: case 3: case 7: case 10: case 11: case 12: case 13: case 14: case 15:
         default:
-            func_ov027_021d9e04(0, 8);
+            NotifyMultibootError_ov027_021d9e04(0, 8);
             break;
         }
         break;
@@ -116,12 +116,12 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         unsigned short var15 = *(unsigned short*)((char*)arg1 + 0x0);
         switch (var15) {
         case 0: case 7: case 8: case 13: case 14: case 15: case 17: case 18: case 21: case 25: case 29:
-            func_ov027_021d9e04(0, 9);
+            NotifyMultibootError_ov027_021d9e04(0, 9);
             break;
         case 1: case 2: case 3: case 4: case 5: case 6: case 9: case 10: case 11: case 12:
         case 16: case 19: case 20: case 22: case 23: case 24: case 26: case 27: case 28:
         default:
-            func_ov027_021d9e04(0, 8);
+            NotifyMultibootError_ov027_021d9e04(0, 8);
             break;
         }
         break;

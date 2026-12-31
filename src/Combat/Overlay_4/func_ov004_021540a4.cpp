@@ -9,7 +9,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" int func_ov023_021e1de8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int CountCollectedWardrobeEntries_ov023_021e1de8(void* sortList, int categoryGroup, int category, int subcategory);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 extern "C" void func_ov023_021f6600(void* arg0, int arg1, int arg2);
 
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov004_021540a4(void* arg0) {
     void* var5 = ((Struct_ov004_021540a4*)var4)->inline_ov004_021540a4_40();
     if (!var4) return 0;
 
-    int var6 = func_ov023_021e1de8(var5, var0, var1, var2);
+    int var6 = CountCollectedWardrobeEntries_ov023_021e1de8(var5, var0, var1, var2);
     short var7 = (short)((var6 + 15) / 16);
 
     if (var6 == 0) {

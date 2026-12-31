@@ -84,7 +84,7 @@ struct ProfileMenu_ov012_02186a7c;
 struct TextWindowManager_0205de24_2;
 
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" void func_ov012_0218a054(Struct_ov012_02187fe4* arg0);
+extern "C" void OpenProfileBirthDateWindows_ov012_0218a054(Struct_ov012_02187fe4* profileMenu);
 extern "C" int GetTouchedArrowDirection_ov023_021e63bc(Struct_ov012_02187fe4* profileMenuBytes);
 extern "C" void UpdateBirthDateArrowFlags_ov023_021e61f4(Struct_ov012_02187fe4* profileMenu);
 extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187fe4* profileMenu, unsigned char windowId, int hasCursorMark);
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
         profileMenu->birthDay_13ff_ = inline_ov012_02187fe4(gameState)->birthDay_2_0_;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)profileMenu->windowManager_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218a054(profileMenu);
+        OpenProfileBirthDateWindows_ov012_0218a054(profileMenu);
         profileMenu->isCursorShown_13a0_ = 0;
         profileMenu->step_1370_++;
         return;

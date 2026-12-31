@@ -172,7 +172,7 @@ extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void SendEventRequest_ov017_021cd6d8(struct Struct_02061c04_10* eventRequest);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
-extern "C" void func_ov017_0219593c(void);
+extern "C" void QueuePavoTalkAndEndPattyMenu_ov017_0219593c(void);
 extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
@@ -290,7 +290,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             if (currentEventTask[3] != 0 && *(unsigned short*)(currentEventTask + 8) == 0 && currentEventTask[Enum_ov017_021941fc_207] == 2) {
                 QueueReturnHomeTask_ov017_0219577c(0, 0, 0);
             } else {
-                func_ov017_0219593c();
+                QueuePavoTalkAndEndPattyMenu_ov017_0219593c();
                 StartNoticeQueue_020939dc(GetNoticeQueue_020936f8());
             }
             isReturnStarted = 1;

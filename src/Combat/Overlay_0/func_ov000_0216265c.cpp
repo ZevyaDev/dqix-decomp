@@ -6,10 +6,10 @@ enum { Enum_ov000_0216265c_3752 = 0xe24 };
 enum { Enum_ov000_0216265c_3752 = 0xea8 };
 #endif
 
-// USA: func_ov000_0216265c
-extern "C" ARM int func_ov000_0216265c(void* arg0) {
-    int var0 = *(int*)((char*)arg0 + Enum_ov000_0216265c_3752);
-    switch (var0) {
+// USA: IsBattleEndingOrFleeing_ov000_0216265c
+extern "C" ARM int IsBattleEndingOrFleeing_ov000_0216265c(void* battleScene) {
+    int state = *(int*)((char*)battleScene + Enum_ov000_0216265c_3752);
+    switch (state) {
         case 4:
         case 6:
         case 9:

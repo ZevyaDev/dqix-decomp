@@ -9,11 +9,10 @@ struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274* windowManager);
 extern "C" void DrawGuestListCursor_ov003_0217033c(char* guestList);
 #if defined(jpn)
-extern "C" void func_ov003_0216fb7c(void* arg0);
-#define func_ov003_021702e4 func_ov003_0216fb7c
+extern "C" void DrawGuestListCloseButton_ov003_021702e4(void* arg0);
 #else
 struct Struct_ov003_0217019c;
-extern "C" void func_ov003_021702e4(struct Struct_ov003_0217019c* arg0);
+extern "C" void DrawGuestListCloseButton_ov003_021702e4(struct Struct_ov003_0217019c* guestList);
 #endif
 extern "C" void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList);
 struct Struct_ov003_0217019c;
@@ -23,46 +22,46 @@ extern "C" void DrawGuestListMetatileAt_ov003_0216dee4(struct Struct_ov003_0216d
 
 struct Struct_ov003_0217019c_2 {
     char unknown_0_[1];
-    signed char unknown_1_;
+    signed char state_1_;
     char unknown_2_[0x3a];
-    void* unknown_3c_;
+    void* pWindowManager_3c_;
     char unknown_40_[0x3b0 - 0x40];
-    int unknown_3b0_[8];
+    int rowVocations_3b0_[8];
 };
 
-// USA: func_ov003_0217019c
-extern "C" ARM void func_ov003_0217019c(struct Struct_ov003_0217019c_2* arg0) {
-    if (arg0->unknown_3c_ == 0) return;
-    signed char var0 = arg0->unknown_1_;
-    if (var0 == 0 || var0 == 1 || var0 == 7) return;
+// USA: DrawGuestList_ov003_0217019c
+extern "C" ARM void DrawGuestList_ov003_0217019c(struct Struct_ov003_0217019c_2* guestList) {
+    if (guestList->pWindowManager_3c_ == 0) return;
+    signed char state = guestList->state_1_;
+    if (state == 0 || state == 1 || state == 7) return;
 
-    ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)arg0->unknown_3c_);
-    DrawTextWindows_0205d228((struct TextWindowManager_0205d228*)arg0->unknown_3c_);
-    FillBGUnderTextWindows_0205da88(arg0->unknown_3c_, 2, 1, 1);
-    FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)arg0->unknown_3c_);
+    ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)guestList->pWindowManager_3c_);
+    DrawTextWindows_0205d228((struct TextWindowManager_0205d228*)guestList->pWindowManager_3c_);
+    FillBGUnderTextWindows_0205da88(guestList->pWindowManager_3c_, 2, 1, 1);
+    FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)guestList->pWindowManager_3c_);
 
-    DrawGuestListCursor_ov003_0217033c((char*)arg0);
-    DrawGuestListSelectionMarks_ov003_021704e8((char*)arg0);
-    func_ov003_021702e4((struct Struct_ov003_0217019c*)arg0);
+    DrawGuestListCursor_ov003_0217033c((char*)guestList);
+    DrawGuestListSelectionMarks_ov003_021704e8((char*)guestList);
+    DrawGuestListCloseButton_ov003_021702e4((struct Struct_ov003_0217019c*)guestList);
 
 #if !defined(jpn)
-    signed char var1 = arg0->unknown_1_;
-    switch (var1) {
+    signed char currentState = guestList->state_1_;
+    switch (currentState) {
         case 0:
         case 1:
             return;
     }
     GetZone3D_02012fe4();
 
-    int var2 = 0x51;
-    int var3 = 0x2e;
-    int var4 = 0x40;
-    for (int var5 = 0; var5 < 8; var5++) {
-        int var6 = arg0->unknown_3b0_[var5];
-        if (var6 < 0) return;
-        DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)arg0 + 0x68), var6 + 9, var2, var3, var4, 2, 3);
-        var4 += 1;
-        var3 += 0x10;
+    int x = 0x51;
+    int y = 0x2e;
+    int destinationObjIndex = 0x40;
+    for (int i = 0; i < 8; i++) {
+        int vocation = guestList->rowVocations_3b0_[i];
+        if (vocation < 0) return;
+        DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)guestList + 0x68), vocation + 9, x, y, destinationObjIndex, 2, 3);
+        destinationObjIndex += 1;
+        y += 0x10;
     }
 #endif
 }

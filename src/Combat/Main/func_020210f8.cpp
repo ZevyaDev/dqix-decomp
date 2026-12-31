@@ -26,9 +26,9 @@ struct Struct_020210f8_2 {
 };
 
 struct Struct_0200fd14 {
-    char *unknown_0_;
+    char *pReadPosition_0_;
 };
-extern "C" void func_0200fd14(Struct_0200fd14 *arg0, void *arg1, unsigned int arg2);
+extern "C" void ReadNextBytes_0200fd14(Struct_0200fd14 *reader, void *destination, unsigned int size);
 extern "C" void *__clear(void *arg0, int arg1);
 
 struct Struct_020211b0_3 {
@@ -89,12 +89,12 @@ typedef int *Type_020211b0;
 extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
     BackgroundLoader *var0 = BackgroundLoader::GetInstance();
     Struct_0200fd14 var1;
-    var1.unknown_0_              = 0;
+    var1.pReadPosition_0_              = 0;
     unsigned int var2 = 0;
 #if defined(jpn)
-    var0->GetLoadedFileByID(arg1, (void **) &var1.unknown_0_, &var2);
+    var0->GetLoadedFileByID(arg1, (void **) &var1.pReadPosition_0_, &var2);
 #else
-    var0->GetLoadedFileByID(*arg1, (void **) &var1.unknown_0_, &var2);
+    var0->GetLoadedFileByID(*arg1, (void **) &var1.pReadPosition_0_, &var2);
 #endif
 
     unsigned short var3[16];
@@ -114,20 +114,20 @@ extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
         }
     }
 
-    if (var1.unknown_0_) {
+    if (var1.pReadPosition_0_) {
         ((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_ = 0;
         VectorizedMemset(((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_, 0, 0x100);
         unsigned short var8 = 0;
-        func_0200fd14(&var1, &var8, 2);
+        ReadNextBytes_0200fd14(&var1, &var8, 2);
         for (int var9 = 0; var9 < var8; var9++) {
             unsigned short var10;
             unsigned char var11;
             short var12;
             short var13;
-            func_0200fd14(&var1, &var10, 2);
-            func_0200fd14(&var1, &var11, 1);
-            func_0200fd14(&var1, &var12, 2);
-            func_0200fd14(&var1, &var13, 2);
+            ReadNextBytes_0200fd14(&var1, &var10, 2);
+            ReadNextBytes_0200fd14(&var1, &var11, 1);
+            ReadNextBytes_0200fd14(&var1, &var12, 2);
+            ReadNextBytes_0200fd14(&var1, &var13, 2);
             int var14 = 0;
             for (int var15 = 0; var15 < var4 && !var14; var15++) {
                 if (var10 == var3[var15]) var14 = 1;

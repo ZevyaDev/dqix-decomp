@@ -11,8 +11,8 @@ typedef struct {
 } Struct_020054f4;
 
 extern "C" int func_02003d58(void* arg0, int arg1, int arg2);
-extern "C" long double func_020042a8(int arg0, int (*arg1)(void*, int, int), void* arg2,
-                                     int* arg3, int* arg4);
+extern "C" long double ParseDoubleFromReader_020042a8(int maxLength, int (*readOrPutBackCharacter)(void*, int, int), void* stringReader,
+                                     int* outParsedLength, int* outIsOutOfRange);
 extern "C" double GetAbsoluteValue_02008f3c(double value);
 extern int gErrorNumber_020f3390;
 
@@ -25,7 +25,7 @@ extern "C" ARM long double func_020054f4(const char* arg0, char** arg1) {
     var4.pNextCharacter_0_ = (char*)arg0;
     var4.unknown_4_ = 0;
 
-    var0 = func_020042a8(INT_MAX, &func_02003d58, (void*)&var4, &var2, &var3);
+    var0 = ParseDoubleFromReader_020042a8(INT_MAX, &func_02003d58, (void*)&var4, &var2, &var3);
 
     if (arg1)
         *arg1 = (char*)arg0 + var2;

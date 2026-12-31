@@ -74,7 +74,7 @@ void __clear(void* arg0, unsigned long arg1);
 void* func_0202ae18();
 void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, unsigned char isExperienceGiven, int arg3);
 void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, void* drops, unsigned char dropCount, signed char dropRecipientMask);
-int func_ov023_021f5150(Struct_ov023_021f00fc_4* arg0, Struct_ov023_021f00fc* arg1, int* arg2, int* arg3, int arg4);
+int AddBattleExperienceAndGold_ov023_021f5150(Struct_ov023_021f00fc_4* battleScene, Struct_ov023_021f00fc* battleSetup, int* experienceGains, int* goldEarned, int isExperienceGiven);
 }
 
 // USA: UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc
@@ -120,7 +120,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc(Struc
         if (!func_ov000_02160fd4(battleScene, 0x8000))
             return battleScene->step_eac_;
     }
-    _ZZ21inline_ov023_021f4c04vE1s->isNothingGained_10_ =func_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->experienceGains_5758_, &battleScene->goldEarned_5768_, battleScene->isExperienceGiven_576c_) ? 1 : 0;
+    _ZZ21inline_ov023_021f4c04vE1s->isNothingGained_10_ =AddBattleExperienceAndGold_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->experienceGains_5758_, &battleScene->goldEarned_5768_, battleScene->isExperienceGiven_576c_) ? 1 : 0;
     int experienceSum = 0;
     for (int i = 0; i < 4; i++)
     {

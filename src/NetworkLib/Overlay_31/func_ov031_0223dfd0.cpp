@@ -3,15 +3,15 @@
 extern "C" int func_020cee18(int*);
 extern "C" int func_020cedfc(int);
 
-// USA: func_ov031_0223dfd0
-extern "C" ARM int func_ov031_0223dfd0(void) {
-	int var0;
-	int var1 = func_020cee18(&var0);
-	if (var1 != 0) {
-		return var1;
+// USA: SetWifiSetupLightPattern_ov031_0223dfd0
+extern "C" ARM int SetWifiSetupLightPattern_ov031_0223dfd0(void) {
+	int lightPattern;
+	int requestResult = func_020cee18(&lightPattern);
+	if (requestResult != 0) {
+		return requestResult;
 	}
-	if (var0 == 0xf) {
-		return var0;
+	if (lightPattern == 0xf) {
+		return lightPattern;
 	}
 	return func_020cedfc(0xf);
 }

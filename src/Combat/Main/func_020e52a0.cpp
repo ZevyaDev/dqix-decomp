@@ -12,7 +12,7 @@ struct Struct_020e52a0 {
     struct Struct_020e52a0_2* pEntries_4_;
 };
 
-extern "C" unsigned short func_020e51fc(unsigned char* arg0);
+extern "C" unsigned short GetNounId_020e51fc(unsigned char* noun);
 
 // USA: func_020e52a0
 extern "C" ARM void* func_020e52a0(void* arg0, int arg1) {
@@ -23,7 +23,7 @@ extern "C" ARM void* func_020e52a0(void* arg0, int arg1) {
         return 0;
     }
     var0 = ((struct Struct_020e52a0*)arg0)->pEntries_4_;
-    if (var0 == 0 || (void*)func_020e51fc == 0) {
+    if (var0 == 0 || (void*)GetNounId_020e51fc == 0) {
         var1 = 0;
         goto found;
     }
@@ -37,7 +37,7 @@ extern "C" ARM void* func_020e52a0(void* arg0, int arg1) {
     while (var5 <= var4) {
         var3 = var5 + ((var4 - var5 + 1) >> 1);
         var1 = &var0[var3];
-        var6 = func_020e51fc((unsigned char*)var1);
+        var6 = GetNounId_020e51fc((unsigned char*)var1);
         if (var6 == arg1) {
             goto found;
         }

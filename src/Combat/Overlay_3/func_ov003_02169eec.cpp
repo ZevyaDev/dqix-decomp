@@ -49,7 +49,7 @@ extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" void ResetBankAmountArrows_ov003_02169658(void* bank);
 extern "C" void ResetTouchMenuCursorInput_0205bc10(Struct_0205bc10* cursor);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
-extern "C" void func_ov003_021694b8(void* arg0, int arg1);
+extern "C" void UpdateBankWindows_ov003_021694b8(void* bank, int ticks);
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c* cursor);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
@@ -267,7 +267,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
             if (isArrowTouched == 0) {
                 int previousTouchCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
                 bank->isKeyMenuCursorEnabled_179_ = 0;
-                func_ov003_021694b8(bank, ticks);
+                UpdateBankWindows_ov003_021694b8(bank, ticks);
                 bank->isKeyMenuCursorEnabled_179_ = 1;
                 int touchCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
                 if (previousTouchCursorIndex != touchCursorIndex) {
@@ -296,7 +296,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
                 }
             } else {
                 int previousKeyCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
-                func_ov003_021694b8(bank, ticks);
+                UpdateBankWindows_ov003_021694b8(bank, ticks);
                 int keyCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
                 if (previousKeyCursorIndex != keyCursorIndex) {
                     func_ov003_021696f4(bank, keyCursorIndex);

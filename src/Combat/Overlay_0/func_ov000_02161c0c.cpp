@@ -19,7 +19,7 @@ extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned 
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void func_ov000_02161dfc(unsigned char* arg0, unsigned char* arg1);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
-extern "C" void func_ov000_02161274(GameObject* arg0);
+extern "C" void AssignFirstNameSuffix_ov000_02161274(GameObject* enemy);
 extern "C" void StageEnemyTexturePalette_ov000_02166784(struct Struct_ov000_02161c0c_3* battleScene, unsigned char* enemyModel, unsigned char* enemy);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
@@ -84,7 +84,7 @@ extern "C" ARM void RebuildEnemyAsNextMonster_ov000_02161c0c(unsigned char* batt
     enemy[0xc2] |= 0x20;
     enemy[0x18d] = nameSuffixIndex;
     if (nameSuffixIndex == 2) {
-        func_ov000_02161274((GameObject*)enemy);
+        AssignFirstNameSuffix_ov000_02161274((GameObject*)enemy);
     }
     StageEnemyTexturePalette_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, (unsigned char*)enemyModel, enemy);
 

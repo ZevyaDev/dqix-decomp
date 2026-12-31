@@ -77,7 +77,7 @@ void UpdateCombatantMagicalMight(int random, int combatantId);
 void UpdateCombatantMagicalMending(int random, int combatantId);
 extern "C" int IsDazzled_ov000_02156b20(GameObject* combatant);
 extern "C" void ClearDazzle_02088874(unsigned char* arg0);
-extern "C" int func_ov000_0215985c(GameObject* arg0);
+extern "C" int IsSpellcastingBlocked_ov000_0215985c(GameObject* combatant);
 extern "C" void ClearSpellcastingBlock_020888c4(unsigned char* stats);
 extern "C" int IsReflecting_ov000_02159874(GameObject* combatant);
 extern "C" void ClearReflect_02088914(unsigned char* stats);
@@ -95,9 +95,9 @@ extern "C" int HasHolyImpregnable_ov000_02156c94(GameObject* combatant);
 extern "C" void ClearHolyImpregnable_02088cf4(unsigned char* stats);
 extern "C" int HasEerieLight_ov000_02156cac(GameObject* combatant);
 extern "C" void ClearEerieLight_02088d4c(unsigned char* stats);
-extern "C" int func_ov000_021598ec(GameObject* arg0);
+extern "C" int HasFireBarrier_ov000_021598ec(GameObject* combatant);
 extern "C" void ClearFireBarrier_02088c38(unsigned char* stats);
-extern "C" int func_ov000_02159904(GameObject* arg0);
+extern "C" int HasIceBarrier_ov000_02159904(GameObject* combatant);
 extern "C" void ClearIceBarrier_02088c9c(unsigned char* stats);
 extern "C" int HasAttackBuff_ov000_0215991c(GameObject* combatant);
 extern "C" void ClearAttackBuff_02087838(void* stats);
@@ -204,7 +204,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_0215985c(combatant) != 0 && stats->spellcastingBlockWearOffCount_83_ != 0) {
+    if (IsSpellcastingBlocked_ov000_0215985c(combatant) != 0 && stats->spellcastingBlockWearOffCount_83_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
@@ -351,7 +351,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_021598ec(combatant) != 0 && stats->fireBarrierWearOffCount_8f_ != 0) {
+    if (HasFireBarrier_ov000_021598ec(combatant) != 0 && stats->fireBarrierWearOffCount_8f_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
@@ -364,7 +364,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02159904(combatant) != 0 && stats->iceBarrierWearOffCount_90_ != 0) {
+    if (HasIceBarrier_ov000_02159904(combatant) != 0 && stats->iceBarrierWearOffCount_90_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;

@@ -19,10 +19,10 @@ struct LocalWireless_0202bad4_2;
 
 extern "C" void* func_0202ae18(void);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
-extern "C" int func_ov003_02171d78(void* arg0, unsigned char* arg1);
+extern "C" int IsRecentTagModePlayer_ov003_02171d78(void* tagMode, unsigned char* playerId);
 extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
-extern "C" int func_0202b840(int* arg0, int arg1);
+extern "C" int ConnectToFoundHost_0202b840(int* wireless, int hostIndex);
 
 struct Struct_ov003_0217193c_2 { unsigned char unknown_0_[0x14]; };
 struct Struct_ov003_0217193c_3 { unsigned char unknown_0_[6]; };
@@ -89,11 +89,11 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
         var5 = 0;
         for (var6 = 0; var6 < var4; var6++) {
             var0 = (Struct_ov003_0217193c_5*)GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var2, var6);
-            if (func_ov003_02171d78(arg0, var0->playerId_68_.unknown_0_) == 0 && var0->unknown_65_.unknown_0_3_) {
+            if (IsRecentTagModePlayer_ov003_02171d78(arg0, var0->playerId_68_.unknown_0_) == 0 && var0->unknown_65_.unknown_0_3_) {
 #if !defined(jpn)
                 if (var5 > 0 && arg0->unknown_1b1_.unknown_0_6_ != var0->unknown_65_.unknown_0_6_) break;
 #endif
-                func_0202b840((int*)var2, var6);
+                ConnectToFoundHost_0202b840((int*)var2, var6);
                 arg0->protagonistObjectIndex_199_ = 0;
 #if !defined(jpn)
                 arg0->unknown_19c_ = var0->playerName_50_;

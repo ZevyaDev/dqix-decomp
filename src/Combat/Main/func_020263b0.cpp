@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-// USA: func_020263b0
-extern "C" ARM void func_020263b0(unsigned char* arg0, unsigned int arg1) {
-    if (arg1 < 4) {
+// USA: DisablePartyMemberPanelDraw_020263b0
+extern "C" ARM void DisablePartyMemberPanelDraw_020263b0(unsigned char* subScreenDisplay, unsigned int memberIndex) {
+    if (memberIndex < 4) {
 #if defined(jpn)
-        arg0[0x6B1] |= 1 << arg1;
+        subScreenDisplay[0x6B1] |= 1 << memberIndex;
 #else
-        arg0[0x75D] |= 1 << arg1;
+        subScreenDisplay[0x75D] |= 1 << memberIndex;
 #endif
     }
 }

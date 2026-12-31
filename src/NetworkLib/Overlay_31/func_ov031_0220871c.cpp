@@ -97,8 +97,8 @@ struct Struct_ov031_0220871c {
 };
 extern "C" int GetCurrentDate_020cf0fc(int);
 extern "C" int ParseCertificateElement_ov031_02207f10(Struct_ov031_0220871c_2*, unsigned char**, int, int, int);
-extern "C" int func_ov031_022085a8(Struct_ov031_0220871c_2*);
-extern "C" int func_ov031_022086b0(const char*, const char*);
+extern "C" int VerifyCertificate_ov031_022085a8(Struct_ov031_0220871c_2*);
+extern "C" int CompareHostNameWithPattern_ov031_022086b0(const char*, const char*);
 extern "C" int VerifyCertificateSignature_ov031_02208400(Struct_ov031_0220871c_2*, Struct_0205faf4_22*);
 
 // USA: func_ov031_0220871c
@@ -137,8 +137,8 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
             arg0->unknown_455_ = 9;
             return;
         }
-        var2 = func_ov031_022085a8(arg0);
-        if (!var5 && arg0->pHostName_800_ && func_ov031_022086b0(arg0->pHostName_800_, arg0->unknown_7b0_)) var2 |= 0x4000;
+        var2 = VerifyCertificate_ov031_022085a8(arg0);
+        if (!var5 && arg0->pHostName_800_ && CompareHostNameWithPattern_ov031_022086b0(arg0->pHostName_800_, arg0->unknown_7b0_)) var2 |= 0x4000;
         var1 = var2 & 0xff;
         if (var1 == 1 && var4) {
             unsigned char* var7 = arg1 + 3;

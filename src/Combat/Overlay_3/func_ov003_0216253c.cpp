@@ -75,7 +75,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int *, unsigned int);
 extern "C" void func_ov003_02165bd8(Struct_ov003_02154af4_3 *);
 extern "C" void ShowPattyMenuMemberInfo_ov003_02161438(void*);
 extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
-extern "C" int func_ov003_021614e8(int);
+extern "C" int IsPattyMemberLimitReached_ov003_021614e8(int);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 struct MenuLayout_0207fe44;
@@ -154,7 +154,7 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
         ShowPattyMenuMemberInfo_ov003_02161438(pattyMenu);
         if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0) {
             if (pattyMemberIndex == *((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0x2000 + 0xc8c)) {
-                if (func_ov003_021614e8((int) pattyMenu) != 0) {
+                if (IsPattyMemberLimitReached_ov003_021614e8((int) pattyMenu) != 0) {
                     return;
                 }
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);

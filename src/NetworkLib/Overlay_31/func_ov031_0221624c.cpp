@@ -4,33 +4,33 @@
 extern void* gAccessPointSettingsScanWork_ov031_0224e5d8;
 extern "C" int func_ov031_022161b0(int arg0, void* arg1);
 
-// USA: func_ov031_0221624c
-extern "C" ARM int func_ov031_0221624c(char* arg0) {
+// USA: CopyFoundAccessPointSettings_ov031_0221624c
+extern "C" ARM int CopyFoundAccessPointSettings_ov031_0221624c(char* accessPointSettings) {
 	if (*(int*)((char*)gAccessPointSettingsScanWork_ov031_0224e5d8 + 0x1000 + 0xa90) != 2) return -1;
 
-	VectorizedMemset(arg0, 0, 0x780);
+	VectorizedMemset(accessPointSettings, 0, 0x780);
 
-	int var0 = 0;
-	char* var1 = arg0;
+	int clearedCount = 0;
+	char* clearedSettings = accessPointSettings;
 	do {
-		*(int*)var1 = 0;
-		var1 += 0x78;
-		var0++;
-	} while (var0 < 0x10);
+		*(int*)clearedSettings = 0;
+		clearedSettings += 0x78;
+		clearedCount++;
+	} while (clearedCount < 0x10);
 
-	int var2 = *(int*)((char*)gAccessPointSettingsScanWork_ov031_0224e5d8 + 0x1000 + 0xa88);
-	if (var2 <= 0) goto ret0;
+	int foundCount = *(int*)((char*)gAccessPointSettingsScanWork_ov031_0224e5d8 + 0x1000 + 0xa88);
+	if (foundCount <= 0) goto ret0;
 
 	{
-		int var3 = 0;
-		char* var4 = arg0;
+		int foundIndex = 0;
+		char* copiedSettings = accessPointSettings;
 		do {
-			int var5 = func_ov031_022161b0(var3, var4);
-			if (var5 == -1) goto ret0;
-			var3++;
-			var4 += 0x78;
-			var2 = *(int*)((char*)gAccessPointSettingsScanWork_ov031_0224e5d8 + 0x1000 + 0xa88);
-		} while (var3 < var2);
+			int copyResult = func_ov031_022161b0(foundIndex, copiedSettings);
+			if (copyResult == -1) goto ret0;
+			foundIndex++;
+			copiedSettings += 0x78;
+			foundCount = *(int*)((char*)gAccessPointSettingsScanWork_ov031_0224e5d8 + 0x1000 + 0xa88);
+		} while (foundIndex < foundCount);
 	}
 
 ret0:

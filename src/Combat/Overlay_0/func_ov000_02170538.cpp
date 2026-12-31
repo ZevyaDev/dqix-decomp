@@ -21,7 +21,7 @@ struct Struct_0203c1c8 {
 
 struct Struct_0203c108_3;
 
-extern "C" void func_ov000_021704d8(struct Struct_0203c1c8* arg0, int* arg1, int* arg2, int* arg3);
+extern "C" void DrawPanelSpriteText_ov000_021704d8(struct Struct_0203c1c8* spriteText, int* textXs, int* textYs, int* paletteIndices);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 #if defined(jpn)
 struct Struct_0201099c_3;
@@ -87,14 +87,14 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
         int var2[2] = { arg0->unknown_48_ + 0xb, arg0->unknown_48_ + 0xb };
         struct Struct_ov000_02170538 var3 = data_ov000_021832f4.unknown_7c_;
         var3.unknown_0_[0] = var0;
-        func_ov000_021704d8(&arg0->nameText_68_, var1, var2, var3.unknown_0_);
+        DrawPanelSpriteText_ov000_021704d8(&arg0->nameText_68_, var1, var2, var3.unknown_0_);
         return;
     }
     int var4[2] = { arg0->unknown_44_ + RG(0x28, 0x2f) + arg1, arg0->unknown_44_ + 0x30 + arg1 };
     int var5[2] = { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 };
     struct Struct_ov000_02170538 var6 = data_ov000_021832f4.unknown_84_;
     var6.unknown_0_[0] = var0;
-    func_ov000_021704d8(&arg0->nameText_68_, var4, var5, var6.unknown_0_);
+    DrawPanelSpriteText_ov000_021704d8(&arg0->nameText_68_, var4, var5, var6.unknown_0_);
     if (arg0->unknown_10_[arg0->unknown_18_] == 0x67) return;
     int var7[2] = { arg0->unknown_44_ + 0xb3 + arg1, arg0->unknown_44_ + 0xb4 + arg1 };
     int var8[2][2] = { { arg0->unknown_48_ + 0xf + arg2, arg0->unknown_48_ + 0xf + arg2 }, { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 } };
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
 #endif
             arg0->savedStatusFlags_3c_ = arg0->statusFlags_28_;
         }
-        func_ov000_021704d8(&arg0->commandText_50_, var7, var8[0], var6.unknown_0_);
+        DrawPanelSpriteText_ov000_021704d8(&arg0->commandText_50_, var7, var8[0], var6.unknown_0_);
         return;
     }
     if (var10 != var11 && (arg0->savedStatusFlags_3c_ & 0x80019)) {
@@ -142,5 +142,5 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     var6.unknown_0_[0] = var14;
     if (arg3 == 2) return;
     if (arg0->tactic_443_ != 5) var9 = 0;
-    func_ov000_021704d8(&arg0->commandText_50_, var7, var8[var9], var6.unknown_0_);
+    DrawPanelSpriteText_ov000_021704d8(&arg0->commandText_50_, var7, var8[var9], var6.unknown_0_);
 }

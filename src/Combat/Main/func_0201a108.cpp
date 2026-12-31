@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-// USA: func_0201a108
-extern "C" ARM void func_0201a108(void* arg0, unsigned char* arg1, int arg2) {
-    unsigned char var0 = *arg1 & 1;
-    unsigned char var1 = (*arg1 & 2) >> 1;
-    unsigned char var2 = (*arg1 & 4) >> 2;
-    unsigned char var3 = (*arg1 & 8) >> 3;
-    switch (arg2) {
-    case 1: *arg1 = var1 | (var2 << 1) | (var3 << 2) | (var0 << 3); break;
-    case 2: *arg1 = var2 | (var3 << 1) | (var0 << 2) | (var1 << 3); break;
-    case 3: *arg1 = var3 | (var0 << 1) | (var1 << 2) | (var2 << 3); break;
+// USA: RotateDirectionBitmask_0201a108
+extern "C" ARM void RotateDirectionBitmask_0201a108(void* zone, unsigned char* directionBitmask, int quarterTurns) {
+    unsigned char upBit = *directionBitmask & 1;
+    unsigned char rightBit = (*directionBitmask & 2) >> 1;
+    unsigned char downBit = (*directionBitmask & 4) >> 2;
+    unsigned char leftBit = (*directionBitmask & 8) >> 3;
+    switch (quarterTurns) {
+    case 1: *directionBitmask = rightBit | (downBit << 1) | (leftBit << 2) | (upBit << 3); break;
+    case 2: *directionBitmask = downBit | (leftBit << 1) | (upBit << 2) | (rightBit << 3); break;
+    case 3: *directionBitmask = leftBit | (upBit << 1) | (rightBit << 2) | (downBit << 3); break;
     }
 }

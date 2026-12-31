@@ -23,7 +23,7 @@ extern "C" void* func_020d6c00(void);
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
 int IsSubBrightnessTransitionActive(GameResources*);
-extern "C" void func_ov003_02167370(void* arg0);
+extern "C" void CloseMemberInfoPanel_ov003_02167370(void* memberInfoPanel);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void RestartMapDisplay_020dc2d0(int);
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov003_02160e34(struct Struct_ov003_02160e34* arg0) {
 		goto end;
 	}
 
-	func_ov003_02167370(arg0->pMemberInfoPanel_318_);
+	CloseMemberInfoPanel_ov003_02167370(arg0->pMemberInfoPanel_318_);
 	arg0->unknown_4a8_ = 0;
 	var0 = 1;
 	ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var1, 0x41);

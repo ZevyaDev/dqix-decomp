@@ -27,7 +27,7 @@ enum { Enum_ov003_02171854_1828 = 0x724 };
 extern "C" void* func_0202ae18(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
-extern "C" int func_0202b800(int* arg0);
+extern "C" int BeginLocalWirelessHostSearch_0202b800(int* wireless);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
 extern "C" void func_0202c410(void* arg0);
@@ -53,7 +53,7 @@ extern "C" ARM void StartTagModeHostSearch_ov003_02171854(char* tagMode) {
         return;
     }
 
-    func_0202b800((int*)wireless);
+    BeginLocalWirelessHostSearch_0202b800((int*)wireless);
     SetLocalWirelessPlayerName_0202c360(wireless, *(int*)((char*)protagonist + 0x134));
     func_0202b2f0(wireless);
     func_0202c410(wireless);

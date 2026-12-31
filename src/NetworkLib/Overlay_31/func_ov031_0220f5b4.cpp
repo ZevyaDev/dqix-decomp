@@ -3,7 +3,7 @@
 
 extern void* gDataTransferWorker_ov031_0224e580;
 
-extern "C" void func_ov031_0220f68c(void);
+extern "C" void WaitForDataTransferRequest_ov031_0220f68c(void);
 extern "C" void func_ov031_0220f6e0(void);
 extern "C" int func_ov031_02210250(void);
 
@@ -21,7 +21,7 @@ extern "C" void func_ov031_0220fcfc(void);
 extern "C" ARM void func_ov031_0220f5b4(void) {
     if (gDataTransferWorker_ov031_0224e580 == NULL) return;
     for (;;) {
-        func_ov031_0220f68c();
+        WaitForDataTransferRequest_ov031_0220f68c();
         void* var0 = *(void**)((char*)gDataTransferWorker_ov031_0224e580 + 0x24);
         if (var0 == NULL) {
             func_ov031_0220f6e0();

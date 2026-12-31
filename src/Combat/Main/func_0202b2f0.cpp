@@ -46,7 +46,7 @@ extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" int GetLocalWirelessLinkState_0202d6a8();
 extern "C" int func_0202d8e8();
 extern "C" void func_0202db64(int, int, int);
-extern "C" void func_0202bc00(LocalWireless_0202b2f0*, int);
+extern "C" void UpdateLocalWirelessHostInfo_0202bc00(LocalWireless_0202b2f0*, int);
 extern "C" void ExchangeLocalWirelessPlayerRecords_0202bf40(LocalWireless_0202b2f0*);
 extern "C" void func_0202c04c(LocalWireless_0202b2f0*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0*);
@@ -98,13 +98,13 @@ extern "C" ARM void func_0202b2f0(LocalWireless_0202b2f0* arg0) {
     }
     switch (arg0->unknown_0_) {
     case 2:
-        func_0202bc00(arg0, 1);
+        UpdateLocalWirelessHostInfo_0202bc00(arg0, 1);
         break;
     case 3:
-        func_0202c478(arg0);
+        ExpireFoundHosts_0202c478(arg0);
         break;
     case 5:
-        func_0202bc00(arg0, 1);
+        UpdateLocalWirelessHostInfo_0202bc00(arg0, 1);
         ExchangeLocalWirelessPlayerRecords_0202bf40(arg0);
         func_0202c04c(arg0);
         break;

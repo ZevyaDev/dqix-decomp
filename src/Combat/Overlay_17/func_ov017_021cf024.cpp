@@ -17,7 +17,7 @@ enum { Enum_ov017_021cf024_30536 = 0x7748 };
 
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
-extern "C" void func_ov000_02163338(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetFleeResult_ov000_02163338(unsigned char* battleScene, unsigned char fleeResult);
 
 struct Struct_ov017_021cf024 {
     unsigned char unknown_0_[4];
@@ -47,6 +47,6 @@ extern "C" ARM void func_ov017_021cf024(int arg0, Struct_ov017_021cf024* arg1, i
     if (var1->unknown_8_ != arg1->fieldMonsterId_4_) {
         return;
     }
-    func_ov000_02163338((unsigned char*)var2, arg1->unknown_6_);
+    SetFleeResult_ov000_02163338((unsigned char*)var2, arg1->unknown_6_);
     var2->unknown_7748_ = arg1->unknown_7_;
 }

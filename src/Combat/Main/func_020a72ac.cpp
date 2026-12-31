@@ -42,7 +42,7 @@ extern "C" void SetVector3iComponents_020a6aa4(Vector3i* vec, int x, int y, int 
 extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" struct Struct_02017a94* FindFirstBMDJEntry_0201b600(Struct_02017a94* zone, int bmdjId, unsigned short entryId);
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
-extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, int arg3);
+extern "C" void UpdateShipDeckScenery_0201b8c8(struct Struct_02017a94* zone, int isEntry10Visible, int isEntry11Visible, int isShipAtSea);
 extern "C" void* FindZoneMooringByFeatureId_0201b754(void* zone, int featureId);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 
@@ -74,7 +74,7 @@ extern "C" ARM void UpdateShipPlacement_020a72ac(struct Struct_020a72ac_3* zone)
             }
         } else {
             if (zone->currentZoneID_0_ == 0x170c) {
-                func_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
+                UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 0, 1, 0);
             } else if (zone->currentZoneID_0_ == 0x2774 || zone->currentZoneID_0_ == 0x2710) {
                 if (ship) ship->MakeVisible();
             } else if (ship) {
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateShipPlacement_020a72ac(struct Struct_020a72ac_3* zone)
         if (zone->shipZoneId_2786_ == zone->currentZoneID_0_) {
             if (ship) ship->MakeHidden();
         } else if (zone->currentZoneID_0_ == 0x170c) {
-            func_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
+            UpdateShipDeckScenery_0201b8c8((struct Struct_02017a94*)zone, 1, 0, 1);
             Vector3i leaderPosition = currentLeader->obj3D_.position_;
             if (leaderPosition.z >= 0x6000 && leaderPosition.x >= -0x8333 && leaderPosition.x <= -0x5ccc) {
                 SetVector3iComponents_020a6aa4(&leaderPosition, -0x7000, 0x2e1, 0x5e66);

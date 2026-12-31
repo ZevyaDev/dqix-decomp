@@ -143,7 +143,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         ResetSubScreenDisplay_02020720(subScreenDisplay);
-        func_02020838(subScreenDisplay);
+        SetUpMinimapBackgrounds_02020838(subScreenDisplay);
         ResetBGVRAMManager_0203b66c(bgVRAMManager);
         allocator->Reset();
         ResetOAMManagerSpriteText_0203bd78(oamManager);

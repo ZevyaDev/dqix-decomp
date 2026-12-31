@@ -36,74 +36,74 @@ extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d8
 
 struct BGLayer_0204bc74;
 
-// USA: func_ov017_0219a18c
-extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
+// USA: LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c
+extern "C" ARM void LoadGestureSpritesAndDrawGestureMenu_ov017_0219a18c(unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_0219a18c_16512=0x3e60, Enum_ov017_0219a18c_16500=0x3e54, Enum_ov017_0219a18c_16504=0x3e58, Enum_ov017_0219a18c_180=0x294, Enum_ov017_0219a18c_15360=0x3800, Enum_ov017_0219a18c_3248=0xa90};
 #else
  enum {Enum_ov017_0219a18c_16512=0x4080, Enum_ov017_0219a18c_16500=0x4074, Enum_ov017_0219a18c_16504=0x4078, Enum_ov017_0219a18c_180=0xb4, Enum_ov017_0219a18c_15360=0x3c00, Enum_ov017_0219a18c_3248=0xcb0};
 #endif
-    for (int var0 = 0; var0 < 4; var0++) {
-        GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
-        if (var1 != 0) {
-            func_020534ac((char*)var1);
+    for (int i = 0; i < 4; i++) {
+        GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), i);
+        if (partyMemberBase != 0) {
+            func_020534ac((char*)partyMemberBase);
         }
     }
 
-    if (*(int*)(arg0 + (Enum_ov017_0219a18c_16512)) == 0 || *(int*)(arg0 + (Enum_ov017_0219a18c_16500)) == 0) {
+    if (*(int*)(gameResources + (Enum_ov017_0219a18c_16512)) == 0 || *(int*)(gameResources + (Enum_ov017_0219a18c_16500)) == 0) {
         return;
     }
-    if (*(int*)(arg0 + (Enum_ov017_0219a18c_16504)) < 4) {
-        return;
-    }
-
-    GameState* var2 = GameState::GetInstance();
-    if (GetGestureDirection_02039750(var2->GetUnknownGameObject()) != -1) {
+    if (*(int*)(gameResources + (Enum_ov017_0219a18c_16504)) < 4) {
         return;
     }
 
-    AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2, 0x800);
-    ClearTextWindowManagerBGScreenData_0205d1e0(*(TextWindowManager_0205d1e0**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
-    DrawTextWindows_0205d228(*(TextWindowManager_0205d228**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
-    FillBGUnderTextWindows_0205da88(*(void**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248), 1, 2, 1);
+    GameState* gameState = GameState::GetInstance();
+    if (GetGestureDirection_02039750(gameState->GetUnknownGameObject()) != -1) {
+        return;
+    }
 
-    GameObject* var3 = var2->GetProtagonist();
-    GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, GetProtagonistObjectIndex_020100a8(var2));
-    int var5 = 0;
-    int var6;
-    int var7 = GetGestureDirection_02039750(var3);
-    int var8 = GetCurrentGestureId_02053604((signed char*)var4);
-    switch (var7) {
+    AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(gameResources + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2, 0x800);
+    ClearTextWindowManagerBGScreenData_0205d1e0(*(TextWindowManager_0205d1e0**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248));
+    DrawTextWindows_0205d228(*(TextWindowManager_0205d228**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248));
+    FillBGUnderTextWindows_0205da88(*(void**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248), 1, 2, 1);
+
+    GameObject* protagonist = gameState->GetProtagonist();
+    GameObject* protagonistBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
+    int hasDirection = 0;
+    int windowId;
+    int gestureDirection = GetGestureDirection_02039750(protagonist);
+    int gestureId = GetCurrentGestureId_02053604((signed char*)protagonistBase);
+    switch (gestureDirection) {
     case -1:
         break;
     case 0:
-        var5 = 1;
-        var6 = 0;
+        hasDirection = 1;
+        windowId = 0;
         break;
     case 1:
-        var5 = 1;
-        var6 = 1;
+        hasDirection = 1;
+        windowId = 1;
         break;
     case 2:
-        var5 = 1;
-        var6 = 2;
+        hasDirection = 1;
+        windowId = 2;
         break;
     case 3:
-        var5 = 1;
-        var6 = 3;
+        hasDirection = 1;
+        windowId = 3;
         break;
     }
 
-    if (var5 && var8 >= 0) {
-        TextWindow_0205d0e0* var9 = FindTextWindow_0205d81c(*(TextWindowManager_0205d81c**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248), var6);
-        if (var9 != 0) {
-            ((BGLayer*)((BGLayer_0204bc74*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360)))->SetTileInRectangle(1, var9->tileX_ac_, var9->tileY_ae_, var9->width_a8_, var9->unknown_aa_, 0xf);
+    if (hasDirection && gestureId >= 0) {
+        TextWindow_0205d0e0* textWindow = FindTextWindow_0205d81c(*(TextWindowManager_0205d81c**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248), windowId);
+        if (textWindow != 0) {
+            ((BGLayer*)((BGLayer_0204bc74*)(gameResources + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360)))->SetTileInRectangle(1, textWindow->tileX_ac_, textWindow->tileY_ae_, textWindow->width_a8_, textWindow->unknown_aa_, 0xf);
         }
     }
 
-    FlushTextWindowManagerBGScreenData_0205d274(*(TextWindowManager_0205d274**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
-    if (TestFlags04((GameResources*)arg0, 0x10000) == 0) {
-        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(*(TextWindowManager_0205d2bc**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
+    FlushTextWindowManagerBGScreenData_0205d274(*(TextWindowManager_0205d274**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248));
+    if (TestFlags04((GameResources*)gameResources, 0x10000) == 0) {
+        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(*(TextWindowManager_0205d2bc**)(gameResources + 0x3000 + Enum_ov017_0219a18c_3248));
     }
-    FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2);
+    FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(gameResources + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2);
 }

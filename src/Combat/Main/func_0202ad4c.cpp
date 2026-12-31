@@ -2,16 +2,16 @@
 
 extern char gPrintScreenBuffer_020fe9cc;
 
-// USA: func_0202ad4c
-extern "C" ARM void func_0202ad4c(int arg0, int arg1, int arg2, char* arg3) {
-    int var0 = arg0;
-    while (*arg3 != 0) {
-        *(unsigned short*)((&gPrintScreenBuffer_020fe9cc + (arg1 << 6)) + var0 * 2) =
-            (unsigned short)(signed char)*arg3 | (unsigned short)(arg2 << 12);
-        var0++;
-        if (var0 >= 0x100) {
+// USA: PrintTextToScreenBuffer_0202ad4c
+extern "C" ARM void PrintTextToScreenBuffer_0202ad4c(int startColumn, int row, int palette, char* text) {
+    int column = startColumn;
+    while (*text != 0) {
+        *(unsigned short*)((&gPrintScreenBuffer_020fe9cc + (row << 6)) + column * 2) =
+            (unsigned short)(signed char)*text | (unsigned short)(palette << 12);
+        column++;
+        if (column >= 0x100) {
             return;
         }
-        arg3 = arg3 + 1;
+        text = text + 1;
     }
 }

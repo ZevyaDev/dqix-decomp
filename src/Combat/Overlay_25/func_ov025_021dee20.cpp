@@ -19,7 +19,7 @@ struct Struct_ov000_0215fef0;
 
 extern "C" int func_ov025_021deda0(struct Struct_ov025_021ded50* arg0, struct Struct_ov025_021ded50_2* arg1);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
-extern "C" void func_ov000_0215fe64(void* arg0);
+extern "C" void InitActionActor_ov000_0215fe64(void* actor);
 extern "C" void InitActionTarget_ov000_0215fef0(struct Struct_ov000_0215fef0* target);
 
 struct Struct_ov025_021dee20_2 {
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
     if (!var5) {
         return;
     }
-    func_ov000_0215fe64(var5);
+    InitActionActor_ov000_0215fe64(var5);
     ((struct Struct_ov025_021dee20_3*)var5)->unknown_30_ = 0;
     ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->unknown_20_ = var0.combatantIndex_0_;
     ((struct Struct_ov025_021dee20_3*)var2->pFirstActor_10_)->unknown_22_ = var4->currentStats_->primaryStats.currHP;

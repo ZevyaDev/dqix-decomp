@@ -3,21 +3,21 @@
 #include "NitroSDK/Timing.h"
 
 struct Struct_ov031_022048a8_3 {
-    unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_;
-    unsigned char unknown_c_[48];
+    unsigned short queryID_0_, queryFlags_2_, questionCount_4_, unknown_6_, unknown_8_, unknown_a_;
+    unsigned char questionBytes_c_[48];
 };
 struct Struct_ov031_022048a8 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_, unknown_3_;
-    unsigned char unknown_4_[2];
+    unsigned short queryID_0_;
+    unsigned char unknown_2_, flagsAndResultCode_3_;
+    unsigned char questionCount_4_[2];
     unsigned char unknown_6_[6];
 };
 struct Struct_ov031_022048a8_2 {
-    unsigned char unknown_0_[2], unknown_2_[2];
+    unsigned char recordType_0_[2], unknown_2_[2];
     unsigned char unknown_4_[4];
-    unsigned char unknown_8_[2];
+    unsigned char dataLength_8_[2];
 };
-struct Struct_ov031_0224c980_18 { unsigned char unknown_0_[0x48]; int (*unknown_48_)(); };
+struct Struct_ov031_0224c980_18 { unsigned char unknown_0_[0x48]; int (*pIsAccessPointConnectedFunction_48_)(); };
 extern Struct_ov031_0224c980_18 gIPStack_ov031_0224c980;
 extern "C" void SendConnectionData_ov031_02203a84(void*, int);
 extern "C" int GetReceivedLength_ov031_02203b1c();
@@ -29,80 +29,80 @@ extern "C" char* func_ov031_02204878(char*);
 #define CPS_GETUSHORT1(p) ((unsigned short)(((unsigned char*)(p))[0] << 8 | ((unsigned char*)(p))[1]))
 #define CPS_GETULONG1(p) (((unsigned long)CPS_GETUSHORT1(p) << 16) | CPS_GETUSHORT1((p) + 2))
 
-// USA: func_ov031_022048a8
-extern "C" ARM int func_ov031_022048a8(const unsigned char* arg0, unsigned int arg1, int arg2, void* arg3, unsigned int arg4) {
-    Struct_ov031_022048a8_3 var0;
-    unsigned int var1;
-    var0.unknown_0_ = (arg2 >> 8) | (arg2 << 8);
-    if (arg1 != 32) var0.unknown_2_ = 1;
-    else var0.unknown_2_ = 0x1001;
-    var0.unknown_4_ = 0x100;
-    var0.unknown_6_ = 0;
-    var0.unknown_8_ = 0;
-    var0.unknown_a_ = 0;
-    var1 = 0;
-    unsigned char var2 = *arg0++;
-    unsigned char* var3 = var0.unknown_c_;
-    unsigned char* var4 = var3 + 1;
-    int var5 = 0;
-    if (var2) do {
-        if (var2 != '.') {
-            var5 = var4 - (unsigned char*)&var0;
-            if (var5 >= 60) return -1;
-            var5 = ++var1;
-            *var4++ = var2;
+// USA: QueryDNSServer_ov031_022048a8
+extern "C" ARM int QueryDNSServer_ov031_022048a8(const unsigned char* hostName, unsigned int recordType, int queryID, void* outRecordData, unsigned int outRecordDataSize) {
+    Struct_ov031_022048a8_3 queryMessage;
+    unsigned int length;
+    queryMessage.queryID_0_ = (queryID >> 8) | (queryID << 8);
+    if (recordType != 32) queryMessage.queryFlags_2_ = 1;
+    else queryMessage.queryFlags_2_ = 0x1001;
+    queryMessage.questionCount_4_ = 0x100;
+    queryMessage.unknown_6_ = 0;
+    queryMessage.unknown_8_ = 0;
+    queryMessage.unknown_a_ = 0;
+    length = 0;
+    unsigned char nameCharacter = *hostName++;
+    unsigned char* partLengthByte = queryMessage.questionBytes_c_;
+    unsigned char* writePosition = partLengthByte + 1;
+    int writtenLength = 0;
+    if (nameCharacter) do {
+        if (nameCharacter != '.') {
+            writtenLength = writePosition - (unsigned char*)&queryMessage;
+            if (writtenLength >= 60) return -1;
+            writtenLength = ++length;
+            *writePosition++ = nameCharacter;
         } else {
-            *var3 = var5;
-            var3 = var4;
-            var1 = 0;
-            var5 = 0;
-            ++var4;
+            *partLengthByte = writtenLength;
+            partLengthByte = writePosition;
+            length = 0;
+            writtenLength = 0;
+            ++writePosition;
         }
-        var2 = *arg0++;
-    } while (var2);
-    *var3 = var1;
-    var4[0] = 0;
-    var4[1] = arg1 >> 8;
-    var4[2] = arg1;
-    var4[3] = 0;
-    var4[4] = 1;
-    SendConnectionData_ov031_02203a84(&var0, var4 + 5 - (unsigned char*)&var0);
-    int var6 = 0;
-    unsigned int var7 = GetCurrentTimestamp() >> 16;
-    while (gIPStack_ov031_0224c980.unknown_48_() && !var6 &&
-           (int)((unsigned int)(GetCurrentTimestamp() >> 16) - var7) < 15) {
+        nameCharacter = *hostName++;
+    } while (nameCharacter);
+    *partLengthByte = length;
+    writePosition[0] = 0;
+    writePosition[1] = recordType >> 8;
+    writePosition[2] = recordType;
+    writePosition[3] = 0;
+    writePosition[4] = 1;
+    SendConnectionData_ov031_02203a84(&queryMessage, writePosition + 5 - (unsigned char*)&queryMessage);
+    int queryResult = 0;
+    unsigned int startTime = GetCurrentTimestamp() >> 16;
+    while (gIPStack_ov031_0224c980.pIsAccessPointConnectedFunction_48_() && !queryResult &&
+           (int)((unsigned int)(GetCurrentTimestamp() >> 16) - startTime) < 15) {
         if (!GetReceivedLength_ov031_02203b1c()) YieldCurrentContext_ov031_02200264();
         else {
-            Struct_ov031_022048a8* var8 = GetReceivedBytes_ov031_0220357c(&var1);
-            if (var1 > 12 && arg2 == (unsigned short)((var8->unknown_0_ >> 8) | (var8->unknown_0_ << 8))) {
-                int var9 = var8->unknown_3_ & 15;
-                if (var9 == 3) var6 = -1;
-                else if (var9 == 0) {
-                    unsigned char* var10 = (unsigned char*)var8 + var1;
-                    char* var11 = (char*)(var8 + 1);
-                    int var12 = (unsigned short)(var8->unknown_4_[1] | (var8->unknown_4_[0] << 8));
-                    while (var12--) {
-                        var11 = func_ov031_02204878(var11) + 4;
+            Struct_ov031_022048a8* replyMessage = GetReceivedBytes_ov031_0220357c(&length);
+            if (length > 12 && queryID == (unsigned short)((replyMessage->queryID_0_ >> 8) | (replyMessage->queryID_0_ << 8))) {
+                int resultCode = replyMessage->flagsAndResultCode_3_ & 15;
+                if (resultCode == 3) queryResult = -1;
+                else if (resultCode == 0) {
+                    unsigned char* replyEnd = (unsigned char*)replyMessage + length;
+                    char* replyPosition = (char*)(replyMessage + 1);
+                    int remainingQuestionCount = (unsigned short)(replyMessage->questionCount_4_[1] | (replyMessage->questionCount_4_[0] << 8));
+                    while (remainingQuestionCount--) {
+                        replyPosition = func_ov031_02204878(replyPosition) + 4;
                     }
-                    if ((unsigned char*)var11 < var10) do {
-                        Struct_ov031_022048a8_2* var13 = (Struct_ov031_022048a8_2*)func_ov031_02204878(var11);
-                        unsigned short var14 = CPS_GETUSHORT1(var13->unknown_8_);
-                        if (arg1 == CPS_GETUSHORT1(var13->unknown_0_)) {
-                            if (arg1 != 12) {
-                                var6 = CPS_GETULONG1((unsigned char*)var13 + sizeof(*var13) - 4 + var14);
-                            } else if (var14 > arg4) var6 = 2;
+                    if ((unsigned char*)replyPosition < replyEnd) do {
+                        Struct_ov031_022048a8_2* answerRecord = (Struct_ov031_022048a8_2*)func_ov031_02204878(replyPosition);
+                        unsigned short recordDataLength = CPS_GETUSHORT1(answerRecord->dataLength_8_);
+                        if (recordType == CPS_GETUSHORT1(answerRecord->recordType_0_)) {
+                            if (recordType != 12) {
+                                queryResult = CPS_GETULONG1((unsigned char*)answerRecord + sizeof(*answerRecord) - 4 + recordDataLength);
+                            } else if (recordDataLength > outRecordDataSize) queryResult = 2;
                             else {
-                                VectorizedInvertedMemcpy(var13 + 1, arg3, var14);
-                                var6 = 1;
+                                VectorizedInvertedMemcpy(answerRecord + 1, outRecordData, recordDataLength);
+                                queryResult = 1;
                             }
                             break;
                         }
-                        var11 = (char*)var13 + (sizeof(*var13) + var14);
-                    } while ((unsigned char*)var11 < var10);
+                        replyPosition = (char*)answerRecord + (sizeof(*answerRecord) + recordDataLength);
+                    } while ((unsigned char*)replyPosition < replyEnd);
                 }
             }
-            ConsumeReceivedBytes_ov031_02203670(var1);
+            ConsumeReceivedBytes_ov031_02203670(length);
         }
     }
-    return var6;
+    return queryResult;
 }

@@ -140,7 +140,7 @@ extern "C" unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 extern "C" float func_0200c76c(unsigned long long);
 extern "C" int ReadBrightnessRegister_020c39c8(unsigned short volatile*);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0*);
-extern "C" void func_020290ac(int);
+extern "C" void LoadScreenBitmapCharacterData_020290ac(int);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char* gItemDataPath_020f2a38;
@@ -352,7 +352,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
             WaitForVBlank_020c9820();
         GetCurrentTimestamp();
         UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)oamManager);
-        func_020290ac(1);
+        LoadScreenBitmapCharacterData_020290ac(1);
         gameState->CalculateDeltaTime(_ll_udiv((GetCurrentTimestamp() - previousTimestamp) * 64000, 33514));
         previousTimestamp = GetCurrentTimestamp();
     }

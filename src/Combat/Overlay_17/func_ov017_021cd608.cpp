@@ -25,7 +25,7 @@ extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" int SetBattleRecords_020ac494(void* records);
-extern "C" void func_ov000_02163378(void* arg0, int* arg1, unsigned char arg2);
+extern "C" void SetBattleExperienceGains_ov000_02163378(void* battleScene, int* experienceGains, unsigned char isExperienceGiven);
 
 struct Struct_020a0858 {
     char unknown_0_[0x48];
@@ -88,6 +88,6 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
         AddMetalExperienceToSecondRecords_020a0300(&var4.unknown_68_, var3[var7]);
         SetBattleRecords_020ac494(&var4);
     } else {
-        func_ov000_02163378(var6, var3, var2->unknown_e_);
+        SetBattleExperienceGains_ov000_02163378(var6, var3, var2->unknown_e_);
     }
 }

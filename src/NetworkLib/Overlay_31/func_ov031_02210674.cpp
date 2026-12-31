@@ -7,7 +7,7 @@ extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void func_ov031_02210720(void);
 extern "C" void func_ov031_02210780(void);
-extern "C" void func_ov031_0221087c(void);
+extern "C" void RequestDataTransferServiceHost_ov031_0221087c(void);
 extern "C" void func_ov031_02210988(void);
 extern "C" void func_ov031_02210b4c(void);
 extern "C" void func_ov031_02210bec(void);
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_02210674(void) {
 		switch (var0->unknown_0_) {
 		case 1: func_ov031_02210720(); break;
 		case 2: func_ov031_02210780(); break;
-		case 3: func_ov031_0221087c(); break;
+		case 3: RequestDataTransferServiceHost_ov031_0221087c(); break;
 		case 4: func_ov031_02210988(); break;
 		case 5: func_ov031_02210b4c(); break;
 		case 6: func_ov031_02210bec(); break;

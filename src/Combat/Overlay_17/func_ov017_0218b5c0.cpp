@@ -5,7 +5,7 @@
 #define REGION_FIELD_0 0x6d0
 #endif
 
-extern "C" void func_02020028(unsigned char* arg0, int arg1, int arg2);
+extern "C" void SetPartyMemberPanelUpdateEnabled_02020028(unsigned char* subScreenDisplay, int isEnabled, int memberIndex);
 
 struct Struct_ov017_021d82e0_4 { int unknown_0_; int gameResources_4_; };
 extern Struct_ov017_021d82e0_4 data_ov017_021d82e0;
@@ -16,5 +16,5 @@ extern "C" ARM void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnable
     if (gameResources == 0) return;
     int subScreenDisplay = *(int*)((char*)gameResources + 0x3000 + REGION_FIELD_0);
     if (subScreenDisplay == 0) return;
-    func_02020028((unsigned char*)subScreenDisplay, isEnabled, memberIndex);
+    SetPartyMemberPanelUpdateEnabled_02020028((unsigned char*)subScreenDisplay, isEnabled, memberIndex);
 }

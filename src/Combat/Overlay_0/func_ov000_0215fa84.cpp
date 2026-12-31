@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_0215fa84
-extern "C" ARM void func_ov000_0215fa84(void* arg0, short* arg1, short* arg2, short* arg3) {
-	*arg1 = *(short*)((char*)arg0 + 0x8e4a);
-	*arg2 = *(short*)((char*)arg0 + 0x8e4c);
-	*arg3 = *(short*)((char*)arg0 + 0x8e4e);
+// USA: GetQuestItemSteal_ov000_0215fa84
+extern "C" ARM void GetQuestItemSteal_ov000_0215fa84(void* battle, short* stealQuestId, short* stealMonsterId, short* stolenItemId) {
+	*stealQuestId = *(short*)((char*)battle + 0x8e4a);
+	*stealMonsterId = *(short*)((char*)battle + 0x8e4c);
+	*stolenItemId = *(short*)((char*)battle + 0x8e4e);
 }

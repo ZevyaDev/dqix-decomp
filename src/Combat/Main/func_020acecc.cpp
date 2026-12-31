@@ -17,7 +17,7 @@ extern "C" void StartVehicleEffectLoad_020da77c(void* vehicleEffects, int effect
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
-extern "C" int func_0201b868(void* arg0, int arg1);
+extern "C" int IsExteriorZone_0201b868(void* zone, int zoneId);
 struct Struct_020acecc_7;
 extern "C" void SetVector3iComponents_020ad1f0(struct Struct_020acecc_7* vec, int x, int y, int z);
 struct Struct_02033834;
@@ -124,7 +124,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         starflight->isControllable_19c_ = 1;
         starflight->flightPhase_13c_ = 0;
         SetStarflightStop_ov017_021d1c2c(0, 1);
-        if (func_0201b868(zone, previousZoneId) != 0) {
+        if (IsExteriorZone_0201b868(zone, previousZoneId) != 0) {
             Vector3i starflightPosition;
             SetVector3iComponents_020ad1f0((struct Struct_020acecc_7*)&starflightPosition, 0, 0, 0);
             starflightPosition.x = zone->starflightState_27b4_.boardingX_14_;

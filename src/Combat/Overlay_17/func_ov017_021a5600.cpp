@@ -61,7 +61,7 @@ extern "C" void PushSubOverlay_020a1ef0(int);
 extern "C" void SetFieldMenuItemHandoverFlags_ov002_021556ec(void*, int, int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
-extern "C" void func_0202ac74();
+extern "C" void InitPrintTextGraphics_0202ac74();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
             EnablePlayerControl_020397c0(currentLeader);
         }
         RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 0, 1);
-        func_0202ac74();
+        InitPrintTextGraphics_0202ac74();
         LoadFileTables_020a0c0c();
         if (!func_02046708(globalFlags, 0x100000)) {
             unsigned char* subScreenDisplay = (unsigned char*)gameResources->unknown_ptr_36d0;

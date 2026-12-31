@@ -14,7 +14,7 @@ struct Struct_ov031_022381c8 {
     bool unknown_1e_;
 };
 struct Struct_ov031_02249334 { unsigned short unknown_0_, unknown_2_; };
-struct Struct_ov031_022492e2 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_ov031_022492e2 { unsigned short left_0_; unsigned short top_2_; unsigned short right_4_; unsigned short bottom_6_; };
 extern Struct_ov031_022381c8* gDialog_ov031_02290d10;
 extern const Struct_ov031_02249334 gDialogWindowPositions_ov031_02249334[6];
 extern unsigned char data_ov031_02249394[];
@@ -24,7 +24,7 @@ extern const Struct_ov031_02249334 gDialogWindowSizes_ov031_0224934c[6];
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
 extern "C" void func_ov031_02238370(void*, int);
 extern "C" void func_ov031_0223cb1c(int, int, int, int, Struct_ov031_022492e2*);
-extern "C" void func_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
+extern "C" void SetWindowRect_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
 
 // USA: func_ov031_022381c8
 extern "C" ARM void func_ov031_022381c8(int arg0) {
@@ -54,5 +54,5 @@ extern "C" ARM void func_ov031_022381c8(int arg0) {
     func_ov031_0223cb1c(gDialogWindowPositions_ov031_02249334[gDialog_ov031_02290d10->layout_1c_].unknown_0_,
         var1, gDialogWindowPositions_ov031_02249334[gDialog_ov031_02290d10->layout_1c_].unknown_0_
             + gDialogWindowSizes_ov031_0224934c[gDialog_ov031_02290d10->layout_1c_].unknown_0_, var2, &var0);
-    func_ov031_0223cc18(0, 0, &var0);
+    SetWindowRect_ov031_0223cc18(0, 0, &var0);
 }

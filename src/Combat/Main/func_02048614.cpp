@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_020489bc(void* arg0);
+extern "C" void InitCombatant_020489bc(void* combatant);
 
 // USA: InitEnemy_02048614
 extern "C" ARM void InitEnemy_02048614(unsigned char* enemy) {
-    func_020489bc(enemy);
+    InitCombatant_020489bc(enemy);
     *(unsigned short*)enemy |= 0x400;
     *(int*)(enemy + 0x148) = 0;
     *(int*)(enemy + 0x144) = 0;

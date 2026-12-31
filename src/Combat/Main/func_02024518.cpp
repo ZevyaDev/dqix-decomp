@@ -67,8 +67,8 @@ extern "C" void *GetBGVRAMManager_0203b628();
 extern "C" Zone3D *GetZone3D_02012fe4();
 extern "C" int func_0201b5b0(int arg0);
 extern "C" void WriteFloorMapScreen_02027974(void *subScreenDisplay, const unsigned char* mapAdjacencyData, int floorMapScreen);
-extern "C" void func_0203b8bc(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
-                              unsigned short arg8);
+extern "C" void CopyToBGScreenBuffer_0203b8bc(void *bgVRAMManager, int isSubScreen, int bgIndex, int x, int y, int screenData, int width, int height,
+                              unsigned short firstTile);
 extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3 *image, int x, int y);
@@ -169,7 +169,7 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
         int floorMapColumn        = subScreenDisplay->mapOffsetX_18_ - centerColumn;
         int floorMapRow        = subScreenDisplay->mapOffsetY_1c_ - centerRow + 16;
         void *floorBGVRAMManager  = GetBGVRAMManager_0203b628();
-        func_0203b8bc(floorBGVRAMManager, 1, 0, floorMapColumn + 32, floorMapRow, subScreenDisplay->floorMapScreen_6c_, 32, 32, subScreenDisplay->floorMapFirstTile_70_);
+        CopyToBGScreenBuffer_0203b8bc(floorBGVRAMManager, 1, 0, floorMapColumn + 32, floorMapRow, subScreenDisplay->floorMapScreen_6c_, 32, 32, subScreenDisplay->floorMapFirstTile_70_);
     } else {
         subScreenDisplay->isRedrawPending_55c_ = 0;
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, subScreenDisplay->fillByte_74_);

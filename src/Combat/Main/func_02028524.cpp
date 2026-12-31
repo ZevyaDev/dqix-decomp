@@ -27,7 +27,7 @@ struct Struct_02028524_3 {
 };
 
 struct Struct_02028524_5;
-extern "C" void func_0202861c(Struct_02028524_5*, Struct_02028524_5*);
+extern "C" void CopyNodeGraphNodePosition_0202861c(Struct_02028524_5*, Struct_02028524_5*);
 extern "C" int abs(int arg0);
 
 // USA: func_02028524
@@ -41,12 +41,12 @@ extern "C" ARM int func_02028524(struct Struct_02028524_3* arg0, struct Struct_0
 
     int var4 = 0;
     struct Struct_02028524_4 var5;
-    func_0202861c((Struct_02028524_5*)&var5, (Struct_02028524_5*)&var3[0].unknown_4_);
+    CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&var5, (Struct_02028524_5*)&var3[0].unknown_4_);
     int var6 = abs(var5.unknown_0_ - (var0 >> 16)) + abs(var5.unknown_2_ - (var1 >> 16)) + abs(var5.unknown_4_ - (var2 >> 16));
 
     for (int var7 = 1; var7 < arg0->nodeCount_2_; var7++) {
         struct Struct_02028524_4 var8;
-        func_0202861c((Struct_02028524_5*)&var8, (Struct_02028524_5*)&var3[var7].unknown_4_);
+        CopyNodeGraphNodePosition_0202861c((Struct_02028524_5*)&var8, (Struct_02028524_5*)&var3[var7].unknown_4_);
         int var9 = abs(var8.unknown_0_ - (var0 >> 16)) + abs(var8.unknown_2_ - (var1 >> 16)) + abs(var8.unknown_4_ - (var2 >> 16));
         if (var9 < var6) {
             var4 = var7;

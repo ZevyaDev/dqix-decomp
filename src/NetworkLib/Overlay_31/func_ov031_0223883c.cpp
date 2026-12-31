@@ -3,43 +3,43 @@
 #include "NitroSDK/Filesystem/FileAccessor.h"
 #include "NitroSDK/Filesystem/LowNitroHandle.h"
 
-struct Struct_ov031_0223883c { char* unknown_0_; };
+struct Struct_ov031_0223883c { char* pMultibootFilePath_0_; };
 
 extern void* gDownloadPlayState_ov031_02290d14;
 extern "C" int func_ov027_021d9e1c(NitroVM* arg0);
 extern "C" int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned int arg2);
 extern "C" int RegisterMultibootFile_ov027_021da38c(Struct_ov031_0223883c* fileInfo, void* segmentBuffer);
 
-// USA: func_ov031_0223883c
-extern "C" ARM int func_ov031_0223883c(Struct_ov031_0223883c* arg0) {
-	NitroVM var0;
-	NitroVM* var1;
-	int var2 = 0;
+// USA: LoadAndRegisterMultibootFile_ov031_0223883c
+extern "C" ARM int LoadAndRegisterMultibootFile_ov031_0223883c(Struct_ov031_0223883c* fileInfo) {
+	NitroVM machine;
+	NitroVM* openFile;
+	int isRegistered = 0;
 
-	if (arg0->unknown_0_ == NULL) {
-		var1 = NULL;
+	if (fileInfo->pMultibootFilePath_0_ == NULL) {
+		openFile = NULL;
 	} else {
-		NitroVM_Initialize(&var0);
-		if (!NitroVM_PrepareReadFileByPath(&var0, arg0->unknown_0_)) {
-			return var2;
+		NitroVM_Initialize(&machine);
+		if (!NitroVM_PrepareReadFileByPath(&machine, fileInfo->pMultibootFilePath_0_)) {
+			return isRegistered;
 		}
-		var1 = &var0;
+		openFile = &machine;
 	}
 
-	if (func_ov027_021d9e1c(var1) != 0) {
+	if (func_ov027_021d9e1c(openFile) != 0) {
 		*(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144) = (char*)gDownloadPlayState_ov031_02290d14 + 0x2c;
-		void* var3 = *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144);
-		if (var3 != NULL) {
-			if (func_ov027_021d9e9c(var1, var3, 0x10000) != 0) {
-				if (RegisterMultibootFile_ov027_021da38c(arg0, *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
-					var2 = 1;
+		void* segmentBuffer = *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144);
+		if (segmentBuffer != NULL) {
+			if (func_ov027_021d9e9c(openFile, segmentBuffer, 0x10000) != 0) {
+				if (RegisterMultibootFile_ov027_021da38c(fileInfo, *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
+					isRegistered = 1;
 				}
 			}
 		}
 	}
 
-	if (var1 == &var0) {
-		NitroVM_FinishRead(&var0);
+	if (openFile == &machine) {
+		NitroVM_FinishRead(&machine);
 	}
-	return var2;
+	return isRegistered;
 }

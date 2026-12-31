@@ -32,7 +32,7 @@ struct Struct_ov003_02171550 {
 extern "C" void* func_0202ae18(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
-extern "C" int func_0202b7ec(void* arg0);
+extern "C" int StartHostChannelMeasurement_0202b7ec(void* wireless);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
 extern "C" void func_0202c410(void* arg0);
@@ -60,7 +60,7 @@ extern "C" ARM void StartTagModeHosting_ov003_02171550(struct Struct_ov003_02171
         return;
     }
 
-    func_0202b7ec(wireless);
+    StartHostChannelMeasurement_0202b7ec(wireless);
     SetLocalWirelessPlayerName_0202c360(wireless, *(int*)((char*)protagonist + 0x134));
     func_0202b2f0(wireless);
     func_0202c410(wireless);

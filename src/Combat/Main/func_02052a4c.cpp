@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_020489bc(void* arg0);
+extern "C" void InitCombatant_020489bc(void* combatant);
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 
 #if defined(jpn)
@@ -13,7 +13,7 @@ enum { Enum_02052a4c_0 = 0 };
 // USA: InitPartyMemberBase_02052a4c
 extern "C" ARM void InitPartyMemberBase_02052a4c(void* partyMember) {
     char* partyMemberBytes = (char*)partyMember;
-    func_020489bc(partyMember);
+    InitCombatant_020489bc(partyMember);
     *(unsigned short*)partyMemberBytes |= 0x100;
     ClearSoundHandle_020bc078((int*)(partyMemberBytes + (0x198 - Enum_02052a4c_0)));
     *(int*)(partyMemberBytes + (0x150 - Enum_02052a4c_0)) = 0;

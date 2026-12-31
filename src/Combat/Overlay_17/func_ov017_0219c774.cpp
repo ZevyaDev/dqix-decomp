@@ -8,12 +8,12 @@ struct Struct_ov017_0219c774 {
     unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 4;
 };
-extern "C" float func_020103e8(GameState*);
+extern "C" float GetHostDayTimer_020103e8(GameState*);
 extern "C" void SetHostDayTimer_020103c8(GameState*, float);
 // USA: SyncDayTimerWithHost_ov017_0219c774
 extern "C" ARM int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219c774* zoneMap, int isTimeOfDayChangeAllowed) {
     GameState* gameState = GameState::GetInstance();
-    float dayTimer = func_020103e8(gameState);
+    float dayTimer = GetHostDayTimer_020103e8(gameState);
     float hostDayTimer = dayTimer;
     if (isTimeOfDayChangeAllowed && zoneMap != 0 && zoneMap->zoneType_c_0_ == 0) {
         gameState->SetDayTimer(dayTimer);

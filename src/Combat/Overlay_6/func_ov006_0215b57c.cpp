@@ -138,9 +138,9 @@ extern "C" void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* me
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" Struct_ov006_021537d0* GetKrakPotPageRecipe_ov006_02158d8c(void* menu, short row);
 extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
-extern "C" void func_ov006_02153b9c(void* arg0, short arg1, unsigned char* arg2);
+extern "C" void GetRecipeIngredientHeldCounts_ov006_02153b9c(void* recipeBook, short recipeId, unsigned char* ingredientHeldCounts);
 extern "C" void HideKrakPotItemInfoPanel_ov006_02157184(Struct_ov006_02157184* krakPotMainScreen);
-extern "C" void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
+extern "C" void ShowKrakPotRecipeInfo_ov006_021555b0(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_021537d0* recipe, Struct_ov006_021555b0* recipeState, unsigned char* ingredientHeldCounts);
 extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_02159c64(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
@@ -194,13 +194,13 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
         if (recipe != 0)
         {
             recipeState = FindKrakPotRecipeState_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
-            func_ov006_02153b9c(menu->unknown_74_, recipe->recipeId_0_, menu->ingredientHeldCounts_398_);
+            GetRecipeIngredientHeldCounts_ov006_02153b9c(menu->unknown_74_, recipe->recipeId_0_, menu->ingredientHeldCounts_398_);
         }
         else
         {
             HideKrakPotItemInfoPanel_ov006_02157184((Struct_ov006_02157184*)krakPotMainScreen);
         }
-        func_ov006_021555b0(krakPotMainScreen, recipe, recipeState, menu->ingredientHeldCounts_398_);
+        ShowKrakPotRecipeInfo_ov006_021555b0(krakPotMainScreen, recipe, recipeState, menu->ingredientHeldCounts_398_);
         if (isPageChanged)
         {
             DrawRecipeListPage_ov006_0215f7e8(menu);

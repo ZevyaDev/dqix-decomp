@@ -6,18 +6,18 @@ extern "C" void func_ov031_0221314c(int, int, int);
 
 struct Struct_ov031_022130e8 {
 	unsigned char unknown_0_[0x18];
-	unsigned char unknown_18_[0xa];
-	unsigned char unknown_22_;
+	unsigned char accessPointInfoText_18_[0xa];
+	unsigned char presetAccessPointInfoNumber_22_;
 };
 
-// USA: func_ov031_022130e8
-extern "C" ARM void func_ov031_022130e8(int arg0, int arg1, int arg2, int arg3, int arg4) {
-	Struct_ov031_022130e8* var0 = (Struct_ov031_022130e8*)GetWifiConnectionBuffer_ov031_022133f8(1);
-	if (arg3 != 0) {
-		VectorizedInvertedMemcpy((void*)arg3, var0->unknown_18_, 0xa);
+// USA: SetAccessPointSettings_ov031_022130e8
+extern "C" ARM void SetAccessPointSettings_ov031_022130e8(int ssid, int securityKey, int securityType, int infoText, int accessPointInfoNumber) {
+	Struct_ov031_022130e8* connectionControl = (Struct_ov031_022130e8*)GetWifiConnectionBuffer_ov031_022133f8(1);
+	if (infoText != 0) {
+		VectorizedInvertedMemcpy((void*)infoText, connectionControl->accessPointInfoText_18_, 0xa);
 	} else {
-		VectorizedMemset(var0->unknown_18_, 0, 0xa);
+		VectorizedMemset(connectionControl->accessPointInfoText_18_, 0, 0xa);
 	}
-	var0->unknown_22_ = arg4;
-	func_ov031_0221314c(arg0, arg1, arg2);
+	connectionControl->presetAccessPointInfoNumber_22_ = accessPointInfoNumber;
+	func_ov031_0221314c(ssid, securityKey, securityType);
 }

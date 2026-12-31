@@ -49,7 +49,7 @@ struct Struct_02011430;
 struct Struct_0201afd0_6;
 struct Struct_0201afd0_7;
 extern "C" void* func_0202ae18();
-extern "C" void func_020105a8(Struct_020105a8*, int*);
+extern "C" void GetElapsedPlaySeconds_020105a8(Struct_020105a8*, int*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
 extern "C" Struct_0201e690* func_0201e690(Struct_0201afd0_4*, int);
 extern "C" void func_02094d00(Struct_020134e0_2*);
@@ -103,7 +103,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
     if (zone->numChests_ == 0) {
         int elapsedSeconds;
 
-        func_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
+        GetElapsedPlaySeconds_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
         srand(elapsedSeconds + inline_0201afd0_4(grotto, zone->currentGrottoFloor_23ba_));
         return 0;
     }
@@ -207,7 +207,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
             chestRanks[i] = grotto->RandomizeChestRank(zone->currentGrottoFloor_23ba_);
         }
 
-        func_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
+        GetElapsedPlaySeconds_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
         srand(elapsedSeconds + inline_0201afd0_4(grotto, zone->currentGrottoFloor_23ba_));
 
         __clear(itemIds, sizeof(itemIds));

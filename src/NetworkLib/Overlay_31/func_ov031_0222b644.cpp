@@ -2,7 +2,7 @@
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int size, int alignAndDir);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
-extern "C" int func_ov031_02235984(void* arg0);
+extern "C" int GetFoundAccessPoints_ov031_02235984(void* outAccessPoints);
 extern "C" void func_ov031_0222b71c(void);
 extern "C" void ShowConnectionSetupTitle_ov031_022239f4(void);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int messageIndex, int digitPosition, int digit);
@@ -43,7 +43,7 @@ extern "C" ARM void OpenAccessPointListPage_ov031_0222b644(void) {
 		gAccessPointListPage_ov031_02290c8c.scrollY_2_ = 0;
 	}
 
-	gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_ = (unsigned char)func_ov031_02235984(gAccessPointListPage_ov031_02290c8c.pWork_4_);
+	gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_ = (unsigned char)GetFoundAccessPoints_ov031_02235984(gAccessPointListPage_ov031_02290c8c.pWork_4_);
 
 	func_ov031_0222b71c();
 	ShowConnectionSetupTitle_ov031_022239f4();

@@ -164,7 +164,7 @@ struct PartyMemberData_02061c04_22;
 extern "C" void RemoveHeldItemByIndex_0208386c(PartyMemberData_02061c04_22*, int);
 struct ItemBag_02061c04_23;
 extern "C" void RemoveItemFromBag_020a0a08(ItemBag_02061c04_23*, int, int);
-extern "C" void func_020ae9f0(void);
+extern "C" void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void);
 extern "C" void GetCurrentDate_020cf0fc(int date);
 extern "C" void GetCurrentTime_020cf1a8(int time);
 extern "C" void func_02095cfc(int, int);
@@ -1453,7 +1453,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xe9:
-        func_020ae9f0();
+        ApplyEventFlagsToToggledBMDJEntries_020ae9f0();
         return 1;
     case 0x6f: case 0x70: case 0x71: case 0x98: case 0x9a: case 0xa3:
         break;

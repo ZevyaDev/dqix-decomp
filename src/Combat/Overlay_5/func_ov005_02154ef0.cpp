@@ -2,17 +2,12 @@
 #define R(j,u) (j)
 #define func_ov005_02155d6c func_ov005_0215735c
 #define func_ov005_0215a2c8 func_ov005_0215b81c
-#define func_ov005_0215a418 func_ov005_0215b96c
 #define func_ov005_0215aa44 func_ov005_0215bf64
 #define func_ov005_0215ae7c func_ov005_0215c33c
 #else
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
-#if defined(jpn)
-#define func_ov005_0215a37c func_ov005_0215b8d0
-#define func_ov005_0215a3bc func_ov005_0215b910
-#endif
 #include <GameState/GameState.h>
 
 struct TextWindowManager_0205d1e0;
@@ -41,20 +36,20 @@ struct Struct_ov005_02153954 {
 };
 
 extern "C" void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, int tint);
-extern "C" void func_ov005_0215a37c(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuEquippedItemArrows_ov005_0215a37c(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuItemPanel_ov005_0215a720(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215a3bc(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuSortButton_ov005_0215a3bc(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215aa44(Struct_ov005_02153954* arg0);
 extern "C" void DrawEquipMenuItemCounts_ov005_0215acc0(Struct_ov005_02153954* equipMenuUI);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0* windowManager);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowManager);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274* windowManager);
-extern "C" void func_ov005_02159c88(Struct_ov005_02153954* arg0);
+extern "C" void UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(Struct_ov005_02153954* equipMenuUI);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void DrawYesNoWindow_020e2794(YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet);
 extern "C" void func_ov005_0215a7ec(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215a418(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuEquippedItemRows_ov005_0215a418(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_02153954* equipMenuUI);
 
 // USA: func_ov005_02154ef0
@@ -93,21 +88,21 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
         if (!(arg0->flags_3dcc_ & 0x1000))
             DrawSelectionFrame_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
         if (!(arg0->flags_3dcc_ & 0x2000))
-            func_ov005_0215a37c(arg0);
+            DrawEquipMenuEquippedItemArrows_ov005_0215a37c(arg0);
         DrawEquipMenuItemPanel_ov005_0215a720(arg0);
         func_ov005_0215a2c8(arg0);
-        func_ov005_0215a3bc(arg0);
+        DrawEquipMenuSortButton_ov005_0215a3bc(arg0);
         func_ov005_0215aa44(arg0);
         DrawEquipMenuItemCounts_ov005_0215acc0(arg0);
         ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)arg0->unknown_ee4_);
         DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_ee4_);
         FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_ee4_);
     }
-    func_ov005_02159c88(arg0);
+    UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(arg0);
     if (arg0->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_e64_))
         DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)arg0->unknown_e64_, (void*)arg0->unknown_e68_);
     func_ov005_0215a7ec(arg0);
-    func_ov005_0215a418(arg0);
+    DrawEquipMenuEquippedItemRows_ov005_0215a418(arg0);
     if (!(arg0->flags_3dcc_ & 0x200) && arg0->unknown_3e04_ <= 0) {
         DrawEquipMenuEquippedItemNames_ov005_0215b0a0(arg0);
         return;

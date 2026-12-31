@@ -712,7 +712,7 @@ struct Sprite_02043368_2;
 struct SpriteAnimationList_02043368;
 extern "C" void LoadKeyList_ov003_0215e6f8(void* keyList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
-extern "C" unsigned char* func_ov003_0215f4fc(Struct_ov009_02185634_2* arg0, const char* arg1);
+extern "C" unsigned char* FindKeyByCharacter_ov003_0215f4fc(Struct_ov009_02185634_2* keyboard, const char* character);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void* characterModel, Struct_ov008_02187f6c_3* memberData, short memberIndex, int arg3, int isReloadForced);
 extern "C" void func_ov023_021d99a4(void* arg0);
@@ -1203,7 +1203,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
                 LoadKeyList_ov003_0215e6f8(menu->pKeyList_c4_, &menu->allocators_0_[8], keyboardFile, keyboardFileLength);
                 menu->pKeyboard_c0_->pKeyList_4_ = menu->pKeyList_c4_;
                 func_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
-                unsigned char* spaceKey = func_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad28);
+                unsigned char* spaceKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad28);
                 if (spaceKey != NULL)
                     spaceKey[0xf] = 1;
             }

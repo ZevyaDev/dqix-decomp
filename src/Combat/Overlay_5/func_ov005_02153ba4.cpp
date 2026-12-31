@@ -164,7 +164,7 @@ extern "C" void ClearItemSortList_ov023_021e1318(ItemSortList_ov002_0215505c_2* 
 extern "C" void func_ov023_021dad78(void* arg0);
 extern "C" void InitSelectionFrame_ov005_021536e0(void* frame);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" unsigned char func_ov005_0215a948(void* arg0, int arg1);
+extern "C" unsigned char GetEquipMenuItemCategory_ov005_0215a948(void* equipMenuUI, int row);
 extern "C" unsigned char GetEquipMenuSlot_ov005_0215a918(void* equipMenuUI, int row);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
@@ -238,7 +238,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     GameState* var6 = GameState::GetInstance();
     char* var7 = (char*)GetParty_02010828(var6);
     for (int var8 = 0; var8 < 8; var8++)
-        arg0->unknown_3d98_[var8] = GetEquipmentBagCapacity_0207c620((unsigned char*)(var7 + 0x1d4), func_ov005_0215a948(arg0, var8));
+        arg0->unknown_3d98_[var8] = GetEquipmentBagCapacity_0207c620((unsigned char*)(var7 + 0x1d4), GetEquipMenuItemCategory_ov005_0215a948(arg0, var8));
     arg0->unknown_3da8_ = 0;
     arg0->unknown_3da9_ = 0;
     arg0->unknown_3daa_ = 0;
@@ -294,7 +294,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     int* var13 = var12->unknown_4ec_;
     int var14 = var12->unknown_4e8_;
     for (int var15 = 0; var15 < 8; var15++) {
-        unsigned char var16 = func_ov005_0215a948(arg0, var15);
+        unsigned char var16 = GetEquipMenuItemCategory_ov005_0215a948(arg0, var15);
         int var17 = GetEquipMenuSlot_ov005_0215a918(arg0, var15);
         int var18 = CountUsedEquipmentBagSlots_0207c638(var7 + 0x1d4, var16);
         short var19[4];

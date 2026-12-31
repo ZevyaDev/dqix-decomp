@@ -31,7 +31,7 @@ extern "C" void* func_020daf90(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_02015a2c_2;
-extern "C" int func_02015a2c(struct Struct_02015a2c_2* arg0);
+extern "C" int IsAnyChestOpening_02015a2c(struct Struct_02015a2c_2* zone);
 
 extern "C" int IsLoadingIndicatorShown_020db2d4(void* indicator);
 
@@ -83,7 +83,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
         IsLocalWirelessGuest_0202c540(wireless) ||
         IsInGrotto_020117f0(GameState::GetInstance()) != 0 ||
         *(int*)((char*)messageWindow + GLOB1C_FLAG_021a624c) != 0 ||
-        func_02015a2c((struct Struct_02015a2c_2*)zone) ||
+        IsAnyChestOpening_02015a2c((struct Struct_02015a2c_2*)zone) ||
         currentMap == 0 || currentMap->unknown_c_low_ != 0 ||
         IsLoadingIndicatorShown_020db2d4(loadingIndicator)) {
         grotto->unknown_0[2] = 1;

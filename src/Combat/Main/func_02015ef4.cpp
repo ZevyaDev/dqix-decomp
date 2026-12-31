@@ -66,7 +66,7 @@ struct Struct_02015ef4_8 {
     Struct_02012fa4* unknown_20_;
 };
 
-extern "C" int func_02015ae4(Struct_02015ef4_8*);
+extern "C" int AdvanceChestLidOpening_02015ae4(Struct_02015ef4_8*);
 extern "C" int func_02015cd0(Struct_02015ef4_8*);
 extern "C" void* GetGrottoContainer_02094d5c(Struct_02015ef4_3*, int);
 extern "C" void HideOpenerChestLootSprites_020159c0(Struct_020159c0_2*, int);
@@ -104,7 +104,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
     int var8 = var0->GetTickCount() + 1;
     if (var1->unknown_16_ == 2) {
         arg0->unk_23bc[1] = 1;
-        func_02015ae4(var1);
+        AdvanceChestLidOpening_02015ae4(var1);
         Struct_02015ef4_6* var9 = 0;
         if (var1->chestType_17_ == 0 || var1->chestType_17_ == 1) {
             var9 = (Struct_02015ef4_6*)var2->GetContainerByID(var1->containerId_1c_, 0);
@@ -138,7 +138,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         var1->unknown_16_ = 5;
     } else if (var1->unknown_16_ == 4) {
         arg0->unk_23bc[1] = 1;
-        func_02015ae4(var1);
+        AdvanceChestLidOpening_02015ae4(var1);
         if (var3->GetTaskStatus(var1->unknown_12_) == 0) return 0;
         void* var14 = 0;
         unsigned int var15 = 0;
@@ -166,7 +166,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
     } else if (var1->unknown_16_ == 5) {
         arg0->unk_23bc[1] = 1;
         if (var1->unknown_10_ > 0xd) var6 = 1;
-        if (func_02015ae4(var1)) {
+        if (AdvanceChestLidOpening_02015ae4(var1)) {
             var1->unknown_10_ = 0;
             var1->unknown_16_ = 6;
         }

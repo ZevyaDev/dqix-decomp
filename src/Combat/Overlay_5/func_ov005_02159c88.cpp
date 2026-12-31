@@ -31,47 +31,47 @@ extern "C" void SetSelectionFrameSize_ov005_02154d7c(void* frame, int width, int
 #define G3_MTX_POP   (*(volatile int*)0x04000448)
 #define G3_MTX_TRANS (*(volatile int*)0x04000470)
 
-struct Struct_ov005_02159c88 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov005_02159c88 { int x_0_; int y_4_; int z_8_; };
 
 struct Struct_ov005_02159c88_2 {
     char unknown_0_[0x1c];
     Struct_ov005_02159c88 position_1c_;
     char unknown_28_[0x80 - 0x28];
-    short unknown_80_;
-    short unknown_82_;
+    short tint_80_;
+    short alpha_82_;
     char unknown_84_[4];
 };
 
 struct Struct_ov005_02159c88_3 {
-    short unknown_0_;
+    short itemId_0_;
     char unknown_2_[6];
-    Struct_ov005_02159c88_2* unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    Struct_ov005_02159c88_2* pItemSprite_8_;
+    int x_c_;
+    int y_10_;
     int unknown_14_[2];
 };
 
 struct Struct_ov005_02159c88_4 {
     char unknown_0_[0xdf4];
-    void* unknown_df4_;
+    void* pItemTable_df4_;
     char unknown_df8_[REGION(0x19ac,0x1a34) - 0xdf8];
-    char unknown_1a34_;
+    char selectionFrame_1a34_;
     char unknown_1a35_[0x2c80 - 0x1a35];
-    char unknown_2c80_[0x80];
-    short unknown_2d00_;
+    char cellBackgroundSprite_2c80_[0x80];
+    short cellBackgroundTint_2d00_;
     char unknown_2d02_[0x2d08 - 0x2d02];
-    char unknown_2d08_[0x80];
-    short unknown_2d88_;
+    char equippedMarkSprite_2d08_[0x80];
+    short equippedMarkTint_2d88_;
     char unknown_2d8a_[0x2d90 - 0x2d8a];
     Struct_ov005_02159c88_3 itemSlots_2d90_[0x18];
-    Struct_ov005_02159c88_2 unknown_3030_[24];
-    Struct_ov005_02159c88_2 unknown_3cf0_;
-    short unknown_3d78_;
+    Struct_ov005_02159c88_2 cellSprites_3030_[24];
+    Struct_ov005_02159c88_2 draggedItemSprite_3cf0_;
+    short draggedCell_3d78_;
     char unknown_3d7a_[0x3da8 - 0x3d7a];
-    unsigned char unknown_3da8_;
-    unsigned char unknown_3da9_;
+    unsigned char changedIconStep_3da8_;
+    unsigned char equipmentIconStep_3da9_;
     char unknown_3daa_[1];
-    unsigned char unknown_3dab_;
+    unsigned char draggedIconStep_3dab_;
     char unknown_3dac_[0x3db8 - 0x3dac];
     unsigned char mode_3db8_;
     char unknown_3db9_[2];
@@ -79,123 +79,123 @@ struct Struct_ov005_02159c88_4 {
     unsigned char categoryIndex_3dbc_;
 };
 
-// USA: func_ov005_02159c88
-extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
-    for (int var0 = 0; var0 < 0x1f; var0++) {
-        for (int var1 = 0; var1 < 0x18; var1++) {
-            Struct_ov005_02159c88_3* var2 = &arg0->itemSlots_2d90_[var1];
-            int var3, var4, var5, var6, var7, var8;
-            Struct_ov005_02159c88_2* var9;
-            var9 = var2->unknown_8_;
-            if (var1 != arg0->unknown_3d78_ && var2->unknown_0_ >= 0) {
-                var5 = var9->position_1c_.unknown_0_;
-                var3 = var2->unknown_c_;
-                var4 = var2->unknown_10_;
-                var6 = var9->position_1c_.unknown_4_;
-                var7 = var3 - var5;
-                var8 = var4 - var6;
-                if (var7 != 0 || var8 != 0) {
-                    Struct_ov005_02159c88 var10;
-                    var10.unknown_0_ = (int)((float)var5 + 0.01f * (float)var7);
-                    var10.unknown_4_ = (int)((float)var6 + 0.01f * (float)var8);
-                    var10.unknown_8_ = 0;
-                    if (labs(var3 - var10.unknown_0_) < 0x800 && labs(var4 - var10.unknown_4_) < 0x800) {
-                        var10.unknown_0_ = var3;
-                        var10.unknown_4_ = var4;
-                        var10.unknown_8_ = 0;
+// USA: UpdateAndDrawEquipMenuItemIcons_ov005_02159c88
+extern "C" ARM void UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(Struct_ov005_02159c88_4* equipMenuUI) {
+    for (int i = 0; i < 0x1f; i++) {
+        for (int j = 0; j < 0x18; j++) {
+            Struct_ov005_02159c88_3* movingCell = &equipMenuUI->itemSlots_2d90_[j];
+            int targetX, targetY, currentX, currentY, deltaX, deltaY;
+            Struct_ov005_02159c88_2* movingSprite;
+            movingSprite = movingCell->pItemSprite_8_;
+            if (j != equipMenuUI->draggedCell_3d78_ && movingCell->itemId_0_ >= 0) {
+                currentX = movingSprite->position_1c_.x_0_;
+                targetX = movingCell->x_c_;
+                targetY = movingCell->y_10_;
+                currentY = movingSprite->position_1c_.y_4_;
+                deltaX = targetX - currentX;
+                deltaY = targetY - currentY;
+                if (deltaX != 0 || deltaY != 0) {
+                    Struct_ov005_02159c88 nextPosition;
+                    nextPosition.x_0_ = (int)((float)currentX + 0.01f * (float)deltaX);
+                    nextPosition.y_4_ = (int)((float)currentY + 0.01f * (float)deltaY);
+                    nextPosition.z_8_ = 0;
+                    if (labs(targetX - nextPosition.x_0_) < 0x800 && labs(targetY - nextPosition.y_4_) < 0x800) {
+                        nextPosition.x_0_ = targetX;
+                        nextPosition.y_4_ = targetY;
+                        nextPosition.z_8_ = 0;
                     }
-                    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var9, (Struct_ov005_02156ecc_2*)&var10);
+                    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)movingSprite, (Struct_ov005_02156ecc_2*)&nextPosition);
                 }
             }
         }
     }
-    for (int var11 = 0; var11 < 24; var11++) {
-        if (arg0->unknown_3030_[var11].unknown_82_ < 0x1f)
-            arg0->unknown_3030_[var11].unknown_82_++;
+    for (int i = 0; i < 24; i++) {
+        if (equipMenuUI->cellSprites_3030_[i].alpha_82_ < 0x1f)
+            equipMenuUI->cellSprites_3030_[i].alpha_82_++;
     }
-    if (arg0->unknown_3d78_ >= 0 && arg0->unknown_3cf0_.unknown_82_ < 0x1f)
-        arg0->unknown_3cf0_.unknown_82_ = arg0->unknown_3cf0_.unknown_82_ + 1;
-    if (arg0->mode_3db8_ == 0) {
-        for (int var12 = 0; var12 < 8; var12++) {
-            Struct_ov005_02159c88_3* var13 = &arg0->itemSlots_2d90_[var12];
-            if (var12 != arg0->unknown_3d78_ && var13->unknown_0_ >= 0) {
-                Struct_ov005_02159c88_2* var14 = var13->unknown_8_;
-                Struct_ov005_02159c88 var15 = var14->position_1c_;
-                var15.unknown_4_ = (var12 * 0x18) << 12;
-                SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var14, (Struct_ov005_02156ecc_2*)&var15);
+    if (equipMenuUI->draggedCell_3d78_ >= 0 && equipMenuUI->draggedItemSprite_3cf0_.alpha_82_ < 0x1f)
+        equipMenuUI->draggedItemSprite_3cf0_.alpha_82_ = equipMenuUI->draggedItemSprite_3cf0_.alpha_82_ + 1;
+    if (equipMenuUI->mode_3db8_ == 0) {
+        for (int i = 0; i < 8; i++) {
+            Struct_ov005_02159c88_3* equippedCell = &equipMenuUI->itemSlots_2d90_[i];
+            if (i != equipMenuUI->draggedCell_3d78_ && equippedCell->itemId_0_ >= 0) {
+                Struct_ov005_02159c88_2* equippedSprite = equippedCell->pItemSprite_8_;
+                Struct_ov005_02159c88 equippedPosition = equippedSprite->position_1c_;
+                equippedPosition.y_4_ = (i * 0x18) << 12;
+                SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)equippedSprite, (Struct_ov005_02156ecc_2*)&equippedPosition);
                 G3_MTX_PUSH = 0;
-                ((SPRSprite*)((SPRSprite_02015ef4_2*)var14))->DrawAnimatedNoRotation(1);
+                ((SPRSprite*)((SPRSprite_02015ef4_2*)equippedSprite))->DrawAnimatedNoRotation(1);
                 G3_MTX_POP = 1;
-                if (arg0->unknown_3da8_ == 0 && arg0->unknown_3da9_ == 0) {
-                    int var16 = var15.unknown_0_ + REGION(0x11000,0x8000);
-                    int var17 = var15.unknown_4_ + REGION(0x10000,0x8000);
-                    int var18 = var15.unknown_8_ + 0x1000;
+                if (equipMenuUI->changedIconStep_3da8_ == 0 && equipMenuUI->equipmentIconStep_3da9_ == 0) {
+                    int markX = equippedPosition.x_0_ + REGION(0x11000,0x8000);
+                    int markY = equippedPosition.y_4_ + REGION(0x10000,0x8000);
+                    int markZ = equippedPosition.z_8_ + 0x1000;
                     G3_MTX_PUSH = 0;
-                    G3_MTX_TRANS = var16;
-                    G3_MTX_TRANS = var17;
-                    G3_MTX_TRANS = var18;
-                    arg0->unknown_2d88_ = 0xf0a;
-                    ((SPRSprite*)(arg0->unknown_2d08_))->DrawTextureScaleTranslate(0, 1);
+                    G3_MTX_TRANS = markX;
+                    G3_MTX_TRANS = markY;
+                    G3_MTX_TRANS = markZ;
+                    equipMenuUI->equippedMarkTint_2d88_ = 0xf0a;
+                    ((SPRSprite*)(equipMenuUI->equippedMarkSprite_2d08_))->DrawTextureScaleTranslate(0, 1);
                     G3_MTX_POP = 1;
                 }
             }
         }
     } else {
-        for (int var19 = 0; var19 < 0x18; var19++) {
-            Struct_ov005_02159c88_3* var20 = &arg0->itemSlots_2d90_[var19];
-            int var21 = arg0->selectionIndex_3dbb_;
-            if (var19 == var21 && var21 >= 8 && var21 < 0x18) {
-                int var22 = var20->unknown_c_;
-                int var23 = var20->unknown_10_;
-                Struct_ov005_02159c88 var24 = var20->unknown_8_->position_1c_;
+        for (int i = 0; i < 0x18; i++) {
+            Struct_ov005_02159c88_3* cell = &equipMenuUI->itemSlots_2d90_[i];
+            int selectionIndex = equipMenuUI->selectionIndex_3dbb_;
+            if (i == selectionIndex && selectionIndex >= 8 && selectionIndex < 0x18) {
+                int selectedX = cell->x_c_;
+                int selectedY = cell->y_10_;
+                Struct_ov005_02159c88 selectedPosition = cell->pItemSprite_8_->position_1c_;
                 G3_MTX_PUSH = 0;
-                G3_MTX_TRANS = var22;
-                G3_MTX_TRANS = var23;
-                G3_MTX_TRANS = var24.unknown_8_ - 0x1000;
-                arg0->unknown_2d00_ = 0x25f;
-                ((SPRSprite*)((SPRSprite_02015ef4_2*)arg0->unknown_2c80_))->DrawAnimatedNoRotation(1);
+                G3_MTX_TRANS = selectedX;
+                G3_MTX_TRANS = selectedY;
+                G3_MTX_TRANS = selectedPosition.z_8_ - 0x1000;
+                equipMenuUI->cellBackgroundTint_2d00_ = 0x25f;
+                ((SPRSprite*)((SPRSprite_02015ef4_2*)equipMenuUI->cellBackgroundSprite_2c80_))->DrawAnimatedNoRotation(1);
                 G3_MTX_POP = 1;
             }
-            int var25 = var20->unknown_0_;
-            if (var25 >= 0) {
-                void* var26 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_df4_, (short)var25);
-                if (var26 != 0) {
-                    Struct_ov005_02159c88_2* var27 = var20->unknown_8_;
-                    GameResources* var28 = GetGameResources();
-                    Struct_ov005_02153ba4_2* var29 = GetEquipMenu_ov017_021a193c((int*)var28->unknown_ptr_array_36fc[3]);
-                    if (GetEquipRestrictions_020dd4c4(var29->memberIndex_4fc_, var26) != 0) {
-                        int var30 = var20->unknown_c_;
-                        int var31 = var20->unknown_10_;
-                        Struct_ov005_02159c88 var32 = var27->position_1c_;
-                        if (var19 >= 8 && var19 < 0x18) {
+            int itemId = cell->itemId_0_;
+            if (itemId >= 0) {
+                void* item = FindItemData_020dedd0((ItemTable_0201099c_10*)equipMenuUI->pItemTable_df4_, (short)itemId);
+                if (item != 0) {
+                    Struct_ov005_02159c88_2* itemSprite = cell->pItemSprite_8_;
+                    GameResources* gameResources = GetGameResources();
+                    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)gameResources->unknown_ptr_array_36fc[3]);
+                    if (GetEquipRestrictions_020dd4c4(equipMenu->memberIndex_4fc_, item) != 0) {
+                        int cellX = cell->x_c_;
+                        int cellY = cell->y_10_;
+                        Struct_ov005_02159c88 itemPosition = itemSprite->position_1c_;
+                        if (i >= 8 && i < 0x18) {
                             G3_MTX_PUSH = 0;
-                            G3_MTX_TRANS = var30;
-                            G3_MTX_TRANS = var31;
-                            G3_MTX_TRANS = var32.unknown_8_ - 0x1000;
-                            arg0->unknown_2d00_ = 0x1ce7;
-                            ((SPRSprite*)((SPRSprite_02015ef4_2*)arg0->unknown_2c80_))->DrawAnimatedNoRotation(1);
+                            G3_MTX_TRANS = cellX;
+                            G3_MTX_TRANS = cellY;
+                            G3_MTX_TRANS = itemPosition.z_8_ - 0x1000;
+                            equipMenuUI->cellBackgroundTint_2d00_ = 0x1ce7;
+                            ((SPRSprite*)((SPRSprite_02015ef4_2*)equipMenuUI->cellBackgroundSprite_2c80_))->DrawAnimatedNoRotation(1);
                             G3_MTX_POP = 1;
                         }
-                        var27->unknown_80_ = 0x3def;
+                        itemSprite->tint_80_ = 0x3def;
                     } else {
-                        var27->unknown_80_ = 0x7fff;
+                        itemSprite->tint_80_ = 0x7fff;
                     }
                 }
-                if (var19 != arg0->unknown_3d78_) {
-                    Struct_ov005_02159c88_2* var33 = var20->unknown_8_;
-                    if (var19 == arg0->categoryIndex_3dbc_ || var19 >= 8) {
+                if (i != equipMenuUI->draggedCell_3d78_) {
+                    Struct_ov005_02159c88_2* cellSprite = cell->pItemSprite_8_;
+                    if (i == equipMenuUI->categoryIndex_3dbc_ || i >= 8) {
                         G3_MTX_PUSH = 0;
-                        ((SPRSprite*)((SPRSprite_02015ef4_2*)var33))->DrawAnimatedNoRotation(1);
+                        ((SPRSprite*)((SPRSprite_02015ef4_2*)cellSprite))->DrawAnimatedNoRotation(1);
                         G3_MTX_POP = 1;
-                        if (var19 < 8) {
-                            if (arg0->unknown_3da8_ == 0 && arg0->unknown_3da9_ == 0) {
-                                Struct_ov005_02159c88 var34 = var33->position_1c_;
+                        if (i < 8) {
+                            if (equipMenuUI->changedIconStep_3da8_ == 0 && equipMenuUI->equipmentIconStep_3da9_ == 0) {
+                                Struct_ov005_02159c88 equippedIconPosition = cellSprite->position_1c_;
                                 G3_MTX_PUSH = 0;
-                                G3_MTX_TRANS = var34.unknown_0_ + REGION(0x11000,0x8000);
-                                G3_MTX_TRANS = var34.unknown_4_ + REGION(0x10000,0x8000);
-                                G3_MTX_TRANS = var34.unknown_8_ + 0x1000;
-                                arg0->unknown_2d88_ = 0xf0a;
-                                ((SPRSprite*)(arg0->unknown_2d08_))->DrawTextureScaleTranslate(0, 1);
+                                G3_MTX_TRANS = equippedIconPosition.x_0_ + REGION(0x11000,0x8000);
+                                G3_MTX_TRANS = equippedIconPosition.y_4_ + REGION(0x10000,0x8000);
+                                G3_MTX_TRANS = equippedIconPosition.z_8_ + 0x1000;
+                                equipMenuUI->equippedMarkTint_2d88_ = 0xf0a;
+                                ((SPRSprite*)(equipMenuUI->equippedMarkSprite_2d08_))->DrawTextureScaleTranslate(0, 1);
                                 G3_MTX_POP = 1;
                             }
                         }
@@ -204,23 +204,23 @@ extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
             }
         }
     }
-    if (arg0->unknown_3d78_ >= 0 && arg0->unknown_3dab_ == 0) {
+    if (equipMenuUI->draggedCell_3d78_ >= 0 && equipMenuUI->draggedIconStep_3dab_ == 0) {
         G3_MTX_PUSH = 0;
-        ((SPRSprite*)((SPRSprite_02015ef4_2*)&arg0->unknown_3cf0_))->DrawAnimatedNoRotation(1);
+        ((SPRSprite*)((SPRSprite_02015ef4_2*)&equipMenuUI->draggedItemSprite_3cf0_))->DrawAnimatedNoRotation(1);
         G3_MTX_POP = 1;
-        Struct_ov005_02159c88 var35 = arg0->unknown_3cf0_.position_1c_;
-        SetSelectionFrameTargetPosition_ov005_02154d18(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
-        SetSelectionFramePosition_ov005_02154d34(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
-        SetSelectionFrameTargetSize_ov005_02154d50(&arg0->unknown_1a34_, 0x18000, 0x18000);
-        SetSelectionFrameSize_ov005_02154d7c(&arg0->unknown_1a34_, 0x18000, 0x18000);
-        if (arg0->unknown_3d78_ < 8 && arg0->unknown_3dab_ == 0) {
-            Struct_ov005_02159c88 var36 = arg0->unknown_3cf0_.position_1c_;
+        Struct_ov005_02159c88 draggedPosition = equipMenuUI->draggedItemSprite_3cf0_.position_1c_;
+        SetSelectionFrameTargetPosition_ov005_02154d18(&equipMenuUI->selectionFrame_1a34_, draggedPosition.x_0_, draggedPosition.y_4_);
+        SetSelectionFramePosition_ov005_02154d34(&equipMenuUI->selectionFrame_1a34_, draggedPosition.x_0_, draggedPosition.y_4_);
+        SetSelectionFrameTargetSize_ov005_02154d50(&equipMenuUI->selectionFrame_1a34_, 0x18000, 0x18000);
+        SetSelectionFrameSize_ov005_02154d7c(&equipMenuUI->selectionFrame_1a34_, 0x18000, 0x18000);
+        if (equipMenuUI->draggedCell_3d78_ < 8 && equipMenuUI->draggedIconStep_3dab_ == 0) {
+            Struct_ov005_02159c88 draggedEquippedPosition = equipMenuUI->draggedItemSprite_3cf0_.position_1c_;
             G3_MTX_PUSH = 0;
-            G3_MTX_TRANS = var36.unknown_0_ + REGION(0x11000,0x8000);
-            G3_MTX_TRANS = var36.unknown_4_ + REGION(0x10000,0x8000);
-            G3_MTX_TRANS = var36.unknown_8_ + 0x1000;
-            arg0->unknown_2d88_ = 0xf0a;
-            ((SPRSprite*)(arg0->unknown_2d08_))->DrawTextureScaleTranslate(0, 1);
+            G3_MTX_TRANS = draggedEquippedPosition.x_0_ + REGION(0x11000,0x8000);
+            G3_MTX_TRANS = draggedEquippedPosition.y_4_ + REGION(0x10000,0x8000);
+            G3_MTX_TRANS = draggedEquippedPosition.z_8_ + 0x1000;
+            equipMenuUI->equippedMarkTint_2d88_ = 0xf0a;
+            ((SPRSprite*)(equipMenuUI->equippedMarkSprite_2d08_))->DrawTextureScaleTranslate(0, 1);
             G3_MTX_POP = 1;
         }
     }

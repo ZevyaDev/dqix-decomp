@@ -112,7 +112,7 @@ extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18*, void*);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
 extern "C" void BuildPattyMember_020830cc(void*, Struct_ov009_0218742c*);
 extern "C" void AddPattyMember_02086778(void*, Struct_ov009_0218742c*, unsigned char, unsigned char);
-extern "C" void* func_ov003_0215f4fc(void*, const char*);
+extern "C" void* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern unsigned char data_ov009_0218a9b4[];
 extern char data_ov009_0218ad2c[];
@@ -314,7 +314,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
 #if defined(jpn)
         SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 8);
 #else
-        void* firstKey = func_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad26);
+        void* firstKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad26);
         if (firstKey) menu->pKeyboard_c0_->pSelectedKey_0_ = firstKey;
         menu->pKeyboard_c0_->inline_ov009_0218742c(1);
         menu->pKeyboard_c0_->inline_ov009_0218742c_2(0);

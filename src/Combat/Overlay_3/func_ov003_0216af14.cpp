@@ -45,7 +45,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" void func_ov003_0216d818(char* arg0);
+extern "C" void CloseInnReception_ov003_0216d818(char* reception);
 extern "C" void UpdateInnReceptionFontLoad_ov003_0216d84c(void* reception);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, unsigned int ticks);
 
@@ -62,7 +62,7 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
                 func_02012da4(&gMainHeap_02114e20, var1);
             }
         }
-        func_ov003_0216d818((char*)arg0);
+        CloseInnReception_ov003_0216d818((char*)arg0);
         return 0;
     }
     if (arg0->isFontLoadEnabled_13ea_ != 0) {

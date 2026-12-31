@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov027_021dae1c(void);
+extern "C" void ResetMultibootHostInfoProgress_ov027_021dae1c(void);
 
 struct Struct_ov027_021dd940_2 {
 	char unknown_0_[0x14];
@@ -19,5 +19,5 @@ extern "C" ARM void func_ov027_021dadf0(void) {
 	gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_ = 0;
 	gMultibootHostInfoSender_ov027_021dd940.unknown_24_ = 1;
 	gMultibootHostInfoSender_ov027_021dd940.pCallback_14_ = 0;
-	func_ov027_021dae1c();
+	ResetMultibootHostInfoProgress_ov027_021dae1c();
 }

@@ -12,7 +12,7 @@ typedef struct Struct_020026b4 {
 } Struct_020026b4;
 
 extern "C" double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* decimal);
-extern "C" double func_02001710(const char* arg0);
+extern "C" double GetNotANumber_02001710(const char* notANumberText);
 
 extern int gFloatInfinity_020eecc4[];
 extern int data_020eeccc[];
@@ -104,374 +104,374 @@ enum Enum_020042a8_C {
     (count - 1 > 2 && scan_state & (Enum_020042a8_C_2 | Enum_020042a8_C_4 | Enum_020042a8_C_8 | \
                                     Enum_020042a8_C_128 | Enum_020042a8_C_256))
 
-#define fetch()    (var2++, (*arg1)(arg2, 0, Enum_020042a8_0))
-#define unfetch(c) (*arg1)(arg2, c, Enum_020042a8_1)
+#define fetch()    (characterCount++, (*readOrPutBackCharacter)(stringReader, 0, Enum_020042a8_0))
+#define unfetch(c) (*readOrPutBackCharacter)(stringReader, c, Enum_020042a8_1)
 
-// USA: func_020042a8
-extern "C" ARM long double func_020042a8(int arg0, int (*arg1)(void*, int, int), void* arg2, int* arg3, int* arg4) {
-    int     var0     = Enum_020042a8_B_1;
-    int     var1 = Enum_020042a8_C_0;
-    int     var2          = 0;
-    int     var3         = 0;
-    int     var4;
-    Struct_020026b4 var5 = {
+// USA: ParseDoubleFromReader_020042a8
+extern "C" ARM long double ParseDoubleFromReader_020042a8(int maxLength, int (*readOrPutBackCharacter)(void*, int, int), void* stringReader, int* outParsedLength, int* outIsOutOfRange) {
+    int     parseState     = Enum_020042a8_B_1;
+    int     hexParseState = Enum_020042a8_C_0;
+    int     characterCount          = 0;
+    int     blankCount         = 0;
+    int     character;
+    Struct_020026b4 decimal = {
         0, 0, 0, {0, ""}
     };
-    int         var6  = 0;
-    int         var7  = 0;
-    long        var8     = 0;
-    int         var9    = 0;
-    long double var10        = 0.0;
-    int         var11 = 0;
+    int         isNegative  = 0;
+    int         isExponentNegative  = 0;
+    long        exponent     = 0;
+    int         exponentAdjustment    = 0;
+    long double result        = 0.0;
+    int         hasSign = 0;
 
-    int var12 = '.';
+    int decimalPoint = '.';
 
-    unsigned char* var13;
-    unsigned char  var14[TARGET_FLOAT_BYTES];
-    unsigned       var15;
-    unsigned long  var16 = 0;
+    unsigned char* mantissaCursor;
+    unsigned char  mantissa[TARGET_FLOAT_BYTES];
+    unsigned       maxHexDigitCount;
+    unsigned long  binaryExponent = 0;
 
-    int           var17;
-    unsigned char var18, var19;
-    int           var20;
-    int           var21   = 0;
-    unsigned      var22 = 0;
+    int           hexDigitValue;
+    unsigned char mantissaByte, hexDigit;
+    int           hexDigitCount;
+    int           isBinaryExponentNegative   = 0;
+    unsigned      integerDigitCount = 0;
 
-    *arg4 = 0;
-    var4         = fetch();
+    *outIsOutOfRange = 0;
+    character         = fetch();
 
-    while (var2 <= arg0 && var4 != -1 && !final_state(var0)) {
+    while (characterCount <= maxLength && character != -1 && !final_state(parseState)) {
 
-        switch (var0) {
+        switch (parseState) {
             case Enum_020042a8_B_1:
-                if (inline_020042a8_4(var4)) {
-                    var4 = fetch();
-                    var2--;
-                    var3++;
+                if (inline_020042a8_4(character)) {
+                    character = fetch();
+                    characterCount--;
+                    blankCount++;
                     break;
                 }
 
-                switch (inline_020042a8_2(var4)) {
+                switch (inline_020042a8_2(character)) {
                     case '-':
-                        var6 = 1;
+                        isNegative = 1;
 
                     case '+':
-                        var4             = fetch();
-                        var11 = 1;
+                        character             = fetch();
+                        hasSign = 1;
                         break;
 
                     case 'I':
-                        var4          = fetch();
-                        var0 = Enum_020042a8_B_16384;
+                        character          = fetch();
+                        parseState = Enum_020042a8_B_16384;
                         break;
 
                     case 'N':
-                        var4          = fetch();
-                        var0 = Enum_020042a8_B_8192;
+                        character          = fetch();
+                        parseState = Enum_020042a8_B_8192;
                         break;
 
                     default:
-                        var0 = Enum_020042a8_B_2;
+                        parseState = Enum_020042a8_B_2;
                         break;
                 }
                 break;
             case Enum_020042a8_B_16384: {
-                int  var23       = 1;
-                char var24[] = "INFINITY";
-                while ((var23 < 8) && (inline_020042a8_2(var4) == var24[var23])) {
-                    var23++;
-                    var4 = fetch();
+                int  infinityLength       = 1;
+                char infinityPattern[] = "INFINITY";
+                while ((infinityLength < 8) && (inline_020042a8_2(character) == infinityPattern[infinityLength])) {
+                    infinityLength++;
+                    character = fetch();
                 }
-                if ((var23 == 3) || (var23 == 8)) {
-                    if (var6)
-                        var10 = -INFINITY;
+                if ((infinityLength == 3) || (infinityLength == 8)) {
+                    if (isNegative)
+                        result = -INFINITY;
                     else
-                        var10 = INFINITY;
-                    *arg3 = var3 + var23 + var11;
-                    return (var10);
+                        result = INFINITY;
+                    *outParsedLength = blankCount + infinityLength + hasSign;
+                    return (result);
                 } else
-                    var0 = Enum_020042a8_B_4096;
+                    parseState = Enum_020042a8_B_4096;
                 break;
             }
 
             case Enum_020042a8_B_8192: {
-                int  var25 = 1, var26 = 0;
-                char var27[]     = "NAN(";
-                char var28[32] = "";
-                while ((var25 < 4) && (inline_020042a8_2(var4) == var27[var25])) {
-                    var25++;
-                    var4 = fetch();
+                int  notANumberLength = 1, notANumberTextLength = 0;
+                char notANumberPattern[]     = "NAN(";
+                char notANumberText[32] = "";
+                while ((notANumberLength < 4) && (inline_020042a8_2(character) == notANumberPattern[notANumberLength])) {
+                    notANumberLength++;
+                    character = fetch();
                 }
-                if ((var25 == 3) || (var25 == 4)) {
-                    if (var25 == 4) {
-                        while ((var26 < 32) && (inline_02001bdc(var4) || inline_020042a8_3(var4) || (var4 == var12))) {
-                            var28[var26++] = (char)var4;
-                            var4            = fetch();
+                if ((notANumberLength == 3) || (notANumberLength == 4)) {
+                    if (notANumberLength == 4) {
+                        while ((notANumberTextLength < 32) && (inline_02001bdc(character) || inline_020042a8_3(character) || (character == decimalPoint))) {
+                            notANumberText[notANumberTextLength++] = (char)character;
+                            character            = fetch();
                         }
-                        if (var4 != ')') {
-                            var0 = Enum_020042a8_B_4096;
+                        if (character != ')') {
+                            parseState = Enum_020042a8_B_4096;
                             break;
                         } else
-                            var26++;
+                            notANumberTextLength++;
                     }
-                    var28[var26] = '\0';
+                    notANumberText[notANumberTextLength] = '\0';
 
-                    if (var6)
-                        var10 = -func_02001710(var28);
+                    if (isNegative)
+                        result = -GetNotANumber_02001710(notANumberText);
                     else
-                        var10 = func_02001710(var28);
-                    *arg3 = var3 + var25 + var26 + var11;
-                    return (var10);
+                        result = GetNotANumber_02001710(notANumberText);
+                    *outParsedLength = blankCount + notANumberLength + notANumberTextLength + hasSign;
+                    return (result);
                 } else
-                    var0 = Enum_020042a8_B_4096;
+                    parseState = Enum_020042a8_B_4096;
                 break;
             }
 
             case Enum_020042a8_B_2:
-                if (var4 == var12) {
-                    var0 = Enum_020042a8_B_16;
-                    var4          = fetch();
+                if (character == decimalPoint) {
+                    parseState = Enum_020042a8_B_16;
+                    character          = fetch();
                     break;
                 }
-                if (!inline_02001bdc(var4)) {
-                    var0 = Enum_020042a8_B_4096;
+                if (!inline_02001bdc(character)) {
+                    parseState = Enum_020042a8_B_4096;
                     break;
                 }
-                if (var4 == '0') {
-                    var4 = fetch();
-                    if (inline_020042a8_2(var4) == 'X') {
-                        var0     = Enum_020042a8_B_32768;
-                        var1 = Enum_020042a8_C_1;
+                if (character == '0') {
+                    character = fetch();
+                    if (inline_020042a8_2(character) == 'X') {
+                        parseState     = Enum_020042a8_B_32768;
+                        hexParseState = Enum_020042a8_C_1;
                     } else
-                        var0 = Enum_020042a8_B_4;
+                        parseState = Enum_020042a8_B_4;
                     break;
                 }
-                var0 = Enum_020042a8_B_8;
+                parseState = Enum_020042a8_B_8;
                 break;
 
             case Enum_020042a8_B_4:
 
-                if (var4 == '0') {
-                    var4 = fetch();
+                if (character == '0') {
+                    character = fetch();
 
                     break;
                 }
-                var0 = Enum_020042a8_B_8;
+                parseState = Enum_020042a8_B_8;
                 break;
 
             case Enum_020042a8_B_8:
-                if (!inline_02001bdc(var4)) {
-                    if (var4 == var12) {
-                        var0 = Enum_020042a8_B_32;
-                        var4          = fetch();
+                if (!inline_02001bdc(character)) {
+                    if (character == decimalPoint) {
+                        parseState = Enum_020042a8_B_32;
+                        character          = fetch();
                     } else
-                        var0 = Enum_020042a8_B_64;
+                        parseState = Enum_020042a8_B_64;
                     break;
                 }
-                if (var5.unknown_4_.unknown_0_ < MAX_SIG_DIG)
-                    var5.unknown_4_.unknown_1_[var5.unknown_4_.unknown_0_++] = (unsigned char)var4;
+                if (decimal.unknown_4_.unknown_0_ < MAX_SIG_DIG)
+                    decimal.unknown_4_.unknown_1_[decimal.unknown_4_.unknown_0_++] = (unsigned char)character;
                 else
-                    var9++;
-                var4 = fetch();
+                    exponentAdjustment++;
+                character = fetch();
                 break;
 
             case Enum_020042a8_B_16:
-                if (!inline_02001bdc(var4)) {
-                    var0 = Enum_020042a8_B_4096;
+                if (!inline_02001bdc(character)) {
+                    parseState = Enum_020042a8_B_4096;
                     break;
                 }
-                var0 = Enum_020042a8_B_32;
+                parseState = Enum_020042a8_B_32;
                 break;
 
             case Enum_020042a8_B_32:
-                if (!inline_02001bdc(var4)) {
-                    var0 = Enum_020042a8_B_64;
+                if (!inline_02001bdc(character)) {
+                    parseState = Enum_020042a8_B_64;
                     break;
                 }
-                if (var5.unknown_4_.unknown_0_ < MAX_SIG_DIG) {
-                    if (var4 != '0' || var5.unknown_4_.unknown_0_)
-                        var5.unknown_4_.unknown_1_[var5.unknown_4_.unknown_0_++] = (unsigned char)var4;
-                    var9--;
+                if (decimal.unknown_4_.unknown_0_ < MAX_SIG_DIG) {
+                    if (character != '0' || decimal.unknown_4_.unknown_0_)
+                        decimal.unknown_4_.unknown_1_[decimal.unknown_4_.unknown_0_++] = (unsigned char)character;
+                    exponentAdjustment--;
                 }
-                var4 = fetch();
+                character = fetch();
                 break;
 
             case Enum_020042a8_B_64:
-                if (inline_020042a8_2(var4) == 'E') {
-                    var0 = Enum_020042a8_B_128;
-                    var4          = fetch();
+                if (inline_020042a8_2(character) == 'E') {
+                    parseState = Enum_020042a8_B_128;
+                    character          = fetch();
                     break;
                 }
-                var0 = Enum_020042a8_B_2048;
+                parseState = Enum_020042a8_B_2048;
                 break;
 
             case Enum_020042a8_B_128:
-                if (var4 == '+')
-                    var4 = fetch();
-                else if (var4 == '-') {
-                    var4            = fetch();
-                    var7 = 1;
+                if (character == '+')
+                    character = fetch();
+                else if (character == '-') {
+                    character            = fetch();
+                    isExponentNegative = 1;
                 }
-                var0 = Enum_020042a8_B_256;
+                parseState = Enum_020042a8_B_256;
                 break;
 
             case Enum_020042a8_B_256:
-                if (!inline_02001bdc(var4)) {
-                    var0 = Enum_020042a8_B_4096;
+                if (!inline_02001bdc(character)) {
+                    parseState = Enum_020042a8_B_4096;
                     break;
                 }
-                if (var4 == '0') {
-                    var0 = Enum_020042a8_B_512;
-                    var4          = fetch();
+                if (character == '0') {
+                    parseState = Enum_020042a8_B_512;
+                    character          = fetch();
                     break;
                 }
-                var0 = Enum_020042a8_B_1024;
+                parseState = Enum_020042a8_B_1024;
                 break;
 
             case Enum_020042a8_B_512:
-                if (var4 == '0') {
-                    var4 = fetch();
+                if (character == '0') {
+                    character = fetch();
                     break;
                 }
-                var0 = Enum_020042a8_B_1024;
+                parseState = Enum_020042a8_B_1024;
                 break;
 
             case Enum_020042a8_B_1024:
-                if (!inline_02001bdc(var4)) {
-                    var0 = Enum_020042a8_B_2048;
+                if (!inline_02001bdc(character)) {
+                    parseState = Enum_020042a8_B_2048;
                     break;
                 }
-                var8 = var8 * 10 + (var4 - '0');
-                if (var8 > 0x7fff)
-                    *arg4 = 1;
-                var4 = fetch();
+                exponent = exponent * 10 + (character - '0');
+                if (exponent > 0x7fff)
+                    *outIsOutOfRange = 1;
+                character = fetch();
                 break;
 
             case Enum_020042a8_B_32768: {
-                switch (var1) {
+                switch (hexParseState) {
                     case Enum_020042a8_C_1:
-                        var13 = var14;
+                        mantissaCursor = mantissa;
 
-                        __builtin__clear(var14, sizeof(var14));
-                        var15 = (TARGET_FLOAT_MANT_DIG + 3) / 4;
+                        __builtin__clear(mantissa, sizeof(mantissa));
+                        maxHexDigitCount = (TARGET_FLOAT_MANT_DIG + 3) / 4;
 
-                        var22      = 0;
-                        var20    = 0;
-                        var1 = Enum_020042a8_C_2;
-                        var4              = fetch();
+                        integerDigitCount      = 0;
+                        hexDigitCount    = 0;
+                        hexParseState = Enum_020042a8_C_2;
+                        character              = fetch();
                         break;
 
                     case Enum_020042a8_C_2:
-                        if (var4 == '0') {
-                            var4 = fetch();
+                        if (character == '0') {
+                            character = fetch();
                             break;
                         }
-                        var1 = Enum_020042a8_C_4;
+                        hexParseState = Enum_020042a8_C_4;
 
                         break;
 
                     case Enum_020042a8_C_4:
-                        if (!inline_020042a8(var4)) {
-                            if (var4 == var12) {
-                                var1 = Enum_020042a8_C_8;
-                                var4              = fetch();
+                        if (!inline_020042a8(character)) {
+                            if (character == decimalPoint) {
+                                hexParseState = Enum_020042a8_C_8;
+                                character              = fetch();
                             } else
-                                var1 = Enum_020042a8_C_16;
+                                hexParseState = Enum_020042a8_C_16;
                             break;
                         }
 
-                        if (var22 < var15) {
-                            var22++;
-                            var18 = *(var13 + var20 / 2);
-                            var17  = inline_020042a8_2(var4);
-                            if (var17 >= 'A')
-                                var17 = var17 - 'A' + 10;
+                        if (integerDigitCount < maxHexDigitCount) {
+                            integerDigitCount++;
+                            mantissaByte = *(mantissaCursor + hexDigitCount / 2);
+                            hexDigitValue  = inline_020042a8_2(character);
+                            if (hexDigitValue >= 'A')
+                                hexDigitValue = hexDigitValue - 'A' + 10;
                             else
-                                var17 -= '0';
-                            var19 = (unsigned char)var17;
-                            if ((var20 % 2) != 0)
-                                var18 |= var19;
+                                hexDigitValue -= '0';
+                            hexDigit = (unsigned char)hexDigitValue;
+                            if ((hexDigitCount % 2) != 0)
+                                mantissaByte |= hexDigit;
                             else
-                                var18 |= (unsigned char)(var19 << 4);
-                            *(var13 + var20++ / 2) = var18;
-                            var4                            = fetch();
+                                mantissaByte |= (unsigned char)(hexDigit << 4);
+                            *(mantissaCursor + hexDigitCount++ / 2) = mantissaByte;
+                            character                            = fetch();
                         } else
-                            var4 = fetch();
+                            character = fetch();
                         break;
 
                     case Enum_020042a8_C_8:
-                        if (!inline_020042a8(var4)) {
-                            var1 = Enum_020042a8_C_16;
+                        if (!inline_020042a8(character)) {
+                            hexParseState = Enum_020042a8_C_16;
                             break;
                         }
-                        if (var22 < var15) {
-                            var18 = *(var13 + var20 / 2);
-                            var17  = inline_020042a8_2(var4);
-                            if (var17 >= 'A')
-                                var17 = var17 - 'A' + 10;
+                        if (integerDigitCount < maxHexDigitCount) {
+                            mantissaByte = *(mantissaCursor + hexDigitCount / 2);
+                            hexDigitValue  = inline_020042a8_2(character);
+                            if (hexDigitValue >= 'A')
+                                hexDigitValue = hexDigitValue - 'A' + 10;
                             else
-                                var17 -= '0';
-                            var19 = (unsigned char)var17;
-                            if ((var20 % 2) != 0)
-                                var18 |= var19;
+                                hexDigitValue -= '0';
+                            hexDigit = (unsigned char)hexDigitValue;
+                            if ((hexDigitCount % 2) != 0)
+                                mantissaByte |= hexDigit;
                             else
-                                var18 |= (unsigned char)(var19 << 4);
-                            *(var13 + var20++ / 2) = var18;
-                            var4                            = fetch();
+                                mantissaByte |= (unsigned char)(hexDigit << 4);
+                            *(mantissaCursor + hexDigitCount++ / 2) = mantissaByte;
+                            character                            = fetch();
                         } else
-                            var4 = fetch();
+                            character = fetch();
                         break;
 
                     case Enum_020042a8_C_16:
-                        if (inline_020042a8_2(var4) == 'P') {
-                            var1 = Enum_020042a8_C_32;
-                            var4              = fetch();
+                        if (inline_020042a8_2(character) == 'P') {
+                            hexParseState = Enum_020042a8_C_32;
+                            character              = fetch();
                         } else
-                            var0 = Enum_020042a8_B_2048;
+                            parseState = Enum_020042a8_B_2048;
                         break;
 
                     case Enum_020042a8_C_32:
-                        if (var4 == '-')
-                            var21 = 1;
-                        else if (var4 != '+') {
-                            var4 = unfetch(var4);
-                            var2--;
+                        if (character == '-')
+                            isBinaryExponentNegative = 1;
+                        else if (character != '+') {
+                            character = unfetch(character);
+                            characterCount--;
                         }
-                        var1 = Enum_020042a8_C_64;
-                        var4              = fetch();
+                        hexParseState = Enum_020042a8_C_64;
+                        character              = fetch();
                         break;
 
                     case Enum_020042a8_C_64:
 
-                        if (!inline_02001bdc(var4)) {
-                            var0 = Enum_020042a8_B_4096;
+                        if (!inline_02001bdc(character)) {
+                            parseState = Enum_020042a8_B_4096;
                             break;
                         }
-                        if (var4 == '0') {
-                            var1 = Enum_020042a8_C_128;
-                            var4              = fetch();
+                        if (character == '0') {
+                            hexParseState = Enum_020042a8_C_128;
+                            character              = fetch();
                             break;
                         }
-                        var1 = Enum_020042a8_C_256;
+                        hexParseState = Enum_020042a8_C_256;
                         break;
 
                     case Enum_020042a8_C_128:
-                        if (var4 == '0') {
-                            var4 = fetch();
+                        if (character == '0') {
+                            character = fetch();
                             break;
                         }
-                        var1 = Enum_020042a8_C_256;
+                        hexParseState = Enum_020042a8_C_256;
                         break;
 
                     case Enum_020042a8_C_256:
-                        if (!inline_02001bdc(var4)) {
-                            var0 = Enum_020042a8_B_2048;
+                        if (!inline_02001bdc(character)) {
+                            parseState = Enum_020042a8_B_2048;
                             break;
                         }
-                        var16 = var16 * 10 + (var4 - '0');
-                        if (var8 > 0x7fff)
-                            *arg4 = 1;
-                        var4 = fetch();
+                        binaryExponent = binaryExponent * 10 + (character - '0');
+                        if (exponent > 0x7fff)
+                            *outIsOutOfRange = 1;
+                        character = fetch();
 
                         break;
                 }
@@ -479,145 +479,145 @@ extern "C" ARM long double func_020042a8(int arg0, int (*arg1)(void*, int, int),
         }
     }
 
-    if (var0 != Enum_020042a8_B_32768 ? !success(var0) : !hex_success(var2, var1)) {
-        var2          = 0;
-        *arg3 = 0;
+    if (parseState != Enum_020042a8_B_32768 ? !success(parseState) : !hex_success(characterCount, hexParseState)) {
+        characterCount          = 0;
+        *outParsedLength = 0;
     } else {
-        var2--;
-        *arg3 = var2 + var3;
+        characterCount--;
+        *outParsedLength = characterCount + blankCount;
     }
 
-    unfetch(var4);
-    if (var1 == Enum_020042a8_C_0) {
-        if (var7)
-            var8 = -var8;
+    unfetch(character);
+    if (hexParseState == Enum_020042a8_C_0) {
+        if (isExponentNegative)
+            exponent = -exponent;
 
         {
-            int            var29 = var5.unknown_4_.unknown_0_;
-            unsigned char* var30 = &var5.unknown_4_.unknown_1_[var29];
+            int            keptDigitCount = decimal.unknown_4_.unknown_0_;
+            unsigned char* digitCursor = &decimal.unknown_4_.unknown_1_[keptDigitCount];
 
-            while (var29-- && *--var30 == '0')
-                var9++;
+            while (keptDigitCount-- && *--digitCursor == '0')
+                exponentAdjustment++;
 
-            var5.unknown_4_.unknown_0_ = (unsigned char)(var29 + 1);
+            decimal.unknown_4_.unknown_0_ = (unsigned char)(keptDigitCount + 1);
 
-            if (var5.unknown_4_.unknown_0_ == 0)
-                var5.unknown_4_.unknown_1_[var5.unknown_4_.unknown_0_++] = '0';
+            if (decimal.unknown_4_.unknown_0_ == 0)
+                decimal.unknown_4_.unknown_1_[decimal.unknown_4_.unknown_0_++] = '0';
         }
 
-        var8 += var9;
+        exponent += exponentAdjustment;
 
-        if (var8 < ~0x7fff || var8 > 0x7fff)
-            *arg4 = 1;
+        if (exponent < ~0x7fff || exponent > 0x7fff)
+            *outIsOutOfRange = 1;
 
-        if (*arg4)
-            if (var7)
+        if (*outIsOutOfRange)
+            if (isExponentNegative)
                 return (0.0);
             else
-                return (var6 ? -HUGE_VAL : HUGE_VAL);
+                return (isNegative ? -HUGE_VAL : HUGE_VAL);
 
-        var5.exponent_2_ = (short)var8;
+        decimal.exponent_2_ = (short)exponent;
 
-        var10 = ConvertDecimalToDouble_0200a3a8(&var5);
+        result = ConvertDecimalToDouble_0200a3a8(&decimal);
 
-        if (var10 != 0.0 && var10 < LDBL_MIN) {
-            *arg4 = 1;
-        } else if (var10 > LDBL_MAX) {
-            *arg4 = 1;
-            var10    = HUGE_VAL;
+        if (result != 0.0 && result < LDBL_MIN) {
+            *outIsOutOfRange = 1;
+        } else if (result > LDBL_MAX) {
+            *outIsOutOfRange = 1;
+            result    = HUGE_VAL;
         }
 
-        if (var6 && success(var0))
-            var10 = -var10;
+        if (isNegative && success(parseState))
+            result = -result;
 
-        return (var10);
+        return (result);
     } else {
-        unsigned       var31, var32;
-        unsigned       var33;
-        long double    var34;
-        unsigned char* var35 = (unsigned char*)&var34;
+        unsigned       i, packedBitIndex;
+        unsigned       mantissaShift;
+        long double    packedValue;
+        unsigned char* packedBytes = (unsigned char*)&packedValue;
 
-        if (var21)
-            var16 = -var16;
+        if (isBinaryExponentNegative)
+            binaryExponent = -binaryExponent;
 
-        var16 += var22 * 4;
+        binaryExponent += integerDigitCount * 4;
 
-        var33 = 0;
-        while (var33 < 4 && !(var14[0] & (0x80 >> var33))) {
-            var33++;
-            var16--;
+        mantissaShift = 0;
+        while (mantissaShift < 4 && !(mantissa[0] & (0x80 >> mantissaShift))) {
+            mantissaShift++;
+            binaryExponent--;
         }
-        var16--;
+        binaryExponent--;
 
         if (TARGET_FLOAT_IMPLICIT_J_BIT) {
-            var33++;
+            mantissaShift++;
         }
 
-        if (var33) {
-            unsigned char var36 = 0;
-            for (var13 = var14 + sizeof(var14) - 1; var13 >= var14; var13--) {
-                unsigned char var37 = *var13;
-                *var13          = (unsigned char)((var37 << var33) | var36);
-                var36           = (unsigned char)(var37 >> (8 - var33));
+        if (mantissaShift) {
+            unsigned char carriedBits = 0;
+            for (mantissaCursor = mantissa + sizeof(mantissa) - 1; mantissaCursor >= mantissa; mantissaCursor--) {
+                unsigned char unshiftedByte = *mantissaCursor;
+                *mantissaCursor          = (unsigned char)((unshiftedByte << mantissaShift) | carriedBits);
+                carriedBits           = (unsigned char)(unshiftedByte >> (8 - mantissaShift));
             }
         }
 
-        var35[0] = 0;
-        var35[1] = 0;
-        var35[2] = 0;
-        var35[3] = 0;
-        var35[4] = 0;
-        var35[5] = 0;
-        var35[6] = 0;
-        var35[7] = 0;
+        packedBytes[0] = 0;
+        packedBytes[1] = 0;
+        packedBytes[2] = 0;
+        packedBytes[3] = 0;
+        packedBytes[4] = 0;
+        packedBytes[5] = 0;
+        packedBytes[6] = 0;
+        packedBytes[7] = 0;
 
-        var32 = (TARGET_FLOAT_BITS - TARGET_FLOAT_MANT_BITS);
+        packedBitIndex = (TARGET_FLOAT_BITS - TARGET_FLOAT_MANT_BITS);
 
-        for (var31 = 0; var31 < TARGET_FLOAT_MANT_BITS; var31 += 8) {
-            unsigned char var38 = var14[var31 >> 3];
-            int           var39;
+        for (i = 0; i < TARGET_FLOAT_MANT_BITS; i += 8) {
+            unsigned char fractionByte = mantissa[i >> 3];
+            int           bitShift;
 
-            if (var31 + 8 > TARGET_FLOAT_MANT_BITS)
-                var38 &= 0xff << (TARGET_FLOAT_MANT_BITS - var31);
+            if (i + 8 > TARGET_FLOAT_MANT_BITS)
+                fractionByte &= 0xff << (TARGET_FLOAT_MANT_BITS - i);
 
-            var39 = (var32 & 7);
-            var35[var32 >> 3] |= (unsigned char)(var38 >> var39);
+            bitShift = (packedBitIndex & 7);
+            packedBytes[packedBitIndex >> 3] |= (unsigned char)(fractionByte >> bitShift);
 
-            var32 += 8;
-            var35[var32 >> 3] |= (unsigned char)(var38 << (8 - var39));
+            packedBitIndex += 8;
+            packedBytes[packedBitIndex >> 3] |= (unsigned char)(fractionByte << (8 - bitShift));
         }
 
-        var16 += TARGET_FLOAT_MAX_EXP - 1;
+        binaryExponent += TARGET_FLOAT_MAX_EXP - 1;
 
-        if ((var16 & ~(TARGET_FLOAT_MAX_EXP * 2 - 1))) {
-            *arg4 = 1;
+        if ((binaryExponent & ~(TARGET_FLOAT_MAX_EXP * 2 - 1))) {
+            *outIsOutOfRange = 1;
             return 0.0;
         }
 
-        var16 <<= 32 - TARGET_FLOAT_EXP_BITS;
+        binaryExponent <<= 32 - TARGET_FLOAT_EXP_BITS;
 
-        var35[0] |= var16 >> 25;
+        packedBytes[0] |= binaryExponent >> 25;
         if (TARGET_FLOAT_EXP_BITS > 7)
-            var35[1] |= var16 >> 17;
+            packedBytes[1] |= binaryExponent >> 17;
         if (TARGET_FLOAT_EXP_BITS > 15)
-            var35[2] |= var16 >> 9;
+            packedBytes[2] |= binaryExponent >> 9;
         if (TARGET_FLOAT_EXP_BITS > 23)
-            var35[3] |= var16 >> 1;
+            packedBytes[3] |= binaryExponent >> 1;
 
-        if (var6)
-            var35[0] |= 0x80;
+        if (isNegative)
+            packedBytes[0] |= 0x80;
 
-        int            var40;
-        unsigned char* var41 = var35;
-        unsigned char  var42;
-        for (var40 = 0; var40 < TARGET_FLOAT_BYTES / 2; var40++) {
-            var42                          = var41[var40];
-            var41[var40]                          = var41[TARGET_FLOAT_BYTES - 1 - var40];
-            var41[TARGET_FLOAT_BYTES - 1 - var40] = var42;
+        int            j;
+        unsigned char* reversedBytes = packedBytes;
+        unsigned char  frontByte;
+        for (j = 0; j < TARGET_FLOAT_BYTES / 2; j++) {
+            frontByte                          = reversedBytes[j];
+            reversedBytes[j]                          = reversedBytes[TARGET_FLOAT_BYTES - 1 - j];
+            reversedBytes[TARGET_FLOAT_BYTES - 1 - j] = frontByte;
         }
 
-        var10 = *(long double*)var35;
+        result = *(long double*)packedBytes;
 
-        return var10;
+        return result;
     }
 }

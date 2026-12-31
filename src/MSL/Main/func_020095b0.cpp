@@ -1,21 +1,21 @@
 #include <globaldefs.h>
 
-// USA: func_020095b0
-extern "C" ARM int func_020095b0(unsigned char *arg0, int arg1) {
-    unsigned char *var0 = arg0 + 5 + arg1;
-    unsigned char var1 = *var0;
-    if (var1 > 5) return 1;
-    if (var1 < 5) return -1;
-    unsigned char var2 = arg0[4];
-    unsigned char *var3 = var0 + 1;
-    unsigned char *var4 = arg0 + 5 + var2;
-    if (var3 < var4) {
+// USA: GetDecimalRoundingDirection_020095b0
+extern "C" ARM int GetDecimalRoundingDirection_020095b0(unsigned char *decimal, int digitCount) {
+    unsigned char *droppedDigit = decimal + 5 + digitCount;
+    unsigned char droppedDigitValue = *droppedDigit;
+    if (droppedDigitValue > 5) return 1;
+    if (droppedDigitValue < 5) return -1;
+    unsigned char totalDigitCount = decimal[4];
+    unsigned char *laterDigit = droppedDigit + 1;
+    unsigned char *digitsEnd = decimal + 5 + totalDigitCount;
+    if (laterDigit < digitsEnd) {
         do {
-            if (*var3 != 0) return 1;
-            var3++;
-        } while (var3 < var4);
+            if (*laterDigit != 0) return 1;
+            laterDigit++;
+        } while (laterDigit < digitsEnd);
     }
-    arg1 -= 1;
-    arg0 += arg1;
-    return (arg0[5] & 1) ? 1 : -1;
+    digitCount -= 1;
+    decimal += digitCount;
+    return (decimal[5] & 1) ? 1 : -1;
 }

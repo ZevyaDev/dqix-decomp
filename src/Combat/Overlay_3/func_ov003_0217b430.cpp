@@ -27,7 +27,7 @@ extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdc
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2 *keyRepeat);
 extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char *shop);
-extern "C" void func_ov003_0217a14c(void *arg0);
+extern "C" void UpdateShopSellPage_ov003_0217a14c(void *shop);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910 *panel, int itemId);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void *shop);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
@@ -94,7 +94,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
     if (step == 1) {
         short previousItemId               = *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a);
         *(void **) (shop + REGIONAL_OFFSET(0xf74, 0xff8)) = shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0xe;
-        func_ov003_0217a14c(shop);
+        UpdateShopSellPage_ov003_0217a14c(shop);
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910 *) (shop + 0x3c), *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a));
         if (IsShopConfirmPressed_ov003_021765b4(shop) != 0 && previousItemId == *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

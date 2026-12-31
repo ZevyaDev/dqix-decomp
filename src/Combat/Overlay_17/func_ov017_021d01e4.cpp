@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2);
+extern "C" void AnswerItemTransferOffer_ov017_021a7c94(unsigned char* gameResources, int giverMemberIndex, int itemId);
 struct Struct_ov017_021a85d4;
 extern "C" void SetItemTransferReceiveTaskState_ov017_021a85d4(struct Struct_ov017_021a85d4* task, int state);
 extern "C" void func_ov017_021a5a28(void* arg0, int arg1);
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
         break;
     case 1:
         if (var7) {
-            func_ov017_021a7c94((unsigned char*)arg3, var3, var5);
+            AnswerItemTransferOffer_ov017_021a7c94((unsigned char*)arg3, var3, var5);
         }
         break;
     case 2:

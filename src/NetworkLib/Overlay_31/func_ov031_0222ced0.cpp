@@ -6,8 +6,8 @@ extern "C" void func_ov031_02223fc8(int);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" int func_ov031_0222d524(void);
-extern "C" void func_ov031_0222d2bc(void);
-extern "C" void func_ov031_0222d3b0(void);
+extern "C" void DrawTextEntryCharacters_ov031_0222d2bc(void);
+extern "C" void PlaceTextEntryCursor_ov031_0222d3b0(void);
 extern "C" void func_ov031_0222d094(void);
 
 struct Struct_ov031_0222ced0 {
@@ -72,6 +72,6 @@ extern "C" ARM void UpdateTextEntryFromKeyboard_ov031_0222ced0(void) {
 		break;
 	}
 epilogueA:
-	func_ov031_0222d2bc();
-	func_ov031_0222d3b0();
+	DrawTextEntryCharacters_ov031_0222d2bc();
+	PlaceTextEntryCursor_ov031_0222d3b0();
 }

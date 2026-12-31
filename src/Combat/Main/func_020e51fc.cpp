@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020e51fc
-extern "C" ARM unsigned short func_020e51fc(unsigned char* arg0) {
-    return *(unsigned short*)(arg0 + 0xc);
+// USA: GetNounId_020e51fc
+extern "C" ARM unsigned short GetNounId_020e51fc(unsigned char* noun) {
+    return *(unsigned short*)(noun + 0xc);
 }

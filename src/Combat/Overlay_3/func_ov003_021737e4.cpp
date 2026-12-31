@@ -199,7 +199,7 @@ extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" void func_ov003_02172618(void* arg0, int arg1, char** arg2);
+extern "C" void DrawNamePlateText_ov003_02172618(void* textWindow, int secondLineOffset, char** lines);
 
 extern char gNamePlateSubScreenBGPath_ov003_02180a76[];
 
@@ -245,10 +245,10 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
                 var31[0] = FindStringInList_02072a68(&arg0->stringList_1d8_, 0xc9);
                 var32 = 0xf;
             }
-            func_ov003_02172618(&var30, var32, var31);
+            DrawNamePlateText_ov003_02172618(&var30, var32, var31);
         } else {
             char* var33[2] = {arg0->unknown_44_, arg0->unknown_4_};
-            func_ov003_02172618(&var30, 0xf, var33);
+            DrawNamePlateText_ov003_02172618(&var30, 0xf, var33);
         }
         int var34 = (arg0->unknown_d4_ - 1) * 0x2000 + 0x1000;
         CleanInvalidateCacheRange((const void*)((char*)var29 + 0x10), 0x2000);

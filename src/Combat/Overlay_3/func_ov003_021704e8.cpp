@@ -14,7 +14,7 @@ struct Struct_ov003_0216dee4;
 
 extern "C" void func_ov003_021705d4(void* arg0, short* arg1, short* arg2);
 extern "C" void DrawGuestListMetatileAt_ov003_0216dee4(struct Struct_ov003_0216dee4* spriteSet, int metatileIndex, int x, int y, int destinationObjIndex, int paletteIndex, int priority);
-extern "C" void func_ov003_0217063c(unsigned char* arg0, unsigned short* arg1, unsigned short* arg2);
+extern "C" void GetGuestMenuMarkPosition_ov003_0217063c(unsigned char* guestList, unsigned short* outX, unsigned short* outY);
 
 #if defined(jpn)
 extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254*, int, short, short);
@@ -45,7 +45,7 @@ extern "C" ARM void DrawGuestListSelectionMarks_ov003_021704e8(char* guestList) 
     }
 
     short menuMarkX, menuMarkY;
-    func_ov003_0217063c((unsigned char*)guestList, (unsigned short*)&menuMarkX, (unsigned short*)&menuMarkY);
+    GetGuestMenuMarkPosition_ov003_0217063c((unsigned char*)guestList, (unsigned short*)&menuMarkX, (unsigned short*)&menuMarkY);
     if (menuMarkX != 0 && menuMarkY != 0) {
 #if defined(jpn)
         ((OBJSpriteSet::List*)(spriteList))->MaybePauseSpriteAnimation(3);

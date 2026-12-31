@@ -28,9 +28,9 @@ enum Enum_02001bdc_B {
 typedef struct {
     unsigned char paddingKind_0_;
     unsigned char positiveSignKind_1_;
-    unsigned char unknown_2_;
+    unsigned char hasPrecision_2_;
     unsigned char hasHashFlag_3_;
-    unsigned char unknown_4_;
+    unsigned char argumentSizeKind_4_;
     unsigned char conversionLetter_5_;
     int minimumWidth_8_;
     int precision_c_;
@@ -49,247 +49,247 @@ static inline int inline_02001bdc(int arg0) {
     return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x008);
 }
 
-// USA: func_02001bdc
-ARM const char* func_02001bdc(const char* arg0, Type_02001bdc* arg1, Struct_02001bdc* arg2) {
-    Struct_02001bdc var0;
-    const char*  var1 = arg0;
-    int          var2;
-    int          var3;
+// USA: ParseFormatConversion_02001bdc
+ARM const char* ParseFormatConversion_02001bdc(const char* format, Type_02001bdc* formatArgs, Struct_02001bdc* conversion) {
+    Struct_02001bdc parsedConversion;
+    const char*  formatCursor = format;
+    int          character;
+    int          isCharacterUsed;
 
-    var0.paddingKind_0_ = Enum_02001bdc_C_1;
-    var0.positiveSignKind_1_          = Enum_02001bdc_0;
-    var0.unknown_2_   = 0;
-    var0.hasHashFlag_3_        = 0;
-    var0.unknown_4_      = Enum_02001bdc_B_0;
-    var0.minimumWidth_8_           = 0;
-    var0.precision_c_             = 0;
+    parsedConversion.paddingKind_0_ = Enum_02001bdc_C_1;
+    parsedConversion.positiveSignKind_1_          = Enum_02001bdc_0;
+    parsedConversion.hasPrecision_2_   = 0;
+    parsedConversion.hasHashFlag_3_        = 0;
+    parsedConversion.argumentSizeKind_4_      = Enum_02001bdc_B_0;
+    parsedConversion.minimumWidth_8_           = 0;
+    parsedConversion.precision_c_             = 0;
 
-    if ((var2 = *++var1) == '%') {
-        var0.conversionLetter_5_ = var2;
-        *arg2           = var0;
-        return ((const char*)var1 + 1);
+    if ((character = *++formatCursor) == '%') {
+        parsedConversion.conversionLetter_5_ = character;
+        *conversion           = parsedConversion;
+        return ((const char*)formatCursor + 1);
     }
 
     while (1) {
-        var3 = 1;
+        isCharacterUsed = 1;
 
-        switch (var2) {
+        switch (character) {
             case '-':
-                var0.paddingKind_0_ = Enum_02001bdc_C_0;
+                parsedConversion.paddingKind_0_ = Enum_02001bdc_C_0;
                 break;
 
             case '+':
-                var0.positiveSignKind_1_ = Enum_02001bdc_1;
+                parsedConversion.positiveSignKind_1_ = Enum_02001bdc_1;
                 break;
 
             case ' ':
-                if (var0.positiveSignKind_1_ != Enum_02001bdc_1) {
-                    var0.positiveSignKind_1_ = Enum_02001bdc_2;
+                if (parsedConversion.positiveSignKind_1_ != Enum_02001bdc_1) {
+                    parsedConversion.positiveSignKind_1_ = Enum_02001bdc_2;
                 }
                 break;
 
             case '#':
-                var0.hasHashFlag_3_ = 1;
+                parsedConversion.hasHashFlag_3_ = 1;
                 break;
 
             case '0':
-                if (var0.paddingKind_0_ != Enum_02001bdc_C_0) {
-                    var0.paddingKind_0_ = Enum_02001bdc_C_2;
+                if (parsedConversion.paddingKind_0_ != Enum_02001bdc_C_0) {
+                    parsedConversion.paddingKind_0_ = Enum_02001bdc_C_2;
                 }
                 break;
 
             default:
-                var3 = 0;
+                isCharacterUsed = 0;
                 break;
         }
 
-        if (var3) {
-            var2 = *++var1;
+        if (isCharacterUsed) {
+            character = *++formatCursor;
         } else {
             break;
         }
     }
 
-    if (var2 == '*') {
-        if ((var0.minimumWidth_8_ = va_arg(*arg1, int)) < 0) {
-            var0.paddingKind_0_ = Enum_02001bdc_C_0;
-            var0.minimumWidth_8_           = -var0.minimumWidth_8_;
+    if (character == '*') {
+        if ((parsedConversion.minimumWidth_8_ = va_arg(*formatArgs, int)) < 0) {
+            parsedConversion.paddingKind_0_ = Enum_02001bdc_C_0;
+            parsedConversion.minimumWidth_8_           = -parsedConversion.minimumWidth_8_;
         }
 
-        var2 = *++var1;
+        character = *++formatCursor;
     } else {
-        while (inline_02001bdc(var2)) {
-            var0.minimumWidth_8_ = (var0.minimumWidth_8_ * 10) + (var2 - '0');
-            var2             = *++var1;
+        while (inline_02001bdc(character)) {
+            parsedConversion.minimumWidth_8_ = (parsedConversion.minimumWidth_8_ * 10) + (character - '0');
+            character             = *++formatCursor;
         }
     }
 
-    if (var0.minimumWidth_8_ > conversion_max) {
-        var0.conversionLetter_5_ = bad_conversion;
-        *arg2           = var0;
-        return ((const char*)var1 + 1);
+    if (parsedConversion.minimumWidth_8_ > conversion_max) {
+        parsedConversion.conversionLetter_5_ = bad_conversion;
+        *conversion           = parsedConversion;
+        return ((const char*)formatCursor + 1);
     }
 
-    if (var2 == '.') {
-        var0.unknown_2_ = 1;
+    if (character == '.') {
+        parsedConversion.hasPrecision_2_ = 1;
 
-        if ((var2 = *++var1) == '*') {
-            if ((var0.precision_c_ = va_arg(*arg1, int)) < 0) {
-                var0.unknown_2_ = 0;
+        if ((character = *++formatCursor) == '*') {
+            if ((parsedConversion.precision_c_ = va_arg(*formatArgs, int)) < 0) {
+                parsedConversion.hasPrecision_2_ = 0;
             }
 
-            var2 = *++var1;
+            character = *++formatCursor;
         } else {
-            while (inline_02001bdc(var2)) {
-                var0.precision_c_ = (var0.precision_c_ * 10) + (var2 - '0');
-                var2           = *++var1;
+            while (inline_02001bdc(character)) {
+                parsedConversion.precision_c_ = (parsedConversion.precision_c_ * 10) + (character - '0');
+                character           = *++formatCursor;
             }
         }
     }
 
-    var3 = 1;
+    isCharacterUsed = 1;
 
-    switch (var2) {
+    switch (character) {
         case 'h':
-            var0.unknown_4_ = Enum_02001bdc_B_2;
-            if (var1[1] == 'h') {
-                var0.unknown_4_ = Enum_02001bdc_B_1;
-                var2                  = *++var1;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_2;
+            if (formatCursor[1] == 'h') {
+                parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_1;
+                character                  = *++formatCursor;
             }
             break;
         case 'l':
-            var0.unknown_4_ = Enum_02001bdc_B_3;
-            if (var1[1] == 'l') {
-                var0.unknown_4_ = Enum_02001bdc_B_4;
-                var2                  = *++var1;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_3;
+            if (formatCursor[1] == 'l') {
+                parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_4;
+                character                  = *++formatCursor;
             }
             break;
         case 'L':
-            var0.unknown_4_ = Enum_02001bdc_B_9;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_9;
             break;
         case 'j':
-            var0.unknown_4_ = Enum_02001bdc_B_6;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_6;
             break;
         case 't':
-            var0.unknown_4_ = Enum_02001bdc_B_8;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_8;
             break;
         case 'z':
-            var0.unknown_4_ = Enum_02001bdc_B_7;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_7;
             break;
         default:
-            var3 = 0;
+            isCharacterUsed = 0;
             break;
     }
 
-    if (var3) {
-        var2 = *++var1;
+    if (isCharacterUsed) {
+        character = *++formatCursor;
     }
 
-    var0.conversionLetter_5_ = var2;
+    parsedConversion.conversionLetter_5_ = character;
 
-    switch (var2) {
+    switch (character) {
         case 'd':
         case 'i':
         case 'u':
         case 'o':
         case 'x':
         case 'X':
-            if (var0.unknown_4_ == Enum_02001bdc_B_9) {
-                var0.conversionLetter_5_ = bad_conversion;
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_9) {
+                parsedConversion.conversionLetter_5_ = bad_conversion;
                 break;
             }
 
-            if (!var0.unknown_2_) {
-                var0.precision_c_ = 1;
-            } else if (var0.paddingKind_0_ == Enum_02001bdc_C_2) {
-                var0.paddingKind_0_ = Enum_02001bdc_C_1;
+            if (!parsedConversion.hasPrecision_2_) {
+                parsedConversion.precision_c_ = 1;
+            } else if (parsedConversion.paddingKind_0_ == Enum_02001bdc_C_2) {
+                parsedConversion.paddingKind_0_ = Enum_02001bdc_C_1;
             }
             break;
 
         case 'f':
         case 'F':
-            if (var0.unknown_4_ == Enum_02001bdc_B_2 || var0.unknown_4_ == Enum_02001bdc_B_6 ||
-                var0.unknown_4_ == Enum_02001bdc_B_7 || var0.unknown_4_ == Enum_02001bdc_B_8 ||
-                var0.unknown_4_ == Enum_02001bdc_B_4)
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_2 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_6 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_7 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_8 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_4)
             {
-                var0.conversionLetter_5_ = bad_conversion;
+                parsedConversion.conversionLetter_5_ = bad_conversion;
                 break;
             }
 
-            if (!var0.unknown_2_) {
-                var0.precision_c_ = 6;
+            if (!parsedConversion.hasPrecision_2_) {
+                parsedConversion.precision_c_ = 6;
             }
             break;
 
         case 'a':
         case 'A':
-            if (!var0.unknown_2_) {
-                var0.precision_c_ = 0x0D;
+            if (!parsedConversion.hasPrecision_2_) {
+                parsedConversion.precision_c_ = 0x0D;
             }
-            if (var0.unknown_4_ == Enum_02001bdc_B_2 || var0.unknown_4_ == Enum_02001bdc_B_6 ||
-                var0.unknown_4_ == Enum_02001bdc_B_7 || var0.unknown_4_ == Enum_02001bdc_B_8 ||
-                var0.unknown_4_ == Enum_02001bdc_B_4 || var0.unknown_4_ == Enum_02001bdc_B_1)
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_2 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_6 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_7 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_8 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_4 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_1)
             {
-                var0.conversionLetter_5_ = bad_conversion;
+                parsedConversion.conversionLetter_5_ = bad_conversion;
             }
             break;
 
         case 'g':
         case 'G':
-            if (!var0.precision_c_) {
-                var0.precision_c_ = 1;
+            if (!parsedConversion.precision_c_) {
+                parsedConversion.precision_c_ = 1;
             }
 
         case 'e':
         case 'E':
-            if (var0.unknown_4_ == Enum_02001bdc_B_2 || var0.unknown_4_ == Enum_02001bdc_B_6 ||
-                var0.unknown_4_ == Enum_02001bdc_B_7 || var0.unknown_4_ == Enum_02001bdc_B_8 ||
-                var0.unknown_4_ == Enum_02001bdc_B_4 || var0.unknown_4_ == Enum_02001bdc_B_1)
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_2 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_6 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_7 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_8 ||
+                parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_4 || parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_1)
             {
-                var0.conversionLetter_5_ = bad_conversion;
+                parsedConversion.conversionLetter_5_ = bad_conversion;
                 break;
             }
 
-            if (!var0.unknown_2_) {
-                var0.precision_c_ = 6;
+            if (!parsedConversion.hasPrecision_2_) {
+                parsedConversion.precision_c_ = 6;
             }
             break;
 
         case 'p':
-            var0.conversionLetter_5_  = 'x';
-            var0.hasHashFlag_3_   = 1;
-            var0.unknown_4_ = Enum_02001bdc_B_3;
-            var0.precision_c_        = 8;
+            parsedConversion.conversionLetter_5_  = 'x';
+            parsedConversion.hasHashFlag_3_   = 1;
+            parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_3;
+            parsedConversion.precision_c_        = 8;
             break;
 
         case 'c':
-            if (var0.unknown_4_ == Enum_02001bdc_B_3) {
-                var0.unknown_4_ = Enum_02001bdc_B_5;
-            } else if (var0.unknown_2_ || var0.unknown_4_ != Enum_02001bdc_B_0) {
-                var0.conversionLetter_5_ = bad_conversion;
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_3) {
+                parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_5;
+            } else if (parsedConversion.hasPrecision_2_ || parsedConversion.argumentSizeKind_4_ != Enum_02001bdc_B_0) {
+                parsedConversion.conversionLetter_5_ = bad_conversion;
             }
             break;
 
         case 's':
-            if (var0.unknown_4_ == Enum_02001bdc_B_3) {
-                var0.unknown_4_ = Enum_02001bdc_B_5;
-            } else if (var0.unknown_4_ != Enum_02001bdc_B_0) {
-                var0.conversionLetter_5_ = bad_conversion;
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_3) {
+                parsedConversion.argumentSizeKind_4_ = Enum_02001bdc_B_5;
+            } else if (parsedConversion.argumentSizeKind_4_ != Enum_02001bdc_B_0) {
+                parsedConversion.conversionLetter_5_ = bad_conversion;
             }
             break;
 
         case 'n':
-            if (var0.unknown_4_ == Enum_02001bdc_B_9) {
-                var0.conversionLetter_5_ = bad_conversion;
+            if (parsedConversion.argumentSizeKind_4_ == Enum_02001bdc_B_9) {
+                parsedConversion.conversionLetter_5_ = bad_conversion;
             }
             break;
 
         default:
-            var0.conversionLetter_5_ = bad_conversion;
+            parsedConversion.conversionLetter_5_ = bad_conversion;
             break;
     }
 
-    *arg2 = var0;
+    *conversion = parsedConversion;
 
-    return ((const char*)var1 + 1);
+    return ((const char*)formatCursor + 1);
 }

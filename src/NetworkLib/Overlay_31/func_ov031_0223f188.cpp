@@ -2,8 +2,8 @@
 
 extern int data_ov031_02290dc4;
 extern int data_ov031_02290dbc;
-extern "C" void* func_ov031_0223fa0c(void);
-extern "C" void func_ov031_0223fa20(void);
+extern "C" void* LockAuthenticationRequest_ov031_0223fa0c(void);
+extern "C" void UnlockAuthenticationRequest_ov031_0223fa20(void);
 struct Struct_ov031_0223edb4;
 extern "C" void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
 extern "C" int func_ov031_02240ee8(struct Struct_ov031_0223edb4* arg0);
@@ -12,11 +12,11 @@ struct Struct_ov031_0223f188 { int requestId_0_; };
 
 // USA: StartDownloadRequest_ov031_0223f188
 extern "C" ARM int StartDownloadRequest_ov031_0223f188(Struct_ov031_0223f188* context, struct Struct_ov031_0223edb4* request) {
-    func_ov031_0223fa0c();
+    LockAuthenticationRequest_ov031_0223fa0c();
     int requestId = func_ov031_02240ee8(request);
     context->requestId_0_ = requestId;
     data_ov031_02290dc4 = requestId;
-    func_ov031_0223fa20();
+    UnlockAuthenticationRequest_ov031_0223fa20();
     if (context->requestId_0_ >= 0) {
         return 1;
     }

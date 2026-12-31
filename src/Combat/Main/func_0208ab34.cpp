@@ -30,7 +30,7 @@ extern "C" int GetWirelessLockStatus_020e34bc(WirelessLockTable_0208ab34*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void QueueWirelessLockRequest_020e3368(unsigned char*, unsigned char);
 extern "C" void func_020e3468(WirelessLock_0208ab34_2*, int);
-extern "C" void func_0208ad1c(void*);
+extern "C" void StartWalkingDamageFlash_0208ad1c(void*);
 extern "C" void ReleaseWirelessLock_020e3428(void*, int);
 extern unsigned char data_020e8cc6[];
 extern unsigned char gShortWalkingEffectRunBonuses_020e8cc5[];
@@ -73,6 +73,6 @@ extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
             }
         }
     }
-    if (var2) func_0208ad1c(arg0);
+    if (var2) StartWalkingDamageFlash_0208ad1c(arg0);
     if (var3) ReleaseWirelessLock_020e3428(var4, 1);
 }

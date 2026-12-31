@@ -15,7 +15,7 @@ struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 
 extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
-extern "C" int func_020233b8(void* arg0, int arg1);
+extern "C" int UploadTreasureMapNamePlate_020233b8(void* subScreenDisplay, int isWaitingForVBlank);
 
 struct Struct_020275e4 {
     char unknown_0_[0x9c1];
@@ -65,7 +65,7 @@ extern "C" ARM void ScrollMapNamePlate_020275e4(struct Struct_020275e4* subScree
         if (subScreenDisplay->mode_9c1_ == 0) {
             UploadMapNamePlate_02023330(subScreenDisplay, 0);
         } else {
-            func_020233b8(subScreenDisplay, 0);
+            UploadTreasureMapNamePlate_020233b8(subScreenDisplay, 0);
         }
         if (subScreenDisplay->mapNameScrollOffset_be8_ == 0) {
             subScreenDisplay->mapNameScrollState_bec_ = 2;

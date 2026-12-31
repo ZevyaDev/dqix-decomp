@@ -11,7 +11,7 @@ struct Struct_0209cf44 {
 
 extern "C" void* GetQuestBattleScript_0209dccc();
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
-extern "C" void func_0209ebe4(void*, int, int);
+extern "C" void FilterDefeatRecordsByAttackerStatus_0209ebe4(void*, int, int);
 
 // USA: func_0209d010
 extern "C" ARM int func_0209d010(void* arg0) {
@@ -20,6 +20,6 @@ extern "C" ARM int func_0209d010(void* arg0) {
     Struct_0209cf44* var1 = (Struct_0209cf44*)arg0;
     int var2 = GetScriptValueAsInt_ov017_021d60f4(&var1[0]);
     int var3 = GetScriptValueAsInt_ov017_021d60f4(&var1[1]);
-    func_0209ebe4(var0, var2, var3);
+    FilterDefeatRecordsByAttackerStatus_0209ebe4(var0, var2, var3);
     return 1;
 }

@@ -6,9 +6,9 @@ extern "C" int UpdateServiceHostRequest_ov031_02212598();
 extern "C" int func_ov031_022119b0(int*);
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
-extern "C" void* func_ov031_02212790(void*, int);
+extern "C" void* AllocateDownloadMemory_ov031_02212790(void*, int);
 extern "C" void* FreeDownloadMemory_ov031_022127a8(void*);
-extern "C" void func_ov031_022127c0(int, int, int);
+extern "C" void ReportDownloadResult_ov031_022127c0(int, int, int);
 extern "C" int EncodeBase64_ov031_0221aae4(int, int, char*, int);
 typedef void* (*Type_ov031_022128fc)(unsigned int, unsigned int);
 typedef void (*Type_ov031_022128fc_2)(void*);
@@ -39,22 +39,22 @@ extern "C" ARM void func_ov031_022128fc() {
             Struct_ov031_022128fc* var3 = gDownloadClientWork_ov031_0224e5c0;
             unsigned int var4 = strlen(var3->unknown_50_);
             if (var4 + strlen(gDownloadURLWithoutHost_ov031_02249a8c) > 255) {
-                func_ov031_022127c0(0, 8, -1);
+                ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }
             FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->unknown_50_);
             var3 = gDownloadClientWork_ov031_0224e5c0;
             int var5 = strlen(var3->unknown_91_);
             if (EncodeBase64_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {
-                func_ov031_022127c0(0, 8, -1);
+                ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }
-            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)FreeDownloadMemory_ov031_022127a8, var0, var1, gDownloadClientWork_ov031_0224e5c0->unknown_8_, gDownloadClientWork_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
-                func_ov031_022127c0(0, 8, -1);
+            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)AllocateDownloadMemory_ov031_02212790, (Type_ov031_022128fc_2)FreeDownloadMemory_ov031_022127a8, var0, var1, gDownloadClientWork_ov031_0224e5c0->unknown_8_, gDownloadClientWork_ov031_0224e5c0->unknown_28_, (void*)ReportDownloadResult_ov031_022127c0)) {
+                ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }
             gDownloadClientWork_ov031_0224e5c0->unknown_48_ = 1;
-            func_ov031_022127c0(0, 0, -1);
+            ReportDownloadResult_ov031_022127c0(0, 0, -1);
             return;
         }
         if (var2 == 4) {
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_022128fc() {
             gDownloadClientWork_ov031_0224e5c0->unknown_0_(0, 3, -1);
             return;
         }
-        if (var2 == 5) func_ov031_022127c0(0, 6, -1);
+        if (var2 == 5) ReportDownloadResult_ov031_022127c0(0, 6, -1);
         SleepCurrentContext(100);
     }
 }

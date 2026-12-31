@@ -17,12 +17,12 @@ typedef __typeof__((char*)0 - (char*)0) Type_02003418_2;
 #define FORMAT_FOURBYTE_ALIGN02003418(n) (((unsigned long)(n) + 3U) & ~3U)
 #define FORMAT_ARGUMENT02003418(ap, type) (*(type*)((ap += FORMAT_FOURBYTE_ALIGN02003418(sizeof(type))) - FORMAT_FOURBYTE_ALIGN02003418(sizeof(type))))
 typedef int (*Type_02003418_3)(void*, const char*, unsigned int);
-extern "C" const char* func_02001bdc(const char*, Type_02003418*, Struct_02003418*);
+extern "C" const char* ParseFormatConversion_02001bdc(const char*, Type_02003418*, Struct_02003418*);
 extern "C" char* FormatInteger_0200216c(int, char*, Struct_02003418);
-extern "C" char* func_020023b8(long long, char*, Struct_02003418);
+extern "C" char* Format64BitInteger_020023b8(long long, char*, Struct_02003418);
 extern "C" char* FormatDoubleInDecimal_02002cb4(double, char*, Struct_02003418);
-extern "C" char* func_020026b4(double, char*, Struct_02003418);
-extern "C" int func_020019c8(char*, const unsigned short*, unsigned int);
+extern "C" char* FormatDoubleInHexadecimal_020026b4(double, char*, Struct_02003418);
+extern "C" int ConvertWideString_020019c8(char*, const unsigned short*, unsigned int);
 extern const unsigned short gEmptyWideString_020eef28[];
 extern const char gEmptyString_020eef2c[];
 
@@ -51,7 +51,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
         unsigned int var12 = var5 - arg2;
         var10 += var12;
         if (var12 && !arg0(arg1, arg2, var12)) return -1;
-        arg2 = func_02001bdc(var5, &arg3, &var2);
+        arg2 = ParseFormatConversion_02001bdc(var5, &arg3, &var2);
         switch (var2.conversionLetter_5_) {
         case 'd': case 'i':
             if (var2.unknown_4_ == 3) var8 = FORMAT_ARGUMENT02003418(arg3, long);
@@ -65,7 +65,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             if (var2.unknown_4_ == 2) var8 = (short)var8;
             if (var2.unknown_4_ == 1) var8 = (signed char)var8;
             if (var2.unknown_4_ == 4 || var2.unknown_4_ == 6) {
-                var6 = func_020023b8(var4, var3 + sizeof(var3), var2);
+                var6 = Format64BitInteger_020023b8(var4, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             } else {
                 var6 = FormatInteger_0200216c(var8, var3 + sizeof(var3), var2);
@@ -85,7 +85,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             if (var2.unknown_4_ == 2) var8 = (unsigned short)var8;
             if (var2.unknown_4_ == 1) var8 = (unsigned char)var8;
             if (var2.unknown_4_ == 4 || var2.unknown_4_ == 6) {
-                var6 = func_020023b8(var4, var3 + sizeof(var3), var2);
+                var6 = Format64BitInteger_020023b8(var4, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             } else {
                 var6 = FormatInteger_0200216c(var8, var3 + sizeof(var3), var2);
@@ -112,7 +112,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             } else {
                 var14 = FORMAT_ARGUMENT02003418(arg3, double);
             }
-            var6 = func_020026b4(var14, var3 + sizeof(var3), var2);
+            var6 = FormatDoubleInHexadecimal_020026b4(var14, var3 + sizeof(var3), var2);
             if (var6 == 0) goto invalid;
             var9 = var3 + sizeof(var3) - 1 - var6;
             break;
@@ -121,7 +121,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             if (var2.unknown_4_ == 5) {
                 const unsigned short* var15 = FORMAT_ARGUMENT02003418(arg3, const unsigned short*);
                 if (var15 == 0) var15 = gEmptyWideString_020eef28;
-                if (func_020019c8(var3, var15, sizeof(var3)) < 0) goto invalid;
+                if (ConvertWideString_020019c8(var3, var15, sizeof(var3)) < 0) goto invalid;
                 var6 = var3;
             } else var6 = FORMAT_ARGUMENT02003418(arg3, char*);
             if (var6 == 0) var6 = gEmptyString_020eef2c;

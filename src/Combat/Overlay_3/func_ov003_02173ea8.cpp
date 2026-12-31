@@ -9,8 +9,8 @@ enum { Enum_ov003_02173ea8_238 = 0xee };
 
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void DrawWirelessIconAndNotice_02093f68(char* noticeQueue);
-extern "C" void func_ov003_02173b4c(void* arg0);
-extern "C" void func_ov003_02173bd8(void* arg0);
+extern "C" void DrawCanvassingFinishButton_ov003_02173b4c(void* canvassingScreen);
+extern "C" void DrawCanvassedCount_ov003_02173bd8(void* canvassingScreen);
 
 // USA: func_ov003_02173ea8
 extern "C" ARM void func_ov003_02173ea8(unsigned char* arg0) {
@@ -22,6 +22,6 @@ extern "C" ARM void func_ov003_02173ea8(unsigned char* arg0) {
 		if (arg0[Enum_ov003_02173ea8_238] < 2) return;
 	}
 	if (var0 == 6) return;
-	func_ov003_02173b4c(arg0);
-	func_ov003_02173bd8(arg0);
+	DrawCanvassingFinishButton_ov003_02173b4c(arg0);
+	DrawCanvassedCount_ov003_02173bd8(arg0);
 }

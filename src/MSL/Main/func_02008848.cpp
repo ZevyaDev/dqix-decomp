@@ -18,55 +18,55 @@ static const double gArctanBreakpointAngleHighParts_020e6ce4[] = {
 
 extern const double gArctanPolynomialCoefficients_020e6d04[];
 
-// USA: func_02008848
-extern "C" ARM double func_02008848(double arg0) {
-    double var0, var1, var2, var3;
-    int var4, var5, var6;
+// USA: ComputeArctan_02008848
+extern "C" ARM double ComputeArctan_02008848(double value) {
+    double fourthPower, evenTermSum, oddTermSum, var3;
+    int absoluteHighWord, highWord, breakpointIndex;
 
-    var5 = ((int*)&arg0)[1];
-    var4 = var5 & 0x7fffffff;
-    if (var4 >= 0x44100000) {
-        if (var4 > 0x7ff00000 || (var4 == 0x7ff00000 && (((int*)&arg0)[0] != 0)))
-            return arg0 + arg0;
-        if (var5 > 0)
+    highWord = ((int*)&value)[1];
+    absoluteHighWord = highWord & 0x7fffffff;
+    if (absoluteHighWord >= 0x44100000) {
+        if (absoluteHighWord > 0x7ff00000 || (absoluteHighWord == 0x7ff00000 && (((int*)&value)[0] != 0)))
+            return value + value;
+        if (highWord > 0)
             return gArctanBreakpointAngleHighParts_020e6ce4[3] + gArctanBreakpointAngleLowParts_020e6cc4[3];
         else
             return -gArctanBreakpointAngleHighParts_020e6ce4[3] - gArctanBreakpointAngleLowParts_020e6cc4[3];
     }
-    if (var4 < 0x3fdc0000) {
-        if (var4 < 0x3e200000) {
-            if (1.0e300 + arg0 > 1.0)
-                return arg0;
+    if (absoluteHighWord < 0x3fdc0000) {
+        if (absoluteHighWord < 0x3e200000) {
+            if (1.0e300 + value > 1.0)
+                return value;
         }
-        var6 = -1;
+        breakpointIndex = -1;
     } else {
-        arg0 = GetAbsoluteValue_02008f3c(arg0);
-        if (var4 < 0x3ff30000) {
-            if (var4 < 0x3fe60000) {
-                var6 = 0;
-                arg0 = (2.0 * arg0 - 1.0) / (2.0 + arg0);
+        value = GetAbsoluteValue_02008f3c(value);
+        if (absoluteHighWord < 0x3ff30000) {
+            if (absoluteHighWord < 0x3fe60000) {
+                breakpointIndex = 0;
+                value = (2.0 * value - 1.0) / (2.0 + value);
             } else {
-                var6 = 1;
-                arg0 = (arg0 - 1.0) / (arg0 + 1.0);
+                breakpointIndex = 1;
+                value = (value - 1.0) / (value + 1.0);
             }
         } else {
-            if (var4 < 0x40038000) {
-                var6 = 2;
-                arg0 = (arg0 - 1.5) / (1.0 + 1.5 * arg0);
+            if (absoluteHighWord < 0x40038000) {
+                breakpointIndex = 2;
+                value = (value - 1.5) / (1.0 + 1.5 * value);
             } else {
-                var6 = 3;
-                arg0 = -1.0 / arg0;
+                breakpointIndex = 3;
+                value = -1.0 / value;
             }
         }
     }
-    var3 = arg0 * arg0;
-    var0 = var3 * var3;
-    var1 = var3 * (gArctanPolynomialCoefficients_020e6d04[0] + var0 * (gArctanPolynomialCoefficients_020e6d04[2] + var0 * (gArctanPolynomialCoefficients_020e6d04[4] + var0 * (gArctanPolynomialCoefficients_020e6d04[6] + var0 * (gArctanPolynomialCoefficients_020e6d04[8] + var0 * gArctanPolynomialCoefficients_020e6d04[10])))));
-    var2 = var0 * (gArctanPolynomialCoefficients_020e6d04[1] + var0 * (gArctanPolynomialCoefficients_020e6d04[3] + var0 * (gArctanPolynomialCoefficients_020e6d04[5] + var0 * (gArctanPolynomialCoefficients_020e6d04[7] + var0 * gArctanPolynomialCoefficients_020e6d04[9]))));
-    if (var6 < 0)
-        return arg0 - arg0 * (var1 + var2);
+    var3 = value * value;
+    fourthPower = var3 * var3;
+    evenTermSum = var3 * (gArctanPolynomialCoefficients_020e6d04[0] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[2] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[4] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[6] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[8] + fourthPower * gArctanPolynomialCoefficients_020e6d04[10])))));
+    oddTermSum = fourthPower * (gArctanPolynomialCoefficients_020e6d04[1] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[3] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[5] + fourthPower * (gArctanPolynomialCoefficients_020e6d04[7] + fourthPower * gArctanPolynomialCoefficients_020e6d04[9]))));
+    if (breakpointIndex < 0)
+        return value - value * (evenTermSum + oddTermSum);
     else {
-        var3 = gArctanBreakpointAngleHighParts_020e6ce4[var6] - ((arg0 * (var1 + var2) - gArctanBreakpointAngleLowParts_020e6cc4[var6]) - arg0);
-        return (var5 < 0) ? -var3 : var3;
+        var3 = gArctanBreakpointAngleHighParts_020e6ce4[breakpointIndex] - ((value * (evenTermSum + oddTermSum) - gArctanBreakpointAngleLowParts_020e6cc4[breakpointIndex]) - value);
+        return (highWord < 0) ? -var3 : var3;
     }
 }

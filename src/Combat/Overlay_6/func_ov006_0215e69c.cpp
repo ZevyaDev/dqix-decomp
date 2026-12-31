@@ -93,7 +93,7 @@ struct Struct_ov006_0215e69c_3 {
     int inline_ov006_0215e69c() { return (flags_394_ & 0x40) != 0; }
 };
 
-extern "C" int func_ov006_02153f24(void* arg0, int arg1);
+extern "C" int CalculateAlchemyRecipeChance_ov006_02153f24(void* recipeBook, int recipeId);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215e69c_3* menu, int isAlchemiracle);
@@ -130,7 +130,7 @@ struct MenuLayout_02080f8c;
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void* menuLayout, int textId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
-extern "C" void func_ov006_021571fc(char*);
+extern "C" void PlayKrakPotAlchemiracleEffect_ov006_021571fc(char*);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
@@ -159,7 +159,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
             SetMenuLayoutWindowPalette_02080c68(menu->pMenuLayout_14_, 9, 0);
             menu->flags_394_ &= ~0x40;
             if (menu->pRecipe_34_->alchemiracleRecipeId_14_ >= 0) {
-                menu->recipeChance_382_ = func_ov006_02153f24(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_);
+                menu->recipeChance_382_ = CalculateAlchemyRecipeChance_ov006_02153f24(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_);
                 menu->messageId_37e_ = 0xd;
                 menu->messageStep_392_ = 0;
                 menu->flags_394_ |= 0x20;
@@ -339,7 +339,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
         jingleIndex = 0x3e;
         if (menu->inline_ov006_0215e69c()) {
             jingleIndex = 0x3f;
-            func_ov006_021571fc((char*)menu->pKrakPotMainScreen_10_);
+            PlayKrakPotAlchemiracleEffect_ov006_021571fc((char*)menu->pKrakPotMainScreen_10_);
         }
         QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, jingleIndex);
         HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);

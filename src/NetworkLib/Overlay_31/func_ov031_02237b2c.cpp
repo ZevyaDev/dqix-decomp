@@ -2,7 +2,7 @@
 #include <Resource/UiArrayEntry.h>
 #include <NitroSDK/ColorEffects.h>
 
-struct Struct_ov031_022492e2 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_ov031_022492e2 { unsigned short left_0_; unsigned short top_2_; unsigned short right_4_; unsigned short bottom_6_; };
 struct OAMAllocation_ov031_02222ce4;
 struct Dialog_ov031_02237b2c {
     OAMAllocation_ov031_02222ce4* pBackgroundSprite_0_;
@@ -41,7 +41,7 @@ extern "C" int GetLanguageTextDrawFlags_ov031_022236d0();
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, void*);
 extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(void*, int, int, void*, int);
 extern "C" void func_ov031_0223cd30(int, int, int, int);
-extern "C" void func_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
+extern "C" void SetWindowRect_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
 extern "C" void func_ov031_022381c8(int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void func_ov031_02237ecc(void*);
@@ -85,7 +85,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     func_ov031_0223cd30(0, 0, 31, 0);
     func_ov031_0223cd30(0, 1, 31, windowEffectFlags[gDialog_ov031_02290d10->layout_1c_]);
     func_ov031_0223cd30(0, 3, 31, 1);
-    func_ov031_0223cc18(0, 1, &gDialogWindowRect_ov031_022492e2);
+    SetWindowRect_ov031_0223cc18(0, 1, &gDialogWindowRect_ov031_022492e2);
     func_ov031_022381c8(192);
     REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x6000;
     if (isDimmed) gDialog_ov031_02290d10->pTask_14_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02237ecc, 0, 120);

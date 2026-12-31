@@ -55,7 +55,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
-extern "C" int func_ov003_02160b50(void *);
+extern "C" int GetMultiplayerRole_ov003_02160b50(void *);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
     if (step == 0) {
         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
         int roleWindowId    = -1;
-        pattyMenu->multiplayerRole_49e_ = func_ov003_02160b50(pattyMenu);
+        pattyMenu->multiplayerRole_49e_ = GetMultiplayerRole_ov003_02160b50(pattyMenu);
         switch (pattyMenu->multiplayerRole_49e_) {
             case 0: pattyMenu->activeWindowId_488_ = 0x19; break;
             case 1:

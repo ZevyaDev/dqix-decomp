@@ -92,7 +92,7 @@ extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
 extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
-extern "C" void func_020117cc(char*, DetailedTreasureMapData*);
+extern "C" void UpdateFollowedTreasureMap_020117cc(char*, DetailedTreasureMapData*);
 extern "C" void func_ov023_021ed988(char*, int);
 extern "C" Struct_ov023_021ef524_2* FindActionData_02079e2c(char*, int);
 extern "C" {
@@ -225,7 +225,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
             var2->unknown_868_ = 1;
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             var4->UpdateFollowingCompletion(true, 0);
-            func_020117cc((char*)var0, var4);
+            UpdateFollowedTreasureMap_020117cc((char*)var0, var4);
             StoreFollowedTreasureMap_02011744(var0);
             if (var4->legacy_.GetLearnedMove(var4->legacy_.level_, -1)) var1->state_0_ = 9;
             else var1->state_0_ = 11;
@@ -233,7 +233,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
     } else if (var1->state_0_ == 8) {
         func_ov023_021ed988((char*)arg0, 1500);
         var4->UpdateFollowingCompletion(false, arg0->unknown_5abc_);
-        func_020117cc((char*)var0, var4);
+        UpdateFollowedTreasureMap_020117cc((char*)var0, var4);
         StoreFollowedTreasureMap_02011744(var0);
         var1->state_0_ = 10;
     } else if (var1->state_0_ == 9) {

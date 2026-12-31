@@ -14,7 +14,7 @@ extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void* accountRecord);
 extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
 extern "C" int PrepareWifiSettingsAndCredentials_ov031_02212cbc(void* workBuffer);
-extern "C" int func_ov031_02211608(void* arg0);
+extern "C" int IsAccountRecordUserIdUnsetOrMatching_ov031_02211608(void* accountRecord);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
@@ -64,7 +64,7 @@ extern "C" ARM int CheckAdventureLogUploadConditions_ov004_0216f634(void* menu) 
         memcpy(accountRecord, &((Struct_ov004_0216f634*)((char*)gameState + 0x6380))->accountRecord_4_, 0x40);
 #endif
         gAdventureLogUpload_ov004_02171048.pScreen_4_->hasUserInfo_32_ = VerifyWifiAccountRecord_ov031_0221156c(accountRecord) != 0;
-        gAdventureLogUpload_ov004_02171048.pScreen_4_->isUserInfoMatching_33_ = func_ov031_02211608(accountRecord) != 0;
+        gAdventureLogUpload_ov004_02171048.pScreen_4_->isUserInfoMatching_33_ = IsAccountRecordUserIdUnsetOrMatching_ov031_02211608(accountRecord) != 0;
         LoadOverlay_020a1940(OVERLAY_ID(32));
         InitMusicManager_0209c174((MusicManager_02000c9c_16*)&gMusicManager_02109bf4);
         OpenMusicArchive_0209c290(&gMusicManager_02109bf4);

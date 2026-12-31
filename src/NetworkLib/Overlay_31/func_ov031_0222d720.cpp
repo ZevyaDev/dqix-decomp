@@ -27,7 +27,7 @@ extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
 extern "C" int OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" int CreateSpriteOAMEntry_ov031_0223be44(int, int);
-extern "C" void func_ov031_0222e048(void);
+extern "C" void PlaceAddressEntryCursor_ov031_0222e048(void);
 extern "C" void DrawAddressDigits_ov031_0222df84(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222d950(void);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_0222d720(void) {
     gAddressEntryPage_ov031_02290c98->pTextLayer_0_ = OpenScreenTextLayer_ov031_0223c560(0, 0);
     gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_ = (Struct_ov031_0222d720*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x3f);
     gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_->unknown_5_2_ = 3;
-    func_ov031_0222e048();
+    PlaceAddressEntryCursor_ov031_0222e048();
     DrawAddressDigits_ov031_0222df84();
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222d950);
 }

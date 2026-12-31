@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void func_ov002_0215db8c(void* arg0, void* arg1, int arg2);
+extern "C" void BuildOrganiseItemsMemberListWindowText_ov002_0215db8c(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void GetMenuWindowRect_ov002_02157030(void* menu, int windowId, short* x, short* y, short* width, short* height);
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov002_0215dae0(unsigned char* arg0) {
 
     memset(*(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
 
-    func_ov002_0215db8c(arg0, *(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0);
+    BuildOrganiseItemsMemberListWindowText_ov002_0215db8c(arg0, *(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0);
 
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0 + 0xe20, *(int*)(arg0 + 0x1000 + 0xa98), 0, 1, 0, 1, 0);

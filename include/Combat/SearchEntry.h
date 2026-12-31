@@ -30,4 +30,4 @@ struct Struct_0202b2f0_2 {
 };
 
 extern "C" Struct_0202b2f0_2* GetLocalWirelessPlayerRecord_0202c178(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_0202c478(LocalWireless_0202b2f0* arg0);
+extern "C" void ExpireFoundHosts_0202c478(LocalWireless_0202b2f0* wireless);

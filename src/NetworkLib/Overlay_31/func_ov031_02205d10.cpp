@@ -29,7 +29,7 @@ struct Struct_ov031_02205d10_3 {
 extern "C" const void* GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
 extern "C" int func_ov031_02205b48(Struct_ov031_02205d10_2*, void*, unsigned int, unsigned short*, unsigned int*);
-extern "C" void func_ov031_02205ebc(Struct_ov031_02205d10_2*);
+extern "C" void ConsumeReadSocketBytes_ov031_02205ebc(Struct_ov031_02205d10_2*);
 
 // USA: func_ov031_02205d10
 extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
@@ -65,6 +65,6 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     if (var8) var10 = func_ov031_02205b48(var0, var4, var3, var5, var6);
     else var10 = 0;
     if (var10 <= 0) return var10;
-    if (var1->unknown_f8_ >= var1->consumeThreshold_fc_) func_ov031_02205ebc(var0);
+    if (var1->unknown_f8_ >= var1->consumeThreshold_fc_) ConsumeReadSocketBytes_ov031_02205ebc(var0);
     return var10;
 }

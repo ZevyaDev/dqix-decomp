@@ -118,7 +118,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int func_ov003_02155ffc(void* arg0, int arg1);
 extern "C" int IsAbbeyMemberCursed_ov003_02155f88(void* abbey, int memberIndex);
 extern "C" void ResetAbbeyEffect_ov003_0215873c(void* abbey);
-extern "C" void func_ov003_02158a50(unsigned char*);
+extern "C" void StartAbbeyEffect_ov003_02158a50(unsigned char*);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
@@ -326,7 +326,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         }
     } else if (step == 9) {
         ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
-        func_ov003_02158a50((unsigned char*)abbey);
+        StartAbbeyEffect_ov003_02158a50((unsigned char*)abbey);
         QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x34);
         abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 0xa) {

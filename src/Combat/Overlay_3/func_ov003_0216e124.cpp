@@ -7,56 +7,56 @@ extern "C" int FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 
 struct Struct_ov003_0217f5c0 { unsigned int unknown_0_[16]; };
 extern struct Struct_ov003_0217f5c0 gGuestMenuStateHandlers_ov003_0217f5c0;
-struct Struct_020e6d5c_17 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_020e6d5c_17 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_17 gNullMemberFunctionPointer_020e6d5c;
-struct Struct_ov003_0216e124 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_ov003_0216e124 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 
 struct Struct_ov003_0216e124_2 {
     char unknown_0_[1];
-    signed char unknown_1_;
+    signed char state_1_;
     char unknown_2_[0xc - 2];
-    short unknown_c_;
-    short unknown_e_;
+    short touchedGroupId_c_;
+    short pressedGroupId_e_;
     char unknown_10_[0x3c - 0x10];
-    void* unknown_3c_;
+    void* pWindowManager_3c_;
     char unknown_40_[0xd4 - 0x40];
-    void* unknown_d4_;
+    void* pLayout_d4_;
 };
 
-// USA: func_ov003_0216e124
-extern "C" ARM int func_ov003_0216e124(struct Struct_ov003_0216e124_2* arg0) {
-    unsigned int var0 = GameState::GetInstance()->GetTickCount();
-    if (arg0->unknown_3c_ != 0) {
-        UpdateTextWindowManager_0205d0e0(arg0->unknown_3c_, var0);
+// USA: UpdateGuestList_ov003_0216e124
+extern "C" ARM int UpdateGuestList_ov003_0216e124(struct Struct_ov003_0216e124_2* guestList) {
+    unsigned int ticks = GameState::GetInstance()->GetTickCount();
+    if (guestList->pWindowManager_3c_ != 0) {
+        UpdateTextWindowManager_0205d0e0(guestList->pWindowManager_3c_, ticks);
     }
-    if (arg0->unknown_d4_ != 0) {
-        arg0->unknown_c_ = (short)FindTouchHeldLayoutGroup_ov023_021e2868(arg0->unknown_d4_);
+    if (guestList->pLayout_d4_ != 0) {
+        guestList->touchedGroupId_c_ = (short)FindTouchHeldLayoutGroup_ov023_021e2868(guestList->pLayout_d4_);
         if (g_touchInput.pressed_ != 0) {
-            arg0->unknown_e_ = arg0->unknown_c_;
+            guestList->pressedGroupId_e_ = guestList->touchedGroupId_c_;
         } else {
-            arg0->unknown_e_ = 0;
+            guestList->pressedGroupId_e_ = 0;
         }
     }
 
-    struct Struct_ov003_0217f5c0 var1;
-    var1 = gGuestMenuStateHandlers_ov003_0217f5c0;
-    struct Struct_020e6d5c_17* var2 = &gNullMemberFunctionPointer_020e6d5c;
-    unsigned int var3 = var2->unknown_4_;
-    unsigned int var4 = var2->unknown_0_;
-    ((struct Struct_ov003_0216e124*)&var1)[7].unknown_4_ = var3;
-    ((struct Struct_ov003_0216e124*)&var1)[7].unknown_0_ = var4;
+    struct Struct_ov003_0217f5c0 stateHandlers;
+    stateHandlers = gGuestMenuStateHandlers_ov003_0217f5c0;
+    struct Struct_020e6d5c_17* nullHandler = &gNullMemberFunctionPointer_020e6d5c;
+    unsigned int nullThisAdjustment = nullHandler->thisAdjustment_4_;
+    unsigned int nullHandlerAddress = nullHandler->handlerAddress_0_;
+    ((struct Struct_ov003_0216e124*)&stateHandlers)[7].thisAdjustment_4_ = nullThisAdjustment;
+    ((struct Struct_ov003_0216e124*)&stateHandlers)[7].handlerAddress_0_ = nullHandlerAddress;
 
-    signed char var5 = arg0->unknown_1_;
-    struct Struct_ov003_0216e124* var6 = (struct Struct_ov003_0216e124*)&var1;
-    if (var6[var5].unknown_0_ == 0) return 0;
-    struct Struct_ov003_0216e124* var7 = &var6[var5];
-    void* var8 = (char*)arg0 + ((int)var7->unknown_4_ >> 1);
-    void (*var9)(void*);
-    if (var7->unknown_4_ & 1) {
-        var9 = (void(*)(void*))(*(void**)((char*)*(void**)var8 + var7->unknown_0_));
+    signed char state = guestList->state_1_;
+    struct Struct_ov003_0216e124* stateMethods = (struct Struct_ov003_0216e124*)&stateHandlers;
+    if (stateMethods[state].handlerAddress_0_ == 0) return 0;
+    struct Struct_ov003_0216e124* stateMethod = &stateMethods[state];
+    void* adjustedThis = (char*)guestList + ((int)stateMethod->thisAdjustment_4_ >> 1);
+    void (*handlerFunction)(void*);
+    if (stateMethod->thisAdjustment_4_ & 1) {
+        handlerFunction = (void(*)(void*))(*(void**)((char*)*(void**)adjustedThis + stateMethod->handlerAddress_0_));
     } else {
-        var9 = (void(*)(void*))var7->unknown_0_;
+        handlerFunction = (void(*)(void*))stateMethod->handlerAddress_0_;
     }
-    var9(var8);
+    handlerFunction(adjustedThis);
     return 1;
 }

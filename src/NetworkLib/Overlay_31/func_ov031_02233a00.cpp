@@ -14,7 +14,7 @@ extern "C" int ShowStepIndicator_ov031_02223518(void* step);
 extern "C" void ShowConnectionSetupTitle_ov031_022239f4(void);
 extern "C" void ShowMainScreenMessage_ov031_022235a0(void* messageIndex);
 extern "C" void ShowWaitIndicator_ov031_02222b0c(int);
-extern "C" void func_ov031_02233b34(void);
+extern "C" void StartTestPageConnection_ov031_02233b34(void);
 extern "C" void func_ov031_02223a64(int);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
@@ -35,7 +35,7 @@ skipInit:
 skipCall:
 	ShowMainScreenMessage_ov031_022235a0((void*)0x2c);
 	ShowWaitIndicator_ov031_02222b0c(0);
-	func_ov031_02233b34();
+	StartTestPageConnection_ov031_02233b34();
 	func_ov031_02223a64(0);
 	PlayWifiSetupSoundEffect_ov031_02236878(0xc);
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233bd4);

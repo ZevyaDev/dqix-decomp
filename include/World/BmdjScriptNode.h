@@ -78,7 +78,7 @@ extern "C" BMDJStruct_02013454* GetBMDJStructByIndex_020196fc(Zone3D* zone, int 
 extern "C" void func_02013490(GrottoTile_02013490* arg0);
 extern "C" void func_02013454(BMDJStruct_02013454* arg0);
 extern "C" void func_0201f01c(Struct_02018b34* arg0);
-extern "C" void func_0201aedc(Zone3D* arg0);
+extern "C" void DrawGrottoStairs_0201aedc(Zone3D* zone);
 extern "C" TileFeaturePlacementData* func_0201e434(Struct_020134e0* arg0, const char* arg1);
 extern "C" TileFeaturePlacementData* func_02019f24(TileFeaturePlacementData* arg0, const TileFeaturePlacementData* arg1);
 extern "C" int BuildGrottoTileMap_02019728(Zone3D* zone, int floor, Struct_020134e0* zoneFeaturesOverride, TileFeaturePlacementData* featurePlacements, FloorMap* floorMapOverride);

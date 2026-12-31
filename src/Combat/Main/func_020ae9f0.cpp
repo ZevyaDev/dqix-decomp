@@ -14,12 +14,12 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void SetToggledBMDJEntryVisibility_020aea40(unsigned char groupIndex, unsigned char isHidden);
 extern unsigned short data_020e9138[];
 
-// USA: func_020ae9f0
-extern "C" ARM void func_020ae9f0(void) {
-    unsigned char* var0 = (unsigned char*)func_0205ec34();
-    int var1;
-    for (var1 = 0; var1 < 8; var1++) {
-        int var2 = func_0206dfb0((int)var0, var0 + 0x8c, data_020e9138[var1]);
-        SetToggledBMDJEntryVisibility_020aea40(var1, var2);
+// USA: ApplyEventFlagsToToggledBMDJEntries_020ae9f0
+extern "C" ARM void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void) {
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
+    int i;
+    for (i = 0; i < 8; i++) {
+        int flagBit = func_0206dfb0((int)flagManager, flagManager + 0x8c, data_020e9138[i]);
+        SetToggledBMDJEntryVisibility_020aea40(i, flagBit);
     }
 }

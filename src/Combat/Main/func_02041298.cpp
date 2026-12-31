@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "World/Object3D.h"
 
-extern "C" void func_020412f4(void* arg0);
+extern "C" void MoveNPCModelTowardTarget_020412f4(void* modelObject);
 extern "C" void func_02041378(void* arg0);
 
 struct Struct_02040c2c_4 {
@@ -17,7 +17,7 @@ struct Struct_02040c2c_4 {
 extern "C" ARM void UpdateNPCModelObject_02041298(struct Struct_02040c2c_4* modelObject, int deltaTime) {
     if (modelObject->isHidden_d4_0_) return;
     ((Object3D*)modelObject)->AdvanceEffects();
-    if (modelObject->flags_ac_ & 0x1) func_020412f4(modelObject);
+    if (modelObject->flags_ac_ & 0x1) MoveNPCModelTowardTarget_020412f4(modelObject);
     func_02041378(modelObject);
     if ((modelObject->flags_ac_ & 0x1) == 0) {
         modelObject->idleTime_c0_ = modelObject->idleTime_c0_ + deltaTime;

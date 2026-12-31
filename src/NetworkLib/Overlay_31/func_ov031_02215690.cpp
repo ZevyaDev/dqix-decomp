@@ -2,24 +2,24 @@
 
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM unsigned int ReadIPAddress_ov031_022155e8(unsigned char* ipAddress);
-extern "C" ARM int func_ov031_02207538(unsigned int* arg0, unsigned int* arg1);
+extern "C" ARM int SetDNSServersFromByteSwappedAddresses_ov031_02207538(unsigned int* primaryServerAddress, unsigned int* secondaryServerAddress);
 
-// USA: func_ov031_02215690
-extern "C" ARM void func_ov031_02215690(unsigned char* arg0) {
-    if (arg0[0xd0d] < 6) {
-        arg0 += GetConnectionIndexFromSSIDIndex_ov031_022135ac(arg0[0xd0d]) << 8;
+// USA: ApplySavedDNSServers_ov031_02215690
+extern "C" ARM void ApplySavedDNSServers_ov031_02215690(unsigned char* connectionData) {
+    if (connectionData[0xd0d] < 6) {
+        connectionData += GetConnectionIndexFromSSIDIndex_ov031_022135ac(connectionData[0xd0d]) << 8;
     } else {
         return;
     }
-    unsigned char var0 = arg0[0xc0];
-    int var1 = arg0[0xc8] + arg0[0xc9] + arg0[0xca] + arg0[0xcb];
-    if (var0 != 0) {
+    unsigned char firstLocalIPAddressByte = connectionData[0xc0];
+    int primaryDNSByteSum = connectionData[0xc8] + connectionData[0xc9] + connectionData[0xca] + connectionData[0xcb];
+    if (firstLocalIPAddressByte != 0) {
         return;
     }
-    if (var1 == 0) {
+    if (primaryDNSByteSum == 0) {
         return;
     }
-    unsigned int var2 = ReadIPAddress_ov031_022155e8(arg0 + 0xc8);
-    unsigned int var3 = ReadIPAddress_ov031_022155e8(arg0 + 0xcc);
-    func_ov031_02207538(&var2, &var3);
+    unsigned int primaryServerAddress = ReadIPAddress_ov031_022155e8(connectionData + 0xc8);
+    unsigned int secondaryServerAddress = ReadIPAddress_ov031_022155e8(connectionData + 0xcc);
+    SetDNSServersFromByteSwappedAddresses_ov031_02207538(&primaryServerAddress, &secondaryServerAddress);
 }

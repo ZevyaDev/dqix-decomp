@@ -1,4 +1,4 @@
-// USA: func_ov003_0216d818
+// USA: CloseInnReception_ov003_0216d818
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
@@ -10,7 +10,7 @@ extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* win
 
 extern "C" void DestroyInnReceptionGraphics_ov003_0216d77c(void* reception);
 
-extern "C" ARM void func_ov003_0216d818(char* arg0) {
+extern "C" ARM void CloseInnReception_ov003_0216d818(char* reception) {
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
     ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
@@ -19,6 +19,6 @@ extern "C" ARM void func_ov003_0216d818(char* arg0) {
 #else
     enum { Enum_ov003_0216d818_4800 = 0x12c0 };
 #endif
-    CloseTextWindows_0205d6a0(*(struct TextWindowManager_0205d6a0**)(arg0 + Enum_ov003_0216d818_4800), 0);
-    DestroyInnReceptionGraphics_ov003_0216d77c(arg0);
+    CloseTextWindows_0205d6a0(*(struct TextWindowManager_0205d6a0**)(reception + Enum_ov003_0216d818_4800), 0);
+    DestroyInnReceptionGraphics_ov003_0216d77c(reception);
 }

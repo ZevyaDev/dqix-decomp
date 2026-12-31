@@ -13,7 +13,7 @@ extern "C" ARM int func_02014a24(Zone3D *arg0, void *arg1) {
 
     for (int var3 = 0; var3 < var1; var3++) {
         Struct_02014a24 *var4 =
-            static_cast<Struct_02014a24 *>(func_0201f144(reinterpret_cast<unsigned char *>(&var0->unknown_4_), var3));
+            static_cast<Struct_02014a24 *>(GetBMDJResourceRecord_0201f144(reinterpret_cast<unsigned char *>(&var0->unknown_4_), var3));
         Struct_02012ff0 *var5 = var0->unknown_40_;
         func_02012ff0(var5 + var3);
         if (var4 != NULL) {

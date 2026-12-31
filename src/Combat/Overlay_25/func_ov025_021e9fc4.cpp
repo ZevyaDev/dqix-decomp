@@ -29,7 +29,7 @@ extern "C" void LoadListedActionMessages_ov000_0216fd80(Struct_ov000_0216fd80*, 
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char*, int, int);
-extern "C" void* func_ov000_0215fe2c(void*, int);
+extern "C" void* GetActionResultMessage_ov000_0215fe2c(void*, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" void SetBattleMessageQueueItemName_ov025_021ed324(void*, const char*);
 extern "C" void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc4*);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                     ActionResult_ov000_0215feb4* var8 = GetActorResult_ov000_0215feb4((char*)var5, var7, (unsigned char)var6);
                     if (var8 == 0) continue;
                     for (int var9 = 0; var9 < *((unsigned char*)var8 + 0x1f); var9++) {
-                        short* var10 = (short*)func_ov000_0215fe2c(var8, var9);
+                        short* var10 = (short*)GetActionResultMessage_ov000_0215fe2c(var8, var9);
                         if (var10 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var10);
                     }
                 }
@@ -120,7 +120,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                     ActionResult_ov000_0215feb4* var24 = (ActionResult_ov000_0215feb4*)GetTargetResult_ov000_0215fff4(var12, var23, (unsigned char)var22);
                     if (var24 == 0) continue;
                     for (int var25 = 0; var25 < *((unsigned char*)var24 + 0x1f); var25++) {
-                        short* var26 = (short*)func_ov000_0215fe2c(var24, var25);
+                        short* var26 = (short*)GetActionResultMessage_ov000_0215fe2c(var24, var25);
                         if (var26 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var26);
                     }
                 }

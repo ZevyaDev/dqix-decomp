@@ -4,13 +4,13 @@
 
 extern "C" void* AppendCameraViewCommand_ov001_02158dcc(void*);
 
-// USA: func_ov001_0215907c
-extern "C" ARM void* func_ov001_0215907c(void* arg0, Struct_ov001_02158efc arg1, Struct_ov001_02158efc arg2) {
-    void* var0 = AppendCameraViewCommand_ov001_02158dcc(arg0);
-    if (var0 != NULL) {
-        *(int*)var0 = 8;
-        memcpy((char*)var0 + 4, &arg1, 0xc);
-        return memcpy((char*)var0 + 0x10, &arg2, 0xc);
+// USA: QueueCameraMotionPointCommand_ov001_0215907c
+extern "C" ARM void* QueueCameraMotionPointCommand_ov001_0215907c(void* cameraCommandPlayer, Struct_ov001_02158efc orbit, Struct_ov001_02158efc target) {
+    void* command = AppendCameraViewCommand_ov001_02158dcc(cameraCommandPlayer);
+    if (command != NULL) {
+        *(int*)command = 8;
+        memcpy((char*)command + 4, &orbit, 0xc);
+        return memcpy((char*)command + 0x10, &target, 0xc);
     }
-    return var0;
+    return command;
 }

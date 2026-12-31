@@ -17,30 +17,30 @@ extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* re
 
 struct Struct_ov006_021537c8 {
     Struct_02071d60* unknown_0_;
-    short** unknown_4_;
-    unsigned char** unknown_8_;
-    unsigned short* unknown_c_;
+    short** pItemIds_4_;
+    unsigned char** pItemCounts_8_;
+    unsigned short* pEntryCounts_c_;
 };
 
-// USA: func_ov006_02153b9c
-extern "C" ARM void func_ov006_02153b9c(Struct_ov006_021537c8* arg0, short arg1, unsigned char* arg2) {
-    memset(arg2, 0, 3);
-    Struct_ov006_021537d0* var0 = FindAlchemyRecipe_02071d60(arg0->unknown_0_, arg1);
-    if (var0 == 0)
+// USA: GetRecipeIngredientHeldCounts_ov006_02153b9c
+extern "C" ARM void GetRecipeIngredientHeldCounts_ov006_02153b9c(Struct_ov006_021537c8* recipeBook, short recipeId, unsigned char* ingredientHeldCounts) {
+    memset(ingredientHeldCounts, 0, 3);
+    Struct_ov006_021537d0* recipe = FindAlchemyRecipe_02071d60(recipeBook->unknown_0_, recipeId);
+    if (recipe == 0)
         return;
-    for (int var1 = 0; var1 < 9; var1++) {
-        short* var2 = arg0->unknown_4_[var1];
-        unsigned char* var3 = arg0->unknown_8_[var1];
-        short var4 = arg0->unknown_c_[var1];
-        for (short var5 = 0; var5 < var4; var5++) {
-            short var6 = var2[var5];
-            if (var6 > 0) {
-                if (var6 == var0->unknown_4_[0])
-                    arg2[0] = var3[var5];
-                else if (var6 == var0->unknown_4_[1])
-                    arg2[1] = var3[var5];
-                else if (var6 == var0->unknown_4_[2])
-                    arg2[2] = var3[var5];
+    for (int i = 0; i < 9; i++) {
+        short* itemIds = recipeBook->pItemIds_4_[i];
+        unsigned char* itemCounts = recipeBook->pItemCounts_8_[i];
+        short entryCount = recipeBook->pEntryCounts_c_[i];
+        for (short j = 0; j < entryCount; j++) {
+            short itemId = itemIds[j];
+            if (itemId > 0) {
+                if (itemId == recipe->unknown_4_[0])
+                    ingredientHeldCounts[0] = itemCounts[j];
+                else if (itemId == recipe->unknown_4_[1])
+                    ingredientHeldCounts[1] = itemCounts[j];
+                else if (itemId == recipe->unknown_4_[2])
+                    ingredientHeldCounts[2] = itemCounts[j];
             }
         }
     }

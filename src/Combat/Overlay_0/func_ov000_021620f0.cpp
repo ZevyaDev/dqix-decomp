@@ -120,7 +120,7 @@ struct Struct_ov000_021620f0_6 {
 extern "C" void* func_0202ae18(void);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 struct Struct_ov000_02161e30_3;
-extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
+extern "C" void ClearMonsterKind_ov000_021620d8(Struct_ov000_02161e30_3*);
 extern "C" Struct_02048934* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene, int combatantIndex);
@@ -129,7 +129,7 @@ extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
-extern "C" void func_ov000_02161274(GameObject* arg0);
+extern "C" void AssignFirstNameSuffix_ov000_02161274(GameObject* enemy);
 extern "C" void SetEnemyMaxHPAndMP_02048934(void* enemy, Struct_02048934* monsterBattleData, Random* random);
 extern "C" void AdvanceNextNameSuffix_ov000_02161bec(unsigned char* monsterKind);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
@@ -159,7 +159,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
         memset(&encounter->enemyGroups_4_[i], 0, sizeof(Struct_ov000_021620f0_2));
     }
     for (int i = 0; i < 4; i++) {
-        func_ov000_021620d8((Struct_ov000_02161e30_3*)&encounter->monsterKinds_4c_[i]);
+        ClearMonsterKind_ov000_021620d8((Struct_ov000_02161e30_3*)&encounter->monsterKinds_4c_[i]);
     }
     const short* monsterIds = data_ov000_02182ff8[formationIndex];
     const signed char* enemyCounts = data_ov000_02182fd4[formationIndex];
@@ -205,7 +205,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
             if (nameSuffixIndex == 1) {
                 nameSuffixIndex = 0;
             } else if (nameSuffixIndex == 2) {
-                func_ov000_02161274((GameObject*)enemy);
+                AssignFirstNameSuffix_ov000_02161274((GameObject*)enemy);
             }
             enemy->obj3D_0_.unknown_2_ = monsterId;
             enemy->groupIndex_17c_ = groupIndex;

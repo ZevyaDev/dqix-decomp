@@ -245,7 +245,7 @@ void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, char* 
 void func_ov017_021cd4c8(unsigned short arg0, unsigned short arg1, signed char arg2);
 int IsLocalWirelessGuest_0202c540(void* wireless);
 int SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov023_021ed7e0* entries, int count);
-int func_ov023_021f5150(Struct_ov023_021edf54_16* arg0, Struct_ov023_021edf54_15* arg1, int* arg2, int* arg3, int arg4);
+int AddBattleExperienceAndGold_ov023_021f5150(Struct_ov023_021edf54_16* battleScene, Struct_ov023_021edf54_15* battleSetup, int* experienceGains, int* goldEarned, int isExperienceGiven);
 }
 
 extern "C" Struct_ov023_021edf54_20* GetMessageWindow_020421a0();
@@ -515,7 +515,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
     _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->partyOrderCount_279d_ = GetPartyOrder_020114ec((char*)gameState, _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->partyOrder_2799_);
 
     if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0)
-        _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->isNothingGained_10_ = func_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->experienceGains_5758_, &battleScene->goldEarned_5768_, 0) ? 1 : 0;
+        _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->isNothingGained_10_ = AddBattleExperienceAndGold_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->experienceGains_5758_, &battleScene->goldEarned_5768_, 0) ? 1 : 0;
 
     if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 0x13)
         AddEventSyncPlayer_020e39d4(GetEventSyncTable_020e3808(), 0, 1, 0x71e8);

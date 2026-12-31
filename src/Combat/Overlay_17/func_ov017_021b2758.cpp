@@ -23,7 +23,7 @@ struct Menu_ov011_021849bc;
 extern "C" int TestMenuFieldUnloadFlags_ov011_021849bc(struct Menu_ov011_021849bc* menu, int flags);
 
 struct Struct_ov017_021a3ef0_12;
-extern "C" void func_ov017_021b2200(struct Struct_ov017_021a3ef0_12* arg0);
+extern "C" void EndMenuTask_ov017_021b2200(struct Struct_ov017_021a3ef0_12* menuTask);
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void LoadFileTables_020a0c0c(void);
@@ -67,7 +67,7 @@ extern "C" ARM int CloseMenuAndRestoreField_ov017_021b2758(Struct_ov017_021b2758
         if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 1)) menuTask->flags_38_.flagBits_0_.unknown_0_0_ = 1;
         if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 2)) menuTask->flags_38_.allFlags_0_ |= 2;
         if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 4)) menuTask->flags_38_.allFlags_0_ |= 4;
-        func_ov017_021b2200((struct Struct_ov017_021a3ef0_12*)menuTask);
+        EndMenuTask_ov017_021b2200((struct Struct_ov017_021a3ef0_12*)menuTask);
         LoadFileTables_020a0c0c();
     }
 

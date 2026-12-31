@@ -11,7 +11,7 @@ extern "C" void LoadWifiSetupResources_ov031_02227d94(void);
 extern "C" ARM void UpdateInput_ov031_0223d0a4(void);
 extern "C" void RunTaskList_ov031_0223e168(int listIndex);
 extern "C" void func_ov031_0223d704(void);
-extern "C" int func_ov031_0223dfd0(void);
+extern "C" int SetWifiSetupLightPattern_ov031_0223dfd0(void);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void ShutDownWifiSetupSystems_ov031_02227468(void);
 
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov031_02226fe4(void* arg0, int arg1, unsigned int arg2) 
 		gWifiSetup_ov031_02250c0c.frameHandler_c_();
 		RunTaskList_ov031_0223e168(var1);
 		func_ov031_0223d704();
-		func_ov031_0223dfd0();
+		SetWifiSetupLightPattern_ov031_0223dfd0();
 		WaitForVBlank_020c9820();
 	} while (gWifiSetup_ov031_02250c0c.unknown_1_ == 0);
 	ShutDownWifiSetupSystems_ov031_02227468();

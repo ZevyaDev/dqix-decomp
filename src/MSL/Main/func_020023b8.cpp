@@ -15,9 +15,9 @@ enum Enum_02001bdc {
 typedef struct {
     unsigned char paddingKind_0_;
     unsigned char positiveSignKind_1_;
-    unsigned char unknown_2_;
+    unsigned char hasPrecision_2_;
     unsigned char hasHashFlag_3_;
-    unsigned char unknown_4_;
+    unsigned char argumentSizeKind_4_;
     unsigned char conversionLetter_5_;
     int minimumWidth_8_;
     int precision_c_;
@@ -25,107 +25,107 @@ typedef struct {
 
 #define conversion_max 509
 
-// USA: func_020023b8
-extern "C" ARM char*func_020023b8(long long arg0, char* arg1, Struct_02001bdc arg2) {
-    unsigned long long var0, var1;
-    char*              var2;
-    int                var3, var4;
-    int                var5 = 0;
-    var0             = arg0;
-    var5                    = 0;
-    var2                        = arg1;
-    *--var2                     = 0;
-    var4                   = 0;
+// USA: Format64BitInteger_020023b8
+extern "C" ARM char*Format64BitInteger_020023b8(long long value, char* textEnd, Struct_02001bdc conversion) {
+    unsigned long long remainingValue, numberBase;
+    char*              text;
+    int                digit, digitCount;
+    int                isNegative = 0;
+    remainingValue             = value;
+    isNegative                    = 0;
+    text                        = textEnd;
+    *--text                     = 0;
+    digitCount                   = 0;
 
-    if (!arg0 && !arg2.precision_c_ && !(arg2.hasHashFlag_3_ && arg2.conversionLetter_5_ == 'o')) {
-        return var2;
+    if (!value && !conversion.precision_c_ && !(conversion.hasHashFlag_3_ && conversion.conversionLetter_5_ == 'o')) {
+        return text;
     }
 
-    switch (arg2.conversionLetter_5_) {
+    switch (conversion.conversionLetter_5_) {
         case 'd':
         case 'i':
-            var1 = 10;
+            numberBase = 10;
 
-            if (arg0 < 0) {
-                if (arg0 != 0x8000000000000000) {
-                    var0 = -arg0;
+            if (value < 0) {
+                if (value != 0x8000000000000000) {
+                    remainingValue = -value;
                 }
 
-                var5 = 1;
+                isNegative = 1;
             }
             break;
         case 'o':
-            var1             = 8;
-            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
+            numberBase             = 8;
+            conversion.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
         case 'u':
-            var1             = 10;
-            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
+            numberBase             = 10;
+            conversion.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
         case 'x':
         case 'X':
-            var1             = 16;
-            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
+            numberBase             = 16;
+            conversion.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
     }
 
     do {
-        var3 = var0 % var1;
-        var0 /= var1;
+        digit = remainingValue % numberBase;
+        remainingValue /= numberBase;
 
-        if (var3 < 10) {
-            var3 += '0';
+        if (digit < 10) {
+            digit += '0';
         } else {
-            var3 -= 10;
-            if (arg2.conversionLetter_5_ == 'x') {
-                var3 += 'a';
+            digit -= 10;
+            if (conversion.conversionLetter_5_ == 'x') {
+                digit += 'a';
             } else {
-                var3 += 'A';
+                digit += 'A';
             }
         }
 
-        *--var2 = var3;
-        ++var4;
-    } while (var0 != 0);
+        *--text = digit;
+        ++digitCount;
+    } while (remainingValue != 0);
 
-    if (var1 == 8 && arg2.hasHashFlag_3_ && *var2 != '0') {
-        *--var2 = '0';
-        ++var4;
+    if (numberBase == 8 && conversion.hasHashFlag_3_ && *text != '0') {
+        *--text = '0';
+        ++digitCount;
     }
 
-    if (arg2.paddingKind_0_ == Enum_02001bdc_C_2_3) {
-        arg2.precision_c_ = arg2.minimumWidth_8_;
+    if (conversion.paddingKind_0_ == Enum_02001bdc_C_2_3) {
+        conversion.precision_c_ = conversion.minimumWidth_8_;
 
-        if (var5 || arg2.positiveSignKind_1_ != Enum_02001bdc_0_3) {
-            --arg2.precision_c_;
+        if (isNegative || conversion.positiveSignKind_1_ != Enum_02001bdc_0_3) {
+            --conversion.precision_c_;
         }
 
-        if (var1 == 16 && arg2.hasHashFlag_3_) {
-            arg2.precision_c_ -= 2;
+        if (numberBase == 16 && conversion.hasHashFlag_3_) {
+            conversion.precision_c_ -= 2;
         }
     }
 
-    if (arg1 - var2 + arg2.precision_c_ > conversion_max) {
+    if (textEnd - text + conversion.precision_c_ > conversion_max) {
         return 0;
     }
 
-    while (var4 < arg2.precision_c_) {
-        *--var2 = '0';
-        ++var4;
+    while (digitCount < conversion.precision_c_) {
+        *--text = '0';
+        ++digitCount;
     }
 
-    if (var1 == 16 && arg2.hasHashFlag_3_) {
-        *--var2 = arg2.conversionLetter_5_;
-        *--var2 = '0';
+    if (numberBase == 16 && conversion.hasHashFlag_3_) {
+        *--text = conversion.conversionLetter_5_;
+        *--text = '0';
     }
 
-    if (var5) {
-        *--var2 = '-';
-    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_1_3) {
-        *--var2 = '+';
-    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_2_3) {
-        *--var2 = ' ';
+    if (isNegative) {
+        *--text = '-';
+    } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_1_3) {
+        *--text = '+';
+    } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_2_3) {
+        *--text = ' ';
     }
 
-    return var2;
+    return text;
 }

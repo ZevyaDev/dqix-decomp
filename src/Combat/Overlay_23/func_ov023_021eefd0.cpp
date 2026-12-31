@@ -169,7 +169,7 @@ extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" void func_ov017_021cfc74(unsigned char arg0);
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 extern "C" int func_0201b588(int arg0);
-extern "C" void func_020117cc(char* arg0, DetailedTreasureMapData* arg1);
+extern "C" void UpdateFollowedTreasureMap_020117cc(char* gameState, DetailedTreasureMapData* treasureMap);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
@@ -464,7 +464,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
                 VectorizedInvertedMemcpy(clearedBy, clearedTreasureMap->clearedBy_, sizeof(clearedBy));
 #endif
 
-                func_020117cc((char*)gameState, clearedTreasureMap);
+                UpdateFollowedTreasureMap_020117cc((char*)gameState, clearedTreasureMap);
                 StoreFollowedTreasureMap_02011744(gameState);
             }
             if (func_0201b588(zone->currentZoneID_0_))

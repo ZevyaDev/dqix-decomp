@@ -14,11 +14,11 @@ struct Struct_ov003_0215f56c_3;
 struct Struct_ov003_02165c9c_5;
 
 extern "C" int HideMenuLayoutWindowTexts_02080b54(void* menuLayout, int windowId);
-extern "C" int func_ov003_021614e8(int);
-extern "C" void func_ov003_02166164(Struct_ov003_02165c9c_5*, int, int);
+extern "C" int IsPattyMemberLimitReached_ov003_021614e8(int);
+extern "C" void SetPattyMenuFlags_ov003_02166164(Struct_ov003_02165c9c_5*, int, int);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16*);
-extern "C" int func_ov003_0215f56c(Struct_ov003_0215f56c_3*);
+extern "C" int GetPattyMemberTextColor_ov003_0215f56c(Struct_ov003_0215f56c_3*);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
@@ -156,13 +156,13 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
     othersText = ((int)((StringList*)(&pattyMenu->stringList_2dc_))->GetString(0x7531));
     pattyMenu->firstNameTextId_4bd_ = (unsigned char)nameTextId;
     memset(pattyMenu->genderIconIds_468_, 0, 4);
-    if (func_ov003_021614e8((int)pattyMenu) == 0) {
+    if (IsPattyMemberLimitReached_ov003_021614e8((int)pattyMenu) == 0) {
         hasOthersRow = 1;
     } else {
         hasOthersRow = 0;
     }
     itemCount = pattyMemberCount + hasOthersRow;
-    func_ov003_02166164((Struct_ov003_02165c9c_5*)pattyMenu, itemCount > 4, 1);
+    SetPattyMenuFlags_ov003_02166164((Struct_ov003_02165c9c_5*)pattyMenu, itemCount > 4, 1);
 #if !defined(jpn)
     memset(pattyMenu->nameTexts_39c_, 0, sizeof(pattyMenu->nameTexts_39c_));
 #endif
@@ -182,7 +182,7 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
         SetMenuLayoutTextStringById_02080fe0(menuLayout, (short)(nameTextId + 4), vocationStringId);
         SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, (short)(nameTextId + 8),
                                    pattyMember->levels_2_[GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember)]);
-        color = func_ov003_0215f56c((Struct_ov003_0215f56c_3*)pattyMember);
+        color = GetPattyMemberTextColor_ov003_0215f56c((Struct_ov003_0215f56c_3*)pattyMember);
         if (nameTextId == ((struct Struct_ov003_02165c9c_6*)menuLayout)->cursorTextId_36_ && color == 0xf) {
             color = 0xa;
         }
@@ -221,7 +221,7 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
             pattyMenu->genderIconIds_468_[i] = pattyMember->gender_174_0_ + 1;
         } else {
             rowText = emptyRowText;
-            if (hasOthersRow != 0 && func_ov003_021614e8((int)pattyMenu) == 0) {
+            if (hasOthersRow != 0 && IsPattyMemberLimitReached_ov003_021614e8((int)pattyMenu) == 0) {
                 hasOthersRow = 0;
                 rowText = othersText;
             }

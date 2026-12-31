@@ -34,9 +34,9 @@ struct Struct_ov031_0224e5dc_2 {
 };
 extern Struct_ov031_0224e5dc_2 gAccessPointSettingsScan_ov031_0224e5dc;
 extern "C" int StartAccessPointSettingsScanDriver_ov031_02215fd8(void*, int, int, int);
-extern "C" int func_ov031_022160b0(int);
+extern "C" int StartAccessPointSettingsSearch_ov031_022160b0(int);
 extern "C" int func_ov031_02216178(int);
-extern "C" int func_ov031_0221624c(char*);
+extern "C" int CopyFoundAccessPointSettings_ov031_0221624c(char*);
 extern "C" int func_ov031_02216070(int);
 extern "C" int func_ov031_02216710(unsigned char*);
 extern "C" void func_ov031_02216744();
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov031_02216360() {
         break;
     case 2:
         gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 3;
-        if (func_ov031_022160b0((int)func_ov031_02216758) == 0) {
+        if (StartAccessPointSettingsSearch_ov031_022160b0((int)func_ov031_02216758) == 0) {
             if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_8_ == 0) {
                 gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_8_ = GetCurrentTimestamp();
             }
@@ -80,7 +80,7 @@ extern "C" ARM int func_ov031_02216360() {
         if (func_ov031_02216178((int)func_ov031_0221676c)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
         break;
     case 7: {
-        if (func_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
+        if (CopyFoundAccessPointSettings_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
         var0 = 0;
         gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = -1;
         var1 = 0;

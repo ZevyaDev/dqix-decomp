@@ -99,7 +99,7 @@ extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay
 #if defined(jpn)
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
-extern "C" void func_ov012_0218a054(Struct_ov012_02187608* arg0);
+extern "C" void OpenProfileBirthDateWindows_ov012_0218a054(Struct_ov012_02187608* profileMenu);
 extern "C" void func_ov023_021e65a0(Struct_ov012_02187608* arg0);
 extern "C" void func_ov023_021e65e8(Struct_ov012_02187608* arg0);
 extern "C" void func_ov012_0218bba0(Struct_ov012_02187608* arg0, int arg1, int arg2);
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         arg0->birthDay_13ff_ = inline_ov012_02187608(var0)->birthDay_2_0_;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218a054(arg0);
+        OpenProfileBirthDateWindows_ov012_0218a054(arg0);
         arg0->isCursorShown_13a0_ = 0;
         arg0->step_1370_++;
         return;

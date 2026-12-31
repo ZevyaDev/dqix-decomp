@@ -116,7 +116,7 @@ extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4*, int);
 struct Struct_020725d8;
 extern "C" Struct_ov003_02174a80_4* func_020725d8(Struct_020725d8*, int);
 struct Struct_ov003_02174114_4;
-extern "C" void func_ov003_02174408(Struct_ov003_02174114_4*);
+extern "C" void ResetShopData_ov003_02174408(Struct_ov003_02174114_4*);
 #if !defined(jpn)
 #endif
 struct BGLayer_0204b12c;
@@ -198,7 +198,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             func_0207249c((int)&shopTable, (int)&allocatorsForShopData->allocators_0_[1], (Struct_02013fb4*)((int)fileData), fileSize);
             shop->shopId_1034_ = GetFacilityTagValue_0206f7f4((Struct_0206f7f4*)GetFacilityTags_0206f504(), 0);
             Struct_ov003_02174a80_4* shopRecord = func_020725d8((Struct_020725d8*)&shopTable, shop->shopId_1034_);
-            func_ov003_02174408((Struct_ov003_02174114_4*)&shop->unknown_834_);
+            ResetShopData_ov003_02174408((Struct_ov003_02174114_4*)&shop->unknown_834_);
             shop->unknown_834_ = 0x63;
             shop->itemCount_835_ = 5;
             shop->itemIds_848_[0] = 0x3386;

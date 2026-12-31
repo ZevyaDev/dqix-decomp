@@ -30,37 +30,37 @@ public:
     virtual void* inline_ov004_02155a3c_42();
 };
 
-// USA: func_ov004_02155a3c
-extern "C" ARM int func_ov004_02155a3c(void* arg0) {
-    short var0, var1, var2;
-    GetItemListCursorCategory_ov004_0215513c(arg0, &var0, &var1, &var2);
+// USA: SortItemListAndSetLabels_ov004_02155a3c
+extern "C" ARM int SortItemListAndSetLabels_ov004_02155a3c(void* menu) {
+    short categoryGroup, category, subcategory;
+    GetItemListCursorCategory_ov004_0215513c(menu, &categoryGroup, &category, &subcategory);
 
-    unsigned short var3 = 7;
-    if (var0 != 0 && var1 >= 0) {
-        if (var1 == 8) var3 = 5;
-        if (var1 == 9) var3 = 6;
+    unsigned short titleStringId = 7;
+    if (categoryGroup != 0 && category >= 0) {
+        if (category == 8) titleStringId = 5;
+        if (category == 9) titleStringId = 6;
     }
 
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x34, titleStringId, 0xf);
 
-    unsigned char var4 = gItemListCompletion_ov004_021707c4[0x10];
-    unsigned short var5 = gItemListSortOrderStringIds_ov004_0216fadc[var4];
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var5, 0xf);
+    unsigned char sortOrder = gItemListCompletion_ov004_021707c4[0x10];
+    unsigned short sortOrderStringId = gItemListSortOrderStringIds_ov004_0216fadc[sortOrder];
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 0x35, sortOrderStringId, 0xf);
 
-    int var6 = (gItemListCompletion_ov004_021707c4[0x10] == 0) ? 1 : 0;
+    int isSortedByType = (gItemListCompletion_ov004_021707c4[0x10] == 0) ? 1 : 0;
 
-    Struct_ov004_02155a3c* var7 = (Struct_ov004_02155a3c*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
-    if (var7) {
-        short var8, var9, var10;
-        GetItemListCursorCategory_ov004_0215513c(arg0, &var10, &var9, &var8);
+    Struct_ov004_02155a3c* sortListObject = (Struct_ov004_02155a3c*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x39);
+    if (sortListObject) {
+        short sortSubcategory, sortCategory, sortCategoryGroup;
+        GetItemListCursorCategory_ov004_0215513c(menu, &sortCategoryGroup, &sortCategory, &sortSubcategory);
 
-        void* var11 = var7->inline_ov004_02155a3c_42();
-        if (var11) {
-            ResetItemSortOrder_ov023_021e1518(var11);
-            if (var6) {
-                SortItemListByType_ov023_021e1814(var11, (void*)(int)var10, var9, var8, 1);
+        void* sortList = sortListObject->inline_ov004_02155a3c_42();
+        if (sortList) {
+            ResetItemSortOrder_ov023_021e1518(sortList);
+            if (isSortedByType) {
+                SortItemListByType_ov023_021e1814(sortList, (void*)(int)sortCategoryGroup, sortCategory, sortSubcategory, 1);
             } else {
-                SortItemListByName_ov023_021e1870(var11, (void*)(int)var10, var9, var8, 1);
+                SortItemListByName_ov023_021e1870(sortList, (void*)(int)sortCategoryGroup, sortCategory, sortSubcategory, 1);
             }
         }
     }

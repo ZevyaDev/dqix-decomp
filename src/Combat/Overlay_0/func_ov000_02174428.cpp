@@ -10,17 +10,17 @@ struct Struct_ov000_02174428;
 extern "C" void func_ov000_02171d90(struct Struct_ov000_02174428* arg0, int arg1);
 extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
 
-// USA: func_ov000_02174428
-extern "C" ARM void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3,
-                                          signed char arg4, short arg5, signed char arg6, unsigned short arg7) {
-    void* var0 = FindPartyMemberPanel_ov000_02161318(arg0, arg1);
-    if (!var0) return;
-    GameState* var1 = GameState::GetInstance();
-    int var2 = GetProtagonistObjectIndex_020100a8(var1);
-    if (arg1 != var2 && arg2 == 0x64) {
-        signed char var3 = *(signed char*)((char*)var0 + 0x18);
-        signed char var4 = *(signed char*)((char*)var0 + var3 + 0x10);
-        if (arg2 != var4) {
+// USA: SetMemberPanelCommand_ov000_02174428
+extern "C" ARM void SetMemberPanelCommand_ov000_02174428(void* battleUI, int memberIndex, int windowId, int commandType,
+                                          signed char enemyTargetSlot, short itemId, signed char targetMemberIndex, unsigned short actionId) {
+    void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+    if (!panel) return;
+    GameState* gameState = GameState::GetInstance();
+    int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    if (memberIndex != protagonistObjectIndex && windowId == 0x64) {
+        signed char windowStackTop = *(signed char*)((char*)panel + 0x18);
+        signed char currentWindowId = *(signed char*)((char*)panel + windowStackTop + 0x10);
+        if (windowId != currentWindowId) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x19, 0);
         }
     }
@@ -29,19 +29,19 @@ extern "C" ARM void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3
 #else
     enum { Enum_ov000_02174428_1086 = 0x43e };
 #endif
-    if (*((unsigned char*)var0 + Enum_ov000_02174428_1086)) return;
-    int var5 = 0;
-    int var6 = *(int*)((char*)var0 + 0x4c);
-    if (var6 >= 0 && var6 <= 3) var5 = 1;
-    if (!var5) return;
-    signed char var7 = *(signed char*)((char*)var0 + 0x18);
-    signed char* var8 = (signed char*)((char*)var0 + var7 + 0x10);
-    *var8 = (signed char)arg2;
-    *((unsigned char*)var0 + 0x1c) = (unsigned char)arg3;
-    *((unsigned char*)var0 + 0x1d) = (unsigned char)arg4;
-    *(short*)((char*)var0 + 0x2c) = arg5;
-    *((unsigned char*)var0 + 0x2e) = (unsigned char)arg6;
-    *(unsigned short*)((char*)var0 + 0x26) = arg7;
-    func_ov000_02171d90((struct Struct_ov000_02174428*)var0, arg5);
-    RefreshPartyMemberPanelCommandText_ov000_02170db0(var0);
+    if (*((unsigned char*)panel + Enum_ov000_02174428_1086)) return;
+    int isPartyMember = 0;
+    int panelMemberIndex = *(int*)((char*)panel + 0x4c);
+    if (panelMemberIndex >= 0 && panelMemberIndex <= 3) isPartyMember = 1;
+    if (!isPartyMember) return;
+    signed char topWindowSlot = *(signed char*)((char*)panel + 0x18);
+    signed char* topWindowId = (signed char*)((char*)panel + topWindowSlot + 0x10);
+    *topWindowId = (signed char)windowId;
+    *((unsigned char*)panel + 0x1c) = (unsigned char)commandType;
+    *((unsigned char*)panel + 0x1d) = (unsigned char)enemyTargetSlot;
+    *(short*)((char*)panel + 0x2c) = itemId;
+    *((unsigned char*)panel + 0x2e) = (unsigned char)targetMemberIndex;
+    *(unsigned short*)((char*)panel + 0x26) = actionId;
+    func_ov000_02171d90((struct Struct_ov000_02174428*)panel, itemId);
+    RefreshPartyMemberPanelCommandText_ov000_02170db0(panel);
 }

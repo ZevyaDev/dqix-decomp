@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define func_ov008_02188d74 func_ov008_02189a9c
-#endif
 
 #include <globaldefs.h>
 
@@ -60,44 +57,44 @@ struct Struct_ov008_021842a0_2
     int loadTaskId_b20_;
 };
 
-// USA: func_ov008_02188d74
-extern "C" ARM int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0)
+// USA: LoadBattleRecordsSubScreenSprites_ov008_02188d74
+extern "C" ARM int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_021842a0_2* battleRecords)
 {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    unsigned char var1 = arg0->loadStep_b12_;
-    if (var1 == 0)
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    unsigned char loadStep = battleRecords->loadStep_b12_;
+    if (loadStep == 0)
     {
-        arg0->unknown_73c_ = NULL;
-        arg0->unknown_740_ = NULL;
-        arg0->subSpriteAllocator_50_.Reset();
-        arg0->unknown_73c_ = (Struct_ov008_02188d74*)arg0->subSpriteAllocator_50_.Allocate(sizeof(Struct_ov008_02188d74));
-        arg0->unknown_740_ = (Struct_ov006_021580b8*)arg0->subSpriteAllocator_50_.Allocate(sizeof(Struct_ov006_021580b8));
-        ((OBJSpriteSet*)((char*)arg0->unknown_73c_))->Reset();
-        arg0->unknown_73c_->isSubScreen_50_ = 1;
-        Struct_ov008_02188d74* var2 = arg0->unknown_73c_;
-        var2->inline_ov008_02188d74(arg0->unknown_740_, 1);
-        for (int var3 = 0; var3 < 1; var3++)
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&arg0->unknown_740_[var3]))->Reset();
-        arg0->loadTaskId_b20_ = var0->QueueLoadFile(((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(LOW_REGION(4, 7)), NULL);
-        arg0->loadStep_b12_++;
+        battleRecords->unknown_73c_ = NULL;
+        battleRecords->unknown_740_ = NULL;
+        battleRecords->subSpriteAllocator_50_.Reset();
+        battleRecords->unknown_73c_ = (Struct_ov008_02188d74*)battleRecords->subSpriteAllocator_50_.Allocate(sizeof(Struct_ov008_02188d74));
+        battleRecords->unknown_740_ = (Struct_ov006_021580b8*)battleRecords->subSpriteAllocator_50_.Allocate(sizeof(Struct_ov006_021580b8));
+        ((OBJSpriteSet*)((char*)battleRecords->unknown_73c_))->Reset();
+        battleRecords->unknown_73c_->isSubScreen_50_ = 1;
+        Struct_ov008_02188d74* spriteSet = battleRecords->unknown_73c_;
+        spriteSet->inline_ov008_02188d74(battleRecords->unknown_740_, 1);
+        for (int i = 0; i < 1; i++)
+            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&battleRecords->unknown_740_[i]))->Reset();
+        battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(LOW_REGION(4, 7)), NULL);
+        battleRecords->loadStep_b12_++;
     }
-    if (var1 == 1 && var0->GetTaskStatus(arg0->loadTaskId_b20_))
+    if (loadStep == 1 && backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_))
     {
-        char var4[4];
-        void* var5;
-        unsigned int var6;
-        var0->GetLoadedFileByID(arg0->loadTaskId_b20_, &var5, &var6);
-        int var7 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
-        for (int var8 = 0; var8 < var7; var8++)
+        char spriteFileName[4];
+        void* spritePacData;
+        unsigned int spritePacSize;
+        backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &spritePacData, &spritePacSize);
+        int spriteFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePacData));
+        for (int i = 0; i < spriteFileCount; i++)
         {
-            unsigned int var9;
-            void* var10 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), var8, (const char**)((void**)var4), (unsigned int*)((int*)&var9));
-            if (var10 != NULL)
-                ((OBJSpriteSet*)(arg0->unknown_73c_))->LoadFromNitroFile((void*)(var10), var9, (SafeAllocator*)(&arg0->subSpriteAllocator_50_));
+            unsigned int spriteFileSize;
+            void* spriteFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)spritePacData), i, (const char**)((void**)spriteFileName), (unsigned int*)((int*)&spriteFileSize));
+            if (spriteFileData != NULL)
+                ((OBJSpriteSet*)(battleRecords->unknown_73c_))->LoadFromNitroFile((void*)(spriteFileData), spriteFileSize, (SafeAllocator*)(&battleRecords->subSpriteAllocator_50_));
         }
-        var0->RemoveTask(arg0->loadTaskId_b20_);
-        arg0->loadTaskId_b20_ = -1;
-        arg0->loadStep_b12_ = 0;
+        backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+        battleRecords->loadTaskId_b20_ = -1;
+        battleRecords->loadStep_b12_ = 0;
         return 1;
     }
     return 0;

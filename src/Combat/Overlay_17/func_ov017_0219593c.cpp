@@ -12,33 +12,33 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 struct Struct_ov017_0219593c {
 	char unknown_0_[0x114];
-	void* unknown_114_;
+	void* pNPCData_114_;
 	char unknown_118_[0x124 - 0x118];
-	int unknown_124_;
+	int scriptKey_124_;
 };
 
 struct Struct_ov003_021638e4 { unsigned char unknown_0_[0x24]; void* pPattyMenu_24_; };
 extern "C" void EndPattyMenuTask_ov017_021b6b8c(Struct_ov003_021638e4* task);
 
-// USA: func_ov017_0219593c
-extern "C" ARM void func_ov017_0219593c(void) {
+// USA: QueuePavoTalkAndEndPattyMenu_ov017_0219593c
+extern "C" ARM void QueuePavoTalkAndEndPattyMenu_ov017_0219593c(void) {
 #if defined(jpn)
  enum {Enum_ov017_0219593c_1808=0x500, Enum_ov017_0219593c_1788=0x4ec, Enum_ov017_0219593c_2816=0x8e0};
 #else
  enum {Enum_ov017_0219593c_1808=0x710, Enum_ov017_0219593c_1788=0x6fc, Enum_ov017_0219593c_2816=0xb00};
 #endif
-	char* var0 = (char*)(int)GetGameResources();
-	struct Struct_ov017_0219593c* var1 = *(struct Struct_ov017_0219593c**)(var0 + 0x3000 + Enum_ov017_0219593c_1808);
-	unsigned char* var2;
+	char* gameResources = (char*)(int)GetGameResources();
+	struct Struct_ov017_0219593c* talkTask = *(struct Struct_ov017_0219593c**)(gameResources + 0x3000 + Enum_ov017_0219593c_1808);
+	unsigned char* pattyMenuTask;
 
-	void* var3 = GetNPCDataList_0203cff4(GetNPCManager_0203cf4c());
-	ResetTalkTask_ov017_021b8d1c(var1);
-	var1->unknown_114_ = func_0206528c((struct Struct_0206528c*)var3, 0x63);
-	var1->unknown_124_ = 0xd7;
-	if (var1->unknown_114_ != 0) {
-		AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(var0 + 0x3000 + Enum_ov017_0219593c_1788), (struct QueueNode_0201bdac*)var1);
+	void* npcDataList = GetNPCDataList_0203cff4(GetNPCManager_0203cf4c());
+	ResetTalkTask_ov017_021b8d1c(talkTask);
+	talkTask->pNPCData_114_ = func_0206528c((struct Struct_0206528c*)npcDataList, 0x63);
+	talkTask->scriptKey_124_ = 0xd7;
+	if (talkTask->pNPCData_114_ != 0) {
+		AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_0219593c_1788), (struct QueueNode_0201bdac*)talkTask);
 	}
-	var2 = *(unsigned char**)(var0 + 0x3000 + Enum_ov017_0219593c_2816);
-	if (var2[2] == 0) return;
-	EndPattyMenuTask_ov017_021b6b8c((Struct_ov003_021638e4*)var2);
+	pattyMenuTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_0219593c_2816);
+	if (pattyMenuTask[2] == 0) return;
+	EndPattyMenuTask_ov017_021b6b8c((Struct_ov003_021638e4*)pattyMenuTask);
 }

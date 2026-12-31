@@ -68,7 +68,7 @@ extern "C" void func_ov005_02156658(Struct_ov005_02153954* arg0, int arg1, int a
 extern "C" void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
-extern "C" void func_ov005_02156e1c(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" void MoveEquipMenuDraggedItemToTouch_ov005_02156e1c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, int arg2);
 
 // USA: func_ov005_021562b8
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
         arg0->unknown_3e08_ = var0;
         arg0->unknown_3e0a_ = var1;
     } else if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
-        func_ov005_02156e1c(arg0, var0, var1);
+        MoveEquipMenuDraggedItemToTouch_ov005_02156e1c(arg0, var0, var1);
         if (arg0->unknown_3d78_ >= 0)
             arg0->unknown_3e05_ += var2;
     } else if (g_touchInput.released_ != 0) {

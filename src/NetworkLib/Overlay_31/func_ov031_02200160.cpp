@@ -673,31 +673,31 @@ extern "C" ARM void UpdateMACAddressTable_ov031_02200e38(const void* macAddress,
     data_ov031_0224ca00[replacedIndex].lastUsedTime_a_ = currentTime;
 }
 
-// USA: func_ov031_02200f74
-extern "C" ARM void func_ov031_02200f74(unsigned char* arg0, unsigned int arg1, int arg2, int arg3, unsigned int arg4, unsigned short arg5) {
-	unsigned short var0 = (unsigned short)((arg5 >> 8) | (arg5 << 8));
-	*(unsigned short*)(arg0 - 2) = var0;
+// USA: SendFrameToIPAddress_ov031_02200f74
+extern "C" ARM void SendFrameToIPAddress_ov031_02200f74(unsigned char* payload, unsigned int payloadLength, int secondPayload, int secondLength, unsigned int destinationIPAddress, unsigned short frameType) {
+	unsigned short bigEndianFrameType = (unsigned short)((frameType >> 8) | (frameType << 8));
+	*(unsigned short*)(payload - 2) = bigEndianFrameType;
 
-	if (IsMulticastAddress_ov031_02200790(arg4) == 0) {
-		int var1 = GetNextHopAddress_ov031_02200730((int)arg4);
-		if (var1 == 0) return;
-		int var2 = (int)FindMACAddress_ov031_02200bfc(var1);
-		if (var2 == 0) {
-			var2 = func_ov031_02200dc8(var1);
+	if (IsMulticastAddress_ov031_02200790(destinationIPAddress) == 0) {
+		int nextHopAddress = GetNextHopAddress_ov031_02200730((int)destinationIPAddress);
+		if (nextHopAddress == 0) return;
+		int destinationMACAddress = (int)FindMACAddress_ov031_02200bfc(nextHopAddress);
+		if (destinationMACAddress == 0) {
+			destinationMACAddress = func_ov031_02200dc8(nextHopAddress);
 		}
-		if (var2 == 0) return;
-		VectorizedInvertedMemcpy((const void*)var2, arg0 - 0xe, 6);
+		if (destinationMACAddress == 0) return;
+		VectorizedInvertedMemcpy((const void*)destinationMACAddress, payload - 0xe, 6);
 	} else {
-		arg0[-0xe] = 1;
-		arg0[-0xd] = 0;
-		arg0[-0xc] = 0x5e;
-		arg0[-0xb] = (arg4 >> 16) & 0x7f;
-		arg0[-0xa] = (unsigned char)(arg4 >> 8);
-		arg0[-9] = (unsigned char)arg4;
+		payload[-0xe] = 1;
+		payload[-0xd] = 0;
+		payload[-0xc] = 0x5e;
+		payload[-0xb] = (destinationIPAddress >> 16) & 0x7f;
+		payload[-0xa] = (unsigned char)(destinationIPAddress >> 8);
+		payload[-9] = (unsigned char)destinationIPAddress;
 	}
 
-	VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, arg0 - 8, 6);
-	SendWirelessFrame_ov031_02200850(arg0 - 0xe, arg1 + 0xe, (void*)arg2, arg3);
+	VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, payload - 8, 6);
+	SendWirelessFrame_ov031_02200850(payload - 0xe, payloadLength + 0xe, (void*)secondPayload, secondLength);
 }
 
 struct Struct_ov031_02201044 {
@@ -726,7 +726,7 @@ extern "C" ARM void func_ov031_02201044(unsigned char* arg0, int arg1, void* arg
     int var1 = CalculateChecksum_ov031_02200684((Struct_ov031_02201044*)arg0 - 1, 0x14);
     ((Struct_ov031_02201044*)arg0)[-1].unknown_a_ = inline_ov031_02201044(var1);
     if (arg4 != 0x7f000001 && arg4 != gLocalIPAddress_ov031_0224c9d0) {
-        func_ov031_02200f74((unsigned char*)((Struct_ov031_02201044*)arg0 - 1), arg1 + 0x14, (int)arg2, arg3, arg4, 0x800);
+        SendFrameToIPAddress_ov031_02200f74((unsigned char*)((Struct_ov031_02201044*)arg0 - 1), arg1 + 0x14, (int)arg2, arg3, arg4, 0x800);
     }
     if (arg4 != 0x7f000001 && arg4 != gLocalIPAddress_ov031_0224c9d0) {
         if (!IsMulticastAddress_ov031_02200790(arg4)) return;
@@ -1354,9 +1354,9 @@ extern "C" ARM void func_ov031_022020e8(Struct_ov031_022020e8* arg0, Struct_ov03
 
 struct Struct_ov031_022021d4 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char state_8_;
     char unknown_9_[0x28 - 9];
-    unsigned int unknown_28_;
+    unsigned int sendSequence_28_;
 };
 struct Struct_ov031_022020e8;
 struct Struct_ov031_022020e8_2;
@@ -1364,17 +1364,17 @@ struct Struct_ov031_022020e8_3;
 struct Struct_ov031_02201fac;
 struct Struct_ov031_02201fac_2;
 
-// USA: func_ov031_022021d4
-extern "C" ARM int func_ov031_022021d4(void* arg0, void* arg1, int arg2) {
-    Struct_ov031_022021d4* var0 = (Struct_ov031_022021d4*)FindTCPConnection_ov031_02201e0c(arg0, arg1);
-    if (var0 != NULL) {
-        if (var0->unknown_8_ == 1) {
-            func_ov031_022020e8((Struct_ov031_022020e8*)arg0, (Struct_ov031_022020e8_2*)arg1, (Struct_ov031_022020e8_3*)var0);
-        } else if ((unsigned char)(var0->unknown_8_ + 0xfd) <= 1) {
-            --var0->unknown_28_;
-            func_ov031_022020e8((Struct_ov031_022020e8*)arg0, (Struct_ov031_022020e8_2*)arg1, (Struct_ov031_022020e8_3*)var0);
+// USA: AnswerConnectRequestOnKnownConnection_ov031_022021d4
+extern "C" ARM int AnswerConnectRequestOnKnownConnection_ov031_022021d4(void* ipHeader, void* tcpHeader, int payloadLength) {
+    Struct_ov031_022021d4* connection = (Struct_ov031_022021d4*)FindTCPConnection_ov031_02201e0c(ipHeader, tcpHeader);
+    if (connection != NULL) {
+        if (connection->state_8_ == 1) {
+            func_ov031_022020e8((Struct_ov031_022020e8*)ipHeader, (Struct_ov031_022020e8_2*)tcpHeader, (Struct_ov031_022020e8_3*)connection);
+        } else if ((unsigned char)(connection->state_8_ + 0xfd) <= 1) {
+            --connection->sendSequence_28_;
+            func_ov031_022020e8((Struct_ov031_022020e8*)ipHeader, (Struct_ov031_022020e8_2*)tcpHeader, (Struct_ov031_022020e8_3*)connection);
         } else {
-            SendTCPResetReply_ov031_02201fac((Struct_ov031_02201fac*)arg0, (Struct_ov031_02201fac_2*)arg1, arg2, 0);
+            SendTCPResetReply_ov031_02201fac((Struct_ov031_02201fac*)ipHeader, (Struct_ov031_02201fac_2*)tcpHeader, payloadLength, 0);
         }
         return 1;
     }
@@ -1401,7 +1401,7 @@ extern "C" ARM void func_ov031_0220225c(Struct_ov031_0220225c* arg0, void* arg1,
 	if (!AreIPAddressesUsable_ov031_02201b94(var8, var9)) {
 		return;
 	}
-	if (func_ov031_022021d4(arg0, arg1, arg2) != 0) {
+	if (AnswerConnectRequestOnKnownConnection_ov031_022021d4(arg0, arg1, arg2) != 0) {
 		return;
 	}
 	void* var10 = func_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);

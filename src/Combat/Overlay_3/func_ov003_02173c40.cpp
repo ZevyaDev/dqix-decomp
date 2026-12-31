@@ -86,66 +86,66 @@ extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 struct Struct_ov003_02173c40;
 extern "C" void ResetLegacyBossMapGift_ov003_0217bcb8(Struct_ov003_02173c40* legacyBossMapGift);
 
-// USA: func_ov003_02173c40
-extern "C" ARM void func_ov003_02173c40(char* arg0) {
-    arg0[0] = 0;
-    arg0[1] = 0;
+// USA: ResetCanvassingScreen_ov003_02173c40
+extern "C" ARM void ResetCanvassingScreen_ov003_02173c40(char* canvassingScreen) {
+    canvassingScreen[0] = 0;
+    canvassingScreen[1] = 0;
 #if defined(jpn)
-    VectorizedMemset(arg0 + 2, 0, 0x40);
+    VectorizedMemset(canvassingScreen + 2, 0, 0x40);
 #else
-    *(short*)(arg0 + 2) = -1;
-    VectorizedMemset(arg0 + 4, 0, 0x40);
+    *(short*)(canvassingScreen + 2) = -1;
+    VectorizedMemset(canvassingScreen + 4, 0, 0x40);
 #endif
-    VectorizedMemset(arg0 + Enum_ov003_02173c40_68, 0, 0x80);
+    VectorizedMemset(canvassingScreen + Enum_ov003_02173c40_68, 0, 0x80);
 
-    arg0[Enum_ov003_02173c40_196] = 0;
-    arg0[Enum_ov003_02173c40_202] = 0;
-    arg0[Enum_ov003_02173c40_203] = 0;
-    arg0[Enum_ov003_02173c40_204] = 0;
-    *(short*)(arg0 + Enum_ov003_02173c40_198) = 0;
-    *(short*)(arg0 + Enum_ov003_02173c40_200) = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_208) = 0;
-    arg0[Enum_ov003_02173c40_212] = 0;
-    arg0[Enum_ov003_02173c40_213] = 0;
-    func_020a64bc((Struct_020a64bc*)(arg0 + Enum_ov003_02173c40_216));
+    canvassingScreen[Enum_ov003_02173c40_196] = 0;
+    canvassingScreen[Enum_ov003_02173c40_202] = 0;
+    canvassingScreen[Enum_ov003_02173c40_203] = 0;
+    canvassingScreen[Enum_ov003_02173c40_204] = 0;
+    *(short*)(canvassingScreen + Enum_ov003_02173c40_198) = 0;
+    *(short*)(canvassingScreen + Enum_ov003_02173c40_200) = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_208) = 0;
+    canvassingScreen[Enum_ov003_02173c40_212] = 0;
+    canvassingScreen[Enum_ov003_02173c40_213] = 0;
+    func_020a64bc((Struct_020a64bc*)(canvassingScreen + Enum_ov003_02173c40_216));
 
-    arg0[Enum_ov003_02173c40_236] = 0;
-    arg0[Enum_ov003_02173c40_237] = 0;
-    arg0[Enum_ov003_02173c40_238] = 0;
-    arg0[Enum_ov003_02173c40_239] = 0;
+    canvassingScreen[Enum_ov003_02173c40_236] = 0;
+    canvassingScreen[Enum_ov003_02173c40_237] = 0;
+    canvassingScreen[Enum_ov003_02173c40_238] = 0;
+    canvassingScreen[Enum_ov003_02173c40_239] = 0;
 #if defined(jpn)
-    *(int*)(arg0 + 0xec) = 0;
-    *(int*)(arg0 + 0xf0) = 0;
-#else
-#endif
-    *(int*)(arg0 + Enum_ov003_02173c40_240) = -1;
-    *(int*)(arg0 + Enum_ov003_02173c40_244) = -1;
-#if defined(jpn)
-    *(int*)(arg0 + 0x100) = 0;
-    *(int*)(arg0 + 0x104) = 0;
+    *(int*)(canvassingScreen + 0xec) = 0;
+    *(int*)(canvassingScreen + 0xf0) = 0;
 #else
 #endif
-    arg0[Enum_ov003_02173c40_266] = 0;
-    arg0[Enum_ov003_02173c40_267] = 0;
-    arg0[Enum_ov003_02173c40_284] = 0;
-    arg0[Enum_ov003_02173c40_285] = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_288) = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_292) = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_296) = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_300) = 0;
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_02173c40_304))->Reset();
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_240) = -1;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_244) = -1;
+#if defined(jpn)
+    *(int*)(canvassingScreen + 0x100) = 0;
+    *(int*)(canvassingScreen + 0x104) = 0;
+#else
+#endif
+    canvassingScreen[Enum_ov003_02173c40_266] = 0;
+    canvassingScreen[Enum_ov003_02173c40_267] = 0;
+    canvassingScreen[Enum_ov003_02173c40_284] = 0;
+    canvassingScreen[Enum_ov003_02173c40_285] = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_288) = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_292) = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_296) = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_300) = 0;
+    ((OBJSpriteSet*)(canvassingScreen + Enum_ov003_02173c40_304))->Reset();
 
-    ((SafeAllocator*)(arg0 + Enum_ov003_02173c40_388))->ResetAllocatorPointer();
-    ((SafeAllocator*)(arg0 + Enum_ov003_02173c40_408))->ResetAllocatorPointer();
-    ((SafeAllocator*)(arg0 + Enum_ov003_02173c40_428))->ResetAllocatorPointer();
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_02173c40_388))->ResetAllocatorPointer();
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_02173c40_408))->ResetAllocatorPointer();
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_02173c40_428))->ResetAllocatorPointer();
 
-    *(int*)(arg0 + Enum_ov003_02173c40_448) = 0;
-    *(int*)(arg0 + Enum_ov003_02173c40_452) = 0;
-    ResetStringList_020727d8((StringList_020727d8*)(arg0 + Enum_ov003_02173c40_456));
-    ResetStringList_020727d8((StringList_020727d8*)(arg0 + Enum_ov003_02173c40_464));
-    ResetStringList_020727d8((StringList_020727d8*)(arg0 + Enum_ov003_02173c40_472));
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_448) = 0;
+    *(int*)(canvassingScreen + Enum_ov003_02173c40_452) = 0;
+    ResetStringList_020727d8((StringList_020727d8*)(canvassingScreen + Enum_ov003_02173c40_456));
+    ResetStringList_020727d8((StringList_020727d8*)(canvassingScreen + Enum_ov003_02173c40_464));
+    ResetStringList_020727d8((StringList_020727d8*)(canvassingScreen + Enum_ov003_02173c40_472));
 
-    ResetLegacyBossMapGift_ov003_0217bcb8((Struct_ov003_02173c40*)(arg0 + Enum_ov003_02173c40_480));
+    ResetLegacyBossMapGift_ov003_0217bcb8((Struct_ov003_02173c40*)(canvassingScreen + Enum_ov003_02173c40_480));
 
-    arg0[Enum_ov003_02173c40_836] = 0;
+    canvassingScreen[Enum_ov003_02173c40_836] = 0;
 }

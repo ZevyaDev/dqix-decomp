@@ -26,18 +26,18 @@ extern struct Struct_ov017_021d83f0_2 data_ov017_021d83f0;
 
 struct Struct_ov017_021a3ef0_12 {
 	char unknown_0_[0xc];
-	int unknown_c_;
+	int loadTaskId_c_;
 	char unknown_10_[0x10 - 0x10];
-	SafeAllocator unknown1_10_;
+	SafeAllocator allocator_10_;
 };
 
-// USA: func_ov017_021b2200
-extern "C" ARM void func_ov017_021b2200(struct Struct_ov017_021a3ef0_12* arg0) {
-	if (arg0->unknown_c_ > -1) {
-		int var0 = (int)BackgroundLoader::GetInstance();
-		int var1 = arg0->unknown_c_;
-		((BackgroundLoader*)(var0))->RemoveTask((int)(var1));
-		arg0->unknown_c_ = -1;
+// USA: EndMenuTask_ov017_021b2200
+extern "C" ARM void EndMenuTask_ov017_021b2200(struct Struct_ov017_021a3ef0_12* menuTask) {
+	if (menuTask->loadTaskId_c_ > -1) {
+		int loader = (int)BackgroundLoader::GetInstance();
+		int loadTaskId = menuTask->loadTaskId_c_;
+		((BackgroundLoader*)(loader))->RemoveTask((int)(loadTaskId));
+		menuTask->loadTaskId_c_ = -1;
 	}
 
 	if (data_ov017_021d83f0.pCurrentMenu_4_ != 0) {
@@ -47,9 +47,9 @@ extern "C" ARM void func_ov017_021b2200(struct Struct_ov017_021a3ef0_12* arg0) {
 		func_020a1e54(1);
 	}
 
-	void* var2 = arg0->unknown1_10_.GetSignedAllocator();
-	if (var2 != NULL) {
-		arg0->unknown1_10_.Destroy();
-		func_02012da4(&gMainHeap_02114e20, var2);
+	void* bufferStart = menuTask->allocator_10_.GetSignedAllocator();
+	if (bufferStart != NULL) {
+		menuTask->allocator_10_.Destroy();
+		func_02012da4(&gMainHeap_02114e20, bufferStart);
 	}
 }

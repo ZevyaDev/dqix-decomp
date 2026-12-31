@@ -61,10 +61,10 @@ extern "C" void UpdateYesNoWindow_020e263c(struct YesNoWindow_020e263c_2 *yesNoW
 struct MenuLayout_0207fc6c;
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c *menuLayout, int ticks);
 struct Struct_ov003_0215fce8;
-extern "C" void func_ov003_021604d0(struct Struct_ov003_0215fce8 *arg0);
+extern "C" void DrawPattyPavoMenuIcons_ov003_021604d0(struct Struct_ov003_0215fce8 *pattyMenu);
 struct Struct_ov003_0215fce8_2;
 extern "C" void func_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *arg0);
-extern "C" int func_ov003_02160cc0(char *arg0);
+extern "C" int UpdateMemberInfoPanelTransition_ov003_02160cc0(char *pattyMenu);
 extern "C" void UpdateMemberInfoPanel_ov003_02167494(void *memberInfoPanel, int ticks);
 extern "C" void UpdatePattyMenuFontLoad_ov003_02160ec4(void *pattyMenu);
 extern "C" void UpdatePattyMenuMessage_ov003_02160f4c(void *pattyMenu);
@@ -136,7 +136,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
     if (subScreenPanel != 0) {
         UpdateMemberInfoPanel_ov003_02167494(subScreenPanel, ticks);
     }
-    func_ov003_021604d0((struct Struct_ov003_0215fce8 *) pattyMenu);
+    DrawPattyPavoMenuIcons_ov003_021604d0((struct Struct_ov003_0215fce8 *) pattyMenu);
     UpdatePattyMenuFontLoad_ov003_02160ec4(pattyMenu);
     if (*(short *) (pattyMenu + SO(0x484)) >= 0) {
         *(unsigned int *) (pattyMenu + SO(0x464)) &= ~1u;
@@ -156,7 +156,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
     if (menuLayout != 0) {
         UpdateMenuLayoutWindows_0207fc6c((struct MenuLayout_0207fc6c *) menuLayout, ticks);
     }
-    if (func_ov003_02160cc0((char *) pattyMenu) == 0) return 0;
+    if (UpdateMemberInfoPanelTransition_ov003_02160cc0((char *) pattyMenu) == 0) return 0;
     if (*(unsigned int *) (pattyMenu + SO(0x464)) & 0x1000) return 0;
     if (*(int *) (pattyMenu + SO(0x470)) != 0) {
         *(unsigned int *) (pattyMenu + SO(0x464)) &= ~0x1000000u;

@@ -42,7 +42,7 @@ void GetZone3D_02012fe4();int IsBattleMenuConfirmPressed_ov000_0217c594(void*,in
 void* FindPartyMemberPanel_ov000_02161318(void*,int);int IsPanelShown_ov000_0217f5dc(void*);
 void UpdateBattleMenuWindowText_ov000_02177038(void*,int,int,int,int);
 void OpenPanelMenu_ov000_02176634(void*,void*,int,int,int);
-int func_020dd3cc(int);int AddEquippedWeaponTypeBit_ov000_0217c514(int,int);
+int GetMemberBagWeaponTypeMask_020dd3cc(int);int AddEquippedWeaponTypeBit_ov000_0217c514(int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,int,int,int,int,int);
 void ConfigureBattleMenuCursors_ov000_0217c638(void*,int,int);
 }
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
             battleUI->weaponTypeRow_1d6e_=0;battleUI->memberListRow_1d6b_=0;battleUI->windowStackTop_1d68_++;battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]=5;
             if(party->memberCount_f7c_==1||hasNPCCompanion||lineUpMemberCount==1){
                 int protagonistIndex=(signed char)GetProtagonistObjectIndex_020100a8(gameState);
-                battleUI->weaponTypeMask_68_=func_020dd3cc(protagonistIndex);
+                battleUI->weaponTypeMask_68_=GetMemberBagWeaponTypeMask_020dd3cc(protagonistIndex);
                 battleUI->weaponTypeMask_68_=AddEquippedWeaponTypeBit_ov000_0217c514(protagonistIndex,battleUI->weaponTypeMask_68_);
                 battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]=6;
                 if(battleUI->weaponTypeMask_68_==0){

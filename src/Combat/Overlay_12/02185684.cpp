@@ -2,7 +2,7 @@
 #include <std_library_functions.h>
 
 extern "C" void* __clear(void*, int);
-extern "C" int func_ov012_021859f4(void*, unsigned char*, int, int);
+extern "C" int IsGlyphInList_ov012_021859f4(void*, unsigned char*, int, int);
 
 // USA: func_ov012_02185684
 extern "C" ARM int func_ov012_02185684(void* arg0, unsigned char* arg1,
@@ -87,14 +87,14 @@ extern "C" ARM int func_ov012_02185684(void* arg0, unsigned char* arg1,
                 var20 += var12;
                 var12 = strlen(reinterpret_cast<char*>(var19));
                 if (var20 == 0)
-                    var16 = func_ov012_021859f4(arg0, var19, var12, var11);
+                    var16 = IsGlyphInList_ov012_021859f4(arg0, var19, var12, var11);
                 else if (var20 == 1) {
                     unsigned int var27 = var19[0];
                     unsigned int var28 = var19[var12 - 1];
                     var16 = var27 <= var11 && var11 <= var28;
                 }
                 else if (var20 == 2)
-                    var16 = !func_ov012_021859f4(arg0, var19 + 1, var12 - 1, var11);
+                    var16 = !IsGlyphInList_ov012_021859f4(arg0, var19 + 1, var12 - 1, var11);
                 else if (var20 == 3) {
                     unsigned char* var29 = var19 + 1;
                     unsigned int var30 = var29[var12 - 2];

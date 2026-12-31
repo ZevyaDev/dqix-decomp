@@ -26,7 +26,7 @@ struct Struct_02097430 {
     short unknown_1a_;
     unsigned char unknown_1c_[4];
 };
-extern "C" Struct_02097430* func_02097430(Struct_02097430_2* arg0, int arg1);
+extern "C" Struct_02097430* FindMonsterListItem_02097430(Struct_02097430_2* monsterList, int monsterId);
 
 struct Struct_020abf60 {
     unsigned char unknown_0_[0x8c];
@@ -58,7 +58,7 @@ extern "C" ARM int func_020abf60(void* arg0) {
     for (var3 = 0; var3 < 0x15; var3++) {
         short var4 = *var2;
         var2++;
-        short var5 = func_02097430(static_cast<Struct_02097430_2*>(arg0), var4)->unknown_1a_ - 1;
+        short var5 = FindMonsterListItem_02097430(static_cast<Struct_02097430_2*>(arg0), var4)->unknown_1a_ - 1;
         var1[var5] |= 0x400;
     }
     return 1;

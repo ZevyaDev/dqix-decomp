@@ -7,8 +7,8 @@
 
 #include "NitroSDK/Cache.h"
 
-// USA: func_02028f54
-extern "C" ARM void func_02028f54(void) {
+// USA: LoadScreenBitmapScreenData_02028f54
+extern "C" ARM void LoadScreenBitmapScreenData_02028f54(void) {
     if (glyphBitmapContext.pBitmap_0_ == 0) {
         return;
     }
@@ -16,32 +16,32 @@ extern "C" ARM void func_02028f54(void) {
     if (glyphBitmapContext.pBitmap_0_ != 0) {
         memset(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
     }
-    unsigned short* var0 = static_cast<unsigned short*>(glyphBitmapContext.pBitmap_0_);
-    unsigned short var1 = 0;
-    int var2;
-    int var3;
-    for (var2 = 0; var2 < 24; var2++) {
-        for (var3 = 0; var3 < 32; var3++) {
-            *var0 = var1;
-            var0++;
-            var1++;
+    unsigned short* screenEntry = static_cast<unsigned short*>(glyphBitmapContext.pBitmap_0_);
+    unsigned short tileIndex = 0;
+    int i;
+    int j;
+    for (i = 0; i < 24; i++) {
+        for (j = 0; j < 32; j++) {
+            *screenEntry = tileIndex;
+            screenEntry++;
+            tileIndex++;
         }
     }
-    int var4 = data_020ef74c.mode_c_;
+    int mode = data_020ef74c.mode_c_;
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 32 * 24 * sizeof(unsigned short));
-    if (var4 == 3) {
+    if (mode == 3) {
         LoadToMainBG1ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
-    if (var4 == 4) {
+    if (mode == 4) {
         LoadToSubBG0ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
-    if (var4 == 5) {
+    if (mode == 5) {
         LoadToMainBG1ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
-    if (var4 == 6) {
+    if (mode == 6) {
         LoadToSubBG0ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }

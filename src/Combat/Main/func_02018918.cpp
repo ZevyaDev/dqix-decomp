@@ -12,41 +12,41 @@ struct ActiveZone_020fdd44 {
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 
-// USA: func_02018918
-extern "C" ARM void func_02018918(Zone3D* arg0, Struct_020134e0::Struct_02018300* arg1) {
-    BMDJEntry_02016874_2* var0 = FindDoorEntry_02018b34(arg0, arg1);
-    if (var0) {
-        var0->flags_2_ &= ~1;
-        var0->flags_2_ &= ~4;
-        for (int var1 = 0; var1 < arg0->unknown_82c_; ++var1) {
-            BMDJEntry_02016874_2* var2 = (*(BMDJEntry_02016874_2***)(arg0->unk_5f0 + 0x234))[var1];
-            if (var2->pParent_28_ == var0) {
-                var2->flags_2_ &= ~1;
+// USA: CloseDoorInstantly_02018918
+extern "C" ARM void CloseDoorInstantly_02018918(Zone3D* zone, Struct_020134e0::Struct_02018300* door) {
+    BMDJEntry_02016874_2* doorEntry = FindDoorEntry_02018b34(zone, door);
+    if (doorEntry) {
+        doorEntry->flags_2_ &= ~1;
+        doorEntry->flags_2_ &= ~4;
+        for (int i = 0; i < zone->unknown_82c_; ++i) {
+            BMDJEntry_02016874_2* collisionEntry = (*(BMDJEntry_02016874_2***)(zone->unk_5f0 + 0x234))[i];
+            if (collisionEntry->pParent_28_ == doorEntry) {
+                collisionEntry->flags_2_ &= ~1;
                 break;
             }
         }
-        if (arg1->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x20) {
-            short var3 = fix32ReduceAngle0To2Pi((short)(arg1->facing_20_ + 0x1922));
-            int var4 = fix32cos(var3);
-            Vector3fix var5;
-            var5.x = fix32sin(var3);
-            var5.y = 0;
-            var5.z = var4;
-            Vector3fix_Normalize(&var5, &var5);
-            Vector3fixMultiplyScalar(&var5, -arg1->typeData_2c_.unknown1_0_.unknown_40_, &var5);
-            Vector3fix var6;
-            Vector3fix_Normalize(&var5, &var6);
-            var0->slideDirection_48_ = var6;
-            Vector3fix var7;
-            Vector3fix_Add(&var0->position_8_, &var5, &var7);
-            var0->position_8_ = var7;
+        if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x20) {
+            short slideAngle = fix32ReduceAngle0To2Pi((short)(door->facing_20_ + 0x1922));
+            int slideAngleCosine = fix32cos(slideAngle);
+            Vector3fix slideOffset;
+            slideOffset.x = fix32sin(slideAngle);
+            slideOffset.y = 0;
+            slideOffset.z = slideAngleCosine;
+            Vector3fix_Normalize(&slideOffset, &slideOffset);
+            Vector3fixMultiplyScalar(&slideOffset, -door->typeData_2c_.unknown1_0_.unknown_40_, &slideOffset);
+            Vector3fix slideDirection;
+            Vector3fix_Normalize(&slideOffset, &slideDirection);
+            doorEntry->slideDirection_48_ = slideDirection;
+            Vector3fix closedPosition;
+            Vector3fix_Add(&doorEntry->position_8_, &slideOffset, &closedPosition);
+            doorEntry->position_8_ = closedPosition;
         }
-        arg1->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~1;
-        arg0->unk_830[0] = 15;
-        if (!(arg1->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
-            int var8 = GetDoorIndex_02018bc4(arg0, arg1);
-            ActiveZone_020fdd44* var9 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg0->currentZoneID_);
-            if (var9) var9->openDoorMask_4_ &= ~(1 << var8);
+        door->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~1;
+        zone->unk_830[0] = 15;
+        if (!(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
+            int doorIndex = GetDoorIndex_02018bc4(zone, door);
+            ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
+            if (activeZone) activeZone->openDoorMask_4_ &= ~(1 << doorIndex);
         }
     }
 }

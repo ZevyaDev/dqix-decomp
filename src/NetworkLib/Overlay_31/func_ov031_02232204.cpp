@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
-extern "C" int func_ov031_02235984(void**);
+extern "C" int GetFoundAccessPoints_ov031_02235984(void**);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" ARM void DisableButtonBarInput_ov031_02222e98(void);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_02232204(void) {
 
 	StopWifiSetupSoundEffect_ov031_022368e0();
 	void* var0;
-	int var1 = func_ov031_02235984(&var0);
+	int var1 = GetFoundAccessPoints_ov031_02235984(&var0);
 	if (var1 == 0) {
 		gAccessPointSearchingPage_ov031_02290cbc.unknown_0_ = 2;
 		OpenDialog_ov031_02237b2c(0xf, 1, 1, -1, 0);

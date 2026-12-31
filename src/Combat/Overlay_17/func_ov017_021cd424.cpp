@@ -12,13 +12,13 @@ extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 
 struct Struct_ov000_021633b8 {
-    unsigned short unknown_0_;
+    unsigned short itemId_0_;
     unsigned short unknown_2_0_ : 15;
     unsigned short unknown_3_7_ : 1;
-    unsigned char unknown_4_;
-    signed char unknown_5_;
+    unsigned char dropSlot_4_;
+    signed char memberIndex_5_;
 };
-extern "C" void func_ov000_021633b8(char* arg0, Struct_ov000_021633b8* arg1);
+extern "C" void AddBattleDrop_ov000_021633b8(char* battleScene, Struct_ov000_021633b8* drop);
 extern "C" void SetDropRecipientMask_ov000_02163404(void* battleScene, unsigned char dropRecipientMask);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 typedef void (*Type_ov017_021cd424)(void*, int);
@@ -51,11 +51,11 @@ extern "C" ARM void func_ov017_021cd424(int arg0, Struct_ov017_021cd424_2* arg1,
     unsigned char* var2 = (unsigned char*)func_ov017_021b8468(var0);
     if (!var2) return;
     Struct_ov000_021633b8 var3;
-    var3.unknown_0_ = arg1->itemId_6_;
+    var3.itemId_0_ = arg1->itemId_6_;
     var3.unknown_2_0_ = arg1->monsterId_8_;
-    var3.unknown_4_ = arg1->dropSlot_b_;
-    var3.unknown_5_ = arg1->memberIndex_c_;
-    func_ov000_021633b8((char*)var2, &var3);
+    var3.dropSlot_4_ = arg1->dropSlot_b_;
+    var3.memberIndex_5_ = arg1->memberIndex_c_;
+    AddBattleDrop_ov000_021633b8((char*)var2, &var3);
     if (arg1->dropRecipientMask_a_ >= 0) {
         ((Type_ov017_021cd424)SetDropRecipientMask_ov000_02163404)(var2, arg1->dropRecipientMask_a_);
     }

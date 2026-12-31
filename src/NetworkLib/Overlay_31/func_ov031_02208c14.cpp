@@ -19,7 +19,7 @@ extern "C" void func_ov031_0220c92c(unsigned char* arg0, unsigned short* arg1, i
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
 extern "C" void RestoreContextPriority_ov031_02207d3c(unsigned int priorPriority);
 extern "C" int GetBigNumberSign_ov031_0220bb4c(unsigned short* words, int wordCount);
-extern "C" void func_ov031_0220c6c4(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3, unsigned short* arg4);
+extern "C" void RaiseBigNumberToPowerModulo_ov031_0220c6c4(unsigned short* powerWords, unsigned short* baseWords, unsigned short* exponentWords, int wordCount, unsigned short* modulusWords);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short* difference, unsigned short* minuend, unsigned short* subtrahend, int wordCount);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short* product, unsigned short* multiplicand, unsigned short* multiplier, int wordCount);
 extern "C" void AddBigNumbers_ov031_0220bb7c(unsigned short* sum, unsigned short* firstAddend, unsigned short* secondAddend, int wordCount);
@@ -58,10 +58,10 @@ extern "C" ARM void DecryptPreMasterSecret_ov031_02208c14(unsigned char* preMast
     ConvertBytesToBigNumber_ov031_0220c8d0(keyWords, privateKey->firstExponent_18_.pBytes_4_, privateKey->firstExponent_18_.length_0_, wordCount);
     ConvertBytesToBigNumber_ov031_0220c8d0(primeWords, privateKey->firstPrime_8_.pBytes_4_, privateKey->firstPrime_8_.length_0_, wordCount);
     priorPriority = ApplySSLCalculationPriority_ov031_02207cf0();
-    func_ov031_0220c6c4(firstPower, valueWords, keyWords, wordCount, primeWords);
+    RaiseBigNumberToPowerModulo_ov031_0220c6c4(firstPower, valueWords, keyWords, wordCount, primeWords);
     ConvertBytesToBigNumber_ov031_0220c8d0(keyWords, privateKey->secondExponent_20_.pBytes_4_, privateKey->secondExponent_20_.length_0_, wordCount);
     ConvertBytesToBigNumber_ov031_0220c8d0(primeWords, privateKey->secondPrime_10_.pBytes_4_, privateKey->secondPrime_10_.length_0_, wordCount);
-    func_ov031_0220c6c4(secondPower, valueWords, keyWords, wordCount, primeWords);
+    RaiseBigNumberToPowerModulo_ov031_0220c6c4(secondPower, valueWords, keyWords, wordCount, primeWords);
     RestoreContextPriority_ov031_02207d3c(priorPriority);
     SubtractBigNumbers_ov031_0220bcbc(valueWords, firstPower, secondPower, wordCount);
     ConvertBytesToBigNumber_ov031_0220c8d0(keyWords, privateKey->secondPrimeInverse_28_.pBytes_4_, privateKey->secondPrimeInverse_28_.length_0_, wordCount);

@@ -46,7 +46,7 @@ struct TextWindowManager_0205d81c;
 extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
 struct TextWindowManager_0205def8;
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, int);
-extern "C" int func_020dd3cc(int arg0);
+extern "C" int GetMemberBagWeaponTypeMask_020dd3cc(int partyMemberIndex);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_02178d28_2* battleUI, int delay);
 extern "C" int AddEquippedWeaponTypeBit_ov000_0217c514(int memberIndex, int weaponTypeMask);
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
@@ -62,7 +62,7 @@ extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         int memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
         battleUI->weaponTypeRow_1d6e_ = 0;
-        battleUI->unknown_68_ = func_020dd3cc(memberIndex);
+        battleUI->unknown_68_ = GetMemberBagWeaponTypeMask_020dd3cc(memberIndex);
         battleUI->unknown_68_ = AddEquippedWeaponTypeBit_ov000_0217c514(memberIndex, battleUI->unknown_68_);
         if (battleUI->unknown_68_ == 0) {
             battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;

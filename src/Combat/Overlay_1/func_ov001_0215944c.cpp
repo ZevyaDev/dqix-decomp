@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
 extern "C" void BuildConstantSpeedMotionPath_ov001_021579ac(void* actorMotion);
-extern "C" void func_ov001_02157ae0(void* arg0, void* arg1, void* arg2);
+extern "C" void UpdateActorMotion_ov001_02157ae0(void* actorMotion, void* position, void* rotationY);
 
 struct Struct_ov001_02157acc {
 	unsigned char unknown_0_[0xc4];
-	int unknown_c4_;
+	int pointCount_c4_;
 	unsigned char unknown_c8_[0x464 - 0xc8];
-	int unknown_464_;
+	int isMoving_464_;
 };
-extern "C" void func_ov001_02157acc(struct Struct_ov001_02157acc* arg0);
+extern "C" void StartActorMotion_ov001_02157acc(struct Struct_ov001_02157acc* actorMotion);
 
 struct Struct_ov001_0215944c {
 	unsigned char unknown_0_[0x48];
@@ -28,10 +28,10 @@ struct Struct_ov001_0215944c {
 extern "C" ARM int func_ov001_0215944c(void* arg0, struct Struct_ov001_0215944c* arg1) {
 	if (arg1->unknown_48_ <= 0) {
 		BuildConstantSpeedMotionPath_ov001_021579ac(&arg1->unknown_11c_);
-		func_ov001_02157acc((struct Struct_ov001_02157acc*)&arg1->unknown_11c_);
+		StartActorMotion_ov001_02157acc((struct Struct_ov001_02157acc*)&arg1->unknown_11c_);
 		arg1->unknown_48_ = 1;
 	}
-	func_ov001_02157ae0(&arg1->unknown_11c_, &arg1->position_74_, &arg1->rotationY_84_);
+	UpdateActorMotion_ov001_02157ae0(&arg1->unknown_11c_, &arg1->position_74_, &arg1->rotationY_84_);
 	int var0 = (arg1->unknown_580_ == 0) ? 1 : 0;
 	if (var0) {
 		var0 = 0;

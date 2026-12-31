@@ -41,7 +41,7 @@ extern "C" void GetUserSettings_020c99c8(void* buffer);
 extern "C" void* VectorizedInvertedMemcpy(void* src, void* dst, int n);
 extern "C" int func_ov027_021dc680(void* arg0, struct Struct_ov031_022386d4* arg1, void* arg2, unsigned short arg3, int arg4);
 extern "C" void func_020c9be0(void);
-extern "C" int func_ov027_021dc8d4(int arg0, int arg1);
+extern "C" int SetMultibootTransferSettings_ov027_021dc8d4(int parentPacketSize, int maxChildCount);
 extern "C" void func_ov023_021d8a40(void* arg0);
 extern "C" void func_ov031_02238de4(void);
 extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
 	if (func_ov027_021dc680(gDownloadPlayState_ov031_02290d14->pWirelessBuffer_1b140_, &var1, arg0, arg1, 2) != 0) {
 		func_020c9be0();
 	}
-	func_ov027_021dc8d4(0x100, 1);
+	SetMultibootTransferSettings_ov027_021dc8d4(0x100, 1);
 	func_ov023_021d8a40((void*)func_ov031_02238de4);
 	SetDownloadPlayState_ov031_02239108(1);
 }

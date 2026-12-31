@@ -10,10 +10,10 @@
 
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 
-// USA: func_ov000_02162b70
-extern "C" ARM void func_ov000_02162b70(void* arg0, int arg1, unsigned char arg2) {
-	void* var0 = FindPartyMemberPanel_ov000_02161318((char*)arg0 + REGION_OFFSET_0, arg1);
-	if (var0 != 0) {
-		*((unsigned char*)var0 + REGION_OFFSET_1) = arg2;
+// USA: SetMemberCommandLocked_ov000_02162b70
+extern "C" ARM void SetMemberCommandLocked_ov000_02162b70(void* battleScene, int memberIndex, unsigned char isCommandLocked) {
+	void* panel = FindPartyMemberPanel_ov000_02161318((char*)battleScene + REGION_OFFSET_0, memberIndex);
+	if (panel != 0) {
+		*((unsigned char*)panel + REGION_OFFSET_1) = isCommandLocked;
 	}
 }

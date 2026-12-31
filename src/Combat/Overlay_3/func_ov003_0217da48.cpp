@@ -15,18 +15,18 @@ extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_02
 extern "C" void FillBGUnderTextWindows_0205da88(void*, int, int, int);
 extern "C" void func_ov003_0217e100(void* arg0);
 
-// USA: func_ov003_0217da48
-extern "C" ARM void func_ov003_0217da48(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    void* var1 = *(void**)(var0 + Enum_ov003_0217da48_144);
-    if (var1 != 0) {
-        signed char var2 = *(signed char*)(var0 + 4);
-        if (var2 == 2 || *(signed char*)(var0 + 5) == 0) {
-            ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)var1);
-            DrawTextWindows_0205d228((TextWindowManager_0205d228*)(*(void**)(var0 + Enum_ov003_0217da48_144)));
-            FillBGUnderTextWindows_0205da88(*(void**)(var0 + Enum_ov003_0217da48_144), 2, 1, 1);
-            FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(*(void**)(var0 + Enum_ov003_0217da48_144)));
+// USA: DrawRoomSelectMenu_ov003_0217da48
+extern "C" ARM void DrawRoomSelectMenu_ov003_0217da48(void* roomSelectMenu) {
+    unsigned char* roomSelectMenuBytes = (unsigned char*)roomSelectMenu;
+    void* windowManager = *(void**)(roomSelectMenuBytes + Enum_ov003_0217da48_144);
+    if (windowManager != 0) {
+        signed char state = *(signed char*)(roomSelectMenuBytes + 4);
+        if (state == 2 || *(signed char*)(roomSelectMenuBytes + 5) == 0) {
+            ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)windowManager);
+            DrawTextWindows_0205d228((TextWindowManager_0205d228*)(*(void**)(roomSelectMenuBytes + Enum_ov003_0217da48_144)));
+            FillBGUnderTextWindows_0205da88(*(void**)(roomSelectMenuBytes + Enum_ov003_0217da48_144), 2, 1, 1);
+            FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(*(void**)(roomSelectMenuBytes + Enum_ov003_0217da48_144)));
         }
     }
-    func_ov003_0217e100(arg0);
+    func_ov003_0217e100(roomSelectMenu);
 }

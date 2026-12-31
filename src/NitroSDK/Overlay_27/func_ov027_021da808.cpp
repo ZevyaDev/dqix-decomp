@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" unsigned int _u32_div_f(unsigned int arg0, unsigned int arg1);
-extern "C" int func_ov027_021daa34(int arg0, int arg1, int arg2);
+extern "C" int IsMultibootSegmentAddressValid_ov027_021daa34(int segmentIndex, int loadAddress, int size);
 extern void *gMultibootParent_ov027_021e33ec;
 
 struct Struct_ov027_021da808 {
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov027_021da808(Struct_ov027_021da808 *arg0, void *arg1) 
 		unsigned int var8 = _u32_div_f(var5 + var7 - 1, var7);
 		unsigned short var9 = (unsigned short)(var1[var6] + (unsigned short)var8);
 		int var10 = var4->loadAddress_4_;
-		if (!func_ov027_021daa34(var6, var10, var5)) {
+		if (!IsMultibootSegmentAddressValid_ov027_021daa34(var6, var10, var5)) {
 			return 0;
 		}
 		if (var6 < 2) {

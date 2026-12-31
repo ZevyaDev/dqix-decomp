@@ -13,11 +13,11 @@ struct BGImage_02020fc4_3 {
     unsigned short bgIndex_18_;
 };
 
-extern "C" void func_0203b8bc(void* arg0, int arg1, int arg2, int arg3, int arg4,
-                              unsigned int arg5, int arg6, int arg7, int arg8);
+extern "C" void CopyToBGScreenBuffer_0203b8bc(void* bgVRAMManager, int isSubScreen, int bgIndex, int x, int y,
+                              unsigned int screenData, int width, int height, int firstTile);
 
 // USA: DrawBGImage_0203bcb8
 extern "C" ARM void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y) {
-    func_0203b8bc(&gBGVRAMManager_02105254, image->isSubScreen_16_, image->bgIndex_18_, x, y,
+    CopyToBGScreenBuffer_0203b8bc(&gBGVRAMManager_02105254, image->isSubScreen_16_, image->bgIndex_18_, x, y,
                   image->screenData_8_, image->width_0_, image->height_1_, image->characterBase_14_);
 }

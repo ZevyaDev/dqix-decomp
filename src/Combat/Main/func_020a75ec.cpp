@@ -57,7 +57,7 @@ extern "C" void* func_0205ec34();
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void func_ov017_021a93f0(GameResources*, int, int);
+extern "C" void QueueShipPromptTask_ov017_021a93f0(GameResources*, int, int);
 
 #if defined(jpn)
 enum { Enum_020a75ec_10100 = 0x27b4, Enum_020a75ec_10112 = 0x27c0 };
@@ -141,7 +141,7 @@ extern "C" ARM void UpdateShip_020a75ec(Struct_020a75ec* ship) {
             ship->unknown_15a_ = 0;
             ship->isControllable_154_ = 0;
             SetMotion_02033b88((Struct_02010604*)ship, 0);
-            func_ov017_021a93f0(gameResources, 0, 1);
+            QueueShipPromptTask_ov017_021a93f0(gameResources, 0, 1);
         }
     }
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int ClassifyDouble_0200aa74(double value);
-extern "C" double func_02008da4(double arg0, double arg1);
+extern "C" double CopySignToValue_02008da4(double value, double signSource);
 
 static const double two54 = 1.80143985094819840000e+16;
 static const double twom54 = 5.55111512312578270212e-17;
@@ -34,7 +34,7 @@ extern "C" ARM double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo
     }
     exponentBits = exponentBits + powerOfTwo;
     if (exponentBits > 0x7fe) {
-        return big * func_02008da4(big, value);
+        return big * CopySignToValue_02008da4(big, value);
     }
     if (exponentBits > 0) {
         ((int*)&value)[1] = (highWord & 0x800fffff) | (exponentBits << 20);
@@ -42,9 +42,9 @@ extern "C" ARM double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo
     }
     if (exponentBits <= -54) {
         if (powerOfTwo > 50000) {
-            return big * func_02008da4(big, value);
+            return big * CopySignToValue_02008da4(big, value);
         } else {
-            return tiny * func_02008da4(tiny, value);
+            return tiny * CopySignToValue_02008da4(tiny, value);
         }
     }
     exponentBits += 54;

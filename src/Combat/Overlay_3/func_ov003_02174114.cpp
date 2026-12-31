@@ -97,7 +97,7 @@ extern "C" void StartMessage_0204500c(Struct_ov003_02174114 *, int, int, int);
 #endif
 extern "C" void SaveMainBGControl_02074af4(void *);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void *, int, int);
-extern "C" void func_ov003_02174408(Struct_ov003_02174114_4 *);
+extern "C" void ResetShopData_ov003_02174408(Struct_ov003_02174114_4 *);
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4 *, RepeatedKey_02081ee4_2 *);
 extern "C" void InitTextWindow_0204c684(void *);
 extern "C" unsigned char GetOwnPartyOrder_02011494(char *, void *);
@@ -136,7 +136,7 @@ extern "C" ARM void InitShop_ov003_02174114(Struct_ov003_02174114_3 *shop) {
     InitItemInfoPanel_ov023_021dc134((char *) shop + 0x3c, -1, 0);
     ((OBJSpriteSet*)(shop->spriteSet_7d8_))->Reset();
     shop->pMetatiles_830_ = 0;
-    func_ov003_02174408((Struct_ov003_02174114_4 *) shop->shopData_834_);
+    ResetShopData_ov003_02174408((Struct_ov003_02174114_4 *) shop->shopData_834_);
     InitKeyRepeat_02081ee4((KeyRepeat_02081ee4 *) shop->keyRepeat_88c_, (RepeatedKey_02081ee4_2 *) shop->repeatedKey_898_);
     shop->pMenuLayout_89c_ = 0;
     for (int i = 0; i < 2; i++)

@@ -11,9 +11,9 @@ enum { Enum_020a9d78_32376 = 0x7e78 };
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void* GetZone3D_02012fe4();
 struct Struct_0201bc7c;
-extern "C" void func_0201bc7c(struct Struct_0201bc7c* arg0, unsigned short arg1);
+extern "C" void SetSavedOpenDoorMask_0201bc7c(struct Struct_0201bc7c* zone, unsigned short openDoorMask);
 struct Struct_0201bc88;
-extern "C" void func_0201bc88(struct Struct_0201bc88* arg0, unsigned short arg1);
+extern "C" void SetSavedBrokenPotOrBarrelMask_0201bc88(struct Struct_0201bc88* zone, unsigned short brokenPotOrBarrelMask);
 
 struct Struct_02109bf4_6 {
     unsigned char unknown_0_[0xc8];
@@ -71,8 +71,8 @@ extern "C" ARM int func_020a9d78(void* arg0) {
     var2->unknown_7_ = 1;
 
     void* var3 = GetZone3D_02012fe4();
-    func_0201bc7c((struct Struct_0201bc7c*)var3, var0->openDoorMask_12_);
-    func_0201bc88((struct Struct_0201bc88*)var3, var0->brokenPotOrBarrelMask_10_);
+    SetSavedOpenDoorMask_0201bc7c((struct Struct_0201bc7c*)var3, var0->openDoorMask_12_);
+    SetSavedBrokenPotOrBarrelMask_0201bc88((struct Struct_0201bc88*)var3, var0->brokenPotOrBarrelMask_10_);
 
     gMusicManager_02109bf4.unknown_c8_3_ = (var0->unknown_14_ != 0);
 

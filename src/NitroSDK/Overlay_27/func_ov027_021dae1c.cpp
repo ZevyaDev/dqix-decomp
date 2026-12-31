@@ -11,8 +11,8 @@ struct Struct_ov027_021dd940_3 {
 
 extern Struct_ov027_021dd940_3 gMultibootHostInfoSender_ov027_021dd940;
 
-// USA: func_ov027_021dae1c
-extern "C" ARM void func_ov027_021dae1c(void) {
+// USA: ResetMultibootHostInfoProgress_ov027_021dae1c
+extern "C" ARM void ResetMultibootHostInfoProgress_ov027_021dae1c(void) {
 	gMultibootHostInfoSender_ov027_021dd940.unknown_25_ = 0;
 	gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_26_ = 0;
 	gMultibootHostInfoSender_ov027_021dd940.chunkIndex_27_ = 0;

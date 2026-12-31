@@ -13,18 +13,18 @@ struct Mutex;
 void UnlockMutex(Mutex*);
 extern "C" void CancelHTTPRequest_ov031_02217e70(char *request);
 
-// USA: func_ov031_022169a0
-extern "C" ARM void func_ov031_022169a0(void) {
-	char *var0 = gAccountRequest_ov031_0224e5e8.pWork_8_;
-	if (var0 == 0) return;
-	LockMutex((Mutex*)(var0 + 0x1000 + 0x3d8));
+// USA: StopAccountRequest_ov031_022169a0
+extern "C" ARM void StopAccountRequest_ov031_022169a0(void) {
+	char *accountRequest = gAccountRequest_ov031_0224e5e8.pWork_8_;
+	if (accountRequest == 0) return;
+	LockMutex((Mutex*)(accountRequest + 0x1000 + 0x3d8));
 	*(int*)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x1000 + 0x3f0) = 1;
 	UnlockMutex((Mutex*)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x3d8 + 0x1000));
-	char *var1 = *(char**)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x1000 + 0x314);
-	if (var1 != 0) {
-		CancelHTTPRequest_ov031_02217e70(var1);
+	char *request = *(char**)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x1000 + 0x314);
+	if (request != 0) {
+		CancelHTTPRequest_ov031_02217e70(request);
 	}
-	var0 = gAccountRequest_ov031_0224e5e8.pWork_8_;
-	if (*(int*)(var0 + 0x1000 + 0x384) == 0) return;
-	AwaitContextCompletion((ProcessorContext*)(var0 + 0x1000 + 0x318));
+	accountRequest = gAccountRequest_ov031_0224e5e8.pWork_8_;
+	if (*(int*)(accountRequest + 0x1000 + 0x384) == 0) return;
+	AwaitContextCompletion((ProcessorContext*)(accountRequest + 0x1000 + 0x318));
 }

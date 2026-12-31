@@ -2,7 +2,7 @@
 
 
 extern "C" int GetSelectedItemListItem_ov004_021551a8(void* menu);
-extern "C" int func_ov004_02155b6c(void* arg0);
+extern "C" int SortItemListAndRedrawLabels_ov004_02155b6c(void* menu);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
@@ -60,7 +60,7 @@ extern "C" ARM int ToggleItemListSortOrder_ov004_02155bbc(void* menu) {
     gItemListCompletion_ov004_021707c4->sortOrder_10_++;
     gItemListCompletion_ov004_021707c4->sortOrder_10_ &= 1;
 
-    func_ov004_02155b6c(menu);
+    SortItemListAndRedrawLabels_ov004_02155b6c(menu);
 
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);
     void* sortListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x39);

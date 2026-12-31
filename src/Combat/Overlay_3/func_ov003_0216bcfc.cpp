@@ -71,7 +71,7 @@ struct PacEntry_02020aec;
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion *allocator, void *block);
-extern "C" void func_ov003_021700bc(Struct_ov003_0216bcfc *arg0);
+extern "C" void InitGuestList_ov003_021700bc(Struct_ov003_0216bcfc *guestList);
 extern "C" void *func_0202ae18();
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288();
 extern "C" void CloseMessageWindow_02043124(void *window);
@@ -85,7 +85,7 @@ extern char data_ov003_0217e985[];
 extern "C" void func_ov003_0216d8d4(void *arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAllocator *allocator);
 #endif
-extern "C" int func_ov003_0216e124(void *arg0);
+extern "C" int UpdateGuestList_ov003_0216e124(void *guestList);
 extern "C" void CloseGuestList_ov003_021700dc(void *guestList);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         VectorizedMemset(var4, 0, 0x8000);
         arg0->serviceAllocator_12d4_.CreateTypeA(var4, 0x8000);
         arg0->serviceAllocator_12d4_.Reset();
-        func_ov003_021700bc((Struct_ov003_0216bcfc *) arg0->unknown_410_);
+        InitGuestList_ov003_021700bc((Struct_ov003_0216bcfc *) arg0->unknown_410_);
         AllocateGuestListBuffers_ov003_0216e02c(arg0->unknown_410_, &arg0->serviceAllocator_12d4_);
         arg0->pStringList_4e8_ = &arg0->unknown_1324_;
         char var5[0x20];
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         CloseMessageWindow_02043124(var3);
     }
     if (arg0->step_6_ == 1) {
-        if (func_ov003_0216e124(arg0->unknown_410_) == 0) arg0->step_6_ = 2;
+        if (UpdateGuestList_ov003_0216e124(arg0->unknown_410_) == 0) arg0->step_6_ = 2;
     }
     if (arg0->step_6_ == 2) {
         CloseGuestList_ov003_021700dc(arg0->unknown_410_);

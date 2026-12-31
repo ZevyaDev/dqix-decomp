@@ -2,7 +2,6 @@
 #include "Resource/FontBankLoader.h"
 #if defined(jpn)
 #define REGION_VALUE(j,u) j
-#define func_ov008_02188d74 func_ov008_02189a9c
 #else
 #define REGION_VALUE(j,u) u
 #endif
@@ -226,7 +225,7 @@ struct BGLayer_02020cb8_2;
 extern "C" int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_02184a4c_12* battleRecords, int isClearRecords);
 struct Sprite_02043368_2;
 struct SpriteAnimationList_02043368;
-extern "C" int func_ov008_02188d74(Struct_ov008_02184a4c_12* arg0);
+extern "C" int LoadBattleRecordsSubScreenSprites_ov008_02188d74(Struct_ov008_02184a4c_12* battleRecords);
 struct TextureVRAMArea_0203d028;
 struct ObjectArchiveLoadInfo;
 struct Vector3i;
@@ -467,7 +466,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             battleRecords->step_b11_++;
         }
     } else if (step == 7) {
-        if (func_ov008_02188d74(battleRecords) != 0) {
+        if (LoadBattleRecordsSubScreenSprites_ov008_02188d74(battleRecords) != 0) {
             if (battleRecords->inline_ov008_02184a4c_12(0x80)) {
                 battleRecords->step_b11_ = 9;
             } else {

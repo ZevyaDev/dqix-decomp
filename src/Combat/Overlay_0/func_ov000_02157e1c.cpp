@@ -43,13 +43,13 @@ extern "C" void AddCombatantMessagesAction_ov000_0215cac8(struct Random* battle,
 extern "C" void __clear(void* arg0, unsigned int arg1);
 int NextRandomMax(struct Random* random, int max);
 extern "C" void func_02088dc8(unsigned char* arg0);
-extern "C" int func_ov000_0215830c(GameObject* arg0);
+extern "C" int HasFocusPocus_ov000_0215830c(GameObject* combatant);
 extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
-extern "C" int func_ov000_02158324(GameObject* arg0);
+extern "C" int HasRestorativeRainstorm_ov000_02158324(GameObject* combatant);
 extern "C" void ClearRestorativeRainstorm_02088bd4(unsigned char* stats);
-extern "C" int func_ov000_02156af0(GameObject* arg0);
+extern "C" int HasKnightWatch_ov000_02156af0(GameObject* combatant);
 extern "C" void func_02089194(unsigned char* arg0);
-extern "C" int func_ov000_02156b08(GameObject* arg0);
+extern "C" int HasSoulAsylum_ov000_02156b08(GameObject* combatant);
 extern "C" void ClearSoulAsylum_020890a4(unsigned char* stats);
 extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int unused, int index);
 
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
         }
         stats = TIMERS(combatant);
 
-        if (func_ov000_0215830c(combatant)) {
+        if (HasFocusPocus_ov000_0215830c(combatant)) {
             float focusPocusRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->focusPocusWearOffCount_8b_ != 0) {
                 stats->focusPocusWearOffCount_8b_--;
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             }
         }
 
-        if (func_ov000_02158324(combatant)) {
+        if (HasRestorativeRainstorm_ov000_02158324(combatant)) {
             float rainstormRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->restorativeRainstormWearOffCount_8c_ != 0) {
                 stats->restorativeRainstormWearOffCount_8c_--;
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             }
         }
 
-        if (func_ov000_02156af0(combatant)) {
+        if (HasKnightWatch_ov000_02156af0(combatant)) {
             float knightWatchRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->knightWatchWearOffCount_9f_ != 0) {
                 stats->knightWatchWearOffCount_9f_--;
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             }
         }
 
-        if (func_ov000_02156b08(combatant)) {
+        if (HasSoulAsylum_ov000_02156b08(combatant)) {
             if (stats->soulAsylumWearOffCount_9d_ != 0) {
                 stats->soulAsylumWearOffCount_9d_--;
                 if (gLowEffectWearOffChances_ov000_02182bd4[stats->soulAsylumWearOffCount_9d_] > soulAsylumRoll) {

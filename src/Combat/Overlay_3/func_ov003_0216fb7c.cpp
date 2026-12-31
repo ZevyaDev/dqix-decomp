@@ -8,8 +8,8 @@ struct SpriteAnimation_0205a254_2;
 
 extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254*, int, short, short);
 
-// JPN: func_ov003_0216fb7c
-extern "C" ARM void func_ov003_0216fb7c(char* arg0) {
+// JPN: DrawGuestListCloseButton_ov003_021702e4
+extern "C" ARM void DrawGuestListCloseButton_ov003_021702e4(char* arg0) {
     if (arg0[1] == 0 || arg0[1] == 1) return;
     SpriteAnimationList_0205a254* var0 = *(SpriteAnimationList_0205a254**)(arg0 + 0xa4);
     if (var0 == NULL) return;

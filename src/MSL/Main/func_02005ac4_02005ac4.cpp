@@ -4,7 +4,7 @@ extern "C" ARM double _dadd(double arg0, double arg1);
 extern "C" ARM double _dsub(double arg0, double arg1);
 extern "C" ARM double _ddiv(double arg0, double arg1);
 extern "C" ARM double GetAbsoluteValue_02008f3c(double value);
-extern "C" ARM double func_02008848(double arg0);
+extern "C" ARM double ComputeArctan_02008848(double value);
 
 // USA: func_02005ac4
 extern "C" ARM double func_02005ac4(double arg0, double arg1) {
@@ -19,7 +19,7 @@ extern "C" ARM double func_02005ac4(double arg0, double arg1) {
         ((var2 | ((var5 | -var5) >> 31)) > 0x7ff00000)) {
         return _dadd(arg1, arg0);
     }
-    if (((var0 - 0x3ff00000) | (int)var3) == 0) return func_02008848(arg0);
+    if (((var0 - 0x3ff00000) | (int)var3) == 0) return ComputeArctan_02008848(arg0);
 
     int var6 = ((var1 >> 31) & 1) | ((var0 >> 30) & 2);
 
@@ -65,7 +65,7 @@ extern "C" ARM double func_02005ac4(double arg0, double arg1) {
     } else if (var0 < 0 && var7 < -60) {
         var8 = 0.0;
     } else {
-        var8 = func_02008848(GetAbsoluteValue_02008f3c(_ddiv(arg0, arg1)));
+        var8 = ComputeArctan_02008848(GetAbsoluteValue_02008f3c(_ddiv(arg0, arg1)));
     }
 
     switch (var6) {

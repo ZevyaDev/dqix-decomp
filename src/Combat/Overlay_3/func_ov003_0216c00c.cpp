@@ -58,7 +58,7 @@ extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void StopCanvassingWireless_ov003_02170d38(char*);
 class Struct_ov003_0216c00c;
 extern "C" int func_ov003_021714a0(Struct_ov003_0216c00c* arg0);
-extern "C" void func_ov003_02173c40(char* arg0);
+extern "C" void ResetCanvassingScreen_ov003_02173c40(char* canvassingScreen);
 extern "C" void func_ov003_021726f8(char* arg0, SafeAllocator* arg1);
 extern "C" void VectorizedMemset(void*, int, int);
 extern "C" void VectorizedInvertedMemcpy(void* dst, void* src, int size);
@@ -337,7 +337,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         }
         void* var16 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800);
         ((SafeAllocator*)(reception + 0x164 + 0x1000))->CreateTypeA(var16, 0x13800);
-        func_ov003_02173c40(reception + 0xda0);
+        ResetCanvassingScreen_ov003_02173c40(reception + 0xda0);
         func_ov003_021726f8(reception + 0xda0, (SafeAllocator*)(reception + 0x164 + 0x1000));
         Struct_ov003_0216c00c* var17 = (Struct_ov003_0216c00c*)(reception + 0x368 + 0x400);
         if (var17 != 0) {
@@ -848,7 +848,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         }
         void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800);
         ((SafeAllocator*)(reception + 0x2d4 + 0x1000))->CreateTypeA(block, 0x13800);
-        func_ov003_02173c40(reception + 0x31c + 0xc00);
+        ResetCanvassingScreen_ov003_02173c40(reception + 0x31c + 0xc00);
         func_ov003_021726f8(reception + 0x31c + 0xc00, (SafeAllocator*)(reception + 0x2d4 + 0x1000));
         Struct_ov003_0216c00c* tagMode = (Struct_ov003_0216c00c*)(reception + 0x7e0);
         if (tagMode != 0) {

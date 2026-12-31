@@ -8,9 +8,9 @@ extern "C" void* GetAccessPointSSID_ov031_0220f084(int outSSIDLength);
 
 struct Struct_ov031_02213504 {
 	unsigned char unknown_0_[0x17];
-	unsigned char unknown_17_;
-	char unknown_18_[0xa];
-	unsigned char unknown_22_;
+	unsigned char accessPointInfoNumber_17_;
+	char accessPointInfoText_18_[0xa];
+	unsigned char presetAccessPointInfoNumber_22_;
 };
 
 struct Struct_ov031_0224e5c4_8 {
@@ -20,33 +20,33 @@ struct Struct_ov031_0224e5c4_8 {
 
 extern Struct_ov031_0224e5c4_8 gWifiConnectionBuffers_ov031_0224e5c4;
 
-// USA: func_ov031_02213504
-extern "C" ARM void func_ov031_02213504(unsigned int arg0) {
-	Struct_ov031_02213504* var0 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
-	unsigned int var1 = var0->unknown_22_;
-	if (var1 == 0) {
-		var1 = GetConnectionIndexFromSSIDIndex_ov031_022135ac(arg0);
+// USA: RecordAccessPointInfo_ov031_02213504
+extern "C" ARM void RecordAccessPointInfo_ov031_02213504(unsigned int ssidIndex) {
+	Struct_ov031_02213504* connectionControl = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
+	unsigned int accessPointInfoNumber = connectionControl->presetAccessPointInfoNumber_22_;
+	if (accessPointInfoNumber == 0) {
+		accessPointInfoNumber = GetConnectionIndexFromSSIDIndex_ov031_022135ac(ssidIndex);
 	}
 
-	var0 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
-	var0->unknown_17_ = var1;
-	void* var2 = GetAccessPointSSID_ov031_0220f084(0);
-	if (var2 != NULL) {
-		InvalidateDataCacheRange(var2, 0x20);
-		var0 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
-		func_ov031_02215778((int)var2, var0->unknown_18_);
+	connectionControl = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
+	connectionControl->accessPointInfoNumber_17_ = accessPointInfoNumber;
+	void* ssid = GetAccessPointSSID_ov031_0220f084(0);
+	if (ssid != NULL) {
+		InvalidateDataCacheRange(ssid, 0x20);
+		connectionControl = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
+		func_ov031_02215778((int)ssid, connectionControl->accessPointInfoText_18_);
 	}
 
-	int var3 = 0;
-	char* var4 = (char*)gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
-	Struct_ov031_02213504* var5 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
+	int characterIndex = 0;
+	char* characterCursor = (char*)gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
+	Struct_ov031_02213504* checkedControl = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
 	do {
-		signed char var6 = *(var4 + 0x18);
-		if (var6 < 0x20 || var6 > 0x7e) {
-			VectorizedMemset(var5->unknown_18_, 0, 0xa);
+		signed char infoCharacter = *(characterCursor + 0x18);
+		if (infoCharacter < 0x20 || infoCharacter > 0x7e) {
+			VectorizedMemset(checkedControl->accessPointInfoText_18_, 0, 0xa);
 			return;
 		}
-		var3++;
-		var4++;
-	} while (var3 < 0xa);
+		characterIndex++;
+		characterCursor++;
+	} while (characterIndex < 0xa);
 }
