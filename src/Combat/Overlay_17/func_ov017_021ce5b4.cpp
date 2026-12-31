@@ -46,7 +46,7 @@ struct Struct_ov017_021ce5b4_3 {
     Struct_02000c9c_61 unknown_100_;
 };
 
-extern "C" Struct_ov017_021ce5b4_3* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov017_021ce5b4_3* func_02053c6c(unsigned char* arg0);
 
 static inline Struct_02000c9c_61* inline_ov017_021ce5b4(Struct_ov017_021ce5b4_3* arg0) {
     return &arg0->unknown_100_;

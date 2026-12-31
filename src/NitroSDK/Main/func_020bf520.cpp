@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 
 struct Struct_020bf520 {
     char unknown_0_[0x11c];

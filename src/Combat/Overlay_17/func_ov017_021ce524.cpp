@@ -48,7 +48,7 @@ struct Struct_ov017_021ce524_5 {
     Struct_ov017_021ce524_4 unknown_100_;
 };
 
-extern "C" Struct_ov017_021ce524_5* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov017_021ce524_5* func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021ce524_6 {
     short memberIndex_0_;
