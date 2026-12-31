@@ -19,7 +19,7 @@ extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 
 struct Struct_0203f430_3 {
     char unknown_0_[8];
-    unsigned int unknown_8_;
+    unsigned int size_8_;
     void* unknown_c_;
 };
 
@@ -28,7 +28,7 @@ struct Struct_0203f430_4 {
     char unknown_0_[4];
     unsigned short unknown_4_;
     char unknown_6_[2];
-    struct Struct_0203f430_3* unknown_8_;
+    struct Struct_0203f430_3* pPieces_8_;
     int unknown_c_;
     const void* unknown_10_;
 };
@@ -64,12 +64,12 @@ extern "C" ARM void func_0203f430(struct Struct_0203f430* arg0) {
 
     unsigned int var2 = var1->unknown_10_[arg0->currentFrameIndex_34_];
     struct Struct_0203f430_4* var3 = func_0203f354((struct Struct_0203f2b0_2*)((char*)var0 + 0x10), var2);
-    if (var3 == 0 || var3->unknown_8_ == 0) return;
+    if (var3 == 0 || var3->pPieces_8_ == 0) return;
 
-    struct Struct_0203f430_3* var4 = var3->unknown_8_;
+    struct Struct_0203f430_3* var4 = var3->pPieces_8_;
     int var5;
     for (var5 = 0; var5 < var3->unknown_4_; var5++, var4++) {
-        CleanInvalidateCacheRange((const void*)(var4->unknown_c_), var4->unknown_8_);
+        CleanInvalidateCacheRange((const void*)(var4->unknown_c_), var4->size_8_);
     }
 
     CleanInvalidateCacheRange((const void*)(var0->unknown_20_), var0->unknown_1c_ << 1);

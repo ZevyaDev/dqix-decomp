@@ -22,7 +22,7 @@ struct Struct_ov023_021e83c8 {
 struct Struct_ov023_021fd75c_2 {
     unsigned char unknown_0_[Enum_ov023_021e83c8_56];
     int unknown_38_;
-    int unknown_3c_;
+    int secondNumberWidth_3c_;
 };
 }
 
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
     var4[0] = var0->playTimeHours_60e_;
     var4[1] = var0->playTimeMinutes_610_;
     var5[0] = data_ov023_021fd75c.unknown_38_;
-    var5[1] = data_ov023_021fd75c.unknown_3c_;
+    var5[1] = data_ov023_021fd75c.secondNumberWidth_3c_;
 
     var2 = var5;
     var3 = 0;

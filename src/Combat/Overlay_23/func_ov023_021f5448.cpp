@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Memory/SafeAllocator.h"
 
-struct Struct_ov023_021f5448 { unsigned int unknown_0_0_ : 12; };
+struct Struct_ov023_021f5448 { unsigned int entryCount_0_0_ : 12; };
 extern "C" unsigned int func_ov023_021f5524(struct Struct_ov023_021f5448* arg0);
 
 struct Struct_ov023_021f5448_2 {

@@ -16,7 +16,7 @@ struct Struct_020be828 {
 
 struct Struct_020be828_3 {
     char unknown_0_[0x18];
-    unsigned long unknown_18_;
+    unsigned long dataOffset_18_;
 };
 
 struct Struct_020bc454;
@@ -64,7 +64,7 @@ extern "C" ARM int func_020be828(void* arg0, int arg1, int arg2, int arg3,
         return 0;
     }
 
-    func_020bc4f8((Struct_020bc4f8_3*)var0, (int)((unsigned char*)var2 + var2->unknown_18_), 0,
+    func_020bc4f8((Struct_020bc4f8_3*)var0, (int)((unsigned char*)var2 + var2->dataOffset_18_), 0,
                                     (int)var3);
 
     SetSoundHandleVolume_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.volume_2_);

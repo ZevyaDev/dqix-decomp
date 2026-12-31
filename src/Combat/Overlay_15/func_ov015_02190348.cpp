@@ -16,7 +16,7 @@ extern "C" void DrawViewerModel_ov015_0218f22c(void* viewerModel);
 struct Struct_ov015_02190348 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void DrawBoxSides_0208b610(struct Struct_ov015_02190348 position, unsigned short color, int width, int height, int depth, short rotationY);
 
-struct Struct_ov015_02190348_2 { void* unknown_0_; struct Struct_ov015_02190348_2* unknown_4_; };
+struct Struct_ov015_02190348_2 { void* unknown_0_; struct Struct_ov015_02190348_2* pNext_4_; };
 
 struct Struct_ov015_02190348_3 {
     char unknown_0_[0x2c];
@@ -52,6 +52,6 @@ extern "C" ARM void func_ov015_02190348(struct Struct_ov015_02190348_3* arg0) {
     struct Struct_ov015_02190348_2* var2 = arg0->pFirstModelNode_2c_;
     while (var2 != 0) {
         DrawViewerModel_ov015_0218f22c(var2->unknown_0_);
-        var2 = var2->unknown_4_;
+        var2 = var2->pNext_4_;
     }
 }

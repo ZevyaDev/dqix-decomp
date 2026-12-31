@@ -31,7 +31,7 @@ struct Struct_020b1020 {
 
 struct Struct_020b1540_2 {
     const Struct_020b1540* unknown_0_;
-    const unsigned char* unknown_4_;
+    const unsigned char* pGlyphBits_4_;
 };
 
 struct Struct_020b1540_3 {
@@ -145,7 +145,7 @@ extern "C" ARM void func_020b1540(const Struct_020b1540_3* arg0, const Struct_02
     {
         Struct_020b1300 var20;
 
-        var20.pGlyphBits_4_ = arg5->unknown_4_;
+        var20.pGlyphBits_4_ = arg5->pGlyphBits_4_;
         var20.glyphWidth_10_ = var7;
         var20.glyphHeight_14_ = var8;
         var20.colorOffset_24_ = (unsigned int)(arg4 - 1);

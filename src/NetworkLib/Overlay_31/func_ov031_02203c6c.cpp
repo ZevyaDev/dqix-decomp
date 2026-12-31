@@ -21,9 +21,9 @@ struct Struct_ov031_0224c980_12 {
     void* pDHCPSendBuffer_12c_;
 };
 struct Struct_ov031_0224ca00_2 {
-    int unknown_0_;
+    int ipAddress_0_;
     unsigned char unknown_4_[6];
-    unsigned short unknown_a_;
+    unsigned short lastUsedTime_a_;
 };
 struct Struct_ov031_0224cca8_3 {
     int unknown_0_;
@@ -34,7 +34,7 @@ struct Struct_ov031_0224cca8_3 {
     void* pPacketBuffer_34_;
 };
 struct Struct_ov031_02203c6c {
-    ProcessorContext* unknown_0_;
+    ProcessorContext* pContext_0_;
     int unknown_4_;
     unsigned char unknown_8_;
     unsigned char unknown_9_[7];
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         var3 = data_ov031_0224ca00;
         var0 = 0;
         do {
-            if (var3->unknown_0_ && (short)(var2 - var3->unknown_a_) > 957) var3->unknown_0_ = 0;
+            if (var3->ipAddress_0_ && (short)(var2 - var3->lastUsedTime_a_) > 957) var3->ipAddress_0_ = 0;
             var3++;
         } while (++var0 < 8);
         if (gIPStack_ov031_0224c980.gatewayIPAddress_2c_ && --var4 == 0) {
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         ProcessorContext* var7 = gContextScheduler_02111304.firstContext;
         if (var7) do {
             Struct_ov031_02203c6c* var8 = (Struct_ov031_02203c6c*)var7->unknown_A4;
-            if (var8 && var8->unknown_0_) {
+            if (var8 && var8->pContext_0_) {
                 int var9 = var8->unknown_8_;
                 if (var9 == 3 && var2 - var8->unknown_10_ > 39) {
                     var8->unknown_8_ = 1;
@@ -149,11 +149,11 @@ extern "C" ARM void func_ov031_02203c6c() {
                     if (var8->unknown_4_ == 1) {
                         var8->unknown_8_ = 0;
                         var8->unknown_4_ = 0;
-                        MarkContextReadyAndSwitch(var8->unknown_0_);
+                        MarkContextReadyAndSwitch(var8->pContext_0_);
                     }
                 } else if (var9 != 4 && var8->unknown_4_ == 2) {
                     var8->unknown_4_ = 0;
-                    MarkContextReadyAndSwitch(var8->unknown_0_);
+                    MarkContextReadyAndSwitch(var8->pContext_0_);
                 }
             }
             var7 = var7->pNext;

@@ -32,7 +32,7 @@ struct Struct_020d16b0 {
 
 struct Struct_0211214c {
     volatile unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short lockOwnerId_2_;
 };
 
 struct Struct_020d135c_3 {
@@ -87,7 +87,7 @@ extern "C" ARM void func_020d16b0() {
     var2 = *(volatile unsigned short*)0x04000208;
     *(volatile unsigned short*)0x04000208 = 1;
 
-    AcquireGBABusWithIRQDisabled_020d14e4(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
+    AcquireGBABusWithIRQDisabled_020d14e4(gIsGBAHeaderAcknowledged_0211214c.lockOwnerId_2_, &var0);
     {
         int var3 = (*(volatile unsigned short*)0x04000204 & 0x8000) >> 15;
         int var4[2];
@@ -101,7 +101,7 @@ extern "C" ARM void func_020d16b0() {
             (unsigned short)((*(volatile unsigned short*)0x04000204 & ~0x8000) | (var3 << 15));
         func_020d14b0(var4);
     }
-    func_020d1540(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
+    func_020d1540(gIsGBAHeaderAcknowledged_0211214c.lockOwnerId_2_, &var0);
 
     if (*(unsigned char*)0x027fff9b || !*(unsigned char*)0x027fff9a) {
         int var5;

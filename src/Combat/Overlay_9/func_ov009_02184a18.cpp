@@ -21,7 +21,7 @@ struct Struct_ov006_02158478 {
 
 struct Struct_ov009_02184a18_2 {
     char unknown_0_[4];
-    int unknown_4_[0x14];
+    int touchCursor_4_[0x14];
     int unknown_54_[0x10];
     unsigned char unknown_94_[4];
 };
@@ -85,7 +85,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
     {
         Struct_ov006_02158478* var1 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)&arg0->unknown_1f8_[1]);
         if (var1 != NULL && IsTextWindowReady_0204c7cc((unsigned char*)var1) != 0 && !(var1->unknown_c5_ & 2))
-            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.unknown_4_, -1);
+            SetMenuCursorTouchedIndex_0205bc24(&arg0->unknown_1f8_[1].unknown_0_.touchCursor_4_, -1);
     }
     UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[0], var0);
     arg0->unknown_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);

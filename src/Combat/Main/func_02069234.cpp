@@ -25,7 +25,7 @@ struct Struct_02000c9c_23 {
 
 struct Struct_02069234_4 {
     char unknown_0_[0x150];
-    Struct_02000c9c_23* unknown_150_;
+    Struct_02000c9c_23* pPartyMemberData_150_;
 };
 
 struct Struct_02069234 {
@@ -38,7 +38,7 @@ struct Struct_02069234 {
     void* pReflexNoun_2c_;
     char unknown_30_[0x37c];
     char unknown_3ac_[0x14d4];
-    signed char unknown_1880_;
+    signed char actorIndex_1880_;
 };
 
 extern "C" char* func_020424ac(char* arg0);
@@ -169,9 +169,9 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             if (memcmp(arg1, gWeaponBracketTag_020f0904, 4) == 0) {
                 arg1 += 4;
                 GameState* var20 = GameState::GetInstance();
-                Struct_02069234_4* var21 = (Struct_02069234_4*)GetPartyMemberBaseByIndex_0200ff1c(var20, arg0->unknown_1880_);
+                Struct_02069234_4* var21 = (Struct_02069234_4*)GetPartyMemberBaseByIndex_0200ff1c(var20, arg0->actorIndex_1880_);
                 if (var21 != 0) {
-                    Struct_02069234_2* var22 = var21->unknown_150_->inline_02069234();
+                    Struct_02069234_2* var22 = var21->pPartyMemberData_150_->inline_02069234();
                     if (var22 != 0) {
                         if (var22->itemId_18_ > 0) {
                             if (var22->category_8_0_ == 0) {

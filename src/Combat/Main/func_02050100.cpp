@@ -8,8 +8,8 @@
 
 struct Struct_02050100 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
 };
 struct Struct_02050100_2 {
     int unknown_0_;
@@ -28,7 +28,7 @@ struct Struct_02050100_2 {
     unsigned char page_d9_;
     unsigned char pageCount_da_;
 };
-struct Struct_02050100_3 { int unknown_0_; signed char unknown_4_; };
+struct Struct_02050100_3 { int unknown_0_; signed char width_4_; };
 extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
 extern char gPageNumberSeparatorText_020e7bda[];
 extern "C" char* GetTextWindowCharacterBase_02050064(Struct_02050100_2*);
@@ -49,8 +49,8 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     if (!arg0->isPageNumberShown_d8_0_) return;
     if (!arg0->isPageNumberRedrawPending_d8_1_ && arg1) return;
     if (!arg0->pBGLayer_4_ || !arg0->pCharacterData_8_) return;
-    int var1 = arg0->pBGLayer_4_->unknown_1c_0_;
-    int var2 = arg0->pBGLayer_4_->unknown_1c_4_;
+    int var1 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
+    int var2 = arg0->pBGLayer_4_->bgIndex_1c_4_;
     if (arg1) {
         char* var3 = GetTextWindowCharacterBase_02050064(arg0);
         if (!var3) return;
@@ -93,7 +93,7 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     if (arg0->flags_c5_ & 4) var18 = 0;
     var19 = 0;
     Struct_02050100_3* var22 = FindFontGlyph_0204254c((int)gPageNumberSeparatorText_020e7bda, var19);
-    if (var22) var19 = var22->unknown_4_;
+    if (var22) var19 = var22->width_4_;
     short var23 = var14 - (var19 >> 1);
     func_0204f41c(arg0, var23, var13, gPageNumberSeparatorText_020e7bda, 8, 15, &var15, &var16, 0);
     var17 = var14 - var19;

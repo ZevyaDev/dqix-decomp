@@ -13,10 +13,10 @@ struct Struct_ov016_0218e800_5 {
     virtual int inline_ov016_0218e800_4(void* arg0, int arg1);
     virtual int inline_ov016_0218e800_5();
 
-    int inline_ov016_0218e800_6() { return unknown_8_; }
+    int inline_ov016_0218e800_6() { return position_8_; }
 
     int unknown_4_;
-    int unknown_8_;
+    int position_8_;
 };
 
 struct Struct_ov016_0218e800_3 {

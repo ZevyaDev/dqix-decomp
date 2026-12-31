@@ -3,7 +3,7 @@
 #endif
 
 struct Struct_ov009_02189854 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_;
+    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, rowCount_1c_;
 };
 struct Struct_ov009_02189854_2 {
 #if defined(jpn)
@@ -12,7 +12,7 @@ struct Struct_ov009_02189854_2 {
     unsigned char unknown_0_[0xbec];
 #endif
     unsigned char unknown_bec_[12];
-    int unknown_bf8_;
+    int cursorRowCount_bf8_;
     unsigned char unknown_bfc_[0xc2c - 0xbfc];
     Struct_ov009_02189854 cursorLayout_c2c_;
     short unknown_c4c_, unknown_c4e_, unknown_c50_, cursorHeight_c52_;
@@ -61,7 +61,7 @@ extern "C" {
         int var6 = var3->unknown_10_;
         int var7 = var3->unknown_14_;
         int var8 = var3->unknown_18_;
-        int var9 = var3->unknown_1c_;
+        int var9 = var3->rowCount_1c_;
         int var10 = -4;
         for (int var11 = 0; var11 < var9; ++var11) {
             for (int var12 = 0; var12 < var8; ++var12) {
@@ -103,7 +103,7 @@ extern "C" {
 #endif
         }
 
-        int var17 = arg0->unknown_bf8_;
+        int var17 = arg0->cursorRowCount_bf8_;
         int var18 = GetMenuCursorItemCount_0205bafc(arg0->unknown_bec_);
         if (var17 == 1 && var18 == 8 && var10 >= 0 && var10 != 0x65 && var10 != 0x6c) {
             ConfigureStepCursor_ov009_02188c2c(arg0);

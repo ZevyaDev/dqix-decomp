@@ -14,7 +14,7 @@ struct Struct_020bbf84 {
     char unknown_0_[8];
     void* unknown_8_;
     void* unknown_c_;
-    int unknown_10_;
+    int groupIndex_10_;
     char unknown_14_[4];
 };
 
@@ -32,7 +32,7 @@ extern "C" ARM int func_020bbf84(int arg0, struct Struct_020bbf84_2* arg1, unsig
         return 0;
     }
     var0->unknown_c_ = NULL;
-    var0->unknown_10_ = arg0;
+    var0->groupIndex_10_ = arg0;
     var0->unknown_8_ = NULL;
     void* var1 = CreateSoundHeap_020bd914(&var0->unknown_14_[0], arg2);
     if (var1 == NULL) {

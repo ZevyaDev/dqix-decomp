@@ -4,7 +4,7 @@ struct Struct_ov027_021dd638 {
     unsigned char packetType_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short blockNumber_4_;
 };
 
 // USA: func_ov027_021dd638
@@ -21,8 +21,8 @@ extern "C" ARM int func_ov027_021dd638(Struct_ov027_021dd638* arg0, unsigned cha
     case 4:
         var0[0] = (unsigned char)arg0->unknown_2_;
         var0[1] = (unsigned char)((arg0->unknown_2_ & 0xff00) >> 8);
-        var0[2] = (unsigned char)arg0->unknown_4_;
-        var0[3] = (unsigned char)((arg0->unknown_4_ & 0xff00) >> 8);
+        var0[2] = (unsigned char)arg0->blockNumber_4_;
+        var0[3] = (unsigned char)((arg0->blockNumber_4_ & 0xff00) >> 8);
         var0 += 4;
         break;
     case 0:

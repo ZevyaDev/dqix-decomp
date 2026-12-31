@@ -5,7 +5,7 @@ struct Struct_0209f364_4 {
     char unknown_0_[0x12];
     short unknown_12_;
     char unknown_14_[0xc];
-    float unknown_20_;
+    float hpRatio_20_;
     unsigned char unknown_24_;
     char unknown_25_[0x1b];
 };
@@ -49,9 +49,9 @@ extern "C" ARM void func_0209f364(Struct_0209f364_3* arg0, int arg1, float arg2,
             Struct_0209f364_4* var3 = &arg0->pBattle_4_->unknown_5c60_[var2];
             if (var3 == NULL) continue;
             if (arg3) {
-                if (var3->unknown_20_ < arg2) continue;
+                if (var3->hpRatio_20_ < arg2) continue;
             } else {
-                if (var3->unknown_20_ >= arg2) continue;
+                if (var3->hpRatio_20_ >= arg2) continue;
             }
             {
                 int var4 = arg0->unknown_98_++;
@@ -68,9 +68,9 @@ extern "C" ARM void func_0209f364(Struct_0209f364_3* arg0, int arg1, float arg2,
         for (var6 = 0; var6 < arg0->unknown_98_; var6++) {
             Struct_0209f364_4* var7 = &var5->unknown_0_[var6];
             if (arg3) {
-                if (var7->unknown_20_ < arg2) continue;
+                if (var7->hpRatio_20_ < arg2) continue;
             } else {
-                if (var7->unknown_20_ >= arg2) continue;
+                if (var7->hpRatio_20_ >= arg2) continue;
             }
             {
                 int var8 = arg0->unknown_9c_.unknown_400_;

@@ -263,14 +263,14 @@ struct Struct_02000c9c_93 {
     unsigned char unknown_5f_;
 };
 struct Struct_ov009_02188ee8 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_;
+    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, row_1c_;
     char unknown_20_[0x18];
     unsigned short unknown_38_;
     char unknown_3a_[2];
     unsigned char unknown_3c_, hasRowWrap_3d_;
     char unknown_3e_[2];
 };
-struct Struct_ov009_02188ee8_2 { void* unknown_0_; char unknown_4_[0x14]; int unknown_18_; unsigned short unknown_1c_; };
+struct Struct_ov009_02188ee8_2 { void* pSelectedKey_0_; char unknown_4_[0x14]; int unknown_18_; unsigned short repeatedKey_1c_; };
 struct Struct_ov009_02187b34 {
     short equippedItems_0_[10];
     unsigned char gender_14_0_ : 1;
@@ -368,7 +368,7 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
     if (!var19) {
         unsigned int var20 = GameState::GetInstance()->GetTickCount();
         if (!var20) var20 = 1;
-        int var21 = arg0->unknown_3ec_.unknown_800_.unknown_1c_;
+        int var21 = arg0->unknown_3ec_.unknown_800_.row_1c_;
         if (UpdateKeyMenuCursor_0205bf58(&arg0->unknown_3ec_.unknown_800_, var20)) var16 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_3ec_.unknown_800_);
         if (arg0->step_c58_ == 8) {
             int var22 = arg0->unknown_3ec_.unknown_800_.unknown_c_;
@@ -381,9 +381,9 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
                 if (g_keyManager.TestKeysPressed(0x80)) {
                     RESET_NAVIGATION(11, 6, 66, 0);
                     arg0->flags_d9c_ |= 0x2000;
-                    if (arg0->unknown_bc_) arg0->pKeyboard_c0_->unknown_0_ = arg0->unknown_bc_;
+                    if (arg0->unknown_bc_) arg0->pKeyboard_c0_->pSelectedKey_0_ = arg0->unknown_bc_;
                     arg0->pKeyboard_c0_->unknown_18_ = 0;
-                    arg0->pKeyboard_c0_->unknown_1c_ = 0;
+                    arg0->pKeyboard_c0_->repeatedKey_1c_ = 0;
                     return -1;
                 }
                 if (var16 >= 0) { TAB_CURSOR(var16); }
@@ -395,8 +395,8 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
                 return var15;
             }
             if (!arg0->keyboardEvent_db5_ && g_keyManager.TestKeysPressed(0x40)) {
-                arg0->unknown_bc_ = arg0->pKeyboard_c0_->unknown_0_;
-                arg0->pKeyboard_c0_->unknown_0_ = 0;
+                arg0->unknown_bc_ = arg0->pKeyboard_c0_->pSelectedKey_0_;
+                arg0->pKeyboard_c0_->pSelectedKey_0_ = 0;
                 RESET_NAVIGATION(8, 1, 8, arg0->step_c58_ - 1);
                 controls->unknown_800_.unknown_3c_ = 0;
                 TAB_CURSOR(arg0->step_c58_ - 1);

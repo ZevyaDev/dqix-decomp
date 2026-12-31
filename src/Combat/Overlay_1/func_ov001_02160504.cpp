@@ -36,7 +36,7 @@ struct Struct_ov001_02160504_2 {
     char unknown_420_[0x834 - 0x420];
     unsigned char unknown_834_;
 };
-struct Struct_ov001_02160504_3 { char unknown_0_[0x94]; int unknown_94_; int unknown_98_; };
+struct Struct_ov001_02160504_3 { char unknown_0_[0x94]; int unknown_94_; int timeOfDayIndex_98_; };
 
 // USA: func_ov001_02160504
 extern "C" ARM int func_ov001_02160504(void) {
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov001_02160504(void) {
     Struct_ov001_02160504_3* var2 = (Struct_ov001_02160504_3*)LightingManager::GetInstance();
     if (var1->unknown_834_ != 0) return 1;
     int var3 = var0->GetTimeOfDay();
-    var2->unknown_98_ = var3;
+    var2->timeOfDayIndex_98_ = var3;
     if (!(data_ov001_02165880.unknown_c_ & 1)) {
         gTimeOfDayDurations_ov001_02164d14.unknown_20_ = data_ov001_02165880.eveningToNight_0_;
         gTimeOfDayDurations_ov001_02164d14.unknown_24_ = data_ov001_02165880.nightToMorning_10_;

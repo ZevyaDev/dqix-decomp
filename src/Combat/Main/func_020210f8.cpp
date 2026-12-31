@@ -34,19 +34,19 @@ extern "C" void *__clear(void *arg0, int arg1);
 struct Struct_020211b0_3 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char zoneCount_2_;
     unsigned char unknown_3_;
-    short *unknown_4_;
+    short *pZoneIds_4_;
     int unknown_8_;
     int unknown_c_;
-    Struct_020211b0_3 *unknown_10_;
+    Struct_020211b0_3 *pNext_10_;
 };
 
 struct Struct_020211b0 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char featureId_2_;
     unsigned char unknown_3_;
-    short unknown_4_;
+    short mapX_4_;
     short unknown_6_;
 };
 
@@ -105,9 +105,9 @@ extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
 #else
     enum { Enum_020211b0_1876 = 0x754 };
 #endif
-    for (Struct_020211b0_3 *var5 = *(Struct_020211b0_3 **) (arg0 + Enum_020211b0_1876); var5; var5 = var5->unknown_10_) {
-        for (int var6 = 0; var6 < var5->unknown_2_; var6++) {
-            unsigned short var7 = var5->unknown_4_[var6];
+    for (Struct_020211b0_3 *var5 = *(Struct_020211b0_3 **) (arg0 + Enum_020211b0_1876); var5; var5 = var5->pNext_10_) {
+        for (int var6 = 0; var6 < var5->zoneCount_2_; var6++) {
+            unsigned short var7 = var5->pZoneIds_4_[var6];
             if (var7 >= 20000 && var7 <= 29999) {
                 var3[var4++] = var7;
             }
@@ -135,8 +135,8 @@ extern "C" ARM void func_020211b0(char *arg0, Type_020211b0 arg1) {
             if (var14) {
                 Struct_020211b0 *var16 = &((Struct_020211b0_2 *) arg0)->shipMapPositions_aa2_[((Struct_020211b0_2 *) arg0)->shipMapPositionCount_aa0_++];
                 var16->unknown_0_          = var10;
-                var16->unknown_2_          = var11;
-                var16->unknown_4_          = var12;
+                var16->featureId_2_          = var11;
+                var16->mapX_4_          = var12;
                 var16->unknown_6_          = var13;
             }
         }

@@ -41,7 +41,7 @@ struct Struct_02024000_4 {
 struct Struct_02024000 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[0x23ec + Enum_02024000_0 - 2];
-    Struct_02024000_4 unknown_23ec_;
+    Struct_02024000_4 grotto_23ec_;
 };
 
 struct Struct_02024000_2 {
@@ -76,7 +76,7 @@ extern "C" ARM void func_02024000(void *arg0) {
         return;
     }
     unsigned char *var4 = reinterpret_cast<unsigned char *>(var1) + Enum_02024000_28620 + (var3 % 20 - 1) * 32;
-    Struct_02024000_4 *var5 = &var2->unknown_23ec_;
+    Struct_02024000_4 *var5 = &var2->grotto_23ec_;
     Struct_02024000_3 *var6 = inline_02024000_2(var5, 1);
     unsigned char var7 = var5->unknown_1d8_;
     unsigned char var8 = var5->unknown_1d9_;

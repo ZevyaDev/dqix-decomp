@@ -29,7 +29,7 @@ struct Struct_ov015_02190d7c_3 {
 
 struct Struct_ov015_02190d7c_4 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_02190d7c_3* unknown_2c_;
+    struct Struct_ov015_02190d7c_3* pFirstModelNode_2c_;
     char unknown_30_[0x38 - 0x2c - 4];
     signed char removedModelType_38_;
     char unknown_39_[0x194 - 0x38 - 1];
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
         UpdateFollowCamera_020a20d8(var1);
     }
 
-    struct Struct_ov015_02190d7c_3* var2 = arg0->unknown_2c_;
+    struct Struct_ov015_02190d7c_3* var2 = arg0->pFirstModelNode_2c_;
     while (var2 != 0) {
         UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->pModel_0_);
         var2 = var2->pNext_4_;

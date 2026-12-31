@@ -19,7 +19,7 @@ struct Struct_020adaac {
     char unknown_0_[0x44];
     Vector3i position_44_;
     char unknown_50_[4];
-    int unknown_54_;
+    int rotationY_54_;
     char unknown_58_[0x5a];
     short unknown_b2_;
     short unknown_b4_;
@@ -101,7 +101,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
         } else if (var5->isTouchActive_224_) {
             var2 = GetTouchDragDirectionAngle_020968c4((Struct_02038138*)var5);
         }
-        int var7 = arg0->unknown_54_;
+        int var7 = arg0->rotationY_54_;
         var2 = fix32ReduceAngle0To2Pi(var2);
         var7 = fix32ReduceAngle0To2Pi(var7);
         int var8 = arg0->turnSpeed_148_;

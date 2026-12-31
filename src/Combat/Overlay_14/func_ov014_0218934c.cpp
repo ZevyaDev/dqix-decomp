@@ -2,7 +2,7 @@
 
 struct Struct_ov014_02188d48 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 12;
+    unsigned short firstHauntIndex_2_0_ : 12;
     unsigned short unknown_3_4_ : 4;
 };
 

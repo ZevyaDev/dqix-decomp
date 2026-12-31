@@ -88,7 +88,7 @@ struct Struct_ov024_021df924_5 {
 struct Struct_ov024_021df924_6 {
     SafeAllocator unknown_0_;
     char unknown_14_[0x2c - sizeof(SafeAllocator)];
-    void* unknown_2c_;
+    void* pItemTable_2c_;
     char unknown_30_[8];
 };
 
@@ -183,9 +183,9 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             if (var16) {
                 arg0->unknown_4_->unknown_4_ = var10;
                 func_ov000_0215fa70(arg0->unknown_10_, var11, var12, var10);
-                var14.unknown_2c_ = var21;
+                var14.pItemTable_2c_ = var21;
             } else {
-                var14.unknown_2c_ = var22;
+                var14.pItemTable_2c_ = var22;
                 AddItemToPartyMember_0207ccf0(&var14, arg0->unknown_4_->unknown_4_, 1, arg1, 1, 0, 0);
                 var13.defeatCount_0_0_ = 0;
                 var13.unknown_1_2_ = 0;

@@ -21,7 +21,7 @@ extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* 
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-struct Struct_ov015_02192064 { void* unknown_0_; struct Struct_ov015_02192064* unknown_4_; };
+struct Struct_ov015_02192064 { void* unknown_0_; struct Struct_ov015_02192064* pNext_4_; };
 
 struct Struct_ov015_02192064_2 {
     char unknown_0_[0x2c];
@@ -56,16 +56,16 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
                 break;
             }
             var2 = var1;
-            var1 = var1->unknown_4_;
+            var1 = var1->pNext_4_;
         }
 
         if (var1 != 0) {
-            struct Struct_ov015_02192064* var3 = var1->unknown_4_;
+            struct Struct_ov015_02192064* var3 = var1->pNext_4_;
             FreeViewerModelBuffers_ov015_0218f0c4(var1->unknown_0_);
             func_02012da4(&gMainHeap_02114e20, var1->unknown_0_);
             func_02012da4(&gMainHeap_02114e20, var1);
             if (var2 != 0) {
-                var2->unknown_4_ = var3;
+                var2->pNext_4_ = var3;
             } else {
                 arg0->pFirstModelNode_2c_ = var3;
             }

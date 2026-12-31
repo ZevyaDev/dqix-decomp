@@ -8,7 +8,7 @@ extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 
 struct Struct_ov000_0215ae80 {
     char unknown_0_[0x20];
-    short unknown_20_;
+    short combatantIndex_20_;
 };
 
 struct BattleAction_ov000_0215440c_2;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov000_0215ae80(Struct_ov000_0215ae80_3* arg0) {
         Struct_ov000_0215ae80_2* var2 = &arg0->absorptionActions_7770_[var0];
         Struct_ov000_0215ae80* var3 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)var2, 0);
         if (var3 != NULL && GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)var2, 0) != NULL) {
-            short var4 = var3->unknown_20_;
+            short var4 = var3->combatantIndex_20_;
             GameState* var5 = GameState::GetInstance();
             GameObject* var6 = var5->GetCombatantByIndex(var4);
             if (var6 == NULL) return;

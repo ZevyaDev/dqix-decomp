@@ -8,7 +8,7 @@ struct Struct_02055ccc {
     int unknown_0_;
     float unknown_4_;
     float unknown_8_;
-    float unknown_c_;
+    float directionZ_c_;
 };
 
 struct Struct_020557a4;
@@ -82,5 +82,5 @@ extern "C" ARM void func_02055ccc(struct Struct_02055ccc_4* arg0) {
         return;
     arg0->baseDirectionStepX_b0_ = (var5->unknown_0_->unknown_4_ - var4->unknown_0_->unknown_4_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
     arg0->unknown_b4_ = (var5->unknown_0_->unknown_8_ - var4->unknown_0_->unknown_8_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
-    arg0->unknown_b8_ = (var5->unknown_0_->unknown_c_ - var4->unknown_0_->unknown_c_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
+    arg0->unknown_b8_ = (var5->unknown_0_->directionZ_c_ - var4->unknown_0_->directionZ_c_) / (float)(var5->unknown_0_->unknown_0_ - var4->unknown_0_->unknown_0_);
 }

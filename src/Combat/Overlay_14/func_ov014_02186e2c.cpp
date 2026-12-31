@@ -12,10 +12,10 @@ struct SpriteAnimationList_0205a330;
 
 struct Struct_ov014_02186e2c {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short drawX_4_;
+    unsigned short drawY_6_;
     char unknown_8_[0x15 - 0x8];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 
@@ -53,15 +53,15 @@ extern "C" ARM void func_ov014_02186e2c(struct Struct_ov014_02186e2c_2* arg0) {
     ((OBJSpriteSet::List*)(arg0->pSpriteList_d8_))->PlaySpriteAnimation(0);
     var1 = ((Struct_ov014_02186e2c*)((OBJSpriteSet::List*)(arg0->pSpriteList_d8_))->GetSprite(0));
     if (var1 != NULL) {
-        var1->unknown_15_ |= 8;
+        var1->flags_15_ |= 8;
     }
     ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)arg0->pSpriteList_d8_))->UpdateAll(arg0->ticks_164_);
     var5 = var3;
     var4 = var2;
     var1 = ((Struct_ov014_02186e2c*)((OBJSpriteSet::List*)(arg0->pSpriteList_d8_))->GetSprite(0));
     if (var1 != NULL) {
-        var1->unknown_4_ = var4;
-        var1->unknown_6_ = var5;
+        var1->drawX_4_ = var4;
+        var1->drawY_6_ = var5;
     }
     ((OBJSpriteSet*)(&arg0->unknown_f8_))->DrawAll();
 }

@@ -43,7 +43,7 @@ struct Struct_ov024_021e556c_5 {
 #else
     char unknown1_0_[0x150];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 };
 
 // USA: func_ov024_021e556c
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, in
     struct Struct_ov024_021e556c_5* var3 = (struct Struct_ov024_021e556c_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     if (var3 == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)var3)) return;
-    if (!func_020854e8(var3->unknown_150_)) return;
+    if (!func_020854e8(var3->pPartyMemberData_150_)) return;
     short var4 = 0;
     short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg3->unknown_8_.mpCost_0_0_, &var4);
     QueueMPAbsorptionAction_ov000_0215acb8(arg0->pBattle_10_, arg2, var4, var5);

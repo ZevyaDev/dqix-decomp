@@ -19,7 +19,7 @@ struct Struct_ov024_021e5988_6 { char unknown_0_[0xc]; short unknown_c_; };
 struct Struct_ov024_021e5988 { char unknown_0_[0x22]; short unknown_22_; };
 struct Struct_ov024_021e5988_2 { unsigned int unknown_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
 struct Struct_ov024_021e5988_3 { char unknown_0_[4]; struct Struct_ov024_021e5988_2 unknown_4_; };
-struct Struct_0200fd38_2 { char unknown_0_[2]; short unknown_2_; };
+struct Struct_0200fd38_2 { char unknown_0_[2]; short currMP_2_; };
 struct Struct_ov024_021e5988_4 {
 	char unknown_0_[4];
 	struct BattleAction_ov000_0215440c* pCurrentAction_4_;
@@ -28,7 +28,7 @@ struct Struct_ov024_021e5988_4 {
 	void* pBattle_10_;
 };
 
-static inline short inline_ov024_021e5988(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_0200fd38_2*)arg0->currentStats_)->unknown_2_; }
+static inline short inline_ov024_021e5988(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_0200fd38_2*)arg0->currentStats_)->currMP_2_; }
 
 // USA: func_ov024_021e5988
 extern "C" ARM void func_ov024_021e5988(struct Struct_ov024_021e5988_4* arg0, int arg1, struct Struct_ov024_021e5988_3* arg2) {

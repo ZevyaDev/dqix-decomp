@@ -6,7 +6,7 @@ struct Struct_ov017_021d2368 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
     unsigned short unknown_4_0_ : 2;
-    unsigned short unknown_4_2_ : 14;
+    unsigned short offset_4_2_ : 14;
     unsigned char unknown_6_[14];
 };
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov017_021d2368(int arg0, unsigned char* arg1, int arg2,
     if (!var2->unknown_2_) return;
     Struct_ov017_021d2368_2* var3 = var2->pWorldState_288_;
     if (var3 == NULL) return;
-    unsigned int var4 = var0->unknown_4_2_;
+    unsigned int var4 = var0->offset_4_2_;
     int var5 = sizeof(var0->unknown_6_);
     if (var4 + sizeof(var0->unknown_6_) > sizeof(var3->unknown_0_)) {
         var5 = sizeof(var3->unknown_0_) - var4;

@@ -9,8 +9,8 @@ struct Struct_020484f8 {
     char unknown_0_[0x8];
     short unknown_8_;
     short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
+    short radius_c_;
+    short height_e_;
 };
 
 struct Struct_020484f8_2 {
@@ -26,8 +26,8 @@ extern "C" ARM void func_020484f8(Object3D* arg0, Struct_020484f8_2* arg1) {
     *(struct Struct_020484f8**)(var0 + 0xac) = arg1->unknown_0_;
     *(unsigned int*)(var0 + 0xb4) = arg1->pFirstBACTEntry_8_;
     ((Object3D*)((struct Struct_0203d028_18*)var0))->SetScale(0x10a, 0x10a, 0x10a);
-    ((Object3D*)((struct Struct_020484f8_3*)var0))->SetRadius((*(struct Struct_020484f8**)(var0 + 0xac))->unknown_c_ << 2);
-    ((Object3D*)((struct Struct_020484f8_4*)var0))->SetHeight((*(struct Struct_020484f8**)(var0 + 0xac))->unknown_e_);
+    ((Object3D*)((struct Struct_020484f8_3*)var0))->SetRadius((*(struct Struct_020484f8**)(var0 + 0xac))->radius_c_ << 2);
+    ((Object3D*)((struct Struct_020484f8_4*)var0))->SetHeight((*(struct Struct_020484f8**)(var0 + 0xac))->height_e_);
     if ((*(struct Struct_020484f8**)(var0 + 0xac))->unknown_8_ == 0x140) {
         ((Object3D*)var0)->EnableFlag(0x20000000);
     }

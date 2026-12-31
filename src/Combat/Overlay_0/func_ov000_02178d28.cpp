@@ -14,7 +14,7 @@ struct Struct_ov000_02178d28 {
     char unknown_0_[0xe];
     short currMP_e_;
     char unknown_10_[0x20 - 0x10];
-    signed char unknown_20_;
+    signed char spellIndex_20_;
     char unknown_21_[0x44 - 0x21];
     int x_44_;
     int y_48_;
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov000_02178d28(Struct_ov000_02178d28_2* arg0, Struct_ov
     if (arg1 == NULL) {
         return;
     }
-    int var5 = arg1->unknown_20_;
+    int var5 = arg1->spellIndex_20_;
     char* var6 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
     memset(var6, 0, 0x800);

@@ -9,7 +9,7 @@
 #endif
 
 #define REG_GXFIFO (*(volatile unsigned int*)0x04000400)
-struct Struct_020e2d54 { unsigned short flags_0_; char unknown_2_[0xa]; int unknown_c_; };
+struct Struct_020e2d54 { unsigned short flags_0_; char unknown_2_[0xa]; int translationZ_c_; };
 struct Struct_020f2c14 {
     union {
         Vector4fix diagonal_0_[3];
@@ -22,7 +22,7 @@ extern char gOffsetBoneName_020ee9b8[];
 extern int gIsBillboardUpAxisStale_020ef0e8;
 extern "C" void func_020e2fa8(int*, int, int, int);
 extern "C" void* func_020e2fb0(void*);
-static inline int inline_020e2d54(Struct_020e2d54* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_c_; }
+static inline int inline_020e2d54(Struct_020e2d54* arg0) { SDK_NULL_ASSERT(arg0); return arg0->translationZ_c_; }
 static inline int inline_020e2d54_2(Vector3fix* arg0) { SDK_NULL_ASSERT(arg0); return arg0->z; }
 static inline int inline_020e2d54_3(int arg0, int arg1) { int var0 = fix32_Divide(arg0, arg1); return var0; }
 

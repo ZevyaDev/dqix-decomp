@@ -42,7 +42,7 @@ struct Struct_ov024_021ea584_4 : GameObject {
 #else
     unsigned char unknown1_13c_[0x14];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 };
 extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char*);
 extern "C" void ResetActionChain_ov000_0215cd80(void*);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov024_021ea584(Struct_ov024_021ea584* arg0, int arg1, i
     if (arg0->unknown_78_ && arg0->hitIndex_18_ > 0) return;
     if (inline_ov000_02169850(arg1)) {
         Struct_ov024_021ea584_4* var0 = (Struct_ov024_021ea584_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-        if (var0 && (arg3->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(var0->unknown_150_) && arg0->hitIndex_18_ > 0) return;
+        if (var0 && (arg3->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(var0->pPartyMemberData_150_) && arg0->hitIndex_18_ > 0) return;
     }
     if (arg3->isChainable_2f_3_) {
         if (inline_ov000_02169850(arg1)) {

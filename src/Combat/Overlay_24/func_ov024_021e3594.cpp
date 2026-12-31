@@ -8,12 +8,12 @@ struct Struct_ov024_021e3594_2 { char unknown_0_[0x1c]; struct Struct_ov024_021e
 struct Struct_ov024_021e3594_3 { char unknown_0_[0xc]; struct Struct_ov024_021e3594_2* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e3594_4 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int id_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	char unknown_8_[0x32 - 8];
 	short stages_32_;
 };
-struct Struct_ov024_021e3594_5 { char unknown_0_[0x50]; unsigned char unknown_50_; };
+struct Struct_ov024_021e3594_5 { char unknown_0_[0x50]; unsigned char defenseDownSusceptibility_50_; };
 
 struct Struct_02087860;
 extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860* stats, unsigned char isLowering);
@@ -37,8 +37,8 @@ extern "C" ARM unsigned long long func_ov024_021e3594(struct Struct_ov024_021e35
 	if (var2 > 2) var2 = 2;
 	int var3 = 0;
 	if (var2 < 0) {
-		if (arg3->unknown_4_0_ != 0xad) {
-			unsigned char var4 = ((struct Struct_ov024_021e3594_5*)var0->currentStats_)->unknown_50_;
+		if (arg3->id_4_0_ != 0xad) {
+			unsigned char var4 = ((struct Struct_ov024_021e3594_5*)var0->currentStats_)->defenseDownSusceptibility_50_;
 			if (var4 == 0) return 0;
 			if (!arg0->pTarget_c_->flags_1c_.isCriticalHit_0_7_) {
 				float var5 = var4;

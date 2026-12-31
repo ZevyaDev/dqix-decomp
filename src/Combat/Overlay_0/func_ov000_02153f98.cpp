@@ -11,7 +11,7 @@ struct Struct_ov000_02153f98 {
 };
 
 struct Struct_ov000_02182b24 {
-    short unknown_0_[8];
+    short combatantIndices_0_[8];
 };
 
 extern "C" struct Struct_ov000_02153f98* FindActionData_02079e2c(char* actionTables, int actionId);
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov000_02153f98(struct Random* arg0, int arg1, int arg2, 
     } else if (var2 == 8) {
         struct Struct_ov000_02182b24 var4 = gInitialCandidateCombatantIndices_ov000_02182b24;
         short var5 = 0;
-        short* var6 = var4.unknown_0_;
+        short* var6 = var4.combatantIndices_0_;
         for (int var7 = 0; var7 < var3; var7++) {
             if (arg1 != arg3[var7]) {
                 var6[var5] = arg3[var7];

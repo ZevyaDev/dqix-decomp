@@ -9,8 +9,8 @@ void UnlockMutex(Mutex*);
 
 struct Struct_ov031_02210f78 {
 	char unknown_0_[0xa];
-	short unknown_a_;
-	void** unknown_c_;
+	short addressLength_a_;
+	void** pAddresses_c_;
 };
 extern "C" Struct_ov031_02210f78* LookUpHostRecord_ov031_02207440(int hostName);
 
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov031_02210f78(int arg0, int arg1, void* arg2) {
 		LockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
 		Struct_ov031_02210f78* var1 = LookUpHostRecord_ov031_02207440(arg0);
 		if (var1 != NULL) {
-			VectorizedInvertedMemcpy(*var1->unknown_c_, var0 + 4, var1->unknown_a_);
+			VectorizedInvertedMemcpy(*var1->pAddresses_c_, var0 + 4, var1->addressLength_a_);
 		}
 		UnlockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
 		if (var1 == NULL) {

@@ -24,7 +24,7 @@ struct Struct_ov023_021f5e70_4
 {
     short unknown_0_;
     char unknown_2_[2];
-    Struct_ov023_021f5e70_3 unknown_4_[6];
+    Struct_ov023_021f5e70_3 entries_4_[6];
     Struct_02000c9c_73 unknown_f4_;
     short unknown_f8_;
     char unknown_fa_[2];
@@ -100,7 +100,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
         return 0;
     for (var2 = 0; var2 < 6; var2++)
     {
-        var5->unknown_4_[var2].unknown_0_ = -1;
+        var5->entries_4_[var2].unknown_0_ = -1;
         data_ov023_021fff1c[var2] = 0xff;
     }
     data_ov023_021fff08.pickedEntryCount_0_ = data_ov023_021fff08.unknown_3_;

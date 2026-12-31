@@ -17,7 +17,7 @@ struct Struct_ov017_021d25b8 {
 
 struct Struct_ov017_021cee34_2 {
     unsigned char unknown_0_[Enum_ov017_021d25b8_396];
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 // USA: func_ov017_021d25b8
@@ -25,6 +25,6 @@ extern "C" ARM void func_ov017_021d25b8(int arg0, Struct_ov017_021d25b8* arg1, G
     GameObject* var0 = arg2->GetPartyMemberByIndex(arg1->memberIndex_4_);
     if (var0 == NULL) return;
     Struct_ov017_021cee34_2* var1 = (Struct_ov017_021cee34_2*)var0;
-    if (arg1->unknown_8_ != 0) var1->unknown_18c_ |= 8;
-    else var1->unknown_18c_ &= ~8;
+    if (arg1->unknown_8_ != 0) var1->memberFlags_18c_ |= 8;
+    else var1->memberFlags_18c_ &= ~8;
 }

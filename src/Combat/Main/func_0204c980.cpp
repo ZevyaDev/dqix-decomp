@@ -32,8 +32,8 @@ struct Struct_0204c980 {
     short spriteWidth_c8_;
     short unknown_ca_;
     int unknown_cc_;
-    int unknown_d0_;
-    void* unknown_d4_;
+    int screenDataSize_d0_;
+    void* pScreenData_d4_;
 };
 
 extern "C" void ClearTextWindowEntryRects_0204f0ec(char*);
@@ -86,19 +86,19 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
             int var8 = var7 * var6 * 2;
             arg0->spriteWidth_c8_ = var7;
             arg0->unknown_ca_ = var6;
-            arg0->unknown_d0_ = var8;
+            arg0->screenDataSize_d0_ = var8;
             arg0->unknown_c2_ = 0;
             arg0->state_9c_ = 1;
         } else {
             arg0->flags_c5_ |= 1;
             arg0->shownRows_c0_ = 0;
             int var9 = arg0->width_a8_ * arg0->height_aa_ * 2;
-            memset(arg0->unknown_d4_, 0, var9);
+            memset(arg0->pScreenData_d4_, 0, var9);
             short var10 = arg0->height_aa_;
             short var11 = arg0->width_a8_;
             arg0->spriteWidth_c8_ = var11;
             arg0->unknown_ca_ = var10;
-            arg0->unknown_d0_ = var9;
+            arg0->screenDataSize_d0_ = var9;
             arg0->unknown_c2_ = 0;
             arg0->state_9c_ = 1;
         }

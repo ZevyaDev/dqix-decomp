@@ -2,7 +2,7 @@
 #include "Util/Random.h"
 
 struct Struct_ov000_0215f67c {
-    struct Random unknown_0_;
+    struct Random random_0_;
     char unknown_20_[0x8df8];
     int* pBattleSetup_8e18_;
 };
@@ -15,7 +15,7 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(struct Struct_ov000_0
 
 // USA: func_ov000_0215f67c
 extern "C" ARM unsigned short func_ov000_0215f67c(struct Struct_ov000_0215f67c* arg0, int arg1) {
-    int var0 = NextRandomMax(&arg0->unknown_0_, 2);
+    int var0 = NextRandomMax(&arg0->random_0_, 2);
     unsigned short var1[8];
     int var2 = 8;
     unsigned short* var3 = var1;
@@ -56,6 +56,6 @@ extern "C" ARM unsigned short func_ov000_0215f67c(struct Struct_ov000_0215f67c* 
     case 0:
         return 0xdb;
     default:
-        return var6[NextRandomMax(&arg0->unknown_0_, var8)];
+        return var6[NextRandomMax(&arg0->random_0_, var8)];
     }
 }

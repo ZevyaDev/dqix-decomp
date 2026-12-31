@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020e6d5c_10 {
-    unsigned int unknown_0_;
+    unsigned int handlerAddress_0_;
     unsigned int unknown_4_;
 };
 extern struct Struct_020e6d5c_10 gNullMemberFunctionPointer_020e6d5c;
@@ -28,13 +28,13 @@ extern "C" ARM int func_ov024_021da55c(int* arg0, int arg1, int arg2, int arg3, 
     unsigned int var0 = gIsActionDamageMethodsInitialized_ov024_02200140;
     if (!(var0 & 1)) {
         struct Struct_020e6d5c_10 var1 = gNullMemberFunctionPointer_020e6d5c;
-        gActionDamageMethods_ov024_021ff1e0[0].unknown_0_ = var1.unknown_0_;
+        gActionDamageMethods_ov024_021ff1e0[0].unknown_0_ = var1.handlerAddress_0_;
         gActionDamageMethods_ov024_021ff1e0[0].unknown_4_ = var1.unknown_4_;
-        gActionDamageMethods_ov024_021ff1e0[46].unknown_0_ = var1.unknown_0_;
+        gActionDamageMethods_ov024_021ff1e0[46].unknown_0_ = var1.handlerAddress_0_;
         gActionDamageMethods_ov024_021ff1e0[46].unknown_4_ = var1.unknown_4_;
-        gActionDamageMethods_ov024_021ff1e0[51].unknown_0_ = var1.unknown_0_;
+        gActionDamageMethods_ov024_021ff1e0[51].unknown_0_ = var1.handlerAddress_0_;
         gActionDamageMethods_ov024_021ff1e0[51].unknown_4_ = var1.unknown_4_;
-        gActionDamageMethods_ov024_021ff1e0[53].unknown_0_ = var1.unknown_0_;
+        gActionDamageMethods_ov024_021ff1e0[53].unknown_0_ = var1.handlerAddress_0_;
         gActionDamageMethods_ov024_021ff1e0[53].unknown_4_ = var1.unknown_4_;
         gIsActionDamageMethodsInitialized_ov024_02200140 = var0 | 1;
     }

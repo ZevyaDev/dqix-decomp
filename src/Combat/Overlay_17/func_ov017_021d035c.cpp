@@ -16,7 +16,7 @@ struct Struct_ov017_021d035c {
 struct Struct_ov017_021d035c_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021d035c unknown_4_;
+    Struct_ov017_021d035c body_4_;
     unsigned char unknown_7_[13];
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov017_021d035c(unsigned char arg0, unsigned char arg1, 
     Struct_ov017_021d035c_2 var0;
     void* var1 = func_0202ae24();
     var0.unknown_0_ = 0x96;
-    Struct_ov017_021d035c* var2 = &var0.unknown_4_;
+    Struct_ov017_021d035c* var2 = &var0.body_4_;
     var2->unknown_0_ = arg0;
     var2->leaderObjectIndex_1_ = arg1;
     var2->unknown_2_ = arg2;

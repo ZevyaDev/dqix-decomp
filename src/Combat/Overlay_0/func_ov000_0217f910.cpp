@@ -20,7 +20,7 @@ struct Struct_ov000_0217f910_2 {
     char unknown_0_[0x6c];
     signed char unknown_6c_[4];
     char unknown_70_[0x958 - 0x70];
-    struct Struct_ov000_0217f910 unknown_958_[1];
+    struct Struct_ov000_0217f910 panels_958_[1];
 };
 
 // USA: func_ov000_0217f910
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov000_0217f910(struct Struct_ov000_0217f910_2* arg0) {
     struct Struct_ov000_0217f910* var0;
     int var1 = 0;
     for (int var2 = 0; var2 < 4; var2++) {
-        var0 = &arg0->unknown_958_[arg0->unknown_6c_[var2]];
+        var0 = &arg0->panels_958_[arg0->unknown_6c_[var2]];
         int var3 = 0;
         int var4 = var0->memberIndex_4c_;
         if (var4 >= 0 && var4 <= 3) var3 = 1;

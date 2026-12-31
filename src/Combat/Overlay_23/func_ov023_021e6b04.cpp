@@ -18,7 +18,7 @@ enum { Enum_ov023_021e6b04_4976 = 0x1370, Enum_ov023_021e6b04_172 = 0xac, Enum_o
 
 namespace {
 struct Struct_ov023_021e6b04 {
-    short unknown_0_, unknown_2_;
+    short unknown_0_, y_2_;
     unsigned char unknown_4_[0xe - 4];
     unsigned char unknown_e_;
 };
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov023_021e6b04(char* arg0) {
     Sprite_0205ac40_2* var15 = var0->pMetatiles_1364_;
     Sprite_0205ac40_2* var16 = var15 + (var14 + 15);
     short var17 = var13->unknown_0_;
-    short var18 = var13->unknown_2_;
+    short var18 = var13->y_2_;
     var16->position_14_[0] = var17 << 12;
     var16->position_14_[1] = var18 << 12;
     var16->priorityOverride_26_ = 0;

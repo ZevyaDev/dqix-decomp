@@ -26,7 +26,7 @@ struct Struct_ov002_0216c2d8 {
 
 struct Struct_ov002_0216c2d8_2 {
     char unknown_0_[COUNT_IN_HIGH];
-    unsigned char unknown_ccb_;
+    unsigned char targetCount_ccb_;
 };
 
 // USA: func_ov002_0216c2d8
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov002_0216c2d8(char *arg0, signed char *arg1, struct St
     struct Struct_ov002_0216c2d8 *var1 = (struct Struct_ov002_0216c2d8 *) (arg0 + ARRAY_B_OFFSET);
     int var2;
     for (var2 = 0; var2 < arg4; var2++) {
-        for (int var3 = 0; var3 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->unknown_ccb_; var3++) {
+        for (int var3 = 0; var3 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->targetCount_ccb_; var3++) {
             if (*(signed char *) (arg0 + var3 + KEYS_OFFSET) == arg1[var2]) {
                 var0[var3].amount_2_ = arg2[var2].amount_2_;
                 var0[var3].unknown_0_ = arg2[var2].unknown_0_;
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov002_0216c2d8(char *arg0, signed char *arg1, struct St
     }
 
     int var4 = 0;
-    for (var2 = 0; var2 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->unknown_ccb_; var2++) {
+    for (var2 = 0; var2 < ((struct Struct_ov002_0216c2d8_2 *) (arg0 + 0x1000))->targetCount_ccb_; var2++) {
         var4 += var0[var2].unknown_4_;
     }
     if (var4 == 0) {

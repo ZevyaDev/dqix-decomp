@@ -15,7 +15,7 @@ struct Struct_ov017_021c32b0_3 {
 #else
     unsigned char unknown1_0_[0x445c];
 #endif
-    Struct_ov017_021c32b0_2 unknown_445c_[4];
+    Struct_ov017_021c32b0_2 polygonIDs_445c_[4];
 };
 struct Struct_ov017_021c32b0_4 { GameObject* pObject_0_; GameObject* pPartObjects_4_[9]; };
 struct Struct_ov017_021c32b0_5 { unsigned short unknown_0_; };
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x1c);
         var0[var4].pPartObjects_4_[8] = var3->GetGameObjectByIndex(var5 * 12 + 0x1d);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x1d);
-        memcpy(&var1[var4], &var2->unknown_445c_[var5], sizeof(Struct_ov017_021c32b0_2));
+        memcpy(&var1[var4], &var2->polygonIDs_445c_[var5], sizeof(Struct_ov017_021c32b0_2));
         var4++;
     }
     int var6 = 0;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
             if (var9) var9->objectIndex_568_ = var7;
             if (var8->pModelMemory_154_) var8->pModelMemory_154_->unknown_0_ = var7;
         }
-        memcpy(&var2->unknown_445c_[var7], &var1[var6], sizeof(Struct_ov017_021c32b0_2));
+        memcpy(&var2->polygonIDs_445c_[var7], &var1[var6], sizeof(Struct_ov017_021c32b0_2));
         var6++;
     }
 }

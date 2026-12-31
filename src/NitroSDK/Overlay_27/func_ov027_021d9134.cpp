@@ -12,7 +12,7 @@ struct Struct_ov027_021d9134_2 {
     unsigned int unknown_0_;
     Struct_ov027_021d9134_5 consoleInfo_4_;
     unsigned short unknown_1a_;
-    unsigned char unknown_1c_;
+    unsigned char fileIndex_1c_;
 };
 
 struct Struct_ov027_021d9134_3 {
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov027_021d9134(void* arg0, unsigned int arg1) {
 
         if (var1 == 0xa) {
             unsigned char var4, var5 = 0;
-            unsigned char var6 = var2->unknown_1c_;
+            unsigned char var6 = var2->fileIndex_1c_;
 
             if (var6 >= 16 || gMultibootParent_ov027_021e33ec->unknown_1788_[var6].unknown_5ca_ == 0
                 || gMultibootParent_ov027_021e33ec->unknown_14a8_[arg1 - 1] != gMultibootParent_ov027_021e33ec->unknown_1788_[var6].unknown_5b8_->unknown_14_) {

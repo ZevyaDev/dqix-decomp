@@ -14,7 +14,7 @@ struct Struct_ov024_021ef074 {
 struct Struct_ov024_021ef074_2 {
     struct Random unknown_0_;
     char unknown_20_[0x81b0 - sizeof(struct Random)];
-    struct Struct_ov024_021ef074 unknown_81b0_;
+    struct Struct_ov024_021ef074 encounter_81b0_;
 };
 
 struct Struct_ov024_021ef074_3 {
@@ -22,7 +22,7 @@ struct Struct_ov024_021ef074_3 {
 };
 
 static inline struct Struct_ov024_021ef074* inline_ov024_021ef074(struct Struct_ov024_021ef074_2* arg0) {
-    return &arg0->unknown_81b0_;
+    return &arg0->encounter_81b0_;
 }
 
 struct Struct_ov024_021fea1c_2 { short enemyGroupIndices_0_[3]; };

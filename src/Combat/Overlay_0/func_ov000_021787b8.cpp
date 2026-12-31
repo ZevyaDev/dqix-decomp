@@ -28,7 +28,7 @@ struct Struct_ov000_021787b8_2 {
 };
 struct Struct_ov000_021787b8_3 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     char unknown_8_[0x48];
 };
 struct Struct_ov000_021787b8_4 {
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
     var4->nextLineHeight_ae_ = 0x10;
     var4->nextWindowId_b1_ = 0xe;
     SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->unknown_244_, 1, var2, 0);
-    arg0->unknown_244_.unknown_4_ = 1;
+    arg0->unknown_244_.pageCount_4_ = 1;
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_244_, var2);
     SetMenuCursorIndex_0205bb04(&arg0->unknown_244_, var3);
     char* var5 = GetMessageWindow_020421a0()->unknown_5c_;

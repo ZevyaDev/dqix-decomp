@@ -8,7 +8,7 @@ struct Struct_ov031_022188e4 {
 	char* unknown_1128_;
 	unsigned char unknown_112c_[4];
 	int unknown_1130_;
-	unsigned short unknown_1134_;
+	unsigned short port_1134_;
 };
 
 extern int gHTTPURLPrefix_ov031_02249f24;
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 	if (strstr(var0->unknown_1024_, (const char*)&gHTTPURLPrefix_ov031_02249f24) != NULL) {
 		var0->unknown_1124_ = var0->unknown_1024_ + 7;
 		var0->unknown_1130_ = 0;
-		var0->unknown_1134_ = 0x50;
+		var0->port_1134_ = 0x50;
 	} else {
 		char* var2 = strstr(var0->unknown_1024_, (const char*)&gHTTPSURLPrefix_ov031_02249f2c);
 		if (var2 == NULL) {
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 		}
 		var0->unknown_1124_ = var2 + 8;
 		var0->unknown_1130_ = 1;
-		var0->unknown_1134_ = 0x1bc - var0->unknown_1130_;
+		var0->port_1134_ = 0x1bc - var0->unknown_1130_;
 	}
 	char* var3 = strstr(var0->unknown_1124_, (const char*)&gURLPortSeparator_ov031_02249f38);
 	if (var3 != NULL) {
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 		var0->unknown_1128_ = var4 + 1;
 	}
 	if (var1 != NULL) {
-		var0->unknown_1134_ = ParseDecimal_02005a94(var1);
+		var0->port_1134_ = ParseDecimal_02005a94(var1);
 	}
 	return 1;
 }

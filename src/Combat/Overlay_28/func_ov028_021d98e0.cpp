@@ -13,7 +13,7 @@ struct Struct_ov028_021d9ac0 { unsigned int unknown_0_; int unknown_4_; };
 struct Struct_ov028_021d98e0 { int unknown_0_; struct Struct_ov028_021d9ac0* unknown_4_; };
 
 struct Struct_ov028_021d9bc4_3 {
-    void* unknown_0_;
+    void* pStaffRollPlayer_0_;
     SafeAllocator* unknown_4_;
 };
 extern Struct_ov028_021d9bc4_3 gStaffRollScriptContext_ov028_021d9bc4;
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov028_021d98e0(Struct_ov028_021d98e0_2* arg0, SafeAlloc
     arg0->unknown_4_ = 0;
     arg0->lineCount_8_ = 0;
     gStaffRollScriptContext_ov028_021d9bc4.unknown_4_ = arg1;
-    gStaffRollScriptContext_ov028_021d9bc4.unknown_0_ = arg0;
+    gStaffRollScriptContext_ov028_021d9bc4.pStaffRollPlayer_0_ = arg0;
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
     ((Script*)((struct Struct_ov028_021d98e0*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStaffRollScriptOpcodes_ov028_021d9ac0);
     ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg2, arg3);

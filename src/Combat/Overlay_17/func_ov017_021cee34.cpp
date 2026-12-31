@@ -17,7 +17,7 @@ struct Struct_ov017_021cee34 {
 
 struct Struct_ov017_021cee34_2 {
     unsigned char unknown_0_[Enum_ov017_021cee34_396];
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 // USA: func_ov017_021cee34
@@ -29,8 +29,8 @@ extern "C" ARM void func_ov017_021cee34(void* arg0, Struct_ov017_021cee34* arg1,
     if (var3 == NULL) return;
     Struct_ov017_021cee34_2* var4 = (Struct_ov017_021cee34_2*)var3;
     if (var0) {
-        var4->unknown_18c_ |= var1;
+        var4->memberFlags_18c_ |= var1;
     } else {
-        var4->unknown_18c_ &= ~var1;
+        var4->memberFlags_18c_ &= ~var1;
     }
 }

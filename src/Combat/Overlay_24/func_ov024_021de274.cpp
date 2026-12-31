@@ -15,7 +15,7 @@ struct Struct_ov024_021de274_2 {
     struct Struct_ov024_021de274 resultMessageIds_24_;
 };
 
-struct Struct_ov024_021de274_3 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021de274_3 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 
 struct Struct_ov024_021de274_4 {char unknown_0_[0x20]; short unknown_20_;};
 struct Struct_ov024_021de274_5 {char unknown_0_[0x10];Struct_ov024_021de274_4* unknown_10_;};
@@ -90,6 +90,6 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
  ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var7);
  AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var13,var7);
  Struct_ov024_021de274_3* var14=(Struct_ov024_021de274_3*)((char*)arg0->pTarget_c_+0x1c);
- SetActionResult_ov000_0215ccbc(arg0->pBattle_10_,var13,var1,arg4,inline_ov024_021dc540(var1),var8,var5,var14->unknown_0_7_!=0);
+ SetActionResult_ov000_0215ccbc(arg0->pBattle_10_,var13,var1,arg4,inline_ov024_021dc540(var1),var8,var5,var14->isCriticalHit_0_7_!=0);
  return var13;
 }

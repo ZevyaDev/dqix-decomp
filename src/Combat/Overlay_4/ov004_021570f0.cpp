@@ -2862,7 +2862,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 
 struct Struct_ov004_0215b120 {
     unsigned char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
     unsigned char unknown_1a_[6];
 };
 
@@ -2914,20 +2914,20 @@ extern "C" ARM int func_ov004_0215b120(void* arg0) {
     if (var4 == 1) {
 #if defined(jpn)
         char var6[80];
-        ((StringList*)(var5))->GetAndCopyString(var6, var2->unknown_18_);
+        ((StringList*)(var5))->GetAndCopyString(var6, var2->itemId_18_);
         SetMessageString_02046574((Struct_02046574_2*)var0, 1, var6);
 #else
-        void* var7 = FindNounInTable_020e5294(var5, var2->unknown_18_);
+        void* var7 = FindNounInTable_020e5294(var5, var2->itemId_18_);
         *(void**)((char*)var0 + 0x18) = var7;
 #endif
         SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleUnitPrice_78_);
     } else {
 #if defined(jpn)
         char var8[80];
-        ((StringList*)(var5))->GetAndCopyString(var8, var2->unknown_18_);
+        ((StringList*)(var5))->GetAndCopyString(var8, var2->itemId_18_);
         SetMessageString_02046574((Struct_02046574_2*)var0, 1, var8);
 #else
-        void* var9 = FindNounInTable_020e5294(var5, var2->unknown_18_);
+        void* var9 = FindNounInTable_020e5294(var5, var2->itemId_18_);
         *(void**)((char*)var0 + 0x18) = var9;
 #endif
         SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, ((Struct_ov004_0215b120_3*)data_ov004_021707e0)->saleUnitPrice_78_);
@@ -4939,7 +4939,7 @@ struct Entry { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int un
 struct Struct_ov000_021540fc_2 { unsigned int unknown_0_0_ : 27; unsigned int unknown_3_3_ : 1; unsigned int unknown_3_4_ : 1;
               unsigned int unknown_3_5_ : 1;  unsigned int unknown_3_6_ : 2; };
 struct Struct_ov000_0215b278 { unsigned int unknown_0_; Struct_ov000_021540fc_2 unknown_4_; };
-struct Struct_ov004_0215dd3c { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
+struct Struct_ov004_0215dd3c { unsigned char gender_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
 #if defined(jpn)
 
 extern "C" struct GameObject* GetPartyMemberBaseByIndex_0200ff1c(struct GameState*, int);
@@ -4971,9 +4971,9 @@ extern "C" ARM int func_ov004_0215dd3c(void* arg0) {
                     var5[1] = ((Struct_ov000_0215b278*)var9)->unknown_4_.unknown_3_4_ ? 1 : 0;
                     var5[0] = var10;
 #if defined(jpn)
-                    unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x144) + 0x49c))->unknown_0_0_;
+                    unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x144) + 0x49c))->gender_0_0_;
 #else
-                    unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x150) + 0x49c))->unknown_0_0_;
+                    unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x150) + 0x49c))->gender_0_0_;
 #endif
                     if (!var5[var11]) {
                         SetEquippedItem_02052d7c((Struct_02052d7c*)var2, gItemCategoryEquipmentSlots_ov004_0216fc1c[var6], (int)(-1));
