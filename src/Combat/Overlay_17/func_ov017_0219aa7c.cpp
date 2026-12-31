@@ -21,12 +21,9 @@ struct SPRSprite_0203a46c;
 struct Struct_020479fc;
 struct Struct_020479b8_3;
 struct Struct_ov017_0219aa7c { unsigned char kind_0_, spriteIndex_1_; unsigned short targetIndex_2_; };
-#if defined(jpn)
-#define data_ov017_021d64f4 data_ov017_021d6944
-#endif
 typedef void (GameResources::*Type_02000c9c_15)();
 struct Struct_ov017_021d64f4 { Type_02000c9c_15 actions_0_[15]; };
-extern const Struct_ov017_021d64f4 data_ov017_021d64f4;
+extern const Struct_ov017_021d64f4 gInteractionPromptMethods_ov017_021d64f4;
 extern const Type_02000c9c_15 gNullMemberFunctionPointer_020e6d5c;
 extern "C" void* func_020100bc(GameState*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
@@ -97,7 +94,7 @@ extern "C" ARM void UpdateInteractionPrompt_ov017_0219aa7c(GameResources* gameRe
     }
     if (g_keyManager.TestKeysPressed(1)) isActivated = 1;
     if (isActivated) {
-        Struct_ov017_021d64f4 promptActions = data_ov017_021d64f4;
+        Struct_ov017_021d64f4 promptActions = gInteractionPromptMethods_ov017_021d64f4;
         promptActions.actions_0_[3] = gNullMemberFunctionPointer_020e6d5c;
         if (promptActions.actions_0_[((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_] != 0) {
             (gameResources->*promptActions.actions_0_[((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_])();

@@ -28,8 +28,8 @@ struct Struct_ov031_0224f670_3 {
 extern Struct_ov031_0224f670_3 gSimpleStartState_ov031_0224f670;
 extern unsigned char data_ov031_0224fb28[6];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[8];
-extern unsigned char data_ov031_0224fb60[32];
-extern unsigned char data_ov031_02245fb8[32];
+extern unsigned char gSimpleStartSearchSSID_ov031_0224fb60[32];
+extern unsigned char gDefaultAccessPointSSID_ov031_02245fb8[32];
 extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
 extern "C" int func_ov031_0221f630();
 
@@ -48,17 +48,17 @@ extern "C" THUMB int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg
         VectorizedMemset(data_ov031_0224fb28, 255, 6);
         gSimpleStartState_ov031_0224f670.pAccessPointAddress_44_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
-    gSimpleStartState_ov031_0224f670.pSSID_48_ = data_ov031_0224fb60;
+    gSimpleStartState_ov031_0224f670.pSSID_48_ = gSimpleStartSearchSSID_ov031_0224fb60;
     if (arg1 != 0 && arg2 > 0 && arg2 < 32) {
         for (var0 = 0; var0 < arg2; var0++) {
-            data_ov031_0224fb60[var0] = *arg1++;
+            gSimpleStartSearchSSID_ov031_0224fb60[var0] = *arg1++;
         }
         for (; var0 < 32; var0++) {
-            data_ov031_0224fb60[var0] = 0;
+            gSimpleStartSearchSSID_ov031_0224fb60[var0] = 0;
         }
     } else {
-        VectorizedMemset(data_ov031_0224fb60, 255, 32);
-        gSimpleStartState_ov031_0224f670.pSSID_48_ = data_ov031_02245fb8;
+        VectorizedMemset(gSimpleStartSearchSSID_ov031_0224fb60, 255, 32);
+        gSimpleStartState_ov031_0224f670.pSSID_48_ = gDefaultAccessPointSSID_ov031_02245fb8;
     }
     if (gSimpleStartState_ov031_0224f670.unknown_2c_ == Enum_ov031_0221f6dc_3) {
         if (StartOrStopAccessPointSearch_ov031_0220cdd4(

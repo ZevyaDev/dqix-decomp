@@ -37,7 +37,7 @@ extern "C" int func_ov031_022187a4(char*, void*, int);
 extern "C" int func_ov031_022188e4(Struct_ov031_02217c00_2*, const char*);
 extern "C" int func_ov031_02218468(Struct_ov031_02217c00_2*);
 extern const char gHTTPReceiveBufferAllocDebugLabel_ov031_02249db4[];
-extern const char data_ov031_02249dcc[];
+extern const char gHTTPSendBufferAllocDebugLabel_ov031_02249dcc[];
 
 static inline Struct_ov031_02217c00_2::Header* inline_ov031_02217c00(Struct_ov031_02217c00_2* arg0) {
     return &arg0->unknown_1000_;
@@ -55,7 +55,7 @@ extern "C" ARM int InitializeHTTPRequest_ov031_02217c00(Struct_ov031_02217c00_2*
         request->unknown_1000_.status_20_ = 1;
         return 1;
     }
-    request->pSendBuffer_19d0_ = allocate(data_ov031_02249dcc, 0x5ea);
+    request->pSendBuffer_19d0_ = allocate(gHTTPSendBufferAllocDebugLabel_ov031_02249dcc, 0x5ea);
     if (!request->pSendBuffer_19d0_) {
         request->unknown_1000_.status_20_ = 1;
         return 1;

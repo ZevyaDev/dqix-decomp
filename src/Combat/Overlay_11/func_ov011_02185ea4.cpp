@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov023_021fee68 data_ov023_021fe118
 #else
 #define R(j,u) (u)
 #endif
@@ -33,7 +32,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021fee68;
+extern char gOBJSPRSpriteMenuObjectVtable_ov023_021fee68;
 
 struct Struct_ov011_02185ea4 {
     char unknown_0_[0x54];
@@ -68,7 +67,7 @@ extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
 
     struct Struct_ov011_02185ea4_2 var7;
     struct Struct_ov011_02185ea4* var8 = &var7.unknown_20_;
-    var7.unknown_0_ = &data_ov023_021fee68;
+    var7.unknown_0_ = &gOBJSPRSpriteMenuObjectVtable_ov023_021fee68;
     ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)var8 + 0x54)))->Reset();
     memcpy(var6, &var7, sizeof(Struct_ov011_02185ea4_2));
 

@@ -7,9 +7,6 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-#if defined(jpn)
-#define data_ov000_02183658 data_ov000_02184714
-#endif
 struct Struct_0205c570;
 struct TextWindowManager_0205def8;
 struct SoundEffectManager_02108760;
@@ -88,7 +85,7 @@ struct Struct_ov000_0217bdf4_3 {
 
 extern Struct_ov000_02184294_8 data_ov000_02184294;
 extern char gSoundEffectManager_02108760;
-extern short data_ov000_02183658[];
+extern short gVocationCoupDeGraceActionIds_ov000_02183658[];
 
 // USA: UpdatePanelCoupDeGraceMenu_ov000_0217bdf4
 extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bdf4_3* panel, int panelCount, int enemyTargetCount) {
@@ -110,7 +107,7 @@ extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bd
         if (actionTables == NULL) {
             return -1;
         }
-        Struct_ov000_0217bdf4* action = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)actionTables, data_ov000_02183658[vocation]);
+        Struct_ov000_0217bdf4* action = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)actionTables, gVocationCoupDeGraceActionIds_ov000_02183658[vocation]);
         if (action == NULL) {
             return -1;
         }

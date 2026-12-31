@@ -10,7 +10,7 @@
 
 struct Struct_ov031_0223b61c { unsigned char unknown_0_[0x84]; void* unknown_84_; };
 struct Struct_ov031_02290d24_3 { Struct_ov031_0223b61c* pUtilityArchive_0_; };
-extern struct Struct_ov031_02290d24_3 data_ov031_02290d24;
+extern struct Struct_ov031_02290d24_3 gUtilityArchive_ov031_02290d24;
 
 extern "C" void PopPointerFromStack_ov031_0223bfa0(void*);
 extern "C" void func_020c9be0(void);
@@ -22,7 +22,7 @@ extern char gCompressedFileExtension_ov031_0224c56c[];
 
 // USA: LoadFile_ov031_0223b61c
 extern "C" ARM void* LoadFile_ov031_0223b61c(char* path, unsigned int* outLength, int alignAndDir) {
-    PopPointerFromStack_ov031_0223bfa0(data_ov031_02290d24.pUtilityArchive_0_->unknown_84_);
+    PopPointerFromStack_ov031_0223bfa0(gUtilityArchive_ov031_02290d24.pUtilityArchive_0_->unknown_84_);
 
     NitroVM reader;
     NitroVM_Initialize(&reader);

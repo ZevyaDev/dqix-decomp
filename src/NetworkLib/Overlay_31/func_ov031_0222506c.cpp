@@ -11,7 +11,7 @@ extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* s
 
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 
-extern unsigned short data_ov031_02248ac8[];
+extern unsigned short gKeyboardCursorPositions_ov031_02248ac8[];
 extern unsigned short data_ov031_02248aca[];
 
 struct Struct_ov031_0222506c_2 { unsigned char unknown_0_[0x114]; Struct_ov031_02222c18* pCursorSprite_114_; unsigned char unknown_118_[0x121 - 0x118]; signed char cursorKeyIndex_121_; };
@@ -38,7 +38,7 @@ extern "C" ARM void PlaceKeyboardCursor_ov031_0222506c(void) {
 	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 2);
 
 	int cursorPositionOffset = gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ * 2;
-	unsigned short cursorX = data_ov031_02248ac8[cursorPositionOffset];
+	unsigned short cursorX = gKeyboardCursorPositions_ov031_02248ac8[cursorPositionOffset];
 	unsigned short cursorY = data_ov031_02248aca[cursorPositionOffset];
 	SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, cursorX, cursorY);
 }

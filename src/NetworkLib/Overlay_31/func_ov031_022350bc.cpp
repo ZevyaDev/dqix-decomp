@@ -6,7 +6,7 @@ struct Struct_ov031_022350bc_2 { unsigned short x_0_; unsigned short y_2_; };
 extern "C" void StorePosition_ov031_0223cb10(unsigned short x, unsigned short y, Struct_ov031_022350bc_2* position);
 
 extern "C" int CreateSprite_ov031_0223be70(int, int, int);
-extern unsigned char data_ov031_022491f0[];
+extern unsigned char gScrollBarThumbSpriteIds_ov031_022491f0[];
 
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
 
@@ -34,7 +34,7 @@ extern "C" ARM void CreateScrollBar_ov031_022350bc(int thumbSizeIndex, int track
     gScrollBar_ov031_02290cf4->trackHeight_19_ = (unsigned char)trackHeight;
     gScrollBar_ov031_02290cf4->thumbOffset_1a_ = (unsigned char)thumbOffset;
     StorePosition_ov031_0223cb10((unsigned short)x, (unsigned short)y, (Struct_ov031_022350bc_2*)((char*)gScrollBar_ov031_02290cf4 + 0x10));
-    gScrollBar_ov031_02290cf4->pThumbSprite_0_ = CreateSprite_ov031_0223be70(0, data_ov031_022491f0[thumbSizeIndex], 1);
+    gScrollBar_ov031_02290cf4->pThumbSprite_0_ = CreateSprite_ov031_0223be70(0, gScrollBarThumbSpriteIds_ov031_022491f0[thumbSizeIndex], 1);
     SetSpritePosition_ov031_0223bbd8((void*)gScrollBar_ov031_02290cf4->pThumbSprite_0_, -1, x, y + thumbOffset);
     SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gScrollBar_ov031_02290cf4->pThumbSprite_0_, -1, 1);
     gScrollBar_ov031_02290cf4->pTask_c_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_02235234, 0, 0x80);

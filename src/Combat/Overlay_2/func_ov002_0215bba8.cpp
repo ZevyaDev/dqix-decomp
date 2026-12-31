@@ -2,8 +2,6 @@
 #include "Input/Input.h"
 
 #if defined(jpn)
-#define data_ov002_0216d10c data_ov002_0216d790
-#define data_ov002_0216cb18 data_ov002_0216d120
 #define data_ov002_0216cb1c data_ov002_0216d124
 #define RG(u, j) (j)
 #define OBJ (menuBytes + 0xe20)
@@ -26,10 +24,10 @@ struct Struct_ov002_0216cb18 {
     int unknown_4_;
 };
 
-extern Type_ov002_0215bba8 data_ov002_0216d10c[PAGES];
+extern Type_ov002_0215bba8 gMenuTextBuilderMethods_ov002_0216d10c[PAGES];
 extern unsigned int gMenuTextBuilderInitFlags_ov002_0216d3b0[2];
 extern Type_ov002_0215bba8 gNullMemberFunctionPointer_020e6d5c;
-extern Struct_ov002_0216cb18 data_ov002_0216cb18[];
+extern Struct_ov002_0216cb18 gLinkedRedrawActiveWindowIds_ov002_0216cb18[];
 extern Struct_ov002_0216cb18 data_ov002_0216cb1c[];
 
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
@@ -68,36 +66,36 @@ extern "C" ARM void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_0215bba8_2
     memset(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
     if (!(gMenuTextBuilderInitFlags_ov002_0216d3b0[0] & 1)) {
         Type_ov002_0215bba8 nullBuilder      = gNullMemberFunctionPointer_020e6d5c;
-        data_ov002_0216d10c[0]  = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[0]  = nullBuilder;
 #if defined(jpn)
-        data_ov002_0216d10c[24] = nullBuilder;
-        data_ov002_0216d10c[31] = nullBuilder;
-        data_ov002_0216d10c[34] = nullBuilder;
-        data_ov002_0216d10c[35] = nullBuilder;
-        data_ov002_0216d10c[39] = nullBuilder;
-        data_ov002_0216d10c[43] = nullBuilder;
-        data_ov002_0216d10c[44] = nullBuilder;
-        data_ov002_0216d10c[45] = nullBuilder;
-        data_ov002_0216d10c[46] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[24] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[31] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[34] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[35] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[39] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[43] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[44] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[45] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[46] = nullBuilder;
 #else
-        data_ov002_0216d10c[23] = nullBuilder;
-        data_ov002_0216d10c[30] = nullBuilder;
-        data_ov002_0216d10c[36] = nullBuilder;
-        data_ov002_0216d10c[40] = nullBuilder;
-        data_ov002_0216d10c[41] = nullBuilder;
-        data_ov002_0216d10c[42] = nullBuilder;
-        data_ov002_0216d10c[43] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[23] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[30] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[36] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[40] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[41] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[42] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216d10c[43] = nullBuilder;
 #endif
         gMenuTextBuilderInitFlags_ov002_0216d3b0[0] |= 1;
     }
     int activeWindowId = *(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80));
-    if (data_ov002_0216d10c[activeWindowId] == 0) {
+    if (gMenuTextBuilderMethods_ov002_0216d10c[activeWindowId] == 0) {
         return;
     }
 #if !defined(jpn)
     if (FindTextWindow_0205d81c(OBJ, (unsigned char) activeWindowId) != 0) {
 #endif
-        (menu->*data_ov002_0216d10c[*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80))])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
+        (menu->*gMenuTextBuilderMethods_ov002_0216d10c[*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80))])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
         APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) *(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)), (int)(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98))));
 #if !defined(jpn)
     }
@@ -105,11 +103,11 @@ extern "C" ARM void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_0215bba8_2
     if (*(int *) (menuBytes + 0x1000 + RG(0xbcc, 0xa94)) == 0) {
         return;
     }
-    for (int i = 0; data_ov002_0216cb18[i].windowId_0_ >= 0; i++) {
-        if (*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)) == data_ov002_0216cb18[i].windowId_0_) {
+    for (int i = 0; gLinkedRedrawActiveWindowIds_ov002_0216cb18[i].windowId_0_ >= 0; i++) {
+        if (*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)) == gLinkedRedrawActiveWindowIds_ov002_0216cb18[i].windowId_0_) {
             int linkedWindowId = data_ov002_0216cb1c[i].windowId_0_;
             memset(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
-            if (data_ov002_0216d10c[linkedWindowId] == 0) {
+            if (gMenuTextBuilderMethods_ov002_0216d10c[linkedWindowId] == 0) {
                 break;
             }
 #if !defined(jpn)
@@ -117,7 +115,7 @@ extern "C" ARM void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_0215bba8_2
                 continue;
             }
 #endif
-            (menu->*data_ov002_0216d10c[linkedWindowId])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
+            (menu->*gMenuTextBuilderMethods_ov002_0216d10c[linkedWindowId])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
             APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) linkedWindowId, (int)(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98))));
         }
     }

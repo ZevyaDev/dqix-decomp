@@ -8,7 +8,6 @@
 
 #if defined(jpn)
 #define data_020f2838 data_020f2a30
-#define data_020ee678 data_020ee784
 #endif
 
 struct Struct_020d9e44;
@@ -32,7 +31,7 @@ struct Struct_020d9e44_2 {
 
 typedef void (Struct_020d9e44_2::*Type_02000c9c_13)();
 struct Struct_020ee678 { Type_02000c9c_13 fileHandlers_0_[2]; };
-extern Struct_020ee678 data_020ee678;
+extern Struct_020ee678 gQuestCancelFileHandlers_020ee678;
 extern Type_02000c9c_13 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: UpdateQuestCancelTask_020d9e44
@@ -62,7 +61,7 @@ extern "C" ARM void UpdateQuestCancelTask_020d9e44(Struct_020d9e44_2* task) {
         if (idleFileCount == 1) { task->step_a_ = 0; return; }
         if (i == 1) return;
         Struct_020ee678 handlerTable;
-        handlerTable = data_020ee678;
+        handlerTable = gQuestCancelFileHandlers_020ee678;
         handlerTable.fileHandlers_0_[1] = gNullMemberFunctionPointer_020e6d5c;
         (task->*handlerTable.fileHandlers_0_[i])();
     }

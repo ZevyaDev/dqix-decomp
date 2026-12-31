@@ -20,7 +20,7 @@ struct Struct_02108fd4 {
     void* pSkillEntries_8_;
     void* pAllocator_c_;
 };
-extern struct Struct_02108fd4 data_02108fd4;
+extern struct Struct_02108fd4 gSkillEntryListLoad_02108fd4;
 
 struct Struct_0208dc84_3 {
     unsigned short unknown_0_0_ : 2;
@@ -69,7 +69,7 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
     entry.unknown_c_ = 0;
 #endif
 
-    if (data_02108fd4.unknown_4_ != 0) {
+    if (gSkillEntryListLoad_02108fd4.unknown_4_ != 0) {
         unsigned short i;
         entry.id_0_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
         name = (char*)(void*)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 8)))->ToString();
@@ -84,10 +84,10 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
 #else
         entry.unknown_2_.hasSkillIcon_1_7_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x28)))->ToInt();
 #endif
-        for (i = 0; i < *data_02108fd4.unknown_0_; i++) {
-            if (data_02108fd4.unknown_4_[i] == entry.unknown_2_.skill_1_1_) {
+        for (i = 0; i < *gSkillEntryListLoad_02108fd4.unknown_0_; i++) {
+            if (gSkillEntryListLoad_02108fd4.unknown_4_[i] == entry.unknown_2_.skill_1_1_) {
                 if (name != 0) {
-                    stringCopy = ((SafeAllocator*)data_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(name) + 1));
+                    stringCopy = ((SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(name) + 1));
                     entry.pName_4_ = (int)stringCopy;
                     if (stringCopy != 0) {
                         strcpy((char*)stringCopy, name);
@@ -95,15 +95,15 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
                 }
 #if defined(jpn)
                 if (var1 != 0) {
-                    stringCopy = ((SafeAllocator*)data_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(var1) + 1));
+                    stringCopy = ((SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(var1) + 1));
                     entry.unknown_8_ = (int)stringCopy;
                     if (stringCopy != 0) {
                         strcpy((char*)stringCopy, var1);
                     }
                 }
 #endif
-                AppendSkillEntry_0208df94((struct Struct_0208dc84*)data_02108fd4.pSkillEntries_8_,
-                                                (SafeAllocator*)data_02108fd4.pAllocator_c_,
+                AppendSkillEntry_0208df94((struct Struct_0208dc84*)gSkillEntryListLoad_02108fd4.pSkillEntries_8_,
+                                                (SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_,
                                                 (struct Struct_0208dc84_2*)&entry);
                 break;
             }
@@ -112,7 +112,7 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
         entry.id_0_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
         name = (char*)(void*)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 8)))->ToString();
         if (name != 0) {
-            stringCopy = ((SafeAllocator*)data_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(name) + 1));
+            stringCopy = ((SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(name) + 1));
             entry.pName_4_ = (int)stringCopy;
             if (stringCopy != 0) {
                 strcpy((char*)stringCopy, name);
@@ -131,15 +131,15 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
 #endif
 #if defined(jpn)
         if (var1 != 0) {
-            stringCopy = ((SafeAllocator*)data_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(var1) + 1));
+            stringCopy = ((SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(var1) + 1));
             entry.unknown_8_ = (int)stringCopy;
             if (stringCopy != 0) {
                 strcpy((char*)stringCopy, var1);
             }
         }
 #endif
-        AppendSkillEntry_0208df94((struct Struct_0208dc84*)data_02108fd4.pSkillEntries_8_,
-                                        (SafeAllocator*)data_02108fd4.pAllocator_c_,
+        AppendSkillEntry_0208df94((struct Struct_0208dc84*)gSkillEntryListLoad_02108fd4.pSkillEntries_8_,
+                                        (SafeAllocator*)gSkillEntryListLoad_02108fd4.pAllocator_c_,
                                         (struct Struct_0208dc84_2*)&entry);
     }
     return 1;

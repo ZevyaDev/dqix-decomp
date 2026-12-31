@@ -29,7 +29,7 @@ extern Struct_ov031_02290dc0 data_ov031_02290dc0;
 extern int data_ov031_02290dc4;
 extern int data_ov031_02290dbc;
 extern const unsigned char gHTTPStatusCodeKey_ov031_0224c6b4[];
-extern const unsigned char data_ov031_0224c6c4[];
+extern const unsigned char gReturnCodeKey_ov031_0224c6c4[];
 extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const void*, void**);
 extern "C" int ParseDecimal_ov031_0223fb8c(const char*, int);
 extern "C" int func_ov031_022412e8(Struct_ov031_0223ea84*, int*);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
                     var14 = var11 - var12;
                     var11++;
                     if (var14 == 8) {
-                        var9 = func_ov031_0223fb54((const unsigned char*)var6 + var12, data_ov031_0224c6c4, 8) == 0;
+                        var9 = func_ov031_0223fb54((const unsigned char*)var6 + var12, gReturnCodeKey_ov031_0224c6c4, 8) == 0;
                     }
                     var15 = var11;
                     var16 = (const char*)var6 + var11;

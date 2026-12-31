@@ -58,7 +58,7 @@ extern "C" void func_02041f50(char*, char*);
 extern "C" int func_02042798(const char*, int, int);
 extern "C" void func_02050678(Struct_ov003_021737e4*, short, short, const char*, int, unsigned char, short*, short*);
 
-extern char data_ov003_02180a76[];
+extern char gNamePlateSubScreenBGPath_ov003_02180a76[];
 extern char data_ov003_0217ec90[];
 extern char data_ov003_0217ec99[];
 extern char data_ov003_0217eca2[];
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     UpdateSlimeBG_020a620c(arg0->unknown_d4_);
     if (arg0->unknown_eb_ == 0) {
-        arg0->unknown_f8_ = var0->QueueLoadFile(data_ov003_02180a76, NULL);
+        arg0->unknown_f8_ = var0->QueueLoadFile(gNamePlateSubScreenBGPath_ov003_02180a76, NULL);
         arg0->unknown_eb_ = 1;
     } else if (arg0->unknown_eb_ == 1) {
         if (var0->GetTaskStatus(arg0->unknown_f8_) == 0) {
@@ -201,7 +201,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void func_ov003_02172618(void* arg0, int arg1, char** arg2);
 
-extern char data_ov003_02180a76[];
+extern char gNamePlateSubScreenBGPath_ov003_02180a76[];
 
 // USA: func_ov003_021737e4
 extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
@@ -209,7 +209,7 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
     BackgroundLoader* var21 = BackgroundLoader::GetInstance();
     UpdateSlimeBG_020a620c(arg0->unknown_d8_);
     if (arg0->unknown_ef_ == 0) {
-        arg0->unknown_f4_ = var21->QueueLoadFile(data_ov003_02180a76, NULL);
+        arg0->unknown_f4_ = var21->QueueLoadFile(gNamePlateSubScreenBGPath_ov003_02180a76, NULL);
         arg0->unknown_ef_ = 1;
     } else if (arg0->unknown_ef_ == 1) {
         if (var21->GetTaskStatus(arg0->unknown_f4_) == 0) {

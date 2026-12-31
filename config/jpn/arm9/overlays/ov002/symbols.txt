@@ -227,7 +227,7 @@ gPartyTrickEntrySlots_ov002_0216ca88 kind:data(any) addr:0x0216d0b4
 gPartyTrickEntryYPositions_ov002_0216caa4 kind:data(any) addr:0x0216d0d0
 gLinkedRedrawActiveWindowIds_ov002_0216cae8 kind:data(any) addr:0x0216d0f0
 gLinkedRedrawWindowIds_ov002_0216caec kind:data(any) addr:0x0216d0f4
-data_ov002_0216d120 kind:data(any) addr:0x0216d120
+gLinkedRedrawActiveWindowIds_ov002_0216cb18 kind:data(any) addr:0x0216d120
 data_ov002_0216d124 kind:data(any) addr:0x0216d124
 gTextWindowEntries_ov002_0216cb48 kind:data(any) addr:0x0216d150
 gPartyMemberCardPaletteColor_ov002_0216cc86 kind:data(any) addr:0x0216d2a2
@@ -255,7 +255,7 @@ data_ov002_0216d5ee kind:data(any) addr:0x0216d5ee
 data_ov002_0216d5f7 kind:data(any) addr:0x0216d5f7
 data_ov002_0216d600 kind:data(any) addr:0x0216d600
 data_ov002_0216d618 kind:data(any) addr:0x0216d618
-data_ov002_0216d790 kind:data(any) addr:0x0216d790
+gMenuTextBuilderMethods_ov002_0216d10c kind:data(any) addr:0x0216d790
 data_ov002_0216d908 kind:data(any) addr:0x0216d908
 data_ov002_0216d91f kind:data(any) addr:0x0216d91f
 data_ov002_0216d92a kind:data(any) addr:0x0216d92a

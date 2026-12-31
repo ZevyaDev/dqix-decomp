@@ -566,7 +566,7 @@ gStringFormat_ov001_021657d1 kind:data(any) addr:0x02166d95
 gNPCSpriteFileNameFormat_ov001_021657d4 kind:data(any) addr:0x02166d98
 gRunAnimationName_ov001_021657db kind:data(any) addr:0x02166d9f
 gMapModelPathFormat_ov001_021657df kind:data(any) addr:0x02166da3
-data_ov001_02165800 kind:bss addr:0x02166dc0
+gEventMessageTableLoad_ov001_02165800 kind:bss addr:0x02166dc0
 data_ov001_0216580c kind:bss addr:0x02166dcc
 data_ov001_02165828 kind:bss addr:0x02166de8
 gEventActionSoundHandle_ov001_0216587c kind:bss addr:0x02166e3c

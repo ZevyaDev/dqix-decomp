@@ -109,18 +109,18 @@ struct Struct_02097054_5;
 struct TextureVRAMArea_0203d028;
 struct ObjectArchiveLoadInfo_0203d028_11;
 
-extern char data_ov014_021895d5[];
-extern char data_ov014_021895ed[];
-extern char data_ov014_02189603[];
-extern char data_ov014_02189615[];
-extern char data_ov014_0218962c[];
-extern char data_ov014_0218963f[];
-extern char data_ov014_02189652[];
-extern char data_ov014_02189661[];
-extern char data_ov014_02189668[];
-extern char data_ov014_02189680[];
-extern char data_ov014_02189686[];
-extern char data_ov014_0218968c[];
+extern char gMonsterInfoPath_ov014_021895d5[];
+extern char gItemNamePath_ov014_021895ed[];
+extern char gItemNameFileName_ov014_02189603[];
+extern char gMonsterPageTextPathFormat_ov014_02189615[];
+extern char gMonsterPageTextFileNameFormat_ov014_0218962c[];
+extern char gMonsterPageBGPath_ov014_0218963f[];
+extern char gMonsterPageBGFileName_ov014_02189652[];
+extern char gMonsterFileNameFormat_ov014_02189661[];
+extern char gEnemyModelArchivePath_ov014_02189668[];
+extern char gCCHRExtension_ov014_02189680[];
+extern char gCMOTExtension_ov014_02189686[];
+extern char gBACTExtension_ov014_0218968c[];
 
 extern "C" bool StartMonsterHauntsLoad_ov014_02188bfc(Struct_ov014_02188bfc* monsterHaunts, SafeAllocator* allocator, short monsterListId);
 extern "C" bool UpdateMonsterHauntsLoad_ov014_02188c34(Struct_ov014_02188bfc* monsterHaunts);
@@ -149,24 +149,24 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
 #endif
         char fileName[0x40] = {};
         if (monsterPage->unknown_82_2_)
-            monsterPage->loadTaskIds_86_[0] = backgroundLoader->QueueLoadFile(data_ov014_021895d5, NULL);
+            monsterPage->loadTaskIds_86_[0] = backgroundLoader->QueueLoadFile(gMonsterInfoPath_ov014_021895d5, NULL);
         monsterPage->unknown_3c_[1].Reset();
         StartMonsterHauntsLoad_ov014_02188bfc(&monsterPage->monsterHaunts_1c_, &monsterPage->unknown_3c_[1], monsterPage->unknown_48_->monsterListId_1a_);
 #if defined(jpn)
-        monsterPage->loadTaskIds_86_[1] = backgroundLoader->QueueLoadFile(data_ov014_021895ed, NULL);
-        sprintf(fileName, data_ov014_02189615, monsterPage->textPage_80_ + 1);
+        monsterPage->loadTaskIds_86_[1] = backgroundLoader->QueueLoadFile(gItemNamePath_ov014_021895ed, NULL);
+        sprintf(fileName, gMonsterPageTextPathFormat_ov014_02189615, monsterPage->textPage_80_ + 1);
         monsterPage->loadTaskIds_86_[2] = backgroundLoader->QueueLoadFile(fileName, NULL);
-        monsterPage->loadTaskIds_86_[3] = backgroundLoader->QueueLoadFile(data_ov014_0218963f, NULL);
+        monsterPage->loadTaskIds_86_[3] = backgroundLoader->QueueLoadFile(gMonsterPageBGPath_ov014_0218963f, NULL);
 #else
-        monsterPage->loadTaskIds_86_[1] = backgroundLoader->QueueLoadFileInGP2(data_ov014_021895ed, data_ov014_02189603, NULL);
-        sprintf(archivePath, data_ov014_02189615, monsterPage->textPage_80_ + 1);
-        sprintf(fileName, data_ov014_0218962c, monsterPage->textPage_80_ + 1);
+        monsterPage->loadTaskIds_86_[1] = backgroundLoader->QueueLoadFileInGP2(gItemNamePath_ov014_021895ed, gItemNameFileName_ov014_02189603, NULL);
+        sprintf(archivePath, gMonsterPageTextPathFormat_ov014_02189615, monsterPage->textPage_80_ + 1);
+        sprintf(fileName, gMonsterPageTextFileNameFormat_ov014_0218962c, monsterPage->textPage_80_ + 1);
         monsterPage->loadTaskIds_86_[2] = backgroundLoader->QueueLoadFileInGP2(archivePath, fileName, NULL);
-        monsterPage->loadTaskIds_86_[3] = backgroundLoader->QueueLoadFileInGP2(data_ov014_0218963f, data_ov014_02189652, NULL);
+        monsterPage->loadTaskIds_86_[3] = backgroundLoader->QueueLoadFileInGP2(gMonsterPageBGPath_ov014_0218963f, gMonsterPageBGFileName_ov014_02189652, NULL);
 #endif
         if (monsterPage->unknown_82_2_ && monsterPage->unknown_48_ != NULL && monsterPage->pMonsterListEntry_50_ != NULL && monsterPage->unknown_48_->isDefeated_13_1_ && monsterPage->unknown_48_->pModelName_4_ != NULL) {
-            sprintf(fileName, data_ov014_02189661, monsterPage->unknown_48_->pModelName_4_);
-            monsterPage->loadTaskIds_86_[4] = backgroundLoader->QueueLoadFileInGP2(data_ov014_02189668, fileName, NULL);
+            sprintf(fileName, gMonsterFileNameFormat_ov014_02189661, monsterPage->unknown_48_->pModelName_4_);
+            monsterPage->loadTaskIds_86_[4] = backgroundLoader->QueueLoadFileInGP2(gEnemyModelArchivePath_ov014_02189668, fileName, NULL);
         }
         monsterPage->step_7f_++;
     } else if (monsterPage->step_7f_ == 1) {
@@ -289,15 +289,15 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
                 GameResources* gameResources = GetGameResources();
                 const void* fileData;
                 unsigned int fileSize;
-                if (FindFilesInNarcBySubstring(narcBuffer, data_ov014_02189680, &fileData, &fileSize, 1)) {
+                if (FindFilesInNarcBySubstring(narcBuffer, gCCHRExtension_ov014_02189680, &fileData, &fileSize, 1)) {
                     unsigned int cchrSize;
                     void* cchrData = DecompressLZ77FileIntoAllocatedSpace(&(*modelAllocator), fileData, &cchrSize);
-                    if (FindFilesInNarcBySubstring(narcBuffer, data_ov014_02189686, &fileData, &fileSize, 1)) {
+                    if (FindFilesInNarcBySubstring(narcBuffer, gCMOTExtension_ov014_02189686, &fileData, &fileSize, 1)) {
                         unsigned int cmotSize;
                         void* cmotData = DecompressLZ77FileIntoAllocatedSpace(&(*modelAllocator), fileData, &cmotSize);
                         const void* bactFile;
                         unsigned int bactSize;
-                        if (FindFilesInNarcBySubstring(narcBuffer, data_ov014_0218968c, &bactFile, &bactSize, 1)) {
+                        if (FindFilesInNarcBySubstring(narcBuffer, gBACTExtension_ov014_0218968c, &bactFile, &bactSize, 1)) {
                             monsterPage->pModelObject_40_->Initialize();
                             monsterPage->pModelObject_40_->unknown_2_ = monsterPage->unknown_48_->monsterId_c_;
                             monsterPage->pModelObject_40_->EnableFlag(4);

@@ -14,7 +14,7 @@ struct Struct_02108fd4 {
     void* pSkillEntries_8_;
     void* pAllocator_c_;
 };
-extern struct Struct_02108fd4 data_02108fd4;
+extern struct Struct_02108fd4 gSkillEntryListLoad_02108fd4;
 extern int gSkillNameScriptOpcodes_020f1258;
 
 struct Struct_0208df20 { int pFirstEntry_0_; short count_4_; };
@@ -24,10 +24,10 @@ extern "C" ARM void LoadSkillEntryList_0208df20(struct Struct_0208df20* skillEnt
     char script[0x430];
     skillEntries->pFirstEntry_0_ = 0;
     skillEntries->count_4_ = 0;
-    data_02108fd4.pAllocator_c_ = allocator;
-    data_02108fd4.unknown_4_ = skills;
-    data_02108fd4.unknown_0_ = &skillCount;
-    data_02108fd4.pSkillEntries_8_ = skillEntries;
+    gSkillEntryListLoad_02108fd4.pAllocator_c_ = allocator;
+    gSkillEntryListLoad_02108fd4.unknown_4_ = skills;
+    gSkillEntryListLoad_02108fd4.unknown_0_ = &skillCount;
+    gSkillEntryListLoad_02108fd4.pSkillEntries_8_ = skillEntries;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
     ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gSkillNameScriptOpcodes_020f1258);
     ((Script*)((struct Struct_0201f040_2*)script))->Load((struct Struct_02013fb4*)skillNameFile, skillNameFileSize);

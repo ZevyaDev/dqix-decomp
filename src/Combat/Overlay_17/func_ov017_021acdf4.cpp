@@ -162,7 +162,7 @@ extern "C" void FreeTeleportTaskAllocator_ov017_021adb1c(Struct_ov017_021acdf4* 
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char data_ov017_021d795c;
-extern char data_ov017_021d7978;
+extern char gTeleportEffectPath_ov017_021d7978;
 extern char gSoundEffectManager_02108760;
 extern char data_ov017_021d798f;
 
@@ -219,7 +219,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         if (task->isReturningHome_280_) {
             task->loadTaskId_40_ = loader->QueueLoadFile(&data_ov017_021d795c, &task->allocator_8_);
         } else {
-            task->loadTaskId_40_ = loader->QueueLoadFile(&data_ov017_021d7978, &task->allocator_8_);
+            task->loadTaskId_40_ = loader->QueueLoadFile(&gTeleportEffectPath_ov017_021d7978, &task->allocator_8_);
         }
         task->state_1c_ = 0xe;
     } else if (task->state_1c_ == 0xe) {

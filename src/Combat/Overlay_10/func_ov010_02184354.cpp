@@ -23,16 +23,12 @@
 #define func_02011584 func_020112f4
 #endif
 
-#if defined(jpn)
-#define data_ov010_02184a80 data_ov010_02185b40
-#define data_ov010_02184aa6 data_ov010_02185b54
-#endif
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern int gSoundEffectManager_02108760;
-extern const char data_ov010_02184a80[];
-extern const char data_ov010_02184a95[];
-extern const char data_ov010_02184aa6[];
+extern const char gPitfallStringPath_ov010_02184a80[];
+extern const char gPitfallStringFileName_ov010_02184a95[];
+extern const char gPitfallEffectPath_ov010_02184aa6[];
 
 struct Struct_ov010_021842d8;
 extern "C" void EndPitfallTask_ov010_021842d8(struct Struct_ov010_021842d8* taskData);
@@ -206,9 +202,9 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
         }
         taskData->allocator_14_.CreateTypeA(bufferStart, 0x7800);
 #if defined(jpn)
-        taskData->loadTaskId_4_ = loader->QueueLoadFile(data_ov010_02184a80, NULL);
+        taskData->loadTaskId_4_ = loader->QueueLoadFile(gPitfallStringPath_ov010_02184a80, NULL);
 #else
-        taskData->loadTaskId_4_ = loader->QueueLoadFileInGP2(data_ov010_02184a80, data_ov010_02184a95, NULL);
+        taskData->loadTaskId_4_ = loader->QueueLoadFileInGP2(gPitfallStringPath_ov010_02184a80, gPitfallStringFileName_ov010_02184a95, NULL);
 #endif
         taskData->step_0_ = 1;
     } else if (step == 1) {
@@ -310,7 +306,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
             return 1;
         }
     } else if (step == 4) {
-        taskData->loadTaskId_4_ = loader->QueueLoadFile(data_ov010_02184aa6, NULL);
+        taskData->loadTaskId_4_ = loader->QueueLoadFile(gPitfallEffectPath_ov010_02184aa6, NULL);
         taskData->step_0_ = 5;
         taskData->waitCount_2_ = 0;
     } else if (step == 5) {

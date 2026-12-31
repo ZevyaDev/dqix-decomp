@@ -18,10 +18,7 @@ extern "C" void SendStopLadderAction_ov017_021d440c(int);
 int fix32cos(int);
 int fix32sin(int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-#if defined(jpn)
-#define data_020efb4e data_020efa3e
-#endif
-extern const char data_020efb4e[];
+extern const char gLadderLoopAnimationName_020efb4e[];
 
 #if defined(jpn)
 enum { Enum_020399b0_0 = 12 };
@@ -102,7 +99,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     var9.y = var8;
     arg0->obj3D_.position_ = var9;
     SetFacingInstantly_02033874(reinterpret_cast<Struct_02033834*>(arg0), var3->facing_20_);
-    arg0->obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
+    arg0->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_020efb4e, 0);
     arg0->obj3D_.EnableFlag(0x180);
     ((Struct_02038598*)((char*)arg0 + 0xe0))->isOnLadder_0_0_ = 1;
     DisablePlayerControl_020397cc(reinterpret_cast<Struct_02018300_3*>(arg0), 1);

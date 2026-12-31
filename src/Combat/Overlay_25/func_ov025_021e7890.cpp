@@ -83,12 +83,8 @@ extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 struct Vector3i;
 
-#if defined(jpn)
-#define data_ov025_021eef18 data_ov025_021ef200
-#define data_ov025_021eef30 data_ov025_021ef218
-#endif
-extern const unsigned short data_ov025_021eef18[5];
-extern const unsigned short data_ov025_021eef30[7];
+extern const unsigned short gSingleModelSlimeMergeMonsterIds_ov025_021eef18[5];
+extern const unsigned short gThreeModelSlimeMergeMonsterIds_ov025_021eef30[7];
 
 // USA: RunBACTMergeSlimesCommand_ov025_021e7890
 extern "C" ARM int RunBACTMergeSlimesCommand_ov025_021e7890(int command, Struct_ov025_021e7890_2* action) {
@@ -116,11 +112,11 @@ extern "C" ARM int RunBACTMergeSlimesCommand_ov025_021e7890(int command, Struct_
     *(Struct_ov025_021e7890_7*)&savedBattleState = *(Struct_ov025_021e7890_7*)battleState;
     __clear(monsterIds, 0x14);
     if (action->actionId_0_ == 0x153) {
-        memcpy(monsterIds, data_ov025_021eef18, 0xa);
+        memcpy(monsterIds, gSingleModelSlimeMergeMonsterIds_ov025_021eef18, 0xa);
         modelMonsterCount = 1;
         monsterIdCount = 5;
     } else if (action->actionId_0_ == 0x31a) {
-        memcpy(monsterIds, data_ov025_021eef30, 0xe);
+        memcpy(monsterIds, gThreeModelSlimeMergeMonsterIds_ov025_021eef30, 0xe);
         modelMonsterCount = 3;
         monsterIdCount = 7;
     } else {

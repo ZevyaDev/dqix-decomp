@@ -63,7 +63,7 @@ struct Struct_020ab314_2 {
 struct Struct_020ab314_3 { char unknown_0_[0xa0]; char unknown_a0_[0xd8]; char questRecords_178_[0x330]; };
 struct Struct_02011544;
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
-extern const char data_020f1bf0[];
+extern const char gSaveFormatVersionText_020f1bf0[];
 extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
 extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
 extern "C" int LoadWifiSaveBlock_020ac864(int);
@@ -108,7 +108,7 @@ extern "C" ARM int LoadSaveDataAndImage_020ab314(int* arg0, int arg1, int isQuic
     VectorizedInvertedMemcpy(gameStateView->wifiSaveBlock_6380_, saveImage->wifiSaveBlock_24_, 0x54);
     if (!ReadSaveMemory_02075910(bodyOffset, &saveImage->body_84_, 0x6f60, 0)) isLoadSucceeded = 0;
     Struct_020ab314_4* body = &saveImage->body_84_;
-    if (!strcmp(header.formatVersion_8_, data_020f1bf0) && isLoadSucceeded) {
+    if (!strcmp(header.formatVersion_8_, gSaveFormatVersionText_020f1bf0) && isLoadSucceeded) {
         if (ComputeCRC32_01ff85b8(body->partyData_4_, 0x6f5c) != body->checksum_0_) {
             gameStateView->errorType_5cc8_ = isQuickSave ? 3 : 2;
             isLoadSucceeded = 0;

@@ -43,10 +43,7 @@ struct Struct_ov017_021be468_4 {
     unsigned char discoveryStateAndMapTypeAndUnknown_6c_; char unknown_6d_[0x83-0x6d];
     unsigned char qualityOrLegacyBossID_83_,legacyBossLevel_84_,unknown_85_; unsigned short seedOrMinTurns_86_;
 };
-#if defined(jpn)
-#define data_ov017_021d7e80 data_ov017_021d8693
-#endif
-extern AllocatorUnion gMainHeap_02114e20; extern char data_ov017_021d7e80[]; extern char gSoundEffectManager_02108760[];
+extern AllocatorUnion gMainHeap_02114e20; extern char gGuestGrottoExitEffectPath_ov017_021d7e80[]; extern char gSoundEffectManager_02108760[];
 extern "C" void func_0202ae18(); extern "C" void* GetEffectManager_02057924(); extern "C" unsigned char* GetZone3D_02012fe4();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*,int); extern "C" void SetZoneFlag_0201bf98(unsigned char*,int,int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*,int); extern "C" void func_02046b8c(void*,int); extern "C" void RemoveFromQueue_02046a8c(void*,void*);
@@ -75,7 +72,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
             if(IsTypeInQueue_02046b60(queue,0x2e)) { RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[21]); func_ov017_021d2738((unsigned char)currentLeader->obj3D_.unknown_4_,0); }
             if(IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[1])) {
                 SetFlags00(gameResources, 0x10); CancelFontLoad_02094ab0(GetFontLoader_02094a00()); ReleaseFileTablesForSpace_020a0cc4(0x2800);
-                task->loadTaskId_20_=loader->QueueLoadFile(data_ov017_021d7e80,0); task->step_8_++;
+                task->loadTaskId_20_=loader->QueueLoadFile(gGuestGrottoExitEffectPath_ov017_021d7e80,0); task->step_8_++;
             }
         }
     } else if(task->step_8_==1) {

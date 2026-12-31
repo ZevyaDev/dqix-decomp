@@ -23,7 +23,7 @@ extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
 extern "C" int func_ov031_0221d06c();
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
 extern char gAOSSCipherKey_ov031_0224b0dc[8];
-extern char data_ov031_0224f440[8];
+extern char gAOSSSessionKey_ov031_0224f440[8];
 
 // USA: CheckAndDecryptAOSSPacket_ov031_0221d6a8
 extern "C" THUMB int CheckAndDecryptAOSSPacket_ov031_0221d6a8(Struct_ov031_0221d6a8* packet) {
@@ -38,7 +38,7 @@ extern "C" THUMB int CheckAndDecryptAOSSPacket_ov031_0221d6a8(Struct_ov031_0221d
     int checkResult = func_ov031_0221d79c(SwapBytes16_ov031_0221e638(packet->header_0_.messageType_6_), messageId);
     if (checkResult != 0) return checkResult;
     if (SwapBytes16_ov031_0221e638(packet->header_0_.messageType_6_) == 0x1000)
-        Memcpy_ov031_0221e51c(data_ov031_0224f440, messageId, 8);
+        Memcpy_ov031_0221e51c(gAOSSSessionKey_ov031_0224f440, messageId, 8);
     if ((SwapBytes16_ov031_0221e638(packet->header_0_.packetFlags_c_) & 15) == 0)
         return 0;
     int messageLength = SwapBytes16_ov031_0221e638(body->length_0_);
@@ -48,7 +48,7 @@ extern "C" THUMB int CheckAndDecryptAOSSPacket_ov031_0221d6a8(Struct_ov031_0221d
         return 100;
     }
     if (func_ov031_0221e164(body->encryptedMessage_4_, message, messageLength, packet->header_0_.checksum_e_,
-                          &body->keyPrefix_2_, data_ov031_0224f440, 8) < 0) {
+                          &body->keyPrefix_2_, gAOSSSessionKey_ov031_0224f440, 8) < 0) {
         FreeAOSSMemory_ov031_0221c4ac((int)message);
         if (func_ov031_0221d06c() == 2)
             return 100;

@@ -8,9 +8,9 @@ extern "C" int GetCameraRoll_0202e88c(void*);
 extern "C" void SetCameraRoll_0202e874(unsigned char*, int);
 extern "C" {
 void SetCameraOrbit_0202e5d8(void*,int,int,int);
-extern int data_ov000_02183fc8;
+extern int gIsActorTargetCameraSnapPending_ov000_02183fc8;
 struct Struct_ov000_02184270_2 { unsigned short viewChoice_0_,reachDelay_2_; int maxRollStep_4_,tallTargetCameraHeight_8_,tallTargetYawOffset_c_,maxTargetStep_10_,maxYawStep_14_; };
-extern Struct_ov000_02184270_2 data_ov000_02184270;
+extern Struct_ov000_02184270_2 gActorTargetCameraMotion_ov000_02184270;
 extern const int gBattleCameraDistanceTable_ov000_02183268[];
 extern const int gBattleCameraHeightTable_ov000_02183298[];
 extern const short gBattleCameraRollTable_ov000_0218325c[];
@@ -25,9 +25,9 @@ struct Struct_ov000_0216ea38 {
 extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38* camera) {
     if (!camera->isActorTargetViewActive_260_) return;
     GameState* gameState = GameState::GetInstance();
-    data_ov000_02184270.maxTargetStep_10_ += 0xcc;
-    data_ov000_02184270.maxYawStep_14_ += 0x14;
-    data_ov000_02184270.maxRollStep_4_ += 4;
+    gActorTargetCameraMotion_ov000_02184270.maxTargetStep_10_ += 0xcc;
+    gActorTargetCameraMotion_ov000_02184270.maxYawStep_14_ += 0x14;
+    gActorTargetCameraMotion_ov000_02184270.maxRollStep_4_ += 4;
     GameObject* actor = gameState->GetGameObjectByIndex(camera->actorIndex_262_);
     GameObject* target = gameState->GetGameObjectByIndex(camera->targetIndex_263_);
     if (!actor || !target) return;
@@ -35,7 +35,7 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
     int isCenteredOnTarget = 0;
     if (actorHeight >= 0x2000) isCenteredOnTarget = 1;
     if (targetHeight >= 0x2000) isCenteredOnTarget = 0;
-    if (targetHeight < 0x2000 && actorHeight < 0x2000) isCenteredOnTarget = data_ov000_02184270.viewChoice_0_ % 2;
+    if (targetHeight < 0x2000 && actorHeight < 0x2000) isCenteredOnTarget = gActorTargetCameraMotion_ov000_02184270.viewChoice_0_ % 2;
     Vector3i actorPosition(actor->obj3D_.position_), targetPosition(target->obj3D_.position_), direction, wantedCameraTarget, centerOffset;
     Vector3fix_Subtract(&targetPosition, &actorPosition, &direction);
     int separation = Vector3fix_Length(&direction);
@@ -58,12 +58,12 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
     int remainingDistance = Vector3fix_Length(&cameraTargetStep);
     Vector3fixMultiplyScalar(&cameraTargetStep,0xcc,&cameraTargetStep);
     int stepLength = Vector3fix_Length(&cameraTargetStep);
-    if (data_ov000_02184270.maxTargetStep_10_ < stepLength)
-        Vector3fixMultiplyScalar(&cameraTargetStep,fix32_Divide(data_ov000_02184270.maxTargetStep_10_,stepLength),&cameraTargetStep);
+    if (gActorTargetCameraMotion_ov000_02184270.maxTargetStep_10_ < stepLength)
+        Vector3fixMultiplyScalar(&cameraTargetStep,fix32_Divide(gActorTargetCameraMotion_ov000_02184270.maxTargetStep_10_,stepLength),&cameraTargetStep);
     Vector3fix_Add(&currentCameraTarget,&cameraTargetStep,&newCameraTarget);
-    if (data_ov000_02184270.reachDelay_2_ == 0) {
+    if (gActorTargetCameraMotion_ov000_02184270.reachDelay_2_ == 0) {
         if (remainingDistance < 0x5000) camera->isTargetReached_261_ = 1;
-    } else data_ov000_02184270.reachDelay_2_--;
+    } else gActorTargetCameraMotion_ov000_02184270.reachDelay_2_--;
     Vector3i orbit(camera->orbit_70_);
     int wantedYaw,yawDistance,otherSideYaw,otherSideYawDistance;
     if (!isCenteredOnTarget) {
@@ -82,7 +82,7 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
     if (yawDistance >= otherSideYawDistance) wantedYaw = otherSideYaw;
     int wantedHeight = 0x1000;
     int wantedDistance;
-    if (data_ov000_02184270.viewChoice_0_ < 30) {
+    if (gActorTargetCameraMotion_ov000_02184270.viewChoice_0_ < 30) {
         float scaledSeparation = (float)Vector3fix_Distance(&actorPosition,&targetPosition);
         scaledSeparation *= 1.6f;
         wantedDistance = (int)scaledSeparation;
@@ -97,22 +97,22 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
         wantedCameraTarget.y = targetHeight / 2;
         if (wantedCameraTarget.y < 0x2800) wantedCameraTarget.y = 0x2800;
         newCameraTarget.y = wantedCameraTarget.y;
-        wantedHeight = data_ov000_02184270.tallTargetCameraHeight_8_;
-        if (!isYawOffsetSkipped) wantedYaw = fix32ReduceAngle0To2Pi(wantedYaw + data_ov000_02184270.tallTargetYawOffset_c_);
+        wantedHeight = gActorTargetCameraMotion_ov000_02184270.tallTargetCameraHeight_8_;
+        if (!isYawOffsetSkipped) wantedYaw = fix32ReduceAngle0To2Pi(wantedYaw + gActorTargetCameraMotion_ov000_02184270.tallTargetYawOffset_c_);
         if (wantedDistance < 0x8000) wantedDistance = 0x8000;
     }
     int wantedRoll = gBattleCameraRollTable_ov000_0218325c[(camera->actorIndex_262_ + camera->targetIndex_263_) % 5];
-    if (data_ov000_02183fc8) {
+    if (gIsActorTargetCameraSnapPending_ov000_02183fc8) {
         camera->target_10_ = wantedCameraTarget;
         SetCameraOrbit_0202e5d8(camera,wantedYaw,wantedHeight,wantedDistance);
         SetCameraRoll_0202e874((unsigned char*)camera,wantedRoll);
-        data_ov000_02183fc8 = 0;
+        gIsActorTargetCameraSnapPending_ov000_02183fc8 = 0;
     } else {
         if (newCameraTarget.y > 0x2000) newCameraTarget.y = 0x2000;
         camera->target_10_ = newCameraTarget;
         Vector3i newOrbit(orbit);
         int yawStep = (int)(0.05f*(float)fix32SignedAngleDistance(orbit.x,wantedYaw));
-        int maxYawStep = data_ov000_02184270.maxYawStep_14_;
+        int maxYawStep = gActorTargetCameraMotion_ov000_02184270.maxYawStep_14_;
         if (maxYawStep < fix32abs(yawStep)) {
             if (yawStep > 0) yawStep = maxYawStep;
             else yawStep = -maxYawStep;
@@ -126,7 +126,7 @@ extern "C" ARM void UpdateActorTargetCamera_ov000_0216ea38(Struct_ov000_0216ea38
         float rollDifference = (float)fix32SignedAngleDistance(roll,wantedRoll);
         rollDifference *= 0.1f;
         rollStep = (int)rollDifference;
-        maxRollStep = data_ov000_02184270.maxRollStep_4_;
+        maxRollStep = gActorTargetCameraMotion_ov000_02184270.maxRollStep_4_;
         if (maxRollStep < fix32abs(rollStep)) {
             if (rollStep > 0) rollStep = maxRollStep;
             else rollStep = -maxRollStep;

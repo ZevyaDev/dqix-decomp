@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
 
@@ -8,7 +8,7 @@ extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
 extern "C" ARM int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* message) {
     int sendResult = 0;
     unsigned int sentLength;
-    if (data_ov031_0224e588 == NULL) {
+    if (gDataTransferConnection_ov031_0224e588 == NULL) {
         return sendResult - 0x1c;
     }
     unsigned int messageLength = *(unsigned int*)message;
@@ -19,7 +19,7 @@ extern "C" ARM int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* me
     sentLength = sendResult;
     if (sentLength < messageLength) {
         do {
-            int socket = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+            int socket = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
             sendResult = func_ov031_02207360(socket, (int)message, messageLength - sentLength);
             if (sendResult > 0) {
                 sentLength += sendResult;

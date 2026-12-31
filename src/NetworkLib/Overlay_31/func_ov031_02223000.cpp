@@ -16,7 +16,7 @@ extern Struct_ov031_02223000_2* gButtonBar_ov031_02250ba8;
 extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
 extern Struct_ov031_02248918 data_ov031_0224891c[];
 extern unsigned char gButtonBarPositionIndices_ov031_02248932[][2];
-extern Struct_ov031_02248918 data_ov031_02248918;
+extern Struct_ov031_02248918 gButtonBarButtonSize_ov031_02248918;
 extern unsigned char data_ov031_02248924[][2];
 extern Struct_ov031_0224891e data_ov031_0224891e[];
 extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_02248918*, Struct_ov031_02248918*, Struct_ov031_02223000*);
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov031_02223000() {
         int var1 = 0;
         if (var0 > 0) do {
             Struct_ov031_02223000 var2;
-            MakeTouchRect_ov031_0223cb34(&data_ov031_0224891c[gButtonBarPositionIndices_ov031_02248932[gButtonBar_ov031_02250ba8->layout_17_][var1]], &data_ov031_02248918, &var2);
+            MakeTouchRect_ov031_0223cb34(&data_ov031_0224891c[gButtonBarPositionIndices_ov031_02248932[gButtonBar_ov031_02250ba8->layout_17_][var1]], &gButtonBarButtonSize_ov031_02248918, &var2);
             if (IsTouchPressInRect_ov031_0223d49c(&var2)) {
                 if (gButtonBar_ov031_02250ba8->pPressTask_10_) break;
                 int var3 = data_ov031_02248924[gButtonBar_ov031_02250ba8->layout_17_][var1];

@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define data_ov026_021de87c data_ov026_021dee50
-#endif
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
@@ -32,7 +29,7 @@ struct BattleScene_ov000_02160da0 {
 extern "C" void func_ov026_021d8b98(int* arg0, int arg1, int arg2, int arg3);
 extern "C" int func_ov000_0215fc8c(void* arg0, int arg1);
 
-extern Struct_ov026_021de87c data_ov026_021de87c[];
+extern Struct_ov026_021de87c gBattleCameraPresets_ov026_021de87c[];
 
 // USA: func_ov026_021d8aac
 extern "C" ARM void func_ov026_021d8aac(BattleScene_ov000_02160da0* arg0, int arg1, int arg2) {
@@ -40,7 +37,7 @@ extern "C" ARM void func_ov026_021d8aac(BattleScene_ov000_02160da0* arg0, int ar
         return;
     }
     arg0->unknown_77f0_ = -1;
-    for (Struct_ov026_021de87c* var0 = data_ov026_021de87c; var0->unknown_0_ != -1; var0++) {
+    for (Struct_ov026_021de87c* var0 = gBattleCameraPresets_ov026_021de87c; var0->unknown_0_ != -1; var0++) {
         if (var0->unknown_0_ == 0) {
             if (arg2 == 2) {
                 arg0->unknown_77f0_ = var0->unknown_0_;

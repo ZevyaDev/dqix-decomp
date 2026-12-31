@@ -384,7 +384,7 @@ extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c(void);
 extern "C" int func_0203e524(NPCManager_0203dce4_2* arg0, Position_02028460_3* arg1, Struct_0203e524* arg2);
 extern "C" Struct_02087574_2* func_02087574(Struct_02087574* arg0, int arg1);
 
-extern char data_020f1bf0[];
+extern char gSaveFormatVersionText_020f1bf0[];
 extern AllocatorUnion gMainHeap_02114e20;
 extern Struct_02109bf4_7 gMusicManager_02109bf4;
 extern unsigned char gSoundEffectManager_02108760[];
@@ -448,7 +448,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
 
     Struct_020a9eb8_2* gameStateForDayTimer = reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance());
     Struct_020a9eb8_4 header;
-    strcpy(header.payload_4_.formatVersion_4_, data_020f1bf0);
+    strcpy(header.payload_4_.formatVersion_4_, gSaveFormatVersionText_020f1bf0);
     isGuest = saveOptions & 4;
     float dayTimer;
     if (isGuest) {

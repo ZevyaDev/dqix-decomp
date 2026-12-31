@@ -24,7 +24,7 @@ struct Struct_020995f8 {
 };
 
 extern "C" void func_020999f0(struct Struct_020999f0* arg0, struct Struct_020995f8_2* arg1);
-extern struct Struct_020999f0* data_02109924;
+extern struct Struct_020999f0* gLoadingMapList_02109924;
 
 // USA: func_020995f8
 extern "C" ARM int func_020995f8(Script::Parameter* arg0, int arg1) {
@@ -70,6 +70,6 @@ extern "C" ARM int func_020995f8(Script::Parameter* arg0, int arg1) {
     }
     memcpy(var0.unknown_5_, var1, 7);
     var0.unknown_5_[6] = 0;
-    func_020999f0(data_02109924, (struct Struct_020995f8_2*)&var0);
+    func_020999f0(gLoadingMapList_02109924, (struct Struct_020995f8_2*)&var0);
     return 1;
 }

@@ -17,12 +17,6 @@
 #define func_0205ec34 func_0205ff20
 #endif
 
-#if defined(jpn)
-#define data_020f114d data_020f1251
-#define data_020f116b data_020f126f
-#define data_020f117f data_020f1283
-#define data_020f1192 data_020f1296
-#endif
 
 struct Struct_0208b9a0;
 struct Struct_02013fb4;
@@ -152,10 +146,10 @@ extern char data_020f1234[], data_020f129b[];
 extern "C" void func_0204f41c(Struct_0208bf78_2*, short, short, const char*, int, unsigned char, short*, short*, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" int func_020420e8(char*, int);
-extern char data_020f1120[], data_020f113b[], data_020f1197[];
+extern char gQuestMessagePath_020f1120[], gQuestMessageFileName_020f113b[], data_020f1197[];
 #endif
 
-extern char data_020f114d[], data_020f116b[], data_020f117f[], data_020f1192[];
+extern char gQuestRecordsPath_020f114d[], gEmptyQuestDisplayBGPath_020f116b[], gQuestDisplayBGPath_020f117f[], gQuestNumberFormat_020f1192[];
 
 static inline unsigned char inline_0208bf78_2(QuestManager_02065990_3* arg0, int arg1) {
     return GetQuestIdByNumber_020965ac(arg0, arg1);
@@ -194,7 +188,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
 #if defined(jpn)
         display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f1234, 0);
 #else
-        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f1120, data_020f113b, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(gQuestMessagePath_020f1120, gQuestMessageFileName_020f113b, 0);
 #endif
         display->loadStep_d6_++;
     } else if (display->loadStep_d6_ == 1) {
@@ -212,7 +206,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         display->loadStep_d6_++;
         if (!display->isExtraQuestCheckNeeded_dc_) display->loadStep_d6_ = 4;
     } else if (display->loadStep_d6_ == 2) {
-        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f114d, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(gQuestRecordsPath_020f114d, 0);
         display->loadStep_d6_++;
     } else if (display->loadStep_d6_ == 3) {
         if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
@@ -230,9 +224,9 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         display->loadStep_d6_++;
     } else if (display->loadStep_d6_ == 4) {
         if (display->questNumber_d2_ == 9999) {
-            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f116b, 0);
+            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(gEmptyQuestDisplayBGPath_020f116b, 0);
         } else {
-            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f117f, 0);
+            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(gQuestDisplayBGPath_020f117f, 0);
         }
         display->loadStep_d6_++;
     } else if (display->loadStep_d6_ == 5) {
@@ -267,7 +261,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
             short questNumber = display->questNumber_d2_;
             char numberText[8] = {0};
-            sprintf(numberText, data_020f1192, questNumber);
+            sprintf(numberText, gQuestNumberFormat_020f1192, questNumber);
 #if defined(jpn)
             func_02050678(&textWindow, 0x18, 0x16, numberText, 0xc, 0xf, &textWidth, &textHeight);
 #else

@@ -18,7 +18,7 @@ extern Struct_ov031_022489c4 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern Struct_ov031_022489c4 data_ov031_022489c8;
 extern Struct_ov031_022489c4 data_ov031_022489f4[4];
 extern Struct_ov031_022489c4 gKeyboardSpecialKeyPositions_ov031_022489e4[4];
-extern int data_ov031_0224b43c[4];
+extern int gKeyboardSpecialKeySoundEffects_ov031_0224b43c[4];
 extern Struct_ov031_022489c4 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4 data_ov031_022489c4;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_022493b8*);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov031_022242ec() {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
                     return;
                 }
-                PlayWifiSetupSoundEffect_ov031_02236878(data_ov031_0224b43c[var6]);
+                PlayWifiSetupSoundEffect_ov031_02236878(gKeyboardSpecialKeySoundEffects_ov031_0224b43c[var6]);
                 gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = var6 + 47;
                 return;
             }

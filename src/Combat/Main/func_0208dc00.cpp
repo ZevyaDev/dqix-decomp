@@ -30,7 +30,7 @@ struct Struct_02108fc8_2 {
     int pZoneEntryEvent_8_;
 };
 extern struct Struct_02108fc8_2 gZoneEntryEventScriptContext_02108fc8;
-extern int data_020f1248;
+extern int gZoneEntryEventScriptOpcodes_020f1248;
 
 // USA: FindZoneEntryEvent_0208dc00
 extern "C" ARM int FindZoneEntryEvent_0208dc00(struct Struct_02013fb4* fileData, int fileSize, int zoneEntryEvent) {
@@ -39,7 +39,7 @@ extern "C" ARM int FindZoneEntryEvent_0208dc00(struct Struct_02013fb4* fileData,
     gZoneEntryEventScriptContext_02108fc8.pZoneId_4_ = *(int*)((char*)GetZone3D_02012fe4() + 8);
     struct Struct_0201f040 script;
     ((Script*)&script)->Initialize();
-    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1248);
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gZoneEntryEventScriptOpcodes_020f1248);
     ((Script*)((struct Struct_0201f040_2*)&script))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
     return gZoneEntryEventScriptContext_02108fc8.isFound_0_;

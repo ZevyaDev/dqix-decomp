@@ -112,7 +112,7 @@ extern "C" char* GetBattleStringInTextBuffer_ov026_021d8a78(void*);
 extern signed char data_ov026_021de6a6[];
 extern signed char data_ov026_021de6a8[];
 extern char gMessageAutoTag_ov026_021deebd[];
-extern signed char data_ov026_021de6a2[];
+extern signed char gEnemySurpriseAttackStringIds_ov026_021de6a2[];
 extern char gSurpriseMessageCloseTag_ov026_021deec7[];
 extern char gEncounterMessageCloseTag_ov026_021deed8[];
 
@@ -278,7 +278,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
         strcat(message, textBuffer);
     } else if (battle->surpriseSide_8e49_ == 2) {
         strcat(message, gMessageAutoTag_ov026_021deebd);
-        strcat(message, GetBattleStringInTextBuffer_ov026_021d8a78((void*)data_ov026_021de6a2[battleSetup->fieldMonsterId_8_ % 2]));
+        strcat(message, GetBattleStringInTextBuffer_ov026_021d8a78((void*)gEnemySurpriseAttackStringIds_ov026_021de6a2[battleSetup->fieldMonsterId_8_ % 2]));
         if (isTargetPlural) {
             messageWindow->isTargetPlural_19d7_ = 1;
         }

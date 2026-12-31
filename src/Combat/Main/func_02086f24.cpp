@@ -157,7 +157,7 @@ extern "C" int AddPattyMember_02086778(Struct_02086f24_4* party, PattyMember_020
 
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern const signed char data_020e8a94[10];
+extern const signed char gPresetEquipmentSlots_020e8a94[10];
 extern const char data_020f102e[];
 #if defined(jpn)
 extern "C" void* func_020e0968(const char* arg0, unsigned int* arg1);
@@ -253,9 +253,9 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         for (int var16 = 0; var16 < 10; var16++) {
             short var17 = inline_02086f24_4(var11, var16);
 #if defined(jpn)
-            func_020def44((int)&var2.equipment_194_[data_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
+            func_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
 #else
-            func_020def44((int)&var2.equipment_194_[data_020e8a94[var16]], (int)var15, var8, var17);
+            func_020def44((int)&var2.equipment_194_[gPresetEquipmentSlots_020e8a94[var16]], (int)var15, var8, var17);
 #endif
         }
         BackgroundLoader::RemoveLockGlobal();

@@ -73,17 +73,17 @@ extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, unsigned char c, int d);
 
-extern char data_ov003_0217fff0[];
-extern char data_ov003_0218000a[];
-extern char data_ov003_0218001b[];
-extern char data_ov003_02180035[];
-extern int data_ov003_0217f454[];
-extern int data_ov003_0217f460[];
-extern char data_ov003_02180046[];
-extern char data_ov003_0218005a[];
-extern char data_ov003_0218006a[];
-extern char data_ov003_02180083[];
-extern short data_ov003_0217f46c[];
+extern char gPavoMenuStringPath_ov003_0217fff0[];
+extern char gPavoMenuStringFileName_ov003_0218000a[];
+extern char gPattyMenuStringPath_ov003_0218001b[];
+extern char gPattyMenuStringFileName_ov003_02180035[];
+extern int gPattyPavoMenuBGIndices_ov003_0217f454[];
+extern int gPattyPavoMenuBGPriorities_ov003_0217f460[];
+extern char gPattyPavoMenuBGPath_ov003_02180046[];
+extern char gPattyPavoMenuBGFileName_ov003_0218005a[];
+extern char gPattyPavoMenuLayoutPath_ov003_0218006a[];
+extern char gPattyPavoMenuLayoutName_ov003_02180083[];
+extern short gPattyPavoWrappedTextIds_ov003_0217f46c[];
 extern char data_ov003_0218008a[];
 
 struct Struct_ov003_021615bc {
@@ -182,13 +182,13 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
 #if defined(jpn)
             pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFile(data_ov003_0217e7e0, NULL);
 #else
-            pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0217fff0, data_ov003_0218000a, NULL);
+            pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(gPavoMenuStringPath_ov003_0217fff0, gPavoMenuStringFileName_ov003_0218000a, NULL);
 #endif
         } else {
 #if defined(jpn)
             pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFile(data_ov003_0217e7fa, NULL);
 #else
-            pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_0218001b, data_ov003_02180035, NULL);
+            pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(gPattyMenuStringPath_ov003_0218001b, gPattyMenuStringFileName_ov003_02180035, NULL);
 #endif
         }
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
@@ -210,10 +210,10 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         for (i = 0; i < 3; i++) {
             bgLayer = pattyMenu->pBGLayers_328_ + i;
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
-            bgIndex = data_ov003_0217f454[i];
+            bgIndex = gPattyPavoMenuBGIndices_ov003_0217f454[i];
             bgLayer->isSubScreen_1c_0_ = 0;
             bgLayer->bgIndex_1c_4_ = bgIndex;
-            ((BGLayer*)(bgLayer))->SetPriority(data_ov003_0217f460[i]);
+            ((BGLayer*)(bgLayer))->SetPriority(gPattyPavoMenuBGPriorities_ov003_0217f460[i]);
             ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)&pattyMenu->bgAllocator_264_));
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
             if (bgIndex == 3) {
@@ -227,7 +227,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
 #if defined(jpn)
             pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFile(data_ov003_0217e814, NULL);
 #else
-        pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_02180046, data_ov003_0218005a, NULL);
+        pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFileInGP2(gPattyPavoMenuBGPath_ov003_02180046, gPattyPavoMenuBGFileName_ov003_0218005a, NULL);
 #endif
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     }
@@ -276,7 +276,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
 #if defined(jpn)
         func_02080654(pattyMenu->pMenuLayout_324_, &pattyMenu->menuLayoutAllocator_28c_, data_ov003_0217e82a);
 #else
-        func_0207f914((Struct_0207f914*)pattyMenu->pMenuLayout_324_, (int)&pattyMenu->menuLayoutAllocator_28c_, (int)data_ov003_0218006a, (int)data_ov003_02180083);
+        func_0207f914((Struct_0207f914*)pattyMenu->pMenuLayout_324_, (int)&pattyMenu->menuLayoutAllocator_28c_, (int)gPattyPavoMenuLayoutPath_ov003_0218006a, (int)gPattyPavoMenuLayoutName_ov003_02180083);
 #endif
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     }
@@ -308,7 +308,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         menuLayout->pageArrowHeight_3c_ = 0x10;
         CenterMenuLayoutText_0208108c(menuLayout, 0);
         CenterMenuLayoutText_0208108c(menuLayout, 1);
-        short* nextTextId = data_ov003_0217f46c;
+        short* nextTextId = gPattyPavoWrappedTextIds_ov003_0217f46c;
         for (;;) {
             if (*nextTextId < 0) {
                 break;

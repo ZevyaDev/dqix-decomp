@@ -1,9 +1,6 @@
-#if defined(jpn)
-#define data_ov009_0218ab48 data_ov009_0218bab0
-#endif
 
-// USA: data_ov009_0218ab48
-const unsigned short data_ov009_0218ab48[41] = {
+// USA: gCompanionCreationItemIds_ov009_0218ab48
+const unsigned short gCompanionCreationItemIds_ov009_0218ab48[41] = {
     994,   1000,  8001,  8010,
     9000,  9001,  9002,  9003,  9004,  9005,  9006,  9007,  9008,  9009,
     9020,  9021,  9022,  9023,  9024,  9025,  9026,  9027,  9028,  9029,

@@ -13,10 +13,7 @@ int IsQuestersRestLobbyZone_02098210(int, int);
 unsigned short *GetZone3D_02012fe4(void);
 }
 
-#if defined(jpn)
-#define data_ov003_0217fdfa data_ov003_0217e613
-#endif
-extern const char data_ov003_0217fdfa[];
+extern const char gAbbeyEffectPath_ov003_0217fdfa[];
 extern const char gAbbeyEffectAnimationName_ov003_0217fe16[];
 
 struct Struct_ov003_02158754 {
@@ -58,7 +55,7 @@ extern "C" ARM int UpdateAbbeyEffectLoad_ov003_02158754(struct Struct_ov003_0215
     BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();
     if (abbey->effectLoadStep_208_ == 0) {
         backgroundLoader->AddFence();
-        abbey->effectTaskID_20c_  = backgroundLoader->QueueLoadFile(data_ov003_0217fdfa, 0);
+        abbey->effectTaskID_20c_  = backgroundLoader->QueueLoadFile(gAbbeyEffectPath_ov003_0217fdfa, 0);
         abbey->effectLoadStep_208_ = abbey->effectLoadStep_208_ + 1;
     } else if (abbey->effectLoadStep_208_ == 1) {
         if (backgroundLoader->GetTaskStatus(abbey->effectTaskID_20c_) == 0) {

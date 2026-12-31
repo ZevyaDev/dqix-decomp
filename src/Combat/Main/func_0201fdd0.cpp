@@ -6,10 +6,7 @@
 
 extern "C" int GetPartyMemberHPLevel_02027bd0(int);
 extern "C" void DrawMetatileAt_0202756c(void*, int, int, int, unsigned char, unsigned char, unsigned short, unsigned char, int, int);
-#if defined(jpn)
-#define data_020e7034 data_020e78d5
-#endif
-extern unsigned char data_020e7034[];
+extern unsigned char gPartyMemberHPLevelPalettes_020e7034[];
 
 // USA: DrawPartyMemberPanelStat_0201fdd0
 extern "C" ARM void DrawPartyMemberPanelStat_0201fdd0(Struct_020fdc60_2* panel, int panelIndex, int memberIndex, int value, int maxValue, int numberX, int numberY, int gaugeX, int gaugeY, int gaugeFillMetatileIndex, int gaugeBaseMetatileIndex, unsigned int statIndex) {
@@ -28,7 +25,7 @@ extern "C" ARM void DrawPartyMemberPanelStat_0201fdd0(Struct_020fdc60_2* panel, 
     digitsY = numberY;
     digitIndex = 0;
     remainingValue = value;
-    palette = data_020e7034[GetPartyMemberHPLevel_02027bd0(memberIndex)];
+    palette = gPartyMemberHPLevelPalettes_020e7034[GetPartyMemberHPLevel_02027bd0(memberIndex)];
     do {
         statObjIndexOffset = statIndex * 12;
         firstDigitObjIndex = memberIndex * 3 + 20;

@@ -11,7 +11,7 @@ struct Struct_ov031_0221dcbc_2 {
 struct Struct_ov031_0221dcbc { unsigned char unknown_0_; unsigned char unknown_1_; unsigned short unknown_2_; unsigned char unknown_4_[524]; };
 struct Struct_ov031_0224e6e0_8 { unsigned char unknown_0_[0x14]; unsigned char* pPacketBuffer_14_; };
 extern Struct_ov031_0224e6e0_8 gAOSSSession_ov031_0224e6e0;
-extern unsigned char data_ov031_0224f440[8];
+extern unsigned char gAOSSSessionKey_ov031_0224f440[8];
 extern char gAOSSCipherKey_ov031_0224b0dc[];
 extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 extern "C" void* AllocateAOSSMemory_ov031_0221c49c(int);
@@ -37,8 +37,8 @@ extern "C" THUMB int func_ov031_0221dcbc(int arg0, const void* arg1, int arg2) {
     if (!var2) { SetAOSSSessionStatus_ov031_0221d060(2); return -1; }
     Memset_ov031_0221e52c(var2, 0, 528);
     unsigned char* var3 = var1 + sizeof(Struct_ov031_0221d3b0);
-    Memcpy_ov031_0221e51c(data_ov031_0224f440, arg1, 8);
-    Memcpy_ov031_0221e51c(&var0.unknown_6_, data_ov031_0224f440, 8);
+    Memcpy_ov031_0221e51c(gAOSSSessionKey_ov031_0224f440, arg1, 8);
+    Memcpy_ov031_0221e51c(&var0.unknown_6_, gAOSSSessionKey_ov031_0224f440, 8);
     var0.unknown_4_ = func_ov031_0221df48(var2->unknown_4_);
     if (var0.unknown_4_ < 0) {
         SetAOSSSessionStatus_ov031_0221d060(3);

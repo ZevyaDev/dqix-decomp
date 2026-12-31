@@ -10,7 +10,7 @@ struct Struct_ov031_02216f54 {
 };
 struct Struct_ov031_0224e5e8_10 { int unknown_0_, unknown_4_; Struct_ov031_02216f54* pWork_8_; };
 extern Struct_ov031_0224e5e8_10 gAccountRequest_ov031_0224e5e8;
-extern char gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, data_ov031_02249be8, data_ov031_0224e5f4;
+extern char gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, data_ov031_0224e5f4;
 extern "C" int ParseHTTPResponse_ov031_02218b8c(void*, int);
 extern "C" int func_ov031_0221712c();
 extern "C" int func_ov031_0221c208(void*, int);
@@ -32,11 +32,11 @@ extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
             void* saveWorkBlock = allocate(&gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, 0x71f);
             if (!saveWorkBlock) { gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84; return 2; }
             if (func_ov031_0221c208(&data_ov031_0224e5f4, ((int)saveWorkBlock + 31) & ~31) != 1) {
-                release(&data_ov031_02249be8, saveWorkBlock, 0);
+                release(&gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, saveWorkBlock, 0);
                 gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84;
                 return 15;
             }
-            release(&data_ov031_02249be8, saveWorkBlock, 0);
+            release(&gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, saveWorkBlock, 0);
         }
         return 21;
     }
@@ -50,7 +50,7 @@ extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
         void* regenerationWorkBlock = allocate(&gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, 0x700);
         if (!regenerationWorkBlock) { gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e8c; return 17; }
         GenerateAndSaveWifiCredentials_ov031_0221c1c4(((int)regenerationWorkBlock + 31) & ~31);
-        release(&data_ov031_02249be8, regenerationWorkBlock, 0);
+        release(&gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, regenerationWorkBlock, 0);
         gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e8c;
         return 17;
     }

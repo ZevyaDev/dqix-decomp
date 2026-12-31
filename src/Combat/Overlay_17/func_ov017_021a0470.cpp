@@ -11,7 +11,7 @@ extern "C" void DestroyPartyMemberSlotAllocators_020545b8(struct Struct_020545b8
 extern "C" int func_02012da4(AllocatorUnion*, void*);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern int data_ov017_021d68cc[];
+extern int gReleasedAllocatorIndices_ov017_021d68cc[];
 
 // USA: func_ov017_021a0470
 extern "C" ARM void func_ov017_021a0470(char* arg0) {
@@ -27,8 +27,8 @@ extern "C" ARM void func_ov017_021a0470(char* arg0) {
 		DestroyPartyMemberSlotAllocators_020545b8((struct Struct_020545b8*)(var0 + var1 * 0x5ec));
 	}
 
-	for (int var2 = 0; data_ov017_021d68cc[var2] >= 0; var2++) {
-		int var3 = data_ov017_021d68cc[var2] * 0x14;
+	for (int var2 = 0; gReleasedAllocatorIndices_ov017_021d68cc[var2] >= 0; var2++) {
+		int var3 = gReleasedAllocatorIndices_ov017_021d68cc[var2] * 0x14;
 		void* var4 = ((SafeAllocator*)(arg0 + 0x38 + var3))->GetSignedAllocator();
 		((SafeAllocator*)(arg0 + 0x38 + var3))->Destroy();
 		((SafeAllocator*)(arg0 + 0x38 + var3))->ResetAllocatorPointer();

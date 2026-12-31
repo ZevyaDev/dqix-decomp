@@ -6,17 +6,17 @@ struct Struct_ov009_0218a9bc {
     signed char offsets_0_[10];
 };
 #if defined(jpn)
-extern Struct_ov009_0218a9bc data_ov009_0218b998;
+extern Struct_ov009_0218a9bc gInitialAppearanceChoiceOrder_ov009_0218a9bc;
 #else
-extern Struct_ov009_0218a9bc data_ov009_0218a9bc;
+extern Struct_ov009_0218a9bc gInitialAppearanceChoiceOrder_ov009_0218a9bc;
 #endif
 
 extern "C" ARM int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex) {
     CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
 #if defined(jpn)
-    Struct_ov009_0218a9bc itemOffsets = data_ov009_0218b998;
+    Struct_ov009_0218a9bc itemOffsets = gInitialAppearanceChoiceOrder_ov009_0218a9bc;
 #else
-    Struct_ov009_0218a9bc itemOffsets = data_ov009_0218a9bc;
+    Struct_ov009_0218a9bc itemOffsets = gInitialAppearanceChoiceOrder_ov009_0218a9bc;
 #endif
     if (step == 5) {
         if (companionCreationMenu->gender_da3_) {

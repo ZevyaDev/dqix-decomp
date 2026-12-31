@@ -7,7 +7,7 @@ extern "C" void* VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 
 extern int gAccessPointConnection_ov031_0224e53c;
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
-extern int data_ov031_02245fb8;
+extern int gDefaultAccessPointSSID_ov031_02245fb8;
 
 // USA: SetAccessPointSearchSettings_ov031_0220d73c
 extern "C" ARM void SetAccessPointSearchSettings_ov031_0220d73c(void* accessPointAddress, char* ssid, int searchFlags) {
@@ -31,8 +31,8 @@ extern "C" ARM void SetAccessPointSearchSettings_ov031_0220d73c(void* accessPoin
         VectorizedInvertedMemcpy(accessPointAddress, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     }
 
-    if (ssid == 0 || ssid == (char*)&data_ov031_02245fb8) {
-        VectorizedInvertedMemcpy(&data_ov031_02245fb8, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
+    if (ssid == 0 || ssid == (char*)&gDefaultAccessPointSSID_ov031_02245fb8) {
+        VectorizedInvertedMemcpy(&gDefaultAccessPointSSID_ov031_02245fb8, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
         *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x9a) = 0;
     } else {
         VectorizedInvertedMemcpy(ssid, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);

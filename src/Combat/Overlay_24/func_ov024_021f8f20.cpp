@@ -23,7 +23,7 @@ struct Struct_ov024_021f8f20 {
 extern "C" void CommandAttackOnWeakestEnemy_ov024_021f8628(Struct_ov024_021f8f20* tacticAI, unsigned short memberIndex, GameObject* partyMember, unsigned short* chosenActionId);
 extern "C" void PrepareTacticAI_ov024_021f7478(Struct_ov024_021f8f20* tacticAI);
 
-extern Struct_ov024_021ff054 data_ov024_021ff054;
+extern Struct_ov024_021ff054 gTacticAITacticMethods_ov024_021ff054;
 extern Type_ov024_021f8f20 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: RunPartyMemberTactic_ov024_021f8f20
@@ -50,7 +50,7 @@ extern "C" ARM void RunPartyMemberTactic_ov024_021f8f20(Struct_ov024_021f8f20* t
     tacticAI->hpRatioThreshold_124_ = 0.5f;
     tacticAI->tactic_6_ = tactic;
     PrepareTacticAI_ov024_021f7478(tacticAI);
-    Struct_ov024_021ff054 tacticMethods = data_ov024_021ff054;
+    Struct_ov024_021ff054 tacticMethods = gTacticAITacticMethods_ov024_021ff054;
     tacticMethods.tacticMethods_0_[5] = gNullMemberFunctionPointer_020e6d5c;
     Type_ov024_021f8f20 tacticMethod = tacticMethods.tacticMethods_0_[tactic];
     if (tacticMethod != 0) {

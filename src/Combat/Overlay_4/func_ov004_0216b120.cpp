@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov023_021ff4b0 data_ov023_021fe73c
 #define func_ov023_021fc408 func_ov023_021fb700
 #else
 #define R(j,u) (u)
@@ -18,7 +17,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021ff4b0;
+extern char gFilledRectMenuObjectVtable_ov023_021ff4b0;
 
 struct Struct_ov004_0216b120_2 { void* pVtable_0_; char unknown_4_[0x30 - 4]; };
 
@@ -31,7 +30,7 @@ extern "C" ARM void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int hea
     }
 
     struct Struct_ov004_0216b120_2 rectTemplate;
-    rectTemplate.pVtable_0_ = &data_ov023_021ff4b0;
+    rectTemplate.pVtable_0_ = &gFilledRectMenuObjectVtable_ov023_021ff4b0;
     memcpy(rect, &rectTemplate, sizeof(Struct_ov004_0216b120_2));
 
     func_ov023_021fc408((struct Struct_ov004_0216b120*)rect, (int)menu, id, heapId, windowId, x, y, width, height, 0xf);

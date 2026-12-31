@@ -39,10 +39,7 @@ extern "C" void GetPartyMemberModelParts_02072afc(int, int*, short*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int FormatPartyMemberPartFileName_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
 extern "C" void FormatPartyMemberAnimationNames_02072d58(int, char*, char*);
-#if defined(jpn)
-#define data_ov017_021d7a38 data_ov017_021d8188
-#endif
-extern const char* data_ov017_021d7a38[2];
+extern const char* gPartyMemberModelArchivePaths_ov017_021d7a38[2];
 extern char gCharacterAnimationVariantFileNameFormat_ov017_021d7ace[], gCharacterAnimationFileNameFormat_ov017_021d7ad6[];
 static inline int inline_ov017_021b38c8(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
 
@@ -125,7 +122,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         part->obj3D_.Destroy();
         allocators[i].Reset();
         if (isFenceNeeded) { loader->AddFence(); isFenceNeeded = 0; }
-        task->loadTaskIds_10_[i] = loader->QueueLoadFileInGP2(data_ov017_021d7a38[0], fileName, &allocators[i]);
+        task->loadTaskIds_10_[i] = loader->QueueLoadFileInGP2(gPartyMemberModelArchivePaths_ov017_021d7a38[0], fileName, &allocators[i]);
         if ((unsigned int)i <= 1) {
             int heightScale = appearance->heightScale_1a_;
             short horizontalScale = 0.065f * (float)inline_ov017_021b38c8(heightScale, appearance->widthScale_18_);
@@ -160,9 +157,9 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         partyMemberBase->obj3D_.RemoveAllAnimationPackages();
         modelMemory->animationAllocator_52c_.Reset();
         modelMemory->extraAnimationAllocator_540_.Reset();
-        task->animationLoadTaskId_3c_ = loader->QueueLoadFileInGP2(data_ov017_021d7a38[1], animationFileName, &modelMemory->animationAllocator_52c_);
+        task->animationLoadTaskId_3c_ = loader->QueueLoadFileInGP2(gPartyMemberModelArchivePaths_ov017_021d7a38[1], animationFileName, &modelMemory->animationAllocator_52c_);
         sprintf(animationFileName, gCharacterAnimationFileNameFormat_ov017_021d7ad6, extraAnimationName);
-        task->extraAnimationLoadTaskId_44_ = loader->QueueLoadFileInGP2(data_ov017_021d7a38[1], animationFileName, 0);
+        task->extraAnimationLoadTaskId_44_ = loader->QueueLoadFileInGP2(gPartyMemberModelArchivePaths_ov017_021d7a38[1], animationFileName, 0);
         hasQueuedLoad = 1;
     }
     return hasQueuedLoad;

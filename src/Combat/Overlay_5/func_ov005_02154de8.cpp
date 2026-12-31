@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_0210a00c data_02109cc4
-#define data_ov005_0215cd74 data_ov005_0215e154
 #define data_ov006_0215ff6c data_ov006_021612d0
 #define func_ov005_02158878 func_ov005_02159e70
 #else
@@ -29,7 +28,7 @@ struct Struct_ov005_02153954 {
 
 typedef void (Struct_ov005_02153954::*Type_02000c9c_5)();
 
-extern "C" Type_02000c9c_5 data_ov005_0215cd74[8];
+extern "C" Type_02000c9c_5 gEquipMenuModeUpdateMethods_ov005_0215cd74[8];
 
 extern "C" void UpdateSelectionFrame_ov005_02153728(void* frame, int stepScale);
 extern "C" void UpdateItemInfoPanel_ov023_021dc488(void* panel);
@@ -61,8 +60,8 @@ extern "C" ARM void func_ov005_02154de8(Struct_ov005_02153954* arg0) {
             arg0->unknown_3e07_ = -2;
         }
     }
-    if (data_ov005_0215cd74[arg0->unknown_3db8_] == NULL)
+    if (gEquipMenuModeUpdateMethods_ov005_0215cd74[arg0->unknown_3db8_] == NULL)
         return;
-    (arg0->*data_ov005_0215cd74[arg0->unknown_3db8_])();
+    (arg0->*gEquipMenuModeUpdateMethods_ov005_0215cd74[arg0->unknown_3db8_])();
     func_ov005_021556e4(arg0);
 }

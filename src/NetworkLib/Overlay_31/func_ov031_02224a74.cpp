@@ -22,9 +22,9 @@ struct Struct_ov031_02224a74 {
 };
 
 extern Struct_ov031_02224a74* gKeyboard_ov031_02250bfc;
-extern "C" unsigned char* data_ov031_0224b424[];
+extern "C" unsigned char* gKeyboardKeyCodeTables_ov031_0224b424[];
 extern "C" unsigned char data_ov031_02248a04[];
-extern "C" unsigned char data_ov031_022489b8[];
+extern "C" unsigned char gKeyboardButtonKeyCodes_ov031_022489b8[];
 
 // USA: func_ov031_02224a74
 extern "C" ARM void func_ov031_02224a74(void) {
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov031_02224a74(void) {
                 return;
             }
             unsigned char var2 = var0->characterSet_11d_;
-            var0->keyCode_11c_ = data_ov031_0224b424[var2][var1];
+            var0->keyCode_11c_ = gKeyboardKeyCodeTables_ov031_0224b424[var2][var1];
             if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 func_ov031_02224f20(0);
             }
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov031_02224a74(void) {
                 gKeyboard_ov031_02250bfc->keyCode_11c_ = data_ov031_02248a04[var1 - 0x2f];
                 return;
             } else {
-                var0->keyCode_11c_ = data_ov031_022489b8[var1 - 0x33];
+                var0->keyCode_11c_ = gKeyboardButtonKeyCodes_ov031_022489b8[var1 - 0x33];
             }
         }
     }

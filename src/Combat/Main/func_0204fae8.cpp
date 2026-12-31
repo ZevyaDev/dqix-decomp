@@ -2,7 +2,6 @@
 #include "Resource/FontGlyphTable.h"
 #if defined(jpn)
 #define data_020f0303 data_020f0330
-#define data_020f0306 data_020f0333
 #endif
 struct Struct_0204fae8 {
     unsigned char unknown_0_[0xa8];
@@ -13,7 +12,7 @@ struct Struct_0204fae8 {
 };
 extern "C" void func_0204e038(Struct_0204fae8*, char*, int, int, int, int, int, int);
 extern char data_020f0303[];
-extern char data_020f0306[];
+extern char gRightArrowText_020f0306[];
 // USA: DrawTextWindowPageArrows_0204fae8
 extern "C" ARM void DrawTextWindowPageArrows_0204fae8(Struct_0204fae8* textWindow) {
     short x = 0;
@@ -28,6 +27,6 @@ extern "C" ARM void DrawTextWindowPageArrows_0204fae8(Struct_0204fae8* textWindo
     char* arrowGlyph = FindGlyphForFontSize_02042a50(8, data_020f0303);
     if (arrowGlyph) func_0204e038(textWindow, arrowGlyph, x, y, 8, 8, 0xf0, 0xf);
     x = (short)((short)(textWindow->width_a8_ << 3) - 10) + framelessOffset;
-    arrowGlyph = FindGlyphForFontSize_02042a50(8, data_020f0306);
+    arrowGlyph = FindGlyphForFontSize_02042a50(8, gRightArrowText_020f0306);
     if (arrowGlyph) func_0204e038(textWindow, arrowGlyph, (short)(x - 1), y, 8, 8, 0xf0, 0xf);
 }

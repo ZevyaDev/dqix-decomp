@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define REGION(j,u) (j)
-#define data_ov020_0218d974 data_ov020_0218e1c4
-#define data_ov020_0218d990 data_ov020_0218e1e0
 #else
 #define REGION(j,u) (u)
 #endif
@@ -23,8 +21,8 @@ extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
 extern "C" int DrawChoiceList_0205c96c(unsigned char* choiceList, int arg1);
-extern int data_ov020_0218d990[8];
-extern int data_ov020_0218d974[7];
+extern int gDebugMenuQuickSaveGameModes_ov020_0218d990[8];
+extern int gDebugMenuGameModes_ov020_0218d974[7];
 
 struct Struct_ov020_0218c840 {
     int state_0_;
@@ -66,12 +64,12 @@ extern "C" ARM void UpdateDebugMenu_ov020_0218c840(struct Struct_ov020_0218c840*
             if (GetGameMode_0200fb9c((char*)gameState) == 6) return;
 
             if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
-                SetGameMode_0200fb94((char*)gameState, (unsigned char)data_ov020_0218d990[cursorIndex]);
+                SetGameMode_0200fb94((char*)gameState, (unsigned char)gDebugMenuQuickSaveGameModes_ov020_0218d990[cursorIndex]);
                 scene->state_0_ = -1;
                 scene->frameCount_4_ = -1;
                 return;
             } else {
-                SetGameMode_0200fb94((char*)gameState, (unsigned char)data_ov020_0218d974[cursorIndex]);
+                SetGameMode_0200fb94((char*)gameState, (unsigned char)gDebugMenuGameModes_ov020_0218d974[cursorIndex]);
                 scene->state_0_ = -1;
                 scene->frameCount_4_ = -1;
                 return;

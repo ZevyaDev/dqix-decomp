@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0223b560 { unsigned char unknown_0_[0xe4]; unsigned short unknown_e4_; };
 struct Struct_ov031_02290d24_2 { struct Struct_ov031_0223b560* pUtilityArchive_0_; };
-extern struct Struct_ov031_02290d24_2 data_ov031_02290d24;
+extern struct Struct_ov031_02290d24_2 gUtilityArchive_ov031_02290d24;
 
 void NitroVM_Command_AcquireCardReadResources(unsigned short);
 void NitroVM_Command_ReleaseCardReadResources(unsigned short);
@@ -11,10 +11,10 @@ void NitroVM_Command_ReleaseCardReadResources(unsigned short);
 extern "C" ARM int func_ov031_0223b560(void* arg0, int arg1) {
 	switch (arg1) {
 	case 9:
-		NitroVM_Command_AcquireCardReadResources(data_ov031_02290d24.pUtilityArchive_0_->unknown_e4_);
+		NitroVM_Command_AcquireCardReadResources(gUtilityArchive_ov031_02290d24.pUtilityArchive_0_->unknown_e4_);
 		return 0;
 	case 0xa:
-		NitroVM_Command_ReleaseCardReadResources(data_ov031_02290d24.pUtilityArchive_0_->unknown_e4_);
+		NitroVM_Command_ReleaseCardReadResources(gUtilityArchive_ov031_02290d24.pUtilityArchive_0_->unknown_e4_);
 		return 0;
 	case 1:
 		return 4;

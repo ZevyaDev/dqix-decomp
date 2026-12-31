@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov023_021ff7c4 data_ov023_021fea44
 #else
 #define R(j,u) (u)
 #endif
@@ -24,7 +23,7 @@ extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 
-extern int data_ov023_021ff7c4;
+extern int gFontLoadMenuObjectVtable_ov023_021ff7c4;
 
 struct Struct_ov011_02186548_4 {
     void* unknown_0_;
@@ -53,7 +52,7 @@ extern "C" ARM int func_ov011_02186548(char* arg0) {
     if (var6 == 0) return 0;
 
     struct Struct_ov011_02186548_4 var7;
-    var7.unknown_0_ = &data_ov023_021ff7c4;
+    var7.unknown_0_ = &gFontLoadMenuObjectVtable_ov023_021ff7c4;
     memcpy(var6, &var7, 0x2c);
 
     if (func_ov023_021fd1e0((struct Struct_ov011_02186548*)var6, (int)var4, var0, var1, &var2, &var3) == 0) return 0;
