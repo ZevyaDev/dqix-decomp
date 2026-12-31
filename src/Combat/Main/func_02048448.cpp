@@ -10,7 +10,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skil
 
 struct Struct_02048448 {
     char unknown_0_[0x6];
-    unsigned short unknown_6_;
+    unsigned short currMP_6_;
 };
 
 struct Struct_02048448_2 {
@@ -35,5 +35,5 @@ extern "C" ARM int func_02048448(struct Struct_02048448_2* arg0, int arg1) {
             }
         }
     }
-    return arg1 <= arg0->pStatus_130_->unknown_6_ ? 1 : 0;
+    return arg1 <= arg0->pStatus_130_->currMP_6_ ? 1 : 0;
 }

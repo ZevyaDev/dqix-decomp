@@ -17,9 +17,9 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 struct Struct_ov017_02199138 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int zoneId_c_;
     char unknown_10_[0x24 - 0x10];
-    int unknown_24_;
+    int containerId_24_;
     char unknown_28_[0x34 - 0x28];
 };
 
@@ -38,8 +38,8 @@ extern "C" ARM void func_ov017_02199138(char* arg0) {
     }
     void* var3 = func_0205ec34();
     struct Struct_ov017_02199138 var4;
-    var4.unknown_c_ = *var2;
-    var4.unknown_24_ = *(unsigned short*)(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_1724));
+    var4.zoneId_c_ = *var2;
+    var4.containerId_24_ = *(unsigned short*)(*(void**)(arg0 + 0x3000 + Enum_ov017_02199138_1724));
     if (RunTrigger_020649b0(var3, 0x17, &var4)) {
         RunDeferredTriggerActions_0206f81c(&var4);
         return;

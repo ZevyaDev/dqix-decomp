@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov015_02193294 { int unknown_0_; char unknown_4_; };
+struct Struct_ov015_02193294 { int pTextureArenas_0_; char unknown_4_; };
 extern "C" void func_ov015_021933ac(struct Struct_ov015_02193294* arg0);
 
 struct GameResources;

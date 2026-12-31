@@ -3,7 +3,7 @@
 
 struct Struct_020bd88c {
 	char unknown_0_[0x7c];
-	NitroFileAccessor unknown_7c_;
+	NitroFileAccessor fileAccessor_7c_;
 };
 
 extern struct Struct_020bd88c* gCurrentSoundArchive_02110370;
@@ -12,5 +12,5 @@ extern struct Struct_020bd88c* gCurrentSoundArchive_02110370;
 extern "C" ARM NitroFileAccessor func_020bd88c(void) {
 	Struct_020bd88c* var0 = gCurrentSoundArchive_02110370;
 
-	return var0->unknown_7c_;
+	return var0->fileAccessor_7c_;
 }

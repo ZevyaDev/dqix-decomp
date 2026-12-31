@@ -34,7 +34,7 @@ struct BGLayer_02020cb8_3;
 struct Struct_ov001_021624cc {
     unsigned char unknown_0_[0x1c];
     unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_[3];
 };
 
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov001_021624cc(void* arg0) {
     SetBG3Control_ov001_02162678(0, 1, 1, 1);
     ((BGLayer*)((struct BGLayer_02020cb8*)&var3))->Reset();
     var3.unknown_1c_0_ = 0;
-    var3.unknown_1c_4_ = 3;
+    var3.bgIndex_1c_4_ = 3;
     ((BGLayer*)(&var3))->SetPriority(0);
     ((BGLayer*)((unsigned char*)&var3))->ConfigureTextMode(0);
     ((BGLayer*)((struct BGLayer_02020cb8_5*)&var3))->SetOffset(0, 0);

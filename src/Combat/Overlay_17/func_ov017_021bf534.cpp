@@ -13,7 +13,7 @@ extern Struct_ov017_021d6cc4 gLootContainerStepHandlers_ov017_021d6cc4;
 
 struct Struct_ov017_021bf534 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[8];
     unsigned char unknown_a_;
 };
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov017_021bf534(struct Struct_ov017_021bf534* arg0) {
             EnablePlayerControl_020397c0(var1);
         }
         ReleaseLootContainerTask_ov017_021bf490(arg0);
-        arg0->unknown_1_ = 1;
+        arg0->isFinished_1_ = 1;
         *(int*)((char*)GetMessageWindow_020421a0() + Enum_ov017_021bf534_728) = 0;
     }
 }

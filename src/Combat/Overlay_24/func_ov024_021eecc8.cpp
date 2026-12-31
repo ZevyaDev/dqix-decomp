@@ -8,11 +8,11 @@ extern "C" int IsDead_02010088(struct Struct_02010088* object);
 struct Struct_ov024_021eecc8 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_0_ : 4;
-	unsigned char unknown_1_4_ : 2;
+	unsigned char enemyGroupCount_1_4_ : 2;
 	unsigned char unknown_1_6_ : 2;
 	char unknown_2_[4];
 	unsigned char unknown_6_[8];
-	unsigned char unknown_e_0_ : 4;
+	unsigned char enemyCount_e_0_ : 4;
 	unsigned char unknown_e_4_ : 4;
 	char unknown_f_[0x18 - 0xf];
 };
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov024_021eecc8(struct Struct_ov024_021eecc8_3* arg0, int
 	if (!var0) return 0;
 	int var1 = 0;
 	int var2 = 0;
-	for (int var3 = 0; var3 < var0->unknown_1_4_; var3++) {
+	for (int var3 = 0; var3 < var0->enemyGroupCount_1_4_; var3++) {
 		var1 += var0[var3].unknown_e_4_;
 		struct Struct_ov024_021fecec var4 = gInitialEnemyGroupCombatantIndices_ov024_021fecec;
 		var2 += CollectEnemyGroupCombatantIndices_ov000_02153e78(arg0->unknown_0_, var4.unknown_0_, 8, var3, 0);
@@ -37,9 +37,9 @@ extern "C" ARM int func_ov024_021eecc8(struct Struct_ov024_021eecc8_3* arg0, int
 	if (var2 < var1 * 2) return 0;
 	*arg3 = 0;
 	int var5 = var2 - var1;
-	for (int var6 = 0; var6 < var0->unknown_1_4_; var6++) {
+	for (int var6 = 0; var6 < var0->enemyGroupCount_1_4_; var6++) {
 		struct Struct_ov024_021eecc8* var7 = &var0[var6];
-		for (int var8 = 0; var8 < var7->unknown_e_0_; var8++) {
+		for (int var8 = 0; var8 < var7->enemyCount_e_0_; var8++) {
 			int var9 = var7->unknown_6_[var8] + 0xc0;
 			GameObject* var10 = GetCombatantByID(arg0->unknown_0_, (short)var9);
 			if (!var10) continue;

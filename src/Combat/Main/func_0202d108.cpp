@@ -7,12 +7,12 @@ extern "C" int StartSelectedHostConnection_0202d224(void);
 
 struct Struct_0202d108 {
     char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
 };
 
 // USA: func_0202d108
 extern "C" ARM void func_0202d108(struct Struct_0202d108* arg0) {
-    unsigned short var0 = arg0->unknown_2_;
+    unsigned short var0 = arg0->errorCode_2_;
     if (var0 != 0) {
         SetLocalWirelessLinkError_0202c848(var0);
         return;

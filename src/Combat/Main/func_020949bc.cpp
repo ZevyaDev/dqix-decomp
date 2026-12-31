@@ -2,7 +2,7 @@
 
 #if defined(jpn)
 struct Struct_020949bc {
-    short unknown_0_;
+    short noticeId_0_;
     char unknown_2_[0x10 - 2];
 };
 
@@ -14,7 +14,7 @@ struct NoticeQueue_0202343c_2 {
 };
 #else
 struct Struct_020949bc {
-    short unknown_0_;
+    short noticeId_0_;
     char unknown_2_[0x34 - 2];
 };
 
@@ -30,7 +30,7 @@ struct NoticeQueue_0202343c_2 {
 extern "C" ARM int func_020949bc(struct NoticeQueue_0202343c_2* arg0, int arg1) {
     int var0;
     for (var0 = 0; var0 < arg0->heldNoticeCount_3cc_; var0++) {
-        short var1 = arg0->heldNoticeIds_1d0_[var0].unknown_0_;
+        short var1 = arg0->heldNoticeIds_1d0_[var0].noticeId_0_;
         if (var1 == arg1) {
             return 1;
         }

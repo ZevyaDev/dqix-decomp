@@ -11,7 +11,7 @@ extern struct Struct_020e73fc data_020e73fc;
 
 struct Struct_0202f45c {
     char unknown_0_[0x18];
-    unsigned short unknown_18_;
+    unsigned short tint_18_;
 };
 
 // USA: func_0202f45c
@@ -83,7 +83,7 @@ extern "C" ARM void func_0202f45c(void* arg0, int arg1, int arg2, int arg3, int 
         GXFIFO_MATRIX_SCALE = var9;
         GXFIFO_MATRIX_SCALE = 0x1000;
         Struct_0202f45c* var10 = *(Struct_0202f45c**)((char*)arg0 + 0x440);
-        unsigned short var11 = var10->unknown_18_;
+        unsigned short var11 = var10->tint_18_;
         *(unsigned short*)(var4 + 0x80) = var11;
         ((SPRSprite*)(var4))->DrawTextureScaleTranslate(0, 1);
         GXFIFO_MATRIX_POP = 1;

@@ -18,8 +18,8 @@ extern Struct_ov025_021ef988_33 data_ov025_021ef988;
 
 struct Struct_ov025_021e8148 {
     char unknown_0_[8];
-    int unknown_8_;
-    unsigned short unknown_c_;
+    int selector_8_;
+    unsigned short slotIndex_c_;
     unsigned char unknown_e_;
 };
 
@@ -31,10 +31,10 @@ extern "C" ARM int func_ov025_021e8148(Struct_ov025_021e8148* arg0, int arg1, in
         return 0;
     }
     int var2[8];
-    if (CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->unknown_8_, (int)var2) != 1) {
+    if (CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->selector_8_, (int)var2) != 1) {
         return 0;
     }
-    void* var3 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_c_);
+    void* var3 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->slotIndex_c_);
     if (var3 == NULL) {
         return 0;
     }

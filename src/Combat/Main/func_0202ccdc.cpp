@@ -7,13 +7,13 @@ extern "C" int func_0202cd28(unsigned short*);
 
 struct Struct_0202ccdc {
     char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
 };
 
 // USA: func_0202ccdc
 extern "C" ARM void func_0202ccdc(struct Struct_0202ccdc* arg0) {
-    if (arg0->unknown_2_ != 0) {
-        SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
+    if (arg0->errorCode_2_ != 0) {
+        SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
         ResetLocalWirelessLink_0202dd28();
         return;
     }

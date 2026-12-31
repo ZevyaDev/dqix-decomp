@@ -9,12 +9,12 @@ struct Struct_020687f8_2 {
 
 struct Struct_020687f8 {
     char unknown_0_[0x20];
-    struct Struct_020687f8_2* unknown_20_;
+    struct Struct_020687f8_2* pEnemyTargetNoun_20_;
 };
 
 // USA: func_020687f8
 extern "C" ARM int func_020687f8(int arg0, struct Struct_020687f8* arg1) {
-    struct Struct_020687f8_2* var0 = arg1->unknown_20_;
+    struct Struct_020687f8_2* var0 = arg1->pEnemyTargetNoun_20_;
     if (var0 != NULL) {
         return var0->unknown_b_2_ == 0;
     }

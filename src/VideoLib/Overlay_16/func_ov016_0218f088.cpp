@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov016_0218f088_2 {
-	char* unknown_0_;
+	char* pFrameData_0_;
 	char unknown_4_[0x3b0];
 	int unknown_3b4_;
 };
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov016_0218f088(Struct_ov016_0218f088* arg0) {
 		return 0;
 	}
 
-	if ((*(unsigned short*)arg0->pDecodeContext_34_->unknown_0_ & 0x8000) != 0) {
+	if ((*(unsigned short*)arg0->pDecodeContext_34_->pFrameData_0_ & 0x8000) != 0) {
 #if !defined(jpn)
 		arg0->unknown_a4_ = 1;
 #endif
@@ -49,10 +49,10 @@ extern "C" ARM int func_ov016_0218f088(Struct_ov016_0218f088* arg0) {
 		var0 = 0;
 	}
 
-	arg0->pDecodeContext_34_->unknown_0_ += arg0->unknown_38_(arg0->pDecodeContext_34_);
+	arg0->pDecodeContext_34_->pFrameData_0_ += arg0->unknown_38_(arg0->pDecodeContext_34_);
 
 	if (arg0->unknown_8_ == 0x4e && arg0->formatVersion_9_ == 0x33) {
-		arg0->pDecodeContext_34_->unknown_0_ += var0;
+		arg0->pDecodeContext_34_->pFrameData_0_ += var0;
 	}
 
 	arg0->unknown_64_[arg0->pictureBufferIndices_ac_[0]] = arg0->pDecodeContext_34_->unknown_3b4_;

@@ -12,9 +12,9 @@ extern "C" void func_0202edb4(char* arg0, int arg1, int arg2, int arg3, int arg4
 
 struct Struct_ov025_021e7248 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
+    int initialSpeed_14_;
+    int maxSpeed_18_;
+    int acceleration_1c_;
 };
 
 // USA: func_ov025_021e7248
@@ -33,6 +33,6 @@ extern "C" ARM int func_ov025_021e7248(struct Struct_ov025_021e7248* arg0) {
     }
     GameState* var1 = GameState::GetInstance();
     char* var2 = (char*)func_020100bc(var1);
-    func_0202edb4(var2, (int)((char*)arg0 + 8), arg0->unknown_14_, arg0->unknown_18_, arg0->unknown_1c_);
+    func_0202edb4(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
     return 1;
 }

@@ -19,14 +19,14 @@ int IsBrightnessTransitionActive(GameResources*);
 extern "C" void UpdateStarflight_020ad61c(void* starflight);
 extern "C" void UpdateStarflightGroundAttributes_ov017_02193dc4(void* starflight);
 
-struct Struct_020ac9ac { char unknown_0_[Enum_020ac9ac_14076]; void* unknown_36fc_; };
+struct Struct_020ac9ac { char unknown_0_[Enum_020ac9ac_14076]; void* pTaskQueue_36fc_; };
 
 // USA: func_020ac9ac
 extern "C" ARM void func_020ac9ac(struct Struct_020ac9ac* arg0) {
     GameState* var0 = GameState::GetInstance();
     void* var1;
     int var2;
-    void* var3 = arg0->unknown_36fc_;
+    void* var3 = arg0->pTaskQueue_36fc_;
     GetZone3D_02012fe4(var0);
     var1 = GetStarflight_0200ffd0((struct Struct_0200ffd0*)var0);
     var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var3);

@@ -36,8 +36,8 @@ struct Struct_ov000_0217f3e4_3 {
     signed char unknown_1d60_[8];
     signed char windowStackTop_1d68_;
     char unknown_1d69_[REGION_OFFSET_1 - REGION_OFFSET_2];
-    unsigned char unknown_1d6e_;
-    unsigned char unknown_1d6f_;
+    unsigned char weaponTypeRow_1d6e_;
+    unsigned char weaponListRow_1d6f_;
 };
 
 struct Struct_ov000_0217f3e4 {
@@ -59,10 +59,10 @@ extern "C" ARM int func_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* arg0) {
     SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var2, var3);
     switch (arg0->unknown_1d60_[arg0->windowStackTop_1d68_]) {
     case 6:
-        arg0->unknown_1d6e_ = var3;
+        arg0->weaponTypeRow_1d6e_ = var3;
         break;
     case 7:
-        arg0->unknown_1d6f_ = var3;
+        arg0->weaponListRow_1d6f_ = var3;
         break;
     }
     return 1;

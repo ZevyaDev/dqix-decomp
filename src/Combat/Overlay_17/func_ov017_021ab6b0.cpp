@@ -13,8 +13,8 @@ struct Struct_ov017_021ab6b0_2 {
 extern "C" Struct_ov017_021ab6b0_2* func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021ab6b0 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 15;
+    unsigned short zoneId_0_;
+    unsigned short zoneGroupId_2_0_ : 15;
 };
 
 struct Struct_ov017_021d83b0 {
@@ -32,19 +32,19 @@ extern Struct_ov017_021d83b0 data_ov017_021d83b0;
 // USA: func_ov017_021ab6b0
 extern "C" ARM int func_ov017_021ab6b0(Script::Parameter* arg0, int arg1) {
     unsigned short var0 = (arg0++)->ToInt();
-    if (data_ov017_021d83b0.pMapListEntry_0_->unknown_2_0_ != var0) {
+    if (data_ov017_021d83b0.pMapListEntry_0_->zoneGroupId_2_0_ != var0) {
         return 0;
     }
     if (var0 == data_ov017_021d83b0.zoneGroupId_4_ && data_ov017_021d83b0.zoneId_6_ != 0) {
         return 0;
     }
     unsigned short var1 = (arg0++)->ToInt();
-    if (var1 != 0 && var1 != data_ov017_021d83b0.pMapListEntry_0_->unknown_0_) {
+    if (var1 != 0 && var1 != data_ov017_021d83b0.pMapListEntry_0_->zoneId_0_) {
         return 0;
     }
     int var2 = (arg1 - 2) / 5;
     if (var2 == 0) {
-        if (data_ov017_021d83b0.pMapListEntry_0_->unknown_0_ == var1) {
+        if (data_ov017_021d83b0.pMapListEntry_0_->zoneId_0_ == var1) {
             data_ov017_021d83b0.exitZoneId_8_ = 0;
         }
         return 0;

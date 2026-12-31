@@ -22,15 +22,15 @@
 struct Struct_ov000_0216733c { unsigned int unknown_0_[2]; };
 struct Struct_ov000_0216733c_2 {
     char unknown_0_[0x58];
-    struct Struct_ov000_0216733c unknown_58_;
-    struct Struct_ov000_0216733c unknown_60_;
+    struct Struct_ov000_0216733c texturePaletteStateBase_58_;
+    struct Struct_ov000_0216733c texturePaletteStateCurrent_60_;
 };
 
 // USA: func_ov000_0216733c
 extern "C" ARM void func_ov000_0216733c(char* arg0) {
     (int)GetGameResources();
     struct Struct_ov000_0216733c_2* var0 = (struct Struct_ov000_0216733c_2*)(arg0 + REGION_OFFSET_0);
-    var0->unknown_60_ = var0->unknown_58_;
+    var0->texturePaletteStateCurrent_60_ = var0->texturePaletteStateBase_58_;
     ((TextureArena*)(arg0 + REGION_OFFSET_0))->Restore();
 
     unsigned char var1 = *(unsigned char*)(*(char**)(arg0 + REGION_OFFSET_1) + 0x8000 + 0x1b0);

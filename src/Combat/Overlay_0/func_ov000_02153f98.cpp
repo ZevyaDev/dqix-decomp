@@ -7,7 +7,7 @@
 struct Struct_ov000_02153f98 {
     char unknown_0_[0x14];
     unsigned int : 28;
-    unsigned int unknown_17_4_ : 4;
+    unsigned int targetScope_17_4_ : 4;
 };
 
 struct Struct_ov000_02182b24 {
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov000_02153f98(struct Random* arg0, int arg1, int arg2, 
     if (GetPartyMemberBaseByIndex_0200ff1c(var0, arg1) == NULL) {
         return 0;
     }
-    unsigned int var2 = var1->unknown_17_4_;
+    unsigned int var2 = var1->targetScope_17_4_;
     int var3 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, arg3, 8, 1);
     if (var2 == 2) {
         *arg3 = arg3[NextRandomMax(arg0, var3)];

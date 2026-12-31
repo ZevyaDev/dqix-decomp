@@ -2,9 +2,9 @@
 
 struct Struct_ov000_0217fd60_2 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -26,16 +26,16 @@ extern "C" ARM bool func_ov000_0217fd60(struct Struct_ov000_0217fd60* arg0, int 
         int var1;
         for (var1 = 0; var1 < 4; var1++) {
             struct Struct_ov000_0217fd60_2* var2 = &arg0->unknown_958_[arg0->unknown_6c_[var1]];
-            if (var2->unknown_4c_ >= 0) {
-                var0 |= (var2->unknown_24_ & 1) != 0;
+            if (var2->memberIndex_4c_ >= 0) {
+                var0 |= (var2->flags_24_ & 1) != 0;
             }
         }
     } else {
         int var3;
         for (var3 = 0; var3 < 4; var3++) {
             struct Struct_ov000_0217fd60_2* var4 = &arg0->unknown_958_[arg0->unknown_6c_[var3]];
-            if (arg1 == var4->unknown_4c_) {
-                var0 = (var4->unknown_24_ & 1) != 0;
+            if (arg1 == var4->memberIndex_4c_) {
+                var0 = (var4->flags_24_ & 1) != 0;
                 break;
             }
         }

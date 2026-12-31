@@ -26,7 +26,7 @@ extern "C" ARM void func_0206cf44(unsigned char* arg0) {
 struct Struct_0206b6b8 {
     int unknown_0_;
     char unknown_4_;
-    signed char unknown_5_0_ : 6;
+    signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];
 };
@@ -53,7 +53,7 @@ extern "C" ARM void func_0206b6b8(unsigned char* arg0) {
             int var4 = (arg0 + 0x1000)[0x9dc];
             int var5 = 1;
             struct Struct_0206b6b8* var6 = FindFontGlyph_0204254c((int)var0, var4);
-            if (var6) var5 = var6->unknown_5_0_;
+            if (var6) var5 = var6->codeLength_5_0_;
             var0 += var5;
         }
     }

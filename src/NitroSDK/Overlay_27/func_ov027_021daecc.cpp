@@ -9,7 +9,7 @@ struct Struct_ov027_021daecc {
     unsigned char unknown_0_[0x4b4];
     unsigned char unknown_4b4_;
     unsigned char unknown_4b5_[0x4bc - 0x4b5];
-    Struct_ov027_021daecc* unknown_4bc_;
+    Struct_ov027_021daecc* pNextHostInfo_4bc_;
 };
 
 struct Struct_ov027_021dd940_5 {
@@ -35,10 +35,10 @@ extern "C" ARM int func_ov027_021daecc(void) {
         return 0;
     }
     Struct_ov027_021daecc* var2 = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_;
-    if (var2 == 0 || var2->unknown_4bc_ == 0) {
+    if (var2 == 0 || var2->pNextHostInfo_4bc_ == 0) {
         var2 = *(Struct_ov027_021daecc* *)&gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_;
     } else {
-        var2 = var2->unknown_4bc_;
+        var2 = var2->pNextHostInfo_4bc_;
     }
     gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_ = var2;
     func_ov027_021dae1c();

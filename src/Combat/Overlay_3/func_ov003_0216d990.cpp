@@ -21,8 +21,8 @@ extern "C" void* func_0202ae18(void);
 
 struct Struct_ov003_0216d990 {
     unsigned char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
 };
 
 // USA: func_ov003_0216d990
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov003_0216d990(char* arg0) {
     if (var1 == 0) return;
 
 #if defined(jpn)
-    var1->unknown_14_ = 0xde000;
-    var1->unknown_18_ = 0x14000;
+    var1->positionX_14_ = 0xde000;
+    var1->positionY_18_ = 0x14000;
 #else
     struct TextWindow_0205d0e0* var3 = FindTextWindow_0205d81c(*(struct TextWindowManager_0205d81c**)(arg0 + 0x1000 + 0x2c0), 0);
     if (var3 == 0) return;
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov003_0216d990(char* arg0) {
     int var11 = var7[1] + var5;
     var10 = (short)var10;
     var11 = (short)var11;
-    var1->unknown_14_ = (var10 + 2) << 12;
-    var1->unknown_18_ = (var11 - 2) << 12;
+    var1->positionX_14_ = (var10 + 2) << 12;
+    var1->positionY_18_ = (var11 - 2) << 12;
 #endif
     ((OBJSpriteSet*)(arg0 + Enum_ov003_0216d990_4716))->DrawMetatile((OBJSpriteSet::Metatile*)(var1));
 }

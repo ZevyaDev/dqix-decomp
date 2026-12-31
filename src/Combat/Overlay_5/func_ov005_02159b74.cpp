@@ -18,10 +18,10 @@ struct Struct_ov005_02159b74 {
 
 struct Struct_ov005_02159b74_2 {
     char unknown_0_[0xc];
-    Struct_ov005_02159b74* unknown_c_;
-    unsigned char* unknown_10_;
+    Struct_ov005_02159b74* pLayout_c_;
+    unsigned char* pWindow_10_;
 
-    Struct_ov005_02159b74* inline_ov005_02159b74() { return unknown_c_; }
+    Struct_ov005_02159b74* inline_ov005_02159b74() { return pLayout_c_; }
 };
 
 struct Struct_ov005_02153954 {
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov005_02159b74(Struct_ov005_02153954* arg0) {
 #else
     arg0->unknown_e64_->inline_ov005_02159b74()->unknown_39_ = 0x4c;
 #endif
-    unsigned char* var3 = arg0->unknown_e64_->unknown_10_;
+    unsigned char* var3 = arg0->unknown_e64_->pWindow_10_;
     SetCanvasWindowTextColor_020e16dc(var3, 0, 0x18c6);
     ApplyCanvasWindowTextColor_020e1674((CanvasWindow_020e1674_2*)var3, 1, 0);
     GetCanvasCursorPosition_020e1e24((Struct_020e1e24*)var3, (unsigned short*)&var0, (unsigned short*)&var1, 0);

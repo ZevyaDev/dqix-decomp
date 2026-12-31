@@ -14,19 +14,19 @@ extern char gArchiveMountName_020ef7c0[];
 
 struct Struct_0202f24c {
     char unknown_0_[0x444];
-    class SafeAllocator* unknown_444_;
+    class SafeAllocator* pAllocator_444_;
 };
 
 // USA: func_0202f24c
 extern "C" ARM void func_0202f24c(struct Struct_0202f24c* arg0) {
-    if (arg0->unknown_444_ == 0) {
-        arg0->unknown_444_ = (class SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x14);
-        arg0->unknown_444_->ResetAllocatorPointer();
+    if (arg0->pAllocator_444_ == 0) {
+        arg0->pAllocator_444_ = (class SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x14);
+        arg0->pAllocator_444_->ResetAllocatorPointer();
         void* var0 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xf08);
-        arg0->unknown_444_->CreateTypeA(var0, 0xf08);
-        arg0->unknown_444_->Reset();
+        arg0->pAllocator_444_->CreateTypeA(var0, 0xf08);
+        arg0->pAllocator_444_->Reset();
     } else {
-        arg0->unknown_444_->Reset();
+        arg0->pAllocator_444_->Reset();
     }
     BackgroundLoader::AddLockGlobal();
 
@@ -35,7 +35,7 @@ extern "C" ARM void func_0202f24c(struct Struct_0202f24c* arg0) {
     if (var2 != 0) {
         NarcHandle var3;
         if (var3.Initialize(gArchiveMountName_020ef7c0, (const unsigned char*)var2)) {
-            LoadMessageWindowSprites_0202f310((char*)arg0, arg0->unknown_444_, var2);
+            LoadMessageWindowSprites_0202f310((char*)arg0, arg0->pAllocator_444_, var2);
             var3.Destroy();
         }
     }

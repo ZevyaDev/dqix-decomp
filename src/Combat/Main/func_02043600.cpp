@@ -2,7 +2,7 @@
 
 struct Struct_02043600_2 {
     char unknown_0_[0xae];
-    short unknown_ae_;
+    short tileY_ae_;
 };
 
 struct Struct_02043600 {
@@ -25,8 +25,8 @@ extern "C" ARM void func_02043600(Struct_02043600_2* arg0, const Struct_02043600
     short var1 = arg1->unknown_2_;
     short var2 = var0 + arg1->unknown_4_;
     short var3 = var1 + arg1->unknown_6_;
-    var1 -= arg0->unknown_ae_ * 8;
-    var3 -= arg0->unknown_ae_ * 8;
+    var1 -= arg0->tileY_ae_ * 8;
+    var3 -= arg0->tileY_ae_ * 8;
     var2 -= 8;
     var3 -= 8;
 #if !defined(jpn)

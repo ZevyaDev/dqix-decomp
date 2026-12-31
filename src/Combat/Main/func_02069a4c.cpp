@@ -4,7 +4,7 @@
 extern "C" int ParseTagNumbers_020696bc(int text, int* values, int count);
 extern "C" int GetMessageWindow_020421a0(void);
 
-struct Struct_02069a4c { void* unknown_0_; };
+struct Struct_02069a4c { void* pOutput_0_; };
 
 struct Struct_02069a4c_2 {
     char unknown_0_[0x194e];
@@ -31,7 +31,7 @@ extern "C" ARM int func_02069a4c(struct Struct_02069a4c* arg0, int arg1) {
     var1->unknown_1956_ = var1->unknown_1956_ + 1;
 
     {
-        void* var4 = arg0->unknown_0_;
+        void* var4 = arg0->pOutput_0_;
         *(unsigned short*)&var0[0] = 0xff1c;
         memcpy(var4, &var0[0], 2);
     }

@@ -93,10 +93,10 @@ union Struct_ov001_02162a90 {
 struct Struct_ov001_021658b8_13 {
     char unknown_0_[0x494];
     int savedMainBGVRAMBanks_494_;
-    Struct_ov001_02162a90 unknown_498_[4];
+    Struct_ov001_02162a90 savedMainBGControls_498_[4];
     unsigned int savedMainScreenLayers_4a0_;
     int savedSubBGVRAMBanks_4a4_;
-    Struct_ov001_02162a90 unknown_4a8_[4];
+    Struct_ov001_02162a90 savedSubBGControls_4a8_[4];
     unsigned int savedSubScreenLayers_4b0_;
 };
 extern Struct_ov001_021658b8_13 data_ov001_021658b8;
@@ -122,10 +122,10 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
     if (var8 == 0) {
         ReleaseMainBGVRAMBanks();
         MapVRAMBanksToMainBG(data_ov001_021658b8.savedMainBGVRAMBanks_494_);
-        var0 = data_ov001_021658b8.unknown_498_[0];
-        var1 = data_ov001_021658b8.unknown_498_[1];
-        var2 = data_ov001_021658b8.unknown_498_[2];
-        var3 = data_ov001_021658b8.unknown_498_[3];
+        var0 = data_ov001_021658b8.savedMainBGControls_498_[0];
+        var1 = data_ov001_021658b8.savedMainBGControls_498_[1];
+        var2 = data_ov001_021658b8.savedMainBGControls_498_[2];
+        var3 = data_ov001_021658b8.savedMainBGControls_498_[3];
         {
             Enum_02000c9c var9 = (Enum_02000c9c)var0.unknown1_0_.unknown_1_5_;
             Enum_02000c9c_C var10 = (Enum_02000c9c_C)var0.unknown1_0_.unknown_0_2_;
@@ -168,10 +168,10 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
     } else if (var8 == 1) {
         ReleaseSubBGVRAMBanks();
         MapVRAMBanksToSubBG(data_ov001_021658b8.savedSubBGVRAMBanks_4a4_);
-        var4 = data_ov001_021658b8.unknown_4a8_[0];
-        var5 = data_ov001_021658b8.unknown_4a8_[1];
-        var6 = data_ov001_021658b8.unknown_4a8_[2];
-        var7 = data_ov001_021658b8.unknown_4a8_[3];
+        var4 = data_ov001_021658b8.savedSubBGControls_4a8_[0];
+        var5 = data_ov001_021658b8.savedSubBGControls_4a8_[1];
+        var6 = data_ov001_021658b8.savedSubBGControls_4a8_[2];
+        var7 = data_ov001_021658b8.savedSubBGControls_4a8_[3];
         func_ov001_0215e758(var4.unknown1_0_.unknown_1_6_, var4.unknown1_0_.unknown_0_7_, var4.unknown1_0_.unknown_1_0_, var4.unknown1_0_.unknown_0_2_, var4.unknown1_0_.unknown_1_5_);
         func_ov001_0215e78c(var5.unknown1_0_.unknown_1_6_, var5.unknown1_0_.unknown_0_7_, var5.unknown1_0_.unknown_1_0_, var5.unknown1_0_.unknown_0_2_, var5.unknown1_0_.unknown_1_5_);
         {

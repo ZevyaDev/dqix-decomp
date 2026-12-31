@@ -16,8 +16,8 @@ struct HeapNode_ov011_02184354;
 extern "C" int AddHeapChild_ov011_02184354(HeapNode_ov011_02184354* heap, int child);
 
 struct Struct_ov011_02184ed0 {
-    int unknown_0_;
-    SafeAllocator unknown_4_;
+    int id_0_;
+    SafeAllocator allocator_4_;
 };
 
 // USA: func_ov011_02184ed0
@@ -38,24 +38,24 @@ extern "C" ARM int func_ov011_02184ed0(struct ScriptValue_ov011_02184c30* arg0, 
     if (FindHeapById_ov011_021842c8(var2, var1) != 0)
         return 0;
 
-    arg2 = (Struct_ov011_02184ed0*)var3->unknown_4_.Allocate(0x20);
+    arg2 = (Struct_ov011_02184ed0*)var3->allocator_4_.Allocate(0x20);
     if (arg2 == 0)
         return 0;
 
     InitHeapNode_ov011_021842a0(arg2);
-    arg2->unknown_0_ = var1;
+    arg2->id_0_ = var1;
     if (arg1 >= 3)
         var0 = func_ov011_02184c30(&arg0[2]);
     else
-        var0 = var3->unknown_4_.GetMaxPossibleAllocation();
+        var0 = var3->allocator_4_.GetMaxPossibleAllocation();
     if (var0 == 0)
         return 0;
 
-    var4 = var3->unknown_4_.Allocate(var0);
+    var4 = var3->allocator_4_.Allocate(var0);
     if (var4 == 0)
         return 0;
 
-    arg2->unknown_4_.CreateTypeB(var4, var0, 4);
+    arg2->allocator_4_.CreateTypeB(var4, var0, 4);
     AddHeapChild_ov011_02184354((HeapNode_ov011_02184354*)var3, (int)arg2);
     return 1;
 }

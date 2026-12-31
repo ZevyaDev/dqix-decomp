@@ -39,13 +39,13 @@ struct Struct_ov017_0219ad84_2 {
 };
 struct Struct_ov017_0219ad84_3 { char unknown_0_[2]; unsigned char unknown_2_; };
 struct Struct_ov017_0219ad84_4 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
 #if defined(jpn)
     char unknown_ac_[0x1a6 - 0xac];
 #else
     char unknown1_ac_[0x1b2 - 0xac];
 #endif
-    unsigned short unknown_1b2_;
+    unsigned short battleId_1b2_;
 };
 
 extern "C" Struct_ov017_0219ad84* GetZone3D_02012fe4();
@@ -153,20 +153,20 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
         if (var15 == var13) continue;
         Struct_ov017_0219ad84_4* var16 = (Struct_ov017_0219ad84_4*)GetPartyMemberBaseByIndex_0200ff1c(var0, var15);
         if (!var16) continue;
-        if (!var16->unknown_0_.IsVisible()) continue;
-        if (!var16->unknown_0_.GetInheritedAlpha()) continue;
+        if (!var16->obj3D_0_.IsVisible()) continue;
+        if (!var16->obj3D_0_.GetInheritedAlpha()) continue;
         int var17 = 0;
-        if (var16->unknown_0_.GetFlag(0x800000) && var16->unknown_0_.GetFlag(0x400)) var17 = 1;
+        if (var16->obj3D_0_.GetFlag(0x800000) && var16->obj3D_0_.GetFlag(0x400)) var17 = 1;
         unsigned short var18 = var1->unknown_0_;
-        unsigned short var19 = var16->unknown_0_.GetField06();
+        unsigned short var19 = var16->obj3D_0_.GetField06();
         if (var19 != var18 && !var17) continue;
-        Vector3fix var20 = var16->unknown_0_.position_;
-        var20.y += var16->unknown_0_.GetHeight();
+        Vector3fix var20 = var16->obj3D_0_.position_;
+        var20.y += var16->obj3D_0_.GetHeight();
         int var21, var22;
         func_0202ec84(var2, (Struct_02015ef4*)&var20, &var21, &var22);
         var21 -= 12;
         var22 -= 24;
-        if (var16->unknown_0_.GetFlag(0x400)) {
+        if (var16->obj3D_0_.GetFlag(0x400)) {
             Struct_02012fa4* var23 = &arg0->unknown_3520;
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var23, var21 << 12, var22 << 12, -0xa000);
             ((SPRSprite*)((SPRSprite_02017098_3*)var23))->SetAnimation(1);
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
             var14++;
             GXFIFO_MATRIX_POP = 1;
             if (var14 >= 3) break;
-        } else if (var16->unknown_1b2_) {
+        } else if (var16->battleId_1b2_) {
             Struct_02012fa4* var24 = (Struct_02012fa4*)arg0->unknown_35a8;
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var24, var21 << 12, var22 << 12, -0xa000);
             GXFIFO_MATRIX_PUSH = 0;
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
             var14++;
             GXFIFO_MATRIX_POP = 1;
             if (var14 >= 3) break;
-        } else if (func_ov017_0218d4ec(arg0, var16->unknown_0_.unknown_4_)) {
+        } else if (func_ov017_0218d4ec(arg0, var16->obj3D_0_.unknown_4_)) {
             Struct_02012fa4* var25 = &arg0->substruct_array_2b90[17];
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var25, var21 << 12, var22 << 12, -0xa000);
             GXFIFO_MATRIX_PUSH = 0;

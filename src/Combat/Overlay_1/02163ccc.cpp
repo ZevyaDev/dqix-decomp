@@ -11,7 +11,7 @@ struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 
-struct Struct_ov001_02163ccc { int unknown_0_; int unknown_4_; int unknown_8_; unsigned char* unknown_c_; };
+struct Struct_ov001_02163ccc { int objectType_0_; int unknown_4_; int unknown_8_; unsigned char* pObject_c_; };
 struct Struct_ov001_02165880 { char unknown_0_[4]; Struct_ov001_02163ccc* unknown_4_; };
 extern struct Struct_ov001_02165880 data_ov001_02165880;
 
@@ -46,8 +46,8 @@ extern "C" ARM int func_ov001_02163ccc(char* arg0, int arg1) {
         }
         var3 = 0;
         if (var6 > 0) {
-            if (data_ov001_02165880.unknown_4_[var6].unknown_0_ == 1) {
-                var3 = data_ov001_02165880.unknown_4_[var6].unknown_c_;
+            if (data_ov001_02165880.unknown_4_[var6].objectType_0_ == 1) {
+                var3 = data_ov001_02165880.unknown_4_[var6].pObject_c_;
             }
             if (var3 == 0) return 0;
             ((Object3D*)var3)->MakeVisible();

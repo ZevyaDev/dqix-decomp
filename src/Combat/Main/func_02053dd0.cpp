@@ -7,7 +7,7 @@ struct Struct_02053dd0_2 {
 
 struct Struct_02053dd0_3 {
     char unknown_0_[0x8];
-    int unknown_8_;
+    int aliveTurnCount_8_;
 };
 
 struct Struct_02053dd0 {
@@ -27,5 +27,5 @@ extern "C" ARM void func_02053dd0(struct Struct_02053dd0* arg0) {
     if (var0 == 0 || (arg0->unknown_138_->unknown_14_ & 1) != 0) {
         return;
     }
-    var0->unknown_8_++;
+    var0->aliveTurnCount_8_++;
 }

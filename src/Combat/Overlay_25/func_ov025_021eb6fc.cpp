@@ -7,12 +7,12 @@ struct BattleAction_ov000_0215440c_2;
 struct Struct_ov025_021eb6fc {
     char unknown_0_[8];
     unsigned int unknown_8_0_ : 8;
-    unsigned int unknown_9_0_ : 2;
+    unsigned int targetSide_9_0_ : 2;
     unsigned int unknown_9_2_ : 22;
     char unknown_c_[0xc];
     unsigned int unknown_18_0_ : 5;
-    unsigned int unknown_18_5_ : 7;
-    unsigned int unknown_19_4_ : 4;
+    unsigned int effectType_18_5_ : 7;
+    unsigned int actionType_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1)
     Struct_ov025_021eb6fc* var1 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), *var0);
     if (IsAttackAction_ov000_02163690(*(unsigned short*)var0)) {
         arg1 = 1;
-    } else if (var1 != 0 && var1->unknown_9_0_ == 1 && var1->unknown_18_5_ == 1 && var1->unknown_19_4_ != 2) {
+    } else if (var1 != 0 && var1->targetSide_9_0_ == 1 && var1->effectType_18_5_ == 1 && var1->actionType_19_4_ != 2) {
         arg1 = 1;
     }
     if (arg1 != 0) {

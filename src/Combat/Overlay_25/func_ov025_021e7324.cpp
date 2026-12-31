@@ -8,10 +8,10 @@ struct Object3D;
 
 struct Struct_ov025_021e7324 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
+    unsigned char childSelector_8_;
+    unsigned char parentSelector_9_;
     char unknown_a_[2];
-    char* unknown_c_;
+    char* pBoneName_c_;
 };
 
 struct Struct_ov025_021e7324_2 {
@@ -23,8 +23,8 @@ struct Struct_ov025_021e7324_2 {
 extern "C" ARM int func_ov025_021e7324(struct Struct_ov025_021e7324* arg0, int arg1, int arg2, void* arg3) {
     struct Struct_ov025_021e7324_2 var0;
     struct Struct_ov025_021e7324_2 var1;
-    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->unknown_8_, (int)&var0.unknown_0_);
-    int var3 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->unknown_9_, (int)&var1.unknown_0_);
+    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->childSelector_8_, (int)&var0.unknown_0_);
+    int var3 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->parentSelector_9_, (int)&var1.unknown_0_);
     if (!var2 || !var3) {
         return 1;
     }
@@ -35,6 +35,6 @@ extern "C" ARM int func_ov025_021e7324(struct Struct_ov025_021e7324* arg0, int a
         return 1;
     }
     ((Object3D*)((struct Struct_ov001_0215cdf8*)var5))->Detach();
-    ((Object3D*)((struct Struct_ov001_0215cd50*)var5))->Attach(&var6->obj3D_, arg0->unknown_c_);
+    ((Object3D*)((struct Struct_ov001_0215cd50*)var5))->Attach(&var6->obj3D_, arg0->pBoneName_c_);
     return 1;
 }
