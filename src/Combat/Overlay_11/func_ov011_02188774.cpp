@@ -9,13 +9,13 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02188774 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
-    ScriptValue_ov011_02184c30 unknown_20_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    int archiveNameType_10_;
+    int archiveName_14_;
+    int fileNameType_18_;
+    int fileName_1c_;
+    ScriptValue_ov011_02184c30 isSubScreen_20_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -37,19 +37,19 @@ struct Struct_ov011_02188774_2 {
 
 // USA: func_ov011_02188774
 extern "C" ARM int func_ov011_02188774(struct Struct_ov011_02188774* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
+    int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2;
-    if (arg0->unknown_10_ == 2) var2 = arg0->unknown_14_;
+    if (arg0->archiveNameType_10_ == 2) var2 = arg0->archiveName_14_;
     else var2 = 0;
     if (var2 == 0) return 0;
 
     int var3;
-    if (arg0->unknown_18_ == 2) var3 = arg0->unknown_1c_;
+    if (arg0->fileNameType_18_ == 2) var3 = arg0->fileName_1c_;
     else var3 = 0;
     if (var3 == 0) return 0;
 
-    int var4 = func_ov011_02184c30(&arg0->unknown_20_);
+    int var4 = func_ov011_02184c30(&arg0->isSubScreen_20_);
 
     void* var5 = GetCurrentMenu_ov017_021b2164();
     void* var6 = func_ov011_021845f8(var5, var1);

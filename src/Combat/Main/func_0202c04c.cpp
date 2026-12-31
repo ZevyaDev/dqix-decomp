@@ -14,7 +14,7 @@ inline Struct_0202c04c_3& inline_0202c04c() {
 
 struct Struct_0202c04c {
     unsigned short unknown_0_0_ : 3;
-    unsigned short unknown_0_3_ : 2;
+    unsigned short signalStrength_0_3_ : 2;
     unsigned short unknown_0_5_ : 3;
     unsigned short unknown_1_0_ : 8;
     unsigned short unknown_2_0_ : 5;
@@ -27,7 +27,7 @@ struct Struct_0202c04c_2 {
     char unknown_0_[8];
     int unknown_8_;
     char unknown_c_[0x7b4];
-    Struct_0202c04c unknown_7c0_;
+    Struct_0202c04c ownPlayerRecord_7c0_;
     char unknown_7c4_[0x7fc];
     int unknown_fc0_;
     char unknown_fc4_[0x40];
@@ -45,11 +45,11 @@ extern "C" ARM void func_0202c04c(Struct_0202c04c_2* arg0) {
     if (arg0->unknown_fc0_ != 0) {
         return;
     }
-    arg0->unknown_7c0_.unknown_0_0_ = 1;
+    arg0->ownPlayerRecord_7c0_.unknown_0_0_ = 1;
     inline_0202c04c().unknown_0_++;
-    arg0->unknown_7c0_.unknown_0_5_ = (unsigned short)arg0->unknown_1004_;
-    Struct_0202c04c* var0 = &arg0->unknown_7c0_;
-    arg0->unknown_7c0_.unknown_0_3_ = (unsigned short)GetWirelessSignalStrength_020d4ac8();
+    arg0->ownPlayerRecord_7c0_.unknown_0_5_ = (unsigned short)arg0->unknown_1004_;
+    Struct_0202c04c* var0 = &arg0->ownPlayerRecord_7c0_;
+    arg0->ownPlayerRecord_7c0_.signalStrength_0_3_ = (unsigned short)GetWirelessSignalStrength_020d4ac8();
 
     int var1 = arg0->unknown_1008_;
     if (var1 != -1) {

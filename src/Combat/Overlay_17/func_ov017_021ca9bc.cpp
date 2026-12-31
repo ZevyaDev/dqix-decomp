@@ -58,18 +58,18 @@ struct Struct_ov017_021ca9bc_8 {
 
 struct Struct_ov017_021ca9bc {
     char unknown_0_[0xc];
-    unsigned short unknown_c_;
+    unsigned short agility_c_;
     char unknown_e_[0x30 - 0xe];
     unsigned short unknown_30_;
-    short unknown_32_;
-    short unknown_34_;
+    short latestPartyActorIndex_32_;
+    short previousPartyActorIndex_34_;
     char unknown_36_[0x38 - 0x36];
     unsigned char unknown_38_;
     char unknown_39_;
     char unknown_3a_;
     struct Struct_ov017_021ca9bc_7 unknown_3b_;
     struct Struct_ov017_021ca9bc_8 unknown_3c_;
-    unsigned char unknown_3d_;
+    unsigned char stolenDropSlot_3d_;
     char unknown_3e_[0xa4 - 0x3e];
 };
 
@@ -119,9 +119,9 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
             var5.unknown_0_ = 0x5f;
             var9->fieldMonsterId_0_ = var1->unknown_8_;
             var9->combatantIndex_2_ = (unsigned short)(var4->unknown_2_[var6] + 0xc0);
-            var9->latestPartyActorIndex_4_ = var8->unknown_32_;
-            var9->previousPartyActorIndex_6_ = var8->unknown_34_;
-            var9->agility_8_ = var8->unknown_c_;
+            var9->latestPartyActorIndex_4_ = var8->latestPartyActorIndex_32_;
+            var9->previousPartyActorIndex_6_ = var8->previousPartyActorIndex_34_;
+            var9->agility_8_ = var8->agility_c_;
             var9->unknown_a_ = var8->unknown_30_;
             var9->unknown_c_ = var8->unknown_38_;
             var9->unknown_d_.unknown_0_0_ = var8->unknown_3b_.unknown_0_0_ & 0xff;
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
             var9->unknown_f_.unknown_0_4_ = var8->unknown_3c_.unknown_0_4_ != 0;
             var9->unknown_f_.unknown_0_5_ = var8->unknown_3c_.unknown_0_5_ != 0;
             var9->unknown_f_.unknown_0_6_ = var8->unknown_3c_.unknown_0_6_ != 0;
-            var9->unknown_e_ = var8->unknown_3d_;
+            var9->unknown_e_ = var8->stolenDropSlot_3d_;
             QueueOutgoingPacket_0205e330(var2, &var5, 0);
         }
     }

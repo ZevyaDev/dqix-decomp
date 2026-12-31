@@ -16,8 +16,8 @@ struct Struct_0200f1fc {
     char unknown_3c_[0x48 - 0x3c];
     int unknown_48_;
     char unknown_4c_[0x60 - 0x4c];
-    int unknown_60_;
-    int unknown_64_;
+    int frameSize_60_;
+    int stackPointerOffset_64_;
     unsigned short unknown_68_;
     unsigned char unknown_6a_;
     unsigned char unknown_6b_;
@@ -37,9 +37,9 @@ extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1
     unsigned char* var5 = var0 + 2;
     arg0->unknown_68_ = var4 << 4;
     arg0->unknown_68_ = arg0->unknown_68_ | 0x4000;
-    var5 = (unsigned char*)ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->unknown_60_);
+    var5 = (unsigned char*)ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->frameSize_60_);
     if (var2 != 0) {
-        ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->unknown_64_);
+        ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->stackPointerOffset_64_);
     }
     if (var2 != 0) {
         if (var3 != 0) {

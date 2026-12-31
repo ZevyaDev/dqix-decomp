@@ -21,9 +21,9 @@ struct Struct_02028524_2 {
 
 struct Struct_02028524_3 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char nodeCount_2_;
     unsigned char unknown_3_;
-    struct Struct_02028524_2* unknown_4_;
+    struct Struct_02028524_2* pNodes_4_;
 };
 
 struct Struct_02028524_5;
@@ -32,19 +32,19 @@ extern "C" int abs(int arg0);
 
 // USA: func_02028524
 extern "C" ARM int func_02028524(struct Struct_02028524_3* arg0, struct Struct_02028524* arg1) {
-    if (arg0->unknown_2_ == 0) return 0;
+    if (arg0->nodeCount_2_ == 0) return 0;
 
     int var0 = arg1->unknown_0_ << 4;
     int var1 = arg1->unknown_4_ << 4;
     int var2 = arg1->unknown_8_ << 4;
-    struct Struct_02028524_2* var3 = arg0->unknown_4_;
+    struct Struct_02028524_2* var3 = arg0->pNodes_4_;
 
     int var4 = 0;
     struct Struct_02028524_4 var5;
     func_0202861c((Struct_02028524_5*)&var5, (Struct_02028524_5*)&var3[0].unknown_4_);
     int var6 = abs(var5.unknown_0_ - (var0 >> 16)) + abs(var5.unknown_2_ - (var1 >> 16)) + abs(var5.unknown_4_ - (var2 >> 16));
 
-    for (int var7 = 1; var7 < arg0->unknown_2_; var7++) {
+    for (int var7 = 1; var7 < arg0->nodeCount_2_; var7++) {
         struct Struct_02028524_4 var8;
         func_0202861c((Struct_02028524_5*)&var8, (Struct_02028524_5*)&var3[var7].unknown_4_);
         int var9 = abs(var8.unknown_0_ - (var0 >> 16)) + abs(var8.unknown_2_ - (var1 >> 16)) + abs(var8.unknown_4_ - (var2 >> 16));

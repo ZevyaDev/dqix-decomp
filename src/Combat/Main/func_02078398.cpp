@@ -6,10 +6,10 @@ extern "C" void InitFieldMonster_02076a8c(unsigned char* monster);
 struct Struct_02033f44 {
     char unknown_0_[0xe0];
     unsigned char unknown_e0_0_ : 6;
-    unsigned char unknown_e0_6_ : 1;
+    unsigned char hasWallCollision_e0_6_ : 1;
     unsigned char unknown_e0_7_ : 1;
     char unknown_e1_[3];
-    int unknown_e4_;
+    int wallTriangleVertices_e4_;
 };
 extern "C" int* GetCollidedWallTriangle_02033f44(struct Struct_02033f44* object);
 

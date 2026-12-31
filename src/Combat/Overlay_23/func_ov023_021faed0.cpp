@@ -32,15 +32,15 @@ extern "C" void* func_0203be40(void);
 #endif
 
 struct Struct_ov023_021faed0 {
-    unsigned short unknown_0_;
+    unsigned short numObjs_0_;
     char unknown_2_[0x14 - 0x2];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x22 - 0x1c];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x25 - 0x23];
-    signed char unknown_25_;
-    signed char unknown_26_;
+    signed char paletteIndex_25_;
+    signed char priority_26_;
 };
 
 struct Struct_ov023_021faed0_2 {
@@ -98,22 +98,22 @@ extern "C" ARM void func_ov023_021faed0(struct Struct_ov023_021faed0_2* arg0, vo
         if (var3 != 0) {
 #if defined(jpn)
             int var5 = 0;
-            signed char var6 = var3->unknown_25_;
-            signed char var7 = var3->unknown_26_;
+            signed char var6 = var3->paletteIndex_25_;
+            signed char var7 = var3->priority_26_;
             if (arg0->unknown_4e_ != 0) var5 = 0x1000;
-            var3->unknown_22_ = (unsigned char)arg0->firstObjIndex_24_;
-            var3->unknown_14_ = arg0->positionX_28_ + var5;
-            var3->unknown_18_ = arg0->positionY_2c_ + var5;
+            var3->destinationObjIndex_22_ = (unsigned char)arg0->firstObjIndex_24_;
+            var3->positionX_14_ = arg0->positionX_28_ + var5;
+            var3->positionY_18_ = arg0->positionY_2c_ + var5;
             signed char var8 = arg0->paletteIndex_38_;
-            if (var8 >= 0) var3->unknown_25_ = var8 & 0xf;
+            if (var8 >= 0) var3->paletteIndex_25_ = var8 & 0xf;
             signed char var9 = arg0->priority_39_;
-            if (var9 >= 0) var3->unknown_26_ = var9 & 3;
+            if (var9 >= 0) var3->priority_26_ = var9 & 3;
             ((OBJSpriteSet*)(var2))->DrawMetatile((OBJSpriteSet::Metatile*)(var3));
-            var3->unknown_14_ = arg0->positionX_28_;
-            var3->unknown_18_ = arg0->positionY_2c_;
+            var3->positionX_14_ = arg0->positionX_28_;
+            var3->positionY_18_ = arg0->positionY_2c_;
             arg0->unknown_4e_ = 0;
-            var3->unknown_25_ = var6;
-            var3->unknown_26_ = var7;
+            var3->paletteIndex_25_ = var6;
+            var3->priority_26_ = var7;
             int var10 = arg0->unknown_44_;
             if (arg0->unknown_48_ != -1) {
                 int var11 = *(int*)((char*)var4 + 0x10c) >= 2;
@@ -138,41 +138,41 @@ extern "C" ARM void func_ov023_021faed0(struct Struct_ov023_021faed0_2* arg0, vo
                 var15 = 0x1000;
             }
 
-            signed char var16 = var3->unknown_25_;
-            signed char var17 = var3->unknown_26_;
-            var3->unknown_22_ = (unsigned char)arg0->firstObjIndex_24_;
-            var3->unknown_14_ = arg0->positionX_28_ + var14;
-            var3->unknown_18_ = arg0->positionY_2c_ + var15;
+            signed char var16 = var3->paletteIndex_25_;
+            signed char var17 = var3->priority_26_;
+            var3->destinationObjIndex_22_ = (unsigned char)arg0->firstObjIndex_24_;
+            var3->positionX_14_ = arg0->positionX_28_ + var14;
+            var3->positionY_18_ = arg0->positionY_2c_ + var15;
             signed char var18 = arg0->paletteIndex_38_;
-            if (var18 >= 0) var3->unknown_25_ = var18 & 0xf;
+            if (var18 >= 0) var3->paletteIndex_25_ = var18 & 0xf;
             signed char var19 = arg0->priority_39_;
-            if (var19 >= 0) var3->unknown_26_ = var19 & 3;
+            if (var19 >= 0) var3->priority_26_ = var19 & 3;
 
             unsigned short var20 = arg0->objCountOverride_44_;
             if (arg0->unknown_46_ != 0) {
                 int var21 = *(int*)((char*)var4 + 0x14c) >= 2;
                 if (var21) var20 = arg0->unknown_46_;
             }
-            if (var20 != 0) var3->unknown_0_ = var20;
+            if (var20 != 0) var3->numObjs_0_ = var20;
 
             int var22 = *(int*)((char*)var4 + 0x14c) >= 2;
             if (var22 && arg0->unknown_3a_ != 0) {
-                unsigned short var23 = var3->unknown_0_;
+                unsigned short var23 = var3->numObjs_0_;
                 if (var23 > 2) {
-                    var3->unknown_0_ = var23 - 2;
+                    var3->numObjs_0_ = var23 - 2;
                     ((OBJSpriteSet*)(var2))->DrawMetatile((OBJSpriteSet::Metatile*)(var3));
-                    var3->unknown_0_ = var23;
+                    var3->numObjs_0_ = var23;
                 }
             } else {
                 ((OBJSpriteSet*)(var2))->DrawMetatile((OBJSpriteSet::Metatile*)(var3));
             }
 
-            var3->unknown_14_ = arg0->positionX_28_;
-            var3->unknown_18_ = arg0->positionY_2c_;
+            var3->positionX_14_ = arg0->positionX_28_;
+            var3->positionY_18_ = arg0->positionY_2c_;
             arg0->unknown_4a_ = 0;
             arg0->unknown_4b_ = 0;
-            var3->unknown_25_ = var16;
-            var3->unknown_26_ = var17;
+            var3->paletteIndex_25_ = var16;
+            var3->priority_26_ = var17;
 #endif
 
         }

@@ -109,7 +109,7 @@ struct Struct_ov012_02189dfc_2
     unsigned short unknown_13c4_0_ : 5;
     unsigned short unknown_13c4_5_ : 11;
     char unknown_13c6_[0x13d8 - 0x13c6];
-    int unknown_13d8_[6];
+    int cursorIndices_13d8_[6];
 
     Struct_01ff91ac_15* inline_ov012_02189dfc_2() { return &windowManager_ac_; }
 };
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg
     if (arg1 == 0)
         return;
 
-    int var9 = arg0->unknown_13d8_[3] % 9;
+    int var9 = arg0->cursorIndices_13d8_[3] % 9;
     if (arg2)
         AppendFrameTag_02041c08(arg1, var9, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(arg1, var9);

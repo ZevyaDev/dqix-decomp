@@ -4,7 +4,7 @@
 struct ActionResult_ov000_021584e8;
 struct BattleAction_ov000_0215440c;
 struct ActionTarget_ov000_021600f8;
-struct Struct_ov024_021e6104_5 { int unknown_0_; int unknown_4_; };
+struct Struct_ov024_021e6104_5 { int lowBits_0_; int highBits_4_; };
 
 extern "C" int func_020850fc(unsigned char* arg0);
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
@@ -32,7 +32,7 @@ struct Struct_ov024_021e6104_3 { char unknown_0_[0x10]; int flags_10_; };
 struct Struct_ov024_021e6104_4 {
     char unknown_0_[4];
     struct BattleAction_ov000_0215440c* pCurrentAction_4_;
-    void* unknown_8_;
+    void* pActor_8_;
     char unknown_c_[4];
     void* pBattle_10_;
 };
@@ -69,12 +69,12 @@ extern "C" ARM int func_ov024_021e6104(struct Struct_ov024_021e6104_4* arg0, int
             if (!var9) return 0;
             AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var9, 0x215);
             struct Struct_ov024_021e6104_5 var10;
-            var10.unknown_0_ = 0;
-            var10.unknown_4_ = 0;
+            var10.lowBits_0_ = 0;
+            var10.highBits_4_ = 0;
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var10, 0x25);
             SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var9, var0, -var7, var8,
                 inline_ov000_021584e8_2(var0), var10, 0);
-            AppendActorResult_ov000_0215fe84(arg0->unknown_8_, var9, 3);
+            AppendActorResult_ov000_0215fe84(arg0->pActor_8_, var9, 3);
             ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
         }
     }

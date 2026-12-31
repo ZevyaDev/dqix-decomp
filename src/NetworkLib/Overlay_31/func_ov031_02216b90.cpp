@@ -28,7 +28,7 @@ struct Struct_ov031_02249b54 {
 
 struct Struct_02111304_6 {
     char unknown_0_[4];
-    void* unknown_4_;
+    void* pActiveContext_4_;
 };
 
 struct ProcessorContext;
@@ -73,6 +73,6 @@ extern "C" ARM int func_ov031_02216b90(int arg0) {
         return 4;
     }
     StartHTTPRequest_ov031_02217db4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_,
-                        GetContextPriority((ProcessorContext*)gContextScheduler_02111304.unknown_4_) - 1);
+                        GetContextPriority((ProcessorContext*)gContextScheduler_02111304.pActiveContext_4_) - 1);
     return 0;
 }

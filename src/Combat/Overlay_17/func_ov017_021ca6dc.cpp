@@ -25,14 +25,14 @@ struct Struct_ov017_021ca6dc {
 
 struct Struct_ov017_021ca6dc_2 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short maxHP_4_;
+    unsigned short maxMP_6_;
+    unsigned short attack_8_;
+    unsigned short defense_a_;
     char unknown_c_[0x22 - 0xc];
-    struct Struct_ov017_021ca6dc unknown_22_;
-    unsigned char unknown_24_;
-    unsigned char unknown_25_;
+    struct Struct_ov017_021ca6dc statusFields_22_;
+    unsigned char tensionStage_24_;
+    unsigned char nameSuffixIndex_25_;
 };
 
 struct ModifiableCombatStats_020886dc_2;
@@ -73,19 +73,19 @@ extern "C" ARM void func_ov017_021ca6dc(void* arg0, struct Struct_ov017_021ca6dc
     }
     struct Struct_ov017_021ca6dc_2* var3 = (struct Struct_ov017_021ca6dc_2*)((char*)var0 + 0x158 + var2 * 0xa4);
     unsigned char var4 = arg1->unknown_8_.unknown_0_0_;
-    var3->unknown_22_.unknown_0_0_ = var4;
+    var3->statusFields_22_.unknown_0_0_ = var4;
     unsigned char var5 = arg1->unknown_8_.unknown_0_2_;
-    var3->unknown_22_.unknown_0_2_ = var5;
+    var3->statusFields_22_.unknown_0_2_ = var5;
     unsigned char var6 = arg1->unknown_8_.unknown_0_6_;
-    var3->unknown_22_.unknown_0_6_ = var6;
+    var3->statusFields_22_.unknown_0_6_ = var6;
     unsigned char var7 = arg1->unknown_8_.unknown_1_1_;
     SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var3, var7);
     unsigned char var8 = arg1->unknown_8_.unknown_1_4_;
-    var3->unknown_22_.unknown_1_4_ = var8;
-    var3->unknown_24_ = arg1->tensionStage_a_;
-    var3->unknown_25_ = arg1->nameSuffixIndex_b_;
-    var3->unknown_4_ = arg1->maxHP_c_;
-    var3->unknown_6_ = arg1->maxMP_e_;
-    var3->unknown_8_ = arg1->attack_10_;
-    var3->unknown_a_ = arg1->defense_12_;
+    var3->statusFields_22_.unknown_1_4_ = var8;
+    var3->tensionStage_24_ = arg1->tensionStage_a_;
+    var3->nameSuffixIndex_25_ = arg1->nameSuffixIndex_b_;
+    var3->maxHP_4_ = arg1->maxHP_c_;
+    var3->maxMP_6_ = arg1->maxMP_e_;
+    var3->attack_8_ = arg1->attack_10_;
+    var3->defense_a_ = arg1->defense_12_;
 }

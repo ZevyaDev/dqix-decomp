@@ -3,12 +3,12 @@
 struct Struct_02048260_3 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_02048260 {
     char unknown_0_[0x30];
-    unsigned short unknown_30_;
+    unsigned short maxHP_30_;
 };
 
 struct Struct_02048260_2 {
@@ -21,11 +21,11 @@ struct Struct_02048260_2 {
 extern "C" ARM int RestoreFullHP_02048260(struct Struct_02048260_2* member) {
     struct Struct_02048260_3* status = member->pStatus_130_;
     struct Struct_02048260* baseStats = member->pBaseStats_134_;
-    unsigned short currHP = status->unknown_4_;
-    unsigned short maxHP = baseStats->unknown_30_;
+    unsigned short currHP = status->currHP_4_;
+    unsigned short maxHP = baseStats->maxHP_30_;
     if (maxHP - currHP <= 0) {
         return 0;
     }
-    status->unknown_4_ = maxHP;
+    status->currHP_4_ = maxHP;
     return maxHP - currHP;
 }

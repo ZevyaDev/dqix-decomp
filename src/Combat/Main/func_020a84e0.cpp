@@ -37,9 +37,9 @@ extern "C" void LiftPartyMember_020a8b0c(void* lift, int partyMemberIndex);
 extern "C" void func_020a8d08(void* arg0, int arg1);
 extern "C" void func_020a87d0(void* arg0);
 struct Struct_020a84e0 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char featureKind_0_;
+    unsigned char bmdjId_1_;
+    unsigned char entryId_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;

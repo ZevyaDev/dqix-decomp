@@ -15,13 +15,13 @@ struct Struct_ov024_021df71c_2 {
 };
 struct Struct_ov024_021df71c_3 { unsigned char unknown_0_; char unknown_1_[3]; Struct_ov024_021df71c_2 unknown_4_[1]; };
 struct Struct_ov024_021fe9b8 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned char unknown_c_;
+    unsigned short questId_0_;
+    unsigned short monsterId_2_;
+    unsigned short targetCondition_4_;
+    unsigned short zoneGroupId_6_;
+    unsigned short zoneId_8_;
+    unsigned short itemId_a_;
+    unsigned char dropSlotIndex_c_;
     unsigned char unknown_d_;
 };
 extern Struct_ov024_021fe9b8 gQuestStealItemTable_ov024_021fe9b8[];
@@ -42,30 +42,30 @@ extern "C" ARM int func_ov024_021df71c(Struct_ov000_0215ab88* arg0, unsigned int
         if (var4[var3].unknown_1_6_) continue;
         for (int var5 = 0; var5 < 7; ++var5) {
             Struct_ov024_021fe9b8* var6 = &gQuestStealItemTable_ov024_021fe9b8[var5];
-            if (var6->unknown_0_ != var4[var3].unknown_0_0_ || var2 != var6->unknown_2_) continue;
-            if (arg2 != 0 && var6->unknown_c_ == 0) continue;
-            if (arg2 == 0 && var6->unknown_c_ != 0) continue;
-            if (CountOwnedItem_02086aec(var1, (short)var6->unknown_a_) > 0) continue;
-            if (var6->unknown_4_ != 0) {
-                if (var6->unknown_4_ == 1) {
+            if (var6->questId_0_ != var4[var3].unknown_0_0_ || var2 != var6->monsterId_2_) continue;
+            if (arg2 != 0 && var6->dropSlotIndex_c_ == 0) continue;
+            if (arg2 == 0 && var6->dropSlotIndex_c_ != 0) continue;
+            if (CountOwnedItem_02086aec(var1, (short)var6->itemId_a_) > 0) continue;
+            if (var6->targetCondition_4_ != 0) {
+                if (var6->targetCondition_4_ == 1) {
                     if (!IsAsleep_020882f8((unsigned char*)arg0->currentStats_)) continue;
-                } else if (var6->unknown_4_ == 2) {
+                } else if (var6->targetCondition_4_ == 2) {
                     if (arg0->currentStats_->primaryStats.currHP > 700) continue;
-                } else if (var6->unknown_4_ == 3) {
+                } else if (var6->targetCondition_4_ == 3) {
                     if (((Struct_ov024_021df71c*)arg0->currentStats_)->unknown_22_2_ != 3) continue;
                 }
             }
-            unsigned int var7 = var6->unknown_6_;
+            unsigned int var7 = var6->zoneGroupId_6_;
             if (var7) {
                 if (var7 >= 40000) {
                     var7 = 40000;
                     if (arg1 < var7) continue;
                 } else if ((int)var7 / 100 != (int)arg1 / 100) continue;
             }
-            if (var6->unknown_8_ != 0 && var6->unknown_8_ != arg1) continue;
-            *arg3 = var6->unknown_a_;
-            *arg4 = var6->unknown_2_;
-            *arg5 = var6->unknown_0_;
+            if (var6->zoneId_8_ != 0 && var6->zoneId_8_ != arg1) continue;
+            *arg3 = var6->itemId_a_;
+            *arg4 = var6->monsterId_2_;
+            *arg5 = var6->questId_0_;
             return 1;
         }
     }

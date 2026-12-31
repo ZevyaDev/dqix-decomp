@@ -14,7 +14,7 @@ struct Struct_ov031_022378e4_2 {
     unsigned char unknown_0_[0xf00];
     unsigned char unknown_f00_[0x400];
     Struct_ov031_022378e4 connectors_1300_[16];
-    Type_ov031_022378e4 unknown_1370_;
+    Type_ov031_022378e4 callback_1370_;
     unsigned char unknown_1374_[0x821];
     unsigned char unknown_1b95_;
 };
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
     Struct_ov031_022378e4_2* var7;
 
     if (var1 != 0) {
-        Type_ov031_022378e4 var8 = var0->unknown_1370_;
+        Type_ov031_022378e4 var8 = var0->callback_1370_;
         if (var8 != 0) {
             var8(var1);
         }
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
                     if (var7->connectors_1300_[var5].unknown_6_ != 0) {
                         break;
                     }
-                    var9 = var7->unknown_1370_;
+                    var9 = var7->callback_1370_;
                     if (var9 == 0) {
                         var7->unknown_1b95_ = 1;
                         return;
