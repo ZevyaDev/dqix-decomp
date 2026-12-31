@@ -16,8 +16,8 @@ struct Struct_ov015_0218e60c {
 
 struct Struct_ov015_0218e60c_2 {
     char unknown_0_[0x24];
-    void* unknown_24_;
-    struct Struct_ov015_0218e60c* unknown_28_;
+    void* pModelObjects_24_;
+    struct Struct_ov015_0218e60c* pEffectInstance_28_;
     char unknown_2c_[0xe];
     unsigned char unknown_3a_;
 };
@@ -35,10 +35,10 @@ extern "C" ARM void func_ov015_0218e60c(struct Struct_ov015_0218e60c_2* arg0) {
     if (var0 == 0) {
         return;
     }
-    struct Struct_ov015_0218e60c* var1 = arg0->unknown_28_;
+    struct Struct_ov015_0218e60c* var1 = arg0->pEffectInstance_28_;
     if (var1->unknown_c_ != 0) {
         UpdateEffectParticles_02055774((int*)var1);
     } else {
-        ((Object3D*)arg0->unknown_24_)->AdvanceEffects();
+        ((Object3D*)arg0->pModelObjects_24_)->AdvanceEffects();
     }
 }

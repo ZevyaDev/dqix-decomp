@@ -7,8 +7,8 @@
 
 struct Struct_ov017_021ce658 {
 	char unknown_0_[4];
-	signed char unknown_4_;
-	signed char unknown_5_;
+	signed char memberIndex_4_;
+	signed char level_5_;
 	unsigned char unknown_6_;
 };
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov017_021ce658(void* arg0, struct Struct_ov017_021ce658
 #else
  enum {Enum_ov017_021ce658_2384=0x950};
 #endif
-	signed char var0 = arg1->unknown_4_;
+	signed char var0 = arg1->memberIndex_4_;
 	GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0);
 	if (var1 == NULL) return;
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021ce658(void* arg0, struct Struct_ov017_021ce658
 	if (var2 == 0) return;
 
 	int var3 = *(int*)(var2 + Enum_ov017_021ce658_2384);
-	signed char var4 = arg1->unknown_5_;
+	signed char var4 = arg1->level_5_;
 	unsigned short var5 = *(unsigned short*)(var2 + (var3 << 1) + 0x100 + 0x6c);
 	if (var4 < 0) return;
 

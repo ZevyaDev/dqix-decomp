@@ -19,8 +19,8 @@ extern "C" unsigned int GetOBJVRAMSize_020937f0(int isSubScreen);
 extern "C" int GetOBJCharBoundaryShift_0209378c(int isSubScreen);
 
 struct Struct_020e1780_2 {
-    unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned int attributes_0_;
+    unsigned short tileAttributes_4_;
 };
 extern "C" void func_020e197c(struct Struct_020e1780_2* arg0, int arg1, int arg2, int arg3,
         int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);

@@ -18,9 +18,9 @@ extern "C" void* GetViewerAnimationRecord_ov015_0218f39c(void*, void*);
 
 struct Struct_ov015_0219015c {
     char unknown_0_[0x10];
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
+    int startTime_10_;
+    int endTime_14_;
+    int frameRate_18_;
 };
 
 struct Struct_ov015_0219015c_2 {
@@ -41,14 +41,14 @@ extern "C" ARM void func_ov015_0219015c(struct Struct_ov015_0219015c_2* arg0, in
     if (var3 == 0) {
         return;
     }
-    int var4 = var3->unknown_14_ - var3->unknown_10_;
-    int var5 = var3->unknown_18_ + arg1;
-    var3->unknown_18_ = var5;
+    int var4 = var3->endTime_14_ - var3->startTime_10_;
+    int var5 = var3->frameRate_18_ + arg1;
+    var3->frameRate_18_ = var5;
     if (var5 < 0) {
-        var3->unknown_18_ = 0;
+        var3->frameRate_18_ = 0;
     }
-    var5 = var3->unknown_18_;
+    var5 = var3->frameRate_18_;
     if (var5 > var4) {
-        var3->unknown_18_ = var4;
+        var3->frameRate_18_ = var4;
     }
 }

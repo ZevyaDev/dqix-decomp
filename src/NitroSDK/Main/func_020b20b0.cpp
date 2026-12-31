@@ -42,8 +42,8 @@ struct Struct_020b0a1c_2 {
 };
 
 struct Struct_020e91e0 {
-    Type_020b1300 unknown_0_;
-    Type_020b1300 unknown_1_;
+    Type_020b1300 widthShift_0_;
+    Type_020b1300 heightShift_1_;
 };
 
 extern Struct_020e91e0 gFittingOBJSizeShifts_020e91e0[4][4];
@@ -88,8 +88,8 @@ static inline void inline_020b20b0_6(Struct_020b0a1c_2 *arg0, Enum_020b20b0 arg1
 // USA: func_020b20b0
 extern "C" ARM int func_020b20b0(Struct_020b0a1c_2 *arg0, int arg1, int arg2, int arg3, int arg4, Enum_020b20b0 arg5, int arg6, Type_020b20b0_2 arg7) {
     Struct_020e91e0 *const var0    = inline_020b20b0_3(arg1, arg2);
-    const int var1    = var0->unknown_0_;
-    const int var2   = var0->unknown_1_;
+    const int var1    = var0->widthShift_0_;
+    const int var2   = var0->heightShift_1_;
     const Type_020b11c8 var3  = (Type_020b11c8)(~0) << var1;
     const Type_020b11c8 var4 = (Type_020b11c8)(~0) << var2;
     const Type_020b11c8 var5       = arg1 & var3;
@@ -98,7 +98,7 @@ extern "C" ARM int func_020b20b0(Struct_020b0a1c_2 *arg0, int arg1, int arg2, in
     int var8               = 0;
 
     {
-        const Type_020b20b0 var9 = func_020b11ac(&var0->unknown_0_);
+        const Type_020b20b0 var9 = func_020b11ac(&var0->widthShift_0_);
         const int var10         = arg1 >> var1;
         const int var11         = arg2 >> var2;
         const int var12 = ((var7 << var1) << var2) >> arg7;

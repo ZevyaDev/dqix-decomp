@@ -3,7 +3,7 @@
 #include "std_library_functions.h"
 #include "Graphics/TextureArena.h"
 
-struct Struct_020daa58 { int unknown_0_; int unknown_4_; };
+struct Struct_020daa58 { int pAllocator_0_; int pTextureArena_4_; };
 
 extern "C" int GetEffectManager_02057924(void);
 extern "C" int AddEffectResource_02057e6c(int, int, int, int, int, int);
@@ -13,8 +13,8 @@ extern const char gShipEffectFileNameFormat_020f28cb;
 extern "C" ARM int func_020daa58(Struct_020daa58* arg0, GPCFile* arg1, int arg2, int arg3) {
     int var0 = GetEffectManager_02057924();
     int var1;
-    int var2 = arg0->unknown_0_;
-    int var3 = arg0->unknown_4_;
+    int var2 = arg0->pAllocator_0_;
+    int var3 = arg0->pTextureArena_4_;
     if (!var0 || !var2 || !var3) return 0;
 
     unsigned int var4 = 0;

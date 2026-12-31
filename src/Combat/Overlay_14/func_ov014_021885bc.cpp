@@ -28,12 +28,12 @@ struct Struct_ov014_021872dc;
 extern "C" short GetDefeatedMonsterListPageIndex_ov014_02187520(struct Struct_ov014_021872dc* defeatedMonsterList);
 
 struct Struct_ov014_021885bc {
-    struct Struct_ov014_021885bc* unknown_0_;
+    struct Struct_ov014_021885bc* pNextItem_0_;
     char unknown_4_[4];
-    int unknown_8_;
+    int pName_8_;
     char unknown_c_[0x13 - 0xc];
     unsigned char unknown_13_0_ : 1;
-    unsigned char unknown_13_1_ : 1;
+    unsigned char isDefeated_13_1_ : 1;
 };
 
 // USA: func_ov014_021885bc
@@ -51,10 +51,10 @@ extern "C" ARM void func_ov014_021885bc(void* arg0) {
         if (var2 != NULL) {
             int var5 = ((int)((StringList*)((struct Struct_0201099c_3*)((char*)arg0 + 0xe0)))->GetString(0x15));
             SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var0, var3, var5);
-            if (var2->unknown_13_1_) {
-                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)*(void**)((char*)arg0 + 0xc0), var3, var2->unknown_8_);
+            if (var2->isDefeated_13_1_) {
+                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)*(void**)((char*)arg0 + 0xc0), var3, var2->pName_8_);
             }
-            var2 = var2->unknown_0_;
+            var2 = var2->pNextItem_0_;
         } else {
             SetMenuLayoutTextUnselectable_020806b0(var0, var3);
             HideMenuLayoutText_02080b2c(var0, var3);

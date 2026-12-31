@@ -2,8 +2,8 @@
 
 struct Struct_ov031_02204c84 {
     unsigned long long unknown_0_;
-    unsigned long long unknown_8_;
-    unsigned long long unknown_10_;
+    unsigned long long randomMultiplier_8_;
+    unsigned long long randomIncrement_10_;
 };
 
 struct Struct_ov031_0224c980 {
@@ -15,7 +15,7 @@ struct Struct_ov031_0224c980 {
 extern "C" Struct_ov031_0224c980 gIPStack_ov031_0224c980;
 
 static inline unsigned int inline_ov031_02204c84(Struct_ov031_02204c84* arg0, unsigned int arg1) {
-    arg0->unknown_0_ = arg0->unknown_8_ * arg0->unknown_0_ + arg0->unknown_10_;
+    arg0->unknown_0_ = arg0->randomMultiplier_8_ * arg0->unknown_0_ + arg0->randomIncrement_10_;
     if (arg1 == 0)
         return (unsigned int)(arg0->unknown_0_ >> 32);
     return (unsigned int)(((arg0->unknown_0_ >> 32) * arg1) >> 32);

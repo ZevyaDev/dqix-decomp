@@ -9,11 +9,11 @@ extern "C" void func_ov031_0220603c(void);
 
 struct Struct_ov031_022053a0 {
     unsigned char unknown_0_[0x68];
-    int unknown_68_;
+    int pSendWorker_68_;
     unsigned char unknown_6c_[4];
     short unknown_70_;
     unsigned char unknown_72_[1];
-    signed char unknown_73_;
+    signed char socketType_73_;
 };
 
 struct Struct_ov031_022053a0_2 {
@@ -25,8 +25,8 @@ struct Struct_ov031_022053a0_2 {
 extern "C" ARM int func_ov031_022053a0(Struct_ov031_022053a0_2* arg0) {
     Struct_ov031_022053a0* var0 = arg0->unknown_4_;
     SetContextConnection_ov031_02203164((int)var0);
-    signed char var1 = var0->unknown_73_;
-    int var2 = var0->unknown_68_;
+    signed char var1 = var0->socketType_73_;
+    int var2 = var0->pSendWorker_68_;
 
     switch (var1) {
     case 0:

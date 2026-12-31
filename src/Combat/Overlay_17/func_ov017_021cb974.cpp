@@ -25,7 +25,7 @@ struct Struct_ov017_021cb974 {
     unsigned char unknown_10_;
 };
 struct Struct_ov017_021cb974_2 { char unknown_0_[0x70]; unsigned char unknown_70_[15]; char unknown_7f_[0x14]; unsigned char unknown_93_[15]; char unknown_a2_[2]; };
-struct Struct_ov017_021cb974_3 { char unknown_0_[8]; unsigned short unknown_8_; char unknown_a_[0x20]; signed char unknown_2a_; char unknown_2b_[0x12d]; Struct_ov017_021cb974_2 unknown_158_[8]; };
+struct Struct_ov017_021cb974_3 { char unknown_0_[8]; unsigned short fieldMonsterId_8_; char unknown_a_[0x20]; signed char ownerObjectIndex_2a_; char unknown_2b_[0x12d]; Struct_ov017_021cb974_2 enemyCurrentStats_158_[8]; };
 struct Struct_ov017_021cb974_4 { char unknown_0_[0x8e18]; Struct_ov017_021cb974_3* unknown_8e18_; };
 struct Struct_ov017_021d82e0 {
 #if defined(jpn)
@@ -42,11 +42,11 @@ extern "C" ARM void func_ov017_021cb974(int, Struct_ov017_021cb974* arg1, GameSt
     Struct_ov017_021cb974_4* var0 = (Struct_ov017_021cb974_4*)GetBattle_ov017_021b8470(arg3->unknown_3718_);
     Struct_ov017_021cb974_3* var1;
     if (!var0 || !(var1 = var0->unknown_8e18_)) return;
-    if (var1->unknown_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
-    if (var1->unknown_8_ != arg1->unknown_4_) return;
+    if (var1->ownerObjectIndex_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
+    if (var1->fieldMonsterId_8_ != arg1->unknown_4_) return;
     int var2 = arg1->combatantIndex_6_ - 0xc0;
     if (var2 < 0 || var2 >= 8) return;
-    Struct_ov017_021cb974_2* var3 = &var1->unknown_158_[var2];
+    Struct_ov017_021cb974_2* var3 = &var1->enemyCurrentStats_158_[var2];
     if (arg1->unknown_10_ == 1) {
         var3->unknown_70_[0] = arg1->unknown_8_0_;
         var3->unknown_70_[1] = arg1->unknown_8_3_;

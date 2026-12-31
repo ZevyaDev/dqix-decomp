@@ -4,15 +4,15 @@
 
 struct Struct_ov031_0220940c_3 {
     unsigned char unknown_0_[0x32];
-    unsigned short unknown_32_;
+    unsigned short cipherSuite_32_;
     unsigned char unknown_34_[0x1a0];
     void* pReadMACSecret_1d4_;
     unsigned char unknown_1d8_[0x10c];
     unsigned char unknown_2e4_[8];
     unsigned char unknown_2ec_[8];
     unsigned char unknown_2f4_[0x54];
-    unsigned int unknown_348_[45];
-    unsigned int unknown_3fc_[22];
+    unsigned int sha1State_348_[45];
+    unsigned int md5State_3fc_[22];
     unsigned char unknown_454_;
     unsigned char unknown_455_;
 };
@@ -32,45 +32,45 @@ extern "C" ARM int func_ov031_0220940c(Struct_ov031_0220940c_3* arg0, Struct_ov0
     int var0 = func_ov031_022093f4(arg0, arg1->unknown_5_, (arg1->unknown_3_ << 8) + arg1->unknown_4_);
     Struct_ov031_0220940c_2 var1;
     int var2;
-    switch (arg0->unknown_32_) {
+    switch (arg0->cipherSuite_32_) {
     case 4:
         var0 -= 0x10;
         arg1->unknown_3_ = var0 >> 8;
         arg1->unknown_4_ = var0;
-        InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
+        InitMD5Hash_ov031_0220afe0(arg0->md5State_3fc_);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
         VectorizedMemset(var1.unknown_0_, 0x36, 0x30);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->unknown_2e4_, 8);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg1, 1);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, &arg1->unknown_3_, var0 + 2);
-        FinishMD5Hash_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
-        InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, var1.unknown_0_, 0x30);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, arg0->unknown_2e4_, 8);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, arg1, 1);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, &arg1->unknown_3_, var0 + 2);
+        FinishMD5Hash_ov031_0220b0e0(arg0->md5State_3fc_, var1.unknown_30_);
+        InitMD5Hash_ov031_0220afe0(arg0->md5State_3fc_);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
         VectorizedMemset(var1.unknown_0_, 0x5c, 0x30);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_30_, 0x10);
-        FinishMD5Hash_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, var1.unknown_0_, 0x30);
+        UpdateMD5Hash_ov031_0220b028(arg0->md5State_3fc_, var1.unknown_30_, 0x10);
+        FinishMD5Hash_ov031_0220b0e0(arg0->md5State_3fc_, var1.unknown_30_);
         var2 = 0x10;
         break;
     case 5:
         var0 -= 0x14;
         arg1->unknown_3_ = var0 >> 8;
         arg1->unknown_4_ = var0;
-        InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->pReadMACSecret_1d4_, 0x14);
+        InitSHA1Hash_ov031_0220b8a0(arg0->sha1State_348_);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, arg0->pReadMACSecret_1d4_, 0x14);
         VectorizedMemset(var1.unknown_0_, 0x36, 0x28);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var1.unknown_0_, 0x28);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_2e4_, 8);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg1, 1);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, &arg1->unknown_3_, var0 + 2);
-        FinishSHA1Hash_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
-        InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->pReadMACSecret_1d4_, 0x14);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, var1.unknown_0_, 0x28);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, arg0->unknown_2e4_, 8);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, arg1, 1);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, &arg1->unknown_3_, var0 + 2);
+        FinishSHA1Hash_ov031_0220b9ac(arg0->sha1State_348_, var1.unknown_30_);
+        InitSHA1Hash_ov031_0220b8a0(arg0->sha1State_348_);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, arg0->pReadMACSecret_1d4_, 0x14);
         VectorizedMemset(var1.unknown_0_, 0x5c, 0x28);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var1.unknown_0_, 0x28);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var1.unknown_30_, 0x14);
-        FinishSHA1Hash_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, var1.unknown_0_, 0x28);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->sha1State_348_, var1.unknown_30_, 0x14);
+        FinishSHA1Hash_ov031_0220b9ac(arg0->sha1State_348_, var1.unknown_30_);
         var2 = 0x14;
         break;
     }

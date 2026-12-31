@@ -3,9 +3,9 @@
 #include "NitroSDK/Interrupts.h"
 
 struct Struct_ov027_021dd218 {
-    Struct_ov027_021dd218* unknown_0_;
+    Struct_ov027_021dd218* pNext_0_;
     unsigned int unknown_4_0_ : 1;
-    unsigned int unknown_4_1_ : 31;
+    unsigned int priority_4_1_ : 31;
     void (*unknown_8_)(Struct_ov027_021dd218*);
     void (*unknown_c_)(Struct_ov027_021dd218*);
 };
@@ -27,8 +27,8 @@ extern "C" ARM void func_ov027_021dd218(Struct_ov027_021dd218_2* arg0) {
                 BlockCurrentContext(NULL);
             }
             var0 = arg0->unknown_c8_;
-            arg0->unknown_c8_ = arg0->unknown_c8_->unknown_0_;
-            ChangeContextPriority((ProcessorContext*)arg0, var0->unknown_4_1_);
+            arg0->unknown_c8_ = arg0->unknown_c8_->pNext_0_;
+            ChangeContextPriority((ProcessorContext*)arg0, var0->priority_4_1_);
             SetIRQInterruptState(var1);
         }
 
@@ -41,8 +41,8 @@ extern "C" ARM void func_ov027_021dd218(Struct_ov027_021dd218_2* arg0) {
             unsigned int var5;
             if (arg0->unknown_c8_ == NULL) {
                 var5 = 0;
-            } else if (var4 < arg0->unknown_c8_->unknown_4_1_) {
-                var5 = arg0->unknown_c8_->unknown_4_1_;
+            } else if (var4 < arg0->unknown_c8_->priority_4_1_) {
+                var5 = arg0->unknown_c8_->priority_4_1_;
             } else {
                 var5 = var4;
             }
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov027_021dd218(Struct_ov027_021dd218_2* arg0) {
                 ChangeContextPriority((ProcessorContext*)arg0, var5);
             }
 
-            var0->unknown_0_ = NULL;
+            var0->pNext_0_ = NULL;
             var0->unknown_4_0_ = 0;
             if (var3 != NULL) var3(var0);
 

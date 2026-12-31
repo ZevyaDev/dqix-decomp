@@ -25,8 +25,8 @@ struct Struct_ov015_02192064 { void* unknown_0_; struct Struct_ov015_02192064* u
 
 struct Struct_ov015_02192064_2 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_02192064* unknown_2c_;
-    void* unknown_30_;
+    struct Struct_ov015_02192064* pFirstModelNode_2c_;
+    void* pCurrentModel_30_;
     int pSelectedModel_34_;
     unsigned char removedModelType_38_;
     char unknown_39_[0x1a4 - 0x39];
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
         return;
     }
     case 1: {
-        struct Struct_ov015_02192064* var1 = arg0->unknown_2c_;
+        struct Struct_ov015_02192064* var1 = arg0->pFirstModelNode_2c_;
         struct Struct_ov015_02192064* var2 = 0;
         while (var1 != 0) {
             if ((int)var1->unknown_0_ == var0) {
@@ -67,11 +67,11 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
             if (var2 != 0) {
                 var2->unknown_4_ = var3;
             } else {
-                arg0->unknown_2c_ = var3;
+                arg0->pFirstModelNode_2c_ = var3;
             }
-            if (arg0->pSelectedModel_34_ == (int)arg0->unknown_30_) {
-                arg0->removedModelType_38_ = *((unsigned char*)arg0->unknown_30_ + 0x1c);
-                arg0->unknown_30_ = 0;
+            if (arg0->pSelectedModel_34_ == (int)arg0->pCurrentModel_30_) {
+                arg0->removedModelType_38_ = *((unsigned char*)arg0->pCurrentModel_30_ + 0x1c);
+                arg0->pCurrentModel_30_ = 0;
             }
             arg0->pSelectedModel_34_ = 0;
         }

@@ -3,8 +3,8 @@
 struct Struct_020d2c00;
 
 struct Struct_020d2c00_3 {
-    Struct_020d2c00* unknown_0_;
-    Struct_020d2c00_3* unknown_4_;
+    Struct_020d2c00* pLinkedFile_0_;
+    Struct_020d2c00_3* pNext_4_;
 };
 
 struct Struct_020d2c00 {
@@ -33,21 +33,21 @@ extern "C" ARM void func_020d2c00(Struct_020d2c00_2* arg0) {
     var0 = &arg0->unknown_18_[0];
     var1 = 0;
     do {
-        Struct_020d2c00* const var2 = arg0->unknown_18_[var1].unknown_0_;
+        Struct_020d2c00* const var2 = arg0->unknown_18_[var1].pLinkedFile_0_;
         if (var2 != NULL) {
             if (var0 == var2->unknown_18_) {
-                var2->unknown_18_ = arg0->unknown_18_[var1].unknown_4_;
+                var2->unknown_18_ = arg0->unknown_18_[var1].pNext_4_;
                 CleanCacheRange(var2, sizeof(Struct_020d2c00));
             } else {
                 Struct_020d2c00_3* var3 = var2->unknown_18_;
                 if (var3 != NULL) {
                     do {
-                        if (var0 == var3->unknown_4_)
+                        if (var0 == var3->pNext_4_)
                             break;
-                        var3 = var3->unknown_4_;
+                        var3 = var3->pNext_4_;
                     } while (var3 != NULL);
                 }
-                var3->unknown_4_ = arg0->unknown_18_[var1].unknown_4_;
+                var3->pNext_4_ = arg0->unknown_18_[var1].pNext_4_;
                 CleanCacheRange(var3, sizeof(Struct_020d2c00_3));
             }
         }

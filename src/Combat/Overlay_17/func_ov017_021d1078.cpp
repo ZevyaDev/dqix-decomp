@@ -10,7 +10,7 @@ extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int section
 
 struct Struct_ov017_021d1078 {
     char unknown_0_[4];
-    unsigned char unknown_4_0_ : 7;
+    unsigned char recipientIndex_4_0_ : 7;
     unsigned char unknown_4_7_ : 1;
     unsigned char unknown_5_;
 };
@@ -19,7 +19,7 @@ struct Struct_ov017_021d1078 {
 extern "C" ARM void func_ov017_021d1078(int arg0, Struct_ov017_021d1078* arg1, void* arg2, void* arg3, void* arg4) {
     signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)arg4);
     if (!arg1->unknown_4_7_) {
-        if (var0 != arg1->unknown_4_0_) return;
+        if (var0 != arg1->recipientIndex_4_0_) return;
         AddElapsedPlayTime_020ac4f8(IsLocalWirelessOn_0202b7d8((int*)arg4) != 0);
         SendBattleRecords_ov017_021d1118(arg0, 0xff, 0, 0);
         QueueNotice_02094030(GetNoticeQueue_020936f8(), 0x4e20, -1, arg0);

@@ -7,8 +7,8 @@ struct Struct_ov031_022056bc {
     char unknown_0_[0x70];
     short unknown_70_;
     char unknown_72_;
-    signed char unknown_73_;
-    short unknown_74_;
+    signed char socketType_73_;
+    short localPort_74_;
 };
 
 // USA: func_ov031_022056bc
@@ -27,8 +27,8 @@ checkFlag:
     if (arg0->unknown_70_ & 2) {
         return ~6;
     }
-    arg0->unknown_74_ = (short)arg1;
-    if (arg0->unknown_73_ != 1) {
+    arg0->localPort_74_ = (short)arg1;
+    if (arg0->socketType_73_ != 1) {
         return 0;
     }
     return SendSocketConnectCommand_ov031_02205814(arg0);
