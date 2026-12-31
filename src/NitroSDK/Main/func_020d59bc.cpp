@@ -14,7 +14,7 @@ struct Struct_020d59bc {
     char unknown_80_[6];
     unsigned short unknown_86_;
     char unknown_88_[0xfa];
-    unsigned short unknown_182_;
+    unsigned short consoleMask_182_;
     char unknown_184_[4];
     unsigned short unknown_188_;
 };
@@ -35,8 +35,8 @@ extern "C" ARM int func_020d59bc(int arg0, int arg1, const void* arg2, unsigned 
     }
     InvalidateDataCacheRange(&var1->unknown_188_, 2);
     if (var1->unknown_188_ == 0) {
-        InvalidateDataCacheRange(&var1->unknown_182_, 2);
-        var0 = var1->unknown_182_;
+        InvalidateDataCacheRange(&var1->consoleMask_182_, 2);
+        var0 = var1->consoleMask_182_;
         InvalidateDataCacheRange(&var1->unknown_86_, 2);
     }
     if (arg2 == 0) {

@@ -71,9 +71,9 @@ extern const char* data_020f2a0c;
 
 struct Struct_ov017_021b0bc0 {
     char unknown_0_[0x1b34];
-    int unknown_1b34_;
-    int unknown_1b38_;
-    int unknown_1b3c_;
+    int guestTotal_1b34_;
+    int occupiedSlotCount_1b38_;
+    int questersRestLevel_1b3c_;
     char unknown_1b40_[0x1b48 - 0x1b40];
     int unknown_1b48_;
     char unknown_1b4c_[0x1b61 - 0x1b4c];
@@ -100,9 +100,9 @@ static inline Struct_ov017_021b0bc0* inline_ov017_021b0bc0(Struct_ov017_021b0bc0
     return &arg0->questersRest_840_;
 }
 
-static inline void inline_ov017_021b0bc0_2(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->unknown_1b34_ = arg1; }
-static inline void inline_ov017_021b0bc0_3(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->unknown_1b38_ = arg1; }
-static inline void inline_ov017_021b0bc0_4(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->unknown_1b3c_ = arg1; }
+static inline void inline_ov017_021b0bc0_2(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->guestTotal_1b34_ = arg1; }
+static inline void inline_ov017_021b0bc0_3(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->occupiedSlotCount_1b38_ = arg1; }
+static inline void inline_ov017_021b0bc0_4(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->questersRestLevel_1b3c_ = arg1; }
 static inline void inline_ov017_021b0bc0_5(Struct_ov017_021b0bc0* arg0, int arg1) { arg0->unknown_1b48_ = arg1; }
 static inline void inline_ov017_021b0bc0_6(Struct_ov017_021b0bc0* arg0, unsigned char arg1) { arg0->unknown_1b61_ = arg1; }
 

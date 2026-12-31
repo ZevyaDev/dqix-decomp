@@ -15,12 +15,12 @@ extern "C" int func_020d6318(void*);
 struct Struct_020d66dc {
     unsigned short unknown_0_[4];
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short sendIndex_a_;
     unsigned char unknown_c_[2];
     unsigned short unknown_e_;
     unsigned char unknown_10_[4];
-    unsigned short unknown_14_;
-    unsigned short unknown_16_;
+    unsigned short packetSize_14_;
+    unsigned short receiverIndex_16_;
     unsigned short unknown_18_;
     unsigned char unknown_1a_[2];
     unsigned short unknown_1c_;
@@ -58,13 +58,13 @@ extern "C" ARM void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1) {
         SetIRQInterruptState(var0);
 
         unsigned short var6 = (unsigned short)(arg0->unknown_800_.unknown_e_ & var1);
-        unsigned short var7 = arg0->unknown_800_.unknown_16_;
-        unsigned short var8 = arg0->unknown_800_.unknown_14_;
+        unsigned short var7 = arg0->unknown_800_.receiverIndex_16_;
+        unsigned short var8 = arg0->unknown_800_.packetSize_14_;
         int var9 = func_020d59bc((void*)func_020d6318, arg0, &arg0->buffers_0_[var2], var8, var6, var7, 1);
 
         if (var9 == 7) {
             arg0->unknown_800_.unknown_0_[var2] = 0xffff;
-            arg0->unknown_800_.unknown_a_ = (arg0->unknown_800_.unknown_a_ + 1) & 3;
+            arg0->unknown_800_.sendIndex_a_ = (arg0->unknown_800_.sendIndex_a_ + 1) & 3;
         } else {
             if (var9 == 0 || var9 == 2) {
                 return;

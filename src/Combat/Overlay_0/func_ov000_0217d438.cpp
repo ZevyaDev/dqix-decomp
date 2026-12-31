@@ -33,7 +33,7 @@ struct Struct_ov000_0217d438_2 {
 struct Struct_ov000_0217d438_3 {
     char unknown_0_[0x188];
     char unknown_188_[0x958 - 0x188];
-    struct Struct_ov000_0217d438_2 unknown_958_[4];
+    struct Struct_ov000_0217d438_2 panels_958_[4];
 #if defined(jpn)
     char unknown_1b78_[0x1f98 - (0x958 + 4 * 0x488)];
 #else
@@ -42,10 +42,10 @@ struct Struct_ov000_0217d438_3 {
     unsigned char unknown_1d60_[8];
     signed char windowStackTop_1d68_;
     char unknown_1d69_[0x1d6b - 0x1d69];
-    signed char unknown_1d6b_;
+    signed char memberListRow_1d6b_;
     signed char unknown_1d6c_;
     char unknown_1d6d_[0x1d72 - 0x1d6d];
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
     signed char unknown_1d74_[4];
 };
 
@@ -70,13 +70,13 @@ static inline int inline_ov000_02156cc4_2(signed char arg0) {
 
 // USA: func_ov000_0217d438
 extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, int arg1, int arg2) {
-    arg0->unknown_1d72_ |= 0x100;
+    arg0->flags_1d72_ |= 0x100;
     arg0->unknown_1d6c_ = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_188_);
     if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         GameState* var0 = GameState::GetInstance();
-        arg0->unknown_1d72_ |= 0x100;
-        signed char var1 = arg0->unknown_1d74_[arg0->unknown_1d6b_];
+        arg0->flags_1d72_ |= 0x100;
+        signed char var1 = arg0->unknown_1d74_[arg0->memberListRow_1d6b_];
         if (inline_ov000_02156cc4_2(var1)) {
             void* var2 = FindPartyMemberPanel_ov000_02161318(arg0, var1);
             if (var2 != NULL) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
         } else {
             struct Struct_ov000_0217d438_2* var5;
             for (int var6 = 0; var6 < 4; var6++) {
-                var5 = &arg0->unknown_958_[var6];
+                var5 = &arg0->panels_958_[var6];
                 GameObject* var7 = var0->GetPartyMemberByIndex(var5->unknown_4c_);
                 if (var7 == NULL) {
                     continue;

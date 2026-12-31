@@ -17,9 +17,9 @@ struct Struct_02033edc {
 struct Struct_02033edc_2;
 
 struct Struct_02033f6c {
-    unsigned short unknown_0_;
+    unsigned short packedBattleZone_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short packedEncounterGroupId_4_;
     unsigned short unknown_6_;
 };
 

@@ -21,7 +21,7 @@ struct Struct_ov025_021ef988_23 {
 #endif
     int unknown_20_;
     int unknown_24_;
-    int unknown_28_;
+    int loadTaskId_28_;
 };
 struct Struct_ov025_021ef9a8;
 struct PartyMember_02054000;
@@ -79,10 +79,10 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
             var1->AddFence();
             data_ov025_021ef988.unknown_1c_ |= 0x2000;
         }
-        data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gPCModelArchivePath_ov025_021ef791, (int)var5);
+        data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gPCModelArchivePath_ov025_021ef791, (int)var5);
         data_ov025_021ef988.unknown_20_++;
     } else if (data_ov025_021ef988.unknown_20_ == 1) {
-        int var7 = data_ov025_021ef988.unknown_28_;
+        int var7 = data_ov025_021ef988.loadTaskId_28_;
         if (!var1->GetTaskStatus(var7)) return 0;
         if (var1->GetDetailedTaskStatus(var7) != 2) {
             var1->RemoveTask(var7);

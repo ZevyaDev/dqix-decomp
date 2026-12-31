@@ -12,9 +12,9 @@ struct Struct_ov000_0215fab0;
 struct Struct_ov017_021b88d0 {
     GameObject unknown_0_;
     char unknown_13c_[Enum_ov017_021b88d0_348 - 0x13c];
-    int unknown_15c_;
-    Vector3i unknown_160_;
-    Vector3i unknown_16c_;
+    int battleStartZoneId_15c_;
+    Vector3i battleStartPosition_160_;
+    Vector3i battleStartRotation_16c_;
 };
 
 struct Struct_ov017_021b88d0_2 {
@@ -82,9 +82,9 @@ extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, in
             struct Struct_ov017_021b88d0* var7 =
                 (struct Struct_ov017_021b88d0*)GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var6]);
             if (var7 != 0) {
-                var7->unknown_160_ = var7->unknown_0_.obj3D_.position_;
-                var7->unknown_16c_ = var7->unknown_0_.obj3D_.rotation_;
-                var7->unknown_15c_ = var7->unknown_0_.obj3D_.GetField06();
+                var7->battleStartPosition_160_ = var7->unknown_0_.obj3D_.position_;
+                var7->battleStartRotation_16c_ = var7->unknown_0_.obj3D_.rotation_;
+                var7->battleStartZoneId_15c_ = var7->unknown_0_.obj3D_.GetField06();
             }
         }
     } else if (arg0->unknown_20_ == 0) {

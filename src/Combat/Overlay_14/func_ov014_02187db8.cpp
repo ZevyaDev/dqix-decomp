@@ -47,17 +47,17 @@ struct Struct_ov014_02186bc8 {
     char stringList_e0_[0x18];
     char spriteSet_f8_[0x54];
     char keyRepeat_14c_[0xc];
-    unsigned short unknown_158_;
-    unsigned char unknown_15a_;
+    unsigned short key_158_;
+    unsigned char keyEvent_15a_;
     char unknown_15b_;
     int unknown_15c_;
     int cursorResult_160_;
-    int unknown_164_;
+    int ticks_164_;
     int loadTaskId_168_;
     int bgLoadTaskId_16c_;
     short activeWindowId_170_;
-    short unknown_172_;
-    short unknown_174_;
+    short mainMenuCursorTextId_172_;
+    short familyCursorTextId_174_;
     short nameCursorTextId_176_;
     short previousCursorTextId_178_;
     unsigned char state_17a_;
@@ -99,10 +99,10 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         if (!(arg0->flags_17e_ & 0x10))
         {
             arg0->activeWindowId_170_ = 2;
-            if (arg0->unknown_174_ < 0)
-                arg0->unknown_174_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
+            if (arg0->familyCursorTextId_174_ < 0)
+                arg0->familyCursorTextId_174_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
             OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->family_17d_ = arg0->unknown_174_ - 0xb;
+            arg0->family_17d_ = arg0->familyCursorTextId_174_ - 0xb;
             short var0 = 0;
             arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var0);
             arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
@@ -112,8 +112,8 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
     }
     else if (arg0->stateStep_17b_ == 1)
     {
-        arg0->pCursorTextId_d0_ = &arg0->unknown_174_;
-        arg0->family_17d_ = arg0->unknown_174_ - 0xb;
+        arg0->pCursorTextId_d0_ = &arg0->familyCursorTextId_174_;
+        arg0->family_17d_ = arg0->familyCursorTextId_174_ - 0xb;
         if (arg0->cursorResult_160_ != 0 || arg0->previousCursorTextId_178_ != *arg0->pCursorTextId_d0_)
         {
             short var1 = 0;
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         else if (IsDefeatedMonsterListCancelPressed_ov014_02186ff0((char*)arg0))
         {
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->unknown_174_ = -1;
+            arg0->familyCursorTextId_174_ = -1;
             arg0->family_17d_ = -1;
             arg0->state_17a_ = 2;
             arg0->stateStep_17b_ = 0;
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         else if (g_keyManager.TestKeysPressed(0x800))
         {
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->unknown_174_ = -1;
+            arg0->familyCursorTextId_174_ = -1;
             arg0->family_17d_ = -1;
             arg0->state_17a_ = 5;
             arg0->stateStep_17b_ = 0;

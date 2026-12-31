@@ -9,9 +9,9 @@ struct Struct_ov031_0220a184_2 {
     unsigned char unknown_455_;
     unsigned char unknown_456_[0x3e];
     unsigned char unknown_494_[0x100];
-    int unknown_594_;
+    int modulusLength_594_;
     unsigned char unknown_598_[8];
-    int unknown_5a0_;
+    int exponentLength_5a0_;
     unsigned char unknown_5a4_[8];
     unsigned char unknown_5ac_;
 };
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     var0->unknown_0_ = 3;
     var0->unknown_1_ = 0;
     GenerateNonzeroRandomBytes_ov031_02209cf8(var0->unknown_2_, 0x2e);
-    var5 = var0->unknown_594_;
+    var5 = var0->modulusLength_594_;
     var3 = (var5 * 2) / 2;
     var4 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(var5);
     if (var4 == 0) {
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     unsigned short* var7 = var6 + var3;
     var2 = var7 + var3;
     ConvertBytesToBigNumber_ov031_0220c8d0(var6, var4, var5, var3);
-    ConvertBytesToBigNumber_ov031_0220c8d0(var7, var0->unknown_598_, var0->unknown_5a0_, var3);
+    ConvertBytesToBigNumber_ov031_0220c8d0(var7, var0->unknown_598_, var0->exponentLength_5a0_, var3);
     ConvertBytesToBigNumber_ov031_0220c8d0(var2, var0->unknown_494_, var5, var3);
     unsigned int var8 = ApplySSLCalculationPriority_ov031_02207cf0();
     func_ov031_0220c2bc(var1, var6, var7, var3, var2);

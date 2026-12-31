@@ -27,9 +27,9 @@ struct Struct_ov024_021e20c0_2 {
 
 struct Struct_ov024_021e20c0_3 {
     char unknown_0_[4];
-    struct Struct_ov024_021e20c0_2* unknown_4_;
+    struct Struct_ov024_021e20c0_2* pCurrentAction_4_;
     char unknown_8_[0xc - 8];
-    void* unknown_c_;
+    void* pTarget_c_;
     void* unknown_10_;
     char unknown_14_[0x6e - 0x14];
     unsigned char unknown_6e_;
@@ -71,15 +71,15 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
     ReplaceEnemiesWithFormation_ov000_021620f0(var1, var11, 1);
     if (var12 > 0) {
         if (var12 > 1) {
-            arg0->unknown_4_->unknown_1a_ = 0x221;
+            arg0->pCurrentAction_4_->unknown_1a_ = 0x221;
         } else {
-            arg0->unknown_4_->unknown_1a_ = 0x220;
+            arg0->pCurrentAction_4_->unknown_1a_ = 0x220;
         }
         arg0->unknown_6e_ = 1;
     }
     void* var13 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var13) return 0;
-    struct Struct_ov024_021e20c0* var14 = (struct Struct_ov024_021e20c0*)((char*)arg0->unknown_c_ + 0x1c);
+    struct Struct_ov024_021e20c0* var14 = (struct Struct_ov024_021e20c0*)((char*)arg0->pTarget_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var13, var0, 0, 0, 0, var14->unknown_0_7_ != 0);
     return var13;
 }

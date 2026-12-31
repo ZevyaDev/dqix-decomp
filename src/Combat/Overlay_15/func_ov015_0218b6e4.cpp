@@ -17,10 +17,10 @@ struct Struct_ov015_0218ba1c { void* unknown_0_; Struct_ov015_0218b6e4* pPresets
 extern "C" void func_ov015_0218ba1c(struct Struct_ov015_0218ba1c* arg0, struct Struct_ov015_0218b6e4* arg1);
 
 struct Struct_ov015_0218b6e4_2 {
-    char* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned char unknown_6_;
-    Struct_ov015_0218b6e4_2* unknown_8_;
+    char* pFileName_0_;
+    unsigned short entryId_4_;
+    unsigned char entryKind_6_;
+    Struct_ov015_0218b6e4_2* pNext_8_;
 };
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -53,24 +53,24 @@ extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
         int var10 = ((Script::Parameter*)((struct Struct_0201c1c8*)var9))->ToInt();
 
         var6 = (struct Struct_ov015_0218b6e4_2*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc);
-        var6->unknown_0_ = 0;
-        var6->unknown_4_ = 0;
-        var6->unknown_6_ = 0;
-        var6->unknown_8_ = 0;
+        var6->pFileName_0_ = 0;
+        var6->entryId_4_ = 0;
+        var6->entryKind_6_ = 0;
+        var6->pNext_8_ = 0;
         if (var7 != 0) {
             int var11 = func_020d2ff0(var7);
             char* var12 = (char*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var11 + 1);
-            var6->unknown_0_ = var12;
+            var6->pFileName_0_ = var12;
             if (var12 != 0) {
                 strcpy(var12, var7);
             }
         }
-        var6->unknown_4_ = (unsigned short)var8;
-        var6->unknown_6_ = (unsigned char)var10;
+        var6->entryId_4_ = (unsigned short)var8;
+        var6->entryKind_6_ = (unsigned char)var10;
 
         struct Struct_ov015_0218b6e4_2** var13 = (struct Struct_ov015_0218b6e4_2**)&var2.unknown_4_;
         while (*var13 != 0) {
-            var13 = &(*var13)->unknown_8_;
+            var13 = &(*var13)->pNext_8_;
         }
         *var13 = var6;
 

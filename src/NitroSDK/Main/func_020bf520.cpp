@@ -12,10 +12,10 @@ struct Struct_020bf520 {
 struct Struct_020bf520_2 {
     SignedAllocatorHeader* unknown_0_;
     SignedAllocatorHeader* unknown_4_;
-    Struct_020bf520* unknown_8_;
+    Struct_020bf520* pPlayer_8_;
     int unknown_c_;
-    int unknown_10_;
-    void* unknown_14_[6];
+    int channelCount_10_;
+    void* pBuffers_14_[6];
     unsigned int unknown_2c_;
 };
 
@@ -45,12 +45,12 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
     if (var0->unknown_11c_ >= 2) {
         var1 = NULL;
         while ((var1 = (Struct_020bf520_2*)data_02110a40.ElementAfter((SignedAllocatorHeader*)var1)) != NULL) {
-            if (var1->unknown_8_ == var0)
+            if (var1->pPlayer_8_ == var0)
                 break;
         }
 
-        for (var3 = 0; var3 < var1->unknown_10_; var3++) {
-            VectorizedMemset(var1->unknown_14_[var3], 0, var1->unknown_2c_);
+        for (var3 = 0; var3 < var1->channelCount_10_; var3++) {
+            VectorizedMemset(var1->pBuffers_14_[var3], 0, var1->unknown_2c_);
         }
 
         data_02110a40.Remove((SignedAllocatorHeader*)var1);
@@ -60,11 +60,11 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
 
     var1 = (Struct_020bf520_2*)func_020bf418();
 
-    var1->unknown_8_ = var0;
+    var1->pPlayer_8_ = var0;
     var1->unknown_c_ = arg0;
-    var1->unknown_10_ = arg1;
+    var1->channelCount_10_ = arg1;
     for (var3 = 0; var3 < arg1; var3++) {
-        var1->unknown_14_[var3] = arg2[var3];
+        var1->pBuffers_14_[var3] = arg2[var3];
     }
     var1->unknown_2c_ = arg3;
 

@@ -3,8 +3,8 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov023_021dad8c {
-    unsigned int unknown_0_0_ : 7; unsigned int unknown_0_7_ : 4; unsigned int unknown_1_3_ : 18;
-    unsigned int unknown_3_5_ : 1; unsigned int unknown_3_6_ : 2;
+    unsigned int unknown_0_0_ : 7; unsigned int equipmentType_0_7_ : 4; unsigned int unknown_1_3_ : 18;
+    unsigned int isHeroOnly_3_5_ : 1; unsigned int requiredRevocations_3_6_ : 2;
     unsigned int unknown_4_0_ : 12; unsigned int unknown_5_4_ : 15;
     unsigned int unknown_7_3_ : 1; unsigned int unknown_7_4_ : 1; unsigned int unknown_7_5_ : 1;
     unsigned int unknown_7_6_ : 2;
@@ -21,8 +21,8 @@ struct Struct_ov005_02154da8 {
 struct Struct_020de5b0 { Struct_ov005_02154da8 unknown_0_; Struct_ov000_021700dc* pEntries_c_; void* unknown_10_; };
 struct Struct_ov023_021dad8c_3 {
     short unknown_0_; unsigned short unknown_2_0_ : 4; unsigned short unknown_2_4_ : 12;
-    unsigned int unknown_4_0_ : 7; unsigned int unknown_4_7_ : 4; unsigned int unknown_5_3_ : 12;
-    unsigned int unknown_6_7_ : 1; unsigned int unknown_7_0_ : 2;
+    unsigned int unknown_4_0_ : 7; unsigned int equipmentType_4_7_ : 4; unsigned int vocationMask_5_3_ : 12;
+    unsigned int isHeroOnly_6_7_ : 1; unsigned int requiredRevocations_7_0_ : 2;
     unsigned int unknown_7_2_ : 1; unsigned int unknown_7_3_ : 1; unsigned int unknown_7_4_ : 1;
     unsigned int unknown_7_5_ : 3;
 };
@@ -79,10 +79,10 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
             var13->unknown_0_ = var14->unknown_18_;
             var13->unknown_2_0_ = (unsigned short)var14->unknown_8_0_;
             var13->unknown_4_0_ = var17->unknown_0_0_;
-            var13->unknown_4_7_ = var17->unknown_0_7_;
-            var13->unknown_5_3_ = var17->unknown_4_0_;
-            var13->unknown_6_7_ = var17->unknown_3_5_;
-            var13->unknown_7_0_ = var17->unknown_3_6_;
+            var13->equipmentType_4_7_ = var17->equipmentType_0_7_;
+            var13->vocationMask_5_3_ = var17->unknown_4_0_;
+            var13->isHeroOnly_6_7_ = var17->isHeroOnly_3_5_;
+            var13->requiredRevocations_7_0_ = var17->requiredRevocations_3_6_;
             var13->unknown_7_2_ = var17->unknown_7_3_;
             var13->unknown_7_3_ = var17->unknown_7_4_;
             var13->unknown_7_4_ = var17->unknown_7_5_;

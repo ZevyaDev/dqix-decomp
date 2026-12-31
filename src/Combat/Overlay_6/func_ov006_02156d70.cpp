@@ -110,12 +110,12 @@ struct Struct_ov006_02156d70 {
 
 struct Struct_ov006_02156d70_2 {
     char unknown_0_[0x11];
-    unsigned char unknown_11_;
-    short unknown_12_;
+    unsigned char flags_11_;
+    short startDelay_12_;
     char unknown_14_[0x2c - 0x14];
-    Struct_ov006_02156d70 unknown_2c_;
+    Struct_ov006_02156d70 position_2c_;
     char unknown_38_[0x44 - 0x38];
-    Struct_ov006_02156d70 unknown_44_;
+    Struct_ov006_02156d70 scale_44_;
 };
 
 extern "C" void UpdateEffectLoader_020dbdc0(EffectLoader_020dbd9c* effectLoader);
@@ -131,8 +131,8 @@ extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
     if (arg0->unknown_12a0_.isPlaying_14_ == 0 && arg0->unknown_12bc_ != 0) {
         Struct_ov006_02156d70_2 var0;
         InitEffectParams_02078484((EffectParams_02078398_2*)&var0);
-        var0.unknown_11_ &= ~4;
-        var0.unknown_12_ = 0;
+        var0.flags_11_ &= ~4;
+        var0.startDelay_12_ = 0;
         if (arg0->unknown_12bc_ == 1 || arg0->unknown_12bc_ == 2) {
             strcpy(var0.unknown_0_, data_ov006_02160089);
             arg0->unknown_12bc_ = 2;
@@ -140,12 +140,12 @@ extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
             strcpy(var0.unknown_0_, data_ov006_02160092);
             arg0->unknown_12bc_ = 0;
         }
-        var0.unknown_44_.unknown_0_ = 0x10a;
-        var0.unknown_44_.unknown_4_ = 0x10a;
-        var0.unknown_44_.unknown_8_ = 0x10a;
-        var0.unknown_2c_.unknown_0_ = -0x41;
-        var0.unknown_2c_.unknown_4_ = -0xaac;
-        var0.unknown_2c_.unknown_8_ = 0x4526;
+        var0.scale_44_.unknown_0_ = 0x10a;
+        var0.scale_44_.unknown_4_ = 0x10a;
+        var0.scale_44_.unknown_8_ = 0x10a;
+        var0.position_2c_.unknown_0_ = -0x41;
+        var0.position_2c_.unknown_4_ = -0xaac;
+        var0.position_2c_.unknown_8_ = 0x4526;
         PlayLoadedEffect_020dbfa4((Struct_020dbfa4*)&arg0->unknown_12a0_, (int)&var0);
     }
 }

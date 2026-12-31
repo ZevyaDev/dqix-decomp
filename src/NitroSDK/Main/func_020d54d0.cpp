@@ -10,8 +10,8 @@ extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestS
 struct Struct_020d54d0 { unsigned short unknown_0_; };
 
 struct Struct_020d54d0_2 {
-    unsigned short unknown_0_;
-    Struct_020d54d0* unknown_4_;
+    unsigned short command_0_;
+    Struct_020d54d0* pConnectionTarget_4_;
     unsigned char unknown_8_[0x18];
     int unknown_20_;
     unsigned char unknown_24_[2];
@@ -34,8 +34,8 @@ extern "C" ARM int func_020d54d0(int arg0, Struct_020d54d0* arg1, const void* ar
     *(int*)((char*)var1 + 0x14c) = 0;
     SetWirelessCommandCallback_020d404c(0xc, arg0);
     struct Struct_020d54d0_2 var2;
-    var2.unknown_0_ = 0xc;
-    var2.unknown_4_ = arg1;
+    var2.command_0_ = 0xc;
+    var2.pConnectionTarget_4_ = arg1;
     if (arg2 != NULL) {
         VectorizedInvertedMemcpy(arg2, var2.unknown_8_, 0x18);
     } else {

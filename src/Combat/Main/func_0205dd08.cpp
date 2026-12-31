@@ -15,12 +15,12 @@ struct Struct_0205dd08 {
 
 struct Struct_0205dd08_2 {
     char unknown_0_[0xa8];
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short width_a8_;
+    short height_aa_;
+    short tileX_ac_;
+    short tileY_ae_;
     char unknown_b0_[0x15];
-    unsigned char unknown_c5_;
+    unsigned char flags_c5_;
 };
 
 // USA: func_0205dd08
@@ -36,13 +36,13 @@ extern "C" ARM int func_0205dd08(struct Struct_0205dd08* arg0) {
     var0 = (struct Struct_0205dd08_2*)GetCursorTextWindow_0205d8c4((struct TextWindowManager_0205d81c*)arg0);
     if (var0 == NULL) return 0;
     if (IsTextWindowReady_0204c7cc((unsigned char*)var0) == 0) return 0;
-    if ((var0->unknown_c5_ & 8) == 0) return 0;
+    if ((var0->flags_c5_ & 8) == 0) return 0;
 
     g_touchInput.GetTouchPoint(&var1, &var2);
 
-    var3 = var0->unknown_ac_ * 8;
-    var5 = var3 + (short)(var0->unknown_a8_ * 8);
-    var4 = (short)(var0->unknown_ae_ * 8) + (short)(var0->unknown_aa_ * 8);
+    var3 = var0->tileX_ac_ * 8;
+    var5 = var3 + (short)(var0->width_a8_ * 8);
+    var4 = (short)(var0->tileY_ae_ * 8) + (short)(var0->height_aa_ * 8);
     var7 = (short)var1;
     var6 = (short)var2;
 

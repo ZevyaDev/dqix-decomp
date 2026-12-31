@@ -10,7 +10,7 @@ struct Struct_ov031_0221de00_2 {
 struct Struct_ov031_0221de00 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short length_2_;
     unsigned int unknown_4_;
 };
 struct Struct_ov031_0224e6e0_9 {
@@ -45,7 +45,7 @@ extern "C" THUMB int func_ov031_0221de00(int arg0, const void* arg1, int arg2) {
     Memset_ov031_0221e52c(var3, 0, 1500);
     var1.unknown_0_ = 2;
     var1.unknown_1_ = 0;
-    var1.unknown_2_ = SwapBytes16_ov031_0221e5f8(4);
+    var1.length_2_ = SwapBytes16_ov031_0221e5f8(4);
     var1.unknown_4_ = gAOSSSession_ov031_0224e6e0.unknown_2c_;
     var1.unknown_4_ = SwapBytes32_ov031_0221e5d0(var1.unknown_4_);
     var2.unknown_4_ = 8;

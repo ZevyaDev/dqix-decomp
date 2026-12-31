@@ -20,11 +20,11 @@ extern "C" int func_ov017_021d3d40(void* arg0, int arg1, int arg2, unsigned char
 
 struct Struct_020dbcc4 {
     unsigned char unknown_0_[1];
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
-    unsigned char unknown_8_;
+    unsigned char joiningPlayerIndex_8_;
     unsigned char unknown_9_[3];
-    int unknown_c_;
+    int sentByteCount_c_;
     int unknown_10_;
 };
 
@@ -39,18 +39,18 @@ extern "C" ARM void func_020dbcc4(struct Struct_020dbcc4* arg0, void* arg1) {
 
     var0 = 0;
     for (var1 = 0; var1 < 4; var1++) {
-        int var3 = arg0->unknown_c_;
+        int var3 = arg0->sentByteCount_c_;
         if (var3 + 0xd > 0x1b30) {
             var0 = 1;
-            func_ov017_021d3d40(var2 + var3, (0x1b30 - var3) & 0xff, 1, arg0->unknown_8_, var3);
+            func_ov017_021d3d40(var2 + var3, (0x1b30 - var3) & 0xff, 1, arg0->joiningPlayerIndex_8_, var3);
             break;
         } else {
-            func_ov017_021d3d40(var2 + var3, 0xd, 0, arg0->unknown_8_, var3);
-            arg0->unknown_c_ = arg0->unknown_c_ + 0xd;
+            func_ov017_021d3d40(var2 + var3, 0xd, 0, arg0->joiningPlayerIndex_8_, var3);
+            arg0->sentByteCount_c_ = arg0->sentByteCount_c_ + 0xd;
         }
     }
 
     if (var0 != 0) {
-        arg0->unknown_1_ = 1;
+        arg0->isFinished_1_ = 1;
     }
 }

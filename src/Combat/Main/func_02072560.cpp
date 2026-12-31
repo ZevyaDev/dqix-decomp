@@ -5,10 +5,10 @@ struct Struct_02072560_2 {
 };
 
 struct Struct_02072398 {
-    short unknown_0_;
-    short unknown_2_;
+    short shopId_0_;
+    short stringFileNumber_2_;
     struct Struct_02072560_2 unknown_4_;
-    unsigned short unknown_28_;
+    unsigned short pricePercent_28_;
     unsigned char unknown_2a_;
     unsigned char unknown_2b_;
 };
@@ -26,10 +26,10 @@ extern "C" ARM void func_02072560(struct Struct_02072560* arg0, struct Struct_02
         return;
     }
     var0 = &arg0->unknown_0_[arg0->unknown_6_];
-    var0->unknown_0_ = arg1->unknown_0_;
-    var0->unknown_2_ = arg1->unknown_2_;
+    var0->shopId_0_ = arg1->shopId_0_;
+    var0->stringFileNumber_2_ = arg1->stringFileNumber_2_;
     var0->unknown_4_ = arg1->unknown_4_;
-    var0->unknown_28_ = arg1->unknown_28_;
+    var0->pricePercent_28_ = arg1->pricePercent_28_;
     var0->unknown_2a_ = arg1->unknown_2a_;
     var0->unknown_2b_ = arg1->unknown_2b_;
     arg0->unknown_6_++;

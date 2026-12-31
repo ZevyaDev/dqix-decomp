@@ -26,9 +26,9 @@ struct Struct_ov025_021ea604_3 {
     short unknown_5d2_[9];
     int unknown_5e4_;
     char unknown_5e8_[0x738-0x5e8];
-    unsigned char unknown_738_;
+    unsigned char messageCount_738_;
     char unknown_739_[0xf];
-    unsigned short unknown_748_;
+    unsigned short remainingWaitTime_748_;
 };
 struct Struct_ov023_021f2a48 { char statusFlags_0_[0x28]; short unknown_28_; };
 extern "C" void* GetBattleScene_ov000_02160130();
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov025_021ea604(Struct_ov025_021ea604_3* arg0, int arg1,
         }
         if (var1->unknown_0_ == 0x399) var12 = var2->unknown_c_;
         int var14 = 0;
-        if (!arg0->unknown_738_ && arg0->unknown_748_ < 500 && !arg0->unknown_5cc_) var14 = 1;
+        if (!arg0->messageCount_738_ && arg0->remainingWaitTime_748_ < 500 && !arg0->unknown_5cc_) var14 = 1;
         int var15 = 1;
         if (inline_ov025_021dfce0_2(var12) && var1->unknown_c_0_ && !HasActionResultFlag_ov000_0215fd90(arg3, 1)) var15 = 0;
         else if (!inline_ov025_021dfce0_2(var12) && var1->unknown_c_3_ && !HasActionResultFlag_ov000_0215fd90(arg3, 1)) var15 = 0;

@@ -137,10 +137,10 @@ struct ItemTable_0201099c_10 {
 
 struct Struct_0201099c_11 {
     char unknown_0_[0x30];
-    unsigned short unknown_30_;
-    unsigned short unknown_32_;
-    unsigned short unknown_34_;
-    unsigned short unknown_36_;
+    unsigned short maxHP_30_;
+    unsigned short maxMP_32_;
+    unsigned short attack_34_;
+    unsigned short defense_36_;
 };
 
 struct Struct_0201099c_13 {
@@ -236,13 +236,13 @@ static inline const Struct_020e6d74* inline_0201099c_2(int arg0) {
 #endif
 }
 
-static inline unsigned short inline_0201099c_3(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_30_; }
+static inline unsigned short inline_0201099c_3(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->maxHP_30_; }
 
-static inline unsigned short inline_0201099c_4(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_32_; }
+static inline unsigned short inline_0201099c_4(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->maxMP_32_; }
 
-static inline unsigned short inline_0201099c_5(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_34_; }
+static inline unsigned short inline_0201099c_5(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->attack_34_; }
 
-static inline unsigned short inline_0201099c_6(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_36_; }
+static inline unsigned short inline_0201099c_6(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->defense_36_; }
 
 // USA: CreateStartingPattyMembers_0201099c
 extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameState) {

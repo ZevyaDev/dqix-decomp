@@ -46,12 +46,12 @@ struct Struct_02024000 {
 
 struct Struct_02024000_2 {
     unsigned char unknown_0_[0x38];
-    fix32_t unknown_38_;
+    fix32_t mapScale_38_;
     unsigned char unknown_3c_[8];
-    int unknown_44_;
-    int unknown_48_;
+    int centerMapX_44_;
+    int centerMapY_48_;
     unsigned char unknown_4c_[0x9ba + Enum_02024000_0_2 - 0x4c];
-    unsigned char unknown_9ba_;
+    unsigned char isTreasureMarkerShown_9ba_;
 };
 
 static inline fix32_t inline_02024000(fix32_t arg0, fix32_t arg1) {
@@ -102,14 +102,14 @@ extern "C" ARM void func_02024000(void *arg0) {
         }
     }
     if (var11) {
-        int var17 = inline_02024000(var6->unknown_2c_, var0->unknown_38_) - (var0->unknown_48_ << 12) + 0x5c000;
-        int var18 = inline_02024000(var6->unknown_24_, var0->unknown_38_) - (var0->unknown_44_ << 12) + 0x7c000;
+        int var17 = inline_02024000(var6->unknown_2c_, var0->mapScale_38_) - (var0->centerMapY_48_ << 12) + 0x5c000;
+        int var18 = inline_02024000(var6->unknown_24_, var0->mapScale_38_) - (var0->centerMapX_44_ << 12) + 0x7c000;
         DrawMetatileAt_0202756c(arg0, var18, var17, 24, 0x40, 1, 0xff, 0xff, 0x1000, 0x1000);
     }
-    if (!var12 && !var0->unknown_9ba_) {
+    if (!var12 && !var0->isTreasureMarkerShown_9ba_) {
         return;
     }
-    int var19 = inline_02024000(var13->unknown_2c_, var0->unknown_38_) - (var0->unknown_48_ << 12) + 0x5c000;
-    int var20 = inline_02024000(var13->unknown_24_, var0->unknown_38_) - (var0->unknown_44_ << 12) + 0x7c000;
+    int var19 = inline_02024000(var13->unknown_2c_, var0->mapScale_38_) - (var0->centerMapY_48_ << 12) + 0x5c000;
+    int var20 = inline_02024000(var13->unknown_24_, var0->mapScale_38_) - (var0->centerMapX_44_ << 12) + 0x7c000;
     DrawMetatileAt_0202756c(arg0, var20, var19, 25, 0x41, 1, 0xff, 0xff, 0x1000, 0x1000);
 }

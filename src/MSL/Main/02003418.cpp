@@ -2,14 +2,14 @@
 #include "std_library_functions.h"
 
 struct Struct_02003418 {
-    unsigned char unknown_0_;
+    unsigned char paddingKind_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char conversionLetter_5_;
     unsigned char unknown_6_[2];
-    int unknown_8_;
+    int minimumWidth_8_;
     int unknown_c_;
 };
 typedef char* Type_02003418;
@@ -52,7 +52,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
         var10 += var12;
         if (var12 && !arg0(arg1, arg2, var12)) return -1;
         arg2 = func_02001bdc(var5, &arg3, &var2);
-        switch (var2.unknown_5_) {
+        switch (var2.conversionLetter_5_) {
         case 'd': case 'i':
             if (var2.unknown_4_ == 3) var8 = FORMAT_ARGUMENT02003418(arg3, long);
             else if (var2.unknown_4_ == 4) var4 = FORMAT_ARGUMENT02003418(arg3, long long);
@@ -168,25 +168,25 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             }
         }
         var7 = var9;
-        if (var2.unknown_0_) {
-            var0[0] = var2.unknown_0_ == 2 ? '0' : ' ';
+        if (var2.paddingKind_0_) {
+            var0[0] = var2.paddingKind_0_ == 2 ? '0' : ' ';
             if ((*var6 == '+' || *var6 == '-' || *var6 == ' ') && var0[0] == '0') {
                 if (!arg0(arg1, var6, 1)) return -1;
                 var6++;
                 var9--;
             }
-            if (var7 < var2.unknown_8_) do {
+            if (var7 < var2.minimumWidth_8_) do {
                 if (!arg0(arg1, var0, 1)) return -1;
                 var7++;
-            } while (var7 < var2.unknown_8_);
+            } while (var7 < var2.minimumWidth_8_);
         }
         if (var9 && !arg0(arg1, var6, var9)) return -1;
-        if (var2.unknown_0_ == 0 && var7 < var2.unknown_8_) {
+        if (var2.paddingKind_0_ == 0 && var7 < var2.minimumWidth_8_) {
             do {
                 var1 = ' ';
                 if (!arg0(arg1, &var1, 1)) return -1;
                 var7++;
-            } while (var7 < var2.unknown_8_);
+            } while (var7 < var2.minimumWidth_8_);
         }
         var10 += var7;
     next:;
