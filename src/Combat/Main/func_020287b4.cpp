@@ -30,7 +30,7 @@ struct ActiveZone_020287b4_3 {
     unsigned short unknown_e_;
     int monsterAllocator_10_;
 #if !defined(jpn)
-    int unknown_14_;
+    int pStringAllocator_14_;
 #endif
     unsigned char nodeGraph_18_[0x2c];
     unsigned short monsterIds_44_;
@@ -57,7 +57,7 @@ extern "C" ARM void ResetActiveZones_020287b4(struct ActiveZone_020287b4_3* zone
         zones[i].zoneId_0_ = 0;
         activeZone->monsterAllocator_10_ = 0;
 #if !defined(jpn)
-        activeZone->unknown_14_ = 0;
+        activeZone->pStringAllocator_14_ = 0;
 #endif
         activeZone->unknown_8_ = 0;
         activeZone->unknown_6_ = 0;

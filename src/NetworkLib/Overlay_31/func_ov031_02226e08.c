@@ -31,12 +31,12 @@ typedef union {
 typedef struct {
     unsigned short unknown_0_;
     Struct_ov031_02226e08 unknown_2_;
-    short unknown_106_;
-    short unknown_108_;
-    short unknown_10a_;
-    short unknown_10c_;
-    short unknown_10e_;
-    unsigned char unknown_110_[6];
+    short connectAttemptLimit_106_;
+    short connectRetryDelay_108_;
+    short messageAttemptLimit_10a_;
+    short messageRetryDelay_10c_;
+    short replyTimeout_10e_;
+    unsigned char macAddress_110_[6];
 } Struct_ov031_02226e08_2;
 
 typedef struct {
@@ -59,12 +59,12 @@ ARM void func_ov031_02226e08(void) {
 
     data_ov031_02250c04.unknown_4_->unknown_0_ = 3;
     data_ov031_02250c04.unknown_4_->unknown_2_ = var0;
-    data_ov031_02250c04.unknown_4_->unknown_106_ = 1;
-    data_ov031_02250c04.unknown_4_->unknown_108_ = -1;
-    data_ov031_02250c04.unknown_4_->unknown_10a_ = 1;
-    data_ov031_02250c04.unknown_4_->unknown_10c_ = -1;
-    data_ov031_02250c04.unknown_4_->unknown_10e_ = -1;
-    GetMACAddress_020c99ac(data_ov031_02250c04.unknown_4_->unknown_110_);
+    data_ov031_02250c04.unknown_4_->connectAttemptLimit_106_ = 1;
+    data_ov031_02250c04.unknown_4_->connectRetryDelay_108_ = -1;
+    data_ov031_02250c04.unknown_4_->messageAttemptLimit_10a_ = 1;
+    data_ov031_02250c04.unknown_4_->messageRetryDelay_10c_ = -1;
+    data_ov031_02250c04.unknown_4_->replyTimeout_10e_ = -1;
+    GetMACAddress_020c99ac(data_ov031_02250c04.unknown_4_->macAddress_110_);
 
     if (func_ov031_0221e7d0(func_ov031_02226fc8, func_ov031_02226fd8) != 0) {
         func_020c9be0();

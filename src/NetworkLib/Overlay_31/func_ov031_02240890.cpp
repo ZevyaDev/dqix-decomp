@@ -16,7 +16,7 @@ extern const unsigned char gMultipartBoundary_ov031_022494c0[];
 
 struct Struct_ov031_02240890 {
     char unknown_0_[0x800];
-    char* unknown_800_;
+    char* pHostName_800_;
     char unknown_804_[0x2c];
 };
 
@@ -206,13 +206,13 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
             goto fail;
         }
         func_ov031_022415b4(var8->unknown_20_, sizeof(Struct_ov031_02240890));
-        var8->unknown_20_->unknown_800_ = (char*)data_ov031_02290fc4(var14 + 1, 4);
-        if (var8->unknown_20_->unknown_800_ == 0) {
+        var8->unknown_20_->pHostName_800_ = (char*)data_ov031_02290fc4(var14 + 1, 4);
+        if (var8->unknown_20_->pHostName_800_ == 0) {
             data_ov031_02290fc0 = 1;
             goto fail;
         }
-        Memcpy_ov031_022415c8(var8->unknown_20_->unknown_800_, var8->unknown_24_ + var0, var14);
-        var8->unknown_20_->unknown_800_[var14] = 0;
+        Memcpy_ov031_022415c8(var8->unknown_20_->pHostName_800_, var8->unknown_24_ + var0, var14);
+        var8->unknown_20_->pHostName_800_[var14] = 0;
     }
 
     Memcpy_ov031_022415c8(var8->unknown_44_, gMultipartBoundary_ov031_022494c0, sizeof(var8->unknown_44_));
@@ -224,8 +224,8 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
 fail:
     if (var8 != 0) {
         if (var8->unknown_20_ != 0) {
-            if (var8->unknown_20_->unknown_800_ != 0) {
-                data_ov031_02290fc8(var8->unknown_20_->unknown_800_);
+            if (var8->unknown_20_->pHostName_800_ != 0) {
+                data_ov031_02290fc8(var8->unknown_20_->pHostName_800_);
             }
             data_ov031_02290fc8(var8->unknown_20_);
         }

@@ -17,7 +17,7 @@ struct Struct_0203348c_2 {
 };
 
 struct Struct_020332ac : Object3D {
-    short unknown_ac_, unknown_ae_, unknown_b0_;
+    short fallSpeed_ac_, targetFacing_ae_, unknown_b0_;
     short moveSpeed_b2_, maxMoveSpeed_b4_, moveAcceleration_b6_;
     char unknown_b8_[6];
     unsigned char motion_be_, previousMotion_bf_;
@@ -77,7 +77,7 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
     if (0.0f < _fflt(var4)) {
         int var7 = arg0->rotation_.y;
         int var8 = arg0->maxMoveSpeed_b4_;
-        int var9 = fix32SignedAngleDistance(var7, arg0->unknown_ae_);
+        int var9 = fix32SignedAngleDistance(var7, arg0->targetFacing_ae_);
         int var10 = fix32abs(var9);
         int var11 = FIX32_MULTIPLY(var8, 0x1000 - fix32_Divide(var10, 0x3244));
         if (var11 < var4) {
@@ -86,7 +86,7 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
         var4 = var4 * var2;
         int var12 = var7;
         if (arg0->unknown_0_ & 0x100) {
-            var12 = arg0->unknown_ae_;
+            var12 = arg0->targetFacing_ae_;
         }
         Vector3fix var13;
         var13.x = fix32sin(var12);
@@ -98,7 +98,7 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
         arg0->position_ = var14;
     }
     Vector3fix var15 = arg0->position_;
-    var15.y = var15.y - arg0->unknown_ac_;
+    var15.y = var15.y - arg0->fallSpeed_ac_;
     if (var15.y < -0x32000) {
         var15.y = 0x32000;
     }

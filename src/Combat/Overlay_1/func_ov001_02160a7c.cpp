@@ -9,7 +9,7 @@ struct Struct_ov001_02160a7c {
 #else
     char unknown1_0_[0xcc];
 #endif
- unsigned char unknown_cc_, unknown_cd_, unknown_ce_, unknown_cf_; };
+ unsigned char unknown_cc_, objectIndex_cd_, gender_ce_, unknown_cf_; };
 
 // USA: func_ov001_02160a7c
 extern "C" ARM int func_ov001_02160a7c(char* arg0, int arg1) {
@@ -21,14 +21,14 @@ extern "C" ARM int func_ov001_02160a7c(char* arg0, int arg1) {
     int var0;
     void* var1 = GetGameResources();
     struct Struct_ov001_02160a7c* var2 = *(struct Struct_ov001_02160a7c**)((char*)var1 + Enum_ov001_02160a7c_14132);
-    SetScriptRefInt_ov017_021d6134(arg0, var2->unknown_cd_);
+    SetScriptRefInt_ov017_021d6134(arg0, var2->objectIndex_cd_);
     arg0 += 8;
     if (arg1 >= 2) {
         SetScriptRefInt_ov017_021d6134(arg0, var2->unknown_cf_);
         arg0 += 8;
     }
     if (arg1 >= 3) {
-        SetScriptRefInt_ov017_021d6134(arg0, var2->unknown_ce_);
+        SetScriptRefInt_ov017_021d6134(arg0, var2->gender_ce_);
         arg0 += 8;
     }
     if (arg1 >= 4) {

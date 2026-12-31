@@ -62,7 +62,7 @@ extern char data_020f0992[];
 struct Struct_020e7ec4
 {
     char* pTagName_0_;
-    int (*unknown_4_)(char* input, int* pX, int fontIndex, int margin);
+    int (*pHandler_4_)(char* input, int* pX, int fontIndex, int margin);
 };
 
 extern const Struct_020e7ec4 data_020e7ec4[];
@@ -187,12 +187,12 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
             {
                 char* var18 = arg2 + 1;
                 for (const Struct_020e7ec4* var19 = data_020e7ec4;
-                    var19->pTagName_0_ != NULL && var19->unknown_4_ != NULL; var19++)
+                    var19->pTagName_0_ != NULL && var19->pHandler_4_ != NULL; var19++)
                 {
                     if (!StringStartsWithIgnoreCase_020d85dc(var18, var19->pTagName_0_))
                         continue;
 
-                    int var20 = var19->unknown_4_(var18 + func_020d2ff0(var19->pTagName_0_), &var0, arg7, arg5);
+                    int var20 = var19->pHandler_4_(var18 + func_020d2ff0(var19->pTagName_0_), &var0, arg7, arg5);
                     if (var20 != 1)
                     {
                         if (var20 == 2)

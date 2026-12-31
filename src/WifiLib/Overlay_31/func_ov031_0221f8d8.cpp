@@ -15,7 +15,7 @@ struct Struct_ov031_0224f670_7 {
     unsigned char* pCipherSettings_28_;
     int unknown_2c_;
     char unknown_30_[0xc];
-    void* unknown_3c_;
+    void* pAccessPointConnection_3c_;
     char unknown_40_[0xc];
     void* pAccessPoint_4c_;
 };
@@ -34,7 +34,7 @@ extern "C" THUMB int func_ov031_0221f8d8(int arg0, unsigned char* arg1, unsigned
     gSimpleStartState_ov031_0224f670.pCipherSettings_28_ = arg1;
     gSimpleStartState_ov031_0224f670.pStartSettings_8_ = var1;
     var2 &= ~0x1f;
-    gSimpleStartState_ov031_0224f670.unknown_3c_ = (void*)var2;
+    gSimpleStartState_ov031_0224f670.pAccessPointConnection_3c_ = (void*)var2;
     var2 = (var2 + 0x231f) & ~0x1f;
     gSimpleStartState_ov031_0224f670.pAccessPoint_4c_ = (void*)var2;
     var2 = (var2 + 0xdf) & ~0x1f;
@@ -44,7 +44,7 @@ extern "C" THUMB int func_ov031_0221f8d8(int arg0, unsigned char* arg1, unsigned
     gSimpleStartState_ov031_0224f670.pStartSettings_8_->dmaChannel_0_ = 3;
     gSimpleStartWirelessCallback_ov031_0224f6f0 = arg0;
     if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 0) {
-        if (InitAccessPointConnection_ov031_0220c970(gSimpleStartState_ov031_0224f670.unknown_3c_, 0x2300) != 0) {
+        if (InitAccessPointConnection_ov031_0220c970(gSimpleStartState_ov031_0224f670.pAccessPointConnection_3c_, 0x2300) != 0) {
             SetIRQInterruptState(var0);
             return 0;
         }

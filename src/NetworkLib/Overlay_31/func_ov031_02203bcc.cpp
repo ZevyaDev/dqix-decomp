@@ -9,9 +9,9 @@ struct Struct_ov031_0224c980_11 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_;
 	char unknown_2_[0x18 - 2];
-	void (*unknown_18_)(void);
+	void (*pNoDHCPFunction_18_)(void);
 	char unknown_1c_[0x48 - 0x1c];
-	int (*unknown_48_)(void);
+	int (*pIsAccessPointConnectedFunction_48_)(void);
 	char unknown_4c_[0x50 - 0x4c];
 	int localIPAddress_50_;
 };
@@ -20,7 +20,7 @@ extern Struct_ov031_0224c980_11 gIPStack_ov031_0224c980;
 
 // USA: func_ov031_02203bcc
 extern "C" ARM int func_ov031_02203bcc(void) {
-	gIPStack_ov031_0224c980.unknown_18_();
+	gIPStack_ov031_0224c980.pNoDHCPFunction_18_();
 	int var0 = gIPStack_ov031_0224c980.localIPAddress_50_;
 	if (var0 == 0) {
 		return var0;
@@ -37,7 +37,7 @@ retry:
 	SleepCurrentContext(0x64);
 checkExit:
 	{
-		int var2 = gIPStack_ov031_0224c980.unknown_48_();
+		int var2 = gIPStack_ov031_0224c980.pIsAccessPointConnectedFunction_48_();
 		if (var2 == 0) {
 			return var2;
 		}

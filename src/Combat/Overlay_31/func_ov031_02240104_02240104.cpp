@@ -4,7 +4,7 @@ typedef void* (*Type_ov031_02240104)(int size, int align);
 extern Type_ov031_02240104 data_ov031_02290fc4;
 
 struct Struct_ov031_02240104 {
-	struct Struct_ov031_02240104* unknown_0_;
+	struct Struct_ov031_02240104* pPrevious_0_;
 	struct Struct_ov031_02240104* unknown_4_;
 	int requestId_8_;
 	int unknown_c_;
@@ -20,14 +20,14 @@ extern "C" ARM int func_ov031_02240104(int arg0) {
 
 	if (var1 != NULL) {
 		if (data_ov031_02290fdc == NULL) {
-			var1->unknown_0_ = var1;
+			var1->pPrevious_0_ = var1;
 			var1->unknown_4_ = var1;
 			*(struct Struct_ov031_02240104* volatile*)&data_ov031_02290fdc = var1;
 		} else {
-			var1->unknown_0_ = data_ov031_02290fdc->unknown_0_;
+			var1->pPrevious_0_ = data_ov031_02290fdc->pPrevious_0_;
 			var1->unknown_4_ = data_ov031_02290fdc;
-			data_ov031_02290fdc->unknown_0_->unknown_4_ = var1;
-			data_ov031_02290fdc->unknown_0_ = var1;
+			data_ov031_02290fdc->pPrevious_0_->unknown_4_ = var1;
+			data_ov031_02290fdc->pPrevious_0_ = var1;
 		}
 
 		int var2 = *(volatile int*)&gNextHTTPRequestId_ov031_02290fd8;

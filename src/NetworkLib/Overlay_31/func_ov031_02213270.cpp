@@ -12,7 +12,7 @@ extern Struct_ov031_0224e5c4_5 gWifiConnectionBuffers_ov031_0224e5c4;
 
 struct Struct_ov031_02213270 {
 	unsigned int unknown_0_;
-	int (*unknown_4_)(unsigned int, int, int);
+	int (*pFree_4_)(unsigned int, int, int);
 	unsigned char unknown_8_;
 };
 
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_02213270(unsigned int arg0, int arg1, int arg2) {
 	if (var0 == NULL) return;
 	if (!(var0->unknown_8_ & arg0)) return;
 	var0->unknown_8_ &= ~arg0;
-	var0->unknown_4_(arg0, arg1, arg2);
+	var0->pFree_4_(arg0, arg1, arg2);
 	if (arg0 == 1) {
 		gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_ = NULL;
 	}

@@ -13,7 +13,7 @@ struct Struct_ov031_02202e44 {
     unsigned short destinationIPAddressHigh_10_;
     unsigned short destinationIPAddressLow_12_;
 };
-struct Struct_ov031_0224c980_4 { char unknown_0_[0x40]; void (*unknown_40_)(void*); char unknown_44_[0xc]; unsigned int localIPAddress_50_; };
+struct Struct_ov031_0224c980_4 { char unknown_0_[0x40]; void (*pIPStackFreeFunction_40_)(void*); char unknown_44_[0xc]; unsigned int localIPAddress_50_; };
 extern Struct_ov031_0224c980_4 gIPStack_ov031_0224c980;
 extern "C" int func_ov031_022007a4(unsigned int);
 extern "C" unsigned int CalculateChecksum_ov031_02200684(void*, unsigned int);
@@ -47,5 +47,5 @@ extern "C" ARM void func_ov031_02202e44(Struct_ov031_02202e44* arg0, unsigned in
         if (arg0->unknown_9_ == 1) ProcessEchoMessage_ov031_02201bb4(arg0, var3, var4);
         else if (arg0->unknown_9_ == 6) ProcessTCPSegment_ov031_0220284c(arg0, var3, var4);
     }
-    if (var2) gIPStack_ov031_0224c980.unknown_40_((char*)arg0 - 14);
+    if (var2) gIPStack_ov031_0224c980.pIPStackFreeFunction_40_((char*)arg0 - 14);
 }

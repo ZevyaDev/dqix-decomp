@@ -31,7 +31,7 @@ struct Struct_ov017_021bb27c_2 {
 #endif
     unsigned int memberFlags_18c_;
 };
-struct Struct_ov017_021bb27c_3 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4], unknown_f7c_; };
+struct Struct_ov017_021bb27c_3 { char unknown_0_[0xf78]; unsigned char memberObjectIndices_f78_[4], memberCount_f7c_; };
 struct Struct_ov017_021bb27c_4 {
 #if defined(jpn)
     char unknown_0_[0x2816];
@@ -135,8 +135,8 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     }
     if (IsLocalWirelessOn_0202b7d8(wireless)) {
         Struct_ov017_021bb27c_3* party = (Struct_ov017_021bb27c_3*)GetParty_02010828(gameState);
-        for (int i = 0; i < party->unknown_f7c_; i++) {
-            Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[i]);
+        for (int i = 0; i < party->memberCount_f7c_; i++) {
+            Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->memberObjectIndices_f78_[i]);
             if (partyMemberBase) { SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 0); func_02053f04(partyMemberBase); }
         }
         if (eventTask->isSentToGuests_12_) {

@@ -31,7 +31,7 @@ struct Struct_ov031_02238de4_4 {
 
 struct Struct_ov031_02238de4_5 {
 	struct Struct_ov031_02238de4_4 unknown_0_;
-	struct Struct_ov031_02238de4_3 unknown_e_[15];
+	struct Struct_ov031_02238de4_3 childRecords_e_[15];
 	unsigned char unknown_1d0_[0x1b140 - 0x1d0];
 	void* pWirelessBuffer_1b140_;
 	void* unknown_1b144_;
@@ -62,7 +62,7 @@ extern "C" void func_020c9be0(void);
 
 extern struct Struct_ov031_02238de4_5* gDownloadPlayState_ov031_02290d14;
 #define sMbpState (gDownloadPlayState_ov031_02290d14->unknown_0_)
-#define sChildInfo (gDownloadPlayState_ov031_02290d14->unknown_e_)
+#define sChildInfo (gDownloadPlayState_ov031_02290d14->childRecords_e_)
 
 // USA: func_ov031_02238de4
 extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, void* arg2) {

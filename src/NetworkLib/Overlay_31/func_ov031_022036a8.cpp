@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_0224c980_9 { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov031_0224c980_9 { unsigned short unknown_0_; unsigned short segmentSizeLimit_2_; };
 struct Struct_ov031_022036a8 {
 	unsigned char unknown_0_[0x8];
 	unsigned char unknown_8_;
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_022036a8(unsigned char* arg0, unsigned int arg1, S
 		unsigned int var4;
 		var0 = arg2->segmentSizeLimit_2e_;
 		if (var0 >= var1) var0 = var1;
-		if (gIPStack_ov031_0224c980.unknown_2_ < var0) var0 = gIPStack_ov031_0224c980.unknown_2_;
+		if (gIPStack_ov031_0224c980.segmentSizeLimit_2_ < var0) var0 = gIPStack_ov031_0224c980.segmentSizeLimit_2_;
 		if (arg3 == 0) var0 &= ~1;
 		if (arg1 < var0) var0 = arg1;
 		var4 = arg2->unknown_34_;
