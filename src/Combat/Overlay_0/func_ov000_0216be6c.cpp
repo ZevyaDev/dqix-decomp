@@ -16,28 +16,28 @@ struct Struct_0201d530 { int unknown_0_; union { int unknown_0_; float unknown1_
 struct Vector3i;
 
 struct Struct_ov000_0216be6c {
-    int unknown_0_;
-    int unknown_4_;
-    unsigned char unknown_8_;
-    int unknown_c_[3];
-    int unknown_18_[3];
-    unsigned char unknown_24_;
+    int opcode_0_;
+    int pNext_4_;
+    unsigned char componentMask_8_;
+    int orbit_c_[3];
+    int speedProfile_18_[3];
+    unsigned char mode_24_;
 };
 
 // USA: func_ov000_0216be6c
 extern "C" ARM int func_ov000_0216be6c(struct Struct_0201c1c8* arg0, int arg1) {
     struct Struct_ov000_0216be6c* var0 = (struct Struct_ov000_0216be6c*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216be6c));
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = 0;
-    var0->unknown_0_ = 0x56;
-    var0->unknown_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
-    struct Struct_0201d530* var1 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToVec3fix((Vector3i*)var0->unknown_c_);
-    var0->unknown_18_[0] = (int)(4096.0f * ((Script::Parameter*)(var1 + 0))->ToFloat());
-    var0->unknown_18_[1] = (int)(4096.0f * ((Script::Parameter*)(var1 + 1))->ToFloat());
-    var0->unknown_18_[2] = (int)(4096.0f * ((Script::Parameter*)(var1 + 2))->ToFloat());
-    var0->unknown_24_ = 0;
+    var0->opcode_0_ = 0;
+    var0->pNext_4_ = 0;
+    var0->opcode_0_ = 0x56;
+    var0->componentMask_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
+    struct Struct_0201d530* var1 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToVec3fix((Vector3i*)var0->orbit_c_);
+    var0->speedProfile_18_[0] = (int)(4096.0f * ((Script::Parameter*)(var1 + 0))->ToFloat());
+    var0->speedProfile_18_[1] = (int)(4096.0f * ((Script::Parameter*)(var1 + 1))->ToFloat());
+    var0->speedProfile_18_[2] = (int)(4096.0f * ((Script::Parameter*)(var1 + 2))->ToFloat());
+    var0->mode_24_ = 0;
     if (arg1 >= 8) {
-        var0->unknown_24_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(var1 + 3)))->ToInt();
+        var0->mode_24_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(var1 + 3)))->ToInt();
     }
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;

@@ -15,7 +15,7 @@ enum { Enum_ov017_021ca3c4_1816 = 0x718 };
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
@@ -53,12 +53,12 @@ struct Struct_ov017_021ca3c4_6 {
 };
 
 struct Struct_ov017_021ca3c4 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short combatantIndex_2_;
+    unsigned short currHP_4_;
+    unsigned short currMP_6_;
+    unsigned int statusFlags_8_;
+    unsigned int timedEffectFlags_c_;
 };
 
 struct Struct_ov017_021ca3c4_2 {
@@ -84,12 +84,12 @@ extern "C" ARM void func_ov017_021ca3c4(Struct_ov017_021ca3c4_6* arg0) {
             Struct_ov017_021ca3c4* var10 = &var6.unknown_4_;
 
             var6.unknown_0_ = 0x5c;
-            var10->unknown_0_ = var2->unknown_8_;
-            var10->unknown_2_ = var5->unknown_2_[var7] + 0xc0;
-            var10->unknown_4_ = var9->unknown_0_;
-            var10->unknown_6_ = var9->unknown_2_;
-            var10->unknown_8_ = var9->unknown_14_;
-            var10->unknown_c_ = var9->unknown_18_;
+            var10->fieldMonsterId_0_ = var2->unknown_8_;
+            var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
+            var10->currHP_4_ = var9->unknown_0_;
+            var10->currMP_6_ = var9->unknown_2_;
+            var10->statusFlags_8_ = var9->unknown_14_;
+            var10->timedEffectFlags_c_ = var9->unknown_18_;
             QueueOutgoingPacket_0205e330(var3, &var6, 0);
         }
     }

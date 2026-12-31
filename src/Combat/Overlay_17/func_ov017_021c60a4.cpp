@@ -21,14 +21,14 @@ struct Struct_0207dcf0 {
 };
 
 struct Struct_ov017_021c60a4 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short battleId_4_;
+    unsigned short battleZoneId_6_;
     unsigned char unknown_8_[4];
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
-    short unknown_e_;
+    unsigned char ownerObjectIndex_c_;
+    unsigned char surpriseSide_d_;
+    short scriptedBattleId_e_;
     unsigned char unknown_10_[2];
 };
 
@@ -37,20 +37,20 @@ extern "C" ARM void func_ov017_021c60a4(struct Struct_0207dcf0* arg0) {
     void* var0 = func_0202ae24();
 
     struct Struct_ov017_021c60a4 var1;
-    var1.unknown_0_ = 0x65;
-    var1.unknown_4_ = arg0->battleId_0_;
+    var1.kind_0_ = 0x65;
+    var1.battleId_4_ = arg0->battleId_0_;
     int var2 = 4;
     unsigned char* var3 = var1.unknown_8_;
     unsigned char* var4 = arg0->memberJoinFlags_4_;
-    var1.unknown_6_ = arg0->battleZoneId_2_;
+    var1.battleZoneId_6_ = arg0->battleZoneId_2_;
     do {
         *var3 = *var4;
         var3++;
         var4++;
     } while (--var2);
-    var1.unknown_c_ = arg0->ownerObjectIndex_8_;
-    var1.unknown_d_ = arg0->unknown_9_;
-    var1.unknown_e_ = arg0->scriptedBattleId_a_;
+    var1.ownerObjectIndex_c_ = arg0->ownerObjectIndex_8_;
+    var1.surpriseSide_d_ = arg0->unknown_9_;
+    var1.scriptedBattleId_e_ = arg0->scriptedBattleId_a_;
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 
     GameState* var5 = GameState::GetInstance();

@@ -8,11 +8,11 @@ struct Struct_02079808;
 struct Struct_02079bac;
 
 struct Struct_02079a58 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
+    unsigned int entryCount_0_0_ : 12;
+    unsigned int stringsSize_1_4_ : 19;
     unsigned int unknown_3_7_ : 1;
-    void* unknown_4_;
-    void* unknown_8_;
+    void* pEntries_4_;
+    void* pStrings_8_;
 };
 
 struct Struct_02079bac_2 {

@@ -14,13 +14,13 @@ extern "C" void SetBG1SubControl_ov000_02172978(int screenSize, int colorMode, i
 extern "C" void MapVRAMBanksToSubObj(unsigned short value);
 
 struct Struct_ov000_02172850 {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
+    unsigned short priority_0_0_ : 2;
+    unsigned short characterBase_0_2_ : 4;
     unsigned short unknown_0_6_ : 1;
-    unsigned short unknown_0_7_ : 1;
-    unsigned short unknown_1_0_ : 5;
-    unsigned short unknown_1_5_ : 1;
-    unsigned short unknown_1_6_ : 2;
+    unsigned short colorMode_0_7_ : 1;
+    unsigned short screenBase_1_0_ : 5;
+    unsigned short extPaletteSlot_1_5_ : 1;
+    unsigned short screenSize_1_6_ : 2;
 };
 
 // USA: func_ov000_02172850
@@ -33,11 +33,11 @@ extern "C" ARM void func_ov000_02172850(char* arg0) {
 
     struct Struct_ov000_02172850* var2 = (struct Struct_ov000_02172850*)(arg0 + 0x180);
     struct Struct_ov000_02172850* var3 = (struct Struct_ov000_02172850*)(arg0 + 0x182);
-    SetBG0SubControl_ov000_02172944(var2->unknown_1_6_, var2->unknown_0_7_, var2->unknown_1_0_, var2->unknown_0_2_, var3->unknown_1_5_);
-    SetBG1SubControl_ov000_02172978(var3->unknown_1_6_, var3->unknown_0_7_, var3->unknown_1_0_, var3->unknown_0_2_, var3->unknown_1_5_);
+    SetBG0SubControl_ov000_02172944(var2->screenSize_1_6_, var2->colorMode_0_7_, var2->screenBase_1_0_, var2->characterBase_0_2_, var3->extPaletteSlot_1_5_);
+    SetBG1SubControl_ov000_02172978(var3->screenSize_1_6_, var3->colorMode_0_7_, var3->screenBase_1_0_, var3->characterBase_0_2_, var3->extPaletteSlot_1_5_);
 
     unsigned short* var4 = (unsigned short*)0x4001008;
-    var4[0] = (var4[0] & ~3) | var2->unknown_0_0_;
-    var4[1] = (var4[1] & ~3) | var3->unknown_0_0_;
+    var4[0] = (var4[0] & ~3) | var2->priority_0_0_;
+    var4[1] = (var4[1] & ~3) | var3->priority_0_0_;
     MapVRAMBanksToSubObj(0x100);
 }

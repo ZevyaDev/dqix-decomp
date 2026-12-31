@@ -34,17 +34,17 @@ extern "C" ARM int func_02079a58(Struct_02079a58* arg0, SafeAllocator* arg1, voi
     memcpy(arg0, arg2, 4);
 
     unsigned int var0 = (unsigned int)func_02079b94((struct Struct_02079a58_2*)arg0);
-    unsigned int var1 = arg0->unknown_1_4_;
+    unsigned int var1 = arg0->stringsSize_1_4_;
 
-    arg0->unknown_4_ = (var0 != 0) ? arg1->Allocate(var0) : NULL;
-    arg0->unknown_8_ = (var1 != 0) ? arg5->Allocate(var1) : NULL;
+    arg0->pEntries_4_ = (var0 != 0) ? arg1->Allocate(var0) : NULL;
+    arg0->pStrings_8_ = (var1 != 0) ? arg5->Allocate(var1) : NULL;
 
-    if (arg0->unknown_4_ != NULL) {
-        memcpy(arg0->unknown_4_, (unsigned char*)arg2 + 4, var0);
+    if (arg0->pEntries_4_ != NULL) {
+        memcpy(arg0->pEntries_4_, (unsigned char*)arg2 + 4, var0);
     }
 
-    if (arg0->unknown_8_ != NULL) {
-        memcpy(arg0->unknown_8_,
+    if (arg0->pStrings_8_ != NULL) {
+        memcpy(arg0->pStrings_8_,
                (unsigned char*)arg2 + (func_02079b94((struct Struct_02079a58_2*)arg0) + 4),
                var1);
     }
@@ -52,8 +52,8 @@ extern "C" ARM int func_02079a58(Struct_02079a58* arg0, SafeAllocator* arg1, voi
     int var2;
     void* var3;
     int var4;
-    if (arg3 != NULL && (var3 = arg0->unknown_4_) != NULL) {
-        var4 = (int)arg0->unknown_0_0_;
+    if (arg3 != NULL && (var3 = arg0->pEntries_4_) != NULL) {
+        var4 = (int)arg0->entryCount_0_0_;
         if (var4 != 0 && arg3 != NULL) {
             var2 = 0;
             while (var2 < var4) {

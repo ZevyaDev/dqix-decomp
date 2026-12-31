@@ -9,12 +9,12 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c6a9c {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short actionId_2_;
+    unsigned char enemyTargetGroupIndex_4_;
+    unsigned char enemyTargetCombatantIndex_5_;
+    unsigned char memberIndex_6_;
+    unsigned char targetMemberIndex_7_;
     unsigned char unknown_8_[8];
 };
 
@@ -32,12 +32,12 @@ extern "C" ARM void func_ov017_021c6a9c(unsigned short arg0, int arg1, int arg2,
     GameState::GetInstance();
     unsigned char var3 = arg4;
     signed char var4 = arg5;
-    var2->unknown_5_ = var3;
+    var2->enemyTargetCombatantIndex_5_ = var3;
     var1.unknown_0_ = 0x43;
-    var2->unknown_0_ = arg0;
-    var2->unknown_2_ = arg2;
-    var2->unknown_4_ = arg3;
-    var2->unknown_6_ = arg1;
-    var2->unknown_7_ = var4;
+    var2->fieldMonsterId_0_ = arg0;
+    var2->actionId_2_ = arg2;
+    var2->enemyTargetGroupIndex_4_ = arg3;
+    var2->memberIndex_6_ = arg1;
+    var2->targetMemberIndex_7_ = var4;
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 }
