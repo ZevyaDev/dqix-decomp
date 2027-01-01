@@ -14,7 +14,7 @@ extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 
 struct Struct_ov017_021c8e70 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c8e70_2 {
@@ -26,13 +26,13 @@ struct Struct_ov017_021c8e70_2 {
 
 struct Struct_ov017_021c8e70_3 {
     unsigned char unknown_0_[4];
-    Struct_ov017_021c8e70_2 unknown_4_;
+    Struct_ov017_021c8e70_2 body_4_;
 };
 
 struct Struct_ov017_021c8e70_4 {
     unsigned char unknown_0_[0xa];
     unsigned char unknown_a_0_ : 4;
-    unsigned char unknown_a_4_ : 4;
+    unsigned char aliveEnemyCount_a_4_ : 4;
     unsigned char unknown_b_[0x18 - 0xb];
 };
 
@@ -46,7 +46,7 @@ struct Struct_ov017_021c8e70_5 {
 
 struct Struct_ov017_021c8e70_6 {
     unsigned char unknown_0_[0x81b0];
-    Struct_ov017_021c8e70_5 unknown_81b0_;
+    Struct_ov017_021c8e70_5 encounter_81b0_;
 };
 
 // USA: func_ov017_021c8e70
@@ -66,14 +66,14 @@ extern "C" ARM void func_ov017_021c8e70(int arg0, Struct_ov017_021c8e70_3* arg1,
     if (!func_ov017_021b8468(var4)) return;
     Struct_ov017_021c8e70_6* var6 = (Struct_ov017_021c8e70_6*)GetBattle_ov017_021b8470(var4);
     if (!var6) return;
-    if (var5->unknown_8_ != arg1->unknown_4_.fieldMonsterId_0_) return;
-    var3 = &var6->unknown_81b0_;
-    var0 = &arg1->unknown_4_;
+    if (var5->fieldMonsterId_8_ != arg1->body_4_.fieldMonsterId_0_) return;
+    var3 = &var6->encounter_81b0_;
+    var0 = &arg1->body_4_;
     var1 = 0;
     for (var2 = 0; var2 < var0->unknown_b_; var2++) {
         Struct_ov017_021c8e70_4* var7 = &var3->enemyGroups_4_[var2];
-        var7->unknown_a_4_ = var0->unknown_8_[var2];
-        var1 += var7->unknown_a_4_;
+        var7->aliveEnemyCount_a_4_ = var0->unknown_8_[var2];
+        var1 += var7->aliveEnemyCount_a_4_;
     }
     var3->aliveEnemyCount_1_0_ = (unsigned char)var1;
 }

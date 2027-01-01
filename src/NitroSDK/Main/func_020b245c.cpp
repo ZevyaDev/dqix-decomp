@@ -2,7 +2,7 @@
 
 struct Struct_020b1540 {
     signed char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char glyphWidth_1_;
     signed char unknown_2_;
 };
 

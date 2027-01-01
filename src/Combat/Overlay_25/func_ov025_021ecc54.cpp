@@ -72,7 +72,7 @@ struct Struct_ov025_021ecc54 {
 struct Struct_ov025_021ecc54_2 {
     struct Struct_ov025_021ecc54* unknown_0_;
     unsigned int duration_4_;
-    unsigned int unknown_8_;
+    unsigned int effectTime_8_;
     unsigned int firstResultTime_c_;
     unsigned int resultInterval_10_;
     short effectId_14_;
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             var1.duration_c_ = arg1->duration_4_;
             var1.firstResultTime_14_ = arg1->firstResultTime_c_;
             var1.resultInterval_18_ = arg1->resultInterval_10_;
-            var1.effectTime_10_ = arg1->unknown_8_;
+            var1.effectTime_10_ = arg1->effectTime_8_;
             var1.effectPositionFlags_28_ = arg1->effectPositionFlags_18_;
             var1.soundEffectIndex_22_ = arg1->soundEffectIndex_1c_;
             var1.soundEffectTime_24_ = arg1->soundEffectTime_20_;

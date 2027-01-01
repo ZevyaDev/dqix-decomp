@@ -145,8 +145,8 @@ struct Struct_ov008_02184a4c_11 {
 
 struct Struct_01ff91ac_36 {
     char unknown_0_[0x44];
-    Struct_ov008_0218b31c unknown_44_;
-    void inline_ov008_02184a4c_8(const Struct_ov008_0218b31c* arg0) { *(Vector3i*)&unknown_44_ = *(Vector3i const*)arg0; }
+    Struct_ov008_0218b31c position_44_;
+    void inline_ov008_02184a4c_8(const Struct_ov008_0218b31c* arg0) { *(Vector3i*)&position_44_ = *(Vector3i const*)arg0; }
 };
 
 struct Struct_ov008_02184a4c_12 {

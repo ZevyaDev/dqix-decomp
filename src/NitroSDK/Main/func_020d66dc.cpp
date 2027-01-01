@@ -13,8 +13,8 @@ extern "C" int func_020d59bc(void* arg0, void* arg1, void* arg2, unsigned short 
 extern "C" int func_020d6318(void*);
 
 struct Struct_020d66dc {
-    unsigned short unknown_0_[4];
-    unsigned short unknown_8_;
+    unsigned short sequenceNumbers_0_[4];
+    unsigned short receiveIndex_8_;
     unsigned short sendIndex_a_;
     unsigned char unknown_c_[2];
     unsigned short unknown_e_;
@@ -27,7 +27,7 @@ struct Struct_020d66dc {
 };
 
 struct Struct_020d66dc_2 {
-    unsigned short unknown_0_;
+    unsigned short consoleMask_0_;
     unsigned char unknown_2_[0x1fe];
 };
 
@@ -39,20 +39,20 @@ struct Struct_020d5fd0_2 {
 // USA: func_020d66dc
 extern "C" ARM void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1) {
     unsigned int var0 = DisableIRQInterrupts();
-    if (arg0->buffers_0_[arg0->unknown_800_.unknown_8_].unknown_0_ == 0) {
+    if (arg0->buffers_0_[arg0->unknown_800_.receiveIndex_8_].consoleMask_0_ == 0) {
         unsigned short var1 = GetWirelessConnectedMask_020d46fc();
-        unsigned short var2 = arg0->unknown_800_.unknown_8_;
+        unsigned short var2 = arg0->unknown_800_.receiveIndex_8_;
         unsigned short var3 = (var2 + 1) & 3;
         int var4 = (arg0->unknown_800_.unknown_18_ == 1) ? ((var3 + 1) & 3) : var3;
 
         func_020ca390(0, &arg0->buffers_0_[var4], 0x200);
 
-        arg0->buffers_0_[var4].unknown_0_ = arg0->unknown_800_.unknown_e_ & (var1 | 1);
-        arg0->unknown_800_.unknown_8_ = var3;
+        arg0->buffers_0_[var4].consoleMask_0_ = arg0->unknown_800_.unknown_e_ & (var1 | 1);
+        arg0->unknown_800_.receiveIndex_8_ = var3;
         unsigned short var5 = arg0->unknown_800_.unknown_e_;
-        arg0->buffers_0_[var2].unknown_0_ = var5;
+        arg0->buffers_0_[var2].consoleMask_0_ = var5;
         if (arg1 == 1) {
-            arg0->buffers_0_[var2].unknown_0_ &= ~1;
+            arg0->buffers_0_[var2].consoleMask_0_ &= ~1;
         }
 
         SetIRQInterruptState(var0);
@@ -63,7 +63,7 @@ extern "C" ARM void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1) {
         int var9 = func_020d59bc((void*)func_020d6318, arg0, &arg0->buffers_0_[var2], var8, var6, var7, 1);
 
         if (var9 == 7) {
-            arg0->unknown_800_.unknown_0_[var2] = 0xffff;
+            arg0->unknown_800_.sequenceNumbers_0_[var2] = 0xffff;
             arg0->unknown_800_.sendIndex_a_ = (arg0->unknown_800_.sendIndex_a_ + 1) & 3;
         } else {
             if (var9 == 0 || var9 == 2) {

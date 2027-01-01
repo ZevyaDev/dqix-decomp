@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_020d39dc {
-    unsigned char unknown_0_0_ : 3;
+    unsigned char npcCompanionKind_0_0_ : 3;
     unsigned char unknown_0_3_ : 1;
     unsigned char unknown_0_4_ : 3;
     unsigned char unknown_0_7_ : 1;
@@ -45,7 +45,7 @@ extern struct Struct_020d3cf0* data_021142c4;
 extern "C" ARM int func_020d39dc(Script::Parameter* arg0, int arg1) {
     struct Struct_020d39dc_3 var0;
 
-    var0.unknown_10_.unknown_0_0_ = (arg0++)->ToInt();
+    var0.unknown_10_.npcCompanionKind_0_0_ = (arg0++)->ToInt();
     var0.chrModelNumber_11_ = (arg0++)->ToInt();
     strcpy(var0.unknown_0_, (arg0++)->ToString());
     var0.unknown_10_.unknown_0_3_ = (arg0++)->ToInt();

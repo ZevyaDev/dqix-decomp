@@ -16,7 +16,7 @@ struct Struct_ov001_02165880_42 {
 };
 extern Struct_ov001_02165880_42 data_ov001_02165880;
 
-struct Struct_ov001_02164d14_2 { char unknown_0_[0x20]; int unknown_20_, unknown_24_, unknown_28_, unknown_2c_; };
+struct Struct_ov001_02164d14_2 { char unknown_0_[0x20]; int eveningToNight_20_, nightToMorning_24_, morningToDay_28_, dayToEvening_2c_; };
 extern Struct_ov001_02164d14_2 gTimeOfDayDurations_ov001_02164d14;
 
 extern int gTimeOfDayStartTimes_ov001_02164d34[];
@@ -47,10 +47,10 @@ extern "C" ARM int func_ov001_02160504(void) {
     int var3 = var0->GetTimeOfDay();
     var2->timeOfDayIndex_98_ = var3;
     if (!(data_ov001_02165880.unknown_c_ & 1)) {
-        gTimeOfDayDurations_ov001_02164d14.unknown_20_ = data_ov001_02165880.eveningToNight_0_;
-        gTimeOfDayDurations_ov001_02164d14.unknown_24_ = data_ov001_02165880.nightToMorning_10_;
-        gTimeOfDayDurations_ov001_02164d14.unknown_28_ = data_ov001_02165880.morningToDay_30_;
-        gTimeOfDayDurations_ov001_02164d14.unknown_2c_ = data_ov001_02165880.dayToEvening_2c_;
+        gTimeOfDayDurations_ov001_02164d14.eveningToNight_20_ = data_ov001_02165880.eveningToNight_0_;
+        gTimeOfDayDurations_ov001_02164d14.nightToMorning_24_ = data_ov001_02165880.nightToMorning_10_;
+        gTimeOfDayDurations_ov001_02164d14.morningToDay_28_ = data_ov001_02165880.morningToDay_30_;
+        gTimeOfDayDurations_ov001_02164d14.dayToEvening_2c_ = data_ov001_02165880.dayToEvening_2c_;
         data_ov001_02165880.unknown_c_ |= 1;
     }
     var2->unknown_94_ = gTimeOfDayStartTimes_ov001_02164d34[var3];

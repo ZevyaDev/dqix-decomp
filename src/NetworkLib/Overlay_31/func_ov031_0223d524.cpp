@@ -10,7 +10,7 @@ struct Struct_ov031_0223d524 {
 struct Struct_ov031_02290d40_8 { unsigned char unknown_0_[4]; struct Struct_ov031_0223d524* pInputState_4_; };
 extern struct Struct_ov031_02290d40_8 gInput_ov031_02290d40;
 
-struct Struct_ov031_0223d524_2 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
+struct Struct_ov031_0223d524_2 { unsigned short left_0_, top_2_, right_4_, bottom_6_; };
 
 // USA: func_ov031_0223d524
 extern "C" ARM int func_ov031_0223d524(struct Struct_ov031_0223d524_2* arg0) {
@@ -19,9 +19,9 @@ extern "C" ARM int func_ov031_0223d524(struct Struct_ov031_0223d524_2* arg0) {
 	struct Struct_ov031_0223d524* var1 = gInput_ov031_02290d40.pInputState_4_;
 	if (!var1->unknown_38_2_) return 0;
 	unsigned short var2 = var1->touchX_28_;
-	if (arg0->unknown_0_ > var2) return 0;
-	if (arg0->unknown_4_ < var2) return 0;
+	if (arg0->left_0_ > var2) return 0;
+	if (arg0->right_4_ < var2) return 0;
 	unsigned short var3 = var1->touchY_2a_;
-	if (arg0->unknown_2_ > var3) return 0;
-	return (arg0->unknown_6_ >= var3) ? 1 : 0;
+	if (arg0->top_2_ > var3) return 0;
+	return (arg0->bottom_6_ >= var3) ? 1 : 0;
 }

@@ -8,7 +8,7 @@
 struct Struct_0202d3e0 { unsigned short unknown_0_, unknown_2_, unknown_4_; };
 struct Struct_021015a0_4 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int linkState_10_;
     int unknown_14_;
     void (*unknown_18_)(Struct_0202d3e0*);
     char unknown_1c_[0x34 - 0x1c];
@@ -26,19 +26,19 @@ extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
     if (arg0->unknown_2_ != 0) {
         if (arg0->unknown_2_ != 15 && arg0->unknown_2_ != 9 && arg0->unknown_2_ != 13) {
             SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
-            gLocalWirelessLink_021015a0.unknown_10_ = 9;
+            gLocalWirelessLink_021015a0.linkState_10_ = 9;
         }
     } else {
         switch (arg0->unknown_4_) {
         case 10:
             if (gLocalWirelessLink_021015a0.unknown_34_ == 3) {
-                if (gLocalWirelessLink_021015a0.unknown_10_ == 6) break;
-                if (gLocalWirelessLink_021015a0.unknown_10_ == 4) {
+                if (gLocalWirelessLink_021015a0.linkState_10_ == 6) break;
+                if (gLocalWirelessLink_021015a0.linkState_10_ == 4) {
                     int var0;
-                    if (gLocalWirelessLink_021015a0.unknown_10_ == 6) var0 = 1;
-                    else if (gLocalWirelessLink_021015a0.unknown_10_ != 4) var0 = 0;
+                    if (gLocalWirelessLink_021015a0.linkState_10_ == 6) var0 = 1;
+                    else if (gLocalWirelessLink_021015a0.linkState_10_ != 4) var0 = 0;
                     else {
-                        gLocalWirelessLink_021015a0.unknown_10_ = 6;
+                        gLocalWirelessLink_021015a0.linkState_10_ = 6;
                         int var1 = func_020d68b4(&gTwoByteWirelessRecordShare_021023c0, 13);
                         if (var1 == 0) var0 = 1;
                         else { SetLocalWirelessLinkError_0202c848(var1); var0 = 0; }
@@ -53,12 +53,12 @@ extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
                     SetLocalWirelessLinkError_0202c848(var3);
                     StopLocalWirelessLink_0202dd98();
                 } else {
-                    gLocalWirelessLink_021015a0.unknown_10_ = 5;
+                    gLocalWirelessLink_021015a0.linkState_10_ = 5;
                     if (gLocalWirelessLink_021015a0.unknown_18_) gLocalWirelessLink_021015a0.unknown_18_(arg0);
                 }
                 break;
             }
-            gLocalWirelessLink_021015a0.unknown_10_ = 4;
+            gLocalWirelessLink_021015a0.linkState_10_ = 4;
             if (gLocalWirelessLink_021015a0.unknown_18_) gLocalWirelessLink_021015a0.unknown_18_(arg0);
             break;
         case 11:

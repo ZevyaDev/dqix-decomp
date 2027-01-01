@@ -6,8 +6,8 @@ extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
 extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 
 struct Struct_020d5254 {
-    int unknown_0_;
-    unsigned short unknown_4_;
+    int pResultBuffer_0_;
+    unsigned short channel_4_;
     unsigned short unknown_6_;
     unsigned char unknown_8_, unknown_9_, unknown_a_, unknown_b_, unknown_c_, unknown_d_;
 };
@@ -30,17 +30,17 @@ extern "C" ARM int func_020d5254(int arg0, struct Struct_020d5254* arg1) {
     if (arg1 == NULL) {
         return 6;
     }
-    if (arg1->unknown_0_ == 0) {
+    if (arg1->pResultBuffer_0_ == 0) {
         return 6;
     }
-    if (arg1->unknown_4_ < 1 || arg1->unknown_4_ > 0xe) {
+    if (arg1->channel_4_ < 1 || arg1->channel_4_ > 0xe) {
         return 6;
     }
     SetWirelessCommandCallback_020d404c(0xa, arg0);
     struct Struct_020d5254_2 var1;
     var1.command_0_ = 0xa;
-    var1.channel_2_ = arg1->unknown_4_;
-    var1.pResultBuffer_4_ = arg1->unknown_0_;
+    var1.channel_2_ = arg1->channel_4_;
+    var1.pResultBuffer_4_ = arg1->pResultBuffer_0_;
     var1.unknown_8_ = arg1->unknown_6_;
     var1.unknown_a_ = arg1->unknown_8_;
     var1.unknown_b_ = arg1->unknown_9_;

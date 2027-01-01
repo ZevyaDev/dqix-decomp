@@ -141,7 +141,7 @@ struct Struct_01ff8b48_5
 struct Struct_ov012_02184654_3
 {
     char unknown_0_[0x14];
-    unsigned char unknown_14_0_ : 1;
+    unsigned char gender_14_0_ : 1;
     unsigned char unknown_14_1_ : 3;
     unsigned char unknown_14_4_ : 4;
     char unknown_15_[0x488 - 0x15];
@@ -157,13 +157,13 @@ struct Struct_ov012_02184654_5
     char unknown_0_[0x49c];
     unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x950 - 0x49d];
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov012_02184654_6
 {
     char unknown_0_[0x150];
-    Struct_ov012_02184654_5* unknown_150_;
+    Struct_ov012_02184654_5* pPartyMemberData_150_;
 };
 
 struct StringList_02072a68_2;
@@ -220,13 +220,13 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
         var12->unknown_3_7_ = 1;
         Struct_ov012_02184654_3* var16 = inline_ov012_02184654_2(var13, 1);
         int var17 = 0x50dc;
-        var12->gender_3_1_ = var16->unknown_14_0_;
-        var12->speechStyle_2_5_ = var16->unknown_14_0_;
+        var12->gender_3_1_ = var16->gender_14_0_;
+        var12->speechStyle_2_5_ = var16->gender_14_0_;
         var12->locationId_5_1_ = 300;
-        Struct_ov012_02184654_5* var18 = var14->unknown_150_;
+        Struct_ov012_02184654_5* var18 = var14->pPartyMemberData_150_;
         if (var18->gender_49c_0_ == 1)
             var17 += 0x32;
-        var12->titleId_6_3_ = var17 + var18->unknown_950_ - 0x4e20;
+        var12->titleId_6_3_ = var17 + var18->vocation_950_ - 0x4e20;
         memset((char*)var12 + 8, 0, 0x74);
         var12->unknown_3_2_ = 1;
     }

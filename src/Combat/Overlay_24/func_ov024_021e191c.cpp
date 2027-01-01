@@ -12,10 +12,10 @@ extern "C" void AppendTargetResult_ov000_0215ffc4(void*,void*,int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,unsigned long long*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,short,unsigned long long,unsigned char);
 extern "C" void QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(void*,int,int);
-struct Struct_ov024_021e191c_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char unknown_1c_7_:1;unsigned char unknown_1d_;};
+struct Struct_ov024_021e191c_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char isCriticalHit_1c_7_:1;unsigned char unknown_1d_;};
 struct Struct_ov024_021e191c_4 {char unknown_0_[0xc];Struct_ov024_021e191c_3* pTarget_c_;void* pBattle_10_;char unknown_14_[0x58];unsigned char unknown_6c_;char unknown_6d_[7];unsigned char unknown_74_;};
-struct Struct_ov024_021e191c_5 {unsigned int unknown_0_0_:12;unsigned int unknown_1_4_:20;};
-struct Struct_ov024_021e191c {char unknown_0_[4];Struct_ov024_021e191c_5 unknown_4_;};
+struct Struct_ov024_021e191c_5 {unsigned int id_0_0_:12;unsigned int unknown_1_4_:20;};
+struct Struct_ov024_021e191c {char unknown_0_[4];Struct_ov024_021e191c_5 idWord_4_;};
 struct Struct_ov024_021e191c_2 {char unknown_0_[0x24];unsigned char tensionStage_24_;};
 // USA: func_ov024_021e191c
 extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,int arg2,Struct_ov024_021e191c* arg3){
@@ -26,7 +26,7 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
   void* var2=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
   if(!var2)return 0;
   AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var2,0x1f);
-  SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var2,var0,0,0,arg0->pTarget_c_->unknown_1c_7_!=0);
+  SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var2,var0,0,0,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
   AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var2,0);
   ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
   arg0->unknown_74_=1;
@@ -35,11 +35,11 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
   int var4=var3;
   void* var5=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
   if(!var5)return 0;
-  SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var5,var0,var3,var1,arg0->pTarget_c_->unknown_1c_7_!=0);
+  SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var5,var0,var3,var1,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
   AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var5,0);
   ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
   AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var5,0x1bc);
-  if(arg3->unknown_4_.unknown_0_0_==0x20b){
+  if(arg3->idWord_4_.id_0_0_==0x20b){
    if(arg0->unknown_6c_ || var3>=3)var3=3;
    else var3=2;
   }
@@ -52,7 +52,7 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var1,0x23);
    void* var7=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
    if(!var7)return 0;
-   SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var7,var0,var3,var1,arg0->pTarget_c_->unknown_1c_7_!=0);
+   SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var7,var0,var3,var1,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
    AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var7,0);
    ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
    arg0->unknown_74_=1;
@@ -66,11 +66,11 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
    SetSuperHighTension_02088150(var0->currentStats_);
    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var8,0x34);
    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var1,7);
-   SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var8,var0,4,var1,arg0->pTarget_c_->unknown_1c_7_!=0);
+   SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var8,var0,4,var1,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
    AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var8,0);
    ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
    arg0->unknown_74_=1;
-   if(arg3->unknown_4_.unknown_0_0_==0x20b)arg0->pTarget_c_->unknown_1d_|=2;
+   if(arg3->idWord_4_.id_0_0_==0x20b)arg0->pTarget_c_->unknown_1d_|=2;
    else QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(arg0->pBattle_10_,arg2,0);
   }
  }

@@ -22,12 +22,12 @@ public:
     int unknown_1c_;
     Struct_02000c9c_75 characterModels_20_[2];
     int savedFieldOfView_1860_;
-    unsigned char unknown_1864_0_ : 1;
+    unsigned char shownModelIndex_1864_0_ : 1;
     unsigned char unknown_1864_1_ : 1;
     unsigned char unknown_1864_2_ : 1;
     unsigned char isModelSwapPending_1864_3_ : 1;
-    void (**unknown_1868_)(void* script);
-    void (**unknown_186c_)(void* script);
+    void (**pRotateLeftCallback_1868_)(void* script);
+    void (**pRotateRightCallback_186c_)(void* script);
 
     virtual void inline_ov023_021fc518_54(void* arg0);
 };
@@ -97,7 +97,7 @@ public:
 
 struct Struct_ov023_021fc518_2 {
     int unknown_0_;
-    SafeAllocator unknown_4_;
+    SafeAllocator allocator_4_;
 };
 
 struct MenuObject_ov023_021f6ed8;
@@ -131,13 +131,13 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     arg0->heapId_8_ = arg3;
     arg0->unknown_a_ = 0;
     arg0->unknown_10_ = NULL;
-    arg0->unknown_1864_0_ = 0;
+    arg0->shownModelIndex_1864_0_ = 0;
     arg0->savedFieldOfView_1860_ = 0;
     arg0->isModelSwapPending_1864_3_ = 0;
     arg0->unknown_1864_1_ = 0;
     arg0->unknown_1864_2_ = 0;
-    arg0->unknown_1868_ = NULL;
-    arg0->unknown_186c_ = NULL;
+    arg0->pRotateLeftCallback_1868_ = NULL;
+    arg0->pRotateRightCallback_186c_ = NULL;
 
     Struct_ov023_021fc518_3* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg1), arg4);
     Struct_ov023_021fc518_2* var1 = func_ov011_021845f8(arg1, arg3);
@@ -152,7 +152,7 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     ((TextureArena*)(var3))->Restore();
     for (int var4 = 0; var4 < 2; var4++) {
         InitCharacterModel_ov023_021e4e8c(&arg0->characterModels_20_[var4]);
-        CreateCharacterModelAllocators_ov023_021e4f64(&arg0->characterModels_20_[var4], &var1->unknown_4_);
+        CreateCharacterModelAllocators_ov023_021e4f64(&arg0->characterModels_20_[var4], &var1->allocator_4_);
         InitCharacterModelTextureArenas_ov023_021e4fd8(&arg0->characterModels_20_[var4]);
         SetCharacterModelItemTable_ov023_021e6198(&arg0->characterModels_20_[var4], var2);
         SetCharacterModelFemaleStandDisabled_ov023_021e6150(&arg0->characterModels_20_[var4], 1);
