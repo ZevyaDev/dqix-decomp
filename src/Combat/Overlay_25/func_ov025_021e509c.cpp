@@ -7,7 +7,7 @@ struct Struct_ov025_021ef988_14 {
 #else
     char unknown1_0_[0xc];
 #endif
-    char* unknown_c_;
+    char* pBACTState_c_;
 };
 
 struct Struct_ov025_021e509c {
@@ -36,8 +36,8 @@ extern Struct_ov025_021ef988_14 data_ov025_021ef988;
 // USA: func_ov025_021e509c
 extern "C" ARM int func_ov025_021e509c(Struct_ov025_021e509c* arg0) {
     void* var0 = GetEffectManager_02057924();
-    int* var1 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_8_);
-    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->parentSlotIndex_9_);
+    int* var1 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, arg0->unknown_8_);
+    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, arg0->parentSlotIndex_9_);
     if (var1 == 0 || var2 == 0) {
         return 1;
     }

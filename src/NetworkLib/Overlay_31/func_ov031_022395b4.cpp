@@ -17,8 +17,8 @@ struct Struct_ov031_022395b4 {
 };
 
 struct Struct_ov031_02290d18_10 {
-    void (*unknown_0_)(int, const char*, ...);
-    Struct_ov031_022395b4* unknown_4_;
+    void (*pLogFunction_0_)(int, const char*, ...);
+    Struct_ov031_022395b4* pWirelessSession_4_;
 };
 
 extern Struct_ov031_02290d18_10 data_ov031_02290d18 __attribute__((aligned(4)));
@@ -41,19 +41,19 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     unsigned short var1 = arg0->unknown_8_;
     switch (var1) {
     case 7:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->remoteConsoleIndex_10_);
-        if (data_ov031_02290d18.unknown_4_->unknown_4c_ && data_ov031_02290d18.unknown_4_->unknown_4c_(arg0) == 0) {
+        if (data_ov031_02290d18.pLogFunction_0_) data_ov031_02290d18.pLogFunction_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->remoteConsoleIndex_10_);
+        if (data_ov031_02290d18.pWirelessSession_4_->unknown_4c_ && data_ov031_02290d18.pWirelessSession_4_->unknown_4c_(arg0) == 0) {
             int var2 = func_020d559c(0, arg0->remoteConsoleIndex_10_);
             if (var2 == 2) return;
             SetWirelessError_ov031_022393e4(var2);
             SetWirelessState_ov031_02239368(9);
             return;
         }
-        data_ov031_02290d18.unknown_4_->unknown_52_ |= var0;
+        data_ov031_02290d18.pWirelessSession_4_->unknown_52_ |= var0;
         break;
     case 9:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildDisconnectedLogFormat_ov031_0224c378, arg0->remoteConsoleIndex_10_);
-        data_ov031_02290d18.unknown_4_->unknown_52_ &= ~var0;
+        if (data_ov031_02290d18.pLogFunction_0_) data_ov031_02290d18.pLogFunction_0_(0x8000000, gWirelessChildDisconnectedLogFormat_ov031_0224c378, arg0->remoteConsoleIndex_10_);
+        data_ov031_02290d18.pWirelessSession_4_->unknown_52_ &= ~var0;
         break;
     case 0:
         if (StartWirelessExchange_ov031_02239724() == 0) SetWirelessState_ov031_02239368(9);
@@ -61,6 +61,6 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     case 2:
         break;
     default:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4, var1);
+        if (data_ov031_02290d18.pLogFunction_0_) data_ov031_02290d18.pLogFunction_0_(0x8000000, gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4, var1);
     }
 }

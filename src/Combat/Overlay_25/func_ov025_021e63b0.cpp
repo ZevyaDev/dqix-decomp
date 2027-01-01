@@ -9,13 +9,13 @@ struct Struct_ov025_021e63b0_3 { unsigned char unknown_0_[0x10]; Struct_ov025_02
 struct Struct_ov025_021ef988_23 {
 #if defined(jpn)
     unsigned char unknown_0_[4];
-    char* unknown_c_;
+    char* pBACTState_c_;
     unsigned char unknown_8_[4];
     unsigned int unknown_1c_;
     unsigned char unknown_10_[0x10];
 #else
     unsigned char unknown1_0_[0xc];
-    char* unknown_c_;
+    char* pBACTState_c_;
     unsigned char unknown1_10_[0xc];
     unsigned int unknown_1c_;
 #endif
@@ -92,8 +92,8 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         unsigned int var8;
         void* var9;
         var1->GetLoadedFileByID(var7, &var9, &var8);
-        SafeAllocator* var10 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
-        char* var11 = GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.unknown_c_);
+        SafeAllocator* var10 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.pBACTState_c_);
+        char* var11 = GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.pBACTState_c_);
         Object3D* var12 = (Object3D*)var10->Allocate(sizeof(Object3D));
         if (!var12) {
             var1->RemoveTask(var7);
@@ -108,7 +108,7 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         }
         var13->unknown_0_ = 4;
         var13->unknown_2_ = 0xc8;
-        AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var13);
+        AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.pBACTState_c_, var13);
         var12->Initialize();
         ((TextureArena*)(var11))->Restore();
         var12->SetModelFromFileCopy(var10, var9, var8, Model3D::TextureStagingMode_Normal);

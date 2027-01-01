@@ -5,8 +5,8 @@ typedef unsigned int Type_020b11c8;
 
 struct Struct_020b1540_3 {
     Type_020b1300 *unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int widthInTiles_4_;
+    int heightInTiles_8_;
     Type_020b1300 unknown_c_;
     Type_020b1300 unknown_d_[3];
     Type_020b11c8 tilesPerRow_10_;

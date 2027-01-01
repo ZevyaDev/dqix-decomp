@@ -12,7 +12,7 @@ struct Struct_ov025_021ef988_33 {
 #else
     char unknown1_0_[0xc];
 #endif
-    char* unknown_c_;
+    char* pBACTState_c_;
 };
 extern Struct_ov025_021ef988_33 data_ov025_021ef988;
 
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov025_021e8148(Struct_ov025_021e8148* arg0, int arg1, in
     if (CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->selector_8_, (int)var2) != 1) {
         return 0;
     }
-    void* var3 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->slotIndex_c_);
+    void* var3 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, arg0->slotIndex_c_);
     if (var3 == NULL) {
         return 0;
     }

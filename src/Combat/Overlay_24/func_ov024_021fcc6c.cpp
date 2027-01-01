@@ -6,16 +6,16 @@ extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects
 
 struct Struct_ov024_021fcc6c {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short dropItemId_4_;
 };
 
 struct Struct_ov024_021fcc6c_2 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x148 - 6];
-    Struct_ov024_021fcc6c* unknown_148_;
+    Struct_ov024_021fcc6c* pMonsterBattleData_148_;
     char unknown_14c_[0x17c - 0x14c];
-    unsigned char unknown_17c_;
+    unsigned char groupIndex_17c_;
 };
 
 struct Struct_ov024_021fcc6c_3 {
@@ -37,7 +37,7 @@ struct Struct_ov024_021fcc6c_4 {
 
 struct Struct_ov024_021fcc6c_5 {
     char unknown_0_[0xc4];
-    float unknown_c4_;
+    float bonusScore_c4_;
 };
 
 // USA: func_ov024_021fcc6c
@@ -57,15 +57,15 @@ extern "C" ARM void func_ov024_021fcc6c(Struct_ov024_021fcc6c_4* arg0) {
     Struct_ov024_021fcc6c_5 var2;
     for (int var3 = 0; var3 < arg0->enemyCount_9c_; var3++) {
         Struct_ov024_021fcc6c_2* var4 = arg0->enemies_7c_[var3];
-        if ((int)var4->unknown_17c_ >= 0 && (int)var4->unknown_17c_ < 3) {
-            Struct_ov024_021fcc6c* var5 = var4->unknown_148_;
+        if ((int)var4->groupIndex_17c_ >= 0 && (int)var4->groupIndex_17c_ < 3) {
+            Struct_ov024_021fcc6c* var5 = var4->pMonsterBattleData_148_;
             if (!var5) return;
-            if (var5->unknown_4_ != 0) {
-                Struct_ov024_021fcc6c_3* var6 = (Struct_ov024_021fcc6c_3*)(arg0->pBattle_0_ + 0x81b4) + var4->unknown_17c_;
+            if (var5->dropItemId_4_ != 0) {
+                Struct_ov024_021fcc6c_3* var6 = (Struct_ov024_021fcc6c_3*)(arg0->pBattle_0_ + 0x81b4) + var4->groupIndex_17c_;
                 if (var6->unknown_16_ == 0 && var6->unknown_17_ == 0) {
                     memset(&var2, 0, sizeof(var2));
-                    var2.unknown_c4_ = var0;
-                    RankCandidateAction_ov024_021f9874(arg0, &var2, var4->unknown_17c_, (unsigned char)var4->unknown_4_);
+                    var2.bonusScore_c4_ = var0;
+                    RankCandidateAction_ov024_021f9874(arg0, &var2, var4->groupIndex_17c_, (unsigned char)var4->objectIndex_4_);
                 }
             }
         }

@@ -18,10 +18,10 @@ struct Struct_ov024_021de124_2 {
 	unsigned int unknown_3_6_ : 2;
 };
 
-struct Struct_ov024_021de124_3 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021de124_3 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021de124_4 { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
 struct Struct_ov024_021de124_5 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; int successCount_14_; };
-struct Struct_ov024_021de124_6 { char unknown_0_[0x20]; struct Struct_ov024_021de124_2 unknown_20_; struct Struct_ov024_021de124_2 unknown_24_; };
+struct Struct_ov024_021de124_6 { char unknown_0_[0x20]; struct Struct_ov024_021de124_2 messageIds_20_; struct Struct_ov024_021de124_2 resultMessageIds_24_; };
 
 // USA: func_ov024_021de124
 extern "C" ARM void* func_ov024_021de124(struct Struct_ov024_021de124_5* arg0, int arg1, int arg2, struct Struct_ov024_021de124_6* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -32,18 +32,18 @@ extern "C" ARM void* func_ov024_021de124(struct Struct_ov024_021de124_5* arg0, i
 	var1.unknown_4_ = 0;
 	unsigned short var2;
 	if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)var0) && arg6 != 0) {
-		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
+		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 		ClearConfusion_020883fc((void*)var0->currentStats_);
 		((struct Struct_ov024_021de124_4*)((char*)var0->currentStats_ + 0x3b))->unknown_0_0_ = 1;
 		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var1, 0x19);
 		arg0->successCount_14_++;
 	} else {
-		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
+		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var3) return 0;
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var3, var2);
 	struct Struct_ov024_021de124_3* var4 = (struct Struct_ov024_021de124_3*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, var1.unknown1_0_, var4->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, var1.unknown1_0_, var4->isCriticalHit_0_7_ != 0);
 	return var3;
 }

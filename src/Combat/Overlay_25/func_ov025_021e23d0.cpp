@@ -5,7 +5,7 @@ struct Struct_ov000_02171720_2 {
     struct Struct_ov000_02171720_2* pNext_8_;
 };
 struct Struct_ov000_02171720 {
-    struct Struct_ov000_02171720_2* unknown_0_;
+    struct Struct_ov000_02171720_2* pHead_0_;
 };
 
 // USA: func_ov025_021e23d0
@@ -15,6 +15,6 @@ extern "C" ARM void func_ov000_02171720(struct Struct_ov000_02171720* arg0, stru
 extern "C" ARM void func_ov025_021e23d0(struct Struct_ov000_02171720* arg0, struct Struct_ov000_02171720_2* arg1)
 #endif
 {
-    arg1->pNext_8_ = arg0->unknown_0_ ? arg0->unknown_0_ : NULL;
-    arg0->unknown_0_ = arg1;
+    arg1->pNext_8_ = arg0->pHead_0_ ? arg0->pHead_0_ : NULL;
+    arg0->pHead_0_ = arg1;
 }

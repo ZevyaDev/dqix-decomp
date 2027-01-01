@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-struct Struct_021015a0_3 { unsigned short unknown_0_; char unknown_2_[14]; int linkState_10_; char unknown_14_[24]; int receiveBufferSize_2c_; char unknown_30_[8]; int sendBufferSize_38_; };
+struct Struct_021015a0_3 { unsigned short localConsoleIndex_0_; char unknown_2_[14]; int linkState_10_; char unknown_14_[24]; int receiveBufferSize_2c_; char unknown_30_[8]; int sendBufferSize_38_; };
 struct Struct_0202d2a4 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
 extern Struct_021015a0_3 gLocalWirelessLink_021015a0;
 extern char gWirelessReceiveBuffer_02101f80[], gWirelessSendBuffer_021017a0[];
@@ -22,7 +22,7 @@ extern "C" ARM void func_0202d2a4(Struct_0202d2a4* arg0) {
             if (var0 == 2) var0 = 1;
             else { SetLocalWirelessLinkError_0202c848(var0); var0 = 0; }
             if (var0 == 0) gLocalWirelessLink_021015a0.linkState_10_ = 3;
-            else gLocalWirelessLink_021015a0.unknown_0_ = arg0->unknown_a_;
+            else gLocalWirelessLink_021015a0.localConsoleIndex_0_ = arg0->unknown_a_;
         }
         else if (arg0->unknown_8_ == 6) {}
         else if (arg0->unknown_8_ == 9) { SetLocalWirelessLinkError_0202c848(20); gLocalWirelessLink_021015a0.linkState_10_ = 9; }

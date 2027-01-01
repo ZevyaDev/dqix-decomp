@@ -15,14 +15,14 @@ extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct Struct_ov024_021fc068_5 {
-	unsigned short unknown_0_;
+	unsigned short currHP_0_;
 	char unknown_2_[0x14 - 0x2];
-	unsigned int unknown_14_;
+	unsigned int statusFlags_14_;
 };
 
 struct Struct_ov024_021fc068_6 {
 	char unknown_0_[4];
-	short unknown_4_;
+	short objectIndex_4_;
 	char unknown_6_[0x138 - 0x6];
 	struct Struct_ov024_021fc068_5* pCurrentStats_138_;
 };
@@ -44,7 +44,7 @@ struct Struct_ov024_021fc068_7 {
 
 struct Struct_ov024_021fc068 {
 	char unknown_0_[0x8e18];
-	unsigned char* unknown_8e18_;
+	unsigned char* pBattleSetup_8e18_;
 };
 
 struct Struct_ov024_021fc068_2 {
@@ -91,27 +91,27 @@ extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
 	memset(&var3, 0, sizeof(var3));
 	memset(&var3, 0, sizeof(var3));
 	for (int var4 = 0; var4 < 4; var4++) {
-		if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->unknown_8e18_, var4)) continue;
+		if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->pBattleSetup_8e18_, var4)) continue;
 		if (var1->targetScope_17_4_ == 1 && var4 != arg0->memberIndex_4_) continue;
 		struct Struct_ov024_021fc068_6* var5 = GetCombatantByID((int)arg0->pBattle_0_, (short)var4);
 		if (!var5) continue;
 		if (!IsDead_02010088((struct Struct_02010088*)var5)) continue;
-		if ((var1->unknown_10_ & 0x400) && (var5->pCurrentStats_138_->unknown_14_ & 0x200)) continue;
+		if ((var1->unknown_10_ & 0x400) && (var5->pCurrentStats_138_->statusFlags_14_ & 0x200)) continue;
 		struct Struct_ov024_021fc068_3 var6;
-		var6.amount_0_ = (float)(var5->pCurrentStats_138_->unknown_0_ / 2);
+		var6.amount_0_ = (float)(var5->pCurrentStats_138_->currHP_0_ / 2);
 		var6.isEnemyTarget_5_ = 0;
 		var6.targetIndex_6_ = var4;
 		var6.chance_7_ = (int)var2;
 		var6.kind_8_ = 5;
 		AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&var3, &var6);
 		if (var1->targetScope_17_4_ == 2 || var1->targetScope_17_4_ == 1) {
-			RankCandidateAction_ov024_021f9874(arg0, &var3, 0, (unsigned char)var5->unknown_4_);
+			RankCandidateAction_ov024_021f9874(arg0, &var3, 0, (unsigned char)var5->objectIndex_4_);
 			memset(&var3, 0, sizeof(var3));
 		}
 	}
 	if (var1->targetScope_17_4_ == 4 || var1->targetScope_17_4_ == 3) {
 		GetCombatantByID((int)arg0->pBattle_0_, 0);
-		int var7 = (unsigned char)var0->unknown_4_;
+		int var7 = (unsigned char)var0->objectIndex_4_;
 		if (var1->targetScope_17_4_ == 3) var7 = 0xff;
 		RankCandidateAction_ov024_021f9874(arg0, &var3, 0, var7);
 	}

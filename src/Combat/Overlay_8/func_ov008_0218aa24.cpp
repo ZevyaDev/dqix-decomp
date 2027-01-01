@@ -22,12 +22,12 @@ struct Struct_ov008_0218aa24_6 {
 };
 
 struct Struct_ov008_0218aa24_4 {
-    unsigned char unknown_0_0_ : 8;
+    unsigned char revocationCount_0_0_ : 8;
 };
 
 struct Struct_ov008_0218aa24_5 {
     char unknown_0_[0x16c];
-    unsigned short unknown_16c_[(0x186 - 0x16c) / 2];
+    unsigned short levels_16c_[(0x186 - 0x16c) / 2];
     Struct_ov008_0218aa24_4 revocationCounts_186_[0x49c - 0x186];
     unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49c_1_ : 7;
@@ -45,19 +45,19 @@ struct Struct_ov008_0218aa24_7 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov008_0218aa24_5* unknown_150_;
+    Struct_ov008_0218aa24_5* pPartyMemberData_150_;
 };
 
 struct Struct_ov008_0218aa24 {
     char unknown_0_[0x56a];
-    unsigned char unknown_56a_;
+    unsigned char color_56a_;
 };
 
 struct Struct_ov008_0218aa24_2 {
     char unknown_0_[0x115];
-    signed char unknown_115_;
+    signed char paletteIndex_115_;
     char unknown_116_[0x13d - 0x116];
-    signed char unknown_13d_;
+    signed char paletteIndex_13d_;
 };
 
 struct Struct_ov008_0218aa24_3 {
@@ -176,12 +176,12 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             ForceCloseBattleRecordsDialog_ov008_0218b240(arg0);
             return;
         }
-        Struct_ov008_0218aa24_5* var11 = var9->unknown_150_;
+        Struct_ov008_0218aa24_5* var11 = var9->pPartyMemberData_150_;
         var3 = var11->vocation_950_;
-        var5 = var11->revocationCounts_186_[var3].unknown_0_0_;
-        var4 = var11->unknown_16c_[var3];
+        var5 = var11->revocationCounts_186_[var3].revocationCount_0_0_;
+        var4 = var11->levels_16c_[var3];
         var7 = arg0->unknown_df2_;
-        var6 = var10->unknown_56a_;
+        var6 = var10->color_56a_;
     } else {
         Struct_ov008_0218aa24_6* var12 = arg0->pGuest_ebc_;
         var3 = var12->vocation_c_0_;
@@ -233,8 +233,8 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     AppendXPositionTag_02041a28(arg0->pTextBuffer_2a0_, 12);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var0);
     OpenTextWindow_0205d304(arg0->unknown_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0);
-    arg0->pMetatiles_1f8_->unknown_115_ = (signed char)var6;
-    arg0->pMetatiles_1f8_->unknown_13d_ = (signed char)var6;
+    arg0->pMetatiles_1f8_->paletteIndex_115_ = (signed char)var6;
+    arg0->pMetatiles_1f8_->paletteIndex_13d_ = (signed char)var6;
 }
 #else
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
@@ -288,13 +288,13 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             ForceCloseBattleRecordsDialog_ov008_0218b240(arg0);
             return;
         }
-        Struct_ov008_0218aa24_5* var31 = var29->unknown_150_;
+        Struct_ov008_0218aa24_5* var31 = var29->pPartyMemberData_150_;
         var22 = var31->vocation_950_;
-        var25 = var31->revocationCounts_186_[var22].unknown_0_0_;
-        var26 = var31->unknown_16c_[var22];
+        var25 = var31->revocationCounts_186_[var22].revocationCount_0_0_;
+        var26 = var31->levels_16c_[var22];
         var27 = arg0->unknown_df6_;
         var24 = var31->gender_49c_0_;
-        var23 = var30->unknown_56a_;
+        var23 = var30->color_56a_;
     } else {
         Struct_ov008_0218aa24_6* var32 = arg0->pGuest_ebc_;
         var22 = var32->vocation_c_0_;
@@ -349,7 +349,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, 12, 0x2a);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var16);
     OpenTextWindow_0205d304(arg0->unknown_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0, 0);
-    arg0->pMetatiles_1f8_->unknown_115_ = (signed char)var23;
-    arg0->pMetatiles_1f8_->unknown_13d_ = (signed char)var23;
+    arg0->pMetatiles_1f8_->paletteIndex_115_ = (signed char)var23;
+    arg0->pMetatiles_1f8_->paletteIndex_13d_ = (signed char)var23;
 }
 #endif

@@ -15,10 +15,10 @@ extern "C" void SetActionResult_ov000_0215ccbc(void* battle, void* result, GameO
 extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int listIndex);
 
 struct Struct_ov024_021e5988_5 { char unknown_0_[0x18]; unsigned char resultCount_18_; };
-struct Struct_ov024_021e5988_6 { char unknown_0_[0xc]; short unknown_c_; };
-struct Struct_ov024_021e5988 { char unknown_0_[0x22]; short unknown_22_; };
-struct Struct_ov024_021e5988_2 { unsigned int unknown_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
-struct Struct_ov024_021e5988_3 { char unknown_0_[4]; struct Struct_ov024_021e5988_2 unknown_4_; };
+struct Struct_ov024_021e5988_6 { char unknown_0_[0xc]; short amount_c_; };
+struct Struct_ov024_021e5988 { char unknown_0_[0x22]; short currHP_22_; };
+struct Struct_ov024_021e5988_2 { unsigned int id_0_0_ : 12; unsigned int unknown_1_4_ : 20; };
+struct Struct_ov024_021e5988_3 { char unknown_0_[4]; struct Struct_ov024_021e5988_2 idWord_4_; };
 struct Struct_0200fd38_2 { char unknown_0_[2]; short currMP_2_; };
 struct Struct_ov024_021e5988_4 {
 	char unknown_0_[4];
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov024_021e5988(struct Struct_ov024_021e5988_4* arg0, in
 	GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
 	if (!var1) return;
 	var0 = arg0->pTarget_c_;
-	if (arg2->unknown_4_.unknown_0_0_ == 0x91) {
+	if (arg2->idWord_4_.id_0_0_ == 0x91) {
 		struct Struct_ov024_021e5988_5* var2 = (struct Struct_ov024_021e5988_5*)GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, 0);
 		if (var2) var0 = var2;
 	}
@@ -44,13 +44,13 @@ extern "C" ARM void func_ov024_021e5988(struct Struct_ov024_021e5988_4* arg0, in
 	int var4 = 0;
 	for (int var5 = 0; var5 < var0->resultCount_18_; var5++) {
 		struct Struct_ov024_021e5988_6* var6 = (struct Struct_ov024_021e5988_6*)GetTargetResult_ov000_0215fff4(var0, var5, var4);
-		if (var6) var3 += var6->unknown_c_;
+		if (var6) var3 += var6->amount_c_;
 	}
 	var3 >>= 2;
 	if (var3 <= 0) return;
 	short var7 = 0;
 	short var8 = HealCombatant_ov000_0215a16c(arg0->pBattle_10_, arg1, var3, &var7);
-	arg0->pActor_8_->unknown_22_ = var8;
+	arg0->pActor_8_->currHP_22_ = var8;
 	void* var9 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var9) return;
 	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var10;

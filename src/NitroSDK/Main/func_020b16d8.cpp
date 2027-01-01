@@ -29,18 +29,18 @@ struct Struct_020b10b4_2 {
 };
 
 struct Struct_020b16d8_3 {
-    struct Struct_020b10b4_2* unknown_0_;
+    struct Struct_020b10b4_2* pFontData_0_;
 };
 
 struct Struct_020b16d8_4 {
     signed char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char glyphWidth_1_;
     signed char unknown_2_;
 };
 
 struct Struct_020b16d8_5 {
-    const struct Struct_020b16d8_4* unknown_0_;
-    const unsigned char* unknown_4_;
+    const struct Struct_020b16d8_4* pGlyphWidths_0_;
+    const unsigned char* pGlyphBits_4_;
 };
 
 struct Struct_020b16d8_6 {
@@ -57,11 +57,11 @@ struct Struct_020b16d8_6 {
 };
 
 union Struct_020b16d8 {
-    unsigned int unknown_0_;
+    unsigned int fittingOBJSizeShifts_0_;
     struct {
         unsigned unknown_0_0_ : 8;
         unsigned unknown_1_0_ : 8;
-    } unknown1_0_;
+    } widthAndHeightShifts_0_;
 };
 
 extern "C" unsigned int func_020b10b4(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5);
@@ -72,15 +72,15 @@ static inline int inline_020b1540(const struct Struct_020b16d8_2* arg0) {
 }
 
 static inline unsigned char inline_020b16d8(const struct Struct_020b16d8_3* arg0) {
-    return arg0->unknown_0_->unknown_8_->glyphHeight_1_;
+    return arg0->pFontData_0_->unknown_8_->glyphHeight_1_;
 }
 
 static inline unsigned char inline_020b16d8_2(const struct Struct_020b16d8_3* arg0) {
-    return arg0->unknown_0_->unknown_8_->unknown_0_;
+    return arg0->pFontData_0_->unknown_8_->unknown_0_;
 }
 
 static inline unsigned char inline_020b16d8_3(const struct Struct_020b16d8_3* arg0) {
-    return arg0->unknown_0_->unknown_8_->glyphBitsPerPixel_6_;
+    return arg0->pFontData_0_->unknown_8_->glyphBitsPerPixel_6_;
 }
 
 // USA: func_020b16d8
@@ -110,7 +110,7 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         unsigned int var17;
         unsigned int var18;
 
-        var8 = arg5->unknown_0_->unknown_1_;
+        var8 = arg5->pGlyphWidths_0_->glyphWidth_1_;
         var9 = inline_020b16d8(arg1);
 
         if (var8 <= 0) {
@@ -155,7 +155,7 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         unsigned char* const var20 = arg0->pCharacterData_0_;
         union Struct_020b16d8 var21;
 
-        var19.pGlyphBits_4_ = arg5->unknown_4_;
+        var19.pGlyphBits_4_ = arg5->pGlyphBits_4_;
         var19.glyphWidth_10_ = var8;
         var19.glyphHeight_14_ = var9;
         var19.colorOffset_24_ = (unsigned int)(arg4 - 1);
@@ -163,13 +163,13 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         var19.destinationBitsPerPixel_20_ = arg0->bitsPerPixel_c_;
         var19.bitsPerGlyphRow_18_ = inline_020b16d8_2(arg1) * var19.glyphBitsPerPixel_1c_;
 
-        var21.unknown_0_ = arg0->fittingOBJSizeShifts_10_;
+        var21.fittingOBJSizeShifts_0_ = arg0->fittingOBJSizeShifts_10_;
 
         {
             const unsigned int var22 = (unsigned int)arg0->widthInTiles_4_;
             const unsigned int var23 = (unsigned int)arg0->heightInTiles_8_;
-            const unsigned int var24 = var21.unknown1_0_.unknown_0_0_;
-            const unsigned int var25 = var21.unknown1_0_.unknown_1_0_;
+            const unsigned int var24 = var21.widthAndHeightShifts_0_.unknown_0_0_;
+            const unsigned int var25 = var21.widthAndHeightShifts_0_.unknown_1_0_;
 
             for (; var2 > var4; var2 -= 8) {
                 var19.glyphY_c_ = var2;

@@ -20,12 +20,12 @@ struct Struct_ov024_021df924_7 {
 };
 struct Struct_ov024_021df924_8 {
     char unknown_0_[0x10];
-    unsigned short unknown_10_;
+    unsigned short monsterListId_10_;
 };
 struct Struct_ov024_021df924_9 {
     char unknown_0_[2];
     unsigned char unknown_2_[2];
-    unsigned short unknown_4_[2];
+    unsigned short dropItemIds_4_[2];
 };
 struct Struct_ov024_021df924_10 {
     char unknown_0_[4];
@@ -49,7 +49,7 @@ struct Struct_ov024_021df924_11 : GameObject {
 };
 struct Struct_ov024_021df924_12 {
     char unknown_0_[4];
-    short unknown_4_;
+    short stolenItemId_4_;
 };
 struct Struct_ov024_021df924_13 {
     char unknown_0_[0x1c];
@@ -62,13 +62,13 @@ struct Struct_ov024_021df924 {
 };
 struct Struct_ov024_021df924_2 {
     int unknown_0_;
-    Struct_ov024_021df924_12* unknown_4_;
+    Struct_ov024_021df924_12* pCurrentAction_4_;
     int unknown_8_;
     Struct_ov024_021df924_13* pTarget_c_;
-    Struct_ov024_021df924* unknown_10_;
+    Struct_ov024_021df924* pBattle_10_;
 };
 struct Struct_ov024_021df924_3 {
-    unsigned int unknown_0_0_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
     unsigned int unknown_1_2_ : 10;
     unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
@@ -76,7 +76,7 @@ struct Struct_ov024_021df924_3 {
 struct Struct_ov024_021df924_4 {
     char unknown_0_[0x20];
     Struct_ov024_021df924_3 unknown_20_;
-    Struct_ov024_021df924_3 unknown_24_;
+    Struct_ov024_021df924_3 resultMessageIds_24_;
 };
 struct Struct_ov024_021df924_5 {
     unsigned int defeatCount_0_0_ : 10;
@@ -124,7 +124,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short arg1, int arg2, Struct_ov024_021df924_4* arg3) {
     Struct_ov024_021df924_11* var0 = (Struct_ov024_021df924_11*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
     if (!var0) return 0;
-    Struct_ov024_021df924_11* var1 = (Struct_ov024_021df924_11*)GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_, arg2);
+    Struct_ov024_021df924_11* var1 = (Struct_ov024_021df924_11*)GetEnemyByID_ov000_021536f8((int)arg0->pBattle_10_, arg2);
     if (!var1) return 0;
     Struct_ov024_021df924_9* var2 = var1->pMonsterBattleData_148_;
     if (!var2) return 0;
@@ -132,9 +132,9 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     unsigned char* var4;
     unsigned short* var5;
     var4 = var2->unknown_2_;
-    var5 = var2->unknown_4_;
+    var5 = var2->dropItemIds_4_;
     short var6 = (unsigned short)var0->pPartyMemberData_150_->deftness_4_0_;
-    Random* var7 = (Random*)arg0->unknown_10_;
+    Random* var7 = (Random*)arg0->pBattle_10_;
     float var8[2];
     var8[0] = NextRandomFloatBetween(var7, 0.0f, 100.0f);
     var8[1] = NextRandomFloatBetween(var7, 0.0f, 100.0f);
@@ -151,7 +151,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
         var12 = 0;
         int var16 = 0;
         void* var17 = func_0202ae18();
-        if (arg0->unknown_10_->unknown_8e4a_ == 0 && IsNotLocalWirelessGuest_0202c508(var17) && IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
+        if (arg0->pBattle_10_->unknown_8e4a_ == 0 && IsNotLocalWirelessGuest_0202c508(var17) && IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->pBattle_10_, arg1)) {
             var16 = func_ov024_021df71c(var1, inline_ov024_021df924(), var15 != 0, &var10, &var12, &var11);
         }
         if (((Struct_ov024_021df924_7*)var1->currentStats_)->unknown_3d_ != 0 && !var16) continue;
@@ -169,10 +169,10 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             else var18 = var18 + (float)(var6 - 0x33) * ((var19 - var18) / 948.0f);
         }
         if (!(var8[var15] < var18)) continue;
-        arg0->unknown_4_->unknown_4_ = *var5;
+        arg0->pCurrentAction_4_->stolenItemId_4_ = *var5;
         var3 = 1;
         ((Struct_ov024_021df924_7*)var1->currentStats_)->unknown_3d_ = var15 + 1;
-        if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
+        if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->pBattle_10_, arg1)) {
             char* var20 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
             char* var21 = var20 + 0xd0;
             char* var22 = var20 + 0xe8;
@@ -181,18 +181,18 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             ResetItemContext_0207cbe8((char*)&var14);
             ResetItemContext_0207cbe8((char*)&var14);
             if (var16) {
-                arg0->unknown_4_->unknown_4_ = var10;
-                SetQuestItemSteal_ov000_0215fa70(arg0->unknown_10_, var11, var12, var10);
+                arg0->pCurrentAction_4_->stolenItemId_4_ = var10;
+                SetQuestItemSteal_ov000_0215fa70(arg0->pBattle_10_, var11, var12, var10);
                 var14.pItemTable_2c_ = var21;
             } else {
                 var14.pItemTable_2c_ = var22;
-                AddItemToPartyMember_0207ccf0(&var14, arg0->unknown_4_->unknown_4_, 1, arg1, 1, 0, 0);
+                AddItemToPartyMember_0207ccf0(&var14, arg0->pCurrentAction_4_->stolenItemId_4_, 1, arg1, 1, 0, 0);
                 var13.defeatCount_0_0_ = 0;
                 var13.unknown_1_2_ = 0;
                 var13.firstDropCount_1_3_ = 0;
                 var13.secondDropCount_2_2_ = 0;
                 if (var1->pMonsterData_144_) {
-                    short var23 = var1->pMonsterData_144_->unknown_10_;
+                    short var23 = var1->pMonsterData_144_->monsterListId_10_;
                     if (GetDefeatedMonsterListEntries_020ac020(0, &var23, (int*)&var13, 1)) {
                         if (var15 == 0) {
                             unsigned int var24 = var13.firstDropCount_1_3_ + 1;
@@ -220,16 +220,16 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     if (var3) {
         AddSuccessfulStealCount_020a0750((Struct_020a0750*)var26, 1);
         AddSuccessfulStealCountToSecondRecords_020a0038((Struct_020a0038*)var27, 1);
-        var28 = arg3->unknown_24_.unknown_0_0_;
+        var28 = arg3->resultMessageIds_24_.firstMessageId_0_0_;
     } else if (!var9) {
         var28 = 0x25a;
     } else {
-        var28 = arg3->unknown_24_.thirdMessageId_2_4_;
+        var28 = arg3->resultMessageIds_24_.thirdMessageId_2_4_;
     }
     SetBattleRecords_020ac494(var26);
-    void* var29 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    void* var29 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var29) return 0;
-    if (var28) AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var29, var28);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var29, var1, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
+    if (var28) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var29, var28);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var29, var1, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
     return var29;
 }

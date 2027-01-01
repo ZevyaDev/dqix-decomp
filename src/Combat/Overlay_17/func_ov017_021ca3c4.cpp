@@ -30,7 +30,7 @@ struct Struct_ov017_021ca3c4_3 {
 
 struct Struct_ov017_021ca3c4_4 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x158 - 0xa];
     Struct_ov017_021ca3c4_3 enemyCurrentStats_158_[8];
 };
@@ -49,7 +49,7 @@ struct Struct_ov017_021ca3c4_6 {
     unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov017_021ca3c4_5 unknown_4_[4];
+    Struct_ov017_021ca3c4_5 enemyGroups_4_[4];
 };
 
 struct Struct_ov017_021ca3c4 {
@@ -62,9 +62,9 @@ struct Struct_ov017_021ca3c4 {
 };
 
 struct Struct_ov017_021ca3c4_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021ca3c4 unknown_4_;
+    Struct_ov017_021ca3c4 body_4_;
 };
 
 // USA: func_ov017_021ca3c4
@@ -75,16 +75,16 @@ extern "C" ARM void func_ov017_021ca3c4(Struct_ov017_021ca3c4_6* arg0) {
     void* var3 = func_0202ae24();
 
     for (int var4 = 0; var4 < arg0->enemyGroupCount_1_4_; var4++) {
-        Struct_ov017_021ca3c4_5* var5 = &arg0->unknown_4_[var4];
+        Struct_ov017_021ca3c4_5* var5 = &arg0->enemyGroups_4_[var4];
         Struct_ov017_021ca3c4_2 var6;
         for (int var7 = 0; var7 < var5->enemyCount_a_0_; var7++) {
             unsigned char var8 = var5->unknown_2_[var7];
             if (var8 >= 8) continue;
             Struct_ov017_021ca3c4_3* var9 = &var2->enemyCurrentStats_158_[var8];
-            Struct_ov017_021ca3c4* var10 = &var6.unknown_4_;
+            Struct_ov017_021ca3c4* var10 = &var6.body_4_;
 
-            var6.unknown_0_ = 0x5c;
-            var10->fieldMonsterId_0_ = var2->unknown_8_;
+            var6.kind_0_ = 0x5c;
+            var10->fieldMonsterId_0_ = var2->fieldMonsterId_8_;
             var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
             var10->currHP_4_ = var9->currHP_0_;
             var10->currMP_6_ = var9->currMP_2_;

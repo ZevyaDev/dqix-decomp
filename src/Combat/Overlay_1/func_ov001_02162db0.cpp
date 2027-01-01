@@ -34,7 +34,7 @@ struct Struct_ov001_02162db0_3 {
 
 struct Struct_ov001_02165880_51 {
     char unknown_0_[0x18];
-    unsigned int unknown_18_;
+    unsigned int initGuard_18_;
 };
 
 struct Struct_ov001_02164d14_3 {
@@ -80,7 +80,7 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
         var2 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x10);
     }
 
-    if (!(data_ov001_02165880.unknown_18_ & 1)) {
+    if (!(data_ov001_02165880.initGuard_18_ & 1)) {
         int var8 = var5 * 0xc;
         gTimeOfDayDurations_ov001_02164d14.memberObjectIndex_30_ = var5;
         gTimeOfDayDurations_ov001_02164d14.partObjectIndices_34_[0] = var8 + 0x13;
@@ -91,7 +91,7 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
         gTimeOfDayDurations_ov001_02164d14.partObjectIndices_34_[5] = var8 + 0x1b;
         gTimeOfDayDurations_ov001_02164d14.partObjectIndices_34_[6] = var8 + 0x1c;
         gTimeOfDayDurations_ov001_02164d14.partObjectIndices_34_[7] = var8 + 0x1d;
-        data_ov001_02165880.unknown_18_ |= 1;
+        data_ov001_02165880.initGuard_18_ |= 1;
     }
 
     if (&var1->pPartyMemberData_150_->equipment_194_[(unsigned char)data_ov001_02164a30[var6]] == NULL) {

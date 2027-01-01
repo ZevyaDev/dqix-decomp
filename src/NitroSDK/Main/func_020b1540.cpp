@@ -2,7 +2,7 @@
 
 struct Struct_020b1540 {
     signed char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char glyphWidth_1_;
     signed char unknown_2_;
 };
 
@@ -30,14 +30,14 @@ struct Struct_020b1020 {
 };
 
 struct Struct_020b1540_2 {
-    const Struct_020b1540* unknown_0_;
+    const Struct_020b1540* pGlyphWidths_0_;
     const unsigned char* pGlyphBits_4_;
 };
 
 struct Struct_020b1540_3 {
     unsigned char* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int widthInTiles_4_;
+    int heightInTiles_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_[3];
     unsigned int tilesPerRow_10_;
@@ -92,17 +92,17 @@ extern "C" ARM void func_020b1540(const Struct_020b1540_3* arg0, const Struct_02
     {
         int var10;
         int var11;
-        const unsigned int var12 = (unsigned int)arg0->unknown_4_;
-        const unsigned int var13 = (unsigned int)arg0->unknown_8_;
+        const unsigned int var12 = (unsigned int)arg0->widthInTiles_4_;
+        const unsigned int var13 = (unsigned int)arg0->heightInTiles_8_;
         unsigned char* const var14 = arg0->unknown_0_;
-        const Struct_020b1540* const var15 = arg5->unknown_0_;
+        const Struct_020b1540* const var15 = arg5->pGlyphWidths_0_;
 
         unsigned int var16;
         unsigned int var17;
         unsigned int var18;
         unsigned int var19;
 
-        var7 = var15->unknown_1_;
+        var7 = var15->glyphWidth_1_;
         var8 = inline_020b1540_2(arg1);
 
         if (var7 <= 0) {

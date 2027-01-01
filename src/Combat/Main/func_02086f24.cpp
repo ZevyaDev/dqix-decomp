@@ -95,7 +95,7 @@ struct Struct_0201099c_6 {
 
 struct Struct_01ff8b48 {
     char unknown_0_[0x30];
-    unsigned short unknown_30_;
+    unsigned short maxHP_30_;
     unsigned short maxMP_32_;
     unsigned short attack_34_;
     unsigned short defense_36_;
@@ -180,7 +180,7 @@ static inline int inline_02086f24_3(int arg0) { return arg0 % 8; }
 
 static inline short inline_02086f24_4(const Struct_02086f24* arg0, int arg1) { return arg0->equipmentItemIds_1c_[arg1]; }
 
-static inline unsigned short inline_02086f24_5(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_30_; }
+static inline unsigned short inline_02086f24_5(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->maxHP_30_; }
 
 static inline unsigned short inline_02086f24_6(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->maxMP_32_; }
 

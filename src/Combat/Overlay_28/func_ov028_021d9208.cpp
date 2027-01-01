@@ -10,14 +10,14 @@ extern "C" void AdvanceStaffRollScroll_ov028_021d8a74(Struct_ov028_021d8a74*, fl
 extern "C" void ClearScrolledStaffRollRows_ov028_021d8ad4(void* scroll, char* characterData);
 
 struct Struct_ov028_021d9208 {
-    unsigned int unknown_0_0_ : 4;
+    unsigned int fontSize_0_0_ : 4;
 #if defined(jpn)
     unsigned int unknown_0_4_ : 1;
 #else
     unsigned int unknown1_0_4_ : 2;
 #endif
     unsigned int unknown_0_6_ : 1;
-    unsigned int unknown_0_7_ : 4;
+    unsigned int textColorIndex_0_7_ : 4;
 #if defined(jpn)
     unsigned int unknown_1_2_ : 22;
 #else
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
 #if defined(jpn)
         var5 = 0;
         if (var18->unknown_4_.unknown_0_4_ != 0) {
-            var4 = (unsigned char)var18->unknown_4_.unknown_0_0_;
+            var4 = (unsigned char)var18->unknown_4_.fontSize_0_0_;
             char* var26 = (char*)var18->pText_8_;
             if (var26 != NULL) {
                 InitTextWindow_0204c684(var9);
@@ -144,7 +144,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         }
 #else
         var7 = 0;
-        if (var18->unknown_4_.unknown_0_0_ == 0xc) {
+        if (var18->unknown_4_.fontSize_0_0_ == 0xc) {
             var7 = 1;
         }
         var6 = 0;
@@ -164,21 +164,21 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
 
         InitStaffRollTextWindow_ov028_021d8a40(var15, (unsigned int)var2);
 
-        short var30 = var18->unknown_4_.unknown_0_0_;
+        short var30 = var18->unknown_4_.fontSize_0_0_;
         *(short*)((char*)var15 + 0xb4) = var30;
         *(short*)((char*)var15 + 0xb6) = var30 + 1;
 
 #if defined(jpn)
-        func_0204f41c(var15, var5, var8, (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
+        func_0204f41c(var15, var5, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
 #else
-        func_0204f41c(var15, var6, var8, (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
+        func_0204f41c(var15, var6, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
 #endif
 
-        if ((unsigned int)var8 + var18->unknown_4_.unknown_0_0_ > 0x100) {
+        if ((unsigned int)var8 + var18->unknown_4_.fontSize_0_0_ > 0x100) {
 #if defined(jpn)
-            func_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
+            func_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
 #else
-            func_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
+            func_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
 #endif
         }
 

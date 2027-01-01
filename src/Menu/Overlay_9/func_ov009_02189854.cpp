@@ -3,7 +3,7 @@
 #endif
 
 struct Struct_ov009_02189854 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, rowCount_1c_;
+    int left_0_, top_4_, width_8_, height_c_, columnSpacing_10_, rowSpacing_14_, columnCount_18_, rowCount_1c_;
 };
 struct Struct_ov009_02189854_2 {
 #if defined(jpn)
@@ -56,16 +56,16 @@ extern "C" {
 
         int var13;
         Struct_ov009_02189854* var3 = &arg0->cursorLayout_c2c_;
-        int var4 = var3->unknown_8_;
-        int var5 = var3->unknown_c_;
-        int var6 = var3->unknown_10_;
-        int var7 = var3->unknown_14_;
-        int var8 = var3->unknown_18_;
+        int var4 = var3->width_8_;
+        int var5 = var3->height_c_;
+        int var6 = var3->columnSpacing_10_;
+        int var7 = var3->rowSpacing_14_;
+        int var8 = var3->columnCount_18_;
         int var9 = var3->rowCount_1c_;
         int var10 = -4;
         for (int var11 = 0; var11 < var9; ++var11) {
             for (int var12 = 0; var12 < var8; ++var12) {
-                var13 = var3->unknown_0_ + var6 * var12;
+                var13 = var3->left_0_ + var6 * var12;
 #if defined(jpn)
                 if (arg0->step_c58_ == 8) {
                     if (var12 >= 5)
@@ -83,7 +83,7 @@ extern "C" {
 #endif
                 int var14 = var13 + var4;
                 if (arg1 >= var13 && arg1 <= var14) {
-                    int var15 = var3->unknown_4_ + var7 * var11;
+                    int var15 = var3->top_4_ + var7 * var11;
                     int var16 = var15 + var5;
                     if (arg2 >= var15 && arg2 <= var16) {
                         var10 = var12 + var11 * var8;
@@ -99,7 +99,7 @@ extern "C" {
                 break;
 #if defined(jpn)
             if (arg0->step_c58_ == 8)
-                var4 = var3->unknown_8_;
+                var4 = var3->width_8_;
 #endif
         }
 
