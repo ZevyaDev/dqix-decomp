@@ -4,7 +4,7 @@
 
 extern char gInfoDownloadCategoryKeyword_ov023_021fe3ac[];
 extern char gMessageDownloadCategoryKeyword_ov023_021fe3b1[];
-extern char data_ov023_021fe3b5[];
+extern char gSellDownloadCategoryKeyword_ov023_021fe3b5[];
 extern char gDQVCDownloadCategoryKeyword_ov023_021fe3ba[];
 extern char gQuestDownloadCategoryKeyword_ov023_021fe3c2[];
 
@@ -37,7 +37,7 @@ extern "C" ARM void UnpackDQVCDownload_ov023_021f5b9c(unsigned char* downloadByt
             }
         } else if (strstr(fileEntry->attributeTexts_88_, gMessageDownloadCategoryKeyword_ov023_021fe3b1)) {
             UnpackMessageDownload_ov023_021f5d58(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer);
-        } else if (strstr(fileEntry->attributeTexts_88_, data_ov023_021fe3b5)) {
+        } else if (strstr(fileEntry->attributeTexts_88_, gSellDownloadCategoryKeyword_ov023_021fe3b5)) {
         } else if (strstr(fileEntry->attributeTexts_88_, gDQVCDownloadCategoryKeyword_ov023_021fe3ba)) {
             func_ov023_021f5e70(downloadBytes, fileEntry->fileSize_ac_, decryptBuffer);
         } else if (strstr(fileEntry->attributeTexts_88_, gQuestDownloadCategoryKeyword_ov023_021fe3c2)) {

@@ -14,7 +14,7 @@ struct Struct_ov024_021efb48 {
 struct Struct_ov024_021efb48_2 { int pBattle_0_; };
 struct Struct_ov024_021fea1c_5 { short enemyGroupIndices_0_[3]; };
 struct Struct_ov024_021fed7c { short combatantIndices_0_[8]; };
-extern struct Struct_ov024_021fea1c_5 data_ov024_021fea1c[4];
+extern struct Struct_ov024_021fea1c_5 gInitialEnemyGroupIndexLists_ov024_021fea1c[4];
 extern struct Struct_ov024_021fed7c gInitialEnemyGroupCombatantIndices_ov024_021fed7c;
 
 // USA: func_ov024_021efb48
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov024_021efb48(struct Struct_ov024_021efb48_2* arg0, int
     struct Struct_ov024_021efb48* var0 = (struct Struct_ov024_021efb48*)(arg0->pBattle_0_ + 0x81b0);
     if (!var0) return 0;
 
-    struct Struct_ov024_021fea1c_5 var1 = data_ov024_021fea1c[2];
+    struct Struct_ov024_021fea1c_5 var1 = gInitialEnemyGroupIndexLists_ov024_021fea1c[2];
     short var2 = 0;
     for (int var3 = 0; var3 < var0->enemyGroupCount_1_4_; var3++) {
         struct Struct_ov024_021fed7c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed7c;

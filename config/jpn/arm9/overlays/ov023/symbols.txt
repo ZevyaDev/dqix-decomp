@@ -872,7 +872,7 @@ gMenuModelCloseUpCameraEye_ov023_021fda08 kind:data(any) addr:0x021fccb8
 gInitialObject3DMenuObjectStateMethods_ov023_021fda14 kind:data(any) addr:0x021fccc4
 gInitialFontLoadMenuObjectStateMethods_ov023_021fda34 kind:data(any) addr:0x021fcce4
 data_ov023_021fcd20 kind:data(any) addr:0x021fcd20
-data_ov023_021fcd24 kind:data(any) addr:0x021fcd24
+gItemInfoPanelLayoutExtension_ov023_021fda60 kind:data(any) addr:0x021fcd24
 data_ov023_021fcd29 kind:data(any) addr:0x021fcd29
 data_ov023_021fcd2f kind:data(any) addr:0x021fcd2f
 data_ov023_021fcd35 kind:data(any) addr:0x021fcd35
@@ -945,7 +945,7 @@ data_ov023_021fd5fc kind:data(any) addr:0x021fd5fc
 gDownloadScriptOpcodes_ov023_021fe34c kind:data(any) addr:0x021fd610
 gInfoDownloadCategoryKeyword_ov023_021fe3ac kind:data(any) addr:0x021fd670
 gMessageDownloadCategoryKeyword_ov023_021fe3b1 kind:data(any) addr:0x021fd675
-data_ov023_021fe3b5 kind:data(any) addr:0x021fd679
+gSellDownloadCategoryKeyword_ov023_021fe3b5 kind:data(any) addr:0x021fd679
 gDQVCDownloadCategoryKeyword_ov023_021fe3ba kind:data(any) addr:0x021fd67e
 gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fd686
 gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fd68c

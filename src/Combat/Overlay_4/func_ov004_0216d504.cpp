@@ -34,20 +34,20 @@ extern Struct_ov004_02171034_4 gTitleMenuContext_ov004_02171034;
 extern char gMusicManager_02109bf4;
 extern unsigned char gSoundEffectManager_02108760;
 
-// USA: func_ov004_0216d504
-extern "C" ARM int func_ov004_0216d504(void* arg0) {
+// USA: LoadAdventureLog_ov004_0216d504
+extern "C" ARM int LoadAdventureLog_ov004_0216d504(void* menu) {
     LoadSaveData_020aaf84(gTitleMenuContext_ov004_02171034.pSaveProgress_10_, 0, 0, 0);
     gTitleMenuContext_ov004_02171034.musicVolumeLevel_4_ = GetMusicVolumeLevel_0209ca98(&gMusicManager_02109bf4);
     gTitleMenuContext_ov004_02171034.soundEffectVolumeLevel_1_ = GetSoundEffectVolumeLevel_0205ea18(&gSoundEffectManager_02108760);
     SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, 3);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, 3);
 
-    GameState* var0 = GameState::GetInstance();
-    SetTitleIdleTimeoutEnabled_02012028(var0, 0);
-    ((unsigned char*)var0 + 0x7000)[Enum_ov004_0216d504_3953] = 0;
-    SetGameMode_0200fb94((char*)var0, 0);
-    SetTitleState_02012010(var0, 5);
+    GameState* gameState = GameState::GetInstance();
+    SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+    ((unsigned char*)gameState + 0x7000)[Enum_ov004_0216d504_3953] = 0;
+    SetGameMode_0200fb94((char*)gameState, 0);
+    SetTitleState_02012010(gameState, 5);
 
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3e7);
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x3e7);
     return 0;
 }

@@ -85,7 +85,7 @@ gCharacterModelArchivePath_ov009_0218acd9 kind:data(any) addr:0x0218acd9
 gProtagonistCreationKeyListPath_ov009_0218acf4 kind:data(any) addr:0x0218acf4
 gCompanionCreationKeyListPath_ov009_0218ad0d kind:data(any) addr:0x0218ad0d
 gKeyboardInitialKeyCharacter_ov009_0218ad26 kind:data(any) addr:0x0218ad26
-data_ov009_0218ad28 kind:data(any) addr:0x0218ad28
+gSpaceKeyCharacter_ov009_0218ad28 kind:data(any) addr:0x0218ad28
 gNameWidthLimitCharacter_ov009_0218ad2a kind:data(any) addr:0x0218ad2a
 gVocationLevelDataPathFormat_ov009_0218ad2c kind:data(any) addr:0x0218ad2c
 gHeroCreationRevealEffectAnimationName_ov009_0218ad41 kind:data(any) addr:0x0218ad41

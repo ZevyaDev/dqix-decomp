@@ -24,7 +24,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern int data_ov004_021705f8;
+extern int gQuestDisplayMenuObjectVtable_ov004_021705f8;
 
 struct Struct_ov011_02187e20_4 : OBJSpriteSet {
     Struct_ov011_02187e20_4() { Reset(); }
@@ -45,7 +45,7 @@ struct Struct_ov011_02187e20_2 {
     SafeAllocator unknown_20_;
     Struct_ov011_02187e20_3 unknown_34_;
 
-    Struct_ov011_02187e20_2() : pVtable_0_(&data_ov004_021705f8) {}
+    Struct_ov011_02187e20_2() : pVtable_0_(&gQuestDisplayMenuObjectVtable_ov004_021705f8) {}
 };
 
 // USA: AddCurrentMenuQuestDisplay_ov011_02187e20

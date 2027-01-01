@@ -886,7 +886,7 @@ gMenuModelCloseUpCameraTarget_ov023_021fd9fc kind:data(any) addr:0x021fd9fc
 gMenuModelCloseUpCameraEye_ov023_021fda08 kind:data(any) addr:0x021fda08
 gInitialObject3DMenuObjectStateMethods_ov023_021fda14 kind:data(any) addr:0x021fda14
 gInitialFontLoadMenuObjectStateMethods_ov023_021fda34 kind:data(any) addr:0x021fda34
-data_ov023_021fda60 kind:data(any) addr:0x021fda60
+gItemInfoPanelLayoutExtension_ov023_021fda60 kind:data(any) addr:0x021fda60
 gBNCGExtension_ov023_021fda65 kind:data(any) addr:0x021fda65
 gBNCLExtension_ov023_021fda6b kind:data(any) addr:0x021fda6b
 gBNSCExtension_ov023_021fda71 kind:data(any) addr:0x021fda71
@@ -900,8 +900,8 @@ gThreeDigitDecimalFormat_ov023_021fdb35 kind:data(any) addr:0x021fdb35
 gOpenParenthesisText_ov023_021fdb39 kind:data(any) addr:0x021fdb39
 gDecimalFormat_ov023_021fdb3b kind:data(any) addr:0x021fdb3b
 gCloseParenthesisText_ov023_021fdb3e kind:data(any) addr:0x021fdb3e
-data_ov023_021fdb40 kind:data(any) addr:0x021fdb40
-data_ov023_021fdb52 kind:data(any) addr:0x021fdb52
+gIngredientInfoSpritePath_ov023_021fdb40 kind:data(any) addr:0x021fdb40
+gIngredientInfoSpriteFileName_ov023_021fdb52 kind:data(any) addr:0x021fdb52
 gItemInfoSpritePath_ov023_021fdb60 kind:data(any) addr:0x021fdb60
 gItemInfoSpriteFileName_ov023_021fdb72 kind:data(any) addr:0x021fdb72
 gItemInfoStringPath_ov023_021fdb80 kind:data(any) addr:0x021fdb80
@@ -970,7 +970,7 @@ gExperienceShareTablePath_ov023_021fe338 kind:data(any) addr:0x021fe338
 gDownloadScriptOpcodes_ov023_021fe34c kind:data(any) addr:0x021fe34c
 gInfoDownloadCategoryKeyword_ov023_021fe3ac kind:data(any) addr:0x021fe3ac
 gMessageDownloadCategoryKeyword_ov023_021fe3b1 kind:data(any) addr:0x021fe3b1
-data_ov023_021fe3b5 kind:data(any) addr:0x021fe3b5
+gSellDownloadCategoryKeyword_ov023_021fe3b5 kind:data(any) addr:0x021fe3b5
 gDQVCDownloadCategoryKeyword_ov023_021fe3ba kind:data(any) addr:0x021fe3ba
 gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fe3c2
 gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fe3c8

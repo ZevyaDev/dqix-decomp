@@ -513,11 +513,11 @@ __sinit_ov001_02164aec kind:function(arm,size=0x88) addr:0x02166078
 .p__sinit_ov001_02166078 kind:data(word) addr:0x02166104
 gMessageCountOpcodes_ov001_02164b80 kind:data(any) addr:0x02166120
 gMessageReadOpcodes_ov001_02164b90 kind:data(any) addr:0x02166130
-data_ov001_02164ba0 kind:data(any) addr:0x02166140
+gTimeOfDayDurations_ov001_02164ba0 kind:data(any) addr:0x02166140
 gEnemyPathMarker_ov001_02164bb0 kind:data(any) addr:0x02166150
 gSubCharacterPathMarker_ov001_02164bb6 kind:data(any) addr:0x02166156
 gSPRExtension_ov001_02164bc0 kind:data(any) addr:0x02166160
-data_ov001_02166165 kind:data(any) addr:0x02166165
+gSleepingSpriteSuffix_ov001_02164bc5 kind:data(any) addr:0x02166165
 gStringFormat_ov001_02164bc8 kind:data(any) addr:0x02166168
 gCCHRExtension_ov001_02164bcb kind:data(any) addr:0x0216616b
 gStandAnimationName_ov001_02164bd1 kind:data(any) addr:0x02166171
@@ -553,7 +553,7 @@ gSubCharacterPathMarker_ov001_02165758 kind:data(any) addr:0x02166d1c
 gNSBMDExtension_ov001_02165762 kind:data(any) addr:0x02166d26
 gStandAnimationName_ov001_02165769 kind:data(any) addr:0x02166d2d
 gCCHRExtension_ov001_0216576f kind:data(any) addr:0x02166d33
-data_ov001_02165775 kind:data(any) addr:0x02166d39
+gHiddenEffectModelPath_ov001_02165775 kind:data(any) addr:0x02166d39
 gNSBCAExtension_ov001_02165791 kind:data(any) addr:0x02166d55
 gNSBMAExtension_ov001_02165798 kind:data(any) addr:0x02166d5c
 gNSBTPExtension_ov001_0216579f kind:data(any) addr:0x02166d63
@@ -561,7 +561,7 @@ gNSBTAExtension_ov001_021657a6 kind:data(any) addr:0x02166d6a
 gSPRExtension_ov001_021657ad kind:data(any) addr:0x02166d71
 gNPCSpritePathFormat_ov001_021657b2 kind:data(any) addr:0x02166d76
 gNPCSpriteBaseNamePathFormat_ov001_021657be kind:data(any) addr:0x02166d82
-data_ov001_02166d92 kind:data(any) addr:0x02166d92
+gSleepingSpriteSuffix_ov001_021657ce kind:data(any) addr:0x02166d92
 gStringFormat_ov001_021657d1 kind:data(any) addr:0x02166d95
 gNPCSpriteFileNameFormat_ov001_021657d4 kind:data(any) addr:0x02166d98
 gRunAnimationName_ov001_021657db kind:data(any) addr:0x02166d9f

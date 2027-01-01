@@ -7,7 +7,7 @@ extern "C" void* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, in
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, unsigned short messageId, short targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 
-extern unsigned int data_ov025_021ef9a4;
+extern unsigned int gBACTPlaybackFlags_ov025_021ef9a4;
 
 struct Struct_ov025_021eabd0 {
     char unknown_0_[9];
@@ -58,8 +58,8 @@ extern "C" ARM void QueueReflectedActionSideMessage_ov025_021eabd0(char* bactRes
     QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, messageId, targetIndex, messageKind, 0, -1, 0);
     bactResources[0x5cc] = 1;
     if (isPartySide != 0) {
-        data_ov025_021ef9a4 |= 0x800;
+        gBACTPlaybackFlags_ov025_021ef9a4 |= 0x800;
     } else {
-        data_ov025_021ef9a4 |= 0x4000;
+        gBACTPlaybackFlags_ov025_021ef9a4 |= 0x4000;
     }
 }

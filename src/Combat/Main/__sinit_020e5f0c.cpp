@@ -4,7 +4,7 @@
 
 extern "C" void ConstructFlagManager_02064d1c(void* flagManager);
 
-extern float data_020f05ac[4];
+extern float gTimeOfDayDurations_020f05ac[4];
 extern float data_02108830[5];
 extern char gFlagManager_02108844;
 
@@ -14,12 +14,12 @@ extern "C" __declspec(initcode) ARM void __sinit_020e5f0c(void) {
     float var0;
     float var1;
     float var2;
-    data_02108830[4] = data_020f05ac[0] + data_020f05ac[1] + data_020f05ac[3] + data_020f05ac[2];
-    var0 = data_02108830[3] + data_020f05ac[0];
-    var1 = data_020f05ac[1];
+    data_02108830[4] = gTimeOfDayDurations_020f05ac[0] + gTimeOfDayDurations_020f05ac[1] + gTimeOfDayDurations_020f05ac[3] + gTimeOfDayDurations_020f05ac[2];
+    var0 = data_02108830[3] + gTimeOfDayDurations_020f05ac[0];
+    var1 = gTimeOfDayDurations_020f05ac[1];
     data_02108830[2] = var0;
     var0 = var0 + var1;
-    var2 = data_020f05ac[3];
+    var2 = gTimeOfDayDurations_020f05ac[3];
     data_02108830[1] = var0;
     var0 = var0 + var2;
     data_02108830[0] = var0;

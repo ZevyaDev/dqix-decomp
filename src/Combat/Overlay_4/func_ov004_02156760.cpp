@@ -6,35 +6,35 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void** objectList, int id);
 extern "C" unsigned int func_ov023_021f6f10(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-// USA: func_ov004_02156760
+// USA: ResetAccoladeListPageNumbers_ov004_02156760
 // KEEP-NAME
-extern "C" ARM int func_ov004_02156760(void* arg0) {
-    BattleRecords_02061c04 var0;
-    char* var1 = (char*)FindMenuObjectById_ov023_021f6880((void**)GetMenuObjectList_ov011_021849c8(arg0), 3);
-    if (var1 == 0) {
+extern "C" ARM int ResetAccoladeListPageNumbers_ov004_02156760(void* menu) {
+    BattleRecords_02061c04 battleRecords;
+    char* grid = (char*)FindMenuObjectById_ov023_021f6880((void**)GetMenuObjectList_ov011_021849c8(menu), 3);
+    if (grid == 0) {
         return 0;
     }
-    if (func_ov023_021f6f10(var1) != 7) {
+    if (func_ov023_021f6f10(grid) != 7) {
         return 0;
     }
-    GetBattleRecords_020ac4c0(&var0);
+    GetBattleRecords_020ac4c0(&battleRecords);
 #if defined(jpn)
-    const unsigned int var2 = 16;
+    const unsigned int entriesPerPage = 16;
 #else
-    const unsigned int var2 = 12;
+    const unsigned int entriesPerPage = 12;
 #endif
-    unsigned int var3;
-    unsigned int var4 = var0.accoladeCount_10_0_;
-    var3 = var4 / var2;
-    unsigned int var5 = var4 % var2;
-    if (var5 != 0) {
-        var3 = var3 + 1;
+    unsigned int pageCount;
+    unsigned int accoladeCount = battleRecords.accoladeCount_10_0_;
+    pageCount = accoladeCount / entriesPerPage;
+    unsigned int remainder = accoladeCount % entriesPerPage;
+    if (remainder != 0) {
+        pageCount = pageCount + 1;
     }
-    if (var3 != 0) {
-        *(unsigned short*)(var1 + 0x5c) = 0;
-        *(unsigned short*)(var1 + 0x5e) = var3;
+    if (pageCount != 0) {
+        *(unsigned short*)(grid + 0x5c) = 0;
+        *(unsigned short*)(grid + 0x5e) = pageCount;
         return 0;
     }
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x66);
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x66);
     return 0;
 }

@@ -15,12 +15,9 @@ unsigned char unknown1_0_[0x1c];
 unsigned int unknown_1c_; };
 extern struct Struct_ov023_021ff9e0_5 gItemInfoPanelContext_ov023_021ff9e0;
 
-#if defined(jpn)
-#define data_ov023_021fda60 data_ov023_021fcd24
-#endif
 
 struct Struct_ov023_021fda60 { unsigned char unknown_0_[0x40]; Type_ov002_02156178 unknown_40_; };
-extern struct Struct_ov023_021fda60 data_ov023_021fda60;
+extern struct Struct_ov023_021fda60 gItemInfoPanelLayoutExtension_ov023_021fda60;
 
 extern unsigned char gItemInfoPanelSparkles_ov023_021ffa0c;
 
@@ -31,7 +28,7 @@ extern struct Struct_ov023_021fda88 gItemInfoPanelStateMethods_ov023_021fda88[];
 extern "C" ARM int UpdateItemInfoPanel_ov023_021dc488(void* panel) {
     func_ov023_021db110(&gItemInfoPanelSparkles_ov023_021ffa0c);
     if (!(gItemInfoPanelContext_ov023_021ff9e0.unknown_1c_ & 1)) {
-        data_ov023_021fda60.unknown_40_ = gNullMemberFunctionPointer_020e6d5c;
+        gItemInfoPanelLayoutExtension_ov023_021fda60.unknown_40_ = gNullMemberFunctionPointer_020e6d5c;
         gItemInfoPanelContext_ov023_021ff9e0.unknown_1c_ |= 1;
     }
     unsigned char state = *((unsigned char*)panel

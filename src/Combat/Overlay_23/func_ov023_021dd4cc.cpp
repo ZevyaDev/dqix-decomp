@@ -7,8 +7,8 @@ extern char data_ov023_021fce18[];
 extern char gItemInfoSpritePath_ov023_jpn_021fce2d[];
 enum { Enum_ov023_021dd4cc_1908 = 0x6f0, Enum_ov023_021dd4cc_1917 = 0x6f9, Enum_ov023_021dd4cc_1786 = 0x6fa, Enum_ov023_021dd4cc_1788 = 0x6fc };
 #else
-extern char data_ov023_021fdb40[];
-extern char data_ov023_021fdb52[];
+extern char gIngredientInfoSpritePath_ov023_021fdb40[];
+extern char gIngredientInfoSpriteFileName_ov023_021fdb52[];
 extern char gItemInfoSpritePath_ov023_021fdb60[];
 extern char gItemInfoSpriteFileName_ov023_021fdb72[];
 enum { Enum_ov023_021dd4cc_1908 = 0x774, Enum_ov023_021dd4cc_1917 = 0x77d, Enum_ov023_021dd4cc_1918 = 0x77e, Enum_ov023_021dd4cc_1920 = 0x780 };
@@ -47,7 +47,7 @@ extern "C" ARM void RequestItemInfoPanelSpriteSet_ov023_021dd4cc(Struct_ov023_02
 #if defined(jpn)
         spriteLoadTaskId = backgroundLoader->QueueLoadFile(data_ov023_021fce18, NULL);
 #else
-        spriteLoadTaskId = backgroundLoader->QueueLoadFileInGP2(data_ov023_021fdb40, data_ov023_021fdb52, NULL);
+        spriteLoadTaskId = backgroundLoader->QueueLoadFileInGP2(gIngredientInfoSpritePath_ov023_021fdb40, gIngredientInfoSpriteFileName_ov023_021fdb52, NULL);
 #endif
     } else {
 #if defined(jpn)

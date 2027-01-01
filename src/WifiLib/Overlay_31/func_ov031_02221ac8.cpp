@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-extern "C" const unsigned int data_ov031_02248110[256];   // Td0
-extern "C" const unsigned int data_ov031_02248510[256];   // Td1
-extern "C" const unsigned int data_ov031_02246110[256];   // Td2
-extern "C" const unsigned int data_ov031_02246510[256];   // Td3
-extern "C" const unsigned int data_ov031_02246910[256];   // Td4
+extern "C" const unsigned int gDecryptionTopByteTable_ov031_02248110[256];   // Td0
+extern "C" const unsigned int gDecryptionSecondByteTable_ov031_02248510[256];   // Td1
+extern "C" const unsigned int gDecryptionThirdByteTable_ov031_02246110[256];   // Td2
+extern "C" const unsigned int gDecryptionBottomByteTable_ov031_02246510[256];   // Td3
+extern "C" const unsigned int gDecryptionSubstitutionTable_ov031_02246910[256];   // Td4
 
-#define Td0 data_ov031_02248110
-#define Td1 data_ov031_02248510
-#define Td2 data_ov031_02246110
-#define Td3 data_ov031_02246510
-#define Td4 data_ov031_02246910
+#define Td0 gDecryptionTopByteTable_ov031_02248110
+#define Td1 gDecryptionSecondByteTable_ov031_02248510
+#define Td2 gDecryptionThirdByteTable_ov031_02246110
+#define Td3 gDecryptionBottomByteTable_ov031_02246510
+#define Td4 gDecryptionSubstitutionTable_ov031_02246910
 
 #define GETU32(p) \
     (((unsigned int)(p)[0] << 24) ^ ((unsigned int)(p)[1] << 16) ^ \

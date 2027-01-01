@@ -41,5 +41,5 @@ gProjectNameText_ov020_0218dc82 kind:data(any) addr:0x0218e4fa
 gCompanyNameText_ov020_0218dc91 kind:data(any) addr:0x0218e54f
 gBootMenuBGPath_ov020_0218dc9d kind:data(any) addr:0x0218e55b
 gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca kind:data(any) addr:0x0218e571
-data_ov020_0218dce2 kind:data(any) addr:0x0218e589
+gSquareEnixLogoBGPath_ov020_0218dce2 kind:data(any) addr:0x0218e589
 gLevelFiveLogoBGPath_ov020_0218dcf8 kind:data(any) addr:0x0218e59f

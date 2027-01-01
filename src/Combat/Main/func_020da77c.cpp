@@ -5,7 +5,7 @@ extern const char gShipEffectPathFormat_020f2889[];
 extern const char gShipEffectName_020f28a1[];
 extern const char gLinerEffectName_020f28a6[];
 extern const char gEffectPathFormat_020f28ac[];
-extern const char data_020f28bb[];
+extern const char gStarflightEffectFileName_020f28bb[];
 
 extern "C" int sprintf(char*, const char*, ...);
 
@@ -65,7 +65,7 @@ extern "C" ARM int StartVehicleEffectLoad_020da77c(Struct_020da77c_2* vehicleEff
         loadTaskId = loader->QueueLoadGP1(filePath, allocator);
         break;
     case 3:
-        sprintf(filePath, gEffectPathFormat_020f28ac, data_020f28bb);
+        sprintf(filePath, gEffectPathFormat_020f28ac, gStarflightEffectFileName_020f28bb);
         loadTaskId = loader->QueueLoadFile(filePath, allocator);
         break;
     }

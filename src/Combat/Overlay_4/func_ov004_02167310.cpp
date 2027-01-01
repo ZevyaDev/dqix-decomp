@@ -18,16 +18,16 @@ extern void* gQuestList_ov004_0217101c;
 #define CurrentBase0217101c gQuestList_ov004_0217101c
 #endif
 
-// USA: func_ov004_02167310
-extern "C" ARM int func_ov004_02167310(void* arg0) {
-    void* var0 = CurrentBase0217101c;
-    int var1 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380((void*)var1);
+// USA: SetSelectedQuestTitleMessageString_ov004_02167310
+extern "C" ARM int SetSelectedQuestTitleMessageString_ov004_02167310(void* menu) {
+    void* questList = CurrentBase0217101c;
+    int messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380((void*)messageWindow);
     int var2;
-    int var3 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var2);
-    QuestMessage_0208d994* var4 = FindQuestMessage_0208d994((QuestMessageList_0208bf78_5*)((char*)var0 + 0xc), var3);
-    if (var4) {
-        SetMessageString_02046574((Struct_02046574_2*)var1, 0, *(char**)((char*)var4 + 0x4));
+    int questNumber = GetSelectedQuestNumber_ov004_021666bc(menu, &var2);
+    QuestMessage_0208d994* questMessage = FindQuestMessage_0208d994((QuestMessageList_0208bf78_5*)((char*)questList + 0xc), questNumber);
+    if (questMessage) {
+        SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)((char*)questMessage + 0x4));
     }
     return 0;
 }

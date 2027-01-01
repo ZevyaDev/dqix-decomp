@@ -324,7 +324,7 @@ __sinit_ov025_021ef310 kind:function(arm,size=0x88) addr:0x021ef5f4
 .p__sinit_ov025_021ef4e4 kind:data(word) addr:0x021ef67c
 .p__sinit_ov025_021ef56c kind:data(word) addr:0x021ef680
 .p__sinit_ov025_021ef5f4 kind:data(word) addr:0x021ef684
-data_ov025_021ef3c0 kind:data(any) addr:0x021ef6a0
+gTimeOfDayDurations_ov025_021ef3c0 kind:data(any) addr:0x021ef6a0
 gDodgeAnimationName_ov025_021ef3d0 kind:data(any) addr:0x021ef6b0
 gPrimaryCounterAnimationName_ov025_021ef3d5 kind:data(any) addr:0x021ef6b5
 gCounterAnimationName_ov025_021ef3e0 kind:data(any) addr:0x021ef6c0
@@ -394,7 +394,7 @@ data_ov025_021ef960 kind:bss addr:0x021efc20
 _ZZ21inline_ov025_021dcf14vE1s kind:bss addr:0x021efc34
 data_ov025_021ef988 kind:bss addr:0x021efc48
 gBACTState_ov025_021ef994 kind:bss addr:0x021efc4c
-data_ov025_021ef9a4 kind:bss addr:0x021efc54
+gBACTPlaybackFlags_ov025_021ef9a4 kind:bss addr:0x021efc54
 data_ov025_021ef990 kind:bss addr:0x021efc5c
 gBACTCommandState_ov025_021ef9a8 kind:bss addr:0x021efc68
 data_ov025_021ef9c0 kind:bss addr:0x021efc80

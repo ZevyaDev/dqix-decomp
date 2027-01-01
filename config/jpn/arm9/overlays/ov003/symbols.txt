@@ -548,7 +548,7 @@ gEmptyOptionName_ov003_0217fe7e kind:data(any) addr:0x0217e68d
 data_ov003_0217e68e kind:data(any) addr:0x0217e68e
 data_ov003_0217e696 kind:data(any) addr:0x0217e696
 gMenuEntrySeparatorText_ov003_0217fe7f kind:data(any) addr:0x0217e698
-data_ov003_0217fe84 kind:data(any) addr:0x0217e69c
+gTimeOfDayDurations_ov003_0217fe84 kind:data(any) addr:0x0217e69c
 gInnStateHandlers_ov003_0217fe94 kind:data(any) addr:0x0217e6ac
 data_ov003_0217e6d4 kind:data(any) addr:0x0217e6d4
 data_ov003_0217e6ee kind:data(any) addr:0x0217e6ee

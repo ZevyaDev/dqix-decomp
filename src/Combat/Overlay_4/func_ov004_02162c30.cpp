@@ -16,17 +16,17 @@ extern unsigned char gLearnedSkillLists_ov004_02170b90;
 #define D021707e8 ((char*)&data_ov004_021707e8)
 #define D02170b90 ((char*)&gLearnedSkillLists_ov004_02170b90)
 
-// USA: func_ov004_02162c30
-extern "C" ARM int func_ov004_02162c30(void* arg0) {
+// USA: ShowNextAttributesCategory_ov004_02162c30
+extern "C" ARM int ShowNextAttributesCategory_ov004_02162c30(void* menu) {
 #if defined(jpn)
     if (*(unsigned char*)(D021707e8 + 0xb) == 1) return 0;
 #else
     if (*(unsigned char*)(D021707e8 + 0) == 1) return 0;
 #endif
 
-    void* var0 = *(void**)(D021707e8 + 0x1c);
-    if (!HasPartyMember_ov004_0215f74c((int)arg0, (int)var0)) {
-        ShowNextMemberAttributes_ov004_0215fdfc(arg0);
+    void* memberIndex = *(void**)(D021707e8 + 0x1c);
+    if (!HasPartyMember_ov004_0215f74c((int)menu, (int)memberIndex)) {
+        ShowNextMemberAttributes_ov004_0215fdfc(menu);
         return 0;
     }
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
         *(unsigned char*)(D021707e8 + 6) = *(signed char*)(D021707e8 + 5);
 #endif
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x65);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x65);
         break;
     case 1:
 #if defined(jpn)
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
         *(unsigned char*)(D021707e8 + 6) = *(unsigned char*)(D02170b90 + 0x23f);
 #endif
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x66);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x66);
         break;
     case 2:
 #if defined(jpn)
@@ -59,8 +59,8 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
         *(unsigned char*)(D021707e8 + 6) = *(unsigned char*)(D02170b90 + 0x47f);
 #endif
-        BuildLearnedSkillLists_ov004_0215eb40(arg0);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x67);
+        BuildLearnedSkillLists_ov004_0215eb40(menu);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x67);
         break;
     case 3:
 #if defined(jpn)
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
         *(unsigned char*)(D021707e8 + 6) = 1;
 #endif
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x68);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x68);
         break;
     case 4:
 #if defined(jpn)
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
         *(unsigned char*)(D021707e8 + 6) = *(signed char*)(D021707e8 + 9);
         *(unsigned char*)(D021707e8 + 8) = *(unsigned char*)(D021707e8 + 3);
 #endif
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x64);
         break;
     }
 
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
     *(unsigned char*)(D021707e8 + 0) = 0;
 #endif
-    func_ov023_021f66bc(arg0, 0x84, (void*)1);
+    func_ov023_021f66bc(menu, 0x84, (void*)1);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 0;
 }

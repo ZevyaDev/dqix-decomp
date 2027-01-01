@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern "C" const unsigned int data_ov031_02247d10[256];
-extern "C" const unsigned int data_ov031_022460e8[10];
+extern "C" const unsigned int gEncryptionSubstitutionTable_ov031_02247d10[256];
+extern "C" const unsigned int gEncryptionRoundConstants_ov031_022460e8[10];
 
-#define Te4 data_ov031_02247d10
-#define rcon data_ov031_022460e8
+#define Te4 gEncryptionSubstitutionTable_ov031_02247d10
+#define rcon gEncryptionRoundConstants_ov031_022460e8
 
 #define GETU32(p) \
     (((unsigned int)(p)[0] << 24) ^ ((unsigned int)(p)[1] << 16) ^ \

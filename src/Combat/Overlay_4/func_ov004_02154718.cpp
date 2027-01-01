@@ -4,13 +4,13 @@ extern "C" void ShowCollectedWeaponCount_ov004_02154618(void* menu);
 extern "C" void* FindMenuWindowById_ov004_02153944(void* menu, int id);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
-// USA: func_ov004_02154718
-extern "C" ARM void* func_ov004_02154718(void* arg0) {
-    void* var0;
-    ShowCollectedWeaponCount_ov004_02154618(arg0);
-    var0 = FindMenuWindowById_ov004_02153944(arg0, 0x37);
-    if (var0) {
-        RedrawMenuWindow_ov023_021f809c(var0, arg0);
+// USA: RefreshCollectedWeaponCountWindow_ov004_02154718
+extern "C" ARM void* RefreshCollectedWeaponCountWindow_ov004_02154718(void* menu) {
+    void* window;
+    ShowCollectedWeaponCount_ov004_02154618(menu);
+    window = FindMenuWindowById_ov004_02153944(menu, 0x37);
+    if (window) {
+        RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     return 0;
 }

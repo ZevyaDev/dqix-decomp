@@ -19,22 +19,22 @@ extern Struct_ov004_021707e8_10 data_ov004_021707e8;
 
 static inline int inline_ov004_02163304(char* arg0) { SDK_NULL_ASSERT(arg0); return *(unsigned short*)arg0; }
 
-// USA: func_ov004_02163304
-extern "C" ARM int func_ov004_02163304(void* arg0) {
-    int var0 = 3;
-    char* var1 = (char*)GetZone3D_02012fe4();
-    char* var2 = var1 + 0x840;
-    if (var2 != NULL && IsQuestersRestZone_020981e4((int)var2, inline_ov004_02163304(var1))) {
-        var0 = 7;
+// USA: AllocateAttributesTextBuffers_ov004_02163304
+extern "C" ARM int AllocateAttributesTextBuffers_ov004_02163304(void* menu) {
+    int heapId = 3;
+    char* zone3D = (char*)GetZone3D_02012fe4();
+    char* questersRest = zone3D + 0x840;
+    if (questersRest != NULL && IsQuestersRestZone_020981e4((int)questersRest, inline_ov004_02163304(zone3D))) {
+        heapId = 7;
     }
-    char* var3 = (char*)func_ov011_021845f8(arg0, var0);
-    SafeAllocator* var4 = (SafeAllocator*)(var3 + 4);
+    char* heap = (char*)func_ov011_021845f8(menu, heapId);
+    SafeAllocator* allocator = (SafeAllocator*)(heap + 4);
 
-    data_ov004_021707e8.pItemNameBuffer_18_ = var4->Allocate(0x1000);
+    data_ov004_021707e8.pItemNameBuffer_18_ = allocator->Allocate(0x1000);
     memset(data_ov004_021707e8.pItemNameBuffer_18_, 0, 0x1000);
-    data_ov004_021707e8.pSkillEntryNameBuffer_c_ = var4->Allocate(0x800);
+    data_ov004_021707e8.pSkillEntryNameBuffer_c_ = allocator->Allocate(0x800);
     memset(data_ov004_021707e8.pSkillEntryNameBuffer_c_, 0, 0x800);
-    data_ov004_021707e8.pVocationTextBuffer_28_ = var4->Allocate(0x80);
+    data_ov004_021707e8.pVocationTextBuffer_28_ = allocator->Allocate(0x80);
     memset(data_ov004_021707e8.pVocationTextBuffer_28_, 0, 0x80);
     return 0;
 }

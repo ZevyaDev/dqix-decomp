@@ -11,15 +11,15 @@ extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 struct Struct_0208becc;
 extern "C" void SetQuestDisplayQuest_0208becc(struct Struct_0208becc* display, int questNumber, unsigned char isExtraQuest);
 
-// USA: func_ov004_021675fc
-extern "C" ARM int func_ov004_021675fc(void* arg0) {
-    int var0;
-    RefreshQuestList_ov004_02166bd8(arg0);
-    int var1 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var0);
-    unsigned char var2 = *(unsigned char*)&var0;
-    void* var3 = FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
-    if (var3) {
-        SetQuestDisplayQuest_0208becc((struct Struct_0208becc*)((char*)var3 + 0x34), var1, var2);
+// USA: RefreshQuestListAndDisplay_ov004_021675fc
+extern "C" ARM int RefreshQuestListAndDisplay_ov004_021675fc(void* menu) {
+    int isExtraQuest;
+    RefreshQuestList_ov004_02166bd8(menu);
+    int questNumber = GetSelectedQuestNumber_ov004_021666bc(menu, &isExtraQuest);
+    unsigned char isShownQuestExtra = *(unsigned char*)&isExtraQuest;
+    void* questDisplayObject = FindMenuQuestDisplay_ov004_02165e70(menu, 7);
+    if (questDisplayObject) {
+        SetQuestDisplayQuest_0208becc((struct Struct_0208becc*)((char*)questDisplayObject + 0x34), questNumber, isShownQuestExtra);
     }
     return 0;
 }

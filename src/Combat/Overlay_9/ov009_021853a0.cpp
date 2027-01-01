@@ -838,7 +838,7 @@ extern const char gCharacterModelArchivePath_ov009_0218acd9[];
 extern const char gProtagonistCreationKeyListPath_ov009_0218acf4[];
 extern const char gCompanionCreationKeyListPath_ov009_0218ad0d[];
 extern const char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
-extern const char data_ov009_0218ad28[];
+extern const char gSpaceKeyCharacter_ov009_0218ad28[];
 extern char data_ov009_0218bc59[];
 extern const char gStringFormat_020ef078[];
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;

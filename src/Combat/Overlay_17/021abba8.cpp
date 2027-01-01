@@ -113,7 +113,7 @@ extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* 
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
 
-extern char data_ov017_021d78da;
+extern char gEvacEffectPath_ov017_021d78da;
 extern char gRealmOfTheMightyMenuFileName_ov017_021d78f1;
 extern char gSoundEffectManager_02108760;
 extern AllocatorUnion gMainHeap_02114e20;
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
             SetFlags00(gameResources, 0x10);
             CancelFontLoad_02094ab0(GetFontLoader_02094a00());
             ReleaseFileTablesForSpace_020a0cc4(0x2800);
-            task->loadTaskId_24_ = loader->QueueLoadFile(&data_ov017_021d78da, NULL);
+            task->loadTaskId_24_ = loader->QueueLoadFile(&gEvacEffectPath_ov017_021d78da, NULL);
             task->step_8_++;
         }
     } else if (task->step_8_ == 1) {

@@ -739,7 +739,7 @@ extern const unsigned short gCompanionCreationSubTextWindowScreenDataSizes_ov009
 extern const char gProtagonistCreationKeyListPath_ov009_0218acf4[];
 extern const char gCompanionCreationKeyListPath_ov009_0218ad0d[];
 extern const char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
-extern const char data_ov009_0218ad28[];
+extern const char gSpaceKeyCharacter_ov009_0218ad28[];
 
 #if defined(jpn)
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
@@ -1197,7 +1197,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
                 LoadKeyList_ov003_0215e6f8(menu->pKeyList_c4_, &menu->allocators_0_[8], keyboardFile, keyboardFileLength);
                 menu->pKeyboard_c0_->pKeyList_4_ = menu->pKeyList_c4_;
                 ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, gKeyboardInitialKeyCharacter_ov009_0218ad26);
-                unsigned char* spaceKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad28);
+                unsigned char* spaceKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, gSpaceKeyCharacter_ov009_0218ad28);
                 if (spaceKey != NULL)
                     spaceKey[0xf] = 1;
             }

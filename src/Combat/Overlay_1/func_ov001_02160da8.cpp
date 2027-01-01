@@ -38,7 +38,7 @@ extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11*);
 extern SafeAllocator* data_ov001_021658b8[];
 extern const char gMONExtension_ov001_02165728[];
 extern const char gDataPathFormat_ov001_02165745[];
-extern const char data_ov001_02165775[];
+extern const char gHiddenEffectModelPath_ov001_02165775[];
 extern const char gNPCSpritePathFormat_ov001_021657b2[];
 
 // USA: func_ov001_02160da8
@@ -132,7 +132,7 @@ extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
     }
     case 8:
         if (arg1 < 2) return 0;
-        sprintf(var1->unknown_8_.unknown_0_, data_ov001_02165775);
+        sprintf(var1->unknown_8_.unknown_0_, gHiddenEffectModelPath_ov001_02165775);
         var1->actorIndex_1_ = GetScriptValueAsInt_ov017_021d60f4(arg0 + 1);
         var1->index_2_ = var2->unknown_fb_3_ + 160;
         ++var2->unknown_fb_3_;

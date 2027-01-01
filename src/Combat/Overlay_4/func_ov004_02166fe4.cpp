@@ -24,19 +24,19 @@ struct Struct_ov004_02166fe4 {
     unsigned char isSortedByStatus_50_7_ : 1;
 };
 
-// USA: func_ov004_02166fe4
-extern "C" ARM int func_ov004_02166fe4(void* arg0) {
+// USA: ToggleQuestListSortOrder_ov004_02166fe4
+extern "C" ARM int ToggleQuestListSortOrder_ov004_02166fe4(void* menu) {
     int var0;
-    int var1 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var0);
+    int questNumber = GetSelectedQuestNumber_ov004_021666bc(menu, &var0);
 
-    struct Struct_ov004_02166fe4* var2 = (struct Struct_ov004_02166fe4*)CONTEXT_VALUE;
-    var2->isSortedByStatus_50_7_ = var2->isSortedByStatus_50_7_ + 1;
+    struct Struct_ov004_02166fe4* questList = (struct Struct_ov004_02166fe4*)CONTEXT_VALUE;
+    questList->isSortedByStatus_50_7_ = questList->isSortedByStatus_50_7_ + 1;
 
-    RefreshQuestListModeLabels_ov004_02166608(arg0);
+    RefreshQuestListModeLabels_ov004_02166608(menu);
     ClearShownQuestList_ov004_021660f4();
     BuildShownQuestList_ov004_02165f2c();
-    MoveQuestListCursorToQuest_ov004_02166730(arg0, var1);
-    RefreshQuestList_ov004_02166bd8(arg0);
+    MoveQuestListCursorToQuest_ov004_02166730(menu, questNumber);
+    RefreshQuestList_ov004_02166bd8(menu);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 0;
 }
