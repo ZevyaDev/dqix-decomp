@@ -7,9 +7,9 @@ struct Struct_02033f6c {
     unsigned short unknown_6_;
 };
 
-extern "C" void func_02033f7c(struct Struct_02033f6c* arg0, struct Struct_02033f6c* arg1);
+extern "C" void CopySurfaceAttributes_02033f7c(struct Struct_02033f6c* destination, struct Struct_02033f6c* source);
 
 // USA: SetGroundAttributes_02033f6c
 extern "C" ARM void SetGroundAttributes_02033f6c(void* object, struct Struct_02033f6c* groundAttributes) {
-    func_02033f7c((struct Struct_02033f6c*)((char*)object + 0x114), groundAttributes);
+    CopySurfaceAttributes_02033f7c((struct Struct_02033f6c*)((char*)object + 0x114), groundAttributes);
 }

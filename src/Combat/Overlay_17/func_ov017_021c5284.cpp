@@ -40,22 +40,22 @@ struct Struct_ov017_021c5284 {
     unsigned char timeOfDayIndex_10_;
 };
 
-// USA: func_ov017_021c5284
-extern "C" ARM void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0) {
-    void* var0 = func_0202ae24();
+// USA: QueueBattleRequestPacket_ov017_021c5284
+extern "C" ARM void QueueBattleRequestPacket_ov017_021c5284(Struct_ov017_021b7284_10* startNotice) {
+    void* packetQueue = func_0202ae24();
 
-    Struct_ov017_021c5284 var1;
-    var1.kind_0_ = 0x3d;
-    var1.battleId_4_ = arg0->battleId_0_;
-    var1.battleZoneId_6_ = arg0->battleZoneId_2_;
-    var1.protagonistObjectIndex_8_ = arg0->protagonistObjectIndex_4_;
-    var1.unknown_9_ = arg0->isShipEncounter_5_;
-    var1.encounterGroupId_a_ = arg0->encounterGroupId_6_;
-    var1.surpriseSide_c_ = arg0->surpriseSide_8_;
-    var1.unknown_d_ = arg0->unknown_9_;
-    var1.scriptedBattleId_e_ = arg0->scriptedBattleId_a_;
-    var1.timeOfDayIndex_10_ = arg0->timeOfDayIndex_c_;
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    Struct_ov017_021c5284 packet;
+    packet.kind_0_ = 0x3d;
+    packet.battleId_4_ = startNotice->battleId_0_;
+    packet.battleZoneId_6_ = startNotice->battleZoneId_2_;
+    packet.protagonistObjectIndex_8_ = startNotice->protagonistObjectIndex_4_;
+    packet.unknown_9_ = startNotice->isShipEncounter_5_;
+    packet.encounterGroupId_a_ = startNotice->encounterGroupId_6_;
+    packet.surpriseSide_c_ = startNotice->surpriseSide_8_;
+    packet.unknown_d_ = startNotice->unknown_9_;
+    packet.scriptedBattleId_e_ = startNotice->scriptedBattleId_a_;
+    packet.timeOfDayIndex_10_ = startNotice->timeOfDayIndex_c_;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 
     func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508()) {

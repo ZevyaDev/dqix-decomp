@@ -54,7 +54,7 @@ struct Struct_020bc2f0_4
     unsigned short unknown_42_;
 };
 
-extern "C" unsigned long func_020d29f4();
+extern "C" unsigned long ReadActiveSoundSlotMask_020d29f4();
 extern "C" int IsSoundCommandBatchDone_020d2718(unsigned int batchNumber);
 extern "C" void ReleaseSoundSlot_020bc79c(Struct_020bc2f0_4* slot);
 extern "C" void AdvanceVolumeFade_020c0260(Struct_020bc180_2* fade);
@@ -85,7 +85,7 @@ extern "C" ARM void func_020bc2f0()
     unsigned long var2;
     int var3;
 
-    var2 = func_020d29f4();
+    var2 = ReadActiveSoundSlotMask_020d29f4();
 
     var0 = inline_020bc2f0_2(NULL);
     if (var0 == NULL)

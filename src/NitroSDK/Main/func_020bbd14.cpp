@@ -3,11 +3,11 @@
 extern "C" void func_020d21c0(void);
 extern "C" void func_020bbdd8(void);
 extern "C" void func_020bbe10(void);
-extern "C" void func_020bbf18(void);
+extern "C" void ClearSoundResourceMasks_020bbf18(void);
 extern "C" void func_020bce9c(void);
 extern "C" void InitializeSoundSlotsAndGroups_020bc23c(void);
 
-struct Struct_0210cfd0 { char unknown_0_[8]; struct Struct_0210cfd0* unknown_8_; };
+struct Struct_0210cfd0 { char unknown_0_[8]; struct Struct_0210cfd0* pNext_8_; };
 extern "C" void func_020cef34(struct Struct_0210cfd0* arg0);
 
 struct Struct_0210cfdc { char unknown_0_[8]; struct Struct_0210cfdc* unknown_8_; };
@@ -41,7 +41,7 @@ extern "C" ARM void func_020bbd14(void) {
     data_0210cfc0.wakeCallbackUserdata_20_ = 0;
     func_020cef34(&gSoundSleepCallback_0210cfd0);
     func_020cef4c(&gSoundWakeCallback_0210cfdc);
-    func_020bbf18();
+    ClearSoundResourceMasks_020bbf18();
     func_020bce9c();
     InitializeSoundSlotsAndGroups_020bc23c();
     data_0210cfc0.unknown_0_ = -1;

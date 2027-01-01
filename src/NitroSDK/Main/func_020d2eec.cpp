@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" void func_020d21f8(void);
-extern "C" void func_020d220c(void);
+extern "C" void LockSoundDataMutex_020d21f8(void);
+extern "C" void UnlockSoundDataMutex_020d220c(void);
 
 struct Struct_020d2eec { char unknown_0_[0x3c]; int entryAddresses_3c_[1]; };
 
@@ -9,7 +9,7 @@ struct Struct_020d2eec { char unknown_0_[0x3c]; int entryAddresses_3c_[1]; };
 extern "C" ARM void* GetSoundFileEntryAddress_020d2eec(void* fileData, int entryIndex) {
     void* entryAddress;
     int storedValue;
-    func_020d21f8();
+    LockSoundDataMutex_020d21f8();
     storedValue = ((struct Struct_020d2eec*)fileData)->entryAddresses_3c_[entryIndex];
     if (storedValue != 0) {
         if ((unsigned int)storedValue < 0x2000000) {
@@ -20,6 +20,6 @@ extern "C" ARM void* GetSoundFileEntryAddress_020d2eec(void* fileData, int entry
     } else {
         entryAddress = NULL;
     }
-    func_020d220c();
+    UnlockSoundDataMutex_020d220c();
     return entryAddress;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" void func_020d21f8(void);
-extern "C" void func_020d220c(void);
+extern "C" void LockSoundDataMutex_020d21f8(void);
+extern "C" void UnlockSoundDataMutex_020d220c(void);
 void CleanCacheRange(const void* addr, unsigned int size);
 
 struct Struct_020d2c98 {
@@ -17,7 +17,7 @@ struct Struct_020d2c98_2 {
 extern "C" ARM void ClearLinksToSoundFile_020d2c98(int fileData) {
     struct Struct_020d2c98_2* soundFile = (struct Struct_020d2c98_2*)fileData;
     struct Struct_020d2c98* link;
-    func_020d21f8();
+    LockSoundDataMutex_020d21f8();
     link = soundFile->pFirstLink_18_;
     if (link != NULL) {
         do {
@@ -28,5 +28,5 @@ extern "C" ARM void ClearLinksToSoundFile_020d2c98(int fileData) {
             link = nextLink;
         } while (link != NULL);
     }
-    func_020d220c();
+    UnlockSoundDataMutex_020d220c();
 }

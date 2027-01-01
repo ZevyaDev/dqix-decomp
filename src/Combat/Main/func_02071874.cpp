@@ -2,7 +2,7 @@
 #include "Resource/Script.h"
 
 struct Struct_0201c1c8 {
-    int unknown_0_;
+    int type_0_;
     int unknown_4_;
 };
 
@@ -82,21 +82,21 @@ extern "C" ARM int func_02071874(struct Struct_0201c1c8* arg0) {
     InitAlchemyRecipe_02071b38(&var0);
     var0.recipeId_0_ = var1;
     var0.resultItemId_2_ = (short)((Script::Parameter*)(arg0++))->ToInt();
-    if (arg0->unknown_0_ != 0) {
+    if (arg0->type_0_ != 0) {
         var0.firstIngredientId_4_ = (short)((Script::Parameter*)(arg0++))->ToInt();
     } else {
         var0.firstIngredientId_4_ = 0;
         arg0++;
     }
     var0.unknown_a_.firstIngredientCount_0_0_ = (unsigned short)((Script::Parameter*)(arg0++))->ToInt();
-    if (arg0->unknown_0_ != 0) {
+    if (arg0->type_0_ != 0) {
         var0.secondIngredientId_6_ = (short)((Script::Parameter*)(arg0++))->ToInt();
     } else {
         var0.secondIngredientId_6_ = 0;
         arg0++;
     }
     var0.unknown_a_.secondIngredientCount_0_4_ = (unsigned short)((Script::Parameter*)(arg0++))->ToInt();
-    if (arg0->unknown_0_ != 0) {
+    if (arg0->type_0_ != 0) {
         var0.thirdIngredientId_8_ = (short)((Script::Parameter*)(arg0++))->ToInt();
     } else {
         var0.thirdIngredientId_8_ = 0;

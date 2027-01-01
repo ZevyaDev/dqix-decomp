@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/Script.h"
 
-struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_020a14fc;
 extern "C" void AllocateAccoladeTable_020a14fc(struct Struct_020a14fc* table, void* allocator, int capacity);

@@ -15,12 +15,12 @@ struct Struct_ov011_02185ac0_2 {
 };
 extern "C" struct Struct_ov011_02185ac0_2* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_02185ac0
-extern "C" ARM int func_ov011_02185ac0(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    struct Struct_ov011_02185ac0_2* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
-    if (!var2) return 0;
-    var2->pVtable_0_->pSetConfirmScriptEntry_3c_(var2, var1);
+// USA: SetCurrentMenuObjectConfirmScriptEntry_ov011_02185ac0
+extern "C" ARM int SetCurrentMenuObjectConfirmScriptEntry_ov011_02185ac0(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int entryId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    struct Struct_ov011_02185ac0_2* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), id);
+    if (!object) return 0;
+    object->pVtable_0_->pSetConfirmScriptEntry_3c_(object, entryId);
     return 1;
 }

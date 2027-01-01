@@ -20,21 +20,21 @@ extern const Struct_ov023_021fd7e4 gPlayerInfoPanelFirstPageRefreshTextMethods_o
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" int GetMessageWindow_020421a0(void);
 
-// USA: func_ov023_021e7eb0
+// USA: RefreshPlayerInfoPanelFirstPage_ov023_021e7eb0
 // JPN: func_ov023_021e8094
-extern "C" ARM void func_ov023_021e7eb0(Struct_ov023_021e7eb0_2 *arg0) {
-	Struct_ov023_021e7eb0* var0 = ((Struct_ov023_021e7eb0*)(arg0));
-	Struct_ov023_021fd7e4 var1 = gPlayerInfoPanelFirstPageRefreshTextMethods_ov023_021fd7e4;
-	int var2 = GetMessageWindow_020421a0();
-	for (unsigned char var3 = 0; var3 < 3; var3++) {
-		ClearMessageParams_02046380((void*)var2);
+extern "C" ARM void RefreshPlayerInfoPanelFirstPage_ov023_021e7eb0(Struct_ov023_021e7eb0_2 *panel) {
+	Struct_ov023_021e7eb0* playerInfoPanel = ((Struct_ov023_021e7eb0*)(panel));
+	Struct_ov023_021fd7e4 textMethods = gPlayerInfoPanelFirstPageRefreshTextMethods_ov023_021fd7e4;
+	int messageWindow = GetMessageWindow_020421a0();
+	for (unsigned char i = 0; i < 3; i++) {
+		ClearMessageParams_02046380((void*)messageWindow);
 #if defined(jpn)
-		memset(var0->pText_5d8_, 0, 0x800);
+		memset(playerInfoPanel->pText_5d8_, 0, 0x800);
 #else
-		memset(var0->pText_5d8_, 0, 0x960);
+		memset(playerInfoPanel->pText_5d8_, 0, 0x960);
 #endif
-		(arg0->*var1.methods_0_[var3])();
-		SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), var3, ((int)(var0->pText_5d8_)), 1
+		(panel->*textMethods.methods_0_[i])();
+		SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&playerInfoPanel->windowManager_78_)), i, ((int)(playerInfoPanel->pText_5d8_)), 1
 #if !defined(jpn)
 			, 0
 #endif

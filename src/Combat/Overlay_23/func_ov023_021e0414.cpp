@@ -33,27 +33,27 @@ struct Struct_ov023_021e0414_2 {
     signed char isEquipmentLayout_79a_;
 };
 
-// USA: func_ov023_021e0414
-extern "C" ARM int func_ov023_021e0414(struct Struct_ov023_021e0414_2* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (arg0->pItemTable_48_ != NULL) {
-        arg0->pItemData_4c_ = FindItemData_020dedd0(arg0->pItemTable_48_, arg0->shownItemId_770_);
+// USA: QueueItemInfoPanelLayoutLoad_ov023_021e0414
+extern "C" ARM int QueueItemInfoPanelLayoutLoad_ov023_021e0414(struct Struct_ov023_021e0414_2* panel) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (panel->pItemTable_48_ != NULL) {
+        panel->pItemData_4c_ = FindItemData_020dedd0(panel->pItemTable_48_, panel->shownItemId_770_);
     }
-    Struct_ov023_021e0414* var1 = arg0->pItemData_4c_;
-    if (var1 != NULL) {
-        unsigned int var2 = var1->category_8_0_;
-        int var3 = (var2 <= 7);
-        signed char var4 = (var3 != 0);
-        signed char var5 = arg0->isEquipmentLayout_79a_;
-        if (var5 != var4) {
-            ResetLayout_ov023_021e20c0((char*)arg0 + 0xcc);
-            var1 = arg0->pItemData_4c_;
-            unsigned int var6 = var1->category_8_0_;
-            int var7 = (var6 <= 7);
-            if (var7) {
-                arg0->loadTaskId_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gEquipmentItemInfoLayoutPath_ov023_021fdc4c), (SafeAllocator*)(0));
+    Struct_ov023_021e0414* itemData = panel->pItemData_4c_;
+    if (itemData != NULL) {
+        unsigned int category = itemData->category_8_0_;
+        int isEquipment = (category <= 7);
+        signed char isEquipmentValue = (isEquipment != 0);
+        signed char isEquipmentLayout = panel->isEquipmentLayout_79a_;
+        if (isEquipmentLayout != isEquipmentValue) {
+            ResetLayout_ov023_021e20c0((char*)panel + 0xcc);
+            itemData = panel->pItemData_4c_;
+            unsigned int layoutCategory = itemData->category_8_0_;
+            int isEquipmentCategory = (layoutCategory <= 7);
+            if (isEquipmentCategory) {
+                panel->loadTaskId_73c_ = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)&gEquipmentItemInfoLayoutPath_ov023_021fdc4c), (SafeAllocator*)(0));
             } else {
-                arg0->loadTaskId_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gNonEquipmentItemInfoLayoutPath_ov023_021fdc61), (SafeAllocator*)(0));
+                panel->loadTaskId_73c_ = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)&gNonEquipmentItemInfoLayoutPath_ov023_021fdc61), (SafeAllocator*)(0));
             }
         }
     }

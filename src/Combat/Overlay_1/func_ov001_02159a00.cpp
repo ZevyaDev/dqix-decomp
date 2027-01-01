@@ -19,18 +19,18 @@ struct Struct_ov001_02159a00_2 {
 	int actorIndex_70_;
 };
 
-// USA: func_ov001_02159a00
-extern "C" ARM int func_ov001_02159a00(struct Struct_ov001_02159a00* arg0, struct Struct_ov001_02159a00_2* arg1) {
-	if (arg0->isAnimationStarted_18_ == 0) {
-		float var0 = (float)arg0->unknown_14_;
-		SetEventActorAnimation_ov001_02164578(gEventObjectSlots_ov001_02165884, arg1->actorIndex_70_, &arg0->animationName_1c_, arg0->animationFlags_10_, var0);
-		if (arg0->pNext_3c_ != NULL) {
-			int var1 = *arg0->pNext_3c_;
-			if (var1 == 0xd || var1 == 0xf) {
+// USA: UpdateActorAnimationCommand_ov001_02159a00
+extern "C" ARM int UpdateActorAnimationCommand_ov001_02159a00(struct Struct_ov001_02159a00* command, struct Struct_ov001_02159a00_2* actorState) {
+	if (command->isAnimationStarted_18_ == 0) {
+		float var0 = (float)command->unknown_14_;
+		SetEventActorAnimation_ov001_02164578(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &command->animationName_1c_, command->animationFlags_10_, var0);
+		if (command->pNext_3c_ != NULL) {
+			int nextCommandType = *command->pNext_3c_;
+			if (nextCommandType == 0xd || nextCommandType == 0xf) {
 				return 0;
 			}
 		}
-		arg0->isAnimationStarted_18_ = 1;
+		command->isAnimationStarted_18_ = 1;
 		return 1;
 	}
 	return 0;

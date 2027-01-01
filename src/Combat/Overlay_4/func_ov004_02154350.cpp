@@ -36,50 +36,50 @@ public:
     virtual Struct_ov002_0215b2c8* inline_ov004_02154350_59();
 };
 
-// USA: func_ov004_02154350
-extern "C" ARM int func_ov004_02154350(void* arg0) {
-    Struct_ov004_02154350_3* var0 = func_ov011_021845f8(arg0, 0);
-    if (!var0) return 0;
-    Struct_ov004_02154350_2* var1 = (Struct_ov004_02154350_2*)var0->allocator_4_.Allocate(0x7e);
-    gWardrobeCompletion_ov004_021707c0 = var1;
-    if (!var1) return 0;
-    for (unsigned char var2 = 0; var2 < 20; var2++) {
-        var1->categoryEntries_0_[var2].category_0_ = -1;
-        var1->categoryEntries_0_[var2].subcategory_2_ = -1;
-        var1->categoryEntries_0_[var2].totalCount_4_ = 0;
-        var1->categoryEntries_0_[var2].collectedCount_5_ = 0;
+// USA: InitWardrobeCompletion_ov004_02154350
+extern "C" ARM int InitWardrobeCompletion_ov004_02154350(void* menu) {
+    Struct_ov004_02154350_3* heap = func_ov011_021845f8(menu, 0);
+    if (!heap) return 0;
+    Struct_ov004_02154350_2* wardrobeCompletion = (Struct_ov004_02154350_2*)heap->allocator_4_.Allocate(0x7e);
+    gWardrobeCompletion_ov004_021707c0 = wardrobeCompletion;
+    if (!wardrobeCompletion) return 0;
+    for (unsigned char i = 0; i < 20; i++) {
+        wardrobeCompletion->categoryEntries_0_[i].category_0_ = -1;
+        wardrobeCompletion->categoryEntries_0_[i].subcategory_2_ = -1;
+        wardrobeCompletion->categoryEntries_0_[i].totalCount_4_ = 0;
+        wardrobeCompletion->categoryEntries_0_[i].collectedCount_5_ = 0;
     }
-    var1->totalCount_78_ = 0;
-    var1->collectedCount_7a_ = 0;
-    var1->sortOrder_7c_ = 0;
-    short var3 = 0;
-    short var4 = 0;
-    unsigned char var5 = 0;
-    signed char var6;
-    for (var6 = 0; var6 <= 11; var6++) {
-        CountWardrobeCategoryCompletion_ov004_02153b6c(arg0, -1, 0, var6, &var3, &var4);
-        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 0, var6, var4, var3);
-        var5++;
+    wardrobeCompletion->totalCount_78_ = 0;
+    wardrobeCompletion->collectedCount_7a_ = 0;
+    wardrobeCompletion->sortOrder_7c_ = 0;
+    short collectedCount = 0;
+    short totalCount = 0;
+    unsigned char entryIndex = 0;
+    signed char i;
+    for (i = 0; i <= 11; i++) {
+        CountWardrobeCategoryCompletion_ov004_02153b6c(menu, -1, 0, i, &collectedCount, &totalCount);
+        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, entryIndex, 0, i, totalCount, collectedCount);
+        entryIndex++;
     }
-    for (var6 = 1; var6 <= 6; var6++, var5++) {
-        CountWardrobeCategoryCompletion_ov004_02153b6c(arg0, -1, var6, -1, &var3, &var4);
-        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, var6, -1, var4, var3);
+    for (i = 1; i <= 6; i++, entryIndex++) {
+        CountWardrobeCategoryCompletion_ov004_02153b6c(menu, -1, i, -1, &collectedCount, &totalCount);
+        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, entryIndex, i, -1, totalCount, collectedCount);
     }
-    CountWardrobeCategoryCompletion_ov004_02153b6c(arg0, -1, 7, -1, &var3, &var4);
-    SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 7, -1, var4, var3);
-    Struct_ov004_02154350_2* var7 = gWardrobeCompletion_ov004_021707c0;
-    for (unsigned char var8 = 0; var8 < 20; var8++) {
-        Struct_ov004_02154350* var9 = &var7->categoryEntries_0_[var8];
-        var7->totalCount_78_ += var9->totalCount_4_;
-        var7->collectedCount_7a_ += var9->collectedCount_5_;
+    CountWardrobeCategoryCompletion_ov004_02153b6c(menu, -1, 7, -1, &collectedCount, &totalCount);
+    SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, entryIndex, 7, -1, totalCount, collectedCount);
+    Struct_ov004_02154350_2* wardrobeCompletionForTotals = gWardrobeCompletion_ov004_021707c0;
+    for (unsigned char i = 0; i < 20; i++) {
+        Struct_ov004_02154350* categoryEntry = &wardrobeCompletionForTotals->categoryEntries_0_[i];
+        wardrobeCompletionForTotals->totalCount_78_ += categoryEntry->totalCount_4_;
+        wardrobeCompletionForTotals->collectedCount_7a_ += categoryEntry->collectedCount_5_;
     }
-    Struct_ov004_02154350_4* var10 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x2d);
-    Struct_ov004_02154350_4* var11 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
-    if (var10 && var11) {
-        Struct_ov002_0215b2c8* var12 = var11->inline_ov004_02154350_59();
-        if (var12) {
-            ResetItemSortOrder_ov023_021e1518(var12);
-            FillItemSortListEntryData_ov023_021e1474(var12, var10->inline_ov004_02154350_58());
+    Struct_ov004_02154350_4* itemTableObject = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x2d);
+    Struct_ov004_02154350_4* sortListObject = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x39);
+    if (itemTableObject && sortListObject) {
+        Struct_ov002_0215b2c8* sortList = sortListObject->inline_ov004_02154350_59();
+        if (sortList) {
+            ResetItemSortOrder_ov023_021e1518(sortList);
+            FillItemSortListEntryData_ov023_021e1474(sortList, itemTableObject->inline_ov004_02154350_58());
         }
     }
     return 0;

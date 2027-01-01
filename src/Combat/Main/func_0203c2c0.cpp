@@ -6,13 +6,13 @@ enum { Enum_0203c2c0_32 = 0x20, Enum_0203c2c0_40 = 0x28 };
 #endif
 
 extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
-extern "C" char* func_0203be64(char* arg0);
+extern "C" char* ConstructSpriteTextSlot_0203be64(char* slot);
 extern "C" char* func_0203be78(char* arg0);
 extern "C" void ResetSpriteTextManager_0203c304(char* spriteTextManager);
 
 // USA: ConstructSpriteTextManager_0203c2c0
 extern "C" ARM char* ConstructSpriteTextManager_0203c2c0(char* spriteTextManager) {
-    __cxa_vec_ctor(spriteTextManager + 4, Enum_0203c2c0_32, Enum_0203c2c0_40, (void*)func_0203be64, (void*)func_0203be78);
+    __cxa_vec_ctor(spriteTextManager + 4, Enum_0203c2c0_32, Enum_0203c2c0_40, (void*)ConstructSpriteTextSlot_0203be64, (void*)func_0203be78);
     ResetSpriteTextManager_0203c304(spriteTextManager);
     return spriteTextManager;
 }

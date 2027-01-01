@@ -50,38 +50,38 @@ struct FontGlyph_0204254c {
 
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
 
-// USA: func_0206b528
-extern "C" ARM int func_0206b528(unsigned char* arg0, int* arg1, int* arg2) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x50);
-    int var1 = *(int*)(arg0 + 0x84);
-    int var2 = *(int*)(arg0 + 0x990);
-    int var3;
-    unsigned char* var4 = var0 + var1;
+// USA: ComputeCenteredMessageLinePositions_0206b528
+extern "C" ARM int ComputeCenteredMessageLinePositions_0206b528(unsigned char* window, int* lineXs, int* lineYs) {
+    unsigned char* glyphText = *(unsigned char**)(window + 0x50);
+    int firstLineTextOffset = *(int*)(window + 0x84);
+    int centerX = *(int*)(window + 0x990);
+    int lineIndex;
+    unsigned char* textCursor = glyphText + firstLineTextOffset;
 
-    arg1[0] = var2 - (GetMessageLineWidth_0206b37c(arg0, var4) >> 1);
-    arg2[0] = 0;
-    var3 = 1;
+    lineXs[0] = centerX - (GetMessageLineWidth_0206b37c(window, textCursor) >> 1);
+    lineYs[0] = 0;
+    lineIndex = 1;
 
     for (;;) {
-        signed char var5 = *(signed char*)var4;
-        if (var5 == 0) return var5;
-        if (IsControlCode_0206ac6c(arg0, var4)) {
-            bool var6 = IsPageEndCode_02067a9c(arg0, var4);
-            if (var6) return var6;
-            if (IsLineEndCode_02067ad8((int)arg0, var4)) {
-                var4 += 2;
-                arg1[var3] = var2 - (GetMessageLineWidth_0206b37c(arg0, var4) >> 1);
-                arg2[var3] = 0;
-                var3++;
+        signed char character = *(signed char*)textCursor;
+        if (character == 0) return character;
+        if (IsControlCode_0206ac6c(window, textCursor)) {
+            bool isPageEnd = IsPageEndCode_02067a9c(window, textCursor);
+            if (isPageEnd) return isPageEnd;
+            if (IsLineEndCode_02067ad8((int)window, textCursor)) {
+                textCursor += 2;
+                lineXs[lineIndex] = centerX - (GetMessageLineWidth_0206b37c(window, textCursor) >> 1);
+                lineYs[lineIndex] = 0;
+                lineIndex++;
             } else {
-                var4 = (var4 + 2) + GetControlCodeParamCount_0206abf8(arg0, var4) * 2;
+                textCursor = (textCursor + 2) + GetControlCodeParamCount_0206abf8(window, textCursor) * 2;
                 goto again;
             }
         } else {
-            int var7 = 1;
-            struct FontGlyph_0204254c* var8 = FindFontGlyph_0204254c((int)var4, (arg0 + 0x1000)[0x9dc]);
-            if (var8) var7 = var8->codeLength_5_0_;
-            var4 += var7;
+            int codeLength = 1;
+            struct FontGlyph_0204254c* glyph = FindFontGlyph_0204254c((int)textCursor, (window + 0x1000)[0x9dc]);
+            if (glyph) codeLength = glyph->codeLength_5_0_;
+            textCursor += codeLength;
         }
     again: ;
     }

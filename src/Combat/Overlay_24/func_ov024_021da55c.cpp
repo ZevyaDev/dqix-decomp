@@ -23,39 +23,39 @@ struct Struct_ov024_021da55c {
 
 typedef int (*Type_ov024_021da55c)(void* self, int a2, int a3, unsigned short a4, struct Struct_ov024_021da55c* action, int fallback);
 
-// USA: func_ov024_021da55c
-extern "C" ARM int func_ov024_021da55c(int* arg0, int arg1, int arg2, int arg3, unsigned short arg4, struct Struct_ov024_021da55c* arg5, int arg6) {
-    unsigned int var0 = gIsActionDamageMethodsInitialized_ov024_02200140;
-    if (!(var0 & 1)) {
-        struct Struct_020e6d5c_10 var1 = gNullMemberFunctionPointer_020e6d5c;
-        gActionDamageMethods_ov024_021ff1e0[0].handlerAddress_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[0].thisAdjustment_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[46].handlerAddress_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[46].thisAdjustment_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[51].handlerAddress_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[51].thisAdjustment_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[53].handlerAddress_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[53].thisAdjustment_4_ = var1.thisAdjustment_4_;
-        gIsActionDamageMethodsInitialized_ov024_02200140 = var0 | 1;
+// USA: RunActionDamageMethod_ov024_021da55c
+extern "C" ARM int RunActionDamageMethod_ov024_021da55c(int* damageState, int battle, int actorIndex, int targetIndex, unsigned short targetCount, struct Struct_ov024_021da55c* actionData, int baseDamage) {
+    unsigned int initFlags = gIsActionDamageMethodsInitialized_ov024_02200140;
+    if (!(initFlags & 1)) {
+        struct Struct_020e6d5c_10 nullHandler = gNullMemberFunctionPointer_020e6d5c;
+        gActionDamageMethods_ov024_021ff1e0[0].handlerAddress_0_ = nullHandler.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[0].thisAdjustment_4_ = nullHandler.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[46].handlerAddress_0_ = nullHandler.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[46].thisAdjustment_4_ = nullHandler.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[51].handlerAddress_0_ = nullHandler.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[51].thisAdjustment_4_ = nullHandler.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[53].handlerAddress_0_ = nullHandler.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[53].thisAdjustment_4_ = nullHandler.thisAdjustment_4_;
+        gIsActionDamageMethodsInitialized_ov024_02200140 = initFlags | 1;
     }
-    *arg0 = arg1;
-    if (arg5 == NULL) {
-        return arg6;
+    *damageState = battle;
+    if (actionData == NULL) {
+        return baseDamage;
     }
-    unsigned int var2 = arg5->damageMethodIndex_1a_2_;
-    if (var2 >= 0x43) {
-        return arg6;
+    unsigned int damageMethodIndex = actionData->damageMethodIndex_1a_2_;
+    if (damageMethodIndex >= 0x43) {
+        return baseDamage;
     }
-    if (gActionDamageMethods_ov024_021ff1e0[var2].handlerAddress_0_ == 0) {
-        return arg6;
+    if (gActionDamageMethods_ov024_021ff1e0[damageMethodIndex].handlerAddress_0_ == 0) {
+        return baseDamage;
     }
-    struct Struct_ov024_021ff1e0* var3 = &gActionDamageMethods_ov024_021ff1e0[var2];
-    void* var4 = (char*)arg0 + ((int)var3->thisAdjustment_4_ >> 1);
-    Type_ov024_021da55c var5;
-    if (var3->thisAdjustment_4_ & 1) {
-        var5 = *(Type_ov024_021da55c*)((char*)*(void**)var4 + var3->handlerAddress_0_);
+    struct Struct_ov024_021ff1e0* damageMethod = &gActionDamageMethods_ov024_021ff1e0[damageMethodIndex];
+    void* adjustedThis = (char*)damageState + ((int)damageMethod->thisAdjustment_4_ >> 1);
+    Type_ov024_021da55c damageFunction;
+    if (damageMethod->thisAdjustment_4_ & 1) {
+        damageFunction = *(Type_ov024_021da55c*)((char*)*(void**)adjustedThis + damageMethod->handlerAddress_0_);
     } else {
-        var5 = (Type_ov024_021da55c)var3->handlerAddress_0_;
+        damageFunction = (Type_ov024_021da55c)damageMethod->handlerAddress_0_;
     }
-    return var5(var4, arg2, arg3, arg4, arg5, arg6);
+    return damageFunction(adjustedThis, actorIndex, targetIndex, targetCount, actionData, baseDamage);
 }

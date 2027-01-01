@@ -194,7 +194,7 @@ struct Struct_ov017_021b7284_10 {
     unsigned char timeOfDayIndex_c_;
 };
 
-extern "C" void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0);
+extern "C" void QueueBattleRequestPacket_ov017_021c5284(Struct_ov017_021b7284_10* startNotice);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 
 // USA: SetUpBattle_ov017_021b7284
@@ -363,7 +363,7 @@ done:
                     startNotice.unknown_9_ = battleManager->unknown_48_ != 0;
                     startNotice.scriptedBattleId_a_ = battleManager->scriptedBattleId_28_;
                     startNotice.timeOfDayIndex_c_ = battleManager->timeOfDayIndex_21_;
-                    func_ov017_021c5284(&startNotice);
+                    QueueBattleRequestPacket_ov017_021c5284(&startNotice);
                     if (battleManager->unknown_48_ != 0) {
                         battleManager->unknown_4c_ = 1;
                         battleManager->state_6b4_ = 2;

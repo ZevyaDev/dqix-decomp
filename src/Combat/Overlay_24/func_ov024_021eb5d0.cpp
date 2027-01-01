@@ -322,7 +322,7 @@ extern "C" int RollBlock_ov000_02156e30(void* battle, int attackerIndex, int tar
 extern "C" int RollActionHit_ov000_02156648(void* battle, int attackerIndex, int targetIndex, struct Struct_ov024_021eb5d0_5* target, struct Struct_ov024_021eaa50_2* actionData, struct Struct_ov024_021eb5d0_9* action, int isHitGuaranteed);
 int GetAttackBaseDamage(int*, int, int, int*, int*);
 extern "C" void ResetDamageState_ov024_021da550(int* damageState);
-extern "C" int func_ov024_021da55c(int* arg0, void* arg1, unsigned short arg2, unsigned short arg3, int arg4, struct Struct_ov024_021eaa50_2* arg5, int arg6);
+extern "C" int RunActionDamageMethod_ov024_021da55c(int* damageState, void* battle, unsigned short actorIndex, unsigned short targetIndex, int targetCount, struct Struct_ov024_021eaa50_2* actionData, int baseDamage);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" float GetHitFalloffMultiplier_02074948(int hitIndex);
 extern "C" int CalculateFollowUpHitDamage_ov024_021e67c8(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex);
@@ -707,7 +707,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         if (RollActionHit_ov000_02156648(actionRunner->pBattle_10_, currentActorIndex, currentTargetIndex, actionRunner->pTarget_c_, appliedActionData, actionRunner->pCurrentAction_4_, isFollowUpHit) != 0) {
             int baseDamage = GetAttackBaseDamage((int*)actionRunner, currentActorIndex, currentTargetIndex, (int*)appliedActionData, (int*)actionDamageData);
             ResetDamageState_ov024_021da550(&damageState.pBattle_0_);
-            damage = func_ov024_021da55c(&damageState.pBattle_0_, battle, currentActorIndex, currentTargetIndex, targetCount, appliedActionData, baseDamage);
+            damage = RunActionDamageMethod_ov024_021da55c(&damageState.pBattle_0_, battle, currentActorIndex, currentTargetIndex, targetCount, appliedActionData, baseDamage);
             if (appliedActionData->idWord_4_.id_0_0_ == 0x70 || appliedActionData->idWord_4_.id_0_0_ == 0x48) {
                 if (damage > 0) {
                     if (isCounterattack != 0 || actionRunner->isRedirected_77_ != 0) actionRunner->pCurrentAction_4_->flags_a_ |= 0x20;

@@ -16,13 +16,13 @@ struct Struct_ov011_021867cc_2 {
 
 extern "C" struct Struct_ov011_021867cc_2* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_021867cc
-extern "C" ARM int func_ov011_021867cc(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    void* var1 = GetCurrentMenu_ov017_021b2164();
-    void* var2 = GetMenuObjectList_ov011_021849c8(var1);
-    struct Struct_ov011_021867cc_2* var3 = FindMenuObjectById_ov023_021f6880(var2, var0);
-    if (!var3) return 0;
-    var3->pVtable_0_->pSuspend_d4_(var3);
+// USA: SuspendCurrentMenuObject_ov011_021867cc
+extern "C" ARM int SuspendCurrentMenuObject_ov011_021867cc(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    struct Struct_ov011_021867cc_2* object = FindMenuObjectById_ov023_021f6880(objectList, id);
+    if (!object) return 0;
+    object->pVtable_0_->pSuspend_d4_(object);
     return 1;
 }
