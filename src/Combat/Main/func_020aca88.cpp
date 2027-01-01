@@ -42,10 +42,10 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, G
 extern "C" void PlaceStarflightCarsInLine_020adfa8(struct Struct_020aca88* starflight);
 extern "C" void ResetVehicleEffects_020da1ac(void* vehicleEffects);
 
-extern const char data_020f1c08[];
-extern const char data_020f1c20[];
-extern const char data_020f1c38[];
-extern const char data_020f1c51[];
+extern const char gStarflightFrontCarModelPath_020f1c08[];
+extern const char gStarflightTrailingCarModelPath_020f1c20[];
+extern const char gStarflightFrontCarShadowModelPath_020f1c38[];
+extern const char gStarflightTrailingCarShadowModelPath_020f1c51[];
 extern const Vector3i gStarflightExpressScale_020e910c;
 extern const Vector3i data_020e9100;
 extern struct Struct_ov017_021d82fc_3 gVehicleEffects_ov017_021d82fc;
@@ -64,7 +64,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
 
         unsigned int chrFileSize;
         ObjectArchiveLoadInfo loadInfo;
-        void* chrFileData = LoadFileIntoNewAllocation(data_020f1c08, &(*allocator), &chrFileSize);
+        void* chrFileData = LoadFileIntoNewAllocation(gStarflightFrontCarModelPath_020f1c08, &(*allocator), &chrFileSize);
         if (chrFileData == NULL) {
             return;
         }
@@ -100,7 +100,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         SetGameObjectByIndex_0200fd38(gameState, 0xca, (GameObject*)starflight);
         gameState->GetGameObjectByIndex(0xcb);
 
-        chrFileData = LoadFileIntoNewAllocation(data_020f1c20, &(*allocator), &chrFileSize);
+        chrFileData = LoadFileIntoNewAllocation(gStarflightTrailingCarModelPath_020f1c20, &(*allocator), &chrFileSize);
         if (chrFileData == NULL) {
             return;
         }
@@ -123,7 +123,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         SetGameObjectByIndex_0200fd38(gameState, 0xcb, (GameObject*)starflightPart);
         gameState->GetGameObjectByIndex(0xcc);
 
-        chrFileData = LoadFileIntoNewAllocation(data_020f1c38, &(*allocator), &chrFileSize);
+        chrFileData = LoadFileIntoNewAllocation(gStarflightFrontCarShadowModelPath_020f1c38, &(*allocator), &chrFileSize);
         if (chrFileData == NULL) {
             return;
         }
@@ -150,7 +150,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         SetGameObjectByIndex_0200fd38(gameState, 0xcc, (GameObject*)starflightPart);
         gameState->GetGameObjectByIndex(0xcd);
 
-        chrFileData = LoadFileIntoNewAllocation(data_020f1c51, &(*allocator), &chrFileSize);
+        chrFileData = LoadFileIntoNewAllocation(gStarflightTrailingCarShadowModelPath_020f1c51, &(*allocator), &chrFileSize);
         if (chrFileData == NULL) {
             return;
         }

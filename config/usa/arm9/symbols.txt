@@ -6543,7 +6543,7 @@ gCombatantEffectSharedModelScale_020ee200 kind:data(any) addr:0x020ee200
 gCombatantEffectModelScale_020ee20c kind:data(any) addr:0x020ee20c
 gStatusEffectIds_020ee218 kind:data(any) addr:0x020ee218
 gStatusEffectFileNameTable_020ee230 kind:data(any) addr:0x020ee230
-data_020ee278 kind:data(any) addr:0x020ee278
+gCRC32Table_020ee278 kind:data(any) addr:0x020ee278
 gQuestCancelFileHandlers_020ee678 kind:data(any) addr:0x020ee678
 gLoadingSlimeAppearFrames_020ee688 kind:data(any) addr:0x020ee688
 gLoadingSlimeDisappearFrames_020ee68b kind:data(any) addr:0x020ee68b
@@ -6632,7 +6632,7 @@ gStreamTable_020eebe0 kind:data(any) addr:0x020eebe0
 data_020eec2c kind:data(any) addr:0x020eec2c
 gFloatInfinity_020eecc4 kind:data(any) addr:0x020eecc4
 gNotANumber_020eecc8 kind:data(any) addr:0x020eecc8
-data_020eeccc kind:data(any) addr:0x020eeccc
+gDoubleInfinity_020eeccc kind:data(any) addr:0x020eeccc
 data_020eecd4 kind:data(any) addr:0x020eecd4
 data_020eecd8 kind:data(any) addr:0x020eecd8
 data_020eecdc kind:data(any) addr:0x020eecdc
@@ -6684,7 +6684,7 @@ gTwoTo8Digits_020ef044 kind:data(any) addr:0x020ef044
 gDoubleOverflowDigits_020ef048 kind:data(any) addr:0x020ef048
 gExceptionFailureHandlers_020ef070 kind:data(any) addr:0x020ef070
 gStringFormat_020ef078 kind:data(any) addr:0x020ef078
-data_020ef07c kind:data(any) addr:0x020ef07c
+gTimeOfDayDurations_020ef07c kind:data(any) addr:0x020ef07c
 data_020ef08c kind:data(any) addr:0x020ef08c
 gStartingPattyMemberNameStringFileName_020ef0a5 kind:data(any) addr:0x020ef0a5
 gVocationLevelDataPathFormat_020ef0b5 kind:data(any) addr:0x020ef0b5
@@ -6745,7 +6745,7 @@ gSideAndRightFarCornerWallsGrottoTileName_020ef2b0 kind:data(any) addr:0x020ef2b
 gThreeCornerWallsGrottoTileName_020ef2b5 kind:data(any) addr:0x020ef2b5
 gMapListZoneId_020ef2bc kind:data(any) addr:0x020ef2bc
 gMapListScriptOpcodes_020ef2c0 kind:data(any) addr:0x020ef2c0
-data_020ef378 kind:data(any) addr:0x020ef378
+gTimeOfDayDurations_020ef378 kind:data(any) addr:0x020ef378
 gZoneFeatureScriptOpcodes_020ef388 kind:data(any) addr:0x020ef388
 gBMDJScriptOpcodes_020ef418 kind:data(any) addr:0x020ef418
 gSubScreenMapFilePaths_020ef460 kind:data(any) addr:0x020ef460
@@ -6925,7 +6925,7 @@ gSleepingNPCSpriteFileNameFormat_020efe27 kind:data(any) addr:0x020efe27
 gDataPathFormat_020efe30 kind:data(any) addr:0x020efe30
 data_020efe38 kind:data(any) addr:0x020efe38
 gNPCSpritePathFormat_020efe50 kind:data(any) addr:0x020efe50
-data_020efe5c kind:data(any) addr:0x020efe5c
+gTimeOfDayDurations_020efe5c kind:data(any) addr:0x020efe5c
 gWalkAnimationName_020efe6c kind:data(any) addr:0x020efe6c
 gRunAnimationName_020efe71 kind:data(any) addr:0x020efe71
 gXPositionTagFormat_020efe78 kind:data(any) addr:0x020efe78
@@ -7066,7 +7066,7 @@ gDecimalFormat_020f0518 kind:data(any) addr:0x020f0518
 data_020f051c kind:data(any) addr:0x020f051c
 gNonBattleSoundEffectPath_020f057c kind:data(any) addr:0x020f057c
 gBattleSoundEffectPath_020f0594 kind:data(any) addr:0x020f0594
-data_020f05ac kind:data(any) addr:0x020f05ac
+gTimeOfDayDurations_020f05ac kind:data(any) addr:0x020f05ac
 gTriggerScriptOpcodes_020f05bc kind:data(any) addr:0x020f05bc
 gZoneTriggerPathFormat_020f05dc kind:data(any) addr:0x020f05dc
 gZoneNPCScriptOpcodes_020f05f8 kind:data(any) addr:0x020f05f8
@@ -7224,7 +7224,7 @@ gStarflightStopMenuTag_020f0ad4 kind:data(any) addr:0x020f0ad4
 data_020f0adf kind:data(any) addr:0x020f0adf
 gPartyMemberAbbeyTag_020f0aec kind:data(any) addr:0x020f0aec
 gFacilityTagStrings_020f0afc kind:data(any) addr:0x020f0afc
-data_020f0b30 kind:data(any) addr:0x020f0b30
+gTimeOfDayDurations_020f0b30 kind:data(any) addr:0x020f0b30
 gDQVCMenuFileName_020f0b40 kind:data(any) addr:0x020f0b40
 gMedalMenuFileName_020f0b4c kind:data(any) addr:0x020f0b4c
 gRealmOfTheMightyMenuFileName_020f0b56 kind:data(any) addr:0x020f0b56
@@ -7242,7 +7242,7 @@ gPartyMemberAnimationNameFormat_020f0cf4 kind:data(any) addr:0x020f0cf4
 data_020f0cff kind:data(any) addr:0x020f0cff
 gCharacterTextureExtension_020f0d04 kind:data(any) addr:0x020f0d04
 gCharacterPartFileNameFormat_020f0d0a kind:data(any) addr:0x020f0d0a
-data_020f0d1c kind:data(any) addr:0x020f0d1c
+gTimeOfDayDurations_020f0d1c kind:data(any) addr:0x020f0d1c
 gRequestedScriptedBattleId_020f0d2c kind:data(any) addr:0x020f0d2c
 data_020f0d30 kind:data(any) addr:0x020f0d30
 gEventBattleDataPath_020f0d40 kind:data(any) addr:0x020f0d40
@@ -7356,10 +7356,10 @@ data_020f1628 kind:data(any) addr:0x020f1628
 gSpellTableScriptOpcodes_020f1640 kind:data(any) addr:0x020f1640
 gSpellTablePath_020f1668 kind:data(any) addr:0x020f1668
 gBattleEncounterScriptOpcodes_020f1680 kind:data(any) addr:0x020f1680
-data_020f16b0 kind:data(any) addr:0x020f16b0
+gTimeOfDayDurations_020f16b0 kind:data(any) addr:0x020f16b0
 gFieldEncounterScriptOpcodes_020f16c0 kind:data(any) addr:0x020f16c0
 gZoneMonsterIdsScriptOpcodes_020f16f8 kind:data(any) addr:0x020f16f8
-data_020f1708 kind:data(any) addr:0x020f1708
+gTimeOfDayDurations_020f1708 kind:data(any) addr:0x020f1708
 gZoneMusicOverrideScriptOpcodes_020f1718 kind:data(any) addr:0x020f1718
 gMusicArchivePath_020f1730 kind:data(any) addr:0x020f1730
 gZoneMusicOverridePath_020f1744 kind:data(any) addr:0x020f1744
@@ -7406,7 +7406,7 @@ data_020f1a56 kind:data(any) addr:0x020f1a56
 data_020f1a62 kind:data(any) addr:0x020f1a62
 data_020f1a6e kind:data(any) addr:0x020f1a6e
 data_020f1a7b kind:data(any) addr:0x020f1a7b
-data_020f1a8c kind:data(any) addr:0x020f1a8c
+gTimeOfDayDurations_020f1a8c kind:data(any) addr:0x020f1a8c
 gTreasureMapLanguageDataPath_020f1a9c kind:data(any) addr:0x020f1a9c
 gTreasureMapLanguageDataFileName_020f1ab0 kind:data(any) addr:0x020f1ab0
 @stringBase0 kind:data(byte[0xf]) addr:0x020f1ac0 local
@@ -7415,22 +7415,22 @@ gTreasureMapLanguageDataFileName_020f1ab0 kind:data(any) addr:0x020f1ab0
 gPartyMemberColorPaletteScriptOpcodes_020f1b04 kind:data(any) addr:0x020f1b04
 gPartyMemberColorPalettePath_020f1b14 kind:data(any) addr:0x020f1b14
 gCanvassingSlimeBGPath_020f1b28 kind:data(any) addr:0x020f1b28
-data_020f1b40 kind:data(any) addr:0x020f1b40
+gTimeOfDayDurations_020f1b40 kind:data(any) addr:0x020f1b40
 data_020f1b50 kind:data(any) addr:0x020f1b50
 gShipModelPath_020f1b52 kind:data(any) addr:0x020f1b52
 gTeleportDestinationScriptOpcodes_020f1b6c kind:data(any) addr:0x020f1b6c
 gStringFormat_020f1b94 kind:data(any) addr:0x020f1b94
 data_020f1b97 kind:data(any) addr:0x020f1b97
 gTeleportDestinationFileName_020f1baa kind:data(any) addr:0x020f1baa
-data_020f1bbc kind:data(any) addr:0x020f1bbc
+gTimeOfDayDurations_020f1bbc kind:data(any) addr:0x020f1bbc
 data_020f1bd4 kind:data(any) addr:0x020f1bd4
 gOldSaveFormatVersion_020f1be8 kind:data(any) addr:0x020f1be8
 gSaveFormatVersion_020f1bf0 kind:data(any) addr:0x020f1bf0
 gSaveSignature_020f1bf8 kind:data(any) addr:0x020f1bf8
-data_020f1c08 kind:data(any) addr:0x020f1c08
-data_020f1c20 kind:data(any) addr:0x020f1c20
-data_020f1c38 kind:data(any) addr:0x020f1c38
-data_020f1c51 kind:data(any) addr:0x020f1c51
+gStarflightFrontCarModelPath_020f1c08 kind:data(any) addr:0x020f1c08
+gStarflightTrailingCarModelPath_020f1c20 kind:data(any) addr:0x020f1c20
+gStarflightFrontCarShadowModelPath_020f1c38 kind:data(any) addr:0x020f1c38
+gStarflightTrailingCarShadowModelPath_020f1c51 kind:data(any) addr:0x020f1c51
 s_numAnimationTypes kind:data(any) addr:0x020f1c6c local
 g_pfnNitro3DProcessVAV kind:data(any) addr:0x020f1c70
 g_pfnNitro3DProcessJAC kind:data(any) addr:0x020f1c74
@@ -7517,7 +7517,7 @@ gShipEffectPathFormat_020f2889 kind:data(any) addr:0x020f2889
 gShipEffectName_020f28a1 kind:data(any) addr:0x020f28a1
 gLinerEffectName_020f28a6 kind:data(any) addr:0x020f28a6
 gEffectPathFormat_020f28ac kind:data(any) addr:0x020f28ac
-data_020f28bb kind:data(any) addr:0x020f28bb
+gStarflightEffectFileName_020f28bb kind:data(any) addr:0x020f28bb
 gShipEffectFileNameFormat_020f28cb kind:data(any) addr:0x020f28cb
 gLoadToObjStandardPaletteProcs_020f28dc kind:data(any) addr:0x020f28dc
 gGetOBJVRAMAddressProcs_020f28e4 kind:data(any) addr:0x020f28e4
@@ -7613,37 +7613,37 @@ gErrorNumber_020f3390 kind:bss addr:0x020f3390
 gOneShotHandlers_020f3394 kind:bss addr:0x020f3394
 gGlobalDestructorList_020f33b0 kind:bss addr:0x020f33b0
 data_020f33b4 kind:bss addr:0x020f33b4
-data_020f33cc kind:bss addr:0x020f33cc
+gGameStateDestructorNode_020f33cc kind:bss addr:0x020f33cc
 data_020f33d8 kind:bss addr:0x020f33d8
 gStartupSectionList_020f4600 kind:bss addr:0x020f4600
 data_020f4618 kind:bss addr:0x020f4618
 data_020f83d8 kind:bss addr:0x020f83d8
 data_020fb3cc kind:bss addr:0x020fb3cc
 data_020fb3d0 kind:bss addr:0x020fb3d0
-data_020fb3e4 kind:bss addr:0x020fb3e4
+gZone3DDestructorNode_020fb3e4 kind:bss addr:0x020fb3e4
 gZone3D_020fb3f0 kind:bss addr:0x020fb3f0
 gMapListScriptContext_020fdc14 kind:bss addr:0x020fdc14
 gZoneFeatureScriptContext_020fdc20 kind:bss addr:0x020fdc20
 gBMDJScriptContext_020fdc40 kind:bss addr:0x020fdc40
-data_020fdc4c kind:bss addr:0x020fdc4c
+gStagedPartyHPLevelColor_020fdc4c kind:bss addr:0x020fdc4c
 data_020fdc50 kind:bss addr:0x020fdc50
 data_020fdc54 kind:bss addr:0x020fdc54
-data_020fdc58 kind:bss addr:0x020fdc58
-data_020fdc5c kind:bss addr:0x020fdc5c
+gWorldMapBlinkTimer_020fdc58 kind:bss addr:0x020fdc58
+gMinimapSubScreenDisplay_020fdc5c kind:bss addr:0x020fdc5c
 gPartyMemberPanels_020fdc60 kind:bss addr:0x020fdc60
 gPartyStatsCache_020fdcb0 kind:bss addr:0x020fdcb0
 data_020fdcb8 kind:bss addr:0x020fdcb8
 data_020fdccc kind:bss addr:0x020fdccc
 data_020fdcce kind:bss addr:0x020fdcce
 gNodeGraphScriptContext_020fdd30 kind:bss addr:0x020fdd30
-data_020fdd38 kind:bss addr:0x020fdd38
+gActiveZonesDestructorNode_020fdd38 kind:bss addr:0x020fdd38
 gActiveZones_020fdd44 kind:bss addr:0x020fdd44
 gScreenBitmap_020fe9a4 kind:bss addr:0x020fe9a4
 gGlyphTileBuffer_020fe9ac kind:bss addr:0x020fe9ac
 gPrintScreenBuffer_020fe9cc kind:bss addr:0x020fe9cc
 _ZZ15inline_0202c04cvE1s kind:bss addr:0x020fefcc
-data_020fefd4 kind:bss addr:0x020fefd4
-data_020fefe0 kind:bss addr:0x020fefe0
+gLocalWirelessPacketQueueDestructorNode_020fefd4 kind:bss addr:0x020fefd4
+gLocalWirelessDestructorNode_020fefe0 kind:bss addr:0x020fefe0
 gLocalWireless_020fefec kind:bss addr:0x020fefec
 data_020feffc kind:bss addr:0x020feffc
 gLocalWirelessPacketQueue_02100044 kind:bss addr:0x02100044
@@ -7668,10 +7668,10 @@ s_loaderInstanceData kind:bss addr:0x02104304 local
 safeAllocatorLiveCount kind:bss addr:0x02104b0c
 currentBCFGScriptData kind:bss addr:0x02104b10 local
 boneTracking kind:bss addr:0x02104b18
-data_02104b60 kind:bss addr:0x02104b60
+gBattleNumberPopupsDestructorNode_02104b60 kind:bss addr:0x02104b60
 gBattleNumberPopups_02104b6c kind:bss addr:0x02104b6c
 gSpriteTextManager_02105244 kind:bss addr:0x02105244
-data_02105248 kind:bss addr:0x02105248
+gOAMManagerDestructorNode_02105248 kind:bss addr:0x02105248
 gBGVRAMManager_02105254 kind:bss addr:0x02105254
 gOAMBuffer_021052b4 kind:bss addr:0x021052b4
 data_021052b8 kind:bss addr:0x021052b8
@@ -7709,13 +7709,13 @@ sLastTotal$241 kind:bss addr:0x02107918 local
 s_dayThresholds kind:bss addr:0x0210791c local
 s_lightingManager kind:bss addr:0x02107930 local
 data_021079cc kind:bss addr:0x021079cc
-data_021079e0 kind:bss addr:0x021079e0
+gEffectManagerDestructorNode_021079e0 kind:bss addr:0x021079e0
 gEffectManager_021079ec kind:bss addr:0x021079ec
 gZoneSettingScriptContext_02108740 kind:bss addr:0x02108740
 sSeq$22 kind:bss addr:0x02108748 local
 data_0210874c kind:bss addr:0x0210874c local
 data_02108750 kind:bss addr:0x02108750 local
-data_02108754 kind:bss addr:0x02108754
+gSoundEffectManagerDestructorNode_02108754 kind:bss addr:0x02108754
 gSoundEffectManager_02108760 kind:bss addr:0x02108760
 data_02108760 kind:bss addr:0x02108760
 data_02108830 kind:bss addr:0x02108830
@@ -7736,16 +7736,16 @@ gScriptedBattle_02108dd8 kind:bss addr:0x02108dd8
 data_02108ddc kind:bss addr:0x02108ddc
 gSaveMemoryState_02108dfc kind:bss addr:0x02108dfc
 data_02108e00 kind:bss addr:0x02108e00
-data_02108e04 kind:bss addr:0x02108e04
+gActionTablesDestructorNode_02108e04 kind:bss addr:0x02108e04
 gActionTables_02108e10 kind:bss addr:0x02108e10
 effectScriptData kind:bss addr:0x02108e40 local 
 s_sums kind:bss addr:0x02108e4c local
 s_scriptCurrentLightingInfo kind:bss addr:0x02108e60 local
 s_dayThresholds kind:bss addr:0x02108e64 local
 data_02108e78 kind:bss addr:0x02108e78
-data_02108e84 kind:bss addr:0x02108e84
+gLootableContainerManagerDestructorNode_02108e84 kind:bss addr:0x02108e84
 data_02108e90 kind:bss addr:0x02108e90
-data_02108e9c kind:bss addr:0x02108e9c
+gBattleJoinTableDestructorNode_02108e9c kind:bss addr:0x02108e9c
 gBattleJoinTable_02108ea8 kind:bss addr:0x02108ea8
 gMenuLayoutWindowScriptContext_02108ed8 kind:bss addr:0x02108ed8
 gMenuLayoutTextScriptContext_02108ee0 kind:bss addr:0x02108ee0
@@ -7761,7 +7761,7 @@ gZoneEntryEventScriptContext_02108fc8 kind:bss addr:0x02108fc8
 gSkillEntryListLoad_02108fd4 kind:bss addr:0x02108fd4
 gFieldItemSpots_02108fe4 kind:bss addr:0x02108fe4
 gFieldItemSpotPresets_02108ff4 kind:bss addr:0x02108ff4
-data_02109014 kind:bss addr:0x02109014
+gFieldItemSpotMarkersDestructorNode_02109014 kind:bss addr:0x02109014
 gFieldItemSpotMarkers_02109020 kind:bss addr:0x02109020
 gNoticeQueue_02109030 kind:bss addr:0x02109030
 data_02109400 kind:bss addr:0x02109400
@@ -7794,7 +7794,7 @@ gFieldEncounterScriptContext_02109bb0 kind:bss addr:0x02109bb0
 gZoneMonsterIdsScriptContext_02109bc8 kind:bss addr:0x02109bc8
 data_02109bcc kind:bss addr:0x02109bcc
 gZoneMusicOverrides_02109be0 kind:bss addr:0x02109be0
-data_02109be8 kind:bss addr:0x02109be8
+gMusicManagerDestructorNode_02109be8 kind:bss addr:0x02109be8
 gMusicManager_02109bf4 kind:bss addr:0x02109bf4
 data_02109cc4 kind:bss addr:0x02109cc4
 gQuestBattleScript_02109d88 kind:bss addr:0x02109d88
@@ -7951,8 +7951,8 @@ gWirelessCommandBuffers_02114380 kind:bss addr:0x02114380
 gWirelessHostInfoBuffer_02114d80 kind:bss addr:0x02114d80
 data_02114e00 kind:bss addr:0x02114e00
 gGlobalFlags_02114e04 kind:bss addr:0x02114e04
-data_02114e08 kind:bss addr:0x02114e08
-data_02114e14 kind:bss addr:0x02114e14
+gTouchInputDestructorNode_02114e08 kind:bss addr:0x02114e08
+gKeyManagerDestructorNode_02114e14 kind:bss addr:0x02114e14
 gMainHeap_02114e20 kind:bss addr:0x02114e20
 data_02114e20 kind:bss addr:0x02114e20
 g_keyManager kind:bss addr:0x02114e30
@@ -7969,7 +7969,7 @@ gTimedMessageQueue_0214e34c kind:bss addr:0x0214e34c
 data_0214e4a0 kind:bss addr:0x0214e4a0
 s_resourceMutex kind:bss addr:0x0214e4a8 local
 gLoadingIndicator_0214e4c8 kind:bss addr:0x0214e4c8
-data_0214e5b0 kind:bss addr:0x0214e5b0
+gVRAMStagingManagerDestructorNode_0214e5b0 kind:bss addr:0x0214e5b0
 gVRAMStagingVCounterAlarm_0214e5bc kind:bss addr:0x0214e5bc
 g_stagingManagerInstance kind:bss addr:0x0214e5e4
 g_vramStagingBuffer kind:bss addr:0x0214e628

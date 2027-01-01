@@ -603,7 +603,7 @@ gInitialHitTargetIndices_ov024_021fe930 kind:data(any) addr:0x021ff0fc
 gDamageRatioChanceBonusTable_ov024_021fe970 kind:data(any) addr:0x021ff13c
 data_ov024_021fe974 kind:data(any) addr:0x021ff140
 gQuestStealItemTable_ov024_021fe9b8 kind:data(any) addr:0x021ff184
-data_ov024_021fea1c kind:data(any) addr:0x021ff1e8
+gInitialEnemyGroupIndexLists_ov024_021fea1c kind:data(any) addr:0x021ff1e8
 data_ov024_021fea34 kind:data(any) addr:0x021ff200
 gInitialPartyCombatantIndices_ov024_021fea3c kind:data(any) addr:0x021ff208
 gInitialPartyCombatantIndices_ov024_021fea44 kind:data(any) addr:0x021ff210

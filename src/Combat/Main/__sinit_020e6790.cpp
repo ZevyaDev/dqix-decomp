@@ -42,19 +42,19 @@ extern VRAMStagingManager::CommonVRAMRegionTaskSet data_01ffddcc;
 extern VRAMStagingManager::CommonVRAMRegionTaskSet data_01ffddd8;
 extern VRAMStagingManager::CommonVRAMRegionTaskSet data_01ffdde4;
 
-extern unsigned char data_01ffddf0[0x80];
-extern unsigned char data_01ffde70[0x100];
-extern unsigned char data_01ffdc78[0x10];
-extern unsigned char data_01ffdcf8[0x40];
-extern unsigned char data_01ffdc88[0x10];
-extern unsigned char data_01ffdd38[0x40];
-extern unsigned char data_01ffdca8[0x10];
-extern unsigned char data_01ffdcb8[0x20];
-extern unsigned char data_01ffdc98[0x10];
-extern unsigned char data_01ffdcd8[0x20];
+extern unsigned char gTexturePalettePendingTaskIndices_01ffddf0[0x80];
+extern unsigned char gTextureImagePendingTaskIndices_01ffde70[0x100];
+extern unsigned char gMainBGExtendedPalettePendingTaskIndices_01ffdc78[0x10];
+extern unsigned char gMainBGPendingTaskIndices_01ffdcf8[0x40];
+extern unsigned char gSubBGExtendedPalettePendingTaskIndices_01ffdc88[0x10];
+extern unsigned char gSubBGPendingTaskIndices_01ffdd38[0x40];
+extern unsigned char gMainOBJExtendedPalettePendingTaskIndices_01ffdca8[0x10];
+extern unsigned char gMainOBJPendingTaskIndices_01ffdcb8[0x20];
+extern unsigned char gSubOBJExtendedPalettePendingTaskIndices_01ffdc98[0x10];
+extern unsigned char gSubOBJPendingTaskIndices_01ffdcd8[0x20];
 
 extern VRAMStagingManager g_stagingManagerInstance;
-extern int data_0214e5b0;
+extern int gVRAMStagingManagerDestructorNode_0214e5b0;
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020e6790
@@ -64,18 +64,18 @@ extern "C" __declspec(initcode) ARM void __sinit_020e6790(void) {
         (void*)func_01ff96e8, 0);
 
     ConstructVRAMRegionTaskSet_01ff96fc(g_vramStagingRegionalTaskSets,
-        data_01ffddf0, 0x80);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd84, data_01ffde70, 0x100);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd90, data_01ffdc78, 0x10);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd9c, data_01ffdcf8, 0x40);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdda8, data_01ffdc88, 0x10);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddb4, data_01ffdd38, 0x40);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddc0, data_01ffdca8, 0x10);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddcc, data_01ffdcb8, 0x20);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddd8, data_01ffdc98, 0x10);
-    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdde4, data_01ffdcd8, 0x20);
+        gTexturePalettePendingTaskIndices_01ffddf0, 0x80);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd84, gTextureImagePendingTaskIndices_01ffde70, 0x100);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd90, gMainBGExtendedPalettePendingTaskIndices_01ffdc78, 0x10);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdd9c, gMainBGPendingTaskIndices_01ffdcf8, 0x40);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdda8, gSubBGExtendedPalettePendingTaskIndices_01ffdc88, 0x10);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddb4, gSubBGPendingTaskIndices_01ffdd38, 0x40);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddc0, gMainOBJExtendedPalettePendingTaskIndices_01ffdca8, 0x10);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddcc, gMainOBJPendingTaskIndices_01ffdcb8, 0x20);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffddd8, gSubOBJExtendedPalettePendingTaskIndices_01ffdc98, 0x10);
+    ConstructVRAMRegionTaskSet_01ff96fc(&data_01ffdde4, gSubOBJPendingTaskIndices_01ffdcd8, 0x20);
 
     ConstructVRAMStagingManager_01ff9718(&g_stagingManagerInstance);
     __register_global_object(&g_stagingManagerInstance, (void*)func_01ff972c,
-        &data_0214e5b0);
+        &gVRAMStagingManagerDestructorNode_0214e5b0);
 }

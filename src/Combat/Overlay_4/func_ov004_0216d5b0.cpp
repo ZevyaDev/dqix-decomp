@@ -20,37 +20,37 @@ extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-// USA: func_ov004_0216d5b0
-extern "C" ARM int func_ov004_0216d5b0(void* arg0) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x192);
-    if (!var0) return 0;
-    if (NODE_KIND_CALL(var0) != 4) return 0;
+// USA: DeleteAdventureLog_ov004_0216d5b0
+extern "C" ARM int DeleteAdventureLog_ov004_0216d5b0(void* menu) {
+    void* stringListObject = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x192);
+    if (!stringListObject) return 0;
+    if (NODE_KIND_CALL(stringListObject) != 4) return 0;
 
-    struct StringList_02072a68_2* var1 = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(var0);
-    GameState* var2 = GameState::GetInstance();
-    MessageWindow_02021b84* var3 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
+    struct StringList_02072a68_2* stringList = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(stringListObject);
+    GameState* gameState = GameState::GetInstance();
+    MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
 
     if (ClearSaveData_020abb64() == 0) {
-        void* var4 = FindStringInList_02072a68(var1, 0x5dd);
+        void* failureMessage = FindStringInList_02072a68(stringList, 0x5dd);
 #if defined(jpn)
-        StartMessage_0204500c(var3, (const char*)var4, 0);
+        StartMessage_0204500c(messageWindow, (const char*)failureMessage, 0);
 #else
-        StartMessage_0204500c(var3, (const char*)var4, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, (const char*)failureMessage, 0, 0xe3);
 #endif
-        var3->hasNextPageMarker_19ca_ = 0;
-        var3->isNextPageMarkerVisible_19af_ = 0;
-        SetTitleIdleTimeoutEnabled_02012028(var2, 0);
+        messageWindow->hasNextPageMarker_19ca_ = 0;
+        messageWindow->isNextPageMarkerVisible_19af_ = 0;
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         return 0;
     }
 
-    void* var5 = FindStringInList_02072a68(var1, 0x4b1);
+    void* deletedMessage = FindStringInList_02072a68(stringList, 0x4b1);
 #if defined(jpn)
-    StartMessage_0204500c(var3, (const char*)var5, 0);
+    StartMessage_0204500c(messageWindow, (const char*)deletedMessage, 0);
 #else
-    StartMessage_0204500c(var3, (const char*)var5, 0, 0xe3);
+    StartMessage_0204500c(messageWindow, (const char*)deletedMessage, 0, 0xe3);
 #endif
-    SetGameMode_0200fb94((char*)var2, 7);
-    SetTitleIdleTimeoutEnabled_02012028(var2, 0);
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x97);
+    SetGameMode_0200fb94((char*)gameState, 7);
+    SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x97);
     return 0;
 }

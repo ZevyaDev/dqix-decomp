@@ -12,10 +12,10 @@ extern "C" char* func_0203c75c(char* arg0);
 extern "C" ARM void __register_global_object(int arg0, int arg1, struct Struct_020e5afc* arg2);
 
 extern void* gOAMManager_02105ab4;
-extern void* data_02105248;
+extern void* gOAMManagerDestructorNode_02105248;
 
 // USA: func_020e5c2c
 extern "C" __declspec(initcode) ARM void __sinit_020e5c2c(void) {
     ConstructOAMManager_0203c73c((char*)&gOAMManager_02105ab4);
-    __register_global_object((int)&gOAMManager_02105ab4, (int)(void*)func_0203c75c, (struct Struct_020e5afc*)&data_02105248);
+    __register_global_object((int)&gOAMManager_02105ab4, (int)(void*)func_0203c75c, (struct Struct_020e5afc*)&gOAMManagerDestructorNode_02105248);
 }

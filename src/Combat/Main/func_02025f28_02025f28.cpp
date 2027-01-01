@@ -29,7 +29,7 @@ extern "C" void ClampWorldMapPosition_0202630c(void* subScreenDisplay, int* mapP
 extern "C" int abs(int arg0);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 
-extern int data_020fdc4c;
+extern int gStagedPartyHPLevelColor_020fdc4c;
 
 struct Struct_02025f28 {
     unsigned short zoneNumber_0_;
@@ -114,8 +114,8 @@ extern "C" ARM void DrawWorldMap_02025f28(unsigned char* subScreenDisplay) {
         DrawMetatileAt_0202756c(subScreenDisplay, shipMapPosition.unknown_0_, shipMapPosition.unknown_8_, 0x19, 0x54, 0, 0xff, 0xff, 0x1000, 0x1000);
     }
 
-    int timerOrBlendWeight = (*(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) + gameState->GetEffectiveDeltaTime()) % 0x560u;
-    *(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) = timerOrBlendWeight;
+    int timerOrBlendWeight = (*(unsigned int*)((char*)&gStagedPartyHPLevelColor_020fdc4c + Enum_02025f28_12) + gameState->GetEffectiveDeltaTime()) % 0x560u;
+    *(unsigned int*)((char*)&gStagedPartyHPLevelColor_020fdc4c + Enum_02025f28_12) = timerOrBlendWeight;
     timerOrBlendWeight = abs((timerOrBlendWeight - 0x2b0) / 0x2b) * 0x4b / 100 + 5;
     if (timerOrBlendWeight > 0x10) timerOrBlendWeight = 0x10;
     int remainingBlendWeight = 0x10 - timerOrBlendWeight;

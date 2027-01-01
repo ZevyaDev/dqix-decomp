@@ -39,7 +39,7 @@ extern "C" short* FindPartyMemberPanel_ov025_021dafd0(char*, int);
 extern "C" void QueueMessageAction_ov025_021ded50(void* battleScene, void* source);
 
 extern int data_ov025_021ef990;
-extern int data_ov025_021ef9a4;
+extern int gBACTPlaybackFlags_ov025_021ef9a4;
 extern int data_ov025_021ef9c0;
 extern int gSoundEffectManager_02108760;
 extern int gBACTCommandState_ov025_021ef9a8[6];
@@ -118,7 +118,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     *(char**)bactResources = entry;
     *(int*)(bactResources + 4) = *(int*)(entry + 8);
     int isEnemyInvolved = 0;
-    data_ov025_021ef9a4 = 0;
+    gBACTPlaybackFlags_ov025_021ef9a4 = 0;
     data_ov025_021ef990 = 0;
     data_ov025_021ef9c0 = 0;
     *(int*)(bactResources + 0x1c4) = 0;

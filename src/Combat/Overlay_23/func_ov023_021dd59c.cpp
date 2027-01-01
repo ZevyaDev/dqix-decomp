@@ -37,8 +37,8 @@ struct Struct_ov023_021ff9e0_8 { unsigned int unknown_0_; void* pCharacterData_4
 
 extern struct Struct_ov023_021ff9e0_8 gItemInfoPanelContext_ov023_021ff9e0;
 
-extern int data_ov023_021fdb40;
-extern int data_ov023_021fdb52;
+extern int gIngredientInfoSpritePath_ov023_021fdb40;
+extern int gIngredientInfoSpriteFileName_ov023_021fdb52;
 extern int gItemInfoSpritePath_ov023_021fdb60;
 extern int gItemInfoSpriteFileName_ov023_021fdb72;
 extern int gItemInfoStringPath_ov023_021fdb80;

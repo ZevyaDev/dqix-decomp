@@ -127,7 +127,6 @@ struct Struct_ov001_021539d8_6 {
 };
 
 #if defined(jpn)
-#define data_ov001_02164bc5 data_ov001_02166165
 #define PAIR_TABLES_021539d8 0x27c
 #else
 #define PAIR_TABLES_021539d8 0x2cc
@@ -135,7 +134,7 @@ struct Struct_ov001_021539d8_6 {
 extern char gEnemyPathMarker_ov001_02164bb0[];
 extern char gSubCharacterPathMarker_ov001_02164bb6[];
 extern char gSPRExtension_ov001_02164bc0[];
-extern char data_ov001_02164bc5[];
+extern char gSleepingSpriteSuffix_ov001_02164bc5[];
 extern char gStringFormat_ov001_02164bc8[];
 extern char gCCHRExtension_ov001_02164bcb[];
 
@@ -442,7 +441,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             npcData->npcType_2_ = 3;
             if (strstr(actorEntry->filename_8_, gSPRExtension_ov001_02164bc0) != 0) {
                 nameLength = 5;
-                if (strstr(actorEntry->filename_8_, data_ov001_02164bc5) != 0) {
+                if (strstr(actorEntry->filename_8_, gSleepingSpriteSuffix_ov001_02164bc5) != 0) {
                     nameLength = 7;
                     sprite->unknown_50_ |= 8;
                 }

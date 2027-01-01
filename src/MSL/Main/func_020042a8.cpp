@@ -15,10 +15,10 @@ extern "C" double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* decimal
 extern "C" double GetNotANumber_02001710(const char* notANumberText);
 
 extern int gFloatInfinity_020eecc4[];
-extern int data_020eeccc[];
+extern int gDoubleInfinity_020eeccc[];
 
 #define INFINITY (*(float*)gFloatInfinity_020eecc4)
-#define HUGE_VAL (*(double*)data_020eeccc)
+#define HUGE_VAL (*(double*)gDoubleInfinity_020eeccc)
 #define LDBL_MIN 0x1.0000000000000P-1022L
 #define LDBL_MAX 0x1.fffffffffffffP1023L
 

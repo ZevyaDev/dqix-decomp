@@ -5,9 +5,6 @@
 #include <Combat/WorkRecord.h>
 #include <std_library_functions.h>
 
-#if defined(jpn)
-#define data_ov001_021657ce data_ov001_02166d92
-#endif
 
 struct Struct_0203e03c;
 struct Struct_0203dd10;
@@ -75,7 +72,7 @@ extern const char gSPRExtension_ov001_021657ad[];
 extern const char gNPCSpritePathFormat_ov001_021657b2[];
 extern const char gNPCSpriteBaseNamePathFormat_ov001_021657be[];
 extern SafeAllocator* data_ov001_021658b8[];
-extern const char data_ov001_021657ce[];
+extern const char gSleepingSpriteSuffix_ov001_021657ce[];
 extern const char gStringFormat_ov001_021657d1[];
 
 // USA: RunCreateSpriteNPCScriptCommand_ov001_0215f3fc
@@ -188,7 +185,7 @@ extern "C" ARM int RunCreateSpriteNPCScriptCommand_ov001_0215f3fc(Struct_ov001_0
     if (strstr(spriteName, gSPRExtension_ov001_021657ad))
     {
         int nameLength = 5;
-        if (strstr(spriteName, data_ov001_021657ce))
+        if (strstr(spriteName, gSleepingSpriteSuffix_ov001_021657ce))
         {
             nameLength = 7;
             npc->pSprite_14_->unknown_50_ |= 8;

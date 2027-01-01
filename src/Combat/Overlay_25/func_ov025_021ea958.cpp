@@ -36,14 +36,14 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000_021600f8*);
 extern "C" void QueueBattleMessage_ov025_021ed380(void*, unsigned short, short, int, int, int, int);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
-extern unsigned int data_ov025_021ef9a4;
+extern unsigned int gBACTPlaybackFlags_ov025_021ef9a4;
 
 inline int inline_ov025_021dfce0_2(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: QueueActionSideMessage_ov025_021ea958
 extern "C" ARM void QueueActionSideMessage_ov025_021ea958(Struct_ov025_021ea604_3* bactResources, int isPartySide, int isDefeatChecked, int targetIndex) {
-    if (isPartySide && (data_ov025_021ef9a4 & 0x800)) return;
-    if (!isPartySide && (data_ov025_021ef9a4 & 0x4000)) return;
+    if (isPartySide && (gBACTPlaybackFlags_ov025_021ef9a4 & 0x800)) return;
+    if (!isPartySide && (gBACTPlaybackFlags_ov025_021ef9a4 & 0x4000)) return;
     BattleAction_ov000_0215440c* action = GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
     if (bactResources->isSideMessageDelayed_5d0_ && !bactResources->isLastSideTargetReached_5d1_) return;
     if (isPartySide && (action->hasPartyDamageMessage_c_0_ || action->unknown_c_1_)) targetIndex = -2;
@@ -76,6 +76,6 @@ extern "C" ARM void QueueActionSideMessage_ov025_021ea958(Struct_ov025_021ea604_
     QueueBattleMessage_ov025_021ed380(bactResources->messageQueue_5e8_, messageId, targetIndex, messageKind, 0, -1, 0);
     bactResources->isSideMessageChecked_5cc_ = 1;
     if (isDefeatChecked) QueueDefeatMessages_ov025_021ead5c(bactResources, isPartySide);
-    if (isPartySide) data_ov025_021ef9a4 |= 0x800;
-    else data_ov025_021ef9a4 |= 0x4000;
+    if (isPartySide) gBACTPlaybackFlags_ov025_021ef9a4 |= 0x800;
+    else gBACTPlaybackFlags_ov025_021ef9a4 |= 0x4000;
 }

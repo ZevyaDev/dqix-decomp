@@ -13,7 +13,7 @@ extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, 
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 
 extern SafeAllocator* data_ov001_021658b8[8];
-extern const char data_ov001_02165775[];
+extern const char gHiddenEffectModelPath_ov001_02165775[];
 
 // USA: RunLoadHiddenEffectModelScriptCommand_ov001_0215ce4c
 extern "C" ARM int RunLoadHiddenEffectModelScriptCommand_ov001_0215ce4c(char* args, int argCount) {
@@ -37,7 +37,7 @@ extern "C" ARM int RunLoadHiddenEffectModelScriptCommand_ov001_0215ce4c(char* ar
         allocatorIndex = GetScriptValueAsInt_ov017_021d60f4(args + 8);
     }
     allocator = data_ov001_021658b8[allocatorIndex];
-    sprintf(path, data_ov001_02165775);
+    sprintf(path, gHiddenEffectModelPath_ov001_02165775);
 
     isLoaderLocked = 0;
     backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);

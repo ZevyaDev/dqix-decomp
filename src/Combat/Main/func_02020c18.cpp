@@ -9,13 +9,13 @@ struct Struct_020fdc4c_6 {
     unsigned short unknown_2_;
 };
 
-unsigned int data_020fdc58;
+unsigned int gWorldMapBlinkTimer_020fdc58;
 SafeAllocator* data_020fdc54;
 #if !defined(jpn)
 char* data_020fdc50;
 #endif
-Struct_020fdc4c_6 data_020fdc4c;
-char* data_020fdc5c;
+Struct_020fdc4c_6 gStagedPartyHPLevelColor_020fdc4c;
+char* gMinimapSubScreenDisplay_020fdc5c;
 
 extern Script::OpcodeLookupEntry gMinimapScriptOpcodes_020ef510[];
 
@@ -33,7 +33,7 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
     loader->GetLoadedFileByID(*loadTaskId, &loadedData, &loadedSize);
 #endif
     fileSize = loadedSize;
-    data_020fdc5c = (char*)subScreenDisplay;
+    gMinimapSubScreenDisplay_020fdc5c = (char*)subScreenDisplay;
     fileData = loadedData;
     data_020fdc54 = allocator;
     runner.Initialize();
@@ -50,9 +50,9 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
 
 void force_data_into_file_section(void)
 {
-    data_020fdc4c.unknown_0_ = 0;
+    gStagedPartyHPLevelColor_020fdc4c.unknown_0_ = 0;
 #if !defined(jpn)
     data_020fdc50 = 0;
 #endif
-    data_020fdc58 = 0;
+    gWorldMapBlinkTimer_020fdc58 = 0;
 }

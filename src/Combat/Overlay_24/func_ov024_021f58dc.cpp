@@ -16,7 +16,7 @@ struct Struct_ov024_021f58dc_3 {
     unsigned int effectType_18_5_ : 7;
     unsigned int unknown_19_4_ : 20;
 };
-extern Struct_ov024_021fea1c data_ov024_021fea1c[];
+extern Struct_ov024_021fea1c gInitialEnemyGroupIndexLists_ov024_021fea1c[];
 
 // USA: func_ov024_021f58dc
 extern "C" ARM int func_ov024_021f58dc(Struct_ov024_021f58dc_2* arg0, int arg1, Struct_ov024_021f58dc_3* arg2, int* arg3, short* arg4) {
@@ -27,8 +27,8 @@ extern "C" ARM int func_ov024_021f58dc(Struct_ov024_021f58dc_2* arg0, int arg1, 
     if (!var0) return 0;
     if (arg2->effectType_18_5_ == 0xc) {
         Struct_ov024_021fea1c var2;
-        var2.unknown_0_[1] = data_ov024_021fea1c[30].unknown_0_[1];
-        var2.unknown_0_[0] = data_ov024_021fea1c[30].unknown_0_[0];
+        var2.unknown_0_[1] = gInitialEnemyGroupIndexLists_ov024_021fea1c[30].unknown_0_[1];
+        var2.unknown_0_[0] = gInitialEnemyGroupIndexLists_ov024_021fea1c[30].unknown_0_[0];
         int var3 = GetCalledMonsterIds_ov000_0215fb54(arg0->unknown_0_, arg2->id_4_0_, &var2);
         for (int var4 = 0; var4 < var3; var4++) {
             if (!FindEnemyModel_ov000_02162d88(var0, var2.unknown_0_[var4])) return 0;

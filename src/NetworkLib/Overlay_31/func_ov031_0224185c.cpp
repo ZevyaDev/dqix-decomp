@@ -108,7 +108,7 @@ extern "C" void func_ov031_022417fc(void);
 
 extern Struct_ov031_022919bc_3 gClosingSocketQueueIndices_ov031_022919bc;
 extern int data_ov031_02290fd0;
-extern Struct_ov031_0224185c* data_ov031_02290fcc;
+extern Struct_ov031_0224185c* gActiveHTTPRequestEntry_ov031_02290fcc;
 extern void (*gHTTPFreeFunction_ov031_02290fc8)(void*);
 extern void* (*gHTTPAllocateFunction_ov031_02290fc4)(int size, int align);
 extern int data_ov031_02290fc0;
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         } else {
             var21 = var7->requestId_8_;
             var20 = var7->pRequest_c_;
-            data_ov031_02290fcc = var7;
+            gActiveHTTPRequestEntry_ov031_02290fcc = var7;
         }
         UnlockHTTPRequestQueue_ov031_02240324();
         if (var21 < 0) {
@@ -244,7 +244,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 var20->pSSLConnection_20_ = 0;
             }
             LockHTTPRequestQueue_ov031_02240310();
-            data_ov031_02290fcc->socket_10_ = var17;
+            gActiveHTTPRequestEntry_ov031_02290fcc->socket_10_ = var17;
             UnlockHTTPRequestQueue_ov031_02240324();
             if (var20->unknown_4_ != 0) goto done;
             if (ConnectHTTPSocket_ov031_02241404(var20, var17, var8, var20->port_28_) >= 0) {
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             }
             SeedRandomPool_ov031_02241318();
             LockHTTPRequestQueue_ov031_02240310();
-            data_ov031_02290fcc->socket_10_ = var17;
+            gActiveHTTPRequestEntry_ov031_02290fcc->socket_10_ = var17;
             UnlockHTTPRequestQueue_ov031_02240324();
         }
         if (var20->unknown_4_ != 0) goto done;
@@ -581,8 +581,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
     done:
         LockHTTPRequestQueue_ov031_02240310();
-        gHTTPFreeFunction_ov031_02290fc8(data_ov031_02290fcc);
-        data_ov031_02290fcc = 0;
+        gHTTPFreeFunction_ov031_02290fc8(gActiveHTTPRequestEntry_ov031_02290fcc);
+        gActiveHTTPRequestEntry_ov031_02290fcc = 0;
         UnlockHTTPRequestQueue_ov031_02240324();
         if (var20->unknown_4_ != 0) var13 = 8;
         if (var17 >= 0) {

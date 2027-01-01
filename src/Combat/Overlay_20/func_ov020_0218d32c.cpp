@@ -29,7 +29,7 @@ struct BGLayer_02020cb8_2;
 struct BGLayer_02020cb8_3;
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, unsigned char c, int d);
 
-extern char data_ov020_0218dce2;
+extern char gSquareEnixLogoBGPath_ov020_0218dce2;
 extern char gLevelFiveLogoBGPath_ov020_0218dcf8;
 
 struct Struct_ov020_0218d32c {
@@ -101,7 +101,7 @@ extern "C" ARM void LoadCompanyLogo_ov020_0218d32c(struct Struct_ov020_0218d32c_
     BackgroundLoader::AddLockGlobal();
 
     if (isSquareEnixLogo == 1) {
-        LoadFileIntoMemory((const char*)&data_ov020_0218dce2, (void*)&g_fileScratchSpace, &pacSize);
+        LoadFileIntoMemory((const char*)&gSquareEnixLogoBGPath_ov020_0218dce2, (void*)&g_fileScratchSpace, &pacSize);
     } else {
         LoadFileIntoMemory((const char*)&gLevelFiveLogoBGPath_ov020_0218dcf8, (void*)&g_fileScratchSpace, &pacSize);
     }

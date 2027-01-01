@@ -89,7 +89,7 @@ extern struct Struct_ov004_02170b90_4 data_ov004_02170dd0;
 extern int gSkillSetDisplayOrder_ov004_0216fe90[];
 extern short gEquippedWeaponTypes_ov004_02170818[];
 extern unsigned char gIsShieldEquipped_ov004_02170814[];
-extern char data_ov004_02170527[];
+extern char gReservedWidthTraitMarker_ov004_02170527[];
 
 // JPN: ShowSkillSetTraits_ov004_02162108 (02162964)
 // USA: ShowSkillSetTraits_ov004_02162108
@@ -191,7 +191,7 @@ extern "C" ARM int ShowSkillSetTraits_ov004_02162108(void* menu) {
                         nameBuffer = data_ov004_021707e8.pSkillEntryNameBuffer_c_ + (i + firstNameBufferIndex) * 0x80;
                         memset(nameBuffer, 0, 0x80);
                         reservedWidth = 0;
-                        if (func_020d2f88(FindStringInList_02072a68(stringList, skillEntryId), data_ov004_02170527)) reservedWidth = 0x14;
+                        if (func_020d2f88(FindStringInList_02072a68(stringList, skillEntryId), gReservedWidthTraitMarker_ov004_02170527)) reservedWidth = 0x14;
                         func_02046608(GetMessageWindow_020421a0(), 0, FindStringInList_02072a68(stringList, skillEntryId), nameBuffer, 0x78 - reservedWidth, 0, 0);
                         entryLabel = FindMenuObject_ov004_0215e47c(menu, labelId);
                         if (entryLabel != 0 && func_ov023_021f6f10(entryLabel) == 8) entryLabel->pText_20_ = nameBuffer;

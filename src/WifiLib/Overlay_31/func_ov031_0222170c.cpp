@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-extern "C" const unsigned int data_ov031_02246d10[256];   // Te0
-extern "C" const unsigned int data_ov031_02247110[256];   // Te1
-extern "C" const unsigned int data_ov031_02247510[256];   // Te2
-extern "C" const unsigned int data_ov031_02247910[256];   // Te3
-extern "C" const unsigned int data_ov031_02247d10[256];   // Te4
+extern "C" const unsigned int gEncryptionTopByteTable_ov031_02246d10[256];   // Te0
+extern "C" const unsigned int gEncryptionSecondByteTable_ov031_02247110[256];   // Te1
+extern "C" const unsigned int gEncryptionThirdByteTable_ov031_02247510[256];   // Te2
+extern "C" const unsigned int gEncryptionBottomByteTable_ov031_02247910[256];   // Te3
+extern "C" const unsigned int gEncryptionSubstitutionTable_ov031_02247d10[256];   // Te4
 
-#define Te0 data_ov031_02246d10
-#define Te1 data_ov031_02247110
-#define Te2 data_ov031_02247510
-#define Te3 data_ov031_02247910
-#define Te4 data_ov031_02247d10
+#define Te0 gEncryptionTopByteTable_ov031_02246d10
+#define Te1 gEncryptionSecondByteTable_ov031_02247110
+#define Te2 gEncryptionThirdByteTable_ov031_02247510
+#define Te3 gEncryptionBottomByteTable_ov031_02247910
+#define Te4 gEncryptionSubstitutionTable_ov031_02247d10
 
 #define GETU32(p) \
     (((unsigned int)(p)[0] << 24) ^ ((unsigned int)(p)[1] << 16) ^ \

@@ -17,7 +17,7 @@ extern "C" int StartSettingsTransfer_ov031_0223a718(void);
 extern "C" void func_020c9be0(void);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 
-extern void* data_ov031_02290c44;
+extern void* gSettingsTransfer_ov031_02290c44;
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 
 struct Struct_ov031_0224b66c { unsigned int unknown_0_[7]; };
@@ -28,22 +28,22 @@ extern "C" void func_ov031_02227898(void);
 // USA: CreateAndStartSettingsTransfer_ov031_022276f8
 extern "C" ARM void CreateAndStartSettingsTransfer_ov031_022276f8(int callback) {
 	void* settingsTransfer = AllocateZeroedMemory_ov031_0223cf4c(0x1e2a4, 0x20);
-	data_ov031_02290c44 = settingsTransfer;
+	gSettingsTransfer_ov031_02290c44 = settingsTransfer;
 	*(int*)((char*)settingsTransfer + 0x1e000 + 0x298) = callback;
-	*(unsigned char*)((char*)data_ov031_02290c44 + 0x1e000 + 0x2a0) = 0;
-	*(unsigned char*)((char*)data_ov031_02290c44 + 0x1e000 + 0x2a1) = 0;
+	*(unsigned char*)((char*)gSettingsTransfer_ov031_02290c44 + 0x1e000 + 0x2a0) = 0;
+	*(unsigned char*)((char*)gSettingsTransfer_ov031_02290c44 + 0x1e000 + 0x2a1) = 0;
 
 	Struct_ov031_0224b66c transferSettings = gInitialSettingsTransferSettings_ov031_0224b66c;
 	transferSettings.unknown_0_[1] = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 0);
 	transferSettings.unknown_0_[2] = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 1);
 	*(unsigned char*)&transferSettings.unknown_0_[6] = (unsigned char)func_ov031_022275a0();
 
-	func_ov031_0223a4cc(data_ov031_02290c44, (Struct_ov031_022276f8*)&transferSettings);
+	func_ov031_0223a4cc(gSettingsTransfer_ov031_02290c44, (Struct_ov031_022276f8*)&transferSettings);
 
 	if (StartSettingsTransfer_ov031_0223a718() == 0) {
 		func_020c9be0();
 	}
 
 	void* updateTask = AddTask_ov031_0223e218(0, (void*)func_ov031_02227898, 0, 0x78);
-	*(void**)((char*)data_ov031_02290c44 + 0x1e000 + 0x29c) = updateTask;
+	*(void**)((char*)gSettingsTransfer_ov031_02290c44 + 0x1e000 + 0x29c) = updateTask;
 }

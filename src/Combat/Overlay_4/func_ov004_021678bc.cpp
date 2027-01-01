@@ -11,8 +11,8 @@ struct Struct_ov004_021678bc {
     struct QuestDisplay_0208ba54* unknown1_34_;
 };
 
-// USA: func_ov004_021678bc
-extern "C" ARM void func_ov004_021678bc(struct Struct_ov004_021678bc* arg0) {
-    ReleaseQuestDisplay_0208ba54((struct QuestDisplay_0208ba54*)((char*)arg0 + 0x34));
-    arg0->allocator_20_.Destroy();
+// USA: DestroyMenuQuestDisplay_ov004_021678bc
+extern "C" ARM void DestroyMenuQuestDisplay_ov004_021678bc(struct Struct_ov004_021678bc* questDisplayObject) {
+    ReleaseQuestDisplay_0208ba54((struct QuestDisplay_0208ba54*)((char*)questDisplayObject + 0x34));
+    questDisplayObject->allocator_20_.Destroy();
 }

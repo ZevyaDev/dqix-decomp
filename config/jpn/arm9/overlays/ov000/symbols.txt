@@ -970,7 +970,7 @@ __sinit_ov000_0218381c kind:function(arm,size=0x88) addr:0x02184954
 .p__sinit_ov000_021848cc kind:data(word) addr:0x021849e0
 .p__sinit_ov000_02184954 kind:data(word) addr:0x021849e4
 gBattleRandomName_ov000_021838c1 kind:data(any) addr:0x02184a01
-data_ov000_021838c8 kind:data(any) addr:0x02184a08
+gTimeOfDayDurations_ov000_021838c8 kind:data(any) addr:0x02184a08
 gDamageAnimationName_ov000_021838d8 kind:data(any) addr:0x02184a18
 gStartAnimationName_ov000_021838df kind:data(any) addr:0x02184a1f
 gTimeOfDayDurations_ov000_021838e8 kind:data(any) addr:0x02184a28

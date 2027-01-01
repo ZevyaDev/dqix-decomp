@@ -74,7 +74,7 @@ extern "C" char* strcpy(char* arg0, const char* arg1);
 
 extern void* gBACTState_ov025_021ef994;
 extern Type_02000c9c_17 gBACTCommandHandlers_ov025_021ef538[];
-extern unsigned int data_ov025_021ef9a4;
+extern unsigned int gBACTPlaybackFlags_ov025_021ef9a4;
 extern char gCriticalCastEffectAnimationName_ov025_021ef8de[];
 
 // USA: UpdateBACTPlayback_ov025_021e9778
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
     }
     UpdateBACTActionMessages_ov025_021e9b2c((Struct_ov025_021e9778_3*)state);
     UpdateResultDisplays_ov025_021ebb90((Struct_ov025_021e9778_4*)(stateBytes + 0x22c));
-    data_ov025_021ef9a4 &= ~4;
+    gBACTPlaybackFlags_ov025_021ef9a4 &= ~4;
     if ((*(int*)(stateBytes + 0x224)) != 0) {
         ApplyPendingBACTFlags_ov025_021e9a94((Struct_ov025_021e9778_5*)state);
     }
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
                 }
             }
         }
-        if (isCastEffectSkipped == 0 && (data_ov025_021ef9a4 & 0x200) && !(data_ov025_021ef9a4 & 0x400)) {
+        if (isCastEffectSkipped == 0 && (gBACTPlaybackFlags_ov025_021ef9a4 & 0x200) && !(gBACTPlaybackFlags_ov025_021ef9a4 & 0x400)) {
             void* effectManager = GetEffectManager_02057924();
             struct EffectParams_02078398_2 effectParams;
             InitEffectParams_02078484(&effectParams);
@@ -170,8 +170,8 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
                 effectParams.scaleZ_4c_ = scale;
             }
             PlayEffect_02057fb4(effectManager, 4, &effectParams);
-            data_ov025_021ef9a4 |= 0x400;
+            gBACTPlaybackFlags_ov025_021ef9a4 |= 0x400;
         }
     }
-    data_ov025_021ef9a4 &= ~8;
+    gBACTPlaybackFlags_ov025_021ef9a4 &= ~8;
 }

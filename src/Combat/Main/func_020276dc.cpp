@@ -13,7 +13,7 @@ struct Struct_020fdc4c_8 {
     unsigned short hpLevelColor_0_;
     char unknown_2_[0x12];
 };
-extern struct Struct_020fdc4c_8 data_020fdc4c;
+extern struct Struct_020fdc4c_8 gStagedPartyHPLevelColor_020fdc4c;
 #if defined(jpn)
 #define data_020fdc50 data_020fdc54
 #endif
@@ -51,7 +51,7 @@ extern "C" ARM void UpdatePartyHPLevelColors_020276dc(Struct_020276dc* subScreen
             remainingCount = 4;
             do { *destinationColor++ = *sourceColor++; } while (--remainingCount);
         }
-        data_020fdc4c.hpLevelColor_0_ = hpLevelColors[colorIndex];
+        gStagedPartyHPLevelColor_020fdc4c.hpLevelColor_0_ = hpLevelColors[colorIndex];
         CleanInvalidateCacheRange((const void*)(data_020fdc50 - 4), 2);
         LoadToSubObjStandardPalette((int)(data_020fdc50 - 4), i * 32 + 0x1e, 2);
     }

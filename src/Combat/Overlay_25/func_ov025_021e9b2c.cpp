@@ -28,7 +28,7 @@ struct Struct_ov025_021e9778_3 {
     unsigned short sideMessageCombatantIndex_5c8_;
 };
 
-extern unsigned int data_ov025_021ef9a4;
+extern unsigned int gBACTPlaybackFlags_ov025_021ef9a4;
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
@@ -55,7 +55,7 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
     GameState::GetInstance();
     void* battleScene = GetBattleScene_ov000_02160130();
     BattleAction_ov000_0215440c* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
-    if (data_ov025_021ef9a4 & 8) {
+    if (gBACTPlaybackFlags_ov025_021ef9a4 & 8) {
         PlayAttackSound_ov025_021eb6fc(bactResources, 0);
         QueueActionOpeningMessage_ov025_021ea474(bactResources);
         func_ov025_021eb7fc(bactResources);
@@ -64,8 +64,8 @@ extern "C" ARM void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e977
     }
     if (bactResources->flags_1c4_ & 0x10) {
         bactResources->flags_1c4_ &= ~0x10;
-        if (!(data_ov025_021ef9a4 & 0x20)) {
-            data_ov025_021ef9a4 |= 0x20;
+        if (!(gBACTPlaybackFlags_ov025_021ef9a4 & 0x20)) {
+            gBACTPlaybackFlags_ov025_021ef9a4 |= 0x20;
             if (!((bactResources->pBACTEntry_0_ != NULL && FindBACTCommand_ov000_02169b04(bactResources->pBACTEntry_0_, 0x69) != NULL) ||
                   FindBACTCommand_ov000_02169b04(bactResources->pBACTEntry_0_, 0x89) != NULL)) {
                 ApplyActorMPResults_ov025_021e9d14(bactResources);

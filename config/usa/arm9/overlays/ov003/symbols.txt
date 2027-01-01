@@ -617,7 +617,7 @@ gPenSpritePath_ov003_0217fe5a kind:data(any) addr:0x0217fe5a
 gTopMenuBGPath_ov003_0217fe6b kind:data(any) addr:0x0217fe6b
 gEmptyOptionName_ov003_0217fe7e kind:data(any) addr:0x0217fe7e
 gMenuEntrySeparatorText_ov003_0217fe7f kind:data(any) addr:0x0217fe7f
-data_ov003_0217fe84 kind:data(any) addr:0x0217fe84
+gTimeOfDayDurations_ov003_0217fe84 kind:data(any) addr:0x0217fe84
 gInnStateHandlers_ov003_0217fe94 kind:data(any) addr:0x0217fe94
 gQuestersRestInnStringPath_ov003_0217febc kind:data(any) addr:0x0217febc
 gQuestersRestInnStringFileName_ov003_0217fed6 kind:data(any) addr:0x0217fed6

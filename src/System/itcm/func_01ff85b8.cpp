@@ -1,10 +1,7 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define data_020ee278 data_020ee384
-#endif
 
-extern const unsigned long data_020ee278[256];
+extern const unsigned long gCRC32Table_020ee278[256];
 
 extern "C"
 {
@@ -23,7 +20,7 @@ extern "C"
 
     unsigned long UpdateCRC32WithByte_01ff85f0(unsigned char byte, unsigned long crc)
     {
-        return data_020ee278[(crc ^ byte) & 0xff] ^ (crc >> 8);
+        return gCRC32Table_020ee278[(crc ^ byte) & 0xff] ^ (crc >> 8);
     }
 
     unsigned long func_01ff860c(const unsigned char* arg0)

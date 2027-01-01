@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-extern "C" const unsigned int data_ov031_02247d10[256];
-extern "C" const unsigned int data_ov031_02248110[256];
-extern "C" const unsigned int data_ov031_02248510[256];
-extern "C" const unsigned int data_ov031_02246110[256];
-extern "C" const unsigned int data_ov031_02246510[256];
+extern "C" const unsigned int gEncryptionSubstitutionTable_ov031_02247d10[256];
+extern "C" const unsigned int gDecryptionTopByteTable_ov031_02248110[256];
+extern "C" const unsigned int gDecryptionSecondByteTable_ov031_02248510[256];
+extern "C" const unsigned int gDecryptionThirdByteTable_ov031_02246110[256];
+extern "C" const unsigned int gDecryptionBottomByteTable_ov031_02246510[256];
 
-#define Te4 data_ov031_02247d10
-#define Td0 data_ov031_02248110
-#define Td1 data_ov031_02248510
-#define Td2 data_ov031_02246110
-#define Td3 data_ov031_02246510
+#define Te4 gEncryptionSubstitutionTable_ov031_02247d10
+#define Td0 gDecryptionTopByteTable_ov031_02248110
+#define Td1 gDecryptionSecondByteTable_ov031_02248510
+#define Td2 gDecryptionThirdByteTable_ov031_02246110
+#define Td3 gDecryptionBottomByteTable_ov031_02246510
 
 extern "C" int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int *roundKeys, const unsigned char *cipherKey, int keyBitCount);
 

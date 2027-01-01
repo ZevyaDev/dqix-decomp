@@ -120,7 +120,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
     } else if (step == 1) {
         if (loader->GetTaskStatus(subScreenDisplay->mapNameLoadTaskId_9f8_) == 0) return;
         VectorizedMemset(subScreenDisplay->mapName_ba2_, 0, 0x40);
-        data_020fdc4c.pMapName_4_ = 0;
+        gStagedPartyHPLevelColor_020fdc4c.pMapName_4_ = 0;
         subScreenDisplay->mapNameWidth_be4_ = 0;
         subScreenDisplay->mapNameScrollOffset_be8_ = 0;
         subScreenDisplay->mapNameScrollState_bec_ = 0;
@@ -130,7 +130,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         runner.SetOpcodeLookup(gMapNameScriptOpcodes_020ef4e8);
         runner.Load(fileData, length);
         runner.Execute();
-        const char* mapName = data_020fdc4c.pMapName_4_;
+        const char* mapName = gStagedPartyHPLevelColor_020fdc4c.pMapName_4_;
         if (mapName != 0) {
             memcpy(subScreenDisplay->mapName_ba2_, mapName, strlen(mapName));
             subScreenDisplay->mapNameWidth_be4_ = GetTextWidth_020420e8(subScreenDisplay->mapName_ba2_, 0);
