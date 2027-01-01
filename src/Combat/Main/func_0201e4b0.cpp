@@ -9,7 +9,7 @@ ARM void Struct_020134e0::func_0201e4b0(const Struct_0201c96c& arg0) {
         return;
     }
     var1 = &pBoxes_c_[var0];
-    COPY_ARRAY(var1->unknown_0_, arg0.unknown_0_);
+    COPY_ARRAY(var1->corners_0_, arg0.corners_0_);
     COPY_ARRAY(var1->unknown_18_, arg0.unknown_18_);
     var1->unknown_20_ = arg0.unknown_20_;
     unknown_10_++;

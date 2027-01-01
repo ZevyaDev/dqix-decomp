@@ -44,11 +44,11 @@ struct Struct_020b27c8_2 {
 
 struct Struct_020b27c8 {
     Type_020b1300 unknown_0_;
-    signed char unknown_1_;
+    signed char lineHeight_1_;
     Type_020b0a1c unknown_2_;
     Type_020b1300 unknown_4_[3];
     Type_020b1300 unknown_7_;
-    Struct_020b27c8_2* unknown_8_;
+    Struct_020b27c8_2* pGlyphBlock_8_;
 };
 
 struct Struct_0205ab78;
@@ -106,7 +106,7 @@ extern "C" ARM Type_020b0a1c_2 func_020b27c8(void* arg0, Struct_020b27c8** arg1)
 
         *arg1 = (Struct_020b27c8*)((Type_020b1300*)var2 + sizeof(*var2));
         if (var0) {
-            (*arg1)->unknown_8_->unknown_7_ = 0;
+            (*arg1)->pGlyphBlock_8_->unknown_7_ = 0;
         }
     }
 

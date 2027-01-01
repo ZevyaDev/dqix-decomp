@@ -39,7 +39,7 @@ struct Struct_02071044_2 {
 struct Struct_02108d70_2 {
     unsigned char unknown_0_;
     char unknown_1_[7];
-    struct Struct_02071044_2* unknown_8_;
+    struct Struct_02071044_2* pEntries_8_;
     char unknown_c_[4];
     int matchingEntryCount_10_;
     char unknown_14_[8];
@@ -71,14 +71,14 @@ extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
         var1 = ((Script::Parameter*)&arg0->unknown_28_)->ToInt();
 
         for (var2 = 0; var2 < gEventListScriptContext_02108d70.unknown_24_; var2++) {
-            if (gEventListScriptContext_02108d70.unknown_8_[var2].unknown_0_ == var1) {
+            if (gEventListScriptContext_02108d70.pEntries_8_[var2].unknown_0_ == var1) {
                 if (var1 < 0x5208 || var1 >= 0x9c40) {
                     return 0;
                 }
             }
         }
 
-        gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_0_ = var1;
+        gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_0_ = var1;
 
         ((Script::Parameter*)&arg0->unknown_30_)->ToInt();
         var3 = (void*)((Script::Parameter*)&arg0->unknown_38_)->ToString();
@@ -86,17 +86,17 @@ extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
             return 0;
         }
 
-        memset(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, 0, 0x20);
+        memset(gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, 0, 0x20);
 
         var4 = func_020d2ff0((const char*)var3);
         if (var4 < 0x1f) {
-            memcpy(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, var4);
+            memcpy(gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, var4);
         } else {
-            memcpy(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, 0x1e);
-            gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_22_ = 0;
+            memcpy(gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, 0x1e);
+            gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_22_ = 0;
         }
 
-        gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_23_ = 0;
+        gEventListScriptContext_02108d70.pEntries_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_23_ = 0;
         gEventListScriptContext_02108d70.unknown_24_++;
     }
 

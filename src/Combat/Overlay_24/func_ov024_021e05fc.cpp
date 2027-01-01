@@ -13,12 +13,12 @@ struct Struct_ov024_021e05fc {
 
 struct Struct_ov024_021e05fc_2 {
     char unknown_0_[0x24];
-    struct Struct_ov024_021e05fc unknown_24_;
+    struct Struct_ov024_021e05fc resultMessageIds_24_;
 };
 
 struct Struct_ov024_021e05fc_3 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov024_021e05fc_4 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
@@ -50,7 +50,7 @@ extern "C" ARM void* func_ov024_021e05fc(struct Struct_ov024_021e05fc_5* arg0, i
     }
     struct Struct_ov024_021e05fc_3* var4 = *(struct Struct_ov024_021e05fc_3**)((char*)arg0->pBattle_10_ + 0x8e18);
     if (var4) {
-        if (var4->unknown_c_ >= 0) var3 = 0;
+        if (var4->scriptedBattleId_c_ >= 0) var3 = 0;
     }
     int var5 = *(unsigned char*)((char*)var0->currentStats_ + 0x48);
     unsigned short var6 = 0;
@@ -58,7 +58,7 @@ extern "C" ARM void* func_ov024_021e05fc(struct Struct_ov024_021e05fc_5* arg0, i
     if (var5 >= 1 && var3) {
         GameObject* var8 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
         if (var8) {
-            var6 = arg3->unknown_24_.firstMessageId_0_0_;
+            var6 = arg3->resultMessageIds_24_.firstMessageId_0_0_;
             RecordEnemyDefeat_ov000_021554f4(arg0->pBattle_10_, arg2, arg1, arg3, 0, 4);
             var8->currentStats_->primaryStats.currHP = 0;
             SetLeftBattle_02088f68((struct Struct_02088f68*)var8->currentStats_);
@@ -66,7 +66,7 @@ extern "C" ARM void* func_ov024_021e05fc(struct Struct_ov024_021e05fc_5* arg0, i
             ((unsigned char*)arg0->pBattle_10_)[0x8e15]++;
         }
     } else {
-        var6 = arg3->unknown_24_.thirdMessageId_2_4_;
+        var6 = arg3->resultMessageIds_24_.thirdMessageId_2_4_;
     }
     void* var9 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var9) return 0;

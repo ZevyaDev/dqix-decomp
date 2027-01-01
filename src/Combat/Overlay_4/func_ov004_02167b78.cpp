@@ -31,8 +31,8 @@ struct Struct_ov004_02170010_2 {
 extern struct Struct_ov004_02170010_2 gMiniMedalRewards_ov004_02170010[];
 
 struct Struct_ov004_02167b78 {
-    void* unknown_0_;
-    void* unknown_4_;
+    void* pSingularText_0_;
+    void* pPluralText_4_;
     unsigned int unknown_8_;
 };
 struct Struct_ov004_02171024 {
@@ -93,8 +93,8 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
 #else
             if (gItemNounBuffers_ov004_02171024.pNoun_4_ != 0 && gItemNounBuffers_ov004_02171024.pSingularText_0_ != 0 && gItemNounBuffers_ov004_02171024.pPluralText_8_ != 0) {
                 InitNoun_020e46c4(gItemNounBuffers_ov004_02171024.pNoun_4_);
-                gItemNounBuffers_ov004_02171024.pNoun_4_->unknown_0_ = gItemNounBuffers_ov004_02171024.pSingularText_0_;
-                gItemNounBuffers_ov004_02171024.pNoun_4_->unknown_4_ = gItemNounBuffers_ov004_02171024.pPluralText_8_;
+                gItemNounBuffers_ov004_02171024.pNoun_4_->pSingularText_0_ = gItemNounBuffers_ov004_02171024.pSingularText_0_;
+                gItemNounBuffers_ov004_02171024.pNoun_4_->pPluralText_4_ = gItemNounBuffers_ov004_02171024.pPluralText_8_;
                 memset(gItemNounBuffers_ov004_02171024.pSingularText_0_, 0, 0x80);
                 memset(gItemNounBuffers_ov004_02171024.pPluralText_8_, 0, 0x80);
             }

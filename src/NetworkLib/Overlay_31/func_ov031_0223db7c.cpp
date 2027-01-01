@@ -7,8 +7,8 @@
 #endif
 
 struct Struct_ov031_0223db7c {
-    Struct_ov031_0223db7c* unknown_0_;
-    Struct_ov031_0223db7c* unknown_4_;
+    Struct_ov031_0223db7c* pPrevious_0_;
+    Struct_ov031_0223db7c* pNext_4_;
 };
 
 struct Struct_ov031_0223db7c_2 {
@@ -26,7 +26,7 @@ struct Struct_ov031_0223db7c_3 {
 };
 
 struct Struct_ov031_0223db7c_4 {
-    Struct_ov031_0223db7c_3 unknown_0_[2];
+    Struct_ov031_0223db7c_3 allocators_0_[2];
 };
 
 extern Struct_ov031_0223db7c_4* gOBJCharacterAllocators_ov031_02290d64;
@@ -35,7 +35,7 @@ extern "C" void InsertListNodeBefore_ov031_0223d8d8(void*, void*);
 extern "C" void func_020c9be0();
 
 static inline Struct_ov031_0223db7c_3* inline_ov031_0223db7c(int arg0) {
-    Struct_ov031_0223db7c_3* var0 = gOBJCharacterAllocators_ov031_02290d64->unknown_0_;
+    Struct_ov031_0223db7c_3* var0 = gOBJCharacterAllocators_ov031_02290d64->allocators_0_;
     var0 += arg0;
     return var0;
 }
@@ -54,7 +54,7 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
         var1 = &inline_ov031_0223db7c(arg0)->frontNode_180_;
         if (var1 != &inline_ov031_0223db7c(arg0)->backNode_18c_) {
             do {
-                var2 = (Struct_ov031_0223db7c_2*)var1->listNode_0_.unknown_4_;
+                var2 = (Struct_ov031_0223db7c_2*)var1->listNode_0_.pNext_4_;
                 var4 = var1->firstCharacter_8_ + var1->characterCount_a_;
                 if (var4 + var5 <= var2->firstCharacter_8_) {
                     var0->firstCharacter_8_ = var4;
@@ -62,16 +62,16 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                     break;
                 }
                 var1 = var2;
-            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].backNode_18c_);
+            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->allocators_0_[arg0].backNode_18c_);
         }
-        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].backNode_18c_) {
+        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->allocators_0_[arg0].backNode_18c_) {
             func_020c9be0();
         }
     } else {
         var1 = &inline_ov031_0223db7c(arg0)->backNode_18c_;
         if (var1 != &inline_ov031_0223db7c(arg0)->frontNode_180_) {
             do {
-                var2 = (Struct_ov031_0223db7c_2*)var1->listNode_0_.unknown_0_;
+                var2 = (Struct_ov031_0223db7c_2*)var1->listNode_0_.pPrevious_0_;
                 var4 = var1->firstCharacter_8_ - var5;
                 if (var4 >= var2->firstCharacter_8_ + var2->characterCount_a_) {
                     var0->firstCharacter_8_ = var4;
@@ -79,9 +79,9 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                     break;
                 }
                 var1 = var2;
-            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].frontNode_180_);
+            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->allocators_0_[arg0].frontNode_180_);
         }
-        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].frontNode_180_) {
+        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->allocators_0_[arg0].frontNode_180_) {
             func_020c9be0();
         }
     }

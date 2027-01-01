@@ -23,14 +23,14 @@ struct TextWindowManager_0205d81c;
 
 struct Struct_ov008_0218aee4 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x28 - 0x1c];
 };
 
 struct Struct_ov008_0218aee4_2 {
     char unknown_0_[0xf0];
-    Struct_ov008_0218aee4 unknown_f0_[2];
+    Struct_ov008_0218aee4 windowTopMetatiles_f0_[2];
 };
 
 struct Struct_ov008_0218aee4_3 {
@@ -57,12 +57,12 @@ extern "C" ARM void func_ov008_0218aee4(Struct_ov008_0218aee4_3* arg0) {
     short var2 = var0->tileY_ae_;
     Struct_ov008_0218aee4_2* var3 = arg0->pMetatiles_1f8_;
     short var4 = var0->width_a8_;
-    var3->unknown_f0_[0].unknown_14_ = (var1 - 1) << 12;
+    var3->windowTopMetatiles_f0_[0].positionX_14_ = (var1 - 1) << 12;
     short var5 = var2 * 8;
-    var3->unknown_f0_[0].unknown_18_ = (var5 - 1) << 12;
-    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[0]));
+    var3->windowTopMetatiles_f0_[0].positionY_18_ = (var5 - 1) << 12;
+    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->windowTopMetatiles_f0_[0]));
     var3 = arg0->pMetatiles_1f8_;
-    var3->unknown_f0_[1].unknown_14_ = LOW_REGION((var1 + 0x50), (var1 + (short)(var4 * 8) - 8)) << 12;
-    var3->unknown_f0_[1].unknown_18_ = (var5 - 1) << 12;
-    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[1]));
+    var3->windowTopMetatiles_f0_[1].positionX_14_ = LOW_REGION((var1 + 0x50), (var1 + (short)(var4 * 8) - 8)) << 12;
+    var3->windowTopMetatiles_f0_[1].positionY_18_ = (var5 - 1) << 12;
+    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->windowTopMetatiles_f0_[1]));
 }

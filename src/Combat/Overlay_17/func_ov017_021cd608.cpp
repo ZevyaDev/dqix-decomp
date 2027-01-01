@@ -17,7 +17,7 @@ enum { Enum_ov017_021cd608_1816 = 0x718 };
 
 struct Struct_ov017_021cd608_3 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* battleManager);
@@ -42,7 +42,7 @@ extern "C" void AddMetalExperience_020a0858(struct Struct_020a0858* records, uns
 extern "C" void AddMetalExperienceToSecondRecords_020a0300(struct Struct_020a0300* secondRecords, unsigned int gainedMetalExperience);
 
 struct Struct_ov017_021cd608_4 {
-    struct Struct_020a0858 unknown_0_;
+    struct Struct_020a0858 records_0_;
     char unknown_4c_[0x68 - sizeof(struct Struct_020a0858)];
     struct Struct_020a0300 unknown_68_;
     char unknown_90_[0xb0 - 0x68 - sizeof(struct Struct_020a0300)];
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
     struct Struct_ov017_021cd608_4 var4;
 
     struct Struct_ov017_021cd608_3* var5 = func_ov017_021b8478(var1);
-    if (var5->unknown_8_ != var2->fieldMonsterId_0_) {
+    if (var5->fieldMonsterId_8_ != var2->fieldMonsterId_0_) {
         return;
     }
     void* var6 = func_ov017_021b8468(var1);
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
     if (var2->unknown_f_) {
         int var7 = GetProtagonistObjectIndex_020100a8(GameState::GetInstance());
         GetBattleRecords_020ac4c0(&var4);
-        AddMetalExperience_020a0858(&var4.unknown_0_, var3[var7]);
+        AddMetalExperience_020a0858(&var4.records_0_, var3[var7]);
         AddMetalExperienceToSecondRecords_020a0300(&var4.unknown_68_, var3[var7]);
         SetBattleRecords_020ac494(&var4);
     } else {

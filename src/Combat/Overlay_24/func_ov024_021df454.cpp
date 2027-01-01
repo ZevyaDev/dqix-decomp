@@ -41,7 +41,7 @@ struct Struct_ov024_021df454 {
 struct Struct_ov024_021df454_3 {
     char unknown_0_[0xc];
     Struct_ov024_021df454* pTarget_c_;
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 struct Struct_ov024_021df454_4 {
     unsigned int firstMessageId_0_0_ : 10;
@@ -51,8 +51,8 @@ struct Struct_ov024_021df454_4 {
 };
 struct Struct_ov024_021df454_5 {
     char unknown_0_[0x20];
-    Struct_ov024_021df454_4 unknown_20_;
-    Struct_ov024_021df454_4 unknown_24_;
+    Struct_ov024_021df454_4 messageIds_20_;
+    Struct_ov024_021df454_4 resultMessageIds_24_;
 };
 struct Struct_ov024_021df454_6 {
     char unknown_0_[0x58];
@@ -64,7 +64,7 @@ struct Struct_ov024_021df454_6 {
 
 // USA: func_ov024_021df454
 extern "C" ARM void* func_ov024_021df454(Struct_ov024_021df454_3* arg0, int arg1, int arg2, Struct_ov024_021df454_5* arg3) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     int var1 = 0;
     if (IsPoisoned_020885b4((Struct_020885b4*)var0->currentStats_)) {
@@ -128,12 +128,12 @@ extern "C" ARM void* func_ov024_021df454(Struct_ov024_021df454_3* arg0, int arg1
         ++var1;
     }
     int var2;
-    if (var1 > 0) var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
-    else var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
-    ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
-    void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    if (var1 > 0) var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
+    else var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+    ApplyCombatantBuffs((int)arg0->pBattle_10_, arg2);
+    void* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var3) return 0;
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var3, (unsigned short)var2);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var3, (unsigned short)var2);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
     return var3;
 }

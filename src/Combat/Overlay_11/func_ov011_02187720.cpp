@@ -40,9 +40,9 @@ struct Struct_ov011_02187720_2 {
 };
 
 struct Struct_ov011_02187720_3 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x1c];
-    Struct_ov011_02187720_2 unknown_20_[2];
+    Struct_ov011_02187720_2 characterModels_20_[2];
     char unknown_1860_[0x10];
 };
 
@@ -74,8 +74,8 @@ extern "C" ARM int func_ov011_02187720(struct ScriptValue_ov011_02184c30* arg0, 
     if (var1 == 0)
         return 0;
 
-    var0.unknown_0_ = &gCharacterModelMenuObjectVtable_ov023_021ff5b4;
-    var3 = var0.unknown_20_;
+    var0.pVtable_0_ = &gCharacterModelMenuObjectVtable_ov023_021ff5b4;
+    var3 = var0.characterModels_20_;
     do {
         var2 = (SafeAllocator*)var3->unknown_6b8_;
         do {
@@ -85,7 +85,7 @@ extern "C" ARM int func_ov011_02187720(struct ScriptValue_ov011_02184c30* arg0, 
         ((SafeAllocator*)var3->unknown_780_)->ResetAllocatorPointer();
         InitCharacterModel_ov023_021e4e8c(var3);
         var3++;
-    } while (var3 < var0.unknown_20_ + 2);
+    } while (var3 < var0.characterModels_20_ + 2);
     memcpy(var1, &var0, sizeof(Struct_ov011_02187720_3));
     if (!func_ov023_021fc518(var1, var6, var9, var7, var8, var4))
         return 0;

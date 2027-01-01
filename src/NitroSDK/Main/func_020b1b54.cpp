@@ -10,11 +10,11 @@ struct Struct_020b1b54_2 {
 };
 
 union Struct_020b1b54 {
-    unsigned int unknown_0_;
+    unsigned int fittingOBJSizeShifts_0_;
     struct {
         unsigned unknown_0_0_ : 8;
         unsigned unknown_1_0_ : 8;
-    } unknown1_0_;
+    } widthAndHeightShifts_0_;
 };
 
 extern "C" unsigned int func_020b10b4(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5);
@@ -51,7 +51,7 @@ extern "C" ARM void func_020b1b54(const struct Struct_020b1b54_2* arg0, int arg1
 
     var10 = inline_020b19b8(arg0, arg1);
 
-    var11.unknown_0_ = arg0->fittingOBJSizeShifts_10_;
+    var11.fittingOBJSizeShifts_0_ = arg0->fittingOBJSizeShifts_10_;
 
     {
         const int var12 = arg2 & ~7;
@@ -61,8 +61,8 @@ extern "C" ARM void func_020b1b54(const struct Struct_020b1b54_2* arg0, int arg1
 
         const int var16 = arg0->widthInTiles_4_;
         const int var17 = arg0->heightInTiles_8_;
-        const int var18 = (int)var11.unknown1_0_.unknown_0_0_;
-        const int var19 = (int)var11.unknown1_0_.unknown_1_0_;
+        const int var18 = (int)var11.widthAndHeightShifts_0_.unknown_0_0_;
+        const int var19 = (int)var11.widthAndHeightShifts_0_.unknown_1_0_;
 
         const int var20 = inline_020b1540(arg0);
         const int var21 = (int)arg0->fittingOBJSizeShifts_10_ * var20;

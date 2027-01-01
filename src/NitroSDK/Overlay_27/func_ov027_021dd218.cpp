@@ -6,8 +6,8 @@ struct Struct_ov027_021dd218 {
     Struct_ov027_021dd218* pNext_0_;
     unsigned int unknown_4_0_ : 1;
     unsigned int priority_4_1_ : 31;
-    void (*unknown_8_)(Struct_ov027_021dd218*);
-    void (*unknown_c_)(Struct_ov027_021dd218*);
+    void (*pFunction_8_)(Struct_ov027_021dd218*);
+    void (*pFinishFunction_c_)(Struct_ov027_021dd218*);
 };
 
 struct Struct_ov027_021dd218_2 {
@@ -32,11 +32,11 @@ extern "C" ARM void func_ov027_021dd218(Struct_ov027_021dd218_2* arg0) {
             SetIRQInterruptState(var1);
         }
 
-        if (var0->unknown_8_ != NULL) var0->unknown_8_(var0);
+        if (var0->pFunction_8_ != NULL) var0->pFunction_8_(var0);
 
         {
             int var2 = DisableIRQInterrupts();
-            void (*var3)(Struct_ov027_021dd218*) = var0->unknown_c_;
+            void (*var3)(Struct_ov027_021dd218*) = var0->pFinishFunction_c_;
             const unsigned int var4 = GetContextPriority((ProcessorContext*)arg0);
             unsigned int var5;
             if (arg0->unknown_c8_ == NULL) {

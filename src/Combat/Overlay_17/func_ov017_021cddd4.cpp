@@ -40,7 +40,7 @@ struct Struct_ov017_021cddd4_3 {
 
 struct Struct_ov017_021cddd4 {
     unsigned char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov017_021cddd4_2 {
@@ -51,13 +51,13 @@ struct Struct_ov017_021cddd4_2 {
 #endif
     void* pBattleManager_3718_;
     unsigned char unknown_371c_[0x3734 - 0x371c];
-    Struct_ov017_021bd35c_2* unknown_3734_;
+    Struct_ov017_021bd35c_2* pEventTask_3734_;
 };
 
 // USA: func_ov017_021cddd4
 extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1, int arg2, Struct_ov017_021cddd4_2* arg3, LocalWireless_0202c1a4* arg4) {
     Struct_ov017_021cddd4* var0 = (Struct_ov017_021cddd4*)func_ov017_021b8478(arg3->pBattleManager_3718_);
-    Struct_ov017_021bd35c_2* var1 = arg3->unknown_3734_;
+    Struct_ov017_021bd35c_2* var1 = arg3->pEventTask_3734_;
     if (arg0 == 0) {
         if (arg1->recipientIndex_10_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
             Struct_ov017_021bd35c var2;
@@ -71,14 +71,14 @@ extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1,
             SetEventTaskState_ov017_021bb9ec(var1, var3.unknown_0_[arg1->hostSyncType_6_]);
         }
     } else if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) == 0) {
-        int var4 = var0->unknown_c_;
-        Struct_ov017_021bd35c_2* var5 = arg3->unknown_3734_;
+        int var4 = var0->scriptedBattleId_c_;
+        Struct_ov017_021bd35c_2* var5 = arg3->pEventTask_3734_;
         if (var4 == arg1->scriptedBattleId_4_) {
             SendScriptedBattleQueryOrReply_ov017_021cdd70(arg1->scriptedBattleId_4_, 0, 0, 0, 0, 0, arg0);
         } else if (var4 == 0x13) {
             SendScriptedBattleQueryOrReply_ov017_021cdd70(arg1->scriptedBattleId_4_, 1, 0x71e8, 0xffff, 0x199, 0x71e8, arg0);
         } else if (IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var5)) {
-            Struct_ov017_021bd35c_2* var6 = arg3->unknown_3734_;
+            Struct_ov017_021bd35c_2* var6 = arg3->pEventTask_3734_;
             SendScriptedBattleQueryOrReply_ov017_021cdd70(arg1->scriptedBattleId_4_, 1, var6->unknown_16_, var6->unknown_52_, var6->unknown_1a_, var6->unknown_18_, arg0);
         } else {
             SendScriptedBattleQueryOrReply_ov017_021cdd70(arg1->scriptedBattleId_4_, 2, 0, 0, 0, 0, arg0);

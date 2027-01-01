@@ -15,9 +15,9 @@ extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern int gFieldItemSpots_02108fe4;
 
 struct Struct_02108ff4 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned short respawnTime_0_;
+    unsigned char minItemCount_2_;
+    unsigned char positionCount_3_;
 };
 
 struct Struct_0208e894 {
@@ -52,10 +52,10 @@ extern "C" ARM int func_0208e894(char* arg0) {
     } else {
         var1 = (struct Struct_02108ff4*)((char*)GetFieldItemSpots_0208e0a8() + 0x10);
         var0[var2].respawnCountdown_0_0_ = 0;
-        var0[var2].positionCount_1_1_ = var1[var4].unknown_3_;
+        var0[var2].positionCount_1_1_ = var1[var4].positionCount_3_;
         var0[var2].itemMask_2_1_ = 0;
-        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var1[var4].unknown_0_, 30);
-        var0[var2].minItemCount_1_5_ = var1[var4].unknown_2_;
+        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var1[var4].respawnTime_0_, 30);
+        var0[var2].minItemCount_1_5_ = var1[var4].minItemCount_2_;
         var0[var2].condition_3_5_ = var3;
         var0[var2].unknown_3_7_ = 1;
     }

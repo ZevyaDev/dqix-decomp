@@ -15,12 +15,12 @@ static inline int inline_0201d530(int arg0, int arg1) {
 
 struct Struct_0201d530_2 {
     short unknown_0_;
-    int unknown_4_;
+    int type_4_;
     int center_8_[3];
     int size_14_[3];
     short facing_20_;
     short angle_22_;
-    int unknown_24_;
+    int maxDistanceSq_24_;
     char unknown_28_[0x74 - 0x28];
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM int func_0201d530(Script::Parameter* arg0, int) {
     int var2[3];
 
     ((Struct_020134e0::Struct_02018300*)((char*)&var1))->func_0201d424();
-    var1.unknown_4_ = ((Script::Parameter*)var0)->ToInt();
+    var1.type_4_ = ((Script::Parameter*)var0)->ToInt();
 
     struct Struct_0201d530* var3 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)var0 + 8)))->ToVec3fix((Vector3i*)var2);
     *(Vector3i*)var1.center_8_ = *(Vector3i const*)var2;
@@ -53,7 +53,7 @@ extern "C" ARM int func_0201d530(Script::Parameter* arg0, int) {
     int var5 = var1.size_14_[2] / 2;
     int var6 = inline_0201d530(var5, var5);
     int var7 = inline_0201d530(var4, var4);
-    var1.unknown_24_ = var7 + var6;
+    var1.maxDistanceSq_24_ = var7 + var6;
 
     gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(*(Struct_020134e0::Struct_02018300*)&var1);
     return 1;

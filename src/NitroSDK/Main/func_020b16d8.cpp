@@ -10,7 +10,7 @@ struct Struct_020b16d8_2 {
 };
 
 struct Struct_020b10b4 {
-    unsigned char unknown_0_;
+    unsigned char pixelsPerGlyphRow_0_;
     unsigned char glyphHeight_1_;
     unsigned short unknown_2_;
     signed char unknown_4_;
@@ -25,7 +25,7 @@ struct Struct_020b10b4_2 {
     unsigned short unknown_2_;
     unsigned char unknown_4_[3];
     unsigned char unknown_7_;
-    struct Struct_020b10b4* unknown_8_;
+    struct Struct_020b10b4* pGlyphBlock_8_;
 };
 
 struct Struct_020b16d8_3 {
@@ -72,15 +72,15 @@ static inline int inline_020b1540(const struct Struct_020b16d8_2* arg0) {
 }
 
 static inline unsigned char inline_020b16d8(const struct Struct_020b16d8_3* arg0) {
-    return arg0->pFontData_0_->unknown_8_->glyphHeight_1_;
+    return arg0->pFontData_0_->pGlyphBlock_8_->glyphHeight_1_;
 }
 
 static inline unsigned char inline_020b16d8_2(const struct Struct_020b16d8_3* arg0) {
-    return arg0->pFontData_0_->unknown_8_->unknown_0_;
+    return arg0->pFontData_0_->pGlyphBlock_8_->pixelsPerGlyphRow_0_;
 }
 
 static inline unsigned char inline_020b16d8_3(const struct Struct_020b16d8_3* arg0) {
-    return arg0->pFontData_0_->unknown_8_->glyphBitsPerPixel_6_;
+    return arg0->pFontData_0_->pGlyphBlock_8_->glyphBitsPerPixel_6_;
 }
 
 // USA: func_020b16d8

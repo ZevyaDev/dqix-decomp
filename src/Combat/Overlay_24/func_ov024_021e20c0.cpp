@@ -22,7 +22,7 @@ struct Struct_ov024_021e20c0 {
 
 struct Struct_ov024_021e20c0_2 {
     char unknown_0_[0x1a];
-    short unknown_1a_;
+    short partyMessageId_1a_;
 };
 
 struct Struct_ov024_021e20c0_3 {
@@ -30,18 +30,18 @@ struct Struct_ov024_021e20c0_3 {
     struct Struct_ov024_021e20c0_2* pCurrentAction_4_;
     char unknown_8_[0xc - 8];
     void* pTarget_c_;
-    void* unknown_10_;
+    void* pBattle_10_;
     char unknown_14_[0x6e - 0x14];
     unsigned char unknown_6e_;
 };
 
 // USA: func_ov024_021e20c0
 extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, int arg1, int arg2) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     void* var1 = GetBattleScene_ov000_02160130();
     struct Struct_ov024_021fe728 var2 = gInitialCombatantIndices_ov024_021fe728;
-    int var3 = CollectPartyCombatantIndices_ov000_0215e9fc((int)arg0->unknown_10_, var2.unknown_0_, 4, 0);
+    int var3 = CollectPartyCombatantIndices_ov000_0215e9fc((int)arg0->pBattle_10_, var2.unknown_0_, 4, 0);
     if (var3 <= 0) return 0;
     GameState* var4 = GameState::GetInstance();
     unsigned short var5 = 0;
@@ -59,7 +59,7 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
     } else if (var5 >= 0x3d) {
         var8 = 1;
     }
-    unsigned char var9 = NextRandomMax((struct Random*)arg0->unknown_10_, 100);
+    unsigned char var9 = NextRandomMax((struct Random*)arg0->pBattle_10_, 100);
     unsigned char* var10 = gFormationPercentagesByTotalPartyLevel_ov024_021fe758[var8];
     unsigned char var11;
     for (var11 = 0; var11 < 4; var11++) {
@@ -67,19 +67,19 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
         var9 -= var10[var11];
     }
     if (var11 >= 4) var11 = 3;
-    int var12 = CollectEnemyCombatantIndices_ov000_0215eb1c((int)arg0->unknown_10_, var2.unknown_0_, 8, 1);
+    int var12 = CollectEnemyCombatantIndices_ov000_0215eb1c((int)arg0->pBattle_10_, var2.unknown_0_, 8, 1);
     ReplaceEnemiesWithFormation_ov000_021620f0(var1, var11, 1);
     if (var12 > 0) {
         if (var12 > 1) {
-            arg0->pCurrentAction_4_->unknown_1a_ = 0x221;
+            arg0->pCurrentAction_4_->partyMessageId_1a_ = 0x221;
         } else {
-            arg0->pCurrentAction_4_->unknown_1a_ = 0x220;
+            arg0->pCurrentAction_4_->partyMessageId_1a_ = 0x220;
         }
         arg0->unknown_6e_ = 1;
     }
-    void* var13 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    void* var13 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var13) return 0;
     struct Struct_ov024_021e20c0* var14 = (struct Struct_ov024_021e20c0*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var13, var0, 0, 0, 0, var14->unknown_0_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var13, var0, 0, 0, 0, var14->unknown_0_7_ != 0);
     return var13;
 }

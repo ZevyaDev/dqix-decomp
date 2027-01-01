@@ -103,9 +103,9 @@ struct EffectParams_02078398_2;
 struct Struct_020dbfa4;
 
 struct Struct_ov006_02156d70 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 struct Struct_ov006_02156d70_2 {
@@ -140,12 +140,12 @@ extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
             strcpy(var0.unknown_0_, data_ov006_02160092);
             arg0->alchemiracleEffectStep_12bc_ = 0;
         }
-        var0.scale_44_.unknown_0_ = 0x10a;
-        var0.scale_44_.unknown_4_ = 0x10a;
-        var0.scale_44_.unknown_8_ = 0x10a;
-        var0.position_2c_.unknown_0_ = -0x41;
-        var0.position_2c_.unknown_4_ = -0xaac;
-        var0.position_2c_.unknown_8_ = 0x4526;
+        var0.scale_44_.x_0_ = 0x10a;
+        var0.scale_44_.y_4_ = 0x10a;
+        var0.scale_44_.z_8_ = 0x10a;
+        var0.position_2c_.x_0_ = -0x41;
+        var0.position_2c_.y_4_ = -0xaac;
+        var0.position_2c_.z_8_ = 0x4526;
         PlayLoadedEffect_020dbfa4((Struct_020dbfa4*)&arg0->unknown_12a0_, (int)&var0);
     }
 }

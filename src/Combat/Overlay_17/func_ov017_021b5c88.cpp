@@ -23,13 +23,13 @@ struct Struct_ov017_021b5c88 {
 #else
     unsigned char unknown1_0_[0x2754];
 #endif
-    ItemTable_0201099c_10 unknown_2754_;
+    ItemTable_0201099c_10 itemTable_2754_;
 };
 
 struct Struct_ov017_021b5c88_2 {
     unsigned short unknown_0_[2];
     unsigned short unknown_4_0_ : 2;
-    unsigned short unknown_4_2_ : 2;
+    unsigned short lootType_4_2_ : 2;
     unsigned short unknown_4_4_ : 12;
 };
 
@@ -49,8 +49,8 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* ite
 
 // USA: func_ov017_021b5c88
 extern "C" ARM int func_ov017_021b5c88(Struct_ov017_021b5c88_3* arg0) {
-    ItemTable_0201099c_10* var0 = &GetZone3D_02012fe4()->unknown_2754_;
-    if (arg0->pContainer_24_->unknown_4_2_ == 1) {
+    ItemTable_0201099c_10* var0 = &GetZone3D_02012fe4()->itemTable_2754_;
+    if (arg0->pContainer_24_->lootType_4_2_ == 1) {
         arg0->graphicLetter_17_ = 0x69;
         arg0->graphicNumber_14_ = 0x7f;
     } else {

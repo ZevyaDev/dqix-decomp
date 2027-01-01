@@ -9,7 +9,7 @@ enum { Enum_ov017_021c46ec_14132 = 0x3734, Enum_ov017_021c46ec_257 = 0x101 };
 
 struct Struct_ov017_021c46ec {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short zoneId_4_;
     unsigned char unknown_6_[0x10 - 0x6];
     int unknown_10_;
 };
@@ -25,7 +25,7 @@ struct Struct_ov017_021c46ec_2 {
 
 struct Struct_ov017_021c46ec_3 {
     unsigned char unknown_0_[Enum_ov017_021c46ec_14132];
-    struct Struct_ov017_021c46ec_2* unknown_3734_;
+    struct Struct_ov017_021c46ec_2* pEventTask_3734_;
 };
 
 struct LocalWireless_0202c1a4;
@@ -39,14 +39,14 @@ extern "C" void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, in
 
 // USA: func_ov017_021c46ec
 extern "C" ARM void func_ov017_021c46ec(int arg0, struct Struct_ov017_021c46ec* arg1, GameState* arg2, struct Struct_ov017_021c46ec_3* arg3, struct LocalWireless_0202c1a4* arg4) {
-    unsigned short var0 = arg1->unknown_4_;
+    unsigned short var0 = arg1->zoneId_4_;
     if (IsLocalWirelessGuest_0202c540(arg4) != 0 && arg0 == 0) {
         SetHostDayTimer_020103c8(arg2, arg1->unknown_10_);
     }
 
     int var1 = 0;
     int var2;
-    struct Struct_ov017_021c46ec_2* var3 = arg3->unknown_3734_;
+    struct Struct_ov017_021c46ec_2* var3 = arg3->pEventTask_3734_;
     if (var3->isRunning_3_ != 0) {
         var1 = 1;
     }

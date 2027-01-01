@@ -15,7 +15,7 @@ struct Struct_ov000_021700dc {
     char unknown_c_[12]; short unknown_18_; char unknown_1a_[6];
 };
 struct Struct_ov005_02154da8 {
-    unsigned short unknown_0_; unsigned short unknown_2_0_ : 15; unsigned short unknown_3_7_ : 1;
+    unsigned short count_0_; unsigned short equipRecordCount_2_0_ : 15; unsigned short unknown_3_7_ : 1;
     int unknown_4_; unsigned int unknown_8_0_ : 31; unsigned int unknown_b_7_ : 1;
 };
 struct Struct_020de5b0 { Struct_ov005_02154da8 unknown_0_; Struct_ov000_021700dc* pEntries_c_; void* nameText_10_; };
@@ -41,8 +41,8 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
     if (arg2) {
         memcpy(&var0, arg2, sizeof(Struct_ov005_02154da8));
         var0.pEntries_c_ = (Struct_ov000_021700dc*)(arg2 + 1);
-        unsigned short var2 = var0.unknown_0_.unknown_2_0_;
-        unsigned short var3 = var0.unknown_0_.unknown_0_;
+        unsigned short var2 = var0.unknown_0_.equipRecordCount_2_0_;
+        unsigned short var3 = var0.unknown_0_.count_0_;
         int var4 = var0.unknown_0_.unknown_3_7_ ? 88 : 0;
         int var5 = var4 + var2 * 32 + var3 * 32;
         var0.nameText_10_ = (char*)arg2 + (var5 + 12);
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
             Struct_ov000_021700dc* var6 = var0.pEntries_c_;
             int var7;
             unsigned short var8;
-            if (var6 && (var8 = var0.unknown_0_.unknown_0_) && (unsigned int)ResolveItemNamePointer_020de574) {
+            if (var6 && (var8 = var0.unknown_0_.count_0_) && (unsigned int)ResolveItemNamePointer_020de574) {
                 for (var7 = 0; var7 < var8; ++var7, ++var6) ResolveItemNamePointer_020de574(&var0, var6);
             }
             var0.unknown_0_.unknown_b_7_ = 1;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
         }
     }
     if (!var1) PrepareLoadedItemTable_020de5b0(&var0);
-    int var9 = var0.unknown_0_.unknown_0_;
+    int var9 = var0.unknown_0_.count_0_;
     {
         Struct_ov000_021700dc* var10 = var0.pEntries_c_;
         for (int var11 = 0; var11 < var9; ++var11, ++var10) {

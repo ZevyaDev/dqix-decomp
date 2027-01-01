@@ -16,7 +16,7 @@ struct Struct_ov000_0217e558_2 { unsigned char unknown_0_[0x7902]; signed char u
 #else
 struct Struct_ov000_0217e558_2 { unsigned char unknown_0_[0x7712]; signed char unknown_7712_; };
 #endif
-struct Struct_ov000_0217e558_3 { unsigned char unknown_0_[0xf78]; signed char unknown_f78_[4]; unsigned char memberCount_f7c_; };
+struct Struct_ov000_0217e558_3 { unsigned char unknown_0_[0xf78]; signed char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_ov000_0217e558_4 { int unknown_0_; unsigned int id_4_0_ : 12; unsigned int unknown_5_4_ : 20; unsigned int unknown_8_; };
 struct Struct_ov000_0217e558_5 {
     unsigned char unknown_0_[0x10];
@@ -36,7 +36,7 @@ struct Struct_ov000_0217e558_5 {
 struct Struct_ov000_0217e558 {
     unsigned char unknown_0_[0x10];
     union {
-        short unknown_10_[8];
+        short actionIds_10_[8];
         struct { unsigned char unknown1_10_[0xc]; unsigned char selectedEnemyIndex_1c_; };
     };
     unsigned char unknown_20_[0x188 - 0x20];
@@ -74,12 +74,12 @@ extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217e558
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_0217e558*, int, int, int, int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern int data_ov000_02184294[3];
+extern int gBattleMenuContext_ov000_02184294[3];
 #if defined(jpn)
-#define G02184294(i) data_ov000_02184294[(i) + 1]
+#define G02184294(i) gBattleMenuContext_ov000_02184294[(i) + 1]
 #define PTR3718(d) (*(void**)((char*)(d) + 0x3508))
 #else
-#define G02184294(i) data_ov000_02184294[i]
+#define G02184294(i) gBattleMenuContext_ov000_02184294[i]
 #define PTR3718(d) ((d)->unknown_ptr_3718)
 #endif
 
@@ -94,13 +94,13 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
     if (func_ov017_021b8468(PTR3718(var1))->unknown_7712_ != -1 || !IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 5)) return;
     arg0->confirmDelayCount_956_ = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-    if ((unsigned short)arg0->unknown_10_[arg0->coOpActionRow_1d6d_] == 0) {
+    if ((unsigned short)arg0->actionIds_10_[arg0->coOpActionRow_1d6d_] == 0) {
         arg0->windowStackTop_1d68_++;
         arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 100;
         Struct_ov000_0217e558_3* var2 = (Struct_ov000_0217e558_3*)GetParty_02010828(var0);
         unsigned char var3 = var2->memberCount_f7c_;
         for (unsigned char var4 = 0; var4 < var3; var4++) {
-            Struct_ov000_0217e558_5* var5 = FindPartyMemberPanel_ov000_02161318(arg0, var2->unknown_f78_[var4]);
+            Struct_ov000_0217e558_5* var5 = FindPartyMemberPanel_ov000_02161318(arg0, var2->memberObjectIndices_f78_[var4]);
             if (var5) {
                 var5->inline_ov000_0217e558_3(var5->inline_ov000_0217e558());
                 var5->actionId_26_ = 0;
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
     } else {
         ActionTables_02108e10* var6 = GetActionTables_020797dc();
         if (!var6) return;
-        Struct_ov000_0217e558_4* var7 = FindActionData_02079e2c((char*)var6, arg0->unknown_10_[arg0->coOpActionRow_1d6d_]);
+        Struct_ov000_0217e558_4* var7 = FindActionData_02079e2c((char*)var6, arg0->actionIds_10_[arg0->coOpActionRow_1d6d_]);
         if (!var7) return;
         StartCoOpDeGraceTargetSelection_ov000_02175b54(arg0);
         GameState* var8 = GameState::GetInstance();
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
         if (var13 == 2) var12 = var10->targetMemberIndex_2e_;
         unsigned char var14 = var9->memberCount_f7c_;
         for (unsigned char var15 = 0; var15 < var14; var15++) {
-            Struct_ov000_0217e558_5* var16 = FindPartyMemberPanel_ov000_02161318(arg0, var9->unknown_f78_[var15]);
+            Struct_ov000_0217e558_5* var16 = FindPartyMemberPanel_ov000_02161318(arg0, var9->memberObjectIndices_f78_[var15]);
             if (var16) {
                 var16->enemyTargetSlot_1d_ = var11;
                 var16->actionId_26_ = var7->id_4_0_;

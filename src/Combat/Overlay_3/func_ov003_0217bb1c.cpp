@@ -2,7 +2,7 @@
 #include <Resource/Script.h>
 
 struct Struct_ov003_02180cd0 {
-    signed char unknown_0_;
+    signed char legacyBossID_0_;
     int unknown_4_[9];
 };
 
@@ -14,7 +14,7 @@ extern char gEnemyAppearanceScriptBGPath_ov003_02180d08[56];
 extern "C" ARM int func_ov003_0217bb1c(Script::Parameter* arg0, int arg1)
 {
     int var0 = arg0[0].ToInt();
-    if (var0 != gEnemyAppearanceScriptContext_ov003_02180cd0.unknown_0_) {
+    if (var0 != gEnemyAppearanceScriptContext_ov003_02180cd0.legacyBossID_0_) {
         return 1;
     }
     const char* var1 = arg0[1].ToString();

@@ -719,7 +719,7 @@ void Struct_020134e0::func_0201e4b0(const Struct_0201c96c& arg0)
         return;
     Struct_0201c96c& var0 = pBoxes_c_[unknown_10_];
 
-    COPY_ARRAY(var0.unknown_0_, arg0.unknown_0_);
+    COPY_ARRAY(var0.corners_0_, arg0.corners_0_);
     COPY_ARRAY(var0.unknown_18_, arg0.unknown_18_);
     var0.unknown_20_ = arg0.unknown_20_;
 

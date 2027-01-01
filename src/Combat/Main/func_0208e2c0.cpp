@@ -12,9 +12,9 @@ enum { Enum_0208e2c0_3290 = 0xcda };
 struct Struct_0201c1c8;
 
 struct Struct_02108ff4 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned short respawnTime_0_;
+    unsigned char minItemCount_2_;
+    unsigned char positionCount_3_;
 };
 extern Struct_02108ff4 gFieldItemSpotPresets_02108ff4[];
 
@@ -33,9 +33,9 @@ extern "C" ARM int func_0208e2c0(char* arg0) {
         arg0 += 0x18;
         unsigned char var8 = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)var7))->ToInt();
         if (var4 == var0[Enum_0208e2c0_3290]) {
-            var1[var3].unknown_0_ = var5;
-            var1[var3].unknown_2_ = var6;
-            var1[var3].unknown_3_ = var8;
+            var1[var3].respawnTime_0_ = var5;
+            var1[var3].minItemCount_2_ = var6;
+            var1[var3].positionCount_3_ = var8;
             return 1;
         }
     }

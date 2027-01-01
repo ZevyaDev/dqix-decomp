@@ -21,7 +21,7 @@ struct Struct_ov023_021f5848 {
 
 struct Struct_ov023_021f5848_2 {
     char unknown_0_[0xf8];
-    short unknown_f8_;
+    short saleItemId_f8_;
     char unknown_fa_[2];
     unsigned short saleUnitPrice_fc_;
     char unknown_fe_[0xe];
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
     if (data_ov023_021fff08.unknown_1_ != 0) return 1;
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     struct Struct_ov023_021f5848_2* var1 = data_ov023_021fff08.pDqvcBlock_c_;
-    if (var0 == var1->unknown_f8_) {
+    if (var0 == var1->saleItemId_f8_) {
         if (data_ov023_021fff08.pItemTable_4_ == 0) {
             data_ov023_021fff08.unknown_1_ = 1;
             var1->unknown_10c_.unknown_0_0_ |= 2;

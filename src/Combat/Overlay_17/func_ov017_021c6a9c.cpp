@@ -19,21 +19,21 @@ struct Struct_ov017_021c6a9c {
 };
 
 struct Struct_ov017_021c6a9c_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c6a9c unknown_4_;
+    struct Struct_ov017_021c6a9c body_4_;
 };
 
 // USA: func_ov017_021c6a9c
 extern "C" ARM void func_ov017_021c6a9c(unsigned short arg0, int arg1, int arg2, unsigned char arg3, unsigned char arg4, signed char arg5) {
     void* var0 = func_0202ae24();
     Struct_ov017_021c6a9c_2 var1;
-    struct Struct_ov017_021c6a9c* var2 = &var1.unknown_4_;
+    struct Struct_ov017_021c6a9c* var2 = &var1.body_4_;
     GameState::GetInstance();
     unsigned char var3 = arg4;
     signed char var4 = arg5;
     var2->enemyTargetCombatantIndex_5_ = var3;
-    var1.unknown_0_ = 0x43;
+    var1.kind_0_ = 0x43;
     var2->fieldMonsterId_0_ = arg0;
     var2->actionId_2_ = arg2;
     var2->enemyTargetGroupIndex_4_ = arg3;
