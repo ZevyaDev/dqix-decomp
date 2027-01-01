@@ -13,17 +13,17 @@ struct Struct_ov031_0220eea0 {
 };
 struct Struct_ov031_0220eea0_2 {
     char unknown_0_[0x2270];
-    Struct_ov031_0220eea0* unknown_2270_;
-    unsigned int unknown_2274_;
+    Struct_ov031_0220eea0* pFoundAccessPointList_2270_;
+    unsigned int foundAccessPointListSize_2274_;
 };
 extern "C" Struct_ov031_0220eea0_2* GetAccessPointConnection_ov031_0220d60c();
 
 // USA: func_ov031_0220eea0
 extern "C" ARM void func_ov031_0220eea0(Struct_ov031_0220eea0_3* arg0) {
     Struct_ov031_0220eea0_2* var0 = GetAccessPointConnection_ov031_0220d60c();
-    Struct_ov031_0220eea0* var1 = var0->unknown_2270_;
+    Struct_ov031_0220eea0* var1 = var0->pFoundAccessPointList_2270_;
     if (!arg0 || !var1) return;
-    if (var0->unknown_2274_ <= 12) return;
+    if (var0->foundAccessPointListSize_2274_ <= 12) return;
     Struct_ov031_0220eea0_3* var2 = var1->pFirstEntry_4_;
     if (var2) do {
         if (var2 == arg0) {

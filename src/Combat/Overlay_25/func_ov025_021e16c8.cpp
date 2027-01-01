@@ -25,7 +25,7 @@ extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char
 extern "C" void MarkCellDistances_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
 extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
 extern "C" void MarkCombatantCells_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
-extern "C" unsigned int func_ov025_021e161c(int, int, unsigned char*, int);
+extern "C" unsigned int FindAdjacentCellAtDistance_ov025_021e161c(int, int, unsigned char*, int);
 extern "C" void func_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned char FindNearestCellInList_ov025_021e1480(int, unsigned char*, int);
 extern "C" Struct_ov025_021e16c8_6* FindActionData_02079e2c(char*, int);
@@ -103,7 +103,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
     if (isInPlace) {
         MarkCombatantCells_ov025_021e13e0(cellMap, combatantEntry);
         if (isActor) {
-            unsigned int reservedCell = func_ov025_021e161c(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), targetCell, cellDistances, wantedDistance);
+            unsigned int reservedCell = FindAdjacentCellAtDistance_ov025_021e161c(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), targetCell, cellDistances, wantedDistance);
             if (reservedCell != 255) {
                 SetCombatantReservedCell_020493dc((unsigned char*)combatantEntry->pCombatant_8_, reservedCell);
                 inline_ov025_021e120c_2(cellMap, (unsigned char)reservedCell, combatantEntry->cellMark_1_);
@@ -136,7 +136,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
     SetCombatantDestinationCell_020493b8((unsigned char*)combatantEntry->pCombatant_8_, destinationCell);
     if (destinationCell < 81) inline_ov025_021e120c_2(cellMap, destinationCell, combatantEntry->cellMark_1_);
     if (isActor) {
-        unsigned int reservedCell = func_ov025_021e161c(destinationCell, targetCell, cellDistances, wantedDistance);
+        unsigned int reservedCell = FindAdjacentCellAtDistance_ov025_021e161c(destinationCell, targetCell, cellDistances, wantedDistance);
         if (reservedCell != 255) {
             SetCombatantReservedCell_020493dc((unsigned char*)combatantEntry->pCombatant_8_, reservedCell);
             inline_ov025_021e120c_2(cellMap, (unsigned char)reservedCell, combatantEntry->cellMark_1_);

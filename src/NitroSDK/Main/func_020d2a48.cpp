@@ -14,26 +14,26 @@ struct Struct_020d2a48 {
     short unknown_260_[16];
 };
 
-// USA: func_020d2a48
-extern "C" ARM void func_020d2a48(void* arg0) {
-    Struct_020d2a48* var0 = (Struct_020d2a48*)arg0;
-    int var1, var2;
+// USA: ResetSoundStatusBlock_020d2a48
+extern "C" ARM void ResetSoundStatusBlock_020d2a48(void* soundStatus) {
+    Struct_020d2a48* status = (Struct_020d2a48*)soundStatus;
+    int i, j;
 
-    var0->activeSlotMask_4_ = 0;
-    var0->unknown_8_ = 0;
-    var0->unknown_a_ = 0;
-    var0->finishedBatchNumber_0_ = 0;
+    status->activeSlotMask_4_ = 0;
+    status->unknown_8_ = 0;
+    status->unknown_a_ = 0;
+    status->finishedBatchNumber_0_ = 0;
 
-    for (var1 = 0; var1 < 16; var1++) {
-        var0->unknown_20_[var1].unknown_20_ = 0;
-        for (var2 = 0; var2 < 16; var2++) {
-            var0->unknown_20_[var1].unknown_0_[var2] = -1;
+    for (i = 0; i < 16; i++) {
+        status->unknown_20_[i].unknown_20_ = 0;
+        for (j = 0; j < 16; j++) {
+            status->unknown_20_[i].unknown_0_[j] = -1;
         }
     }
 
-    for (var2 = 0; var2 < 16; var2++) {
-        var0->unknown_260_[var2] = -1;
+    for (j = 0; j < 16; j++) {
+        status->unknown_260_[j] = -1;
     }
 
-    CleanInvalidateCacheRange((const void*)(var0), sizeof(Struct_020d2a48));
+    CleanInvalidateCacheRange((const void*)(status), sizeof(Struct_020d2a48));
 }

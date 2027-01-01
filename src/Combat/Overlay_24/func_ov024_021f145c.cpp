@@ -10,7 +10,7 @@ extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-struct Struct_ov024_021fef4c { short unknown_0_[8]; };
+struct Struct_ov024_021fef4c { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fef4c gInitialEnemyCombatantIndices_ov024_021fef4c;
 
 struct Struct_ov024_021f145c {
@@ -32,19 +32,19 @@ extern "C" ARM int func_ov024_021f145c(int* arg0, int arg1, int arg2, int* arg3,
 
 	struct Struct_ov024_021fef4c var1 = gInitialEnemyCombatantIndices_ov024_021fef4c;
 
-	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(*arg0, var1.unknown_0_, 8, 1);
+	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(*arg0, var1.combatantIndices_0_, 8, 1);
 	if (var2 <= 0) return 0;
 
 	*arg3 = 0;
 	for (int var3 = 0; var3 < var2; var3++) {
-		GameObject* var4 = GetCombatantByID(*arg0, var1.unknown_0_[var3]);
+		GameObject* var4 = GetCombatantByID(*arg0, var1.combatantIndices_0_[var3]);
 		if (!var4) continue;
 		if (IsReflecting_ov024_021eda60(var4)) continue;
 		struct Struct_ov024_021f145c* var5 = (struct Struct_ov024_021f145c*)((char*)var4->currentStats_ + 0x58);
 		if (var5->breathResistanceBuff_2_5_ >= 2) continue;
 		int var6 = *arg3;
 		*arg3 = var6 + 1;
-		arg4[var6] = var1.unknown_0_[var3];
+		arg4[var6] = var1.combatantIndices_0_[var3];
 	}
 	if (*arg3 > 0) {
 		PickRandomTarget_ov024_021ed890((struct Random**)arg0, arg3, arg4);

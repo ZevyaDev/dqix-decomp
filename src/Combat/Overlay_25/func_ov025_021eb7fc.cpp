@@ -14,7 +14,7 @@ struct Struct_ov025_021eb7fc {
 
 struct Struct_ov025_021eb7fc_2 {
     char unknown_0_[0x278];
-    unsigned char unknown_278_;
+    unsigned char isCombatantFadeEnabled_278_;
     char unknown_279_[3];
     void* pAction_27c_;
 };
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
                 }
             }
         }
-        var3->unknown_278_ = 1;
+        var3->isCombatantFadeEnabled_278_ = 1;
     }
     arg0->flags_1c4_ |= 0x20;
 }

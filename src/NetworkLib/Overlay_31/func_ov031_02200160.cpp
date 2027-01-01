@@ -804,13 +804,13 @@ struct Struct_ov031_02201364 {
 };
 struct Struct_ov031_02201364_2 {
     unsigned char unknown_0_[0x22];
-    Struct_ov031_02201364 unknown_22_;
+    Struct_ov031_02201364 echoHeader_22_;
 };
 struct Struct_ov031_02201364_3 {
     unsigned char unknown_0_[0xa];
     unsigned short unknown_a_;
     unsigned char unknown_c_[0x1c - 0xc];
-    unsigned int unknown_1c_;
+    unsigned int remoteIPAddress_1c_;
     unsigned char unknown_20_[0x4c - 0x20];
     Struct_ov031_02201364_2* pSendBuffer_4c_;
 };
@@ -818,19 +818,19 @@ struct Struct_ov031_02201364_3 {
 // USA: func_ov031_02201364
 extern "C" ARM void func_ov031_02201364(unsigned char* arg0, unsigned int arg1, Struct_ov031_02201364_3* arg2) {
     Struct_ov031_02201364_2* var0 = arg2->pSendBuffer_4c_;
-    var0->unknown_22_.unknown_0_ = 8;
-    var0->unknown_22_.unknown_4_ = (unsigned int)gContextScheduler_02111304.activeContext;
-    var0->unknown_22_.unknown_2_ = 0;
+    var0->echoHeader_22_.unknown_0_ = 8;
+    var0->echoHeader_22_.unknown_4_ = (unsigned int)gContextScheduler_02111304.activeContext;
+    var0->echoHeader_22_.unknown_2_ = 0;
     unsigned short var1 = inline_ov031_02201364();
     arg2->unknown_a_ = var1;
-    var0->unknown_22_.unknown_6_ = var1;
-    unsigned char* var2 = (unsigned char*)&var0->unknown_22_;
+    var0->echoHeader_22_.unknown_6_ = var1;
+    unsigned char* var2 = (unsigned char*)&var0->echoHeader_22_;
     unsigned int var3 = AddBytesToChecksum_ov031_022005b4(var2, 8, 0);
     var3 = AddBytesToChecksum_ov031_022005b4(arg0, arg1, var3);
     int var4 = FinishChecksum_ov031_02200668((unsigned short)var3);
     int var5 = var4 << 8;
-    var0->unknown_22_.unknown_2_ = (var4 >> 8) | var5;
-    SendIPPacket_ov031_0220116c(var2, 8, arg0, arg1, arg2->unknown_1c_, 1);
+    var0->echoHeader_22_.unknown_2_ = (var4 >> 8) | var5;
+    SendIPPacket_ov031_0220116c(var2, 8, arg0, arg1, arg2->remoteIPAddress_1c_, 1);
 }
 
 struct Struct_ov031_02201414 {

@@ -14,7 +14,7 @@ extern "C" void MarkMainBG2ScreenForUpload_ov031_02234f34();
 
 struct Struct_ov031_0222b71c {
     int unknown_0_;
-    void* unknown_4_;
+    void* pScreenDataFile_4_;
     void* pChosenButtonPaletteFile_8_;
 };
 struct Struct_ov031_02290c8c_2 {
@@ -27,7 +27,7 @@ struct Struct_ov031_0222b71c_2 {
     unsigned short priority_0_0_ : 2;
     unsigned short unknown_0_2_ : 14;
 };
-struct Struct_ov031_0222b71c_3 { Struct_ov031_0222b71c_2 unknown_0_[4]; };
+struct Struct_ov031_0222b71c_3 { Struct_ov031_0222b71c_2 bgControls_0_[4]; };
 #define MAIN_BG_0222b71c (*(volatile Struct_ov031_0222b71c_3*)0x04000008)
 #define SUB_BG_0222b71c (*(volatile Struct_ov031_0222b71c_3*)0x04001008)
 
@@ -36,14 +36,14 @@ extern "C" ARM void func_ov031_0222b71c() {
     Struct_ov031_02248e43 var0 = gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43;
     Struct_ov031_02248e2d var1 = gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d;
     LoadFileToVRAM_ov031_022234d8(gAccessPointListMainBG3ScreenDataFileName_ov031_0224b9f4, LoadToMainBG3ScreenData);
-    gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.unknown_0_), 0, 4);
-    CreateMainBG2ScreenBuffer_ov031_02234ea8(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_4_);
+    gAccessPointListPage_ov031_02290c8c.pWork_4_->pScreenDataFile_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.unknown_0_), 0, 4);
+    CreateMainBG2ScreenBuffer_ov031_02234ea8(gAccessPointListPage_ov031_02290c8c.pWork_4_->pScreenDataFile_4_);
     MarkMainBG2ScreenForUpload_ov031_02234f34();
     gAccessPointListPage_ov031_02290c8c.pWork_4_->pChosenButtonPaletteFile_8_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var1.unknown_0_), 0, 4);
-    SUB_BG_0222b71c.unknown_0_[0].priority_0_0_ = 3;
-    SUB_BG_0222b71c.unknown_0_[1].priority_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[0].priority_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[1].priority_0_0_ = 2;
-    MAIN_BG_0222b71c.unknown_0_[2].priority_0_0_ = 3;
-    MAIN_BG_0222b71c.unknown_0_[3].priority_0_0_ = 2;
+    SUB_BG_0222b71c.bgControls_0_[0].priority_0_0_ = 3;
+    SUB_BG_0222b71c.bgControls_0_[1].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.bgControls_0_[0].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.bgControls_0_[1].priority_0_0_ = 2;
+    MAIN_BG_0222b71c.bgControls_0_[2].priority_0_0_ = 3;
+    MAIN_BG_0222b71c.bgControls_0_[3].priority_0_0_ = 2;
 }

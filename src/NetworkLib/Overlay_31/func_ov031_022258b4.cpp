@@ -267,17 +267,17 @@ extern "C" ARM void func_ov031_02225c90(void* arg0) {
     SetTaskCallback_ov031_0223e2b8(arg0, (int)func_ov031_02225d14);
 }
 
-struct Struct_ov031_02225d14 { int unknown_0_; volatile int unknown_4_; };
+struct Struct_ov031_02225d14 { int y_0_; volatile int x_4_; };
 
 // USA: func_ov031_02225d14
 extern "C" ARM void func_ov031_02225d14(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
     int var1 = var0->keySprites_10_[3]->attributes_0_;
     struct Struct_ov031_02225d14 var2;
-    var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
-    var2.unknown_0_ = (var1 & 0xff) - 0xc;
-    if (var2.unknown_0_ > 0x63) {
-        SetNumericKeypadRowY_ov031_022266b0(1, var2.unknown_0_);
+    var2.x_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
+    var2.y_0_ = (var1 & 0xff) - 0xc;
+    if (var2.y_0_ > 0x63) {
+        SetNumericKeypadRowY_ov031_022266b0(1, var2.y_0_);
         return;
     }
     SetNumericKeypadRowY_ov031_022266b0(1, 0x63);
@@ -285,17 +285,17 @@ extern "C" ARM void func_ov031_02225d14(void* arg0) {
     SetTaskCallback_ov031_0223e2b8(arg0, (int)func_ov031_02225d98);
 }
 
-struct Struct_ov031_02225d98 { int unknown_0_; volatile int unknown_4_; };
+struct Struct_ov031_02225d98 { int y_0_; volatile int x_4_; };
 
 // USA: func_ov031_02225d98
 extern "C" ARM void func_ov031_02225d98(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
     int var1 = var0->keySprites_10_[6]->attributes_0_;
     struct Struct_ov031_02225d98 var2;
-    var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
-    var2.unknown_0_ = (var1 & 0xff) - 0xc;
-    if (var2.unknown_0_ > 0x7a) {
-        SetNumericKeypadRowY_ov031_022266b0(2, var2.unknown_0_);
+    var2.x_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
+    var2.y_0_ = (var1 & 0xff) - 0xc;
+    if (var2.y_0_ > 0x7a) {
+        SetNumericKeypadRowY_ov031_022266b0(2, var2.y_0_);
         return;
     }
     SetNumericKeypadRowY_ov031_022266b0(2, 0x7a);
@@ -303,17 +303,17 @@ extern "C" ARM void func_ov031_02225d98(void* arg0) {
     SetTaskCallback_ov031_0223e2b8(arg0, (int)func_ov031_02225e1c);
 }
 
-struct Struct_ov031_02225e1c { int unknown_0_; volatile int unknown_4_; };
+struct Struct_ov031_02225e1c { int y_0_; volatile int x_4_; };
 
 // USA: func_ov031_02225e1c
 extern "C" ARM void func_ov031_02225e1c(void* arg0) {
     NumericKeypad_ov031_022258b4* var0 = gNumericKeypad_ov031_02250c00;
     int var1 = var0->keySprites_10_[9]->attributes_0_;
     struct Struct_ov031_02225e1c var2;
-    var2.unknown_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
-    var2.unknown_0_ = (var1 & 0xff) - 0xc;
-    if (var2.unknown_0_ > 0x91) {
-        SetNumericKeypadRowY_ov031_022266b0(3, var2.unknown_0_);
+    var2.x_4_ = (unsigned int)(var1 & 0x1ff0000) >> 0x10;
+    var2.y_0_ = (var1 & 0xff) - 0xc;
+    if (var2.y_0_ > 0x91) {
+        SetNumericKeypadRowY_ov031_022266b0(3, var2.y_0_);
         return;
     }
     SetNumericKeypadRowY_ov031_022266b0(3, 0x91);

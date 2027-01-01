@@ -10,23 +10,23 @@ struct Struct_020d2c98 {
 };
 struct Struct_020d2c98_2 {
     char unknown_0_[0x18];
-    struct Struct_020d2c98* unknown_18_;
+    struct Struct_020d2c98* pFirstLink_18_;
 };
 
-// USA: func_020d2c98
-extern "C" ARM void func_020d2c98(int arg0) {
-    struct Struct_020d2c98_2* var0 = (struct Struct_020d2c98_2*)arg0;
-    struct Struct_020d2c98* var1;
+// USA: ClearLinksToSoundFile_020d2c98
+extern "C" ARM void ClearLinksToSoundFile_020d2c98(int fileData) {
+    struct Struct_020d2c98_2* soundFile = (struct Struct_020d2c98_2*)fileData;
+    struct Struct_020d2c98* link;
     func_020d21f8();
-    var1 = var0->unknown_18_;
-    if (var1 != NULL) {
+    link = soundFile->pFirstLink_18_;
+    if (link != NULL) {
         do {
-            struct Struct_020d2c98* var2 = var1->pNext_4_;
-            var1->pLinkedFile_0_ = 0;
-            var1->pNext_4_ = 0;
-            CleanCacheRange((const void*)((int)var1), 8);
-            var1 = var2;
-        } while (var1 != NULL);
+            struct Struct_020d2c98* nextLink = link->pNext_4_;
+            link->pLinkedFile_0_ = 0;
+            link->pNext_4_ = 0;
+            CleanCacheRange((const void*)((int)link), 8);
+            link = nextLink;
+        } while (link != NULL);
     }
     func_020d220c();
 }

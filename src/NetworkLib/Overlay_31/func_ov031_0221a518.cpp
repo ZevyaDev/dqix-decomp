@@ -9,8 +9,8 @@
 
 
 struct Struct_ov031_0221a518 {
-    void* unknown_0_;
-    void* unknown_4_;
+    void* pAllocate_0_;
+    void* pFree_4_;
     unsigned char unknown_8_[0x1b38];
     ProcessorContext requestContext_1b40_;
     unsigned char unknown_1c08_[0x1c1c - 0x1c00];
@@ -52,8 +52,8 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     var0.pURL_0_ = data_ov031_02249b54;
     var0.unknown_4_ = 0;
     var0.responseBufferSize_8_ = 0x1000;
-    var0.pAllocate_c_ = var1->unknown_0_;
-    var0.pFree_10_ = var1->unknown_4_;
+    var0.pAllocate_c_ = var1->pAllocate_0_;
+    var0.pFree_10_ = var1->pFree_4_;
     if (strcmp(var0.pURL_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
     else var0.unknown_14_ = 0;
     var0.timeout_18_ = 20000;

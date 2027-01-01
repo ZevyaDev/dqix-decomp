@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_ov025_021e75a4_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov025_021e75a4_2 { int x_0_; int unknown_4_; int unknown_8_; };
 struct Struct_ov009_0218aa28;
 struct Struct_01ff8b48_2;
 
@@ -52,12 +52,12 @@ extern "C" ARM int func_ov025_021e75a4(void* arg0, void* arg1, struct Struct_ov0
         if (var9) {
             struct Struct_ov025_021e75a4_2* var10 = (struct Struct_ov025_021e75a4_2*)((char*)var9 + 0x44);
             struct Struct_ov025_021e75a4_2 var11 = *var10;
-            var11.unknown_0_ = var11.unknown_0_ - var5.unknown_0_;
+            var11.x_0_ = var11.x_0_ - var5.x_0_;
             *(Vector3i*)((int*)var10) = *(Vector3i const*)((int*)&var11);
         }
     }
 
-    var5.unknown_0_ = 0;
+    var5.x_0_ = 0;
     struct Struct_ov025_021e75a4 var12;
     for (var4 = 0; var4 < 8; var4++) {
         short var13 = (short)(var4 + 0xc0);

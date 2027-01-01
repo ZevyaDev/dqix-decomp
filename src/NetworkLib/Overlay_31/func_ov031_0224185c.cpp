@@ -69,7 +69,7 @@ struct Struct_ov031_0224185c_2 {
     short unknown_6_;
 };
 
-struct Struct_ov031_022919bc_3 { int unknown_0_; int unknown_4_; };
+struct Struct_ov031_022919bc_3 { int writeIndex_0_; int readIndex_4_; };
 
 extern "C" void* LockHTTPRequestQueue_ov031_02240310(void);
 extern "C" Struct_ov031_0224185c* func_ov031_022402e0(void);
@@ -181,8 +181,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
 
     var17 = -1;
     var1 = 0;
-    data_ov031_022919bc.unknown_0_ = 0;
-    data_ov031_022919bc.unknown_4_ = 0;
+    data_ov031_022919bc.writeIndex_0_ = 0;
+    data_ov031_022919bc.readIndex_4_ = 0;
     var11 = 0;
     var9 = -1;
     var10 = -1;

@@ -11,7 +11,7 @@ struct Struct_ov031_0220fb28_3 {
 struct Struct_ov031_0220fb28 {
     int unknown_0_;
     int unknown_4_;
-    int unknown_8_;
+    int lookupKey_8_;
 };
 
 struct Struct_ov031_0220fb28_2 {
@@ -33,7 +33,7 @@ extern "C" void EndDataTransferRequest_ov031_0220fed8();
 extern "C" ARM void func_ov031_0220fb28() {
     unsigned char var0[0x414];
     Struct_ov031_0220fb28_3* var1 = (Struct_ov031_0220fb28_3*)var0;
-    LookUpDataTransferValue_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_8_, var1);
+    LookUpDataTransferValue_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->lookupKey_8_, var1);
     var1->messageSize_0_ = 0x14;
     var1->signature_4_ = 0x44535359;
     var1->messageType_8_ = 0xd0;

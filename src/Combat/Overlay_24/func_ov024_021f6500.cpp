@@ -8,7 +8,7 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 
 extern unsigned short gInitialEnemyCombatantIndices_ov024_021fedbc;
 
-struct Struct_ov024_021f6500 { int unknown_0_; };
+struct Struct_ov024_021f6500 { int pBattle_0_; };
 
 // USA: func_ov024_021f6500
 extern "C" ARM int func_ov024_021f6500(struct Struct_ov024_021f6500* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -21,12 +21,12 @@ extern "C" ARM int func_ov024_021f6500(struct Struct_ov024_021f6500* arg0, int a
 		*var4 = *var2++;
 	} while (--var3);
 
-	int var5 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var0, 8, 1);
+	int var5 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->pBattle_0_, var0, 8, 1);
 	if (var5 <= 0) return 0;
 
 	*arg3 = 0;
 	for (int var6 = 0; var6 < var5; var6++) {
-		GameObject* var7 = GetEnemyByID_ov000_021536f8(arg0->unknown_0_, var0[var6]);
+		GameObject* var7 = GetEnemyByID_ov000_021536f8(arg0->pBattle_0_, var0[var6]);
 		if (!var7) continue;
 		if (var7->obj3D_.unknown_2_ != 0x13a) continue;
 		if (*(short*)((char*)var7->currentStats_ + 0x2c) > 0) continue;

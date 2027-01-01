@@ -7,7 +7,7 @@ extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
-struct Struct_ov024_021e0b48 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021e0b48 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e0b48_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
 // USA: func_ov024_021e0b48
@@ -20,6 +20,6 @@ extern "C" ARM void* func_ov024_021e0b48(struct Struct_ov024_021e0b48_2* arg0, i
 	void* var1 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var1) return 0;
 	struct Struct_ov024_021e0b48* var2 = (struct Struct_ov024_021e0b48*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var1, var0, 0, 0, 0, var2->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var1, var0, 0, 0, 0, var2->isCriticalHit_0_7_ != 0);
 	return var1;
 }

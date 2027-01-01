@@ -10,17 +10,17 @@ extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatan
 
 struct Struct_ov024_021f125c { int pBattle_0_; };
 
-struct Struct_ov024_021fef2c { short unknown_0_[8]; };
+struct Struct_ov024_021fef2c { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fef2c gInitialPartyCombatantIndices_ov024_021fef2c;
 
 // USA: func_ov024_021f125c
 extern "C" ARM int func_ov024_021f125c(struct Struct_ov024_021f125c* arg0, int arg1, int arg2, int* arg3, void* arg4) {
     struct Struct_ov024_021fef2c var0 = gInitialPartyCombatantIndices_ov024_021fef2c;
-    int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_0_, var0.unknown_0_, 4, 1);
+    int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_0_, var0.combatantIndices_0_, 4, 1);
     if (var1 <= 0) return 0;
     int var2 = 0;
     for (int var3 = 0; var3 < var1; var3++) {
-        GameObject* var4 = GetCombatantByID(arg0->pBattle_0_, var0.unknown_0_[var3]);
+        GameObject* var4 = GetCombatantByID(arg0->pBattle_0_, var0.combatantIndices_0_[var3]);
         if (!var4) continue;
         if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)var4)) continue;
         if (!IsReflecting_ov024_021eda60(var4)) {
@@ -30,6 +30,6 @@ extern "C" ARM int func_ov024_021f125c(struct Struct_ov024_021f125c* arg0, int a
     }
     if (!var2) return 0;
     *arg3 = var1;
-    memcpy(arg4, var0.unknown_0_, 0x10);
+    memcpy(arg4, var0.combatantIndices_0_, 0x10);
     return 1;
 }

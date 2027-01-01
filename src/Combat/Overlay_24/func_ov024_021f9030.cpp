@@ -99,7 +99,7 @@ struct Struct_ov024_021f9030_2 {
 };
 
 struct Struct_ov024_021fefc2 {
-    unsigned short unknown_0_[10];
+    unsigned short actionIds_0_[10];
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -197,7 +197,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
         if (!CanUseTacticAction_ov024_021f8874(arg0, var21, var1, &var22)) continue;
         if (arg0->tactic_6_ == 4 && var22 != 0) continue;
         for (int var23 = 0; var23 < 10; var23++) {
-            if (var5.unknown_0_[var23] == var21->unknown_4_0_) {
+            if (var5.actionIds_0_[var23] == var21->unknown_4_0_) {
                 var6[var23] = 1;
                 var7[var23] = var22;
                 break;

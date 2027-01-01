@@ -17,7 +17,7 @@ struct Struct_020b1020 {
 struct Struct_020b23a8 {
     struct Struct_020b1d70* unknown_0_;
     const Struct_020b1020* pFont_4_;
-    int unknown_8_;
+    int characterSpacing_8_;
     int lineSpacing_c_;
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM void func_020b23a8(const Struct_020b23a8* arg0, int arg1, int arg
     Type_020b0a1c var3;
     Type_020b23a8 var4;
 
-    var1 = arg0->unknown_8_;
+    var1 = arg0->characterSpacing_8_;
     var2 = arg0->pFont_4_;
     var0 = arg4;
     var4 = inline_020b23a8(var2);

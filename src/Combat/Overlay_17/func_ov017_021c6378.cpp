@@ -7,7 +7,7 @@
 extern "C" void* func_0202ae24(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
-extern "C" void func_ov017_021c6254(char* arg0, int arg1);
+extern "C" void SendEncounterGroupEnemySlots_ov017_021c6254(char* battle, int groupIndex);
 
 struct Struct_ov017_021c6378_2 {
     unsigned char unknown_0_[8];
@@ -79,6 +79,6 @@ extern "C" ARM void SendEncounterEnemyGroups_ov017_021c6378(char* battle) {
     }
     QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
     for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
-        func_ov017_021c6254(battle, i);
+        SendEncounterGroupEnemySlots_ov017_021c6254(battle, i);
     }
 }

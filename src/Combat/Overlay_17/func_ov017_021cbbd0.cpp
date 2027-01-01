@@ -7,7 +7,7 @@
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-struct Struct_ov017_021cbbd0 { unsigned char unknown_0_[0x8]; unsigned short unknown_8_; };
+struct Struct_ov017_021cbbd0 { unsigned char unknown_0_[0x8]; unsigned short fieldMonsterId_8_; };
 struct Struct_ov017_021cbbd0_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
@@ -15,12 +15,12 @@ struct Struct_ov017_021cbbd0_2 {
     unsigned char unknown_6_[14];
 };
 
-// USA: func_ov017_021cbbd0
-extern "C" ARM void func_ov017_021cbbd0(unsigned char* arg0) {
-    Struct_ov017_021cbbd0_2 var0;
-    void* var1 = func_0202ae24();
-    var0.kind_0_ = 0x63;
-    Struct_ov017_021cbbd0* var2 = *(Struct_ov017_021cbbd0**)(arg0 + 0x8e18);
-    var0.fieldMonsterId_4_ = var2->unknown_8_;
-    QueueOutgoingPacket_0205e330(var1, &var0, 1);
+// USA: SendBattleStateComplete_ov017_021cbbd0
+extern "C" ARM void SendBattleStateComplete_ov017_021cbbd0(unsigned char* battle) {
+    Struct_ov017_021cbbd0_2 packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x63;
+    Struct_ov017_021cbbd0* battleSetup = *(Struct_ov017_021cbbd0**)(battle + 0x8e18);
+    packet.fieldMonsterId_4_ = battleSetup->fieldMonsterId_8_;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 1);
 }

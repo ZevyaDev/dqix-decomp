@@ -13,7 +13,7 @@ extern "C" int IsEnvenomated_02088514(struct Struct_02088514* stats);
 struct Struct_ov024_021feb4c { short unknown_0_[4]; };
 extern struct Struct_ov024_021feb4c gInitialPartyCombatantIndices_ov024_021feb4c;
 
-struct Struct_ov024_021f4b60 { char unknown_0_[0x4d]; unsigned char unknown_4d_; };
+struct Struct_ov024_021f4b60 { char unknown_0_[0x4d]; unsigned char envenomSusceptibility_4d_; };
 
 // USA: func_ov024_021f4b60
 extern "C" ARM int func_ov024_021f4b60(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov024_021f4b60(int* arg0, int arg1, int arg2, int* arg3,
 		if (!var3) continue;
 		if (IsPoisoned_020885b4((struct Struct_020885b4*)var3->currentStats_)) continue;
 		if (IsEnvenomated_02088514((struct Struct_02088514*)var3->currentStats_)) continue;
-		int var4 = ((Struct_ov024_021f4b60*)var3->currentStats_)->unknown_4d_;
+		int var4 = ((Struct_ov024_021f4b60*)var3->currentStats_)->envenomSusceptibility_4d_;
 		if (var4 <= 0) continue;
 		int var5 = *arg3;
 		*arg3 = var5 + 1;

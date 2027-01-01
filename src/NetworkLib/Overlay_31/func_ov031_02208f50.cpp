@@ -79,7 +79,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* pCertificate_804_;
     int certificateLength_808_;
     unsigned long currentDate_80c_;
-    int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
+    int (*pFilterCertificateErrors_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
     int unknown_818_;
     Struct_0205faf4_24* unknown_81c_;

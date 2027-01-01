@@ -9,26 +9,26 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 
 struct Struct_ov017_021c6254 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c6254_2 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemySlots_2_[8];
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0xd];
 };
 
 struct Struct_ov017_021c6254_3 {
     unsigned char unknown_0_[4];
-    Struct_ov017_021c6254_2 unknown_4_[1];
+    Struct_ov017_021c6254_2 enemyGroups_4_[1];
 };
 
 struct Struct_ov017_021c6254_4 {
     unsigned short fieldMonsterId_0_;
     unsigned short groupIndex_2_;
-    unsigned char unknown_4_[8];
+    unsigned char enemySlots_4_[8];
     unsigned char unknown_c_[4];
 };
 
@@ -38,18 +38,18 @@ struct Struct_ov017_021c6254_5 {
     Struct_ov017_021c6254_4 body_4_;
 };
 
-// USA: func_ov017_021c6254
-extern "C" ARM void func_ov017_021c6254(char* arg0, int arg1) {
-    void* var0 = func_0202ae24();
-    Struct_ov017_021c6254_5 var1;
-    Struct_ov017_021c6254_4* var2 = &var1.body_4_;
-    var1.kind_0_ = 0x62;
-    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6254**)(arg0 + 0x8e18))->unknown_8_;
-    Struct_ov017_021c6254_2* var3 = &((Struct_ov017_021c6254_3*)(arg0 + 0x1b0 + 0x8000))->unknown_4_[arg1];
-    var2->groupIndex_2_ = arg1;
-    for (int var4 = 0; var4 < var3->unknown_a_0_; var4++) {
-        var2->unknown_4_[var4] = 0;
-        var2->unknown_4_[var4] = var3->unknown_2_[var4];
+// USA: SendEncounterGroupEnemySlots_ov017_021c6254
+extern "C" ARM void SendEncounterGroupEnemySlots_ov017_021c6254(char* battle, int groupIndex) {
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021c6254_5 packet;
+    Struct_ov017_021c6254_4* body = &packet.body_4_;
+    packet.kind_0_ = 0x62;
+    body->fieldMonsterId_0_ = (*(Struct_ov017_021c6254**)(battle + 0x8e18))->fieldMonsterId_8_;
+    Struct_ov017_021c6254_2* enemyGroup = &((Struct_ov017_021c6254_3*)(battle + 0x1b0 + 0x8000))->enemyGroups_4_[groupIndex];
+    body->groupIndex_2_ = groupIndex;
+    for (int i = 0; i < enemyGroup->enemyCount_a_0_; i++) {
+        body->enemySlots_4_[i] = 0;
+        body->enemySlots_4_[i] = enemyGroup->enemySlots_2_[i];
     }
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

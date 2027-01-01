@@ -4,7 +4,7 @@ struct Struct_ov031_022309b4 {
     unsigned char unknown_0_[0x38];
     int pRowScrollTask_38_;
     unsigned char unknown_3c_[6];
-    unsigned char unknown_42_;
+    unsigned char lastBottomItem_42_;
     unsigned char unknown_43_[4];
     unsigned char unknown_47_;
 };
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
         break;
     case 10:
         if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.unknown_2_--;
-        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_;
+        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->lastBottomItem_42_;
         else var1 = 2;
         break;
     case 11:
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
         break;
     case 12:
     case 13:
-        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_ = var2;
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->lastBottomItem_42_ = var2;
         if (arg0 == 1) {
             gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 10;
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 3;

@@ -15,7 +15,7 @@ struct Struct_ov025_021e7324 {
 };
 
 struct Struct_ov025_021e7324_2 {
-    int unknown_0_;
+    int objectIndex_0_;
     char unknown_4_[0x2c];
 };
 
@@ -23,14 +23,14 @@ struct Struct_ov025_021e7324_2 {
 extern "C" ARM int func_ov025_021e7324(struct Struct_ov025_021e7324* arg0, int arg1, int arg2, void* arg3) {
     struct Struct_ov025_021e7324_2 var0;
     struct Struct_ov025_021e7324_2 var1;
-    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->childSelector_8_, (int)&var0.unknown_0_);
-    int var3 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->parentSelector_9_, (int)&var1.unknown_0_);
+    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->childSelector_8_, (int)&var0.objectIndex_0_);
+    int var3 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->parentSelector_9_, (int)&var1.objectIndex_0_);
     if (!var2 || !var3) {
         return 1;
     }
     GameState* var4 = GameState::GetInstance();
-    GameObject* var5 = var4->GetGameObjectByIndex(var0.unknown_0_);
-    GameObject* var6 = var4->GetGameObjectByIndex(var1.unknown_0_);
+    GameObject* var5 = var4->GetGameObjectByIndex(var0.objectIndex_0_);
+    GameObject* var6 = var4->GetGameObjectByIndex(var1.objectIndex_0_);
     if (!var5 || !var6) {
         return 1;
     }

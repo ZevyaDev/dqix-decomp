@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02222ddc_3 {
-    unsigned long unknown_0_;
+    unsigned long attributes_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
 };
@@ -16,7 +16,7 @@ extern "C" void SetKeyboardRowY_ov031_02224ca4(int, int, int);
 extern "C" void SetTaskCallback_ov031_0223e2b8(void*, int);
 extern "C" void func_ov031_02224120(void*);
 static inline void inline_ov031_0222408c(const Struct_ov031_02222ddc_3* arg0, unsigned long* arg1, unsigned long* arg2) {
-    unsigned long var0 = arg0->unknown_0_;
+    unsigned long var0 = arg0->attributes_0_;
     *arg1 = (var0 & 0x1ff0000) >> 16;
     *arg2 = var0 & 0xff;
 }

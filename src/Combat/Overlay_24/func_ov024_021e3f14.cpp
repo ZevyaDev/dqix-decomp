@@ -25,7 +25,7 @@ struct Struct_ov024_021e3f14 { char unknown_0_[0x24]; unsigned char tensionStage
 struct Struct_ov024_021e3f14_2 {
     char unknown_0_[0xc];
     void* pTarget_c_;
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 
 static inline int inline_ov024_021ddf5c(int arg0) {
@@ -35,15 +35,15 @@ static inline int inline_ov024_021ddf5c(int arg0) {
 // USA: func_ov024_021e3f14
 extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f14_2* arg0, int arg1, int arg2, int arg3, int arg4) {
     if (arg4 <= 0) return 0;
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
-    struct ActionResult_ov000_021584e8* var1 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    struct ActionResult_ov000_021584e8* var1 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var1) return 0;
     int var2 = 0;
     if (IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
         if (!inline_ov024_021ddf5c(arg2)) SetEnemyRageSubsided_020488cc((unsigned char*)var0, 1);
         ClearRage_02088e64((unsigned char*)var0->currentStats_);
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x164);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var1, 0x164);
         var2 = 1;
     }
     struct Struct_ov024_021e3f14_3 var3;
@@ -59,14 +59,14 @@ extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f
         case 2: var4 = 0x181; break;
         case 3: var4 = 0x259; break;
         }
-        if (var5 == 3) SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var3, 8);
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, var4);
+        if (var5 == 3) SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var3, 8);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var1, var4);
         var2 = 1;
     }
     if (var2) {
-        SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var1, var0, 0, var3, 0);
+        SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var1, var0, 0, var3, 0);
         AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_, var1, 1);
-        ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
+        ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
     }
     return 0;
 }

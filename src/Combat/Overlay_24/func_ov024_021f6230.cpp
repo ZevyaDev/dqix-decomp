@@ -4,7 +4,7 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 
 struct Struct_ov024_021f6230 {
-    signed int unknown_0_0_:3;
+    signed int attackBuff_0_0_:3;
     signed int unknown_0_3_:3;
     signed int unknown_0_6_:3;
     signed int unknown_1_1_:3;
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov024_021f6230(int* arg0, int arg1, int arg2, int* arg3,
 	if (!var0) return 0;
 	struct Struct_ov024_021f6230_2* var1 = (struct Struct_ov024_021f6230_2*)var0->currentStats_;
 	if (var1->attack_8_ >= 0xffff) goto fail;
-	if (var1->buffs_58_.unknown_0_0_ < 2) goto success;
+	if (var1->buffs_58_.attackBuff_0_0_ < 2) goto success;
 fail:
 	return 0;
 success:

@@ -195,7 +195,7 @@ extern "C" int func_ov000_02168720(char*);
 extern "C" void CollapsePartyMemberPanels_ov000_021813d4(void*);
 extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
-extern "C" void func_ov017_021cefe0(unsigned short, unsigned char, unsigned char);
+extern "C" void SendFleeResult_ov017_021cefe0(unsigned short, unsigned char, unsigned char);
 extern "C" void func_ov017_021cf650(unsigned short, int, int);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 extern "C" void IncrementAliveTurnCount_02053dd0(Struct_02053dd0*);
@@ -1170,7 +1170,7 @@ state1:
                     TurnEnemiesTowardCamera_ov026_021daec8(battle, GetBattleCamera_ov000_02160f14(battleScene), 0);
                     if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
                         battleScene->fleeResult_5950_ = ResolveFleeAttempt_ov026_021dd3dc(battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_);
-                        func_ov017_021cefe0(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->fleeResult_5950_, battleScene->hasBattleMemberLeft_7748_);
+                        SendFleeResult_ov017_021cefe0(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->fleeResult_5950_, battleScene->hasBattleMemberLeft_7748_);
                         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800000);
                     }
                     if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200)) {

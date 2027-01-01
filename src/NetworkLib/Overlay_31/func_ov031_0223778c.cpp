@@ -59,7 +59,7 @@ struct Struct_ov031_0223778c {
 };
 
 struct Struct_ov031_0223778c_2 { unsigned char unknown_0_[6]; unsigned char unknown_6_; };
-struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 connectors_1300_[16]; void (*unknown_1370_)(int); };
+struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 connectors_1300_[16]; void (*callback_1370_)(int); };
 extern Struct_ov031_0223778c_3* gUSBConnectorSearch_ov031_02290d0c;
 extern unsigned char gUSBConnectorSSID_ov031_02249288[8];
 extern unsigned char gEmptyUSBConnectorAddress_ov031_02249280[6];
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
             do {
                 if (memcmp(var0->unknown_4_, var3->unknown_0_, 6) == 0) {
                     if (var5->connectors_1300_[var2].unknown_6_ == 0 && (var0->unknown_c_[9] & 1) != 0) {
-                        if (var5->unknown_1370_) var5->unknown_1370_(1);
+                        if (var5->callback_1370_) var5->callback_1370_(1);
                         return;
                     }
                     goto nextPeer;

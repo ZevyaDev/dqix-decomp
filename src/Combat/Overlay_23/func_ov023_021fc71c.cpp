@@ -8,7 +8,7 @@
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
-extern "C" void func_ov023_021e616c(char* arg0);
+extern "C" void ClearCharacterModelPartItemIds_ov023_021e616c(char* characterModel);
 extern "C" int StartCharacterModelLoad_ov023_021e5974(int characterModel, int memberData, int memberIndex, int arg3, int isReloadForced);
 
 struct Struct_ov023_021fc71c {
@@ -27,7 +27,7 @@ extern "C" ARM void StartNextMenuCharacterModelLoad_ov023_021fc71c(void* modelOb
     if (isFacingReset != 0) {
         SetCharacterModelFacing_ov023_021e60e0(characterModels + nextModelOffset, 0x1eb);
     }
-    func_ov023_021e616c(characterModels + nextModelOffset);
+    ClearCharacterModelPartItemIds_ov023_021e616c(characterModels + nextModelOffset);
     int memberData = func_02053c6c((unsigned char*)partyMemberBase);
     StartCharacterModelLoad_ov023_021e5974((int)(characterModels + nextModelOffset), memberData, memberIndex, 1, 0);
     *(unsigned char*)((int)modelObject + 0x1864) |= 8;

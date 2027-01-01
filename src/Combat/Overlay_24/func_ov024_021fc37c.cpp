@@ -9,7 +9,7 @@ extern "C" int GetCoupDeGraceTurnsLeft_ov024_021fc498(struct Struct_ov024_021fc3
 
 struct Struct_ov024_021fc37c_2 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int id_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 };
 
@@ -28,7 +28,7 @@ static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { return 
 
 // USA: func_ov024_021fc37c
 extern "C" ARM void func_ov024_021fc37c(struct Struct_ov024_021fc37c_3* arg0) {
-	if (arg0->pActionData_64c_->unknown_4_0_ != 0x202) return;
+	if (arg0->pActionData_64c_->id_4_0_ != 0x202) return;
 	GameObject* var0 = arg0->pMember_8_;
 	unsigned short var1 = inline_ov024_021dc540_2(arg0->pMember_8_);
 	float var2 = (float)inline_ov000_0215cd44_2(var0) / (float)var1;

@@ -11,9 +11,9 @@ struct Struct_ov031_02216ca0 {
 struct Struct_ov031_02216ca0_2 {
     char unknown_0_[0x1004];
     int unknown_1004_;
-    int unknown_1008_;
+    int resultCode_1008_;
     char unknown_100c_[0x308];
-    Struct_ov031_02216ca0* unknown_1314_;
+    Struct_ov031_02216ca0* pRequest_1314_;
     ProcessorContext unknown_1318_;
     Mutex mutex_13e0_;
     int unknown_13f8_;
@@ -29,12 +29,12 @@ extern "C" int SendAccountRequest_ov031_02216b90(int);
 extern "C" ARM void func_ov031_02216ca0() {
     int var0 = 0;
     while (true) {
-        if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->context_1b38_.uniqueID != 0)
-            AwaitContextCompletion(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->context_1b38_);
+        if (gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_->context_1b38_.uniqueID != 0)
+            AwaitContextCompletion(&gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_->context_1b38_);
         int var1;
-        if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->unknown_1020_ != 8) {
-            gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;
-            int var2 = gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_->unknown_1020_;
+        if (gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_->unknown_1020_ != 8) {
+            gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84;
+            int var2 = gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_->unknown_1020_;
             if (var2 == 7) { func_ov031_02217598(20); return; }
             if (var0 > 2) {
                 if (var2 == 2) { func_ov031_02217598(9); return; }
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_02216ca0() {
           do {
             LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
             if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13f8_ == 1) {
-                gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;
+                gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84;
                 UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
                 func_ov031_02217598(20);
                 return;
@@ -76,11 +76,11 @@ extern "C" ARM void func_ov031_02216ca0() {
             SleepCurrentContext(5000);
           } while ((((GetCurrentTimestamp() - var4) << 6) / 33514ULL) < 5000ULL);
         }
-        ReleaseHTTPRequest_ov031_022183b4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_);
+        ReleaseHTTPRequest_ov031_022183b4(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_);
         LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
         gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ = SendAccountRequest_ov031_02216b90(var1);
         if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ != 0) {
-            gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e84;
+            gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84;
             UnlockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->mutex_13e0_);
             return;
         }

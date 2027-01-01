@@ -10,8 +10,8 @@ union Struct_ov031_02232fe8 {
 };
 struct Struct_ov031_02232fe8_2 {
     int unknown_0_;
-    Struct_ov031_02232fe8 unknown_4_[3];
-    Struct_ov031_02232fe8 unknown_10_[3];
+    Struct_ov031_02232fe8 connectionSprites_4_[3];
+    Struct_ov031_02232fe8 savedConnectionSprites_10_[3];
 };
 struct Struct_ov031_02290cc0_9 {
     unsigned char cursorIndex_0_;
@@ -44,19 +44,19 @@ extern "C" ARM void func_ov031_02232fe8() {
     case 1:
         PlayWifiSetupSoundEffect_ov031_02236878(14);
         func_ov031_02236484(var0);
-        CopySpriteOAMEntries_ov031_0223bdb0(0, 86, (int)GetSpriteOAMEntry_ov031_0223baa0(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[var0].unknown1_0_, 0));
-        SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[var0].pSprite_0_, -1,
+        CopySpriteOAMEntries_ov031_0223bdb0(0, 86, (int)GetSpriteOAMEntry_ov031_0223baa0(gConnectionListPage_ov031_02290cc0.pWork_4_->connectionSprites_4_[var0].unknown1_0_, 0));
+        SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->connectionSprites_4_[var0].pSprite_0_, -1,
             gConnectionListSpritePositions_ov031_02249082[var0].unknown_0_, data_ov031_02249084[var0].unknown_0_);
-        SetSpritePriority_ov031_0223bcc8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[var0].unknown2_0_, -1, 3);
-        FreeSprite_ov031_0223ba20(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var0].pSprite_0_);
-        gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var0].pSprite_0_ = 0;
+        SetSpritePriority_ov031_0223bcc8(gConnectionListPage_ov031_02290cc0.pWork_4_->connectionSprites_4_[var0].unknown2_0_, -1, 3);
+        FreeSprite_ov031_0223ba20(gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var0].pSprite_0_);
+        gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var0].pSprite_0_ = 0;
         break;
     case 0:
         PlayWifiSetupSoundEffect_ov031_02236878(7);
-        CopySpriteOAMEntries_ov031_0223bdb0(0, 17, (int)GetSpriteOAMEntry_ov031_0223baa0(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var0].unknown1_0_, 0));
-        SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var0].pSprite_0_, -1,
+        CopySpriteOAMEntries_ov031_0223bdb0(0, 17, (int)GetSpriteOAMEntry_ov031_0223baa0(gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var0].unknown1_0_, 0));
+        SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var0].pSprite_0_, -1,
             gConnectionListSpritePositions_ov031_02249082[var0 + 3].unknown_0_, data_ov031_02249084[var0 + 3].unknown_0_);
-        SetSpritePriority_ov031_0223bcc8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_10_[var0].unknown2_0_, -1, 3);
+        SetSpritePriority_ov031_0223bcc8(gConnectionListPage_ov031_02290cc0.pWork_4_->savedConnectionSprites_10_[var0].unknown2_0_, -1, 3);
         break;
     default:
         return;

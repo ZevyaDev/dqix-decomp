@@ -19,15 +19,15 @@ unsigned long long GetCurrentTimestamp(void);
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" unsigned long long MakeFallbackUserId_ov031_0221be64(unsigned int variationNumber, unsigned int macAddressLowBytes, unsigned char isOtherMACPrefix, unsigned int arg3);
 
-struct Struct_ov031_0221bfe8_2 { unsigned int randomState_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
+struct Struct_ov031_0221bfe8_2 { unsigned int randomState_0_; unsigned int multiplier_4_; unsigned int increment_8_; };
 
 static inline void inline_ov031_0221bfe8_5(Struct_ov031_0221bfe8_2* arg0, unsigned int arg1) {
     arg0->randomState_0_ = arg1;
-    arg0->unknown_4_ = 1566083941;
-    arg0->unknown_8_ = 2531011;
+    arg0->multiplier_4_ = 1566083941;
+    arg0->increment_8_ = 2531011;
 }
 static inline unsigned short inline_ov031_0221bfe8(Struct_ov031_0221bfe8_2* arg0, unsigned short arg1) {
-    arg0->randomState_0_ = arg0->unknown_4_ * arg0->randomState_0_ + arg0->unknown_8_;
+    arg0->randomState_0_ = arg0->multiplier_4_ * arg0->randomState_0_ + arg0->increment_8_;
     if (arg1) {
         return (unsigned short)(((arg0->randomState_0_ >> 16) * arg1) >> 16);
     } else {

@@ -11,20 +11,20 @@
 #define RATIO_C 0x58ce
 #endif
 
-// USA: func_ov023_021f44d0
-extern "C" ARM int func_ov023_021f44d0(void* arg0) {
+// USA: CalculateGoldEarned_ov023_021f44d0
+extern "C" ARM int CalculateGoldEarned_ov023_021f44d0(void* battleScene) {
     GameState::GetInstance();
-    unsigned int var0 = *(unsigned int*)((char*)arg0 + RATIO_A);
-    unsigned short var1 = *(unsigned short*)((char*)arg0 + RATIO_B);
-    unsigned short var2 = *(unsigned short*)((char*)arg0 + RATIO_C);
-    float var3 = (float)var0;
-    float var4 = (float)var1;
-    float var5 = (float)var2;
-    float var6 = var3 * (var5 / var4);
-    if (0.0f < var6) {
-        if (var6 < 1.0f) {
-            var6 = 1.0f;
+    unsigned int totalGold = *(unsigned int*)((char*)battleScene + RATIO_A);
+    unsigned short turnCount = *(unsigned short*)((char*)battleScene + RATIO_B);
+    unsigned short aliveTurnCount = *(unsigned short*)((char*)battleScene + RATIO_C);
+    float totalGoldValue = (float)totalGold;
+    float turnCountValue = (float)turnCount;
+    float aliveTurnCountValue = (float)aliveTurnCount;
+    float gold = totalGoldValue * (aliveTurnCountValue / turnCountValue);
+    if (0.0f < gold) {
+        if (gold < 1.0f) {
+            gold = 1.0f;
         }
     }
-    return (int)var6;
+    return (int)gold;
 }

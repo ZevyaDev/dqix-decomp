@@ -60,7 +60,7 @@ struct Struct_ov027_021dbdec_4 {
 };
 
 struct Struct_ov027_021e3400 {
-    void* unknown_0_;
+    void* pResultBuffer_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned char unknown_8_[6];
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         if (var0->unknown_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
-            gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_0_ = var1->unknown_440_;
+            gMultibootWireless_ov027_021e33e0.unknown_20_.pResultBuffer_0_ = var1->unknown_440_;
             if (gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_4_ == 0) {
                 gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_4_ = 1;
             }

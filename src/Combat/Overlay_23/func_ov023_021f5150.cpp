@@ -14,7 +14,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_ov023_021f44d0(void* arg0);
+extern "C" int CalculateGoldEarned_ov023_021f44d0(void* battleScene);
 
 // USA: AddBattleExperienceAndGold_ov023_021f5150
 extern "C" ARM int AddBattleExperienceAndGold_ov023_021f5150(void* battleScene, unsigned char* battleSetup, int* experienceGains, int* goldEarned) {
@@ -42,7 +42,7 @@ extern "C" ARM int AddBattleExperienceAndGold_ov023_021f5150(void* battleScene, 
         vocationExperience[vocation] += experienceGains[i];
     }
 
-    int gold = func_ov023_021f44d0(battleScene);
+    int gold = CalculateGoldEarned_ov023_021f44d0(battleScene);
     *goldEarned = gold;
 
     unsigned int goldLimit = 0x98967f;

@@ -9,7 +9,7 @@ struct Struct_ov031_0220fbd4_3
     int unknown_10_;
     char unknown_14_[0x400];
 };
-struct Struct_ov031_0220fbd4 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov031_0220fbd4 { int unknown_0_; int unknown_4_; int lookupKey_8_; };
 struct Struct_ov031_0220fbd4_2
 {
     char unknown_0_[0x24];
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_0220fbd4(void)
 {
     unsigned char var0[0x414];
     Struct_ov031_0220fbd4_3* var1 = (Struct_ov031_0220fbd4_3*)var0;
-    LookUpDataTransferValue_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_8_, var1);
+    LookUpDataTransferValue_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->lookupKey_8_, var1);
     var1->messageSize_0_ = 20;
     var1->signature_4_ = 0x44535359;
     var1->messageType_8_ = 0xda;

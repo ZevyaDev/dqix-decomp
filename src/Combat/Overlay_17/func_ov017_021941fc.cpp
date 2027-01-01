@@ -187,7 +187,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* w
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int IsLocalWirelessPlayerDisconnectAnnounced_0202c758(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
-extern "C" void func_ov017_021cea34(int arg0);
+extern "C" void SendPlayerDisconnected_ov017_021cea34(int protagonistObjectIndex);
 extern "C" void SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResources);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
@@ -328,7 +328,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             if (IsLocalWirelessPlayerDisconnectAnnounced_0202c758(wireless, i) != 0) continue;
             QueueNotice_02094030(GetNoticeQueue_020936f8(), 3, var17, i);
             SendNotice_ov017_021d1810(3, var17, i);
-            func_ov017_021cea34(i);
+            SendPlayerDisconnected_ov017_021cea34(i);
             SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(wireless, i);
         }
     }
@@ -343,7 +343,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         for (int i = 1; i < 4; i++) {
             if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, i) == 0) continue;
             if (IsLocalWirelessPlayerDisconnectAnnounced_0202c758(wireless, i) != 0) continue;
-            func_ov017_021cea34(i);
+            SendPlayerDisconnected_ov017_021cea34(i);
             SetLocalWirelessPlayerDisconnectAnnounced_0202c6dc(wireless, i);
         }
     }

@@ -37,7 +37,7 @@ struct Struct_ov024_021eaa50_3 {
 };
 
 struct Struct_ov024_021fe748 {
-    short unknown_0_[8];
+    short combatantIndices_0_[8];
 };
 
 extern Struct_ov024_021fe748 data_ov024_021fe748;
@@ -76,7 +76,7 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
             *(unsigned char*)(var1 + 9) = 0;
             return 2;
         }
-        if (CollectEnemyGroupCombatantIndices_ov000_02153e78((Battle_ov000_02153e78_3*)*(char**)(var0 + 0x10), var6.unknown_0_, 8, *((unsigned char*)var7 + 0x17c), 1) != 8) {
+        if (CollectEnemyGroupCombatantIndices_ov000_02153e78((Battle_ov000_02153e78_3*)*(char**)(var0 + 0x10), var6.combatantIndices_0_, 8, *((unsigned char*)var7 + 0x17c), 1) != 8) {
             *(unsigned short*)var1 = 2;
             *(unsigned char*)(var1 + 9) = 0;
             return 2;
@@ -89,14 +89,14 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
             *(unsigned char*)(var1 + 9) = 0;
             return 2;
         }
-        if (CollectEnemyGroupCombatantIndices_ov000_02153e78((Battle_ov000_02153e78_3*)*(char**)(var0 + 0x10), var6.unknown_0_, 8, *((unsigned char*)var8 + 0x17c), 1) != 3) {
+        if (CollectEnemyGroupCombatantIndices_ov000_02153e78((Battle_ov000_02153e78_3*)*(char**)(var0 + 0x10), var6.combatantIndices_0_, 8, *((unsigned char*)var8 + 0x17c), 1) != 3) {
             *(unsigned short*)var1 = 2;
             *(unsigned char*)(var1 + 9) = 0;
             return 2;
         }
     }
     if (IsCoOpDeGraceAction_ov000_02159c58(*(char**)(var0 + 0x10), *(unsigned short*)var1)) {
-        if (CollectPartyCombatantIndices_ov000_0215e9fc(*(char**)(var0 + 0x10), var6.unknown_0_, 8, 1) != 4) {
+        if (CollectPartyCombatantIndices_ov000_0215e9fc(*(char**)(var0 + 0x10), var6.combatantIndices_0_, 8, 1) != 4) {
             *(unsigned char*)(var1 + 9) = 0;
             *(unsigned short*)var1 = (unsigned short)GetVocationCoupDeGraceAction_ov000_02159cb4(*(char**)(var0 + 0x10), *(short*)(*(char**)(var1 + 0x10) + 0x20));
             return *(unsigned short*)var1;

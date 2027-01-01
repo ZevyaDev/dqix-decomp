@@ -20,8 +20,8 @@ extern Struct_020f1f14* data_020f1f00[5];
 
 struct TexturePaletteVRAMAllocator_0210cf88
 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int freeStart_0_;
+    unsigned int freeEnd_4_;
 } extern data_0210cf88;
 
 #pragma optimize_for_size off
@@ -132,7 +132,7 @@ unsigned int inline_020f1f14(unsigned int arg0, bool arg1, bool arg2)
     
     if (arg2 == true)
     {
-        unsigned int var5 = data_0210cf88.unknown_0_;
+        unsigned int var5 = data_0210cf88.freeStart_0_;
         if (arg1)
             var1 = (8 - (var5 & 7)) & 7;
         else
@@ -140,7 +140,7 @@ unsigned int inline_020f1f14(unsigned int arg0, bool arg1, bool arg2)
         
         var3 = var2 + var1;
         unsigned var6;
-        if (data_0210cf88.unknown_4_ - var5 < var3)
+        if (data_0210cf88.freeEnd_4_ - var5 < var3)
             goto lab_a4;
         var6 = var5 + var3;
         if (!arg1)
@@ -152,26 +152,26 @@ unsigned int inline_020f1f14(unsigned int arg0, bool arg1, bool arg2)
         }
     lab_88:
         var4 = true;
-        var0 = data_0210cf88.unknown_0_ + var1;
-        data_0210cf88.unknown_0_ += var3;
+        var0 = data_0210cf88.freeStart_0_ + var1;
+        data_0210cf88.freeStart_0_ += var3;
         goto end;
     lab_a4:
         var4 = false;
     }
     else
     {
-        if (data_0210cf88.unknown_4_ >= var2)
+        if (data_0210cf88.freeEnd_4_ >= var2)
         {
             if (!arg1)
-                var1 = (data_0210cf88.unknown_4_ - var2) & 15;
+                var1 = (data_0210cf88.freeEnd_4_ - var2) & 15;
             else
-                var1 = (data_0210cf88.unknown_4_ - var2) & 7;
+                var1 = (data_0210cf88.freeEnd_4_ - var2) & 7;
 
             int var7 = var2 + var1;
 
-            if (data_0210cf88.unknown_4_ - data_0210cf88.unknown_0_ >= var2 + var1)
+            if (data_0210cf88.freeEnd_4_ - data_0210cf88.freeStart_0_ >= var2 + var1)
             {
-                if (arg1 && data_0210cf88.unknown_4_ > 0x10000)
+                if (arg1 && data_0210cf88.freeEnd_4_ > 0x10000)
                 {
                     var4 = false;
                     goto end;
@@ -179,8 +179,8 @@ unsigned int inline_020f1f14(unsigned int arg0, bool arg1, bool arg2)
                 else
                 {
                     var4 = true;
-                    var0 = *(volatile unsigned int*)&data_0210cf88.unknown_4_ - var7;
-                    data_0210cf88.unknown_4_ = var0;
+                    var0 = *(volatile unsigned int*)&data_0210cf88.freeEnd_4_ - var7;
+                    data_0210cf88.freeEnd_4_ = var0;
                     goto end;
                 }
             }
