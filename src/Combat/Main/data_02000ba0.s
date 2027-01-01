@@ -71,11 +71,11 @@ BuildInfo:
 	.word 0x0000005d
 #else
 	.extern gExitState_020f2e60
-	.extern data_020f4600
+	.extern gStartupSectionList_020f4600
 	.extern data_020f4618
 	.global BuildInfo
 BuildInfo:
-	.word data_020f4600
+	.word gStartupSectionList_020f4600
 	.word data_020f4618
 	.word gExitState_020f2e60
 	.word gExitState_020f2e60

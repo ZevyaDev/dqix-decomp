@@ -106,7 +106,7 @@ gDefeatedMonsterListStringFileName_ov014_02189784 kind:data(any) addr:0x02189784
 gDefeatedMonsterListTitleBGPath_ov014_02189795 kind:data(any) addr:0x02189795
 gDefeatedMonsterListBGPath_ov014_021897ac kind:data(any) addr:0x021897ac
 gMonsterHauntsFilePaths_ov014_021897c4 kind:data(any) addr:0x021897c4
-data_ov014_021897cc kind:data(any) addr:0x021897cc
-data_ov014_021897dc kind:data(any) addr:0x021897dc
+gMonsterHauntsFileName_ov014_021897cc kind:data(any) addr:0x021897cc
+gMonsterHauntsArchivePath_ov014_021897dc kind:data(any) addr:0x021897dc
 data_ov014_02189800 kind:bss addr:0x02189800
 gIsDefeatedMonsterListStateMethodsInitialized_ov014_0218981c kind:bss addr:0x0218981c

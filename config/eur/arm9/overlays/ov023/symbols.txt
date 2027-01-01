@@ -887,9 +887,9 @@ gMenuModelCloseUpCameraEye_ov023_021fda08 kind:data(any) addr:0x021fda08
 gInitialObject3DMenuObjectStateMethods_ov023_021fda14 kind:data(any) addr:0x021fda14
 gInitialFontLoadMenuObjectStateMethods_ov023_021fda34 kind:data(any) addr:0x021fda34
 data_ov023_021fda60 kind:data(any) addr:0x021fda60
-data_ov023_021fda65 kind:data(any) addr:0x021fda65
-data_ov023_021fda6b kind:data(any) addr:0x021fda6b
-data_ov023_021fda71 kind:data(any) addr:0x021fda71
+gBNCGExtension_ov023_021fda65 kind:data(any) addr:0x021fda65
+gBNCLExtension_ov023_021fda6b kind:data(any) addr:0x021fda6b
+gBNSCExtension_ov023_021fda71 kind:data(any) addr:0x021fda71
 gItemInfoPanelFileExtensions_ov023_021fda78 kind:data(any) addr:0x021fda78
 gItemInfoPanelStateMethods_ov023_021fda88 kind:data(any) addr:0x021fda88
 gItemInfoPanelLoadStepMethods_ov023_021fdaa8 kind:data(any) addr:0x021fdaa8
@@ -966,7 +966,7 @@ gBattleQuestMessageFileName_ov023_021fe2e5 kind:data(any) addr:0x021fe2e5
 gBattleQuestScriptPathFormat_ov023_021fe2f7 kind:data(any) addr:0x021fe2f7
 gBattleAccoladeScriptPath_ov023_021fe316 kind:data(any) addr:0x021fe316
 gExperienceShareTablePath_ov023_021fe334 kind:data(any) addr:0x021fe334
-data_ov023_021fe338 kind:data(any) addr:0x021fe338
+gExperienceShareTablePath_ov023_021fe338 kind:data(any) addr:0x021fe338
 gDownloadScriptOpcodes_ov023_021fe34c kind:data(any) addr:0x021fe34c
 gInfoDownloadCategoryKeyword_ov023_021fe3ac kind:data(any) addr:0x021fe3ac
 gMessageDownloadCategoryKeyword_ov023_021fe3b1 kind:data(any) addr:0x021fe3b1
