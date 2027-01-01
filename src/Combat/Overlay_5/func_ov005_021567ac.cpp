@@ -64,33 +64,33 @@ extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* eq
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 
-// USA: func_ov005_021567ac
-extern "C" ARM void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2) {
+// USA: PickUpEquipMenuBagItemByTouch_ov005_021567ac
+extern "C" ARM void PickUpEquipMenuBagItemByTouch_ov005_021567ac(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY) {
     GameState::GetInstance();
-    Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var0->memberIndex_4fc_))
+    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    if (!CanChangeMemberEquipment_ov005_02157ae8(equipMenuUI, equipMenu->memberIndex_4fc_))
         return;
-    arg0->unknown_3d78_ = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
-    if (arg0->unknown_3d78_ >= 8 && arg0->unknown_3d78_ < 24) {
-        if (arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_ == -1) {
-            arg0->unknown_3d78_ = -1;
-            arg0->unknown_3dc0_ = -1;
+    equipMenuUI->unknown_3d78_ = GetTouchedEquipmentBagCell_ov005_02155670(equipMenuUI, touchX, touchY);
+    if (equipMenuUI->unknown_3d78_ >= 8 && equipMenuUI->unknown_3d78_ < 24) {
+        if (equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_].itemId_0_ == -1) {
+            equipMenuUI->unknown_3d78_ = -1;
+            equipMenuUI->unknown_3dc0_ = -1;
             return;
         }
-        SetEquipMenuMode_ov005_0215792c(arg0, 4);
-        arg0->selectionIndex_3dbb_ = arg0->unknown_3d78_;
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
-        SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
-        arg0->unknown_3de0_ = (arg0->selectionIndex_3dbb_ - 8) + arg0->unknown_3dbd_ * 16;
-        arg0->unknown_3dc0_ = 0;
-        arg0->flags_3dcc_ |= 0x80;
+        SetEquipMenuMode_ov005_0215792c(equipMenuUI, 4);
+        equipMenuUI->selectionIndex_3dbb_ = equipMenuUI->unknown_3d78_;
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->selectionIndex_3dbb_);
+        SetMenuCursorIndex_0205bb04(equipMenuUI->unknown_19f4_, equipMenuUI->selectionIndex_3dbb_ - 8);
+        equipMenuUI->unknown_3de0_ = (equipMenuUI->selectionIndex_3dbb_ - 8) + equipMenuUI->unknown_3dbd_ * 16;
+        equipMenuUI->unknown_3dc0_ = 0;
+        equipMenuUI->flags_3dcc_ |= 0x80;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-        var0->flags_634_ &= ~1;
-        var0->flags_634_ &= ~0x80;
-        arg0->flags_3dcc_ &= ~4;
-        arg0->flags_3dcc_ &= ~8;
+        equipMenu->flags_634_ &= ~1;
+        equipMenu->flags_634_ &= ~0x80;
+        equipMenuUI->flags_3dcc_ &= ~4;
+        equipMenuUI->flags_3dcc_ &= ~8;
         return;
     }
-    arg0->unknown_3d78_ = -1;
-    arg0->unknown_3dc0_ = -1;
+    equipMenuUI->unknown_3d78_ = -1;
+    equipMenuUI->unknown_3dc0_ = -1;
 }

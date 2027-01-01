@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0223232c(void);
+extern "C" void ChooseAccessPointSearchCancelOnBPress_ov031_0223232c(void);
 extern "C" void func_ov031_02232350(void);
-extern "C" void func_ov031_02232354(void);
-extern "C" void func_ov031_02232204(void);
+extern "C" void CancelAccessPointSearchIfChosen_ov031_02232354(void);
+extern "C" void HandleAccessPointSearchResultAfterDelay_ov031_02232204(void);
 
 // USA: func_ov031_022321ec
 extern "C" ARM void func_ov031_022321ec(void) {
-    func_ov031_0223232c();
+    ChooseAccessPointSearchCancelOnBPress_ov031_0223232c();
     func_ov031_02232350();
-    func_ov031_02232354();
-    func_ov031_02232204();
+    CancelAccessPointSearchIfChosen_ov031_02232354();
+    HandleAccessPointSearchResultAfterDelay_ov031_02232204();
 }

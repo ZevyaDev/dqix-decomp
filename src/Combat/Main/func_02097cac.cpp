@@ -26,7 +26,7 @@ extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" int IsQuestersRestVIPZone_02098240(int questersRest, int zoneId);
 extern "C" int IsQuestersRestLobbyZone_02098210(int questersRest, int zoneId);
 extern "C" void UpdateQuestersRestLevel_020989cc(Struct_02097cac_2* questersRest);
-extern "C" void func_ov017_021d3e3c(unsigned char arg0);
+extern "C" void SendQuestersRestLevel_ov017_021d3e3c(unsigned char questersRestLevel);
 
 #define FLAG130(obj) (*(int*)(*(void**)((char*)(obj) + 0x130)))
 
@@ -51,7 +51,7 @@ extern "C" ARM void ApplyQuestersRestLevelToZoneEntry_02097cac(Struct_02097cac_2
             UpdateQuestersRestLevel_020989cc(questersRest);
         }
         int questersRestLevel = questersRest->unknown_1b3c_;
-        func_ov017_021d3e3c(questersRestLevel);
+        SendQuestersRestLevel_ov017_021d3e3c(questersRestLevel);
         switch (questersRestLevel) {
             case 1:
             case 2: zoneEntry->zoneId_0_ = 0xc3b5; break;

@@ -5,7 +5,7 @@ struct Struct_ov031_02238370 {
     unsigned char oamCount_c_;
 };
 
-// USA: func_ov031_0223baac
-extern "C" ARM unsigned char func_ov031_0223baac(Struct_ov031_02238370* arg0) {
-    return arg0->oamCount_c_;
+// USA: GetSpriteOAMEntryCount_ov031_0223baac
+extern "C" ARM unsigned char GetSpriteOAMEntryCount_ov031_0223baac(Struct_ov031_02238370* sprite) {
+    return sprite->oamCount_c_;
 }

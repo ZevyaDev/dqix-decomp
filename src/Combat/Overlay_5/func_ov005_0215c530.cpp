@@ -142,13 +142,13 @@ extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char*, unsigned int);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void*, unsigned int);
 extern "C" void CompactEquipmentBagCategory_0207c51c(unsigned char*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void*);
-extern "C" void func_ov023_021e1b5c(void*, int, int, int);
-extern "C" void func_ov023_021e1b0c(void*, int, int, int);
+extern "C" void SortEquipMenuItemsByName_ov023_021e1b5c(void*, int, int, int);
+extern "C" void SortEquipMenuItemsByType_ov023_021e1b0c(void*, int, int, int);
 extern "C" Struct_ov005_0215c530_5* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" void* memcpy(void*, const void*, unsigned int);
-extern "C" Struct_ov005_0215c530_7* func_ov023_021db08c(void*, int);
+extern "C" Struct_ov005_0215c530_7* FindEquipItemTableEntry_ov023_021db08c(void*, int);
 extern "C" int GetEquipRestrictions_020dd4c4(int, Struct_ov005_0215c530_6*);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c530_3*, unsigned int, unsigned char);
 extern "C" void SetMenuCursorIndex_0205bb04(void*, int);
@@ -179,13 +179,13 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
     if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 0 || equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 1)
     {
         ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
-        func_ov023_021e1b5c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        SortEquipMenuItemsByName_ov023_021e1b5c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
         isSorted = 1;
     }
     else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 3)
     {
         ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
-        func_ov023_021e1b0c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        SortEquipMenuItemsByType_ov023_021e1b0c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
         isSorted = 1;
     }
     else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 2)
@@ -244,7 +244,7 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
                     memset(&equipData, 0, 0x20);
                     Struct_ov005_0215c530_7* equipRecord;
                     item.pEquipData_0_ = &equipData;
-                    equipRecord = func_ov023_021db08c(&equipMenuUI->equipItemTable_19ec_, itemId);
+                    equipRecord = FindEquipItemTableEntry_ov023_021db08c(&equipMenuUI->equipItemTable_19ec_, itemId);
                     if (equipRecord)
                     {
                         item.itemId_18_ = equipRecord->itemId_0_;

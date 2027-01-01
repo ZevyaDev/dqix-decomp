@@ -63,7 +63,7 @@ struct Struct_ov017_021a9bf8 {
 };
 extern "C" unsigned char* GetFollowCamera_020100f8(char*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
-extern "C" void func_ov017_021a9f58(int);
+extern "C" void AbortTreasureMapRewardTask_ov017_021a9f58(int);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void ReleaseInputLock_020e11a4();
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
     Struct_ov017_021a9bf8_2 treasureMaps;
     Struct_02011818 mapRequest;
     unsigned char triggerResult[0x34];
-    if (IsLocalWirelessHostDisconnected_ov017_021959b4()) { func_ov017_021a9f58((int)task); return; }
+    if (IsLocalWirelessHostDisconnected_ov017_021959b4()) { AbortTreasureMapRewardTask_ov017_021a9f58((int)task); return; }
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     if (!currentLeader) { task->isFinished_1_ = 1; return; }
     if (task->step_8_ == 0) {

@@ -77,12 +77,12 @@ extern "C" void InitBannedWordChecker_ov009_021847ec(Struct_ov009_02189a4c_5*);
 extern "C" int RelocateBannedWordPattern_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" Struct_ov009_02186e00* FindFontGlyph_0204254c(int, int);
-extern "C" void func_ov009_0218a484(int, char*, char*);
+extern "C" void CopyUppercaseText_ov009_0218a484(int, char*, char*);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
 extern "C" Struct_ov009_02186e00* GetFontGlyph_020425b4(int, int);
 extern "C" int func_020426bc(const char*, unsigned char*, int);
-extern "C" int func_ov009_0218a4c8(int, int, int, int, int);
-extern "C" int func_ov009_0218a518(Struct_ov009_02189a4c_5*, const unsigned char*, const unsigned char*, int, int);
+extern "C" int DoesTextMatchPlainPatternWord_ov009_0218a4c8(int, int, int, int, int);
+extern "C" int DoesTextMatchMarkedPatternWord_ov009_0218a518(Struct_ov009_02189a4c_5*, const unsigned char*, const unsigned char*, int, int);
 
 static inline Struct_ov009_02189a4c_3* inline_ov009_02189a4c(const Struct_ov009_02189a4c_2* arg0) { return arg0->pPatterns_4_; }
 static inline int inline_ov009_02189a4c_2(const Struct_ov009_02189a4c_2* arg0) { return arg0->header_0_.patternCount_0_0_; }
@@ -161,7 +161,7 @@ __clear(uppercaseName, 64);
         int codeLength = glyph->codeLength_5_0_;
         char* glyphCode = glyph->pCode_0_;
         if (glyph->isLowercase_5_7_) {
-            func_ov009_0218a484((int)(&menu->bannedWordChecker_fc_), glyphCode, uppercaseCode);
+            CopyUppercaseText_ov009_0218a484((int)(&menu->bannedWordChecker_fc_), glyphCode, uppercaseCode);
             glyphCode = uppercaseCode;
         }
         memcpy(uppercaseDest, glyphCode, codeLength);
@@ -220,7 +220,7 @@ exact_done:
             int copyLength = fontGlyph->codeLength_5_0_;
             char* copySource = fontGlyph->pCode_0_;
             if (fontGlyph->isLowercase_5_7_) {
-                func_ov009_0218a484((int)(&menu->bannedWordChecker_fc_), copySource, letterBuffer);
+                CopyUppercaseText_ov009_0218a484((int)(&menu->bannedWordChecker_fc_), copySource, letterBuffer);
                 copySource = letterBuffer;
             }
             if (glyphIndex >= 120 && glyphIndex <= 169) {
@@ -349,35 +349,35 @@ int patternWordCount = pattern->wordCount_1e_;
         switch (matchType) {
         case 0:
             if (patternWordLength != wordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchPlainPatternWord_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 3:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchPlainPatternWord_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 2:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + (word->start_0_ + word->length_2_ - patternWordLength)), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchPlainPatternWord_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + (word->start_0_ + word->length_2_ - patternWordLength)), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 1:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, matchPlaceCount)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchPlainPatternWord_ov009_0218a4c8((int)(&menu->bannedWordChecker_fc_), patternWord, (int)(nameGlyphBytes + word->start_0_), patternWordLength, matchPlaceCount)) { isPatternMatched = 0; goto match_done; }
             break;
         case 4:
             if (patternWordLength != wordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchMarkedPatternWord_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 7:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchMarkedPatternWord_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 6:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + (word->start_0_ + word->length_2_ - patternWordLength), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchMarkedPatternWord_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + (word->start_0_ + word->length_2_ - patternWordLength), patternWordLength, 1)) { isPatternMatched = 0; goto match_done; }
             break;
         case 5:
             if (wordLength < patternWordLength) { isPatternMatched = 0; goto match_done; }
-            if (!func_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, matchPlaceCount)) { isPatternMatched = 0; goto match_done; }
+            if (!DoesTextMatchMarkedPatternWord_ov009_0218a518((&menu->bannedWordChecker_fc_), (unsigned char*)patternWord, nameGlyphBytes + word->start_0_, patternWordLength, matchPlaceCount)) { isPatternMatched = 0; goto match_done; }
             break;
         }
     }

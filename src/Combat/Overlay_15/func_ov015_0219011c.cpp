@@ -12,18 +12,18 @@ struct Struct_ov015_0219011c {
 	short motionEntryIndex_38_;
 };
 
-// USA: func_ov015_0219011c
-extern "C" ARM void func_ov015_0219011c(struct Struct_ov015_0219011c* arg0, int arg1) {
-	struct Struct_02029634* var0 = (struct Struct_02029634*)((char*)arg0->pScene_0_ + 0x2c4);
-	struct Struct_02029634_2* var1 = GetTextMenuEntry_0202a9ac(var0, arg0->motionEntryIndex_38_);
-	void* var2;
-	void* var3;
-	if (var1 == 0) {
+// USA: SetViewerMotionFrameRate_ov015_0219011c
+extern "C" ARM void SetViewerMotionFrameRate_ov015_0219011c(struct Struct_ov015_0219011c* model, int frameRate) {
+	struct Struct_02029634* textMenu = (struct Struct_02029634*)((char*)model->pScene_0_ + 0x2c4);
+	struct Struct_02029634_2* textMenuEntry = GetTextMenuEntry_0202a9ac(textMenu, model->motionEntryIndex_38_);
+	void* animationName;
+	void* animationRecord;
+	if (textMenuEntry == 0) {
 		return;
 	}
-	var2 = GetTextMenuEntryText_02029560(var1);
-	var3 = GetViewerAnimationRecord_ov015_0218f39c(arg0, var2);
-	if (var3 != 0) {
-		*(int*)((char*)var3 + 0x18) = arg1;
+	animationName = GetTextMenuEntryText_02029560(textMenuEntry);
+	animationRecord = GetViewerAnimationRecord_ov015_0218f39c(model, animationName);
+	if (animationRecord != 0) {
+		*(int*)((char*)animationRecord + 0x18) = frameRate;
 	}
 }

@@ -48,7 +48,7 @@ extern "C" Struct_ov000_0217964c_2* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" int IsJinglePlaying_0209ca2c(void*);
-extern "C" void func_ov023_021f00f4(int*, int, int, int);
+extern "C" void SetVector3fixComponents_ov023_021f00f4(int*, int, int, int);
 extern "C" Vector3fix GetCombatantLineupPosition_02049b54(Combatant_02049b54_2*);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char*);
 extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
@@ -119,7 +119,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
         int radiusSum = 0;
         int tallestHeight = 0;
         Vector3fix bossCenter;
-        func_ov023_021f00f4(&bossCenter.x, 0, 0, 0);
+        SetVector3fixComponents_ov023_021f00f4(&bossCenter.x, 0, 0, 0);
         for (int i = 0; i < battleScene->bossCount_6e2e_; ++i) {
             Struct_ov000_0217964c_2* boss = GetEnemyByIndex_0200fea4(gameState, battleScene->bossObjectIndices_6e30_[i]);
             boss->position_ = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)boss);
@@ -140,10 +140,10 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
         SetBattlingPartyMembersVisible_ov000_02163b90(battleScene, 0);
         int halfHeight = fix32_Divide(tallestHeight, 0x2000);
         Vector3fix cameraTarget;
-        func_ov023_021f00f4(&cameraTarget.x, bossCenter.x, bossCenter.y + halfHeight, bossCenter.z);
+        SetVector3fixComponents_ov023_021f00f4(&cameraTarget.x, bossCenter.x, bossCenter.y + halfHeight, bossCenter.z);
         int cameraDistance = FIX32_MULTIPLY(radiusSum, distanceScale);
         Vector3fix cameraEye;
-        func_ov023_021f00f4(&cameraEye.x, cameraTarget.x, cameraTarget.y, cameraTarget.z + cameraDistance);
+        SetVector3fixComponents_ov023_021f00f4(&cameraEye.x, cameraTarget.x, cameraTarget.y, cameraTarget.z + cameraDistance);
         battleScene->battleCamera_c18_.target_10_ = cameraTarget;
         battleScene->battleCamera_c18_.eye_4_ = cameraEye;
         ComputeCameraOrbit_0202ea4c(&battleScene->battleCamera_c18_);

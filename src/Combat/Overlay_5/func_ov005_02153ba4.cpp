@@ -174,164 +174,164 @@ extern "C" short GetEquippedItem_02052df8(Struct_02052df8* gameObject, int slot)
 extern "C" int GetEquipmentBagItemCount_0207c7a0(void* bag, int itemId, int category);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 
-// USA: func_ov005_02153ba4
-extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
-    arg0->unknown_e7c_ = 0;
-    arg0->unknown_e7d_ = 0;
-    SaveMainBGControl_02074af4(arg0->unknown_e6c_);
-    arg0->unknown_e80_ = (REG_DISPCNT & 0x1f00) >> 8;
-    arg0->unknown_3dc2_ = GetZoneClearColor_0201e830((ZoneFeatures_0201e830*)(GetZone3D_02012fe4() + REGION(0x8c,0x6c)));
-    arg0->unknown_0_.ResetAllocatorPointer();
-    arg0->unknown_14_.ResetAllocatorPointer();
-    for (int var0 = 0; var0 < 8; var0++)
-        arg0->unknown_28_[var0].ResetAllocatorPointer();
-    for (int var1 = 0; var1 < 16; var1++)
-        arg0->unknown_c8_[var1].ResetAllocatorPointer();
-    arg0->unknown_208_.ResetAllocatorPointer();
-    arg0->unknown_21c_.ResetAllocatorPointer();
-    arg0->unknown_230_.ResetAllocatorPointer();
-    arg0->unknown_244_.ResetAllocatorPointer();
-    arg0->unknown_258_.ResetAllocatorPointer();
-    arg0->unknown_26c_.ResetAllocatorPointer();
-    arg0->unknown_280_.ResetAllocatorPointer();
-    arg0->unknown_df4_ = NULL;
-    ((StringList*)((StringTable_0201099c_14*)arg0->unknown_df8_))->Reset();
-    arg0->unknown_e10_ = NULL;
-    ResetLayout_ov023_021e20c0(arg0->unknown_e18_);
-    arg0->unknown_e64_ = NULL;
-    arg0->unknown_e68_ = 0;
-    ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_e84_[0]))->Reset();
-    ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_e84_[1]))->Reset();
-    ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_e84_[2]))->Reset();
-    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)arg0->unknown_ee4_);
-    for (int var2 = 0; var2 < 3; var2++)
-        InitTextWindow_0204c684(arg0->unknown_fa0_[var2]);
-    arg0->unknown_1240_ = NULL;
-    InitItemInfoPanel_ov023_021dc134(arg0->unknown_1244_, -1, 0);
-    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)arg0->unknown_19e0_);
-    ClearEquipItemTable_ov023_021dad78(arg0->unknown_19ec_);
-    InitSelectionFrame_ov005_021536e0(arg0->unknown_1a34_);
-    for (int var3 = 0; var3 < 36; var3++)
-        ((SPRSprite*)(&arg0->unknown_1a70_[var3]))->Reset();
-    for (int var4 = 0; var4 < 24; var4++)
-        ((SPRSprite*)(&arg0->unknown_3030_[var4]))->Reset();
-    ((SPRSprite*)(&arg0->unknown_3cf0_))->Reset();
-    arg0->unknown_3d78_ = -1;
-    arg0->unknown_3d7c_ = 0;
-    arg0->unknown_3d80_ = 0;
-    arg0->unknown_3d84_ = 0;
-    arg0->unknown_3d88_ = NULL;
-    arg0->unknown_3d8c_ = NULL;
-    arg0->unknown_3d90_ = NULL;
-    arg0->unknown_3d94_ = NULL;
-    for (int var5 = 0; var5 < 24; var5++) {
-        arg0->itemSlots_2d90_[var5].itemId_0_ = -1;
-        arg0->itemSlots_2d90_[var5].unknown_2_ = 0;
-        arg0->itemSlots_2d90_[var5].unknown_3_ = 0;
-        arg0->itemSlots_2d90_[var5].unknown_4_ = NULL;
-        arg0->itemSlots_2d90_[var5].pItemSprite_8_ = NULL;
-        arg0->itemSlots_2d90_[var5].x_c_ = 0;
-        arg0->itemSlots_2d90_[var5].y_10_ = 0;
-        arg0->itemSlots_2d90_[var5].sprDataOffset_14_ = -1;
-        arg0->itemSlots_2d90_[var5].unknown_18_ = -1;
+// USA: InitEquipMenuUI_ov005_02153ba4
+extern "C" ARM void InitEquipMenuUI_ov005_02153ba4(Struct_ov005_02153954* equipMenuUI) {
+    equipMenuUI->unknown_e7c_ = 0;
+    equipMenuUI->unknown_e7d_ = 0;
+    SaveMainBGControl_02074af4(equipMenuUI->unknown_e6c_);
+    equipMenuUI->unknown_e80_ = (REG_DISPCNT & 0x1f00) >> 8;
+    equipMenuUI->unknown_3dc2_ = GetZoneClearColor_0201e830((ZoneFeatures_0201e830*)(GetZone3D_02012fe4() + REGION(0x8c,0x6c)));
+    equipMenuUI->unknown_0_.ResetAllocatorPointer();
+    equipMenuUI->unknown_14_.ResetAllocatorPointer();
+    for (int i = 0; i < 8; i++)
+        equipMenuUI->unknown_28_[i].ResetAllocatorPointer();
+    for (int i = 0; i < 16; i++)
+        equipMenuUI->unknown_c8_[i].ResetAllocatorPointer();
+    equipMenuUI->unknown_208_.ResetAllocatorPointer();
+    equipMenuUI->unknown_21c_.ResetAllocatorPointer();
+    equipMenuUI->unknown_230_.ResetAllocatorPointer();
+    equipMenuUI->unknown_244_.ResetAllocatorPointer();
+    equipMenuUI->unknown_258_.ResetAllocatorPointer();
+    equipMenuUI->unknown_26c_.ResetAllocatorPointer();
+    equipMenuUI->unknown_280_.ResetAllocatorPointer();
+    equipMenuUI->unknown_df4_ = NULL;
+    ((StringList*)((StringTable_0201099c_14*)equipMenuUI->unknown_df8_))->Reset();
+    equipMenuUI->unknown_e10_ = NULL;
+    ResetLayout_ov023_021e20c0(equipMenuUI->unknown_e18_);
+    equipMenuUI->unknown_e64_ = NULL;
+    equipMenuUI->unknown_e68_ = 0;
+    ((BGLayer*)((BGLayer_02020cb8*)equipMenuUI->unknown_e84_[0]))->Reset();
+    ((BGLayer*)((BGLayer_02020cb8*)equipMenuUI->unknown_e84_[1]))->Reset();
+    ((BGLayer*)((BGLayer_02020cb8*)equipMenuUI->unknown_e84_[2]))->Reset();
+    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)equipMenuUI->unknown_ee4_);
+    for (int i = 0; i < 3; i++)
+        InitTextWindow_0204c684(equipMenuUI->unknown_fa0_[i]);
+    equipMenuUI->unknown_1240_ = NULL;
+    InitItemInfoPanel_ov023_021dc134(equipMenuUI->unknown_1244_, -1, 0);
+    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)equipMenuUI->unknown_19e0_);
+    ClearEquipItemTable_ov023_021dad78(equipMenuUI->unknown_19ec_);
+    InitSelectionFrame_ov005_021536e0(equipMenuUI->unknown_1a34_);
+    for (int i = 0; i < 36; i++)
+        ((SPRSprite*)(&equipMenuUI->unknown_1a70_[i]))->Reset();
+    for (int i = 0; i < 24; i++)
+        ((SPRSprite*)(&equipMenuUI->unknown_3030_[i]))->Reset();
+    ((SPRSprite*)(&equipMenuUI->unknown_3cf0_))->Reset();
+    equipMenuUI->unknown_3d78_ = -1;
+    equipMenuUI->unknown_3d7c_ = 0;
+    equipMenuUI->unknown_3d80_ = 0;
+    equipMenuUI->unknown_3d84_ = 0;
+    equipMenuUI->unknown_3d88_ = NULL;
+    equipMenuUI->unknown_3d8c_ = NULL;
+    equipMenuUI->unknown_3d90_ = NULL;
+    equipMenuUI->unknown_3d94_ = NULL;
+    for (int i = 0; i < 24; i++) {
+        equipMenuUI->itemSlots_2d90_[i].itemId_0_ = -1;
+        equipMenuUI->itemSlots_2d90_[i].unknown_2_ = 0;
+        equipMenuUI->itemSlots_2d90_[i].unknown_3_ = 0;
+        equipMenuUI->itemSlots_2d90_[i].unknown_4_ = NULL;
+        equipMenuUI->itemSlots_2d90_[i].pItemSprite_8_ = NULL;
+        equipMenuUI->itemSlots_2d90_[i].x_c_ = 0;
+        equipMenuUI->itemSlots_2d90_[i].y_10_ = 0;
+        equipMenuUI->itemSlots_2d90_[i].sprDataOffset_14_ = -1;
+        equipMenuUI->itemSlots_2d90_[i].unknown_18_ = -1;
     }
-    GameState* var6 = GameState::GetInstance();
-    char* var7 = (char*)GetParty_02010828(var6);
-    for (int var8 = 0; var8 < 8; var8++)
-        arg0->unknown_3d98_[var8] = GetEquipmentBagCapacity_0207c620((unsigned char*)(var7 + 0x1d4), GetEquipMenuItemCategory_ov005_0215a948(arg0, var8));
-    arg0->unknown_3da8_ = 0;
-    arg0->unknown_3da9_ = 0;
-    arg0->unknown_3daa_ = 0;
-    arg0->unknown_3dab_ = 0;
-    arg0->unknown_3dac_ = 0;
-    arg0->unknown_3dae_ = 0;
-    arg0->unknown_3db0_ = 0;
-    arg0->unknown_3db2_ = 0;
-    arg0->unknown_3db4_ = 0;
-    arg0->unknown_3db7_ = 0;
-    arg0->unknown_3db8_ = 2;
-    arg0->unknown_3db9_ = 2;
-    arg0->unknown_3dba_ = 0;
-    arg0->selectionIndex_3dbb_ = 0;
-    arg0->unknown_3dbc_ = 0;
-    arg0->unknown_3dbe_ = 0;
-    arg0->unknown_3dbd_ = 0;
-    arg0->unknown_3dbf_ = 0;
-    arg0->unknown_3dc4_ = 0;
-    arg0->unknown_3dc8_ = 0;
-    memset(&arg0->flags_3dcc_, 0, sizeof(arg0->flags_3dcc_));
-    arg0->unknown_3dc0_ = -1;
-    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)arg0->unknown_19f4_);
-    arg0->unknown_19f4_[0x3d] = 0;
-    arg0->unknown_3dd0_ = 0;
-    arg0->unknown_3dd1_ = 0;
-    arg0->unknown_3dd2_ = 0;
-    arg0->unknown_3dd3_ = 0;
-    for (int var9 = 0; var9 < 8; var9++)
-        arg0->unknown_3dd4_[var9] = 0;
-    arg0->itemCommandStep_3ddc_ = 0;
-    arg0->cursorChange_3ddd_ = 0;
-    arg0->cursorIndex_3dde_ = 0;
-    arg0->itemCommandState_3ddf_ = 0;
-    for (int var10 = 0; var10 < 8; var10++) {
+    GameState* gameState = GameState::GetInstance();
+    char* party = (char*)GetParty_02010828(gameState);
+    for (int i = 0; i < 8; i++)
+        equipMenuUI->unknown_3d98_[i] = GetEquipmentBagCapacity_0207c620((unsigned char*)(party + 0x1d4), GetEquipMenuItemCategory_ov005_0215a948(equipMenuUI, i));
+    equipMenuUI->unknown_3da8_ = 0;
+    equipMenuUI->unknown_3da9_ = 0;
+    equipMenuUI->unknown_3daa_ = 0;
+    equipMenuUI->unknown_3dab_ = 0;
+    equipMenuUI->unknown_3dac_ = 0;
+    equipMenuUI->unknown_3dae_ = 0;
+    equipMenuUI->unknown_3db0_ = 0;
+    equipMenuUI->unknown_3db2_ = 0;
+    equipMenuUI->unknown_3db4_ = 0;
+    equipMenuUI->unknown_3db7_ = 0;
+    equipMenuUI->unknown_3db8_ = 2;
+    equipMenuUI->unknown_3db9_ = 2;
+    equipMenuUI->unknown_3dba_ = 0;
+    equipMenuUI->selectionIndex_3dbb_ = 0;
+    equipMenuUI->unknown_3dbc_ = 0;
+    equipMenuUI->unknown_3dbe_ = 0;
+    equipMenuUI->unknown_3dbd_ = 0;
+    equipMenuUI->unknown_3dbf_ = 0;
+    equipMenuUI->unknown_3dc4_ = 0;
+    equipMenuUI->unknown_3dc8_ = 0;
+    memset(&equipMenuUI->flags_3dcc_, 0, sizeof(equipMenuUI->flags_3dcc_));
+    equipMenuUI->unknown_3dc0_ = -1;
+    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)equipMenuUI->unknown_19f4_);
+    equipMenuUI->unknown_19f4_[0x3d] = 0;
+    equipMenuUI->unknown_3dd0_ = 0;
+    equipMenuUI->unknown_3dd1_ = 0;
+    equipMenuUI->unknown_3dd2_ = 0;
+    equipMenuUI->unknown_3dd3_ = 0;
+    for (int i = 0; i < 8; i++)
+        equipMenuUI->unknown_3dd4_[i] = 0;
+    equipMenuUI->itemCommandStep_3ddc_ = 0;
+    equipMenuUI->cursorChange_3ddd_ = 0;
+    equipMenuUI->cursorIndex_3dde_ = 0;
+    equipMenuUI->itemCommandState_3ddf_ = 0;
+    for (int i = 0; i < 8; i++) {
 #if defined(jpn)
-        memset(arg0->equippedNameGlyphCodes_3e84_[var10], 0, sizeof(arg0->equippedNameGlyphCodes_3e84_[var10]));
+        memset(equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0, sizeof(equipMenuUI->equippedNameGlyphCodes_3e84_[i]));
 #else
-        for (int var11 = 0; var11 < 0x40; var11++)
-            arg0->equippedNameGlyphCodes_3e84_[var10][var11] = 0xffff;
-        arg0->hasLineBreak_4284_[var10] = 0;
+        for (int j = 0; j < 0x40; j++)
+            equipMenuUI->equippedNameGlyphCodes_3e84_[i][j] = 0xffff;
+        equipMenuUI->hasLineBreak_4284_[i] = 0;
 #endif
     }
-    arg0->unknown_3de2_ = 0;
-    arg0->unknown_3de4_ = 0;
-    arg0->unknown_3de8_ = 0;
-    arg0->unknown_3dec_ = 0;
-    arg0->unknown_3df0_ = 3;
-    arg0->unknown_3df1_ = 30;
-    arg0->unknown_3df2_ = 30;
-    arg0->unknown_3df3_ = 0;
-    Struct_ov005_02153ba4_2* var12 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    int* var13 = var12->unknown_4ec_;
-    int var14 = var12->unknown_4e8_;
-    for (int var15 = 0; var15 < 8; var15++) {
-        unsigned char var16 = GetEquipMenuItemCategory_ov005_0215a948(arg0, var15);
-        int var17 = GetEquipMenuSlot_ov005_0215a918(arg0, var15);
-        int var18 = CountUsedEquipmentBagSlots_0207c638(var7 + 0x1d4, var16);
-        short var19[4];
-        __clear(var19, sizeof(var19));
-        for (int var20 = 0; var20 < var14; var20++) {
-            void* var21 = GetPartyMemberBaseByIndex_0200ff1c(var6, var13[var20]);
-            if (var21 == NULL)
+    equipMenuUI->unknown_3de2_ = 0;
+    equipMenuUI->unknown_3de4_ = 0;
+    equipMenuUI->unknown_3de8_ = 0;
+    equipMenuUI->unknown_3dec_ = 0;
+    equipMenuUI->unknown_3df0_ = 3;
+    equipMenuUI->unknown_3df1_ = 30;
+    equipMenuUI->unknown_3df2_ = 30;
+    equipMenuUI->unknown_3df3_ = 0;
+    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    int* selectableMembers = equipMenu->unknown_4ec_;
+    int selectableCount = equipMenu->unknown_4e8_;
+    for (int i = 0; i < 8; i++) {
+        unsigned char category = GetEquipMenuItemCategory_ov005_0215a948(equipMenuUI, i);
+        int slot = GetEquipMenuSlot_ov005_0215a918(equipMenuUI, i);
+        int itemCount = CountUsedEquipmentBagSlots_0207c638(party + 0x1d4, category);
+        short equippedItemIds[4];
+        __clear(equippedItemIds, sizeof(equippedItemIds));
+        for (int j = 0; j < selectableCount; j++) {
+            void* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, selectableMembers[j]);
+            if (partyMember == NULL)
                 continue;
-            var19[var20] = GetEquippedItem_02052df8((Struct_02052df8*)var21, var17);
-            if (var19[var20] <= 0)
+            equippedItemIds[j] = GetEquippedItem_02052df8((Struct_02052df8*)partyMember, slot);
+            if (equippedItemIds[j] <= 0)
                 continue;
-            int var22;
-            for (var22 = 0; var22 < var20; var22++)
+            int k;
+            for (k = 0; k < j; k++)
                 ;
-            if (!GetEquipmentBagItemCount_0207c7a0(var7 + 0x1d4, var19[var20], 9))
-                var18++;
+            if (!GetEquipmentBagItemCount_0207c7a0(party + 0x1d4, equippedItemIds[j], 9))
+                itemCount++;
         }
-        if (var18 > 0)
-            arg0->unknown_3df4_[var15] = (var18 - 1) / 16 + 1;
+        if (itemCount > 0)
+            equipMenuUI->unknown_3df4_[i] = (itemCount - 1) / 16 + 1;
         else
-            arg0->unknown_3df4_[var15] = 1;
-        short* var23 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)(var7 + 0x1d4), var16);
-        short var24 = GetEquipmentBagCapacity_0207c620((unsigned char*)(var7 + 0x1d4), var16);
-        int var25 = 0;
-        for (int var26 = 0; var26 < var24; var26++) {
-            if (var23[var26] > 0 && var25 < var26)
-                var25 = var26;
+            equipMenuUI->unknown_3df4_[i] = 1;
+        short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)(party + 0x1d4), category);
+        short bagCapacity = GetEquipmentBagCapacity_0207c620((unsigned char*)(party + 0x1d4), category);
+        int lastUsedSlot = 0;
+        for (int j = 0; j < bagCapacity; j++) {
+            if (bagItemIds[j] > 0 && lastUsedSlot < j)
+                lastUsedSlot = j;
         }
-        unsigned char var27 = var25 / 16 + 1;
-        if (var27 > arg0->unknown_3df4_[var15])
-            arg0->unknown_3df4_[var15] = var27;
-        arg0->unknown_3dfc_[var15] = 0;
+        unsigned char pageCount = lastUsedSlot / 16 + 1;
+        if (pageCount > equipMenuUI->unknown_3df4_[i])
+            equipMenuUI->unknown_3df4_[i] = pageCount;
+        equipMenuUI->unknown_3dfc_[i] = 0;
     }
-    arg0->unknown_3e04_ = 0;
-    arg0->unknown_3e05_ = 0;
-    arg0->unknown_3e07_ = -2;
-    arg0->unknown_3e06_ = 0;
-    arg0->unknown_3e08_ = -1;
-    arg0->unknown_3e0a_ = -1;
+    equipMenuUI->unknown_3e04_ = 0;
+    equipMenuUI->unknown_3e05_ = 0;
+    equipMenuUI->unknown_3e07_ = -2;
+    equipMenuUI->unknown_3e06_ = 0;
+    equipMenuUI->unknown_3e08_ = -1;
+    equipMenuUI->unknown_3e0a_ = -1;
 }

@@ -2,7 +2,7 @@
 
 extern "C" void ResetStaffRollLineList_ov028_021d98b8(void* lineList);
 
-// USA: func_ov028_021d98d4
-extern "C" ARM void func_ov028_021d98d4(void* arg0) {
-    ResetStaffRollLineList_ov028_021d98b8(arg0);
+// USA: ResetStaffRollPlayerLineList_ov028_021d98d4
+extern "C" ARM void ResetStaffRollPlayerLineList_ov028_021d98d4(void* staffRollPlayer) {
+    ResetStaffRollLineList_ov028_021d98b8(staffRollPlayer);
 }

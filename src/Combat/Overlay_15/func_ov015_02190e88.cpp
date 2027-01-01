@@ -68,8 +68,8 @@ struct Struct_ov015_02190acc
 
 extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190acc* scene);
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
-extern "C" void func_ov015_02191af0(Struct_ov015_02190acc* arg0, int arg1);
-extern "C" void func_ov015_02191ba0(Struct_ov015_02190acc* arg0, int arg1);
+extern "C" void RemoveViewerModel_ov015_02191af0(Struct_ov015_02190acc* scene, int modelIndex);
+extern "C" void OpenViewerModelMenu_ov015_02191ba0(Struct_ov015_02190acc* scene, int modelIndex);
 extern "C" void LoadViewerPreset_ov015_02191c70(Struct_ov015_02190acc* scene, int presetIndex);
 extern "C" Struct_ov015_0218b828_3* FindViewerMenuEntry_ov015_02193160(Struct_ov015_02190acc* scene, int menuPage, int* entryIndex);
 extern "C" void PushViewerMenuPage_ov015_021931b4(Struct_ov015_02190d7c* scene, int menuPage);
@@ -83,7 +83,7 @@ extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218c03c_2* m
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" Struct_ov015_0218c03c_2* AddViewerModel_ov015_021919e4(Struct_ov015_02190acc* scene, Struct_ov015_0218b828_3* menuEntry);
 extern "C" void ResetCharaViewerCamera_ov015_02192544(Struct_ov015_02190acc* arg0);
-extern "C" void func_ov015_02190090(Struct_ov015_0218c03c_2* arg0);
+extern "C" void ToggleViewerBattleMotionSet_ov015_02190090(Struct_ov015_0218c03c_2* model);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -99,10 +99,10 @@ extern "C" ARM void UpdateViewerMenuPage_ov015_02190e88(Struct_ov015_02190acc* s
         switch (scene->unknown_1a4_)
         {
         case 2:
-            func_ov015_02191af0(scene, entryIndex);
+            RemoveViewerModel_ov015_02191af0(scene, entryIndex);
             return;
         case 3:
-            func_ov015_02191ba0(scene, entryIndex);
+            OpenViewerModelMenu_ov015_02191ba0(scene, entryIndex);
             return;
         case 40:
             LoadViewerPreset_ov015_02191c70(scene, entryIndex);
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateViewerMenuPage_ov015_02190e88(Struct_ov015_02190acc* s
         }
         else if (g_keyManager.TestKeysPressed(0x100) && (scene->unknown_1a4_ == 0x22 || IsViewerCharacterSubPage_ov015_02190c2c(scene)))
         {
-            func_ov015_02190090(scene->unknown_30_);
+            ToggleViewerBattleMotionSet_ov015_02190090(scene->unknown_30_);
             scene->isRedrawNeeded_350_ = 1;
         }
     }

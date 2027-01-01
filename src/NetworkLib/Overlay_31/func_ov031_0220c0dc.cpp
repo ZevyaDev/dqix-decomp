@@ -3,11 +3,11 @@
 #include <std_library_functions.h>
 
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
-extern "C" unsigned long long func_ov031_0220c090(unsigned short* arg0);
-extern "C" unsigned long long func_ov031_0220c09c(volatile unsigned short* arg0);
-extern "C" unsigned long long func_ov031_0220c0ac(unsigned short* p);
-extern "C" unsigned long long func_ov031_0220c0c0(unsigned short* p);
-extern "C" void func_ov031_0220bee4(unsigned short* arg0, unsigned short* arg1, int arg2, int arg3);
+extern "C" unsigned long long GetBigNumberTopWordAs48Bits_ov031_0220c090(unsigned short* top);
+extern "C" unsigned long long GetBigNumberTopTwoWordsAs48Bits_ov031_0220c09c(volatile unsigned short* top);
+extern "C" unsigned long long GetBigNumberTopThreeWordsAs48Bits_ov031_0220c0ac(unsigned short* p);
+extern "C" unsigned long long GetBigNumberTopFourWordsAs64Bits_ov031_0220c0c0(unsigned short* p);
+extern "C" void MultiplyBigNumberByWord_ov031_0220bee4(unsigned short* product, unsigned short* multiplicand, int multiplier, int wordCount);
 extern "C" int CompareBigNumbers_ov031_0220bdcc(unsigned short* firstWords, unsigned short* secondWords, int wordCount);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short* difference, unsigned short* minuend, unsigned short* subtrahend, int wordCount);
 
@@ -34,17 +34,17 @@ extern "C" ARM void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, uns
             VectorizedInvertedMemcpy(dividend, remainderWords, wordCount * 2);
         } else {
             VectorizedInvertedMemcpy(dividend, quotientWords + wordOffset, dividendWordCount * 2);
-            if (divisorWordCount > 2) divisorHead = func_ov031_0220c0ac(divisor + divisorWordCount - 1);
-            else if (divisorWordCount > 1) divisorHead = func_ov031_0220c09c(divisor + divisorWordCount - 1);
-            else divisorHead = func_ov031_0220c090(divisor + divisorWordCount - 1);
+            if (divisorWordCount > 2) divisorHead = GetBigNumberTopThreeWordsAs48Bits_ov031_0220c0ac(divisor + divisorWordCount - 1);
+            else if (divisorWordCount > 1) divisorHead = GetBigNumberTopTwoWordsAs48Bits_ov031_0220c09c(divisor + divisorWordCount - 1);
+            else divisorHead = GetBigNumberTopWordAs48Bits_ov031_0220c090(divisor + divisorWordCount - 1);
             if (wordOffset < wordCount) {
                 shiftSize = (wordCount * 2 - 1) * 2;
                 do {
                     memmove(quotientWords + 1, quotientWords, shiftSize);
-                    quotientWord = func_ov031_0220c0c0(remainderWords + divisorWordCount) / divisorHead;
+                    quotientWord = GetBigNumberTopFourWordsAs64Bits_ov031_0220c0c0(remainderWords + divisorWordCount) / divisorHead;
                     if (quotientWord > 0xffff) quotientWord = 0xffff;
                     while (1) {
-                        func_ov031_0220bee4(workWords, divisor, (unsigned short)quotientWord, wordCount);
+                        MultiplyBigNumberByWord_ov031_0220bee4(workWords, divisor, (unsigned short)quotientWord, wordCount);
                         if (CompareBigNumbers_ov031_0220bdcc(remainderWords, workWords, wordCount) >= 0) break;
                         quotientWord--;
                     }

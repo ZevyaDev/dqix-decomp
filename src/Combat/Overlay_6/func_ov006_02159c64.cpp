@@ -40,7 +40,7 @@ extern "C" void ResetRecipeListPages_ov006_02158cac(void*);
 struct SoundEffectManager_02108760;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760 __attribute__((aligned(4)));
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov006_02158cfc(Struct_ov006_02158cfc_2*, Struct_ov006_02158cfc*);
+extern "C" void SetKrakPotPageFirstRecipeForRecipe_ov006_02158cfc(Struct_ov006_02158cfc_2*, Struct_ov006_02158cfc*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(Struct_ov006_02158cfc_2*);
 extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(Struct_ov006_02158cfc_2*);
@@ -68,7 +68,7 @@ extern "C" ARM void ToggleKrakPotSortOrder_ov006_02159c64(Struct_ov006_02158cfc_
     }
     short rowIndex = recipeIndex % 16;
     menu->page_388_ = recipeIndex / 16;
-    func_ov006_02158cfc(menu, recipe);
+    SetKrakPotPageFirstRecipeForRecipe_ov006_02158cfc(menu, recipe);
     menu->recipeTextId_36a_ = rowIndex + 0x29;
     ClearMenuLayoutWindowHighlights_020804fc(menu->unknown_14_, 9);
     DrawRecipeListPage_ov006_0215f7e8(menu);

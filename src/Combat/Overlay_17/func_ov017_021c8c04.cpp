@@ -12,17 +12,17 @@ struct Struct_ov017_021c8c04 {
 	unsigned char unknown_1_[3];
 	int zoneId_4_;
 	unsigned short fieldMonsterId_8_;
-	unsigned char unknown_a_;
+	unsigned char isFieldMonsterKept_a_;
 	unsigned char unknown_b_[9];
 };
 
-// USA: func_ov017_021c8c04
-extern "C" ARM void func_ov017_021c8c04(int arg0, int arg1, int arg2) {
-	Struct_ov017_021c8c04 var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 0x53;
-	var0.fieldMonsterId_8_ = arg0;
-	var0.unknown_a_ = arg1;
-	var0.zoneId_4_ = arg2;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendBattleReturn_ov017_021c8c04
+extern "C" ARM void SendBattleReturn_ov017_021c8c04(int fieldMonsterId, int isFieldMonsterKept, int zoneId) {
+	Struct_ov017_021c8c04 packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x53;
+	packet.fieldMonsterId_8_ = fieldMonsterId;
+	packet.isFieldMonsterKept_a_ = isFieldMonsterKept;
+	packet.zoneId_4_ = zoneId;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

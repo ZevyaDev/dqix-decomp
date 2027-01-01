@@ -24,13 +24,13 @@ struct Struct_ov017_021d1cb8 {
     char unknown_1_[19];
 };
 
-// USA: func_ov017_021d1cb8
-extern "C" ARM void func_ov017_021d1cb8(void) {
+// USA: SendStarflightBoarding_ov017_021d1cb8
+extern "C" ARM void SendStarflightBoarding_ov017_021d1cb8(void) {
     if (!IsLocalWirelessOn_0202b7d8(func_0202ae18())) return;
     if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18()) != 0) return;
-    void* var0 = func_0202ae24();
+    void* packetQueue = func_0202ae24();
 
-    struct Struct_ov017_021d1cb8 var1;
-    var1.kind_0_ = 0xb4;
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    struct Struct_ov017_021d1cb8 packet;
+    packet.kind_0_ = 0xb4;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

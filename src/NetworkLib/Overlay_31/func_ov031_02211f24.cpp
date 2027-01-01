@@ -22,10 +22,10 @@ enum Enum_ov031_02211f24 { Enum_ov031_02211f24_2 = 2 };
 extern "C" void AdvanceNetworkConnection_ov031_02211e08();
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int GetWifiConnectionStatus_ov031_02212fb8();
-extern "C" int func_ov031_02207cd0();
+extern "C" int GetSSLCalculationPriority_ov031_02207cd0();
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void func_ov031_02211bd4(Struct_ov031_02211f24*, unsigned short, int, int);
-extern "C" int func_ov031_022162f0(void*, void*);
+extern "C" int InitializeAccessPointSettingsScan_ov031_022162f0(void*, void*);
 
 // USA: UpdateNetworkConnectionState_ov031_02211f24
 extern "C" ARM int UpdateNetworkConnectionState_ov031_02211f24()
@@ -71,11 +71,11 @@ extern "C" ARM int UpdateNetworkConnectionState_ov031_02211f24()
         if (!failedConnection->isFinalAttempt_c_)
         {
             dmaChannel = failedConnection->dmaChannel_8_;
-            calculationPriority = func_ov031_02207cd0();
+            calculationPriority = GetSSLCalculationPriority_ov031_02207cd0();
             gNetworkConnectionState_ov031_0224e5b4.firstErrorCode_0_ = connectResult;
             CloseNetworkConnection_ov031_022120f8();
             func_ov031_02211bd4(failedConnection, dmaChannel, 1, (unsigned short)calculationPriority);
-            func_ov031_022162f0(&gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->scannedSettings_14_, (void*)1);
+            InitializeAccessPointSettingsScan_ov031_022162f0(&gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->scannedSettings_14_, (void*)1);
             Enum_ov031_02211f24 connectingState = Enum_ov031_02211f24_2;
             gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->settingsScanState_10_ = 1;
             gNetworkConnectionState_ov031_0224e5b4.pConnection_4_->stepResult_0_ = 0;

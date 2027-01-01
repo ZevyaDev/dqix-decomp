@@ -3,7 +3,7 @@
 
 struct Struct_ov031_022054fc {
 	unsigned short stackSize_0_;
-	unsigned char unknown_2_;
+	unsigned char contextPriority_2_;
 	unsigned char queueCapacity_3_;
 };
 
@@ -22,12 +22,12 @@ void PopulateContext(ProcessorContext*, unsigned int, unsigned int, unsigned int
 void MarkContextReadyAndSwitch(ProcessorContext* context);
 extern "C" void func_ov031_022052b4(void);
 
-// USA: func_ov031_02205648
-extern "C" ARM int func_ov031_02205648(int arg0, void* arg1, Struct_ov031_022054fc* arg2) {
-	int var0 = CalculateWorkerMemorySize_ov031_022054fc(arg2);
-	InitValueQueue_020c7de4((ValueQueue_ov031_0224e204*)arg1, arg0, arg2->queueCapacity_3_);
-	ZeroInitializeMutex((Mutex*)((char*)arg1 + 0xe0));
-	PopulateContext((ProcessorContext*)((char*)arg1 + 0x20), (unsigned int)func_ov031_022052b4, (unsigned int)arg1, arg0 + var0, arg2->stackSize_0_, arg2->unknown_2_);
-	MarkContextReadyAndSwitch((ProcessorContext*)((char*)arg1 + 0x20));
-	return arg0 + var0;
+// USA: StartSocketWorker_ov031_02205648
+extern "C" ARM int StartSocketWorker_ov031_02205648(int queueEntries, void* worker, Struct_ov031_022054fc* workerSettings) {
+	int workerMemorySize = CalculateWorkerMemorySize_ov031_022054fc(workerSettings);
+	InitValueQueue_020c7de4((ValueQueue_ov031_0224e204*)worker, queueEntries, workerSettings->queueCapacity_3_);
+	ZeroInitializeMutex((Mutex*)((char*)worker + 0xe0));
+	PopulateContext((ProcessorContext*)((char*)worker + 0x20), (unsigned int)func_ov031_022052b4, (unsigned int)worker, queueEntries + workerMemorySize, workerSettings->stackSize_0_, workerSettings->contextPriority_2_);
+	MarkContextReadyAndSwitch((ProcessorContext*)((char*)worker + 0x20));
+	return queueEntries + workerMemorySize;
 }

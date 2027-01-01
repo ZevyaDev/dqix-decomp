@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
-extern "C" int func_ov031_02207970(void* arg0, void* arg1);
+extern "C" int SendSocketSSLConnectionCommand_ov031_02207970(void* socket, void* sslConnection);
 
 struct Struct_ov031_022078f0 {
 	char unknown_0_[0x70];
@@ -36,5 +36,5 @@ checkOk:
 	if (*(volatile short*)&socket->stateFlags_70_ & 2) {
 		return ~0x1b;
 	}
-	return func_ov031_02207970(socket, sslConnection);
+	return SendSocketSSLConnectionCommand_ov031_02207970(socket, sslConnection);
 }

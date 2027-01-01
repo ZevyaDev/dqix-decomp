@@ -91,7 +91,7 @@ extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" {
 Struct_ov014_02184f78* SelectDefeatedMonsterListCursorItem_ov014_021873a0(Struct_ov014_02186bc8* defeatedMonsterList);
 Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
-void func_ov014_02187228(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1);
+void SetDefeatedMonsterListCursorToItem_ov014_02187228(Struct_ov014_02186bc8* defeatedMonsterList, Struct_ov014_02184f78* monsterListItem);
 void OpenDefeatedMonsterListSortWindow_ov014_0218854c(Struct_ov014_02186bc8* defeatedMonsterList);
 void ShowDefeatedMonsterNameListPage_ov014_021885bc(Struct_ov014_02186bc8* defeatedMonsterList);
 }
@@ -146,7 +146,7 @@ extern "C" ARM bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_0218
             defeatedMonsterList->flags_17e_ |= 8;
         short itemCount = 0;
         defeatedMonsterList->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &itemCount);
-        func_ov014_02187228(defeatedMonsterList, monsterListItem);
+        SetDefeatedMonsterListCursorToItem_ov014_02187228(defeatedMonsterList, monsterListItem);
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
         ClearMenuLayoutWindowHighlights_020804fc(defeatedMonsterList->pMenuLayout_c0_, 5);
         OpenDefeatedMonsterListSortWindow_ov014_0218854c(defeatedMonsterList);

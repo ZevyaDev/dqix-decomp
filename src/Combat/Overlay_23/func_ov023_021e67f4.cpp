@@ -15,7 +15,7 @@ struct Struct_ov023_021e67f4_2 {
     short drawX_4_;
     short drawY_6_;
     char unknown_8_[0x15 - 8];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 struct TextWindowManager_0205d81c;
@@ -28,7 +28,7 @@ extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 #if defined(jpn)
 struct Struct_ov023_021e67f4 {
     char unknown_0_[0x90];
-    char unknown_ac_[0x1334 - 0x90];
+    char windowManager_ac_[0x1334 - 0x90];
     void* pSpriteSet_135c_;
     void* pSpriteList_1360_;
     char unknown_133c_[0x1368 - 0x133c];
@@ -40,7 +40,7 @@ struct Struct_ov023_021e67f4 {
 #else
 struct Struct_ov023_021e67f4 {
     char unknown_0_[0xac];
-    char unknown_ac_[0x135c - 0xac];
+    char windowManager_ac_[0x135c - 0xac];
     void* pSpriteSet_135c_;
     void* pSpriteList_1360_;
     char unknown_1364_[0x13a0 - 0x1364];
@@ -50,30 +50,30 @@ struct Struct_ov023_021e67f4 {
 };
 
 #endif
-// USA: func_ov023_021e67f4
-extern "C" ARM void func_ov023_021e67f4(Struct_ov023_021e67f4* arg0)
+// USA: DrawProfileMenuCursorSprite_ov023_021e67f4
+extern "C" ARM void DrawProfileMenuCursorSprite_ov023_021e67f4(Struct_ov023_021e67f4* profileMenu)
 {
-    if (arg0->isCursorShown_13a0_ == 0)
+    if (profileMenu->isCursorShown_13a0_ == 0)
         return;
-    Struct_ov023_021e67f4_3* var0 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)arg0->unknown_ac_);
-    if (var0 == NULL)
+    Struct_ov023_021e67f4_3* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)profileMenu->windowManager_ac_);
+    if (cursorWindow == NULL)
         return;
-    if (!IsTextWindowOpen_0204c7e0((unsigned char*)var0))
+    if (!IsTextWindowOpen_0204c7e0((unsigned char*)cursorWindow))
         return;
-    short var1 = var0->tileX_ac_ * 8;
-    short var2 = var0->tileY_ae_ * 8;
-    var1 += var0->cursorMarkX_bc_;
-    var2 += var0->cursorMarkY_be_;
-    ((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->PlaySpriteAnimation(0);
-    Struct_ov023_021e67f4_2* var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
-    if (var3 != NULL)
-        var3->unknown_15_ |= 8;
-    ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->pSpriteList_1360_))->UpdateAll(arg0->ticks_13a4_);
-    var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)arg0->pSpriteList_1360_))->GetSprite(0));
-    if (var3 != NULL)
+    short x = cursorWindow->tileX_ac_ * 8;
+    short y = cursorWindow->tileY_ae_ * 8;
+    x += cursorWindow->cursorMarkX_bc_;
+    y += cursorWindow->cursorMarkY_be_;
+    ((OBJSpriteSet::List*)((SpriteList_0205a254*)profileMenu->pSpriteList_1360_))->PlaySpriteAnimation(0);
+    Struct_ov023_021e67f4_2* sprite = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)profileMenu->pSpriteList_1360_))->GetSprite(0));
+    if (sprite != NULL)
+        sprite->flags_15_ |= 8;
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)profileMenu->pSpriteList_1360_))->UpdateAll(profileMenu->ticks_13a4_);
+    sprite = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteList_0205a254*)profileMenu->pSpriteList_1360_))->GetSprite(0));
+    if (sprite != NULL)
     {
-        var3->drawX_4_ = var1 - 8;
-        var3->drawY_6_ = var2 - 2;
+        sprite->drawX_4_ = x - 8;
+        sprite->drawY_6_ = y - 2;
     }
-    ((OBJSpriteSet*)(arg0->pSpriteSet_135c_))->DrawAll();
+    ((OBJSpriteSet*)(profileMenu->pSpriteSet_135c_))->DrawAll();
 }

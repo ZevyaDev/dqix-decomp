@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov027_021da988(int arg0, unsigned int arg1, unsigned int arg2);
+extern "C" int IsMultibootSegmentInMainRAMArea_ov027_021da988(int segmentIndex, unsigned int loadAddress, unsigned int size);
 extern int gMultibootRomAreaTypes_ov027_021dd8b8[3];
 
 // USA: IsMultibootSegmentAddressValid_ov027_021daa34
@@ -10,7 +10,7 @@ extern "C" ARM int IsMultibootSegmentAddressValid_ov027_021daa34(int segmentInde
 	if (areaType == 1) goto case1;
 	if (areaType != 2) goto defaultCase;
 case0:
-	return func_ov027_021da988(segmentIndex, loadAddress, size);
+	return IsMultibootSegmentInMainRAMArea_ov027_021da988(segmentIndex, loadAddress, size);
 case1:
 	if (loadAddress < 0x2000000) goto rangeB;
 	if (loadAddress >= 0x23fe800) goto rangeB;

@@ -18,11 +18,11 @@ struct Struct_ov025_021e9778_5 {
     int unknown_1c0_;
 };
 
-// USA: func_ov025_021e9a94
-extern "C" ARM void func_ov025_021e9a94(struct Struct_ov025_021e9778_5* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_020100bc(var0);
-    GetResources_0200fb8c((int*)var0);
+// USA: ApplyPendingBACTFlags_ov025_021e9a94
+extern "C" ARM void ApplyPendingBACTFlags_ov025_021e9a94(struct Struct_ov025_021e9778_5* state) {
+    GameState* gameState = GameState::GetInstance();
+    void* camera = func_020100bc(gameState);
+    GetResources_0200fb8c((int*)gameState);
     GetBattleScene_ov000_02160130();
     if (data_ov025_021ef9a4 & 1) {
         data_ov025_021ef9a4 = (data_ov025_021ef9a4 | 8) & ~1;
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov025_021e9a94(struct Struct_ov025_021e9778_5* arg0) {
     if (!(data_ov025_021ef9a4 & 2)) {
         return;
     }
-    if (arg0->unknown_1c0_ == 0) {
-        ResetBattleCamera_ov000_0216d370((int)var1, 1, 1, 1);
+    if (state->unknown_1c0_ == 0) {
+        ResetBattleCamera_ov000_0216d370((int)camera, 1, 1, 1);
     }
     data_ov025_021ef9c0 += 1;
     data_ov025_021ef9a4 &= ~2;

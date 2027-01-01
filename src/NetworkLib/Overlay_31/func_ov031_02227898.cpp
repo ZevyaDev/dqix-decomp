@@ -4,8 +4,8 @@
 typedef void (*Type_ov031_02227898)(int);
 
 extern "C" void UpdateSettingsTransfer_ov031_0223a794(void);
-extern "C" void func_ov031_0223ab18(unsigned char* arg0, unsigned char* arg1);
-extern "C" void* func_ov031_0223ab5c(void);
+extern "C" void PollSettingsTransferState_ov031_0223ab18(unsigned char* outTransferState, unsigned char* outHasChanged);
+extern "C" void* GetSettingsTransferChildConsoleInfo_ov031_0223ab5c(void);
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov031_02227898(void* arg0) {
 		return;
 	}
 
-	func_ov031_0223ab18(&var0, &var1);
+	PollSettingsTransferState_ov031_0223ab18(&var0, &var1);
 	switch (var0) {
 	case 1:
 	case 2:
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_02227898(void* arg0) {
 	case 5:
 		if (var1) {
 			char* var3 = data_ov031_02290c44 + 0x1e280;
-			void* var4 = func_ov031_0223ab5c();
+			void* var4 = GetSettingsTransferChildConsoleInfo_ov031_0223ab5c();
 			Memcpy16Bit_020ca3b8(var4, var3, 0x16);
 			inline_ov031_02227898(0);
 		}

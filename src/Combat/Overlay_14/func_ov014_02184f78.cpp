@@ -57,7 +57,7 @@ struct Struct_ov014_02184dcc {
     unsigned char unknown_82_4_ : 4;
     short unknown_84_;
     short loadTaskIds_86_[5];
-    unsigned char unknown_90_[3];
+    unsigned char isButtonPressed_90_[3];
     unsigned char isButtonIconPending_93_;
     unsigned char isButtonIconShown_94_;
 };

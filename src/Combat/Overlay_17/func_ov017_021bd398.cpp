@@ -5,7 +5,7 @@
 #define REGION_FIELD 0x108
 #endif
 
-// USA: func_ov017_021bd398
-extern "C" ARM void func_ov017_021bd398(void* arg0) {
-    *(unsigned char*)((char*)arg0 + REGION_FIELD) = 1;
+// USA: SetEventTaskGroupHidden_ov017_021bd398
+extern "C" ARM void SetEventTaskGroupHidden_ov017_021bd398(void* eventTask) {
+    *(unsigned char*)((char*)eventTask + REGION_FIELD) = 1;
 }

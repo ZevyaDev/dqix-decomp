@@ -3,7 +3,7 @@
 
 extern "C" unsigned int GetMainBG1ScreenBase(void);
 
-// USA: func_ov023_021dcd78
-extern "C" ARM void func_ov023_021dcd78(void*) {
+// USA: ClearItemInfoPanelIngredientsBG_ov023_021dcd78
+extern "C" ARM void ClearItemInfoPanelIngredientsBG_ov023_021dcd78(void*) {
 	memset((void*)GetMainBG1ScreenBase(), 0, 0x800);
 }

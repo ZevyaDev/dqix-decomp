@@ -8,7 +8,6 @@
 #endif
 
 #if defined(jpn)
-#define func_ov012_02185cf8 func_ov012_0218634c
 #define data_ov012_0218b188 data_ov012_0218bea8
 #endif
 
@@ -113,7 +112,7 @@ struct TextWindowManager_0205d6a0;
 
 extern "C" void UpdatePlayerInfoPanel_ov023_021e7404(void* panel, int ticks);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void func_ov012_02185cf8(Struct_ov012_02184acc* arg0);
+extern "C" void RefreshProfileWindowText_ov012_02185cf8(Struct_ov012_02184acc* profileMenu);
 extern "C" Struct_ov012_02184acc_2* GetMessageWindow_020421a0();
 extern "C" void func_ov012_0218adac(Struct_ov012_02184acc* arg0, int arg1, int arg2, int arg3);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
@@ -146,7 +145,7 @@ extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profi
     windowHandlers.windowHandlers_0_[16] = gNullMemberFunctionPointer_020e6d5c;
     if (windowHandlers.windowHandlers_0_[profileMenu->activeWindowId_1371_] != 0)
         (profileMenu->*windowHandlers.windowHandlers_0_[profileMenu->activeWindowId_1371_])();
-    func_ov012_02185cf8(profileMenu);
+    RefreshProfileWindowText_ov012_02185cf8(profileMenu);
 
     Struct_ov012_02184acc_2* messageWindow = GetMessageWindow_020421a0();
 #if !defined(jpn)

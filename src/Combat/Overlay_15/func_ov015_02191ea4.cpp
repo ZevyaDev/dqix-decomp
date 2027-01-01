@@ -20,27 +20,27 @@ struct Struct_ov015_02191ea4_2 {
     char unknown_30_[0x34 - 0x2c - 4];
     int pSelectedModel_34_;
     char unknown_38_[0x1a4 - 0x34 - 4];
-    int unknown_1a4_;
+    int menuPage_1a4_;
 };
 
-// USA: func_ov015_02191ea4
-extern "C" ARM void func_ov015_02191ea4(struct Struct_ov015_02191ea4_2* arg0, int arg1) {
-    int var0;
-    struct Struct_ov015_02191ea4* var1 = arg0->pModelList_2c_;
-    if (var1 == 0) {
+// USA: OpenViewerModelOptionPage_ov015_02191ea4
+extern "C" ARM void OpenViewerModelOptionPage_ov015_02191ea4(struct Struct_ov015_02191ea4_2* scene, int modelIndex) {
+    int i;
+    struct Struct_ov015_02191ea4* modelNode = scene->pModelList_2c_;
+    if (modelNode == 0) {
         return;
     }
 
-    for (var0 = 0; var0 < arg1; var0++) {
-        var1 = var1->pNext_4_;
+    for (i = 0; i < modelIndex; i++) {
+        modelNode = modelNode->pNext_4_;
     }
 
-    if (var1 == 0) {
+    if (modelNode == 0) {
         return;
     }
 
-    arg0->pSelectedModel_34_ = var1->pModel_0_;
-    PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
-    arg0->unknown_1a4_ = 0x25;
-    BuildViewerMenu_ov015_02192700(arg0, 0);
+    scene->pSelectedModel_34_ = modelNode->pModel_0_;
+    PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)scene, scene->menuPage_1a4_);
+    scene->menuPage_1a4_ = 0x25;
+    BuildViewerMenu_ov015_02192700(scene, 0);
 }

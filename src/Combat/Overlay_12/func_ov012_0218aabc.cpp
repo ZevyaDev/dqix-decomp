@@ -13,14 +13,14 @@ extern "C" void OpenTextWindow_0205d304(void*, void*, int, int, int, int, int, i
 extern "C" void SetNextTextWindow_ov012_021893b4(void*, int, int, int);
 extern "C" void DrawGreetingKeyboard_ov012_0218ab34(void*, void*, int);
 
-// USA: func_ov012_0218aabc
-extern "C" ARM void func_ov012_0218aabc(char* arg0) {
-    SetNextTextWindow_ov012_021893b4(arg0, *(unsigned char*)(arg0 + Enum_ov012_0218aabc_4977), 1, 3);
-    memset(*(void**)(arg0 + Enum_ov012_0218aabc_4980), 0, Enum_ov012_0218aabc_2400);
-    DrawGreetingKeyboard_ov012_0218ab34(arg0, *(void**)(arg0 + Enum_ov012_0218aabc_4980), 0);
+// USA: OpenGreetingKeyboardWindow_ov012_0218aabc
+extern "C" ARM void OpenGreetingKeyboardWindow_ov012_0218aabc(char* profileMenu) {
+    SetNextTextWindow_ov012_021893b4(profileMenu, *(unsigned char*)(profileMenu + Enum_ov012_0218aabc_4977), 1, 3);
+    memset(*(void**)(profileMenu + Enum_ov012_0218aabc_4980), 0, Enum_ov012_0218aabc_2400);
+    DrawGreetingKeyboard_ov012_0218ab34(profileMenu, *(void**)(profileMenu + Enum_ov012_0218aabc_4980), 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_0218aabc_144, *(void**)(arg0 + Enum_ov012_0218aabc_4980), 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_0218aabc_144, *(void**)(profileMenu + Enum_ov012_0218aabc_4980), 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_0218aabc_172, *(void**)(arg0 + Enum_ov012_0218aabc_4980), 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_0218aabc_172, *(void**)(profileMenu + Enum_ov012_0218aabc_4980), 0, 0, 0, 1, 0, 0);
 #endif
 }

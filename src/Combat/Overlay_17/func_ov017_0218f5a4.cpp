@@ -17,7 +17,7 @@ enum { Enum_ov017_0218f5a4_1844 = 0x734, Enum_ov017_0218f5a4_336 = 0x150, Enum_o
 
 extern "C" void func_0202ae18(void);
 extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0(void* arg0);
-extern "C" void func_ov017_021bd440(void* arg0, int arg1);
+extern "C" void DeferPartyMemberModelLoad_ov017_021bd440(void* eventTask, int memberIndex);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 struct PartyMember_0205faf4_11;
@@ -39,7 +39,7 @@ extern "C" ARM int QueuePartyMemberModelLoad_ov017_0218f5a4(char* gameResources,
         if (partyMember != 0) {
             unsigned short classFlags = partyMember->obj3D_.unknown_0_;
             if (classFlags & 0x1000) {
-                func_ov017_021bd440(eventTask, memberIndex & 0xff);
+                DeferPartyMemberModelLoad_ov017_021bd440(eventTask, memberIndex & 0xff);
                 return 0;
             }
         }

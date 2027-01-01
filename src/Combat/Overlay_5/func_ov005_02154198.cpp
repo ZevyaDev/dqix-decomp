@@ -61,46 +61,46 @@ struct Struct_ov005_02153954 {
     int unknown_3dc8_;
 };
 
-// USA: func_ov005_02154198
-extern "C" ARM void func_ov005_02154198(Struct_ov005_02153954* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_3dc8_ >= 0) {
-        var0->RemoveTask(arg0->unknown_3dc8_);
-        arg0->unknown_3dc8_ = -1;
+// USA: ReleaseEquipMenuUI_ov005_02154198
+extern "C" ARM void ReleaseEquipMenuUI_ov005_02154198(Struct_ov005_02153954* equipMenuUI) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (equipMenuUI->unknown_3dc8_ >= 0) {
+        backgroundLoader->RemoveTask(equipMenuUI->unknown_3dc8_);
+        equipMenuUI->unknown_3dc8_ = -1;
     }
-    ReleaseItemInfoPanel_ov023_021dc354(arg0->unknown_1244_);
-    Set3DClearColorAndDepth_020c5588(arg0->unknown_3dc2_, 0x10, 0x7fff, 0, 0);
-    GameState* var1 = GameState::GetInstance();
-    ClearFlags04((GameResources*)(GetResources_0200fb8c((int*)var1)), 0x800);
-    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (arg0->unknown_e80_ << 8);
-    CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ee4_, 1);
-    ResetTextWindowManager_0205d048(arg0->unknown_ee4_);
-    RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)arg0->unknown_e6c_);
-    ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_e84_))->PrepareIndexBuffer((void*)(0));
-    ((BGLayer*)(arg0->unknown_e84_))->CleanIndexBufferCache((const void*)(0));
-    ((BGLayer*)(arg0->unknown_e84_))->UploadIndexBuffer((const void*)(0));
-    ((BGLayer*)((BGLayer_02020cb8_3*)arg0->unknown_e84_))->MaybeDestroy();
-    if (arg0->unknown_3d88_ != NULL) {
-        memset(arg0->unknown_3d88_, 0, 0x20);
-        CleanInvalidateCacheRange((const void*)(arg0->unknown_3d88_), 0x20);
-        LoadToMainBG1CharacterData(arg0->unknown_3d88_, 0, 0x20);
+    ReleaseItemInfoPanel_ov023_021dc354(equipMenuUI->unknown_1244_);
+    Set3DClearColorAndDepth_020c5588(equipMenuUI->unknown_3dc2_, 0x10, 0x7fff, 0, 0);
+    GameState* gameState = GameState::GetInstance();
+    ClearFlags04((GameResources*)(GetResources_0200fb8c((int*)gameState)), 0x800);
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (equipMenuUI->unknown_e80_ << 8);
+    CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)equipMenuUI->unknown_ee4_, 1);
+    ResetTextWindowManager_0205d048(equipMenuUI->unknown_ee4_);
+    RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)equipMenuUI->unknown_e6c_);
+    ((BGLayer*)((BGLayer_0204b010*)equipMenuUI->unknown_e84_))->PrepareIndexBuffer((void*)(0));
+    ((BGLayer*)(equipMenuUI->unknown_e84_))->CleanIndexBufferCache((const void*)(0));
+    ((BGLayer*)(equipMenuUI->unknown_e84_))->UploadIndexBuffer((const void*)(0));
+    ((BGLayer*)((BGLayer_02020cb8_3*)equipMenuUI->unknown_e84_))->MaybeDestroy();
+    if (equipMenuUI->unknown_3d88_ != NULL) {
+        memset(equipMenuUI->unknown_3d88_, 0, 0x20);
+        CleanInvalidateCacheRange((const void*)(equipMenuUI->unknown_3d88_), 0x20);
+        LoadToMainBG1CharacterData(equipMenuUI->unknown_3d88_, 0, 0x20);
     }
-    arg0->unknown_14_.Destroy();
-    for (int var2 = 0; var2 < 8; var2++)
-        arg0->unknown_28_[var2].Destroy();
-    for (int var3 = 0; var3 < 16; var3++)
-        arg0->unknown_c8_[var3].Destroy();
-    arg0->unknown_208_.Destroy();
-    arg0->unknown_21c_.Destroy();
-    arg0->unknown_0_.Destroy();
-    arg0->unknown_230_.Destroy();
-    arg0->unknown_244_.Destroy();
-    arg0->unknown_258_.Destroy();
-    arg0->unknown_26c_.Destroy();
-    arg0->unknown_280_.Destroy();
-    arg0->unknown_3d88_ = NULL;
-    arg0->unknown_3d8c_ = NULL;
-    arg0->unknown_3d90_ = NULL;
-    arg0->unknown_3d94_ = NULL;
-    arg0->unknown_e10_ = NULL;
+    equipMenuUI->unknown_14_.Destroy();
+    for (int i = 0; i < 8; i++)
+        equipMenuUI->unknown_28_[i].Destroy();
+    for (int i = 0; i < 16; i++)
+        equipMenuUI->unknown_c8_[i].Destroy();
+    equipMenuUI->unknown_208_.Destroy();
+    equipMenuUI->unknown_21c_.Destroy();
+    equipMenuUI->unknown_0_.Destroy();
+    equipMenuUI->unknown_230_.Destroy();
+    equipMenuUI->unknown_244_.Destroy();
+    equipMenuUI->unknown_258_.Destroy();
+    equipMenuUI->unknown_26c_.Destroy();
+    equipMenuUI->unknown_280_.Destroy();
+    equipMenuUI->unknown_3d88_ = NULL;
+    equipMenuUI->unknown_3d8c_ = NULL;
+    equipMenuUI->unknown_3d90_ = NULL;
+    equipMenuUI->unknown_3d94_ = NULL;
+    equipMenuUI->unknown_e10_ = NULL;
 }

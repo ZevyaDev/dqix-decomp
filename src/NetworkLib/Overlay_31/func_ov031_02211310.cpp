@@ -6,7 +6,7 @@ extern "C" void* QueueDataTransferRequest_ov031_0220f518(void* request);
 
 struct Struct_ov031_02211310 {
 	char unknown_0_[0x10];
-	int unknown_10_;
+	int isRequestPending_10_;
 	int requestType_14_;
 	int unknown_18_;
 	char unknown_1c_[4];
@@ -19,29 +19,29 @@ struct Struct_ov031_02211310 {
 };
 extern Struct_ov031_02211310* gDataTransferSession_ov031_0224e590;
 
-// USA: func_ov031_02211310
-extern "C" ARM int func_ov031_02211310(int arg0, int arg1, int arg2, int arg3, int arg4) {
+// USA: QueueDataUploadRequest_ov031_02211310
+extern "C" ARM int QueueDataUploadRequest_ov031_02211310(int arg0, int uploadData, int dataLength, int callback, int callbackData) {
 	if (!CanQueueDataTransferRequest_ov031_02211484(0, (unsigned int)arg0)) {
 		return 0;
 	}
-	Struct_ov031_02211310* var0 = gDataTransferSession_ov031_0224e590;
-	VectorizedMemset((char*)var0 + 0x14, 0, 0x28);
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->requestType_14_ = 3;
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->unknown_18_ = arg0;
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->pData_20_ = arg1;
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->dataLength_28_ = arg2;
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->pCallback_40_ = arg3;
-	var0 = gDataTransferSession_ov031_0224e590;
-	var0->callbackData_44_ = arg4;
-	var0 = gDataTransferSession_ov031_0224e590;
-	if (!QueueDataTransferRequest_ov031_0220f518((char*)var0 + 0x14)) {
+	Struct_ov031_02211310* session = gDataTransferSession_ov031_0224e590;
+	VectorizedMemset((char*)session + 0x14, 0, 0x28);
+	session = gDataTransferSession_ov031_0224e590;
+	session->requestType_14_ = 3;
+	session = gDataTransferSession_ov031_0224e590;
+	session->unknown_18_ = arg0;
+	session = gDataTransferSession_ov031_0224e590;
+	session->pData_20_ = uploadData;
+	session = gDataTransferSession_ov031_0224e590;
+	session->dataLength_28_ = dataLength;
+	session = gDataTransferSession_ov031_0224e590;
+	session->pCallback_40_ = callback;
+	session = gDataTransferSession_ov031_0224e590;
+	session->callbackData_44_ = callbackData;
+	session = gDataTransferSession_ov031_0224e590;
+	if (!QueueDataTransferRequest_ov031_0220f518((char*)session + 0x14)) {
 		return 0;
 	}
-	gDataTransferSession_ov031_0224e590->unknown_10_ = 1;
+	gDataTransferSession_ov031_0224e590->isRequestPending_10_ = 1;
 	return 1;
 }

@@ -6,11 +6,11 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov019_0218c240
-extern "C" ARM int func_ov019_0218c240(void* arg0) {
+// USA: IsErrorScreenAdvancePressed_ov019_0218c240
+extern "C" ARM int IsErrorScreenAdvancePressed_ov019_0218c240(void* gameResources) {
     if (!g_keyManager.TestKeysPressed(0x7f3)) {
-        unsigned char var0 = g_touchInput.pressed_;
-        if (var0 == 0) return 0;
+        unsigned char isTouchPressed = g_touchInput.pressed_;
+        if (isTouchPressed == 0) return 0;
     }
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 1;

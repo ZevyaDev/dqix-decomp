@@ -3,9 +3,9 @@
 
 struct Struct_ov031_022054fc {
     unsigned short stackSize_0_;
-    unsigned char unknown_2_, queueCapacity_3_;
+    unsigned char contextPriority_2_, queueCapacity_3_;
 };
-struct Struct_ov031_02205620 { int unknown_0_, unknown_4_; };
+struct Struct_ov031_02205620 { int bufferSize_0_, pBuffer_4_; };
 struct Struct_ov031_02205524_2 {
     char unknown_0_[0xe0];
     Mutex unknown_e0_;
@@ -48,8 +48,8 @@ struct Struct_ov031_02205524 {
     Struct_ov031_022054fc receiveWorkerSettings_10_, sendWorkerSettings_14_;
 };
 extern Struct_ov031_02205524_3* gSharedSendSocket_ov031_0224e1cc;
-extern "C" int func_ov031_02205648(int, void*, Struct_ov031_022054fc*);
-extern "C" int func_ov031_02205620(int, Struct_ov031_02205620*, int);
+extern "C" int StartSocketWorker_ov031_02205648(int, void*, Struct_ov031_022054fc*);
+extern "C" int AssignSocketBufferMemory_ov031_02205620(int, Struct_ov031_02205620*, int);
 
 // USA: InitSocketFromSettings_ov031_02205524
 extern "C" ARM int InitSocketFromSettings_ov031_02205524(Struct_ov031_02205524_3* socket, Struct_ov031_02205524* socketSettings) {
@@ -60,9 +60,9 @@ extern "C" ARM int InitSocketFromSettings_ov031_02205524(Struct_ov031_02205524_3
         Struct_ov031_02205524_2* receiveWorker = (Struct_ov031_02205524_2*)nextFreeAddress;
         socket->pReceiveWorker_64_ = receiveWorker;
         receiveWorker->consumeThreshold_fc_ = socketSettings->consumeThreshold_4_;
-        nextFreeAddress = func_ov031_02205648((int)receiveWorker->queueEntries_114_, receiveWorker, &socketSettings->receiveWorkerSettings_10_);
-        nextFreeAddress = func_ov031_02205620(nextFreeAddress, &socket->receiveBuffer_3c_, socketSettings->receiveBufferSize_2_);
-        nextFreeAddress = func_ov031_02205620(nextFreeAddress, &socket->unknown_50_, socketSettings->unknown_8_);
+        nextFreeAddress = StartSocketWorker_ov031_02205648((int)receiveWorker->queueEntries_114_, receiveWorker, &socketSettings->receiveWorkerSettings_10_);
+        nextFreeAddress = AssignSocketBufferMemory_ov031_02205620(nextFreeAddress, &socket->receiveBuffer_3c_, socketSettings->receiveBufferSize_2_);
+        nextFreeAddress = AssignSocketBufferMemory_ov031_02205620(nextFreeAddress, &socket->unknown_50_, socketSettings->unknown_8_);
         receiveWorker->queuedByteLimit_10a_ = socketSettings->queuedByteLimit_e_;
         receiveWorker->pLastWaitingContext_110_ = 0;
         receiveWorker->pFirstWaitingContext_10c_ = 0;
@@ -71,10 +71,10 @@ extern "C" ARM int InitSocketFromSettings_ov031_02205524(Struct_ov031_02205524_3
         Struct_ov031_02205524_4* sendWorker = (Struct_ov031_02205524_4*)nextFreeAddress;
         socket->pSendWorker_68_ = sendWorker;
         sendWorker->pSocket_10c_ = socket;
-        nextFreeAddress = func_ov031_02205648((int)sendWorker->queueEntries_110_, sendWorker, &socketSettings->sendWorkerSettings_14_);
-        nextFreeAddress = func_ov031_02205620(nextFreeAddress, &socket->packetBuffer_48_, socketSettings->packetBufferSize_6_);
-        nextFreeAddress = func_ov031_02205620(nextFreeAddress, &socket->pendingSendBuffer_58_, socketSettings->pendingSendBufferSize_a_);
-        nextFreeAddress = func_ov031_02205620(nextFreeAddress, &sendWorker->sendBuffer_f8_, socketSettings->sendRingBufferSize_c_);
+        nextFreeAddress = StartSocketWorker_ov031_02205648((int)sendWorker->queueEntries_110_, sendWorker, &socketSettings->sendWorkerSettings_14_);
+        nextFreeAddress = AssignSocketBufferMemory_ov031_02205620(nextFreeAddress, &socket->packetBuffer_48_, socketSettings->packetBufferSize_6_);
+        nextFreeAddress = AssignSocketBufferMemory_ov031_02205620(nextFreeAddress, &socket->pendingSendBuffer_58_, socketSettings->pendingSendBufferSize_a_);
+        nextFreeAddress = AssignSocketBufferMemory_ov031_02205620(nextFreeAddress, &sendWorker->sendBuffer_f8_, socketSettings->sendRingBufferSize_c_);
         sendWorker->pLastWaitingContext_108_ = 0;
         sendWorker->pFirstWaitingContext_104_ = 0;
     } else socket->pSendWorker_68_ = gSharedSendSocket_ov031_0224e1cc->pSendWorker_68_;

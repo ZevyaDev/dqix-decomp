@@ -1,31 +1,31 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02207e90
-extern "C" ARM int func_ov031_02207e90(unsigned char* arg0, int arg1) {
-	unsigned char var0 = arg0[1];
-	unsigned char var1 = *arg0;
-	arg0 += 2;
-	unsigned int var2 = var1 * 10 + var0 - 0x210;
-	int var3;
-	if (arg1 == 0x17) {
-		if (var2 < 50) {
-			var3 = var2 + 0x7d0;
+// USA: ParseCertificateDate_ov031_02207e90
+extern "C" ARM int ParseCertificateDate_ov031_02207e90(unsigned char* dateText, int elementType) {
+	unsigned char yearSecondDigit = dateText[1];
+	unsigned char yearFirstDigit = *dateText;
+	dateText += 2;
+	unsigned int yearLeadingNumber = yearFirstDigit * 10 + yearSecondDigit - 0x210;
+	int year;
+	if (elementType == 0x17) {
+		if (yearLeadingNumber < 50) {
+			year = yearLeadingNumber + 0x7d0;
 		} else {
-			var3 = var2 + 0x36c + 0x400;
+			year = yearLeadingNumber + 0x36c + 0x400;
 		}
 	} else {
-		unsigned char var4 = arg0[1];
-		unsigned char var5 = *arg0;
-		arg0 += 2;
-		int var6 = var5 * 10 + var4 - 0x210;
-		var3 = var2 * 100 + var6;
+		unsigned char yearFourthDigit = dateText[1];
+		unsigned char yearThirdDigit = *dateText;
+		dateText += 2;
+		int yearLastTwoDigits = yearThirdDigit * 10 + yearFourthDigit - 0x210;
+		year = yearLeadingNumber * 100 + yearLastTwoDigits;
 	}
-	unsigned char var7 = arg0[1];
-	unsigned char var8 = arg0[0];
-	unsigned char var9 = arg0[3];
-	unsigned char var10 = arg0[2];
-	int var11 = var8 * 10 + var7 - 0x210;
-	int var12 = (var3 << 16) + (var11 << 8);
-	int var13 = var10 * 10 + var9 - 0x210;
-	return var12 + var13;
+	unsigned char monthSecondDigit = dateText[1];
+	unsigned char monthFirstDigit = dateText[0];
+	unsigned char daySecondDigit = dateText[3];
+	unsigned char dayFirstDigit = dateText[2];
+	int month = monthFirstDigit * 10 + monthSecondDigit - 0x210;
+	int yearAndMonth = (year << 16) + (month << 8);
+	int day = dayFirstDigit * 10 + daySecondDigit - 0x210;
+	return yearAndMonth + day;
 }

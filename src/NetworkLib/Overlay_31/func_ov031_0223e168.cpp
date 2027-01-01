@@ -24,7 +24,7 @@ extern Struct_ov031_0223e168_2* gTaskLists_ov031_02290d9c;
 
 struct Struct_ov031_0223e168;
 extern "C" int PopPointerFromStack_ov031_0223bfa0(Struct_ov031_0223e168* stack);
-extern "C" void func_ov031_0223e2ec(int arg0, void* arg1);
+extern "C" void FreeTask_ov031_0223e2ec(int listIndex, void* task);
 
 // USA: RunTaskList_ov031_0223e168
 extern "C" ARM void RunTaskList_ov031_0223e168(int listIndex) {
@@ -53,7 +53,7 @@ extern "C" ARM void RunTaskList_ov031_0223e168(int listIndex) {
 		Struct_ov031_0223e168_2* removalTaskList = (Struct_ov031_0223e168_2*)(listOffset + (int)taskLists);
 		void* removedTask = (void*)PopPointerFromStack_ov031_0223bfa0((Struct_ov031_0223e168*)removalTaskList->pRemovalStack_4_);
 		if (removedTask == 0) return;
-		func_ov031_0223e2ec(listIndex, removedTask);
+		FreeTask_ov031_0223e2ec(listIndex, removedTask);
 		taskLists = gTaskLists_ov031_02290d9c;
 		removalTaskList = (Struct_ov031_0223e168_2*)(listOffset + (int)taskLists);
 		taskCapacity = removalTaskList->taskCapacity_34_;

@@ -16,7 +16,7 @@ enum {Enum_ov023_021e2f38_1584=0x630, Enum_ov023_021e2f38_292=0x124, Enum_ov023_
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4*, unsigned int);
-extern "C" void func_ov005_02154198(void*);
+extern "C" void ReleaseEquipMenuUI_ov005_02154198(void*);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" void DestroyCharacterModel_ov023_021e4f18(void* characterModel);
@@ -43,7 +43,7 @@ extern "C" ARM void ReleaseEquipMenuResources_ov023_021e2f38(void* equipMenu) {
     CancelFontLoad_02094ab0(fontLoader);
 
     if (*(void**)(equipMenuBytes + 0x0) != 0) {
-        func_ov005_02154198(*(void**)(equipMenuBytes + 0x0));
+        ReleaseEquipMenuUI_ov005_02154198(*(void**)(equipMenuBytes + 0x0));
         *(void**)(equipMenuBytes + 0x0) = 0;
         RequestBMDJEntryVisibilityRestore_02017d68(GetZone3D_02012fe4());
     }

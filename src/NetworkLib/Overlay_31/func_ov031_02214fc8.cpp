@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int SelectAccessPointCandidates_ov031_02214520(int candidateSet);
-extern "C" int func_ov031_02215150(char* arg0);
+extern "C" int ChooseStepAfterFoundAccessPointSearch_ov031_02215150(char* connectionData);
 extern "C" int RestartAccessPointSearch_ov031_02214d38(char* connectionData);
 extern "C" void StartAccessPointSearchStep_ov031_02214b64(int searchStep);
 
@@ -14,7 +14,7 @@ extern "C" ARM int StartNextAccessPointSearch_ov031_02214fc8(char* connectionDat
 			if (SelectAccessPointCandidates_ov031_02214520(1) != 0) {
 				searchStep = 4;
 			} else {
-				searchStep = func_ov031_02215150(connectionData);
+				searchStep = ChooseStepAfterFoundAccessPointSearch_ov031_02215150(connectionData);
 			}
 		} else {
 			unsigned int repeatCount = ((unsigned int)(unsigned char)connectionData[0xd0b] << 24) >> 28;
@@ -27,7 +27,7 @@ extern "C" ARM int StartNextAccessPointSearch_ov031_02214fc8(char* connectionDat
 		break;
 	}
 	case 4:
-		searchStep = func_ov031_02215150(connectionData);
+		searchStep = ChooseStepAfterFoundAccessPointSearch_ov031_02215150(connectionData);
 		break;
 	case 5: {
 		unsigned int repeatCount = ((unsigned int)(unsigned char)connectionData[0xd0b] << 24) >> 28;

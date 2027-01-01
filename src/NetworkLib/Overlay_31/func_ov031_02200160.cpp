@@ -100,7 +100,7 @@ struct Struct_ov031_02200160 {
     unsigned char state_8_;
 };
 
-extern "C" void func_ov031_0220ab78();
+extern "C" void ClearSSLSessionCache_ov031_0220ab78();
 
 // USA: ResetIPStack_ov031_02200160
 extern "C" ARM void ResetIPStack_ov031_02200160(int stackState) {
@@ -147,7 +147,7 @@ extern "C" ARM void ResetIPStack_ov031_02200160(int stackState) {
         fragmentedPacket++;
     } while (i < 8);
 
-    func_ov031_0220ab78();
+    ClearSSLSessionCache_ov031_0220ab78();
 }
 
 void CycleCurrentPriorityContexts();
@@ -289,11 +289,11 @@ extern "C" ARM void StopIPStackContexts_ov031_02200534(void) {
 
 extern unsigned int data_ov031_02249680;
 
-// USA: func_ov031_0220057c
-extern "C" ARM void func_ov031_0220057c(unsigned int arg0) {
-	data_ov031_02249680 = arg0;
-	ChangeContextPriority(&data_ov031_0224cbe8, arg0);
-	ChangeContextPriority(&data_ov031_0224cb28, arg0);
+// USA: SetIPStackContextPriority_ov031_0220057c
+extern "C" ARM void SetIPStackContextPriority_ov031_0220057c(unsigned int contextPriority) {
+	data_ov031_02249680 = contextPriority;
+	ChangeContextPriority(&data_ov031_0224cbe8, contextPriority);
+	ChangeContextPriority(&data_ov031_0224cb28, contextPriority);
 }
 
 // USA: AddBytesToChecksum_ov031_022005b4
@@ -392,24 +392,24 @@ extern "C" ARM int IsMulticastAddress_ov031_02200790(unsigned int ipAddress) {
 	return (ipAddress & 0xf0000000) == 0xe0000000;
 }
 
-// USA: func_ov031_022007a4
-extern "C" ARM int func_ov031_022007a4(int arg0) {
-	int var0 = gLocalIPAddress_ov031_0224c9d0;
-	int var1 = 1;
-	int var2 = 1;
-	int var3 = 1;
-	int var4 = 1;
-	if (var0 != 0 && arg0 != var0) var4 = 0;
-	if (!var4) {
-		if (arg0 != 0x7f000001) var3 = 0;
+// USA: IsAcceptedDestinationAddress_ov031_022007a4
+extern "C" ARM int IsAcceptedDestinationAddress_ov031_022007a4(int ipAddress) {
+	int localIPAddress = gLocalIPAddress_ov031_0224c9d0;
+	int isAccepted = 1;
+	int isThisDeviceOrBroadcastOrUnset = 1;
+	int isThisDeviceOrUnset = 1;
+	int isOwnAddressOrUnset = 1;
+	if (localIPAddress != 0 && ipAddress != localIPAddress) isOwnAddressOrUnset = 0;
+	if (!isOwnAddressOrUnset) {
+		if (ipAddress != 0x7f000001) isThisDeviceOrUnset = 0;
 	}
-	if (!var3) {
-		if (IsLocalBroadcastAddress_ov031_02200754(arg0) == 0) var2 = 0;
+	if (!isThisDeviceOrUnset) {
+		if (IsLocalBroadcastAddress_ov031_02200754(ipAddress) == 0) isThisDeviceOrBroadcastOrUnset = 0;
 	}
-	if (!var2) {
-		if (IsMulticastAddress_ov031_02200790(arg0) == 0) var1 = 0;
+	if (!isThisDeviceOrBroadcastOrUnset) {
+		if (IsMulticastAddress_ov031_02200790(ipAddress) == 0) isAccepted = 0;
 	}
-	return var1;
+	return isAccepted;
 }
 
 // USA: CompareMACAddresses_ov031_02200824
@@ -422,12 +422,12 @@ extern "C" ARM int CompareMACAddresses_ov031_02200824(unsigned short* firstMACAd
 	return 0;
 }
 
-extern "C" int func_ov031_0220f104(void* arg0, void* arg1, unsigned int arg2, void* arg3, unsigned int arg4);
+extern "C" int SendFrameThroughAccessPoint_ov031_0220f104(void* destinationMACAddress, void* frameBody, unsigned int frameBodyLength, void* secondPayload, unsigned int secondLength);
 
 // USA: SendWirelessFrame_ov031_02200850
 extern "C" ARM void SendWirelessFrame_ov031_02200850(void* frame, unsigned int frameLength, void* secondPayload, unsigned int secondLength) {
 	VectorizedInvertedMemcpy(data_ov031_0224968c, (char*)frame + 6, 6);
-	int sendResult = func_ov031_0220f104(frame, (char*)frame + 6, frameLength - 6, secondPayload, secondLength);
+	int sendResult = SendFrameThroughAccessPoint_ov031_0220f104(frame, (char*)frame + 6, frameLength - 6, secondPayload, secondLength);
 	gIPStack_ov031_0224c980 = sendResult < 0;
 }
 
@@ -604,25 +604,25 @@ extern "C" ARM void SendARPRequest_ov031_02200ccc(unsigned int targetIPAddress) 
     SendWirelessFrame_ov031_02200850(&requestFrame, 42, NULL, 0);
 }
 
-// USA: func_ov031_02200dc8
-extern "C" ARM int func_ov031_02200dc8(int arg0) {
-	unsigned int var0 = 0;
+// USA: RequestMACAddress_ov031_02200dc8
+extern "C" ARM int RequestMACAddress_ov031_02200dc8(int targetIPAddress) {
+	unsigned int attemptCount = 0;
 	do {
-		SendARPRequest_ov031_02200ccc(arg0);
-		unsigned int var1 = 0;
+		SendARPRequest_ov031_02200ccc(targetIPAddress);
+		unsigned int waitCount = 0;
 		do {
 			if (gLocalIPAddress_ov031_0224c9d0 == 0) {
 				return 0;
 			}
 			SleepCurrentContext(100);
-			int var2 = (int)FindMACAddress_ov031_02200bfc(arg0);
-			if (var2 != 0) {
-				return var2;
+			int macAddress = (int)FindMACAddress_ov031_02200bfc(targetIPAddress);
+			if (macAddress != 0) {
+				return macAddress;
 			}
-			var1++;
-		} while (var1 < 20);
-		var0++;
-	} while (var0 < 8);
+			waitCount++;
+		} while (waitCount < 20);
+		attemptCount++;
+	} while (attemptCount < 8);
 	return 0;
 }
 
@@ -683,7 +683,7 @@ extern "C" ARM void SendFrameToIPAddress_ov031_02200f74(unsigned char* payload, 
 		if (nextHopAddress == 0) return;
 		int destinationMACAddress = (int)FindMACAddress_ov031_02200bfc(nextHopAddress);
 		if (destinationMACAddress == 0) {
-			destinationMACAddress = func_ov031_02200dc8(nextHopAddress);
+			destinationMACAddress = RequestMACAddress_ov031_02200dc8(nextHopAddress);
 		}
 		if (destinationMACAddress == 0) return;
 		VectorizedInvertedMemcpy((const void*)destinationMACAddress, payload - 0xe, 6);
@@ -954,26 +954,26 @@ extern "C" ARM void SendTCPSegment_ov031_02201550(unsigned char* payload, unsign
     }
 }
 
-// USA: func_ov031_022017c4
-extern "C" ARM void func_ov031_022017c4(void* arg0) {
-    char* var0 = (char*)arg0;
-    *(unsigned short*)(var0 + 0x6) = 0x200;
-    VectorizedInvertedMemcpy(var0 + 0x8, var0 + 0x12, 0xa);
-    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 + 0x8, 6);
+// USA: AnswerARPRequest_ov031_022017c4
+extern "C" ARM void AnswerARPRequest_ov031_022017c4(void* arpPacket) {
+    char* arpPacketBytes = (char*)arpPacket;
+    *(unsigned short*)(arpPacketBytes + 0x6) = 0x200;
+    VectorizedInvertedMemcpy(arpPacketBytes + 0x8, arpPacketBytes + 0x12, 0xa);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, arpPacketBytes + 0x8, 6);
 
-    unsigned int var1 = gLocalIPAddress_ov031_0224c9d0;
-    unsigned short var2 = (unsigned short)(var1 >> 16);
-    var2 = (unsigned short)((var2 >> 8) | (var2 << 8));
-    *(unsigned short*)(var0 + 0xe) = var2;
+    unsigned int localIPAddress = gLocalIPAddress_ov031_0224c9d0;
+    unsigned short localAddressHigh = (unsigned short)(localIPAddress >> 16);
+    localAddressHigh = (unsigned short)((localAddressHigh >> 8) | (localAddressHigh << 8));
+    *(unsigned short*)(arpPacketBytes + 0xe) = localAddressHigh;
 
-    unsigned int var3 = gLocalIPAddress_ov031_0224c9d0;
-    unsigned short var4 = (unsigned short)var3;
-    var4 = (unsigned short)((var4 >> 8) | (var4 << 8));
-    *(unsigned short*)(var0 + 0x10) = var4;
+    unsigned int rereadLocalIPAddress = gLocalIPAddress_ov031_0224c9d0;
+    unsigned short localAddressLow = (unsigned short)rereadLocalIPAddress;
+    localAddressLow = (unsigned short)((localAddressLow >> 8) | (localAddressLow << 8));
+    *(unsigned short*)(arpPacketBytes + 0x10) = localAddressLow;
 
-    VectorizedInvertedMemcpy(var0 + 0x12, var0 - 0xe, 6);
-    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 - 0x8, 6);
-    SendWirelessFrame_ov031_02200850(var0 - 0xe, 0x2a, NULL, 0);
+    VectorizedInvertedMemcpy(arpPacketBytes + 0x12, arpPacketBytes - 0xe, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, arpPacketBytes - 0x8, 6);
+    SendWirelessFrame_ov031_02200850(arpPacketBytes - 0xe, 0x2a, NULL, 0);
 }
 
 struct Struct_ov031_0220186c {
@@ -1011,7 +1011,7 @@ extern "C" ARM void ProcessARPPacket_ov031_0220186c(Struct_ov031_0220186c* arpPa
     if (!isSenderThisDevice) UpdateMACAddressTable_ov031_02200e38(arpPacket->senderMACAddress_8_, senderIPAddress, isTargetThisDevice);
 
     if (operation == 1 && isTargetThisDevice) {
-        func_ov031_022017c4(arpPacket);
+        AnswerARPRequest_ov031_022017c4(arpPacket);
         return;
     }
     if (operation != 2) return;
@@ -1022,27 +1022,27 @@ struct Struct_ov031_022019b0 { unsigned char unknown_0_[0xc]; unsigned short sou
 
 #define SwapBytes16_022019b0(v) (unsigned short)(((v) >> 8) | ((v) << 8))
 
-// USA: func_ov031_022019b0
+// USA: AnswerEchoRequest_ov031_022019b0
 
-extern "C" ARM void func_ov031_022019b0(Struct_ov031_022019b0* arg0, void* arg1, int arg2) {
-	unsigned int var0 = ((unsigned int)SwapBytes16_022019b0(arg0->sourceIPAddressHigh_c_) << 16) | SwapBytes16_022019b0(arg0->sourceIPAddressLow_e_);
+extern "C" ARM void AnswerEchoRequest_ov031_022019b0(Struct_ov031_022019b0* ipHeader, void* echoMessage, int messageLength) {
+	unsigned int sourceIPAddress = ((unsigned int)SwapBytes16_022019b0(ipHeader->sourceIPAddressHigh_c_) << 16) | SwapBytes16_022019b0(ipHeader->sourceIPAddressLow_e_);
 
-	int var1 = GetNextHopAddress_ov031_02200730(var0);
-	if (var1 == 0) return;
+	int nextHopAddress = GetNextHopAddress_ov031_02200730(sourceIPAddress);
+	if (nextHopAddress == 0) return;
 
-	if (FindMACAddress_ov031_02200bfc(var1) == 0) {
-		SendARPRequest_ov031_02200ccc(var1);
+	if (FindMACAddress_ov031_02200bfc(nextHopAddress) == 0) {
+		SendARPRequest_ov031_02200ccc(nextHopAddress);
 		return;
 	}
 
-	*(unsigned char*)arg1 = 0;
-	*(unsigned short*)((char*)arg1 + 2) = 0;
-	int var2 = (int)CalculateChecksum_ov031_02200684(arg1, arg2);
-	*(unsigned short*)((char*)arg1 + 2) = (unsigned short)((var2 >> 8) | (var2 << 8));
+	*(unsigned char*)echoMessage = 0;
+	*(unsigned short*)((char*)echoMessage + 2) = 0;
+	int checksum = (int)CalculateChecksum_ov031_02200684(echoMessage, messageLength);
+	*(unsigned short*)((char*)echoMessage + 2) = (unsigned short)((checksum >> 8) | (checksum << 8));
 
-	unsigned int var3 = ((unsigned int)SwapBytes16_022019b0(arg0->sourceIPAddressHigh_c_) << 16) | SwapBytes16_022019b0(arg0->sourceIPAddressLow_e_);
+	unsigned int replyDestinationIPAddress = ((unsigned int)SwapBytes16_022019b0(ipHeader->sourceIPAddressHigh_c_) << 16) | SwapBytes16_022019b0(ipHeader->sourceIPAddressLow_e_);
 
-	SendIPPacket_ov031_0220116c((unsigned char*)arg1, arg2, (unsigned char*)0, 0, var3, 1);
+	SendIPPacket_ov031_0220116c((unsigned char*)echoMessage, messageLength, (unsigned char*)0, 0, replyDestinationIPAddress, 1);
 }
 
 struct Struct_ov031_02201a94 {
@@ -1053,38 +1053,38 @@ struct Struct_ov031_02201a94 {
 
 #define SwapBytes16_02201a94(v) (unsigned short)(((v) >> 8) | ((v) << 8))
 
-// USA: func_ov031_02201a94
-extern "C" ARM void func_ov031_02201a94(Struct_ov031_02201a94* arg0, void* arg1, void* arg2) {
-    unsigned char* var0;
-    int var1 = DisableIRQInterrupts();
-    ProcessorContext* var2 = gContextScheduler_02111304.firstContext;
-    if (var2 != NULL) {
+// USA: DeliverEchoReplyToConnection_ov031_02201a94
+extern "C" ARM void DeliverEchoReplyToConnection_ov031_02201a94(Struct_ov031_02201a94* ipHeader, void* echoMessage, void* messageLength) {
+    unsigned char* connection;
+    int priorState = DisableIRQInterrupts();
+    ProcessorContext* context = gContextScheduler_02111304.firstContext;
+    if (context != NULL) {
         do {
-            var0 = (unsigned char*)var2->unknown_A4;
-            if (var0 != NULL && *(unsigned int*)var0 != 0 && var0[8] == 0xb &&
-                *(unsigned short*)((unsigned char*)arg1 + 4) == (unsigned short)*(unsigned int*)var0 &&
-                *(unsigned short*)(var0 + 0xa) == *(unsigned short*)((unsigned char*)arg1 + 6) &&
-                *(unsigned int*)(var0 + 0x44) == 0) {
-                unsigned int var3 = ((unsigned int)SwapBytes16_02201a94(arg0->sourceIPAddressHigh_c_) << 16) | SwapBytes16_02201a94(arg0->sourceIPAddressLow_e_);
-                if (*(unsigned int*)(var0 + 0x1c) == var3) {
-                    unsigned int var4 = *(unsigned int*)(var0 + 0x3c);
-                    if ((unsigned int)arg2 - 8 > var4) {
-                        *(unsigned int*)(var0 + 0x44) = var4;
+            connection = (unsigned char*)context->unknown_A4;
+            if (connection != NULL && *(unsigned int*)connection != 0 && connection[8] == 0xb &&
+                *(unsigned short*)((unsigned char*)echoMessage + 4) == (unsigned short)*(unsigned int*)connection &&
+                *(unsigned short*)(connection + 0xa) == *(unsigned short*)((unsigned char*)echoMessage + 6) &&
+                *(unsigned int*)(connection + 0x44) == 0) {
+                unsigned int sourceIPAddress = ((unsigned int)SwapBytes16_02201a94(ipHeader->sourceIPAddressHigh_c_) << 16) | SwapBytes16_02201a94(ipHeader->sourceIPAddressLow_e_);
+                if (*(unsigned int*)(connection + 0x1c) == sourceIPAddress) {
+                    unsigned int receiveBufferSize = *(unsigned int*)(connection + 0x3c);
+                    if ((unsigned int)messageLength - 8 > receiveBufferSize) {
+                        *(unsigned int*)(connection + 0x44) = receiveBufferSize;
                     } else {
-                        *(unsigned int*)(var0 + 0x44) = (unsigned int)arg2 - 8;
+                        *(unsigned int*)(connection + 0x44) = (unsigned int)messageLength - 8;
                     }
-                    VectorizedInvertedMemcpy((unsigned char*)arg1 + 8, *(void**)(var0 + 0x40), *(unsigned int*)(var0 + 0x44));
-                    if (*(unsigned int*)(var0 + 4) == 3) {
-                        *(unsigned int*)(var0 + 4) = 0;
-                        MarkContextReadyAndSwitch(*(ProcessorContext**)var0);
+                    VectorizedInvertedMemcpy((unsigned char*)echoMessage + 8, *(void**)(connection + 0x40), *(unsigned int*)(connection + 0x44));
+                    if (*(unsigned int*)(connection + 4) == 3) {
+                        *(unsigned int*)(connection + 4) = 0;
+                        MarkContextReadyAndSwitch(*(ProcessorContext**)connection);
                     }
                     break;
                 }
             }
-            var2 = var2->pNext;
-        } while (var2 != NULL);
+            context = context->pNext;
+        } while (context != NULL);
     }
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(priorState);
 }
 
 // USA: AreIPAddressesUsable_ov031_02201b94
@@ -1120,10 +1120,10 @@ extern "C" ARM void ProcessEchoMessage_ov031_02201bb4(Struct_ov031_02201bb4* ipH
 	unsigned char messageType = *(unsigned char*)echoMessage;
 	switch (messageType) {
 	case 0:
-		func_ov031_02201a94((Struct_ov031_02201a94*)ipHeader, echoMessage, messageLength);
+		DeliverEchoReplyToConnection_ov031_02201a94((Struct_ov031_02201a94*)ipHeader, echoMessage, messageLength);
 		return;
 	case 8:
-		func_ov031_022019b0((Struct_ov031_022019b0*)ipHeader, echoMessage, (int)messageLength);
+		AnswerEchoRequest_ov031_022019b0((Struct_ov031_022019b0*)ipHeader, echoMessage, (int)messageLength);
 		return;
 	}
 }
@@ -1188,32 +1188,32 @@ extern "C" ARM void* FindConnectionAwaitingConnectRequest_ov031_02201c84(Struct_
 	return NULL;
 }
 
-// USA: func_ov031_02201d58
-extern "C" ARM int func_ov031_02201d58(void* arg0, unsigned short* arg1, void* arg2) {
-	int var0 = 0;
-	int var1 = 0;
-	int var2 = 0;
-	int var3 = 0;
-	unsigned char var4 = *(unsigned char*)((char*)arg2 + 0x8);
-	if (var4 != 0xa && var4 != 0xb) var1 = 1;
-	if (var1) {
-		unsigned short var5 = arg1[1];
-		unsigned short var6 = *(unsigned short*)((char*)arg2 + 0xa);
-		if (var6 == (unsigned short)((var5 >> 8) | (var5 << 8))) var3 = 1;
+// USA: IsSegmentForConnection_ov031_02201d58
+extern "C" ARM int IsSegmentForConnection_ov031_02201d58(void* ipHeader, unsigned short* tcpHeader, void* connection) {
+	int isForConnection = 0;
+	int isTCPConnection = 0;
+	int hasMatchingPorts = 0;
+	int hasMatchingLocalPort = 0;
+	unsigned char state = *(unsigned char*)((char*)connection + 0x8);
+	if (state != 0xa && state != 0xb) isTCPConnection = 1;
+	if (isTCPConnection) {
+		unsigned short bigEndianDestinationPort = tcpHeader[1];
+		unsigned short localPort = *(unsigned short*)((char*)connection + 0xa);
+		if (localPort == (unsigned short)((bigEndianDestinationPort >> 8) | (bigEndianDestinationPort << 8))) hasMatchingLocalPort = 1;
 	}
-	if (var3) {
-		unsigned short var7 = arg1[0];
-		unsigned short var8 = *(unsigned short*)((char*)arg2 + 0x18);
-		if (var8 == (unsigned short)((var7 >> 8) | (var7 << 8))) var2 = 1;
+	if (hasMatchingLocalPort) {
+		unsigned short bigEndianSourcePort = tcpHeader[0];
+		unsigned short remotePort = *(unsigned short*)((char*)connection + 0x18);
+		if (remotePort == (unsigned short)((bigEndianSourcePort >> 8) | (bigEndianSourcePort << 8))) hasMatchingPorts = 1;
 	}
-	if (var2) {
-		unsigned short var9 = *(unsigned short*)((char*)arg0 + 0xe);
-		unsigned short var10 = *(unsigned short*)((char*)arg0 + 0xc);
-		unsigned int var11 = *(unsigned int*)((char*)arg2 + 0x1c);
-		unsigned int var12 = ((unsigned int)(unsigned short)((var10 >> 8) | (var10 << 8)) << 16) | (unsigned short)((var9 >> 8) | (var9 << 8));
-		if (var11 == var12) var0 = 1;
+	if (hasMatchingPorts) {
+		unsigned short sourceAddressLow = *(unsigned short*)((char*)ipHeader + 0xe);
+		unsigned short sourceAddressHigh = *(unsigned short*)((char*)ipHeader + 0xc);
+		unsigned int remoteIPAddress = *(unsigned int*)((char*)connection + 0x1c);
+		unsigned int sourceIPAddress = ((unsigned int)(unsigned short)((sourceAddressHigh >> 8) | (sourceAddressHigh << 8)) << 16) | (unsigned short)((sourceAddressLow >> 8) | (sourceAddressLow << 8));
+		if (remoteIPAddress == sourceIPAddress) isForConnection = 1;
 	}
-	return var0;
+	return isForConnection;
 }
 
 struct Struct_01ff8300_2 { unsigned char unknown_0_[0x8]; void* unknown_8_; };
@@ -1227,7 +1227,7 @@ extern "C" ARM void* FindTCPConnection_ov031_02201e0c(void* ipHeader, void* tcpH
         do {
             connection = (int*)context->pConnection_a4_;
             if (connection && *connection != 0) {
-                if (func_ov031_02201d58(ipHeader, (unsigned short*)tcpHeader, connection) != 0) return connection;
+                if (IsSegmentForConnection_ov031_02201d58(ipHeader, (unsigned short*)tcpHeader, connection) != 0) return connection;
             }
             context = context->pNext_68_;
         } while (context);
@@ -1265,11 +1265,11 @@ extern "C" ARM void ReadTCPSegmentSizeLimit_ov031_02201e70(void *tcpHeader, void
     } while (remainingLength-- != 0);
 }
 
-// USA: func_ov031_02201ef4
-extern "C" ARM int func_ov031_02201ef4(Type_ov031_02201ef4 arg0) {
-    Type_ov031_02201ef4 var0 = GetNextHopAddress_ov031_02200730(arg0);
-    if (var0 == 0) return 1;
-    return (int)FindMACAddress_ov031_02200bfc(var0);
+// USA: CanSkipARPRequest_ov031_02201ef4
+extern "C" ARM int CanSkipARPRequest_ov031_02201ef4(Type_ov031_02201ef4 ipAddress) {
+    Type_ov031_02201ef4 nextHopAddress = GetNextHopAddress_ov031_02200730(ipAddress);
+    if (nextHopAddress == 0) return 1;
+    return (int)FindMACAddress_ov031_02200bfc(nextHopAddress);
 }
 
 struct Struct_ov031_02201f10 {
@@ -1279,7 +1279,7 @@ struct Struct_ov031_02201f10 {
 
 // USA: SendTCPControlSegment_ov031_02201f10
 extern "C" ARM void SendTCPControlSegment_ov031_02201f10(Struct_ov031_02201f10* connection, int tcpFlags, int arg2) {
-    if (func_ov031_02201ef4(connection->remoteIPAddress_1c_) ||
+    if (CanSkipARPRequest_ov031_02201ef4(connection->remoteIPAddress_1c_) ||
         gContextScheduler_02111304.activeContext != &data_ov031_0224cbe8) {
         SendTCPSegment_ov031_02201550((unsigned char*)0, 0, (Struct_ov031_02201550*)connection, tcpFlags, arg2);
     } else {
@@ -1385,36 +1385,36 @@ void CycleCurrentPriorityContexts(void);
 
 struct Struct_ov031_0220225c { unsigned char unknown_0_[0xc]; unsigned short sourceIPAddressHigh_c_; unsigned short sourceIPAddressLow_e_; unsigned short destinationIPAddressHigh_10_; unsigned short destinationIPAddressLow_12_; };
 
-// USA: func_ov031_0220225c
-extern "C" ARM void func_ov031_0220225c(Struct_ov031_0220225c* arg0, void* arg1, int arg2) {
-	unsigned short var0 = arg0->destinationIPAddressLow_12_;
-	unsigned short var1 = arg0->destinationIPAddressHigh_10_;
-	unsigned short var2 = arg0->sourceIPAddressLow_e_;
-	unsigned short var3 = arg0->sourceIPAddressHigh_c_;
-	unsigned short var4 = (unsigned short)((var3 >> 8) | (var3 << 8));
-	unsigned short var5 = (unsigned short)((var2 >> 8) | (var2 << 8));
-	unsigned short var6 = (unsigned short)((var1 >> 8) | (var1 << 8));
-	unsigned short var7 = (unsigned short)((var0 >> 8) | (var0 << 8));
-	int var8 = ((unsigned int)var4 << 0x10) | var5;
-	int var9 = ((unsigned int)var6 << 0x10) | var7;
+// USA: ProcessConnectRequest_ov031_0220225c
+extern "C" ARM void ProcessConnectRequest_ov031_0220225c(Struct_ov031_0220225c* ipHeader, void* tcpHeader, int payloadLength) {
+	unsigned short destinationAddressLow = ipHeader->destinationIPAddressLow_12_;
+	unsigned short destinationAddressHigh = ipHeader->destinationIPAddressHigh_10_;
+	unsigned short sourceAddressLow = ipHeader->sourceIPAddressLow_e_;
+	unsigned short sourceAddressHigh = ipHeader->sourceIPAddressHigh_c_;
+	unsigned short swappedSourceAddressHigh = (unsigned short)((sourceAddressHigh >> 8) | (sourceAddressHigh << 8));
+	unsigned short swappedSourceAddressLow = (unsigned short)((sourceAddressLow >> 8) | (sourceAddressLow << 8));
+	unsigned short swappedDestinationAddressHigh = (unsigned short)((destinationAddressHigh >> 8) | (destinationAddressHigh << 8));
+	unsigned short swappedDestinationAddressLow = (unsigned short)((destinationAddressLow >> 8) | (destinationAddressLow << 8));
+	int sourceIPAddress = ((unsigned int)swappedSourceAddressHigh << 0x10) | swappedSourceAddressLow;
+	int destinationIPAddress = ((unsigned int)swappedDestinationAddressHigh << 0x10) | swappedDestinationAddressLow;
 
-	if (!AreIPAddressesUsable_ov031_02201b94(var8, var9)) {
+	if (!AreIPAddressesUsable_ov031_02201b94(sourceIPAddress, destinationIPAddress)) {
 		return;
 	}
-	if (AnswerConnectRequestOnKnownConnection_ov031_022021d4(arg0, arg1, arg2) != 0) {
+	if (AnswerConnectRequestOnKnownConnection_ov031_022021d4(ipHeader, tcpHeader, payloadLength) != 0) {
 		return;
 	}
-	void* var10 = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
-	if (var10 != NULL) {
-		AnswerConnectRequest_ov031_022020e8((Struct_ov031_022020e8*)arg0, (Struct_ov031_022020e8_2*)arg1, (Struct_ov031_022020e8_3*)var10);
+	void* connection = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)ipHeader, (Struct_ov031_02201c84_4*)tcpHeader);
+	if (connection != NULL) {
+		AnswerConnectRequest_ov031_022020e8((Struct_ov031_022020e8*)ipHeader, (Struct_ov031_022020e8_2*)tcpHeader, (Struct_ov031_022020e8_3*)connection);
 		return;
 	}
 	CycleCurrentPriorityContexts();
-	var10 = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)arg0, (Struct_ov031_02201c84_4*)arg1);
-	if (var10 == NULL) {
+	connection = FindConnectionAwaitingConnectRequest_ov031_02201c84((Struct_ov031_02201c84_3*)ipHeader, (Struct_ov031_02201c84_4*)tcpHeader);
+	if (connection == NULL) {
 		return;
 	}
-	AnswerConnectRequest_ov031_022020e8((Struct_ov031_022020e8*)arg0, (Struct_ov031_022020e8_2*)arg1, (Struct_ov031_022020e8_3*)var10);
+	AnswerConnectRequest_ov031_022020e8((Struct_ov031_022020e8*)ipHeader, (Struct_ov031_022020e8_2*)tcpHeader, (Struct_ov031_022020e8_3*)connection);
 }
 
 struct Struct_ov031_02202334 {
@@ -1653,7 +1653,7 @@ extern "C" ARM void ProcessTCPSegment_ov031_0220284c(void* ipHeader, Struct_ov03
     switch (tcpHeader->flags_d_ & 0x17) {
     case 0x2:
         if (tcpHeader->flags_d_ & 0x28) return;
-        func_ov031_0220225c((Struct_ov031_0220225c*)ipHeader, tcpHeader, length);
+        ProcessConnectRequest_ov031_0220225c((Struct_ov031_0220225c*)ipHeader, tcpHeader, length);
         return;
     case 0x12:
         if (tcpHeader->flags_d_ & 0x28) return;
@@ -1686,49 +1686,49 @@ typedef int (*Type_ov031_0220296c)(void*, unsigned int, void*);
 
 #define SwapBytes16_0220296c(v) (unsigned short)(((v) >> 8) | ((v) << 8))
 
-// USA: func_ov031_0220296c
-extern "C" ARM void func_ov031_0220296c(Struct_ov031_0220296c* arg0, void* arg1, unsigned int arg2) {
-    unsigned char* var0;
-    if (*(unsigned short*)((unsigned char*)arg1 + 6) != 0) {
-        if (IsSegmentChecksumWrong_ov031_022006a0(arg1, arg2, arg0, 0x11)) return;
+// USA: ProcessUDPPacket_ov031_0220296c
+extern "C" ARM void ProcessUDPPacket_ov031_0220296c(Struct_ov031_0220296c* ipHeader, void* udpHeader, unsigned int length) {
+    unsigned char* connection;
+    if (*(unsigned short*)((unsigned char*)udpHeader + 6) != 0) {
+        if (IsSegmentChecksumWrong_ov031_022006a0(udpHeader, length, ipHeader, 0x11)) return;
     }
-    int var1 = DisableIRQInterrupts();
-    ProcessorContext* var2 = gContextScheduler_02111304.firstContext;
-    if (var2 != NULL) {
+    int priorState = DisableIRQInterrupts();
+    ProcessorContext* context = gContextScheduler_02111304.firstContext;
+    if (context != NULL) {
         do {
-            var0 = (unsigned char*)var2->unknown_A4;
-            if (var0 != NULL && *(unsigned int*)var0 != 0 && var0[8] == 0xa &&
-                *(unsigned short*)(var0 + 0xa) == SwapBytes16_0220296c(*(unsigned short*)((unsigned char*)arg1 + 2)) &&
-                (*(unsigned short*)(var0 + 0x18) == 0 ||
-                 *(unsigned short*)(var0 + 0x18) == SwapBytes16_0220296c(*(unsigned short*)arg1)) &&
-                (*(unsigned int*)(var0 + 0x1c) == 0 || *(unsigned int*)(var0 + 0x1c) == 0xffffffff ||
-                 *(unsigned int*)(var0 + 0x1c) == (((unsigned int)SwapBytes16_0220296c(arg0->sourceIPAddressHigh_c_) << 16) | SwapBytes16_0220296c(arg0->sourceIPAddressLow_e_)))) {
-                *(unsigned int*)(var0 + 0x14) = ((unsigned int)SwapBytes16_0220296c(arg0->destinationIPAddressHigh_10_) << 16) | SwapBytes16_0220296c(arg0->destinationIPAddressLow_12_);
-                if (*(unsigned int*)(var0 + 0x1c) == 0) {
-                    *(unsigned int*)(var0 + 0x1c) = ((unsigned int)SwapBytes16_0220296c(arg0->sourceIPAddressHigh_c_) << 16) | SwapBytes16_0220296c(arg0->sourceIPAddressLow_e_);
-                    *(unsigned short*)(var0 + 0x18) = SwapBytes16_0220296c(*(unsigned short*)arg1);
+            connection = (unsigned char*)context->unknown_A4;
+            if (connection != NULL && *(unsigned int*)connection != 0 && connection[8] == 0xa &&
+                *(unsigned short*)(connection + 0xa) == SwapBytes16_0220296c(*(unsigned short*)((unsigned char*)udpHeader + 2)) &&
+                (*(unsigned short*)(connection + 0x18) == 0 ||
+                 *(unsigned short*)(connection + 0x18) == SwapBytes16_0220296c(*(unsigned short*)udpHeader)) &&
+                (*(unsigned int*)(connection + 0x1c) == 0 || *(unsigned int*)(connection + 0x1c) == 0xffffffff ||
+                 *(unsigned int*)(connection + 0x1c) == (((unsigned int)SwapBytes16_0220296c(ipHeader->sourceIPAddressHigh_c_) << 16) | SwapBytes16_0220296c(ipHeader->sourceIPAddressLow_e_)))) {
+                *(unsigned int*)(connection + 0x14) = ((unsigned int)SwapBytes16_0220296c(ipHeader->destinationIPAddressHigh_10_) << 16) | SwapBytes16_0220296c(ipHeader->destinationIPAddressLow_12_);
+                if (*(unsigned int*)(connection + 0x1c) == 0) {
+                    *(unsigned int*)(connection + 0x1c) = ((unsigned int)SwapBytes16_0220296c(ipHeader->sourceIPAddressHigh_c_) << 16) | SwapBytes16_0220296c(ipHeader->sourceIPAddressLow_e_);
+                    *(unsigned short*)(connection + 0x18) = SwapBytes16_0220296c(*(unsigned short*)udpHeader);
                 }
-                if (*(unsigned int*)(var0 + 0x44) == 0) {
-                    unsigned int var3 = *(unsigned int*)(var0 + 0x3c);
-                    if (arg2 - 8 > var3) {
-                        *(unsigned int*)(var0 + 0x44) = var3;
+                if (*(unsigned int*)(connection + 0x44) == 0) {
+                    unsigned int receiveBufferSize = *(unsigned int*)(connection + 0x3c);
+                    if (length - 8 > receiveBufferSize) {
+                        *(unsigned int*)(connection + 0x44) = receiveBufferSize;
                     } else {
-                        *(unsigned int*)(var0 + 0x44) = arg2 - 8;
+                        *(unsigned int*)(connection + 0x44) = length - 8;
                     }
-                    VectorizedInvertedMemcpy((unsigned char*)arg1 + 8, *(void**)(var0 + 0x40), *(unsigned int*)(var0 + 0x44));
-                    if (*(unsigned int*)(var0 + 4) == 3) {
-                        *(unsigned int*)(var0 + 4) = 0;
-                        MarkContextReadyAndSwitch(*(ProcessorContext**)var0);
-                    } else if (*(Type_ov031_0220296c*)(var0 + 0x38) != NULL) {
-                        if ((*(Type_ov031_0220296c*)(var0 + 0x38))(*(void**)(var0 + 0x40), *(unsigned int*)(var0 + 0x44), var0) != 0) {
-                            *(unsigned int*)(var0 + 0x44) = 0;
+                    VectorizedInvertedMemcpy((unsigned char*)udpHeader + 8, *(void**)(connection + 0x40), *(unsigned int*)(connection + 0x44));
+                    if (*(unsigned int*)(connection + 4) == 3) {
+                        *(unsigned int*)(connection + 4) = 0;
+                        MarkContextReadyAndSwitch(*(ProcessorContext**)connection);
+                    } else if (*(Type_ov031_0220296c*)(connection + 0x38) != NULL) {
+                        if ((*(Type_ov031_0220296c*)(connection + 0x38))(*(void**)(connection + 0x40), *(unsigned int*)(connection + 0x44), connection) != 0) {
+                            *(unsigned int*)(connection + 0x44) = 0;
                         }
                     }
                 }
                 break;
             }
-            var2 = var2->pNext;
-        } while (var2 != NULL);
+            context = context->pNext;
+        } while (context != NULL);
     }
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(priorState);
 }

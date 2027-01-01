@@ -53,41 +53,41 @@ extern "C" void FreeViewerMenuTables_ov015_0218b828(Struct_02000c9c_53* menuTabl
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov015_021933bc
-extern "C" ARM void func_ov015_021933bc(Struct_ov015_02190acc* arg0)
+// USA: DestroyCharaViewer_ov015_021933bc
+extern "C" ARM void DestroyCharaViewer_ov015_021933bc(Struct_ov015_02190acc* scene)
 {
-    Struct_ov015_02190e88* var0 = arg0->unknown_2c_;
-    while (var0 != NULL)
+    Struct_ov015_02190e88* modelNode = scene->unknown_2c_;
+    while (modelNode != NULL)
     {
-        FreeViewerModelBuffers_ov015_0218f0c4(var0->pModel_0_);
-        func_02012da4(&gMainHeap_02114e20, var0->pModel_0_);
-        Struct_ov015_02190e88* var1 = var0;
-        var0 = var0->pNext_4_;
-        func_02012da4(&gMainHeap_02114e20, var1);
+        FreeViewerModelBuffers_ov015_0218f0c4(modelNode->pModel_0_);
+        func_02012da4(&gMainHeap_02114e20, modelNode->pModel_0_);
+        Struct_ov015_02190e88* freedNode = modelNode;
+        modelNode = modelNode->pNext_4_;
+        func_02012da4(&gMainHeap_02114e20, freedNode);
     }
-    for (int var2 = 0; var2 < 4; var2++)
+    for (int i = 0; i < 4; i++)
     {
-        if (arg0->unknown_c4_[var2].pTextureArenas_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_c4_[var2].pTextureArenas_0_);
-        if (arg0->unknown_e4_[var2].pTextureArenas_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_e4_[var2].pTextureArenas_0_);
-        if (arg0->unknown_104_[var2].pTextureArenas_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_104_[var2].pTextureArenas_0_);
+        if (scene->unknown_c4_[i].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, scene->unknown_c4_[i].pTextureArenas_0_);
+        if (scene->unknown_e4_[i].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, scene->unknown_e4_[i].pTextureArenas_0_);
+        if (scene->unknown_104_[i].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, scene->unknown_104_[i].pTextureArenas_0_);
     }
-    func_02012da4(&gMainHeap_02114e20, arg0->unknown_88_.GetSignedAllocator());
-    func_02012da4(&gMainHeap_02114e20, arg0->unknown_9c_.GetSignedAllocator());
-    func_02012da4(&gMainHeap_02114e20, arg0->unknown_b0_.GetSignedAllocator());
-    arg0->unknown_88_.Destroy();
-    arg0->unknown_9c_.Destroy();
-    arg0->unknown_b0_.Destroy();
-    FreeViewerMenuTables_ov015_0218b828(&arg0->unknown_3c_);
-    if (arg0->unknown_84_ != NULL)
+    func_02012da4(&gMainHeap_02114e20, scene->unknown_88_.GetSignedAllocator());
+    func_02012da4(&gMainHeap_02114e20, scene->unknown_9c_.GetSignedAllocator());
+    func_02012da4(&gMainHeap_02114e20, scene->unknown_b0_.GetSignedAllocator());
+    scene->unknown_88_.Destroy();
+    scene->unknown_9c_.Destroy();
+    scene->unknown_b0_.Destroy();
+    FreeViewerMenuTables_ov015_0218b828(&scene->unknown_3c_);
+    if (scene->unknown_84_ != NULL)
     {
-        func_02012da4(&gMainHeap_02114e20, arg0->unknown_84_);
-        arg0->unknown_84_ = NULL;
+        func_02012da4(&gMainHeap_02114e20, scene->unknown_84_);
+        scene->unknown_84_ = NULL;
     }
-    if (arg0->unknown_344_ == NULL)
+    if (scene->unknown_344_ == NULL)
         return;
-    func_02012da4(&gMainHeap_02114e20, arg0->unknown_344_);
-    arg0->unknown_344_ = NULL;
+    func_02012da4(&gMainHeap_02114e20, scene->unknown_344_);
+    scene->unknown_344_ = NULL;
 }

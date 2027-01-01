@@ -10,7 +10,7 @@ struct Struct_ov031_02246083 {
     unsigned char byteOrder_0_[0x18];
 };
 
-extern "C" void func_ov031_02215b64(void* arg0, unsigned char* arg1, int arg2, int arg3);
+extern "C" void DecodeBase64_ov031_02215b64(void* encodedText, unsigned char* outBytes, int encodedLength, int bufferSize);
 
 extern Struct_ov031_02246083 gSSIDDescrambleByteOrder_ov031_02246083;
 extern Struct_ov031_02249ad4 gSSIDXorKeys_ov031_02249ad4;
@@ -19,7 +19,7 @@ extern Struct_ov031_02249ad4 gSSIDXorKeys_ov031_02249ad4;
 extern "C" ARM void DescrambleSSID_ov031_022157f8(void* ssid, unsigned char* descrambledSSID) {
     Struct_ov031_02246083 byteOrder = gSSIDDescrambleByteOrder_ov031_02246083;
 
-    func_ov031_02215b64(ssid, descrambledSSID, 0x20, 0x18);
+    DecodeBase64_ov031_02215b64(ssid, descrambledSSID, 0x20, 0x18);
 
     for (int i = 0; i < 0x18; i++) {
         descrambledSSID[i] ^= gSSIDXorKeys_ov031_02249ad4.pFirstXorKey_8_[i];

@@ -140,9 +140,9 @@ struct Struct_ov025_021dbe10 {
     int unknown_0_;
     unsigned short stateTimer_4_;
     unsigned short reflectTimer_6_;
-    int unknown_8_;
+    int isViewPrepared_8_;
     int unknown_c_;
-    int unknown_10_;
+    int updateCount_10_;
 };
 inline struct Struct_ov025_021dbe10& inline_ov025_021dcf14() {
     static struct Struct_ov025_021dbe10 s;
@@ -691,7 +691,7 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
 extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
-extern "C" int func_ov025_021ed564(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int FindBattleMessage_ov025_021ed564(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void StartSlowMotion_ov000_02163440(void* battleScene, short slowMotionSpeed, unsigned short slowMotionTime, unsigned short slowMotionDelay);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int GetTargetCombatantIndex_ov000_0215ff80(char*, int);
@@ -842,7 +842,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                     messageId = 0x7e;
                 }
                 unsigned short queuedMessageId = messageId;
-                if (func_ov025_021ed564(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0) < 0) {
+                if (FindBattleMessage_ov025_021ed564(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0) < 0) {
                     InsertBattleMessage_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
                 }
             }

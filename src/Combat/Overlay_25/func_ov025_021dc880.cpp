@@ -15,37 +15,37 @@ struct Struct_ov025_021dbe10 {
     int unknown_0_;
     unsigned short stateTimer_4_;
     unsigned short reflectTimer_6_;
-    int unknown_8_;
+    int isViewPrepared_8_;
     int unknown_c_;
-    int unknown_10_;
+    int updateCount_10_;
 };
 extern "C" struct Struct_ov025_021dbe10 _ZZ21inline_ov025_021dcf14vE1s;
 
-// USA: func_ov025_021dc880
-extern "C" ARM void func_ov025_021dc880(unsigned char* arg0) {
+// USA: UpdateActionWithoutBACTEntry_ov025_021dc880
+extern "C" ARM void UpdateActionWithoutBACTEntry_ov025_021dc880(unsigned char* battleScene) {
     GetGameResources();
-    GetCombatantSlots_ov000_02163524(arg0);
-    void* var0 = GetMessageWindow_020421a0();
+    GetCombatantSlots_ov000_02163524(battleScene);
+    void* messageWindow = GetMessageWindow_020421a0();
 
-    if (_ZZ21inline_ov025_021dcf14vE1s.unknown_8_ == 0) {
+    if (_ZZ21inline_ov025_021dcf14vE1s.isViewPrepared_8_ == 0) {
 #if defined(jpn)
-        AimBattleCameraAtObjects_ov000_0216dbf0(arg0 + 0xb94, 0, 0, 0);
+        AimBattleCameraAtObjects_ov000_0216dbf0(battleScene + 0xb94, 0, 0, 0);
 #else
-        AimBattleCameraAtObjects_ov000_0216dbf0(arg0 + 0xc18, 0, 0, 0);
+        AimBattleCameraAtObjects_ov000_0216dbf0(battleScene + 0xc18, 0, 0, 0);
 #endif
-        SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 1);
-        CloseMessageWindow_02043124(var0);
-        _ZZ21inline_ov025_021dcf14vE1s.unknown_8_ = 1;
+        SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 1);
+        CloseMessageWindow_02043124(messageWindow);
+        _ZZ21inline_ov025_021dcf14vE1s.isViewPrepared_8_ = 1;
     }
 
-    if (_ZZ21inline_ov025_021dcf14vE1s.unknown_8_ != 1) {
+    if (_ZZ21inline_ov025_021dcf14vE1s.isViewPrepared_8_ != 1) {
         return;
     }
 
-    if (++_ZZ21inline_ov025_021dcf14vE1s.unknown_10_ == 15) {
-        DisplayActionTargetResults_ov025_021d8a40(arg0, (struct Struct_ov025_021d8a40*)GetCurrentBattleAction_ov000_02160f20(arg0));
+    if (++_ZZ21inline_ov025_021dcf14vE1s.updateCount_10_ == 15) {
+        DisplayActionTargetResults_ov025_021d8a40(battleScene, (struct Struct_ov025_021d8a40*)GetCurrentBattleAction_ov000_02160f20(battleScene));
     }
-    if (_ZZ21inline_ov025_021dcf14vE1s.unknown_10_ == 60) {
-        AdvanceToNextBattleAction_ov025_021def30(arg0);
+    if (_ZZ21inline_ov025_021dcf14vE1s.updateCount_10_ == 60) {
+        AdvanceToNextBattleAction_ov025_021def30(battleScene);
     }
 }

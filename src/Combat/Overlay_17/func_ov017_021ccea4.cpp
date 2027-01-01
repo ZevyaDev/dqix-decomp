@@ -13,26 +13,26 @@ struct Struct_ov017_021ccea4 {
     unsigned char memberIndex_4_0_ : 3;
     unsigned char spellCount_4_3_ : 4;
     unsigned char unknown_4_7_ : 1;
-    unsigned char unknown_5_[15];
+    unsigned char spellIds_5_[15];
 };
 
-// USA: func_ov017_021ccea4
-extern "C" ARM void func_ov017_021ccea4(int arg0, unsigned char* arg1, int arg2) {
-    void* var0 = func_0202ae24();
-    Struct_ov017_021ccea4 var1;
-    var1.kind_0_ = 0xf;
-    var1.memberIndex_4_0_ = arg0;
-    int var2 = 0;
-    int var3 = 0;
-    while (var2 < arg2) {
-        int var4;
-        for (var4 = 0; var4 < 15; var4++) {
-            if (arg2 <= var2 + var4) break;
-            var1.unknown_5_[var4] = arg1[var3 * 15 + var4];
+// USA: SendLearnedSpells_ov017_021ccea4
+extern "C" ARM void SendLearnedSpells_ov017_021ccea4(int memberIndex, unsigned char* learnedSpellIds, int learnedSpellCount) {
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021ccea4 packet;
+    packet.kind_0_ = 0xf;
+    packet.memberIndex_4_0_ = memberIndex;
+    int sentCount = 0;
+    int packetIndex = 0;
+    while (sentCount < learnedSpellCount) {
+        int i;
+        for (i = 0; i < 15; i++) {
+            if (learnedSpellCount <= sentCount + i) break;
+            packet.spellIds_5_[i] = learnedSpellIds[packetIndex * 15 + i];
         }
-        var1.spellCount_4_3_ = var4;
-        QueueOutgoingPacket_0205e330(var0, &var1, 0);
-        var2 += var1.spellCount_4_3_;
-        var3++;
+        packet.spellCount_4_3_ = i;
+        QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+        sentCount += packet.spellCount_4_3_;
+        packetIndex++;
     }
 }

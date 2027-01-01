@@ -8,7 +8,7 @@ struct Queue_02038598_5;
 struct Struct_020d805c;
 struct MessageWindow_020465c0;
 struct Struct_02000c9c_62;
-struct Struct_ov017_021d2d64_2 { unsigned char result_0_; unsigned short amount_2_; unsigned char unknown_4_; };
+struct Struct_ov017_021d2d64_2 { unsigned char result_0_; unsigned short amount_2_; unsigned char isReplyPending_4_; };
 
 struct Struct_ov017_021d2d64_3 {
     short amount_0_0_ : 11;
@@ -72,7 +72,7 @@ struct Struct_ov017_021d6ce8_2 {
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void CopyMemberRecovery_ov017_021d2d00(void* destination, void* source);
-extern "C" void func_ov017_021d35f8(Struct_ov017_021d2d64_2* arg0);
+extern "C" void ClearFieldActionEffectResult_ov017_021d35f8(Struct_ov017_021d2d64_2* effectResult);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
@@ -129,8 +129,8 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
     unsigned char memberCount = reply.memberCount_7_;
     signed char* memberIndices = reply.memberIndices_4_;
     for (int i = 0; i < 4; i++) {
-        func_ov017_021d35f8(&effectResults[i]);
-        func_ov017_021d35f8(&secondEffectResults[i]);
+        ClearFieldActionEffectResult_ov017_021d35f8(&effectResults[i]);
+        ClearFieldActionEffectResult_ov017_021d35f8(&secondEffectResults[i]);
     }
     int fieldMenuTask = (int)gameResources->unknown_ptr_array_371c[0];
 

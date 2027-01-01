@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetStringLength_ov031_022415a8(const char* string);
-extern "C" int func_ov031_0223ffb0(void* arg0, const char* arg1, int arg2);
+extern "C" int ChangeMultipartBoundaryIfInValue_ov031_0223ffb0(void* request, const char* value, int valueLength);
 extern "C" int SetHTTPNameValue_ov031_0223fe20(void* list, void* name, const char* value, int entrySize);
 
 // USA: AddHTTPFormField_ov031_02240074
@@ -11,7 +11,7 @@ extern "C" ARM int AddHTTPFormField_ov031_02240074(int* request, void* fieldKey,
 		return isAdded;
 	}
 	int valueLength = GetStringLength_ov031_022415a8(value);
-	if (func_ov031_0223ffb0(request, value, valueLength) != 0) {
+	if (ChangeMultipartBoundaryIfInValue_ov031_0223ffb0(request, value, valueLength) != 0) {
 		isAdded = SetHTTPNameValue_ov031_0223fe20((char*)request + 0x38, fieldKey, value, 0x18);
 		if (isAdded != 0) {
 			void* firstField = *(void**)((char*)request + 0x38);

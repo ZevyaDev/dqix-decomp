@@ -84,7 +84,7 @@ struct Struct_ov006_0215cc70_3 {
     int inline_ov006_0215cc70() { return (flags_394_ & 0x40) != 0; }
 };
 
-extern "C" Struct_ov006_0215cc70* func_ov006_0215fd60(void*, short*, unsigned char*, int);
+extern "C" Struct_ov006_0215cc70* FindKrakPotRecipeByIngredients_ov006_0215fd60(void*, short*, unsigned char*, int);
 extern "C" int CalculateAlchemyRecipeChance_ov006_02153f24(void* recipeBook, int recipeId);
 struct Struct_ov006_02159094;
 extern "C" void RemoveLastKrakPotChosenIngredient_ov006_02159094(Struct_ov006_02159094*);
@@ -97,7 +97,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item);
 extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(Struct_ov006_0215cc70_3* menu);
 extern "C" int UpdateKrakPotYesNoChoice_ov006_02159e50(Struct_ov006_0215cc70_3* menu);
-extern "C" int func_ov006_021570b4(char*);
+extern "C" int IsAnyItemSpriteLoadPending_ov006_021570b4(char*);
 void* GetBTRandom(void);
 struct Random;
 unsigned int NextRandomMax(Random*, int);
@@ -153,7 +153,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
         Struct_ov006_0215cc70* recipe;
         menu->isResultShown_3b4_ = 0;
         menu->batchCount_387_ = 0;
-        recipe = func_ov006_0215fd60(menu, menu->ingredientIds_378_, menu->ingredientCounts_38c_, (int)&menu->batchCount_387_);
+        recipe = FindKrakPotRecipeByIngredients_ov006_0215fd60(menu, menu->ingredientIds_378_, menu->ingredientCounts_38c_, (int)&menu->batchCount_387_);
         menu->pRecipe_34_ = recipe;
         if (recipe != 0) {
             menu->recipeChance_382_ = CalculateAlchemyRecipeChance_ov006_02153f24(menu->recipeBook_74_, recipe->recipeId_0_);
@@ -201,7 +201,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->step_390_ = 0x78;
         }
     } else if (menu->step_390_ == 5) {
-        if (func_ov006_021570b4((char*)krakPotMainScreen) == 0) {
+        if (IsAnyItemSpriteLoadPending_ov006_021570b4((char*)krakPotMainScreen) == 0) {
             menu->flags_394_ &= ~0x40;
             bool hasAlchemiracleRecipe = false;
             if (menu->pRecipe_34_ != 0 && menu->pRecipe_34_->alchemiracleRecipeId_14_ > 0) {
@@ -258,7 +258,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->step_390_++;
         }
     } else if (menu->step_390_ == 8) {
-        if (func_ov006_021570b4((char*)krakPotMainScreen) == 0) {
+        if (IsAnyItemSpriteLoadPending_ov006_021570b4((char*)krakPotMainScreen) == 0) {
             if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
                 short messageId = 0x13;
                 menu->step_390_++;

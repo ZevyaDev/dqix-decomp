@@ -6,10 +6,10 @@ extern char gOverlay34BackgroundLoaderVtable_ov034_022a2a48[12];
 
 struct Struct_ov034_022a29b8 { void* pVtable_0_; };
 
-// USA: func_ov034_022a29b8
-extern "C" ARM void* func_ov034_022a29b8(struct Struct_ov034_022a29b8* arg0) {
-	arg0->pVtable_0_ = &gBackgroundLoaderVtable_ov034_022a2a54;
-	((BackgroundLoader*)(arg0))->InitializeOrReset();
-	arg0->pVtable_0_ = &gOverlay34BackgroundLoaderVtable_ov034_022a2a48;
-	return arg0;
+// USA: ConstructOverlay34BackgroundLoader_ov034_022a29b8
+extern "C" ARM void* ConstructOverlay34BackgroundLoader_ov034_022a29b8(struct Struct_ov034_022a29b8* backgroundLoader) {
+	backgroundLoader->pVtable_0_ = &gBackgroundLoaderVtable_ov034_022a2a54;
+	((BackgroundLoader*)(backgroundLoader))->InitializeOrReset();
+	backgroundLoader->pVtable_0_ = &gOverlay34BackgroundLoaderVtable_ov034_022a2a48;
+	return backgroundLoader;
 }

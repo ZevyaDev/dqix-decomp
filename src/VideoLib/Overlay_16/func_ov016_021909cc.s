@@ -1,6 +1,6 @@
 	.section .rodata
 
-	.global func_ov016_021909cc
+	.global DecodeMovieBuiltInTableAudioBlock_ov016_021909cc
 	.global data_ov016_02191d78
 	.global data_ov016_02193e78
 	.global gMovieFrameDecodeCode_ov016_02195f78
@@ -8,7 +8,7 @@
 	.global data_ov016_0219ca60
 	.global data_ov016_0219cbe0
 
-func_ov016_021909cc:
+DecodeMovieBuiltInTableAudioBlock_ov016_021909cc:
 	.word 0xea000281, 0xffff8067, 0xffff8134, 0xffff8200
 	.word 0xffff82cd, 0xffff839a, 0xffff8467, 0xffff8534
 	.word 0xffff8600, 0xffff8801, 0xffff8b33, 0xffff8e67

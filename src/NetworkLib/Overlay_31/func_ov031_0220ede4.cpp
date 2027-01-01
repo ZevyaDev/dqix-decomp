@@ -14,23 +14,23 @@ struct Struct_ov031_0220ede4_2 {
     Struct_ov031_0220ede4 *pFirstEntry_4_;
 };
 
-// USA: func_ov031_0220ede4
-extern "C" ARM Struct_ov031_0220ede4 *func_ov031_0220ede4(unsigned char *arg0) {
-    char *var0 = (char *)GetAccessPointConnection_ov031_0220d60c() + 0x2000;
-    Struct_ov031_0220ede4 *var1 = NULL;
-    Struct_ov031_0220ede4_2 *var2 = *(Struct_ov031_0220ede4_2 **)(var0 + 0x270);
-    if (arg0 == NULL) return var1;
-    if (var2 != NULL) {
-        unsigned int var3 = *(unsigned int *)(var0 + 0x274);
-        if (var3 > 0xc) {
-            var1 = var2->pFirstEntry_4_;
-            if (var1 != NULL) {
+// USA: GetFoundAccessPointEntryByMACAddress_ov031_0220ede4
+extern "C" ARM Struct_ov031_0220ede4 *GetFoundAccessPointEntryByMACAddress_ov031_0220ede4(unsigned char *macAddress) {
+    char *listFields = (char *)GetAccessPointConnection_ov031_0220d60c() + 0x2000;
+    Struct_ov031_0220ede4 *listEntry = NULL;
+    Struct_ov031_0220ede4_2 *foundAccessPointList = *(Struct_ov031_0220ede4_2 **)(listFields + 0x270);
+    if (macAddress == NULL) return listEntry;
+    if (foundAccessPointList != NULL) {
+        unsigned int foundAccessPointListSize = *(unsigned int *)(listFields + 0x274);
+        if (foundAccessPointListSize > 0xc) {
+            listEntry = foundAccessPointList->pFirstEntry_4_;
+            if (listEntry != NULL) {
                 do {
-                    if (AreMACAddressesEqual_ov031_0220f368((unsigned char *)var1 + 0x14, arg0) != 0) break;
-                    var1 = var1->pNext_c_;
-                } while (var1 != NULL);
+                    if (AreMACAddressesEqual_ov031_0220f368((unsigned char *)listEntry + 0x14, macAddress) != 0) break;
+                    listEntry = listEntry->pNext_c_;
+                } while (listEntry != NULL);
             }
         }
     }
-    return var1;
+    return listEntry;
 }

@@ -5,21 +5,21 @@ extern unsigned short* gDownloadPlayState_ov031_02290d14;
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 
-// USA: func_ov031_02239188
-extern "C" ARM int func_ov031_02239188(int arg0) {
-    unsigned int var0 = DisableIRQInterrupts();
-    unsigned short var1 = 1 << arg0;
-    if (!(gDownloadPlayState_ov031_02290d14[1] & var1)) {
-        SetIRQInterruptState(var0);
+// USA: GetDownloadPlayChildState_ov031_02239188
+extern "C" ARM int GetDownloadPlayChildState_ov031_02239188(int childId) {
+    unsigned int priorState = DisableIRQInterrupts();
+    unsigned short childBit = 1 << childId;
+    if (!(gDownloadPlayState_ov031_02290d14[1] & childBit)) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
-    unsigned short var2[7];
-    VectorizedInvertedMemcpy(gDownloadPlayState_ov031_02290d14, var2, 0xe);
-    SetIRQInterruptState(var0);
-    if (var2[2] & var1) return 2;
-    if (var2[3] & var1) return 3;
-    if (var2[4] & var1) return 4;
-    if (var2[5] & var1) return 5;
-    if (var2[6] & var1) return 6;
+    unsigned short stateAndChildMasks[7];
+    VectorizedInvertedMemcpy(gDownloadPlayState_ov031_02290d14, stateAndChildMasks, 0xe);
+    SetIRQInterruptState(priorState);
+    if (stateAndChildMasks[2] & childBit) return 2;
+    if (stateAndChildMasks[3] & childBit) return 3;
+    if (stateAndChildMasks[4] & childBit) return 4;
+    if (stateAndChildMasks[5] & childBit) return 5;
+    if (stateAndChildMasks[6] & childBit) return 6;
     return 1;
 }

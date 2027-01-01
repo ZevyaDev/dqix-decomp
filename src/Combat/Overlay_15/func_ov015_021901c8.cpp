@@ -36,7 +36,7 @@ extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void WriteAndLoadViewMatrix_020c57d4(int eyePosition, int upDirection, int targetPosition, int isLoadedAsPositionVector, void* outMatrix);
 extern "C" void SetOrthographicProjection_020c5770(int top, int bottom, int left, int right, int nearPlane, int farPlane, int matrixScale, int isLoadedAsProjection, void* projectionMatrix);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
-extern "C" void func_ov015_02190348(void* arg0);
+extern "C" void DrawViewerScene_ov015_02190348(void* scene);
 extern "C" void RedrawViewerMenu_ov015_02190428(void* scene);
 extern "C" void DrawViewerInfoText_ov015_0219050c(void* scene);
 
@@ -65,7 +65,7 @@ extern "C" ARM void DrawCharaViewer_ov015_021901c8(void* scene)
         UpdateCamera_0202e0a4(camera);
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();
-    func_ov015_02190348(scene);
+    DrawViewerScene_ov015_02190348(scene);
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     GXFIFO_MATRIX_MODE = 0;

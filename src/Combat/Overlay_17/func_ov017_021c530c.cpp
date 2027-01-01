@@ -17,10 +17,10 @@ extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigne
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
-extern "C" int func_ov017_021c5bf8(int arg0, int arg1);
+extern "C" int IsBattleJoinCompleteForMember_ov017_021c5bf8(int memberIndex, int battleId);
 extern "C" void RefuseBattleRequest_ov017_021c5e28(int, int);
-extern "C" void func_ov017_021c5a8c(int arg0, int arg1);
-extern "C" int func_ov017_021c5a1c(int arg0);
+extern "C" void AcceptBattleRequest_ov017_021c5a8c(int protagonistObjectIndex, int battleId);
+extern "C" int IsFieldBattleIdValid_ov017_021c5a1c(int battleId);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" int SetBattleJoinDecision_0207d7f4(void* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining,
                              signed char ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
@@ -33,7 +33,7 @@ struct Struct_ov017_021c530c;
 extern "C" Struct_ov017_021c530c* func_ov017_021b8478(void* battleManager);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct Struct_ov017_021c530c_2 { unsigned short battleId_0_; unsigned short battleZoneId_2_; unsigned char isJoined_4_; unsigned char isScriptedBattle_5_; unsigned char isShipEncounter_6_; };
-extern "C" void func_ov017_021c5f00(Struct_ov017_021c530c_2* arg0);
+extern "C" void SendBattleRequestReply_ov017_021c5f00(Struct_ov017_021c530c_2* reply);
 struct Queue_02046b38;
 struct QueueNode_02046b38_2;
 extern "C" int IsNodeInQueue_02046b38(struct Queue_02046b38* queue, struct QueueNode_02046b38_2* node);
@@ -49,8 +49,8 @@ extern "C" int IsRecentBattleId_ov017_0219735c(unsigned char* gameResources, uns
 extern "C" void AddRecentBattleId_ov017_021972f8(void* gameResources, unsigned short battleId);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
-extern "C" unsigned short func_ov017_021bb9f4(void* arg0);
-extern "C" short func_ov017_021bb9fc(void* arg0);
+extern "C" unsigned short GetEventTaskState_ov017_021bb9f4(void* eventTask);
+extern "C" short GetEventTaskScriptedBattleId_ov017_021bb9fc(void* eventTask);
 extern "C" void SetEventTaskState_ov017_021bb9ec(void* eventTask, unsigned short state);
 extern "C" void* GetZone3D_02012fe4(void);
 
@@ -202,13 +202,13 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
         SendDayTimer_ov017_021cdaa0();
         if (!inline_ov017_021c530c(packet->battleId_4_)) {
             if (packet->isShipEncounter_9_ != 0) {
-                if (func_ov017_021c5bf8(protagonistObjectIndex, packet->battleId_4_) == 0) {
+                if (IsBattleJoinCompleteForMember_ov017_021c5bf8(protagonistObjectIndex, packet->battleId_4_) == 0) {
                     RefuseBattleRequest_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
                 } else {
-                    func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
+                    AcceptBattleRequest_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
                 }
-            } else if (func_ov017_021c5a1c(packet->battleId_4_)) {
-                if (func_ov017_021c5bf8(protagonistObjectIndex, packet->battleId_4_) == 0) {
+            } else if (IsFieldBattleIdValid_ov017_021c5a1c(packet->battleId_4_)) {
+                if (IsBattleJoinCompleteForMember_ov017_021c5bf8(protagonistObjectIndex, packet->battleId_4_) == 0) {
                     if (!IsNotLocalWirelessGuest_0202c508(func_0202ae18())) {
                         isHostJoined = false;
                     } else {
@@ -226,13 +226,13 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                         SetFieldMonsterState_02076ccc(monster, 9);
                     }
                 } else {
-                    func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
+                    AcceptBattleRequest_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
                 }
             } else {
                 RefuseBattleRequest_ov017_021c5e28(protagonistObjectIndex, packet->battleId_4_);
             }
         } else {
-            func_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
+            AcceptBattleRequest_ov017_021c5a8c(protagonistObjectIndex, packet->battleId_4_);
         }
         return;
     }
@@ -279,7 +279,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
             } else {
                 reply.isJoined_4_ = 0;
             }
-            func_ov017_021c5f00(&reply);
+            SendBattleRequestReply_ov017_021c5f00(&reply);
 
             if (joinDecision == 1) {
                 timeOfDayIndex = packet->timeOfDayIndex_10_;
@@ -325,7 +325,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                     QueueBattleRequestTask_ov017_021a7a74(gameResources, &request);
                 }
             }
-        } else if (func_ov017_021c5a1c(battleId)) {
+        } else if (IsFieldBattleIdValid_ov017_021c5a1c(battleId)) {
             if (!IsRecentBattleId_ov017_0219735c(gameResources, packet->battleId_4_)) {
                 AddRecentBattleId_ov017_021972f8(gameResources, packet->battleId_4_);
                 isFieldBattleJoined = TryJoinFieldBattle_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, packet->protagonistObjectIndex_8_);
@@ -335,7 +335,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                 reply.isJoined_4_ = isFieldBattleJoined;
                 reply.isScriptedBattle_5_ = 0;
                 reply.isShipEncounter_6_ = 0;
-                func_ov017_021c5f00(&reply);
+                SendBattleRequestReply_ov017_021c5f00(&reply);
                 if (isFieldBattleJoined) {
                     func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, -1, packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
                 } else {
@@ -365,7 +365,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                 reply.battleZoneId_2_ = packet->battleZoneId_6_;
                 reply.isJoined_4_ = 0;
                 reply.isScriptedBattle_5_ = 0;
-                func_ov017_021c5f00(&reply);
+                SendBattleRequestReply_ov017_021c5f00(&reply);
             }
         }
         return;
@@ -376,9 +376,9 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
     eventTask = gameResourcesForScriptedBattle->pEventTask_3734_;
     isScriptedBattleJoined = 0;
     if (IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 4)) {
-        if (func_ov017_021bb9f4(eventTask) == 5 && packet->battleId_4_ == func_ov017_021bb9fc(eventTask) + 0x8005) {
+        if (GetEventTaskState_ov017_021bb9f4(eventTask) == 5 && packet->battleId_4_ == GetEventTaskScriptedBattleId_ov017_021bb9fc(eventTask) + 0x8005) {
             SetEventTaskState_ov017_021bb9ec(eventTask, 6);
-            func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, func_ov017_021bb9fc(eventTask), packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
+            func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, GetEventTaskScriptedBattleId_ov017_021bb9fc(eventTask), packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
             isScriptedBattleJoined = 1;
         }
     } else {
@@ -389,7 +389,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
         }
         if (requestProtagonist != NULL) {
             if (IsQueueEmpty_02046b08((void**)queue) && requestProtagonist->obj3D_.GetField06() == inline_ov004_02163304(zone)) {
-                func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, func_ov017_021bb9fc(eventTask), packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
+                func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, GetEventTaskScriptedBattleId_ov017_021bb9fc(eventTask), packet->surpriseSide_c_, packet->timeOfDayIndex_10_);
                 isScriptedBattleJoined = 1;
             } else if (requestProtagonist->obj3D_.GetField06() == inline_ov004_02163304(zone)) {
                 queueOrNode = gameResourcesForScriptedBattle->pEvacTask_3b14_;
@@ -409,5 +409,5 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
     reply.battleZoneId_2_ = packet->battleZoneId_6_;
     reply.isJoined_4_ = isScriptedBattleJoined;
     reply.isScriptedBattle_5_ = 1;
-    func_ov017_021c5f00(&reply);
+    SendBattleRequestReply_ov017_021c5f00(&reply);
 }

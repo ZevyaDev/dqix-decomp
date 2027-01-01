@@ -22,29 +22,29 @@ struct Struct_ov004_02167820 {
     int loadState_1c_;
     SafeAllocator allocator_20_;
     char unknown_34_[0x106 - 0x34];
-    unsigned short unknown_106_;
+    unsigned short questNumber_106_;
 };
 
-// USA: func_ov004_02167820
-extern "C" ARM int func_ov004_02167820(Struct_ov004_02167820* arg0, void* arg1, int arg2, int arg3) {
-    InitMenuObjectBase_ov023_021f6ed8(arg0);
-    arg0->type_4_ = 0x15;
-    arg0->id_6_ = arg2;
-    arg0->heapId_8_ = arg3;
-    arg0->loadState_1c_ = 2;
+// USA: InitMenuQuestDisplay_ov004_02167820
+extern "C" ARM int InitMenuQuestDisplay_ov004_02167820(Struct_ov004_02167820* questDisplayObject, void* menu, int id, int heapId) {
+    InitMenuObjectBase_ov023_021f6ed8(questDisplayObject);
+    questDisplayObject->type_4_ = 0x15;
+    questDisplayObject->id_6_ = id;
+    questDisplayObject->heapId_8_ = heapId;
+    questDisplayObject->loadState_1c_ = 2;
 
-    void* var0 = func_ov011_021845f8(arg1, arg0->heapId_8_);
-    if (!var0) {
+    void* heap = func_ov011_021845f8(menu, questDisplayObject->heapId_8_);
+    if (!heap) {
         return 0;
     }
 
-    arg0->allocator_20_.ResetAllocatorPointer();
-    void* var1 = ((SafeAllocator*)((char*)var0 + 4))->Allocate(0x2800);
-    arg0->allocator_20_.CreateTypeA(var1, 0x2800);
+    questDisplayObject->allocator_20_.ResetAllocatorPointer();
+    void* block = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x2800);
+    questDisplayObject->allocator_20_.CreateTypeA(block, 0x2800);
 
-    ResetQuestDisplay_0208b9a0((char*)arg0 + 0x34, 1);
-    AllocateQuestDisplayBuffers_0208b8c4((struct QuestDisplay_0208b8c4*)((char*)arg0 + 0x34), &arg0->allocator_20_);
+    ResetQuestDisplay_0208b9a0((char*)questDisplayObject + 0x34, 1);
+    AllocateQuestDisplayBuffers_0208b8c4((struct QuestDisplay_0208b8c4*)((char*)questDisplayObject + 0x34), &questDisplayObject->allocator_20_);
 
-    arg0->unknown_106_ = 0x270f;
+    questDisplayObject->questNumber_106_ = 0x270f;
     return 1;
 }

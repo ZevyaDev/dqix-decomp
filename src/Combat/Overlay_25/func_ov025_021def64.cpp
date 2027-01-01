@@ -16,7 +16,7 @@ extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int a
 extern "C" Vector3fix GetCombatantCellPosition_02049c08(struct Struct_02049c08_2* combatant);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void ResetSortedListNode_ov025_021df554(void* node);
-extern "C" struct Struct_ov025_021def64_2* func_ov025_021df568(struct Struct_ov025_021def64_2* arg0, struct Struct_ov025_021def64_2* arg1);
+extern "C" struct Struct_ov025_021def64_2* InsertSortedListNode_ov025_021df568(struct Struct_ov025_021def64_2* firstNode, struct Struct_ov025_021def64_2* node);
 extern "C" struct Struct_ov025_021def64* FindSortedListTail_ov025_021df5cc(struct Struct_ov025_021def64* node);
 extern "C" fix32_t fix32_Divide(fix32_t arg0, fix32_t arg1);
 
@@ -75,7 +75,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         }
         firstXNode = &xNodes[0];
         for (xInsertIndex = 1; xInsertIndex < combatantCount; xInsertIndex++) {
-            firstXNode = func_ov025_021df568(firstXNode, &xNodes[xInsertIndex]);
+            firstXNode = InsertSortedListNode_ov025_021df568(firstXNode, &xNodes[xInsertIndex]);
         }
         lastXNode = (struct Struct_ov025_021def64_2*)FindSortedListTail_ov025_021df5cc((struct Struct_ov025_021def64*)firstXNode);
         xSpan = (lastXNode->coordinate_0_ + lastXNode->pCombatant_c_->obj3D_.GetRadius() / 2) - (firstXNode->coordinate_0_ - firstXNode->pCombatant_c_->obj3D_.GetRadius() / 2);
@@ -150,7 +150,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         }
         firstZNode = &zNodes[0];
         for (zInsertIndex = 1; zInsertIndex < combatantCount; zInsertIndex++) {
-            firstZNode = func_ov025_021df568(firstZNode, &zNodes[zInsertIndex]);
+            firstZNode = InsertSortedListNode_ov025_021df568(firstZNode, &zNodes[zInsertIndex]);
             for (struct Struct_ov025_021def64_2* walkedZNode = firstZNode; walkedZNode != NULL; walkedZNode = walkedZNode->pNext_8_) {
             }
         }

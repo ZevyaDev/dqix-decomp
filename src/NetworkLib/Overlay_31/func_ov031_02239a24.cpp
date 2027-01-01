@@ -7,17 +7,17 @@ extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 struct Struct_ov031_02290d18_15 { unsigned char unknown_0_[4]; char *pWirelessSession_4_; };
 extern struct Struct_ov031_02290d18_15 data_ov031_02290d18;
 
-// USA: func_ov031_02239a24
-extern "C" ARM int func_ov031_02239a24(void) {
+// USA: StopWirelessKeySharingIfActive_ov031_02239a24
+extern "C" ARM int StopWirelessKeySharingIfActive_ov031_02239a24(void) {
     if (*(int *)(data_ov031_02290d18.pWirelessSession_4_ + 0x40) != 6) {
         return 0;
     }
     SetWirelessState_ov031_02239368(3);
-    void *var0 = data_ov031_02290d18.pWirelessSession_4_ + 0x1e00;
-    int var1 = func_020d68d0(var0);
-    if (var1 == 2) {
+    void *recordShare = data_ov031_02290d18.pWirelessSession_4_ + 0x1e00;
+    int stopResult = func_020d68d0(recordShare);
+    if (stopResult == 2) {
         return 1;
     }
-    SetWirelessError_ov031_022393e4(var1);
+    SetWirelessError_ov031_022393e4(stopResult);
     return 0;
 }

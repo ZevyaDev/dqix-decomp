@@ -4,7 +4,7 @@ extern "C" unsigned int RoundUpToMultipleOfFour_ov031_022070bc(unsigned int size
 
 struct Struct_ov031_022054fc {
 	unsigned short stackSize_0_;
-	unsigned char unknown_2_;
+	unsigned char contextPriority_2_;
 	unsigned char queueCapacity_3_;
 };
 extern "C" ARM int CalculateWorkerMemorySize_ov031_022054fc(Struct_ov031_022054fc* workerSettings);
@@ -22,21 +22,21 @@ struct Struct_ov031_0220547c {
 	Struct_ov031_022054fc sendWorkerSettings_14_;
 };
 
-// USA: func_ov031_0220547c
-extern "C" ARM int func_ov031_0220547c(Struct_ov031_0220547c* arg0) {
-	int var0 = 0x80;
-	if (arg0->receiveBufferSize_2_ != 0) {
-		var0 += 0x114;
-		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->receiveBufferSize_2_);
-		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_8_);
-		var0 += CalculateWorkerMemorySize_ov031_022054fc(&arg0->receiveWorkerSettings_10_);
+// USA: CalculateSocketMemorySize_ov031_0220547c
+extern "C" ARM int CalculateSocketMemorySize_ov031_0220547c(Struct_ov031_0220547c* socketSettings) {
+	int socketSize = 0x80;
+	if (socketSettings->receiveBufferSize_2_ != 0) {
+		socketSize += 0x114;
+		socketSize += RoundUpToMultipleOfFour_ov031_022070bc(socketSettings->receiveBufferSize_2_);
+		socketSize += RoundUpToMultipleOfFour_ov031_022070bc(socketSettings->unknown_8_);
+		socketSize += CalculateWorkerMemorySize_ov031_022054fc(&socketSettings->receiveWorkerSettings_10_);
 	}
-	if (arg0->packetBufferSize_6_ != 0) {
-		var0 += 0x110;
-		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->packetBufferSize_6_);
-		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->pendingSendBufferSize_a_);
-		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->sendRingBufferSize_c_);
-		var0 += CalculateWorkerMemorySize_ov031_022054fc(&arg0->sendWorkerSettings_14_);
+	if (socketSettings->packetBufferSize_6_ != 0) {
+		socketSize += 0x110;
+		socketSize += RoundUpToMultipleOfFour_ov031_022070bc(socketSettings->packetBufferSize_6_);
+		socketSize += RoundUpToMultipleOfFour_ov031_022070bc(socketSettings->pendingSendBufferSize_a_);
+		socketSize += RoundUpToMultipleOfFour_ov031_022070bc(socketSettings->sendRingBufferSize_c_);
+		socketSize += CalculateWorkerMemorySize_ov031_022054fc(&socketSettings->sendWorkerSettings_14_);
 	}
-	return var0;
+	return socketSize;
 }

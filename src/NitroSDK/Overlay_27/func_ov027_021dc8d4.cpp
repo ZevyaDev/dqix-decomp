@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Interrupts.h"
 
-extern "C" int func_ov027_021dc864(unsigned int arg0, unsigned int arg1, int arg2);
+extern "C" int AreMultibootTransferSettingsValid_ov027_021dc864(unsigned int parentPacketSize, unsigned int childPacketSize, int maxChildCount);
 
 struct Struct_ov027_021e33e0_7 {
 	unsigned char unknown_0_[8];
@@ -17,7 +17,7 @@ extern "C" ARM int SetMultibootTransferSettings_ov027_021dc8d4(int parentPacketS
 		SetIRQInterruptState(priorState);
 		return 0;
 	}
-	if (!func_ov027_021dc864(parentPacketSize, 8, maxChildCount)) {
+	if (!AreMultibootTransferSettingsValid_ov027_021dc864(parentPacketSize, 8, maxChildCount)) {
 		SetIRQInterruptState(priorState);
 		return 0;
 	}

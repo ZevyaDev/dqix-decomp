@@ -23,12 +23,12 @@ struct Struct_ov025_021eb0f4_2 {
     unsigned short loadTaskIds_584_[1];
 };
 
-// USA: func_ov025_021eb0f4
-extern "C" ARM int func_ov025_021eb0f4(struct Struct_ov025_021eb0f4_2* arg0) {
-    struct Struct_ov025_021eb0f4* var0 = (struct Struct_ov025_021eb0f4*)(int)BackgroundLoader::GetInstance();
-    unsigned short* var1 = arg0->loadTaskIds_584_;
-    for (int var2 = 0; var2 < arg0->loadTaskCount_582_; var1++, var2++) {
-        if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(*var1))) {
+// USA: AreBACTLoadTasksFinished_ov025_021eb0f4
+extern "C" ARM int AreBACTLoadTasksFinished_ov025_021eb0f4(struct Struct_ov025_021eb0f4_2* state) {
+    struct Struct_ov025_021eb0f4* backgroundLoader = (struct Struct_ov025_021eb0f4*)(int)BackgroundLoader::GetInstance();
+    unsigned short* loadTaskId = state->loadTaskIds_584_;
+    for (int i = 0; i < state->loadTaskCount_582_; loadTaskId++, i++) {
+        if (!((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(*loadTaskId))) {
             return 0;
         }
     }

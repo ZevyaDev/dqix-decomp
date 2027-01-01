@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_021afb10
-extern "C" ARM void func_ov017_021afb10(void* arg0) {
-	*(int*)((char*)arg0 + 0x28) = 1;
+// USA: SetAllJoinPlayerStatesApplied_ov017_021afb10
+extern "C" ARM void SetAllJoinPlayerStatesApplied_ov017_021afb10(void* joinTask) {
+	*(int*)((char*)joinTask + 0x28) = 1;
 }

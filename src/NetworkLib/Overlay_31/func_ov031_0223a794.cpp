@@ -3,7 +3,7 @@
 extern unsigned char* gSettingsTransfer_ov031_02290d20;
 
 extern "C" int StartSettingsTransfer_ov031_0223a718(void);
-extern "C" void func_ov031_0223ab6c(void);
+extern "C" void UpdateSettingsTransferChannelSelection_ov031_0223ab6c(void);
 extern "C" int func_ov031_0223ac14(void);
 extern "C" void UpdateSettingsTransferDownloadPlay_ov031_0223ac38(void);
 extern "C" void func_ov031_0223adf0(void);
@@ -43,7 +43,7 @@ extern "C" ARM void UpdateSettingsTransfer_ov031_0223a794(void) {
 		break;
 	}
 	case 2:
-		func_ov031_0223ab6c();
+		UpdateSettingsTransferChannelSelection_ov031_0223ab6c();
 		break;
 	case 3:
 		func_ov031_0223ac14();

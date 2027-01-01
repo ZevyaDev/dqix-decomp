@@ -3,7 +3,7 @@
 #include "NitroSDK/Timing.h"
 
 extern "C" ARM void func_ov031_0220ef5c(void);
-extern "C" ARM void func_ov031_0220d8d4(void);
+extern "C" ARM void InitAccessPointOptionFlags_ov031_0220d8d4(void);
 extern void* gAccessPointConnection_ov031_0224e53c;
 
 // USA: InitAccessPointConnection_ov031_0220c970
@@ -33,7 +33,7 @@ extern "C" ARM int InitAccessPointConnection_ov031_0220c970(unsigned int connect
 	*(unsigned char*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x26b) = 0;
 	*(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x82) = 0;
 	*(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0xf8) = 0;
-	func_ov031_0220d8d4();
+	InitAccessPointOptionFlags_ov031_0220d8d4();
 	func_ov031_0220ef5c();
 	if (!Is64BitTimerInitialized()) Initialize64BitTimer();
 	if (!IsAlarmListInitialized()) InitializeActiveAlarmList();

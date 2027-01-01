@@ -3,7 +3,7 @@
 
 extern void* gDataTransferWorker_ov031_0224e580;
 
-// USA: func_ov031_0220f4a0
-extern "C" ARM void func_ov031_0220f4a0(void) {
+// USA: StartDataTransferWorker_ov031_0220f4a0
+extern "C" ARM void StartDataTransferWorker_ov031_0220f4a0(void) {
 	MarkContextReadyAndSwitch((ProcessorContext*)((char*)gDataTransferWorker_ov031_0224e580 + 0x34));
 }

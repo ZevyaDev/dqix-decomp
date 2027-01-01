@@ -18,25 +18,25 @@ struct Struct_020534ac_2;
 
 struct Struct_ov017_021a3544_4 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
     int loadTaskId_8_;
 };
 
-// USA: func_ov017_021b8c84
-extern "C" ARM void func_ov017_021b8c84(struct Struct_ov017_021a3544_4* arg0, void* arg1) {
+// USA: UpdateZoneTriggerLoadTask_ov017_021b8c84
+extern "C" ARM void UpdateZoneTriggerLoadTask_ov017_021b8c84(struct Struct_ov017_021a3544_4* task, void* queue) {
     GameState::GetInstance();
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_8_ == -1) {
-        arg0->loadTaskId_8_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&data_ov017_021d7c3c), (SafeAllocator*)(0));
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (task->loadTaskId_8_ == -1) {
+        task->loadTaskId_8_ = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)&data_ov017_021d7c3c), (SafeAllocator*)(0));
         return;
     }
-    if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(arg0->loadTaskId_8_))) return;
-    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var0))->GetDetailedTaskStatus((int)(arg0->loadTaskId_8_)) == 2) {
-        void* var1 = func_0205ec34();
-        LoadZoneTriggers_0206461c(var1, *(int*)((char*)GetZone3D_02012fe4() + 8));
+    if (!((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(task->loadTaskId_8_))) return;
+    if (((BackgroundLoader*)((struct Struct_020534ac_2*)backgroundLoader))->GetDetailedTaskStatus((int)(task->loadTaskId_8_)) == 2) {
+        void* flagManager = func_0205ec34();
+        LoadZoneTriggers_0206461c(flagManager, *(int*)((char*)GetZone3D_02012fe4() + 8));
     }
-    ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_8_));
-    arg0->loadTaskId_8_ = -1;
-    arg0->unknown_1_ = 1;
+    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(task->loadTaskId_8_));
+    task->loadTaskId_8_ = -1;
+    task->isFinished_1_ = 1;
 }

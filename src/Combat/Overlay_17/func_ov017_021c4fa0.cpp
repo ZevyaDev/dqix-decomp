@@ -35,7 +35,7 @@ struct Struct_ov017_0218e674;
 extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674* eventTask);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" int func_ov017_021b8b94(void* arg0);
+extern "C" int IsBattleSceneEndingOrFleeing_ov017_021b8b94(void* battleManager);
 
 struct Struct_ov017_021c4fa0_6 {
     char unknown_0_[8];
@@ -140,7 +140,7 @@ extern "C" ARM void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex
                 body->doneFlagOffsetOrBattleZoneId_4_ = eventTask->doneFlagOffset_52_;
             }
         } else if (battleManager->isQueued_2_ != 0 && !(battle != NULL && battle[0x8e14] != 0) && battleSetup != NULL &&
-                   !IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, protagonistObjectIndex & 0xff) && !func_ov017_021b8b94(battleManager) && battleSetup->scriptedBattleId_c_ >= 0) {
+                   !IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, protagonistObjectIndex & 0xff) && !IsBattleSceneEndingOrFleeing_ov017_021b8b94(battleManager) && battleSetup->scriptedBattleId_c_ >= 0) {
             body->arrivalSyncType_1_ = 2;
             body->eventOrBattleId_2_ = battleSetup->scriptedBattleId_c_;
             body->doneFlagOffsetOrBattleZoneId_4_ = *zone;

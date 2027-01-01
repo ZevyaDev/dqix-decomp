@@ -8,7 +8,7 @@ enum { Enum_ov025_021e413c_12 = 0xc };
 
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" int func_ov025_021eb0f4(void* arg0);
+extern "C" int AreBACTLoadTasksFinished_ov025_021eb0f4(void* state);
 struct Struct_ov025_021e3c3c;
 struct Struct_ov025_021ef988_7 {
     char unknown_0_[Enum_ov025_021e413c_12];
@@ -21,5 +21,5 @@ extern "C" ARM int RunBACTWaitForLoadsCommand_ov025_021e413c(void) {
     if (BackgroundLoader::GetInstance()->GetFlag0() == 0) {
         return 0;
     }
-    return func_ov025_021eb0f4(data_ov025_021ef988.pBACTState_c_);
+    return AreBACTLoadTasksFinished_ov025_021eb0f4(data_ov025_021ef988.pBACTState_c_);
 }

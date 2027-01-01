@@ -15,20 +15,20 @@ struct Struct_ov024_021fe820 {
 extern struct Struct_ov024_021fe820 gInactiveStatusResultFlagTable_ov024_021fe820[];
 extern struct Struct_ov024_021fe820 data_ov024_021fe822[];
 
-// USA: func_ov024_021e8fa4
-extern "C" ARM int func_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2* arg0, int arg1, int arg2) {
-    if (arg2 == 2) {
-        int var0 = HasEnemyTrait_ov000_02156068(arg0->pBattle_10_, arg1, 0, 2);
-        if (var0 != 0) {
+// USA: GetInactiveStatusResultFlagIndex_ov024_021e8fa4
+extern "C" ARM int GetInactiveStatusResultFlagIndex_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2* actionRunner, int targetIndex, int inactiveCause) {
+    if (inactiveCause == 2) {
+        int isKnockdownImmune = HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 2);
+        if (isKnockdownImmune != 0) {
             return 0;
         }
     }
-    int var1 = 0;
-    while (gInactiveStatusResultFlagTable_ov024_021fe820[var1].unknown_0_ != -1) {
-        if (arg2 == gInactiveStatusResultFlagTable_ov024_021fe820[var1].unknown_0_) {
-            return data_ov024_021fe822[var1].unknown_0_;
+    int entryIndex = 0;
+    while (gInactiveStatusResultFlagTable_ov024_021fe820[entryIndex].unknown_0_ != -1) {
+        if (inactiveCause == gInactiveStatusResultFlagTable_ov024_021fe820[entryIndex].unknown_0_) {
+            return data_ov024_021fe822[entryIndex].unknown_0_;
         }
-        var1++;
+        entryIndex++;
     }
     return 0;
 }

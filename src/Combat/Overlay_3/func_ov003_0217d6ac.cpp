@@ -30,9 +30,9 @@ extern "C" void *GetZoneEntry_0200fd0c(GameState *gameState);
 extern "C" void InitZoneEntry_02070378(char *zoneEntry);
 
 struct Struct_ov003_0217d6ac_2;
-extern "C" void func_ov003_0217dd60(Struct_ov003_0217d6ac_2 *arg0);
-extern "C" int func_ov003_0217e1e4(Struct_ov003_0217d6ac_2 *arg0);
-extern "C" void func_ov003_0217dfb4(Struct_ov003_0217d6ac_2 *arg0);
+extern "C" void OpenRoomSelectMenuWindow_ov003_0217dd60(Struct_ov003_0217d6ac_2 *roomSelectMenu);
+extern "C" int ChangeRoomSelectMenuPageByTouch_ov003_0217e1e4(Struct_ov003_0217d6ac_2 *roomSelectMenu);
+extern "C" void RebuildRoomSelectMenuText_ov003_0217dfb4(Struct_ov003_0217d6ac_2 *roomSelectMenu);
 
 #if defined(jpn)
 #define RG(usa, jpn) (jpn)
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateRoomSelectChoice_ov003_0217d6ac(Struct_ov003_0217d6ac_
 #endif
     if (roomSelectMenu->step_5_ == 0) {
         SetCursorIndex_0205d7a0(roomSelectMenu->pWindowManager_90_, 0);
-        func_ov003_0217dd60(roomSelectMenu);
+        OpenRoomSelectMenuWindow_ov003_0217dd60(roomSelectMenu);
         ColorEffect_ConfigureAlphaBlend((unsigned int *) 0x04000050, 4, 1, 10, 6);
         roomSelectMenu->step_5_ = 1;
         return;
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateRoomSelectChoice_ov003_0217d6ac(Struct_ov003_0217d6ac_
     GetCursorIndex_0205d794((struct Struct_0205c570 *) roomSelectMenu->pWindowManager_90_);
     isTouchPressed = 0;
     if (roomSelectMenu->pageCount_32_ > 1) {
-        isTouchPressed = func_ov003_0217e1e4(roomSelectMenu);
+        isTouchPressed = ChangeRoomSelectMenuPageByTouch_ov003_0217e1e4(roomSelectMenu);
     }
     choice = -1;
     if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)roomSelectMenu->pWindowManager_90_, 0x14) == 1) {
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateRoomSelectChoice_ov003_0217d6ac(Struct_ov003_0217d6ac_
         choice = -2;
     }
     if (roomSelectMenu->cursorChange_14_ != 0 || isTouchPressed != 0) {
-        func_ov003_0217dfb4(roomSelectMenu);
+        RebuildRoomSelectMenuText_ov003_0217dfb4(roomSelectMenu);
     }
     if (choice == -2) {
         roomSelectMenu->state_4_ = 4;

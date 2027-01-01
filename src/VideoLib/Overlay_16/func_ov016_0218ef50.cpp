@@ -45,35 +45,35 @@ struct Struct_ov016_0218ef50_2 {
     int frameChannelBlockCount_c8_;
 };
 
-// USA: func_ov016_0218ef50
-extern "C" ARM int func_ov016_0218ef50(Struct_ov016_0218ef50_2* arg0) {
-    if (arg0->loadedFrameCount_98_ == arg0->frameCount_c_) {
+// USA: LoadNextMovieFrame_ov016_0218ef50
+extern "C" ARM int LoadNextMovieFrame_ov016_0218ef50(Struct_ov016_0218ef50_2* decoder) {
+    if (decoder->loadedFrameCount_98_ == decoder->frameCount_c_) {
         return 0;
     }
-    arg0->loadedFrameCount_98_ = arg0->loadedFrameCount_98_ + 1;
+    decoder->loadedFrameCount_98_ = decoder->loadedFrameCount_98_ + 1;
 
-    int var0 = arg0->frameDataBufferIndex_90_;
-    arg0->frameDataBufferIndex_90_ = (var0 + 1) % 2;
+    int followingFrameBufferIndex = decoder->frameDataBufferIndex_90_;
+    decoder->frameDataBufferIndex_90_ = (followingFrameBufferIndex + 1) % 2;
 
-    arg0->pReader_0_->inline_ov016_0218ef50_2();
+    decoder->pReader_0_->inline_ov016_0218ef50_2();
 
-    unsigned int var1 = *(unsigned int*)(arg0->frameDataOffsets_80_[arg0->frameDataBufferIndex_90_] + arg0->frameDataSizes_78_[arg0->frameDataBufferIndex_90_] + arg0->pFrameDataBuffers_70_[arg0->frameDataBufferIndex_90_]);
-    arg0->frameDataSizes_78_[var0] = var1 >> 14;
-    arg0->audioBlockCounts_88_[var0] = var1 & 0x3fff;
+    unsigned int frameInfo = *(unsigned int*)(decoder->frameDataOffsets_80_[decoder->frameDataBufferIndex_90_] + decoder->frameDataSizes_78_[decoder->frameDataBufferIndex_90_] + decoder->pFrameDataBuffers_70_[decoder->frameDataBufferIndex_90_]);
+    decoder->frameDataSizes_78_[followingFrameBufferIndex] = frameInfo >> 14;
+    decoder->audioBlockCounts_88_[followingFrameBufferIndex] = frameInfo & 0x3fff;
 
-    arg0->pDecodeContext_34_->pFrameData_0_ = arg0->pFrameDataBuffers_70_[arg0->frameDataBufferIndex_90_] + arg0->frameDataOffsets_80_[arg0->frameDataBufferIndex_90_];
+    decoder->pDecodeContext_34_->pFrameData_0_ = decoder->pFrameDataBuffers_70_[decoder->frameDataBufferIndex_90_] + decoder->frameDataOffsets_80_[decoder->frameDataBufferIndex_90_];
 
-    if (arg0->loadedFrameCount_98_ < arg0->frameCount_c_) {
-        arg0->frameDataOffsets_80_[var0] = arg0->pReader_0_->inline_ov016_0218ef50(arg0->pFrameDataBuffers_70_[var0], arg0->frameDataSizes_78_[var0] + 4);
+    if (decoder->loadedFrameCount_98_ < decoder->frameCount_c_) {
+        decoder->frameDataOffsets_80_[followingFrameBufferIndex] = decoder->pReader_0_->inline_ov016_0218ef50(decoder->pFrameDataBuffers_70_[followingFrameBufferIndex], decoder->frameDataSizes_78_[followingFrameBufferIndex] + 4);
     }
 
-    int var2 = 0;
+    int i = 0;
     do {
-        arg0->pDecodeContext_34_->pLumaBuffers_c_[var2] = arg0->pLumaBuffers_5c_[arg0->pictureBufferIndices_ac_[var2]];
-        arg0->pDecodeContext_34_->pChromaBuffers_24_[var2] = arg0->pChromaBuffers_60_[arg0->pictureBufferIndices_ac_[var2]];
-        var2++;
-    } while (var2 < 6);
+        decoder->pDecodeContext_34_->pLumaBuffers_c_[i] = decoder->pLumaBuffers_5c_[decoder->pictureBufferIndices_ac_[i]];
+        decoder->pDecodeContext_34_->pChromaBuffers_24_[i] = decoder->pChromaBuffers_60_[decoder->pictureBufferIndices_ac_[i]];
+        i++;
+    } while (i < 6);
 
-    arg0->frameChannelBlockCount_c8_ = arg0->audioChannelCount_1e_ * arg0->audioBlockCounts_88_[arg0->frameDataBufferIndex_90_];
+    decoder->frameChannelBlockCount_c8_ = decoder->audioChannelCount_1e_ * decoder->audioBlockCounts_88_[decoder->frameDataBufferIndex_90_];
     return 1;
 }

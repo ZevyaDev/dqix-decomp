@@ -8,7 +8,7 @@ extern "C" int func_020c7fe0(void* arg0, unsigned int* arg1, int arg2);
 
 struct Struct_ov031_0224c954 { short unknown_0_; short unknown_2_; };
 struct Struct_ov031_02245e5c { short request_0_; short result_2_; };
-struct Struct_ov031_02291f24_3 { char unknown_0_[8]; int unknown_8_; char unknown_c_[4]; int unknown_10_; char unknown_14_[4]; int unknown_18_; };
+struct Struct_ov031_02291f24_3 { char unknown_0_[8]; int callbackResult_8_; char unknown_c_[4]; int unknown_10_; char unknown_14_[4]; int unknown_18_; };
 
 extern struct Struct_ov031_0224c954 gWirelessConnectParameters_ov031_0224c954;
 extern struct Struct_ov031_02291f24_3 gWirelessConnectState_ov031_02291f24;
@@ -29,12 +29,12 @@ extern "C" ARM void func_ov031_02245e5c(struct Struct_ov031_02245e5c* arg0) {
 	case 4:
 	case 5:
 	case 9:
-		gWirelessConnectState_ov031_02291f24.unknown_8_ = arg0->result_2_;
+		gWirelessConnectState_ov031_02291f24.callbackResult_8_ = arg0->result_2_;
 		UnblockContexts(&gWirelessConnectWaitList_ov031_02291f3c);
 		return;
 	case 6:
 		if (gWirelessConnectState_ov031_02291f24.unknown_18_ != 0) {
-			gWirelessConnectState_ov031_02291f24.unknown_8_ = arg0->result_2_;
+			gWirelessConnectState_ov031_02291f24.callbackResult_8_ = arg0->result_2_;
 			UnblockContexts(&gWirelessConnectWaitList_ov031_02291f3c);
 			return;
 		}

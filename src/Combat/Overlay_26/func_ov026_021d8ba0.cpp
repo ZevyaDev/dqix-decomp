@@ -172,7 +172,7 @@ extern "C" void ShowMemberPanels_ov000_02181694(void*, int);
 extern "C" void HidePanel_ov000_0217f5d0(void*);
 extern "C" void SendBattleCommandsRequest_ov017_021ca174(unsigned short);
 extern "C" EventSyncEntry_020e385c* GetEventSyncTable_020e3808();
-extern "C" int func_020e3ad0(EventSyncEntry_020e385c*, int, int);
+extern "C" int IsEventSyncFinished_020e3ad0(EventSyncEntry_020e385c*, int, int);
 extern "C" unsigned char* FindEventSyncEntry_020e385c(EventSyncEntry_020e385c*, int, int);
 extern "C" void RemoveEventSyncEntry_020e3994(EventSyncEntry_020e385c*, int, int);
 void SetBrightness(GameResources*, int, int);
@@ -228,7 +228,7 @@ void* memset(void*, int, unsigned int);
 void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(void*, int);
 int IsLocalWirelessGuest_0202c540(int*);
 void SendPartyMemberCommand_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
-int func_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
+int RemoveDepartedPlayerFromBattle_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
 void SendPartyTacticsAndPositions_ov017_021c847c();
 void GetBattleString_020dd0b0(int, void*);
 #if defined(jpn)
@@ -243,7 +243,7 @@ void ActivatePartyMemberPanelMenus_ov000_0217fbf4(void*, int);
 void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
 void InitEnemyNoun_020e4ce8(void*, char*, int);
 void RefreshPartyMemberPanelHPAndMP_ov000_0216258c( BattleScene_ov000_02160da0*);
-void func_ov026_021db3d8( BattleScene_ov000_02160da0*);
+void UpdateEnemySurpriseEffect_ov026_021db3d8( BattleScene_ov000_02160da0*);
 int IsNotLocalWirelessGuest_0202c508(int*);
 void DecideCoOpDeGraceAction_ov000_02175be4(void*);
 void UpdateCoOpDeGraceIntro_ov026_021db5a4( BattleScene_ov000_02160da0*);
@@ -875,7 +875,7 @@ state1:
         }
     }
     if (battleScene->step_eac_ == 0xe) {
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
             return;
         }
         if (func_ov000_02160fd4(battleScene, 0x40000000) != 0) {
@@ -901,7 +901,7 @@ state1:
         messageWindow->unknown_19af_ = 0;
         messageWindow->unknown_19ca_ = 0;
         eventSyncTable = GetEventSyncTable_020e3808();
-        if (!var85 || (func_020e3ad0(eventSyncTable, 1, -1) && var85)) {
+        if (!var85 || (IsEventSyncFinished_020e3ad0(eventSyncTable, 1, -1) && var85)) {
             unsigned char* syncEntry = FindEventSyncEntry_020e385c(eventSyncTable, 1, -1);
             int isProtagonistInEntry = 0;
             int isEntryInBattle;
@@ -934,7 +934,7 @@ state1:
 #endif
             }
         }
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
             return;
         }
         if (IsBattleStateSent_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
@@ -957,7 +957,7 @@ state1:
             battleScene->unknown_772f_ = 0;
         }
         RefreshChangedPartyMemberPanels_ov000_02174514(battleScene->unknown_3760_);
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
             return;
         }
         {
@@ -1040,7 +1040,7 @@ state1:
                 }
                 SetMemberInputDone_ov000_02162c90((char*)battleScene, protagonistIndex, IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0);
             }
-            func_ov026_021db3d8(battleScene);
+            UpdateEnemySurpriseEffect_ov026_021db3d8(battleScene);
             if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
                 ownerBattleSetup = battleScene->unknown_2a0_;
                 isCommandInputDone = 1;
@@ -1196,7 +1196,7 @@ state1:
             }
         }
     } else if (battleScene->step_eac_ == 0x12) {
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
         if (IsJoinLockGranted_020e37e8(var26) != 0 || func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200) == 0) {
@@ -1208,7 +1208,7 @@ state1:
             }
         }
     } else if (battleScene->step_eac_ == 8) {
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
         if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
@@ -1223,7 +1223,7 @@ state1:
             battleScene->step_eac_ = 9;
         }
     } else if (battleScene->step_eac_ == 9) {
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
         if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
@@ -1240,7 +1240,7 @@ state1:
             battleScene->step_eac_ = battleScene->step_eac_ + 1;
         }
     } else if (battleScene->step_eac_ == 0xa) {
-        if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
+        if (RemoveDepartedPlayerFromBattle_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
         if (func_ov000_02160fd4(battleScene, 0x20000)) {

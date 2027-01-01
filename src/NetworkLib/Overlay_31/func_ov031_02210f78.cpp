@@ -16,20 +16,20 @@ extern "C" Struct_ov031_02210f78* LookUpHostRecord_ov031_02207440(int hostName);
 
 extern void* gDataTransferConnection_ov031_0224e588;
 
-// USA: func_ov031_02210f78
-extern "C" ARM int func_ov031_02210f78(int arg0, int arg1, void* arg2) {
-	unsigned char* var0 = (unsigned char*)arg2;
-	var0[0] = 8;
-	var0[1] = 2;
-	*(short*)(var0 + 2) = (short)(((arg1 >> 8) & 0xff) | ((arg1 << 8) & 0xff00));
-	if (ParseIPAddress_ov031_022077cc(arg0, (unsigned int*)(var0 + 4)) == 0) {
+// USA: ResolveRemoteAddress_ov031_02210f78
+extern "C" ARM int ResolveRemoteAddress_ov031_02210f78(int hostName, int port, void* remoteAddress) {
+	unsigned char* remoteAddressBytes = (unsigned char*)remoteAddress;
+	remoteAddressBytes[0] = 8;
+	remoteAddressBytes[1] = 2;
+	*(short*)(remoteAddressBytes + 2) = (short)(((port >> 8) & 0xff) | ((port << 8) & 0xff00));
+	if (ParseIPAddress_ov031_022077cc(hostName, (unsigned int*)(remoteAddressBytes + 4)) == 0) {
 		LockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
-		Struct_ov031_02210f78* var1 = LookUpHostRecord_ov031_02207440(arg0);
-		if (var1 != NULL) {
-			VectorizedInvertedMemcpy(*var1->pAddresses_c_, var0 + 4, var1->addressLength_a_);
+		Struct_ov031_02210f78* hostRecord = LookUpHostRecord_ov031_02207440(hostName);
+		if (hostRecord != NULL) {
+			VectorizedInvertedMemcpy(*hostRecord->pAddresses_c_, remoteAddressBytes + 4, hostRecord->addressLength_a_);
 		}
 		UnlockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
-		if (var1 == NULL) {
+		if (hostRecord == NULL) {
 			return 0;
 		}
 	}

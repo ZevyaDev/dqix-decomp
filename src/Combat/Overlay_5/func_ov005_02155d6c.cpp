@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov005_02155d6c func_ov005_0215735c
-#endif
 
 #if defined(jpn)
 #define LOW_REGION(j, u) (j)
@@ -80,123 +77,123 @@ struct Struct_ov005_02153954 {
     unsigned int flags_3dcc_;
 };
 
-// USA: func_ov005_02155d6c
-extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
-    unsigned char var0 = arg0->unknown_3db7_;
-    if (var0 != 0) {
-        if (arg0->unknown_3dab_ == 1) {
-            Struct_ov005_02153ba4* var1 = &arg0->itemSlots_2d90_[arg0->unknown_3d78_];
-            if (var1->sprDataOffset_14_ == 0) {
-                ((SPRSprite*)((Struct_02012fa4*)&arg0->unknown_3cf0_))->Release();
-                ((TextureArena*)((TextureVRAMArea_0203d028*)&arg0->draggedItemTextureArena_d84_))->Reset();
-                ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Restore();
-                arg0->unknown_208_.Reset();
-                ((SPRSprite*)(&arg0->unknown_3cf0_))->LoadFromSPR((const void*)(arg0->unknown_3d8c_), (SafeAllocator*)(&arg0->unknown_208_));
-                ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Save();
+// USA: LoadEquipMenuItemIconSprites_ov005_02155d6c
+extern "C" ARM void LoadEquipMenuItemIconSprites_ov005_02155d6c(Struct_ov005_02153954* equipMenuUI) {
+    unsigned char pendingLoadCount = equipMenuUI->unknown_3db7_;
+    if (pendingLoadCount != 0) {
+        if (equipMenuUI->unknown_3dab_ == 1) {
+            Struct_ov005_02153ba4* draggedCell = &equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_];
+            if (draggedCell->sprDataOffset_14_ == 0) {
+                ((SPRSprite*)((Struct_02012fa4*)&equipMenuUI->unknown_3cf0_))->Release();
+                ((TextureArena*)((TextureVRAMArea_0203d028*)&equipMenuUI->draggedItemTextureArena_d84_))->Reset();
+                ((TextureArena*)((char*)&equipMenuUI->draggedItemTextureArena_d84_))->Restore();
+                equipMenuUI->unknown_208_.Reset();
+                ((SPRSprite*)(&equipMenuUI->unknown_3cf0_))->LoadFromSPR((const void*)(equipMenuUI->unknown_3d8c_), (SafeAllocator*)(&equipMenuUI->unknown_208_));
+                ((TextureArena*)((char*)&equipMenuUI->draggedItemTextureArena_d84_))->Save();
             }
-            var1->sprDataOffset_14_ = -1;
-            var1->unknown_3_ = 0;
-            memset(arg0->unknown_3d8c_, 0, 0x200);
-            arg0->unknown_3db7_--;
-            arg0->unknown_3dab_ = 0;
-        } else if (arg0->unknown_3da8_ == 1) {
-            Struct_ov005_02153ba4* var2 = &arg0->itemSlots_2d90_[arg0->unknown_3dac_];
-            Struct_ov005_02155d6c* var3 = var2->unknown_4_;
-            Struct_ov005_02155d6c_2* var4 = var2->pItemSprite_8_;
-            if (var2->sprDataOffset_14_ == 0) {
-                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var2);
-                ((TextureArena*)((char*)var3))->Restore();
-                arg0->unknown_28_[arg0->unknown_3dac_].Reset();
-                ((SPRSprite*)(var4))->LoadFromSPR((const void*)(arg0->unknown_3d94_), (SafeAllocator*)(&arg0->unknown_28_[arg0->unknown_3dac_]));
-                var2->unknown_18_ = var2->itemId_0_;
-                ((TextureArena*)((char*)var3))->Save();
+            draggedCell->sprDataOffset_14_ = -1;
+            draggedCell->unknown_3_ = 0;
+            memset(equipMenuUI->unknown_3d8c_, 0, 0x200);
+            equipMenuUI->unknown_3db7_--;
+            equipMenuUI->unknown_3dab_ = 0;
+        } else if (equipMenuUI->unknown_3da8_ == 1) {
+            Struct_ov005_02153ba4* changedCell = &equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3dac_];
+            Struct_ov005_02155d6c* changedTextureArena = changedCell->unknown_4_;
+            Struct_ov005_02155d6c_2* changedSprite = changedCell->pItemSprite_8_;
+            if (changedCell->sprDataOffset_14_ == 0) {
+                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)changedCell);
+                ((TextureArena*)((char*)changedTextureArena))->Restore();
+                equipMenuUI->unknown_28_[equipMenuUI->unknown_3dac_].Reset();
+                ((SPRSprite*)(changedSprite))->LoadFromSPR((const void*)(equipMenuUI->unknown_3d94_), (SafeAllocator*)(&equipMenuUI->unknown_28_[equipMenuUI->unknown_3dac_]));
+                changedCell->unknown_18_ = changedCell->itemId_0_;
+                ((TextureArena*)((char*)changedTextureArena))->Save();
             }
-            var4->unknown_82_ = 0x1f;
-            var4->unknown_80_ = 0x7fff;
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var4, var2->x_c_, var2->y_10_, 0);
-            var2->sprDataOffset_14_ = -1;
-            var2->unknown_3_ = 0;
-            memset(arg0->unknown_3d94_, 0, 0x200);
-            arg0->unknown_3db7_--;
-            arg0->unknown_3da8_ = 0;
-        } else if (arg0->unknown_3da9_ == 1) {
-            for (int var5 = 0; var5 < 8; var5++)
-                arg0->unknown_28_[var5].Reset();
-            arg0->unknown_3da9_++;
-        } else if (arg0->unknown_3da9_ == 2) {
-            signed char var6 = 0;
-            int var7 = arg0->unknown_3dae_;
-            for (; var7 < arg0->unknown_3db0_; var7++) {
-                if (var6 == 4)
+            changedSprite->unknown_82_ = 0x1f;
+            changedSprite->unknown_80_ = 0x7fff;
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)changedSprite, changedCell->x_c_, changedCell->y_10_, 0);
+            changedCell->sprDataOffset_14_ = -1;
+            changedCell->unknown_3_ = 0;
+            memset(equipMenuUI->unknown_3d94_, 0, 0x200);
+            equipMenuUI->unknown_3db7_--;
+            equipMenuUI->unknown_3da8_ = 0;
+        } else if (equipMenuUI->unknown_3da9_ == 1) {
+            for (int i = 0; i < 8; i++)
+                equipMenuUI->unknown_28_[i].Reset();
+            equipMenuUI->unknown_3da9_++;
+        } else if (equipMenuUI->unknown_3da9_ == 2) {
+            signed char equipmentCellCount = 0;
+            int equipmentCellIndex = equipMenuUI->unknown_3dae_;
+            for (; equipmentCellIndex < equipMenuUI->unknown_3db0_; equipmentCellIndex++) {
+                if (equipmentCellCount == 4)
                     break;
-                Struct_ov005_02153ba4* var8 = &arg0->itemSlots_2d90_[var7];
-                Struct_ov005_02155d6c* var9 = var8->unknown_4_;
-                int var10 = var8->sprDataOffset_14_;
-                Struct_ov005_02155d6c_2* var11 = var8->pItemSprite_8_;
-                if (var10 >= 0) {
-                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var8);
-                    ((TextureArena*)((char*)var9))->Restore();
-                    arg0->unknown_28_[var7].Reset();
-                    ((SPRSprite*)(var11))->LoadFromSPR((const void*)(arg0->unknown_3d90_ + var10), (SafeAllocator*)(&arg0->unknown_28_[var7]));
-                    var8->unknown_18_ = var8->itemId_0_;
-                    ((TextureArena*)((char*)var9))->Save();
+                Struct_ov005_02153ba4* equipmentCell = &equipMenuUI->itemSlots_2d90_[equipmentCellIndex];
+                Struct_ov005_02155d6c* equipmentTextureArena = equipmentCell->unknown_4_;
+                int equipmentSprDataOffset = equipmentCell->sprDataOffset_14_;
+                Struct_ov005_02155d6c_2* equipmentSprite = equipmentCell->pItemSprite_8_;
+                if (equipmentSprDataOffset >= 0) {
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)equipmentCell);
+                    ((TextureArena*)((char*)equipmentTextureArena))->Restore();
+                    equipMenuUI->unknown_28_[equipmentCellIndex].Reset();
+                    ((SPRSprite*)(equipmentSprite))->LoadFromSPR((const void*)(equipMenuUI->unknown_3d90_ + equipmentSprDataOffset), (SafeAllocator*)(&equipMenuUI->unknown_28_[equipmentCellIndex]));
+                    equipmentCell->unknown_18_ = equipmentCell->itemId_0_;
+                    ((TextureArena*)((char*)equipmentTextureArena))->Save();
                 }
-                var11->unknown_82_ = 0x1f;
-                var11->unknown_80_ = 0x7fff;
-                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var11, var8->x_c_, var8->y_10_, 0);
-                var8->sprDataOffset_14_ = -1;
-                var8->unknown_3_ = 0;
-                var6++;
+                equipmentSprite->unknown_82_ = 0x1f;
+                equipmentSprite->unknown_80_ = 0x7fff;
+                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)equipmentSprite, equipmentCell->x_c_, equipmentCell->y_10_, 0);
+                equipmentCell->sprDataOffset_14_ = -1;
+                equipmentCell->unknown_3_ = 0;
+                equipmentCellCount++;
             }
-            memset(arg0->unknown_3d90_, 0, 0x800);
-            arg0->unknown_3dae_ += var6;
-        } else if (arg0->unknown_3da9_ == 3) {
-            arg0->unknown_3db7_ = var0 - 1;
-            arg0->unknown_3da9_ = 0;
-        } else if (arg0->unknown_3daa_ == 1) {
-            for (int var12 = 0; var12 < 16; var12++) {
-                if (arg0->itemSlots_2d90_[var12 + 8].unknown_3_ == 0)
-                    arg0->unknown_c8_[var12].Reset();
+            memset(equipMenuUI->unknown_3d90_, 0, 0x800);
+            equipMenuUI->unknown_3dae_ += equipmentCellCount;
+        } else if (equipMenuUI->unknown_3da9_ == 3) {
+            equipMenuUI->unknown_3db7_ = pendingLoadCount - 1;
+            equipMenuUI->unknown_3da9_ = 0;
+        } else if (equipMenuUI->unknown_3daa_ == 1) {
+            for (int i = 0; i < 16; i++) {
+                if (equipMenuUI->itemSlots_2d90_[i + 8].unknown_3_ == 0)
+                    equipMenuUI->unknown_c8_[i].Reset();
             }
-            arg0->unknown_3daa_++;
-        } else if (arg0->unknown_3daa_ == 3) {
-            signed char var13 = 0;
-            int var14 = arg0->unknown_3db2_;
-            for (; var14 < arg0->unknown_3db4_; var14++) {
-                if (var13 == 4)
+            equipMenuUI->unknown_3daa_++;
+        } else if (equipMenuUI->unknown_3daa_ == 3) {
+            signed char bagCellCount = 0;
+            int bagCellIndex = equipMenuUI->unknown_3db2_;
+            for (; bagCellIndex < equipMenuUI->unknown_3db4_; bagCellIndex++) {
+                if (bagCellCount == 4)
                     break;
-                Struct_ov005_02153ba4* var15 = &arg0->itemSlots_2d90_[var14];
-                Struct_ov005_02155d6c* var16 = var15->unknown_4_;
-                Struct_ov005_02155d6c_2* var17 = var15->pItemSprite_8_;
-                if (var15->unknown_3_ != 0) {
-                    var13++;
+                Struct_ov005_02153ba4* bagCell = &equipMenuUI->itemSlots_2d90_[bagCellIndex];
+                Struct_ov005_02155d6c* bagTextureArena = bagCell->unknown_4_;
+                Struct_ov005_02155d6c_2* bagSprite = bagCell->pItemSprite_8_;
+                if (bagCell->unknown_3_ != 0) {
+                    bagCellCount++;
                     continue;
                 }
-                int var18 = var15->sprDataOffset_14_;
-                if (var18 >= 0) {
-                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var15);
-                    ((TextureArena*)((char*)var16))->Restore();
-                    arg0->unknown_c8_[var14 - 8].Reset();
-                    ((SPRSprite*)(var17))->LoadFromSPR((const void*)(arg0->unknown_3d88_ + var18), (SafeAllocator*)(&arg0->unknown_c8_[var14 - 8]));
-                    var15->unknown_18_ = var15->itemId_0_;
-                    ((TextureArena*)((char*)var16))->Save();
+                int bagSprDataOffset = bagCell->sprDataOffset_14_;
+                if (bagSprDataOffset >= 0) {
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)bagCell);
+                    ((TextureArena*)((char*)bagTextureArena))->Restore();
+                    equipMenuUI->unknown_c8_[bagCellIndex - 8].Reset();
+                    ((SPRSprite*)(bagSprite))->LoadFromSPR((const void*)(equipMenuUI->unknown_3d88_ + bagSprDataOffset), (SafeAllocator*)(&equipMenuUI->unknown_c8_[bagCellIndex - 8]));
+                    bagCell->unknown_18_ = bagCell->itemId_0_;
+                    ((TextureArena*)((char*)bagTextureArena))->Save();
                 }
-                var17->unknown_82_ = 0x1f;
-                var17->unknown_80_ = 0x7fff;
-                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var17, var15->x_c_, var15->y_10_, 0);
-                var15->sprDataOffset_14_ = -1;
-                var15->unknown_3_ = 0;
-                var13++;
+                bagSprite->unknown_82_ = 0x1f;
+                bagSprite->unknown_80_ = 0x7fff;
+                SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)bagSprite, bagCell->x_c_, bagCell->y_10_, 0);
+                bagCell->sprDataOffset_14_ = -1;
+                bagCell->unknown_3_ = 0;
+                bagCellCount++;
             }
-            memset(arg0->unknown_3d88_, 0, 0x800);
-            arg0->unknown_3db2_ += var13;
-            arg0->unknown_3daa_ = 2;
-        } else if (arg0->unknown_3daa_ == 4) {
-            arg0->unknown_3db7_ = var0 - 1;
-            arg0->unknown_3daa_ = 0;
+            memset(equipMenuUI->unknown_3d88_, 0, 0x800);
+            equipMenuUI->unknown_3db2_ += bagCellCount;
+            equipMenuUI->unknown_3daa_ = 2;
+        } else if (equipMenuUI->unknown_3daa_ == 4) {
+            equipMenuUI->unknown_3db7_ = pendingLoadCount - 1;
+            equipMenuUI->unknown_3daa_ = 0;
         }
-        arg0->flags_3dcc_ |= 2;
+        equipMenuUI->flags_3dcc_ |= 2;
         return;
     }
-    arg0->flags_3dcc_ &= ~2;
+    equipMenuUI->flags_3dcc_ &= ~2;
 }

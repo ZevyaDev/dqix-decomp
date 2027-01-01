@@ -3,8 +3,8 @@
 
 extern "C" void EnablePlayerControl_020397c0(void* object);
 
-// USA: func_ov017_021ab67c
-extern "C" ARM void func_ov017_021ab67c(unsigned char* arg0) {
-    arg0[1] = 1;
+// USA: EndDoorZoneChangeTask_ov017_021ab67c
+extern "C" ARM void EndDoorZoneChangeTask_ov017_021ab67c(unsigned char* task) {
+    task[1] = 1;
     EnablePlayerControl_020397c0(GameState::GetInstance()->GetUnknownGameObject());
 }

@@ -35,10 +35,10 @@ struct Struct_ov031_0224e5dc_2 {
 extern Struct_ov031_0224e5dc_2 gAccessPointSettingsScan_ov031_0224e5dc;
 extern "C" int StartAccessPointSettingsScanDriver_ov031_02215fd8(void*, int, int, int);
 extern "C" int StartAccessPointSettingsSearch_ov031_022160b0(int);
-extern "C" int func_ov031_02216178(int);
+extern "C" int StopAccessPointSettingsSearch_ov031_02216178(int);
 extern "C" int CopyFoundAccessPointSettings_ov031_0221624c(char*);
-extern "C" int func_ov031_02216070(int);
-extern "C" int func_ov031_02216710(unsigned char*);
+extern "C" int ShutDownAccessPointSettingsScanDriver_ov031_02216070(int);
+extern "C" int IsAccessPointInfoTextPrintable_ov031_02216710(unsigned char*);
 extern "C" void func_ov031_02216744();
 extern "C" void func_ov031_02216758();
 extern "C" void func_ov031_0221676c();
@@ -77,7 +77,7 @@ extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
     }
     case 5:
         gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 6;
-        if (func_ov031_02216178((int)func_ov031_0221676c)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 10;
+        if (StopAccessPointSettingsSearch_ov031_02216178((int)func_ov031_0221676c)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 10;
         break;
     case 7: {
         if (CopyFoundAccessPointSettings_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 10;
@@ -85,7 +85,7 @@ extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
         gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = -1;
         highestSignalStrength = 0;
         do {
-            if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].isFilled_0_ && (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].settingsFlags_6c_ & 2) && gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].securityType_6b_ <= 3 && func_ov031_02216710(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].accessPointInfoText_26_)) {
+            if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].isFilled_0_ && (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].settingsFlags_6c_ & 2) && gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].securityType_6b_ <= 3 && IsAccessPointInfoTextPrintable_ov031_02216710(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].accessPointInfoText_26_)) {
                 if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].signalStrength_4_ >= highestSignalStrength) {
                     gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = settingsIndex;
                     highestSignalStrength = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].signalStrength_4_;
@@ -94,7 +94,7 @@ extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
             settingsIndex++;
         } while (settingsIndex < 16);
         gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 8;
-        if (func_ov031_02216070((int)func_ov031_02216780)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 11;
+        if (ShutDownAccessPointSettingsScanDriver_ov031_02216070((int)func_ov031_02216780)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 11;
         break;
     }
     case 9: {
@@ -112,7 +112,7 @@ extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
     }
     case 10:
         gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 8;
-        if (func_ov031_02216070((int)func_ov031_02216794)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 11;
+        if (ShutDownAccessPointSettingsScanDriver_ov031_02216070((int)func_ov031_02216794)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 11;
         break;
     case 11: scanResult = 3; break;
     }

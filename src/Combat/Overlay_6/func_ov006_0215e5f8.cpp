@@ -10,24 +10,24 @@ struct Struct_ov006_0215e5f8 {
     unsigned short flags_394_;
 };
 
-// USA: func_ov006_0215e5f8
-extern "C" ARM void func_ov006_0215e5f8(struct Struct_ov006_0215e5f8* arg0, struct MenuLayout_0207fdcc_2* arg1, int arg2, unsigned char* arg3) {
-    if (arg1 == NULL) {
+// USA: SetKrakPotRecipeListShown_ov006_0215e5f8
+extern "C" ARM void SetKrakPotRecipeListShown_ov006_0215e5f8(struct Struct_ov006_0215e5f8* menu, struct MenuLayout_0207fdcc_2* menuLayout, int isShown, unsigned char* outBGSpriteIndex) {
+    if (menuLayout == NULL) {
         return;
     }
-    if (arg2 != 0) {
-        arg0->flags_394_ |= 0x80;
-        *arg3 = 1;
-        ShowMenuLayoutWindow_02080c20(arg1, 0xd);
-        ShowMenuLayoutWindow_02080c20(arg1, 0xe);
-        ShowMenuLayoutWindow_02080c20(arg1, 0xf);
-        ShowMenuLayoutWindow_02080c20(arg1, 9);
+    if (isShown != 0) {
+        menu->flags_394_ |= 0x80;
+        *outBGSpriteIndex = 1;
+        ShowMenuLayoutWindow_02080c20(menuLayout, 0xd);
+        ShowMenuLayoutWindow_02080c20(menuLayout, 0xe);
+        ShowMenuLayoutWindow_02080c20(menuLayout, 0xf);
+        ShowMenuLayoutWindow_02080c20(menuLayout, 9);
     } else {
-        arg0->flags_394_ &= ~0x80;
-        *arg3 = 0;
-        HideMenuLayoutWindow_02080c04(arg1, 0xd);
-        HideMenuLayoutWindow_02080c04(arg1, 0xe);
-        HideMenuLayoutWindow_02080c04(arg1, 0xf);
-        HideMenuLayoutWindow_02080c04(arg1, 9);
+        menu->flags_394_ &= ~0x80;
+        *outBGSpriteIndex = 0;
+        HideMenuLayoutWindow_02080c04(menuLayout, 0xd);
+        HideMenuLayoutWindow_02080c04(menuLayout, 0xe);
+        HideMenuLayoutWindow_02080c04(menuLayout, 0xf);
+        HideMenuLayoutWindow_02080c04(menuLayout, 9);
     }
 }

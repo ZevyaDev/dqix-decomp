@@ -18,12 +18,12 @@ struct Struct_ov025_021ded50 {
     unsigned short queuedMessageActionCount_770a_;
 };
 
-// USA: func_ov025_021ded50
-extern "C" ARM void func_ov025_021ded50(struct Struct_ov025_021ded50* arg0, struct Struct_ov025_021ded50_2* arg1) {
-    unsigned short var0 = arg0->queuedMessageActionCount_770a_;
-    if (var0 >= 5) return;
+// USA: QueueMessageAction_ov025_021ded50
+extern "C" ARM void QueueMessageAction_ov025_021ded50(struct Struct_ov025_021ded50* battleScene, struct Struct_ov025_021ded50_2* source) {
+    unsigned short queuedMessageActionCount = battleScene->queuedMessageActionCount_770a_;
+    if (queuedMessageActionCount >= 5) return;
 
-    struct Struct_ov025_021ded50_2* var1 = &arg0->queuedMessageActions_76ec_[var0];
-    arg0->queuedMessageActionCount_770a_ = var0 + 1;
-    CopyQueuedMessageAction_ov025_021ded84(var1, arg1);
+    struct Struct_ov025_021ded50_2* destination = &battleScene->queuedMessageActions_76ec_[queuedMessageActionCount];
+    battleScene->queuedMessageActionCount_770a_ = queuedMessageActionCount + 1;
+    CopyQueuedMessageAction_ov025_021ded84(destination, source);
 }

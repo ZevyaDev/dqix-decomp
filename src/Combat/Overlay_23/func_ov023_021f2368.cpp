@@ -43,7 +43,7 @@ extern "C" int HasBattleLoot_ov023_021f4438(void* battleScene);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState);
-extern "C" void func_ov017_021ccea4(int arg0, unsigned char* arg1, int arg2);
+extern "C" void SendLearnedSpells_ov017_021ccea4(int memberIndex, unsigned char* learnedSpellIds, int learnedSpellCount);
 
 struct Struct_ov023_021f2368 { unsigned char spellIds_0_[0x14]; };
 
@@ -164,7 +164,7 @@ extern "C" ARM int UpdateBattleEndLearnedSpellPhase_ov023_021f2368(unsigned char
             signed char nextPhase = phaseState->nextPhase_e5_;
             if (nextPhase >= 0) {
                 ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)phaseState);
-                func_ov017_021ccea4(memberIndex, (unsigned char*)&phaseState->learnedSpellIds_1c_[memberIndex], phaseState->learnedSpellCounts_6c_[memberIndex]);
+                SendLearnedSpells_ov017_021ccea4(memberIndex, (unsigned char*)&phaseState->learnedSpellIds_1c_[memberIndex], phaseState->learnedSpellCounts_6c_[memberIndex]);
                 return nextPhase;
             } else {
                 phaseState->state_0_ = 0;

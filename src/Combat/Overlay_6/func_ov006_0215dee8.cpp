@@ -165,7 +165,7 @@ extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item
 extern "C" int HasRecipeIngredientsForQuantity_ov006_02153a78(void* recipeBook, int quantity);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* menu);
-extern "C" unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" unsigned char UpdateKrakPotRecipeQuantityInput_ov006_021599c0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
 
@@ -376,7 +376,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
     else if (menu->step_390_ == 9)
     {
         menu->blinkTimer_42c_ = 0;
-        unsigned char quantityInput = func_ov006_021599c0(menu);
+        unsigned char quantityInput = UpdateKrakPotRecipeQuantityInput_ov006_021599c0(menu);
         if (quantityInput == 1)
             return;
         if (g_keyManager.TestKeysPressed(1) || quantityInput == 2)

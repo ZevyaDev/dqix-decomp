@@ -83,7 +83,7 @@ extern "C" Struct_ov031_02244e44* LookUpHostRecord_ov031_02207440(Struct_ov031_0
 extern "C" int ConnectSocket_ov031_02207230(void*, Struct_ov031_02207230*);
 extern "C" int WaitForSocketEvents_ov031_0220783c(int*, int, int, int);
 extern "C" int ReceiveSocketDataIntoBuffer_ov031_0220728c(int, int, int);
-extern "C" int func_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
+extern "C" int StoreLegacyBossMapGift_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
 extern "C" int CloseSocket_ov031_02207434(Struct_ov031_022075a4*);
 extern "C" void ShutdownIPStack_ov031_022077c0();
 extern "C" void RequestWirelessConnectStop_ov031_02245938();
@@ -204,7 +204,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
                 GetCurrentTimestamp();
                 Struct_ov031_02244e44_4 var15;
                 memcpy(&var15, &var12, 0x14);
-                arg0->unknown_390_ = func_ov031_02245750(arg0, &var15);
+                arg0->unknown_390_ = StoreLegacyBossMapGift_ov031_02245750(arg0, &var15);
                 arg0->sessionStep_35_ = 5;
             }
         } else {

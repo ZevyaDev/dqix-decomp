@@ -3,7 +3,7 @@
 
 struct Struct_02245528;
 
-extern "C" ARM void func_ov031_02211c38(int arg0);
+extern "C" ARM void InitNetworkConnection_ov031_02211c38(int connection);
 extern "C" ARM void SelectAccountServer_ov031_02211c50(int serverKind);
 extern "C" void StartNetworkConnection_ov031_02211ca0(void);
 extern "C" void AdvanceNetworkConnection_ov031_02211e08(void);
@@ -29,7 +29,7 @@ struct Struct_ov031_02243d20 {
 extern "C" ARM void RunNetworkConnection_ov031_02243d20(Struct_ov031_02243d20* wirelessSession) {
 	switch (wirelessSession->sessionStep_35_) {
 	case 0:
-		func_ov031_02211c38((int)&wirelessSession->connection_310_);
+		InitNetworkConnection_ov031_02211c38((int)&wirelessSession->connection_310_);
 #if !defined(jpn)
 		SelectAccountServer_ov031_02211c50(2);
 #endif

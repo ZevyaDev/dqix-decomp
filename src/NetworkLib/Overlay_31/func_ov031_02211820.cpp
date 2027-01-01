@@ -8,8 +8,8 @@ struct Struct_ov031_0224e598_2 {
 };
 extern Struct_ov031_0224e598_2 gDataTransferError_ov031_0224e598;
 
-// USA: func_ov031_02211820
-extern "C" ARM void func_ov031_02211820(void) {
+// USA: ClearNetworkAndDataTransferErrors_ov031_02211820
+extern "C" ARM void ClearNetworkAndDataTransferErrors_ov031_02211820(void) {
 	ClearNetworkError_ov031_02211acc();
 	if (gDataTransferError_ov031_0224e598.errorKind_0_ != 9) {
 		gDataTransferError_ov031_0224e598.errorKind_0_ = 0;

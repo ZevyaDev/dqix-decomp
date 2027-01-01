@@ -10,7 +10,7 @@ extern char* gScreenTextSystem_ov031_02290d38;
 
 extern "C" int func_020b0e6c(Struct_020b0e6c* arg0, unsigned int arg1);
 extern "C" void* func_020b0eb4(Struct_020b0eb4** arg0, unsigned int arg1);
-extern "C" int func_ov031_0223c898(Struct_020b1d70* arg0, int arg1, int arg2, int arg3, unsigned short arg4, int arg5);
+extern "C" int DrawTextCharacter_ov031_0223c898(Struct_020b1d70* textLayer, int x, int y, int color, unsigned short character, int fontIndex);
 
 // USA: DrawFixedPitchText_ov031_0223c8d4
 extern "C" ARM void DrawFixedPitchText_ov031_0223c8d4(Struct_020b1d70* textLayer, int x, int y, int color, int cellWidth, unsigned short* text, int fontIndex) {
@@ -26,7 +26,7 @@ extern "C" ARM void DrawFixedPitchText_ov031_0223c8d4(Struct_020b1d70* textLayer
 		unsigned short character = text[0];
 		signed char characterWidth = *((signed char*)glyphWidths + 2);
 		int characterX = x + ((cellWidth - characterWidth) >> 1);
-		func_ov031_0223c898(textLayer, characterX, y, color, character, fontIndex);
+		DrawTextCharacter_ov031_0223c898(textLayer, characterX, y, color, character, fontIndex);
 		text++;
 		x += cellWidth;
 	} while (*text != 0);

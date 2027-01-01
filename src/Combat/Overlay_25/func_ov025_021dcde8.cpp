@@ -23,18 +23,18 @@ extern "C" void CopyDeferredActionResultCall_ov025_021dcd28(struct Struct_ov025_
 #define SLOT_FIELD(n) (n)
 #endif
 
-// USA: func_ov025_021dcde8
-extern "C" ARM void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025_021d8c30_11* arg1) {
-    if (*(unsigned char*)(arg0 + SLOT_COUNT) >= 5) {
+// USA: AddReflectDeferredCall_ov025_021dcde8
+extern "C" ARM void AddReflectDeferredCall_ov025_021dcde8(unsigned char* battleScene, struct Struct_ov025_021d8c30_11* source) {
+    if (*(unsigned char*)(battleScene + SLOT_COUNT) >= 5) {
         return;
     }
-    CopyDeferredActionResultCall_ov025_021dcd28((struct Struct_ov025_021d8c30_11*)(arg0 + SLOT_DATA + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c), arg1);
-    *(unsigned short*)(arg0 + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x20)) = 0;
-    *(unsigned short*)(arg0 + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x22)) = 0;
-    if (*(unsigned char*)(arg0 + SLOT_COUNT) != 0) {
-        int var0 = *(unsigned char*)(arg0 + SLOT_COUNT);
-        unsigned short var1 = *(unsigned short*)(arg0 + (var0 - 1) * 0x1c + SLOT_BASE + SLOT_FIELD(0x20));
-        *(unsigned short*)(arg0 + var0 * 0x1c + SLOT_BASE + SLOT_FIELD(0x22)) = var1;
+    CopyDeferredActionResultCall_ov025_021dcd28((struct Struct_ov025_021d8c30_11*)(battleScene + SLOT_DATA + *(unsigned char*)(battleScene + SLOT_COUNT) * 0x1c), source);
+    *(unsigned short*)(battleScene + *(unsigned char*)(battleScene + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x20)) = 0;
+    *(unsigned short*)(battleScene + *(unsigned char*)(battleScene + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x22)) = 0;
+    if (*(unsigned char*)(battleScene + SLOT_COUNT) != 0) {
+        int newCallIndex = *(unsigned char*)(battleScene + SLOT_COUNT);
+        unsigned short previousElapsedTime = *(unsigned short*)(battleScene + (newCallIndex - 1) * 0x1c + SLOT_BASE + SLOT_FIELD(0x20));
+        *(unsigned short*)(battleScene + newCallIndex * 0x1c + SLOT_BASE + SLOT_FIELD(0x22)) = previousElapsedTime;
     }
-    *(unsigned char*)(arg0 + SLOT_COUNT) = *(unsigned char*)(arg0 + SLOT_COUNT) + 1;
+    *(unsigned char*)(battleScene + SLOT_COUNT) = *(unsigned char*)(battleScene + SLOT_COUNT) + 1;
 }

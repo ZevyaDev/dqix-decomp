@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_ov015_02193294 { int pTextureArenas_0_; char unknown_4_; };
+struct Struct_ov015_02193294 { int pTextureArenas_0_; char isInUse_4_; };
 
-// USA: func_ov015_021933ac
-extern "C" ARM void func_ov015_021933ac(struct Struct_ov015_02193294* arg0) {
-	arg0->pTextureArenas_0_ = 0;
-	arg0->unknown_4_ = 0;
+// USA: InitViewerTextureArenaSlot_ov015_021933ac
+extern "C" ARM void InitViewerTextureArenaSlot_ov015_021933ac(struct Struct_ov015_02193294* textureArenaSlot) {
+	textureArenaSlot->pTextureArenas_0_ = 0;
+	textureArenaSlot->isInUse_4_ = 0;
 }

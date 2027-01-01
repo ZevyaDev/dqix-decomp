@@ -9,29 +9,29 @@ enum { Enum_ov006_0215fd60_332 = 0x14c };
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void FindAlchemyRecipeByIngredients_02071da4(void* recipeList, short* ingredientIds, unsigned char* ingredientCounts, int outBatchCount);
 
-// USA: func_ov006_0215fd60
-extern "C" ARM void func_ov006_0215fd60(void* arg0, short* arg1, unsigned char* arg2, int arg3) {
-	short var0[3];
-	unsigned char var1[3];
-	__clear(var0, 6);
-	__clear(var1, 3);
-	for (unsigned char var2 = 0; var2 < 3; var2++) {
-		short var3 = arg1[var2];
-		if (var3 > 0) {
-			for (unsigned char var4 = 0; var4 < 3; var4++) {
-				short var5 = var0[var4];
-				if (var3 == var5) {
-					var0[var4] = var3;
-					var1[var4] = (unsigned char)(var1[var4] + arg2[var2]);
+// USA: FindKrakPotRecipeByIngredients_ov006_0215fd60
+extern "C" ARM void FindKrakPotRecipeByIngredients_ov006_0215fd60(void* menu, short* ingredientIds, unsigned char* ingredientCounts, int outBatchCount) {
+	short mergedIngredientIds[3];
+	unsigned char mergedIngredientCounts[3];
+	__clear(mergedIngredientIds, 6);
+	__clear(mergedIngredientCounts, 3);
+	for (unsigned char i = 0; i < 3; i++) {
+		short ingredientId = ingredientIds[i];
+		if (ingredientId > 0) {
+			for (unsigned char j = 0; j < 3; j++) {
+				short mergedIngredientId = mergedIngredientIds[j];
+				if (ingredientId == mergedIngredientId) {
+					mergedIngredientIds[j] = ingredientId;
+					mergedIngredientCounts[j] = (unsigned char)(mergedIngredientCounts[j] + ingredientCounts[i]);
 					break;
 				}
-				if (var5 <= 0) {
-					var0[var4] = var3;
-					var1[var4] = arg2[var2];
+				if (mergedIngredientId <= 0) {
+					mergedIngredientIds[j] = ingredientId;
+					mergedIngredientCounts[j] = ingredientCounts[i];
 					break;
 				}
 			}
 		}
 	}
-	FindAlchemyRecipeByIngredients_02071da4((char*)arg0 + Enum_ov006_0215fd60_332, var0, var1, arg3);
+	FindAlchemyRecipeByIngredients_02071da4((char*)menu + Enum_ov006_0215fd60_332, mergedIngredientIds, mergedIngredientCounts, outBatchCount);
 }

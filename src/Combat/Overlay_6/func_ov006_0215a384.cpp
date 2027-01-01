@@ -56,7 +56,7 @@ extern "C" void ResetKrakPotItem_ov006_02157c78(Struct_ov006_02157a60_2* item);
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2* dst, ItemData_0208358c_2* src);
 extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* recipeList, int recipeId);
 extern "C" void LoadItemsByIds_020deef4(int items, int fileData, int fileSize, short* itemIds, short itemIdCount);
-extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1);
+extern "C" void StartItemSpriteLoads_ov006_02156f04(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_02156f04* items);
 
 extern "C" const Struct_ov006_0215ffda gInitialAlchemyItemIds_ov006_0215ffda;
 
@@ -119,7 +119,7 @@ extern "C" ARM unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMen
                 CopyItemData_020836e4(&loadedItemData[3], &loadedItemData[2]);
             for (i = 0; i < 4; i++)
                 CopyItemData_020836e4(&menu->unknown_17c_[i].unknown_0_, &loadedItemData[i]);
-            func_ov006_02156f04(menu->unknown_10_, menu->unknown_17c_);
+            StartItemSpriteLoads_ov006_02156f04(menu->unknown_10_, menu->unknown_17c_);
         }
         backgroundLoader->RemoveTask(menu->loadTaskId_354_);
         menu->loadTaskId_354_ = -1;

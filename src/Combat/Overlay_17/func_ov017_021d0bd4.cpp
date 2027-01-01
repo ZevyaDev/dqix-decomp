@@ -11,11 +11,11 @@ extern "C" void ClearOldJoinAndMarkPlayerJoining_ov017_021954c4(void* gameResour
 extern "C" void StoreJoinRequest_ov017_0219541c(void* gameResources, int joiningPlayerIndex, char* joinRequest);
 extern "C" void SetJoinPlayerPrepared_ov017_021afae8(unsigned char* joinTask, int senderIndex);
 extern "C" void SetJoinPlayerStatesApplied_ov017_021afafc(unsigned char* joinTask, int senderIndex);
-extern "C" void func_ov017_021afb10(void* arg0);
+extern "C" void SetAllJoinPlayerStatesApplied_ov017_021afb10(void* joinTask);
 extern "C" void SetJoinMemberDetailsSent_ov017_021afb1c(void* joinTask);
-extern "C" void func_ov017_021afb28(void* arg0);
+extern "C" void SetJoinHostStartedFinish_ov017_021afb28(void* joinTask);
 extern "C" void SetJoinPlayerReadyToFinish_ov017_021afb34(void* joinTask, int senderIndex);
-extern "C" void func_ov017_021afb84(void* arg0, int arg1);
+extern "C" void SetJoinHostFinishState_ov017_021afb84(void* joinTask, int hostFinishState);
 
 struct Struct_ov017_021d0bd4_2 {
     unsigned char unknown_0_;
@@ -72,23 +72,23 @@ extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex
         break;
     case 3:
         if (joinTask[9] == 2) {
-            func_ov017_021afb10(joinTask);
+            SetAllJoinPlayerStatesApplied_ov017_021afb10(joinTask);
         }
         break;
     case 4:
         SetJoinMemberDetailsSent_ov017_021afb1c(joinTask);
         break;
     case 5:
-        func_ov017_021afb28(joinTask);
+        SetJoinHostStartedFinish_ov017_021afb28(joinTask);
         break;
     case 6:
         SetJoinPlayerReadyToFinish_ov017_021afb34(joinTask, (unsigned char)senderIndex);
         break;
     case 7:
-        func_ov017_021afb84(joinTask, 2);
+        SetJoinHostFinishState_ov017_021afb84(joinTask, 2);
         break;
     case 8:
-        func_ov017_021afb84(joinTask, 1);
+        SetJoinHostFinishState_ov017_021afb84(joinTask, 1);
         break;
     case 9:
         RemoveLeavingPlayerOrMarkHostLost_ov017_0219558c(gameResources, senderIndex);

@@ -30,12 +30,12 @@ extern "C" int FreeOAMEntry_ov031_0223da58(void* oamEntry);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
 extern "C" int CloseSubScreenMessage_ov031_02223440(void);
-extern "C" void func_ov031_02234f08(void);
+extern "C" void FreeMainBG2ScreenBuffer_ov031_02234f08(void);
 extern "C" void FreeLoadedFile_ov031_0223b710(void* fileData);
 extern "C" void LoadFileToVRAM_ov031_022234d8(int path, void (*loadToVRAM)(int, int, unsigned int));
 extern "C" void HideScreenLayers_ov031_0223cbbc(int isSubScreen, int layerMask);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
-extern "C" void func_ov031_02235194(void);
+extern "C" void FreeScrollBar_ov031_02235194(void);
 
 extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" int CountSubnetMaskBits_ov031_0221b158(void* subnetMask);
@@ -70,13 +70,13 @@ extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
         FreeOAMEntry_ov031_0223da58(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pSetupMethodOAMEntry_34_);
     }
 
-    func_ov031_02235194();
+    FreeScrollBar_ov031_02235194();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     FreeCursorSprites_ov031_022238cc();
 
     if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_ != 0xc) CloseSubScreenMessage_ov031_02223440();
 
-    func_ov031_02234f08();
+    FreeMainBG2ScreenBuffer_ov031_02234f08();
     FreeLoadedFile_ov031_0223b710(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pScreenDataFile_8_);
 
     int paletteIndex = 0;

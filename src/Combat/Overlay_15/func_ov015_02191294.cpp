@@ -18,7 +18,7 @@ struct Struct_ov015_0218c03c_2
     unsigned char unknown_3a_;
     char gender_3b_[0x44 - 0x3b];
     int animationFlags_44_;
-    int unknown_48_;
+    int isBattleMotionSet_48_;
     int savedFrameRate_4c_;
 };
 
@@ -55,7 +55,7 @@ struct Struct_ov015_02190acc
 };
 
 extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190acc* scene);
-extern "C" void func_ov015_0219011c(Struct_ov015_0219011c* arg0, int arg1);
+extern "C" void SetViewerMotionFrameRate_ov015_0219011c(Struct_ov015_0219011c* model, int frameRate);
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
 extern "C" const char* GetTextMenuEntryText_02029560(void* entry);
@@ -107,7 +107,7 @@ extern "C" ARM void UpdateViewerMotionMenu_ov015_02191294(Struct_ov015_02190acc*
                 model->animationFlags_44_ = 0;
             }
         }
-        func_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
+        SetViewerMotionFrameRate_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
         scene->unknown_30_->motionEntryIndex_38_ = GetTextMenuCursorRow_ov015_02191284(&scene->unknown_2c4_);
         void* textMenuEntry = GetTextMenuEntry_0202a9ac((Struct_02029634*)&scene->unknown_2c4_, GetTextMenuCursorRow_ov015_02191284(&scene->unknown_2c4_));
         if (textMenuEntry != NULL)
@@ -128,7 +128,7 @@ extern "C" ARM void UpdateViewerMotionMenu_ov015_02191294(Struct_ov015_02190acc*
     }
     if (g_keyManager.TestKeysPressed(2))
     {
-        func_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
+        SetViewerMotionFrameRate_ov015_0219011c((Struct_ov015_0219011c*)scene->unknown_30_, scene->unknown_30_->savedFrameRate_4c_);
         scene->unknown_30_->unknown_3a_ = 0;
         scene->unknown_30_->motionEntryIndex_38_ = -1;
         scene->unknown_30_->animationFlags_44_ = 0;

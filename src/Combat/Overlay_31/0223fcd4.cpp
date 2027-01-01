@@ -12,7 +12,7 @@ struct Struct_ov031_02290fbc {
     int unknown_20_;
 };
 extern Struct_ov031_02290fbc gHTTPWorkerState_ov031_02290fbc;
-extern "C" int func_ov031_022402f4(void);
+extern "C" int InitHTTPRequestQueueMutex_ov031_022402f4(void);
 extern "C" void func_ov031_0224030c(void);
 extern "C" int StartHTTPWorker_ov031_02240338(int, int);
 
@@ -25,7 +25,7 @@ extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc
     gHTTPWorkerState_ov031_02290fbc.unknown_20_ = 0;
     gHTTPWorkerState_ov031_02290fbc.unknown_10_ = 0;
     gHTTPWorkerState_ov031_02290fbc.unknown_14_ = 0;
-    switch (func_ov031_022402f4()) {
+    switch (InitHTTPRequestQueueMutex_ov031_022402f4()) {
     case 0:
         gHTTPWorkerState_ov031_02290fbc.unknown_4_ = 9;
         return 0;

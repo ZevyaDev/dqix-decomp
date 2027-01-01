@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
-// USA: func_ov012_021855f0
-extern "C" ARM void func_ov012_021855f0(void *arg0, char *arg1, char *arg2) {
-	char var0;
-	while ((var0 = *arg1) != 0) {
-		if (var0 >= 'a' && var0 <= 'z') {
-			*arg2 = var0 - 0x20;
-			var0 = *arg2;
+// USA: CopyUppercaseText_ov012_021855f0
+extern "C" ARM void CopyUppercaseText_ov012_021855f0(void *bannedWordChecker, char *text, char *outText) {
+	char character;
+	while ((character = *text) != 0) {
+		if (character >= 'a' && character <= 'z') {
+			*outText = character - 0x20;
+			character = *outText;
 		} else {
-			*arg2 = var0;
-			var0 = *arg2;
+			*outText = character;
+			character = *outText;
 		}
-		if (var0 != 0) {
-			arg1++;
+		if (character != 0) {
+			text++;
 		}
-		arg2++;
+		outText++;
 	}
 }

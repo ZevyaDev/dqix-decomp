@@ -45,7 +45,7 @@ struct Struct_ov017_021b2fac_4 {
 };
 
 extern "C" void CancelPartyMemberModelLoadTask_ov017_021b33d8(void* task);
-extern "C" int func_ov017_021b3444(struct Struct_ov017_021b2fac* arg0);
+extern "C" int QueuePartyMemberEquipmentDataLoad_ov017_021b3444(struct Struct_ov017_021b2fac* task);
 extern "C" int QueuePartyMemberModelFiles_ov017_021b38c8(struct Struct_ov017_021b2fac* task);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" int LoadPartyMemberEquipmentData_ov017_021b3560(struct Struct_ov017_021b2fac* task);
@@ -127,7 +127,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
             task->loadTaskId_10_ = loader->QueueLoadFileInGP2(gNPCCompanionTablePath_ov017_021d7a78, gNPCCompanionTableFileName_ov017_021d7a8c, 0);
 #endif
             task->step_a_ = 4;
-        } else if (func_ov017_021b3444(task) != 0) {
+        } else if (QueuePartyMemberEquipmentDataLoad_ov017_021b3444(task) != 0) {
             task->step_a_ = 1;
         } else if (QueuePartyMemberModelFiles_ov017_021b38c8(task) != 0) {
             CalculatePartyMemberStats_02083e28(partyMemberBase->pPartyMemberData_150_, 0);

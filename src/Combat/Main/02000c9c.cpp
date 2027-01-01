@@ -93,7 +93,7 @@ struct Struct_02000c9c_10;
 extern "C" void DestroyHeroCreationScene_ov021_0218b5c4(Struct_02000c9c_10*);
 extern "C" void InitCharaViewer_ov015_02193294(void* scene);
 extern "C" void RunCharaViewer_ov015_021934f8(void* scene);
-extern "C" void func_ov015_021933bc(void* arg0);
+extern "C" void DestroyCharaViewer_ov015_021933bc(void* scene);
 
 extern "C" int func_020d6bac(void (*arg0)());
 extern "C" void func_020d6c0c();
@@ -185,7 +185,7 @@ extern "C" void func_020d8614();
         InitCharaViewer_ov015_02193294(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunCharaViewer_ov015_021934f8(scene); \
-        func_ov015_021933bc(scene); \
+        DestroyCharaViewer_ov015_021933bc(scene); \
         FreeBlock_02012dbc(&gMainHeap_02114e20, scene, 0x358); \
         UnloadOverlay_020a1bb4(&OVERLAY_15_ID); \
     } while (0)

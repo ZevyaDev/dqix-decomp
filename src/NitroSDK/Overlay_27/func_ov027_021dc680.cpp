@@ -94,7 +94,7 @@ int data_ov027_021dd8f8 = 1;
 extern "C" unsigned short GetNextClockSeededSequenceNumber_020d4dd4(void);
 extern "C" void func_020ca3ec(int arg0, void* arg1, unsigned int arg2);
 extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
-extern "C" unsigned int func_ov027_021dc618(void);
+extern "C" unsigned int GetSeededWirelessHostSettingOffset_ov027_021dc618(void);
 
 // USA: InitMultibootParent_ov027_021dc680
 extern "C" ARM int InitMultibootParent_ov027_021dc680(void* wirelessBuffer, const Struct_ov027_021dc680_2* consoleInfo, unsigned int gameId, unsigned int sessionId, unsigned int dmaChannel) {
@@ -138,7 +138,7 @@ extern "C" ARM int InitMultibootParent_ov027_021dc680(void* wirelessBuffer, cons
 	wirelessWork->isKeySharing_14_ = 0;
 	wirelessWork->gameId_8_ = gameId;
 	wirelessWork->sessionId_c_ = sessionId;
-	wirelessWork->unknown_18_ = func_ov027_021dc618() + 200;
+	wirelessWork->unknown_18_ = GetSeededWirelessHostSettingOffset_ov027_021dc618() + 200;
 	wirelessWork->maxChildCount_10_ = 15;
 	wirelessWork->isSending_50c_ = 0;
 	wirelessWork->isWirelessRunning_50d_ = 0;

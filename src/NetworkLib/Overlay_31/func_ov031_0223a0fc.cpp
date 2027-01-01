@@ -32,7 +32,7 @@ extern const char gWirelessSendBufferSizeLogFormat_ov031_0224c434[];
 extern const char gUnrecognizedConnectModeLogFormat_ov031_0224c47c[];
 extern "C" void func_020c9be0(void);
 extern "C" void SetWirelessState_ov031_02239368(int);
-extern "C" int func_ov031_02239404(void);
+extern "C" int SendWirelessHostSettings_ov031_02239404(void);
 extern "C" unsigned short func_020d4b58(void);
 
 // USA: StartWirelessHosting_ov031_0223a0fc
@@ -54,7 +54,7 @@ extern "C" ARM int StartWirelessHosting_ov031_0223a0fc(int connectMode, int sess
     data_ov031_02290d18.pWirelessSession_4_->isMultiboot_12_ = 0;
     data_ov031_02290d18.pWirelessSession_4_->isVisibleToSearch_e_ = 1;
     data_ov031_02290d18.pWirelessSession_4_->isKeySharing_14_ = connectMode == 2;
-    if (connectMode == 0 || connectMode == 2 || connectMode == 4) return func_ov031_02239404();
+    if (connectMode == 0 || connectMode == 2 || connectMode == 4) return SendWirelessHostSettings_ov031_02239404();
     if (data_ov031_02290d18.pLogFunction_0_) data_ov031_02290d18.pLogFunction_0_(0x8000000, gUnrecognizedConnectModeLogFormat_ov031_0224c47c, connectMode);
     return 0;
 }

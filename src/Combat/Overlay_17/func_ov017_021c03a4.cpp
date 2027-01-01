@@ -15,7 +15,7 @@ extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void ResetDefeatedMonsterListMenu_ov014_02186a70(void* defeatedMonsterList);
 extern "C" void func_ov014_021868b8(void* arg0, SafeAllocator* arg1);
-extern "C" int func_ov014_02186bc8(void* arg0, unsigned int arg1);
+extern "C" int UpdateDefeatedMonsterList_ov014_02186bc8(void* defeatedMonsterList, unsigned int ticks);
 extern "C" void ReleaseDefeatedMonsterListMenu_ov014_02186b30(void* defeatedMonsterList);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(void* bankSwitch);
 extern "C" void RestoreVRAMBanks_02097b34(void* bankSwitch);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateDefeatedMonsterListTask_ov017_021c03a4(Struct_ov017_02
         return;
     }
     if (task->step_24_ == 2) {
-        if (func_ov014_02186bc8(task->pDefeatedMonsterList_20_, GameState::GetInstance()->GetTickCount())) {
+        if (UpdateDefeatedMonsterList_ov014_02186bc8(task->pDefeatedMonsterList_20_, GameState::GetInstance()->GetTickCount())) {
             task->step_24_++;
         }
         return;

@@ -44,21 +44,21 @@ extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954* equipMenuUI, unsigned char categoryIndex, int isSilent);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI);
 
-// USA: func_ov005_0215742c
-extern "C" ARM void func_ov005_0215742c(Struct_ov005_02153954* arg0) {
+// USA: UpdateEquipMenuCategorySelection_ov005_0215742c
+extern "C" ARM void UpdateEquipMenuCategorySelection_ov005_0215742c(Struct_ov005_02153954* equipMenuUI) {
     if (g_keyManager.TestKeysPressed(0x80)) {
-        SetEquipMenuMode_ov005_0215792c(arg0, 3);
-        arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
+        SetEquipMenuMode_ov005_0215792c(equipMenuUI, 3);
+        equipMenuUI->selectionIndex_3dbb_ = equipMenuUI->unknown_3dbc_;
         if (g_keyManager.TestKeysPressed(0x80))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-        else if (IsEquipMenuConfirmPressed_ov005_02157190(arg0))
+        else if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->selectionIndex_3dbb_);
         return;
     }
-    if (!SelectEquipMenuCategory_ov005_02158560(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_), 0))
+    if (!SelectEquipMenuCategory_ov005_02158560(equipMenuUI, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_), 0))
         return;
-    arg0->flags_3dcc_ |= 0x100;
-    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbc_);
-    FillEquipMenuItemGrid_ov005_021555c0(arg0);
+    equipMenuUI->flags_3dcc_ |= 0x100;
+    PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->unknown_3dbc_);
+    FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
 }

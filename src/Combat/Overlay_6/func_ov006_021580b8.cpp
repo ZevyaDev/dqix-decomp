@@ -77,7 +77,7 @@ extern "C" void DrawYesNoWindow_020e2794(YesNoWindow_020e2794_2*, void*);
 extern "C" void DrawKrakPotMenuCursorSprite_ov006_021585c4(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_ov006_0215868c(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_ov006_021587d0(KrakPotMenu_ov006_02157a60*);
-extern "C" void func_ov006_02158914(KrakPotMenu_ov006_02157a60*);
+extern "C" void DrawKrakPotRecipeListButtons_ov006_02158914(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_020807c4(void*, int, short*, short*);
 extern "C" void* func_0203bd08();
 extern "C" unsigned int func_0203be4c(void*);
@@ -262,7 +262,7 @@ extern "C" ARM void DrawKrakPotMenu_ov006_021580b8(KrakPotMenu_ov006_02157a60* m
         }
         func_ov006_0215868c(menu);
         func_ov006_021587d0(menu);
-        func_ov006_02158914(menu);
+        DrawKrakPotRecipeListButtons_ov006_02158914(menu);
         menu->isQuantityLowered_431_ = 0;
         menu->isQuantityRaised_430_ = 0;
     }

@@ -52,10 +52,10 @@ struct Struct_ov031_02238de4 {
 
 extern "C" unsigned short GetDownloadPlayState_ov031_0223911c(void);
 extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
-extern "C" void func_ov031_02238db4(void);
-extern "C" int func_ov031_02239188(int arg0);
-extern "C" void func_ov031_022389b0(int arg0);
-extern "C" void func_ov031_02238910(int arg0);
+extern "C" void StopMultibootParentIfAllChildrenFinished_ov031_02238db4(void);
+extern "C" int GetDownloadPlayChildState_ov031_02239188(int childId);
+extern "C" void RefuseChildOrDropChild_ov031_022389b0(int childId);
+extern "C" void AcceptChildOrDropChild_ov031_02238910(int childId);
 extern "C" void StartChildDownloadOrDropChild_ov031_02238a88(int childId);
 extern "C" void* GetMultibootChildConsoleInfo_ov027_021d8a68(int childId);
 extern "C" void func_020c9be0(void);
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		break;
 	}
 	case 3:
-		if (func_ov031_02239188(arg0) != 6) {
+		if (GetDownloadPlayChildState_ov031_02239188(arg0) != 6) {
 			unsigned short var5 = (unsigned short)~(1 << arg0);
 			int var6 = DisableIRQInterrupts();
 			sMbpState.unknown_2_ &= var5;
@@ -104,18 +104,18 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 			sMbpState.unknown_a_ &= var5;
 			sMbpState.unknown_c_ &= var5;
 			SetIRQInterruptState(var6);
-			func_ov031_02238db4();
+			StopMultibootParentIfAllChildrenFinished_ov031_02238db4();
 		}
 		break;
 	case 4:
 		break;
 	case 10: {
 		if (GetDownloadPlayState_ov031_0223911c() != 2) {
-			func_ov031_022389b0(arg0);
+			RefuseChildOrDropChild_ov031_022389b0(arg0);
 			break;
 		}
 		sMbpState.unknown_4_ |= 1 << arg0;
-		func_ov031_02238910(arg0);
+		AcceptChildOrDropChild_ov031_02238910(arg0);
 		void* var7 = GetMultibootChildConsoleInfo_ov027_021d8a68(arg0);
 		if (var7 != NULL) {
 			VectorizedInvertedMemcpy(var7, &sChildInfo[arg0 - 1].unknown_0_, sizeof(struct Struct_ov031_02238de4_2));
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 	case 9:
 		sMbpState.unknown_a_ &= ~(1 << arg0);
 		sMbpState.unknown_c_ |= 1 << arg0;
-		func_ov031_02238db4();
+		StopMultibootParentIfAllChildrenFinished_ov031_02238db4();
 		break;
 	case 11:
 		break;

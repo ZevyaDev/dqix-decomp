@@ -213,7 +213,7 @@ struct SelectionScript_0209ff64;
 extern "C" void QueueSelectionScriptEntry_0209ff64(SelectionScript_0209ff64*, int);
 struct SelectionScript_0209ff6c;
 extern "C" void UpdateSelectionScript_0209ff6c(SelectionScript_0209ff6c*);
-extern "C" int func_ov008_02185964(void* arg0);
+extern "C" int IsSelectionScriptIdle_ov008_02185964(void* script);
 struct BGLayer_02020cb8_5;
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
@@ -342,7 +342,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)battleRecords->pSelectionScript_b04_, 100);
             do {
                 UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleRecords->pSelectionScript_b04_);
-            } while (func_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
+            } while (IsSelectionScriptIdle_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
             backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
             battleRecords->loadTaskId_b20_ = -1;
             battleRecords->step_b11_++;
@@ -509,7 +509,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
     } else if (step == 9) {
         if (!battleRecords->inline_ov008_02184a4c_12(1)) {
             battleRecords->step_b11_ = 0xff;
-        } else if (func_ov008_02185964(battleRecords->pSelectionScript_b04_) != 0) {
+        } else if (IsSelectionScriptIdle_ov008_02185964(battleRecords->pSelectionScript_b04_) != 0) {
             if (battleRecords->pSelectionScript_b04_->idCount_68_ > 0) {
                 ClearAccoladeTable_020a13c4((Struct_020a13c4*)battleRecords->accoladeTable_bc_);
                 LoadAccoladeTable_020a13e4(battleRecords->accoladeTable_bc_, battleRecords->accoladeTableAllocator_8c_, 0, 0, 1);
@@ -612,7 +612,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)battleRecords->pSelectionScript_b04_, 100);
             do {
                 UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleRecords->pSelectionScript_b04_);
-            } while (func_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
+            } while (IsSelectionScriptIdle_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
             backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
             battleRecords->loadTaskId_b20_ = -1;
             battleRecords->step_b11_++;

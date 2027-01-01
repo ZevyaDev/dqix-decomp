@@ -149,7 +149,7 @@ extern "C" int* GetSpriteTextManager_0203bd14(void);
 extern "C" int func_0203be4c(void* arg0);
 extern "C" void LoadSpriteTextPalettes_0203c35c(int* spriteTextManager);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_ov008_02184a2c(char*);
+extern "C" void SetBattleRecordsHostDisconnected_ov008_02184a2c(char*);
 extern "C" int UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" void RestoreMainBGControl_02074bd0(BGControlSave_02074bd0* save);
 extern "C" void RestoreSubBGControl_02074bf4(BGControlSave_02074bf4* save);
@@ -330,7 +330,7 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
         recordsMenu->state_20_++;
     } else if (recordsMenu->state_20_ == 3) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4()) {
-            func_ov008_02184a2c((char*)recordsMenu->pBattleRecords_1c_);
+            SetBattleRecordsHostDisconnected_ov008_02184a2c((char*)recordsMenu->pBattleRecords_1c_);
         }
         if (UpdateBattleRecords_ov008_02184754(recordsMenu->pBattleRecords_1c_)) {
             recordsMenu->state_20_++;

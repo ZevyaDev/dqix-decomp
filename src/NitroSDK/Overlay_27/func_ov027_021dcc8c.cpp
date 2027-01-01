@@ -20,7 +20,7 @@ unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int);
 extern "C" unsigned int func_ov027_021dd55c(int);
 extern "C" void FinishMultibootParentShutdown_ov027_021db4e0(int replyRecord);
-extern "C" int func_ov027_021dcc48(void);
+extern "C" int ResetMultibootWirelessDriver_ov027_021dcc48(void);
 extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 
 // USA: BeginMultibootParentShutdown_ov027_021dcc8c
@@ -37,7 +37,7 @@ extern "C" ARM int BeginMultibootParentShutdown_ov027_021dcc8c(void) {
             func_ov027_021dd55c((unsigned int)func_ov027_021dcc80);
             shutdownResult = 0;
         } else {
-            shutdownResult = func_ov027_021dcc48();
+            shutdownResult = ResetMultibootWirelessDriver_ov027_021dcc48();
         }
     }
     SetIRQInterruptState(priorState);

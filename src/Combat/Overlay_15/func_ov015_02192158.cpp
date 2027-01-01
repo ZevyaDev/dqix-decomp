@@ -65,11 +65,11 @@ extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int
 extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* model);
 extern "C" void func_ov015_0218ffd0(Struct_ov015_0218ffd0* arg0, int arg1);
 extern "C" void func_ov015_0218fff8(Struct_ov015_0218fff8* arg0, int arg1);
-extern "C" void func_ov015_02190020(Struct_ov015_02190020* arg0, unsigned char arg1);
+extern "C" void SetViewerModelHairColor_ov015_02190020(Struct_ov015_02190020* model, unsigned char hairColor);
 extern "C" void SetViewerModelItem_ov015_0218ff7c(Struct_ov015_0218ff7c* model, int itemSlot, int itemId);
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" Struct_ov005_021556e4* FindItemWithSameGraphicNumbers_020deda4(int itemTable, int fileNameLetter, Struct_020deda4* item);
-extern "C" void func_ov015_0219005c(Struct_ov015_0219005c* arg0, short arg1, short arg2);
+extern "C" void SetViewerModelScale_ov015_0219005c(Struct_ov015_0219005c* model, short widthScale, short heightScale);
 
 // USA: ApplyViewerCharacterEntry_ov015_02192158
 extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190acc* scene, int entryIndex)
@@ -158,7 +158,7 @@ extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190a
         }
         else if (scene->unknown_1a4_ == 21)
         {
-            func_ov015_02190020((Struct_ov015_02190020*)modelNode->pModel_0_, menuEntry->entryId_8_);
+            SetViewerModelHairColor_ov015_02190020((Struct_ov015_02190020*)modelNode->pModel_0_, menuEntry->entryId_8_);
         }
         else if (scene->unknown_1a4_ == 20)
         {
@@ -182,19 +182,19 @@ extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190a
                 switch (menuEntry->entryId_8_)
                 {
                 case 0:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x109f);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x109f);
                     break;
                 case 1:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe35, 0x1028);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe35, 0x1028);
                     break;
                 case 2:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf0a, 0xfae);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf0a, 0xfae);
                     break;
                 case 3:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
                     break;
                 case 4:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf1e, 0xeb4);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xf1e, 0xeb4);
                     break;
                 }
             }
@@ -203,19 +203,19 @@ extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190a
                 switch (menuEntry->entryId_8_)
                 {
                 case 0:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x1051);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0x1051);
                     break;
                 case 1:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe39, 0xffb);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xe39, 0xffb);
                     break;
                 case 2:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xee1, 0xf85);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xee1, 0xf85);
                     break;
                 case 3:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0x1024, 0xf33);
                     break;
                 case 4:
-                    func_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0xeb4);
+                    SetViewerModelScale_ov015_0219005c((Struct_ov015_0219005c*)modelNode->pModel_0_, 0xeb8, 0xeb4);
                     break;
                 }
             }

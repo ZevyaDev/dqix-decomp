@@ -112,7 +112,7 @@ struct Struct_0203a588_2;
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
-extern "C" void func_ov025_021dcc58(void* arg0, unsigned char arg1);
+extern "C" void SetRedirectStep_ov025_021dcc58(void* battleScene, unsigned char redirectStep);
 extern "C" int IsDeathAnimationPlaying_ov000_02162954(void* battleScene);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void ResetResultDisplay_ov025_021ebb24(struct Struct_ov025_021ebb90_6* resultDisplay);
@@ -277,7 +277,7 @@ extern "C" ARM void UpdateResultDisplays_ov025_021ebb90(struct Struct_ov025_021e
                     for (int j = 1; j < target->indexCount_17_; j++) {
                         unsigned char* targetRedirectKinds = target->redirectKinds_14_;
                         if ((targetRedirectKinds[j] == 7 || targetRedirectKinds[j] == 8 || targetRedirectKinds[j] == 6) && GetRedirectStep_ov025_021dcc64(battleScene) == 0) {
-                            func_ov025_021dcc58(battleScene, 1);
+                            SetRedirectStep_ov025_021dcc58(battleScene, 1);
                             struct Struct_ov025_021ebb90_6 savedDisplay = resultDisplays->resultDisplays_0_[i];
                             CopyResultDisplay_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(battleScene + Enum_ov025_021ebb90_28536), &savedDisplay);
                             resultDisplays->resultDisplays_0_[i].firstResultTime_14_ = 0;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" int func_ov031_0220a800(char* arg0);
+extern "C" int GetReceivedSSLLength_ov031_0220a800(char* connection);
 
 // USA: GetReceivedLength_ov031_02203b1c
 extern "C" ARM int GetReceivedLength_ov031_02203b1c(void) {
@@ -10,7 +10,7 @@ extern "C" ARM int GetReceivedLength_ov031_02203b1c(void) {
 		goto ret_zero;
 	}
 	if (*(unsigned char*)(connection + 9) != 0) {
-		return func_ov031_0220a800(connection);
+		return GetReceivedSSLLength_ov031_0220a800(connection);
 	}
 	{
 		int receivedLength = *(int*)(connection + 0x44);

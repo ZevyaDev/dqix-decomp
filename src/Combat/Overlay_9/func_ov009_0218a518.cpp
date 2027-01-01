@@ -14,104 +14,104 @@ struct Struct_ov009_0218a518 {
 };
 extern "C" int IsGlyphInList_ov009_0218a888(Struct_ov009_0218a518*, unsigned char*, int, int);
 
-// USA: func_ov009_0218a518
-extern "C" ARM int func_ov009_0218a518(Struct_ov009_0218a518* arg0, const unsigned char* arg1, const unsigned char* arg2, int arg3, int arg4) {
-    int var0 = arg0->colonGlyphIndex_2a_;
-    int var1 = arg0->openBracketGlyphIndex_2b_;
-    int var2 = arg0->closeBracketGlyphIndex_2c_;
-    int var3 = arg0->openBraceGlyphIndex_2d_;
-    int var4 = arg0->closeBraceGlyphIndex_2e_;
-    int var5 = arg0->periodGlyphIndex_31_;
-    for (int var6 = 0; var6 < arg4; ++var6, ++arg2) {
-        const unsigned char* var7 = arg1;
-        const unsigned char* var8 = arg2;
+// USA: DoesTextMatchMarkedPatternWord_ov009_0218a518
+extern "C" ARM int DoesTextMatchMarkedPatternWord_ov009_0218a518(Struct_ov009_0218a518* bannedWordChecker, const unsigned char* patternWord, const unsigned char* textGlyphs, int patternWordLength, int matchPlaceCount) {
+    int colonGlyphIndex = bannedWordChecker->colonGlyphIndex_2a_;
+    int openBracketGlyphIndex = bannedWordChecker->openBracketGlyphIndex_2b_;
+    int closeBracketGlyphIndex = bannedWordChecker->closeBracketGlyphIndex_2c_;
+    int openBraceGlyphIndex = bannedWordChecker->openBraceGlyphIndex_2d_;
+    int closeBraceGlyphIndex = bannedWordChecker->closeBraceGlyphIndex_2e_;
+    int periodGlyphIndex = bannedWordChecker->periodGlyphIndex_31_;
+    for (int i = 0; i < matchPlaceCount; ++i, ++textGlyphs) {
+        const unsigned char* patternCursor = patternWord;
+        const unsigned char* textCursor = textGlyphs;
         while (1) {
-            unsigned char var9 = *var7;
-            if (!var9) return 1;
-            unsigned int var10 = *var8;
+            unsigned char patternGlyph = *patternCursor;
+            if (!patternGlyph) return 1;
+            unsigned int textGlyph = *textCursor;
             int var11;
-            int var12 = 1;
-            int var13 = var12;
-            const unsigned char* var14 = var7;
-            if (var9 == var1) {
+            int repeatCount = 1;
+            int maxRepeatCount = repeatCount;
+            const unsigned char* elementEnd = patternCursor;
+            if (patternGlyph == openBracketGlyphIndex) {
                 while (1) {
-                    if (*var14 == var2) { ++var14; break; }
-                    ++var14;
+                    if (*elementEnd == closeBracketGlyphIndex) { ++elementEnd; break; }
+                    ++elementEnd;
                 }
-            } else var14 = var7 + 1;
-            if (*var14 == var3) {
-                var12 = var14[1] - 8;
-                var13 = var14[3] - 8;
-                if (var14[4] - 8 == 0) var13 *= 10;
+            } else elementEnd = patternCursor + 1;
+            if (*elementEnd == openBraceGlyphIndex) {
+                repeatCount = elementEnd[1] - 8;
+                maxRepeatCount = elementEnd[3] - 8;
+                if (elementEnd[4] - 8 == 0) maxRepeatCount *= 10;
             }
-            int var15 = 1;
-            if (var9 == var5) {
-                if (var12 == 0 && var13 == 60) {
-                    int var16 = var7[7];
+            int isElementMatched = 1;
+            if (patternGlyph == periodGlyphIndex) {
+                if (repeatCount == 0 && maxRepeatCount == 60) {
+                    int gapEndGlyph = patternCursor[7];
                     while (1) {
-                        if (!*var8 || *var8 == 0xff) return 0;
-                        if (var16 == *var8) break;
-                        ++var8;
+                        if (!*textCursor || *textCursor == 0xff) return 0;
+                        if (gapEndGlyph == *textCursor) break;
+                        ++textCursor;
                     }
-                    var7 += 8;
-                    ++var8;
+                    patternCursor += 8;
+                    ++textCursor;
                     continue;
                 }
-            } else if (var9 == var0) {
-                if (var10 < 0x12 || var10 > 0x2b) var15 = 0;
-            } else if (var9 == var1) {
-                unsigned char var17[8] = {};
-                int var18 = 0;
-                const unsigned char* var19;
-                unsigned char* var20 = var17;
-                var19 = var7 + 1;
+            } else if (patternGlyph == colonGlyphIndex) {
+                if (textGlyph < 0x12 || textGlyph > 0x2b) isElementMatched = 0;
+            } else if (patternGlyph == openBracketGlyphIndex) {
+                unsigned char setGlyphs[8] = {};
+                int setKind = 0;
+                const unsigned char* setCursor;
+                unsigned char* setGlyphDest = setGlyphs;
+                setCursor = patternCursor + 1;
                 var11 = 0;
-                int var21;
-                int var22;
-                int var23;
-                var23 = arg0->closeBracketGlyphIndex_2c_;
-                var22 = arg0->caretGlyphIndex_2f_;
-                var21 = arg0->hyphenGlyphIndex_30_;
-                int var24;
-                while ((var24 = *var19, var24 != var23)) {
-                    *var20 = var24;
-                    if (var24 == var22) var11 = 2;
-                    if (var24 == var21) var18 = 1;
-                    ++var19;
-                    ++var20;
+                int hyphenGlyphIndex;
+                int caretGlyphIndex;
+                int setEndGlyphIndex;
+                setEndGlyphIndex = bannedWordChecker->closeBracketGlyphIndex_2c_;
+                caretGlyphIndex = bannedWordChecker->caretGlyphIndex_2f_;
+                hyphenGlyphIndex = bannedWordChecker->hyphenGlyphIndex_30_;
+                int setGlyph;
+                while ((setGlyph = *setCursor, setGlyph != setEndGlyphIndex)) {
+                    *setGlyphDest = setGlyph;
+                    if (setGlyph == caretGlyphIndex) var11 = 2;
+                    if (setGlyph == hyphenGlyphIndex) setKind = 1;
+                    ++setCursor;
+                    ++setGlyphDest;
                 }
-                var18 += var11;
-                var11 = strlen((char*)var17);
-                if (var18 == 0) var15 = IsGlyphInList_ov009_0218a888(arg0, var17, var11, var10);
-                else if (var18 == 1) {
-                    unsigned int var25 = var17[var11 - 1];
-                    var15 = var17[0] <= var10 && var10 <= var25;
+                setKind += var11;
+                var11 = strlen((char*)setGlyphs);
+                if (setKind == 0) isElementMatched = IsGlyphInList_ov009_0218a888(bannedWordChecker, setGlyphs, var11, textGlyph);
+                else if (setKind == 1) {
+                    unsigned int lastRangeGlyph = setGlyphs[var11 - 1];
+                    isElementMatched = setGlyphs[0] <= textGlyph && textGlyph <= lastRangeGlyph;
                 }
-                else if (var18 == 2) var15 = !IsGlyphInList_ov009_0218a888(arg0, var17 + 1, var11 - 1, var10);
-                else if (var18 == 3) {
-                    unsigned int var26 = (var17 + 1)[var11 - 2];
-                    var15 = !((var17 + 1)[0] <= var10 && var10 <= var26);
+                else if (setKind == 2) isElementMatched = !IsGlyphInList_ov009_0218a888(bannedWordChecker, setGlyphs + 1, var11 - 1, textGlyph);
+                else if (setKind == 3) {
+                    unsigned int lastExcludedGlyph = (setGlyphs + 1)[var11 - 2];
+                    isElementMatched = !((setGlyphs + 1)[0] <= textGlyph && textGlyph <= lastExcludedGlyph);
                 }
-                var7 += var11 + 1;
-            } else if (var9 != var10) var15 = 0;
-            if (var15) {
-                for (int var27 = 0; var27 < var12; ++var27, ++var8) {
-                    if (var10 != *var8) { var15 = 0; break; }
+                patternCursor += var11 + 1;
+            } else if (patternGlyph != textGlyph) isElementMatched = 0;
+            if (isElementMatched) {
+                for (int j = 0; j < repeatCount; ++j, ++textCursor) {
+                    if (textGlyph != *textCursor) { isElementMatched = 0; break; }
                 }
-                if (!var15) break;
-                while (var12 < var13) {
-                    if (var10 != *var8) break;
-                    ++var12;
-                    ++var8;
+                if (!isElementMatched) break;
+                while (repeatCount < maxRepeatCount) {
+                    if (textGlyph != *textCursor) break;
+                    ++repeatCount;
+                    ++textCursor;
                 }
-            } else if (!var15 && var12 != 0) break;
-            ++var7;
-            if (*var7 == var3) {
+            } else if (!isElementMatched && repeatCount != 0) break;
+            ++patternCursor;
+            if (*patternCursor == openBraceGlyphIndex) {
                 while (1) {
-                    if (*var7 == var4) break;
-                    ++var7;
+                    if (*patternCursor == closeBraceGlyphIndex) break;
+                    ++patternCursor;
                 }
-                ++var7;
+                ++patternCursor;
             }
         }
     }

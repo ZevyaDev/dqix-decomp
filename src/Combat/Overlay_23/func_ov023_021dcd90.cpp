@@ -10,7 +10,7 @@ enum { Enum_ov023_021dcd90_1947 = 0x79b };
 
 extern "C" unsigned int GetMainBG1ScreenBase(void);
 extern "C" unsigned int GetMainBG2ScreenBase(void);
-extern "C" void func_ov023_021dcdf4(void* arg0);
+extern "C" void ResetItemInfoPanelItem_ov023_021dcdf4(void* panel);
 
 struct Struct_ov023_021dcd90 {
     char unknown_0_[Enum_ov023_021dcd90_1947];
@@ -24,7 +24,7 @@ extern "C" ARM void SetItemInfoPanelShown_ov023_021dcd90(Struct_ov023_021dcd90* 
     if (panel->isShown_79b_1_ && !isShown) {
         memset((void*)GetMainBG1ScreenBase(), 0, 0x800);
         memset((void*)GetMainBG2ScreenBase(), 0, 0x800);
-        func_ov023_021dcdf4(panel);
+        ResetItemInfoPanelItem_ov023_021dcdf4(panel);
     }
     panel->isShown_79b_1_ = isShown;
 }

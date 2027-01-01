@@ -22,7 +22,7 @@ extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2);
 extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
 #endif
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
-extern "C" void func_ov012_02189d68(char* arg0);
+extern "C" void OpenProfileDQLocationWindow_ov012_02189d68(char* profileMenu);
 
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
@@ -52,7 +52,7 @@ extern "C" ARM void UpdateProfileDQLocationWindow_ov012_02187158(char* profileMe
         }
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + R(0x90,0xac)), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_02189d68(profileMenu);
+        OpenProfileDQLocationWindow_ov012_02189d68(profileMenu);
         (*(unsigned char*)(profileMenu + R(0x1340,0x1370)))++;
         return;
     }

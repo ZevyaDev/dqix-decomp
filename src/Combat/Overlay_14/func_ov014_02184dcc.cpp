@@ -19,24 +19,24 @@ struct Struct_ov014_02184dcc {
     unsigned char textPage_80_;
     unsigned char flags_81_;
     char unknown_82_[0x90 - 0x82];
-    unsigned char unknown_90_[3];
+    unsigned char isButtonPressed_90_[3];
     unsigned char isButtonIconPending_93_;
 };
 
 extern "C" void StartMonsterPageLoad_ov014_02184f78(Struct_ov014_02184dcc* monsterPage, Struct_ov014_02184f78* monsterListItem, Struct_020a95a4_5* monsterListEntry, bool isNewMonster);
 
-// USA: func_ov014_02184dcc
-extern "C" ARM void func_ov014_02184dcc(Struct_ov014_02184dcc* arg0) {
-    if (arg0->flags_81_ & 1)
+// USA: StartNextMonsterTextPageLoad_ov014_02184dcc
+extern "C" ARM void StartNextMonsterTextPageLoad_ov014_02184dcc(Struct_ov014_02184dcc* monsterPage) {
+    if (monsterPage->flags_81_ & 1)
         return;
-    if (arg0->flags_81_ & 8)
+    if (monsterPage->flags_81_ & 8)
         return;
-    if (arg0->pMonsterListEntry_50_ == NULL || !arg0->pMonsterListEntry_50_->unknown_1_2_)
+    if (monsterPage->pMonsterListEntry_50_ == NULL || !monsterPage->pMonsterListEntry_50_->unknown_1_2_)
         return;
-    unsigned char var0 = arg0->textPage_80_;
-    StartMonsterPageLoad_ov014_02184f78(arg0, arg0->unknown_48_, arg0->pMonsterListEntry_50_, false);
-    arg0->textPage_80_ = var0 + 1;
-    arg0->textPage_80_ %= 2;
-    arg0->unknown_90_[2] = true;
-    arg0->flags_81_ |= 8;
+    unsigned char previousTextPage = monsterPage->textPage_80_;
+    StartMonsterPageLoad_ov014_02184f78(monsterPage, monsterPage->unknown_48_, monsterPage->pMonsterListEntry_50_, false);
+    monsterPage->textPage_80_ = previousTextPage + 1;
+    monsterPage->textPage_80_ %= 2;
+    monsterPage->isButtonPressed_90_[2] = true;
+    monsterPage->flags_81_ |= 8;
 }

@@ -23,32 +23,32 @@ static inline void inline_ov025_021e110c(unsigned char* arg0, unsigned int arg1,
     }
 }
 
-// USA: func_ov025_021e110c
-extern "C" ARM void func_ov025_021e110c(unsigned char* arg0, Struct_ov025_021e110c* arg1, int arg2) {
-    for (int var0 = 0; var0 < 0x51; var0++) {
-        if (arg0[var0] < 0xff) {
-            arg0[var0] = 0;
+// USA: RebuildCellMap_ov025_021e110c
+extern "C" ARM void RebuildCellMap_ov025_021e110c(unsigned char* cellMap, Struct_ov025_021e110c* combatants, int combatantCount) {
+    for (int i = 0; i < 0x51; i++) {
+        if (cellMap[i] < 0xff) {
+            cellMap[i] = 0;
         }
     }
-    for (int var1 = 0; var1 < arg2; var1++) {
-        unsigned int var2 = GetCombatantDestinationCell_020493c8(arg1[var1].pCombatant_8_);
-        if (var2 >= 0x51) {
-            var2 = GetCombatantCell_020493a4(arg1[var1].pCombatant_8_);
+    for (int i = 0; i < combatantCount; i++) {
+        unsigned int cell = GetCombatantDestinationCell_020493c8(combatants[i].pCombatant_8_);
+        if (cell >= 0x51) {
+            cell = GetCombatantCell_020493a4(combatants[i].pCombatant_8_);
         }
-        if (var2 < 0x51) {
-            inline_ov025_021e110c(arg0, var2, arg1[var1].cellMark_1_);
+        if (cell < 0x51) {
+            inline_ov025_021e110c(cellMap, cell, combatants[i].cellMark_1_);
         }
-        unsigned char* var3 = arg1[var1].pCombatant_8_;
-        Struct_ov025_021e110c_2* var4;
-        if ((*(unsigned short*)var3 & 0x400) && (var4 = *(Struct_ov025_021e110c_2**)(var3 + 0x148)) != 0) {
-            unsigned int var5 = (var4->unknown_10_ << 1) >> 0x1e;
-            if (var5 != 0) {
-                MarkSurroundingCells_ov025_021e12f8(arg0, var2, arg1[var1].cellMark_1_, var5 & 0xff, 0, 0);
+        unsigned char* combatant = combatants[i].pCombatant_8_;
+        Struct_ov025_021e110c_2* monsterBattleData;
+        if ((*(unsigned short*)combatant & 0x400) && (monsterBattleData = *(Struct_ov025_021e110c_2**)(combatant + 0x148)) != 0) {
+            unsigned int ringCount = (monsterBattleData->unknown_10_ << 1) >> 0x1e;
+            if (ringCount != 0) {
+                MarkSurroundingCells_ov025_021e12f8(cellMap, cell, combatants[i].cellMark_1_, ringCount & 0xff, 0, 0);
             }
         }
-        unsigned int var6 = GetCombatantReservedCell_020493ec(arg1[var1].pCombatant_8_);
-        if (var6 < 0x51) {
-            inline_ov025_021e110c(arg0, var6, arg1[var1].cellMark_1_);
+        unsigned int reservedCell = GetCombatantReservedCell_020493ec(combatants[i].pCombatant_8_);
+        if (reservedCell < 0x51) {
+            inline_ov025_021e110c(cellMap, reservedCell, combatants[i].cellMark_1_);
         }
     }
 }

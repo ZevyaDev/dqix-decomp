@@ -5,7 +5,7 @@ extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, uns
 extern "C" int GetStringLength_ov031_022415a8(const char* string);
 extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
 extern "C" int ParseHexadecimal_ov031_02242c54(const char* text, int length);
-extern "C" int func_ov031_02242f14(const char* arg0, int arg1);
+extern "C" int ParseDecimalDigits_ov031_02242f14(const char* text, int length);
 
 extern int data_ov031_02290fc0;
 extern void* (*data_ov031_02290fc4)(unsigned int size, int align);
@@ -186,7 +186,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
                 var8->unknown_10_ = var11 + var0;
             } else {
                 int var12 = var8->unknown_c_ + 1;
-                int var13 = func_ov031_02242f14(var8->unknown_24_ + var12, var8->unknown_10_ - var12);
+                int var13 = ParseDecimalDigits_ov031_02242f14(var8->unknown_24_ + var12, var8->unknown_10_ - var12);
                 if (var13 < 0) {
                     var13 = var8->unknown_28_;
                 } else if (var13 > 0xffff) {

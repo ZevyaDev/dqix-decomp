@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02211644
-extern "C" ARM int func_ov031_02211644(void* arg0) {
-	return (*(unsigned int*)((char*)arg0 + 0x20) & 1) != 0;
+// USA: IsWifiAccountRecordChanged_ov031_02211644
+extern "C" ARM int IsWifiAccountRecordChanged_ov031_02211644(void* accountRecord) {
+	return (*(unsigned int*)((char*)accountRecord + 0x20) & 1) != 0;
 }

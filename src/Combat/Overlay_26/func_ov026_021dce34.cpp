@@ -117,7 +117,7 @@ extern "C" void PausePartyMemberFollowing_02039894(unsigned char*);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
-extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
+extern "C" void SendJoinedBattleSetup_ov017_021cbc48(Struct_ov017_021cbc48*);
 extern "C" void SendBattleState_ov017_021cdf80(char*, unsigned char);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void CollapseOwnPartyMemberPanels_ov000_02181364(void*);
@@ -266,7 +266,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             }
             joinPacket.ownerObjectIndex_9_ = battleSetup->unknown_2a_;
             joinPacket.battleZoneId_2_ = battleSetup->battleZoneId_2_;
-            func_ov017_021cbc48(&joinPacket);
+            SendJoinedBattleSetup_ov017_021cbc48(&joinPacket);
             SendBattleState_ov017_021cdf80((char*)battle, 1);
             SendPartyTacticsAndPositions_ov017_021c847c();
             if (battleSetup->surpriseSide_35_ == 2) {

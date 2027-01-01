@@ -41,34 +41,34 @@ static inline long long inline_ov031_0221bfe8_4(const Struct_020cf294* arg0, con
     return func_020cf990((int)arg0, (unsigned char*)arg1);
 }
 
-// USA: func_ov031_0221c258
-extern "C" ARM int func_ov031_0221c258(Struct_ov031_0221bfe8* arg0) {
-    unsigned char var0[6] = {0, 0, 0, 0, 0, 0};
-    Struct_020cf294 var1;
-    Struct_020cf294_2 var2;
-    long long var3;
-    Struct_ov031_0221bfe8_2 var4;
-    unsigned char var5;
-    unsigned int var6;
+// USA: ReplaceFallbackUserIdAndPassword_ov031_0221c258
+extern "C" ARM int ReplaceFallbackUserIdAndPassword_ov031_0221c258(Struct_ov031_0221bfe8* credentials) {
+    unsigned char macAddress[6] = {0, 0, 0, 0, 0, 0};
+    Struct_020cf294 date;
+    Struct_020cf294_2 time;
+    long long randomSeed;
+    Struct_ov031_0221bfe8_2 randomGenerator;
+    unsigned char isOtherMACPrefix;
+    unsigned int macAddressLowBytes;
 
-    UnpackWifiCredentials_ov031_0221ae00(arg0);
+    UnpackWifiCredentials_ov031_0221ae00(credentials);
     InitializeClock_020cf020();
-    if (inline_ov031_0221bfe8_2(&var1) != 0) return 0;
-    if (inline_ov031_0221bfe8_3(&var2) != 0) return 0;
-    var3 = inline_ov031_0221bfe8_4(&var1, &var2);
-    if (var3 < 0) return 0;
-    if (Is64BitTimerInitialized()) var3 += (unsigned int)GetCurrentTimestamp;
-    GetMACAddress_020c99ac(var0);
-    var5 = (unsigned int)(var0[0] << 16 | var0[1] << 8 | var0[2]) != 0x9bf ? 1 : 0;
-    var6 = var0[3] << 16 | var0[4] << 8 | var0[5];
-    inline_ov031_0221bfe8_5(&var4, (unsigned int)var3);
-    arg0->password_10_ = inline_ov031_0221bfe8(&var4, 1000);
-    arg0->fallbackUserId_8_ = 0;
-    while (arg0->fallbackUserId_8_ == 0) {
-        inline_ov031_0221bfe8(&var4, 0);
-        while (var4.randomState_0_ == 0 || arg0->userIdSeed_12_ == (unsigned short)var4.randomState_0_) inline_ov031_0221bfe8(&var4, 0);
-        arg0->userIdSeed_12_ = (unsigned short)var4.randomState_0_;
-        arg0->fallbackUserId_8_ = MakeFallbackUserId_ov031_0221be64(arg0->userIdSeed_12_, var6, var5, 0);
+    if (inline_ov031_0221bfe8_2(&date) != 0) return 0;
+    if (inline_ov031_0221bfe8_3(&time) != 0) return 0;
+    randomSeed = inline_ov031_0221bfe8_4(&date, &time);
+    if (randomSeed < 0) return 0;
+    if (Is64BitTimerInitialized()) randomSeed += (unsigned int)GetCurrentTimestamp;
+    GetMACAddress_020c99ac(macAddress);
+    isOtherMACPrefix = (unsigned int)(macAddress[0] << 16 | macAddress[1] << 8 | macAddress[2]) != 0x9bf ? 1 : 0;
+    macAddressLowBytes = macAddress[3] << 16 | macAddress[4] << 8 | macAddress[5];
+    inline_ov031_0221bfe8_5(&randomGenerator, (unsigned int)randomSeed);
+    credentials->password_10_ = inline_ov031_0221bfe8(&randomGenerator, 1000);
+    credentials->fallbackUserId_8_ = 0;
+    while (credentials->fallbackUserId_8_ == 0) {
+        inline_ov031_0221bfe8(&randomGenerator, 0);
+        while (randomGenerator.randomState_0_ == 0 || credentials->userIdSeed_12_ == (unsigned short)randomGenerator.randomState_0_) inline_ov031_0221bfe8(&randomGenerator, 0);
+        credentials->userIdSeed_12_ = (unsigned short)randomGenerator.randomState_0_;
+        credentials->fallbackUserId_8_ = MakeFallbackUserId_ov031_0221be64(credentials->userIdSeed_12_, macAddressLowBytes, isOtherMACPrefix, 0);
     }
     return 1;
 }

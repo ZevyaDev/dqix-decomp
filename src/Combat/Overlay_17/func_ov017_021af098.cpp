@@ -40,7 +40,7 @@ extern "C" void QueueNotice_02094030(int* noticeQueue, short noticeId, short arg
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void* StopAcceptingAllPacketKinds_0205e870(Struct_0205e870* packetQueue);
 extern "C" void AcceptPacketKind_0205e7dc(unsigned char* packetQueue, int kind);
-extern "C" void func_ov017_021cc0cc(void);
+extern "C" void SendJoinRequest_ov017_021cc0cc(void);
 
 struct Struct_ov017_021af098 {
     unsigned char unknown_0_;
@@ -116,7 +116,7 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
     AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x2e);
     AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x3d);
     AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x33);
-    func_ov017_021cc0cc();
+    SendJoinRequest_ov017_021cc0cc();
     task->waitTime_12_ = 0;
     return 2;
 }

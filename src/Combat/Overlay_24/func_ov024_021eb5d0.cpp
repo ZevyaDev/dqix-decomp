@@ -288,7 +288,7 @@ extern "C" int ReduceCombatantMP_ov000_0215a124(void* battle, int combatantIndex
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void* member, unsigned int mpCost);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" int func_ov024_021eb47c(Struct_ov024_021ea4d0*, int);
+extern "C" int IsCoupDeGraceAction_ov024_021eb47c(Struct_ov024_021ea4d0*, int);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
 struct Struct_020a0530;
 extern "C" void AddCoupDeGraceCount_020a0530(Struct_020a0530*, unsigned int);
@@ -303,7 +303,7 @@ extern "C" void AddCoOpDeGraceCountToSecondRecords_020a017c(Struct_020a017c*, un
 struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov024_021eb5d0_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 struct Struct_ov024_021ea4d0_2;
-extern "C" int func_ov024_021ea4d0(Struct_ov024_021ea4d0*, Struct_ov024_021ea4d0_2*);
+extern "C" int IsWideAction_ov024_021ea4d0(Struct_ov024_021ea4d0*, Struct_ov024_021ea4d0_2*);
 extern "C" int IsWideWeaponAttack_ov024_021ea500(struct Struct_ov024_021ea4d0* actionRunner, struct Struct_ov024_021eaa50_2* actionData, int actorIndex);
 extern "C" int RollCriticalHit_ov000_02156cc4(void* battle, int attackerIndex, struct Struct_ov024_021eaa50_2* actionData, int hitCount);
 struct Struct_02010088;
@@ -354,7 +354,7 @@ extern "C" void func_ov024_021e556c(struct Struct_ov024_021ea4d0* arg0, int arg1
 struct ActionTarget_ov000_0215767c_4;
 struct BattleAction_ov000_0215767c_5;
 extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*, ActionTarget_ov000_0215767c_4*);
-extern "C" int func_ov024_021eb1ec(void*, int);
+extern "C" int CanGainCoupDeGrace_ov024_021eb1ec(void*, int);
 extern "C" int func_ov024_021eb2b4(struct Struct_ov024_021ea4d0* arg0);
 extern "C" int GetDamageRatioChanceBonus_ov024_021eb344(struct Struct_ov024_021ea4d0* arg0, int targetIndex, int damage);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
@@ -367,7 +367,7 @@ extern "C" int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021ea4d0* actio
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(void* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void func_ov024_021e6060(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
-extern "C" void func_ov024_021e6104(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
+extern "C" void HealActorWithHPRecoveryWeapon_ov024_021e6104(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" int GetEquipmentCoupDeGraceChanceBonus_02085038(char*);
 extern "C" int GetVocationCoupDeGraceChance_ov000_02159d24(void* battle, int actorIndex);
@@ -549,7 +549,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         }
     }
     if (actorIndex == GetProtagonistObjectIndex_020100a8((GameState*)gameState)) {
-        if (func_ov024_021eb47c(actionRunner, actionData->idWord_4_.id_0_0_) != 0) {
+        if (IsCoupDeGraceAction_ov024_021eb47c(actionRunner, actionData->idWord_4_.id_0_0_) != 0) {
             GetBattleRecords_020ac4c0(coupDeGraceRecords);
             AddCoupDeGraceCount_020a0530((Struct_020a0530*)coupDeGraceRecords, 1);
             AddCoupDeGraceCountToSecondRecords_020a01b8((Struct_020a01b8*)(coupDeGraceRecords + 0x68), 1);
@@ -575,7 +575,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
     unsigned char isSharedCriticalHit = totalDamage;
     int isCriticalRolledOnce = totalDamage;
     struct Struct_ov024_021eaa50_2* messageActionData = actionData;
-    if (func_ov024_021ea4d0(actionRunner, (Struct_ov024_021ea4d0_2*)actionData) != 0) isCriticalRolledOnce = 1;
+    if (IsWideAction_ov024_021ea4d0(actionRunner, (Struct_ov024_021ea4d0_2*)actionData) != 0) isCriticalRolledOnce = 1;
     if (IsWideWeaponAttack_ov024_021ea500(actionRunner, actionData, actorIndex) != 0) isCriticalRolledOnce = 1;
     if (isCriticalRolledOnce != 0) {
         isCriticalRolledPerTarget = 0;
@@ -898,7 +898,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         }
         if (IN_RANGE_021eb5d0(currentTargetIndex)) {
             struct Struct_ov024_021eb5d0_12* targetMember = (struct Struct_ov024_021eb5d0_12*)(void*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, currentTargetIndex);
-            if (targetMember != 0 && func_ov024_021eb1ec(actionRunner, currentTargetIndex) != 0) {
+            if (targetMember != 0 && CanGainCoupDeGrace_ov024_021eb1ec(actionRunner, currentTargetIndex) != 0) {
                 int coupDeGraceDamage = targetDamage;
                 if (actionData->unknown_18_.effectType_0_5_ != 1 && actionData->unknown_18_.effectType_0_5_ != 0x23) coupDeGraceDamage = 0;
                 int targetCoupDeGraceRoll = NextRandomMax((Random*)actionRunner->pBattle_10_, 0x64);
@@ -941,7 +941,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
     if (GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex) != 0 && IsCombatantIncapacitated_ov000_02155f9c(actionRunner->pBattle_10_, actorIndex, 0) == 0) {
         if (hasCounterattack == 0) {
             func_ov024_021e6060(actionRunner, actorIndex, actionData, totalDamage);
-            func_ov024_021e6104(actionRunner, actorIndex, actionData);
+            HealActorWithHPRecoveryWeapon_ov024_021e6104(actionRunner, actorIndex, actionData);
         }
         ReturnDamageToActor_ov024_021e62cc(actionRunner, actorIndex, actionData);
     }
@@ -949,7 +949,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         remainingEnemyIndices = data_ov024_021fe718;
         int remainingEnemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(actionRunner->pBattle_10_, remainingEnemyIndices.combatantIndices_0_, 8, 1);
         struct Struct_ov024_021eb5d0_12* actorMember = (struct Struct_ov024_021eb5d0_12*)(void*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, actorIndex);
-        if (actorMember != 0 && remainingEnemyCount > 0 && func_ov024_021eb1ec(actionRunner, actorIndex) != 0) {
+        if (actorMember != 0 && remainingEnemyCount > 0 && CanGainCoupDeGrace_ov024_021eb1ec(actionRunner, actorIndex) != 0) {
             int actorCoupDeGraceRoll = NextRandomMax((Random*)actionRunner->pBattle_10_, 0x64);
             unsigned int actorReadyMemberCount = func_ov024_021eb2b4(actionRunner) & 0xff;
             if (actorReadyMemberCount >= 4) actorReadyMemberCount = 3;
@@ -965,7 +965,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             }
         }
     }
-    if (func_ov024_021eb47c(actionRunner, actionData->idWord_4_.id_0_0_) != 0) {
+    if (IsCoupDeGraceAction_ov024_021eb47c(actionRunner, actionData->idWord_4_.id_0_0_) != 0) {
         struct Struct_ov024_021eb5d0_12* coupDeGraceUser = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
         if (coupDeGraceUser != 0) coupDeGraceUser->pCurrentStats_138_->unknown_3b_.unknown_0_3_ = 0;
     }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_021c2b1c
-extern "C" ARM void func_ov017_021c2b1c(unsigned char* arg0) {
-	arg0[1] = 1;
+// USA: EndMonsterSummonTask_ov017_021c2b1c
+extern "C" ARM void EndMonsterSummonTask_ov017_021c2b1c(unsigned char* task) {
+	task[1] = 1;
 }

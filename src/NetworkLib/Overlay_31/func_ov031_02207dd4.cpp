@@ -1,23 +1,23 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02207dd4
-extern "C" ARM int func_ov031_02207dd4(unsigned char** arg0) {
-	unsigned char* var0 = *arg0;
-	unsigned char var1 = *var0++;
-	int var2 = var1;
-	if (var1 & 0x80) {
-		int var3 = var1 & 0x7f;
-		int var4 = var3 - 1;
-		var2 = 0;
-		if (var3 != 0) {
+// USA: ReadCertificateElementLength_ov031_02207dd4
+extern "C" ARM int ReadCertificateElementLength_ov031_02207dd4(unsigned char** position) {
+	unsigned char* readPosition = *position;
+	unsigned char firstByte = *readPosition++;
+	int contentLength = firstByte;
+	if (firstByte & 0x80) {
+		int lengthByteCount = firstByte & 0x7f;
+		int remainingByteCount = lengthByteCount - 1;
+		contentLength = 0;
+		if (lengthByteCount != 0) {
 			do {
-				if (var2 & 0xff000000) {
+				if (contentLength & 0xff000000) {
 					return -1;
 				}
-				var2 = *var0++ + (var2 << 8);
-			} while (var4-- != 0);
+				contentLength = *readPosition++ + (contentLength << 8);
+			} while (remainingByteCount-- != 0);
 		}
 	}
-	*arg0 = var0;
-	return var2;
+	*position = readPosition;
+	return contentLength;
 }

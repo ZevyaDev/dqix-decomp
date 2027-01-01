@@ -6,9 +6,9 @@ struct Struct_ov027_021dd940_4 {
 };
 
 extern "C" {
-    int func_ov027_021daecc();
-    void func_ov027_021daf6c();
-    void func_ov027_021dafc0(int, int, int);
+    int SelectNextMultibootHostInfo_ov027_021daecc();
+    void BeginMultibootHostInfoChunkSend_ov027_021daf6c();
+    void SendMultibootHostInfoChunk_ov027_021dafc0(int, int, int);
     void BeginMultibootConsoleListSend_ov027_021db124();
     void func_ov027_021db154(int, int, int);
 }
@@ -21,14 +21,14 @@ extern "C" ARM void SendNextMultibootHostInfo_ov027_021dae40(int gameId, int ses
         switch (gMultibootHostInfoSender_ov027_021dd940.state_24_) {
             case 0:
             case 1:
-                if (func_ov027_021daecc() == 0)
+                if (SelectNextMultibootHostInfo_ov027_021daecc() == 0)
                     return;
                 break;
             case 2:
-                func_ov027_021daf6c();
+                BeginMultibootHostInfoChunkSend_ov027_021daf6c();
                 break;
             case 3:
-                func_ov027_021dafc0(gameId, sessionId, hostFlags);
+                SendMultibootHostInfoChunk_ov027_021dafc0(gameId, sessionId, hostFlags);
                 return;
             case 4:
                 BeginMultibootConsoleListSend_ov027_021db124();

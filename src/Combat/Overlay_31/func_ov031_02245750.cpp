@@ -11,36 +11,36 @@ struct Struct_ov031_02291e04_5 {
 #else
 	unsigned char unknown1_0_[0x28];
 #endif
-	int* unknown_28_;
+	int* pBossCodes_28_;
 };
 extern Struct_ov031_02291e04_5 data_ov031_02291e04;
 
 struct Struct_ov031_02245750 {
 	char unknown_0_[4];
-	int unknown_4_;
+	int bossCode_4_;
 	int level_8_;
-	unsigned char unknown_c_[8];
+	unsigned char discoveredBy_c_[8];
 };
 
-// USA: func_ov031_02245750
-extern "C" ARM int func_ov031_02245750(void* arg0, Struct_ov031_02245750* arg1) {
+// USA: StoreLegacyBossMapGift_ov031_02245750
+extern "C" ARM int StoreLegacyBossMapGift_ov031_02245750(void* wirelessSession, Struct_ov031_02245750* receivedGift) {
 #if defined(jpn)
  enum {Enum_ov031_02245750_2888=0x928};
 #else
  enum {Enum_ov031_02245750_2888=0xb48};
 #endif
-	if (strstr((char*)arg1, gDQ9Signature_ov031_0224c94e) == NULL) return 0;
-	int var0 = 0;
-	while (var0 < 0xe) {
-		if (data_ov031_02291e04.unknown_28_[var0] == arg1->unknown_4_) break;
-		var0++;
+	if (strstr((char*)receivedGift, gDQ9Signature_ov031_0224c94e) == NULL) return 0;
+	int legacyBossID = 0;
+	while (legacyBossID < 0xe) {
+		if (data_ov031_02291e04.pBossCodes_28_[legacyBossID] == receivedGift->bossCode_4_) break;
+		legacyBossID++;
 	}
-	if (var0 == 0xe) return 0;
-	char* var1 = (char*)GetGameResources();
-	char* var2 = var1 + 0x3000;
-	unsigned char* var3 = *(unsigned char**)(var2 + Enum_ov031_02245750_2888);
-	var3[0x28] = (unsigned char)var0;
-	var3[0x29] = (unsigned char)arg1->level_8_;
-	VectorizedInvertedMemcpy(arg1->unknown_c_, var3 + 0x2a, 8);
+	if (legacyBossID == 0xe) return 0;
+	char* gameResources = (char*)GetGameResources();
+	char* resourcesBase = gameResources + 0x3000;
+	unsigned char* wirelessTask = *(unsigned char**)(resourcesBase + Enum_ov031_02245750_2888);
+	wirelessTask[0x28] = (unsigned char)legacyBossID;
+	wirelessTask[0x29] = (unsigned char)receivedGift->level_8_;
+	VectorizedInvertedMemcpy(receivedGift->discoveredBy_c_, wirelessTask + 0x2a, 8);
 	return 1;
 }

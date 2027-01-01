@@ -182,7 +182,7 @@ extern "C" void InitEquipMenuYesNoWindow_ov005_02159c24(Struct_ov005_02159c24*, 
 
 extern "C" {
 void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
-void func_ov005_02153ba4(void* arg0);
+void InitEquipMenuUI_ov005_02153ba4(void* equipMenuUI);
 void AllocateEquipMenuUIBuffers_ov005_02153954(void* equipMenuUI, SafeAllocator* menuAllocator, void* fieldIconAllocator);
 void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
 void InitEquipMenuUITextureArenas_ov005_02153b20(void* equipMenuUI);
@@ -254,7 +254,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             if (equipMenu->mode_4e5_ == 3)
             {
                 equipMenu->pEquipMenuUI_0_ = equipMenu->pMenuAllocator_10_->Allocate(BATTLE_SIZE_021e33b4);
-                func_ov005_02153ba4(equipMenu->pEquipMenuUI_0_);
+                InitEquipMenuUI_ov005_02153ba4(equipMenu->pEquipMenuUI_0_);
                 AllocateEquipMenuUIBuffers_ov005_02153954(equipMenu->pEquipMenuUI_0_, equipMenu->pMenuAllocator_10_, equipMenu->pFieldIconAllocator_c_);
 #if defined(jpn)
                 func_ov005_02154da8((Struct_ov005_02154da8_2*)equipMenu->pEquipMenuUI_0_, (int)fileData, fileSize);

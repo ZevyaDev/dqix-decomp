@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021e1c20 {
-    unsigned char unknown_0_[6];
+    unsigned char adjacentCells_0_[6];
 };
 
 struct Struct_ov025_021e1c20_2 {
     unsigned char combatantIndex_0_;
     unsigned char unknown_1_;
     char unknown_2_[2];
-    int unknown_4_;
+    int isDisplaced_4_;
     unsigned char* pCombatant_8_;
 };
 
@@ -17,43 +17,43 @@ extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 
-// USA: func_ov025_021e1c20
-extern "C" ARM void func_ov025_021e1c20(int arg0, unsigned char* arg1, unsigned char* arg2, int arg3, Struct_ov025_021e1c20_2* arg4, int arg5, unsigned char* arg6) {
-    unsigned char var0[8];
-    int var1 = arg0;
-    Struct_ov025_021e1c20 var2;
-    Struct_ov025_021e1c20 var3;
-    int var4;
-    int var5;
-    int var6;
-    int var7;
-    unsigned char var8;
-    int var9;
-    unsigned int var10;
-    var9 = 0;
-    GetAdjacentCells_ov000_0216f82c(&var2, &var1);
-    var3 = var2;
-    for (var4 = 0; var4 < 6; var4++) {
-        var8 = var3.unknown_0_[var4];
-        if (var8 != 0xff && arg2[var8] == arg3 - 1) {
-            var0[var9] = var8;
-            var9++;
+// USA: BlockCellsTowardTargetAndDisplaceOthers_ov025_021e1c20
+extern "C" ARM void BlockCellsTowardTargetAndDisplaceOthers_ov025_021e1c20(int cell, unsigned char* cellMap, unsigned char* targetDistances, int wantedDistance, Struct_ov025_021e1c20_2* combatants, int combatantCount, unsigned char* combatantEntry) {
+    unsigned char innerCells[8];
+    int centerCell = cell;
+    Struct_ov025_021e1c20 adjacentCellsResult;
+    Struct_ov025_021e1c20 adjacentCells;
+    int i;
+    int j;
+    int k;
+    int occupiedCell;
+    unsigned char adjacentCell;
+    int innerCellCount;
+    unsigned int blockedCell;
+    innerCellCount = 0;
+    GetAdjacentCells_ov000_0216f82c(&adjacentCellsResult, &centerCell);
+    adjacentCells = adjacentCellsResult;
+    for (i = 0; i < 6; i++) {
+        adjacentCell = adjacentCells.adjacentCells_0_[i];
+        if (adjacentCell != 0xff && targetDistances[adjacentCell] == wantedDistance - 1) {
+            innerCells[innerCellCount] = adjacentCell;
+            innerCellCount++;
         }
     }
-    for (var5 = 0; var5 < var9; var5++) {
-        var10 = var0[var5];
-        if (var10 < 0x51) {
-            arg1[var10] = 0xff;
+    for (j = 0; j < innerCellCount; j++) {
+        blockedCell = innerCells[j];
+        if (blockedCell < 0x51) {
+            cellMap[blockedCell] = 0xff;
         }
-        for (var6 = 0; var6 < arg5; var6++) {
-            if (*arg6 != arg4[var6].combatantIndex_0_) {
-                var7 = GetCombatantReservedCell_020493ec(arg4[var6].pCombatant_8_);
-                if (var7 >= 0x51) {
-                    var7 = GetCombatantCell_020493a4(arg4[var6].pCombatant_8_);
+        for (k = 0; k < combatantCount; k++) {
+            if (*combatantEntry != combatants[k].combatantIndex_0_) {
+                occupiedCell = GetCombatantReservedCell_020493ec(combatants[k].pCombatant_8_);
+                if (occupiedCell >= 0x51) {
+                    occupiedCell = GetCombatantCell_020493a4(combatants[k].pCombatant_8_);
                 }
-                if (var7 == var10) {
-                    arg4[var6].unknown_4_ = 1;
-                    SetCombatantReservedCell_020493dc(arg4[var6].pCombatant_8_, 0xff);
+                if (occupiedCell == blockedCell) {
+                    combatants[k].isDisplaced_4_ = 1;
+                    SetCombatantReservedCell_020493dc(combatants[k].pCombatant_8_, 0xff);
                 }
             }
         }

@@ -49,12 +49,12 @@ struct Struct_ov025_021dc324_2 { unsigned char isFacingDeferred_0_; char unknown
 extern Struct_ov025_021ef404 data_ov025_021ef404;
 extern "C" Struct_ov025_021dc324_2 _ZZ21inline_ov025_021dcf14vE1s;
 extern "C" Struct_ov025_021dc324_4* GetCurrentBattleAction_ov000_02160f20(void*);
-extern "C" int func_ov025_021ea46c(void*);
+extern "C" int AreBACTActionMessagesLoaded_ov025_021ea46c(void*);
 extern "C" int IsBattleCameraTargetReached_ov000_0216f0bc(void*);
 extern "C" Struct_ov025_021dc324_5* FindActionData_02079e2c(char*, int);
 extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-extern "C" void func_ov025_021df5e4(void*, int, int);
+extern "C" void SetUpTargetArrows_ov025_021df5e4(void*, int, int);
 extern "C" int CanCombatantTurn_ov025_021df9f4(GameObject*);
 extern "C" int IsCombatantMovingAlongPath_0204936c(unsigned char*);
 extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char*, int);
@@ -69,7 +69,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
     Struct_ov025_021dc324_6* battleSceneView;
     Struct_ov025_021dc324_4* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
     battleSceneView = &battleScene->battleSceneView_18_;
-    if (!func_ov025_021ea46c(&battleScene->bactResources_2a8_)) return;
+    if (!AreBACTActionMessagesLoaded_ov025_021ea46c(&battleScene->bactResources_2a8_)) return;
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     Object3D* firstHiddenObject = &battleScene->unknown_5954_;
     Object3D* secondHiddenObject = &battleScene->unknown_5a00_;
@@ -94,7 +94,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
             }
             if (!battleSceneView->isActorTargetViewActive_e60_) hasTargetArrows = 0;
             if (hasTargetArrows) {
-                func_ov025_021df5e4(battleScene->targetArrows_5ab0_, actorIndex, targetIndex);
+                SetUpTargetArrows_ov025_021df5e4(battleScene->targetArrows_5ab0_, actorIndex, targetIndex);
             }
             GameObject* targetCombatant = gameState->GetCombatantByIndex(targetIndex);
             if (CanCombatantTurn_ov025_021df9f4(targetCombatant)) {

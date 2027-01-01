@@ -12,20 +12,20 @@ struct Struct_ov027_021dd940 {
 
 extern struct Struct_ov027_021dd940 gMultibootHostInfoSender_ov027_021dd940;
 
-// USA: func_ov027_021dadac
-extern "C" ARM void func_ov027_021dadac(struct Struct_ov027_021da38c *arg0) {
-	struct Struct_ov027_021da38c *var0 = gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_;
-	if (var0 == NULL) {
-		gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_ = arg0;
+// USA: AppendMultibootHostInfo_ov027_021dadac
+extern "C" ARM void AppendMultibootHostInfo_ov027_021dadac(struct Struct_ov027_021da38c *hostInfo) {
+	struct Struct_ov027_021da38c *lastHostInfo = gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_;
+	if (lastHostInfo == NULL) {
+		gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_ = hostInfo;
 	} else {
-		struct Struct_ov027_021da38c *var1 = var0->pNextHostInfo_4bc_;
-		if (var1 != NULL) {
+		struct Struct_ov027_021da38c *nextHostInfo = lastHostInfo->pNextHostInfo_4bc_;
+		if (nextHostInfo != NULL) {
 			do {
-				var0 = var1;
-				var1 = var0->pNextHostInfo_4bc_;
-			} while (var1 != NULL);
+				lastHostInfo = nextHostInfo;
+				nextHostInfo = lastHostInfo->pNextHostInfo_4bc_;
+			} while (nextHostInfo != NULL);
 		}
-		var0->pNextHostInfo_4bc_ = arg0;
+		lastHostInfo->pNextHostInfo_4bc_ = hostInfo;
 	}
-	arg0->pNextHostInfo_4bc_ = NULL;
+	hostInfo->pNextHostInfo_4bc_ = NULL;
 }

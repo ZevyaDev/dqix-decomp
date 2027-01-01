@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_022072ac(int arg0, int arg1, int arg2, int arg3);
+extern "C" int ReceiveSocketDataWithFlags_ov031_022072ac(int socket, int buffer, int bufferSize, int flags);
 
 struct Struct_ov031_02241480 {
 	int unknown_0_;
@@ -9,7 +9,7 @@ struct Struct_ov031_02241480 {
 
 // USA: ReceiveHTTPBytes_ov031_02241480
 extern "C" ARM int ReceiveHTTPBytes_ov031_02241480(struct Struct_ov031_02241480 *request, int socket, int buffer, int bufferSize, int flags) {
-	int receivedSize = func_ov031_022072ac(socket, buffer, bufferSize, flags);
+	int receivedSize = ReceiveSocketDataWithFlags_ov031_022072ac(socket, buffer, bufferSize, flags);
 	if (receivedSize >= 0) {
 		return receivedSize;
 	}

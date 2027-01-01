@@ -23,7 +23,7 @@ extern "C" void RaiseBigNumberToPowerModulo_ov031_0220c6c4(unsigned short* power
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short* difference, unsigned short* minuend, unsigned short* subtrahend, int wordCount);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short* product, unsigned short* multiplicand, unsigned short* multiplier, int wordCount);
 extern "C" void AddBigNumbers_ov031_0220bb7c(unsigned short* sum, unsigned short* firstAddend, unsigned short* secondAddend, int wordCount);
-extern "C" void func_ov031_0220bc7c(unsigned short* arg0, int arg1);
+extern "C" void NegateBigNumber_ov031_0220bc7c(unsigned short* words, int wordCount);
 extern "C" void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, unsigned short* dividend,
     unsigned short* divisor, unsigned short* remainder, int wordCount, unsigned short* workWords);
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
@@ -71,7 +71,7 @@ extern "C" ARM void DecryptPreMasterSecret_ov031_02208c14(unsigned char* preMast
     AddBigNumbers_ov031_0220bb7c(sumWords, valueWords, secondPower, wordCount);
     ConvertBytesToBigNumber_ov031_0220c8d0(keyWords, privateKey->modulus_0_.pBytes_4_, privateKey->modulus_0_.length_0_, wordCount);
     if (GetBigNumberSign_ov031_0220bb4c(sumWords, wordCount) < 0) {
-        func_ov031_0220bc7c(sumWords, wordCount);
+        NegateBigNumber_ov031_0220bc7c(sumWords, wordCount);
         DivideBigNumber_ov031_0220c0dc(0, sumWords, keyWords, remainder, wordCount, workWords);
         SubtractBigNumbers_ov031_0220bcbc(remainder, keyWords, remainder, wordCount);
     } else {

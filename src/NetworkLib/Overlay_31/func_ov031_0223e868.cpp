@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0223e348(void);
+extern "C" void FreeDownloadAttributes_ov031_0223e348(void);
 extern "C" void func_ov031_0223fa08(void);
 extern "C" void func_ov031_0223fa5c(void);
 
@@ -17,7 +17,7 @@ extern struct Struct_ov031_02290da0_3 gDownloadCleanupCallback_ov031_02290da0;
 
 // USA: func_ov031_0223e868
 extern "C" ARM void func_ov031_0223e868(void) {
-    func_ov031_0223e348();
+    FreeDownloadAttributes_ov031_0223e348();
     func_ov031_0223fa08();
     func_ov031_0223fa5c();
     gDownloadCleanupCallback_ov031_02290da0.pFree_20_(gDownloadCleanupCallback_ov031_02290da0.pToken_8_);

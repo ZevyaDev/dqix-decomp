@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0220868c(const char*);
+extern "C" int GetHostNamePartLength_ov031_0220868c(const char*);
 
 // USA: CompareHostNameWithPattern_ov031_022086b0
 extern "C" ARM int CompareHostNameWithPattern_ov031_022086b0(const char* hostName, const char* namePattern) {
@@ -12,8 +12,8 @@ extern "C" ARM int CompareHostNameWithPattern_ov031_022086b0(const char* hostNam
         }
         if (patternCharacter != '*') return 1;
         hostName--;
-        int hostPartLength = func_ov031_0220868c(hostName);
-        int patternPartLength = func_ov031_0220868c(namePattern);
+        int hostPartLength = GetHostNamePartLength_ov031_0220868c(hostName);
+        int patternPartLength = GetHostNamePartLength_ov031_0220868c(namePattern);
         if (patternPartLength > hostPartLength) return 1;
         hostName += hostPartLength - patternPartLength;
     }

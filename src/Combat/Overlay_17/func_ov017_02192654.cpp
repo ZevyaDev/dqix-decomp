@@ -14,7 +14,7 @@ extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int f
 extern "C" void RecordFieldMonsterDespawnVote_02079710(unsigned char* fieldMonster, int playerIndex, int isDespawnAllowed);
 extern "C" int TryCompleteFieldMonsterDespawnVotes_0207973c(unsigned char* fieldMonster);
 extern "C" int IsFieldMonsterDespawnUnanimous_020797bc(unsigned char* fieldMonster);
-extern "C" void func_ov017_021d0aa8(unsigned short arg0, unsigned char arg1);
+extern "C" void SendFieldMonsterDespawnVoteOrResult_ov017_021d0aa8(unsigned short fieldMonsterId, unsigned char isDespawnAllowed);
 extern "C" void ClearFieldMonsterDespawnVotes_020797d0(unsigned char* fieldMonster);
 
 // USA: SubmitFieldMonsterDespawnVote_ov017_02192654
@@ -28,13 +28,13 @@ extern "C" ARM void SubmitFieldMonsterDespawnVote_ov017_02192654(int playerIndex
             RecordFieldMonsterDespawnVote_02079710((unsigned char*)fieldMonster, playerIndex, isDespawnAllowed);
             if (TryCompleteFieldMonsterDespawnVotes_0207973c((unsigned char*)fieldMonster)) {
                 if (IsFieldMonsterDespawnUnanimous_020797bc((unsigned char*)fieldMonster)) {
-                    func_ov017_021d0aa8((unsigned short)fieldMonsterId, 1);
+                    SendFieldMonsterDespawnVoteOrResult_ov017_021d0aa8((unsigned short)fieldMonsterId, 1);
                     DespawnFieldMonster_ov017_021a23b0(gameResources, fieldMonsterId);
                 }
                 ClearFieldMonsterDespawnVotes_020797d0((unsigned char*)fieldMonster);
             }
         }
     } else {
-        func_ov017_021d0aa8((unsigned short)fieldMonsterId, isDespawnAllowed);
+        SendFieldMonsterDespawnVoteOrResult_ov017_021d0aa8((unsigned short)fieldMonsterId, isDespawnAllowed);
     }
 }

@@ -8,7 +8,7 @@ extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 #endif
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 struct Struct_ov004_0216950c;
-extern "C" void func_ov004_021695fc(struct Struct_ov004_0216950c* arg0);
+extern "C" void ClearPalRecord_ov004_021695fc(struct Struct_ov004_0216950c* palRecord);
 extern "C" void RefreshPalsList_ov004_0216920c(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int ResumePalsList_ov004_02169adc(void* menu);
@@ -36,7 +36,7 @@ extern "C" ARM int RemoveSelectedPal_ov004_0216950c(void* menu) {
     int palIndex = GetMenuGridCursorIndex_ov023_021f9bc8((char*)grid) + page * 8;
     palRecord = palsList + 4 + palIndex * 0x2c;
     nextPalRecord = palsList + 4 + (palIndex + 1) * 0x2c;
-    func_ov004_021695fc((struct Struct_ov004_0216950c*)palRecord);
+    ClearPalRecord_ov004_021695fc((struct Struct_ov004_0216950c*)palRecord);
 
     int recordSize = 0x2c;
     for (; palIndex < palsList[0]; palIndex++) {
@@ -47,7 +47,7 @@ extern "C" ARM int RemoveSelectedPal_ov004_0216950c(void* menu) {
 
     unsigned char palCount = --palsList[0];
     unsigned char* lastPalRecord = palsList + 4 + palCount * 0x2c;
-    func_ov004_021695fc((struct Struct_ov004_0216950c*)lastPalRecord);
+    ClearPalRecord_ov004_021695fc((struct Struct_ov004_0216950c*)lastPalRecord);
 
     if (palsList[0] <= 8) {
         grid->page_5c_ = 0;

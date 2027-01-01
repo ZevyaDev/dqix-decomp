@@ -9,7 +9,7 @@ struct Struct_ov031_0224e5c4_7 {
 
 extern Struct_ov031_0224e5c4_7 gWifiConnectionBuffers_ov031_0224e5c4;
 
-// USA: func_ov031_022134f0
-extern "C" ARM void* func_ov031_022134f0(void) {
+// USA: GetWifiConnectionFailureReason_ov031_022134f0
+extern "C" ARM void* GetWifiConnectionFailureReason_ov031_022134f0(void) {
 	return *(void**)((char*)gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_ + 0xc);
 }

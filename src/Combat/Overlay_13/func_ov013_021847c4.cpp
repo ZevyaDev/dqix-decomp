@@ -1,14 +1,10 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov013_0218678c func_ov013_02187ab8
 #define func_ov013_0218683c func_ov013_02187b68
 #else
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
-#if defined(jpn)
-#define func_ov013_021864f0 func_ov013_02187820
-#endif
 #include "GameState/GameState.h"
 #include "Graphics/OBJSpriteSet.h"
 
@@ -41,8 +37,8 @@ extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void RefreshSkillPointAllocationWindowText_ov013_02186bd4(void* allocationWindows);
 extern "C" void LoadSkillPointAllocationWindows_ov013_02184d80(void* allocationWindows);
 extern "C" void UpdateSkillPointAllocationRows_ov013_02186160(void* allocationWindows);
-extern "C" void func_ov013_0218678c(void* arg0);
-extern "C" void func_ov013_021864f0(void* arg0);
+extern "C" void CloseSkillPointAllocationMessageWindowOnInput_ov013_0218678c(void* allocationWindows);
+extern "C" void CloseSkillPointAllocationMessageOnInput_ov013_021864f0(void* allocationWindows);
 extern "C" void func_ov013_0218683c(void* arg0);
 extern "C" void UpdateSkillPointAllocationChoice_ov013_02186590(void* allocationWindows);
 extern "C" void DestroySkillPointAllocationWindows_ov013_021846a0(void* allocationWindows);
@@ -118,8 +114,8 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
             UpdateSkillPointAllocationRows_ov013_02186160(allocationWindows);
             break;
         case 2:
-            if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) func_ov013_0218678c(allocationWindows);
-            else func_ov013_021864f0(allocationWindows);
+            if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) CloseSkillPointAllocationMessageWindowOnInput_ov013_0218678c(allocationWindows);
+            else CloseSkillPointAllocationMessageOnInput_ov013_021864f0(allocationWindows);
             break;
         case 3:
         case 4:

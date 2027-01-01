@@ -9,7 +9,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 
 struct Struct_ov017_021d0aa8 {
     unsigned short fieldMonsterId_0_;
-    unsigned char unknown_2_;
+    unsigned char isDespawnAllowed_2_;
 };
 
 struct Struct_ov017_021d0aa8_2 {
@@ -19,13 +19,13 @@ struct Struct_ov017_021d0aa8_2 {
     unsigned char unknown_8_[12];
 };
 
-// USA: func_ov017_021d0aa8
-extern "C" ARM void func_ov017_021d0aa8(unsigned short arg0, unsigned char arg1) {
-    Struct_ov017_021d0aa8_2 var0;
-    void* var1 = func_0202ae24();
-    Struct_ov017_021d0aa8* var2 = &var0.body_4_;
-    var0.kind_0_ = 0x8c;
-    var2->fieldMonsterId_0_ = arg0;
-    var2->unknown_2_ = arg1;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendFieldMonsterDespawnVoteOrResult_ov017_021d0aa8
+extern "C" ARM void SendFieldMonsterDespawnVoteOrResult_ov017_021d0aa8(unsigned short fieldMonsterId, unsigned char isDespawnAllowed) {
+    Struct_ov017_021d0aa8_2 packet;
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021d0aa8* body = &packet.body_4_;
+    packet.kind_0_ = 0x8c;
+    body->fieldMonsterId_0_ = fieldMonsterId;
+    body->isDespawnAllowed_2_ = isDespawnAllowed;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

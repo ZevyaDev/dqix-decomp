@@ -724,15 +724,15 @@ extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_02
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void*);
-extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770(CompanionCreationMenu_ov009_021842a0* menu);
+extern "C" void DrawCompanionCreationCursorSprites_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void DrawCharacterModel_ov023_021e5628(void*, void*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu);
 extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void ClearCompanionCreationStepWindowText_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
-extern "C" void func_ov023_021da1dc(unsigned char*);
+extern "C" void RefreshCompanionCreationConfirmationText_ov023_021da1dc(unsigned char*);
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" GameResources* GetResources_0200fb8c(int*);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
@@ -915,12 +915,12 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_0_[5].CreateTypeA(arg1->Allocate(var8), var8);
     var0->unknown_0_[6].CreateTypeA(arg1->Allocate(var7), var7);
     var0->unknown_0_[7].CreateTypeA(arg1->Allocate(var9), var9);
-    var0->unknown_7d8_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
+    var0->pMainSpriteSet_7d8_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7dc_ = (Metatile_0205ac40_2*)arg1->Allocate(0xf0);
-    var0->unknown_7e0_ = (SpriteList_0205a254*)arg1->Allocate(8);
+    var0->pMainSpriteList_7e0_ = (SpriteList_0205a254*)arg1->Allocate(8);
     var0->pSubSpriteSet_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->pSubMetatiles_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
-    var0->unknown_7ec_ = (SpriteList_0205a254*)arg1->Allocate(8);
+    var0->pSubSpriteList_7ec_ = (SpriteList_0205a254*)arg1->Allocate(8);
     if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
     var0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
@@ -1247,8 +1247,8 @@ extern "C" ARM void DrawCompanionCreationMenu2D_ov009_02184bbc(void* arg0) {
     }
 
     DrawCompanionCreationStepBG_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)arg0);
-    func_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)arg0);
-    func_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)arg0);
+    DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)arg0);
+    DrawCompanionCreationCursorSprites_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)arg0);
 
     if (*(signed char*)(var0 + (0xc1c)) != 0xa) {
         ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(var0 + (0x1bc)));
@@ -1297,7 +1297,7 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
     RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
-    func_ov023_021da1dc(menu);
+    RefreshCompanionCreationConfirmationText_ov023_021da1dc(menu);
 }
 
 extern "C" ARM void UpdateCompanionCreationStepBGLoad_ov009_02184d70(void* menu) {

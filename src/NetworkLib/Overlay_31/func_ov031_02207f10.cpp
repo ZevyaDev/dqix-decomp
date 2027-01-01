@@ -2,9 +2,9 @@
 #include "NitroSDK/Memory.h"
 #include "std_library_functions.h"
 
-extern "C" int func_ov031_02207dd4(unsigned char**);
-extern "C" void func_ov031_02207e24(char*, const char*, int);
-extern "C" int func_ov031_02207e90(unsigned char*, int);
+extern "C" int ReadCertificateElementLength_ov031_02207dd4(unsigned char**);
+extern "C" void AppendCertificateNamePart_ov031_02207e24(char*, const char*, int);
+extern "C" int ParseCertificateDate_ov031_02207e90(unsigned char*, int);
 
 extern const char* gCertificateIdentifiers_ov031_02249704[];
 
@@ -40,7 +40,7 @@ extern "C" ARM int ParseCertificateElement_ov031_02207f10(Struct_ov031_02207f10*
     unsigned char* elementStart = *certificateBytes;
     unsigned char* position = elementStart + 1;
     unsigned char tag = *elementStart;
-    int contentLength = func_ov031_02207dd4(&position);
+    int contentLength = ReadCertificateElementLength_ov031_02207dd4(&position);
     if (contentLength < 0 || contentLength > 2000) {
         return 1;
     }
@@ -144,13 +144,13 @@ extern "C" ARM int ParseCertificateElement_ov031_02207f10(Struct_ov031_02207f10*
     case 22:
         if (parseMode != 2) {
             if (sslConnection->hasReadDate_5ac_) {
-                func_ov031_02207e24(sslConnection->subjectName_6b0_, (const char*)position, contentLength);
+                AppendCertificateNamePart_ov031_02207e24(sslConnection->subjectName_6b0_, (const char*)position, contentLength);
                 if (sslConnection->pendingNameAttribute_5ae_ == 5 && contentLength <= 0x4f) {
                     VectorizedInvertedMemcpy(position, sslConnection->commonName_7b0_, contentLength);
                     sslConnection->commonName_7b0_[contentLength] = 0;
                 }
             } else {
-                func_ov031_02207e24(sslConnection->issuerName_5b0_, (const char*)position, contentLength);
+                AppendCertificateNamePart_ov031_02207e24(sslConnection->issuerName_5b0_, (const char*)position, contentLength);
             }
         }
         sslConnection->pendingNameAttribute_5ae_ = 0;
@@ -159,7 +159,7 @@ extern "C" ARM int ParseCertificateElement_ov031_02207f10(Struct_ov031_02207f10*
     case 23:
     case 24:
         if (parseMode != 2) {
-            unsigned int validityDate = func_ov031_02207e90(position, tag & 0x1f);
+            unsigned int validityDate = ParseCertificateDate_ov031_02207e90(position, tag & 0x1f);
             if (elementIndex == 0) {
                 if (sslConnection->currentDate_80c_ >= validityDate) {
                     sslConnection->isDateValid_5af_ = 1;

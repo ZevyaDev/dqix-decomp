@@ -14,21 +14,21 @@ struct Struct_ov017_021c5f00 {
     unsigned char unknown_1_[3];
     unsigned short battleId_4_;
     unsigned short battleZoneId_6_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
+    unsigned char isJoined_8_;
+    unsigned char isScriptedBattle_9_;
+    unsigned char isShipEncounter_a_;
     unsigned char unknown_b_[9];
 };
 
-// USA: func_ov017_021c5f00
-extern "C" ARM void func_ov017_021c5f00(Struct_ov017_021c530c_2* arg0) {
-    Struct_ov017_021c5f00 var0;
-    void* var1 = func_0202ae24();
-    var0.kind_0_ = 0x3f;
-    var0.battleId_4_ = arg0->battleId_0_;
-    var0.battleZoneId_6_ = arg0->battleZoneId_2_;
-    var0.unknown_8_ = arg0->isJoined_4_;
-    var0.unknown_9_ = arg0->isScriptedBattle_5_;
-    var0.unknown_a_ = arg0->isShipEncounter_6_;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendBattleRequestReply_ov017_021c5f00
+extern "C" ARM void SendBattleRequestReply_ov017_021c5f00(Struct_ov017_021c530c_2* reply) {
+    Struct_ov017_021c5f00 packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x3f;
+    packet.battleId_4_ = reply->battleId_0_;
+    packet.battleZoneId_6_ = reply->battleZoneId_2_;
+    packet.isJoined_8_ = reply->isJoined_4_;
+    packet.isScriptedBattle_9_ = reply->isScriptedBattle_5_;
+    packet.isShipEncounter_a_ = reply->isShipEncounter_6_;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

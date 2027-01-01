@@ -8,7 +8,7 @@ extern "C" int GetReceivedTCPBytes_ov031_02203500(unsigned int*, void*);
 extern "C" int ReceiveExactTCPBytes_ov031_02209840(void*, int, void*);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*, int, int);
 extern "C" void RemoveReceivedBytesAndAcknowledge_ov031_022035e0(int, Struct_ov031_02209b58*);
-extern "C" void func_ov031_02208ab0(Struct_ov031_02209b58_3*, void*);
+extern "C" void ProcessSSLClientHelloWithoutRecord_ov031_02208ab0(Struct_ov031_02209b58_3*, void*);
 extern "C" void ProcessSSLRecord_ov031_022098d8(Struct_ov031_02209b58_3*, void*);
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
@@ -32,7 +32,7 @@ extern "C" ARM int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_02209b
             if (ReceiveExactTCPBytes_ov031_02209840(helloMessage, length, connection) != 0 || helloMessage[0] != 1) {
                 sslConnection->sslState_455_ = 9;
             } else {
-                func_ov031_02208ab0(sslConnection, helloMessage + 1);
+                ProcessSSLClientHelloWithoutRecord_ov031_02208ab0(sslConnection, helloMessage + 1);
             }
             UpdateHandshakeHashes_ov031_022098ac(sslConnection, (int)helloMessage, length);
             gIPStackFreeFunction_ov031_0224c9c0(helloMessage);

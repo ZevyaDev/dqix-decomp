@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov005_02155d6c func_ov005_0215735c
 #else
 #define R(j,u) (u)
 #endif
@@ -18,7 +17,7 @@ extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWind
 extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* displayWindow, int isEnabled);
 struct YesNoWindow_020e2834;
 extern "C" void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(struct YesNoWindow_020e2834* yesNoWindow);
-extern "C" void func_ov005_02155d6c(void* arg0);
+extern "C" void LoadEquipMenuItemIconSprites_ov005_02155d6c(void* equipMenuUI);
 
 // USA: CopyEquipMenuToVRAM_ov005_02155108
 extern "C" ARM void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI) {
@@ -48,5 +47,5 @@ extern "C" ARM void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI) {
         ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((struct YesNoWindow_020e2834*)*(void**)(equipMenuUIBytes + R(0xe60, 0xe64)));
     }
 
-    func_ov005_02155d6c(equipMenuUI);
+    LoadEquipMenuItemIconSprites_ov005_02155d6c(equipMenuUI);
 }

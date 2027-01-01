@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern void* gAccessPointSettingsScanWork_ov031_0224e5d8;
-extern "C" int func_ov031_022161b0(int arg0, void* arg1);
+extern "C" int CopyFoundAccessPointSettingsByIndex_ov031_022161b0(int foundIndex, void* copiedSettings);
 
 // USA: CopyFoundAccessPointSettings_ov031_0221624c
 extern "C" ARM int CopyFoundAccessPointSettings_ov031_0221624c(char* accessPointSettings) {
@@ -25,7 +25,7 @@ extern "C" ARM int CopyFoundAccessPointSettings_ov031_0221624c(char* accessPoint
 		int foundIndex = 0;
 		char* copiedSettings = accessPointSettings;
 		do {
-			int copyResult = func_ov031_022161b0(foundIndex, copiedSettings);
+			int copyResult = CopyFoundAccessPointSettingsByIndex_ov031_022161b0(foundIndex, copiedSettings);
 			if (copyResult == -1) goto ret0;
 			foundIndex++;
 			copiedSettings += 0x78;

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_022143a8
-extern "C" ARM int func_ov031_022143a8(unsigned int arg0) {
-	switch (arg0) {
+// USA: GetStartOrWirelessFailureErrorCode_ov031_022143a8
+extern "C" ARM int GetStartOrWirelessFailureErrorCode_ov031_022143a8(unsigned int failureReason) {
+	switch (failureReason) {
 		case 1: return -9;
 		case 0: return -10;
 		case 2: return -8;

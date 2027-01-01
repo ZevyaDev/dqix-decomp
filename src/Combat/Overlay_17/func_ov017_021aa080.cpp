@@ -14,12 +14,12 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-// USA: func_ov017_021aa080
-extern "C" ARM int func_ov017_021aa080() {
-    int var0 = GetMessageWindow_020421a0();
-    int var1 = *(int*)(var0 + Enum_ov017_021aa080_2464);
-    int var2 = 0;
-    if (var1 == 3 || var1 == 0) {
+// USA: IsMessageAdvancePressed_ov017_021aa080
+extern "C" ARM int IsMessageAdvancePressed_ov017_021aa080() {
+    int messageWindow = GetMessageWindow_020421a0();
+    int messageState = *(int*)(messageWindow + Enum_ov017_021aa080_2464);
+    int isInputPressed = 0;
+    if (messageState == 3 || messageState == 0) {
         if (g_keyManager.TestKeysPressed(0x1) ||
             g_keyManager.TestKeysPressed(0x200) ||
             g_keyManager.TestKeysPressed(0x100) ||
@@ -27,13 +27,13 @@ extern "C" ARM int func_ov017_021aa080() {
             g_keyManager.TestKeysPressed(0x80) ||
             g_keyManager.TestKeysPressed(0x20) ||
             g_keyManager.TestKeysPressed(0x10)) {
-            var2 = 1;
+            isInputPressed = 1;
         }
         if (g_touchInput.released_ != 0) {
-            var2 = 1;
+            isInputPressed = 1;
         }
     }
-    if (var2 == 0) {
+    if (isInputPressed == 0) {
         return 0;
     }
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

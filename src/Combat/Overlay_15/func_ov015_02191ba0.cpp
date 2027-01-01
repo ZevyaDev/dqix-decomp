@@ -19,38 +19,38 @@ extern "C" ARM void SaveViewerMotionFrameRate_ov015_021900dc(struct Struct_ov015
 
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 
-// USA: func_ov015_02191ba0
-extern "C" ARM void func_ov015_02191ba0(void* arg0, int arg1) {
-    void* var0 = *(void**)((char*)arg0 + 0x2c);
-    if (var0 == 0) {
+// USA: OpenViewerModelMenu_ov015_02191ba0
+extern "C" ARM void OpenViewerModelMenu_ov015_02191ba0(void* scene, int modelIndex) {
+    void* modelNode = *(void**)((char*)scene + 0x2c);
+    if (modelNode == 0) {
         return;
     }
-    int var1;
-    for (var1 = 0; var1 < arg1; var1++) {
-        var0 = *(void**)((char*)var0 + 4);
+    int i;
+    for (i = 0; i < modelIndex; i++) {
+        modelNode = *(void**)((char*)modelNode + 4);
     }
-    if (var0 == 0) {
+    if (modelNode == 0) {
         return;
     }
-    *(void**)((char*)arg0 + 0x30) = *(void**)var0;
-    unsigned char var2 = *(unsigned char*)((char*)*(void**)var0 + 0x1c);
-    switch (var2) {
+    *(void**)((char*)scene + 0x30) = *(void**)modelNode;
+    unsigned char modelType = *(unsigned char*)((char*)*(void**)modelNode + 0x1c);
+    switch (modelType) {
     case 0:
     case 1:
-        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, *(int*)((char*)arg0 + 0x1a4));
-        *(int*)((char*)arg0 + 0x1a4) = 0x22;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)scene, *(int*)((char*)scene + 0x1a4));
+        *(int*)((char*)scene + 0x1a4) = 0x22;
+        BuildViewerMenu_ov015_02192700(scene, 0);
         return;
     case 2:
-        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, *(int*)((char*)arg0 + 0x1a4));
-        *(int*)((char*)arg0 + 0x1a4) = 0x21;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)scene, *(int*)((char*)scene + 0x1a4));
+        *(int*)((char*)scene + 0x1a4) = 0x21;
+        BuildViewerMenu_ov015_02192700(scene, 0);
         return;
     default:
-        *(int*)((char*)arg0 + 0x194) = 1;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
-        *(unsigned short*)((char*)*(void**)((char*)arg0 + 0x30) + 0x38) = 0;
-        SaveViewerMotionFrameRate_ov015_021900dc((struct Struct_ov015_021900dc*)*(void**)((char*)arg0 + 0x30));
+        *(int*)((char*)scene + 0x194) = 1;
+        BuildViewerMenu_ov015_02192700(scene, 0);
+        *(unsigned short*)((char*)*(void**)((char*)scene + 0x30) + 0x38) = 0;
+        SaveViewerMotionFrameRate_ov015_021900dc((struct Struct_ov015_021900dc*)*(void**)((char*)scene + 0x30));
         return;
     }
 }

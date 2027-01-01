@@ -3,7 +3,7 @@
 extern "C" signed char GetDialogChoice_ov031_02237e9c(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void CloseDialog_ov031_02237e58(void);
-extern "C" void* func_ov031_02235060(int arg0);
+extern "C" void* QueueAllMainBGPalettesCopy_ov031_02235060(int paletteFile);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 
 struct Struct_ov031_02290ca0_25 {
@@ -22,6 +22,6 @@ extern "C" ARM void func_ov031_02230e90(void) {
     PlayWifiSetupSoundEffect_ov031_02236878(6);
     CloseDialog_ov031_02237e58();
     int var0 = *(int*)(gConnectionSettingsPage_ov031_02290ca0.pWork_8_ + 0xc);
-    func_ov031_02235060(var0);
+    QueueAllMainBGPalettesCopy_ov031_02235060(var0);
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02230ed0);
 }

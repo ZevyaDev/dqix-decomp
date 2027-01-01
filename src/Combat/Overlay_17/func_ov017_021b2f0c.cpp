@@ -3,8 +3,8 @@
 
 extern "C" void DrawShopMenu_ov003_0217480c(void);
 
-// USA: func_ov017_021b2f0c
-extern "C" ARM void func_ov017_021b2f0c(void*) {
+// USA: DrawShopTask2D_ov017_021b2f0c
+extern "C" ARM void DrawShopTask2D_ov017_021b2f0c(void*) {
 	if (gShopMenu_ov017_021d840c != 0) {
 		DrawShopMenu_ov003_0217480c();
 	}

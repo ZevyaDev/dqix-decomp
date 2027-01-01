@@ -4,7 +4,7 @@ extern "C" int RoundUpToMultipleOfFour_ov031_022070bc(int size);
 
 struct Struct_ov031_022054fc {
 	unsigned short stackSize_0_;
-	unsigned char unknown_2_;
+	unsigned char contextPriority_2_;
 	unsigned char queueCapacity_3_;
 };
 

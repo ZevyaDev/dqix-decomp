@@ -15,25 +15,25 @@ struct Struct_ov031_0224e3b8_2 {
 
 extern Struct_ov031_0224e3b8_2 gSSLSessionCache_ov031_0224e3b8[4];
 
-// USA: func_ov031_02207aa4
-extern "C" ARM void func_ov031_02207aa4(void* arg0, int arg1, int arg2) {
-	int var0;
-	int var1;
-	Struct_ov031_0224e3b8_2* var2;
-	var1 = DisableIRQInterrupts();
-	*(unsigned char*)((char*)arg0 + 0x30) = 0;
-	var2 = gSSLSessionCache_ov031_0224e3b8;
-	var0 = 0;
+// USA: RestoreSSLSessionByServerAddress_ov031_02207aa4
+extern "C" ARM void RestoreSSLSessionByServerAddress_ov031_02207aa4(void* sslConnection, int serverAddress, int serverPort) {
+	int i;
+	int priorState;
+	Struct_ov031_0224e3b8_2* candidateEntry;
+	priorState = DisableIRQInterrupts();
+	*(unsigned char*)((char*)sslConnection + 0x30) = 0;
+	candidateEntry = gSSLSessionCache_ov031_0224e3b8;
+	i = 0;
 	do {
-		if (var2->isInUse_5a_ != 0 && var2->serverAddress_54_ == arg1 && var2->serverPort_58_ == arg2) {
-			VectorizedInvertedMemcpy(var2, (char*)arg0 + 0x74, 0x20);
-			VectorizedInvertedMemcpy(var2->masterSecret_20_, arg0, 0x30);
-			var2->lastUsedTime_50_ = (int)(GetCurrentTimestamp() >> 16);
-			*(unsigned char*)((char*)arg0 + 0x30) = 1;
+		if (candidateEntry->isInUse_5a_ != 0 && candidateEntry->serverAddress_54_ == serverAddress && candidateEntry->serverPort_58_ == serverPort) {
+			VectorizedInvertedMemcpy(candidateEntry, (char*)sslConnection + 0x74, 0x20);
+			VectorizedInvertedMemcpy(candidateEntry->masterSecret_20_, sslConnection, 0x30);
+			candidateEntry->lastUsedTime_50_ = (int)(GetCurrentTimestamp() >> 16);
+			*(unsigned char*)((char*)sslConnection + 0x30) = 1;
 			break;
 		}
-		var0++;
-		var2++;
-	} while (var0 < 4);
-	SetIRQInterruptState(var1);
+		i++;
+		candidateEntry++;
+	} while (i < 4);
+	SetIRQInterruptState(priorState);
 }

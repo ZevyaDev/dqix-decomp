@@ -31,7 +31,7 @@ extern "C" void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int me
 extern "C" ARM void SendCompanionFollowAndOrderIndices_ov017_021ce32c(int memberIndex);
 extern "C" ARM void SendObjectPosition_ov017_021cee78(int objectIndex, unsigned char isFacingInstant);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
-extern "C" ARM void func_ov017_021cfed0(unsigned char arg0, unsigned char arg1);
+extern "C" ARM void SendMemberSetupFinish_ov017_021cfed0(unsigned char recipientIndex, unsigned char memberIndex);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
 struct Struct_ov017_021cc4f8 {
@@ -94,7 +94,7 @@ extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char 
         SendPartyMemberHeldItems_ov017_021cff8c(memberIndex, 0);
     }
     if (requestedDetails & 0x200) {
-        func_ov017_021cfed0((unsigned char)senderIndex, (unsigned char)memberIndex);
+        SendMemberSetupFinish_ov017_021cfed0((unsigned char)senderIndex, (unsigned char)memberIndex);
     }
     if (isStatusPacketNeeded) {
         QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 1, 0, 1);

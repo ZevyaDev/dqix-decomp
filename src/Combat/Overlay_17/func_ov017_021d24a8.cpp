@@ -21,15 +21,15 @@ struct Struct_ov017_021d24a8_2 {
 	unsigned char unknown_c_[8];
 };
 
-// USA: func_ov017_021d24a8
-extern "C" ARM void func_ov017_021d24a8(int arg0) {
-	void* var0 = func_0202ae24();
+// USA: SendSafePassageStart_ov017_021d24a8
+extern "C" ARM void SendSafePassageStart_ov017_021d24a8(int casterIndex) {
+	void* packetQueue = func_0202ae24();
 
-	Struct_ov017_021d24a8_2 var1;
-	Struct_ov017_021d24a8* var2 = &var1.body_4_;
-	var2->casterIndex_0_ = arg0;
-	var1.kind_0_ = 0x1e;
-	unsigned short* var3 = GetZone3D_02012fe4();
-	var2->zoneId_4_ = *var3;
-	QueueOutgoingPacket_0205e330(var0, &var1, 0);
+	Struct_ov017_021d24a8_2 packet;
+	Struct_ov017_021d24a8* body = &packet.body_4_;
+	body->casterIndex_0_ = casterIndex;
+	packet.kind_0_ = 0x1e;
+	unsigned short* zone = GetZone3D_02012fe4();
+	body->zoneId_4_ = *zone;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

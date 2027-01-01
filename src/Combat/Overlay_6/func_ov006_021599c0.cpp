@@ -28,76 +28,76 @@ extern "C" int HasRecipeIngredientsForQuantity_ov006_02153a78(void* recipeBook, 
 extern "C" void ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu);
 
-// USA: func_ov006_021599c0
-extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg0) {
-    int var0 = 0;
-    int var1 = 0;
-    int var2 = 0;
-    if (arg0->touchRepeatTimer_393_ < 5) {
-        arg0->touchRepeatTimer_393_++;
+// USA: UpdateKrakPotRecipeQuantityInput_ov006_021599c0
+extern "C" ARM unsigned char UpdateKrakPotRecipeQuantityInput_ov006_021599c0(KrakPotMenu_ov006_02157a60* menu) {
+    int isConfirmTouched = 0;
+    int isCancelTouched = 0;
+    int quantityStep = 0;
+    if (menu->touchRepeatTimer_393_ < 5) {
+        menu->touchRepeatTimer_393_++;
     } else {
-        short var3 = FindTouchHeldLayoutGroup_ov023_021e2868(arg0->unknown_100_);
-        if (var3 == 0x49)
-            var2 = 1;
-        if (var3 == 0x4a)
-            var2 = -1;
-        if (var2 != 0)
-            arg0->touchRepeatTimer_393_ = 0;
+        short heldGroupId = FindTouchHeldLayoutGroup_ov023_021e2868(menu->unknown_100_);
+        if (heldGroupId == 0x49)
+            quantityStep = 1;
+        if (heldGroupId == 0x4a)
+            quantityStep = -1;
+        if (quantityStep != 0)
+            menu->touchRepeatTimer_393_ = 0;
     }
-    unsigned char var4 = 0;
-    short var5 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
-    if (var5 >= 0) {
-        if (var5 == 0x49)
-            var2 = 1;
-        if (var5 == 0x4a)
-            var2 = -1;
-        var0 = var5 == 0x4e ? 1 : 0;
-        var1 = var5 == 0x14 ? 1 : 0;
+    unsigned char requestedQuantity = 0;
+    short touchedGroupId = FindTouchedLayoutGroup_ov023_021e29d0(menu->unknown_100_);
+    if (touchedGroupId >= 0) {
+        if (touchedGroupId == 0x49)
+            quantityStep = 1;
+        if (touchedGroupId == 0x4a)
+            quantityStep = -1;
+        isConfirmTouched = touchedGroupId == 0x4e ? 1 : 0;
+        isCancelTouched = touchedGroupId == 0x14 ? 1 : 0;
     }
-    if ((unsigned short)(UpdateKeyRepeat_02081f20(arg0->unknown_9c_, GameState::GetInstance()->GetTickCount()) + 0xffff) <= 1) {
-        unsigned short var6 = GetRepeatedKey_ov006_021599ac((void**)arg0->unknown_9c_);
-        if (var6 == 0x40)
-            var2 = 1;
-        if (var6 == 0x80)
-            var2 = -1;
-        if (var6 == 0x20)
-            var4 = 9;
-        if (var6 == 0x10)
-            var4 = 1;
+    if ((unsigned short)(UpdateKeyRepeat_02081f20(menu->unknown_9c_, GameState::GetInstance()->GetTickCount()) + 0xffff) <= 1) {
+        unsigned short key = GetRepeatedKey_ov006_021599ac((void**)menu->unknown_9c_);
+        if (key == 0x40)
+            quantityStep = 1;
+        if (key == 0x80)
+            quantityStep = -1;
+        if (key == 0x20)
+            requestedQuantity = 9;
+        if (key == 0x10)
+            requestedQuantity = 1;
     }
-    if (var4 != 0) {
-        int var7 = arg0->quantity_38b_;
-        arg0->quantity_38b_ = var4;
-        while (!HasRecipeIngredientsForQuantity_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
-            arg0->quantity_38b_--;
-        if (var7 < arg0->quantity_38b_)
-            arg0->isQuantityRaised_430_ = 1;
-        if (arg0->quantity_38b_ < var7)
-            arg0->isQuantityLowered_431_ = 1;
-        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(arg0);
-        UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
+    if (requestedQuantity != 0) {
+        int previousQuantity = menu->quantity_38b_;
+        menu->quantity_38b_ = requestedQuantity;
+        while (!HasRecipeIngredientsForQuantity_ov006_02153a78(menu->unknown_74_, menu->quantity_38b_))
+            menu->quantity_38b_--;
+        if (previousQuantity < menu->quantity_38b_)
+            menu->isQuantityRaised_430_ = 1;
+        if (menu->quantity_38b_ < previousQuantity)
+            menu->isQuantityLowered_431_ = 1;
+        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(menu);
+        UpdateKrakPotNeededCounts_ov006_0215a5dc(menu);
         return 1;
     }
-    if (var2 != 0) {
-        int var8 = arg0->quantity_38b_;
-        arg0->quantity_38b_ = var8 + var2;
-        if (!HasRecipeIngredientsForQuantity_ov006_02153a78(arg0->unknown_74_, arg0->quantity_38b_))
-            arg0->quantity_38b_--;
-        if (arg0->quantity_38b_ == 0)
-            arg0->quantity_38b_ = 1;
-        if (arg0->quantity_38b_ > 9)
-            arg0->quantity_38b_ = 9;
-        if (var8 < arg0->quantity_38b_)
-            arg0->isQuantityRaised_430_ = 1;
-        if (arg0->quantity_38b_ < var8)
-            arg0->isQuantityLowered_431_ = 1;
-        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(arg0);
-        UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
+    if (quantityStep != 0) {
+        int quantityBeforeStep = menu->quantity_38b_;
+        menu->quantity_38b_ = quantityBeforeStep + quantityStep;
+        if (!HasRecipeIngredientsForQuantity_ov006_02153a78(menu->unknown_74_, menu->quantity_38b_))
+            menu->quantity_38b_--;
+        if (menu->quantity_38b_ == 0)
+            menu->quantity_38b_ = 1;
+        if (menu->quantity_38b_ > 9)
+            menu->quantity_38b_ = 9;
+        if (quantityBeforeStep < menu->quantity_38b_)
+            menu->isQuantityRaised_430_ = 1;
+        if (menu->quantity_38b_ < quantityBeforeStep)
+            menu->isQuantityLowered_431_ = 1;
+        ShowKrakPotRecipeQuantityWindow_ov006_0215f9e8(menu);
+        UpdateKrakPotNeededCounts_ov006_0215a5dc(menu);
         return 1;
     }
-    if (var0)
+    if (isConfirmTouched)
         return 2;
-    if (var1)
+    if (isCancelTouched)
         return 3;
     return 0;
 }

@@ -2,14 +2,14 @@
 
 extern "C" void* TakeNextItemSortListEntryByName_ov023_021e1ca8(void* sortList, int categoryGroup, int category, int subcategory);
 
-// USA: func_ov023_021e1b5c
-extern "C" ARM void func_ov023_021e1b5c(void* arg0, int arg1, int arg2, int arg3) {
-	void* var0 = TakeNextItemSortListEntryByName_ov023_021e1ca8(arg0, arg1, arg2, arg3);
-	if (var0 == 0) return;
-	*(void**)arg0 = var0;
-	while (var0 != 0) {
-		void* var1 = TakeNextItemSortListEntryByName_ov023_021e1ca8(arg0, arg1, arg2, arg3);
-		*(void**)var0 = var1;
-		var0 = var1;
+// USA: SortEquipMenuItemsByName_ov023_021e1b5c
+extern "C" ARM void SortEquipMenuItemsByName_ov023_021e1b5c(void* sortList, int categoryGroup, int category, int subcategory) {
+	void* entry = TakeNextItemSortListEntryByName_ov023_021e1ca8(sortList, categoryGroup, category, subcategory);
+	if (entry == 0) return;
+	*(void**)sortList = entry;
+	while (entry != 0) {
+		void* nextEntry = TakeNextItemSortListEntryByName_ov023_021e1ca8(sortList, categoryGroup, category, subcategory);
+		*(void**)entry = nextEntry;
+		entry = nextEntry;
 	}
 }

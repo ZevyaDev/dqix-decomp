@@ -21,7 +21,7 @@ extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, Saf
 extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(AllocatorTypeB_02114e20*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void PlayEffect_02057fb4(void*, int, void*);
-extern "C" void func_ov017_021d24a8(int);
+extern "C" void SendSafePassageStart_ov017_021d24a8(int);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gSafePassageEffectPath_ov017_021d7f6c[];
@@ -132,6 +132,6 @@ extern "C" ARM void PlaySafePassageEffect_ov017_021c2b6c(Struct_ov017_021c2b6c* 
             PlayEffect_02057fb4(effectManager, 0x11, memberParams);
         }
         task->isEffectPlayed_90_ = 1;
-        func_ov017_021d24a8(task->casterIndex_95_);
+        SendSafePassageStart_ov017_021d24a8(task->casterIndex_95_);
     }
 }

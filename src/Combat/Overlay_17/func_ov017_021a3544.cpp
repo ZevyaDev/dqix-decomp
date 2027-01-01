@@ -19,7 +19,7 @@ extern "C" {
     void UpdateBattleTransitionTask_ov017_021b6290(void*, void*);
     void UpdatePattyMenuTask_ov017_021b688c(void*, void*);
     void UpdateCompanionCreationTask_ov003_0217e6b0(void*, void*);
-    void func_ov017_021aa41c(void*, void*);
+    void UpdateStoryProgressTask_ov017_021aa41c(void*, void*);
     void UpdateDeadPartyMenuTask_ov017_021aa59c(void*, void*);
     void UpdateEvacTask_ov017_021abba8(void*, void*);
     void UpdateBookshelfTask_ov017_021ac3b0(void*, void*);
@@ -76,7 +76,7 @@ extern "C" void UpdateBattleRequestTask_ov017_021a7b38(Struct_ov017_021a3544_2* 
 struct Struct_ov017_021a3544_3;
 extern "C" void func_ov017_021aef0c(Struct_ov017_021a3544_3* arg0, void* arg1);
 struct Struct_ov017_021a3544_4;
-extern "C" void func_ov017_021b8c84(Struct_ov017_021a3544_4* arg0, void* arg1);
+extern "C" void UpdateZoneTriggerLoadTask_ov017_021b8c84(Struct_ov017_021a3544_4* task, void* queue);
 
 // USA: UpdateTask_ov017_021a3544
 extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bf534(task, queue);
         break;
     case 14:
-        func_ov017_021b8c84((Struct_ov017_021a3544_4*)task, queue);
+        UpdateZoneTriggerLoadTask_ov017_021b8c84((Struct_ov017_021a3544_4*)task, queue);
         break;
     case 15:
         UpdateInnTask_ov017_021bacd8(task, queue);
@@ -141,7 +141,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateCompanionCreationTask_ov003_0217e6b0(task, queue);
         break;
     case 25:
-        func_ov017_021aa41c(task, queue);
+        UpdateStoryProgressTask_ov017_021aa41c(task, queue);
         break;
     case 26:
         UpdateDeadPartyMenuTask_ov017_021aa59c(task, queue);

@@ -92,7 +92,7 @@ extern "C" void InitKeyboard_ov003_0215efb8(Struct_ov003_0215efb8* keyboard);
 extern "C" int BuildProfilePageText_ov012_0218ae74(Struct_ov012_02188cd0* profileMenu, Struct_ov012_02188cd0_3* profile);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02188cd0* menu);
-extern "C" void func_ov012_0218aabc(char* arg0);
+extern "C" void OpenGreetingKeyboardWindow_ov012_0218aabc(char* profileMenu);
 extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(void* keyboard, const char* character);
 extern "C" void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_02188cd0* profileMenu, char* textBuffer, int arg2);
 extern "C" int HitTestCursorWindowTouch_0205d97c(void* windowManager);
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
         profileMenu->isCursorShown_13a0_ = 0;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)profileMenu->windowManager_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218aabc((char*)profileMenu);
+        OpenGreetingKeyboardWindow_ov012_0218aabc((char*)profileMenu);
         memcpy(profileMenu->pSavedGreeting_13ac_, inline_ov012_02188cd0(GameState::GetInstance())->greeting_8_, 0x72);
         Struct_ov012_02188cd0_2* keyboard = (Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_;
         keyboard->pText_8_ = profileMenu->pInputText_13d0_;

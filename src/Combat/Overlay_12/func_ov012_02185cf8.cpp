@@ -6,9 +6,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov012_02185cf8 func_ov012_0218634c
-#endif
 #include "std_library_functions.h"
 #include "Input/Input.h"
 
@@ -16,7 +13,7 @@ struct TextWindowManager_0205d5d0;
 struct Struct_ov012_02185cf8
 {
     char unknown_0_[LOW_REGION(0x90, 0xac)];
-    char unknown_ac_[LOW_REGION(0x1340, 0x1370) - LOW_REGION(0x90, 0xac)];
+    char windowManager_ac_[LOW_REGION(0x1340, 0x1370) - LOW_REGION(0x90, 0xac)];
     unsigned char unknown_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1372_[2];
@@ -51,30 +48,30 @@ static inline char* inline_ov012_02185cf8_2(Struct_ov012_02185cf8* arg0)
     return (char*)arg0 + LOW_REGION(0x90, 0xac);
 }
 
-// USA: func_ov012_02185cf8
-extern "C" ARM void func_ov012_02185cf8(Struct_ov012_02185cf8* arg0)
+// USA: RefreshProfileWindowText_ov012_02185cf8
+extern "C" ARM void RefreshProfileWindowText_ov012_02185cf8(Struct_ov012_02185cf8* profileMenu)
 {
-    if (arg0->cursorChange_1398_ == 0)
+    if (profileMenu->cursorChange_1398_ == 0)
         return;
 
-    int var0 = 0;
-    if (arg0->cursorChange_1398_ == 2)
+    int hasFrame = 0;
+    if (profileMenu->cursorChange_1398_ == 2)
     {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0 &&
-            inline_ov012_02185cf8(inline_ov012_02185cf8_2(arg0))->touchedIndex_30_ < 0)
+            inline_ov012_02185cf8(inline_ov012_02185cf8_2(profileMenu))->touchedIndex_30_ < 0)
             return;
-        var0 = 1;
+        hasFrame = 1;
     }
-    memset(arg0->pTextBuffer_1374_, 0, LOW_REGION(0x800, 0x960));
-    Struct_ov012_0218b108 var1 = data_ov012_0218b108;
-    Type_ov012_02185cf8 var2 = gNullMemberFunctionPointer_020e6d5c;
-    var1.textBuilders_0_[0] = var2;
-    var1.textBuilders_0_[15] = var2;
-    if (var1.textBuilders_0_[arg0->activeWindowId_1371_] != 0)
-        (arg0->*var1.textBuilders_0_[arg0->activeWindowId_1371_])(arg0->pTextBuffer_1374_, var0);
+    memset(profileMenu->pTextBuffer_1374_, 0, LOW_REGION(0x800, 0x960));
+    Struct_ov012_0218b108 builderTable = data_ov012_0218b108;
+    Type_ov012_02185cf8 nullBuilder = gNullMemberFunctionPointer_020e6d5c;
+    builderTable.textBuilders_0_[0] = nullBuilder;
+    builderTable.textBuilders_0_[15] = nullBuilder;
+    if (builderTable.textBuilders_0_[profileMenu->activeWindowId_1371_] != 0)
+        (profileMenu->*builderTable.textBuilders_0_[profileMenu->activeWindowId_1371_])(profileMenu->pTextBuffer_1374_, hasFrame);
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_ac_, arg0->activeWindowId_1371_, (int)arg0->pTextBuffer_1374_, 0);
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)profileMenu->windowManager_ac_, profileMenu->activeWindowId_1371_, (int)profileMenu->pTextBuffer_1374_, 0);
 #else
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_ac_, arg0->activeWindowId_1371_, (int)arg0->pTextBuffer_1374_, 0, 0);
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)profileMenu->windowManager_ac_, profileMenu->activeWindowId_1371_, (int)profileMenu->pTextBuffer_1374_, 0, 0);
 #endif
 }

@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-extern "C" ARM int func_ov031_0223e38c(unsigned char* arg0, const signed char* arg1, int arg2);
+extern "C" ARM int ReadBase64Group_ov031_0223e38c(unsigned char* outGroup, const signed char* sourceBytes, int requestedLength);
 extern const signed char gBase64Alphabet_ov031_022493c4[];
 
 // USA: EncodeBase64_ov031_0223e454
 extern "C" ARM int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed char* sourceBytes, int remainingLength) {
 	unsigned char groupBytes[3];
 	int encodedLength = 0;
-	int groupLength = func_ov031_0223e38c(groupBytes, sourceBytes, remainingLength > 3 ? 3 : remainingLength);
+	int groupLength = ReadBase64Group_ov031_0223e38c(groupBytes, sourceBytes, remainingLength > 3 ? 3 : remainingLength);
 	if (groupLength > 0) {
 		do {
 			if (remainingLength < 3) groupBytes[2] = 0;
@@ -27,7 +27,7 @@ extern "C" ARM int EncodeBase64_ov031_0223e454(unsigned char* outText, const sig
 			outText[3] = groupLength > 2 ? gBase64Alphabet_ov031_022493c4[fourthDigit] : '*';
 			outText += 4;
 			remainingLength -= groupLength;
-		} while (remainingLength != 0 && (groupLength = func_ov031_0223e38c(groupBytes, sourceBytes, remainingLength > 3 ? 3 : remainingLength)) > 0);
+		} while (remainingLength != 0 && (groupLength = ReadBase64Group_ov031_0223e38c(groupBytes, sourceBytes, remainingLength > 3 ? 3 : remainingLength)) > 0);
 	}
 	*outText = 0;
 	return encodedLength;

@@ -10,17 +10,17 @@ struct Struct_ov027_021da314 {
     unsigned int size_c_;
 };
 
-// USA: func_ov027_021da314
-extern "C" ARM void func_ov027_021da314(Struct_ov027_021da314* arg0, unsigned int arg1, unsigned int arg2, int arg3) {
-    if (arg1 < 0x4000) arg1 = 0x4000;
-    if (arg2 > 0x8000) arg2 = 0x8000;
-    if (arg1 < arg0->romOffset_0_) arg1 = arg0->romOffset_0_;
-    unsigned int var0 = arg0->romOffset_0_ + arg0->size_c_;
-    if (arg2 > var0) arg2 = var0;
-    if (arg1 >= arg2) return;
-    if (arg3 != 0) {
-        VectorizedMemset(arg0->pDestinationBase_8_ + arg1, 0, arg2 - arg1);
+// USA: CopyOrClearSecureAreaRange_ov027_021da314
+extern "C" ARM void CopyOrClearSecureAreaRange_ov027_021da314(Struct_ov027_021da314* secureAreaCopy, unsigned int rangeStart, unsigned int rangeEnd, int isCleared) {
+    if (rangeStart < 0x4000) rangeStart = 0x4000;
+    if (rangeEnd > 0x8000) rangeEnd = 0x8000;
+    if (rangeStart < secureAreaCopy->romOffset_0_) rangeStart = secureAreaCopy->romOffset_0_;
+    unsigned int copyEnd = secureAreaCopy->romOffset_0_ + secureAreaCopy->size_c_;
+    if (rangeEnd > copyEnd) rangeEnd = copyEnd;
+    if (rangeStart >= rangeEnd) return;
+    if (isCleared != 0) {
+        VectorizedMemset(secureAreaCopy->pDestinationBase_8_ + rangeStart, 0, rangeEnd - rangeStart);
         return;
     }
-    VectorizedInvertedMemcpy(arg0->pSourceBase_4_ + arg1, arg0->pDestinationBase_8_ + arg1, arg2 - arg1);
+    VectorizedInvertedMemcpy(secureAreaCopy->pSourceBase_4_ + rangeStart, secureAreaCopy->pDestinationBase_8_ + rangeStart, rangeEnd - rangeStart);
 }

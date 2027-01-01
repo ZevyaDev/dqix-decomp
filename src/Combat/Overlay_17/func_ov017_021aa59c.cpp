@@ -83,17 +83,17 @@ extern "C" void FlushMenuLayoutBGScreenData_0207fd44(struct MenuLayout_0207fd44_
 extern "C" void CopyMenuLayoutBGScreenDataToVRAM_0207fd88(struct MenuLayout_0207fd88* menuLayout);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
-extern "C" void func_ov017_021ab060(struct Struct_ov017_021aa59c_4* arg0);
+extern "C" void ShowDeadPartyMenuDescription_ov017_021ab060(struct Struct_ov017_021aa59c_4* task);
 extern "C" void* FindMenuLayoutWindow_02081da8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c* menuLayout, int ticks);
 extern "C" void UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" int UpdateMenuLayoutCursor_020800fc(void* menuLayout, short* cursorTextId, short currentTextId, unsigned short key, unsigned char keyEvent, bool hasPages);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void* menuLayout, int windowId);
-extern "C" int func_ov017_021ab0c0(struct Struct_ov017_021aa59c_5* arg0);
+extern "C" int IsDeadPartyMenuConfirmPressed_ov017_021ab0c0(struct Struct_ov017_021aa59c_5* task);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" int func_ov017_021ab1a4(struct Struct_ov017_021aa59c_6* arg0);
+extern "C" int IsDeadPartyMenuCancelPressed_ov017_021ab1a4(struct Struct_ov017_021aa59c_6* task);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
@@ -296,7 +296,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)task->pKeyRepeat_3c_);
         task->pCursorTextId_44_ = NULL;
         OpenMenuLayoutWindow_020813ec(task->pMenuLayout_18_, task->windowId_48_);
-        func_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
+        ShowDeadPartyMenuDescription_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
         task->step_14_ = 5;
     } else if (step == 5) {
         bool isResurrectionChosen = false;
@@ -319,10 +319,10 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
                     }
                     if (task->currentTextId_4e_ != *task->pCursorTextId_44_ || g_touchInput.pressed_ != 0) {
                         OpenMenuLayoutWindow_020813ec(menuLayout, task->windowId_48_);
-                        func_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
+                        ShowDeadPartyMenuDescription_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
                     }
                 }
-                if (func_ov017_021ab0c0((Struct_ov017_021aa59c_5*)task) != 0) {
+                if (IsDeadPartyMenuConfirmPressed_ov017_021ab0c0((Struct_ov017_021aa59c_5*)task) != 0) {
                     if (task->currentTextId_4e_ != *task->pCursorTextId_44_) {
                         return;
                     }
@@ -335,12 +335,12 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
                     } else if (task->cursorTextId_4c_ == 1) {
                         isResurrectionChosen = true;
                     }
-                } else if (func_ov017_021ab1a4((Struct_ov017_021aa59c_6*)task) != 0) {
+                } else if (IsDeadPartyMenuCancelPressed_ov017_021ab1a4((Struct_ov017_021aa59c_6*)task) != 0) {
                     isMenuClosing = true;
                 }
             } else if (g_keyManager.TestKeysPressed(0x401) != 0 || g_touchInput.pressed_ != 0) {
                 OpenMenuLayoutWindow_020813ec(menuLayout, task->windowId_48_);
-                func_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
+                ShowDeadPartyMenuDescription_ov017_021ab060((Struct_ov017_021aa59c_4*)task);
                 ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x200);
             }
         }

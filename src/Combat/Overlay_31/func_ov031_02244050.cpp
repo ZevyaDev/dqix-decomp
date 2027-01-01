@@ -89,13 +89,13 @@ extern char gDownloadLanguageCodes_ov031_02249582[][3];
 #endif
 extern "C" void func_ov031_022433d0();
 extern "C" void func_ov031_02243404();
-extern "C" int func_ov031_02212ab4(void*, const char*, const char*);
-extern "C" int func_ov031_02212c18(int);
+extern "C" int StartDownloadClient_ov031_02212ab4(void*, const char*, const char*);
+extern "C" int RequestDownloadFileCount_ov031_02212c18(int);
 extern "C" void func_ov031_02212bcc(void*);
-extern "C" int func_ov031_02212c3c(void*, void*, int);
+extern "C" int RequestDownloadFileList_ov031_02212c3c(void*, void*, int);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" int UpdateNetworkConnectionAndReportLoss_ov031_022123d4();
-extern "C" int func_ov031_02212c84(void*, int, int);
+extern "C" int RequestDownloadFileContents_ov031_02212c84(void*, int, int);
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" void func_ov023_021f6158(void*);
@@ -110,7 +110,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
         case 0:
             data_ov031_02291e04.hasRequestFailed_24_ = 0;
             data_ov031_02291e04.isRequestFinished_c_ = 0;
-            if (!func_ov031_02212ab4((void*)func_ov031_022433d0, gGameCode_ov031_0224c938, gGamePassword_ov031_0224c93d)) wirelessSession->sessionStep_35_ = 8;
+            if (!StartDownloadClient_ov031_02212ab4((void*)func_ov031_022433d0, gGameCode_ov031_0224c938, gGamePassword_ov031_0224c93d)) wirelessSession->sessionStep_35_ = 8;
             else wirelessSession->unknown_37_++;
             break;
         case 1:
@@ -123,7 +123,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
         case 3:
             data_ov031_02291e04.hasRequestFailed_24_ = 0;
             data_ov031_02291e04.isRequestFinished_c_ = 0;
-            if (!func_ov031_02212c18((int)&wirelessSession->unknown_38_)) wirelessSession->sessionStep_35_ = 8;
+            if (!RequestDownloadFileCount_ov031_02212c18((int)&wirelessSession->unknown_38_)) wirelessSession->sessionStep_35_ = 8;
             else wirelessSession->unknown_37_++;
             break;
         case 4:
@@ -141,7 +141,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
             if (!data_ov031_02291e04.pFileEntries_20_) { wirelessSession->sessionStep_35_ = 7; break; }
             data_ov031_02291e04.hasRequestFailed_24_ = 0;
             data_ov031_02291e04.isRequestFinished_c_ = 0;
-            if (!func_ov031_02212c3c(data_ov031_02291e04.pFileEntries_20_, 0, wirelessSession->unknown_38_)) wirelessSession->sessionStep_35_ = 8;
+            if (!RequestDownloadFileList_ov031_02212c3c(data_ov031_02291e04.pFileEntries_20_, 0, wirelessSession->unknown_38_)) wirelessSession->sessionStep_35_ = 8;
             else wirelessSession->unknown_37_++;
             break;
         case 6:
@@ -191,7 +191,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
         if (wirelessSession->unknown_3c_ < 4) {
             data_ov031_02291e04.hasRequestFailed_24_ = 0;
             data_ov031_02291e04.isRequestFinished_c_ = 0;
-            if (!func_ov031_02212c84(&wirelessSession->unknown_50_[wirelessSession->unknown_3c_], wirelessSession->unknown_48_, wirelessSession->unknown_50_[wirelessSession->unknown_3c_].fileSize_ac_)) {
+            if (!RequestDownloadFileContents_ov031_02212c84(&wirelessSession->unknown_50_[wirelessSession->unknown_3c_], wirelessSession->unknown_48_, wirelessSession->unknown_50_[wirelessSession->unknown_3c_].fileSize_ac_)) {
                 wirelessSession->sessionStep_35_ = 8;
                 return;
             }

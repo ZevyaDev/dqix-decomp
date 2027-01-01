@@ -122,7 +122,7 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char hasHostDisconnected_434_;
 };
 
-extern "C" Struct_ov006_021537d0* func_ov006_02158d50(Struct_ov006_02158d50_2* arg0, short arg1);
+extern "C" Struct_ov006_021537d0* GetKrakPotPageFirstRecipe_ov006_02158d50(Struct_ov006_02158d50_2* menu, short page);
 extern "C" void ShowMenuLayoutWindowTexts_02080bac(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowTextsSelectable_0208065c(void* layout, int windowId);
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8* menuLayout, int textId, int value);
@@ -142,7 +142,7 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 // USA: DrawRecipeListPage_ov006_0215f7e8
 extern "C" ARM void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu) {
-    Struct_ov006_021537d0* pageFirstRecipe = func_ov006_02158d50((Struct_ov006_02158d50_2*)menu, menu->page_388_);
+    Struct_ov006_021537d0* pageFirstRecipe = GetKrakPotPageFirstRecipe_ov006_02158d50((Struct_ov006_02158d50_2*)menu, menu->page_388_);
     menu->pPageFirstRecipe_30_ = pageFirstRecipe;
     if (pageFirstRecipe == 0)
         return;

@@ -8,9 +8,9 @@ struct Struct_ov028_021d977c {
 
 extern "C" ARM void ResetStaffRollPlayerAndTiming_ov028_021d9494(struct Struct_ov028_021d977c* staffRollPlayer);
 
-// USA: func_ov028_021d977c
-extern "C" ARM struct Struct_ov028_021d977c* func_ov028_021d977c(struct Struct_ov028_021d977c* arg0) {
-    arg0->allocator_44_.ResetAllocatorPointer();
-    ResetStaffRollPlayerAndTiming_ov028_021d9494(arg0);
-    return arg0;
+// USA: ConstructStaffRollPlayer_ov028_021d977c
+extern "C" ARM struct Struct_ov028_021d977c* ConstructStaffRollPlayer_ov028_021d977c(struct Struct_ov028_021d977c* staffRollPlayer) {
+    staffRollPlayer->allocator_44_.ResetAllocatorPointer();
+    ResetStaffRollPlayerAndTiming_ov028_021d9494(staffRollPlayer);
+    return staffRollPlayer;
 }

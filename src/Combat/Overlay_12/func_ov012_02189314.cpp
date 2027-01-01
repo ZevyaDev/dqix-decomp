@@ -90,7 +90,7 @@ extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int BuildProfileText_02099304(Struct_ov012_02189314_2* profile, char* profileName, const void* profileScript, unsigned int profileScriptSize, void* profileText, int bufferSize, unsigned char profileTextFlags, char* locationText, char* titleText);
 extern "C" void SetNextTextWindowBGLayer_0205de24(void* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02189314* menu);
-extern "C" void func_ov012_0218aabc(Struct_ov012_02189314* arg0);
+extern "C" void OpenGreetingKeyboardWindow_ov012_0218aabc(Struct_ov012_02189314* profileMenu);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" void SetMenuCursorGrid_0205ba68(KeyMenuCursor_0205bef8* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(KeyMenuCursor_0205bef8* cursor, int itemCount);
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
         arg0->unknown_1368_ = 0;
         SetNextTextWindowBGLayer_0205de24(arg0->unknown_90_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218aabc(arg0);
+        OpenGreetingKeyboardWindow_ov012_0218aabc(arg0);
         arg0->unknown_13b8_ = 0;
         InitKeyMenuCursor_0205bef8(&arg0->unknown_1378_);
         SetMenuCursorGrid_0205ba68(&arg0->unknown_1378_, 11, 7, 0);

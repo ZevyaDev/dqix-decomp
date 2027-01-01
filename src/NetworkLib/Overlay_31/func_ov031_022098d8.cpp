@@ -18,11 +18,11 @@ struct Struct_ov031_022098d8 {
     unsigned int recordOffset_82c_;
 };
 extern "C" unsigned int func_ov031_0220940c(Struct_ov031_022098d8*, unsigned char*);
-extern "C" void func_ov031_02208b78(Struct_ov031_022098d8*, unsigned char*);
-extern "C" void func_ov031_0220911c(Struct_ov031_022098d8*, unsigned char*);
-extern "C" void func_ov031_02208940(Struct_ov031_022098d8*, unsigned char*);
+extern "C" void ProcessSSLClientHello_ov031_02208b78(Struct_ov031_022098d8*, unsigned char*);
+extern "C" void ProcessEncryptedPreMasterSecret_ov031_0220911c(Struct_ov031_022098d8*, unsigned char*);
+extern "C" void ProcessSSLServerHello_ov031_02208940(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void func_ov031_0220871c(Struct_ov031_022098d8*, unsigned char*);
-extern "C" void func_ov031_02209310(Struct_ov031_022098d8*, unsigned char*);
+extern "C" void CompareHandshakeHashesAndSetSSLState_ov031_02209310(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*, int, int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(unsigned char*);
 
@@ -65,13 +65,13 @@ extern "C" ARM void ProcessSSLRecord_ov031_022098d8(Struct_ov031_022098d8* sslCo
             message += 4;
             switch (messageType) {
             case 1:
-                if (sslConnection->isServer_454_ && sslState == 0) func_ov031_02208b78(sslConnection, message);
+                if (sslConnection->isServer_454_ && sslState == 0) ProcessSSLClientHello_ov031_02208b78(sslConnection, message);
                 break;
             case 16:
-                func_ov031_0220911c(sslConnection, message);
+                ProcessEncryptedPreMasterSecret_ov031_0220911c(sslConnection, message);
                 break;
             case 2:
-                func_ov031_02208940(sslConnection, message);
+                ProcessSSLServerHello_ov031_02208940(sslConnection, message);
                 break;
             case 11:
                 func_ov031_0220871c(sslConnection, message);
@@ -84,7 +84,7 @@ extern "C" ARM void ProcessSSLRecord_ov031_022098d8(Struct_ov031_022098d8* sslCo
                 sslConnection->sslState_455_ = 4;
                 break;
             case 20:
-                func_ov031_02209310(sslConnection, message);
+                CompareHandshakeHashesAndSetSSLState_ov031_02209310(sslConnection, message);
                 break;
             default:
                 sslConnection->sslState_455_ = 9;

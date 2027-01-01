@@ -8,27 +8,27 @@ struct Struct_ov031_02213694 {
 	unsigned char ssidIndex_1_;
 	unsigned char unknown_2_;
 	unsigned char ssidLength_3_;
-	char unknown_4_[0x20];
+	char ssid_4_[0x20];
 };
 
-// USA: func_ov031_02213894
-extern "C" ARM int func_ov031_02213894(char* arg0, int arg1, struct Struct_ov031_02213694* arg2) {
-	if (*(unsigned short*)(arg0 + 0xa) == 0x20) {
-		int var0 = GetKeyedSSIDIndex_ov031_02213800(arg0);
-		if (var0 > 0) return var0;
+// USA: GetListedSSIDIndex_ov031_02213894
+extern "C" ARM int GetListedSSIDIndex_ov031_02213894(char* accessPoint, int listedSSIDCount, struct Struct_ov031_02213694* listedSSID) {
+	if (*(unsigned short*)(accessPoint + 0xa) == 0x20) {
+		int keyedSSIDIndex = GetKeyedSSIDIndex_ov031_02213800(accessPoint);
+		if (keyedSSIDIndex > 0) return keyedSSIDIndex;
 	}
-	int var1 = 0;
-	if (arg1 > 0) {
-		unsigned short var2 = *(unsigned short*)(arg0 + 0xa);
+	int comparedIndex = 0;
+	if (listedSSIDCount > 0) {
+		unsigned short ssidLength = *(unsigned short*)(accessPoint + 0xa);
 		do {
-			if ((unsigned char)var2 == arg2->ssidLength_3_) {
-				if (strncmp(arg0 + 0xc, arg2->unknown_4_, var2) == 0) {
-					return arg2->ssidIndex_1_;
+			if ((unsigned char)ssidLength == listedSSID->ssidLength_3_) {
+				if (strncmp(accessPoint + 0xc, listedSSID->ssid_4_, ssidLength) == 0) {
+					return listedSSID->ssidIndex_1_;
 				}
 			}
-			var1++;
-			arg2++;
-		} while (var1 < arg1);
+			comparedIndex++;
+			listedSSID++;
+		} while (comparedIndex < listedSSIDCount);
 	}
 	return -1;
 }

@@ -36,96 +36,96 @@ extern "C" void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc4*);
 
 static inline unsigned char* inline_ov025_021e9fc4(ActionTarget_ov000_021600f8* arg0) { return arg0->redirectKinds_14_; }
 
-// USA: func_ov025_021e9fc4
-// KEEP-NAME: func_ov025_021e9fc4
-extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
-    if ((*(unsigned char*)(arg0 + 0x87c)) == 0) {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        if ((*(int*)(arg0 + 0x880)) >= 0) {
-            if (var0->GetTaskStatus((*(int*)(arg0 + 0x880))) != 0) {
-                void* var1 = 0;
-                unsigned int var2 = 0;
-                var0->GetLoadedFileByID((*(int*)(arg0 + 0x880)), &var1, &var2);
-                if (var1 != 0) {
-                    GetStringFromNAT((char*)((arg0 + 0x83c)), (void*)(var1), (unsigned int)var2, (short)(*(int*)(arg0 + 0x884)));
+// USA: UpdateActionMessageLoadAndQueue_ov025_021e9fc4
+// KEEP-NAME: UpdateActionMessageLoadAndQueue_ov025_021e9fc4
+extern "C" ARM void UpdateActionMessageLoadAndQueue_ov025_021e9fc4(char* bactResources) {
+    if ((*(unsigned char*)(bactResources + 0x87c)) == 0) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        if ((*(int*)(bactResources + 0x880)) >= 0) {
+            if (backgroundLoader->GetTaskStatus((*(int*)(bactResources + 0x880))) != 0) {
+                void* fileData = 0;
+                unsigned int fileSize = 0;
+                backgroundLoader->GetLoadedFileByID((*(int*)(bactResources + 0x880)), &fileData, &fileSize);
+                if (fileData != 0) {
+                    GetStringFromNAT((char*)((bactResources + 0x83c)), (void*)(fileData), (unsigned int)fileSize, (short)(*(int*)(bactResources + 0x884)));
                 }
-                SetBattleMessageQueueItemName_ov025_021ed324((arg0 + 0x5e8), (arg0 + 0x83c));
+                SetBattleMessageQueueItemName_ov025_021ed324((bactResources + 0x5e8), (bactResources + 0x83c));
 #if !defined(jpn)
-                *(short*)(arg0 + 0x794) = (*(int*)(arg0 + 0x884));
+                *(short*)(bactResources + 0x794) = (*(int*)(bactResources + 0x884));
 #endif
-                var0->RemoveTask((*(int*)(arg0 + 0x880)));
-                (*(int*)(arg0 + 0x880)) = -1;
-                (*(unsigned char*)(arg0 + 0x87c)) = 1;
+                backgroundLoader->RemoveTask((*(int*)(bactResources + 0x880)));
+                (*(int*)(bactResources + 0x880)) = -1;
+                (*(unsigned char*)(bactResources + 0x87c)) = 1;
             }
-        } else (*(unsigned char*)(arg0 + 0x87c)) = 1;
+        } else (*(unsigned char*)(bactResources + 0x87c)) = 1;
     }
-    if (*(unsigned char*)(arg0 + 0x839) != 0) {
-        if ((*(unsigned char*)(arg0 + 0x87c)) != 0) UpdateBattleMessageQueue_ov025_021ed634((Struct_ov025_021e9fc4*)(arg0 + 0x5e8));
-    } else if (((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]] != 0 &&
-               IsStringFileLoaded_ov000_0216fd38((Struct_ov000_0216fd38*)(arg0 + 0x798)) != 0) {
-        unsigned char* var3 = (unsigned char*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[0]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[1]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[2]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[3]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[4]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[5]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), ((short*)(var3 + 0x18))[6]);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
-        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7f);
-        if ((unsigned short)((short*)(var3 + 0x18))[0] == 0xfa) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1e0);
-        for (int var4 = 0; var4 < var3[8]; var4++) {
-            ActionActor_ov000_02160094* var5 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var3, var4);
-            if (var5 == 0) continue;
-            for (int var6 = 0; var6 < 6; var6++) {
-                for (int var7 = 0; var7 < *((unsigned char*)var5 + 0x26 + var6); var7++) {
-                    ActionResult_ov000_0215feb4* var8 = GetActorResult_ov000_0215feb4((char*)var5, var7, (unsigned char)var6);
-                    if (var8 == 0) continue;
-                    for (int var9 = 0; var9 < *((unsigned char*)var8 + 0x1f); var9++) {
-                        short* var10 = (short*)GetActionResultMessage_ov000_0215fe2c(var8, var9);
-                        if (var10 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var10);
+    if (*(unsigned char*)(bactResources + 0x839) != 0) {
+        if ((*(unsigned char*)(bactResources + 0x87c)) != 0) UpdateBattleMessageQueue_ov025_021ed634((Struct_ov025_021e9fc4*)(bactResources + 0x5e8));
+    } else if (((int*)(bactResources + 0x10))[(unsigned char)bactResources[0x30]] != 0 &&
+               IsStringFileLoaded_ov000_0216fd38((Struct_ov000_0216fd38*)(bactResources + 0x798)) != 0) {
+        unsigned char* action = (unsigned char*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[0]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[1]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[2]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[3]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[4]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[5]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), ((short*)(action + 0x18))[6]);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x7e);
+        AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x7f);
+        if ((unsigned short)((short*)(action + 0x18))[0] == 0xfa) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x1e0);
+        for (int i = 0; i < action[8]; i++) {
+            ActionActor_ov000_02160094* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, i);
+            if (actor == 0) continue;
+            for (int j = 0; j < 6; j++) {
+                for (int k = 0; k < *((unsigned char*)actor + 0x26 + j); k++) {
+                    ActionResult_ov000_0215feb4* result = GetActorResult_ov000_0215feb4((char*)actor, k, (unsigned char)j);
+                    if (result == 0) continue;
+                    for (int i = 0; i < *((unsigned char*)result + 0x1f); i++) {
+                        short* message = (short*)GetActionResultMessage_ov000_0215fe2c(result, i);
+                        if (message != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), *message);
                     }
                 }
             }
         }
-        for (int var11 = 0; var11 < var3[9]; var11++) {
-            ActionTarget_ov000_021600f8* var12 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var3, var11);
-            if (var12 == 0) continue;
-            unsigned char* var13;
-            for (int var14 = 1; var14 < var12->indexCount_17_; var14++) {
-                var13 = inline_ov025_021e9fc4(var12);
-                int var15 = var13[var14];
-                if (var15 == 3) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1b8);
-                else if (var15 == 1) {
-                    int var16 = 0xaa;
-                    int var17 = var12->unknown_e_[var14 - 1];
-                    int var18 = 0;
-                    if (var17 >= 0) var18 = var17 <= 3;
-                    if (var18) var16 = 0xa9;
-                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var16);
-                } else if (!(var15 != 8 && var15 != 7 && var15 != 6)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x7e);
-                else if (!(var15 != 4 && var15 != 5)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x142);
-                else if (var15 == 10) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x143);
-                else if (var15 == 2) {
-                    int var19 = 0x29;
-                    int var20 = var12->unknown_e_[var14 - 1];
-                    int var21 = 0;
-                    if (var20 >= 0) var21 = var20 <= 3;
-                    if (var21) var19 = 0x28;
-                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), (short)var19);
+        for (int i = 0; i < action[9]; i++) {
+            ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, i);
+            if (target == 0) continue;
+            unsigned char* redirectKinds;
+            for (int j = 1; j < target->indexCount_17_; j++) {
+                redirectKinds = inline_ov025_021e9fc4(target);
+                int redirectKind = redirectKinds[j];
+                if (redirectKind == 3) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x1b8);
+                else if (redirectKind == 1) {
+                    int messageId = 0xaa;
+                    int previousTargetIndex = target->unknown_e_[j - 1];
+                    int isPreviousTargetParty = 0;
+                    if (previousTargetIndex >= 0) isPreviousTargetParty = previousTargetIndex <= 3;
+                    if (isPreviousTargetParty) messageId = 0xa9;
+                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), (short)messageId);
+                } else if (!(redirectKind != 8 && redirectKind != 7 && redirectKind != 6)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x7e);
+                else if (!(redirectKind != 4 && redirectKind != 5)) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x142);
+                else if (redirectKind == 10) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), 0x143);
+                else if (redirectKind == 2) {
+                    int messageId = 0x29;
+                    int previousTargetIndex = target->unknown_e_[j - 1];
+                    int isPreviousTargetParty = 0;
+                    if (previousTargetIndex >= 0) isPreviousTargetParty = previousTargetIndex <= 3;
+                    if (isPreviousTargetParty) messageId = 0x28;
+                    AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), (short)messageId);
                 }
             }
-            for (int var22 = 0; var22 < 3; var22++) {
-                for (int var23 = 0; var23 < var12->unknown_18_[var22]; var23++) {
-                    ActionResult_ov000_0215feb4* var24 = (ActionResult_ov000_0215feb4*)GetTargetResult_ov000_0215fff4(var12, var23, (unsigned char)var22);
-                    if (var24 == 0) continue;
-                    for (int var25 = 0; var25 < *((unsigned char*)var24 + 0x1f); var25++) {
-                        short* var26 = (short*)GetActionResultMessage_ov000_0215fe2c(var24, var25);
-                        if (var26 != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), *var26);
+            for (int j = 0; j < 3; j++) {
+                for (int k = 0; k < target->unknown_18_[j]; k++) {
+                    ActionResult_ov000_0215feb4* result = (ActionResult_ov000_0215feb4*)GetTargetResult_ov000_0215fff4(target, k, (unsigned char)j);
+                    if (result == 0) continue;
+                    for (int i = 0; i < *((unsigned char*)result + 0x1f); i++) {
+                        short* message = (short*)GetActionResultMessage_ov000_0215fe2c(result, i);
+                        if (message != 0) AddActionMessage_ov000_0216fdf8((Struct_ov000_0216fdf8*)(bactResources + 0x798), *message);
                     }
                 }
             }
         }
-        LoadListedActionMessages_ov000_0216fd80((Struct_ov000_0216fd80*)(arg0 + 0x798), ((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]]);
+        LoadListedActionMessages_ov000_0216fd80((Struct_ov000_0216fd80*)(bactResources + 0x798), ((int*)(bactResources + 0x10))[(unsigned char)bactResources[0x30]]);
     }
 }

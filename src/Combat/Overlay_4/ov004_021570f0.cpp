@@ -605,7 +605,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" unsigned short GetZoneClearColor_0201e830(struct ZoneFeatures_0201e830* zoneFeatures);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
 extern "C" void func_020c54a4(int, unsigned int, unsigned int, unsigned short);
-extern "C" void func_ov023_021f5598(void*);
+extern "C" void SetDownloadScriptItemTable_ov023_021f5598(void*);
 extern "C" void GetCurrentDate_020cf0fc(int);
 extern "C" void GetCurrentTime_020cf1a8(int);
 struct Struct_02018300_3;
@@ -706,7 +706,7 @@ extern "C" ARM int OpenDQVCScreen_ov004_02157db8(void* menu) {
 
     void* itemTable = ((void*)FindMenuItemTable_ov004_02156fd4(menu, 5));
     if (itemTable != 0) {
-        func_ov023_021f5598(itemTable);
+        SetDownloadScriptItemTable_ov023_021f5598(itemTable);
     }
     int date[4];
     int time[3];
@@ -4132,7 +4132,7 @@ extern "C" int UpdateSaveProgress_020aad1c(void* progress, void* scratchBuffer, 
 extern "C" int PutDQVCItemUpForSale_ov004_0215b1d4(void* menu);
 extern "C" void* GetWirelessDownloadFileEntries_ov017_021b1fc0(void* wirelessTask);
 struct Struct_ov004_0215c974;
-extern "C" void func_ov011_02184534(struct Struct_ov004_0215c974* arg0, int arg1, int arg2);
+extern "C" void SetMenuDownloadBuffer_ov011_02184534(struct Struct_ov004_0215c974* menu, int downloadBuffer, int downloadBufferSize);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
 #else
@@ -4208,7 +4208,7 @@ extern "C" ARM int SaveAfterDQVCConnection_ov004_0215c974(void* menu) {
 
         for (i = 0; i < 4; i++) {
             if (strstr((char*)fileEntry + 0x88, "info")) {
-                func_ov011_02184534((struct Struct_ov004_0215c974*)menu, (int)fileData, *(int*)((char*)fileEntry + 0xac));
+                SetMenuDownloadBuffer_ov011_02184534((struct Struct_ov004_0215c974*)menu, (int)fileData, *(int*)((char*)fileEntry + 0xac));
                 break;
             }
             fileData += *(int*)((char*)fileEntry + 0xac);

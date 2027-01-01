@@ -8,7 +8,7 @@ extern unsigned char gRandomPool_ov031_0224e528[20];
 extern "C" void MixSeedIntoRandomPool_ov031_02209e28(void*, int);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, void*, int);
-extern "C" void func_ov031_0220ba14(void*, void*);
+extern "C" void FinishSHA1HashWithZeroPadding_ov031_0220ba14(void*, void*);
 
 // USA: GenerateNonzeroRandomBytes_ov031_02209cf8
 extern "C" ARM void GenerateNonzeroRandomBytes_ov031_02209cf8(unsigned char* outBytes, int length) {
@@ -28,7 +28,7 @@ extern "C" ARM void GenerateNonzeroRandomBytes_ov031_02209cf8(unsigned char* out
                 InitSHA1Hash_ov031_0220b8a0(state);
                 int priorState = DisableIRQInterrupts();
                 UpdateSHA1Hash_ov031_0220b8f4(state, gRandomPool_ov031_0224e528, 20);
-                func_ov031_0220ba14(state, hashBytes);
+                FinishSHA1HashWithZeroPadding_ov031_0220ba14(state, hashBytes);
                 unsigned char* poolPosition = gRandomPool_ov031_0224e528 + sizeof(gRandomPool_ov031_0224e528) - 1;
                 unsigned char* hashPosition;
                 int remainingByteCount;

@@ -5,25 +5,25 @@ extern "C" void Memcpy16Bit_020ca3b8(int a, void* p, int size);
 
 struct Struct_ov027_021d8c94 {
 	unsigned char unknown_0_[0x358];
-	unsigned char unknown_358_;
+	unsigned char consoleCount_358_;
 	unsigned char unknown_359_;
-	unsigned short unknown_35a_;
-	unsigned short unknown_35c_;
-	unsigned char unknown_35e_[0x156];
-	unsigned char unknown_4b4_;
+	unsigned short consoleMask_35a_;
+	unsigned short changedConsoleMask_35c_;
+	unsigned char consoleInfos_35e_[0x156];
+	unsigned char consoleListRevision_4b4_;
 };
 
-// USA: func_ov027_021dad14
-extern "C" ARM void func_ov027_021dad14(Struct_ov027_021d8c94* arg0, int arg1, unsigned int arg2, int arg3) {
-	unsigned char var0 = 1;
-	Memcpy16Bit_020ca3b8(arg1, &arg0->unknown_35e_, 0x14a);
-	int var1 = 0;
+// USA: UpdateMultibootConsoleList_ov027_021dad14
+extern "C" ARM void UpdateMultibootConsoleList_ov027_021dad14(Struct_ov027_021d8c94* hostInfo, int consoleInfos, unsigned int consoleMask, int changedConsoleMask) {
+	unsigned char consoleCount = 1;
+	Memcpy16Bit_020ca3b8(consoleInfos, &hostInfo->consoleInfos_35e_, 0x14a);
+	int i = 0;
 	do {
-		if (arg2 & (2 << var1)) var0 = (var0 + 1) & 0xff;
-		var1++;
-	} while (var1 < 15);
-	arg0->unknown_358_ = var0;
-	arg0->unknown_35a_ = arg2 | 1;
-	arg0->unknown_35c_ = arg3;
-	arg0->unknown_4b4_ = arg0->unknown_4b4_ + 1;
+		if (consoleMask & (2 << i)) consoleCount = (consoleCount + 1) & 0xff;
+		i++;
+	} while (i < 15);
+	hostInfo->consoleCount_358_ = consoleCount;
+	hostInfo->consoleMask_35a_ = consoleMask | 1;
+	hostInfo->changedConsoleMask_35c_ = changedConsoleMask;
+	hostInfo->consoleListRevision_4b4_ = hostInfo->consoleListRevision_4b4_ + 1;
 }

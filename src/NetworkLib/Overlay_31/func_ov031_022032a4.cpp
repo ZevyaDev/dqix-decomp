@@ -2,7 +2,7 @@
 #include "NitroSDK/Interrupts.h"
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" int func_ov031_02203120(void*);
+extern "C" int GenerateIPStackRandomNumber_ov031_02203120(void*);
 extern "C" int SendTCPControlSegment_ov031_02201f10(int, int, int);
 unsigned long long GetCurrentTimestamp(void);
 
@@ -26,7 +26,7 @@ struct Struct_ov031_022032a4 {
 // USA: EstablishTCPConnection_ov031_022032a4
 extern "C" ARM int EstablishTCPConnection_ov031_022032a4(Struct_ov031_022032a4* connection) {
 	unsigned int attemptCount;
-	int initialSequence = func_ov031_02203120(connection);
+	int initialSequence = GenerateIPStackRandomNumber_ov031_02203120(connection);
 	int stateAndFlags = 2;
 	attemptCount = 0;
 	do {

@@ -42,7 +42,7 @@ extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory)
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
-extern "C" void func_ov012_02189c44(char* arg0);
+extern "C" void OpenProfileContinentWindow_ov012_02189c44(char* profileMenu);
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
@@ -73,7 +73,7 @@ extern "C" ARM void UpdateProfileContinentWindow_ov012_02186fd8(char* profileMen
 
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + Enum_ov012_02186fd8_172), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_02189c44(profileMenu);
+        OpenProfileContinentWindow_ov012_02189c44(profileMenu);
 
         (*(unsigned char*)(profileMenu + Enum_ov012_02186fd8_4976))++;
         return;

@@ -27,11 +27,11 @@ extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void InitBattleRecordsDialog_ov008_02188f5c(void* battleRecordsDialog, int protagonistObjectIndex, int guest);
-extern "C" void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocator* arg1);
-extern "C" unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1);
+extern "C" void AllocateBattleRecordsDialogBuffers_ov008_02189284(Struct_ov008_02189284* battleRecordsDialog, SafeAllocator* allocator);
+extern "C" unsigned char UpdateBattleRecordsDialogAndView_ov008_0218936c(Struct_ov008_0218936c* battleRecordsDialog, unsigned int tickCount);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(void* battleRecordsDialog);
-extern "C" void func_ov008_021894b8(void* arg0);
+extern "C" void DestroyBattleRecordsDialog_ov008_021894b8(void* battleRecordsDialog);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -95,12 +95,12 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
         } else {
             InitBattleRecordsDialog_ov008_02188f5c(task->pBattleRecordsDialog_20_, -1, task->pGuest_54_);
         }
-        func_ov008_02189284((Struct_ov008_02189284*)task->pBattleRecordsDialog_20_, &task->allocator_c_);
+        AllocateBattleRecordsDialogBuffers_ov008_02189284((Struct_ov008_02189284*)task->pBattleRecordsDialog_20_, &task->allocator_c_);
         task->step_8_++;
         return;
     }
     if (task->step_8_ == 1) {
-        if (func_ov008_0218936c((Struct_ov008_0218936c*)task->pBattleRecordsDialog_20_, gameState->GetTickCount())) {
+        if (UpdateBattleRecordsDialogAndView_ov008_0218936c((Struct_ov008_0218936c*)task->pBattleRecordsDialog_20_, gameState->GetTickCount())) {
             task->step_8_++;
         }
         if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0)) {
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
         return;
     }
     if (task->step_8_ == 2) {
-        func_ov008_021894b8(task->pBattleRecordsDialog_20_);
+        DestroyBattleRecordsDialog_ov008_021894b8(task->pBattleRecordsDialog_20_);
         task->step_8_++;
         return;
     }

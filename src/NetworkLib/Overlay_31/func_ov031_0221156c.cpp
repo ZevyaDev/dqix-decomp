@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" ARM int func_ov031_022115a4(int *arg0);
+extern "C" ARM int IsWifiAccountRecordFormatValid_ov031_022115a4(int *accountRecord);
 extern "C" unsigned int CalculateWifiAccountRecordChecksum_ov031_02211720(void *accountRecord);
 
 struct Struct_ov031_0221156c {
@@ -10,6 +10,6 @@ struct Struct_ov031_0221156c {
 
 // USA: VerifyWifiAccountRecord_ov031_0221156c
 extern "C" ARM int VerifyWifiAccountRecord_ov031_0221156c(Struct_ov031_0221156c *accountRecord) {
-	if (!func_ov031_022115a4((int*)accountRecord)) return 0;
+	if (!IsWifiAccountRecordFormatValid_ov031_022115a4((int*)accountRecord)) return 0;
 	return accountRecord->checksum_3c_ == CalculateWifiAccountRecordChecksum_ov031_02211720(accountRecord);
 }

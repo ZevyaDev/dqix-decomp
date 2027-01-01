@@ -6,7 +6,6 @@
 #define data_ov006_0215ffca data_ov006_02161336
 #define data_ov006_0215ffe2 data_ov006_0216132e
 #define data_ov006_0215fff4 data_ov006_02161346
-#define func_ov006_021547c8 func_ov006_02155f30
 #else
 #define R(j,u) (u)
 #endif
@@ -29,8 +28,8 @@ extern "C" short FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" unsigned short GetRepeatedKey_ov006_021599ac(void** keyRepeat);
-extern "C" void func_ov006_02159320(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_021593b0(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void RaiseKrakPotIngredientQuantity_ov006_02159320(KrakPotMenu_ov006_02157a60* menu);
+extern "C" void LowerKrakPotIngredientQuantity_ov006_021593b0(KrakPotMenu_ov006_02157a60* menu);
 
 // USA: UpdateKrakPotQuantityInput_ov006_02159834
 extern "C" ARM int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_02157a60* menu) {
@@ -73,18 +72,18 @@ extern "C" ARM int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_0
         int previousQuantity = menu->quantity_38b_;
         menu->quantity_38b_ = requestedQuantity;
         if (requestedQuantity == 9)
-            func_ov006_02159320(menu);
+            RaiseKrakPotIngredientQuantity_ov006_02159320(menu);
         else
-            func_ov006_021593b0(menu);
+            LowerKrakPotIngredientQuantity_ov006_021593b0(menu);
         menu->isQuantityRaised_430_ = previousQuantity < menu->quantity_38b_ ? 1 : 0;
         menu->isQuantityLowered_431_ = menu->quantity_38b_ < previousQuantity ? 1 : 0;
         return 1;
     }
     if (quantityStep != 0) {
         if (quantityStep > 0)
-            func_ov006_02159320(menu);
+            RaiseKrakPotIngredientQuantity_ov006_02159320(menu);
         else
-            func_ov006_021593b0(menu);
+            LowerKrakPotIngredientQuantity_ov006_021593b0(menu);
         return 1;
     }
     if (isConfirmTouched)

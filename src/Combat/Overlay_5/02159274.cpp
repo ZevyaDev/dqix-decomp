@@ -70,7 +70,7 @@ extern "C" char gSoundEffectManager_02108760[];
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void UpdateYesNoWindow_020e263c(YesNoWindow_020e263c_2* yesNoWindow, int ticks);
 extern "C" void OpenEquipMenuMessageWindow_ov005_021589f4(void* equipMenuUI);
-extern "C" void func_ov005_02159b74(void* arg0);
+extern "C" void OpenEquipMenuYesNoWindow_ov005_02159b74(void* equipMenuUI);
 extern "C" int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void* textBuffer);
 extern "C" int GetYesNoWindowChoice_020e2918(signed char*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02159
     if (equipMenuUI->commandStep_3ddc_ == 0) {
         equipMenuUI->messageCode_3dd1_ = 8;
         OpenEquipMenuMessageWindow_ov005_021589f4(equipMenuUI);
-        func_ov005_02159b74(equipMenuUI);
+        OpenEquipMenuYesNoWindow_ov005_02159b74(equipMenuUI);
         equipMenuUI->commandStep_3ddc_++;
         return;
     }
@@ -197,7 +197,7 @@ extern "C" ARM void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02159
         return;
     }
     if (equipMenuUI->commandStep_3ddc_ == 2) {
-        func_ov005_02159b74(equipMenuUI);
+        OpenEquipMenuYesNoWindow_ov005_02159b74(equipMenuUI);
         equipMenuUI->commandStep_3ddc_++;
         return;
     }

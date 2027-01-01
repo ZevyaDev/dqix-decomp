@@ -39,9 +39,9 @@ extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTa
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
-extern "C" void func_ov005_0215742c(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuCategorySelection_ov005_0215742c(Struct_ov005_02153954* equipMenuUI);
 extern "C" void UpdateEquipMenuEquippedItemSelection_ov005_0215751c(Struct_ov005_02153954* equipMenuUI);
-extern "C" void func_ov005_0215771c(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuBagItemSelection_ov005_0215771c(Struct_ov005_02153954* equipMenuUI);
 
 // USA: UpdateEquipMenuItemSelection_ov005_0215730c
 extern "C" ARM void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_02153954* equipMenuUI) {
@@ -66,13 +66,13 @@ extern "C" ARM void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_021
     GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_);
     switch (equipMenuUI->unknown_3db8_) {
     case 2:
-        func_ov005_0215742c(equipMenuUI);
+        UpdateEquipMenuCategorySelection_ov005_0215742c(equipMenuUI);
         return;
     case 3:
         UpdateEquipMenuEquippedItemSelection_ov005_0215751c(equipMenuUI);
         return;
     case 4:
-        func_ov005_0215771c(equipMenuUI);
+        UpdateEquipMenuBagItemSelection_ov005_0215771c(equipMenuUI);
         return;
     }
 }

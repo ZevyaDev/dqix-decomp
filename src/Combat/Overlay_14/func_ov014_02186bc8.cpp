@@ -94,42 +94,42 @@ extern Type_0207fc6c gNullMemberFunctionPointer_020e6d5c;
 extern Type_0207fc6c data_ov014_021896d4[7];
 extern Type_0207fc6c data_ov014_021896d4_dup[7];
 
-// USA: func_ov014_02186bc8
-extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
+// USA: UpdateDefeatedMonsterList_ov014_02186bc8
+extern "C" ARM bool UpdateDefeatedMonsterList_ov014_02186bc8(Struct_ov014_02186bc8* defeatedMonsterList, int ticks)
 {
-    if (arg1 == 0)
-        arg1 = 1;
-    arg0->ticks_164_ = arg1;
+    if (ticks == 0)
+        ticks = 1;
+    defeatedMonsterList->ticks_164_ = ticks;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
-        ForceCloseDefeatedMonsterList_ov014_02186df0((Struct_ov014_02186bc8_2*)arg0);
-    if (arg0->state_17a_ != 0)
+        ForceCloseDefeatedMonsterList_ov014_02186df0((Struct_ov014_02186bc8_2*)defeatedMonsterList);
+    if (defeatedMonsterList->state_17a_ != 0)
     {
-        UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)arg0->pMenuLayout_c0_, arg0->ticks_164_);
-        if (arg0->pCursorTextId_d0_ != NULL)
+        UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->ticks_164_);
+        if (defeatedMonsterList->pCursorTextId_d0_ != NULL)
         {
-            UpdateKeyRepeat_02081f20(arg0->keyRepeat_14c_, arg0->ticks_164_);
-            arg0->previousCursorTextId_178_ = *arg0->pCursorTextId_d0_;
-            bool var0 = false;
-            if (arg0->state_17a_ == 4)
-                var0 = CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
-            arg0->cursorResult_160_ = UpdateMenuLayoutCursor_020800fc(arg0->pMenuLayout_c0_, arg0->pCursorTextId_d0_, arg0->previousCursorTextId_178_, arg0->key_158_, arg0->keyEvent_15a_, var0);
-            arg0->pMenuLayout_c0_->cursorTextId_36_ = *arg0->pCursorTextId_d0_;
-            if (arg0->cursorResult_160_ != 0)
-                ClearMenuLayoutWindowHighlights_020804fc(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            if (arg0->previousCursorTextId_178_ != *arg0->pCursorTextId_d0_)
-                OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
+            UpdateKeyRepeat_02081f20(defeatedMonsterList->keyRepeat_14c_, defeatedMonsterList->ticks_164_);
+            defeatedMonsterList->previousCursorTextId_178_ = *defeatedMonsterList->pCursorTextId_d0_;
+            bool hasPages = false;
+            if (defeatedMonsterList->state_17a_ == 4)
+                hasPages = CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)defeatedMonsterList) > 16;
+            defeatedMonsterList->cursorResult_160_ = UpdateMenuLayoutCursor_020800fc(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->pCursorTextId_d0_, defeatedMonsterList->previousCursorTextId_178_, defeatedMonsterList->key_158_, defeatedMonsterList->keyEvent_15a_, hasPages);
+            defeatedMonsterList->pMenuLayout_c0_->cursorTextId_36_ = *defeatedMonsterList->pCursorTextId_d0_;
+            if (defeatedMonsterList->cursorResult_160_ != 0)
+                ClearMenuLayoutWindowHighlights_020804fc(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+            if (defeatedMonsterList->previousCursorTextId_178_ != *defeatedMonsterList->pCursorTextId_d0_)
+                OpenMenuLayoutWindow_020813ec(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
         }
     }
-    UpdateMonsterPage_ov014_02184700(arg0);
-    LoadDefeatedMonsterListBG_ov014_021886f8(arg0);
+    UpdateMonsterPage_ov014_02184700(defeatedMonsterList);
+    LoadDefeatedMonsterListBG_ov014_021886f8(defeatedMonsterList);
 
     if (!(data_ov014_0218981c & 1))
     {
         data_ov014_021896d4_dup[6] = gNullMemberFunctionPointer_020e6d5c;
         data_ov014_0218981c |= 1;
     }
-    if (data_ov014_021896d4[arg0->state_17a_] == NULL)
+    if (data_ov014_021896d4[defeatedMonsterList->state_17a_] == NULL)
         return true;
-    (arg0->*data_ov014_021896d4[arg0->state_17a_])();
+    (defeatedMonsterList->*data_ov014_021896d4[defeatedMonsterList->state_17a_])();
     return false;
 }

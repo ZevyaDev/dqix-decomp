@@ -10,13 +10,13 @@ extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
 extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void ClearCompanionCreationStepWindowText_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
-extern "C" void func_ov023_021da1dc(unsigned char*);
+extern "C" void RefreshCompanionCreationConfirmationText_ov023_021da1dc(unsigned char*);
 #else
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
 extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void ClearCompanionCreationStepWindowText_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
-extern "C" void func_ov023_021da1dc(unsigned char*);
+extern "C" void RefreshCompanionCreationConfirmationText_ov023_021da1dc(unsigned char*);
 #endif
 
 extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char* menu) {
@@ -52,11 +52,11 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
     RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
-    func_ov023_021da1dc(menu);
+    RefreshCompanionCreationConfirmationText_ov023_021da1dc(menu);
 #else
     RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
-    func_ov023_021da1dc(menu);
+    RefreshCompanionCreationConfirmationText_ov023_021da1dc(menu);
 #endif
 }

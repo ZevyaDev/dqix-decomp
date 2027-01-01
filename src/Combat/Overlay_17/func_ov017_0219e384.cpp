@@ -382,7 +382,7 @@ extern "C" int RunZoneEnterTrigger_020649f4(void* flagManager, void* triggerResu
 struct Struct_02013fb4;
 extern "C" int FindZoneEntryEvent_0208dc00(Struct_02013fb4*, int, int);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
-extern "C" void func_ov017_021bba08(struct Struct_ov017_0219e384_11* arg0, void* arg1);
+extern "C" void SetUpZoneEntryEventTask_ov017_021bba08(struct Struct_ov017_0219e384_11* eventTask, void* mapListEntry);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" void func_ov017_021d23bc(unsigned short arg0);
 extern "C" void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle);
@@ -913,7 +913,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				    func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, var17.zoneEntryEventId_c_ + 0xea + 0xb00) == 0) {
 					if (isEventTaskQueued == 0) {
 						struct Struct_ov017_0219e384_11* eventTask = *(struct Struct_ov017_0219e384_11**)(gameResources + Enum_ov017_0219e384_14132);
-						func_ov017_021bba08(eventTask, (unsigned char*)zone->pUnknownStruct_8_);
+						SetUpZoneEntryEventTask_ov017_021bba08(eventTask, (unsigned char*)zone->pUnknownStruct_8_);
 						eventTask->eventId_8_ = zoneEntry->eventId_20_;
 						AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)eventTask);
 						zoneEntry->eventId_20_ = -1;

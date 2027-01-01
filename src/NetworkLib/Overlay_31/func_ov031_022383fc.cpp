@@ -20,22 +20,22 @@ extern unsigned char data_ov031_022492ea[];
 extern unsigned short data_ov031_02249364[];
 extern unsigned short data_ov031_02249366[];
 
-// USA: func_ov031_022383fc
-extern "C" ARM void func_ov031_022383fc(int arg0) {
-	OAMEntry_ov031_02223268_2* var0 = GetSpriteOAMEntry_ov031_0223baa0(
-		*(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + arg0 * 4), 0);
+// USA: ShowDialogButtonAsPressed_ov031_022383fc
+extern "C" ARM void ShowDialogButtonAsPressed_ov031_022383fc(int buttonIndex) {
+	OAMEntry_ov031_02223268_2* oamEntries = GetSpriteOAMEntry_ov031_0223baa0(
+		*(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + buttonIndex * 4), 0);
 
-	unsigned char var1 = gDialog_ov031_02290d10->layout_1c_;
-	unsigned char var2 = *((unsigned char*)gDialogButtonSpriteIds_ov031_022492fe + var1 * 2 + arg0);
-	CopySpriteOAMEntries_ov031_0223bdb0(0, var2 + 1, var0);
+	unsigned char spriteLayout = gDialog_ov031_02290d10->layout_1c_;
+	unsigned char spriteId = *((unsigned char*)gDialogButtonSpriteIds_ov031_022492fe + spriteLayout * 2 + buttonIndex);
+	CopySpriteOAMEntries_ov031_0223bdb0(0, spriteId + 1, oamEntries);
 
-	unsigned char var3 = gDialog_ov031_02290d10->layout_1c_;
-	OAMAllocation_ov031_022269d8* var4 = *(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + arg0 * 4);
-	unsigned char var5 = *((unsigned char*)data_ov031_022492ea + var3 * 2 + arg0);
-	unsigned short var6 = *(unsigned short*)((char*)data_ov031_02249364 + var3 * 8 + var5 * 4);
-	unsigned short var7 = *(unsigned short*)((char*)data_ov031_02249366 + var3 * 8 + var5 * 4);
-	SetSpritePosition_ov031_0223bbd8(var4, -1, var6, var7);
+	unsigned char positionLayout = gDialog_ov031_02290d10->layout_1c_;
+	OAMAllocation_ov031_022269d8* movedSprite = *(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + buttonIndex * 4);
+	unsigned char positionIndex = *((unsigned char*)data_ov031_022492ea + positionLayout * 2 + buttonIndex);
+	unsigned short x = *(unsigned short*)((char*)data_ov031_02249364 + positionLayout * 8 + positionIndex * 4);
+	unsigned short y = *(unsigned short*)((char*)data_ov031_02249366 + positionLayout * 8 + positionIndex * 4);
+	SetSpritePosition_ov031_0223bbd8(movedSprite, -1, x, y);
 
-	void* var8 = *(void**)((char*)gDialog_ov031_02290d10 + 8 + arg0 * 4);
-	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)var8, -1, 0);
+	void* prioritySprite = *(void**)((char*)gDialog_ov031_02290d10 + 8 + buttonIndex * 4);
+	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)prioritySprite, -1, 0);
 }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov024_021e8c48
-extern "C" ARM int func_ov024_021e8c48(void* arg0, signed char arg1) {
-	switch (arg1) {
+// USA: SelectTensionMessage_ov024_021e8c48
+extern "C" ARM int SelectTensionMessage_ov024_021e8c48(void* actionRunner, signed char tensionStage) {
+	switch (tensionStage) {
 		case -1:
 			return 0x36;
 		case 1:

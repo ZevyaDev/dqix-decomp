@@ -3,20 +3,20 @@
 extern "C" void RecordWifiConnectionFailure_ov031_022134cc(int failureReason);
 extern "C" int StopAccessPointSearch_ov031_0220cf6c(void);
 
-// USA: func_ov031_0221508c
-extern "C" ARM int func_ov031_0221508c(char* arg0, int arg1) {
-	if (arg1 == 0x11) return arg1;
-	unsigned char var0 = 0;
-	unsigned char var1 = *(unsigned char*)(arg0 + 0xd12);
-	if (var0 < var1) {
+// USA: SelectAccessPointForConnection_ov031_0221508c
+extern "C" ARM int SelectAccessPointForConnection_ov031_0221508c(char* connectionData, int connectionStep) {
+	if (connectionStep == 0x11) return connectionStep;
+	unsigned char accessPointIndex = 0;
+	unsigned char foundAccessPointCount = *(unsigned char*)(connectionData + 0xd12);
+	if (accessPointIndex < foundAccessPointCount) {
 		do {
-			if (*(unsigned char*)(arg0 + var0 * 4 + 0x444) == 0) break;
-			var0++;
-		} while (var0 < var1);
+			if (*(unsigned char*)(connectionData + accessPointIndex * 4 + 0x444) == 0) break;
+			accessPointIndex++;
+		} while (accessPointIndex < foundAccessPointCount);
 	}
-	if (arg1 == 6) {
-		if (var1 == var0) {
-			if (var0 == 0) {
+	if (connectionStep == 6) {
+		if (foundAccessPointCount == accessPointIndex) {
+			if (accessPointIndex == 0) {
 				RecordWifiConnectionFailure_ov031_022134cc(5);
 			} else {
 				RecordWifiConnectionFailure_ov031_022134cc(6);
@@ -24,15 +24,15 @@ extern "C" ARM int func_ov031_0221508c(char* arg0, int arg1) {
 			return 0x11;
 		}
 	} else {
-		if (var1 == 0) return arg1;
-		if (var1 == var0) return arg1;
-		unsigned char var2 = *(unsigned char*)(arg0 + var0 * 4 + 0x446);
-		if (var2 < 0x14) return arg1;
+		if (foundAccessPointCount == 0) return connectionStep;
+		if (foundAccessPointCount == accessPointIndex) return connectionStep;
+		unsigned char signalStrength = *(unsigned char*)(connectionData + accessPointIndex * 4 + 0x446);
+		if (signalStrength < 0x14) return connectionStep;
 	}
-	*(unsigned char*)(arg0 + 0xd13) = (unsigned char)var0;
+	*(unsigned char*)(connectionData + 0xd13) = (unsigned char)accessPointIndex;
 	if (StopAccessPointSearch_ov031_0220cf6c() != 1) {
-		*(unsigned char*)(arg0 + 0xd0e) = (unsigned char)arg1;
-		arg1 = 7;
+		*(unsigned char*)(connectionData + 0xd0e) = (unsigned char)connectionStep;
+		connectionStep = 7;
 	}
-	return arg1;
+	return connectionStep;
 }

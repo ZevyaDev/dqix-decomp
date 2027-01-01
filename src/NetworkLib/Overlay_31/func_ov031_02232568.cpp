@@ -11,7 +11,7 @@ extern "C" void LoadToMainBGStandardPalette(int, int, unsigned int);
 extern "C" void LoadToMainBG2ScreenData(int, int, unsigned int);
 
 struct Struct_ov031_0224906c {
-	unsigned char unknown_0_[22];
+	unsigned char fileName_0_[22];
 };
 
 extern Struct_ov031_0224906c gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c;
@@ -23,25 +23,25 @@ extern unsigned char gConnectionListMainBGScreenDataFileName_ov031_0224bcd8[1];
 struct Struct_ov031_02290cc0_2 { void* unknown_0_; void* pWork_4_; };
 extern Struct_ov031_02290cc0_2 gConnectionListPage_ov031_02290cc0;
 
-// USA: func_ov031_02232568
-extern "C" ARM void func_ov031_02232568(void) {
-	Struct_ov031_0224906c var0 = gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c;
+// USA: SetUpConnectionListPageGraphics_ov031_02232568
+extern "C" ARM void SetUpConnectionListPageGraphics_ov031_02232568(void) {
+	Struct_ov031_0224906c chosenButtonPaletteFileName = gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c;
 
 	LoadFileToVRAM_ov031_022234d8(gConnectionListMainObjPaletteFileName_ov031_0224bc94, (void*)LoadToMainObjStandardPalette);
 	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224bca8, (void*)LoadToMainBG2CharacterData);
 	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224bcc0, (void*)LoadToMainBGStandardPalette);
 	LoadFileToVRAM_ov031_022234d8(gConnectionListMainBGScreenDataFileName_ov031_0224bcd8, (void*)LoadToMainBG2ScreenData);
 
-	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
+	int localizedPath = GetLocalizedPath_ov031_02223478(chosenButtonPaletteFileName.fileName_0_);
 
-	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
-	*(int*)gConnectionListPage_ov031_02290cc0.pWork_4_ = var2;
+	int paletteFile = LoadFile_ov031_0223b61c(localizedPath, 0, 4);
+	*(int*)gConnectionListPage_ov031_02290cc0.pWork_4_ = paletteFile;
 	ShowScreenLayers_ov031_0223cb68(1, 0x10);
 
-	unsigned short* var3 = (unsigned short*)0x4001008;
-	unsigned short* var4 = (unsigned short*)0x400000a;
-	var3[0] = (var3[0] & ~3) | 3;
-	var3[1] = (var3[1] & ~3) | 3;
-	var4[0] = (var4[0] & ~3) | 3;
-	var4[1] = (var4[1] & ~3) | 3;
+	unsigned short* subBGControl = (unsigned short*)0x4001008;
+	unsigned short* bgControl = (unsigned short*)0x400000a;
+	subBGControl[0] = (subBGControl[0] & ~3) | 3;
+	subBGControl[1] = (subBGControl[1] & ~3) | 3;
+	bgControl[0] = (bgControl[0] & ~3) | 3;
+	bgControl[1] = (bgControl[1] & ~3) | 3;
 }

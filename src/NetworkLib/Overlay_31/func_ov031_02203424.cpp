@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void func_ov031_0220aa30(void*);
+extern "C" void ResetSSLStateAndFreeRecord_ov031_0220aa30(void*);
 extern "C" void YieldCurrentContext_ov031_02200264(void);
 unsigned long long GetCurrentTimestamp(void);
 
@@ -17,7 +17,7 @@ extern "C" ARM void WaitForConnectionClose_ov031_02203424(void) {
 	void* connection = *(void**)((char*)gContextScheduler_02111304.activeContext + 0xa4);
 	if (connection == NULL) return;
 	if (*((unsigned char*)connection + 9) != 0) {
-		func_ov031_0220aa30(connection);
+		ResetSSLStateAndFreeRecord_ov031_0220aa30(connection);
 	}
 	int waitStartTime = (int)(GetCurrentTimestamp() >> 16);
 	while (gIPStack_ov031_0224c980.pIsAccessPointConnectedFunction_48_() != 0 && *((unsigned char*)connection + 8) != 0

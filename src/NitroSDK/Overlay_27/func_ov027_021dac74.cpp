@@ -5,29 +5,29 @@
 
 #pragma optimize_for_size off
 
-// USA: func_ov027_021dac74
-extern "C" ARM CBool func_ov027_021dac74(const char* arg0, void* arg1, int arg2)
+// USA: LoadMultibootBannerFile_ov027_021dac74
+extern "C" ARM CBool LoadMultibootBannerFile_ov027_021dac74(const char* path, void* hostInfo, int isCharacterData)
 {
-    unsigned int var0 = arg2 ? 0x200 : 0x20;
-    char* var1 = arg2 ? (char*)arg1 + 0x20 : (char*)arg1;
+    unsigned int expectedSize = isCharacterData ? 0x200 : 0x20;
+    char* destination = isCharacterData ? (char*)hostInfo + 0x20 : (char*)hostInfo;
 
-    if (arg0 == NULL)
+    if (path == NULL)
         return false;
 
-    NitroVM var2;
-    NitroVM_Initialize(&var2);
+    NitroVM machine;
+    NitroVM_Initialize(&machine);
 
-    if (!NitroVM_PrepareReadFileByPath(&var2, arg0))
+    if (!NitroVM_PrepareReadFileByPath(&machine, path))
         return false;
 
-    unsigned int var3 = var2.fileInfo.endOffset - var2.fileInfo.startOffset;
-    if (var0 != var3)
+    unsigned int fileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
+    if (expectedSize != fileSize)
     {
-        NitroVM_FinishRead(&var2);
+        NitroVM_FinishRead(&machine);
         return false;
     }
 
-    NitroVM_ReadSync(&var2, var1, var0);
-    NitroVM_FinishRead(&var2);
+    NitroVM_ReadSync(&machine, destination, expectedSize);
+    NitroVM_FinishRead(&machine);
     return true;
 }

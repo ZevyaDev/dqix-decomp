@@ -12,43 +12,43 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 
 extern "C" void DisplayActionResult_ov025_021d8c30(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex, int resultIndex, int isReplay);
 
-// USA: func_ov025_021d8ab8
-extern "C" ARM void func_ov025_021d8ab8(void* arg0, void* arg1, int arg2, int arg3, int arg4) {
-    int var0[6];
-    __clear(var0, 0x18);
-    int* var1 = var0;
+// USA: DisplayActionEntryResults_ov025_021d8ab8
+extern "C" ARM void DisplayActionEntryResults_ov025_021d8ab8(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex) {
+    int resultCountBuffer[6];
+    __clear(resultCountBuffer, 0x18);
+    int* resultCounts = resultCountBuffer;
 
-    if (arg2 == 0) {
-        ActionActor_ov000_02160094* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, arg4);
-        if (var2) {
-            unsigned char* var3 = (unsigned char*)var2;
-            var1[0] = var3[0x26];
-            var1[1] = var3[0x28];
-            var1[2] = var3[0x29];
-            var1[3] = var3[0x2b];
-            var1[4] = var3[0x2a];
-            var1[5] = var3[0x27];
+    if (entryKind == 0) {
+        ActionActor_ov000_02160094* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, entryIndex);
+        if (actor) {
+            unsigned char* actorBytes = (unsigned char*)actor;
+            resultCounts[0] = actorBytes[0x26];
+            resultCounts[1] = actorBytes[0x28];
+            resultCounts[2] = actorBytes[0x29];
+            resultCounts[3] = actorBytes[0x2b];
+            resultCounts[4] = actorBytes[0x2a];
+            resultCounts[5] = actorBytes[0x27];
         }
-    } else if ((unsigned int)(arg2 - 1) <= 2) {
-        ActionTarget_ov000_021600f8* var4 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, arg4);
-        if (var4) {
-            unsigned char* var5 = (unsigned char*)var4;
-            var1[0] = var5[0x18];
-            var1[1] = var5[0x19];
-            var1[2] = var5[0x1a];
+    } else if ((unsigned int)(entryKind - 1) <= 2) {
+        ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, entryIndex);
+        if (target) {
+            unsigned char* targetBytes = (unsigned char*)target;
+            resultCounts[0] = targetBytes[0x18];
+            resultCounts[1] = targetBytes[0x19];
+            resultCounts[2] = targetBytes[0x1a];
         }
     }
 
-    int var6;
-    if (arg3 == 6) {
-        for (var6 = 0; var6 < 6; var6++) {
-            for (int var7 = 0; var7 < var1[var6]; var7++) {
-                DisplayActionResult_ov025_021d8c30(arg0, arg1, arg2, var6, arg4, var7, 0);
+    int i;
+    if (listOrder == 6) {
+        for (i = 0; i < 6; i++) {
+            for (int j = 0; j < resultCounts[i]; j++) {
+                DisplayActionResult_ov025_021d8c30(battleScene, action, entryKind, i, entryIndex, j, 0);
             }
         }
     } else {
-        for (int var8 = 0; var8 < var1[arg3]; var8++) {
-            DisplayActionResult_ov025_021d8c30(arg0, arg1, arg2, arg3, arg4, var8, 0);
+        for (int j = 0; j < resultCounts[listOrder]; j++) {
+            DisplayActionResult_ov025_021d8c30(battleScene, action, entryKind, listOrder, entryIndex, j, 0);
         }
     }
 }

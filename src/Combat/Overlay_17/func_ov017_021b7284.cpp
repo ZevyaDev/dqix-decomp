@@ -150,8 +150,8 @@ extern "C" Struct_ov017_021b7284_4* GetZone3D_02012fe4(void);
 extern "C" Struct_ov017_021b7284_6* FindCurrentActiveZone_02027cb0(void);
 extern "C" Struct_ov017_021b7284_7* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" int RollScriptedBattleId_ov017_021b8a34(Struct_0209afd4_5* battleEncounterGroups, int groupId, int monsterId);
-extern "C" int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1);
-extern "C" void func_ov017_021b8b34(Struct_ov017_021b7284_2* arg0);
+extern "C" int LoadScriptedBattleMonsters_ov017_021b8abc(int scriptedBattleId, Struct_ov017_021b7284* encounter);
+extern "C" void ClearPickedMonsters_ov017_021b8b34(Struct_ov017_021b7284_2* pickedMonsters);
 extern "C" void PickBattleEncounterExtraMonsters_0209b448(Struct_0209afd4_5* battleEncounterGroups, int groupId, Struct_ov017_021b7284_2* drawnMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" GroundAttributes_0204bd7c* func_02033fa0(void* arg0);
 extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* groundAttributes);
@@ -240,11 +240,11 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             if (monster != NULL) {
                 encounterScriptedBattleId = RollScriptedBattleId_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, encounterGroupId, monster->monsterId_2_);
             }
-            if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
+            if (LoadScriptedBattleMonsters_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
             }
-            func_ov017_021b8b34(&drawnMonsters);
-            func_ov017_021b8b34(&drawnMonsters);
+            ClearPickedMonsters_ov017_021b8b34(&drawnMonsters);
+            ClearPickedMonsters_ov017_021b8b34(&drawnMonsters);
             PickBattleEncounterExtraMonsters_0209b448((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)encounterGroupId, &drawnMonsters, activeZone);
             for (int i = 0; i < 3; i++) {
                 encounter.unknown_0_[i] = drawnMonsters.unknown_0_[i];
@@ -270,11 +270,11 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
                 groupId = monster->encounterGroupId_168_;
             }
             encounterScriptedBattleId = RollScriptedBattleId_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, monster->encounterGroupId_168_, monsterId);
-            if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
+            if (LoadScriptedBattleMonsters_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
             }
-            func_ov017_021b8b34(&pickedMonsters);
-            func_ov017_021b8b34(&pickedMonsters);
+            ClearPickedMonsters_ov017_021b8b34(&pickedMonsters);
+            ClearPickedMonsters_ov017_021b8b34(&pickedMonsters);
             PickBattleEncounterMonsters_0209afd4((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)monsterId, (short)groupId, (short)monster->encounterGroupId_168_, &pickedMonsters, activeZone);
             for (int i = 0; i < 3; i++) {
                 encounter.unknown_0_[i] = pickedMonsters.unknown_0_[i];

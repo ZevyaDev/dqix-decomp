@@ -5,19 +5,19 @@ extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 
-// USA: func_ov017_021c5bf8
-extern "C" ARM int func_ov017_021c5bf8(int arg0, int arg1) {
-	if (arg0 >= 4)
+// USA: IsBattleJoinCompleteForMember_ov017_021c5bf8
+extern "C" ARM int IsBattleJoinCompleteForMember_ov017_021c5bf8(int memberIndex, int battleId) {
+	if (memberIndex >= 4)
 		goto zero;
 	{
-	BattleJoinRecord_0207d7f4* var0 = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
-	if (!IsBattleJoinRecordComplete_0207d978(var0, (unsigned short)arg1))
+	BattleJoinRecord_0207d7f4* battleJoinTable = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
+	if (!IsBattleJoinRecordComplete_0207d978(battleJoinTable, (unsigned short)battleId))
 		goto zero;
 	{
-	BattleJoinRecord_0207d7f4* var1 = FindBattleJoinRecord_0207d9bc(var0, (unsigned short)arg1);
-	if (var1 != NULL) {
-		signed char var2 = *((signed char*)var1 + arg0 + 8);
-		if (var2 != -1)
+	BattleJoinRecord_0207d7f4* joinRecord = FindBattleJoinRecord_0207d9bc(battleJoinTable, (unsigned short)battleId);
+	if (joinRecord != NULL) {
+		signed char joinDecision = *((signed char*)joinRecord + memberIndex + 8);
+		if (joinDecision != -1)
 			return 1;
 	}
 	}

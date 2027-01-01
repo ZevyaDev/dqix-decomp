@@ -1,7 +1,7 @@
 	.section .text
 	.arm
 
-	.global func_ov016_0219000c
+	.global DecodeMovieFileTableAudioBlock_ov016_0219000c
 	.global .L_021903ec
 	.global .L_0219043c
 	.global .L_0219070c
@@ -24,8 +24,8 @@
 	.global .L_02190924
 	.global .L_0219092c
 
-// USA: func_ov016_0219000c
-func_ov016_0219000c:
+// USA: DecodeMovieFileTableAudioBlock_ov016_0219000c
+DecodeMovieFileTableAudioBlock_ov016_0219000c:
 	b _L810
 .L_02190010:
 	.word 0x00000000

@@ -19,8 +19,8 @@ extern "C" void SetBattleJoinDecision_0207d7f4(void* battleJoinTable, unsigned s
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void HandleBattleMemberJoin_ov017_021b88d0(void* battleManager, int protagonistObjectIndex, unsigned short battleId);
 
-// USA: func_ov017_021c5a8c
-extern "C" ARM void func_ov017_021c5a8c(int arg0, int arg1) {
+// USA: AcceptBattleRequest_ov017_021c5a8c
+extern "C" ARM void AcceptBattleRequest_ov017_021c5a8c(int protagonistObjectIndex, int battleId) {
 #if defined(jpn)
  enum {Enum_ov017_021c5a8c_1816=0x508};
 #else
@@ -28,21 +28,21 @@ extern "C" ARM void func_ov017_021c5a8c(int arg0, int arg1) {
 #endif
     func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508()) {
-        SendBattleMemberJoin_ov017_021ca2a0(arg0, (unsigned short)arg1);
+        SendBattleMemberJoin_ov017_021ca2a0(protagonistObjectIndex, (unsigned short)battleId);
 
-        void* var0 = GetBattleJoinTable_0207d78c();
-        struct BattleJoinRecord_0207d7f4* var1 = FindBattleJoinRecord_0207d9bc((struct BattleJoinRecord_0207d7f4*)var0, arg1);
-        if (var1 != NULL) {
-            char* var2 = (char*)var1;
-            SetBattleJoinDecision_0207d7f4(var0, arg1, arg0, 1, var2[4], *(unsigned short*)(var2 + 2), *(unsigned char*)(var2 + 5));
+        void* battleJoinTable = GetBattleJoinTable_0207d78c();
+        struct BattleJoinRecord_0207d7f4* joinRecord = FindBattleJoinRecord_0207d9bc((struct BattleJoinRecord_0207d7f4*)battleJoinTable, battleId);
+        if (joinRecord != NULL) {
+            char* joinRecordBytes = (char*)joinRecord;
+            SetBattleJoinDecision_0207d7f4(battleJoinTable, battleId, protagonistObjectIndex, 1, joinRecordBytes[4], *(unsigned short*)(joinRecordBytes + 2), *(unsigned char*)(joinRecordBytes + 5));
         }
 
-        void* var3 = (char*)GetGameResources() + 0x3000;
-        void* var4 = *(void**)((char*)var3 + Enum_ov017_021c5a8c_1816);
-        void* var5 = func_ov017_021b8478(var4);
-        unsigned short var6 = *(unsigned short*)((char*)var5 + 8);
-        if (var6 == arg1) {
-            HandleBattleMemberJoin_ov017_021b88d0(var4, arg0, arg1);
+        void* resourcesBase = (char*)GetGameResources() + 0x3000;
+        void* battleManager = *(void**)((char*)resourcesBase + Enum_ov017_021c5a8c_1816);
+        void* battleSetup = func_ov017_021b8478(battleManager);
+        unsigned short fieldMonsterId = *(unsigned short*)((char*)battleSetup + 8);
+        if (fieldMonsterId == battleId) {
+            HandleBattleMemberJoin_ov017_021b88d0(battleManager, protagonistObjectIndex, battleId);
         }
     }
 }

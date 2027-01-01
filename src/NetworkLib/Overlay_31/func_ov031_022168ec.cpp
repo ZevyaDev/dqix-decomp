@@ -17,8 +17,8 @@ struct Struct_ov031_0224e5e8_2 { char unknown_0_[8]; char* pWork_8_; };
 extern Struct_ov031_0224e5e8_2 gAccountRequest_ov031_0224e5e8;
 extern int data_ov031_0224e5f0;
 
-// USA: func_ov031_022168ec
-extern "C" ARM void func_ov031_022168ec(void) {
+// USA: StartAccountRequestWorker_ov031_022168ec
+extern "C" ARM void StartAccountRequestWorker_ov031_022168ec(void) {
 	ZeroInitializeMutex((Mutex*)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x13d8));
 
 	*(int*)(gAccountRequest_ov031_0224e5e8.pWork_8_ + 0x13f0) = 0;

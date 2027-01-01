@@ -15,11 +15,11 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 #define LIST_TAIL 0x6fc
 #endif
 
-// USA: func_ov017_021b2c24
-extern "C" ARM void func_ov017_021b2c24(char* arg0) {
-	ResetShopTask_ov017_021b2c4c(*(void**)(arg0 + NODE_OFFSET));
-	char* var0 = arg0 + 0x3000;
-	void* var1 = *(void**)(var0 + LIST_TAIL);
-	void* var2 = *(void**)(var0 + NODE_TAIL);
-	AppendToQueue_020469b4((struct Queue_0201bdac_2*)var1, (struct QueueNode_0201bdac*)var2);
+// USA: QueueShopTask_ov017_021b2c24
+extern "C" ARM void QueueShopTask_ov017_021b2c24(char* gameResources) {
+	ResetShopTask_ov017_021b2c4c(*(void**)(gameResources + NODE_OFFSET));
+	char* resourcesBase = gameResources + 0x3000;
+	void* queue = *(void**)(resourcesBase + LIST_TAIL);
+	void* shopTask = *(void**)(resourcesBase + NODE_TAIL);
+	AppendToQueue_020469b4((struct Queue_0201bdac_2*)queue, (struct QueueNode_0201bdac*)shopTask);
 }

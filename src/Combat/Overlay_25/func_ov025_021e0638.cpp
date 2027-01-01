@@ -117,7 +117,7 @@ extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" int GetCombatantPathCellCount_02049444(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
-extern "C" void func_ov025_021e2114(unsigned char*, void*, int);
+extern "C" void SetPathfinderBlockedCells_ov025_021e2114(unsigned char*, void*, int);
 extern "C" void SetCombatantPath_02049410(Struct_02049410*, void*, int);
 extern "C" void StartCombatantSidestep_02049a74(Struct_02048f64*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
@@ -248,7 +248,7 @@ found:
                     blockedCells[blockedCellCount++] = occupiedCell;
                 }
             }
-            func_ov025_021e2114((unsigned char*)&pathfinder, blockedCells, blockedCellCount);
+            SetPathfinderBlockedCells_ov025_021e2114((unsigned char*)&pathfinder, blockedCells, blockedCellCount);
             __clear(foundPath, 0x10);
             unsigned char foundPathCellCount = FindCellPath_ov025_021e2148(&pathfinder, currentCell, destinationCell, foundPath, 0x10);
             if (foundPathCellCount < 2) {

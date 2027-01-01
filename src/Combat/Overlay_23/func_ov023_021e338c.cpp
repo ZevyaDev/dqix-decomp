@@ -17,8 +17,8 @@ struct Struct_ov023_021e3030 {
     unsigned char isCloseStarted_636_;
 };
 
-// USA: func_ov023_021e338c
-extern "C" ARM void func_ov023_021e338c(char* arg0) {
-    Struct_ov023_021e3030* var0 = (Struct_ov023_021e3030*)arg0;
-    var0->flags_634_ |= 0x1000;
+// USA: RequestEquipMenuClose_ov023_021e338c
+extern "C" ARM void RequestEquipMenuClose_ov023_021e338c(char* equipMenuBytes) {
+    Struct_ov023_021e3030* equipMenu = (Struct_ov023_021e3030*)equipMenuBytes;
+    equipMenu->flags_634_ |= 0x1000;
 }

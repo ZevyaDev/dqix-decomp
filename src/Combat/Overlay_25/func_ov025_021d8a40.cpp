@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov025_021d8ab8(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+extern "C" void DisplayActionEntryResults_ov025_021d8ab8(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex);
 
 struct Struct_ov025_021d8a40 {
     char unknown_0_[8];
@@ -15,7 +15,7 @@ extern "C" ARM void DisplayActionTargetResults_ov025_021d8a40(void* battleScene,
     entryCounts[1] = action->actorCount_8_;
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < entryCounts[i]; j++) {
-            func_ov025_021d8ab8(battleScene, action, 1, 6, i);
+            DisplayActionEntryResults_ov025_021d8ab8(battleScene, action, 1, 6, i);
         }
     }
 }

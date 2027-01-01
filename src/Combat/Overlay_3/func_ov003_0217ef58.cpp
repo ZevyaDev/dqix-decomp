@@ -48,12 +48,12 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int sta
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_ov003_0217f194(Struct_ov003_0217ef58_2* arg0);
+extern "C" void SetInnReceptionTaskHostDisconnected_ov003_0217f194(Struct_ov003_0217ef58_2* task);
 extern "C" void FreeInnReceptionTask_ov003_0217f118(Struct_ov003_0217ef58_2* task);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
-extern "C" void func_ov003_0217f1b8(unsigned char* arg0);
+extern "C" void EndInnReceptionTaskAndRestoreControl_ov003_0217f1b8(unsigned char* task);
 extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: UpdateInnReceptionTask_ov003_0217ef58
@@ -92,7 +92,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
         }
         IsLocalWirelessHostDisconnected_ov017_021959b4();
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0 && task->pReception_c_->state_4_ != 5) {
-            func_ov003_0217f194(task);
+            SetInnReceptionTaskHostDisconnected_ov003_0217f194(task);
             task->state_10_ = 3;
         }
     } else if (task->state_10_ == 2) {
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
         task->state_10_ = -1;
     } else if (task->state_10_ == 3) {
         if (func_ov003_0216af14(task->pReception_c_) == 0) {
-            func_ov003_0217f1b8((unsigned char*)task);
+            EndInnReceptionTaskAndRestoreControl_ov003_0217f1b8((unsigned char*)task);
         }
     }
 }

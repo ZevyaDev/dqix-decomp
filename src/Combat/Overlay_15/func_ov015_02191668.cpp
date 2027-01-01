@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov015_02191f04 func_ov015_02192a48
 #else
 #define R(j,u) (u)
 #endif
@@ -25,9 +24,9 @@ struct Struct_ov000_02179cdc_2 { char unknown_0_[0xb]; unsigned char unknown_b_;
 extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190d7c*);
 extern "C" void UpdateViewerModelControl_ov015_02191874(Struct_ov015_02190d7c*);
 extern "C" int GetTextMenuCursorRow_ov015_02191284(int*);
-extern "C" void func_ov015_02191ea4(Struct_ov015_02190d7c*, int);
-extern "C" void func_ov015_02191f04(Struct_ov015_02190d7c*);
-extern "C" void func_ov015_02192064(Struct_ov015_02190d7c*, int);
+extern "C" void OpenViewerModelOptionPage_ov015_02191ea4(Struct_ov015_02190d7c*, int);
+extern "C" void ToggleViewerInfoOption_ov015_02191f04(Struct_ov015_02190d7c*);
+extern "C" void ApplyViewerModelOption_ov015_02192064(Struct_ov015_02190d7c*, int);
 extern "C" Struct_ov000_02179cdc_2* FindViewerMenuEntry_ov015_02193160(Struct_ov015_02190d7c*, int, int*);
 extern "C" void PushViewerMenuPage_ov015_021931b4(Struct_ov015_02190d7c*, int);
 extern "C" int PopViewerMenuPage_ov015_021931cc(Struct_ov015_02190d7c_2*);
@@ -41,9 +40,9 @@ extern "C" ARM void UpdateViewerOptionMenu_ov015_02191668(Struct_ov015_02190d7c*
         int entryIndex = GetTextMenuCursorRow_ov015_02191284(&scene->textMenu_2c4_);
         scene->pageCursorRows_268_[scene->unknown_1a4_] = entryIndex;
         switch (scene->unknown_1a4_) {
-        case 0x24: func_ov015_02191ea4(scene, entryIndex); break;
-        case 0x26: func_ov015_02191f04(scene); break;
-        case 0x25: func_ov015_02192064(scene, entryIndex); break;
+        case 0x24: OpenViewerModelOptionPage_ov015_02191ea4(scene, entryIndex); break;
+        case 0x26: ToggleViewerInfoOption_ov015_02191f04(scene); break;
+        case 0x25: ApplyViewerModelOption_ov015_02192064(scene, entryIndex); break;
         case 0x27: break;
         default:
             int firstEntryIndex = 0;

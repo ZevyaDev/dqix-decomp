@@ -33,16 +33,16 @@ extern const unsigned char gReturnCodeKey_ov031_0224c6c4[];
 extern "C" int GetHTTPHeaderValue_ov031_022411e4(Struct_ov031_0223ea84*, const void*, void**);
 extern "C" int ParseDecimal_ov031_0223fb8c(const char*, int);
 extern "C" int GetHTTPResponseBody_ov031_022412e8(Struct_ov031_0223ea84*, int*);
-extern "C" int func_ov031_0223fb54(const unsigned char*, const unsigned char*, int);
+extern "C" int CompareBytes_ov031_0223fb54(const unsigned char*, const unsigned char*, int);
 extern "C" int DecodeBase64_ov031_0223e54c(char*, const char*, int);
-extern "C" int func_ov031_0223f6ec(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
+extern "C" int ParseDownloadFileCount_ov031_0223f6ec(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" int ParseDownloadFileList_ov031_0223f76c(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
-extern "C" int func_ov031_0223f740(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
+extern "C" int VerifyDownloadFileContentsSize_ov031_0223f740(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" void LockAuthenticationRequest_ov031_0223fa0c();
 extern "C" void UnlockAuthenticationRequest_ov031_0223fa20();
 extern "C" void func_ov031_02241060(Struct_ov031_0223ea84*);
 extern "C" void ClearAuthenticationBusy_ov031_0223faa8();
-extern "C" void func_ov031_0223fad4(void*);
+extern "C" void WakeQueueWaiter_ov031_0223fad4(void*);
 
 // USA: func_ov031_0223ea84
 extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, Struct_ov031_0223ea84_2* arg2) {
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
                     var14 = var11 - var12;
                     var11++;
                     if (var14 == 8) {
-                        var9 = func_ov031_0223fb54((const unsigned char*)var6 + var12, gReturnCodeKey_ov031_0224c6c4, 8) == 0;
+                        var9 = CompareBytes_ov031_0223fb54((const unsigned char*)var6 + var12, gReturnCodeKey_ov031_0224c6c4, 8) == 0;
                     }
                     var15 = var11;
                     var16 = (const char*)var6 + var11;
@@ -110,13 +110,13 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
             } else {
                 switch (var2) {
                 case 1:
-                    var4 = func_ov031_0223f6ec(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
+                    var4 = ParseDownloadFileCount_ov031_0223f6ec(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
                     break;
                 case 2:
                     var4 = ParseDownloadFileList_ov031_0223f76c(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
                     break;
                 case 3:
-                    var4 = func_ov031_0223f740(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
+                    var4 = VerifyDownloadFileContentsSize_ov031_0223f740(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
                     break;
                 }
             }
@@ -162,6 +162,6 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
         var0(var2, var4, var3);
     }
     if (var1) {
-        func_ov031_0223fad4(var1);
+        WakeQueueWaiter_ov031_0223fad4(var1);
     }
 }

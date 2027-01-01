@@ -8,7 +8,7 @@ extern "C" int SetWirelessNotificationCallback_020d472c(void* callback);
 extern "C" int func_020d4e48(int arg0);
 extern "C" int func_020d3dcc(int arg0, int arg1);
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220d61c(int, int);
+extern "C" void SetAccessPointStartSettingsAndCallback_ov031_0220d61c(int, int);
 extern "C" void func_ov031_0220dc40(void);
 struct Struct_ov031_0220dbc8;
 extern "C" void func_ov031_0220dbc8(struct Struct_ov031_0220dbc8* arg0);
@@ -24,7 +24,7 @@ extern "C" ARM int StartAccessPointWireless_ov031_0220cae0(int startSettings, in
 	int state = *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2260);
 	switch (state) {
 	case 1:
-		func_ov031_0220d61c(startSettings, callback);
+		SetAccessPointStartSettingsAndCallback_ov031_0220d61c(startSettings, callback);
 		break;
 	case 2:
 		SetIRQInterruptState(priorState);

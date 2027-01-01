@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_022089f4
-extern "C" ARM int func_ov031_022089f4(unsigned char* arg0, int arg1, int arg2, unsigned int arg3) {
-	int var0 = 0;
-	if (arg1 > 0) {
+// USA: IsSSLCipherSuiteOffered_ov031_022089f4
+extern "C" ARM int IsSSLCipherSuiteOffered_ov031_022089f4(unsigned char* offeredSuites, int offeredSuiteCount, int suiteCodeSize, unsigned int cipherSuite) {
+	int i = 0;
+	if (offeredSuiteCount > 0) {
 		do {
-			unsigned int var1 = (arg0[0] << 8) + arg0[1];
-			if (arg2 == 3) {
-				var1 = (var1 << 8) + arg0[2];
+			unsigned int offeredSuite = (offeredSuites[0] << 8) + offeredSuites[1];
+			if (suiteCodeSize == 3) {
+				offeredSuite = (offeredSuite << 8) + offeredSuites[2];
 			}
-			if (var1 == arg3) {
+			if (offeredSuite == cipherSuite) {
 				return 1;
 			}
-			var0++;
-			arg0 += arg2;
-		} while (var0 < arg1);
+			i++;
+			offeredSuites += suiteCodeSize;
+		} while (i < offeredSuiteCount);
 	}
 	return 0;
 }

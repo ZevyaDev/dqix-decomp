@@ -30,75 +30,75 @@ struct Struct_ov031_0223f264 {
 	void* pEncodedEntryCount_20_;
 };
 
-// USA: func_ov031_0223f264
-extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
-	unsigned char var0[0xc];
+// USA: StartDownloadFileListRequest_ov031_0223f264
+extern "C" ARM void* StartDownloadFileListRequest_ov031_0223f264(void* fileEntries, int offset, int entryCount) {
+	unsigned char decimalDigits[0xc];
 
-	int var1 = arg2 << 8;
-	if (var1 < 0x80) {
-		var1 = 0x80;
+	int responseBufferSize = entryCount << 8;
+	if (responseBufferSize < 0x80) {
+		responseBufferSize = 0x80;
 	}
-	void* var2 = data_ov031_02290dac(var1, 4);
-	if (!var2) {
+	void* responseBuffer = data_ov031_02290dac(responseBufferSize, 4);
+	if (!responseBuffer) {
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
 
-	int var3 = WriteDecimalDigits_ov031_0223fb98(var0, arg1);
-	void* var4 = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(var3) + 1, 4);
-	if (!var4) {
-		data_ov031_02290dc0(var2);
+	int offsetDigitCount = WriteDecimalDigits_ov031_0223fb98(decimalDigits, offset);
+	void* encodedOffset = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(offsetDigitCount) + 1, 4);
+	if (!encodedOffset) {
+		data_ov031_02290dc0(responseBuffer);
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
-	int var5 = EncodeBase64_ov031_0223e454(var4, var0, var3);
-	((unsigned char*)var4)[var5] = 0;
+	int encodedOffsetLength = EncodeBase64_ov031_0223e454(encodedOffset, decimalDigits, offsetDigitCount);
+	((unsigned char*)encodedOffset)[encodedOffsetLength] = 0;
 
-	int var6 = WriteDecimalDigits_ov031_0223fb98(var0, arg2);
-	void* var7 = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(var6) + 1, 4);
-	if (!var7) {
-		data_ov031_02290dc0(var4);
-		data_ov031_02290dc0(var2);
+	int entryCountDigitCount = WriteDecimalDigits_ov031_0223fb98(decimalDigits, entryCount);
+	void* encodedEntryCount = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(entryCountDigitCount) + 1, 4);
+	if (!encodedEntryCount) {
+		data_ov031_02290dc0(encodedOffset);
+		data_ov031_02290dc0(responseBuffer);
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
-	int var8 = EncodeBase64_ov031_0223e454(var7, var0, var6);
-	((unsigned char*)var7)[var8] = 0;
+	int encodedEntryCountLength = EncodeBase64_ov031_0223e454(encodedEntryCount, decimalDigits, entryCountDigitCount);
+	((unsigned char*)encodedEntryCount)[encodedEntryCountLength] = 0;
 
-	struct Struct_ov031_0223f264* var9;
-	void* var10;
-	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var9, &var10, &gListActionValue_ov031_02249424, var2, var1, 0)) {
-		data_ov031_02290dc0(var7);
-		data_ov031_02290dc0(var4);
-		data_ov031_02290dc0(var2);
+	struct Struct_ov031_0223f264* context;
+	void* request;
+	if (!CreateDownloadRequest_ov031_0223ede0((void**)&context, &request, &gListActionValue_ov031_02249424, responseBuffer, responseBufferSize, 0)) {
+		data_ov031_02290dc0(encodedEntryCount);
+		data_ov031_02290dc0(encodedOffset);
+		data_ov031_02290dc0(responseBuffer);
 		return 0;
 	}
 
-	if (!AddHTTPFormField_ov031_02240074(var10, &gOffsetKey_ov031_0224c748, (int)var4)) {
+	if (!AddHTTPFormField_ov031_02240074(request, &gOffsetKey_ov031_0224c748, (int)encodedOffset)) {
 		goto fail;
 	}
-	if (!AddHTTPFormField_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {
+	if (!AddHTTPFormField_ov031_02240074(request, &gEntryCountKey_ov031_0224c750, (int)encodedEntryCount)) {
 		goto fail;
 	}
-	var9->requestKind_4_ = 2;
-	var9->pEntries_10_ = arg0;
-	var9->pEncodedOffset_1c_ = var4;
-	var9->pEncodedEntryCount_20_ = var7;
-	var9->entryCount_14_ = arg2;
-	var9->pResponseBuffer_18_ = var2;
-	if (StartDownloadRequest_ov031_0223f188(var9, var10)) {
+	context->requestKind_4_ = 2;
+	context->pEntries_10_ = fileEntries;
+	context->pEncodedOffset_1c_ = encodedOffset;
+	context->pEncodedEntryCount_20_ = encodedEntryCount;
+	context->entryCount_14_ = entryCount;
+	context->pResponseBuffer_18_ = responseBuffer;
+	if (StartDownloadRequest_ov031_0223f188(context, request)) {
 		return (void*)1;
 	}
-	data_ov031_02290dc0(var7);
-	data_ov031_02290dc0(var4);
-	data_ov031_02290dc0(var2);
+	data_ov031_02290dc0(encodedEntryCount);
+	data_ov031_02290dc0(encodedOffset);
+	data_ov031_02290dc0(responseBuffer);
 	return 0;
 
 fail:
-	data_ov031_02290dc0(var7);
-	data_ov031_02290dc0(var4);
-	data_ov031_02290dc0(var2);
-	DiscardDownloadRequest_ov031_0223edb4(var9, (struct Struct_ov031_0223edb4*)var10);
+	data_ov031_02290dc0(encodedEntryCount);
+	data_ov031_02290dc0(encodedOffset);
+	data_ov031_02290dc0(responseBuffer);
+	DiscardDownloadRequest_ov031_0223edb4(context, (struct Struct_ov031_0223edb4*)request);
 	data_ov031_02290dbc = 1;
 	return 0;
 }

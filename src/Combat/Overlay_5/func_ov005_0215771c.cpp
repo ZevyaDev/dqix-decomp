@@ -60,54 +60,54 @@ extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equi
 extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
 extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_02153954* equipMenuUI, int pageStep);
 
-// USA: func_ov005_0215771c
-extern "C" ARM void func_ov005_0215771c(Struct_ov005_02153954* arg0) {
-    signed char var0;
-    int var1 = arg0->selectionIndex_3dbb_ - 8;
-    int var2;
-    if (var1 < 4 && g_keyManager.TestKeysPressed(0x40)) {
-        SetEquipMenuMode_ov005_0215792c(arg0, 3);
-        arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_));
+// USA: UpdateEquipMenuBagItemSelection_ov005_0215771c
+extern "C" ARM void UpdateEquipMenuBagItemSelection_ov005_0215771c(Struct_ov005_02153954* equipMenuUI) {
+    signed char previousSelectionIndex;
+    int bagCellIndex = equipMenuUI->selectionIndex_3dbb_ - 8;
+    int newSelectionIndex;
+    if (bagCellIndex < 4 && g_keyManager.TestKeysPressed(0x40)) {
+        SetEquipMenuMode_ov005_0215792c(equipMenuUI, 3);
+        equipMenuUI->selectionIndex_3dbb_ = equipMenuUI->unknown_3dbc_;
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_));
         return;
     }
-    int var3 = var1 % 4;
-    int var4 = 0;
-    if (var3 == 0) {
+    int column = bagCellIndex % 4;
+    int isPageChanged = 0;
+    if (column == 0) {
         if (g_keyManager.TestKeysPressed(0x20)) {
-            var4 = ChangeEquipMenuPage_ov005_021585fc(arg0, -1);
-            arg0->flags_3dcc_ |= 0x20000;
+            isPageChanged = ChangeEquipMenuPage_ov005_021585fc(equipMenuUI, -1);
+            equipMenuUI->flags_3dcc_ |= 0x20000;
         }
-    } else if (var3 == 3 && g_keyManager.TestKeysPressed(0x10)) {
-        var4 = ChangeEquipMenuPage_ov005_021585fc(arg0, 1);
-        arg0->flags_3dcc_ |= 0x40000;
+    } else if (column == 3 && g_keyManager.TestKeysPressed(0x10)) {
+        isPageChanged = ChangeEquipMenuPage_ov005_021585fc(equipMenuUI, 1);
+        equipMenuUI->flags_3dcc_ |= 0x40000;
     }
-    if (var4 != 0)
-        FillEquipMenuItemGrid_ov005_021555c0(arg0);
+    if (isPageChanged != 0)
+        FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
     else {
-        arg0->flags_3dcc_ &= ~0x20000;
-        arg0->flags_3dcc_ &= ~0x40000;
+        equipMenuUI->flags_3dcc_ &= ~0x20000;
+        equipMenuUI->flags_3dcc_ &= ~0x40000;
     }
-    var2 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_) + 8;
-    var0 = arg0->selectionIndex_3dbb_;
-    if (var2 != var0) {
-        arg0->selectionIndex_3dbb_ = var2;
+    newSelectionIndex = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_) + 8;
+    previousSelectionIndex = equipMenuUI->selectionIndex_3dbb_;
+    if (newSelectionIndex != previousSelectionIndex) {
+        equipMenuUI->selectionIndex_3dbb_ = newSelectionIndex;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->selectionIndex_3dbb_);
         return;
     }
-    if (var2 != var0)
+    if (newSelectionIndex != previousSelectionIndex)
         return;
     GameState::GetInstance();
-    Struct_ov005_02153ba4_2* var5 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var5->memberIndex_4fc_))
+    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    if (!CanChangeMemberEquipment_ov005_02157ae8(equipMenuUI, equipMenu->memberIndex_4fc_))
         return;
-    if (!IsEquipMenuConfirmPressed_ov005_02157190(arg0))
+    if (!IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI))
         return;
-    if (arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].itemId_0_ < 0)
+    if (equipMenuUI->itemSlots_2d90_[equipMenuUI->selectionIndex_3dbb_].itemId_0_ < 0)
         return;
-    SetEquipMenuMode_ov005_0215792c(arg0, 5);
+    SetEquipMenuMode_ov005_0215792c(equipMenuUI, 5);
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-    var5->flags_634_ &= ~1;
-    var5->flags_634_ &= ~0x80;
+    equipMenu->flags_634_ &= ~1;
+    equipMenu->flags_634_ &= ~0x80;
 }

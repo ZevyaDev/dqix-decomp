@@ -97,7 +97,7 @@ extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied);
 extern "C" void RequestGuestZoneReload_ov017_0219bf04(int isQuestersRestLevelApplied, int isNoticeImmediate);
 extern "C" void EndFieldObjectReloadTask_ov017_021c178c(unsigned char* task);
-extern "C" void func_ov017_021b8bb0(unsigned short arg0);
+extern "C" void QueueScriptedBattle_ov017_021b8bb0(unsigned short scriptedBattleId);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" int GetCurrentOverlay_020a1eb0();
@@ -470,7 +470,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         return 0;
     } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (currentZoneId = *zone, currentZoneId == firstPartyMember->obj3D_.GetField06()) &&
                eventTask->hostSyncType_13c_ == 0 && (short)eventTask->eventOrBattleId_146_ >= 0) {
-        func_ov017_021b8bb0((short)eventTask->eventOrBattleId_146_);
+        QueueScriptedBattle_ov017_021b8bb0((short)eventTask->eventOrBattleId_146_);
     } else if (eventTask->isZoneEntryEvent_9c_ && eventTask->zoneEntryEventZoneId_a2_ != *zone) {
         InitZoneEntry_02070378((char*)zoneEntry);
         zoneEntry[2] = 1;

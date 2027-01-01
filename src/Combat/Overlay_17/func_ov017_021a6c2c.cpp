@@ -59,7 +59,7 @@ extern "C" void* func_0202ae18();
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" Struct_ov017_021a6c2c_4* GetZone3D_02012fe4();
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
-extern "C" void func_ov017_021d1cb8();
+extern "C" void SendStarflightBoarding_ov017_021d1cb8();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void AddEffectResource_02057e6c(void*, int, SafeAllocator*, void*, unsigned int, TextureVRAMArea_0203d028*);
@@ -107,7 +107,7 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
         if (zone->currentZoneID_0_ != 0x4e27) {
             if (zone->currentZoneID_0_ == 0x4e42) zone->starflightStop_27b4_ = 4;
         } else zone->starflightStop_27b4_ = 2;
-        func_ov017_021d1cb8();
+        SendStarflightBoarding_ov017_021d1cb8();
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         task->step_8_++;
     } else if (task->step_8_ == 1) {

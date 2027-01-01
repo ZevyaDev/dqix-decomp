@@ -18,7 +18,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" ARM int func_ov004_02167820(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" ARM int InitMenuQuestDisplay_ov004_02167820(void* questDisplayObject, void* menu, int id, int heapId);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -64,7 +64,7 @@ extern "C" ARM int AddCurrentMenuQuestDisplay_ov011_02187e20(struct Struct_ov011
     struct Struct_ov011_02187e20_2 objectTemplate;
     memcpy(object, &objectTemplate, sizeof(Struct_ov011_02187e20_2));
 
-    if (func_ov004_02167820(object, menu, id, heapId) == 0) return 0;
+    if (InitMenuQuestDisplay_ov004_02167820(object, menu, id, heapId) == 0) return 0;
 
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);

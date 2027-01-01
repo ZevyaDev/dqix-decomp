@@ -7,7 +7,7 @@ struct Struct_ov027_021e33e0_19 {
 
 extern Struct_ov027_021e33e0_19 gMultibootWireless_ov027_021e33e0;
 
-// USA: func_ov027_021dd0ac
-extern "C" ARM int func_ov027_021dd0ac(void) {
+// USA: IsMultibootWirelessRunning_ov027_021dd0ac
+extern "C" ARM int IsMultibootWirelessRunning_ov027_021dd0ac(void) {
 	return gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50d] == 1;
 }

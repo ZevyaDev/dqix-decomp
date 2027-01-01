@@ -24,9 +24,9 @@ struct Struct_ov015_02193df0
 };
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" Struct_ov015_0218bcb0_2* func_ov015_021931f8(char* arg0);
-extern "C" Struct_ov015_0218bcb0_2* func_ov015_0219322c(char* arg0);
-extern "C" Struct_ov015_0218bcb0_2* func_ov015_02193260(char* arg0);
+extern "C" Struct_ov015_0218bcb0_2* FindFreeViewerPCTextureArenaSlot_ov015_021931f8(char* scene);
+extern "C" Struct_ov015_0218bcb0_2* FindFreeViewerDollTextureArenaSlot_ov015_0219322c(char* scene);
+extern "C" Struct_ov015_0218bcb0_2* FindFreeViewerSingleTextureArenaSlot_ov015_02193260(char* scene);
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -77,9 +77,9 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pItemIds_20_[5] = 0x36b7;
         viewerModel->pItemIds_20_[6] = 0x42e0;
         if (viewerModel->modelType_1c_ == 0)
-            viewerModel->pTextureArenaSlot_4_ = func_ov015_021931f8(viewerModel->pScene_0_);
+            viewerModel->pTextureArenaSlot_4_ = FindFreeViewerPCTextureArenaSlot_ov015_021931f8(viewerModel->pScene_0_);
         else
-            viewerModel->pTextureArenaSlot_4_ = func_ov015_0219322c(viewerModel->pScene_0_);
+            viewerModel->pTextureArenaSlot_4_ = FindFreeViewerDollTextureArenaSlot_ov015_0219322c(viewerModel->pScene_0_);
         if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
             FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
@@ -109,7 +109,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
             return 0;
         viewerModel->pModelAllocators_8_->CreateTypeA(modelBuffer, modelAllocatorSizes.allocatorSizes_0_[viewerModel->modelType_1c_]);
         viewerModel->pModelAllocators_8_->Reset();
-        viewerModel->pTextureArenaSlot_4_ = func_ov015_02193260(viewerModel->pScene_0_);
+        viewerModel->pTextureArenaSlot_4_ = FindFreeViewerSingleTextureArenaSlot_ov015_02193260(viewerModel->pScene_0_);
         if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
             FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);

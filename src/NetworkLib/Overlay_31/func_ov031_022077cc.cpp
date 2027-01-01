@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02206ebc(int arg0);
+extern "C" int ResolveHostNameWithoutDNSServers_ov031_02206ebc(int hostName);
 
 // USA: ParseIPAddress_ov031_022077cc
 extern "C" ARM int ParseIPAddress_ov031_022077cc(int hostName, unsigned int* outIPAddress) {
-	int ipAddress = func_ov031_02206ebc(hostName);
+	int ipAddress = ResolveHostNameWithoutDNSServers_ov031_02206ebc(hostName);
 	if (ipAddress == 0) {
 		return 0;
 	}

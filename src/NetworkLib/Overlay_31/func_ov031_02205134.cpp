@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov031_0220510c(int arg0);
+extern "C" void* PopFreeSocketCommand_ov031_0220510c(int flags);
 
 struct Struct_ov031_02205134 {
 	void* pHandler_0_;
@@ -12,7 +12,7 @@ struct Struct_ov031_02205134 {
 
 // USA: CreateSocketCommand_ov031_02205134
 extern "C" ARM void* CreateSocketCommand_ov031_02205134(void* handler, void* socket, int flags) {
-	Struct_ov031_02205134* command = (Struct_ov031_02205134*)func_ov031_0220510c(flags);
+	Struct_ov031_02205134* command = (Struct_ov031_02205134*)PopFreeSocketCommand_ov031_0220510c(flags);
 	if (command == NULL) return command;
 	command->pHandler_0_ = handler;
 	command->pSocket_4_ = socket;

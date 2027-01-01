@@ -19,7 +19,7 @@ StartTwoScreenMovieAudio_ov016_0218cf58 kind:function(arm,size=0xdc) addr:0x0218
 HandleTwoScreenMovieVBlankInterrupt_ov016_0218d034 kind:function(arm,size=0xa0) addr:0x0218d034
 func_ov016_0218d0d4 kind:function(arm,size=0x1c0) addr:0x0218d0d4
 CountTwoScreenMovieFrameTick_ov016_0218d294 kind:function(arm,size=0x28) addr:0x0218d294
-func_ov016_0218d2bc kind:function(arm,size=0x38) addr:0x0218d2bc
+ComputeCurrentKeys_ov016_0218d2bc kind:function(arm,size=0x38) addr:0x0218d2bc
 PlayTwoScreenMovie_ov016_0218d2f4 kind:function(arm,size=0xb6c) addr:0x0218d2f4
 RunAddMovieEntryCommand_ov016_0218de60 kind:function(arm,size=0x1ac) addr:0x0218de60
 InitMovieList_ov016_0218e00c kind:function(arm,size=0x14) addr:0x0218e00c
@@ -55,12 +55,12 @@ ReleaseMovieDecoderResources_ov016_0218edac kind:function(arm,size=0x168) addr:0
 GetMovieSampleRate_ov016_0218ef14 kind:function(arm,size=0x8) addr:0x0218ef14
 GetMovieFrameRate_ov016_0218ef1c kind:function(arm,size=0x8) addr:0x0218ef1c
 GetMovieFrameCount_ov016_0218ef24 kind:function(arm,size=0x8) addr:0x0218ef24
-func_ov016_0218ef2c kind:function(arm,size=0x24) addr:0x0218ef2c
-func_ov016_0218ef50 kind:function(arm,size=0x138) addr:0x0218ef50
+GetMovieAudioBlockSampleCount_ov016_0218ef2c kind:function(arm,size=0x24) addr:0x0218ef2c
+LoadNextMovieFrame_ov016_0218ef50 kind:function(arm,size=0x138) addr:0x0218ef50
 func_ov016_0218f088 kind:function(arm,size=0xe4) addr:0x0218f088
 func_ov016_0218f16c kind:function(arm,size=0x184) addr:0x0218f16c
-func_ov016_0218f2f0 kind:function(arm,size=0x40) addr:0x0218f2f0
-func_ov016_0218f330 kind:function(arm,size=0x10) addr:0x0218f330
+SkipMovieFrame_ov016_0218f2f0 kind:function(arm,size=0x40) addr:0x0218f2f0
+GetMovieFrameAudioBlockCount_ov016_0218f330 kind:function(arm,size=0x10) addr:0x0218f330
 DecodeMovieAudioChannelBlock_ov016_0218f340 kind:function(arm,size=0x1b0) addr:0x0218f340
 AllocateMovieFileReaderMemory_ov016_0218f4f0 kind:function(arm,size=0xc) addr:0x0218f4f0
 FreeMovieFileReaderMemory_ov016_0218f4fc kind:function(arm,size=0xc) addr:0x0218f4fc
@@ -80,9 +80,9 @@ GetMovieFrameDecodeFunction_ov016_0218fcd4 kind:function(arm,size=0x7c) addr:0x0
 func_ov016_0218fd50 kind:function(arm,size=0x70) addr:0x0218fd50
 GetMovieColorClampTable_ov016_0218fdc0 kind:function(arm,size=0x70) addr:0x0218fdc0
 GetMovieByteClampTable_ov016_0218fe30 kind:function(arm,size=0x70) addr:0x0218fe30
-func_ov016_0218fea0 kind:function(arm,size=0x14) addr:0x0218fea0
-func_ov016_0218feb4 kind:function(arm,size=0x158) addr:0x0218feb4
-func_ov016_0219000c kind:function(arm,size=0x9c0) addr:0x0219000c
+LoadMovieAudioStartState_ov016_0218fea0 kind:function(arm,size=0x14) addr:0x0218fea0
+DecodeMovieNibbleAudioBlock_ov016_0218feb4 kind:function(arm,size=0x158) addr:0x0218feb4
+DecodeMovieFileTableAudioBlock_ov016_0219000c kind:function(arm,size=0x9c0) addr:0x0219000c
 .L_02190010 kind:data(word[3]) addr:0x02190010
 .L_0219001c kind:label(arm) addr:0x0219001c
 .L_02190044 kind:data(word[2]) addr:0x02190044
@@ -104,7 +104,7 @@ func_ov016_0219000c kind:function(arm,size=0x9c0) addr:0x0219000c
 .L_021908ac kind:label(arm) addr:0x021908ac
 .L_02190924 kind:data(word[2]) addr:0x02190924
 .L_0219092c kind:label(arm) addr:0x0219092c
-func_ov016_021909cc kind:function(arm,size=0x13ac,unknown) addr:0x021909cc
+DecodeMovieBuiltInTableAudioBlock_ov016_021909cc kind:function(arm,size=0x13ac,unknown) addr:0x021909cc
 data_ov016_02191d78 kind:data(any) addr:0x02191d78
 data_ov016_02193e78 kind:data(any) addr:0x02193e78
 gMovieFrameDecodeCode_ov016_02195f78 kind:data(any) addr:0x02195f78

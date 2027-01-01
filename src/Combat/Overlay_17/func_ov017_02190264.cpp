@@ -31,7 +31,7 @@ extern "C" int* func_0202ae18();
 extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0();
 extern "C" Struct_0200f3a4_7* func_02053c6c(unsigned char*);
 extern "C" void InitPartyMemberData_02082828(Struct_0200f3a4_7*);
-extern "C" void func_ov017_021bd3d4(void*, int);
+extern "C" void DeferPartyMemberRemoval_ov017_021bd3d4(void*, int);
 extern "C" Struct_ov017_02190264_3* GetPartyMemberModelLoadTask_ov017_021a4658(GameResources*, int);
 extern "C" void RemoveFromQueue_02046a8c(void*, Struct_ov017_02190264_3*);
 extern "C" void CancelPartyMemberModelLoadTask_ov017_021b33d8(void*);
@@ -69,7 +69,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
                 InitPartyMemberData_02082828(memberData);
                 memberData->objectIndex_568_ = savedObjectIndex;
             }
-            func_ov017_021bd3d4(eventTask, (unsigned char)memberIndex);
+            DeferPartyMemberRemoval_ov017_021bd3d4(eventTask, (unsigned char)memberIndex);
             return;
         }
     }

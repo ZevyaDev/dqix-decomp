@@ -12,7 +12,7 @@ struct Struct_ov027_021dd118 {
     void* romOffset_0_;
     void* size_4_;
     void* pData_8_;
-    unsigned int unknown_c_;
+    unsigned int state_c_;
 };
 
 struct Struct_ov027_021dd118_2 {
@@ -20,25 +20,25 @@ struct Struct_ov027_021dd118_2 {
     Struct_ov027_021dd118 cachedRanges_30_[4];
 };
 
-// USA: func_ov027_021dd118
-extern "C" ARM void func_ov027_021dd118(Struct_ov027_021dd118_2* arg0, void* arg1, void* arg2, void* arg3, unsigned int arg4) {
-    Struct_ov027_021dd118* var0;
-    int var1;
-    var1 = DisableIRQInterrupts();
-    Struct_ov027_021dd118* var2 = arg0->cachedRanges_30_;
-    var0 = arg0->cachedRanges_30_ + 4;
+// USA: AddMultibootCachedRange_ov027_021dd118
+extern "C" ARM void AddMultibootCachedRange_ov027_021dd118(Struct_ov027_021dd118_2* segmentCache, void* romOffset, void* size, void* rangeData, unsigned int state) {
+    Struct_ov027_021dd118* rangesEnd;
+    int priorState;
+    priorState = DisableIRQInterrupts();
+    Struct_ov027_021dd118* range = segmentCache->cachedRanges_30_;
+    rangesEnd = segmentCache->cachedRanges_30_ + 4;
     for (;;) {
-        if (var2 >= var0) {
+        if (range >= rangesEnd) {
             func_020c9be0();
         }
-        if (var2->unknown_c_ == 0) {
-            var2->romOffset_0_ = arg1;
-            var2->size_4_ = arg2;
-            var2->pData_8_ = arg3;
-            var2->unknown_c_ = arg4;
+        if (range->state_c_ == 0) {
+            range->romOffset_0_ = romOffset;
+            range->size_4_ = size;
+            range->pData_8_ = rangeData;
+            range->state_c_ = state;
             break;
         }
-        var2++;
+        range++;
     }
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(priorState);
 }

@@ -242,11 +242,11 @@ extern "C" ARM void CountTwoScreenMovieFrameTick_ov016_0218d294(void) {
 	if (gIsTwoScreenMovieSuspended_ov016_0219d158 == 0) gTwoScreenMovieFrameTickCount_ov016_0219d15c++;
 }
 
-// USA: func_ov016_0218d2bc
-extern "C" ARM unsigned short func_ov016_0218d2bc(void) {
-	unsigned short var0 = *(volatile unsigned short*)0x4000130;
-	unsigned short var1 = *(volatile unsigned short*)0x27fffa8;
-	return (unsigned short)(((var0 | var1) ^ 0x2fff) & 0x2fff);
+// USA: ComputeCurrentKeys_ov016_0218d2bc
+extern "C" ARM unsigned short ComputeCurrentKeys_ov016_0218d2bc(void) {
+	unsigned short keyInput = *(volatile unsigned short*)0x4000130;
+	unsigned short extraKeyInput = *(volatile unsigned short*)0x27fffa8;
+	return (unsigned short)(((keyInput | extraKeyInput) ^ 0x2fff) & 0x2fff);
 }
 
 // USA: PlayTwoScreenMovie_ov016_0218d2f4
@@ -490,7 +490,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 			}
 
 			{
-				unsigned short keys = func_ov016_0218d2bc();
+				unsigned short keys = ComputeCurrentKeys_ov016_0218d2bc();
 #if defined(jpn)
 				if (data_ov016_0219cfb4 == 0) {
 #else
@@ -506,10 +506,10 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 							func_020d1fd0(1, 0);
 							SendSoundCommands_020d24c4(1);
 						}
-						while (func_ov016_0218d2bc() != 0) {
+						while (ComputeCurrentKeys_ov016_0218d2bc() != 0) {
 							func_020c9778(0, 1);
 						}
-						while ((func_ov016_0218d2bc() & 8) == 0) {
+						while ((ComputeCurrentKeys_ov016_0218d2bc() & 8) == 0) {
 							func_020c9778(0, 1);
 						}
 						if (isAudioStarted == 1) {

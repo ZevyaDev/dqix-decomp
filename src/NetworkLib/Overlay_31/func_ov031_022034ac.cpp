@@ -2,20 +2,20 @@
 #include "NitroSDK/ProcessorContext.h"
 #include "NitroSDK/Interrupts.h"
 
-// USA: func_ov031_022034ac
-extern "C" ARM int func_ov031_022034ac(unsigned int* arg0, void* arg1) {
-	unsigned int var0;
-	int var1;
-	var1 = DisableIRQInterrupts();
-	var0 = *(unsigned int*)((char*)arg1 + 0x44);
-	if (var0 == 0) {
+// USA: GetReceivedPacketBytes_ov031_022034ac
+extern "C" ARM int GetReceivedPacketBytes_ov031_022034ac(unsigned int* outLength, void* connection) {
+	unsigned int receivedLength;
+	int priorState;
+	priorState = DisableIRQInterrupts();
+	receivedLength = *(unsigned int*)((char*)connection + 0x44);
+	if (receivedLength == 0) {
 		do {
-			*(unsigned int*)((char*)arg1 + 4) = 3;
+			*(unsigned int*)((char*)connection + 4) = 3;
 			BlockCurrentContext(NULL);
-			var0 = *(unsigned int*)((char*)arg1 + 0x44);
-		} while (var0 == 0);
+			receivedLength = *(unsigned int*)((char*)connection + 0x44);
+		} while (receivedLength == 0);
 	}
-	SetIRQInterruptState(var1);
-	*arg0 = var0;
-	return *(int*)((char*)arg1 + 0x40);
+	SetIRQInterruptState(priorState);
+	*outLength = receivedLength;
+	return *(int*)((char*)connection + 0x40);
 }

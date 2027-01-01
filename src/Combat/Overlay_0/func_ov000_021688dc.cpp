@@ -219,7 +219,7 @@ extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int IsJoinLockGranted_020e37e8(unsigned char* joinLock);
 extern "C" void ReleaseOwnJoinLock_020e3798(unsigned char* joinLock);
 
-extern "C" void func_ov017_021c8c04(int, int, int);
+extern "C" void SendBattleReturn_ov017_021c8c04(int, int, int);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
 
 struct Struct_ov000_021688dc { unsigned char unknown_0_0_ : 2; unsigned char unknown_0_2_ : 6; };
@@ -580,7 +580,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     }
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-        func_ov017_021c8c04(*(unsigned short*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 8), isFieldMonsterKept, *zone);
+        SendBattleReturn_ov017_021c8c04(*(unsigned short*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 8), isFieldMonsterKept, *zone);
     }
 
     RemovePartyMemberAnimationLoadTasks_ov000_02168284(battleScene);

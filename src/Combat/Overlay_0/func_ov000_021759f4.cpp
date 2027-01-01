@@ -78,7 +78,7 @@ extern "C" int IsProtagonistBattleOwner_020a36a8(struct BattleSetup_020a36a8* ba
 extern "C" struct Struct_ov000_021759f4* func_ov017_021b8468(void* battleManager);
 extern "C" struct Struct_ov000_021643d4_8* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
-extern "C" void func_ov017_021c9cd8(unsigned char arg0);
+extern "C" void SendCoOpDeGraceStart_ov017_021c9cd8(unsigned char isCoOpDeGraceStarted);
 extern unsigned short gVocationCoupDeGraceActionIds_ov000_02183444[];
 
 // USA: TryStartCoOpDeGrace_ov000_021759f4
@@ -132,7 +132,7 @@ extern "C" ARM int TryStartCoOpDeGrace_ov000_021759f4(struct Struct_ov000_021759
         readyMemberCount++;
     }
     if (readyMemberCount == 4 && electroLightMemberCount != 4) {
-        func_ov017_021c9cd8(1);
+        SendCoOpDeGraceStart_ov017_021c9cd8(1);
         return 1;
     }
     return 0;

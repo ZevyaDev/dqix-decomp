@@ -9,7 +9,7 @@ extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern unsigned short gSSLSettings_ov031_022496fc[] __attribute__((aligned(4)));
 extern "C" unsigned int GetSecondsSince1970_ov031_02207c98();
 extern "C" void GenerateNonzeroRandomBytes_ov031_02209cf8(void*,int);
-extern "C" void func_ov031_02207aa4(Struct_ov031_02209ff0_3*,void*,unsigned short);
+extern "C" void RestoreSSLSessionByServerAddress_ov031_02207aa4(Struct_ov031_02209ff0_3*,void*,unsigned short);
 extern "C" void SendTCPData_ov031_022037a8(void*,int,int,int,Struct_ov031_02209ff0*);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*,int,int);
 
@@ -24,7 +24,7 @@ extern "C" ARM void SendSSLClientHello_ov031_02209ff0(Struct_ov031_02209ff0* con
     sslConnection->clientRandom_34_[2]=secondsSince1970>>8; sslConnection->clientRandom_34_[3]=secondsSince1970;
     GenerateNonzeroRandomBytes_ov031_02209cf8(sslConnection->clientRandom_34_+4,28);
     VectorizedInvertedMemcpy(sslConnection->clientRandom_34_,helloRecord->clientRandom_b_,32);
-    func_ov031_02207aa4(sslConnection,connection->remoteIPAddress_1c_,connection->remotePort_18_);
+    RestoreSSLSessionByServerAddress_ov031_02207aa4(sslConnection,connection->remoteIPAddress_1c_,connection->remotePort_18_);
     int suiteIndexOrPayloadLength;
     char* writePosition;
     if(!sslConnection->hasSessionID_30_) { helloRecord->sessionIDLength_2b_=0; writePosition=(char*)helloRecord->sessionID_2c_; }

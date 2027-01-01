@@ -6,8 +6,8 @@ struct Struct_ov016_0218f330 {
     int frameDataBufferIndex_90_;
 };
 
-// USA: func_ov016_0218f330
-extern "C" ARM int func_ov016_0218f330(void* arg0) {
-    Struct_ov016_0218f330* var0 = (Struct_ov016_0218f330*)arg0;
-    return var0->audioBlockCounts_88_[var0->frameDataBufferIndex_90_];
+// USA: GetMovieFrameAudioBlockCount_ov016_0218f330
+extern "C" ARM int GetMovieFrameAudioBlockCount_ov016_0218f330(void* decoder) {
+    Struct_ov016_0218f330* movieDecoder = (Struct_ov016_0218f330*)decoder;
+    return movieDecoder->audioBlockCounts_88_[movieDecoder->frameDataBufferIndex_90_];
 }

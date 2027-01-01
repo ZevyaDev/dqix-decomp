@@ -60,7 +60,7 @@ extern "C" void SetQuestState_0206e164(void *flagManager, int questId, int state
 struct QuestManager_0205faf4_7;
 extern "C" void *FindAcceptedQuest_02096134(QuestManager_0205faf4_7 *questManager, int questId);
 extern "C" void SetScriptFlag_0206eb64(unsigned char *flagManager, int scriptFlagIndex, int isSet);
-extern "C" void func_ov017_021c1a98(void *arg0, int arg1);
+extern "C" void QueueVehicleDepartureTask_ov017_021c1a98(void *gameResources, int isStarflight);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
 extern "C" void SetBoduraGrassVisible_020ae6e8(int isVisible);
@@ -126,7 +126,7 @@ extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 struct Struct_02061c04_15;
 extern "C" void ResetQuestCancelTask_020d9dec(Struct_02061c04_15*, int);
 struct Struct_02061c04_16;
-extern "C" void func_020d9fb4(Struct_02061c04_16*, int);
+extern "C" void SetQuestCancelFilePending_020d9fb4(Struct_02061c04_16*, int);
 extern "C" void * GetParty_02010828(GameState*);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
@@ -219,7 +219,7 @@ extern "C" void DisableInputForDuration_020e1154(void *durationMs);
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void *task, unsigned char triggerConditionValue);
 extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void *task, unsigned char mapType, unsigned char qualityOrLegacyBossID, unsigned short seedOrLegacyBossLevel, unsigned char mapLocation);
 extern "C" void QueueStarflightStopMenuTask_ov017_021a8614(void *gameResources, short isSterling, unsigned short firstStopId, unsigned short secondStopId, unsigned short thirdStopId, unsigned short fourthStopId);
-extern "C" void func_ov017_021ce110(int arg0, unsigned short arg1, unsigned short arg2, unsigned char arg3);
+extern "C" void SendStoryOrFlagChange_ov017_021ce110(int changeType, unsigned short value, unsigned short flagIndex, unsigned char isHostIncluded);
 extern "C" void AddPendingFlagManagerChange_0206e748(void *flagManager, int changeType, int slot, int index, int value);
 struct TriggerArea_02061c04_27;
 struct FlagManager_02061c04_28;
@@ -459,7 +459,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var46 = *(void **)((char *)var45 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var47 = *(void **)((char *)var45 + 0x3000 + REGION_VALUE(0x99c, 0xbbc));
         ResetQuestCancelTask_020d9dec((Struct_02061c04_15*)var47, 0);
-        func_020d9fb4((Struct_02061c04_16*)var47, 0);
+        SetQuestCancelFilePending_020d9fb4((Struct_02061c04_16*)var47, 0);
         *(int *)((char *)var47 + 0x10) = action->unknown_2_;
         if (*((unsigned char *)var47 + 2) == 0)
             AppendToQueue_020469b4((Queue_0201bdac_2 *)var46, (QueueNode_0201bdac *)var47);
@@ -536,7 +536,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0x86: {
         void *var53 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var53))
-            func_ov017_021ce110((unsigned char)action->unknown_4_, 1, action->unknown_2_, 1);
+            SendStoryOrFlagChange_ov017_021ce110((unsigned char)action->unknown_4_, 1, action->unknown_2_, 1);
         switch (action->unknown_4_) {
         case 3:
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 1);
@@ -570,7 +570,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0x87: {
         void *var56 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var56))
-            func_ov017_021ce110((unsigned char)action->unknown_4_, 0, action->unknown_2_, 1);
+            SendStoryOrFlagChange_ov017_021ce110((unsigned char)action->unknown_4_, 0, action->unknown_2_, 1);
         switch (action->unknown_4_) {
         case 3:
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 0);
@@ -840,7 +840,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0xa4: {
         void *var94 = GetGameResources();
-        func_ov017_021c1a98(var94, 0);
+        QueueVehicleDepartureTask_ov017_021c1a98(var94, 0);
         return 1;
     }
     case 0xa5: {
@@ -1353,7 +1353,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     case 0xdd: {
         void *var200 = GetGameResources();
-        func_ov017_021c1a98(var200, 1);
+        QueueVehicleDepartureTask_ov017_021c1a98(var200, 1);
         return 1;
     }
     case 0xde: {

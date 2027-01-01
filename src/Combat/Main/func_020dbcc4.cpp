@@ -16,7 +16,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae24(void);
 struct Struct_0205e7d0;
 extern "C" int GetFreePacketNodeCount_0205e7d0(struct Struct_0205e7d0* packetQueue);
-extern "C" int func_ov017_021d3d40(void* arg0, int arg1, int arg2, unsigned char arg3, int arg4);
+extern "C" int SendAllGuestRecordsChunk_ov017_021d3d40(void* chunkData, int chunkSize, int isLastChunk, unsigned char targetObjectIndex, int chunkOffset);
 
 struct Struct_020dbcc4 {
     unsigned char unknown_0_[1];
@@ -42,10 +42,10 @@ extern "C" ARM void UpdateGuestRecordsSendTask_020dbcc4(struct Struct_020dbcc4* 
         int chunkOffset = task->sentByteCount_c_;
         if (chunkOffset + 0xd > 0x1b30) {
             isLastChunkSent = 1;
-            func_ov017_021d3d40(questersRest + chunkOffset, (0x1b30 - chunkOffset) & 0xff, 1, task->joiningPlayerIndex_8_, chunkOffset);
+            SendAllGuestRecordsChunk_ov017_021d3d40(questersRest + chunkOffset, (0x1b30 - chunkOffset) & 0xff, 1, task->joiningPlayerIndex_8_, chunkOffset);
             break;
         } else {
-            func_ov017_021d3d40(questersRest + chunkOffset, 0xd, 0, task->joiningPlayerIndex_8_, chunkOffset);
+            SendAllGuestRecordsChunk_ov017_021d3d40(questersRest + chunkOffset, 0xd, 0, task->joiningPlayerIndex_8_, chunkOffset);
             task->sentByteCount_c_ = task->sentByteCount_c_ + 0xd;
         }
     }

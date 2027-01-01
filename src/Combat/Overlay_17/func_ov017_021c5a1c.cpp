@@ -4,20 +4,20 @@
 
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 
-// USA: func_ov017_021c5a1c
-extern "C" ARM int func_ov017_021c5a1c(int arg0) {
-	if (arg0 < 0x8000)
+// USA: IsFieldBattleIdValid_ov017_021c5a1c
+extern "C" ARM int IsFieldBattleIdValid_ov017_021c5a1c(int battleId) {
+	if (battleId < 0x8000)
 		goto skip;
-	if (arg0 <= 0x8004)
+	if (battleId <= 0x8004)
 		return 1;
 skip:
-	if (arg0 < 1)
+	if (battleId < 1)
 		return 0;
-	if (arg0 > 0x7fff)
+	if (battleId > 0x7fff)
 		return 0;
 	GameState::GetInstance();
-	void* var0 = GetGameResources();
-	if (var0 == NULL)
+	void* gameResources = GetGameResources();
+	if (gameResources == NULL)
 		return 0;
-	return FindFieldMonsterById_ov017_021a278c(var0, arg0) != NULL;
+	return FindFieldMonsterById_ov017_021a278c(gameResources, battleId) != NULL;
 }

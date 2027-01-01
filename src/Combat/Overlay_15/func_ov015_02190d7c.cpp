@@ -36,70 +36,70 @@ struct Struct_ov015_02190d7c_4 {
     int menuMode_194_;
     int otherMenuMode_198_;
     char unknown_19c_[0x1a4 - 0x198 - 4];
-    int unknown_1a4_;
+    int menuPage_1a4_;
 };
 
-// USA: func_ov015_02190d7c
-extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == 0) {
+// USA: UpdateCharaViewer_ov015_02190d7c
+extern "C" ARM void UpdateCharaViewer_ov015_02190d7c(struct Struct_ov015_02190d7c_4* scene) {
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == 0) {
         return;
     }
-    void* var1 = func_020100bc(var0);
-    if (var1 != 0) {
-        UpdateFollowCamera_020a20d8(var1);
+    void* camera = func_020100bc(gameState);
+    if (camera != 0) {
+        UpdateFollowCamera_020a20d8(camera);
     }
 
-    struct Struct_ov015_02190d7c_3* var2 = arg0->pFirstModelNode_2c_;
-    while (var2 != 0) {
-        UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->pModel_0_);
-        var2 = var2->pNext_4_;
+    struct Struct_ov015_02190d7c_3* modelNode = scene->pFirstModelNode_2c_;
+    while (modelNode != 0) {
+        UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)modelNode->pModel_0_);
+        modelNode = modelNode->pNext_4_;
     }
 
     if (!g_keyManager.TestKeysPressed(4)) {
         return;
     }
 
-    int var3 = arg0->menuMode_194_;
-    arg0->menuMode_194_ = arg0->otherMenuMode_198_;
-    arg0->otherMenuMode_198_ = var3;
+    int previousMenuMode = scene->menuMode_194_;
+    scene->menuMode_194_ = scene->otherMenuMode_198_;
+    scene->otherMenuMode_198_ = previousMenuMode;
 
-    int var4;
-    if (arg0->menuMode_194_ == 2) {
-        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
-        arg0->unknown_1a4_ = 0x23;
+    int previousMenuPage;
+    if (scene->menuMode_194_ == 2) {
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)scene, scene->menuPage_1a4_);
+        scene->menuPage_1a4_ = 0x23;
         goto cleanup;
     }
 
     do {
-        var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
-    } while (var4 >= 0x23);
+        previousMenuPage = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)scene);
+    } while (previousMenuPage >= 0x23);
 
-    signed char var5 = arg0->removedModelType_38_;
-    if (var5 >= 0) {
-        switch (var5) {
+    signed char removedModelType = scene->removedModelType_38_;
+    if (removedModelType >= 0) {
+        switch (removedModelType) {
         case 0:
         case 1:
-            while (var4 >= 0xf) {
-                var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+            while (previousMenuPage >= 0xf) {
+                previousMenuPage = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)scene);
             }
             goto reset;
         case 2:
-            while (var4 >= 0x21) {
-                var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+            while (previousMenuPage >= 0x21) {
+                previousMenuPage = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)scene);
             }
             goto reset;
         default:
         reset:
-            arg0->removedModelType_38_ = -1;
-            if (arg0->menuMode_194_ == 1) {
-                arg0->menuMode_194_ = 0;
+            scene->removedModelType_38_ = -1;
+            if (scene->menuMode_194_ == 1) {
+                scene->menuMode_194_ = 0;
             }
             break;
         }
     }
 
-    arg0->unknown_1a4_ = var4;
+    scene->menuPage_1a4_ = previousMenuPage;
 cleanup:
-    BuildViewerMenu_ov015_02192700(arg0, 0);
+    BuildViewerMenu_ov015_02192700(scene, 0);
 }

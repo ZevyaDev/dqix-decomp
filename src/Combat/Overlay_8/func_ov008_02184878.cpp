@@ -16,7 +16,7 @@ extern "C" void DrawTextWindows_0205d228(struct TextWindowManager_0205d228*);
 struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274*);
 extern "C" void func_ov008_02188730(void* arg0);
-extern "C" void func_ov008_02188934(void* arg0);
+extern "C" void DrawBattleRecordsMenuScrollArrows_ov008_02188934(void* battleRecords);
 struct Struct_ov008_02184878;
 extern "C" void func_ov008_021889f8(struct Struct_ov008_02184878* arg0);
 extern "C" void DrawBattleRecordsMenuCursor_ov008_02188870(void* battleRecords);
@@ -34,7 +34,7 @@ extern "C" ARM void DrawBattleRecords2D_ov008_02184878(char* battleRecords) {
     if (*(int*)(battleRecords + 0xb24) == 1) return;
     if (*(signed char*)(battleRecords + 0xb10) == 3 && *(unsigned char*)(battleRecords + 0xb11) < 1) return;
     func_ov008_02188730(battleRecords);
-    func_ov008_02188934(battleRecords);
+    DrawBattleRecordsMenuScrollArrows_ov008_02188934(battleRecords);
     func_ov008_021889f8((struct Struct_ov008_02184878*)battleRecords);
     DrawBattleRecordsMenuCursor_ov008_02188870(battleRecords);
     if (*(void**)(battleRecords + 0xb08) != 0) {

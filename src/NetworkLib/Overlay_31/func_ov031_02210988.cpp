@@ -2,8 +2,8 @@
 
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
-extern "C" int func_ov031_02210f24(const char* arg0);
-extern "C" int func_ov031_02210f78(int arg0, int arg1, void* arg2);
+extern "C" int IsUsableHostName_ov031_02210f24(const char* hostName);
+extern "C" int ResolveRemoteAddress_ov031_02210f78(int hostName, int port, void* remoteAddress);
 extern "C" ARM void EndDataTransferConnectRequest_ov031_022103f8(void* state);
 extern "C" int CreateSocket_ov031_022071d8(int addressType, int socketKind, int arg2);
 struct Struct_ov031_022078f0;
@@ -35,7 +35,7 @@ extern "C" ARM void ConnectToDataTransferServer_ov031_02210988(void) {
 	int presetHostName = gDataTransferConnection_ov031_0224e588->pPresetHostName_20_;
 	if (presetHostName != 0) {
 		hostName = (void*)presetHostName;
-	} else if (func_ov031_02210f24(gDataTransferConnection_ov031_0224e588->serviceHostName_48_)) {
+	} else if (IsUsableHostName_ov031_02210f24(gDataTransferConnection_ov031_0224e588->serviceHostName_48_)) {
 		hostName = (char*)gDataTransferConnection_ov031_0224e588 + 0x48;
 	}
 
@@ -47,7 +47,7 @@ extern "C" ARM void ConnectToDataTransferServer_ov031_02210988(void) {
 		return;
 	}
 
-	if (!func_ov031_02210f78((int)hostName, port, remoteAddress)) {
+	if (!ResolveRemoteAddress_ov031_02210f78((int)hostName, port, remoteAddress)) {
 		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x23);
 		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;

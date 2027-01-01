@@ -29,28 +29,28 @@ struct Struct_ov008_021842a0_2
     unsigned char firstVisibleIndex_b29_;
 };
 
-// USA: func_ov008_02188934
-extern "C" ARM void func_ov008_02188934(Struct_ov008_021842a0_2* arg0)
+// USA: DrawBattleRecordsMenuScrollArrows_ov008_02188934
+extern "C" ARM void DrawBattleRecordsMenuScrollArrows_ov008_02188934(Struct_ov008_021842a0_2* battleRecords)
 {
-    if (arg0->unknown_730_ == NULL)
+    if (battleRecords->unknown_730_ == NULL)
         return;
-    int var0 = arg0->flags_b18_;
-    if (!(var0 & 0x10))
+    int flags = battleRecords->flags_b18_;
+    if (!(flags & 0x10))
         return;
-    if (!(var0 & 0x80000))
+    if (!(flags & 0x80000))
         return;
-    for (int var1 = 0; var1 < 2; var1++)
+    for (int i = 0; i < 2; i++)
     {
-        unsigned char var2 = arg0->firstVisibleIndex_b29_;
-        if (arg0->entryCount_74c_ == 7 && var2 == 1)
-            var2 = 2;
-        if (data_ov008_0218b30c[var2][var1])
+        unsigned char firstVisibleIndex = battleRecords->firstVisibleIndex_b29_;
+        if (battleRecords->entryCount_74c_ == 7 && firstVisibleIndex == 1)
+            firstVisibleIndex = 2;
+        if (data_ov008_0218b30c[firstVisibleIndex][i])
         {
-            Struct_ov006_021580b8* var3 = &arg0->unknown_734_[data_ov008_0218b300[var1]];
-            var3->positionX_14_ = 0x46000;
-            var3->positionY_18_ = data_ov008_0218b314[var1];
-            ((OBJSpriteSet*)((int)arg0->unknown_730_))->SetMetatilePriority((OBJSpriteSet::Metatile*)(&arg0->unknown_734_[data_ov008_0218b300[var1]]), 1);
-            ((OBJSpriteSet*)(arg0->unknown_730_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_734_[data_ov008_0218b300[var1]]));
+            Struct_ov006_021580b8* arrowMetatile = &battleRecords->unknown_734_[data_ov008_0218b300[i]];
+            arrowMetatile->positionX_14_ = 0x46000;
+            arrowMetatile->positionY_18_ = data_ov008_0218b314[i];
+            ((OBJSpriteSet*)((int)battleRecords->unknown_730_))->SetMetatilePriority((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[data_ov008_0218b300[i]]), 1);
+            ((OBJSpriteSet*)(battleRecords->unknown_730_))->DrawMetatile((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[data_ov008_0218b300[i]]));
         }
     }
 }

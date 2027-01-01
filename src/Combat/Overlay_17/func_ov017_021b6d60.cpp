@@ -35,7 +35,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021cc68c(int arg0);
+extern "C" void SendPartyMemberRemoval_ov017_021cc68c(int memberIndex);
 
 // USA: ConvertPartyMemberToPattyMember_ov017_021b6d60
 extern "C" ARM int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberIndex, void* pattyMember) {
@@ -69,7 +69,7 @@ extern "C" ARM int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberInde
     void* wireless = func_0202ae18();
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
-            func_ov017_021cc68c(memberIndex);
+            SendPartyMemberRemoval_ov017_021cc68c(memberIndex);
         }
     }
     return pattyMember != NULL;

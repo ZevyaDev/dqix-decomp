@@ -8,11 +8,11 @@
 
 extern "C" void func_020c9be0(void);
 
-// USA: func_ov025_021e2114
-extern "C" ARM void func_ov025_021e2114(unsigned char* arg0, void* arg1, int arg2) {
-    if (arg2 > 0xc) {
+// USA: SetPathfinderBlockedCells_ov025_021e2114
+extern "C" ARM void SetPathfinderBlockedCells_ov025_021e2114(unsigned char* pathfinder, void* blockedCells, int blockedCellCount) {
+    if (blockedCellCount > 0xc) {
         func_020c9be0();
     }
-    memcpy(arg0+8, arg1, arg2);
-    arg0[0x14] = (unsigned char)arg2;
+    memcpy(pathfinder+8, blockedCells, blockedCellCount);
+    pathfinder[0x14] = (unsigned char)blockedCellCount;
 }

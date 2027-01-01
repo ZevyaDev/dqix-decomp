@@ -16,7 +16,7 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, in
 extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDuration);
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int QueueBattleEffectLoad_ov025_021eb42c(void* bactResources, short effectId, short effectFileNumber);
-extern "C" int func_ov025_021eb148(void*, short, int, unsigned char);
+extern "C" int QueueBattleEffectLoadWithNameKind_ov025_021eb148(void*, short, int, unsigned char);
 extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
@@ -36,7 +36,7 @@ extern int data_ov025_021efb88;
 #endif
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" short* FindPartyMemberPanel_ov025_021dafd0(char*, int);
-extern "C" void func_ov025_021ded50(void* arg0, void* arg1);
+extern "C" void QueueMessageAction_ov025_021ded50(void* battleScene, void* source);
 
 extern int data_ov025_021ef990;
 extern int data_ov025_021ef9a4;
@@ -177,27 +177,27 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                 if (isPreviousTargetParty == 0) {
                     Struct_ov000_0215ab88* enemy = (Struct_ov000_0215ab88*)GetEnemyByIndex_0200fea4((GameState*)gameState, previousTargetIndex);
                     if (enemy != 0 && enemy->monsterId_2_ == 0xf4) {
-                        func_ov025_021eb148(bactResources, 0x1a, 0xcfe5, 1);
+                        QueueBattleEffectLoadWithNameKind_ov025_021eb148(bactResources, 0x1a, 0xcfe5, 1);
                     }
                     isEnemyInvolved = 1;
                 } else {
                     QueueBattleEffectLoad_ov025_021eb42c(bactResources, 0x22, 1);
                 }
             } else if (redirectKind == 2) {
-                func_ov025_021eb148(bactResources, 0x20, 0x2c6, 3);
+                QueueBattleEffectLoadWithNameKind_ov025_021eb148(bactResources, 0x20, 0x2c6, 3);
             } else if (!(redirectKind != 5 && redirectKind != 4)) {
                 short previousTargetIndex = *(short*)(target + (j - 1) * 2 + 0xe);
                 isPreviousTargetParty = 0;
                 if (previousTargetIndex >= 0) isPreviousTargetParty = previousTargetIndex <= 3;
                 if (isPreviousTargetParty == 0) isEnemyInvolved = 1;
-                func_ov025_021eb148(bactResources, 0x23, 0x4d8, 3);
+                QueueBattleEffectLoadWithNameKind_ov025_021eb148(bactResources, 0x23, 0x4d8, 3);
             }
         }
         {
             void* combatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(target);
             Struct_ov000_0215ab88* combatant = (Struct_ov000_0215ab88*)((GameState*)gameState)->GetCombatantByIndex((int)combatantIndex);
             if (combatant != 0 && (*(unsigned int*)(combatant->pCurrentStats_138_ + 0x18) & 0x20)) {
-                func_ov025_021eb148(bactResources, 0x1f, 0xb2c, 3);
+                QueueBattleEffectLoadWithNameKind_ov025_021eb148(bactResources, 0x1f, 0xb2c, 3);
                 *(short*)(bactResources + 0x21c) = 0x1f;
             }
         }
@@ -212,7 +212,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                         QueueBattleEffectLoad_ov025_021eb42c(bactResources, 0x1b, 0x3c);
                     }
                     if (HasActionResultFlag_ov000_0215fd90(result, 0xc)) {
-                        func_ov025_021eb148(bactResources, 0x19, 0x38e, 2);
+                        QueueBattleEffectLoadWithNameKind_ov025_021eb148(bactResources, 0x19, 0x38e, 2);
                     } else if (HasActionResultFlag_ov000_0215fd90(result, 6) == 0) {
                         StopSoundEffect_0205eabc(&gSoundEffectManager_02108760, 0, 0);
                         if (((unsigned char*)result)[0x1c] != 0 && isEnemyInvolved != 0) {
@@ -327,7 +327,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                         coupDeGraceMessage.unknown_0_ = actorNode->combatantIndex_20_;
                         coupDeGraceMessage.actionId_2_ = 0x39a;
                         coupDeGraceMessage.messageId_4_ = ((Entry*)coupDeGraceData)->unknown_20_0_;
-                        func_ov025_021ded50(battleScene, &coupDeGraceMessage);
+                        QueueMessageAction_ov025_021ded50(battleScene, &coupDeGraceMessage);
                     }
                 }
             }

@@ -10,7 +10,7 @@ struct Struct_ov031_02235cdc {
 };
 extern Struct_ov031_02235cdc* gConnectionSettings_ov031_02290cfc;
 extern "C" int GetBoundedStringLength_ov031_0223dd34(unsigned char*, int);
-extern "C" unsigned int func_ov031_02236760(unsigned int);
+extern "C" unsigned int GetHexDigitValue_ov031_02236760(unsigned int);
 
 // USA: func_ov031_02235cdc
 extern "C" ARM void func_ov031_02235cdc(unsigned char* arg0) {
@@ -27,8 +27,8 @@ extern "C" ARM void func_ov031_02235cdc(unsigned char* arg0) {
         var0 = 0;
         if (var0 < var1) do {
             unsigned char* var3 = arg0 + var0;
-            unsigned int var4 = func_ov031_02236760(arg0[var0]);
-            unsigned int var5 = func_ov031_02236760(var3[1]);
+            unsigned int var4 = GetHexDigitValue_ov031_02236760(arg0[var0]);
+            unsigned int var5 = GetHexDigitValue_ov031_02236760(var3[1]);
             *var2++ = (var4 << 4) + var5;
             var0 += 2;
         } while (var0 < var1);

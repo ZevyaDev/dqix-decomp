@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02205030(int);
+extern "C" int CreateFreeSocketCommands_ov031_02205030(int);
 extern "C" int CreateSocketFromSettings_ov031_02205364(void*);
 extern void* gIPStackConfig_ov031_022496a4;
 extern int gSharedSendSocketSettings_ov031_022496dc;
@@ -13,7 +13,7 @@ extern Struct_ov031_0224e1c0 data_ov031_0224e1c0;
 
 // USA: CreateSocketCommandsAndSharedSendSocket_ov031_02204df8
 extern "C" ARM int CreateSocketCommandsAndSharedSendSocket_ov031_02204df8(void) {
-	int commandMemoryResult = func_ov031_02205030(*(int*)((char*)gIPStackConfig_ov031_022496a4 + 0x20));
+	int commandMemoryResult = CreateFreeSocketCommands_ov031_02205030(*(int*)((char*)gIPStackConfig_ov031_022496a4 + 0x20));
 	if (commandMemoryResult >= 0) {
 		data_ov031_0224e1c0.pSharedSendSocket_c_ = CreateSocketFromSettings_ov031_02205364(&gSharedSendSocketSettings_ov031_022496dc);
 	}

@@ -17,20 +17,20 @@ struct Struct_ov031_0223552c_2 { unsigned short unknown_0_; unsigned short y_2_;
 extern "C" int ReadTouchPosition_ov031_0223d69c(void*);
 extern "C" ARM void MoveScrollBarThumb_ov031_02235744(int);
 
-// USA: func_ov031_0223552c
-extern "C" ARM void func_ov031_0223552c(void) {
-	struct Struct_ov031_0223552c_2 var0;
-	ReadTouchPosition_ov031_0223d69c(&var0);
-	Struct_ov031_0223552c* var1 = gScrollBar_ov031_02290cf4;
-	unsigned int var2 = gScrollBarThumbHeights_ov031_022491f4[var1->thumbSizeIndex_1b_];
-	int var3 = var0.y_2_ - var1->y_12_;
-	var3 -= var2 >> 1;
-	if (var3 < 0) {
-		var3 = 0;
+// USA: MoveScrollBarThumbToTouch_ov031_0223552c
+extern "C" ARM void MoveScrollBarThumbToTouch_ov031_0223552c(void) {
+	struct Struct_ov031_0223552c_2 touchPosition;
+	ReadTouchPosition_ov031_0223d69c(&touchPosition);
+	Struct_ov031_0223552c* scrollBar = gScrollBar_ov031_02290cf4;
+	unsigned int thumbHeight = gScrollBarThumbHeights_ov031_022491f4[scrollBar->thumbSizeIndex_1b_];
+	int thumbOffset = touchPosition.y_2_ - scrollBar->y_12_;
+	thumbOffset -= thumbHeight >> 1;
+	if (thumbOffset < 0) {
+		thumbOffset = 0;
 	} else {
-		int var4 = var1->trackHeight_19_ - var2;
-		if (var3 >= var4) var3 = var4;
+		int maxThumbOffset = scrollBar->trackHeight_19_ - thumbHeight;
+		if (thumbOffset >= maxThumbOffset) thumbOffset = maxThumbOffset;
 	}
-	MoveScrollBarThumb_ov031_02235744(var3);
+	MoveScrollBarThumb_ov031_02235744(thumbOffset);
 	gScrollBar_ov031_02290cf4->event_1d_ = 3;
 }

@@ -99,7 +99,7 @@ extern "C" ARM void* __clear(void* arg0, int arg1);
 extern "C" void RemoveFirstBattleMessage_ov025_021ed1f0(void* messageQueue);
 extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
-extern "C" void func_ov025_021ed2a0(char* arg0);
+extern "C" void RemoveFirstBattleMessageAmount_ov025_021ed2a0(char* messageQueue);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
@@ -241,7 +241,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
             if (queuedResult != 0) amountTotal = queuedResult->amount_c_;
         } else if (messageId == 0x172) {
             amountTotal = messageQueue->amounts_f0_[0];
-            func_ov025_021ed2a0((char*)messageQueue);
+            RemoveFirstBattleMessageAmount_ov025_021ed2a0((char*)messageQueue);
         } else if (messageQueue->pAction_164_->unknown_0_ == 0x3a6) {
             for (int i = 0; i < messageQueue->pAction_164_->targetCount_9_; i++) {
                 Struct_ov000_0215440c_5* target = GetActionTarget_ov000_021600f8(messageQueue->pAction_164_, i);

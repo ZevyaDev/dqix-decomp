@@ -5,14 +5,14 @@
 #endif
 #include <globaldefs.h>
 
-extern "C" int func_ov015_02190c98(void* arg0);
+extern "C" int IsViewerMenuRedrawNeeded_ov015_02190c98(void* scene);
 extern "C" void ClearScreenBitmap_02029060();
 extern "C" void SetScreenTextColorIndex_02028d58(int textColorIndex);
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void FillScreenBitmapRect_0202920c(int colorIndex, int x, int y, int width, int height);
 extern "C" void FlushScreenBitmap_02029088();
 extern "C" void func_020bbcb4();
-extern "C" void func_ov015_02190acc(void* arg0);
+extern "C" void DrawViewerOperationHelp_ov015_02190acc(void* scene);
 
 struct Struct_ov015_02190428 {
     char unknown_0_[0x328];
@@ -31,7 +31,7 @@ struct Struct_ov015_02190428 {
 
 // USA: RedrawViewerMenu_ov015_02190428
 extern "C" ARM void RedrawViewerMenu_ov015_02190428(struct Struct_ov015_02190428* scene) {
-    if (!func_ov015_02190c98(scene)) return;
+    if (!IsViewerMenuRedrawNeeded_ov015_02190c98(scene)) return;
     ClearScreenBitmap_02029060();
     if (scene->menuState_330_ != 2) scene->isRedrawNeeded_350_ = 0;
     SetScreenTextColorIndex_02028d58(scene->textColor_354_);
@@ -42,7 +42,7 @@ extern "C" ARM void RedrawViewerMenu_ov015_02190428(struct Struct_ov015_02190428
     FillScreenBitmapRect_0202920c(1, 0x82, 0x18, 4, 0x9c);
     int scrollBarY = (int)(24.0f + scene->scrollBarStep_34c_ * (float)(int)scene->firstVisibleIndex_328_);
     FillScreenBitmapRect_0202920c(0xf, 0x82, scrollBarY, 4, scene->scrollBarHeight_348_);
-    func_ov015_02190acc(scene);
+    DrawViewerOperationHelp_ov015_02190acc(scene);
     FlushScreenBitmap_02029088();
     func_020bbcb4();
 }

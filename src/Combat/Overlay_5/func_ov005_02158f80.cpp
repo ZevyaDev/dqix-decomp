@@ -24,7 +24,7 @@ struct TextWindowManager_0205d6a0;
 
 extern "C" char gSoundEffectManager_02108760[];
 
-extern "C" void func_ov005_02159904(Struct_ov005_02153954* arg0);
+extern "C" void OpenEquipMenuItemCommandWindow_ov005_02159904(Struct_ov005_02153954* equipMenuUI);
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
@@ -39,7 +39,7 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowMana
 // USA: UpdateEquipMenuItemCommandSelection_ov005_02158f80
 extern "C" ARM void UpdateEquipMenuItemCommandSelection_ov005_02158f80(Struct_ov005_02153954* equipMenuUI) {
     if (equipMenuUI->itemCommandStep_3ddc_ == 0) {
-        func_ov005_02159904(equipMenuUI);
+        OpenEquipMenuItemCommandWindow_ov005_02159904(equipMenuUI);
         EnableTouchMenuCursor_0205cef8(equipMenuUI->unknown_ee4_);
         EnableKeyMenuCursor_0205cf04(equipMenuUI->unknown_ee4_);
         equipMenuUI->itemCommandStep_3ddc_++;

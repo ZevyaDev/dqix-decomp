@@ -12,7 +12,7 @@ extern void* volatile gDataTransferConnection_ov031_0224e588;
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
 extern "C" int UpdateServiceHostRequest_ov031_02212598(void);
-extern "C" int func_ov031_022125bc(void);
+extern "C" int CancelServiceHostRequest_ov031_022125bc(void);
 extern "C" int StartServiceHostRequest_ov031_02212524(char* serviceCode, void* serviceInfo);
 void SleepCurrentContext(unsigned int ms);
 
@@ -43,7 +43,7 @@ extern "C" ARM void RequestDataTransferServiceHost_ov031_0221087c(void) {
 			SleepCurrentContext(0x64);
 			connection = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 			if (connection->request_4_ == 2) {
-				func_ov031_022125bc();
+				CancelServiceHostRequest_ov031_022125bc();
 			}
 			break;
 		case 0:

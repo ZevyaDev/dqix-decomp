@@ -51,25 +51,25 @@ struct Struct_ov006_02154614 {
 
 extern "C" void ResetItemSprites_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen);
 
-// USA: func_ov006_02156f04
-extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1) {
-    ResetItemSprites_ov006_02156e54(arg0);
-    Struct_ov006_02156e54* var0 = arg0->itemSprites_894_;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    arg0->ingredientCount_12bb_ = 0;
-    for (unsigned char var2 = 0; var2 < 4; var2++) {
-        short var3 = arg1->itemId_70_;
-        var0->itemId_74_ = var3;
-        if (var3 > 0) {
-            var0->unknown_7a_ = 1;
-            int var4 = GetItemGraphicNumber_020de234(&arg1->unknown_0_, 0);
-            char var5[0x40] = {0};
-            sprintf(var5, gItemSpritePathFormat_ov006_021601e5, arg1->unknown_0_.unknown_12_4_, var4);
-            var0->loadTaskId_70_ = var1->QueueLoadFile(var5, 0);
-            if (var2 != 0)
-                arg0->ingredientCount_12bb_++;
+// USA: StartItemSpriteLoads_ov006_02156f04
+extern "C" ARM void StartItemSpriteLoads_ov006_02156f04(Struct_ov006_02154614* krakPotMainScreen, Struct_ov006_02156f04* items) {
+    ResetItemSprites_ov006_02156e54(krakPotMainScreen);
+    Struct_ov006_02156e54* itemSprite = krakPotMainScreen->itemSprites_894_;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    krakPotMainScreen->ingredientCount_12bb_ = 0;
+    for (unsigned char i = 0; i < 4; i++) {
+        short itemId = items->itemId_70_;
+        itemSprite->itemId_74_ = itemId;
+        if (itemId > 0) {
+            itemSprite->unknown_7a_ = 1;
+            int graphicNumber = GetItemGraphicNumber_020de234(&items->unknown_0_, 0);
+            char spritePath[0x40] = {0};
+            sprintf(spritePath, gItemSpritePathFormat_ov006_021601e5, items->unknown_0_.unknown_12_4_, graphicNumber);
+            itemSprite->loadTaskId_70_ = backgroundLoader->QueueLoadFile(spritePath, 0);
+            if (i != 0)
+                krakPotMainScreen->ingredientCount_12bb_++;
         }
-        arg1++;
-        var0++;
+        items++;
+        itemSprite++;
     }
 }

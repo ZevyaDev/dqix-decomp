@@ -129,7 +129,7 @@ struct Struct_ov024_021f9874_5 {
 };
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_ov024_021f6830(void* arg0, struct RankedAction_ov024_021f9874_7* arg1);
+extern "C" void InsertRankedAction_ov024_021f6830(void* ranking, struct RankedAction_ov024_021f9874_7* rankEntry);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject* combatant);
 
@@ -418,19 +418,19 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         if (tacticAI->unknown_2c_ != 0) damageScore += scores[11];
         if (var17 != 0) damageScore *= tacticAI->randomWeight_30_;
         rankEntry.score_4_ = damageScore - 0.01f * scores[13];
-        func_ov024_021f6830(tacticAI->damageRanking_408_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->damageRanking_408_, &rankEntry);
         if (0.0f == scores[13]) {
-            func_ov024_021f6830(tacticAI->costFreeDamageRanking_438_, &rankEntry);
+            InsertRankedAction_ov024_021f6830(tacticAI->costFreeDamageRanking_438_, &rankEntry);
         }
     }
 
     if (scoredCategories.unknown_5_ != 0) {
         rankEntry.score_4_ = scores[5] - 0.1f * scores[13];
-        func_ov024_021f6830(tacticAI->reviveRanking_498_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->reviveRanking_498_, &rankEntry);
     }
     if (tacticAI->unknown_655_ != 0 && scoredCategories.isHealScored_6_ != 0) {
         rankEntry.score_4_ = scores[6] - 0.1f * scores[13];
-        func_ov024_021f6830(tacticAI->healRanking_4c8_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->healRanking_4c8_, &rankEntry);
     }
 
     costWeight = 0.1f;
@@ -441,7 +441,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         float cureScore = scores[8] - 0.1f * scores[13];
         cureScore += 0.01f * scores[6];
         rankEntry.score_4_ = cureScore;
-        func_ov024_021f6830(tacticAI->cureRanking_528_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->cureRanking_528_, &rankEntry);
     }
     if (tacticAI->tactic_6_ == 2 && tacticAI->pActionData_64c_->id_4_0_ != 0x1f9) {
         damageScore *= 0.3f;
@@ -449,17 +449,17 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     if (scoredCategories.unknown_9_ != 0) {
         var15 = scores[9] - scores[13] * costWeight;
         rankEntry.score_4_ = var15;
-        func_ov024_021f6830(tacticAI->unknown_558_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->unknown_558_, &rankEntry);
     }
     if (scoredCategories.unknown_a_ != 0) {
         var12 = scores[10] - scores[13] * costWeight;
         rankEntry.score_4_ = var12;
-        func_ov024_021f6830(tacticAI->unknown_588_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->unknown_588_, &rankEntry);
     }
     if (scoredCategories.unknown_b_ != 0) {
         var13 = scores[11] - scores[13] * costWeight;
         rankEntry.score_4_ = var13;
-        func_ov024_021f6830(tacticAI->unknown_5b8_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->unknown_5b8_, &rankEntry);
     }
 
     if (tacticAI->tactic_6_ != 0 && tacticAI->pActionData_64c_->id_4_0_ == 1) {
@@ -484,9 +484,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     totalScore = var13 + totalScore;
     totalScore = damageScore + totalScore;
     rankEntry.score_4_ = totalScore - scores[13] * costWeight;
-    func_ov024_021f6830(tacticAI->totalRanking_3a8_, &rankEntry);
+    InsertRankedAction_ov024_021f6830(tacticAI->totalRanking_3a8_, &rankEntry);
 
     if (!(damageScore > 0.0f) || tacticAI->mpCost_650_ <= 0) {
-        func_ov024_021f6830(tacticAI->noCostlyDamageRanking_3d8_, &rankEntry);
+        InsertRankedAction_ov024_021f6830(tacticAI->noCostlyDamageRanking_3d8_, &rankEntry);
     }
 }

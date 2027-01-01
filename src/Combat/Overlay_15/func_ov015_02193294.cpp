@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov015_02193294 { int pTextureArenas_0_; char unknown_4_; };
-extern "C" void func_ov015_021933ac(struct Struct_ov015_02193294* arg0);
+struct Struct_ov015_02193294 { int pTextureArenas_0_; char isInUse_4_; };
+extern "C" void InitViewerTextureArenaSlot_ov015_021933ac(struct Struct_ov015_02193294* textureArenaSlot);
 
 struct GameResources;
 void InitializeBrightnessState(GameResources*);
@@ -64,8 +64,8 @@ extern "C" ARM void InitCharaViewer_ov015_02193294(void* scene) {
     *(unsigned char*)(var0 + 0x350) = 0;
 
     for (int i = 0; i < 4; i++) {
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xc4) + i);
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xe4) + i);
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0x104) + i);
+        InitViewerTextureArenaSlot_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xc4) + i);
+        InitViewerTextureArenaSlot_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xe4) + i);
+        InitViewerTextureArenaSlot_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0x104) + i);
     }
 }

@@ -22,10 +22,10 @@ extern "C" void InitOBJSPRSprite_02075cdc(struct Struct_02075cdc* sprite);
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be40(void);
 extern "C" void* func_0203be4c(void);
-extern "C" int func_ov023_021f6e5c(void* arg0, int arg1);
+extern "C" int FindFreeOBJPalette_ov023_021f6e5c(void* objectList, int isSubScreen);
 extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int isSubScreen, unsigned int paletteIndex);
 struct Struct_ov023_021fb534;
-extern "C" void func_ov023_021fb8dc(struct Struct_ov023_021fb534* arg0, void* arg1);
+extern "C" void LoadOBJSPRSpriteMenuObjectFile_ov023_021fb8dc(struct Struct_ov023_021fb534* object, void* menu);
 
 // USA: InitOBJSPRSpriteMenuObject_ov023_021fb534
 extern "C" ARM int InitOBJSPRSpriteMenuObject_ov023_021fb534(void* object, void* menu, unsigned short id, unsigned short heapId, unsigned int fileName, int isSubScreen) {
@@ -49,7 +49,7 @@ extern "C" ARM int InitOBJSPRSpriteMenuObject_ov023_021fb534(void* object, void*
     }
     *(void**)((char*)object + 0x34) = (char*)oamBuffer + firstIndex * 8;
     *(unsigned int*)((char*)object + 0x58) = 0;
-    int paletteIndex = func_ov023_021f6e5c(objectList, isSubScreen);
+    int paletteIndex = FindFreeOBJPalette_ov023_021f6e5c(objectList, isSubScreen);
     ReserveOBJPalette_ov023_021f6e10(objectList, isSubScreen, paletteIndex);
     *(unsigned int*)((char*)object + 0x5c) = paletteIndex & 0xf;
     *(unsigned int*)((char*)object + 0x60) = 0;
@@ -64,6 +64,6 @@ extern "C" ARM int InitOBJSPRSpriteMenuObject_ov023_021fb534(void* object, void*
     *(unsigned char*)((char*)object + 0xb0) = 0;
     *(unsigned char*)((char*)object + 0xb1) = 0;
 #endif
-    func_ov023_021fb8dc((struct Struct_ov023_021fb534*)object, menu);
+    LoadOBJSPRSpriteMenuObjectFile_ov023_021fb8dc((struct Struct_ov023_021fb534*)object, menu);
     return 1;
 }

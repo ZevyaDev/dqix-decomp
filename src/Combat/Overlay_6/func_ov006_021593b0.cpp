@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov006_0215f3d8 func_ov006_021607f8
 #else
 #define R(j,u) (u)
 #endif
@@ -18,21 +17,21 @@ struct Struct_ov006_021593b0 {
     unsigned char unknown_18_[0x38b - R(0x10, 0x18)];
     unsigned char quantity_38b_;
     unsigned char unknown_38c_[0x431 - 0x38c];
-    unsigned char unknown_431_;
+    unsigned char isQuantityLowered_431_;
 };
 
-// USA: func_ov006_021593b0
-extern "C" ARM void func_ov006_021593b0(struct Struct_ov006_021593b0* arg0) {
-    unsigned char var0[3];
-    GetKrakPotCursorIngredient_ov006_02159274(arg0, &var0[1], &var0[2], &var0[0]);
-    if (var0[0] > 9) var0[0] = 9;
-    if (var0[0] != 0) {
-        unsigned char var1 = arg0->quantity_38b_;
-        arg0->quantity_38b_ = var1 - 1;
-        if (arg0->quantity_38b_ == 0) arg0->quantity_38b_ = 1;
-        if (var1 != arg0->quantity_38b_) arg0->unknown_431_ = 1;
+// USA: LowerKrakPotIngredientQuantity_ov006_021593b0
+extern "C" ARM void LowerKrakPotIngredientQuantity_ov006_021593b0(struct Struct_ov006_021593b0* menu) {
+    unsigned char cursorIngredient[3];
+    GetKrakPotCursorIngredient_ov006_02159274(menu, &cursorIngredient[1], &cursorIngredient[2], &cursorIngredient[0]);
+    if (cursorIngredient[0] > 9) cursorIngredient[0] = 9;
+    if (cursorIngredient[0] != 0) {
+        unsigned char previousQuantity = menu->quantity_38b_;
+        menu->quantity_38b_ = previousQuantity - 1;
+        if (menu->quantity_38b_ == 0) menu->quantity_38b_ = 1;
+        if (previousQuantity != menu->quantity_38b_) menu->isQuantityLowered_431_ = 1;
     }
-    DrawIngredientListPage_ov006_0215f4dc(arg0);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)arg0->pMenuLayout_14_, 0x1f, arg0->quantity_38b_);
-    OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_14_, 6);
+    DrawIngredientListPage_ov006_0215f4dc(menu);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menu->pMenuLayout_14_, 0x1f, menu->quantity_38b_);
+    OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 6);
 }

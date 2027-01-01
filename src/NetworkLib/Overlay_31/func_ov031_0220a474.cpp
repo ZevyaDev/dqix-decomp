@@ -19,7 +19,7 @@ struct Struct_ov031_0220a474 {
 extern "C" void SendSSLClientHello_ov031_02209ff0(Struct_ov031_0220a474* connection);
 extern "C" int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_0220a474* connection);
 extern "C" void DeriveSSLRecordKeys_ov031_02208f50(Struct_ov031_0220a474_2* sslConnection);
-extern "C" ARM int func_ov031_0220a444(int arg0);
+extern "C" ARM int ReceiveCipherStartAndHandshakeHashes_ov031_0220a444(int connection);
 extern "C" void SendCipherStartAndHandshakeHashes_ov031_02209e98(Struct_ov031_0220a474* connection);
 extern "C" void func_ov031_0220a184(Struct_ov031_0220a474* arg0);
 extern "C" ARM void DeriveMasterSecret_ov031_02208ef0(void* sslConnection);
@@ -38,7 +38,7 @@ extern "C" ARM int PerformSSLHandshake_ov031_0220a474(Struct_ov031_0220a474* con
 
 	if (sslConnection->isSessionResumed_31_ != 0) {
 		DeriveSSLRecordKeys_ov031_02208f50(sslConnection);
-		if (func_ov031_0220a444((int)connection) != 0) return 1;
+		if (ReceiveCipherStartAndHandshakeHashes_ov031_0220a444((int)connection) != 0) return 1;
 		SendCipherStartAndHandshakeHashes_ov031_02209e98(connection);
 	} else {
 		func_ov031_0220a184(connection);
@@ -48,7 +48,7 @@ extern "C" ARM int PerformSSLHandshake_ov031_0220a474(Struct_ov031_0220a474* con
 		}
 		DeriveSSLRecordKeys_ov031_02208f50(sslConnection);
 		SendCipherStartAndHandshakeHashes_ov031_02209e98(connection);
-		if (func_ov031_0220a444((int)connection) != 0) return 1;
+		if (ReceiveCipherStartAndHandshakeHashes_ov031_0220a444((int)connection) != 0) return 1;
 	}
 	sslConnection->sslState_455_ = 8;
 	return 0;

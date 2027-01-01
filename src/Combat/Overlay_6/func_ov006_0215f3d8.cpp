@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define func_ov006_0215f3d8 func_ov006_021607f8
-#endif
 
 #include <globaldefs.h>
 
@@ -30,36 +27,36 @@ struct Struct_ov006_0215f3d8 {
     unsigned short flags_394_;
 };
 
-// USA: func_ov006_0215f3d8
-extern "C" ARM void func_ov006_0215f3d8(Struct_ov006_0215f3d8* arg0) {
-    if ((arg0->flags_394_ & 4) == 0) {
+// USA: ChangeIngredientListPage_ov006_0215f3d8
+extern "C" ARM void ChangeIngredientListPage_ov006_0215f3d8(Struct_ov006_0215f3d8* menu) {
+    if ((menu->flags_394_ & 4) == 0) {
         return;
     }
-    int var0 = 0;
-    if (arg0->cursorFlags_350_ & 0x10) {
-        arg0->page_388_++;
-        var0 = 1;
-    } else if (arg0->cursorFlags_350_ & 0x20) {
-        arg0->page_388_--;
-        var0 = 1;
+    int isPageChanged = 0;
+    if (menu->cursorFlags_350_ & 0x10) {
+        menu->page_388_++;
+        isPageChanged = 1;
+    } else if (menu->cursorFlags_350_ & 0x20) {
+        menu->page_388_--;
+        isPageChanged = 1;
     }
-    if (arg0->page_388_ == 0xff) {
-        arg0->page_388_ = arg0->pageCount_389_ - 1;
+    if (menu->page_388_ == 0xff) {
+        menu->page_388_ = menu->pageCount_389_ - 1;
     }
-    if (arg0->pageCount_389_ <= arg0->page_388_) {
-        arg0->page_388_ = 0;
+    if (menu->pageCount_389_ <= menu->page_388_) {
+        menu->page_388_ = 0;
     }
-    if (var0 == 0) {
+    if (isPageChanged == 0) {
         return;
     }
-    unsigned short var1 = GetKrakPotCategoryEntryCount_ov006_021591ec((Struct_ov006_021591ec*)arg0);
-    short var2 = arg0->itemListTextId_364_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)arg0 + LOW_REGION(0xc, 0x14)), 0x11);
-    short var3 = var2 + arg0->page_388_ * 8;
-    if (var3 >= var1) {
-        var3 = var1 - 1;
+    unsigned short entryCount = GetKrakPotCategoryEntryCount_ov006_021591ec((Struct_ov006_021591ec*)menu);
+    short cursorRow = menu->itemListTextId_364_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)menu + LOW_REGION(0xc, 0x14)), 0x11);
+    short newCursorPosition = cursorRow + menu->page_388_ * 8;
+    if (newCursorPosition >= entryCount) {
+        newCursorPosition = entryCount - 1;
     }
-    var3 = var3 % 8;
-    arg0->itemListTextId_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)arg0 + LOW_REGION(0xc, 0x14)), 0x11) + var3;
-    DrawIngredientListPage_ov006_0215f4dc(arg0);
-    ShowCursorIngredientInfo_ov006_0215f740(arg0);
+    newCursorPosition = newCursorPosition % 8;
+    menu->itemListTextId_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)menu + LOW_REGION(0xc, 0x14)), 0x11) + newCursorPosition;
+    DrawIngredientListPage_ov006_0215f4dc(menu);
+    ShowCursorIngredientInfo_ov006_0215f740(menu);
 }

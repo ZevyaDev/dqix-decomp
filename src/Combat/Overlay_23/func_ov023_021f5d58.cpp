@@ -22,54 +22,54 @@ extern int gDownloadScriptOpcodes_ov023_021fe34c;
 struct Struct_ov023_021fff08_11 { char unknown_0_[0xc]; void* pDqvcBlock_c_; void* pMessageText_10_; };
 extern struct Struct_ov023_021fff08_11 data_ov023_021fff08;
 
-// USA: func_ov023_021f5d58
-extern "C" ARM int func_ov023_021f5d58(unsigned char* arg0, int arg1, unsigned char* arg2) {
-    if (ComputeDownloadCheckRemainder_ov023_021f6324(arg1, arg0) != 0) {
+// USA: UnpackMessageDownload_ov023_021f5d58
+extern "C" ARM int UnpackMessageDownload_ov023_021f5d58(unsigned char* downloadBytes, int downloadSize, unsigned char* decryptBuffer) {
+    if (ComputeDownloadCheckRemainder_ov023_021f6324(downloadSize, downloadBytes) != 0) {
         return 0;
     }
-    char var0[0x430];
-    char var1[0x104];
-    char* var2 = (char*)gRC4Key_ov023_021fe3c8;
-    int var3 = strlen(var2);
-    InitRC4State_ov031_022118a8(var1, (unsigned char*)var2, var3);
-    ApplyRC4Keystream_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
-    char* var4 = (char*)GameState::GetInstance();
+    char script[0x430];
+    char rc4State[0x104];
+    char* key = (char*)gRC4Key_ov023_021fe3c8;
+    int keyLength = strlen(key);
+    InitRC4State_ov031_022118a8(rc4State, (unsigned char*)key, keyLength);
+    ApplyRC4Keystream_ov031_02211938((unsigned char*)rc4State, downloadBytes, downloadSize - 4, decryptBuffer);
+    char* gameState = (char*)GameState::GetInstance();
 #if defined(jpn)
-    data_ov023_021fff08.pDqvcBlock_c_ = var4 + 0x5c0c;
+    data_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5c0c;
 #else
-    data_ov023_021fff08.pDqvcBlock_c_ = var4 + 0x5e6c;
+    data_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5e6c;
 #endif
 
     data_ov023_021fff08.pMessageText_10_ = 0;
 #if defined(jpn)
-    const void* var5;
-    unsigned int var6;
-    if (!GetFileInNarc(arg2, data_ov023_021fd69d, &var5, &var6, 0)) return 0;
+    const void* file;
+    unsigned int fileSize;
+    if (!GetFileInNarc(decryptBuffer, data_ov023_021fd69d, &file, &fileSize, 0)) return 0;
 #endif
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);
+    ((Script*)((struct Struct_0201f040*)script))->Initialize();
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);
 #if defined(jpn)
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load((struct Struct_02013fb4*)var5, var6);
+    ((Script*)((struct Struct_0201f040_2*)script))->Load((struct Struct_02013fb4*)file, fileSize);
 #else
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load((struct Struct_02013fb4*)arg2, arg1 - 4);
+    ((Script*)((struct Struct_0201f040_2*)script))->Load((struct Struct_02013fb4*)decryptBuffer, downloadSize - 4);
 #endif
 
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    ((Script*)((struct Struct_0201f040_3*)script))->Execute();
 #if defined(jpn)
-    char* var7 = (char*)data_ov023_021fff08.pMessageText_10_;
-    if (var7 == 0) return 0;
-    memcpy(var4 + 0x5d20, var7, strlen(var7));
-    if (!GetFileInNarc(arg2, data_ov023_021fd6a5, &var5, &var6, 0)) return 0;
-    memcpy(var4 + 0x5f20, var5, var6);
-    *(unsigned int*)(var4 + 0x5d1c) = var6;
+    char* messageText = (char*)data_ov023_021fff08.pMessageText_10_;
+    if (messageText == 0) return 0;
+    memcpy(gameState + 0x5d20, messageText, strlen(messageText));
+    if (!GetFileInNarc(decryptBuffer, data_ov023_021fd6a5, &file, &fileSize, 0)) return 0;
+    memcpy(gameState + 0x5f20, file, fileSize);
+    *(unsigned int*)(gameState + 0x5d1c) = fileSize;
 
 #else
     if (data_ov023_021fff08.pMessageText_10_ == 0) {
         return 0;
     }
-    memset(var4 + 0x5f80, 0, 0x200);
-    char* var8 = (char*)data_ov023_021fff08.pMessageText_10_;
-    memcpy(var4 + 0x5f80, var8, strlen(var8));
+    memset(gameState + 0x5f80, 0, 0x200);
+    char* messageText = (char*)data_ov023_021fff08.pMessageText_10_;
+    memcpy(gameState + 0x5f80, messageText, strlen(messageText));
 
 #endif
     return 1;

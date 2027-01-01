@@ -2,8 +2,8 @@
 
 extern "C" void CopyDefeatedMonsterListToVRAM_ov014_02186dc8(void*);
 
-// USA: func_ov017_021c0550
-extern "C" ARM void func_ov017_021c0550(void* arg0) {
-    void* var0 = *(void**)((char*)arg0 + 0x20);
-    if (var0) CopyDefeatedMonsterListToVRAM_ov014_02186dc8(var0);
+// USA: CopyDefeatedMonsterListTaskToVRAM_ov017_021c0550
+extern "C" ARM void CopyDefeatedMonsterListTaskToVRAM_ov017_021c0550(void* task) {
+    void* defeatedMonsterList = *(void**)((char*)task + 0x20);
+    if (defeatedMonsterList) CopyDefeatedMonsterListToVRAM_ov014_02186dc8(defeatedMonsterList);
 }

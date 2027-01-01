@@ -48,7 +48,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205d
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 
-extern "C" void func_ov012_02189a78(char* arg0);
+extern "C" void OpenProfileCountryWindow_ov012_02189a78(char* profileMenu);
 
 struct StringList_02072a68_2;
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
@@ -82,7 +82,7 @@ extern "C" ARM void UpdateProfileCountryWindow_ov012_02186e38(char* profileMenu)
 
 		SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + Enum_ov012_02186e38_172), 0, 3);
 		ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-		func_ov012_02189a78(profileMenu);
+		OpenProfileCountryWindow_ov012_02189a78(profileMenu);
 		(*(unsigned char*)(profileMenu + Enum_ov012_02186e38_4976))++;
 		return;
 	}

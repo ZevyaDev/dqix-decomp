@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0223a2b0(void* arg0);
+extern "C" int ExchangeWirelessRecords_ov031_0223a2b0(void* sendData);
 extern "C" int GetWirelessState_ov031_02239be8(void);
 extern "C" unsigned short func_ov031_02239bd4(void);
 extern "C" int func_ov031_0223a288(int arg0);
@@ -44,7 +44,7 @@ extern "C" ARM void ExchangeSettingsTransferMessages_ov031_0223b0c0(unsigned sho
 	if (GetWirelessState_ov031_02239be8() != 5) {
 		return;
 	}
-	if (func_ov031_0223a2b0(gSettingsTransfer_ov031_02290d20) == 0) {
+	if (ExchangeWirelessRecords_ov031_0223a2b0(gSettingsTransfer_ov031_02290d20) == 0) {
 		gSettingsTransfer_ov031_02290d20->noReplyCount_204_ += 4;
 		return;
 	}

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov025_021ea46c
-extern "C" ARM unsigned char func_ov025_021ea46c(void* arg0) {
-    return *((unsigned char*)arg0 + 0x839);
+// USA: AreBACTActionMessagesLoaded_ov025_021ea46c
+extern "C" ARM unsigned char AreBACTActionMessagesLoaded_ov025_021ea46c(void* bactResources) {
+    return *((unsigned char*)bactResources + 0x839);
 }

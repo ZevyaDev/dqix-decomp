@@ -50,7 +50,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-extern "C" void func_ov017_021bd398(void* arg0);
+extern "C" void SetEventTaskGroupHidden_ov017_021bd398(void* eventTask);
 
 extern "C" int RunZoneEnterTrigger_020649f4(void* flagManager, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
@@ -98,7 +98,7 @@ extern "C" ARM int StartZoneEntryEvent_ov017_0219fc88(void* task, int eventId) {
                 AppendToQueue_020469b4(taskQueue, (struct QueueNode_0201bdac*)eventTask);
             }
 
-            func_ov017_021bd398(eventTask);
+            SetEventTaskGroupHidden_ov017_021bd398(eventTask);
 
             if (*((unsigned char*)zoneEntry + 0xd) != 0) eventTask->unknown_10a_ = 1;
             isEventStarted = 1;

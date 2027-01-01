@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov015_02191f04 func_ov015_02192a48
 #else
 #define R(j,u) (u)
 #endif
@@ -14,11 +13,11 @@
 
 extern char* gMultibootParent_ov027_021e33ec;
 
-extern "C" ARM void func_ov027_021d9d5c(int arg0);
+extern "C" ARM void UpdateMultibootFileBlockNumber_ov027_021d9d5c(int fileIndex);
 extern "C" ARM int func_ov027_021da8d4(void* arg0, void* arg1, unsigned int arg2, void* arg3);
 extern "C" void* WriteMultibootPacketHeader_ov027_021dd638(void* packetHeader, void* packet);
 extern "C" ARM int func_ov027_021dd180(void* arg0, unsigned int arg1, void* arg2, unsigned int arg3);
-extern "C" ARM int func_ov027_021dd3e0(void* arg0);
+extern "C" ARM int IsMultibootWorkerJobQueued_ov027_021dd3e0(void* job);
 extern "C" ARM void QueueMultibootWorkerJob_ov027_021dd3f8(void* jobToQueue, unsigned int jobFunction, unsigned int finishFunction, unsigned int requestedPriority);
 extern "C" ARM void func_020c9be0(void);
 extern "C" int SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void* packet);
@@ -69,7 +68,7 @@ extern "C" ARM int SendMultibootFileBlock_ov027_021d9940(void) {
     if (checkedCount == 0x10) {
         return 0x15;
     }
-    func_ov027_021d9d5c(nextFileIndex);
+    UpdateMultibootFileBlockNumber_ov027_021d9d5c(nextFileIndex);
 
     char* parent = gMultibootParent_ov027_021e33ec;
     unsigned char fileIndex = *(unsigned char*)(parent + 0x1525);
@@ -99,7 +98,7 @@ extern "C" ARM int SendMultibootFileBlock_ov027_021d9940(void) {
     void* segmentCache = *(void**)(fileSlot + 0x1000 + 0xd54);
     if (!func_ov027_021dd180(segmentCache, romOffset, packetBody, blockSize)) {
         char* readJob = gMultibootParent_ov027_021e33ec + 0x7ce0;
-        if (func_ov027_021dd3e0(readJob)) {
+        if (IsMultibootWorkerJobQueued_ov027_021dd3e0(readJob)) {
             goto fail;
         }
         if (*(int*)segmentCache != 0) {

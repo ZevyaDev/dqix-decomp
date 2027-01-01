@@ -6,7 +6,7 @@
 
 
 extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
-extern "C" int func_ov031_02213230(int arg0, void* arg1);
+extern "C" int AllocateWifiConnectionBuffer_ov031_02213230(int bufferFlag, void* bufferSize);
 extern "C" int func_ov031_0221add4(int arg0);
 extern "C" int InitAccessPointConnection_ov031_0220c970(void* connectionBuffer, int bufferSize);
 extern "C" void FreeWifiConnectionBuffers_ov031_022132d4(void);
@@ -44,10 +44,10 @@ extern "C" ARM int StartWifiConnection_ov031_02212d40(Struct_ov031_02212d40* sta
     *((unsigned char*)connectionControl + 0x16) = 1;
     *((unsigned char*)connectionControl + 8) = 1;
 
-    connectionBuffers->pConnectionData_10_ = (void*)func_ov031_02213230(0x10, (void*)0xd18);
-    connectionBuffers->unknown_0_  = (void*)func_ov031_02213230(2, (void*)0x2300);
-    connectionBuffers->pNetworkStartupSettings_4_  = (void*)func_ov031_02213230(4, (void*)0x58);
-    connectionBuffers->pConnectionTestSettings_8_  = (void*)func_ov031_02213230(8, (void*)0xc);
+    connectionBuffers->pConnectionData_10_ = (void*)AllocateWifiConnectionBuffer_ov031_02213230(0x10, (void*)0xd18);
+    connectionBuffers->unknown_0_  = (void*)AllocateWifiConnectionBuffer_ov031_02213230(2, (void*)0x2300);
+    connectionBuffers->pNetworkStartupSettings_4_  = (void*)AllocateWifiConnectionBuffer_ov031_02213230(4, (void*)0x58);
+    connectionBuffers->pConnectionTestSettings_8_  = (void*)AllocateWifiConnectionBuffer_ov031_02213230(8, (void*)0xc);
 
     func_020ca3ec(0, connectionBuffers->pConnectionData_10_, 0xd18);
     func_020ca3ec(0, connectionBuffers->unknown_0_, 0x2300);

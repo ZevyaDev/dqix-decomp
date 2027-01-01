@@ -4,8 +4,8 @@
 #include "NitroSDK/Memory.h"
 struct Struct_ov031_0220f104 {
     char unknown_0_[0xf00];
-    char unknown_f00_[0x1360];
-    int unknown_2260_;
+    char sendBuffer_f00_[0x1360];
+    int state_2260_;
     char unknown_2264_[7];
     unsigned char isResetting_226b_;
 };
@@ -16,33 +16,33 @@ extern Mutex gWirelessSendMutex_ov031_0224e54c;
 extern BlockedContextList gWirelessSendWaitList_ov031_0224e544;
 extern Struct_ov031_0224e540_4 gIsWirelessSendInitialized_ov031_0224e540;
 extern "C" void func_ov031_0220f28c();
-// USA: func_ov031_0220f104
-extern "C" ARM int func_ov031_0220f104(void* arg0, void* arg1, unsigned int arg2, void* arg3, int arg4) {
-    int var0 = DisableIRQInterrupts();
+// USA: SendFrameThroughAccessPoint_ov031_0220f104
+extern "C" ARM int SendFrameThroughAccessPoint_ov031_0220f104(void* destinationMACAddress, void* frameBody, unsigned int frameBodyLength, void* secondPayload, int secondLength) {
+    int priorState = DisableIRQInterrupts();
     if (!GetAccessPointConnection_ov031_0220d60c()) {
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return -1;
     }
-    int var1;
+    int totalLength;
     LockMutex(&gWirelessSendMutex_ov031_0224e54c);
-    Struct_ov031_0220f104* var2 = GetAccessPointConnection_ov031_0220d60c();
-    if (!var2) {
+    Struct_ov031_0220f104* connection = GetAccessPointConnection_ov031_0220d60c();
+    if (!connection) {
         UnlockMutex(&gWirelessSendMutex_ov031_0224e54c);
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return -1;
     }
-    if (var2->unknown_2260_ != 9 || var2->isResetting_226b_ == 1) {
+    if (connection->state_2260_ != 9 || connection->isResetting_226b_ == 1) {
         UnlockMutex(&gWirelessSendMutex_ov031_0224e54c);
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return -4;
     }
-    VectorizedInvertedMemcpy(arg1, var2->unknown_f00_, arg2);
-    if (arg4 > 0) VectorizedInvertedMemcpy(arg3, var2->unknown_f00_ + arg2, arg4);
-    var1 = arg2 + arg4;
-    switch (func_020d5bfc((int)func_ov031_0220f28c, arg0, var2->unknown_f00_, (unsigned short)var1)) {
+    VectorizedInvertedMemcpy(frameBody, connection->sendBuffer_f00_, frameBodyLength);
+    if (secondLength > 0) VectorizedInvertedMemcpy(secondPayload, connection->sendBuffer_f00_ + frameBodyLength, secondLength);
+    totalLength = frameBodyLength + secondLength;
+    switch (func_020d5bfc((int)func_ov031_0220f28c, destinationMACAddress, connection->sendBuffer_f00_, (unsigned short)totalLength)) {
     case 0: case 1: case 3: case 4: case 5: case 6: case 7: case 8: default:
         UnlockMutex(&gWirelessSendMutex_ov031_0224e54c);
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return -5;
     case 2:
         break;
@@ -54,10 +54,10 @@ extern "C" ARM int func_ov031_0220f104(void* arg0, void* arg1, unsigned int arg2
     case 1:
     default:
         UnlockMutex(&gWirelessSendMutex_ov031_0224e54c);
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return -5;
     }
     UnlockMutex(&gWirelessSendMutex_ov031_0224e54c);
-    SetIRQInterruptState(var0);
-    return var1;
+    SetIRQInterruptState(priorState);
+    return totalLength;
 }

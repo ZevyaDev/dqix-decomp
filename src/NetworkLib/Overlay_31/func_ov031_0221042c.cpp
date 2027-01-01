@@ -2,7 +2,7 @@
 
 extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
-extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
+extern "C" ARM int SendSocketDataFromBuffer_ov031_02207360(int socket, int bytes, int length);
 
 // USA: SendDataTransferMessageBytes_ov031_0221042c
 extern "C" ARM int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* message) {
@@ -20,7 +20,7 @@ extern "C" ARM int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* me
     if (sentLength < messageLength) {
         do {
             int socket = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
-            sendResult = func_ov031_02207360(socket, (int)message, messageLength - sentLength);
+            sendResult = SendSocketDataFromBuffer_ov031_02207360(socket, (int)message, messageLength - sentLength);
             if (sendResult > 0) {
                 sentLength += sendResult;
                 message += sendResult;

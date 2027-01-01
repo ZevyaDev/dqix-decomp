@@ -34,10 +34,10 @@ static const int kSessionSaveOffset = 0x6380;
 static const int kIdentityValueOffset = 0x10;
 static const int kTransferDoneOffset = 0x30;
 #endif
-extern "C" int func_ov031_02211764(int*, int*);
-extern "C" void func_ov031_02211820();
+extern "C" int GetNetworkOrDataTransferError_ov031_02211764(int*, int*);
+extern "C" void ClearNetworkAndDataTransferErrors_ov031_02211820();
 extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void*);
-extern "C" void func_ov031_022114fc(Struct_ov031_022114fc*, int);
+extern "C" void InitWifiAccountRecord_ov031_022114fc(Struct_ov031_022114fc*, int);
 extern "C" int IsAccountRecordUserIdUnsetOrMatching_ov031_02211608(void*);
 extern "C" int GetWifiAccountId_ov031_022115d0(void*);
 extern "C" void CreateDataTransferSession_ov031_02211020(int, int);
@@ -47,15 +47,15 @@ extern "C" int LoadSaveDataAndImage_020ab314(int*, int, int);
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
-extern "C" int func_ov031_02211310(int, void*, unsigned int, void (*)(), int);
-extern "C" void* func_ov031_022112e4();
-extern "C" int func_ov031_0221126c();
+extern "C" int QueueDataUploadRequest_ov031_02211310(int, void*, unsigned int, void (*)(), int);
+extern "C" void* GetDataTransferProgress_ov031_022112e4();
+extern "C" int AdvanceDataTransferSessionClosing_ov031_0221126c();
 extern "C" int AdvanceNetworkConnectionClosing_ov031_02212184();
-extern "C" int func_ov031_02211644(void*);
+extern "C" int IsWifiAccountRecordChanged_ov031_02211644(void*);
 extern "C" void LockSaveMemoryAccess_020d0040(int);
 extern "C" int func_020d06fc(void*);
 extern "C" void UnlockSaveMemoryAccess_020d0050(int);
-extern "C" void func_ov031_02211658(Struct_ov031_02211658*);
+extern "C" void ClearWifiAccountRecordChangedAndUpdateChecksum_ov031_02211658(Struct_ov031_02211658*);
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" void func_ov031_0224342c(int);
 extern "C" void func_ov031_02243418();
@@ -67,23 +67,23 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
     unsigned char* sessionBytes = (unsigned char*)wirelessSession;
     if ((*(unsigned char*)(sessionBytes + 0x35)) == 3 || (*(unsigned char*)(sessionBytes + 0x35)) == 4) {
         int transferErrorCode, transferErrorCategory;
-        if (func_ov031_02211764(&transferErrorCode, &transferErrorCategory)) {
+        if (GetNetworkOrDataTransferError_ov031_02211764(&transferErrorCode, &transferErrorCategory)) {
             (*(unsigned char*)(sessionBytes + 0x35)) = 7;
             (*(unsigned char*)(sessionBytes + 0x399)) = 1;
             (*(int*)(sessionBytes + 0x394)) = -transferErrorCode;
             if (transferErrorCategory == 6) {
                 (*(unsigned char*)(sessionBytes + 0x35)) = 8;
             }
-            func_ov031_02211820();
+            ClearNetworkAndDataTransferErrors_ov031_02211820();
         }
     }
     switch ((*(unsigned char*)(sessionBytes + 0x35))) {
     case 0:
         memcpy(&gWifiAccountRecord_ov031_02291e68, &((Struct_ov031_02244660*)((unsigned char*)gameState + kSessionSaveOffset))->accountRecord_4_, sizeof(Struct_ov031_02291e68));
         if (!VerifyWifiAccountRecord_ov031_0221156c(&gWifiAccountRecord_ov031_02291e68)) {
-            func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
+            InitWifiAccountRecord_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
         } else if (!IsAccountRecordUserIdUnsetOrMatching_ov031_02211608(&gWifiAccountRecord_ov031_02291e68)) {
-            func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
+            InitWifiAccountRecord_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
         }
         int accountId = GetWifiAccountId_ov031_022115d0(&gWifiAccountRecord_ov031_02291e68);
         (*(int*)(data_ov031_02291e04 + kIdentityValueOffset)) = accountId;
@@ -106,7 +106,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
         }
         (*(unsigned char**)(sessionBytes + 0x37c)) = (unsigned char*)&g_fileScratchSpace + 0x28000;
         (*(int*)(data_ov031_02291e04 + kTransferDoneOffset)) = 0;
-        if (!func_ov031_02211310(1, (*(unsigned char**)(sessionBytes + 0x37c)), 0x8000, func_ov031_02243418, 0)) {
+        if (!QueueDataUploadRequest_ov031_02211310(1, (*(unsigned char**)(sessionBytes + 0x37c)), 0x8000, func_ov031_02243418, 0)) {
             (*(unsigned char*)(sessionBytes + 0x35)) = 7;
             break;
         }
@@ -120,7 +120,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
             (*(unsigned char*)(sessionBytes + 0x35)) = 5;
             ((Struct_ov031_02244660*)((unsigned char*)GameState::GetInstance() + kSessionSaveOffset))->uploadFlags_50_ |= 2;
         } else {
-            void* transferProgress = func_ov031_022112e4();
+            void* transferProgress = GetDataTransferProgress_ov031_022112e4();
             unsigned long long currentTimestamp = GetCurrentTimestamp();
             if ((*(void**)(sessionBytes + 0x3a4)) != transferProgress) {
                 (*(void**)(sessionBytes + 0x3a4)) = transferProgress;
@@ -129,10 +129,10 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
         }
         break;
     case 5:
-        if (func_ov031_0221126c()) {
+        if (AdvanceDataTransferSessionClosing_ov031_0221126c()) {
             (*(unsigned char*)(sessionBytes + 0x35)) = 6;
         } else {
-            void* closingProgress = func_ov031_022112e4();
+            void* closingProgress = GetDataTransferProgress_ov031_022112e4();
             unsigned long long closingTimestamp = GetCurrentTimestamp();
             if ((*(void**)(sessionBytes + 0x3a4)) != closingProgress) {
                 (*(void**)(sessionBytes + 0x3a4)) = closingProgress;
@@ -144,7 +144,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
         if (AdvanceNetworkConnectionClosing_ov031_02212184()) {
             Struct_ov031_02244660* wifiSaveBlock = ((Struct_ov031_02244660*)((unsigned char*)GameState::GetInstance() + kSessionSaveOffset));
             (*(unsigned char*)(sessionBytes + 0x44)) |= 2;
-            if (func_ov031_02211644(&gWifiAccountRecord_ov031_02291e68)) {
+            if (IsWifiAccountRecordChanged_ov031_02211644(&gWifiAccountRecord_ov031_02291e68)) {
                 unsigned int lockOwnerId = GenerateLockOwnerID();
                 int isSaveMemoryReady;
                 if (lockOwnerId == (unsigned int)-3) {
@@ -156,18 +156,18 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
                     UnlockSaveMemoryAccess_020d0050((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
                 }
                 if (isSaveMemoryReady) {
-                    func_ov031_02211658((Struct_ov031_02211658*)&gWifiAccountRecord_ov031_02291e68);
+                    ClearWifiAccountRecordChangedAndUpdateChecksum_ov031_02211658((Struct_ov031_02211658*)&gWifiAccountRecord_ov031_02291e68);
                     memcpy(&wifiSaveBlock->accountRecord_4_, &gWifiAccountRecord_ov031_02291e68, sizeof(Struct_ov031_02291e68));
                 }
             }
             Struct_ov031_02291e68 accountRecord = gWifiAccountRecord_ov031_02291e68;
-            wifiSaveBlock->questCode_48_ = func_ov031_022457e0((int)wirelessSession, accountRecord);
+            wifiSaveBlock->questCode_48_ = ComputeQuestCode_ov031_022457e0((int)wirelessSession, accountRecord);
             (*(unsigned char*)(sessionBytes + 0x3d0)) = 0;
             SetWirelessSessionState_ov031_02245528(wirelessSession, 0);
         }
         break;
     case 8:
-        if (func_ov031_0221126c()) {
+        if (AdvanceDataTransferSessionClosing_ov031_0221126c()) {
             (*(unsigned char*)(sessionBytes + 0x35)) = 7;
         }
         break;
@@ -175,7 +175,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
         if (AdvanceNetworkConnectionClosing_ov031_02212184()) {
             if (!(*(unsigned char*)(sessionBytes + 0x399))) {
                 int finalErrorCode, finalErrorCategory;
-                func_ov031_02211764(&finalErrorCode, &finalErrorCategory);
+                GetNetworkOrDataTransferError_ov031_02211764(&finalErrorCode, &finalErrorCategory);
                 (*(int*)(sessionBytes + 0x394)) = -finalErrorCode;
             }
             if ((*(int*)(sessionBytes + 0x394)) == 0x2711 || (*(int*)(sessionBytes + 0x394)) == 0x2712 ||

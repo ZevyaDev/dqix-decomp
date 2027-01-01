@@ -184,8 +184,8 @@ extern "C" int GetCombatantSlots_ov000_02163524(void* battleScene);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
-extern "C" void func_ov025_021dcc70(char* arg0, char* arg1);
-extern "C" void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025_021d8c30_11* arg1);
+extern "C" void AddRedirectDeferredCall_ov025_021dcc70(char* battleScene, char* source);
+extern "C" void AddReflectDeferredCall_ov025_021dcde8(unsigned char* battleScene, struct Struct_ov025_021d8c30_11* source);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
@@ -370,7 +370,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             deferredCall.entryIndex_c_ = entryIndex;
             deferredCall.resultIndex_10_ = resultIndex;
             deferredCall.isReplay_14_ = 1;
-            func_ov025_021dcc70((char*)battleScene, (char*)&deferredCall);
+            AddRedirectDeferredCall_ov025_021dcc70((char*)battleScene, (char*)&deferredCall);
             return 0;
         }
         int var55 = battleScene[Enum_ov025_021d8c30_28414];
@@ -382,7 +382,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             pendingCall.entryIndex_c_ = entryIndex;
             pendingCall.resultIndex_10_ = resultIndex;
             pendingCall.isReplay_14_ = 1;
-            func_ov025_021dcde8(battleScene, (struct Struct_ov025_021d8c30_11*)&pendingCall);
+            AddReflectDeferredCall_ov025_021dcde8(battleScene, (struct Struct_ov025_021d8c30_11*)&pendingCall);
             return returnedResult;
         }
     }

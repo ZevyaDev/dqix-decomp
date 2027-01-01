@@ -10,7 +10,7 @@ extern "C" int CanReachSuperHighTension_0208810c(unsigned char*);
 extern "C" void SetTension_02088220(void*, int);
 extern "C" int RaiseTension_02088208(void*, int);
 extern "C" void SetSuperHighTension_02088150(void*);
-extern "C" int func_ov024_021e8c48(void*, signed char);
+extern "C" int SelectTensionMessage_ov024_021e8c48(void*, signed char);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int,int,int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
@@ -92,7 +92,7 @@ extern "C" ARM void* ApplyTensionEffect_ov024_021dc93c(Struct_ov024_021dc93c_2* 
    for(;var10>0;var10--){
     int var12=RaiseTension_02088208(var0->currentStats_, (int)inline_ov024_021dc93c(arg0));
     var4=0;
-    var3=func_ov024_021e8c48(arg0, var12);
+    var3=SelectTensionMessage_ov024_021e8c48(arg0, var12);
     void* var13=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if(!var13)return 0;
     if(var12>0){

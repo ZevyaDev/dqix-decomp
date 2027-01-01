@@ -20,13 +20,13 @@ struct Struct_ov006_02154614 {
     Struct_ov006_02156e54 itemSprites_894_[4];
 };
 
-// USA: func_ov006_021570b4
-extern "C" ARM int func_ov006_021570b4(char* arg0) {
-    Struct_ov006_02154614* var0 = (Struct_ov006_02154614*)arg0;
-    Struct_ov006_02156e54* var1 = var0->itemSprites_894_;
-    int var2 = 0;
-    for (unsigned char var3 = 0; var3 < 4; var3++, var1++) {
-        var2 = (var2 | var1->unknown_7a_) != 0;
+// USA: IsAnyItemSpriteLoadPending_ov006_021570b4
+extern "C" ARM int IsAnyItemSpriteLoadPending_ov006_021570b4(char* krakPotMainScreen) {
+    Struct_ov006_02154614* mainScreen = (Struct_ov006_02154614*)krakPotMainScreen;
+    Struct_ov006_02156e54* itemSprite = mainScreen->itemSprites_894_;
+    int isLoadPending = 0;
+    for (unsigned char i = 0; i < 4; i++, itemSprite++) {
+        isLoadPending = (isLoadPending | itemSprite->unknown_7a_) != 0;
     }
-    return var2;
+    return isLoadPending;
 }

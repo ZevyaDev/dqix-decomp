@@ -14,7 +14,7 @@ extern char gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, gCon
 extern "C" int ParseHTTPResponse_ov031_02218b8c(void*, int);
 extern "C" int func_ov031_0221712c();
 extern "C" int func_ov031_0221c208(void*, int);
-extern "C" void func_ov031_0221c258(void*);
+extern "C" void ReplaceFallbackUserIdAndPassword_ov031_0221c258(void*);
 extern "C" bool GenerateAndSaveWifiCredentials_ov031_0221c1c4(int);
 // USA: ProcessAccountResponse_ov031_02216f54
 extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
@@ -42,7 +42,7 @@ extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
     }
     switch (resultCode) {
     case 0x4e88: {
-        func_ov031_0221c258(&data_ov031_0224e5f4);
+        ReplaceFallbackUserIdAndPassword_ov031_0221c258(&data_ov031_0224e5f4);
         gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e88;
         return 16;
     }

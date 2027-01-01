@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define func_ov013_0218678c func_ov013_02187ab8
-#endif
 
 #include <globaldefs.h>
 #include "Input/Input.h"
@@ -62,23 +59,23 @@ struct Struct_ov013_021846a0_2 {
     unsigned char cursorSpriteFlags_6bc_;
 };
 
-// USA: func_ov013_0218678c
-extern "C" ARM void func_ov013_0218678c(Struct_ov013_021846a0_2* arg0) {
-    arg0->cursorSpriteFlags_6bc_ &= ~1;
-    arg0->unknown_638_[2] = 0;
+// USA: CloseSkillPointAllocationMessageWindowOnInput_ov013_0218678c
+extern "C" ARM void CloseSkillPointAllocationMessageWindowOnInput_ov013_0218678c(Struct_ov013_021846a0_2* allocationWindows) {
+    allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
+    allocationWindows->unknown_638_[2] = 0;
 
-    if (arg0->unknown_63d_ != arg0->state_63c_) return;
+    if (allocationWindows->unknown_63d_ != allocationWindows->state_63c_) return;
 
     if (!g_keyManager.TestKeysPressed(0x613) && !g_touchInput.IsPressed()) {
         return;
     }
 
-    arg0->state_63c_ = 1;
+    allocationWindows->state_63c_ = 1;
     g_keyManager.CancelCurrentKeyRepeat();
-    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)arg0->unknown_38_, 2);
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_38_, 0);
-    arg0->unknown_638_[1] = 0;
-    arg0->cursorSpriteFlags_6bc_ &= ~1;
-    SetSkillPointAllocationWindowCursorMark_ov013_02186c64(arg0, 0, 0);
-    OpenSkillPointAllocationStatusWindow_ov013_02185cc0(arg0);
+    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)allocationWindows->unknown_38_, 2);
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)allocationWindows->unknown_38_, 0);
+    allocationWindows->unknown_638_[1] = 0;
+    allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
+    SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 0);
+    OpenSkillPointAllocationStatusWindow_ov013_02185cc0(allocationWindows);
 }

@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02204878
-extern "C" ARM char* func_ov031_02204878(char* arg0) {
-    unsigned char var0 = *arg0++;
-    if (var0 != 0) {
+// USA: SkipDNSName_ov031_02204878
+extern "C" ARM char* SkipDNSName_ov031_02204878(char* replyPosition) {
+    unsigned char partLengthByte = *replyPosition++;
+    if (partLengthByte != 0) {
         do {
-            if ((var0 & 0xc0) == 0xc0) {
-                return arg0 + 1;
+            if ((partLengthByte & 0xc0) == 0xc0) {
+                return replyPosition + 1;
             }
-            arg0 += var0;
-            var0 = *arg0++;
-        } while (var0 != 0);
+            replyPosition += partLengthByte;
+            partLengthByte = *replyPosition++;
+        } while (partLengthByte != 0);
     }
-    return arg0;
+    return replyPosition;
 }

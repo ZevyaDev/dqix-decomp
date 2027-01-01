@@ -4,7 +4,7 @@ struct Struct_ov031_0223e54c {
     signed char decodedBytes_0_[3];
     unsigned char encodedCharacters_3_[4];
 };
-extern "C" int func_ov031_0223e38c(unsigned char*, const char*, int);
+extern "C" int ReadBase64Group_ov031_0223e38c(unsigned char*, const char*, int);
 extern "C" int func_ov031_0223e3d4(unsigned char);
 
 // USA: DecodeBase64_ov031_0223e54c
@@ -14,7 +14,7 @@ extern "C" ARM int DecodeBase64_ov031_0223e54c(signed char* outBytes, const char
     int groupLength;
     int decodedLength;
     decodedLength = 0;
-    groupLength = func_ov031_0223e38c(group.encodedCharacters_3_, encodedText, 4);
+    groupLength = ReadBase64Group_ov031_0223e38c(group.encodedCharacters_3_, encodedText, 4);
     digit = decodedLength;
     while (groupLength > 0 && digit >= 0) {
         group.decodedBytes_0_[0] = 0;
@@ -48,7 +48,7 @@ extern "C" ARM int DecodeBase64_ov031_0223e54c(signed char* outBytes, const char
         decodedLength += groupLength - 1;
         remainingLength -= 4;
         if (remainingLength <= 0) break;
-        groupLength = func_ov031_0223e38c(group.encodedCharacters_3_, encodedText, 4);
+        groupLength = ReadBase64Group_ov031_0223e38c(group.encodedCharacters_3_, encodedText, 4);
     }
     return decodedLength;
 }

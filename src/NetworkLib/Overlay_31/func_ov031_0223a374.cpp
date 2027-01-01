@@ -18,10 +18,10 @@ extern const char gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc[];
 extern const char gWirelessFinalizeStateLogFormat_ov031_0224c520[];
 
 extern "C" void SetWirelessState_ov031_02239368(int);
-extern "C" int func_ov031_02239a24();
+extern "C" int StopWirelessKeySharingIfActive_ov031_02239a24();
 extern "C" int func_ov031_02239a74();
 extern "C" int ResetWirelessOrMarkFailed_ov031_0223a358();
-extern "C" int func_ov031_02239924();
+extern "C" int StopWirelessKeySharing_ov031_02239924();
 extern "C" int func_ov031_02239954();
 
 // USA: StopWirelessSession_ov031_0223a374
@@ -50,7 +50,7 @@ extern "C" ARM void StopWirelessSession_ov031_0223a374(void) {
     SetWirelessState_ov031_02239368(3);
     switch (data_ov031_02290d18.pWirelessSession_4_->connectMode_44_) {
     case 3:
-        if (func_ov031_02239a24() == 0) {
+        if (StopWirelessKeySharingIfActive_ov031_02239a24() == 0) {
             ResetWirelessOrMarkFailed_ov031_0223a358();
         }
         break;
@@ -61,7 +61,7 @@ extern "C" ARM void StopWirelessSession_ov031_0223a374(void) {
         }
         break;
     case 2:
-        if (func_ov031_02239924() == 0) {
+        if (StopWirelessKeySharing_ov031_02239924() == 0) {
             ResetWirelessOrMarkFailed_ov031_0223a358();
         }
         break;

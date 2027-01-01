@@ -64,7 +64,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" void UpdateActiveZoneMonsterSpawns_ov017_021a205c(GameResources*);
 extern "C" int TryStartFieldBattle_ov017_02196430(GameResources*);
 extern "C" int TryStartShipEncounter_ov017_02196c4c(GameResources*);
-extern "C" void func_ov017_021c25ac(GameResources*);
+extern "C" void TryDropObjectsIntoPitfalls_ov017_021c25ac(GameResources*);
 extern "C" void UpdateInteractionTarget_ov017_021a476c(GameResources*);
 extern "C" void UpdateZoneFeatureInteractions_ov017_0219755c(unsigned char*);
 extern "C" void UpdateFieldMenuButtons_ov017_021a51a4(GameResources*);
@@ -80,7 +80,7 @@ extern "C" void UpdateVehicleEffectLoadOrEffects_020da2fc(Struct_ov017_021d82fc_
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
 extern "C" void UpdateMemberContactsAndMonsterCollision_ov017_02192700(GameResources*);
 extern "C" void UpdateTimedMessageQueue_020d7b04(Struct_0214e34c*);
-extern "C" void func_ov028_021d9734();
+extern "C" void UpdateStaffRollWhileLoading_ov028_021d9734();
 extern "C" void UpdateZoneExits_ov017_0219ca88(GameResources*);
 extern "C" void RevivePendingPartyMembers_ov017_02191bdc(unsigned char*, int);
 extern "C" void UpdateGestureMenu_ov017_02199f08(GameResources*);
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     int countdownBattleResult = TryStartShipEncounter_ov017_02196c4c(gameResources);
     if (fieldBattleResult == 2 || countdownBattleResult == 2) gameResources->unknown_42e3_[5] = 0;
     if (!isTitleScreen) {
-        func_ov017_021c25ac(gameResources);
+        TryDropObjectsIntoPitfalls_ov017_021c25ac(gameResources);
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3 &&
             GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 2 && !gameResources->unknown_3658_[0]) {
             UpdateInteractionTarget_ov017_021a476c(gameResources);
@@ -176,7 +176,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (!TestFlags00(gameResources, 128))
             UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[2]);
         UpdateTimedMessageQueue_020d7b04(timedMessageQueue);
-        if (TestFlags00(gameResources, 0x1000)) func_ov028_021d9734();
+        if (TestFlags00(gameResources, 0x1000)) UpdateStaffRollWhileLoading_ov028_021d9734();
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(1);
     }
     UpdateZoneExits_ov017_0219ca88(gameResources);

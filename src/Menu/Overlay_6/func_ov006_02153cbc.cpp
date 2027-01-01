@@ -17,8 +17,8 @@ struct Struct_ov006_02153cbc_3 {
     char unknown_68_[0x48];
 };
 extern "C" {
-void func_ov006_02153e54(Struct_ov006_02153cbc*);
-void func_ov006_02153e8c(void*, Struct_ov006_02153cbc*);
+void ResetAlchemyRecipeState_ov006_02153e54(Struct_ov006_02153cbc*);
+void StoreKrakPotRecipeState_ov006_02153e8c(void*, Struct_ov006_02153cbc*);
 int UpdateAlchenomiconCount_ov006_02154138(void*);
 bool GetAlchemyRecipeStates_020ac2d4(int, short*, Struct_ov006_02153cbc*, int);
 void SetAlchemyRecipeStates_020ac104(void*, Struct_ov006_02153cbc*, int);
@@ -34,24 +34,24 @@ extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, sho
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
     Struct_ov006_02153cbc recipeState;
-    func_ov006_02153e54(&recipeState);
+    ResetAlchemyRecipeState_ov006_02153e54(&recipeState);
     if (GetAlchemyRecipeStates_020ac2d4(0, &madeRecipeId, &recipeState, 1)) {
         recipeState.isMade_2_0_ = 1;
         recipeState.isKnown_2_1_ = 1;
         SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &recipeState, 1);
-        func_ov006_02153e8c(recipeBook, &recipeState);
+        StoreKrakPotRecipeState_ov006_02153e8c(recipeBook, &recipeState);
         if (recipeList) {
             Struct_ov006_02153cbc_2* madeRecipe = FindAlchemyRecipe_02071d60(recipeList, madeRecipeId);
             if (madeRecipe) madeRecipe->statBoundsFlagsAndSubcategory_10_ |= 0x400000;
         }
     }
     if (baseRecipeId > 0) {
-        func_ov006_02153e54(&recipeState);
+        ResetAlchemyRecipeState_ov006_02153e54(&recipeState);
         if (GetAlchemyRecipeStates_020ac2d4(0, &baseRecipeId, &recipeState, 1)) {
             recipeState.recipeId_0_ = baseRecipeId;
             recipeState.isKnown_2_1_ = 1;
             SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &recipeState, 1);
-            func_ov006_02153e8c(recipeBook, &recipeState);
+            StoreKrakPotRecipeState_ov006_02153e8c(recipeBook, &recipeState);
             if (recipeList) {
                 Struct_ov006_02153cbc_2* baseRecipe = FindAlchemyRecipe_02071d60(recipeList, baseRecipeId);
                 if (baseRecipe) baseRecipe->statBoundsFlagsAndSubcategory_10_ |= 0x400000;

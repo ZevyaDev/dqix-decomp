@@ -24,7 +24,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
-extern "C" void func_ov025_021ed5f0(char* arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueBattleMessageAmount_ov025_021ed5f0(char* messageQueue, int amount, int amountKind, int serial);
 
 // USA: QueueResultMessages_ov025_021eaf48
 extern "C" ARM void QueueResultMessages_ov025_021eaf48(char* bactResources, int entryIndex, int listOrder, struct Struct_ov025_021eaf48_2* result) {
@@ -44,7 +44,7 @@ extern "C" ARM void QueueResultMessages_ov025_021eaf48(char* bactResources, int 
     while (message != 0) {
         int serial = QueueBattleMessage_ov025_021ed380(bactResources + 0x1e8 + 0x400, message->messageId_0_, targetIndex, 3, (int)result, actorIndex, 0);
         if (message->messageId_0_ == 0x172) {
-            func_ov025_021ed5f0(bactResources + 0x1e8 + 0x400, result->amount_c_, 4, serial);
+            QueueBattleMessageAmount_ov025_021ed5f0(bactResources + 0x1e8 + 0x400, result->amount_c_, 4, serial);
         }
         message = message->pNext_4_;
     }

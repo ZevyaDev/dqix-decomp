@@ -37,7 +37,7 @@ extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, in
 extern "C" void ApplyPendingCombatantUpdates_ov025_021eb8e8(char* state);
 extern "C" void AimBattleCameraAtLineup_ov000_0216d600(char* camera, int isEnemyLineup, int isWideAngle, int eyeOffsetMode, float eyeOffsetX, float eyeOffsetY, float eyeOffsetZ, unsigned char isPresetUsed);
 extern "C" void AimBattleCameraAtActor_ov000_0216d90c(char* camera, int actorIndex);
-extern "C" void func_ov025_021eba60(char* arg0);
+extern "C" void RequestActorToFaceTarget_ov025_021eba60(char* state);
 extern "C" void AimBattleCameraBetweenCombatants_ov000_0216da34(char* camera, int actorIndex, int targetIndex);
 extern "C" struct Random* GetBattle_ov000_02160ef8(unsigned char* battleScene);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
@@ -77,7 +77,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
     case 1:
         if (actor == 0) return 1;
         AimBattleCameraAtActor_ov000_0216d90c(battleCamera, actor->combatantIndex_20_);
-        func_ov025_021eba60(state);
+        RequestActorToFaceTarget_ov025_021eba60(state);
         break;
     case 2:
         if (actor == 0 || target == 0) return 1;
@@ -103,7 +103,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
         float distanceScale = command->unknown_14_;
         float targetHeightScale = command->unknown_10_;
         AimBattleCameraAtCombatant_ov000_0216df00(battleCamera, actor->combatantIndex_20_, isCameraSetByScript, targetHeightScale, distanceScale);
-        func_ov025_021eba60(state);
+        RequestActorToFaceTarget_ov025_021eba60(state);
         isCameraSetByScript = 1;
         break;
     }
@@ -114,7 +114,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
         float distanceScale = command->unknown_14_;
         float targetHeightScale = command->unknown_10_;
         AimBattleCameraAtCombatant_ov000_0216df00(battleCamera, target->unknown_e_, isCameraSetByScript, targetHeightScale, distanceScale);
-        func_ov025_021eba60(state);
+        RequestActorToFaceTarget_ov025_021eba60(state);
         isCameraSetByScript = 1;
         break;
     }

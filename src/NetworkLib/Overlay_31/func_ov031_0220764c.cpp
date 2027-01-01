@@ -26,7 +26,7 @@ extern Struct_ov031_0224e234_3 gResolvedHostAddress_ov031_0224e234;
 extern char gIPStackConfigStorage_ov031_0224e274;
 extern "C" void* func_ov031_022075f4(unsigned int);
 extern "C" void func_ov031_02207620(void*);
-extern "C" void func_ov031_02204dbc(void*);
+extern "C" void StartIPStackAndSocketsIfNotStarted_ov031_02204dbc(void*);
 // USA: StartIPStack_ov031_0220764c
 extern "C" ARM void StartIPStack_ov031_0220764c(Struct_ov031_0220764c* startupSettings) {
     gResolvedHostAddress_ov031_0224e234.isAddressAutomatic_40_ = startupSettings->isAddressAutomatic_c_ == 1;
@@ -42,5 +42,5 @@ extern "C" ARM void StartIPStack_ov031_0220764c(Struct_ov031_0220764c* startupSe
     gResolvedHostAddress_ov031_0224e234.socketCommandCount_60_ = 0x40;
     gResolvedHostAddress_ov031_0224e234.packetSizeLimit_70_ = startupSettings->packetSizeLimit_2c_;
     gResolvedHostAddress_ov031_0224e234.receiveBufferSize_74_ = startupSettings->receiveBufferSize_30_;
-    func_ov031_02204dbc(&gIPStackConfigStorage_ov031_0224e274);
+    StartIPStackAndSocketsIfNotStarted_ov031_02204dbc(&gIPStackConfigStorage_ov031_0224e274);
 }

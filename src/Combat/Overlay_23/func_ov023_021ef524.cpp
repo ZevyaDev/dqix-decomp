@@ -85,7 +85,7 @@ extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*
 extern "C" Struct_ov000_0217964c_2* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" int IsJinglePlaying_0209ca2c(void*);
-extern "C" void func_ov023_021f00f4(int*, int, int, int);
+extern "C" void SetVector3fixComponents_ov023_021f00f4(int*, int, int, int);
 extern "C" Vector3fix GetCombatantLineupPosition_02049b54(Combatant_02049b54_2*);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char*);
 extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
@@ -153,7 +153,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         int var12 = 0;
         int var13 = 0;
         Vector3fix var14;
-        func_ov023_021f00f4(&var14.x, 0, 0, 0);
+        SetVector3fixComponents_ov023_021f00f4(&var14.x, 0, 0, 0);
         for (int var15 = 0; var15 < arg0->unknown_701e_; ++var15) {
             Struct_ov000_0217964c_2* var16 = GetEnemyByIndex_0200fea4(var0, arg0->unknown_7020_[var15]);
             var16->position_ = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)var16);
@@ -173,10 +173,10 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         var14.z = fix32_Divide(var14.z, arg0->unknown_701e_ << 12);
         SetBattlingPartyMembersVisible_ov000_02163b90(arg0, 0);
         Vector3fix var18;
-        func_ov023_021f00f4(&var18.x, var14.x, var14.y + fix32_Divide(var13, 0x2000), var14.z);
+        SetVector3fixComponents_ov023_021f00f4(&var18.x, var14.x, var14.y + fix32_Divide(var13, 0x2000), var14.z);
         int var19 = inline_ov023_021ef524(var12, var11);
         Vector3fix var20;
-        func_ov023_021f00f4(&var20.x, var18.x, var18.y, var18.z + var19);
+        SetVector3fixComponents_ov023_021f00f4(&var20.x, var18.x, var18.y, var18.z + var19);
         arg0->unknown_b94_.target_10_ = var18;
         arg0->unknown_b94_.eye_4_ = var20;
         ComputeCameraOrbit_0202ea4c(&arg0->unknown_b94_);

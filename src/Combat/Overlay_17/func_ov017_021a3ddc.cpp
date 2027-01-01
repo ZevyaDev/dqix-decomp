@@ -12,9 +12,9 @@ extern "C" void DrawPattyPavoMenuTask3D_ov017_021b6b44(Struct_ov017_021a3ddc_2* 
 extern "C" void DrawCompanionCreationTask3D_ov003_0217eedc(int* task);
 
 struct Struct_ov017_021a3ddc_3;
-extern "C" void func_ov017_021afa9c(Struct_ov017_021a3ddc_3* arg0);
+extern "C" void DrawPlayerJoinTask3D_ov017_021afa9c(Struct_ov017_021a3ddc_3* task);
 
-extern "C" void func_ov017_021c0520(void* arg0);
+extern "C" void DrawDefeatedMonsterListTask3D_ov017_021c0520(void* task);
 extern "C" void DrawBattleRecordsTask3D_ov017_021c1208(void* task);
 
 struct Struct_ov003_0217f230;
@@ -43,10 +43,10 @@ extern "C" ARM void func_ov017_021a3ddc(void* arg0, void* arg1) {
 		DrawCompanionCreationTask3D_ov003_0217eedc((int*)arg1);
 		break;
 	case 0x26:
-		func_ov017_021afa9c((Struct_ov017_021a3ddc_3*)arg1);
+		DrawPlayerJoinTask3D_ov017_021afa9c((Struct_ov017_021a3ddc_3*)arg1);
 		break;
 	case 0x28:
-		func_ov017_021c0520(arg1);
+		DrawDefeatedMonsterListTask3D_ov017_021c0520(arg1);
 		break;
 	case 0x29:
 		DrawBattleRecordsTask3D_ov017_021c1208(arg1);

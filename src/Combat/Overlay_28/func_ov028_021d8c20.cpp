@@ -17,7 +17,7 @@ extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* sav
 
 extern "C" int LoadToMainBG1CharacterData(int arg0, int arg1, unsigned int arg2);
 
-extern "C" void func_ov028_021d98d4(void* arg0);
+extern "C" void ResetStaffRollPlayerLineList_ov028_021d98d4(void* staffRollPlayer);
 extern "C" void ResetStaffRollPlayer_ov028_021d8b90(void* staffRollPlayer);
 
 // USA: CloseStaffRoll_ov028_021d8c20
@@ -44,7 +44,7 @@ extern "C" ARM void CloseStaffRoll_ov028_021d8c20(char* staffRollPlayer) {
         LoadToMainBG1CharacterData((int)characterData, 0, 0x20);
     }
 
-    func_ov028_021d98d4(staffRollPlayer);
+    ResetStaffRollPlayerLineList_ov028_021d98d4(staffRollPlayer);
 
     unsigned int* resourceFlags = (unsigned int*)gameResources;
     ClearFlags00((GameResources*)resourceFlags, ~0u);

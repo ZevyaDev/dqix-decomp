@@ -5,9 +5,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov015_02191f04 func_ov015_02192a48
-#endif
 
 struct Struct_02029634;
 
@@ -52,58 +49,58 @@ extern char gMemoryViewOffLabel_ov015_02194396[];
 extern char gFloorOnLabel_ov015_jpn_02194ec3[];
 #endif
 
-// USA: func_ov015_02191f04
-extern "C" ARM void func_ov015_02191f04(Struct_ov015_02190acc* arg0)
+// USA: ToggleViewerInfoOption_ov015_02191f04
+extern "C" ARM void ToggleViewerInfoOption_ov015_02191f04(Struct_ov015_02190acc* scene)
 {
-    int var0 = GetTextMenuCursorRow_ov015_02191284(&arg0->unknown_2c4_);
-    void* var1 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, arg0->unknown_2c4_.cursorIndex_60_);
-    switch (var0)
+    int entryIndex = GetTextMenuCursorRow_ov015_02191284(&scene->unknown_2c4_);
+    void* textMenuEntry = GetTextMenuEntry_0202a9ac((Struct_02029634*)&scene->unknown_2c4_, scene->unknown_2c4_.cursorIndex_60_);
+    switch (entryIndex)
     {
     case 0:
     {
-        arg0->unknown_19c_ = !arg0->unknown_19c_;
-        if (arg0->unknown_19c_)
-            SetTextMenuEntryText_020294cc(var1, gViewpointOnLabel_ov015_0219432e);
+        scene->unknown_19c_ = !scene->unknown_19c_;
+        if (scene->unknown_19c_)
+            SetTextMenuEntryText_020294cc(textMenuEntry, gViewpointOnLabel_ov015_0219432e);
         else
-            SetTextMenuEntryText_020294cc(var1, gViewpointOffLabel_ov015_02194338);
+            SetTextMenuEntryText_020294cc(textMenuEntry, gViewpointOffLabel_ov015_02194338);
         break;
     }
     case 1:
-        arg0->unknown_19d_ = arg0->unknown_19d_ == 0;
+        scene->unknown_19d_ = scene->unknown_19d_ == 0;
 #if defined(jpn)
-        if (arg0->unknown_19d_)
-            SetTextMenuEntryText_020294cc(var1, gFloorOnLabel_ov015_jpn_02194ec3);
+        if (scene->unknown_19d_)
+            SetTextMenuEntryText_020294cc(textMenuEntry, gFloorOnLabel_ov015_jpn_02194ec3);
         else
 #endif
-        SetTextMenuEntryText_020294cc(var1, gFloorOffLabel_ov015_02194342);
+        SetTextMenuEntryText_020294cc(textMenuEntry, gFloorOffLabel_ov015_02194342);
         break;
     case 2:
     {
-        arg0->unknown_19e_ = !arg0->unknown_19e_;
-        if (arg0->unknown_19e_)
-            SetTextMenuEntryText_020294cc(var1, gMonsterBoxOnLabel_ov015_0219434b);
+        scene->unknown_19e_ = !scene->unknown_19e_;
+        if (scene->unknown_19e_)
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMonsterBoxOnLabel_ov015_0219434b);
         else
-            SetTextMenuEntryText_020294cc(var1, gMonsterBoxOffLabel_ov015_0219435a);
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMonsterBoxOffLabel_ov015_0219435a);
         break;
     }
     case 3:
     {
-        arg0->unknown_19f_ = !arg0->unknown_19f_;
-        if (arg0->unknown_19f_)
-            SetTextMenuEntryText_020294cc(var1, gMotionSyncOnLabel_ov015_02194369);
+        scene->unknown_19f_ = !scene->unknown_19f_;
+        if (scene->unknown_19f_)
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMotionSyncOnLabel_ov015_02194369);
         else
-            SetTextMenuEntryText_020294cc(var1, gMotionSyncOffLabel_ov015_02194378);
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMotionSyncOffLabel_ov015_02194378);
         break;
     }
     case 4:
     {
-        arg0->unknown_1a0_ = !arg0->unknown_1a0_;
-        if (arg0->unknown_1a0_)
-            SetTextMenuEntryText_020294cc(var1, gMemoryViewOnLabel_ov015_02194387);
+        scene->unknown_1a0_ = !scene->unknown_1a0_;
+        if (scene->unknown_1a0_)
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMemoryViewOnLabel_ov015_02194387);
         else
-            SetTextMenuEntryText_020294cc(var1, gMemoryViewOffLabel_ov015_02194396);
+            SetTextMenuEntryText_020294cc(textMenuEntry, gMemoryViewOffLabel_ov015_02194396);
         break;
     }
     }
-    arg0->isRedrawNeeded_350_ = 1;
+    scene->isRedrawNeeded_350_ = 1;
 }

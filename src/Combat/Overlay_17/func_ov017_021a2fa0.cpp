@@ -37,7 +37,7 @@ extern "C" int LoadGrottoEntrance_0208f588(Struct_ov017_021a2fa0* grottoEntrance
 extern "C" int ShowGrottoEntrance_0208f748(Struct_ov017_021a2fa0* grottoEntrance, int arg1);
 extern "C" void LoadZoneMonsterModelTemplates_ov017_021a28a8(unsigned char* gameResources);
 extern "C" void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameResources, int npcCompanionKind);
-extern "C" void func_ov017_021ce494(void);
+extern "C" void SendNPCCompanionRequest_ov017_021ce494(void);
 
 // USA: ReloadFieldObjects_ov017_021a2fa0
 extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResources) {
@@ -87,6 +87,6 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     if (party->npcCompanionKind_f7d_ != 0) {
         QueueNPCCompanionLoad_ov017_021913d0(gameResources, party->npcCompanionKind_f7d_);
     } else {
-        func_ov017_021ce494();
+        SendNPCCompanionRequest_ov017_021ce494();
     }
 }

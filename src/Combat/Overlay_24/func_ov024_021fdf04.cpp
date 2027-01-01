@@ -98,7 +98,7 @@ extern const Struct_ov024_021fefea gActionPickModes_ov024_021fefea[];
 
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" void* GetActionTables_020797dc();
-extern "C" void func_ov024_021f8bd8(Struct_ov024_021fdf04_5*, float*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*);
+extern "C" void EstimateActionHitChance_ov024_021f8bd8(Struct_ov024_021fdf04_5*, float*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*);
 extern "C" void __clear(void*, int);
 struct Struct_ov024_021fa7ec_7;
 extern "C" int HasSpellResistanceBuff_ov024_021fb460(Struct_ov024_021fa7ec_7*);
@@ -133,7 +133,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
     if (actionData->targetSide_9_0_ == 2) return;
 
     float baseChance = 1.0f;
-    func_ov024_021f8bd8(tacticAI, &baseChance, actor, actionData);
+    EstimateActionHitChance_ov024_021f8bd8(tacticAI, &baseChance, actor, actionData);
 
     int enemyCount = tacticAI->enemyCount_9c_;
     float chances[8];

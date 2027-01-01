@@ -12,7 +12,7 @@ struct Struct_ov027_021e33ec_4 {
 extern struct Struct_ov027_021e33ec_4 gMultibootParent_ov027_021e33ec;
 
 extern "C" int SendMultibootDatalessPacket_ov027_021d96c4(unsigned char packetType, int childMask);
-extern "C" int func_ov027_021d9704(void);
+extern "C" int SendMultibootROMInfo_ov027_021d9704(void);
 extern "C" int SendMultibootFileBlock_ov027_021d9940(void);
 extern "C" void func_020ca390(int val, void *dst, unsigned int nBytes);
 
@@ -47,7 +47,7 @@ extern "C" ARM int SendNextMultibootPacket_ov027_021d9bdc(void) {
 	} else if (childMasks[2] != 0) {
 		sendResult = SendMultibootDatalessPacket_ov027_021d96c4(2, childMasks[2]);
 	} else if (childMasks[1] != 0) {
-		sendResult = func_ov027_021d9704();
+		sendResult = SendMultibootROMInfo_ov027_021d9704();
 	} else {
 		sendResult = SendMultibootFileBlock_ov027_021d9940();
 	}

@@ -21,7 +21,7 @@ extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* 
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-struct Struct_ov015_02192064 { void* unknown_0_; struct Struct_ov015_02192064* pNext_4_; };
+struct Struct_ov015_02192064 { void* pModel_0_; struct Struct_ov015_02192064* pNext_4_; };
 
 struct Struct_ov015_02192064_2 {
     char unknown_0_[0x2c];
@@ -30,55 +30,55 @@ struct Struct_ov015_02192064_2 {
     int pSelectedModel_34_;
     unsigned char removedModelType_38_;
     char unknown_39_[0x1a4 - 0x39];
-    int unknown_1a4_;
+    int menuPage_1a4_;
     char unknown_1a8_[0x2b0 - 0x1a4 - 4];
-    short unknown_2b0_;
+    short optionModelListCursorRow_2b0_;
 };
 
-// USA: func_ov015_02192064
-extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, int arg1) {
-    int var0 = arg0->pSelectedModel_34_;
-    if (var0 == 0) {
+// USA: ApplyViewerModelOption_ov015_02192064
+extern "C" ARM void ApplyViewerModelOption_ov015_02192064(struct Struct_ov015_02192064_2* scene, int entryIndex) {
+    int selectedModel = scene->pSelectedModel_34_;
+    if (selectedModel == 0) {
         return;
     }
-    switch (arg1) {
+    switch (entryIndex) {
     case 0: {
-        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
-        arg0->unknown_1a4_ = 0x27;
-        BuildViewerMenu_ov015_02192700(arg0, 0);
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)scene, scene->menuPage_1a4_);
+        scene->menuPage_1a4_ = 0x27;
+        BuildViewerMenu_ov015_02192700(scene, 0);
         return;
     }
     case 1: {
-        struct Struct_ov015_02192064* var1 = arg0->pFirstModelNode_2c_;
-        struct Struct_ov015_02192064* var2 = 0;
-        while (var1 != 0) {
-            if ((int)var1->unknown_0_ == var0) {
+        struct Struct_ov015_02192064* modelNode = scene->pFirstModelNode_2c_;
+        struct Struct_ov015_02192064* previousNode = 0;
+        while (modelNode != 0) {
+            if ((int)modelNode->pModel_0_ == selectedModel) {
                 break;
             }
-            var2 = var1;
-            var1 = var1->pNext_4_;
+            previousNode = modelNode;
+            modelNode = modelNode->pNext_4_;
         }
 
-        if (var1 != 0) {
-            struct Struct_ov015_02192064* var3 = var1->pNext_4_;
-            FreeViewerModelBuffers_ov015_0218f0c4(var1->unknown_0_);
-            func_02012da4(&gMainHeap_02114e20, var1->unknown_0_);
-            func_02012da4(&gMainHeap_02114e20, var1);
-            if (var2 != 0) {
-                var2->pNext_4_ = var3;
+        if (modelNode != 0) {
+            struct Struct_ov015_02192064* nextNode = modelNode->pNext_4_;
+            FreeViewerModelBuffers_ov015_0218f0c4(modelNode->pModel_0_);
+            func_02012da4(&gMainHeap_02114e20, modelNode->pModel_0_);
+            func_02012da4(&gMainHeap_02114e20, modelNode);
+            if (previousNode != 0) {
+                previousNode->pNext_4_ = nextNode;
             } else {
-                arg0->pFirstModelNode_2c_ = var3;
+                scene->pFirstModelNode_2c_ = nextNode;
             }
-            if (arg0->pSelectedModel_34_ == (int)arg0->pCurrentModel_30_) {
-                arg0->removedModelType_38_ = *((unsigned char*)arg0->pCurrentModel_30_ + 0x1c);
-                arg0->pCurrentModel_30_ = 0;
+            if (scene->pSelectedModel_34_ == (int)scene->pCurrentModel_30_) {
+                scene->removedModelType_38_ = *((unsigned char*)scene->pCurrentModel_30_ + 0x1c);
+                scene->pCurrentModel_30_ = 0;
             }
-            arg0->pSelectedModel_34_ = 0;
+            scene->pSelectedModel_34_ = 0;
         }
 
-        arg0->unknown_2b0_ = 0;
-        arg0->unknown_1a4_ = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
-        BuildViewerMenu_ov015_02192700(arg0, 0);
+        scene->optionModelListCursorRow_2b0_ = 0;
+        scene->menuPage_1a4_ = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)scene);
+        BuildViewerMenu_ov015_02192700(scene, 0);
         break;
     }
     }

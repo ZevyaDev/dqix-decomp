@@ -16,8 +16,8 @@
 struct Struct_ov006_021536e0;
 struct Struct_ov006_02154614;
 
-extern "C" void func_ov006_021547c8(Struct_ov006_02154614*);
-extern "C" void func_ov006_02153730(Struct_ov006_021536e0*);
+extern "C" void ReleaseKrakPotMainScreen_ov006_021547c8(Struct_ov006_02154614*);
+extern "C" void ClearKrakPotRecipeBook_ov006_02153730(Struct_ov006_021536e0*);
 extern "C" char* GetMessageWindow_020421a0();
 
 struct KrakPotMenu_ov006_02157a60 {
@@ -68,7 +68,7 @@ extern "C" ARM void ReleaseKrakPotMenu_ov006_02157cc0(KrakPotMenu_ov006_02157a60
 {
     if (menu->unknown_10_ != 0)
     {
-        func_ov006_021547c8(menu->unknown_10_);
+        ReleaseKrakPotMainScreen_ov006_021547c8(menu->unknown_10_);
         menu->unknown_10_ = 0;
     }
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
@@ -82,7 +82,7 @@ extern "C" ARM void ReleaseKrakPotMenu_ov006_02157cc0(KrakPotMenu_ov006_02157a60
         backgroundLoader->RemoveTask(menu->unknown_358_);
         menu->unknown_358_ = -1;
     }
-    func_ov006_02153730((Struct_ov006_021536e0*)menu->unknown_74_);
+    ClearKrakPotRecipeBook_ov006_02153730((Struct_ov006_021536e0*)menu->unknown_74_);
     *(int*)(GetMessageWindow_020421a0() + R(0x228, 0x2d8)) = 0;
     if (menu->pAllocators_c_ == 0)
         return;

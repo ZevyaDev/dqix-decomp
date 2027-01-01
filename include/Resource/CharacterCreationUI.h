@@ -100,12 +100,12 @@ struct CompanionCreationMenu_ov009_021842a0 {
     unsigned char unknown_1d8_[0x20];
     Struct_ov023_021d9c7c windowManagers_1f8_[2];
     unsigned char unknown_370_[0x7d8 - 0x370];
-    SpriteSet_0205ac40* unknown_7d8_;
+    SpriteSet_0205ac40* pMainSpriteSet_7d8_;
     Metatile_0205ac40_2* unknown_7dc_;
-    SpriteList_0205a254* unknown_7e0_;
+    SpriteList_0205a254* pMainSpriteList_7e0_;
     SpriteSet_0205ac40* pSubSpriteSet_7e4_;
     Metatile_0205ac40_2* pSubMetatiles_7e8_;
-    SpriteList_0205a254* unknown_7ec_;
+    SpriteList_0205a254* pSubSpriteList_7ec_;
     unsigned char unknown_7f0_[0x7f8 - 0x7f0];
     void* pShownModel_7f8_;
     void* pNextModel_7fc_;

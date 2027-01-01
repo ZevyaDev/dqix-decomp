@@ -25,7 +25,7 @@ struct Struct_ov023_021f4c04 {
     char unknown1_0_[0x9a0];
 #endif
 
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
 struct EffectParams_02078398_2 {
@@ -71,9 +71,9 @@ struct BattleScene_ov000_02160da0 {
 
     signed char unknown_7728_;
     char unknown_7729_[0x1];
-    short unknown_772a_;
-    short unknown_772c_;
-    signed char unknown_772e_;
+    short surpriseEffectLoadTaskId_772a_;
+    short surpriseEffectObjectIndex_772c_;
+    signed char surpriseMessageStep_772e_;
     char unknown_772f_[0x1d];
     SafeAllocator unknown_774c_;
     TextureVRAMArea_0203d028 unknown_7760_;
@@ -90,48 +90,48 @@ int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator*
 
 extern char gEnemySurpriseEffectPath_ov026_021dedf0[];
 
-// USA: func_ov026_021db3d8
-extern "C" ARM void func_ov026_021db3d8(BattleScene_ov000_02160da0* arg0) {
-    if (arg0->pBattle_29c_->surpriseSide_8e49_ == 2) {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        void* var1 = GetEffectManager_02057924();
+// USA: UpdateEnemySurpriseEffect_ov026_021db3d8
+extern "C" ARM void UpdateEnemySurpriseEffect_ov026_021db3d8(BattleScene_ov000_02160da0* battleScene) {
+    if (battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        void* effectManager = GetEffectManager_02057924();
 
-        if (arg0->unknown_772e_ == 0) {
-            if (GetMessageWindow_020421a0()->unknown_9a0_ == 4) {
-                arg0->unknown_772e_ = 1;
+        if (battleScene->surpriseMessageStep_772e_ == 0) {
+            if (GetMessageWindow_020421a0()->messageState_9a0_ == 4) {
+                battleScene->surpriseMessageStep_772e_ = 1;
             }
-        } else if (arg0->unknown_772e_ == 1) {
-            if (GetMessageWindow_020421a0()->unknown_9a0_ == 5) {
-                arg0->unknown_772e_ = 2;
+        } else if (battleScene->surpriseMessageStep_772e_ == 1) {
+            if (GetMessageWindow_020421a0()->messageState_9a0_ == 5) {
+                battleScene->surpriseMessageStep_772e_ = 2;
             }
         }
 
-        if (arg0->unknown_7728_ == 0) {
-            arg0->unknown_774c_.Reset();
-            ((TextureArena*)(&arg0->unknown_7760_))->Reset();
-            arg0->unknown_772a_ = var0->QueueLoadFile(gEnemySurpriseEffectPath_ov026_021dedf0, &arg0->unknown_774c_);
-            arg0->unknown_7728_ = 1;
-        } else if (arg0->unknown_7728_ == 1) {
-            if (var0->GetTaskStatus(arg0->unknown_772a_)) {
-                void* var2;
-                unsigned int var3;
-                var0->GetLoadedFileByID(arg0->unknown_772a_, &var2, &var3);
-                AddEffectResource_02057e6c(var1, 0x13, &arg0->unknown_774c_, var2, var3, &arg0->unknown_7760_);
-                var0->RemoveTask(arg0->unknown_772a_);
-                arg0->unknown_7728_ = 2;
+        if (battleScene->unknown_7728_ == 0) {
+            battleScene->unknown_774c_.Reset();
+            ((TextureArena*)(&battleScene->unknown_7760_))->Reset();
+            battleScene->surpriseEffectLoadTaskId_772a_ = backgroundLoader->QueueLoadFile(gEnemySurpriseEffectPath_ov026_021dedf0, &battleScene->unknown_774c_);
+            battleScene->unknown_7728_ = 1;
+        } else if (battleScene->unknown_7728_ == 1) {
+            if (backgroundLoader->GetTaskStatus(battleScene->surpriseEffectLoadTaskId_772a_)) {
+                void* fileData;
+                unsigned int fileSize;
+                backgroundLoader->GetLoadedFileByID(battleScene->surpriseEffectLoadTaskId_772a_, &fileData, &fileSize);
+                AddEffectResource_02057e6c(effectManager, 0x13, &battleScene->unknown_774c_, fileData, fileSize, &battleScene->unknown_7760_);
+                backgroundLoader->RemoveTask(battleScene->surpriseEffectLoadTaskId_772a_);
+                battleScene->unknown_7728_ = 2;
             }
-        } else if (arg0->unknown_7728_ == 2 && arg0->unknown_772e_ == 2) {
-            EffectParams_02078398_2 var4;
-            InitEffectParams_02078484(&var4);
-            var4.isViewRelative_11_1_ = 1;
-            var4.animationFlags_10_ = 0;
-            var4.unknown_2c_.z = -0x3000;
-            var4.unknown_44_.x = 0x10a;
-            var4.unknown_44_.y = 0x10a;
-            var4.unknown_44_.z = 0x10a;
-            arg0->unknown_772c_ = PlayEffect_02057fb4(var1, 0x13, &var4);
-            arg0->unknown_772e_ = -1;
-            arg0->unknown_7728_ = -1;
+        } else if (battleScene->unknown_7728_ == 2 && battleScene->surpriseMessageStep_772e_ == 2) {
+            EffectParams_02078398_2 params;
+            InitEffectParams_02078484(&params);
+            params.isViewRelative_11_1_ = 1;
+            params.animationFlags_10_ = 0;
+            params.unknown_2c_.z = -0x3000;
+            params.unknown_44_.x = 0x10a;
+            params.unknown_44_.y = 0x10a;
+            params.unknown_44_.z = 0x10a;
+            battleScene->surpriseEffectObjectIndex_772c_ = PlayEffect_02057fb4(effectManager, 0x13, &params);
+            battleScene->surpriseMessageStep_772e_ = -1;
+            battleScene->unknown_7728_ = -1;
         }
     }
 }

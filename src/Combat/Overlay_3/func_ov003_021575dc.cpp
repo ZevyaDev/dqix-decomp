@@ -125,7 +125,7 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" void DestroyItemContext_0207cc0c(char* itemContext);
-extern "C" int func_ov023_021ed6cc(int arg0);
+extern "C" int IsAccoladeEarned_ov023_021ed6cc(int accoladeId);
 struct Struct_020a13c4;
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4*);
 extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
@@ -381,7 +381,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             Struct_ov003_021575dc_6* protagonistData = protagonist->pPartyMemberData_150_;
             if (protagonistData->revocationCounts_186_[(unsigned char)i] >= 0xa) {
                 short accoladeId = gVocationRevocationAccoladeIds_ov003_0217f2ce[i];
-                if (func_ov023_021ed6cc(accoladeId) == 0) {
+                if (IsAccoladeEarned_ov023_021ed6cc(accoladeId) == 0) {
                     idFilter[idFilterCount] = accoladeId;
                     idFilterCount++;
                 }

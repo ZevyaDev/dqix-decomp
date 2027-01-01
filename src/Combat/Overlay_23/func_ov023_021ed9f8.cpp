@@ -16,7 +16,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
-extern "C" void func_ov023_021f52c8(void* arg0);
+extern "C" void ClearExperienceAdjustTable_ov023_021f52c8(void* experienceAdjustTable);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void* panel);
 extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 extern "C" void UpdateResultPanel_ov023_021d8bb4(void* resultPanel);
@@ -98,7 +98,7 @@ extern "C" ARM void UpdateBattleEndSequence_ov023_021ed9f8(char* battleScene) {
     }
 
     if (isHostDisconnectHandled) {
-        func_ov023_021f52c8((char*)_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_ + 0xf4);
+        ClearExperienceAdjustTable_ov023_021f52c8((char*)_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_ + 0xf4);
         if (*(void**)(battleScene + Enum_ov023_021ed9f8_21896) != NULL) {
             CloseAndRedrawTextWindows_ov023_021d8b6c(*(void**)(battleScene + Enum_ov023_021ed9f8_21896));
             CloseResultPanel_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021ed9f8_21896));

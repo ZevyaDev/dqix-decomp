@@ -8,8 +8,8 @@ struct Struct_ov027_021e3424 {
 
 extern Struct_ov027_021e3424 gMultibootFragmentReceiver_ov027_021e3424;
 
-// USA: func_ov027_021dd5d4
-extern "C" ARM void func_ov027_021dd5d4(void* arg0) {
-	gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ = arg0;
-	VectorizedMemset(arg0, 0, 0x21c);
+// USA: InitMultibootFragmentBuffer_ov027_021dd5d4
+extern "C" ARM void InitMultibootFragmentBuffer_ov027_021dd5d4(void* receiveBuffer) {
+	gMultibootFragmentReceiver_ov027_021e3424.pReceiveBuffer_4_ = receiveBuffer;
+	VectorizedMemset(receiveBuffer, 0, 0x21c);
 }

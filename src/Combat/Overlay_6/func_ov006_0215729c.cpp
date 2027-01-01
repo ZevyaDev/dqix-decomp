@@ -2,49 +2,49 @@
 
 extern "C" void* FindLayoutGroup_ov006_02157368(void* layout, int id);
 
-// USA: func_ov006_0215729c
-extern "C" ARM void func_ov006_0215729c(void* arg0) {
-	void* var0;
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0x50);
-	if (var0 != NULL) {
-		unsigned char var1 = *(unsigned char*)((char*)var0 + 0x16);
-		var1 &= ~1;
-		*(unsigned char*)((char*)var0 + 0x16) = var1;
+// USA: ShowRecipeBrowsingLayoutGroups_ov006_0215729c
+extern "C" ARM void ShowRecipeBrowsingLayoutGroups_ov006_0215729c(void* layout) {
+	void* group;
+	group = FindLayoutGroup_ov006_02157368(layout, 0x50);
+	if (group != NULL) {
+		unsigned char ingredientQuantityFlags = *(unsigned char*)((char*)group + 0x16);
+		ingredientQuantityFlags &= ~1;
+		*(unsigned char*)((char*)group + 0x16) = ingredientQuantityFlags;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0x4f);
-	if (var0 != NULL) {
-		unsigned char var2 = *(unsigned char*)((char*)var0 + 0x16);
-		var2 |= 1;
-		*(unsigned char*)((char*)var0 + 0x16) = var2;
+	group = FindLayoutGroup_ov006_02157368(layout, 0x4f);
+	if (group != NULL) {
+		unsigned char recipeQuantityFlags = *(unsigned char*)((char*)group + 0x16);
+		recipeQuantityFlags |= 1;
+		*(unsigned char*)((char*)group + 0x16) = recipeQuantityFlags;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0xe);
-	if (var0 != NULL) {
-		unsigned char var3 = *(unsigned char*)((char*)var0 + 0x16);
+	group = FindLayoutGroup_ov006_02157368(layout, 0xe);
+	if (group != NULL) {
+		unsigned char var3 = *(unsigned char*)((char*)group + 0x16);
 		var3 &= ~1;
-		*(unsigned char*)((char*)var0 + 0x16) = var3;
+		*(unsigned char*)((char*)group + 0x16) = var3;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0xf);
-	if (var0 != NULL) {
-		unsigned char var4 = *(unsigned char*)((char*)var0 + 0x16);
-		var4 |= 1;
-		*(unsigned char*)((char*)var0 + 0x16) = var4;
+	group = FindLayoutGroup_ov006_02157368(layout, 0xf);
+	if (group != NULL) {
+		unsigned char recipeListFlags = *(unsigned char*)((char*)group + 0x16);
+		recipeListFlags |= 1;
+		*(unsigned char*)((char*)group + 0x16) = recipeListFlags;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0x15);
-	if (var0 != NULL) {
-		unsigned char var5 = *(unsigned char*)((char*)var0 + 0x16);
-		var5 &= ~1;
-		*(unsigned char*)((char*)var0 + 0x16) = var5;
+	group = FindLayoutGroup_ov006_02157368(layout, 0x15);
+	if (group != NULL) {
+		unsigned char ingredientListFlags = *(unsigned char*)((char*)group + 0x16);
+		ingredientListFlags &= ~1;
+		*(unsigned char*)((char*)group + 0x16) = ingredientListFlags;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0x41);
-	if (var0 != NULL) {
-		unsigned char var6 = *(unsigned char*)((char*)var0 + 0x16);
-		var6 &= ~1;
-		*(unsigned char*)((char*)var0 + 0x16) = var6;
+	group = FindLayoutGroup_ov006_02157368(layout, 0x41);
+	if (group != NULL) {
+		unsigned char confirmButtonFlags = *(unsigned char*)((char*)group + 0x16);
+		confirmButtonFlags &= ~1;
+		*(unsigned char*)((char*)group + 0x16) = confirmButtonFlags;
 	}
-	var0 = FindLayoutGroup_ov006_02157368(arg0, 0x42);
-	if (var0 != NULL) {
-		unsigned char var7 = *(unsigned char*)((char*)var0 + 0x16);
-		var7 &= ~1;
-		*(unsigned char*)((char*)var0 + 0x16) = var7;
+	group = FindLayoutGroup_ov006_02157368(layout, 0x42);
+	if (group != NULL) {
+		unsigned char backButtonFlags = *(unsigned char*)((char*)group + 0x16);
+		backButtonFlags &= ~1;
+		*(unsigned char*)((char*)group + 0x16) = backButtonFlags;
 	}
 }

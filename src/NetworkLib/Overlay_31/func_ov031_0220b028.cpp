@@ -8,7 +8,7 @@ struct Struct_ov031_0220b028 {
     unsigned char blockBuffer_18_[0x40];
 };
 
-extern "C" void func_ov031_0220abc4(Struct_ov031_0220b028*, const void*);
+extern "C" void MixBlockIntoMD5Hash_ov031_0220abc4(Struct_ov031_0220b028*, const void*);
 
 // USA: UpdateMD5Hash_ov031_0220b028
 extern "C" ARM void UpdateMD5Hash_ov031_0220b028(Struct_ov031_0220b028* state, const void* hashInput, unsigned int length) {
@@ -21,9 +21,9 @@ extern "C" ARM void UpdateMD5Hash_ov031_0220b028(Struct_ov031_0220b028* state, c
     if (length >= spaceLeft) {
         VectorizedInvertedMemcpy(hashInput, state->blockBuffer_18_ + bufferedLength, spaceLeft);
         bufferedLength = 0;
-        func_ov031_0220abc4(state, state->blockBuffer_18_);
+        MixBlockIntoMD5Hash_ov031_0220abc4(state, state->blockBuffer_18_);
         for (offset = spaceLeft; offset + 63 < length; offset += 64) {
-            func_ov031_0220abc4(state, (const void*)((unsigned int)hashInput + offset));
+            MixBlockIntoMD5Hash_ov031_0220abc4(state, (const void*)((unsigned int)hashInput + offset));
         }
     } else {
         offset = 0;

@@ -37,18 +37,17 @@ struct Struct_ov000_0217179c_2;
 #define func_ov025_021e23d0 func_ov000_02171720
 #define func_ov025_021e23e8 func_ov000_02171738
 #define func_ov025_021e244c func_ov000_0217179c
-#define func_ov025_021e2494 func_ov000_021717e4
 extern "C" void func_ov000_02171720(Struct_ov000_02171720* arg0, Struct_ov000_02171720_2* arg1);
-extern "C" int func_ov000_021717e4(void* arg0);
+extern "C" int IsPathNodeListEmpty_ov025_021e2494(void* nodeList);
 extern "C" Struct_ov025_021e2148_4* func_ov000_02171738(Struct_ov000_02171738* arg0);
 extern "C" void func_ov000_0217179c(Struct_ov000_0217179c* arg0, Struct_ov000_0217179c_2* arg1);
 #endif
 
 extern "C" void func_ov025_021e23d0(Struct_ov000_02171720* arg0, Struct_ov000_02171720_2* arg1);
-extern "C" int func_ov025_021e2494(void* arg0);
+extern "C" int IsPathNodeListEmpty_ov025_021e2494(void* nodeList);
 extern "C" Struct_ov025_021e2148_4* func_ov025_021e23e8(Struct_ov000_02171738* arg0);
 extern "C" void func_ov025_021e244c(Struct_ov000_0217179c* arg0, Struct_ov000_0217179c_2* arg1);
-extern "C" int func_ov025_021e24a8(Struct_ov025_021e2148* arg0, Struct_ov025_021e2148_4* arg1);
+extern "C" int IsNodeInPathNodeList_ov025_021e24a8(Struct_ov025_021e2148* nodeList, Struct_ov025_021e2148_4* node);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e2148_3* outAdjacentCells, const int* cell);
 
 // USA: FindCellPath_ov025_021e2148
@@ -90,7 +89,7 @@ extern "C" ARM int FindCellPath_ov025_021e2148(Struct_ov025_021e2148_2* pathfind
 
     Struct_ov025_021e2148_4* currentNode;
     while (true) {
-        if (func_ov025_021e2494(&openNodes)) {
+        if (IsPathNodeListEmpty_ov025_021e2494(&openNodes)) {
             return 0;
         }
         currentNode = func_ov025_021e23e8((Struct_ov000_02171738*)&openNodes);
@@ -120,12 +119,12 @@ extern "C" ARM int FindCellPath_ov025_021e2148(Struct_ov025_021e2148_2* pathfind
             }
             currentNode->pathCost_2_ = currentNode->totalCost_1_ - currentNode->extraCost_3_;
             int newCost = currentNode->pathCost_2_ + 1;
-            if (func_ov025_021e24a8(&openNodes, adjacentNode)) {
+            if (IsNodeInPathNodeList_ov025_021e24a8(&openNodes, adjacentNode)) {
                 if (newCost < adjacentNode->totalCost_1_) {
                     adjacentNode->totalCost_1_ = newCost;
                     adjacentNode->parentCellIndex_4_ = currentNode->cellIndex_0_;
                 }
-            } else if (func_ov025_021e24a8(&closedNodes, adjacentNode)) {
+            } else if (IsNodeInPathNodeList_ov025_021e24a8(&closedNodes, adjacentNode)) {
                 if (newCost < adjacentNode->totalCost_1_) {
                     adjacentNode->totalCost_1_ = newCost;
                     adjacentNode->parentCellIndex_4_ = currentNode->cellIndex_0_;

@@ -12,24 +12,24 @@ extern "C" short GetDefeatedMonsterListPageIndex_ov014_02187520(struct Struct_ov
 struct Struct_ov014_021872dc_2;
 extern "C" struct Struct_ov014_021872dc_2* GetDefeatedMonsterListPageFirstItem_ov014_02187340(void* defeatedMonsterList, int pageIndex);
 
-// USA: func_ov014_021872dc
-extern "C" ARM struct Struct_ov014_021872dc_2* func_ov014_021872dc(unsigned char* arg0, int arg1) {
-    short var0 = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
-    int var1 = var0 + 15;
-    int var2 = var1 >> 3;
-    int var3 = var1 + ((unsigned int)var2 >> 28);
-    int var4 = (var3 << 12) >> 16;
+// USA: ChangeDefeatedMonsterListPage_ov014_021872dc
+extern "C" ARM struct Struct_ov014_021872dc_2* ChangeDefeatedMonsterListPage_ov014_021872dc(unsigned char* defeatedMonsterList, int pageChange) {
+    short itemCount = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)defeatedMonsterList);
+    int paddedItemCount = itemCount + 15;
+    int signExtension = paddedItemCount >> 3;
+    int dividend = paddedItemCount + ((unsigned int)signExtension >> 28);
+    int pageCount = (dividend << 12) >> 16;
 
-    short var5 = GetDefeatedMonsterListPageIndex_ov014_02187520((struct Struct_ov014_021872dc*)arg0);
-    short var6 = (short)(var5 + arg1);
-    if (var6 < 0) {
-        var6 = (short)(var4 + var6);
+    short currentPageIndex = GetDefeatedMonsterListPageIndex_ov014_02187520((struct Struct_ov014_021872dc*)defeatedMonsterList);
+    short newPageIndex = (short)(currentPageIndex + pageChange);
+    if (newPageIndex < 0) {
+        newPageIndex = (short)(pageCount + newPageIndex);
     }
-    if (var4 <= var6) {
-        var6 = (short)(var6 - var4);
+    if (pageCount <= newPageIndex) {
+        newPageIndex = (short)(newPageIndex - pageCount);
     }
 
-    struct Struct_ov014_021872dc_2* var7 = GetDefeatedMonsterListPageFirstItem_ov014_02187340(arg0, var6);
-    *(struct Struct_ov014_021872dc_2**)(arg0 + 0xbc) = var7;
-    return var7;
+    struct Struct_ov014_021872dc_2* pageFirstItem = GetDefeatedMonsterListPageFirstItem_ov014_02187340(defeatedMonsterList, newPageIndex);
+    *(struct Struct_ov014_021872dc_2**)(defeatedMonsterList + 0xbc) = pageFirstItem;
+    return pageFirstItem;
 }

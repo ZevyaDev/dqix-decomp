@@ -133,7 +133,7 @@ extern "C" struct Struct_ov024_021e6a90_6* GetPartyMemberDataByIndex_ov000_02153
 extern "C" int GetEnemyLevel_ov000_02159dbc(struct Struct_ov024_021e6a90_4* battle, int combatantIndex);
 float CalculateTensionBonus(int tension, int level);
 struct Struct_ov024_021e6a90_7;
-extern "C" int func_ov024_021ea7fc(void*, Struct_ov024_021e6a90_7*, int);
+extern "C" int ShouldRollCriticalDamage_ov024_021ea7fc(void*, Struct_ov024_021e6a90_7*, int);
 struct Random;
 extern "C" float RollCriticalDamage_02074838(int, int, Random*);
 extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021e6a90_4* battle, int combatantIndex, int attribute);
@@ -254,7 +254,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         }
     }
 
-    if (func_ov024_021ea7fc(actionRunner, (Struct_ov024_021e6a90_7*)actionData, isCriticalHit)) {
+    if (ShouldRollCriticalDamage_ov024_021ea7fc(actionRunner, (Struct_ov024_021e6a90_7*)actionData, isCriticalHit)) {
         unsigned char isAttackStatUsed = 0;
         int criticalBase = baseDamage;
         float criticalFloor = 0.0f;

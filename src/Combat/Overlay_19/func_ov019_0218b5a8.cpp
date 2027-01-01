@@ -98,7 +98,7 @@ extern "C" void ResetSaveProgress_020a9ea4(SaveProgress_020a9ea4* progress);
 extern "C" int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCopySource);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
-extern "C" int func_ov019_0218c240(void* arg0);
+extern "C" int IsErrorScreenAdvancePressed_ov019_0218c240(void* gameResources);
 extern "C" int ClearSaveHeader_020aba5c(int isSecondCopy);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(MessageWindow_02021b84* window);
 extern "C" void UpdateSound_020bbd9c();
@@ -106,7 +106,7 @@ extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void WriteAndLoadViewMatrix_020c57d4(int, int, int, int, void*);
 extern "C" void DrawMessageWindow_020444e0(MessageWindow_020444e0* window);
-extern "C" void func_ov019_0218c178(void* arg0);
+extern "C" void DrawErrorScreenSaveIcon_ov019_0218c178(void* gameResources);
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
@@ -484,7 +484,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
             break;
         case 8:
             gameResources->penFlags_4c_ &= ~1;
-            if (messageWindow->messageState_9a0_ == 3 && func_ov019_0218c240(gameResources) != 0) {
+            if (messageWindow->messageState_9a0_ == 3 && IsErrorScreenAdvancePressed_ov019_0218c240(gameResources) != 0) {
                 if (ClearSaveHeader_020aba5c(1) == 0) {
                     inline_ov019_0218b5a8(messageWindow, gameResources, 1);
                     state = 0;
@@ -517,7 +517,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
         inline_ov019_0218b5a8_4(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, NULL);
         inline_ov019_0218b5a8_8(2);
         DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);
-        func_ov019_0218c178(gameResources);
+        DrawErrorScreenSaveIcon_ov019_0218c178(gameResources);
         CleanInvalidateOAMBuffers_0203bd88(oamManager);
         DrawMessageGlyphs_0204359c(messageWindow, 0x10);
         Swap3DBuffers_020d86d0(0, 1);

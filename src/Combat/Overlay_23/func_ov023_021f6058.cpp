@@ -19,35 +19,35 @@ extern struct Struct_ov023_021fff08_13 data_ov023_021fff08;
 
 struct Struct_ov023_021f6058 {
     char unknown_0_[0x10c];
-    unsigned short unknown_10c_0_ : 13;
+    unsigned short dqvcFlags_10c_0_ : 13;
     unsigned short unknown_10d_5_ : 3;
 };
 
-// USA: func_ov023_021f6058
-extern "C" ARM int func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned char* arg2) {
+// USA: UnpackQuestDownload_ov023_021f6058
+extern "C" ARM int UnpackQuestDownload_ov023_021f6058(unsigned char* downloadBytes, int downloadSize, unsigned char* decryptBuffer) {
 #if defined(jpn)
  enum {Enum_ov023_021f6058_24172=0x5c0c, Enum_ov023_021f6058_25472=0x6120};
 #else
  enum {Enum_ov023_021f6058_24172=0x5e6c, Enum_ov023_021f6058_25472=0x6380};
 #endif
-    char var0[0x430];
-    if (ComputeDownloadCheckRemainder_ov023_021f6324(arg1, arg0) != 0) {
+    char script[0x430];
+    if (ComputeDownloadCheckRemainder_ov023_021f6324(downloadSize, downloadBytes) != 0) {
         return 0;
     }
-    char var1[0x104];
-    char* var2 = (char*)gRC4Key_ov023_021fe3c8;
-    int var3 = strlen(var2);
-    InitRC4State_ov031_022118a8(var1, (unsigned char*)var2, var3);
-    ApplyRC4Keystream_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
-    char* var4 = (char*)GameState::GetInstance();
-    Struct_ov023_021f6058* var5 = (Struct_ov023_021f6058*)(var4 + Enum_ov023_021f6058_24172);
-    arg0 = (unsigned char*)var4 + Enum_ov023_021f6058_25472;
-    data_ov023_021fff08.pDqvcBlock_c_ = (char*)var5;
-    data_ov023_021fff08.pWifiSaveBlock_8_ = (char*)arg0;
-    var5->unknown_10c_0_ &= ~0x240;
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load((struct Struct_02013fb4*)arg2, arg1 - 4);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    char rc4State[0x104];
+    char* key = (char*)gRC4Key_ov023_021fe3c8;
+    int keyLength = strlen(key);
+    InitRC4State_ov031_022118a8(rc4State, (unsigned char*)key, keyLength);
+    ApplyRC4Keystream_ov031_02211938((unsigned char*)rc4State, downloadBytes, downloadSize - 4, decryptBuffer);
+    char* gameState = (char*)GameState::GetInstance();
+    Struct_ov023_021f6058* dqvcBlock = (Struct_ov023_021f6058*)(gameState + Enum_ov023_021f6058_24172);
+    downloadBytes = (unsigned char*)gameState + Enum_ov023_021f6058_25472;
+    data_ov023_021fff08.pDqvcBlock_c_ = (char*)dqvcBlock;
+    data_ov023_021fff08.pWifiSaveBlock_8_ = (char*)downloadBytes;
+    dqvcBlock->dqvcFlags_10c_0_ &= ~0x240;
+    ((Script*)((struct Struct_0201f040*)script))->Initialize();
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);
+    ((Script*)((struct Struct_0201f040_2*)script))->Load((struct Struct_02013fb4*)decryptBuffer, downloadSize - 4);
+    ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     return 1;
 }

@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021e1d54 {
-    unsigned char unknown_0_[6];
+    unsigned char adjacentCells_0_[6];
 };
 
 struct Struct_ov025_021e1d54_2 {
     unsigned char unknown_0_;
     unsigned char cellMark_1_;
     char unknown_2_[2];
-    int unknown_4_;
+    int isDisplaced_4_;
     unsigned char* pCombatant_8_;
 };
 
@@ -23,50 +23,50 @@ static inline int inline_ov025_021e1d54(unsigned char arg0) {
     return arg0 >= 0xf2 ? 1 : 0;
 }
 
-// USA: func_ov025_021e1d54
-extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned char* arg1) {
-    Struct_ov025_021e1d54 var0;
-    unsigned char var1[6];
-    Struct_ov025_021e1d54 var2;
-    Struct_ov025_021e1d54 var3;
-    int var4;
-    Struct_ov025_021e1d54 var5;
-    int var6;
-    var4 = GetCombatantCell_020493a4(arg0->pCombatant_8_);
-    GetAdjacentCells_ov000_0216f82c(&var3, &var4);
-    var0 = var3;
-    unsigned char var7 = 0;
-    for (int var8 = 0; var8 < 6; var8++) {
-        if (var0.unknown_0_[var8] == 0xff) continue;
-        if (inline_ov025_021e1d54(arg1[var0.unknown_0_[var8]]) == 0) var7++;
+// USA: PlanCombatantDestinationInOpenArea_ov025_021e1d54
+extern "C" ARM void PlanCombatantDestinationInOpenArea_ov025_021e1d54(Struct_ov025_021e1d54_2* combatantEntry, unsigned char* cellMap) {
+    Struct_ov025_021e1d54 adjacentCells;
+    unsigned char freeCellCounts[6];
+    Struct_ov025_021e1d54 adjacentCellNeighbors;
+    Struct_ov025_021e1d54 adjacentCellsResult;
+    int currentCell;
+    Struct_ov025_021e1d54 adjacentCellNeighborsResult;
+    int centerCell;
+    currentCell = GetCombatantCell_020493a4(combatantEntry->pCombatant_8_);
+    GetAdjacentCells_ov000_0216f82c(&adjacentCellsResult, &currentCell);
+    adjacentCells = adjacentCellsResult;
+    unsigned char freeAdjacentCellCount = 0;
+    for (int i = 0; i < 6; i++) {
+        if (adjacentCells.adjacentCells_0_[i] == 0xff) continue;
+        if (inline_ov025_021e1d54(cellMap[adjacentCells.adjacentCells_0_[i]]) == 0) freeAdjacentCellCount++;
     }
-    if (arg0->unknown_4_ == 0 && var7 >= 4) return;
-    __clear(var1, 6);
-    int var9 = 0;
-    int var10 = 0xff;
-    for (int var11 = 0; var11 < 6; var11++) {
-        int var12 = var0.unknown_0_[var11];
-        if (var12 == 0xff) continue;
-        var6 = var12;
-        GetAdjacentCells_ov000_0216f82c(&var5, &var6);
-        var2 = var5;
-        for (int var13 = 0; var13 < 6; var13++) {
-            int var14 = var2.unknown_0_[var13];
-            if (var14 == 0xff) continue;
-            if (inline_ov025_021e1d54(arg1[var14]) != 0) continue;
-            var1[var11]++;
-            if (var9 < var1[var11]) {
-                var9 = var1[var11];
-                var10 = var14;
+    if (combatantEntry->isDisplaced_4_ == 0 && freeAdjacentCellCount >= 4) return;
+    __clear(freeCellCounts, 6);
+    int highestFreeCellCount = 0;
+    int destinationCell = 0xff;
+    for (int i = 0; i < 6; i++) {
+        int adjacentCell = adjacentCells.adjacentCells_0_[i];
+        if (adjacentCell == 0xff) continue;
+        centerCell = adjacentCell;
+        GetAdjacentCells_ov000_0216f82c(&adjacentCellNeighborsResult, &centerCell);
+        adjacentCellNeighbors = adjacentCellNeighborsResult;
+        for (int j = 0; j < 6; j++) {
+            int neighborCell = adjacentCellNeighbors.adjacentCells_0_[j];
+            if (neighborCell == 0xff) continue;
+            if (inline_ov025_021e1d54(cellMap[neighborCell]) != 0) continue;
+            freeCellCounts[i]++;
+            if (highestFreeCellCount < freeCellCounts[i]) {
+                highestFreeCellCount = freeCellCounts[i];
+                destinationCell = neighborCell;
             }
         }
     }
-    if (var10 >= 0x51) return;
-    if (var7 < var9 || arg0->unknown_4_ != 0) {
-        ClearCellMark_ov025_021e169c(arg1, arg0->cellMark_1_);
-        if (var10 < 0x51) {
-            MarkCombatantCells_ov025_021e13e0(arg1, arg0);
+    if (destinationCell >= 0x51) return;
+    if (freeAdjacentCellCount < highestFreeCellCount || combatantEntry->isDisplaced_4_ != 0) {
+        ClearCellMark_ov025_021e169c(cellMap, combatantEntry->cellMark_1_);
+        if (destinationCell < 0x51) {
+            MarkCombatantCells_ov025_021e13e0(cellMap, combatantEntry);
         }
-        SetCombatantDestinationCell_020493b8(arg0->pCombatant_8_, var10);
+        SetCombatantDestinationCell_020493b8(combatantEntry->pCombatant_8_, destinationCell);
     }
 }

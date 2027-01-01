@@ -15,12 +15,12 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
-// USA: func_ov017_021c1a98
-extern "C" ARM void func_ov017_021c1a98(void* arg0, int arg1) {
-	char* var0 = (char*)GetGameResources() + 0x3000;
-	Queue_0201bdac_2* var1 = *(Queue_0201bdac_2**)(var0 + REGION_FIELD_1);
-	unsigned char* var2 = *(unsigned char**)(var0 + REGION_FIELD_0);
-	ResetVehicleDepartureTask_ov017_021c1acc(var2);
-	*(int*)(var2 + 0xc) = arg1;
-	AppendToQueue_020469b4(var1, (QueueNode_0201bdac*)var2);
+// USA: QueueVehicleDepartureTask_ov017_021c1a98
+extern "C" ARM void QueueVehicleDepartureTask_ov017_021c1a98(void* gameResources, int isStarflight) {
+	char* resourcesBase = (char*)GetGameResources() + 0x3000;
+	Queue_0201bdac_2* taskQueue = *(Queue_0201bdac_2**)(resourcesBase + REGION_FIELD_1);
+	unsigned char* vehicleDepartureTask = *(unsigned char**)(resourcesBase + REGION_FIELD_0);
+	ResetVehicleDepartureTask_ov017_021c1acc(vehicleDepartureTask);
+	*(int*)(vehicleDepartureTask + 0xc) = isStarflight;
+	AppendToQueue_020469b4(taskQueue, (QueueNode_0201bdac*)vehicleDepartureTask);
 }

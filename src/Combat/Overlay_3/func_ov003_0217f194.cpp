@@ -4,10 +4,10 @@
 
 extern "C" void SetInnReceptionHostDisconnected_ov003_0216d7ec(char* reception);
 
-// USA: func_ov003_0217f194
-extern "C" ARM void func_ov003_0217f194(char* arg0) {
+// USA: SetInnReceptionTaskHostDisconnected_ov003_0217f194
+extern "C" ARM void SetInnReceptionTaskHostDisconnected_ov003_0217f194(char* task) {
 	GameState::GetInstance();
 	GetGameResources();
-	char* var0 = *(char**)(arg0 + 0xc);
-	if (var0 != 0) SetInnReceptionHostDisconnected_ov003_0216d7ec(var0);
+	char* reception = *(char**)(task + 0xc);
+	if (reception != 0) SetInnReceptionHostDisconnected_ov003_0216d7ec(reception);
 }

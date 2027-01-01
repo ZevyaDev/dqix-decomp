@@ -6,7 +6,7 @@ struct Struct_ov031_0220783c {
     short eventMask_4_;
     unsigned short reportedEvents_6_;
 };
-extern "C" int func_ov031_02206fa4(void*);
+extern "C" int PollSocketEvents_ov031_02206fa4(void*);
 
 // USA: WaitForSocketEvents_ov031_0220783c
 extern "C" ARM int WaitForSocketEvents_ov031_0220783c(Struct_ov031_0220783c* entries, unsigned int entryCount, long long remainingTicks) {
@@ -20,7 +20,7 @@ extern "C" ARM int WaitForSocketEvents_ov031_0220783c(Struct_ov031_0220783c* ent
         if (i < entryCount) {
             do {
                 int checkedEvents = entry->eventMask_4_ | 0xe0;
-                int reportedEvents = checkedEvents & func_ov031_02206fa4(entry->pSocket_0_);
+                int reportedEvents = checkedEvents & PollSocketEvents_ov031_02206fa4(entry->pSocket_0_);
                 entry->reportedEvents_6_ = reportedEvents;
                 i++;
                 entry++;

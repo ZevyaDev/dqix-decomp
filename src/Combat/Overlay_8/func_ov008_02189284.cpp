@@ -20,18 +20,18 @@ struct Struct_ov008_02189284 {
     void* pSpriteSet_1f4_;
     void* pMetatiles_1f8_;
     void* pSpriteList_1fc_;
-    SafeAllocator unknown_200_[6];
+    SafeAllocator allocators_200_[6];
 };
 
-// USA: func_ov008_02189284
-extern "C" ARM void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocator* arg1) {
-    arg0->unknown_200_[0].CreateTypeA(arg1->Allocate(0xa000), 0xa000);
-    arg0->unknown_200_[1].CreateTypeA(arg1->Allocate(R(0x800, 0xc00)), R(0x800, 0xc00));
-    arg0->unknown_200_[2].CreateTypeA(arg1->Allocate(0x5c00), 0x5c00);
-    arg0->unknown_200_[3].CreateTypeA(arg1->Allocate(0x800), 0x800);
-    arg0->unknown_200_[4].CreateTypeA(arg1->Allocate(R(0x1c00, 0x2400)), R(0x1c00, 0x2400));
-    arg0->unknown_200_[5].CreateTypeA(arg1->Allocate(0x5400), 0x5400);
-    arg0->pMetatiles_1f8_ = arg1->Allocate(0x140);
-    arg0->pSpriteSet_1f4_ = arg1->Allocate(0x54);
-    arg0->pSpriteList_1fc_ = arg1->Allocate(0x8);
+// USA: AllocateBattleRecordsDialogBuffers_ov008_02189284
+extern "C" ARM void AllocateBattleRecordsDialogBuffers_ov008_02189284(Struct_ov008_02189284* battleRecordsDialog, SafeAllocator* allocator) {
+    battleRecordsDialog->allocators_200_[0].CreateTypeA(allocator->Allocate(0xa000), 0xa000);
+    battleRecordsDialog->allocators_200_[1].CreateTypeA(allocator->Allocate(R(0x800, 0xc00)), R(0x800, 0xc00));
+    battleRecordsDialog->allocators_200_[2].CreateTypeA(allocator->Allocate(0x5c00), 0x5c00);
+    battleRecordsDialog->allocators_200_[3].CreateTypeA(allocator->Allocate(0x800), 0x800);
+    battleRecordsDialog->allocators_200_[4].CreateTypeA(allocator->Allocate(R(0x1c00, 0x2400)), R(0x1c00, 0x2400));
+    battleRecordsDialog->allocators_200_[5].CreateTypeA(allocator->Allocate(0x5400), 0x5400);
+    battleRecordsDialog->pMetatiles_1f8_ = allocator->Allocate(0x140);
+    battleRecordsDialog->pSpriteSet_1f4_ = allocator->Allocate(0x54);
+    battleRecordsDialog->pSpriteList_1fc_ = allocator->Allocate(0x8);
 }

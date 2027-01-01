@@ -11,28 +11,28 @@ struct Struct_ov014_02188b20 {
 
 extern "C" int FixMonsterHauntsStringPointer_ov014_02188ba0(struct Struct_ov014_02188b20* monsterHaunts, int initial, int fallback);
 
-// USA: func_ov014_02188b20
-extern "C" ARM int func_ov014_02188b20(struct Struct_ov014_02188b20* arg0, int arg1) {
-    if (arg0 == 0 || arg1 != 0) return 0;
+// USA: FixMonsterHauntsStringPointers_ov014_02188b20
+extern "C" ARM int FixMonsterHauntsStringPointers_ov014_02188b20(struct Struct_ov014_02188b20* monsterHaunts, int isSkipped) {
+    if (monsterHaunts == 0 || isSkipped != 0) return 0;
 
-    unsigned short var0 = arg0->groupCount_0_;
-    char* var1 = arg0->pData_c_;
-    unsigned short var2 = arg0->hauntCount_2_;
-    char* var3 = var1 + var0 * 4;
-    unsigned short var4 = arg0->zoneIdCount_4_;
-    var3 = var3 + var2 * 4;
-    var3 = var3 + var4 * 2;
-    int var5 = (int)(var3 - var1);
-    var5 = (var5 + 3) & ~3;
-    int var6 = 0;
-    unsigned short var7 = arg0->stringCount_6_;
-    int* var8 = (int*)(var1 + var5);
-    int var9 = 0;
+    unsigned short groupCount = monsterHaunts->groupCount_0_;
+    char* entries = monsterHaunts->pData_c_;
+    unsigned short hauntCount = monsterHaunts->hauntCount_2_;
+    char* zoneIdsEnd = entries + groupCount * 4;
+    unsigned short zoneIdCount = monsterHaunts->zoneIdCount_4_;
+    zoneIdsEnd = zoneIdsEnd + hauntCount * 4;
+    zoneIdsEnd = zoneIdsEnd + zoneIdCount * 2;
+    int stringPointersOffset = (int)(zoneIdsEnd - entries);
+    stringPointersOffset = (stringPointersOffset + 3) & ~3;
+    int fallback = 0;
+    unsigned short stringCount = monsterHaunts->stringCount_6_;
+    int* stringPointer = (int*)(entries + stringPointersOffset);
+    int i = 0;
 
-    while (var9 < var7) {
-        *var8 = FixMonsterHauntsStringPointer_ov014_02188ba0(arg0, *var8, var6);
-        var8++;
-        var9++;
+    while (i < stringCount) {
+        *stringPointer = FixMonsterHauntsStringPointer_ov014_02188ba0(monsterHaunts, *stringPointer, fallback);
+        stringPointer++;
+        i++;
     }
     return 1;
 }

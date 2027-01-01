@@ -3,14 +3,14 @@
 struct BlockedContextList;
 void UnblockContexts(struct BlockedContextList*);
 
-extern "C" ARM void func_ov031_02206b68(void*);
+extern "C" ARM void WaitForSocketWorkerEndAndCancelCommands_ov031_02206b68(void*);
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 
 struct Struct_ov031_0224e22c;
 struct Struct_ov031_0224e230;
 extern "C" ARM void* RemoveFromSocketList_ov031_02207108(Struct_ov031_0224e22c* socket);
-extern "C" ARM void* func_ov031_02207168(Struct_ov031_0224e230* arg0);
+extern "C" ARM void* RemoveFromClosedSocketList_ov031_02207168(Struct_ov031_0224e230* socket);
 
 struct Struct_ov031_02206a68 { Struct_ov031_02206a68* pNext_0_; };
 struct Struct_ov031_02206a68_2 { char unknown_0_[0x1c]; void (*pIPStackFreeFunction_1c_)(Struct_ov031_02206a68*); };
@@ -41,8 +41,8 @@ extern "C" ARM void FreeSocket_ov031_02206a68(Struct_ov031_02206a68_4* socket) {
 	signed char socketType = socket->socketType_73_;
 	if (socketType != 0 && socketType != 4) isTCPSocket = 0;
 	if (isTCPSocket) {
-		func_ov031_02206b68(socket->pSendWorker_68_);
-		func_ov031_02206b68(socket->pReceiveWorker_64_);
+		WaitForSocketWorkerEndAndCancelCommands_ov031_02206b68(socket->pSendWorker_68_);
+		WaitForSocketWorkerEndAndCancelCommands_ov031_02206b68(socket->pReceiveWorker_64_);
 	} else if (socketType == 1) {
 		if (socket->pReceiveWorker_64_->pFirstPacket_104_ != NULL) {
 			Struct_ov031_02206a68* packet = socket->pReceiveWorker_64_->pFirstPacket_104_;
@@ -56,14 +56,14 @@ extern "C" ARM void FreeSocket_ov031_02206a68(Struct_ov031_02206a68_4* socket) {
 		socket->pReceiveWorker_64_->pLastPacket_100_ = 0;
 		socket->pReceiveWorker_64_->pFirstPacket_104_ = NULL;
 		UnblockContexts((struct BlockedContextList*)((char*)socket->pReceiveWorker_64_ + 0x10c));
-		func_ov031_02206b68(socket->pReceiveWorker_64_);
+		WaitForSocketWorkerEndAndCancelCommands_ov031_02206b68(socket->pReceiveWorker_64_);
 	} else if (socketType == 2) {
-		func_ov031_02206b68(socket->pSendWorker_68_);
+		WaitForSocketWorkerEndAndCancelCommands_ov031_02206b68(socket->pSendWorker_68_);
 	}
 
 	unsigned int priorState = DisableIRQInterrupts();
 	RemoveFromSocketList_ov031_02207108((Struct_ov031_0224e22c*)socket);
-	func_ov031_02207168((Struct_ov031_0224e230*)socket);
+	RemoveFromClosedSocketList_ov031_02207168((Struct_ov031_0224e230*)socket);
 	gIPStackConfig_ov031_022496a4->pIPStackFreeFunction_1c_((Struct_ov031_02206a68*)socket);
 	SetIRQInterruptState(priorState);
 }

@@ -17,42 +17,42 @@ struct Struct_ov027_021da808_2 {
 	int unknown_c_;
 };
 
-// USA: func_ov027_021da808
-extern "C" ARM int func_ov027_021da808(Struct_ov027_021da808 *arg0, void *arg1) {
-	Struct_ov027_021da808_2 *var0;
-	unsigned short *var1 = (unsigned short *)((char *)arg0 + 0xc);
-	int var2 = 0;
-	if (arg1 == NULL) {
+// USA: FillMultibootBlockLayout_ov027_021da808
+extern "C" ARM int FillMultibootBlockLayout_ov027_021da808(Struct_ov027_021da808 *blockLayout, void *romInfo) {
+	Struct_ov027_021da808_2 *segments;
+	unsigned short *firstBlockNumbers = (unsigned short *)((char *)blockLayout + 0xc);
+	int segmentOffset = 0;
+	if (romInfo == NULL) {
 		return 0;
 	}
-	unsigned char var3 = 0;
+	unsigned char i = 0;
 	do {
-		arg0->segmentOffsets_0_[var3] = var2;
-		var2 += *(int *)((char *)arg1 + var3 * 0x10 + 0x14);
-		var3++;
-	} while (var3 < 3);
-	var1[0] = 0;
-	var0 = (Struct_ov027_021da808_2 *)((char *)arg1 + 0xc);
-	Struct_ov027_021da808_2 *var4;
-	int var5;
-	unsigned char var6 = 0;
+		blockLayout->segmentOffsets_0_[i] = segmentOffset;
+		segmentOffset += *(int *)((char *)romInfo + i * 0x10 + 0x14);
+		i++;
+	} while (i < 3);
+	firstBlockNumbers[0] = 0;
+	segments = (Struct_ov027_021da808_2 *)((char *)romInfo + 0xc);
+	Struct_ov027_021da808_2 *segment;
+	int segmentSize;
+	unsigned char segmentIndex = 0;
 	do {
-		var4 = &var0[var6];
-		int var7 = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
-		var5 = var4->size_8_;
-		unsigned int var8 = _u32_div_f(var5 + var7 - 1, var7);
-		unsigned short var9 = (unsigned short)(var1[var6] + (unsigned short)var8);
-		int var10 = var4->loadAddress_4_;
-		if (!IsMultibootSegmentAddressValid_ov027_021daa34(var6, var10, var5)) {
+		segment = &segments[segmentIndex];
+		int blockSize = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
+		segmentSize = segment->size_8_;
+		unsigned int segmentBlockCount = _u32_div_f(segmentSize + blockSize - 1, blockSize);
+		unsigned short nextBlockNumber = (unsigned short)(firstBlockNumbers[segmentIndex] + (unsigned short)segmentBlockCount);
+		int loadAddress = segment->loadAddress_4_;
+		if (!IsMultibootSegmentAddressValid_ov027_021daa34(segmentIndex, loadAddress, segmentSize)) {
 			return 0;
 		}
-		if (var6 < 2) {
-			unsigned short *var11 = var1 + var6;
-			var11[1] = var9;
+		if (segmentIndex < 2) {
+			unsigned short *segmentFirstBlockNumber = firstBlockNumbers + segmentIndex;
+			segmentFirstBlockNumber[1] = nextBlockNumber;
 		} else {
-			arg0->blockCount_12_ = var9;
+			blockLayout->blockCount_12_ = nextBlockNumber;
 		}
-		var6++;
-	} while (var6 < 3);
+		segmentIndex++;
+	} while (segmentIndex < 3);
 	return 1;
 }

@@ -8,8 +8,8 @@ extern "C" void func_ov031_02234b2c(void);
 
 extern unsigned char gUSBConnectorWaitResult_ov031_02290ce4;
 
-// USA: func_ov031_02234ae0
-extern "C" ARM void func_ov031_02234ae0(void) {
+// USA: CancelUSBConnectorSearchIfBackChosen_ov031_02234ae0
+extern "C" ARM void CancelUSBConnectorSearchIfBackChosen_ov031_02234ae0(void) {
 	if (gUSBConnectorWaitResult_ov031_02290ce4 != 0) {
 		return;
 	}

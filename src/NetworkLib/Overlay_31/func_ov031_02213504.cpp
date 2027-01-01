@@ -3,7 +3,7 @@
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
-extern "C" ARM void func_ov031_02215778(int arg0, void* arg1);
+extern "C" ARM void CopyAccessPointInfoTextFromSSID_ov031_02215778(int ssid, void* accessPointInfoText);
 extern "C" void* GetAccessPointSSID_ov031_0220f084(int outSSIDLength);
 
 struct Struct_ov031_02213504 {
@@ -34,7 +34,7 @@ extern "C" ARM void RecordAccessPointInfo_ov031_02213504(unsigned int ssidIndex)
 	if (ssid != NULL) {
 		InvalidateDataCacheRange(ssid, 0x20);
 		connectionControl = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
-		func_ov031_02215778((int)ssid, connectionControl->accessPointInfoText_18_);
+		CopyAccessPointInfoTextFromSSID_ov031_02215778((int)ssid, connectionControl->accessPointInfoText_18_);
 	}
 
 	int characterIndex = 0;

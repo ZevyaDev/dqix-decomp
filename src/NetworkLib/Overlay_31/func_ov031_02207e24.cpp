@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02207e24
-extern "C" ARM void func_ov031_02207e24(char* arg0, const char* arg1, int arg2) {
-	char* var0 = arg0;
-	if (*arg0 != 0) {
-		while (*++arg0 != 0) {}
-		if ((arg0 - var0) >= 0xff) {
+// USA: AppendCertificateNamePart_ov031_02207e24
+extern "C" ARM void AppendCertificateNamePart_ov031_02207e24(char* name, const char* partText, int partLength) {
+	char* nameStart = name;
+	if (*name != 0) {
+		while (*++name != 0) {}
+		if ((name - nameStart) >= 0xff) {
 			return;
 		}
-		*arg0 = ',';
-		*(arg0 + 1) = ' ';
-		arg0 += 2;
+		*name = ',';
+		*(name + 1) = ' ';
+		name += 2;
 	}
-	while (arg2-- != 0 && (arg0 - var0) < 0xff) {
-		*arg0++ = *arg1++;
+	while (partLength-- != 0 && (name - nameStart) < 0xff) {
+		*name++ = *partText++;
 	}
-	*arg0 = 0;
+	*name = 0;
 }

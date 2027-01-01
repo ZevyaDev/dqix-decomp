@@ -6,7 +6,7 @@ extern Struct_ov031_0223e00c* gTaskLists_ov031_02290d9c;
 extern unsigned char gTaskListCapacities_ov031_022493c0[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
 extern "C" void* CreateFilledPointerStack_ov031_0223beec(int, int, int);
-extern "C" void* func_ov031_0223beb8(int);
+extern "C" void* CreatePointerStack_ov031_0223beb8(int);
 extern "C" Struct_ov031_02222b0c_5* CreateLinkedList_ov031_0223d858();
 extern "C" int PrependListNode_ov031_0223d918(char*);
 extern "C" int AppendListNode_ov031_0223d908(char*);
@@ -25,7 +25,7 @@ extern "C" ARM void InitTaskLists_ov031_0223e00c() {
         gTaskLists_ov031_02290d9c[i].taskCapacity_34_ = *taskCapacity;
         gTaskLists_ov031_02290d9c[i].pTaskEntries_3c_ = AllocateZeroedMemory_ov031_0223cf4c(*taskCapacity * 20, 4);
         gTaskLists_ov031_02290d9c[i].pFreeStack_0_ = CreateFilledPointerStack_ov031_0223beec(*taskCapacity, (int)gTaskLists_ov031_02290d9c[i].pTaskEntries_3c_, 20);
-        gTaskLists_ov031_02290d9c[i].pRemovalStack_4_ = func_ov031_0223beb8(*taskCapacity);
+        gTaskLists_ov031_02290d9c[i].pRemovalStack_4_ = CreatePointerStack_ov031_0223beb8(*taskCapacity);
         taskCapacity++;
         gTaskLists_ov031_02290d9c[i].pList_8_ = CreateLinkedList_ov031_0223d858();
         gTaskLists_ov031_02290d9c[i].headPriority_1c_ = 0;

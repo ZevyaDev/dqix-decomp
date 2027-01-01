@@ -3,7 +3,7 @@
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
 extern unsigned char gUSBConnectorWaitResult_ov031_02290ce4;
 extern "C" int IsButtonBarNotClosing_ov031_02222e54(void);
-extern "C" void func_ov031_02237600(void);
+extern "C" void StopUSBConnectorSearch_ov031_02237600(void);
 extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int);
 extern "C" int CloseSubScreenMessage_ov031_02223440(void);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_02234bb8(void) {
         if (IsBrightnessFadeActive_ov031_0223c054(1)) return;
     }
     if (!IsButtonBarNotClosing_ov031_02222e54()) return;
-    func_ov031_02237600();
+    StopUSBConnectorSearch_ov031_02237600();
     RemoveWaitIndicator_ov031_02222bdc();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     if (gUSBConnectorWaitResult_ov031_02290ce4 == 2 || gUSBConnectorWaitResult_ov031_02290ce4 == 3) {

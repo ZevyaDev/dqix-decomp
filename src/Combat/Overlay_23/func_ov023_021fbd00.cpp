@@ -11,30 +11,30 @@ struct Struct_ov023_021fbd00 {
     unsigned short id_6_;
     unsigned short heapId_8_;
     char unknown_a_[0x16];
-    char unknown_20_[0x48];
+    char itemInfoPanel_20_[0x48];
     int pItemTable_68_;
 #if defined(jpn)
     char unknown_6c_[0x6a4];
 #else
     char unknown1_6c_[0x728];
 #endif
-    unsigned short unknown_794_;
+    unsigned short panelFlags_794_;
     char unknown_796_[2];
     unsigned char backgroundKind_798_;
 };
 
-// USA: func_ov023_021fbd00
-extern "C" ARM int func_ov023_021fbd00(Struct_ov023_021fbd00* arg0, void* arg1, unsigned short arg2, unsigned short arg3, int arg4, int arg5, unsigned char arg6) {
-    InitMenuObjectBase_ov023_021f6ed8(arg0);
-    arg0->type_4_ = 0x10;
-    arg0->id_6_ = arg2;
-    arg0->heapId_8_ = arg3;
-    void* var0 = func_ov011_021845f8(arg1, arg0->heapId_8_);
-    if (var0 == NULL) return 0;
-    InitItemInfoPanel_ov023_021dc134(arg0->unknown_20_, -1, 0);
-    arg0->unknown_794_ = arg0->unknown_794_ | (unsigned short)(arg4 | 0x4000);
-    AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0->unknown_20_, (char*)var0 + 4);
-    arg0->pItemTable_68_ = arg5;
-    arg0->backgroundKind_798_ = arg6;
+// USA: InitItemInfoPanelMenuObject_ov023_021fbd00
+extern "C" ARM int InitItemInfoPanelMenuObject_ov023_021fbd00(Struct_ov023_021fbd00* object, void* menu, unsigned short id, unsigned short heapId, int panelFlags, int itemTable, unsigned char backgroundKind) {
+    InitMenuObjectBase_ov023_021f6ed8(object);
+    object->type_4_ = 0x10;
+    object->id_6_ = id;
+    object->heapId_8_ = heapId;
+    void* heap = func_ov011_021845f8(menu, object->heapId_8_);
+    if (heap == NULL) return 0;
+    InitItemInfoPanel_ov023_021dc134(object->itemInfoPanel_20_, -1, 0);
+    object->panelFlags_794_ = object->panelFlags_794_ | (unsigned short)(panelFlags | 0x4000);
+    AllocateItemInfoPanelBuffers_ov023_021dbfd0(object->itemInfoPanel_20_, (char*)heap + 4);
+    object->pItemTable_68_ = itemTable;
+    object->backgroundKind_798_ = backgroundKind;
     return 1;
 }

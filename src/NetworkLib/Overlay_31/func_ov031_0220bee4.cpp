@@ -3,22 +3,22 @@
 
 extern "C" ARM int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
 
-// USA: func_ov031_0220bee4
-extern "C" ARM void func_ov031_0220bee4(unsigned short* arg0, unsigned short* arg1, int arg2, int arg3) {
-	int var0 = GetSignificantWordCount_ov031_0220bb24(arg1, arg3);
-	int var1 = 0;
-	int var2 = 0;
-	if (var0 > 0) {
+// USA: MultiplyBigNumberByWord_ov031_0220bee4
+extern "C" ARM void MultiplyBigNumberByWord_ov031_0220bee4(unsigned short* product, unsigned short* multiplicand, int multiplier, int wordCount) {
+	int multiplicandWordCount = GetSignificantWordCount_ov031_0220bb24(multiplicand, wordCount);
+	int carry = 0;
+	int i = 0;
+	if (multiplicandWordCount > 0) {
 		do {
-			int var3 = arg2 * arg1[var2] + var1;
-			arg0[var2] = (unsigned short)var3;
-			var2++;
-			var1 = (unsigned int)var3 >> 16;
-		} while (var2 < var0);
+			int wordProduct = multiplier * multiplicand[i] + carry;
+			product[i] = (unsigned short)wordProduct;
+			i++;
+			carry = (unsigned int)wordProduct >> 16;
+		} while (i < multiplicandWordCount);
 	}
-	if (var2 < arg3) {
-		arg0[var2] = (unsigned short)var1;
-		var2++;
+	if (i < wordCount) {
+		product[i] = (unsigned short)carry;
+		i++;
 	}
-	VectorizedMemset(arg0 + var2, 0, (arg3 - var2) * 2);
+	VectorizedMemset(product + i, 0, (wordCount - i) * 2);
 }

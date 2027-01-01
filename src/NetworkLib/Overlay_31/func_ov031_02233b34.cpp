@@ -9,7 +9,7 @@ extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void func_020ca408(void* src, void* dst, int size);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" int StartWifiConnection_ov031_02212d40(void* startSettings);
-extern "C" void func_ov031_02213204(int arg0, void* arg1);
+extern "C" void SetConnectionDataSettings_ov031_02213204(int connectionIndex, void* connectionSettings);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_02233d84(void* arg0);
 
@@ -39,7 +39,7 @@ extern "C" ARM void StartTestPageConnection_ov031_02233b34(void) {
 	int isStarted = StartWifiConnection_ov031_02212d40(testSettings);
 	gConnectionTestPage_ov031_02290cd0.isConnectionStarted_4_ = isStarted;
 	if (isStarted != 0 && setupRoute == 0) {
-		func_ov031_02213204(connectionSettings[0xf4], connectionSettings);
+		SetConnectionDataSettings_ov031_02213204(connectionSettings[0xf4], connectionSettings);
 	}
 
 	AddTask_ov031_0223e218(0, (void*)func_ov031_02233d84, 0, 0x78);

@@ -8,18 +8,18 @@ struct Struct_ov017_021b7284 {
     unsigned char monsterCounts_8_[3];
 };
 
-// USA: func_ov017_021b8abc
-extern "C" ARM int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1) {
-    Struct_02074060 var0;
-    if (arg0 <= -1) {
+// USA: LoadScriptedBattleMonsters_ov017_021b8abc
+extern "C" ARM int LoadScriptedBattleMonsters_ov017_021b8abc(int scriptedBattleId, Struct_ov017_021b7284* encounter) {
+    Struct_02074060 scriptedBattle;
+    if (scriptedBattleId <= -1) {
         goto fail;
     }
-    if (!LoadScriptedBattle_02074114(&var0, arg0)) {
+    if (!LoadScriptedBattle_02074114(&scriptedBattle, scriptedBattleId)) {
         goto fail;
     }
-    for (int var1 = 0; var1 < 3; var1++) {
-        arg1->unknown_0_[var1] = var0.monsterIds_2_[var1];
-        arg1->monsterCounts_8_[var1] = (unsigned char)var0.monsterCounts_8_[var1];
+    for (int i = 0; i < 3; i++) {
+        encounter->unknown_0_[i] = scriptedBattle.monsterIds_2_[i];
+        encounter->monsterCounts_8_[i] = (unsigned char)scriptedBattle.monsterCounts_8_[i];
     }
     return 1;
 fail:

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0220c0ac
-extern "C" ARM asm unsigned long long func_ov031_0220c0ac(unsigned short* top)
+// USA: GetBigNumberTopThreeWordsAs48Bits_ov031_0220c0ac
+extern "C" ARM asm unsigned long long GetBigNumberTopThreeWordsAs48Bits_ov031_0220c0ac(unsigned short* top)
 {
     ldrh r1, [r0, #0x0]
     ldrh r2, [r0, #-0x2]

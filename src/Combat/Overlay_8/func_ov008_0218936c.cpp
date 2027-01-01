@@ -26,30 +26,30 @@ struct Struct_ov008_0218936c {
     unsigned char isFinished_eb8_;
 };
 
-// USA: func_ov008_0218936c
-extern "C" ARM unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1) {
-    UpdateTextWindowManager_0205d0e0((char*)arg0 + 0x18);
-    switch (arg0->state_e99_) {
+// USA: UpdateBattleRecordsDialogAndView_ov008_0218936c
+extern "C" ARM unsigned char UpdateBattleRecordsDialogAndView_ov008_0218936c(Struct_ov008_0218936c* battleRecordsDialog, unsigned int tickCount) {
+    UpdateTextWindowManager_0205d0e0((char*)battleRecordsDialog + 0x18);
+    switch (battleRecordsDialog->state_e99_) {
     case 0:
-        UpdateBattleRecordsDialogLoad_ov008_021895a8(arg0);
+        UpdateBattleRecordsDialogLoad_ov008_021895a8(battleRecordsDialog);
         break;
     case 1:
-        UpdateBattleRecordsDialog_ov008_02189c70(arg0);
+        UpdateBattleRecordsDialog_ov008_02189c70(battleRecordsDialog);
         break;
     case 2:
-        arg0->step_e9a_ = 0;
+        battleRecordsDialog->step_e9a_ = 0;
         break;
     }
-    switch (arg0->viewState_e9b_) {
+    switch (battleRecordsDialog->viewState_e9b_) {
     case 0:
-        OpenBattleRecordsDialogView_ov008_0218af80(arg0);
+        OpenBattleRecordsDialogView_ov008_0218af80(battleRecordsDialog);
         break;
     case 1:
-        UpdateBattleRecords_ov008_02184754((char*)arg0 + 0x2a8);
+        UpdateBattleRecords_ov008_02184754((char*)battleRecordsDialog + 0x2a8);
         break;
     case 2:
-        CloseBattleRecordsDialogView_ov008_0218b084(arg0);
+        CloseBattleRecordsDialogView_ov008_0218b084(battleRecordsDialog);
         break;
     }
-    return arg0->isFinished_eb8_;
+    return battleRecordsDialog->isFinished_eb8_;
 }

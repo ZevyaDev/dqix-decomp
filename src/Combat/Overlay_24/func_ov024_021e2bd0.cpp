@@ -32,7 +32,7 @@ struct Struct_ov024_021e2bd0_5 {
 };
 union Struct_ov024_021e2bd0_6 { struct { int unknown1_0_; int highBits_4_; }; unsigned long long unknown_0_; };
 
-extern "C" int func_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2*, int, int);
+extern "C" int GetInactiveStatusResultFlagIndex_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2*, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
 extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
@@ -62,7 +62,7 @@ extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov02
         }
         if ((float)roll >= chance) return 0;
     }
-    int statusFlagIndex = func_ov024_021e8fa4((Struct_ov024_021e2bd0_2*)actionRunner, targetIndex, actionData->inactiveCause_32_);
+    int statusFlagIndex = GetInactiveStatusResultFlagIndex_ov024_021e8fa4((Struct_ov024_021e2bd0_2*)actionRunner, targetIndex, actionData->inactiveCause_32_);
     if (!statusFlagIndex) return 0;
     Struct_ov024_021e2bd0_6 resultFlags;
     resultFlags.unknown1_0_ = 0;

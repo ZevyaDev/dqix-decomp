@@ -37,7 +37,7 @@ struct Struct_ov031_0224e5e8 {
 extern Struct_ov031_0224e5e8 gAccountRequest_ov031_0224e5e8;
 extern const char gAccountRequestAllocDebugLabel_ov031_02249b98[];
 extern "C" int SendAccountRequest_ov031_02216b90(int);
-extern "C" void func_ov031_022168ec();
+extern "C" void StartAccountRequestWorker_ov031_022168ec();
 
 // USA: CreateAndStartAccountRequest_ov031_022167c8
 extern "C" ARM int CreateAndStartAccountRequest_ov031_022167c8(Struct_ov031_022167c8* accountParameters, void* request) {
@@ -56,6 +56,6 @@ extern "C" ARM int CreateAndStartAccountRequest_ov031_022167c8(Struct_ov031_0221
     gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_ = SendAccountRequest_ov031_02216b90(1);
     if (gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_) return gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_;
     gAccountRequest_ov031_0224e5e8.isWFCFieldIncluded_4_ = 0;
-    func_ov031_022168ec();
+    StartAccountRequestWorker_ov031_022168ec();
     return 0;
 }

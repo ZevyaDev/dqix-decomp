@@ -7,29 +7,29 @@ extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short*, unsigned shor
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void AddBigNumbers_ov031_0220bb7c(unsigned short*, unsigned short*, unsigned short*, int);
 
-// USA: func_ov031_0220c450
-extern "C" ARM void func_ov031_0220c450(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3, unsigned short* arg4) {
-    unsigned short* var0 = arg4 + arg3;
-    unsigned short* var1 = var0 + arg3;
-    unsigned short* var2 = var1 + arg3;
-    unsigned short* var3 = var2 + arg3;
-    unsigned short* var4 = var3 + arg3;
-    unsigned short* var5 = var4 + arg3;
-    unsigned int var6 = arg3 * 2;
-    VectorizedInvertedMemcpy(arg1, arg4, var6);
-    VectorizedInvertedMemcpy(arg2, var1, var6);
-    var2[0] = 1;
-    if (GetBigNumberSign_ov031_0220bb4c(arg4, arg3) > 0) {
+// USA: CalculateBigNumberInverseModulo_ov031_0220c450
+extern "C" ARM void CalculateBigNumberInverseModulo_ov031_0220c450(unsigned short* inverseWords, unsigned short* words, unsigned short* modulusWords, int wordCount, unsigned short* workWords) {
+    unsigned short* quotientWords = workWords + wordCount;
+    unsigned short* dividendWords = quotientWords + wordCount;
+    unsigned short* coefficientWords = dividendWords + wordCount;
+    unsigned short* priorCoefficientWords = coefficientWords + wordCount;
+    unsigned short* intermediateWords = priorCoefficientWords + wordCount;
+    unsigned short* divisionWorkWords = intermediateWords + wordCount;
+    unsigned int numberSize = wordCount * 2;
+    VectorizedInvertedMemcpy(words, workWords, numberSize);
+    VectorizedInvertedMemcpy(modulusWords, dividendWords, numberSize);
+    coefficientWords[0] = 1;
+    if (GetBigNumberSign_ov031_0220bb4c(workWords, wordCount) > 0) {
         do {
-            DivideBigNumber_ov031_0220c0dc(var0, var1, arg4, var4, arg3, var5);
-            VectorizedInvertedMemcpy(arg4, var1, var6);
-            VectorizedInvertedMemcpy(var4, arg4, var6);
-            MultiplyBigNumbers_ov031_0220be38(var4, var0, var2, arg3);
-            SubtractBigNumbers_ov031_0220bcbc(var4, var3, var4, arg3);
-            VectorizedInvertedMemcpy(var2, var3, var6);
-            VectorizedInvertedMemcpy(var4, var2, var6);
-        } while (GetBigNumberSign_ov031_0220bb4c(arg4, arg3) > 0);
+            DivideBigNumber_ov031_0220c0dc(quotientWords, dividendWords, workWords, intermediateWords, wordCount, divisionWorkWords);
+            VectorizedInvertedMemcpy(workWords, dividendWords, numberSize);
+            VectorizedInvertedMemcpy(intermediateWords, workWords, numberSize);
+            MultiplyBigNumbers_ov031_0220be38(intermediateWords, quotientWords, coefficientWords, wordCount);
+            SubtractBigNumbers_ov031_0220bcbc(intermediateWords, priorCoefficientWords, intermediateWords, wordCount);
+            VectorizedInvertedMemcpy(coefficientWords, priorCoefficientWords, numberSize);
+            VectorizedInvertedMemcpy(intermediateWords, coefficientWords, numberSize);
+        } while (GetBigNumberSign_ov031_0220bb4c(workWords, wordCount) > 0);
     }
-    AddBigNumbers_ov031_0220bb7c(var3, var3, arg2, arg3);
-    DivideBigNumber_ov031_0220c0dc(NULL, var3, arg2, arg0, arg3, var5);
+    AddBigNumbers_ov031_0220bb7c(priorCoefficientWords, priorCoefficientWords, modulusWords, wordCount);
+    DivideBigNumber_ov031_0220c0dc(NULL, priorCoefficientWords, modulusWords, inverseWords, wordCount, divisionWorkWords);
 }

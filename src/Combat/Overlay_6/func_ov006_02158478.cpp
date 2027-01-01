@@ -59,7 +59,7 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" int IsKrakPotMenuWindowShown_ov006_02158080(MenuLayout_0207fdcc_2*, int);
 extern "C" Struct_ov006_02158478* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2*, int);
 extern "C" void CopyKrakPotMainScreenToVRAM_ov006_02154fe4(Struct_ov006_02154614*);
-extern "C" void func_ov006_02155480(Struct_ov006_02155480_2*);
+extern "C" void ShowKrakPotFullScreen_ov006_02155480(Struct_ov006_02155480_2*);
 extern "C" int SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614*, int);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc*);
 extern "C" void SetDisplayWindowEnabled_020e2cc4(DisplayWindow_020439b0*, int);
@@ -186,7 +186,7 @@ extern "C" ARM void CopyKrakPotMenuToVRAM_ov006_02158478(KrakPotMenu_ov006_02157
     CopyKrakPotMainScreenToVRAM_ov006_02154fe4(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
     if (menu->isItemInfoPanelHideRequested_432_ != 0)
     {
-        func_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
+        ShowKrakPotFullScreen_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
         SetKrakPotRecipeShown_ov006_021570fc(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_), 1);
         menu->isItemInfoPanelHideRequested_432_ = 0;
     }

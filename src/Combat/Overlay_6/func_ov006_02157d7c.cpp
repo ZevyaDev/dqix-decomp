@@ -12,7 +12,7 @@ struct YesNoWindow_020e28dc;
 struct YesNoWindow_020e263c_2;
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_ov006_021585ac(void* arg0);
+extern "C" void RequestKrakPotCloseOnHostDisconnect_ov006_021585ac(void* menu);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern char gMusicManager_02109bf4[];
 extern "C" void UpdateKrakPotMainScreen_ov006_021549ac(void* krakPotMainScreen, int ticks);
@@ -66,7 +66,7 @@ extern "C" ARM int UpdateKrakPotMenu_ov006_02157d7c(struct Struct_ov006_02157d7c
 {
     menu->tickCount_34c_ = tickCount;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0)
-        func_ov006_021585ac(menu);
+        RequestKrakPotCloseOnHostDisconnect_ov006_021585ac(menu);
 
     if ((*(unsigned short*)((char*)menu + 0x300 + 0x94) & 0x200) == 0)
     {

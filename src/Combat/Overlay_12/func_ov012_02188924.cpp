@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov012_0218a7a0 func_ov012_0218b234
 #define func_ov012_0218adac func_ov012_0218bba0
 #else
 #define R(j,u) (u)
@@ -23,10 +22,9 @@ extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
 #endif
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 #if defined(jpn)
-#define func_ov012_0218a7a0 func_ov012_0218b234
-extern "C" void func_ov012_0218a7a0(char* arg0);
+extern "C" void OpenProfileAccoladeWindow_ov012_0218a7a0(char* profileMenu);
 #else
-extern "C" void func_ov012_0218a7a0(char* arg0);
+extern "C" void OpenProfileAccoladeWindow_ov012_0218a7a0(char* profileMenu);
 #endif
 
 struct TextWindowManager_0205de24_2;
@@ -54,7 +52,7 @@ extern "C" ARM void UpdateProfileAccoladeWindow_ov012_02188924(char* profileMenu
         }
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + R(0x90,0xac)), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218a7a0(profileMenu);
+        OpenProfileAccoladeWindow_ov012_0218a7a0(profileMenu);
         (*(unsigned char*)(profileMenu + R(0x1340,0x1370)))++;
         return;
     }

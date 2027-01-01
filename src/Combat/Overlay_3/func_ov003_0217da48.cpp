@@ -13,7 +13,7 @@ extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 extern "C" void FillBGUnderTextWindows_0205da88(void*, int, int, int);
-extern "C" void func_ov003_0217e100(void* arg0);
+extern "C" void DrawRoomSelectMenuCursorSprite_ov003_0217e100(void* roomSelectMenu);
 
 // USA: DrawRoomSelectMenu_ov003_0217da48
 extern "C" ARM void DrawRoomSelectMenu_ov003_0217da48(void* roomSelectMenu) {
@@ -28,5 +28,5 @@ extern "C" ARM void DrawRoomSelectMenu_ov003_0217da48(void* roomSelectMenu) {
             FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(*(void**)(roomSelectMenuBytes + Enum_ov003_0217da48_144)));
         }
     }
-    func_ov003_0217e100(roomSelectMenu);
+    DrawRoomSelectMenuCursorSprite_ov003_0217e100(roomSelectMenu);
 }

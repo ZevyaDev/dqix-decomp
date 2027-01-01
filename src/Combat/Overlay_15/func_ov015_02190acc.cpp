@@ -6,7 +6,7 @@ struct Struct_ov015_0218c03c_2
     unsigned char unknown_3a_;
     char gender_3b_[0x44 - 0x3b];
     int animationFlags_44_;
-    int unknown_48_;
+    int isBattleMotionSet_48_;
 };
 
 struct Struct_ov015_02190acc
@@ -37,19 +37,19 @@ extern char gNoBattleHelpLabel_ov015_0219430e[];
 extern char gMonsterBattleHelpLabel_ov015_0219431a[];
 extern char gMonsterFieldHelpLabel_ov015_02194324[];
 
-// USA: func_ov015_02190acc
-extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
+// USA: DrawViewerOperationHelp_ov015_02190acc
+extern "C" ARM void DrawViewerOperationHelp_ov015_02190acc(Struct_ov015_02190acc* scene)
 {
     DrawFormattedScreenText_020290e8(0x87, 0xa, data_ov015_021942a2);
     DrawFormattedScreenText_020290e8(0x91, 0x18, gSelectHelpLabel_ov015_021942ae);
-    if (arg0->unknown_194_ == 1)
+    if (scene->unknown_194_ == 1)
     {
         DrawFormattedScreenText_020290e8(0x91, 0x26, gStepChangeHelpLabel_ov015_021942ba);
-        if (arg0->unknown_30_->animationFlags_44_ == 0)
+        if (scene->unknown_30_->animationFlags_44_ == 0)
             DrawFormattedScreenText_020290e8(0x91, 0x34, gNoLoopHelpLabel_ov015_021942c8);
         else
             DrawFormattedScreenText_020290e8(0x91, 0x34, gLoopHelpLabel_ov015_021942d4);
-        if (arg0->unknown_30_->unknown_3a_)
+        if (scene->unknown_30_->unknown_3a_)
         {
             DrawFormattedScreenText_020290e8(0x91, 0x42, gPlayHelpLabel_ov015_021942e0);
             DrawFormattedScreenText_020290e8(0x91, 0x50, gFrameAdvanceHelpLabel_ov015_021942ec);
@@ -58,16 +58,16 @@ extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
         DrawFormattedScreenText_020290e8(0x91, 0x42, gStopHelpLabel_ov015_021942f6);
         return;
     }
-    if (arg0->unknown_1a4_ == 0x22 || IsViewerCharacterSubPage_ov015_02190c2c(arg0))
+    if (scene->unknown_1a4_ == 0x22 || IsViewerCharacterSubPage_ov015_02190c2c(scene))
     {
-        if (arg0->unknown_30_->unknown_48_ == 0)
+        if (scene->unknown_30_->isBattleMotionSet_48_ == 0)
             DrawFormattedScreenText_020290e8(0x91, 0x26, gBattleHelpLabel_ov015_02194302);
         else
             DrawFormattedScreenText_020290e8(0x91, 0x26, gNoBattleHelpLabel_ov015_0219430e);
     }
-    if (arg0->unknown_1a4_ != 6)
+    if (scene->unknown_1a4_ != 6)
         return;
-    if (arg0->unknown_1a1_)
+    if (scene->unknown_1a1_)
     {
         DrawFormattedScreenText_020290e8(0x91, 0x26, gMonsterBattleHelpLabel_ov015_0219431a);
         return;

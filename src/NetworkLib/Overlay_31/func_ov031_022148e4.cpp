@@ -2,25 +2,25 @@
 
 struct Struct_ov031_022148e4 {
 	unsigned char unknown_0_0_ : 7;
-	unsigned char unknown_0_7_ : 1;
+	unsigned char isSearchDone_0_7_ : 1;
 };
 
-// USA: func_ov031_022148e4
-extern "C" ARM int func_ov031_022148e4(void* arg0) {
-	unsigned char var0;
-	int var1;
-	var1 = 0;
-	var0 = 0;
-	unsigned int var2 = *(unsigned char*)((char*)arg0 + 0xd12);
-	if (var0 < var2) {
+// USA: GetFirstAccessPointIndexToSearch_ov031_022148e4
+extern "C" ARM int GetFirstAccessPointIndexToSearch_ov031_022148e4(void* connectionData) {
+	unsigned char accessPointIndex;
+	int firstIndexToSearch;
+	firstIndexToSearch = 0;
+	accessPointIndex = 0;
+	unsigned int foundAccessPointCount = *(unsigned char*)((char*)connectionData + 0xd12);
+	if (accessPointIndex < foundAccessPointCount) {
 		do {
-			Struct_ov031_022148e4* var3 = (Struct_ov031_022148e4*)((char*)arg0 + 0x447 + var0 * 4);
-			if (!var3->unknown_0_7_) {
-				var1 = var0;
+			Struct_ov031_022148e4* accessPointRecordFlags = (Struct_ov031_022148e4*)((char*)connectionData + 0x447 + accessPointIndex * 4);
+			if (!accessPointRecordFlags->isSearchDone_0_7_) {
+				firstIndexToSearch = accessPointIndex;
 				break;
 			}
-			var0++;
-		} while (var0 < var2);
+			accessPointIndex++;
+		} while (accessPointIndex < foundAccessPointCount);
 	}
-	return var1;
+	return firstIndexToSearch;
 }

@@ -15,11 +15,11 @@ struct Struct_ov031_02202e44 {
 };
 struct Struct_ov031_0224c980_4 { char unknown_0_[0x40]; void (*pIPStackFreeFunction_40_)(void*); char unknown_44_[0xc]; unsigned int localIPAddress_50_; };
 extern Struct_ov031_0224c980_4 gIPStack_ov031_0224c980;
-extern "C" int func_ov031_022007a4(unsigned int);
+extern "C" int IsAcceptedDestinationAddress_ov031_022007a4(unsigned int);
 extern "C" unsigned int CalculateChecksum_ov031_02200684(void*, unsigned int);
 extern "C" void UpdateMACAddressTable_ov031_02200e38(void*, unsigned int, int);
 extern "C" Struct_ov031_02202e44* func_ov031_02202b78(Struct_ov031_02202e44*, int*);
-extern "C" void func_ov031_0220296c(Struct_ov031_02202e44*, void*, unsigned int);
+extern "C" void ProcessUDPPacket_ov031_0220296c(Struct_ov031_02202e44*, void*, unsigned int);
 extern "C" void ProcessEchoMessage_ov031_02201bb4(Struct_ov031_02202e44*, void*, unsigned int);
 extern "C" void ProcessTCPSegment_ov031_0220284c(Struct_ov031_02202e44*, void*, unsigned int);
 static inline unsigned short inline_ov031_02202e44(unsigned short arg0) { return (arg0 >> 8) | (arg0 << 8); }
@@ -31,7 +31,7 @@ extern "C" ARM void ProcessIPPacket_ov031_02202e44(Struct_ov031_02202e44* ipHead
     unsigned int sourceIPAddress = (inline_ov031_02202e44(ipHeader->sourceIPAddressHigh_c_) << 16) | inline_ov031_02202e44(ipHeader->sourceIPAddressLow_e_);
     unsigned int destinationIPAddress = (inline_ov031_02202e44(ipHeader->destinationIPAddressHigh_10_) << 16) | inline_ov031_02202e44(ipHeader->destinationIPAddressLow_12_);
     if (destinationIPAddress != sourceIPAddress) {
-        if (!func_ov031_022007a4(destinationIPAddress)) return;
+        if (!IsAcceptedDestinationAddress_ov031_022007a4(destinationIPAddress)) return;
         if (receivedLength < inline_ov031_02202e44(ipHeader->totalLength_2_)) return;
         if (CalculateChecksum_ov031_02200684(ipHeader, (ipHeader->headerLength_0_ & 15) << 2) != 0xffff) return;
         if (gIPStack_ov031_0224c980.localIPAddress_50_ == DestinationAddress02202e44(ipHeader))
@@ -42,7 +42,7 @@ extern "C" ARM void ProcessIPPacket_ov031_02202e44(Struct_ov031_02202e44* ipHead
     if (!ipHeader) return;
     void* payload = (char*)ipHeader + ((ipHeader->headerLength_0_ & 15) << 2);
     unsigned int payloadLength = inline_ov031_02202e44(ipHeader->totalLength_2_) - ((ipHeader->headerLength_0_ & 15) << 2);
-    if (ipHeader->protocol_9_ == 17) func_ov031_0220296c(ipHeader, payload, payloadLength);
+    if (ipHeader->protocol_9_ == 17) ProcessUDPPacket_ov031_0220296c(ipHeader, payload, payloadLength);
     else if (gIPStack_ov031_0224c980.localIPAddress_50_) {
         if (ipHeader->protocol_9_ == 1) ProcessEchoMessage_ov031_02201bb4(ipHeader, payload, payloadLength);
         else if (ipHeader->protocol_9_ == 6) ProcessTCPSegment_ov031_0220284c(ipHeader, payload, payloadLength);

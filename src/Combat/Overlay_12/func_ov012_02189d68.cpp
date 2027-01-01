@@ -18,17 +18,17 @@ struct Struct_ov012_021884f4 {
     unsigned short accoladeCount_0_5_ : 11;
 };
 
-// USA: func_ov012_02189d68
-extern "C" ARM void func_ov012_02189d68(char* arg0) {
-    SetNextTextWindow_ov012_021893b4(arg0, *(unsigned char*)(arg0 + Enum_ov012_02189d68_4977), 16, 1);
-    memset(*(void**)(arg0 + Enum_ov012_02189d68_4980), 0, Enum_ov012_02189d68_2400);
-    BuildProfileDQLocationText_ov012_02189dfc(arg0, *(void**)(arg0 + Enum_ov012_02189d68_4980), 0);
-    int var0 = 0;
-    if (((Struct_ov012_021884f4*)(arg0 + Enum_ov012_02189d68_5060))->dqLocationCount_0_0_ > 9)
-        var0 = 1;
+// USA: OpenProfileDQLocationWindow_ov012_02189d68
+extern "C" ARM void OpenProfileDQLocationWindow_ov012_02189d68(char* profileMenu) {
+    SetNextTextWindow_ov012_021893b4(profileMenu, *(unsigned char*)(profileMenu + Enum_ov012_02189d68_4977), 16, 1);
+    memset(*(void**)(profileMenu + Enum_ov012_02189d68_4980), 0, Enum_ov012_02189d68_2400);
+    BuildProfileDQLocationText_ov012_02189dfc(profileMenu, *(void**)(profileMenu + Enum_ov012_02189d68_4980), 0);
+    int hasPageArrows = 0;
+    if (((Struct_ov012_021884f4*)(profileMenu + Enum_ov012_02189d68_5060))->dqLocationCount_0_0_ > 9)
+        hasPageArrows = 1;
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_02189d68_144, *(void**)(arg0 + Enum_ov012_02189d68_4980), 0, 0, var0, 1, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_02189d68_144, *(void**)(profileMenu + Enum_ov012_02189d68_4980), 0, 0, hasPageArrows, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_02189d68_172, *(void**)(arg0 + Enum_ov012_02189d68_4980), 0, 0, var0, 1, 0, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_02189d68_172, *(void**)(profileMenu + Enum_ov012_02189d68_4980), 0, 0, hasPageArrows, 1, 0, 0);
 #endif
 }

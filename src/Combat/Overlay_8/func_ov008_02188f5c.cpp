@@ -74,7 +74,7 @@ extern "C" void SendBattleRecordsRequest_ov017_021d1014(signed char recipientInd
 extern "C" void SendBattleRecords_ov017_021d1118(signed char recipientIndex, int, int, int);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
-extern "C" void func_ov008_02189228(void* arg0);
+extern "C" void ClearPalRecord_ov008_02189228(void* palRecord);
 extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* gameObject);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 
@@ -166,7 +166,7 @@ extern "C" ARM void InitBattleRecordsDialog_ov008_02188f5c(Struct_ov008_02188f5c
     battleRecordsDialog->pTextBuffer_2a0_ = NULL;
     battleRecordsDialog->pCharacterData_2a4_ = NULL;
     InitBattleRecords_ov008_021843f8(&battleRecordsDialog->battleRecords_2a8_);
-    func_ov008_02189228(&battleRecordsDialog->unknown_df0_);
+    ClearPalRecord_ov008_02189228(&battleRecordsDialog->unknown_df0_);
     battleRecordsDialog->unknown_e1c_.birthYear_0_0_ = 2000;
     battleRecordsDialog->unknown_e1c_.birthMonth_1_4_ = 1;
     battleRecordsDialog->unknown_e1c_.birthDay_2_0_ = 1;
@@ -221,7 +221,7 @@ extern "C" ARM void InitBattleRecordsDialog_ov008_02188f5c(Struct_ov008_02188f5c
             Struct_ov005_0215840c_2* memberData = func_02053c6c((unsigned char*)partyMember);
             if (memberData != NULL)
             {
-                func_ov008_02189228(&battleRecordsDialog->unknown_df0_);
+                ClearPalRecord_ov008_02189228(&battleRecordsDialog->unknown_df0_);
 #if defined(jpn)
                 memcpy(battleRecordsDialog->unknown_df0_.name_6_, memberData->name_3c_, sizeof(battleRecordsDialog->unknown_df0_.name_6_));
 #else

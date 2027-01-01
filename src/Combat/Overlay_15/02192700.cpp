@@ -101,13 +101,13 @@ extern "C" struct Struct_ov015_0218bb14* GetViewerPreset_ov015_0218bb14(struct S
 extern "C" struct Struct_ov015_02192700_5* FindViewerMenuEntry_ov015_02193160(struct Struct_ov015_02192700_8* scene, int menuPage, int* entryIndex);
 struct Struct_0206f01c_2;
 extern "C" struct Struct_ov015_02192700_6* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" int func_ov015_02190d08(struct Struct_ov015_02192700_8* arg0);
+extern "C" int IsViewerItemPage_ov015_02190d08(struct Struct_ov015_02192700_8* scene);
 struct ItemTable_0201099c_10;
 extern "C" struct Struct_ov002_0215a658* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 struct Struct_ov015_02192700_9;
-extern "C" void func_ov015_0219313c(Struct_ov015_02192700_9*, int, int);
+extern "C" void SetTextMenuSelectableRange_ov015_0219313c(Struct_ov015_02192700_9*, int, int);
 struct Struct_ov015_02192700_10;
-extern "C" void func_ov015_02193150(Struct_ov015_02192700_10*, int);
+extern "C" void SetTextMenuCursorRow_ov015_02193150(Struct_ov015_02192700_10*, int);
 extern "C" void UpdateTextMenuLayout_0202a6c4(struct Struct_ov015_02192700_2* menu);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" struct Struct_ov015_02192700_7* GetViewerAnimationPackageList_ov015_0218f344(void* model);
@@ -374,7 +374,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                     } else {
                         SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], gNoDataText_ov015_0219450f);
                     }
-                } else if (func_ov015_02190d08(scene) != 0) {
+                } else if (IsViewerItemPage_ov015_02190d08(scene) != 0) {
                     struct Struct_ov002_0215a658* item = FindItemData_020dedd0((ItemTable_0201099c_10*)scene->itemTable_4c_, menuEntry->entryId_8_);
                     if (item != 0) {
                         if (item->pName_4_ != 0) {
@@ -423,8 +423,8 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                 menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             }
         }
-        func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
-        func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, scene->pageCursorRows_268_[scene->menuPage_1a4_]);
+        SetTextMenuSelectableRange_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
+        SetTextMenuCursorRow_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, scene->pageCursorRows_268_[scene->menuPage_1a4_]);
         UpdateTextMenuLayout_0202a6c4(&scene->textMenu_2c4_);
         OpenTextMenu_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     } else {
@@ -456,8 +456,8 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                 }
             }
         }
-        func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
-        func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, 0);
+        SetTextMenuSelectableRange_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
+        SetTextMenuCursorRow_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, 0);
         UpdateTextMenuLayout_0202a6c4(&scene->textMenu_2c4_);
         OpenTextMenu_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     }

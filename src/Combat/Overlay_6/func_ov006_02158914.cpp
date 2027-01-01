@@ -6,7 +6,6 @@
 #define data_ov006_0215ffca data_ov006_02161336
 #define data_ov006_0215ffe2 data_ov006_0216132e
 #define data_ov006_0215fff4 data_ov006_02161346
-#define func_ov006_021547c8 func_ov006_02155f30
 #else
 #define R(j,u) (u)
 #endif
@@ -143,34 +142,34 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char hasHostDisconnected_434_;
 };
 
-// USA: func_ov006_02158914
-extern "C" ARM void func_ov006_02158914(KrakPotMenu_ov006_02157a60* arg0)
+// USA: DrawKrakPotRecipeListButtons_ov006_02158914
+extern "C" ARM void DrawKrakPotRecipeListButtons_ov006_02158914(KrakPotMenu_ov006_02157a60* menu)
 {
-    if (!(arg0->unknown_394_ & 0x80))
+    if (!(menu->unknown_394_ & 0x80))
         return;
-    if (FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1) != 0)
+    if (FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)menu->unknown_14_, 1) != 0)
         return;
-    for (unsigned char var0 = 0; data_ov006_0215ffca[var0] >= 0; var0++)
+    for (unsigned char i = 0; data_ov006_0215ffca[i] >= 0; i++)
     {
-        short var1 = data_ov006_0215ffca[var0];
-        if (IsLayoutGroupShown_ov023_021e2c38(arg0->unknown_100_, var1))
+        short groupId = data_ov006_0215ffca[i];
+        if (IsLayoutGroupShown_ov023_021e2c38(menu->unknown_100_, groupId))
         {
-            short var2;
-            short var3;
-            GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, var1, &var2, &var3);
-            short var4 = data_ov006_0215ffc4[var0];
-            Struct_ov006_021580b8* var5 = &arg0->pMetatiles_24_[var4];
-            if (var0 == 2 && !(arg0->unknown_10_->flags_1258_ & 0x800))
-                var5 = &arg0->pMetatiles_24_[var4 + 1];
-            var5->positionX_14_ = var2 << 12;
-            var5->positionY_18_ = var3 << 12;
-            var5->unknown_22_ = data_ov006_0215ffb4[var0];
-            var5->unknown_26_ = 2;
-            if (var4 == 8)
-                var5->unknown_25_ = 0xb;
-            else if (var4 == 9)
-                var5->unknown_25_ = 1;
-            ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var5));
+            short x;
+            short y;
+            GetLayoutGroupFirstElementPosition_ov023_021e2bdc(menu->unknown_100_, groupId, &x, &y);
+            short metatileIndex = data_ov006_0215ffc4[i];
+            Struct_ov006_021580b8* metatile = &menu->pMetatiles_24_[metatileIndex];
+            if (i == 2 && !(menu->unknown_10_->flags_1258_ & 0x800))
+                metatile = &menu->pMetatiles_24_[metatileIndex + 1];
+            metatile->positionX_14_ = x << 12;
+            metatile->positionY_18_ = y << 12;
+            metatile->unknown_22_ = data_ov006_0215ffb4[i];
+            metatile->unknown_26_ = 2;
+            if (metatileIndex == 8)
+                metatile->unknown_25_ = 0xb;
+            else if (metatileIndex == 9)
+                metatile->unknown_25_ = 1;
+            ((OBJSpriteSet*)(menu->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
         }
     }
 }

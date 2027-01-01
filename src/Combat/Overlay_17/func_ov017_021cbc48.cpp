@@ -35,21 +35,21 @@ struct Struct_ov017_021cbc48_2 {
 	short scriptedBattleId_12_;
 };
 
-// USA: func_ov017_021cbc48
-extern "C" ARM void func_ov017_021cbc48(Struct_ov017_021cbc48* arg0) {
-	SendEnemyLineup_ov017_021cbdcc(arg0);
-	void* var0 = func_0202ae24();
+// USA: SendJoinedBattleSetup_ov017_021cbc48
+extern "C" ARM void SendJoinedBattleSetup_ov017_021cbc48(Struct_ov017_021cbc48* joinPacket) {
+	SendEnemyLineup_ov017_021cbdcc(joinPacket);
+	void* packetQueue = func_0202ae24();
 
-	Struct_ov017_021cbc48_2 var1;
-	var1.kind_0_ = 0x64;
-	var1.fieldMonsterId_4_ = arg0->fieldMonsterId_0_;
-	var1.battleZoneId_6_ = arg0->battleZoneId_2_;
-	var1.unknown_8_ = arg0->unknown_4_;
-	var1.battleMemberMask_c_ = arg0->battleMemberMask_8_;
-	var1.ownerObjectIndex_d_ = arg0->ownerObjectIndex_9_;
-	var1.activeMemberMask_e_ = arg0->activeMemberMask_a_;
-	var1.livingEnemyMask_f_ = arg0->livingEnemyMask_b_;
-	var1.surpriseSide_10_ = arg0->surpriseSide_c_;
-	var1.scriptedBattleId_12_ = arg0->scriptedBattleId_e_;
-	QueueOutgoingPacket_0205e330(var0, &var1, 0);
+	Struct_ov017_021cbc48_2 packet;
+	packet.kind_0_ = 0x64;
+	packet.fieldMonsterId_4_ = joinPacket->fieldMonsterId_0_;
+	packet.battleZoneId_6_ = joinPacket->battleZoneId_2_;
+	packet.unknown_8_ = joinPacket->unknown_4_;
+	packet.battleMemberMask_c_ = joinPacket->battleMemberMask_8_;
+	packet.ownerObjectIndex_d_ = joinPacket->ownerObjectIndex_9_;
+	packet.activeMemberMask_e_ = joinPacket->activeMemberMask_a_;
+	packet.livingEnemyMask_f_ = joinPacket->livingEnemyMask_b_;
+	packet.surpriseSide_10_ = joinPacket->surpriseSide_c_;
+	packet.scriptedBattleId_12_ = joinPacket->scriptedBattleId_e_;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

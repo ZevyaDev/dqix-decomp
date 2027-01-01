@@ -288,7 +288,7 @@ extern "C" void StartMessage_0204500c(Struct_ov008_02189c70_12* window, char* te
 #endif
 extern "C" int IsNotLocalWirelessGuest_0202c508(int wireless);
 extern "C" int GetMessageChoice_020457e0(Struct_ov008_02189c70_12* window);
-extern "C" void func_ov008_0218b1e0(void* arg0);
+extern "C" void AddPalToPalsList_ov008_0218b1e0(void* battleRecordsDialog);
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void func_020a3720();
@@ -559,7 +559,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
                 messageWindow->pTargetNoun_10_ = targetNoun;
                 func_02046608(messageWindow, 0xc, addedFormat, addResultText, 0xe3, 0, 1);
 #endif
-                func_ov008_0218b1e0(battleRecordsDialog);
+                AddPalToPalsList_ov008_0218b1e0(battleRecordsDialog);
             }
             if (!battleRecordsDialog->gender_e1f_1_) messageWindow->textSoundType_99c_ = 0; else messageWindow->textSoundType_99c_ = 2;
             messageWindow->hasTextSound_19b2_ = 1;

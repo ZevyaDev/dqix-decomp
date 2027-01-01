@@ -12,7 +12,7 @@ struct SoundEffectManager_02108760;
 
 struct Struct_ov005_02159b74 {
     char unknown_0_[0x38];
-    unsigned char unknown_38_;
+    unsigned char x_38_;
     unsigned char y_39_;
 };
 
@@ -44,26 +44,26 @@ struct YesNoWindow_020e263c_2;
 extern "C" void UpdateYesNoWindow_020e263c(YesNoWindow_020e263c_2*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-// USA: func_ov005_02159b74
-extern "C" ARM void func_ov005_02159b74(Struct_ov005_02153954* arg0) {
-    short var0;
-    short var1;
-    OpenYesNoWindow_020e280c((YesNoWindow_020e280c*)arg0->unknown_e64_, (void*)-1);
+// USA: OpenEquipMenuYesNoWindow_ov005_02159b74
+extern "C" ARM void OpenEquipMenuYesNoWindow_ov005_02159b74(Struct_ov005_02153954* equipMenuUI) {
+    short cursorX;
+    short cursorY;
+    OpenYesNoWindow_020e280c((YesNoWindow_020e280c*)equipMenuUI->unknown_e64_, (void*)-1);
 #if defined(jpn)
-    Struct_ov005_02159b74* var2 = arg0->unknown_e64_->inline_ov005_02159b74();
-    var2->unknown_38_ = 0xc2;
-    var2->y_39_ = 0x4c;
+    Struct_ov005_02159b74* layout = equipMenuUI->unknown_e64_->inline_ov005_02159b74();
+    layout->x_38_ = 0xc2;
+    layout->y_39_ = 0x4c;
 #else
-    arg0->unknown_e64_->inline_ov005_02159b74()->y_39_ = 0x4c;
+    equipMenuUI->unknown_e64_->inline_ov005_02159b74()->y_39_ = 0x4c;
 #endif
-    unsigned char* var3 = arg0->unknown_e64_->pWindow_10_;
-    SetCanvasWindowTextColor_020e16dc(var3, 0, 0x18c6);
-    ApplyCanvasWindowTextColor_020e1674((CanvasWindow_020e1674_2*)var3, 1, 0);
-    GetCanvasCursorPosition_020e1e24((Struct_020e1e24*)var3, (unsigned short*)&var0, (unsigned short*)&var1, 0);
-    SetYesNoWindowCursorPosition_020e28f0((YesNoWindow_020e28f0*)arg0->unknown_e64_, var0, var1 + 4);
-    int var4 = GameState::GetInstance()->GetTickCount();
-    if (var4 == 0)
-        var4 = 1;
-    UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)arg0->unknown_e64_, var4);
+    unsigned char* canvasWindow = equipMenuUI->unknown_e64_->pWindow_10_;
+    SetCanvasWindowTextColor_020e16dc(canvasWindow, 0, 0x18c6);
+    ApplyCanvasWindowTextColor_020e1674((CanvasWindow_020e1674_2*)canvasWindow, 1, 0);
+    GetCanvasCursorPosition_020e1e24((Struct_020e1e24*)canvasWindow, (unsigned short*)&cursorX, (unsigned short*)&cursorY, 0);
+    SetYesNoWindowCursorPosition_020e28f0((YesNoWindow_020e28f0*)equipMenuUI->unknown_e64_, cursorX, cursorY + 4);
+    int tickCount = GameState::GetInstance()->GetTickCount();
+    if (tickCount == 0)
+        tickCount = 1;
+    UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)equipMenuUI->unknown_e64_, tickCount);
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
 }

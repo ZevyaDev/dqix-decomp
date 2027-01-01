@@ -14,7 +14,7 @@ extern "C" void* AllocateNetworkMemoryWithAlignment_ov031_02211b64(void*, void*,
 extern "C" void SetDataTransferError_ov031_02211864(int, int);
 extern "C" int GetDataTransferConnectionSize_ov031_02210044();
 extern "C" int GetDataTransferWorkerSize_ov031_0220f3f4();
-extern "C" void func_ov031_0220f400(void*);
+extern "C" void InitDataTransferWorker_ov031_0220f400(void*);
 extern "C" void InitDataTransferConnection_ov031_02210050(void*, void*, int);
 extern "C" void func_ov031_022101ac(int);
 extern "C" void func_ov031_02211440(void*);
@@ -35,7 +35,7 @@ extern "C" ARM void CreateDataTransferSession_ov031_02211020(void* arg0, int acc
     gDataTransferSession_ov031_0224e590->pTransferWorker_c_ = sessionBytes + partOffset;
     GetDataTransferWorkerSize_ov031_0220f3f4();
     gDataTransferSession_ov031_0224e590->accountId_4_ = accountId;
-    func_ov031_0220f400(gDataTransferSession_ov031_0224e590->pTransferWorker_c_);
+    InitDataTransferWorker_ov031_0220f400(gDataTransferSession_ov031_0224e590->pTransferWorker_c_);
     InitDataTransferConnection_ov031_02210050(gDataTransferSession_ov031_0224e590->pConnection_8_, arg0, gDataTransferSession_ov031_0224e590->accountId_4_);
     func_ov031_022101ac((int)func_ov031_02211440);
 }

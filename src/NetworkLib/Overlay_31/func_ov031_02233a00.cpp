@@ -7,7 +7,7 @@ struct Struct_ov031_02290cd0 {
 };
 extern Struct_ov031_02290cd0 gConnectionTestPage_ov031_02290cd0;
 
-extern "C" void func_ov031_02233a8c(void);
+extern "C" void SetUpConnectionTestPageBGs_ov031_02233a8c(void);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" int ShowStepIndicator_ov031_02223518(void* step);
@@ -23,7 +23,7 @@ extern "C" void func_ov031_02233bd4(void);
 // USA: func_ov031_02233a00
 extern "C" ARM void func_ov031_02233a00(void) {
 	gConnectionTestPage_ov031_02290cd0.unknown_0_ = 0;
-	func_ov031_02233a8c();
+	SetUpConnectionTestPageBGs_ov031_02233a8c();
 	int var0;
 	GetWifiSetupPageArguments_ov031_02227520(0, &var0);
 	if (var0 != 0) goto skipInit;

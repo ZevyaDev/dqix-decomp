@@ -3,31 +3,31 @@
 
 extern "C" void* GetWifiConnectionBuffer_ov031_022133f8(unsigned int bufferFlag);
 
-// USA: func_ov031_0221314c
-extern "C" ARM void func_ov031_0221314c(unsigned char* arg0, void* arg1, int arg2) {
-	unsigned char* var0 = (unsigned char*)GetWifiConnectionBuffer_ov031_022133f8(0x10);
+// USA: SetFirstConnectionAccessPointAndFilter_ov031_0221314c
+extern "C" ARM void SetFirstConnectionAccessPointAndFilter_ov031_0221314c(unsigned char* ssid, void* securityKey, int securityType) {
+	unsigned char* connectionData = (unsigned char*)GetWifiConnectionBuffer_ov031_022133f8(0x10);
 
-	var0[0xd0c] = (var0[0xd0c] & ~0xf) | 1;
-	VectorizedMemset(var0, 0, 0xf0);
+	connectionData[0xd0c] = (connectionData[0xd0c] & ~0xf) | 1;
+	VectorizedMemset(connectionData, 0, 0xf0);
 
-	for (int var1 = 0; var1 < 0x20; var1++) {
-		if (arg0[var1] == 0) break;
-		var0[0x40 + var1] = arg0[var1];
+	for (int i = 0; i < 0x20; i++) {
+		if (ssid[i] == 0) break;
+		connectionData[0x40 + i] = ssid[i];
 	}
 
-	if (arg1 == 0 || arg2 == 0) {
-		var0[0xe6] = var0[0xe6] & ~3;
+	if (securityKey == 0 || securityType == 0) {
+		connectionData[0xe6] = connectionData[0xe6] & ~3;
 		return;
 	}
 
-	int var2;
-	if (arg2 == 1) {
-		var2 = 5;
-	} else if (arg2 == 2) {
-		var2 = 0xd;
+	int keyLength;
+	if (securityType == 1) {
+		keyLength = 5;
+	} else if (securityType == 2) {
+		keyLength = 0xd;
 	} else {
-		var2 = 0x10;
+		keyLength = 0x10;
 	}
-	VectorizedInvertedMemcpy(arg1, var0 + 0x80, var2);
-	var0[0xe6] = (var0[0xe6] & ~3) | ((unsigned char)arg2 & 3);
+	VectorizedInvertedMemcpy(securityKey, connectionData + 0x80, keyLength);
+	connectionData[0xe6] = (connectionData[0xe6] & ~3) | ((unsigned char)securityType & 3);
 }

@@ -15,12 +15,12 @@ struct Struct_ov017_021cc68c {
     unsigned char unknown_6_[14];
 };
 
-// USA: func_ov017_021cc68c
-extern "C" ARM void func_ov017_021cc68c(int arg0) {
-    Struct_ov017_021cc68c var0;
-    void* var1 = func_0202ae24();
-    var0.kind_0_ = 9;
-    var0.memberIndex_5_ = (unsigned char)arg0;
-    var0.memberCount_4_ = 1;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendPartyMemberRemoval_ov017_021cc68c
+extern "C" ARM void SendPartyMemberRemoval_ov017_021cc68c(int memberIndex) {
+    Struct_ov017_021cc68c packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 9;
+    packet.memberIndex_5_ = (unsigned char)memberIndex;
+    packet.memberCount_4_ = 1;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

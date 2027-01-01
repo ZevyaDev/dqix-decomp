@@ -185,7 +185,7 @@ extern "C" void LoadStringList_020728ac(void* stringList, void* allocator, void*
 extern "C" void SetPartyFieldAbsenceToBattleOver_ov023_021f50fc();
 extern "C" int IsMapBossKeptAfterDefeat_ov000_02163c80(void* battleScene, int isBattleMembersOnly);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
-extern "C" void func_ov017_021c9b20(int arg0, int arg1);
+extern "C" void SendWipeoutBattleEnd_ov017_021c9b20(int fieldMonsterId, int isFieldMonsterKept);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" void DespawnFieldMonster_ov017_021a23b0(void* gameResources, int fieldMonsterId);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
@@ -262,12 +262,12 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
         if (IsMapBossKeptAfterDefeat_ov000_02163c80(battleScene, 1)) {
             GameObject* fieldMonster = FindFieldMonsterById_ov017_021a278c((void*)gameResources, fieldMonsterId);
             if (fieldMonster != NULL) {
-                func_ov017_021c9b20((unsigned short)fieldMonsterId, 1);
+                SendWipeoutBattleEnd_ov017_021c9b20((unsigned short)fieldMonsterId, 1);
                 SetFieldMonsterState_02076ccc(fieldMonster, 1);
                 *(unsigned char*)((char*)fieldMonster + 0x17d) &= ~0x80;
             }
         } else {
-            func_ov017_021c9b20((unsigned short)fieldMonsterId, 0);
+            SendWipeoutBattleEnd_ov017_021c9b20((unsigned short)fieldMonsterId, 0);
             DespawnFieldMonster_ov017_021a23b0((void*)gameResources, fieldMonsterId);
         }
 #if !defined(jpn)

@@ -21,14 +21,14 @@ extern "C" void DrawCompanionCreationStepBG_ov023_021da274(CompanionCreationMenu
 extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void* menu);
 #endif
 #if defined(jpn)
-extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770(CompanionCreationMenu_ov009_021842a0* menu);
 #else
-extern "C" void func_ov023_021da770(void* arg0);
+extern "C" void DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770(void* menu);
 #endif
 #if defined(jpn)
-extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void DrawCompanionCreationCursorSprites_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* menu);
 #else
-extern "C" void func_ov023_021da9b4(void* arg0);
+extern "C" void DrawCompanionCreationCursorSprites_ov023_021da9b4(void* menu);
 #endif
 
 // USA: DrawCompanionCreationMenu2D_ov009_02184bbc
@@ -45,14 +45,14 @@ extern "C" ARM void DrawCompanionCreationMenu2D_ov009_02184bbc(void* menu) {
     DrawCompanionCreationStepBG_ov023_021da274(menuBytes);
 #endif
 #if defined(jpn)
-    func_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)menu);
+    DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)menu);
 #else
-    func_ov023_021da770(menuBytes);
+    DrawCompanionCreationButtonsTabsAndMarks_ov023_021da770(menuBytes);
 #endif
 #if defined(jpn)
-    func_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)menu);
+    DrawCompanionCreationCursorSprites_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)menu);
 #else
-    func_ov023_021da9b4(menuBytes);
+    DrawCompanionCreationCursorSprites_ov023_021da9b4(menuBytes);
 #endif
 
     if (*(signed char*)(menuBytes + R(0xc1c, 0xc58)) != 0xa) {

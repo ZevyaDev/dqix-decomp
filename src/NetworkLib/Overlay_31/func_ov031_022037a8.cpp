@@ -18,7 +18,7 @@ struct Struct_ov031_0224c980_10 {
 };
 
 extern Struct_ov031_0224c980_10 gIPStack_ov031_0224c980;
-extern "C" int func_ov031_0220376c(int, int, int, int, int, int);
+extern "C" int SendTwoTCPBlocksInSegments_ov031_0220376c(int, int, int, int, int, int);
 extern "C" void YieldCurrentContext_ov031_02200264();
 
 // USA: SendTCPData_ov031_022037a8
@@ -30,7 +30,7 @@ extern "C" ARM unsigned int SendTCPData_ov031_022037a8(unsigned char* bytes, uns
     int lastProgressTime = GetCurrentTimestamp() >> 16;
     while (gIPStack_ov031_0224c980.pIsAccessPointConnectedFunction_48_() != 0 && length != 0 && connection->state_8_ == 4 && (int)(GetCurrentTimestamp() >> 16) - lastProgressTime < 159) {
         unsigned int startSequence = connection->sendSequence_28_;
-        func_ov031_0220376c((int)bytes, length, (int)secondBytes, secondLength, (int)connection, isWindowProbe);
+        SendTwoTCPBlocksInSegments_ov031_0220376c((int)bytes, length, (int)secondBytes, secondLength, (int)connection, isWindowProbe);
         int sendTime = GetCurrentTimestamp() >> 16;
         while (1) {
             YieldCurrentContext_ov031_02200264();

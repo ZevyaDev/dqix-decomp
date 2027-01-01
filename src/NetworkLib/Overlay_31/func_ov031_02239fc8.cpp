@@ -20,7 +20,7 @@ struct Struct_ov031_02290d18_21 {
 };
 
 extern Struct_ov031_02290d18_21 data_ov031_02290d18 __attribute__((aligned(4)));
-extern "C" int func_ov031_0223a060();
+extern "C" int StartWirelessSessionDriver_ov031_0223a060();
 
 // USA: func_ov031_02239fc8
 extern "C" ARM int func_ov031_02239fc8() {
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_02239fc8() {
     data_ov031_02290d18.pWirelessSession_4_->unknown_4_ = 0;
     data_ov031_02290d18.pWirelessSession_4_->unknown_4c_ = NULL;
     int var0;
-    if (func_ov031_0223a060() == 0) {
+    if (StartWirelessSessionDriver_ov031_0223a060() == 0) {
         var0 = 0;
     } else {
         var0 = 1;

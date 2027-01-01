@@ -74,75 +74,75 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov005_02159904
-extern "C" ARM void func_ov005_02159904(Struct_ov005_02153954* arg0) {
-    Struct_ov005_02158ed0* var0 = arg0->inline_ov005_02158e04();
-    InitMenuCursors_0205c53c((Struct_0205c53c*)var0);
+// USA: OpenEquipMenuItemCommandWindow_ov005_02159904
+extern "C" ARM void OpenEquipMenuItemCommandWindow_ov005_02159904(Struct_ov005_02153954* equipMenuUI) {
+    Struct_ov005_02158ed0* windowManager = equipMenuUI->inline_ov005_02158e04();
+    InitMenuCursors_0205c53c((Struct_0205c53c*)windowManager);
 #if defined(jpn)
-    if (arg0->selectionIndex_3dbb_ >= 0 && arg0->selectionIndex_3dbb_ < 8) {
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_4_, 1, 3, 0);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, 3, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, 3);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, 3);
-    var0->unknown_4_.pageCount_4_ = 1;
-    var0->unknown_54_.pageCount_4_ = 1;
-    int var1 = arg0->cursorIndex_3dde_;
-    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var1);
-    SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var1);
+    if (equipMenuUI->selectionIndex_3dbb_ >= 0 && equipMenuUI->selectionIndex_3dbb_ < 8) {
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_4_, 1, 3, 0);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_54_, 1, 3, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_4_, 3);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_54_, 3);
+    windowManager->unknown_4_.pageCount_4_ = 1;
+    windowManager->unknown_54_.pageCount_4_ = 1;
+    int cursorIndex = equipMenuUI->cursorIndex_3dde_;
+    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&windowManager->unknown_4_, cursorIndex);
+    SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, cursorIndex);
     } else {
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_4_, 1, 4, 0);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, 4, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, 4);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, 4);
-    var0->unknown_4_.pageCount_4_ = 1;
-    var0->unknown_54_.pageCount_4_ = 1;
-    int var2 = arg0->cursorIndex_3dde_;
-    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var2);
-    SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var2);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_4_, 1, 4, 0);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_54_, 1, 4, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_4_, 4);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_54_, 4);
+    windowManager->unknown_4_.pageCount_4_ = 1;
+    windowManager->unknown_54_.pageCount_4_ = 1;
+    int cursorIndex = equipMenuUI->cursorIndex_3dde_;
+    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&windowManager->unknown_4_, cursorIndex);
+    SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, cursorIndex);
     }
 #else
-    int var3 = 4;
-    if (arg0->selectionIndex_3dbb_ >= 0 && arg0->selectionIndex_3dbb_ < 8)
-        var3 = 3;
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_4_, 1, var3, 0);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, var3, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, var3);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, var3);
-    var0->unknown_4_.pageCount_4_ = 1;
-    var0->unknown_54_.pageCount_4_ = 1;
-    int var4 = arg0->cursorIndex_3dde_;
-    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var4);
-    SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var4);
+    int entryCount = 4;
+    if (equipMenuUI->selectionIndex_3dbb_ >= 0 && equipMenuUI->selectionIndex_3dbb_ < 8)
+        entryCount = 3;
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_4_, 1, entryCount, 0);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->unknown_54_, 1, entryCount, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_4_, entryCount);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->unknown_54_, entryCount);
+    windowManager->unknown_4_.pageCount_4_ = 1;
+    windowManager->unknown_54_.pageCount_4_ = 1;
+    int cursorIndex = equipMenuUI->cursorIndex_3dde_;
+    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&windowManager->unknown_4_, cursorIndex);
+    SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, cursorIndex);
 #endif
 #if defined(jpn)
-    arg0->unknown_ee4_.unknown_a0_ = 8;
-    arg0->unknown_ee4_.unknown_a2_ = 7;
-    arg0->unknown_ee4_.unknown_a4_ = 0xc;
-    arg0->unknown_ee4_.unknown_a6_ = 9;
-    arg0->unknown_ee4_.unknown_a8_ = 0xc;
-    arg0->unknown_ee4_.unknown_aa_ = 8;
-    arg0->unknown_ee4_.unknown_ac_ = 0xa;
-    arg0->unknown_ee4_.unknown_ae_ = 0xe;
-    arg0->inline_ov005_02158e04()->fontSize_b7_ = 0xa;
-    arg0->inline_ov005_02158e04()->nextWindowId_b1_ = 1;
-    arg0->inline_ov005_02158e04()->isNextWindowTransparent_b5_ = 0;
-    arg0->inline_ov005_02158e04()->isNextWindowFrameless_b6_ = 0;
+    equipMenuUI->unknown_ee4_.unknown_a0_ = 8;
+    equipMenuUI->unknown_ee4_.unknown_a2_ = 7;
+    equipMenuUI->unknown_ee4_.unknown_a4_ = 0xc;
+    equipMenuUI->unknown_ee4_.unknown_a6_ = 9;
+    equipMenuUI->unknown_ee4_.unknown_a8_ = 0xc;
+    equipMenuUI->unknown_ee4_.unknown_aa_ = 8;
+    equipMenuUI->unknown_ee4_.unknown_ac_ = 0xa;
+    equipMenuUI->unknown_ee4_.unknown_ae_ = 0xe;
+    equipMenuUI->inline_ov005_02158e04()->fontSize_b7_ = 0xa;
+    equipMenuUI->inline_ov005_02158e04()->nextWindowId_b1_ = 1;
+    equipMenuUI->inline_ov005_02158e04()->isNextWindowTransparent_b5_ = 0;
+    equipMenuUI->inline_ov005_02158e04()->isNextWindowFrameless_b6_ = 0;
 #else
-    var0 = arg0->inline_ov005_02158e04();
-    var0->unknown_a8_ = 0xc;
-    var0->unknown_aa_ = 8;
-    var0->unknown_ac_ = 0xa;
-    var0->unknown_ae_ = 0xe;
-    var0->fontSize_b7_ = 0xa;
-    var0->nextWindowId_b1_ = 1;
-    var0->isNextWindowTransparent_b5_ = 0;
-    var0->isNextWindowFrameless_b6_ = 0;
+    windowManager = equipMenuUI->inline_ov005_02158e04();
+    windowManager->unknown_a8_ = 0xc;
+    windowManager->unknown_aa_ = 8;
+    windowManager->unknown_ac_ = 0xa;
+    windowManager->unknown_ae_ = 0xe;
+    windowManager->fontSize_b7_ = 0xa;
+    windowManager->nextWindowId_b1_ = 1;
+    windowManager->isNextWindowTransparent_b5_ = 0;
+    windowManager->isNextWindowFrameless_b6_ = 0;
 #endif
-    memset(arg0->unknown_e10_, 0, LOW_REGION(0x800, 0x960));
-    BuildEquipMenuItemCommandText_ov005_02159a30(arg0, arg0->unknown_e10_, 0);
+    memset(equipMenuUI->unknown_e10_, 0, LOW_REGION(0x800, 0x960));
+    BuildEquipMenuItemCommandText_ov005_02159a30(equipMenuUI, equipMenuUI->unknown_e10_, 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0->inline_ov005_02158e04(), arg0->unknown_e10_, 0, 1, 0, 0, 0);
+    OpenTextWindow_0205d304(equipMenuUI->inline_ov005_02158e04(), equipMenuUI->unknown_e10_, 0, 1, 0, 0, 0);
 #else
-    OpenTextWindow_0205d304(var0, arg0->unknown_e10_, 0, 1, 0, 0, 0, 0);
+    OpenTextWindow_0205d304(windowManager, equipMenuUI->unknown_e10_, 0, 1, 0, 0, 0, 0);
 #endif
 }

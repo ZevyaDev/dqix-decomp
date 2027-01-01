@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov031_0221188c(void);
+extern "C" void* UpdateNetworkConnectionAndDataTransferSession_ov031_0221188c(void);
 extern "C" void func_ov031_02243c10(void*);
 extern "C" void RunNetworkConnection_ov031_02243d20(void*);
 extern "C" void func_ov031_02243e34(void*);
@@ -25,7 +25,7 @@ struct Struct_02243b34 {
 // USA: UpdateWirelessSession_ov031_02243b34
 extern "C" ARM void UpdateWirelessSession_ov031_02243b34(Struct_02243b34* wirelessSession) {
 	if (wirelessSession->isUploadActive_3d0_ != 0) {
-		func_ov031_0221188c();
+		UpdateNetworkConnectionAndDataTransferSession_ov031_0221188c();
 	}
 	switch (wirelessSession->sessionState_34_) {
 		case 1: func_ov031_02243c10(wirelessSession); break;

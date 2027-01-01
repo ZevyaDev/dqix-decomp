@@ -19,15 +19,15 @@ struct Struct_ov023_021e1b0c {
 
 extern "C" Struct_ov023_021e1b0c_2* TakeNextItemSortListEntryByType_ov023_021e1bac(Struct_ov023_021e1b0c* sortList, int categoryGroup, int category, int subcategory);
 
-// USA: func_ov023_021e1b0c
-extern "C" ARM void func_ov023_021e1b0c(void* arg0, int arg1, int arg2, int arg3) {
-    Struct_ov023_021e1b0c* var0 = (Struct_ov023_021e1b0c*)arg0;
-	Struct_ov023_021e1b0c_2* var1 = TakeNextItemSortListEntryByType_ov023_021e1bac(var0, arg1, arg2, arg3);
-	if (var1 == 0) return;
-	var0->pFirstSortEntry_0_ = var1;
-	while (var1 != 0) {
-		Struct_ov023_021e1b0c_2* var2 = TakeNextItemSortListEntryByType_ov023_021e1bac(var0, arg1, arg2, arg3);
-		var1->pNext_0_ = var2;
-		var1 = var2;
+// USA: SortEquipMenuItemsByType_ov023_021e1b0c
+extern "C" ARM void SortEquipMenuItemsByType_ov023_021e1b0c(void* sortList, int categoryGroup, int category, int subcategory) {
+    Struct_ov023_021e1b0c* itemSortList = (Struct_ov023_021e1b0c*)sortList;
+	Struct_ov023_021e1b0c_2* entry = TakeNextItemSortListEntryByType_ov023_021e1bac(itemSortList, categoryGroup, category, subcategory);
+	if (entry == 0) return;
+	itemSortList->pFirstSortEntry_0_ = entry;
+	while (entry != 0) {
+		Struct_ov023_021e1b0c_2* nextEntry = TakeNextItemSortListEntryByType_ov023_021e1bac(itemSortList, categoryGroup, category, subcategory);
+		entry->pNext_0_ = nextEntry;
+		entry = nextEntry;
 	}
 }

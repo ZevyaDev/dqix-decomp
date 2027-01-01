@@ -15,19 +15,19 @@ struct Struct_ov006_02158d50_2 {
     struct Struct_ov006_02158d50* pFirstRecipe_2c_;
 };
 
-// USA: func_ov006_02158d50
-extern "C" ARM struct Struct_ov006_02158d50* func_ov006_02158d50(struct Struct_ov006_02158d50_2* arg0, short arg1) {
-    struct Struct_ov006_02158d50* var0 = arg0->pFirstRecipe_2c_;
-    struct Struct_ov006_02158d50* var1 = var0;
-    short var2 = arg1 << 4;
-    short var3 = 0;
-    while (var0) {
-        if (var3 == var2) {
-            var1 = var0;
+// USA: GetKrakPotPageFirstRecipe_ov006_02158d50
+extern "C" ARM struct Struct_ov006_02158d50* GetKrakPotPageFirstRecipe_ov006_02158d50(struct Struct_ov006_02158d50_2* menu, short page) {
+    struct Struct_ov006_02158d50* recipe = menu->pFirstRecipe_2c_;
+    struct Struct_ov006_02158d50* pageFirstRecipe = recipe;
+    short firstRecipeIndex = page << 4;
+    short recipeIndex = 0;
+    while (recipe) {
+        if (recipeIndex == firstRecipeIndex) {
+            pageFirstRecipe = recipe;
             break;
         }
-        var3++;
-        var0 = var0->pNext_1c_;
+        recipeIndex++;
+        recipe = recipe->pNext_1c_;
     }
-    return var1;
+    return pageFirstRecipe;
 }

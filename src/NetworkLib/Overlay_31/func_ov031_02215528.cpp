@@ -20,7 +20,7 @@ struct Struct_ov031_02215528 {
 extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM unsigned int ReadIPAddress_ov031_022155e8(unsigned char* ipAddress);
-extern "C" ARM unsigned int func_ov031_0221563c(int arg0);
+extern "C" ARM unsigned int GetSubnetMaskFromBitCount_ov031_0221563c(int subnetMaskBitCount);
 extern unsigned char gInitialNetworkStartupSettings_ov031_02246028[0x58];
 
 // USA: FillNetworkStartupSettings_ov031_02215528
@@ -35,7 +35,7 @@ extern "C" ARM void FillNetworkStartupSettings_ov031_02215528(Struct_ov031_02215
 	if (connectionData[0xc0] != 0) {
 		startupSettings->isAddressAutomatic_c_ = 0;
 		startupSettings->localIPAddress_10_ = ReadIPAddress_ov031_022155e8(connectionData + 0xc0);
-		startupSettings->subnetMask_14_ = func_ov031_0221563c(connectionData[0xd0]);
+		startupSettings->subnetMask_14_ = GetSubnetMaskFromBitCount_ov031_0221563c(connectionData[0xd0]);
 		startupSettings->gatewayIPAddress_18_ = ReadIPAddress_ov031_022155e8(connectionData + 0xc4);
 		startupSettings->primaryDNSServerIPAddress_1c_ = ReadIPAddress_ov031_022155e8(connectionData + 0xc8);
 		startupSettings->secondaryDNSServerIPAddress_20_ = ReadIPAddress_ov031_022155e8(connectionData + 0xcc);

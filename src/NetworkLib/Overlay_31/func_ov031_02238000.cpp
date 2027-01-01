@@ -13,7 +13,7 @@ extern signed char data_ov031_022492f5[][2];
 extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_02249308*, Struct_ov031_02249308*, Struct_ov031_02238000*);
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_02238000*);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
-extern "C" void func_ov031_022383fc(int);
+extern "C" void ShowDialogButtonAsPressed_ov031_022383fc(int);
 
 // USA: func_ov031_02238000
 extern "C" ARM void func_ov031_02238000() {
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov031_02238000() {
     int var7 = var4->unknown_1b_;
     do {
         if (var5 == var7) {
-            return func_ov031_022383fc(var5);
+            return ShowDialogButtonAsPressed_ov031_022383fc(var5);
         }
         ++var5;
     } while (var5 < data_ov031_02249394[var4->unknown_1c_]);

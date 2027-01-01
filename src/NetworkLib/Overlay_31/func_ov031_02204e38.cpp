@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include <NitroSDK/Memory.h>
 
-extern "C" void func_ov031_0220057c(unsigned int arg0);
+extern "C" void SetIPStackContextPriority_ov031_0220057c(unsigned int contextPriority);
 extern "C" void SetFrameReceiveCallback_ov031_0220f0e4(int receiveCallback);
 extern "C" void SetIPStackPeriodicFunction_ov031_02200524(int periodicFunction);
 extern "C" void func_ov031_02200298(void* arg0);
 extern "C" void func_ov031_02200aa0(void);
 extern "C" int func_ov031_02205018(void);
-extern "C" void func_ov031_02206c08(void);
+extern "C" void FreeClosedSockets_ov031_02206c08(void);
 extern "C" void func_ov031_02205000(void);
 extern "C" void func_ov031_02204f94(void);
 
@@ -107,8 +107,8 @@ extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
 		stackSettings->pNoDHCPFunction_c_ = func_ov031_02204f94;
 	}
 
-	func_ov031_0220057c(stackConfig->contextPriority_2c_ != 0 ? stackConfig->contextPriority_2c_ : 0xb);
+	SetIPStackContextPriority_ov031_0220057c(stackConfig->contextPriority_2c_ != 0 ? stackConfig->contextPriority_2c_ : 0xb);
 	SetFrameReceiveCallback_ov031_0220f0e4((int)func_ov031_02200aa0);
-	SetIPStackPeriodicFunction_ov031_02200524((int)func_ov031_02206c08);
+	SetIPStackPeriodicFunction_ov031_02200524((int)FreeClosedSockets_ov031_02206c08);
 	func_ov031_02200298(stackSettings);
 }

@@ -2,19 +2,19 @@
 
 struct Struct_ov023_021f6dd8 { int startOffset_0_; int endOffset_4_; int unknown_8_; Struct_ov023_021f6dd8* pNext_c_; };
 
-// USA: func_ov023_021f6dd8
-extern "C" ARM int func_ov023_021f6dd8(void* arg0, int arg1) {
-    Struct_ov023_021f6dd8* var0 = *(Struct_ov023_021f6dd8**)((char*)arg0 + 0x28);
-    while (var0 != NULL) {
-        int var1 = var0->endOffset_4_;
-        Struct_ov023_021f6dd8* var2 = var0->pNext_c_;
-        int var3 = var1 + arg1;
-        var0 = var2;
-        if (var0 == NULL) {
-            return var1;
+// USA: FindFreeOBJVRAMOffset_ov023_021f6dd8
+extern "C" ARM int FindFreeOBJVRAMOffset_ov023_021f6dd8(void* objectList, int vramSize) {
+    Struct_ov023_021f6dd8* range = *(Struct_ov023_021f6dd8**)((char*)objectList + 0x28);
+    while (range != NULL) {
+        int endOffset = range->endOffset_4_;
+        Struct_ov023_021f6dd8* nextRange = range->pNext_c_;
+        int newEndOffset = endOffset + vramSize;
+        range = nextRange;
+        if (range == NULL) {
+            return endOffset;
         }
-        if ((unsigned int)var3 <= (unsigned int)var0->startOffset_0_) {
-            return var1;
+        if ((unsigned int)newEndOffset <= (unsigned int)range->startOffset_0_) {
+            return endOffset;
         }
     }
     return 0;

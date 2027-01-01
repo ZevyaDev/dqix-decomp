@@ -73,9 +73,9 @@ extern "C" char gROMSignature_ov027_021dd8e8[];
 extern "C"
 {
     void AutoloadCallback();
-    void func_ov027_021dd104(Struct_ov027_021d9e9c_4* arg0);
-    void func_ov027_021dd118(Struct_ov027_021d9e9c_4* arg0, unsigned long arg1, unsigned long arg2, void* arg3, unsigned long arg4);
-    void func_ov027_021da314(const Struct_ov027_021d9e9c_2* arg0, unsigned long arg1, unsigned long arg2, int arg3);
+    void ClearMultibootSegmentCache_ov027_021dd104(Struct_ov027_021d9e9c_4* segmentCache);
+    void AddMultibootCachedRange_ov027_021dd118(Struct_ov027_021d9e9c_4* segmentCache, unsigned long romOffset, unsigned long size, void* rangeData, unsigned long state);
+    void CopyOrClearSecureAreaRange_ov027_021da314(const Struct_ov027_021d9e9c_2* secureAreaCopy, unsigned long rangeStart, unsigned long rangeEnd, int isCleared);
 }
 
 // USA: LoadMultibootSegments_ov027_021d9e9c
@@ -136,10 +136,10 @@ extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void*
         if (remainingSize >= sizeof(Struct_ov027_021d9e9c_4))
         {
             segmentCache = (Struct_ov027_021d9e9c_4*)writePosition;
-            func_ov027_021dd104(segmentCache);
+            ClearMultibootSegmentCache_ov027_021dd104(segmentCache);
             writePosition += sizeof(Struct_ov027_021d9e9c_4);
             remainingSize -= sizeof(Struct_ov027_021d9e9c_4);
-            func_ov027_021dd118(segmentCache, 0, sizeof(Struct_ov027_021d9e9c_5), romHeader, 3);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, 0, sizeof(Struct_ov027_021d9e9c_5), romHeader, 3);
             {
                 int i;
                 const char* signature = (const char*)openFile->linkedHandle;
@@ -175,11 +175,11 @@ extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void*
             const int fileStartOffset = openFile->fileInfo.startOffset;
             NitroVM_Seek(openFile, romAreaOffsets->romOffset_4_ - fileStartOffset, 0);
             NitroVM_ReadSync(openFile, writePosition, romHeader->size_2c_);
-            func_ov027_021dd118(segmentCache, romAreaOffsets->romOffset_4_, romHeader->size_2c_, writePosition, 3);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, romAreaOffsets->romOffset_4_, romHeader->size_2c_, writePosition, 3);
             const unsigned long firstSegmentSize = romHeader->size_2c_;
             NitroVM_Seek(openFile, romAreaOffsets->secondRomOffset_8_ - fileStartOffset, 0);
             NitroVM_ReadSync(openFile, writePosition + firstSegmentSize, romHeader->secondSize_3c_);
-            func_ov027_021dd118(segmentCache, romAreaOffsets->secondRomOffset_8_, romHeader->secondSize_3c_, writePosition + firstSegmentSize, 3);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, romAreaOffsets->secondRomOffset_8_, romHeader->secondSize_3c_, writePosition + firstSegmentSize, 3);
             isLoaded = true;
         }
         else if (remainingSize >= 0xcc00)
@@ -189,17 +189,17 @@ extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void*
             blockRomOffset = romAreaOffsets->romOffset_4_;
             NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
             NitroVM_ReadSync(openFile, writePosition, 0x4400);
-            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 3);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 3);
             writePosition += 0x4400;
             blockRomOffset += 0x4400;
             NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
             NitroVM_ReadSync(openFile, writePosition, 0x4400);
-            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
             writePosition += 0x4400;
             blockRomOffset += 0x4400;
             NitroVM_Seek(openFile, blockRomOffset - fileStartOffset, 0);
             NitroVM_ReadSync(openFile, writePosition, 0x4400);
-            func_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
+            AddMultibootCachedRange_ov027_021dd118(segmentCache, blockRomOffset, 0x4400, writePosition, 2);
             isLoaded = true;
         }
 
@@ -216,12 +216,12 @@ extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void*
                 secureAreaCopy.pSourceBase_4_ = (unsigned char*)(romHeader->loadAddress_28_ - romHeader->romOffset_20_);
                 secureAreaCopy.pDestinationBase_8_ = segmentCache->cachedRanges_30_[1].pData_8_ - romHeader->romOffset_20_;
                 secureAreaCopy.size_c_ = bufferSize;
-                func_ov027_021da314(&secureAreaCopy, SECURE_AREA_START, SECURE_AREA_END, true);
+                CopyOrClearSecureAreaRange_ov027_021da314(&secureAreaCopy, SECURE_AREA_START, SECURE_AREA_END, true);
                 if ((*copiedRange)[1] != 0)
                 {
                     do
                     {
-                        func_ov027_021da314(&secureAreaCopy, (*copiedRange)[0], (*copiedRange)[0] + (*copiedRange)[1], false);
+                        CopyOrClearSecureAreaRange_ov027_021da314(&secureAreaCopy, (*copiedRange)[0], (*copiedRange)[0] + (*copiedRange)[1], false);
                     } while ((*++copiedRange)[1] != 0);
                 }
                 unsigned char* autoloadCallbackCode = segmentCache->cachedRanges_30_[1].pData_8_;

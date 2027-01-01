@@ -6,28 +6,28 @@ extern int gRandomNameCounts_ov009_0218a9ac[];
 
 struct Struct_0201099c_3;
 
-// USA: func_ov009_0218a8b8
-extern "C" ARM void func_ov009_0218a8b8(void* arg0) {
-    char* var0 = (char*)arg0;
-    void** var1 = *(void***)(var0 + 0xdb0);
-    void* var2 = var1[*(unsigned char*)(var0 + 0xda3)];
-    int var3;
-    int var4;
-    int var5;
-    unsigned char var6;
+// USA: SetRandomCompanionCreationName_ov009_0218a8b8
+extern "C" ARM void SetRandomCompanionCreationName_ov009_0218a8b8(void* menu) {
+    char* menuBytes = (char*)menu;
+    void** nameBuffers = *(void***)(menuBytes + 0xdb0);
+    void* nameBuffer = nameBuffers[*(unsigned char*)(menuBytes + 0xda3)];
+    int nameIndex;
+    int nameStringId;
+    int randomName;
+    unsigned char gender;
 
-    memset(var2, 0, 0x48);
+    memset(nameBuffer, 0, 0x48);
 
-    var6 = *(unsigned char*)(var0 + 0xda3);
-    int var7 = gRandomNameCounts_ov009_0218a9ac[var6];
-    var3 = rand() % var7;
+    gender = *(unsigned char*)(menuBytes + 0xda3);
+    int nameCount = gRandomNameCounts_ov009_0218a9ac[gender];
+    nameIndex = rand() % nameCount;
 
-    var6 = *(unsigned char*)(var0 + 0xda3);
-    int var8 = var6 * 1000;
-    var8 += 0xe20;
-    var8 += 0x4000;
-    var4 = (short)(var3 + var8);
-    var5 = ((int)((StringList*)((struct Struct_0201099c_3*)(var0 + 0xe0)))->GetString(var4));
+    gender = *(unsigned char*)(menuBytes + 0xda3);
+    int firstNameStringId = gender * 1000;
+    firstNameStringId += 0xe20;
+    firstNameStringId += 0x4000;
+    nameStringId = (short)(nameIndex + firstNameStringId);
+    randomName = ((int)((StringList*)((struct Struct_0201099c_3*)(menuBytes + 0xe0)))->GetString(nameStringId));
 
-    sprintf((char*)var2, (const char*)(long)var5);
+    sprintf((char*)nameBuffer, (const char*)(long)randomName);
 }

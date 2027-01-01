@@ -46,8 +46,8 @@ struct Struct_ov011_021869b8_2 {
 };
 extern "C" ARM struct Struct_ov011_021869b8_2* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
-extern "C" ARM int func_ov023_021fbd00(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5,
-                                       unsigned char arg6);
+extern "C" ARM int InitItemInfoPanelMenuObject_ov023_021fbd00(void* object, void* menu, int id, int heapId, int panelFlags, int itemTable,
+                                       unsigned char backgroundKind);
 
 extern "C" void* ConstructGroupedTextTable_020df80c(void* table);
 
@@ -126,7 +126,7 @@ extern "C" ARM int AddCurrentMenuItemInfoPanel_ov011_021869b8(struct Struct_ov01
     struct Struct_ov011_021869b8_4 objectTemplate;
     memcpy(object, &objectTemplate, sizeof(Struct_ov011_021869b8_4));
 
-    if (func_ov023_021fbd00(object, menu, paramValues[0], paramValues[1], paramValues[2], itemTable, backgroundKind) == 0) return 0;
+    if (InitItemInfoPanelMenuObject_ov023_021fbd00(object, menu, paramValues[0], paramValues[1], paramValues[2], itemTable, backgroundKind) == 0) return 0;
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

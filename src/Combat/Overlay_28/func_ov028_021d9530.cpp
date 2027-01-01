@@ -5,25 +5,25 @@ unsigned long long GetCurrentTimestamp(void);
 
 struct Struct_ov028_021d9530 {
     char unknown_0_[0x84];
-    unsigned long long unknown_88_;
-    unsigned long long unknown_90_;
-    int unknown_98_;
-    int unknown_9c_;
-    unsigned char unknown_a0_;
+    unsigned long long scrollStartTimestamp_88_;
+    unsigned long long currentTimestamp_90_;
+    int previousFrameCount_98_;
+    int frameCount_9c_;
+    unsigned char isUploadNext_a0_;
     char unknown_a1_[3];
-    unsigned int unknown_a4_;
-    unsigned int unknown_a8_;
+    unsigned int startTimestampLow_a4_;
+    unsigned int startTimestampHigh_a8_;
 };
 
-// USA: func_ov028_021d9530
-extern "C" ARM void func_ov028_021d9530(Struct_ov028_021d9530* arg0, void* arg1) {
-    AllocateStaffRollBuffers_ov028_021d8b44(arg0, arg1);
-    arg0->unknown_90_ = 0;
-    arg0->unknown_88_ = arg0->unknown_90_;
-    arg0->unknown_9c_ = 0;
-    arg0->unknown_98_ = 0;
-    arg0->unknown_a0_ = 0;
-    unsigned long long var0 = GetCurrentTimestamp();
-    arg0->unknown_a4_ = (unsigned int)var0;
-    arg0->unknown_a8_ = (unsigned int)(var0 >> 32);
+// USA: AllocateStaffRollBuffersAndStartTiming_ov028_021d9530
+extern "C" ARM void AllocateStaffRollBuffersAndStartTiming_ov028_021d9530(Struct_ov028_021d9530* staffRollPlayer, void* allocator) {
+    AllocateStaffRollBuffers_ov028_021d8b44(staffRollPlayer, allocator);
+    staffRollPlayer->currentTimestamp_90_ = 0;
+    staffRollPlayer->scrollStartTimestamp_88_ = staffRollPlayer->currentTimestamp_90_;
+    staffRollPlayer->frameCount_9c_ = 0;
+    staffRollPlayer->previousFrameCount_98_ = 0;
+    staffRollPlayer->isUploadNext_a0_ = 0;
+    unsigned long long timestamp = GetCurrentTimestamp();
+    staffRollPlayer->startTimestampLow_a4_ = (unsigned int)timestamp;
+    staffRollPlayer->startTimestampHigh_a8_ = (unsigned int)(timestamp >> 32);
 }

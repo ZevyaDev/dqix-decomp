@@ -17,7 +17,7 @@ struct Struct_ov011_02186548 {
 };
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void*);
-extern "C" void func_ov023_021fd03c(void*, int);
+extern "C" void LoadModelMenuObjectFile_ov023_021fd03c(void*, int);
 
 // USA: InitModelMenuObject_ov023_021fcdd4
 extern "C" ARM int InitModelMenuObject_ov023_021fcdd4(struct Struct_ov011_02186548* object, int menu, int id, int heapId, int textureNodeId, int fileName) {
@@ -28,6 +28,6 @@ extern "C" ARM int InitModelMenuObject_ov023_021fcdd4(struct Struct_ov011_021865
     object->textureNodeId_a_ = textureNodeId;
     object->pFileName_10_ = fileName;
     ((Object3D*)((char*)object + 0x20))->Initialize();
-    func_ov023_021fd03c(object, menu);
+    LoadModelMenuObjectFile_ov023_021fd03c(object, menu);
     return 1;
 }

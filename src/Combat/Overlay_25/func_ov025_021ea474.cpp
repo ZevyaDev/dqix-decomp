@@ -9,7 +9,7 @@ extern "C" void* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, i
 struct BattleAction_ov000_0215440c;
 extern "C" void* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, unsigned short messageId, short targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
-extern "C" void func_ov025_021ed350(char* arg0, int arg1, unsigned short arg2);
+extern "C" void SetBattleMessageWaitTime_ov025_021ed350(char* messageQueue, int messageIndex, unsigned short waitTime);
 extern "C" void* FindActionData_02079e2c(char*, int);
 
 struct Struct_ov025_021ea474 {
@@ -53,7 +53,7 @@ extern "C" ARM void QueueActionOpeningMessage_ov025_021ea474(char* bactResources
         }
         QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, action->messageId_18_, targetIndex, 0, 0, -1, 0);
         if (action->messageId_18_ == 0xfa) {
-            func_ov025_021ed350(bactResources + 0x5e8, (unsigned short)(*(unsigned char*)(bactResources + 0x738) - 1), 0x1130);
+            SetBattleMessageWaitTime_ov025_021ed350(bactResources + 0x5e8, (unsigned short)(*(unsigned char*)(bactResources + 0x738) - 1), 0x1130);
             QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, 0x1e0, targetIndex, 0, 0, -1, 100);
         }
         Struct_ov025_021ea474_4* actionData = (Struct_ov025_021ea474_4*)FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)action->actionId_0_);

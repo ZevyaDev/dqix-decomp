@@ -18,46 +18,46 @@ struct Struct_ov017_021b3444_2 {
     int loadTaskId_10_;
 };
 
-// USA: func_ov017_021b3444
-extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = (int)BackgroundLoader::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->memberIndex_8_);
-    if (var2 != 0) {
-        if (IsPartyMemberModelReloadPending_ov017_021b354c((Struct_ov017_021b3444*)var2) != 0) {
+// USA: QueuePartyMemberEquipmentDataLoad_ov017_021b3444
+extern "C" ARM int QueuePartyMemberEquipmentDataLoad_ov017_021b3444(struct Struct_ov017_021b3444_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    int loader = (int)BackgroundLoader::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
+    if (partyMemberBase != 0) {
+        if (IsPartyMemberModelReloadPending_ov017_021b354c((Struct_ov017_021b3444*)partyMemberBase) != 0) {
 #if defined(jpn)
-            arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
+            task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
 #else
-            arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
+            task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
 #endif
             return 1;
         }
     }
 
-    int var3[11];
-    short var4[11];
-    GetPartyMemberModelParts_02072afc(arg0->memberIndex_8_, var3, var4);
-    int var5 = arg0->loadFlags_b_ & 1;
+    int partObjectIndices[11];
+    short partModelIds[11];
+    GetPartyMemberModelParts_02072afc(task->memberIndex_8_, partObjectIndices, partModelIds);
+    int isFullReload = task->loadFlags_b_ & 1;
 
-    int var6;
-    for (var6 = 0; var6 < 0xb; var6++) {
-        GameObject* var7 = var0->GetGameObjectByIndex(var3[var6]);
-        if (var7 == 0) {
+    int i;
+    for (i = 0; i < 0xb; i++) {
+        GameObject* part = gameState->GetGameObjectByIndex(partObjectIndices[i]);
+        if (part == 0) {
             continue;
         }
-        short* var8 = &var7->obj3D_.unknown_2_;
-        if (var5) {
-            *var8 = -1;
+        short* modelIdPointer = &part->obj3D_.unknown_2_;
+        if (isFullReload) {
+            *modelIdPointer = -1;
         }
-        short var9 = var4[var6];
-        short var10 = *var8;
-        if (var9 == var10) {
+        short partModelId = partModelIds[i];
+        short loadedModelId = *modelIdPointer;
+        if (partModelId == loadedModelId) {
             continue;
         }
 #if defined(jpn)
-        arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
+        task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
 #else
-        arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
+        task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
 #endif
         return 1;
     }

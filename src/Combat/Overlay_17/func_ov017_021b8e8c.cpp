@@ -141,7 +141,7 @@ extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* tri
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" void SetBattleRecordsState_ov008_02184a3c(char* battleRecords, unsigned char state);
 extern "C" void func_0208beb4(unsigned char* arg0);
-extern "C" void func_ov017_021bd38c(void* arg0, int arg1, int arg2);
+extern "C" void HandQuestDisplayToEventTask_ov017_021bd38c(void* eventTask, int questDisplay, int questDisplayAllocator);
 
 extern "C" void __clear(void* arg0, int arg1);
 
@@ -475,7 +475,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
                 func_0208beb4(talkTask->display_30_);
                 break;
             }
-            func_ov017_021bd38c(resources->unknown_ptr_array_36fc[14], (int)talkTask->display_30_, (int)&talkTask->allocator_8_);
+            HandQuestDisplayToEventTask_ov017_021bd38c(resources->unknown_ptr_array_36fc[14], (int)talkTask->display_30_, (int)&talkTask->allocator_8_);
             talkTask->isDisplayHandedToEventTask_137_ = 1;
         }
         EnablePlayerControl_020397c0(currentLeader);

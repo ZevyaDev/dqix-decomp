@@ -27,7 +27,7 @@ extern Struct_ov031_02249082_2 gConnectionListSpritePositions_ov031_02249082[];
 extern Struct_ov031_02249082_2 data_ov031_02249084[];
 extern "C" signed char GetDialogChoice_ov031_02237e9c();
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern "C" void func_ov031_02236484(int);
+extern "C" void EraseConnectionSettings_ov031_02236484(int);
 extern "C" OAMEntry_ov031_02223268_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8*, int);
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov031_02232fe8() {
     switch (GetDialogChoice_ov031_02237e9c()) {
     case 1:
         PlayWifiSetupSoundEffect_ov031_02236878(14);
-        func_ov031_02236484(var0);
+        EraseConnectionSettings_ov031_02236484(var0);
         CopySpriteOAMEntries_ov031_0223bdb0(0, 86, (int)GetSpriteOAMEntry_ov031_0223baa0(gConnectionListPage_ov031_02290cc0.pWork_4_->connectionSprites_4_[var0].unknown1_0_, 0));
         SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.pWork_4_->connectionSprites_4_[var0].pSprite_0_, -1,
             gConnectionListSpritePositions_ov031_02249082[var0].unknown_0_, data_ov031_02249084[var0].unknown_0_);

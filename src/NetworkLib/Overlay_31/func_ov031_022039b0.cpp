@@ -8,7 +8,7 @@ extern unsigned char gIPStack_ov031_0224c980;
 
 extern "C" int func_ov031_02201414(void* arg0, int arg1, Struct_ov031_022039b0* arg2);
 extern "C" void func_ov031_02201364(void* arg0, unsigned int arg1, Struct_ov031_022039b0* arg2);
-extern "C" int func_ov031_0220a87c(void* arg0, int arg1, void* arg2, int arg3, Struct_ov031_022039b0* arg4);
+extern "C" int SendSSLData_ov031_0220a87c(void* bytes, int length, void* secondBytes, int secondLength, Struct_ov031_022039b0* connection);
 extern "C" int SendTCPData_ov031_022037a8(void* bytes, int length, void* secondBytes, int secondLength, Struct_ov031_022039b0* connection);
 
 // USA: SendBytesOnActiveConnection_ov031_022039b0
@@ -26,7 +26,7 @@ extern "C" ARM int SendBytesOnActiveConnection_ov031_022039b0(void* bytes, int l
 			sentLength = length + secondLength;
 		} else {
 			if (connection->isSecure_9_ != 0) {
-				sentLength = func_ov031_0220a87c(bytes, length, secondBytes, secondLength, connection);
+				sentLength = SendSSLData_ov031_0220a87c(bytes, length, secondBytes, secondLength, connection);
 			} else {
 				sentLength = SendTCPData_ov031_022037a8(bytes, length, secondBytes, secondLength, connection);
 			}

@@ -21,27 +21,27 @@ struct Struct_ov017_021aa59c_5 {
 extern "C" int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int windowId, int x, int y, unsigned char* isTouchedAgain, unsigned char isRedrawn);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov017_021ab0c0
-extern "C" ARM int func_ov017_021ab0c0(struct Struct_ov017_021aa59c_5* arg0) {
-    unsigned char var0 = 0;
+// USA: IsDeadPartyMenuConfirmPressed_ov017_021ab0c0
+extern "C" ARM int IsDeadPartyMenuConfirmPressed_ov017_021ab0c0(struct Struct_ov017_021aa59c_5* task) {
+    unsigned char isConfirmed = 0;
     if (g_keyManager.TestKeysPressed(0x401)) {
-        var0 = 1;
+        isConfirmed = 1;
     }
-    if (g_touchInput.pressed_ != 0 && arg0->pCursorTextId_44_ != NULL) {
-        void* var1 = arg0->pMenuLayout_18_;
-        int var2, var3;
-        g_touchInput.GetTouchPoint(&var2, &var3);
-        arg0->currentTextId_4e_ = *arg0->pCursorTextId_44_;
-        int var4 = HighlightTouchedMenuLayoutText_02080dd4(var1, arg0->windowId_48_, (short)var2, (short)var3, &var0, 1);
-        if (var4 < 0) {
+    if (g_touchInput.pressed_ != 0 && task->pCursorTextId_44_ != NULL) {
+        void* menuLayout = task->pMenuLayout_18_;
+        int touchX, touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        task->currentTextId_4e_ = *task->pCursorTextId_44_;
+        int touchedTextId = HighlightTouchedMenuLayoutText_02080dd4(menuLayout, task->windowId_48_, (short)touchX, (short)touchY, &isConfirmed, 1);
+        if (touchedTextId < 0) {
             return 0;
         }
-        *arg0->pCursorTextId_44_ = (short)var4;
-        short var5 = *arg0->pCursorTextId_44_;
-        if (arg0->currentTextId_4e_ != var5) {
-            *(short*)((char*)var1 + Enum_ov017_021ab0c0_54) = var5;
-            OpenMenuLayoutWindow_020813ec(var1, arg0->windowId_48_);
+        *task->pCursorTextId_44_ = (short)touchedTextId;
+        short cursorTextId = *task->pCursorTextId_44_;
+        if (task->currentTextId_4e_ != cursorTextId) {
+            *(short*)((char*)menuLayout + Enum_ov017_021ab0c0_54) = cursorTextId;
+            OpenMenuLayoutWindow_020813ec(menuLayout, task->windowId_48_);
         }
     }
-    return var0;
+    return isConfirmed;
 }

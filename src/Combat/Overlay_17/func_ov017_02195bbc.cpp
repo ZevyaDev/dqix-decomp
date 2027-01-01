@@ -35,7 +35,7 @@ extern "C" void DrawWorldEffects_02057a10(Struct_02057a10* effectManager);
 extern "C" void DrawFieldCharacters_ov017_02196398(unsigned int* gameResources);
 extern "C" void DrawShip_020a66a4(Struct_020a66a4_2* gameResources);
 extern "C" void DrawStarflight_020aca30(Struct_020aca30* gameResources);
-extern "C" void func_ov017_021b8420(void* arg0);
+extern "C" void UpdateAndDrawBattleManagerCombatantEffectSlots_ov017_021b8420(void* battleManager);
 extern "C" void DrawAbbeyTask3D_ov017_021c164c(void* task);
 extern "C" void func_ov017_021b65d8(void* arg0);
 extern "C" void DrawGrottoEntrance_0208f820(Struct_0208f820* grottoEntrance);
@@ -155,7 +155,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         DrawWorldEffects_02057a10(effectManager);
     }
     if (gameResources->pBattleManager_3718_[3] != 0) {
-        func_ov017_021b8420(gameResources->pBattleManager_3718_);
+        UpdateAndDrawBattleManagerCombatantEffectSlots_ov017_021b8420(gameResources->pBattleManager_3718_);
     }
     if (gameResources->unknown_3b50_[3] != 0) {
         DrawAbbeyTask3D_ov017_021c164c(gameResources->unknown_3b50_);

@@ -4,7 +4,7 @@ extern "C" void ActivateConnection_ov031_0220321c(void);
 extern "C" void SetConnectionToUDP_ov031_02203190(void);
 extern "C" void DeactivateConnection_ov031_02203250(void);
 extern "C" void SetConnectionEndpoints_ov031_022031bc(int localPort, unsigned short remotePort, unsigned int remoteIPAddress);
-extern "C" void* func_ov031_02204260(int arg0);
+extern "C" void* SendDHCPLeaseRequest_ov031_02204260(int requestKind);
 extern "C" int WaitForDHCPReply_ov031_02204368(int transactionId, int attemptCount);
 
 struct Struct_ov031_0224c980_16 {
@@ -31,7 +31,7 @@ extern "C" ARM int RequestDHCPLease_ov031_02204710(int* outRenewalDelay, int req
 	int replyKind = 0;
 	int attemptCount = 0;
 	do {
-		replyKind = WaitForDHCPReply_ov031_02204368((int)func_ov031_02204260(requestKind), attemptCount);
+		replyKind = WaitForDHCPReply_ov031_02204368((int)SendDHCPLeaseRequest_ov031_02204260(requestKind), attemptCount);
 		if (replyKind != 0) break;
 		attemptCount++;
 	} while (attemptCount < 4);

@@ -28,7 +28,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDuration);
 extern "C" int RunGestureTrigger_02064a9c(void* flagManager, void* triggerResult);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_ov017_021cc2f0(int);
+extern "C" void SendGestureLoopEndRequest_ov017_021cc2f0(int);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 
@@ -236,7 +236,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                 if (objectIndex == GetOwnPartyLeaderObjectIndex_020100b0(gameState)
                     && g_keyManager.TestKeysPressed(0xc03) != 0) {
                     isLoopEnding = 1;
-                    func_ov017_021cc2f0(*(short*)(gameObjectBytes + 4));
+                    SendGestureLoopEndRequest_ov017_021cc2f0(*(short*)(gameObjectBytes + 4));
                 } else {
                     if (*(unsigned char*)(gameObjectBytes + OBJECT_OFFSET(0x184)) != 0) {
                         gameObjectBytes[OBJECT_OFFSET(0x184)] = *(unsigned char*)(gameObjectBytes + OBJECT_OFFSET(0x184)) - 1;

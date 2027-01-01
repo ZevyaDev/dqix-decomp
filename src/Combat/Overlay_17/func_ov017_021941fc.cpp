@@ -200,7 +200,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void QueueJoinRequest_ov017_02195250(void* gameResources, void* joiningPlayer);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_ov017_021cc198(unsigned char arg0, int arg1);
+extern "C" void SendJoinReply_ov017_021cc198(unsigned char protagonistObjectIndex, int joinResult);
 extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, void* joiningPlayerName);
 extern "C" void ClearLocalWirelessPlayerOutOfParty_0202c69c(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -364,7 +364,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             if (joinRequest[0xe] != 0) isJoinAccepted = 0;
             if (isJoinAccepted != 0) {
                 SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x800);
-                func_ov017_021cc198(joinRequest[0], 1);
+                SendJoinReply_ov017_021cc198(joinRequest[0], 1);
                 SendJoinLeaveProgress_ov017_021d0b30(0, joinRequest[0], joinRequest + 2);
                 ClearLocalWirelessPlayerOutOfParty_0202c69c(wireless, joinRequest[0]);
                 ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(wireless, joinRequest[0]);
@@ -374,7 +374,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                     (Struct_ov017_021941fc *) joinRequest);
                 *(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_741) = 1;
             } else {
-                func_ov017_021cc198(joinRequest[0], 0);
+                SendJoinReply_ov017_021cc198(joinRequest[0], 0);
                 SetLocalWirelessPlayerOutOfParty_0202c660(wireless, joinRequest[0]);
                 if (*(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_752) == 0) {
                     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x800);

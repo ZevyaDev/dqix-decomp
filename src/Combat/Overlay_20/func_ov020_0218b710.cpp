@@ -97,7 +97,7 @@ extern "C" void LoadNintendoLogo_ov020_0218cd98(void* scene);
 extern "C" void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(void* scene);
 extern "C" void LoadCompanyLogo_ov020_0218d32c(void* scene, int isSquareEnixLogo);
 extern "C" void LoadBootMenuBackgrounds_ov020_0218c98c(void* scene);
-extern "C" void func_ov020_0218c7f0(char* arg0, int arg1, int arg2);
+extern "C" void SetChoiceListGrid_ov020_0218c7f0(char* choiceList, int columnCount, int rowCount);
 extern "C" void UpdateDebugMenu_ov020_0218c840(void* scene);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 #if defined(jpn)
@@ -593,7 +593,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
+            SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
             Struct_ov020_0218b710_7 var20 = *(Struct_ov020_0218b710_7*)gDebugMenuEntries_ov020_0218d9b0;
             for (int var21 = 0; var21 < 7; var21++) {
@@ -601,7 +601,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
+            SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
         }
         scene->choiceListX_c0_ = 0x3e;
         scene->choiceListY_c2_ = 0x28;
@@ -613,14 +613,14 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
                 DrawMessageGlyphs_0204359c(messageWindow, 0x10);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
+            SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
             for (int i = 0; i < 7; i++) {
                 AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(gDebugMenuEntries_ov020_0218d9b0 + i * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x10);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
+            SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
         }
         func_0205cc50(scene->choiceList_c_, 0, -4);
         int x = (0x100 - scene->choiceListWidth_c4_) >> 1;

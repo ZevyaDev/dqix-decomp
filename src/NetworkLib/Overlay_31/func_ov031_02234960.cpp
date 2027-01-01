@@ -7,7 +7,7 @@
 
 
 extern unsigned char gUSBConnectorWaitResult_ov031_02290ce4;
-extern "C" ARM void func_ov031_02234960(void);
+extern "C" ARM void SetUpUSBConnectorSearchPageBGs_ov031_02234960(void);
 extern "C" void ShowPageTitle_ov031_02223998(int titleIndex);
 extern "C" int ShowStepIndicator_ov031_02223518(void* step);
 extern "C" void GetUserSettings_020c99c8(void* buffer);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_02234a08(void);
 extern "C" ARM void func_ov031_022348cc(void) {
 	unsigned char var0[0x6c];
 	gUSBConnectorWaitResult_ov031_02290ce4 = 0;
-	func_ov031_02234960();
+	SetUpUSBConnectorSearchPageBGs_ov031_02234960();
 	ShowPageTitle_ov031_02223998(8);
 	ShowStepIndicator_ov031_02223518((void*)2);
 	GetUserSettings_020c99c8(&var0[0x16]);

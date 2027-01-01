@@ -8,8 +8,8 @@ extern "C" void DisconnectFromAccessPoint_ov031_0220d214(void);
 extern "C" void ShutdownAccessPointWireless_ov031_0220d330(void);
 extern "C" void RecordWifiConnectionFailure_ov031_022134cc(int);
 
-// USA: func_ov031_0221425c
-extern "C" ARM int func_ov031_0221425c(void)
+// USA: AdvanceAccessPointConnectionClosing_ov031_0221425c
+extern "C" ARM int AdvanceAccessPointConnectionClosing_ov031_0221425c(void)
 {
 	switch (GetAccessPointConnectionState_ov031_0220d540()) {
 	case 0:

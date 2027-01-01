@@ -3,9 +3,9 @@
 
 extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 struct Struct_ov031_02213dd8;
-extern "C" unsigned int func_ov031_022140b0(Struct_ov031_02213dd8*);
+extern "C" unsigned int GetModeOptionFlags_ov031_022140b0(Struct_ov031_02213dd8*);
 struct Struct_ov031_02213dd8_2;
-extern "C" unsigned int func_ov031_022140cc(Struct_ov031_02213dd8_2*);
+extern "C" unsigned int GetKeyOptionFlags_ov031_022140cc(Struct_ov031_02213dd8_2*);
 extern "C" void ConnectToAccessPoint_ov031_0220d010(void*, void*, unsigned int);
 
 // USA: AdvanceAccessPointConnection_ov031_02213dd8
@@ -13,7 +13,7 @@ extern "C" ARM int AdvanceAccessPointConnection_ov031_02213dd8(char* connectionD
 	int connectionState = GetAccessPointConnectionState_ov031_0220d540();
 	char* accessPoint = connectionData + 0x470 + (*(unsigned char*)(connectionData + 0xd13)) * 0xc0;
 	if (connectionState == 3) {
-		unsigned int modeOptionFlags = func_ov031_022140b0((Struct_ov031_02213dd8*)connectionData);
+		unsigned int modeOptionFlags = GetModeOptionFlags_ov031_022140b0((Struct_ov031_02213dd8*)connectionData);
 		int attemptCount = *(unsigned char*)(connectionData + 0xd15) + 1;
 		*(unsigned char*)(connectionData + 0xd15) = attemptCount;
 		if (((unsigned)attemptCount & 0xff) > 3) {
@@ -37,7 +37,7 @@ extern "C" ARM int AdvanceAccessPointConnection_ov031_02213dd8(char* connectionD
 				*(unsigned char*)(connectionData + 0xd0b) &= ~0xc;
 			}
 		}
-		unsigned int keyOptionFlags = func_ov031_022140cc((Struct_ov031_02213dd8_2*)connectionData);
+		unsigned int keyOptionFlags = GetKeyOptionFlags_ov031_022140cc((Struct_ov031_02213dd8_2*)connectionData);
 		ConnectToAccessPoint_ov031_0220d010(accessPoint, connectionData + 0xcb8, modeOptionFlags | keyOptionFlags);
 	} else if (connectionState == 9) {
 		*(unsigned char*)(connectionData + 0xd15) = 0;

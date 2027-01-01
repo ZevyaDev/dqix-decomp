@@ -24,7 +24,7 @@ extern "C" int GetReceivedLength_ov031_02203b1c();
 extern "C" void YieldCurrentContext_ov031_02200264();
 extern "C" Struct_ov031_022048a8* GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
-extern "C" char* func_ov031_02204878(char*);
+extern "C" char* SkipDNSName_ov031_02204878(char*);
 
 #define CPS_GETUSHORT1(p) ((unsigned short)(((unsigned char*)(p))[0] << 8 | ((unsigned char*)(p))[1]))
 #define CPS_GETULONG1(p) (((unsigned long)CPS_GETUSHORT1(p) << 16) | CPS_GETUSHORT1((p) + 2))
@@ -82,10 +82,10 @@ extern "C" ARM int QueryDNSServer_ov031_022048a8(const unsigned char* hostName, 
                     char* replyPosition = (char*)(replyMessage + 1);
                     int remainingQuestionCount = (unsigned short)(replyMessage->questionCount_4_[1] | (replyMessage->questionCount_4_[0] << 8));
                     while (remainingQuestionCount--) {
-                        replyPosition = func_ov031_02204878(replyPosition) + 4;
+                        replyPosition = SkipDNSName_ov031_02204878(replyPosition) + 4;
                     }
                     if ((unsigned char*)replyPosition < replyEnd) do {
-                        Struct_ov031_022048a8_2* answerRecord = (Struct_ov031_022048a8_2*)func_ov031_02204878(replyPosition);
+                        Struct_ov031_022048a8_2* answerRecord = (Struct_ov031_022048a8_2*)SkipDNSName_ov031_02204878(replyPosition);
                         unsigned short recordDataLength = CPS_GETUSHORT1(answerRecord->dataLength_8_);
                         if (recordType == CPS_GETUSHORT1(answerRecord->recordType_0_)) {
                             if (recordType != 12) {

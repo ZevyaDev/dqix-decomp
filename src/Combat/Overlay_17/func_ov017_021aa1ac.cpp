@@ -42,7 +42,7 @@ extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const cha
 #else
 extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const char* text, int isDrawnOnBG, int arg3);
 #endif
-extern "C" int func_ov017_021aa080(void);
+extern "C" int IsMessageAdvancePressed_ov017_021aa080(void);
 
 extern char gHPDroppedToOneMessageFormat_ov017_021d783c[];
 extern char gAddTag_ov017_021d7868[];
@@ -90,7 +90,7 @@ extern "C" ARM void UpdatePartyHPToOneTask_ov017_021aa1ac(Struct_ov017_021aa1ac_
         }
         task->step_12_++;
     } else if (task->step_12_ == 1) {
-        if (func_ov017_021aa080() == 0) {
+        if (IsMessageAdvancePressed_ov017_021aa080() == 0) {
             return;
         }
         if (task->shownCount_11_ >= task->memberCount_10_) {
@@ -112,7 +112,7 @@ extern "C" ARM void UpdatePartyHPToOneTask_ov017_021aa1ac(Struct_ov017_021aa1ac_
         messageWindow->hasTextSound_19b2_ = 0;
         messageWindow->isOpen_998_ = 1;
     } else if (task->step_12_ == 2) {
-        if (func_ov017_021aa080() != 0) {
+        if (IsMessageAdvancePressed_ov017_021aa080() != 0) {
             task->isFinished_1_ = 1;
         }
     }

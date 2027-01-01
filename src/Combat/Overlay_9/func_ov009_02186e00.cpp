@@ -149,7 +149,7 @@ extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void func_ov023_021d9e60(char* arg0);
 extern "C" Struct_ov003_0215f4e4_2* FindKeyByAction_ov003_0215f4a4(Struct_ov003_0215f4e4* keyboard, int keyAction);
-extern "C" void func_ov009_0218a8b8(void* arg0);
+extern "C" void SetRandomCompanionCreationName_ov009_0218a8b8(void* menu);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
@@ -298,7 +298,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
             break;
         case 12:
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            func_ov009_0218a8b8(menu);
+            SetRandomCompanionCreationName_ov009_0218a8b8(menu);
             menu->flags_d9c_ |= 0x8100;
             return;
         default:
@@ -307,7 +307,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
             {
                 if (menu->pKeyboard_c0_->pSelectedKey_0_ != NULL)
                 {
-                    func_ov009_0218a8b8(menu);
+                    SetRandomCompanionCreationName_ov009_0218a8b8(menu);
                     menu->flags_d9c_ |= 0x8100;
                     return;
                 }

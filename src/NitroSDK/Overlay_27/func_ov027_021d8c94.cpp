@@ -18,11 +18,11 @@ extern "C" void VectorizedMemset(void* dst, int val, int size);
 extern "C" void SetMultibootChildStateAndNotify_ov027_021d8c20(int childId, int childState, int eventData);
 extern "C" void HandleMultibootChildPackets_ov027_021d9618(int receiveBuffer);
 extern "C" void ClearMultibootChildFragments_ov027_021dd5f4(int childId);
-extern "C" int func_ov027_021dd04c();
+extern "C" int GetMultibootHostFlags_ov027_021dd04c();
 extern "C" void SendNextMultibootHostInfo_ov027_021dae40(int gameId, int sessionId, int hostFlags);
 
 struct Struct_ov027_021d8c94;
-extern "C" void func_ov027_021dad14(Struct_ov027_021d8c94* arg0, int arg1, unsigned int arg2, int arg3);
+extern "C" void UpdateMultibootConsoleList_ov027_021dad14(Struct_ov027_021d8c94* hostInfo, int consoleInfos, unsigned int consoleMask, int changedConsoleMask);
 
 // USA: func_ov027_021d8c94
 extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
                 unsigned short var9 = *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d50);
                 if (var9 != 0) {
                     unsigned short var10 = *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d4e);
-                    func_ov027_021dad14((Struct_ov027_021d8c94*)((char*)gMultibootParent_ov027_021e33ec + 0x6c + 0x1800 + var8),
+                    UpdateMultibootConsoleList_ov027_021dad14((Struct_ov027_021d8c94*)((char*)gMultibootParent_ov027_021e33ec + 0x6c + 0x1800 + var8),
                         (int)((char*)gMultibootParent_ov027_021e33ec + 0x1340), var10, var9);
                     *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d50) = 0;
                 }
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         } while (var7 < 0x10);
         unsigned int var11 = GetMultibootGameID_ov027_021dd024();
         unsigned int var12 = GetMultibootSessionID_ov027_021dd038();
-        int var13 = func_ov027_021dd04c();
+        int var13 = GetMultibootHostFlags_ov027_021dd04c();
         SendNextMultibootHostInfo_ov027_021dae40(var11, var12, var13);
         break;
     }

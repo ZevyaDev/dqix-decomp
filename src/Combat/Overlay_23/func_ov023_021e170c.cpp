@@ -19,34 +19,34 @@ struct Struct_ov023_021e170c {
     short unknown_a_;
 };
 
-// USA: func_ov023_021e170c
-extern "C" ARM struct Struct_ov023_021e170c_2* func_ov023_021e170c(struct Struct_ov023_021e170c* arg0, int arg1, int arg2, int arg3) {
-    unsigned short var0 = 0xffff;
-    struct Struct_ov023_021e170c_2* var1;
-    struct Struct_ov023_021e170c_2* var2 = 0;
-    struct Struct_ov023_021e170c_2* var3 = arg0->pEntries_4_;
-    short var4 = arg0->entryCount_8_;
-    for (short var5 = 0; var5 < var4; var5++) {
-        var1 = &var3[var5];
-        if (var1->isListed_e_0_) continue;
-        if (var0 < var1->nameSortIndex_c_) continue;
-        if (!var1->isCollected_e_1_) continue;
-        if (arg1 == 0) {
-            int var6 = var1->category_e_2_ <= 7;
-            if (!var6) continue;
-        } else if (arg2 >= 0 && arg3 >= 0) {
-            if (var1->subcategory_f_ != arg3) continue;
-            if (!(var1->category_e_2_ == arg2)) continue;
-        } else if (arg2 >= 0) {
-            if (var1->category_e_2_ != arg2) continue;
-        } else if (arg3 >= 0) {
-            if (var1->subcategory_f_ != arg3) continue;
+// USA: TakeNextWardrobeEntryByName_ov023_021e170c
+extern "C" ARM struct Struct_ov023_021e170c_2* TakeNextWardrobeEntryByName_ov023_021e170c(struct Struct_ov023_021e170c* sortList, int categoryGroup, int category, int subcategory) {
+    unsigned short lowestSortIndex = 0xffff;
+    struct Struct_ov023_021e170c_2* entry;
+    struct Struct_ov023_021e170c_2* lowestEntry = 0;
+    struct Struct_ov023_021e170c_2* entries = sortList->pEntries_4_;
+    short entryCount = sortList->entryCount_8_;
+    for (short i = 0; i < entryCount; i++) {
+        entry = &entries[i];
+        if (entry->isListed_e_0_) continue;
+        if (lowestSortIndex < entry->nameSortIndex_c_) continue;
+        if (!entry->isCollected_e_1_) continue;
+        if (categoryGroup == 0) {
+            int isEquipment = entry->category_e_2_ <= 7;
+            if (!isEquipment) continue;
+        } else if (category >= 0 && subcategory >= 0) {
+            if (entry->subcategory_f_ != subcategory) continue;
+            if (!(entry->category_e_2_ == category)) continue;
+        } else if (category >= 0) {
+            if (entry->category_e_2_ != category) continue;
+        } else if (subcategory >= 0) {
+            if (entry->subcategory_f_ != subcategory) continue;
         }
-        var0 = var1->nameSortIndex_c_;
-        var2 = var1;
+        lowestSortIndex = entry->nameSortIndex_c_;
+        lowestEntry = entry;
     }
-    if (var2) {
-        var2->isListed_e_0_ = 1;
+    if (lowestEntry) {
+        lowestEntry->isListed_e_0_ = 1;
     }
-    return var2;
+    return lowestEntry;
 }

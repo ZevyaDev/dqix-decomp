@@ -65,7 +65,7 @@ extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTa
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenuUI, unsigned char mode);
 extern "C" void ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
-extern "C" void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" void PickUpEquipMenuBagItemByTouch_ov005_021567ac(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void MoveEquipMenuDraggedItemToTouch_ov005_02156e1c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_021539
         }
         if (equipMenuUI->unknown_3dc0_ != -1)
             return;
-        func_ov005_021567ac(equipMenuUI, touchX, touchY);
+        PickUpEquipMenuBagItemByTouch_ov005_021567ac(equipMenuUI, touchX, touchY);
         PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(equipMenuUI, touchX, touchY);
         if (touchX > 0x83 && touchY > 0x15 && touchY < 0x2e) {
             SetEquipMenuMode_ov005_0215792c(equipMenuUI, 3);

@@ -126,7 +126,7 @@ extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
-extern "C" void func_ov006_0215729c(void* arg0);
+extern "C" void ShowRecipeBrowsingLayoutGroups_ov006_0215729c(void* layout);
 extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4* recipeList, int categoryFilter, int subcategoryFilter, int sortOrder, short pageSize, short* recipeCount);
 extern "C" void ResetRecipeListPages_ov006_02158cac(void* menu);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
@@ -188,7 +188,7 @@ extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMe
             {
                 menu->state_38f_ = 3;
                 menu->step_390_ = 0;
-                func_ov006_0215729c(menu->unknown_100_);
+                ShowRecipeBrowsingLayoutGroups_ov006_0215729c(menu->unknown_100_);
                 menu->unknown_394_ |= 0x80;
             }
             short recipeCount = 0;
@@ -251,7 +251,7 @@ extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMe
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
             menu->state_38f_ = 3;
             menu->step_390_ = 0;
-            func_ov006_0215729c(menu->unknown_100_);
+            ShowRecipeBrowsingLayoutGroups_ov006_0215729c(menu->unknown_100_);
             menu->unknown_394_ |= 0x80;
             return;
         }

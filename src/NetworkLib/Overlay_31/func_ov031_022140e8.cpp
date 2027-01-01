@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" void* func_ov031_022157e8(char* arg0);
-extern "C" void func_ov031_02215750(int arg0, void* arg1);
+extern "C" void* DeriveSecurityKeyFromUSBConnectorSSID_ov031_022157e8(char* ssid);
+extern "C" void DeriveSecurityKeyFromScrambledSSID_ov031_02215750(int ssid, void* securityKey);
 
 // USA: FillAccessPointSecuritySettings_ov031_022140e8
 extern "C" ARM bool FillAccessPointSecuritySettings_ov031_022140e8(void* connectionData, int ssidIndex, void* securitySettings) {
@@ -35,7 +35,7 @@ extern "C" ARM bool FillAccessPointSecuritySettings_ov031_022140e8(void* connect
         unsigned char* usbConnectionDataBase = connectionDataBytes + 0x7c;
         void* usbConnectorSSID = usbConnectionDataBase + 0x400 + usbAccessPointIndex * 0xc0;
         typedef void* (*Type_ov031_022140e8)(void*, void*);
-        ((Type_ov031_022140e8)func_ov031_022157e8)(usbConnectorSSID, securitySettingsBytes + 2);
+        ((Type_ov031_022140e8)DeriveSecurityKeyFromUSBConnectorSSID_ov031_022157e8)(usbConnectorSSID, securitySettingsBytes + 2);
         break;
     }
     case 8:
@@ -45,7 +45,7 @@ extern "C" ARM bool FillAccessPointSecuritySettings_ov031_022140e8(void* connect
         securitySettingsBytes[0] = 2;
         unsigned char scrambledAccessPointIndex = connectionDataBytes[0xd13];
         unsigned char* scrambledConnectionDataBase = connectionDataBytes + 0x7c;
-        func_ov031_02215750((int)(scrambledConnectionDataBase + 0x400 + scrambledAccessPointIndex * 0xc0), securitySettingsBytes + 2);
+        DeriveSecurityKeyFromScrambledSSID_ov031_02215750((int)(scrambledConnectionDataBase + 0x400 + scrambledAccessPointIndex * 0xc0), securitySettingsBytes + 2);
         break;
     }
     default:

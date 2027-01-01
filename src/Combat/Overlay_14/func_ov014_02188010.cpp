@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov015_02191f04 func_ov015_02192a48
 #else
 #define R(j,u) (u)
 #endif
@@ -111,9 +110,9 @@ void ShowDefeatedMonsterNameListPage_ov014_021885bc(Struct_ov014_02186bc8* defea
 Struct_ov014_02184f78* SelectDefeatedMonsterListCursorItem_ov014_021873a0(Struct_ov014_02186bc8* defeatedMonsterList);
 void StartMonsterPageLoad_ov014_02184f78(Struct_ov014_02186bc8* monsterPage, Struct_ov014_02184f78* monsterListItem, Struct_020a95a4_5* monsterListEntry, bool isNewMonster);
 bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_02186bc8* defeatedMonsterList);
-void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
+void ChangeDefeatedMonsterListPage_ov014_021872dc(Struct_ov014_02186bc8* defeatedMonsterList, int pageChange);
 bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* defeatedMonsterList);
-void func_ov014_02184dcc(Struct_ov014_02186bc8* arg0);
+void StartNextMonsterTextPageLoad_ov014_02184dcc(Struct_ov014_02186bc8* monsterPage);
 void SwitchMonsterPageToEmblem_ov014_02184d08(Struct_ov014_02186bc8* monsterPage);
 }
 
@@ -167,9 +166,9 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
         if (defeatedMonsterList->cursorResult_160_ != 0 || defeatedMonsterList->previousCursorTextId_178_ != *defeatedMonsterList->pCursorTextId_d0_)
         {
             if (defeatedMonsterList->cursorResult_160_ & 0x10)
-                func_ov014_021872dc(defeatedMonsterList, 1);
+                ChangeDefeatedMonsterListPage_ov014_021872dc(defeatedMonsterList, 1);
             else if (defeatedMonsterList->cursorResult_160_ & 0x20)
-                func_ov014_021872dc(defeatedMonsterList, -1);
+                ChangeDefeatedMonsterListPage_ov014_021872dc(defeatedMonsterList, -1);
             ShowDefeatedMonsterNameListPage_ov014_021885bc(defeatedMonsterList);
             Struct_ov014_02184f78* newMonsterListItem = SelectDefeatedMonsterListCursorItem_ov014_021873a0(defeatedMonsterList);
             inline_ov014_02188010_2(defeatedMonsterList, newMonsterListItem, inline_ov014_02188010(defeatedMonsterList, newMonsterListItem));
@@ -185,7 +184,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
                 PlayNextMonsterAnimation_ov014_02184e3c((unsigned char*)defeatedMonsterList);
         }
         else if (g_keyManager.TestKeysPressed(0x800))
-            func_ov014_02184dcc(defeatedMonsterList);
+            StartNextMonsterTextPageLoad_ov014_02184dcc(defeatedMonsterList);
         else if (IsDefeatedMonsterListCancelPressed_ov014_02186ff0((char*)defeatedMonsterList))
         {
             defeatedMonsterList->flags_81_ &= ~4;

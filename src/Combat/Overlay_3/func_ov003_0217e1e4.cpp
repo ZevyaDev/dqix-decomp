@@ -28,8 +28,8 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
 struct Struct_ov003_0217e1e4 {
     char unknown_0_[0x4];
-    char unknown_4_[0x50];
-    char unknown_54_[0x40];
+    char touchCursor_4_[0x50];
+    char keyCursor_54_[0x40];
 };
 
 struct Struct_ov003_0217e1e4_2 {
@@ -37,37 +37,37 @@ struct Struct_ov003_0217e1e4_2 {
     struct Struct_ov003_0217e1e4* pTextWindows_90_;
 };
 
-// USA: func_ov003_0217e1e4
-extern "C" ARM int func_ov003_0217e1e4(struct Struct_ov003_0217e1e4_2* arg0) {
-    int var0;
-    int var1;
+// USA: ChangeRoomSelectMenuPageByTouch_ov003_0217e1e4
+extern "C" ARM int ChangeRoomSelectMenuPageByTouch_ov003_0217e1e4(struct Struct_ov003_0217e1e4_2* roomSelectMenu) {
+    int touchX;
+    int touchY;
     if (g_touchInput.pressed_ == 0) {
         goto fail;
     }
-    g_touchInput.GetTouchPoint(&var0, &var1);
-    struct TextWindow_0205d0e0* var2 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->pTextWindows_90_, 0);
-    if (var2 == NULL) {
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
+    struct TextWindow_0205d0e0* textWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)roomSelectMenu->pTextWindows_90_, 0);
+    if (textWindow == NULL) {
         goto fail;
     }
-    short var3 = var2->tileX_ac_;
-    short var4 = var2->tileY_ae_;
-    short var5 = var2->unknown_aa_;
-    var3 += var2->width_a8_;
-    var4 += var5;
-    var4 <<= 3;
-    if (var4 - 16 <= var1 && var1 < var4) {
-        struct Struct_ov003_0217e1e4* var6 = arg0->pTextWindows_90_;
-        short var7 = var2->tileX_ac_ << 3;
-        if (var0 >= var7 && var0 < var7 + 16) {
-            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)var6->unknown_54_, -1);
+    short rightArrowX = textWindow->tileX_ac_;
+    short bottomY = textWindow->tileY_ae_;
+    short height = textWindow->unknown_aa_;
+    rightArrowX += textWindow->width_a8_;
+    bottomY += height;
+    bottomY <<= 3;
+    if (bottomY - 16 <= touchY && touchY < bottomY) {
+        struct Struct_ov003_0217e1e4* windowManager = roomSelectMenu->pTextWindows_90_;
+        short leftArrowX = textWindow->tileX_ac_ << 3;
+        if (touchX >= leftArrowX && touchX < leftArrowX + 16) {
+            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)windowManager->keyCursor_54_, -1);
         }
-        var3 <<= 3;
-        if (var3 - 16 <= var0 && var0 < var3) {
-            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)var6->unknown_54_, 1);
+        rightArrowX <<= 3;
+        if (rightArrowX - 16 <= touchX && touchX < rightArrowX) {
+            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)windowManager->keyCursor_54_, 1);
         }
-        int var8 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)var6->unknown_54_);
-        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var6->unknown_4_, var8);
-        SetMenuCursorIndex_0205bb04(var6->unknown_54_, var8);
+        int index = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)windowManager->keyCursor_54_);
+        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)windowManager->touchCursor_4_, index);
+        SetMenuCursorIndex_0205bb04(windowManager->keyCursor_54_, index);
     }
     return 1;
 fail:

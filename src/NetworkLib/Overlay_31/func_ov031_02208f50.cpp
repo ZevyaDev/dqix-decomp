@@ -94,7 +94,7 @@ extern "C" void FinishSHA1Hash_ov031_0220b9ac(void*, void*);
 extern "C" void InitMD5Hash_ov031_0220afe0(void*);
 extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
 extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
-extern "C" void func_ov031_0220ba44(void*, const void*, int);
+extern "C" void InitRC4State_ov031_0220ba44(void*, const void*, int);
 
 // USA: DeriveSSLRecordKeys_ov031_02208f50
 extern "C" ARM void DeriveSSLRecordKeys_ov031_02208f50(Struct_ov031_0220871c_2* sslConnection) {
@@ -157,6 +157,6 @@ extern "C" ARM void DeriveSSLRecordKeys_ov031_02208f50(Struct_ov031_0220871c_2* 
         sslConnection->pReadMACSecret_1d4_ = keyBlock + macSecretLength;
         sslConnection->pReadKey_1d8_ = sslConnection->pReadMACSecret_1d4_ + macSecretLength + keyLength;
     }
-    func_ov031_0220ba44(&sslConnection->readCipherState_1e0_, sslConnection->pReadKey_1d8_, 16);
-    func_ov031_0220ba44(&sslConnection->writeCipherState_c8_, sslConnection->pWriteKey_c0_, 16);
+    InitRC4State_ov031_0220ba44(&sslConnection->readCipherState_1e0_, sslConnection->pReadKey_1d8_, 16);
+    InitRC4State_ov031_0220ba44(&sslConnection->writeCipherState_c8_, sslConnection->pWriteKey_c0_, 16);
 }

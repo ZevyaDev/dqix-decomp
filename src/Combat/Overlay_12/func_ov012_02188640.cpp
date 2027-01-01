@@ -32,7 +32,7 @@ struct TextWindowManager_0205de24_2;
 struct Struct_0205c570;
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void*);
-extern "C" void func_ov012_0218a574(char*);
+extern "C" void OpenProfileOccupationWindow_ov012_0218a574(char*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(void*);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(void*);
@@ -62,7 +62,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(char* profileMe
         *(unsigned int*)(profileMenu + 0x1444) = occupationIndex;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)(profileMenu + 0x90), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218a574(profileMenu);
+        OpenProfileOccupationWindow_ov012_0218a574(profileMenu);
         ++*(unsigned char*)(profileMenu + 0x1340);
         return;
     } else if (*(unsigned char*)(profileMenu + 0x1340) == 1) {
@@ -171,7 +171,7 @@ struct Struct_0205c570;
 
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02188640_6* menu);
-extern "C" void func_ov012_0218a574(char* arg0);
+extern "C" void OpenProfileOccupationWindow_ov012_0218a574(char* profileMenu);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(Struct_ov012_02188640_6* profileMenu);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02188640_6* menu);
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(Struct_ov012_02
         profileMenu->cursorIndices_13d8_[5] = occupationIndex;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)profileMenu->windowManager_ac_, 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-        func_ov012_0218a574((char*)profileMenu);
+        OpenProfileOccupationWindow_ov012_0218a574((char*)profileMenu);
         profileMenu->step_1370_++;
         return;
     }

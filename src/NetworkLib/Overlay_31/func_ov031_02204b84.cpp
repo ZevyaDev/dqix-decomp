@@ -2,36 +2,36 @@
 
 extern "C" int ParseLeadingDecimal_ov031_02204b50(char* text, char** outDigitsEnd);
 
-// USA: func_ov031_02204b84
-extern "C" ARM int func_ov031_02204b84(char* arg0, unsigned int* arg1) {
-    unsigned int var0 = 0;
-    char* var1 = arg0;
-    int var2 = 0;
+// USA: ParseDottedIPAddress_ov031_02204b84
+extern "C" ARM int ParseDottedIPAddress_ov031_02204b84(char* hostName, unsigned int* outIPAddress) {
+    unsigned int ipAddress = 0;
+    char* text = hostName;
+    int numberIndex = 0;
     do {
-        char* var3;
-        int var4 = ParseLeadingDecimal_ov031_02204b50(var1, &var3);
-        if (var1 == var3)
+        char* digitsEnd;
+        int number = ParseLeadingDecimal_ov031_02204b50(text, &digitsEnd);
+        if (text == digitsEnd)
             return 0;
-        var1 = var3;
-        if ((unsigned int)var4 > 0xff)
+        text = digitsEnd;
+        if ((unsigned int)number > 0xff)
             goto fail;
-        if (var2 != 3) {
-            unsigned char var5 = *var1;
-            var1 = var1 + 1;
-            if (var5 != '.')
+        if (numberIndex != 3) {
+            unsigned char separator = *text;
+            text = text + 1;
+            if (separator != '.')
                 goto fail;
         }
-        if (var2 == 3) {
-            if (*(unsigned char*)var1 != 0)
+        if (numberIndex == 3) {
+            if (*(unsigned char*)text != 0)
                 goto fail;
         }
         goto accumulate;
 fail:
         return 0;
 accumulate:
-        var2++;
-        var0 = var4 | (var0 << 8);
-    } while (var2 < 4);
-    *arg1 = var0;
+        numberIndex++;
+        ipAddress = number | (ipAddress << 8);
+    } while (numberIndex < 4);
+    *outIPAddress = ipAddress;
     return 1;
 }

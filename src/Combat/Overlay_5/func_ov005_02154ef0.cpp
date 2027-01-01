@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov005_02155d6c func_ov005_0215735c
 #else
 #define R(j,u) (u)
 #endif
@@ -45,7 +44,7 @@ extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_02
 extern "C" void UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(Struct_ov005_02153954* equipMenuUI);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void DrawYesNoWindow_020e2794(YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet);
-extern "C" void func_ov005_0215a7ec(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuUICursor_ov005_0215a7ec(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuEquippedItemRows_ov005_0215a418(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_02153954* equipMenuUI);
 
@@ -98,7 +97,7 @@ extern "C" ARM void DrawEquipMenuUI_ov005_02154ef0(Struct_ov005_02153954* equipM
     UpdateAndDrawEquipMenuItemIcons_ov005_02159c88(equipMenuUI);
     if (equipMenuUI->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)equipMenuUI->unknown_e64_))
         DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)equipMenuUI->unknown_e64_, (void*)equipMenuUI->unknown_e68_);
-    func_ov005_0215a7ec(equipMenuUI);
+    DrawEquipMenuUICursor_ov005_0215a7ec(equipMenuUI);
     DrawEquipMenuEquippedItemRows_ov005_0215a418(equipMenuUI);
     if (!(equipMenuUI->flags_3dcc_ & 0x200) && equipMenuUI->unknown_3e04_ <= 0) {
         DrawEquipMenuEquippedItemNames_ov005_0215b0a0(equipMenuUI);

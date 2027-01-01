@@ -21,39 +21,39 @@ struct Struct_ov015_02191af0_2 {
     char unknown_0_[0x2c];
     Struct_ov015_02191af0* pFirstModelNode_2c_;
     char unknown_30_[0x23c];
-    short unknown_26c_;
+    short deletePageCursorRow_26c_;
     char unknown_26e_[0xb0];
-    unsigned short unknown_31e_;
+    unsigned short entryCount_31e_;
 };
 
-// USA: func_ov015_02191af0
-extern "C" ARM void func_ov015_02191af0(Struct_ov015_02191af0_2* arg0, int arg1) {
-    Struct_ov015_02191af0* var0 = arg0->pFirstModelNode_2c_;
-    if (var0 == 0) {
+// USA: RemoveViewerModel_ov015_02191af0
+extern "C" ARM void RemoveViewerModel_ov015_02191af0(Struct_ov015_02191af0_2* scene, int modelIndex) {
+    Struct_ov015_02191af0* modelNode = scene->pFirstModelNode_2c_;
+    if (modelNode == 0) {
         return;
     }
-    int var1 = 0;
-    Struct_ov015_02191af0* var2 = 0;
-    Struct_ov015_02191af0* var3 = var0->pNext_4_;
-    while (var1 < arg1) {
-        var2 = var0;
-        var0 = var3;
-        var3 = var3->pNext_4_;
-        var1++;
+    int i = 0;
+    Struct_ov015_02191af0* previousNode = 0;
+    Struct_ov015_02191af0* nextNode = modelNode->pNext_4_;
+    while (i < modelIndex) {
+        previousNode = modelNode;
+        modelNode = nextNode;
+        nextNode = nextNode->pNext_4_;
+        i++;
     }
-    FreeViewerModelBuffers_ov015_0218f0c4(var0->pModel_0_);
-    func_02012da4(&gMainHeap_02114e20, var0->pModel_0_);
-    func_02012da4(&gMainHeap_02114e20, var0);
-    if (var2 != 0) {
-        var2->pNext_4_ = var3;
+    FreeViewerModelBuffers_ov015_0218f0c4(modelNode->pModel_0_);
+    func_02012da4(&gMainHeap_02114e20, modelNode->pModel_0_);
+    func_02012da4(&gMainHeap_02114e20, modelNode);
+    if (previousNode != 0) {
+        previousNode->pNext_4_ = nextNode;
     } else {
-        arg0->pFirstModelNode_2c_ = var3;
+        scene->pFirstModelNode_2c_ = nextNode;
     }
-    if ((arg0->unknown_31e_ - 1) <= arg0->unknown_26c_) {
-        arg0->unknown_26c_ = arg0->unknown_31e_ - 2;
-        if (arg0->unknown_26c_ < 0) {
-            arg0->unknown_26c_ = 0;
+    if ((scene->entryCount_31e_ - 1) <= scene->deletePageCursorRow_26c_) {
+        scene->deletePageCursorRow_26c_ = scene->entryCount_31e_ - 2;
+        if (scene->deletePageCursorRow_26c_ < 0) {
+            scene->deletePageCursorRow_26c_ = 0;
         }
     }
-    BuildViewerMenu_ov015_02192700(arg0, 0);
+    BuildViewerMenu_ov015_02192700(scene, 0);
 }

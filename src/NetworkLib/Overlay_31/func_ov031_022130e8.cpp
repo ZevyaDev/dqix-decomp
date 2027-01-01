@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" void* GetWifiConnectionBuffer_ov031_022133f8(int);
-extern "C" void func_ov031_0221314c(int, int, int);
+extern "C" void SetFirstConnectionAccessPointAndFilter_ov031_0221314c(int, int, int);
 
 struct Struct_ov031_022130e8 {
 	unsigned char unknown_0_[0x18];
@@ -19,5 +19,5 @@ extern "C" ARM void SetAccessPointSettings_ov031_022130e8(int ssid, int security
 		VectorizedMemset(connectionControl->accessPointInfoText_18_, 0, 0xa);
 	}
 	connectionControl->presetAccessPointInfoNumber_22_ = accessPointInfoNumber;
-	func_ov031_0221314c(ssid, securityKey, securityType);
+	SetFirstConnectionAccessPointAndFilter_ov031_0221314c(ssid, securityKey, securityType);
 }

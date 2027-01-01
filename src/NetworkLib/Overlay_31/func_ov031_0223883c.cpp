@@ -6,7 +6,7 @@
 struct Struct_ov031_0223883c { char* pMultibootFilePath_0_; };
 
 extern void* gDownloadPlayState_ov031_02290d14;
-extern "C" int func_ov027_021d9e1c(NitroVM* arg0);
+extern "C" int GetMultibootSegmentBufferSize_ov027_021d9e1c(NitroVM* openFile);
 extern "C" int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void* segmentBuffer, unsigned int bufferSize);
 extern "C" int RegisterMultibootFile_ov027_021da38c(Struct_ov031_0223883c* fileInfo, void* segmentBuffer);
 
@@ -26,7 +26,7 @@ extern "C" ARM int LoadAndRegisterMultibootFile_ov031_0223883c(Struct_ov031_0223
 		openFile = &machine;
 	}
 
-	if (func_ov027_021d9e1c(openFile) != 0) {
+	if (GetMultibootSegmentBufferSize_ov027_021d9e1c(openFile) != 0) {
 		*(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144) = (char*)gDownloadPlayState_ov031_02290d14 + 0x2c;
 		void* segmentBuffer = *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144);
 		if (segmentBuffer != NULL) {

@@ -11,7 +11,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021cc198 {
 	unsigned char protagonistObjectIndex_0_;
 	unsigned char unknown_1_[3];
-	int unknown_4_;
+	int joinResult_4_;
 };
 
 struct Struct_ov017_021cc198_2 {
@@ -21,14 +21,14 @@ struct Struct_ov017_021cc198_2 {
 	unsigned char unknown_c_[8];
 };
 
-// USA: func_ov017_021cc198
-extern "C" ARM void func_ov017_021cc198(unsigned char arg0, int arg1) {
-	Struct_ov017_021cc198_2 var0;
+// USA: SendJoinReply_ov017_021cc198
+extern "C" ARM void SendJoinReply_ov017_021cc198(unsigned char protagonistObjectIndex, int joinResult) {
+	Struct_ov017_021cc198_2 packet;
 	GameState::GetInstance();
-	void* var1 = func_0202ae24();
-	Struct_ov017_021cc198* var2 = &var0.body_4_;
-	var0.kind_0_ = 0x2c;
-	var2->protagonistObjectIndex_0_ = arg0;
-	var2->unknown_4_ = arg1;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+	void* packetQueue = func_0202ae24();
+	Struct_ov017_021cc198* body = &packet.body_4_;
+	packet.kind_0_ = 0x2c;
+	body->protagonistObjectIndex_0_ = protagonistObjectIndex;
+	body->joinResult_4_ = joinResult;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

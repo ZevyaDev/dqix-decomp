@@ -17,7 +17,7 @@ extern "C" int* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void InitNoun_020e46c4(void* noun);
-extern "C" short func_ov005_0215a930(void* arg0, int arg1);
+extern "C" short GetEquipMenuEquipmentSlot_ov005_0215a930(void* equipMenuUI, int row);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" void func_02046608(void* arg0, unsigned char arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 
@@ -118,7 +118,7 @@ extern "C" ARM int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void*
 #endif
     Struct_ov005_02158b3c_5* menuUI = (Struct_ov005_02158b3c_5*)equipMenuUI;
     if (menuUI->flags_3dcc_ & 0x8000) {
-        unsigned char equipmentSlot = func_ov005_0215a930(equipMenuUI, menuUI->categoryIndex_3dbc_);
+        unsigned char equipmentSlot = GetEquipMenuEquipmentSlot_ov005_0215a930(equipMenuUI, menuUI->categoryIndex_3dbc_);
         Struct_ov005_02158b3c* equippedItem = (Struct_ov005_02158b3c*)((char*)member->pPartyMemberData_150_ + 0x194) + equipmentSlot;
         if (equippedItem) {
             ClearMessageParams_02046380(messageWindow);

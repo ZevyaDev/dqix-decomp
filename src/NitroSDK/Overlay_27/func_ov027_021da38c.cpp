@@ -2,15 +2,15 @@
 #include "NitroSDK/Interrupts.h"
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov027_021dd0ac(void);
-extern "C" int func_ov027_021da808(void* arg0, void* arg1);
-extern "C" void func_ov027_021dab84(void* arg0, void* arg1, int arg2);
-extern "C" void func_ov027_021da61c(void* arg0, void* arg1);
+extern "C" int IsMultibootWirelessRunning_ov027_021dd0ac(void);
+extern "C" int FillMultibootBlockLayout_ov027_021da808(void* blockLayout, void* romInfo);
+extern "C" void FillMultibootHostInfo_ov027_021dab84(void* hostInfo, void* fileInfo, int consoleInfo);
+extern "C" void FillMultibootROMInfo_ov027_021da61c(void* romInfo, void* segmentBuffer);
 struct Struct_ov027_021da38c;
-extern "C" void func_ov027_021dadac(Struct_ov027_021da38c* arg0);
+extern "C" void AppendMultibootHostInfo_ov027_021dadac(Struct_ov027_021da38c* hostInfo);
 extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 extern "C" void ClearMultibootWorkerJob_ov027_021dd3cc(void* job);
-extern "C" void func_ov027_021dd330(void* arg0, unsigned int arg1);
+extern "C" void StartMultibootWorker_ov027_021dd330(void* workerContext, unsigned int workerMemorySize);
 
 extern unsigned char* gMultibootParent_ov027_021e33ec;
 extern unsigned char gNextMultibootFileNumber_ov027_021dd924;
@@ -19,7 +19,7 @@ extern unsigned char gNextMultibootFileNumber_ov027_021dd924;
 extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* segmentBuffer) {
     unsigned char freeSlotIndex = 0xff;
     int priorState = DisableIRQInterrupts();
-    if (!func_ov027_021dd0ac()) {
+    if (!IsMultibootWirelessRunning_ov027_021dd0ac()) {
         SetIRQInterruptState(priorState);
         return 0;
     }
@@ -53,19 +53,19 @@ extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* se
     *(int*)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd40) = (int)fileInfo;
 
     unsigned char* romInfo = gMultibootParent_ov027_021e33ec + 0x1788 + slotOffset;
-    func_ov027_021da61c(romInfo, segmentBuffer);
+    FillMultibootROMInfo_ov027_021da61c(romInfo, segmentBuffer);
     VectorizedInvertedMemcpy((char*)fileInfo + 0x1c, romInfo + 0xc4, 0x20);
 
-    if (!func_ov027_021da808(gMultibootParent_ov027_021e33ec + 0x1d2c + slotOffset, romInfo)) {
+    if (!FillMultibootBlockLayout_ov027_021da808(gMultibootParent_ov027_021e33ec + 0x1d2c + slotOffset, romInfo)) {
         SetIRQInterruptState(priorState);
         return 0;
     }
 
-    func_ov027_021dab84(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset, fileInfo, (int)(gMultibootParent_ov027_021e33ec + 0x1300));
+    FillMultibootHostInfo_ov027_021dab84(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset, fileInfo, (int)(gMultibootParent_ov027_021e33ec + 0x1300));
 
     (gMultibootParent_ov027_021e33ec + slotOffset + 0x1000)[0xd21] = freeSlotIndex;
 
-    func_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset));
+    AppendMultibootHostInfo_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset));
 
     unsigned char fileNumber = gNextMultibootFileNumber_ov027_021dd924;
     unsigned char nextFileNumber = fileNumber + 1;
@@ -83,7 +83,7 @@ extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* se
     if (*(int*)(slotSegmentCache + 0x6c) != 0) {
         if (!IsMultibootWorkerStarted_ov027_021dd3b0()) {
             ClearMultibootWorkerJob_ov027_021dd3cc(gMultibootParent_ov027_021e33ec + 0x7ce0);
-            func_ov027_021dd330(gMultibootParent_ov027_021e33ec + 0x74e0, 0x800);
+            StartMultibootWorker_ov027_021dd330(gMultibootParent_ov027_021e33ec + 0x74e0, 0x800);
         }
     }
 

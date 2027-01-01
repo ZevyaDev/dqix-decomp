@@ -13,14 +13,14 @@ extern "C" void OpenTextWindow_0205d304(void*, void*, int, int, int, int, int, i
 extern "C" void SetNextTextWindow_ov012_021893b4(void*, int, int, int);
 extern "C" void BuildProfileCountryText_ov012_02189af4(void*, void*, int);
 
-// USA: func_ov012_02189a78
-extern "C" ARM void func_ov012_02189a78(char* arg0) {
-    SetNextTextWindow_ov012_021893b4(arg0, *(unsigned char*)(arg0 + Enum_ov012_02189a78_4977), 14, 1);
-    memset(*(void**)(arg0 + Enum_ov012_02189a78_4980), 0, Enum_ov012_02189a78_2400);
-    BuildProfileCountryText_ov012_02189af4(arg0, *(void**)(arg0 + Enum_ov012_02189a78_4980), 0);
+// USA: OpenProfileCountryWindow_ov012_02189a78
+extern "C" ARM void OpenProfileCountryWindow_ov012_02189a78(char* profileMenu) {
+    SetNextTextWindow_ov012_021893b4(profileMenu, *(unsigned char*)(profileMenu + Enum_ov012_02189a78_4977), 14, 1);
+    memset(*(void**)(profileMenu + Enum_ov012_02189a78_4980), 0, Enum_ov012_02189a78_2400);
+    BuildProfileCountryText_ov012_02189af4(profileMenu, *(void**)(profileMenu + Enum_ov012_02189a78_4980), 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_02189a78_144, *(void**)(arg0 + Enum_ov012_02189a78_4980), 0, 0, 1, 1, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_02189a78_144, *(void**)(profileMenu + Enum_ov012_02189a78_4980), 0, 0, 1, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_02189a78_172, *(void**)(arg0 + Enum_ov012_02189a78_4980), 0, 0, 1, 1, 0, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_02189a78_172, *(void**)(profileMenu + Enum_ov012_02189a78_4980), 0, 0, 1, 1, 0, 0);
 #endif
 }

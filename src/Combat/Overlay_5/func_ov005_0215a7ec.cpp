@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov005_02155d6c func_ov005_0215735c
 #else
 #define R(j,u) (u)
 #endif
@@ -42,30 +41,30 @@ extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void DrawEquipMenuCursor_ov023_021e3304(void* equipMenu, short x, short y);
 
-// USA: func_ov005_0215a7ec
-extern "C" ARM void func_ov005_0215a7ec(Struct_ov005_02153954* arg0) {
-    Struct_ov005_02158e04* var0 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)arg0->unknown_ee4_);
-    if (var0 != NULL) {
-        unsigned char var1 = var0->unknown_c4_;
-        if (arg0->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->unknown_e64_)) {
-            ((OBJSpriteSet*)(arg0->unknown_e68_))->DrawAll();
-        } else if (var1 == 1 && IsTextWindowOpen_0204c7e0((unsigned char*)var0)) {
-            short var2 = (short)(var0->unknown_ac_ << 3) + var0->unknown_bc_;
-            short var3 = (short)(var0->unknown_ae_ << 3) + var0->unknown_be_;
-            if (var1 == 2) {
-                var2 = 0xd4;
-                int var4 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_ee4_);
-                if (var4 == 0)
-                    var3 = 0x57;
-                else if (var4 == 1)
-                    var3 = 0x65;
+// USA: DrawEquipMenuUICursor_ov005_0215a7ec
+extern "C" ARM void DrawEquipMenuUICursor_ov005_0215a7ec(Struct_ov005_02153954* equipMenuUI) {
+    Struct_ov005_02158e04* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)equipMenuUI->unknown_ee4_);
+    if (cursorWindow != NULL) {
+        unsigned char windowId = cursorWindow->unknown_c4_;
+        if (equipMenuUI->unknown_e64_ != NULL && IsYesNoWindowOpen_020e28dc(equipMenuUI->unknown_e64_)) {
+            ((OBJSpriteSet*)(equipMenuUI->unknown_e68_))->DrawAll();
+        } else if (windowId == 1 && IsTextWindowOpen_0204c7e0((unsigned char*)cursorWindow)) {
+            short cursorX = (short)(cursorWindow->unknown_ac_ << 3) + cursorWindow->unknown_bc_;
+            short cursorY = (short)(cursorWindow->unknown_ae_ << 3) + cursorWindow->unknown_be_;
+            if (windowId == 2) {
+                cursorX = 0xd4;
+                int cursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)equipMenuUI->unknown_ee4_);
+                if (cursorIndex == 0)
+                    cursorY = 0x57;
+                else if (cursorIndex == 1)
+                    cursorY = 0x65;
             }
-            DrawEquipMenuCursor_ov023_021e3304(GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]), var2 - 8, var3 - 2);
+            DrawEquipMenuCursor_ov023_021e3304(GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]), cursorX - 8, cursorY - 2);
         }
     }
-    if (arg0->unknown_3db8_ == 0) {
-        short var5 = arg0->unknown_3dbc_ * 0x18 + 4;
-        void* var6 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        DrawEquipMenuCursor_ov023_021e3304(var6, 0x74, var5);
+    if (equipMenuUI->unknown_3db8_ == 0) {
+        short rowY = equipMenuUI->unknown_3dbc_ * 0x18 + 4;
+        void* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+        DrawEquipMenuCursor_ov023_021e3304(equipMenu, 0x74, rowY);
     }
 }

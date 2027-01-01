@@ -5,13 +5,13 @@
 #endif
 #include <globaldefs.h>
 
-// USA: func_ov006_021591c4
-extern "C" ARM int func_ov006_021591c4(void* arg0) {
-	int var0 = 0;
-	short var1 = *(short*)((char*)arg0 + 0x300 + 0x62) - 0x5b;
-	if (var1 >= 0) {
-		int* var2 = *(int**)((char*)arg0 + R(0x44, 0x4c));
-		var0 = var2[var1];
+// USA: GetKrakPotCategoryHeldCounts_ov006_021591c4
+extern "C" ARM int GetKrakPotCategoryHeldCounts_ov006_021591c4(void* menu) {
+	int heldCounts = 0;
+	short category = *(short*)((char*)menu + 0x300 + 0x62) - 0x5b;
+	if (category >= 0) {
+		int* heldCountLists = *(int**)((char*)menu + R(0x44, 0x4c));
+		heldCounts = heldCountLists[category];
 	}
-	return var0;
+	return heldCounts;
 }

@@ -103,52 +103,52 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void ResetEffectLoader_020dbebc(void* effectLoader);
 extern "C" void InitKrakPotMainScreen_ov006_02154614(Struct_ov006_02154614* krakPotMainScreen);
 
-// USA: func_ov006_021547c8
-extern "C" ARM void func_ov006_021547c8(Struct_ov006_02154614* arg0) {
-    ReleaseItemInfoPanel_ov023_021dc354(&arg0->itemInfoPanel_ae4_);
-    ResetItemSprites_ov006_02156e54(arg0);
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_ad4_ >= 0) {
-        var0->RemoveTask(arg0->loadTaskId_ad4_);
-        arg0->loadTaskId_ad4_ = -1;
+// USA: ReleaseKrakPotMainScreen_ov006_021547c8
+extern "C" ARM void ReleaseKrakPotMainScreen_ov006_021547c8(Struct_ov006_02154614* krakPotMainScreen) {
+    ReleaseItemInfoPanel_ov023_021dc354(&krakPotMainScreen->itemInfoPanel_ae4_);
+    ResetItemSprites_ov006_02156e54(krakPotMainScreen);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (krakPotMainScreen->loadTaskId_ad4_ >= 0) {
+        backgroundLoader->RemoveTask(krakPotMainScreen->loadTaskId_ad4_);
+        krakPotMainScreen->loadTaskId_ad4_ = -1;
     }
-    if (arg0->bgLoadTaskId_ad8_ >= 0) {
-        var0->RemoveTask(arg0->bgLoadTaskId_ad8_);
-        arg0->bgLoadTaskId_ad8_ = -1;
+    if (krakPotMainScreen->bgLoadTaskId_ad8_ >= 0) {
+        backgroundLoader->RemoveTask(krakPotMainScreen->bgLoadTaskId_ad8_);
+        krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
     }
-    if (arg0->unknown_18c_.GetSignedAllocator() != 0)
-        arg0->unknown_18c_.Destroy();
-    SafeAllocator* var1[7] = {0};
-    var1[0] = arg0->pItemDataAllocator_184_;
-    var1[1] = arg0->pNextItemDataAllocator_188_;
-    var1[2] = arg0->pItemDataAllocator_184_;
-    var1[3] = arg0->pNextItemDataAllocator_188_;
-    var1[4] = arg0->unknown_1280_;
-    var1[5] = arg0->unknown_1284_;
-    for (unsigned char var2 = 0; var1[var2] != 0; var2++) {
-        if (var1[var2]->GetSignedAllocator() != 0)
-            var1[var2]->Destroy();
+    if (krakPotMainScreen->unknown_18c_.GetSignedAllocator() != 0)
+        krakPotMainScreen->unknown_18c_.Destroy();
+    SafeAllocator* allocators[7] = {0};
+    allocators[0] = krakPotMainScreen->pItemDataAllocator_184_;
+    allocators[1] = krakPotMainScreen->pNextItemDataAllocator_188_;
+    allocators[2] = krakPotMainScreen->pItemDataAllocator_184_;
+    allocators[3] = krakPotMainScreen->pNextItemDataAllocator_188_;
+    allocators[4] = krakPotMainScreen->unknown_1280_;
+    allocators[5] = krakPotMainScreen->unknown_1284_;
+    for (unsigned char i = 0; allocators[i] != 0; i++) {
+        if (allocators[i]->GetSignedAllocator() != 0)
+            allocators[i]->Destroy();
     }
-    for (unsigned char var3 = 0; var3 < 6; var3++) {
-        if (arg0->unknown_180_[var3].GetSignedAllocator() != 0)
-            arg0->unknown_180_[var3].Destroy();
+    for (unsigned char i = 0; i < 6; i++) {
+        if (krakPotMainScreen->unknown_180_[i].GetSignedAllocator() != 0)
+            krakPotMainScreen->unknown_180_[i].Destroy();
     }
-    for (unsigned char var4 = 0; var4 < 4; var4++) {
-        if (arg0->unknown_a84_[var4].GetSignedAllocator() != 0)
-            arg0->unknown_a84_[var4].Destroy();
+    for (unsigned char i = 0; i < 4; i++) {
+        if (krakPotMainScreen->unknown_a84_[i].GetSignedAllocator() != 0)
+            krakPotMainScreen->unknown_a84_[i].Destroy();
     }
-    if (arg0->unknown_1a0_ != 0) {
-        GameState* var5 = GameState::GetInstance();
-        SetCamera_020100c4(var5, (int)arg0->unknown_1a0_);
-        arg0->unknown_1a0_ = 0;
+    if (krakPotMainScreen->unknown_1a0_ != 0) {
+        GameState* gameState = GameState::GetInstance();
+        SetCamera_020100c4(gameState, (int)krakPotMainScreen->unknown_1a0_);
+        krakPotMainScreen->unknown_1a0_ = 0;
     }
-    if (!(arg0->flags_ae2_ & 8)) {
-        arg0->unknown_238_.Destroy();
-        arg0->potObject_2e4_.Destroy();
-        arg0->unknown_390_.Destroy();
-        arg0->effectObject_43c_.Destroy();
-        arg0->itemPositionObject_4e8_.Destroy();
+    if (!(krakPotMainScreen->flags_ae2_ & 8)) {
+        krakPotMainScreen->unknown_238_.Destroy();
+        krakPotMainScreen->potObject_2e4_.Destroy();
+        krakPotMainScreen->unknown_390_.Destroy();
+        krakPotMainScreen->effectObject_43c_.Destroy();
+        krakPotMainScreen->itemPositionObject_4e8_.Destroy();
     }
-    ResetEffectLoader_020dbebc(&arg0->unknown_12a0_);
-    InitKrakPotMainScreen_ov006_02154614(arg0);
+    ResetEffectLoader_020dbebc(&krakPotMainScreen->unknown_12a0_);
+    InitKrakPotMainScreen_ov006_02154614(krakPotMainScreen);
 }

@@ -26,7 +26,7 @@ extern "C" void MarkCellDistances_ov025_021e120c(unsigned char*, int, unsigned c
 extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
 extern "C" void MarkCombatantCells_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned int FindAdjacentCellAtDistance_ov025_021e161c(int, int, unsigned char*, int);
-extern "C" void func_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
+extern "C" void BlockCellsTowardTargetAndDisplaceOthers_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned char FindNearestCellInList_ov025_021e1480(int, unsigned char*, int);
 extern "C" Struct_ov025_021e16c8_6* FindActionData_02079e2c(char*, int);
 
@@ -108,7 +108,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
                 SetCombatantReservedCell_020493dc((unsigned char*)combatantEntry->pCombatant_8_, reservedCell);
                 inline_ov025_021e120c_2(cellMap, (unsigned char)reservedCell, combatantEntry->cellMark_1_);
             }
-            func_ov025_021e1c20(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), cellMap, targetDistances, wantedDistance, combatants, combatantCount, combatantEntry);
+            BlockCellsTowardTargetAndDisplaceOthers_ov025_021e1c20(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), cellMap, targetDistances, wantedDistance, combatants, combatantCount, combatantEntry);
         }
         return;
     }
@@ -142,6 +142,6 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
             inline_ov025_021e120c_2(cellMap, (unsigned char)reservedCell, combatantEntry->cellMark_1_);
         }
     }
-    if (isActor) func_ov025_021e1c20(destinationCell, cellMap, targetDistances, wantedDistance, combatants, combatantCount, combatantEntry);
+    if (isActor) BlockCellsTowardTargetAndDisplaceOthers_ov025_021e1c20(destinationCell, cellMap, targetDistances, wantedDistance, combatants, combatantCount, combatantEntry);
     SetCombatantTarget_02049458((unsigned char*)combatantEntry->pCombatant_8_, targetEntry->combatantIndex_0_);
 }

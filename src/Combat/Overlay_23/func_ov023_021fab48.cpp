@@ -10,7 +10,7 @@ extern "C" void* GetSpriteSetMetatile_ov023_021fa854(char* spriteSet, unsigned i
 extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int isSubScreen, unsigned int paletteIndex);
 extern "C" int GetMessageWindow_020421a0();
 
-extern "C" int func_ov023_021fad20(const void* arg0, const char* arg1, const void** arg2, unsigned int* arg3);
+extern "C" int FindArchiveFileByExtension_ov023_021fad20(const void* archive, const char* extension, const void** outFile, unsigned int* outFileSize);
 
 struct SpriteList_02043368;
 
@@ -37,16 +37,16 @@ extern "C" ARM void LoadMenuObjectSpriteSet_ov023_021fab48(void* object, void* m
 
     const void* file;
     unsigned int fileSize;
-    if (func_ov023_021fad20(archive, gNCERExtension_ov023_021fec44, &file, &fileSize) != 0) {
+    if (FindArchiveFileByExtension_ov023_021fad20(archive, gNCERExtension_ov023_021fec44, &file, &fileSize) != 0) {
         ((OBJSpriteSet*)((char*)object + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)file), (int)fileSize, (SafeAllocator*)((char*)heap + 4));
     }
-    if (func_ov023_021fad20(archive, gNCGRExtension_ov023_021fec49, &file, &fileSize) != 0) {
+    if (FindArchiveFileByExtension_ov023_021fad20(archive, gNCGRExtension_ov023_021fec49, &file, &fileSize) != 0) {
         ((OBJSpriteSet*)((char*)object + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)file), (int)fileSize, (SafeAllocator*)((char*)heap + 4));
     }
-    if (func_ov023_021fad20(archive, gNCLRExtension_ov023_021fec4e, &file, &fileSize) != 0) {
+    if (FindArchiveFileByExtension_ov023_021fad20(archive, gNCLRExtension_ov023_021fec4e, &file, &fileSize) != 0) {
         ((OBJSpriteSet*)((char*)object + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)file), (int)fileSize, (SafeAllocator*)((char*)heap + 4));
     }
-    if (func_ov023_021fad20(archive, gNANRExtension_ov023_021fec53, &file, &fileSize) != 0) {
+    if (FindArchiveFileByExtension_ov023_021fad20(archive, gNANRExtension_ov023_021fec53, &file, &fileSize) != 0) {
         void* spriteList = ((SafeAllocator*)((char*)heap + 4))->Allocate(8);
         if (spriteList != 0) {
             ((OBJSpriteSet::List*)((struct SpriteList_02043368*)spriteList))->Reset();

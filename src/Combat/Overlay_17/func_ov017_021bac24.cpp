@@ -18,12 +18,12 @@ struct QueueNode_0201bdac { unsigned char unknown_0_[2]; unsigned char isQueued_
 struct Queue_0201bdac_2 { void* pHead_0_; void* pTail_4_; };
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
-// USA: func_ov017_021bac24
-extern "C" ARM void func_ov017_021bac24(unsigned char* arg0) {
+// USA: QueueInnTask_ov017_021bac24
+extern "C" ARM void QueueInnTask_ov017_021bac24(unsigned char* gameResources) {
     GameState::GetInstance()->GetUnknownGameObject();
     GetMessageWindow_020421a0();
-    ResetInnTask_ov017_021bac58(*(unsigned char**)(arg0 + 0x3000 + REGION_FIELD_0));
-    Queue_0201bdac_2* var0 = *(Queue_0201bdac_2**)(arg0 + 0x3000 + REGION_FIELD_1);
-    QueueNode_0201bdac* var1 = *(QueueNode_0201bdac**)(arg0 + 0x3000 + REGION_FIELD_0);
-    AppendToQueue_020469b4(var0, var1);
+    ResetInnTask_ov017_021bac58(*(unsigned char**)(gameResources + 0x3000 + REGION_FIELD_0));
+    Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(gameResources + 0x3000 + REGION_FIELD_1);
+    QueueNode_0201bdac* innTask = *(QueueNode_0201bdac**)(gameResources + 0x3000 + REGION_FIELD_0);
+    AppendToQueue_020469b4(queue, innTask);
 }

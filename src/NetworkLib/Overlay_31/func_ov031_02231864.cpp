@@ -11,10 +11,10 @@ extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" void DisableButtonBarInput_ov031_02222e98(void);
 extern "C" void func_ov031_0223193c(void);
 
-// USA: func_ov031_02231864
-extern "C" ARM void func_ov031_02231864(void) {
-	int var0 = GetSimpleStartProgress_ov031_02227bc8();
-	switch (var0) {
+// USA: HandleSimpleStartSettingsWaitProgress_ov031_02231864
+extern "C" ARM void HandleSimpleStartSettingsWaitProgress_ov031_02231864(void) {
+	int progress = GetSimpleStartProgress_ov031_02227bc8();
+	switch (progress) {
 	case 3:
 		gIsSimpleStartSettingsReceived_ov031_02290cb0 = 1;
 		StopWifiSetupSoundEffect_ov031_022368e0();
