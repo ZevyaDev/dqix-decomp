@@ -19,31 +19,31 @@ extern "C" {
     void AppendBACTCommand_ov000_02169b78(Struct_ov000_02169e80*);
 }
 
-// USA: func_ov000_02169e80
-extern "C" ARM int func_ov000_02169e80(Script::Parameter* arg0, int arg1)
+// USA: AppendBACTApproachTargetCommand_ov000_02169e80
+extern "C" ARM int AppendBACTApproachTargetCommand_ov000_02169e80(Script::Parameter* params, int numParams)
 {
-    Struct_ov000_02169e80* var0 = static_cast<Struct_ov000_02169e80*>(
+    Struct_ov000_02169e80* command = static_cast<Struct_ov000_02169e80*>(
         gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_02169e80)));
-    var0->opcode_0_ = 5;
-    if (arg0->type == 2) {
-        float var1 = arg0->ToFloat();
-        arg0++;
-        var0->moveStartTime_8_ = 4096.0f * var1;
-    } else if (arg0->type == 1) {
-        int var2 = arg0->ToInt();
-        arg0++;
-        var0->moveStartTime_8_ = 4096.0f * (var2 / 1000.0f);
+    command->opcode_0_ = 5;
+    if (params->type == 2) {
+        float moveStartTime = params->ToFloat();
+        params++;
+        command->moveStartTime_8_ = 4096.0f * moveStartTime;
+    } else if (params->type == 1) {
+        int moveStartThousandths = params->ToInt();
+        params++;
+        command->moveStartTime_8_ = 4096.0f * (moveStartThousandths / 1000.0f);
     }
-    if (arg0->type == 2) {
-        float var3 = arg0->ToFloat();
-        arg0++;
-        var0->moveEndTime_a_ = 4096.0f * var3;
-    } else if (arg0->type == 1) {
-        int var4 = arg0->ToInt();
-        arg0++;
-        var0->moveEndTime_a_ = 4096.0f * (var4 / 1000.0f);
+    if (params->type == 2) {
+        float moveEndTime = params->ToFloat();
+        params++;
+        command->moveEndTime_a_ = 4096.0f * moveEndTime;
+    } else if (params->type == 1) {
+        int moveEndThousandths = params->ToInt();
+        params++;
+        command->moveEndTime_a_ = 4096.0f * (moveEndThousandths / 1000.0f);
     }
-    var0->gapDistance_c_ = 4096.0f * arg0->ToFloat();
-    AppendBACTCommand_ov000_02169b78(var0);
+    command->gapDistance_c_ = 4096.0f * params->ToFloat();
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

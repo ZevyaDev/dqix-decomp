@@ -44,7 +44,7 @@ extern Struct_021118e0 data_021118e0;
 #define BACKUP_MIDDLEWARE ((const void*)0x02000bc4)
 extern "C" void ReferenceLibraryTag_02000b9c(const void*);
 extern "C" int func_020d06e8();
-extern "C" int func_020d0fc4(Struct_020d03fc_2*, int, int);
+extern "C" int SendCardRequest_020d0fc4(Struct_020d03fc_2*, int, int);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
 
 static inline bool inline_020d03fc(const Struct_020d03fc_2* arg0) {
@@ -103,9 +103,9 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
             arg0->pSharedData_0_->destination_10_ = arg0->writeDst_20_;
             break;
         }
-        if (!func_020d0fc4(arg0, var0, var2)) break;
+        if (!SendCardRequest_020d0fc4(arg0, var0, var2)) break;
         if (var1 == 2) {
-            if (func_020d0fc4(arg0, 9, 1)) goto advanceChunk;
+            if (SendCardRequest_020d0fc4(arg0, 9, 1)) goto advanceChunk;
             break;
         } else if (var1 == 0) {
             VectorizedInvertedMemcpy(arg0->unknown_12c_, (void*)arg0->writeDst_20_, var4);

@@ -23,26 +23,26 @@ struct Struct_ov000_0216c9fc {
     unsigned char unknown_c_;
 };
 
-// USA: func_ov000_0216c9fc
-extern "C" ARM int func_ov000_0216c9fc(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216c9fc* var0 = (struct Struct_ov000_0216c9fc*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216c9fc));
-    if (var0 == 0) {
+// USA: AppendBACTSetResultEffectScaleCommand_ov000_0216c9fc
+extern "C" ARM int AppendBACTSetResultEffectScaleCommand_ov000_0216c9fc(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216c9fc* command = (struct Struct_ov000_0216c9fc*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216c9fc));
+    if (command == 0) {
         return 0;
     }
-    memset(var0, 0, sizeof(struct Struct_ov000_0216c9fc));
-    int var1 = ((Script::Parameter*)arg0)->ToInt();
-    var0->unknown_c_ = (unsigned char)var1;
+    memset(command, 0, sizeof(struct Struct_ov000_0216c9fc));
+    int var1 = ((Script::Parameter*)params)->ToInt();
+    command->unknown_c_ = (unsigned char)var1;
     switch (var1 & 0xff) {
     case 0:
-        var0->unknown_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-        var0->unknown_a_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+        command->unknown_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 8)))->ToFloat());
+        command->unknown_a_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 0x10)))->ToFloat());
         break;
     case 1:
-        var0->unknown_8_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-        var0->unknown_a_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+        command->unknown_8_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+        command->unknown_a_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 0x10)))->ToFloat());
         break;
     }
-    var0->opcode_0_ = 0x75;
-    AppendBACTCommand_ov000_02169b78(var0);
+    command->opcode_0_ = 0x75;
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

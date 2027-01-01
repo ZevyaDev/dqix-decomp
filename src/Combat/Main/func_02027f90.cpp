@@ -13,8 +13,8 @@ struct NodeGraphScriptContext_020fdd30 {
 };
 extern struct NodeGraphScriptContext_020fdd30 gNodeGraphScriptContext_020fdd30;
 
-// USA: func_02027f90
-extern "C" ARM int func_02027f90(struct Struct_0201c1c8* arg0) {
-    AllocateNodeGraphNodes_020286fc(gNodeGraphScriptContext_020fdd30.pGraph_0_, gNodeGraphScriptContext_020fdd30.pAllocator_4_, ((Script::Parameter*)arg0)->ToInt());
+// USA: RunAllocateNodeGraphNodesCommand_02027f90
+extern "C" ARM int RunAllocateNodeGraphNodesCommand_02027f90(struct Struct_0201c1c8* params) {
+    AllocateNodeGraphNodes_020286fc(gNodeGraphScriptContext_020fdd30.pGraph_0_, gNodeGraphScriptContext_020fdd30.pAllocator_4_, ((Script::Parameter*)params)->ToInt());
     return 1;
 }

@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/HMRFAllocator.h"
 
 struct Struct_020bd914;
-extern "C" int func_020bdbf0(Struct_020bd914* arg0, HMRFAllocator* arg1);
+extern "C" int InitSoundHeap_020bdbf0(Struct_020bd914* heap, HMRFAllocator* allocator);
 
 // USA: CreateSoundHeap_020bd914
 extern "C" ARM void* CreateSoundHeap_020bd914(void* memory, unsigned int size)
@@ -21,7 +21,7 @@ extern "C" ARM void* CreateSoundHeap_020bd914(void* memory, unsigned int size)
     if (allocator == NULL)
         return NULL;
 
-    if (func_020bdbf0((Struct_020bd914*)heap, allocator))
+    if (InitSoundHeap_020bdbf0((Struct_020bd914*)heap, allocator))
         return (void*)heap;
 
     allocator->RemoveFromTree();

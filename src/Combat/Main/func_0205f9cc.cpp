@@ -30,42 +30,42 @@ extern "C" void AppendTriggerByType_020643fc(void* flagManager, struct Struct_02
 
 extern char gFlagManager_02108844;
 
-// USA: func_0205f9cc
-extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
-    int var0 = ((Script::Parameter*)&arg0[0])->ToInt();
-    if (var0 != *(int*)(&gFlagManager_02108844 + 0x484)) {
+// USA: RunAppendTriggerCommand_0205f9cc
+extern "C" ARM int RunAppendTriggerCommand_0205f9cc(struct Struct_0201c1c8* params, int numParams) {
+    int zoneId = ((Script::Parameter*)&params[0])->ToInt();
+    if (zoneId != *(int*)(&gFlagManager_02108844 + 0x484)) {
         return 0;
     }
 
-    int var1 = ((Script::Parameter*)&arg0[1])->ToInt();
-    int var2 = ((Script::Parameter*)&arg0[2])->ToInt();
-    int var3 = ((Script::Parameter*)&arg0[3])->ToInt();
-    int var4 = ((Script::Parameter*)&arg0[4])->ToInt();
+    int startStoryChapter = ((Script::Parameter*)&params[1])->ToInt();
+    int startStoryStep = ((Script::Parameter*)&params[2])->ToInt();
+    int endStoryChapter = ((Script::Parameter*)&params[3])->ToInt();
+    int endStoryStep = ((Script::Parameter*)&params[4])->ToInt();
 
-    int var5 = *(int*)(&gFlagManager_02108844 + 0x488);
-    int var6 = var1 * 1000 + var2;
-    int var7 = var3 * 1000 + var4;
-    var5 = var5 * 1000 + *(int*)(&gFlagManager_02108844 + 0x48c);
-    if (var5 < var6 || var7 < var5) {
+    int storyPosition = *(int*)(&gFlagManager_02108844 + 0x488);
+    int startStoryPosition = startStoryChapter * 1000 + startStoryStep;
+    int endStoryPosition = endStoryChapter * 1000 + endStoryStep;
+    storyPosition = storyPosition * 1000 + *(int*)(&gFlagManager_02108844 + 0x48c);
+    if (storyPosition < startStoryPosition || endStoryPosition < storyPosition) {
         return 0;
     }
 
-    SafeAllocator* var8 = *(SafeAllocator**)(&gFlagManager_02108844 + 0x480);
-    struct Struct_0205ec40* var9 = (struct Struct_0205ec40*)var8->Allocate(0x18);
-    if (var9 == NULL) {
+    SafeAllocator* allocator = *(SafeAllocator**)(&gFlagManager_02108844 + 0x480);
+    struct Struct_0205ec40* trigger = (struct Struct_0205ec40*)allocator->Allocate(0x18);
+    if (trigger == NULL) {
         return 1;
     }
 
-    InitTrigger_0205ec40(var9);
-    var9->zoneId_0_ = var0;
-    var9->startStoryChapter_2_ = var1;
-    var9->endStoryChapter_3_ = var3;
-    var9->startStoryStep_4_ = var2;
-    var9->endStoryStep_5_ = var4;
-    var9->triggerType_6_ = ((Script::Parameter*)&arg0[5])->ToInt();
+    InitTrigger_0205ec40(trigger);
+    trigger->zoneId_0_ = zoneId;
+    trigger->startStoryChapter_2_ = startStoryChapter;
+    trigger->endStoryChapter_3_ = endStoryChapter;
+    trigger->startStoryStep_4_ = startStoryStep;
+    trigger->endStoryStep_5_ = endStoryStep;
+    trigger->triggerType_6_ = ((Script::Parameter*)&params[5])->ToInt();
 
-    ParseConditionsAndActions_0205ec70(var8, arg1 - 6, &arg0[6], &var9->pConditions_8_, &var9->pActions_c_);
+    ParseConditionsAndActions_0205ec70(allocator, numParams - 6, &params[6], &trigger->pConditions_8_, &trigger->pActions_c_);
 
-    AppendTriggerByType_020643fc(&gFlagManager_02108844, (struct Struct_0205f9cc*)var9);
+    AppendTriggerByType_020643fc(&gFlagManager_02108844, (struct Struct_0205f9cc*)trigger);
     return 1;
 }

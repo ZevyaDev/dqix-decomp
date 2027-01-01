@@ -18,11 +18,11 @@ struct Struct_ov000_0216cc88 {
     unsigned char unknown_8_;
 };
 
-// USA: func_ov000_0216cc88
-extern "C" ARM int func_ov000_0216cc88(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216cc88* var0 = (struct Struct_ov000_0216cc88*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216cc88));
-    var0->opcode_0_ = 0x77;
-    var0->unknown_8_ = (unsigned char)(((Script::Parameter*)arg0)->ToInt() != 0);
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTChangeOrRestoreBattleZoneModelVisibilityCommand_ov000_0216cc88
+extern "C" ARM int AppendBACTChangeOrRestoreBattleZoneModelVisibilityCommand_ov000_0216cc88(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216cc88* command = (struct Struct_ov000_0216cc88*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216cc88));
+    command->opcode_0_ = 0x77;
+    command->unknown_8_ = (unsigned char)(((Script::Parameter*)params)->ToInt() != 0);
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

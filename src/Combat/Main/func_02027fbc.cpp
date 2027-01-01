@@ -13,9 +13,9 @@ struct NodeGraphScriptContext_020fdd30_2 {
 };
 extern struct NodeGraphScriptContext_020fdd30_2 gNodeGraphScriptContext_020fdd30;
 
-// USA: func_02027fbc
-extern "C" ARM int func_02027fbc(struct Struct_0201c1c8* arg0) {
-    int var0 = ((Script::Parameter*)arg0)->ToInt();
-    AllocateNodeGraphLinks_02028754(gNodeGraphScriptContext_020fdd30.pGraph_0_, gNodeGraphScriptContext_020fdd30.pAllocator_4_, var0);
+// USA: RunAllocateNodeGraphLinksCommand_02027fbc
+extern "C" ARM int RunAllocateNodeGraphLinksCommand_02027fbc(struct Struct_0201c1c8* params) {
+    int linkCount = ((Script::Parameter*)params)->ToInt();
+    AllocateNodeGraphLinks_02028754(gNodeGraphScriptContext_020fdd30.pGraph_0_, gNodeGraphScriptContext_020fdd30.pAllocator_4_, linkCount);
     return 1;
 }

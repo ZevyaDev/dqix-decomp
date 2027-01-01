@@ -12,12 +12,12 @@ struct Struct_020e4750 {
     unsigned int unknown_a_2_ : 14;
 };
 
-// USA: func_020e4750
-extern "C" ARM void* func_020e4750(void* arg0, struct Struct_020e4750* arg1) {
-    if (arg1->pSingularText_0_ != NULL) {
-        int var0 = ((int)GetArticleTemplate(arg1->singularDefiniteArticle_9_4_));
-        arg0 = AppendNameWithArticle_020e462c(arg0, var0, arg1->pSingularText_0_, 0);
+// USA: AppendSingularNameWithDefiniteArticle_020e4750
+extern "C" ARM void* AppendSingularNameWithDefiniteArticle_020e4750(void* outText, struct Struct_020e4750* noun) {
+    if (noun->pSingularText_0_ != NULL) {
+        int article = ((int)GetArticleTemplate(noun->singularDefiniteArticle_9_4_));
+        outText = AppendNameWithArticle_020e462c(outText, article, noun->pSingularText_0_, 0);
     }
-    return arg0;
+    return outText;
 }
 #endif

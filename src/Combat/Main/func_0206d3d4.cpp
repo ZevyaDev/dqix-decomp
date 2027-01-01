@@ -27,24 +27,24 @@ struct Struct_0206d3d4 {
     struct Struct_0206d3d4* pNextForNPC_70_;
 };
 
-// USA: func_0206d3d4
-extern "C" ARM int func_0206d3d4(void* arg0) {
-    struct Struct_0206d3d4* var0;
-    int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0 = (Struct_0206d3d4*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
-    if (var0 == 0) {
+// USA: RunSetNPCSleepingCommand_0206d3d4
+extern "C" ARM int RunSetNPCSleepingCommand_0206d3d4(void* params) {
+    struct Struct_0206d3d4* placement;
+    int npcId = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    placement = (Struct_0206d3d4*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+    if (placement == 0) {
         return 0;
     }
-    while (var0 != 0) {
-        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+    while (placement != 0) {
+        if (placement->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->pNextForNPC_70_;
+        placement = placement->pNextForNPC_70_;
     }
-    if (var0 == 0) {
+    if (placement == 0) {
         return 0;
     }
-    var0->angleOffset_3c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-    var0->flags_c_ |= 0x800;
+    placement->angleOffset_3c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 8)))->ToFloat());
+    placement->flags_c_ |= 0x800;
     return 1;
 }

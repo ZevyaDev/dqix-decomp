@@ -6,7 +6,7 @@ struct Struct_0201ec00_2 {
     signed short recordId_0_;
     unsigned char flags_2_;
     unsigned char textureFileMask_3_;
-    char* unknown_4_;
+    char* pFileName_4_;
     int pNextVariant_8_;
 };
 
@@ -34,34 +34,34 @@ extern "C" struct Struct_0201f170* FindBMDJResourceRecord_0201f170(struct Struct
 struct Struct_020fdc40_2 {
     struct Struct_0201f170* pCurrentEntry_0_;
     SafeAllocator* pAllocator_4_;
-    struct Struct_0201f0f0* unknown_8_;
+    struct Struct_0201f0f0* pBMDJData_8_;
     char unknown_c_[16];
 };
 extern struct Struct_020fdc40_2 gBMDJScriptContext_020fdc40;
 
-// USA: func_0201ec00
-extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
-    struct Struct_0201ec00_2 var0;
-    var0.recordId_0_ = arg0->ToInt();
-    arg0++;
-    const char* var1 = (arg0++)->ToString();
-    if (var1 == NULL) {
+// USA: RunAddBMDJResourceRecordCommand_0201ec00
+extern "C" ARM int RunAddBMDJResourceRecordCommand_0201ec00(Script::Parameter* params, int numParams) {
+    struct Struct_0201ec00_2 record;
+    record.recordId_0_ = params->ToInt();
+    params++;
+    const char* fileName = (params++)->ToString();
+    if (fileName == NULL) {
         return 0;
     }
-    var0.unknown_4_ = (char*)gBMDJScriptContext_020fdc40.pAllocator_4_->Allocate(strlen(var1) + 1);
-    strcpy(var0.unknown_4_, var1);
-    var0.flags_2_ = 0;
-    if (arg1 >= 3) {
-        var0.flags_2_ = arg0->ToInt();
-        var0.flags_2_ &= 0x3f;
-        arg0++;
+    record.pFileName_4_ = (char*)gBMDJScriptContext_020fdc40.pAllocator_4_->Allocate(strlen(fileName) + 1);
+    strcpy(record.pFileName_4_, fileName);
+    record.flags_2_ = 0;
+    if (numParams >= 3) {
+        record.flags_2_ = params->ToInt();
+        record.flags_2_ &= 0x3f;
+        params++;
     }
-    var0.textureFileMask_3_ = 0;
-    if (arg1 >= 4) {
-        var0.textureFileMask_3_ = arg0->ToInt();
+    record.textureFileMask_3_ = 0;
+    if (numParams >= 4) {
+        record.textureFileMask_3_ = params->ToInt();
     }
-    var0.pNextVariant_8_ = 0;
-    AddBMDJResourceRecord_0201f0f0(gBMDJScriptContext_020fdc40.unknown_8_, &var0);
-    gBMDJScriptContext_020fdc40.pCurrentEntry_0_ = FindBMDJResourceRecord_0201f170((struct Struct_0201ec00*)gBMDJScriptContext_020fdc40.unknown_8_, var0.recordId_0_);
+    record.pNextVariant_8_ = 0;
+    AddBMDJResourceRecord_0201f0f0(gBMDJScriptContext_020fdc40.pBMDJData_8_, &record);
+    gBMDJScriptContext_020fdc40.pCurrentEntry_0_ = FindBMDJResourceRecord_0201f170((struct Struct_0201ec00*)gBMDJScriptContext_020fdc40.pBMDJData_8_, record.recordId_0_);
     return 1;
 }

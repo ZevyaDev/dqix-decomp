@@ -22,17 +22,17 @@ struct Struct_ov000_0216d038 {
     int effectOffset_8_[3];
 };
 
-// USA: func_ov000_0216d038
-extern "C" ARM int func_ov000_0216d038(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216d038* var0 = (struct Struct_ov000_0216d038*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216d038));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    int var1[3];
-    var0->opcode_0_ = 0x8a;
-    __clear(var1, sizeof(var1));
-    (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var1);
-    *(Vector3i*)var0->effectOffset_8_ = *(Vector3i const*)var1;
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetEffectOffsetCommand_ov000_0216d038
+extern "C" ARM int AppendBACTSetEffectOffsetCommand_ov000_0216d038(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216d038* command = (struct Struct_ov000_0216d038*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216d038));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    int effectOffset[3];
+    command->opcode_0_ = 0x8a;
+    __clear(effectOffset, sizeof(effectOffset));
+    (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)params))->ToVec3fix((Vector3i*)effectOffset);
+    *(Vector3i*)command->effectOffset_8_ = *(Vector3i const*)effectOffset;
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }
 

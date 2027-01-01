@@ -18,14 +18,14 @@ struct Struct_ov000_0216b8ac {
     int duration_8_;
 };
 
-// USA: func_ov000_0216b8ac
-extern "C" ARM int func_ov000_0216b8ac(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216b8ac* var0 = (struct Struct_ov000_0216b8ac*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216b8ac));
-    if (var0 == NULL) return 0;
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x3f;
-    var0->duration_8_ = ((Script::Parameter*)arg0)->ToInt();
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetResultDisplayDurationCommand_ov000_0216b8ac
+extern "C" ARM int AppendBACTSetResultDisplayDurationCommand_ov000_0216b8ac(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216b8ac* command = (struct Struct_ov000_0216b8ac*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216b8ac));
+    if (command == NULL) return 0;
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x3f;
+    command->duration_8_ = ((Script::Parameter*)params)->ToInt();
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

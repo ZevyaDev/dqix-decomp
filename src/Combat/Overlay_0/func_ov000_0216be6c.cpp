@@ -24,21 +24,21 @@ struct Struct_ov000_0216be6c {
     unsigned char mode_24_;
 };
 
-// USA: func_ov000_0216be6c
-extern "C" ARM int func_ov000_0216be6c(struct Struct_0201c1c8* arg0, int arg1) {
-    struct Struct_ov000_0216be6c* var0 = (struct Struct_ov000_0216be6c*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216be6c));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x56;
-    var0->componentMask_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
-    struct Struct_0201d530* var1 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToVec3fix((Vector3i*)var0->orbit_c_);
-    var0->speedProfile_18_[0] = (int)(4096.0f * ((Script::Parameter*)(var1 + 0))->ToFloat());
-    var0->speedProfile_18_[1] = (int)(4096.0f * ((Script::Parameter*)(var1 + 1))->ToFloat());
-    var0->speedProfile_18_[2] = (int)(4096.0f * ((Script::Parameter*)(var1 + 2))->ToFloat());
-    var0->mode_24_ = 0;
-    if (arg1 >= 8) {
-        var0->mode_24_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(var1 + 3)))->ToInt();
+// USA: AppendBACTMoveCameraOrbitCommand_ov000_0216be6c
+extern "C" ARM int AppendBACTMoveCameraOrbitCommand_ov000_0216be6c(struct Struct_0201c1c8* params, int numParams) {
+    struct Struct_ov000_0216be6c* command = (struct Struct_ov000_0216be6c*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216be6c));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x56;
+    command->componentMask_8_ = (unsigned char)((Script::Parameter*)params)->ToInt();
+    struct Struct_0201d530* nextParam = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 8)))->ToVec3fix((Vector3i*)command->orbit_c_);
+    command->speedProfile_18_[0] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 0))->ToFloat());
+    command->speedProfile_18_[1] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 1))->ToFloat());
+    command->speedProfile_18_[2] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 2))->ToFloat());
+    command->mode_24_ = 0;
+    if (numParams >= 8) {
+        command->mode_24_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(nextParam + 3)))->ToInt();
     }
-    AppendBACTCommand_ov000_02169b78(var0);
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

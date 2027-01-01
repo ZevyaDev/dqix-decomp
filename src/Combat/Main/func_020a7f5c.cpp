@@ -12,8 +12,8 @@ struct Struct_02109fe0 {
 };
 extern Struct_02109fe0 gTeleportDestinationScriptContext_02109fe0;
 
-// USA: func_020a7f5c
-extern "C" ARM int func_020a7f5c(Struct_0201c1c8* arg0) {
-    AllocateTeleportDestinations_020a8218(gTeleportDestinationScriptContext_02109fe0.pDestinationList_4_, (int)gTeleportDestinationScriptContext_02109fe0.pAllocator_0_, (unsigned short)((Script::Parameter*)arg0)->ToInt());
+// USA: RunAllocateTeleportDestinationsCommand_020a7f5c
+extern "C" ARM int RunAllocateTeleportDestinationsCommand_020a7f5c(Struct_0201c1c8* params) {
+    AllocateTeleportDestinations_020a8218(gTeleportDestinationScriptContext_02109fe0.pDestinationList_4_, (int)gTeleportDestinationScriptContext_02109fe0.pAllocator_0_, (unsigned short)((Script::Parameter*)params)->ToInt());
     return 1;
 }

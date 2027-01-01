@@ -7,12 +7,12 @@ struct Struct_02003c3c {
     unsigned int writtenLength_8_;
 };
 
-// USA: func_02003c3c
-extern "C" ARM int func_02003c3c(struct Struct_02003c3c* arg0, void* arg1, unsigned int arg2) {
-    if (arg0->writtenLength_8_ + arg2 > arg0->bufferSize_4_) {
-        arg2 = arg0->bufferSize_4_ - arg0->writtenLength_8_;
+// USA: WriteTextToBuffer_02003c3c
+extern "C" ARM int WriteTextToBuffer_02003c3c(struct Struct_02003c3c* bufferWriter, void* text, unsigned int length) {
+    if (bufferWriter->writtenLength_8_ + length > bufferWriter->bufferSize_4_) {
+        length = bufferWriter->bufferSize_4_ - bufferWriter->writtenLength_8_;
     }
-    memcpy(arg0->pBuffer_0_ + arg0->writtenLength_8_, arg1, arg2);
-    arg0->writtenLength_8_ += arg2;
+    memcpy(bufferWriter->pBuffer_0_ + bufferWriter->writtenLength_8_, text, length);
+    bufferWriter->writtenLength_8_ += length;
     return 1;
 }

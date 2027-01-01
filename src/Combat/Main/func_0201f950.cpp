@@ -17,13 +17,13 @@ struct Struct_020fdc4c_5 {
 };
 extern struct Struct_020fdc4c_5 data_020fdc4c;
 
-// USA: func_0201f950
-extern "C" ARM int func_0201f950(struct Struct_0201c1c8* arg0) {
-    int var0;
+// USA: RunSetMapNameCommand_0201f950
+extern "C" ARM int RunSetMapNameCommand_0201f950(struct Struct_0201c1c8* params) {
+    int zoneId;
     if (data_020fdc4c.pMapName_4_ != 0) return 1;
-    var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (var0 == *(unsigned short*)GetZone3D_02012fe4()) {
-        data_020fdc4c.pMapName_4_ = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(arg0 + 1)))->ToString();
+    zoneId = ((Script::Parameter*)params)->ToInt();
+    if (zoneId == *(unsigned short*)GetZone3D_02012fe4()) {
+        data_020fdc4c.pMapName_4_ = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(params + 1)))->ToString();
     }
     return 1;
 }

@@ -13,13 +13,13 @@ struct Struct_0201fa00 {
 };
 
 extern "C" {
-// USA: func_0201fa00
-ARM void func_0201fa00(struct Struct_0201fa00* arg0) {
-    arg0->slideState_0_ = 1;
-    arg0->requestedState_1_ = 0;
-    arg0->showTime_4_ = 0;
-    arg0->y_10_ = 0x43300000;
-    arg0->showStartTimestampLow_8_ = 0;
-    arg0->showStartTimestampHigh_c_ = 0;
+// USA: ResetPartyMemberPanelSlide_0201fa00
+ARM void ResetPartyMemberPanelSlide_0201fa00(struct Struct_0201fa00* panel) {
+    panel->slideState_0_ = 1;
+    panel->requestedState_1_ = 0;
+    panel->showTime_4_ = 0;
+    panel->y_10_ = 0x43300000;
+    panel->showStartTimestampLow_8_ = 0;
+    panel->showStartTimestampHigh_c_ = 0;
 }
 }

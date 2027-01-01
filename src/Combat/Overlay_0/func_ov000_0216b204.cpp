@@ -20,15 +20,15 @@ struct Struct_ov000_0216b204 {
 
 extern "C" void AppendBACTCommand_ov000_02169b78(struct Struct_ov000_0216b204*);
 
-// USA: func_ov000_0216b204
-extern "C" ARM int func_ov000_0216b204(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216b204* var0 = (struct Struct_ov000_0216b204*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0xc);
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x2f;
-    var0->selector_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
-    var0->alpha_9_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    var0->duration_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTTransitionObjectAlphaCommand_ov000_0216b204
+extern "C" ARM int AppendBACTTransitionObjectAlphaCommand_ov000_0216b204(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216b204* command = (struct Struct_ov000_0216b204*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0xc);
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x2f;
+    command->selector_8_ = (unsigned char)((Script::Parameter*)params)->ToInt();
+    command->alpha_9_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+    command->duration_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

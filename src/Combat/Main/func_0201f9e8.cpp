@@ -7,11 +7,11 @@ struct Struct_020fdc60_3 {
     unsigned char unknown_3_;    // +3
 };
 
-extern "C" void func_0201fa00(void*);
+extern "C" void ResetPartyMemberPanelSlide_0201fa00(void*);
 
 // USA: ResetPartyMemberPanel_0201f9e8
 extern "C" ARM void ResetPartyMemberPanel_0201f9e8(struct Struct_020fdc60_3* panel) {
     panel->flags_2_ = 0;
     panel->unknown_3_ = 0;
-    func_0201fa00(panel);
+    ResetPartyMemberPanelSlide_0201fa00(panel);
 }

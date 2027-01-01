@@ -19,13 +19,13 @@ struct Struct_ov000_0216bf40 {
     short roll_8_;
 };
 
-// USA: func_ov000_0216bf40
-extern "C" ARM int func_ov000_0216bf40(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216bf40* var0 = (struct Struct_ov000_0216bf40*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216bf40));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x57;
-    var0->roll_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToFloat());
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetCameraRollCommand_ov000_0216bf40
+extern "C" ARM int AppendBACTSetCameraRollCommand_ov000_0216bf40(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216bf40* command = (struct Struct_ov000_0216bf40*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216bf40));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x57;
+    command->roll_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)params))->ToFloat());
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

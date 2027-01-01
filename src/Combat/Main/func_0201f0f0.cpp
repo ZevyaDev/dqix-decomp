@@ -4,7 +4,7 @@ struct Struct_0201ec00_2 {
     unsigned short recordId_0_;
     unsigned char flags_2_;
     unsigned char textureFileMask_3_;
-    int unknown_4_;
+    int pFileName_4_;
     int pNextVariant_8_;
 };
 
@@ -26,6 +26,6 @@ extern "C" ARM void AddBMDJResourceRecord_0201f0f0(struct Struct_0201f0f0* bmdjD
     addedRecord->recordId_0_ = record->recordId_0_;
     addedRecord->flags_2_ = record->flags_2_;
     addedRecord->textureFileMask_3_ = record->textureFileMask_3_;
-    addedRecord->unknown_4_ = record->unknown_4_;
+    addedRecord->pFileName_4_ = record->pFileName_4_;
     addedRecord->pNextVariant_8_ = record->pNextVariant_8_;
 }
