@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_0201edf0 { unsigned int unknown_0_[3]; };
+struct Struct_0201edf0 { unsigned int components_0_[3]; };
 
 struct Struct_0201edf0_2 {
     short id_0_;

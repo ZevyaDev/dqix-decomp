@@ -16,7 +16,7 @@ struct Vector3i;
 
 struct Struct_ov017_021c88cc {
 	unsigned char unknown_0_[8];
-	unsigned short unknown_8_;
+	unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c88cc_2 {
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021c88cc(int arg0, Struct_ov017_021c88cc_2* arg1,
 	if (!var2) return;
 	if (!func_ov017_021b8468(var1)) return;
 	if (!GetBattle_ov017_021b8470(var1)) return;
-	if (var2->unknown_8_ != arg1->fieldMonsterId_12_) return;
+	if (var2->fieldMonsterId_8_ != arg1->fieldMonsterId_12_) return;
 	GameObject* var3 = arg2->GetCombatantByIndex(arg1->combatantIndex_10_);
 	if (!var3) return;
 	int* var4 = *(int**)((unsigned char*)var3 + 0x13c);

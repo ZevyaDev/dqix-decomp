@@ -139,8 +139,8 @@ struct Struct_01ff91ac_35 {
 };
 struct Struct_ov008_02184a4c_11 {
     char unknown_0_[REGION_VALUE(0x144, 0x150)];
-    Struct_01ff91ac_35* unknown_150_;
-    int inline_ov008_02184a4c_7() { return unknown_150_->gender_49c_0_; }
+    Struct_01ff91ac_35* pPartyMemberData_150_;
+    int inline_ov008_02184a4c_7() { return pPartyMemberData_150_->gender_49c_0_; }
 };
 
 struct Struct_01ff91ac_36 {

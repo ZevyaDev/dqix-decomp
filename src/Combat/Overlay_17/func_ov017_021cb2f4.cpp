@@ -30,7 +30,7 @@ struct Struct_ov017_021cb2f4_3 {
 
 struct Struct_ov017_021cb2f4_4 {
     unsigned char unknown_0_[0x36];
-    unsigned short unknown_36_;
+    unsigned short transformMonsterId_36_;
     unsigned char unknown_38_[0x5c - 0x38];
     unsigned char unknown_5c_[0x14];
     unsigned char unknown_70_[0x7f - 0x70];
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov017_021cb2f4(int arg0, Struct_ov017_021cb2f4_3* arg1,
         var5->unknown_5c_[17] = (unsigned char)arg1->packedEffectCounts_c_.unknown_2_5_;
         var5->unknown_5c_[18] = (unsigned char)arg1->packedEffectCounts_c_.unknown_3_0_;
         var5->unknown_5c_[19] = (unsigned char)arg1->packedEffectCounts_c_.unknown_3_3_;
-        var5->unknown_36_ = arg1->transformMonsterId_10_;
+        var5->transformMonsterId_36_ = arg1->transformMonsterId_10_;
     } else {
         var5->unknown_7f_[0] = (unsigned char)arg1->packedEffectCounts_8_.unknown_0_0_;
         var5->unknown_7f_[1] = (unsigned char)arg1->packedEffectCounts_8_.unknown_0_3_;

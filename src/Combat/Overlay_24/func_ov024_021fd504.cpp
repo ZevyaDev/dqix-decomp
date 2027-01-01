@@ -6,8 +6,8 @@ extern "C" void AppendAllyStatusEffect_ov024_021fd104(void* tacticAI, int status
 struct Struct_ov024_021fd1bc;
 extern "C" void SetStatusTacticOption_ov024_021fe6b4(struct Struct_ov024_021fd1bc* tacticAI, int statusOption);
 
-struct Struct_ov024_021fd504 { unsigned int unknown_0_0_ : 7; unsigned int unknown_0_7_ : 7; };
-struct Struct_ov024_021fd504_2 { char unknown_0_[0x14]; struct Struct_ov024_021fd504 unknown_14_; char unknown_18_[0x1a]; short unknown_32_; };
+struct Struct_ov024_021fd504 { unsigned int unknown_0_0_ : 7; unsigned int minHitChance_0_7_ : 7; };
+struct Struct_ov024_021fd504_2 { char unknown_0_[0x14]; struct Struct_ov024_021fd504 hitChances_14_; char unknown_18_[0x1a]; short unknown_32_; };
 
 struct Struct_ov024_021fd504_3 {
 	char unknown_0_[0x64c];
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov024_021fd504(struct Struct_ov024_021fd504_3* arg0) {
 	if (var1 == 0) return;
 	if (arg0->unknown_661_) {
 		struct Struct_ov024_021fd504_2* var2 = arg0->pActionData_64c_;
-		float var3 = (float)var2->unknown_14_.unknown_0_7_;
+		float var3 = (float)var2->hitChances_14_.minHitChance_0_7_;
 		float var4 = var3 * ((float)var1 / 100.0f);
 		if (var4 > 100.0f) var4 = 100.0f;
 		if (var2->unknown_32_ >= 0) return;

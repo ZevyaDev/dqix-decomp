@@ -58,10 +58,10 @@ struct Struct_01ff91ac_29 {
 
 struct Struct_ov003_0215d150 {
     char unknown_0_[0x1840 + Enum_ov003_0215d150_0_5];
-    Struct_01ff91ac_29 unknown_1840_;
+    Struct_01ff91ac_29 questersRest_1840_;
 };
 
-static inline Struct_01ff91ac_29 *inline_ov003_0215d150(Struct_ov003_0215d150 *arg0) { return &arg0->unknown_1840_; }
+static inline Struct_01ff91ac_29 *inline_ov003_0215d150(Struct_ov003_0215d150 *arg0) { return &arg0->questersRest_1840_; }
 static inline int inline_ov003_0215d150_2(Struct_01ff91ac_29 *arg0) { return arg0->questersRestLevel_b3c_; }
 
 extern "C" Struct_ov003_0215d150_2 *GetMessageWindow_020421a0();

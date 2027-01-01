@@ -14,7 +14,7 @@ typedef struct Struct_020b1020 {
 } Struct_020b1020;
 
 typedef struct Struct_020b1020_2 {
-    int unknown_0_;
+    int width_0_;
     int height_4_;
 } Struct_020b1020_2;
 
@@ -31,8 +31,8 @@ ARM Struct_020b1020_2 func_020b1020(const Struct_020b1020* arg0, int arg1, int a
 
     while (arg3 != NULL) {
         const int var2 = func_020b0f00(arg0, arg1, arg3, &arg3);
-        if (var2 > var1.unknown_0_) {
-            var1.unknown_0_ = var2;
+        if (var2 > var1.width_0_) {
+            var1.width_0_ = var2;
         }
         var0++;
     }

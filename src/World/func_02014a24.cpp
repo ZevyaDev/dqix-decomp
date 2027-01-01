@@ -6,7 +6,7 @@
 // USA: func_02014a24
 extern "C" ARM int func_02014a24(Zone3D *arg0, void *arg1) {
     Struct_02014a24_2 *var0   = static_cast<Struct_02014a24_2 *>(arg1);
-    int var1                = var0->unknown_8_;
+    int var1                = var0->resourceRecordCount_8_;
     SafeAllocator *var2 = arg0->pAllocator_68_;
     var0->pResources_40_           = static_cast<Struct_02012ff0 *>(var2->Allocate(var1 * sizeof(Struct_02012ff0)));
     if (var0->pResources_40_ == NULL) return 0;

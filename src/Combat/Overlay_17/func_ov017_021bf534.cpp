@@ -8,7 +8,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void UpdateMiniMedalEffectLoad_ov017_0218d5ac(void* gameResources);
 
 typedef int (*Type_ov017_021bf534)(void*);
-struct Struct_ov017_021d6cc4 { Type_ov017_021bf534 unknown_0_[9]; };
+struct Struct_ov017_021d6cc4 { Type_ov017_021bf534 stepHandlers_0_[9]; };
 extern Struct_ov017_021d6cc4 gLootContainerStepHandlers_ov017_021d6cc4;
 
 struct Struct_ov017_021bf534 {
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov017_021bf534(struct Struct_ov017_021bf534* arg0) {
     }
 
     Struct_ov017_021d6cc4 var3 = gLootContainerStepHandlers_ov017_021d6cc4;
-    Type_ov017_021bf534 var4 = var3.unknown_0_[arg0->unknown_a_];
+    Type_ov017_021bf534 var4 = var3.stepHandlers_0_[arg0->unknown_a_];
     if (var4) {
         arg0->unknown_a_ = (unsigned char)var4(arg0);
     } else {

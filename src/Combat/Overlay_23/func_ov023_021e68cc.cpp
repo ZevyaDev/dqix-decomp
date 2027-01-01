@@ -5,7 +5,7 @@ struct TextWindowManager_0205d81c;
 
 struct Struct_ov023_021e68cc_3 {
     char unknown_0_[0xac];
-    short unknown_ac_;
+    short tileX_ac_;
     short tileY_ae_;
 };
 
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov023_021e68cc(Struct_ov023_021e68cc_2* arg0) {
     unsigned char var3 = Enum_ov023_021e68cc_19;
     for (int var4 = 0; var4 < 3; var4++) {
         Struct_ov023_021e68cc_3* var5 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_ac_, (unsigned char)(var4 + 7));
-        var1 = ((short)(var5->unknown_ac_ * 8) + 10) << 12;
+        var1 = ((short)(var5->tileX_ac_ * 8) + 10) << 12;
         short var6 = var5->tileY_ae_ * 8;
         for (int var7 = 0; var7 < 2; var7++) {
             int var8 = 0x10;

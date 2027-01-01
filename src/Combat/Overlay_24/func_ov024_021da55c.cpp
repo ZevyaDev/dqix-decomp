@@ -9,8 +9,8 @@ extern struct Struct_020e6d5c_10 gNullMemberFunctionPointer_020e6d5c;
 extern unsigned int gIsActionDamageMethodsInitialized_ov024_02200140;
 
 struct Struct_ov024_021ff1e0 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int handlerAddress_0_;
+    unsigned int thisAdjustment_4_;
 };
 extern struct Struct_ov024_021ff1e0 gActionDamageMethods_ov024_021ff1e0[0x43];
 
@@ -28,14 +28,14 @@ extern "C" ARM int func_ov024_021da55c(int* arg0, int arg1, int arg2, int arg3, 
     unsigned int var0 = gIsActionDamageMethodsInitialized_ov024_02200140;
     if (!(var0 & 1)) {
         struct Struct_020e6d5c_10 var1 = gNullMemberFunctionPointer_020e6d5c;
-        gActionDamageMethods_ov024_021ff1e0[0].unknown_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[0].unknown_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[46].unknown_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[46].unknown_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[51].unknown_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[51].unknown_4_ = var1.thisAdjustment_4_;
-        gActionDamageMethods_ov024_021ff1e0[53].unknown_0_ = var1.handlerAddress_0_;
-        gActionDamageMethods_ov024_021ff1e0[53].unknown_4_ = var1.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[0].handlerAddress_0_ = var1.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[0].thisAdjustment_4_ = var1.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[46].handlerAddress_0_ = var1.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[46].thisAdjustment_4_ = var1.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[51].handlerAddress_0_ = var1.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[51].thisAdjustment_4_ = var1.thisAdjustment_4_;
+        gActionDamageMethods_ov024_021ff1e0[53].handlerAddress_0_ = var1.handlerAddress_0_;
+        gActionDamageMethods_ov024_021ff1e0[53].thisAdjustment_4_ = var1.thisAdjustment_4_;
         gIsActionDamageMethodsInitialized_ov024_02200140 = var0 | 1;
     }
     *arg0 = arg1;
@@ -46,16 +46,16 @@ extern "C" ARM int func_ov024_021da55c(int* arg0, int arg1, int arg2, int arg3, 
     if (var2 >= 0x43) {
         return arg6;
     }
-    if (gActionDamageMethods_ov024_021ff1e0[var2].unknown_0_ == 0) {
+    if (gActionDamageMethods_ov024_021ff1e0[var2].handlerAddress_0_ == 0) {
         return arg6;
     }
     struct Struct_ov024_021ff1e0* var3 = &gActionDamageMethods_ov024_021ff1e0[var2];
-    void* var4 = (char*)arg0 + ((int)var3->unknown_4_ >> 1);
+    void* var4 = (char*)arg0 + ((int)var3->thisAdjustment_4_ >> 1);
     Type_ov024_021da55c var5;
-    if (var3->unknown_4_ & 1) {
-        var5 = *(Type_ov024_021da55c*)((char*)*(void**)var4 + var3->unknown_0_);
+    if (var3->thisAdjustment_4_ & 1) {
+        var5 = *(Type_ov024_021da55c*)((char*)*(void**)var4 + var3->handlerAddress_0_);
     } else {
-        var5 = (Type_ov024_021da55c)var3->unknown_0_;
+        var5 = (Type_ov024_021da55c)var3->handlerAddress_0_;
     }
     return var5(var4, arg2, arg3, arg4, arg5, arg6);
 }

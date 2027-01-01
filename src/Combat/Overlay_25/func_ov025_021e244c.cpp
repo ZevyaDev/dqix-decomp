@@ -5,7 +5,7 @@ struct Struct_ov000_0217179c_2 {
     struct Struct_ov000_0217179c_2* pNext_8_;
 };
 struct Struct_ov000_0217179c {
-    struct Struct_ov000_0217179c_2* unknown_0_;
+    struct Struct_ov000_0217179c_2* pHead_0_;
 };
 
 // USA: func_ov025_021e244c
@@ -15,14 +15,14 @@ extern "C" ARM void func_ov000_0217179c(struct Struct_ov000_0217179c* arg0, stru
 extern "C" ARM void func_ov025_021e244c(struct Struct_ov000_0217179c* arg0, struct Struct_ov000_0217179c_2* arg1)
 #endif
 {
-    struct Struct_ov000_0217179c_2* var0 = arg0->unknown_0_;
+    struct Struct_ov000_0217179c_2* var0 = arg0->pHead_0_;
     struct Struct_ov000_0217179c_2* var1 = NULL;
     while (var0 != NULL) {
         if (var0 == arg1) {
             if (var1 != NULL) {
                 var1->pNext_8_ = var0->pNext_8_;
             } else {
-                arg0->unknown_0_ = var0->pNext_8_;
+                arg0->pHead_0_ = var0->pNext_8_;
             }
             arg1->pNext_8_ = NULL;
             return;

@@ -20,7 +20,7 @@ struct Struct_020d39dc_3 {
 };
 
 struct Struct_020d3cf0 {
-    struct Struct_020d39dc_3 unknown_0_[5];
+    struct Struct_020d39dc_3 companionRecords_0_[5];
     int unknown_b4_;
 };
 
@@ -31,9 +31,9 @@ extern "C" ARM void func_020d3cf0(struct Struct_020d3cf0* arg0, struct Struct_02
     if (var0 >= 5) return;
 #if defined(jpn)
     arg0->unknown_b4_ = var0 + 1;
-    var1 = &arg0->unknown_0_[var0];
+    var1 = &arg0->companionRecords_0_[var0];
 #else
-    var1 = &arg0->unknown_0_[var0];
+    var1 = &arg0->companionRecords_0_[var0];
     arg0->unknown_b4_ = var0 + 1;
 #endif
     var1->unknown_0_ = arg1->unknown_0_;

@@ -27,7 +27,7 @@ struct Struct_ov017_021c5b44 {
 
 struct Struct_ov017_021c5b44_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char protagonistObjectIndex_1_;
     unsigned short monsterIndex_2_;
     unsigned short battleId_4_;
     unsigned char unknown_6_[2];
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned i
         ResetBattleRequest_ov017_02196c08((unsigned char*)&var6);
 
         var6.unknown_0_ = 0;
-        var6.unknown_1_ = arg0;
+        var6.protagonistObjectIndex_1_ = arg0;
         var6.battleId_4_ = arg1;
         var6.monsterIndex_2_ = var2;
         var6.scriptedBattleId_8_ = arg2;

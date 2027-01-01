@@ -29,7 +29,7 @@ struct Struct_02014a24 {
 struct Struct_02014a24_2 {
     int unknown_0_;
     unsigned char *pResourceRecords_4_;
-    int unknown_8_;
+    int resourceRecordCount_8_;
     int unknown_c_;
     char unknown_10_[0x30];
     Struct_02012ff0 *pResources_40_;

@@ -29,7 +29,7 @@ struct Struct_0206d8e8 {
     unsigned char unknown_0_[0x44];
     unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x5c - 0x46];
-    struct Struct_0206d8e8_2* unknown_5c_;
+    struct Struct_0206d8e8_2* pCollisionCircle_5c_;
     unsigned char unknown_60_[0x70 - 0x60];
     struct Struct_0206d8e8* pNextForNPC_70_;
 };
@@ -51,12 +51,12 @@ extern "C" ARM int func_0206d8e8(void* arg0) {
     if (var0 == 0) {
         return 0;
     }
-    var0->unknown_5c_ = (struct Struct_0206d8e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x10);
-    if (var0->unknown_5c_ != 0) {
-        var0->unknown_5c_->radius_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-        var0->unknown_5c_->offsetX_0_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
-        var0->unknown_5c_->offsetY_4_ = 0;
-        var0->unknown_5c_->offsetZ_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
+    var0->pCollisionCircle_5c_ = (struct Struct_0206d8e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x10);
+    if (var0->pCollisionCircle_5c_ != 0) {
+        var0->pCollisionCircle_5c_->radius_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
+        var0->pCollisionCircle_5c_->offsetX_0_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+        var0->pCollisionCircle_5c_->offsetY_4_ = 0;
+        var0->pCollisionCircle_5c_->offsetZ_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
     }
     return 1;
 }

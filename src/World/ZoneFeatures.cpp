@@ -564,7 +564,7 @@ extern "C" int func_0201dfcc(Script::Parameter* arg0, int arg1)
 extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
 {
     Struct_020134e0::Struct_0201dfcc var0;
-    arg0 = arg0->ToVec3fix(&var0.unknown_0_.unknown1_0_);
+    arg0 = arg0->ToVec3fix(&var0.center_0_.unknown1_0_);
     arg0 = arg0->ToVec3fix(&var0.size_c_.unknown1_0_);
     var0.rotationY_18_ = 4096.0f * (arg0++)->ToFloat();
 
@@ -612,8 +612,8 @@ extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
     fix32_t var11 = var0.minZ_20_;
     fix32_t var12 = var0.maxZ_28_;
 
-    fix32_t var13 = var0.unknown_0_.unknown1_0_.x;
-    fix32_t var14 = var0.unknown_0_.unknown1_0_.z;
+    fix32_t var13 = var0.center_0_.unknown1_0_.x;
+    fix32_t var14 = var0.center_0_.unknown1_0_.z;
 
     var9 = var13 + var9;
     var11 = var14 + var11;
@@ -773,7 +773,7 @@ void Struct_020134e0::func_0201e88c(const Struct_0201dfcc& arg0)
         return;
 
     Struct_0201dfcc& var0 = pFacingBoxes_84_[unknown_80_++];
-    var0.unknown_0_ = arg0.unknown_0_;
+    var0.center_0_ = arg0.center_0_;
     var0.size_c_ = arg0.size_c_;
     var0.rotationY_18_ = arg0.rotationY_18_;
     var0.minX_1c_ = arg0.minX_1c_;

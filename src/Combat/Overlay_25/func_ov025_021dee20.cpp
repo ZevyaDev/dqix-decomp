@@ -46,9 +46,9 @@ struct Struct_ov025_021dee20_3 {
 
 struct Struct_ov025_021dee20 {
     unsigned char unknown_0_[0xe];
-    unsigned short unknown_e_;
+    unsigned short combatantIndex_e_;
     unsigned char unknown_10_[0x20 - 0x10];
-    int unknown_20_;
+    int pNext_20_;
 };
 
 // USA: func_ov025_021dee20
@@ -91,8 +91,8 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
         return;
     }
     InitActionTarget_ov000_0215fef0((struct Struct_ov000_0215fef0*)var6);
-    ((struct Struct_ov025_021dee20*)var6)->unknown_20_ = 0;
-    ((struct Struct_ov025_021dee20*)var2->pFirstTarget_14_)->unknown_e_ = var0.combatantIndex_0_;
+    ((struct Struct_ov025_021dee20*)var6)->pNext_20_ = 0;
+    ((struct Struct_ov025_021dee20*)var2->pFirstTarget_14_)->combatantIndex_e_ = var0.combatantIndex_0_;
     var2->messageId_18_ = var0.messageId_4_;
     var2->flags_b_ |= 4;
 

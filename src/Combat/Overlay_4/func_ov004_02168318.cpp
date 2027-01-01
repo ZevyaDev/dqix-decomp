@@ -19,7 +19,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
-struct Struct_ov004_02170010_2 { short medalsNeeded_0_; short unknown_2_; };
+struct Struct_ov004_02170010_2 { short medalsNeeded_0_; short itemId_2_; };
 extern "C" int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_2* arg1);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 

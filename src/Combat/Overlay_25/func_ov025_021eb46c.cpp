@@ -42,8 +42,8 @@ struct Struct_ov025_021e9778 {
     unsigned char resourceLevel_30_;
     char unknown_31_[0x1c4 - 0x31];
     unsigned int flags_1c4_;
-    int unknown_1c8_;
-    int unknown_1cc_;
+    int step_1c8_;
+    int loadTaskId_1cc_;
     int unknown_1d0_;
     int unknown_1d4_;
     Struct_ov025_021eb46c_5* unknown_1d8_;
@@ -76,9 +76,9 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
         int var6;
         SafeAllocator* var7 = arg0->unknown_10_[arg0->resourceLevel_30_];
 
-        if (arg0->unknown_1c8_ == 0) {
+        if (arg0->step_1c8_ == 0) {
             Struct_ov025_021eb46c_2* var8 = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-            arg0->unknown_1cc_ = -1;
+            arg0->loadTaskId_1cc_ = -1;
             if (var8->actorCount_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0) != NULL) {
                 int var9 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0)->combatantIndex_20_;
                 Struct_ov025_021eb46c_4* var10 = (Struct_ov025_021eb46c_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var9);
@@ -92,21 +92,21 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                     int var12 = var10->pPartyMemberData_150_ != NULL ? var10->pPartyMemberData_150_->npcCompanionKind_56b_0_ : 0;
                     if (var12 == 1) {
                         sprintf(var1, gCompanionMagicAnimationPath_ov025_021ef8fc);
-                        arg0->unknown_1cc_ = var5->QueueLoadFile(var1, var7);
+                        arg0->loadTaskId_1cc_ = var5->QueueLoadFile(var1, var7);
                     } else {
                         FormatPartyMemberAnimationName_02072c9c(var9, var0);
                         sprintf(var1, gCharacterMagicAnimationFileNameFormat_ov025_021ef916, var0);
-                        arg0->unknown_1cc_ = var5->QueueLoadFileInGP2(gCharacterAnimationArchivePath_ov025_021ef91f, var1, var7);
+                        arg0->loadTaskId_1cc_ = var5->QueueLoadFileInGP2(gCharacterAnimationArchivePath_ov025_021ef91f, var1, var7);
                     }
                 }
             }
-            if (arg0->unknown_1cc_ < 0) {
+            if (arg0->loadTaskId_1cc_ < 0) {
                 arg0->flags_1c4_ &= ~2;
                 return 0;
             }
-            arg0->unknown_1c8_++;
-        } else if (var5->GetTaskStatus(arg0->unknown_1cc_) != 0) {
-            var5->GetLoadedFileByID(arg0->unknown_1cc_, &var3, &var4);
+            arg0->step_1c8_++;
+        } else if (var5->GetTaskStatus(arg0->loadTaskId_1cc_) != 0) {
+            var5->GetLoadedFileByID(arg0->loadTaskId_1cc_, &var3, &var4);
             if (var3 != NULL) {
                 void* var13 = GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
                 if (GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0) != NULL) {
@@ -133,8 +133,8 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                     }
                 }
             }
-            var5->RemoveTask(arg0->unknown_1cc_);
-            memset(&arg0->unknown_1c8_, 0, 0x10);
+            var5->RemoveTask(arg0->loadTaskId_1cc_);
+            memset(&arg0->step_1c8_, 0, 0x10);
             arg0->flags_1c4_ &= ~2;
             return 0;
         }

@@ -182,7 +182,7 @@ public:
 
     struct Struct_0201dfcc
     {
-        Struct_02014900 unknown_0_;
+        Struct_02014900 center_0_;
         Struct_02014900 size_c_;
         fix16_t rotationY_18_;
         char unknown_1a_[2];

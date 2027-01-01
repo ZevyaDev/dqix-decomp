@@ -19,7 +19,7 @@ struct Struct_0202cefc {
     unsigned short resultKind_8_;
     unsigned char unknown_a_[4];
     unsigned short foundHostCount_e_;
-    Struct_021016e0* unknown_10_[1];
+    Struct_021016e0* pFoundHosts_10_[1];
 };
 struct Struct_021015a0_2 {
     unsigned char unknown_0_[4];
@@ -64,7 +64,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         int var1 = 0;
         var0 = 0;
         for (; var0 < arg0->foundHostCount_e_; var0++) {
-            Struct_021016e0* var2 = arg0->unknown_10_[var0];
+            Struct_021016e0* var2 = arg0->pFoundHosts_10_[var0];
             if (gLocalWirelessLink_021015a0.unknown_1c_ != 0 && func_020c0290(var2)) {
                 if (gLocalWirelessLink_021015a0.pHostFoundCallback_44_) gLocalWirelessLink_021015a0.pHostFoundCallback_44_(var2);
             } else {

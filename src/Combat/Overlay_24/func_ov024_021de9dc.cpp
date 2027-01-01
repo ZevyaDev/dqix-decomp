@@ -18,7 +18,7 @@ extern "C" void SetActionResult_ov000_0215ccbc(void*,void*,GameObject*,short,sho
 struct Struct_ov024_021de9dc_4 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char isCriticalHit_1c_7_:1;};
 struct Struct_ov024_021de9dc_2 {char unknown_0_[0xc];Struct_ov024_021de9dc_4* pTarget_c_;void* pBattle_10_;};
 struct Struct_ov024_021de9dc {unsigned int firstMessageId_0_0_:10;unsigned int secondMessageId_1_2_:10;unsigned int thirdMessageId_2_4_:10;unsigned int unknown_3_6_:2;};
-struct Struct_ov024_021de9dc_3 {char unknown_0_[0x20];Struct_ov024_021de9dc unknown_20_;Struct_ov024_021de9dc resultMessageIds_24_;Struct_ov024_021de9dc unknown_28_;};
+struct Struct_ov024_021de9dc_3 {char unknown_0_[0x20];Struct_ov024_021de9dc messageIds_20_;Struct_ov024_021de9dc resultMessageIds_24_;Struct_ov024_021de9dc unknown_28_;};
 static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0){ SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 // USA: func_ov024_021de9dc
 extern "C" ARM void* func_ov024_021de9dc(Struct_ov024_021de9dc_2* arg0,int arg1,int arg2,Struct_ov024_021de9dc_3* arg3,int arg4,int arg5,unsigned char arg6){
@@ -45,7 +45,7 @@ extern "C" ARM void* func_ov024_021de9dc(Struct_ov024_021de9dc_2* arg0,int arg1,
                 arg4=0;
                 var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->unknown_28_.firstMessageId_0_0_,arg3->unknown_28_.secondMessageId_1_2_);
             }else{
-                var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->unknown_20_.thirdMessageId_2_4_,arg3->resultMessageIds_24_.firstMessageId_0_0_);
+                var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->messageIds_20_.thirdMessageId_2_4_,arg3->resultMessageIds_24_.firstMessageId_0_0_);
             }
         }
     }else{

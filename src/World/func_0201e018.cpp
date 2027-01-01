@@ -8,7 +8,7 @@
 extern "C" ARM int func_0201e018(Script::Parameter* arg0, int arg1)
 {
     Struct_020134e0::Struct_0201dfcc var0;
-    arg0 = arg0->ToVec3fix(&var0.unknown_0_.unknown1_0_);
+    arg0 = arg0->ToVec3fix(&var0.center_0_.unknown1_0_);
     arg0 = arg0->ToVec3fix(&var0.size_c_.unknown1_0_);
     var0.rotationY_18_ = 4096.0f * (arg0++)->ToFloat();
 
@@ -51,10 +51,10 @@ extern "C" ARM int func_0201e018(Script::Parameter* arg0, int arg1)
             var0.maxZ_28_ = var5[var8].z;
     }
 
-    var0.minX_1c_ += var0.unknown_0_.unknown1_0_.x;
-    var0.minZ_20_ += var0.unknown_0_.unknown1_0_.z;
-    var0.maxX_24_ += var0.unknown_0_.unknown1_0_.x;
-    var0.maxZ_28_ += var0.unknown_0_.unknown1_0_.z;
+    var0.minX_1c_ += var0.center_0_.unknown1_0_.x;
+    var0.minZ_20_ += var0.center_0_.unknown1_0_.z;
+    var0.maxX_24_ += var0.center_0_.unknown1_0_.x;
+    var0.maxZ_28_ += var0.center_0_.unknown1_0_.z;
     gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e88c(var0);
     return 1;
 }

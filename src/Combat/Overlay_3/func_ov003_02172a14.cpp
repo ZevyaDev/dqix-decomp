@@ -68,7 +68,7 @@ struct Struct_ov003_02172a14 {
 #else
     unsigned char unknown_0_[0x1840];
 #endif
-    Struct_02000c9c_88 unknown_1840_;
+    Struct_02000c9c_88 questersRest_1840_;
 };
 
 #if defined(jpn)
@@ -78,7 +78,7 @@ struct Struct_ov003_02172a14_5 {
 };
 #endif
 
-static inline Struct_02000c9c_88 *inline_ov003_0216e714_2(Struct_ov003_02172a14 *arg0) { return &arg0->unknown_1840_; }
+static inline Struct_02000c9c_88 *inline_ov003_0216e714_2(Struct_ov003_02172a14 *arg0) { return &arg0->questersRest_1840_; }
 static inline int inline_ov003_02172a14(Struct_02000c9c_88 *arg0) { return arg0->guestTotal_b34_; }
 
 struct Struct_ov003_02172a14_2 {

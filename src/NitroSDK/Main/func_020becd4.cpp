@@ -8,12 +8,12 @@ struct Struct_020becd4_2 {
 };
 
 struct Struct_020becd4 {
-    Struct_020becd4_2* unknown_0_;
+    Struct_020becd4_2* pPlayer_0_;
 };
 
 static inline bool inline_020becd4(const Struct_020becd4* arg0)
 {
-    return arg0->unknown_0_ != NULL;
+    return arg0->pPlayer_0_ != NULL;
 }
 
 // USA: func_020becd4
@@ -24,7 +24,7 @@ extern "C" ARM unsigned int func_020becd4(void* arg0)
     unsigned long long var2;
     if (!inline_020becd4(var0))
         return 0;
-    var1 = var0->unknown_0_;
+    var1 = var0->pPlayer_0_;
     var2 = var1->sampleCount_cc_;
     var2 *= 1000;
     var2 /= (unsigned int)var1->sampleRate_c4_;

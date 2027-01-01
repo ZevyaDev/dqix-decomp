@@ -47,7 +47,7 @@ struct Struct_020d2d00_7 {
 
 struct Struct_020d2d00 {
     unsigned char unknown_0_[8];
-    Struct_020d2d00_2 unknown_8_[8];
+    Struct_020d2d00_2 subEntries_8_[8];
 };
 
 // USA: func_020d2d00
@@ -84,7 +84,7 @@ extern "C" ARM int func_020d2d00(const Struct_020d2d00_4* arg0, Struct_020d2d00_
                     if (var2->unknown_0_[arg2->subEntryIndex_4_] == 0)
                         break;
                     *(Struct_020d2d00_6*)arg1 =
-                        *(const Struct_020d2d00_6*)&var2->unknown_8_[arg2->subEntryIndex_4_];
+                        *(const Struct_020d2d00_6*)&var2->subEntries_8_[arg2->subEntryIndex_4_];
                     arg2->subEntryIndex_4_++;
                     return true;
                 }

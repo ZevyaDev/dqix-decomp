@@ -5,7 +5,7 @@
 #define data_020ef7a8 data_020ef698
 #endif
 
-struct Struct_0202d3e0 { unsigned short unknown_0_, unknown_2_, unknown_4_; };
+struct Struct_0202d3e0 { unsigned short unknown_0_, errorCode_2_, unknown_4_; };
 struct Struct_021015a0_4 {
     char unknown_0_[0x10];
     int linkState_10_;
@@ -23,9 +23,9 @@ extern "C" void StopLocalWirelessLink_0202dd98();
 
 // USA: func_0202d3e0
 extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
-    if (arg0->unknown_2_ != 0) {
-        if (arg0->unknown_2_ != 15 && arg0->unknown_2_ != 9 && arg0->unknown_2_ != 13) {
-            SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
+    if (arg0->errorCode_2_ != 0) {
+        if (arg0->errorCode_2_ != 15 && arg0->errorCode_2_ != 9 && arg0->errorCode_2_ != 13) {
+            SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
             gLocalWirelessLink_021015a0.linkState_10_ = 9;
         }
     } else {

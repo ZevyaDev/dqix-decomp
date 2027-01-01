@@ -24,7 +24,7 @@ typedef struct Struct_020b23a8_2 {
 } Struct_020b23a8_2;
 
 typedef struct Struct_020b1020_2 {
-    int unknown_0_;
+    int width_0_;
     int height_4_;
 } Struct_020b1020_2;
 
@@ -57,11 +57,11 @@ ARM void func_020b25c4(const Struct_020b23a8* arg0, int arg1, int arg2, int arg3
         var0 = inline_020b25c4_2(arg0, arg5);
 
         if (arg4 & Enum_020b25c4_16) {
-            const int var1 = -(var0.unknown_0_ + 1) / 2;
+            const int var1 = -(var0.width_0_ + 1) / 2;
             arg1 += var1 * arg6.unknown_0_;
             arg2 += var1 * arg6.y_1_;
         } else if (arg4 & Enum_020b25c4_32) {
-            const int var2 = -var0.unknown_0_;
+            const int var2 = -var0.width_0_;
             arg1 += var2 * arg6.unknown_0_;
             arg2 += var2 * arg6.y_1_;
         }
@@ -77,7 +77,7 @@ ARM void func_020b25c4(const Struct_020b23a8* arg0, int arg1, int arg2, int arg3
         }
     }
 
-    func_020b245c(arg0, arg1, arg2, var0.unknown_0_, arg3, arg4, arg5, arg6);
+    func_020b245c(arg0, arg1, arg2, var0.width_0_, arg3, arg4, arg5, arg6);
 }
 
 #ifdef __cplusplus

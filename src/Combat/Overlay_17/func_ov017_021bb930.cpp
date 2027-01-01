@@ -18,7 +18,7 @@ struct Struct_ov017_021bb930 {
 
 struct Struct_ov017_021bb930_2 {
     char unknown_0_[0x3c];
-    struct SpriteList_0205a254* unknown_3c_;
+    struct SpriteList_0205a254* pSpriteList_3c_;
 };
 
 struct Struct_ov017_021bb930_3 {
@@ -38,7 +38,7 @@ struct Struct_ov017_021bb930_3 {
 extern "C" ARM void func_ov017_021bb930(struct Struct_ov017_021bb930_3* arg0) {
     if (arg0->unknown_fe_ != 0 && arg0->pSpriteSet_168_ != NULL) {
         GameState* var0 = GameState::GetInstance();
-        struct SpriteList_0205a254* var1 = arg0->pSpriteSet_168_->unknown_3c_;
+        struct SpriteList_0205a254* var1 = arg0->pSpriteSet_168_->pSpriteList_3c_;
         if (var1 != NULL) {
             struct Struct_ov017_021bb930* var2;
             unsigned int var3;

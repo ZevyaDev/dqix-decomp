@@ -21,7 +21,7 @@ struct Struct_020e7f84 {
 extern struct Struct_020e7f84 gTextTagHandlers_020e7f84[];
 
 struct Struct_020e7e74 {
-    char* unknown_0_[6];
+    char* pTagNames_0_[6];
 };
 extern struct Struct_020e7e74 gSkippedFacilityTags_020e7e74;
 extern char gSoundEffectVolumeTag_020f091b[];
@@ -94,7 +94,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
 
                 {
                     struct Struct_020e7e74 var13 = gSkippedFacilityTags_020e7e74;
-                    char** var14 = var13.unknown_0_;
+                    char** var14 = var13.pTagNames_0_;
                     while (*var14 != 0) {
                         if (StringStartsWith_020d857c((signed char*)var1, (signed char*)*var14)) {
                             while (*var1 != '>') { var1++; }

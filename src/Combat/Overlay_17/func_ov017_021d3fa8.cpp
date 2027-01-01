@@ -10,7 +10,7 @@ struct Struct_ov017_021d3fa8 {
     unsigned char unknown_5_;
     unsigned char unknown_6_0_ : 4;
     unsigned char unknown_6_4_ : 4;
-    unsigned char unknown_7_;
+    unsigned char leaderObjectIndex_7_;
     int animationTime_8_;
 };
 struct Struct_ov017_021d3fa8_2 {
@@ -19,7 +19,7 @@ struct Struct_ov017_021d3fa8_2 {
     unsigned char unknown_c1_0_ : 2;
     unsigned char unknown_c1_2_ : 6;
 };
-struct Struct_ov017_021d6cfc { signed char unknown_0_[4]; };
+struct Struct_ov017_021d6cfc { signed char memberIndices_0_[4]; };
 extern const Struct_ov017_021d6cfc gInitialLeaderGroupMemberIndices_ov017_021d6cfc, gInitialLeaderGroupMemberIndices_ov017_021d6d08;
 extern const char gLadderInAnimationName_ov017_021d82b1[], gLadderOutAnimationName_ov017_021d82bb[], gLadderLoopAnimationName_ov017_021d82c6[];
 extern "C" void GetLeaderGroupOfMember_020dc548(signed char, Struct_ov017_021d6cfc*, signed char*);
@@ -33,7 +33,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 // USA: func_ov017_021d3fa8
 extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, GameState* arg2, void* arg3, void* arg4) {
     GameObject* var0 = arg2->GetUnknownGameObject();
-    GameObject* var1 = arg2->GetPartyMemberByIndex(arg1->unknown_7_);
+    GameObject* var1 = arg2->GetPartyMemberByIndex(arg1->leaderObjectIndex_7_);
     LadderAction_02037d10* var2 = GetLadderAction_020399a8(var1);
     unsigned short var3 = arg1->unknown_6_0_;
     int var4 = arg1->unknown_6_4_;
@@ -44,10 +44,10 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         ResetLadderAction_02038508(var2);
         Struct_ov017_021d6cfc var7 = gInitialLeaderGroupMemberIndices_ov017_021d6cfc;
         signed char var8 = 0;
-        GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var7, &var8);
+        GetLeaderGroupOfMember_020dc548((signed char)arg1->leaderObjectIndex_7_, &var7, &var8);
         for (int var9 = 0; var9 < var8; var9++) {
-            if (var7.unknown_0_[var9] == arg1->unknown_7_) continue;
-            GameObject* var10 = arg2->GetPartyMemberByIndex(var7.unknown_0_[var9]);
+            if (var7.memberIndices_0_[var9] == arg1->leaderObjectIndex_7_) continue;
+            GameObject* var10 = arg2->GetPartyMemberByIndex(var7.memberIndices_0_[var9]);
             if (var10 == 0) continue;
             unsigned int var11 = ((Struct_ov017_021d3fa8_2*)var10)->unknown_c1_0_;
             if (!(var11 & 2)) {
@@ -67,10 +67,10 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         if (var4 != 0) {
             Struct_ov017_021d6cfc var13 = gInitialLeaderGroupMemberIndices_ov017_021d6d08;
             signed char var14 = 0;
-            GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var13, &var14);
+            GetLeaderGroupOfMember_020dc548((signed char)arg1->leaderObjectIndex_7_, &var13, &var14);
             for (int var15 = 0; var15 < var14; var15++) {
-                if (var13.unknown_0_[var15] == arg1->unknown_7_) continue;
-                GameObject* var16 = arg2->GetPartyMemberByIndex(var13.unknown_0_[var15]);
+                if (var13.memberIndices_0_[var15] == arg1->leaderObjectIndex_7_) continue;
+                GameObject* var16 = arg2->GetPartyMemberByIndex(var13.memberIndices_0_[var15]);
                 if (var16 == 0) continue;
                 unsigned int var17 = ((Struct_ov017_021d3fa8_2*)var16)->unknown_c1_0_;
                 if (!(var17 & 2)) {

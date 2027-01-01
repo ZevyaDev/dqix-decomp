@@ -10,7 +10,7 @@ extern "C" void func_020d11a8(void);
 
 struct Struct_02112140_2 {
     int unknown_0_;
-    int (*unknown_4_)(void);
+    int (*pCallback_4_)(void);
 };
 extern Struct_02112140_2 gIsCardPulledOut_02112140;
 
@@ -21,7 +21,7 @@ extern "C" ARM void func_020d1144(unsigned int arg0, unsigned int arg1, unsigned
         gIsCardPulledOut_02112140.unknown_0_ = 1;
         {
             int var0 = 1;
-            if (gIsCardPulledOut_02112140.unknown_4_ != 0) var0 = gIsCardPulledOut_02112140.unknown_4_();
+            if (gIsCardPulledOut_02112140.pCallback_4_ != 0) var0 = gIsCardPulledOut_02112140.pCallback_4_();
             if (var0 == 0) return;
             func_020d11a8();
         }

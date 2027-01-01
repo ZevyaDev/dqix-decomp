@@ -23,7 +23,7 @@ struct Struct_ov024_021dc0b8_4 {
 	unsigned int id_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	char unknown_8_[0x20 - 0x8];
-	struct Struct_ov024_021dc0b8_3 unknown_20_;
+	struct Struct_ov024_021dc0b8_3 messageIds_20_;
 	struct Struct_ov024_021dc0b8_3 resultMessageIds_24_;
 	char unknown_28_[0x32 - 0x28];
 	short inactiveCause_32_;
@@ -47,7 +47,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 	if (arg6 != 0) {
 		var2 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
 		if (var2 != 0) {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
+			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 			void* var5 = GetParty_02010828(GameState::GetInstance());
 			if (var3 && IsInParty_02086ef0((Party_02048150*)var5, arg1) && arg3->id_4_0_ == 0xa9) {
 				IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, 5);

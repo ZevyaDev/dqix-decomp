@@ -35,7 +35,7 @@ extern int data_ov024_021fea34;
 #endif
 
 struct Struct_ov011_0218563c {
-    void* unknown_0_;
+    void* pVtable_0_;
 #if defined(jpn)
     char unknown_4_[0x2c - 4];
 #else
@@ -64,9 +64,9 @@ extern "C" ARM int func_ov011_0218563c(struct Struct_ov011_0218563c_2* arg0) {
 
     struct Struct_ov011_0218563c var7;
 #if defined(jpn)
-    var7.unknown_0_ = &gStringListMenuObjectVtable_ov023_021fea34;
+    var7.pVtable_0_ = &gStringListMenuObjectVtable_ov023_021fea34;
 #else
-    var7.unknown_0_ = &data_ov024_021fea34;
+    var7.pVtable_0_ = &data_ov024_021fea34;
 #endif
     memcpy(var6, &var7, sizeof(Struct_ov011_0218563c));
 

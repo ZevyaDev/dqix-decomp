@@ -13,7 +13,7 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 struct Struct_ov024_021df284 {
     char unknown_0_[0x24];
     unsigned int : 10;
-    unsigned int unknown_25_2_ : 10;
+    unsigned int secondMessageId_25_2_ : 10;
     unsigned int thirdMessageId_26_4_ : 10;
     unsigned int : 2;
     char unknown_28_[0x8];
@@ -56,7 +56,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
         }
     }
     if (!var1 && var3 == 0) {
-        var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_25_2_, arg3->thirdMessageId_26_4_);
+        var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->secondMessageId_25_2_, arg3->thirdMessageId_26_4_);
     }
     if (var3 != 0 && !var1) {
         var4 = 0;

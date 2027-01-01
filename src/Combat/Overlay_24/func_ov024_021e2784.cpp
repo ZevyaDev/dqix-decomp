@@ -22,7 +22,7 @@ extern "C" void SetActionResult_ov000_0215ccbc(
     int battle, struct ActionResult_ov000_021584e8* result, GameObject* combatant, short amount, short currHP, short currMP,
     struct Struct_ov024_021e2784_4 flags, unsigned char isCriticalHit);
 
-struct Struct_ov024_021e2784 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
+struct Struct_ov024_021e2784 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char isCriticalHit_1c_7_ : 1; };
 struct Struct_ov024_021e2784_2 {
     char unknown_0_[0xc];
     struct Struct_ov024_021e2784* pTarget_c_;
@@ -66,7 +66,7 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e2784(struct St
     }
     unsigned short var6 = var0->currentStats_->primaryStats.currMP;
     unsigned char var7;
-    if (arg0->pTarget_c_->unknown_1c_7_) var7 = 1; else var7 = 0;
+    if (arg0->pTarget_c_->isCriticalHit_1c_7_) var7 = 1; else var7 = 0;
     SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var1, var0, -var4,
         var3, var6, var2, var7);
     return var1;

@@ -24,14 +24,14 @@ struct Struct_ov015_0219015c {
 };
 
 struct Struct_ov015_0219015c_2 {
-    void* unknown_0_;
+    void* pScene_0_;
     char unknown_4_[0x34];
     short motionEntryIndex_38_;
 };
 
 // USA: func_ov015_0219015c
 extern "C" ARM void func_ov015_0219015c(struct Struct_ov015_0219015c_2* arg0, int arg1) {
-    struct Struct_02029634* var0 = (struct Struct_02029634*)((char*)arg0->unknown_0_ + 0x2c4);
+    struct Struct_02029634* var0 = (struct Struct_02029634*)((char*)arg0->pScene_0_ + 0x2c4);
     struct Struct_02029634_2* var1 = GetTextMenuEntry_0202a9ac(var0, arg0->motionEntryIndex_38_);
     if (var1 == 0) {
         return;

@@ -11,14 +11,14 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetLeftBattle_02088f68(struct Struct_02088f68* stats);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
-struct Struct_ov024_021e0d00 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
+struct Struct_ov024_021e0d00 { char unknown_0_[0xc]; void* unknown_c_; void* pBattle_10_; };
 
 struct Struct_ov024_021e0d00_2 {
 	char unknown_0_[4];
 	unsigned int actionId_4_0_ : 12;
 	unsigned int : 20;
 	char unknown_8_[0x24 - 0x8];
-	unsigned int unknown_24_0_ : 10;
+	unsigned int firstMessageId_24_0_ : 10;
 	unsigned int : 22;
 };
 
@@ -41,14 +41,14 @@ struct Struct_ov024_021e0d00_4 {
 
 // USA: func_ov024_021e0d00
 extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int arg1, int arg2, struct Struct_ov024_021e0d00_2* arg3) {
-	struct Struct_ov024_021e0d00_3* var0 = (struct Struct_ov024_021e0d00_3*)GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_, arg2);
+	struct Struct_ov024_021e0d00_3* var0 = (struct Struct_ov024_021e0d00_3*)GetEnemyByID_ov000_021536f8((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	if (arg1 == arg2) {
 		int var1 = -1;
 		if (arg3->actionId_4_0_ == 0x153) var1 = 0xb3;
 		if (arg3->actionId_4_0_ == 0x31a) var1 = 0x4b;
 		MergeEnemyGroup_ov000_02161e30(GetBattleScene_ov000_02160130(), arg2, var1, 1);
-		struct Struct_ov024_021e0d00_4* var2 = (struct Struct_ov024_021e0d00_4*)GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+		struct Struct_ov024_021e0d00_4* var2 = (struct Struct_ov024_021e0d00_4*)GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 		if (!var2) return 0;
 		ClearActionResult_ov000_0215fd7c(var2);
 		var2->pNext_20_ = 0;
@@ -56,13 +56,13 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 		var2->currMP_10_ = var0->maxMP_18a_;
 		var2->maxHP_12_ = var0->maxHP_188_;
 		var2->maxMP_14_ = var0->maxMP_18a_;
-		AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, (unsigned short)arg3->unknown_24_0_);
+		AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, (unsigned short)arg3->firstMessageId_24_0_);
 		return var2;
 	}
 	var0->gameObject_0_.currentStats_->primaryStats.currHP = 0;
 	SetLeftBattle_02088f68((struct Struct_02088f68*)var0->gameObject_0_.currentStats_);
-	void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+	void* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var3) return 0;
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, 0, 0, 0);
 	return var3;
 }

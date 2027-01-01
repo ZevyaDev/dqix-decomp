@@ -15,7 +15,7 @@ extern "C" void SetMemberPanelActionAndTarget_ov000_02162b90(void* battleScene, 
 
 struct Struct_ov017_021c6b04 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c6b04_2 {
@@ -42,6 +42,6 @@ extern "C" ARM void func_ov017_021c6b04(int arg0, Struct_ov017_021c6b04_2* arg1,
     if (!var2) return;
     void* var3 = GetBattle_ov017_021b8470(var0);
     if (!var3) return;
-    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
     SetMemberPanelActionAndTarget_ov000_02162b90(var2, *(short*)&arg1->fieldMonsterId_4_, arg1->actionId_6_, arg1->enemyTargetGroupIndex_8_, arg1->enemyTargetCombatantIndex_9_, arg1->memberIndex_a_, arg1->targetMemberIndex_b_);
 }

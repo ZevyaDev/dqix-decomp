@@ -10,7 +10,7 @@ struct Struct_ov023_021f6158_3 {
 };
 struct Struct_ov023_021f6158 { struct Struct_ov023_021f6158_3 unknown_0_; };
 
-struct Struct_ov023_021f6158_2 { char unknown_0_[0x33]; unsigned char unknown_33_; };
+struct Struct_ov023_021f6158_2 { char unknown_0_[0x33]; unsigned char downloadHour_33_; };
 
 #if defined(jpn)
 struct Struct_ov023_021fd8a8 { unsigned int unknown_0_[0xd]; };
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov023_021f6158(struct Struct_ov023_021f6158* arg0) {
  enum {Enum_ov023_021f6158_2888=0xb48};
 #endif
     struct Struct_ov023_021f6158_2* var0 = (struct Struct_ov023_021f6158_2*)*(void**)((unsigned char*)GetGameResources() + 0x3000 + Enum_ov023_021f6158_2888);
-    unsigned char var1 = var0->unknown_33_;
+    unsigned char var1 = var0->downloadHour_33_;
     unsigned int var2 = arg0->unknown_0_.hour_2_5_;
     int var3 = 0;
     if (var1 <= var2) {
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov023_021f6158(struct Struct_ov023_021f6158* arg0) {
         if ((int)var4 < 0) var4 += 0x18;
         if (var2 < var4) {
             arg0->unknown_0_.minute_3_2_ = 0;
-            arg0->unknown_0_.hour_2_5_ = var0->unknown_33_;
+            arg0->unknown_0_.hour_2_5_ = var0->downloadHour_33_;
         } else {
             arg0->unknown_0_.hour_2_5_ = arg0->unknown_0_.hour_2_5_ + 2;
             if (arg0->unknown_0_.hour_2_5_ >= 0x18) {

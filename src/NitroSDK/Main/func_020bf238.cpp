@@ -16,14 +16,14 @@ struct Struct_020bf1a0 {
     signed int unknown_110_0_ : 1;
     signed int unknown_110_1_ : 31;
     char unknown_114_[0x54];
-    void (*unknown_168_)(void*);
+    void (*closeFunction_168_)(void*);
 };
 
 // USA: func_020bf238
 extern "C" ARM void func_020bf238(struct Struct_020bf1a0 *arg0) {
     if (!arg0->unknown_110_0_) return;
     func_020bf2d4(arg0);
-    arg0->unknown_168_(arg0);
+    arg0->closeFunction_168_(arg0);
     func_020bf358((SignedAllocatorList*)&data_02110a40, (SignedAllocatorHeader*)arg0);
     if (gStreamPlayerState_021103b0.unknown_4_ != 0) {
         func_020bf358((SignedAllocatorList*)(gStreamPlayerState_021103b0.unknown_4_ + 0x4e0), (SignedAllocatorHeader*)arg0);

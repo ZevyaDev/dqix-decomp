@@ -25,7 +25,7 @@ struct Struct_ov023_021e3fc0_3 {
 };
 struct Struct_ov023_021e3fc0_4 {
     unsigned char unknown_0_[0x130];
-    Struct_02000c9c_69* unknown_130_;
+    Struct_02000c9c_69* pStatus_130_;
 #if defined(jpn)
     unsigned char unknown_134_[0x10];
 #else
@@ -33,7 +33,7 @@ struct Struct_ov023_021e3fc0_4 {
 #endif
 
     Struct_ov023_021e3fc0_3* pPartyMemberData_150_;
-    int inline_ov023_021e3fc0_2() const { return unknown_130_->currHP_4_; }
+    int inline_ov023_021e3fc0_2() const { return pStatus_130_->currHP_4_; }
     Struct_ov023_021e3fc0_3* inline_ov023_021e3fc0() const { return pPartyMemberData_150_; }
 };
 struct Struct_ov023_021e3fc0 {

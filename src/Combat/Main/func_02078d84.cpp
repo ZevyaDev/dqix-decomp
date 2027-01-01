@@ -20,7 +20,7 @@ struct Struct_02078d84 {
     char unknown_139_[0x13];
     unsigned int unknown_14c_;
     char unknown_150_[0x14];
-    unsigned short unknown_164_;
+    unsigned short targetNodeId_164_;
 };
 
 // USA: func_02078d84
@@ -47,12 +47,12 @@ extern "C" ARM void func_02078d84(struct Struct_02078d84* arg0) {
         if (SetFieldMonsterState_02076ccc(arg0, 2) != 0) {
             return;
         }
-        arg0->unknown_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
+        arg0->targetNodeId_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
 #endif
         SetFieldMonsterState_02076ccc(arg0, 2);
         return;
     case 2:
-        arg0->unknown_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
+        arg0->targetNodeId_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
         SetFieldMonsterState_02076ccc(arg0, 3);
         return;
     }

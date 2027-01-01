@@ -44,7 +44,7 @@ static inline Struct_ov024_021fc754_6* inline_ov024_021fc754(GameObject* arg0) {
 struct Struct_ov024_021fc754 { unsigned char unknown_0_; signed char unknown_1_; };
 struct Struct_ov024_021fc754_2 { signed char unknown_0_; signed char unknown_1_; };
 union Struct_ov024_021ff026 { Struct_ov024_021fc754 unknown_0_[22]; signed char unknown1_0_[44]; };
-union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 unknown_0_[10]; signed char unknown1_0_[20]; };
+union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 statBuffWeights_0_[10]; signed char statBuffWeightBytes_0_[20]; };
 extern const Struct_ov024_021ff026 gInitialStatusEffectWeights_ov024_021ff026;
 extern const Struct_ov024_021fefd6 gInitialStatBuffWeights_ov024_021fefd6;
 struct Struct_ov024_021fc754_3 { float amount_0_; unsigned char unknown_4_, isEnemyTarget_5_, unknown_6_, chance_7_, kind_8_; };
@@ -97,19 +97,19 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
             if (var6) var3 += var7;
         }
         Struct_ov024_021fefd6 var8 = gInitialStatBuffWeights_ov024_021fefd6;
-        var8.unknown_0_[0].unknown_0_ = inline_ov024_021fc754(var2)->attackBuff_58_0_;
-        var8.unknown_0_[1].unknown_0_ = inline_ov024_021fc754(var2)->defenseBuff_58_3_;
-        var8.unknown_0_[2].unknown_0_ = inline_ov024_021fc754(var2)->agilityBuff_58_6_;
-        var8.unknown_0_[3].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_1_;
-        var8.unknown_0_[4].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_4_;
-        var8.unknown_0_[5].unknown_0_ = inline_ov024_021fc754(var2)->magicalMendingBuff_59_7_;
-        var8.unknown_0_[6].unknown_0_ = inline_ov024_021fc754(var2)->spellResistanceBuff_5a_2_;
-        var8.unknown_0_[7].unknown_0_ = inline_ov024_021fc754(var2)->breathResistanceBuff_5a_5_;
-        var8.unknown_0_[8].unknown_0_ = inline_ov024_021fc754(var2)->blockChanceBuff_5b_0_;
-        var8.unknown_0_[9].unknown_0_ = inline_ov024_021fc754(var2)->evasionBuff_5b_3_;
+        var8.statBuffWeights_0_[0].unknown_0_ = inline_ov024_021fc754(var2)->attackBuff_58_0_;
+        var8.statBuffWeights_0_[1].unknown_0_ = inline_ov024_021fc754(var2)->defenseBuff_58_3_;
+        var8.statBuffWeights_0_[2].unknown_0_ = inline_ov024_021fc754(var2)->agilityBuff_58_6_;
+        var8.statBuffWeights_0_[3].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_1_;
+        var8.statBuffWeights_0_[4].unknown_0_ = inline_ov024_021fc754(var2)->unknown_59_4_;
+        var8.statBuffWeights_0_[5].unknown_0_ = inline_ov024_021fc754(var2)->magicalMendingBuff_59_7_;
+        var8.statBuffWeights_0_[6].unknown_0_ = inline_ov024_021fc754(var2)->spellResistanceBuff_5a_2_;
+        var8.statBuffWeights_0_[7].unknown_0_ = inline_ov024_021fc754(var2)->breathResistanceBuff_5a_5_;
+        var8.statBuffWeights_0_[8].unknown_0_ = inline_ov024_021fc754(var2)->blockChanceBuff_5b_0_;
+        var8.statBuffWeights_0_[9].unknown_0_ = inline_ov024_021fc754(var2)->evasionBuff_5b_3_;
         for (int var9 = 0; var9 < 10; var9++) {
-            int var10 = var8.unknown1_0_[var9 * 2];
-            int var11 = var8.unknown1_0_[var9 * 2 + 1];
+            int var10 = var8.statBuffWeightBytes_0_[var9 * 2];
+            int var11 = var8.statBuffWeightBytes_0_[var9 * 2 + 1];
             if (var10 > 0) var3 += var11 * var10;
             else if (var10 < 0) var3 += var11 * var10 * 3;
         }

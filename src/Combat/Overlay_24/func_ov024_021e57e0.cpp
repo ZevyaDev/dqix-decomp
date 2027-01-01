@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov024_021e57e0 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int id_0_0_ : 12;
     unsigned int unknown_1_4_ : 20;
 };
 
@@ -15,7 +15,7 @@ struct Struct_ov024_021e57e0_2 {
 struct Struct_ov024_021e57e0_3 {
     char unknown_0_[0x14];
     unsigned char unknown_14_[3];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
 };
 
 struct BattleAction_ov000_0215440c;
@@ -45,9 +45,9 @@ static inline short inline_ov024_021e57e0(GameObject* arg0) { SDK_NULL_ASSERT(ar
 extern "C" ARM void func_ov024_021e57e0(struct Struct_ov024_021e57e0_4* arg0, int arg1, struct Struct_ov024_021e57e0_2* arg2) {
     GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
     if (!var0) return;
-    if (arg2->idWord_4_.unknown_0_0_ == 0xaf) {
+    if (arg2->idWord_4_.id_0_0_ == 0xaf) {
         struct Struct_ov024_021e57e0_3* var1 = GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, 0);
-        for (int var2 = 1; var2 < var1->unknown_17_; var2++) {
+        for (int var2 = 1; var2 < var1->indexCount_17_; var2++) {
             if (var1->unknown_14_[var2] == 3) return;
         }
     }
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov024_021e57e0(struct Struct_ov024_021e57e0_4* arg0, in
     if (var7 > 0) var3 = 0x1b4; else var3 = 0x165;
     var5 = 0;
     if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var8, 2)) {
-        if (arg2->idWord_4_.unknown_0_0_ == 0xaf) var5 = 0x1b3; else var5 = 0x117;
+        if (arg2->idWord_4_.id_0_0_ == 0xaf) var5 = 0x1b3; else var5 = 0x117;
     }
     if (var3) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var3);
     if (var5) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var5);

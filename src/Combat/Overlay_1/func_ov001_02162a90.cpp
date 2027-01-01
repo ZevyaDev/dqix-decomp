@@ -88,7 +88,7 @@ union Struct_ov001_02162a90 {
         unsigned short unknown_1_0_ : 5;
         unsigned short unknown_1_5_ : 1;
         unsigned short unknown_1_6_ : 2;
-    } unknown1_0_;
+    } controlBits_0_;
 };
 struct Struct_ov001_021658b8_13 {
     char unknown_0_[0x494];
@@ -127,11 +127,11 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
         var2 = data_ov001_021658b8.savedMainBGControls_498_[2];
         var3 = data_ov001_021658b8.savedMainBGControls_498_[3];
         {
-            Enum_02000c9c var9 = (Enum_02000c9c)var0.unknown1_0_.unknown_1_5_;
-            Enum_02000c9c_C var10 = (Enum_02000c9c_C)var0.unknown1_0_.unknown_0_2_;
-            Enum_02000c9c_D var11 = (Enum_02000c9c_D)var0.unknown1_0_.unknown_1_0_;
-            Enum_02000c9c_B var12 = (Enum_02000c9c_B)var0.unknown1_0_.unknown_0_7_;
-            Enum_02000c9c_E var13 = (Enum_02000c9c_E)var0.unknown1_0_.unknown_1_6_;
+            Enum_02000c9c var9 = (Enum_02000c9c)var0.controlBits_0_.unknown_1_5_;
+            Enum_02000c9c_C var10 = (Enum_02000c9c_C)var0.controlBits_0_.unknown_0_2_;
+            Enum_02000c9c_D var11 = (Enum_02000c9c_D)var0.controlBits_0_.unknown_1_0_;
+            Enum_02000c9c_B var12 = (Enum_02000c9c_B)var0.controlBits_0_.unknown_0_7_;
+            Enum_02000c9c_E var13 = (Enum_02000c9c_E)var0.controlBits_0_.unknown_1_6_;
             BG0CNT = (unsigned short)((BG0CNT & 0x43)
                 | (var13 << 14)
                 | (var12 << 7)
@@ -140,11 +140,11 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var9 << 13));
         }
         {
-            Enum_02000c9c var14 = (Enum_02000c9c)var1.unknown1_0_.unknown_1_5_;
-            Enum_02000c9c_C var15 = (Enum_02000c9c_C)var1.unknown1_0_.unknown_0_2_;
-            Enum_02000c9c_D var16 = (Enum_02000c9c_D)var1.unknown1_0_.unknown_1_0_;
-            Enum_02000c9c_B var17 = (Enum_02000c9c_B)var1.unknown1_0_.unknown_0_7_;
-            Enum_02000c9c_E var18 = (Enum_02000c9c_E)var1.unknown1_0_.unknown_1_6_;
+            Enum_02000c9c var14 = (Enum_02000c9c)var1.controlBits_0_.unknown_1_5_;
+            Enum_02000c9c_C var15 = (Enum_02000c9c_C)var1.controlBits_0_.unknown_0_2_;
+            Enum_02000c9c_D var16 = (Enum_02000c9c_D)var1.controlBits_0_.unknown_1_0_;
+            Enum_02000c9c_B var17 = (Enum_02000c9c_B)var1.controlBits_0_.unknown_0_7_;
+            Enum_02000c9c_E var18 = (Enum_02000c9c_E)var1.controlBits_0_.unknown_1_6_;
             BG1CNT = (unsigned short)((BG1CNT & 0x43)
                 | (var18 << 14)
                 | (var17 << 7)
@@ -153,17 +153,17 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var14 << 13));
         }
         {
-            Enum_02000c9c_C var19 = (Enum_02000c9c_C)var2.unknown1_0_.unknown_0_2_;
-            Enum_02000c9c_D var20 = (Enum_02000c9c_D)var2.unknown1_0_.unknown_1_0_;
-            Enum_02000c9c_B var21 = (Enum_02000c9c_B)var2.unknown1_0_.unknown_0_7_;
-            Enum_02000c9c_E var22 = (Enum_02000c9c_E)var2.unknown1_0_.unknown_1_6_;
+            Enum_02000c9c_C var19 = (Enum_02000c9c_C)var2.controlBits_0_.unknown_0_2_;
+            Enum_02000c9c_D var20 = (Enum_02000c9c_D)var2.controlBits_0_.unknown_1_0_;
+            Enum_02000c9c_B var21 = (Enum_02000c9c_B)var2.controlBits_0_.unknown_0_7_;
+            Enum_02000c9c_E var22 = (Enum_02000c9c_E)var2.controlBits_0_.unknown_1_6_;
             BG2CNT = (unsigned short)((BG2CNT & 0x43)
                 | (var22 << 14)
                 | (var21 << 7)
                 | (var20 << 8)
                 | (var19 << 2));
         }
-        SetBG3Control_ov001_02162678(var3.unknown1_0_.unknown_1_6_, var3.unknown1_0_.unknown_0_7_, var3.unknown1_0_.unknown_1_0_, var3.unknown1_0_.unknown_0_2_);
+        SetBG3Control_ov001_02162678(var3.controlBits_0_.unknown_1_6_, var3.controlBits_0_.unknown_0_7_, var3.controlBits_0_.unknown_1_0_, var3.controlBits_0_.unknown_0_2_);
         DISPCNT = (DISPCNT & ~0x1f00) | (data_ov001_021658b8.savedMainScreenLayers_4a0_ << 8);
     } else if (var8 == 1) {
         ReleaseSubBGVRAMBanks();
@@ -172,20 +172,20 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
         var5 = data_ov001_021658b8.savedSubBGControls_4a8_[1];
         var6 = data_ov001_021658b8.savedSubBGControls_4a8_[2];
         var7 = data_ov001_021658b8.savedSubBGControls_4a8_[3];
-        SetBG0SubControl_ov001_0215e758(var4.unknown1_0_.unknown_1_6_, var4.unknown1_0_.unknown_0_7_, var4.unknown1_0_.unknown_1_0_, var4.unknown1_0_.unknown_0_2_, var4.unknown1_0_.unknown_1_5_);
-        SetBG1SubControl_ov001_0215e78c(var5.unknown1_0_.unknown_1_6_, var5.unknown1_0_.unknown_0_7_, var5.unknown1_0_.unknown_1_0_, var5.unknown1_0_.unknown_0_2_, var5.unknown1_0_.unknown_1_5_);
+        SetBG0SubControl_ov001_0215e758(var4.controlBits_0_.unknown_1_6_, var4.controlBits_0_.unknown_0_7_, var4.controlBits_0_.unknown_1_0_, var4.controlBits_0_.unknown_0_2_, var4.controlBits_0_.unknown_1_5_);
+        SetBG1SubControl_ov001_0215e78c(var5.controlBits_0_.unknown_1_6_, var5.controlBits_0_.unknown_0_7_, var5.controlBits_0_.unknown_1_0_, var5.controlBits_0_.unknown_0_2_, var5.controlBits_0_.unknown_1_5_);
         {
-            Enum_02000c9c_C var23 = (Enum_02000c9c_C)var6.unknown1_0_.unknown_0_2_;
-            Enum_02000c9c_D var24 = (Enum_02000c9c_D)var6.unknown1_0_.unknown_1_0_;
-            Enum_02000c9c_B var25 = (Enum_02000c9c_B)var6.unknown1_0_.unknown_0_7_;
-            Enum_02000c9c_E var26 = (Enum_02000c9c_E)var6.unknown1_0_.unknown_1_6_;
+            Enum_02000c9c_C var23 = (Enum_02000c9c_C)var6.controlBits_0_.unknown_0_2_;
+            Enum_02000c9c_D var24 = (Enum_02000c9c_D)var6.controlBits_0_.unknown_1_0_;
+            Enum_02000c9c_B var25 = (Enum_02000c9c_B)var6.controlBits_0_.unknown_0_7_;
+            Enum_02000c9c_E var26 = (Enum_02000c9c_E)var6.controlBits_0_.unknown_1_6_;
             BG2CNTSUB = (unsigned short)((BG2CNTSUB & 0x43)
                 | (var26 << 14)
                 | (var25 << 7)
                 | (var24 << 8)
                 | (var23 << 2));
         }
-        SetBG3SubControl_ov001_021628d4(var7.unknown1_0_.unknown_1_6_, var7.unknown1_0_.unknown_0_7_, var7.unknown1_0_.unknown_1_0_, var7.unknown1_0_.unknown_0_2_);
+        SetBG3SubControl_ov001_021628d4(var7.controlBits_0_.unknown_1_6_, var7.controlBits_0_.unknown_0_7_, var7.controlBits_0_.unknown_1_0_, var7.controlBits_0_.unknown_0_2_);
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (data_ov001_021658b8.savedSubScreenLayers_4b0_ << 8);
     }
     return 1;
