@@ -5,8 +5,6 @@
 #include "Graphics/Vector.h"
 #include "Input/Input.h"
 
-#if defined(jpn)
-#endif
 
 struct Struct_ov015_0218e670
 {
