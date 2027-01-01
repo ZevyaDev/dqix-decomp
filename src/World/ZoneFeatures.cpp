@@ -301,26 +301,26 @@ extern "C" int RunSetZoneClearColorCommand_0201d4ec(Script::Parameter* params, i
 
 extern "C" int func_0201d530(Script::Parameter* arg0, int arg1)
 {
-    Struct_020134e0::Struct_02018300 var0;
-    var0.func_0201d424();
-    var0.type_4_ = (arg0++)->ToInt();
-    Vector3fix var1;
-    arg0 = arg0->ToVec3fix(&var1);
-    var0.center_8_.unknown1_0_ = var1;
-    arg0 = arg0->ToVec3fix(&var1);
-    var0.size_14_.unknown1_0_ = var1;
+    Struct_020134e0::Struct_02018300 var1;
+    var1.func_0201d424();
+    var1.type_4_ = (arg0++)->ToInt();
+    Vector3fix var2;
+    arg0 = arg0->ToVec3fix(&var2);
+    var1.center_8_.unknown1_0_ = var2;
+    arg0 = arg0->ToVec3fix(&var2);
+    var1.size_14_.unknown1_0_ = var2;
 
-    var0.angle_22_ = _Z22fix32ReduceAngle0To2Pii(4096.0f * (arg0++)->ToFloat());
-    var0.facing_20_ = 4096.0f * (arg0++)->ToFloat();
+    var1.angle_22_ = _Z22fix32ReduceAngle0To2Pii(4096.0f * (arg0++)->ToFloat());
+    var1.facing_20_ = 4096.0f * (arg0++)->ToFloat();
 
-    fix32_t var2 = var0.size_14_.unknown1_0_.x / 2;
-    fix32_t var3 = var0.size_14_.unknown1_0_.z / 2;
-    fix32_t var4 = FIX32_MULTIPLY(var2, var2);
-    fix32_t var5 = FIX32_MULTIPLY(var3, var3);
-    var0.maxDistanceSq_24_ = var5;
-    var0.maxDistanceSq_24_ = var4 + var5;
+    fix32_t var4 = var1.size_14_.unknown1_0_.x / 2;
+    fix32_t var5 = var1.size_14_.unknown1_0_.z / 2;
+    fix32_t var7 = FIX32_MULTIPLY(var4, var4);
+    fix32_t var6 = FIX32_MULTIPLY(var5, var5);
+    var1.maxDistanceSq_24_ = var6;
+    var1.maxDistanceSq_24_ = var7 + var6;
 
-    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(var0);
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(var1);
     return 1;
 }
 
@@ -552,12 +552,12 @@ extern "C" int RunSetZoneFeatureTypeDataCommand_0201d638(Script::Parameter* para
 
 extern "C" int func_0201dfcc(Script::Parameter* arg0, int arg1)
 {
-    int var0 = arg0[0].ToInt();
-    Struct_020134e0::Struct_0201dfcc* var1 =
-        (Struct_020134e0::Struct_0201dfcc*)gZoneFeatureScriptContext_020fdc20.pAllocator_4_->Allocate(var0 * sizeof(Struct_020134e0::Struct_0201dfcc));
-    if (var1 == NULL)
+    int var1 = arg0[0].ToInt();
+    Struct_020134e0::Struct_0201dfcc* var2 =
+        (Struct_020134e0::Struct_0201dfcc*)gZoneFeatureScriptContext_020fdc20.pAllocator_4_->Allocate(var1 * sizeof(Struct_020134e0::Struct_0201dfcc));
+    if (var2 == NULL)
         return 0;
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e878(var1, var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e878(var2, var1);
     return 1;
 }
 
