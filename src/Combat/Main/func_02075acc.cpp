@@ -7,7 +7,7 @@ extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 extern "C" void func_020758a4(void* arg0);
 int GetCardReadManagerSharedStatus();
 extern "C" int AwaitCardReadManagerIdle_020d0834();
-extern "C" void func_020d05ec(const void* arg0, int arg1, unsigned int arg2, void (*arg3)(void*), int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" void StartSaveMemoryRequest_020d05ec(const void* source, int destination, unsigned int length, void (*completionCallback)(void*), int callbackArgument, int arg5, int request, int maxAttemptCount, int transferMode);
 
 struct Struct_02108dfc {
     unsigned char unknown_0_;
@@ -44,15 +44,15 @@ extern "C" ARM int WriteSaveMemory_02075acc(int offset, void* source, unsigned i
 
     isSaveMemoryKind1 = (GetSaveMemoryKind_020d06d4() & 0xff) == 1;
     if (isSaveMemoryKind1) {
-        func_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
+        StartSaveMemoryRequest_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
     } else {
         isSaveMemoryKind2 = (GetSaveMemoryKind_020d06d4() & 0xff) == 2;
         if (isSaveMemoryKind2) {
-            func_020d05ec(source, offset, length, func_020758a4, 0, 1, 7, 10, 2);
+            StartSaveMemoryRequest_020d05ec(source, offset, length, func_020758a4, 0, 1, 7, 10, 2);
         } else {
             isSaveMemoryKind3 = (GetSaveMemoryKind_020d06d4() & 0xff) == 3;
             if (isSaveMemoryKind3) {
-                func_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
+                StartSaveMemoryRequest_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
             }
         }
     }

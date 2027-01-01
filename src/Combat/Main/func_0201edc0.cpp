@@ -10,12 +10,12 @@ extern "C" void AllocateBMDJEntryRecords_0201f1f0(Struct_0201f1f0*, int, SafeAll
 struct Struct_020fdc40_4 {
     int unknown_0_;
     SafeAllocator* pAllocator_4_;
-    Struct_0201f1f0* unknown_8_;
+    Struct_0201f1f0* pBMDJData_8_;
 };
 extern Struct_020fdc40_4 gBMDJScriptContext_020fdc40;
 
-// USA: func_0201edc0
-extern "C" ARM int func_0201edc0(Struct_0201c1c8* arg0) {
-    AllocateBMDJEntryRecords_0201f1f0(gBMDJScriptContext_020fdc40.unknown_8_, ((Script::Parameter*)arg0)->ToInt(), gBMDJScriptContext_020fdc40.pAllocator_4_);
+// USA: RunAllocateBMDJEntryRecordsCommand_0201edc0
+extern "C" ARM int RunAllocateBMDJEntryRecordsCommand_0201edc0(Struct_0201c1c8* params) {
+    AllocateBMDJEntryRecords_0201f1f0(gBMDJScriptContext_020fdc40.pBMDJData_8_, ((Script::Parameter*)params)->ToInt(), gBMDJScriptContext_020fdc40.pAllocator_4_);
     return 1;
 }

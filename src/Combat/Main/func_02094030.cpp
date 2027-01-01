@@ -59,7 +59,7 @@ extern "C" ARM int QueueNotice_02094030(struct NoticeQueue_02094030* noticeQueue
     ResetNotice_02093980((char*)notice);
 
     if (member == 0 || noticeId == 3) {
-        char* storedName = gameResources->unknown_435c_[memberIndex];
+        char* storedName = gameResources->storedNames_435c_[memberIndex];
         if (storedName[0] == 0) return 1;
         sprintf(notice->name_0_.unknown_0_, storedName);
     } else if (member != 0) {

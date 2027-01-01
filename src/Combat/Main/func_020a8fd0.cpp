@@ -33,7 +33,7 @@ extern "C" int GetMonsterBattleDataOverrideEntriesSize_020a8f60(struct Struct_02
 extern "C" int ForEachMonsterBattleDataOverride_020a8f70(struct Struct_020a8f70* overrides, Type_020a8f70 callback);
 extern "C" void* BinarySearchMonsterBattleDataOverrides_020a9288(struct Struct_020a8fd0_2* overrides, int key, Type_020a8fd0 getKey);
 extern "C" struct Struct_020a8fd0_3* CopyMonsterBattleDataOverride_020a9304(struct Struct_020a8fd0_3* outBattleDataOverride, struct Struct_020a8fd0_3* battleDataOverride);
-extern "C" unsigned short func_020a8e80(struct Struct_020a8e80* arg0);
+extern "C" unsigned short GetMonsterBattleDataOverrideMonsterId_020a8e80(struct Struct_020a8e80* battleDataOverride);
 
 struct Struct_020a8fd0 {
     unsigned int entryCount_0_0_ : 12;
@@ -85,7 +85,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
     monsterIdCursor = monsterIds;
     idCount = monsterIdCount;
     for (countingIndex = 0; countingIndex < idCount; countingIndex++, monsterIdCursor++) {
-        if (BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80) != 0) {
+        if (BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)GetMonsterBattleDataOverrideMonsterId_020a8e80) != 0) {
             foundCount++;
         }
     }
@@ -95,7 +95,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
         monsterIdCursor = monsterIds;
         destination = overrides->pEntries_4_;
         for (copyingIndex = 0; copyingIndex < idCount; copyingIndex++, monsterIdCursor++) {
-            void* foundEntry = BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80);
+            void* foundEntry = BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)GetMonsterBattleDataOverrideMonsterId_020a8e80);
             if (foundEntry != 0) {
                 memcpy(destination, foundEntry, sizeof(struct Struct_020a8fd0_3));
                 destination++;

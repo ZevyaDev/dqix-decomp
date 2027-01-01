@@ -6,12 +6,12 @@ struct Struct_02068580 {
     unsigned char gender_49c_0_ : 1;
 };
 
-// USA: func_02068580
-extern "C" ARM int func_02068580(GameState* arg0) {
-    GameObject* var0 = arg0->GetProtagonist();
-    if (var0 != 0) {
-        struct Struct_02068580* var1 = *(struct Struct_02068580**)((char*)var0 + 0x150);
-        return var1->gender_49c_0_;
+// USA: GetProtagonistGender_02068580
+extern "C" ARM int GetProtagonistGender_02068580(GameState* gameState) {
+    GameObject* protagonist = gameState->GetProtagonist();
+    if (protagonist != 0) {
+        struct Struct_02068580* memberData = *(struct Struct_02068580**)((char*)protagonist + 0x150);
+        return memberData->gender_49c_0_;
     }
     return 0;
 }

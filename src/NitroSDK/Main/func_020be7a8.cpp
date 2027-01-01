@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_020bd4b8(int arg0);
+extern "C" void* GetSoundSetRecord_020bd4b8(int soundSet);
 extern "C" int GetLoadedSoundFile_020bd8ac(unsigned int fileId);
 
 struct Struct_020be7a8 { int unknown_0_; int unknown_4_; int unknown_8_; };
@@ -12,7 +12,7 @@ extern "C" int func_020be924(void *arg0, unsigned char arg1, unsigned short arg2
 
 // USA: func_020be7a8
 extern "C" ARM int func_020be7a8(void *arg0, int arg1, int arg2) {
-    void *var0 = func_020bd4b8(arg1);
+    void *var0 = GetSoundSetRecord_020bd4b8(arg1);
     if (var0 == NULL) {
         return 0;
     }

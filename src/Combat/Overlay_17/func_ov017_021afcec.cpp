@@ -48,10 +48,10 @@ extern "C" ARM int StartPlayerJoin_ov017_021afcec(unsigned char* joinTask) {
     if (joinTask[9] != 2) {
         OpenPlayerConnectingWindow_ov017_021afb8c((char*)joinTask, (char*)joinTask + 0xe);
 #if defined(jpn)
-        strcpy(gameResources->unknown_435c_[joinTask[0xc]], (char*)joinTask + 0xe);
+        strcpy(gameResources->storedNames_435c_[joinTask[0xc]], (char*)joinTask + 0xe);
 
 #else
-        char* storedName = gameResources->unknown_435c_[joinTask[0xc]];
+        char* storedName = gameResources->storedNames_435c_[joinTask[0xc]];
         char decodedName[0x30];
         __clear(decodedName, 0x30);
         func_02042764((char*)joinTask + 0xe, decodedName, 1);

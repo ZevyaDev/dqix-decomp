@@ -38,7 +38,7 @@ extern "C" int func_020d59bc(Type_020d42e0 arg0, void* arg1, const unsigned shor
                              unsigned short arg3, unsigned short arg4, unsigned short arg5,
                              unsigned short arg6);
 extern "C" void func_020d6318(void* arg0);
-extern "C" void func_020d63f0(void* arg0);
+extern "C" void HandleWirelessRecordShareEvent_020d63f0(void* commandResult);
 extern "C" void func_020d651c(void* arg0);
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 extern "C" unsigned short GetWirelessConnectedMask_020d46fc();
@@ -90,7 +90,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
         int i;
         for (i = 0; i < 4; i++)
             recordShare->buffers_0_[i].consoleMask_0_ = recordShare->consoleMask_80e_ & (connectedMask | 1);
-        SetWirelessReceiveCallback_020d4770(receiverIndex, func_020d63f0, recordShare);
+        SetWirelessReceiveCallback_020d4770(receiverIndex, HandleWirelessRecordShareEvent_020d63f0, recordShare);
         for (i = 0; i < (recordShare->isDoubleBuffered_818_ == true ? 2 : 1); i++)
         {
             int sendResult;

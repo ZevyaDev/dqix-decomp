@@ -6,27 +6,27 @@ struct Struct_02003d58 {
 };
 
 
-// USA: func_02003d58
-extern "C" ARM int func_02003d58(Struct_02003d58* arg0, int arg1, int arg2) {
-    switch (arg2) {
+// USA: ReadOrPutBackStringCharacter_02003d58
+extern "C" ARM int ReadOrPutBackStringCharacter_02003d58(Struct_02003d58* stringReader, int character, int operation) {
+    switch (operation) {
     case 0: {
-        char var0 = *arg0->pNextCharacter_0_;
-        if (var0 == 0) {
-            arg0->isAtEnd_4_ = 1;
+        char character = *stringReader->pNextCharacter_0_;
+        if (character == 0) {
+            stringReader->isAtEnd_4_ = 1;
             return -1;
         }
-        arg0->pNextCharacter_0_++;
-        return (unsigned char)var0;
+        stringReader->pNextCharacter_0_++;
+        return (unsigned char)character;
     }
     case 1:
-        if (arg0->isAtEnd_4_ == 0) {
-            arg0->pNextCharacter_0_--;
+        if (stringReader->isAtEnd_4_ == 0) {
+            stringReader->pNextCharacter_0_--;
         } else {
-            arg0->isAtEnd_4_ = 0;
+            stringReader->isAtEnd_4_ = 0;
         }
-        return arg1;
+        return character;
     case 2:
-        return arg0->isAtEnd_4_;
+        return stringReader->isAtEnd_4_;
     default:
         return 0;
     }

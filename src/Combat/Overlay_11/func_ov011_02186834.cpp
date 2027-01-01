@@ -8,19 +8,19 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 struct Struct_ov011_02186834 {
     char unknown_0_[0x44];
-    void (*unknown_44_)(void*, int);
+    void (*pSetConfirmCallback_44_)(void*, int);
 };
 struct Struct_ov011_02186834_2 {
     struct Struct_ov011_02186834* pVtable_0_;
 };
 extern "C" struct Struct_ov011_02186834_2* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_02186834
-extern "C" ARM int func_ov011_02186834(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    struct Struct_ov011_02186834_2* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
-    if (!var2) return 0;
-    var2->pVtable_0_->unknown_44_(var2, var1);
+// USA: SetCurrentMenuObjectConfirmCallback_ov011_02186834
+extern "C" ARM int SetCurrentMenuObjectConfirmCallback_ov011_02186834(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int callbackIndex = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    struct Struct_ov011_02186834_2* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), id);
+    if (!object) return 0;
+    object->pVtable_0_->pSetConfirmCallback_44_(object, callbackIndex);
     return 1;
 }

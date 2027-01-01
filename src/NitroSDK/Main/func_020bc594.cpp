@@ -9,10 +9,10 @@ struct Struct_020bc594 {
     unsigned char slotIndex_3c_;
 };
 
-// USA: func_020bc594
-extern "C" ARM void func_020bc594(Struct_020bc594* arg0, int arg1) {
-    if (arg0 != 0 && arg1 != arg0->isPaused_2e_) {
-        func_020d1e50(arg0->slotIndex_3c_, arg1);
-        arg0->isPaused_2e_ = (unsigned char)arg1;
+// USA: SetSoundSlotPaused_020bc594
+extern "C" ARM void SetSoundSlotPaused_020bc594(Struct_020bc594* slot, int isPaused) {
+    if (slot != 0 && isPaused != slot->isPaused_2e_) {
+        func_020d1e50(slot->slotIndex_3c_, isPaused);
+        slot->isPaused_2e_ = (unsigned char)isPaused;
     }
 }

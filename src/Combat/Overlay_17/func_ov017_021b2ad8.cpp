@@ -16,13 +16,13 @@ struct Struct_ov017_021b2ad8 {
 	int flags_38_;
 };
 
-// USA: func_ov017_021b2ad8
-extern "C" ARM int func_ov017_021b2ad8(Struct_ov017_021b2ad8* arg0) {
+// USA: FinishMenuZoneReload_ov017_021b2ad8
+extern "C" ARM int FinishMenuZoneReload_ov017_021b2ad8(Struct_ov017_021b2ad8* menuTask) {
 	if (*(int*)((char*)GetZone3D_02012fe4() + Enum_ov017_021b2ad8_1060) != 0) {
-		return arg0->state_8_;
+		return menuTask->state_8_;
 	}
-	int var0 = (int)GetGameResources();
-	ClearFlags04((GameResources*)var0, 2);
-	arg0->flags_38_ &= ~1;
+	int gameResources = (int)GetGameResources();
+	ClearFlags04((GameResources*)gameResources, 2);
+	menuTask->flags_38_ &= ~1;
 	return 3;
 }

@@ -19,26 +19,26 @@ struct Struct_ov017_021b2698 {
     unsigned char unknown_0_[0x8];
     int state_8_;
     unsigned char unknown_c_[0x2c];
-    int unknown_38_;
+    int flags_38_;
     unsigned char unknown_3c_[0xc];
     unsigned char unknown_48_;
 };
 
-// USA: func_ov017_021b2698
-extern "C" ARM int func_ov017_021b2698(Struct_ov017_021b2698* arg0) {
+// USA: UpdateOpenMenu_ov017_021b2698
+extern "C" ARM int UpdateOpenMenu_ov017_021b2698(Struct_ov017_021b2698* menuTask) {
     if (g_keyManager.TestKeysPressed(0x2000) != 0) {
         return 3;
     }
     if (UpdateMenu_ov011_02184694(data_ov017_021d83f0.pCurrentMenu_4_) != 0) {
-        return arg0->state_8_;
+        return menuTask->state_8_;
     }
-    GameResources* var0 = GetGameResources();
+    GameResources* gameResources = GetGameResources();
     #if defined(jpn)
-    void* var1 = *(void**)((char*)var0 + 0x3000 + 0x91c);
+    void* battleRecordsTask = *(void**)((char*)gameResources + 0x3000 + 0x91c);
 #else
-    void* var1 = *(void**)((char*)var0 + 0x3000 + 0xb3c);
+    void* battleRecordsTask = *(void**)((char*)gameResources + 0x3000 + 0xb3c);
 #endif
-    if (((unsigned char*)var1)[2] != 0) {
+    if (((unsigned char*)battleRecordsTask)[2] != 0) {
         goto fail;
     }
     func_0202ae18();
@@ -49,10 +49,10 @@ extern "C" ARM int func_ov017_021b2698(Struct_ov017_021b2698* arg0) {
     if (IsGuestZoneReloadNeeded_ov017_0219bddc(&var2) == 0) {
         goto fail;
     }
-    arg0->unknown_38_ = (arg0->unknown_38_ & ~1) | 1;
-    arg0->unknown_48_ = 1;
-    int* var3 = GetNoticeQueue_020936f8();
-    QueueNotice_02094030(var3, 0x4e23, -1, 0);
+    menuTask->flags_38_ = (menuTask->flags_38_ & ~1) | 1;
+    menuTask->unknown_48_ = 1;
+    int* noticeQueue = GetNoticeQueue_020936f8();
+    QueueNotice_02094030(noticeQueue, 0x4e23, -1, 0);
 fail:
     return 3;
 }

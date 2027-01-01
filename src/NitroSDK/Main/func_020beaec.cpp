@@ -3,7 +3,7 @@
 struct Struct_020bbf84_2;
 struct Struct_020bf484;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* func_020bd6ac(int arg0);
+extern "C" void* GetSoundStreamPlayerRecord_020bd6ac(int playerIndex);
 extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
 extern "C" void func_020bf484(int arg0, void* arg1, struct Struct_020bf484* arg2);
 extern "C" void func_020bf1a0(void* arg0);
@@ -39,7 +39,7 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
     for (var0 = 0; var0 < 4; ++var0) {
         var2 = &gStreamPlayers_02110a4c[var0];
 
-        var1 = (const struct Struct_020beaec*)func_020bd6ac(var0);
+        var1 = (const struct Struct_020beaec*)GetSoundStreamPlayerRecord_020bd6ac(var0);
         if (var1 == NULL)
             continue;
 

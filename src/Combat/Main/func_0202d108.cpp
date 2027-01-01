@@ -10,11 +10,11 @@ struct Struct_0202d108 {
     unsigned short errorCode_2_;
 };
 
-// USA: func_0202d108
-extern "C" ARM void func_0202d108(struct Struct_0202d108* arg0) {
-    unsigned short var0 = arg0->errorCode_2_;
-    if (var0 != 0) {
-        SetLocalWirelessLinkError_0202c848(var0);
+// USA: HandleWirelessSearchStopResult_0202d108
+extern "C" ARM void HandleWirelessSearchStopResult_0202d108(struct Struct_0202d108* commandResult) {
+    unsigned short errorCode = commandResult->errorCode_2_;
+    if (errorCode != 0) {
+        SetLocalWirelessLinkError_0202c848(errorCode);
         return;
     }
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 1;
@@ -23,15 +23,15 @@ extern "C" ARM void func_0202d108(struct Struct_0202d108* arg0) {
     }
     *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x4) = 0;
     if (*(int*)(&gLocalWirelessLink_021015a0 + 0x30) != 0) {
-        int var1 = SendPreConnectCallbackResult_0202d180();
-        if (var1 == 0) {
+        int sendResult = SendPreConnectCallbackResult_0202d180();
+        if (sendResult == 0) {
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }
         return;
     }
     {
-        int var2 = StartSelectedHostConnection_0202d224();
-        if (var2 == 0) {
+        int startResult = StartSelectedHostConnection_0202d224();
+        if (startResult == 0) {
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }
     }

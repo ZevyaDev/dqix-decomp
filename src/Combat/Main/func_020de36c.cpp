@@ -6,7 +6,7 @@ struct Struct_020de36c {
     unsigned int subcategory_8_4_ : 5;
 };
 
-// USA: func_020de36c
-extern "C" ARM int func_020de36c(struct Struct_020de36c* arg0, int arg1, int arg2, int arg3) {
-    return arg1 == arg0->category_8_0_ && arg3 == arg0->subcategory_8_4_;
+// USA: IsItemOfCategoryAndSubcategory_020de36c
+extern "C" ARM int IsItemOfCategoryAndSubcategory_020de36c(struct Struct_020de36c* item, int category, int lastCategory, int subcategory) {
+    return category == item->category_8_0_ && subcategory == item->subcategory_8_4_;
 }

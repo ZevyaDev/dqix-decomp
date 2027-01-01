@@ -8,7 +8,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 struct Struct_ov011_02186790 {
     char unknown_0_[0xd0];
-    void (*unknown_d0_)(void*);
+    void (*pRestart_d0_)(void*);
 };
 struct Struct_ov011_02186790_2 {
     struct Struct_ov011_02186790* pVtable_0_;
@@ -16,13 +16,13 @@ struct Struct_ov011_02186790_2 {
 
 extern "C" struct Struct_ov011_02186790_2* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_02186790
-extern "C" ARM int func_ov011_02186790(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    void* var1 = GetCurrentMenu_ov017_021b2164();
-    void* var2 = GetMenuObjectList_ov011_021849c8(var1);
-    struct Struct_ov011_02186790_2* var3 = FindMenuObjectById_ov023_021f6880(var2, var0);
-    if (!var3) return 0;
-    var3->pVtable_0_->unknown_d0_(var3);
+// USA: RestartCurrentMenuObject_ov011_02186790
+extern "C" ARM int RestartCurrentMenuObject_ov011_02186790(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    struct Struct_ov011_02186790_2* object = FindMenuObjectById_ov023_021f6880(objectList, id);
+    if (!object) return 0;
+    object->pVtable_0_->pRestart_d0_(object);
     return 1;
 }

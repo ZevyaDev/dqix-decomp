@@ -10,7 +10,7 @@ enum { Enum_020d3c28_180 = 0xb4 };
 #include "Filesystem/FileIO.h"
 extern char gNPCCompanionTablePath_jpn_020f244c[];
 #endif
-extern "C" void func_020d3c84(struct Struct_020d3c28*, struct Struct_02013fb4*, int);
+extern "C" void RunNPCCompanionTableScript_020d3c84(struct Struct_020d3c28*, struct Struct_02013fb4*, int);
 #include "std_library_functions.h"
 #include "Filesystem/FileIO.h"
 
@@ -36,7 +36,7 @@ extern "C" ARM void func_020d3c28(struct Struct_02061c04_12* arg0) {
     var1 = (int)ExtractFileFromGP2((const char*)((const char*)&gNPCCompanionTablePath_020f22e0), (const char*)((const char*)&data_020f22f4), (unsigned int*)((unsigned int*)&var0));
 #endif
     if (var1 != 0) {
-        func_020d3c84((struct Struct_020d3c28*)(arg0), (struct Struct_02013fb4*)(var1), (int)(var0));
+        RunNPCCompanionTableScript_020d3c84((struct Struct_020d3c28*)(arg0), (struct Struct_02013fb4*)(var1), (int)(var0));
     }
     BackgroundLoader::RemoveLockGlobal();
 }
