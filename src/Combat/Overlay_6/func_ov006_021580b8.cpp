@@ -65,7 +65,7 @@ struct Struct_ov006_02156e54_2 {
 };
 
 extern "C" int IsKrakPotMenuWindowShown_ov006_02158080(MenuLayout_0207fdcc_2*, int);
-extern "C" void func_ov006_02158054(void*, Struct_ov006_02158054*, int, int, unsigned char, unsigned char);
+extern "C" void DrawKrakPotMetatileAt_ov006_02158054(void*, Struct_ov006_02158054*, int, int, unsigned char, unsigned char);
 extern "C" void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154614*);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void ClearMenuLayoutBGScreenData_0207fcb8(MenuLayout_0207fcb8*);
@@ -182,12 +182,12 @@ extern "C" ARM void DrawKrakPotMenu_ov006_021580b8(KrakPotMenu_ov006_02157a60* m
     if (menu->state_38f_ != 0)
     {
         if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)menu->unknown_14_, 0))
-            func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[26], 2, 0x61, 0x64, 1);
+            DrawKrakPotMetatileAt_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[26], 2, 0x61, 0x64, 1);
         if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)menu->unknown_14_, 1))
         {
-            func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
+            DrawKrakPotMetatileAt_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
             if (menu->blinkTimer_42c_ > 0x1f)
-                func_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[28], 0x78, 0xb6, 0x63, 1);
+                DrawKrakPotMetatileAt_ov006_02158054(menu->spriteSet_ac_, (Struct_ov006_02158054*)&menu->pMetatiles_24_[28], 0x78, 0xb6, 0x63, 1);
         }
         else
         {

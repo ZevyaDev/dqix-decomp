@@ -30,44 +30,44 @@ struct Struct_020bd7c4_3 {
 
 extern Struct_020bd7c4_3* gCurrentSoundArchive_02110370;
 
-// USA: func_020bd7c4
-extern "C" ARM long func_020bd7c4(unsigned long arg0, void* arg1, long arg2, long arg3) {
-    long var0;
-    long var1;
-    long var2;
-    Struct_020bd7c4_3* var3;
-    long var4;
+// USA: ReadSoundArchiveFile_020bd7c4
+extern "C" ARM long ReadSoundArchiveFile_020bd7c4(unsigned long fileId, void* buffer, long size, long offset) {
+    long totalBytesRead;
+    long maxReadSize;
+    long readSize;
+    Struct_020bd7c4_3* archive;
+    long bytesRead;
 
-    var3 = gCurrentSoundArchive_02110370;
-    if (arg0 >= var3->pFileTable_84_->fileCount_8_)
+    archive = gCurrentSoundArchive_02110370;
+    if (fileId >= archive->pFileTable_84_->fileCount_8_)
         return -1;
 
-    const Struct_020bd7c4* var5 = &var3->pFileTable_84_->entries_c_[arg0];
+    const Struct_020bd7c4* fileTableEntry = &archive->pFileTable_84_->entries_c_[fileId];
 
-    var1 = var3->maxReadSize_90_;
-    if (var1 == 0)
-        var1 = arg2;
+    maxReadSize = archive->maxReadSize_90_;
+    if (maxReadSize == 0)
+        maxReadSize = size;
 
-    var0 = 0;
-    if (var0 < arg2) do {
-        var2 = arg2 - var0;
-        if (var2 > var1)
-            var2 = var1;
-        if (var2 > var5->size_4_ - arg3)
-            var2 = (long)(var5->size_4_ - arg3);
-        if (var2 == 0)
+    totalBytesRead = 0;
+    if (totalBytesRead < size) do {
+        readSize = size - totalBytesRead;
+        if (readSize > maxReadSize)
+            readSize = maxReadSize;
+        if (readSize > fileTableEntry->size_4_ - offset)
+            readSize = (long)(fileTableEntry->size_4_ - offset);
+        if (readSize == 0)
             break;
 
-        if (!NitroVM_Seek(&var3->machine_34_, (long)(var5->fileOffset_0_ + arg3), 0))
+        if (!NitroVM_Seek(&archive->machine_34_, (long)(fileTableEntry->fileOffset_0_ + offset), 0))
             return -1;
 
-        var4 = NitroVM_ReadSync(&var3->machine_34_, arg1, var2);
-        if (var4 < 0)
-            return var4;
+        bytesRead = NitroVM_ReadSync(&archive->machine_34_, buffer, readSize);
+        if (bytesRead < 0)
+            return bytesRead;
 
-        var0 += var4;
-        arg3 += var4;
-        arg1 = (unsigned char*)arg1 + var4;
-    } while (var0 < arg2);
-    return var0;
+        totalBytesRead += bytesRead;
+        offset += bytesRead;
+        buffer = (unsigned char*)buffer + bytesRead;
+    } while (totalBytesRead < size);
+    return totalBytesRead;
 }

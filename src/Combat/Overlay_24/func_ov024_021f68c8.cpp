@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov024_021f6820;
-extern "C" void func_ov024_021f6820(struct Struct_ov024_021f6820*, short, char, char);
+extern "C" void SetRankedActionIdAndItemIndex_ov024_021f6820(struct Struct_ov024_021f6820*, short, char, char);
 
 struct Struct_ov024_021f68c8 {
 	short unknown_0_;
@@ -14,7 +14,7 @@ struct Struct_ov024_021f68c8 {
 // USA: ClearActionRanking_ov024_021f68c8
 extern "C" ARM void ClearActionRanking_ov024_021f68c8(struct Struct_ov024_021f68c8* ranking) {
 	for (int i = 0; i < 4; i++) {
-		func_ov024_021f6820((struct Struct_ov024_021f6820*)&ranking[i], 0, -1, 0);
+		SetRankedActionIdAndItemIndex_ov024_021f6820((struct Struct_ov024_021f6820*)&ranking[i], 0, -1, 0);
 		ranking[i].score_4_ = -1.0f;
 	}
 }

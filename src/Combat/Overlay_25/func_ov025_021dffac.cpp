@@ -39,7 +39,7 @@ extern "C" void func_ov025_021e1ff4(unsigned char*, unsigned char, unsigned char
 extern "C" int func_ov025_021e1f40(GameObject*, int);
 extern "C" void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021dffac_7*, Struct_ov025_021dffac_7*, unsigned char*, Struct_ov025_021dffac_3*, void*, Struct_ov025_021dffac_7*, int);
 extern "C" void func_ov025_021e1d54(Struct_ov025_021dffac_7*, unsigned char*);
-extern "C" int func_ov025_021e1f08(unsigned char*, unsigned char*);
+extern "C" int GetCombatantTargetIndexWithFallbacks_ov025_021e1f08(unsigned char*, unsigned char*);
 extern "C" int CollectActionActorIndices_ov000_021628c8(void*, int, int*);
 extern "C" int func_ov025_021dfbd4(int);
 
@@ -143,7 +143,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
             Struct_ov025_021dffac_7* laterActorEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, actor->combatantIndex_20_);
             if (laterActorEntry && laterActorEntry->isDisplaced_4_) func_ov025_021e1d54(laterActorEntry, cellMap);
             else if (laterActorEntry && GetCombatantCell_020493a4((unsigned char*)laterActorEntry->pCombatant_8_) != 0xff) {
-                int laterTargetIndex = func_ov025_021e1f08((unsigned char*)laterActorEntry->pCombatant_8_, (unsigned char*)action);
+                int laterTargetIndex = GetCombatantTargetIndexWithFallbacks_ov025_021e1f08((unsigned char*)laterActorEntry->pCombatant_8_, (unsigned char*)action);
                 Struct_ov025_021dffac_7* laterTargetEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, laterTargetIndex);
                 if (!laterTargetEntry) continue;
                 PlanCombatantDestination_ov025_021e16c8(laterActorEntry, laterTargetEntry, cellMap, &actions[currentActionIndex], actionData, combatants, combatantCount);
@@ -172,7 +172,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
                 SetCombatantDestinationCell_020493b8((unsigned char*)earlierActor, reservedCell);
             else func_ov025_021e1d54(earlierActorEntry, cellMap);
             SetCombatantReservedCell_020493dc((unsigned char*)earlierActor, 0xff);
-            int earlierTargetIndex = func_ov025_021e1f08((unsigned char*)earlierActor, (unsigned char*)earlierAction);
+            int earlierTargetIndex = GetCombatantTargetIndexWithFallbacks_ov025_021e1f08((unsigned char*)earlierActor, (unsigned char*)earlierAction);
             GameObject* earlierTarget = gameState->GetCombatantByIndex(earlierTargetIndex);
             if (earlierTarget) SetCombatantPathExtensionCell_02049400((unsigned char*)earlierActor, GetCombatantDestinationCell_020493c8((unsigned char*)earlierTarget));
         }

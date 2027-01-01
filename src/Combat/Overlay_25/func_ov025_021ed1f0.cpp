@@ -15,23 +15,23 @@ struct Struct_ov025_021ed1f0 {
     short insertIndex_15c_;
 };
 
-// USA: func_ov025_021ed1f0
-extern "C" ARM void func_ov025_021ed1f0(void* arg0) {
-    struct Struct_ov025_021ed1f0* var0 = (struct Struct_ov025_021ed1f0*)arg0;
-    unsigned char var1 = var0->messageCount_150_;
-    if (var1 == 0) return;
-    var0->messageCount_150_ = var1 - 1;
+// USA: RemoveFirstBattleMessage_ov025_021ed1f0
+extern "C" ARM void RemoveFirstBattleMessage_ov025_021ed1f0(void* messageQueue) {
+    struct Struct_ov025_021ed1f0* queue = (struct Struct_ov025_021ed1f0*)messageQueue;
+    unsigned char messageCount = queue->messageCount_150_;
+    if (messageCount == 0) return;
+    queue->messageCount_150_ = messageCount - 1;
 
-    for (int var2 = 0; var2 < var0->messageCount_150_; var2++) {
-        var0->messageIds_0_[var2] = var0->messageIds_0_[var2 + 1];
-        var0->targetIndices_20_[var2] = var0->targetIndices_20_[var2 + 1];
-        var0->messageKinds_a0_[var2] = var0->messageKinds_a0_[var2 + 1];
-        var0->pResults_b0_[var2] = var0->pResults_b0_[var2 + 1];
-        var0->serials_60_[var2] = var0->serials_60_[var2 + 1];
-        var0->actorIndices_40_[var2] = var0->actorIndices_40_[var2 + 1];
-        var0->waitTimes_80_[var2] = var0->waitTimes_80_[var2 + 1];
+    for (int i = 0; i < queue->messageCount_150_; i++) {
+        queue->messageIds_0_[i] = queue->messageIds_0_[i + 1];
+        queue->targetIndices_20_[i] = queue->targetIndices_20_[i + 1];
+        queue->messageKinds_a0_[i] = queue->messageKinds_a0_[i + 1];
+        queue->pResults_b0_[i] = queue->pResults_b0_[i + 1];
+        queue->serials_60_[i] = queue->serials_60_[i + 1];
+        queue->actorIndices_40_[i] = queue->actorIndices_40_[i + 1];
+        queue->waitTimes_80_[i] = queue->waitTimes_80_[i + 1];
     }
 
-    var0->insertIndex_15c_--;
-    if (var0->insertIndex_15c_ < 0) var0->insertIndex_15c_ = 0;
+    queue->insertIndex_15c_--;
+    if (queue->insertIndex_15c_ < 0) queue->insertIndex_15c_ = 0;
 }

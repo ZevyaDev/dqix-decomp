@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 typedef void (*Type_020bd444)(int, int, int, int);
-extern "C" int func_020be09c(unsigned int arg0, Type_020bd444 arg1, void* arg2, unsigned int arg3, int arg4);
+extern "C" int LoadSoundFileIntoHeap_020be09c(unsigned int fileId, Type_020bd444 callback, void* firstCallbackArgument, unsigned int secondCallbackArgument, int heap);
 
 extern "C" void func_020be474(int, int, int, int);
 extern "C" void* GetCurrentSoundArchive_020bd444(void);
@@ -13,7 +13,7 @@ extern "C" ARM int func_020be214(unsigned int arg0, int arg1, int arg2) {
     int var0 = GetLoadedSoundFile_020bd8ac(arg0);
     if (var0 == 0) {
         void* var1 = arg2 ? GetCurrentSoundArchive_020bd444() : 0;
-        var0 = func_020be09c(arg0, func_020be474, var1, arg0, arg1);
+        var0 = LoadSoundFileIntoHeap_020be09c(arg0, func_020be474, var1, arg0, arg1);
         if (arg2 && var0 != 0) {
             SetLoadedSoundFile_020bd8d4(arg0, var0);
         }

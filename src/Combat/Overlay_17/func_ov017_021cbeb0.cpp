@@ -20,13 +20,13 @@ struct Struct_ov017_021cbeb0_2 {
     unsigned char unknown_8_[12];
 };
 
-// USA: func_ov017_021cbeb0
-extern "C" ARM void func_ov017_021cbeb0(unsigned char arg0, unsigned short arg1) {
-    Struct_ov017_021cbeb0_2 var0;
-    void* var1 = func_0202ae24();
-    var0.kind_0_ = 0x7f;
-    Struct_ov017_021cbeb0* var2 = &var0.body_4_;
-    var2->memberIndex_0_ = arg0;
-    var2->battleId_2_ = arg1;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: QueuePartyMemberBattleIdPacket_ov017_021cbeb0
+extern "C" ARM void QueuePartyMemberBattleIdPacket_ov017_021cbeb0(unsigned char memberIndex, unsigned short battleId) {
+    Struct_ov017_021cbeb0_2 packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x7f;
+    Struct_ov017_021cbeb0* body = &packet.body_4_;
+    body->memberIndex_0_ = memberIndex;
+    body->battleId_2_ = battleId;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

@@ -5,13 +5,13 @@ struct Struct_020e38e4 {
     unsigned char type_4_;
 };
 
-// USA: func_020e38e4
-extern "C" ARM int func_020e38e4(struct Struct_020e38e4* arg0, int arg1, int arg2) {
-    int var0;
-    for (var0 = 0; var0 < 4; var0++, arg0++) {
-        if (arg0->type_4_ == arg1) {
-            if (arg0->eventId_0_ == arg2 || arg2 == -1) {
-                return var0;
+// USA: FindEventSyncEntryIndex_020e38e4
+extern "C" ARM int FindEventSyncEntryIndex_020e38e4(struct Struct_020e38e4* entry, int type, int eventId) {
+    int i;
+    for (i = 0; i < 4; i++, entry++) {
+        if (entry->type_4_ == type) {
+            if (entry->eventId_0_ == eventId || eventId == -1) {
+                return i;
             }
         }
     }

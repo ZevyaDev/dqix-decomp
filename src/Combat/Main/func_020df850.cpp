@@ -36,7 +36,7 @@ extern "C" int func_020dfabc(struct Struct_020df850_3 *, struct Struct_020df850_
 
 struct Struct_020df850_5;
 typedef int (*Type_020df850_2)(void *);
-extern "C" void *func_020dfb48(struct Struct_020df850_5 *, int, Type_020df850_2);
+extern "C" void *FindTextGroupById_020dfb48(struct Struct_020df850_5 *, int, Type_020df850_2);
 
 extern "C" char *func_020da150(SafeAllocator *, const char *);
 extern "C" short func_020df774(short *);
@@ -75,7 +75,7 @@ extern "C" ARM int LoadGroupedTextTable_020df850(struct Struct_020df850_3 *table
     } else {
         memset(&fileTable, 0, 0x10);
         func_020dfabc(&fileTable, fileData, &isAlreadyResolved, func_020df77c);
-        group = (struct Struct_020df850_2 *)func_020dfb48(
+        group = (struct Struct_020df850_2 *)FindTextGroupById_020dfb48(
             (struct Struct_020df850_5 *)&fileTable, groupId, (Type_020df850_2)func_020df774);
         if (group != NULL) {
             memset(table, 0, 0x10);

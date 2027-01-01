@@ -18,11 +18,11 @@ struct Struct_ov000_02171614 {
 	int spells_9c_[0x42];
 };
 
-// USA: func_ov000_02171614
-extern "C" ARM void func_ov000_02171614(struct Struct_ov000_02171614* arg0) {
-	int var0;
-	for (var0 = 0; var0 < 0x42; var0++) {
-		arg0->spells_9c_[var0] = 0;
+// USA: ClearPartyMemberPanelSpells_ov000_02171614
+extern "C" ARM void ClearPartyMemberPanelSpells_ov000_02171614(struct Struct_ov000_02171614* panel) {
+	int i;
+	for (i = 0; i < 0x42; i++) {
+		panel->spells_9c_[i] = 0;
 	}
-	arg0->spellCount_82_ = 0;
+	panel->spellCount_82_ = 0;
 }

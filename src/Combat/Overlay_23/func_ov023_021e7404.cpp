@@ -8,7 +8,7 @@ extern "C" void GetElapsedPlayTime_020103f0(struct GameState_020103f0* gameState
 extern "C" void AddPlayTimeHours_020ac614(struct PlayTime_020ac4f8* playTime, int hours);
 extern "C" void AddPlayTimeMinutes_020ac644(struct PlayTime_020ac4f8* playTime, int minutes);
 struct Struct_ov023_021e71a0;
-extern "C" void func_ov023_021e71a0(struct Struct_ov023_021e71a0* arg0);
+extern "C" void ClearPlayTime_ov023_021e71a0(struct Struct_ov023_021e71a0* playTime);
 class Struct_ov012_0218adac;
 extern "C" void RefreshPlayerInfoPanelPage_ov023_021e7c58(Struct_ov012_0218adac* panel, unsigned int page, int memberIndex);
 
@@ -49,7 +49,7 @@ extern "C" ARM void UpdatePlayerInfoPanel_ov023_021e7404(char* panel, int ticks)
         gameState = GameState::GetInstance();
         GetElapsedPlayTime_020103f0((struct GameState_020103f0*)gameState, &elapsedHours, &elapsedMinutes, &elapsedSeconds);
 
-        func_ov023_021e71a0((struct Struct_ov023_021e71a0*)(panel + Enum_ov023_021e7404_1550));
+        ClearPlayTime_ov023_021e71a0((struct Struct_ov023_021e71a0*)(panel + Enum_ov023_021e7404_1550));
 
         unsigned short savedHours = *(unsigned short*)(recordsBase + 0x3c);
         AddPlayTimeHours_020ac614((struct PlayTime_020ac4f8*)(panel + Enum_ov023_021e7404_1550), (unsigned short)(savedHours + elapsedHours));

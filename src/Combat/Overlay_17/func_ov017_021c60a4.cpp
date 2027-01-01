@@ -16,7 +16,7 @@ struct Struct_0207dcf0 {
     unsigned short battleZoneId_2_;
     unsigned char memberJoinFlags_4_[4];
     unsigned char ownerObjectIndex_8_;
-    unsigned char unknown_9_;
+    unsigned char surpriseSide_9_;
     short scriptedBattleId_a_;
 };
 
@@ -25,41 +25,41 @@ struct Struct_ov017_021c60a4 {
     unsigned char unknown_1_[3];
     unsigned short battleId_4_;
     unsigned short battleZoneId_6_;
-    unsigned char unknown_8_[4];
+    unsigned char memberJoinFlags_8_[4];
     unsigned char ownerObjectIndex_c_;
     unsigned char surpriseSide_d_;
     short scriptedBattleId_e_;
     unsigned char unknown_10_[2];
 };
 
-// USA: func_ov017_021c60a4
-extern "C" ARM void func_ov017_021c60a4(struct Struct_0207dcf0* arg0) {
-    void* var0 = func_0202ae24();
+// USA: QueueBattleStartPacketAndSetMemberBattleIds_ov017_021c60a4
+extern "C" ARM void QueueBattleStartPacketAndSetMemberBattleIds_ov017_021c60a4(struct Struct_0207dcf0* battleStartNotice) {
+    void* packetQueue = func_0202ae24();
 
-    struct Struct_ov017_021c60a4 var1;
-    var1.kind_0_ = 0x65;
-    var1.battleId_4_ = arg0->battleId_0_;
-    int var2 = 4;
-    unsigned char* var3 = var1.unknown_8_;
-    unsigned char* var4 = arg0->memberJoinFlags_4_;
-    var1.battleZoneId_6_ = arg0->battleZoneId_2_;
+    struct Struct_ov017_021c60a4 packet;
+    packet.kind_0_ = 0x65;
+    packet.battleId_4_ = battleStartNotice->battleId_0_;
+    int remainingCount = 4;
+    unsigned char* packetMemberJoinFlag = packet.memberJoinFlags_8_;
+    unsigned char* memberJoinFlag = battleStartNotice->memberJoinFlags_4_;
+    packet.battleZoneId_6_ = battleStartNotice->battleZoneId_2_;
     do {
-        *var3 = *var4;
-        var3++;
-        var4++;
-    } while (--var2);
-    var1.ownerObjectIndex_c_ = arg0->ownerObjectIndex_8_;
-    var1.surpriseSide_d_ = arg0->unknown_9_;
-    var1.scriptedBattleId_e_ = arg0->scriptedBattleId_a_;
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+        *packetMemberJoinFlag = *memberJoinFlag;
+        packetMemberJoinFlag++;
+        memberJoinFlag++;
+    } while (--remainingCount);
+    packet.ownerObjectIndex_c_ = battleStartNotice->ownerObjectIndex_8_;
+    packet.surpriseSide_d_ = battleStartNotice->surpriseSide_9_;
+    packet.scriptedBattleId_e_ = battleStartNotice->scriptedBattleId_a_;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 
-    GameState* var5 = GameState::GetInstance();
-    for (unsigned int var6 = 0; var6 < 4; var6++) {
-        if ((signed char)arg0->memberJoinFlags_4_[var6] == 0) continue;
-        GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var5, var6);
-        if (var7 == NULL) continue;
-        SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var7, arg0->battleId_0_, 1);
+    GameState* gameState = GameState::GetInstance();
+    for (unsigned int i = 0; i < 4; i++) {
+        if ((signed char)battleStartNotice->memberJoinFlags_4_[i] == 0) continue;
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+        if (partyMember == NULL) continue;
+        SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)partyMember, battleStartNotice->battleId_0_, 1);
     }
 
-    ShowBattleMemberPanels_ov017_021c6034((signed char*)var1.unknown_8_);
+    ShowBattleMemberPanels_ov017_021c6034((signed char*)packet.memberJoinFlags_8_);
 }

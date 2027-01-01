@@ -196,7 +196,7 @@ extern "C" void CollapsePartyMemberPanels_ov000_021813d4(void*);
 extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
 extern "C" void func_ov017_021cefe0(unsigned short, unsigned char, unsigned char);
-extern "C" void func_ov017_021cf650(unsigned short, int, int);
+extern "C" void QueueBattleRandomStatePacket_ov017_021cf650(unsigned short, int, int);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 extern "C" void IncrementAliveTurnCount_02053dd0(Struct_02053dd0*);
 extern "C" void ClearDelayedStartAnimations_ov000_021637c8(void*);
@@ -1232,7 +1232,7 @@ state1:
             Random* random = &battleScene->pBattle_29c_->unknown_0_;
             battleScene->unknown_6e3c_ = GetRandomStateHi(random);
             battleScene->unknown_6e40_ = GetRandomStateLo(random);
-            func_ov017_021cf650(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->unknown_6e3c_, battleScene->unknown_6e40_);
+            QueueBattleRandomStatePacket_ov017_021cf650(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->unknown_6e3c_, battleScene->unknown_6e40_);
             battleScene->step_eac_ = 0xb;
         }
     } else if (battleScene->step_eac_ >= 0xb && battleScene->step_eac_ <= 0xd) {

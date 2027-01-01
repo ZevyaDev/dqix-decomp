@@ -17,10 +17,10 @@ struct Struct_0207dcf0 {
     unsigned short battleZoneId_2_;
     unsigned char memberJoinFlags_4_[4];
     unsigned char ownerObjectIndex_8_;
-    unsigned char unknown_9_;
+    unsigned char surpriseSide_9_;
     short scriptedBattleId_a_;
 };
-extern "C" void func_ov017_021c60a4(struct Struct_0207dcf0* arg0);
+extern "C" void QueueBattleStartPacketAndSetMemberBattleIds_ov017_021c60a4(struct Struct_0207dcf0* battleStartNotice);
 
 extern int gBattleJoinTable_02108ea8;
 
@@ -63,10 +63,10 @@ extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short battleId) {
     battleStartNotice.memberJoinFlags_4_[2] = ((signed char*)record)[0xa];
     battleStartNotice.memberJoinFlags_4_[3] = ((signed char*)record)[0xb];
     battleStartNotice.battleZoneId_2_ = record->battleZoneId_2_;
-    battleStartNotice.unknown_9_ = ((unsigned char*)record)[5];
+    battleStartNotice.surpriseSide_9_ = ((unsigned char*)record)[5];
     battleStartNotice.scriptedBattleId_a_ = -1;
     if (((signed char*)record)[4] == 0) {
         battleStartNotice.scriptedBattleId_a_ = (short)*(int*)((char*)battleSetup + 0xc);
     }
-    func_ov017_021c60a4(&battleStartNotice);
+    QueueBattleStartPacketAndSetMemberBattleIds_ov017_021c60a4(&battleStartNotice);
 }

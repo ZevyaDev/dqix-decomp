@@ -13,11 +13,11 @@ struct Struct_ov006_02158054 {
     unsigned char priority_26_;
 };
 
-// USA: func_ov006_02158054
-extern "C" ARM void func_ov006_02158054(void* arg0, struct Struct_ov006_02158054* arg1, int arg2, int arg3, unsigned char arg4, unsigned char arg5) {
-    arg1->positionX_14_ = arg2 << 0xc;
-    arg1->positionY_18_ = arg3 << 0xc;
-    arg1->destinationObjIndex_22_ = arg4;
-    arg1->priority_26_ = arg5;
-    ((OBJSpriteSet*)(arg0))->DrawMetatile((OBJSpriteSet::Metatile*)(arg1));
+// USA: DrawKrakPotMetatileAt_ov006_02158054
+extern "C" ARM void DrawKrakPotMetatileAt_ov006_02158054(void* spriteSet, struct Struct_ov006_02158054* metatile, int x, int y, unsigned char destinationObjIndex, unsigned char priority) {
+    metatile->positionX_14_ = x << 0xc;
+    metatile->positionY_18_ = y << 0xc;
+    metatile->destinationObjIndex_22_ = destinationObjIndex;
+    metatile->priority_26_ = priority;
+    ((OBJSpriteSet*)(spriteSet))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }

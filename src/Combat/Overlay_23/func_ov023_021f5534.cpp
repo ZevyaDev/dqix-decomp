@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov023_021f5534_2 {
-    unsigned int unknown_0_0_ : 26;
+    unsigned int maxExperience_0_0_ : 26;
     unsigned int unknown_3_2_ : 6;
 };
 
@@ -11,13 +11,13 @@ struct Struct_ov023_021f5534 {
     struct Struct_ov023_021f5534_2* pEntries_4_;
 };
 
-// USA: func_ov023_021f5534
-extern "C" ARM struct Struct_ov023_021f5534_2* func_ov023_021f5534(struct Struct_ov023_021f5534* arg0, int arg1) {
-    struct Struct_ov023_021f5534_2* var0 = arg0->pEntries_4_;
-    while (arg0->entryCount_0_0_ != 0) {
-        unsigned int var1 = var0->unknown_0_0_;
-        if (var1 == 0 || arg1 <= (int)var1) return var0;
-        var0 = var0 + 1;
+// USA: FindExperienceAdjustEntry_ov023_021f5534
+extern "C" ARM struct Struct_ov023_021f5534_2* FindExperienceAdjustEntry_ov023_021f5534(struct Struct_ov023_021f5534* experienceAdjustTable, int experience) {
+    struct Struct_ov023_021f5534_2* entry = experienceAdjustTable->pEntries_4_;
+    while (experienceAdjustTable->entryCount_0_0_ != 0) {
+        unsigned int maxExperience = entry->maxExperience_0_0_;
+        if (maxExperience == 0 || experience <= (int)maxExperience) return entry;
+        entry = entry + 1;
     }
     return 0;
 }

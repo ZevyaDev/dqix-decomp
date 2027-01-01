@@ -8,7 +8,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
 struct Struct_ov011_021844ec;
-extern "C" int func_ov011_021844ec(struct Struct_ov011_021844ec* arg0);
+extern "C" int GetMenuCharacterData_ov011_021844ec(struct Struct_ov011_021844ec* menu);
 
 extern "C" void* GetMenuObjectBGLayer_ov023_021f79e4(void* object);
 
@@ -58,7 +58,7 @@ extern "C" ARM int InitMenuWindow_ov023_021f7da0(struct Struct_ov011_02185318_3*
         return 0;
     }
 
-    int characterData = func_ov011_021844ec((struct Struct_ov011_021844ec*)menu);
+    int characterData = GetMenuCharacterData_ov011_021844ec((struct Struct_ov011_021844ec*)menu);
     if (characterData == 0) {
         return 0;
     }

@@ -10,12 +10,12 @@ struct Struct_ov017_021a1284_7 {
     int selectableMembers_4ec_[4];
 };
 
-// USA: func_ov023_021e31b0
-extern "C" ARM void func_ov023_021e31b0(struct Struct_ov017_021a1284_7* arg0, unsigned char* arg1, int arg2) {
-    int var0;
-    if (arg1 == NULL || arg2 == 0) return;
-    arg0->selectableCount_4e8_ = arg2;
-    for (var0 = 0; var0 < 4; var0++) {
-        arg0->selectableMembers_4ec_[var0] = arg1[var0];
+// USA: SetEquipMenuSelectableMembers_ov023_021e31b0
+extern "C" ARM void SetEquipMenuSelectableMembers_ov023_021e31b0(struct Struct_ov017_021a1284_7* equipMenu, unsigned char* selectableMembers, int selectableCount) {
+    int i;
+    if (selectableMembers == NULL || selectableCount == 0) return;
+    equipMenu->selectableCount_4e8_ = selectableCount;
+    for (i = 0; i < 4; i++) {
+        equipMenu->selectableMembers_4ec_[i] = selectableMembers[i];
     }
 }

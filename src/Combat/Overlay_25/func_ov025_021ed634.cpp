@@ -96,7 +96,7 @@ extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" ARM void* __clear(void* arg0, int arg1);
-extern "C" void func_ov025_021ed1f0(void* arg0);
+extern "C" void RemoveFirstBattleMessage_ov025_021ed1f0(void* messageQueue);
 extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_ov025_021ed2a0(char* arg0);
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
         int waitTime = messageQueue->waitTimes_80_[0];
         int actorIndex = messageQueue->actorIndices_40_[0];
 #endif
-        func_ov025_021ed1f0(messageQueue);
+        RemoveFirstBattleMessage_ov025_021ed1f0(messageQueue);
         if (messageId <= 0) return;
         Struct_ov000_0215440c_4* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)messageQueue->pAction_164_, 0);
         int isFound = 0;

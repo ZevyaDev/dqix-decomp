@@ -33,7 +33,7 @@ struct Struct_02112148 {
 
 struct Struct_020d135c_3 {
     int ownerBit_0_;
-    int unknown_4_;
+    int priorState_4_;
 };
 
 extern Struct_02112148 data_02112148;
@@ -41,7 +41,7 @@ extern Struct_02112148 data_02112148;
 extern "C" void AcquireGBABusWithIRQDisabled_020d14e4(unsigned short owner, Struct_020d135c_3* lockState);
 extern "C" void func_020d1468(int* arg0);
 extern "C" void func_020d14b0(int* arg0);
-extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
+extern "C" unsigned int ReleaseGBABusAndRestoreInterrupts_020d1540(int owner, Struct_020d135c_3* lockState);
 
 // USA: func_020d135c
 extern "C" ARM int func_020d135c() {
@@ -72,6 +72,6 @@ extern "C" ARM int func_020d135c() {
         }
         func_020d14b0(var4);
     }
-    func_020d1540(data_02112148.lockOwnerId_6_, &var1);
+    ReleaseGBABusAndRestoreInterrupts_020d1540(data_02112148.lockOwnerId_6_, &var1);
     return var0;
 }

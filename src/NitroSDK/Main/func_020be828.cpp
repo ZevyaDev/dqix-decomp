@@ -35,7 +35,7 @@ extern "C" void func_020bc4ec(void* arg0);
 extern "C" void func_020bc4f8(Struct_020bc4f8_3* arg0, int arg1, int arg2, int arg3);
 extern "C" void SetSoundHandleVolume_020bc16c(Struct_020bc16c_2* handle, unsigned char volume);
 extern "C" void func_020bc1ac(Struct_020bc1ac* arg0, int arg1);
-extern "C" void func_020bc1ec(Struct_020bc1ec* arg0, int arg1);
+extern "C" void SetSoundHandleSequenceIndex_020bc1ec(Struct_020bc1ec* handle, int sequenceIndex);
 
 // USA: func_020be828
 extern "C" ARM int func_020be828(void* arg0, int arg1, int arg2, int arg3,
@@ -69,6 +69,6 @@ extern "C" ARM int func_020be828(void* arg0, int arg1, int arg2, int arg3,
 
     SetSoundHandleVolume_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.volume_2_);
     func_020bc1ac((Struct_020bc1ac*)arg0, arg4->unknown_4_.unknown_3_);
-    func_020bc1ec((Struct_020bc1ec*)arg0, arg5);
+    SetSoundHandleSequenceIndex_020bc1ec((Struct_020bc1ec*)arg0, arg5);
     return 1;
 }

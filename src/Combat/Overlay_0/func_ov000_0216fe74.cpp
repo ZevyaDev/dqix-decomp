@@ -7,12 +7,12 @@ struct Struct_ov000_0216fe74 {
     unsigned short metatileCount_4e_;
 };
 
-// USA: func_ov000_0216fe74
-extern "C" ARM char* func_ov000_0216fe74(struct Struct_ov000_0216fe74* arg0, unsigned int arg1) {
-    char* var0 = NULL;
-    char* var1 = arg0->pMetatiles_40_;
-    if (var1 != NULL && arg1 < arg0->metatileCount_4e_) {
-        var0 = var1 + arg1 * 0x28;
+// USA: GetSpriteSetMetatile_ov000_0216fe74
+extern "C" ARM char* GetSpriteSetMetatile_ov000_0216fe74(struct Struct_ov000_0216fe74* spriteSet, unsigned int metatileIndex) {
+    char* metatile = NULL;
+    char* metatiles = spriteSet->pMetatiles_40_;
+    if (metatiles != NULL && metatileIndex < spriteSet->metatileCount_4e_) {
+        metatile = metatiles + metatileIndex * 0x28;
     }
-    return var0;
+    return metatile;
 }

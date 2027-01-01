@@ -16,7 +16,7 @@ extern "C" void* GetEventSyncTable_020e3808(void);
 extern "C" void* func_0202ae24(void);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_020e38e4(struct Struct_020e38e4* arg0, int arg1, int arg2);
+extern "C" int FindEventSyncEntryIndex_020e38e4(struct Struct_020e38e4* entry, int type, int eventId);
 extern "C" struct EventSyncEntry_020e385c* FindEventSyncEntry_020e385c(struct EventSyncEntry_020e385c* entry, int type, int eventId);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov017_021cebcc(int arg0, int arg1, int arg2) {
 	var3[8] = arg1;
 
 	if (IsNotLocalWirelessGuest_0202c508(func_0202ae18()) != 0 && arg0 == 3) {
-		var3[1] = func_020e38e4(var0, arg1, arg2);
+		var3[1] = FindEventSyncEntryIndex_020e38e4(var0, arg1, arg2);
 		struct EventSyncEntry_020e385c* var4 = FindEventSyncEntry_020e385c((struct EventSyncEntry_020e385c*)var0, arg1, arg2);
 		if (var4 != NULL) {
 			memcpy(var3 + 4, var4, 8);

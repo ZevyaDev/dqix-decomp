@@ -22,7 +22,7 @@ extern "C" void InitTextWindow_0204c684(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov023_021e71a0;
-extern "C" void func_ov023_021e71a0(struct Struct_ov023_021e71a0* arg0);
+extern "C" void ClearPlayTime_ov023_021e71a0(struct Struct_ov023_021e71a0* playTime);
 
 // USA: InitPlayerInfoPanel_ov023_021e7220
 extern "C" ARM void InitPlayerInfoPanel_ov023_021e7220(void* panel, int page) {
@@ -68,5 +68,5 @@ extern "C" ARM void InitPlayerInfoPanel_ov023_021e7220(void* panel, int page) {
     *(unsigned char*)((char*)panel + 0x60c) = 0;
     *(unsigned char*)((char*)panel + 0x60d) = 0;
 #endif
-    func_ov023_021e71a0((struct Struct_ov023_021e71a0*)((char*)panel + Enum_ov023_021e7220_1550));
+    ClearPlayTime_ov023_021e71a0((struct Struct_ov023_021e71a0*)((char*)panel + Enum_ov023_021e7220_1550));
 }

@@ -13,11 +13,11 @@ struct Struct_ov023_021e3134 {
 
 extern "C" void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI);
 
-// USA: func_ov023_021e3184
-extern "C" ARM void func_ov023_021e3184(Struct_ov023_021e3134* arg0) {
-    if (arg0->state_4e6_ == 0) return;
-    if (arg0->state_4e6_ == -1) return;
-    Struct_ov005_02153954* var0 = arg0->pEquipMenuUI_0_;
-    if (var0 == NULL) return;
-    CopyEquipMenuToVRAM_ov005_02155108(var0);
+// USA: CopyEquipMenuUIToVRAM_ov023_021e3184
+extern "C" ARM void CopyEquipMenuUIToVRAM_ov023_021e3184(Struct_ov023_021e3134* equipMenu) {
+    if (equipMenu->state_4e6_ == 0) return;
+    if (equipMenu->state_4e6_ == -1) return;
+    Struct_ov005_02153954* equipMenuUI = equipMenu->pEquipMenuUI_0_;
+    if (equipMenuUI == NULL) return;
+    CopyEquipMenuToVRAM_ov005_02155108(equipMenuUI);
 }

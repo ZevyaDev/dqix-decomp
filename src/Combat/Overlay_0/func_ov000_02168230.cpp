@@ -12,11 +12,11 @@
 struct Struct_ov000_02168230 { signed char memberIndex_0_; unsigned char step_1_; short standRunAnimationLoadTaskId_2_; short battleAnimationLoadTaskId_4_; };
 extern "C" void ResetPartyMemberAnimationLoadEntry_ov000_02168268(struct Struct_ov000_02168230* loadEntry);
 
-// USA: func_ov000_02168230
-extern "C" ARM void func_ov000_02168230(char* arg0) {
-    int var0;
-    arg0[REGION_OFFSET_0] = 0;
-    for (var0 = 0; var0 < 4; var0++) {
-        ResetPartyMemberAnimationLoadEntry_ov000_02168268((struct Struct_ov000_02168230*)(arg0 + REGION_OFFSET_1 + var0 * 6));
+// USA: ResetPartyMemberAnimationLoadEntries_ov000_02168230
+extern "C" ARM void ResetPartyMemberAnimationLoadEntries_ov000_02168230(char* battleScene) {
+    int i;
+    battleScene[REGION_OFFSET_0] = 0;
+    for (i = 0; i < 4; i++) {
+        ResetPartyMemberAnimationLoadEntry_ov000_02168268((struct Struct_ov000_02168230*)(battleScene + REGION_OFFSET_1 + i * 6));
     }
 }

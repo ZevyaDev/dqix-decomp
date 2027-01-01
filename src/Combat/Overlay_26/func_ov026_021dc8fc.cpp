@@ -85,7 +85,7 @@ struct Struct_ov026_021dc8fc_3 {
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" Struct_ov026_021db090_4* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" void func_ov000_0217193c(Struct_ov000_0217193c*);
-extern "C" void func_ov000_02171614(Struct_ov000_02171614*);
+extern "C" void ClearPartyMemberPanelSpells_ov000_02171614(Struct_ov000_02171614*);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void ClearLearnedSkillEntry_02083b28(unsigned char*, int);
@@ -96,7 +96,7 @@ extern "C" Struct_ov026_021dc8fc_5* FindActionData_02079e2c(char*, int);
 extern "C" void func_ov000_02171640(Struct_ov000_02171640*, int, int);
 extern "C" void SetPanelAbility_ov000_02171968(Struct_ov000_02171968*, int, int);
 extern "C" int CountHeldItems_02083960(PartyMemberData_0207d300*);
-extern "C" void func_ov000_02171b3c(Struct_ov000_02171b3c*);
+extern "C" void ClearPartyMemberPanelItems_ov000_02171b3c(Struct_ov000_02171b3c*);
 extern "C" void SetPanelItem_ov000_02171b68(void*, int, void*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
@@ -115,7 +115,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     Struct_ov026_021db090_4* panel = FindPartyMemberPanel_ov026_021dae60(battleUI, memberIndex);
     if (!panel) return;
     func_ov000_0217193c((Struct_ov000_0217193c*)panel);
-    func_ov000_02171614((Struct_ov000_02171614*)panel);
+    ClearPartyMemberPanelSpells_ov000_02171614((Struct_ov000_02171614*)panel);
     short actionIds[0x11f];
     unsigned char spellIds[0x42];
     Struct_ov026_021dc8fc_5* actionDataPointers[0xd5];
@@ -186,7 +186,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     unsigned char equipmentOrder[8] = {7, 8, 0, 1, 6, 4, 5, 0xff};
     int sourceSlot;
     itemIndex = 0;
-    func_ov000_02171b3c((Struct_ov000_02171b3c*)panel);
+    ClearPartyMemberPanelItems_ov000_02171b3c((Struct_ov000_02171b3c*)panel);
     for (sourceSlot = 0; sourceSlot < 16; ++sourceSlot) {
         if (sourceSlot < 8) {
             if (sourceSlot < heldItemCount) {

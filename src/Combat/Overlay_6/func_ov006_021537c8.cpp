@@ -7,9 +7,9 @@ struct Struct_ov006_021537c8 {
     unsigned short* pEntryCounts_c_;
 };
 
-// USA: func_ov006_021537c8
-extern "C" ARM void func_ov006_021537c8(Struct_ov006_021537c8* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3) {
-    arg0->pItemIds_4_ = arg1;
-    arg0->pItemCounts_8_ = arg2;
-    arg0->pEntryCounts_c_ = arg3;
+// USA: SetKrakPotRecipeBookItemLists_ov006_021537c8
+extern "C" ARM void SetKrakPotRecipeBookItemLists_ov006_021537c8(Struct_ov006_021537c8* recipeBook, short** itemIds, unsigned char** itemCounts, unsigned short* entryCounts) {
+    recipeBook->pItemIds_4_ = itemIds;
+    recipeBook->pItemCounts_8_ = itemCounts;
+    recipeBook->pEntryCounts_c_ = entryCounts;
 }

@@ -2,9 +2,9 @@
 
 struct Struct_ov024_021f6820 { short actionId_0_; char itemIndex_2_; char unknown_3_; };
 
-// USA: func_ov024_021f6820
-extern "C" ARM void func_ov024_021f6820(struct Struct_ov024_021f6820* arg0, short arg1, char arg2, char arg3) {
-    arg0->actionId_0_ = arg1;
-    arg0->itemIndex_2_ = arg2;
-    arg0->unknown_3_ = arg3;
+// USA: SetRankedActionIdAndItemIndex_ov024_021f6820
+extern "C" ARM void SetRankedActionIdAndItemIndex_ov024_021f6820(struct Struct_ov024_021f6820* rankedAction, short actionId, char itemIndex, char arg3) {
+    rankedAction->actionId_0_ = actionId;
+    rankedAction->itemIndex_2_ = itemIndex;
+    rankedAction->unknown_3_ = arg3;
 }

@@ -18,7 +18,7 @@ struct Struct_02112780_2 {
 extern Struct_02112780_2 gSoundCommandQueue_02112780;
 extern Struct_020d22f4* const gSentSoundCommandBatches_021127a4[9];
 
-extern "C" unsigned long func_020d2a20();
+extern "C" unsigned long ReadFinishedSoundCommandBatchNumber_020d2a20();
 extern "C" void BusyWait_020c976c(unsigned long cycles);
 
 // USA: ReclaimFinishedSoundCommandBatch_020d22f4
@@ -27,14 +27,14 @@ extern "C" ARM void* ReclaimFinishedSoundCommandBatch_020d22f4(unsigned long fla
     Struct_020d22f4* batch;
     Struct_020d22f4* lastCommand;
     if (flags & 1) {
-        if (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == func_020d2a20()) {
+        if (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == ReadFinishedSoundCommandBatchNumber_020d2a20()) {
             do {
                 SetIRQInterruptState(var0);
                 BusyWait_020c976c(100);
                 var0 = DisableIRQInterrupts();
-            } while (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == func_020d2a20());
+            } while (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == ReadFinishedSoundCommandBatchNumber_020d2a20());
         }
-    } else if (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == func_020d2a20()) {
+    } else if (gSoundCommandQueue_02112780.finishedBatchNumber_4_ == ReadFinishedSoundCommandBatchNumber_020d2a20()) {
         SetIRQInterruptState(var0);
         return NULL;
     }

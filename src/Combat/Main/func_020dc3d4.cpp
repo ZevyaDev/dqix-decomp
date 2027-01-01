@@ -11,12 +11,12 @@ extern "C" void QueueMinimapArchiveLoad_020e063c(Struct_020dc3d4* subScreenDispl
 extern char gMinimapFileNameFormat_020f2948[];
 extern char gMinimapArchivePath_020f294f[];
 
-// USA: func_020dc3d4
-extern "C" ARM void func_020dc3d4(void) {
-    char var0[0x18];
-    GameResources* var1 = GetGameResources();
-    Struct_02020554* var2 = var1->unknown_ptr_36d0;
-    ResetSubScreenDisplay_02020720(var2);
-    sprintf(var0, gMinimapFileNameFormat_020f2948, GetZone3D_02012fe4() + 0x26);
-    QueueMinimapArchiveLoad_020e063c((Struct_020dc3d4*)var2, (int)gMinimapArchivePath_020f294f, (int)var0);
+// USA: QueueTreasureMapInfoMinimapLoad_020dc3d4
+extern "C" ARM void QueueTreasureMapInfoMinimapLoad_020dc3d4(void) {
+    char fileName[0x18];
+    GameResources* gameResources = GetGameResources();
+    Struct_02020554* subScreenDisplay = gameResources->unknown_ptr_36d0;
+    ResetSubScreenDisplay_02020720(subScreenDisplay);
+    sprintf(fileName, gMinimapFileNameFormat_020f2948, GetZone3D_02012fe4() + 0x26);
+    QueueMinimapArchiveLoad_020e063c((Struct_020dc3d4*)subScreenDisplay, (int)gMinimapArchivePath_020f294f, (int)fileName);
 }

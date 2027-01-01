@@ -3,7 +3,7 @@
 struct Struct_ov023_021e3d3c_2 {
     short id_0_;
     char unknown_2_[0x16 - 0x2];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     char unknown_17_[0x18 - 0x17];
 };
 
@@ -14,37 +14,37 @@ struct Struct_ov023_021e3d3c {
     unsigned short groupCount_14_;
 };
 
-// USA: func_ov023_021e3d3c
-extern "C" ARM void func_ov023_021e3d3c(struct Struct_ov023_021e3d3c* arg0, short arg1, int arg2) {
-    struct Struct_ov023_021e3d3c_2* var0;
-    unsigned short var1;
-    unsigned short var2;
-    struct Struct_ov023_021e3d3c_2* var3 = arg0->pGroups_8_;
-    if (var3 == 0) {
-        var0 = 0;
+// USA: ClearLayoutGroupFlags_ov023_021e3d3c
+extern "C" ARM void ClearLayoutGroupFlags_ov023_021e3d3c(struct Struct_ov023_021e3d3c* layout, short groupId, int flags) {
+    struct Struct_ov023_021e3d3c_2* group;
+    unsigned short i;
+    unsigned short groupCount;
+    struct Struct_ov023_021e3d3c_2* groups = layout->pGroups_8_;
+    if (groups == 0) {
+        group = 0;
         goto DONE;
     }
-    var2 = arg0->groupCount_14_;
-    if (var2 == 0) {
-        var0 = 0;
+    groupCount = layout->groupCount_14_;
+    if (groupCount == 0) {
+        group = 0;
         goto DONE;
     }
-    var1 = 0;
+    i = 0;
     goto CHECK;
 LOOP:
     {
-        short var4 = var3[var1].id_0_;
-        if (var4 == arg1) {
-            var0 = &var3[var1];
+        short id = groups[i].id_0_;
+        if (id == groupId) {
+            group = &groups[i];
             goto DONE;
         }
     }
-    var1 = var1 + 1;
+    i = i + 1;
 CHECK:
-    if (var1 < var2) goto LOOP;
-    var0 = 0;
+    if (i < groupCount) goto LOOP;
+    group = 0;
 DONE:
-    if (var0 != 0) {
-        var0->unknown_16_ = var0->unknown_16_ & ~arg2;
+    if (group != 0) {
+        group->flags_16_ = group->flags_16_ & ~flags;
     }
 }

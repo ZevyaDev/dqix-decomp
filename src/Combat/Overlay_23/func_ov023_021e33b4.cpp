@@ -197,7 +197,7 @@ void InitMessageGlyphs_020432c4(void* window);
 void ClearMessageParams_02046380(void* window);
 void func_02046608(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6);
 void LoadLayout_ov023_021e20f0(void* layout, void* allocator, void* fileData, unsigned int fileSize);
-void func_ov023_021e3d3c(void* arg0, int arg1, int arg2);
+void ClearLayoutGroupFlags_ov023_021e3d3c(void* layout, int groupId, int flags);
 int StartCharacterModelLoad_ov023_021e5974(void* characterModel, void* memberData, int memberIndex, int arg3, int isReloadForced);
 void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e33b4* equipMenu);
 void func_ov023_021e2ce8(int arg0, void* arg1);
@@ -431,7 +431,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
                 equipMenu->layoutAllocator_7c_.Reset();
                 ResetLayout_ov023_021e20c0(equipMenu->layout_d4_);
                 LoadLayout_ov023_021e20f0(equipMenu->layout_d4_, &equipMenu->layoutAllocator_7c_, layoutFileData, layoutFileSize);
-                func_ov023_021e3d3c(equipMenu->layout_d4_, 1, 1);
+                ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 1, 1);
             }
             loader->RemoveTask(equipMenu->loadTaskId_630_);
             equipMenu->loadTaskId_630_ = -1;
@@ -456,10 +456,10 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
         }
         func_020c555c((int)data_ov023_021fdc94);
-        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x11, 1);
-        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x12, 1);
-        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x1b, 1);
-        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x20, 1);
+        ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x11, 1);
+        ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x12, 1);
+        ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x1b, 1);
+        ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x20, 1);
 #if !defined(jpn)
         func_ov023_021e2ce8(equipMenu->memberIndex_4fc_, equipMenu->pSpriteSet_c8_);
 #endif

@@ -3,19 +3,19 @@
 extern "C" int GetCombatantTarget_02049468(unsigned char*);
 extern "C" int GetCombatantNearestOpponent_0204948c(unsigned char*);
 
-// USA: func_ov025_021e1f08
-extern "C" ARM int func_ov025_021e1f08(unsigned char* arg0, unsigned char* arg1) {
-    int var0 = GetCombatantTarget_02049468(arg0);
-    if (var0 != 0xff) {
-        return var0;
+// USA: GetCombatantTargetIndexWithFallbacks_ov025_021e1f08
+extern "C" ARM int GetCombatantTargetIndexWithFallbacks_ov025_021e1f08(unsigned char* combatant, unsigned char* action) {
+    int targetIndex = GetCombatantTarget_02049468(combatant);
+    if (targetIndex != 0xff) {
+        return targetIndex;
     }
-    int var1 = GetCombatantNearestOpponent_0204948c(arg0);
-    if (var1 != 0xff) {
-        return var1;
+    int nearestOpponentIndex = GetCombatantNearestOpponent_0204948c(combatant);
+    if (nearestOpponentIndex != 0xff) {
+        return nearestOpponentIndex;
     }
-    void* var2 = *(void**)(arg1+0x14);
-    if (var2 != 0) {
-        return *(short*)((unsigned char*)var2+0xe);
+    void* firstTarget = *(void**)(action+0x14);
+    if (firstTarget != 0) {
+        return *(short*)((unsigned char*)firstTarget+0xe);
     }
-    return var1;
+    return nearestOpponentIndex;
 }

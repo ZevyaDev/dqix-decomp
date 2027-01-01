@@ -106,7 +106,7 @@ extern "C" void InitEquipMenu_ov023_021e2dd8(Struct_ov017_021a1284_8*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" int GetOwnPartyOrder_02011494(char*, void*);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
-extern "C" void func_ov023_021e31b0(Struct_ov017_021a1284_7*, unsigned char*, int);
+extern "C" void SetEquipMenuSelectableMembers_ov023_021e31b0(Struct_ov017_021a1284_7*, unsigned char*, int);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov023_021e338c(char*);
 extern "C" void UpdateEquipMenu_ov023_021e3030(Struct_ov017_021a1284_8*);
@@ -224,7 +224,7 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
                 else isNPCCompanion = 0;
                 if (!isNPCCompanion) selectableMembers[selectableCount++] = partyOrder[i];
             }
-            func_ov023_021e31b0((Struct_ov017_021a1284_7*)task->pEquipMenu_1c_, selectableMembers, selectableCount);
+            SetEquipMenuSelectableMembers_ov023_021e31b0((Struct_ov017_021a1284_7*)task->pEquipMenu_1c_, selectableMembers, selectableCount);
         }
         task->step_22_ = 3;
     } else if (task->step_22_ == 3) {

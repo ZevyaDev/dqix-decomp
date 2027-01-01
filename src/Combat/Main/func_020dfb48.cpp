@@ -14,27 +14,27 @@ struct Struct_020df850_5 {
     struct Struct_020dfb48 *pGroups_8_;
 };
 
-// USA: func_020dfb48
-extern "C" ARM void *func_020dfb48(struct Struct_020df850_5 *arg0, int arg1, Type_020df850_2 arg2) {
-    struct Struct_020dfb48 *var0;
-    int var1;
-    int var2;
-    int var3;
-    int var4;
-    int var5;
+// USA: FindTextGroupById_020dfb48
+extern "C" ARM void *FindTextGroupById_020dfb48(struct Struct_020df850_5 *table, int groupId, Type_020df850_2 getGroupId) {
+    struct Struct_020dfb48 *groups;
+    int groupCount;
+    int low;
+    int high;
+    int middle;
+    int id;
 
-    var0 = arg0->pGroups_8_;
-    if (var0 == NULL || arg2 == NULL) return NULL;
-    var1 = arg0->groupCount_0_;
-    if (var1 == 0) return NULL;
-    var2 = 0;
-    var3 = var1 - 1;
-    while (var2 <= var3) {
-        var4 = var2 + ((var3 - var2 + 1) >> 1);
-        var5 = arg2(&var0[var4]);
-        if (var5 == arg1) return &var0[var4];
-        if (var5 > arg1) var3 = var4 - 1;
-        else var2 = var4 + 1;
+    groups = table->pGroups_8_;
+    if (groups == NULL || getGroupId == NULL) return NULL;
+    groupCount = table->groupCount_0_;
+    if (groupCount == 0) return NULL;
+    low = 0;
+    high = groupCount - 1;
+    while (low <= high) {
+        middle = low + ((high - low + 1) >> 1);
+        id = getGroupId(&groups[middle]);
+        if (id == groupId) return &groups[middle];
+        if (id > groupId) high = middle - 1;
+        else low = middle + 1;
     }
     return NULL;
 }
