@@ -30,34 +30,34 @@ struct Struct_0208e894 {
     unsigned int unknown_3_7_ : 1;
 };
 
-// USA: func_0208e894
-extern "C" ARM int func_0208e894(char* arg0) {
-    struct Struct_0208e894* var0;
-    struct Struct_02108ff4* var1;
-    int var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    int var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x10)))->ToInt();
-    int var4 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x20)))->ToInt();
-    int var5 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x28)))->ToInt();
-    int var6 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x30)))->ToInt();
-    int var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x38)))->ToInt();
-    var0 = (struct Struct_0208e894*)((char*)GameState::GetInstance() + Enum_0208e894_220 + Enum_0208e894_23552);
-    if (var4 == 8) {
-        var0[var2].respawnCountdown_0_0_ = 0;
-        var0[var2].positionCount_1_1_ = var7;
-        var0[var2].itemMask_2_1_ = 0;
-        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var5, 30);
-        var0[var2].minItemCount_1_5_ = var6;
-        var0[var2].condition_3_5_ = var3;
-        var0[var2].unknown_3_7_ = 1;
+// USA: RunSetFieldItemSpotCommand_0208e894
+extern "C" ARM int RunSetFieldItemSpotCommand_0208e894(char* params) {
+    struct Struct_0208e894* itemSpots;
+    struct Struct_02108ff4* presets;
+    int spotIndex = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    int condition = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x10)))->ToInt();
+    int presetIndex = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x20)))->ToInt();
+    int respawnTime = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x28)))->ToInt();
+    int minItemCount = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x30)))->ToInt();
+    int positionCount = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x38)))->ToInt();
+    itemSpots = (struct Struct_0208e894*)((char*)GameState::GetInstance() + Enum_0208e894_220 + Enum_0208e894_23552);
+    if (presetIndex == 8) {
+        itemSpots[spotIndex].respawnCountdown_0_0_ = 0;
+        itemSpots[spotIndex].positionCount_1_1_ = positionCount;
+        itemSpots[spotIndex].itemMask_2_1_ = 0;
+        itemSpots[spotIndex].respawnPeriod_3_1_ = _s32_div_f(respawnTime, 30);
+        itemSpots[spotIndex].minItemCount_1_5_ = minItemCount;
+        itemSpots[spotIndex].condition_3_5_ = condition;
+        itemSpots[spotIndex].unknown_3_7_ = 1;
     } else {
-        var1 = (struct Struct_02108ff4*)((char*)GetFieldItemSpots_0208e0a8() + 0x10);
-        var0[var2].respawnCountdown_0_0_ = 0;
-        var0[var2].positionCount_1_1_ = var1[var4].positionCount_3_;
-        var0[var2].itemMask_2_1_ = 0;
-        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var1[var4].respawnTime_0_, 30);
-        var0[var2].minItemCount_1_5_ = var1[var4].minItemCount_2_;
-        var0[var2].condition_3_5_ = var3;
-        var0[var2].unknown_3_7_ = 1;
+        presets = (struct Struct_02108ff4*)((char*)GetFieldItemSpots_0208e0a8() + 0x10);
+        itemSpots[spotIndex].respawnCountdown_0_0_ = 0;
+        itemSpots[spotIndex].positionCount_1_1_ = presets[presetIndex].positionCount_3_;
+        itemSpots[spotIndex].itemMask_2_1_ = 0;
+        itemSpots[spotIndex].respawnPeriod_3_1_ = _s32_div_f(presets[presetIndex].respawnTime_0_, 30);
+        itemSpots[spotIndex].minItemCount_1_5_ = presets[presetIndex].minItemCount_2_;
+        itemSpots[spotIndex].condition_3_5_ = condition;
+        itemSpots[spotIndex].unknown_3_7_ = 1;
     }
     return 1;
 }

@@ -7,10 +7,10 @@ struct Struct_02033f6c {
     unsigned short unknown_6_;
 };
 
-// USA: func_02033f7c
-extern "C" ARM void func_02033f7c(struct Struct_02033f6c* arg0, struct Struct_02033f6c* arg1) {
-    arg0->packedBattleZone_0_ = arg1->packedBattleZone_0_;
-    arg0->unknown_2_ = arg1->unknown_2_;
-    arg0->packedEncounterGroupId_4_ = arg1->packedEncounterGroupId_4_;
-    arg0->unknown_6_ = arg1->unknown_6_;
+// USA: CopySurfaceAttributes_02033f7c
+extern "C" ARM void CopySurfaceAttributes_02033f7c(struct Struct_02033f6c* destination, struct Struct_02033f6c* source) {
+    destination->packedBattleZone_0_ = source->packedBattleZone_0_;
+    destination->unknown_2_ = source->unknown_2_;
+    destination->packedEncounterGroupId_4_ = source->packedEncounterGroupId_4_;
+    destination->unknown_6_ = source->unknown_6_;
 }

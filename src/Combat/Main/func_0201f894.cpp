@@ -2,7 +2,7 @@
 #include "Resource/Script.h"
 
 struct Struct_0201c1c8 {
-    int unknown_0_;
+    int type_0_;
     union {
         int unknown_0_;
         float unknown1_0_;

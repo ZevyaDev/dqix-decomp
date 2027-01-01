@@ -10,7 +10,7 @@ struct Struct_ov000_02184264_8 {
 };
 extern struct Struct_ov000_02184264_8 gBACTParseState_ov000_02184264;
 
-struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; int unknown_4_; };
 
 struct Struct_ov000_0216a300 {
 	int unknown_0_;

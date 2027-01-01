@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/Script.h"
 
-struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; int unknown_4_; };
 extern "C" void* GetMenuLayoutWindowEntryByIndex_0207f100(unsigned char* windowEntries, short index);
 
 struct MenuLayoutWindowEntry_0207ee90 {

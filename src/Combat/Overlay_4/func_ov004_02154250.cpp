@@ -18,33 +18,33 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 struct Struct_ov004_02154250 { char unknown_0_[0xe0]; void (*pSetValue_e0_)(void*, int); };
 struct Struct_ov004_02154250_2 { struct Struct_ov004_02154250* pVtable_0_; };
 
-// USA: func_ov004_02154250
-extern "C" ARM int func_ov004_02154250(void* arg0) {
-    short var0 = *(short*)(gWardrobeCompletion_ov004_021707c0 + 0x7a);
-    short var1 = *(short*)(gWardrobeCompletion_ov004_021707c0 + 0x78);
-    int var2 = _s32_div_f(var0 * 100, var1);
-    var2 = (short)var2;
-    if (var2 == 0 && var0 == 0) var2 = 0;
-    if (var2 == 0 && var0 != 0) var2 = 1;
-    if (var2 > 100) var2 = 100;
-    if (var2 < 0) var2 = 0;
+// USA: ShowWardrobeCompletionPercentage_ov004_02154250
+extern "C" ARM int ShowWardrobeCompletionPercentage_ov004_02154250(void* menu) {
+    short collectedCount = *(short*)(gWardrobeCompletion_ov004_021707c0 + 0x7a);
+    short totalCount = *(short*)(gWardrobeCompletion_ov004_021707c0 + 0x78);
+    int percentage = _s32_div_f(collectedCount * 100, totalCount);
+    percentage = (short)percentage;
+    if (percentage == 0 && collectedCount == 0) percentage = 0;
+    if (percentage == 0 && collectedCount != 0) percentage = 1;
+    if (percentage > 100) percentage = 100;
+    if (percentage < 0) percentage = 0;
 
-    void* var3 = GetMenuObjectList_ov011_021849c8(arg0);
-    struct Struct_ov004_02154250_2* var4 = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(var3, 0x13);
-    if (!var4) return 0;
-    var4->pVtable_0_->pSetValue_e0_(var4, var2);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    struct Struct_ov004_02154250_2* percentageNumber = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(objectList, 0x13);
+    if (!percentageNumber) return 0;
+    percentageNumber->pVtable_0_->pSetValue_e0_(percentageNumber, percentage);
 
-    struct Struct_ov004_02154250_2* var5 = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(var3, 0x14);
-    if (!var5) return 0;
-    var5->pVtable_0_->pSetValue_e0_(var5, var0);
+    struct Struct_ov004_02154250_2* collectedCountNumber = (struct Struct_ov004_02154250_2*)FindMenuObjectById_ov023_021f6880(objectList, 0x14);
+    if (!collectedCountNumber) return 0;
+    collectedCountNumber->pVtable_0_->pSetValue_e0_(collectedCountNumber, collectedCount);
 
 #if !defined(jpn)
-    MoveMenuObjectToEmptyTextLabel_ov004_021536e0(arg0, 0x14, 0x19);
+    MoveMenuObjectToEmptyTextLabel_ov004_021536e0(menu, 0x14, 0x19);
 #endif
 
-    void* var6 = FindMenuObjectById_ov023_021f6880(var3, 0x10);
-    if (!var6) return 0;
-    if (NODE_KIND_CALL(var6) != 6) return 0;
-    RedrawMenuWindow_ov023_021f809c(var6, arg0);
+    void* window = FindMenuObjectById_ov023_021f6880(objectList, 0x10);
+    if (!window) return 0;
+    if (NODE_KIND_CALL(window) != 6) return 0;
+    RedrawMenuWindow_ov023_021f809c(window, menu);
     return 0;
 }

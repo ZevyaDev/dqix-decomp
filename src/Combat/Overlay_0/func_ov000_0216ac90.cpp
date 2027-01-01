@@ -11,7 +11,7 @@ struct BACTParseState_ov000_02184264_2 {
 };
 extern struct BACTParseState_ov000_02184264_2 gBACTParseState_ov000_02184264;
 
-struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; int unknown_4_; };
 struct Struct_0201c3a4 { unsigned char unknown_0_[0x8]; };
 
 struct Struct_ov000_0216ac90 {

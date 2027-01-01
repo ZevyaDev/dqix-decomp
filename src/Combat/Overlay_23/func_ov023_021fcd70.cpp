@@ -8,19 +8,19 @@ extern "C" void DrawCharacterModel_ov023_021e5628(void* characterModel, void* wi
 struct Struct_ov023_021fcd70 { int pWingsObject_0_; int pHaloObject_4_; };
 struct Struct_ov023_021fcd70_2 { unsigned char shownModelIndex_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
 
-// USA: func_ov023_021fcd70
-extern "C" ARM void func_ov023_021fcd70(void* arg0) {
-    int var0 = (int)GetGameResources();
-    Struct_ov023_021fcd70 var1;
-    if (var0 == 0) {
-        var1.pHaloObject_4_ = 0;
-        var1.pWingsObject_0_ = 0;
+// USA: DrawMenuCharacterModel_ov023_021fcd70
+extern "C" ARM void DrawMenuCharacterModel_ov023_021fcd70(void* modelObject) {
+    int gameResources = (int)GetGameResources();
+    Struct_ov023_021fcd70 wingsAndHalo;
+    if (gameResources == 0) {
+        wingsAndHalo.pHaloObject_4_ = 0;
+        wingsAndHalo.pWingsObject_0_ = 0;
     } else {
-        var1.pHaloObject_4_ = GetMenuHaloObject_ov017_021bdbe4((unsigned char*)var0);
-        var1.pWingsObject_0_ = GetMenuWingsObject_ov017_021bdbd8((unsigned char*)var0);
+        wingsAndHalo.pHaloObject_4_ = GetMenuHaloObject_ov017_021bdbe4((unsigned char*)gameResources);
+        wingsAndHalo.pWingsObject_0_ = GetMenuWingsObject_ov017_021bdbd8((unsigned char*)gameResources);
     }
-    Struct_ov023_021fcd70_2* var2 = (Struct_ov023_021fcd70_2*)((char*)arg0 + 0x1864);
-    unsigned int var3 = var2->shownModelIndex_0_0_;
-    void* var4 = (char*)arg0 + 0x20 + var3 * 0xc20;
-    DrawCharacterModel_ov023_021e5628(var4, &var1);
+    Struct_ov023_021fcd70_2* modelFlags = (Struct_ov023_021fcd70_2*)((char*)modelObject + 0x1864);
+    unsigned int shownModelIndex = modelFlags->shownModelIndex_0_0_;
+    void* characterModel = (char*)modelObject + 0x20 + shownModelIndex * 0xc20;
+    DrawCharacterModel_ov023_021e5628(characterModel, &wingsAndHalo);
 }

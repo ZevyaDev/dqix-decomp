@@ -22,45 +22,45 @@ struct Struct_ov001_02158494_2 {
     Vector3fix unshakenTarget_150_;
 };
 
-// USA: func_ov001_02158494
-extern "C" ARM int func_ov001_02158494(Struct_ov001_02158494* arg0, Struct_ov001_02158494_2* arg1) {
-    int var0 = arg0->duration_1c_;
-    if (var0 <= -1) {
-        arg1->isShaking_134_ = 1;
-        memcpy(&arg1->unshakenEye_144_, &arg1->eye_4c_, sizeof(Vector3fix));
-        memcpy(&arg1->unshakenTarget_150_, &arg1->target_58_, sizeof(Vector3fix));
-        if (arg1->shakeFrameCount_44_ % 4 == 0) {
-            Vector3fix_Add(&arg1->eye_4c_, &arg0->shakeOffset_4_, &arg1->eye_4c_);
-            Vector3fix_Add(&arg1->target_58_, &arg0->shakeOffset_4_, &arg1->target_58_);
-        } else if (arg1->shakeFrameCount_44_ % 4 == 2) {
-            Vector3fix_Subtract(&arg1->eye_4c_, &arg0->shakeOffset_4_, &arg1->eye_4c_);
-            Vector3fix_Subtract(&arg1->target_58_, &arg0->shakeOffset_4_, &arg1->target_58_);
+// USA: UpdateCameraShakeCommand_ov001_02158494
+extern "C" ARM int UpdateCameraShakeCommand_ov001_02158494(Struct_ov001_02158494* command, Struct_ov001_02158494_2* cameraCommandPlayer) {
+    int duration = command->duration_1c_;
+    if (duration <= -1) {
+        cameraCommandPlayer->isShaking_134_ = 1;
+        memcpy(&cameraCommandPlayer->unshakenEye_144_, &cameraCommandPlayer->eye_4c_, sizeof(Vector3fix));
+        memcpy(&cameraCommandPlayer->unshakenTarget_150_, &cameraCommandPlayer->target_58_, sizeof(Vector3fix));
+        if (cameraCommandPlayer->shakeFrameCount_44_ % 4 == 0) {
+            Vector3fix_Add(&cameraCommandPlayer->eye_4c_, &command->shakeOffset_4_, &cameraCommandPlayer->eye_4c_);
+            Vector3fix_Add(&cameraCommandPlayer->target_58_, &command->shakeOffset_4_, &cameraCommandPlayer->target_58_);
+        } else if (cameraCommandPlayer->shakeFrameCount_44_ % 4 == 2) {
+            Vector3fix_Subtract(&cameraCommandPlayer->eye_4c_, &command->shakeOffset_4_, &cameraCommandPlayer->eye_4c_);
+            Vector3fix_Subtract(&cameraCommandPlayer->target_58_, &command->shakeOffset_4_, &cameraCommandPlayer->target_58_);
         }
-        arg1->shakeFrameCount_44_++;
+        cameraCommandPlayer->shakeFrameCount_44_++;
     } else {
-        if (arg1->shakeFrameCount_44_ >= var0) {
-            arg1->shakeFrameCount_44_ = 0;
-            arg1->isShaking_134_ = 0;
+        if (cameraCommandPlayer->shakeFrameCount_44_ >= duration) {
+            cameraCommandPlayer->shakeFrameCount_44_ = 0;
+            cameraCommandPlayer->isShaking_134_ = 0;
             return 0;
         }
-        if (arg1->shakeFrameCount_44_ <= 0) {
-            arg1->isShaking_134_ = 1;
-            memcpy(&arg1->shakeOffset_138_, &arg0->shakeOffset_4_, sizeof(Vector3fix));
+        if (cameraCommandPlayer->shakeFrameCount_44_ <= 0) {
+            cameraCommandPlayer->isShaking_134_ = 1;
+            memcpy(&cameraCommandPlayer->shakeOffset_138_, &command->shakeOffset_4_, sizeof(Vector3fix));
         }
-        memcpy(&arg1->unshakenEye_144_, &arg1->eye_4c_, sizeof(Vector3fix));
-        memcpy(&arg1->unshakenTarget_150_, &arg1->target_58_, sizeof(Vector3fix));
-        if (arg1->shakeFrameCount_44_ % 4 == 0) {
-            Vector3fix_Add(&arg1->eye_4c_, &arg1->shakeOffset_138_, &arg1->eye_4c_);
-            Vector3fix_Add(&arg1->target_58_, &arg1->shakeOffset_138_, &arg1->target_58_);
-        } else if (arg1->shakeFrameCount_44_ % 4 == 2) {
-            Vector3fix_Subtract(&arg1->eye_4c_, &arg1->shakeOffset_138_, &arg1->eye_4c_);
-            Vector3fix_Subtract(&arg1->target_58_, &arg1->shakeOffset_138_, &arg1->target_58_);
-            Vector3fix var1;
-            Vector3fixDivideScalar(&arg0->shakeOffset_4_, arg0->duration_1c_ << 12, &var1);
-            Vector3fixMultiplyScalar(&var1, arg1->shakeFrameCount_44_ << 12, &var1);
-            Vector3fix_Subtract(&var1, &arg1->shakeOffset_138_, &arg0->shakeOffset_4_);
+        memcpy(&cameraCommandPlayer->unshakenEye_144_, &cameraCommandPlayer->eye_4c_, sizeof(Vector3fix));
+        memcpy(&cameraCommandPlayer->unshakenTarget_150_, &cameraCommandPlayer->target_58_, sizeof(Vector3fix));
+        if (cameraCommandPlayer->shakeFrameCount_44_ % 4 == 0) {
+            Vector3fix_Add(&cameraCommandPlayer->eye_4c_, &cameraCommandPlayer->shakeOffset_138_, &cameraCommandPlayer->eye_4c_);
+            Vector3fix_Add(&cameraCommandPlayer->target_58_, &cameraCommandPlayer->shakeOffset_138_, &cameraCommandPlayer->target_58_);
+        } else if (cameraCommandPlayer->shakeFrameCount_44_ % 4 == 2) {
+            Vector3fix_Subtract(&cameraCommandPlayer->eye_4c_, &cameraCommandPlayer->shakeOffset_138_, &cameraCommandPlayer->eye_4c_);
+            Vector3fix_Subtract(&cameraCommandPlayer->target_58_, &cameraCommandPlayer->shakeOffset_138_, &cameraCommandPlayer->target_58_);
+            Vector3fix scaledOffset;
+            Vector3fixDivideScalar(&command->shakeOffset_4_, command->duration_1c_ << 12, &scaledOffset);
+            Vector3fixMultiplyScalar(&scaledOffset, cameraCommandPlayer->shakeFrameCount_44_ << 12, &scaledOffset);
+            Vector3fix_Subtract(&scaledOffset, &cameraCommandPlayer->shakeOffset_138_, &command->shakeOffset_4_);
         }
-        arg1->shakeFrameCount_44_++;
+        cameraCommandPlayer->shakeFrameCount_44_++;
     }
     return 1;
 }

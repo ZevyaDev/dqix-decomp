@@ -7,10 +7,10 @@ struct Struct_02033f6c {
     unsigned short unknown_6_;
 };
 
-extern "C" void func_02033f7c(struct Struct_02033f6c* arg0, struct Struct_02033f6c* arg1);
+extern "C" void CopySurfaceAttributes_02033f7c(struct Struct_02033f6c* destination, struct Struct_02033f6c* source);
 
 // USA: SetWallAttributes_02033fa8
 extern "C" ARM void SetWallAttributes_02033fa8(void* object, struct Struct_02033f6c* wallAttributes) {
     *((unsigned char*)object + 0xe0) |= 0x80;
-    func_02033f7c((struct Struct_02033f6c*)((char*)object + 0x11c), wallAttributes);
+    CopySurfaceAttributes_02033f7c((struct Struct_02033f6c*)((char*)object + 0x11c), wallAttributes);
 }

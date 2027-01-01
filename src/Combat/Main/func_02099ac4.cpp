@@ -2,7 +2,7 @@
 #include "Resource/Script.h"
 
 struct Struct_0201c1c8 {
-    int unknown_0_;
+    int type_0_;
     union {
         int unknown_0_;
         float unknown1_0_;
@@ -11,13 +11,13 @@ struct Struct_0201c1c8 {
 
 extern unsigned short gHairColorPalettes_02109928[10][2];
 
-// USA: func_02099ac4
-extern "C" ARM int func_02099ac4(Struct_0201c1c8* arg0) {
-    int var0, var1;
-    for (var0 = 0; var0 < 10; var0++) {
-        for (var1 = 0; var1 < 2; var1++) {
-            gHairColorPalettes_02109928[var0][var1] = (unsigned short)((Script::Parameter*)arg0)->ToInt();
-            arg0++;
+// USA: RunSetHairColorPalettesCommand_02099ac4
+extern "C" ARM int RunSetHairColorPalettesCommand_02099ac4(Struct_0201c1c8* params) {
+    int i, j;
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 2; j++) {
+            gHairColorPalettes_02109928[i][j] = (unsigned short)((Script::Parameter*)params)->ToInt();
+            params++;
         }
     }
     return 1;

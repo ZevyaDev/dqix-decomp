@@ -21,15 +21,15 @@ struct Struct_020d2c00_2 {
 void CleanCacheRange(const void* addr, unsigned int size);
 
 extern "C" {
-    void func_020d21f8();
-    void func_020d220c();
+    void LockSoundDataMutex_020d21f8();
+    void UnlockSoundDataMutex_020d220c();
 }
 
 // USA: func_020d2c00
 extern "C" ARM void func_020d2c00(Struct_020d2c00_2* arg0) {
     Struct_020d2c00_3* var0;
     int var1;
-    func_020d21f8();
+    LockSoundDataMutex_020d21f8();
     var0 = &arg0->links_18_[0];
     var1 = 0;
     do {
@@ -54,5 +54,5 @@ extern "C" ARM void func_020d2c00(Struct_020d2c00_2* arg0) {
         var1++;
         var0++;
     } while (var1 < 4);
-    func_020d220c();
+    UnlockSoundDataMutex_020d220c();
 }

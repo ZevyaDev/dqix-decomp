@@ -49,7 +49,7 @@ extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
 extern "C" int StartBeffEffect_02055660(Struct_02055660*, int, int, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 Nitro3DRenderContext* GetModel3DContext(Model3D*);
-extern "C" void func_020e2fdc(Nitro3DRenderCommandHandler*);
+extern "C" void ApplyFreeBillboardMatrix_020e2fdc(Nitro3DRenderCommandHandler*);
 extern const char gOffsetBoneName_020e7d90[];
 extern const Vector3i gEffectSharedModelScale_020e7d84;
 
@@ -99,7 +99,7 @@ extern "C" ARM int StartEffectInFreeSlot_02057fd8(Struct_02057fd8_3* effectManag
             Nitro3DNameList* boneNameList = renderContext->model ? &renderContext->model->boneList : 0;
             int offsetBoneIndex = boneNameList ? Nitro3D_GetNameListIndex((const Nitro3DNameList*)(boneNameList), (const char*)(gOffsetBoneName_020e7d90)) : -1;
             if (offsetBoneIndex >= 0) {
-                Nitro3D_SetRenderHook(renderContext, func_020e2fdc, 0, 7, 1);
+                Nitro3D_SetRenderHook(renderContext, ApplyFreeBillboardMatrix_020e2fdc, 0, 7, 1);
             }
         }
     } else {

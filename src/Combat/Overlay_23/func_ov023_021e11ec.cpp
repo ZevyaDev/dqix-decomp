@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/Script.h"
 
-struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_021e12cc {
     int pNext_0_;
@@ -15,7 +15,7 @@ struct Struct_021e12cc {
     unsigned char subcategory_f_;
 };
 extern "C" void InitItemSortListEntry_ov023_021e12cc(struct Struct_021e12cc* entry);
-extern "C" void func_ov023_021e1410(void* arg0, struct Struct_021e12cc* arg1);
+extern "C" void AddItemSortListEntry_ov023_021e1410(void* sortList, struct Struct_021e12cc* entry);
 
 struct Struct_ov023_021ffa34_2 {
     short idFilterCount_0_;
@@ -26,30 +26,30 @@ struct Struct_ov023_021ffa34_2 {
 };
 extern struct Struct_ov023_021ffa34_2 gItemSortListScriptContext_ov023_021ffa34;
 
-// USA: func_ov023_021e11ec
-extern "C" ARM int func_ov023_021e11ec(void* arg0) {
-    struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
-    short var1 = (short)((Script::Parameter*)var0)->ToInt();
+// USA: AppendItemSortListEntryFromScript_ov023_021e11ec
+extern "C" ARM int AppendItemSortListEntryFromScript_ov023_021e11ec(void* params) {
+    struct Struct_0201c1c8* entryParams = (struct Struct_0201c1c8*)params;
+    short itemId = (short)((Script::Parameter*)entryParams)->ToInt();
 
     if (gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_ != 0 && gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_ != 0) {
-        int var2 = 0;
-        short var3;
-        for (var3 = 0; var3 < gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_; var3++) {
-            if (var1 == gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_[var3]) {
-                var2 = 1;
+        int isInIdFilter = 0;
+        short i;
+        for (i = 0; i < gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_; i++) {
+            if (itemId == gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_[i]) {
+                isInIdFilter = 1;
                 break;
             }
         }
-        if (var2 == 0) return 1;
+        if (isInIdFilter == 0) return 1;
     }
 
-    struct Struct_021e12cc var4;
-    InitItemSortListEntry_ov023_021e12cc(&var4);
-    var4.itemId_8_ = var1;
-    var4.typeSortIndex_a_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
-    var4.nameSortIndex_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
-    var4.category_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x18)))->ToInt();
-    var4.subcategory_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x20)))->ToInt();
-    func_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.pSortList_c_, &var4);
+    struct Struct_021e12cc entry;
+    InitItemSortListEntry_ov023_021e12cc(&entry);
+    entry.itemId_8_ = itemId;
+    entry.typeSortIndex_a_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)entryParams + 8)))->ToInt();
+    entry.nameSortIndex_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)entryParams + 0x10)))->ToInt();
+    entry.category_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)entryParams + 0x18)))->ToInt();
+    entry.subcategory_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)entryParams + 0x20)))->ToInt();
+    AddItemSortListEntry_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.pSortList_c_, &entry);
     return 1;
 }

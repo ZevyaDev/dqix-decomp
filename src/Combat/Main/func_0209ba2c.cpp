@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/Script.h"
 
-struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; int unknown_4_; };
 
 struct FieldEncounterGroupList_02073ec4_2;
 extern "C" void SetFieldEncounterGroupSettings_0209be28(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId, int* settings);

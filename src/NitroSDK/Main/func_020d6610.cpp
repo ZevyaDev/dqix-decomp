@@ -6,7 +6,7 @@
 
 
 
-extern "C" int func_020d6884(void*, int, int, int);
+extern "C" int GetConsoleRecordAddress_020d6884(void*, int, int, int);
 extern "C" int Memcpy16Bit_020ca3b8(int, int, int);
 extern "C" void func_020ca390(int, void*, unsigned int);
 unsigned int DisableIRQInterrupts();
@@ -44,7 +44,7 @@ extern "C" ARM void func_020d6610(struct Struct_020d5fd0* arg0, int arg1, int ar
         var2 = (var2 + 1) & 3;
         if (!(arg0->buffers_0_[var2].unknown_0_ & var0)) return;
     }
-    int var3 = func_020d6884(arg0, var1, (int)&arg0->buffers_0_[var2] + 4, arg1);
+    int var3 = GetConsoleRecordAddress_020d6884(arg0, var1, (int)&arg0->buffers_0_[var2] + 4, arg1);
     if (arg2 != 0) {
         Memcpy16Bit_020ca3b8(arg2, var3, arg0->unknown_800_.recordSize_10_);
     } else {

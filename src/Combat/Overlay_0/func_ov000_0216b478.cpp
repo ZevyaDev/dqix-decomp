@@ -12,7 +12,7 @@ extern struct BACTParseState_ov000_02184264_2 gBACTParseState_ov000_02184264;
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void AppendBACTCommand_ov000_02169b78(void*);
 
-struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; int unknown_4_; };
 
 struct Struct_0201c3a4;
 

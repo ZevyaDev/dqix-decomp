@@ -2,7 +2,7 @@
 #include "Resource/Script.h"
 
 struct Struct_0201c1c8 {
-    int unknown_0_;
+    int type_0_;
     union { int unknown_0_; float unknown1_0_; } unknown_4_;
 };
 extern "C" void AddMinimapPiece_02027910(void*, int, int, int, int);

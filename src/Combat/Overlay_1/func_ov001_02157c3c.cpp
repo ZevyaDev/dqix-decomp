@@ -28,46 +28,46 @@ struct Struct_ov001_02157c3c_2 {
     int isEyePlacedByOrbit_a24_;
 };
 
-// USA: func_ov001_02157c3c
-extern "C" ARM int func_ov001_02157c3c(Struct_ov001_02157c3c* arg0, Struct_ov001_02157c3c_2* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = var0->GetTickCount() << 12;
-    int var2 = arg0->duration_1c_;
-    if (var2 == 0) {
-        memcpy(&arg1->eye_4c_, &arg0->eye_4_, sizeof(Vector3fix));
-        memcpy(&arg1->target_58_, &arg0->target_10_, sizeof(Vector3fix));
-        arg1->viewElapsedTicks_38_ = 0;
+// USA: UpdateCameraMoveCommand_ov001_02157c3c
+extern "C" ARM int UpdateCameraMoveCommand_ov001_02157c3c(Struct_ov001_02157c3c* command, Struct_ov001_02157c3c_2* cameraCommandPlayer) {
+    GameState* gameState = GameState::GetInstance();
+    int tickCount = gameState->GetTickCount() << 12;
+    int duration = command->duration_1c_;
+    if (duration == 0) {
+        memcpy(&cameraCommandPlayer->eye_4c_, &command->eye_4_, sizeof(Vector3fix));
+        memcpy(&cameraCommandPlayer->target_58_, &command->target_10_, sizeof(Vector3fix));
+        cameraCommandPlayer->viewElapsedTicks_38_ = 0;
         return 0;
     }
-    if (arg1->viewElapsedTicks_38_ <= 0) {
-        Vector3fix var3;
-        int var4 = var2 << 13;
-        Vector3fix_Subtract(&arg0->eye_4_, &arg1->eye_4c_, &var3);
-        arg1->eyeVelocity_b4_.x = fix32_Divide(var3.x, var4);
-        arg1->eyeVelocity_b4_.y = fix32_Divide(var3.y, var4);
-        arg1->eyeVelocity_b4_.z = fix32_Divide(var3.z, var4);
-        Vector3fix_Subtract(&arg0->target_10_, &arg1->target_58_, &var3);
-        arg1->targetVelocity_c0_.x = fix32_Divide(var3.x, var4);
-        arg1->targetVelocity_c0_.y = fix32_Divide(var3.y, var4);
-        arg1->targetVelocity_c0_.z = fix32_Divide(var3.z, var4);
-        memcpy(&arg1->lastEyeVelocity_110_, &arg1->eyeVelocity_b4_, sizeof(Vector3fix));
-        memcpy(&arg1->lastTargetVelocity_11c_, &arg1->targetVelocity_c0_, sizeof(Vector3fix));
-        arg1->isEyePlacedByOrbit_a24_ = arg0->unknown_20_;
+    if (cameraCommandPlayer->viewElapsedTicks_38_ <= 0) {
+        Vector3fix delta;
+        int durationTicks = duration << 13;
+        Vector3fix_Subtract(&command->eye_4_, &cameraCommandPlayer->eye_4c_, &delta);
+        cameraCommandPlayer->eyeVelocity_b4_.x = fix32_Divide(delta.x, durationTicks);
+        cameraCommandPlayer->eyeVelocity_b4_.y = fix32_Divide(delta.y, durationTicks);
+        cameraCommandPlayer->eyeVelocity_b4_.z = fix32_Divide(delta.z, durationTicks);
+        Vector3fix_Subtract(&command->target_10_, &cameraCommandPlayer->target_58_, &delta);
+        cameraCommandPlayer->targetVelocity_c0_.x = fix32_Divide(delta.x, durationTicks);
+        cameraCommandPlayer->targetVelocity_c0_.y = fix32_Divide(delta.y, durationTicks);
+        cameraCommandPlayer->targetVelocity_c0_.z = fix32_Divide(delta.z, durationTicks);
+        memcpy(&cameraCommandPlayer->lastEyeVelocity_110_, &cameraCommandPlayer->eyeVelocity_b4_, sizeof(Vector3fix));
+        memcpy(&cameraCommandPlayer->lastTargetVelocity_11c_, &cameraCommandPlayer->targetVelocity_c0_, sizeof(Vector3fix));
+        cameraCommandPlayer->isEyePlacedByOrbit_a24_ = command->unknown_20_;
     }
-    Vector3fix var5 = arg1->eyeVelocity_b4_;
-    Vector3fix var6 = arg1->targetVelocity_c0_;
-    Vector3fixMultiplyScalar(&var5, var1, &var5);
-    Vector3fixMultiplyScalar(&var6, var1, &var6);
-    Vector3fix_Add(&arg1->eye_4c_, &var5, &arg1->eye_4c_);
-    Vector3fix_Add(&arg1->target_58_, &var6, &arg1->target_58_);
-    arg1->isEyePlacedByOrbit_a24_ = arg0->unknown_20_;
-    arg1->viewElapsedTicks_38_ += var0->GetTickCount();
-    if (arg1->viewElapsedTicks_38_ >= arg0->duration_1c_ << 1) {
-        if (arg0->unknown_24_ != 0) {
-            memcpy(&arg1->eye_4c_, &arg0->eye_4_, sizeof(Vector3fix));
-            memcpy(&arg1->target_58_, &arg0->target_10_, sizeof(Vector3fix));
+    Vector3fix eyeStep = cameraCommandPlayer->eyeVelocity_b4_;
+    Vector3fix targetStep = cameraCommandPlayer->targetVelocity_c0_;
+    Vector3fixMultiplyScalar(&eyeStep, tickCount, &eyeStep);
+    Vector3fixMultiplyScalar(&targetStep, tickCount, &targetStep);
+    Vector3fix_Add(&cameraCommandPlayer->eye_4c_, &eyeStep, &cameraCommandPlayer->eye_4c_);
+    Vector3fix_Add(&cameraCommandPlayer->target_58_, &targetStep, &cameraCommandPlayer->target_58_);
+    cameraCommandPlayer->isEyePlacedByOrbit_a24_ = command->unknown_20_;
+    cameraCommandPlayer->viewElapsedTicks_38_ += gameState->GetTickCount();
+    if (cameraCommandPlayer->viewElapsedTicks_38_ >= command->duration_1c_ << 1) {
+        if (command->unknown_24_ != 0) {
+            memcpy(&cameraCommandPlayer->eye_4c_, &command->eye_4_, sizeof(Vector3fix));
+            memcpy(&cameraCommandPlayer->target_58_, &command->target_10_, sizeof(Vector3fix));
         }
-        arg1->viewElapsedTicks_38_ = 0;
+        cameraCommandPlayer->viewElapsedTicks_38_ = 0;
         return 0;
     }
     return 1;

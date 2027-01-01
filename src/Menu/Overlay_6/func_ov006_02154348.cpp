@@ -29,7 +29,7 @@ struct Struct_ov006_02154348 {
     char unknown_1e4_[0x8a0];
     SafeAllocator itemSpriteAllocators_a84_[4];
     char unknown_ad4_[0x10];
-    char unknown_ae4_[Enum_ov006_02154348_1948];
+    char itemInfoPanel_ae4_[Enum_ov006_02154348_1948];
     SafeAllocator* pItemInfoPanelAllocator_1280_;
     SafeAllocator* unknown_1284_;
 };
@@ -40,43 +40,43 @@ void SetItemInfoPanelCharacterDataBuffer_ov023_021dbfa8(void*, void*);
 void ResetLayout_ov023_021e20c0(void*);
 void InitTextWindow_0204c684(void*);
 }
-// USA: func_ov006_02154348
-extern "C" ARM void func_ov006_02154348(Struct_ov006_02154348* arg0, SafeAllocator* arg1, void* arg2)
+// USA: AllocateKrakPotMainScreenBuffers_ov006_02154348
+extern "C" ARM void AllocateKrakPotMainScreenBuffers_ov006_02154348(Struct_ov006_02154348* krakPotMainScreen, SafeAllocator* allocator, void* characterData)
 {
-    arg0->pAllocators_180_ = (SafeAllocator*)arg1->Allocate(0x78);
-    arg0->pItemDataAllocator_184_ = (SafeAllocator*)arg1->Allocate(0x14);
-    arg0->pNextItemDataAllocator_188_ = (SafeAllocator*)arg1->Allocate(0x14);
-    arg0->unknown_1c4_ = (unsigned char*)arg1->Allocate(0x80);
-    arg0->pLayout_1c8_ = arg1->Allocate(Enum_ov006_02154348_76);
-    arg0->pBGLayers_1cc_ = (char (*)[0x20])arg1->Allocate(0x40);
-    arg0->pWindows_1d0_ = (char (*)[0xe0])arg1->Allocate(0xe0);
-    arg0->pMenuLayout_1d4_ = static_cast<MenuLayout_0207f7f0*>(arg1->Allocate(Enum_ov006_02154348_64));
-    arg0->pMetatiles_1e0_ = (char (*)[0x28])arg1->Allocate(0x2a8);
-    arg0->pItemDataAllocator_184_->CreateTypeA(arg1->Allocate(0x258), 0x258);
-    arg0->pNextItemDataAllocator_188_->CreateTypeA(arg1->Allocate(0x258), 0x258);
-    arg0->pItemDataAllocator_184_->Reset();
-    arg0->pNextItemDataAllocator_188_->Reset();
-    arg0->pItemInfoPanelAllocator_1280_ = (SafeAllocator*)arg1->Allocate(0x14);
-    arg0->unknown_1284_ = (SafeAllocator*)arg1->Allocate(0x14);
-    arg0->pItemInfoPanelAllocator_1280_->CreateTypeA(arg1->Allocate(0x1e00), 0x1e00);
-    arg0->pItemInfoPanelAllocator_1280_->Reset();
-    arg0->unknown_1284_->CreateTypeA(arg1->Allocate(0x80), 0x80);
-    arg0->unknown_1284_->Reset();
-    AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0->unknown_ae4_, arg0->pItemInfoPanelAllocator_1280_);
-    SetItemInfoPanelCharacterDataBuffer_ov023_021dbfa8(arg0->unknown_ae4_, arg2);
-    for (unsigned char var0 = 0; var0 < 6; var0++) {
-        unsigned int var1 = gKrakPotMainScreenAllocatorSizes_ov006_0215ff7c[var0];
-        arg0->pAllocators_180_[var0].CreateTypeA(arg1->Allocate(var1), var1);
-        arg0->pAllocators_180_[var0].Reset();
+    krakPotMainScreen->pAllocators_180_ = (SafeAllocator*)allocator->Allocate(0x78);
+    krakPotMainScreen->pItemDataAllocator_184_ = (SafeAllocator*)allocator->Allocate(0x14);
+    krakPotMainScreen->pNextItemDataAllocator_188_ = (SafeAllocator*)allocator->Allocate(0x14);
+    krakPotMainScreen->unknown_1c4_ = (unsigned char*)allocator->Allocate(0x80);
+    krakPotMainScreen->pLayout_1c8_ = allocator->Allocate(Enum_ov006_02154348_76);
+    krakPotMainScreen->pBGLayers_1cc_ = (char (*)[0x20])allocator->Allocate(0x40);
+    krakPotMainScreen->pWindows_1d0_ = (char (*)[0xe0])allocator->Allocate(0xe0);
+    krakPotMainScreen->pMenuLayout_1d4_ = static_cast<MenuLayout_0207f7f0*>(allocator->Allocate(Enum_ov006_02154348_64));
+    krakPotMainScreen->pMetatiles_1e0_ = (char (*)[0x28])allocator->Allocate(0x2a8);
+    krakPotMainScreen->pItemDataAllocator_184_->CreateTypeA(allocator->Allocate(0x258), 0x258);
+    krakPotMainScreen->pNextItemDataAllocator_188_->CreateTypeA(allocator->Allocate(0x258), 0x258);
+    krakPotMainScreen->pItemDataAllocator_184_->Reset();
+    krakPotMainScreen->pNextItemDataAllocator_188_->Reset();
+    krakPotMainScreen->pItemInfoPanelAllocator_1280_ = (SafeAllocator*)allocator->Allocate(0x14);
+    krakPotMainScreen->unknown_1284_ = (SafeAllocator*)allocator->Allocate(0x14);
+    krakPotMainScreen->pItemInfoPanelAllocator_1280_->CreateTypeA(allocator->Allocate(0x1e00), 0x1e00);
+    krakPotMainScreen->pItemInfoPanelAllocator_1280_->Reset();
+    krakPotMainScreen->unknown_1284_->CreateTypeA(allocator->Allocate(0x80), 0x80);
+    krakPotMainScreen->unknown_1284_->Reset();
+    AllocateItemInfoPanelBuffers_ov023_021dbfd0(krakPotMainScreen->itemInfoPanel_ae4_, krakPotMainScreen->pItemInfoPanelAllocator_1280_);
+    SetItemInfoPanelCharacterDataBuffer_ov023_021dbfa8(krakPotMainScreen->itemInfoPanel_ae4_, characterData);
+    for (unsigned char i = 0; i < 6; i++) {
+        unsigned int allocatorSize = gKrakPotMainScreenAllocatorSizes_ov006_0215ff7c[i];
+        krakPotMainScreen->pAllocators_180_[i].CreateTypeA(allocator->Allocate(allocatorSize), allocatorSize);
+        krakPotMainScreen->pAllocators_180_[i].Reset();
     }
-    for (unsigned char var2 = 0; var2 < 4; var2++) {
-        arg0->itemSpriteAllocators_a84_[var2].CreateTypeA(arg1->Allocate(0x280), 0x280);
-        arg0->itemSpriteAllocators_a84_[var2].Reset();
+    for (unsigned char i = 0; i < 4; i++) {
+        krakPotMainScreen->itemSpriteAllocators_a84_[i].CreateTypeA(allocator->Allocate(0x280), 0x280);
+        krakPotMainScreen->itemSpriteAllocators_a84_[i].Reset();
     }
-    arg0->unknown_1c4_[0] = 0;
-    ResetLayout_ov023_021e20c0(arg0->pLayout_1c8_);
-    for (unsigned char var3 = 0; var3 < 2; var3++) ((BGLayer*)(arg0->pBGLayers_1cc_[var3]))->Reset();
-    for (unsigned char var4 = 0; var4 < 1; var4++) InitTextWindow_0204c684(arg0->pWindows_1d0_[var4]);
-    ResetMenuLayout_0207f84c(arg0->pMenuLayout_1d4_);
-    for (unsigned char var5 = 0; var5 < 17; var5++) ((OBJSpriteSet::Metatile*)(arg0->pMetatiles_1e0_[var5]))->Reset();
+    krakPotMainScreen->unknown_1c4_[0] = 0;
+    ResetLayout_ov023_021e20c0(krakPotMainScreen->pLayout_1c8_);
+    for (unsigned char i = 0; i < 2; i++) ((BGLayer*)(krakPotMainScreen->pBGLayers_1cc_[i]))->Reset();
+    for (unsigned char i = 0; i < 1; i++) InitTextWindow_0204c684(krakPotMainScreen->pWindows_1d0_[i]);
+    ResetMenuLayout_0207f84c(krakPotMainScreen->pMenuLayout_1d4_);
+    for (unsigned char i = 0; i < 17; i++) ((OBJSpriteSet::Metatile*)(krakPotMainScreen->pMetatiles_1e0_[i]))->Reset();
 }

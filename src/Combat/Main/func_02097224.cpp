@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" int func_02096f78(unsigned char*);
+extern "C" int GetMonsterInfoId_02096f78(unsigned char*);
 
 struct Struct_02097054_6;
 struct Struct_02097054_5;
@@ -8,5 +8,5 @@ extern "C" struct Struct_02097054_6* BinarySearchMonsterInfoTable_020971a8(struc
 
 // USA: FindMonsterInfo_02097224
 extern "C" ARM struct Struct_02097054_6* FindMonsterInfo_02097224(struct Struct_02097054_5* monsterInfoTable, int monsterId) {
-    return BinarySearchMonsterInfoTable_020971a8(monsterInfoTable, monsterId, (Type_020971a8)func_02096f78);
+    return BinarySearchMonsterInfoTable_020971a8(monsterInfoTable, monsterId, (Type_020971a8)GetMonsterInfoId_02096f78);
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/Script.h"
 
-struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_0201d530 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
@@ -22,21 +22,21 @@ struct Struct_0209ba70_2 {
     struct Struct_0201c1c8 scaleParameter_8_;
 };
 
-// USA: func_0209ba70
-extern "C" ARM int func_0209ba70(struct Struct_0209ba70_2* arg0) {
-    struct Struct_0209ba70 var0;
+// USA: RunAppendFieldEncounterMonsterCommand_0209ba70
+extern "C" ARM int RunAppendFieldEncounterMonsterCommand_0209ba70(struct Struct_0209ba70_2* params) {
+    struct Struct_0209ba70 monster;
     if (gFieldEncounterScriptContext_02109bb0->isCollecting_14_ == 0) {
         return 1;
     }
-    *(int*)&var0 = ((Script::Parameter*)&arg0->packedMonsterIdParameter_0_)->ToInt();
-    if (arg0->scaleParameter_8_.unknown_0_ == 2) {
-        var0.scale_2_ = (short)(int)(((Script::Parameter*)((struct Struct_0201d530*)&arg0->scaleParameter_8_))->ToFloat() * 4096.0f);
-    } else if (arg0->scaleParameter_8_.unknown_0_ == 1) {
-        var0.scale_2_ = (short)(((Script::Parameter*)&arg0->scaleParameter_8_)->ToInt() << 12);
+    *(int*)&monster = ((Script::Parameter*)&params->packedMonsterIdParameter_0_)->ToInt();
+    if (params->scaleParameter_8_.type_0_ == 2) {
+        monster.scale_2_ = (short)(int)(((Script::Parameter*)((struct Struct_0201d530*)&params->scaleParameter_8_))->ToFloat() * 4096.0f);
+    } else if (params->scaleParameter_8_.type_0_ == 1) {
+        monster.scale_2_ = (short)(((Script::Parameter*)&params->scaleParameter_8_)->ToInt() << 12);
     }
-    if (var0.scale_2_ == 0) {
-        var0.scale_2_ = 0x1000;
+    if (monster.scale_2_ == 0) {
+        monster.scale_2_ = 0x1000;
     }
-    AppendFieldEncounterMonster_0209be44(gFieldEncounterScriptContext_02109bb0->pGroups_0_, gFieldEncounterScriptContext_02109bb0->currentGroupId_18_, &var0);
+    AppendFieldEncounterMonster_0209be44(gFieldEncounterScriptContext_02109bb0->pGroups_0_, gFieldEncounterScriptContext_02109bb0->currentGroupId_18_, &monster);
     return 1;
 }

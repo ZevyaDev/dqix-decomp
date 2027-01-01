@@ -78,7 +78,7 @@ void* memset(void*, int, unsigned int);
 void InitYesNoWindow_020e2490(void*, int, int, void*, SafeAllocator*, int, int);
 void InitTextWindow_0204c684(void*);
 void InitKrakPotMainScreen_ov006_02154614(void*);
-void func_ov006_02154348(Struct_ov006_02154348*, SafeAllocator*, void*);
+void AllocateKrakPotMainScreenBuffers_ov006_02154348(Struct_ov006_02154348*, SafeAllocator*, void*);
 void SetKrakPotMainScreenOpenedFromRecords_ov006_021553a8(void*);
 void GetAllAlchemyRecipeStates_020ac234(Struct_ov006_021576a0_2*);
 }
@@ -128,7 +128,7 @@ extern "C" ARM void AllocateKrakPotMenuBuffers_ov006_021576a0(Struct_ov006_02157
         recipeState->unknown_2_2_ = 0;
     }
     InitKrakPotMainScreen_ov006_02154614(menu->pKrakPotMainScreen_10_);
-    func_ov006_02154348(menu->pKrakPotMainScreen_10_, allocator, characterData);
+    AllocateKrakPotMainScreenBuffers_ov006_02154348(menu->pKrakPotMainScreen_10_, allocator, characterData);
     ((Struct_ov006_021576a0*)menu->pKrakPotMainScreen_10_)->pCharacterData_1a4_ = menu->pCharacterData_8_;
     ((Struct_ov006_021576a0*)menu->pKrakPotMainScreen_10_)->pItemNames_1ac_ = menu->itemNames_170_;
     ((Struct_ov006_021576a0*)menu->pKrakPotMainScreen_10_)->pStringList_1b0_ = menu->stringList_158_;

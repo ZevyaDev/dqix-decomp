@@ -21,25 +21,25 @@ struct Struct_02109a54 {
 
 extern struct Struct_02109a54 gWeaponPlacements_02109a54[];
 
-// USA: func_02099ef4
-extern "C" ARM int func_02099ef4(struct Struct_02099ef4* arg0) {
-    int var0;
-    struct Struct_02109a54* var1;
-    struct Struct_02099ef4* var2;
+// USA: RunSetWeaponPlacementCommand_02099ef4
+extern "C" ARM int RunSetWeaponPlacementCommand_02099ef4(struct Struct_02099ef4* params) {
+    int weaponType;
+    struct Struct_02109a54* placement;
+    struct Struct_02099ef4* nextParam;
 
-    var0 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var1 = &gWeaponPlacements_02109a54[var0];
-    var1->weaponType_0_ = (unsigned char)var0;
+    weaponType = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    placement = &gWeaponPlacements_02109a54[weaponType];
+    placement->weaponType_0_ = (unsigned char)weaponType;
 
-    var1->stowedBoneSlot_1_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 1)))->ToInt();
+    placement->stowedBoneSlot_1_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 1)))->ToInt();
 
-    var2 = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 2)))->ToVec3fix16((Vector3s*)var1->stowedPosition_2_);
-    var2 = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)var2))->ToVec3fix16((Vector3s*)var1->stowedRotation_8_);
+    nextParam = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)(params + 2)))->ToVec3fix16((Vector3s*)placement->stowedPosition_2_);
+    nextParam = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)nextParam))->ToVec3fix16((Vector3s*)placement->stowedRotation_8_);
 
-    var1->heldBoneSlot_e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)var2))->ToInt();
+    placement->heldBoneSlot_e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)nextParam))->ToInt();
 
-    var2 = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)(var2 + 1)))->ToVec3fix16((Vector3s*)var1->heldPosition_10_);
-    (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)var2))->ToVec3fix16((Vector3s*)var1->heldRotation_16_);
+    nextParam = (struct Struct_02099ef4*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)(nextParam + 1)))->ToVec3fix16((Vector3s*)placement->heldPosition_10_);
+    (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)nextParam))->ToVec3fix16((Vector3s*)placement->heldRotation_16_);
 
     return 1;
 }

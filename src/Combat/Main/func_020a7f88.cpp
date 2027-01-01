@@ -11,7 +11,7 @@ struct Struct_020a7f88;
 extern "C" void ResetArrivalPoint_020a810c(Struct_020a7f88* arrivalPoint);
 extern "C" void ResetTeleportDestination_020a8128(unsigned char* destination);
 
-struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
+struct Struct_0201c1c8 { int type_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_0201c3a4 { int unknown_0_; void* unknown_4_; };
 

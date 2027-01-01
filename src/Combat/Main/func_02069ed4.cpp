@@ -3,10 +3,10 @@
 
 struct Struct_02069ed4 { void* pOutput_0_; };
 
-// USA: func_02069ed4
-extern "C" ARM int func_02069ed4(struct Struct_02069ed4* arg0) {
-    void* var0 = arg0->pOutput_0_;
-    unsigned short var1 = 0xff14;
-    memcpy(var0, &var1, 2);
+// USA: ApplyYesTag_02069ed4
+extern "C" ARM int ApplyYesTag_02069ed4(struct Struct_02069ed4* output) {
+    void* destination = output->pOutput_0_;
+    unsigned short code = 0xff14;
+    memcpy(destination, &code, 2);
     return 2;
 }
