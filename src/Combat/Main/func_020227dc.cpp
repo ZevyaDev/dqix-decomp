@@ -85,7 +85,7 @@ struct Struct_020fdc4c_7 {
     char unknown_c_[0x10 - 0xc];
     void* pSubScreenDisplay_10_;
 };
-extern struct Struct_020fdc4c_7 gStagedPartyHPLevelColor_020fdc4c;
+extern struct Struct_020fdc4c_7 data_020fdc4c;
 
 // USA: LoadWorldMapDisplay_020227dc
 extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDisplay) {
@@ -166,8 +166,8 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     loader->GetLoadedFileByID(subScreenDisplay->worldMapScriptLoadTaskId_a28_, &fileData, &length);
 
     struct Struct_0201f040 script;
-    gStagedPartyHPLevelColor_020fdc4c.pSubScreenDisplay_10_ = subScreenDisplay;
-    gStagedPartyHPLevelColor_020fdc4c.pAllocator_8_ = allocator;
+    data_020fdc4c.pSubScreenDisplay_10_ = subScreenDisplay;
+    data_020fdc4c.pAllocator_8_ = allocator;
     ((Script*)&script)->Initialize();
     ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gWorldMapScriptOpcodes_020ef498);
     ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)fileData, (int)length);

@@ -7475,7 +7475,7 @@ gZone3D_020fb3f0 kind:bss addr:0x020fb11c
 gMapListScriptContext_020fdc14 kind:bss addr:0x020fd980
 gZoneFeatureScriptContext_020fdc20 kind:bss addr:0x020fd98c
 gBMDJScriptContext_020fdc40 kind:bss addr:0x020fd9ac
-gStagedPartyHPLevelColor_020fdc4c kind:bss addr:0x020fd9b8
+data_020fdc4c kind:bss addr:0x020fd9b8
 data_020fdc54 kind:bss addr:0x020fd9bc
 gWorldMapBlinkTimer_020fdc58 kind:bss addr:0x020fd9c0
 gMinimapSubScreenDisplay_020fdc5c kind:bss addr:0x020fd9c4

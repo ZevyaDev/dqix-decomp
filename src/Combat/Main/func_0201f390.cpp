@@ -9,6 +9,6 @@ extern "C" void AllocateWorldMapEntries_02027b10(void* subScreenDisplay, int cap
 extern "C" ARM int func_0201f390(Script::Parameter* arg0) {
     const Script::Parameter* var0 = arg0;
     int var1 = var0[0].ToInt();
-    AllocateWorldMapEntries_02027b10(gStagedPartyHPLevelColor_020fdc4c.pSubScreenDisplay_10_, var1);
+    AllocateWorldMapEntries_02027b10(data_020fdc4c.pSubScreenDisplay_10_, var1);
     return 1;
 }

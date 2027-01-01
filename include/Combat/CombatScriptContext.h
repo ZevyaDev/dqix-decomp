@@ -15,4 +15,4 @@ struct Struct_020fdc4c {
     char* pSubScreenDisplay_10_;
 };
 
-extern Struct_020fdc4c gStagedPartyHPLevelColor_020fdc4c;
+extern Struct_020fdc4c data_020fdc4c;

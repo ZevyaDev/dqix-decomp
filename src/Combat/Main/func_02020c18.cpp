@@ -14,7 +14,7 @@ SafeAllocator* data_020fdc54;
 #if !defined(jpn)
 char* data_020fdc50;
 #endif
-Struct_020fdc4c_6 gStagedPartyHPLevelColor_020fdc4c;
+Struct_020fdc4c_6 data_020fdc4c;
 char* gMinimapSubScreenDisplay_020fdc5c;
 
 extern Script::OpcodeLookupEntry gMinimapScriptOpcodes_020ef510[];
@@ -50,7 +50,7 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
 
 void force_data_into_file_section(void)
 {
-    gStagedPartyHPLevelColor_020fdc4c.unknown_0_ = 0;
+    data_020fdc4c.unknown_0_ = 0;
 #if !defined(jpn)
     data_020fdc50 = 0;
 #endif
