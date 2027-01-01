@@ -54,5 +54,9 @@ struct ActionTables_02108e10 {
 extern "C" ActionTables_02108e10* GetActionTables_020797dc();
 
 extern "C" void LoadActionTables_02079900(ActionTables_02108e10* actionTables, SafeAllocator* allocator);
-extern "C" void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* arg1, SafeAllocator* arg2);
+extern "C" void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* arg1
+#if !defined(jpn)
+                            , SafeAllocator* arg2
+#endif
+);
 
