@@ -302,7 +302,7 @@ extern "C" void func_ov017_021c4664(int arg0, struct Struct_ov009_0218aa28 arg1,
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void SendPartyEventState_ov017_021d035c(unsigned char isInEvent, unsigned char leaderObjectIndex, unsigned char isGroupHidden);
-extern "C" void func_ov017_021d257c(unsigned char arg0, int arg1);
+extern "C" void QueueMinimapMarkerVisibilityPacket_ov017_021d257c(unsigned char memberIndex, int arg1);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 int IsBrightnessTransitionActive(GameResources*);
@@ -320,7 +320,7 @@ extern "C" void* GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void SetLocalWirelessPlayerDisconnected_0202c5bc(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void SwitchFieldZone_ov017_0219d250(void* gameResources, unsigned char arg1);
-extern "C" int func_020bc0f8(int arg0, int arg1);
+extern "C" int CountPlayingSoundEffects_020bc0f8(int archiveEntryIndex, int fileEntryIndex);
 extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int requestedPosition, int requestedFacing, int isForced);
 extern "C" int ActivateZone_02028a54(struct Struct_ov017_0219dc90_2* activeZones, int zoneId);
 struct ActiveZone_020fdd44;
@@ -384,7 +384,7 @@ extern "C" int FindZoneEntryEvent_0208dc00(Struct_02013fb4*, int, int);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void SetUpZoneEntryEventTask_ov017_021bba08(struct Struct_ov017_0219e384_11* eventTask, void* mapListEntry);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
-extern "C" void func_ov017_021d23bc(unsigned short arg0);
+extern "C" void QueueArrivalEventIdPacket_ov017_021d23bc(unsigned short arrivalEventId);
 extern "C" void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle);
 struct Struct_020a27cc;
 extern "C" void SetFarFollowCameraView_020a27cc(Struct_020a27cc*);
@@ -529,7 +529,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				struct Struct_ov017_0219e384_6* party = (struct Struct_ov017_0219e384_6*)GetParty_02010828(gameState);
 				int i;
 				for (i = 0; i < party->memberCount_f7c_; i++) {
-					func_ov017_021d257c(party->memberObjectIndices_f78_[i], 0);
+					QueueMinimapMarkerVisibilityPacket_ov017_021d257c(party->memberObjectIndices_f78_[i], 0);
 				}
 			}
 			if (*(unsigned char*)(gameResources + Enum_ov017_0219e384_17129) != 0) {
@@ -616,7 +616,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		char* activeGrotto;
 		int var40;
 
-		if (func_020bc0f8(0x64, 15) > 0) {
+		if (CountPlayingSoundEffects_020bc0f8(0x64, 15) > 0) {
 			return;
 		}
 		if (zone->unknown_424_ != 0) {
@@ -927,7 +927,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		zoneEntry->lastScriptedBattleId_1e_ = -1;
 		eventTask = *(struct Struct_ov017_0219e384_11**)(gameResources + Enum_ov017_0219e384_14132);
 		if (eventTask->isQueued_2_ == 0 || eventTask->unknown_9c_ != 0 || eventTask->eventId_8_ == 0) {
-			func_ov017_021d23bc(0xffff);
+			QueueArrivalEventIdPacket_ov017_021d23bc(0xffff);
 		}
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
 			if (var61 != 0) {

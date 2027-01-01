@@ -7,7 +7,7 @@ struct Struct_0200fd38_4 {
 
 struct Struct_ov024_021eda78_3 {
     char unknown_0_[0x138];
-    struct Struct_0200fd38_4* unknown_138_;
+    struct Struct_0200fd38_4* pCurrentStats_138_;
 };
 
 struct Struct_0200fd38_3;
@@ -40,11 +40,11 @@ struct Struct_ov024_021eda78_2;
 extern "C" int HasBackAtchaStance_ov024_021edca4(Struct_ov024_021eda78_2*);
 
 static inline int inline_ov024_021eda78(struct Struct_ov024_021eda78_3* arg0) {
-    return arg0->unknown_138_->stance_21_ == 1;
+    return arg0->pCurrentStats_138_->stance_21_ == 1;
 }
 
 static inline int inline_ov024_021eda78_2(struct Struct_ov024_021eda78_3* arg0) {
-    return arg0->unknown_138_->stance_21_ == 2;
+    return arg0->pCurrentStats_138_->stance_21_ == 2;
 }
 
 // USA: HasStanceOrMagicalEffect_ov024_021eda78

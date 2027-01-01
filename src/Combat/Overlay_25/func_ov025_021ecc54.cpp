@@ -35,7 +35,7 @@ struct Struct_ov025_021ecc54_3 {
     struct Struct_ov025_021ebb90_6 unknown_0_[12];
     unsigned char displayCount_300_;
     unsigned char unknown_301_;
-    unsigned short unknown_302_;
+    unsigned short isCameraFocusedOnCombatant_302_;
     short unknown_304_;
     unsigned char unknown_306_;
     unsigned char unknown_307_;
@@ -82,7 +82,7 @@ struct Struct_ov025_021ecc54_2 {
     short reviveSoundEffectIndex_1e_;
     unsigned int soundEffectTime_20_;
     unsigned short unknown_24_;
-    unsigned short unknown_26_;
+    unsigned short displayFlags_26_;
     unsigned short effectTransformFlags_28_;
     short unknown_2a_;
     short unknown_2c_;
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
     var0[1] = arg1->unknown_0_->actorCount_8_;
 
     for (int var2 = 0; var2 < 2; var2++) {
-        if (arg1->unknown_26_ & gResultDisplaySideSkipFlags_ov025_021ef010[var2]) continue;
+        if (arg1->displayFlags_26_ & gResultDisplaySideSkipFlags_ov025_021ef010[var2]) continue;
         for (int var3 = 0; var3 < var0[var2]; var3++) {
             struct Struct_ov025_021ecc54* var4 = arg1->unknown_0_;
             int var5 = -1;
@@ -174,9 +174,9 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             var1.pAction_0_ = (int)arg1->unknown_0_;
             var1.entryIndex_4_0_ = var3;
             var1.entryKind_4_6_ = gResultDisplaySides_ov025_021ef008[var2];
-            if (arg1->unknown_26_ & 0x10) {
+            if (arg1->displayFlags_26_ & 0x10) {
                 var1.entryKind_4_6_ = 2;
-            } else if (arg1->unknown_26_ & 0x20) {
+            } else if (arg1->displayFlags_26_ & 0x20) {
                 var1.entryKind_4_6_ = 3;
             }
             var1.shownListOrder_5_ = 6;
@@ -241,6 +241,6 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             AddResultDisplay_ov025_021ed0b8(arg0, &var1);
         }
     }
-    arg0->unknown_302_ = arg1->unknown_24_;
+    arg0->isCameraFocusedOnCombatant_302_ = arg1->unknown_24_;
     if (arg0->displayCount_300_ != 0) arg0->unknown_310_ = 0;
 }

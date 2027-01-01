@@ -7,7 +7,7 @@ struct Struct_ov031_0223b228_2 {
 
 struct Struct_ov031_0223b228 {
 	unsigned char unknown_0_[0x100];
-	Struct_ov031_0223b228_2 unknown_100_[3];
+	Struct_ov031_0223b228_2 receivedMessages_100_[3];
 	unsigned char unknown_1cc_[0x34];
 	unsigned short blockIndex_200_;
 	unsigned short unknown_202_;
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0223b228(void) {
 		if (var1 == 0) {
 			continue;
 		}
-		Struct_ov031_0223b228_2* var2 = (Struct_ov031_0223b228_2*)((char*)gSettingsTransfer_ov031_02290d20->unknown_100_ + var0 * sizeof(Struct_ov031_0223b228_2));
+		Struct_ov031_0223b228_2* var2 = (Struct_ov031_0223b228_2*)((char*)gSettingsTransfer_ov031_02290d20->receivedMessages_100_ + var0 * sizeof(Struct_ov031_0223b228_2));
 		if (var0 != 1) {
 			continue;
 		}

@@ -12,7 +12,7 @@ struct Struct_ov025_021e1ff4 {
 struct Struct_ov025_021e1ff4_2 {
     unsigned char combatantIndex_0_;
     char unknown_1_[3];
-    int unknown_4_;
+    int isDisplaced_4_;
     unsigned char* pCombatant_8_;
 };
 
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov025_021e1ff4(unsigned char* arg0, int arg1, unsigned 
                 var4 = GetCombatantCell_020493a4(var2);
             }
             if (var4 == arg0[var0]) {
-                arg5[var1].unknown_4_ = 1;
+                arg5[var1].isDisplaced_4_ = 1;
                 SetCombatantReservedCell_020493dc(var2, 0xff);
             }
         }

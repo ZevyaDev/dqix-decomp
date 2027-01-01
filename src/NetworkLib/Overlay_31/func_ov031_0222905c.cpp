@@ -5,7 +5,7 @@ struct Struct_ov031_02290c5c {
     unsigned char cursorIndex_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_[6];
-    Struct_ov031_0222905c* unknown_8_;
+    Struct_ov031_0222905c* pOAMEntry_8_;
 };
 extern Struct_ov031_02290c5c gOptionsPage_ov031_02290c5c;
 
@@ -31,9 +31,9 @@ extern "C" ARM void func_ov031_0222905c(void) {
     LoadSubBG1Screen_ov031_022373b4(3);
     ShowSubScreenMessage_ov031_0222336c(0x39, -1, 0);
     Struct_ov031_0222905c* var0 = (Struct_ov031_0222905c*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x5b);
-    gOptionsPage_ov031_02290c5c.unknown_8_ = var0;
+    gOptionsPage_ov031_02290c5c.pOAMEntry_8_ = var0;
     var0->attributes_0_ = (var0->attributes_0_ & 0xfe00ff00) | 0x84 | 0xe00000;
-    var0 = gOptionsPage_ov031_02290c5c.unknown_8_;
+    var0 = gOptionsPage_ov031_02290c5c.pOAMEntry_8_;
     var0->tileAttributes_4_ = (unsigned short)((var0->tileAttributes_4_ & ~0xc00) | 0xc00);
     unsigned char var1 = gOptionsPage_ov031_02290c5c.cursorIndex_0_;
     ShowCornerCursor_ov031_022237dc(gOptionsCursorPositions_ov031_02248e12[var1 * 4], data_ov031_02248e16[var1 * 4], data_ov031_02248e14[var1 * 4], data_ov031_02248e18[var1 * 4]);

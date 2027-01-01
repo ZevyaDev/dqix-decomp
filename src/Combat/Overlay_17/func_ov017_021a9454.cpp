@@ -54,7 +54,7 @@ struct Struct_ov017_021a9454_3 {
     int scriptedBattleId_28_;
     int battleZoneId_2c_;
     char unknown_30_[0x6c - 0x30];
-    short unknown_6c_;
+    short ladderFeatureId_6c_;
     char unknown_6e_[2];
 };
 
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
         zoneEntry->battleZoneId_2c_ = -1;
         zoneEntry->lastScriptedBattleId_1e_ = -1;
         zoneEntry->hasEntrySound_c_ = 0;
-        zoneEntry->unknown_6c_ = -1;
+        zoneEntry->ladderFeatureId_6c_ = -1;
         zoneEntry->zoneId_0_ = (short)task->destinationZoneId_c_;
         zoneEntry->isZoneChangeRequested_2_ = 1;
         zoneEntry->hasPosition_7_ = 1;

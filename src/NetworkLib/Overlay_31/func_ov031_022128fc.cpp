@@ -15,7 +15,7 @@ typedef void (*Type_ov031_022128fc_2)(void*);
 extern "C" int InitializeDownloadClient_ov031_0223e6c0(Type_ov031_022128fc, Type_ov031_022128fc_2, const char*, const char*, const void*, const void*, void*);
 
 struct Struct_ov031_022128fc {
-    void (*unknown_0_)(int, int, int);
+    void (*pCallback_0_)(int, int, int);
     char unknown_4_[4];
     char unknown_8_[32];
     char unknown_28_[32];
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_022128fc() {
             int var6;
             GetNetworkErrorKindAndCode_ov031_022119b0(&var6);
             SetNetworkError_ov031_02211b08(14, var6);
-            gDownloadClientWork_ov031_0224e5c0->unknown_0_(0, 3, -1);
+            gDownloadClientWork_ov031_0224e5c0->pCallback_0_(0, 3, -1);
             return;
         }
         if (var2 == 5) ReportDownloadResult_ov031_022127c0(0, 6, -1);

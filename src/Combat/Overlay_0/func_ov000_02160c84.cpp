@@ -18,7 +18,7 @@ struct MessageWindow_020444e0 {
 struct Struct_ov000_02160c84 {
 #if defined(jpn)
     char unknown_0_[0xe24];
-    int unknown_ea8_;
+    int state_ea8_;
     char unknown_e28_[0x371c - 0xe28];
     char unknown_3760_[0x5768 - 0x371c];
     void* pAllocationWindows_5574_;
@@ -32,7 +32,7 @@ struct Struct_ov000_02160c84 {
     char unknown_57e8_[0x71ec - 0x57e8];
 #else
     char unknown1_0_[0xea8];
-    int unknown_ea8_;
+    int state_ea8_;
     char unknown_eac_[0x3760 - 0xeac];
     char unknown_3760_[0x5574 - 0x3760];
     void* pAllocationWindows_5574_;
@@ -84,7 +84,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
         }
         DrawBattleNumberPopups_0203a0b4(GetBattleNumberPopups_02039e70());
         DrawChainDisplay_ov000_0218251c(battleScene->unknown_6ffc_);
-        if (battleScene->unknown_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
+        if (battleScene->state_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
             DrawEnemyTargetCursors_ov026_021dddcc(battleScene);
         }
     }

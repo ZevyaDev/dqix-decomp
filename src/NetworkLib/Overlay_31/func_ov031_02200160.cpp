@@ -1428,7 +1428,7 @@ struct Struct_ov031_02202334 {
     char unknown_2e_[2];
     unsigned int acknowledgedSequence_30_;
 };
-struct Struct_ov031_02202334_2 { unsigned short unknown_0_[2]; unsigned short dataPositionHigh_4_; unsigned short dataPositionLow_6_; unsigned short acknowledgedPositionHigh_8_; unsigned short acknowledgedPositionLow_a_; unsigned short unknown_c_; unsigned short unknown_e_; };
+struct Struct_ov031_02202334_2 { unsigned short unknown_0_[2]; unsigned short dataPositionHigh_4_; unsigned short dataPositionLow_6_; unsigned short acknowledgedPositionHigh_8_; unsigned short acknowledgedPositionLow_a_; unsigned short unknown_c_; unsigned short remoteWindow_e_; };
 
 #define Swap16_02202334(value) (unsigned short)(((value) >> 8) | ((value) << 8))
 
@@ -1442,7 +1442,7 @@ extern "C" ARM void func_ov031_02202334(void* arg0, Struct_ov031_02202334_2* arg
     CycleCurrentPriorityContexts();
     var0->receiveSequence_24_ = (((unsigned int)Swap16_02202334(arg1->dataPositionHigh_4_) << 16) | Swap16_02202334(arg1->dataPositionLow_6_)) + 1;
     var0->acknowledgedSequence_30_ = ((unsigned int)Swap16_02202334(arg1->acknowledgedPositionHigh_8_) << 16) | Swap16_02202334(arg1->acknowledgedPositionLow_a_);
-    var0->remoteWindow_2c_ = Swap16_02202334(arg1->unknown_e_);
+    var0->remoteWindow_2c_ = Swap16_02202334(arg1->remoteWindow_e_);
     ReadTCPSegmentSizeLimit_ov031_02201e70(arg1, var0);
     SendAcknowledgement_ov031_02201f84((int)var0, 0);
     var0->unknown_8_ = 4;
@@ -1477,7 +1477,7 @@ struct Struct_ov031_0220242c_2 {
     unsigned short acknowledgedPositionLow_a_;
     unsigned char headerLength_c_;
     unsigned char flags_d_;
-    unsigned short unknown_e_;
+    unsigned short remoteWindow_e_;
 };
 
 #define Swap16_0220242c(value) (unsigned short)(((value) >> 8) | ((value) << 8))
@@ -1498,7 +1498,7 @@ extern "C" ARM void func_ov031_0220242c(void* arg0, Struct_ov031_0220242c_2* arg
         SendAcknowledgement_ov031_02201f84((int)var0, 0);
         return;
     }
-    var0->remoteWindow_2c_ = Swap16_0220242c(arg1->unknown_e_);
+    var0->remoteWindow_2c_ = Swap16_0220242c(arg1->remoteWindow_e_);
     switch (var0->unknown_8_) {
     case 0:
     case 2:

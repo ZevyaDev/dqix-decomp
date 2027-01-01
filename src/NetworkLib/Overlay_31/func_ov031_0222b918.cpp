@@ -3,7 +3,7 @@
 struct Struct_ov031_0222b918_2 {
 	unsigned short unknown_0_;
 	unsigned short unknown_2_;
-	unsigned short unknown_4_;
+	unsigned short tileAttributes_4_;
 };
 struct Struct_ov031_0222b918 {
 	unsigned char unknown_0_[0x10];
@@ -41,14 +41,14 @@ extern "C" ARM void func_ov031_0222b918(void) {
 	}
 	for (var1 = 0; var1 < sizeof(gAccessPointSecurityIconSpriteIds_ov031_02248eac); var1++) {
 		CopySpriteOAMEntries_ov031_0223bdb0(0, gAccessPointSecurityIconSpriteIds_ov031_02248eac[var1], gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[0]);
-		gAccessPointListPage_ov031_02290c8c.pWork_4_->securityIconTiles_42_[var1] = gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[0]->unknown_4_ & 0x3ff;
+		gAccessPointListPage_ov031_02290c8c.pWork_4_->securityIconTiles_42_[var1] = gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[0]->tileAttributes_4_ & 0x3ff;
 	}
 	for (var1 = 0; var1 < sizeof(data_ov031_02248eb0); var1++) {
 		CopySpriteOAMEntries_ov031_0223bdb0(0, data_ov031_02248eb0[var1], gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[0]);
-		gAccessPointListPage_ov031_02290c8c.pWork_4_->signalIconTiles_48_[var1] = gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[0]->unknown_4_ & 0x3ff;
+		gAccessPointListPage_ov031_02290c8c.pWork_4_->signalIconTiles_48_[var1] = gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[0]->tileAttributes_4_ & 0x3ff;
 	}
 	for (var1 = 0; var1 < var0; var1++) {
-		gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[var1]->unknown_4_ = (gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[var1]->unknown_4_ & ~0xc00) | 0xc00;
-		gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[var1]->unknown_4_ = (gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[var1]->unknown_4_ & ~0xc00) | 0xc00;
+		gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[var1]->tileAttributes_4_ = (gAccessPointListPage_ov031_02290c8c.pWork_4_->securityOAMEntries_10_[var1]->tileAttributes_4_ & ~0xc00) | 0xc00;
+		gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[var1]->tileAttributes_4_ = (gAccessPointListPage_ov031_02290c8c.pWork_4_->signalOAMEntries_24_[var1]->tileAttributes_4_ & ~0xc00) | 0xc00;
 	}
 }

@@ -12,7 +12,7 @@ extern const char gDataPathFormat_ov001_02165745[];
 struct Struct_ov001_021658b8_7 {
     int pAllocator_0_;
     char unknown_4_[0x8c - 0x4];
-    unsigned char unknown_8c_;
+    unsigned char messageText_8c_;
 };
 extern Struct_ov001_021658b8_7 data_ov001_021658b8;
 extern int gEventMessageTable_ov001_021658d8;
@@ -39,6 +39,6 @@ extern "C" ARM int func_ov001_0215e1cc(void* arg0) {
     if (var3 != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }
-    data_ov001_021658b8.unknown_8c_ = 0;
+    data_ov001_021658b8.messageText_8c_ = 0;
     return 1;
 }

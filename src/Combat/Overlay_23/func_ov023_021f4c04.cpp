@@ -198,7 +198,7 @@ extern "C" void StartMessage_0204500c(void* window, const char* text, int isDraw
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
-extern "C" void func_ov017_021cbfb8(unsigned short arg0, unsigned char arg1);
+extern "C" void QueueWipeoutMessageSkipPacket_ov017_021cbfb8(unsigned short fieldMonsterId, unsigned char arg1);
 extern "C" void StopJingle_0209c7fc(void* manager);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -302,7 +302,7 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
             if (messageWindow->unknown_998_ != 0) return;
         }
         if (IsInParty_02086ef0((Party_02048150*)party, battleScene->unknown_2a0_->unknown_2a_)) {
-            func_ov017_021cbfb8(battleScene->unknown_2a0_->fieldMonsterId_8_, 1);
+            QueueWipeoutMessageSkipPacket_ov017_021cbfb8(battleScene->unknown_2a0_->fieldMonsterId_8_, 1);
         }
         *(unsigned char*)((char*)gameState + REGION_LAYOUT(0x54c8, 0x5728)) = 0;
         StopJingle_0209c7fc(&gMusicManager_02109bf4);

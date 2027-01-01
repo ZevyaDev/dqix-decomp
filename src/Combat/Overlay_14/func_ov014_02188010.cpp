@@ -104,7 +104,7 @@ extern "C" void PlayNextMonsterAnimation_ov014_02184e3c(unsigned char*);
 
 extern "C" {
 void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList);
-void func_ov014_021884cc(Struct_ov014_02186bc8* arg0);
+void OpenDefeatedMonsterListCategoryWindow_ov014_021884cc(Struct_ov014_02186bc8* defeatedMonsterList);
 void OpenDefeatedMonsterListSortWindow_ov014_0218854c(Struct_ov014_02186bc8* defeatedMonsterList);
 void ShowDefeatedMonsterNameListPage_ov014_021885bc(Struct_ov014_02186bc8* defeatedMonsterList);
 Struct_ov014_02184f78* SelectDefeatedMonsterListCursorItem_ov014_021873a0(Struct_ov014_02186bc8* defeatedMonsterList);
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
             return;
         defeatedMonsterList->pPageFirstItem_bc_ = defeatedMonsterList->pFirstListItem_b8_;
         OpenDefeatedMonsterListHeaderWindow_ov014_02188330(defeatedMonsterList);
-        func_ov014_021884cc(defeatedMonsterList);
+        OpenDefeatedMonsterListCategoryWindow_ov014_021884cc(defeatedMonsterList);
         OpenDefeatedMonsterListSortWindow_ov014_0218854c(defeatedMonsterList);
         defeatedMonsterList->activeWindowId_170_ = 5;
         defeatedMonsterList->nameCursorTextId_176_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);

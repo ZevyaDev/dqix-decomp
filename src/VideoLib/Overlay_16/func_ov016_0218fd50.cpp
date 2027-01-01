@@ -9,7 +9,7 @@ extern "C" int func_020ca4b4(void*, void*, int);
 
 struct Struct_ov016_0219d1c0_4 {
     unsigned char unknown_0_[0x4];
-    void* unknown_4_;
+    void* pCodeTable_4_;
     unsigned char unknown_8_[0x4];
     unsigned int freeDTCMSize_c_;
     void* pNextFreeDTCM_10_;
@@ -20,11 +20,11 @@ extern unsigned char gMovieDecoderCodeTable_ov016_02193e78[1];
 
 // USA: func_ov016_0218fd50
 extern "C" ARM void* func_ov016_0218fd50(void) {
-    if (gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_4_ != NULL)
+    if (gMovieDecoderTCMAllocator_ov016_0219d1c0.pCodeTable_4_ != NULL)
         goto done;
     if (gMovieDecoderTCMAllocator_ov016_0219d1c0.freeDTCMSize_c_ < 0x2100)
         goto fallback;
-    gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_4_ = gMovieDecoderTCMAllocator_ov016_0219d1c0.pNextFreeDTCM_10_;
+    gMovieDecoderTCMAllocator_ov016_0219d1c0.pCodeTable_4_ = gMovieDecoderTCMAllocator_ov016_0219d1c0.pNextFreeDTCM_10_;
     func_020ca4b4(gMovieDecoderCodeTable_ov016_02193e78, gMovieDecoderTCMAllocator_ov016_0219d1c0.pNextFreeDTCM_10_, 0x2100);
     gMovieDecoderTCMAllocator_ov016_0219d1c0.pNextFreeDTCM_10_ = (unsigned char*)gMovieDecoderTCMAllocator_ov016_0219d1c0.pNextFreeDTCM_10_ + 0x2100;
     gMovieDecoderTCMAllocator_ov016_0219d1c0.freeDTCMSize_c_ -= 0x2100;
@@ -32,5 +32,5 @@ extern "C" ARM void* func_ov016_0218fd50(void) {
 fallback:
     return gMovieDecoderCodeTable_ov016_02193e78;
 done:
-    return gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_4_;
+    return gMovieDecoderTCMAllocator_ov016_0219d1c0.pCodeTable_4_;
 }

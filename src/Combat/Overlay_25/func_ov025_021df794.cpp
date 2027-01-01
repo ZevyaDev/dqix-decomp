@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021df794_2 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char stepIndex_0_;
+    unsigned char alpha_1_;
 };
 
 struct Struct_ov025_021df794 {
@@ -14,35 +14,35 @@ struct Struct_ov025_021df794 {
     unsigned char nextEntryIndex_18b_;
 };
 
-// USA: func_ov025_021df794
-extern "C" ARM void func_ov025_021df794(Struct_ov025_021df794* arg0) {
-    if (arg0->remainingArrowCount_18a_ != 0) {
-        int var0 = arg0->nextEntryIndex_18b_ - 1;
-        if (var0 < 0) {
-            var0 = 9;
+// USA: UpdateTargetArrows_ov025_021df794
+extern "C" ARM void UpdateTargetArrows_ov025_021df794(Struct_ov025_021df794* targetArrows) {
+    if (targetArrows->remainingArrowCount_18a_ != 0) {
+        int previousEntryIndex = targetArrows->nextEntryIndex_18b_ - 1;
+        if (previousEntryIndex < 0) {
+            previousEntryIndex = 9;
         }
-        if (arg0->entries_176_[var0].unknown_1_ < 0x1c) {
-            int var1 = arg0->nextEntryIndex_18b_ % 10;
-            Struct_ov025_021df794_2* var2 = &arg0->entries_176_[var1];
-            var2->unknown_1_ = 0x1f;
-            var2->unknown_0_ = arg0->nextEntryIndex_18b_;
-            arg0->nextEntryIndex_18b_++;
-            arg0->remainingArrowCount_18a_--;
-            if (arg0->nextEntryIndex_18b_ >= 10) {
-                arg0->nextEntryIndex_18b_ = 0;
+        if (targetArrows->entries_176_[previousEntryIndex].alpha_1_ < 0x1c) {
+            int entryIndex = targetArrows->nextEntryIndex_18b_ % 10;
+            Struct_ov025_021df794_2* nextEntry = &targetArrows->entries_176_[entryIndex];
+            nextEntry->alpha_1_ = 0x1f;
+            nextEntry->stepIndex_0_ = targetArrows->nextEntryIndex_18b_;
+            targetArrows->nextEntryIndex_18b_++;
+            targetArrows->remainingArrowCount_18a_--;
+            if (targetArrows->nextEntryIndex_18b_ >= 10) {
+                targetArrows->nextEntryIndex_18b_ = 0;
             }
         }
     }
-    if (arg0->remainingArrowCount_18a_ == 0) {
-        arg0->unknown_170_ = 1;
+    if (targetArrows->remainingArrowCount_18a_ == 0) {
+        targetArrows->unknown_170_ = 1;
     }
-    for (int var3 = 0; var3 < 10; var3++) {
-        Struct_ov025_021df794_2* var4 = &arg0->entries_176_[var3];
-        if (var4->unknown_1_ != 0) {
-            if (var4->unknown_1_ > 2) {
-                var4->unknown_1_ -= 2;
+    for (int i = 0; i < 10; i++) {
+        Struct_ov025_021df794_2* entry = &targetArrows->entries_176_[i];
+        if (entry->alpha_1_ != 0) {
+            if (entry->alpha_1_ > 2) {
+                entry->alpha_1_ -= 2;
             } else {
-                var4->unknown_1_ = 0;
+                entry->alpha_1_ = 0;
             }
         }
     }

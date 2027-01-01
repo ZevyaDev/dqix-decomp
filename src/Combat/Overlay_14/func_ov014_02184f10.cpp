@@ -7,22 +7,22 @@ struct Struct_ov014_02184f10 {
     int pMonsterListEntry_50_;
     int pPreviousMonsterListEntry_54_;
     char unknown_58_[0x7c - 0x58];
-    unsigned char unknown_7c_;
+    unsigned char state_7c_;
     char unknown_7d_[0x81 - 0x7d];
-    unsigned char unknown_81_;
+    unsigned char flags_81_;
 };
 
 extern "C" void StartMonsterPageLoad_ov014_02184f78(struct Struct_ov014_02184f10* monsterPage, int monsterListItem, int monsterListEntry, int isNewMonster);
 
 // USA: func_ov014_02184f10
 extern "C" ARM void func_ov014_02184f10(struct Struct_ov014_02184f10* arg0, int arg1, int arg2) {
-    if (!arg0->unknown_7c_) {
+    if (!arg0->state_7c_) {
         return;
     }
     if (arg0->pPreviousMonsterListItem_4c_ != arg0->pMonsterListItem_48_) {
         arg0->pPreviousMonsterListItem_4c_ = arg0->pMonsterListItem_48_;
         arg0->pPreviousMonsterListEntry_54_ = arg0->pMonsterListEntry_50_;
-        arg0->unknown_81_ |= 0x20;
+        arg0->flags_81_ |= 0x20;
     }
     if (arg1 == 0 || arg2 == 0) {
         arg0->pMonsterListItem_48_ = arg1;

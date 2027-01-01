@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/IPC.h"
 
-extern "C" void func_020d12e4(void);
+extern "C" void ClearGBAHeaderAcknowledgedAndInitGBALockOwnerId_020d12e4(void);
 void InitializeInterProcessorCommunication(void);
 bool IsIPCCommandHandlerRegistered(int command, IPCSide side);
 void SetArm9IPCCommandHandler(int command, IPCCommandHandler handler);
@@ -26,7 +26,7 @@ extern int gGBASlotWorkerContext_02112240;
 extern "C" ARM void func_020d15fc(void) {
     if (_ZZ15inline_020d16b0vE1s.unknown_8_ != 0) return;
     _ZZ15inline_020d16b0vE1s.unknown_8_ = 1;
-    func_020d12e4();
+    ClearGBAHeaderAcknowledgedAndInitGBALockOwnerId_020d12e4();
     _ZZ15inline_020d16b0vE1s.unknown_c_ = 0;
     InitializeInterProcessorCommunication();
     do {

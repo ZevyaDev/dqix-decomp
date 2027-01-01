@@ -25,7 +25,7 @@ struct Struct_0209c3b4_2 {
     void* musicHandle_bc_;                 // 0xbc
     void* unknown_c0_;                   // 0xc0
     void* unknown_c4_;                     // 0xc4
-    struct Struct_0209c3b4 unknown_c8_;       // 0xc8
+    struct Struct_0209c3b4 musicFlags_c8_;       // 0xc8
     unsigned char unknown_c9_;                // 0xc9
     short unknown_ca_;                          // 0xca
     unsigned char unknown_cc_;                    // 0xcc
@@ -37,7 +37,7 @@ struct Struct_0209c3b4_2 {
 extern "C" ARM void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int musicIndex) {
     if (manager->musicState_b0_ == 2) return;
     if (manager->musicState_b0_ == 1 && musicIndex == manager->musicIndex_b8_) return;
-    if (manager->unknown_c8_.unknown_0_2_) return;
+    if (manager->musicFlags_c8_.unknown_0_2_) return;
     if (manager->jingleIndex_ce_ > -1) {
         StopJingleAndResumeMusic_0209c73c((struct Struct_02109bf4_5*)manager);
     }
@@ -50,6 +50,6 @@ extern "C" ARM void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int mu
     }
     manager->musicIndex_b8_ = (short)musicIndex;
     manager->jingleIndex_ce_ = -1;
-    manager->unknown_c8_.unknown_0_2_ = manager->unknown_c8_.unknown_0_3_;
-    manager->unknown_c8_.unknown_0_3_ = 0;
+    manager->musicFlags_c8_.unknown_0_2_ = manager->musicFlags_c8_.unknown_0_3_;
+    manager->musicFlags_c8_.unknown_0_3_ = 0;
 }

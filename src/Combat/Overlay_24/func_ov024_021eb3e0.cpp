@@ -9,32 +9,32 @@ struct Struct_ov024_021eb3e0 {
 	unsigned char coupDeGraceTurnsLeft_3b_4_ : 4;
 };
 
-// USA: func_ov024_021eb3e0
-extern "C" ARM void func_ov024_021eb3e0(void* arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-	if (var1 == NULL) {
+// USA: SetCoupDeGraceTurnsByLevel_ov024_021eb3e0
+extern "C" ARM void SetCoupDeGraceTurnsByLevel_ov024_021eb3e0(void* actionRunner, int combatantIndex) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndex);
+	if (partyMember == NULL) {
 		return;
 	}
-	struct Struct_ov024_021eb3e0* var2;
-	unsigned short var3 = GetLevel_0202053c(var1);
-	if (var3 >= 0x4b) {
-		var2 = (struct Struct_ov024_021eb3e0*)var1->currentStats_;
-		var2->coupDeGraceTurnsLeft_3b_4_ = 0xa;
+	struct Struct_ov024_021eb3e0* stats;
+	unsigned short level = GetLevel_0202053c(partyMember);
+	if (level >= 0x4b) {
+		stats = (struct Struct_ov024_021eb3e0*)partyMember->currentStats_;
+		stats->coupDeGraceTurnsLeft_3b_4_ = 0xa;
 		return;
 	}
-	var3 = GetLevel_0202053c(var1);
-	if (var3 >= 0x32) {
-		var2 = (struct Struct_ov024_021eb3e0*)var1->currentStats_;
-		var2->coupDeGraceTurnsLeft_3b_4_ = 0x9;
+	level = GetLevel_0202053c(partyMember);
+	if (level >= 0x32) {
+		stats = (struct Struct_ov024_021eb3e0*)partyMember->currentStats_;
+		stats->coupDeGraceTurnsLeft_3b_4_ = 0x9;
 		return;
 	}
-	var3 = GetLevel_0202053c(var1);
-	if (var3 >= 0x19) {
-		var2 = (struct Struct_ov024_021eb3e0*)var1->currentStats_;
-		var2->coupDeGraceTurnsLeft_3b_4_ = 0x8;
+	level = GetLevel_0202053c(partyMember);
+	if (level >= 0x19) {
+		stats = (struct Struct_ov024_021eb3e0*)partyMember->currentStats_;
+		stats->coupDeGraceTurnsLeft_3b_4_ = 0x8;
 	} else {
-		var2 = (struct Struct_ov024_021eb3e0*)var1->currentStats_;
-		var2->coupDeGraceTurnsLeft_3b_4_ = 0x7;
+		stats = (struct Struct_ov024_021eb3e0*)partyMember->currentStats_;
+		stats->coupDeGraceTurnsLeft_3b_4_ = 0x7;
 	}
 }

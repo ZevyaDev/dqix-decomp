@@ -7,7 +7,7 @@ struct Struct_021016e0 {
     unsigned char unknown_3e_[2];
     unsigned short unknown_40_;
     unsigned char unknown_42_[2];
-    unsigned int unknown_44_;
+    unsigned int gameId_44_;
     unsigned char unknown_48_[3];
     unsigned char unknown_4b_;
     unsigned char unknown_4c_[0x74];
@@ -71,7 +71,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
                 int var3 = 0;
                 if (var2->gameInfoLength_3c_ >= 0x10) var3 = inline_0202cefc(var2);
                 if (var3 == 0) continue;
-                if (var2->unknown_44_ != gWirelessHostSettings_02101640.gameId_8_) continue;
+                if (var2->gameId_44_ != gWirelessHostSettings_02101640.gameId_8_) continue;
                 switch (var2->unknown_4b_ & 3) {
                 case 1:
                     VectorizedInvertedMemcpy(var2, &gSelectedWirelessHost_021016e0, 0xc0);

@@ -7,7 +7,7 @@ struct AllocatorUnion;
 extern "C" {
     void func_020c8368(void);
     void func_020c36ec(void);
-    void func_020c36f0(void);
+    void InitDisplayHardware_020c36f0(void);
     void InitializePowerControl_020ce270(void);
     void InitializeClock_020cf020(void);
     void _Z20Initialize64BitTimerv(void);
@@ -36,7 +36,7 @@ extern "C" ARM void InitSystem_02012c34(void) {
     func_020c8368();
     func_020c36ec();
     data_020f2270 = 0;
-    func_020c36f0();
+    InitDisplayHardware_020c36f0();
     InitializePowerControl_020ce270();
     InitializeClock_020cf020();
     _Z20Initialize64BitTimerv();

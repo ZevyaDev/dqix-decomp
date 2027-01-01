@@ -12,8 +12,8 @@ struct Struct_ov014_021893e4 {
 	unsigned short firstHauntIndex_2_0_ : 12;
 };
 
-// USA: func_ov014_021893e4
-extern "C" ARM int* func_ov014_021893e4(struct Struct_ov014_021893e4_2* arg0, struct Struct_ov014_021893e4* arg1) {
-	if (!arg1) return NULL;
-	return arg0->pData_c_ + arg0->groupCount_0_ + arg1->firstHauntIndex_2_0_;
+// USA: GetFirstMonsterHaunt_ov014_021893e4
+extern "C" ARM int* GetFirstMonsterHaunt_ov014_021893e4(struct Struct_ov014_021893e4_2* monsterHaunts, struct Struct_ov014_021893e4* monsterHauntsEntry) {
+	if (!monsterHauntsEntry) return NULL;
+	return monsterHaunts->pData_c_ + monsterHaunts->groupCount_0_ + monsterHauntsEntry->firstHauntIndex_2_0_;
 }

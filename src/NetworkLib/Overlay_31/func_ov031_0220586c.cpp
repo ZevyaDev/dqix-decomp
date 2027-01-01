@@ -10,7 +10,7 @@ void UnlockMutex(Mutex*);
 
 struct Struct_ov031_0220586c {
 	char unknown_0_[0x64];
-	void* unknown_64_;
+	void* pReceiveWorker_64_;
 	char unknown_68_[0x70 - 0x64 - 4];
 	volatile short unknown_70_;
 };
@@ -29,7 +29,7 @@ struct Struct_ov031_0220586c_2 {
 // USA: func_ov031_0220586c
 extern "C" ARM int func_ov031_0220586c(Struct_ov031_0220586c_2* arg0) {
 	Struct_ov031_0220586c* var0 = arg0->pSocket_4_;
-	char* var1 = (char*)var0->unknown_64_;
+	char* var1 = (char*)var0->pReceiveWorker_64_;
 	int var2 = 0;
 	LockMutex((Mutex*)(var1 + 0xe0));
 	SetConnectionEndpoints_ov031_022031bc(arg0->localPort_10_, arg0->remotePort_12_, arg0->remoteIPAddress_14_);

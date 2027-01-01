@@ -15,10 +15,10 @@ struct Struct_ov014_021868b8 { char unknown_0_[0x28]; };
 struct Struct_ov014_021868b8_2 { char unknown_0_[0x20]; };
 struct Struct_ov014_021868b8_3 { char unknown_0_[0xe0]; };
 struct Struct_ov014_021868b8_4 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 1;
-    unsigned int unknown_1_3_ : 7;
-    unsigned int unknown_2_2_ : 7;
+    unsigned int defeatCount_0_0_ : 10;
+    unsigned int isFullyRecorded_1_2_ : 1;
+    unsigned int firstDropCount_1_3_ : 7;
+    unsigned int secondDropCount_2_2_ : 7;
     unsigned int unknown_3_1_ : 7;
 };
 struct Struct_ov014_021868b8_5 {
@@ -41,35 +41,35 @@ void AllocateMonsterPageBuffers_ov014_02184300(Struct_ov014_02184300_3*, SafeAll
 extern const unsigned int gDefeatedMonsterListAllocatorSizes_ov014_021894b8[5];
 }
 
-extern "C" ARM void func_ov014_021868b8(Struct_ov014_021868b8_5* arg0, SafeAllocator* arg1) {
-    if (!arg1) return;
-    arg0->pCharacterData_cc_ = arg1->Allocate(0x4000);
-    arg0->pMetatiles_d4_ = (Struct_ov014_021868b8*)arg1->Allocate(0x140);
-    arg0->pSpriteList_d8_ = arg1->Allocate(8);
-    arg0->pAllocators_b4_ = (SafeAllocator*)arg1->Allocate(0x64);
-    arg0->pMonsterListEntries_dc_ = (Struct_ov014_021868b8_4*)arg1->Allocate(0x4d0);
-    for (unsigned char var0 = 0; var0 < 8; ++var0) ((OBJSpriteSet::Metatile*)(&arg0->pMetatiles_d4_[var0]))->Reset();
-    ((OBJSpriteSet::List*)(arg0->pSpriteList_d8_))->Reset();
-    for (int var1 = 0; var1 < 5; ++var1) {
-        unsigned int var2;
-        unsigned int var3 = var1 * sizeof(SafeAllocator);
-        var2 = gDefeatedMonsterListAllocatorSizes_ov014_021894b8[var1];
-        void* var4 = arg1->Allocate(var2);
-        ((SafeAllocator*)((char*)arg0->pAllocators_b4_ + var3))->CreateTypeA(var4, var2);
-        ((SafeAllocator*)((char*)arg0->pAllocators_b4_ + var3))->Reset();
+extern "C" ARM void AllocateDefeatedMonsterListMenuBuffers_ov014_021868b8(Struct_ov014_021868b8_5* defeatedMonsterList, SafeAllocator* allocator) {
+    if (!allocator) return;
+    defeatedMonsterList->pCharacterData_cc_ = allocator->Allocate(0x4000);
+    defeatedMonsterList->pMetatiles_d4_ = (Struct_ov014_021868b8*)allocator->Allocate(0x140);
+    defeatedMonsterList->pSpriteList_d8_ = allocator->Allocate(8);
+    defeatedMonsterList->pAllocators_b4_ = (SafeAllocator*)allocator->Allocate(0x64);
+    defeatedMonsterList->pMonsterListEntries_dc_ = (Struct_ov014_021868b8_4*)allocator->Allocate(0x4d0);
+    for (unsigned char i = 0; i < 8; ++i) ((OBJSpriteSet::Metatile*)(&defeatedMonsterList->pMetatiles_d4_[i]))->Reset();
+    ((OBJSpriteSet::List*)(defeatedMonsterList->pSpriteList_d8_))->Reset();
+    for (int i = 0; i < 5; ++i) {
+        unsigned int allocatorSize;
+        unsigned int allocatorOffset = i * sizeof(SafeAllocator);
+        allocatorSize = gDefeatedMonsterListAllocatorSizes_ov014_021894b8[i];
+        void* bufferStart = allocator->Allocate(allocatorSize);
+        ((SafeAllocator*)((char*)defeatedMonsterList->pAllocators_b4_ + allocatorOffset))->CreateTypeA(bufferStart, allocatorSize);
+        ((SafeAllocator*)((char*)defeatedMonsterList->pAllocators_b4_ + allocatorOffset))->Reset();
     }
-    for (unsigned short var5 = 0; var5 < 0x134; ++var5) {
-        Struct_ov014_021868b8_4* var6 = &arg0->pMonsterListEntries_dc_[var5];
-        var6->unknown_0_0_ = 0;
-        var6->unknown_1_2_ = 0;
-        var6->unknown_1_3_ = 0;
-        var6->unknown_2_2_ = 0;
+    for (unsigned short i = 0; i < 0x134; ++i) {
+        Struct_ov014_021868b8_4* monsterListEntry = &defeatedMonsterList->pMonsterListEntries_dc_[i];
+        monsterListEntry->defeatCount_0_0_ = 0;
+        monsterListEntry->isFullyRecorded_1_2_ = 0;
+        monsterListEntry->firstDropCount_1_3_ = 0;
+        monsterListEntry->secondDropCount_2_2_ = 0;
     }
-    arg0->pMenuLayout_c0_ = static_cast<MenuLayout_0207f7f0*>(arg1->Allocate(R(0x34,0x40)));
-    arg0->pBGLayers_c4_ = (Struct_ov014_021868b8_2*)arg1->Allocate(0x40);
-    arg0->pTextWindows_c8_ = (Struct_ov014_021868b8_3*)arg1->Allocate(0x380);
-    ResetMenuLayout_0207f84c(arg0->pMenuLayout_c0_);
-    for (unsigned char var7 = 0; var7 < 2; ++var7) ((BGLayer*)(&arg0->pBGLayers_c4_[var7]))->Reset();
-    for (unsigned char var8 = 0; var8 < 4; ++var8) InitTextWindow_0204c684(&arg0->pTextWindows_c8_[var8]);
-    AllocateMonsterPageBuffers_ov014_02184300((Struct_ov014_02184300_3*)arg0, arg1);
+    defeatedMonsterList->pMenuLayout_c0_ = static_cast<MenuLayout_0207f7f0*>(allocator->Allocate(R(0x34,0x40)));
+    defeatedMonsterList->pBGLayers_c4_ = (Struct_ov014_021868b8_2*)allocator->Allocate(0x40);
+    defeatedMonsterList->pTextWindows_c8_ = (Struct_ov014_021868b8_3*)allocator->Allocate(0x380);
+    ResetMenuLayout_0207f84c(defeatedMonsterList->pMenuLayout_c0_);
+    for (unsigned char i = 0; i < 2; ++i) ((BGLayer*)(&defeatedMonsterList->pBGLayers_c4_[i]))->Reset();
+    for (unsigned char i = 0; i < 4; ++i) InitTextWindow_0204c684(&defeatedMonsterList->pTextWindows_c8_[i]);
+    AllocateMonsterPageBuffers_ov014_02184300((Struct_ov014_02184300_3*)defeatedMonsterList, allocator);
 }

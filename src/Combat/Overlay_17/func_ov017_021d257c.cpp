@@ -10,13 +10,13 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021d257c { unsigned char memberIndex_0_; unsigned char unknown_1_[3]; int unknown_4_; };
 struct Struct_ov017_021d257c_2 { unsigned char kind_0_; unsigned char unknown_1_[3]; Struct_ov017_021d257c body_4_; unsigned char unknown_c_[8]; };
 
-// USA: func_ov017_021d257c
-extern "C" ARM void func_ov017_021d257c(unsigned char arg0, int arg1) {
-	Struct_ov017_021d257c_2 var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 0x1f;
-	Struct_ov017_021d257c* var2 = &var0.body_4_;
-	var2->memberIndex_0_ = arg0;
-	var2->unknown_4_ = arg1;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: QueueMinimapMarkerVisibilityPacket_ov017_021d257c
+extern "C" ARM void QueueMinimapMarkerVisibilityPacket_ov017_021d257c(unsigned char memberIndex, int arg1) {
+	Struct_ov017_021d257c_2 packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x1f;
+	Struct_ov017_021d257c* body = &packet.body_4_;
+	body->memberIndex_0_ = memberIndex;
+	body->unknown_4_ = arg1;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

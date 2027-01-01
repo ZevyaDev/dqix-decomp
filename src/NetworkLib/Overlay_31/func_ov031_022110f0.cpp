@@ -5,7 +5,7 @@ extern "C" int IsDataTransferSessionStarted_ov031_022113c0(void*);
 
 struct Struct_ov031_022110f0 {
 	char unknown_0_[0x3c];
-	void (*unknown_3c_)(void*);
+	void (*pAccountIdCallback_3c_)(void*);
 };
 
 extern Struct_ov031_022110f0* gDataTransferSession_ov031_0224e590;
@@ -18,5 +18,5 @@ extern "C" ARM void func_ov031_022110f0(void (*arg0)(void*)) {
 	SetDataTransferError_ov031_02211864(9, 9 - 0xb);
 	return;
 store:
-	gDataTransferSession_ov031_0224e590->unknown_3c_ = arg0;
+	gDataTransferSession_ov031_0224e590->pAccountIdCallback_3c_ = arg0;
 }

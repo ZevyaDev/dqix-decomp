@@ -49,7 +49,7 @@ struct Struct_ov017_021bbc10 {
     unsigned char unknown_e0_[0xfd - 0xe0];
     unsigned char isChainedEvent_fd_;
     unsigned char unknown_fe_[1];
-    unsigned char unknown_ff_;
+    unsigned char isEventEnded_ff_;
 };
 
 extern "C" int IsOnLadder_02039d7c(char*);
@@ -102,7 +102,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
     void* wireless = func_0202ae18();
 
     if (IsTypeInQueue_02046b60((Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0], 1)) {
-        eventTask->unknown_ff_ = 1;
+        eventTask->isEventEnded_ff_ = 1;
         eventTask->isFinished_1_ = 1;
         return eventTask->state_a_;
     }

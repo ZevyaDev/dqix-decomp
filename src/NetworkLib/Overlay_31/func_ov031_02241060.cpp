@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02241060_2 {
-    Struct_ov031_02241060_2* unknown_0_;
+    Struct_ov031_02241060_2* pNextBlock_0_;
 };
 
 struct Struct_ov031_02241060 {
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov031_02241060(Struct_ov031_02241060* arg0) {
     Struct_ov031_02241060_2* var0 = arg0->pFirstBlock_1c_;
     if (var0 != NULL) {
         do {
-            Struct_ov031_02241060_2* var1 = var0->unknown_0_;
+            Struct_ov031_02241060_2* var1 = var0->pNextBlock_0_;
             gHTTPFreeFunction_ov031_02290fc8(var0);
             arg0->pFirstBlock_1c_ = var1;
         } while ((var0 = arg0->pFirstBlock_1c_) != NULL);

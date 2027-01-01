@@ -358,7 +358,7 @@ extern "C" int CanGainCoupDeGrace_ov024_021eb1ec(void*, int);
 extern "C" int func_ov024_021eb2b4(struct Struct_ov024_021ea4d0* arg0);
 extern "C" int GetDamageRatioChanceBonus_ov024_021eb344(struct Struct_ov024_021ea4d0* arg0, int targetIndex, int damage);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-extern "C" void func_ov024_021eb3e0(struct Struct_ov024_021ea4d0* arg0, int arg1);
+extern "C" void SetCoupDeGraceTurnsByLevel_ov024_021eb3e0(struct Struct_ov024_021ea4d0* actionRunner, int combatantIndex);
 extern "C" void QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(void* battle, int combatantIndex, int isCoupDeGrace);
 struct Struct_0208978c;
 extern "C" void RecordActorIndex_0208978c(Struct_0208978c*, short);
@@ -909,7 +909,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
                 if (GetUnwinnableBattleKind_ov000_0215fc60((char*)actionRunner->pBattle_10_) != 0) targetCoupDeGraceChance = 0;
                 if (targetCoupDeGraceRoll < targetCoupDeGraceChance) {
                     targetMember->pCurrentStats_138_->unknown_3b_.unknown_0_3_ = 1;
-                    func_ov024_021eb3e0(actionRunner, currentTargetIndex);
+                    SetCoupDeGraceTurnsByLevel_ov024_021eb3e0(actionRunner, currentTargetIndex);
                     QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(actionRunner->pBattle_10_, currentTargetIndex, 1);
                 }
             }
@@ -960,7 +960,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             if (GetUnwinnableBattleKind_ov000_0215fc60((char*)actionRunner->pBattle_10_) != 0) actorCoupDeGraceChance = 0;
             if (actorCoupDeGraceRoll < actorCoupDeGraceChance) {
                 actorMember->pCurrentStats_138_->unknown_3b_.unknown_0_3_ = 1;
-                func_ov024_021eb3e0(actionRunner, actorIndex);
+                SetCoupDeGraceTurnsByLevel_ov024_021eb3e0(actionRunner, actorIndex);
                 QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(actionRunner->pBattle_10_, actorIndex, 1);
             }
         }

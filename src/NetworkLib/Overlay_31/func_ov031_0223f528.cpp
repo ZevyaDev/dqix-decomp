@@ -29,12 +29,12 @@ struct Struct_ov031_0223f528 {
 
 struct Struct_ov031_0223f528_2 {
 	unsigned char unknown_0_[0xac];
-	unsigned int unknown_ac_;
+	unsigned int fileSize_ac_;
 };
 
 // USA: func_ov031_0223f528
 extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned int arg2, const char* arg3) {
-	if (arg2 < ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_) {
+	if (arg2 < ((Struct_ov031_0223f528_2*)arg0)->fileSize_ac_) {
 		data_ov031_02290dbc = 7;
 		return 0;
 	}
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 
 	Struct_ov031_0223f528* var3;
 	void* var4;
-	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
+	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->fileSize_ac_, arg3)) {
 		gDownloadFreeFunction_ov031_02290dc0(var2);
 		return 0;
 	}
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 
 	var3->unknown_4_ = 3;
 	var3->pEncodedContents_10_ = var2;
-	var3->contentsSize_14_ = ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_;
+	var3->contentsSize_14_ = ((Struct_ov031_0223f528_2*)arg0)->fileSize_ac_;
 	if (StartDownloadRequest_ov031_0223f188((Struct_ov031_0223f188*)var3, var4)) {
 		return 1;
 	}

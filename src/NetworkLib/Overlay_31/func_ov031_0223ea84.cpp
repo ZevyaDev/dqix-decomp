@@ -22,7 +22,7 @@ struct Struct_ov031_0223ea84_2 {
 };
 
 struct Struct_ov031_02290dc0 {
-    void (*unknown_0_)(void*);
+    void (*pFree_0_)(void*);
 };
 
 extern Struct_ov031_02290dc0 gDownloadFreeFunction_ov031_02290dc0;
@@ -138,22 +138,22 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
         break;
     case 2:
         if (arg2->pEncodedEntryCount_20_ != 0) {
-            gDownloadFreeFunction_ov031_02290dc0.unknown_0_(arg2->pEncodedEntryCount_20_);
+            gDownloadFreeFunction_ov031_02290dc0.pFree_0_(arg2->pEncodedEntryCount_20_);
         }
         if (arg2->pEncodedOffset_1c_ != 0) {
-            gDownloadFreeFunction_ov031_02290dc0.unknown_0_(arg2->pEncodedOffset_1c_);
+            gDownloadFreeFunction_ov031_02290dc0.pFree_0_(arg2->pEncodedOffset_1c_);
         }
-        gDownloadFreeFunction_ov031_02290dc0.unknown_0_(arg2->pResponseBuffer_18_);
+        gDownloadFreeFunction_ov031_02290dc0.pFree_0_(arg2->pResponseBuffer_18_);
         break;
     case 3:
-        gDownloadFreeFunction_ov031_02290dc0.unknown_0_(arg2->unknown_10_);
+        gDownloadFreeFunction_ov031_02290dc0.pFree_0_(arg2->unknown_10_);
         break;
     }
     LockAuthenticationRequest_ov031_0223fa0c();
     data_ov031_02290dc4 = -1;
     UnlockAuthenticationRequest_ov031_0223fa20();
     func_ov031_02241060(arg1);
-    gDownloadFreeFunction_ov031_02290dc0.unknown_0_(arg2);
+    gDownloadFreeFunction_ov031_02290dc0.pFree_0_(arg2);
     ClearAuthenticationBusy_ov031_0223faa8();
     if (var4 != 0) {
         data_ov031_02290dbc = var4;

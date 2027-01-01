@@ -4,7 +4,7 @@
 struct Struct_ov031_022188e4 {
 	unsigned char unknown_0_[0x1024];
 	char unknown_1024_[0x100];
-	char* unknown_1124_;
+	char* pHostName_1124_;
 	char* unknown_1128_;
 	unsigned char unknown_112c_[4];
 	int unknown_1130_;
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 		return 0;
 	}
 	if (strstr(var0->unknown_1024_, (const char*)&gHTTPURLPrefix_ov031_02249f24) != NULL) {
-		var0->unknown_1124_ = var0->unknown_1024_ + 7;
+		var0->pHostName_1124_ = var0->unknown_1024_ + 7;
 		var0->unknown_1130_ = 0;
 		var0->port_1134_ = 0x50;
 	} else {
@@ -38,16 +38,16 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 		if (var2 == NULL) {
 			return 0;
 		}
-		var0->unknown_1124_ = var2 + 8;
+		var0->pHostName_1124_ = var2 + 8;
 		var0->unknown_1130_ = 1;
 		var0->port_1134_ = 0x1bc - var0->unknown_1130_;
 	}
-	char* var3 = strstr(var0->unknown_1124_, (const char*)&gURLPortSeparator_ov031_02249f38);
+	char* var3 = strstr(var0->pHostName_1124_, (const char*)&gURLPortSeparator_ov031_02249f38);
 	if (var3 != NULL) {
 		*var3 = 0;
 		var1 = var3 + 1;
 	}
-	char* var4 = strstr(var0->unknown_1124_, (const char*)&gURLPathSeparator_ov031_02249f3c);
+	char* var4 = strstr(var0->pHostName_1124_, (const char*)&gURLPathSeparator_ov031_02249f3c);
 	if (var4 == NULL) {
 		var0->unknown_1128_ = NULL;
 	} else {

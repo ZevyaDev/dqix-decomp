@@ -11,7 +11,7 @@ struct Struct_02000c9c_31 {
 
 struct Struct_ov000_0215a004 {
     char unknown_0_[0x68];
-    struct Struct_02000c9c_31 unknown_68_;
+    struct Struct_02000c9c_31 secondRecords_68_;
 };
 
 extern "C" void RecordEnemyDefeat_ov000_021554f4(void* battle, int targetIndex, void* attackerIndex, int actionData, unsigned char isCriticalHit, int defeatFlags);
@@ -43,7 +43,7 @@ extern "C" ARM short ApplyDamage_ov000_0215a004(void* battle, void* attackerInde
             struct Struct_ov000_0215a004 records;
             GetBattleRecords_020ac4c0(&records);
             AddProtagonistDefeatCount_020a0608((Struct_020a0608*)&records, 1);
-            AddProtagonistDefeatCountToSecondRecords_020a0294((Struct_020a0294*)&records.unknown_68_, 1);
+            AddProtagonistDefeatCountToSecondRecords_020a0294((Struct_020a0294*)&records.secondRecords_68_, 1);
             SetBattleRecords_020ac494(&records);
         }
     }

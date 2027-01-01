@@ -86,7 +86,7 @@ struct TextWindowManager_0205d81c; struct SoundEffectManager_02108760; struct St
 struct TextWindowManager_0205d6a0; struct BGLayer_0204b010; struct TextWindowManager_0205d1e0; struct TextWindowManager_0205d228;
 struct TextWindowManager_0205d274; struct TextWindowManager_0205d2bc; struct ItemTable_0201099c_10; struct SpellTable_0201099c_18;
 extern "C" void* func_020d6c00();
-extern "C" void func_ov023_021d9f88(Struct_ov009_0218742c_6*);
+extern "C" void OpenCompanionCreationConfirmationWindow_ov023_021d9f88(Struct_ov009_0218742c_6*);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
@@ -127,7 +127,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
     func_020d6c00();
     unsigned int subStep = menu->subStep_c59_;
     if (subStep == 0) {
-        func_ov023_021d9f88(menu);
+        OpenCompanionCreationConfirmationWindow_ov023_021d9f88(menu);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 2);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
         ++menu->subStep_c59_;

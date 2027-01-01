@@ -5,7 +5,7 @@
 extern "C" void DrawColorFade_0207051c(void* colorFade, unsigned short color, int alpha);
 
 struct Struct_020707c8 {
-    unsigned char unknown_0_;
+    unsigned char isActive_0_;
     char unknown_1_;
     unsigned short color_2_;
     unsigned char targetLevel_4_;
@@ -26,7 +26,7 @@ extern "C" ARM void UpdateColorFade_020707c8(struct Struct_020707c8* colorFade) 
     if (colorFade->unknown_8_ <= 0) {
         colorFade->level_c_ = (float)colorFade->targetLevel_4_;
         colorFade->unknown_8_ = 0;
-        if (colorFade->targetLevel_4_ == 1) colorFade->unknown_0_ = 0;
+        if (colorFade->targetLevel_4_ == 1) colorFade->isActive_0_ = 0;
     }
     DrawColorFade_0207051c(colorFade, colorFade->color_2_, (int)colorFade->level_c_);
     if (colorFade->unknown_8_ > 0) return;

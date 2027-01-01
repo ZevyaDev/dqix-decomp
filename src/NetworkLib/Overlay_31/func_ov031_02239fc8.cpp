@@ -5,7 +5,7 @@ struct Struct_ov031_02239fc8 {
     short unknown_4_;
     char unknown_6_[0x48 - 6];
     int unknown_48_;
-    int (*unknown_4c_)(void* event);
+    int (*pChildConnectedCallback_4c_)(void* event);
     short unknown_50_;
     short unknown_52_;
     int errorCode_54_;
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_02239fc8() {
     gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->errorCode_54_ = 0;
     gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_0_ = 0;
     gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_4_ = 0;
-    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_4c_ = NULL;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->pChildConnectedCallback_4c_ = NULL;
     int var0;
     if (StartWirelessSessionDriver_ov031_0223a060() == 0) {
         var0 = 0;

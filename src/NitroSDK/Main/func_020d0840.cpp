@@ -2,7 +2,7 @@
 
 int IsCardReadManagerIdle(void);
 
-// USA: func_020d0840
-extern "C" ARM int func_020d0840(void) {
+// USA: IsCardReadManagerIdle_020d0840
+extern "C" ARM int IsCardReadManagerIdle_020d0840(void) {
     return IsCardReadManagerIdle();
 }

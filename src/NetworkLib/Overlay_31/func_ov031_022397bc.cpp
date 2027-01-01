@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_022397bc_2 { unsigned short unknown_0_; unsigned short errorCode_2_; unsigned short unknown_4_; };
-struct Struct_ov031_022397bc { char unknown_0_[0x40]; int unknown_40_; int unknown_44_; char unknown_48_[0x1398]; char unknown_13e0_[1]; };
+struct Struct_ov031_022397bc { char unknown_0_[0x40]; int unknown_40_; int unknown_44_; char unknown_48_[0x1398]; char recordShare_13e0_[1]; };
 struct Struct_ov031_02290d18_12 { void (*pLogFunction_0_)(unsigned int, void*, ...); Struct_ov031_022397bc* pWirelessSession_4_; };
 extern Struct_ov031_02290d18_12 gWirelessSessionContext_ov031_02290d18;
 extern char gParentKeySharingFailedDebugLabel_ov031_0224c3c4[];
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
                 return;
             }
         } else if (gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_44_ == 4) {
-            int var0 = StartWirelessRecordShare_020d5d34(gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_13e0_, 13, 7, 68, 1);
+            int var0 = StartWirelessRecordShare_020d5d34(gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->recordShare_13e0_, 13, 7, 68, 1);
             if (var0) {
                 SetWirelessError_ov031_022393e4(var0);
                 SetWirelessState_ov031_02239368(9);

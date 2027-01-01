@@ -6,7 +6,7 @@
 
 struct Struct_ov031_0223d928 {
     char unknown_0_[2][0x400];
-    int unknown_800_[2];
+    int pFreeStacks_800_[2];
     int pTask_808_;
 };
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0223d928(void) {
     gOAMBuffers_ov031_02290d60 = (Struct_ov031_0223d928*)var0;
     func_020ca458(0x200, var0, sizeof(gOAMBuffers_ov031_02290d60->unknown_0_));
     for (int var1 = 0; var1 < 2; var1++) {
-        gOAMBuffers_ov031_02290d60->unknown_800_[var1] = CreateFilledPointerStack_ov031_0223beec(0x40, (int)gOAMBuffers_ov031_02290d60->unknown_0_[var1], 8);
+        gOAMBuffers_ov031_02290d60->pFreeStacks_800_[var1] = CreateFilledPointerStack_ov031_0223beec(0x40, (int)gOAMBuffers_ov031_02290d60->unknown_0_[var1], 8);
     }
     gOAMBuffers_ov031_02290d60->pTask_808_ = (int)AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223d9c4, 0, 0xc8);
 }
