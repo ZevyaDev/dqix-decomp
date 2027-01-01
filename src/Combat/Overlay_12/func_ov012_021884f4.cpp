@@ -42,44 +42,44 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov01
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov012_021884f4
-extern "C" ARM void func_ov012_021884f4(char* arg0) {
-    unsigned char var0 = *(unsigned char*)(arg0 + Enum_ov012_021884f4_4976);
-    if (var0 == 0) {
-        *(unsigned char*)(arg0 + Enum_ov012_021884f4_5024) = 0;
-        *(int*)(arg0 + Enum_ov012_021884f4_5096) = 1;
+// USA: UpdateProfileTitleCategoryWindow_ov012_021884f4
+extern "C" ARM void UpdateProfileTitleCategoryWindow_ov012_021884f4(char* profileMenu) {
+    unsigned char step = *(unsigned char*)(profileMenu + Enum_ov012_021884f4_4976);
+    if (step == 0) {
+        *(unsigned char*)(profileMenu + Enum_ov012_021884f4_5024) = 0;
+        *(int*)(profileMenu + Enum_ov012_021884f4_5096) = 1;
 
-        unsigned int var1 = ((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->accoladeCount_0_5_;
-        int var2 = FindProfileTitleIndex_ov012_02184384(*(unsigned short**)(arg0 + Enum_ov012_021884f4_5064), var1);
-        if (var2 < 0) {
-            *(int*)(arg0 + Enum_ov012_021884f4_5096) = 0;
+        unsigned int accoladeCount = ((Struct_ov012_021884f4*)(profileMenu + Enum_ov012_021884f4_5060))->accoladeCount_0_5_;
+        int currentTitleIndex = FindProfileTitleIndex_ov012_02184384(*(unsigned short**)(profileMenu + Enum_ov012_021884f4_5064), accoladeCount);
+        if (currentTitleIndex < 0) {
+            *(int*)(profileMenu + Enum_ov012_021884f4_5096) = 0;
         }
 
-        SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov012_021884f4_172), 0, 3);
-        ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        OpenProfileTitleCategoryWindow_ov012_0218a438(arg0);
+        SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + Enum_ov012_021884f4_172), 0, 3);
+        ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
+        OpenProfileTitleCategoryWindow_ov012_0218a438(profileMenu);
 
-        (*(unsigned char*)(arg0 + Enum_ov012_021884f4_4976))++;
+        (*(unsigned char*)(profileMenu + Enum_ov012_021884f4_4976))++;
         return;
     }
-    if (var0 != 1) return;
+    if (step != 1) return;
 
-    *(unsigned char*)(arg0 + Enum_ov012_021884f4_5024) = 1;
-    int var3 = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + Enum_ov012_021884f4_172));
-    *(int*)(arg0 + Enum_ov012_021884f4_5096) = var3;
+    *(unsigned char*)(profileMenu + Enum_ov012_021884f4_5024) = 1;
+    int cursorIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + Enum_ov012_021884f4_172));
+    *(int*)(profileMenu + Enum_ov012_021884f4_5096) = cursorIndex;
 
-    if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0) != 0) {
-        int var4 = *(int*)(arg0 + Enum_ov012_021884f4_5096);
+    if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu) != 0) {
+        int selectedIndex = *(int*)(profileMenu + Enum_ov012_021884f4_5096);
         int var5 = 1;
-        switch (var4) {
+        switch (selectedIndex) {
         case 0:
-            *(unsigned char*)(arg0 + Enum_ov012_021884f4_4977) = 0xb;
-            *(unsigned char*)(arg0 + Enum_ov012_021884f4_4976) = 0;
+            *(unsigned char*)(profileMenu + Enum_ov012_021884f4_4977) = 0xb;
+            *(unsigned char*)(profileMenu + Enum_ov012_021884f4_4976) = 0;
             break;
         case 1: {
-            if (((Struct_ov012_021884f4*)(arg0 + Enum_ov012_021884f4_5060))->accoladeCount_0_5_ != 0) {
-                *(unsigned char*)(arg0 + Enum_ov012_021884f4_4977) = 0xc;
-                *(unsigned char*)(arg0 + Enum_ov012_021884f4_4976) = 0;
+            if (((Struct_ov012_021884f4*)(profileMenu + Enum_ov012_021884f4_5060))->accoladeCount_0_5_ != 0) {
+                *(unsigned char*)(profileMenu + Enum_ov012_021884f4_4977) = 0xc;
+                *(unsigned char*)(profileMenu + Enum_ov012_021884f4_4976) = 0;
             } else {
                 var5 = 0;
             }
@@ -91,8 +91,8 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
     } else {
-        if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)arg0) != 0) {
-            CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
+        if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)profileMenu) != 0) {
+            CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 1);
         }
     }
 }

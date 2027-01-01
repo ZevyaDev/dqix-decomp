@@ -134,7 +134,7 @@ extern const char gEquipMenuEdgeColors_ov023_021fdc94[];
 
 #if defined(jpn)
 struct Struct_ov005_02154da8_2;
-extern "C" void func_ov005_02154da8(Struct_ov005_02154da8_2*, int, int);
+extern "C" void LoadEquipMenuItemTable_ov005_02154da8(Struct_ov005_02154da8_2*, int, int);
 extern const char* gItemFileNamesPath_020f2a40;
 extern const char gEquipMenuItemTableCategories_ov023_021fd66c[];
 extern const char gEquipMenuSpritePath_ov023_021fdca4[];
@@ -255,7 +255,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
                 InitEquipMenuUI_ov005_02153ba4(equipMenu->pEquipMenuUI_0_);
                 AllocateEquipMenuUIBuffers_ov005_02153954(equipMenu->pEquipMenuUI_0_, equipMenu->pMenuAllocator_10_, equipMenu->pFieldIconAllocator_c_);
 #if defined(jpn)
-                func_ov005_02154da8((Struct_ov005_02154da8_2*)equipMenu->pEquipMenuUI_0_, (int)fileData, fileSize);
+                LoadEquipMenuItemTable_ov005_02154da8((Struct_ov005_02154da8_2*)equipMenu->pEquipMenuUI_0_, (int)fileData, fileSize);
 #else
                 func_ov004_02154da8(equipMenu->pEquipMenuUI_0_, fileData, fileSize);
 #endif

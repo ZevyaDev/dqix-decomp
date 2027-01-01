@@ -38,7 +38,7 @@ struct Struct_ov025_021eb46c_5 {
 
 struct Struct_ov025_021e9778 {
     char unknown_0_[0x10];
-    SafeAllocator* unknown_10_[8];
+    SafeAllocator* pAllocators_10_[8];
     unsigned char resourceLevel_30_;
     char unknown_31_[0x1c4 - 0x31];
     unsigned int flags_1c4_;
@@ -63,79 +63,79 @@ extern char gCharacterMagicAnimationFileNameFormat_ov025_021ef916[];
 extern char gCharacterAnimationArchivePath_ov025_021ef91f[];
 extern Struct_ov025_021e9778* gBACTState_ov025_021ef994;
 
-// USA: func_ov025_021eb46c
-extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
-    char var0[20];
-    char var1[20];
-    ObjectArchiveLoadInfo var2;
-    void* var3;
-    unsigned int var4;
+// USA: UpdateBACTMagicAnimationLoad_ov025_021eb46c
+extern "C" ARM int UpdateBACTMagicAnimationLoad_ov025_021eb46c(Struct_ov025_021e9778* bactResources) {
+    char animationName[20];
+    char fileName[20];
+    ObjectArchiveLoadInfo loadInfo;
+    void* fileData;
+    unsigned int fileSize;
 
-    if (arg0->flags_1c4_ & 2) {
-        BackgroundLoader* var5 = BackgroundLoader::GetInstance();
-        int var6;
-        SafeAllocator* var7 = arg0->unknown_10_[arg0->resourceLevel_30_];
+    if (bactResources->flags_1c4_ & 2) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        int objectIndex;
+        SafeAllocator* allocator = bactResources->pAllocators_10_[bactResources->resourceLevel_30_];
 
-        if (arg0->step_1c8_ == 0) {
-            Struct_ov025_021eb46c_2* var8 = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-            arg0->loadTaskId_1cc_ = -1;
-            if (var8->actorCount_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0) != NULL) {
-                int var9 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0)->combatantIndex_20_;
-                Struct_ov025_021eb46c_4* var10 = (Struct_ov025_021eb46c_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var9);
+        if (bactResources->step_1c8_ == 0) {
+            Struct_ov025_021eb46c_2* action = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
+            bactResources->loadTaskId_1cc_ = -1;
+            if (action->actorCount_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0) != NULL) {
+                int combatantIndex = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0)->combatantIndex_20_;
+                Struct_ov025_021eb46c_4* partyMember = (Struct_ov025_021eb46c_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), combatantIndex);
                 bool var11;
-                if (var9 >= 0 && var9 <= 3) {
+                if (combatantIndex >= 0 && combatantIndex <= 3) {
                     var11 = true;
                 } else {
                     var11 = false;
                 }
-                if (var11 && var10 != NULL) {
-                    int var12 = var10->pPartyMemberData_150_ != NULL ? var10->pPartyMemberData_150_->npcCompanionKind_56b_0_ : 0;
-                    if (var12 == 1) {
-                        sprintf(var1, gCompanionMagicAnimationPath_ov025_021ef8fc);
-                        arg0->loadTaskId_1cc_ = var5->QueueLoadFile(var1, var7);
+                if (var11 && partyMember != NULL) {
+                    int npcCompanionKind = partyMember->pPartyMemberData_150_ != NULL ? partyMember->pPartyMemberData_150_->npcCompanionKind_56b_0_ : 0;
+                    if (npcCompanionKind == 1) {
+                        sprintf(fileName, gCompanionMagicAnimationPath_ov025_021ef8fc);
+                        bactResources->loadTaskId_1cc_ = backgroundLoader->QueueLoadFile(fileName, allocator);
                     } else {
-                        FormatPartyMemberAnimationName_02072c9c(var9, var0);
-                        sprintf(var1, gCharacterMagicAnimationFileNameFormat_ov025_021ef916, var0);
-                        arg0->loadTaskId_1cc_ = var5->QueueLoadFileInGP2(gCharacterAnimationArchivePath_ov025_021ef91f, var1, var7);
+                        FormatPartyMemberAnimationName_02072c9c(combatantIndex, animationName);
+                        sprintf(fileName, gCharacterMagicAnimationFileNameFormat_ov025_021ef916, animationName);
+                        bactResources->loadTaskId_1cc_ = backgroundLoader->QueueLoadFileInGP2(gCharacterAnimationArchivePath_ov025_021ef91f, fileName, allocator);
                     }
                 }
             }
-            if (arg0->loadTaskId_1cc_ < 0) {
-                arg0->flags_1c4_ &= ~2;
+            if (bactResources->loadTaskId_1cc_ < 0) {
+                bactResources->flags_1c4_ &= ~2;
                 return 0;
             }
-            arg0->step_1c8_++;
-        } else if (var5->GetTaskStatus(arg0->loadTaskId_1cc_) != 0) {
-            var5->GetLoadedFileByID(arg0->loadTaskId_1cc_, &var3, &var4);
-            if (var3 != NULL) {
-                void* var13 = GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-                if (GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0) != NULL) {
-                    var6 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0)->combatantIndex_20_;
-                    GameObject* var14 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var6);
-                    if (var14 != NULL) {
-                        Struct_ov025_021eb46c_5* var15 = (Struct_ov025_021eb46c_5*)var7->Allocate(sizeof(Struct_ov025_021eb46c_5));
-                        if (var15 != NULL) {
-                            var2.unk_0 = 0;
-                            var2.fileData = var3;
-                            var2.unk_8 = var4;
-                            var2.unk_10 = 0;
-                            var2.unk_14 = 0;
-                            var2.unk_18 = 0;
-                            var2.packageID = 0;
-                            var2.allocator = var7;
-                            var2.packageID = gBACTState_ov025_021ef994->resourceLevel_30_ + 4;
-                            var14->obj3D_.LoadFromCCHROrCMOTArchive(&var2, NULL);
-                            var15->recordType_0_ = 0;
-                            var15->objectIndex_2_ = var6;
-                            var15->resourceId_4_ = var2.packageID;
-                            AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)arg0, (Struct_ov025_021e267c_3*)var15);
+            bactResources->step_1c8_++;
+        } else if (backgroundLoader->GetTaskStatus(bactResources->loadTaskId_1cc_) != 0) {
+            backgroundLoader->GetLoadedFileByID(bactResources->loadTaskId_1cc_, &fileData, &fileSize);
+            if (fileData != NULL) {
+                void* action = GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
+                if (GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0) != NULL) {
+                    objectIndex = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0)->combatantIndex_20_;
+                    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), objectIndex);
+                    if (partyMember != NULL) {
+                        Struct_ov025_021eb46c_5* record = (Struct_ov025_021eb46c_5*)allocator->Allocate(sizeof(Struct_ov025_021eb46c_5));
+                        if (record != NULL) {
+                            loadInfo.unk_0 = 0;
+                            loadInfo.fileData = fileData;
+                            loadInfo.unk_8 = fileSize;
+                            loadInfo.unk_10 = 0;
+                            loadInfo.unk_14 = 0;
+                            loadInfo.unk_18 = 0;
+                            loadInfo.packageID = 0;
+                            loadInfo.allocator = allocator;
+                            loadInfo.packageID = gBACTState_ov025_021ef994->resourceLevel_30_ + 4;
+                            partyMember->obj3D_.LoadFromCCHROrCMOTArchive(&loadInfo, NULL);
+                            record->recordType_0_ = 0;
+                            record->objectIndex_2_ = objectIndex;
+                            record->resourceId_4_ = loadInfo.packageID;
+                            AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)bactResources, (Struct_ov025_021e267c_3*)record);
                         }
                     }
                 }
             }
-            var5->RemoveTask(arg0->loadTaskId_1cc_);
-            memset(&arg0->step_1c8_, 0, 0x10);
-            arg0->flags_1c4_ &= ~2;
+            backgroundLoader->RemoveTask(bactResources->loadTaskId_1cc_);
+            memset(&bactResources->step_1c8_, 0, 0x10);
+            bactResources->flags_1c4_ &= ~2;
             return 0;
         }
         return 1;

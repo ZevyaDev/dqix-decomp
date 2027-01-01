@@ -53,56 +53,56 @@ extern char gDecimalFormat_ov023_021fddb4;
 
 struct Struct_01ff8b48_15 { char unknown_0_[0x38]; int unknown_38_; int unknown_3c_; };
 
-// USA: func_ov023_021e83c8
+// USA: BuildPlayerInfoPanelPlayTimeText_ov023_021e83c8
 // JPN: func_ov023_021e8404
-extern "C" ARM void func_ov023_021e83c8(void* arg0) {
-    Struct_ov023_021e83c8* var0 = static_cast<Struct_ov023_021e83c8*>(arg0);
-    int var1 = GetMessageWindow_020421a0();
+extern "C" ARM void BuildPlayerInfoPanelPlayTimeText_ov023_021e83c8(void* panel) {
+    Struct_ov023_021e83c8* playerInfoPanel = static_cast<Struct_ov023_021e83c8*>(panel);
+    int messageWindow = GetMessageWindow_020421a0();
 
-    int* var2;
-    int var3;
-    int var4[2];
-    int var5[2];
-    var4[0] = var0->playTimeHours_60e_;
-    var4[1] = var0->playTimeMinutes_610_;
-    var5[0] = data_ov023_021fd75c.firstNumberWidth_38_;
-    var5[1] = data_ov023_021fd75c.secondNumberWidth_3c_;
+    int* widths;
+    int i;
+    int numbers[2];
+    int numberWidths[2];
+    numbers[0] = playerInfoPanel->playTimeHours_60e_;
+    numbers[1] = playerInfoPanel->playTimeMinutes_610_;
+    numberWidths[0] = data_ov023_021fd75c.firstNumberWidth_38_;
+    numberWidths[1] = data_ov023_021fd75c.secondNumberWidth_3c_;
 
-    var2 = var5;
-    var3 = 0;
-    for (; var3 < 2; var3++) {
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, var3, var4[var3]);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, var3, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, var3, var2[var3] & 0xff);
+    widths = numberWidths;
+    i = 0;
+    for (; i < 2; i++) {
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, i, numbers[i]);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, i, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, i, widths[i] & 0xff);
     }
 
-    int var6 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(0));
+    int format = ((int)((StringList*)(&playerInfoPanel->stringList_4c_))->GetString(0));
 #if defined(jpn)
-    func_020474a8(((void*)(var1)), 0xa, ((const char*)(var6)), var0->pText_5d8_);
+    func_020474a8(((void*)(messageWindow)), 0xa, ((const char*)(format)), playerInfoPanel->pText_5d8_);
 #else
-    func_02046608(((void*)(var1)), 0xa, ((void*)(var6)), var0->pText_5d8_, 0x100, 0, 0);
+    func_02046608(((void*)(messageWindow)), 0xa, ((void*)(format)), playerInfoPanel->pText_5d8_, 0x100, 0, 0);
 
-    int var7, var8;
-    char* var9 = strstr(var0->pText_5d8_, &gXPositionTagPrefix_ov023_021fddb0);
-    char* var10 = strstr(var9 + 1, &gXPositionTagPrefix_ov023_021fddb0);
-    var7 = 0x82; var8 = 0xb4;
-    int var11 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
-    switch (var11) {
+    int firstTextX, secondTextX;
+    char* firstTag = strstr(playerInfoPanel->pText_5d8_, &gXPositionTagPrefix_ov023_021fddb0);
+    char* secondTag = strstr(firstTag + 1, &gXPositionTagPrefix_ov023_021fddb0);
+    firstTextX = 0x82; secondTextX = 0xb4;
+    int language = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
+    switch (language) {
     case 2:
     case 5:
-        var7 = 0xa5; var8 = 0xc1;
+        firstTextX = 0xa5; secondTextX = 0xc1;
         break;
     case 3:
-        var7 = 0x92; var8 = 0xb6;
+        firstTextX = 0x92; secondTextX = 0xb6;
         break;
     }
 
-    char var12[4];
-    char var13[4];
-    sprintf(var12, &gDecimalFormat_ov023_021fddb4, var7);
-    sprintf(var13, &gDecimalFormat_ov023_021fddb4, var8);
-    memcpy(var9 + 3, var12, 3);
-    memcpy(var10 + 3, var13, 3);
+    char firstTextXDigits[4];
+    char secondTextXDigits[4];
+    sprintf(firstTextXDigits, &gDecimalFormat_ov023_021fddb4, firstTextX);
+    sprintf(secondTextXDigits, &gDecimalFormat_ov023_021fddb4, secondTextX);
+    memcpy(firstTag + 3, firstTextXDigits, 3);
+    memcpy(secondTag + 3, secondTextXDigits, 3);
 #endif
 }
 

@@ -11,20 +11,20 @@ struct Struct_ov025_021e697c {
     unsigned char selector_8_;
 };
 
-// USA: func_ov025_021e697c
-extern "C" ARM int func_ov025_021e697c(struct Struct_ov025_021e697c* arg0, int arg1, int arg2, void* arg3) {
-    int var0[8];
-    GameState* var1 = GameState::GetInstance();
-    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->selector_8_, (int)&var0[0]);
-    int var3;
-    for (var3 = 0; var3 < var2; var3++) {
-        GameObject* var4 = var1->GetCombatantByIndex(var0[var3]);
-        if (var4 != NULL) {
-            SetCombatantOffBattlefield_02049f3c((unsigned char*)var4);
+// USA: RunBACTSetCombatantsOffBattlefieldCommand_ov025_021e697c
+extern "C" ARM int RunBACTSetCombatantsOffBattlefieldCommand_ov025_021e697c(struct Struct_ov025_021e697c* command, int action, int motionQueue, void* battle) {
+    int objectIndices[8];
+    GameState* gameState = GameState::GetInstance();
+    int objectCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, action, command->selector_8_, (int)&objectIndices[0]);
+    int i;
+    for (i = 0; i < objectCount; i++) {
+        GameObject* combatant = gameState->GetCombatantByIndex(objectIndices[i]);
+        if (combatant != NULL) {
+            SetCombatantOffBattlefield_02049f3c((unsigned char*)combatant);
             {
-                void* var5 = GetBattleScene_ov000_02160130();
-                int var6 = ((Object3D*)((unsigned char*)var4))->GetTexturePaletteOffset();
-                func_ov000_02167434((unsigned char*)var5, var6);
+                void* battleScene = GetBattleScene_ov000_02160130();
+                int texturePaletteOffset = ((Object3D*)((unsigned char*)combatant))->GetTexturePaletteOffset();
+                func_ov000_02167434((unsigned char*)battleScene, texturePaletteOffset);
             }
         }
     }

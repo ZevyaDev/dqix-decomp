@@ -85,7 +85,7 @@ struct Struct_02059cfc_3;
 extern "C" void SetObject3DPositionFromVector_02059f38(struct Struct_02059cfc_2* object, struct Struct_02059cfc_3* position);
 extern "C" void InitKrakPotCamera_ov006_021542f4(void* camera);
 struct Struct_ov006_0215426c;
-extern "C" void func_ov006_0215426c(struct Struct_ov006_0215426c* arg0);
+extern "C" void CaptureKrakPotItemBoneMatrices_ov006_0215426c(struct Struct_ov006_0215426c* handler);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* reg, int planeA, int planeB, int evA, int evB);
 struct Struct_020dbf18 {
     unsigned char unknown_0_[0x10];
@@ -465,7 +465,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
                     context = &model->renderContext_;
                 }
                 if (context != NULL) {
-                    Nitro3D_SetRenderHook(context, (void (*)(Nitro3DRenderCommandHandler*))func_ov006_0215426c, 0, 6, 3);
+                    Nitro3D_SetRenderHook(context, (void (*)(Nitro3DRenderCommandHandler*))CaptureKrakPotItemBoneMatrices_ov006_0215426c, 0, 6, 3);
                 }
             }
         }

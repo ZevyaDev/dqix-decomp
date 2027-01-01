@@ -10,14 +10,14 @@ enum { Enum_ov030_021d92f0_14016 = 0x33f8 };
 enum { Enum_ov030_021d92f0_14016 = 0x36c0 };
 #endif
 
-// USA: func_ov030_021d92f0
-extern "C" ARM void func_ov030_021d92f0(void* arg0, struct AllocatorUnion* arg1, void** arg2) {
-    if (arg0 != NULL) {
-        FreeBlock_02012dbc(arg1, arg0, 1);
+// USA: FreeGameResources_ov030_021d92f0
+extern "C" ARM void FreeGameResources_ov030_021d92f0(void* gameResources, struct AllocatorUnion* allocator, void** gameResourcesBlock) {
+    if (gameResources != NULL) {
+        FreeBlock_02012dbc(allocator, gameResources, 1);
     }
-    if (*arg2 != NULL) {
-        FreeBlock_02012dbc(arg1, *arg2, Enum_ov030_021d92f0_14016);
-        *arg2 = NULL;
+    if (*gameResourcesBlock != NULL) {
+        FreeBlock_02012dbc(allocator, *gameResourcesBlock, Enum_ov030_021d92f0_14016);
+        *gameResourcesBlock = NULL;
     }
-    func_02012de4(arg1);
+    func_02012de4(allocator);
 }

@@ -65,7 +65,7 @@ extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* par
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_9* bactResources, int isForced);
-extern "C" int func_ov025_021eb46c(Struct_ov025_021e9778* arg0);
+extern "C" int UpdateBACTMagicAnimationLoad_ov025_021eb46c(Struct_ov025_021e9778* bactResources);
 extern "C" int UpdateBACTEffectLoads_ov025_021eb204(Struct_ov025_021e9778_2* state);
 extern "C" void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e9778_3* bactResources);
 extern "C" void UpdateResultDisplays_ov025_021ebb90(Struct_ov025_021e9778_4* resultDisplays);
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
     if ((*(unsigned char*)(stateBytes + 0x839)) == 0) {
         return;
     }
-    if (func_ov025_021eb46c((Struct_ov025_021e9778*)state) != 0) {
+    if (UpdateBACTMagicAnimationLoad_ov025_021eb46c((Struct_ov025_021e9778*)state) != 0) {
         return;
     }
     if (UpdateBACTEffectLoads_ov025_021eb204((Struct_ov025_021e9778_2*)state) != 0) {

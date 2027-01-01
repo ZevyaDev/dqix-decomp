@@ -21,17 +21,17 @@ extern "C" void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_0215395
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 
-// USA: func_ov005_0215bed4
-extern "C" ARM void func_ov005_0215bed4(Struct_ov005_02153954* arg0)
+// USA: UpdateEquipMenuItemSelectMode_ov005_0215bed4
+extern "C" ARM void UpdateEquipMenuItemSelectMode_ov005_0215bed4(Struct_ov005_02153954* equipMenuUI)
 {
     int var0 = 0;
     if (g_touchInput.pressed_ || (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) ||
         g_touchInput.released_ != 0)
     {
-        UpdateEquipMenuTouchInput_ov005_021562b8(arg0);
+        UpdateEquipMenuTouchInput_ov005_021562b8(equipMenuUI);
         var0 = 1;
     }
     if (!var0)
-        UpdateEquipMenuItemSelection_ov005_0215730c(arg0);
-    ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_, 0);
+        UpdateEquipMenuItemSelection_ov005_0215730c(equipMenuUI);
+    ShowSelectedEquipItemInfo_ov005_021551fc((char*)equipMenuUI, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_, 0);
 }

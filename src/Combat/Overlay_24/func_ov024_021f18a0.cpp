@@ -6,13 +6,13 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, void* ind
 
 struct Struct_ov024_021f18a0 { int pBattle_0_; };
 
-// USA: func_ov024_021f18a0
-extern "C" ARM int func_ov024_021f18a0(struct Struct_ov024_021f18a0* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-	short var0[4];
-	__clear(var0, 8);
-	int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_0_, var0, 4, 1);
-	if (var1 <= 0) return 0;
-	*arg3 = var1;
-	memcpy(arg4, var0, 8);
+// USA: SelectAllPartyTargets_ov024_021f18a0
+extern "C" ARM int SelectAllPartyTargets_ov024_021f18a0(struct Struct_ov024_021f18a0* targetSelector, int actorIndex, int actionData, int* count, void* targetIndices) {
+	short partyIndices[4];
+	__clear(partyIndices, 8);
+	int partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(targetSelector->pBattle_0_, partyIndices, 4, 1);
+	if (partyCount <= 0) return 0;
+	*count = partyCount;
+	memcpy(targetIndices, partyIndices, 8);
 	return 1;
 }

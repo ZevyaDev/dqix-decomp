@@ -2,11 +2,11 @@
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 
-// USA: func_ov000_02181cbc
-extern "C" ARM void func_ov000_02181cbc(int arg0, int arg1, int* arg2) {
-    short var0[4];
-    arg0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0, 4, 0);
-    for (int var1 = 0; var1 < arg0; var1++) {
-        arg2[var1] = var0[var1];
+// USA: CollectAllPartyCombatantIndices_ov000_02181cbc
+extern "C" ARM void CollectAllPartyCombatantIndices_ov000_02181cbc(int battle, int arg1, int* outIndices) {
+    short indices[4];
+    battle = CollectPartyCombatantIndices_ov000_0215e9fc(battle, indices, 4, 0);
+    for (int i = 0; i < battle; i++) {
+        outIndices[i] = indices[i];
     }
 }

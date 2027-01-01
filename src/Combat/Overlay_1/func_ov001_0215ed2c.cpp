@@ -14,31 +14,31 @@ struct Struct_ov001_0215ed2c {
     char* unknown_4_;
 };
 
-// USA: func_ov001_0215ed2c
-extern "C" ARM int func_ov001_0215ed2c(void* arg0, int arg1) {
+// USA: RunLoadEventFilesScriptCommand_ov001_0215ed2c
+extern "C" ARM int RunLoadEventFilesScriptCommand_ov001_0215ed2c(void* args, int argCount) {
 #if defined(jpn)
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    char var1[0x50];
-    char var2[0x50];
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    char filePath[0x50];
+    char archivePath[0x50];
     *(int*)((char*)&data_ov001_021658b8 + 0x88) = 0;
-    Struct_ov001_0215ed2c* var3 = (Struct_ov001_0215ed2c*)arg0;
-    for (int var4 = 0; var4 < arg1; var4++) {
-        char* var5 = (char*)GetScriptValueAsString_ov017_021d612c(var3++);
-        if (ResolveModelArchivePath_ov001_0215ad3c(var5, var1, var2) != 0) {
-            gEventFileLoadTaskIds_ov001_021658e0[var4] = var0->QueueLoadFileInGP2(var2, var1, NULL);
+    Struct_ov001_0215ed2c* param = (Struct_ov001_0215ed2c*)args;
+    for (int i = 0; i < argCount; i++) {
+        char* fileName = (char*)GetScriptValueAsString_ov017_021d612c(param++);
+        if (ResolveModelArchivePath_ov001_0215ad3c(fileName, filePath, archivePath) != 0) {
+            gEventFileLoadTaskIds_ov001_021658e0[i] = backgroundLoader->QueueLoadFileInGP2(archivePath, filePath, NULL);
         } else {
-            sprintf(var1, gDataPathFormat_ov001_02165745, var5);
-            gEventFileLoadTaskIds_ov001_021658e0[var4] = var0->QueueLoadFile(var1, NULL);
+            sprintf(filePath, gDataPathFormat_ov001_02165745, fileName);
+            gEventFileLoadTaskIds_ov001_021658e0[i] = backgroundLoader->QueueLoadFile(filePath, NULL);
         }
         *(int*)((char*)&data_ov001_021658b8 + 0x88) += 1;
     }
 #else
     *(int*)((char*)&data_ov001_021658b8 + 0x88) = 0;
-    int var6;
-    for (var6 = 0; var6 < arg1; var6++) {
-        void* var7 = GetScriptValueAsString_ov017_021d612c(arg0);
-        arg0 = (char*)arg0 + 8;
-        QueueEventFileLoad_ov001_0215ec94(var7, var6);
+    int i;
+    for (i = 0; i < argCount; i++) {
+        void* fileName = GetScriptValueAsString_ov017_021d612c(args);
+        args = (char*)args + 8;
+        QueueEventFileLoad_ov001_0215ec94(fileName, i);
     }
 #endif
     return 1;
