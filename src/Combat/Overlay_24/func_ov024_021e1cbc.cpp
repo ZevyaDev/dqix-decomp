@@ -9,15 +9,15 @@ extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021e1cbc_5 {
-    unsigned int unknown_0_0_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
     unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
-struct Struct_ov024_021e1cbc_6 { char unknown_0_[0x20]; Struct_ov024_021e1cbc_5 unknown_20_; Struct_ov024_021e1cbc_5 unknown_24_; };
+struct Struct_ov024_021e1cbc_6 { char unknown_0_[0x20]; Struct_ov024_021e1cbc_5 messageIds_20_; Struct_ov024_021e1cbc_5 resultMessageIds_24_; };
 
 struct Struct_ov024_021e1cbc_7 { unsigned short unknown_0_; char unknown_2_[0x18 - 2]; };
-struct Struct_ov024_021e1cbc_8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 2; unsigned char unknown_0_6_ : 2; };
+struct Struct_ov024_021e1cbc_8 { unsigned char unknown_0_0_ : 4; unsigned char enemyGroupCount_0_4_ : 2; unsigned char unknown_0_6_ : 2; };
 struct Struct_ov024_021e1cbc_9 {
     char unknown_0_[0x81b1];
     Struct_ov024_021e1cbc_8 encounterCounts_81b1_;
@@ -27,7 +27,7 @@ struct Struct_ov024_021e1cbc_9 {
     char* pBattleSetup_8e18_;
 };
 
-struct Struct_ov024_021e1cbc { char unknown_0_[0x1a]; unsigned short unknown_1a_; unsigned short unknown_1c_; };
+struct Struct_ov024_021e1cbc { char unknown_0_[0x1a]; unsigned short partyMessageId_1a_; unsigned short enemyMessageId_1c_; };
 struct Struct_ov024_021e1cbc_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021e1cbc_3 {
     char unknown_0_[4];
@@ -45,16 +45,16 @@ extern "C" ARM void* func_ov024_021e1cbc(Struct_ov024_021e1cbc_3* arg0, int arg1
 	if (!var0) return 0;
 	int var1 = 0;
 	char* var2 = arg0->pBattle_10_->pBattleSetup_8e18_;
-	for (int var3 = 0; var3 < arg0->pBattle_10_->encounterCounts_81b1_.unknown_0_4_; var3++) {
+	for (int var3 = 0; var3 < arg0->pBattle_10_->encounterCounts_81b1_.enemyGroupCount_0_4_; var3++) {
 		Struct_ov024_021e1cbc_4* var4 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2 + 0x684), arg0->pBattle_10_->enemyGroups_81b4_[var3].unknown_0_);
 		if (var4 && var4->unknown_8_) var1 = 1;
 	}
 	if (!var1) {
-		arg0->pCurrentAction_4_->unknown_1c_ = 0x1f;
-		arg0->pCurrentAction_4_->unknown_1a_ = 0x1f;
+		arg0->pCurrentAction_4_->enemyMessageId_1c_ = 0x1f;
+		arg0->pCurrentAction_4_->partyMessageId_1a_ = 0x1f;
 	} else {
-		arg0->pCurrentAction_4_->unknown_1c_ = arg3->unknown_24_.unknown_0_0_;
-		arg0->pCurrentAction_4_->unknown_1a_ = arg3->unknown_20_.unknown_2_4_;
+		arg0->pCurrentAction_4_->enemyMessageId_1c_ = arg3->resultMessageIds_24_.firstMessageId_0_0_;
+		arg0->pCurrentAction_4_->partyMessageId_1a_ = arg3->messageIds_20_.thirdMessageId_2_4_;
 	}
 	arg0->unknown_6e_ = 1;
 	void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);

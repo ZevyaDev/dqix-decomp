@@ -28,8 +28,8 @@ struct Struct_020d19f4_2 {
 };
 
 struct Struct_02112328 {
-    Struct_020d19f4_2* unknown_0_;
-    Struct_020d19f4 unknown_4_;
+    Struct_020d19f4_2* pWorkerContext_0_;
+    Struct_020d19f4 task_4_;
 };
 
 struct Struct_020d19f4_3 {
@@ -63,11 +63,11 @@ extern "C" ARM void func_020d19f4(void* arg0) {
             int var3 = DisableIRQInterrupts();
             Type_020d19f4 var4 = var1.pCallback_4_;
 
-            gGBASlotWorkerContext_02112328.unknown_4_.unknown_22_ = false;
+            gGBASlotWorkerContext_02112328.task_4_.unknown_22_ = false;
             if (var4) {
                 var4(&var1);
             }
-            if (gGBASlotWorkerContext_02112328.unknown_0_ == NULL) {
+            if (gGBASlotWorkerContext_02112328.pWorkerContext_0_ == NULL) {
                 break;
             }
             var0->pTask_c0_ = NULL;

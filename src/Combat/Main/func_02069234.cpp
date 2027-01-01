@@ -29,7 +29,7 @@ struct Struct_02069234_4 {
 };
 
 struct Struct_02069234 {
-    void* unknown_0_[2];
+    void* pActorNouns_0_[2];
     void* pActionNouns_8_[2];
     void* pTargetNouns_10_[2];
     void* pItemNouns_18_[2];
@@ -147,7 +147,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                         case 3: var12 = var15->tagValue_5_; break;
                         case 4: var13 = arg0->pItemNouns_18_[var18]; break;
                         case 5: var13 = arg0->pEnemyTargetNouns_20_[var18]; break;
-                        case 6: var13 = arg0->unknown_0_[var18]; break;
+                        case 6: var13 = arg0->pActorNouns_0_[var18]; break;
                         case 7: var13 = arg0->pTargetNouns_10_[var18]; break;
                         case 8: var13 = arg0->pActionNouns_8_[var18]; break;
                         case 9: var13 = arg0->pReflexNoun_2c_; break;

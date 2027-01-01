@@ -34,7 +34,7 @@ struct Struct_ov027_021db154 {
 struct Struct_ov027_021dd940_9 {
     unsigned char unknown_0_[0x10];
     unsigned int unknown_10_;
-    void (*unknown_14_)(unsigned int);
+    void (*pCallback_14_)(unsigned int);
     unsigned char unknown_18_[0x1c - 0x18];
     Struct_ov027_021db154* pCurrentHostInfo_1c_;
     unsigned char unknown_20_[0x24 - 0x20];
@@ -81,8 +81,8 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
     gMultibootHostInfoSender_ov027_021dd940.consoleMask_4c_ = var0->unknown_35a_;
     gMultibootHostInfoSender_ov027_021dd940.unknown_4e_ = var0->unknown_35c_;
 
-    if (gMultibootHostInfoSender_ov027_021dd940.unknown_10_ == 0 && gMultibootHostInfoSender_ov027_021dd940.unknown_14_ != 0) {
-        gMultibootHostInfoSender_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
+    if (gMultibootHostInfoSender_ov027_021dd940.unknown_10_ == 0 && gMultibootHostInfoSender_ov027_021dd940.pCallback_14_ != 0) {
+        gMultibootHostInfoSender_ov027_021dd940.pCallback_14_(var0->unknown_4b8_);
     }
 
     int var2;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
     SetWirelessHostInfo_020d69cc(0, (int)&gMultibootHostInfoBuffer_ov027_021dd980, 0x70, arg0, arg1, (unsigned char)(arg2 | 3));
 
     if (gMultibootHostInfoSender_ov027_021dd940.unknown_10_ != 1) return;
-    if (gMultibootHostInfoSender_ov027_021dd940.unknown_14_ == 0) return;
+    if (gMultibootHostInfoSender_ov027_021dd940.pCallback_14_ == 0) return;
     var0 = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_;
-    gMultibootHostInfoSender_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
+    gMultibootHostInfoSender_ov027_021dd940.pCallback_14_(var0->unknown_4b8_);
 }

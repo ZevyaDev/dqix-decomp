@@ -75,7 +75,7 @@ struct Struct_ov008_021842a0_2 {
     int subMetatileX_b2c_;
     const void* pOwnerName_b30_;
     void* pRecordsSummary_b34_;
-    void* unknown_b38_;
+    void* pProfileStrings_b38_;
     void* pAccoladeNames_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
 };

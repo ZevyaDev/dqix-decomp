@@ -6,12 +6,12 @@ struct Struct_02043600_2 {
 };
 
 struct Struct_02043600 {
-    short unknown_0_, y_2_, width_4_, height_6_;
+    short x_0_, y_2_, width_4_, height_6_;
 };
 
 extern "C" void DrawMessageWindowFrameTile_020435a8(int, void*, void*, int);
 
-inline short inline_02043600(const Struct_02043600* arg0) { return arg0->unknown_0_; }
+inline short inline_02043600(const Struct_02043600* arg0) { return arg0->x_0_; }
 
 
 // JPN: DrawMessageWindowFrame_02043600

@@ -34,12 +34,12 @@ struct Struct_ov017_021c7484_3 {
 };
 
 struct Struct_ov017_021c7484_4 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     char unknown_1_[3];
-    Struct_ov017_021c7484_3 unknown_4_;
+    Struct_ov017_021c7484_3 body_4_;
 };
 
-struct Struct_ov017_021c7484_5 { char unknown_0_[8]; unsigned short unknown_8_; };
+struct Struct_ov017_021c7484_5 { char unknown_0_[8]; unsigned short fieldMonsterId_8_; };
 
 extern "C" void* func_ov017_021b8478(void*);
 extern "C" void* func_0202ae24();
@@ -52,13 +52,13 @@ extern "C" ARM void func_ov017_021c7484() {
     Struct_ov017_021c7484_5* var1 = (Struct_ov017_021c7484_5*)func_ov017_021b8478(GetGameResources()->unknown_ptr_3718);
     void* var2 = func_0202ae24();
     Struct_ov017_021c7484_4 var3;
-    var3.unknown_0_ = 0x72;
-    Struct_ov017_021c7484_3* var4 = &var3.unknown_4_;
+    var3.kind_0_ = 0x72;
+    Struct_ov017_021c7484_3* var4 = &var3.body_4_;
     for (int var5 = 0; var5 < 4; ++var5) {
         if (!IsPartyMemberInBattle_020a35e0((unsigned char*)var1, var5)) continue;
         GameObject* var6 = var0->GetCombatantByIndex(var5);
         if (!((Struct_ov017_021c7484_2*)var6->currentStats_)->unknown_26_) continue;
-        var4->fieldMonsterId_0_ = var1->unknown_8_;
+        var4->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
         var4->memberIndex_2_ = var5;
         Struct_ov017_021c7484_2* var7 = (Struct_ov017_021c7484_2*)var6->currentStats_;
         var4->unknown_e_ = 1;

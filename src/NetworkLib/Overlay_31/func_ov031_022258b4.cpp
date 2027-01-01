@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020b0a1c_2 { unsigned int attributes_0_; unsigned short tileAttributes_4_; unsigned short unknown_6_; };
-struct Struct_ov031_022489c4 { unsigned short unknown_0_, unknown_2_; };
+struct Struct_ov031_022489c4 { unsigned short xOrWidth_0_, unknown_2_; };
 struct Struct_ov031_022493b8 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 struct Struct_ov031_02248c98 { unsigned char unknown_0_[5]; };
 
@@ -586,20 +586,20 @@ extern "C" ARM void SetNumericKeypadRowY_ov031_022266b0(int row, int y) {
         unsigned char keyY = y;
         do {
             inline_020b0a1c(gNumericKeypad_ov031_02250c00->keySprites_10_[key], Enum_020b0a1c_0, 0);
-            inline_ov031_022266b0(gNumericKeypad_ov031_02250c00->keySprites_10_[key], gNumericKeypadDigitKeyPositions_ov031_02248cda[key].unknown_0_, keyY);
+            inline_ov031_022266b0(gNumericKeypad_ov031_02250c00->keySprites_10_[key], gNumericKeypadDigitKeyPositions_ov031_02248cda[key].xOrWidth_0_, keyY);
             i++;
             key++;
         } while (i < keyCounts[row]);
     }
     if (row < 4) {
-        PlaceSpriteTextLayer_ov031_0223ca54((Struct_ov031_022266b0*)gNumericKeypad_ov031_02250c00->rowTextLayers_0_[row], gNumericKeypadDigitKeyPositions_ov031_02248cda[row * 3].unknown_0_, y, gNumericKeypad_ov031_02250c00->rowTextSprites_48_[row], 2);
+        PlaceSpriteTextLayer_ov031_0223ca54((Struct_ov031_022266b0*)gNumericKeypad_ov031_02250c00->rowTextLayers_0_[row], gNumericKeypadDigitKeyPositions_ov031_02248cda[row * 3].xOrWidth_0_, y, gNumericKeypad_ov031_02250c00->rowTextSprites_48_[row], 2);
     }
     i = 0;
     if (i < specialKeyCounts[row]) {
         unsigned char specialKeyY = y;
         do {
             inline_020b0a1c(gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i], Enum_020b0a1c_0, 0);
-            inline_ov031_022266b0(gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i], gNumericKeypadSpecialKeyPositions_ov031_02248cb0[i].unknown_0_, specialKeyY);
+            inline_ov031_022266b0(gNumericKeypad_ov031_02250c00->specialKeySprites_38_[i], gNumericKeypadSpecialKeyPositions_ov031_02248cb0[i].xOrWidth_0_, specialKeyY);
             i++;
         } while (i < specialKeyCounts[row]);
     }
@@ -607,7 +607,7 @@ extern "C" ARM void SetNumericKeypadRowY_ov031_022266b0(int row, int y) {
     if (button < buttonCounts[row]) {
         do {
             SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, 0, 0);
-            SetSpritePosition_ov031_0223bbd8(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, data_ov031_02248cb8[button].unknown_0_, y);
+            SetSpritePosition_ov031_0223bbd8(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, data_ov031_02248cb8[button].xOrWidth_0_, y);
             button++;
         } while (button < buttonCounts[row]);
     }

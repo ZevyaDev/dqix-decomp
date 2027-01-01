@@ -8,7 +8,7 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 
-struct Struct_ov017_021bd35c { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_; };
+struct Struct_ov017_021bd35c { unsigned short unknown_0_, eventId_2_, doneFlagOffset_4_, eventZoneId_6_, hostSyncEventId_8_; };
 struct Struct_ov017_021bd35c_2 {
     unsigned char unknown_0_[0x16];
     unsigned short unknown_16_;
@@ -62,10 +62,10 @@ extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1,
         if (arg1->recipientIndex_10_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
             Struct_ov017_021bd35c var2;
             var2.unknown_0_ = arg1->scriptedBattleId_4_;
-            var2.unknown_2_ = arg1->eventId_8_;
-            var2.unknown_4_ = arg1->doneFlagOffset_a_;
-            var2.unknown_8_ = arg1->hostSyncEventId_c_;
-            var2.unknown_6_ = arg1->eventZoneId_e_;
+            var2.eventId_2_ = arg1->eventId_8_;
+            var2.doneFlagOffset_4_ = arg1->doneFlagOffset_a_;
+            var2.hostSyncEventId_8_ = arg1->hostSyncEventId_c_;
+            var2.eventZoneId_6_ = arg1->eventZoneId_e_;
             func_ov017_021bd35c(var1, &var2);
             Struct_ov017_021d6ce8 var3 = data_ov017_021d6ce8;
             SetEventTaskState_ov017_021bb9ec(var1, var3.unknown_0_[arg1->hostSyncType_6_]);

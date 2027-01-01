@@ -30,7 +30,7 @@ struct KeyMenuCursor_0205bf3c : MenuCursor_0205c4a8 {
 };
 struct Struct_020e7dc4 { int steps_0_[4]; };
 struct Struct_020e7db8 { unsigned short keys_0_[5]; };
-struct Struct_020e7db0 { unsigned char unknown_0_[4]; };
+struct Struct_020e7db0 { unsigned char isAxisKey_0_[4]; };
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c*);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" void ChangeMenuCursorPage_0205c4a8(MenuCursor_0205c4a8*, int);
@@ -61,8 +61,8 @@ extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, 
             cursor->heldKey_34_ = key;
             cursor->repeatTimer_38_ = repeatDelay;
             cursor->step_30_ = steps.steps_0_[i];
-            cursor->isVerticalKeyHeld_36_ = isVerticalKey.unknown_0_[i];
-            cursor->isHorizontalKeyHeld_37_ = isHorizontalKey.unknown_0_[i];
+            cursor->isVerticalKeyHeld_36_ = isVerticalKey.isAxisKey_0_[i];
+            cursor->isHorizontalKeyHeld_37_ = isHorizontalKey.isAxisKey_0_[i];
             if (cursor->heldKey_34_ == 0x40 || cursor->heldKey_34_ == 0x80) {
                 int previousRow = cursor->row_1c_;
                 cursor->row_1c_ += cursor->step_30_;

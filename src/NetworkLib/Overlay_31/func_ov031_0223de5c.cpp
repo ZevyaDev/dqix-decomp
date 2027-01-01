@@ -19,8 +19,8 @@ extern "C" void MapVRAMBanksToSubObjExtendedPalette(unsigned short value);
 extern "C" void MapVRAMBanksToLCDC(unsigned short mask);
 
 struct Struct_ov031_02290d68_2 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, savedSubBGVRAMBanks_1c_;
-    int unknown_20_, unknown_24_, unknown_28_, unknown_2c_, savedLCDCVRAMBanks_30_;
+    int savedMainBGVRAMBanks_0_, savedMainObjVRAMBanks_4_, savedMainBGExtendedPaletteVRAMBanks_8_, savedMainObjExtendedPaletteVRAMBanks_c_, savedTextureImageVRAMBanks_10_, savedTexturePaletteVRAMBanks_14_, savedClearTextureVRAMBanks_18_, savedSubBGVRAMBanks_1c_;
+    int savedSubObjVRAMBanks_20_, savedSubBGExtendedPaletteVRAMBanks_24_, savedSubObjExtendedPaletteVRAMBanks_28_, unknown_2c_, savedLCDCVRAMBanks_30_;
 };
 extern Struct_ov031_02290d68_2 gSavedVRAMBanks_ov031_02290d68;
 
@@ -34,17 +34,17 @@ extern "C" ARM void func_ov031_0223de5c() {
     DisableSubObjVRAMBanks();
     ClearVideoMemory_ov031_0223df4c();
 
-    MapVRAMBanksToMainBG(gSavedVRAMBanks_ov031_02290d68.unknown_0_);
-    MapVRAMBanksToMainObj(gSavedVRAMBanks_ov031_02290d68.unknown_4_);
-    MapVRAMBanksToMainBGExtendedPalette(gSavedVRAMBanks_ov031_02290d68.unknown_8_);
-    MapVRAMBanksToMainObjExtendedPalette(gSavedVRAMBanks_ov031_02290d68.unknown_c_);
-    MapVRAMBanksToTextureImage(gSavedVRAMBanks_ov031_02290d68.unknown_10_);
-    MapVRAMBanksToTexturePalette(gSavedVRAMBanks_ov031_02290d68.unknown_14_);
-    MapVRAMBanksToClearTextures(gSavedVRAMBanks_ov031_02290d68.unknown_18_);
+    MapVRAMBanksToMainBG(gSavedVRAMBanks_ov031_02290d68.savedMainBGVRAMBanks_0_);
+    MapVRAMBanksToMainObj(gSavedVRAMBanks_ov031_02290d68.savedMainObjVRAMBanks_4_);
+    MapVRAMBanksToMainBGExtendedPalette(gSavedVRAMBanks_ov031_02290d68.savedMainBGExtendedPaletteVRAMBanks_8_);
+    MapVRAMBanksToMainObjExtendedPalette(gSavedVRAMBanks_ov031_02290d68.savedMainObjExtendedPaletteVRAMBanks_c_);
+    MapVRAMBanksToTextureImage(gSavedVRAMBanks_ov031_02290d68.savedTextureImageVRAMBanks_10_);
+    MapVRAMBanksToTexturePalette(gSavedVRAMBanks_ov031_02290d68.savedTexturePaletteVRAMBanks_14_);
+    MapVRAMBanksToClearTextures(gSavedVRAMBanks_ov031_02290d68.savedClearTextureVRAMBanks_18_);
     MapVRAMBanksToSubBG(gSavedVRAMBanks_ov031_02290d68.savedSubBGVRAMBanks_1c_);
-    ((Type_ov031_0223de5c)MapVRAMBanksToSubObj)(gSavedVRAMBanks_ov031_02290d68.unknown_20_);
-    ((Type_ov031_0223de5c)MapVRAMBanksToSubBGExtendedPalette)(gSavedVRAMBanks_ov031_02290d68.unknown_24_);
-    ((Type_ov031_0223de5c)MapVRAMBanksToSubObjExtendedPalette)(gSavedVRAMBanks_ov031_02290d68.unknown_28_);
+    ((Type_ov031_0223de5c)MapVRAMBanksToSubObj)(gSavedVRAMBanks_ov031_02290d68.savedSubObjVRAMBanks_20_);
+    ((Type_ov031_0223de5c)MapVRAMBanksToSubBGExtendedPalette)(gSavedVRAMBanks_ov031_02290d68.savedSubBGExtendedPaletteVRAMBanks_24_);
+    ((Type_ov031_0223de5c)MapVRAMBanksToSubObjExtendedPalette)(gSavedVRAMBanks_ov031_02290d68.savedSubObjExtendedPaletteVRAMBanks_28_);
     ((Type_ov031_0223de5c)MapVRAMBanksToLCDC)(gSavedVRAMBanks_ov031_02290d68.savedLCDCVRAMBanks_30_);
 
     *(volatile unsigned short *)0x4000050 = 0;

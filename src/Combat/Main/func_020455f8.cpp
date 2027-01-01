@@ -9,7 +9,7 @@ extern int gMessageWindowSoundHandle_02107820;
 
 // USA: func_020455f8
 ARM void MessageWindow_02021b84::func_020455f8() {
-    if (unknown_19b3_ == 1 || hasTextSound_19b2_ == 0) {
+    if (isTextSoundStarted_19b3_ == 1 || hasTextSound_19b2_ == 0) {
         return;
     }
     switch (textSoundType_99c_) {
@@ -23,5 +23,5 @@ ARM void MessageWindow_02021b84::func_020455f8() {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xb, (int)&gMessageWindowSoundHandle_02107820);
             break;
     }
-    unknown_19b3_ = 1;
+    isTextSoundStarted_19b3_ = 1;
 }

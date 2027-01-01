@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov031_0224e5e8_12 { int unknown_0_, unknown_4_; void* unknown_8_; unsigned long long unknown_10_; };
+struct Struct_ov031_0224e5e8_12 { int unknown_0_, unknown_4_; void* unknown_8_; unsigned long long userId_10_; };
 extern Struct_ov031_0224e5e8_12 gAccountRequest_ov031_0224e5e8;
 extern char gAccountCreateActionValue_ov031_02249c48[], gActionKey_ov031_02249c54[], gLoginActionValue_ov031_02249c5c[], data_ov031_02249c64[];
 extern char gYesValue_ov031_02249c6c[], data_ov031_02249c70[], data_ov031_02249c78[], data_ov031_0224e5f4[];
@@ -14,7 +14,7 @@ extern "C" int GetWideStringLength_02005aa8(unsigned short*);
 // USA: func_ov031_022173f4
 extern "C" ARM int func_ov031_022173f4(void* arg0, char* arg1, unsigned short* arg2) {
     char var0[0x94];
-    if (gAccountRequest_ov031_0224e5e8.unknown_10_ == 0) {
+    if (gAccountRequest_ov031_0224e5e8.userId_10_ == 0) {
         if (AddFormFieldToRequest_ov031_02218604(arg0, gActionKey_ov031_02249c54, gAccountCreateActionValue_ov031_02249c48, strlen(gAccountCreateActionValue_ov031_02249c48))) return 8;
     } else {
         if (AddFormFieldToRequest_ov031_02218604(arg0, gActionKey_ov031_02249c54, gLoginActionValue_ov031_02249c5c, strlen(gLoginActionValue_ov031_02249c5c))) return 8;
