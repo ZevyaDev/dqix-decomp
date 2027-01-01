@@ -6,8 +6,8 @@ struct Struct_ov001_021658b8_6 { char unknown_0_[0xe4]; int isPlayingCameraComma
 extern Struct_ov001_021658b8_6 data_ov001_021658b8;
 extern "C" void ResetCameraCommandPlayer_ov001_021588e4(void* cameraCommandPlayer);
 
-// USA: func_ov001_0215d134
-extern "C" ARM int func_ov001_0215d134(void) {
+// USA: RunStartCameraCommandsScriptCommand_ov001_0215d134
+extern "C" ARM int RunStartCameraCommandsScriptCommand_ov001_0215d134(void) {
     ResetCameraCommandPlayer_ov001_021588e4(data_ov001_02165880.pCameraCommandPlayer_24_);
     if (data_ov001_021658b8.isPlayingCameraCommands_e4_ == 0) data_ov001_021658b8.isPlayingCameraCommands_e4_ = 1;
     return 1;

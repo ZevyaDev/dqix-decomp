@@ -3,10 +3,10 @@
 
 extern "C" void SetScriptRefInt_ov017_021d6134(void* value, int number);
 
-// USA: func_ov023_021e9e30
-extern "C" ARM int func_ov023_021e9e30(void* arg0) {
-    BattleRecords_02061c04 var0;
-    GetBattleRecords_020ac4c0(&var0);
-    SetScriptRefInt_ov017_021d6134(arg0, var0.coOpDeGraceCount_28_0_);
+// USA: SetScriptRefToCoOpDeGraceCount_ov023_021e9e30
+extern "C" ARM int SetScriptRefToCoOpDeGraceCount_ov023_021e9e30(void* scriptRef) {
+    BattleRecords_02061c04 records;
+    GetBattleRecords_020ac4c0(&records);
+    SetScriptRefInt_ov017_021d6134(scriptRef, records.coOpDeGraceCount_28_0_);
     return 1;
 }

@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov023_021e3084 func_ov023_021e33dc
-#endif
 #include "GameState/GameState.h"
 #include "Resource/GameResources.h"
 #include "NitroSDK/Graphics.h"
@@ -11,7 +8,7 @@ extern "C" int GetMenuHaloObject_ov017_021bdbe4(unsigned char* gameResources);
 extern "C" int GetMenuWingsObject_ov017_021bdbd8(unsigned char* gameResources);
 extern "C" void DrawCharacterModel_ov023_021e5628(void* characterModel, void* wingsAndHalo);
 
-struct Struct_ov023_021e3084 { void* unknown_0_; void* pHaloObject_4_; };
+struct Struct_ov023_021e3084 { void* pWingsObject_0_; void* pHaloObject_4_; };
 
 #if defined(jpn)
 enum { Enum_ov023_021e3084_308 = 0x130, Enum_ov023_021e3084_1588 = 0x56c, Enum_ov023_021e3084_296 = 0x124 };
@@ -28,34 +25,34 @@ struct Struct_ov023_021e3084_2 {
     unsigned short flags_634_;
 };
 
-// USA: func_ov023_021e3084
-extern "C" ARM void func_ov023_021e3084(void* arg0) {
-    Struct_ov023_021e3084_2* var0 = (Struct_ov023_021e3084_2*)arg0;
+// USA: DrawEquipMenuModel_ov023_021e3084
+extern "C" ARM void DrawEquipMenuModel_ov023_021e3084(void* menu) {
+    Struct_ov023_021e3084_2* equipMenu = (Struct_ov023_021e3084_2*)menu;
     GameState::GetInstance();
 
-    if (var0->unknown_134_ > 0) {
-        if (--var0->unknown_134_ == 0) {
-            var0->flags_634_ |= 8;
+    if (equipMenu->unknown_134_ > 0) {
+        if (--equipMenu->unknown_134_ == 0) {
+            equipMenu->flags_634_ |= 8;
         }
     }
 
-    if ((var0->flags_634_ & 0x20) == 0) {
+    if ((equipMenu->flags_634_ & 0x20) == 0) {
         return;
     }
 
-    GameResources* var1 = GetGameResources();
-    Struct_ov023_021e3084 var2;
-    if (var1 == NULL) {
-        var2.pHaloObject_4_ = NULL;
-        var2.unknown_0_ = NULL;
+    GameResources* gameResources = GetGameResources();
+    Struct_ov023_021e3084 wingsAndHalo;
+    if (gameResources == NULL) {
+        wingsAndHalo.pHaloObject_4_ = NULL;
+        wingsAndHalo.pWingsObject_0_ = NULL;
     } else {
-        var2.pHaloObject_4_ = (void*)GetMenuHaloObject_ov017_021bdbe4((unsigned char*)var1);
-        var2.unknown_0_ = (void*)GetMenuWingsObject_ov017_021bdbd8((unsigned char*)var1);
+        wingsAndHalo.pHaloObject_4_ = (void*)GetMenuHaloObject_ov017_021bdbe4((unsigned char*)gameResources);
+        wingsAndHalo.pWingsObject_0_ = (void*)GetMenuWingsObject_ov017_021bdbd8((unsigned char*)gameResources);
     }
 
-    if (var0->pShownModel_128_ != NULL) {
+    if (equipMenu->pShownModel_128_ != NULL) {
         GXFIFO_MATRIX_PUSH = 0;
-        DrawCharacterModel_ov023_021e5628(var0->pShownModel_128_, &var2);
+        DrawCharacterModel_ov023_021e5628(equipMenu->pShownModel_128_, &wingsAndHalo);
         GXFIFO_MATRIX_POP = 1;
     }
 }

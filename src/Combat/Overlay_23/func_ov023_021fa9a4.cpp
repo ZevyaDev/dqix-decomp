@@ -15,22 +15,22 @@ struct Struct_ov023_021fa9a4 {
     int state_1c_;
 };
 
-// USA: func_ov023_021fa9a4
-extern "C" ARM int func_ov023_021fa9a4(struct Struct_ov023_021fa9a4* arg0, void* arg1) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    int var2 = GetMenuLoadTaskId_ov023_021f6bb8(var0);
-    if (var1->GetTaskStatus(var2)) {
-        if (var1->GetDetailedTaskStatus(var2) == BackgroundLoader::TaskStatus_Complete) {
-            void* var3;
-            unsigned int var4;
-            var1->GetLoadedFileByID(var2, &var3, &var4);
-            LoadMenuObjectSpriteSet_ov023_021fab48(arg0, arg1, var3, var4);
+// USA: UpdateSpriteSetMenuObjectLoad_ov023_021fa9a4
+extern "C" ARM int UpdateSpriteSetMenuObjectLoad_ov023_021fa9a4(struct Struct_ov023_021fa9a4* object, void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuLoadTaskId_ov023_021f6bb8(objectList);
+    if (backgroundLoader->GetTaskStatus(loadTaskId)) {
+        if (backgroundLoader->GetDetailedTaskStatus(loadTaskId) == BackgroundLoader::TaskStatus_Complete) {
+            void* archive;
+            unsigned int archiveSize;
+            backgroundLoader->GetLoadedFileByID(loadTaskId, &archive, &archiveSize);
+            LoadMenuObjectSpriteSet_ov023_021fab48(object, menu, archive, archiveSize);
         }
 
-        var1->RemoveTask(var2);
-        SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
+        backgroundLoader->RemoveTask(loadTaskId);
+        SetMenuLoadTaskId_ov023_021f6bb0(objectList, -1);
         return 2;
     }
-    return arg0->state_1c_;
+    return object->state_1c_;
 }

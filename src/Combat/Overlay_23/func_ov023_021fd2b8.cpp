@@ -6,14 +6,14 @@ struct Struct_ov023_021fd2b8 {
     int fontSetId_20_;
     int nextFontSetId_24_;
     unsigned char unknown_28_;
-    unsigned char unknown_29_;
+    unsigned char isNextPackArchive_29_;
 };
 
-// USA: func_ov023_021fd2b8
-extern "C" ARM int func_ov023_021fd2b8(struct Struct_ov023_021fd2b8* arg0) {
-    FontLoader_0208cb08* var0 = GetFontLoader_02094a00();
-    CancelFontLoad_02094ab0(var0);
-    ClearLoadedFontSets_02094b40(var0);
-    RequestFontLoad_02094b34(var0, arg0->fontSetId_20_, arg0->nextFontSetId_24_, arg0->unknown_28_, arg0->unknown_29_);
+// USA: RequestMenuObjectFontLoad_ov023_021fd2b8
+extern "C" ARM int RequestMenuObjectFontLoad_ov023_021fd2b8(struct Struct_ov023_021fd2b8* object) {
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    CancelFontLoad_02094ab0(fontLoader);
+    ClearLoadedFontSets_02094b40(fontLoader);
+    RequestFontLoad_02094b34(fontLoader, object->fontSetId_20_, object->nextFontSetId_24_, object->unknown_28_, object->isNextPackArchive_29_);
     return 1;
 }

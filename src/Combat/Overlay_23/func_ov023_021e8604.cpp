@@ -30,20 +30,20 @@ extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int ar
 
 struct Struct_ov023_021e8604_2 { char unknown_0_[0xf74]; int miniMedalsHandedInCount_f74_; };
 
-// USA: func_ov023_021e8604
+// USA: BuildPlayerInfoPanelMiniMedalText_ov023_021e8604
 // JPN: func_ov023_021e8574
-extern "C" ARM void func_ov023_021e8604(void* arg0) {
-    Struct_ov023_021e8604* var0 = static_cast<Struct_ov023_021e8604*>(arg0);
-    GameState* var1 = GameState::GetInstance();
-    Struct_ov023_021e8604_2* var2 = static_cast<Struct_ov023_021e8604_2*>(GetParty_02010828(var1));
-    int var3 = GetMessageWindow_020421a0();
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var3, 0, var2->miniMedalsHandedInCount_f74_);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var3, 0, 1);
-    SetMessageNumberWidth_020465f0((unsigned char*)var3, 0, 0xa);
-    int var4 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(2));
+extern "C" ARM void BuildPlayerInfoPanelMiniMedalText_ov023_021e8604(void* panel) {
+    Struct_ov023_021e8604* playerInfoPanel = static_cast<Struct_ov023_021e8604*>(panel);
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov023_021e8604_2* party = static_cast<Struct_ov023_021e8604_2*>(GetParty_02010828(gameState));
+    int messageWindow = GetMessageWindow_020421a0();
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, party->miniMedalsHandedInCount_f74_);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 0xa);
+    int format = ((int)((StringList*)(&playerInfoPanel->stringList_4c_))->GetString(2));
 #if defined(jpn)
-    func_020474a8(((void*)(var3)), 0xa, ((const char*)(var4)), var0->pText_5d8_);
+    func_020474a8(((void*)(messageWindow)), 0xa, ((const char*)(format)), playerInfoPanel->pText_5d8_);
 #else
-    func_02046608(var3, 0xa, ((void*)(var4)), var0->pText_5d8_, 0x100, 0, 0);
+    func_02046608(messageWindow, 0xa, ((void*)(format)), playerInfoPanel->pText_5d8_, 0x100, 0, 0);
 #endif
 }

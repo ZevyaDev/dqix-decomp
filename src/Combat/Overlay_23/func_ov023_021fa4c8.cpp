@@ -13,22 +13,22 @@ struct Struct_ov023_021fa4c8 {
     int state_1c_;
 };
 
-// USA: func_ov023_021fa4c8
-extern "C" ARM int func_ov023_021fa4c8(struct Struct_ov023_021fa4c8* arg0, void* arg1) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    int var1 = (int)BackgroundLoader::GetInstance();
-    int var2 = GetMenuLoadTaskId_ov023_021f6bb8(var0);
-    if (((BackgroundLoader*)(var1))->GetTaskStatus((int)(var2))) {
-        if (((BackgroundLoader*)((struct Struct_020534ac_2*)var1))->GetDetailedTaskStatus((int)(var2)) == 2) {
-            int var3, var4;
-            ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(var2), (void**)(&var3), (unsigned int*)(&var4));
-            if (var3 != 0 && var4 != 0) {
-                LoadMenuObjectStringList_ov023_021fa644(arg0, arg1, (char*)var3, (void*)var4);
+// USA: UpdateStringListMenuObjectLoad_ov023_021fa4c8
+extern "C" ARM int UpdateStringListMenuObjectLoad_ov023_021fa4c8(struct Struct_ov023_021fa4c8* object, void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuLoadTaskId_ov023_021f6bb8(objectList);
+    if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(loadTaskId))) {
+        if (((BackgroundLoader*)((struct Struct_020534ac_2*)backgroundLoader))->GetDetailedTaskStatus((int)(loadTaskId)) == 2) {
+            int file, fileSize;
+            ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(loadTaskId), (void**)(&file), (unsigned int*)(&fileSize));
+            if (file != 0 && fileSize != 0) {
+                LoadMenuObjectStringList_ov023_021fa644(object, menu, (char*)file, (void*)fileSize);
             }
         }
-        ((BackgroundLoader*)(var1))->RemoveTask((int)(var2));
-        SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(loadTaskId));
+        SetMenuLoadTaskId_ov023_021f6bb0(objectList, -1);
         return 2;
     }
-    return arg0->state_1c_;
+    return object->state_1c_;
 }

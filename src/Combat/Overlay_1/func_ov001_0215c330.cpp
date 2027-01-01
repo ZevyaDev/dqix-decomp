@@ -6,20 +6,20 @@ extern "C" void* GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(void*);
 extern "C" int QueueActorScaleCommand_ov001_0215a608(void* actorState, Struct_ov001_02158efc scale, int duration);
 
-// USA: func_ov001_0215c330
-extern "C" ARM int func_ov001_0215c330(void* arg0, int arg1) {
-    int var0 = 0;
-    void* var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    Struct_ov001_02158efc var2;
-    var2.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-    var2.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
-    var2.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x18));
-    if (arg1 >= 5) {
-        var0 = (int)GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x20);
+// USA: RunScaleActorScriptCommand_ov001_0215c330
+extern "C" ARM int RunScaleActorScriptCommand_ov001_0215c330(void* args, int argCount) {
+    int duration = 0;
+    void* actorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    Struct_ov001_02158efc scale;
+    scale.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x8));
+    scale.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x10));
+    scale.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x18));
+    if (argCount >= 5) {
+        duration = (int)GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x20);
     }
-    void* var3 = GetEventActorState_ov001_0215ab20(var1);
-    if (var3 != NULL) {
-        QueueActorScaleCommand_ov001_0215a608(var3, var2, var0);
+    void* actorState = GetEventActorState_ov001_0215ab20(actorIndex);
+    if (actorState != NULL) {
+        QueueActorScaleCommand_ov001_0215a608(actorState, scale, duration);
         return 1;
     }
     return 0;

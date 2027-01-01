@@ -6,8 +6,8 @@ struct Struct_ov023_021fbe4c {
     SafeAllocator allocator_20_;
 };
 
-// USA: func_ov023_021fbe4c
-extern "C" ARM void func_ov023_021fbe4c(struct Struct_ov023_021fbe4c* arg0) {
-    if (arg0->allocator_20_.GetSignedAllocator() == NULL) return;
-    arg0->allocator_20_.Destroy();
+// USA: ReleaseMenuItemTable_ov023_021fbe4c
+extern "C" ARM void ReleaseMenuItemTable_ov023_021fbe4c(struct Struct_ov023_021fbe4c* menuItemTable) {
+    if (menuItemTable->allocator_20_.GetSignedAllocator() == NULL) return;
+    menuItemTable->allocator_20_.Destroy();
 }

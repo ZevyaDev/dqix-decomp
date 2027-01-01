@@ -34,24 +34,24 @@ extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int ar
 
 struct Struct_ov023_021e853c { char unknown_0_[0xf68]; int depositedGold_f68_; int gold_f6c_; };
 
-// USA: func_ov023_021e853c
+// USA: BuildPlayerInfoPanelGoldText_ov023_021e853c
 // JPN: func_ov023_021e84c0
-extern "C" ARM void func_ov023_021e853c(void* arg0) {
-    Struct_ov023_021e853c_2* var0 = static_cast<Struct_ov023_021e853c_2*>(arg0);
-    Struct_ov023_021e853c* var1 = static_cast<Struct_ov023_021e853c*>(GetParty_02010828(GameState::GetInstance()));
-    int var2 = GetMessageWindow_020421a0();
-    AppendHorizontalLineTag_02041cc0(var0->pText_5d8_, 0x18);
-    int var3[2] = { var1->gold_f6c_, var1->depositedGold_f68_ };
-    for (int var4 = 0; var4 < 2; var4++) {
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, var4, var3[var4]);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var2, var4, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var2, var4, 0xa);
+extern "C" ARM void BuildPlayerInfoPanelGoldText_ov023_021e853c(void* panel) {
+    Struct_ov023_021e853c_2* playerInfoPanel = static_cast<Struct_ov023_021e853c_2*>(panel);
+    Struct_ov023_021e853c* party = static_cast<Struct_ov023_021e853c*>(GetParty_02010828(GameState::GetInstance()));
+    int messageWindow = GetMessageWindow_020421a0();
+    AppendHorizontalLineTag_02041cc0(playerInfoPanel->pText_5d8_, 0x18);
+    int amounts[2] = { party->gold_f6c_, party->depositedGold_f68_ };
+    for (int i = 0; i < 2; i++) {
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, i, amounts[i]);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, i, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, i, 0xa);
     }
-    int var5 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(1));
+    int format = ((int)((StringList*)(&playerInfoPanel->stringList_4c_))->GetString(1));
 #if defined(jpn)
-    func_020474a8(((void*)(var2)), 0xa, ((const char*)(var5)), var0->pText_5d8_);
+    func_020474a8(((void*)(messageWindow)), 0xa, ((const char*)(format)), playerInfoPanel->pText_5d8_);
 #else
-    func_02046608(var2, 0xa, ((void*)(var5)), var0->pText_5d8_, 0x100, 0, 0);
+    func_02046608(messageWindow, 0xa, ((void*)(format)), playerInfoPanel->pText_5d8_, 0x100, 0, 0);
 #endif
 }
 

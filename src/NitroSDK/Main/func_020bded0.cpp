@@ -18,51 +18,51 @@ extern "C" int func_020be010(int arg0, unsigned int arg1, int arg2, int arg3, in
 extern "C" int func_020be604(void* arg0, void* arg1, int arg2, int arg3, int arg4);
 extern "C" void func_020d2b34(void* arg0, int arg1, void* arg2);
 
-// USA: func_020bded0
-extern "C" ARM int func_020bded0(int arg0, unsigned long arg1, int arg2, int arg3, void** arg4) {
-    const Struct_020bded0_2* var0;
-    const Struct_020bded0* var1;
-    void* var2 = NULL;
-    void* var3;
-    int var4;
-    int var5;
+// USA: LoadSoundRecordWithLinkedFiles_020bded0
+extern "C" ARM int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, unsigned long loadFlags, int heap, int isLoadedAddressStored, void** outLoadedAddress) {
+    const Struct_020bded0_2* record;
+    const Struct_020bded0* linkedRecord;
+    void* fileData = NULL;
+    void* linkedFileData;
+    int error;
+    int i;
 
-    var0 = func_020bd51c(arg0);
-    if (var0 == NULL)
+    record = func_020bd51c(recordIndex);
+    if (record == NULL)
         return 4;
 
-    if (arg1 & 2) {
-        var2 = func_020be214(var0->fileId_0_, arg2, arg3);
-        if (var2 == NULL)
+    if (loadFlags & 2) {
+        fileData = func_020be214(record->fileId_0_, heap, isLoadedAddressStored);
+        if (fileData == NULL)
             return 8;
     } else {
-        var2 = GetLoadedSoundFile_020bd8ac(var0->fileId_0_);
+        fileData = GetLoadedSoundFile_020bd8ac(record->fileId_0_);
     }
 
-    for (var5 = 0; var5 < 4; var5++) {
-        if (var0->recordIndices_4_[var5] == 0xffff)
+    for (i = 0; i < 4; i++) {
+        if (record->recordIndices_4_[i] == 0xffff)
             continue;
 
-        var1 = func_020bd580(var0->recordIndices_4_[var5]);
-        if (var1 == NULL)
+        linkedRecord = func_020bd580(record->recordIndices_4_[i]);
+        if (linkedRecord == NULL)
             return 5;
 
-        var4 = func_020be010(var0->recordIndices_4_[var5], arg1, arg2, arg3, (int*)&var3);
-        if (var4 != 0)
-            return var4;
+        error = func_020be010(record->recordIndices_4_[i], loadFlags, heap, isLoadedAddressStored, (int*)&linkedFileData);
+        if (error != 0)
+            return error;
 
-        if (var1->flags_3_0_ & 1) {
-            if (arg1 & 4) {
-                if (!func_020be604(var3, var2, var5, var1->fileId_0_0_, arg2))
+        if (linkedRecord->flags_3_0_ & 1) {
+            if (loadFlags & 4) {
+                if (!func_020be604(linkedFileData, fileData, i, linkedRecord->fileId_0_0_, heap))
                     return 9;
             }
         }
 
-        if (var2 != NULL && var3 != NULL)
-            func_020d2b34(var2, var5, var3);
+        if (fileData != NULL && linkedFileData != NULL)
+            func_020d2b34(fileData, i, linkedFileData);
     }
 
-    if (arg4 != NULL)
-        *arg4 = var2;
+    if (outLoadedAddress != NULL)
+        *outLoadedAddress = fileData;
     return 0;
 }

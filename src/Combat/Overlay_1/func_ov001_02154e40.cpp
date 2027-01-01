@@ -30,35 +30,35 @@ struct Struct_ov001_02154e40 {
     SafeAllocator* pQuestDisplayAllocator_138_;
 };
 
-// USA: func_ov001_02154e40
-extern "C" ARM int func_ov001_02154e40(struct Struct_ov001_02154e40* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: UpdateEventFontRequestState_ov001_02154e40
+extern "C" ARM int UpdateEventFontRequestState_ov001_02154e40(struct Struct_ov001_02154e40* eventTask) {
+    GameState* gameState = GameState::GetInstance();
 
-    if (!(arg0->flags_50_ & 0x8) && arg0->pQuestDisplayAllocator_138_ != 0 && arg0->pQuestDisplay_120_ != 0) {
-        func_0208beb4((unsigned char*)arg0->pQuestDisplay_120_);
-        unsigned int var1 = var0->GetTickCount();
-        UpdateQuestDisplay_0208bb78(arg0->pQuestDisplay_120_, var1);
+    if (!(eventTask->flags_50_ & 0x8) && eventTask->pQuestDisplayAllocator_138_ != 0 && eventTask->pQuestDisplay_120_ != 0) {
+        func_0208beb4((unsigned char*)eventTask->pQuestDisplay_120_);
+        unsigned int tickCount = gameState->GetTickCount();
+        UpdateQuestDisplay_0208bb78(eventTask->pQuestDisplay_120_, tickCount);
 
-        if (*(short*)((char*)arg0->pQuestDisplay_120_ + 0xd2) >= 0) {
-            return arg0->state_a_;
+        if (*(short*)((char*)eventTask->pQuestDisplay_120_ + 0xd2) >= 0) {
+            return eventTask->state_a_;
         }
 
-        void* var2 = (void*)arg0->pQuestDisplayAllocator_138_->GetSignedAllocator();
-        if (var2) {
-            arg0->pQuestDisplayAllocator_138_->Destroy();
-            func_02012da4(&gMainHeap_02114e20, var2);
-            arg0->pQuestDisplayAllocator_138_ = 0;
+        void* block = (void*)eventTask->pQuestDisplayAllocator_138_->GetSignedAllocator();
+        if (block) {
+            eventTask->pQuestDisplayAllocator_138_->Destroy();
+            func_02012da4(&gMainHeap_02114e20, block);
+            eventTask->pQuestDisplayAllocator_138_ = 0;
         }
-        arg0->pQuestDisplay_120_ = 0;
+        eventTask->pQuestDisplay_120_ = 0;
     }
 
-    FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
-    unsigned char var4 = 1;
-    if (arg0->isEvsptLv5Event_13_ != 0) {
-        var4 = 0;
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    unsigned char isNextPackArchive = 1;
+    if (eventTask->isEvsptLv5Event_13_ != 0) {
+        isNextPackArchive = 0;
     }
-    ClearLoadedFontSets_02094b40(var3);
-    CancelFontLoad_02094ab0(var3);
-    RequestEventFontLoad_02094b2c(var3, 0x6f, (char*)arg0 + 0x62, 1, var4);
+    ClearLoadedFontSets_02094b40(fontLoader);
+    CancelFontLoad_02094ab0(fontLoader);
+    RequestEventFontLoad_02094b2c(fontLoader, 0x6f, (char*)eventTask + 0x62, 1, isNextPackArchive);
     return 0xd;
 }

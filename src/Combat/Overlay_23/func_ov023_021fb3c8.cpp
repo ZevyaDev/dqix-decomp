@@ -6,7 +6,7 @@
 struct SpriteList_0205a254;
 struct Struct_ov023_021fb3c8_2 {
     char unknown_0_[0x15];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
@@ -15,7 +15,7 @@ extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
 
 struct Struct_ov023_021fb3c8 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x20 - 0xd];
     unsigned short spriteSetObjectId_20_;
     unsigned short spriteId_22_;
@@ -25,34 +25,34 @@ struct Struct_ov023_021fb3c8 {
     short drawY_2a_;
 };
 
-// USA: func_ov023_021fb3c8
-extern "C" ARM void func_ov023_021fb3c8(struct Struct_ov023_021fb3c8* arg0, void* arg1) {
-    if (arg0->unknown_c_ & 8) {
+// USA: UpdateMenuAnimatedSprite_ov023_021fb3c8
+extern "C" ARM void UpdateMenuAnimatedSprite_ov023_021fb3c8(struct Struct_ov023_021fb3c8* menuAnimatedSprite, void* menu) {
+    if (menuAnimatedSprite->flags_c_ & 8) {
         return;
     }
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    void* var2 = FindMenuObjectById_ov023_021f6880(var1, arg0->spriteSetObjectId_20_);
-    void* var3 = GetMenuObjectSpriteSet_ov023_021fad18(var2);
-    struct SpriteList_0205a254* var4 = *(struct SpriteList_0205a254**)((char*)var3 + 0x3c);
-    if (var4 == NULL) {
+    GameState* gameState = GameState::GetInstance();
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* spriteSetObject = FindMenuObjectById_ov023_021f6880(objectList, menuAnimatedSprite->spriteSetObjectId_20_);
+    void* spriteSet = GetMenuObjectSpriteSet_ov023_021fad18(spriteSetObject);
+    struct SpriteList_0205a254* spriteList = *(struct SpriteList_0205a254**)((char*)spriteSet + 0x3c);
+    if (spriteList == NULL) {
         return;
     }
-    ((OBJSpriteSet::List*)(var4))->PlaySpriteAnimation(arg0->spriteId_22_);
-    struct Struct_ov023_021fb3c8_2* var5 = ((Struct_ov023_021fb3c8_2*)((OBJSpriteSet::List*)(var4))->GetSprite(arg0->spriteId_22_));
-    if (var5 != NULL) {
-        var5->unknown_15_ |= 8;
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(menuAnimatedSprite->spriteId_22_);
+    struct Struct_ov023_021fb3c8_2* sprite = ((Struct_ov023_021fb3c8_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(menuAnimatedSprite->spriteId_22_));
+    if (sprite != NULL) {
+        sprite->flags_15_ |= 8;
     }
-    ((OBJSpriteSet::List*)(var4))->SetSpriteOBJIndex(arg0->spriteId_22_, (unsigned char)arg0->firstObjIndex_24_);
-    unsigned int var6 = var0->GetTickCount();
-    ((OBJSpriteSet::List*)(var4))->Update((unsigned char)arg0->spriteId_22_, var6);
-    short var7, var8;
-    var8 = arg0->drawY_2a_;
-    var7 = arg0->drawX_28_;
-    struct Struct_ov023_021fb3c8_2* var9 = ((Struct_ov023_021fb3c8_2*)((OBJSpriteSet::List*)(var4))->GetSprite(arg0->spriteId_22_));
-    if (var9 != NULL) {
-        *(short*)((char*)var9 + 0x4) = var7;
-        *(short*)((char*)var9 + 0x6) = var8;
+    ((OBJSpriteSet::List*)(spriteList))->SetSpriteOBJIndex(menuAnimatedSprite->spriteId_22_, (unsigned char)menuAnimatedSprite->firstObjIndex_24_);
+    unsigned int tickCount = gameState->GetTickCount();
+    ((OBJSpriteSet::List*)(spriteList))->Update((unsigned char)menuAnimatedSprite->spriteId_22_, tickCount);
+    short drawX, drawY;
+    drawY = menuAnimatedSprite->drawY_2a_;
+    drawX = menuAnimatedSprite->drawX_28_;
+    struct Struct_ov023_021fb3c8_2* drawnSprite = ((Struct_ov023_021fb3c8_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(menuAnimatedSprite->spriteId_22_));
+    if (drawnSprite != NULL) {
+        *(short*)((char*)drawnSprite + 0x4) = drawX;
+        *(short*)((char*)drawnSprite + 0x6) = drawY;
     }
-    ((OBJSpriteSet*)(var3))->DrawSprite((unsigned char)arg0->spriteId_22_);
+    ((OBJSpriteSet*)(spriteSet))->DrawSprite((unsigned char)menuAnimatedSprite->spriteId_22_);
 }

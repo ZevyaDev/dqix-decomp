@@ -28,7 +28,7 @@ struct Struct_02061c04_19;
 
 extern "C" Struct_020bc5bc* AllocateGroupSoundSlot_020bc454(Struct_020bc454* handle, int groupIndex, int priority);
 extern "C" void* func_020bc5bc(int arg0, Struct_020bc5bc* arg1);
-extern "C" int func_020bded0(int arg0, unsigned long arg1, void* arg2, int arg3, void** arg4);
+extern "C" int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, unsigned long loadFlags, void* heap, int isLoadedAddressStored, void** outLoadedAddress);
 extern "C" void func_020bc4ec(void* arg0);
 extern "C" void func_020bc4f8(Struct_020bc4f8_3* arg0, int arg1, int arg2, int arg3);
 extern "C" void SetSoundHandleVolume_020bc16c(Struct_020bc16c_2* handle, unsigned char volume);
@@ -50,7 +50,7 @@ extern "C" ARM int func_020be924(void* arg0, int arg1, int arg2, int arg3,
 
     var1 = func_020bc5bc(arg1, var0);
 
-    var3 = func_020bded0(arg2, 6, var1, 0, &var2);
+    var3 = LoadSoundRecordWithLinkedFiles_020bded0(arg2, 6, var1, 0, &var2);
     if (var3 != 0) {
         func_020bc4ec(var0);
         return 0;

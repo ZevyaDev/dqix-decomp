@@ -24,28 +24,28 @@ struct Struct_ov023_021e0b9c {
     int itemDropLoadTaskId_74c_;
 };
 
-// USA: func_ov023_021e0b9c
-extern "C" ARM int func_ov023_021e0b9c(struct Struct_ov023_021e0b9c* arg0) {
-    if (arg0->itemDropLoadTaskId_74c_ == -1) {
+// USA: LoadItemInfoPanelDrops_ov023_021e0b9c
+extern "C" ARM int LoadItemInfoPanelDrops_ov023_021e0b9c(struct Struct_ov023_021e0b9c* panel) {
+    if (panel->itemDropLoadTaskId_74c_ == -1) {
         return -1;
     }
 
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (((BackgroundLoader*)(var0))->GetTaskStatus((int)(arg0->itemDropLoadTaskId_74c_))) {
-        int var1, var2;
-        ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(arg0->itemDropLoadTaskId_74c_), (void**)(&var1), (unsigned int*)(&var2));
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(panel->itemDropLoadTaskId_74c_))) {
+        int dropFile, dropFileSize;
+        ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(panel->itemDropLoadTaskId_74c_), (void**)(&dropFile), (unsigned int*)(&dropFileSize));
 #if defined(jpn)
         {
 #else
-        if (var1 != 0 && var2 != 0) {
+        if (dropFile != 0 && dropFileSize != 0) {
 #endif
 
-            int var3 = *(short*)((char*)arg0->pItemData_4c_ + 0x18);
-            LoadGroupedTextTable_020df850(&arg0->itemDropTable_7c_, &arg0->itemTextAllocator_28_, var1, var2, var3);
+            int itemId = *(short*)((char*)panel->pItemData_4c_ + 0x18);
+            LoadGroupedTextTable_020df850(&panel->itemDropTable_7c_, &panel->itemTextAllocator_28_, dropFile, dropFileSize, itemId);
         }
 
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->itemDropLoadTaskId_74c_));
-        arg0->itemDropLoadTaskId_74c_ = -1;
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(panel->itemDropLoadTaskId_74c_));
+        panel->itemDropLoadTaskId_74c_ = -1;
         return 0xf;
     }
 

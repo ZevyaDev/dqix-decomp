@@ -6,37 +6,37 @@ struct Struct_020534ac;
 extern "C" void CollectItemPlaceNameIds_ov023_021db314(void* placeTable, short* placeNameIds, short* outPlaceNameCount);
 extern "C" void LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(void* panel);
 
-// USA: func_ov023_021e0a90
-extern "C" ARM int func_ov023_021e0a90(void* arg0) {
+// USA: LoadItemInfoPanelPlaceNames_ov023_021e0a90
+extern "C" ARM int LoadItemInfoPanelPlaceNames_ov023_021e0a90(void* panel) {
 #if defined(jpn)
  enum {Enum_ov023_021e0a90_1864=0x6c4};
 #else
  enum {Enum_ov023_021e0a90_1864=0x748};
 #endif
-    if (*(int*)((char*)arg0 + Enum_ov023_021e0a90_1864) == -1) {
+    if (*(int*)((char*)panel + Enum_ov023_021e0a90_1864) == -1) {
         return 0xd;
     }
 
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (((BackgroundLoader*)(var0))->GetTaskStatus((int)(*(int*)((char*)arg0 + Enum_ov023_021e0a90_1864)))) {
-        int var1;
-        int var2;
-        ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(*(int*)((char*)arg0 + Enum_ov023_021e0a90_1864)), (void**)(&var1), (unsigned int*)(&var2));
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(*(int*)((char*)panel + Enum_ov023_021e0a90_1864)))) {
+        int placeNameFile;
+        int placeNameFileSize;
+        ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)((char*)panel + Enum_ov023_021e0a90_1864)), (void**)(&placeNameFile), (unsigned int*)(&placeNameFileSize));
 #if defined(jpn)
         {
 #else
-        if (var1 != 0 && var2 != 0) {
+        if (placeNameFile != 0 && placeNameFileSize != 0) {
 #endif
 
-            short var3[12];
-            short var4;
-            CollectItemPlaceNameIds_ov023_021db314((char*)arg0 + 0x6c, var3, &var4);
-            ((StringList*)((char*)arg0 + 0x8c))->LoadSubsetFromMemory((SafeAllocator*)((char*)arg0 + 0x28), (void*)(var1), var2, (const short*)(var3), (unsigned short)var4);
+            short placeNameIds[12];
+            short placeNameCount;
+            CollectItemPlaceNameIds_ov023_021db314((char*)panel + 0x6c, placeNameIds, &placeNameCount);
+            ((StringList*)((char*)panel + 0x8c))->LoadSubsetFromMemory((SafeAllocator*)((char*)panel + 0x28), (void*)(placeNameFile), placeNameFileSize, (const short*)(placeNameIds), (unsigned short)placeNameCount);
         }
 
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(*(int*)((char*)arg0 + Enum_ov023_021e0a90_1864)));
-        *(int*)((char*)arg0 + Enum_ov023_021e0a90_1864) = -1;
-        LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(arg0);
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)((char*)panel + Enum_ov023_021e0a90_1864)));
+        *(int*)((char*)panel + Enum_ov023_021e0a90_1864) = -1;
+        LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(panel);
         return 0xd;
     }
 

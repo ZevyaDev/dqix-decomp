@@ -30,7 +30,7 @@ struct Struct_ov023_021e0414_2 {
     char unknown_740_[0x770 - 0x740];
     short shownItemId_770_;
     char unknown_772_[0x79a - 0x772];
-    signed char unknown_79a_;
+    signed char isEquipmentLayout_79a_;
 };
 
 // USA: func_ov023_021e0414
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov023_021e0414(struct Struct_ov023_021e0414_2* arg0) {
         unsigned int var2 = var1->category_8_0_;
         int var3 = (var2 <= 7);
         signed char var4 = (var3 != 0);
-        signed char var5 = arg0->unknown_79a_;
+        signed char var5 = arg0->isEquipmentLayout_79a_;
         if (var5 != var4) {
             ResetLayout_ov023_021e20c0((char*)arg0 + 0xcc);
             var1 = arg0->pItemData_4c_;
