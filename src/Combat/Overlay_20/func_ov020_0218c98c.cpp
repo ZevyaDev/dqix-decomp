@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define REGION(j,u) (j)
-#define data_ov020_0218d95c data_ov020_0218e1ac
-#define data_ov020_0218d968 data_ov020_0218e1b8
 #define data_ov020_0218dc9d data_ov020_0218e55b
 #else
 #define REGION(j,u) (u)
@@ -40,8 +38,8 @@ extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char
 
 extern "C" void WriteBrightnessRegister_020c39a0(short* reg, int brightness);
 
-extern int data_ov020_0218d95c;
-extern int data_ov020_0218d968;
+extern int gBootMenuMainBGFileIndices_ov020_0218d95c;
+extern int gBootMenuSubBGFileIndices_ov020_0218d968;
 extern int data_ov020_0218dc9d;
 
 struct Struct_ov020_0218c98c {
@@ -104,8 +102,8 @@ extern "C" ARM void LoadBootMenuBackgrounds_ov020_0218c98c(void* scene) {
             }
 
             int loadedMainEntryCount = 0;
-            struct Struct_ov020_0218c98c mainEntryIndices = *(struct Struct_ov020_0218c98c*)&data_ov020_0218d95c;
-            struct Struct_ov020_0218c98c subEntryIndices = *(struct Struct_ov020_0218c98c*)&data_ov020_0218d968;
+            struct Struct_ov020_0218c98c mainEntryIndices = *(struct Struct_ov020_0218c98c*)&gBootMenuMainBGFileIndices_ov020_0218d95c;
+            struct Struct_ov020_0218c98c subEntryIndices = *(struct Struct_ov020_0218c98c*)&gBootMenuSubBGFileIndices_ov020_0218d968;
             int loadedSubEntryCount = 0;
             for (int i = 0; i < entryCount; i++) {
                 if (i == ((int*)&mainEntryIndices)[loadedMainEntryCount]) {

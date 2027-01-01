@@ -6,7 +6,7 @@ struct Struct_ov031_0222d2bc {
 };
 struct Struct_ov031_0222d2bc_2 { unsigned short character_0_, terminator_2_; };
 extern Struct_ov031_0222d2bc_3* gTextEntryPage_ov031_02290c94;
-extern unsigned char data_ov031_02248ed0[16];
+extern unsigned char gTextEntryCharacterXPositions_ov031_02248ed0[16];
 extern "C" void FillTextLayer_ov031_0223ca40(void*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, unsigned short, unsigned short, unsigned short, unsigned short, int, int, Struct_ov031_0222d2bc_2*);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
@@ -31,7 +31,7 @@ extern "C" ARM void DrawTextEntryCharacters_ov031_0222d2bc() {
         unsigned char character = gTextEntryPage_ov031_02290c94->enteredText_8_[characterIndex];
         if (character == 0x20) characterText.character_0_ = 0xe01d;
         else characterText.character_0_ = character;
-        characterBox.x_0_ = data_ov031_02248ed0[columnIndex];
+        characterBox.x_0_ = gTextEntryCharacterXPositions_ov031_02248ed0[columnIndex];
         DrawTextInBox_ov031_0223c980(gTextEntryPage_ov031_02290c94->pTextLayer_0_, characterBox.x_0_,
             characterBox.y_2_, characterBox.width_4_, characterBox.height_6_, 2, 0x480, &characterText);
         ++characterIndex;

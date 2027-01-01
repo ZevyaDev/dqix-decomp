@@ -109,7 +109,7 @@ extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringLi
 extern "C" void StartMessage_0204500c(Struct_ov012_02188cd0_4* window, const char* text, int isDrawnOnBG, int arg3);
 
 extern "C" const char data_ov012_0218b2ea[];
-extern "C" const char data_ov012_0218b303[];
+extern "C" const char gKeyboardInitialKeyCharacter_ov012_0218b303[];
 extern "C" char gSoundEffectManager_02108760[];
 
 static inline Struct_ov012_02188cd0_3* inline_ov012_02188cd0(GameState* arg0)
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->font_1f_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isVerticalWrapEnabled_21_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isKeyRepeatEnabled_24_ = 1;
-        ResetKeyboardAndSelectKey_ov003_0215f41c(profileMenu->pKeyboard_0_, data_ov012_0218b303);
+        ResetKeyboardAndSelectKey_ov003_0215f41c(profileMenu->pKeyboard_0_, gKeyboardInitialKeyCharacter_ov012_0218b303);
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isLButtonEnabled_22_ = 1;
         ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->isBButtonDeleteEnabled_23_ = 0;
         DrawGreetingKeyboard_ov012_0218ab34(profileMenu, 0, 0);

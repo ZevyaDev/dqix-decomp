@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 typedef void* (*Type_ov031_02212c3c)(int, int);
-extern Type_ov031_02212c3c data_ov031_02290dac;
-extern void (*data_ov031_02290dc0)(void*);
+extern Type_ov031_02212c3c gDownloadAllocateFunction_ov031_02290dac;
+extern void (*gDownloadFreeFunction_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
 extern int gContentsActionValue_ov031_02249430;
 extern int gContentsKey_ov031_0224c754;
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 		var1 = GetBase64TextLength_ov031_0223e438(var0);
 	}
 
-	void* var2 = data_ov031_02290dac(var1 + 1, 4);
+	void* var2 = gDownloadAllocateFunction_ov031_02290dac(var1 + 1, 4);
 	if (!var2) {
 		data_ov031_02290dbc = 1;
 		return 0;
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	Struct_ov031_0223f528* var3;
 	void* var4;
 	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
-		data_ov031_02290dc0(var2);
+		gDownloadFreeFunction_ov031_02290dc0(var2);
 		return 0;
 	}
 
@@ -79,12 +79,12 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	if (StartDownloadRequest_ov031_0223f188((Struct_ov031_0223f188*)var3, var4)) {
 		return 1;
 	}
-	data_ov031_02290dc0(var2);
+	gDownloadFreeFunction_ov031_02290dc0(var2);
 	return 0;
 
 cleanup:
 	DiscardDownloadRequest_ov031_0223edb4(var3, (struct Struct_ov031_0223edb4*)var4);
-	data_ov031_02290dc0(var2);
+	gDownloadFreeFunction_ov031_02290dc0(var2);
 	data_ov031_02290dbc = 1;
 	return 0;
 }

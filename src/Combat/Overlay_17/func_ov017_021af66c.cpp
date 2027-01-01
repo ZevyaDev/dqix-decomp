@@ -20,9 +20,6 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-#if defined(jpn)
-#define data_ov017_021d6aec data_ov017_021d6ee4
-#endif
 
 struct Struct_ov017_021af66c_4;
 typedef unsigned char (*Type_01ff91ac)(Struct_ov017_021af66c_4* obj);
@@ -123,7 +120,7 @@ extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped,
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 
-extern Struct_ov017_021d6aec data_ov017_021d6aec;
+extern Struct_ov017_021d6aec gPlayerJoinStepHandlers_ov017_021d6aec;
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021af66c_5 {
@@ -148,7 +145,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
     Struct_ov017_021af66c* battleManager = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_3718);
     DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 0);
     currentLeader->unknown_b2_ = 0;
-    Struct_ov017_021d6aec stepHandlers = data_ov017_021d6aec;
+    Struct_ov017_021d6aec stepHandlers = gPlayerJoinStepHandlers_ov017_021d6aec;
     if (stepHandlers.stepHandlers_0_[task->step_a_] != 0) {
         int ticks = gameState->GetTickCount();
         if (ticks == 0) {

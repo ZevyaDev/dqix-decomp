@@ -75,9 +75,9 @@ struct Struct_ov031_02223c08_2 {
     bool unknown_125_;
 };
 extern Struct_ov031_02223c08_2* gKeyboard_ov031_02250bfc;
-extern const unsigned char data_ov031_022489bc[4];
+extern const unsigned char gKeyboardSpecialKeySpriteIds_ov031_022489bc[4];
 extern const unsigned char gCancelAndOKButtonSpriteIds_ov031_022489b4[2];
-extern unsigned short* data_ov031_0224b430[3];
+extern unsigned short* gKeyboardKeyLabelCharacterTables_ov031_0224b430[3];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" Struct_ov031_02222b0c_4* CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, int);
@@ -110,7 +110,7 @@ extern "C" ARM void CreateKeyboard_ov031_02223c08() {
         inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->keySprites_30_[i], 3);
     }
     for (i = 0; i < 4; ++i) {
-        gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, data_ov031_022489bc[i]);
+        gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i] = CreateSpriteOAMEntry_ov031_0223be44(0, gKeyboardSpecialKeySpriteIds_ov031_022489bc[i]);
         inline_ov031_02223c08(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i], Enum_ov031_02223c08_512, 0);
         inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[i], 3);
     }
@@ -126,7 +126,7 @@ extern "C" ARM void CreateKeyboard_ov031_02223c08() {
             characterIndex = j * 12;
             characterBox.x_0_ = 0;
             for (k = 0; k < 12;) {
-                characterText[0] = data_ov031_0224b430[i][characterIndex];
+                characterText[0] = gKeyboardKeyLabelCharacterTables_ov031_0224b430[i][characterIndex];
                 DrawTextInBox_ov031_0223c980(gKeyboard_ov031_02250bfc->rowTextLayers_0_[i][j], characterBox.x_0_,
                     characterBox.y_2_, characterBox.width_4_, characterBox.height_6_, 2, 0x480, characterText);
                 ++k;

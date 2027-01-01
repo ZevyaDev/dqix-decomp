@@ -10,7 +10,7 @@ struct Struct_ov017_021d6318 {
     unsigned char unknown_0_[0xc0];
 };
 
-extern Struct_ov017_021d6318 data_ov017_021d6318;
+extern Struct_ov017_021d6318 gChestCollisionTriangles_ov017_021d6318;
 
 struct Struct_ov017_02193290 {
     Struct_ov017_021d6318 triangles_0_;
@@ -65,7 +65,7 @@ extern "C" ARM int CollideObjectWithChests_ov017_02193290(int searchBox, int obj
         }
         Struct_ov017_02193290 packedTriangles;
         memset(&packedTriangles, 0, sizeof(packedTriangles));
-        memcpy(&packedTriangles.triangles_0_, &data_ov017_021d6318, sizeof(Struct_ov017_021d6318));
+        memcpy(&packedTriangles.triangles_0_, &gChestCollisionTriangles_ov017_021d6318, sizeof(Struct_ov017_021d6318));
         packedTriangles.triangleCount_900_ = 8;
         packedTriangles.scale_904_ = 1;
         packedTriangles.origin_908_ = chest->position_0_;

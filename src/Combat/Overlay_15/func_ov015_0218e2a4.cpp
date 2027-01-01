@@ -1,10 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_ov008_0218b490 data_ov008_0218c0f1
-#define data_ov014_021896d4 data_ov014_0218a4e4
-#define data_ov014_0218981c data_ov014_0218a5fc
-#define data_ov015_02193d20 data_ov015_02194850
-#define data_ov015_02193fe0 data_ov015_02194b20
 #define data_ov015_02194052 data_ov015_02194b92
 #define data_ov015_02194078 data_ov015_02194bb8
 #define data_ov015_0219415c data_ov015_02194c9c
@@ -39,13 +35,13 @@ extern char data_ov015_02194052[];
 extern char data_ov015_0219415c[];
 extern char data_ov015_02194160[];
 extern char data_ov015_02194167[];
-extern Vector3i data_ov015_02193d20;
+extern Vector3i gViewerCameraModelScale_ov015_02193d20;
 #if defined(jpn)
 struct Struct_ov015_02193fe0 { unsigned char targetBoneIndex_2_; unsigned char eyeBoneIndex_1_; unsigned char positionBoneIndex_0_; };
 #else
 struct Struct_ov015_02193fe0 { unsigned char positionBoneIndex_0_; unsigned char eyeBoneIndex_1_; unsigned char targetBoneIndex_2_; };
 #endif
-extern Struct_ov015_02193fe0 data_ov015_02193fe0;
+extern Struct_ov015_02193fe0 gViewerCameraBoneIndices_ov015_02193fe0;
 struct Struct_ov015_0218e2a4 { TextureVRAMArea_0203d028* pTextureArenas_0_; };
 struct Struct_ov015_0218e2a4_2 {
     int unknown_0_;
@@ -89,13 +85,13 @@ extern "C" ARM int LoadViewerCameraModel_ov015_0218e2a4(Struct_ov015_0218e2a4_2*
         loadInfo.unk_10 = isCopiedToAllocator;
         model->pModelObjects_24_->LoadFromCHRArchive(&loadInfo);
         Model3D* cameraModel = model->pModelObjects_24_->pModel_;
-        data_ov015_02193fe0.eyeBoneIndex_1_ = cameraModel->GetBoneIndex(data_ov015_0219415c);
-        data_ov015_02193fe0.targetBoneIndex_2_ = cameraModel->GetBoneIndex(data_ov015_02194160);
-        data_ov015_02193fe0.positionBoneIndex_0_ = cameraModel->GetBoneIndex(data_ov015_02194167);
+        gViewerCameraBoneIndices_ov015_02193fe0.eyeBoneIndex_1_ = cameraModel->GetBoneIndex(data_ov015_0219415c);
+        gViewerCameraBoneIndices_ov015_02193fe0.targetBoneIndex_2_ = cameraModel->GetBoneIndex(data_ov015_02194160);
+        gViewerCameraBoneIndices_ov015_02193fe0.positionBoneIndex_0_ = cameraModel->GetBoneIndex(data_ov015_02194167);
         Nitro3DRenderContext* renderContext = GetModel3DContext(cameraModel);
         Nitro3D_SetRenderHook(renderContext, func_ov015_0218bb3c, 0, 6, 3);
         renderContext->flags |= 4;
-        Vector3i scale = data_ov015_02193d20;
+        Vector3i scale = gViewerCameraModelScale_ov015_02193d20;
         model->pModelObjects_24_->SetScale(&scale);
         model->pModelObjects_24_->MaybeSetBCFGAnimation(0, model->animationFlags_44_);
     }

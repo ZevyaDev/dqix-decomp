@@ -7,9 +7,6 @@
 #include "Resource/Brightness.h"
 #include "Graphics/TextureArena.h"
 
-#if defined(jpn)
-#define data_ov026_021dedec data_ov026_021df3f8
-#endif
 
 struct Struct_ov000_02161e30;
 struct Struct_ov000_0217e870_2;
@@ -139,8 +136,8 @@ int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocator, BattleScene_
 extern const char gCoOpDeGracePartyEffectPath_ov026_021dee0c[];
 extern const char gCoOpDeGraceScreenEffectPath_ov026_021dee23[];
 extern const char gCoOpDeGraceBannerPath_ov026_021dee3a[];
-extern const char data_ov026_021dedec[];
-extern const Struct_ov026_021de6a0 data_ov026_021de6a0;
+extern const char gCoOpDeGraceAnimationName_ov026_021dedec[];
+extern const Struct_ov026_021de6a0 gPartyLineupRowLetters_ov026_021de6a0;
 extern char gSoundEffectManager_02108760[];
 
 // USA: UpdateCoOpDeGraceIntro_ov026_021db5a4
@@ -167,7 +164,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
             unsigned char* effectIdEntry;
             int i;
             short loadTaskIds[3] = {battleScene->loadTaskId_7714_, battleScene->loadTaskId_771e_, battleScene->loadTaskId_7720_};
-            Struct_ov026_021db5a4 effectIdList = data_ov026_021de6a0.effectIds_a_;
+            Struct_ov026_021db5a4 effectIdList = gPartyLineupRowLetters_ov026_021de6a0.effectIds_a_;
             effectIdEntry = effectIdList.effectIds_0_;
             loadTaskIdEntry = loadTaskIds;
             for (i = 0; i < 3; i++) {
@@ -254,7 +251,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
         func_ov000_02175808(battleScene->unknown_3760_);
         battleScene->unknown_54d2_ |= 0x200;
         ClearDelayedStartAnimations_ov000_021637c8(battleScene);
-        LoadPartyLineupScene_ov026_021dc440(&battleScene->unknown_774c_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, data_ov026_021dedec);
+        LoadPartyLineupScene_ov026_021dc440(&battleScene->unknown_774c_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, gCoOpDeGraceAnimationName_ov026_021dedec);
         ShuffleDelayedStartAnimations_ov000_02163894(battleScene);
         ChangeBattleZoneModelVisibility_ov000_021636ac(battleScene);
         battleScene->unknown_7712_ = 6;

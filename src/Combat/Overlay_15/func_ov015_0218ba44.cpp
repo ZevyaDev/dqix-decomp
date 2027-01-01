@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov015_02193fa0 data_ov015_02194ae0
 #else
 #define R(j,u) (u)
 #endif
@@ -35,7 +34,7 @@ void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outLen);
 
 extern int gCharacterViewerMenuPath_ov015_02193fc8;
 extern void* gCharacterViewerMenuTables_ov015_02194560;
-extern int data_ov015_02193fa0;
+extern int gCharacterViewerMenuScriptOpcodes_ov015_02193fa0;
 
 // USA: func_ov015_0218ba44
 extern "C" ARM void func_ov015_0218ba44(void* arg0, const char* arg1) {
@@ -55,7 +54,7 @@ extern "C" ARM void func_ov015_0218ba44(void* arg0, const char* arg1) {
 
         struct Struct_0201f040 var2;
         ((Script*)&var2)->Initialize();
-        ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_ov015_02193fa0);
+        ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gCharacterViewerMenuScriptOpcodes_ov015_02193fa0);
         ((Script*)((struct Struct_0201f040_2*)&var2))->Load((struct Struct_02013fb4*)var1, var0);
         ((Script*)((struct Struct_0201f040_3*)&var2))->Execute();
     }

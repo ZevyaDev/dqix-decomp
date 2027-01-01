@@ -49,7 +49,7 @@ struct Struct_ov015_02193dc0
     Struct_ov015_0218e810_2 unknown_0_[6];
 };
 
-extern const Struct_ov015_02193dc0 data_ov015_02193dc0;
+extern const Struct_ov015_02193dc0 gInitialViewerAttachments_ov015_02193dc0;
 extern const char gHeadBoneName_ov015_0219416b[];
 extern const char gLeftLowerArmBoneName_ov015_021940e7[];
 extern const char gRightLowerArmBoneName_ov015_021940e1[];
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov015_0218e810(void* arg0)
     var3 = var4->GetBoneIndex(gRightLowerArmBoneName_ov015_021940e1);
     var4->GetBoneIndex(gLeftLowerLegBoneName_ov015_02194170);
     var4->GetBoneIndex(data_ov015_02194176);
-    Struct_ov015_02193dc0 var7 = data_ov015_02193dc0;
+    Struct_ov015_02193dc0 var7 = gInitialViewerAttachments_ov015_02193dc0;
     var7.unknown_0_[0].unknown_4_ = var0;
     var7.unknown_0_[1].unknown_4_ = var0;
     var7.unknown_0_[2].unknown_4_ = var0;

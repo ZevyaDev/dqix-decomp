@@ -37,8 +37,8 @@ extern struct Struct_02113780 data_02113780;
 struct Struct_021127e0 {
     unsigned char unknown_0_[0x280];
 };
-extern struct Struct_021127e0 data_021127e0;
-extern struct Struct_021127e0* data_021142c0;
+extern struct Struct_021127e0 gSoundSharedState_021127e0;
+extern struct Struct_021127e0* gSoundSharedState_021142c0;
 
 struct Struct_020d2220 {
     void* unknown_0_;
@@ -64,12 +64,12 @@ extern "C" ARM void func_020d2220(void) {
     gSoundCommandQueue_02112780.nextSendSlot_18_ = 0;
     gSoundCommandQueue_02112780.nextBatchNumber_20_ = 1;
     gSoundCommandQueue_02112780.finishedBatchNumber_4_ = 0;
-    data_021142c0 = &data_021127e0;
-    func_020d2a48(&data_021127e0);
+    gSoundSharedState_021142c0 = &gSoundSharedState_021127e0;
+    func_020d2a48(&gSoundSharedState_021127e0);
     var1 = (struct Struct_020d2220*)func_020d2404(1);
     if (var1 == 0) return;
     var1->commandId_4_ = 0x1d;
-    var1->unknown_8_ = data_021142c0;
+    var1->unknown_8_ = gSoundSharedState_021142c0;
     func_020d248c((Struct_020d217c_2*)var1);
     SendSoundCommands_020d24c4(1);
 }

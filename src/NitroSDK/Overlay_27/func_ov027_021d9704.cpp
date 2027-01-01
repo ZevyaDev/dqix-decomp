@@ -1,9 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov015_02193d14 data_ov015_02194844
-#define data_ov015_02193d2c data_ov015_0219485c
-#define data_ov015_02193d38 data_ov015_02194868
-#define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
 #else
@@ -12,7 +8,7 @@
 #include <globaldefs.h>
 
 extern void *gMultibootParent_ov027_021e33ec;
-extern unsigned char data_ov027_021dd8e0;
+extern unsigned char gLastSentMultibootFileIndex_ov027_021dd8e0;
 
 extern "C" void VectorizedMemset(void *dst, int val, int size);
 extern "C" void VectorizedInvertedMemcpy(const void *src, void *dst, int size);
@@ -50,7 +46,7 @@ extern "C" ARM int func_ov027_021d9704(void) {
 		var4++;
 	} while (var4 <= 15);
 
-	var3 = data_ov027_021dd8e0;
+	var3 = gLastSentMultibootFileIndex_ov027_021dd8e0;
 	var5 = 0;
 	do {
 		var3 = (var3 + 1) % 16;
@@ -65,7 +61,7 @@ extern "C" ARM int func_ov027_021d9704(void) {
 		return 0x15;
 	}
 
-	data_ov027_021dd8e0 = var1;
+	gLastSentMultibootFileIndex_ov027_021dd8e0 = var1;
 
 	var4 = 1;
 	do {

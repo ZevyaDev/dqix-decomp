@@ -157,8 +157,8 @@ extern "C" void SetMenuCursorIndex_0205bb04(Struct_ov009_02186e00_2* cursor, int
 extern "C" void SelectKeyboardKey_ov003_0215f4e4(Struct_ov003_0215f4e4* keyboard, int keyAction);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 
-extern char data_ov009_0218ad26[];
-extern char data_ov009_0218ad2a[];
+extern char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
+extern char gNameWidthLimitCharacter_ov009_0218ad2a[];
 extern char gSoundEffectManager_02108760[];
 extern const char gStringFormat_020ef078[];
 
@@ -200,12 +200,12 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(Struct_ov009
         menu->pKeyboard_c0_->font_1f_ = 0;
         menu->pKeyboard_c0_->isVerticalWrapEnabled_21_ = 0;
         menu->pKeyboard_c0_->isKeyRepeatEnabled_24_ = 1;
-        ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
+        ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, gKeyboardInitialKeyCharacter_ov009_0218ad26);
         menu->unknown_bc_ = menu->pKeyboard_c0_->pSelectedKey_0_;
         if (menu->unknown_bc_ != NULL)
             menu->pKeyboard_c0_->pSelectedKey_0_ = menu->unknown_bc_;
         menu->unknown_bc_ = NULL;
-        Struct_ov009_02186e00* wideGlyph = FindFontGlyph_0204254c((int)data_ov009_0218ad2a, 0);
+        Struct_ov009_02186e00* wideGlyph = FindFontGlyph_0204254c((int)gNameWidthLimitCharacter_ov009_0218ad2a, 0);
         if (wideGlyph != NULL)
             menu->pKeyboard_c0_->textWidthLimit_c_ = wideGlyph->width_4_ * 8 + 7;
         menu->unknown_c59_++;

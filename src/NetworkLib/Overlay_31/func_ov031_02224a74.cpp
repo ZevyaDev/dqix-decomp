@@ -23,7 +23,7 @@ struct Struct_ov031_02224a74 {
 
 extern Struct_ov031_02224a74* gKeyboard_ov031_02250bfc;
 extern "C" unsigned char* gKeyboardKeyCodeTables_ov031_0224b424[];
-extern "C" unsigned char data_ov031_02248a04[];
+extern "C" unsigned char gKeyboardSpecialKeyCodes_ov031_02248a04[];
 extern "C" unsigned char gKeyboardButtonKeyCodes_ov031_022489b8[];
 
 // USA: HandleKeyboardButtonInput_ov031_02224a74
@@ -73,7 +73,7 @@ extern "C" ARM void HandleKeyboardButtonInput_ov031_02224a74(void) {
                 if (keyboard->characterSet_11d_ == 1) {
                     SetKeyboardCharacterSet_ov031_02224f20(0);
                 }
-                gKeyboard_ov031_02250bfc->keyCode_11c_ = data_ov031_02248a04[cursorKeyIndex - 0x2f];
+                gKeyboard_ov031_02250bfc->keyCode_11c_ = gKeyboardSpecialKeyCodes_ov031_02248a04[cursorKeyIndex - 0x2f];
                 return;
             } else {
                 keyboard->keyCode_11c_ = gKeyboardButtonKeyCodes_ov031_022489b8[cursorKeyIndex - 0x33];

@@ -70,9 +70,9 @@ gButtonIconElementIds_ov014_02189478 kind:data(any) addr:0x0218a2b8
 data_ov014_0218a2c0 kind:data(any) addr:0x0218a2c0
 gButtonIconPressOffsets_ov014_0218948c kind:data(any) addr:0x0218a2cc
 data_ov014_0218948e kind:data(any) addr:0x0218a2ce
-data_ov014_0218a2d8 kind:data(any) addr:0x0218a2d8
-data_ov014_0218a2f8 kind:data(any) addr:0x0218a2f8
-data_ov014_021894cc kind:data(any) addr:0x0218a30c
+gMonsterPageAllocatorSizes_ov014_02189498 kind:data(any) addr:0x0218a2d8
+gDefeatedMonsterListAllocatorSizes_ov014_021894b8 kind:data(any) addr:0x0218a2f8
+gDefeatedMonsterListHiddenTextIds_ov014_021894cc kind:data(any) addr:0x0218a30c
 __sinit_ov014_02189510 kind:function(arm,size=0x88) addr:0x0218a350
 .p__sinit_ov014_0218a350 kind:data(word) addr:0x0218a3d8
 data_ov014_021895a0 kind:data(any) addr:0x0218a3e0
@@ -91,7 +91,7 @@ gBACTExtension_ov014_0218968c kind:data(any) addr:0x0218a49d
 data_ov014_0218a4a3 kind:data(any) addr:0x0218a4a3
 data_ov014_0218a4b8 kind:data(any) addr:0x0218a4b8
 gDefeatedMonsterListEmblemBGPath_ov014_021896bc kind:data(any) addr:0x0218a4cd
-data_ov014_0218a4e4 kind:data(any) addr:0x0218a4e4
+gDefeatedMonsterListStateMethods_ov014_021896d4 kind:data(any) addr:0x0218a4e4
 data_ov014_0218a51c kind:data(any) addr:0x0218a51c
 data_ov014_0218a534 kind:data(any) addr:0x0218a534
 data_ov014_0218a551 kind:data(any) addr:0x0218a551
@@ -101,5 +101,5 @@ gDefeatedMonsterListBGPath_ov014_021897ac kind:data(any) addr:0x0218a598
 gMonsterHauntsFilePaths_ov014_021897c4 kind:data(any) addr:0x0218a5b0
 data_ov014_0218a5b4 kind:data(any) addr:0x0218a5b4
 data_ov014_02189800 kind:bss addr:0x0218a5e0
-data_ov014_0218a5fc kind:bss addr:0x0218a5fc
+gIsDefeatedMonsterListStateMethodsInitialized_ov014_0218981c kind:bss addr:0x0218a5fc
 data_ov014_021896d4_dup kind:data(any) addr:0x0218a4e4

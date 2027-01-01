@@ -3,9 +3,6 @@
 #include "GameState/GameState.h"
 #include "Combat/Overlay_0/GetCombatantByID.h"
 
-#if defined(jpn)
-#define data_ov024_021fe748 data_ov024_021fef14
-#endif
 
 struct Struct_ov024_021ea4d0;
 struct Struct_ov024_021eaa50;
@@ -40,7 +37,7 @@ struct Struct_ov024_021fe748 {
     short unknown_0_[8];
 };
 
-extern Struct_ov024_021fe748 data_ov024_021fe748;
+extern Struct_ov024_021fe748 gInitialCombatantIndices_ov024_021fe748;
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int, int);
 extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Battle_ov000_02153e78_3*, short*, int, int, int);
@@ -67,7 +64,7 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
     GameState* var3 = GameState::GetInstance();
     short var4 = *(short*)(*(char**)(var1 + 0x10) + 0x20);
     GameObject* var5 = GetCombatantByID((int)*(char**)(var0 + 0x10), var4);
-    Struct_ov024_021fe748 var6 = data_ov024_021fe748;
+    Struct_ov024_021fe748 var6 = gInitialCombatantIndices_ov024_021fe748;
 
     if (*(unsigned short*)var1 == 0x153) {
         GameObject* var7 = GetEnemyByID_ov000_021536f8((int)*(char**)(var0 + 0x10), *(short*)(*(char**)(var1 + 0x10) + 0x20));

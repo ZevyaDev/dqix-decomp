@@ -65,7 +65,7 @@ extern "C" Struct_ov025_021dbe10 _ZZ21inline_ov025_021dcf14vE1s;
 extern char data_ov025_021ef40c[];
 extern char data_ov025_021ef424[];
 extern char data_ov025_021ef43c[];
-extern int data_ov025_021ef404;
+extern int gBattleActionPlaybackState_ov025_021ef404;
 extern "C" void func_ov025_021dee20(Struct_ov025_021dbe10_4*);
 extern "C" BattleAction_ov000_0215440c_2* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" Struct_ov025_021dbe10_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
@@ -143,7 +143,7 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
                     else if ((actionData->actionType_19_4_ == 1 || actionData->actionType_19_4_ == 4) && inline_ov000_02156cc4_2(actor->combatantIndex_20_))
                         sprintf(path, data_ov025_021ef424);
                     else sprintf(path, data_ov025_021ef43c);
-                    data_ov025_021ef404 = backgroundLoader->QueueLoadFile(path, 0);
+                    gBattleActionPlaybackState_ov025_021ef404 = backgroundLoader->QueueLoadFile(path, 0);
                     battleScene->step_eac_ = 4;
                 }
             }

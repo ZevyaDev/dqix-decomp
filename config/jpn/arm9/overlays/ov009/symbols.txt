@@ -51,36 +51,36 @@ data_ov009_0218b93b kind:data(any) addr:0x0218b93b local
 data_ov009_0218b93d kind:data(any) addr:0x0218b93d local
 data_ov009_0218b943 kind:data(any) addr:0x0218b943 local
 data_ov009_0218b946 kind:data(any) addr:0x0218b946 local
-data_ov009_0218b952 kind:data(any) addr:0x0218b952 local
+gCompanionCreationBGSpriteCapacities_ov009_0218a99c kind:data(any) addr:0x0218b952 local
 gCompanionCreationBGIndices_ov009_0218a994 kind:data(any) addr:0x0218b95c local
-data_ov009_0218b968 kind:data(any) addr:0x0218b968 local
-data_ov009_0218b978 kind:data(any) addr:0x0218b978 local
-data_ov009_0218a9b4 kind:data(any) addr:0x0218b988 local
-data_ov009_0218b990 kind:data(any) addr:0x0218b990 local
+gCompanionCreationBGPriorities_ov009_0218a998 kind:data(any) addr:0x0218b968 local
+gCompanionCreationBGSubScreenFlags_ov009_0218a96c kind:data(any) addr:0x0218b978 local
+gHeroColorsByEyeColor_ov009_0218a9b4 kind:data(any) addr:0x0218b988 local
+gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4 kind:data(any) addr:0x0218b990 local
 gInitialAppearanceChoiceOrder_ov009_0218a9bc kind:data(any) addr:0x0218b998 local
 gCompanionCreationFaceCameraEye_ov009_0218a9c8 kind:data(any) addr:0x0218b9a4 local
 gCompanionCreationFaceCameraTarget_ov009_0218a9d4 kind:data(any) addr:0x0218b9b0 local
 gCompanionCreationDefaultCameraEye_ov009_0218a9e0 kind:data(any) addr:0x0218b9bc local
 gCompanionCreationDefaultCameraTarget_ov009_0218a9ec kind:data(any) addr:0x0218b9c8 local
-data_ov009_0218b9d4 kind:data(any) addr:0x0218b9d4 local
-data_ov009_0218b9e0 kind:data(any) addr:0x0218b9e0 local
-data_ov009_0218b9ec kind:data(any) addr:0x0218b9ec local
-data_ov009_0218b9f8 kind:data(any) addr:0x0218b9f8 local
-data_ov009_0218ba04 kind:data(any) addr:0x0218ba04 local
-data_ov009_0218ba10 kind:data(any) addr:0x0218ba10 local
+gCompanionCreationFaceCameraEye_ov009_0218a9f8 kind:data(any) addr:0x0218b9d4 local
+gCompanionCreationFaceCameraTarget_ov009_0218aa04 kind:data(any) addr:0x0218b9e0 local
+gCompanionCreationDefaultCameraEye_ov009_0218aa10 kind:data(any) addr:0x0218b9ec local
+gCompanionCreationDefaultCameraTarget_ov009_0218aa1c kind:data(any) addr:0x0218b9f8 local
+gHeroCreationRevealCameraEye_ov009_0218aa28 kind:data(any) addr:0x0218ba04 local
+gHeroCreationRevealCameraTarget_ov009_0218aa34 kind:data(any) addr:0x0218ba10 local
 gInitialAppearanceEquipmentItemIds_ov009_0218aa40 kind:data(any) addr:0x0218ba1c local
 data_ov009_0218ba30 kind:data(any) addr:0x0218ba30 local
-data_ov009_0218ba4c kind:data(any) addr:0x0218ba4c local
-data_ov009_0218aac8 kind:data(any) addr:0x0218ba7c local
+gInitialHeroCreationRevealLoadList_ov009_0218aa98 kind:data(any) addr:0x0218ba4c local
+gCompanionCreationEquipmentSlots_ov009_0218aac8 kind:data(any) addr:0x0218ba7c local
 gCompanionCreationItemIds_ov009_0218ab48 kind:data(any) addr:0x0218bab0 local
-data_ov009_0218bb04 kind:data(any) addr:0x0218bb04 local
-data_ov009_0218bb6c kind:data(any) addr:0x0218bb6c local
+gCompanionCreationStepMethods_ov009_0218ab9c kind:data(any) addr:0x0218bb04 local
+gCompanionCreationStepCursorLayouts_ov009_0218ac04 kind:data(any) addr:0x0218bb6c local
 data_ov009_0218bc20 kind:data(any) addr:0x0218bc20
 gCharacterCreationStringPath_ov009_0218acb0 kind:data(any) addr:0x0218bc25
 gCharacterModelArchivePath_ov009_0218acd9 kind:data(any) addr:0x0218bc3e
 data_ov009_0218bc59 kind:data(any) addr:0x0218bc59
 data_ov009_0218ad2c kind:data(any) addr:0x0218bc5c
-data_ov009_0218bc71 kind:data(any) addr:0x0218bc71
+gHeroCreationRevealEffectAnimationName_ov009_0218ad41 kind:data(any) addr:0x0218bc71
 data_ov009_0218bc73 kind:data(any) addr:0x0218bc73
 data_ov009_0218bc76 kind:data(any) addr:0x0218bc76
 data_ov009_0218bc79 kind:data(any) addr:0x0218bc79

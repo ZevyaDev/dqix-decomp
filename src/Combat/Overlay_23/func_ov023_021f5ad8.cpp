@@ -68,7 +68,7 @@ struct Struct_ov023_021f5ad8
 
 extern "C" Struct_ov023_021f5ad8* GetZone3D_02012fe4();
 
-extern "C" Struct_ov023_021fff08_8 data_ov023_021fff08;
+extern "C" Struct_ov023_021fff08_8 gDownloadScriptContext_ov023_021fff08;
 
 // USA: func_ov023_021f5ad8
 extern "C" ARM int func_ov023_021f5ad8(Script::Parameter* arg0, int arg1)
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov023_021f5ad8(Script::Parameter* arg0, int arg1)
             var0->suiteGuestBits_1b48_ |= 1 << var2;
             var0->suiteGuestEventBits_1b4c_ |= 1 << var2;
             var0->unknown_1b61_ = 1;
-            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_0_ |= 0x200;
+            gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->unknown_10c_0_ |= 0x200;
         }
     }
     return 1;

@@ -91,7 +91,7 @@ extern Struct_ov031_0224e60c_3 gConnectionTest_ov031_0224e60c;
 extern Struct_ov031_0224e624 data_ov031_0224e624;
 extern Struct_ov031_0224e640 gConnectionTestAccountParameters_ov031_0224e640;
 extern const char* gConnectionTestURL_ov031_0224a010;
-extern const char* data_ov031_02249b54;
+extern const char* gAccountRequestSettings_ov031_02249b54;
 extern int gErrorNumber_020f3390;
 extern char gHTTPResultKey_ov031_0224a124[];
 extern char gAccountServerURL_ov031_0224a130[];
@@ -185,13 +185,13 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
             if (G.pTestState_0_->pHotSpotReply_1118_ != 0) {
                 G.pTestState_0_->errorCode_1004_ = -6;
                 ReleaseHTTPRequest_ov031_022183b4(G.pRequest_14_);
-                G.requestSettings_18_.pURL_0_ = data_ov031_02249b54;
+                G.requestSettings_18_.pURL_0_ = gAccountRequestSettings_ov031_02249b54;
                 G.requestSettings_18_.isGetRequest_4_ = 0;
                 G.requestSettings_18_.responseBufferSize_8_ = 0x200;
                 G.requestSettings_18_.pAllocate_c_ = allocate;
                 G.requestSettings_18_.pFree_10_ = release;
                 G.requestSettings_18_.timeout_18_ = 20000;
-                if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
+                if (strcmp(gAccountRequestSettings_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
                 if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
                 if (FillLoginInfo_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
                 if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, gMessageActionValue_ov031_0224a158, 7) != 0 ||
@@ -262,13 +262,13 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         }
 
         G.pTestState_0_->errorCode_1004_ = -4;
-        G.requestSettings_18_.pURL_0_ = data_ov031_02249b54;
+        G.requestSettings_18_.pURL_0_ = gAccountRequestSettings_ov031_02249b54;
         G.requestSettings_18_.isGetRequest_4_ = 0;
         G.requestSettings_18_.responseBufferSize_8_ = 0x1000;
         G.requestSettings_18_.pAllocate_c_ = allocate;
         G.requestSettings_18_.pFree_10_ = release;
         G.requestSettings_18_.timeout_18_ = 40000;
-        if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
+        if (strcmp(gAccountRequestSettings_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
         if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
         if (FillLoginInfo_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
         if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, data_ov031_0224a170, 5) != 0 ||

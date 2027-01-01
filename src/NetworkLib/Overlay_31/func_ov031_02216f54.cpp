@@ -10,7 +10,7 @@ struct Struct_ov031_02216f54 {
 };
 struct Struct_ov031_0224e5e8_10 { int unknown_0_, unknown_4_; Struct_ov031_02216f54* pWork_8_; };
 extern Struct_ov031_0224e5e8_10 gAccountRequest_ov031_0224e5e8;
-extern char gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, data_ov031_0224e5f4;
+extern char gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, gWifiCredentials_ov031_0224e5f4;
 extern "C" int ParseHTTPResponse_ov031_02218b8c(void*, int);
 extern "C" int func_ov031_0221712c();
 extern "C" int func_ov031_0221c208(void*, int);
@@ -31,7 +31,7 @@ extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
         if (resultCode == 0x4e22) {
             void* saveWorkBlock = allocate(&gConnectionSettingsStorageBufferAllocDebugLabel_ov031_02249bd8, 0x71f);
             if (!saveWorkBlock) { gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84; return 2; }
-            if (func_ov031_0221c208(&data_ov031_0224e5f4, ((int)saveWorkBlock + 31) & ~31) != 1) {
+            if (func_ov031_0221c208(&gWifiCredentials_ov031_0224e5f4, ((int)saveWorkBlock + 31) & ~31) != 1) {
                 release(&gConnectionSettingsStorageBufferFreeDebugLabel_ov031_02249be8, saveWorkBlock, 0);
                 gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e84;
                 return 15;
@@ -42,7 +42,7 @@ extern "C" ARM int ProcessAccountResponse_ov031_02216f54() {
     }
     switch (resultCode) {
     case 0x4e88: {
-        func_ov031_0221c258(&data_ov031_0224e5f4);
+        func_ov031_0221c258(&gWifiCredentials_ov031_0224e5f4);
         gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e88;
         return 16;
     }

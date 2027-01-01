@@ -64,7 +64,7 @@ extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 extern "C" int GetGroundHeight_02018fbc(Zone3D*, Struct_02015ef4*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" void QueueStarflightPromptTask_ov017_021a72f4(GameResources*, int);
-extern Struct_ov017_021d82fc_5 data_ov017_021d82fc;
+extern Struct_ov017_021d82fc_5 gVehicleEffects_ov017_021d82fc;
 
 // USA: UpdateStarflight_020ad61c
 extern "C" ARM void UpdateStarflight_020ad61c(Struct_020ad61c_3* starflight) {
@@ -169,7 +169,7 @@ extern "C" ARM void UpdateStarflight_020ad61c(Struct_020ad61c_3* starflight) {
         } else if (g_keyManager.TestKeysPressed(2) || isStarflightTouched) {
             QueueStarflightPromptTask_ov017_021a72f4(gameResources, 0);
         } else if (g_keyManager.TestKeysPressed(256)) {
-            if (!(data_ov017_021d82fc.flags_d_ & 16)) data_ov017_021d82fc.flags_d_ |= 16;
+            if (!(gVehicleEffects_ov017_021d82fc.flags_d_ & 16)) gVehicleEffects_ov017_021d82fc.flags_d_ |= 16;
         }
     }
 }

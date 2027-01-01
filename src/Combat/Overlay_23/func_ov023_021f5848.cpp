@@ -36,25 +36,25 @@ struct Struct_ov023_021fff08_6 {
     char unknown_8_[4];
     struct Struct_ov023_021f5848_2* pDqvcBlock_c_;
 };
-extern struct Struct_ov023_021fff08_6 data_ov023_021fff08;
+extern struct Struct_ov023_021fff08_6 gDownloadScriptContext_ov023_021fff08;
 
 struct Struct_ov023_021f5848_3 { char unknown_0_[0x1a]; unsigned short sellPrice_1a_; };
 
 // USA: func_ov023_021f5848
 extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
-    if (data_ov023_021fff08.unknown_1_ != 0) return 1;
+    if (gDownloadScriptContext_ov023_021fff08.unknown_1_ != 0) return 1;
     int var0 = ((Script::Parameter*)arg0)->ToInt();
-    struct Struct_ov023_021f5848_2* var1 = data_ov023_021fff08.pDqvcBlock_c_;
+    struct Struct_ov023_021f5848_2* var1 = gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_;
     if (var0 == var1->unknown_f8_) {
-        if (data_ov023_021fff08.pItemTable_4_ == 0) {
-            data_ov023_021fff08.unknown_1_ = 1;
+        if (gDownloadScriptContext_ov023_021fff08.pItemTable_4_ == 0) {
+            gDownloadScriptContext_ov023_021fff08.unknown_1_ = 1;
             var1->unknown_10c_.unknown_0_0_ |= 2;
             return 0;
         }
-        struct Struct_ov023_021f5848_3* var2 = (struct Struct_ov023_021f5848_3*)FindItemData_020dedd0(data_ov023_021fff08.pItemTable_4_, (short)var0);
+        struct Struct_ov023_021f5848_3* var2 = (struct Struct_ov023_021f5848_3*)FindItemData_020dedd0(gDownloadScriptContext_ov023_021fff08.pItemTable_4_, (short)var0);
         if (var2 == 0) {
-            data_ov023_021fff08.unknown_1_ = 1;
-            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
+            gDownloadScriptContext_ov023_021fff08.unknown_1_ = 1;
+            gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
             return 0;
         }
         GetParty_02010828(GameState::GetInstance());
@@ -64,12 +64,12 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
         unsigned short var6 = var2->sellPrice_1a_;
         float var7 = NextRandomFloatBetween(var5, var3, var4);
         int var8 = (int)((float)var6 * var7);
-        if (var8 >= data_ov023_021fff08.pDqvcBlock_c_->saleUnitPrice_fc_ || (data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
-            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 1;
+        if (var8 >= gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->saleUnitPrice_fc_ || (gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
+            gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 1;
         } else {
-            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
+            gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
         }
-        data_ov023_021fff08.unknown_1_ = 1;
+        gDownloadScriptContext_ov023_021fff08.unknown_1_ = 1;
     }
     return 1;
 }

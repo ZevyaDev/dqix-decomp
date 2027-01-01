@@ -102,11 +102,11 @@ func_ov016_0219000c kind:function(arm,size=0x9c0) addr:0x02190008
 .L_0219092c kind:label(arm) addr:0x02190928
 func_ov016_021909cc kind:function(arm,size=0x13ac,unknown) addr:0x021909c8
 data_ov016_02191d78 kind:data(any) addr:0x02191d74
-data_ov016_02193e78 kind:data(any) addr:0x02193e74
+gMovieDecoderCodeTable_ov016_02193e78 kind:data(any) addr:0x02193e74
 gMovieFrameDecodeCode_ov016_02195f78 kind:data(any) addr:0x02195f74
 func_ov016_0219c514 kind:function(arm,size=0x54c,unknown) addr:0x0219c510
-data_ov016_0219ca60 kind:data(any) addr:0x0219ca5c
-data_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
+gMovieByteClampTable_ov016_0219ca60 kind:data(any) addr:0x0219ca5c
+gMovieColorClampTable_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
 data_ov016_0219cee9 kind:data(any) addr:0x0219cee9
 data_ov016_0219ceef kind:data(any) addr:0x0219ceef
@@ -119,7 +119,7 @@ data_ov016_0219d0c0 kind:bss addr:0x0219cfa0
 data_ov016_0219cfb4 kind:bss addr:0x0219cfb4
 gMovieFrameAlarm_ov016_0219d118 kind:bss addr:0x0219cff4
 data_ov016_0219d144 kind:bss addr:0x0219d020
-data_ov016_0219d190 kind:bss addr:0x0219d068
+gTwoScreenMovieFrameAlarm_ov016_0219d190 kind:bss addr:0x0219d068
 gLoadingMovieList_ov016_0219d1bc kind:bss addr:0x0219d094
 gMovieDecoderTCMAllocator_ov016_0219d1c0 kind:bss addr:0x0219d098
 
@@ -128,15 +128,15 @@ data_ov016_0219d150 kind:bss addr:0x0219d028
 gIsTwoScreenMovieFramePresented_ov016_0219d174 kind:bss addr:0x0219d02c
 gIsTwoScreenMovieSuspended_ov016_0219d158 kind:bss addr:0x0219d030
 gTwoScreenMovieFrameTickCount_ov016_0219d15c kind:bss addr:0x0219d034
-data_ov016_0219d160 kind:bss addr:0x0219d038
+gTwoScreenMovieFrameIndex_ov016_0219d160 kind:bss addr:0x0219d038
 data_ov016_0219d164 kind:bss addr:0x0219d03c
-data_ov016_0219d168 kind:bss addr:0x0219d040
-data_ov016_0219d16c kind:bss addr:0x0219d044
-data_ov016_0219d170 kind:bss addr:0x0219d048
-data_ov016_0219d154 kind:bss addr:0x0219d04c
+gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 kind:bss addr:0x0219d040
+gTwoScreenMovieAudioWritePosition_ov016_0219d16c kind:bss addr:0x0219d044
+gTwoScreenMovieAudioBuffer_ov016_0219d170 kind:bss addr:0x0219d048
+gPlayingTwoScreenMovieEntry_ov016_0219d154 kind:bss addr:0x0219d04c
 data_ov016_0219d188 kind:bss addr:0x0219d050
 data_ov016_0219d178 kind:bss addr:0x0219d058
-data_ov016_0219d180 kind:bss addr:0x0219d060
+gTwoScreenMovieStartTime_ov016_0219d180 kind:bss addr:0x0219d060
 data_ov016_0219d0c4 kind:bss addr:0x0219cfa4
 gIsMovieFramePresented_ov016_0219d0d4 kind:bss addr:0x0219cfa8
 gIsMovieSuspended_ov016_0219d0f8 kind:bss addr:0x0219cfac

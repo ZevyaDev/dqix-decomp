@@ -40,7 +40,7 @@ struct Struct_ov023_021ff9e0_3 {
 
 #endif
 };
-extern struct Struct_ov023_021ff9e0_3 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_3 gItemInfoPanelContext_ov023_021ff9e0;
 extern char gItemInfoPanelSparkles_ov023_021ffa0c;
 
 struct Struct_ov023_021dc134 {
@@ -58,7 +58,7 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
 #endif
     char* panelBytes = (char*)panel;
 
-    data_ov023_021ff9e0.pCharacterData_4_ = 0;
+    gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ = 0;
 
     ((SafeAllocator*)(panelBytes + 0x0))->ResetAllocatorPointer();
     ((SafeAllocator*)(panelBytes + 0x14))->ResetAllocatorPointer();
@@ -128,17 +128,17 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     *(int*)(panelBytes + Enum_ov023_021dc134_1900) = 0;
 
 #if defined(jpn)
-    data_ov023_021ff9e0.unknown_8_ = 5;
-    data_ov023_021ff9e0.unknown_c_ = 7;
+    gItemInfoPanelContext_ov023_021ff9e0.unknown_8_ = 5;
+    gItemInfoPanelContext_ov023_021ff9e0.unknown_c_ = 7;
 #else
-    data_ov023_021ff9e0.descriptionPaletteIndex_18_ = 5;
+    gItemInfoPanelContext_ov023_021ff9e0.descriptionPaletteIndex_18_ = 5;
 #endif
 
-    data_ov023_021ff9e0.unknown1_c_ = 9;
+    gItemInfoPanelContext_ov023_021ff9e0.unknown1_c_ = 9;
 #if defined(jpn)
 
 #else
-    data_ov023_021ff9e0.vocationPaletteIndex_10_ = 0;
+    gItemInfoPanelContext_ov023_021ff9e0.vocationPaletteIndex_10_ = 0;
 #endif
 
 
@@ -153,12 +153,12 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     *(short*)(panelBytes + 0xc2) = 0;
     memset(panelBytes + 0xbc, 0, 6);
 
-    data_ov023_021ff9e0.pStringList_14_ = panelBytes + 0x54;
-    data_ov023_021ff9e0.pItemPlaces_24_ = panelBytes + 0x6c;
-    data_ov023_021ff9e0.unknown_0_ = panelBytes + 0x7c;
-    data_ov023_021ff9e0.pPlaceNameList_8_ = panelBytes + 0x8c;
-    data_ov023_021ff9e0.pMonsterNameList_28_ = panelBytes + 0xa4;
-    data_ov023_021ff9e0.pItemInfoPanel_20_ = panelBytes;
+    gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_ = panelBytes + 0x54;
+    gItemInfoPanelContext_ov023_021ff9e0.pItemPlaces_24_ = panelBytes + 0x6c;
+    gItemInfoPanelContext_ov023_021ff9e0.unknown_0_ = panelBytes + 0x7c;
+    gItemInfoPanelContext_ov023_021ff9e0.pPlaceNameList_8_ = panelBytes + 0x8c;
+    gItemInfoPanelContext_ov023_021ff9e0.pMonsterNameList_28_ = panelBytes + 0xa4;
+    gItemInfoPanelContext_ov023_021ff9e0.pItemInfoPanel_20_ = panelBytes;
 
     *(unsigned short*)(panelBytes + Enum_ov023_021dc134_1908) |= 8;
 

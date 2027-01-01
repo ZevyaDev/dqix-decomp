@@ -20,7 +20,7 @@ struct Struct_020d15fc {
     int unknown_18_;
 };
 extern "C" struct Struct_020d15fc _ZZ15inline_020d16b0vE1s;
-extern int data_02112240;
+extern int gGBASlotWorkerContext_02112240;
 
 // USA: func_020d15fc
 extern "C" ARM void func_020d15fc(void) {
@@ -36,7 +36,7 @@ extern "C" ARM void func_020d15fc(void) {
     SetArm9IPCCommandHandler(0xd, 0);
     SetArm9IPCCommandHandler(0xd, (IPCCommandHandler)func_020d18d0);
     _ZZ15inline_020d16b0vE1s.unknown_18_ = 0;
-    StartGBASlotWorker_020d1954(&data_02112240);
+    StartGBASlotWorker_020d1954(&gGBASlotWorkerContext_02112240);
     SetArm9IPCCommandHandler(0x11, (IPCCommandHandler)func_020d1940);
     func_020d15b4(0);
 }

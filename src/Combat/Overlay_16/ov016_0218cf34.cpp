@@ -100,40 +100,40 @@ struct OAMEntry_021052b4 {
 int data_ov016_0219d150;
 int data_ov016_0219d144;
 int gTwoScreenMovieBufferIndex_ov016_0219d148;
-Struct_ov016_0218d2f4_2* data_ov016_0219d154;
-short* data_ov016_0219d170;
-int data_ov016_0219d16c;
-unsigned int data_ov016_0219d168;
+Struct_ov016_0218d2f4_2* gPlayingTwoScreenMovieEntry_ov016_0219d154;
+short* gTwoScreenMovieAudioBuffer_ov016_0219d170;
+int gTwoScreenMovieAudioWritePosition_ov016_0219d16c;
+unsigned int gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168;
 unsigned int data_ov016_0219d164;
-int data_ov016_0219d160;
+int gTwoScreenMovieFrameIndex_ov016_0219d160;
 int gTwoScreenMovieFrameTickCount_ov016_0219d15c;
 int gIsTwoScreenMovieSuspended_ov016_0219d158;
 volatile int gIsTwoScreenMovieFramePresented_ov016_0219d174;
 unsigned long long data_ov016_0219d178;
 volatile unsigned long long data_ov016_0219d188;
-unsigned long long data_ov016_0219d180;
-Alarm data_ov016_0219d190;
+unsigned long long gTwoScreenMovieStartTime_ov016_0219d180;
+Alarm gTwoScreenMovieFrameAlarm_ov016_0219d190;
 extern int data_ov016_0219cfb4;
 extern SafeAllocator* data_ov016_0219d0c0;
 #define data_ov016_0219d0c8 data_ov016_0219d0c0
 #else
-int data_ov016_0219d14c;
+int gTwoScreenMovieSequenceHandle_ov016_0219d14c;
 int data_ov016_0219d144;
 int gTwoScreenMovieBufferIndex_ov016_0219d148;
 volatile int gIsTwoScreenMovieFramePresented_ov016_0219d174;
-short* data_ov016_0219d170;
-int data_ov016_0219d16c;
-unsigned int data_ov016_0219d168;
+short* gTwoScreenMovieAudioBuffer_ov016_0219d170;
+int gTwoScreenMovieAudioWritePosition_ov016_0219d16c;
+unsigned int gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168;
 unsigned int data_ov016_0219d164;
-int data_ov016_0219d160;
+int gTwoScreenMovieFrameIndex_ov016_0219d160;
 int gTwoScreenMovieFrameTickCount_ov016_0219d15c;
 int gIsTwoScreenMovieSuspended_ov016_0219d158;
-Struct_ov016_0218d2f4_2* data_ov016_0219d154;
+Struct_ov016_0218d2f4_2* gPlayingTwoScreenMovieEntry_ov016_0219d154;
 int data_ov016_0219d150;
-unsigned long long data_ov016_0219d180;
+unsigned long long gTwoScreenMovieStartTime_ov016_0219d180;
 unsigned long long data_ov016_0219d178;
 volatile unsigned long long data_ov016_0219d188;
-Alarm data_ov016_0219d190;
+Alarm gTwoScreenMovieFrameAlarm_ov016_0219d190;
 extern int data_ov016_0219d0c0;
 extern SafeAllocator* data_ov016_0219d0c8;
 #endif
@@ -150,14 +150,14 @@ extern "C" ARM void func_ov016_0218cf34(void) {
 extern "C" ARM void StartTwoScreenMovieAudio_ov016_0218cf58(unsigned int sampleRate, unsigned int blockSampleCount) {
     unsigned int timerValue = 0x00ffb0ff / sampleRate;
 
-    unsigned int bufferSize = (data_ov016_0219d168 * blockSampleCount) << 1;
+    unsigned int bufferSize = (gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount) << 1;
     unsigned int alarmPeriod = (blockSampleCount >> 6) * (timerValue << 1);
 
-    CleanCacheRange(data_ov016_0219d170, bufferSize);
+    CleanCacheRange(gTwoScreenMovieAudioBuffer_ov016_0219d170, bufferSize);
     func_020d1fb0(1, 0);
 
-    func_020d2038(0, 1, (int)data_ov016_0219d170, 1,
-        0, (data_ov016_0219d168 * blockSampleCount) >> 1, 0x7f, 0, timerValue, 0x40);
+    func_020d2038(0, 1, (int)gTwoScreenMovieAudioBuffer_ov016_0219d170, 1,
+        0, (gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount) >> 1, 0x7f, 0, timerValue, 0x40);
 
     func_020d1f70(0, alarmPeriod, alarmPeriod, (int)func_ov016_0218cf34, 0);
     func_020d1ee4(1, 0, 1, 0);
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
     int var2;
     while (gIsTwoScreenMovieFramePresented_ov016_0219d174 == 0) {
     }
-    while (gTwoScreenMovieFrameTickCount_ov016_0219d15c <= (var2 = data_ov016_0219d160)) {
+    while (gTwoScreenMovieFrameTickCount_ov016_0219d15c <= (var2 = gTwoScreenMovieFrameIndex_ov016_0219d160)) {
         SleepCurrentContext(1);
     }
     data_ov016_0219d144 = 0;
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
 #endif
         data_ov016_0219d164 = 0;
     }
-    data_ov016_0219d160++;
+    gTwoScreenMovieFrameIndex_ov016_0219d160++;
     data_ov016_0219d164++;
 }
 
@@ -258,8 +258,8 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	int oamIndex;
 
 #if defined(jpn)
-	data_ov016_0219d154 = entry;
-	data_ov016_0219d180 = 0;
+	gPlayingTwoScreenMovieEntry_ov016_0219d154 = entry;
+	gTwoScreenMovieStartTime_ov016_0219d180 = 0;
 	data_ov016_0219d150 = entry->unknown_10_ < 0 ? 1 : 0;
 	data_ov016_0219cfb4 = arg4.skipMode_0_;
 	WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
@@ -267,14 +267,14 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 #else
 	WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
 	WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-	data_ov016_0219d154 = entry;
-	data_ov016_0219d180 = 0;
+	gPlayingTwoScreenMovieEntry_ov016_0219d154 = entry;
+	gTwoScreenMovieStartTime_ov016_0219d180 = 0;
 	data_ov016_0219d150 = entry->musicIndex_12_ < 0 ? 1 : 0;
 	data_ov016_0219d0c0 = arg4.skipMode_0_;
-	ClearSoundHandle_020bc078(&data_ov016_0219d14c);
-	if (data_ov016_0219d154->unknown_10_ == 0) {
+	ClearSoundHandle_020bc078(&gTwoScreenMovieSequenceHandle_ov016_0219d14c);
+	if (gPlayingTwoScreenMovieEntry_ov016_0219d154->unknown_10_ == 0) {
 		RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
-		LoadSequence_0203aaf8(&gMusicManager_02109bf4, data_ov016_0219d154->musicIndex_12_, 0);
+		LoadSequence_0203aaf8(&gMusicManager_02109bf4, gPlayingTwoScreenMovieEntry_ov016_0219d154->musicIndex_12_, 0);
 	}
 #endif
 
@@ -376,43 +376,43 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		blockSampleCount = GetMovieAudioBlockSampleCount_ov016_0218e6a8(topScreenDecoder);
 		blocksPerFrame = (int)(((unsigned long long)GetMovieSampleRate_ov016_0218e660(topScreenDecoder) << 24) /
 			((unsigned long long)blockSampleCount * GetMovieFrameRate_ov016_0218e678(topScreenDecoder)));
-		data_ov016_0219d168 = (blocksPerFrame + 1) * 7;
-		data_ov016_0219d170 = (short*)data_ov016_0219d0c8->Allocate(data_ov016_0219d168 * blockSampleCount * 2);
-		memset(data_ov016_0219d170, 0, data_ov016_0219d168 * blockSampleCount * 2);
+		gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 = (blocksPerFrame + 1) * 7;
+		gTwoScreenMovieAudioBuffer_ov016_0219d170 = (short*)data_ov016_0219d0c8->Allocate(gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount * 2);
+		memset(gTwoScreenMovieAudioBuffer_ov016_0219d170, 0, gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount * 2);
 		CleanDataCache();
 		isFrameSkipped = 0;
 		data_ov016_0219d188 = 0;
-		data_ov016_0219d16c = 0;
+		gTwoScreenMovieAudioWritePosition_ov016_0219d16c = 0;
 		data_ov016_0219d178 = 0;
 		gTwoScreenMovieBufferIndex_ov016_0219d148 = 0;
 		gIsTwoScreenMovieFramePresented_ov016_0219d174 = 1;
-		data_ov016_0219d160 = 0;
+		gTwoScreenMovieFrameIndex_ov016_0219d160 = 0;
 		gTwoScreenMovieFrameTickCount_ov016_0219d15c = 0;
 		data_ov016_0219d164 = 0;
-		ZeroInitializeAlarm(&data_ov016_0219d190);
+		ZeroInitializeAlarm(&gTwoScreenMovieFrameAlarm_ov016_0219d190);
 		{
 			unsigned long long now = GetCurrentTimestamp();
 			unsigned long long frameMicroseconds = (0xf4240ULL << 24) / GetMovieFrameRate_ov016_0218e678(topScreenDecoder);
 			unsigned long long interval = ((frameMicroseconds * 0x82ea) >> 6) / 1000;
-			SetInterval(&data_ov016_0219d190, now + 5, (unsigned int)interval,
+			SetInterval(&gTwoScreenMovieFrameAlarm_ov016_0219d190, now + 5, (unsigned int)interval,
 				(Alarm::PFNCompletion)CountTwoScreenMovieFrameTick_ov016_0218d294, 0);
 		}
-		data_ov016_0219d180 = (GetCurrentTimestamp() << 6) / 0x82ea;
+		gTwoScreenMovieStartTime_ov016_0219d180 = (GetCurrentTimestamp() << 6) / 0x82ea;
 		framesPerSecond = (float)GetMovieFrameRate_ov016_0218e678(topScreenDecoder) / 16777216.0f;
 		musicStartFrame = 0;
 
 		while (LoadNextMovieFrame_ov016_0218e6c0(topScreenDecoder)) {
 			if (data_ov016_0219d150 == 0) {
-				Struct_ov016_0218d2f4_2* entry = data_ov016_0219d154;
+				Struct_ov016_0218d2f4_2* entry = gPlayingTwoScreenMovieEntry_ov016_0219d154;
 				unsigned long long nowMs = (GetCurrentTimestamp() << 6) / 0x82ea;
-				if (data_ov016_0219d180 + entry->musicDelayMs_14_ <= nowMs) {
+				if (gTwoScreenMovieStartTime_ov016_0219d180 + entry->musicDelayMs_14_ <= nowMs) {
 #if defined(jpn)
 					PlayStream_0203ad14(&gMusicManager_02109bf4, entry->unknown_10_, 0, 0);
 #else
 					if (entry->unknown_10_ != 0) {
 						PlayStream_0203ad14(&gMusicManager_02109bf4, entry->musicIndex_12_, 0, 0);
 					} else {
-						PlaySequence_0203aba8(&gMusicManager_02109bf4, entry->musicIndex_12_, &data_ov016_0219d14c);
+						PlaySequence_0203aba8(&gMusicManager_02109bf4, entry->musicIndex_12_, &gTwoScreenMovieSequenceHandle_ov016_0219d14c);
 					}
 #endif
 					UpdateSound_020bbd9c();
@@ -429,7 +429,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 					(unsigned int)(1000.0f * ((float)(frameNumber - musicStartFrame) / framesPerSecond));
 				SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 #else
-				if (data_ov016_0219d154->unknown_10_ != 0) {
+				if (gPlayingTwoScreenMovieEntry_ov016_0219d154->unknown_10_ != 0) {
 					SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 					SleepUntilWoken_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
@@ -456,13 +456,13 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 							unsigned long long queuedBlockCount;
 							do {
 								queuedBlockCount = data_ov016_0219d178 - data_ov016_0219d188;
-							} while (data_ov016_0219d168 - queuedBlockCount == 0);
+							} while (gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 - queuedBlockCount == 0);
 						}
-						DecodeMovieAudioBlock_ov016_0218e768(topScreenDecoder, data_ov016_0219d170 + data_ov016_0219d16c);
-						CleanCacheRange(data_ov016_0219d170 + data_ov016_0219d16c, blockSize);
-						data_ov016_0219d16c = data_ov016_0219d16c + blockSampleCount;
-						if (data_ov016_0219d16c == data_ov016_0219d168 * blockSampleCount) {
-							data_ov016_0219d16c = 0;
+						DecodeMovieAudioBlock_ov016_0218e768(topScreenDecoder, gTwoScreenMovieAudioBuffer_ov016_0219d170 + gTwoScreenMovieAudioWritePosition_ov016_0219d16c);
+						CleanCacheRange(gTwoScreenMovieAudioBuffer_ov016_0219d170 + gTwoScreenMovieAudioWritePosition_ov016_0219d16c, blockSize);
+						gTwoScreenMovieAudioWritePosition_ov016_0219d16c = gTwoScreenMovieAudioWritePosition_ov016_0219d16c + blockSampleCount;
+						if (gTwoScreenMovieAudioWritePosition_ov016_0219d16c == gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount) {
+							gTwoScreenMovieAudioWritePosition_ov016_0219d16c = 0;
 						}
 						data_ov016_0219d178 = data_ov016_0219d178 + 1;
 					}
@@ -513,13 +513,13 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 							func_020c9778(0, 1);
 						}
 						if (isAudioStarted == 1) {
-							memset(data_ov016_0219d170, 0, data_ov016_0219d168 * blockSampleCount * 2);
+							memset(gTwoScreenMovieAudioBuffer_ov016_0219d170, 0, gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount * 2);
 							CleanDataCache();
 							data_ov016_0219d178 = data_ov016_0219d178 - data_ov016_0219d188;
 							data_ov016_0219d188 = 0;
-							data_ov016_0219d16c = (int)data_ov016_0219d178 * blockSampleCount;
-							if (data_ov016_0219d16c == data_ov016_0219d168 * blockSampleCount) {
-								data_ov016_0219d16c = 0;
+							gTwoScreenMovieAudioWritePosition_ov016_0219d16c = (int)data_ov016_0219d178 * blockSampleCount;
+							if (gTwoScreenMovieAudioWritePosition_ov016_0219d16c == gTwoScreenMovieAudioBufferBlockCount_ov016_0219d168 * blockSampleCount) {
+								gTwoScreenMovieAudioWritePosition_ov016_0219d16c = 0;
 							}
 							StartTwoScreenMovieAudio_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
 						}
@@ -554,23 +554,23 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 				SendSoundCommands_020d24c4(1);
 			}
 		}
-		CancelAlarm(&data_ov016_0219d190);
-		data_ov016_0219d0c8->Free(data_ov016_0219d170);
+		CancelAlarm(&gTwoScreenMovieFrameAlarm_ov016_0219d190);
+		data_ov016_0219d0c8->Free(gTwoScreenMovieAudioBuffer_ov016_0219d170);
 		DeleteMovieDecoder_ov016_0218e640(topScreenDecoder);
 		DeleteMovieDecoder_ov016_0218e640(bottomScreenDecoder);
 		NitroVM_FinishRead(&topScreenMachine);
 		NitroVM_FinishRead(&bottomScreenMachine);
 #if defined(jpn)
-		if (data_ov016_0219d154->unknown_10_ > -1) {
+		if (gPlayingTwoScreenMovieEntry_ov016_0219d154->unknown_10_ > -1) {
 			StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			UpdateSound_020bbd9c();
 		}
 #else
-		if (data_ov016_0219d154->musicIndex_12_ > -1) {
-			if (data_ov016_0219d154->unknown_10_ != 0) {
+		if (gPlayingTwoScreenMovieEntry_ov016_0219d154->musicIndex_12_ > -1) {
+			if (gPlayingTwoScreenMovieEntry_ov016_0219d154->unknown_10_ != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			} else {
-				StopSequence_0203ac10(&gMusicManager_02109bf4, &data_ov016_0219d14c, 0);
+				StopSequence_0203ac10(&gMusicManager_02109bf4, &gTwoScreenMovieSequenceHandle_ov016_0219d14c, 0);
 			}
 			UpdateSound_020bbd9c();
 		}

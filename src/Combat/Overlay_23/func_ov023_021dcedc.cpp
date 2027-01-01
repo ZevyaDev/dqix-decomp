@@ -29,7 +29,7 @@ enum { Enum_ov023_021dcedc_0_2 = 0, Enum_ov023_021dcedc_192 = 0xc0, Enum_ov023_0
        Enum_ov023_021dcedc_64 = 0x40, Enum_ov023_021dcedc_192_2 = 0xc0, Enum_ov023_021dcedc_200_2 = 0xc8,
        Enum_ov023_021dcedc_0 = 0 };
 #endif
-extern Struct_ov023_021ff9e0_7 data_ov023_021ff9e0;
+extern Struct_ov023_021ff9e0_7 gItemInfoPanelContext_ov023_021ff9e0;
 extern char gTimesSignText_ov023_021fdb2d[];
 extern char gTwoDigitDecimalFormat_ov023_021fdb31[];
 extern char gThreeDigitDecimalFormat_ov023_021fdb35[];
@@ -57,10 +57,10 @@ static inline void inline_ov023_021dcedc(void* arg0, short arg1, short arg2, con
 
 // USA: DrawItemInfoPanelIngredientLines_ov023_021dcedc
 extern "C" ARM void DrawItemInfoPanelIngredientLines_ov023_021dcedc(Struct_ov023_021dcedc* panel, void* textWindow) {
-    if (!data_ov023_021ff9e0.pCharacterData_4_) return;
+    if (!gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_) return;
     if (panel->isSubScreen_77c_ == 0) {
         unsigned short color = 0x110f;
-        unsigned int paletteOffset = data_ov023_021ff9e0.paletteIndex_c_ * 32;
+        unsigned int paletteOffset = gItemInfoPanelContext_ov023_021ff9e0.paletteIndex_c_ * 32;
         CleanInvalidateCacheRange((const void*)(&color), 2);
         LoadToMainBGStandardPalette(&color, paletteOffset + 0x12, 2);
     }

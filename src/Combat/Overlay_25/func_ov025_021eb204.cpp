@@ -29,7 +29,7 @@ extern "C" void ClearBattleEffectLoad_ov025_021eb3c0(struct Struct_ov025_021eb20
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, int textureArena);
 
-extern struct Struct_ov025_021eeff4 data_ov025_021eeff4;
+extern struct Struct_ov025_021eeff4 gEffectNamePrefixes_ov025_021eeff4;
 extern struct Struct_ov025_021eeff0 gEffectNumberDigitCounts_ov025_021eeff0;
 extern char gEffectNameFormatFormat_ov025_021ef8e0[];
 extern char gEffectCHRPathFormat_ov025_021ef8e9[];
@@ -50,7 +50,7 @@ extern "C" ARM int UpdateBACTEffectLoads_ov025_021eb204(struct Struct_ov025_021e
         hasPendingLoad = 1;
         switch (effectLoad->loadState_9_) {
         case 1: {
-            struct Struct_ov025_021eeff4 prefixes = data_ov025_021eeff4;
+            struct Struct_ov025_021eeff4 prefixes = gEffectNamePrefixes_ov025_021eeff4;
             struct Struct_ov025_021eeff0 digitCounts = gEffectNumberDigitCounts_ov025_021eeff0;
             char path[0x40];
             char effectName[0x40];

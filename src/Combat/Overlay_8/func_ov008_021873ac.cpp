@@ -2,8 +2,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define func_ov012_02189d68 func_ov012_0218a804
-#define data_ov009_0218ac04 data_ov009_0218bb6c
-#define data_ov013_02187d94 data_ov013_02188cd0
 #define func_ov012_0218adac func_ov012_0218bba0
 #else
 #define R(j,u) (u)

@@ -14,14 +14,14 @@ struct Struct_02110a4c_4 {
     int priority_150_;
     unsigned char unknown_154_[0x174 - 0x154];
 };
-extern struct Struct_02110a4c_4 data_02110a4c[];
+extern struct Struct_02110a4c_4 gStreamPlayers_02110a4c[];
 
 // USA: func_020bee20
 extern "C" ARM void* func_020bee20(void** arg0, int arg1, int arg2) {
     if (*arg0 != NULL) {
         func_020bec80((struct Struct_020bec80_2*)arg0);
     }
-    Struct_02110a4c_4* var0 = &data_02110a4c[arg1];
+    Struct_02110a4c_4* var0 = &gStreamPlayers_02110a4c[arg1];
     if (var0->unknown_12c_ == NULL) {
         return NULL;
     }

@@ -32,7 +32,7 @@ extern char gSkillPointAllocationStringPath_ov013_02187e00[];
 extern char gSkillPointAllocationStringFileName_ov013_02187e19[];
 extern char gTopMenuBGPath_ov013_02187e29[];
 extern const unsigned char gSkillPointAllocationBGPriorities_ov013_02187d88[2];
-extern const unsigned char data_ov013_02187d8a[2];
+extern const unsigned char gSkillPointAllocationBGIndices_ov013_02187d8a[2];
 
 struct Struct_ov013_02184d80 {
     char unknown_0_[0x1c];
@@ -179,7 +179,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
                 {
                     ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
                     bgLayer->isSubScreen_1c_0_ = 0;
-                    bgLayer->bgIndex_1c_4_ = data_ov013_02187d8a[i];
+                    bgLayer->bgIndex_1c_4_ = gSkillPointAllocationBGIndices_ov013_02187d8a[i];
                     ((BGLayer*)(bgLayer))->SetPriority(gSkillPointAllocationBGPriorities_ov013_02187d88[i]);
                     ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&allocationWindows->allocator_0_));
                     ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);

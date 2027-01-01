@@ -40,17 +40,17 @@ extern const unsigned char gCancelAndOKButtonPaletteIndices_ov031_02248c70[2];
 extern const unsigned char gNumericKeypadSpecialKeySpriteIds_ov031_02248c74[2];
 extern const unsigned char gCancelAndOKButtonSpriteIds_ov031_02248c78[2];
 extern const unsigned char gNumericKeypadKeyPaletteIndices_ov031_02248c7c[2];
-extern const unsigned char data_ov031_02248c80[3];
-extern const unsigned char data_ov031_02248c84[3];
-extern const Struct_ov031_022489c4 data_ov031_02248c88 = {28, 20};
+extern const unsigned char gNumericKeypadButtonKeyCodes_ov031_02248c80[3];
+extern const unsigned char gNumericKeypadSpecialKeyCodes_ov031_02248c84[3];
+extern const Struct_ov031_022489c4 gNumericKeypadDigitKeySize_ov031_02248c88 = {28, 20};
 extern const Struct_ov031_022489c4 data_ov031_02248c8c = {12, 4};
 extern const Struct_ov031_022489c4 gNumericKeypadButtonSize_ov031_02248c94 = {120, 18};
-extern const Struct_ov031_022489c4 data_ov031_02248c90 = {28, 20};
-extern const Struct_ov031_02248c98 data_ov031_02248c9d = {{3, 3, 3, 1, 0}};
-extern const Struct_ov031_02248c98 data_ov031_02248c98 = {{0, 0, 0, 0, 2}};
-extern const Struct_ov031_02248c98 data_ov031_02248ca2 = {{0, 0, 0, 2, 0}};
+extern const Struct_ov031_022489c4 gNumericKeypadSpecialKeySize_ov031_02248c90 = {28, 20};
+extern const Struct_ov031_02248c98 gNumericKeypadRowDigitKeyCounts_ov031_02248c9d = {{3, 3, 3, 1, 0}};
+extern const Struct_ov031_02248c98 gNumericKeypadRowButtonCounts_ov031_02248c98 = {{0, 0, 0, 0, 2}};
+extern const Struct_ov031_02248c98 gNumericKeypadRowSpecialKeyCounts_ov031_02248ca2 = {{0, 0, 0, 2, 0}};
 extern const Struct_ov031_022489c4 gNumericKeypadSpecialKeyPositions_ov031_02248cb0[2];
-extern const Struct_ov031_022489c4 data_ov031_02248cb8[2];
+extern const Struct_ov031_022489c4 gNumericKeypadButtonPositions_ov031_02248cb8[2];
 extern const unsigned short gNumericKeypadKeyLabelCharacters_ov031_02248cc0[13];
 extern const Struct_ov031_022489c4 gNumericKeypadDigitKeyPositions_ov031_02248cda[10];
 extern const Struct_ov031_022489c4 gNumericKeypadCursorPositions_ov031_02248d02[14];
@@ -199,7 +199,7 @@ extern "C" ARM void CreateNumericKeypad_ov031_022258b4() {
 }
 
 extern const Struct_ov031_022489c4 gNumericKeypadSpecialKeyPositions_ov031_02248cb0[2] = {{0x72, 0x91}, {0x92, 0x91}};
-extern const Struct_ov031_022489c4 data_ov031_02248cb8[2] = {{4, 0xaa}, {0x84, 0xaa}};
+extern const Struct_ov031_022489c4 gNumericKeypadButtonPositions_ov031_02248cb8[2] = {{4, 0xaa}, {0x84, 0xaa}};
 extern const unsigned short gNumericKeypadKeyLabelCharacters_ov031_02248cc0[13] = {0x37, 0x38, 0x39, 0x34, 0x35, 0x36, 0x31, 0x32, 0x33, 0x30, 0x20, 0x20, 0};
 extern const Struct_ov031_022489c4 gNumericKeypadDigitKeyPositions_ov031_02248cda[10] = {
     {0x52, 0x4c}, {0x72, 0x4c}, {0x92, 0x4c},
@@ -352,7 +352,7 @@ extern "C" ARM void HandleNumericKeypadTouchPress_ov031_02225f2c(void) {
     const Struct_ov031_022489c4* digitKeyPosition = gNumericKeypadDigitKeyPositions_ov031_02248cda;
     int keyIndexInGroup = 0;
     do {
-        MakeTouchRect_ov031_0223cb34(digitKeyPosition, &data_ov031_02248c88, &touchRect);
+        MakeTouchRect_ov031_0223cb34(digitKeyPosition, &gNumericKeypadDigitKeySize_ov031_02248c88, &touchRect);
         if (IsTouchPressInRect_ov031_0223d49c(&touchRect)) {
             if (gNumericKeypad_ov031_02250c00->isDigitEntryEnabled_67_ == 0) {
                 PlayWifiSetupSoundEffect_ov031_02236878(9);
@@ -368,7 +368,7 @@ extern "C" ARM void HandleNumericKeypadTouchPress_ov031_02225f2c(void) {
     const Struct_ov031_022489c4* specialKeyPosition = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
     keyIndexInGroup = 0;
     do {
-        MakeTouchRect_ov031_0223cb34(specialKeyPosition, &data_ov031_02248c90, &touchRect);
+        MakeTouchRect_ov031_0223cb34(specialKeyPosition, &gNumericKeypadSpecialKeySize_ov031_02248c90, &touchRect);
         if (IsTouchPressInRect_ov031_0223d49c(&touchRect)) {
             if (keyIndexInGroup == 0) {
                 if (gNumericKeypad_ov031_02250c00->isEraseKeyEnabled_66_ == 0) goto call9_l2;
@@ -386,7 +386,7 @@ extern "C" ARM void HandleNumericKeypadTouchPress_ov031_02225f2c(void) {
         keyIndexInGroup++;
         specialKeyPosition++;
     } while (keyIndexInGroup < 2);
-    const Struct_ov031_022489c4* buttonPosition = data_ov031_02248cb8;
+    const Struct_ov031_022489c4* buttonPosition = gNumericKeypadButtonPositions_ov031_02248cb8;
     int buttonIndex = 0;
     do {
         MakeTouchRect_ov031_0223cb34(buttonPosition, &gNumericKeypadButtonSize_ov031_02248c94, &touchRect);
@@ -407,7 +407,7 @@ extern "C" ARM void HandleNumericKeypadTouchRelease_ov031_02226108() {
     Struct_ov031_022493b8 touchRect;
     int i;
     for (i = 0; i < 10; i++) {
-        MakeTouchRect_ov031_0223cb34(&gNumericKeypadDigitKeyPositions_ov031_02248cda[i], &data_ov031_02248c88, &touchRect);
+        MakeTouchRect_ov031_0223cb34(&gNumericKeypadDigitKeyPositions_ov031_02248cda[i], &gNumericKeypadDigitKeySize_ov031_02248c88, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             NumericKeypad_ov031_022258b4* keypad = gNumericKeypad_ov031_02250c00;
             if (keypad->touchedKeyIndex_61_ != i) return;
@@ -418,22 +418,22 @@ extern "C" ARM void HandleNumericKeypadTouchRelease_ov031_02226108() {
         }
     }
     for (i = 0; i < 2; i++) {
-        MakeTouchRect_ov031_0223cb34(&gNumericKeypadSpecialKeyPositions_ov031_02248cb0[i], &data_ov031_02248c90, &touchRect);
+        MakeTouchRect_ov031_0223cb34(&gNumericKeypadSpecialKeyPositions_ov031_02248cb0[i], &gNumericKeypadSpecialKeySize_ov031_02248c90, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             NumericKeypad_ov031_022258b4* specialKeyKeypad = gNumericKeypad_ov031_02250c00;
             if (specialKeyKeypad->touchedKeyIndex_61_ != i + 10) return;
-            specialKeyKeypad->keyCode_60_ = data_ov031_02248c84[i];
+            specialKeyKeypad->keyCode_60_ = gNumericKeypadSpecialKeyCodes_ov031_02248c84[i];
             gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = i + 10;
             ShowNumericKeypadCursor_ov031_022269d8();
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        MakeTouchRect_ov031_0223cb34(&data_ov031_02248cb8[i], &gNumericKeypadButtonSize_ov031_02248c94, &touchRect);
+        MakeTouchRect_ov031_0223cb34(&gNumericKeypadButtonPositions_ov031_02248cb8[i], &gNumericKeypadButtonSize_ov031_02248c94, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             NumericKeypad_ov031_022258b4* buttonKeypad = gNumericKeypad_ov031_02250c00;
             if (buttonKeypad->touchedKeyIndex_61_ != i + 12) return;
-            buttonKeypad->keyCode_60_ = data_ov031_02248c80[i];
+            buttonKeypad->keyCode_60_ = gNumericKeypadButtonKeyCodes_ov031_02248c80[i];
             gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = i + 12;
             ShowNumericKeypadCursor_ov031_022269d8();
             return;
@@ -450,7 +450,7 @@ extern "C" ARM void HandleNumericKeypadTouchHold_ov031_022262d8() {
             int digitKeyIndex;
             const Struct_ov031_022489c4* digitKeyPosition;
             digitKeyPosition = gNumericKeypadDigitKeyPositions_ov031_02248cda;
-            digitKeySize = &data_ov031_02248c88;
+            digitKeySize = &gNumericKeypadDigitKeySize_ov031_02248c88;
             digitKeyIndex = 0;
             do {
                 MakeTouchRect_ov031_0223cb34(digitKeyPosition, digitKeySize, &touchRect);
@@ -467,7 +467,7 @@ extern "C" ARM void HandleNumericKeypadTouchHold_ov031_022262d8() {
             const Struct_ov031_022489c4* specialKeyPosition;
             int specialKeyIndex;
             specialKeyPosition = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
-            specialKeySize = &data_ov031_02248c90;
+            specialKeySize = &gNumericKeypadSpecialKeySize_ov031_02248c90;
             specialKeyIndex = 0;
             do {
                 MakeTouchRect_ov031_0223cb34(specialKeyPosition, specialKeySize, &touchRect);
@@ -493,7 +493,7 @@ extern "C" ARM void HandleNumericKeypadTouchHold_ov031_022262d8() {
             const Struct_ov031_022489c4* buttonSize;
             const Struct_ov031_022489c4* buttonPosition;
             int buttonIndex;
-            buttonPosition = data_ov031_02248cb8;
+            buttonPosition = gNumericKeypadButtonPositions_ov031_02248cb8;
             buttonSize = &gNumericKeypadButtonSize_ov031_02248c94;
             buttonIndex = 0;
             do {
@@ -546,10 +546,10 @@ extern "C" ARM void HandleNumericKeypadButtonInput_ov031_02226514(void) {
 				PlayWifiSetupSoundEffect_ov031_02236878(9);
 				return;
 			set60:
-				keypad->keyCode_60_ = data_ov031_02248c84[cursorKeyIndex - 0xa];
+				keypad->keyCode_60_ = gNumericKeypadSpecialKeyCodes_ov031_02248c84[cursorKeyIndex - 0xa];
 				return;
 			}
-			keypad->keyCode_60_ = data_ov031_02248c80[cursorKeyIndex - 0xc];
+			keypad->keyCode_60_ = gNumericKeypadButtonKeyCodes_ov031_02248c80[cursorKeyIndex - 0xc];
 		}
 	}
 
@@ -577,9 +577,9 @@ extern "C" ARM void SetNumericKeypadRowY_ov031_022266b0(int row, int y) {
     int i;
     int button;
 
-    *(Struct_ov031_02248c98*)keyCounts = data_ov031_02248c9d;
-    *(Struct_ov031_02248c98*)specialKeyCounts = data_ov031_02248ca2;
-    *(Struct_ov031_02248c98*)buttonCounts = data_ov031_02248c98;
+    *(Struct_ov031_02248c98*)keyCounts = gNumericKeypadRowDigitKeyCounts_ov031_02248c9d;
+    *(Struct_ov031_02248c98*)specialKeyCounts = gNumericKeypadRowSpecialKeyCounts_ov031_02248ca2;
+    *(Struct_ov031_02248c98*)buttonCounts = gNumericKeypadRowButtonCounts_ov031_02248c98;
     key = row * 3;
     i = 0;
     if (i < keyCounts[row]) {
@@ -607,7 +607,7 @@ extern "C" ARM void SetNumericKeypadRowY_ov031_022266b0(int row, int y) {
     if (button < buttonCounts[row]) {
         do {
             SetSpriteDisplayMode_ov031_0223bab4(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, 0, 0);
-            SetSpritePosition_ov031_0223bbd8(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, data_ov031_02248cb8[button].unknown_0_, y);
+            SetSpritePosition_ov031_0223bbd8(gNumericKeypad_ov031_02250c00->buttonSprites_40_[button], -1, gNumericKeypadButtonPositions_ov031_02248cb8[button].unknown_0_, y);
             button++;
         } while (button < buttonCounts[row]);
     }

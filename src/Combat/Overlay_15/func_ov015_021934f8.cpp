@@ -145,7 +145,7 @@ extern "C" void LoadScreenBitmapCharacterData_020290ac(int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern int data_ov015_02193cdc[];
+extern int gViewerItemTableCategories_ov015_02193cdc[];
 extern char gSoundEffectManager_02108760;
 extern int data_ov015_02194528[];
 #if defined(jpn)
@@ -241,7 +241,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     fileSize = 0;
     fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
     if (fileData != NULL)
-        LoadItemTableByCategories_020dea64(scene->itemTable_4c_, &scene->itemTableAllocator_88_, fileData, fileSize, data_ov015_02193cdc, 9);
+        LoadItemTableByCategories_020dea64(scene->itemTable_4c_, &scene->itemTableAllocator_88_, fileData, fileSize, gViewerItemTableCategories_ov015_02193cdc, 9);
     BackgroundLoader::RemoveLockGlobal();
 #endif
 

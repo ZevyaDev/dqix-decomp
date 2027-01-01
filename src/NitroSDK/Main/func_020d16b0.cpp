@@ -49,7 +49,7 @@ inline Struct_020d16b0_2& inline_020d16b0() {
     return s;
 }
 extern Struct_0211214c gIsGBAHeaderAcknowledged_0211214c;
-extern Struct_02112180 data_02112180 __attribute__((aligned(32)));
+extern Struct_02112180 gGBAHeader_02112180 __attribute__((aligned(32)));
 extern unsigned char data_02112184[0x9c];
 
 unsigned int SetSpecificInterruptsEnabled(unsigned int mask);
@@ -94,9 +94,9 @@ extern "C" ARM void func_020d16b0() {
 
         func_020d1468(var4);
         *(volatile unsigned short*)0x04000204 &= ~0x8000;
-        InvalidateDataCacheRange(&((unsigned char*)&data_02112180)[0x80], sizeof(data_02112180) - 0x80);
-        DMAMemcpySynchronous16Bit(1, 0x08000000 + 0x80, (unsigned int)&((unsigned char*)&data_02112180)[0x80],
-            sizeof(data_02112180) - 0x80);
+        InvalidateDataCacheRange(&((unsigned char*)&gGBAHeader_02112180)[0x80], sizeof(gGBAHeader_02112180) - 0x80);
+        DMAMemcpySynchronous16Bit(1, 0x08000000 + 0x80, (unsigned int)&((unsigned char*)&gGBAHeader_02112180)[0x80],
+            sizeof(gGBAHeader_02112180) - 0x80);
         *(volatile unsigned short*)0x04000204 =
             (unsigned short)((*(volatile unsigned short*)0x04000204 & ~0x8000) | (var3 << 15));
         func_020d14b0(var4);
@@ -105,7 +105,7 @@ extern "C" ARM void func_020d16b0() {
 
     if (*(unsigned char*)0x027fff9b || !*(unsigned char*)0x027fff9a) {
         int var5;
-        Struct_02112180* var6 = &data_02112180;
+        Struct_02112180* var6 = &gGBAHeader_02112180;
         Struct_020d16b0* var7 = (Struct_020d16b0*)0x027ffc30;
 
         var7->unknown_0_ = var6->unknown_be_;
@@ -120,7 +120,7 @@ extern "C" ARM void func_020d16b0() {
 
     func_020ca408((const void*)0xffff0020, data_02112184, sizeof(data_02112184));
     CleanInvalidateDataCache();
-    func_020d1564(1 | ((((unsigned long)&data_02112180 - 0x02000000) >> 5) << 6));
+    func_020d1564(1 | ((((unsigned long)&gGBAHeader_02112180 - 0x02000000) >> 5) << 6));
 
     while (gIsGBAHeaderAcknowledged_0211214c.unknown_0_ != true) {
         WaitByLoop(1);

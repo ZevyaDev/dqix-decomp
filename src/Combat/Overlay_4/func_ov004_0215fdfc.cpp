@@ -99,15 +99,15 @@ struct Struct_ov004_021707e8_2 {
 extern Struct_ov004_021707e8_2 data_ov004_021707e8;
 #if defined(jpn)
 extern int data_ov004_021705c4[];
-extern unsigned char data_ov004_021710d5[];
+extern unsigned char gUnlockedVocationFlagsByOrder_ov004_02170845[];
 extern "C" void CollectTakenVocations_ov004_0215ef14();
 #else
 extern int data_ov004_0216fe5c[];
 #endif
-extern int data_ov004_02170854[];
+extern int gListedVocations_ov004_02170854[];
 extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
-extern unsigned char data_ov004_02170845[];
-extern unsigned char data_ov004_02170b90[];
+extern unsigned char gUnlockedVocationFlagsByOrder_ov004_02170845[];
+extern unsigned char gLearnedSkillLists_ov004_02170b90[];
 
 // JPN: ShowNextMemberAttributes_ov004_0215fdfc (02160780)
 // USA: ShowNextMemberAttributes_ov004_0215fdfc
@@ -203,7 +203,7 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
 #else
         int listedVocation = data_ov004_0216fe5c[vocationOrderIndex];
 #endif
-        data_ov004_02170854[vocationSlot] = listedVocation;
+        gListedVocations_ov004_02170854[vocationSlot] = listedVocation;
         if (currentVocation != listedVocation) {
             vocationSlot++;
             vocationOrderIndex++;
@@ -212,25 +212,25 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
         }
     }
     int currentVocationSlot = data_ov004_021707e8.vocationSlot_8_;
-    while (currentVocation != data_ov004_02170854[(unsigned char)currentVocationSlot]) {
+    while (currentVocation != gListedVocations_ov004_02170854[(unsigned char)currentVocationSlot]) {
         data_ov004_021707e8.vocationSlot_8_ = (unsigned char)currentVocationSlot + 1;
         currentVocationSlot = data_ov004_021707e8.vocationSlot_8_ % 13;
         data_ov004_021707e8.vocationSlot_8_ = currentVocationSlot;
-        if (currentVocation == data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) break;
+        if (currentVocation == gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) break;
     }
     for (int i = 0; i < 13; i++) {
-        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_02170854[i]) != 0) gUnlockedVocationFlags_ov004_02170838[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, gListedVocations_ov004_02170854[i]) != 0) gUnlockedVocationFlags_ov004_02170838[i] = 1;
         else gUnlockedVocationFlags_ov004_02170838[i] = 0;
 #if defined(jpn)
-        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_021705c4[i]) != 0) data_ov004_021710d5[i] = 1;
-        else data_ov004_021710d5[i] = 0;
+        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_021705c4[i]) != 0) gUnlockedVocationFlagsByOrder_ov004_02170845[i] = 1;
+        else gUnlockedVocationFlagsByOrder_ov004_02170845[i] = 0;
 #else
-        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_0216fe5c[i]) != 0) data_ov004_02170845[i] = 1;
-        else data_ov004_02170845[i] = 0;
+        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_0216fe5c[i]) != 0) gUnlockedVocationFlagsByOrder_ov004_02170845[i] = 1;
+        else gUnlockedVocationFlagsByOrder_ov004_02170845[i] = 0;
 #endif
     }
     data_ov004_021707e8.currentVocationSlot_3_ = data_ov004_021707e8.vocationSlot_8_;
-    ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
+    ClearLearnedSkillLists_ov004_0215ee90(gLearnedSkillLists_ov004_02170b90);
     data_ov004_021707e8.attributePageCount_9_ = 0;
     data_ov004_021707e8.spellPageCount_5_ = 0;
 #if defined(jpn)
@@ -262,11 +262,11 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
         ShowVocationSpells_ov004_02161514(menu);
         break;
     case 2:
-        data_ov004_021707e8.pageCount_6_ = data_ov004_02170b90[0x23f];
+        data_ov004_021707e8.pageCount_6_ = gLearnedSkillLists_ov004_02170b90[0x23f];
         ShowSkillSetAbilities_ov004_02161c18(menu);
         break;
     case 3:
-        data_ov004_021707e8.pageCount_6_ = data_ov004_02170b90[0x47f];
+        data_ov004_021707e8.pageCount_6_ = gLearnedSkillLists_ov004_02170b90[0x47f];
         ShowSkillSetTraits_ov004_02162108(menu);
         break;
     case 4:

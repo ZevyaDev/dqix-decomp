@@ -364,7 +364,7 @@ struct Struct_ov017_021d82e0_2 {
 
 extern Struct_02109bf4_9 gMusicManager_02109bf4;
 extern char gSoundEffectManager_02108760;
-extern char data_ov017_021d615c;
+extern char gGameEdgeColors_ov017_021d615c;
 extern AllocatorUnion gMainHeap_02114e20;
 extern char data_ov017_021d736c;
 extern char data_ov017_021d7378;
@@ -586,7 +586,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         GameState* gameState = GameState::GetInstance();
         SetProtagonistObjectIndex_020100a0(gameState, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless));
     }
-    func_020c555c((int)&data_ov017_021d615c);
+    func_020c555c((int)&gGameEdgeColors_ov017_021d615c);
     CreateGameResourcesAllocators_ov017_021a02f0(gameResources);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x100);
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();

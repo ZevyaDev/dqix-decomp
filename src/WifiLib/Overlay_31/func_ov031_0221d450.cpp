@@ -1,7 +1,7 @@
 #include "NitroSDK/OverlayResponse.h"
 
 struct Struct_ov031_0224e720;
-extern Struct_ov031_0224e720 data_ov031_0224e720;
+extern Struct_ov031_0224e720 gAOSSFirstReplyRecords_ov031_0224e720;
 extern int gAOSSSession_ov031_0224e6e0;
 extern "C" unsigned int SwapBytes32_ov031_0221e610(unsigned int);
 extern "C" void SetAOSSSessionStatus_ov031_0221d060(int);
@@ -38,7 +38,7 @@ extern "C" THUMB int ProcessAOSSFirstReply_ov031_0221d450(int stage, Struct_ov03
         ++*messageFailureCount;
         return stage;
     }
-    int readResult = ReadAOSSFirstReplyRecords_ov031_0221d82c(&message->contents_4_, &data_ov031_0224e720);
+    int readResult = ReadAOSSFirstReplyRecords_ov031_0221d82c(&message->contents_4_, &gAOSSFirstReplyRecords_ov031_0224e720);
     if (readResult < 0) {
         if (readResult == -2) {
             SetAOSSSessionStatus_ov031_0221d060(22);

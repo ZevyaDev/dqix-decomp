@@ -66,7 +66,7 @@ extern "C" int func_ov023_021f6f10(Struct_ov004_02161c18_2* arg0);
 extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 
 extern struct Struct_ov004_021707e8_4 data_ov004_021707e8;
-extern struct Struct_ov004_02170b90_3 data_ov004_02170b90;
+extern struct Struct_ov004_02170b90_3 gLearnedSkillLists_ov004_02170b90;
 extern int gSkillSetDisplayOrder_ov004_0216fe90[];
 #if defined(jpn)
 extern short data_ov004_021710a8[];
@@ -107,7 +107,7 @@ extern "C" ARM int ShowSkillSetAbilities_ov004_02161c18(void* menu) {
         if (object != 0) object->flags_c_ |= 4;
     }
 
-    if (data_ov004_02170b90.pageCount_23f_ != 0) {
+    if (gLearnedSkillLists_ov004_02170b90.pageCount_23f_ != 0) {
         for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x3a);
         for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var6, 0x11e);
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x3a);
@@ -120,7 +120,7 @@ extern "C" ARM int ShowSkillSetAbilities_ov004_02161c18(void* menu) {
     CenterMenuTextLabel_ov004_0215e574(menu, 0xc, 0xff, 0, 0);
 #endif
 
-        skillList = &data_ov004_02170b90;
+        skillList = &gLearnedSkillLists_ov004_02170b90;
         if (skillList->pageCount_23f_ <= 1) skillList->nextDisplayOrderIndex_23c_ = 0;
         displayOrderIndex = skillList->nextDisplayOrderIndex_23c_;
         if (displayOrderIndex >= 26) displayOrderIndex = 0;

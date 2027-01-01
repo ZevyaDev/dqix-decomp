@@ -109,8 +109,8 @@ extern "C" void* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, i
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" char* GetBattleStringInTextBuffer_ov026_021d8a78(void*);
 
-extern signed char data_ov026_021de6a6[];
-extern signed char data_ov026_021de6a8[];
+extern signed char gPartySurpriseAttackStringIds_ov026_021de6a6[];
+extern signed char gPartySurpriseAttackPluralStringIds_ov026_021de6a8[];
 extern char gMessageAutoTag_ov026_021deebd[];
 extern signed char gEnemySurpriseAttackStringIds_ov026_021de6a2[];
 extern char gSurpriseMessageCloseTag_ov026_021deec7[];
@@ -267,9 +267,9 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
         if (surpriseBattleUI != NULL) {
             surpriseBattleUI->surpriseMessageVariant_955_ = messageVariant;
         }
-        stringIndex = data_ov026_021de6a6[messageVariant];
+        stringIndex = gPartySurpriseAttackStringIds_ov026_021de6a6[messageVariant];
         if (isTargetPlural) {
-            stringIndex = data_ov026_021de6a8[messageVariant];
+            stringIndex = gPartySurpriseAttackPluralStringIds_ov026_021de6a8[messageVariant];
             messageWindow->isTargetPlural_19d7_ = 1;
         }
         textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;

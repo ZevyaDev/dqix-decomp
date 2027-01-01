@@ -16,7 +16,7 @@ extern "C" void DrawTextWindowGlyph_0204df9c(Struct_0204f41c_2* textWindow, Stru
 extern "C" Struct_0204f41c* FindFontGlyph_0204254c(int text, int font);
 extern "C" Struct_0204f41c* GetFontGlyph_020425b4(int glyphIndex, int font);
 
-extern const unsigned char data_020e7bd8[];
+extern const unsigned char gFontDefaultWidths_020e7bd8[];
 extern const char gFontSizeTag_020f0248[];
 extern const char gXOffsetTag_020f0258[];
 extern const char gYOffsetTag_020f025b[];
@@ -93,7 +93,7 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
             }
             var4--;
         }
-        unsigned char var8 = data_020e7bd8[arg8] + 1;
+        unsigned char var8 = gFontDefaultWidths_020e7bd8[arg8] + 1;
         Struct_0204f41c* var9 = FindFontGlyph_0204254c((int)var4, arg8);
         if (var9 != NULL) {
             DrawTextWindowGlyph_0204df9c(arg0, var9, arg1, arg2, var5, arg8);

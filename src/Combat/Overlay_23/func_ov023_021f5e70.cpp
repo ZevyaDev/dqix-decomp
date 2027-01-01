@@ -69,8 +69,8 @@ extern "C" unsigned long long ComputeDownloadCheckRemainder_ov023_021f6324(int d
 extern "C" void InitRC4State_ov031_022118a8(Struct_ov023_021f5e70_2* state, const char* key, int keyLength);
 extern "C" void ApplyRC4Keystream_ov031_02211938(Struct_ov023_021f5e70_2* context, const void* input, int size, void* output);
 
-extern "C" Struct_ov023_021fff08_12 data_ov023_021fff08;
-extern "C" unsigned char data_ov023_021fff1c[];
+extern "C" Struct_ov023_021fff08_12 gDownloadScriptContext_ov023_021fff08;
+extern "C" unsigned char gDQVCPickedEntryIndices_ov023_021fff1c[];
 extern "C" Script::OpcodeLookupEntry gDownloadScriptOpcodes_ov023_021fe34c[];
 extern "C" unsigned char gRC4Key_ov023_021fe3c8[];
 
@@ -88,41 +88,41 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     ApplyRC4Keystream_ov031_02211938(&var3, arg0, arg1 - 4, arg2);
     arg0 = (unsigned char*)arg2;
     Struct_ov023_021f5e70_4* var5 = &((Struct_ov023_021f5e70*)GameState::GetInstance())->dqvcBlock_5e6c_;
-    data_ov023_021fff08.unknown_2_ = 0;
-    data_ov023_021fff08.unknown_3_ = 0;
-    data_ov023_021fff08.pDqvcBlock_c_ = var5;
+    gDownloadScriptContext_ov023_021fff08.unknown_2_ = 0;
+    gDownloadScriptContext_ov023_021fff08.unknown_3_ = 0;
+    gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ = var5;
     var0.Initialize();
     var0.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     int var6 = arg1 - 4;
     var0.Load(arg2, var6);
     var0.Execute();
-    if (data_ov023_021fff08.unknown_3_ == 0)
+    if (gDownloadScriptContext_ov023_021fff08.unknown_3_ == 0)
         return 0;
     for (var2 = 0; var2 < 6; var2++)
     {
         var5->entries_4_[var2].unknown_0_ = -1;
-        data_ov023_021fff1c[var2] = 0xff;
+        gDQVCPickedEntryIndices_ov023_021fff1c[var2] = 0xff;
     }
-    data_ov023_021fff08.pickedEntryCount_0_ = data_ov023_021fff08.unknown_3_;
-    if (data_ov023_021fff08.pickedEntryCount_0_ > 6)
-        data_ov023_021fff08.pickedEntryCount_0_ = 6;
-    for (var2 = 0; var2 < data_ov023_021fff08.pickedEntryCount_0_; var2++)
+    gDownloadScriptContext_ov023_021fff08.pickedEntryCount_0_ = gDownloadScriptContext_ov023_021fff08.unknown_3_;
+    if (gDownloadScriptContext_ov023_021fff08.pickedEntryCount_0_ > 6)
+        gDownloadScriptContext_ov023_021fff08.pickedEntryCount_0_ = 6;
+    for (var2 = 0; var2 < gDownloadScriptContext_ov023_021fff08.pickedEntryCount_0_; var2++)
     {
-        short var7 = rand() % data_ov023_021fff08.unknown_3_;
+        short var7 = rand() % gDownloadScriptContext_ov023_021fff08.unknown_3_;
         int var8;
         for (var8 = var2 - 1; var8 >= 0; var8--)
         {
-            if (var7 == data_ov023_021fff1c[var8])
+            if (var7 == gDQVCPickedEntryIndices_ov023_021fff1c[var8])
                 break;
         }
         if (var8 >= 0)
             var2--;
         else
-            data_ov023_021fff1c[var2] = var7;
+            gDQVCPickedEntryIndices_ov023_021fff1c[var2] = var7;
     }
-    data_ov023_021fff08.unknown_2_ = 1;
-    data_ov023_021fff08.unknown_3_ = 0;
-    data_ov023_021fff08.pDqvcBlock_c_ = var5;
+    gDownloadScriptContext_ov023_021fff08.unknown_2_ = 1;
+    gDownloadScriptContext_ov023_021fff08.unknown_3_ = 0;
+    gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ = var5;
     var1.Initialize();
     var1.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     var1.Load(arg0, var6);

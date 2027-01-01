@@ -77,15 +77,15 @@ struct Struct_ov004_021707e8_3 {
     int memberIndex_1c_;
 };
 extern Struct_ov004_021707e8_3 data_ov004_021707e8;
-extern int data_ov004_02170854[];
+extern int gListedVocations_ov004_02170854[];
 #if defined(jpn)
 extern unsigned char data_ov004_02170568[];
-extern unsigned char data_ov004_021710b0[];
+extern unsigned char gTakenVocationPositions_ov004_02170820[];
 #else
 extern unsigned char gSpellPageTextObjectIds_ov004_0216fde8[];
 #endif
 extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
-extern unsigned char data_ov004_02170820[];
+extern unsigned char gTakenVocationPositions_ov004_02170820[];
 
 // JPN: ShowVocationSpells_ov004_02161514 (02161ea4)
 // USA: ShowVocationSpells_ov004_02161514
@@ -111,7 +111,7 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
     objectList = GetMenuObjectList_ov011_021849c8(menu);
     hasNoSpells = 0;
     isGreyedOut = 0;
-    if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isGreyedOut = 1;
+    if (data_ov004_021707e8.currentVocation_2_ != gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isGreyedOut = 1;
 
 #if defined(jpn)
     if (data_ov004_021707e8.pageCount_6_ == 0) {
@@ -123,17 +123,17 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
     FindMenuObject_ov004_0215e47c(menu, 3)->flags_c_ |= 4;
 #endif
 
-    vocation = data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_];
+    vocation = gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_];
     if (vocation != 1 && vocation != 4 && vocation != 7) {
         unsigned char* member = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)(void*)GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
         if (!member) return 0;
         memberData = (unsigned char*)func_02053c6c(member);
         if (!memberData) return 0;
-        level = *(unsigned short*)(memberData + data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] * 2 + 0x16c);
+        level = *(unsigned short*)(memberData + gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] * 2 + 0x16c);
         ClearSpellTable_0209a804((int*)&spellTable);
         LoadSpellTable_0209a810(&spellTable, &block);
-        listEntryCount = block.listEntryCounts_51c_[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
-        listEntries = block.listEntries_10c_[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
+        listEntryCount = block.listEntryCounts_51c_[gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
+        listEntries = block.listEntries_10c_[gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
         shownSpellCount = 0;
 
         for (var11 = 0xc; var11 < 0x30; var11++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var11, 0x3a);
@@ -144,10 +144,10 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
         if (HasHaloObject_ov004_0215e460()) {
             SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
         } else {
-            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
         }
 
-        if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) {
+        if (data_ov004_021707e8.currentVocation_2_ != gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) {
             for (titleIndex = 0; titleIndex < 3; titleIndex++) {
                 textObject = FindMenuObjectById_ov023_021f6880(objectList, titleIndex + 0xc);
                 if (textObject) textObject->inline_ov004_02161514_44(3);
@@ -170,7 +170,7 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
                 int colorIndex;
                 SetMenuTextLabelStringId_ov004_0215e49c(menu, shownSpellCount + 0xf, spellId + 0x3f);
                 colorIndex = 0xf;
-                if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) colorIndex = 3;
+                if (data_ov004_021707e8.currentVocation_2_ != gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) colorIndex = 3;
                 textObject = FindMenuObjectById_ov023_021f6880(objectList, shownSpellCount + 0xf);
                 if (textObject) textObject->inline_ov004_02161514_44(colorIndex);
                 shownSpellCount++;
@@ -193,10 +193,10 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
             if (HasHaloObject_ov004_0215e460()) {
                 SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
             } else {
-                SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
+                SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
             }
             isCurrentVocation = 1;
-            if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
+            if (data_ov004_021707e8.currentVocation_2_ != gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
             for (int i = 0; i < 5; i++) {
 #if defined(jpn)
                 textObject = FindMenuObjectById_ov023_021f6880(objectList, data_ov004_02170568[i]);
@@ -226,10 +226,10 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
         if (HasHaloObject_ov004_0215e460()) {
             SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
         } else {
-            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
         }
         isCurrentVocation = 1;
-        if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
+        if (data_ov004_021707e8.currentVocation_2_ != gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
         for (int i = 0; i < 5; i++) {
 #if defined(jpn)
             textObject = FindMenuObjectById_ov023_021f6880(objectList, data_ov004_02170568[i]);
@@ -267,11 +267,11 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
     {
         int relativePage;
 #if defined(jpn)
-        data_ov004_021707e8.page_b_ = data_ov004_021710b0[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
-        relativePage = data_ov004_021707e8.page_b_ - data_ov004_021710b0[data_ov004_021707e8.currentVocation_2_ - 1];
+        data_ov004_021707e8.page_b_ = gTakenVocationPositions_ov004_02170820[gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
+        relativePage = data_ov004_021707e8.page_b_ - gTakenVocationPositions_ov004_02170820[data_ov004_021707e8.currentVocation_2_ - 1];
 #else
-        data_ov004_021707e8.page_b_ = data_ov004_02170820[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
-        relativePage = data_ov004_021707e8.page_b_ - data_ov004_02170820[data_ov004_021707e8.currentVocation_2_ - 1];
+        data_ov004_021707e8.page_b_ = gTakenVocationPositions_ov004_02170820[gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
+        relativePage = data_ov004_021707e8.page_b_ - gTakenVocationPositions_ov004_02170820[data_ov004_021707e8.currentVocation_2_ - 1];
 #endif
         if (relativePage < 0) relativePage += data_ov004_021707e8.pageCount_6_;
         data_ov004_021707e8.page_b_ = relativePage;

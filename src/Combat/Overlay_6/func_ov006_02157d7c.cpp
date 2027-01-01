@@ -57,9 +57,9 @@ struct Struct_ov006_02157d7c {
 
 typedef void (Struct_ov006_02157d7c::*Type_02015554)();
 struct Struct_ov006_021601fc { Type_02015554 stateMethods_0_[14]; };
-extern struct Struct_ov006_021601fc data_ov006_021601fc;
+extern struct Struct_ov006_021601fc gKrakPotMenuStateMethods_ov006_021601fc;
 extern Type_02015554 gNullMemberFunctionPointer_020e6d5c;
-extern int data_ov006_02160398;
+extern int gIsKrakPotMenuStateMethodsInitialized_ov006_02160398;
 
 // USA: UpdateKrakPotMenu_ov006_02157d7c
 extern "C" ARM int UpdateKrakPotMenu_ov006_02157d7c(struct Struct_ov006_02157d7c* menu, int tickCount)
@@ -145,15 +145,15 @@ extern "C" ARM int UpdateKrakPotMenu_ov006_02157d7c(struct Struct_ov006_02157d7c
             UpdateYesNoWindow_020e263c((struct YesNoWindow_020e263c_2*)menu->pYesNoWindow_18_, menu->tickCount_34c_);
     }
 
-    if ((data_ov006_02160398 & 1) == 0)
+    if ((gIsKrakPotMenuStateMethodsInitialized_ov006_02160398 & 1) == 0)
     {
-        data_ov006_021601fc.stateMethods_0_[13] = gNullMemberFunctionPointer_020e6d5c;
-        data_ov006_02160398 |= 1;
+        gKrakPotMenuStateMethods_ov006_021601fc.stateMethods_0_[13] = gNullMemberFunctionPointer_020e6d5c;
+        gIsKrakPotMenuStateMethodsInitialized_ov006_02160398 |= 1;
     }
 
-    if (data_ov006_021601fc.stateMethods_0_[menu->state_38f_] == 0)
+    if (gKrakPotMenuStateMethods_ov006_021601fc.stateMethods_0_[menu->state_38f_] == 0)
         return 1;
 
-    (menu->*data_ov006_021601fc.stateMethods_0_[menu->state_38f_])();
+    (menu->*gKrakPotMenuStateMethods_ov006_021601fc.stateMethods_0_[menu->state_38f_])();
     return 0;
 }

@@ -17,8 +17,8 @@ IsSceneBrightnessFading_ov020_0218d898 kind:function(arm,size=0x40) addr:0x0218d
 DestroyBootScene_ov020_0218d8d8 kind:function(arm,size=0x6c) addr:0x0218d8d8
 gLogoSubBGEntryIndices_ov020_0218d944 kind:data(any) addr:0x0218d944
 gLogoMainBGEntryIndices_ov020_0218d950 kind:data(any) addr:0x0218d950
-data_ov020_0218d95c kind:data(any) addr:0x0218d95c
-data_ov020_0218d968 kind:data(any) addr:0x0218d968
+gBootMenuMainBGFileIndices_ov020_0218d95c kind:data(any) addr:0x0218d95c
+gBootMenuSubBGFileIndices_ov020_0218d968 kind:data(any) addr:0x0218d968
 gDebugMenuGameModes_ov020_0218d974 kind:data(any) addr:0x0218d974
 gDebugMenuQuickSaveGameModes_ov020_0218d990 kind:data(any) addr:0x0218d990
 gDebugMenuEntries_ov020_0218d9b0 kind:data(any) addr:0x0218d9b0

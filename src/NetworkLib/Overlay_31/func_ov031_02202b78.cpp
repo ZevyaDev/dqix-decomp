@@ -63,7 +63,7 @@ struct Struct_ov031_0224c980_3 {
     unsigned long long unknown_70_;
     unsigned long long unknown_78_;
 };
-extern Struct_ov031_0224cca8_2 data_ov031_0224cca8[8];
+extern Struct_ov031_0224cca8_2 gFragmentedPackets_ov031_0224cca8[8];
 extern const Struct_ov031_0224c980_3 gIPStack_ov031_0224c980[];
 
 static inline unsigned short inline_ov031_02202b78(unsigned short arg0) {
@@ -92,7 +92,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     var8 = ((unsigned long)inline_ov031_02202b78(var16) << 16) | inline_ov031_02202b78(var15);
     var0 = arg0->unknown_4_;
     var10 = 0;
-    var3 = data_ov031_0224cca8;
+    var3 = gFragmentedPackets_ov031_0224cca8;
     do {
         if (var3->fragmentCount_4_ && var3->sourceAddress_0_ == var8 && var3->packetId_6_ == var0) break;
         ++var10;

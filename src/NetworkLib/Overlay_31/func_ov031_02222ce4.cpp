@@ -3,7 +3,7 @@
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int isFromFront);
 extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
-extern unsigned char data_ov031_02248924[];
+extern unsigned char gButtonBarButtonSpriteIds_ov031_02248924[];
 extern void* gButtonBar_ov031_02250ba8;
 extern "C" void SetButtonBarY_ov031_02222eb0(void*);
 extern "C" void func_ov031_02222f44(void*);
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_02222ce4(int arg0) {
 
 	int var3 = 0;
 	if (var0 > 0) {
-		unsigned char* var4 = data_ov031_02248924 + arg0 * 2;
+		unsigned char* var4 = gButtonBarButtonSpriteIds_ov031_02248924 + arg0 * 2;
 		int var5 = 1;
 		do {
 			unsigned char var6 = *var4++;

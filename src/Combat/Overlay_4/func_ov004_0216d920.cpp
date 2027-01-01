@@ -24,7 +24,7 @@ extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 
 extern int gMusicManager_02109bf4;
 extern int gSoundEffectManager_02108760;
-extern unsigned char data_ov004_02171034[];
+extern unsigned char gTitleMenuContext_ov004_02171034[];
 
 #if defined(jpn)
 enum { Enum_ov004_0216d920_1 = 6, Enum_ov004_0216d920_2 = 0, Enum_ov004_0216d920_3 = 5, Enum_ov004_0216d920_4 = 7, Enum_ov004_0216d920_5 = 3 };
@@ -41,14 +41,14 @@ extern "C" ARM int CloseTitleMenu_ov004_0216d920() {
         ResetMusic_0209c20c((struct Struct_02109bf4_3*)&gMusicManager_02109bf4);
         ResetSoundEffects_0205e8ec((struct SoundEffectManager_0205e8ec*)&gSoundEffectManager_02108760);
     }
-    SetMusicVolumeLevel_0209ca70((void*)&gMusicManager_02109bf4, data_ov004_02171034[Enum_ov004_0216d920_4]);
-    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, data_ov004_02171034[Enum_ov004_0216d920_1]);
+    SetMusicVolumeLevel_0209ca70((void*)&gMusicManager_02109bf4, gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_4]);
+    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_1]);
     ClearFlags00(gameResources, -1);
     ClearFlags04(gameResources, -1);
     ClearFlags08(gameResources, -1);
     RequestGameLoopExit_ov017_0218d258(gameResources);
     SetTitleState_02012010(gameState, 5);
-    if (data_ov004_02171034[Enum_ov004_0216d920_2] == 1 && data_ov004_02171034[Enum_ov004_0216d920_3] != 4) {
+    if (gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_2] == 1 && gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_3] != 4) {
         SetGameMode_0200fb94((char*)gameState, 6);
         SetTitleState_02012010(gameState, 2);
     }
@@ -57,9 +57,9 @@ extern "C" ARM int CloseTitleMenu_ov004_0216d920() {
         SetTitleState_02012010(gameState, 0);
         SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
     }
-    if (data_ov004_02171034[Enum_ov004_0216d920_5] != 0) {
+    if (gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_5] != 0) {
         RequestErrorScreen_02011544((struct Struct_02011544*)gameState);
-        data_ov004_02171034[Enum_ov004_0216d920_5] = 0;
+        gTitleMenuContext_ov004_02171034[Enum_ov004_0216d920_5] = 0;
     }
     return 0;
 }

@@ -91,8 +91,8 @@ struct Struct_ov023_021ff9e0 {
 
 #endif
 };
-extern "C" Struct_ov023_021ff9e0 data_ov023_021ff9e0;
-extern "C" const short data_ov023_021fd5b8[3];
+extern "C" Struct_ov023_021ff9e0 gItemInfoPanelContext_ov023_021ff9e0;
+extern "C" const short gItemPlaceNameElementIds_ov023_021fd5b8[3];
 
 extern "C" Struct_ov023_021db634_2* FindLayoutGroup_ov023_021db4e4(Struct_ov023_021db634_3* layout, int groupId);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
@@ -147,13 +147,13 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
     int row;
     unsigned char placeCount;
     int entryIndex;
-    emptyText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
-    overflowText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
+    emptyText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+    overflowText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
 #if defined(jpn)
     miniMedalText = data_ov023_021fcdef;
     alchemyText = data_ov023_021fcdfe;
 #else
-    miniMedalText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x2a);
+    miniMedalText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x2a);
     alchemyText = GetGameString((eGameString)(0x56));
 #endif
 
@@ -165,7 +165,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
     SetLayoutGroupText_ov023_021e23d0(layout, 0xa, (int)overflowText, 10, 15);
     memset(places, 0, sizeof(places));
     placeCount = 0;
-    placeGroup = data_ov023_021ff9e0.pItemPlaces_24_->pGroups_8_;
+    placeGroup = gItemInfoPanelContext_ov023_021ff9e0.pItemPlaces_24_->pGroups_8_;
     if (placeGroup != NULL)
     {
         entryIndex = 0;
@@ -191,7 +191,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
                     short fieldNumber = ParseDecimal_02005a94(fieldDigits);
                     if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)GetZone3D_02012fe4(), (unsigned short)(fieldNumber + 20000)))
                         continue;
-                    placeText = ((StringList*)(data_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)ParseDecimal_02005a94(placeEntry->pPlaceCode_4_ + 5));
+                    placeText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)ParseDecimal_02005a94(placeEntry->pPlaceCode_4_ + 5));
                     place.kind_4_ = 2;
                 }
             }
@@ -230,7 +230,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
                     continue;
                 if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)zone, zoneId))
                     continue;
-                placeText = ((StringList*)(data_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)zoneId);
+                placeText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)zoneId);
                 place.kind_4_ = 4;
             }
             }
@@ -266,14 +266,14 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
     {
         if (row == placeCount)
             break;
-        SetLayoutGroupText_ov023_021e23d0(layout, data_ov023_021fd5b8[row], (int)places[row].unknown_0_, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(layout, gItemPlaceNameElementIds_ov023_021fd5b8[row], (int)places[row].unknown_0_, 10, 15);
     }
     if (placeCount != 4)
         HIDE_ELEMENT(layout, 0xa);
     short groupX;
     short groupY;
     MoveTextWindowToLayoutGroup_ov023_021db45c(layout, (Struct_ov023_021db45c*)textWindow, 0xf, &groupX, &groupY);
-    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
+    if (gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ != NULL)
     {
         layout->pTextWindow_4_ = textWindow;
         layout->unknown_12_ = 1;

@@ -28,7 +28,7 @@ struct Struct_ov004_02171034_3 {
 #endif
     unsigned char* pSaveProgress_10_;
 };
-extern struct Struct_ov004_02171034_3 data_ov004_02171034;
+extern struct Struct_ov004_02171034_3 gTitleMenuContext_ov004_02171034;
 
 // USA: RecoverAdventureLog_ov004_0216dd78
 extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
@@ -53,15 +53,15 @@ extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
     messageWindow->hasNextPageMarker_19ca_ = 0;
     messageWindow->isNextPageMarkerVisible_19af_ = 0;
 
-    int recoveryResult = CopySaveOverOtherCopy_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, isRunning);
+    int recoveryResult = CopySaveOverOtherCopy_020ab7a8((void*)gTitleMenuContext_ov004_02171034.pSaveProgress_10_, isRunning);
     if (recoveryResult == 5) {
         ClearGlobalFlags_020466f4(globalFlags, 0x80);
-        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        gTitleMenuContext_ov004_02171034.pSaveProgress_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x194);
         isRunning = 0;
     } else if (recoveryResult == 1) {
         ClearGlobalFlags_020466f4(globalFlags, 0x80);
-        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        gTitleMenuContext_ov004_02171034.pSaveProgress_10_[1] = 0;
         void* accessErrorText = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x5dc);
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0);
@@ -72,7 +72,7 @@ extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
         isRunning = 0;
     } else if (recoveryResult == 2) {
         ClearGlobalFlags_020466f4(globalFlags, 0x80);
-        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        gTitleMenuContext_ov004_02171034.pSaveProgress_10_[1] = 0;
         void* accessErrorText = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x5dd);
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0);
@@ -83,7 +83,7 @@ extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
         isRunning = 0;
     } else if (recoveryResult == 3) {
         ClearGlobalFlags_020466f4(globalFlags, 0x80);
-        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        gTitleMenuContext_ov004_02171034.pSaveProgress_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x195);
         isRunning = 0;
     }

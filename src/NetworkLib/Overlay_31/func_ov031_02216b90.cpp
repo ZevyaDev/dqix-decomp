@@ -39,29 +39,29 @@ extern "C" int func_ov031_022173f4(void* arg0, void* arg1, void* arg2);
 extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(void* request);
 extern "C" void StartHTTPRequest_ov031_02217db4(void* request, int priority);
 
-extern Struct_ov031_02249b54 data_ov031_02249b54;
-extern Struct_ov031_02249b54 data_ov031_02249b54;
+extern Struct_ov031_02249b54 gAccountRequestSettings_ov031_02249b54;
+extern Struct_ov031_02249b54 gAccountRequestSettings_ov031_02249b54;
 extern const char gAccountServerURL_ov031_02249bb8[];
 extern Struct_ov031_0224e5e8_8 gAccountRequest_ov031_0224e5e8;
-extern int data_ov031_0224e5f4;
+extern int gWifiCredentials_ov031_0224e5f4;
 extern Struct_02111304_6 gContextScheduler_02111304;
 
 // USA: SendAccountRequest_ov031_02216b90
 extern "C" ARM int SendAccountRequest_ov031_02216b90(int isReloadingCredentials) {
-    if (strcmp(data_ov031_02249b54.pURL_0_, gAccountServerURL_ov031_02249bb8) != 0) {
-        data_ov031_02249b54.isNonReleaseServer_14_ = 1;
+    if (strcmp(gAccountRequestSettings_ov031_02249b54.pURL_0_, gAccountServerURL_ov031_02249bb8) != 0) {
+        gAccountRequestSettings_ov031_02249b54.isNonReleaseServer_14_ = 1;
     }
-    data_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pAllocate_120c_;
-    data_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pFree_1210_;
+    gAccountRequestSettings_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pAllocate_120c_;
+    gAccountRequestSettings_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->pFree_1210_;
 #if defined(jpn)
-    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&gAccountRequestSettings_ov031_02249b54))0x0224A754)) != 0) {
 #else
-    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&data_ov031_02249b54))0x02249B54)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, ((__typeof__(&gAccountRequestSettings_ov031_02249b54))0x02249B54)) != 0) {
 #endif
         return 4;
     }
     if (isReloadingCredentials == 1) {
-        UnpackWifiCredentials_ov031_0221ae00(&data_ov031_0224e5f4);
+        UnpackWifiCredentials_ov031_0221ae00(&gWifiCredentials_ov031_0224e5f4);
     }
     gAccountRequest_ov031_0224e5e8.pWork_8_->requestStatus_1004_ = func_ov031_022173f4(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_,
                                                           gAccountRequest_ov031_0224e5e8.pWork_8_->gsbrcd_1200_,

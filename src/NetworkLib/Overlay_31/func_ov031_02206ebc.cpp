@@ -8,18 +8,18 @@ struct Struct_ov031_0224c9e0_2 {
 	unsigned int primaryDNSServerIPAddress_0_;
 	unsigned int secondaryDNSServerIPAddress_4_;
 };
-extern struct Struct_ov031_0224c9e0_2 data_ov031_0224c9e0;
+extern struct Struct_ov031_0224c9e0_2 gDNSServerIPAddresses_ov031_0224c9e0;
 
 // USA: func_ov031_02206ebc
 extern "C" ARM int func_ov031_02206ebc(int arg0) {
 	unsigned int var0 = DisableIRQInterrupts();
-	unsigned int var1 = data_ov031_0224c9e0.primaryDNSServerIPAddress_0_;
-	unsigned int var2 = data_ov031_0224c9e0.secondaryDNSServerIPAddress_4_;
-	data_ov031_0224c9e0.primaryDNSServerIPAddress_0_ = 0;
-	data_ov031_0224c9e0.secondaryDNSServerIPAddress_4_ = 0;
+	unsigned int var1 = gDNSServerIPAddresses_ov031_0224c9e0.primaryDNSServerIPAddress_0_;
+	unsigned int var2 = gDNSServerIPAddresses_ov031_0224c9e0.secondaryDNSServerIPAddress_4_;
+	gDNSServerIPAddresses_ov031_0224c9e0.primaryDNSServerIPAddress_0_ = 0;
+	gDNSServerIPAddresses_ov031_0224c9e0.secondaryDNSServerIPAddress_4_ = 0;
 	int var3 = ResolveHostName_ov031_02204c84(arg0);
-	data_ov031_0224c9e0.primaryDNSServerIPAddress_0_ = var1;
-	data_ov031_0224c9e0.secondaryDNSServerIPAddress_4_ = var2;
+	gDNSServerIPAddresses_ov031_0224c9e0.primaryDNSServerIPAddress_0_ = var1;
+	gDNSServerIPAddresses_ov031_0224c9e0.secondaryDNSServerIPAddress_4_ = var2;
 	SetIRQInterruptState(var0);
 	return var3;
 }

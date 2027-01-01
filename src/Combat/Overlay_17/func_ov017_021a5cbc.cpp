@@ -48,7 +48,6 @@ struct TextWindow_0205cf78_2;
 struct Struct_02000c9c_8;
 #if defined(jpn)
 enum { Enum_ov017_021a5cbc_1280 = 0x400 };
-#define data_ov017_021d7719 data_ov017_021d7b54
 extern const char gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b[];
 #else
 enum { Enum_ov017_021a5cbc_1280 = 0x500 };
@@ -69,8 +68,8 @@ extern const unsigned char gPutMapAwayButtonBGLayerSettings_ov017_021d6a8c[];
 extern const char gTopMenuBGPath_ov017_021d76e8[];
 extern const char gTreasureMapFieldSpritePath_ov017_021d76fb[];
 extern const char gTreasureMapFieldSpriteFileName_ov017_021d770c[];
-extern const short data_ov017_021d6a94[];
-extern const char data_ov017_021d7719[];
+extern const short gPutMapAwayButtonWindowWidths_ov017_021d6a94[];
+extern const char gEmptyString_ov017_021d7719[];
 #define REG_DISPLAY_CONTROL (*(volatile unsigned int*)0x04000000)
 #define REG_BACKGROUND_1 (*(volatile unsigned short*)0x0400000a)
 #define REG_BACKGROUND_2 (*(volatile unsigned short*)0x0400000c)
@@ -164,7 +163,7 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
         #if defined(jpn)
         int width = 9;
 #else
-        Struct_ov017_021a5cbc_2 widths = *(const Struct_ov017_021a5cbc_2*)data_ov017_021d6a94;
+        Struct_ov017_021a5cbc_2 widths = *(const Struct_ov017_021a5cbc_2*)gPutMapAwayButtonWindowWidths_ov017_021d6a94;
         int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
         int width = widths.widths_0_[language - 1];
 #endif
@@ -178,7 +177,7 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
         openedWindowManager->nextLineHeight_ae_ = 11;
         openedWindowManager->nextWindowId_b1_ = 0;
         openedWindowManager->isNextWindowTransparent_b5_ = 1;
-        OpenTextWindow_0205d304(openedWindowManager, data_ov017_021d7719, 0, 0, 0, 1, 0
+        OpenTextWindow_0205d304(openedWindowManager, gEmptyString_ov017_021d7719, 0, 0, 0, 1, 0
 #if !defined(jpn)
             , 0
 #endif

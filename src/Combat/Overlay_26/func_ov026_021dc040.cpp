@@ -47,7 +47,7 @@ void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0*, int
 void __clear(void*, int);
 }
 struct Struct_ov026_021de6a0_2 { signed char rowLetters_0_[2]; };
-extern const Struct_ov026_021de6a0_2 data_ov026_021de6a0;
+extern const Struct_ov026_021de6a0_2 gPartyLineupRowLetters_ov026_021de6a0;
 extern const char gMemberPositionBoneNameFormat_ov026_021dee57[];
 
 // USA: UpdatePartyLineupScene_ov026_021dc040
@@ -74,7 +74,7 @@ extern "C" ARM int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocato
                     if (partyMemberBase && partyMemberBase->obj3D_.pModel_) {
                         Struct_ov026_021dc040* baseStats = (Struct_ov026_021dc040*)partyMemberBase->baseStats_;
                         ++rowCounts[baseStats->inline_ov026_021dc040()];
-                        Struct_ov026_021de6a0_2 rowLetters = data_ov026_021de6a0;
+                        Struct_ov026_021de6a0_2 rowLetters = gPartyLineupRowLetters_ov026_021de6a0;
                         char boneName[6];
                         int rowIndex = ((Struct_ov026_021dc040*)partyMemberBase->baseStats_)->inline_ov026_021dc040();
                         sprintf(boneName, gMemberPositionBoneNameFormat_ov026_021dee57, rowLetters.rowLetters_0_[rowIndex], rowCounts[rowIndex]);

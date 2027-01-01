@@ -323,7 +323,7 @@ extern char gProfileTitlePathFormat_ov008_0218b465[];
 extern char gProfileTitleFileNameFormat_ov008_0218b47c[];
 extern char gProfileStringPath_ov008_0218b49b[];
 extern char gProfileStringFileName_ov008_0218b4b0[];
-extern char data_ov008_0218b4c1[];
+extern char gNewlineText_ov008_0218b4c1[];
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void InitNoun_020e46c4(void* noun);
@@ -455,7 +455,7 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
     }
     func_02046608(messageWindow, 10, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(headingStringId), textBuffer + 0x760, wrapWidth, 1, 0);
     int y = 7;
-    if (func_020d2f88(textBuffer + 0x760, data_ov008_0218b4c1) != NULL)
+    if (func_020d2f88(textBuffer + 0x760, gNewlineText_ov008_0218b4c1) != NULL)
         y = 2;
     if (clearRecords != NULL)
     {

@@ -56,7 +56,7 @@ extern "C" int PlayEffect_02057fb4(void*, int, void*);
 extern "C" void ClearEffectObjectByIndex_02057db8(void*, int);
 extern "C" void* GetEffectManager_02057924(void);
 
-extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
+extern struct Struct_ov025_021ef9a8 gBACTCommandState_ov025_021ef9a8;
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
 
 // USA: RunBACTShootEffectCommand_ov025_021e4624
@@ -70,7 +70,7 @@ extern "C" ARM int RunBACTShootEffectCommand_ov025_021e4624(struct Struct_ov025_
     GameObject* actorObject = gameState->GetGameObjectByIndex(actorIndex);
     GameObject* targetObject = gameState->GetGameObjectByIndex(targetIndex);
     if (actorObject == NULL || targetObject == NULL) {
-        ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+        ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
         return 1;
     }
 
@@ -99,7 +99,7 @@ extern "C" ARM int RunBACTShootEffectCommand_ov025_021e4624(struct Struct_ov025_
     if (data_ov025_021ef988.commandStep_20_ == 1) {
         GameObject* effectObject = gameState->GetGameObjectByIndex(data_ov025_021ef988.effectObjectIndex_24_);
         if (effectObject == NULL) {
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
         Vector3fix currentTargetPosition = targetObject->obj3D_.position_;
@@ -113,10 +113,10 @@ extern "C" ARM int RunBACTShootEffectCommand_ov025_021e4624(struct Struct_ov025_
             return 0;
         }
         ClearEffectObjectByIndex_02057db8(effectManager, data_ov025_021ef988.effectObjectIndex_24_);
-        ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+        ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
         return 1;
     }
 
-    ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+    ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
     return 1;
 }

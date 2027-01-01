@@ -4,7 +4,7 @@ extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
 extern "C" void DrawItemInfoPanelIngredientLines_ov023_021dcedc(void* panel, void* textWindow);
 extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
-extern int data_ov023_021ff9e0[];
+extern int gItemInfoPanelContext_ov023_021ff9e0[];
 
 struct Struct_ov023_021dd344 {
     #if defined(jpn)
@@ -38,9 +38,9 @@ extern "C" ARM void DrawItemInfoPanelIngredients_ov023_021dd344(struct Struct_ov
     DrawItemInfoPanelIngredientLines_ov023_021dcedc(panel, textWindow);
 
     if (*(int*)((char*)panel + TEXT_SAVED_POSITION) != 0) {
-        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_SAVED_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_SAVED_POSITION), (unsigned short)gItemInfoPanelContext_ov023_021ff9e0[3], 1);
     } else {
-        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_POSITION), (unsigned short)gItemInfoPanelContext_ov023_021ff9e0[3], 1);
         *(int*)((char*)panel + TEXT_SAVED_POSITION) = *(int*)((char*)panel + TEXT_POSITION);
         *(int*)((char*)panel + TEXT_LAST_LENGTH) = characterDataSize;
         *(int*)((char*)panel + TEXT_POSITION) = *(int*)((char*)panel + TEXT_POSITION) + characterDataSize;

@@ -87,10 +87,7 @@ extern "C" void ResumePartyMemberFollowing_020398a4(unsigned char* partyMember);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834* object, int angle);
 extern "C" void SetPartyMemberPanelRedrawMask_0202006c(unsigned char* subScreenDisplay, int memberIndex);
 
-#if defined(jpn)
-#define data_ov017_021d61dc data_ov017_021d662c
-#endif
-extern Struct_ov017_021d61dc data_ov017_021d61dc;
+extern Struct_ov017_021d61dc gInitialPartySlots_ov017_021d61dc;
 
 // USA: OrderPartyFollowers_ov017_02190884
 extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* partyOrder, int* partyCount, int resumeFollowing, int updatePlayerControl, int clearFollowTrails) {
@@ -160,7 +157,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
         }
     }
 
-    Struct_ov017_021d61dc partySlots = data_ov017_021d61dc;
+    Struct_ov017_021d61dc partySlots = gInitialPartySlots_ov017_021d61dc;
     int* cursor = livingIndices;
     for (int i = 0; i < livingCount; i++, cursor++) {
         Struct_ov017_02190884_2* companion = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(gameState, *cursor);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void (* volatile data_ov031_02290fc8)(void*);
+extern "C" void (* volatile gHTTPFreeFunction_ov031_02290fc8)(void*);
 
 extern "C" void func_ov031_02240e1c(void*);
 
@@ -25,10 +25,10 @@ extern "C" ARM int FreeHTTPRequest_ov031_02240e70(Struct_ov031_02240e70_2* reque
 
 	if (request->pSSLConnection_20_) {
 		if (request->pSSLConnection_20_->pHostName_800_)
-			data_ov031_02290fc8(request->pSSLConnection_20_->pHostName_800_);
-		data_ov031_02290fc8(request->pSSLConnection_20_);
+			gHTTPFreeFunction_ov031_02290fc8(request->pSSLConnection_20_->pHostName_800_);
+		gHTTPFreeFunction_ov031_02290fc8(request->pSSLConnection_20_);
 	}
-	data_ov031_02290fc8(request->pURL_24_);
-	data_ov031_02290fc8(request);
+	gHTTPFreeFunction_ov031_02290fc8(request->pURL_24_);
+	gHTTPFreeFunction_ov031_02290fc8(request);
 	return 1;
 }

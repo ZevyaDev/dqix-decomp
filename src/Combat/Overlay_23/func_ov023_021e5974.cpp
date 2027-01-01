@@ -89,7 +89,7 @@ extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_
 extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* item, int gender);
 extern "C" void RemoveCharacterModelLoadTasks_ov023_021e61a0(Struct_ov023_021e5974* characterModel);
 
-extern const int data_ov023_021fd698[5];
+extern const int gCharacterModelReloadPartIndices_ov023_021fd698[5];
 extern const Struct_ov023_021fd678 gCharacterModelExtension_ov023_021fd678;
 extern const char gCharacterTextureExtension_ov023_021fdd16[];
 extern const char gHairModelVariantLetterTable_ov023_021fd680[10];
@@ -132,7 +132,7 @@ extern "C" ARM void StartCharacterModelLoad_ov023_021e5974(Struct_ov023_021e5974
     characterModel->isAnimationReloaded_c13_ = 0;
     for (int i = 0; i < 5; i++)
     {
-        int comparedPart = data_ov023_021fd698[i];
+        int comparedPart = gCharacterModelReloadPartIndices_ov023_021fd698[i];
         if (partItemIds[comparedPart] != (comparedItemId = characterModel->partObjects_0_[comparedPart].unknown_2_) || isReloadForced != 0)
         {
             characterModel->isAnimationReloaded_c13_ = 1;

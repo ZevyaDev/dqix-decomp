@@ -210,7 +210,7 @@ extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern const char data_020e6d6c[];
 extern const char gVocationLevelDataPathFormat_020ef0b5[];
-extern const Struct_020e6d74 data_020e6d74[];
+extern const Struct_020e6d74 gAppearanceSlotEquipmentSlotPairs_020e6d74[];
 #if defined(jpn)
 extern const Struct_020e6d98 data_020e763c[];
 extern const Struct_020e6d74 data_020e7618[];
@@ -232,7 +232,7 @@ static inline const Struct_020e6d74* inline_0201099c_2(int arg0) {
 #if defined(jpn)
     return &data_020e7618[arg0];
 #else
-    return &data_020e6d74[arg0];
+    return &gAppearanceSlotEquipmentSlotPairs_020e6d74[arg0];
 #endif
 }
 

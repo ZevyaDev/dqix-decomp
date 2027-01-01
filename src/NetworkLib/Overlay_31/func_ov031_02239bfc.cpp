@@ -12,7 +12,7 @@ struct Struct_ov031_02290d18_19 {
     Struct_ov031_02239bfc* unknown_4_;
 };
 
-extern Struct_ov031_02290d18_19 data_ov031_02290d18 __attribute__((aligned(4)));
+extern Struct_ov031_02290d18_19 gWirelessSessionContext_ov031_02290d18 __attribute__((aligned(4)));
 
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
@@ -25,10 +25,10 @@ static inline unsigned long inline_0202d6c8() { return *(volatile unsigned long*
 extern "C" ARM int func_ov031_02239bfc(void) {
     unsigned short var0[3];
     GetMACAddress_020c99ac(var0);
-    data_ov031_02290d18.unknown_4_->randomValue_58_ = var0[0] + inline_0202d6c8() + var0[1] + var0[2];
-    data_ov031_02290d18.unknown_4_->randomValue_58_ = data_ov031_02290d18.unknown_4_->randomValue_58_ * 69069 + 12345;
-    data_ov031_02290d18.unknown_4_->decidedChannel_5c_ = 0;
-    data_ov031_02290d18.unknown_4_->lowestBratio_5e_ = 101;
+    gWirelessSessionContext_ov031_02290d18.unknown_4_->randomValue_58_ = var0[0] + inline_0202d6c8() + var0[1] + var0[2];
+    gWirelessSessionContext_ov031_02290d18.unknown_4_->randomValue_58_ = gWirelessSessionContext_ov031_02290d18.unknown_4_->randomValue_58_ * 69069 + 12345;
+    gWirelessSessionContext_ov031_02290d18.unknown_4_->decidedChannel_5c_ = 0;
+    gWirelessSessionContext_ov031_02290d18.unknown_4_->lowestBratio_5e_ = 101;
     SetWirelessState_ov031_02239368(3);
     unsigned short var1 = MeasureNextWirelessChannel_ov031_02239cd4(1);
     if (var1 == 0x18) {

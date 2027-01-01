@@ -7,8 +7,6 @@
 #include "Resource/PAC.h"
 
 #if defined(jpn)
-#define data_ov012_0218af75 data_ov012_0218bcec
-#define data_ov012_0218af78 data_ov012_0218bcef
 enum { Enum_ov012_02185f74_4988 = 0x134c, Enum_ov012_02185f74_5004 = 0x1358 };
 #else
 enum { Enum_ov012_02185f74_4988 = 0x137c, Enum_ov012_02185f74_5004 = 0x138c };
@@ -105,8 +103,8 @@ struct TextWindow_0205cf78_2;
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
-extern "C" const unsigned char data_ov012_0218af75[3];
-extern "C" const unsigned char data_ov012_0218af78[3];
+extern "C" const unsigned char gProfileMenuBGIndices_ov012_0218af75[3];
+extern "C" const unsigned char gProfileMenuBGPriorities_ov012_0218af78[3];
 
 // USA: LoadProfileMenuWindows_ov012_02185f74
 extern "C" ARM void LoadProfileMenuWindows_ov012_02185f74(Struct_ov012_02185f74_2* profileMenu)
@@ -126,8 +124,8 @@ extern "C" ARM void LoadProfileMenuWindows_ov012_02185f74(Struct_ov012_02185f74_
         bgLayer = &profileMenu->bgLayers_168_[i];
         ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
         bgLayer->isSubScreen_1c_0_ = 0;
-        bgLayer->bgIndex_1c_4_ = data_ov012_0218af75[i];
-        ((BGLayer*)(bgLayer))->SetPriority(data_ov012_0218af78[i]);
+        bgLayer->bgIndex_1c_4_ = gProfileMenuBGIndices_ov012_0218af75[i];
+        ((BGLayer*)(bgLayer))->SetPriority(gProfileMenuBGPriorities_ov012_0218af78[i]);
         ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&profileMenu->allocators_20_[0]));
         ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
     }

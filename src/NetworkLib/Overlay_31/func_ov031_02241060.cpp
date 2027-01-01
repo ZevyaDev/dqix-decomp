@@ -12,7 +12,7 @@ struct Struct_ov031_02241060 {
     Struct_ov031_02241060_2* pFirstBlock_1c_;
 };
 
-extern "C" void (*data_ov031_02290fc8)(void*);
+extern "C" void (*gHTTPFreeFunction_ov031_02290fc8)(void*);
 
 // USA: func_ov031_02241060
 extern "C" ARM void func_ov031_02241060(Struct_ov031_02241060* arg0) {
@@ -20,11 +20,11 @@ extern "C" ARM void func_ov031_02241060(Struct_ov031_02241060* arg0) {
     if (var0 != NULL) {
         do {
             Struct_ov031_02241060_2* var1 = var0->unknown_0_;
-            data_ov031_02290fc8(var0);
+            gHTTPFreeFunction_ov031_02290fc8(var0);
             arg0->pFirstBlock_1c_ = var1;
         } while ((var0 = arg0->pFirstBlock_1c_) != NULL);
     }
-    if (arg0->unknown_10_ != NULL) data_ov031_02290fc8(arg0->unknown_10_);
-    if (arg0->pHeaderText_14_ != NULL) data_ov031_02290fc8(arg0->pHeaderText_14_);
-    data_ov031_02290fc8(arg0);
+    if (arg0->unknown_10_ != NULL) gHTTPFreeFunction_ov031_02290fc8(arg0->unknown_10_);
+    if (arg0->pHeaderText_14_ != NULL) gHTTPFreeFunction_ov031_02290fc8(arg0->pHeaderText_14_);
+    gHTTPFreeFunction_ov031_02290fc8(arg0);
 }

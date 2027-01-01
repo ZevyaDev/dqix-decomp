@@ -6,7 +6,7 @@ extern unsigned short gWifiSetupMenuCursorPositions_ov031_02248d9e[];
 extern unsigned short data_ov031_02248da2[];
 extern unsigned short data_ov031_02248da0[];
 extern unsigned short data_ov031_02248da4[];
-extern signed char data_ov031_02290c50;
+extern signed char gWifiSetupMenuPage_ov031_02290c50;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(TouchRect_ov031_02248d8e*);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
@@ -26,7 +26,7 @@ extern "C" ARM void HandleWifiSetupMenuInput_ov031_02228258() {
             unsigned short right = data_ov031_02248da2[cursorPositionIndex];
             unsigned short top = data_ov031_02248da0[cursorPositionIndex];
             unsigned short bottom = data_ov031_02248da4[cursorPositionIndex];
-            data_ov031_02290c50 = i;
+            gWifiSetupMenuPage_ov031_02290c50 = i;
             ShowCornerCursor_ov031_022237dc(left, right, top, bottom);
             return;
         }

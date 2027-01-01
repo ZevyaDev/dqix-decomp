@@ -118,7 +118,7 @@ struct Struct_ov017_021a476c_7 {
 };
 
 signed char gInteractionMemberIndex_ov017_021d76d8 = -1;
-short data_ov017_021d76da = -1;
+short gTalkTargetNPCIndex_ov017_021d76da = -1;
 unsigned short gTalkTargetScriptKey_ov017_021d83a8;
 
 extern "C" void* GetNPCManager_0203cf4c(void);
@@ -160,7 +160,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
     Struct_ov017_021a476c_2* zone = GetZone3D_02012fe4();
     void* wireless = func_0202ae18();
 
-    data_ov017_021d76da = -1;
+    gTalkTargetNPCIndex_ov017_021d76da = -1;
     gTalkTargetScriptKey_ov017_021d83a8 = 0;
     gInteractionMemberIndex_ov017_021d76d8 = -1;
     *(int*)((char*)gameState + Enum_ov017_021a476c_22308) = -1;
@@ -172,9 +172,9 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
     if (IsLocalWirelessOn_0202b7d8((int*)wireless) && gameResources->pJoinRecord_441c_->state_0_ != 0) {
         return;
     }
-    data_ov017_021d76da = FindTalkTargetNPC_ov017_021a4e88(1, &gTalkTargetScriptKey_ov017_021d83a8);
-    if (data_ov017_021d76da >= 0) {
-        Struct_ov017_021a476c_3* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, data_ov017_021d76da);
+    gTalkTargetNPCIndex_ov017_021d76da = FindTalkTargetNPC_ov017_021a4e88(1, &gTalkTargetScriptKey_ov017_021d83a8);
+    if (gTalkTargetNPCIndex_ov017_021d76da >= 0) {
+        Struct_ov017_021a476c_3* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, gTalkTargetNPCIndex_ov017_021d76da);
         if (npc != NULL) {
             Struct_ov017_021a476c_4* npcData = GetNPCData_02040528((int*)npc);
             Struct_ov017_021a476c_5* placement = GetNPCPlacement_02040538((NPC_0203e0a0*)npc);
@@ -228,7 +228,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
                         isPromptSuppressed = 1;
                     }
                     if (!isTargetIndexOmitted) {
-                        npcPrompt.targetIndex_2_ = data_ov017_021d76da;
+                        npcPrompt.targetIndex_2_ = gTalkTargetNPCIndex_ov017_021d76da;
                     }
                     if (!isPromptSuppressed) {
                         SubmitInteractionPrompt_ov017_0219b33c(gameResources, &npcPrompt);

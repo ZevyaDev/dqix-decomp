@@ -134,7 +134,7 @@ extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern "C" void QueueReflectedActionSideMessage_ov025_021eabd0(void* bactResources, bool isPartySide);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
 
-extern Vector3fix data_ov025_021eeed4;
+extern Vector3fix gRedirectApproachOffset_ov025_021eeed4;
 extern char data_ov025_021ef460[];
 struct Struct_ov025_021dbe10 {
     int unknown_0_;
@@ -149,9 +149,9 @@ inline struct Struct_ov025_021dbe10& inline_ov025_021dcf14() {
     return s;
 }
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern Vector3fix data_ov025_021eeee0;
-extern int data_ov025_021eeeec[];
-extern int data_ov025_021eeef8[];
+extern Vector3fix gInitialRedirectStepOffset_ov025_021eeee0;
+extern int gRedirectStepXOffsets_ov025_021eeeec[];
+extern int gRedirectStepAngleOffsets_ov025_021eeef8[];
 
 #define TIMER (inline_ov025_021dcf14().stateTimer_4_)
 
@@ -243,7 +243,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                     continue;
                 }
                 Vector3fix combatantOffset = baseOffset;
-                Vector3fix approachOffset = data_ov025_021eeed4;
+                Vector3fix approachOffset = gRedirectApproachOffset_ov025_021eeed4;
                 if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) >= 3) {
                     if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) == 4) {
                         if (i >= 2) {
@@ -539,8 +539,8 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                             SetCombatantInheritedAlphaRestorePending_0204a0c8((unsigned char*)combatant);
                         }
                     } else {
-                        Vector3fix stepOffset = data_ov025_021eeee0;
-                        stepOffset.x = data_ov025_021eeeec[i];
+                        Vector3fix stepOffset = gInitialRedirectStepOffset_ov025_021eeee0;
+                        stepOffset.x = gRedirectStepXOffsets_ov025_021eeeec[i];
                         yaw = combatant->obj3D_.rotation_.y;
                         Matrix4x3 rotation = RotationMatrixY(yaw);
                         Mat4x3_ApplyToVector(&stepOffset, &rotation, &stepOffset);
@@ -552,7 +552,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                         motion.motionType_0_ = 1;
                         motion.combatantIndex_8_ = currentDeferredCall->redirectedTargetIndex_18_;
                         motion.durationMs_a_ = 0x64;
-                        motion.goalAngle_c_ = fix32ReduceAngle0To2Pi(yaw + data_ov025_021eeef8[i]);
+                        motion.goalAngle_c_ = fix32ReduceAngle0To2Pi(yaw + gRedirectStepAngleOffsets_ov025_021eeef8[i]);
                         QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
                         ClearCombatantMotion_ov025_021de110(&motion);
                         motion.motionType_0_ = 0;
@@ -708,7 +708,7 @@ extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params
 extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
 extern "C" int GetObjectSizeByKind_ov000_021635e4(int objectIndex, int sizeKind);
 
-extern Vector3fix data_ov025_021eef04;
+extern Vector3fix gReflectTargetPosition_ov025_021eef04;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 #undef TIMER
@@ -993,7 +993,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
             GameObject* placedTarget = gameState->GetCombatantByIndex(reflectTargetIndex);
             if (placedTarget) {
                 PlaceAllCombatantsOnCells_ov000_02167f10(battleScene);
-                Vector3fix position = data_ov025_021eef04;
+                Vector3fix position = gReflectTargetPosition_ov025_021eef04;
                 placedTarget->obj3D_.position_ = position;
                 placedTarget->obj3D_.MakeVisible();
             }

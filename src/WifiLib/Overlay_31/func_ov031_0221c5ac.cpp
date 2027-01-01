@@ -116,7 +116,7 @@ extern "C" int func_ov031_0221d078(Struct_ov031_0221c5ac* arg0);
 extern Struct_ov031_022460dc data_ov031_022460dc;
 extern Struct_ov031_0224e6e0_3 gAOSSSession_ov031_0224e6e0;
 extern int data_ov031_0224e6e4;
-extern Struct_ov031_0224b070 data_ov031_0224b070;
+extern Struct_ov031_0224b070 gAOSSSocketAndReportedProgress_ov031_0224b070;
 extern Struct_ov031_0224e700 data_ov031_0224e700;
 
 static inline Struct_ov031_0221c5ac_2* inline_ov031_0221c5ac_4(void) {
@@ -264,7 +264,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
     func_ov031_0221d354(3, messageIds, parameters->macAddress_110_);
     socket = func_ov031_0221e5b4(2, 2, 0);
-    data_ov031_0224b070.pSocket_0_ = socket;
+    gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = socket;
     if (socket < 0) {
         parameters->resultCode_116_ = 0xf;
         FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -280,7 +280,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     localAddress.unknown_1_ = 2;
     localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(0xc0a80b65);
     localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-    if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+    if (func_ov031_0221e5bc(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
         parameters->resultCode_116_ = 0xf;
         FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
         return -1;
@@ -295,10 +295,10 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         timeoutMicroseconds = timeoutMilliseconds % 1000 * 1000;
         for (;;) {
             if (stage == 1 && data_ov031_0224e700.hasRejoinedNetwork_1c_ != 1) {
-                if (data_ov031_0224b070.pSocket_0_ != -1) {
-                    CloseAOSSSocket_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
+                if (gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ != -1) {
+                    CloseAOSSSocket_ov031_0221e5c8(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_);
                 }
-                data_ov031_0224b070.pSocket_0_ = -1;
+                gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = -1;
                 if (func_ov031_0221e4d8() != 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -383,7 +383,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 data_ov031_0224e700.hasRejoinedNetwork_1c_ = 1;
                 FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
                 socket = func_ov031_0221e5b4(2, 2, 0);
-                data_ov031_0224b070.pSocket_0_ = socket;
+                gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = socket;
                 if (socket < 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -399,14 +399,14 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 localAddress.unknown_1_ = 2;
                 localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(sessionIPAddress);
                 localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-                if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+                if (func_ov031_0221e5bc(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
                     return -1;
                 }
             }
 
-            if (func_ov031_0221dc68(stage, &addresses, messageIds, data_ov031_0224b070.pSocket_0_) == -1) {
+            if (func_ov031_0221dc68(stage, &addresses, messageIds, gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_) == -1) {
                 SetAOSSSessionStatus_ov031_0221d060(stage + 0x1000);
                 parameters->resultCode_116_ = 0xf;
                 FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -414,10 +414,10 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
             }
             Memset_ov031_0221e52c(packet, 0, 0x5f8);
             func_ov031_0221e6d4(&pollEntry);
-            func_ov031_0221e6e0(data_ov031_0224b070.pSocket_0_, &pollEntry);
+            func_ov031_0221e6e0(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_, &pollEntry);
             receiveTimeout.seconds_0_ = timeoutSeconds;
             receiveTimeout.microseconds_4_ = timeoutMicroseconds;
-            if (func_ov031_0221e54c(data_ov031_0224b070.pSocket_0_ + 1, &pollEntry, 0, 0, &receiveTimeout) > 0) {
+            if (func_ov031_0221e54c(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ + 1, &pollEntry, 0, 0, &receiveTimeout) > 0) {
                 break;
             }
             if (++messageFailureCount > messageRetry.attemptLimit_0_) {
@@ -435,10 +435,10 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         }
 
         senderAddressLength = 8;
-        status = func_ov031_0221e538(data_ov031_0224b070.pSocket_0_, packet->payload_c_, 0x5dc, 0, &senderAddress, &senderAddressLength);
-        packet->pSocket_0_ = data_ov031_0224b070.pSocket_0_;
+        status = func_ov031_0221e538(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_, packet->payload_c_, 0x5dc, 0, &senderAddress, &senderAddressLength);
+        packet->pSocket_0_ = gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_;
         packet->length_4_ = SwapBytes16_ov031_0221e638(status);
-        nextStage = ProcessAOSSReply_ov031_0221d3b0(stage, packet, &messageFailureCount, messageIds, data_ov031_0224b070.pSocket_0_);
+        nextStage = ProcessAOSSReply_ov031_0221d3b0(stage, packet, &messageFailureCount, messageIds, gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_);
         if (nextStage == 100) {
             result = 0;
             goto end;
@@ -449,10 +449,10 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         }
         if (stage != nextStage) {
             if (nextStage == 2) {
-                if (data_ov031_0224b070.pSocket_0_ != -1) {
-                    CloseAOSSSocket_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
+                if (gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ != -1) {
+                    CloseAOSSSocket_ov031_0221e5c8(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_);
                 }
-                data_ov031_0224b070.pSocket_0_ = -1;
+                gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = -1;
                 if (func_ov031_0221e4d8() != 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -525,7 +525,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 }
                 FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
                 socket = func_ov031_0221e5b4(2, 2, 0);
-                data_ov031_0224b070.pSocket_0_ = socket;
+                gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = socket;
                 if (socket < 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
@@ -541,7 +541,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 localAddress.unknown_1_ = 2;
                 localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(sessionIPAddress);
                 localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-                if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+                if (func_ov031_0221e5bc(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
                     parameters->resultCode_116_ = 0xf;
                     FreeAOSSSearchAndConnectResults_ov031_0221cfdc();
                     return -1;
@@ -566,10 +566,10 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     }
 
 end:
-    if (data_ov031_0224b070.pSocket_0_ != -1) {
-        CloseAOSSSocket_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
+    if (gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ != -1) {
+        CloseAOSSSocket_ov031_0221e5c8(gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_);
     }
-    data_ov031_0224b070.pSocket_0_ = -1;
+    gAOSSSocketAndReportedProgress_ov031_0224b070.pSocket_0_ = -1;
     if (func_ov031_0221e4d8() != 0) {
         parameters->resultCode_116_ = 0xf;
         FreeAOSSSearchAndConnectResults_ov031_0221cfdc();

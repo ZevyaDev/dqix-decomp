@@ -16,8 +16,8 @@ struct OAMAllocation_ov031_02222ce4;
 extern "C" ARM void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 
 extern unsigned char gDialogButtonSpriteIds_ov031_022492fe[];
-extern unsigned char data_ov031_022492ea[];
-extern unsigned short data_ov031_02249364[];
+extern unsigned char gDialogChoicePositionIndices_ov031_022492ea[];
+extern unsigned short gDialogChoicePositions_ov031_02249364[];
 extern unsigned short data_ov031_02249366[];
 
 // USA: func_ov031_022383fc
@@ -31,8 +31,8 @@ extern "C" ARM void func_ov031_022383fc(int arg0) {
 
 	unsigned char var3 = gDialog_ov031_02290d10->layout_1c_;
 	OAMAllocation_ov031_022269d8* var4 = *(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + arg0 * 4);
-	unsigned char var5 = *((unsigned char*)data_ov031_022492ea + var3 * 2 + arg0);
-	unsigned short var6 = *(unsigned short*)((char*)data_ov031_02249364 + var3 * 8 + var5 * 4);
+	unsigned char var5 = *((unsigned char*)gDialogChoicePositionIndices_ov031_022492ea + var3 * 2 + arg0);
+	unsigned short var6 = *(unsigned short*)((char*)gDialogChoicePositions_ov031_02249364 + var3 * 8 + var5 * 4);
 	unsigned short var7 = *(unsigned short*)((char*)data_ov031_02249366 + var3 * 8 + var5 * 4);
 	SetSpritePosition_ov031_0223bbd8(var4, -1, var6, var7);
 

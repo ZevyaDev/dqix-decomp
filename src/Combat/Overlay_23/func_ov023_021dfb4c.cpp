@@ -3,7 +3,7 @@
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(void* panel, int itemId);
 extern "C" void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
 struct Struct_ov023_021fdaa8 { int handlerAddress_0_; int thisAdjustment_4_; };
-extern Struct_ov023_021fdaa8 data_ov023_021fdaa8[];
+extern Struct_ov023_021fdaa8 gItemInfoPanelLoadStepMethods_ov023_021fdaa8[];
 
 // USA: UpdateItemInfoPanelLoad_ov023_021dfb4c
 extern "C" ARM void UpdateItemInfoPanelLoad_ov023_021dfb4c(void* panel) {
@@ -36,7 +36,7 @@ extern "C" ARM void UpdateItemInfoPanelLoad_ov023_021dfb4c(void* panel) {
     }
 
     (int)BackgroundLoader::GetInstance();
-    Struct_ov023_021fdaa8* stepMethods = data_ov023_021fdaa8;
+    Struct_ov023_021fdaa8* stepMethods = gItemInfoPanelLoadStepMethods_ov023_021fdaa8;
 
     while (*(int*)((char*)panel + Enum_ov023_021dfb4c_1876) >= 0 &&
            stepMethods[*(int*)((char*)panel + Enum_ov023_021dfb4c_1876)].handlerAddress_0_ != 0) {

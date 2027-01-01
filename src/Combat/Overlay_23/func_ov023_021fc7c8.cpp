@@ -51,10 +51,10 @@ extern "C" void EaseCameraEyeTo_0202ee38(char*, int, int);
 extern "C" void EaseCameraTargetTo_0202ee58(char*, int, int);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, Struct_ov009_02188454* rotation);
 
-extern const Vector3i data_ov023_021fda08;
-extern const Vector3i data_ov023_021fd9fc;
-extern const Vector3i data_ov023_021fd9f0;
-extern const Vector3i data_ov023_021fd9e4;
+extern const Vector3i gMenuModelCloseUpCameraEye_ov023_021fda08;
+extern const Vector3i gMenuModelCloseUpCameraTarget_ov023_021fd9fc;
+extern const Vector3i gMenuModelDefaultCameraEye_ov023_021fd9f0;
+extern const Vector3i gMenuModelDefaultCameraTarget_ov023_021fd9e4;
 
 // USA: UpdateMenuCharacterModel_ov023_021fc7c8
 extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c8_2* modelObject, void* menu)
@@ -86,8 +86,8 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
     }
     if (g_keyManager.TestKeysHeld(0x40))
     {
-        const Vector3i closeUpEye = data_ov023_021fda08;
-        const Vector3i closeUpTarget = data_ov023_021fd9fc;
+        const Vector3i closeUpEye = gMenuModelCloseUpCameraEye_ov023_021fda08;
+        const Vector3i closeUpTarget = gMenuModelCloseUpCameraTarget_ov023_021fd9fc;
         char* camera = GetFollowCamera_020100f8((char*)gameState);
         SetCameraFlags_020a28a0((unsigned char*)camera, 2);
         EaseCameraEyeTo_0202ee38(camera, (int)&closeUpEye, 0xa000);
@@ -95,8 +95,8 @@ extern "C" ARM void UpdateMenuCharacterModel_ov023_021fc7c8(Struct_ov023_021fc7c
     }
     else if (g_keyManager.TestKeysHeld(0x80))
     {
-        const Vector3i defaultEye = data_ov023_021fd9f0;
-        const Vector3i defaultTarget = data_ov023_021fd9e4;
+        const Vector3i defaultEye = gMenuModelDefaultCameraEye_ov023_021fd9f0;
+        const Vector3i defaultTarget = gMenuModelDefaultCameraTarget_ov023_021fd9e4;
         char* camera = GetFollowCamera_020100f8((char*)gameState);
         ClearCameraFlags_020a28b0((unsigned char*)camera, 2);
         EaseCameraEyeTo_0202ee38(camera, (int)&defaultEye, 0xa000);

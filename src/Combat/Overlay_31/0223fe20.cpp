@@ -7,7 +7,7 @@ struct Struct_ov031_0223fe20 {
     int isBinary_14_;
 };
 typedef void* (*Type_ov031_0223fe20)(int, int);
-extern Type_ov031_0223fe20 data_ov031_02290fc4;
+extern Type_ov031_0223fe20 gHTTPAllocateFunction_ov031_02290fc4;
 extern int data_ov031_02290fc0;
 extern "C" int func_ov031_02242e90(const char*, const char*);
 
@@ -35,7 +35,7 @@ extern "C" int SetHTTPNameValue_ov031_0223fe20(void* list, void* name, const cha
     if (isFound) {
         entry->pValue_c_ = value;
     } else {
-        Struct_ov031_0223fe20* newEntry = (Struct_ov031_0223fe20*)data_ov031_02290fc4(entrySize, 4);
+        Struct_ov031_0223fe20* newEntry = (Struct_ov031_0223fe20*)gHTTPAllocateFunction_ov031_02290fc4(entrySize, 4);
         switch ((unsigned int)newEntry) {
         case 0:
             data_ov031_02290fc0 = 1;

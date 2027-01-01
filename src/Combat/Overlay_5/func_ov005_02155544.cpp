@@ -1,10 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov005_0215cbd4 data_ov005_0215dfb4
 #define data_ov014_02189480 data_ov014_0218a2c0
-#define data_ov014_02189498 data_ov014_0218a2d8
-#define data_ov015_02193fe0 data_ov015_02194b20
-#define data_ov015_02194564 data_ov015_02195184
 #define data_ov015_02194570 data_ov015_02195190
 #define data_ov015_021945a0 data_ov015_021951c0
 #define data_ov015_021945d0 data_ov015_021951f0
@@ -44,7 +40,7 @@ struct Struct_ov005_02153954 {
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14* gameObject);
 
-extern "C" unsigned char data_ov005_0215cbd4[8];
+extern "C" unsigned char gEquipMenuSlots_ov005_0215cbd4[8];
 
 // USA: FillEquipMenuEquippedItemSlots_ov005_02155544
 extern "C" ARM void FillEquipMenuEquippedItemSlots_ov005_02155544(Struct_ov005_02153954* equipMenuUI) {
@@ -54,7 +50,7 @@ extern "C" ARM void FillEquipMenuEquippedItemSlots_ov005_02155544(Struct_ov005_0
     short* equippedItems = GetEquippedItems_02052e14((PartyMember_02052e14*)member);
     for (int i = 0; i < 8; i++) {
         Struct_ov005_02153ba4* cell = &equipMenuUI->itemSlots_2d90_[i];
-        cell->itemId_0_ = equippedItems[data_ov005_0215cbd4[i]];
+        cell->itemId_0_ = equippedItems[gEquipMenuSlots_ov005_0215cbd4[i]];
         cell->unknown_2_ = 1;
     }
 }

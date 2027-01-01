@@ -44,7 +44,7 @@ extern "C" void FillBGUnderTextWindows_0205da88(void*, int, int, int);
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 
-extern unsigned short data_ov017_021d6a9e[5];
+extern unsigned short gPutMapAwayButtonIconLeftEdges_ov017_021d6a9e[5];
 
 // USA: DrawPutMapAwayButton_ov017_021a63d0
 #if defined(jpn)
@@ -102,7 +102,7 @@ extern "C" ARM void DrawPutMapAwayButton_ov017_021a63d0(unsigned char* gameResou
  #if !defined(jpn)
     {
         unsigned short* destination = (unsigned short*)iconLeftEdges;
-        unsigned short* source = data_ov017_021d6a9e;
+        unsigned short* source = gPutMapAwayButtonIconLeftEdges_ov017_021d6a9e;
         int remainingCount = 5;
         do {
             unsigned short* destinationEntry = destination++;

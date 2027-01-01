@@ -21,7 +21,7 @@ struct Struct_ov023_021ff9e0_2 {
 #endif
     struct Struct_0201099c_3* pStringList_14_;
 };
-extern struct Struct_ov023_021ff9e0_2 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_2 gItemInfoPanelContext_ov023_021ff9e0;
 
 // USA: InitItemInfoPanelLayoutGroups_ov023_021dbd10
 extern "C" ARM void InitItemInfoPanelLayoutGroups_ov023_021dbd10(void* layout, struct Struct_ov023_021dbd10_2* itemData) {
@@ -58,10 +58,10 @@ extern "C" ARM void InitItemInfoPanelLayoutGroups_ov023_021dbd10(void* layout, s
     group = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(layout, 0xe);
     if (group) group->flags_16_ &= ~1;
 
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x19, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x24)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x17, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x1a, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x25)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x18, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x15, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x26)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(layout, 0x16, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x27)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x19, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x24)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x17, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x1a, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x25)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x18, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x15, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x26)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0x16, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x27)), 0xa, 0xf);
 }

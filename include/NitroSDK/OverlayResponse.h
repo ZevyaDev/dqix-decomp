@@ -41,7 +41,6 @@ struct Struct_ov031_0221d3b0_3 {
 };
 
 #if defined(jpn)
-#define data_ov031_0224e720 data_ov031_0224f320
 #define data_ov031_0224eda0 data_ov031_0224f9a0
 #endif
 

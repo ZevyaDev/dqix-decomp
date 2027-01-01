@@ -103,7 +103,7 @@ struct Struct_ov024_021fe800 {
 
 #define IN_RANGE_021e80e4(x) (((x) >= 0 && (x) <= 3) ? 1 : 0)
 
-extern "C" struct Struct_ov024_021fe800 data_ov024_021fe800;
+extern "C" struct Struct_ov024_021fe800 gInitialAffectedCombatantIndices_ov024_021fe800;
 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 struct BattleAction_ov000_0215440c_2;
@@ -146,7 +146,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     if (arg2->unknown_18_.unknown_0_5_ == 1) {
         var11 = var12 = 0;
     }
-    var0 = data_ov024_021fe800;
+    var0 = gInitialAffectedCombatantIndices_ov024_021fe800;
 
     for (int var13 = 0; var13 < arg1->targetCount_9_; var13++) {
         struct Struct_ov024_021e80e4* var14 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, var13);

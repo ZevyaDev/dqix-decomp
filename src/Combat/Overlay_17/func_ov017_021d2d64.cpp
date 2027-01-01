@@ -106,7 +106,7 @@ extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int ar
 extern "C" void SendMemberRecovery_ov017_021d2cc0(void* body);
 extern "C" void HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(int fieldMenuTask, int memberIndices, int replyEffectResults, int replySecondEffectResults, unsigned char memberCount);
 
-extern const Struct_ov017_021d6ce8_2 data_ov017_021d6ce8;
+extern const Struct_ov017_021d6ce8_2 gHostSyncEventTaskStates_ov017_021d6ce8;
 extern char gFieldMenuStringPath_ov017_021d8298[];
 extern char gFieldMenuStringFileName_ov017_021d8288[];
 
@@ -181,7 +181,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
             for (int i = 0; i < reply.memberCount_7_; i++) {
                 if (timedMessageQueue->messageCount_150_0_ >= 3) isAllowed = 0;
                 int memberIndex = reply.memberIndices_4_[i];
-                Struct_ov017_021d2d64 messageIds = data_ov017_021d6ce8.emptyMessageIds_18_;
+                Struct_ov017_021d2d64 messageIds = gHostSyncEventTaskStates_ov017_021d6ce8.emptyMessageIds_18_;
                 GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
                 if (partyMemberBase == 0) continue;
                 wasPanelUpdateEnabled = IsPartyMemberPanelUpdateEnabled_ov017_0218b628(memberIndex);

@@ -1,5 +1,5 @@
-// USA: data_ov009_0218aa54
-const signed char data_ov009_0218aa54[27] = {
+// USA: gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54
+const signed char gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54[27] = {
     1, 2, 2,
     2, 5, 5,
     3, 5, 1,

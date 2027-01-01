@@ -30,7 +30,7 @@ extern "C" Struct_ov015_0218bcb0_2* func_ov015_02193260(char* arg0);
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const Struct_ov015_02193d80 data_ov015_02193d80;
+extern const Struct_ov015_02193d80 gViewerModelAllocatorSizes_ov015_02193d80;
 extern const Struct_ov015_02193df0 gViewerAllocatorSizeTable_ov015_02193df0;
 
 // USA: AllocateViewerModelBuffers_ov015_0218bcb0
@@ -96,7 +96,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
     }
     else
     {
-        Struct_ov015_02193d80 modelAllocatorSizes = data_ov015_02193d80;
+        Struct_ov015_02193d80 modelAllocatorSizes = gViewerModelAllocatorSizes_ov015_02193d80;
         viewerModel->pModelAllocators_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(SafeAllocator));
         if (viewerModel->pModelAllocators_8_ == NULL)
         {

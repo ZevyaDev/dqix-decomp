@@ -149,7 +149,7 @@ extern char gProfileStringPath_ov008_0218b544[];
 extern char gProfileStringFileName_ov008_0218b559[];
 extern char gProfileGreetingPath_ov008_0218b56a[];
 extern char gProfileGreetingFileName_ov008_0218b57f[];
-extern const unsigned char data_ov008_0218b3b8[4];
+extern const unsigned char gBattleRecordsDialogBGLayerSettings_ov008_0218b3b8[4];
 
 struct Struct_ov008_02188f5c_3
 {
@@ -293,8 +293,8 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
             battleRecordsDialog->bgAllocator_200_.Reset();
             unsigned char bgIndices[2];
             unsigned char priorities[2];
-            *(Struct_ov008_021895a8*)bgIndices = *(Struct_ov008_021895a8*)&data_ov008_0218b3b8[2];
-            *(Struct_ov008_021895a8*)priorities = *(Struct_ov008_021895a8*)&data_ov008_0218b3b8[0];
+            *(Struct_ov008_021895a8*)bgIndices = *(Struct_ov008_021895a8*)&gBattleRecordsDialogBGLayerSettings_ov008_0218b3b8[2];
+            *(Struct_ov008_021895a8*)priorities = *(Struct_ov008_021895a8*)&gBattleRecordsDialogBGLayerSettings_ov008_0218b3b8[0];
             Struct_ov003_021594c4* bgLayer;
             for (int i = 0; i < 2; i++)
             {

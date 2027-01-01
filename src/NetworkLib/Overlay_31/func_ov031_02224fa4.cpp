@@ -8,7 +8,7 @@ struct Struct_ov031_02224fa4 {
 
 extern Struct_ov031_02224fa4** gKeyboard_ov031_02250bfc;
 extern const unsigned char gKeyboardKeyPaletteIndices_ov031_022489ac[];
-extern unsigned char data_ov031_022489b0[];
+extern unsigned char gKeyboardButtonPaletteIndices_ov031_022489b0[];
 
 extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteIndex);
 
@@ -30,6 +30,6 @@ extern "C" ARM void SetKeyboardKeyHighlight_ov031_02224fa4(int keyIndex, int isH
         specialKeySprite->tileAttributes_4_ = (specialKeySprite->tileAttributes_4_ & ~0xf000) | (specialKeyPaletteIndex << 12);
         return;
     }
-    unsigned char buttonPaletteIndex = data_ov031_022489b0[isHighlighted];
+    unsigned char buttonPaletteIndex = gKeyboardButtonPaletteIndices_ov031_022489b0[isHighlighted];
     SetSpriteModeAndPalette_ov031_0223bb58(*(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + (keyIndex - 0x33) * 4 + 0xfc), -1, 0, buttonPaletteIndex);
 }

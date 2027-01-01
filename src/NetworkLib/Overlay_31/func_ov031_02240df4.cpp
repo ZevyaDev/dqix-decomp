@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void (*data_ov031_02290fc8)(void*);
+extern "C" void (*gHTTPFreeFunction_ov031_02290fc8)(void*);
 extern "C" void FreeHTTPRequest_ov031_02240e70(void*);
 
 struct Struct_ov031_0223edb4 {
@@ -10,6 +10,6 @@ struct Struct_ov031_0223edb4 {
 
 // USA: func_ov031_02240df4
 extern "C" ARM void func_ov031_02240df4(struct Struct_ov031_0223edb4* arg0) {
-	data_ov031_02290fc8(arg0->pResponse_30_);
+	gHTTPFreeFunction_ov031_02290fc8(arg0->pResponse_30_);
 	FreeHTTPRequest_ov031_02240e70(arg0);
 }

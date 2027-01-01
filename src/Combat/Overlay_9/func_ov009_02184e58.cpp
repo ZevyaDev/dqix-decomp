@@ -45,13 +45,13 @@ extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void* menu);
 extern "C" void func_ov023_021d9d34(char* arg0);
 extern "C" void func_ov023_021d9e60(char* arg0);
 
-static const unsigned char data_ov009_0218a95f[2] = {0, 1};
-static const unsigned char data_ov009_0218a95d[2] = {0, 1};
-static const signed char data_ov009_0218a961[2] = {2, 1};
-static const signed char data_ov009_0218a966[3] = {2, 1, 0};
-static const unsigned char data_ov009_0218a963[3] = {1, 2, 3};
-static const signed char data_ov009_0218a969[3] = {3, 1, 0};
-extern const signed char data_ov009_0218aa54[];
+static const unsigned char gCompanionCreationStepSubBGIndices_ov009_0218a95f[2] = {0, 1};
+static const unsigned char gCompanionCreationPaletteSkipConditions_ov009_0218a95d[2] = {0, 1};
+static const signed char gCompanionCreationStepSubBGPriorities_ov009_0218a961[2] = {2, 1};
+static const signed char gCompanionCreationStepMainBGSpriteCapacities_ov009_0218a966[3] = {2, 1, 0};
+static const unsigned char gCompanionCreationStepMainBGIndices_ov009_0218a963[3] = {1, 2, 3};
+static const signed char gCompanionCreationStepMainBGPriorities_ov009_0218a969[3] = {3, 1, 0};
+extern const signed char gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54[];
 extern char data_ov009_0218aca6[];
 extern char data_ov009_0218acab[];
 
@@ -299,12 +299,12 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
             ((BGLayer*)((BGLayer_02020cb8*)mainLayer))->Reset();
             ((BGLayer*)((unsigned char*)mainLayer))->ConfigureTextMode(0);
             mainLayer->isSubScreen_1c_0_ = 0;
-            mainLayer->bgIndex_1c_4_ = data_ov009_0218a963[i];
-            ((BGLayer*)(mainLayer))->SetPriority(data_ov009_0218a969[i]);
+            mainLayer->bgIndex_1c_4_ = gCompanionCreationStepMainBGIndices_ov009_0218a963[i];
+            ((BGLayer*)(mainLayer))->SetPriority(gCompanionCreationStepMainBGPriorities_ov009_0218a969[i]);
             ((BGLayer*)((BGLayer_02020cb8_5*)mainLayer))->SetOffset(0, 0);
             ((BGLayer*)((BGLayer_0204b12c*)mainLayer))->AllocateIndexBuffer((SafeAllocator*)(&menu->unknown_0_[0]));
-            if (data_ov009_0218a966[i] > 0)
-                ((BGLayer*)((BGLayer_0204af38*)mainLayer))->AllocateSprites((unsigned char)data_ov009_0218a966[i], (SafeAllocator*)(&menu->unknown_0_[0]));
+            if (gCompanionCreationStepMainBGSpriteCapacities_ov009_0218a966[i] > 0)
+                ((BGLayer*)((BGLayer_0204af38*)mainLayer))->AllocateSprites((unsigned char)gCompanionCreationStepMainBGSpriteCapacities_ov009_0218a966[i], (SafeAllocator*)(&menu->unknown_0_[0]));
         }
         char mainFileName[4];
         void* mainPac;
@@ -353,16 +353,16 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
         ((BGLayer*)((BGLayer_02020cb8*)subLayer))->Reset();
         ((BGLayer*)((unsigned char*)subLayer))->ConfigureTextMode(0);
         subLayer->isSubScreen_1c_0_ = 1;
-        subLayer->bgIndex_1c_4_ = data_ov009_0218a95f[i];
-        ((BGLayer*)(subLayer))->SetPriority(data_ov009_0218a961[i]);
+        subLayer->bgIndex_1c_4_ = gCompanionCreationStepSubBGIndices_ov009_0218a95f[i];
+        ((BGLayer*)(subLayer))->SetPriority(gCompanionCreationStepSubBGPriorities_ov009_0218a961[i]);
         ((BGLayer*)((BGLayer_02020cb8_5*)subLayer))->SetOffset(0, 0);
         ((BGLayer*)((BGLayer_0204b12c*)subLayer))->AllocateIndexBuffer((SafeAllocator*)(&menu->unknown_0_[1]));
         unsigned char screenBlockCount = 0;
-        for (int j = 0; data_ov009_0218aa54[j] >= 0; j += 3)
+        for (int j = 0; gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54[j] >= 0; j += 3)
         {
-            if (step == data_ov009_0218aa54[j])
+            if (step == gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54[j])
             {
-                screenBlockCount = data_ov009_0218aa54[j + i + 1];
+                screenBlockCount = gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54[j + i + 1];
                 if (i == 0)
                     firstLayerScreenBlockCount = screenBlockCount;
                 break;
@@ -391,7 +391,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
             continue;
         char fileTag[5] = {};
         memcpy(fileTag, subFile, 4);
-        if (memcmp(fileTag, data_ov009_0218aca6, 4) == 0 && data_ov009_0218a95d[paletteFileCount++] == menu->isCompanion_d95_)
+        if (memcmp(fileTag, data_ov009_0218aca6, 4) == 0 && gCompanionCreationPaletteSkipConditions_ov009_0218a95d[paletteFileCount++] == menu->isCompanion_d95_)
             continue;
         if (step == 8)
         {
@@ -721,12 +721,6 @@ extern "C" void OpenCompanionCreationNameWindow_ov023_021d9da4(void* menu);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 
-#if defined(jpn)
-#define data_ov009_0218a96c data_ov009_0218b978
-#define data_ov009_0218a998 data_ov009_0218b968
-#define data_ov009_0218a99c data_ov009_0218b952
-#define data_ov009_0218a9a4 data_ov009_0218b990
-#endif
 
 extern const char gCharacterCreationStringPath_ov009_0218acb0[];
 extern const char data_ov009_0218acc9[];
@@ -737,14 +731,14 @@ extern const char gCompanionCreationItemIds_ov009_0218ab48[];
 extern const char gCharacterModelArchivePath_ov009_0218acd9[];
 extern signed char gInitialAppearanceChoiceOrder_ov009_0218a9bc[10];
 extern const Struct_ov009_0218aa40 gInitialAppearanceEquipmentItemIds_ov009_0218aa40;
-extern const unsigned char data_ov009_0218a96c[];
+extern const unsigned char gCompanionCreationBGSubScreenFlags_ov009_0218a96c[];
 extern const unsigned char gCompanionCreationBGIndices_ov009_0218a994[];
-extern const signed char data_ov009_0218a998[];
-extern const signed char data_ov009_0218a99c[];
-extern const unsigned short data_ov009_0218a9a4[];
+extern const signed char gCompanionCreationBGPriorities_ov009_0218a998[];
+extern const signed char gCompanionCreationBGSpriteCapacities_ov009_0218a99c[];
+extern const unsigned short gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4[];
 extern const char data_ov009_0218acf4[];
 extern const char data_ov009_0218ad0d[];
-extern const char data_ov009_0218ad26[];
+extern const char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
 extern const char data_ov009_0218ad28[];
 
 #if defined(jpn)
@@ -1012,14 +1006,14 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
                 allocator = &menu->allocators_0_[2];
             ((BGLayer*)((BGLayer_02020cb8*)layer))->Reset();
             ((BGLayer*)((unsigned char*)layer))->ConfigureTextMode(0);
-            unsigned char isSubScreen = data_ov009_0218a96c[i];
+            unsigned char isSubScreen = gCompanionCreationBGSubScreenFlags_ov009_0218a96c[i];
             layer->isSubScreen_1c_0_ = isSubScreen;
             layer->bgIndex_1c_4_ = gCompanionCreationBGIndices_ov009_0218a994[i];
-            ((BGLayer*)(layer))->SetPriority(data_ov009_0218a998[i]);
+            ((BGLayer*)(layer))->SetPriority(gCompanionCreationBGPriorities_ov009_0218a998[i]);
             ((BGLayer*)((BGLayer_02020cb8_5*)layer))->SetOffset(0, 0);
             ((BGLayer*)((BGLayer_0204b12c*)layer))->AllocateIndexBuffer((SafeAllocator*)(allocator));
-            if (data_ov009_0218a99c[i] > 0)
-                ((BGLayer*)((BGLayer_0204af38*)layer))->AllocateSprites((unsigned char)data_ov009_0218a99c[i], (SafeAllocator*)(allocator));
+            if (gCompanionCreationBGSpriteCapacities_ov009_0218a99c[i] > 0)
+                ((BGLayer*)((BGLayer_0204af38*)layer))->AllocateSprites((unsigned char)gCompanionCreationBGSpriteCapacities_ov009_0218a99c[i], (SafeAllocator*)(allocator));
         }
 
 #if defined(jpn)
@@ -1100,7 +1094,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
             {
                 window = &menu->subTextWindows_450_[i];
                 SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->allocators_0_[2], (int)menu->pSubCharacterData_7d4_,
-                                       data_ov009_0218a9a4[i]);
+                                       gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4[i]);
                 window->pBGLayer_4_ = &menu->bgLayers_138_[5];
             }
             menu->subWindowManager_2b4_.pBGLayers_98_ = &menu->bgLayers_138_[5];
@@ -1202,7 +1196,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
                 menu->allocators_0_[8].Reset();
                 LoadKeyList_ov003_0215e6f8(menu->pKeyList_c4_, &menu->allocators_0_[8], keyboardFile, keyboardFileLength);
                 menu->pKeyboard_c0_->pKeyList_4_ = menu->pKeyList_c4_;
-                ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
+                ResetKeyboardAndSelectKey_ov003_0215f41c(menu->pKeyboard_c0_, gKeyboardInitialKeyCharacter_ov009_0218ad26);
                 unsigned char* spaceKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad28);
                 if (spaceKey != NULL)
                     spaceKey[0xf] = 1;

@@ -11,7 +11,7 @@ enum { Enum_ov017_021a316c_4544 = 0x11c0, Enum_ov017_021a316c_4412 = 0x113c, Enu
 
 extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 extern "C" void* GetZone3D_02012fe4(void);
-extern int data_ov017_021d82fc;
+extern int gVehicleEffects_ov017_021d82fc;
 
 extern "C" void ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(void* gameResources);
 
@@ -59,7 +59,7 @@ extern "C" ARM void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResourc
         ((SafeAllocator*)(gameResources + Enum_ov017_021a316c_4676))->ResetAllocatorPointer();
     }
 
-    UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
+    UnloadVehicleEffects_020da244(&gVehicleEffects_ov017_021d82fc);
     ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(gameResources);
 
     for (firstPassIndex = 0; firstPassIndex < 0x30; firstPassIndex++) {

@@ -1,9 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov015_02193d14 data_ov015_02194844
-#define data_ov015_02193d2c data_ov015_0219485c
-#define data_ov015_02193d38 data_ov015_02194868
-#define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
 #else
@@ -42,9 +38,9 @@ extern "C" void func_ov015_02190348(void* arg0);
 extern "C" void RedrawViewerMenu_ov015_02190428(void* scene);
 extern "C" void DrawViewerInfoText_ov015_0219050c(void* scene);
 
-extern const Struct_ov015_02193d38 data_ov015_02193d38;
-extern const Vector3fix data_ov015_02193d14;
-extern const Vector3fix data_ov015_02193d2c;
+extern const Struct_ov015_02193d38 gViewerEdgeColors_ov015_02193d38;
+extern const Vector3fix gViewer2DCameraTarget_ov015_02193d14;
+extern const Vector3fix gViewer2DCameraUpVector_ov015_02193d2c;
 
 // USA: DrawCharaViewer_ov015_021901c8
 extern "C" ARM void DrawCharaViewer_ov015_021901c8(void* scene)
@@ -59,7 +55,7 @@ extern "C" ARM void DrawCharaViewer_ov015_021901c8(void* scene)
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x10;
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x20;
     {
-        Struct_ov015_02193d38 edgeColorTable = data_ov015_02193d38;
+        Struct_ov015_02193d38 edgeColorTable = gViewerEdgeColors_ov015_02193d38;
         func_020c555c((int)edgeColorTable.edgeColors_0_);
     }
     void* camera = func_020100bc(gameState);
@@ -72,9 +68,9 @@ extern "C" ARM void DrawCharaViewer_ov015_021901c8(void* scene)
     ResetMatrixStacks_020c5414();
     GXFIFO_MATRIX_MODE = 0;
     {
-        Vector3fix targetPosition = data_ov015_02193d14;
+        Vector3fix targetPosition = gViewer2DCameraTarget_ov015_02193d14;
         Vector3fix eyePosition = {0};
-        Vector3fix upDirection = data_ov015_02193d2c;
+        Vector3fix upDirection = gViewer2DCameraUpVector_ov015_02193d2c;
         WriteAndLoadViewMatrix_020c57d4((int)&eyePosition, (int)&upDirection, (int)&targetPosition, 1, NULL);
     }
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);

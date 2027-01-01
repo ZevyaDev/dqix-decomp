@@ -177,9 +177,9 @@ int NextRandomMax(Random*, int);
 extern "C" int IsMetalDamageBonusWeaponEquipped_02085128(unsigned char* memberData);
 extern "C" void ResetActionChain_ov000_0215cd80(void*);
 
-extern signed char data_ov024_021fe798[];
+extern signed char gWeaponAttributeCodePairs_ov024_021fe798[];
 struct Struct_ov024_021fe778 { float multipliers_0_[4]; };
-extern struct Struct_ov024_021fe778 data_ov024_021fe778;
+extern struct Struct_ov024_021fe778 gChainDamageMultipliers_ov024_021fe778;
 
 static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -287,7 +287,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     damage = damage * GetAttributeSusceptibility_ov000_02156b38(actionRunner->pBattle_10_, targetIndex, actionData->attribute_a_6_);
 
     int weaponAttribute = 0;
-    signed char* entry = data_ov024_021fe798;
+    signed char* entry = gWeaponAttributeCodePairs_ov024_021fe798;
     struct Struct_ov024_021e6a90_11* partyAttacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
     if (partyAttacker) {
         for (; *entry != -1; entry += 2) {
@@ -526,7 +526,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     }
 
     if (actionData->isChainable_2f_3_ && damage >= 1.0f) {
-        struct Struct_ov024_021fe778 chainMultipliers = data_ov024_021fe778;
+        struct Struct_ov024_021fe778 chainMultipliers = gChainDamageMultipliers_ov024_021fe778;
         signed char chainLevel = actionRunner->pBattle_10_->chainCount_8e83_;
         if (chainLevel > 3) {
             chainLevel = 3;

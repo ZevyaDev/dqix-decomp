@@ -58,7 +58,7 @@ extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
-extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
+extern struct Struct_ov025_021ef9a8 gBACTCommandState_ov025_021ef9a8;
 extern char gCharacterAnimationArchivePath_ov025_021ef7be[];
 extern char gWhipAnimationFileName_ov025_021ef811[];
 extern char gBowAnimationFileName_ov025_021ef81e[];
@@ -71,12 +71,12 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
     if (data_ov025_021ef988.commandStep_20_ == 0) {
         GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->unknown_10_->combatantIndex_20_);
         if (var2 == NULL) {
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
         Struct_ov025_021e66cc_3* var3 = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var2);
         if (var3 == NULL) {
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
         if (var3->unknown_8_4_ == 4) {
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         } else if (var3->unknown_8_4_ == 0xb) {
             data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
         } else {
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
         data_ov025_021ef988.commandStep_20_++;
@@ -98,7 +98,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         }
         if (var1->GetDetailedTaskStatus(var4) != 2) {
             var1->RemoveTask(var4);
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
 
@@ -109,7 +109,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         GameObject* var7 = var0->GetGameObjectByIndex(200);
         if (var7 == NULL) {
             var1->RemoveTask(var4);
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
 
@@ -117,7 +117,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         Struct_ov025_021e267c_3* var9 = (Struct_ov025_021e267c_3*)var8->Allocate(sizeof(Struct_ov025_021e267c_3));
         if (var9 == NULL) {
             var1->RemoveTask(var4);
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
         var9->unknown_0_ = 0;
@@ -133,7 +133,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         var10.allocator = var8;
         var7->obj3D_.LoadFromCCHROrCMOTArchive(&var10, NULL);
         var1->RemoveTask(var4);
-        ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+        ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
         return 1;
     }
 

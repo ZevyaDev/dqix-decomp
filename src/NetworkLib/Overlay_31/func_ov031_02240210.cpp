@@ -9,7 +9,7 @@ struct Struct_ov031_02240210 {
 };
 
 extern struct Struct_ov031_02240210* volatile data_ov031_02290fdc;
-extern "C" void (* volatile data_ov031_02290fc8)(void*);
+extern "C" void (* volatile gHTTPFreeFunction_ov031_02290fc8)(void*);
 extern "C" void* func_ov031_022401b8(void* arg0);
 
 struct Struct_ov031_02240210_2 {
@@ -45,7 +45,7 @@ extern "C" ARM int CancelQueuedHTTPRequest_ov031_02240210(void* requestId) {
 		void* response = request->pResponse_30_;
 		void* callbackUserdata = request->pCallbackUserdata_2c_;
 		FreeHTTPRequest_ov031_02240e70(request);
-		data_ov031_02290fc8(queueEntry);
+		gHTTPFreeFunction_ov031_02290fc8(queueEntry);
 		callback(8, response, callbackUserdata);
 	}
 	isFound = 1;

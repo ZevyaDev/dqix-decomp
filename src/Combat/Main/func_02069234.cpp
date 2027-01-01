@@ -65,8 +65,8 @@ struct Struct_020e7f04 {
     Struct_02069234_3 unknown_0_[16];
 };
 
-extern Struct_020e7e8c data_020e7e8c[];
-extern Struct_020e7f04 data_020e7f04;
+extern Struct_020e7e8c gMessageTagHandlers_020e7e8c[];
+extern Struct_020e7f04 gMessageNounTags_020e7f04;
 extern char gWeaponBracketTag_020f0904[4];
 extern char gActorBracketTag_020f0909[6];
 extern char gUnterminatedTagErrorText_020f0910[];
@@ -91,7 +91,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             }
             int var3 = 0;
             char* var4 = arg1 + 1;
-            struct Struct_020e7e8c* var5 = data_020e7e8c;
+            struct Struct_020e7e8c* var5 = gMessageTagHandlers_020e7e8c;
             for (; var5->unknown_0_ != 0; var5++) {
                 if (!StringStartsWith_020d857c((signed char*)var4, (signed char*)var5->unknown_0_)) {
                     continue;
@@ -121,7 +121,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             void* var13;
             var10 = 0;
             var13 = 0;
-            struct Struct_020e7f04 var14 = data_020e7f04;
+            struct Struct_020e7f04 var14 = gMessageNounTags_020e7f04;
             var3 = 0;
             struct Struct_02069234_3* var15 = var14.unknown_0_;
             for (;;) {

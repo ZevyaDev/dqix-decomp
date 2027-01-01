@@ -6,7 +6,6 @@
 #include "Input/Input.h"
 
 #if defined(jpn)
-#define data_ov015_02194564 data_ov015_02195184
 #endif
 
 struct Struct_ov015_0218e670
@@ -31,7 +30,7 @@ struct Struct_ov015_02194564_2
     Matrix4x3* unknown_8_;
 };
 
-extern Struct_ov015_02194564_2 data_ov015_02194564;
+extern Struct_ov015_02194564_2 gViewerCameraBoneMatrices_ov015_02194564;
 extern "C" Struct_ov015_0218e670_2* GetKeyControlledCamera_020100cc(char*);
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_ov015_0218e670_2*);
@@ -59,25 +58,25 @@ extern "C" ARM void UpdateViewerCameraModel_ov015_0218e670(Struct_ov015_0218e670
     if (!isAdvancing)
         return;
 #if defined(jpn)
-    data_ov015_02194564.unknown_0_ = &eyeMatrix;
-    data_ov015_02194564.unknown_8_ = &targetMatrix;
-    data_ov015_02194564.pPositionBoneMatrix_4_ = &positionBoneMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_0_ = &eyeMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_8_ = &targetMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.pPositionBoneMatrix_4_ = &positionBoneMatrix;
 #else
-    data_ov015_02194564.unknown_8_ = &eyeMatrix;
-    data_ov015_02194564.unknown_0_ = &targetMatrix;
-    data_ov015_02194564.pPositionBoneMatrix_4_ = &positionBoneMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_8_ = &eyeMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_0_ = &targetMatrix;
+    gViewerCameraBoneMatrices_ov015_02194564.pPositionBoneMatrix_4_ = &positionBoneMatrix;
 #endif
     ResetMatrixStacks_020c5414();
     Nitro3DRenderConfig::SubmitToFifo();
     model->pModelObjects_24_->MaybeUpdateBonePositions();
 #if defined(jpn)
-    data_ov015_02194564.unknown_0_ = NULL;
-    data_ov015_02194564.unknown_8_ = NULL;
-    data_ov015_02194564.pPositionBoneMatrix_4_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_0_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_8_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.pPositionBoneMatrix_4_ = NULL;
 #else
-    data_ov015_02194564.unknown_8_ = NULL;
-    data_ov015_02194564.unknown_0_ = NULL;
-    data_ov015_02194564.pPositionBoneMatrix_4_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_8_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.unknown_0_ = NULL;
+    gViewerCameraBoneMatrices_ov015_02194564.pPositionBoneMatrix_4_ = NULL;
 #endif
     Vector3i eyePosition;
     Vector3i targetPosition;

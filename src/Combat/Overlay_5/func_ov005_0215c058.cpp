@@ -2,9 +2,6 @@
 #include "Input/Input.h"
 #include "Resource/GameResources.h"
 
-#if defined(jpn)
-#define data_ov005_0215cd10 data_ov005_0215e0f0
-#endif
 
 struct GameState;
 struct SoundEffectManager_02108760;
@@ -99,7 +96,7 @@ extern "C" signed char* GetEquipmentBagCounts_0207c60c(void*, unsigned int);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_0215c058_4* equipMenuUI, int mode);
 
 extern char gSoundEffectManager_02108760[];
-extern unsigned char data_ov005_0215cd10[];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd10[];
 
 // USA: UpdateEquipMenuItemMoveMode_ov005_0215c058
 extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215c058_4* equipMenuUI)
@@ -212,8 +209,8 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
         {
             short targetSlot = equipMenuUI->selectionIndex_3dbb_ - 8 + equipMenuUI->page_3dbd_ * 16;
             unsigned char* party = GetParty_02010828(gameState);
-            short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, data_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
-            signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
+            short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
+            signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
             short movedItemId = itemIds[equipMenuUI->movedSlot_3de0_];
             signed char movedItemCount = counts[equipMenuUI->movedSlot_3de0_];
             itemIds[equipMenuUI->movedSlot_3de0_] = itemIds[targetSlot];
@@ -252,6 +249,3 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
     }
 }
 
-#if defined(jpn)
-#undef data_ov005_0215cd10
-#endif

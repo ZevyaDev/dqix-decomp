@@ -106,7 +106,7 @@ extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187adc* 
 #endif
 
 extern "C" char gSoundEffectManager_02108760[];
-extern "C" const Struct_ov012_0218af9e data_ov012_0218af9e;
+extern "C" const Struct_ov012_0218af9e gMonthDayCounts_ov012_0218af9e;
 
 static inline Struct_ov012_02187adc_2* inline_ov012_02187adc(GameState* arg0)
 {
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             arg0->unknown_13a9_ = 0;
         }
         UpdateBirthDateArrowFlags_ov023_021e61f4(arg0);
-        Struct_ov012_0218af9e var3 = data_ov012_0218af9e;
+        Struct_ov012_0218af9e var3 = gMonthDayCounts_ov012_0218af9e;
         if (arg0->birthYear_13fc_ % 4 == 0)
             var3.unknown_0_[1] = 29;
         if (g_keyManager.TestKeysPressed(0x80) || arg0->unknown_13a9_ <= -3)

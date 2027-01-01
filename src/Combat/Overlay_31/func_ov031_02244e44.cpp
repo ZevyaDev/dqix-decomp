@@ -75,7 +75,7 @@ struct Struct_ov031_02249594 { int unknown_0_; int unknown_4_; };
 struct Struct_ov031_02244e44_4 { unsigned char unknown_0_[0x14]; };
 extern Struct_ov031_02249594 gConnectRetryDelays_ov031_02249594[4];
 extern int gIsHostLookupMutexUninitialized_ov031_0224c8a4;
-extern Mutex data_ov031_02291e50;
+extern Mutex gHostLookupMutex_ov031_02291e50;
 extern Struct_ov031_02291e04_4 data_ov031_02291e04;
 extern "C" Struct_ov031_022075a4* CreateSocket_ov031_022071d8(int, int, int);
 extern "C" int GetOrSetSocketBlockingMode_ov031_022075a4(Struct_ov031_022075a4*, int, int);
@@ -130,12 +130,12 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
     }
     case 1: {
         if (gIsHostLookupMutexUninitialized_ov031_0224c8a4) {
-            ZeroInitializeMutex(&data_ov031_02291e50);
+            ZeroInitializeMutex(&gHostLookupMutex_ov031_02291e50);
             gIsHostLookupMutexUninitialized_ov031_0224c8a4 = 0;
         }
-        LockMutex(&data_ov031_02291e50);
+        LockMutex(&gHostLookupMutex_ov031_02291e50);
         Struct_ov031_02244e44* var5 = LookUpHostRecord_ov031_02207440(data_ov031_02291e04.pHostName_34_);
-        UnlockMutex(&data_ov031_02291e50);
+        UnlockMutex(&gHostLookupMutex_ov031_02291e50);
         if (!var5) { arg0->sessionStep_35_ = 5; break; }
         Struct_ov031_02207230 var6;
         memset(&var6, 0, 8);

@@ -86,7 +86,7 @@ extern "C" void func_ov004_0216bb1c(void* arg0);
 
 extern char gMusicManager_02109bf4[];
 extern struct SoundEffectManager_02108760_2 gSoundEffectManager_02108760;
-extern Struct_ov004_021718b0 data_ov004_02171034;
+extern Struct_ov004_021718b0 gTitleMenuContext_ov004_02171034;
 
 // JPN: func_ov004_0216cb34
 extern "C" ARM int func_ov004_0216cb34(void* arg0) {
@@ -100,24 +100,24 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
 
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, 3);
     SetSoundEffectVolumeLevel_0205e9f4(&gSoundEffectManager_02108760, 3);
-    data_ov004_02171034.unknown_7_ = 3;
-    data_ov004_02171034.unknown_6_ = 3;
-    data_ov004_02171034.unknown_8_ = 0;
-    if (data_ov004_02171034.unknown_5_ != 4) {
+    gTitleMenuContext_ov004_02171034.unknown_7_ = 3;
+    gTitleMenuContext_ov004_02171034.unknown_6_ = 3;
+    gTitleMenuContext_ov004_02171034.unknown_8_ = 0;
+    if (gTitleMenuContext_ov004_02171034.unknown_5_ != 4) {
         PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, 2);
     }
     var0 = GameState::GetInstance();
     GetParty_02010828(var0);
     var2 = 0;
     var3 = 0;
-    data_ov004_02171034.unknown_0_ = 0;
+    gTitleMenuContext_ov004_02171034.unknown_0_ = 0;
     FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xb)->unknown_c_ |= 8;
 
-    if (data_ov004_02171034.unknown_5_ == 0) {
+    if (gTitleMenuContext_ov004_02171034.unknown_5_ == 0) {
         FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 1)->unknown_c_ |= 8;
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0xc9);
         return 0;
-    } else if (data_ov004_02171034.unknown_5_ == 1) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 1) {
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
         if (var5) var5->unknown_c_ &= ~8;
         var1 = (Struct_ov004_0216cb34_2*)var0;
@@ -148,7 +148,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             var22 = 3;
         }
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_8_ = var4;
+        gTitleMenuContext_ov004_02171034.unknown_8_ = var4;
         func_ov004_0216b418(arg0, var2, var3);
         for (int var6 = 0; var6 < var22; var6++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var6 + 0x32, var6);
@@ -221,7 +221,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             }
             var1->unknown_7c9f_ = 0;
         }
-    } else if (data_ov004_02171034.unknown_5_ == 2) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 2) {
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
         if (var5) var5->unknown_c_ &= ~8;
         Vector3i var23;
@@ -232,7 +232,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
         var3 = 0;
         var4 = 0x12d;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_8_ = var4;
+        gTitleMenuContext_ov004_02171034.unknown_8_ = var4;
         func_ov004_0216b418(arg0, var2, var3);
         for (int var10 = 0; var10 < 2; var10++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var10 + 0x32, var10);
@@ -247,11 +247,11 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             var5->inline_ov004_0216cb34_18(0xa);
             var5->inline_ov004_0216cb34_32(0xa);
         }
-    } else if (data_ov004_02171034.unknown_5_ == 3) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 3) {
         var2 = 3;
         var4 = 0x12c;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_8_ = var4;
+        gTitleMenuContext_ov004_02171034.unknown_8_ = var4;
         func_ov004_0216b418(arg0, var2, var3);
         SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, 0x32, var3);
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
@@ -259,18 +259,18 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             var5->inline_ov004_0216cb34_18(8);
             var5->inline_ov004_0216cb34_32(8);
         }
-    } else if (data_ov004_02171034.unknown_5_ == 4) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 4) {
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x190);
         return 0;
-    } else if (data_ov004_02171034.unknown_5_ == 5) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 5) {
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
         if (var5) var5->unknown_c_ &= ~8;
         var2 = 1;
         var3 = 0;
         var4 = 0x12e;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_8_ = var4;
+        gTitleMenuContext_ov004_02171034.unknown_8_ = var4;
         func_ov004_0216b418(arg0, var2, var3);
         for (int var11 = 0; var11 < 3; var11++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var11 + 0x32, var11);
@@ -286,7 +286,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             var5->inline_ov004_0216cb34_18(0xa);
             var5->inline_ov004_0216cb34_32(0xa);
         }
-    } else if (data_ov004_02171034.unknown_5_ == 6) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 6) {
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
         void* var12 = GetMenuObjectList_ov011_021849c8(arg0);
         Struct_ov004_0216cb34_3* var13 = FindMenuObjectById_ov023_021f6880(var12, 1);
@@ -304,7 +304,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
         var16->unknown_17df_ = 0;
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
         return 0;
-    } else if (data_ov004_02171034.unknown_5_ == 7) {
+    } else if (gTitleMenuContext_ov004_02171034.unknown_5_ == 7) {
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x258);
         return 0;
@@ -345,9 +345,9 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
         var17 += 0xb40;
         break;
     }
-    data_ov004_02171034.unknown_10_ = var17;
+    gTitleMenuContext_ov004_02171034.unknown_10_ = var17;
     RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
-    if (var2 == 1 && data_ov004_02171034.unknown_5_ != 5) {
+    if (var2 == 1 && gTitleMenuContext_ov004_02171034.unknown_5_ != 5) {
         func_ov004_0216bb1c(arg0);
     }
     return 0;

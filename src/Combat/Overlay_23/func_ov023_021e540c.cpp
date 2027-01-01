@@ -3,9 +3,6 @@
 #include "Graphics/Model3D.h"
 #include "World/Object3D.h"
 
-#if defined(jpn)
-#define data_ov023_021fd68a data_ov023_021fc952
-#endif
 
 struct Struct_ov023_021e540c_2 {
     short itemIds_0_[10];
@@ -57,7 +54,7 @@ extern "C" unsigned short (*GetCharacterPalettes_02099cac())[2];
 extern "C" void GetAppearancePartItemIds_ov023_021e5fdc(void* memberIndex, short* partItemIds, short* appearance);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int GetItemSkinColorPairCount_020de2a4(Struct_020730e0_2* itemData, int isPCModel, int gender);
-extern short data_ov023_021fd68a[];
+extern short gCharacterModelSkinColorPartIndices_ov023_021fd68a[];
 
 // USA: StageCharacterModelPalettes_ov023_021e540c
 extern "C" ARM void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e540c_5* characterModel) {
@@ -74,7 +71,7 @@ extern "C" ARM void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e
     GetAppearancePartItemIds_ov023_021e5fdc((void*)characterModel->memberIndex_c15_, partItemIds, appearance->itemIds_0_);
     int i = 0;
     int partIndex;
-    for (; (partIndex = data_ov023_021fd68a[i]) >= 0; i++) {
+    for (; (partIndex = gCharacterModelSkinColorPartIndices_ov023_021fd68a[i]) >= 0; i++) {
         ItemTable_0201099c_10* itemTable = characterModel->pItemTable_c0c_;
         int itemId = partItemIds[partIndex];
         int gender = appearance->gender_14_0_;

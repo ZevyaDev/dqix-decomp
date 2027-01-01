@@ -56,13 +56,13 @@ struct Struct_ov031_0224e1c0_2 {
 	int unknown_c_;
 	Struct_ov031_02204e38_2 stackSettings_10_;
 };
-extern Struct_ov031_0224e1c0_2 data_ov031_0224e1c0;
+extern Struct_ov031_0224e1c0_2 gIPStackYieldMilliseconds_ov031_0224e1c0;
 
 enum Enum_ov031_02204e38 { Enum_ov031_02204e38_1 = 1 };
 
 // USA: StartIPStackFromConfig_ov031_02204e38
 extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
-	Struct_ov031_02204e38_2* stackSettings = &data_ov031_0224e1c0.stackSettings_10_;
+	Struct_ov031_02204e38_2* stackSettings = &gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_;
 	Struct_ov031_02204e38* stackConfig = gIPStackConfig_ov031_022496a4;
 	void* frameBuffer;
 	int packetSizeLimit;
@@ -70,12 +70,12 @@ extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
 	Enum_ov031_02204e38 var5;
 
 	VectorizedMemset(stackSettings, 0, sizeof(Struct_ov031_02204e38_2));
-	data_ov031_0224e1c0.stackSettings_10_.pIPStackAllocateFunction_4_ = stackConfig->pIPStackAllocateFunction_18_;
-	data_ov031_0224e1c0.stackSettings_10_.pIPStackFreeFunction_8_ = stackConfig->pIPStackFreeFunction_1c_;
-	data_ov031_0224e1c0.stackSettings_10_.pIsAccessPointConnectedFunction_10_ = func_ov031_02205018;
-	data_ov031_0224e1c0.stackSettings_10_.randomSeedLow_14_ = 0;
-	data_ov031_0224e1c0.stackSettings_10_.randomSeedHigh_18_ = 0;
-	data_ov031_0224e1c0.stackSettings_10_.yieldMilliseconds_2c_ = data_ov031_0224e1c0.yieldMilliseconds_0_;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.pIPStackAllocateFunction_4_ = stackConfig->pIPStackAllocateFunction_18_;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.pIPStackFreeFunction_8_ = stackConfig->pIPStackFreeFunction_1c_;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.pIsAccessPointConnectedFunction_10_ = func_ov031_02205018;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.randomSeedLow_14_ = 0;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.randomSeedHigh_18_ = 0;
+	gIPStackYieldMilliseconds_ov031_0224e1c0.stackSettings_10_.yieldMilliseconds_2c_ = gIPStackYieldMilliseconds_ov031_0224e1c0.yieldMilliseconds_0_;
 
 	if (stackConfig->frameBufferSize_24_ != 0) {
 		stackSettings->frameBufferSize_20_ = stackConfig->frameBufferSize_24_;
@@ -99,10 +99,10 @@ extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
 	if (stackConfig->isAddressAutomatic_0_ != 0) {
 		stackSettings->isAddressFixed_0_ = 0;
 		stackSettings->pNoDHCPFunction_c_ = func_ov031_02205000;
-		data_ov031_0224e1c0.addressFlags_8_ = var5;
-		stackSettings->requestedIPAddress_28_ = data_ov031_0224e1c0.previousIPAddress_4_;
+		gIPStackYieldMilliseconds_ov031_0224e1c0.addressFlags_8_ = var5;
+		stackSettings->requestedIPAddress_28_ = gIPStackYieldMilliseconds_ov031_0224e1c0.previousIPAddress_4_;
 	} else {
-		data_ov031_0224e1c0.addressFlags_8_ = 0;
+		gIPStackYieldMilliseconds_ov031_0224e1c0.addressFlags_8_ = 0;
 		stackSettings->isAddressFixed_0_ = var5;
 		stackSettings->pNoDHCPFunction_c_ = func_ov031_02204f94;
 	}

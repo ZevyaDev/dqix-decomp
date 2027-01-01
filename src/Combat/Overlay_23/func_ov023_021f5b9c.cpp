@@ -20,7 +20,7 @@ struct Struct_ov023_021f5b9c {
 };
 
 struct Struct_ov023_021fff08_10 { char unknown_0_[4]; int pItemTable_4_; };
-extern struct Struct_ov023_021fff08_10 data_ov023_021fff08;
+extern struct Struct_ov023_021fff08_10 gDownloadScriptContext_ov023_021fff08;
 
 // USA: UnpackDQVCDownload_ov023_021f5b9c
 extern "C" ARM void UnpackDQVCDownload_ov023_021f5b9c(unsigned char* downloadBytes, struct Struct_ov023_021f5b9c* fileEntries, int fileEntryCount, SafeAllocator* allocator) {
@@ -48,5 +48,5 @@ extern "C" ARM void UnpackDQVCDownload_ov023_021f5b9c(unsigned char* downloadByt
             fileEntry->fileSize_ac_ -= 4;
         }
     }
-    data_ov023_021fff08.pItemTable_4_ = 0;
+    gDownloadScriptContext_ov023_021fff08.pItemTable_4_ = 0;
 }

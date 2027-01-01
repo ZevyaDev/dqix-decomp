@@ -183,5 +183,5 @@ gSubBGVRAMBankSets_ov011_02188904 kind:data(any) addr:0x02189650
 gSetBGControlProcs_ov011_02188914 kind:data(any) addr:0x02189660
 gSetBGPriorityProcs_ov011_02188934 kind:data(any) addr:0x02189680
 gMainBGVRAMBankSets_ov011_02188954 kind:data(any) addr:0x021896a0
-data_ov011_02189700 kind:data(any) addr:0x02189700
+gMenuScriptNatives_ov011_021889a0 kind:data(any) addr:0x02189700
 gDataPathFormat_ov011_02188b6c kind:data(any) addr:0x021898bc

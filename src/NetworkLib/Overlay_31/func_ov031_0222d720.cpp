@@ -14,7 +14,7 @@ struct Struct_ov031_0222d720_2 {
     unsigned char unknown_15_;
 };
 
-extern Struct_ov031_02248ef8 data_ov031_02248ef8;
+extern Struct_ov031_02248ef8 gAddressEntryLoadProcs_ov031_02248ef8;
 extern Struct_ov031_02248ee0 gAddressEntryPageParameters_ov031_02248ee0;
 extern Struct_ov031_0222d720_2* gAddressEntryPage_ov031_02290c98;
 extern unsigned char data_ov031_0224ba7c[];
@@ -34,7 +34,7 @@ extern "C" void func_ov031_0222d950(void);
 
 // USA: func_ov031_0222d720
 extern "C" ARM void func_ov031_0222d720(void) {
-    Struct_ov031_02248ef8 var0 = data_ov031_02248ef8;
+    Struct_ov031_02248ef8 var0 = gAddressEntryLoadProcs_ov031_02248ef8;
     unsigned char var1[5];
     var1[0] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[0];
     var1[1] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[1];

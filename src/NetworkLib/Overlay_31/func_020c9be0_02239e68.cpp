@@ -21,7 +21,7 @@ struct Struct_ov031_02290d18 {
 	Struct_ov031_02239e68* pWirelessSession_4_;
 };
 
-extern Struct_ov031_02290d18 data_ov031_02290d18;
+extern Struct_ov031_02290d18 gWirelessSessionContext_ov031_02290d18;
 extern "C" ARM void func_020c9be0(void);
 extern "C" ARM void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" ARM unsigned short func_ov031_02239ee0(unsigned short arg0);
@@ -29,18 +29,18 @@ extern void* gDecidedChannelLogFormat_ov031_0224c464;
 
 // USA: PickWirelessHostChannel_ov031_02239e68
 extern "C" ARM unsigned short PickWirelessHostChannel_ov031_02239e68(void) {
-	if (data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_ != 7) {
+	if (gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->wirelessState_40_ != 7) {
 		func_020c9be0();
 	}
 
 	SetWirelessState_ov031_02239368(1);
 
-	unsigned short channel = func_ov031_02239ee0(data_ov031_02290d18.pWirelessSession_4_->lowestBratioChannelMask_60_);
-	data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_ = channel;
+	unsigned short channel = func_ov031_02239ee0(gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->lowestBratioChannelMask_60_);
+	gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_ = channel;
 
-	if (data_ov031_02290d18.pLogFunction_0_) {
-		data_ov031_02290d18.pLogFunction_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_);
+	if (gWirelessSessionContext_ov031_02290d18.pLogFunction_0_) {
+		gWirelessSessionContext_ov031_02290d18.pLogFunction_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_);
 	}
 
-	return data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_;
+	return gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_;
 }

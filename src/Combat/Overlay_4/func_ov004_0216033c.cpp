@@ -45,9 +45,9 @@ struct Struct_ov004_0215f6f4;
 extern "C" void SetMenuWindowPalette_ov023_021f8944(struct Struct_ov004_0215f6f4* window, int menu, int palette, int isRedrawNeeded);
 
 extern unsigned char data_ov004_021707e8;
-extern int data_ov004_02170854[];
+extern int gListedVocations_ov004_02170854[];
 #define D0 (&data_ov004_021707e8)
-#define D1 (data_ov004_02170854)
+#define D1 (gListedVocations_ov004_02170854)
 
 class Struct_ov004_0216033c {
 public:

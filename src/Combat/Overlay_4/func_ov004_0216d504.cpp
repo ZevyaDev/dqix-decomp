@@ -30,15 +30,15 @@ struct Struct_ov004_02171034_4 {
     unsigned char* pSaveProgress_10_;
 };
 #endif
-extern Struct_ov004_02171034_4 data_ov004_02171034;
+extern Struct_ov004_02171034_4 gTitleMenuContext_ov004_02171034;
 extern char gMusicManager_02109bf4;
 extern unsigned char gSoundEffectManager_02108760;
 
 // USA: func_ov004_0216d504
 extern "C" ARM int func_ov004_0216d504(void* arg0) {
-    LoadSaveData_020aaf84(data_ov004_02171034.pSaveProgress_10_, 0, 0, 0);
-    data_ov004_02171034.musicVolumeLevel_4_ = GetMusicVolumeLevel_0209ca98(&gMusicManager_02109bf4);
-    data_ov004_02171034.soundEffectVolumeLevel_1_ = GetSoundEffectVolumeLevel_0205ea18(&gSoundEffectManager_02108760);
+    LoadSaveData_020aaf84(gTitleMenuContext_ov004_02171034.pSaveProgress_10_, 0, 0, 0);
+    gTitleMenuContext_ov004_02171034.musicVolumeLevel_4_ = GetMusicVolumeLevel_0209ca98(&gMusicManager_02109bf4);
+    gTitleMenuContext_ov004_02171034.soundEffectVolumeLevel_1_ = GetSoundEffectVolumeLevel_0205ea18(&gSoundEffectManager_02108760);
     SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, 3);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, 3);
 

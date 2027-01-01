@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define data_ov026_021de802 data_ov026_021ded1e
-#endif
 #include <globaldefs.h>
 #include "Graphics/SPRSprite.h"
 
@@ -112,7 +109,7 @@ void __clear(void* arg0, int arg1);
 }
 
 extern Struct_ov026_021de6cc gInitialPartyCombatantIndices_ov026_021de7fa;
-extern Struct_ov026_021de802 data_ov026_021de802;
+extern Struct_ov026_021de802 gInitialEnemyCombatantIndices_ov026_021de802;
 extern Struct_ov026_021de802 gInitialGroupEnemyCombatantIndices_ov026_021de812;
 extern Struct_ov026_021de802 gInitialCursorTargetCombatantIndices_ov026_021de822;
 extern Struct_ov026_021def00 gEnemyTargetCursorBob_ov026_021def00;
@@ -175,7 +172,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
 
     partyIndices = gInitialPartyCombatantIndices_ov026_021de7fa;
     partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.combatantIndices_0_, 4, 0);
-    enemyIndices = data_ov026_021de802;
+    enemyIndices = gInitialEnemyCombatantIndices_ov026_021de802;
     enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices.combatantIndices_0_, 8, 1);
     __clear(targetCounts, sizeof(targetCounts));
     __clear(otherCursorCounts, sizeof(otherCursorCounts));

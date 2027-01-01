@@ -18,7 +18,7 @@ struct Struct_ov023_021ff9e0_14 {
     unsigned char unknown_0_[0x14];
     struct Struct_0201099c_3* pStringList_14_;
 };
-extern struct Struct_ov023_021ff9e0_14 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_14 gItemInfoPanelContext_ov023_021ff9e0;
 
 struct Struct_ov023_021e0690 {
     unsigned int category_0_0_ : 4;
@@ -50,7 +50,7 @@ extern "C" ARM int LoadItemInfoPanelDescription_ov023_021e0690(void* panel) {
 #if defined(jpn)
             strcpy(panelBytes + Enum_ov023_021e0690_1584, data_ov023_021fcf09);
 #else
-            char* notMadeYetText = (char*)((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x29));
+            char* notMadeYetText = (char*)((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x29));
             strcpy(panelBytes + Enum_ov023_021e0690_1584, notMadeYetText);
 #endif
 
