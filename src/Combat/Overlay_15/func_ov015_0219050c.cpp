@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-#define func_02069fec func_02069ecc
 #define PrepareLineMode 8
 #else
 #define PrepareLineMode 0
@@ -53,7 +52,7 @@ struct Struct_ov015_0219050c_2
 };
 
 extern "C" Struct_0204500c_5* GetMessageWindow_020421a0();
-extern "C" void func_02069fec(Struct_0204500c_5* arg0, const char* arg1, char* arg2);
+extern "C" void ConvertMessageControlTags_02069fec(Struct_0204500c_5* window, const char* text, char* outText);
 #if defined(jpn)
 extern "C" int ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* arg0, const char* arg1, unsigned short* arg2, int arg3);
 #else
@@ -84,7 +83,7 @@ extern const char gNormalizedAnimationTimeFormat_ov015_02194295[];
         memset(glyphCodes, 0, sizeof(glyphCodes));                                    \
         Struct_0204500c_5* system = GetMessageWindow_020421a0();     \
         char converted[0x40] = {};                                        \
-        func_02069fec(system, text, converted);                           \
+        ConvertMessageControlTags_02069fec(system, text, converted);                           \
         ConvertTextToMessageGlyphs_02045d14(system, converted, glyphCodes, PrepareLineMode);          \
     }
 

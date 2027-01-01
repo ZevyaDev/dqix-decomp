@@ -100,7 +100,7 @@ extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int);
 #else
 extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int, int, int);
 #endif
-extern "C" int func_020420e8(const char*, int);
+extern "C" int GetTextWidth_020420e8(const char*, int);
 extern "C" unsigned char GetPartyMemberRevocationCount_ov023_021e4250(char*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" void DrawEquipMenuTwoDigitNumber_ov005_02155258(void*, int, int, int, int);
@@ -150,7 +150,7 @@ extern "C" ARM void DrawEquipMenuMemberStatus_ov023_021e3fc0(Struct_ov003_021658
 #else
     func_02045f3c(messageWindow, &equipMenu->nameGlyphs_500_[equipMenu->memberIndex_4fc_], equipMenu->nameX_580_[equipMenu->memberIndex_4fc_], 0xa1, textColorOrLevel, 10, 0, 0, 0, 0x11);
     if (partyMemberBase->inline_ov023_021e3fc0_2() <= 0) {
-        short conditionWidth = func_020420e8(equipMenu->pConditionNames_640_[partyMemberBase->pPartyMemberData_150_->gender_49c_0_], 0);
+        short conditionWidth = GetTextWidth_020420e8(equipMenu->pConditionNames_640_[partyMemberBase->pPartyMemberData_150_->gender_49c_0_], 0);
         short conditionX = ((0x3b - conditionWidth) >> 1) + 0x40;
         func_02045f3c(messageWindow, &equipMenu->conditionGlyphs_590_[equipMenu->memberIndex_4fc_], conditionX, 0xa1, textColorOrLevel, 10, 0, 0, 0, 0x11);
     } else {
@@ -167,7 +167,7 @@ extern "C" ARM void DrawEquipMenuMemberStatus_ov023_021e3fc0(Struct_ov003_021658
             func_02045f3c(messageWindow, &equipMenu->revocationCountGlyphs_5f0_[equipMenu->memberIndex_4fc_], 0x50, 0xa1, revocationColor, 10, 0, 0, 0, 0x11);
         }
         func_02045f3c(messageWindow, equipMenu->levelLabelGlyphs_5e0_, 0x5c, 0xa1, textColorOrLevel, 10, 0, 0, 0, 0x11);
-        short levelX = func_020420e8(((char*)GetGameString((eGameString)(0x3f3))), 0) + 0x5e;
+        short levelX = GetTextWidth_020420e8(((char*)GetGameString((eGameString)(0x3f3))), 0) + 0x5e;
         if (func_0200fb08((Struct_02000c9c_8*)gameState) == 1) levelX += 2;
         Struct_ov023_021e3fc0_3* partyMemberData = partyMemberBase->inline_ov023_021e3fc0();
         textColor = textColorOrLevel;

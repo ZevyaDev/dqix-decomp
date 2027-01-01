@@ -39,29 +39,29 @@ struct Struct_ov024_021fd66c {
 	GameObject* pTarget_668_;
 };
 
-// USA: func_ov024_021fd66c
-extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
-	GameObject* var0 = arg0->pTarget_668_;
-	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
-	if (!CanBeParalysed_0208824c((unsigned char*)var0->currentStats_)) return;
-	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) return;
-	struct Struct_ov024_021fd66c_4* var1 = arg0->pActionData_64c_;
-	float var2 = (float)var1->hitChances_14_.minHitChance_0_7_;
-	unsigned char var3 = *(unsigned char*)((char*)var0->currentStats_ + 0x4e);
-	float var4 = var2 * ((float)var3 / 100.0f);
-	unsigned int var5 = var1->idWord_4_.id_0_0_;
-	if (var5 == 0x58) {
-		if (var0->obj3D_.unknown_0_ & 0x400) {
-			struct Struct_ov024_021fd66c_5* var6 = *(struct Struct_ov024_021fd66c_5**)((char*)var0 + 0x144);
-			if (var6 != NULL && var6->isMetalMonster_b_4_) {
-				arg0->unknown_2c_ = 1;
-				var4 = 50.0f;
+// USA: EvaluateParalysisAddedEffect_ov024_021fd66c
+extern "C" ARM void EvaluateParalysisAddedEffect_ov024_021fd66c(struct Struct_ov024_021fd66c* tacticAI) {
+	GameObject* target = tacticAI->pTarget_668_;
+	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)target)) return;
+	if (!CanBeParalysed_0208824c((unsigned char*)target->currentStats_)) return;
+	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)target)) return;
+	struct Struct_ov024_021fd66c_4* actionData = tacticAI->pActionData_64c_;
+	float minHitChance = (float)actionData->hitChances_14_.minHitChance_0_7_;
+	unsigned char paralysisSusceptibility = *(unsigned char*)((char*)target->currentStats_ + 0x4e);
+	float statusChance = minHitChance * ((float)paralysisSusceptibility / 100.0f);
+	unsigned int actionId = actionData->idWord_4_.id_0_0_;
+	if (actionId == 0x58) {
+		if (target->obj3D_.unknown_0_ & 0x400) {
+			struct Struct_ov024_021fd66c_5* monsterData = *(struct Struct_ov024_021fd66c_5**)((char*)target + 0x144);
+			if (monsterData != NULL && monsterData->isMetalMonster_b_4_) {
+				tacticAI->unknown_2c_ = 1;
+				statusChance = 50.0f;
 			}
 		}
-	} else if (var5 == 0x52) {
-		if (!HasEnemyTrait_ov000_02156068(arg0->pBattle_0_, var0->obj3D_.unknown_4_, 9, 0)) return;
+	} else if (actionId == 0x52) {
+		if (!HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, target->obj3D_.unknown_4_, 9, 0)) return;
 	}
-	if (var4 > 100.0f) var4 = 100.0f;
-	SetStatusTacticOption_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
-	AppendStatusChanceEffect_ov024_021fd088(arg0, var4, 3);
+	if (statusChance > 100.0f) statusChance = 100.0f;
+	SetStatusTacticOption_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)tacticAI, 1);
+	AppendStatusChanceEffect_ov024_021fd088(tacticAI, statusChance, 3);
 }

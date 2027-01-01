@@ -28,7 +28,7 @@ struct Struct_0201099c_3;
 struct MessageWindow_02021b84;
 
 extern "C" void __clear(void* arg0, unsigned long arg1);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" char* func_0205ec34();
 
 struct Struct_02081870_2;
@@ -163,7 +163,7 @@ extern "C" ARM void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842
                 if (nat != NULL)
                     GetStringFromNAT((char*)(accoladeName), (void*)(nat), natLength, (short)clearRecords->clearAccoladeId_12_7_);
                 BackgroundLoader::RemoveLockGlobal();
-                int x = (0xa0 - func_020420e8(accoladeName, 1)) / 2;
+                int x = (0xa0 - GetTextWidth_020420e8(accoladeName, 1)) / 2;
                 if (x < 0)
                     x = 0;
                 AppendPositionTag_02041a90(accoladeBuffer, x, 6);
@@ -240,7 +240,7 @@ extern "C" ARM void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842
             if (natFile != NULL)
                 GetStringFromNAT((char*)(accoladeText), (void*)(natFile), natSize, (short)clearRecords->clearAccoladeId_12_7_);
             BackgroundLoader::RemoveLockGlobal();
-            int textX = (0xa0 - func_020420e8(accoladeText, 1)) / 2;
+            int textX = (0xa0 - GetTextWidth_020420e8(accoladeText, 1)) / 2;
             if (textX < 0)
                 textX = 0;
             AppendPositionTag_02041a90(labelBuffer, textX, 6);

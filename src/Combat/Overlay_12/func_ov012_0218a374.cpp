@@ -23,7 +23,7 @@ extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int in
 extern "C" int AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 #if defined(jpn)
@@ -60,7 +60,7 @@ extern "C" ARM void BuildProfileBirthDateLeftText_ov012_0218a374(unsigned char* 
     AppendMenuEntry_02041b70(buffer, 0, (const char*)numberText);
 
     void* heading = FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + 0x133c), 0x28);
-    int headingWidth = func_020420e8((char*)heading, 0);
+    int headingWidth = GetTextWidth_020420e8((char*)heading, 0);
     AppendPositionTag_02041a90(buffer, (0x48 - headingWidth) >> 1, 1);
     AppendText_02042058(buffer, (const char*)heading);
 #endif

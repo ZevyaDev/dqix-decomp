@@ -18,7 +18,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_0216af24* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" void* GetMenuObjectStringList_ov023_021fa598(void* object);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 
 // USA: GetMenuTextLabelWidth_ov004_0216af24
 extern "C" ARM int GetMenuTextLabelWidth_ov004_0216af24(void* menu, int id) {
@@ -37,7 +37,7 @@ extern "C" ARM int GetMenuTextLabelWidth_ov004_0216af24(void* menu, int id) {
     }
     int width = 0;
     if (text) {
-        width = func_020420e8(text, GetFontForFontSize_02042190(label->fontSize_44_0_));
+        width = GetTextWidth_020420e8(text, GetFontForFontSize_02042190(label->fontSize_44_0_));
     }
     return width;
 }

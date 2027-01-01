@@ -30,7 +30,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
 
 extern unsigned char gKeyboardShiftedLabelLayouts_ov003_0217f3b0[];
@@ -76,7 +76,7 @@ extern "C" ARM int TypeSelectedKeyboardCharacter_ov003_0215ec90(struct Struct_ov
                 if (textWidthLimit != 0) {
                     __clear(measuredText, 0x100);
                     func_02042764(glyphIndices, measuredText, font);
-                    if (textWidthLimit < func_020420e8(measuredText, 0)) {
+                    if (textWidthLimit < GetTextWidth_020420e8(measuredText, 0)) {
                         *currentGlyphIndex = previousGlyphIndex;
                         break;
                     }
@@ -87,7 +87,7 @@ extern "C" ARM int TypeSelectedKeyboardCharacter_ov003_0215ec90(struct Struct_ov
             }
             if (*currentGlyphIndex == 0) {
                 if (textWidthLimit != 0) {
-                    textWidth = func_020420e8(text, 0);
+                    textWidth = GetTextWidth_020420e8(text, 0);
                     glyph = FindFontGlyph_0204254c(keyCharacter, 0);
                     if (glyph != 0) {
                         textWidth += glyph->width_4_ + 1;

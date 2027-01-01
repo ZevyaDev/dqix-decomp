@@ -20,7 +20,7 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
 extern "C" void ClearMessageParams_02046380(void *window);
-extern "C" int func_020420e8(const char *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char *text, int font);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetHaloObject_ov017_021bdbcc(GameResources *gameResources);
@@ -42,7 +42,7 @@ extern "C" ARM void BuildPartyMemberCardWindowText_ov002_0215e644(char *menu, ch
     if (memberData == NULL) return;
     ClearMessageParams_02046380(messageWindow);
     SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 0, *(char **) ((char *) member + 0x134));
-    int nameX = (0x40 - func_020420e8(*(const char **) ((char *) member + 0x134), 0)) >> 1;
+    int nameX = (0x40 - GetTextWidth_020420e8(*(const char **) ((char *) member + 0x134), 0)) >> 1;
     SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, inline_ov002_0215e644(*(char **) ((char *) member + 0x130), 4));
     SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 1, inline_ov002_0215e644(*(char **) ((char *) member + 0x134), 0x30));
     SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 2, inline_ov002_0215e644(*(char **) ((char *) member + 0x130), 6));
@@ -55,7 +55,7 @@ extern "C" ARM void BuildPartyMemberCardWindowText_ov002_0215e644(char *menu, ch
     GameResources *resources = GetGameResources();
     if (GetHaloObject_ov017_021bdbcc(resources)) vocation = 0;
     char *vocationName = (char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) (vocation + 0x834)));
-    int vocationNameX  = (0x40 - func_020420e8(vocationName, 0)) >> 1;
+    int vocationNameX  = (0x40 - GetTextWidth_020420e8(vocationName, 0)) >> 1;
     if (GetHaloObject_ov017_021bdbcc(resources)) {
         SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 1, vocationName);
     } else if (*(int *) ((char *) member + 0x1c4) == 0) {

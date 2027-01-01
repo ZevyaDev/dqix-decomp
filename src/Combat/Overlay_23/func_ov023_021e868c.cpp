@@ -90,7 +90,7 @@ void* func_0202ae18();
 #if defined(jpn)
 void func_020474a8(MessageWindow_02021b84* arg0, unsigned char arg1, const char* arg2, char* arg3);
 #else
-int func_020420e8(const char* arg0, int arg1);
+int GetTextWidth_020420e8(const char* text, int font);
 void func_02046608(MessageWindow_02021b84* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, int arg6);
 #endif
 }
@@ -125,7 +125,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
 #if defined(jpn)
     AppendXPositionTag_02041a28(text, (0xd0 - (strlen(memberData->name_3c_) * 10 / 2)) / 2);
 #else
-    AppendXPositionTag_02041a28(text, (0xd0 - func_020420e8(memberData->name_3c_, 0)) >> 1);
+    AppendXPositionTag_02041a28(text, (0xd0 - GetTextWidth_020420e8(memberData->name_3c_, 0)) >> 1);
 #endif
     AppendTitleTag_02041fac(text, (int)memberData->name_3c_, 0x10);
     const char* locationName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, (short)(profile->locationId_5_1_ + 10000));
@@ -135,7 +135,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
     int locationX = (0x6e - strlen(locationName) * 10 / 2) / 2 + 0x56;
     AppendXPositionTag_02041a28(text, locationX);
 #else
-    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(locationName, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - GetTextWidth_020420e8(locationName, 0)) >> 1) + 0x56);
 #endif
     AppendText_02042058(text, locationName);
     AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
@@ -238,7 +238,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
     int titleX = (0x6e - strlen(titleName) * 10 / 2) / 2 + 0x56;
     AppendXPositionTag_02041a28(text, titleX);
 #else
-    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(titleName, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - GetTextWidth_020420e8(titleName, 0)) >> 1) + 0x56);
 #endif
     AppendText_02042058(text, titleName);
     AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
@@ -261,7 +261,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
     int speechStyleX = (0x6e - strlen(speechStyleName) * 10 / 2) / 2 + 0x56;
     AppendXPositionTag_02041a28(text, speechStyleX);
 #else
-    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(speechStyleName, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - GetTextWidth_020420e8(speechStyleName, 0)) >> 1) + 0x56);
 #endif
     AppendText_02042058(text, speechStyleName);
 }

@@ -3,51 +3,51 @@
 
 struct Struct_02109404_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char isCountOnly_1_;
+    unsigned char isExtraQuest_2_;
     unsigned char unknown_3_[3];
-    unsigned short unknown_6_;
+    unsigned short entryCount_6_;
 };
 struct Struct_02095364 {
     unsigned short questId_0_0_ : 9;
     unsigned short isNonStoryQuest_1_1_ : 1;
     unsigned short isExtraQuest_1_2_ : 1;
-    unsigned short unknown_1_3_ : 1;
+    unsigned short isRepeatable_1_3_ : 1;
     unsigned short unknown_1_4_ : 1;
     unsigned short unknown_1_5_ : 3;
 };
 struct Struct_02109418_2 {
     char unknown_0_[0xa8];
-    Struct_02095364* unknown_a8_;
+    Struct_02095364* pQuestSummaries_a8_;
 };
 extern Struct_02109404_3 data_02109404 __attribute__((aligned(4)));
 extern Struct_02109418_2 gQuestManager_02109418;
 extern short gLookedUpQuestId_020f13d8;
 
-// USA: func_02095364
-extern "C" ARM int func_02095364(Script::Parameter* arg0) {
-    if (data_02109404.unknown_1_ != 0) {
-        data_02109404.unknown_6_++;
+// USA: RunQuestSummaryCommand_02095364
+extern "C" ARM int RunQuestSummaryCommand_02095364(Script::Parameter* params) {
+    if (data_02109404.isCountOnly_1_ != 0) {
+        data_02109404.entryCount_6_++;
         return 1;
     }
-    unsigned short var0 = arg0[0].ToInt();
-    unsigned short var1 = arg0[5].ToInt();
-    unsigned short var2 = arg0[7].ToInt();
-    unsigned short var3 = arg0[8].ToInt();
-    unsigned short var4 = arg0[9].ToInt();
-    Struct_02095364* var5 = gQuestManager_02109418.unknown_a8_;
-    if (var5 != 0) {
-        int var6 = data_02109404.unknown_6_;
-        var5[var6].questId_0_0_ = var0;
-        var5[var6].isNonStoryQuest_1_1_ = var1;
-        var5[var6].unknown_1_3_ = var2;
-        var5[var6].isExtraQuest_1_2_ = var3;
-        var5[var6].unknown_1_4_ = var4;
+    unsigned short questId = params[0].ToInt();
+    unsigned short isNonStoryQuest = params[5].ToInt();
+    unsigned short isRepeatable = params[7].ToInt();
+    unsigned short isExtraQuest = params[8].ToInt();
+    unsigned short var4 = params[9].ToInt();
+    Struct_02095364* questSummaries = gQuestManager_02109418.pQuestSummaries_a8_;
+    if (questSummaries != 0) {
+        int summaryIndex = data_02109404.entryCount_6_;
+        questSummaries[summaryIndex].questId_0_0_ = questId;
+        questSummaries[summaryIndex].isNonStoryQuest_1_1_ = isNonStoryQuest;
+        questSummaries[summaryIndex].isRepeatable_1_3_ = isRepeatable;
+        questSummaries[summaryIndex].isExtraQuest_1_2_ = isExtraQuest;
+        questSummaries[summaryIndex].unknown_1_4_ = var4;
     }
-    int var7 = data_02109404.unknown_6_ + 1;
-    int var8 = gLookedUpQuestId_020f13d8;
-    data_02109404.unknown_6_ = var7;
-    if (var8 >= 0 && var0 == var8)
-        data_02109404.unknown_2_ = var3 != 0;
+    int newEntryCount = data_02109404.entryCount_6_ + 1;
+    int lookedUpQuestId = gLookedUpQuestId_020f13d8;
+    data_02109404.entryCount_6_ = newEntryCount;
+    if (lookedUpQuestId >= 0 && questId == lookedUpQuestId)
+        data_02109404.isExtraQuest_2_ = isExtraQuest != 0;
     return 1;
 }

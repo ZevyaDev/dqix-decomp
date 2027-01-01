@@ -39,7 +39,7 @@ struct TextWindowManager_0205de24_2;
 extern "C" ARM void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 
 struct Struct_0201099c_3;
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" void BuildBankMenuText_ov003_02169a84(char* bank, char* buffer, int hasFrame);
 #if !defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
@@ -57,7 +57,7 @@ extern "C" ARM void OpenBankMenuWindow_ov003_0216997c(void* bank) {
     short maxTextWidth = 0;
     for (int i = 0; i < 3; i++) {
         int entryText = ((int)((StringList*)(stringList))->GetString((short)i));
-        short textWidth = (short)func_020420e8((char*)entryText, 0);
+        short textWidth = (short)GetTextWidth_020420e8((char*)entryText, 0);
         if (maxTextWidth < textWidth) maxTextWidth = textWidth;
     }
 

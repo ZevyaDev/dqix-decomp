@@ -11,7 +11,7 @@ enum { Enum_020e1cdc_9_2 = 9, Enum_020e1cdc_1 = 1, Enum_020e1cdc_11_2 = 11, Enum
 
 struct Struct_020e1cdc { char unknown_0_[0x38]; unsigned char x_38_, y_39_, width_3a_, height_3b_; };
 struct Struct_020e1cdc_2 { const void* pStaging_0_; Struct_020e1cdc* pLayout_4_; unsigned char entryCount_8_; };
-extern "C" int func_020420e8(int, unsigned char);
+extern "C" int GetTextWidth_020420e8(int, unsigned char);
 extern "C" void LayoutCanvasRects_020e1b2c(Struct_020e1cdc_2*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(Struct_020e1cdc_2*);
 extern "C" void DrawCanvasFrame_020e2110(Struct_020e1cdc_2*);
@@ -28,8 +28,8 @@ extern "C" ARM int BuildYesNoWindowText_020e1cdc(Struct_020e1cdc_2* canvasWindow
 #if !defined(jpn)
     int yesText = ((int)GetGameString((eGameString)(27)));
     int noText = ((int)GetGameString((eGameString)(28)));
-    int textWidth = func_020420e8(yesText, 1);
-    int noTextWidth = func_020420e8(noText, 1);
+    int textWidth = GetTextWidth_020420e8(yesText, 1);
+    int noTextWidth = GetTextWidth_020420e8(noText, 1);
     if (textWidth < noTextWidth) textWidth = noTextWidth;
     int width = textWidth + 24;
     canvasWindow->pLayout_4_->x_38_ = 256 - (width + 2);

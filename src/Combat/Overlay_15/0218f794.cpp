@@ -3,9 +3,6 @@
 #include "Memory/SafeAllocator.h"
 #include "Combat/Overlay15ViewerContext.h"
 
-#if defined(jpn)
-#define func_02069fec func_02069ecc
-#endif
 
 extern "C" void __clear(void* arg0, unsigned long arg1);
 
@@ -20,7 +17,7 @@ struct Struct_ov015_0218f794
 };
 
 extern "C" Struct_ov015_0218f794* GetMessageWindow_020421a0();
-extern "C" void func_02069fec(Struct_ov015_0218f794* arg0, const char* arg1, char* arg2);
+extern "C" void ConvertMessageControlTags_02069fec(Struct_ov015_0218f794* window, const char* text, char* outText);
 extern "C" void ConvertTextToMessageGlyphs_02045d14(Struct_ov015_0218f794* window, const char* text, unsigned short* glyphCodes, int font);
 #if defined(jpn)
 extern "C" void func_02045f3c(Struct_ov015_0218f794* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
@@ -61,7 +58,7 @@ extern const char gMemoryUsageFormat_ov015_02194242[];
         Struct_ov015_0218f794* system = GetMessageWindow_020421a0();        \
         char converted[0x40];                                                     \
         __clear(converted, sizeof(converted));                                    \
-        func_02069fec(system, text, converted);                                   \
+        ConvertMessageControlTags_02069fec(system, text, converted);                                   \
         ConvertTextToMessageGlyphs_02045d14(system, converted, glyphCodes, 8);                                \
     }
 
@@ -77,7 +74,7 @@ extern const char gMemoryUsageFormat_ov015_02194242[];
         Struct_ov015_0218f794* system = GetMessageWindow_020421a0();        \
         char converted[0x40];                                                     \
         __clear(converted, sizeof(converted));                                    \
-        func_02069fec(system, text, converted);                                   \
+        ConvertMessageControlTags_02069fec(system, text, converted);                                   \
         ConvertTextToMessageGlyphs_02045d14(system, converted, glyphCodes, 0);                                \
     }
 

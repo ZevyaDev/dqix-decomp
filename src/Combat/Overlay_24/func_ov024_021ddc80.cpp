@@ -22,41 +22,41 @@ struct Struct_ov024_021ddc80 { char unknown_0_[0xc]; void* pTarget_c_; void* pBa
 struct Struct_ov024_021ddc80_2 { int unknown_0_; unsigned int id_4_0_ : 12; unsigned int unknown_5_4_ : 20; };
 struct Struct_ov024_021ddc80_3 { char unknown_0_[0x14]; int statusFlags_14_; };
 
-// USA: func_ov024_021ddc80
-extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int arg1, int arg2, struct Struct_ov024_021ddc80_2* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
-	int var1 = 0;
-	int var2 = CanBeParalysed_0208824c((unsigned char*)var0->currentStats_);
-	if (var2 != 0 && arg6 != 0) {
-		var1 = 1;
+// USA: ApplyParalysisEffect_ov024_021ddc80
+extern "C" ARM void* ApplyParalysisEffect_ov024_021ddc80(struct Struct_ov024_021ddc80* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021ddc80_2* actionData, int amount, int damageFlags, unsigned char isHit) {
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
+	int isApplied = 0;
+	int isApplicable = CanBeParalysed_0208824c((unsigned char*)target->currentStats_);
+	if (isApplicable != 0 && isHit != 0) {
+		isApplied = 1;
 	}
-	unsigned short var3 = SelectParalysisMessage_ov024_021e9464((struct Struct_ov024_021ddc80_4*)arg0, arg2, var1);
-	if (arg3->id_4_0_ == 0x393) {
-		var3 = 0;
+	unsigned short messageId = SelectParalysisMessage_ov024_021e9464((struct Struct_ov024_021ddc80_4*)actionRunner, targetIndex, isApplied);
+	if (actionData->id_4_0_ == 0x393) {
+		messageId = 0;
 	}
-	int var4 = HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0);
-	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var5;
-	var5.unknown_0_ = 0;
-	var5.unknown_4_ = 0;
-	if (var1) {
-		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021ddc80_3*)var0->currentStats_)->statusFlags_14_, 8)) {
-			SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x2b);
+	int hasTension = HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)target);
+	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+	resultFlags.unknown_0_ = 0;
+	resultFlags.unknown_4_ = 0;
+	if (isApplied) {
+		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((struct Struct_ov024_021ddc80_3*)target->currentStats_)->statusFlags_14_, 8)) {
+			SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);
 		}
-		SetParalysis_0208826c((unsigned char*)var0->currentStats_);
-		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x18);
-		arg0->successCount_14_++;
-		if (var4) {
-			AddTensionLostResult_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)arg0, var0, 0, 0);
+		SetParalysis_0208826c((unsigned char*)target->currentStats_);
+		SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x18);
+		actionRunner->successCount_14_++;
+		if (hasTension) {
+			AddTensionLostResult_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)actionRunner, target, 0, 0);
 		}
 	}
-	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var6) return 0;
-	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var3);
-	if (var3 != 0) {
-		AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var3);
+	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!result) return 0;
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+	if (messageId != 0) {
+		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
 	}
-	struct Struct_ov024_021ddc80_6* var7 = (struct Struct_ov024_021ddc80_6*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var5.unknown1_0_, var7->isCriticalHit_0_7_ != 0);
-	return var6;
+	struct Struct_ov024_021ddc80_6* targetFlags = (struct Struct_ov024_021ddc80_6*)((char*)actionRunner->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, resultFlags.unknown1_0_, targetFlags->isCriticalHit_0_7_ != 0);
+	return result;
 }

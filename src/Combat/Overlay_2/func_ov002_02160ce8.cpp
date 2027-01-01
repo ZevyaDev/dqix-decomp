@@ -6,7 +6,7 @@ struct Struct_0201099c_3;
 
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" int func_020420e8(const char *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char *text, int font);
 extern "C" void AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int AppendTitleTag_02041fac(char *buffer, int title, int lineY);
@@ -42,7 +42,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0xfa6));
-    AppendPositionTag_02041a90(buffer, (0xf0 - func_020420e8(title, 0)) >> 1, 4);
+    AppendPositionTag_02041a90(buffer, (0xf0 - GetTextWidth_020420e8(title, 0)) >> 1, 4);
     AppendText_02042058(buffer, title);
     AppendTitleTag_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
     labelStringId = 0x11f8;

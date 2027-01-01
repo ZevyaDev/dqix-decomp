@@ -35,7 +35,7 @@ extern "C" ARM void DrawTextWindowIcon_ov023_021e2030(int textWindow, int x, int
 extern "C" int IsLayoutGroupShown_ov023_021e2c38(void* layout, int groupId);
 extern "C" void GetLayoutElementPosition_ov023_021e2b5c(void* layout, int elementId, short* x, short* y);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
 #endif
@@ -94,8 +94,8 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 			sprintf(taggedText,data_ov023_021fcf44,*(short*)((char*)group+0x14),element->content_c_);
 			func_02050678(layout->pTextWindow_4_,x,y,taggedText,element->fontSize_3_0_,element->colorIndex_3_4_,&element->width_8_,&element->height_a_);
 #else
-			if (*((unsigned char*)group + 0x16) & 0x8) x -= func_020420e8(element->content_c_, 0) >> 1;
-			if (*((unsigned char*)group + 0x16) & 0x10) x -= func_020420e8(element->content_c_, 0);
+			if (*((unsigned char*)group + 0x16) & 0x8) x -= GetTextWidth_020420e8(element->content_c_, 0) >> 1;
+			if (*((unsigned char*)group + 0x16) & 0x10) x -= GetTextWidth_020420e8(element->content_c_, 0);
 			func_0204f41c(layout->pTextWindow_4_, x, y, element->content_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_, 0);
 #endif
 			break;

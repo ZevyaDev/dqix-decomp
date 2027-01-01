@@ -14,48 +14,48 @@ extern "C" char* func_020424ac(char* arg0);
 extern "C" void func_02067f5c(signed char* arg0, int arg1);
 extern char gMissingGlyphTag_020f08f4[];
 
-// USA: func_02068418
-extern "C" ARM void func_02068418(void* arg0, char* arg1, char* arg2, unsigned char arg3) {
-    if (arg1 == 0 || arg2 == 0) return;
-    signed char var0;
+// USA: NormalizeMessageText_02068418
+extern "C" ARM void NormalizeMessageText_02068418(void* window, char* text, char* outText, unsigned char font) {
+    if (text == 0 || outText == 0) return;
+    signed char character;
     for (;;) {
-        var0 = *arg1;
-        if (var0 == 0) {
+        character = *text;
+        if (character == 0) {
             break;
         }
-        if (var0 == 0x5c && arg1[1] == 0x6e) {
-            arg2[0] = var0;
-            arg2[1] = arg1[1];
-            arg1 += 2;
-            arg2 += 2;
+        if (character == 0x5c && text[1] == 0x6e) {
+            outText[0] = character;
+            outText[1] = text[1];
+            text += 2;
+            outText += 2;
             continue;
         }
-        struct Struct_02068418* var1 = FindFontGlyph_0204254c((int)arg1, arg3);
-        if (var1 != 0) {
-            int var2 = var1->codeLength_5_0_;
-            memcpy(arg2, arg1, var2);
-            arg1 += var2;
-            arg2 += var2;
+        struct Struct_02068418* glyph = FindFontGlyph_0204254c((int)text, font);
+        if (glyph != 0) {
+            int codeLength = glyph->codeLength_5_0_;
+            memcpy(outText, text, codeLength);
+            text += codeLength;
+            outText += codeLength;
             continue;
         }
-        if (var0 == 0x3c) {
-            char* var3 = func_020424ac(arg1);
-            if (var3 != 0) {
-                int var4 = var3 - arg1;
-                memcpy(arg2, arg1, var4 + 1);
-                func_02067f5c((signed char*)arg2, var4 + 1);
-                arg1 += var4 + 1;
-                arg2 += var4 + 1;
+        if (character == 0x3c) {
+            char* tagEnd = func_020424ac(text);
+            if (tagEnd != 0) {
+                int tagEndOffset = tagEnd - text;
+                memcpy(outText, text, tagEndOffset + 1);
+                func_02067f5c((signed char*)outText, tagEndOffset + 1);
+                text += tagEndOffset + 1;
+                outText += tagEndOffset + 1;
                 continue;
             }
         }
-        if (var0 == 0x20 || var0 == 0x2f || var0 == 0xa) {
-            *arg2++ = *arg1++;
+        if (character == 0x20 || character == 0x2f || character == 0xa) {
+            *outText++ = *text++;
             continue;
         }
-        memcpy(arg2, gMissingGlyphTag_020f08f4, 3);
-        arg1++;
-        arg2 += 3;
+        memcpy(outText, gMissingGlyphTag_020f08f4, 3);
+        text++;
+        outText += 3;
     }
-    *arg2 = var0;
+    *outText = character;
 }

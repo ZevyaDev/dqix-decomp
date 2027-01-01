@@ -119,7 +119,7 @@ struct Struct_ov023_021d9290_2 {
 
 struct Struct_0201099c_3;
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" int func_020420e8(void*, int);
+extern "C" int GetTextWidth_020420e8(void*, int);
 extern "C" int AppendXPositionTag_02041a28(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
 extern "C" int AppendTitleTag_02041fac(char*, int, int);
@@ -150,7 +150,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(char* resultPanel, 
     int messageWindow = GetMessageWindow_020421a0();
 
     char* title = (char*)((int)((StringList*)(var0->pStringList_0_))->GetString(0x75f8));
-    int titleWidth = func_020420e8(title, 0);
+    int titleWidth = GetTextWidth_020420e8(title, 0);
     AppendXPositionTag_02041a28(textBuffer, (0xc0 - titleWidth) >> 1);
     AppendYOffsetTag_02041b00(textBuffer, 1);
     AppendTitleTag_02041fac(textBuffer, (int)title, 0x10);
@@ -201,7 +201,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(char* resultPanel, 
 
     if (hasRow == 0) {
         char* emptyText = (char*)((int)((StringList*)(var0->pStringList_0_))->GetString(0x75fa));
-        int freeWidth = func_020420e8(emptyText, 0);
+        int freeWidth = GetTextWidth_020420e8(emptyText, 0);
         freeWidth = 0xc0 - freeWidth;
         AppendPositionTag_02041a90(textBuffer, freeWidth >> 1, (windowHeightPixels - 0x1a) / 2 + 0x10);
         AppendText_02042058(textBuffer, emptyText);

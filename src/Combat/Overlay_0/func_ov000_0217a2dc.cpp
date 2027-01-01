@@ -12,7 +12,7 @@ extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" const char** FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendHorizontalLineTag_02041cc0(char* buffer, int y);
 #if defined(jpn)
@@ -131,7 +131,7 @@ extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_
     AppendText_02042058(textBuffer, data_ov000_021851af);
 #else
     const char* titleText = (const char*)((int)((StringList*)(stringList))->GetString(0x21));
-    AppendPositionTag_02041a90(textBuffer, (0xb0 - func_020420e8(titleText, 0)) >> 1, 5);
+    AppendPositionTag_02041a90(textBuffer, (0xb0 - GetTextWidth_020420e8(titleText, 0)) >> 1, 5);
     AppendText_02042058(textBuffer, titleText);
     AppendHorizontalLineTag_02041cc0(textBuffer, 0x11);
 #endif

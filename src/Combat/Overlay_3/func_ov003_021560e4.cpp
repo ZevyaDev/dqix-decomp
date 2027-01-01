@@ -60,7 +60,7 @@ void QueueMenuLayoutLoad_0207f914(void*, void*, const char*, const char*);
 #endif
 int IsAbbeyMemberCursed_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
-int func_020420e8(int, int);
+int GetTextWidth_020420e8(int, int);
 #if !defined(jpn)
 void StartMessage_0204500c(void*, void*, int, int);
 #endif
@@ -304,7 +304,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
         GetMenuLayoutWindowSize_02080878(menuLayout, 2, &width, &height);
         int maxTextWidth = 0;
         for (int i = 0; i < 2; i++) {
-            int textWidth = func_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, gAbbeyWindowWidthTextIds_ov003_0217f2a0[i]), 0);
+            int textWidth = GetTextWidth_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, gAbbeyWindowWidthTextIds_ov003_0217f2a0[i]), 0);
             if (maxTextWidth < textWidth) maxTextWidth = textWidth;
         }
         width = (maxTextWidth + 0x1b) & ~7;

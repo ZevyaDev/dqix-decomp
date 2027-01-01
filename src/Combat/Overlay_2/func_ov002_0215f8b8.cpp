@@ -21,7 +21,7 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_0200fb08(struct Struct_02000c9c_8 *gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
-extern "C" int func_020420e8(int arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(int text, int font);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 struct Struct_ov002_0216ca70 {
@@ -49,7 +49,7 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
     int text = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0xfa2));
-    AppendXPositionTag_02041a28(buffer, (0xf0 - func_020420e8(text, 0)) >> 1);
+    AppendXPositionTag_02041a28(buffer, (0xf0 - GetTextWidth_020420e8(text, 0)) >> 1);
     AppendTitleTag_02041fac(buffer, text, 0xf);
 
     int entryIndex                    = 0;

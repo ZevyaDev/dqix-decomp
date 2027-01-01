@@ -4,7 +4,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendFilledRectTag_02041bac(char* buffer, int colorIndex, int x, int y, int width, int height);
@@ -34,7 +34,7 @@ extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* display, char* buffer
     AppendText_02042058(buffer, entry + 0xc);
 #else
     char* name = entries + entryIndex * 0x244 + 0xc;
-    int nameWidth = func_020420e8(name, 1);
+    int nameWidth = GetTextWidth_020420e8(name, 1);
     int freeWidth = 0xa0 - nameWidth;
     int x = freeWidth / 2;
     if (x < 0) x = 0;

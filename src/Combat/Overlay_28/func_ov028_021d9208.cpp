@@ -35,7 +35,7 @@ struct Struct_ov028_021d9208_2 {
 struct Struct_ov028_021d9208_3;
 extern "C" struct Struct_ov028_021d9208_2* func_ov028_021d99f8(Struct_ov028_021d9208_3*, unsigned int);
 extern "C" void InitStaffRollTextWindow_ov028_021d8a40(void* textWindow, unsigned int characterData);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if defined(jpn)
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7);
 extern "C" void InitTextWindow_0204c684(char* textWindow);
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         }
         var6 = 0;
         if (var18->unknown_4_.unknown1_0_4_ != 0) {
-            int var29 = func_020420e8((void*)var18->pText_8_, var7);
+            int var29 = GetTextWidth_020420e8((void*)var18->pText_8_, var7);
             var6 = 0x88;
             switch (var18->unknown_4_.unknown1_0_4_) {
                 case 1:

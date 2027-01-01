@@ -24,21 +24,21 @@ extern "C" void AddMovieSubtitle_020e587c(struct Struct_020e5750_2* subtitles, s
 
 extern void* gMovieSubtitleScriptContext_021536c4[2];
 
-// USA: func_020e5750
-extern "C" ARM int func_020e5750(void* arg0) {
-    struct Struct_020e5750 var0;
-    char* var1;
-    memset(&var0, 0, sizeof(var0));
-    var0.startFrame_8_ = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0.endFrame_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x8)))->ToInt();
-    var0.isSubScreen_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-    var1 = (char*)(void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 0x18)))->ToString();
-    if (var1) {
-        int var2 = func_020d2ff0(var1);
-        char* var3 = (char*)((SafeAllocator*)gMovieSubtitleScriptContext_021536c4[0])->Allocate(var2 + 1);
-        var0.text_10_ = (int)var3;
-        sprintf(var3, var1);
+// USA: RunAddMovieSubtitleCommand_020e5750
+extern "C" ARM int RunAddMovieSubtitleCommand_020e5750(void* params) {
+    struct Struct_020e5750 subtitle;
+    char* text;
+    memset(&subtitle, 0, sizeof(subtitle));
+    subtitle.startFrame_8_ = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    subtitle.endFrame_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x8)))->ToInt();
+    subtitle.isSubScreen_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+    text = (char*)(void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)params + 0x18)))->ToString();
+    if (text) {
+        int textLength = func_020d2ff0(text);
+        char* textCopy = (char*)((SafeAllocator*)gMovieSubtitleScriptContext_021536c4[0])->Allocate(textLength + 1);
+        subtitle.text_10_ = (int)textCopy;
+        sprintf(textCopy, text);
     }
-    AddMovieSubtitle_020e587c((struct Struct_020e5750_2*)gMovieSubtitleScriptContext_021536c4[1], &var0);
+    AddMovieSubtitle_020e587c((struct Struct_020e5750_2*)gMovieSubtitleScriptContext_021536c4[1], &subtitle);
     return 1;
 }

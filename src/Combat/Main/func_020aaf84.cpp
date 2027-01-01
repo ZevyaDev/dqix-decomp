@@ -94,9 +94,9 @@ extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
 extern "C" int ComputeCRC32_01ff85b8(void*, int);
 extern "C" Struct_020aaf84_4* func_0205ec34();
 #if defined(jpn)
-extern "C" int func_020a95a4(void*, void*);
+extern "C" int RestorePartyData_020a95a4(void*, void*);
 #else
-extern "C" int func_020a95a4(void*, void*, unsigned char*);
+extern "C" int RestorePartyData_020a95a4(void*, void*, unsigned char*);
 #endif
 extern "C" int LoadStoryData_020a9a50(void*, void*, int);
 extern "C" void RestoreQuestersRest_020a9b2c(void*);
@@ -176,7 +176,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     }
     flagManager = func_0205ec34();
     questManager = GetQuestManager_02094d6c();
-    func_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0));
+    RestorePartyData_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0));
     LoadStoryData_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
@@ -265,7 +265,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     flagManager = func_0205ec34();
     questManager = GetQuestManager_02094d6c();
     isGuestSave = 0;
-    func_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0), &isGuestSave);
+    RestorePartyData_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0), &isGuestSave);
     LoadStoryData_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);

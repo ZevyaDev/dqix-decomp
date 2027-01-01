@@ -9,7 +9,7 @@ extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, i
 
 #if defined(jpn)
 
-// USA: func_020420e8
+// USA: GetTextWidth_020420e8
 extern "C" ARM void func_02028ce4(const char* arg0, int* arg1, int* arg2) {
     if (arg0 == 0) return;
     int var0 = 10;
@@ -53,31 +53,31 @@ extern "C" ARM void func_02028ce4(const char* arg0, int* arg1, int* arg2) {
 }
 #else
 
-// USA: func_020420e8
-extern "C" ARM int func_020420e8(char* arg0, int arg1) {
-    if (arg0 == 0) return 0;
-    int var0 = gFontDefaultWidths_020e7a94[arg1] & 0xff;
-    int var1 = 0xff;
-    int var2 = var1;
-    int var3;
-    int var4 = 0;
+// USA: GetTextWidth_020420e8
+extern "C" ARM int GetTextWidth_020420e8(char* text, int font) {
+    if (text == 0) return 0;
+    int defaultWidth = gFontDefaultWidths_020e7a94[font] & 0xff;
+    int noGlyphIndex = 0xff;
+    int previousGlyphIndex = noGlyphIndex;
+    int kerningGlyphIndex;
+    int width = 0;
     for (;;) {
-        if (*arg0 == 0) break;
-        int var5 = var0 + 1;
-        int var6 = FindFontGlyphIndex_020424e4((int)arg0, arg1);
-        if (var6 < 0) {
-            var2 = var1;
-            arg0++;
+        if (*text == 0) break;
+        int advance = defaultWidth + 1;
+        int glyphIndex = FindFontGlyphIndex_020424e4((int)text, font);
+        if (glyphIndex < 0) {
+            previousGlyphIndex = noGlyphIndex;
+            text++;
         } else {
-            var3 = var6 & 0xff;
-            FontGlyph_020420e8* var7 = GetFontGlyph_020425b4(var6, arg1);
-            int var8 = GetFontKerning_020425e4(var2, var3, arg1);
-            var2 = var3;
-            var5 = (var7->width_4_ + 1) + var8;
-            arg0 = arg0 + var7->codeLength_5_0_;
+            kerningGlyphIndex = glyphIndex & 0xff;
+            FontGlyph_020420e8* glyph = GetFontGlyph_020425b4(glyphIndex, font);
+            int kerning = GetFontKerning_020425e4(previousGlyphIndex, kerningGlyphIndex, font);
+            previousGlyphIndex = kerningGlyphIndex;
+            advance = (glyph->width_4_ + 1) + kerning;
+            text = text + glyph->codeLength_5_0_;
         }
-        var4 += var5;
+        width += advance;
     }
-    return var4 - 1;
+    return width - 1;
 }
 #endif

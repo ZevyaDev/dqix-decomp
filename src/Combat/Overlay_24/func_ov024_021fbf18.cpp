@@ -22,24 +22,24 @@ struct Struct_ov024_021fbf18_2 {
 	struct Struct_ov024_021fbf18* pActionData_64c_;
 };
 
-// USA: func_ov024_021fbf18
-extern "C" ARM void func_ov024_021fbf18(struct Struct_ov024_021fbf18_2* arg0) {
-	unsigned int var0 = arg0->pActionData_64c_->id_4_0_;
-	if (var0 == 0x1fc || var0 == 0x20f) {
-		int var1 = 0;
-		if (arg0->tactic_6_ == 2) var1 = 1;
-		if (arg0->tactic_6_ == 0) return;
-		if (arg0->estimatedAttackCount_c_ >= 3) var1 = 1;
-		if (!var1) return;
-		if (!TrySelectTacticOption_ov024_021fe698(arg0, 0x12)) return;
-		if (((unsigned char*)arg0->pMember_8_->currentStats_)[0x24] >= 3) return;
-		char var2[0xc8];
-		memset(var2, 0, 0xc8);
-		*(float*)(var2 + 0xc4) = 1000.0f;
-		RankCandidateAction_ov024_021f9874(arg0, var2, 0, 0);
+// USA: EvaluateInactiveStatusAction_ov024_021fbf18
+extern "C" ARM void EvaluateInactiveStatusAction_ov024_021fbf18(struct Struct_ov024_021fbf18_2* tacticAI) {
+	unsigned int actionId = tacticAI->pActionData_64c_->id_4_0_;
+	if (actionId == 0x1fc || actionId == 0x20f) {
+		int isAllowed = 0;
+		if (tacticAI->tactic_6_ == 2) isAllowed = 1;
+		if (tacticAI->tactic_6_ == 0) return;
+		if (tacticAI->estimatedAttackCount_c_ >= 3) isAllowed = 1;
+		if (!isAllowed) return;
+		if (!TrySelectTacticOption_ov024_021fe698(tacticAI, 0x12)) return;
+		if (((unsigned char*)tacticAI->pMember_8_->currentStats_)[0x24] >= 3) return;
+		char effects[0xc8];
+		memset(effects, 0, 0xc8);
+		*(float*)(effects + 0xc4) = 1000.0f;
+		RankCandidateAction_ov024_021f9874(tacticAI, effects, 0, 0);
 	} else {
-		if (TrySelectTacticOption_ov024_021fe698(arg0, 1)) {
-			EvaluateEnemyStatusAction_ov024_021fdf04(arg0, 8);
+		if (TrySelectTacticOption_ov024_021fe698(tacticAI, 1)) {
+			EvaluateEnemyStatusAction_ov024_021fdf04(tacticAI, 8);
 		}
 	}
 }

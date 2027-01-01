@@ -56,7 +56,7 @@ extern "C" int AppendXPositionTag_02041a28(char*, int);
 extern "C" void __clear(void*, int);
 extern "C" int func_020426bc(void*, void*, int);
 extern "C" void func_02042764(void*, void*, int);
-extern "C" int func_020420e8(void*, int);
+extern "C" int GetTextWidth_020420e8(void*, int);
 
 // USA: func_ov023_021d9e60
 extern "C" ARM void func_ov023_021d9e60(char* arg0) {
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov023_021d9e60(char* arg0) {
 		int var9 = func_020426bc((void*)var8[var7], var5, 0);
 		for (; var9 < 8; var9++) var5[var9] = *(unsigned char*)(arg0 + 0xdb4);
 		func_02042764(var5, var6, 0);
-		int var10 = func_020420e8(var6, 0);
+		int var10 = GetTextWidth_020420e8(var6, 0);
 		AppendXPositionTag_02041a28(var3, (0x50 - var10) >> 1);
 		AppendText_02042058(var3, var6);
 	} else {

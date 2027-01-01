@@ -5,39 +5,39 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 extern "C" int func_020d2ff0(const char* string);
-// USA: func_02068e1c
-extern "C" char* func_02068e1c(char* arg0, char* arg1, char* arg2, char* arg3) {
-    char* var0 = arg0;
-    char* var1 = strstr(arg0, arg1);
-    if (!var1) {
+// USA: KeepConditionBranch_02068e1c
+extern "C" char* KeepConditionBranch_02068e1c(char* text, char* startTag, char* endTag, char* closingTag) {
+    char* branchStart = text;
+    char* startTagPosition = strstr(text, startTag);
+    if (!startTagPosition) {
         goto done;
     }
     {
-        char* var2 = strstr(var1, arg2);
-        if (!var2) {
+        char* endTagPosition = strstr(startTagPosition, endTag);
+        if (!endTagPosition) {
             goto done;
         }
-        char* var3 = strstr(var2, arg3);
-        if (!var3) {
+        char* closingTagPosition = strstr(endTagPosition, closingTag);
+        if (!closingTagPosition) {
             goto done;
         }
-        var0 = var1 + func_020d2ff0(arg1);
-        int var4 = func_020d2ff0(arg3);
-        char* var5 = var0;
-        char* var6 = var0;
+        branchStart = startTagPosition + func_020d2ff0(startTag);
+        int closingTagLength = func_020d2ff0(closingTag);
+        char* writePosition = branchStart;
+        char* readPosition = branchStart;
         for (;;) {
-            if (var6 == var2) {
-                var6 = var3 + var4;
+            if (readPosition == endTagPosition) {
+                readPosition = closingTagPosition + closingTagLength;
             }
-            char var7 = *var6;
-            *var5 = var7;
-            if (var7 == 0) {
+            char character = *readPosition;
+            *writePosition = character;
+            if (character == 0) {
                 break;
             }
-            var5++;
-            var6++;
+            writePosition++;
+            readPosition++;
         }
     }
 done:
-    return var0;
+    return branchStart;
 }

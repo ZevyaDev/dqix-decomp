@@ -78,7 +78,7 @@ struct Struct_0201099c_3;
 extern "C" int AppendTextColorTag_02041e70(char*, int);
 extern "C" int AppendXPositionTag_02041a28(char*, int);
 extern "C" int AppendText_02042058(char*, const char*);
-extern "C" int func_020420e8(void*, int);
+extern "C" int GetTextWidth_020420e8(void*, int);
 
 struct TextWindowManager_0205d5d0;
 extern "C" int SetTextWindowText_0205d5d0(TextWindowManager_0205d5d0*, int, int, int, unsigned char);
@@ -118,13 +118,13 @@ extern "C" ARM void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char* men
 
         if (i < 7) {
             short stringId = lineStringIds[i];
-            AppendXPositionTag_02041a28(textBuffer, 0x32 - func_020420e8((void*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(stringId)), 0));
+            AppendXPositionTag_02041a28(textBuffer, 0x32 - GetTextWidth_020420e8((void*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(stringId)), 0));
             AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(stringId)));
             AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(0x4273)));
         } else if (i == 7) {
             char* name = (*(char***)(menu + 0xdb0))[*(unsigned char*)(menu + 0xda3)];
             if (*(signed char*)name != 0) {
-                AppendXPositionTag_02041a28(textBuffer, 0x32 - func_020420e8(name, 0));
+                AppendXPositionTag_02041a28(textBuffer, 0x32 - GetTextWidth_020420e8(name, 0));
                 AppendText_02042058(textBuffer, name);
             } else {
                 AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(0x4274)));

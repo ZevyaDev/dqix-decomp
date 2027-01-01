@@ -4,7 +4,7 @@
 
 extern "C" void AllocateEnemyPaletteSlots_ov000_0216733c(struct Struct_ov000_021663a0_2* battleScene);
 extern "C" void SpawnBattleEnemy_ov000_02166540(struct Struct_ov000_021663a0_2* battleScene, int combatantIndex, int monsterId, int groupIndex);
-extern "C" void func_0203232c(int* arg0, int arg1);
+extern "C" void ShuffleIntegers_0203232c(int* values, int count);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" int IsCombatantImmobile_02048bd0(unsigned char* combatant);
 
@@ -78,7 +78,7 @@ extern "C" ARM void SpawnBattleEnemies_ov000_021663a0(struct Struct_ov000_021663
             savedLineupEntry++;
         }
     }
-    func_0203232c(enemyIndices, enemyCount);
+    ShuffleIntegers_0203232c(enemyIndices, enemyCount);
     for (int i = 0; i < enemyCount; i++) {
         GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, enemyIndices[i]);
         if (enemy != 0 && battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0 && !IsCombatantImmobile_02048bd0((unsigned char*)enemy)) {

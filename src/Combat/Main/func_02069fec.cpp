@@ -35,7 +35,7 @@ extern struct Struct_020e7e04_2 data_020e7e04;
 
 struct Struct_02069fec {
     char unknown_0_[0x94a];
-    unsigned char unknown_94a_[4];
+    unsigned char soundEffectVolumes_94a_[4];
     char unknown_94e_[0x86];
     unsigned char unknown_9d4_;
 };
@@ -45,127 +45,127 @@ struct Struct_02069fec_2 {
     struct Struct_02069fec unknown_1000_;
 };
 
-// USA: func_02069fec
-extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char* arg2) {
-    unsigned short var0;
-    char* var1;
-    if (arg1 == 0 || arg2 == 0) return;
-    char* var2 = arg2;
-    var1 = (char*)ApplyMessageStartTags_0206a3c0(arg0, arg1);
-    arg0->unknown_1000_.unknown_9d4_ = 1;
-    unsigned short var3 = 0;
+// USA: ConvertMessageControlTags_02069fec
+extern "C" ARM void ConvertMessageControlTags_02069fec(struct Struct_02069fec_2* window, int text, char* outText) {
+    unsigned short endCode;
+    char* textPosition;
+    if (text == 0 || outText == 0) return;
+    char* output = outText;
+    textPosition = (char*)ApplyMessageStartTags_0206a3c0(window, text);
+    window->unknown_1000_.unknown_9d4_ = 1;
+    unsigned short volumeIndex = 0;
 
     for (;;) {
-        signed char var4 = *var1;
-        if (var4 == 0) break;
+        signed char character = *textPosition;
+        if (character == 0) break;
 
-        if ((var4 == '\\' && var1[1] == 'n') || (var4 == '\r' && var1[1] == '\n')) {
-            unsigned short var5 = 0xff18;
-            memcpy(var2, &var5, 2);
-            var1 += 2;
-            var2 += 2;
+        if ((character == '\\' && textPosition[1] == 'n') || (character == '\r' && textPosition[1] == '\n')) {
+            unsigned short lineBreakCode = 0xff18;
+            memcpy(output, &lineBreakCode, 2);
+            textPosition += 2;
+            output += 2;
             continue;
         }
-        if (var4 == '\n') {
-            unsigned short var6 = 0xff18;
-            memcpy(var2, &var6, 2);
-            var1 += 1;
-            var2 += 2;
+        if (character == '\n') {
+            unsigned short newlineCode = 0xff18;
+            memcpy(output, &newlineCode, 2);
+            textPosition += 1;
+            output += 2;
             continue;
         }
-        if (var4 == '<') {
-            char* var7 = func_020424ac(var1);
-            if (var7 != 0) {
-                char* var8 = var1 + 1;
-                int var9 = 0;
-                struct Struct_020e7f84* var10 = gTextTagHandlers_020e7f84;
-                while (var10->pTagName_0_ != 0 && var10->pHandler_4_ != 0) {
-                    if (StringStartsWithIgnoreCase_020d85dc(var8, var10->pTagName_0_)) {
-                        int var11 = func_020d2ff0(var10->pTagName_0_);
-                        int var12 = var10->pHandler_4_(&var2, var8 + var11);
-                        var2 += var12;
-                        var1 = var7 + 1;
-                        var9 = 1;
+        if (character == '<') {
+            char* tagEnd = func_020424ac(textPosition);
+            if (tagEnd != 0) {
+                char* tagText = textPosition + 1;
+                int isTagFound = 0;
+                struct Struct_020e7f84* tagHandler = gTextTagHandlers_020e7f84;
+                while (tagHandler->pTagName_0_ != 0 && tagHandler->pHandler_4_ != 0) {
+                    if (StringStartsWithIgnoreCase_020d85dc(tagText, tagHandler->pTagName_0_)) {
+                        int tagNameLength = func_020d2ff0(tagHandler->pTagName_0_);
+                        int writtenLength = tagHandler->pHandler_4_(&output, tagText + tagNameLength);
+                        output += writtenLength;
+                        textPosition = tagEnd + 1;
+                        isTagFound = 1;
                         break;
                     }
-                    var10++;
+                    tagHandler++;
                 }
-                if (var9) continue;
+                if (isTagFound) continue;
 
                 {
-                    struct Struct_020e7e74 var13 = gSkippedFacilityTags_020e7e74;
-                    char** var14 = var13.pTagNames_0_;
-                    while (*var14 != 0) {
-                        if (StringStartsWith_020d857c((signed char*)var1, (signed char*)*var14)) {
-                            while (*var1 != '>') { var1++; }
-                            var1++;
+                    struct Struct_020e7e74 skippedFacilityTags = gSkippedFacilityTags_020e7e74;
+                    char** skippedTag = skippedFacilityTags.pTagNames_0_;
+                    while (*skippedTag != 0) {
+                        if (StringStartsWith_020d857c((signed char*)textPosition, (signed char*)*skippedTag)) {
+                            while (*textPosition != '>') { textPosition++; }
+                            textPosition++;
                             break;
                         }
-                        var14++;
+                        skippedTag++;
                     }
                 }
 
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gSoundEffectVolumeTag_020f091b)) {
-                    int var15 = 0xe;
-                    int var16 = ParseDecimal_02005a94(var1 + 0xe);
-                    while (var1[var15] != '>') {
-                        if (var1[var15] == 0) return;
-                        var15++;
+                if (StringStartsWith_020d857c((signed char*)textPosition, (signed char*)gSoundEffectVolumeTag_020f091b)) {
+                    int volumeTagEndOffset = 0xe;
+                    int soundEffectVolume = ParseDecimal_02005a94(textPosition + 0xe);
+                    while (textPosition[volumeTagEndOffset] != '>') {
+                        if (textPosition[volumeTagEndOffset] == 0) return;
+                        volumeTagEndOffset++;
                     }
-                    arg0->unknown_1000_.unknown_94a_[var3] = (unsigned char)var16;
-                    unsigned short var17 = var3 + 0x4d + 0xff00;
-                    memcpy(var2, &var17, 2);
-                    var1 += var15 + 1;
-                    var2 += 2;
-                    var3 = (unsigned short)(var3 + 1) & 3;
+                    window->unknown_1000_.soundEffectVolumes_94a_[volumeIndex] = (unsigned char)soundEffectVolume;
+                    unsigned short volumeCode = volumeIndex + 0x4d + 0xff00;
+                    memcpy(output, &volumeCode, 2);
+                    textPosition += volumeTagEndOffset + 1;
+                    output += 2;
+                    volumeIndex = (unsigned short)(volumeIndex + 1) & 3;
                     continue;
                 }
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gJingleTag_020f092a)) {
-                    int var18 = 4;
-                    int var19 = ParseDecimal_02005a94(var1 + 4);
-                    while (var1[var18] != '>') {
-                        if (var1[var18] == 0) return;
-                        var18++;
+                if (StringStartsWith_020d857c((signed char*)textPosition, (signed char*)gJingleTag_020f092a)) {
+                    int jingleTagEndOffset = 4;
+                    int jingleNumber = ParseDecimal_02005a94(textPosition + 4);
+                    while (textPosition[jingleTagEndOffset] != '>') {
+                        if (textPosition[jingleTagEndOffset] == 0) return;
+                        jingleTagEndOffset++;
                     }
-                    unsigned short var20 = var19 + 0x334 + 0xfc00;
-                    memcpy(var2, &var20, 2);
-                    var1 += var18 + 1;
-                    var2 += 2;
+                    unsigned short jingleCode = jingleNumber + 0x334 + 0xfc00;
+                    memcpy(output, &jingleCode, 2);
+                    textPosition += jingleTagEndOffset + 1;
+                    output += 2;
                     continue;
                 }
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gSoundEffectTag_020f092f)) {
-                    int var21 = 4;
-                    int var22 = ParseDecimal_02005a94(var1 + 4);
-                    while (var1[var21] != '>') {
-                        if (var1[var21] == 0) return;
-                        var21++;
+                if (StringStartsWith_020d857c((signed char*)textPosition, (signed char*)gSoundEffectTag_020f092f)) {
+                    int soundEffectTagEndOffset = 4;
+                    int soundEffectId = ParseDecimal_02005a94(textPosition + 4);
+                    while (textPosition[soundEffectTagEndOffset] != '>') {
+                        if (textPosition[soundEffectTagEndOffset] == 0) return;
+                        soundEffectTagEndOffset++;
                     }
-                    short var23[2];
-                    var23[0] = data_020e7e04.soundEffectIds_24_[0];
-                    var23[1] = data_020e7e04.soundEffectIds_24_[1];
-                    unsigned short var24 = 0xff4b;
-                    unsigned short var25 = 0;
-                    while (var23[var25] >= 0) {
-                        if (var22 == var23[var25]) {
-                            var24 += var25;
+                    short soundEffectIds[2];
+                    soundEffectIds[0] = data_020e7e04.soundEffectIds_24_[0];
+                    soundEffectIds[1] = data_020e7e04.soundEffectIds_24_[1];
+                    unsigned short soundEffectCode = 0xff4b;
+                    unsigned short soundEffectIdIndex = 0;
+                    while (soundEffectIds[soundEffectIdIndex] >= 0) {
+                        if (soundEffectId == soundEffectIds[soundEffectIdIndex]) {
+                            soundEffectCode += soundEffectIdIndex;
                             break;
                         }
-                        var25++;
+                        soundEffectIdIndex++;
                     }
-                    unsigned short var26 = var24;
-                    memcpy(var2, &var26, 2);
-                    var1 += var21 + 1;
-                    var2 += 2;
+                    unsigned short writtenSoundEffectCode = soundEffectCode;
+                    memcpy(output, &writtenSoundEffectCode, 2);
+                    textPosition += soundEffectTagEndOffset + 1;
+                    output += 2;
                     continue;
                 }
             }
         }
-        *var2 = *var1;
-        var1++;
-        var2++;
+        *output = *textPosition;
+        textPosition++;
+        output++;
     }
-    var0 = 0xff01;
-    memcpy(var2, &var0, 2);
-    var2 += 2;
-    *var2 = 0;
+    endCode = 0xff01;
+    memcpy(output, &endCode, 2);
+    output += 2;
+    *output = 0;
 }

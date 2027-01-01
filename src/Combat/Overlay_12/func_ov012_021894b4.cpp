@@ -86,7 +86,7 @@ extern "C" void SetMessageNumberAlignment_020465d8(void* window, int index, int 
 extern "C" void SetMessageNumberWidth_020465f0(void* window, int index, int width);
 extern "C" void func_020474a8(void* arg0, int arg1, const char* arg2, char* arg3);
 #else
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
@@ -114,7 +114,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     const char* heading = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 1);
 #else
     const char* heading = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 1);
-    AppendXPositionTag_02041a28(buffer, (0xe0 - func_020420e8(heading, 0)) >> 1);
+    AppendXPositionTag_02041a28(buffer, (0xe0 - GetTextWidth_020420e8(heading, 0)) >> 1);
 #endif
     AppendTitleTag_02041fac(buffer, (int)heading, 0x10);
     AppendYOffsetTag_02041b00(buffer, 3);
@@ -207,7 +207,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     GetMessageWindow_020421a0();
     char numberText[0x20];
     __clear(numberText, sizeof(numberText));
-    AppendPositionTag_02041a90(buffer, ((0x88 - func_020420e8(profileMenu->locationText_1440_, 0)) >> 1) + 0x58, 0x16);
+    AppendPositionTag_02041a90(buffer, ((0x88 - GetTextWidth_020420e8(profileMenu->locationText_1440_, 0)) >> 1) + 0x58, 0x16);
     AppendText_02042058(buffer, profileMenu->locationText_1440_);
 
     char birthdayText[0x100];
@@ -217,7 +217,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     if (inline_ov012_021894b4(gameState)->isAgeShown_3_7_)
     {
         sprintf(birthdayText, gProfileBirthdayFormat_ov012_0218b305, profile->birthDay_2_0_, monthName, inline_ov012_021894b4(gameState)->birthYear_0_0_);
-        birthdayWidth = func_020420e8(birthdayText, 0);
+        birthdayWidth = GetTextWidth_020420e8(birthdayText, 0);
     }
     else
     {
@@ -226,7 +226,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
         char untaggedText[0x40];
         __clear(untaggedText, sizeof(untaggedText));
         memcpy(untaggedText, hiddenBirthdayText + 8, hiddenBirthdayLength - 0x11);
-        birthdayWidth = func_020420e8(untaggedText, 0);
+        birthdayWidth = GetTextWidth_020420e8(untaggedText, 0);
         sprintf(birthdayText, hiddenBirthdayText);
     }
     AppendPositionTag_02041a90(buffer, ((0x88 - birthdayWidth) >> 1) + 0x58, 0x26);
@@ -235,7 +235,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     char capitalizedTitle[0x80];
     __clear(capitalizedTitle, sizeof(capitalizedTitle));
     CopyCapitalizedText_0206819c(profileMenu->titleText_1400_, capitalizedTitle, 0);
-    AppendPositionTag_02041a90(buffer, ((0x88 - func_020420e8(capitalizedTitle, 0)) >> 1) + 0x58, 0x36);
+    AppendPositionTag_02041a90(buffer, ((0x88 - GetTextWidth_020420e8(capitalizedTitle, 0)) >> 1) + 0x58, 0x36);
     AppendText_02042058(buffer, capitalizedTitle);
 
     short speechStyleStringId = 0x6d;
@@ -243,7 +243,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     if (isSpeechStyleSet)
         speechStyleStringId = profile->speechStyle_2_5_ + 30000;
     const char* speechStyleName = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, speechStyleStringId);
-    AppendPositionTag_02041a90(buffer, ((0x88 - func_020420e8(speechStyleName, 0)) >> 1) + 0x58, 0x46);
+    AppendPositionTag_02041a90(buffer, ((0x88 - GetTextWidth_020420e8(speechStyleName, 0)) >> 1) + 0x58, 0x46);
     AppendText_02042058(buffer, speechStyleName);
 #endif
 
@@ -268,7 +268,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
 #if defined(jpn)
     AppendPositionTag_02041a90(buffer, func_02042798(greetingStatus, 0x88, 0xa) + 0x58, 0x56);
 #else
-    AppendPositionTag_02041a90(buffer, ((0x88 - func_020420e8(greetingStatus, 0)) >> 1) + 0x58, 0x56);
+    AppendPositionTag_02041a90(buffer, ((0x88 - GetTextWidth_020420e8(greetingStatus, 0)) >> 1) + 0x58, 0x56);
 #endif
     if (isGreetingEmpty)
         AppendTextColorTag_02041e70(buffer, 3);

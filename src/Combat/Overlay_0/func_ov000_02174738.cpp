@@ -65,7 +65,7 @@ extern "C" void SetPartyMemberPanelMember_ov000_021710ac(struct Struct_ov000_021
 extern "C" void RefreshPartyMemberPanel_ov000_02171138(void* panel);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(struct Struct_ov000_02174738_5* battleUI);
 extern "C" int GetHaloObject_ov017_021bdbcc();
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" void DrawCanvasText_0205b234(struct Struct_ov000_02174738_6* canvas, short x, int y, void* text, unsigned char arg4, unsigned char arg5);
 
 extern char gDecimalFormat_ov000_0218405b;
@@ -193,7 +193,7 @@ checkvalid:
                 unsigned short level = *(unsigned short*)(vocationLevelBase + 0x6c);
                 char levelText[8];
                 sprintf(levelText, &gDecimalFormat_ov000_0218405b, level);
-                short x = (short)(0x10 - func_020420e8(levelText, 0));
+                short x = (short)(0x10 - GetTextWidth_020420e8(levelText, 0));
                 DrawCanvasText_0205b234(&canvas, x, 0, levelText, 0xf, 0);
 
                 unsigned short tileNumber = *(unsigned short*)(levelOAMEntry + 4) & 0x3ff;

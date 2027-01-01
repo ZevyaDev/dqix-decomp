@@ -18,24 +18,24 @@ struct Struct_02108ff4 {
 };
 extern Struct_02108ff4 gFieldItemSpotPresets_02108ff4[];
 
-// USA: func_0208e2c0
-extern "C" ARM int func_0208e2c0(char* arg0) {
-    unsigned char* var0 = (unsigned char*)GameState::GetInstance();
-    Struct_02108ff4* var1 = gFieldItemSpotPresets_02108ff4;
-    int var2 = ((Script::Parameter*)((Struct_0201c1c8*)arg0))->ToInt();
-    arg0 += 8;
-    unsigned char var3 = (unsigned char)var2;
-    var0 = var0 + 0x5000;
-    for (int var4 = 0; var4 < 8; var4++) {
-        unsigned short var5 = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)arg0))->ToInt();
-        unsigned char var6 = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 8)))->ToInt();
-        char* var7 = arg0 + 0x10;
-        arg0 += 0x18;
-        unsigned char var8 = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)var7))->ToInt();
-        if (var4 == var0[Enum_0208e2c0_3290]) {
-            var1[var3].respawnTime_0_ = var5;
-            var1[var3].minItemCount_2_ = var6;
-            var1[var3].positionCount_3_ = var8;
+// USA: RunSetFieldItemSpotPresetCommand_0208e2c0
+extern "C" ARM int RunSetFieldItemSpotPresetCommand_0208e2c0(char* params) {
+    unsigned char* gameStateBytes = (unsigned char*)GameState::GetInstance();
+    Struct_02108ff4* presets = gFieldItemSpotPresets_02108ff4;
+    int presetIndexValue = ((Script::Parameter*)((Struct_0201c1c8*)params))->ToInt();
+    params += 8;
+    unsigned char presetIndex = (unsigned char)presetIndexValue;
+    gameStateBytes = gameStateBytes + 0x5000;
+    for (int i = 0; i < 8; i++) {
+        unsigned short respawnTime = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)params))->ToInt();
+        unsigned char minItemCount = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(params + 8)))->ToInt();
+        char* positionCountParam = params + 0x10;
+        params += 0x18;
+        unsigned char positionCount = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)positionCountParam))->ToInt();
+        if (i == gameStateBytes[Enum_0208e2c0_3290]) {
+            presets[presetIndex].respawnTime_0_ = respawnTime;
+            presets[presetIndex].minItemCount_2_ = minItemCount;
+            presets[presetIndex].positionCount_3_ = positionCount;
             return 1;
         }
     }

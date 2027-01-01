@@ -3,7 +3,7 @@
 
 struct Struct_0201099c_3;
 
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
@@ -57,7 +57,7 @@ extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* b
 
     struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(menu + 0x20);
     var7 = ((int)((StringList*)(stringList))->GetString(0x109a));
-    int titleWidth = func_020420e8((const char*)var7, 0);
+    int titleWidth = GetTextWidth_020420e8((const char*)var7, 0);
     AppendXPositionTag_02041a28(buffer, (0x78 - titleWidth) >> 1);
     AppendTitleTag_02041fac(buffer, var7, 0x10);
 

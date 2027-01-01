@@ -7,23 +7,23 @@ extern char data_020f08f8[];
 extern char gTextTagWords_020e80cc[];
 extern char gTextTagFormat_020f08fa[];
 
-// USA: func_02068ea0
-extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1) {
-    if (arg0[0] < 0) {
+// USA: BuildTextTag_02068ea0
+extern "C" ARM void BuildTextTag_02068ea0(signed char* wordIndices, char* outTag) {
+    if (wordIndices[0] < 0) {
         return;
     }
-    char var0[0x30];
-    __clear(var0, 0x30);
-    int var1;
-    for (var1 = 0; var1 < 4; var1++) {
-        if (arg0[0] < 0) {
+    char joinedWords[0x30];
+    __clear(joinedWords, 0x30);
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (wordIndices[0] < 0) {
             break;
         }
-        if (var1 != 0) {
-            strcat(var0, data_020f08f8);
+        if (i != 0) {
+            strcat(joinedWords, data_020f08f8);
         }
-        signed char var2 = *arg0++;
-        strcat(var0, &gTextTagWords_020e80cc[var2 * 0xc]);
+        signed char wordIndex = *wordIndices++;
+        strcat(joinedWords, &gTextTagWords_020e80cc[wordIndex * 0xc]);
     }
-    sprintf(arg1, gTextTagFormat_020f08fa, var0);
+    sprintf(outTag, gTextTagFormat_020f08fa, joinedWords);
 }

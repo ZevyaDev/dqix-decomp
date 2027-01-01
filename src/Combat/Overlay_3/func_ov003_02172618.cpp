@@ -7,7 +7,7 @@ struct Struct_ov003_0217fa14 {
 
 extern struct Struct_ov003_0217fa14 data_ov003_0217fa14;
 
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
 
 // USA: DrawNamePlateText_ov003_02172618
@@ -20,7 +20,7 @@ extern "C" ARM void DrawNamePlateText_ov003_02172618(void* textWindow, int secon
         if (line == NULL) {
             continue;
         }
-        int x = (0x100 - func_020420e8(line, 1)) >> 1;
+        int x = (0x100 - GetTextWidth_020420e8(line, 1)) >> 1;
         int y = lineYs[i];
         func_0204f41c(textWindow, x + 1, y, line, 0xc, 0xe, &textWidth, &textHeight, 0);
         func_0204f41c(textWindow, x, y, line, 0xc, 0xf, &textWidth, &textHeight, 0);

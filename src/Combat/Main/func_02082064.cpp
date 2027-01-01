@@ -66,16 +66,16 @@ extern "C" ARM void CopyLevelEntry_020823e4(struct Struct_02082064_2 *destinatio
 
 struct Struct_0201c1c8;
 
-// USA: func_02082410
-extern "C" ARM int func_02082410(Struct_0201c1c8 *arg0) {
-    int var0;
-    for (var0 = 0; var0 < 0x11; var0++) {
-        gLevelEntries_02108ef4->attributeSusceptibilities_3c_[var0] = (unsigned char) ((Script::Parameter *) arg0)->ToInt();
-        arg0 = (Struct_0201c1c8 *) ((char *) arg0 + sizeof(Script::Parameter));
+// USA: RunSetAttributeSusceptibilitiesCommand_02082410
+extern "C" ARM int RunSetAttributeSusceptibilitiesCommand_02082410(Struct_0201c1c8 *params) {
+    int i;
+    for (i = 0; i < 0x11; i++) {
+        gLevelEntries_02108ef4->attributeSusceptibilities_3c_[i] = (unsigned char) ((Script::Parameter *) params)->ToInt();
+        params = (Struct_0201c1c8 *) ((char *) params + sizeof(Script::Parameter));
     }
-    int var1;
-    for (var1 = 0x11; var1 < 0x16; var1++) {
-        gLevelEntries_02108ef4->attributeSusceptibilities_3c_[var1] = 0x64;
+    int j;
+    for (j = 0x11; j < 0x16; j++) {
+        gLevelEntries_02108ef4->attributeSusceptibilities_3c_[j] = 0x64;
     }
     return 1;
 }

@@ -14,7 +14,7 @@ struct Struct_0201099c_3;
 struct TextWindowManager_0205de24_2;
 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char* buffer, int hasFrame);
 #if !defined(jpn)
@@ -55,7 +55,7 @@ extern "C" ARM void OpenChurchServiceMenu_ov003_0215b5c4(Struct_ov003_0215b5c4* 
 #else
     int maxTextWidth = 0;
     for (int i = 0; i < church->optionCount_589_; i++) {
-        short textWidth = func_020420e8(((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString(church->options_58a_[i]), 0);
+        short textWidth = GetTextWidth_020420e8(((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString(church->options_58a_[i]), 0);
         if (maxTextWidth < textWidth) {
             maxTextWidth = textWidth;
         }

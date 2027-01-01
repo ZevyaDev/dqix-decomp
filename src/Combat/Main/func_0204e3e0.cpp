@@ -21,7 +21,7 @@ struct Struct_0204e3e0 {
 };
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" Struct_0204e3e0* GetFontGlyph_020425b4(int glyphIndex, int font);
@@ -145,7 +145,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
                     int var23 = var22 - var21;
                     if (var23 < 0x100) {
                         memcpy(var15, var21, var23);
-                        var1 -= func_020420e8(var15, arg5);
+                        var1 -= GetTextWidth_020420e8(var15, arg5);
                     }
                 }
             } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02f1, var14, 0)) {

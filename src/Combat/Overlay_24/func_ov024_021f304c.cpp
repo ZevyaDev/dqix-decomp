@@ -8,34 +8,34 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021febf4[4];
 
-// USA: func_ov024_021f304c
-extern "C" ARM int func_ov024_021f304c(int* arg0, unsigned char arg1, void* arg2,
-    int* arg3, short* arg4) {
-    short var0[4];
-    short* var1 = var0;
-    unsigned short* var2 = gInitialCandidateCombatantIndices_ov024_021febf4;
-    int var3 = 4;
+// USA: SelectPartyTargetsWithLowerableSpellResistance_ov024_021f304c
+extern "C" ARM int SelectPartyTargetsWithLowerableSpellResistance_ov024_021f304c(int* targetSelector, unsigned char actorIndex, void* actionData,
+    int* count, short* targetIndices) {
+    short candidateIndices[4];
+    short* destination = candidateIndices;
+    unsigned short* source = gInitialCandidateCombatantIndices_ov024_021febf4;
+    int remaining = 4;
     do {
-        short* var4 = var1++;
-        *(unsigned short*)var4 = *var2++;
-    } while (--var3);
-    int var5 = GetEnragedTarget_ov024_021edf00(arg0, arg1, var0);
-    if (var5 <= 0) {
-        var5 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var0, 4, 1);
-        if (var5 <= 0) return 0;
+        short* slot = destination++;
+        *(unsigned short*)slot = *source++;
+    } while (--remaining);
+    int candidateCount = GetEnragedTarget_ov024_021edf00(targetSelector, actorIndex, candidateIndices);
+    if (candidateCount <= 0) {
+        candidateCount = CollectPartyCombatantIndices_ov000_0215e9fc(*targetSelector, candidateIndices, 4, 1);
+        if (candidateCount <= 0) return 0;
     }
-    *arg3 = 0;
-    for (int var6 = 0; var6 < var5; var6++) {
-        GameObject* var7 = GetCombatantByID(*arg0, var0[var6]);
-        if (var7) {
-            if (var7->currentStats_->spellResistanceBuff_5a_2_ > -2) {
-                int var8 = *arg3;
-                *arg3 = var8 + 1;
-                arg4[var8] = var0[var6];
+    *count = 0;
+    for (int i = 0; i < candidateCount; i++) {
+        GameObject* candidate = GetCombatantByID(*targetSelector, candidateIndices[i]);
+        if (candidate) {
+            if (candidate->currentStats_->spellResistanceBuff_5a_2_ > -2) {
+                int position = *count;
+                *count = position + 1;
+                targetIndices[position] = candidateIndices[i];
             }
         }
     }
-    if (*arg3 <= 0) return 0;
-    ChooseEnemyActionTargets_ov024_021ed8c0(arg0, arg1, (int)arg2, arg3, arg4);
+    if (*count <= 0) return 0;
+    ChooseEnemyActionTargets_ov024_021ed8c0(targetSelector, actorIndex, (int)actionData, count, targetIndices);
     return 1;
 }

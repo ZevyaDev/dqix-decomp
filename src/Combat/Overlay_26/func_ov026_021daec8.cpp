@@ -30,7 +30,7 @@ extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" {
 void __clear(void* arg0, int arg1);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30*, short*, int, int);
-void func_0203232c(int*, int);
+void ShuffleIntegers_0203232c(int*, int);
 }
 
 // USA: TurnEnemiesTowardCamera_ov026_021daec8
@@ -72,7 +72,7 @@ extern "C" ARM void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30
     }
 
     if (isAnimationStaggered && battle->turnCount_8e20_ > 0) {
-        func_0203232c(turnedEnemyIndices, turnedEnemyCount);
+        ShuffleIntegers_0203232c(turnedEnemyIndices, turnedEnemyCount);
         for (int i = 0; i < turnedEnemyCount; i++) {
             GameObject* animatedEnemy = GetEnemyByIndex_0200fea4(gameState, turnedEnemyIndices[i]);
             if (animatedEnemy != NULL && !animatedEnemy->obj3D_.IsTransitioningAnimations() && !IsDead_02010088((Struct_02010088*)animatedEnemy)) {

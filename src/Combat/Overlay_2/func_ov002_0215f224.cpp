@@ -20,7 +20,7 @@ extern "C" struct Struct_ov002_0215f224_3* FindTeleportDestinationByListIndex_02
 extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 
 extern int gPageNumberFormat_ov002_0216d2a8;
 
@@ -90,7 +90,7 @@ extern "C" ARM void BuildTeleportDestinationListWindowText_ov002_0215f224(char* 
         char pageText[4];
         __clear(pageText, 4);
         sprintf(pageText, (const char*)&gPageNumberFormat_ov002_0216d2a8, page + 1, pageCount);
-        int pageTextWidth = func_020420e8(pageText, 0);
+        int pageTextWidth = GetTextWidth_020420e8(pageText, 0);
         int evenPageTextWidth = pageTextWidth + (pageTextWidth & 1);
         int pageTextX = (0x78 - evenPageTextWidth) >> 1;
         AppendPositionTag_02041a90(buffer, pageTextX, 0x63);

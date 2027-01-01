@@ -33,7 +33,7 @@ struct Struct_0202a6c4_2 {
 
 extern char gCharacterFormat_020ef772[];
 extern char gDecimalFormat_020ef775[];
-extern "C" int func_020420e8(const char*, int);
+extern "C" int GetTextWidth_020420e8(const char*, int);
 #if defined(jpn)
 extern "C" void func_02028ce4(const char*, int*, int*);
 #endif
@@ -52,7 +52,7 @@ extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
         int titleHeight;
         func_02028ce4(menu->title_4_, &titleWidth, &titleHeight);
 #else
-        if (menu->title_4_ != NULL) titleWidth = func_020420e8(menu->title_4_, 1);
+        if (menu->title_4_ != NULL) titleWidth = GetTextWidth_020420e8(menu->title_4_, 1);
 #endif
         titleWidth /= gPrintSettings_020ef74c.charWidth_8_;
         maxColumnCount = titleWidth;
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
             int textHeight;
             func_02028ce4(entry->text_4_, &textWidth, &textHeight);
 #else
-            if (entry->text_4_ != NULL) textWidth = func_020420e8(entry->text_4_, 1);
+            if (entry->text_4_ != NULL) textWidth = GetTextWidth_020420e8(entry->text_4_, 1);
 #endif
             textWidth /= gPrintSettings_020ef74c.charWidth_8_;
             columnCount = textWidth;

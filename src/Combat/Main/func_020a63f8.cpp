@@ -10,27 +10,27 @@ struct Struct_020a63f8 {
     unsigned char loadStep_b_;
 };
 
-// USA: func_020a63f8
-extern "C" ARM void func_020a63f8(struct Struct_020a63f8* arg0) {
+// USA: ScrollSlimeBG_020a63f8
+extern "C" ARM void ScrollSlimeBG_020a63f8(struct Struct_020a63f8* scrollingBackground) {
     GameState::GetInstance();
-    if (arg0->loadStep_b_) {
+    if (scrollingBackground->loadStep_b_) {
         return;
     }
-    *(volatile unsigned int*)0x4001014 = (arg0->scrollX_0_ & 0x1ff) | ((arg0->scrollY_4_ << 16) & 0x1ff0000);
+    *(volatile unsigned int*)0x4001014 = (scrollingBackground->scrollX_0_ & 0x1ff) | ((scrollingBackground->scrollY_4_ << 16) & 0x1ff0000);
 
-    arg0->scrollX_0_ += arg0->scrollSpeedX_8_;
-    if (arg0->scrollX_0_ >= 0x100) {
-        arg0->scrollX_0_ -= 0x100;
+    scrollingBackground->scrollX_0_ += scrollingBackground->scrollSpeedX_8_;
+    if (scrollingBackground->scrollX_0_ >= 0x100) {
+        scrollingBackground->scrollX_0_ -= 0x100;
     }
-    if (arg0->scrollX_0_ <= -1) {
-        arg0->scrollX_0_ += 0x100;
+    if (scrollingBackground->scrollX_0_ <= -1) {
+        scrollingBackground->scrollX_0_ += 0x100;
     }
 
-    arg0->scrollY_4_ += arg0->scrollSpeedY_9_;
-    if (arg0->scrollY_4_ >= 0x100) {
-        arg0->scrollY_4_ -= 0x100;
+    scrollingBackground->scrollY_4_ += scrollingBackground->scrollSpeedY_9_;
+    if (scrollingBackground->scrollY_4_ >= 0x100) {
+        scrollingBackground->scrollY_4_ -= 0x100;
     }
-    if (arg0->scrollY_4_ <= -1) {
-        arg0->scrollY_4_ += 0x100;
+    if (scrollingBackground->scrollY_4_ <= -1) {
+        scrollingBackground->scrollY_4_ += 0x100;
     }
 }

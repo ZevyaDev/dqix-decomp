@@ -14,7 +14,7 @@ struct Struct_ov002_0216ca88 {
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" int AppendEntryOutlineTag_02041c64(char *buffer, int entryWidth, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
-extern "C" int func_020420e8(const char *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char *text, int font);
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int AppendHorizontalLineTag_02041cc0(char *buffer, int y);
@@ -85,7 +85,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     AppendCursorTag_02041ea4(buffer, cursorIndex);
     AppendEntryOutlineTag_02041c64(buffer, 0x64, 2, 2, 2, 2);
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1194));
-    AppendXPositionTag_02041a28(buffer, (0x98 - func_020420e8(title, 0)) >> 1);
+    AppendXPositionTag_02041a28(buffer, (0x98 - GetTextWidth_020420e8(title, 0)) >> 1);
     AppendText_02042058(buffer, title);
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
     Struct_ov002_0216ca88 slotOffsets = gPartyTrickEntrySlots_ov002_0216ca88;

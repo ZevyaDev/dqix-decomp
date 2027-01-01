@@ -25,7 +25,7 @@ extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringL
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" int func_02046608(void* arg0, int arg1, unsigned int arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 
 #if defined(jpn)
@@ -161,7 +161,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (accoladeId > 0) {
         memset(textBuffer, 0, 0x960);
         void* accoladeName = FindStringInList_02072a68(stringList, accoladeId);
-        int freeWidth = 0xa0 - func_020420e8(accoladeName, 1);
+        int freeWidth = 0xa0 - GetTextWidth_020420e8(accoladeName, 1);
         int nameX = freeWidth / 2;
         if (nameX < 0) {
             nameX = 0;

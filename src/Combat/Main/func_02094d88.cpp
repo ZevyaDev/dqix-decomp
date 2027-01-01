@@ -57,11 +57,11 @@ struct Struct_02109404_2 {
 extern Struct_02109404_2 data_02109404;
 extern Struct_02109418 gQuestManager_02109418;
 
-// USA: func_02094d88
-extern "C" ARM int func_02094d88(struct Struct_0201c1c8* arg0, int arg1) {
-    int var0 = ((Script::Parameter*)&arg0[0])->ToInt();
-    int var1 = ((Script::Parameter*)&arg0[1])->ToInt();
-    if (var1 == data_02109404.unknown_8_) {
+// USA: RunAddZoneQuestRecordCommand_02094d88
+extern "C" ARM int RunAddZoneQuestRecordCommand_02094d88(struct Struct_0201c1c8* params, int numParams) {
+    int questId = ((Script::Parameter*)&params[0])->ToInt();
+    int zoneId = ((Script::Parameter*)&params[1])->ToInt();
+    if (zoneId == data_02109404.unknown_8_) {
         goto tail;
     }
     if (data_02109404.unknown_8_ < 0xC3B5) {
@@ -70,52 +70,52 @@ extern "C" ARM int func_02094d88(struct Struct_0201c1c8* arg0, int arg1) {
     if (data_02109404.unknown_8_ > 0xC3B5 + 0x130) {
         goto early;
     }
-    if (var1 == 0xC3B5) {
+    if (zoneId == 0xC3B5) {
         goto tail;
     }
     return 0;
 early:
     return 1;
 tail:
-    int var2 = ((Script::Parameter*)&arg0[2])->ToInt();
-    int var3 = ((Script::Parameter*)&arg0[3])->ToInt();
-    int var4 = ((Script::Parameter*)&arg0[4])->ToInt();
-    if (var3 * 100 + var4 > data_02109404.unknown_3_ * 100 + data_02109404.unknown_4_) {
+    int npcId = ((Script::Parameter*)&params[2])->ToInt();
+    int storyChapter = ((Script::Parameter*)&params[3])->ToInt();
+    int storyStep = ((Script::Parameter*)&params[4])->ToInt();
+    if (storyChapter * 100 + storyStep > data_02109404.unknown_3_ * 100 + data_02109404.unknown_4_) {
         return 0;
     }
-    int var5 = ((Script::Parameter*)&arg0[5])->ToInt();
-    void* var6 = func_0205ec34();
-    int var7 = ((Script::Parameter*)&arg0[6])->ToInt();
-    if (var7 >= 0) {
-        int var8 = (GetQuestState_0206e120((struct FlagManager_0205faf4_3*)var6, var7) == 3);
-        if (var8 == 0) {
+    int isNonStoryQuest = ((Script::Parameter*)&params[5])->ToInt();
+    void* flagManager = func_0205ec34();
+    int prerequisiteQuestId = ((Script::Parameter*)&params[6])->ToInt();
+    if (prerequisiteQuestId >= 0) {
+        int isPrerequisiteCompleted = (GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, prerequisiteQuestId) == 3);
+        if (isPrerequisiteCompleted == 0) {
             return 0;
         }
     }
 
-    struct Struct_02094d88* var9 = (struct Struct_02094d88*)data_02109404.pAllocator_c_->Allocate(0x10);
-    var9->unknown_0_ = var1;
-    var9->unknown_2_0_ = var0;
-    var9->unknown_4_0_ = var2;
-    var9->unknown_5_0_ = var3;
-    var9->unknown_5_6_ = var4;
-    var9->unknown_3_1_ = var5;
+    struct Struct_02094d88* record = (struct Struct_02094d88*)data_02109404.pAllocator_c_->Allocate(0x10);
+    record->unknown_0_ = zoneId;
+    record->unknown_2_0_ = questId;
+    record->unknown_4_0_ = npcId;
+    record->unknown_5_0_ = storyChapter;
+    record->unknown_5_6_ = storyStep;
+    record->unknown_3_1_ = isNonStoryQuest;
 
-    int var10 = ((Script::Parameter*)&arg0[7])->ToInt();
-    var9->unknown_3_3_ = var10;
-    int var11 = ((Script::Parameter*)&arg0[8])->ToInt();
-    var9->unknown_3_2_ = var11;
-    int var12 = ((Script::Parameter*)&arg0[9])->ToInt();
-    var9->unknown_3_4_ = var12;
-    int var13 = ((Script::Parameter*)&arg0[10])->ToInt();
-    var9->unknown_3_5_ = var13;
+    int isRepeatable = ((Script::Parameter*)&params[7])->ToInt();
+    record->unknown_3_3_ = isRepeatable;
+    int isUnlockRequired = ((Script::Parameter*)&params[8])->ToInt();
+    record->unknown_3_2_ = isUnlockRequired;
+    int var12 = ((Script::Parameter*)&params[9])->ToInt();
+    record->unknown_3_4_ = var12;
+    int var13 = ((Script::Parameter*)&params[10])->ToInt();
+    record->unknown_3_5_ = var13;
 
-    var9->unknown_8_ = 0;
-    var9->pNext_c_ = 0;
+    record->unknown_8_ = 0;
+    record->pNext_c_ = 0;
 
-    int var14 = 0;
-    ParseConditionsAndActions_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
+    int actions = 0;
+    ParseConditionsAndActions_0205ec70(data_02109404.pAllocator_c_, numParams - 0xb, &params[11], &record->unknown_8_, &actions);
 
-    AddQuestRecord_020958fc(&gQuestManager_02109418, var9);
+    AddQuestRecord_020958fc(&gQuestManager_02109418, record);
     return 1;
 }

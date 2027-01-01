@@ -3,12 +3,12 @@
 
 extern "C" int _s32_div_f(int num, int den);
 
-// USA: func_0203232c
-extern "C" ARM void func_0203232c(int *arg0, int arg1) {
-    for (int var0 = 0; var0 < arg1 / 2; var0++) {
-        int var1 = rand() % arg1;
-        int var2 = arg0[var0];
-        arg0[var0] = arg0[var1];
-        arg0[var1] = var2;
+// USA: ShuffleIntegers_0203232c
+extern "C" ARM void ShuffleIntegers_0203232c(int *values, int count) {
+    for (int i = 0; i < count / 2; i++) {
+        int randomIndex = rand() % count;
+        int savedValue = values[i];
+        values[i] = values[randomIndex];
+        values[randomIndex] = savedValue;
     }
 }

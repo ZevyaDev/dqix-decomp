@@ -14,7 +14,7 @@ struct Struct_ov024_021e57e0_2 {
 
 struct Struct_ov024_021e57e0_3 {
     char unknown_0_[0x14];
-    unsigned char unknown_14_[3];
+    unsigned char redirectKinds_14_[3];
     unsigned char indexCount_17_;
 };
 
@@ -41,34 +41,34 @@ extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int 
 
 static inline short inline_ov024_021e57e0(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
 
-// USA: func_ov024_021e57e0
-extern "C" ARM void func_ov024_021e57e0(struct Struct_ov024_021e57e0_4* arg0, int arg1, struct Struct_ov024_021e57e0_2* arg2) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
-    if (!var0) return;
-    if (arg2->idWord_4_.id_0_0_ == 0xaf) {
-        struct Struct_ov024_021e57e0_3* var1 = GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, 0);
-        for (int var2 = 1; var2 < var1->indexCount_17_; var2++) {
-            if (var1->unknown_14_[var2] == 3) return;
+// USA: ApplyRecoilDamageToActor_ov024_021e57e0
+extern "C" ARM void ApplyRecoilDamageToActor_ov024_021e57e0(struct Struct_ov024_021e57e0_4* actionRunner, int actorIndex, struct Struct_ov024_021e57e0_2* actionData) {
+    GameObject* actor = GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
+    if (!actor) return;
+    if (actionData->idWord_4_.id_0_0_ == 0xaf) {
+        struct Struct_ov024_021e57e0_3* firstTarget = GetActionTarget_ov000_021600f8(actionRunner->pCurrentAction_4_, 0);
+        for (int i = 1; i < firstTarget->indexCount_17_; i++) {
+            if (firstTarget->redirectKinds_14_[i] == 3) return;
         }
     }
-    int var3;
-    struct ActionResult_ov000_021584e8* var4;
-    int var5;
-    short var6;
-    int var7;
-    var7 = *(int*)((char*)arg0->pBattle_10_ + 0x8e38);
-    unsigned long long var8 = 0;
-    var6 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, arg1, arg1, var7, &var8, arg2, 0, 0);
-    var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var4) return;
-    if (var7 > 0) var3 = 0x1b4; else var3 = 0x165;
-    var5 = 0;
-    if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var8, 2)) {
-        if (arg2->idWord_4_.id_0_0_ == 0xaf) var5 = 0x1b3; else var5 = 0x117;
+    int messageId;
+    struct ActionResult_ov000_021584e8* result;
+    int defeatMessageId;
+    short currHP;
+    int recoilDamage;
+    recoilDamage = *(int*)((char*)actionRunner->pBattle_10_ + 0x8e38);
+    unsigned long long resultFlags = 0;
+    currHP = ApplyDamage_ov000_0215a004(actionRunner->pBattle_10_, actorIndex, actorIndex, recoilDamage, &resultFlags, actionData, 0, 0);
+    result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return;
+    if (recoilDamage > 0) messageId = 0x1b4; else messageId = 0x165;
+    defeatMessageId = 0;
+    if (IsActionResultFlagSet_ov000_02159f18(actionRunner->pBattle_10_, resultFlags, 2)) {
+        if (actionData->idWord_4_.id_0_0_ == 0xaf) defeatMessageId = 0x1b3; else defeatMessageId = 0x117;
     }
-    if (var3) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var3);
-    if (var5) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var5);
-    SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var4, var0, var7, var6, inline_ov024_021e57e0(var0), var8, 0);
-    AppendActorResult_ov000_0215fe84(arg0->pActor_8_, var4, 2);
-    ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
+    if (messageId) AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+    if (defeatMessageId) AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, defeatMessageId);
+    SetActionResult_ov000_0215ccbc((int)actionRunner->pBattle_10_, result, actor, recoilDamage, currHP, inline_ov024_021e57e0(actor), resultFlags, 0);
+    AppendActorResult_ov000_0215fe84(actionRunner->pActor_8_, result, 2);
+    ((unsigned char*)actionRunner->pBattle_10_)[0x8e02]++;
 }

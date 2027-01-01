@@ -42,7 +42,7 @@ struct Struct_ov013_021846a0_2 {
 
 struct Struct_0201099c_3;
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
@@ -67,7 +67,7 @@ extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov
     AppendText_02042058(buffer, lineText);
 #else
     char* title = (char*)((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
-    int titleWidth = func_020420e8(title, 0);
+    int titleWidth = GetTextWidth_020420e8(title, 0);
     AppendXPositionTag_02041a28(lineText, (0xf0 - titleWidth) >> 1);
     AppendText_02042058(lineText, title);
     AppendTitleTag_02041fac(buffer, (int)lineText, 0x10);

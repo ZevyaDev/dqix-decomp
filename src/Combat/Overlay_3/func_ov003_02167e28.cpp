@@ -17,7 +17,7 @@ extern "C" void SetMenuLayoutTextAlignment_02080798(void* menuLayout, int textId
 extern "C" void SetMenuLayoutTextStringId_0208103c(void* menuLayout, int textId, int stringId);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" char* FindMenuLayoutTextStringIdString_02081010(void* menuLayout, int textId);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, short* outX, short* outY);
 extern "C" void SetMenuLayoutTextOffset_02080854(void* menuLayout, int textId, int x, int y);
 extern "C" int HideMenuLayoutText_02080b2c(void* menuLayout, int textId);
@@ -48,7 +48,7 @@ extern "C" ARM void FillMemberInfoPanelProfile_ov003_02167e28(struct Struct_ov00
 #if defined(jpn)
     int vocationWidth = (func_020d2ff0(FindMenuLayoutTextStringIdString_02081010(menuLayout, 2)) >> 1) * 10;
 #else
-    int vocationWidth = func_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, 2), 0);
+    int vocationWidth = GetTextWidth_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, 2), 0);
 #endif
     short vocationX;
     short vocationY;

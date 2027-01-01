@@ -31,30 +31,30 @@ struct Struct_020fdc20_8 {
 };
 extern struct Struct_020fdc20_8 gZoneFeatureScriptContext_020fdc20;
 
-// USA: func_0201d530
-extern "C" ARM int func_0201d530(Script::Parameter* arg0, int) {
-    struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
-    struct Struct_0201d530_2 var1;
-    int var2[3];
+// USA: RunAppendZoneFeatureAsCurrentCommand_0201d530
+extern "C" ARM int RunAppendZoneFeatureAsCurrentCommand_0201d530(Script::Parameter* params, int) {
+    struct Struct_0201c1c8* typeParam = (struct Struct_0201c1c8*)params;
+    struct Struct_0201d530_2 feature;
+    int paramVector[3];
 
-    ((Struct_020134e0::Struct_02018300*)((char*)&var1))->func_0201d424();
-    var1.type_4_ = ((Script::Parameter*)var0)->ToInt();
+    ((Struct_020134e0::Struct_02018300*)((char*)&feature))->func_0201d424();
+    feature.type_4_ = ((Script::Parameter*)typeParam)->ToInt();
 
-    struct Struct_0201d530* var3 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)var0 + 8)))->ToVec3fix((Vector3i*)var2);
-    *(Vector3i*)var1.center_8_ = *(Vector3i const*)var2;
+    struct Struct_0201d530* featureParam = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)typeParam + 8)))->ToVec3fix((Vector3i*)paramVector);
+    *(Vector3i*)feature.center_8_ = *(Vector3i const*)paramVector;
 
-    var3 = (extern Struct_0201d530*)((Script::Parameter*)var3)->ToVec3fix((Vector3i*)var2);
-    *(Vector3i*)var1.size_14_ = *(Vector3i const*)var2;
+    featureParam = (extern Struct_0201d530*)((Script::Parameter*)featureParam)->ToVec3fix((Vector3i*)paramVector);
+    *(Vector3i*)feature.size_14_ = *(Vector3i const*)paramVector;
 
-    var1.angle_22_ = (short)fix32ReduceAngle0To2Pi((int)(4096.0f * ((Script::Parameter*)var3)->ToFloat()));
-    var1.facing_20_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)var3 + 8)))->ToFloat());
+    feature.angle_22_ = (short)fix32ReduceAngle0To2Pi((int)(4096.0f * ((Script::Parameter*)featureParam)->ToFloat()));
+    feature.facing_20_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)featureParam + 8)))->ToFloat());
 
-    int var4 = var1.size_14_[0] / 2;
-    int var5 = var1.size_14_[2] / 2;
-    int var6 = inline_0201d530(var5, var5);
-    int var7 = inline_0201d530(var4, var4);
-    var1.maxDistanceSq_24_ = var7 + var6;
+    int halfSizeX = feature.size_14_[0] / 2;
+    int halfSizeZ = feature.size_14_[2] / 2;
+    int halfSizeZSq = inline_0201d530(halfSizeZ, halfSizeZ);
+    int halfSizeXSq = inline_0201d530(halfSizeX, halfSizeX);
+    feature.maxDistanceSq_24_ = halfSizeXSq + halfSizeZSq;
 
-    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(*(Struct_020134e0::Struct_02018300*)&var1);
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(*(Struct_020134e0::Struct_02018300*)&feature);
     return 1;
 }

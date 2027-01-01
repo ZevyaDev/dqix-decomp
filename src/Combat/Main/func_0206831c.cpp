@@ -12,39 +12,39 @@ struct Struct_020e7e5c {
     void (*pHandler_4_)(signed char*, signed char**, void*, int);
 };
 extern Struct_020e7e5c gValueTagHandlers_020e7e5c[];
-// USA: func_0206831c
-extern "C" ARM void func_0206831c(void* arg0, signed char* arg1, signed char* arg2) {
-    signed char* var0;
-    if (!arg1 || !arg2) return;
-    var0 = arg2;
+// USA: ExpandMessageValueTags_0206831c
+extern "C" ARM void ExpandMessageValueTags_0206831c(void* window, signed char* text, signed char* outText) {
+    signed char* writePosition;
+    if (!text || !outText) return;
+    writePosition = outText;
     while (1) {
-        if (!*arg1) break;
-        if (*arg1 == '<') {
-            signed char* var1 = (signed char*)func_020424ac((char*)arg1);
-            if (var1) {
-                int var2 = 0;
-                Struct_020e7e5c* var3 = gValueTagHandlers_020e7e5c;
-                signed char* var4 = arg1 + 1;
-                while (var3->pTagName_0_) {
-                    if (StringStartsWith_020d857c(var4, var3->pTagName_0_)) {
-                        if (var3->pHandler_4_) {
-                            int var5 = 0;
-                            int var6 = func_020d2ff0((char*)var3->pTagName_0_);
-                            signed char var7 = var4[var6];
-                            if (var7 >= '1' && var7 <= '9') var5 = ParseDecimal_02005a94((char*)var4 + var6) - 1;
-                            var3->pHandler_4_(var4, &var0, arg0, var5);
+        if (!*text) break;
+        if (*text == '<') {
+            signed char* tagEnd = (signed char*)func_020424ac((char*)text);
+            if (tagEnd) {
+                int isTagFound = 0;
+                Struct_020e7e5c* tagHandler = gValueTagHandlers_020e7e5c;
+                signed char* tagText = text + 1;
+                while (tagHandler->pTagName_0_) {
+                    if (StringStartsWith_020d857c(tagText, tagHandler->pTagName_0_)) {
+                        if (tagHandler->pHandler_4_) {
+                            int valueIndex = 0;
+                            int tagNameLength = func_020d2ff0((char*)tagHandler->pTagName_0_);
+                            signed char nextCharacter = tagText[tagNameLength];
+                            if (nextCharacter >= '1' && nextCharacter <= '9') valueIndex = ParseDecimal_02005a94((char*)tagText + tagNameLength) - 1;
+                            tagHandler->pHandler_4_(tagText, &writePosition, window, valueIndex);
                         }
-                        arg1 = var1 + 1;
-                        var2 = 1;
+                        text = tagEnd + 1;
+                        isTagFound = 1;
                         break;
                     }
-                    var3++;
+                    tagHandler++;
                 }
-                if (var2) continue;
+                if (isTagFound) continue;
             }
         }
-        *var0 = *arg1++;
-        var0++;
+        *writePosition = *text++;
+        writePosition++;
     }
-    *var0 = *arg1;
+    *writePosition = *text;
 }

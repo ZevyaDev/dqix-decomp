@@ -17,7 +17,7 @@ extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" struct Struct_ov016_0218e240* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" void DrawMovieSubtitleGlyph_ov016_0218e17c(unsigned short* backBuffer, int x, int y, void* glyph, int color, int font);
 
 // USA: DrawMovieSubtitle_ov016_0218e240
@@ -48,11 +48,11 @@ extern "C" ARM void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer,
             __clear(textCopy, 0x200);
             sprintf(textCopy, text);
             memset(textCopy + firstLineLength, 0, firstNewlineLength);
-            lineStartX[0] = (0x100 - func_020420e8(textCopy, 1)) >> 1;
-            lineStartX[1] = (0x100 - func_020420e8(textCopy + (firstLineLength + firstNewlineLength), 1)) >> 1;
+            lineStartX[0] = (0x100 - GetTextWidth_020420e8(textCopy, 1)) >> 1;
+            lineStartX[1] = (0x100 - GetTextWidth_020420e8(textCopy + (firstLineLength + firstNewlineLength), 1)) >> 1;
             glyphY -= 0xe;
         } else {
-            lineStartX[0] = (0x100 - func_020420e8(text, 1)) >> 1;
+            lineStartX[0] = (0x100 - GetTextWidth_020420e8(text, 1)) >> 1;
         }
     }
 

@@ -51,7 +51,7 @@ extern "C" int GetPartyMemberRevocationCount_ov023_021e4250(char*);
 extern const char gRevocationCountTagFormat_ov023_021fdcd8[];
 extern "C" {
 void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02045cac*, const char*, unsigned short*, int);
-int func_020420e8(const char*, int);
+int GetTextWidth_020420e8(const char*, int);
 int GetHaloObject_ov017_021bdbcc(GameResources*);
 void __clear(void*, unsigned int);
 int sprintf(char*, const char*, ...);
@@ -84,7 +84,7 @@ extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e
         if (partyMemberBase != 0) {
             char* memberName = partyMemberBase->pName_134_;
             ConvertTextToMessageGlyphs_02045d14(messageWindow, memberName, nameGlyphs[i], 0);
-            equipMenu->nameX_580_[i] = 35 - func_020420e8(memberName, 0) / 2;
+            equipMenu->nameX_580_[i] = 35 - GetTextWidth_020420e8(memberName, 0) / 2;
             short vocationStringId = partyMemberBase->pPartyMemberData_150_->vocation_950_ + 500;
             if (GetHaloObject_ov017_021bdbcc(GetGameResources())) vocationStringId = 500;
             if (inline_ov023_021e49a4(partyMemberBase->pStatus_130_) <= 0) {

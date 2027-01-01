@@ -25,14 +25,14 @@ struct Struct_0204cd60 {
     short cursorMarkY_be_;
     char unknown_c0_[5];
     unsigned char flags_c5_;
-    unsigned char unknown_c6_;
+    unsigned char framedEntryLeftOffset_c6_;
     unsigned char fontSize_c7_;
     char unknown_c8_[0x10];
     unsigned char unknown_d8_0_ : 2;
     unsigned char isCharacterDataKept_d8_2_ : 1;
     unsigned char unknown_d8_3_ : 5;
     char unknown_d9_[2];
-    signed char unknown_db_[4];
+    signed char margins_db_[4];
 };
 
 struct Struct_0204cd60_2 {
@@ -44,7 +44,7 @@ struct Struct_0204cd60_2 {
 };
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" Struct_0204cd60_2* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
@@ -99,354 +99,354 @@ static inline void inline_01ff8b48(Struct_0204cd60* arg0, short arg1, short arg2
     arg0->cursorMarkY_be_ = arg2;
 }
 
-// USA: func_0204cd60
-extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2, short arg3) {
-    char* var0;
-    short var1[8];
-    char var2[0x100];
-    int var3;
-    short var4;
-    short var5;
-    unsigned char* var6;
-    short var7;
-    unsigned char* var8;
-    short var9;
-    Struct_0204cd60_2* var10;
-    unsigned char var11;
-    int var12;
-    int var13;
-    short var14;
-    short var15;
-    short var16;
-    short var17, var18, var19, var20, var21, var22;
-    int var23;
-    int var24, var25, var26, var27;
-    int var28;
-    short var29, var30, var31, var32;
-    int var33;
-    short var34;
-    short var35;
-    int var36;
-    int var37, var38, var39, var40;
-    int var41;
-    short var42, var43, var44, var45;
-    short var46, var47, var48, var49;
-    unsigned char var50;
-    int var51;
-    char* var52;
+// USA: DrawTextWindowText_0204cd60
+extern "C" ARM void DrawTextWindowText_0204cd60(Struct_0204cd60* textWindow, char* formattedText, short borderWidth, short font) {
+    char* tagReadPosition;
+    short tagValues[8];
+    char rightAlignedText[0x100];
+    int entryIndex;
+    short x;
+    short y;
+    unsigned char* rowCharacterData;
+    short bytesPerRow;
+    unsigned char* characterData;
+    short bytesPerLine;
+    Struct_0204cd60_2* glyph;
+    unsigned char previousGlyphIndex;
+    int kerningGlyphIndex;
+    int selectedEntryIndex;
+    short isInTitle;
+    short squareMarkCount;
+    short squareMarkSize;
+    short hasEntryOutline, outlinedEntryWidth, outlineLeftMargin, outlineTopMargin, outlineRightMargin, outlineBottomMargin;
+    int cursorEntryIndex;
+    int upMarkAboveEntryIndex, upMarkBelowEntryIndex, downMarkAboveEntryIndex, downMarkBelowEntryIndex;
+    int framedEntryIndex;
+    short frameLeftMargin, frameTopMargin, frameRightMargin, frameBottomMargin;
+    int fontSize;
+    short rightAlignX;
+    short lineAdvance;
+    int fillColorIndex;
+    int highNibbleTextColor, textColor, savedHighNibbleTextColor, savedTextColor;
+    int isTagParsed;
+    short entryX, entryWidth, entryY, entryHeight;
+    short outlineLeft, outlineRight, outlineTop, outlineBottom;
+    unsigned char advance;
+    int character;
+    char* textPosition;
 
-    var52 = arg1;
-    if (var52 == 0) return;
+    textPosition = formattedText;
+    if (textPosition == 0) return;
 
-    var14 = 0;
-    var11 = 0xff;
-    arg0->flags_c5_ &= ~2;
-    var13 = -1;
-    var7 = (arg0->width_a8_ << 3) >> 1;
-    var35 = arg0->lineHeight_b6_;
-    var9 = var35 * var7;
-    var5 = arg0->textY_b2_;
-    var8 = arg0->pCharacterData_8_;
-    var6 = var8 + var5 * var7;
-    var15 = var14;
-    var16 = var14;
-    var17 = var14;
-    var18 = var14;
-    var19 = var14;
-    var20 = var14;
-    var21 = var14;
-    var22 = var14;
-    var28 = var27 = var23 = var26 = var25 = var24 = var13;
-    var29 = var14;
-    var30 = var14;
-    var31 = var14;
-    var32 = var14;
-    var3 = var13;
-    var33 = arg0->fontSize_c7_;
-    var4 = arg0->textX_b0_;
+    isInTitle = 0;
+    previousGlyphIndex = 0xff;
+    textWindow->flags_c5_ &= ~2;
+    selectedEntryIndex = -1;
+    bytesPerRow = (textWindow->width_a8_ << 3) >> 1;
+    lineAdvance = textWindow->lineHeight_b6_;
+    bytesPerLine = lineAdvance * bytesPerRow;
+    y = textWindow->textY_b2_;
+    characterData = textWindow->pCharacterData_8_;
+    rowCharacterData = characterData + y * bytesPerRow;
+    squareMarkCount = isInTitle;
+    squareMarkSize = isInTitle;
+    hasEntryOutline = isInTitle;
+    outlinedEntryWidth = isInTitle;
+    outlineLeftMargin = isInTitle;
+    outlineTopMargin = isInTitle;
+    outlineRightMargin = isInTitle;
+    outlineBottomMargin = isInTitle;
+    framedEntryIndex = downMarkBelowEntryIndex = cursorEntryIndex = downMarkAboveEntryIndex = upMarkBelowEntryIndex = upMarkAboveEntryIndex = selectedEntryIndex;
+    frameLeftMargin = isInTitle;
+    frameTopMargin = isInTitle;
+    frameRightMargin = isInTitle;
+    frameBottomMargin = isInTitle;
+    entryIndex = selectedEntryIndex;
+    fontSize = textWindow->fontSize_c7_;
+    x = textWindow->textX_b0_;
 
-    if (arg0->isCharacterDataKept_d8_2_) {
-        memcpy(arg0->pCharacterData_8_, (char*)GetSubBG2CharacterBase() + arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
+    if (textWindow->isCharacterDataKept_d8_2_) {
+        memcpy(textWindow->pCharacterData_8_, (char*)GetSubBG2CharacterBase() + textWindow->characterDataOffset_a0_, textWindow->characterDataSize_a4_);
     } else {
-        memset(arg0->pCharacterData_8_, 0, arg0->characterDataSize_a4_);
+        memset(textWindow->pCharacterData_8_, 0, textWindow->characterDataSize_a4_);
     }
 
-    if (arg0->flags_c5_ & 4) {
-        var36 = 0;
+    if (textWindow->flags_c5_ & 4) {
+        fillColorIndex = 0;
     } else {
-        if (!arg0->isCharacterDataKept_d8_2_) {
-            short var53 = 0;
-            short var54 = 0;
-            short var55 = arg0->width_a8_ << 3;
-            short var56 = arg0->height_aa_ << 3;
-            var54 += arg0->unknown_db_[0];
-            var56 -= arg0->unknown_db_[0] + arg0->unknown_db_[1];
-            var53 += arg0->unknown_db_[2];
-            var55 -= arg0->unknown_db_[2] + arg0->unknown_db_[3];
-            FillTextWindowRect_0204f914(arg0, 0x11, var53, var54, var55, var56);
-            DrawTextWindowCorners_0204ea5c(arg0);
+        if (!textWindow->isCharacterDataKept_d8_2_) {
+            short fillLeft = 0;
+            short fillTop = 0;
+            short fillRight = textWindow->width_a8_ << 3;
+            short fillBottom = textWindow->height_aa_ << 3;
+            fillTop += textWindow->margins_db_[0];
+            fillBottom -= textWindow->margins_db_[0] + textWindow->margins_db_[1];
+            fillLeft += textWindow->margins_db_[2];
+            fillRight -= textWindow->margins_db_[2] + textWindow->margins_db_[3];
+            FillTextWindowRect_0204f914(textWindow, 0x11, fillLeft, fillTop, fillRight, fillBottom);
+            DrawTextWindowCorners_0204ea5c(textWindow);
         }
-        var36 = 0x11;
+        fillColorIndex = 0x11;
     }
 
-    if (arg2 > 0) {
-        short var57 = arg0->width_a8_ << 3;
-        short var58 = arg0->height_aa_ << 3;
-        FillTextWindowRect_0204cc68(arg0, 3, 0, 0, var57, var58);
-        FillTextWindowRect_0204cc68(arg0, var36, (int)arg2, (int)arg2, var57 - arg2, var58 - arg2);
-    } else if (!(arg0->flags_c5_ & 0x10)) {
-        DrawTextWindowFrame_0204ecb4(arg0, 0, 0, arg0->width_a8_, arg0->height_aa_, arg0->unknown_db_);
+    if (borderWidth > 0) {
+        short pixelWidth = textWindow->width_a8_ << 3;
+        short pixelHeight = textWindow->height_aa_ << 3;
+        FillTextWindowRect_0204cc68(textWindow, 3, 0, 0, pixelWidth, pixelHeight);
+        FillTextWindowRect_0204cc68(textWindow, fillColorIndex, (int)borderWidth, (int)borderWidth, pixelWidth - borderWidth, pixelHeight - borderWidth);
+    } else if (!(textWindow->flags_c5_ & 0x10)) {
+        DrawTextWindowFrame_0204ecb4(textWindow, 0, 0, textWindow->width_a8_, textWindow->height_aa_, textWindow->margins_db_);
     }
 
-    var37 = 0xf0;
-    var38 = 0xf;
-    var39 = var37;
-    var40 = var38;
+    highNibbleTextColor = 0xf0;
+    textColor = 0xf;
+    savedHighNibbleTextColor = highNibbleTextColor;
+    savedTextColor = textColor;
 
-    while ((var51 = *var52) != 0) {
-        int var59 = var52[1];
-        if ((var51 == '\\' && var59 == 'n') || (var51 == '\r' && var59 == '\n')) {
-            var5 += var35;
-            var4 = arg0->textX_b0_;
-            var52 += 2;
-            var6 += var9;
+    while ((character = *textPosition) != 0) {
+        int nextCharacter = textPosition[1];
+        if ((character == '\\' && nextCharacter == 'n') || (character == '\r' && nextCharacter == '\n')) {
+            y += lineAdvance;
+            x = textWindow->textX_b0_;
+            textPosition += 2;
+            rowCharacterData += bytesPerLine;
             continue;
         }
-        if (var51 == '\n') {
-            var5 += var35;
-            var4 = arg0->textX_b0_;
-            var52 += 1;
-            var6 += var9;
+        if (character == '\n') {
+            y += lineAdvance;
+            x = textWindow->textX_b0_;
+            textPosition += 1;
+            rowCharacterData += bytesPerLine;
             continue;
         }
-        if (var51 == '<') {
-            var41 = 1;
-            var0 = var52 + 1;
-            if (ParseTextTag_0204fc40(arg0, &var0, gFontSizeTag_020f0248, var1, 1)) {
-                switch (var1[0]) {
+        if (character == '<') {
+            isTagParsed = 1;
+            tagReadPosition = textPosition + 1;
+            if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gFontSizeTag_020f0248, tagValues, 1)) {
+                switch (tagValues[0]) {
                 case 8:
-                    var33 = 8;
-                    var35 = 9;
+                    fontSize = 8;
+                    lineAdvance = 9;
                     break;
                 case 12:
-                    var33 = 12;
-                    var35 = 13;
+                    fontSize = 12;
+                    lineAdvance = 13;
                     break;
                 default:
-                    var33 = 10;
-                    var35 = arg0->lineHeight_b6_;
+                    fontSize = 10;
+                    lineAdvance = textWindow->lineHeight_b6_;
                     break;
                 }
-                if (arg0->lineAdvanceOverride_ba_ != 0) var35 = arg0->lineAdvanceOverride_ba_;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gXPositionTag_020f024e, var1, 1)) {
-                var4 = var1[0];
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gYPositionTag_020f0251, var1, 1)) {
-                var5 = var1[0];
-                var6 = var8 + var7 * var5;
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gXYPositionTag_020f0254, var1, 2)) {
-                var5 = var1[1];
-                var4 = var1[0];
-                var6 = var8 + var7 * var5;
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gXOffsetTag_020f0258, var1, 1)) {
-                var4 += var1[0];
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gYOffsetTag_020f025b, var1, 1)) {
-                var6 += var7 * var1[0];
-                var5 += var1[0];
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gXYOffsetTag_020f025e, var1, 2)) {
-                var4 += var1[0];
-                var5 += var1[1];
-                var6 += var7 * var1[1];
-                var11 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gHorizontalLineTag_020f0262, var1, 1)) {
-                DrawTextWindowHorizontalLine_0204f3bc(arg0, var1[0]);
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gHorizontalSegmentTag_020f0268, var1, 4)) {
-                FillTextWindowRect_0204cc68(arg0, (unsigned char)var1[0], var1[1], var1[3], var1[2], var1[3] + 1);
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gVerticalSegmentTag_020f026f, var1, 4)) {
-                FillTextWindowRect_0204cc68(arg0, (unsigned char)var1[0], var1[1], var1[2], var1[1] + 1, var1[3]);
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f0276, var1, 0)) {
-                var37 = 0xf0;
-                var38 = 0xf;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f027c, var1, 0)) {
-                var37 = 0xd0;
-                var38 = 0xd;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f0283, var1, 0)) {
-                var37 = 0xb0;
-                var38 = 0xb;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gRedTextColorTag_020f0288, var1, 0)) {
-                var37 = 0x90;
-                var38 = 0x9;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gTextColorTag_020f028c, var1, 1)) {
-                var1[0] &= 0xf;
-                var37 = (unsigned char)(var1[0] << 4);
-                var38 = (unsigned char)var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gFillRectangleTag_020f0292, var1, 5)) {
-                FillTextWindowRect_0204cc68(arg0, (unsigned char)var1[0], var1[1], var1[2], var1[1] + var1[3], var1[2] + var1[4]);
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gBorderWidthTag_020f0298, var1, 1)) {
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gEntryStartTag_020f029d, var1, 1)) {
-                var3 = var1[0];
-                if (var3 >= 0 && var3 < 18) {
-                    arg0->entryXs_c_[var3] = var4;
-                    arg0->entryYs_30_[var3] = var5;
+                if (textWindow->lineAdvanceOverride_ba_ != 0) lineAdvance = textWindow->lineAdvanceOverride_ba_;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gXPositionTag_020f024e, tagValues, 1)) {
+                x = tagValues[0];
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gYPositionTag_020f0251, tagValues, 1)) {
+                y = tagValues[0];
+                rowCharacterData = characterData + bytesPerRow * y;
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gXYPositionTag_020f0254, tagValues, 2)) {
+                y = tagValues[1];
+                x = tagValues[0];
+                rowCharacterData = characterData + bytesPerRow * y;
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gXOffsetTag_020f0258, tagValues, 1)) {
+                x += tagValues[0];
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gYOffsetTag_020f025b, tagValues, 1)) {
+                rowCharacterData += bytesPerRow * tagValues[0];
+                y += tagValues[0];
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gXYOffsetTag_020f025e, tagValues, 2)) {
+                x += tagValues[0];
+                y += tagValues[1];
+                rowCharacterData += bytesPerRow * tagValues[1];
+                previousGlyphIndex = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gHorizontalLineTag_020f0262, tagValues, 1)) {
+                DrawTextWindowHorizontalLine_0204f3bc(textWindow, tagValues[0]);
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gHorizontalSegmentTag_020f0268, tagValues, 4)) {
+                FillTextWindowRect_0204cc68(textWindow, (unsigned char)tagValues[0], tagValues[1], tagValues[3], tagValues[2], tagValues[3] + 1);
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gVerticalSegmentTag_020f026f, tagValues, 4)) {
+                FillTextWindowRect_0204cc68(textWindow, (unsigned char)tagValues[0], tagValues[1], tagValues[2], tagValues[1] + 1, tagValues[3]);
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f0276, tagValues, 0)) {
+                highNibbleTextColor = 0xf0;
+                textColor = 0xf;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f027c, tagValues, 0)) {
+                highNibbleTextColor = 0xd0;
+                textColor = 0xd;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f0283, tagValues, 0)) {
+                highNibbleTextColor = 0xb0;
+                textColor = 0xb;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gRedTextColorTag_020f0288, tagValues, 0)) {
+                highNibbleTextColor = 0x90;
+                textColor = 0x9;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gTextColorTag_020f028c, tagValues, 1)) {
+                tagValues[0] &= 0xf;
+                highNibbleTextColor = (unsigned char)(tagValues[0] << 4);
+                textColor = (unsigned char)tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gFillRectangleTag_020f0292, tagValues, 5)) {
+                FillTextWindowRect_0204cc68(textWindow, (unsigned char)tagValues[0], tagValues[1], tagValues[2], tagValues[1] + tagValues[3], tagValues[2] + tagValues[4]);
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gBorderWidthTag_020f0298, tagValues, 1)) {
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gEntryStartTag_020f029d, tagValues, 1)) {
+                entryIndex = tagValues[0];
+                if (entryIndex >= 0 && entryIndex < 18) {
+                    textWindow->entryXs_c_[entryIndex] = x;
+                    textWindow->entryYs_30_[entryIndex] = y;
                 }
-                if (var3 >= 0 && var3 == var13) {
-                    var39 = var37;
-                    var40 = var38;
-                    var37 = 0xe0;
-                    var38 = 0xe;
-                } else if (var3 >= 0 && var3 == var28) {
-                    var39 = var37;
-                    var40 = var38;
-                    var37 = 0x50;
-                    var38 = 0x5;
+                if (entryIndex >= 0 && entryIndex == selectedEntryIndex) {
+                    savedHighNibbleTextColor = highNibbleTextColor;
+                    savedTextColor = textColor;
+                    highNibbleTextColor = 0xe0;
+                    textColor = 0xe;
+                } else if (entryIndex >= 0 && entryIndex == framedEntryIndex) {
+                    savedHighNibbleTextColor = highNibbleTextColor;
+                    savedTextColor = textColor;
+                    highNibbleTextColor = 0x50;
+                    textColor = 0x5;
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gEntryEndTag_020f02a0, var1, 0)) {
-                if (var3 >= 0) {
-                    if (var3 == var13 || var3 == var28) {
-                        var37 = var39;
-                        var38 = var40;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gEntryEndTag_020f02a0, tagValues, 0)) {
+                if (entryIndex >= 0) {
+                    if (entryIndex == selectedEntryIndex || entryIndex == framedEntryIndex) {
+                        highNibbleTextColor = savedHighNibbleTextColor;
+                        textColor = savedTextColor;
                     }
                 }
-                if (var3 >= 0 && var3 < 18) {
-                    arg0->entryWidths_54_[var3] = var4 - arg0->entryXs_c_[var3];
-                    arg0->entryHeights_78_[var3] = var33 + (var5 - arg0->entryYs_30_[var3]) + 1;
-                    if (arg0->entryWidths_54_[var3] < 4) arg0->entryWidths_54_[var3] = 4;
+                if (entryIndex >= 0 && entryIndex < 18) {
+                    textWindow->entryWidths_54_[entryIndex] = x - textWindow->entryXs_c_[entryIndex];
+                    textWindow->entryHeights_78_[entryIndex] = fontSize + (y - textWindow->entryYs_30_[entryIndex]) + 1;
+                    if (textWindow->entryWidths_54_[entryIndex] < 4) textWindow->entryWidths_54_[entryIndex] = 4;
                 }
-                if (var28 >= 0 && var3 == var28) {
-                    if (!(arg0->flags_c5_ & 0x10) && (var24 >= 0 || var25 >= 0 || var26 >= 0 || var27 >= 0)) {
-                        arg0->entryXs_c_[var3] -= var29 + arg0->unknown_c6_;
-                        arg0->entryYs_30_[var3] -= var30;
-                        arg0->entryWidths_54_[var3] += var29 + var31;
-                        arg0->entryHeights_78_[var3] += var30 + var32;
+                if (framedEntryIndex >= 0 && entryIndex == framedEntryIndex) {
+                    if (!(textWindow->flags_c5_ & 0x10) && (upMarkAboveEntryIndex >= 0 || upMarkBelowEntryIndex >= 0 || downMarkAboveEntryIndex >= 0 || downMarkBelowEntryIndex >= 0)) {
+                        textWindow->entryXs_c_[entryIndex] -= frameLeftMargin + textWindow->framedEntryLeftOffset_c6_;
+                        textWindow->entryYs_30_[entryIndex] -= frameTopMargin;
+                        textWindow->entryWidths_54_[entryIndex] += frameLeftMargin + frameRightMargin;
+                        textWindow->entryHeights_78_[entryIndex] += frameTopMargin + frameBottomMargin;
                     }
-                    arg0->flags_c5_ |= 2;
+                    textWindow->flags_c5_ |= 2;
                 }
-                if (!(arg0->flags_c5_ & 0x10) && var17 != 0) {
-                    arg0->entryWidths_54_[var3] = var18;
-                    var42 = arg0->entryXs_c_[var3];
-                    var43 = arg0->entryWidths_54_[var3];
-                    var44 = arg0->entryYs_30_[var3];
-                    var45 = arg0->entryHeights_78_[var3];
-                    var46 = var42 - var19;
-                    var47 = var21 + (var42 + var43);
-                    var48 = var44 - var20;
-                    var49 = var22 + (var44 + var45);
-                    FillTextWindowRect_0204cc68(arg0, 3, var46 + 1, var48, var47 - 1, var48 + 1);
-                    FillTextWindowRect_0204cc68(arg0, 3, var46 + 1, var49 - 1, var47 - 1, var49);
-                    FillTextWindowRect_0204cc68(arg0, 3, var46, var48 + 1, var46 + 1, var49 - 1);
-                    FillTextWindowRect_0204cc68(arg0, 3, var47 - 1, var48 + 1, var47, var49 - 1);
+                if (!(textWindow->flags_c5_ & 0x10) && hasEntryOutline != 0) {
+                    textWindow->entryWidths_54_[entryIndex] = outlinedEntryWidth;
+                    entryX = textWindow->entryXs_c_[entryIndex];
+                    entryWidth = textWindow->entryWidths_54_[entryIndex];
+                    entryY = textWindow->entryYs_30_[entryIndex];
+                    entryHeight = textWindow->entryHeights_78_[entryIndex];
+                    outlineLeft = entryX - outlineLeftMargin;
+                    outlineRight = outlineRightMargin + (entryX + entryWidth);
+                    outlineTop = entryY - outlineTopMargin;
+                    outlineBottom = outlineBottomMargin + (entryY + entryHeight);
+                    FillTextWindowRect_0204cc68(textWindow, 3, outlineLeft + 1, outlineTop, outlineRight - 1, outlineTop + 1);
+                    FillTextWindowRect_0204cc68(textWindow, 3, outlineLeft + 1, outlineBottom - 1, outlineRight - 1, outlineBottom);
+                    FillTextWindowRect_0204cc68(textWindow, 3, outlineLeft, outlineTop + 1, outlineLeft + 1, outlineBottom - 1);
+                    FillTextWindowRect_0204cc68(textWindow, 3, outlineRight - 1, outlineTop + 1, outlineRight, outlineBottom - 1);
                 }
-                var3 = -1;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f02a3, var1, 2)) {
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gFramedEntryTag_020f02aa, var1, 5)) {
-                var28 = var1[0];
-                var29 = var1[1];
-                var30 = var1[2];
-                var31 = var1[3];
-                var32 = var1[4];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gCursorEntryTag_020f02b1, var1, 1)) {
-                var23 = var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gUpMarkAboveTag_020f02b9, var1, 3)) {
-                var24 = (signed char)var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gUpMarkBelowTag_020f02bd, var1, 3)) {
-                var25 = (signed char)var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gDownMarkAboveTag_020f02c1, var1, 3)) {
-                var26 = (signed char)var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f02c5, var1, 3)) {
-                var27 = (signed char)var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gEntryOutlineTag_020f02c9, var1, 5)) {
-                var17 = 1;
-                var18 = var1[0];
-                var19 = var1[1];
-                var20 = var1[2];
-                var21 = var1[3];
-                var22 = var1[4];
-                if (var18 == 0) var17 = 0;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gSquareMarksTag_020f02cf, var1, 2)) {
-                var15 = var1[0];
-                var16 = var1[1];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gTitleTag_020f02d4, var1, 1)) {
-                var14 = 1;
-                DrawTextWindowHorizontalLine_0204f3bc(arg0, var1[0]);
-                var6 = var8 + arg0->textY_b2_ * var7;
-                var5 = (var1[0] - 10) >> 1;
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gTitleEndTag_020f02db, var1, 0)) {
-                if (var14 != 0) {
-                    var5 = arg0->textY_b2_;
-                    var4 = arg0->textX_b0_;
-                    var6 = var8 + var5 * var7;
-                    var14 = 0;
+                entryIndex = -1;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f02a3, tagValues, 2)) {
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gFramedEntryTag_020f02aa, tagValues, 5)) {
+                framedEntryIndex = tagValues[0];
+                frameLeftMargin = tagValues[1];
+                frameTopMargin = tagValues[2];
+                frameRightMargin = tagValues[3];
+                frameBottomMargin = tagValues[4];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gCursorEntryTag_020f02b1, tagValues, 1)) {
+                cursorEntryIndex = tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gUpMarkAboveTag_020f02b9, tagValues, 3)) {
+                upMarkAboveEntryIndex = (signed char)tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gUpMarkBelowTag_020f02bd, tagValues, 3)) {
+                upMarkBelowEntryIndex = (signed char)tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gDownMarkAboveTag_020f02c1, tagValues, 3)) {
+                downMarkAboveEntryIndex = (signed char)tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f02c5, tagValues, 3)) {
+                downMarkBelowEntryIndex = (signed char)tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gEntryOutlineTag_020f02c9, tagValues, 5)) {
+                hasEntryOutline = 1;
+                outlinedEntryWidth = tagValues[0];
+                outlineLeftMargin = tagValues[1];
+                outlineTopMargin = tagValues[2];
+                outlineRightMargin = tagValues[3];
+                outlineBottomMargin = tagValues[4];
+                if (outlinedEntryWidth == 0) hasEntryOutline = 0;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gSquareMarksTag_020f02cf, tagValues, 2)) {
+                squareMarkCount = tagValues[0];
+                squareMarkSize = tagValues[1];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gTitleTag_020f02d4, tagValues, 1)) {
+                isInTitle = 1;
+                DrawTextWindowHorizontalLine_0204f3bc(textWindow, tagValues[0]);
+                rowCharacterData = characterData + textWindow->textY_b2_ * bytesPerRow;
+                y = (tagValues[0] - 10) >> 1;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gTitleEndTag_020f02db, tagValues, 0)) {
+                if (isInTitle != 0) {
+                    y = textWindow->textY_b2_;
+                    x = textWindow->textX_b0_;
+                    rowCharacterData = characterData + y * bytesPerRow;
+                    isInTitle = 0;
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gSelectedEntryTag_020f02e2, var1, 1)) {
-                var13 = var1[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var0, gRightAlignTag_020f02e7, var1, 1)) {
-                var4 = var1[0];
-                var11 = 0xff;
-                var34 = var4;
-                __clear(var2, 0x100);
-                char* var60 = var0;
-                char* var61 = strstr(var60, gRightAlignEndTag_020f02eb);
-                if (var61 != 0) {
-                    int var62 = var61 - var60;
-                    if (var62 < 0x100) {
-                        memcpy(var2, var60, var62);
-                        var4 -= func_020420e8(var2, arg3);
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gSelectedEntryTag_020f02e2, tagValues, 1)) {
+                selectedEntryIndex = tagValues[0];
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, gRightAlignTag_020f02e7, tagValues, 1)) {
+                x = tagValues[0];
+                previousGlyphIndex = 0xff;
+                rightAlignX = x;
+                __clear(rightAlignedText, 0x100);
+                char* rightAlignStart = tagReadPosition;
+                char* rightAlignEnd = strstr(rightAlignStart, gRightAlignEndTag_020f02eb);
+                if (rightAlignEnd != 0) {
+                    int rightAlignedLength = rightAlignEnd - rightAlignStart;
+                    if (rightAlignedLength < 0x100) {
+                        memcpy(rightAlignedText, rightAlignStart, rightAlignedLength);
+                        x -= GetTextWidth_020420e8(rightAlignedText, font);
                     }
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var0, data_020f02f1, var1, 0)) {
-                var4 = var34;
-                var11 = 0xff;
+            } else if (ParseTextTag_0204fc40(textWindow, &tagReadPosition, data_020f02f1, tagValues, 0)) {
+                x = rightAlignX;
+                previousGlyphIndex = 0xff;
             } else {
-                var41 = 0;
+                isTagParsed = 0;
             }
-            if (var41) {
-                var52 = var0;
+            if (isTagParsed) {
+                textPosition = tagReadPosition;
                 continue;
             }
         }
-        var50 = gFontDefaultWidths_020e7bdc[arg3] + 1;
-        int var63 = FindFontGlyphIndex_020424e4((int)var52, arg3);
-        if (var63 >= 0) {
-            var12 = var63 & 0xff;
-            var10 = GetFontGlyph_020425b4(var63, arg3);
-            var4 += GetFontKerning_020425e4(var11, var12, arg3);
-            DrawTextWindowGlyph_0204df9c(arg0, var10, var4, var5, var38, arg3);
-            var11 = var12;
-            var50 = (unsigned char)(var10->width_4_ + 1);
-            var52 += var10->codeLength_5_0_;
+        advance = gFontDefaultWidths_020e7bdc[font] + 1;
+        int glyphIndex = FindFontGlyphIndex_020424e4((int)textPosition, font);
+        if (glyphIndex >= 0) {
+            kerningGlyphIndex = glyphIndex & 0xff;
+            glyph = GetFontGlyph_020425b4(glyphIndex, font);
+            x += GetFontKerning_020425e4(previousGlyphIndex, kerningGlyphIndex, font);
+            DrawTextWindowGlyph_0204df9c(textWindow, glyph, x, y, textColor, font);
+            previousGlyphIndex = kerningGlyphIndex;
+            advance = (unsigned char)(glyph->width_4_ + 1);
+            textPosition += glyph->codeLength_5_0_;
         } else {
-            if (var51 != ' ') {
-                DrawTextWindowGlyph_0204df9c(arg0, GetFontGlyph_020425b4(0, arg3), var4, var5, var38, arg3);
+            if (character != ' ') {
+                DrawTextWindowGlyph_0204df9c(textWindow, GetFontGlyph_020425b4(0, font), x, y, textColor, font);
             }
-            var52++;
+            textPosition++;
         }
-        var4 += var50;
+        x += advance;
     }
 
-    { int var64 = 0; if (var64) DrawTextWindowPageArrows_0204fae8((Struct_0204cd60*)var6); }
-    if (arg0->flags_c5_ & 8) DrawTextWindowPageArrows_0204fae8(arg0);
-    if (!(arg0->flags_c5_ & 0x10)) {
-        if (var28 >= 0) arg0->flags_c5_ |= 2;
-        if (var23 >= 0) {
-            short var65 = arg0->entryXs_c_[var23] - 8;
-            short var66 = arg0->entryYs_30_[var23] - 1;
-            arg0->cursorMarkX_bc_ = var65;
-            arg0->cursorMarkY_be_ = var66;
-            DrawTextWindowCursorMark_0204fa0c(arg0, var65, var66);
+    { int var64 = 0; if (var64) DrawTextWindowPageArrows_0204fae8((Struct_0204cd60*)rowCharacterData); }
+    if (textWindow->flags_c5_ & 8) DrawTextWindowPageArrows_0204fae8(textWindow);
+    if (!(textWindow->flags_c5_ & 0x10)) {
+        if (framedEntryIndex >= 0) textWindow->flags_c5_ |= 2;
+        if (cursorEntryIndex >= 0) {
+            short cursorMarkX = textWindow->entryXs_c_[cursorEntryIndex] - 8;
+            short cursorMarkY = textWindow->entryYs_30_[cursorEntryIndex] - 1;
+            textWindow->cursorMarkX_bc_ = cursorMarkX;
+            textWindow->cursorMarkY_be_ = cursorMarkY;
+            DrawTextWindowCursorMark_0204fa0c(textWindow, cursorMarkX, cursorMarkY);
         }
     }
-    if (var15 > 0 && var16 > 0) {
-        short var67 = var5 + var33;
-        short var68 = (short)(arg0->width_a8_ << 3) - (var16 * 2 + 2);
-        short var69 = var67 - var16;
-        short var70;
-        for (var70 = 0; var70 < var15; var70++) {
-            FillTextWindowRect_0204cc68(arg0, 0xf, var68, var69, var68 + var16, var69 + var16);
-            var68 -= var16 * 2;
+    if (squareMarkCount > 0 && squareMarkSize > 0) {
+        short lineBottom = y + fontSize;
+        short markLeft = (short)(textWindow->width_a8_ << 3) - (squareMarkSize * 2 + 2);
+        short markTop = lineBottom - squareMarkSize;
+        short i;
+        for (i = 0; i < squareMarkCount; i++) {
+            FillTextWindowRect_0204cc68(textWindow, 0xf, markLeft, markTop, markLeft + squareMarkSize, markTop + squareMarkSize);
+            markLeft -= squareMarkSize * 2;
         }
     }
 }

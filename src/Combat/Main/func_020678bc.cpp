@@ -2,7 +2,6 @@
 
 #if defined(jpn)
 #include "Resource/MessageSystem.h"
-#define func_020678bc func_0206917c
 #else
 enum { Enum_020678bc_120 = 0x78, Enum_020678bc_76 = 0x4c, Enum_020678bc_88 = 0x58, Enum_020678bc_144 = 0x90, Enum_020678bc_6605 = 0x19cd, Enum_020678bc_64 = 0x40, Enum_020678bc_2388 = 0x954 };
 #endif
@@ -25,66 +24,66 @@ extern "C" void ResetChoiceList_0205c840(char* choiceList);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern char gSoundEffectManager_02108760;
 
-// JPN: func_0206917c
-// USA: func_020678bc
+// JPN: HandleMessageYesNoChoice_020678bc
+// USA: HandleMessageYesNoChoice_020678bc
 #if defined(jpn)
-extern "C" ARM void func_020678bc(MessageWindow_02021b84* arg0, int arg1) {
-    int var0 = arg0->typingPosition_78_;
-    unsigned short* var1 = arg0->pGlyphCodes_4c_;
+extern "C" ARM void HandleMessageYesNoChoice_020678bc(MessageWindow_02021b84* window, int choice) {
+    int typingPosition = window->typingPosition_78_;
+    unsigned short* glyphCodes = window->pGlyphCodes_4c_;
 #else
-extern "C" ARM void func_020678bc(char* arg0, int arg1) {
-    int var0 = *(int*)(arg0 + Enum_020678bc_120);
-    unsigned short* var1 = *(unsigned short**)(arg0 + Enum_020678bc_76);
+extern "C" ARM void HandleMessageYesNoChoice_020678bc(char* window, int choice) {
+    int typingPosition = *(int*)(window + Enum_020678bc_120);
+    unsigned short* glyphCodes = *(unsigned short**)(window + Enum_020678bc_76);
 #endif
-    unsigned short var2 = var1[var0];
-    int var3 = (var2 == 0xff06);
-    int var4 = (var2 == 0xff07);
+    unsigned short glyphCode = glyphCodes[typingPosition];
+    int isYesAndNoSilent = (glyphCode == 0xff06);
+    int isOnlyNoSilent = (glyphCode == 0xff07);
 
-    switch (arg1) {
+    switch (choice) {
     case 0:
-        ReleaseMessageTextGlyphs_0206b104(arg0);
-        if (!var3) {
+        ReleaseMessageTextGlyphs_0206b104(window);
+        if (!isYesAndNoSilent) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
 #if defined(jpn)
-        func_0206cbe8(arg0, 0xff14, arg0->unknown_24_);
+        func_0206cbe8(window, 0xff14, window->unknown_24_);
 #else
-        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)arg0, 0xff14, *(void**)(arg0 + Enum_020678bc_88));
+        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)window, 0xff14, *(void**)(window + Enum_020678bc_88));
 #endif
 #if defined(jpn)
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
 #else
-        ResetChoiceList_0205c840(arg0 + Enum_020678bc_144);
-        *(unsigned char*)(arg0 + Enum_020678bc_6605) = 1;
-        *(int*)(arg0 + Enum_020678bc_64) = 0;
+        ResetChoiceList_0205c840(window + Enum_020678bc_144);
+        *(unsigned char*)(window + Enum_020678bc_6605) = 1;
+        *(int*)(window + Enum_020678bc_64) = 0;
 #endif
         return;
     case 1:
-        if (!var3 && !var4) {
+        if (!isYesAndNoSilent && !isOnlyNoSilent) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
     case -2:
 #if defined(jpn)
-        arg0->scrollAndChoiceState_94c_[2] = 1;
+        window->scrollAndChoiceState_94c_[2] = 1;
 #else
-        *(int*)(arg0 + Enum_020678bc_2388) = 1;
+        *(int*)(window + Enum_020678bc_2388) = 1;
 #endif
-        ReleaseMessageTextGlyphs_0206b104(arg0);
+        ReleaseMessageTextGlyphs_0206b104(window);
 #if defined(jpn)
-        func_0206cbe8(arg0, 0xff15, arg0->unknown_24_);
+        func_0206cbe8(window, 0xff15, window->unknown_24_);
 #else
-        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)arg0, 0xff15, *(void**)(arg0 + Enum_020678bc_88));
+        LoadMessagePageAtControlCode_0206b2c8((Struct_020678bc*)window, 0xff15, *(void**)(window + Enum_020678bc_88));
 #endif
 #if defined(jpn)
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
 #else
-        ResetChoiceList_0205c840(arg0 + Enum_020678bc_144);
-        *(unsigned char*)(arg0 + Enum_020678bc_6605) = 1;
-        *(int*)(arg0 + Enum_020678bc_64) = 0;
+        ResetChoiceList_0205c840(window + Enum_020678bc_144);
+        *(unsigned char*)(window + Enum_020678bc_6605) = 1;
+        *(int*)(window + Enum_020678bc_64) = 0;
 #endif
         return;
     default:
@@ -93,6 +92,5 @@ extern "C" ARM void func_020678bc(char* arg0, int arg1) {
 }
 
 #if defined(jpn)
-#undef func_020678bc
 #undef ResetChoiceList_0205c840
 #endif

@@ -9,7 +9,6 @@ extern unsigned char g_fileScratchSpace[0x30000];
 #include "Resource/ActionDataTables.h"
 
 #if defined(jpn)
-#define func_02079cf8 func_0207ab68
 #define data_020f0e28 data_020f0eee
 #endif
 
@@ -29,55 +28,55 @@ extern const char data_020f0e28[];
 
 #pragma opt_propagation off
 #if defined(jpn)
-// JPN: func_0207ab68
-extern "C" ARM void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* arg1) {
+// JPN: LoadBattleActionTables_02079cf8
+extern "C" ARM void LoadBattleActionTables_02079cf8(ActionTables_02108e10* actionTables, SafeAllocator* allocator) {
 #else
-// USA: func_02079cf8
-extern "C" ARM void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* arg1, SafeAllocator* arg2) {
+// USA: LoadBattleActionTables_02079cf8
+extern "C" ARM void LoadBattleActionTables_02079cf8(ActionTables_02108e10* actionTables, SafeAllocator* allocator, SafeAllocator* stringsAllocator) {
 #endif
-    unsigned int var0;
-    unsigned char* var1;
-    var1 = g_fileScratchSpace;
-    int var2 = sizeof(g_fileScratchSpace);
-    GPCReadPair var3;
-    InitGPCReadPair_02079a3c(&var3);
+    unsigned int headerSize;
+    unsigned char* scratchSpace;
+    scratchSpace = g_fileScratchSpace;
+    int remainingSize = sizeof(g_fileScratchSpace);
+    GPCReadPair readPair;
+    InitGPCReadPair_02079a3c(&readPair);
 
-    unsigned int var4;
+    unsigned int decompressedLength;
 
-    const char* var5 = gBattleActionDataPath_020f0e02;
-    bool var6 = LoadAndDecompressGPCHeaderAndInnerFileInfo(&var3.pGPCFile, &var3.machine, var5, var1, &var4, var2, false, NULL);
-    if (var6) {
-        unsigned int var7 = 0;
-        var0 = var4;
-        var2 -= var0;
+    const char* gpcFilePath = gBattleActionDataPath_020f0e02;
+    bool isLoaded = LoadAndDecompressGPCHeaderAndInnerFileInfo(&readPair.pGPCFile, &readPair.machine, gpcFilePath, scratchSpace, &decompressedLength, remainingSize, false, NULL);
+    if (isLoaded) {
+        unsigned int fileSize = 0;
+        headerSize = decompressedLength;
+        remainingSize -= headerSize;
 #if defined(jpn)
-        DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, gBattleActionDataFileName_020f0e17);
+        DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, scratchSpace + headerSize, &fileSize, remainingSize, gBattleActionDataFileName_020f0e17);
 
-        LoadActionTable_02079a58(&arg0->battleActionTable_c_, arg1, var1 + var0,
+        LoadActionTable_02079a58(&actionTables->battleActionTable_c_, allocator, scratchSpace + headerSize,
             func_02079808, 0);
 #else
-        GameState* var8 = GameState::GetInstance();
-        char var9[0x20];
-        __clear(var9, sizeof(var9));
+        GameState* gameState = GameState::GetInstance();
+        char fileName[0x20];
+        __clear(fileName, sizeof(fileName));
 
-        int var10 = func_0200fb08((Struct_02000c9c_8*)var8);
-        StringReplaceLanguageTag(gBattleActionDataFileName_020f0e17, var9, var10);
+        int language = func_0200fb08((Struct_02000c9c_8*)gameState);
+        StringReplaceLanguageTag(gBattleActionDataFileName_020f0e17, fileName, language);
 
-        DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, var9);
+        DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, scratchSpace + headerSize, &fileSize, remainingSize, fileName);
 
-        LoadActionTable_02079a58(&arg0->battleActionTable_c_, arg1, var1 + var0,
-            func_02079808, 0, arg2);
+        LoadActionTable_02079a58(&actionTables->battleActionTable_c_, allocator, scratchSpace + headerSize,
+            func_02079808, 0, stringsAllocator);
 #endif
 
-        DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, data_020f0e28);
+        DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, scratchSpace + headerSize, &fileSize, remainingSize, data_020f0e28);
 
 #if defined(jpn)
-        LoadActionDamageTable_02079bac(&arg0->battleDamageTable_24_, arg1, var1 + var0, NULL, 0);
+        LoadActionDamageTable_02079bac(&actionTables->battleDamageTable_24_, allocator, scratchSpace + headerSize, NULL, 0);
 #else
-        LoadActionDamageTable_02079bac(&arg0->battleDamageTable_24_, arg1, var1 + var0, NULL, 0, 0);
+        LoadActionDamageTable_02079bac(&actionTables->battleDamageTable_24_, allocator, scratchSpace + headerSize, NULL, 0, 0);
 #endif
     }
 
-    var3.Reset();
-    ZeroDestroyGPCPointer(&var3.pGPCFile);
+    readPair.Reset();
+    ZeroDestroyGPCPointer(&readPair.pGPCFile);
 }

@@ -57,7 +57,7 @@ extern "C" {
 void GetButtonSize_ov003_0215ec68(int, short*, short*);
 void BuildCanvasRectsFromMetatile_0205b890(Struct_ov023_021e6b8c*, int, Struct_ov023_021e6b8c_4*);
 void* memcpy(void*, const void*, unsigned int);
-int func_020420e8(const char*, int);
+int GetTextWidth_020420e8(const char*, int);
 void FillCanvasRect_0205b734(void*, short, short, short, short, short);
 int DrawCanvasText_0205b234(void*, short, short, const char*, unsigned char, unsigned char);
 void LoadToMainObjVRAM(const void*, unsigned int, unsigned int);
@@ -95,7 +95,7 @@ extern "C" ARM void DrawSelectedKeyLabel_ov023_021e6b8c(Struct_ov023_021e6b8c_7*
     unsigned char isShiftOn = profileMenu->pKeyboard_0_->isShiftOn_20_;
     const char* label = selectedKey->pLabel_4_;
     if (selectedKey->keyAction_d_ == 0 && (isShiftOn != 0 || (activeLayout & 2) != 0)) label = selectedKey->pShiftedLabel_8_;
-    int labelX = (buttonWidth - func_020420e8(label, 1)) >> 1;
+    int labelX = (buttonWidth - GetTextWidth_020420e8(label, 1)) >> 1;
     Canvas_020200c0_4 canvas;
     InitCanvas_0205b20c(&canvas);
     SetCanvasCharacterData_0205b220(&canvas, (int)profileMenu->pCharacterData_137c_);

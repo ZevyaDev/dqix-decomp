@@ -344,7 +344,7 @@ void func_02042764(const void* arg0, char* arg1, int arg2);
 void SetNoun_020e4b34(Struct_ov008_02187708_2* noun, char* singularText, char* pluralText, int singularIndefiniteArticle, int pluralIndefiniteArticle, int singularDefiniteArticle, int pluralDefiniteArticle, int gender, int isPluralOnly,
                    int isProperName, int hasInitialVowelSound, int isInitialVowelFromText);
 void func_02046608(MessageWindow_02021b84* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, int arg6);
-int func_020420e8(const char* arg0, int arg1);
+int GetTextWidth_020420e8(const char* text, int font);
 }
 
 // USA: AppendBattleRecordsHeading_ov008_02187708
@@ -459,7 +459,7 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
         y = 2;
     if (clearRecords != NULL)
     {
-        battleRecords->subMetatileX_b2c_ = (func_020420e8(textBuffer + 0x760, 0) + 0x10) << 12;
+        battleRecords->subMetatileX_b2c_ = (GetTextWidth_020420e8(textBuffer + 0x760, 0) + 0x10) << 12;
         if (y == 2)
             battleRecords->subMetatileX_b2c_ = 0xe0000;
     }

@@ -23,7 +23,7 @@ struct MessageWindow_02021b84;
 struct MessageWindow_020465c0;
 
 extern "C" void __clear(void* arg0, unsigned long arg1);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" char* func_0205ec34();
 extern "C" void ClearMessageParams_02046380(MessageWindow_02021b84* window);
 
@@ -150,7 +150,7 @@ extern "C" ARM void AppendListCompletionText_ov008_02188408(Struct_ov008_021842a
         if (nat != NULL)
             GetStringFromNAT((char*)(accoladeName), (void*)(nat), natLength, (short)clearRecords->clearAccoladeId_12_7_);
         BackgroundLoader::RemoveLockGlobal();
-        int x = (0xa0 - func_020420e8(accoladeName, 1)) / 2;
+        int x = (0xa0 - GetTextWidth_020420e8(accoladeName, 1)) / 2;
         if (x < 0)
             x = 0;
         AppendPositionTag_02041a90(buffer, x, 6);

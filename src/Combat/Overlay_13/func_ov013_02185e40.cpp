@@ -5,7 +5,7 @@
 #include "Resource/StringList.h"
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if defined(jpn)
 extern "C" void ClearMessageParams_02046380(void*);
@@ -102,7 +102,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     char header[0x200];
     __clear(header, 0x200);
 
-    int nameWidth = func_020420e8((void*)allocationWindows->unknown_6a4_, 0);
+    int nameWidth = GetTextWidth_020420e8((void*)allocationWindows->unknown_6a4_, 0);
     if (allocationWindows->unknown_6b8_ != 0) {
         int revocationStringId = (short)(allocationWindows->unknown_6b8_ + 0x12c);
         int revocationText = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(revocationStringId));
@@ -140,7 +140,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     __clear(levelText, 0x100);
     int levelLabel = ((int)GetGameString((eGameString)(0x3f3)));
     sprintf(levelText, &gLevelTextFormat_ov013_02187e3f, levelLabel, allocationWindows->unknown_6b0_);
-    int levelTextWidth = func_020420e8(levelText, 0);
+    int levelTextWidth = GetTextWidth_020420e8(levelText, 0);
 
     int var22 = nameWidth + 0x12 + levelTextWidth;
     if (allocationWindows->unknown_6b8_ != 0) var22 += 9;

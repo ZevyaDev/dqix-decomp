@@ -158,7 +158,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
 struct Struct_020200c0_2;
 
 extern "C" void FillCanvasRect_0205b734(struct Canvas_020200c0_4* canvas, int left, int top, int right, int bottom, int pixelValue);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 extern "C" void DrawCanvasTile_0205b530(struct Canvas_020200c0_4* canvas, void* tile, short left, short y, int fontSize, int color);
 extern "C" void DrawCanvasNumber_0205b674(struct Struct_020200c0_2* canvas, short x, int y, int number,
@@ -200,7 +200,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
     Struct_020200c0_8* partyMemberBase = (Struct_020200c0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, partyMemberIndex);
     if (partyMemberBase == NULL) return;
     char* name = partyMemberBase->baseStats_->unk;
-    DrawCanvasText_0205b234(&canvas, (short)((0x40 - func_020420e8(name, 0)) >> 1), 3, name, 0xf, 0);
+    DrawCanvasText_0205b234(&canvas, (short)((0x40 - GetTextWidth_020420e8(name, 0)) >> 1), 3, name, 0xf, 0);
 
     int var10;
     int var11;
@@ -229,7 +229,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
         int revocationColor = 5;
         if (var15 == 10) revocationColor = 0xd;
         const char* levelLabel = GetGameString((eGameString)(0x3f3));
-        int levelLabelWidth = func_020420e8(levelLabel, 0);
+        int levelLabelWidth = GetTextWidth_020420e8(levelLabel, 0);
         if (var12 >= 0) {
             char* vocationIconTile = (char*)GetWindowTile_020421b0((unsigned char)(var12 * 4 + 0x28));
             for (var14 = 0; var14 < 2; var14++) {
@@ -257,7 +257,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
         __clear(statusText, 0x80);
         messageWindow->pActorNoun_0_ = &noun;
         func_02046608(messageWindow, 10, statusString, statusText, 0x100, 0, 0);
-        DrawCanvasText_0205b234(&canvas, (short)((0x40 - func_020420e8(statusText, 0)) >> 1), 0x2b, statusText, var10, 0);
+        DrawCanvasText_0205b234(&canvas, (short)((0x40 - GetTextWidth_020420e8(statusText, 0)) >> 1), 0x2b, statusText, var10, 0);
     }
     WaitForVBlank_020c9820();
     CleanInvalidateCacheRange((const void*)(characterData), 0x800);

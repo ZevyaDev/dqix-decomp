@@ -56,7 +56,7 @@ struct Struct_ov012_0218ab34_3 {
 
 extern "C" Struct_ov012_0218ab34_2* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" const char* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* textWindow, int characterDataOffset, int windowId);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_ov012_0218ab34_2* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
 extern "C" void func_0204f41c(Struct_ov012_0218ab34_2* arg0, short arg1, short arg2, const char* arg3, int arg4,
@@ -80,7 +80,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218ab34_3*
     short windowX = textWindow->tileX_ac_ * 8;
     short windowY = textWindow->tileY_ae_ * 8;
     const char* title = FindStringInList_02072a68((struct StringList_02072a68_2*)profileMenu->stringList_133c_, 0xe);
-    int titleX = (0xf0 - func_020420e8(title, 1)) >> 1;
+    int titleX = (0xf0 - GetTextWidth_020420e8(title, 1)) >> 1;
 
     Struct_ov003_0215f4e4* keyboard = profileMenu->pKeyboard_0_;
     Struct_ov012_0218ab34* keyList = profileMenu->pKeyList_4_;
@@ -119,7 +119,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218ab34_3*
         if (key->keyAction_d_ != 0)
             shownLabel = label;
 
-        int labelWidth = func_020420e8(shownLabel, 1);
+        int labelWidth = GetTextWidth_020420e8(shownLabel, 1);
         GetButtonSize_ov003_0215ec68(key->sizeType_e_, &var15, &buttonHeight);
         short buttonX = key->x_0_ - windowX;
         short buttonY = key->y_2_ - windowY;

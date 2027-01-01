@@ -4,7 +4,6 @@
 
 #if defined(jpn)
 #define func_0204e3e0 func_0204f6a0
-#define func_0204cd60 func_0204daf8
 #endif
 
 struct Struct_0204cb20 {
@@ -31,11 +30,11 @@ extern "C" void* GetMessageWindow_020421a0();
 #if defined(jpn)
 extern "C" void func_020474a8(void*, int, const char*, char*);
 extern "C" int func_0204e3e0(Struct_0204cb20_2*, char*, int, int, int);
-extern "C" void func_0204cd60(Struct_0204cb20_2*, char*, int);
+extern "C" void DrawTextWindowText_0204cd60(Struct_0204cb20_2*, char*, int);
 #else
 extern "C" void func_02046608(void*, int, const char*, char*, int, int, unsigned char);
 extern "C" int func_0204e3e0(Struct_0204cb20_2*, char*, int, unsigned char, unsigned char, unsigned char);
-extern "C" void func_0204cd60(Struct_0204cb20_2*, char*, int, int);
+extern "C" void DrawTextWindowText_0204cd60(Struct_0204cb20_2*, char*, int, int);
 #endif
 extern "C" void RedrawTextWindowPageNumber_02050100(Struct_0204cb20_2*, int);
 typedef void (*Type_0204cb20)(void*, int, unsigned int);
@@ -69,7 +68,7 @@ extern "C" ARM void RedrawTextWindowText_0204cb20(Struct_0204cb20_2* textWindow,
         textWindow->characterAdvance_b4_ = characterAdvance;
         textWindow->lineHeight_b6_ = lineHeight;
         textWindow->characterDataSize_a4_ = characterDataSize;
-        func_0204cd60(textWindow, formattedText, borderWidth);
+        DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth);
         RedrawTextWindowPageNumber_02050100(textWindow, 0);
         int bgIndex = textWindow->pBGLayer_4_->inline_0204cb20();
         int isSubScreen = textWindow->pBGLayer_4_->isSubScreen_1c_0_;
@@ -109,7 +108,7 @@ extern "C" ARM void RedrawTextWindowText_0204cb20(Struct_0204cb20_2* textWindow,
         textWindow->characterAdvance_b4_ = characterAdvance;
         textWindow->lineHeight_b6_ = lineHeight;
         textWindow->characterDataSize_a4_ = characterDataSize;
-        func_0204cd60(textWindow, formattedText, borderWidth, font);
+        DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth, font);
         RedrawTextWindowPageNumber_02050100(textWindow, 0);
         int bgIndex = textWindow->pBGLayer_4_->inline_0204cb20();
         int isSubScreen = textWindow->pBGLayer_4_->isSubScreen_1c_0_;

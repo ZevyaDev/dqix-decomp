@@ -18,7 +18,7 @@ extern Struct_02101640_2 gWirelessHostSettings_02101640;
 extern "C" int func_020d4b58();
 extern "C" int func_020d507c(int, Struct_0202db64*);
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
-extern "C" void func_0202c864(unsigned short*);
+extern "C" void HandleLocalWirelessHostSettingsResult_0202c864(unsigned short*);
 // USA: StartLocalWirelessLinkHosting_0202db64
 extern "C" ARM int StartLocalWirelessLinkHosting_0202db64(int connectMode, int sessionId, int channel) {
     gLocalWirelessLink_021015a0.receiveBufferSize_2c_ = 0x340;
@@ -37,7 +37,7 @@ extern "C" ARM int StartLocalWirelessLinkHosting_0202db64(int connectMode, int s
     gWirelessHostSettings_02101640.isKeySharing_14_ = connectMode == 2;
     if (connectMode == 0 || connectMode == 2 || connectMode == 4) {
         gLocalWirelessLink_021015a0.linkState_10_ = 3;
-        int result = func_020d507c((int)func_0202c864, (Struct_0202db64*)&gWirelessHostSettings_02101640);
+        int result = func_020d507c((int)HandleLocalWirelessHostSettingsResult_0202c864, (Struct_0202db64*)&gWirelessHostSettings_02101640);
         if (result == 2) return 1;
         SetLocalWirelessLinkError_0202c848(result);
         gLocalWirelessLink_021015a0.linkState_10_ = 9;

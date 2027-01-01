@@ -5,7 +5,7 @@ extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov024_021f8d80_3 {
 	unsigned short currHP_0_;
 	char unknown_2_[0x14 - 2];
-	unsigned int unknown_14_;
+	unsigned int statusFlags_14_;
 };
 struct Struct_ov024_021f8d80 {
 	char unknown_0_[0x138];
@@ -13,52 +13,52 @@ struct Struct_ov024_021f8d80 {
 };
 struct Struct_ov024_021f8d80_2 {
 	char unknown_0_[0x10];
-	unsigned int unknown_10_;
+	unsigned int flags_10_;
 };
 
-// USA: func_ov024_021f8d80
-extern "C" ARM int func_ov024_021f8d80(void* arg0, int* arg1, struct Struct_ov024_021f8d80_2* arg2, struct Struct_ov024_021f8d80** arg3, int arg4, float* arg5, float* arg6, int arg7) {
-	int var0[8];
-	__clear(var0, sizeof(var0));
-	for (int var1 = 0; var1 < arg4; var1++) {
-		struct Struct_ov024_021f8d80_3* var2 = arg3[var1]->pCurrentStats_138_;
-		unsigned int var3 = var2->unknown_14_;
-		if ((arg2->unknown_10_ & 0x400) && (var3 & 0x200)) {
-			var0[var1] = -1;
-		} else if (var3 & 8) {
-			var0[var1] = 1;
-		} else if (var3 & 0x20) {
-			var0[var1] = 2;
-		} else if (var3 & 0x10) {
-			var0[var1] = 3;
-		} else if (var2->currHP_0_ <= arg6[var1]) {
-			var0[var1] = 5;
+// USA: ChooseBestDamageTarget_ov024_021f8d80
+extern "C" ARM int ChooseBestDamageTarget_ov024_021f8d80(void* tacticAI, int* bestTargetIndex, struct Struct_ov024_021f8d80_2* actionData, struct Struct_ov024_021f8d80** enemies, int enemyCount, float* weightedDamages, float* minimumDamages, int hitCount) {
+	int scores[8];
+	__clear(scores, sizeof(scores));
+	for (int i = 0; i < enemyCount; i++) {
+		struct Struct_ov024_021f8d80_3* stats = enemies[i]->pCurrentStats_138_;
+		unsigned int statusFlags = stats->statusFlags_14_;
+		if ((actionData->flags_10_ & 0x400) && (statusFlags & 0x200)) {
+			scores[i] = -1;
+		} else if (statusFlags & 8) {
+			scores[i] = 1;
+		} else if (statusFlags & 0x20) {
+			scores[i] = 2;
+		} else if (statusFlags & 0x10) {
+			scores[i] = 3;
+		} else if (stats->currHP_0_ <= minimumDamages[i]) {
+			scores[i] = 5;
 		} else {
-			var0[var1] = 4;
+			scores[i] = 4;
 		}
 	}
-	int var4 = 0;
-	for (int var5 = 1; var5 < arg4; var5++) {
-		if (var0[var5] > var0[var4]) {
-			var4 = var5;
-		} else if (var0[var5] == var0[var4]) {
-			int var6 = arg3[var5]->pCurrentStats_138_->currHP_0_;
-			int var7 = arg3[var4]->pCurrentStats_138_->currHP_0_;
-			int var8 = 0;
-			int var9 = var6 - (int)arg5[var5] * arg7;
-			int var10 = var7 - (int)arg5[var4] * arg7;
-			if (var9 <= 0) {
-				if (var10 > 0) {
-					var8 = 1;
-				} else if (var6 > var7) {
-					var8 = 1;
+	int bestIndex = 0;
+	for (int i = 1; i < enemyCount; i++) {
+		if (scores[i] > scores[bestIndex]) {
+			bestIndex = i;
+		} else if (scores[i] == scores[bestIndex]) {
+			int enemyHP = enemies[i]->pCurrentStats_138_->currHP_0_;
+			int bestHP = enemies[bestIndex]->pCurrentStats_138_->currHP_0_;
+			int isBetterTarget = 0;
+			int enemyRemainingHP = enemyHP - (int)weightedDamages[i] * hitCount;
+			int bestRemainingHP = bestHP - (int)weightedDamages[bestIndex] * hitCount;
+			if (enemyRemainingHP <= 0) {
+				if (bestRemainingHP > 0) {
+					isBetterTarget = 1;
+				} else if (enemyHP > bestHP) {
+					isBetterTarget = 1;
 				}
-			} else if (var9 < var10) {
-				var8 = 1;
+			} else if (enemyRemainingHP < bestRemainingHP) {
+				isBetterTarget = 1;
 			}
-			if (var8) var4 = var5;
+			if (isBetterTarget) bestIndex = i;
 		}
 	}
-	*arg1 = var4;
-	return var0[var4] >= 0;
+	*bestTargetIndex = bestIndex;
+	return scores[bestIndex] >= 0;
 }

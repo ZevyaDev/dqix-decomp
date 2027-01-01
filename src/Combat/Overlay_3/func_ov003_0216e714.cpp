@@ -21,7 +21,7 @@ extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
 extern "C" void func_0204f41c(void *arg0, short arg1, short arg2, void *arg3, int arg4, int arg5, short *arg6, short *arg7, int arg8);
 #endif
 struct Struct_0201099c_3;
-extern "C" int func_020420e8(void *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void *text, int font);
 extern "C" void DrawTextWindowGlyphBitmap_0204e038(void *textWindow, char *glyph, int x, int y, int width, int height, int highNibbleColor, int lowNibbleColor);
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
@@ -368,16 +368,16 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                     case 10: locationStringId = 3; break;
                 }
                 sprintf(textBuffer, (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString(locationStringId)));
-                func_0204f41c(&textWindow, 0xb0 - func_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                func_0204f41c(&textWindow, 0xb0 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 textWindow.characterAdvance_b4_ = 8;
                 textWindow.lineHeight_b6_ = 8;
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guest->addedDay_e_3_);
-                func_0204f41c(&textWindow, 0xc8 - func_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                func_0204f41c(&textWindow, 0xc8 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gStringFormat_ov003_021802b3,
                         (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString((short) (guest->addedMonth_d_7_ + 0xe))));
                 func_0204f41c(&textWindow, 0xce, rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guest->addedYear_b_0_ + 2000);
-                func_0204f41c(&textWindow, 0xf4 - func_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                func_0204f41c(&textWindow, 0xf4 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
             }
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(zone)) > 8) {
                 char *arrowGlyph = FindGlyphForFontSize_02042a50(8, gLeftArrowText_ov003_021802b9);
@@ -390,7 +390,7 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                 }
                 func_0204f41c(&textWindow, 0x7e, 0xaf, gPageSeparatorText_ov003_0217f5bc, 8, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guestList->page_0_);
-                func_0204f41c(&textWindow, 0x7d - func_020420e8(textBuffer, 0), 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
+                func_0204f41c(&textWindow, 0x7d - GetTextWidth_020420e8(textBuffer, 0), 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guestList->pageCount_4_);
                 func_0204f41c(&textWindow, 0x82, 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
             }

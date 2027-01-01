@@ -78,8 +78,8 @@ extern char gSelectedEntryTag_jpn_020f030a[];
 extern char data_020f030f[];
 extern char data_020f0312[];
 
-// JPN: func_0204daf8
-extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2) {
+// JPN: DrawTextWindowText_0204cd60
+extern "C" ARM void DrawTextWindowText_0204cd60(Struct_0204daf8* arg0, char* arg1, short arg2) {
     char var0[2];
     char* var1;
     short var2[8];

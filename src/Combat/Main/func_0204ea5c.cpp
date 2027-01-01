@@ -29,14 +29,14 @@ struct Struct_0204cd60 {
     short cursorMarkY_be_;
     char unknown_c0_[5];
     unsigned char flags_c5_;
-    unsigned char unknown_c6_;
+    unsigned char framedEntryLeftOffset_c6_;
     unsigned char fontSize_c7_;
     char unknown_c8_[0x10];
     unsigned char unknown_d8_0_ : 2;
     unsigned char isCharacterDataKept_d8_2_ : 1;
     unsigned char unknown_d8_3_ : 5;
     char unknown_d9_[2];
-    signed char unknown_db_[4];
+    signed char margins_db_[4];
 };
 
 extern "C" int GetTextWindowCornerOverlap_0204fd00(Struct_0204cd60* textWindow, int cornerMask);

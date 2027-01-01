@@ -29,7 +29,7 @@ extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 
 extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
 extern "C" void ResetOAMManagerSpriteText_0203bd78(char* oamManager);
@@ -133,7 +133,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         const char* mapName = data_020fdc4c.pMapName_4_;
         if (mapName != 0) {
             memcpy(subScreenDisplay->mapName_ba2_, mapName, strlen(mapName));
-            subScreenDisplay->mapNameWidth_be4_ = func_020420e8(subScreenDisplay->mapName_ba2_, 0);
+            subScreenDisplay->mapNameWidth_be4_ = GetTextWidth_020420e8(subScreenDisplay->mapName_ba2_, 0);
         }
         BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->mapNameLoadTaskId_9f8_);
         subScreenDisplay->mapNameLoadTaskId_9f8_ = -1;

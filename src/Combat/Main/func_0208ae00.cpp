@@ -4,28 +4,28 @@
 
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 
-// USA: func_0208ae00
-extern "C" ARM int func_0208ae00(char* arg0, int arg1) {
-    unsigned int* var0 = ((unsigned int*)GetGameResources());
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var1, arg1);
-    GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var1, arg1);
-    if (var2 == NULL || (**(int**)((char*)var2 + 0x130) & 1)) {
+// USA: CanTakePoisonDamage_0208ae00
+extern "C" ARM int CanTakePoisonDamage_0208ae00(char* walkingDamage, int objectIndex) {
+    unsigned int* gameResources = ((unsigned int*)GetGameResources());
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, objectIndex);
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, objectIndex);
+    if (partyMember == NULL || (**(int**)((char*)partyMember + 0x130) & 1)) {
         return 0;
     }
-    int* var4 = *(int**)((char*)var3 + 0x130);
-    if (!(*var4 & 2)) {
+    int* statusFlags = *(int**)((char*)partyMemberBase + 0x130);
+    if (!(*statusFlags & 2)) {
         return 0;
     }
-    if (TestFlags04((GameResources*)var0, 0x10) != 0) {
+    if (TestFlags04((GameResources*)gameResources, 0x10) != 0) {
         return 0;
     }
-    if (*(int*)(arg0 + 0x1c) != 0) {
+    if (*(int*)(walkingDamage + 0x1c) != 0) {
         return 0;
     }
-    GameObject* var5 = var1->GetUnknownGameObject();
-    if (*(short*)((char*)var5 + 0xb2) == 0) {
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (*(short*)((char*)currentLeader + 0xb2) == 0) {
         return 0;
     }
-    return IsOnLadder_02039d7c((char*)var5) == 0 ? 1 : 0;
+    return IsOnLadder_02039d7c((char*)currentLeader) == 0 ? 1 : 0;
 }

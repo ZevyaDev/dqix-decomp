@@ -41,7 +41,7 @@ extern "C" void* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" int func_020d2ff0(const char*);
 #else
 extern "C" int GetFontForFontSize_02042190(int);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 #endif
 
 // USA: SetMenuLayoutTextX_020806d8
@@ -60,7 +60,7 @@ extern "C" ARM void SetMenuLayoutTextX_020806d8(Struct_020806d8_3* menuLayout, i
     int textWidth = characterCount * textEntry->fontSize_13_0_;
 #else
     int font = GetFontForFontSize_02042190(textEntry->fontSize_13_0_);
-    int textWidth = func_020420e8(text, font);
+    int textWidth = GetTextWidth_020420e8(text, font);
 #endif
     Struct_020806d8* windowEntry = FindMenuLayoutWindowEntry_0207f0ac(&menuLayout->windowEntries_c_, windowId);
     if (windowEntry == NULL) return;

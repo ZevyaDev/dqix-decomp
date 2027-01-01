@@ -132,7 +132,7 @@ extern "C" void StartMessage_0204500c(Struct_ov003_0217cf10_6 *window, const cha
 #endif
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8 *window, SafeAllocator *allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78 *windowManager, TextWindow_0205cf78_2 *textWindows, unsigned char textWindowCapacity);
-extern "C" int func_020420e8(const char *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char *text, int font);
 
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern char gRoomSelectSpritePath_ov003_02180c2c[];
@@ -392,7 +392,7 @@ extern "C" ARM void UpdateRoomSelectMenuLoad_ov003_0217cf10(Struct_ov003_0217cf1
             int nameWidth = 0;
             const char *roomName = ((StringList*)((Struct_0201099c_3 *)roomSelectMenu->stringList_cc_))->GetString((short)textId);
             if (roomName != 0) {
-                nameWidth = func_020420e8(roomName, 0);
+                nameWidth = GetTextWidth_020420e8(roomName, 0);
             }
             if (widestNameWidth < nameWidth) {
                 widestNameWidth = nameWidth;

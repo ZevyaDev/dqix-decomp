@@ -5,7 +5,7 @@ extern "C" void* __clear(void* arg0, int arg1);
 
 struct Struct_0201099c_3;
 
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
@@ -24,8 +24,8 @@ extern "C" ARM short BuildGuestMenuText_ov003_0216df38(char* menuText, struct St
     firstEntryText = ((int)((StringList*)(stringList))->GetString(firstEntryStringId));
     secondEntryText = ((int)((StringList*)(stringList))->GetString(7));
 
-    textWidth = func_020420e8((void*)firstEntryText, 0);
-    int secondEntryWidth = func_020420e8((void*)secondEntryText, 0);
+    textWidth = GetTextWidth_020420e8((void*)firstEntryText, 0);
+    int secondEntryWidth = GetTextWidth_020420e8((void*)secondEntryText, 0);
     if (textWidth < secondEntryWidth) textWidth = secondEntryWidth;
 
     sprintf(entryText, &gFirstEntryTagFormat_ov003_02180208, firstEntryText);

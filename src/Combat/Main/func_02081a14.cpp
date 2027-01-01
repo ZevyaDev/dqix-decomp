@@ -21,7 +21,7 @@ extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3);
 extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 #else
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
 #endif
 
@@ -93,7 +93,7 @@ extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02
 
     int var6 = 0;
     if (arg2->alignment_14_0_ != 0) {
-        var6 = func_020420e8(arg0->pTextBuffer_18_, 0);
+        var6 = GetTextWidth_020420e8(arg0->pTextBuffer_18_, 0);
     }
 
     int var7 = arg2->fontSize_13_0_;

@@ -36,38 +36,38 @@ extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struc
 extern "C" unsigned short SelectInactiveMessage_ov024_021e9018(struct Struct_ov024_021dc0b8_2* actionRunner, int combatantIndex, int inactiveCause, int isTurnLost);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 
-// USA: func_ov024_021dc0b8
-extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, struct Struct_ov024_021dc0b8_4* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
-	unsigned short var1 = 0;
-	unsigned long long var2 = 0;
-	int var3 = ((struct Struct_ov024_021dc0b8*)(arg0->pTarget_c_ + 0x1c))->isCriticalHit_0_7_ != 0;
-	int var4 = 0;
-	if (arg6 != 0) {
-		var2 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-		if (var2 != 0) {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
-			void* var5 = GetParty_02010828(GameState::GetInstance());
-			if (var3 && IsInParty_02086ef0((Party_02048150*)var5, arg1) && arg3->id_4_0_ == 0xa9) {
-				IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, 5);
+// USA: ApplyInactiveEffect_ov024_021dc0b8
+extern "C" ARM void* ApplyInactiveEffect_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dc0b8_4* actionData, int amount, int damageFlags, unsigned char isHit) {
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
+	unsigned short messageId = 0;
+	unsigned long long resultFlags = 0;
+	int isCriticalHit = ((struct Struct_ov024_021dc0b8*)(actionRunner->pTarget_c_ + 0x1c))->isCriticalHit_0_7_ != 0;
+	int isApplied = 0;
+	if (isHit != 0) {
+		resultFlags = ApplyActionAddedEffect_ov024_021e4b14(actionRunner, actorIndex, targetIndex, actionData, 1);
+		if (resultFlags != 0) {
+			messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
+			void* party = GetParty_02010828(GameState::GetInstance());
+			if (isCriticalHit && IsInParty_02086ef0((Party_02048150*)party, actorIndex) && actionData->id_4_0_ == 0xa9) {
+				IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)actionRunner->pBattle_10_, 5);
 			}
-			arg0->successCount_14_++;
-			var4 = 1;
+			actionRunner->successCount_14_++;
+			isApplied = 1;
 		}
 	}
-	if (!var4) {
-		var1 = SelectInactiveMessage_ov024_021e9018(arg0, arg2, arg3->inactiveCause_32_, 0);
-		if (var1 == 0) {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+	if (!isApplied) {
+		messageId = SelectInactiveMessage_ov024_021e9018(actionRunner, targetIndex, actionData->inactiveCause_32_, 0);
+		if (messageId == 0) {
+			messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 		}
 	}
-	if (arg3->id_4_0_ == 0x20f) var1 = 0;
-	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var6) return 0;
-	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
-	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var1);
-	struct Struct_ov024_021dc0b8* var7 = (struct Struct_ov024_021dc0b8*)(arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2, var7->isCriticalHit_0_7_ != 0);
-	return var6;
+	if (actionData->id_4_0_ == 0x20f) messageId = 0;
+	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!result) return 0;
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+	AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+	struct Struct_ov024_021dc0b8* targetFlags = (struct Struct_ov024_021dc0b8*)(actionRunner->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, resultFlags, targetFlags->isCriticalHit_0_7_ != 0);
+	return result;
 }

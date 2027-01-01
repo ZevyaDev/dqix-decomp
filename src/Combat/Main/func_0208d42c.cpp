@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 extern "C" void __clear(void*, int);
-extern "C" int func_020420e8(char*, int);
+extern "C" int GetTextWidth_020420e8(char*, int);
 struct Struct_0208d42c;
 #if !defined(jpn)
 extern "C" void func_0204f41c(Struct_0208d42c*, short, short, char*, int, unsigned char, short*, short*, int);
@@ -37,7 +37,7 @@ extern "C" ARM void DrawQuestDisplayNumber_0208d42c(void*, Struct_0208d42c* text
             if (digitCount == 2) sprintf(numberText, &gTwoDigitFormat_020f120d, number);
             else sprintf(numberText, &gFourDigitFormat_020f1212, number);
         } else sprintf(numberText, &gDecimalFormat_020f1217, number);
-        if (isRightAligned) offsetX = -func_020420e8(numberText, 0);
+        if (isRightAligned) offsetX = -GetTextWidth_020420e8(numberText, 0);
         func_0204f41c(textWindow, x + offsetX, y, numberText, 8, color, &textWidth, &textHeight, 0);
 #endif
     }

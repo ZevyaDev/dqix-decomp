@@ -12,7 +12,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
 extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 #endif
@@ -63,7 +63,7 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
                 __clear(formattedName, 0x80);
                 CopyCapitalizedText_0206819c(*(const char**)((char*)itemData + 4), capitalizedName, 0);
                 func_02046608(messageWindow, 0xa, capitalizedName, formattedName, 0x100, 0, 0);
-                int nameWidth = func_020420e8(formattedName, 0);
+                int nameWidth = GetTextWidth_020420e8(formattedName, 0);
                 int textX = ((0x70 - (short)nameWidth) << 15) >> 16;
                 short textHeight, textWidth;
                 func_0204f41c(textWindow, textX, 3, formattedName, 0xa, 0xf, &textWidth, &textHeight, 0);

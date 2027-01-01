@@ -118,7 +118,7 @@ struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" Struct_ov008_0218aa24* func_02053c6c(unsigned char*);
@@ -252,7 +252,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     SetMessageString_02046574((Struct_02046574_2*)var19, 0, data_ov008_0218b590);
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var19, 2, 0x21);
     func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f8), var17, 0x100, 0, 0);
-    int var21 = (func_020420e8(var17, 0) + 0x17) & ~7;
+    int var21 = (GetTextWidth_020420e8(var17, 0) + 0x17) & ~7;
     if (var21 < 0x58) var21 = 0x58;
     SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_18_, 0, 2);
     arg0->nextWindowId_c9_ = 0;
@@ -306,7 +306,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     }
     func_02042764(var27, var18, 1);
     FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
-    AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, (var21 - func_020420e8(var18, 0)) / 2, 3);
+    AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, (var21 - GetTextWidth_020420e8(var18, 0)) / 2, 3);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var18);
     AppendHorizontalLineSegmentTag_02041cf4(arg0->pTextBuffer_2a0_, 0x7fff, 2, var21 - 2, 0xf);
 
@@ -316,7 +316,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     } else {
         var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)var22);
     }
-    int var34 = (var21 - func_020420e8(var33, 0)) / 2;
+    int var34 = (var21 - GetTextWidth_020420e8(var33, 0)) / 2;
     if (var25 != 0) var34 -= 5;
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, var34, 0x12);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var33);
@@ -327,7 +327,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         } else {
             AppendTextColorTag_02041e70(arg0->pTextBuffer_2a0_, 5);
         }
-        int var35 = var34 + func_020420e8(var33, 0);
+        int var35 = var34 + GetTextWidth_020420e8(var33, 0);
         var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(var25 + 0x12c));
         AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, var35 + 2, 0x12);
         AppendText_02042058(arg0->pTextBuffer_2a0_, var33);

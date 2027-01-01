@@ -18,7 +18,7 @@ extern "C" void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsig
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
-extern "C" int func_020420e8(char*, int);
+extern "C" int GetTextWidth_020420e8(char*, int);
 extern "C" int DrawCanvasText_0205b234(void*, short, short, int, unsigned char, unsigned char);
 
 #if defined(jpn)
@@ -44,8 +44,8 @@ extern "C" ARM void DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(void* display
 #else
     BuildCanvasRects_02023064(rects, Enum_020e0cfc_4, gTreasureMapDiscoveredAndClearedByRectXs_020ee818, gTreasureMapDiscoveredAndClearedByRectYs_020ee800, gTreasureMapDiscoveredAndClearedByRectWidths_020ee810, gTreasureMapDiscoveredAndClearedByRectHeights_020ee808);
 
-    int discoveredByWidth = func_020420e8((char*)display + 0x2f4 + 0x400, 0);
-    int clearedByWidth = func_020420e8((char*)display + 0x324 + 0x400, 0);
+    int discoveredByWidth = GetTextWidth_020420e8((char*)display + 0x2f4 + 0x400, 0);
+    int clearedByWidth = GetTextWidth_020420e8((char*)display + 0x324 + 0x400, 0);
 
 #endif
     struct Canvas_020200c0_4 canvas;

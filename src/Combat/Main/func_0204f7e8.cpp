@@ -8,7 +8,7 @@
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 #if !defined(jpn)
 extern "C" void func_0204f41c(int arg0, short arg1, short arg2, char* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 #endif
@@ -78,7 +78,7 @@ extern "C" ARM void func_0204f7e8(int arg0, short arg1, short arg2, int arg3,
 
     int var8 = GetFontForFontSize_02042190(arg4);
     if (arg8) {
-        arg1 = arg1 - func_020420e8(var6, var8);
+        arg1 = arg1 - GetTextWidth_020420e8(var6, var8);
     }
     func_0204f41c(arg0, arg1, arg2, var6, arg4, arg5, arg6, arg7, var8);
 #endif

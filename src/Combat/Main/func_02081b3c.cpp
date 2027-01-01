@@ -19,7 +19,7 @@ extern "C" ARM int GetMessageWindow_020421a0(void);
 extern "C" ARM void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 #if !defined(jpn)
@@ -100,7 +100,7 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
 
     if ((*(unsigned char*)(var2 + 0x2a) & 0x8) && var6 != NULL) {
         int var7 = *(short*)(var1 + 0xa8) << 0x13;
-        int var8 = func_020420e8(var6, var4);
+        int var8 = GetTextWidth_020420e8(var6, var4);
         int var9 = (int)((unsigned int)((var7 >> 0x10) - var8) << 0x10) >> 0x11;
         *(short*)(var2 + 0x6) = (short)var9;
     }
@@ -124,7 +124,7 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
 
     int var13 = 0;
     if (F14(var2)->unknown_0_0_) {
-        var13 = func_020420e8(*(void**)(var0 + 0x18), 0);
+        var13 = GetTextWidth_020420e8(*(void**)(var0 + 0x18), 0);
     }
 
     short var14 = *(short*)(var2 + 0x6);

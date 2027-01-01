@@ -21,7 +21,7 @@ struct Struct_020808c8 {
 extern "C" void* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 
 struct Struct_020808c8_2 {
     const char* pText_0_;
@@ -60,7 +60,7 @@ extern "C" ARM void GetMenuLayoutTextSize_020808c8(void* menuLayout, int textId,
         int fontSize = textEntry->fontSize_13_0_;
         *outWidth = (short)(characterCount * fontSize);
 #else
-        *outWidth = (short)func_020420e8(text, font);
+        *outWidth = (short)GetTextWidth_020420e8(text, font);
 #endif
         *outHeight = textEntry->fontSize_13_0_;
         break;
@@ -78,7 +78,7 @@ extern "C" ARM void GetMenuLayoutTextSize_020808c8(void* menuLayout, int textId,
         int fontSize = textEntry->fontSize_13_0_;
         *outWidth = (short)(characterCount * fontSize);
 #else
-        *outWidth = (short)func_020420e8(const_cast<char*>(textEntry->pText_0_), font);
+        *outWidth = (short)GetTextWidth_020420e8(const_cast<char*>(textEntry->pText_0_), font);
 #endif
         *outHeight = textEntry->fontSize_13_0_;
         break;

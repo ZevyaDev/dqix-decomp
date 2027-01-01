@@ -11,7 +11,7 @@
 
 
 extern "C" void* func_0205ec34(void* arg0);
-extern "C" int func_020420e8(int arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(int text, int font);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
@@ -65,7 +65,7 @@ extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg
     int var9 = func_0206dfb0((int)(long)var8, (unsigned char*)var8 + 0x8c, 4506) != 0;
     int var10 = 0;
     for (int var11 = 0; var11 < 3; var11++) {
-        int var12 = func_020420e8(((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[var11]))), 0);
+        int var12 = GetTextWidth_020420e8(((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[var11]))), 0);
         if (var10 < var12) var10 = var12;
     }
     if (arg2 != 0) {

@@ -17,28 +17,28 @@ extern struct LocalWireless_020fefec gLocalWireless_020fefec;
 
 struct Struct_0202ae4c {
     char unknown_0_[0x3c];
-    unsigned short unknown_3c_;
+    unsigned short gameInfoLength_3c_;
     char unknown_3e_[0xc];
-    unsigned char unknown_4a_;
+    unsigned char hostInfoSize_4a_;
     char unknown_4b_[0x5];
-    char unknown_50_[0x14];
+    char playerName_50_[0x14];
     unsigned char nameLength_64_;
 };
 
-// USA: func_0202ae4c
-extern "C" ARM void func_0202ae4c(struct Struct_0202ae4c* arg0) {
-    char var0[0x18];
+// USA: AddFoundLocalWirelessHost_0202ae4c
+extern "C" ARM void AddFoundLocalWirelessHost_0202ae4c(struct Struct_0202ae4c* foundHost) {
+    char hostName[0x18];
 #if !defined(jpn)
-    __clear(var0, 0x15);
+    __clear(hostName, 0x15);
 #endif
-    if (arg0->unknown_3c_ != 0 && arg0->unknown_4a_ == 0x24) {
+    if (foundHost->gameInfoLength_3c_ != 0 && foundHost->hostInfoSize_4a_ == 0x24) {
 #if defined(jpn)
-        VectorizedInvertedMemcpy(arg0->unknown_50_, var0, arg0->nameLength_64_ << 1);
+        VectorizedInvertedMemcpy(foundHost->playerName_50_, hostName, foundHost->nameLength_64_ << 1);
 #else
-        memcpy(var0, arg0->unknown_50_, arg0->nameLength_64_);
+        memcpy(hostName, foundHost->playerName_50_, foundHost->nameLength_64_);
 #endif
     } else {
-        func_020d2f28(var0, data_020ef7a0, 0x15);
+        func_020d2f28(hostName, data_020ef7a0, 0x15);
     }
-    AddFoundHost_0202baf4(&gLocalWireless_020fefec, (struct Struct_020feffc*)arg0);
+    AddFoundHost_0202baf4(&gLocalWireless_020fefec, (struct Struct_020feffc*)foundHost);
 }

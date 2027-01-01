@@ -3,7 +3,7 @@
 
 struct Struct_0201099c_3;
 
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
@@ -29,7 +29,7 @@ extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, ch
 #if !defined(jpn)
     for (int i = 0; i < 3; i++) {
         const char* tacticName = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(i + 30014)));
-        int textWidth = func_020420e8(tacticName, 0);
+        int textWidth = GetTextWidth_020420e8(tacticName, 0);
         if (columnWidth < textWidth) {
             columnWidth = textWidth;
         }

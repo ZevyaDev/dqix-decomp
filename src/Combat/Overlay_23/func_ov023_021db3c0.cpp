@@ -6,7 +6,7 @@ extern "C" int sprintf(void*, const void*, ...);
 #else
 extern "C" int sprintf(void* arg0, const void* arg1, ...);
 #endif
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 #endif
@@ -49,7 +49,7 @@ extern "C" ARM void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWi
     char numberText[0x40];
     __clear(numberText, 0x40);
     sprintf(numberText, &gOneDecimalPlaceFormat_ov023_021fdb28, (double)value);
-    int textWidth = func_020420e8(numberText, 0);
+    int textWidth = GetTextWidth_020420e8(numberText, 0);
     short leftX = (short)(rightX - textWidth);
     short drawnWidth;
     short drawnHeight;

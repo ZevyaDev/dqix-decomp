@@ -12,7 +12,7 @@ struct BGLayer_02020cb8_5;
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_020420e8(char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(char* text, int font);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int hasFrame);
@@ -83,7 +83,7 @@ extern "C" ARM void OpenInnMenu_ov003_0215df1c(struct Struct_ov003_0215df1c* inn
 #else
     int maxTextWidth = 0;
     for (int i = 0; i < inn->optionCount_3c0_; i++) {
-        short textWidth = func_020420e8((char*)((int)((StringList*)((struct Struct_0201099c_3*)inn->stringList_64_))->GetString(inn->options_3bd_[i])), 0);
+        short textWidth = GetTextWidth_020420e8((char*)((int)((StringList*)((struct Struct_0201099c_3*)inn->stringList_64_))->GetString(inn->options_3bd_[i])), 0);
         if (maxTextWidth < textWidth) {
             maxTextWidth = textWidth;
         }

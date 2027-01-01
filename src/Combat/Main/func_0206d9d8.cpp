@@ -25,30 +25,30 @@ struct Struct_0206d9d8 {
     struct Struct_0206d9d8* pNextForNPC_70_;
 };
 
-// USA: func_0206d9d8
-extern "C" ARM int func_0206d9d8(void* arg0) {
-    struct Struct_0206d9d8* var0;
-    int var1;
-    int var2;
-    int var3;
-    int var4 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0 = (Struct_0206d9d8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var4);
-    if (var0 == 0) {
+// USA: RunSetNPCTintColorCommand_0206d9d8
+extern "C" ARM int RunSetNPCTintColorCommand_0206d9d8(void* params) {
+    struct Struct_0206d9d8* placement;
+    int red;
+    int green;
+    int blue;
+    int npcId = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    placement = (Struct_0206d9d8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+    if (placement == 0) {
         return 0;
     }
-    while (var0 != 0) {
-        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+    while (placement != 0) {
+        if (placement->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->pNextForNPC_70_;
+        placement = placement->pNextForNPC_70_;
     }
-    if (var0 == 0) {
+    if (placement == 0) {
         return 0;
     }
-    var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-    var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    var0->tintColor_20_ = (unsigned short)(var1 | (var2 << 5) | (var3 << 10));
-    var0->unknown_a_ |= 0x80;
+    red = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+    green = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+    blue = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x18)))->ToInt();
+    placement->tintColor_20_ = (unsigned short)(red | (green << 5) | (blue << 10));
+    placement->unknown_a_ |= 0x80;
     return 1;
 }

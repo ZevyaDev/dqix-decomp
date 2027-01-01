@@ -128,7 +128,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" float _ffltu(unsigned int v);
-extern "C" int func_020420e8(void* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4,
                               unsigned char arg5, short* arg6, short* arg7, int arg8);
 extern "C" void QuickSortByKey_020749ac(void* entries, int first, int last, int isDescending);
@@ -174,7 +174,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     char formattedName[0x100];
     char entryName[0x100];
 
-    func_0204f41c(textWindow, (short)((0x100 - func_020420e8(skillName, 0)) >> 1), 0xc, skillName,
+    func_0204f41c(textWindow, (short)((0x100 - GetTextWidth_020420e8(skillName, 0)) >> 1), 0xc, skillName,
                   0xa, 0xf, &textWidth, &textHeight, 0);
 
     memset((void*)sortEntries, (int)(0), (unsigned int)(0x50));
@@ -210,7 +210,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
             }
             __clear(pointsText, 0x20);
             sprintf(pointsText, &gDecimalFormat_ov013_02187ec3, requiredPoints);
-            func_0204f41c(textWindow, (short)(0x22 - func_020420e8(pointsText, 0)), (short)y, pointsText,
+            func_0204f41c(textWindow, (short)(0x22 - GetTextWidth_020420e8(pointsText, 0)), (short)y, pointsText,
                           0xa, (unsigned char)textColor, &textWidth, &textHeight, 0);
 
             __clear(formattedName, 0x100);
@@ -219,7 +219,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
             ExpandInflectionTags_020e4864(formattedName, entryName, 1, 0, 0, 0);
 
             if (lineEntry->hasSkillIcon_3_7_ != 0 && *(signed char*)(panelBytes + 0x6a) >= 0) {
-                (*(short**)(panelBytes + 0x50))[line] = (short)(func_020420e8(entryName, 0) + 0x2e);
+                (*(short**)(panelBytes + 0x50))[line] = (short)(GetTextWidth_020420e8(entryName, 0) + 0x2e);
                 (*(short**)(panelBytes + 0x54))[line] = (short)(y - 2);
                 if (textColor == 0xf) {
                     (*(unsigned char**)(panelBytes + 0x58))[line] = 1;

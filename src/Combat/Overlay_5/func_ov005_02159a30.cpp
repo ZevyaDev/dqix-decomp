@@ -26,7 +26,7 @@ struct Struct_ov005_02153954 {
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int func_020420e8(const char* arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 
@@ -69,7 +69,7 @@ extern "C" ARM void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02
                 stringId = 4;
         }
         const char* text = ((StringList*)(stringList))->GetString(stringId);
-        int width = func_020420e8(text, 0);
+        int width = GetTextWidth_020420e8(text, 0);
         if (maxWidth < width)
             maxWidth = width;
         AppendMenuEntry_02041b70(buffer, i, text);

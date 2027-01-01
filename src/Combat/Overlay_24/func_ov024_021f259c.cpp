@@ -12,34 +12,34 @@ extern "C" int IsInactive_ov024_021da9c8(struct Struct_ov024_021da670_8* combata
 
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021febd4;
 
-// USA: func_ov024_021f259c
-extern "C" ARM int func_ov024_021f259c(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	short var0[4];
-	short* var1 = var0;
-	unsigned short* var2 = &gInitialCandidateCombatantIndices_ov024_021febd4;
-	int var3 = 4;
+// USA: SelectPartyTargetsNotInactive_ov024_021f259c
+extern "C" ARM int SelectPartyTargetsNotInactive_ov024_021f259c(int* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices) {
+	short candidateIndices[4];
+	short* destination = candidateIndices;
+	unsigned short* source = &gInitialCandidateCombatantIndices_ov024_021febd4;
+	int remaining = 4;
 	do {
-		short* var4 = var1++;
-		*var4 = *var2++;
-	} while (--var3);
+		short* slot = destination++;
+		*slot = *source++;
+	} while (--remaining);
 
-	int var5 = GetEnragedTarget_ov024_021edf00(arg0, arg1, var0);
-	if (var5 <= 0) {
-		var5 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var0, 4, 1);
-		if (var5 <= 0) return 0;
+	int candidateCount = GetEnragedTarget_ov024_021edf00(targetSelector, actorIndex, candidateIndices);
+	if (candidateCount <= 0) {
+		candidateCount = CollectPartyCombatantIndices_ov000_0215e9fc(*targetSelector, candidateIndices, 4, 1);
+		if (candidateCount <= 0) return 0;
 	}
 
-	*arg3 = 0;
-	for (int var6 = 0; var6 < var5; var6++) {
-		GameObject* var7 = GetCombatantByID(*arg0, var0[var6]);
-		if (var7 && !IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)var7)) {
-			int var8 = *arg3;
-			*arg3 = var8 + 1;
-			arg4[var8] = var0[var6];
+	*count = 0;
+	for (int i = 0; i < candidateCount; i++) {
+		GameObject* candidate = GetCombatantByID(*targetSelector, candidateIndices[i]);
+		if (candidate && !IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)candidate)) {
+			int position = *count;
+			*count = position + 1;
+			targetIndices[position] = candidateIndices[i];
 		}
 	}
-	if (*arg3 <= 0) return 0;
+	if (*count <= 0) return 0;
 
-	ChooseEnemyActionTargets_ov024_021ed8c0(arg0, arg1, arg2, arg3, arg4);
+	ChooseEnemyActionTargets_ov024_021ed8c0(targetSelector, actorIndex, actionData, count, targetIndices);
 	return 1;
 }

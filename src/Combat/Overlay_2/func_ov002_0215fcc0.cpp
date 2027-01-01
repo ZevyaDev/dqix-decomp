@@ -24,7 +24,7 @@ extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window,
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
 extern "C" void ClearMessageParams_02046380(void *window);
-extern "C" int func_020420e8(const char *arg0, int arg1);
+extern "C" int GetTextWidth_020420e8(const char *text, int font);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char gDecimalFormat_ov002_0216d285[];
@@ -46,7 +46,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     member             = gameState->GetPartyMemberByIndex(*(signed char *) (menu + 0x1c00 + 0x20));
     if (member == NULL) return;
     const char *name = *(const char **) ((char *) member + 0x134);
-    int nameWidth            = func_020420e8(name, 0);
+    int nameWidth            = GetTextWidth_020420e8(name, 0);
     __clear(header, 0x200);
     char *memberData = *(char **) ((char *) member + 0x150);
     int level;
@@ -75,7 +75,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     }
     __clear(levelText, 0x100);
     sprintf(levelText, gLevelTextFormat_ov002_0216d2ae, GetGameString((eGameString)(0x3f3)), level);
-    int headerWidth = nameWidth + 0x12 + func_020420e8(levelText, 0);
+    int headerWidth = nameWidth + 0x12 + GetTextWidth_020420e8(levelText, 0);
     if (revocationCount != 0) headerWidth += 9;
     int headerX                             = (0x80 - headerWidth) >> 1;
     *(short *) (menu + 0x2400 + 0x5c) = nameWidth + headerX + 1;

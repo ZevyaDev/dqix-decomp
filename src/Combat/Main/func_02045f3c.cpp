@@ -15,13 +15,13 @@ struct Struct_02045f3c {
     char unknown_38_[0x980];
     Struct_0204166c glyphSlots_9b8_[0x80];
     char unknown_17b8_[0x1f8];
-    unsigned char unknown_19b0_;
+    unsigned char isTextDrawEnabled_19b0_;
 };
 
 // USA: func_02045f3c
 extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, int arg2, int arg3, unsigned short arg4,
                                   int arg5, int arg6, unsigned char arg7, unsigned char arg8, int arg9) {
-    if (arg1 == NULL || arg0->unknown_19b0_ == 0 || arg1[0] == 0xffff) {
+    if (arg1 == NULL || arg0->isTextDrawEnabled_19b0_ == 0 || arg1[0] == 0xffff) {
         return;
     }
     int var0 = 1;

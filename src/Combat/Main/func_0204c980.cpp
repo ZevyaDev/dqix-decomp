@@ -41,11 +41,11 @@ extern "C" void* GetMessageWindow_020421a0();
 #if defined(jpn)
 extern "C" void func_020474a8(void*, unsigned char, const char*, char*);
 extern "C" short func_0204f6a0(Struct_0204c980*, char*, int, unsigned char, unsigned char);
-extern "C" void func_0204daf8(Struct_0204c980*, char*, short);
+extern "C" void DrawTextWindowText_0204cd60(Struct_0204c980*, char*, short);
 #else
 extern "C" void func_02046608(void*, unsigned char, const char*, char*, int, int, unsigned char);
 extern "C" short func_0204e3e0(Struct_0204c980*, char*, int, unsigned char, unsigned char, unsigned char);
-extern "C" void func_0204cd60(Struct_0204c980*, char*, short, short);
+extern "C" void DrawTextWindowText_0204cd60(Struct_0204c980*, char*, short, short);
 #endif
 typedef void (*Type_0204c980)(const void*, unsigned int, unsigned int);
 
@@ -65,7 +65,7 @@ extern "C" ARM void OpenTextWindowWithText_0204c980(Struct_0204c980* textWindow,
         char formattedText[0x800] = {};
         func_020474a8(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText);
         short borderWidth = func_0204f6a0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText);
-        func_0204daf8(textWindow, formattedText, borderWidth);
+        DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth);
 #else
         int wrapWidth = textWindow->width_a8_ * 8;
         if (!(textWindow->flags_c5_ & 0x10)) wrapWidth -= 4;
@@ -73,7 +73,7 @@ extern "C" ARM void OpenTextWindowWithText_0204c980(Struct_0204c980* textWindow,
         char formattedText[0x800] = {};
         func_02046608(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText, wrapWidth, textWindow->textX_b0_, font);
         short borderWidth = func_0204e3e0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText, font);
-        func_0204cd60(textWindow, formattedText, borderWidth, font);
+        DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth, font);
 #endif
         textWindow->characterDataOffset_a0_ = characterDataOffset;
         Type_0204c980 loadProc = (Type_0204c980)inline_0204c980(inline_0204c980_2(textWindow->pBGLayer_4_), textWindow->pBGLayer_4_->isSubScreen_1c_0_);

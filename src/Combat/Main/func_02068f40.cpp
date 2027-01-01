@@ -5,76 +5,76 @@
 extern "C" void __clear(void*, int);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
-extern "C" char* func_02068e1c(char* arg0, char* arg1, char* arg2, char* arg3);
-extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1);
+extern "C" char* KeepConditionBranch_02068e1c(char* text, char* startTag, char* endTag, char* closingTag);
+extern "C" ARM void BuildTextTag_02068ea0(signed char* wordIndices, char* outTag);
 
 extern char gConditionTagHandlers_020e833c[];
 extern char gConditionTag_020f08ff[];
 
 struct Struct_02068f40 {
-    signed char unknown_0_[4];
-    signed char unknown_4_[4];
-    signed char unknown_8_[4];
-    signed char unknown_c_[4];
+    signed char firstBranchTagWords_0_[4];
+    signed char secondBranchTagWords_4_[4];
+    signed char thirdBranchTagWords_8_[4];
+    signed char closingTagWords_c_[4];
     int (*pHandler_10_)(void*, void*, int);
 };
 
-// USA: func_02068f40
-extern "C" ARM int func_02068f40(void* arg0, char* arg1, char* arg2, unsigned char arg3) {
-    char var0[0x30];
-    char var1[0x30];
-    char var2[0x30];
-    char var3[0x30];
-    void* var4 = GameState::GetInstance();
+// USA: ApplyMessageConditionTags_02068f40
+extern "C" ARM int ApplyMessageConditionTags_02068f40(void* window, char* text, char* outText, unsigned char font) {
+    char firstBranchTag[0x30];
+    char secondBranchTag[0x30];
+    char thirdBranchTag[0x30];
+    char closingTag[0x30];
+    void* gameState = GameState::GetInstance();
     for (;;) {
-        char var5 = *arg1;
-        if (var5 == 0) {
+        char character = *text;
+        if (character == 0) {
             break;
         }
-        if (var5 == '<' && StringStartsWithIgnoreCase_020d85dc(arg1, gConditionTag_020f08ff) != 0
-            && func_020424ac(arg1) != 0) {
-            char* var6 = arg1;
-            Struct_02068f40* var7 = (Struct_02068f40*)gConditionTagHandlers_020e833c;
-            while (var7->pHandler_10_ != 0) {
-                __clear(var0, 0x30);
-                func_02068ea0(var7->unknown_0_, var0);
-                if (StringStartsWithIgnoreCase_020d85dc(arg1, var0) != 0) {
-                    int var8 = var7->pHandler_10_(var4, arg0, arg3);
-                    __clear(var1, 0x30);
-                    __clear(var2, 0x30);
-                    __clear(var3, 0x30);
-                    func_02068ea0(var7->unknown_4_, var1);
-                    func_02068ea0(var7->unknown_8_, var2);
-                    func_02068ea0(var7->unknown_c_, var3);
-                    switch (var8) {
+        if (character == '<' && StringStartsWithIgnoreCase_020d85dc(text, gConditionTag_020f08ff) != 0
+            && func_020424ac(text) != 0) {
+            char* tagStart = text;
+            Struct_02068f40* tagHandler = (Struct_02068f40*)gConditionTagHandlers_020e833c;
+            while (tagHandler->pHandler_10_ != 0) {
+                __clear(firstBranchTag, 0x30);
+                BuildTextTag_02068ea0(tagHandler->firstBranchTagWords_0_, firstBranchTag);
+                if (StringStartsWithIgnoreCase_020d85dc(text, firstBranchTag) != 0) {
+                    int branchIndex = tagHandler->pHandler_10_(gameState, window, font);
+                    __clear(secondBranchTag, 0x30);
+                    __clear(thirdBranchTag, 0x30);
+                    __clear(closingTag, 0x30);
+                    BuildTextTag_02068ea0(tagHandler->secondBranchTagWords_4_, secondBranchTag);
+                    BuildTextTag_02068ea0(tagHandler->thirdBranchTagWords_8_, thirdBranchTag);
+                    BuildTextTag_02068ea0(tagHandler->closingTagWords_c_, closingTag);
+                    switch (branchIndex) {
                     case 0:
-                        arg1 = func_02068e1c(arg1, var0, var1, var3);
+                        text = KeepConditionBranch_02068e1c(text, firstBranchTag, secondBranchTag, closingTag);
                         break;
                     case 1:
-                        if (var2[0] != 0) {
-                            arg1 = func_02068e1c(arg1, var1, var2, var3);
+                        if (thirdBranchTag[0] != 0) {
+                            text = KeepConditionBranch_02068e1c(text, secondBranchTag, thirdBranchTag, closingTag);
                         } else {
-                            arg1 = func_02068e1c(arg1, var1, var3, var3);
+                            text = KeepConditionBranch_02068e1c(text, secondBranchTag, closingTag, closingTag);
                         }
                         break;
                     case 2:
-                        arg1 = func_02068e1c(arg1, var2, var3, var3);
+                        text = KeepConditionBranch_02068e1c(text, thirdBranchTag, closingTag, closingTag);
                         break;
                     default:
-                        arg1 = func_02068e1c(arg1, var0, var1, var3);
+                        text = KeepConditionBranch_02068e1c(text, firstBranchTag, secondBranchTag, closingTag);
                         break;
                     }
                     break;
                 }
-                ++var7;
+                ++tagHandler;
             }
-            if (arg1 != var6) {
+            if (text != tagStart) {
                 continue;
             }
         }
-        *arg2++ = var5;
-        ++arg1;
+        *outText++ = character;
+        ++text;
     }
-    *arg2 = 0;
+    *outText = 0;
     return 0;
 }

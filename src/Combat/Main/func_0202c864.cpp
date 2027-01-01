@@ -11,30 +11,30 @@ extern "C" int func_020d68dc(int arg0, unsigned int arg1, void* arg2);
 
 typedef unsigned int (*Type_0202c864)(void*, void*);
 
-// USA: func_0202c864
-extern "C" ARM void func_0202c864(unsigned short* arg0)
+// USA: HandleLocalWirelessHostSettingsResult_0202c864
+extern "C" ARM void HandleLocalWirelessHostSettingsResult_0202c864(unsigned short* replyRecord)
 {
-    unsigned short var0 = arg0[1];
-    if (var0 != 0) {
-        SetLocalWirelessLinkError_0202c848(var0);
+    unsigned short errorCode = replyRecord[1];
+    if (errorCode != 0) {
+        SetLocalWirelessLinkError_0202c848(errorCode);
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         return;
     }
 
-    Type_0202c864 var1 = *(Type_0202c864*)(&gLocalWirelessLink_021015a0 + 0x3c);
-    if (var1 != 0) {
-        int var2;
+    Type_0202c864 preHostingCallback = *(Type_0202c864*)(&gLocalWirelessLink_021015a0 + 0x3c);
+    if (preHostingCallback != 0) {
+        int requestResult;
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
-        unsigned int var3 = var1(&data_02101600, &gWirelessHostSettings_02101640);
-        var2 = func_020d68dc((int)func_0202c918, var3, &data_02101600);
-        if (var2 == 2) {
-            var2 = 1;
+        unsigned int callbackResult = preHostingCallback(&data_02101600, &gWirelessHostSettings_02101640);
+        requestResult = func_020d68dc((int)func_0202c918, callbackResult, &data_02101600);
+        if (requestResult == 2) {
+            requestResult = 1;
         } else {
-            SetLocalWirelessLinkError_0202c848(var2);
+            SetLocalWirelessLinkError_0202c848(requestResult);
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
-            var2 = 0;
+            requestResult = 0;
         }
-        if (var2 == 0) {
+        if (requestResult == 0) {
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }
     } else {

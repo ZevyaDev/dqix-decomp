@@ -40,7 +40,7 @@ struct Struct_ov000_02164fac;
 extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* gameObject);
 extern "C" void LoadCommonBattleGraphics_ov000_02166a94(void* battleScene);
 #if defined(jpn)
-extern "C" void func_0207ab68(ActionTables_02108e10* arg0, SafeAllocator* arg1);
+extern "C" void LoadBattleActionTables_02079cf8(ActionTables_02108e10* actionTables, SafeAllocator* allocator);
 #endif
 extern "C" int GetAllocatorLayout_ov017_0219e008(void* gameResources);
 
@@ -148,10 +148,10 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
     UpdateLidSleep_02012de8();
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
 #if defined(jpn)
-    func_0207ab68(actionTables, battleAllocator);
+    LoadBattleActionTables_02079cf8(actionTables, battleAllocator);
 #else
     battleScene->actionTextAllocator_58_.Reset();
-    func_02079cf8(actionTables, battleAllocator, &battleScene->actionTextAllocator_58_);
+    LoadBattleActionTables_02079cf8(actionTables, battleAllocator, &battleScene->actionTextAllocator_58_);
 #endif
     UpdateLidSleep_02012de8();
 

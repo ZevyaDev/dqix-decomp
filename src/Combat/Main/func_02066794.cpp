@@ -601,7 +601,7 @@ extern "C" int FindMessageGlyphSlot_02045c00(MessageWindow_02045c00_2*, const ch
 extern "C" int func_02046530(void*, unsigned short*, int, int);
 extern "C" void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window);
 extern "C" void func_020698d8(Struct_020698d8* arg0, int arg1, signed char* arg2, char* arg3);
-extern "C" void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2);
+extern "C" void ConvertMessageControlTags_02069fec(Struct_02069ecc* arg0, char* arg1, char* arg2);
 extern "C" void LoadFirstMessagePage_jpn_0206c570(void* window, const char* text);
 extern "C" int StringStartsWith_020d857c(const char* string, const char* prefix);
 extern "C" int func_020d2ff0(const char* string);
@@ -1820,35 +1820,35 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     (window->*data_020f079c[choiceKind])(choice);
 }
 
-extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
-    int var0 = arg0->typingPosition_78_;
-    unsigned short* var1 = arg0->pGlyphCodes_4c_;
-    unsigned short var2 = var1[var0];
-    int var3 = (var2 == 0xff06);
-    int var4 = (var2 == 0xff07);
+extern "C" ARM void HandleMessageYesNoChoice_020678bc(MessageWindow_02021b84* window, int choice) {
+    int typingPosition = window->typingPosition_78_;
+    unsigned short* glyphCodes = window->pGlyphCodes_4c_;
+    unsigned short glyphCode = glyphCodes[typingPosition];
+    int isYesAndNoSilent = (glyphCode == 0xff06);
+    int isOnlyNoSilent = (glyphCode == 0xff07);
 
-    switch (arg1) {
+    switch (choice) {
     case 0:
-        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-        if (!var3) {
+        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)window);
+        if (!isYesAndNoSilent) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
-        func_0206cbe8(arg0, 0xff14, arg0->unknown_24_);
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        func_0206cbe8(window, 0xff14, window->unknown_24_);
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
         return;
     case 1:
-        if (!var3 && !var4) {
+        if (!isYesAndNoSilent && !isOnlyNoSilent) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
     case -2:
-        arg0->scrollAndChoiceState_94c_[2] = 1;
-        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-        func_0206cbe8(arg0, 0xff15, arg0->unknown_24_);
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        window->scrollAndChoiceState_94c_[2] = 1;
+        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)window);
+        func_0206cbe8(window, 0xff15, window->unknown_24_);
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
         return;
     default:
         return;
@@ -2036,7 +2036,7 @@ extern "C" ARM void func_02069878(Struct_02069878* arg0, signed char* arg1) {
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
     memset(arg0->unknown_14_, 0, 0x800);
     func_020698d8((Struct_020698d8*)arg0, arg0->unknown_1788_, arg1, arg0->pWorkBuffer_2c_);
-    func_02069ecc((Struct_02069ecc*)arg0, arg0->pWorkBuffer_2c_, arg0->pSecondWorkBuffer_30_);
+    ConvertMessageControlTags_02069fec((Struct_02069ecc*)arg0, arg0->pWorkBuffer_2c_, arg0->pSecondWorkBuffer_30_);
     LoadFirstMessagePage_jpn_0206c570(arg0, arg0->pSecondWorkBuffer_30_);
     arg0->unknown_870_ = 5;
 }
@@ -2198,7 +2198,7 @@ static inline void inline_02069ecc(char* arg0, unsigned short arg1) {
     memcpy(arg0, &arg1, 2);
 }
 
-extern "C" ARM void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2) {
+extern "C" ARM void ConvertMessageControlTags_02069fec(Struct_02069ecc* arg0, char* arg1, char* arg2) {
     unsigned short var0;
     if (arg1 == 0 || arg2 == 0) {
         return;

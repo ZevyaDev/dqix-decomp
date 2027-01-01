@@ -23,7 +23,7 @@ struct Struct_0208daf4 {
     unsigned char eventId_0_;
     char unknown_1_;
     unsigned short zoneId_2_;
-    unsigned char unknown_4_[0x10];
+    unsigned char zoneName_4_[0x10];
     unsigned char unknown_14_;
     char unknown_15_[3];
     float unknown_18_;
@@ -40,41 +40,41 @@ struct Struct_02108fc8 {
 
 extern struct Struct_02108fc8 gZoneEntryEventScriptContext_02108fc8;
 
-// USA: func_0208daf4
-extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
-    int var0, var1, var2, var3;
-    void* var4;
-    unsigned short var5;
-    struct Struct_0201d530* var6;
+// USA: RunZoneEntryEventCommand_0208daf4
+extern "C" ARM int RunZoneEntryEventCommand_0208daf4(struct Struct_0201d530* params) {
+    int eventId, zoneId, eventZoneId, var3;
+    void* zoneName;
+    unsigned short currentZoneId;
+    struct Struct_0201d530* facingParam;
 
     if (gZoneEntryEventScriptContext_02108fc8.isFound_0_ == 1) {
         return 0;
     }
 
-    var0 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0)))->ToInt();
-    var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 1)))->ToInt();
-    var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 2)))->ToInt();
+    eventId = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0)))->ToInt();
+    zoneId = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 1)))->ToInt();
+    eventZoneId = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 2)))->ToInt();
 
-    var5 = *gZoneEntryEventScriptContext_02108fc8.pZoneId_4_;
-    if (var1 != var5 && var2 != var5) {
+    currentZoneId = *gZoneEntryEventScriptContext_02108fc8.pZoneId_4_;
+    if (zoneId != currentZoneId && eventZoneId != currentZoneId) {
         return 0;
     }
 
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->eventId_0_ = (unsigned char)var0;
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->zoneId_2_ = (unsigned short)var1;
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->eventZoneId_2a_ = (unsigned short)var2;
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->eventId_0_ = (unsigned char)eventId;
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->zoneId_2_ = (unsigned short)zoneId;
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->eventZoneId_2a_ = (unsigned short)eventZoneId;
 
-    var4 = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(arg0 + 3)))->ToString();
-    memcpy(gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->unknown_4_, var4, 0x10);
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->unknown_4_[0xf] = 0;
+    zoneName = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(params + 3)))->ToString();
+    memcpy(gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->zoneName_4_, zoneName, 0x10);
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->zoneName_4_[0xf] = 0;
 
-    var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 4)))->ToInt();
+    var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)(params + 4)))->ToInt();
     gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->unknown_14_ = (unsigned char)var3;
 
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->unknown_18_ = ((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 5)))->ToFloat();
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->unknown_18_ = ((Script::Parameter*)((struct Struct_0201d530*)(params + 5)))->ToFloat();
 
-    var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->position_1c_);
-    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->facing_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
+    facingParam = (Struct_0201d530*)((Script::Parameter*)(params + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->position_1c_);
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_->facing_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)facingParam)->ToFloat());
 
     gZoneEntryEventScriptContext_02108fc8.isFound_0_ = 1;
     return 1;
