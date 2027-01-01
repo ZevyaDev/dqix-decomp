@@ -38,7 +38,7 @@ struct Struct_ov004_021707e8_8 {
 };
 
 extern Struct_ov004_021707e8_8 data_ov004_021707e8;
-extern int data_ov004_02170854[];
+extern int gListedVocations_ov004_02170854[];
 extern char gVocationLevelDataPathFormat_ov004_0217052d[];
 
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
@@ -83,14 +83,14 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
                     char var5[0x20] = {0};
                     unsigned int var6;
                     LevelEntries_0201099c_2 var7;
-                    sprintf(var5, gVocationLevelDataPathFormat_ov004_0217052d, data_ov004_02170854[var4]);
+                    sprintf(var5, gVocationLevelDataPathFormat_ov004_0217052d, gListedVocations_ov004_02170854[var4]);
                     if (LoadFileIntoMemory(var5, &g_fileScratchSpace, &var6) != 0) {
                         GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1[var3]);
                         if (var8 != 0) {
                             unsigned char* var9 = (unsigned char*)func_02053c6c((unsigned char*)var8);
                             if (var9 != 0) {
-                                ReadLevelEntry_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + data_ov004_02170854[var4] * 2 + 0x16c));
-                                Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(data_ov004_02170854[var4], data_ov004_021707e8.pVocationStats_14_, var1[var3]);
+                                ReadLevelEntry_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + gListedVocations_ov004_02170854[var4] * 2 + 0x16c));
+                                Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(gListedVocations_ov004_02170854[var4], data_ov004_021707e8.pVocationStats_14_, var1[var3]);
                                 var10->packedStats_0_[0].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_);
                                 var10->packedStats_0_[0].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;
                                 var10->packedStats_0_[0].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;

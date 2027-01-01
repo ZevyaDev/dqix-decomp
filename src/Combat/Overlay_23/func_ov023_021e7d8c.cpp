@@ -32,7 +32,6 @@ struct Struct_ov023_021fd75c {
 };
 
 #define data_ov023_021fd75c data_ov023_021fd760
-#define data_ov023_021fd7cc data_ov023_021fca50
 #else
 struct Struct_ov023_021fd75c {
     char unknown_0_[0x32];
@@ -41,7 +40,7 @@ struct Struct_ov023_021fd75c {
 };
 #endif
 
-extern Struct_ov023_021fd7cc data_ov023_021fd7cc;
+extern Struct_ov023_021fd7cc gPlayerInfoPanelFirstPageOpenTextMethods_ov023_021fd7cc;
 extern Struct_ov023_021fd75c data_ov023_021fd75c;
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -63,7 +62,7 @@ extern "C" ARM void func_ov023_021e7d8c(Struct_ov023_021e7d8c* arg0)
 {
     MessageWindow_02021b84* var0 = GetMessageWindow_020421a0();
     Type_ov023_021e7d8c var1[3];
-    *(Struct_ov023_021fd7cc*)var1 = data_ov023_021fd7cc;
+    *(Struct_ov023_021fd7cc*)var1 = gPlayerInfoPanelFirstPageOpenTextMethods_ov023_021fd7cc;
     short var2[3];
 #if defined(jpn)
     *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.unknown_8_;

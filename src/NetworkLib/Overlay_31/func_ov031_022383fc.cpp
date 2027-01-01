@@ -16,8 +16,8 @@ struct OAMAllocation_ov031_02222ce4;
 extern "C" ARM void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 
 extern unsigned char gDialogButtonSpriteIds_ov031_022492fe[];
-extern unsigned char data_ov031_022492ea[];
-extern unsigned short data_ov031_02249364[];
+extern unsigned char gDialogChoicePositionIndices_ov031_022492ea[];
+extern unsigned short gDialogChoicePositions_ov031_02249364[];
 extern unsigned short data_ov031_02249366[];
 
 // USA: ShowDialogButtonAsPressed_ov031_022383fc
@@ -31,8 +31,8 @@ extern "C" ARM void ShowDialogButtonAsPressed_ov031_022383fc(int buttonIndex) {
 
 	unsigned char positionLayout = gDialog_ov031_02290d10->layout_1c_;
 	OAMAllocation_ov031_022269d8* movedSprite = *(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + buttonIndex * 4);
-	unsigned char positionIndex = *((unsigned char*)data_ov031_022492ea + positionLayout * 2 + buttonIndex);
-	unsigned short x = *(unsigned short*)((char*)data_ov031_02249364 + positionLayout * 8 + positionIndex * 4);
+	unsigned char positionIndex = *((unsigned char*)gDialogChoicePositionIndices_ov031_022492ea + positionLayout * 2 + buttonIndex);
+	unsigned short x = *(unsigned short*)((char*)gDialogChoicePositions_ov031_02249364 + positionLayout * 8 + positionIndex * 4);
 	unsigned short y = *(unsigned short*)((char*)data_ov031_02249366 + positionLayout * 8 + positionIndex * 4);
 	SetSpritePosition_ov031_0223bbd8(movedSprite, -1, x, y);
 

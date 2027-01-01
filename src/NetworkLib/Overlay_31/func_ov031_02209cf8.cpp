@@ -2,7 +2,7 @@
 #include "NitroSDK/Interrupts.h"
 
 struct Struct_ov031_0224c9e8_2 { unsigned long long randomState_0_; unsigned long long randomMultiplier_8_; unsigned long long randomIncrement_10_; };
-extern Struct_ov031_0224c9e8_2 data_ov031_0224c9e8;
+extern Struct_ov031_0224c9e8_2 gIPStackRandom_ov031_0224c9e8;
 extern unsigned char gIsRandomPoolSeeded_ov031_0224e3b0;
 extern unsigned char gRandomPool_ov031_0224e528[20];
 extern "C" void MixSeedIntoRandomPool_ov031_02209e28(void*, int);
@@ -16,8 +16,8 @@ extern "C" ARM void GenerateNonzeroRandomBytes_ov031_02209cf8(unsigned char* out
     unsigned char hashBytes[20];
     unsigned int state[23];
     if (gIsRandomPoolSeeded_ov031_0224e3b0 == 0) {
-        data_ov031_0224c9e8.randomState_0_ = data_ov031_0224c9e8.randomMultiplier_8_ * data_ov031_0224c9e8.randomState_0_ + data_ov031_0224c9e8.randomIncrement_10_;
-        seed = data_ov031_0224c9e8.randomState_0_ >> 32;
+        gIPStackRandom_ov031_0224c9e8.randomState_0_ = gIPStackRandom_ov031_0224c9e8.randomMultiplier_8_ * gIPStackRandom_ov031_0224c9e8.randomState_0_ + gIPStackRandom_ov031_0224c9e8.randomIncrement_10_;
+        seed = gIPStackRandom_ov031_0224c9e8.randomState_0_ >> 32;
         MixSeedIntoRandomPool_ov031_02209e28(&seed, 4);
     }
     int writtenLength = 0;

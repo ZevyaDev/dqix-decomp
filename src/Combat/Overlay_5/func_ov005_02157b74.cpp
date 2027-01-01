@@ -122,8 +122,8 @@ extern "C" void func_ov023_021e4e1c(void* arg0, int arg1, short arg2, int arg3);
 extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(void* frame, int x, int y);
 extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(void* frame, int width, int height);
 
-extern signed char data_ov005_0215cd40[];
-extern unsigned char data_ov005_0215cd38[];
+extern signed char gEquipMenuSlots_ov005_0215cd40[];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd38[];
 extern char gSoundEffectManager_02108760[];
 extern unsigned char gEquipMenuItemCategories_ov005_0215cd30[];
 
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     var0 = GetParty_02010828(var1);
 
     if (arg1 == 0xffff) {
-        int var6 = data_ov005_0215cd40[arg0->categoryIndex_3dbc_];
+        int var6 = gEquipMenuSlots_ov005_0215cd40[arg0->categoryIndex_3dbc_];
         short var7 = GetEquippedItem_02052df8((Struct_02052df8*)var5, var6);
         Struct_ov005_02157b74_5* var8 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var7);
         if (var8 == 0) return;
@@ -184,7 +184,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         QueuePartyMemberStatusPacket_ov017_021c9e00(var5->objectIndex_4_, 0, 0, 1);
         var2->unknown_634_ |= 4;
         if (arg2 == 0) {
-            AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, data_ov005_0215cd38[arg0->categoryIndex_3dbc_]);
+            AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, gEquipMenuItemCategories_ov005_0215cd38[arg0->categoryIndex_3dbc_]);
         }
         arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].itemId_0_ = -1;
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->memberIndex_4fc_, 1);

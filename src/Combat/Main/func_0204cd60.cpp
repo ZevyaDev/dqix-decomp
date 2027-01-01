@@ -58,7 +58,7 @@ extern "C" void DrawTextWindowGlyph_0204df9c(Struct_0204cd60* textWindow, Struct
 extern "C" void DrawTextWindowPageArrows_0204fae8(Struct_0204cd60* textWindow);
 extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204cd60* textWindow, short x, short y);
 
-extern const unsigned char data_020e7bdc[];
+extern const unsigned char gFontDefaultWidths_020e7bdc[];
 extern char gFontSizeTag_020f0248[];
 extern char gXPositionTag_020f024e[];
 extern char gYPositionTag_020f0251[];
@@ -408,7 +408,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
                 continue;
             }
         }
-        var50 = data_020e7bdc[arg3] + 1;
+        var50 = gFontDefaultWidths_020e7bdc[arg3] + 1;
         int var63 = FindFontGlyphIndex_020424e4((int)var52, arg3);
         if (var63 >= 0) {
             var12 = var63 & 0xff;

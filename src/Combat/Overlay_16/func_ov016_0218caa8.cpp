@@ -81,7 +81,7 @@ extern "C" void PlayMovieFile_ov016_0218c04c(char*, void*);
 #if !defined(jpn)
 extern Struct_ov016_0219d0c0_9 data_ov016_0219d0c0;
 #endif
-extern int data_ov016_0219d0cc;
+extern int gMovieSequenceHandle_ov016_0219d0cc;
 extern int gMusicManager_02109bf4;
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char gTitleBGPath_ov016_0219d030[];
@@ -210,7 +210,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     data_ov016_0219d0c0.startTime_40_[1] = 0;
     data_ov016_0219d0c0.isMusicStarted_10_ = arg2->musicIndex_12_ < 0;
     data_ov016_0219d0c0.unknown_0_ = arg3;
-    ClearSoundHandle_020bc078(&data_ov016_0219d0cc);
+    ClearSoundHandle_020bc078(&gMovieSequenceHandle_ov016_0219d0cc);
     if (data_ov016_0219d0c0.pPlayingMovieEntry_34_->unknown_10_ == 0)
     {
         RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);

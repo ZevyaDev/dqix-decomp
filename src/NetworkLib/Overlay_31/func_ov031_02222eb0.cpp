@@ -10,7 +10,7 @@ extern Struct_ov031_02222eb0* gButtonBar_ov031_02250ba8;
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
 extern unsigned char gButtonBarPositionIndices_ov031_02248932[];
-extern unsigned short data_ov031_0224891c[];
+extern unsigned short gButtonBarButtonPositions_ov031_0224891c[];
 
 // USA: SetButtonBarY_ov031_02222eb0
 extern "C" ARM void SetButtonBarY_ov031_02222eb0(void* y) {
@@ -26,7 +26,7 @@ extern "C" ARM void SetButtonBarY_ov031_02222eb0(void* y) {
 		unsigned char layout = buttonBar->layout_17_;
 		unsigned char* positionIndices = gButtonBarPositionIndices_ov031_02248932 + layout * 2;
 		unsigned char positionIndex = positionIndices[buttonIndex];
-		unsigned short x = data_ov031_0224891c[positionIndex * 2];
+		unsigned short x = gButtonBarButtonPositions_ov031_0224891c[positionIndex * 2];
 		SetSpritePosition_ov031_0223bbd8(buttonSprite, entryIndex, x, (int)y + 4);
 		buttonIndex++;
 	} while (buttonIndex < buttonCount);

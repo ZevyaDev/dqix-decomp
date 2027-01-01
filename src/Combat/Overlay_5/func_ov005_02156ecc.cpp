@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov005_0215cd48 data_ov005_0215e128
 #else
 #define R(j,u) (u)
 #endif
@@ -64,7 +63,7 @@ struct Struct_ov005_02153954 {
     short unknown_3de0_;
 };
 
-extern unsigned char data_ov005_0215cd48[8];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd48[8];
 
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void SetItemSpritePosition_ov005_02157174(Struct_ov005_02156ecc* itemSprite, Struct_ov005_02156ecc_2* position);
@@ -104,8 +103,8 @@ extern "C" ARM void DropEquipMenuDraggedItem_ov005_02156ecc(Struct_ov005_0215395
         if (touchedCell >= 8 && touchedCell < 24 && equipMenuUI->selectionIndex_3dbb_ != touchedCell) {
             short targetSlot = (touchedCell - 8) + equipMenuUI->unknown_3dbd_ * 16;
             char* party = (char*)GetParty_02010828(GameState::GetInstance());
-            short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, data_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
-            signed char* bagCounts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
+            short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
+            signed char* bagCounts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
             short draggedSlot = equipMenuUI->unknown_3de0_;
             short draggedItemId = bagItemIds[draggedSlot];
             signed char draggedCount = bagCounts[draggedSlot];

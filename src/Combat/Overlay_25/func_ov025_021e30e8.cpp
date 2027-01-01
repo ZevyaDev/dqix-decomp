@@ -7,7 +7,7 @@ struct Struct_ov025_021ef9a8 { int unknown_0_; int unknown_4_; int unknown_8_; i
 extern "C" void ResetBACTCommandState_ov025_021e3158(struct Struct_ov025_021ef9a8* state);
 
 extern int data_ov025_021ef988;
-extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
+extern struct Struct_ov025_021ef9a8 gBACTCommandState_ov025_021ef9a8;
 
 struct Struct_ov025_021e30e8 { char unknown_0_[8]; unsigned int durationMs_8_; unsigned char unknown_c_; };
 
@@ -24,7 +24,7 @@ extern "C" ARM int RunBACTWaitCommand_ov025_021e30e8(struct Struct_ov025_021e30e
             void* var1 = GetBattleScene_ov000_02160130();
             *(int*)((char*)var1 + Enum_ov025_021e30e8_28624) = command->durationMs_8_;
         }
-        ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+        ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
         return 1;
     }
     int* var2 = &data_ov025_021ef988 + 13;

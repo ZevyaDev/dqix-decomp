@@ -42,7 +42,7 @@ extern int data_ov025_021ef990;
 extern int data_ov025_021ef9a4;
 extern int data_ov025_021ef9c0;
 extern int gSoundEffectManager_02108760;
-extern int data_ov025_021ef9a8[6];
+extern int gBACTCommandState_ov025_021ef9a8[6];
 extern int gItemNamePath_ov025_021ef8b4;
 extern int gItemNameFileName_ov025_021ef8ca;
 
@@ -227,12 +227,12 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
         }
     }
     memset(bactResources + 0x1c8, 0, 0x10);
-    data_ov025_021ef9a8[0] = 0;
-    data_ov025_021ef9a8[1] = -1;
-    data_ov025_021ef9a8[2] = 0;
-    data_ov025_021ef9a8[3] = 0;
-    data_ov025_021ef9a8[4] = 0;
-    data_ov025_021ef9a8[5] = 0;
+    gBACTCommandState_ov025_021ef9a8[0] = 0;
+    gBACTCommandState_ov025_021ef9a8[1] = -1;
+    gBACTCommandState_ov025_021ef9a8[2] = 0;
+    gBACTCommandState_ov025_021ef9a8[3] = 0;
+    gBACTCommandState_ov025_021ef9a8[4] = 0;
+    gBACTCommandState_ov025_021ef9a8[5] = 0;
     ResetBattleMessageQueue_ov025_021ed124((unsigned char*)(bactResources + 0x5e8));
     ClearResultDisplays_ov025_021ebab4(bactResources + 0x22c);
     *(char**)(bactResources + 0x538) = bactResources + 0x5e8;

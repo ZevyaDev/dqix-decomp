@@ -56,7 +56,7 @@ extern "C" void ReleaseArrivalEffectResources_ov017_021a6b30(Struct_ov017_021a66
 extern const char* gArrivalEffectPaths_ov017_021d771c[3];
 extern AllocatorUnion gMainHeap_02114e20;
 extern unsigned char gArrivalEffectTimings_ov017_021d6aa8[9];
-extern Vector3i data_ov017_021d6ab4;
+extern Vector3i gArrivalEffectScale_ov017_021d6ab4;
 extern char gArrivalEffectAnimationName_ov017_021d7778[], gDefaultArrivalEffectAnimationName_ov017_021d777a[];
 extern char gSoundEffectManager_02108760;
 extern unsigned char data_ov017_021d6aa9[9], data_ov017_021d6aaa[9];
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         if (task->elapsedTicks_9_ <= gArrivalEffectTimings_ov017_021d6aa8[task->arrivalKind_c_ * 3]) return;
         loader->RemoveTask(task->loadTaskId_e_);
         task->loadTaskId_e_ = -1;
-        Vector3i effectScale = data_ov017_021d6ab4;
+        Vector3i effectScale = gArrivalEffectScale_ov017_021d6ab4;
         Struct_ov017_021a6648_3 params;
         params.animName_0_[0] = 0;
         params.animationFlags_10_ = 1;

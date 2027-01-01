@@ -12,14 +12,14 @@ struct Struct_020bc2f0;
 extern "C" int IsVolumeFadeFinished_020c0278(Struct_020bc2f0*);
 
 struct Struct_02110a4c_3 { unsigned char unknown_0_[0x174]; };
-extern struct Struct_02110a4c_3 data_02110a4c[];
+extern struct Struct_02110a4c_3 gStreamPlayers_02110a4c[];
 extern short gVolumeToDecibelTenthsTable_020ed82c[];
 
 // USA: func_020bed10
 extern "C" ARM void func_020bed10(void) {
     int var0 = 0;
     int var1;
-    unsigned char* var2 = (unsigned char*)data_02110a4c;
+    unsigned char* var2 = (unsigned char*)gStreamPlayers_02110a4c;
 LOOP_START:;
     {
         int var3 = *(int*)(var2 + 0x110);

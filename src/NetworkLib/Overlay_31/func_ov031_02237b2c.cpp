@@ -27,7 +27,7 @@ extern const Struct_ov031_022492d8 data_ov031_022492d8;
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern Dialog_ov031_02237b2c* gDialog_ov031_02290d10;
 extern const unsigned char gDialogBackgroundSpriteIds_ov031_0224938c[];
-extern unsigned char data_ov031_02249394[];
+extern unsigned char gDialogChoiceCounts_ov031_02249394[];
 extern const unsigned char gDialogButtonSpriteIds_ov031_022492fe[][2];
 extern const Struct_ov031_0224931c gDialogTextBoxSizes_ov031_0224931c[];
 extern const Struct_ov031_022492e2 gDialogWindowRect_ov031_022492e2;
@@ -65,14 +65,14 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 256, 0);
     SetSpritePriority_ov031_0223bcc8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 0);
     int i = 0;
-    if (i < data_ov031_02249394[layout]) {
+    if (i < gDialogChoiceCounts_ov031_02249394[layout]) {
         const unsigned char* buttonSpriteIds = gDialogButtonSpriteIds_ov031_022492fe[layout];
         do {
             gDialog_ov031_02290d10->buttonSprites_8_[i] = CreateSprite_ov031_0223be70(0, *buttonSpriteIds++, 0);
             SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->buttonSprites_8_[i], -1, 256, 0);
             SetSpritePriority_ov031_0223bcc8(gDialog_ov031_02290d10->buttonSprites_8_[i], -1, 0);
             i++;
-        } while (i < data_ov031_02249394[layout]);
+        } while (i < gDialogChoiceCounts_ov031_02249394[layout]);
     }
     int textSpriteCount;
     gDialog_ov031_02290d10->pTextLayer_10_ = CreateSpriteTextLayer_ov031_0223c458(0, 32, 12, 1, &textSpriteCount, 0);

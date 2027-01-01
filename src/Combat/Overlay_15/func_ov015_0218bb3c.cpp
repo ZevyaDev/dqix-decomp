@@ -1,10 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov005_0215cbd4 data_ov005_0215dfb4
 #define data_ov014_02189480 data_ov014_0218a2c0
-#define data_ov014_02189498 data_ov014_0218a2d8
-#define data_ov015_02193fe0 data_ov015_02194b20
-#define data_ov015_02194564 data_ov015_02195184
 #define data_ov015_02194570 data_ov015_02195190
 #define data_ov015_021945a0 data_ov015_021951c0
 #define data_ov015_021945d0 data_ov015_021951f0
@@ -37,8 +33,8 @@ struct Struct_ov015_02194564
 
 extern "C" int GetCurrentRenderBoneIndex_ov015_0218bc9c(Struct_ov015_0218bb3c_2* handler);
 
-extern unsigned char data_ov015_02193fe0[];
-extern Struct_ov015_02194564 data_ov015_02194564;
+extern unsigned char gViewerCameraBoneIndices_ov015_02193fe0[];
+extern Struct_ov015_02194564 gViewerCameraBoneMatrices_ov015_02194564;
 
 struct Struct_ov015_0218bb3c
 {
@@ -51,23 +47,23 @@ extern "C" ARM void func_ov015_0218bb3c(Struct_ov015_0218bb3c* arg0)
 {
     if (!(arg0->unknown_8_ & 0x10))
         return;
-    if (data_ov015_02193fe0[1] == GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && data_ov015_02194564.pEyeMatrix_8_ != NULL)
+    if (gViewerCameraBoneIndices_ov015_02193fe0[1] == GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && gViewerCameraBoneMatrices_ov015_02194564.pEyeMatrix_8_ != NULL)
     {
-        Nitro3D_GetCurrentPosDirMatrices(data_ov015_02194564.pEyeMatrix_8_, NULL);
-        data_ov015_02194564.eyeBoneViewMatrix_c_ = *data_ov015_02194564.pEyeMatrix_8_;
-        Mat4x3_Multiply(data_ov015_02194564.pEyeMatrix_8_, Nitro3DRenderConfig::GetInverseViewMatrix(), data_ov015_02194564.pEyeMatrix_8_);
+        Nitro3D_GetCurrentPosDirMatrices(gViewerCameraBoneMatrices_ov015_02194564.pEyeMatrix_8_, NULL);
+        gViewerCameraBoneMatrices_ov015_02194564.eyeBoneViewMatrix_c_ = *gViewerCameraBoneMatrices_ov015_02194564.pEyeMatrix_8_;
+        Mat4x3_Multiply(gViewerCameraBoneMatrices_ov015_02194564.pEyeMatrix_8_, Nitro3DRenderConfig::GetInverseViewMatrix(), gViewerCameraBoneMatrices_ov015_02194564.pEyeMatrix_8_);
     }
-    if (data_ov015_02193fe0[R(0, 2)] == GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && data_ov015_02194564.pTargetMatrix_0_ != NULL)
+    if (gViewerCameraBoneIndices_ov015_02193fe0[R(0, 2)] == GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && gViewerCameraBoneMatrices_ov015_02194564.pTargetMatrix_0_ != NULL)
     {
-        Nitro3D_GetCurrentPosDirMatrices(data_ov015_02194564.pTargetMatrix_0_, NULL);
-        data_ov015_02194564.targetBoneViewMatrix_3c_ = *data_ov015_02194564.pTargetMatrix_0_;
-        Mat4x3_Multiply(data_ov015_02194564.pTargetMatrix_0_, Nitro3DRenderConfig::GetInverseViewMatrix(), data_ov015_02194564.pTargetMatrix_0_);
+        Nitro3D_GetCurrentPosDirMatrices(gViewerCameraBoneMatrices_ov015_02194564.pTargetMatrix_0_, NULL);
+        gViewerCameraBoneMatrices_ov015_02194564.targetBoneViewMatrix_3c_ = *gViewerCameraBoneMatrices_ov015_02194564.pTargetMatrix_0_;
+        Mat4x3_Multiply(gViewerCameraBoneMatrices_ov015_02194564.pTargetMatrix_0_, Nitro3DRenderConfig::GetInverseViewMatrix(), gViewerCameraBoneMatrices_ov015_02194564.pTargetMatrix_0_);
     }
-    if (data_ov015_02193fe0[R(2, 0)] != GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0))
+    if (gViewerCameraBoneIndices_ov015_02193fe0[R(2, 0)] != GetCurrentRenderBoneIndex_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0))
         return;
-    if (data_ov015_02194564.unknown_4_ == NULL)
+    if (gViewerCameraBoneMatrices_ov015_02194564.unknown_4_ == NULL)
         return;
-    Nitro3D_GetCurrentPosDirMatrices(data_ov015_02194564.unknown_4_, NULL);
-    data_ov015_02194564.positionBoneViewMatrix_6c_ = *data_ov015_02194564.unknown_4_;
-    Mat4x3_Multiply(data_ov015_02194564.unknown_4_, Nitro3DRenderConfig::GetInverseViewMatrix(), data_ov015_02194564.unknown_4_);
+    Nitro3D_GetCurrentPosDirMatrices(gViewerCameraBoneMatrices_ov015_02194564.unknown_4_, NULL);
+    gViewerCameraBoneMatrices_ov015_02194564.positionBoneViewMatrix_6c_ = *gViewerCameraBoneMatrices_ov015_02194564.unknown_4_;
+    Mat4x3_Multiply(gViewerCameraBoneMatrices_ov015_02194564.unknown_4_, Nitro3DRenderConfig::GetInverseViewMatrix(), gViewerCameraBoneMatrices_ov015_02194564.unknown_4_);
 }

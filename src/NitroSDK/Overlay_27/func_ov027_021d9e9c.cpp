@@ -67,7 +67,7 @@ struct Struct_ov027_021d9e9c_2
 #define SECURE_AREA_START 0x4000
 #define SECURE_AREA_END 0x8000
 
-extern "C" const unsigned long (*data_ov027_021dd8e4)[2];
+extern "C" const unsigned long (*gCopiedSecureAreaRanges_ov027_021dd8e4)[2];
 extern "C" char gROMSignature_ov027_021dd8e8[];
 
 extern "C"
@@ -211,7 +211,7 @@ extern "C" ARM int LoadMultibootSegments_ov027_021d9e9c(NitroVM* openFile, void*
             if (isLoaded)
             {
                 Struct_ov027_021d9e9c_2 secureAreaCopy;
-                const unsigned long(*copiedRange)[2] = data_ov027_021dd8e4;
+                const unsigned long(*copiedRange)[2] = gCopiedSecureAreaRanges_ov027_021dd8e4;
                 secureAreaCopy.romOffset_0_ = romHeader->romOffset_20_;
                 secureAreaCopy.pSourceBase_4_ = (unsigned char*)(romHeader->loadAddress_28_ - romHeader->romOffset_20_);
                 secureAreaCopy.pDestinationBase_8_ = segmentCache->cachedRanges_30_[1].pData_8_ - romHeader->romOffset_20_;

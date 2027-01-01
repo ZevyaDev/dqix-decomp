@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 typedef void* (*Type_ov031_02212c3c)(int, int);
-extern Type_ov031_02212c3c data_ov031_02290dac;
-extern void (*data_ov031_02290dc0)(void*);
+extern Type_ov031_02212c3c gDownloadAllocateFunction_ov031_02290dac;
+extern void (*gDownloadFreeFunction_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
 extern int gListActionValue_ov031_02249424;
 extern int gOffsetKey_ov031_0224c748;
@@ -38,16 +38,16 @@ extern "C" ARM void* StartDownloadFileListRequest_ov031_0223f264(void* fileEntri
 	if (responseBufferSize < 0x80) {
 		responseBufferSize = 0x80;
 	}
-	void* responseBuffer = data_ov031_02290dac(responseBufferSize, 4);
+	void* responseBuffer = gDownloadAllocateFunction_ov031_02290dac(responseBufferSize, 4);
 	if (!responseBuffer) {
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
 
 	int offsetDigitCount = WriteDecimalDigits_ov031_0223fb98(decimalDigits, offset);
-	void* encodedOffset = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(offsetDigitCount) + 1, 4);
+	void* encodedOffset = gDownloadAllocateFunction_ov031_02290dac(GetBase64TextLength_ov031_0223e438(offsetDigitCount) + 1, 4);
 	if (!encodedOffset) {
-		data_ov031_02290dc0(responseBuffer);
+		gDownloadFreeFunction_ov031_02290dc0(responseBuffer);
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
@@ -55,10 +55,10 @@ extern "C" ARM void* StartDownloadFileListRequest_ov031_0223f264(void* fileEntri
 	((unsigned char*)encodedOffset)[encodedOffsetLength] = 0;
 
 	int entryCountDigitCount = WriteDecimalDigits_ov031_0223fb98(decimalDigits, entryCount);
-	void* encodedEntryCount = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(entryCountDigitCount) + 1, 4);
+	void* encodedEntryCount = gDownloadAllocateFunction_ov031_02290dac(GetBase64TextLength_ov031_0223e438(entryCountDigitCount) + 1, 4);
 	if (!encodedEntryCount) {
-		data_ov031_02290dc0(encodedOffset);
-		data_ov031_02290dc0(responseBuffer);
+		gDownloadFreeFunction_ov031_02290dc0(encodedOffset);
+		gDownloadFreeFunction_ov031_02290dc0(responseBuffer);
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
@@ -68,9 +68,9 @@ extern "C" ARM void* StartDownloadFileListRequest_ov031_0223f264(void* fileEntri
 	struct Struct_ov031_0223f264* context;
 	void* request;
 	if (!CreateDownloadRequest_ov031_0223ede0((void**)&context, &request, &gListActionValue_ov031_02249424, responseBuffer, responseBufferSize, 0)) {
-		data_ov031_02290dc0(encodedEntryCount);
-		data_ov031_02290dc0(encodedOffset);
-		data_ov031_02290dc0(responseBuffer);
+		gDownloadFreeFunction_ov031_02290dc0(encodedEntryCount);
+		gDownloadFreeFunction_ov031_02290dc0(encodedOffset);
+		gDownloadFreeFunction_ov031_02290dc0(responseBuffer);
 		return 0;
 	}
 
@@ -89,15 +89,15 @@ extern "C" ARM void* StartDownloadFileListRequest_ov031_0223f264(void* fileEntri
 	if (StartDownloadRequest_ov031_0223f188(context, request)) {
 		return (void*)1;
 	}
-	data_ov031_02290dc0(encodedEntryCount);
-	data_ov031_02290dc0(encodedOffset);
-	data_ov031_02290dc0(responseBuffer);
+	gDownloadFreeFunction_ov031_02290dc0(encodedEntryCount);
+	gDownloadFreeFunction_ov031_02290dc0(encodedOffset);
+	gDownloadFreeFunction_ov031_02290dc0(responseBuffer);
 	return 0;
 
 fail:
-	data_ov031_02290dc0(encodedEntryCount);
-	data_ov031_02290dc0(encodedOffset);
-	data_ov031_02290dc0(responseBuffer);
+	gDownloadFreeFunction_ov031_02290dc0(encodedEntryCount);
+	gDownloadFreeFunction_ov031_02290dc0(encodedOffset);
+	gDownloadFreeFunction_ov031_02290dc0(responseBuffer);
 	DiscardDownloadRequest_ov031_0223edb4(context, (struct Struct_ov031_0223edb4*)request);
 	data_ov031_02290dbc = 1;
 	return 0;

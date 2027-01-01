@@ -33,7 +33,7 @@ struct Struct_ov023_021ff9e0_12 {
     int unknown_14_;
 };
 
-extern "C" Struct_ov023_021ff9e0_12 data_ov023_021ff9e0;
+extern "C" Struct_ov023_021ff9e0_12 gItemInfoPanelContext_ov023_021ff9e0;
 extern "C" const unsigned char data_ov023_021fc90e[];
 extern "C" const short data_ov023_021fc91c[];
 
@@ -122,12 +122,12 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
                             colorIndex = 0xf;
                     }
                     int var18 = vocationIndex;
-                    SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fc91c[vocationIndex], ((int)((StringList*)(data_ov023_021ff9e0.unknown_0_))->GetString((short)var18)), 0xa, colorIndex);
+                    SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fc91c[vocationIndex], ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.unknown_0_))->GetString((short)var18)), 0xa, colorIndex);
                 }
             }
 
             MoveTextWindowToLayoutGroup_ov023_021db45c(&panel->layout_cc_, (struct Struct_ov023_021db45c*)textWindow, 0x1b, &groupX, &groupY);
-            if (data_ov023_021ff9e0.unknown_14_ != 0)
+            if (gItemInfoPanelContext_ov023_021ff9e0.unknown_14_ != 0)
             {
                 panel->layout_cc_.pTextWindow_4_ = textWindow;
                 panel->layout_cc_.unknown_12_ = 1;
@@ -140,7 +140,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
         }
     }
 
-    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_6d8_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
+    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_6d8_, (unsigned short)gItemInfoPanelContext_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
     panel->characterDataOffset_6d8_ = panel->characterDataOffset_6d8_ + characterDataSize;
 }
 #else
@@ -177,10 +177,10 @@ struct Struct_ov023_021ff9e0_12 {
     void* pItemInfoPanel_20_;
 };
 
-extern "C" Struct_ov023_021ff9e0_12 data_ov023_021ff9e0;
-extern "C" const unsigned char data_ov023_021fd626[];
-extern "C" const short data_ov023_021fd64c[];
-extern "C" const short data_ov023_021fd634[];
+extern "C" Struct_ov023_021ff9e0_12 gItemInfoPanelContext_ov023_021ff9e0;
+extern "C" const unsigned char gInitialUnlockedVocationFlags_ov023_021fd626[];
+extern "C" const short gItemVocationIconElementIds_ov023_021fd64c[];
+extern "C" const short gItemUnequippableVocationIconElementIds_ov023_021fd634[];
 
 struct Struct_ov023_021df218 {
     unsigned int unknown_0_0_ : 7;
@@ -243,7 +243,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
             if (group)
                 group->flags_16_ |= 1;
 
-            memcpy(unlockedVocationFlags, data_ov023_021fd626, 0xd);
+            memcpy(unlockedVocationFlags, gInitialUnlockedVocationFlags_ov023_021fd626, 0xd);
 
             {
                 void* flagManager = func_0205ec34();
@@ -274,7 +274,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
                     if (colorIndex == 0xe)
                         unequippableVocationMask |= 1 << vocationIndex;
                     {
-                        short var18 = data_ov023_021fd64c[vocationIndex];
+                        short var18 = gItemVocationIconElementIds_ov023_021fd64c[vocationIndex];
                         SetLayoutGroupElementType_ov023_021e29b8(&panel->layout_cc_, var18, 3);
                         SetLayoutGroupVocationIcon_ov023_021e2550(&panel->layout_cc_, var18, vocation);
                     }
@@ -282,7 +282,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
             }
 
             MoveTextWindowToLayoutGroup_ov023_021db45c(&panel->layout_cc_, (struct Struct_ov023_021db45c*)textWindow, 0x1b, &groupX, &groupY);
-            if (data_ov023_021ff9e0.unknown_4_ != 0)
+            if (gItemInfoPanelContext_ov023_021ff9e0.unknown_4_ != 0)
             {
                 panel->layout_cc_.pTextWindow_4_ = textWindow;
                 panel->layout_cc_.unknown_12_ = 1;
@@ -295,11 +295,11 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
         }
     }
 
-    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
+    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)gItemInfoPanelContext_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
 
     if (&panel->layout_cc_ != (Struct_ov023_021df218_2*)0)
     {
-        var10 = GetItemInfoPanelBGScreenBase_ov023_021db2b8(*(signed char*)((char*)data_ov023_021ff9e0.pItemInfoPanel_20_ + 0x77c), 0);
+        var10 = GetItemInfoPanelBGScreenBase_ov023_021db2b8(*(signed char*)((char*)gItemInfoPanelContext_ov023_021ff9e0.pItemInfoPanel_20_ + 0x77c), 0);
         if (var10 != NULL)
         {
             int tileY;
@@ -315,7 +315,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
 
                     iconX = 0;
                     iconY = 0;
-                    GetLayoutGroupFirstElementPosition_ov023_021e2bdc(&panel->layout_cc_, data_ov023_021fd634[i], &iconX, &iconY);
+                    GetLayoutGroupFirstElementPosition_ov023_021e2bdc(&panel->layout_cc_, gItemUnequippableVocationIconElementIds_ov023_021fd634[i], &iconX, &iconY);
                     tileX = iconX >> 3;
                     tileY = iconY >> 3;
                     iconX = (short)tileX;

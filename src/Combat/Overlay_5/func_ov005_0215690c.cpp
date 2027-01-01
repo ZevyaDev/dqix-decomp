@@ -83,17 +83,11 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3dfc_[8];
 };
 
-#if defined(jpn)
-#define data_ov005_0215cc84 data_ov005_0215e064
-#define data_ov005_0215cc14 data_ov005_0215dff4
-#define data_ov005_0215cd58 data_ov005_0215e138
-#define data_ov005_0215cd50 data_ov005_0215e130
-#endif
 
-extern const Vector3fix data_ov005_0215cc84[8];
-extern const signed char data_ov005_0215cc14[8];
-extern unsigned char data_ov005_0215cd58[8];
-extern unsigned char data_ov005_0215cd50[8];
+extern const Vector3fix gEquipMenuModelTouchPoints_ov005_0215cc84[8];
+extern const signed char gEquipMenuSlotsByModelPoint_ov005_0215cc14[8];
+extern unsigned char gEquipMenuRowsByModelPoint_ov005_0215cd58[8];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd50[8];
 extern int gSoundEffectManager_02108760;
 
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
@@ -139,7 +133,7 @@ extern "C" ARM void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Str
         Vector3fix rotatedPoints[8];
         rotationMatrix = RotationMatrixY(shownModelObject->rotation_50_.y);
         for (int i = 0; i < 8; i++) {
-            Mat4x3_ApplyToVector(&data_ov005_0215cc84[i], &rotationMatrix, &rotatedPoints[i]);
+            Mat4x3_ApplyToVector(&gEquipMenuModelTouchPoints_ov005_0215cc84[i], &rotationMatrix, &rotatedPoints[i]);
             func_0202ec84(camera, (Struct_02015ef4*)&rotatedPoints[i], &pointScreenX[i], &pointScreenY[i]);
         }
         GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
@@ -159,7 +153,7 @@ extern "C" ARM void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Str
             int equippedPoints[8];
             for (int i = 0; i < nearCount; i++) {
                 int touchedPoint = nearPoints[i];
-                if (GetEquippedItem_02052df8((Struct_02052df8*)partyMember, data_ov005_0215cc14[touchedPoint]) > 0) {
+                if (GetEquippedItem_02052df8((Struct_02052df8*)partyMember, gEquipMenuSlotsByModelPoint_ov005_0215cc14[touchedPoint]) > 0) {
                     equippedPoints[equippedPointCount] = touchedPoint;
                     hasEquippedPoint = 1;
                     equippedPointCount++;
@@ -175,8 +169,8 @@ extern "C" ARM void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Str
                         frontEquippedZ = rotatedPoints[equippedPoint].z;
                     }
                 }
-                touchedCategory = data_ov005_0215cd58[frontEquippedPoint];
-                touchedItemId = GetEquippedItem_02052df8((Struct_02052df8*)partyMember, data_ov005_0215cc14[frontEquippedPoint]);
+                touchedCategory = gEquipMenuRowsByModelPoint_ov005_0215cd58[frontEquippedPoint];
+                touchedItemId = GetEquippedItem_02052df8((Struct_02052df8*)partyMember, gEquipMenuSlotsByModelPoint_ov005_0215cc14[frontEquippedPoint]);
             } else {
                 int frontPoint = nearPoints[0];
                 int frontZ = rotatedPoints[frontPoint].z;
@@ -187,7 +181,7 @@ extern "C" ARM void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Str
                         frontZ = rotatedPoints[nearPoint].z;
                     }
                 }
-                touchedCategory = data_ov005_0215cd58[frontPoint];
+                touchedCategory = gEquipMenuRowsByModelPoint_ov005_0215cd58[frontPoint];
                 if (equipMenuUI->unknown_3dbc_ != touchedCategory) {
                     SelectEquipMenuCategory_ov005_02158560(equipMenuUI, touchedCategory, 1);
                     equipMenuUI->selectionIndex_3dbb_ = 8;
@@ -211,7 +205,7 @@ extern "C" ARM void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Str
         SelectEquipMenuCategory_ov005_02158560(equipMenuUI, touchedCategory, 1);
         equipMenuUI->flags_3dcc_ |= 0x100;
     }
-    short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)GetParty_02010828(gameState) + 0x1d4, data_ov005_0215cd50[equipMenuUI->unknown_3dbc_]);
+    short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)GetParty_02010828(gameState) + 0x1d4, gEquipMenuItemCategories_ov005_0215cd50[equipMenuUI->unknown_3dbc_]);
     int firstEmptySlot = -1;
     int bagSlot = -1;
     for (short i = 0; i < equipMenuUI->unknown_3d98_[equipMenuUI->unknown_3dbc_]; i++) {

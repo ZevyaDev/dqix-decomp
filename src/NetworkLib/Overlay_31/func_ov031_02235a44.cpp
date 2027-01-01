@@ -54,7 +54,7 @@ typedef struct Struct_ov031_02235a44
 extern "C" void func_020d4c7c(Struct_020d4c7c* arg0, const Struct_020d4c7c_2* arg1);
 
 extern char* gAccessPointSearch_ov031_02290cf8;
-extern unsigned char data_ov031_022491fc[6];
+extern unsigned char gZeroMACAddress_ov031_022491fc[6];
 extern unsigned char gSecurityElementSignature_ov031_022491f8[4];
 
 // USA: StoreFoundAccessPoints_ov031_02235a44
@@ -73,7 +73,7 @@ extern "C" ARM void StoreFoundAccessPoints_ov031_02235a44(Struct_ov031_02235a44_
         }
         if (j == 20) {
             for (j = 0; j < 20; j++) {
-                if (memcmp(accessPoints[j].address_20_, data_ov031_022491fc, 6) == 0) break;
+                if (memcmp(accessPoints[j].address_20_, gZeroMACAddress_ov031_022491fc, 6) == 0) break;
             }
             if (j == 20) return;
         }

@@ -1,10 +1,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-#if defined(jpn)
-#define data_ov025_021ef538 data_ov025_021ef818
-#define data_ov025_021ef8de data_ov025_021efba0
-#endif
 
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
@@ -77,9 +73,9 @@ extern "C" void ApplyPendingBACTFlags_ov025_021e9a94(Struct_ov025_021e9778_5* st
 extern "C" char* strcpy(char* arg0, const char* arg1);
 
 extern void* gBACTState_ov025_021ef994;
-extern Type_02000c9c_17 data_ov025_021ef538[];
+extern Type_02000c9c_17 gBACTCommandHandlers_ov025_021ef538[];
 extern unsigned int data_ov025_021ef9a4;
-extern char data_ov025_021ef8de[];
+extern char gCriticalCastEffectAnimationName_ov025_021ef8de[];
 
 // USA: UpdateBACTPlayback_ov025_021e9778
 extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
@@ -111,7 +107,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
         int commandResult;
         if ((*(unsigned short*)(stateBytes + 0x57c)) != 0) {
             if ((*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->opcode_0_ == 0xa) {
-                commandResult = data_ov025_021ef538[(*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->opcode_0_]((*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)), action, motionQueue, (*(int*)(stateBytes + 0xc)));
+                commandResult = gBACTCommandHandlers_ov025_021ef538[(*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->opcode_0_]((*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)), action, motionQueue, (*(int*)(stateBytes + 0xc)));
             } else {
                 commandResult = 1;
             }
@@ -120,7 +116,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
                 commandResult = 0;
                 (*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)) = 0;
             } else {
-                commandResult = data_ov025_021ef538[(*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->opcode_0_]((*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)), action, motionQueue, (*(int*)(stateBytes + 0xc)));
+                commandResult = gBACTCommandHandlers_ov025_021ef538[(*(Struct_ov025_021e9778_7**)(stateBytes + 0x4))->opcode_0_]((*(Struct_ov025_021e9778_7**)(stateBytes + 0x4)), action, motionQueue, (*(int*)(stateBytes + 0xc)));
             }
         }
         if (commandResult == 0) {
@@ -162,7 +158,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
             InitEffectParams_02078484(&effectParams);
             effectParams.parentObjectIndex_14_ = *(unsigned short*)((char*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0) + 0x20);
             if (action->flags_a_ & 1) {
-                strcpy((char*)&effectParams, data_ov025_021ef8de);
+                strcpy((char*)&effectParams, gCriticalCastEffectAnimationName_ov025_021ef8de);
                 unsigned char* battleCamera = (unsigned char*)GetBattleCamera_ov000_02160f14(battleScene);
                 ShakeCamera_0202ea10(battleCamera, 0x199, 0x3e8);
             }

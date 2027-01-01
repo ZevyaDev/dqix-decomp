@@ -42,41 +42,41 @@ IsGlyphInList_ov009_0218a888 kind:function(arm,size=0x30) addr:0x0218a888
 SetRandomCompanionCreationName_ov009_0218a8b8 kind:function(arm,size=0x78) addr:0x0218a8b8
 CountDownWaitTime_ov009_0218a930 kind:function(arm,size=0x2c) addr:0x0218a930
 var9$2361 kind:data(byte[1]) addr:0x0218a95c local
-data_ov009_0218a95d kind:data(byte[2]) addr:0x0218a95d local
-data_ov009_0218a95f kind:data(byte[2]) addr:0x0218a95f local
-data_ov009_0218a961 kind:data(byte[2]) addr:0x0218a961 local
-data_ov009_0218a963 kind:data(byte[3]) addr:0x0218a963 local
-data_ov009_0218a966 kind:data(byte[3]) addr:0x0218a966 local
-data_ov009_0218a969 kind:data(byte[3]) addr:0x0218a969 local
-data_ov009_0218a96c kind:data(byte[4]) addr:0x0218a96c
+gCompanionCreationPaletteSkipConditions_ov009_0218a95d kind:data(byte[2]) addr:0x0218a95d local
+gCompanionCreationStepSubBGIndices_ov009_0218a95f kind:data(byte[2]) addr:0x0218a95f local
+gCompanionCreationStepSubBGPriorities_ov009_0218a961 kind:data(byte[2]) addr:0x0218a961 local
+gCompanionCreationStepMainBGIndices_ov009_0218a963 kind:data(byte[3]) addr:0x0218a963 local
+gCompanionCreationStepMainBGSpriteCapacities_ov009_0218a966 kind:data(byte[3]) addr:0x0218a966 local
+gCompanionCreationStepMainBGPriorities_ov009_0218a969 kind:data(byte[3]) addr:0x0218a969 local
+gCompanionCreationBGSubScreenFlags_ov009_0218a96c kind:data(byte[4]) addr:0x0218a96c
 gCompanionCreationBGIndices_ov009_0218a994 kind:data(any) addr:0x0218a994
-data_ov009_0218a998 kind:data(any) addr:0x0218a998
-data_ov009_0218a99c kind:data(byte[4]) addr:0x0218a99c
-data_ov009_0218a9a4 kind:data(any) addr:0x0218a9a4
+gCompanionCreationBGPriorities_ov009_0218a998 kind:data(any) addr:0x0218a998
+gCompanionCreationBGSpriteCapacities_ov009_0218a99c kind:data(byte[4]) addr:0x0218a99c
+gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4 kind:data(any) addr:0x0218a9a4
 gRandomNameCounts_ov009_0218a9ac kind:data(any) addr:0x0218a9ac
-data_ov009_0218a9b4 kind:data(any) addr:0x0218a9b4
+gHeroColorsByEyeColor_ov009_0218a9b4 kind:data(any) addr:0x0218a9b4
 gInitialAppearanceChoiceOrder_ov009_0218a9bc kind:data(any) addr:0x0218a9bc
 gCompanionCreationFaceCameraEye_ov009_0218a9c8 kind:data(any) addr:0x0218a9c8
 gCompanionCreationFaceCameraTarget_ov009_0218a9d4 kind:data(any) addr:0x0218a9d4
 gCompanionCreationDefaultCameraEye_ov009_0218a9e0 kind:data(any) addr:0x0218a9e0
 gCompanionCreationDefaultCameraTarget_ov009_0218a9ec kind:data(any) addr:0x0218a9ec
-data_ov009_0218a9f8 kind:data(any) addr:0x0218a9f8
-data_ov009_0218aa04 kind:data(any) addr:0x0218aa04
-data_ov009_0218aa10 kind:data(any) addr:0x0218aa10
-data_ov009_0218aa1c kind:data(any) addr:0x0218aa1c
-data_ov009_0218aa28 kind:data(any) addr:0x0218aa28
-data_ov009_0218aa34 kind:data(any) addr:0x0218aa34
+gCompanionCreationFaceCameraEye_ov009_0218a9f8 kind:data(any) addr:0x0218a9f8
+gCompanionCreationFaceCameraTarget_ov009_0218aa04 kind:data(any) addr:0x0218aa04
+gCompanionCreationDefaultCameraEye_ov009_0218aa10 kind:data(any) addr:0x0218aa10
+gCompanionCreationDefaultCameraTarget_ov009_0218aa1c kind:data(any) addr:0x0218aa1c
+gHeroCreationRevealCameraEye_ov009_0218aa28 kind:data(any) addr:0x0218aa28
+gHeroCreationRevealCameraTarget_ov009_0218aa34 kind:data(any) addr:0x0218aa34
 gInitialAppearanceEquipmentItemIds_ov009_0218aa40 kind:data(any) addr:0x0218aa40
-data_ov009_0218aa54 kind:data(any) addr:0x0218aa54
+gCompanionCreationStepSubBGSpriteCapacities_ov009_0218aa54 kind:data(any) addr:0x0218aa54
 gBodyTypeScales_ov009_0218aa70 kind:data(any) addr:0x0218aa70
-data_ov009_0218aa98 kind:data(any) addr:0x0218aa98
-data_ov009_0218aac8 kind:data(any) addr:0x0218aac8
+gInitialHeroCreationRevealLoadList_ov009_0218aa98 kind:data(any) addr:0x0218aa98
+gCompanionCreationEquipmentSlots_ov009_0218aac8 kind:data(any) addr:0x0218aac8
 gBannedWordCheckerSymbols_ov009_0218aafc kind:data(any) addr:0x0218aafc
 gCompanionCreationItemIds_ov009_0218ab48 kind:data(any) addr:0x0218ab48
-data_ov009_0218ab9c kind:data(any) addr:0x0218ab9c
-data_ov009_0218ac04 kind:data(any) addr:0x0218ac04
+gCompanionCreationStepMethods_ov009_0218ab9c kind:data(any) addr:0x0218ab9c
+gCompanionCreationStepCursorLayouts_ov009_0218ac04 kind:data(any) addr:0x0218ac04
 gCentSignReplacementText_ov009_0218aca0 kind:data(any) addr:0x0218aca0
-data_ov009_0218aca4 kind:data(any) addr:0x0218aca4
+gNamePlaceholderCharacter_ov009_0218aca4 kind:data(any) addr:0x0218aca4
 gPaletteFileTag_ov009_0218aca6 kind:data(any) addr:0x0218aca6
 gScreenDataFileTag_ov009_0218acab kind:data(any) addr:0x0218acab
 gCharacterCreationStringPath_ov009_0218acb0 kind:data(any) addr:0x0218acb0
@@ -84,8 +84,8 @@ gCharacterCreationStringFileName_ov009_0218acc9 kind:data(any) addr:0x0218acc9
 gCharacterModelArchivePath_ov009_0218acd9 kind:data(any) addr:0x0218acd9
 gProtagonistCreationKeyListPath_ov009_0218acf4 kind:data(any) addr:0x0218acf4
 gCompanionCreationKeyListPath_ov009_0218ad0d kind:data(any) addr:0x0218ad0d
-data_ov009_0218ad26 kind:data(any) addr:0x0218ad26
+gKeyboardInitialKeyCharacter_ov009_0218ad26 kind:data(any) addr:0x0218ad26
 data_ov009_0218ad28 kind:data(any) addr:0x0218ad28
-data_ov009_0218ad2a kind:data(any) addr:0x0218ad2a
+gNameWidthLimitCharacter_ov009_0218ad2a kind:data(any) addr:0x0218ad2a
 gVocationLevelDataPathFormat_ov009_0218ad2c kind:data(any) addr:0x0218ad2c
-data_ov009_0218ad41 kind:data(any) addr:0x0218ad41
+gHeroCreationRevealEffectAnimationName_ov009_0218ad41 kind:data(any) addr:0x0218ad41

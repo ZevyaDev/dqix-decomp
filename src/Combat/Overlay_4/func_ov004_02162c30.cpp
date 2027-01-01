@@ -11,10 +11,10 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 extern unsigned char data_ov004_021707e8;
-extern unsigned char data_ov004_02170b90;
+extern unsigned char gLearnedSkillLists_ov004_02170b90;
 
 #define D021707e8 ((char*)&data_ov004_021707e8)
-#define D02170b90 ((char*)&data_ov004_02170b90)
+#define D02170b90 ((char*)&gLearnedSkillLists_ov004_02170b90)
 
 // USA: func_ov004_02162c30
 extern "C" ARM int func_ov004_02162c30(void* arg0) {

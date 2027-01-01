@@ -123,7 +123,7 @@ extern char gBattleQuestMessagePath_ov023_021fe2ca;
 extern char gBattleQuestMessageFileName_ov023_021fe2e5;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern char data_ov023_021fd862;
+extern char gQuestBattleItemCategories_ov023_021fd862;
 extern char gBattleQuestScriptPathFormat_ov023_021fe2f7;
 
 #if defined(jpn)
@@ -313,13 +313,13 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                 var35 = battleScene + Enum_ov023_021f2e6c_552;
                 ((SafeAllocator*)(var35 + 0x5000))->Reset();
 #if defined(jpn)
-                func_020e052c(var36 + 0x3400, var35 + 0x5000, gItemDataPath_020f2a38, &data_ov023_021fd862, 3, 1);
+                func_020e052c(var36 + 0x3400, var35 + 0x5000, gItemDataPath_020f2a38, &gQuestBattleItemCategories_ov023_021fd862, 3, 1);
 #else
                 BackgroundLoader::AddLockGlobal();
                 unsigned int fileSize;
                 void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
                 if (fileData != 0) {
-                    LoadItemTableByCategories_020dea64(var37 + 0x3000, var35 + 0x5000, fileData, fileSize, &data_ov023_021fd862, 3);
+                    LoadItemTableByCategories_020dea64(var37 + 0x3000, var35 + 0x5000, fileData, fileSize, &gQuestBattleItemCategories_ov023_021fd862, 3);
 
                 }
                 BackgroundLoader::RemoveLockGlobal();

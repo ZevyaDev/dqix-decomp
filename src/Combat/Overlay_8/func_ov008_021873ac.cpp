@@ -1,8 +1,6 @@
 #include "Combat/TryApplyElemFields.h"
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov009_0218ac04 data_ov009_0218bb6c
-#define data_ov013_02187d94 data_ov013_02188cd0
 #else
 #define R(j,u) (u)
 #endif

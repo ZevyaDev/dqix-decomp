@@ -1,11 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov006_0215ffb4 data_ov006_02161318
-#define data_ov006_0215ffc0 data_ov006_0216131b
-#define data_ov006_0215ffc4 data_ov006_02161328
-#define data_ov006_0215ffca data_ov006_02161336
-#define data_ov006_0215ffe2 data_ov006_0216132e
-#define data_ov006_0215fff4 data_ov006_02161346
 #else
 #define R(j,u) (u)
 #endif
@@ -38,9 +32,9 @@ struct Struct_ov006_02154614 {
 struct Struct_ov006_02158478;
 
 extern "C" {
-extern const short data_ov006_0215ffca[];
-extern const short data_ov006_0215ffc4[];
-extern const unsigned char data_ov006_0215ffb4[];
+extern const short gKrakPotRecipeListSpriteGroups_ov006_0215ffca[];
+extern const short gKrakPotRecipeListSpriteMetatileIndices_ov006_0215ffc4[];
+extern const unsigned char gKrakPotRecipeListSpriteObjIndices_ov006_0215ffb4[];
 int IsLayoutGroupShown_ov023_021e2c38(void*, short);
 }
 
@@ -149,21 +143,21 @@ extern "C" ARM void DrawKrakPotRecipeListButtons_ov006_02158914(KrakPotMenu_ov00
         return;
     if (FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)menu->unknown_14_, 1) != 0)
         return;
-    for (unsigned char i = 0; data_ov006_0215ffca[i] >= 0; i++)
+    for (unsigned char i = 0; gKrakPotRecipeListSpriteGroups_ov006_0215ffca[i] >= 0; i++)
     {
-        short groupId = data_ov006_0215ffca[i];
+        short groupId = gKrakPotRecipeListSpriteGroups_ov006_0215ffca[i];
         if (IsLayoutGroupShown_ov023_021e2c38(menu->unknown_100_, groupId))
         {
             short x;
             short y;
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(menu->unknown_100_, groupId, &x, &y);
-            short metatileIndex = data_ov006_0215ffc4[i];
+            short metatileIndex = gKrakPotRecipeListSpriteMetatileIndices_ov006_0215ffc4[i];
             Struct_ov006_021580b8* metatile = &menu->pMetatiles_24_[metatileIndex];
             if (i == 2 && !(menu->unknown_10_->flags_1258_ & 0x800))
                 metatile = &menu->pMetatiles_24_[metatileIndex + 1];
             metatile->positionX_14_ = x << 12;
             metatile->positionY_18_ = y << 12;
-            metatile->unknown_22_ = data_ov006_0215ffb4[i];
+            metatile->unknown_22_ = gKrakPotRecipeListSpriteObjIndices_ov006_0215ffb4[i];
             metatile->unknown_26_ = 2;
             if (metatileIndex == 8)
                 metatile->unknown_25_ = 0xb;

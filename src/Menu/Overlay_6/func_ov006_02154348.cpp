@@ -34,7 +34,7 @@ struct Struct_ov006_02154348 {
     SafeAllocator* unknown_1284_;
 };
 extern "C" {
-extern unsigned int data_ov006_0215ff7c[];
+extern unsigned int gKrakPotMainScreenAllocatorSizes_ov006_0215ff7c[];
 void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void*, SafeAllocator*);
 void SetItemInfoPanelCharacterDataBuffer_ov023_021dbfa8(void*, void*);
 void ResetLayout_ov023_021e20c0(void*);
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov006_02154348(Struct_ov006_02154348* arg0, SafeAllocat
     AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0->unknown_ae4_, arg0->pItemInfoPanelAllocator_1280_);
     SetItemInfoPanelCharacterDataBuffer_ov023_021dbfa8(arg0->unknown_ae4_, arg2);
     for (unsigned char var0 = 0; var0 < 6; var0++) {
-        unsigned int var1 = data_ov006_0215ff7c[var0];
+        unsigned int var1 = gKrakPotMainScreenAllocatorSizes_ov006_0215ff7c[var0];
         arg0->pAllocators_180_[var0].CreateTypeA(arg1->Allocate(var1), var1);
         arg0->pAllocators_180_[var0].Reset();
     }

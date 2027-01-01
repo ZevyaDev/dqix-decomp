@@ -77,7 +77,7 @@ public:
 struct Struct_ov004_0215eb40_3 { unsigned char unknown_0_[0x454]; short heldItems_454_[8]; };
 struct Struct_0209a678_2 { unsigned char unknown_0_[0x464]; unsigned char skillPoints_464_[0x20]; };
 
-extern struct Struct_ov004_02170b90 data_ov004_02170b90[] __attribute__((aligned(4)));
+extern struct Struct_ov004_02170b90 gLearnedSkillLists_ov004_02170b90[] __attribute__((aligned(4)));
 extern unsigned char data_ov004_021707e8;
 extern unsigned char data_ov004_0216fdd0[];
 extern char data_0212633c[];
@@ -111,7 +111,7 @@ extern "C" ARM void BuildLearnedSkillLists_ov004_0215eb40(void* menu) {
     struct Struct_ov004_0215eb40_4* skillEntry;
     unsigned char lastSkillIndices[2];
 
-    ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
+    ClearLearnedSkillLists_ov004_0215ee90(gLearnedSkillLists_ov004_02170b90);
     gameState = GameState::GetInstance();
     member = (unsigned char*)(void*)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(int*)((char*)&data_ov004_021707e8 + 0x1c));
     memberData = (unsigned char*)func_02053c6c(member);
@@ -194,7 +194,7 @@ afterSlots:
             continue;
         }
 
-        struct Struct_ov004_02170b90* skillList = &data_ov004_02170b90[listIndex];
+        struct Struct_ov004_02170b90* skillList = &gLearnedSkillLists_ov004_02170b90[listIndex];
         unsigned char sortSkillPoints = requiredSkillPoints ? requiredSkillPoints : 0x6e;
         struct Struct_ov004_0215eb40_2* skillSet = &skillList->skillSets_0_[skillIndex];
         unsigned short* insertedId = skillSet->skillEntryIds_0_;

@@ -23,7 +23,7 @@ static inline int inline_ov004_0216e8f0(void* arg0) {
 #endif
 }
 
-extern unsigned char data_ov004_02171034[];
+extern unsigned char gTitleMenuContext_ov004_02171034[];
 
 // USA: func_ov004_0216e8f0
 extern "C" ARM int func_ov004_0216e8f0(void* arg0) {
@@ -34,14 +34,14 @@ extern "C" ARM int func_ov004_0216e8f0(void* arg0) {
 #endif
     void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
     if (var0) {
-        Struct_ov004_0216e8f0* var1 = FindMenuObjectById_ov023_021f6880(var0, *(unsigned short*)(data_ov004_02171034 + Enum_ov004_0216e8f0_10));
+        Struct_ov004_0216e8f0* var1 = FindMenuObjectById_ov023_021f6880(var0, *(unsigned short*)(gTitleMenuContext_ov004_02171034 + Enum_ov004_0216e8f0_10));
         if (var1) {
             var1->flags_c_ &= ~0x10;
         }
     }
     RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     GameState* var2 = GameState::GetInstance();
-    if (data_ov004_02171034[Enum_ov004_0216e8f0_3] != 6) {
+    if (gTitleMenuContext_ov004_02171034[Enum_ov004_0216e8f0_3] != 6) {
         Struct_ov004_0216e8f0* var3 = FindMenuObjectById_ov023_021f6880(var0, 1);
         if (var3 && inline_ov004_0216e8f0(var3) == 0xb) {
             var3->flags_c_ &= ~0x8;

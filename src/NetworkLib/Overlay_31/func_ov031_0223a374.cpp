@@ -13,7 +13,7 @@ struct Struct_ov031_02290d18_27 {
     Struct_ov031_0223a374* pWirelessSession_4_;
 };
 
-extern Struct_ov031_02290d18_27 data_ov031_02290d18;
+extern Struct_ov031_02290d18_27 gWirelessSessionContext_ov031_02290d18;
 extern const char gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc[];
 extern const char gWirelessFinalizeStateLogFormat_ov031_0224c520[];
 
@@ -26,29 +26,29 @@ extern "C" int func_ov031_02239954();
 
 // USA: StopWirelessSession_ov031_0223a374
 extern "C" ARM void StopWirelessSession_ov031_0223a374(void) {
-    int wirelessState = data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
+    int wirelessState = gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
     if (wirelessState == 1) {
-        Type_ov031_0223a374 idleLogFunction = data_ov031_02290d18.pLogFunction_0_;
+        Type_ov031_0223a374 idleLogFunction = gWirelessSessionContext_ov031_02290d18.pLogFunction_0_;
         if (idleLogFunction != 0) {
             idleLogFunction(0x8000000, gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc);
         }
         return;
     }
     {
-        Type_ov031_0223a374 stopLogFunction = data_ov031_02290d18.pLogFunction_0_;
+        Type_ov031_0223a374 stopLogFunction = gWirelessSessionContext_ov031_02290d18.pLogFunction_0_;
         if (stopLogFunction != 0) {
             stopLogFunction(0x8000000, gWirelessFinalizeStateLogFormat_ov031_0224c520, wirelessState);
         }
     }
 
-    int stateBeforeStop = data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
+    int stateBeforeStop = gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
     if (stateBeforeStop != 6 && stateBeforeStop != 5 && stateBeforeStop != 4) {
         SetWirelessState_ov031_02239368(3);
         ResetWirelessOrMarkFailed_ov031_0223a358();
         return;
     }
     SetWirelessState_ov031_02239368(3);
-    switch (data_ov031_02290d18.pWirelessSession_4_->connectMode_44_) {
+    switch (gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->connectMode_44_) {
     case 3:
         if (StopWirelessKeySharingIfActive_ov031_02239a24() == 0) {
             ResetWirelessOrMarkFailed_ov031_0223a358();

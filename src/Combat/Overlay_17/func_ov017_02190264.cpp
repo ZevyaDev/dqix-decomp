@@ -47,10 +47,7 @@ extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, 
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void OrderPartyFollowers_ov017_02190884(int, Struct_ov017_02190264_2*, int*, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
-#if defined(jpn)
-#define data_ov017_021d622c data_ov017_021d667c
-#endif
-extern Struct_ov017_021d622c data_ov017_021d622c;
+extern Struct_ov017_021d622c gInitialPartyMemberObjectIndices_ov017_021d622c;
 static inline int inline_020dc548(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: RemovePartyMember_ov017_02190264
@@ -93,7 +90,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
             if (memberData) InitPartyMemberData_02082828(memberData);
         }
     }
-    Struct_ov017_021d622c objectIndices = data_ov017_021d622c;
+    Struct_ov017_021d622c objectIndices = gInitialPartyMemberObjectIndices_ov017_021d622c;
     objectIndices.objectIndices_0_[0] = memberIndex;
     objectIndices.objectIndices_0_[1] = memberIndex * 12 + 0x13;
     objectIndices.objectIndices_0_[2] = memberIndex * 12 + 0x14;

@@ -19,7 +19,6 @@
 
 #if defined(jpn)
 #define REGION(j,u) (j)
-#define data_ov023_021fd565 data_ov023_021fc854
 #else
 #define REGION(j,u) (u)
 #endif
@@ -47,9 +46,9 @@ struct Struct_ov023_021dc520 {
     unsigned char isShown_79b_1_:1;
     unsigned char unknown_79b_2_:6;
 };
-extern Struct_ov023_021ff9e0_6 data_ov023_021ff9e0;
+extern Struct_ov023_021ff9e0_6 gItemInfoPanelContext_ov023_021ff9e0;
 extern Struct_ov023_021ffa0c gItemInfoPanelSparkles_ov023_021ffa0c[3];
-extern unsigned char data_ov023_021fd565[2][2];
+extern unsigned char gItemGenderMarkMetatileIndices_ov023_021fd565[2][2];
 extern "C" void* func_0203bd08();
 extern "C" Struct_ov023_021dc520_3* func_0203be40(void*);
 extern "C" Struct_ov023_021dc520_3* func_0203be4c(void*);
@@ -75,7 +74,7 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
         Struct_ov023_021dc520_3* subOAMBuffer = func_0203be4c(func_0203bd08());
         oamBuffer = subOAMBuffer;
     }
-    if (data_ov023_021ff9e0.hasFiveStars_50_) {
+    if (gItemInfoPanelContext_ov023_021ff9e0.hasFiveStars_50_) {
         for (int i = 0; i < 3; ++i) {
             short stepsLeft = gItemInfoPanelSparkles_ov023_021ffa0c[i].stepsLeft_0_;
             Struct_ov023_021ffa0c* sparkle = &gItemInfoPanelSparkles_ov023_021ffa0c[i];
@@ -116,7 +115,7 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
             if (panel->pItemData_4c_->unknown_9_1_ == 5) {
                 metatile = &panel->metatiles_180_[24];
                 isFiveStar = 1;
-                int pulseLevel = abs(20 - data_ov023_021ff9e0.starPulseCounter_4c_) - 5;
+                int pulseLevel = abs(20 - gItemInfoPanelContext_ov023_021ff9e0.starPulseCounter_4c_) - 5;
                 if (pulseLevel < 0) pulseLevel = 0;
                 else if (pulseLevel > 10) pulseLevel = 10;
                 for (int i = 2; i <= 6; ++i) {
@@ -156,7 +155,7 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
             if (equipData->isEquippableByMale_7_3_ == 1) isEquippableByMale = 1;
             if (equipData->isEquippableByFemale_7_4_ == 1) isEquippableByFemale = 1;
         }
-        unsigned char genderMarkIndex = data_ov023_021fd565[isEquippableByMale][isEquippableByFemale];
+        unsigned char genderMarkIndex = gItemGenderMarkMetatileIndices_ov023_021fd565[isEquippableByMale][isEquippableByFemale];
         if (genderMarkIndex) {
             metatile = &panel->metatiles_180_[genderMarkIndex];
             metatile->position_14_[0] = REGION(0x9a000,0x90000);

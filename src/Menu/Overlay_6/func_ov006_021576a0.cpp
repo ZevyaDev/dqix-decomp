@@ -72,7 +72,7 @@ struct Struct_ov006_021576a0_5 {
 };
 extern "C" {
 extern unsigned short gKrakPotItemListCapacities_ov006_0215fffe[];
-extern unsigned int data_ov006_02160054[];
+extern unsigned int gKrakPotMenuAllocatorSizes_ov006_02160054[];
 void* memcpy(void*, const void*, unsigned int);
 void* memset(void*, int, unsigned int);
 void InitYesNoWindow_020e2490(void*, int, int, void*, SafeAllocator*, int, int);
@@ -112,7 +112,7 @@ extern "C" ARM void AllocateKrakPotMenuBuffers_ov006_021576a0(Struct_ov006_02157
     yesNoLayout->inline_ov006_021576a0();
     for (unsigned char i = 0; i < 10; i++) {
         menu->pAllocators_c_[i].ResetAllocatorPointer();
-        unsigned int allocatorSize = data_ov006_02160054[i];
+        unsigned int allocatorSize = gKrakPotMenuAllocatorSizes_ov006_02160054[i];
         menu->pAllocators_c_[i].CreateTypeA(allocator->Allocate(allocatorSize), allocatorSize);
         menu->pAllocators_c_[i].Reset();
     }

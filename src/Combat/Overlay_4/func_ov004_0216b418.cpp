@@ -3,7 +3,7 @@
 #if defined(jpn)
 
 extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringId, int x, int y, int fontSize, int isEnabled);
-extern unsigned char data_ov004_02171034;
+extern unsigned char gTitleMenuContext_ov004_02171034;
 
 // JPN: func_ov004_0216b418
 extern "C" ARM void func_ov004_0216b418(void* arg0, int arg1, int arg2) {
@@ -17,7 +17,7 @@ extern "C" ARM void func_ov004_0216b418(void* arg0, int arg1, int arg2) {
     case 1:
         switch (arg2) {
         case 0:
-            if (((unsigned char*)&data_ov004_02171034)[5] == 5) var0 = 0;
+            if (((unsigned char*)&gTitleMenuContext_ov004_02171034)[5] == 5) var0 = 0;
             AddMenuTextLabel_ov004_0216afb0(arg0, 0x32, 1, 0xd2, 2, 0xc, 6, 0xa, var0);
             AddMenuTextLabel_ov004_0216afb0(arg0, 0x33, 1, 0xd2, 3, 0xc, 0x13, 0xa, 1);
             AddMenuTextLabel_ov004_0216afb0(arg0, 0x34, 1, 0xd2, 0x3c, 0xc, 0x20, 0xa, 1);

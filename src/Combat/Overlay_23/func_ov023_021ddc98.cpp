@@ -31,7 +31,7 @@ struct Struct_ov023_021ff9e0_10 {
 
 #endif
 };
-extern "C" Struct_ov023_021ff9e0_10 data_ov023_021ff9e0;
+extern "C" Struct_ov023_021ff9e0_10 gItemInfoPanelContext_ov023_021ff9e0;
 
 struct Struct_ov023_021ddc98_2 {
     char unknown_0_[0xa8];
@@ -66,26 +66,26 @@ extern "C" ARM unsigned int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(Struc
     unsigned short* screenEntry;
     short j;
     unsigned short entryValue;
-    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL && textWindow != NULL)
+    if (gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ != NULL && textWindow != NULL)
     {
         width = textWindow->width_a8_;
-        isSubScreen = data_ov023_021ff9e0.pItemInfoPanel_20_->isSubScreen_77c_;
+        isSubScreen = gItemInfoPanelContext_ov023_021ff9e0.pItemInfoPanel_20_->isSubScreen_77c_;
         height = textWindow->height_aa_;
         characterDataSize = (width * height) << 5;
         tileX = textWindow->tileX_ac_;
         tileY = textWindow->tileY_ae_;
         if (isSubScreen == 1)
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
-            LoadToSubBG0CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
+            CleanInvalidateCacheRange((const void*)(gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
+            LoadToSubBG0CharacterData(gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
         }
         else
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
+            CleanInvalidateCacheRange((const void*)(gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
             if (isMainBG1)
-                LoadToMainBG1CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
+                LoadToMainBG1CharacterData(gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
             else
-                LoadToMainBG2CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
+                LoadToMainBG2CharacterData(gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
         }
         characterIndex = (characterDataOffset << 11) >> 16;
 #if defined(jpn)

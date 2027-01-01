@@ -46,7 +46,7 @@ struct Struct_ov025_021dc324_9 {
 };
 struct Struct_ov025_021ef404 { int unknown_0_; int isTargetPending_4_; };
 struct Struct_ov025_021dc324_2 { unsigned char isFacingDeferred_0_; char unknown_1_; unsigned short remainingWaitTime_2_; };
-extern Struct_ov025_021ef404 data_ov025_021ef404;
+extern Struct_ov025_021ef404 gBattleActionPlaybackState_ov025_021ef404;
 extern "C" Struct_ov025_021dc324_2 _ZZ21inline_ov025_021dcf14vE1s;
 extern "C" Struct_ov025_021dc324_4* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" int AreBACTActionMessagesLoaded_ov025_021ea46c(void*);
@@ -73,7 +73,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     Object3D* firstHiddenObject = &battleScene->unknown_5954_;
     Object3D* secondHiddenObject = &battleScene->unknown_5a00_;
-    if (data_ov025_021ef404.isTargetPending_4_) {
+    if (gBattleActionPlaybackState_ov025_021ef404.isTargetPending_4_) {
         if (!IsBattleCameraTargetReached_ov000_0216f0bc(battleSceneView->battleCamera_c00_)) return;
         firstHiddenObject->MakeHidden();
         secondHiddenObject->MakeHidden();
@@ -105,7 +105,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
         }
         if (!battleScene->remainingArrowCount_5c3a_) battleScene->step_eac_ = 3;
         QueueActionOpeningMessage_ov025_021ea474(&battleScene->bactResources_2a8_);
-        data_ov025_021ef404.isTargetPending_4_ = 0;
+        gBattleActionPlaybackState_ov025_021ef404.isTargetPending_4_ = 0;
         _ZZ21inline_ov025_021dcf14vE1s.remainingWaitTime_2_ = 0;
     } else {
         unsigned int deltaTime = gameState->GetEffectiveDeltaTime();

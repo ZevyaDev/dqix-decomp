@@ -89,8 +89,8 @@ struct Struct_ov025_021ed634_4 {
 };
 
 extern Struct_ov025_021ef020 gInitialDamagedCombatantIndices_ov025_021ef040;
-extern Struct_ov025_021ef020 data_ov025_021ef060;
-extern Struct_ov025_021ef020 data_ov025_021ef020;
+extern Struct_ov025_021ef020 gInitialNoDamageCombatantIndices_ov025_021ef060;
+extern Struct_ov025_021ef020 gInitialDefeatedCombatantIndices_ov025_021ef020;
 
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void* GetMessageWindow_020421a0(void);
@@ -226,7 +226,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
         damagedTargets = gInitialDamagedCombatantIndices_ov025_021ef040;
         int targetCounts[2];
         targetCounts[0] = 0;
-        noDamageTargets = data_ov025_021ef060;
+        noDamageTargets = gInitialNoDamageCombatantIndices_ov025_021ef060;
         short combatantIndex;
         int noDamageCount = 0;
         int isQueuedResultUsed = 0;
@@ -264,7 +264,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
                 else { healTotal -= amount; healCount++; }
             }
         } else {
-            defeatedTargets = data_ov025_021ef020;
+            defeatedTargets = gInitialDefeatedCombatantIndices_ov025_021ef020;
             targetCounts[1] = 0;
             for (int i = 0; i < messageQueue->pAction_164_->targetCount_9_; i++) {
                 Struct_ov000_0215440c_5* target = GetActionTarget_ov000_021600f8(messageQueue->pAction_164_, i);

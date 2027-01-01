@@ -87,7 +87,7 @@ extern "C" void UpdateStoppedStarflightScenery_020ad1f8(Struct_020acecc_2* zone,
 extern "C" Struct_020acecc_3* FindNearestStarflightLandingFeature_0201b78c(Struct_020acecc_2* zone, Vector3i* starflightPosition);
 extern "C" void PlaceStarflightCarsInLine_020adfa8(Struct_020acecc_5* starflight);
 
-extern Struct_ov017_021d82fc_4 data_ov017_021d82fc;
+extern Struct_ov017_021d82fc_4 gVehicleEffects_ov017_021d82fc;
 extern int gSoundEffectManager_02108760;
 
 // USA: PlaceStarflightOnZoneEntry_020acecc
@@ -118,7 +118,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         effectParams.parentObjectIndex_0_ = -1;
         effectParams.unknown_4_ = 0;
         effectParams.parentObjectIndex_0_ = starflight->obj3D_0_.unknown_4_;
-        StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 3, &effectParams);
+        StartVehicleEffectLoad_020da77c(&gVehicleEffects_ov017_021d82fc, 3, &effectParams);
         LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xa0, 0xa0);
         SetCameraTargetObjectIndex_020a2770(camera, 0xca);
         starflight->isControllable_19c_ = 1;
@@ -151,8 +151,8 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         ClearFlags04((GameResources*)gameResources, 0x10044);
         SetFlags04((GameResources*)gameResources, 0x40000);
     } else if (zoneId != 0x2774 && previousZoneId == 0x2774) {
-        if (data_ov017_021d82fc.effectKind_e_ == 3) {
-            UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
+        if (gVehicleEffects_ov017_021d82fc.effectKind_e_ == 3) {
+            UnloadVehicleEffects_020da244(&gVehicleEffects_ov017_021d82fc);
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
         SetStarflightStop_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);

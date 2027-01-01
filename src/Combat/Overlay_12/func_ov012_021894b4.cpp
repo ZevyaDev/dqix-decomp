@@ -90,7 +90,7 @@ extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
-extern "C" const short data_ov012_0218af92[];
+extern "C" const short gProfileSettingsLabelStringIds_ov012_0218af92[];
 extern "C" const char gProfileBirthdayFormat_ov012_0218b305[];
 #endif
 
@@ -138,7 +138,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     AppendMenuEntry_02041b70(buffer, 5, label);
 #else
     int i;
-    const short* labelStringIds = data_ov012_0218af92;
+    const short* labelStringIds = gProfileSettingsLabelStringIds_ov012_0218af92;
     for (i = 1;; i++, labelStringIds++)
     {
         short labelStringId = *labelStringIds;

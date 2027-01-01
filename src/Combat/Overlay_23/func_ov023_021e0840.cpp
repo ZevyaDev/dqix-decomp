@@ -31,7 +31,7 @@ extern "C" {
     int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 }
 
-extern int data_ov023_021ff9e0[];
+extern int gItemInfoPanelContext_ov023_021ff9e0[];
 
 struct Struct_ov023_021e0840 {
     unsigned char unknown_0_;
@@ -122,7 +122,7 @@ extern "C" ARM int LoadItemInfoPanelPlaces_ov023_021e0840(void* panel) {
         if (!(*(unsigned short*)(panelBytes + Enum_ov023_021e0840_1908) & 0x400)) {
             DrawItemInfoPanelPlaces_ov023_021db634(panelBytes + 0xcc, textWindow);
         }
-        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)(panelBytes + Enum_ov023_021e0840_1884), (unsigned short)data_ov023_021ff9e0[3], 0);
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)(panelBytes + Enum_ov023_021e0840_1884), (unsigned short)gItemInfoPanelContext_ov023_021ff9e0[3], 0);
         *(int*)(panelBytes + Enum_ov023_021e0840_1884) = *(int*)(panelBytes + Enum_ov023_021e0840_1884) + characterDataSize;
     }
 

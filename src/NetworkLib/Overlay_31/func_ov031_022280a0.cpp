@@ -16,7 +16,7 @@ extern Struct_ov031_02248dae gWifiSetupMenuAndConnectionListChosenButtonPaletteF
 extern unsigned char gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224b82c[1];
 extern unsigned char gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224b844[1];
 extern unsigned char gWifiSetupMenuMainBGScreenDataFileName_ov031_0224b85c[1];
-extern unsigned char data_ov031_02290c50[8];
+extern unsigned char gWifiSetupMenuPage_ov031_02290c50[8];
 
 // USA: func_ov031_022280a0
 extern "C" ARM void func_ov031_022280a0(void) {
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_022280a0(void) {
 
 	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
 	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
-	*(int*)(data_ov031_02290c50 + 4) = var2;
+	*(int*)(gWifiSetupMenuPage_ov031_02290c50 + 4) = var2;
 
 	unsigned short* var3 = (unsigned short*)0x4001008;
 	unsigned short* var4 = (unsigned short*)0x400000a;

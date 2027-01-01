@@ -63,7 +63,7 @@ extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 extern "C" void SetVector3iComponents_020a6aa4(Vector3i* vec, int x, int y, int z);
 
 struct Struct_ov017_021d82fc_2;
-extern Struct_ov017_021d82fc_2 data_ov017_021d82fc;
+extern Struct_ov017_021d82fc_2 gVehicleEffects_ov017_021d82fc;
 extern Vector3i gBloomingdaleLandingPosition_020e909c;
 
 struct Struct_020a6aac_2
@@ -150,10 +150,10 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
         effectParams.unknown_4_ = 0;
         if (isLinerEvent) {
             effectParams.parentObjectIndex_0_ = 0xa0;
-            StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 2, &effectParams);
+            StartVehicleEffectLoad_020da77c(&gVehicleEffects_ov017_021d82fc, 2, &effectParams);
         } else {
             effectParams.parentObjectIndex_0_ = 0xc9;
-            StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 1, &effectParams);
+            StartVehicleEffectLoad_020da77c(&gVehicleEffects_ov017_021d82fc, 1, &effectParams);
         }
         SetCameraTargetObjectIndex_020a2770(camera, 0xc9);
         ship->obj3D_0_.DisableFlag(0x100);
@@ -329,9 +329,9 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             short shipFeatureId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_;
             unsigned char isShipAtSea = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).isShipAtSea_14_;
             QueueShipPositionPacket_ov017_021d1a18(shipZoneId, shipFeatureId, isShipAtSea, 1);
-            unsigned char effectKind = data_ov017_021d82fc.effectKind_e_;
+            unsigned char effectKind = gVehicleEffects_ov017_021d82fc.effectKind_e_;
             if (!(effectKind != 1 && effectKind != 2)) {
-                UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
+                UnloadVehicleEffects_020da244(&gVehicleEffects_ov017_021d82fc);
             }
         }
     }

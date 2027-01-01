@@ -11,7 +11,7 @@ extern "C" int GetLanguageTextDrawFlags_ov031_022236d0(void);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, int);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
 extern int gConnectionErrorCode_ov031_02290c9c;
-extern unsigned char data_ov031_02248f2c[];
+extern unsigned char gConnectionErrorFontIndices_ov031_02248f2c[];
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern const char gDecimalFormat_ov031_0224bb08[];
 extern unsigned short gConnectionErrorCodeYPositions_ov031_02248f3e[];
@@ -60,7 +60,7 @@ extern "C" ARM void DrawConnectionError_ov031_0222e484(void) {
     else if (errorCode >= -52999) messageIndex = 0;
     else if (errorCode >= -53299) messageIndex = 2;
     else messageIndex = 0;
-    void* textLayer = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
+    void* textLayer = OpenScreenTextLayer_ov031_0223c560(0, gConnectionErrorFontIndices_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
     int messageText = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, messageIndex);
     FormatToSizedBuffer_020c7170(codeText, 8, gDecimalFormat_ov031_0224bb08, -gConnectionErrorCode_ov031_02290c9c);
     WidenTextTo16Bit_ov031_0223dd60(wideCodeText, codeText, 8);

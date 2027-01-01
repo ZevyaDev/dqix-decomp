@@ -12,7 +12,7 @@ extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned ch
 
 struct SaveProgress_020a9ea4;
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
-extern unsigned char data_ov004_02171034;
+extern unsigned char gTitleMenuContext_ov004_02171034;
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId,
@@ -59,8 +59,8 @@ extern "C" ARM int func_ov004_0216e638(void* arg0) {
     *(unsigned char*)((char*)GetMessageWindow_020421a0() + 0x1000 + Enum_ov004_0216e638_2506) = 0;
     SetTitleIdleTimeoutEnabled_02012028(GameState::GetInstance(), 0);
 
-    ResetSaveProgress_020a9ea4(*(struct SaveProgress_020a9ea4**)((char*)&data_ov004_02171034 + Enum_ov004_0216e638_16));
-    (&data_ov004_02171034)[Enum_ov004_0216e638_2] = 1;
+    ResetSaveProgress_020a9ea4(*(struct SaveProgress_020a9ea4**)((char*)&gTitleMenuContext_ov004_02171034 + Enum_ov004_0216e638_16));
+    (&gTitleMenuContext_ov004_02171034)[Enum_ov004_0216e638_2] = 1;
 
     AddMenuTextLabel_ov004_0216afb0(var0, 0x4b0, 2, 0x3e8, 0x23, 0xc, 5, 0xa, 1);
     AddMenuTextLabel_ov004_0216afb0(var0, 0x4b1, 2, 0x3e8, 0x35, 0xc, 0x11, 0xa, 1);

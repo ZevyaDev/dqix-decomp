@@ -18,7 +18,6 @@
 enum { Enum_ov017_021ab860_1276 = 0x4fc, Enum_ov017_021ab860_1260 = 0x4ec,
        Enum_ov017_021ab860_17582 = 0x41fe, Enum_ov017_021ab860_17584 = 0x4200 };
 #define data_ov017_021d83bc data_ov017_021d8c7c
-#define data_ov017_021d78a4 data_ov017_021d7e0c
 #else
 enum { Enum_ov017_021ab860_1804 = 0x70c, Enum_ov017_021ab860_1788 = 0x6fc,
        Enum_ov017_021ab860_17582 = 0x44ae, Enum_ov017_021ab860_17584 = 0x44b0 };
@@ -60,10 +59,10 @@ struct Struct_ov017_021d83b0_2 {
     Vector3i exitPosition_c_;
     short exitRotationY_18_;
 };
-extern Struct_ov017_021d83b0_2 data_ov017_021d83b0;
+extern Struct_ov017_021d83b0_2 gExitDestination_ov017_021d83b0;
 extern Vector3i data_ov017_021d83bc;
 extern char gExitDestinationScriptPath_ov017_021d78c4[];
-extern Script::OpcodeLookupEntry data_ov017_021d78a4[];
+extern Script::OpcodeLookupEntry gExitDestinationScriptOpcodes_ov017_021d78a4[];
 
 struct Struct_ov017_021ab860_3 {
     char unknown_0_[0xc];
@@ -96,12 +95,12 @@ struct Struct_ov017_021ab860_4 {
 extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char isWholeParty) {
     GameState* gameState = GameState::GetInstance();
     GetResources_0200fb8c((int*)gameState);
-    data_ov017_021d83b0.pMapListEntry_0_ = ((Struct_ov017_021ab860_2*)GetZone3D_02012fe4())->pMapListEntry_8_;
-    data_ov017_021d83b0.zoneGroupId_4_ = 0;
-    data_ov017_021d83b0.zoneId_6_ = 0;
-    data_ov017_021d83b0.exitZoneId_8_ = 0;
+    gExitDestination_ov017_021d83b0.pMapListEntry_0_ = ((Struct_ov017_021ab860_2*)GetZone3D_02012fe4())->pMapListEntry_8_;
+    gExitDestination_ov017_021d83b0.zoneGroupId_4_ = 0;
+    gExitDestination_ov017_021d83b0.zoneId_6_ = 0;
+    gExitDestination_ov017_021d83b0.exitZoneId_8_ = 0;
     memset(&data_ov017_021d83bc, 0, sizeof(Vector3i));
-    data_ov017_021d83b0.exitRotationY_18_ = 0;
+    gExitDestination_ov017_021d83b0.exitRotationY_18_ = 0;
     unsigned char* flagManager = func_0205ec34();
     if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x113a) != 0) {
         return 1;
@@ -114,12 +113,12 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
         if (grotto == NULL) {
             grottoExitResult = 0;
         } else {
-            data_ov017_021d83b0.zoneGroupId_4_ = zone->zoneGroupId_4_;
-            data_ov017_021d83b0.zoneId_6_ = zone->currentZoneID_0_;
-            data_ov017_021d83b0.exitZoneId_8_ = grotto->entranceZoneId_c_;
-            data_ov017_021d83b0.exitRotationY_18_ = 0;
+            gExitDestination_ov017_021d83b0.zoneGroupId_4_ = zone->zoneGroupId_4_;
+            gExitDestination_ov017_021d83b0.zoneId_6_ = zone->currentZoneID_0_;
+            gExitDestination_ov017_021d83b0.exitZoneId_8_ = grotto->entranceZoneId_c_;
+            gExitDestination_ov017_021d83b0.exitRotationY_18_ = 0;
             data_ov017_021d83bc = grotto->entrancePosition_10_;
-            data_ov017_021d83b0.exitPosition_c_.z += 0x2000;
+            gExitDestination_ov017_021d83b0.exitPosition_c_.z += 0x2000;
             grottoExitResult = 4;
         }
         if (grottoExitResult == 0) {
@@ -146,7 +145,7 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
                 loader->GetLoadedFileByID(loadTaskId, &scriptData, &scriptSize);
                 Script runner;
                 runner.Initialize();
-                runner.SetOpcodeLookup(data_ov017_021d78a4);
+                runner.SetOpcodeLookup(gExitDestinationScriptOpcodes_ov017_021d78a4);
                 runner.Load(scriptData, scriptSize);
                 runner.Execute();
                 loader->RemoveTask(loadTaskId);
@@ -157,7 +156,7 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
             return 0;
         }
     }
-    if (data_ov017_021d83b0.exitZoneId_8_ != 0) {
+    if (gExitDestination_ov017_021d83b0.exitZoneId_8_ != 0) {
         GameResources* gameResources = GetGameResources();
         ResetEvacTask_ov017_021abb68((struct Struct_ov017_021ab860*)gameResources->unknown_ptr_array_3afc[6], isWholeParty);
         InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)gameResources->unknown_ptr_array_36fc[0],
@@ -180,9 +179,9 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
             zoneEntry->lastScriptedBattleId_1e_ = -1;
             zoneEntry->hasEntrySound_c_ = 0;
             zoneEntry->ladderFeatureId_6c_ = -1;
-            zoneEntry->zoneId_0_ = data_ov017_021d83b0.exitZoneId_8_;
+            zoneEntry->zoneId_0_ = gExitDestination_ov017_021d83b0.exitZoneId_8_;
             zoneEntry->position_10_ = data_ov017_021d83bc;
-            zoneEntry->rotationY_1c_ = data_ov017_021d83b0.exitRotationY_18_;
+            zoneEntry->rotationY_1c_ = gExitDestination_ov017_021d83b0.exitRotationY_18_;
             zoneEntry->hasPosition_7_ = 1;
             SetZoneEntry_0200fcfc(gameState, zoneEntry);
         }

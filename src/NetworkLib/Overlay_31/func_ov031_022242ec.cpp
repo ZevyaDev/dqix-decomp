@@ -15,12 +15,12 @@ struct Struct_ov031_022242ec {
 };
 extern Struct_ov031_022242ec* gKeyboard_ov031_02250bfc;
 extern Struct_ov031_022489c4 gKeyboardKeyPositions_ov031_02248a0c[47];
-extern Struct_ov031_022489c4 data_ov031_022489c8;
-extern Struct_ov031_022489c4 data_ov031_022489f4[4];
+extern Struct_ov031_022489c4 gKeyboardKeySize_ov031_022489c8;
+extern Struct_ov031_022489c4 gKeyboardCapsLockKeySize_ov031_022489f4[4];
 extern Struct_ov031_022489c4 gKeyboardSpecialKeyPositions_ov031_022489e4[4];
 extern int gKeyboardSpecialKeySoundEffects_ov031_0224b43c[4];
 extern Struct_ov031_022489c4 gKeyboardButtonPositions_ov031_022489dc[2];
-extern Struct_ov031_022489c4 data_ov031_022489c4;
+extern Struct_ov031_022489c4 gKeyboardButtonSize_ov031_022489c4;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_022493b8*);
 
 // USA: HandleKeyboardTouchPress_ov031_022242ec
@@ -33,7 +33,7 @@ extern "C" ARM void HandleKeyboardTouchPress_ov031_022242ec() {
         Struct_ov031_022489c4* keyPosition;
         int keyIndex;
         keyPosition = gKeyboardKeyPositions_ov031_02248a0c;
-        keySize = &data_ov031_022489c8;
+        keySize = &gKeyboardKeySize_ov031_022489c8;
         keyIndex = 0;
         do {
             MakeTouchRect_ov031_0223cb34(keyPosition, keySize, &touchRect);
@@ -53,7 +53,7 @@ extern "C" ARM void HandleKeyboardTouchPress_ov031_022242ec() {
         Struct_ov031_022489c4* specialKeySize;
         Struct_ov031_022489c4* specialKeyPosition;
         int specialKeyIndex;
-        specialKeySize = data_ov031_022489f4;
+        specialKeySize = gKeyboardCapsLockKeySize_ov031_022489f4;
         specialKeyPosition = gKeyboardSpecialKeyPositions_ov031_022489e4;
         specialKeyIndex = 0;
         do {
@@ -75,7 +75,7 @@ extern "C" ARM void HandleKeyboardTouchPress_ov031_022242ec() {
         Struct_ov031_022489c4* buttonPosition;
         int buttonIndex;
         buttonPosition = gKeyboardButtonPositions_ov031_022489dc;
-        buttonSize = &data_ov031_022489c4;
+        buttonSize = &gKeyboardButtonSize_ov031_022489c4;
         buttonIndex = 0;
         do {
             MakeTouchRect_ov031_0223cb34(buttonPosition, buttonSize, &touchRect);

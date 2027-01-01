@@ -11,8 +11,6 @@
 
 #if defined(jpn)
 #define REGION(j,u) (j)
-#define data_ov005_0215cbec data_ov005_0215dfcc
-#define data_ov005_0215cbdc data_ov005_0215dfbc
 #else
 #define REGION(j,u) (u)
 #endif
@@ -42,8 +40,8 @@ struct GameState;
 struct PartyMember_02052e14;
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14*);
 
-extern const unsigned char data_ov005_0215cbec[];
-extern const unsigned char data_ov005_0215cbdc[];
+extern const unsigned char gEquipMenuSlots_ov005_0215cbec[];
+extern const unsigned char gEquipMenuSlots_ov005_0215cbdc[];
 
 #define G3_MTX_PUSH  (*(volatile int*)0x04000444)
 #define G3_MTX_POP   (*(volatile int*)0x04000448)
@@ -156,7 +154,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
                 ((SPRSprite*)(&arg0->menuSprites_1a70_[var7 + 5]))->DrawTextureScaleTranslate(0, 1);
                 G3_MTX_POP = 1;
                 Struct_ov005_0215b520* var10 = &arg0->menuSprites_1a70_[var7 + 7 + var5];
-                if (var4[data_ov005_0215cbec[var5]] > 0) {
+                if (var4[gEquipMenuSlots_ov005_0215cbec[var5]] > 0) {
                     var10 = &arg0->menuSprites_1a70_[var7 + 6];
                 }
                 G3_MTX_PUSH = 0;
@@ -271,7 +269,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
                 ((SPRSprite*)(&arg0->menuSprites_1a70_[var21 + 5]))->DrawTextureScaleTranslate(0, 1);
                 G3_MTX_POP = 1;
                 Struct_ov005_0215b520* var24 = &arg0->menuSprites_1a70_[var21 + 7 + var19];
-                if (var18[data_ov005_0215cbdc[var19]] > 0) {
+                if (var18[gEquipMenuSlots_ov005_0215cbdc[var19]] > 0) {
                     var24 = &arg0->menuSprites_1a70_[var21 + 6];
                 }
                 G3_MTX_PUSH = 0;

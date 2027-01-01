@@ -20,7 +20,7 @@ extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
-extern Struct_ov025_021ef9a8 data_ov025_021ef9a8;
+extern Struct_ov025_021ef9a8 gBACTCommandState_ov025_021ef9a8;
 extern Struct_ov025_021ef988_24 data_ov025_021ef988;
 
 // USA: RunBACTMoveToTargetCommand_ov025_021e6a08
@@ -28,10 +28,10 @@ extern "C" ARM int RunBACTMoveToTargetCommand_ov025_021e6a08(Struct_ov025_021e6a
     GameState* gameState = GameState::GetInstance();
     ActionActor_ov000_02160094* actor = GetActionActor_ov000_02160094(action, 0);
     ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, 0);
-    if (!actor || !target) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
+    if (!actor || !target) { ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8); return 1; }
     GameObject* actorObject = gameState->GetCombatantByIndex(actor->combatantIndex_20_);
     GameObject* targetObject = gameState->GetCombatantByIndex(target->unknown_e_);
-    if (!actorObject || !targetObject) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
+    if (!actorObject || !targetObject) { ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8); return 1; }
     int isFirstCall = 0;
     if (data_ov025_021ef988.commandStep_20_ == 0) {
         StopCombatantSidestep_02049ae4((unsigned char*)actorObject);
@@ -47,8 +47,8 @@ extern "C" ARM int RunBACTMoveToTargetCommand_ov025_021e6a08(Struct_ov025_021e6a
         int radiusSum = actorObject->obj3D_.GetRadius() + targetObject->obj3D_.GetRadius();
         int stopDistance = command->gapDistance_8_ + radiusSum / 2;
         int distance = Vector3fix_Distance(&actorPosition, &targetPosition);
-        if (!distance) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
-        if (distance < stopDistance) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
+        if (!distance) { ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8); return 1; }
+        if (distance < stopDistance) { ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8); return 1; }
         Vector3i actorToTarget;
         Vector3fix_Subtract(&targetPosition, &actorPosition, &actorToTarget);
         stopDistance = distance - stopDistance;
@@ -67,7 +67,7 @@ extern "C" ARM int RunBACTMoveToTargetCommand_ov025_021e6a08(Struct_ov025_021e6a
         actorObject->obj3D_.position_ = newPosition;
         if (stopDistance < 0x28 || (!isFirstCall && ((Struct_02010604*)actorObject)->animationIndex_c0_ == 0)) {
             SetMotion_02033b88((Struct_02010604*)actorObject, 0);
-            ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
+            ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
             return 1;
         }
     }

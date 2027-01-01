@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov009_0218ab9c data_ov009_0218bb04
 #else
 #define R(j,u) (u)
 #endif
@@ -69,7 +68,7 @@ struct Struct_ov008_0218b340 {
     Type_02000c9c_2 unknown_0_[13];
 };
 
-extern const Struct_ov008_0218b340 data_ov009_0218ab9c;
+extern const Struct_ov008_0218b340 gCompanionCreationStepMethods_ov009_0218ab9c;
 extern const Type_02000c9c_2 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: func_ov009_02184a18
@@ -101,7 +100,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
     ShowNextCompanionModel_ov009_02188454(arg0);
     StartNextCompanionModelLoad_ov009_021885b8((Struct_ov009_02184a18*)arg0);
 
-    Struct_ov008_0218b340 var2 = data_ov009_0218ab9c;
+    Struct_ov008_0218b340 var2 = gCompanionCreationStepMethods_ov009_0218ab9c;
     var2.unknown_0_[12] = gNullMemberFunctionPointer_020e6d5c;
     if (var2.unknown_0_[arg0->step_c58_] == 0)
         return 0;

@@ -85,7 +85,7 @@ struct Struct_ov008_0218b340 {
     Type_02000c9c_12 unknown_0_[15];
 };
 
-extern Struct_ov008_0218b340 data_ov008_0218b340;
+extern Struct_ov008_0218b340 gBattleRecordsStateMethods_ov008_0218b340;
 extern Type_02000c9c_12 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov008_02184754;
@@ -115,7 +115,7 @@ extern "C" ARM int UpdateBattleRecords_ov008_02184754(Struct_ov008_021842a0_2* b
     RestoreBattleRecordsModelStandAnimation_ov008_021870e4((Struct_ov008_02184754*)battleRecords, tickCount);
     UpdateBattleRecordsPlayTime_ov008_0218747c(battleRecords, 0);
     UpdateBattleRecordsPlayTime_ov008_0218747c(battleRecords, 1);
-    Struct_ov008_0218b340 handlerTable = data_ov008_0218b340;
+    Struct_ov008_0218b340 handlerTable = gBattleRecordsStateMethods_ov008_0218b340;
     handlerTable.unknown_0_[14] = gNullMemberFunctionPointer_020e6d5c;
     if (handlerTable.unknown_0_[battleRecords->state_b10_] == NULL)
         return 0;

@@ -26,7 +26,7 @@ struct Struct_ov031_0224f670_3 {
 };
 
 extern Struct_ov031_0224f670_3 gSimpleStartState_ov031_0224f670;
-extern unsigned char data_ov031_0224fb28[6];
+extern unsigned char gSimpleStartSearchAccessPointAddress_ov031_0224fb28[6];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[8];
 extern unsigned char gSimpleStartSearchSSID_ov031_0224fb60[32];
 extern unsigned char gDefaultAccessPointSSID_ov031_02245fb8[32];
@@ -39,13 +39,13 @@ extern "C" THUMB int StartSimpleStartAccessPointSearch_ov031_0221f6dc(unsigned c
     unsigned long priorState;
     priorState = DisableIRQInterrupts();
     gSimpleStartState_ov031_0224f670.searchFlags_60_ = searchFlags;
-    gSimpleStartState_ov031_0224f670.pAccessPointAddress_44_ = data_ov031_0224fb28;
+    gSimpleStartState_ov031_0224f670.pAccessPointAddress_44_ = gSimpleStartSearchAccessPointAddress_ov031_0224fb28;
     if (accessPointAddress != 0) {
         for (i = 0; i < 6; i++) {
-            data_ov031_0224fb28[i] = *accessPointAddress++;
+            gSimpleStartSearchAccessPointAddress_ov031_0224fb28[i] = *accessPointAddress++;
         }
     } else {
-        VectorizedMemset(data_ov031_0224fb28, 255, 6);
+        VectorizedMemset(gSimpleStartSearchAccessPointAddress_ov031_0224fb28, 255, 6);
         gSimpleStartState_ov031_0224f670.pAccessPointAddress_44_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
     gSimpleStartState_ov031_0224f670.pSSID_48_ = gSimpleStartSearchSSID_ov031_0224fb60;
@@ -62,7 +62,7 @@ extern "C" THUMB int StartSimpleStartAccessPointSearch_ov031_0221f6dc(unsigned c
     }
     if (gSimpleStartState_ov031_0224f670.state_2c_ == Enum_ov031_0221f6dc_3) {
         if (StartOrStopAccessPointSearch_ov031_0220cdd4(
-                (int)data_ov031_0224fb28, (int)gSimpleStartState_ov031_0224f670.pSSID_48_,
+                (int)gSimpleStartSearchAccessPointAddress_ov031_0224fb28, (int)gSimpleStartState_ov031_0224f670.pSSID_48_,
                 gSimpleStartState_ov031_0224f670.searchFlags_60_) == 3) {
             gSimpleStartState_ov031_0224f670.state_2c_ = Enum_ov031_0221f6dc_6;
             SetIRQInterruptState(priorState);

@@ -114,10 +114,10 @@ extern "C" void BuildPattyMember_020830cc(void*, Struct_ov009_0218742c*);
 extern "C" void AddPattyMember_02086778(void*, Struct_ov009_0218742c*, unsigned char, unsigned char);
 extern "C" void* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern unsigned char data_ov009_0218a9b4[];
+extern unsigned char gHeroColorsByEyeColor_ov009_0218a9b4[];
 extern char gVocationLevelDataPathFormat_ov009_0218ad2c[];
-extern Struct_ov009_0218aac8 data_ov009_0218aac8[];
-extern char data_ov009_0218ad26[];
+extern Struct_ov009_0218aac8 gCompanionCreationEquipmentSlots_ov009_0218aac8[];
+extern char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
 
 inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->packedStats_14c_; }
 
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
         ((BGLayer*)(menu->subScreenBGLayer_1b8_))->UploadIndexBuffer((const void*)(0));
         if (menu->isCompanion_d95_ == 0) {
             Struct_ov009_0218742c_9* heroData = menu->pMemberData_d88_;
-            heroData->color_56a_ = data_ov009_0218a9b4[menu->eyeColors_da8_[menu->gender_da3_]];
+            heroData->color_56a_ = gHeroColorsByEyeColor_ov009_0218a9b4[menu->eyeColors_da8_[menu->gender_da3_]];
             ((Struct_ov009_0218742c_8*)gameState)->isHeroCreated_63d4_ = 1;
             ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 0);
@@ -206,8 +206,8 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             BackgroundLoader::RemoveLockGlobal();
             short* var14 = menu->pMemberData_d88_->equippedItems_488_;
             for (int var15 = 0; var15 < 7; ++var15) {
-                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[data_ov009_0218aac8[var15].itemSlot_0_]);
-                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[data_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
+                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].itemSlot_0_]);
+                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
             }
             CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
             ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)menu->pMemberData_d88_);
@@ -266,8 +266,8 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             BackgroundLoader::RemoveLockGlobal();
             short* equippedItems = memberData->equippedItems_488_;
             for (int i = 0; i < 7; ++i) {
-                void* itemData = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->itemTable_c8_, equippedItems[data_ov009_0218aac8[i].itemSlot_0_]);
-                if (itemData) memcpy(&memberData->equipment_194_[data_ov009_0218aac8[i].equipmentSlot_1_], itemData, 32);
+                void* itemData = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->itemTable_c8_, equippedItems[gCompanionCreationEquipmentSlots_ov009_0218aac8[i].itemSlot_0_]);
+                if (itemData) memcpy(&memberData->equipment_194_[gCompanionCreationEquipmentSlots_ov009_0218aac8[i].equipmentSlot_1_], itemData, 32);
             }
             CalculatePartyMemberStats_02083e28(memberData, 0);
             ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)memberData);
@@ -314,7 +314,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
 #if defined(jpn)
         SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 8);
 #else
-        void* firstKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad26);
+        void* firstKey = FindKeyByCharacter_ov003_0215f4fc(menu->pKeyboard_c0_, gKeyboardInitialKeyCharacter_ov009_0218ad26);
         if (firstKey) menu->pKeyboard_c0_->pSelectedKey_0_ = firstKey;
         menu->pKeyboard_c0_->inline_ov009_0218742c(1);
         menu->pKeyboard_c0_->inline_ov009_0218742c_2(0);

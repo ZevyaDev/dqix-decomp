@@ -25,28 +25,28 @@ struct Struct_ov023_021fff08_3 {
     struct Struct_ov023_021f5680_2* pDqvcBlock_c_;
 };
 
-extern struct Struct_ov023_021fff08_3 data_ov023_021fff08;
-extern unsigned char data_ov023_021fff1c[];
+extern struct Struct_ov023_021fff08_3 gDownloadScriptContext_ov023_021fff08;
+extern unsigned char gDQVCPickedEntryIndices_ov023_021fff1c[];
 
 // USA: func_ov023_021f5680
 extern "C" ARM int func_ov023_021f5680(struct Struct_0201c1c8* arg0) {
-    if (data_ov023_021fff08.unknown_2_ == 0) {
-        data_ov023_021fff08.unknown_3_ = data_ov023_021fff08.unknown_3_ + 1;
+    if (gDownloadScriptContext_ov023_021fff08.unknown_2_ == 0) {
+        gDownloadScriptContext_ov023_021fff08.unknown_3_ = gDownloadScriptContext_ov023_021fff08.unknown_3_ + 1;
         return 1;
     }
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
     int var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     int var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    for (int var4 = 0; var4 < data_ov023_021fff08.pickedEntryCount_0_; var4++) {
-        if (data_ov023_021fff08.unknown_3_ == data_ov023_021fff1c[var4]) {
+    for (int var4 = 0; var4 < gDownloadScriptContext_ov023_021fff08.pickedEntryCount_0_; var4++) {
+        if (gDownloadScriptContext_ov023_021fff08.unknown_3_ == gDQVCPickedEntryIndices_ov023_021fff1c[var4]) {
             struct Random* var5 = GetBTRandom();
-            data_ov023_021fff08.pDqvcBlock_c_[var4].itemId_4_ = (short)var0;
-            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->price_0_7_ = var1;
+            gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_[var4].itemId_4_ = (short)var0;
+            ((struct Struct_ov023_021f5680*)((char*)gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->price_0_7_ = var1;
             int var6 = NextRandomBetween(var5, var2, var3);
-            ((struct Struct_ov023_021f5680*)((char*)data_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->remainingStock_0_0_ = var6;
+            ((struct Struct_ov023_021f5680*)((char*)gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ + 8 + var4 * 0x28))->remainingStock_0_0_ = var6;
         }
     }
-    data_ov023_021fff08.unknown_3_ = data_ov023_021fff08.unknown_3_ + 1;
+    gDownloadScriptContext_ov023_021fff08.unknown_3_ = gDownloadScriptContext_ov023_021fff08.unknown_3_ + 1;
     return 1;
 }

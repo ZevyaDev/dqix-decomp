@@ -123,7 +123,7 @@ extern char data_ov004_021707e8[];
 extern char* gAttributesEquipmentNames_ov004_021704a4[8][4];
 extern short gEquippedWeaponTypes_ov004_02170818[];
 extern unsigned char gIsShieldEquipped_ov004_02170814[];
-extern short data_ov004_02170888[][4];
+extern short gAttributesEquipmentItemIds_ov004_02170888[][4];
 extern char data_ov004_02170524[];
 extern char gNewlineText_ov004_02170525[];
 
@@ -133,7 +133,7 @@ extern unsigned char data_ov004_0217057c[];
 extern char* gAttributesEquipmentNames_ov004_021704a4[8][4];
 extern short gEquippedWeaponTypes_ov004_02170818[];
 extern unsigned char gIsShieldEquipped_ov004_02170814[];
-extern short data_ov004_02171118[][4];
+extern short gAttributesEquipmentItemIds_ov004_02170888[][4];
 extern char data_ov004_02170de0[];
 
 // JPN: UpdateAttributesEquipment_ov004_0215e5fc
@@ -160,13 +160,13 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
                 equippedItemIds = memberData + 0x488;
                 for (slotIndex = 0; slotIndex < 8; slotIndex++) {
                     itemId = *(short*)(equippedItemIds + data_ov004_021705a4[slotIndex] * 2);
-                    if (itemId == data_ov004_02171118[slotIndex][memberIndex] && data_ov004_0217057c[slotIndex] != 1) continue;
+                    if (itemId == gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] && data_ov004_0217057c[slotIndex] != 1) continue;
                     isEquipmentChanged = 1;
                     itemData = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, itemId);
                     if (itemData == 0) {
                         itemCategory = data_ov004_0217057c[slotIndex];
                         UnequipCategory_02083738(memberData, itemCategory);
-                        data_ov004_02171118[slotIndex][memberIndex] = -1;
+                        gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] = -1;
                         if (itemId < 0 && slotIndex == 0) {
                             gEquippedWeaponTypes_ov004_02170818[memberIndex] = 0xe;
                         }
@@ -183,7 +183,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
                         gIsShieldEquipped_ov004_02170814[memberIndex] = 0;
                     } else {
                         SetEquipment_0208358c(memberData, itemData, -1);
-                        data_ov004_02171118[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
+                        gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
                         gAttributesEquipmentNames_ov004_021704a4[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->pName_4_;
                         if (slotIndex == 0) {
                             short weaponType = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)itemData)->pEquipData_0_)->weaponType_0_7_;
@@ -208,7 +208,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
         Struct_ov004_0215e5fc_2* itemLabel = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0xfa);
         if (itemLabel == 0) continue;
         if (func_ov023_021f6f10(itemLabel) != 8) continue;
-        short shownItemId = data_ov004_02171118[i][memberIndex];
+        short shownItemId = gAttributesEquipmentItemIds_ov004_02170888[i][memberIndex];
         if (shownItemId < 10000 || (shownItemId >= 14000 && shownItemId < 15000)) {
             itemLabel->pText_20_ = data_ov004_02170de0;
             itemLabel->inline_ov004_0215e5fc_55(3);
@@ -244,13 +244,13 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
                 equippedItemIds = memberData + 0x488;
                 for (slotIndex = 0; slotIndex < 8; slotIndex++) {
                     itemId = *(short*)(equippedItemIds + gEquipMenuSlots_ov004_0216fe3c[slotIndex] * 2);
-                    if (itemId == data_ov004_02170888[slotIndex][memberIndex] && gEquipMenuItemCategories_ov004_0216fdfc[slotIndex] != 1) continue;
+                    if (itemId == gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] && gEquipMenuItemCategories_ov004_0216fdfc[slotIndex] != 1) continue;
                     isEquipmentChanged = 1;
                     itemData = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, itemId);
                     if (itemData == 0) {
                         itemCategory = gEquipMenuItemCategories_ov004_0216fdfc[slotIndex];
                         UnequipCategory_02083738(memberData, itemCategory);
-                        data_ov004_02170888[slotIndex][memberIndex] = -1;
+                        gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] = -1;
                         if (itemId < 0 && slotIndex == 0) {
                             gEquippedWeaponTypes_ov004_02170818[memberIndex] = 0xe;
                         }
@@ -270,7 +270,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
                         memset(itemName, 0, 0x80);
                         func_02046608(GetMessageWindow_020421a0(), 0, ((struct Struct_ov004_0215e5fc_3*)itemData)->pName_4_, itemName, 0x60, 0, 0);
                         SetEquipment_0208358c(memberData, itemData, -1);
-                        data_ov004_02170888[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
+                        gAttributesEquipmentItemIds_ov004_02170888[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
                         gAttributesEquipmentNames_ov004_021704a4[slotIndex][memberIndex] = itemName;
                         if (slotIndex == 0) {
                             short weaponType = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)itemData)->pEquipData_0_)->weaponType_0_7_;
@@ -295,7 +295,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
         Struct_ov004_0215e5fc_2* itemLabel = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0xfa);
         if (itemLabel == 0) continue;
         if (func_ov023_021f6f10(itemLabel) != 8) continue;
-        short shownItemId = data_ov004_02170888[i][memberIndex];
+        short shownItemId = gAttributesEquipmentItemIds_ov004_02170888[i][memberIndex];
         if (shownItemId < 10000 || (shownItemId >= 14000 && shownItemId < 15000)) {
             itemLabel->pText_20_ = data_ov004_02170524;
             Struct_ov004_0215e5fc_2* emptySlotObject = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0x141);

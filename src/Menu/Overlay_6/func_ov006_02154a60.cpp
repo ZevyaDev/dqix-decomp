@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_0210a00c data_02109cc4
-#define data_ov006_0215ff6c data_ov006_021612d0
 #else
 #define R(j,u) (u)
 #endif
@@ -64,7 +63,7 @@ void FlushMenuLayoutBGScreenData_0207fd44(void*);
 void ResetMatrixStacks_020c5414();
 extern Matrix4x3* gBoneMatrixOutputs_ov006_0216038c[3];
 struct Struct_ov006_0215ff6c { unsigned char boneIndices_0_[4][4]; };
-extern Struct_ov006_0215ff6c data_ov006_0215ff6c;
+extern Struct_ov006_0215ff6c gKrakPotItemSpriteBoneIndices_ov006_0215ff6c;
 extern int data_0210a00c;
 void* func_020100bc(GameState*);
 void func_0202ec84(void*, const Vector3fix*, int*, int*);
@@ -102,7 +101,7 @@ extern "C" ARM void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154a60_
         if (yScales[i] < 40) yScales[i] = 40;
     }
     unsigned char ingredientCount = krakPotMainScreen->ingredientCount_12bb_;
-    Struct_ov006_0215ff6c boneIndexTable = data_ov006_0215ff6c;
+    Struct_ov006_0215ff6c boneIndexTable = gKrakPotItemSpriteBoneIndices_ov006_0215ff6c;
     void* camera = func_020100bc(GameState::GetInstance());
     if (camera) {
         Struct_ov006_02154a60* itemSprite = krakPotMainScreen->itemSprites_894_;

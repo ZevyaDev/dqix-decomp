@@ -301,11 +301,11 @@ UpdateCombatantMotions_ov025_021eedb0 kind:function(arm,size=0x98) addr:0x021eed
 QueueCombatantMotion_ov025_021eee48 kind:function(arm,size=0x58) addr:0x021eee48
 gBattleNumberPopupXOffsets_ov025_021eeea4 kind:data(any) addr:0x021eeea4
 gBattleNumberPopupYOffsets_ov025_021eeebc kind:data(any) addr:0x021eeebc
-data_ov025_021eeed4 kind:data(any) addr:0x021eeed4
-data_ov025_021eeee0 kind:data(any) addr:0x021eeee0
-data_ov025_021eeeec kind:data(any) addr:0x021eeeec
-data_ov025_021eeef8 kind:data(any) addr:0x021eeef8
-data_ov025_021eef04 kind:data(any) addr:0x021eef04
+gRedirectApproachOffset_ov025_021eeed4 kind:data(any) addr:0x021eeed4
+gInitialRedirectStepOffset_ov025_021eeee0 kind:data(any) addr:0x021eeee0
+gRedirectStepXOffsets_ov025_021eeeec kind:data(any) addr:0x021eeeec
+gRedirectStepAngleOffsets_ov025_021eeef8 kind:data(any) addr:0x021eeef8
+gReflectTargetPosition_ov025_021eef04 kind:data(any) addr:0x021eef04
 gSingleModelSlimeMergeMonsterIds_ov025_021eef18 kind:data(any) addr:0x021eef18
 gInitialObjectScale_ov025_021eef24 kind:data(any) addr:0x021eef24
 gThreeModelSlimeMergeMonsterIds_ov025_021eef30 kind:data(any) addr:0x021eef30
@@ -314,12 +314,12 @@ gWaitSkipAnimationNames_ov025_021eef58 kind:data(any) addr:0x021eef58
 gDataPathPrefix_ov025_021eef78 kind:data(any) addr:0x021eef78
 gDataPathPrefix_ov025_021eefa0 kind:data(any) addr:0x021eefa0
 gEffectNumberDigitCounts_ov025_021eeff0 kind:data(any) addr:0x021eeff0
-data_ov025_021eeff4 kind:data(any) addr:0x021eeff4
+gEffectNamePrefixes_ov025_021eeff4 kind:data(any) addr:0x021eeff4
 gResultDisplaySides_ov025_021ef008 kind:data(any) addr:0x021ef008
 gResultDisplaySideSkipFlags_ov025_021ef010 kind:data(any) addr:0x021ef010
-data_ov025_021ef020 kind:data(any) addr:0x021ef020
+gInitialDefeatedCombatantIndices_ov025_021ef020 kind:data(any) addr:0x021ef020
 gInitialDamagedCombatantIndices_ov025_021ef040 kind:data(any) addr:0x021ef040
-data_ov025_021ef060 kind:data(any) addr:0x021ef060
+gInitialNoDamageCombatantIndices_ov025_021ef060 kind:data(any) addr:0x021ef060
 gSplineBasisMatrix_ov025_021ef080 kind:data(any) addr:0x021ef080
 gInitialSplinePointMatrix_ov025_021ef0c0 kind:data(any) addr:0x021ef0c0
 gSplineEndBasisMatrix_ov025_021ef100 kind:data(any) addr:0x021ef100
@@ -340,7 +340,7 @@ gAttackRedirectAnimationName_ov025_021ef3e8 kind:data(any) addr:0x021ef3e8
 gGuardAnimationName_ov025_021ef3ef kind:data(any) addr:0x021ef3ef
 gDamageAnimationName_ov025_021ef3f5 kind:data(any) addr:0x021ef3f5
 gEscapeAnimationName_ov025_021ef3fc kind:data(any) addr:0x021ef3fc
-data_ov025_021ef404 kind:data(any) addr:0x021ef404
+gBattleActionPlaybackState_ov025_021ef404 kind:data(any) addr:0x021ef404
 gSpellActionArchivePath_ov025_021ef40c kind:data(any) addr:0x021ef40c
 gAbilityActionArchivePath_ov025_021ef424 kind:data(any) addr:0x021ef424
 gOtherActionArchivePath_ov025_021ef43c kind:data(any) addr:0x021ef43c
@@ -361,7 +361,7 @@ data_ov025_021ef4db kind:data(any) addr:0x021ef4db
 data_ov025_021ef4f2 kind:data(any) addr:0x021ef4f2
 data_ov025_021ef509 kind:data(any) addr:0x021ef509
 gEffectPathFormats_ov025_021ef520 kind:data(any) addr:0x021ef520
-data_ov025_021ef538 kind:data(any) addr:0x021ef538
+gBACTCommandHandlers_ov025_021ef538 kind:data(any) addr:0x021ef538
 gPCModelPathPrefix_ov025_021ef778 kind:data(any) addr:0x021ef778
 data_ov025_021ef781 kind:data(any) addr:0x021ef781
 gCharacterFolderPrefix_ov025_021ef78a kind:data(any) addr:0x021ef78a
@@ -392,7 +392,7 @@ data_ov025_021ef8a0 kind:data(any) addr:0x021ef8a0
 gItemNamePath_ov025_021ef8b4 kind:data(any) addr:0x021ef8b4
 gItemNameFileName_ov025_021ef8ca kind:data(any) addr:0x021ef8ca
 data_ov025_021ef8dc kind:data(any) addr:0x021ef8dc
-data_ov025_021ef8de kind:data(any) addr:0x021ef8de
+gCriticalCastEffectAnimationName_ov025_021ef8de kind:data(any) addr:0x021ef8de
 gEffectNameFormatFormat_ov025_021ef8e0 kind:data(any) addr:0x021ef8e0
 gEffectCHRPathFormat_ov025_021ef8e9 kind:data(any) addr:0x021ef8e9
 gCompanionMagicAnimationPath_ov025_021ef8fc kind:data(any) addr:0x021ef8fc
@@ -405,6 +405,6 @@ data_ov025_021ef988 kind:bss addr:0x021ef988
 data_ov025_021ef990 kind:bss addr:0x021ef990
 gBACTState_ov025_021ef994 kind:bss addr:0x021ef994
 data_ov025_021ef9a4 kind:bss addr:0x021ef9a4
-data_ov025_021ef9a8 kind:bss addr:0x021ef9a8
+gBACTCommandState_ov025_021ef9a8 kind:bss addr:0x021ef9a8
 data_ov025_021ef9c0 kind:bss addr:0x021ef9c0
 data_ov025_021ef9c4 kind:bss addr:0x021ef9c4

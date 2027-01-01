@@ -66,8 +66,8 @@ struct Struct_ov023_021ff9e0_15 {
 
 #endif
 };
-extern "C" Struct_ov023_021ff9e0_15 data_ov023_021ff9e0;
-extern "C" const short data_ov023_021fd5a8[2] __attribute__((aligned(4)));
+extern "C" Struct_ov023_021ff9e0_15 gItemInfoPanelContext_ov023_021ff9e0;
+extern "C" const short gItemMonsterNameElementIds_ov023_021fd5a8[2] __attribute__((aligned(4)));
 
 extern "C" void InitTextWindow_0204c684(Struct_ov023_021e0f44_2* textWindow);
 extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
@@ -109,27 +109,27 @@ extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f
         char capitalizedNames[2][0x80] = {0};
 #endif
 
-        const char* emptyText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
-        const char* overflowText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
+        const char* emptyText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+        const char* overflowText = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
         SHOW_ELEMENT(&panel->layout_cc_, 0xe);
         SHOW_ELEMENT(&panel->layout_cc_, 0xd);
         SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xb, (int)emptyText, 10, 15);
         SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xc, (int)emptyText, 10, 15);
         SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xd, (int)overflowText, 10, 15);
         int i = 0;
-        short monsterCount = data_ov023_021ff9e0.pItemInfoPanel_20_->monsterCount_c2_;
+        short monsterCount = gItemInfoPanelContext_ov023_021ff9e0.pItemInfoPanel_20_->monsterCount_c2_;
         for (; i < monsterCount; i++)
         {
             if (i >= 2)
                 break;
-            const char* monsterName = ((StringList*)(data_ov023_021ff9e0.pMonsterNameList_28_))->GetString(data_ov023_021ff9e0.pItemInfoPanel_20_->monsterIds_bc_[i]);
+            const char* monsterName = ((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pMonsterNameList_28_))->GetString(gItemInfoPanelContext_ov023_021ff9e0.pItemInfoPanel_20_->monsterIds_bc_[i]);
             if (monsterName != NULL)
             {
 #if defined(jpn)
-                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fd5a8[i], (int)monsterName, 10, 15);
+                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, gItemMonsterNameElementIds_ov023_021fd5a8[i], (int)monsterName, 10, 15);
 #else
                 CopyCapitalizedText_0206819c(monsterName, capitalizedNames[i], 0);
-                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fd5a8[i], (int)capitalizedNames[i], 10, 15);
+                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, gItemMonsterNameElementIds_ov023_021fd5a8[i], (int)capitalizedNames[i], 10, 15);
 #endif
 
             }
@@ -139,7 +139,7 @@ extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f
         short groupY;
         short groupX;
         MoveTextWindowToLayoutGroup_ov023_021db45c(&panel->layout_cc_, (Struct_ov023_021db45c*)&textWindow, 0xe, &groupX, &groupY);
-        if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
+        if (gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ != NULL)
         {
             panel->layout_cc_.pTextWindow_4_ = &textWindow;
             panel->layout_cc_.unknown_12_ = 1;
@@ -148,5 +148,5 @@ extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f
         SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)0xe, groupX, groupY);
         HIDE_ELEMENT(&panel->layout_cc_, 0xe);
     }
-    panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.paletteIndex_c_, 0);
+    panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, gItemInfoPanelContext_ov023_021ff9e0.paletteIndex_c_, 0);
 }

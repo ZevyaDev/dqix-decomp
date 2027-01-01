@@ -84,7 +84,7 @@ extern "C" void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int heapId,
 extern "C" int func_ov004_0216aed0(void* arg0, int arg1, int arg2, int arg3);
 extern "C" int GetMenuTextLabelWidth_ov004_0216af24(void* menu, short id);
 
-extern Struct_ov004_02171034 data_ov004_02171034;
+extern Struct_ov004_02171034 gTitleMenuContext_ov004_02171034;
 
 static inline Struct_ov004_0216ba70_3* inline_ov004_0216ba70_27(GameState* arg0) {
     return &((Struct_ov004_0216ba70_5*)arg0)->unknown_3e80_.saveSummary_4000_;
@@ -224,7 +224,7 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
     AddMenuFilledRect_ov004_0216b120(menu, 0x29, 2, 0xd3, 2, yOffset + 0x14, 0xcb, 1);
     AddMenuTextLabel_ov004_0216afb0(menu, 0x44, 2, 0xd3, 0x13, 7, yOffset + 0x17, 0xa, 1);
 
-    if (data_ov004_02171034.unknown_8_ != 0) {
+    if (gTitleMenuContext_ov004_02171034.unknown_8_ != 0) {
         AddMenuNumberLabel_ov004_0216b06c(menu, 0x9a, 2, 0xd3, 0x92, yOffset + 0x18, 8, 4, 0);
         AddMenuTextLabel_ov004_0216afb0(menu, 0x4f, 2, 0xd3, 0x34, 0x98, yOffset + 0x18, 0xa, 1);
     }
@@ -335,9 +335,9 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
     unsigned char playSeconds;
     unsigned char playMinutes;
     unsigned short playHours;
-    playHours = data_ov004_02171034.unknown_8_;
-    playSeconds = data_ov004_02171034.unknown_6_;
-    playMinutes = data_ov004_02171034.unknown_7_;
+    playHours = gTitleMenuContext_ov004_02171034.unknown_8_;
+    playSeconds = gTitleMenuContext_ov004_02171034.unknown_6_;
+    playMinutes = gTitleMenuContext_ov004_02171034.unknown_7_;
     if (playHours != 0) {
         Struct_ov004_0216ba70* hoursNumber = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x9a);
         if (hoursNumber) hoursNumber->inline_ov004_0216ba70_18(playHours);
@@ -350,7 +350,7 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
     void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd3);
     func_ov023_021f8120(window);
 
-    int characterDataOffset = data_ov004_02171034.unknown_c_;
+    int characterDataOffset = gTitleMenuContext_ov004_02171034.unknown_c_;
     if (memberCount >= 1 && memberCount <= 4) {
         Struct_ov004_0217017a* windowSpan = &gAdventureLogWindowSpans_ov004_0217017a[memberCount - 1];
         DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 6, windowSpan->y_0_, 0x1a, windowSpan->height_2_, 0, 1, 0);

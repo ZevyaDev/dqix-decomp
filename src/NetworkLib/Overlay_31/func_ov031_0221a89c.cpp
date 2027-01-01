@@ -7,7 +7,7 @@ extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
-extern char* data_ov031_0224e69c;
+extern char* gServiceHostRequest_ov031_0224e69c;
 extern char gDateHeader_ov031_0224a298[];
 extern char gHTTPResultKey_ov031_0224a2a0[];
 extern char gReturnCodeKey_ov031_0224a2ac[];
@@ -19,7 +19,7 @@ extern int gErrorNumber_020f3390;
 // USA: ProcessServiceHostResponse_ov031_0221a89c
 extern "C" ARM int ProcessServiceHostResponse_ov031_0221a89c(void) {
     char decodedText[4];
-    char* serviceHostRequest = data_ov031_0224e69c;
+    char* serviceHostRequest = gServiceHostRequest_ov031_0224e69c;
     if (ParseHTTPResponse_ov031_02218b8c(serviceHostRequest + 8, 0) == 0) {
         SetNetworkError_ov031_02211b08(0x10, 0xffff9df3);
         return 0;
@@ -54,11 +54,11 @@ extern "C" ARM int ProcessServiceHostResponse_ov031_0221a89c(void) {
         SetNetworkError_ov031_02211b08(0x10, 0xffffa240 - parsedCode);
         return 0;
     }
-    char* serviceInfo = *(char**)(data_ov031_0224e69c + 0x1000 + 0xc1c);
+    char* serviceInfo = *(char**)(gServiceHostRequest_ov031_0224e69c + 0x1000 + 0xc1c);
     if (DecodeHTTPResponseValue_ov031_02218e84(serviceHostRequest + 8, (int)gServiceHostKey_ov031_0224a2b8, serviceInfo + 4, 0x40) < 0) {
         goto fail_9df3;
     }
-    serviceInfo = *(char**)(data_ov031_0224e69c + 0x1000 + 0xc1c);
+    serviceInfo = *(char**)(gServiceHostRequest_ov031_0224e69c + 0x1000 + 0xc1c);
     if (DecodeHTTPResponseValue_ov031_02218e84(serviceHostRequest + 8, (int)gServiceTokenKey_ov031_0224a2c0, serviceInfo + 0x45, 0x12c) < 0) {
         goto fail_9df3;
     }
@@ -67,6 +67,6 @@ extern "C" ARM int ProcessServiceHostResponse_ov031_0221a89c(void) {
         SetNetworkError_ov031_02211b08(0x10, 0xffff9df3);
         return 0;
     }
-    *(int*)(*(char**)(data_ov031_0224e69c + 0x1000 + 0xc1c)) = (decodedText[0] == 0x59) ? 1 : 0;
+    *(int*)(*(char**)(gServiceHostRequest_ov031_0224e69c + 0x1000 + 0xc1c)) = (decodedText[0] == 0x59) ? 1 : 0;
     return 1;
 }

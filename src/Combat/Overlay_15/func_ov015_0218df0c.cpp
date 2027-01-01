@@ -1,9 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define func_ov008_021889f8 func_ov008_0218973c
-#define data_ov005_0215cd20 data_ov005_0215e100
-#define data_ov014_021894b8 data_ov014_0218a2f8
-#define data_ov015_02193cfc data_ov015_0219482c
 #define func_ov008_02188730 func_ov008_02189444
 #else
 #define R(j,u) (u)
@@ -27,7 +24,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 struct Struct_ov015_02193cfc { unsigned int unknown_0_[3]; };
 
 extern char gNPCModelPathFormat_ov015_02194129;
-extern struct Struct_ov015_02193cfc data_ov015_02193cfc;
+extern struct Struct_ov015_02193cfc gViewerNPCModelScale_ov015_02193cfc;
 
 // USA: LoadViewerNPCModel_ov015_0218df0c
 extern "C" ARM int LoadViewerNPCModel_ov015_0218df0c(void* model, int* menuEntry) {
@@ -67,7 +64,7 @@ extern "C" ARM int LoadViewerNPCModel_ov015_0218df0c(void* model, int* menuEntry
         loadInfo.unk_10 = isCopiedToAllocator;
         ((Object3D*)(*(void**)((char*)model + 0x24)))->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
 
-        struct Struct_ov015_02193cfc scale = data_ov015_02193cfc;
+        struct Struct_ov015_02193cfc scale = gViewerNPCModelScale_ov015_02193cfc;
         ((Object3D*)((unsigned char*)*(void**)((char*)model + 0x24)))->SetScale((Vector3i const*)&scale);
 
         ((Object3D*)(*(void**)((char*)model + 0x24)))->MaybeSetBCFGAnimation(0, *(int*)((char*)model + 0x44));

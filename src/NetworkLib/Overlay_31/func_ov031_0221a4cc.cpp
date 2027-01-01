@@ -6,15 +6,15 @@ struct Struct_ov031_0221a4cc {
 };
 
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void* request);
-extern Struct_ov031_0221a4cc* data_ov031_0224e69c;
+extern Struct_ov031_0221a4cc* gServiceHostRequest_ov031_0224e69c;
 extern void* data_ov031_0224a254;
 
 // USA: ReleaseServiceHostRequest_ov031_0221a4cc
 extern "C" ARM void ReleaseServiceHostRequest_ov031_0221a4cc() {
-	Struct_ov031_0221a4cc* serviceHostRequest = data_ov031_0224e69c;
+	Struct_ov031_0221a4cc* serviceHostRequest = gServiceHostRequest_ov031_0224e69c;
 	if (serviceHostRequest == NULL) return;
 	ReleaseHTTPRequest_ov031_022183b4((char*)serviceHostRequest + 8);
-	serviceHostRequest = data_ov031_0224e69c;
+	serviceHostRequest = gServiceHostRequest_ov031_0224e69c;
 	serviceHostRequest->pFree_4_(&data_ov031_0224a254, serviceHostRequest, 0);
-	data_ov031_0224e69c = NULL;
+	gServiceHostRequest_ov031_0224e69c = NULL;
 }

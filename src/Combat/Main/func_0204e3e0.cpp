@@ -27,7 +27,7 @@ extern "C" char* func_020424ac(char* arg0);
 extern "C" Struct_0204e3e0* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
-extern const unsigned char data_020e7bd6[];
+extern const unsigned char gFontDefaultWidths_020e7bd6[];
 extern char gFontSizeTag_020f0248[];
 extern char gXPositionTag_020f024e[];
 extern char gYPositionTag_020f0251[];
@@ -156,7 +156,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
             var12 = var11 + 1;
             continue;
         }
-        var16 = data_020e7bd6[arg5] + 1;
+        var16 = gFontDefaultWidths_020e7bd6[arg5] + 1;
         if (var20 >= 0) {
             var6 = var20 & 0xff;
             var17 = GetFontGlyph_020425b4(var20, arg5);

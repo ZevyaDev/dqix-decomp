@@ -15,7 +15,7 @@ struct Struct_ov004_02171034_5 {
 #endif
     int characterDataOffset_c_;
 };
-extern struct Struct_ov004_02171034_5 data_ov004_02171034;
+extern struct Struct_ov004_02171034_5 gTitleMenuContext_ov004_02171034;
 
 class Struct_ov004_0216d820 {
 public:
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov004_0216d820(void* arg0) {
     }
     SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, 0x12c);
 
-    int var1 = data_ov004_02171034.characterDataOffset_c_;
+    int var1 = gTitleMenuContext_ov004_02171034.characterDataOffset_c_;
 
     AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3b, 0xa, 0xa, 0xc, 1);
     SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12c, 0x37, 0);

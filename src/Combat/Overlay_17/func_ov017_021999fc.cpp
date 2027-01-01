@@ -32,7 +32,6 @@ struct Struct_ov017_021d643c {
 };
 
 #if defined(jpn)
-#define data_ov017_021d643c data_ov017_021d688c
 enum { Enum_ov017_021999fc_15536 = 0x3a90, Enum_ov017_021999fc_15956 = 0x3e54 };
 #else
 enum { Enum_ov017_021999fc_15536 = 0x3cb0, Enum_ov017_021999fc_16500 = 0x4074 };
@@ -41,7 +40,7 @@ enum { Enum_ov017_021999fc_15536 = 0x3cb0, Enum_ov017_021999fc_16500 = 0x4074 };
 extern char gGestureStringPath_ov017_021d73f8[];
 extern char gGestureStringFileName_ov017_021d7412[];
 extern char gTopMenuBGPath_ov017_021d7423[];
-extern const Struct_ov017_021d643c data_ov017_021d643c[2];
+extern const Struct_ov017_021d643c gGestureMenuBGLayerSettings_ov017_021d643c[2];
 
 struct Struct_ov017_021999fc_2 {
     char unknown_0_[0x1c];
@@ -113,8 +112,8 @@ extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* 
     }
     if (gameResources->gestureMenuLoadStep_4078_ == 2)
     {
-        Struct_ov017_021d643c bgIndices = data_ov017_021d643c[0];
-        Struct_ov017_021d643c priorities = data_ov017_021d643c[1];
+        Struct_ov017_021d643c bgIndices = gGestureMenuBGLayerSettings_ov017_021d643c[0];
+        Struct_ov017_021d643c priorities = gGestureMenuBGLayerSettings_ov017_021d643c[1];
         Struct_ov017_021999fc_2* bgLayer;
         for (int i = 0; i < 2; i++)
         {

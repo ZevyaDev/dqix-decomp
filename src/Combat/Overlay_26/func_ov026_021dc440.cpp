@@ -59,7 +59,7 @@ struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[2]; unsigned char firs
 #else
 struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[4]; unsigned char firstAnimationDigit_4_; unsigned char terminator_5_; };
 #endif
-extern const Struct_ov026_021de6a0_3 data_ov026_021de6a0;
+extern const Struct_ov026_021de6a0_3 gPartyLineupRowLetters_ov026_021de6a0;
 struct Struct_ov026_021de6e8 { int partySizeScales_0_[4]; };
 struct Struct_ov026_021dc440 { signed char animationName_0_[2]; };
 extern const Struct_ov026_021de6e8 gPartyLineupPartySizeScales_ov026_021de6e8;
@@ -121,8 +121,8 @@ extern "C" ARM void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator
                     SetBoneCameraTargetBone_0204a464(camera, gCameraTargetBoneName_ov026_021dee88);
                     SetCamera_020100c4(gameState, (int)camera);
                     Struct_ov026_021dc440 randomAnimationName;
-                    randomAnimationName.animationName_0_[0] = data_ov026_021de6a0.firstAnimationDigit_4_;
-                    randomAnimationName.animationName_0_[1] = data_ov026_021de6a0.terminator_5_;
+                    randomAnimationName.animationName_0_[0] = gPartyLineupRowLetters_ov026_021de6a0.firstAnimationDigit_4_;
+                    randomAnimationName.animationName_0_[1] = gPartyLineupRowLetters_ov026_021de6a0.terminator_5_;
                     if (!animationName) {
                         randomAnimationName.animationName_0_[0] += func_02032370(3);
                         animationName = (const char*)randomAnimationName.animationName_0_;

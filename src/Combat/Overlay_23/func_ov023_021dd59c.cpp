@@ -35,7 +35,7 @@ struct Struct_ov023_021ff9e0_8 { unsigned int unknown_0_[5]; void* pCharacterDat
 struct Struct_ov023_021ff9e0_8 { unsigned int unknown_0_; void* pCharacterData_4_; };
 #endif
 
-extern struct Struct_ov023_021ff9e0_8 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_8 gItemInfoPanelContext_ov023_021ff9e0;
 
 extern int data_ov023_021fdb40;
 extern int data_ov023_021fdb52;
@@ -60,8 +60,8 @@ extern "C" ARM void LoadItemInfoPanel_ov023_021dd59c(void* panel) {
     GetResources_0200fb8c((int*)GameState::GetInstance());
 
     if (*(unsigned char*)(panelBytes + Enum_ov023_021dd59c_1911) == 0) {
-        if (data_ov023_021ff9e0.pCharacterData_4_ == 0) {
-            data_ov023_021ff9e0.pCharacterData_4_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1800);
+        if (gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ == 0) {
+            gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1800);
         }
         if (!(*(unsigned short*)(panelBytes + Enum_ov023_021dd59c_1908) & 0x40)) {
             *(unsigned char*)(panelBytes + Enum_ov023_021dd59c_1911) = 2;

@@ -157,12 +157,8 @@ extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_0215c530_3*);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(ItemInfoPanel_ov003_02178910*, int);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_0215c530_3*, unsigned char);
 
-#if defined(jpn)
-#define data_ov005_0215cd08 data_ov005_0215e0e8
-#define data_ov005_0215cd00 data_ov005_0215e0e0
-#endif
-extern unsigned char data_ov005_0215cd08[];
-extern unsigned char data_ov005_0215cd00[];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd08[];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd00[];
 extern char gSoundEffectManager_02108760[];
 
 // USA: SortEquipMenuBagItems_ov005_0215c530
@@ -170,22 +166,22 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
 {
     unsigned char* party = (unsigned char*)GetParty_02010828(GameState::GetInstance());
     int capacity = equipMenuUI->bagCapacities_3d98_[equipMenuUI->categoryIndex_3dbc_];
-    short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
-    signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
-    CompactEquipmentBagCategory_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
+    short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
+    signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
+    CompactEquipmentBagCategory_0207c51c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
 
     int isSorted = 0;
     int isByEquippable = 0;
     if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 0 || equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 1)
     {
         ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
-        SortEquipMenuItemsByName_ov023_021e1b5c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        SortEquipMenuItemsByName_ov023_021e1b5c(&equipMenuUI->pFirstSortEntry_19e0_, -1, gEquipMenuItemCategories_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
         isSorted = 1;
     }
     else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 3)
     {
         ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
-        SortEquipMenuItemsByType_ov023_021e1b0c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        SortEquipMenuItemsByType_ov023_021e1b0c(&equipMenuUI->pFirstSortEntry_19e0_, -1, gEquipMenuItemCategories_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
         isSorted = 1;
     }
     else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 2)
@@ -272,7 +268,7 @@ extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3
                     }
                 }
             }
-            CompactEquipmentBagCategory_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
+            CompactEquipmentBagCategory_0207c51c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
             memcpy(sortedItemIds + equippableCount, itemIds, restrictedCount * 2);
             memcpy(sortedCounts + equippableCount, counts, restrictedCount);
         }

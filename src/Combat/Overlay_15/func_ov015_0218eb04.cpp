@@ -42,8 +42,8 @@ extern "C" Struct_02099d34* GetCharacterPalettes_02099cac();
 extern "C" int func_020c555c(int edgeColors);
 Nitro3DRenderContext* GetModel3DContext(Model3D* model);
 
-extern const Struct_ov015_02193ee8 data_ov015_02193ee8;
-extern const Struct_ov015_02193d9c data_ov015_02193d9c;
+extern const Struct_ov015_02193ee8 gViewerPartBoneNames_ov015_02193ee8;
+extern const Struct_ov015_02193d9c gViewerPartAnimationFlags_ov015_02193d9c;
 
 // USA: DrawViewerDollModel_ov015_0218eb04
 extern "C" ARM void DrawViewerDollModel_ov015_0218eb04(Struct_ov015_0218c03c_2* model)
@@ -70,8 +70,8 @@ extern "C" ARM void DrawViewerDollModel_ov015_0218eb04(Struct_ov015_0218c03c_2* 
     partObjects[6] = &model->pModelObjects_24_[6];
     partObjects[7] = &model->pModelObjects_24_[5];
     partObjects[8] = &model->pModelObjects_24_[1];
-    Struct_ov015_02193ee8 boneNameTable = data_ov015_02193ee8;
-    Struct_ov015_02193d9c clothesAnimationTable = data_ov015_02193d9c;
+    Struct_ov015_02193ee8 boneNameTable = gViewerPartBoneNames_ov015_02193ee8;
+    Struct_ov015_02193d9c clothesAnimationTable = gViewerPartAnimationFlags_ov015_02193d9c;
     for (int i = 0; partObjects[i] != NULL; i++)
     {
         Object3D* partObject = partObjects[i];

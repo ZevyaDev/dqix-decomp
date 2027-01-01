@@ -1,9 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov009_0218aa28 data_ov009_0218ba04
-#define data_ov009_0218aa34 data_ov009_0218ba10
-#define data_ov009_0218aa98 data_ov009_0218ba4c
-#define data_ov009_0218ad41 data_ov009_0218bc71
 #else
 #define R(j,u) (u)
 #endif
@@ -81,11 +77,11 @@ struct Struct_ov009_0218aa28 {
     int unknown_8_;
 };
 
-extern const Struct_ov009_0218aa28 data_ov009_0218aa28;
-extern const Struct_ov009_0218aa28 data_ov009_0218aa34;
-extern const Struct_ov009_0218aa98 data_ov009_0218aa98;
+extern const Struct_ov009_0218aa28 gHeroCreationRevealCameraEye_ov009_0218aa28;
+extern const Struct_ov009_0218aa28 gHeroCreationRevealCameraTarget_ov009_0218aa34;
+extern const Struct_ov009_0218aa98 gInitialHeroCreationRevealLoadList_ov009_0218aa98;
 extern char gCharacterModelArchivePath_ov009_0218acd9[];
-extern char data_ov009_0218ad41[];
+extern char gHeroCreationRevealEffectAnimationName_ov009_0218ad41[];
 extern char gMusicManager_02109bf4[];
 extern char gSoundEffectManager_02108760[];
 
@@ -148,8 +144,8 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         menu->flags_d9c_ &= ~1;
         menu->targetFacing_804_ = 0x7a;
         menu->flags_d9c_ |= 8;
-        Struct_ov009_0218aa28 eyeDestination = data_ov009_0218aa28;
-        Struct_ov009_0218aa28 targetDestination = data_ov009_0218aa34;
+        Struct_ov009_0218aa28 eyeDestination = gHeroCreationRevealCameraEye_ov009_0218aa28;
+        Struct_ov009_0218aa28 targetDestination = gHeroCreationRevealCameraTarget_ov009_0218aa34;
         EaseCameraEyeTo_0202ee38(menu->camera_924_, (int)&eyeDestination, 0x1e000);
         EaseCameraTargetTo_0202ee58(menu->camera_924_, (int)&targetDestination, 0x1e000);
         menu->fadeTicks_d98_ = 90;
@@ -180,7 +176,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
     {
         short wingsFileStringId = menu->gender_da3_ * 100 + 2001;
         short shownFileStringId = menu->gender_da3_ * 100 + 2002;
-        Struct_ov009_0218aa98 loadList = data_ov009_0218aa98;
+        Struct_ov009_0218aa98 loadList = gInitialHeroCreationRevealLoadList_ov009_0218aa98;
         loadList.entries_0_[0].pAllocator_0_ = menu->pArchiveAllocators_b8_;
         loadList.entries_0_[0].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(shownFileStringId);
         loadList.entries_0_[1].pAllocator_0_ = &menu->pArchiveAllocators_b8_[1];
@@ -281,7 +277,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         menu->effectModel_cd8_.rotation_ = rotation;
         menu->effectModel_cd8_.position_ = position;
         menu->effectModel_cd8_.StopCurrentAnimation();
-        menu->effectModel_cd8_.MaybeSetRegularAnimation(data_ov009_0218ad41, 0);
+        menu->effectModel_cd8_.MaybeSetRegularAnimation(gHeroCreationRevealEffectAnimationName_ov009_0218ad41, 0);
 #else
         Object3D* wingsModel = &menu->wingsModel_878_;
         wingsModel->SetScale(x, y, z);
@@ -294,7 +290,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         effectModel->rotation_ = rotation;
         effectModel->position_ = position;
         effectModel->StopCurrentAnimation();
-        effectModel->MaybeSetRegularAnimation(data_ov009_0218ad41, 0);
+        effectModel->MaybeSetRegularAnimation(gHeroCreationRevealEffectAnimationName_ov009_0218ad41, 0);
 #endif
         menu->flags_d9c_ |= 0x200;
         menu->unknown_d96_ = 30;

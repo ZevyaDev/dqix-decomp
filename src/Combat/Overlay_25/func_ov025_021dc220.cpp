@@ -16,7 +16,7 @@ extern "C" int IsCombatantFacingFixed_02048c10(unsigned char* combatant);
 extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char*, int);
 extern "C" void FaceGameObject_02033920(void* object, int targetObjectIndex, int isTurnAnimated);
 
-extern char data_ov025_021ef404[];
+extern char gBattleActionPlaybackState_ov025_021ef404[];
 extern "C" unsigned char _ZZ21inline_ov025_021dcf14vE1s;
 
 struct Struct_ov025_021dc220 {
@@ -46,7 +46,7 @@ extern "C" ARM void PrepareActionActors_ov025_021dc220(void* battleScene) {
     short targetIndex = -1;
 
     if (IsCurrentActionTargetSingledOut_ov000_021627fc(battleScene)) {
-        *(int*)(data_ov025_021ef404 + 4) = 1;
+        *(int*)(gBattleActionPlaybackState_ov025_021ef404 + 4) = 1;
         sceneView->step_eac_ = 6;
         {
             void* target = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)action, 0);

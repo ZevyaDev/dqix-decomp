@@ -23,7 +23,7 @@ struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_[5]; void* pCharacterDat
 struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_; void* pCharacterData_4_; };
 #endif
 
-extern struct Struct_ov023_021ff9e0_4 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_4 gItemInfoPanelContext_ov023_021ff9e0;
 
 struct ItemInfoPanel_ov023_021dc354 {
     SafeAllocator layoutAllocator_0_;
@@ -93,11 +93,11 @@ extern "C" ARM void ReleaseItemInfoPanel_ov023_021dc354(struct ItemInfoPanel_ov0
     panel->stringAllocator_14_.Destroy();
     panel->layoutAllocator_0_.Destroy();
 
-    if (data_ov023_021ff9e0.pCharacterData_4_) {
+    if (gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_) {
         if (!panel->hasExternalBuffer_79b_0_) {
-            func_02012da4(&gMainHeap_02114e20, data_ov023_021ff9e0.pCharacterData_4_);
+            func_02012da4(&gMainHeap_02114e20, gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_);
         }
-        data_ov023_021ff9e0.pCharacterData_4_ = 0;
+        gItemInfoPanelContext_ov023_021ff9e0.pCharacterData_4_ = 0;
     }
 
     InitItemInfoPanel_ov023_021dc134(panel, -1, panel->isEmbedded_77b_);

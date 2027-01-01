@@ -55,7 +55,7 @@ extern char gPCModelArchivePath_ov015_021940c0;
 extern char gWaistBoneName_ov015_021940db;
 extern char gRightLowerArmBoneName_ov015_021940e1;
 extern char gLeftLowerArmBoneName_ov015_021940e7;
-extern int data_ov015_02193d48[];
+extern int gViewerSkinColorPartIndices_ov015_02193d48[];
 extern char data_ov015_021940ed;
 
 // USA: LoadViewerPCModel_ov015_0218cc24
@@ -219,8 +219,8 @@ extern "C" ARM int LoadViewerPCModel_ov015_0218cc24(Struct_ov015_0218cc24_2* mod
         ((Model3D*)trousersModel)->ApplyTexturesFromModel((Model3D*)trousersModel);
     }
     ApplyCharacterModelColors_02099e18(model->inline_ov015_0218cc24(2)->pModel_, model->skinColor_3e_, model->hairColor_3c_, model->eyeColor_3d_);
-    for (int i = 0; data_ov015_02193d48[i] >= 0; i++) {
-        ApplyViewerPartSkinColor_ov015_0218c3a4(model, data_ov015_02193d48[i]);
+    for (int i = 0; gViewerSkinColorPartIndices_ov015_02193d48[i] >= 0; i++) {
+        ApplyViewerPartSkinColor_ov015_0218c3a4(model, gViewerSkinColorPartIndices_ov015_02193d48[i]);
     }
     BackgroundLoader::RemoveLockGlobal();
     model->reloadState_2c_ = 0;

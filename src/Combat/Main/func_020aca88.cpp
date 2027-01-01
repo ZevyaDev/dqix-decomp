@@ -48,7 +48,7 @@ extern const char data_020f1c38[];
 extern const char data_020f1c51[];
 extern const Vector3i gStarflightExpressScale_020e910c;
 extern const Vector3i data_020e9100;
-extern struct Struct_ov017_021d82fc_3 data_ov017_021d82fc;
+extern struct Struct_ov017_021d82fc_3 gVehicleEffects_ov017_021d82fc;
 
 // USA: LoadStarflight_020aca88
 extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zoneId) {
@@ -180,8 +180,8 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         SafeAllocator* effectAllocator = (SafeAllocator*)allocator->Allocate(0x14);
         effectAllocator->ResetAllocatorPointer();
         effectAllocator->CreateTypeA(allocator->Allocate(0x3c00), 0x3c00);
-        ResetVehicleEffects_020da1ac(&data_ov017_021d82fc);
-        data_ov017_021d82fc.pAllocator_0_ = effectAllocator;
-        data_ov017_021d82fc.pTextureArena_4_ = textureArena;
+        ResetVehicleEffects_020da1ac(&gVehicleEffects_ov017_021d82fc);
+        gVehicleEffects_ov017_021d82fc.pAllocator_0_ = effectAllocator;
+        gVehicleEffects_ov017_021d82fc.pTextureArena_4_ = textureArena;
     }
 }

@@ -52,7 +52,7 @@ extern "C" void ResetVehicleEffects_020da1ac(void*);
 extern "C" void UpdateShipPlacement_020a72ac(Zone3D*, int);
 extern char data_020f1b50[];
 extern char gShipModelPath_020f1b52[];
-extern Struct_ov017_021d82fc data_ov017_021d82fc;
+extern Struct_ov017_021d82fc gVehicleEffects_ov017_021d82fc;
 
 static inline Struct_020236dc_3* inline_020a6728(Zone3D* arg0) { return (Struct_020236dc_3*)(arg0->unk_276c + 8); }
 
@@ -116,9 +116,9 @@ extern "C" ARM void LoadShip_020a6728(GameResources* gameResources, int zoneId) 
         effectAllocator->ResetAllocatorPointer();
         void* effectBuffer = allocator->Allocate(0x3c00);
         effectAllocator->CreateTypeA(effectBuffer, 0x3c00);
-        ResetVehicleEffects_020da1ac(&data_ov017_021d82fc);
-        data_ov017_021d82fc.pAllocator_0_ = effectAllocator;
-        data_ov017_021d82fc.pTextureArena_4_ = textureArena;
+        ResetVehicleEffects_020da1ac(&gVehicleEffects_ov017_021d82fc);
+        gVehicleEffects_ov017_021d82fc.pAllocator_0_ = effectAllocator;
+        gVehicleEffects_ov017_021d82fc.pTextureArena_4_ = textureArena;
     }
     UpdateShipPlacement_020a72ac(GetZone3D_02012fe4(), 0);
 }

@@ -1,11 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov006_0215ffb4 data_ov006_02161318
-#define data_ov006_0215ffc0 data_ov006_0216131b
-#define data_ov006_0215ffc4 data_ov006_02161328
-#define data_ov006_0215ffca data_ov006_02161336
-#define data_ov006_0215ffe2 data_ov006_0216132e
-#define data_ov006_0215fff4 data_ov006_02161346
 #else
 #define R(j,u) (u)
 #endif
@@ -32,9 +26,9 @@ struct Struct_ov006_02154614;
 
 extern "C" {
 void* memcpy(void*, const void*, unsigned int);
-extern const short data_ov006_0215fff4[];
-extern const short data_ov006_0215ffe2[];
-extern const unsigned char data_ov006_0215ffc0[];
+extern const short gKrakPotIngredientQuantitySpriteGroups_ov006_0215fff4[];
+extern const short gKrakPotQuantitySpriteMetatileIndices_ov006_0215ffe2[];
+extern const unsigned char gKrakPotQuantitySpriteObjIndices_ov006_0215ffc0[];
 }
 
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void*, int, short*, short*);
@@ -140,7 +134,7 @@ extern "C" ARM void func_ov006_021587d0(KrakPotMenu_ov006_02157a60* arg0)
     if (!(arg0->unknown_394_ & 8))
         return;
     short var0[5];
-    memcpy(var0, data_ov006_0215fff4, sizeof(var0));
+    memcpy(var0, gKrakPotIngredientQuantitySpriteGroups_ov006_0215fff4, sizeof(var0));
     if (arg0->state_38f_ == 10)
     {
         var0[0] = 0x1f;
@@ -153,7 +147,7 @@ extern "C" ARM void func_ov006_021587d0(KrakPotMenu_ov006_02157a60* arg0)
         short var2;
         short var3;
         GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, var0[var1], &var2, &var3);
-        short var4 = data_ov006_0215ffe2[var1];
+        short var4 = gKrakPotQuantitySpriteMetatileIndices_ov006_0215ffe2[var1];
         Struct_ov006_021580b8* var5 = &arg0->pMetatiles_24_[var4];
         if (var4 == 0xb && arg0->isQuantityRaised_430_ != 0)
         {
@@ -167,7 +161,7 @@ extern "C" ARM void func_ov006_021587d0(KrakPotMenu_ov006_02157a60* arg0)
         }
         var5->positionX_14_ = var2 << 12;
         var5->positionY_18_ = var3 << 12;
-        var5->unknown_22_ = data_ov006_0215ffc0[var1];
+        var5->unknown_22_ = gKrakPotQuantitySpriteObjIndices_ov006_0215ffc0[var1];
         ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var5));
     }
 }

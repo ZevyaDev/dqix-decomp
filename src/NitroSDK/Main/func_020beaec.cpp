@@ -24,7 +24,7 @@ struct Struct_02110a4c_2 {
     char unknown_134_[0x174 - 0x134];
 };
 
-extern struct Struct_02110a4c_2 data_02110a4c[4];
+extern struct Struct_02110a4c_2 gStreamPlayers_02110a4c[4];
 
 // USA: func_020beaec
 extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
@@ -37,7 +37,7 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
     int var5;
 
     for (var0 = 0; var0 < 4; ++var0) {
-        var2 = &data_02110a4c[var0];
+        var2 = &gStreamPlayers_02110a4c[var0];
 
         var1 = (const struct Struct_020beaec*)func_020bd6ac(var0);
         if (var1 == NULL)

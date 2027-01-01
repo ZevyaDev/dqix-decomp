@@ -8,7 +8,7 @@ extern "C" int DrawTitleMenuWindow_ov004_0216b7bc(void* menu, int id, int charac
 extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
 extern "C" void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int objectId, int entryIdOrCallbackIndex, int isCallbackIndex);
 
-extern unsigned char data_ov004_02171034[];
+extern unsigned char gTitleMenuContext_ov004_02171034[];
 
 #if defined(jpn)
 #define RESULT_OFFSET 0x10
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov004_0216c750(void* arg0) {
     SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, 0x12c);
 
     AddMenuTextLabel_ov004_0216afb0(arg0, 0x32, 2, 0xd4, 0x36, 0xa, 0xa, 0xc, 1);
-    *(int*)&data_ov004_02171034[RESULT_OFFSET] = DrawTitleMenuWindow_ov004_0216b7bc(arg0, 0xd4, 0x60, 0);
+    *(int*)&gTitleMenuContext_ov004_02171034[RESULT_OFFSET] = DrawTitleMenuWindow_ov004_0216b7bc(arg0, 0xd4, 0x60, 0);
 
     SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12c, 0x32, 0);
 

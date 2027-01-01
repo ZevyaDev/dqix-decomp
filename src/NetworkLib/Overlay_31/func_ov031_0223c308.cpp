@@ -19,7 +19,7 @@ extern "C" void func_020b0e48(Struct_020b0e48* arg0, void* arg1);
 
 extern Struct_ov031_0223c308* gScreenTextSystem_ov031_02290d38;
 extern int gKoreanScreenTextFontFileNames_ov031_0224c570[];
-extern int data_ov031_0224c578[];
+extern int gScreenTextFontFileNames_ov031_0224c578[];
 
 // USA: InitScreenTextSystem_ov031_0223c308
 extern "C" ARM void InitScreenTextSystem_ov031_0223c308(void) {
@@ -46,7 +46,7 @@ extern "C" ARM void InitScreenTextSystem_ov031_0223c308(void) {
         int i = 0;
         fontOffset = 0;
         do {
-            gScreenTextSystem_ov031_02290d38->pFontFiles_674_[i] = LoadFile_ov031_0223b61c(data_ov031_0224c578[i], 0, 4);
+            gScreenTextSystem_ov031_02290d38->pFontFiles_674_[i] = LoadFile_ov031_0223b61c(gScreenTextFontFileNames_ov031_0224c578[i], 0, 4);
             func_020b0e48((Struct_020b0e48*)((char*)gScreenTextSystem_ov031_02290d38 + fontOffset),
                                gScreenTextSystem_ov031_02290d38->pFontFiles_674_[i]);
             i++;

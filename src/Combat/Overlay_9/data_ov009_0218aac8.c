@@ -1,5 +1,5 @@
-// USA: data_ov009_0218aac8
-const unsigned char data_ov009_0218aac8[7][7] = {
+// USA: gCompanionCreationEquipmentSlots_ov009_0218aac8
+const unsigned char gCompanionCreationEquipmentSlots_ov009_0218aac8[7][7] = {
     {0, 0},
     {1, 1},
     {4, 5},

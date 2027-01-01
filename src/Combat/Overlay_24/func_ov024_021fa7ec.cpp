@@ -170,7 +170,7 @@ extern "C" int IsOneDamageWeaponEquipped_020851d8(unsigned char* memberData);
 extern "C" int IsMetalDamageBonusWeaponEquipped_02085128(unsigned char* memberData);
 
 struct Struct_ov024_021fefa0 { float chainMultipliers_0_[4]; };
-extern struct Struct_ov024_021fefa0 data_ov024_021fefa0;
+extern struct Struct_ov024_021fefa0 gChainDamageMultipliers_ov024_021fefa0;
 
 // USA: EstimateActionDamage_ov024_021fa7ec
 extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
@@ -376,7 +376,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
             if (chainLevel > 3) {
                 chainLevel = 3;
             }
-            struct Struct_ov024_021fefa0 chainMultipliers = data_ov024_021fefa0;
+            struct Struct_ov024_021fefa0 chainMultipliers = gChainDamageMultipliers_ov024_021fefa0;
             averageDamage = averageDamage * chainMultipliers.chainMultipliers_0_[chainLevel];
             minimumDamage = minimumDamage * chainMultipliers.chainMultipliers_0_[chainLevel];
             *outChainEnemyIndex = enemyIndex;

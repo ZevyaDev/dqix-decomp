@@ -13,12 +13,11 @@ struct TextureVRAMArea_0203d028;
 struct Struct_02000c9c_8;
 #if defined(jpn)
 enum { Enum_ov017_0219b624_1276 = 0x4ac };
-#define data_ov017_021d656c data_ov017_021d69bc
 #else
 enum { Enum_ov017_0219b624_1276 = 0x4fc };
 #endif
 struct FieldIconEntry_ov017_021d656c { int spriteIndex_0_; const char* pFileName_4_; };
-extern const FieldIconEntry_ov017_021d656c data_ov017_021d656c[];
+extern const FieldIconEntry_ov017_021d656c gFieldIconSprites_ov017_021d656c[];
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 bool GetFileInNarc(const void*, const char*, const void**, unsigned int*, unsigned int);
 extern const char gDataBinPathFormat_ov017_021d7504[], gIconArchiveFileName_ov017_021d7510[], gArchiveMountName_ov017_021d751b[];
@@ -67,10 +66,10 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     LoadChestModels_02018d28(zone, allocator, &g_fileScratchSpace, archiveSize);
     char spritePath[0x50];
     int i = 0;
-    for (; data_ov017_021d656c[i].spriteIndex_0_ >= 0; i++) {
+    for (; gFieldIconSprites_ov017_021d656c[i].spriteIndex_0_ >= 0; i++) {
         sprites = gameResources->substruct_array_2b90;
-        int spriteIndex = data_ov017_021d656c[i].spriteIndex_0_;
-        sprintf(spritePath, gArchivePathFormat_ov017_021d751f, data_ov017_021d656c[i].pFileName_4_);
+        int spriteIndex = gFieldIconSprites_ov017_021d656c[i].spriteIndex_0_;
+        sprintf(spritePath, gArchivePathFormat_ov017_021d751f, gFieldIconSprites_ov017_021d656c[i].pFileName_4_);
         ((SPRSprite*)(&sprites[spriteIndex]))->Reset();
         const void* spriteFile = GetFileFromNARCInMemory(spritePath);
         if (spriteFile != 0) ((SPRSprite*)(&sprites[spriteIndex]))->LoadFromSPR((const void*)(spriteFile), (SafeAllocator*)(allocator));

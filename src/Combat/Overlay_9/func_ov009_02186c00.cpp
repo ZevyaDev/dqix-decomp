@@ -15,22 +15,10 @@ extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int
 extern "C" void EaseCameraEyeTo_0202ee38(char* camera, int destination, int stepDivisor);
 extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
 
-#if defined(jpn)
-#define data_ov009_0218a9f8 data_ov009_0218b9d4
-#endif
-extern const Vector3fix data_ov009_0218a9f8;
-#if defined(jpn)
-#define data_ov009_0218aa04 data_ov009_0218b9e0
-#endif
-extern const Vector3fix data_ov009_0218aa04;
-#if defined(jpn)
-#define data_ov009_0218aa10 data_ov009_0218b9ec
-#endif
-extern const Vector3fix data_ov009_0218aa10;
-#if defined(jpn)
-#define data_ov009_0218aa1c data_ov009_0218b9f8
-#endif
-extern const Vector3fix data_ov009_0218aa1c;
+extern const Vector3fix gCompanionCreationFaceCameraEye_ov009_0218a9f8;
+extern const Vector3fix gCompanionCreationFaceCameraTarget_ov009_0218aa04;
+extern const Vector3fix gCompanionCreationDefaultCameraEye_ov009_0218aa10;
+extern const Vector3fix gCompanionCreationDefaultCameraTarget_ov009_0218aa1c;
 
 // USA: func_ov009_02186c00
 extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* arg0)
@@ -40,8 +28,8 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
         ConfigureStepCursor_ov009_02188c2c(arg0);
         SetStepCursorLayout_ov009_02188d9c(arg0);
         SetCursorRectToItem_ov009_02188e70(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
-        Vector3fix var0 = data_ov009_0218a9f8;
-        Vector3fix var1 = data_ov009_0218aa04;
+        Vector3fix var0 = gCompanionCreationFaceCameraEye_ov009_0218a9f8;
+        Vector3fix var1 = gCompanionCreationFaceCameraTarget_ov009_0218aa04;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var0, 0x1e000);
         EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var1, 0x1e000);
         arg0->targetFacing_804_ = 0x1eb;
@@ -82,8 +70,8 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var3)
         {
-            Vector3fix var5 = data_ov009_0218aa10;
-            Vector3fix var6 = data_ov009_0218aa1c;
+            Vector3fix var5 = gCompanionCreationDefaultCameraEye_ov009_0218aa10;
+            Vector3fix var6 = gCompanionCreationDefaultCameraTarget_ov009_0218aa1c;
             EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var5, 0x1e000);
             EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var6, 0x1e000);
         }

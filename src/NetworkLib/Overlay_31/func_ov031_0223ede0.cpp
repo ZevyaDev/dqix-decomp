@@ -23,8 +23,8 @@ struct Struct_ov031_0223ede0_2;
 extern "C" int func_ov031_02240050(Struct_ov031_0223ede0_2*, int, int);
 
 typedef void* (*Type_ov031_02212c3c)(int, int);
-extern Type_ov031_02212c3c data_ov031_02290dac;
-extern void (*data_ov031_02290dc0)(void*);
+extern Type_ov031_02212c3c gDownloadAllocateFunction_ov031_02290dac;
+extern void (*gDownloadFreeFunction_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
 extern int gDownloadResultCallback_ov031_02290db8;
 extern int gDownloadURL_ov031_02290db0;
@@ -61,7 +61,7 @@ extern "C" ARM int CreateDownloadRequest_ov031_0223ede0(void** outContext, void*
         data_ov031_02290dbc = 8;
         return 0;
     }
-    void* context = data_ov031_02290dac(0x24, 4);
+    void* context = gDownloadAllocateFunction_ov031_02290dac(0x24, 4);
     if (!context) {
         data_ov031_02290dbc = 1;
         return 0;
@@ -69,14 +69,14 @@ extern "C" ARM int CreateDownloadRequest_ov031_0223ede0(void** outContext, void*
     *(int*)((char*)context + 8) = gDownloadResultCallback_ov031_02290db8;
     *(int*)((char*)context + 0xc) = 0;
     if (!func_ov031_0223fa60()) {
-        data_ov031_02290dc0(context);
+        gDownloadFreeFunction_ov031_02290dc0(context);
         data_ov031_02290dbc = 2;
         return 0;
     }
     int request = func_ov031_02240890(gDownloadURL_ov031_02290db0, 1, responseBuffer, responseBufferSize, (void*)func_ov031_0223ea84, context);
     if (!request) {
         ClearAuthenticationBusy_ov031_0223faa8();
-        data_ov031_02290dc0(context);
+        gDownloadFreeFunction_ov031_02290dc0(context);
         data_ov031_02290dbc = 3;
         return 0;
     }

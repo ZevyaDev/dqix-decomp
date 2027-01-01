@@ -19,20 +19,20 @@ struct Struct_ov031_02290d18_21 {
     Struct_ov031_02239fc8* pWirelessSession_4_;
 };
 
-extern Struct_ov031_02290d18_21 data_ov031_02290d18 __attribute__((aligned(4)));
+extern Struct_ov031_02290d18_21 gWirelessSessionContext_ov031_02290d18 __attribute__((aligned(4)));
 extern "C" int StartWirelessSessionDriver_ov031_0223a060();
 
 // USA: func_ov031_02239fc8
 extern "C" ARM int func_ov031_02239fc8() {
-    data_ov031_02290d18.pWirelessSession_4_->receiveBufferSize_12a4_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->sendBufferSize_12a0_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_48_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_50_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_52_ = 1;
-    data_ov031_02290d18.pWirelessSession_4_->errorCode_54_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_0_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_4_ = 0;
-    data_ov031_02290d18.pWirelessSession_4_->unknown_4c_ = NULL;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->receiveBufferSize_12a4_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->sendBufferSize_12a0_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_48_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_50_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_52_ = 1;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->errorCode_54_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_0_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_4_ = 0;
+    gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_->unknown_4c_ = NULL;
     int var0;
     if (StartWirelessSessionDriver_ov031_0223a060() == 0) {
         var0 = 0;

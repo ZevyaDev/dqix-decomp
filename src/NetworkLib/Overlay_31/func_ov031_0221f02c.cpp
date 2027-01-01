@@ -10,8 +10,8 @@ struct Struct_ov031_0224f620_3 {
 };
 
 extern Struct_ov031_0224f620_3 gAOSSWirelessState_ov031_0224f620;
-extern unsigned char data_ov031_0224f648[6];
-extern unsigned char data_ov031_0224f650[0x20];
+extern unsigned char gAOSSSearchAccessPointAddress_ov031_0224f648[6];
+extern unsigned char gAOSSSearchSSID_ov031_0224f650[0x20];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[];
 extern unsigned char gDefaultAccessPointSSID_ov031_02245fb8[];
 
@@ -26,23 +26,23 @@ extern "C" THUMB int StartAOSSAccessPointSearch_ov031_0221f02c(const unsigned ch
     gAOSSWirelessState_ov031_0224f620.searchFlags_4_ = searchFlags;
     if (accessPointAddress != NULL) {
         for (i = 0; i < 6; i++) {
-            data_ov031_0224f648[i] = *accessPointAddress++;
+            gAOSSSearchAccessPointAddress_ov031_0224f648[i] = *accessPointAddress++;
         }
-        gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_ = data_ov031_0224f648;
+        gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_ = gAOSSSearchAccessPointAddress_ov031_0224f648;
     } else {
-        VectorizedMemset(data_ov031_0224f648, 0xff, 6);
+        VectorizedMemset(gAOSSSearchAccessPointAddress_ov031_0224f648, 0xff, 6);
         gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
     if (ssid != NULL && ssidLength > 0 && ssidLength <= 0x20) {
         for (i = 0; i < ssidLength; i++) {
-            data_ov031_0224f650[i] = *ssid++;
+            gAOSSSearchSSID_ov031_0224f650[i] = *ssid++;
         }
         for (; i < 0x20; i++) {
-            data_ov031_0224f650[i] = 0;
+            gAOSSSearchSSID_ov031_0224f650[i] = 0;
         }
-        gAOSSWirelessState_ov031_0224f620.pSSID_14_ = data_ov031_0224f650;
+        gAOSSWirelessState_ov031_0224f620.pSSID_14_ = gAOSSSearchSSID_ov031_0224f650;
     } else {
-        VectorizedMemset(data_ov031_0224f650, 0xff, 0x20);
+        VectorizedMemset(gAOSSSearchSSID_ov031_0224f650, 0xff, 0x20);
         gAOSSWirelessState_ov031_0224f620.pSSID_14_ = gDefaultAccessPointSSID_ov031_02245fb8;
     }
     if (gAOSSWirelessState_ov031_0224f620.state_18_ == 3) {

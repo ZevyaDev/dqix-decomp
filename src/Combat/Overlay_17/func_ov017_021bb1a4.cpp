@@ -26,7 +26,7 @@ public:
 typedef unsigned short (Struct_ov017_021bb1a4::*Type_02000c9c_19)(int);
 
 extern Type_02000c9c_19 gEventTaskStateMethods_ov017_021d7ccc[20];
-extern unsigned int data_ov017_021d845c;
+extern unsigned int gIsEventTaskStateMethodsInitialized_ov017_021d845c;
 extern Type_02000c9c_19 gNullMemberFunctionPointer_020e6d5c;
 
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, unsigned int ticks);
@@ -35,9 +35,9 @@ extern "C" void LoadFileTables_020a0c0c(void);
 
 // USA: UpdateEventTask_ov017_021bb1a4
 extern "C" ARM void UpdateEventTask_ov017_021bb1a4(Struct_ov017_021bb1a4* eventTask, int queue) {
-    if (!(data_ov017_021d845c & 1)) {
+    if (!(gIsEventTaskStateMethodsInitialized_ov017_021d845c & 1)) {
         gEventTaskStateMethods_ov017_021d7ccc[19] = gNullMemberFunctionPointer_020e6d5c;
-        data_ov017_021d845c |= 1;
+        gIsEventTaskStateMethodsInitialized_ov017_021d845c |= 1;
     }
 
     if (eventTask->pQuestDisplay_120_ != 0) {

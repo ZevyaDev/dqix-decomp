@@ -823,7 +823,7 @@ extern "C" void func_ov009_0218b680(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" int func_ov009_0218b150(int arg0);
 extern "C" int func_ov009_0218b1e8(unsigned char* arg0, int arg1);
 
-extern char data_ov009_0218aca4[];
+extern char gNamePlaceholderCharacter_ov009_0218aca4[];
 extern const Type_02000c9c_2 gNullMemberFunctionPointer_020e6d5c;
 extern const char* data_020f2a54;
 extern const char* data_020f2a50;
@@ -837,13 +837,13 @@ extern const char* data_020f2a30;
 extern const char gCharacterModelArchivePath_ov009_0218acd9[];
 extern const char gProtagonistCreationKeyListPath_ov009_0218acf4[];
 extern const char gCompanionCreationKeyListPath_ov009_0218ad0d[];
-extern const char data_ov009_0218ad26[];
+extern const char gKeyboardInitialKeyCharacter_ov009_0218ad26[];
 extern const char data_ov009_0218ad28[];
 extern char data_ov009_0218bc59[];
 extern const char gStringFormat_020ef078[];
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern char gVocationLevelDataPathFormat_ov009_0218ad2c[];
-extern char data_ov009_0218bc71[];
+extern char gHeroCreationRevealEffectAnimationName_ov009_0218ad41[];
 extern char gMusicManager_02109bf4[];
 extern const char data_ov009_0218bc73[];
 extern const char data_ov009_0218bc76[];
@@ -866,35 +866,35 @@ extern "C" void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCreatio
 extern "C" void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu);
 extern "C" void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a0_7* menu);
 extern "C" void func_ov009_021883cc(unsigned char* arg0);
-static const Vector3fix data_ov009_0218b9e0 = {0x9000, 0x12800, 0x0};
+static const Vector3fix gCompanionCreationFaceCameraTarget_ov009_0218aa04 = {0x9000, 0x12800, 0x0};
 static const unsigned char data_ov009_0218b93b[2] = {0, 1};
 static const unsigned char data_ov009_0218b93d[3] = {1, 2, 3};
 static const signed char data_ov009_0218b943[3] = {2, 1, 0};
 static const signed char data_ov009_0218ba30[27] = {1, 2, 2, 2, 1, 5, 3, 1, 1, 4, 1, 0, 5, 1, 1, 6, 1, 0, 7, 1, 0, 8, 2, 4, -1, -1, -1};
 static const signed char data_ov009_0218b939[2] = {2, 1};
 static const signed char data_ov009_0218b946[3] = {3, 1, 0};
-static const unsigned short data_ov009_0218b990[4] = {0x200, 0x80, 0x80, 0x80};
-static const unsigned char data_ov009_0218b978[4] = {0, 0, 0, 1};
-static const signed char data_ov009_0218b968[4] = {3, 1, 0, 0};
+static const unsigned short gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4[4] = {0x200, 0x80, 0x80, 0x80};
+static const unsigned char gCompanionCreationBGSubScreenFlags_ov009_0218a96c[4] = {0, 0, 0, 1};
+static const signed char gCompanionCreationBGPriorities_ov009_0218a998[4] = {3, 1, 0, 0};
 static const short gCompanionCreationItemIds_ov009_0218ab48[41] __attribute__((aligned(4))) = {994, 1000, 8001, 8010, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 20004, 20403, 20600, 20100, 13005, 16213, 14005, 13007, 13008, 16215, 17120, 14007, 14008, 17406, 20500, 20700, 19050};
-static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())UpdateCompanionCreationNameEntry_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())UpdateHeroCreationReveal_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
+static void (*const gCompanionCreationStepMethods_ov009_0218ab9c[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())UpdateCompanionCreationNameEntry_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())UpdateHeroCreationReveal_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
 static const Struct_ov009_0218aa40 gInitialAppearanceEquipmentItemIds_ov009_0218aa40 = {{-1, -1, 0, 0, -1, -1, -1, -1, -1, -1}};
 static const signed char gInitialAppearanceChoiceOrder_ov009_0218a9bc[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const unsigned char gCompanionCreationBGIndices_ov009_0218a994[4] = {1, 2, 3, 2};
-static const signed char data_ov009_0218b952[4] = {2, 1, 0, 0};
+static const signed char gCompanionCreationBGSpriteCapacities_ov009_0218a99c[4] = {2, 1, 0, 0};
 static const Vector3fix gCompanionCreationFaceCameraEye_ov009_0218a9c8 = {0x9000, 0x12800, 0x2f000};
 static const Vector3fix gCompanionCreationFaceCameraTarget_ov009_0218a9d4 = {0x9000, 0x12800, 0x0};
 static const Vector3fix gCompanionCreationDefaultCameraEye_ov009_0218a9e0 = {0xd000, 0xf800, 0x42ccc};
-static const unsigned char data_ov009_0218a9b4[8] = {12, 13, 4, 1, 6, 7, 9, 14};
-static const Struct_ov009_0218aac8 data_ov009_0218aac8[7] = {{0, 0, {0, 0, 0, 0, 0}}, {1, 1, {0, 0, 0, 0, 0}}, {4, 5, {0, 0, 0, 0, 0}}, {5, 6, {0, 0, 0, 0, 0}}, {6, 7, {0, 0, 0, 0, 0}}, {7, 8, {0, 0, 0, 0, 0}}, {8, 9, {0, 0, 0, 0, 0}}};
+static const unsigned char gHeroColorsByEyeColor_ov009_0218a9b4[8] = {12, 13, 4, 1, 6, 7, 9, 14};
+static const Struct_ov009_0218aac8 gCompanionCreationEquipmentSlots_ov009_0218aac8[7] = {{0, 0, {0, 0, 0, 0, 0}}, {1, 1, {0, 0, 0, 0, 0}}, {4, 5, {0, 0, 0, 0, 0}}, {5, 6, {0, 0, 0, 0, 0}}, {6, 7, {0, 0, 0, 0, 0}}, {7, 8, {0, 0, 0, 0, 0}}, {8, 9, {0, 0, 0, 0, 0}}};
 static const Vector3fix gCompanionCreationDefaultCameraTarget_ov009_0218a9ec = {0xd000, 0xf800, 0x0};
-static const Vector3fix data_ov009_0218b9d4 = {0x9000, 0x12800, 0x2f000};
-static const Vector3fix data_ov009_0218b9ec = {0xd000, 0xf800, 0x42ccc};
-static const Vector3fix data_ov009_0218b9f8 = {0xd000, 0xf800, 0x0};
-static const Struct_ov009_0218aa28 data_ov009_0218ba04 = {0x0, 0xf800, 0x42ccc};
-static const Struct_ov009_0218aa28 data_ov009_0218ba10 = {0x0, 0xf800, 0x0};
-static const Struct_ov009_0218aa98 data_ov009_0218ba4c = {{{NULL, NULL, 0}, {NULL, NULL, 1}, {NULL, NULL, 2}, {NULL, NULL, 0}}};
-static const short data_ov009_0218bb6c[73] = {1, 64, 48, 128, 32, 0, 48, 1, 2, 2, 32, 40, 32, 72, 40, 0, 5, 1, 3, 32, 40, 32, 32, 40, 40, 5, 2, 4, 32, 40, 32, 32, 40, 40, 5, 2, 5, 32, 40, 32, 32, 40, 40, 5, 2, 7, 40, 40, 32, 32, 48, 40, 4, 2, 6, 40, 40, 32, 32, 48, 40, 4, 2, 8, 24, 56, 16, 16, 16, 16, 11, 6, -1};
+static const Vector3fix gCompanionCreationFaceCameraEye_ov009_0218a9f8 = {0x9000, 0x12800, 0x2f000};
+static const Vector3fix gCompanionCreationDefaultCameraEye_ov009_0218aa10 = {0xd000, 0xf800, 0x42ccc};
+static const Vector3fix gCompanionCreationDefaultCameraTarget_ov009_0218aa1c = {0xd000, 0xf800, 0x0};
+static const Struct_ov009_0218aa28 gHeroCreationRevealCameraEye_ov009_0218aa28 = {0x0, 0xf800, 0x42ccc};
+static const Struct_ov009_0218aa28 gHeroCreationRevealCameraTarget_ov009_0218aa34 = {0x0, 0xf800, 0x0};
+static const Struct_ov009_0218aa98 gInitialHeroCreationRevealLoadList_ov009_0218aa98 = {{{NULL, NULL, 0}, {NULL, NULL, 1}, {NULL, NULL, 2}, {NULL, NULL, 0}}};
+static const short gCompanionCreationStepCursorLayouts_ov009_0218ac04[73] = {1, 64, 48, 128, 32, 0, 48, 1, 2, 2, 32, 40, 32, 72, 40, 0, 5, 1, 3, 32, 40, 32, 32, 40, 40, 5, 2, 4, 32, 40, 32, 32, 40, 40, 5, 2, 5, 32, 40, 32, 32, 40, 40, 5, 2, 7, 40, 40, 32, 32, 48, 40, 4, 2, 6, 40, 40, 32, 32, 48, 40, 4, 2, 8, 24, 56, 16, 16, 16, 16, 11, 6, -1};
 
 extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
@@ -1153,7 +1153,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
     ShowNextCompanionModel_ov009_02188454((Struct_ov009_021842a0_8*)arg0);
     StartNextCompanionModelLoad_ov009_021885b8((Struct_ov009_02184a18*)arg0);
 
-    Struct_ov008_0218b340 var2 = *(const Struct_ov008_0218b340*)data_ov009_0218bb04;
+    Struct_ov008_0218b340 var2 = *(const Struct_ov008_0218b340*)gCompanionCreationStepMethods_ov009_0218ab9c;
     var2.unknown_0_[12] = gNullMemberFunctionPointer_020e6d5c;
     if (var2.unknown_0_[arg0->unknown_c58_] == 0)
         return 0;
@@ -1706,14 +1706,14 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
                 allocator = &menu->unknown_0_[2];
             ((BGLayer*)((BGLayer_02020cb8*)layer))->Reset();
             ((BGLayer*)((unsigned char*)layer))->ConfigureTextMode(0);
-            unsigned char isSubScreen = data_ov009_0218b978[i];
+            unsigned char isSubScreen = gCompanionCreationBGSubScreenFlags_ov009_0218a96c[i];
             layer->isSubScreen_1c_0_ = isSubScreen;
             layer->bgIndex_1c_4_ = gCompanionCreationBGIndices_ov009_0218a994[i];
-            ((BGLayer*)(layer))->SetPriority(data_ov009_0218b968[i]);
+            ((BGLayer*)(layer))->SetPriority(gCompanionCreationBGPriorities_ov009_0218a998[i]);
             ((BGLayer*)((BGLayer_02020cb8_5*)layer))->SetOffset(0, 0);
             ((BGLayer*)((BGLayer_0204b12c*)layer))->AllocateIndexBuffer((SafeAllocator*)(allocator));
-            if (data_ov009_0218b952[i] > 0)
-                ((BGLayer*)((BGLayer_0204af38*)layer))->AllocateSprites((unsigned char)data_ov009_0218b952[i], (SafeAllocator*)(allocator));
+            if (gCompanionCreationBGSpriteCapacities_ov009_0218a99c[i] > 0)
+                ((BGLayer*)((BGLayer_0204af38*)layer))->AllocateSprites((unsigned char)gCompanionCreationBGSpriteCapacities_ov009_0218a99c[i], (SafeAllocator*)(allocator));
         }
 
         menu->unknown_d90_ = loader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(menu->unknown_c58_), NULL);
@@ -1787,7 +1787,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             {
                 window = &menu->unknown_450_[i];
                 SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->unknown_0_[2], (int)menu->unknown_7d4_,
-                                       data_ov009_0218b990[i]);
+                                       gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4[i]);
                 window->unknown_4_ = &menu->unknown_138_[5];
             }
             menu->unknown_2b4_.pBGLayers_98_ = &menu->unknown_138_[5];
@@ -2198,8 +2198,8 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
         ConfigureStepCursor_ov009_02188c2c(arg0);
         SetStepCursorLayout_ov009_02188d9c(arg0);
         SetCursorRectToItem_ov009_02188e70(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
-        Vector3fix var0 = data_ov009_0218b9d4;
-        Vector3fix var1 = data_ov009_0218b9e0;
+        Vector3fix var0 = gCompanionCreationFaceCameraEye_ov009_0218a9f8;
+        Vector3fix var1 = gCompanionCreationFaceCameraTarget_ov009_0218aa04;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var0, 0x1e000);
         EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var1, 0x1e000);
         arg0->targetFacing_804_ = 0x1eb;
@@ -2240,8 +2240,8 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var3)
         {
-            Vector3fix var5 = data_ov009_0218b9ec;
-            Vector3fix var6 = data_ov009_0218b9f8;
+            Vector3fix var5 = gCompanionCreationDefaultCameraEye_ov009_0218aa10;
+            Vector3fix var6 = gCompanionCreationDefaultCameraTarget_ov009_0218aa1c;
             EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var5, 0x1e000);
             EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var6, 0x1e000);
         }
@@ -2353,7 +2353,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
         ((BGLayer*)(menu->subScreenBGLayer_1b8_))->UploadIndexBuffer((const void*)(0));
         if (menu->isCompanion_d95_ == 0) {
             Struct_ov009_0218742c_9* heroData = menu->pMemberData_d88_;
-            heroData->color_56a_ = data_ov009_0218a9b4[menu->eyeColors_da8_[menu->gender_da3_]];
+            heroData->color_56a_ = gHeroColorsByEyeColor_ov009_0218a9b4[menu->eyeColors_da8_[menu->gender_da3_]];
             ((Struct_ov009_0218742c_8*)gameState)->isHeroCreated_63d4_ = 1;
             ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 0);
@@ -2383,8 +2383,8 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             BackgroundLoader::RemoveLockGlobal();
             short* var14 = menu->pMemberData_d88_->equippedItems_488_;
             for (int var15 = 0; var15 < 7; ++var15) {
-                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[data_ov009_0218aac8[var15].itemSlot_0_]);
-                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[data_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
+                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].itemSlot_0_]);
+                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
             }
             CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
             ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)menu->pMemberData_d88_);
@@ -2455,8 +2455,8 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         menu->unknown_d9c_ &= ~1;
         menu->unknown_804_ = 0x7a;
         menu->unknown_d9c_ |= 8;
-        Struct_ov009_0218aa28 eyeDestination = data_ov009_0218ba04;
-        Struct_ov009_0218aa28 targetDestination = data_ov009_0218ba10;
+        Struct_ov009_0218aa28 eyeDestination = gHeroCreationRevealCameraEye_ov009_0218aa28;
+        Struct_ov009_0218aa28 targetDestination = gHeroCreationRevealCameraTarget_ov009_0218aa34;
         EaseCameraEyeTo_0202ee38(menu->unknown_924_, (int)&eyeDestination, 0x1e000);
         EaseCameraTargetTo_0202ee58(menu->unknown_924_, (int)&targetDestination, 0x1e000);
         menu->unknown_d98_ = 90;
@@ -2487,7 +2487,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
     {
         short wingsFileStringId = menu->unknown_da3_ * 100 + 2001;
         short shownFileStringId = menu->unknown_da3_ * 100 + 2002;
-        Struct_ov009_0218aa98 loadList = data_ov009_0218ba4c;
+        Struct_ov009_0218aa98 loadList = gInitialHeroCreationRevealLoadList_ov009_0218aa98;
         loadList.entries_0_[0].pAllocator_0_ = menu->unknown_b8_;
         loadList.entries_0_[0].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(shownFileStringId);
         loadList.entries_0_[1].pAllocator_0_ = &menu->unknown_b8_[1];
@@ -2587,7 +2587,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         menu->unknown_cd8_.rotation_ = rotation;
         menu->unknown_cd8_.position_ = position;
         menu->unknown_cd8_.StopCurrentAnimation();
-        menu->unknown_cd8_.MaybeSetRegularAnimation(data_ov009_0218bc71, 0);
+        menu->unknown_cd8_.MaybeSetRegularAnimation(gHeroCreationRevealEffectAnimationName_ov009_0218ad41, 0);
         menu->unknown_d9c_ |= 0x200;
         menu->unknown_d96_ = 30;
         menu->unknown_c59_ = 6;
@@ -2989,8 +2989,8 @@ extern "C" ARM void SetStepCursorLayout_ov009_02188d9c(void *menu) {
 	ResetCursorLayout_ov009_021847c4((struct Struct_ov009_021847c4_2*)layout);
 
 	rowStart = 0;
-	while (data_ov009_0218bb6c[rowStart] >= 0) {
-		if (*(signed char*)((char*)menu + (0xc1c)) == data_ov009_0218bb6c[rowStart]) {
+	while (gCompanionCreationStepCursorLayouts_ov009_0218ac04[rowStart] >= 0) {
+		if (*(signed char*)((char*)menu + (0xc1c)) == gCompanionCreationStepCursorLayouts_ov009_0218ac04[rowStart]) {
 			int leftIndex = rowStart + 1;
 			int topIndex = rowStart + 2;
 			int widthIndex = rowStart + 3;
@@ -2999,14 +2999,14 @@ extern "C" ARM void SetStepCursorLayout_ov009_02188d9c(void *menu) {
 			int rowSpacingIndex = rowStart + 6;
 			int columnCountIndex = rowStart + 7;
 			int rowCountIndex = rowStart + 8;
-			layout[0] = data_ov009_0218bb6c[leftIndex];
-			layout[1] = data_ov009_0218bb6c[topIndex];
-			layout[2] = data_ov009_0218bb6c[widthIndex];
-			layout[3] = data_ov009_0218bb6c[heightIndex];
-			layout[4] = data_ov009_0218bb6c[columnSpacingIndex];
-			layout[5] = data_ov009_0218bb6c[rowSpacingIndex];
-			layout[6] = data_ov009_0218bb6c[columnCountIndex];
-			layout[7] = data_ov009_0218bb6c[rowCountIndex];
+			layout[0] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[leftIndex];
+			layout[1] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[topIndex];
+			layout[2] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[widthIndex];
+			layout[3] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[heightIndex];
+			layout[4] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[columnSpacingIndex];
+			layout[5] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[rowSpacingIndex];
+			layout[6] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[columnCountIndex];
+			layout[7] = gCompanionCreationStepCursorLayouts_ov009_0218ac04[rowCountIndex];
 			return;
 		}
 		rowStart += 9;

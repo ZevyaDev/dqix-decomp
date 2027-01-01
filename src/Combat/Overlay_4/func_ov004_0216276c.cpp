@@ -46,10 +46,10 @@ struct Struct_ov004_021707e8_6 {
 extern Struct_ov004_021707e8_6 data_ov004_021707e8;
 #if defined(jpn)
 extern int gAttributesVocationOrder_ov004_0216fe5c[];
-extern unsigned char data_ov004_021710d5[];
+extern unsigned char gUnlockedVocationFlagsByOrder_ov004_02170845[];
 #else
 extern int gAttributesVocationOrder_ov004_0216fe5c[];
-extern unsigned char data_ov004_02170845[];
+extern unsigned char gUnlockedVocationFlagsByOrder_ov004_02170845[];
 #endif
 extern "C" Struct_ov004_0216276c* func_02053c6c(unsigned char*);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -91,10 +91,10 @@ extern "C" ARM int ShowVocationLevels_ov004_0216276c(void* menu) {
     unsigned char shownRow = 0;
 #if defined(jpn)
     int* vocations = gAttributesVocationOrder_ov004_0216fe5c;
-    unsigned char* unlockedVocationFlags = data_ov004_021710d5;
+    unsigned char* unlockedVocationFlags = gUnlockedVocationFlagsByOrder_ov004_02170845;
 #else
     int* vocations = gAttributesVocationOrder_ov004_0216fe5c;
-    unsigned char* unlockedVocationFlags = data_ov004_02170845;
+    unsigned char* unlockedVocationFlags = gUnlockedVocationFlagsByOrder_ov004_02170845;
 #endif
     for (int i = 0; i < 12; ++i) {
         int vocationOrderIndex = i + 1;

@@ -7,9 +7,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define data_ov012_0218b188 data_ov012_0218bea8
-#endif
 
 struct Struct_ov012_02184acc_2
 {
@@ -127,7 +124,7 @@ extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8* window
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ResetMessageWindow_02043204(char* window);
 
-extern "C" const Struct_ov012_0218b188 data_ov012_0218b188;
+extern "C" const Struct_ov012_0218b188 gProfileMenuWindowUpdateMethods_ov012_0218b188;
 extern "C" Type_01ff91ac_5 gNullMemberFunctionPointer_020e6d5c;
 
 static inline Struct_ov012_02184acc_3* inline_ov012_02184acc(GameState* arg0)
@@ -141,7 +138,7 @@ extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profi
     profileMenu->ticks_13a4_ = ticks;
     UpdatePlayerInfoPanel_ov023_021e7404(profileMenu->playerInfoPanel_d28_, ticks);
     profileMenu->cursorChange_1398_ = UpdateTextWindowManager_0205d0e0(profileMenu->windowManager_ac_, ticks);
-    Struct_ov012_0218b188 windowHandlers = data_ov012_0218b188;
+    Struct_ov012_0218b188 windowHandlers = gProfileMenuWindowUpdateMethods_ov012_0218b188;
     windowHandlers.windowHandlers_0_[16] = gNullMemberFunctionPointer_020e6d5c;
     if (windowHandlers.windowHandlers_0_[profileMenu->activeWindowId_1371_] != 0)
         (profileMenu->*windowHandlers.windowHandlers_0_[profileMenu->activeWindowId_1371_])();

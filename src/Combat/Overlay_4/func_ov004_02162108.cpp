@@ -78,7 +78,7 @@ extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int ar
 extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 
 extern struct Struct_ov004_021707e8_5 data_ov004_021707e8;
-extern struct Struct_ov004_02170b90_4 data_ov004_02170b90[];
+extern struct Struct_ov004_02170b90_4 gLearnedSkillLists_ov004_02170b90[];
 #if defined(jpn)
 extern Struct_ov004_02170b90_4 data_ov004_02171660;
 extern short gEquippedWeaponTypes_ov004_02170818[];
@@ -111,7 +111,7 @@ extern "C" ARM int ShowSkillSetTraits_ov004_02162108(void* menu) {
     CenterMenuTextLabel_ov004_0215e574(menu, 0xc, 0xff, 0, 0);
 #endif
 
-    if (data_ov004_02170b90[1].pageCount_23f_ != 0) {
+    if (gLearnedSkillLists_ov004_02170b90[1].pageCount_23f_ != 0) {
         for (int clearedTitleLabelId = 0xd; clearedTitleLabelId < 0xf; clearedTitleLabelId++) SetMenuTextLabelStringId_ov004_0215e49c(menu, clearedTitleLabelId, 0x3a);
         for (int clearedEntryLabelId = 0xf; clearedEntryLabelId < 0x1d; clearedEntryLabelId++) SetMenuTextLabelStringId_ov004_0215e49c(menu, clearedEntryLabelId, 0x11e);
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x3a);

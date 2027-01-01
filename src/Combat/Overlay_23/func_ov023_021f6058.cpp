@@ -15,7 +15,7 @@ struct Struct_0201f040_3;
 extern int gDownloadScriptOpcodes_ov023_021fe34c;
 
 struct Struct_ov023_021fff08_13 { char unknown_0_[0x8]; char* pWifiSaveBlock_8_; char* pDqvcBlock_c_; };
-extern struct Struct_ov023_021fff08_13 data_ov023_021fff08;
+extern struct Struct_ov023_021fff08_13 gDownloadScriptContext_ov023_021fff08;
 
 struct Struct_ov023_021f6058 {
     char unknown_0_[0x10c];
@@ -42,8 +42,8 @@ extern "C" ARM int UnpackQuestDownload_ov023_021f6058(unsigned char* downloadByt
     char* gameState = (char*)GameState::GetInstance();
     Struct_ov023_021f6058* dqvcBlock = (Struct_ov023_021f6058*)(gameState + Enum_ov023_021f6058_24172);
     downloadBytes = (unsigned char*)gameState + Enum_ov023_021f6058_25472;
-    data_ov023_021fff08.pDqvcBlock_c_ = (char*)dqvcBlock;
-    data_ov023_021fff08.pWifiSaveBlock_8_ = (char*)downloadBytes;
+    gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ = (char*)dqvcBlock;
+    gDownloadScriptContext_ov023_021fff08.pWifiSaveBlock_8_ = (char*)downloadBytes;
     dqvcBlock->dqvcFlags_10c_0_ &= ~0x240;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
     ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);

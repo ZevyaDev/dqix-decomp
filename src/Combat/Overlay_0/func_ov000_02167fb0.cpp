@@ -3,8 +3,6 @@
 #include "Combat/FormationPosition.h"
 
 #if defined(jpn)
-#define data_ov000_02183198 data_ov000_02184244
-#define data_ov000_021831d8 data_ov000_02184284
 #define data_ov000_021830d8 data_ov000_02184184
 #endif
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
@@ -16,8 +14,8 @@ extern "C" void SetCombatantCellFacing_02049c60(unsigned char* combatant, int* r
 
 struct Struct_ov000_021830d8 { int coordinates_0_[3]; };
 extern struct Struct_ov000_021830d8 data_ov000_021830d8;
-extern int data_ov000_02183198[16];
-extern int data_ov000_021831d8[16];
+extern int gPartyMemberCombatantCellOrder_ov000_02183198[16];
+extern int gEnemyCombatantCellOrder_ov000_021831d8[16];
 
 struct Struct_ov000_02167fb0 {
 #if defined(jpn)
@@ -40,14 +38,14 @@ extern "C" ARM void AssignFreeCellToCombatant_ov000_02167fb0(struct Struct_ov000
     int* candidateCells;
     int isPartyMember = (combatant->obj3D_.unknown_4_ >= 0 && combatant->obj3D_.unknown_4_ <= 3) ? 1 : 0;
     if (isPartyMember) {
-        candidateCells = data_ov000_02183198;
+        candidateCells = gPartyMemberCombatantCellOrder_ov000_02183198;
         SetVector3fixComponents_ov000_02167b54(facingRotation, 0, 0x3244, 0);
     } else {
         int isEnemy = (combatant->obj3D_.unknown_4_ >= 0xc0 && combatant->obj3D_.unknown_4_ <= 0xc7) ? 1 : 0;
         if (!isEnemy) {
             return;
         }
-        candidateCells = data_ov000_021831d8;
+        candidateCells = gEnemyCombatantCellOrder_ov000_021831d8;
         SetVector3fixComponents_ov000_02167b54(facingRotation, 0, 0, 0);
     }
     for (int i = 0; i < 0x10; i++) {

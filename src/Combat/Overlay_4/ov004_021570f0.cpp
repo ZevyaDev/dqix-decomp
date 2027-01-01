@@ -90,12 +90,6 @@ extern "C" ARM int IsDQVCSaleEquipmentBagShown_ov004_021571d8(int menu) {
     return 0;
 }
 
-#if defined(jpn)
-#define data_ov015_02193d14 data_ov015_02194844
-#define data_ov015_02193d2c data_ov015_0219485c
-#define data_ov015_02193d38 data_ov015_02194868
-#define data_ov027_021dd8e0 data_ov027_021de1a0
-#endif
 
 extern "C" int rand(void);
 
@@ -160,10 +154,6 @@ extern "C" ARM void DropDQVCProgressSlimes_ov004_021571f4(void* menu, int connec
     ((Struct_ov004_021571f4_3*)gDQVCScreen_ov004_021707e0)->placedObjectCount_28_ = connectionProgress;
 }
 
-#undef data_ov015_02193d14
-#undef data_ov015_02193d2c
-#undef data_ov015_02193d38
-#undef data_ov027_021dd8e0
 #undef UpdateChurchMenuLoad_ov003_021594c4
 
 struct StringListEntry_02072a68 { short id_0_; void* pText_4_; };

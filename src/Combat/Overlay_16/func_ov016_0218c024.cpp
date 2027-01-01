@@ -103,7 +103,7 @@ int gMovieFrameIndex_ov016_0219d0dc;
 int gMovieBufferIndex_ov016_0219d0d8;
 volatile int gIsMovieFramePresented_ov016_0219d0d4;
 int gIsMovieMusicStarted_ov016_0219d0d0;
-int data_ov016_0219d0cc;
+int gMovieSequenceHandle_ov016_0219d0cc;
 volatile long long gMoviePlayedAudioBlockCount_ov016_0219d108;
 unsigned long long gMovieStartTime_ov016_0219d100;
 long long gMovieDecodedAudioBlockCount_ov016_0219d110;
@@ -207,7 +207,7 @@ extern "C" ARM void PlayMovieFile_ov016_0218c04c(const char* moviePath, int subt
 					if (entry->unknown_10_ != 0) {
 						PlayStream_0203ad14(&gMusicManager_02109bf4, entry->musicIndex_12_, 0, 0);
 					} else {
-						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)entry->musicIndex_12_, &data_ov016_0219d0cc);
+						PlaySequence_0203aba8((MusicManager_0203aba8*)&gMusicManager_02109bf4, (void*)entry->musicIndex_12_, &gMovieSequenceHandle_ov016_0219d0cc);
 					}
 #endif
 					UpdateSound_020bbd9c();
@@ -416,7 +416,7 @@ extern "C" ARM void PlayMovieFile_ov016_0218c04c(const char* moviePath, int subt
 			if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			} else {
-				StopSequence_0203ac10(&gMusicManager_02109bf4, &data_ov016_0219d0cc, 0);
+				StopSequence_0203ac10(&gMusicManager_02109bf4, &gMovieSequenceHandle_ov016_0219d0cc, 0);
 			}
 			UpdateSound_020bbd9c();
 		}

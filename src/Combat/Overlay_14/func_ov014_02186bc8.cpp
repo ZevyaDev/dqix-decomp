@@ -1,9 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov014_021896d4 data_ov014_0218a4e4
-#define data_ov014_0218981c data_ov014_0218a5fc
-#define data_ov015_02193d20 data_ov015_02194850
-#define data_ov015_02193fe0 data_ov015_02194b20
 #define func_ov008_0218aee4 func_ov008_0218bb50
 #else
 #define R(j,u) (u)
@@ -89,9 +85,9 @@ void UpdateMonsterPage_ov014_02184700(Struct_ov014_02186bc8* monsterPage);
 void LoadDefeatedMonsterListBG_ov014_021886f8(Struct_ov014_02186bc8* defeatedMonsterList);
 }
 
-extern unsigned int data_ov014_0218981c;
+extern unsigned int gIsDefeatedMonsterListStateMethodsInitialized_ov014_0218981c;
 extern Type_0207fc6c gNullMemberFunctionPointer_020e6d5c;
-extern Type_0207fc6c data_ov014_021896d4[7];
+extern Type_0207fc6c gDefeatedMonsterListStateMethods_ov014_021896d4[7];
 extern Type_0207fc6c data_ov014_021896d4_dup[7];
 
 // USA: UpdateDefeatedMonsterList_ov014_02186bc8
@@ -123,13 +119,13 @@ extern "C" ARM bool UpdateDefeatedMonsterList_ov014_02186bc8(Struct_ov014_02186b
     UpdateMonsterPage_ov014_02184700(defeatedMonsterList);
     LoadDefeatedMonsterListBG_ov014_021886f8(defeatedMonsterList);
 
-    if (!(data_ov014_0218981c & 1))
+    if (!(gIsDefeatedMonsterListStateMethodsInitialized_ov014_0218981c & 1))
     {
         data_ov014_021896d4_dup[6] = gNullMemberFunctionPointer_020e6d5c;
-        data_ov014_0218981c |= 1;
+        gIsDefeatedMonsterListStateMethodsInitialized_ov014_0218981c |= 1;
     }
-    if (data_ov014_021896d4[defeatedMonsterList->state_17a_] == NULL)
+    if (gDefeatedMonsterListStateMethods_ov014_021896d4[defeatedMonsterList->state_17a_] == NULL)
         return true;
-    (defeatedMonsterList->*data_ov014_021896d4[defeatedMonsterList->state_17a_])();
+    (defeatedMonsterList->*gDefeatedMonsterListStateMethods_ov014_021896d4[defeatedMonsterList->state_17a_])();
     return false;
 }

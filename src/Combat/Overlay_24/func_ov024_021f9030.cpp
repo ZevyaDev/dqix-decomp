@@ -117,7 +117,7 @@ extern "C" void EstimateActionDamage_ov024_021fa7ec(Struct_ov024_021f9030_2* tac
                                     GameObject* enemy, int enemyIndex);
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 
-extern Struct_ov024_021fefc2 data_ov024_021fefc2;
+extern Struct_ov024_021fefc2 gTacticAIActionIds_ov024_021fefc2;
 
 // USA: func_ov024_021f9030
 extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov024_021f9030_5* arg1, int arg2, unsigned short* arg3) {
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
     }
     arg0->tactic_6_ = var4;
     arg0->isPreTurnCheck_7_ = 1;
-    Struct_ov024_021fefc2 var5 = data_ov024_021fefc2;
+    Struct_ov024_021fefc2 var5 = gTacticAIActionIds_ov024_021fefc2;
     unsigned char var6[10];
     __clear(var6, sizeof(var6));
     short var7[10];

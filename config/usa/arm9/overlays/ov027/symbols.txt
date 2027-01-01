@@ -87,8 +87,8 @@ func_ov027_021dd7d8 kind:function(arm,size=0x8c) addr:0x021dd7d8
 HasAllMultibootFragments_ov027_021dd864 kind:function(arm,size=0x54) addr:0x021dd864
 gMultibootRomAreaTypes_ov027_021dd8b8 kind:data(any) addr:0x021dd8b8
 data_ov027_021dd8c4 kind:data(any) addr:0x021dd8c4
-data_ov027_021dd8e0 kind:data(any) addr:0x021dd8e0
-data_ov027_021dd8e4 kind:data(any) addr:0x021dd8e4
+gLastSentMultibootFileIndex_ov027_021dd8e0 kind:data(any) addr:0x021dd8e0
+gCopiedSecureAreaRanges_ov027_021dd8e4 kind:data(any) addr:0x021dd8e4
 gROMSignature_ov027_021dd8e8 kind:data(any) addr:0x021dd8e8
 data_ov027_021dd8ec kind:data(any) addr:0x021dd8ec
 data_ov027_021dd8ee kind:data(any) addr:0x021dd8ee

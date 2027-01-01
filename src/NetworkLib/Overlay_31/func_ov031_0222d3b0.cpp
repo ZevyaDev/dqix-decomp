@@ -8,7 +8,7 @@ struct Struct_ov031_0222d3b0 {
 };
 extern Struct_ov031_0222d3b0* gTextEntryPage_ov031_02290c94;
 extern unsigned char gTextEntryCursorRowYPositions_ov031_02248ecc[];
-extern unsigned char data_ov031_02248ed0[];
+extern unsigned char gTextEntryCharacterXPositions_ov031_02248ed0[];
 
 // USA: PlaceTextEntryCursor_ov031_0222d3b0
 extern "C" ARM void PlaceTextEntryCursor_ov031_0222d3b0(void) {
@@ -21,7 +21,7 @@ extern "C" ARM void PlaceTextEntryCursor_ov031_0222d3b0(void) {
 		column = 0xf;
 	}
 	unsigned char cursorY = gTextEntryCursorRowYPositions_ov031_02248ecc[row];
-	unsigned char cursorX = data_ov031_02248ed0[column];
+	unsigned char cursorX = gTextEntryCharacterXPositions_ov031_02248ed0[column];
 	unsigned int oldPositionWord = *(unsigned int*)cursorOAMEntry;
 	*(unsigned int*)cursorOAMEntry = (oldPositionWord & 0xfe00ff00u) | cursorY | (((unsigned int)cursorX << 23) >> 7);
 }

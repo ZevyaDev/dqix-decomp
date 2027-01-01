@@ -22,7 +22,7 @@ extern "C" void* FindBACTEntryById_ov000_02169a58(char* bactEntry, int entryId);
 struct Struct_02013fb4;
 extern "C" ARM void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013fb4* bactData, int bactSize, int* outFirstEntry);
 
-extern int data_ov025_021ef404;
+extern int gBattleActionPlaybackState_ov025_021ef404;
 extern char gActionBACTFileNameFormat_ov025_021ef454[];
 extern "C" char _ZZ21inline_ov025_021dcf14vE1s[];
 
@@ -40,13 +40,13 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
     void* action = GetCurrentBattleAction_ov000_02160f20(sceneBytes);
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 
-    if (backgroundLoader->GetTaskStatus(data_ov025_021ef404) == 0) {
+    if (backgroundLoader->GetTaskStatus(gBattleActionPlaybackState_ov025_021ef404) == 0) {
         return;
     }
 
     void* archiveFile = 0;
     unsigned int archiveSize = 0;
-    backgroundLoader->GetLoadedFileByID(data_ov025_021ef404, &archiveFile, &archiveSize);
+    backgroundLoader->GetLoadedFileByID(gBattleActionPlaybackState_ov025_021ef404, &archiveFile, &archiveSize);
 
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     struct Struct_ov025_021dc694* actionData = (struct Struct_ov025_021dc694*)FindActionData_02079e2c((char*)actionTables, *(short*)action);
@@ -92,6 +92,6 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
         }
     }
 
-    backgroundLoader->RemoveTask(data_ov025_021ef404);
-    data_ov025_021ef404 = -1;
+    backgroundLoader->RemoveTask(gBattleActionPlaybackState_ov025_021ef404);
+    gBattleActionPlaybackState_ov025_021ef404 = -1;
 }

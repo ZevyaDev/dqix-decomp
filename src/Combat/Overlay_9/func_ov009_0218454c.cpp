@@ -51,7 +51,7 @@ extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
 extern "C" void ResetCursorLayout_ov009_021847c4(Struct_ov009_021847c4* layout);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 
-extern char data_ov009_0218aca4[];
+extern char gNamePlaceholderCharacter_ov009_0218aca4[];
 
 struct Struct_ov009_021842a0_2 {
 #if defined(jpn)
@@ -241,7 +241,7 @@ extern "C" ARM void InitCompanionCreation_ov009_0218454c(Struct_ov009_021842a0_2
     menu->keyboardPage_d8d_ = 0;
 #else
     menu->unknown_db0_ = NULL;
-    menu->unknown_db4_ = FindFontGlyphIndex_020424e4((int)data_ov009_0218aca4, 0);
+    menu->unknown_db4_ = FindFontGlyphIndex_020424e4((int)gNamePlaceholderCharacter_ov009_0218aca4, 0);
 #endif
     menu->unknown_db6_ = 0;
 #if defined(jpn)

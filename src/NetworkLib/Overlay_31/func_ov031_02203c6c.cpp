@@ -44,10 +44,10 @@ struct Struct_ov031_02203c6c {
     unsigned int remoteIPAddress_1c_, configuredRemoteIPAddress_20_;
 };
 extern Struct_ov031_0224c980_12 gIPStack_ov031_0224c980;
-extern unsigned char data_ov031_0224ca60[0x64];
+extern unsigned char gIPStackMaintenanceConnection_ov031_0224ca60[0x64];
 extern unsigned char gDHCPSocketReceiveBuffer_ov031_0224d02c[], gDHCPSocketSendBuffer_ov031_0224ceac[];
-extern Struct_ov031_0224ca00_2 data_ov031_0224ca00[8];
-extern Struct_ov031_0224cca8_3 data_ov031_0224cca8[8];
+extern Struct_ov031_0224ca00_2 gMACAddressTable_ov031_0224ca00[8];
+extern Struct_ov031_0224cca8_3 gFragmentedPackets_ov031_0224cca8[8];
 extern "C" void SetContextConnection_ov031_02203164(int);
 extern "C" void ClearContextConnection_ov031_02203178();
 extern "C" int SetUpIPAddressWithoutDHCP_ov031_02203bcc();
@@ -67,12 +67,12 @@ extern "C" ARM void func_ov031_02203c6c() {
     int var4;
     int var5;
     gIPStack_ov031_0224c980.unknown_44_ = 0;
-    VectorizedMemset(data_ov031_0224ca60, 0, 0x64);
+    VectorizedMemset(gIPStackMaintenanceConnection_ov031_0224ca60, 0, 0x64);
     gIPStack_ov031_0224c980.dhcpReceiveBufferSize_11c_ = 0x180;
     gIPStack_ov031_0224c980.pDHCPReceiveBuffer_120_ = gDHCPSocketReceiveBuffer_ov031_0224d02c;
     gIPStack_ov031_0224c980.dhcpSendBufferSize_128_ = 0x180;
     gIPStack_ov031_0224c980.pDHCPSendBuffer_12c_ = gDHCPSocketSendBuffer_ov031_0224ceac;
-    SetContextConnection_ov031_02203164((int)data_ov031_0224ca60);
+    SetContextConnection_ov031_02203164((int)gIPStackMaintenanceConnection_ov031_0224ca60);
     var4 = 1;
     var5 = 1;
     unsigned int var6 = 1;
@@ -126,7 +126,7 @@ extern "C" ARM void func_ov031_02203c6c() {
             var6 = 1;
             var1 = 0;
         }
-        var3 = data_ov031_0224ca00;
+        var3 = gMACAddressTable_ov031_0224ca00;
         var0 = 0;
         do {
             if (var3->ipAddress_0_ && (short)(var2 - var3->lastUsedTime_a_) > 957) var3->ipAddress_0_ = 0;
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov031_02203c6c() {
             }
             var7 = var7->pNext;
         } while (var7);
-        Struct_ov031_0224cca8_3* var10 = data_ov031_0224cca8;
+        Struct_ov031_0224cca8_3* var10 = gFragmentedPackets_ov031_0224cca8;
         int var11 = 0;
         do {
             if (var10->unknown_4_ && var2 - var10->startTimestamp_2c_ > 239) {

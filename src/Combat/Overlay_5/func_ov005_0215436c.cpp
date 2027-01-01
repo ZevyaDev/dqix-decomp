@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define REGION_LAYOUT(j,u) j
-#define data_ov005_0215cd68 data_ov005_0215e148
 #else
 #define REGION_LAYOUT(j,u) u
 #endif
@@ -57,7 +56,7 @@ extern "C" void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void* panel, void* a
 
 extern char gEquipMenuStringPath_ov005_0215cdb4[];
 extern char gEquipMenuStringFileName_ov005_0215cdcd[];
-extern unsigned int data_ov005_0215cd68[3];
+extern unsigned int gEquipMenuTextWindowScreenDataSizes_ov005_0215cd68[3];
 extern char gItemSortListPath_ov005_0215cddd[];
 extern char gItemSortListFileName_ov005_0215cdf3[];
 #if defined(jpn)
@@ -266,7 +265,7 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
             char* window;
             for (int i = 0; i < 3; i++) {
                 window = equipMenuUI->textWindows_fa0_[i];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &equipMenuUI->bgAllocator_0_, (int)equipMenuUI->pCharacterData_1240_, data_ov005_0215cd68[i]);
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &equipMenuUI->bgAllocator_0_, (int)equipMenuUI->pCharacterData_1240_, gEquipMenuTextWindowScreenDataSizes_ov005_0215cd68[i]);
                 *(Struct_ov005_0215436c**)(window + 4) = &equipMenuUI->bgLayers_e84_[2];
             }
             equipMenuUI->pBGLayers_f7c_ = &equipMenuUI->bgLayers_e84_[2];

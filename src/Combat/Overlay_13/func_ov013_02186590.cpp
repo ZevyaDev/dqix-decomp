@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov005_0215cd48 data_ov005_0215e128
 #else
 #define R(j,u) (u)
 #endif

@@ -12,15 +12,15 @@ struct Struct_ov031_022394b4 {
     void* unknown_13c0_;
 };
 struct Struct_ov031_02290d18_8 { void* unknown_0_; Struct_ov031_022394b4* pWirelessSession_4_; };
-extern struct Struct_ov031_02290d18_8 data_ov031_02290d18;
+extern struct Struct_ov031_02290d18_8 gWirelessSessionContext_ov031_02290d18;
 
 // USA: SendPreHostingCallbackResult_ov031_022394b4
 extern "C" ARM int SendPreHostingCallbackResult_ov031_022394b4(void) {
     SetWirelessState_ov031_02239368(3);
-    Struct_ov031_022394b4* wirelessSession = data_ov031_02290d18.pWirelessSession_4_;
+    Struct_ov031_022394b4* wirelessSession = gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_;
     unsigned int callbackResult = wirelessSession->pPreHostingCallback_13ac_((void*)((char*)wirelessSession + 0x13c0), wirelessSession);
     int requestResult = func_020d68dc((int)func_ov031_02239518, callbackResult,
-                                          (void*)((char*)data_ov031_02290d18.pWirelessSession_4_ + 0x13c0));
+                                          (void*)((char*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_ + 0x13c0));
     if (requestResult == 2) {
         return 1;
     }

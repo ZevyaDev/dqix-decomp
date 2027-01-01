@@ -80,7 +80,7 @@ extern "C" void ShowAdventureLog_ov004_0216ba70(void* menu);
 
 extern char gMusicManager_02109bf4[];
 extern struct SoundEffectManager_02108760_2 gSoundEffectManager_02108760;
-extern Struct_ov004_02171034_2 data_ov004_02171034;
+extern Struct_ov004_02171034_2 gTitleMenuContext_ov004_02171034;
 extern Struct_ov004_02170174 gTitleMenuWindowWidths_ov004_02170174;
 
 // USA: OpenTitleMenu_ov004_0216c810
@@ -94,31 +94,31 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
 
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, 3);
     SetSoundEffectVolumeLevel_0205e9f4(&gSoundEffectManager_02108760, 3);
-    data_ov004_02171034.musicVolumeLevel_4_ = 3;
-    data_ov004_02171034.soundEffectVolumeLevel_1_ = 3;
-    data_ov004_02171034.activeGridId_a_ = 0;
-    if (data_ov004_02171034.titleState_3_ != 4) {
+    gTitleMenuContext_ov004_02171034.musicVolumeLevel_4_ = 3;
+    gTitleMenuContext_ov004_02171034.soundEffectVolumeLevel_1_ = 3;
+    gTitleMenuContext_ov004_02171034.activeGridId_a_ = 0;
+    if (gTitleMenuContext_ov004_02171034.titleState_3_ != 4) {
         PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, 2);
     }
     gameState = GameState::GetInstance();
     GetParty_02010828(gameState);
     layout = 0;
     iconYIndex = 0;
-    data_ov004_02171034.isReturningToTitle_2_ = 0;
+    gTitleMenuContext_ov004_02171034.isReturningToTitle_2_ = 0;
     FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xb)->flags_c_ |= 8;
 
-    if (data_ov004_02171034.titleState_3_ == 0) {
+    if (gTitleMenuContext_ov004_02171034.titleState_3_ == 0) {
         FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 1)->flags_c_ |= 8;
         QueueMenuScriptEntry_ov011_021848a0(menu, 0xc9);
         return 0;
-    } else if (data_ov004_02171034.titleState_3_ == 1) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 1) {
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
         if (object) object->flags_c_ &= ~8;
         layout = 1;
         iconYIndex = 0;
         gridId = 0x12e;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
-        data_ov004_02171034.activeGridId_a_ = gridId;
+        gTitleMenuContext_ov004_02171034.activeGridId_a_ = gridId;
         AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
         for (int i = 0; i < 3; i++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
@@ -151,14 +151,14 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             }
             titleGameState->titleCursorRow_7f73_ = 0;
         }
-    } else if (data_ov004_02171034.titleState_3_ == 2) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 2) {
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
         if (object) object->flags_c_ &= ~8;
         layout = 2;
         iconYIndex = 0;
         gridId = 0x12d;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
-        data_ov004_02171034.activeGridId_a_ = gridId;
+        gTitleMenuContext_ov004_02171034.activeGridId_a_ = gridId;
         AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
         for (int i = 0; i < 2; i++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
@@ -173,11 +173,11 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             object->inline_ov004_0216c810_7(0xa);
             object->inline_ov004_0216c810_21(0xa);
         }
-    } else if (data_ov004_02171034.titleState_3_ == 3) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 3) {
         layout = 3;
         gridId = 0x12c;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
-        data_ov004_02171034.activeGridId_a_ = gridId;
+        gTitleMenuContext_ov004_02171034.activeGridId_a_ = gridId;
         AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
         SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, 0x32, iconYIndex);
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
@@ -185,18 +185,18 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             object->inline_ov004_0216c810_7(8);
             object->inline_ov004_0216c810_21(8);
         }
-    } else if (data_ov004_02171034.titleState_3_ == 4) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 4) {
         SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x190);
         return 0;
-    } else if (data_ov004_02171034.titleState_3_ == 5) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 5) {
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
         if (object) object->flags_c_ &= ~8;
         layout = 1;
         iconYIndex = 0;
         gridId = 0x12e;
         SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
-        data_ov004_02171034.activeGridId_a_ = gridId;
+        gTitleMenuContext_ov004_02171034.activeGridId_a_ = gridId;
         AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
         for (int i = 0; i < 3; i++) {
             SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
@@ -212,7 +212,7 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             object->inline_ov004_0216c810_7(0xa);
             object->inline_ov004_0216c810_21(0xa);
         }
-    } else if (data_ov004_02171034.titleState_3_ == 6) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 6) {
         SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         void* objectList = GetMenuObjectList_ov011_021849c8(menu);
         Struct_ov004_0216c810_3* hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, 1);
@@ -230,7 +230,7 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
         messageWindow->isNextPageMarkerVisible_19af_ = 0;
         SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         return 0;
-    } else if (data_ov004_02171034.titleState_3_ == 7) {
+    } else if (gTitleMenuContext_ov004_02171034.titleState_3_ == 7) {
         SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x258);
         return 0;
@@ -273,9 +273,9 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
         characterDataOffset += 0xb40;
         break;
     }
-    data_ov004_02171034.characterDataOffset_c_ = characterDataOffset;
+    gTitleMenuContext_ov004_02171034.characterDataOffset_c_ = characterDataOffset;
     RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)menu);
-    if (layout == 1 && data_ov004_02171034.titleState_3_ != 5) {
+    if (layout == 1 && gTitleMenuContext_ov004_02171034.titleState_3_ != 5) {
         ShowAdventureLog_ov004_0216ba70(menu);
     }
     return 0;

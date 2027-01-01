@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov006_02160010 data_ov006_02161364
 #else
 #define R(j,u) (u)
 #endif
@@ -48,7 +47,7 @@ extern "C" void SetKrakPotRecipeList_ov006_0215373c(void* recipeBook, void* reci
 extern "C" void SetKrakPotRecipeBookItemLists_ov006_021537c8(void* recipeBook, short** itemIds, unsigned char** itemCounts, unsigned short* entryCounts);
 
 extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];
-extern "C" const int data_ov006_02160010[8];
+extern "C" const int gKrakPotItemCategories_ov006_02160010[8];
 
 // USA: BuildKrakPotItemLists_ov006_02158de0
 extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157a60* menu) {
@@ -74,7 +73,7 @@ extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157
         }
     }
     for (unsigned char i = 0; i < 8; i++) {
-        int category = data_ov006_02160010[i];
+        int category = gKrakPotItemCategories_ov006_02160010[i];
         short bagCapacity = GetEquipmentBagCapacity_0207c620((unsigned char*)party + 0x1d4, category);
         short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, category);
         unsigned char* bagItemCounts = GetEquipmentBagCounts_0207c60c((char*)party + 0x1d4, category);

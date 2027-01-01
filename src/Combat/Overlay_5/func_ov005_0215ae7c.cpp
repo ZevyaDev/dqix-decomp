@@ -53,8 +53,8 @@ extern "C" void func_020471d0(MessageWindow_02021b84* arg0, int, unsigned short*
 extern "C" void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* arg0, const char* arg1, unsigned short* arg2, int);
 #endif
 
-extern "C" const unsigned char data_ov005_0215cc04[8];
-extern "C" char data_ov005_0215ce08[];
+extern "C" const unsigned char gEquipMenuSlots_ov005_0215cc04[8];
+extern "C" char gNewlineText_ov005_0215ce08[];
 
 // USA: ConvertEquipMenuEquippedItemNames_ov005_0215ae7c
 extern "C" ARM void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(Struct_ov005_02153954* equipMenuUI)
@@ -81,7 +81,7 @@ extern "C" ARM void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(Struct_ov00
     }
     for (int i = 0; i < 8; i++)
     {
-        short itemId = equippedItems[data_ov005_0215cc04[i]];
+        short itemId = equippedItems[gEquipMenuSlots_ov005_0215cc04[i]];
         ItemData_0201099c_9* itemData = FindItemData_020dedd0(equipMenuUI->unknown_df4_, itemId);
 #if defined(jpn)
         if (itemData != NULL)
@@ -114,7 +114,7 @@ extern "C" ARM void ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(Struct_ov00
         {
             func_02046608(messageWindow, 0, ((StringList*)((Struct_0201099c_3*)equipMenuUI->unknown_df8_))->GetString(0x32c7), wrappedName, 0x58, 0, 0);
         }
-        if (func_020d2f88(wrappedName, data_ov005_0215ce08))
+        if (func_020d2f88(wrappedName, gNewlineText_ov005_0215ce08))
             equipMenuUI->hasLineBreak_4284_[i] = 1;
         ConvertTextToMessageGlyphs_02045d14(messageWindow, wrappedName, equipMenuUI->equippedNameGlyphCodes_3e84_[i], 0);
 #endif

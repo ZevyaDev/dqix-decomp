@@ -2,11 +2,11 @@
 
 	.global DecodeMovieBuiltInTableAudioBlock_ov016_021909cc
 	.global data_ov016_02191d78
-	.global data_ov016_02193e78
+	.global gMovieDecoderCodeTable_ov016_02193e78
 	.global gMovieFrameDecodeCode_ov016_02195f78
 	.global SmoothMovieFrameBlockEdges_ov016_0219c514
-	.global data_ov016_0219ca60
-	.global data_ov016_0219cbe0
+	.global gMovieByteClampTable_ov016_0219ca60
+	.global gMovieColorClampTable_ov016_0219cbe0
 
 DecodeMovieBuiltInTableAudioBlock_ov016_021909cc:
 	.word 0xea000281, 0xffff8067, 0xffff8134, 0xffff8200
@@ -855,7 +855,7 @@ data_ov016_02191d78:
 	.word 0x01010101, 0x01010101, 0x01010101, 0x01010101
 	.word 0x01010101, 0x01010101, 0x01010101, 0x01010101
 
-data_ov016_02193e78:
+gMovieDecoderCodeTable_ov016_02193e78:
 	.word 0x00010001, 0x00010001, 0x00010001, 0x00010001
 	.word 0x822c822c, 0x803c803c, 0x00bc00bc, 0x00ac00ac
 	.word 0xb81bb81b, 0xb81bb81b, 0xb61bb61b, 0xb61bb61b
@@ -3100,7 +3100,7 @@ SmoothMovieFrameBlockEdges_ov016_0219c514:
 	.word 0xe2522008, 0x1affffd3, 0xe8bd9ff0, 0x00000014
 	.word 0x0000000e, 0x0000000c, 0x0000000a
 
-data_ov016_0219ca60:
+gMovieByteClampTable_ov016_0219ca60:
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -3126,7 +3126,7 @@ data_ov016_0219ca60:
 	.word 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff
 	.word 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff
 
-data_ov016_0219cbe0:
+gMovieColorClampTable_ov016_0219cbe0:
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000

@@ -62,15 +62,15 @@ OpenBattleRecordsDialogView_ov008_0218af80 kind:function(arm,size=0x100) addr:0x
 CloseBattleRecordsDialogView_ov008_0218b084 kind:function(arm,size=0x140) addr:0x0218bce0
 AddPalToPalsList_ov008_0218b1e0 kind:function(arm,size=0x64) addr:0x0218be20
 ForceCloseBattleRecordsDialog_ov008_0218b240 kind:function(arm,size=0xc0) addr:0x0218be84
-data_ov008_0218b300 kind:data(any) addr:0x0218bf44
-data_ov008_0218b30c kind:data(any) addr:0x0218bf50
-data_ov008_0218b314 kind:data(any) addr:0x0218bf58
+gBattleRecordsScrollMarkerMetatileIndices_ov008_0218b300 kind:data(any) addr:0x0218bf44
+gBattleRecordsScrollMarkerVisibility_ov008_0218b30c kind:data(any) addr:0x0218bf50
+gBattleRecordsScrollMarkerYPositions_ov008_0218b314 kind:data(any) addr:0x0218bf58
 gBattleRecordsModelScale_ov008_0218b328 kind:data(any) addr:0x0218bf60
 gBattleRecordsModelPosition_ov008_0218b334 kind:data(any) addr:0x0218bf6c
 gBattleRecordsModelRotation_ov008_0218b31c kind:data(any) addr:0x0218bf78
 @996 kind:data(any) addr:0x0218bf84 local
-data_ov008_0218b340 kind:data(any) addr:0x0218bfc4
-data_ov008_0218b3b8 kind:data(any) addr:0x0218c03c
+gBattleRecordsStateMethods_ov008_0218b340 kind:data(any) addr:0x0218bfc4
+gBattleRecordsDialogBGLayerSettings_ov008_0218b3b8 kind:data(any) addr:0x0218c03c
 gStringFormat_ov008_0218b3e0 kind:data(any) addr:0x0218c060
 gClearAccoladeScriptPath_ov008_0218b3e4 kind:data(any) addr:0x0218c064
 gCommentFileTablePath_ov008_0218b400 kind:data(any) addr:0x0218c080

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 typedef void* (*Type_ov031_02240104)(int size, int align);
-extern Type_ov031_02240104 data_ov031_02290fc4;
+extern Type_ov031_02240104 gHTTPAllocateFunction_ov031_02290fc4;
 
 struct Struct_ov031_02240104 {
 	struct Struct_ov031_02240104* pPrevious_0_;
@@ -16,7 +16,7 @@ extern int gNextHTTPRequestId_ov031_02290fd8;
 // USA: func_ov031_02240104
 extern "C" ARM int func_ov031_02240104(int arg0) {
 	int var0 = -1;
-	struct Struct_ov031_02240104* var1 = (struct Struct_ov031_02240104*)data_ov031_02290fc4(0x14, 4);
+	struct Struct_ov031_02240104* var1 = (struct Struct_ov031_02240104*)gHTTPAllocateFunction_ov031_02290fc4(0x14, 4);
 
 	if (var1 != NULL) {
 		if (data_ov031_02290fdc == NULL) {

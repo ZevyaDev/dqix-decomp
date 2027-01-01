@@ -35,7 +35,7 @@ struct Struct_ov012_0218b108
     Type_ov012_02185cf8 textBuilders_0_[16];
 };
 
-extern "C" const Struct_ov012_0218b108 data_ov012_0218b108;
+extern "C" const Struct_ov012_0218b108 gProfileWindowTextMethods_ov012_0218b108;
 extern "C" Type_ov012_02185cf8 gNullMemberFunctionPointer_020e6d5c;
 
 static inline Struct_ov012_02185cf8_2* inline_ov012_02185cf8(char* arg0)
@@ -63,7 +63,7 @@ extern "C" ARM void RefreshProfileWindowText_ov012_02185cf8(Struct_ov012_02185cf
         hasFrame = 1;
     }
     memset(profileMenu->pTextBuffer_1374_, 0, LOW_REGION(0x800, 0x960));
-    Struct_ov012_0218b108 builderTable = data_ov012_0218b108;
+    Struct_ov012_0218b108 builderTable = gProfileWindowTextMethods_ov012_0218b108;
     Type_ov012_02185cf8 nullBuilder = gNullMemberFunctionPointer_020e6d5c;
     builderTable.textBuilders_0_[0] = nullBuilder;
     builderTable.textBuilders_0_[15] = nullBuilder;

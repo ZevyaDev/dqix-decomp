@@ -28,14 +28,14 @@ extern "C" Struct_ov004_0216d358* FindMenuObjectById_ov023_021f6880(void*, int);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern unsigned char data_ov004_02171034[];
+extern unsigned char gTitleMenuContext_ov004_02171034[];
 
 // USA: func_ov004_0216d358
 extern "C" ARM int func_ov004_0216d358(void* arg0) {
 #if defined(jpn)
-    int var0 = *(int*)&data_ov004_02171034[0x10];
+    int var0 = *(int*)&gTitleMenuContext_ov004_02171034[0x10];
 #else
-    int var0 = *(int*)&data_ov004_02171034[0xc];
+    int var0 = *(int*)&gTitleMenuContext_ov004_02171034[0xc];
 #endif
 
     AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3a, 0xa, 0xa, 0xc, 1);

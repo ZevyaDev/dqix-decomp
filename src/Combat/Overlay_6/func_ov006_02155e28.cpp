@@ -1,7 +1,6 @@
 #include "Combat/MenuNodeChain.h"
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov006_0215ff54 data_ov006_021612b8
 #else
 #define R(j,u) (u)
 #endif
@@ -98,7 +97,7 @@ struct Struct_ov006_0215ff54 { unsigned char priorities_0_[3]; };
 struct Struct_ov006_0215ff64 { signed char letters_0_[8]; };
 
 extern const char gKrakPotMainScreenSpritePath_ov006_021600af[];
-extern struct Struct_ov006_0215ff54 data_ov006_0215ff54;
+extern struct Struct_ov006_0215ff54 gKrakPotMainScreenBGPriorities_ov006_0215ff54;
 extern const char gTopMenuBGPath_ov006_021600c4[];
 extern const char gKrakPotMainScreenMenuLayoutPath_ov006_021600d7[];
 extern const char gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0[];
@@ -199,7 +198,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         bgControl[2] = (bgControl[2] & 0x43) | 0x1f08;
         SafeAllocator* alloc = &krakPotMainScreen->pAllocators_180_[2];
         alloc->Reset();
-        struct Struct_ov006_0215ff54 layerPriorities = data_ov006_0215ff54;
+        struct Struct_ov006_0215ff54 layerPriorities = gKrakPotMainScreenBGPriorities_ov006_0215ff54;
         for (unsigned char i = 0; i < 2; i++) {
             struct BGLayer_02020cb8* layer = &krakPotMainScreen->pBGLayers_1cc_[i];
             ((BGLayer*)(layer))->Reset();

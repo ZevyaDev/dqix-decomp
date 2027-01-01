@@ -51,16 +51,16 @@ struct Struct_ov023_021ff9e0_11 {
 };
 #endif
 
-extern struct Struct_ov023_021ff9e0_11 data_ov023_021ff9e0;
+extern struct Struct_ov023_021ff9e0_11 gItemInfoPanelContext_ov023_021ff9e0;
 
 extern const short gItemStatRowElementIds_ov023_021fd5be[];
 extern const short gItemStatNameElementIds_ov023_021fd5c6[];
 extern const short gItemStatMinusSignElementIds_ov023_021fd5ce[];
-extern const short data_ov023_021fd5d6[];
-extern const short data_ov023_021fd5de[];
+extern const short gItemStatValueElementIds_ov023_021fd5d6[];
+extern const short gEquippedItemStatRowElementIds_ov023_021fd5de[];
 extern const short gEquippedItemStatNameElementIds_ov023_021fd5e6[];
 extern const short gEquippedItemStatMarkElementIds_ov023_021fd5ee[];
-extern const short data_ov023_021fd5f6[];
+extern const short gEquippedItemStatValueElementIds_ov023_021fd5f6[];
 extern const short gCompareStatRowElementIds_ov023_021fd5fe[];
 extern const short gCompareStatNameElementIds_ov023_021fd606[];
 extern const short gCompareCurrentStatElementIds_ov023_021fd60e[];
@@ -123,7 +123,7 @@ struct Struct_ov023_021ddf5c_4 {
 
 #define SetEntryOff(obj, key) do {     struct Struct_ov023_021ddf5c_3* e_ = (struct Struct_ov023_021ddf5c_3*)FindLayoutGroup_ov023_021db4e4((obj)->layout_cc_, (key));     if (e_) e_->flags_16_ &= ~1; } while (0)
 
-#define FlushList(obj, buf) do {     if (data_ov023_021ff9e0.characterDataBuffer_4_) {         (obj)->pTextWindow_d0_ = (buf);         (obj)->unknown_de_ = 1;         DrawLayoutElements_ov023_021e257c((obj)->layout_cc_);     } } while (0)
+#define FlushList(obj, buf) do {     if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {         (obj)->pTextWindow_d0_ = (buf);         (obj)->unknown_de_ = 1;         DrawLayoutElements_ov023_021e257c((obj)->layout_cc_);     } } while (0)
 
 // USA: DrawItemInfoPanelStats_ov023_021ddf5c
 extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* panel) {
@@ -180,25 +180,25 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         for (i = 0; i < statCount; i++) {
             statValue = shownValues[i];
             statStringId = (short)(shownStatIndices[i] + 12);
-            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gItemStatNameElementIds_ov023_021fd5c6[i], ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
-            valueGroupId = data_ov023_021fd5d6[i];
+            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gItemStatNameElementIds_ov023_021fd5c6[i], ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
+            valueGroupId = gItemStatValueElementIds_ov023_021fd5d6[i];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(panel->layout_cc_, valueGroupId, &valueX, &valueY);
             switch (statStringId) {
             case 14:
             case 15:
             case 16:
             case 17:
-                if (data_ov023_021ff9e0.characterDataBuffer_4_) {
+                if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -228,11 +228,11 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
                 if (statValue < 0.0f) {
                     minusSignGroupId = gItemStatMinusSignElementIds_ov023_021fd5ce[i];
                     SetEntryOn(panel, minusSignGroupId);
-                    SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, minusSignGroupId, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x19)), 8, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, minusSignGroupId, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x19)), 8, 0xf);
                 }
                 absoluteValue = labs((int)statValue);
-                SetLayoutGroupNumber_ov023_021e24b0(panel->layout_cc_, data_ov023_021fd5d6[i], absoluteValue, 8, 0xf, 1, 3, 0, 0);
-                SetEntryOn(panel, data_ov023_021fd5d6[i]);
+                SetLayoutGroupNumber_ov023_021e24b0(panel->layout_cc_, gItemStatValueElementIds_ov023_021fd5d6[i], absoluteValue, 8, 0xf, 1, 3, 0, 0);
+                SetEntryOn(panel, gItemStatValueElementIds_ov023_021fd5d6[i]);
                 break;
             }
         }
@@ -281,7 +281,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             }
         }
         for (i = 0; i < 4; i++) {
-            rowGroupId = data_ov023_021fd5de[i];
+            rowGroupId = gEquippedItemStatRowElementIds_ov023_021fd5de[i];
             if (i < statCount) {
                 SetEntryOn(panel, rowGroupId);
                 SetEntryOn(panel, gEquippedItemStatNameElementIds_ov023_021fd5e6[i]);
@@ -295,25 +295,25 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         for (i = 0; i < statCount; i++) {
             statValue = shownValues[i];
             statStringId = (short)(shownStatIndices[i] + 12);
-            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gEquippedItemStatNameElementIds_ov023_021fd5e6[i], ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
-            valueGroupId = data_ov023_021fd5f6[i];
+            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gEquippedItemStatNameElementIds_ov023_021fd5e6[i], ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
+            valueGroupId = gEquippedItemStatValueElementIds_ov023_021fd5f6[i];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(panel->layout_cc_, valueGroupId, &valueX, &valueY);
             switch (statStringId) {
             case 14:
             case 15:
             case 16:
             case 17:
-                if (data_ov023_021ff9e0.characterDataBuffer_4_) {
+                if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -341,13 +341,13 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
                 break;
             default:
                 absoluteValue = labs((int)statValue);
-                SetLayoutGroupNumber_ov023_021e24b0(panel->layout_cc_, data_ov023_021fd5f6[i], absoluteValue, 8, 0xf, 1, 3, 0, 0);
-                SetEntryOn(panel, data_ov023_021fd5f6[i]);
+                SetLayoutGroupNumber_ov023_021e24b0(panel->layout_cc_, gEquippedItemStatValueElementIds_ov023_021fd5f6[i], absoluteValue, 8, 0xf, 1, 3, 0, 0);
+                SetEntryOn(panel, gEquippedItemStatValueElementIds_ov023_021fd5f6[i]);
                 break;
             }
             equippedMarkGroupId = gEquippedItemStatMarkElementIds_ov023_021fd5ee[i];
             SetEntryOn(panel, equippedMarkGroupId);
-            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, equippedMarkGroupId, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x22)), 8, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, equippedMarkGroupId, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x22)), 8, 0xf);
         }
         FlushList(panel, textWindow);
         SetLayoutGroupPosition_ov023_021db544(panel->layout_cc_, (void*)0xb, groupX, groupY);
@@ -422,7 +422,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         for (i = 0; i < statCount; i++) {
             statIndex = shownStatIndices[i];
             statStringId = statIndex + 12;
-            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gCompareStatNameElementIds_ov023_021fd606[i], ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gCompareStatNameElementIds_ov023_021fd606[i], ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(statStringId)), 10, 0xf);
             currentValueGroupId = gCompareCurrentStatElementIds_ov023_021fd60e[i];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(panel->layout_cc_, currentValueGroupId, &valueX, &valueY);
             currentValue = currentStats[statIndex];
@@ -431,17 +431,17 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 15:
             case 16:
             case 17:
-                if (data_ov023_021ff9e0.characterDataBuffer_4_) {
+                if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(data_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -473,7 +473,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
                 SetEntryOn(panel, gCompareCurrentStatElementIds_ov023_021fd60e[i]);
                 break;
             }
-            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gCompareArrowElementIds_ov023_021fd616[i], ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x20)), 8, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, gCompareArrowElementIds_ov023_021fd616[i], ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x20)), 8, 0xf);
             candidateValue = candidateStats[statIndex];
             colorIndex = 9;
             if (currentValue == candidateValue) colorIndex = 0xf;
@@ -485,11 +485,11 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 15:
             case 16:
             case 17:
-                if (data_ov023_021ff9e0.characterDataBuffer_4_) {
+                if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight);
+                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight, 0);
+                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight, 0);
 #endif
 
 #if defined(jpn)
@@ -525,7 +525,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         }
 
 #endif
-        SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, 0x2c, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x21)), 10, 0xf);
+        SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, 0x2c, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x21)), 10, 0xf);
         SetEntryOff(panel, 0xa);
         SetEntryOff(panel, 0xc);
         SetEntryOff(panel, 0xd);
@@ -538,9 +538,9 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
     }
 
     if (panel->statsCharacterDataOffset_768_) {
-        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->statsCharacterDataOffset_768_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
+        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->statsCharacterDataOffset_768_, (unsigned short)gItemInfoPanelContext_ov023_021ff9e0.paletteIndex_c_, 0);
     } else {
-        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)gItemInfoPanelContext_ov023_021ff9e0.paletteIndex_c_, 0);
         panel->statsCharacterDataOffset_768_ = panel->characterDataOffset_75c_;
         panel->statsCharacterDataSize_76c_ = characterDataSize;
         panel->characterDataOffset_75c_ = panel->characterDataOffset_75c_ + characterDataSize;

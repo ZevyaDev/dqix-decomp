@@ -3,7 +3,6 @@
 #if defined(jpn)
 extern char data_ov013_02188de0[];
 extern char data_ov013_02188dfa[];
-#define data_ov013_02187db8 data_ov013_02188ce0
 #endif
 #include "Filesystem/BackgroundLoader.h"
 #include "Memory/SafeAllocator.h"
@@ -45,7 +44,7 @@ extern char gSkillCaptionFileName_ov013_02187e77[];
 extern char gSkillNamePath_ov013_02187e89[];
 extern char gSkillNameFileName_ov013_02187e9e[];
 extern char gSkillEntriesPanelBGPath_ov013_02187eaf[];
-extern const unsigned char data_ov013_02187db8[2];
+extern const unsigned char gSkillEntriesPanelBGIndices_ov013_02187db8[2];
 
 #define BLDCNT (*(volatile unsigned short*)0x04000050)
 #define BLDCNTSUB (*(volatile unsigned short*)0x04001050)
@@ -263,8 +262,8 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
         SafeAllocator* panelAllocators = panel->pAllocators_0_;
         panelAllocators->Reset();
         unsigned char bgIndices[2];
-        bgIndices[0] = data_ov013_02187db8[0];
-        bgIndices[1] = data_ov013_02187db8[1];
+        bgIndices[0] = gSkillEntriesPanelBGIndices_ov013_02187db8[0];
+        bgIndices[1] = gSkillEntriesPanelBGIndices_ov013_02187db8[1];
         ((BGLayer*)((BGLayer_02020cb8*)&panel->bgLayer_28_))->Reset();
         panel->bgLayer_28_.isSubScreen_1c_0_ = panel->isSubScreen_64_;
         panel->bgLayer_28_.bgIndex_1c_4_ = bgIndices[panel->isSubScreen_64_];

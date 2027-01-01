@@ -92,7 +92,7 @@ void SetMenuLayoutTextX_020806d8(Struct_ov000_0217ab8c* menuLayout, int, int, in
 void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short windowId);
 }
 
-extern const short data_ov014_021894cc[3][11];
+extern const short gDefeatedMonsterListHiddenTextIds_ov014_021894cc[3][11];
 
 // USA: OpenDefeatedMonsterListHeaderWindow_ov014_02188330
 extern "C" ARM void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList)
@@ -134,7 +134,7 @@ extern "C" ARM void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov
     SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)defeatedMonsterList->pMenuLayout_c0_, 5, defeatedCount);
     for (unsigned char i = 0;; i++)
     {
-        short hiddenTextId = data_ov014_021894cc[hiddenTextRow][i];
+        short hiddenTextId = gDefeatedMonsterListHiddenTextIds_ov014_021894cc[hiddenTextRow][i];
         if (hiddenTextId < 0)
             break;
         HideMenuLayoutText_02080b2c(defeatedMonsterList->pMenuLayout_c0_, hiddenTextId);

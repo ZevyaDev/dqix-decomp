@@ -27,25 +27,25 @@ struct Struct_ov017_021d83b0 {
     int exitPositionZ_14_;
     short exitRotationY_18_;
 };
-extern Struct_ov017_021d83b0 data_ov017_021d83b0;
+extern Struct_ov017_021d83b0 gExitDestination_ov017_021d83b0;
 
 // USA: func_ov017_021ab6b0
 extern "C" ARM int func_ov017_021ab6b0(Script::Parameter* arg0, int arg1) {
     unsigned short var0 = (arg0++)->ToInt();
-    if (data_ov017_021d83b0.pMapListEntry_0_->zoneGroupId_2_0_ != var0) {
+    if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneGroupId_2_0_ != var0) {
         return 0;
     }
-    if (var0 == data_ov017_021d83b0.zoneGroupId_4_ && data_ov017_021d83b0.zoneId_6_ != 0) {
+    if (var0 == gExitDestination_ov017_021d83b0.zoneGroupId_4_ && gExitDestination_ov017_021d83b0.zoneId_6_ != 0) {
         return 0;
     }
     unsigned short var1 = (arg0++)->ToInt();
-    if (var1 != 0 && var1 != data_ov017_021d83b0.pMapListEntry_0_->zoneId_0_) {
+    if (var1 != 0 && var1 != gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_) {
         return 0;
     }
     int var2 = (arg1 - 2) / 5;
     if (var2 == 0) {
-        if (data_ov017_021d83b0.pMapListEntry_0_->zoneId_0_ == var1) {
-            data_ov017_021d83b0.exitZoneId_8_ = 0;
+        if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_ == var1) {
+            gExitDestination_ov017_021d83b0.exitZoneId_8_ = 0;
         }
         return 0;
     }
@@ -62,12 +62,12 @@ extern "C" ARM int func_ov017_021ab6b0(Script::Parameter* arg0, int arg1) {
             break;
         }
     }
-    data_ov017_021d83b0.zoneGroupId_4_ = var0;
-    data_ov017_021d83b0.zoneId_6_ = var1;
-    data_ov017_021d83b0.exitZoneId_8_ = var4;
-    data_ov017_021d83b0.exitRotationY_18_ = 4096.0f * var5;
-    data_ov017_021d83b0.exitPositionX_c_ = 4096.0f * var6;
-    data_ov017_021d83b0.exitPositionY_10_ = 4096.0f * var7;
-    data_ov017_021d83b0.exitPositionZ_14_ = 4096.0f * var8;
+    gExitDestination_ov017_021d83b0.zoneGroupId_4_ = var0;
+    gExitDestination_ov017_021d83b0.zoneId_6_ = var1;
+    gExitDestination_ov017_021d83b0.exitZoneId_8_ = var4;
+    gExitDestination_ov017_021d83b0.exitRotationY_18_ = 4096.0f * var5;
+    gExitDestination_ov017_021d83b0.exitPositionX_c_ = 4096.0f * var6;
+    gExitDestination_ov017_021d83b0.exitPositionY_10_ = 4096.0f * var7;
+    gExitDestination_ov017_021d83b0.exitPositionZ_14_ = 4096.0f * var8;
     return 1;
 }

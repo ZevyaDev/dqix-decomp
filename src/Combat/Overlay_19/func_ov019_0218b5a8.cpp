@@ -117,10 +117,6 @@ extern "C" void SetTitleState_02012010(void* gameState, int state);
 
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
 
-#if defined(jpn)
-#define data_ov019_0218c294 data_ov019_0218ce7c
-#define data_ov019_0218c2a0 data_ov019_0218ce88
-#endif
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4[];
@@ -129,8 +125,8 @@ extern char gArchiveMountName_ov019_0218c2d4[];
 extern char gErrorScreenStringPath_ov019_0218c2d8[];
 extern char gErrorScreenStringFileName_ov019_0218c2ed[];
 extern char gPenSpritePath_ov019_0218c2fe[];
-extern Vector3fix data_ov019_0218c294;
-extern Vector3fix data_ov019_0218c2a0;
+extern Vector3fix gErrorScreenCameraTarget_ov019_0218c294;
+extern Vector3fix gErrorScreenCameraUpVector_ov019_0218c2a0;
 
 #if defined(jpn)
 struct StringList_02072a68_2;
@@ -352,10 +348,10 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
     TurnOnMainDisplay_020c38d4();
     inline_ov019_0218b5a8_7();
 
-    Vector3fix targetPosition = data_ov019_0218c294;
+    Vector3fix targetPosition = gErrorScreenCameraTarget_ov019_0218c294;
     Vector3fix eyePosition;
     __clear(&eyePosition, sizeof(eyePosition));
-    Vector3fix upDirection = data_ov019_0218c2a0;
+    Vector3fix upDirection = gErrorScreenCameraUpVector_ov019_0218c2a0;
     int isRunning = 1;
     unsigned long long previousTimestamp = GetCurrentTimestamp();
 

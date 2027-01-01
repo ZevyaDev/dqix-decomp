@@ -91,7 +91,7 @@ extern "C" void DecrementInputCooldown_ov017_021a4e48(unsigned char*);
 void UpdateBrightnessTransitions(GameResources*);
 extern "C" void UpdateWirelessLockTable_020e30f0(void*);
 extern "C" void UpdateFieldRecoveryRequest_ov017_0218d818(unsigned char*);
-extern Struct_ov017_021d82fc_6 data_ov017_021d82fc;
+extern Struct_ov017_021d82fc_6 gVehicleEffects_ov017_021d82fc;
 
 // USA: UpdateGameFrame_ov017_0218cbd4
 extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources) {
@@ -168,7 +168,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         UpdateFieldMembersMonstersAndEventObjects_ov017_0218d06c(gameResources);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
-        if (data_ov017_021d82fc.effectKind_e_) UpdateVehicleEffectLoadOrEffects_020da2fc(&data_ov017_021d82fc);
+        if (gVehicleEffects_ov017_021d82fc.effectKind_e_) UpdateVehicleEffectLoadOrEffects_020da2fc(&gVehicleEffects_ov017_021d82fc);
         UpdateEffects_020579b4(effectManager, ticks);
         if (!zone->unknown_424_) UpdateMemberContactsAndMonsterCollision_ov017_02192700(gameResources);
         if (!TestFlags00(gameResources, 16))

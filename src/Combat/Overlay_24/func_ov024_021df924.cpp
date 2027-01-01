@@ -92,7 +92,7 @@ struct Struct_ov024_021df924_6 {
     char unknown_30_[8];
 };
 
-extern float data_ov024_021fe860[];
+extern float gMonsterStealRates_ov024_021fe860[];
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" void* func_0202ae18(void);
@@ -155,9 +155,9 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             var16 = func_ov024_021df71c(var1, inline_ov024_021df924(), var15 != 0, &var10, &var12, &var11);
         }
         if (((Struct_ov024_021df924_7*)var1->currentStats_)->unknown_3d_ != 0 && !var16) continue;
-        if (data_ov024_021fe860[*var4] > 0.0f) var9 = 1;
-        float var18 = 2.0f * (100.0f * data_ov024_021fe860[*var4]);
-        float var19 = 6.0f * (100.0f * data_ov024_021fe860[*var4]);
+        if (gMonsterStealRates_ov024_021fe860[*var4] > 0.0f) var9 = 1;
+        float var18 = 2.0f * (100.0f * gMonsterStealRates_ov024_021fe860[*var4]);
+        float var19 = 6.0f * (100.0f * gMonsterStealRates_ov024_021fe860[*var4]);
         if (GetEquippedItem_02052df8((Struct_02052df8*)var0, 9) == 0x467f) {
             var18 = 2.0f * var18;
             var19 = 2.0f * var19;

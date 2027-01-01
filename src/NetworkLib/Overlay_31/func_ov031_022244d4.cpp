@@ -22,16 +22,16 @@ extern Struct_ov031_022244d4* gKeyboard_ov031_02250bfc;
 
 extern Struct_ov031_022493b8_2 gFullScreenTouchRect_ov031_022493b8;
 extern Struct_ov031_022489c4_2 gKeyboardKeyPositions_ov031_02248a0c[47];
-extern Struct_ov031_022489c4_2 data_ov031_022489c8;
+extern Struct_ov031_022489c4_2 gKeyboardKeySize_ov031_022489c8;
 extern unsigned char* gKeyboardKeyCodeTables_ov031_0224b424[];
-extern Struct_ov031_022489c4_2 data_ov031_022489ec[2];
+extern Struct_ov031_022489c4_2 gKeyboardSpaceAndEraseKeyPositions_ov031_022489ec[2];
 extern Struct_ov031_022489c4_2 gKeyboardSpaceAndEraseKeySizes_ov031_022489fc[2];
-extern unsigned char data_ov031_02248a04[];
+extern unsigned char gKeyboardSpecialKeyCodes_ov031_02248a04[];
 extern Struct_ov031_022489c4_2 gKeyboardButtonPositions_ov031_022489dc[2];
-extern Struct_ov031_022489c4_2 data_ov031_022489c4;
+extern Struct_ov031_022489c4_2 gKeyboardButtonSize_ov031_022489c4;
 extern unsigned char gKeyboardButtonKeyCodes_ov031_022489b8[];
 extern Struct_ov031_022489c4_2 gKeyboardSpecialKeyPositions_ov031_022489e4;
-extern Struct_ov031_022489c4_2 data_ov031_022489f4;
+extern Struct_ov031_022489c4_2 gKeyboardCapsLockKeySize_ov031_022489f4;
 extern Struct_ov031_022489c4_2 data_ov031_022489e8;
 extern Struct_ov031_022489c4_2 gKeyboardShiftKeySize_ov031_022489f8;
 
@@ -42,7 +42,7 @@ extern "C" ARM void HandleKeyboardTouchRelease_ov031_022244d4(void) {
     Struct_ov031_022493b8_2 touchRect;
     int i;
     for (i = 0; i < 47; i++) {
-        MakeTouchRect_ov031_0223cb34(&gKeyboardKeyPositions_ov031_02248a0c[i], &data_ov031_022489c8, &touchRect);
+        MakeTouchRect_ov031_0223cb34(&gKeyboardKeyPositions_ov031_02248a0c[i], &gKeyboardKeySize_ov031_022489c8, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             Struct_ov031_022244d4* keyboard = gKeyboard_ov031_02250bfc;
             if (keyboard->touchedKeyIndex_11e_ != i) return;
@@ -56,13 +56,13 @@ extern "C" ARM void HandleKeyboardTouchRelease_ov031_022244d4(void) {
         }
     }
     Struct_ov031_022489c4_2* specialKeySize = gKeyboardSpaceAndEraseKeySizes_ov031_022489fc;
-    Struct_ov031_022489c4_2* specialKeyPosition = data_ov031_022489ec;
+    Struct_ov031_022489c4_2* specialKeyPosition = gKeyboardSpaceAndEraseKeyPositions_ov031_022489ec;
     for (i = 2; i < 4; i++, specialKeySize++, specialKeyPosition++) {
         MakeTouchRect_ov031_0223cb34(specialKeyPosition, specialKeySize, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             Struct_ov031_022244d4* specialKeyKeyboard = gKeyboard_ov031_02250bfc;
             if (specialKeyKeyboard->touchedKeyIndex_11e_ != i + 47) return;
-            specialKeyKeyboard->keyCode_11c_ = data_ov031_02248a04[i];
+            specialKeyKeyboard->keyCode_11c_ = gKeyboardSpecialKeyCodes_ov031_02248a04[i];
             if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 SetKeyboardCharacterSet_ov031_02224f20(0);
             }
@@ -72,7 +72,7 @@ extern "C" ARM void HandleKeyboardTouchRelease_ov031_022244d4(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        MakeTouchRect_ov031_0223cb34(&gKeyboardButtonPositions_ov031_022489dc[i], &data_ov031_022489c4, &touchRect);
+        MakeTouchRect_ov031_0223cb34(&gKeyboardButtonPositions_ov031_022489dc[i], &gKeyboardButtonSize_ov031_022489c4, &touchRect);
         if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
             Struct_ov031_022244d4* buttonKeyboard = gKeyboard_ov031_02250bfc;
             if (buttonKeyboard->touchedKeyIndex_11e_ != i + 51) return;
@@ -82,7 +82,7 @@ extern "C" ARM void HandleKeyboardTouchRelease_ov031_022244d4(void) {
             return;
         }
     }
-    MakeTouchRect_ov031_0223cb34(&gKeyboardSpecialKeyPositions_ov031_022489e4, &data_ov031_022489f4, &touchRect);
+    MakeTouchRect_ov031_0223cb34(&gKeyboardSpecialKeyPositions_ov031_022489e4, &gKeyboardCapsLockKeySize_ov031_022489f4, &touchRect);
     if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
         if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 47) return;
         ToggleKeyboardCapsLock_ov031_022247bc();

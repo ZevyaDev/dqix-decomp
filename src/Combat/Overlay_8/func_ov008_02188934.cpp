@@ -12,9 +12,9 @@ struct Struct_ov006_021580b8
 struct Struct_ov008_02188d74;
 
 
-extern const signed char data_ov008_0218b300[2];
-extern const unsigned char data_ov008_0218b30c[4][2];
-extern const int data_ov008_0218b314[2];
+extern const signed char gBattleRecordsScrollMarkerMetatileIndices_ov008_0218b300[2];
+extern const unsigned char gBattleRecordsScrollMarkerVisibility_ov008_0218b30c[4][2];
+extern const int gBattleRecordsScrollMarkerYPositions_ov008_0218b314[2];
 
 struct Struct_ov008_021842a0_2
 {
@@ -44,13 +44,13 @@ extern "C" ARM void DrawBattleRecordsMenuScrollArrows_ov008_02188934(Struct_ov00
         unsigned char firstVisibleIndex = battleRecords->firstVisibleIndex_b29_;
         if (battleRecords->entryCount_74c_ == 7 && firstVisibleIndex == 1)
             firstVisibleIndex = 2;
-        if (data_ov008_0218b30c[firstVisibleIndex][i])
+        if (gBattleRecordsScrollMarkerVisibility_ov008_0218b30c[firstVisibleIndex][i])
         {
-            Struct_ov006_021580b8* arrowMetatile = &battleRecords->unknown_734_[data_ov008_0218b300[i]];
+            Struct_ov006_021580b8* arrowMetatile = &battleRecords->unknown_734_[gBattleRecordsScrollMarkerMetatileIndices_ov008_0218b300[i]];
             arrowMetatile->positionX_14_ = 0x46000;
-            arrowMetatile->positionY_18_ = data_ov008_0218b314[i];
-            ((OBJSpriteSet*)((int)battleRecords->unknown_730_))->SetMetatilePriority((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[data_ov008_0218b300[i]]), 1);
-            ((OBJSpriteSet*)(battleRecords->unknown_730_))->DrawMetatile((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[data_ov008_0218b300[i]]));
+            arrowMetatile->positionY_18_ = gBattleRecordsScrollMarkerYPositions_ov008_0218b314[i];
+            ((OBJSpriteSet*)((int)battleRecords->unknown_730_))->SetMetatilePriority((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[gBattleRecordsScrollMarkerMetatileIndices_ov008_0218b300[i]]), 1);
+            ((OBJSpriteSet*)(battleRecords->unknown_730_))->DrawMetatile((OBJSpriteSet::Metatile*)(&battleRecords->unknown_734_[gBattleRecordsScrollMarkerMetatileIndices_ov008_0218b300[i]]));
         }
     }
 }

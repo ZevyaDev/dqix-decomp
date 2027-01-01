@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov011_021889a0 data_ov011_02189700
-#define data_ov013_02187dd8 data_ov013_02188cf0
 #else
 #define R(j,u) (u)
 #endif
@@ -12,7 +10,7 @@ struct Struct_ov002_021682c0 {
 	SafeAllocator* pAllocators_0_;
 };
 
-extern int data_ov013_02187dd8[R(4,5)];
+extern int gSkillEntriesPanelAllocatorSizes_ov013_02187dd8[R(4,5)];
 
 // USA: CreateSkillEntriesPanelAllocators_ov013_02186e74
 extern "C" ARM void CreateSkillEntriesPanelAllocators_ov013_02186e74(struct Struct_ov002_021682c0* panel, SafeAllocator* allocator) {
@@ -27,7 +25,7 @@ extern "C" ARM void CreateSkillEntriesPanelAllocators_ov013_02186e74(struct Stru
 		int size;
 		void* buffer;
 		panelAllocator->ResetAllocatorPointer();
-		size = data_ov013_02187dd8[i];
+		size = gSkillEntriesPanelAllocatorSizes_ov013_02187dd8[i];
 		buffer = allocator->Allocate(size);
 		panelAllocator->CreateTypeA(buffer, size);
 	}

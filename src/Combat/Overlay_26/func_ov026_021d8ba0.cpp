@@ -32,8 +32,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov026_021dedec data_ov026_021df3f8
-#define data_ov026_021de6dc data_ov026_021decf8
 extern char data_ov026_021df3c0[];
 extern char data_ov026_021dedcc[];
 extern char data_ov026_021dee12[];
@@ -268,10 +266,10 @@ void UpdateDelayedStartAnimations_ov000_02163928( BattleScene_ov000_02160da0*);
 extern char gSkillTablePath_ov026_021dedbc[];
 extern char gSpellTablePath_ov026_021dedd4[];
 extern char gSoundEffectManager_02108760;
-extern Struct_ov026_021de6dc data_ov026_021de6dc;
+extern Struct_ov026_021de6dc gInitialCombatantCellPosition_ov026_021de6dc;
 extern Struct_020e6e88 gInitialTaggedEnemyName_ov026_021de6f8;
 extern Struct_020e6e88 gInitialTaggedGroupName_ov026_021de778;
-extern char data_ov026_021dedec[];
+extern char gCoOpDeGraceAnimationName_ov026_021dedec[];
 
 #define POWCNT (*(volatile unsigned short*)0x04000304)
 
@@ -700,7 +698,7 @@ state1:
                         cell = *shiftedCell;
                         const Struct_ov026_021d8ba0_2& returnedPosition = GetCellPosition_ov000_0216f74c(&cell);
                         Struct_ov026_021d8ba0_2 position = returnedPosition;
-                        cellPosition = data_ov026_021de6dc;
+                        cellPosition = gInitialCombatantCellPosition_ov026_021de6dc;
                         cellPosition.unknown_0_[0] = position.x_0_;
                         cellPosition.unknown_0_[2] = position.z_4_;
                         SetCombatantCellPosition_02049bd4(*combatantEntry, cellPosition.unknown_0_);
@@ -1147,7 +1145,7 @@ state1:
                         effectObject = (Object3D*)gameState->GetGameObjectByIndex(battleScene->unknown_7716_[i]);
                         if (effectObject != 0) {
                             effectObject->StopCurrentAnimation();
-                            effectObject->MaybeSetRegularAnimation(data_ov026_021dedec, 1);
+                            effectObject->MaybeSetRegularAnimation(gCoOpDeGraceAnimationName_ov026_021dedec, 1);
                         }
                     }
                 }

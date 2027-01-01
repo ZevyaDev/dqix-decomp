@@ -25,7 +25,7 @@ extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674* eventTask
 extern "C" void SendScriptedBattleQueryOrReply_ov017_021cdd70(unsigned short scriptedBattleId, unsigned short eventStatus, unsigned short eventId, unsigned short doneFlagOffset, unsigned short zoneId, unsigned short syncEventId, unsigned char recipientIndex);
 
 struct Struct_ov017_021d6ce8 { unsigned char unknown_0_[3]; };
-extern const Struct_ov017_021d6ce8 data_ov017_021d6ce8;
+extern const Struct_ov017_021d6ce8 gHostSyncEventTaskStates_ov017_021d6ce8;
 
 struct Struct_ov017_021cddd4_3 {
     unsigned char unknown_0_[4];
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1,
             var2.hostSyncEventId_8_ = arg1->hostSyncEventId_c_;
             var2.eventZoneId_6_ = arg1->eventZoneId_e_;
             func_ov017_021bd35c(var1, &var2);
-            Struct_ov017_021d6ce8 var3 = data_ov017_021d6ce8;
+            Struct_ov017_021d6ce8 var3 = gHostSyncEventTaskStates_ov017_021d6ce8;
             SetEventTaskState_ov017_021bb9ec(var1, var3.unknown_0_[arg1->hostSyncType_6_]);
         }
     } else if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) == 0) {

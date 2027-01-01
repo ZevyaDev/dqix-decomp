@@ -126,22 +126,20 @@ struct Struct_ov023_021e33b4 {
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern const char* gItemFileNamesPath_020f2a40;
-extern const char data_ov023_021fd66c[];
+extern const char gEquipMenuItemTableCategories_ov023_021fd66c[];
 extern const char gEquipMenuSpritePath_ov023_021fdca4[];
 extern const char gEquipMenuSpriteFileName_ov023_021fdcb6[];
 extern const char gEquipMenuLayoutPath_ov023_021fdcc4[];
-extern const char data_ov023_021fdc94[];
+extern const char gEquipMenuEdgeColors_ov023_021fdc94[];
 
 #if defined(jpn)
-#define data_ov023_021fd66c data_ov023_021fc936
-#define data_ov023_021fdc94 data_ov023_021fcf50
 struct Struct_ov005_02154da8_2;
 extern "C" void func_ov005_02154da8(Struct_ov005_02154da8_2*, int, int);
 extern const char* gItemFileNamesPath_020f2a40;
-extern const char data_ov023_021fc936[];
+extern const char gEquipMenuItemTableCategories_ov023_021fd66c[];
 extern const char gEquipMenuSpritePath_ov023_021fdca4[];
 extern const char gEquipMenuLayoutPath_ov023_021fdcc4[];
-extern const char data_ov023_021fcf50[];
+extern const char gEquipMenuEdgeColors_ov023_021fdc94[];
 #define BATTLE_SIZE_021e33b4 0x3e9c
 #define SPRITE_COUNT_021e33b4 0xf
 #else
@@ -301,7 +299,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
 
             equipMenu->pTaskAllocator_14_->Reset();
             func_020de848(equipMenu->itemTable_a4_);
-            LoadItemTableByCategories_020dea64(equipMenu->itemTable_a4_, equipMenu->pTaskAllocator_14_, fileData, fileSize, data_ov023_021fd66c, 9);
+            LoadItemTableByCategories_020dea64(equipMenu->itemTable_a4_, equipMenu->pTaskAllocator_14_, fileData, fileSize, gEquipMenuItemTableCategories_ov023_021fd66c, 9);
 
             equipMenu->unknown_638_ = equipMenu->unknown_2c_.Allocate(0x2a0);
             memset(equipMenu->unknown_638_, 0, 0x2a0);
@@ -452,7 +450,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             BuildEquipMenuDigitGlyphs_ov005_0215a960(equipMenu->pEquipMenuUI_0_);
             ConvertEquipMenuEquippedItemNames_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
         }
-        func_020c555c((int)data_ov023_021fdc94);
+        func_020c555c((int)gEquipMenuEdgeColors_ov023_021fdc94);
         ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x11, 1);
         ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x12, 1);
         ClearLayoutGroupFlags_ov023_021e3d3c(equipMenu->layout_d4_, 0x1b, 1);

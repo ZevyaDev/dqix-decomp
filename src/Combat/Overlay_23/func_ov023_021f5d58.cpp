@@ -20,7 +20,7 @@ struct Struct_0201f040_3;
 extern int gDownloadScriptOpcodes_ov023_021fe34c;
 
 struct Struct_ov023_021fff08_11 { char unknown_0_[0xc]; void* pDqvcBlock_c_; void* pMessageText_10_; };
-extern struct Struct_ov023_021fff08_11 data_ov023_021fff08;
+extern struct Struct_ov023_021fff08_11 gDownloadScriptContext_ov023_021fff08;
 
 // USA: UnpackMessageDownload_ov023_021f5d58
 extern "C" ARM int UnpackMessageDownload_ov023_021f5d58(unsigned char* downloadBytes, int downloadSize, unsigned char* decryptBuffer) {
@@ -35,12 +35,12 @@ extern "C" ARM int UnpackMessageDownload_ov023_021f5d58(unsigned char* downloadB
     ApplyRC4Keystream_ov031_02211938((unsigned char*)rc4State, downloadBytes, downloadSize - 4, decryptBuffer);
     char* gameState = (char*)GameState::GetInstance();
 #if defined(jpn)
-    data_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5c0c;
+    gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5c0c;
 #else
-    data_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5e6c;
+    gDownloadScriptContext_ov023_021fff08.pDqvcBlock_c_ = gameState + 0x5e6c;
 #endif
 
-    data_ov023_021fff08.pMessageText_10_ = 0;
+    gDownloadScriptContext_ov023_021fff08.pMessageText_10_ = 0;
 #if defined(jpn)
     const void* file;
     unsigned int fileSize;
@@ -56,7 +56,7 @@ extern "C" ARM int UnpackMessageDownload_ov023_021f5d58(unsigned char* downloadB
 
     ((Script*)((struct Struct_0201f040_3*)script))->Execute();
 #if defined(jpn)
-    char* messageText = (char*)data_ov023_021fff08.pMessageText_10_;
+    char* messageText = (char*)gDownloadScriptContext_ov023_021fff08.pMessageText_10_;
     if (messageText == 0) return 0;
     memcpy(gameState + 0x5d20, messageText, strlen(messageText));
     if (!GetFileInNarc(decryptBuffer, data_ov023_021fd6a5, &file, &fileSize, 0)) return 0;
@@ -64,11 +64,11 @@ extern "C" ARM int UnpackMessageDownload_ov023_021f5d58(unsigned char* downloadB
     *(unsigned int*)(gameState + 0x5d1c) = fileSize;
 
 #else
-    if (data_ov023_021fff08.pMessageText_10_ == 0) {
+    if (gDownloadScriptContext_ov023_021fff08.pMessageText_10_ == 0) {
         return 0;
     }
     memset(gameState + 0x5f80, 0, 0x200);
-    char* messageText = (char*)data_ov023_021fff08.pMessageText_10_;
+    char* messageText = (char*)gDownloadScriptContext_ov023_021fff08.pMessageText_10_;
     memcpy(gameState + 0x5f80, messageText, strlen(messageText));
 
 #endif

@@ -2,9 +2,6 @@
 #include "std_library_functions.h"
 #include "Resource/Script.h"
 
-#if defined(jpn)
-#define data_021142c4 data_02113f64
-#endif
 
 struct Struct_020d39dc {
     unsigned char npcCompanionKind_0_0_ : 3;
@@ -39,7 +36,7 @@ struct Struct_020d39dc_3 {
 
 struct Struct_020d3cf0;
 extern "C" void func_020d3cf0(struct Struct_020d3cf0* arg0, struct Struct_020d39dc_3* arg1);
-extern struct Struct_020d3cf0* data_021142c4;
+extern struct Struct_020d3cf0* gNPCCompanionTable_021142c4;
 
 // USA: func_020d39dc
 extern "C" ARM int func_020d39dc(Script::Parameter* arg0, int arg1) {
@@ -69,6 +66,6 @@ extern "C" ARM int func_020d39dc(Script::Parameter* arg0, int arg1) {
     var0.unknown_20_ = (arg0++)->ToInt();
     var0.unknown_22_ = (arg0++)->ToInt();
 
-    func_020d3cf0(data_021142c4, &var0);
+    func_020d3cf0(gNPCCompanionTable_021142c4, &var0);
     return 1;
 }
