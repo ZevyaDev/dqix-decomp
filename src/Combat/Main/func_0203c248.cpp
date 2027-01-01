@@ -14,7 +14,7 @@ struct Struct_0203bdf4_2 {
     unsigned char unknown_f_;
 };
 struct Struct_0203bdf4 {
-    void* unknown_0_;
+    void* pOAMEntries_0_;
     Struct_0203bdf4_2 slots_4_[96];
 };
 #else
@@ -23,7 +23,7 @@ struct Struct_0203bdf4_2 {
     unsigned char unknown_20_[8];
 };
 struct Struct_0203bdf4 {
-    void* unknown_0_;
+    void* pOAMEntries_0_;
     Struct_0203bdf4_2 slots_4_[32];
 };
 #endif

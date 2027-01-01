@@ -17,7 +17,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, in
 
 struct Struct_02037d88_8;
 
-extern "C" struct Struct_ov009_0218aa28 func_02034104(void* arg0);
+extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(void* object);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 
 extern char gSoundEffectManager_02108760;
@@ -59,7 +59,7 @@ extern "C" ARM int EnterFieldMonsterAlertState_02078898(struct Struct_02078898* 
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 6, 0);
     }
 
-    struct Struct_ov009_0218aa28 targetPosition = func_02034104(targetObject);
+    struct Struct_ov009_0218aa28 targetPosition = GetGameObjectPosition_02034104(targetObject);
     struct Struct_ov009_0218aa28 direction;
     Vector3fix_Subtract((const Vector3fix*)&targetPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&direction);
     Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);

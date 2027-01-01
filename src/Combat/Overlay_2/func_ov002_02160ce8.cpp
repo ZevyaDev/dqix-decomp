@@ -9,7 +9,7 @@ extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" int func_020420e8(const char *arg0, int arg1);
 extern "C" void AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" int AppendYOffsetTag_02041b00(char *buffer, int yOffset);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
@@ -44,7 +44,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0xfa6));
     AppendPositionTag_02041a90(buffer, (0xf0 - func_020420e8(title, 0)) >> 1, 4);
     AppendText_02042058(buffer, title);
-    func_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
+    AppendTitleTag_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
     labelStringId = 0x11f8;
     for (row = 0; row < 3; row++) {
         if (row == 2) {

@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_0205cc50 func_0205dfa8
 #define LOW_REGION(j, u) (j)
 #else
 #define LOW_REGION(j, u) (u)
@@ -18,9 +17,9 @@ struct Struct_0201099c_3;
 extern "C" void AddChoiceListEntry_0205cb74(char* choiceList, int text);
 
 #if defined(jpn)
-extern "C" void func_0205cc50(void* arg0);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList);
 #else
-extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList, int isWidthRounded, int roundedWidthOffset);
 #endif
 
 struct Struct_0205c77c;
@@ -60,9 +59,9 @@ extern "C" ARM void OpenSkillPointAllocationChoiceList_ov013_02185990(unsigned c
     *(unsigned short*)(var0 + LOW_REGION(0x486, 0xb6)) = 0x92;
 
 #if defined(jpn)
-    func_0205cc50(var0 + 0x3d0);
+    LayoutChoiceList_0205cc50(var0 + 0x3d0);
 #else
-    func_0205cc50(var0, 0, -4);
+    LayoutChoiceList_0205cc50(var0, 0, -4);
 #endif
 
     *(unsigned char*)(var0 + LOW_REGION(0x594, 0x234)) = 1;
@@ -82,6 +81,6 @@ extern "C" ARM void OpenSkillPointAllocationChoiceList_ov013_02185990(unsigned c
     short frameWidth = *(short*)(var0 + 0xb8);
     *(unsigned short*)(var0 + 0xb4) = 0xfe - frameWidth;
     *(unsigned short*)(var0 + 0xb6) = frameY;
-    func_0205cc50(var0, 0, -4);
+    LayoutChoiceList_0205cc50(var0, 0, -4);
 #endif
 }

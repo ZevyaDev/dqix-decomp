@@ -23,7 +23,7 @@ struct FontGlyph_0204254c {
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02041a5c(char* arg0, int arg1);
+extern "C" int AppendYPositionTag_02041a5c(char* buffer, int y);
 
 #if defined(jpn)
 extern "C" void AppendFontSizeTag_02041d9c(char*, int);
@@ -40,7 +40,7 @@ extern "C" ARM void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(char* panel)
 
 #if defined(jpn)
     char* profile = (char*)GameState::GetInstance() + 0x3c + 0x5400;
-    func_02041a5c(text, 8);
+    AppendYPositionTag_02041a5c(text, 8);
     AppendFontSizeTag_02041d9c(text, 12);
     AppendText_02042058(text, FindStringInList_02072a68(*(StringList_02072a68_2**)(panel + 0x5f4), 0x73));
     text += strlen(text);
@@ -98,7 +98,7 @@ extern "C" ARM void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(char* panel)
             lineY += 0x13;
             x = leftX;
             column = 0;
-            func_02041a5c(text, lineY);
+            AppendYPositionTag_02041a5c(text, lineY);
         }
     }
 #endif

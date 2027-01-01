@@ -24,7 +24,7 @@
 #if defined(jpn)
 enum { Enum_ov003_021615bc_4 = 3, Enum_ov003_021615bc_205 = 0xc9 };
 enum { Enum_ov003_021615bc_552 = 0x110, Enum_ov003_021615bc_200 = 8, Enum_ov003_021615bc_2456 = 0x868, Enum_ov003_021615bc_32 = 0x20, Enum_ov003_021615bc_120 = 0x48, Enum_ov003_021615bc_64 = 0x34, Enum_ov003_021615bc_1844 = 0x524 };
-extern "C" void func_02080654(void*, void*, const char*);
+extern "C" void QueueMenuLayoutLoad_0207f914(void*, void*, const char*);
 extern "C" int func_02081b80(void*, const char*);
 extern const char data_ov003_0217e7e0[];
 extern const char data_ov003_0217e7fa[];
@@ -56,7 +56,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_0207f914;
 #if !defined(jpn)
-extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int, int);
 #endif
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
@@ -276,9 +276,9 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
     if (pattyMenu->step_4a4_ == 4) {
         pattyMenu->menuLayoutAllocator_28c_.Reset();
 #if defined(jpn)
-        func_02080654(pattyMenu->pMenuLayout_324_, &pattyMenu->menuLayoutAllocator_28c_, data_ov003_0217e82a);
+        QueueMenuLayoutLoad_0207f914(pattyMenu->pMenuLayout_324_, &pattyMenu->menuLayoutAllocator_28c_, data_ov003_0217e82a);
 #else
-        func_0207f914((Struct_0207f914*)pattyMenu->pMenuLayout_324_, (int)&pattyMenu->menuLayoutAllocator_28c_, (int)gPattyPavoMenuLayoutPath_ov003_0218006a, (int)gPattyPavoMenuLayoutName_ov003_02180083);
+        QueueMenuLayoutLoad_0207f914((Struct_0207f914*)pattyMenu->pMenuLayout_324_, (int)&pattyMenu->menuLayoutAllocator_28c_, (int)gPattyPavoMenuLayoutPath_ov003_0218006a, (int)gPattyPavoMenuLayoutName_ov003_02180083);
 #endif
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     }

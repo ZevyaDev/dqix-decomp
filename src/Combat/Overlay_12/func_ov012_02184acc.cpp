@@ -114,9 +114,9 @@ extern "C" void UpdatePlayerInfoPanel_ov023_021e7404(void* panel, int ticks);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void RefreshProfileWindowText_ov012_02185cf8(Struct_ov012_02184acc* profileMenu);
 extern "C" Struct_ov012_02184acc_2* GetMessageWindow_020421a0();
-extern "C" void func_ov012_0218adac(Struct_ov012_02184acc* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02184acc* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
-extern "C" void func_ov012_021845f8(void* arg0);
+extern "C" void InitBannedWordChecker_ov012_021845f8(void* bannedWordChecker);
 extern "C" int HasBannedWord_ov012_02184d80(void* bannedWordChecker, char* text);
 #if defined(jpn)
 struct LocalWireless_0202b2f0;
@@ -159,9 +159,9 @@ extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profi
             profileMenu->isSecondPage_14bd_ = ++profileMenu->isSecondPage_14bd_ & 1;
             profileMenu->isSecondPageIconShown_1334_ = profileMenu->isSecondPage_14bd_;
             if (profileMenu->activeWindowId_1371_ == 13 && profileMenu->step_1370_ == 3)
-                func_ov012_0218adac(profileMenu, 0, inline_ov012_02184acc(gameState)->gender_3_1_ + profileMenu->cursorIndex_13f4_ * 2, 1);
+                RebuildProfilePage_ov012_0218adac(profileMenu, 0, inline_ov012_02184acc(gameState)->gender_3_1_ + profileMenu->cursorIndex_13f4_ * 2, 1);
             else
-                func_ov012_0218adac(profileMenu, 0, -1, 1);
+                RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1, 1);
         }
 
 #endif
@@ -182,7 +182,7 @@ extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profi
 #if !defined(jpn)
                 BackgroundLoader::AddLockGlobal();
                 BackgroundLoader::FreeAllocationsGlobal();
-                func_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
+                InitBannedWordChecker_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
 #endif
                 int isGreetingRefused = HasBannedWord_ov012_02184d80(profileMenu->bannedWordChecker_1480_, profileMenu->pInputText_13d0_);
 #if !defined(jpn)

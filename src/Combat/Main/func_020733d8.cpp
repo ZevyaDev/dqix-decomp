@@ -35,7 +35,7 @@ struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void* object);
 
-extern "C" void func_02034104(void*, GameObject*);
+extern "C" void GetGameObjectPosition_02034104(void*, GameObject*);
 
 struct Struct_02028430_2 { unsigned char id_0_; unsigned char unknown_1_[0xF]; };
 struct Struct_02028430 { unsigned char unknown_0_[2]; unsigned char nodeCount_2_; unsigned char unknown_3_; struct Struct_02028430_2* pNodes_4_; };
@@ -235,7 +235,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
             for (candidateIndex = 0; candidateIndex < leaderCount; candidateIndex++) {
                 nearbyMonsterCounts[candidateIndex] = 0;
                 leader = gameState->GetMaybeWanderingMonsterByIndex(leaderObjectIndices[candidateIndex]);
-                func_02034104(&fetchedLeaderPosition, leader);
+                GetGameObjectPosition_02034104(&fetchedLeaderPosition, leader);
                 leaderPosition = fetchedLeaderPosition;
 
                 nearbyBox.maxCorner_0_.x = leaderPosition.coordinates_0_[0] + 0xf000;
@@ -331,7 +331,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
             currentNode = (struct Struct_020733d8_7*)GetNodeGraphNodeByIndex_02028430(
                 (struct Struct_02028430*)(activeZone + Enum_020733d8_24), *(unsigned short*)((char*)partyMemberBase + 0xb8));
             if (currentNode == 0) {
-                func_02034104(&lookupPosition, partyMemberBase);
+                GetGameObjectPosition_02034104(&lookupPosition, partyMemberBase);
                 nearestNodeIndex = FindNearestNodeGraphNodeIndex_02028460((struct NodeGraph_02028460_2*)(activeZone + Enum_020733d8_24), &lookupPosition);
                 if (nearestNodeIndex < 0) {
                     spawnNodeId = -1;
@@ -349,7 +349,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
                 break;
             }
 
-            func_02034104(&fetchedPartyMemberPosition, partyMemberBase);
+            GetGameObjectPosition_02034104(&fetchedPartyMemberPosition, partyMemberBase);
             partyMemberPosition = fetchedPartyMemberPosition;
             __clear(&facingDirection, sizeof(facingDirection));
             facingDirection.x = fix32sin(partyMemberBase->obj3D_.rotation_.y);
@@ -517,7 +517,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
     partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetObjectIndex);
     rotationY = 0;
     if (partyMemberBase != 0) {
-        func_02034104(&fetchedPartyMemberPosition, partyMemberBase);
+        GetGameObjectPosition_02034104(&fetchedPartyMemberPosition, partyMemberBase);
         partyMemberPosition = fetchedPartyMemberPosition;
         Vector3fix_Subtract((Vector3fix*)&partyMemberPosition, &spawnPosition, &directionToPartyMember);
         Vector3fix_Normalize(&directionToPartyMember, &directionToPartyMember);

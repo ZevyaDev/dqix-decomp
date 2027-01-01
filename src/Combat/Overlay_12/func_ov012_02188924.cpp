@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov012_0218adac func_ov012_0218bba0
 #else
 #define R(j,u) (u)
 #endif
@@ -16,9 +15,9 @@ extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
 struct ProfileMenu_ov012_02186a7c { char unknown_0_[R(0x90,0xac)]; };
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov012_02186a7c* menu);
 #if defined(jpn)
-extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2);
+extern "C" void RebuildProfilePage_ov012_0218adac(void* profileMenu, int isPageOpening, int previewSpeechStyle);
 #else
-extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(void* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 #endif
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 #if defined(jpn)
@@ -83,9 +82,9 @@ extern "C" ARM void UpdateProfileAccoladeWindow_ov012_02188924(char* profileMenu
         profileFlags = (profileFlags & ~0x40000000) | 0x20000000;
         *(int*)((char*)gameState + 0x5000 + R(0x43c,0x69c)) = profileFlags;
 #if defined(jpn)
-        func_ov012_0218adac(profileMenu, 0, -1);
+        RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1);
 #else
-        func_ov012_0218adac(profileMenu, 0, -1, 0);
+        RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
         CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
         return;

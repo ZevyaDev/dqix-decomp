@@ -9,8 +9,8 @@ extern char gTitleTagFormat_020effd7;
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" ARM int func_020d2ff0(const char* string);
 
-// USA: func_02041fac
-extern "C" ARM int func_02041fac(char* arg0, int arg1, int arg2) {
-    char* var0 = arg0 + func_020d2ff0(arg0);
-    return (var0 + sprintf(var0, &gTitleTagFormat_020effd7, arg2, arg1)) - arg0;
+// USA: AppendTitleTag_02041fac
+extern "C" ARM int AppendTitleTag_02041fac(char* buffer, int title, int lineY) {
+    char* end = buffer + func_020d2ff0(buffer);
+    return (end + sprintf(end, &gTitleTagFormat_020effd7, lineY, title)) - buffer;
 }

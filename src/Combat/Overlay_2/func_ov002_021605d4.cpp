@@ -17,7 +17,7 @@ extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void __clear(void *arg0, unsigned long arg1);
 extern "C" void AppendCenteredText_ov002_0215b8c8(TextBuffer_ov002_0215b8c8 *textBuffer, const char *text, int font);
-extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" void AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
@@ -49,7 +49,7 @@ extern "C" ARM void BuildSkillPointsRemainingWindowText_ov002_021605d4(char *men
     if (member == 0) return;
     unsigned char *memberData = func_02053c6c(member);
     if (memberData == 0) return;
-    func_02041fac(buffer, (int) data_ov002_0216da30, 0x10);
+    AppendTitleTag_02041fac(buffer, (int) data_ov002_0216da30, 0x10);
     void *messageWindow = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
     SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, *(unsigned short *) (memberData + 0x564));
@@ -78,7 +78,7 @@ extern "C" ARM void BuildSkillPointsRemainingWindowText_ov002_021605d4(char *men
     __clear(title, sizeof(title));
     titleBuffer.pBuffer_0_ = title;
     AppendCenteredText_ov002_0215b8c8(&titleBuffer, titleText, 0);
-    func_02041fac(buffer, (int) title, 0x10);
+    AppendTitleTag_02041fac(buffer, (int) title, 0x10);
     void *messageWindow = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
     SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, *(unsigned short *) (memberData + 0x564));

@@ -70,7 +70,7 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
-extern "C" void func_ov017_021a7280(Struct_ov017_021a6c2c_2*);
+extern "C" void ReleaseStarflightBoardingTask_ov017_021a7280(Struct_ov017_021a6c2c_2*);
 extern char gPartyWarpEffectPath_ov017_021d777c[];
 extern AllocatorUnion gMainHeap_02114e20;
 extern Struct_02108760_5 gSoundEffectManager_02108760;
@@ -195,6 +195,6 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
             GameObject* member = gameState->GetGameObjectByIndex(memberObjectIndices[i]);
             if (member) member->obj3D_.MakeVisible();
         }
-        func_ov017_021a7280(task); task->isFinished_1_ = 1;
+        ReleaseStarflightBoardingTask_ov017_021a7280(task); task->isFinished_1_ = 1;
     }
 }

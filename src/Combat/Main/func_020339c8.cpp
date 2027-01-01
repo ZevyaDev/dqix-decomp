@@ -26,7 +26,7 @@ extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" Struct_02028430_2* GetNodeGraphNodeByIndex_02028430(Struct_02028430*, int);
 extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
-extern "C" Vector3fix func_02034104(void*);
+extern "C" Vector3fix GetGameObjectPosition_02034104(void*);
 extern "C" int FindNearestNodeGraphNodeIndexByAxisSum_02028524(Struct_02028430*, const Vector3fix&);
 
 // USA: UpdateGameObjectNodeIndex_020339c8
@@ -38,10 +38,10 @@ extern "C" ARM void UpdateGameObjectNodeIndex_020339c8(Struct_020339c8* object) 
     Struct_02028430_2* currentNode = GetNodeGraphNodeByIndex_02028430(&activeZone->unknown_18_, object->nodeIndex_b8_);
     if (!currentNode) return;
     if (object->unknown_0_ & 0x1200) {
-        int nearestIndex = FindNearestNodeGraphNodeIndexByAxisSum_02028524(&activeZone->unknown_18_, func_02034104(object));
+        int nearestIndex = FindNearestNodeGraphNodeIndexByAxisSum_02028524(&activeZone->unknown_18_, GetGameObjectPosition_02034104(object));
         if (nearestIndex > -1) object->nodeIndex_b8_ = nearestIndex;
     } else if (currentNode->unknown_2_) {
-        Vector3fix position = func_02034104(object);
+        Vector3fix position = GetGameObjectPosition_02034104(object);
         Vector3fix currentNodePosition;
         currentNodePosition.x = currentNode->unknown_4_.x << 12;
         currentNodePosition.y = currentNode->unknown_4_.y << 12;

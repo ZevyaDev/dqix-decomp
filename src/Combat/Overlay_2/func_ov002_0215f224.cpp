@@ -7,7 +7,7 @@ extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMar
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 
 struct Struct_ov002_0215f224;
@@ -56,7 +56,7 @@ extern "C" ARM void BuildTeleportDestinationListWindowText_ov002_0215f224(char* 
     GetMenuCursorPageRange_0205c508((struct Struct_ov002_0215f224*)(windowManager + 0x54), &pageStartIndex, &pageEndIndex);
 
     int title = ((int)((StringList*)((struct Struct_0201099c_3*)(menu + RG(0x20, 8))))->GetString(0x578));
-    func_02041fac(buffer, title, 0x10);
+    AppendTitleTag_02041fac(buffer, title, 0x10);
 
     int i;
     for (i = pageStartIndex; i < pageEndIndex; i++) {

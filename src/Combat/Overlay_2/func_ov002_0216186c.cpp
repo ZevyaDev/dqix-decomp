@@ -7,7 +7,7 @@ extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMar
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 
 // USA: BuildItemHandoverWindowText_ov002_0216186c
 #if defined(jpn)
@@ -26,7 +26,7 @@ extern "C" ARM void BuildItemHandoverWindowText_ov002_0216186c(char* menu, char*
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    func_02041fac(buffer, (int)data_ov002_0216da9a, 0x10);
+    AppendTitleTag_02041fac(buffer, (int)data_ov002_0216da9a, 0x10);
 
     AppendMenuEntry_02041b70(buffer, 0, data_ov002_0216daa3);
 
@@ -48,7 +48,7 @@ extern "C" ARM void BuildItemHandoverWindowText_ov002_0216186c(char* menu, char*
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
     int title = ((int)((StringList*)((struct Struct_0201099c_3*)(menu + 0x20)))->GetString(0x23f0));
-    func_02041fac(buffer, title, 0x10);
+    AppendTitleTag_02041fac(buffer, title, 0x10);
 
     AppendMenuEntry_02041b70(buffer, 0, (const char*)((int)GetGameString((eGameString)(0x1b))));
 

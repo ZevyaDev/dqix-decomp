@@ -68,7 +68,7 @@ extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMa
 extern "C" void AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" void func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" void AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 extern "C" void AppendYOffsetTag_02041b00(char* buffer, int yOffset);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
@@ -116,7 +116,7 @@ extern "C" ARM void BuildProfileSettingsText_ov012_021894b4(Struct_ov012_021894b
     const char* heading = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 1);
     AppendXPositionTag_02041a28(buffer, (0xe0 - func_020420e8(heading, 0)) >> 1);
 #endif
-    func_02041fac(buffer, (int)heading, 0x10);
+    AppendTitleTag_02041fac(buffer, (int)heading, 0x10);
     AppendYOffsetTag_02041b00(buffer, 3);
     AppendMenuEntry_02041b70(buffer, 0, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 2));
 #if defined(jpn)

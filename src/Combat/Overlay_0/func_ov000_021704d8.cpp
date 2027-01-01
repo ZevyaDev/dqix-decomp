@@ -24,10 +24,10 @@ struct Struct_0203c1c8 {
 };
 
 #if defined(jpn)
-extern "C" void func_0203c1c8(Struct_0203c1c8* arg0, int arg1);
+extern "C" void DrawSpriteText_0203c1c8(Struct_0203c1c8* spriteText, int slotCount);
 #define REGION_COUNT 2
 #else
-extern "C" void func_0203c1c8(Struct_0203c1c8* arg0);
+extern "C" void DrawSpriteText_0203c1c8(Struct_0203c1c8* spriteText);
 #define REGION_COUNT 1
 #endif
 
@@ -43,9 +43,9 @@ extern "C" ARM void DrawPanelSpriteText_ov000_021704d8(Struct_0203c1c8* spriteTe
         spriteText->y_4_ = textY;
         spriteText->paletteIndex_8_ = paletteIndices[i];
 #if defined(jpn)
-        func_0203c1c8(spriteText, 10);
+        DrawSpriteText_0203c1c8(spriteText, 10);
 #else
-        func_0203c1c8(spriteText);
+        DrawSpriteText_0203c1c8(spriteText);
 #endif
     }
     spriteText->paletteIndex_8_ = 0;

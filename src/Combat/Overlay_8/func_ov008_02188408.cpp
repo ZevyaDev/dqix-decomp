@@ -29,7 +29,7 @@ extern "C" void ClearMessageParams_02046380(MessageWindow_02021b84* window);
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
-extern "C" void func_02041a5c(char* arg0, int arg1);
+extern "C" void AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void AppendRightAlignedText_0204201c(char* buffer, int text, int);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
@@ -232,7 +232,7 @@ extern "C" ARM void AppendListCompletionText_ov008_02188408(Struct_ov008_021842a
 #if defined(jpn)
             AppendText_02042058(buffer, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString((short)(i + 0x8c)));
 #else
-            func_02041a5c(buffer, i * 15 + 4);
+            AppendYPositionTag_02041a5c(buffer, i * 15 + 4);
             AppendRightAlignedText_0204201c(buffer, (int)((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString((short)(i + 0x8c)), 0x18);
 #endif
         }

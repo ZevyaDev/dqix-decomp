@@ -106,7 +106,7 @@ struct Struct_0201099c_3;
 
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void AppendTextColorTag_02041e70(char* buffer, int colorIndex);
-extern "C" void func_02041a5c(char* arg0, int arg1);
+extern "C" void AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 
 extern "C" {
@@ -181,7 +181,7 @@ extern "C" ARM void AppendPlayTimeText_ov008_02187278(Struct_ov008_021842a0_2* b
 #else
     GetMessageWindow_020421a0();
     AppendTextColorTag_02041e70(buffer, 0xe);
-    func_02041a5c(buffer, 2);
+    AppendYPositionTag_02041a5c(buffer, 2);
     char playTimeText[0x40];
     __clear(playTimeText, sizeof(playTimeText));
     const char* playTimeFormat = ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(0x6e);

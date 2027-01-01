@@ -3,11 +3,10 @@
 #include "Resource/MessageUpdate.h"
 
 #if defined(jpn)
-extern "C" void func_02041bbc(Struct_0204166c* arg0);
-#define func_020416c0 func_02041bbc
+extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c* glyphSlot);
 enum { Enum_02043040_0 = 14 };
 #else
-extern "C" void func_020416c0(Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c* glyphSlot);
 enum { Enum_02043040_0 = 0 };
 #endif
 
@@ -16,7 +15,7 @@ extern "C" ARM void ResetMessageTextState_02043040(MessageWindow_02021b84* messa
     memset(messageWindow->unknown_2cc_, 0, sizeof(messageWindow->unknown_2cc_));
     messageWindow->usedGlyphSlotCount_9b4_ = Enum_02043040_0;
     for (int i = Enum_02043040_0; i < 0x80; ++i) {
-        func_020416c0(&messageWindow->glyphSlots_9b8_[i]);
+        ClearGlyphEntry_020416c0(&messageWindow->glyphSlots_9b8_[i]);
         messageWindow->glyphSlotUseCounts_17b8_[i] = 0;
     }
     messageWindow->scrollOffset_1868_ = 0;

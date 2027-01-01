@@ -19,7 +19,7 @@ extern const char* gItemDataPath_020f2a38;
 extern const char data_ov003_0217ed74[];
 extern const char data_ov003_0217eda8[];
 extern const char data_ov003_0217edc6[];
-extern "C" void func_02080654(void*, SafeAllocator*, const char*);
+extern "C" void QueueMenuLayoutLoad_0207f914(void*, SafeAllocator*, const char*);
 #else
 enum { Enum_ov003_02174a80_2096 = 0x830, Enum_ov003_02174a80_2164 = 0x874, Enum_ov003_02174a80_2008 = 0x7d8, Enum_ov003_02174a80_728 = 0x2d8, Enum_ov003_02174a80_1721 = 0x9a0 - 0x2e7 };
 #endif
@@ -130,7 +130,7 @@ struct TextWindow_0204c7a8;
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocator*, int, unsigned int);
 struct Struct_0207f914;
 #if !defined(jpn)
-extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int, int);
 #endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
@@ -305,9 +305,9 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
         Struct_ov003_02174a80_7* allocatorsForMenuLayout = shop->pAllocators_4_;
         allocatorsForMenuLayout->allocators_0_[5].Reset();
 #if defined(jpn)
-        func_02080654(shop->pMenuLayout_89c_, &allocatorsForMenuLayout->allocators_0_[5], data_ov003_0217eda8);
+        QueueMenuLayoutLoad_0207f914(shop->pMenuLayout_89c_, &allocatorsForMenuLayout->allocators_0_[5], data_ov003_0217eda8);
 #else
-        func_0207f914((Struct_0207f914*)shop->pMenuLayout_89c_, (int)&allocatorsForMenuLayout->allocators_0_[5], (int)gShopMenuLayoutPath_ov003_02180b55, (int)gShopMenuLayoutFileNamePrefix_ov003_02180b6f);
+        QueueMenuLayoutLoad_0207f914((Struct_0207f914*)shop->pMenuLayout_89c_, (int)&allocatorsForMenuLayout->allocators_0_[5], (int)gShopMenuLayoutPath_ov003_02180b55, (int)gShopMenuLayoutFileNamePrefix_ov003_02180b6f);
 #endif
         shop->step_103f_++;
     } else if (shop->step_103f_ == 8) {

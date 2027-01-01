@@ -20,7 +20,7 @@ extern "C" int GetPartyMemberMotion_020342ac(GameObject*);
 extern "C" Struct_020793c0_2* func_02053c6c(unsigned char*);
 extern "C" int IsPlayerLoadingZone_02034340(void*);
 struct Struct_020793c0_3 { int unknown_0_, unknown_4_, unknown_8_; };
-extern "C" Struct_020793c0_3 func_02034104(GameObject*);
+extern "C" Struct_020793c0_3 GetGameObjectPosition_02034104(GameObject*);
 extern "C" int Vector3fix_Distance(const Vector3fix*, const Vector3fix*);
 // USA: FindPartyMemberInRange_020793c0
 extern "C" ARM short FindPartyMemberInRange_020793c0(Object3D* monster, int maxDistance) {
@@ -41,7 +41,7 @@ extern "C" ARM short FindPartyMemberInRange_020793c0(Object3D* monster, int maxD
         if (fieldMember->pStatus_130_->statusFlags_0_ & 1) continue;
         if ((int)fieldMember->battleCooldown_c3_ > 0) continue;
         if (IsPlayerLoadingZone_02034340(member)) continue;
-        Struct_020793c0_3 memberPosition = func_02034104(member);
+        Struct_020793c0_3 memberPosition = GetGameObjectPosition_02034104(member);
         if (Vector3fix_Distance((Vector3fix*)&memberPosition, &monster->position_) < maxDistance) return (short)i;
     }
     return -1;

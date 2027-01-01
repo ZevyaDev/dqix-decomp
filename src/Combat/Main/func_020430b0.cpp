@@ -11,14 +11,14 @@ enum { Enum_020430b0_6624 = 0x19e0, Enum_020430b0_7712 = 0x1e20,
 #endif
 
 struct Struct_020430b0;
-extern "C" void func_02043110(Struct_020430b0* arg0);
+extern "C" void CloseWindowFrameInstantly_02043110(Struct_020430b0* frame);
 
 // USA: ResetMessageWindowState_020430b0
 extern "C" ARM void ResetMessageWindowState_020430b0(MessageWindow_02021b84* messageWindow) {
     char* messageWindowBytes = (char*)messageWindow;
-    func_02043110((Struct_020430b0*)(messageWindowBytes + Enum_020430b0_6624));
+    CloseWindowFrameInstantly_02043110((Struct_020430b0*)(messageWindowBytes + Enum_020430b0_6624));
     *(void**)(messageWindowBytes + Enum_020430b0_7712) = messageWindowBytes + Enum_020430b0_2352;
-    func_02043110((Struct_020430b0*)(messageWindowBytes + Enum_020430b0_6624));
+    CloseWindowFrameInstantly_02043110((Struct_020430b0*)(messageWindowBytes + Enum_020430b0_6624));
     *(void**)(messageWindowBytes + Enum_020430b0_7712) = messageWindowBytes + Enum_020430b0_2324;
     messageWindow->isFrameVisible_19b1_ = 0;
     messageWindow->nextPageMarkerCounter_19ae_ = 0;

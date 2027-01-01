@@ -22,7 +22,7 @@ struct Struct_02077788 {
 
 extern "C" void* func_0202ae18(void);
 #if defined(jpn)
-extern "C" Vector3fix func_02034104(void* arg0);
+extern "C" Vector3fix GetGameObjectPosition_02034104(void* object);
 #else
 extern "C" Vector3fix func_020341e0(void* arg0);
 #endif
@@ -52,7 +52,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
     }
 
 #if defined(jpn)
-    Vector3fix memberPosition = func_02034104(member);
+    Vector3fix memberPosition = GetGameObjectPosition_02034104(member);
 #else
     Vector3fix memberPosition = func_020341e0(member);
 #endif
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
     }
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || protagonistIndex == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless)) {
 #if defined(jpn)
-        Vector3fix chasedMemberPosition = func_02034104(member);
+        Vector3fix chasedMemberPosition = GetGameObjectPosition_02034104(member);
 #else
         Vector3fix chasedMemberPosition = func_020341e0(member);
 #endif

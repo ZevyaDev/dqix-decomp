@@ -99,7 +99,7 @@ extern "C" int HitTestCursorWindowTouch_0205d97c(void* windowManager);
 extern "C" int UpdateKeyboard_ov003_0215f000(void* keyboard, int ticks);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void func_ov023_021e8270(void* arg0);
-extern "C" void func_ov012_021845f8(void* arg0);
+extern "C" void InitBannedWordChecker_ov012_021845f8(void* bannedWordChecker);
 extern "C" int HasBannedWord_ov012_02184d80(void* bannedWordChecker, char* text);
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8* windowManager, int isVisible, int windowId);
 extern "C" void func_020426bc(const char* text, char* outGlyphIndices, int font);
@@ -231,7 +231,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
                     GameState::GetInstance();
                     BackgroundLoader::AddLockGlobal();
                     BackgroundLoader::FreeAllocationsGlobal();
-                    func_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
+                    InitBannedWordChecker_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
                     int isGreetingRefused = HasBannedWord_ov012_02184d80(profileMenu->bannedWordChecker_1480_, profileMenu->pInputText_13d0_);
                     BackgroundLoader::RemoveLockGlobal();
                     if (isGreetingRefused)

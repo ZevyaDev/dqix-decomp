@@ -75,7 +75,7 @@ extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void func_020ca458(unsigned int, void*, unsigned int);
 #if !defined(jpn)
-extern "C" void func_ov016_0218c04c(char*, void*);
+extern "C" void PlayMovieFile_ov016_0218c04c(char*, void*);
 #endif
 
 #if !defined(jpn)
@@ -107,7 +107,7 @@ struct Struct_ov016_0219d0c0_8 {
 };
 
 struct BGLayer_02020cb8_6;
-extern "C" void func_ov016_0218ca98(char*);
+extern "C" void PlayMovieFile_ov016_0218c04c(char*);
 extern const char gTitleBGPath_ov016_jpn_0219cf00[];
 extern Struct_ov016_0219d0c0_8 data_ov016_0219d0c0;
 
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     data_ov016_0219d0c0.unknown_0_ = arg1;
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, 0);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, 0);
-    func_ov016_0218ca98(arg0);
+    PlayMovieFile_ov016_0218c04c(arg0);
     SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
 }
 #else
@@ -326,7 +326,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     data_ov016_0219d0c0.pAllocator_8_ = arg1;
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, 0);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, 0);
-    func_ov016_0218c04c(arg0, arg4);
+    PlayMovieFile_ov016_0218c04c(arg0, arg4);
     SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
 }
 #endif

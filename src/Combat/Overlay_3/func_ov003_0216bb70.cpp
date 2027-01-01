@@ -49,9 +49,9 @@ extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, SafeAllocator* all
 extern "C" int UpdateInn_ov003_0215c924(void* inn, unsigned int tickCount);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 #if defined(jpn)
-extern "C" void func_ov003_0216d8d4(Struct_ov003_0216bb70* arg0, int arg1);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(Struct_ov003_0216bb70* reception, int stringId);
 #else
-extern "C" void func_ov003_0216d8d4(Struct_ov003_0216bb70* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(Struct_ov003_0216bb70* reception, int stringId, int insertedStringId, int secondNumber, int firstNumber);
 #endif
 
 // USA: UpdateInnReceptionStay_ov003_0216bb70
@@ -92,9 +92,9 @@ extern "C" ARM void UpdateInnReceptionStay_ov003_0216bb70(Struct_ov003_0216bb70*
         reception->entryMode_a_ = 3;
         GetMessageWindow_020421a0()->isOpen_998_ = 1;
 #if defined(jpn)
-        func_ov003_0216d8d4(reception, 0x29);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29);
 #else
-        func_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
 #endif
         reception->state_4_ = 1;
         reception->step_6_ = 0;

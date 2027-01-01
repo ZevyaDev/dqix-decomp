@@ -115,9 +115,9 @@ extern "C" int GetMonsterListItemCount_02097420(Struct_02097420*);
 extern "C" Struct_ov014_02184f78* GetMonsterListItems_02097418(Struct_02097418*);
 extern "C" void CopyCapitalizedText_0206819c(const char*, char*, int);
 #if defined(jpn)
-extern "C" void func_02080654(Struct_0207f914*, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int);
 #else
-extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int, int);
 extern "C" void SetMenuLayoutTextAlignment_02080798(void*, int, int);
 #endif
 extern "C" void GetAllDefeatedMonsterListEntries_020abf38(void*);
@@ -219,9 +219,9 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
             SafeAllocator* layoutAllocators = defeatedMonsterList->pAllocators_b4_;
             layoutAllocators[2].Reset();
 #if defined(jpn)
-            func_02080654((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)data_ov014_0218a534);
+            QueueMenuLayoutLoad_0207f914((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)data_ov014_0218a534);
 #else
-            func_0207f914((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)gDefeatedMonsterListMenuLayoutPath_ov014_02189734, (int)gDefeatedMonsterListMenuLayoutFileNamePrefix_ov014_0218974d);
+            QueueMenuLayoutLoad_0207f914((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)gDefeatedMonsterListMenuLayoutPath_ov014_02189734, (int)gDefeatedMonsterListMenuLayoutFileNamePrefix_ov014_0218974d);
 #endif
             defeatedMonsterList->stateStep_17b_++;
         }

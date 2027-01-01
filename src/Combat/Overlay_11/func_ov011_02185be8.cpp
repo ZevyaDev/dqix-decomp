@@ -22,11 +22,11 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" ARM void* ConstructSpriteSetMenuObject_ov011_02185ce0(void* object);
 #if defined(jpn)
-// JPN: ConstructSpriteSetMenuObject_ov011_02185ce0 is inlined, the object is 0x84 bytes and func_ov023_021fa760 takes 6 arguments.
+// JPN: ConstructSpriteSetMenuObject_ov011_02185ce0 is inlined, the object is 0x84 bytes and InitSpriteSetMenuObject_ov023_021fa760 takes 6 arguments.
 extern int data_ov023_021fddfc;
-extern "C" ARM int func_ov023_021fa760(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" ARM int InitSpriteSetMenuObject_ov023_021fa760(void* object, void* menu, int id, int heapId, int arg4, int arg5);
 #else
-extern "C" ARM int func_ov023_021fa760(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" ARM int InitSpriteSetMenuObject_ov023_021fa760(void* object, void* menu, int id, int heapId, int arg4, int arg5, int isSubScreen);
 #endif
 
 struct MenuObjectList_ov004_0215c30c;
@@ -77,9 +77,9 @@ extern "C" ARM int func_ov011_02185be8(struct Struct_ov011_02185be8_2* arg0) {
     memcpy(var6, &var7, sizeof(Struct_ov011_02185be8));
 
 #if defined(jpn)
-    if (func_ov023_021fa760(var6, var4, var0, var1, var2, var3) == 0) {
+    if (InitSpriteSetMenuObject_ov023_021fa760(var6, var4, var0, var1, var2, var3) == 0) {
 #else
-    if (func_ov023_021fa760(var6, var4, var0, var1, 0, var2, var3) == 0) {
+    if (InitSpriteSetMenuObject_ov023_021fa760(var6, var4, var0, var1, 0, var2, var3) == 0) {
 #endif
         ((OBJSpriteSet*)(var7.unknown_24_))->Destroy();
         return 0;

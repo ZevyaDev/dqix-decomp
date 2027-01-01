@@ -7,7 +7,7 @@ extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
@@ -27,7 +27,7 @@ extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* b
     AppendXPositionTag_02041a28(buffer, 0xf);
     struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(menu + 0x8);
     var0 = ((int)((StringList*)(stringList))->GetString(0x109a));
-    func_02041fac(buffer, var0, 0x10);
+    AppendTitleTag_02041fac(buffer, var0, 0x10);
 
     char* separatorBase;
     int i;
@@ -59,7 +59,7 @@ extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* b
     var7 = ((int)((StringList*)(stringList))->GetString(0x109a));
     int titleWidth = func_020420e8((const char*)var7, 0);
     AppendXPositionTag_02041a28(buffer, (0x78 - titleWidth) >> 1);
-    func_02041fac(buffer, var7, 0x10);
+    AppendTitleTag_02041fac(buffer, var7, 0x10);
 
     char* separatorBase;
     int i;

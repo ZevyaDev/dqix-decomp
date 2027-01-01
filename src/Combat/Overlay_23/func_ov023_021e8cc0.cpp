@@ -6,7 +6,7 @@ struct Struct_ov023_021e802c { char unknown_0_[0x5d8]; char* pText_5d8_; char un
 
 #if defined(jpn)
 #include "std_library_functions.h"
-extern "C" void func_02041a5c(char*, int);
+extern "C" void AppendYPositionTag_02041a5c(char*, int);
 struct StringList_02072a68_2;
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" int AppendPositionTag_02041a90(char*, int, int);
@@ -19,7 +19,7 @@ extern "C" ARM void AppendPlayerInfoPanelProfileText_ov023_021e8cc0(struct Struc
     char* profileText = panel->pProfileText_5fc_;
     if (profileText == 0) return;
     text = panel->pText_5d8_;
-    func_02041a5c(text, 8);
+    AppendYPositionTag_02041a5c(text, 8);
     text += strlen(text);
     for (int i = 1; i <= 2; ++i) {
         char* mark = strstr(profileText, FindStringInList_02072a68(*(StringList_02072a68_2**)((char*)panel + 0x5f4), 0));

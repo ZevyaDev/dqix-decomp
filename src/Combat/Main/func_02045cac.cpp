@@ -3,10 +3,9 @@
 
 struct Struct_0204166c;
 #if defined(jpn)
-extern "C" void func_02041bbc(struct Struct_0204166c* arg0);
-#define func_020416c0 func_02041bbc
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 #else
-extern "C" void func_020416c0(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 #endif
 
 struct TextureVRAMArea_0203d028;
@@ -47,7 +46,7 @@ extern "C" ARM void ClearMessageGlyphs_02045cac(struct MessageWindow_02045cac* w
 #else
     for (int slot = 0; slot < 0x80; slot++) {
 #endif
-        func_020416c0((struct Struct_0204166c*)(window->glyphSlots_9b8_ + slot * 0x1c));
+        ClearGlyphEntry_020416c0((struct Struct_0204166c*)(window->glyphSlots_9b8_ + slot * 0x1c));
         window->glyphSlotUseCounts_17b8_[slot] = 0;
     }
     if (window->pTextureArena_1e28_ != NULL) {

@@ -80,7 +80,7 @@ extern "C" int GetSkillMaxHPBonus_020862a8(unsigned char* memberData);
 extern "C" int GetSkillMaxMPBonus_02086314(unsigned char* memberData);
 extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
-extern "C" void func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" void AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
@@ -180,7 +180,7 @@ extern "C" ARM void BuildAttributesIncreasedText_ov023_021d94e4(Struct_ov023_021
 #else
     const char* title = ((StringList*)(resultPanel->pStringList_0_))->GetString(0x7602);
     AppendPositionTag_02041a90(textBuffer, (0xd0 - func_020420e8(title, 0)) >> 1, 1);
-    func_02041fac(textBuffer, (int)title, 0x10);
+    AppendTitleTag_02041fac(textBuffer, (int)title, 0x10);
     int statIndex;
     const char* rowFormat = ((StringList*)(resultPanel->pStringList_0_))->GetString(0x7603);
     statIndex = rowCount - 1;

@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_ov012_0218adac func_ov012_0218bba0
 enum {
     Enum_ov012_02186e38_4976 = 0x1340,
     Enum_ov012_02186e38_5024 = 0x1368,
@@ -65,9 +64,9 @@ extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(char* menu);
 extern "C" int GetSavedProfileLocationIndex_ov012_0218432c(int locationCategory);
 extern "C" int ChangeProfileMenuPageByTouch_ov023_021e6448(void* profileMenu);
 #if defined(jpn)
-extern "C" void func_ov012_0218adac(void*, int, int);
+extern "C" void RebuildProfilePage_ov012_0218adac(void*, int, int);
 #else
-extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(void* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 #endif
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 
@@ -108,9 +107,9 @@ extern "C" ARM void UpdateProfileCountryWindow_ov012_02186e38(char* profileMenu)
 		profile->locationId_5_1_ = *(unsigned int*)(profileMenu + Enum_ov012_02186e38_5084) + Enum_ov012_02186e38_310;
 
 #if defined(jpn)
-		func_ov012_0218adac(profileMenu, 0, -1);
+		RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1);
 #else
-		func_ov012_0218adac(profileMenu, 0, -1, 0);
+		RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
 		CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
 		return;

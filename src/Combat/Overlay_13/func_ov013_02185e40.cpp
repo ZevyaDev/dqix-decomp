@@ -10,7 +10,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if defined(jpn)
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" unsigned int strlen(const char*);
-extern "C" int func_02041fac(char*, const char*, int);
+extern "C" int AppendTitleTag_02041fac(char*, const char*, int);
 extern char data_ov013_02188d4c[];
 #else
 extern "C" void ClearMessageParams_02046380(void);
@@ -50,13 +50,13 @@ struct Struct_ov013_021846a0_2 {
 };
 
 struct Struct_0201099c_3;
-extern "C" ARM int func_02041a5c(char* arg0, int arg1);
+extern "C" ARM int AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" ARM int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" ARM int AppendXOffsetTag_02041acc(char* buffer, int xOffset);
 extern "C" ARM int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" ARM int AppendText_02042058(char* buffer, const char* text);
 #if !defined(jpn)
-extern "C" ARM int func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" ARM int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 #endif
 extern "C" void* GetMessageWindow_020421a0(void);
 
@@ -109,7 +109,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
         int revocationColor = 5;
         if (allocationWindows->unknown_6b8_ == 0xa) revocationColor = 0xd;
 
-        func_02041a5c(header, 4);
+        AppendYPositionTag_02041a5c(header, 4);
         AppendText_02042058(header, allocationWindows->unknown_6a4_);
         AppendXOffsetTag_02041acc(header, 0x10);
         AppendTextColorTag_02041e70(header, revocationColor);
@@ -124,7 +124,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
         sprintf(levelDigits, &gDecimalFormat_ov013_02187e3c, allocationWindows->unknown_6b0_);
         AppendText_02042058(header, levelDigits);
     } else {
-        func_02041a5c(header, 4);
+        AppendYPositionTag_02041a5c(header, 4);
         AppendText_02042058(header, allocationWindows->unknown_6a4_);
         AppendXOffsetTag_02041acc(header, 0x12);
         int levelLabel = ((int)GetGameString((eGameString)(0x3f3)));
@@ -152,9 +152,9 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     AppendText_02042058(buffer, header);
 #endif
 #if defined(jpn)
-    func_02041fac(buffer, &gEmptyTitleText_ov013_02187e44, 0x10);
+    AppendTitleTag_02041fac(buffer, &gEmptyTitleText_ov013_02187e44, 0x10);
 #else
-    func_02041fac(buffer, (int)&gEmptyTitleText_ov013_02187e44, 0x10);
+    AppendTitleTag_02041fac(buffer, (int)&gEmptyTitleText_ov013_02187e44, 0x10);
 #endif
 
     void* messageWindow = GetMessageWindow_020421a0();

@@ -110,9 +110,9 @@ extern "C" int GetPartyMemberPanelHPLevel_ov000_02174e34(int, int);
 extern "C" Struct_0203c1c8* GetPartyMemberPanelNameText_ov000_02174e1c(void*, int);
 extern "C" int GetPanelCommandTargetScope_ov000_02171ffc(Struct_ov000_02180ca8_5*);
 #if defined(jpn)
-extern "C" void func_0203c1c8(Struct_0203c1c8*, int);
+extern "C" void DrawSpriteText_0203c1c8(Struct_0203c1c8*, int);
 #else
-extern "C" void func_0203c1c8(Struct_0203c1c8*);
+extern "C" void DrawSpriteText_0203c1c8(Struct_0203c1c8*);
 #endif
 extern const int data_ov000_02183674[11];
 static inline int inline_ov000_02180ca8(int arg0)  { return arg0 >= 0 && arg0 <= 3; }
@@ -248,9 +248,9 @@ extern "C" ARM void DrawPanelCommandStatus_ov000_02180ca8(Struct_ov000_02180ca8_
             targetText->unknown1_0_ = textX;
             targetText->y_4_ = targetTextYs[i];
 #if defined(jpn)
-            func_0203c1c8(targetText, 0xa);
+            DrawSpriteText_0203c1c8(targetText, 0xa);
 #else
-            func_0203c1c8(targetText);
+            DrawSpriteText_0203c1c8(targetText);
 #endif
             targetText->priority_10_ = 1;
         }
@@ -300,9 +300,9 @@ extern "C" ARM void DrawPanelCommandStatus_ov000_02180ca8(Struct_ov000_02180ca8_
             waitingText->unknown1_0_ = textXs[i];
             waitingText->y_4_ = textYs[i];
 #if defined(jpn)
-            func_0203c1c8(waitingText, 0xa);
+            DrawSpriteText_0203c1c8(waitingText, 0xa);
 #else
-            func_0203c1c8(waitingText);
+            DrawSpriteText_0203c1c8(waitingText);
 #endif
             waitingText->paletteIndex_8_ = paletteIndices[i];
             waitingText->priority_10_ = 1;

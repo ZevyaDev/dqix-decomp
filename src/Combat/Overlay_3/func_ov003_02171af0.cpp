@@ -6,7 +6,7 @@ enum { Enum_ov003_02171af0_1836 = 0x72c };
 #endif
 
 #if defined(jpn)
-extern "C" void func_ov003_021714f0(void*);
+extern "C" void SendTagModeGuestRecord_ov003_02172518(void*);
 #endif
 #include "GameState/GameState.h"
 
@@ -24,7 +24,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 #if !defined(jpn)
-extern "C" void func_ov003_02172518(struct Struct_ov003_021714f0* arg0, int arg1);
+extern "C" void SendTagModeGuestRecord_ov003_02172518(struct Struct_ov003_021714f0* tagMode, int isReceiverNotJapanese);
 #endif
 
 struct Struct_ov003_02171af0 {
@@ -61,10 +61,10 @@ extern "C" ARM void func_ov003_02171af0(struct Struct_ov003_02171af0* arg0) {
     UpdateLocalWirelessPlayerCount_0202c288(var1);
 
 #if defined(jpn)
-    func_ov003_021714f0(arg0);
+    SendTagModeGuestRecord_ov003_02172518(arg0);
 #else
     int var3 = arg0->unknown_1b1_6_ ? 1 : 0;
-    func_ov003_02172518((struct Struct_ov003_021714f0*)arg0, var3);
+    SendTagModeGuestRecord_ov003_02172518((struct Struct_ov003_021714f0*)arg0, var3);
 #endif
     arg0->state_0_ = 7;
 }

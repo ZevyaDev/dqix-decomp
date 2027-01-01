@@ -10,10 +10,10 @@ struct Struct_020430b0 {
     struct Struct_02043110* pFrameRect_440_;
 };
 
-// USA: func_02043110
-extern "C" ARM void func_02043110(struct Struct_020430b0* arg0) {
-    struct Struct_02043110* var0 = arg0->pFrameRect_440_;
-    if (var0 != 0) {
-        var0->state_8_ = 0;
+// USA: CloseWindowFrameInstantly_02043110
+extern "C" ARM void CloseWindowFrameInstantly_02043110(struct Struct_020430b0* frame) {
+    struct Struct_02043110* frameRect = frame->pFrameRect_440_;
+    if (frameRect != 0) {
+        frameRect->state_8_ = 0;
     }
 }

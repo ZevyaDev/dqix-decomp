@@ -47,9 +47,9 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18();
 extern "C" void* func_020d6c00(void);
 #if defined(jpn)
-extern "C" void func_ov003_0216d8d4(char* arg0, int arg1);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(char* reception, int stringId);
 #else
-extern "C" void func_ov003_0216d8d4(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(char* reception, int stringId, int insertedStringId, int secondNumber, int firstNumber);
 #endif
 extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
 
     short var7 = *(short*)(reception + 0xa);
     if (var7 == 1) {
-        func_ov003_0216d8d4(reception, 0x41);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x41);
         *(unsigned char*)(var2 + 0x1000 + 0x7e2) = 1;
         *(int*)(var2 + 0x86c) = 2;
         *(int*)(var2 + 0x868) = 1;
@@ -188,9 +188,9 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         struct TreasureMapMetadata var8;
         GetCanvassMapAndChoosingFlag_020119f8((char*)var0, &var8);
         if (var8.GetMapType() != 0) {
-            func_ov003_0216d8d4(reception, 0x4a);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4a);
         } else {
-            func_ov003_0216d8d4(reception, 0x43);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x43);
         }
         *(short*)(reception + 6) = 0x12c;
         *(unsigned char*)(var2 + 0x1000 + 0x7e2) = 1;
@@ -203,30 +203,30 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
     if (var9 == 0) {
         SetMessageString_02046574((Struct_02046574_2*)var2, 0, *(char**)((char*)((GameState*)var0)->GetUnknownGameObject() + 0x134));
         if (inline_ov003_0216c00c_7(var4) == 0) {
-            func_ov003_0216d8d4(reception, 0x47);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x47);
             *(short*)(reception + 6) = 0x63;
         } else if (IsLocalWirelessOn_0202b7d8((int*)var5) != 0) {
-            func_ov003_0216d8d4(reception, 0x3f);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x3f);
             *(short*)(reception + 6) = 0x63;
         } else {
-            func_ov003_0216d8d4(reception, 0x2b);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2b);
             *(short*)(reception + 6) = 1;
             ClearCanvassMap_02011a40((char*)var0);
         }
     } else if (var9 == 1) {
         if (*(int*)(var2 + 0x870) != 3) return;
         if ((&((struct Struct_ov003_0216c00c_15*)var0)->unknown_3c_.unknown_5400_)->isProfileSet_3_2_ != 0) {
-            func_ov003_0216d8d4(reception, 0x2d);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2d);
             *(short*)(reception + 6) = 3;
         } else {
-            func_ov003_0216d8d4(reception, 0x2c);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2c);
             *(short*)(reception + 6) = 2;
         }
     } else if (var9 == 2) {
         if (*(int*)(var2 + 0x870) != 0) return;
         if (GetMessageChoice_020457e0(var2) == 1) {
             *(int*)(var2 + 0x868) = 1;
-            func_ov003_0216d8d4(reception, 0x40);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x40);
             *(short*)(reception + 6) = 3;
             struct Struct_0203d028_3* var10 = (Struct_0203d028_3*)((GameState*)var0)->GetProtagonist();
             if (var10 != 0) {
@@ -248,47 +248,47 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(int*)(var2 + 0x868) = 1;
         if (GetMessageChoice_020457e0(var2) == 1) {
             if (GetTreasureMapCount_02011804((GameState*)var0) != 0) {
-                func_ov003_0216d8d4(reception, 0x4c);
+                StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4c);
                 *(short*)(reception + 6) = 0x64;
             } else {
-                func_ov003_0216d8d4(reception, 0x5e);
+                StartInnReceptionMessage_ov003_0216d8d4(reception, 0x5e);
                 *(short*)(reception + 6) = 0x12c;
             }
         } else {
-            func_ov003_0216d8d4(reception, 0x2f);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2f);
             *(short*)(reception + 6) = 0x67;
         }
     } else if (var9 == 0x67) {
         if (*(int*)(var2 + 0x870) != 3) return;
         *(int*)(var2 + 0x868) = 1;
         if (GetTreasureMapCount_02011804((GameState*)var0) != 0) {
-            func_ov003_0216d8d4(reception, 0x4d);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4d);
             *(short*)(reception + 6) = 0x64;
         } else {
-            func_ov003_0216d8d4(reception, 0x5e);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x5e);
             *(short*)(reception + 6) = 0x12c;
         }
     } else if (var9 == 0x64) {
         if (*(int*)(var2 + 0x870) != 0) return;
         *(int*)(var2 + 0x868) = 1;
         if (GetMessageChoice_020457e0(var2) == 1) {
-            func_ov003_0216d8d4(reception, 0x48);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x48);
             *(short*)(reception + 6) = 0x12c;
         } else {
-            func_ov003_0216d8d4(reception, 0x49);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x49);
             *(short*)(reception + 6) = 0x65;
         }
     } else if (var9 == 4) {
         if (*(int*)(var2 + 0x870) != 0) return;
         *(int*)(var2 + 0x868) = 1;
         if (GetMessageChoice_020457e0(var2) == 1) {
-            func_ov003_0216d8d4(reception, 0x32);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32);
             *(short*)(reception + 6) = 0x63;
         } else if (GetTreasureMapCount_02011804((GameState*)var0) != 0) {
-            func_ov003_0216d8d4(reception, 0x39);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x39);
             *(short*)(reception + 6) = 0x65;
         } else {
-            func_ov003_0216d8d4(reception, 0x30);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30);
             *(short*)(reception + 6) = 5;
         }
     } else if (var9 == 0x65) {
@@ -303,10 +303,10 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         if (*(int*)(var2 + 0x870) != 0) return;
         *(int*)(var2 + 0x868) = 1;
         if (GetMessageChoice_020457e0(var2) == 1) {
-            func_ov003_0216d8d4(reception, 0x32);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32);
             *(short*)(reception + 6) = 0x63;
         } else {
-            func_ov003_0216d8d4(reception, 0x30);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30);
             *(short*)(reception + 6) = 5;
         }
     } else if (var9 == 5) {
@@ -407,28 +407,28 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         }
     } else if (var9 == 7) {
         if (*(int*)(var2 + 0x870) != 3) return;
-        func_ov003_0216d8d4(reception, 0x35);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x35);
         *(short*)(reception + 6) = 0x62;
     } else if (var9 == 8) {
         if (*(int*)(var2 + 0x870) != 3) return;
         if (*(unsigned char*)(reception + 0x1000 + 0x27d) != 0) {
             *(unsigned char*)(reception + 0x1000 + 0x27d) = 0;
-            func_ov003_0216d8d4(reception, 0x42);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x42);
         } else {
-            func_ov003_0216d8d4(reception, 0x35);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x35);
         }
         *(short*)(reception + 6) = 0x62;
     } else if (var9 == 9) {
         if (*(int*)(var2 + 0x870) != 3) return;
-        func_ov003_0216d8d4(reception, 0x36);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x36);
         *(short*)(reception + 6) = 0x62;
     } else if (var9 == 0xa) {
         if (*(int*)(var2 + 0x870) != 3) return;
-        func_ov003_0216d8d4(reception, 0x37);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x37);
         *(short*)(reception + 6) = 8;
     } else if (var9 == 0xb) {
         if (*(int*)(var2 + 0x870) != 3) return;
-        func_ov003_0216d8d4(reception, 0x38);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x38);
         *(short*)(reception + 6) = 8;
     } else if (var9 == 0xc) {
         FontLoader_0208cb08* var29 = GetFontLoader_02094a00();
@@ -445,12 +445,12 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
         if (*(unsigned char*)(reception + 0x1000 + 0x279) != 0) {
             *(int*)(var2 + 0x868) = 1;
-            func_ov003_0216d8d4(reception, 0x4b);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4b);
             *(short*)(reception + 6) = 0x62;
             return;
         }
         *(int*)(var2 + 0x868) = 1;
-        func_ov003_0216d8d4(reception, 0x33);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x33);
         unsigned char var33 = *(unsigned char*)(reception + 0x1000 + 0x27e);
         if (var33 == 0) {
             *(short*)(reception + 6) = 9;
@@ -471,11 +471,11 @@ phase2:;
         if (*(int*)(var2 + 0x870) != 0) return;
         *(int*)(var2 + 0x868) = 1;
         if (GetMessageChoice_020457e0(var2) == 1) {
-            func_ov003_0216d8d4(reception, 0x32);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32);
             *(short*)(reception + 6) = 0x63;
         } else {
             ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)(reception + 0x29c + 0x1000));
-            func_ov003_0216d8d4(reception, 0xc8);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0xc8);
             *(short*)(reception + 6) = 0x12e;
             SetGlobalFlags_020466e4((unsigned int*)var6, 0x80);
         }
@@ -486,7 +486,7 @@ phase2:;
         BackgroundLoader::AddLockGlobal();
         if (UpdateSaveProgress_020aad1c((int)(reception + 0x29c + 0x1000), (int)g_fileScratchSpace, 8, 0) == 1) {
             *(unsigned char*)(reception + 0x1000 + 0x27c) &= ~4;
-            func_ov003_0216d8d4(reception, 0xc9);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0xc9);
             *(short*)(reception + 6) = 0x12f;
             BackgroundLoader::RemoveLockGlobal();
         }
@@ -494,11 +494,11 @@ phase2:;
     } else if (var9 == 0x12f) {
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var6, 0x80);
         if (*(int*)(var2 + 0x870) != 3) return;
-        func_ov003_0216d8d4(reception, 0x30);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30);
         *(short*)(reception + 6) = 5;
         return;
     } else if (var9 == 0x130) {
-        func_ov003_0216d8d4(reception, 0x30);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30);
         *(short*)(reception + 6) = 5;
         return;
     } else if (var9 == 0xd) {
@@ -559,7 +559,7 @@ phase2:;
         short var43 = GetWirelessLegacyBossID_ov017_021b1fa8(var42) + 0x64;
         SetMessageString_02046574((Struct_02046574_2*)var2, 5, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(var43)));
         *(int*)(var2 + 0x868) = 1;
-        func_ov003_0216d8d4(reception, 0x4f);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4f);
         *(short*)(reception + 6) = 0x10;
         return;
     } else if (var9 == 0x10) {
@@ -597,7 +597,7 @@ phase2:;
             *(short*)(reception + 6) = 0x13;
             char* var51 = (char*)GetMessageWindow_020421a0();
             *(int*)(var51 + 0x868) = 1;
-            func_ov003_0216d8d4(reception, 0x72);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x72);
             *(int*)(var2 + 0x218) = 1;
         } else {
             void* var52 = GetGameResources();
@@ -664,7 +664,7 @@ phase2:;
     } else if (var9 == 0x63) {
         if (*(int*)(var2 + 0x870) != 3) return;
         *(int*)(var2 + 0x868) = 1;
-        func_ov003_0216d8d4(reception, 0x29);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29);
         *(short*)(reception + 6) = 0;
         *(short*)(reception + 4) = 2;
         *(short*)(reception + 6) = 0;
@@ -688,7 +688,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
 
     short entryMode = *(short*)(reception + 0xa);
     if (entryMode == 1) {
-        func_ov003_0216d8d4(reception, 0x41, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x41, -1, -1, -1);
         *(unsigned char*)(messageWindow + 0x1000 + 0x9b2) = 1;
         *(int*)(messageWindow + 0x99c) = 2;
         *(int*)(messageWindow + 0x998) = 1;
@@ -698,9 +698,9 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         struct TreasureMapMetadata canvassMap;
         GetCanvassMapAndChoosingFlag_020119f8((char*)gameState, &canvassMap);
         if (canvassMap.GetMapType() != 0) {
-            func_ov003_0216d8d4(reception, 0x4a, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4a, -1, -1, -1);
         } else {
-            func_ov003_0216d8d4(reception, 0x43, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x43, -1, -1, -1);
         }
         *(short*)(reception + 6) = 0x12c;
         *(unsigned char*)(messageWindow + 0x1000 + 0x9b2) = 1;
@@ -712,30 +712,30 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
     short step = *(short*)(reception + 6);
     if (step == 0) {
         if (inline_ov003_0216c00c_7(inline_ov003_0216c00c_4(zone)) == 0) {
-            func_ov003_0216d8d4(reception, 0x47, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x47, -1, -1, -1);
             *(short*)(reception + 6) = 0x63;
         } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0) {
-            func_ov003_0216d8d4(reception, 0x3f, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x3f, -1, -1, -1);
             *(short*)(reception + 6) = 0x63;
         } else {
-            func_ov003_0216d8d4(reception, 0x2b, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2b, -1, -1, -1);
             *(short*)(reception + 6) = 1;
             ClearCanvassMap_02011a40((char*)gameState);
         }
     } else if (step == 1) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
         if ((&((struct Struct_ov003_0216c00c_7*)gameState)->unknown_29c_.profile_5400_)->isProfileSet_3_2_ != 0) {
-            func_ov003_0216d8d4(reception, 0x2d, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2d, -1, -1, -1);
             *(short*)(reception + 6) = 3;
         } else {
-            func_ov003_0216d8d4(reception, 0x2c, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2c, -1, -1, -1);
             *(short*)(reception + 6) = 2;
         }
     } else if (step == 2) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
             *(int*)(messageWindow + 0x998) = 1;
-            func_ov003_0216d8d4(reception, 0x40, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x40, -1, -1, -1);
             *(short*)(reception + 6) = 3;
             struct Struct_0203d028_3* protagonist = (Struct_0203d028_3*)((GameState*)gameState)->GetProtagonist();
             if (protagonist != 0) {
@@ -759,47 +759,47 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(int*)(messageWindow + 0x998) = 1;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
             if (GetTreasureMapCount_02011804((GameState*)gameState) != 0) {
-                func_ov003_0216d8d4(reception, 0x4c, -1, -1, -1);
+                StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4c, -1, -1, -1);
                 *(short*)(reception + 6) = 0x64;
             } else {
-                func_ov003_0216d8d4(reception, 0x5e, -1, -1, -1);
+                StartInnReceptionMessage_ov003_0216d8d4(reception, 0x5e, -1, -1, -1);
                 *(short*)(reception + 6) = 0x12c;
             }
         } else {
-            func_ov003_0216d8d4(reception, 0x2f, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x2f, -1, -1, -1);
             *(short*)(reception + 6) = 0x67;
         }
     } else if (step == 0x67) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
         *(int*)(messageWindow + 0x998) = 1;
         if (GetTreasureMapCount_02011804((GameState*)gameState) != 0) {
-            func_ov003_0216d8d4(reception, 0x4d, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4d, -1, -1, -1);
             *(short*)(reception + 6) = 0x64;
         } else {
-            func_ov003_0216d8d4(reception, 0x5e, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x5e, -1, -1, -1);
             *(short*)(reception + 6) = 0x12c;
         }
     } else if (step == 0x64) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         *(int*)(messageWindow + 0x998) = 1;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
-            func_ov003_0216d8d4(reception, 0x48, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x48, -1, -1, -1);
             *(short*)(reception + 6) = 0x12c;
         } else {
-            func_ov003_0216d8d4(reception, 0x49, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x49, -1, -1, -1);
             *(short*)(reception + 6) = 0x65;
         }
     } else if (step == 4) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         *(int*)(messageWindow + 0x998) = 1;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
-            func_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
             *(short*)(reception + 6) = 0x63;
         } else if (GetTreasureMapCount_02011804((GameState*)gameState) != 0) {
-            func_ov003_0216d8d4(reception, 0x39, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x39, -1, -1, -1);
             *(short*)(reception + 6) = 0x65;
         } else {
-            func_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
             *(short*)(reception + 6) = 5;
         }
     } else if (step == 0x65) {
@@ -814,10 +814,10 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         *(int*)(messageWindow + 0x998) = 1;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
-            func_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
             *(short*)(reception + 6) = 0x63;
         } else {
-            func_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
             *(short*)(reception + 6) = 5;
         }
     } else if (step == 5) {
@@ -919,29 +919,29 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
     } else if (step == 7) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
         unsigned char canvassedCount = *(unsigned char*)(reception + 0x1000 + 0x3ee);
-        func_ov003_0216d8d4(reception, 0x35, -1, -1, canvassedCount);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x35, -1, -1, canvassedCount);
         *(short*)(reception + 6) = 0x62;
     } else if (step == 8) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
         if (*(unsigned char*)(reception + 0x1000 + 0x3ed) != 0) {
             *(unsigned char*)(reception + 0x1000 + 0x3ed) = 0;
-            func_ov003_0216d8d4(reception, 0x42, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x42, -1, -1, -1);
         } else {
             unsigned char canvassedCount = *(unsigned char*)(reception + 0x1000 + 0x3ee);
-            func_ov003_0216d8d4(reception, 0x35, -1, -1, canvassedCount);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x35, -1, -1, canvassedCount);
         }
         *(short*)(reception + 6) = 0x62;
     } else if (step == 9) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
-        func_ov003_0216d8d4(reception, 0x36, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x36, -1, -1, -1);
         *(short*)(reception + 6) = 0x62;
     } else if (step == 0xa) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
-        func_ov003_0216d8d4(reception, 0x37, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x37, -1, -1, -1);
         *(short*)(reception + 6) = 8;
     } else if (step == 0xb) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
-        func_ov003_0216d8d4(reception, 0x38, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x38, -1, -1, -1);
         *(short*)(reception + 6) = 8;
     } else if (step == 0xc) {
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
@@ -958,12 +958,12 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
         if (*(unsigned char*)(reception + 0x1000 + 0x3e9) != 0) {
             *(int*)(messageWindow + 0x998) = 1;
-            func_ov003_0216d8d4(reception, 0x4b, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4b, -1, -1, -1);
             *(short*)(reception + 6) = 0x62;
             return;
         }
         *(int*)(messageWindow + 0x998) = 1;
-        func_ov003_0216d8d4(reception, 0x33, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x33, -1, -1, -1);
         unsigned char canvassedCount = *(unsigned char*)(reception + 0x1000 + 0x3ee);
         if (canvassedCount == 0) {
             *(short*)(reception + 6) = 9;
@@ -984,11 +984,11 @@ phase2:;
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
         *(int*)(messageWindow + 0x998) = 1;
         if (GetMessageChoice_020457e0(messageWindow) == 1) {
-            func_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x32, -1, -1, -1);
             *(short*)(reception + 6) = 0x63;
         } else {
             ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)(reception + 0xc + 0x1400));
-            func_ov003_0216d8d4(reception, 0xc8, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0xc8, -1, -1, -1);
             *(short*)(reception + 6) = 0x12e;
             SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x80);
         }
@@ -999,7 +999,7 @@ phase2:;
         BackgroundLoader::AddLockGlobal();
         if (UpdateSaveProgress_020aad1c((int)(reception + 0xc + 0x1400), (int)g_fileScratchSpace, 8, 0) == 1) {
             *(unsigned char*)(reception + 0x1000 + 0x3ec) &= ~4;
-            func_ov003_0216d8d4(reception, 0xc9, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0xc9, -1, -1, -1);
             *(short*)(reception + 6) = 0x12f;
             BackgroundLoader::RemoveLockGlobal();
         }
@@ -1007,11 +1007,11 @@ phase2:;
     } else if (step == 0x12f) {
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x80);
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
-        func_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
         *(short*)(reception + 6) = 5;
         return;
     } else if (step == 0x130) {
-        func_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x30, -1, -1, -1);
         *(short*)(reception + 6) = 5;
         return;
     } else if (step == 0xd) {
@@ -1071,7 +1071,7 @@ phase2:;
         *(int*)(messageWindow + 0x998) = 1;
         int bossID = GetWirelessLegacyBossID_ov017_021b1fa8(legacyBossGift);
         int level = GetWirelessLegacyBossLevel_ov017_021b1fb0(legacyBossGift);
-        func_ov003_0216d8d4(reception, 0x4f, bossID + 0x64, level, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x4f, bossID + 0x64, level, -1);
         *(short*)(reception + 6) = 0x10;
         return;
     } else if (step == 0x10) {
@@ -1109,7 +1109,7 @@ phase2:;
             *(short*)(reception + 6) = 0x13;
             char* messageWindowForMapLimit = (char*)GetMessageWindow_020421a0();
             *(int*)(messageWindowForMapLimit + 0x998) = 1;
-            func_ov003_0216d8d4(reception, 0x72, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x72, -1, -1, -1);
             *(int*)(messageWindow + 0x2c8) = 1;
         } else {
             void* gameResources = GetGameResources();
@@ -1181,7 +1181,7 @@ phase2:;
     } else if (step == 0x63) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
         *(int*)(messageWindow + 0x998) = 1;
-        func_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
         *(short*)(reception + 6) = 0;
         *(short*)(reception + 4) = 2;
         *(short*)(reception + 6) = 0;

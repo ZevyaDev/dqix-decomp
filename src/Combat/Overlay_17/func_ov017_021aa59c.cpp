@@ -20,9 +20,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define func_02046c78 func_02047a98
-#endif
 
 struct AllocatorUnion;
 struct Struct_0201bdac_4;
@@ -63,7 +60,7 @@ extern "C" void ReleaseDeadPartyMenuTask_ov017_021aaf08(void* task);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsPartyDead_02086b98(struct Struct_0201bdac_4* party);
 extern "C" void EndDeadPartyMenuTask_ov017_021ab010(void* task, int isMusicRestartAllowed);
-extern "C" int func_02046c78(struct Struct_02046c78* arg0);
+extern "C" int CountQueueNodes_02046c78(struct Struct_02046c78* queue);
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -72,9 +69,9 @@ extern "C" void InitKeyRepeat_02081ee4(struct KeyRepeat_02081ee4* keyRepeat, str
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 #if defined(jpn)
-extern "C" void func_02080654(struct Struct_0207f914* arg0, int arg1, int arg2);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2);
 #else
-extern "C" void func_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int archivePath, int fileNamePrefix);
 #endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void* menuLayout);
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(struct MenuLayout_0207f7f0* menuLayout, struct TextWindow_0207f7f0_2* windows, int windowCount);
@@ -182,7 +179,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
         EndDeadPartyMenuTask_ov017_021ab010(task, 1);
         return;
     }
-    if (func_02046c78(taskQueue) > 1) {
+    if (CountQueueNodes_02046c78(taskQueue) > 1) {
         ReleaseDeadPartyMenuTask_ov017_021aaf08(task);
         task->isFinished_1_ = 1;
         return;
@@ -260,9 +257,9 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
             task->loadTaskId_50_ = -1;
             ResetMenuLayout_0207f84c(task->pMenuLayout_18_);
 #if defined(jpn)
-            func_02080654((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)data_ov017_021d7def);
+            QueueMenuLayoutLoad_0207f914((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)data_ov017_021d7def);
 #else
-            func_0207f914((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)gDeadPartyMenuLayoutPath_ov017_021d7883, (int)gDeadPartyMenuLayoutFileNamePrefix_ov017_021d789c);
+            QueueMenuLayoutLoad_0207f914((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)gDeadPartyMenuLayoutPath_ov017_021d7883, (int)gDeadPartyMenuLayoutFileNamePrefix_ov017_021d789c);
 #endif
             task->step_14_ = 2;
         }

@@ -23,7 +23,7 @@
 enum { Enum_ov003_021560e4_464 = 0x1cc, Enum_ov003_021560e4_1820 = 0x50c, Enum_ov003_021560e4_2456 = 0x868, Enum_ov003_021560e4_32 = 0x20, Enum_ov003_021560e4_44 = 0x2c, Enum_ov003_021560e4_46 = 0x2e };
 extern "C" void SetMessageString_02046574(void*, int, char*);
 extern "C" void StartMessage_0204500c(void*, void*, int);
-extern "C" void func_02080654(void*, void*, const char*);
+extern "C" void QueueMenuLayoutLoad_0207f914(void*, void*, const char*);
 extern const char data_ov003_0217e554[];
 extern const char data_ov003_0217e56e[];
 extern const char data_ov003_0217e595[];
@@ -56,7 +56,7 @@ void ClearTimedMessageQueue_020d7aa0(void*);
 void InitPartyMemberNoun_020e4bf4(void*, int);
 void func_020807c4(void*, int, short*, short*);
 #if !defined(jpn)
-void func_0207f914(void*, void*, const char*, const char*);
+void QueueMenuLayoutLoad_0207f914(void*, void*, const char*, const char*);
 #endif
 int IsAbbeyMemberCursed_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
@@ -282,9 +282,9 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             allocators = (char*)abbey->pAllocators_0_;
             _ZN13SafeAllocator5ResetEv(allocators + 0x28);
 #if defined(jpn)
-            func_02080654(abbey->pMenuLayout_18_, allocators + 0x28, data_ov003_0217e595);
+            QueueMenuLayoutLoad_0207f914(abbey->pMenuLayout_18_, allocators + 0x28, data_ov003_0217e595);
 #else
-            func_0207f914(abbey->pMenuLayout_18_, allocators + 0x28, gAbbeyMenuLayoutPath_ov003_0217fd46, gAbbeyMenuLayoutFileNamePrefix_ov003_0217fd60);
+            QueueMenuLayoutLoad_0207f914(abbey->pMenuLayout_18_, allocators + 0x28, gAbbeyMenuLayoutPath_ov003_0217fd46, gAbbeyMenuLayoutFileNamePrefix_ov003_0217fd60);
 #endif
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }

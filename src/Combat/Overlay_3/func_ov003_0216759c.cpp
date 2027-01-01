@@ -24,9 +24,9 @@ void MapVRAMBanksToSubBG(int);
 void InitTextWindow_0204c684(void*);
 void SetTextWindowBuffers_0204c7a8(void*,SafeAllocator*,int,unsigned int);
 #if defined(jpn)
-void func_02080654(void*,SafeAllocator*,const char*);
+void QueueMenuLayoutLoad_0207f914(void*,SafeAllocator*,const char*);
 #else
-void func_0207f914(void*,SafeAllocator*,const char*,const char*);
+void QueueMenuLayoutLoad_0207f914(void*,SafeAllocator*,const char*,const char*);
 #endif
 int UpdateMenuLayoutLoad_0207f9f4(void*);
 void LoadToSubBGStandardPalette(const void*,unsigned int,unsigned int);
@@ -123,9 +123,9 @@ extern "C" ARM int UpdateMemberInfoPanelLoad_ov003_0216759c(Struct_ov003_0216759
 #endif
         ResetMenuLayout_0207f84c(memberInfoPanel->pMenuLayout_10_);
 #if defined(jpn)
-        func_02080654(memberInfoPanel->pMenuLayout_10_,allocators+2,data_ov003_0217e87f);
+        QueueMenuLayoutLoad_0207f914(memberInfoPanel->pMenuLayout_10_,allocators+2,data_ov003_0217e87f);
 #else
-        func_0207f914(memberInfoPanel->pMenuLayout_10_,allocators+2,gMemberInfoPanelMenuLayoutPath_ov003_021800bb,gMemberInfoPanelMenuLayoutFileNamePrefix_ov003_021800d5);
+        QueueMenuLayoutLoad_0207f914(memberInfoPanel->pMenuLayout_10_,allocators+2,gMemberInfoPanelMenuLayoutPath_ov003_021800bb,gMemberInfoPanelMenuLayoutFileNamePrefix_ov003_021800d5);
 #endif
         memberInfoPanel->loadStep_75_++;
         var0=0;

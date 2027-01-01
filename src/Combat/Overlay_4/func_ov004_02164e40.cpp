@@ -27,7 +27,7 @@ struct Struct_02046574_2 {
     struct MessageString_02046574 messageStrings_4ac_[16];
 };
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
-extern "C" void func_020464e8(char* arg0, int arg1, char* arg2);
+extern "C" void SetMessageName_020464e8(char* messageWindow, int arg1, char* name);
 
 extern unsigned char* gTreasureMapScreen_ov004_02171010;
 
@@ -116,7 +116,7 @@ extern "C" ARM int func_ov004_02164e40(void* arg0) {
         char* var26 = (char*)var2->baseStats_;
         SetMessageString_02046574((struct Struct_02046574_2*)var0, 0, var26);
     }
-    func_020464e8((char*)var0, 0, var19);
+    SetMessageName_020464e8((char*)var0, 0, var19);
 #endif
     return 0;
 }

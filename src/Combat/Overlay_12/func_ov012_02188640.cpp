@@ -40,7 +40,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 extern "C" void func_0202ae18();
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
-extern "C" void func_ov012_0218bba0(void*, int, int);
+extern "C" void RebuildProfilePage_ov012_0218adac(void*, int, int);
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void*, int);
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c*);
 extern "C" char gSoundEffectManager_02108760[];
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(char* profileMe
             memset(profileMenu + 0x1458, 0, 0x40);
             memcpy(profileMenu + 0x1458, titleName, strlen(titleName));
             profile->isTitleSet_3_5_ = 1;
-            func_ov012_0218bba0(profileMenu, 0, -1);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1);
             CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
             return;
         }
@@ -179,7 +179,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" void func_0202ae18();
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" void func_ov012_0218adac(Struct_ov012_02188640_6* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02188640_6* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(Struct_ov012_02188640_6* profileMenu, int isSingleClose);
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
 
@@ -258,7 +258,7 @@ extern "C" ARM void UpdateProfileOccupationWindow_ov012_02188640(Struct_ov012_02
             memset(profileMenu->titleText_1400_, 0, sizeof(profileMenu->titleText_1400_));
             memcpy(profileMenu->titleText_1400_, titleName, strlen(titleName));
             profile->isTitleSet_3_5_ = 1;
-            func_ov012_0218adac(profileMenu, 0, -1, 0);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1, 0);
             CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
             return;
         }

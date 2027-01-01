@@ -19,11 +19,11 @@ struct Struct_0201099c_21 {
 };
 
 struct Struct_0203bdf4 {
-    Struct_0201099c_21* unknown_0_;
+    Struct_0201099c_21* pOAMEntries_0_;
     Struct_0203bdf4_2 slots_4_[96];
     unsigned char unknown_604_[8];
-    unsigned int unknown_60c_;
-    unsigned short unknown_610_;
+    unsigned int paletteOffset_60c_;
+    unsigned short oamEntryIndex_610_;
 };
 struct Struct_0203c1c8 {
 #if defined(jpn)

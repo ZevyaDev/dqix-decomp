@@ -16,11 +16,10 @@ extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 #if defined(jpn)
-#define func_ov012_021845f8 func_ov012_02185690
 extern "C" void InitKeyMenuCursor_0205bef8(void* cursor);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 #endif
-extern "C" void func_ov012_021845f8(void* arg0);
+extern "C" void InitBannedWordChecker_ov012_021845f8(void* bannedWordChecker);
 
 struct Struct_02000c9c_40 { char unknown_0_[0x20]; };
 struct Struct_02000c9c_41 { char unknown_0_[0xe0]; };
@@ -203,7 +202,7 @@ extern "C" ARM void InitProfileMenu_ov012_021843d4(Struct_ov012_021843d4* profil
     profileMenu->cursorIndices_13d8_[5] = -1;
     memset(profileMenu->titleText_1400_, 0, sizeof(profileMenu->titleText_1400_));
     memset(profileMenu->locationText_1440_, 0, sizeof(profileMenu->locationText_1440_));
-    func_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
+    InitBannedWordChecker_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
 #if !defined(jpn)
     profileMenu->isSecondPage_14bd_ = 0;
 #endif

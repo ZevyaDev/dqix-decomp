@@ -17,7 +17,7 @@ struct Struct_ov009_0218aa28 {
     int unknown_8_;
 };
 
-extern "C" struct Struct_ov009_0218aa28 func_02034104(GameObject* arg0);
+extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(GameObject* object);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -56,7 +56,7 @@ extern "C" ARM int EnterFieldMonsterEncounterState_02078754(struct Struct_020787
         return 0;
     }
 
-    struct Struct_ov009_0218aa28 targetPosition = func_02034104(targetObject);
+    struct Struct_ov009_0218aa28 targetPosition = GetGameObjectPosition_02034104(targetObject);
     struct Struct_ov009_0218aa28 direction;
     Vector3fix_Subtract((const Vector3fix*)&targetPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&direction);
     Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);

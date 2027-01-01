@@ -40,82 +40,82 @@ extern "C" void func_0204cd60(Struct_0204cb20_2*, char*, int, int);
 extern "C" void RedrawTextWindowPageNumber_02050100(Struct_0204cb20_2*, int);
 typedef void (*Type_0204cb20)(void*, int, unsigned int);
 
-// USA: func_0204cb20
+// USA: RedrawTextWindowText_0204cb20
 #if defined(jpn)
-extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, short arg2) {
-    char var0[0x800];
-    short var1;
-    short var2;
-    short var3;
-    short var4;
-    short var5;
-    short var6;
-    int var7;
-    if (arg0->pBGLayer_4_ && arg0->pCharacterData_8_ && arg1) {
-        var1 = arg0->width_a8_;
-        var2 = arg0->height_aa_;
-        var3 = arg0->textX_b0_;
-        var4 = arg0->textY_b2_;
-        var5 = arg0->characterAdvance_b4_;
-        var6 = arg0->lineHeight_b6_;
-        var7 = arg0->characterDataSize_a4_;
-        __clear(var0, sizeof(var0));
-        func_020474a8(GetMessageWindow_020421a0(), arg0->fontSize_c7_, arg1, var0);
-        int var8 = func_0204e3e0(arg0, var0, 0, 0, arg2);
-        arg0->width_a8_ = var1;
-        arg0->height_aa_ = var2;
-        arg0->textX_b0_ = var3;
-        arg0->textY_b2_ = var4;
-        arg0->characterAdvance_b4_ = var5;
-        arg0->lineHeight_b6_ = var6;
-        arg0->characterDataSize_a4_ = var7;
-        func_0204cd60(arg0, var0, var8);
-        RedrawTextWindowPageNumber_02050100(arg0, 0);
-        int var9 = arg0->pBGLayer_4_->inline_0204cb20();
-        int var10 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
-        Type_0204cb20 var11 = ((Type_0204cb20)GetCharVRAMLoadProc(var10, var9));
-        CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
-        var11(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
+extern "C" ARM void RedrawTextWindowText_0204cb20(Struct_0204cb20_2* textWindow, const char* text, short isWrappedAtScreenWidth) {
+    char formattedText[0x800];
+    short windowWidth;
+    short windowHeight;
+    short textX;
+    short textY;
+    short characterAdvance;
+    short lineHeight;
+    int characterDataSize;
+    if (textWindow->pBGLayer_4_ && textWindow->pCharacterData_8_ && text) {
+        windowWidth = textWindow->width_a8_;
+        windowHeight = textWindow->height_aa_;
+        textX = textWindow->textX_b0_;
+        textY = textWindow->textY_b2_;
+        characterAdvance = textWindow->characterAdvance_b4_;
+        lineHeight = textWindow->lineHeight_b6_;
+        characterDataSize = textWindow->characterDataSize_a4_;
+        __clear(formattedText, sizeof(formattedText));
+        func_020474a8(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText);
+        int borderWidth = func_0204e3e0(textWindow, formattedText, 0, 0, isWrappedAtScreenWidth);
+        textWindow->width_a8_ = windowWidth;
+        textWindow->height_aa_ = windowHeight;
+        textWindow->textX_b0_ = textX;
+        textWindow->textY_b2_ = textY;
+        textWindow->characterAdvance_b4_ = characterAdvance;
+        textWindow->lineHeight_b6_ = lineHeight;
+        textWindow->characterDataSize_a4_ = characterDataSize;
+        func_0204cd60(textWindow, formattedText, borderWidth);
+        RedrawTextWindowPageNumber_02050100(textWindow, 0);
+        int bgIndex = textWindow->pBGLayer_4_->inline_0204cb20();
+        int isSubScreen = textWindow->pBGLayer_4_->isSubScreen_1c_0_;
+        Type_0204cb20 loadProc = ((Type_0204cb20)GetCharVRAMLoadProc(isSubScreen, bgIndex));
+        CleanInvalidateCacheRange((const void*)(textWindow->pCharacterData_8_), textWindow->characterDataSize_a4_);
+        loadProc(textWindow->pCharacterData_8_, textWindow->characterDataOffset_a0_, textWindow->characterDataSize_a4_);
     }
 }
 #else
-extern "C" ARM void func_0204cb20(Struct_0204cb20_2* arg0, const char* arg1, bool arg2, unsigned char arg3) {
-    char var12[0x800];
-    short var13;
-    short var14;
-    short var15;
-    short var16;
-    short var17;
-    int var18;
-    int var19;
-    short var20;
-    if (arg0->pBGLayer_4_ && arg0->pCharacterData_8_ && arg1) {
-        var20 = arg0->width_a8_;
-        var13 = arg0->height_aa_;
-        var18 = (var20 << 3) - 4;
-        var17 = arg0->textX_b0_;
-        var14 = arg0->textY_b2_;
-        if (arg2) var18 = 0x100;
-        var15 = arg0->characterAdvance_b4_;
-        var16 = arg0->lineHeight_b6_;
-        var19 = arg0->characterDataSize_a4_;
-        __clear(var12, sizeof(var12));
-        func_02046608(GetMessageWindow_020421a0(), arg0->fontSize_c7_, arg1, var12, var18, var17, arg3);
-        int var21 = func_0204e3e0(arg0, var12, 0, 0, arg2, arg3);
-        arg0->width_a8_ = var20;
-        arg0->height_aa_ = var13;
-        arg0->textX_b0_ = var17;
-        arg0->textY_b2_ = var14;
-        arg0->characterAdvance_b4_ = var15;
-        arg0->lineHeight_b6_ = var16;
-        arg0->characterDataSize_a4_ = var19;
-        func_0204cd60(arg0, var12, var21, arg3);
-        RedrawTextWindowPageNumber_02050100(arg0, 0);
-        int var22 = arg0->pBGLayer_4_->inline_0204cb20();
-        int var23 = arg0->pBGLayer_4_->isSubScreen_1c_0_;
-        Type_0204cb20 var24 = ((Type_0204cb20)GetCharVRAMLoadProc(var23, var22));
-        CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
-        var24(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
+extern "C" ARM void RedrawTextWindowText_0204cb20(Struct_0204cb20_2* textWindow, const char* text, bool isWrappedAtScreenWidth, unsigned char font) {
+    char formattedText[0x800];
+    short windowHeight;
+    short textY;
+    short characterAdvance;
+    short lineHeight;
+    short textX;
+    int wrapWidth;
+    int characterDataSize;
+    short windowWidth;
+    if (textWindow->pBGLayer_4_ && textWindow->pCharacterData_8_ && text) {
+        windowWidth = textWindow->width_a8_;
+        windowHeight = textWindow->height_aa_;
+        wrapWidth = (windowWidth << 3) - 4;
+        textX = textWindow->textX_b0_;
+        textY = textWindow->textY_b2_;
+        if (isWrappedAtScreenWidth) wrapWidth = 0x100;
+        characterAdvance = textWindow->characterAdvance_b4_;
+        lineHeight = textWindow->lineHeight_b6_;
+        characterDataSize = textWindow->characterDataSize_a4_;
+        __clear(formattedText, sizeof(formattedText));
+        func_02046608(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText, wrapWidth, textX, font);
+        int borderWidth = func_0204e3e0(textWindow, formattedText, 0, 0, isWrappedAtScreenWidth, font);
+        textWindow->width_a8_ = windowWidth;
+        textWindow->height_aa_ = windowHeight;
+        textWindow->textX_b0_ = textX;
+        textWindow->textY_b2_ = textY;
+        textWindow->characterAdvance_b4_ = characterAdvance;
+        textWindow->lineHeight_b6_ = lineHeight;
+        textWindow->characterDataSize_a4_ = characterDataSize;
+        func_0204cd60(textWindow, formattedText, borderWidth, font);
+        RedrawTextWindowPageNumber_02050100(textWindow, 0);
+        int bgIndex = textWindow->pBGLayer_4_->inline_0204cb20();
+        int isSubScreen = textWindow->pBGLayer_4_->isSubScreen_1c_0_;
+        Type_0204cb20 loadProc = ((Type_0204cb20)GetCharVRAMLoadProc(isSubScreen, bgIndex));
+        CleanInvalidateCacheRange((const void*)(textWindow->pCharacterData_8_), textWindow->characterDataSize_a4_);
+        loadProc(textWindow->pCharacterData_8_, textWindow->characterDataOffset_a0_, textWindow->characterDataSize_a4_);
     }
 }
 #endif

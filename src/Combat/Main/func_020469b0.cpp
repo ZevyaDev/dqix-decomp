@@ -24,7 +24,7 @@ struct Struct_020469b0_3 {
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_02044f68(Struct_020469b0_3*, const char*, char*);
 extern "C" int func_02043014(int, void*);
-extern "C" int func_02045c00(Struct_020469b0_3*, void*, int);
+extern "C" int FindMessageGlyphSlot_02045c00(Struct_020469b0_3*, void*, int);
 extern "C" unsigned short func_02046530(Struct_020469b0_3*, void*, int, int);
 
 // JPN: ConvertTextToMessageGlyphs_02045d14
@@ -63,7 +63,7 @@ extern "C" ARM unsigned short ConvertTextToMessageGlyphs_02045d14(Struct_020469b
         } else {
             int var4 = func_02043014(arg3, var3.unknown_2_ + var1);
             if (var4 != -1) {
-                int var5 = func_02045c00(arg0, var3.unknown_2_ + var1, arg3);
+                int var5 = FindMessageGlyphSlot_02045c00(arg0, var3.unknown_2_ + var1, arg3);
                 if (var5 == -1) {
                     arg2[var2] = func_02046530(arg0, var3.unknown_2_ + var1, var4, arg3);
                     var9 = arg0->inline_020469b0();
@@ -89,9 +89,9 @@ extern "C" ARM unsigned short ConvertTextToMessageGlyphs_02045d14(Struct_020469b
 struct Struct_02046c78 {
     void* unknown_0_;
     char unknown_4_[0x888 - 0x4];
-    Struct_0204166c unknown_888_[0x80];
+    Struct_0204166c glyphSlots_888_[0x80];
     char unknown_1688_[0x17e0 - 0x1688];
-    unsigned char unknown_17e0_;
+    unsigned char isTextDrawEnabled_17e0_;
 };
 
 extern "C" void func_02066934(Struct_02046c78* arg0, void* arg1, Struct_0204166c* arg2, int arg3, short arg4, int arg5);
@@ -100,7 +100,7 @@ extern "C" void DrawGlyphQuad_020417b0(Struct_0204166c* glyphSlot, int textColor
 // JPN: func_02045f3c
 extern "C" ARM void func_02045f3c(Struct_02046c78* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5,
                                   int arg6, int arg7) {
-    if (arg1 == NULL || arg0->unknown_17e0_ == 0 || arg1[0] == 0xffff) {
+    if (arg1 == NULL || arg0->isTextDrawEnabled_17e0_ == 0 || arg1[0] == 0xffff) {
         return;
     }
     unsigned short var1 = arg1[0];
@@ -170,7 +170,7 @@ extern "C" ARM void func_02045f3c(Struct_02046c78* arg0, unsigned short* arg1, i
         if (var7 >= 0x80) {
             break;
         }
-        Struct_0204166c* var8 = &arg0->unknown_888_[var7];
+        Struct_0204166c* var8 = &arg0->glyphSlots_888_[var7];
         if (var8->bitmapIndex_8_ < 0) {
             break;
         }

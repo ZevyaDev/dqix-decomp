@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_0205cc50 func_0205dfa8
-#endif
 
 extern "C" int GetMessageWindow_020421a0();
 struct Struct_0205bd58;
@@ -30,33 +27,33 @@ struct Struct_0205cc50 {
     unsigned short entryHeights_110_[8];
 };
 
-// USA: func_0205cc50
+// USA: LayoutChoiceList_0205cc50
 #if defined(jpn)
-extern "C" ARM void func_0205cc50(void *arg0) {
+extern "C" ARM void LayoutChoiceList_0205cc50(void *choiceList) {
 #else
-extern "C" ARM void func_0205cc50(void *arg0, int arg1, int arg2) {
+extern "C" ARM void LayoutChoiceList_0205cc50(void *choiceList, int isWidthRounded, int roundedWidthOffset) {
 #endif
-    Struct_0205cc50 *var0 = static_cast<Struct_0205cc50 *>(arg0);
+    Struct_0205cc50 *listFields = static_cast<Struct_0205cc50 *>(choiceList);
     GetMessageWindow_020421a0();
 
-    int var1       = var0->keyCursorRowCount_7c_;
-    int var2 = var1 * 12 + 16;
-    var0->frameWidth_b8_     = var0->maxTextWidth_d0_ + 24;
-    var0->frameHeight_ba_    = var2 + (var1 - 1) * (var0->rowHeight_d8_ - 12);
+    int rowCount       = listFields->keyCursorRowCount_7c_;
+    int heightWithoutGaps = rowCount * 12 + 16;
+    listFields->frameWidth_b8_     = listFields->maxTextWidth_d0_ + 24;
+    listFields->frameHeight_ba_    = heightWithoutGaps + (rowCount - 1) * (listFields->rowHeight_d8_ - 12);
 #if !defined(jpn)
-    if (arg1 != 0) {
-        short var3 = (short) ((var0->frameWidth_b8_ + 7) & ~7);
-        var0->frameWidth_b8_        = var3 + arg2;
+    if (isWidthRounded != 0) {
+        short roundedWidth = (short) ((listFields->frameWidth_b8_ + 7) & ~7);
+        listFields->frameWidth_b8_        = roundedWidth + roundedWidthOffset;
     }
 #endif
-    for (int var4 = 0; var4 < var0->entryCount_dc_; ++var4) {
-        var0->entryXs_e0_[var4]  = 12;
-        var0->entryYs_f0_[var4] = var0->rowHeight_d8_ * var4 + 8;
+    for (int i = 0; i < listFields->entryCount_dc_; ++i) {
+        listFields->entryXs_e0_[i]  = 12;
+        listFields->entryYs_f0_[i] = listFields->rowHeight_d8_ * i + 8;
     }
-    short var5      = var0->frameX_b4_;
-    short var6      = var0->frameY_b6_;
-    var0->touchCursorOriginX_58_ = var5;
-    var0->touchCursorOriginY_5a_ = var6;
-    func_0205bd58(reinterpret_cast<Struct_0205bd58 *>(static_cast<unsigned char *>(arg0) + 0x20), var0->entryCount_dc_,
-                      (int) var0->entryXs_e0_, (int) var0->entryYs_f0_, (int) var0->entryWidths_100_, (int) var0->entryHeights_110_);
+    short frameX      = listFields->frameX_b4_;
+    short frameY      = listFields->frameY_b6_;
+    listFields->touchCursorOriginX_58_ = frameX;
+    listFields->touchCursorOriginY_5a_ = frameY;
+    func_0205bd58(reinterpret_cast<Struct_0205bd58 *>(static_cast<unsigned char *>(choiceList) + 0x20), listFields->entryCount_dc_,
+                      (int) listFields->entryXs_e0_, (int) listFields->entryYs_f0_, (int) listFields->entryWidths_100_, (int) listFields->entryHeights_110_);
 }

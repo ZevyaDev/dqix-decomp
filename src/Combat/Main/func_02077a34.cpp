@@ -7,7 +7,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" Vector3fix func_02034104(void* arg0);
+extern "C" Vector3fix GetGameObjectPosition_02034104(void* object);
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -35,7 +35,7 @@ extern "C" ARM int EnterFieldMonsterChargeState_02077a34(FieldMonster_02076a8c* 
     monster->monsterFlags_17d_ |= 0x40;
     void* wireless = func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508(wireless)) {
-        Vector3fix memberPosition = func_02034104(member);
+        Vector3fix memberPosition = GetGameObjectPosition_02034104(member);
         Vector3fix chargeDirection;
         Vector3fix_Subtract(&memberPosition, &monster->base_0_.gameObject_0_.obj3D_0_.position_, &chargeDirection);
         Vector3fix_Normalize(&chargeDirection, &chargeDirection);

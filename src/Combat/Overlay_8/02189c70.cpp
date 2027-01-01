@@ -295,7 +295,7 @@ extern "C" void func_020a3720();
 struct DetailedTreasureMapData;
 bool ExportDetailedTreasureMapData(TreasureMapMetadata const*, DetailedTreasureMapData*, bool, unsigned char const*);
 extern "C" void func_020a395c();
-extern "C" void func_020464e8(char*, int, char*);
+extern "C" void SetMessageName_020464e8(char*, int, char*);
 extern "C" void SetNoun_020e4b34(void* noun, void* singularText, void* pluralText, int singularIndefiniteArticle, int pluralIndefiniteArticle, int singularDefiniteArticle, int pluralDefiniteArticle, int gender, int isPluralOnly, int isProperName, int hasInitialVowelSound, int isInitialVowelFromText);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" unsigned char GetTreasureMapCount_02011804(GameState* gameState);
@@ -607,9 +607,9 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         }
 #else
         if (offeredMapDetails.mapType_1_ == 1) {
-            func_020464e8((char*)messageWindow, 2, offeredMapDetails.regularTopScreenName_af_);
+            SetMessageName_020464e8((char*)messageWindow, 2, offeredMapDetails.regularTopScreenName_af_);
         } else if (offeredMapDetails.mapType_1_ == 2) {
-            func_020464e8((char*)messageWindow, 2, offeredMapDetails.legacyTopScreenName_144_);
+            SetMessageName_020464e8((char*)messageWindow, 2, offeredMapDetails.legacyTopScreenName_144_);
         } else {
             battleRecordsDialog->step_e9a_ = 2;
             return;
@@ -767,9 +767,9 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             }
 #else
         if (receivedMapDetails.mapType_1_ == 1) {
-                func_020464e8((char*)messageWindow, 2, receivedMapDetails.regularTopScreenName_af_);
+                SetMessageName_020464e8((char*)messageWindow, 2, receivedMapDetails.regularTopScreenName_af_);
             } else if (receivedMapDetails.mapType_1_ == 2) {
-                func_020464e8((char*)messageWindow, 2, receivedMapDetails.legacyTopScreenName_144_);
+                SetMessageName_020464e8((char*)messageWindow, 2, receivedMapDetails.legacyTopScreenName_144_);
             }
 #endif
 #if defined(jpn)

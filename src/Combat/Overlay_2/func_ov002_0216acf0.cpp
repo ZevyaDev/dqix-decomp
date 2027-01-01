@@ -42,7 +42,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char* menu, int isTouchCancelAllow
 extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
 struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
-extern "C" void func_ov002_0216c28c(char* arg0, int arg1);
+extern "C" void SetMenuReplyStep_ov002_0216c28c(char* menu, int replyStep);
 struct Struct_ov002_0216acf0;
 extern "C" void ResumeMessageTyping_020444bc(Struct_ov002_0216acf0*);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
@@ -293,7 +293,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
             switch (U8(RG(0x1c7b, 0x1b3f))) {
             case 10:
                 if (CountDownWaitTime_ov002_0216c628((unsigned char*)menu, tickCount) == 0) {
-                    func_ov002_0216c28c(menu, 0xc);
+                    SetMenuReplyStep_ov002_0216c28c(menu, 0xc);
                 }
                 break;
             case 11:

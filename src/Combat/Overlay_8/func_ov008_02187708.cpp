@@ -333,7 +333,7 @@ extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringLi
 extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, char* text);
 extern "C" char* func_020d2f88(char* arg0, char* arg1);
-extern "C" void func_02041a5c(char* arg0, int arg1);
+extern "C" void AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 
 extern "C" {
@@ -463,7 +463,7 @@ extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_02184
         if (y == 2)
             battleRecords->subMetatileX_b2c_ = 0xe0000;
     }
-    func_02041a5c(buffer, y);
+    AppendYPositionTag_02041a5c(buffer, y);
     AppendText_02042058(buffer, textBuffer + 0x760);
 }
 #endif

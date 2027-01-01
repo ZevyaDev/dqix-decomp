@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" ARM void* GetWindowTile_020421b0(int tileIndex);
-extern "C" ARM void func_0205b530(void* arg0, void* arg1, short arg2, short arg3, int arg4, int arg5);
+extern "C" ARM void DrawCanvasTile_0205b530(void* canvas, void* tile, short left, short y, int fontSize, int color);
 extern "C" ARM void* __clear(void* arg0, int arg1);
 
 extern unsigned char gFrameCornerTileIndices_020ee94c;
@@ -19,8 +19,8 @@ extern "C" ARM void DrawCanvasFrame_020e2110(void* canvasWindow) {
         int x, i;
         int edgeWidth = width - 9;
         for (x = 8, i = 0; i < edgeWidth >> 3; x += 8, i++) {
-            func_0205b530(canvas, topTile, x, 0, 8, 0xf);
-            func_0205b530(canvas, bottomTile, x, (short)(height - 8), 8, 0xf);
+            DrawCanvasTile_0205b530(canvas, topTile, x, 0, 8, 0xf);
+            DrawCanvasTile_0205b530(canvas, bottomTile, x, (short)(height - 8), 8, 0xf);
         }
     }
 
@@ -30,8 +30,8 @@ extern "C" ARM void DrawCanvasFrame_020e2110(void* canvasWindow) {
         int y, i;
         int edgeHeight = height - 9;
         for (y = 8, i = 0; i < edgeHeight >> 3; y += 8, i++) {
-            func_0205b530(canvas, leftTile, 0, y, 8, 0xf);
-            func_0205b530(canvas, rightTile, (short)(width - 8), y, 8, 0xf);
+            DrawCanvasTile_0205b530(canvas, leftTile, 0, y, 8, 0xf);
+            DrawCanvasTile_0205b530(canvas, rightTile, (short)(width - 8), y, 8, 0xf);
         }
     }
 
@@ -51,7 +51,7 @@ extern "C" ARM void DrawCanvasFrame_020e2110(void* canvasWindow) {
         int tileId = (&gFrameCornerTileIndices_020ee94c)[i];
         void* tile = GetWindowTile_020421b0(tileId);
         if (tile != 0) {
-            func_0205b530(canvas, tile, cornerX[i], cornerY[i], 8, 0xf);
+            DrawCanvasTile_0205b530(canvas, tile, cornerX[i], cornerY[i], 8, 0xf);
         }
     }
 }

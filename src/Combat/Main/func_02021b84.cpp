@@ -10,7 +10,7 @@
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/LoadToVRAM.h"
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void func_02023218(Struct_02020554* arg0, void* arg1, int arg2, unsigned int arg3);
+extern "C" void DrawTreasureMapNamePlateText_02023218(Struct_02020554* subScreenDisplay, void* tileBuffer, int tileOffset, unsigned int tileBufferSize);
 extern char data_020ef4b1[], data_020ef4c9[], data_020ef4d0[];
 #endif
 #include "Resource/GameResources.h"
@@ -212,7 +212,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         char* tileBuffer = messageWindow->pWorkBuffer_2c_;
         char* subOBJVRAM = (char*)0x06600000;
         VectorizedInvertedMemcpy(subOBJVRAM + 0x2bc0, tileBuffer, 0x540);
-        func_02023218(subScreenDisplay, tileBuffer, 0, 0x540);
+        DrawTreasureMapNamePlateText_02023218(subScreenDisplay, tileBuffer, 0, 0x540);
         WaitForVBlank_020c9820();
         CleanInvalidateCacheRange((const void*)(tileBuffer), 0x540);
         LoadToSubObjVRAM(tileBuffer, 0x2bc0, 0x540);

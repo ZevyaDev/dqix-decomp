@@ -1,7 +1,6 @@
 #include "Combat/MenuNodeChain.h"
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_0207f914 func_02080654
 #define data_ov006_0215ff54 data_ov006_021612b8
 #else
 #define R(j,u) (u)
@@ -45,9 +44,9 @@ extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window
 struct TextWindow_0207f7f0_2;
 struct Struct_0207f914;
 #if defined(jpn)
-extern "C" void func_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2);
 #else
-extern "C" void func_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int archivePath, int fileNamePrefix);
 #endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void* menuLayout);
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(struct MenuLayout_0207f7f0* menuLayout, struct TextWindow_0207f7f0_2* windows, int windowCount);
@@ -251,7 +250,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         SafeAllocator* allocators = krakPotMainScreen->pAllocators_180_;
         allocators[4].Reset();
         ResetMenuLayout_0207f84c(krakPotMainScreen->pMenuLayout_1d4_);
-        func_0207f914((struct Struct_0207f914*)krakPotMainScreen->pMenuLayout_1d4_, (int)&allocators[4],
+        QueueMenuLayoutLoad_0207f914((struct Struct_0207f914*)krakPotMainScreen->pMenuLayout_1d4_, (int)&allocators[4],
 #if defined(jpn)
                                             (int)gKrakPotMainScreenMenuLayoutPath_ov006_021600d7);
 #else

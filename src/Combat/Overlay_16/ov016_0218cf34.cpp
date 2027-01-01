@@ -180,53 +180,53 @@ extern "C" ARM void HandleTwoScreenMovieVBlankInterrupt_ov016_0218d034(void) {
     *(unsigned int*)((char*)&gDTCMData_027e0000 + 0x3000 + 0xff8) |= 1;
 }
 
-// USA: func_ov016_0218d0d4
+// USA: DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4
 #if defined(jpn)
-extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1) {
+extern "C" ARM void DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(void* topScreenDecoder, void* bottomScreenDecoder) {
 #else
-extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
+extern "C" ARM void DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(void* topScreenDecoder, void* bottomScreenDecoder, int subtitles) {
 #endif
-    int var2;
+    int movieFrame;
     while (gIsTwoScreenMovieFramePresented_ov016_0219d174 == 0) {
     }
-    while (gTwoScreenMovieFrameTickCount_ov016_0219d15c <= (var2 = data_ov016_0219d160)) {
+    while (gTwoScreenMovieFrameTickCount_ov016_0219d15c <= (movieFrame = data_ov016_0219d160)) {
         SleepCurrentContext(1);
     }
     data_ov016_0219d144 = 0;
     if (data_ov016_0219d164 < 2 ||
-        gTwoScreenMovieFrameTickCount_ov016_0219d15c - var2 <= 1) {
+        gTwoScreenMovieFrameTickCount_ov016_0219d15c - movieFrame <= 1) {
 #if !defined(jpn)
-        Struct_020e58dc_2* var3 = FindMovieSubtitle_020e58dc((Struct_020e58dc*)arg2, var2);
+        Struct_020e58dc_2* subtitle = FindMovieSubtitle_020e58dc((Struct_020e58dc*)subtitles, movieFrame);
 #endif
-        unsigned short* var4;
+        unsigned short* backBuffer;
         if (gTwoScreenMovieBufferIndex_ov016_0219d148 == 0) {
-            var4 = (unsigned short*)0x06820000;
+            backBuffer = (unsigned short*)0x06820000;
         } else {
-            var4 = (unsigned short*)0x06800000;
+            backBuffer = (unsigned short*)0x06800000;
         }
-        DrawNextMovieFrame_ov016_0218e708(arg0, var4, 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(topScreenDecoder, backBuffer, 0x100, 0);
 #if !defined(jpn)
-        if (var3 != 0 && var3->isSubScreen_4_ == 0) {
-            DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
-            var3->visibleCharacterCount_0_ += 4;
+        if (subtitle != 0 && subtitle->isSubScreen_4_ == 0) {
+            DrawMovieSubtitle_ov016_0218e240(backBuffer, (char*)subtitle->text_10_, 0x7fff, 0, 0xa8, 1, 1, subtitle->visibleCharacterCount_0_);
+            subtitle->visibleCharacterCount_0_ += 4;
         }
 #endif
         if (gTwoScreenMovieBufferIndex_ov016_0219d148 == 0) {
-            var4 = (unsigned short*)0x06600000;
+            backBuffer = (unsigned short*)0x06600000;
         } else {
-            var4 = (unsigned short*)GetSubBG2ScreenBase();
+            backBuffer = (unsigned short*)GetSubBG2ScreenBase();
         }
-        DrawNextMovieFrame_ov016_0218e708(arg1, var4, 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(bottomScreenDecoder, backBuffer, 0x100, 0);
 #if !defined(jpn)
-        if (var3 != 0 && var3->isSubScreen_4_ == 1) {
-            DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0xffff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
-            var3->visibleCharacterCount_0_ += 4;
+        if (subtitle != 0 && subtitle->isSubScreen_4_ == 1) {
+            DrawMovieSubtitle_ov016_0218e240(backBuffer, (char*)subtitle->text_10_, 0xffff, 0, 0xa8, 1, 1, subtitle->visibleCharacterCount_0_);
+            subtitle->visibleCharacterCount_0_ += 4;
         }
 #endif
         gIsTwoScreenMovieFramePresented_ov016_0219d174 = 0;
     } else {
-        SkipMovieFrame_ov016_0218e72c(arg0);
-        SkipMovieFrame_ov016_0218e72c(arg1);
+        SkipMovieFrame_ov016_0218e72c(topScreenDecoder);
+        SkipMovieFrame_ov016_0218e72c(bottomScreenDecoder);
 #if defined(jpn)
         gTwoScreenMovieBufferIndex_ov016_0219d148 ^= 1;
 #endif
@@ -481,9 +481,9 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 					isFrameSkipped = 1;
 				} else {
 #if defined(jpn)
-					func_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
+					DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
 #else
-					func_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
+					DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
 #endif
 					isFrameSkipped = 0;
 				}
@@ -539,9 +539,9 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 			unsigned int i;
 			for (i = 0; i < 5; i++) {
 #if defined(jpn)
-				func_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
+				DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
 #else
-				func_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
+				DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
 #endif
 			}
 		}

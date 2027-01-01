@@ -37,9 +37,9 @@ extern "C" void DrawBattleUINumber_ov000_02181164(void*, int, int, int, int, int
 extern "C" int func_ov000_02174324(void*, int, int, int);
 extern "C" void DrawPanelCommandStatus_ov000_02180ca8(void*, void*, void*);
 #if defined(jpn)
-extern "C" void func_ov000_0218124c(void*, int, void*, int, short, short);
+extern "C" void DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(void*, int, void*, int, short, short);
 #else
-extern "C" void func_ov000_0218124c(void*, int, void*, int, short, short, short, short);
+extern "C" void DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(void*, int, void*, int, short, short, short, short);
 #endif
 extern "C" void DrawPartyMemberPanelGauge_ov000_021741e0(void* battleUI, float barScale, float maxBarScale, int x, int y,
     unsigned char metatileIndex, unsigned char destinationObjIndex, unsigned char rotScaleDataIndex, unsigned char priority, unsigned char hasExtraWidth);
@@ -210,11 +210,11 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
 #if defined(jpn)
             if (!func_ov000_02174324(battleUI, panelOrder[i], x + 0x25, y + 0x17)) {
                 DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, battleUI + 0x8c4, level, tileX + 7, tileY + 3);
-                func_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2);
+                DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2);
 #else
             if (!func_ov000_02174324(battleUI, panelOrder[i], x + 0x24, y + 0x16)) {
                 DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
-                func_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2, x + 0xc, y + 0x16);
+                DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2, x + 0xc, y + 0x16);
 #endif
             }
             DrawCoupDeGraceHighlight_ov000_021707f0(panel);
@@ -279,11 +279,11 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
 #if defined(jpn)
             if (!func_ov000_02174324(battleUI, memberIndex, x + 0x30, y + 0x16)) {
                 DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, bgLayer, level, tileX + 8, tileY + 3);
-                func_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 3, tileY + 2);
+                DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 3, tileY + 2);
 #else
             if (!func_ov000_02174324(battleUI, memberIndex, x + 0x28, y + 0x16)) {
                 DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
-                func_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 2, tileY + 2, x + 0x14, y + 0x16);
+                DrawPanelMemberVocationAndLevelLabel_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 2, tileY + 2, x + 0x14, y + 0x16);
 #endif
             }
         }

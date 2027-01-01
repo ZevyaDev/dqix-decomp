@@ -75,10 +75,10 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" Struct_ov023_021e868c_2* func_02053c6c(unsigned char* gameObject);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" int func_02041a5c(char* arg0, int arg1);
+extern "C" int AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
-extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char* buffer, int title, int lineY);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
@@ -127,7 +127,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
 #else
     AppendXPositionTag_02041a28(text, (0xd0 - func_020420e8(memberData->name_3c_, 0)) >> 1);
 #endif
-    func_02041fac(text, (int)memberData->name_3c_, 0x10);
+    AppendTitleTag_02041fac(text, (int)memberData->name_3c_, 0x10);
     const char* locationName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, (short)(profile->locationId_5_1_ + 10000));
     AppendMenuEntry_02041b70(text, 0, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 2));
     AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));
@@ -230,7 +230,7 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
         titleStringId = titleId;
     const char* titleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, titleStringId);
 #endif
-    func_02041a5c(text, 0x42);
+    AppendYPositionTag_02041a5c(text, 0x42);
     AppendMenuEntry_02041b70(text, 2, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 4));
     AppendXPositionTag_02041a28(text, 0x4c);
     AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));

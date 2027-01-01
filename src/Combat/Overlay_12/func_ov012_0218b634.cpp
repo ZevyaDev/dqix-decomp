@@ -14,8 +14,8 @@ struct Struct_ov012_0218b634 {
 
 extern "C" int AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" int func_02041fac(char* arg0, const char* arg1, int arg2);
-extern "C" int func_02041a5c(char* arg0, int arg1);
+extern "C" int AppendTitleTag_02041fac(char* buffer, const char* title, int lineY);
+extern "C" int AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
@@ -32,11 +32,11 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
     var1[2] = 0;
     AppendFontSizeTag_02041d9c(arg1, 12);
     AppendXPositionTag_02041a28(arg1, 0x32);
-    func_02041fac(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xe), 0x18);
+    AppendTitleTag_02041fac(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xe), 0x18);
     if (arg0->unknown_1374_ == 0) {
         for (var2 = 0; var2 < 6; var2++) {
             var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0xc8);
-            func_02041a5c(arg1, var2 * 16 + 0x1d);
+            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
             for (int var4 = 0; var4 < 5; var4++) {
                 memcpy(var1, var3 + var4 * 2, 2);
                 AppendXPositionTag_02041a28(arg1, var4 * 16 + 0x10);
@@ -44,7 +44,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
             }
         }
         const char* var5 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xce);
-        func_02041a5c(arg1, 0x7d);
+        AppendYPositionTag_02041a5c(arg1, 0x7d);
         for (int var6 = 0; var6 < 4; var6++) {
             memcpy(var1, var5 + var6 * 2, 2);
             AppendXPositionTag_02041a28(arg1, var6 * 16 + 0x10);
@@ -52,7 +52,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
         }
         for (var2 = 0; var2 < 6; var2++) {
             var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0xcf);
-            func_02041a5c(arg1, var2 * 16 + 0x1d);
+            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
             for (int var9 = 0; var9 < 5; var9++) {
                 memcpy(var1, var3 + var9 * 2, 2);
                 AppendXPositionTag_02041a28(arg1, var9 * 16 + 0x68);
@@ -62,7 +62,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
     } else {
         for (var2 = 0; var2 < 6; var2++) {
             var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0x12c);
-            func_02041a5c(arg1, var2 * 16 + 0x1d);
+            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
             for (int var4 = 0; var4 < 5; var4++) {
                 memcpy(var1, var3 + var4 * 2, 2);
                 AppendXPositionTag_02041a28(arg1, var4 * 16 + 0x10);
@@ -70,7 +70,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
             }
         }
         const char* var5 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x132);
-        func_02041a5c(arg1, 0x7d);
+        AppendYPositionTag_02041a5c(arg1, 0x7d);
         for (int var6 = 0; var6 < 4; var6++) {
             memcpy(var1, var5 + var6 * 2, 2);
             AppendXPositionTag_02041a28(arg1, var6 * 16 + 0x10);
@@ -78,7 +78,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* a
         }
         for (var2 = 0; var2 < 6; var2++) {
             var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0x133);
-            func_02041a5c(arg1, var2 * 16 + 0x1d);
+            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
             for (int var9 = 0; var9 < 5; var9++) {
                 memcpy(var1, var3 + var9 * 2, 2);
                 AppendXPositionTag_02041a28(arg1, var9 * 16 + 0x68);

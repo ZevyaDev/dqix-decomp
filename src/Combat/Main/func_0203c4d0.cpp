@@ -18,11 +18,11 @@ struct Struct_0201099c_21 {
 };
 
 struct Struct_0203bdf4 {
-    Struct_0201099c_21* unknown_0_;
+    Struct_0201099c_21* pOAMEntries_0_;
     Struct_0203bdf4_2 slots_4_[96];
     unsigned char unknown_604_[8];
-    unsigned int unknown_60c_;
-    unsigned short unknown_610_;
+    unsigned int paletteOffset_60c_;
+    unsigned short oamEntryIndex_610_;
 };
 
 
@@ -30,29 +30,29 @@ extern "C" void func_0203bb6c(const Struct_0203bdf4_2* arg0, Struct_0201099c_21*
                               int arg2, int arg3, int arg4,
                               int arg5, int arg6, int arg7);
 
-extern "C" ARM void func_0203c4d0(Struct_0203bdf4* arg0, int arg1, const short* arg2,
+extern "C" ARM void DrawSpriteTextSlots_0203c4d0(Struct_0203bdf4* spriteTextManager, int arg1, const short* arg2,
                                 int arg3, int arg4, int arg5,
-                                int arg6, int arg7, int arg8, int arg9,
-                                int arg10) {
-    if (arg2 == NULL || arg0->unknown_0_ == NULL) return;
-    int var0 = ((arg0->unknown_60c_ >> 5) + arg8) & 0xf;
-    int var1 = arg6;
-    int var2 = arg7;
-    for (int var3 = 0; var3 < arg1; ++var3) {
-        short var4 = arg2[var3];
-        if (var4 >= 0) {
-            func_0203bb6c(&arg0->slots_4_[var4],
-                         &arg0->unknown_0_[arg0->unknown_610_],
-                         arg3, arg4, arg5, var1, var2, var0);
-            ++arg0->unknown_610_;
-            arg0->unknown_610_ &= 0x7f;
-            var1 += arg0->slots_4_[var4].unknown_0_;
+                                int x, int y, int paletteIndex, int characterWidth,
+                                int lineHeight) {
+    if (arg2 == NULL || spriteTextManager->pOAMEntries_0_ == NULL) return;
+    int oamPaletteIndex = ((spriteTextManager->paletteOffset_60c_ >> 5) + paletteIndex) & 0xf;
+    int slotX = x;
+    int slotY = y;
+    for (int i = 0; i < arg1; ++i) {
+        short slotIndex = arg2[i];
+        if (slotIndex >= 0) {
+            func_0203bb6c(&spriteTextManager->slots_4_[slotIndex],
+                         &spriteTextManager->pOAMEntries_0_[spriteTextManager->oamEntryIndex_610_],
+                         arg3, arg4, arg5, slotX, slotY, oamPaletteIndex);
+            ++spriteTextManager->oamEntryIndex_610_;
+            spriteTextManager->oamEntryIndex_610_ &= 0x7f;
+            slotX += spriteTextManager->slots_4_[slotIndex].unknown_0_;
         }
-        if (var4 == -2) {
-            var1 = arg6;
-            var2 += arg10;
+        if (slotIndex == -2) {
+            slotX = x;
+            slotY += lineHeight;
         } else {
-            var1 += arg9;
+            slotX += characterWidth;
         }
     }
 }
@@ -85,30 +85,30 @@ struct Struct_0203c4d0_2 {
     struct Struct_0203c4d0 unknown_500_;
 };
 
-// USA: func_0203c4d0
-extern "C" ARM void func_0203c4d0(void* arg0, short arg1, int arg2, int arg3, int arg4,
+// USA: DrawSpriteTextSlots_0203c4d0
+extern "C" ARM void DrawSpriteTextSlots_0203c4d0(void* spriteTextManager, short arg1, int arg2, int arg3, int arg4,
                                  int arg5) {
-    struct Struct_0203c4d0_2* var5 = (struct Struct_0203c4d0_2*)arg0;
-    int var6;
+    struct Struct_0203c4d0_2* manager = (struct Struct_0203c4d0_2*)spriteTextManager;
+    int oamPaletteIndex;
 
     if (arg1 < 0) {
         return;
     }
 
-    if (var5->pOAMEntries_0_ == 0) {
+    if (manager->pOAMEntries_0_ == 0) {
         return;
     }
 
-    var6 = (var5->unknown_500_.paletteOffset_c_ >> 5) + arg5;
-    var6 = var6 & 0xf;
+    oamPaletteIndex = (manager->unknown_500_.paletteOffset_c_ >> 5) + arg5;
+    oamPaletteIndex = oamPaletteIndex & 0xf;
 
     WriteSpriteTextOAMEntries_0203c05c(
-        (struct Struct_0203c05c_2*)((char*)var5 + 4 + arg1 * 0x28),
-        var5->pOAMEntries_0_ + var5->unknown_500_.oamEntryIndex_10_,
+        (struct Struct_0203c05c_2*)((char*)manager + 4 + arg1 * 0x28),
+        manager->pOAMEntries_0_ + manager->unknown_500_.oamEntryIndex_10_,
         arg2, arg3, arg4,
-        var6 & 0xf);
+        oamPaletteIndex & 0xf);
 
-    var5->unknown_500_.oamEntryIndex_10_ = var5->unknown_500_.oamEntryIndex_10_ + 4;
-    var5->unknown_500_.oamEntryIndex_10_ = var5->unknown_500_.oamEntryIndex_10_ & 0x7f;
+    manager->unknown_500_.oamEntryIndex_10_ = manager->unknown_500_.oamEntryIndex_10_ + 4;
+    manager->unknown_500_.oamEntryIndex_10_ = manager->unknown_500_.oamEntryIndex_10_ & 0x7f;
 }
 #endif

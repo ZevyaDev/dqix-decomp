@@ -5,7 +5,7 @@
 
 #if defined(jpn)
 extern "C" char data_ov017_021d7c0c[];
-extern "C" void func_0205dfa8(void* arg0);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList);
 enum { Enum_ov017_021a86d0_5120 = 0x1000, Enum_ov017_021a86d0_736 = 0x230, Enum_ov017_021a86d0_14076 = 0x34ec, Enum_ov017_021a86d0_14092 = 0x34fc, Enum_ov017_021a86d0_14132 = 0x3524, Enum_ov017_021a86d0_612 = 0x1f4, Enum_ov017_021a86d0_607 = 0x1ef, Enum_ov017_021a86d0_2456 = 0x868, Enum_ov017_021a86d0_2464 = 0x870, Enum_ov017_021a86d0_2324 = 0x7e4, Enum_ov017_021a86d0_2328 = 0x7e8, Enum_ov017_021a86d0_2326 = 0x7e6, Enum_ov017_021a86d0_6574 = 0x17de, Enum_ov017_021a86d0_10164 = 0x27f4, Enum_ov017_021a86d0_10271 = 0x285f };
 #else
 enum { Enum_ov017_021a86d0_5120 = 0x1400, Enum_ov017_021a86d0_736 = 0x2e0, Enum_ov017_021a86d0_14076 = 0x36fc, Enum_ov017_021a86d0_14092 = 0x370c, Enum_ov017_021a86d0_14132 = 0x3734, Enum_ov017_021a86d0_612 = 0x264, Enum_ov017_021a86d0_607 = 0x25f, Enum_ov017_021a86d0_2456 = 0x998, Enum_ov017_021a86d0_2464 = 0x9a0, Enum_ov017_021a86d0_2324 = 0x914, Enum_ov017_021a86d0_2328 = 0x918, Enum_ov017_021a86d0_2326 = 0x916, Enum_ov017_021a86d0_6574 = 0x19ae, Enum_ov017_021a86d0_10164 = 0x27b4, Enum_ov017_021a86d0_10271 = 0x281f };
@@ -90,7 +90,7 @@ extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc*, int);
 struct Struct_0201099c_3;
 extern "C" void AddChoiceListEntry_0205cb74(char*, int);
 #if !defined(jpn)
-extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList, int isWidthRounded, int roundedWidthOffset);
 #endif
 struct MenuCursor_0205bcdc;
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc*, int);
@@ -234,9 +234,9 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
             choiceList->x_b4_ = 0x9e - xOffset;
             choiceList->y_b6_ = listY;
 #if defined(jpn)
-            func_0205dfa8(task->choiceList_2c_);
+            LayoutChoiceList_0205cc50(task->choiceList_2c_);
 #else
-            func_0205cc50(task->choiceList_2c_, 0, -4);
+            LayoutChoiceList_0205cc50(task->choiceList_2c_, 0, -4);
 #endif
             short windowX = *(short*)(messageWindow + Enum_ov017_021a86d0_2324);
             short windowWidth = *(short*)(messageWindow + Enum_ov017_021a86d0_2328);
@@ -246,9 +246,9 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
             choiceList->x_b4_ = windowX + windowWidth - listWidth;
             choiceList->y_b6_ = windowY - listHeight;
 #if defined(jpn)
-            func_0205dfa8(task->choiceList_2c_);
+            LayoutChoiceList_0205cc50(task->choiceList_2c_);
 #else
-            func_0205cc50(task->choiceList_2c_, 0, -4);
+            LayoutChoiceList_0205cc50(task->choiceList_2c_, 0, -4);
 #endif
             SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)choiceList->touchMenuCursor_20_, 0);
             SetMenuCursorIndex_0205bb04(choiceList->keyMenuCursor_70_, 0);

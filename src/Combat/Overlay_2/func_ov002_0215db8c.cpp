@@ -14,7 +14,7 @@ extern "C" void BuildOrganiseItemsMemberList_ov002_02157424(void *menu, int *out
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" void AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" void AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" void AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void AppendText_02042058(char *buffer, const char *text);
@@ -29,7 +29,7 @@ extern "C" ARM void BuildOrganiseItemsMemberListWindowText_ov002_0215db8c(char *
     BuildOrganiseItemsMemberList_ov002_02157424(menu, memberList);
     if (hasFrame) AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(buffer, cursorIndex);
-    func_02041fac(
+    AppendTitleTag_02041fac(
         buffer, (int) ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(0x76c), 0x10);
     int memberIndex;
     int entryCount = *(int *) (menu + RG(0x1c38, 0x1afc)) + 1;

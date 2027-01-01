@@ -4,7 +4,7 @@
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
 
 extern "C" struct Struct_ov009_0218aa28 func_020341e0(void* arg0);
-extern "C" struct Struct_ov009_0218aa28 func_02034104(void* arg0);
+extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(void* object);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -39,7 +39,7 @@ extern "C" ARM int EnterFieldMonsterChaseState_020776a0(struct Struct_020776a0* 
 
     monster->monsterFlags_17d_ |= 0x40;
 #if defined(jpn)
-    struct Struct_ov009_0218aa28 memberPosition = func_02034104(member);
+    struct Struct_ov009_0218aa28 memberPosition = GetGameObjectPosition_02034104(member);
 #else
     struct Struct_ov009_0218aa28 memberPosition = func_020341e0(member);
 #endif

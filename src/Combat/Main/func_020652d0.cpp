@@ -17,10 +17,10 @@ extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* curs
 extern "C" void AddChoiceListEntry_0205cb74(char* choiceList, int text);
 
 #if defined(jpn)
-extern "C" void func_0205dfa8(void* arg0);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList);
 extern "C" void func_0206cfd4(char*);
 #else
-extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList, int isWidthRounded, int roundedWidthOffset);
 #endif
 
 extern "C" int GetMessageWindow_020421a0(void);
@@ -65,13 +65,13 @@ extern "C" ARM void OpenMessageWindowChoiceList_020652d0(char* choiceList, int d
     *(short*)(choiceList + 0xb6) = 0;
 
 #if defined(jpn)
-    func_0205dfa8(choiceList);
+    LayoutChoiceList_0205cc50(choiceList);
     func_0206cfd4((char*)GetMessageWindow_020421a0());
-    func_0205dfa8(choiceList);
+    LayoutChoiceList_0205cc50(choiceList);
 #else
-    func_0205cc50(choiceList, 1, -4);
+    LayoutChoiceList_0205cc50(choiceList, 1, -4);
     PlaceChoiceListAboveMessageFrame_0206b7b0((char*)GetMessageWindow_020421a0());
-    func_0205cc50(choiceList, 1, -4);
+    LayoutChoiceList_0205cc50(choiceList, 1, -4);
 #endif
 
     SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(choiceList + 0x20), defaultCursorIndex);

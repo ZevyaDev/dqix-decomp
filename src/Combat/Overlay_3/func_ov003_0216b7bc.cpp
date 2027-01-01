@@ -45,10 +45,10 @@ extern "C" void ClearMessageParams_02046380(struct Struct_ov003_0216b7bc* window
 extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 #if defined(jpn)
-extern "C" void func_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* arg0, int arg1);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* reception, int stringId);
 extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char* text, int isDrawnOnBG);
 #else
-extern "C" void func_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* reception, int stringId, int insertedStringId, int secondNumber, int firstNumber);
 #endif
 
 extern char gPadWaitAddTag_ov003_021801b2[];
@@ -126,9 +126,9 @@ extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
     } else if (arg0->unknown_6_ == 1) {
         if (var0->messageState_9a0_ == 3) {
 #if defined(jpn)
-            func_ov003_0216d8d4(arg0, 0x29);
+            StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x29);
 #else
-            func_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
+            StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
 #endif
             arg0->unknown_6_ = 2;
         }

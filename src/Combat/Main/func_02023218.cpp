@@ -32,53 +32,53 @@ extern "C" int DrawCanvasText_0205b234(void* canvas, int x, int y, char* text, i
 extern short data_020e790a[6], data_020e7916[6], data_020e78f2[6], data_020e78fe[6];
 extern "C" int func_020d2ff0(const char* string);
 
-extern "C" ARM void func_02023218(Struct_02020554* arg0, char* arg1, int arg2, unsigned int arg3) {
-    Struct_020200c0_3 var0[6];
-    Canvas_020200c0_4 var1;
-    BuildCanvasRects_02023064(var0, 6, data_020e790a, data_020e7916, data_020e78f2, data_020e78fe);
-    InitCanvas_0205b20c(&var1);
-    SetCanvasCharacterData_0205b220(&var1, (int)(arg1 + arg2));
-    SetCanvasRects_0205b228(&var1, (int)var0, 6);
-    DrawCanvasText_0205b234(&var1, 14, 3, arg0->inline_02023218(), 10, 15);
-    DrawCanvasText_0205b234(&var1, (short)(func_020d2ff0(arg0->inline_02023218()) / 2 * 10 + 15), 3, arg0->inline_02023218_2(), 10, 15);
+extern "C" ARM void DrawTreasureMapNamePlateText_02023218(Struct_02020554* subScreenDisplay, char* tileBuffer, int tileOffset, unsigned int tileBufferSize) {
+    Struct_020200c0_3 rects[6];
+    Canvas_020200c0_4 canvas;
+    BuildCanvasRects_02023064(rects, 6, data_020e790a, data_020e7916, data_020e78f2, data_020e78fe);
+    InitCanvas_0205b20c(&canvas);
+    SetCanvasCharacterData_0205b220(&canvas, (int)(tileBuffer + tileOffset));
+    SetCanvasRects_0205b228(&canvas, (int)rects, 6);
+    DrawCanvasText_0205b234(&canvas, 14, 3, subScreenDisplay->inline_02023218(), 10, 15);
+    DrawCanvasText_0205b234(&canvas, (short)(func_020d2ff0(subScreenDisplay->inline_02023218()) / 2 * 10 + 15), 3, subScreenDisplay->inline_02023218_2(), 10, 15);
 }
 #else
-// USA: func_02023218
-extern "C" ARM void func_02023218(char* arg0, char* arg1, int arg2) {
-    short var2[21];
-    short var3[21];
-    short var4[21];
-    short var5[21];
-    struct Struct_020200c0_3 var6[21];
-    struct Canvas_020200c0_4 var7;
-    char var8[0x100];
-    int var9;
-    int var10;
-    int var11;
+// USA: DrawTreasureMapNamePlateText_02023218
+extern "C" ARM void DrawTreasureMapNamePlateText_02023218(char* subScreenDisplay, char* tileBuffer, int tileOffset) {
+    short rectX[21];
+    short rectY[21];
+    short rectWidth[21];
+    short rectHeight[21];
+    struct Struct_020200c0_3 rects[21];
+    struct Canvas_020200c0_4 canvas;
+    char mapTitle[0x100];
+    int i;
+    int textX;
+    int mapNameWidth;
 
-    __clear(var3, 0x2a);
-    for (var9 = 0; var9 < 0x15; var9++) {
-        var2[var9] = var9 * 8;
-        var4[var9] = 8;
-        var5[var9] = 0x10;
+    __clear(rectY, 0x2a);
+    for (i = 0; i < 0x15; i++) {
+        rectX[i] = i * 8;
+        rectWidth[i] = 8;
+        rectHeight[i] = 0x10;
     }
-    BuildCanvasRects_02023064(var6, 0x15, var2, var3, var4, var5);
+    BuildCanvasRects_02023064(rects, 0x15, rectX, rectY, rectWidth, rectHeight);
 
-    var11 = *(int*)(arg0 + 0xbe4);
-    if (var11 > 0x98) {
-        var10 = -*(int*)(arg0 + 0xbe8);
+    mapNameWidth = *(int*)(subScreenDisplay + 0xbe4);
+    if (mapNameWidth > 0x98) {
+        textX = -*(int*)(subScreenDisplay + 0xbe8);
     } else {
-        var10 = (0x98 - var11) >> 1;
+        textX = (0x98 - mapNameWidth) >> 1;
     }
 
-    InitCanvas_0205b20c(&var7);
-    SetCanvasCharacterData_0205b220(&var7, (int)(arg1 + arg2));
-    SetCanvasRects_0205b228(&var7, (int)var6, 0x15);
+    InitCanvas_0205b20c(&canvas);
+    SetCanvasCharacterData_0205b220(&canvas, (int)(tileBuffer + tileOffset));
+    SetCanvasRects_0205b228(&canvas, (int)rects, 0x15);
 
-    __clear(var8, 0x100);
-    sprintf(var8, &gSubScreenMapTitleFormat_020ef6b6, arg0 + 0x5b4, arg0 + 0x5f4);
+    __clear(mapTitle, 0x100);
+    sprintf(mapTitle, &gSubScreenMapTitleFormat_020ef6b6, subScreenDisplay + 0x5b4, subScreenDisplay + 0x5f4);
 
-    DrawCanvasText_0205b234(&var7, (short)var10, 3, var8, 0xf, 0);
+    DrawCanvasText_0205b234(&canvas, (short)textX, 3, mapTitle, 0xf, 0);
 }
 
 #endif

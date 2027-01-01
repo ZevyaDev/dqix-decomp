@@ -29,7 +29,7 @@ struct Struct_ov002_0216d088 {
 
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_02041fac(char *arg0, const char *arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char *buffer, const char *title, int lineY);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void SetMessageNumber_020465c0(void *window, int index, int number);
 extern "C" void SetMessageNumberWidth_020465f0(void *window, int index, unsigned char width);
@@ -77,7 +77,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov00
         char *var14 = var2->baseStats_->unk;
         sprintf(arg1, data_ov002_0216d9be, var15, var14, var3, GetLevel_0202053c(var2));
     }
-    func_02041fac(arg1, data_ov002_0216da1c, 0x10);
+    AppendTitleTag_02041fac(arg1, data_ov002_0216da1c, 0x10);
     void *var7 = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(var7);
     Struct_ov002_0216d088 var8 = data_ov002_0216d088;

@@ -1,7 +1,7 @@
 GetSavedProfileLocationIndex_ov012_0218432c kind:function(arm,size=0x58) addr:0x021853a0
 FindProfileTitleIndex_ov012_02184384 kind:function(arm,size=0x50) addr:0x021853f8
 InitProfileMenu_ov012_021843d4 kind:function(arm,size=0x248) addr:0x02185448
-func_ov012_02185690 kind:function(arm,size=0x38) addr:0x02185690
+InitBannedWordChecker_ov012_021845f8 kind:function(arm,size=0x38) addr:0x02185690
 func_ov012_021856c8 kind:function(arm,size=0x5c) addr:0x021856c8
 func_ov012_02184654 kind:function(arm,size=0x2a0) addr:0x02185724
 AllocateProfileMenuBuffers_ov012_02184884 kind:function(arm,size=0x1cc) addr:0x021859c4
@@ -64,7 +64,7 @@ OpenProfileSpeechStyleWindow_ov012_0218a974 kind:function(arm,size=0x74) addr:0x
 BuildProfileSpeechStyleText_ov012_0218a9ec kind:function(arm,size=0xd0) addr:0x0218b4f0
 OpenGreetingKeyboardWindow_ov012_0218aabc kind:function(arm,size=0x74) addr:0x0218b5c0
 DrawGreetingKeyboard_ov012_0218ab34 kind:function(arm,size=0x56c) addr:0x0218b634
-func_ov012_0218bba0 kind:function(arm,size=0x14c) addr:0x0218bba0
+RebuildProfilePage_ov012_0218adac kind:function(arm,size=0x14c) addr:0x0218bba0
 data_ov012_0218bcec kind:data(any) addr:0x0218bcec
 data_ov012_0218bcef kind:data(any) addr:0x0218bcef
 gProfileNestedChoiceWindows_ov012_0218af88 kind:data(any) addr:0x0218bd00

@@ -14,11 +14,11 @@ struct Struct_ov002_0215fcc0 {
 struct Struct_ov002_0216ca30 {
     int xPositions_0_[5];
 };
-extern "C" int func_02041a5c(char *arg0, int arg1);
+extern "C" int AppendYPositionTag_02041a5c(char *buffer, int y);
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
 extern "C" int AppendXOffsetTag_02041acc(char *buffer, int xOffset);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
@@ -55,7 +55,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     if (revocationCount != 0) {
         const char *revocationText =
             (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) (revocationCount + 0x8fc)));
-        func_02041a5c(header, 4);
+        AppendYPositionTag_02041a5c(header, 4);
         AppendText_02042058(header, name);
         AppendXOffsetTag_02041acc(header, 0x10);
         AppendText_02042058(header, revocationText);
@@ -65,7 +65,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
         sprintf(levelDigits, gDecimalFormat_ov002_0216d285, level);
         AppendText_02042058(header, levelDigits);
     } else {
-        func_02041a5c(header, 4);
+        AppendYPositionTag_02041a5c(header, 4);
         AppendText_02042058(header, name);
         AppendXOffsetTag_02041acc(header, 0x12);
         AppendText_02042058(header, GetGameString((eGameString)(0x3f3)));
@@ -81,7 +81,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     *(short *) (menu + 0x2400 + 0x5c) = nameWidth + headerX + 1;
     AppendXPositionTag_02041a28(buffer, headerX);
     AppendText_02042058(buffer, header);
-    func_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
+    AppendTitleTag_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
     unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
     struct Struct_ov002_0216ca30 valueXPositions = gTacticsStatValueXPositions_ov002_0216ca30;

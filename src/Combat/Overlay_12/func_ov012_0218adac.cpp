@@ -6,9 +6,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov012_0218adac func_ov012_0218bba0
-#endif
 #include "GameState/GameState.h"
 #include "std_library_functions.h"
 
@@ -53,7 +50,7 @@ struct Struct_ov012_02185ab8 {
     char unknown_1440_[0x40];
 #if !defined(jpn)
     char unknown_1480_[0x14bd - 0x1480];
-    unsigned char unknown_14bd_;
+    unsigned char isSecondPage_14bd_;
 #endif
 };
 
@@ -74,52 +71,52 @@ extern "C" void AppendFontSizeTag_02041d9c(char*, int);
 extern "C" int BuildProfileText_02099304(const Struct_ov008_02188f5c*, const char*, const void*, unsigned int, char*, unsigned int, unsigned char, const char*, const char*);
 #endif
 
-// USA: func_ov012_0218adac
+// USA: RebuildProfilePage_ov012_0218adac
 #if defined(jpn)
-extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, int arg2) {
+extern "C" ARM void RebuildProfilePage_ov012_0218adac(Struct_ov012_02185ab8* profileMenu, int isPageOpening, int previewSpeechStyle) {
 #else
-extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, int arg2, int arg3) {
+extern "C" ARM void RebuildProfilePage_ov012_0218adac(Struct_ov012_02185ab8* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept) {
 #endif
-    GameState* var0 = GameState::GetInstance();
-    SetProfilePageDefaultTexts_ov023_021e6594(arg0);
+    GameState* gameState = GameState::GetInstance();
+    SetProfilePageDefaultTexts_ov023_021e6594(profileMenu);
 
-    Struct_ov008_02188f5c var1;
-    const Struct_ov008_02188f5c* var2;
+    Struct_ov008_02188f5c previewProfile;
+    const Struct_ov008_02188f5c* profile;
 
-    if (arg2 == -1) {
-        var2 = &((Struct_ov012_0218adac_2*)var0)->profile_569c_;
+    if (previewSpeechStyle == -1) {
+        profile = &((Struct_ov012_0218adac_2*)gameState)->profile_569c_;
     } else {
-        memcpy(&var1, &((Struct_ov012_0218adac_2*)var0)->profile_569c_, sizeof(var1));
-        var1.speechStyle_2_5_ = arg2;
-        var2 = &var1;
+        memcpy(&previewProfile, &((Struct_ov012_0218adac_2*)gameState)->profile_569c_, sizeof(previewProfile));
+        previewProfile.speechStyle_2_5_ = previewSpeechStyle;
+        profile = &previewProfile;
     }
 
 #if defined(jpn)
-    memset(arg0->unknown_1374_, 0, 0x800);
-    AppendFontSizeTag_02041d9c(arg0->unknown_1374_, 12);
-    char* var3 = arg0->unknown_1374_;
-    unsigned int var4 = strlen(var3);
-    BuildProfileText_02099304(var2, arg0->unknown_13b0_, arg0->unknown_13b4_, arg0->unknown_13b8_, var3 + var4, 0x800 - var4, 0, arg0->unknown_1440_, arg0->unknown_1400_);
-    memset(arg0->unknown_13bc_, 0, 0xf2);
-    const char* var5 = arg0->unknown_1374_;
-    memcpy(arg0->unknown_13bc_, var5, strlen(var5));
+    memset(profileMenu->unknown_1374_, 0, 0x800);
+    AppendFontSizeTag_02041d9c(profileMenu->unknown_1374_, 12);
+    char* textBuffer = profileMenu->unknown_1374_;
+    unsigned int fontSizeTagLength = strlen(textBuffer);
+    BuildProfileText_02099304(profile, profileMenu->unknown_13b0_, profileMenu->unknown_13b4_, profileMenu->unknown_13b8_, textBuffer + fontSizeTagLength, 0x800 - fontSizeTagLength, 0, profileMenu->unknown_1440_, profileMenu->unknown_1400_);
+    memset(profileMenu->unknown_13bc_, 0, 0xf2);
+    const char* profileText = profileMenu->unknown_1374_;
+    memcpy(profileMenu->unknown_13bc_, profileText, strlen(profileText));
     {
 #else
-    if (arg3 == 0) {
-        arg0->unknown_14bd_ = 0;
-        arg0->unknown_1334_ = 0;
+    if (isPageKept == 0) {
+        profileMenu->isSecondPage_14bd_ = 0;
+        profileMenu->unknown_1334_ = 0;
     }
 
-    int var6 = BuildProfilePageText_ov012_0218ae74(arg0, var2);
+    int hasPageTag = BuildProfilePageText_ov012_0218ae74(profileMenu, profile);
 
-    if (var6 != 0 || arg3 == 0) {
+    if (hasPageTag != 0 || isPageKept == 0) {
 #endif
-        if (arg1 != 0) {
-            OpenPlayerInfoPanelPage_ov023_021e7bc4((Struct_ov002_021650d4*)arg0->unknown_d28_, 2, 0);
+        if (isPageOpening != 0) {
+            OpenPlayerInfoPanelPage_ov023_021e7bc4((Struct_ov002_021650d4*)profileMenu->unknown_d28_, 2, 0);
         } else {
-            RefreshPlayerInfoPanelPage_ov023_021e7c58((Struct_ov012_0218adac*)arg0->unknown_d28_, 2, 0);
+            RefreshPlayerInfoPanelPage_ov023_021e7c58((Struct_ov012_0218adac*)profileMenu->unknown_d28_, 2, 0);
         }
     }
 
-    SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
+    SetProfileSettingsDefaultTexts_ov023_021e66ac(profileMenu);
 }

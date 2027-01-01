@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-#if defined(jpn)
-#define func_ov017_021a7c28 func_ov017_021a85b8
-#endif
 
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
@@ -11,7 +8,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void ResetBattleRequestTask_ov017_021a7adc(char* task);
-extern "C" void func_ov017_021a7c28(unsigned char* arg0, unsigned char* arg1);
+extern "C" void CopyBattleRequestToTask_ov017_021a7c28(unsigned char* task, unsigned char* battleRequest);
 
 // USA: QueueBattleRequestTask_ov017_021a7a74
 extern "C" ARM void QueueBattleRequestTask_ov017_021a7a74(void* gameResources, unsigned char* battleRequest) {
@@ -31,6 +28,6 @@ extern "C" ARM void QueueBattleRequestTask_ov017_021a7a74(void* gameResources, u
     }
     unsigned char* battleRequestTask = *(unsigned char**)(resources + 0x3000 + Enum_ov017_021a7a74_2968);
     ResetBattleRequestTask_ov017_021a7adc((char*)battleRequestTask);
-    func_ov017_021a7c28(battleRequestTask, battleRequest);
+    CopyBattleRequestToTask_ov017_021a7c28(battleRequestTask, battleRequest);
     AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)battleRequestTask);
 }

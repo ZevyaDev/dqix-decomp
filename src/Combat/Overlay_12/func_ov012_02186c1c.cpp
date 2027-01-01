@@ -27,7 +27,7 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void*);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(void*);
-extern "C" void func_ov012_0218bba0(void*, int, int);
+extern "C" void RebuildProfilePage_ov012_0218adac(void*, int, int);
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void*, int);
 
 static inline Struct_ov012_02186c1c* inline_ov012_02186c1c(GameState* arg0) {
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov012_02186c1c(char* arg0) {
             inline_ov012_02186c1c(var3)->unknown_5_1_ = 300;
             memset(arg0 + 0x1498, 0, 64);
             memcpy(arg0 + 0x1498, var4, strlen(var4));
-            func_ov012_0218bba0(arg0, 0, -1);
+            RebuildProfilePage_ov012_0218adac(arg0, 0, -1);
             CloseProfileChoiceWindows_ov012_0218930c(arg0, var2);
             break;
         }
@@ -151,7 +151,7 @@ extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02185ab8*);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02185ab8*);
-extern "C" void func_ov012_0218adac(Struct_ov012_02185ab8*, int, int, int);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02185ab8*, int, int, int);
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(Struct_ov012_02185ab8*, int);
 
 // USA: func_ov012_02186c1c
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov012_02186c1c(Struct_ov012_02185ab8* arg0) {
             memset(arg0->unknown_1440_, 0, sizeof(arg0->unknown_1440_));
             int var10 = strlen(var9);
             memcpy(arg0->unknown_1440_, var9, var10);
-            func_ov012_0218adac(arg0, 0, -1, 0);
+            RebuildProfilePage_ov012_0218adac(arg0, 0, -1, 0);
             CloseProfileChoiceWindows_ov012_0218930c(arg0, var7);
             break;
         }

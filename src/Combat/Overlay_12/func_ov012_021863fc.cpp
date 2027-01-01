@@ -147,7 +147,7 @@ extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void* panel);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(void* panel, int memberIndex);
 #if !defined(jpn)
-extern "C" void func_ov012_0218adac(Struct_ov012_021863fc_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_021863fc_2* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 #endif
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -249,9 +249,9 @@ static inline Struct_ov012_021863fc_13* inline_ov012_021863fc_2(GameState* arg0)
 }
 
 extern "C" void func_ov012_021856c8(Struct_ov012_021863fc_8* arg0);
-extern "C" void func_ov012_02185690(Struct_ov012_021863fc_8* arg0);
+extern "C" void InitBannedWordChecker_ov012_021845f8(Struct_ov012_021863fc_8* arg0);
 extern "C" int func_ov012_02186f3c(Struct_ov012_021863fc_8* arg0);
-extern "C" void func_ov012_0218bba0(void* arg0, int arg1, int arg2);
+extern "C" void RebuildProfilePage_ov012_0218adac(void* profileMenu, int isPageOpening, int previewSpeechStyle);
 extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_4* window, const char* text, int isDrawnOnBG);
 extern "C" const char gProfileTitlePathFormat_ov012_jpn_0218bf66[];
 extern "C" const char gProfileStringPath_ov012_jpn_0218bf81[];
@@ -348,7 +348,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
             profileMenu->unknown_d0c_.unknown_5f8_ = &profileMenu->unknown_131c_;
             profileMenu->unknown_d0c_.unknown_5fc_ = profileMenu->unknown_1414_;
             func_ov012_021856c8(&profileMenu->unknown_14d8_);
-            func_ov012_02185690(&profileMenu->unknown_14d8_);
+            InitBannedWordChecker_ov012_021845f8(&profileMenu->unknown_14d8_);
             profileMenu->unknown_14d8_.unknown_1c_ = &profileMenu->unknown_18_[0];
             profileMenu->unknown_14d8_.unknown_12_ = 1;
             func_ov012_02186f3c(&profileMenu->unknown_14d8_);
@@ -361,7 +361,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
         if (func_ov012_02186f3c(&profileMenu->unknown_14d8_) && UpdatePlayerInfoPanelLoad_ov023_021e76c4(&profileMenu->unknown_d0c_))
         {
             SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
-            func_ov012_0218bba0(profileMenu, 1, -1);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 1, -1);
             SetSubBrightness(var1, 0, 15);
             void* var9 = func_0205ec34();
             for (int var10 = 0; var10 < 0x12; var10++)
@@ -521,7 +521,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2
         if (UpdatePlayerInfoPanelLoad_ov023_021e76c4(&profileMenu->playerInfoPanel_d28_))
         {
             SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->playerInfoPanel_d28_, GetProtagonistObjectIndex_020100a8(gameState));
-            func_ov012_0218adac(profileMenu, 1, -1, 0);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 1, -1, 0);
             SetSubBrightness(gameResources, 0, 15);
             void* flagManager = func_0205ec34();
             for (int i = 0; i < 0x12; i++)

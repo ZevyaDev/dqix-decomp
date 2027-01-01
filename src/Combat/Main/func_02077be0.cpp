@@ -24,7 +24,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int GetWallNormalFacingDot_020322c0(void* wallTriangle, int* facing);
-extern "C" Vector3fix func_02034104(void* arg0);
+extern "C" Vector3fix GetGameObjectPosition_02034104(void* object);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -81,7 +81,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
 
     if (IsLocalWirelessOn_0202b7d8((int*)var1) == 0 ||
         var11 == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1)) {
-        Vector3fix var12 = func_02034104(var2);
+        Vector3fix var12 = GetGameObjectPosition_02034104(var2);
         int var13 = var2->obj3D_.GetRadius();
         int var14 = arg0->base_0_.gameObject_0_.obj3D_0_.GetScale().x * 15;
         int var15 = GetFieldMonsterSize_02077a20((struct Struct_02077788_2*)arg0) >> 1;

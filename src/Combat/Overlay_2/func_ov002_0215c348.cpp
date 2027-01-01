@@ -12,7 +12,7 @@ extern "C" char data_ov002_0216d92c[];
 struct Struct_0201099c_3;
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
@@ -34,7 +34,7 @@ extern "C" ARM void BuildEquipMemberListWindowText_ov002_0215c348(unsigned char 
 #else
     int title = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x5dc));
 #endif
-    func_02041fac(buffer, title, 0x16);
+    AppendTitleTag_02041fac(buffer, title, 0x16);
 
     unsigned char memberCount = *(menu + RG(0x1c73, 0x1b37));
     unsigned char *memberList  = menu + RG(0x1c6e, 0x1b32);

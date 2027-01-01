@@ -15,10 +15,10 @@ struct MenuCursor_0205bacc;
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void AddChoiceListEntry_0205cb74(char* choiceList, int text);
 #if !defined(jpn)
-extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList, int isWidthRounded, int roundedWidthOffset);
 #endif
 #if defined(jpn)
-extern "C" void func_0205dfa8(void*);
+extern "C" void LayoutChoiceList_0205cc50(void*);
 extern "C" int sprintf(char*,const char*,...);
 extern char data_ov017_021d7f74[];
 extern char data_ov017_021d8104[];
@@ -51,9 +51,9 @@ extern "C" ARM void OpenCommunicationErrorWindow_ov017_021adb50(char* task) {
     *(short*)(task + 0xf8) = 8;
     *(short*)(task + 0xfa) = 0x40;
 #if defined(jpn)
-    func_0205dfa8(task + 0x44);
+    LayoutChoiceList_0205cc50(task + 0x44);
 #else
-    func_0205cc50(task + 0x44, 0, -4);
+    LayoutChoiceList_0205cc50(task + 0x44, 0, -4);
 #endif
 
     task[Enum_ov017_021adb50_632] = 1;

@@ -46,7 +46,7 @@ extern "C" void SendFieldMonsterDespawn_ov017_021c9544(int, int, int, int);
 extern "C" int* func_0202ae18();
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
-extern "C" void func_02034104(Vector3fix*, GameObject*);
+extern "C" void GetGameObjectPosition_02034104(Vector3fix*, GameObject*);
 extern "C" int IsPointInBoundingBox_02031118(Vector3fix*, Struct_ov017_021a1ad0_2*);
 extern "C" void InitFieldMonster_02076a8c(Struct_ov017_021a1ad0*);
 
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateFieldMonsters_ov017_021a1ad0() {
                             if (!member) continue;
                             int memberZoneId = member->obj3D_.GetField06();
                             if (memberZoneId != checkedMonster->obj3D_.GetField06()) continue;
-                            func_02034104(&rangeCheck.memberPosition_30_.vector_0_, member);
+                            GetGameObjectPosition_02034104(&rangeCheck.memberPosition_30_.vector_0_, member);
                             rangeCheck.boxCenter_c_ = rangeCheck.memberPosition_30_;
                             rangeCheck.box_18_.maxCorner_0_ = rangeCheck.boxCenter_c_.vector_0_;
                             rangeCheck.box_18_.maxCorner_0_.x += 0x19000;

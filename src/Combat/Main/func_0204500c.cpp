@@ -13,7 +13,7 @@
 extern "C" void ContinueMessage_02044f3c(void*, const char*, int);
 extern "C" void func_0206cb14(void*, int, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void*, int);
-extern "C" void func_02041bbc(Struct_0204166c*);
+extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(void*, int, int, int, int);
 extern "C" void InitMessageBGLayers_02044d0c(void);
 extern "C" void ClearMessageTextTexture_0204394c(Struct_0204394c*);
@@ -40,7 +40,7 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" void ContinueMessage_02044f3c(struct MessageWindow_02021b84* window, const char* text, int isDrawnOnBG);
 extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4*, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
-extern "C" void func_020416c0(struct Struct_0204166c*);
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(struct MessageWindow_02021b84* window, int x, int y, int width, int height);
 extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68*);
 extern "C" void SetMessageWaitTimer_02045824(struct Struct_02042c68_2*, int, int);
@@ -108,7 +108,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->isMessageActive_19bd_ = 1;
         window->usedGlyphSlotCount_9b4_ = 14;
         for (int var4 = 14; var4 < 0x80; ++var4) {
-            func_02041bbc(&window->glyphSlots_9b8_[var4]);
+            ClearGlyphEntry_020416c0(&window->glyphSlots_9b8_[var4]);
             window->glyphSlotUseCounts_17b8_[var4] = 0;
         }
         window->unknown_17eb_ = 1;
@@ -274,7 +274,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->isMessageActive_19bd_ = 1;
         window->usedGlyphSlotCount_9b4_ = 0;
         for (int var20 = 0; var20 < 0x80; ++var20) {
-            func_020416c0(&window->glyphSlots_9b8_[var20]);
+            ClearGlyphEntry_020416c0(&window->glyphSlots_9b8_[var20]);
             window->glyphSlotUseCounts_17b8_[var20] = 0;
         }
         window->unknown_19bb_ = 1;

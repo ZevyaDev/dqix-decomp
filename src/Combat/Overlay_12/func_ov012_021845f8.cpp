@@ -9,16 +9,16 @@ extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 
 // Actual callers provide their initialized checker char[0x3c]. Representation
 // writes do not create or access an unrelated Obj021845f8 object.
-// USA: func_ov012_021845f8
-extern "C" ARM void func_ov012_021845f8(void* arg0) {
-    unsigned char* var0 = static_cast<unsigned char*>(arg0);
-    memset(var0 + 0x18, 0, 0xc);
-    int* var1 = new (var0 + 0x24) int;
-    *var1 = 0;
-    short* var2 = new (var0 + 0x28) short;
-    *var2 = 0;
-    unsigned char* var3 = var0 + 0x2a;
-    int var4;
-    for (var4 = 0; var4 < 15; ++var4)
-        *var3++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gBannedWordCheckerSymbols_ov012_0218afbc[var4], 1);
+// USA: InitBannedWordChecker_ov012_021845f8
+extern "C" ARM void InitBannedWordChecker_ov012_021845f8(void* bannedWordChecker) {
+    unsigned char* bannedWordCheckerBytes = static_cast<unsigned char*>(bannedWordChecker);
+    memset(bannedWordCheckerBytes + 0x18, 0, 0xc);
+    int* wordListFile = new (bannedWordCheckerBytes + 0x24) int;
+    *wordListFile = 0;
+    short* wordListFileSize = new (bannedWordCheckerBytes + 0x28) short;
+    *wordListFileSize = 0;
+    unsigned char* symbolGlyphIndex = bannedWordCheckerBytes + 0x2a;
+    int i;
+    for (i = 0; i < 15; ++i)
+        *symbolGlyphIndex++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gBannedWordCheckerSymbols_ov012_0218afbc[i], 1);
 }

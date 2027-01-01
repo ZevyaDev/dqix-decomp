@@ -26,7 +26,7 @@ struct Struct_ov023_021d9290_2 {
 };
 
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" int func_02041a5c(char*, int);
+extern "C" int AppendYPositionTag_02041a5c(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
 extern "C" void __clear(void*, int);
 extern "C" Struct_ov023_021d9290_3* FindMemberRecord_ov023_021d994c(Struct_ov023_021d9290_2*, int);
@@ -83,7 +83,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(Struct_ov023_021d92
     }
 
     if (hasRow == 0) {
-        func_02041a5c(textBuffer, ((windowHeight << 3) - 0x1a) / 2 + 0x10);
+        AppendYPositionTag_02041a5c(textBuffer, ((windowHeight << 3) - 0x1a) / 2 + 0x10);
         AppendText_02042058(textBuffer, (const char*)(((int)((StringList*)(resultPanel->pStringList_0_))->GetString(0x75fa))));
     }
 }
@@ -122,7 +122,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int func_020420e8(void*, int);
 extern "C" int AppendXPositionTag_02041a28(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
-extern "C" int func_02041fac(char*, int, int);
+extern "C" int AppendTitleTag_02041fac(char*, int, int);
 extern "C" void __clear(void*, int);
 extern "C" void* FindMemberRecord_ov023_021d994c(void*, int);
 extern "C" int AppendText_02042058(char*, const char*);
@@ -153,7 +153,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(char* resultPanel, 
     int titleWidth = func_020420e8(title, 0);
     AppendXPositionTag_02041a28(textBuffer, (0xc0 - titleWidth) >> 1);
     AppendYOffsetTag_02041b00(textBuffer, 1);
-    func_02041fac(textBuffer, (int)title, 0x10);
+    AppendTitleTag_02041fac(textBuffer, (int)title, 0x10);
 
     unsigned char* partyOrder = var0->partyOrder_124_;
     int windowHeight = var0->windowHeight_c2_;

@@ -110,10 +110,10 @@ extern "C" void InitMessageWindow_02042c68(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void InitMessageGlyphs_020432c4(char* window);
 #if !defined(jpn)
-extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList, int isWidthRounded, int roundedWidthOffset);
 #endif
 #if defined(jpn)
-extern "C" void func_0205dfa8(void* arg0);
+extern "C" void LayoutChoiceList_0205cc50(void* choiceList);
 #endif
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(char* window);
@@ -607,7 +607,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         }
         scene->choiceListX_c0_ = 0x3e;
         scene->choiceListY_c2_ = 0x28;
-        func_0205dfa8(scene->choiceList_c_);
+        LayoutChoiceList_0205cc50(scene->choiceList_c_);
 #else
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
             for (int i = 0; i < 8; i++) {
@@ -624,12 +624,12 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             }
             SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
         }
-        func_0205cc50(scene->choiceList_c_, 0, -4);
+        LayoutChoiceList_0205cc50(scene->choiceList_c_, 0, -4);
         int x = (0x100 - scene->choiceListWidth_c4_) >> 1;
         int y = (0xc0 - scene->choiceListHeight_c6_) >> 2;
         scene->choiceListX_c0_ = x;
         scene->choiceListY_c2_ = y;
-        func_0205cc50(scene->choiceList_c_, 0, -4);
+        LayoutChoiceList_0205cc50(scene->choiceList_c_, 0, -4);
 #endif
         SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)scene->touchMenuCursor_2c_, 0);
         SetMenuCursorIndex_0205bb04(scene->keyMenuCursor_7c_, 0);

@@ -14,7 +14,7 @@
 #define FLAGS_OFFSET 0x2522
 #endif
 
-extern "C" void func_ov002_0216c28c(void *arg0, int arg1);
+extern "C" void SetMenuReplyStep_ov002_0216c28c(void *menu, int replyStep);
 
 struct Struct_ov002_0216c2d8 {
     unsigned char result_0_;
@@ -53,7 +53,7 @@ extern "C" ARM void HandleMemberRecoveryReply_ov002_0216c2d8(char *menu, signed 
         pendingReplyCount += effectResults[i].isReplyPending_4_;
     }
     if (pendingReplyCount == 0) {
-        func_ov002_0216c28c(menu, 0x15);
+        SetMenuReplyStep_ov002_0216c28c(menu, 0x15);
     }
     if (effectResults[0].result_0_ != 3) {
         *(unsigned char *) (menu + FLAGS_OFFSET) = 0;

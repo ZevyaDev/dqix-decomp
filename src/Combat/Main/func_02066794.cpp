@@ -597,7 +597,7 @@ extern "C" void func_0206cbe8(void* arg0, unsigned short arg1, unsigned short* a
 extern "C" void ResetChoiceList_0205c840(void* choiceList);
 
 extern "C" int func_02043014(int, unsigned short*);
-extern "C" int func_02045c00(MessageWindow_02045c00_2*, const char*, int);
+extern "C" int FindMessageGlyphSlot_02045c00(MessageWindow_02045c00_2*, const char*, int);
 extern "C" int func_02046530(void*, unsigned short*, int, int);
 extern "C" void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window);
 extern "C" void func_020698d8(Struct_020698d8* arg0, int arg1, signed char* arg2, char* arg3);
@@ -628,7 +628,7 @@ extern "C" int func_020694a0(void* arg0, unsigned int arg1);
 extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* window, unsigned short code);
 
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
-extern "C" void func_02041bbc(Struct_0204166c*);
+extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c*);
 extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" int func_0206cc50(Struct_0206cc50* arg0, unsigned short* arg1);
 extern "C" int IsLineEndCode_02067ad8(int window, void* text);
@@ -1980,7 +1980,7 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
         if (window->isInFurigana_17f2_) var4 = 6;
         int var7 = func_02043014(var4, (unsigned short*)var0);
         if (var7 >= 0) {
-            int foundSlot = func_02045c00((MessageWindow_02045c00_2*)window, var0, var4);
+            int foundSlot = FindMessageGlyphSlot_02045c00((MessageWindow_02045c00_2*)window, var0, var4);
             if (foundSlot < 0) {
                 unsigned short var9 = func_02046530(window, (unsigned short*)var0, var7, var4);
                 if (!window->isSpeakerNameConverted_19c2_) window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var9;
@@ -3447,7 +3447,7 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     int var2 = var0->glyphSlotUseCounts_17b8_[arg2] - 1;
     var0->glyphSlotUseCounts_17b8_[arg2] = var2;
     if ((var2 & 0xff) != 0) return;
-    func_02041bbc(var1);
+    ClearGlyphEntry_020416c0(var1);
     var0->usedGlyphSlotCount_9b4_ = (var0->usedGlyphSlotCount_9b4_ - 1) & 0x7f;
 }
 

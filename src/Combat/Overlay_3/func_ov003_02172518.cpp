@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov003_02172518 func_ov003_021714f0
-#endif
 
 extern "C" void SendGuestRecordChunk_ov017_021d0ef8(int targetObjectIndex, unsigned char* guestRecord, int recordSize, int chunkOffset, int* outChunkSize);
 
@@ -11,32 +8,32 @@ struct Struct_ov003_021714f0 {
     unsigned char protagonistObjectIndex_199_;
 #if defined(jpn)
     char unknown_19a_[0x19c - 0x19a];
-    unsigned char unknown_1c0_[0xe0];
+    unsigned char guestRecord_1c0_[0xe0];
 #else
     char unknown1_19a_[0x1c0 - 0x19a];
-    unsigned char unknown_1c0_[0xe0];
+    unsigned char guestRecord_1c0_[0xe0];
     char unknown_2a0_[0x380 - 0x2a0];
-    unsigned char unknown_380_[0xe0];
+    unsigned char japaneseGuestRecord_380_[0xe0];
 #endif
 };
 
-// USA: func_ov003_02172518
+// USA: SendTagModeGuestRecord_ov003_02172518
 #if defined(jpn)
 extern "C"
-ARM void func_ov003_02172518(struct Struct_ov003_021714f0* arg0) {
+ARM void SendTagModeGuestRecord_ov003_02172518(struct Struct_ov003_021714f0* tagMode) {
 #else
-extern "C" ARM void func_ov003_02172518(struct Struct_ov003_021714f0* arg0, int arg1) {
+extern "C" ARM void SendTagModeGuestRecord_ov003_02172518(struct Struct_ov003_021714f0* tagMode, int isReceiverNotJapanese) {
 #endif
-    unsigned int var0 = 0;
+    unsigned int sentSize = 0;
 #if defined(jpn)
-    unsigned char* var1 = arg0->unknown_1c0_;
+    unsigned char* sentRecord = tagMode->guestRecord_1c0_;
 #else
-    unsigned char* var1 = arg1 != 0 ? arg0->unknown_1c0_ : arg0->unknown_380_;
+    unsigned char* sentRecord = isReceiverNotJapanese != 0 ? tagMode->guestRecord_1c0_ : tagMode->japaneseGuestRecord_380_;
 #endif
-    int var2;
+    int chunkSize;
 
-    while (var0 < sizeof(arg0->unknown_1c0_)) {
-        SendGuestRecordChunk_ov017_021d0ef8(arg0->protagonistObjectIndex_199_, var1, sizeof(arg0->unknown_1c0_), var0, &var2);
-        var0 += var2;
+    while (sentSize < sizeof(tagMode->guestRecord_1c0_)) {
+        SendGuestRecordChunk_ov017_021d0ef8(tagMode->protagonistObjectIndex_199_, sentRecord, sizeof(tagMode->guestRecord_1c0_), sentSize, &chunkSize);
+        sentSize += chunkSize;
     }
 }

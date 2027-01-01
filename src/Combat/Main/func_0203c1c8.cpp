@@ -28,44 +28,44 @@ struct Struct_0203c1c8 {
 
 #if defined(jpn)
 extern "C" int GetSpriteTextWidth_0203c284(const Struct_0203c1c8* spriteText);
-extern "C" void func_0203c4d0(Struct_0203bdf4* arg0, int arg1, const short* arg2, int arg3,
-                            int arg4, int arg5, int arg6, int arg7,
-                            int arg8, int arg9, int arg10);
+extern "C" void DrawSpriteTextSlots_0203c4d0(Struct_0203bdf4* spriteTextManager, int arg1, const short* arg2, int arg3,
+                            int arg4, int arg5, int x, int y,
+                            int paletteIndex, int characterWidth, int lineHeight);
 #else
 extern "C" ARM unsigned char GetSpriteTextWidth_0203c284(char* spriteText);
-extern "C" void func_0203c4d0(void*, short, int, int, int, int);
+extern "C" void DrawSpriteTextSlots_0203c4d0(void*, short, int, int, int, int);
 #endif
 
-// USA: func_0203c1c8
+// USA: DrawSpriteText_0203c1c8
 // JPN: func_0203bd44
 #if defined(jpn)
-extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0, int arg1) {
+extern "C" ARM void DrawSpriteText_0203c1c8(Struct_0203c1c8* spriteText, int slotCount) {
 #else
-extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
+extern "C" ARM void DrawSpriteText_0203c1c8(Struct_0203c1c8* spriteText) {
 #endif
     if (gSpriteTextManager_02105244 == NULL) return;
 
 #if defined(jpn)
-    int var0 = GetSpriteTextWidth_0203c284(arg0);
+    int textWidth = GetSpriteTextWidth_0203c284(spriteText);
 #else
-    unsigned char var0 = GetSpriteTextWidth_0203c284((char*)arg0);
+    unsigned char textWidth = GetSpriteTextWidth_0203c284((char*)spriteText);
 #endif
-    int var1 = var0 >> 1;
-    int var2 = arg0->unknown1_0_;
-    int var3 = arg0->y_4_;
-    int var4 = arg0->alignment_c_;
+    int halfTextWidth = textWidth >> 1;
+    int textX = spriteText->unknown1_0_;
+    int textY = spriteText->y_4_;
+    int alignment = spriteText->alignment_c_;
 
-    switch (var4) {
-        case 1: var2 -= var0; break;
-        case 2: var2 -= var1; break;
-        case 3: var2 = 0x80 - var1; break;
+    switch (alignment) {
+        case 1: textX -= textWidth; break;
+        case 2: textX -= halfTextWidth; break;
+        case 3: textX = 0x80 - halfTextWidth; break;
     }
 
 #if defined(jpn)
-    func_0203c4d0(gSpriteTextManager_02105244, arg1, arg0->unknown_0_, arg0->unknown_34_,
-                  arg0->priority_10_, arg0->unknown_30_0_, var2, var3,
-                  arg0->paletteIndex_8_, arg0->unknown_20_, arg0->unknown_1c_);
+    DrawSpriteTextSlots_0203c4d0(gSpriteTextManager_02105244, slotCount, spriteText->unknown_0_, spriteText->unknown_34_,
+                  spriteText->priority_10_, spriteText->unknown_30_0_, textX, textY,
+                  spriteText->paletteIndex_8_, spriteText->unknown_20_, spriteText->unknown_1c_);
 #else
-    func_0203c4d0(gSpriteTextManager_02105244, arg0->unknown_14_, arg0->priority_10_, var2, var3, arg0->paletteIndex_8_);
+    DrawSpriteTextSlots_0203c4d0(gSpriteTextManager_02105244, spriteText->unknown_14_, spriteText->priority_10_, textX, textY, spriteText->paletteIndex_8_);
 #endif
 }

@@ -33,7 +33,7 @@ struct Struct_02067b28 {
 extern "C" int func_02069430(void*, unsigned short);
 extern "C" int func_02069444(void*, unsigned short);
 extern "C" int func_02043014(int, unsigned short*);
-extern "C" int func_02045c00(MessageWindow_02045c00_2*, const char*, int);
+extern "C" int FindMessageGlyphSlot_02045c00(MessageWindow_02045c00_2*, const char*, int);
 extern "C" int func_02046530(void*, unsigned short*, int, int);
 extern const char data_020f07ce[];
 
@@ -80,7 +80,7 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
         if (window->isInFurigana_17f2_) var4 = 6;
         int var7 = func_02043014(var4, (unsigned short*)var0);
         if (var7 >= 0) {
-            int foundSlot = func_02045c00((MessageWindow_02045c00_2*)window, var0, var4);
+            int foundSlot = FindMessageGlyphSlot_02045c00((MessageWindow_02045c00_2*)window, var0, var4);
             if (foundSlot < 0) {
                 unsigned short var9 = func_02046530(window, (unsigned short*)var0, var7, var4);
                 if (!window->isSpeakerNameConverted_19c2_) window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var9;
@@ -155,7 +155,7 @@ extern "C" int IsControlCode_02044494(void*, void*);
 extern "C" int GetControlCodeParamCount_02044420(void*, void*);
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
-extern "C" int func_02045c00(MessageWindow_02045c00_2*, int);
+extern "C" int FindMessageGlyphSlot_02045c00(MessageWindow_02045c00_2*, int);
 extern "C" int AddMessageGlyph_020459b8(Struct_02067b28*, unsigned char, FontGlyph_0204254c*, unsigned char);
 extern char gSlashSpeakerMark_020f08dc[3];
 
@@ -194,7 +194,7 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
         FontGlyph_0204254c* var4 = FindFontGlyph_0204254c((int)var0, window->font_19dc_);
         int var5 = FindFontGlyphIndex_020424e4((int)var0, window->font_19dc_);
         if (var4 && var5 >= 0) {
-            int var6 = func_02045c00((MessageWindow_02045c00_2*)window, (int)var4);
+            int var6 = FindMessageGlyphSlot_02045c00((MessageWindow_02045c00_2*)window, (int)var4);
             window->textOffset_7c_ += var4->codeLength_5_0_;
             if (var6 < 0) {
                 unsigned short var7 = AddMessageGlyph_020459b8(window, (unsigned char)var5, var4, window->font_19dc_);

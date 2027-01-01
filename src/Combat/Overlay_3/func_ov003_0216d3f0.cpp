@@ -8,12 +8,12 @@ enum { Enum_ov003_0216d3f0_2464 = 0x9a0 };
 #endif
 
 #if defined(jpn)
-extern "C" void func_ov003_0216d8d4(char*, int);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(char*, int);
 #endif
 
 extern "C" int GetMessageWindow_020421a0();
 #if !defined(jpn)
-extern "C" void func_ov003_0216d8d4(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartInnReceptionMessage_ov003_0216d8d4(char* reception, int stringId, int insertedStringId, int secondNumber, int firstNumber);
 #endif
 extern "C" void ResetMessageWindow_02043204(char* window);
 
@@ -23,9 +23,9 @@ extern "C" ARM void func_ov003_0216d3f0(char* arg0) {
     short var1 = *(short*)(arg0 + 6);
     if (var1 == 0) {
 #if defined(jpn)
-        func_ov003_0216d8d4(arg0, 0x1c);
+        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x1c);
 #else
-        func_ov003_0216d8d4(arg0, 0x1c, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x1c, -1, -1, -1);
 #endif
         *(int*)(var0 + Enum_ov003_0216d3f0_2456) = 1;
         *(short*)(arg0 + 6) = 1;

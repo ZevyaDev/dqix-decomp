@@ -3,7 +3,7 @@
 
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
 
-extern "C" struct Struct_ov009_0218aa28 func_02034104(GameObject* arg0);
+extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(GameObject* object);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 
 struct Struct_02033834_2;
@@ -37,7 +37,7 @@ extern "C" ARM int func_02078cc0(struct Struct_02078cc0* arg0) {
     SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)arg0, 0);
     arg0->turnSpeed_b0_ = 0x328;
     arg0->moveSpeed_b2_ = 0;
-    struct Struct_ov009_0218aa28 var2 = func_02034104(var1);
+    struct Struct_ov009_0218aa28 var2 = GetGameObjectPosition_02034104(var1);
     struct Struct_ov009_0218aa28 var3;
     Vector3fix_Subtract((const Vector3fix*)&var2, (const Vector3fix*)&arg0->position_44_, (Vector3fix*)&var3);
     Vector3fix_Normalize((const Vector3fix*)&var3, (Vector3fix*)&var3);

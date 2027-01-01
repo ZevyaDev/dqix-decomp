@@ -2,7 +2,7 @@
 #if defined(jpn)
 #include "Resource/MessageSystem.h"
 extern "C" int func_02069430(void*, unsigned short);
-extern "C" void func_02041bbc(Struct_0204166c*);
+extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c*);
 
 // JPN: func_0206cb14
 extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
@@ -16,13 +16,13 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     int var2 = var0->glyphSlotUseCounts_17b8_[arg2] - 1;
     var0->glyphSlotUseCounts_17b8_[arg2] = var2;
     if ((var2 & 0xff) != 0) return;
-    func_02041bbc(var1);
+    ClearGlyphEntry_020416c0(var1);
     var0->usedGlyphSlotCount_9b4_ = (var0->usedGlyphSlotCount_9b4_ - 1) & 0x7f;
 }
 #else
 
 struct Struct_0204166c;
-extern "C" void func_020416c0(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 
 extern "C" ARM bool IsControlCode_02044494(void* window, void* text);
 
@@ -49,7 +49,7 @@ extern "C" ARM void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* w
     int useCount = window->glyphSlotUseCounts_17b8_[code] - 1;
     window->glyphSlotUseCounts_17b8_[code] = useCount;
     if ((useCount & 0xff) != 0) return;
-    func_020416c0((struct Struct_0204166c*)glyphSlot);
+    ClearGlyphEntry_020416c0((struct Struct_0204166c*)glyphSlot);
     window->usedGlyphSlotCount_9b4_ = (window->usedGlyphSlotCount_9b4_ - 1) & 0x7f;
 }
 

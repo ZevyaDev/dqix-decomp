@@ -9,7 +9,7 @@
 extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" void InitMessageTextWindow_02044c74(void* messageWindow, void* textWindow);
 extern "C" void DrawMessageWindowContents_02066cf0(void* window, int isTextWindowPass);
-extern "C" void func_02044074(struct Rect_02044074* arg0);
+extern "C" void ClearRect_02044074(struct Rect_02044074* rect);
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 extern "C" void SetRect_0204408c(struct Rect_020439b0_7* rect, short x, short y, short width, short height);
 extern "C" void DrawMessageWindowFrame_02043600(void* textWindow, void* frameRect);
@@ -48,7 +48,7 @@ struct Struct_02042b98_3 {
 };
 
 struct TextWindow_020439b0_6 { char unknown_0_[8]; int pCharacterData_8_; char unknown_c_[0xa8-0xc]; short width_a8_, height_aa_, tileX_ac_, tileY_ae_; };
-struct Rect_02044074 { unsigned short unknown_0_, y_2_, width_4_, height_6_; };
+struct Rect_02044074 { unsigned short x_0_, y_2_, width_4_, height_6_; };
 struct Rect_020439b0_7 { short x_0_, y_2_, width_4_, height_6_; };
 union Struct_020439b0_8 { Rect_02044074 unknown_0_; Rect_020439b0_7 unknown1_0_; };
 #if defined(jpn)
@@ -97,9 +97,9 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 messageWindow->unknown_40_ = 0;
             }
 
-            func_02044074(&frameRect.unknown_0_);
-            func_02044074(&var4.unknown_0_);
-            func_02044074(&var5.unknown_0_);
+            ClearRect_02044074(&frameRect.unknown_0_);
+            ClearRect_02044074(&var4.unknown_0_);
+            ClearRect_02044074(&var5.unknown_0_);
 
             if (messageWindow->isOpen_998_ != 0 && messageWindow->isFrameVisible_19b1_ != 0) {
                 goto prepareBounds;

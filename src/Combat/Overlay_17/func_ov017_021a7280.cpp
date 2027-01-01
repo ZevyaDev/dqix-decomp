@@ -23,18 +23,18 @@ struct Struct_ov017_021a7280 {
 	SafeAllocator allocator_30_;
 };
 
-// USA: func_ov017_021a7280
-extern "C" ARM void func_ov017_021a7280(struct Struct_ov017_021a7280* arg0) {
-	RemoveEffectResource_02057f00(GetEffectManager_02057924(arg0), 0xd);
+// USA: ReleaseStarflightBoardingTask_ov017_021a7280
+extern "C" ARM void ReleaseStarflightBoardingTask_ov017_021a7280(struct Struct_ov017_021a7280* task) {
+	RemoveEffectResource_02057f00(GetEffectManager_02057924(task), 0xd);
 
 	EnablePlayerControl_020397c0(GameState::GetInstance()->GetUnknownGameObject());
 
 	UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
 
-	void* var0 = arg0->allocator_30_.GetSignedAllocator();
-	if (var0 != NULL) {
-		arg0->allocator_30_.Destroy();
-		func_02012da4(&gMainHeap_02114e20, var0);
+	void* block = task->allocator_30_.GetSignedAllocator();
+	if (block != NULL) {
+		task->allocator_30_.Destroy();
+		func_02012da4(&gMainHeap_02114e20, block);
 	}
 
 	LoadFileTables_020a0c0c();

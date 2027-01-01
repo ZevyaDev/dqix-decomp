@@ -18,7 +18,7 @@ extern "C" void *func_0202ae18(void);
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" void AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" void AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" void AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void AppendText_02042058(char *buffer, const char *text);
@@ -32,7 +32,7 @@ extern "C" ARM void BuildEverydayItemsWindowText_ov002_0215c72c(char *menu, char
     int entryIndex    = 0;
     if (hasFrame) AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(buffer, cursorIndex);
-    func_02041fac(
+    AppendTitleTag_02041fac(
         buffer, (int) ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(0x44c), 0x18);
     for (int i = 0; i < *(signed char *) (menu + RG(0x1c73, 0x1b37)); i++) {
         unsigned char *member = (unsigned char *)((GameState*)gameState)->GetPartyMemberByIndex(((signed char *) (menu + RG(0x1c6e, 0x1b32)))[i]);

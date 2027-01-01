@@ -10,7 +10,7 @@ enum { Enum_ov003_021716f8_1836 = 0x72c };
 #endif
 
 #if defined(jpn)
-extern "C" void func_ov003_021714f0(void*);
+extern "C" void SendTagModeGuestRecord_ov003_02172518(void*);
 #endif
 #include "GameState/GameState.h"
 
@@ -20,7 +20,7 @@ extern "C" void func_ov003_021714f0(void*);
 
 struct Struct_ov003_021714f0;
 #if !defined(jpn)
-extern "C" void func_ov003_02172518(struct Struct_ov003_021714f0* arg0, int arg1);
+extern "C" void SendTagModeGuestRecord_ov003_02172518(struct Struct_ov003_021714f0* tagMode, int isReceiverNotJapanese);
 #endif
 extern "C" void func_0202ae18(void);
 extern "C" void StopLocalWireless_0202b0f4(void);
@@ -40,10 +40,10 @@ extern "C" ARM void func_ov003_021716f8(struct Struct_ov003_021716f8* arg0) {
 
     if (arg0->hasReceivedData_724_ != 0) {
 #if defined(jpn)
-        func_ov003_021714f0(arg0);
+        SendTagModeGuestRecord_ov003_02172518(arg0);
 #else
         int var1 = ((unsigned int)arg0->unknown_34c_ >> 31) ? 1 : 0;
-        func_ov003_02172518((struct Struct_ov003_021714f0*)arg0, var1);
+        SendTagModeGuestRecord_ov003_02172518((struct Struct_ov003_021714f0*)arg0, var1);
 #endif
         var0[0] = 3;
     }

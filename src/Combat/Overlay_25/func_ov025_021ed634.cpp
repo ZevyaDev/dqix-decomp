@@ -138,7 +138,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG,
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 
 #if defined(jpn)
-extern "C" void func_020464e8(char*, char*);
+extern "C" void SetMessageName_020464e8(char*, char*);
 extern "C" void func_02047410(void*, int);
 extern "C" int func_ov025_021ed5a4(int, char*);
 extern "C" void* GetPanelSpell_ov000_02171674(void*, int);
@@ -361,7 +361,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 
 #endif
 #if defined(jpn)
-        func_020464e8((char*)messageWindow, emptyText);
+        SetMessageName_020464e8((char*)messageWindow, emptyText);
 #else
         SetMessageName_02046504((char*)messageWindow, emptyText);
 #endif
@@ -370,7 +370,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             if (actor != 0) var23 = actor->combatantIndex_20_;
         }
         if (var23 >= 0) {
-            if (func_ov025_021ed5a4(var23, var3)) func_020464e8((char*)messageWindow, var3);
+            if (func_ov025_021ed5a4(var23, var3)) SetMessageName_020464e8((char*)messageWindow, var3);
             SetMessageActorIndex_020464dc(messageWindow, (signed char)var23);
         }
 

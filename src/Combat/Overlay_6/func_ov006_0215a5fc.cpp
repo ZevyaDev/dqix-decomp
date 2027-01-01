@@ -22,7 +22,7 @@ extern char data_ov006_0216162c[];
 extern char data_ov006_02161641[];
 extern char data_ov006_02161657[];
 struct Struct_0207f914;
-extern "C" void func_02080654(Struct_0207f914*, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int);
 #else
 #define REGIONAL_OFFSET(jp, us) us
 #define REGION_LOAD(gp2, inner, jp) QueueLoadFileInGP2(gp2, inner, (SafeAllocator*)0)
@@ -73,7 +73,7 @@ extern "C" void InitNounTable_020e526c(void*);
 extern "C" void LoadNounTable_020e5604(void*, void*, void*, unsigned int);
 struct Struct_0207f914;
 #if !defined(jpn)
-extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+extern "C" void QueueMenuLayoutLoad_0207f914(Struct_0207f914*, int, int, int);
 #endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
 extern "C" void IncreaseMenuLayoutTextLineHeight_020810a0(void*, int);
@@ -399,9 +399,9 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         ((SafeAllocator*)((char*)allocators + 0x64))->Reset();
         ResetMenuLayout_0207f84c(menu->pMenuLayout_14_);
 #if defined(jpn)
-        func_02080654((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02161657);
+        QueueMenuLayoutLoad_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02161657);
 #else
-        func_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)gKrakPotMenuLayoutPath_ov006_02160340, (int)gKrakPotMenuLayoutFileNamePrefix_ov006_02160359);
+        QueueMenuLayoutLoad_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)gKrakPotMenuLayoutPath_ov006_02160340, (int)gKrakPotMenuLayoutFileNamePrefix_ov006_02160359);
 #endif
         menu->step_390_ = menu->step_390_ + 1;
     }

@@ -18,39 +18,39 @@ struct Struct_02034104 {
     unsigned char unknown_0_0_ : 2;
 };
 
-// USA: func_02034104
-extern "C" ARM Vector3fix func_02034104(void* arg0) {
-    Object3D* var0 = (Object3D*)arg0;
-    void* var1 = func_0202ae18();
+// USA: GetGameObjectPosition_02034104
+extern "C" ARM Vector3fix GetGameObjectPosition_02034104(void* object) {
+    Object3D* object3D = (Object3D*)object;
+    void* wireless = func_0202ae18();
     GetGameResources();
-    if (IsLocalWirelessOn_0202b7d8((int*)var1)) {
-        if (IsNotLocalWirelessGuest_0202c508(var1)) {
-            short var2 = var0->unknown_4_;
-            if (GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)var1, var2)) {
-                var2 = var0->unknown_4_;
-                signed char var3 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1);
-                if (var3 != var2) {
-                    Struct_02034104* var4 = (Struct_02034104*)((char*)arg0 + 0xc1);
-                    if (var4->unknown_0_0_ & 1) {
-                        var2 = var0->unknown_4_;
-                        Struct_0202b2f0_2* var5 = GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)var1, var2);
-                        Vector3fix16 var6;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        if (IsNotLocalWirelessGuest_0202c508(wireless)) {
+            short objectIndex = object3D->unknown_4_;
+            if (GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)wireless, objectIndex)) {
+                objectIndex = object3D->unknown_4_;
+                signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+                if (protagonistObjectIndex != objectIndex) {
+                    Struct_02034104* syncFlags = (Struct_02034104*)((char*)object + 0xc1);
+                    if (syncFlags->unknown_0_0_ & 1) {
+                        objectIndex = object3D->unknown_4_;
+                        Struct_0202b2f0_2* playerRecord = GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)wireless, objectIndex);
+                        Vector3fix16 recordPosition;
 #if defined(jpn)
-                        var6.x = var5->positionX_8_;
-                        var6.y = var5->positionY_a_;
-                        var6.z = var5->positionZ_c_;
+                        recordPosition.x = playerRecord->positionX_8_;
+                        recordPosition.y = playerRecord->positionY_a_;
+                        recordPosition.z = playerRecord->positionZ_c_;
 #else
-                        Vector3fix16Copy(&var6, (const Vector3fix16*)&var5->positionX_8_);
+                        Vector3fix16Copy(&recordPosition, (const Vector3fix16*)&playerRecord->positionX_8_);
 #endif
-                        Vector3fix var7;
-                        var7.x = var6.x << 7;
-                        var7.y = var6.y << 7;
-                        var7.z = var6.z << 7;
-                        return var7;
+                        Vector3fix position;
+                        position.x = recordPosition.x << 7;
+                        position.y = recordPosition.y << 7;
+                        position.z = recordPosition.z << 7;
+                        return position;
                     }
                 }
             }
         }
     }
-    return var0->position_;
+    return object3D->position_;
 }

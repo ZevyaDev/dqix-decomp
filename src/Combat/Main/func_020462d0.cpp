@@ -2,9 +2,9 @@
 
 struct Struct_0204166c;
 #if defined(jpn)
-extern "C" void func_02041bbc(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 #else
-extern "C" void func_020416c0(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 #endif
 
 struct Struct_020462d0 {
@@ -59,7 +59,7 @@ extern "C" ARM void func_020471d0(char* arg0, int arg1, unsigned short* arg2, in
         if ((var3 & 0xff) != 0) {
             continue;
         }
-        func_02041bbc((struct Struct_0204166c*)var2);
+        ClearGlyphEntry_020416c0((struct Struct_0204166c*)var2);
         int* var4 = (int*)(arg0 + 0x884);
         *var4 = (*var4 - 1) & 0x7f;
     }
@@ -96,7 +96,7 @@ extern "C" ARM void ReleaseGlyphCodes_020462d0(char* window, unsigned short* gly
         if ((useCount & 0xff) != 0) {
             continue;
         }
-        func_020416c0((struct Struct_0204166c*)glyphSlot);
+        ClearGlyphEntry_020416c0((struct Struct_0204166c*)glyphSlot);
         int* glyphSlotCounter = (int*)(window + 0x9b4);
         *glyphSlotCounter = (*glyphSlotCounter - 1) & 0x7f;
     }

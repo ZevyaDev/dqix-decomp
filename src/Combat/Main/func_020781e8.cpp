@@ -17,7 +17,7 @@ struct Struct_ov009_0218aa28 {
     int unknown_8_;
 };
 
-extern "C" struct Struct_ov009_0218aa28 func_02034104(GameObject* arg0);
+extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(GameObject* object);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -67,7 +67,7 @@ extern "C" ARM int EnterFieldMonsterFleeAndFadeState_020781e8(struct Struct_0207
     int angle = 0;
     void* wireless = func_0202ae18();
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
-        struct Struct_ov009_0218aa28 memberPosition = func_02034104(member);
+        struct Struct_ov009_0218aa28 memberPosition = GetGameObjectPosition_02034104(member);
         struct Struct_ov009_0218aa28 fleeDirection;
         Vector3fix_Subtract((const Vector3fix*)&memberPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&fleeDirection);
         Vector3fix_Normalize((const Vector3fix*)&fleeDirection, (Vector3fix*)&fleeDirection);

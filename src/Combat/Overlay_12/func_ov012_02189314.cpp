@@ -105,7 +105,7 @@ extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02189314* a
 extern "C" void func_ov023_021e6808(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" void func_ov023_021e68d8(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
-extern "C" void func_ov012_0218bba0(Struct_ov012_02189314* arg0, int arg1, int arg2);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02189314* profileMenu, int isPageOpening, int previewSpeechStyle);
 extern "C" int HasBannedWord_ov012_02184d80(void* arg0, const char* arg1);
 extern "C" void SetTextWindowVisible_0205def8(void* windowManager, int isVisible, int windowId);
 extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02189314* arg0);
@@ -296,7 +296,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
                 memcpy(var20, var21, 2);
                 arg0->unknown_1375_ += 2;
             }
-            func_ov012_0218bba0(arg0, 0, -1);
+            RebuildProfilePage_ov012_0218adac(arg0, 0, -1);
         }
         else if (IsProfileMenuCancelPressed_ov023_021e6e20(arg0))
         {

@@ -14,7 +14,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 
-extern "C" Vector3fix func_02034104(void* arg0);
+extern "C" Vector3fix GetGameObjectPosition_02034104(void* object);
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 struct Struct_02033b68;
@@ -34,7 +34,7 @@ extern "C" ARM int EnterFieldMonsterFleeState_02077e80(FieldMonster_02076a8c* mo
     int angle = 0;
     void* wireless = func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508(wireless)) {
-        Vector3fix memberPosition = func_02034104(member);
+        Vector3fix memberPosition = GetGameObjectPosition_02034104(member);
         Vector3fix fleeDirection;
         Vector3fix_Subtract(&memberPosition, &monster->base_0_.gameObject_0_.obj3D_0_.position_, &fleeDirection);
         Vector3fix_Normalize(&fleeDirection, &fleeDirection);

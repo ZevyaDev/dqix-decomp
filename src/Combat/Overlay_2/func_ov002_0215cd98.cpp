@@ -12,7 +12,7 @@ extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMar
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
+extern "C" int AppendTitleTag_02041fac(char *buffer, int title, int lineY);
 extern "C" void __clear(void *arg0, int arg1);
 
 struct TextBuffer_ov002_0215b8c8 {
@@ -36,14 +36,14 @@ extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *arg
     const char *var2 =
         (const char *) ((int)((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(var0++));
 #if defined(jpn)
-    func_02041fac(arg1, (int) var2, 0x10);
+    AppendTitleTag_02041fac(arg1, (int) var2, 0x10);
 #else
     char var3[0x80];
     __clear(var3, 0x80);
     struct TextBuffer_ov002_0215b8c8 var4;
     var4.pBuffer_0_ = var3;
     AppendCenteredText_ov002_0215b8c8(&var4, var2, 0);
-    func_02041fac(arg1, (int) var3, 0x10);
+    AppendTitleTag_02041fac(arg1, (int) var3, 0x10);
 #endif
 
     for (int var5 = 0; var5 < 4; var5++) {

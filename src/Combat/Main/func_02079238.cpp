@@ -28,7 +28,7 @@ extern "C" int GetFollowedObjectIndex_02039860(void*);
 extern "C" int GetPartyMemberMotion_020342ac(GameObject*);
 extern "C" Struct_02079238_2* func_02053c6c(unsigned char*);
 extern "C" int IsPlayerLoadingZone_02034340(void*);
-extern "C" Struct_02079238_3 func_02034104(GameObject*);
+extern "C" Struct_02079238_3 GetGameObjectPosition_02034104(GameObject*);
 extern "C" void __clear(void* arg0, int arg1);
 int fix32sin(int x);
 int fix32cos(int x);
@@ -52,7 +52,7 @@ extern "C" ARM short FindPartyMemberInView_02079238(Object3D* monster, int viewD
         if (fieldMember->pStatus_130_->statusFlags_0_ & 1) continue;
         if ((int)fieldMember->battleCooldown_c3_ > 0) continue;
         if (IsPlayerLoadingZone_02034340(member)) continue;
-        Struct_02079238_3 memberPosition = func_02034104(member);
+        Struct_02079238_3 memberPosition = GetGameObjectPosition_02034104(member);
         Struct_02079238_3 toMember;
         Vector3fix_Subtract((const Vector3fix*)&memberPosition,
                             &monster->position_,

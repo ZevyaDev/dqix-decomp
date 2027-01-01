@@ -96,9 +96,9 @@ extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay
 #if defined(jpn)
 extern "C" void func_ov023_021e65a0(Struct_ov012_02187fe4* arg0);
 extern "C" void func_ov023_021e655c(Struct_ov012_02187fe4* arg0);
-extern "C" void func_ov012_0218bba0(Struct_ov012_02187fe4* arg0, int arg1, int arg2);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02187fe4* profileMenu, int isPageOpening, int previewSpeechStyle);
 #else
-extern "C" void func_ov012_0218adac(Struct_ov012_02187fe4* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02187fe4* profileMenu, int isPageOpening, int previewSpeechStyle, int isPageKept);
 #endif
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
@@ -247,9 +247,9 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
             profile->isBirthDateSet_3_4_ = 1;
             profile->age_4_0_ = CalculateAge_02098f20(profileMenu->birthYear_13fc_, profileMenu->birthMonth_13fe_, profileMenu->birthDay_13ff_);
 #if defined(jpn)
-            func_ov012_0218bba0(profileMenu, 0, -1);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1);
 #else
-            func_ov012_0218adac(profileMenu, 0, -1, 0);
+            RebuildProfilePage_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
             profileMenu->activeWindowId_1371_ = 6;
             profileMenu->step_1370_ = 0;

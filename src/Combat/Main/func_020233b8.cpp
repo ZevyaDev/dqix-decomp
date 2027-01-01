@@ -5,7 +5,7 @@
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" void func_02023218(void* arg0, void* arg1, int arg2);
+extern "C" void DrawTreasureMapNamePlateText_02023218(void* subScreenDisplay, void* tileBuffer, int tileOffset);
 extern "C" int LoadToSubObjVRAM(void* buf, int a1, int a2);
 
 // USA: UploadTreasureMapNamePlate_020233b8
@@ -23,7 +23,7 @@ extern "C" ARM int UploadTreasureMapNamePlate_020233b8(void* subScreenDisplay, i
         i++;
     }
 
-    func_02023218(subScreenDisplay, tileBuffer, 0);
+    DrawTreasureMapNamePlateText_02023218(subScreenDisplay, tileBuffer, 0);
     if (isWaitingForVBlank != 0)
     {
         WaitForVBlank_020c9820();
