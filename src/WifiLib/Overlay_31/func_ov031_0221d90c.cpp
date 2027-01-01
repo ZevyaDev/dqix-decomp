@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "NitroSDK/OverlayResponse.h"
 struct Struct_ov031_0221d90c_3 {
-    unsigned char unknown_0_, unknown_1_;
-    unsigned short unknown_2_, nextOffset_4_;
+    unsigned char type_0_, unknown_1_;
+    unsigned short length_2_, nextOffset_4_;
     unsigned char unknown_6_[1];
 };
 struct Struct_ov031_0221d90c { unsigned char unknown_0_[6]; Struct_ov031_0221d90c_3 firstRecord_6_; };
@@ -24,8 +24,8 @@ extern "C" THUMB int func_ov031_0221d90c(Struct_ov031_0221d90c* arg0, Struct_ov0
     var1 = var0;
     unsigned long var7;
     do {
-        var7 = SwapBytes16_ov031_0221e638(var0->unknown_2_);
-        switch (var0->unknown_0_) {
+        var7 = SwapBytes16_ov031_0221e638(var0->length_2_);
+        switch (var0->type_0_) {
         case 0x10: case 0x11: case 0x12: case 0x13:
             if (var7 > 5) return -1;
             break;
@@ -36,7 +36,7 @@ extern "C" THUMB int func_ov031_0221d90c(Struct_ov031_0221d90c* arg0, Struct_ov0
             if (var7 > 33) return -1;
             break;
         }
-        switch (var0->unknown_0_) {
+        switch (var0->type_0_) {
         case 0x10: case 0x20:
             Memcpy_ov031_0221e51c(var6, var0->unknown_6_, var7);
             arg1->keyLength_4_ = var7;

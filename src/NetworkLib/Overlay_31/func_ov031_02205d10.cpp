@@ -4,7 +4,7 @@
 
 struct Struct_ov031_02205d10 {
     unsigned char unknown_0_[0xf8];
-    int unknown_f8_;
+    int readLength_f8_;
     unsigned short consumeThreshold_fc_;
 };
 struct Struct_ov031_02205d10_2 {
@@ -35,7 +35,7 @@ extern "C" void ConsumeReadSocketBytes_ov031_02205ebc(Struct_ov031_02205d10_2*);
 extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     Struct_ov031_02205d10_2* var0 = arg0->pSocket_4_;
     Struct_ov031_02205d10* var1 = var0->pReceiveWorker_64_;
-    unsigned int var2 = var1->unknown_f8_;
+    unsigned int var2 = var1->readLength_f8_;
     unsigned int var3 = arg0->bufferSize_14_;
     void* var4 = arg0->pBuffer_10_;
     unsigned short* var5 = arg0->pRemotePort_18_;
@@ -65,6 +65,6 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     if (var8) var10 = CopyReceivedTCPSocketData_ov031_02205b48(var0, var4, var3, var5, var6);
     else var10 = 0;
     if (var10 <= 0) return var10;
-    if (var1->unknown_f8_ >= var1->consumeThreshold_fc_) ConsumeReadSocketBytes_ov031_02205ebc(var0);
+    if (var1->readLength_f8_ >= var1->consumeThreshold_fc_) ConsumeReadSocketBytes_ov031_02205ebc(var0);
     return var10;
 }

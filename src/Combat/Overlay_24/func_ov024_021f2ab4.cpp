@@ -15,7 +15,7 @@ struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5* combatant);
 extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices);
 
-struct Struct_ov024_021f2ab4 { char unknown_0_[0x2e]; short unknown_2e_; };
+struct Struct_ov024_021f2ab4 { char unknown_0_[0x2e]; short rageTargetIndex_2e_; };
 
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb5c;
 
@@ -24,10 +24,10 @@ extern "C" ARM int func_ov024_021f2ab4(int* arg0, int arg1, int arg2, int* arg3,
 	GameObject* var0 = GetEnemyByID_ov000_021536f8(*arg0, arg1);
 	if (!var0) return 0;
 	if (IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
-		GameObject* var1 = GetCombatantByID(*arg0, ((struct Struct_ov024_021f2ab4*)var0->currentStats_)->unknown_2e_);
+		GameObject* var1 = GetCombatantByID(*arg0, ((struct Struct_ov024_021f2ab4*)var0->currentStats_)->rageTargetIndex_2e_);
 		if (var1 && !IsDead_02010088((struct Struct_02010088*)var1)) {
 			*arg3 = 1;
-			arg4[0] = ((struct Struct_ov024_021f2ab4*)var0->currentStats_)->unknown_2e_;
+			arg4[0] = ((struct Struct_ov024_021f2ab4*)var0->currentStats_)->rageTargetIndex_2e_;
 			return 1;
 		}
 	}

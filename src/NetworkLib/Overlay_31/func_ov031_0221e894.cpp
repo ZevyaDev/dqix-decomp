@@ -2,10 +2,10 @@
 #include "NitroSDK/Interrupts.h"
 
 struct Struct_ov031_0224f4c0_2 {
-    void (*unknown_0_)(int);
+    void (*pAllocate_0_)(int);
     char unknown_4_[4];
     void* pWork_8_;
-    void (*unknown_c_)(void* context);
+    void (*pFree_c_)(void* context);
 };
 
 extern Struct_ov031_0224f4c0_2 gAOSSAllocatorProcs_ov031_0224f4c0;
@@ -17,7 +17,7 @@ extern "C" int DequeueValue_020c7ea0(void* queue, int* value, int flags);
 extern "C" THUMB int func_ov031_0221e894() {
     int var0 = 1;
     int var1 = -1;
-    if (gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_ == NULL) return var1;
+    if (gAOSSAllocatorProcs_ov031_0224f4c0.pFree_c_ == NULL) return var1;
     if (RequestAOSSWirelessStop_ov031_0221f190() == 0) return -1;
     int var2;
     do {
@@ -29,7 +29,7 @@ extern "C" THUMB int func_ov031_0221e894() {
         case 20:
             var0 = 0;
             var1 = 0;
-            gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(gAOSSAllocatorProcs_ov031_0224f4c0.pWork_8_);
+            gAOSSAllocatorProcs_ov031_0224f4c0.pFree_c_(gAOSSAllocatorProcs_ov031_0224f4c0.pWork_8_);
             break;
         case 0:
         case 1:
@@ -55,8 +55,8 @@ extern "C" THUMB int func_ov031_0221e894() {
         }
     } while (var0 != 0);
     int var3 = DisableIRQInterrupts();
-    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_ = NULL;
-    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_ = NULL;
+    gAOSSAllocatorProcs_ov031_0224f4c0.pAllocate_0_ = NULL;
+    gAOSSAllocatorProcs_ov031_0224f4c0.pFree_c_ = NULL;
     SetIRQInterruptState(var3);
     return var1;
 }

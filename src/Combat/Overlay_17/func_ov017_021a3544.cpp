@@ -66,7 +66,7 @@ extern "C" {
 }
 
 struct Struct_ov017_021a3544;
-extern "C" void func_ov017_021b4710(Struct_ov017_021a3544* arg0, void* arg1);
+extern "C" void UpdateZoneMonsterLoadTask_ov017_021b4710(Struct_ov017_021a3544* task, void* queue);
 extern "C" void func_ov017_021acce4(void*, void*);
 struct Struct_020dbcc4;
 extern "C" void UpdateGuestRecordsSendTask_020dbcc4(struct Struct_020dbcc4* task, void* queue);
@@ -126,7 +126,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdatePartyMemberModelLoadTask_ov017_021b2fac(task, queue);
         break;
     case 20:
-        func_ov017_021b4710((Struct_ov017_021a3544*)task, queue);
+        UpdateZoneMonsterLoadTask_ov017_021b4710((Struct_ov017_021a3544*)task, queue);
         break;
     case 21:
         UpdatePotOrBarrelLootTask_ov017_021b58b8(task, queue);

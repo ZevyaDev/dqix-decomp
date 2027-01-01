@@ -8,7 +8,7 @@ extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects
 
 struct Struct_ov024_021fbf18 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int id_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 };
 
@@ -24,7 +24,7 @@ struct Struct_ov024_021fbf18_2 {
 
 // USA: func_ov024_021fbf18
 extern "C" ARM void func_ov024_021fbf18(struct Struct_ov024_021fbf18_2* arg0) {
-	unsigned int var0 = arg0->pActionData_64c_->unknown_4_0_;
+	unsigned int var0 = arg0->pActionData_64c_->id_4_0_;
 	if (var0 == 0x1fc || var0 == 0x20f) {
 		int var1 = 0;
 		if (arg0->tactic_6_ == 2) var1 = 1;

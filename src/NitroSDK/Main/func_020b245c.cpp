@@ -21,7 +21,7 @@ struct Struct_020b1020 {
 struct Struct_020b23a8 {
     const void* unknown_0_;
     const Struct_020b1020* pFont_4_;
-    int unknown_8_;
+    int characterSpacing_8_;
     int lineSpacing_c_;
 };
 
@@ -43,7 +43,7 @@ static inline int inline_020b1020(const Struct_020b1020* arg0) {
 }
 
 static inline int inline_020b245c(const Struct_020b23a8* arg0, const void* arg1, const void** arg2) {
-    return func_020b0f00(arg0->pFont_4_, arg0->unknown_8_, arg1, arg2);
+    return func_020b0f00(arg0->pFont_4_, arg0->characterSpacing_8_, arg1, arg2);
 }
 
 // USA: func_020b245c

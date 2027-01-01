@@ -29,7 +29,7 @@ struct Struct_ov006_02157a60_2;
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
-extern "C" void func_ov006_021536e0(Struct_ov006_021536e0*);
+extern "C" void ResetKrakPotRecipeBook_ov006_021536e0(Struct_ov006_021536e0*);
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4*, RepeatedKey_02081ee4_2*);
 extern "C" void ResetLayout_ov023_021e20c0(void*);
 extern "C" void ResetAlchemyRecipeList_02071be8(Struct_02071be8*);
@@ -183,7 +183,7 @@ extern "C" ARM void InitKrakPotMenu_ov006_02157a60(KrakPotMenu_ov006_02157a60* m
     menu->unknown_4c_ = 0;
     menu->pEntryCounts_50_ = 0;
     ((BGLayer*)((BGLayer_02020cb8*)&menu->unknown_54_))->Reset();
-    func_ov006_021536e0((Struct_ov006_021536e0*)menu->unknown_74_);
+    ResetKrakPotRecipeBook_ov006_021536e0((Struct_ov006_021536e0*)menu->unknown_74_);
     InitKeyRepeat_02081ee4((KeyRepeat_02081ee4*)menu->unknown_9c_, (RepeatedKey_02081ee4_2*)&menu->repeatedKey_a8_);
     ((OBJSpriteSet*)((char*)menu->spriteSet_ac_))->Reset();
     ResetLayout_ov023_021e20c0(menu->unknown_100_);

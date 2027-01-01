@@ -27,7 +27,7 @@ struct Struct_ov025_021e44fc {
 
 struct Struct_ov025_021e44fc_2 {
     char unknown_0_[0x958];
-    struct Struct_ov025_021e44fc unknown_958_[4];
+    struct Struct_ov025_021e44fc panels_958_[4];
 };
 
 struct Struct_ov025_021e44fc_3 {
@@ -57,8 +57,8 @@ extern "C" ARM int func_ov025_021e44fc(void* arg0, struct BattleAction_ov000_021
     struct Struct_ov025_021e44fc* var3;
     if (inline_ov000_02156cc4_2(var0->combatantIndex_20_)) {
         for (int var4 = 0; var4 < 4; var4++) {
-            if (var0->combatantIndex_20_ == var2->unknown_958_[var4].memberIndex_4c_) {
-                var3 = &var2->unknown_958_[var4];
+            if (var0->combatantIndex_20_ == var2->panels_958_[var4].memberIndex_4c_) {
+                var3 = &var2->panels_958_[var4];
                 goto found;
             }
         }

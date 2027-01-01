@@ -11,7 +11,7 @@ struct Struct_ov031_02213f14_3 {
 
 struct Struct_ov031_02213f14 {
 	char unknown_0_[0xa];
-	unsigned short unknown_a_;
+	unsigned short ssidLength_a_;
 	char unknown_c_[0xb4];
 };
 
@@ -52,14 +52,14 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 		Struct_ov031_02213f14_3* var6;
 
 		var3 = 0;
-		if (var0->unknown_a_ == 0x20) {
+		if (var0->ssidLength_a_ == 0x20) {
 			var1 = GetKeyedSSIDIndex_ov031_02213800(var0);
 			if (var1 > 0) {
 				var3++;
 			} else {
 				var1 = 0;
 			}
-		} else if (var0->unknown_a_ == 8) {
+		} else if (var0->ssidLength_a_ == 8) {
 			var1 = GetFreeSpotSSIDIndex_ov031_022145b4(var0);
 			if (var1 != 0) {
 				var3++;
@@ -73,7 +73,7 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 			var5 = arg0->accessPointCandidates_300_[0].unknown_4_;
 			var6 = arg0->accessPointCandidates_300_;
 			do {
-				if (var0->unknown_a_ == *(unsigned char*)(var4 + 0x303) && strncmp(var0->unknown_c_, var5, var0->unknown_a_) == 0) {
+				if (var0->ssidLength_a_ == *(unsigned char*)(var4 + 0x303) && strncmp(var0->unknown_c_, var5, var0->ssidLength_a_) == 0) {
 					if (var3 == 0) {
 						var1 = *(unsigned char*)(var4 + 0x301);
 					} else {

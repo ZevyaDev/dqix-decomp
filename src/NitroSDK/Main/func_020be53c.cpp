@@ -2,20 +2,20 @@
 
 struct Struct_020be53c;
 extern "C" int GetSoundFileEntryCount_020d2eb0(struct Struct_020be53c* soundFile);
-extern "C" void* func_020d2eec(void* arg0, int arg1);
+extern "C" void* GetSoundFileEntryAddress_020d2eec(void* fileData, int entryIndex);
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
 extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
 extern "C" int ReadSoundArchiveFile_020bd7c4(int fileId, void* buffer, int size, int offset);
 void CleanCacheRange(const void* addr, unsigned int size);
 struct Struct_020be4f4;
-extern "C" void func_020d2eb8(struct Struct_020be4f4* arg0, int arg1, int arg2);
+extern "C" void SetSoundFileEntryAddress_020d2eb8(struct Struct_020be4f4* fileData, int entryIndex, int entryAddress);
 extern "C" void func_020be4f4(int arg0, int arg1, void* arg2, int arg3);
 
 // USA: func_020be53c
 extern "C" ARM int func_020be53c(void* arg0, int arg1, int arg2, struct Struct_020bbf84_2* arg3) {
     int var0;
-    if ((int)func_020d2eec(arg0, arg1) != 0) return 1;
+    if ((int)GetSoundFileEntryAddress_020d2eec(arg0, arg1) != 0) return 1;
     int var1 = GetSoundFileEntryCount_020d2eb0((struct Struct_020be53c*)arg0);
     int var2 = *(int*)((char*)arg0 + 0x38) + arg1;
     int* var3 = (int*)arg0 + var2;
@@ -30,6 +30,6 @@ extern "C" ARM int func_020be53c(void* arg0, int arg1, int arg2, struct Struct_0
     int var7 = ReadSoundArchiveFile_020bd7c4(arg2, var6, var0, var5);
     if (var0 != var7) return 0;
     CleanCacheRange(var6, var0);
-    func_020d2eb8((struct Struct_020be4f4*)arg0, arg1, (int)var6);
+    SetSoundFileEntryAddress_020d2eb8((struct Struct_020be4f4*)arg0, arg1, (int)var6);
     return 1;
 }

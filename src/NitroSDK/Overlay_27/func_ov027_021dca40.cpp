@@ -16,11 +16,11 @@ struct Struct_ov027_021dca40 {
 	unsigned short unknown_500_;
 	unsigned short unknown_502_;
 	unsigned char unknown_504_[4];
-	void (*unknown_508_)(void);
+	void (*pDriverCallback_508_)(void);
 	unsigned char unknown_50c_[0x518 - 0x50c];
 	unsigned short unknown_518_;
 	unsigned short unknown_51a_;
-	void (*unknown_51c_)(void);
+	void (*eventCallback_51c_)(void);
 	unsigned char unknown_520_[4];
 	unsigned short unknown_524_;
 };
@@ -93,8 +93,8 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 	VectorizedMemset(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1754_, 0, sizeof(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1754_));
 
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_524_ = 1;
-	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_51c_ = func_ov027_021d8c94;
-	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_508_ = func_ov027_021db524;
+	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->eventCallback_51c_ = func_ov027_021d8c94;
+	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->pDriverCallback_508_ = func_ov027_021db524;
 
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_34_ = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_500_;
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_518_ =

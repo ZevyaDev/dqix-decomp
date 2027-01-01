@@ -11,7 +11,7 @@ struct Struct_ov031_022395b4_2 {
 
 struct Struct_ov031_022395b4 {
     unsigned char unknown_0_[0x4c];
-    int (*unknown_4c_)(Struct_ov031_022395b4_2* event);
+    int (*pChildConnectedCallback_4c_)(Struct_ov031_022395b4_2* event);
     unsigned short unknown_50_;
     unsigned short unknown_52_;
 };
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     switch (var1) {
     case 7:
         if (data_ov031_02290d18.pLogFunction_0_) data_ov031_02290d18.pLogFunction_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->remoteConsoleIndex_10_);
-        if (data_ov031_02290d18.pWirelessSession_4_->unknown_4c_ && data_ov031_02290d18.pWirelessSession_4_->unknown_4c_(arg0) == 0) {
+        if (data_ov031_02290d18.pWirelessSession_4_->pChildConnectedCallback_4c_ && data_ov031_02290d18.pWirelessSession_4_->pChildConnectedCallback_4c_(arg0) == 0) {
             int var2 = func_020d559c(0, arg0->remoteConsoleIndex_10_);
             if (var2 == 2) return;
             SetWirelessError_ov031_022393e4(var2);

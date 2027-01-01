@@ -5,21 +5,21 @@ extern "C" void func_020d220c(void);
 
 struct Struct_020d2eec { char unknown_0_[0x3c]; int entryAddresses_3c_[1]; };
 
-// USA: func_020d2eec
-extern "C" ARM void* func_020d2eec(void* arg0, int arg1) {
-    void* var0;
-    int var1;
+// USA: GetSoundFileEntryAddress_020d2eec
+extern "C" ARM void* GetSoundFileEntryAddress_020d2eec(void* fileData, int entryIndex) {
+    void* entryAddress;
+    int storedValue;
     func_020d21f8();
-    var1 = ((struct Struct_020d2eec*)arg0)->entryAddresses_3c_[arg1];
-    if (var1 != 0) {
-        if ((unsigned int)var1 < 0x2000000) {
-            var0 = (char*)arg0 + var1;
+    storedValue = ((struct Struct_020d2eec*)fileData)->entryAddresses_3c_[entryIndex];
+    if (storedValue != 0) {
+        if ((unsigned int)storedValue < 0x2000000) {
+            entryAddress = (char*)fileData + storedValue;
         } else {
-            var0 = (void*)var1;
+            entryAddress = (void*)storedValue;
         }
     } else {
-        var0 = NULL;
+        entryAddress = NULL;
     }
     func_020d220c();
-    return var0;
+    return entryAddress;
 }

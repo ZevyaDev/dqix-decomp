@@ -5,8 +5,8 @@ extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int, int, int);
 
 struct Struct_ov031_02223b60 {
-	int unknown_0_;
-	unsigned short unknown_4_;
+	int attributes_0_;
+	unsigned short tileAttributes_4_;
 };
 
 struct Struct_ov031_02223b60_2 {
@@ -38,8 +38,8 @@ extern "C" ARM void func_ov031_02223b60(void) {
 
 	var3 = gSignalStrengthIcon_ov031_02250bf8;
 	var5 = var3->pOAMEntry_0_;
-	var5->unknown_0_ = (var5->unknown_0_ & 0xfe00ff00) | 0x26 | 0xe50000;
+	var5->attributes_0_ = (var5->attributes_0_ & 0xfe00ff00) | 0x26 | 0xe50000;
 	var3 = gSignalStrengthIcon_ov031_02250bf8;
 	var5 = var3->pOAMEntry_0_;
-	var5->unknown_4_ = (var5->unknown_4_ & ~0xc00) | 0x800;
+	var5->tileAttributes_4_ = (var5->tileAttributes_4_ & ~0xc00) | 0x800;
 }

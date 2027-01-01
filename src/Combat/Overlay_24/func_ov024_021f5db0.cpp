@@ -6,7 +6,7 @@ extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(int battle, unsigned short* indices, int maxCount, int groupIndex);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
-struct Struct_ov024_021fee1c { unsigned short unknown_0_[8]; };
+struct Struct_ov024_021fee1c { unsigned short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fee1c gInitialEnemyGroupCombatantIndices_ov024_021fee1c;
 
 struct Struct_ov024_021f5db0 {
@@ -25,10 +25,10 @@ extern "C" ARM int func_ov024_021f5db0(int* arg0, int arg1, int arg2, int* arg3,
 	var2.combatantIndices_4_ = gInitialEnemyGroupCombatantIndices_ov024_021fee1c;
 	var2.unknown_0_ = 1;
 
-	int var3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(*arg0, var2.combatantIndices_4_.unknown_0_, 8, var1 & 0xff);
+	int var3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(*arg0, var2.combatantIndices_4_.combatantIndices_0_, 8, var1 & 0xff);
 	int var4 = 0;
 	for (int var5 = 0; var5 < var3; var5++) {
-		GameObject* var6 = GetCombatantByID(*arg0, *(short*)&var2.combatantIndices_4_.unknown_0_[var5]);
+		GameObject* var6 = GetCombatantByID(*arg0, *(short*)&var2.combatantIndices_4_.combatantIndices_0_[var5]);
 		if (var6 && !IsAsleep_020882f8((unsigned char*)var6->currentStats_)) {
 			var4++;
 		}

@@ -25,7 +25,7 @@ struct Struct_ov025_021e58f0 {
 
 struct Struct_ov025_021e58f0_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short battleZoneId_2_;
 };
 
 struct Struct_ov025_021e58f0_3 {
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov025_021e58f0(Struct_ov025_021e58f0_3* arg0) {
     Zone3D* var1 = &var0->zone_ec8_;
     Struct_ov025_021e58f0_2* var2 = func_ov017_021b8478(GetGameResources()->unknown_ptr_3718);
     if (data_ov025_021ef988.unknown_20_ == 0) {
-        unsigned short var3 = var2->unknown_2_;
+        unsigned short var3 = var2->battleZoneId_2_;
         if (arg0->pMapShortName_8_ != 0) {
             MapList_0201cb60_2* var4 = (MapList_0201cb60_2*)func_02011584(GameState::GetInstance());
             MapListEntry_0201cb60* var5 = FindMapListEntryByShortName_0209998c(var4, arg0->pMapShortName_8_);

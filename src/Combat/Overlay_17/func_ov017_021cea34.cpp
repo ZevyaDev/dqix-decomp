@@ -7,11 +7,11 @@
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-// USA: func_ov017_021cea34
-extern "C" ARM void func_ov017_021cea34(int arg0) {
-	void* var0 = func_0202ae24();
-	unsigned char var1[0x14];
-	var1[0] = 0x31;
-	*(int*)(var1 + 4) = arg0;
-	QueueOutgoingPacket_0205e330(var0, var1, 0);
+// USA: SendPlayerDisconnected_ov017_021cea34
+extern "C" ARM void SendPlayerDisconnected_ov017_021cea34(int protagonistObjectIndex) {
+	void* packetQueue = func_0202ae24();
+	unsigned char packet[0x14];
+	packet[0] = 0x31;
+	*(int*)(packet + 4) = protagonistObjectIndex;
+	QueueOutgoingPacket_0205e330(packetQueue, packet, 0);
 }

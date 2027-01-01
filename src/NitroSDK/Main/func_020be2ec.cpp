@@ -19,43 +19,43 @@ struct Struct_02110374 {
 };
 extern struct Struct_02110374 gSoundFileHeader_02110374;
 
-// USA: func_020be2ec
-extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* arg1, int arg2) {
-    unsigned int var0;
-    void* var1 = (void*)GetLoadedSoundFile_020bd8ac(arg0);
-    if (var1 != NULL) {
+// USA: LoadSoundFileEntryTable_020be2ec
+extern "C" ARM void* LoadSoundFileEntryTable_020be2ec(unsigned int fileId, struct Struct_020bbf84_2* heap, int isLoadedAddressStored) {
+    unsigned int entryTablesSize;
+    void* fileData = (void*)GetLoadedSoundFile_020bd8ac(fileId);
+    if (fileData != NULL) {
         goto done;
     }
-    if (ReadSoundArchiveFile_020bd7c4(arg0, &gSoundFileHeader_02110374, 0x3c, 0) != 0x3c) {
+    if (ReadSoundArchiveFile_020bd7c4(fileId, &gSoundFileHeader_02110374, 0x3c, 0) != 0x3c) {
         return NULL;
     }
 #if defined(jpn)
-    struct Struct_02110374* var2 = (struct Struct_02110374*)0x02110014;
+    struct Struct_02110374* fileHeader = (struct Struct_02110374*)0x02110014;
 #else
-    struct Struct_02110374* var2 = (struct Struct_02110374*)0x02110374;
+    struct Struct_02110374* fileHeader = (struct Struct_02110374*)0x02110374;
 #endif
-    unsigned int var3 = var2->entryCount_38_;
-    unsigned int var4 = var3 * 4;
-    var0 = var4 * 2;
-    if (arg1 == NULL) {
+    unsigned int entryCount = fileHeader->entryCount_38_;
+    unsigned int entryTableSize = entryCount * 4;
+    entryTablesSize = entryTableSize * 2;
+    if (heap == NULL) {
         return NULL;
     }
-    void* var5 = arg2 ? GetCurrentSoundArchive_020bd444() : NULL;
-    var1 = AllocateSoundHeapMemory_020bda58(arg1, var0 + 0x5c, (Type_020bbf84)&func_020be4d4, (int)var5, arg0);
-    if (var1 == NULL) {
+    void* archive = isLoadedAddressStored ? GetCurrentSoundArchive_020bd444() : NULL;
+    fileData = AllocateSoundHeapMemory_020bda58(heap, entryTablesSize + 0x5c, (Type_020bbf84)&func_020be4d4, (int)archive, fileId);
+    if (fileData == NULL) {
         return NULL;
     }
-    int var6 = ReadSoundArchiveFile_020bd7c4(arg0, var1, var4 + 0x3c, 0);
-    if (var6 != (int)var4 + 0x3c) {
+    int readSize = ReadSoundArchiveFile_020bd7c4(fileId, fileData, entryTableSize + 0x3c, 0);
+    if (readSize != (int)entryTableSize + 0x3c) {
         return NULL;
     }
-    unsigned int var7 = *(unsigned int*)((char*)var1 + 0x38);
-    VectorizedInvertedMemcpy((char*)var1 + 0x3c, (char*)var1 + 0x3c + var7 * 4, var4);
-    VectorizedMemset((char*)var1 + 0x3c, 0, var4);
-    CleanCacheRange(var1, var0 + 0x3c);
-    if (arg2) {
-        SetLoadedSoundFile_020bd8d4(arg0, (int)var1);
+    unsigned int fileEntryCount = *(unsigned int*)((char*)fileData + 0x38);
+    VectorizedInvertedMemcpy((char*)fileData + 0x3c, (char*)fileData + 0x3c + fileEntryCount * 4, entryTableSize);
+    VectorizedMemset((char*)fileData + 0x3c, 0, entryTableSize);
+    CleanCacheRange(fileData, entryTablesSize + 0x3c);
+    if (isLoadedAddressStored) {
+        SetLoadedSoundFile_020bd8d4(fileId, (int)fileData);
     }
 done:
-    return var1;
+    return fileData;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020b0a1c {
-    unsigned int unknown_0_;
+    unsigned int attributes_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
 };
@@ -37,11 +37,11 @@ extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 
 static inline void inline_020b0a1c(Struct_020b0a1c* arg0) {
-    arg0->unknown_0_ &= 0xc1fffcff;
+    arg0->attributes_0_ &= 0xc1fffcff;
 }
 
 static inline void inline_ov031_02224ca4(Struct_020b0a1c* arg0, unsigned int arg1, unsigned int arg2) {
-    arg0->unknown_0_ = (arg0->unknown_0_ & 0xfe00ff00) | arg2 | arg1;
+    arg0->attributes_0_ = (arg0->attributes_0_ & 0xfe00ff00) | arg2 | arg1;
 }
 
 // USA: SetKeyboardRowY_ov031_02224ca4

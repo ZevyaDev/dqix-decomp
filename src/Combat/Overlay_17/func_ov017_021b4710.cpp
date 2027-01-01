@@ -9,11 +9,11 @@ extern Struct_ov017_021d6bd8 gZoneMonsterLoadStepHandlers_ov017_021d6bd8;
 
 struct Struct_ov017_021a3544 {
     unsigned char unknown_0_[0x10];
-    unsigned char unknown_10_;
+    unsigned char step_10_;
 };
 
-// USA: func_ov017_021b4710
-extern "C" ARM void func_ov017_021b4710(Struct_ov017_021a3544* arg0, void* arg1) {
-    Struct_ov017_021d6bd8 var0 = gZoneMonsterLoadStepHandlers_ov017_021d6bd8;
-    var0.stepHandlers_0_[arg0->unknown_10_](arg0);
+// USA: UpdateZoneMonsterLoadTask_ov017_021b4710
+extern "C" ARM void UpdateZoneMonsterLoadTask_ov017_021b4710(Struct_ov017_021a3544* task, void* queue) {
+    Struct_ov017_021d6bd8 stepHandlers = gZoneMonsterLoadStepHandlers_ov017_021d6bd8;
+    stepHandlers.stepHandlers_0_[task->step_10_](task);
 }

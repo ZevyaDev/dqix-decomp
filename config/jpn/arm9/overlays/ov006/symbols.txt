@@ -1,4 +1,4 @@
-func_ov006_021536e0 kind:function(arm,size=0x50) addr:0x02154e60
+ResetKrakPotRecipeBook_ov006_021536e0 kind:function(arm,size=0x50) addr:0x02154e60
 func_ov006_02153730 kind:function(arm,size=0xc) addr:0x02154eb0
 SetKrakPotRecipeList_ov006_0215373c kind:function(arm,size=0x8) addr:0x02154ebc
 SetAlchemyRecipeMadeOrKnownFlags_ov006_02153744 kind:function(arm,size=0x84) addr:0x02154ec4

@@ -3,8 +3,8 @@
 
 struct Struct_ov031_02206584_3 {
     char unknown_0_[0x102];
-    unsigned short unknown_102_;
-    BlockedContextList unknown_104_;
+    unsigned short readOffset_102_;
+    BlockedContextList waitingContexts_104_;
 };
 struct Struct_ov031_02206584 {
     char unknown_0_[0x48];
@@ -82,7 +82,7 @@ extern "C" ARM int func_ov031_02206584(Struct_ov031_02206584_2* arg0) {
 failed:
     var3 = -76;
 completed:
-    var2->unknown_102_ = arg0->bufferEndOffset_20_;
-    UnblockContexts(&var2->unknown_104_);
+    var2->readOffset_102_ = arg0->bufferEndOffset_20_;
+    UnblockContexts(&var2->waitingContexts_104_);
     return var3;
 }

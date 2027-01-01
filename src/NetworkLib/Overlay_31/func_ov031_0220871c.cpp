@@ -79,7 +79,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* pCertificate_804_;
     int certificateLength_808_;
     unsigned long currentDate_80c_;
-    int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
+    int (*pFilterCertificateErrors_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
     int unknown_818_;
     Struct_0205faf4_24* unknown_81c_;
@@ -90,7 +90,7 @@ struct Struct_ov031_0220871c_2 {
 };
 
 struct Struct_ov031_0220871c {
-    unsigned long unknown_0_;
+    unsigned long year_0_;
     unsigned long month_4_;
     unsigned long day_8_;
     int unknown_c_;
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
     arg1 += 3;
     arg0->publicKeyAlgorithm_45c_ = -1;
     GetCurrentDate_020cf0fc((int)&var0);
-    arg0->currentDate_80c_ = ((var0.unknown_0_ + 2000) << 16) + (var0.month_4_ << 8) + var0.day_8_;
+    arg0->currentDate_80c_ = ((var0.year_0_ + 2000) << 16) + (var0.month_4_ << 8) + var0.day_8_;
     var1 = 0;
     arg0->unknown_6b0_[0] = 0;
     arg0->exponentLength_5a0_ = 0;
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
             }
             var2 = (var2 & ~0xff) | VerifyCertificateSignature_ov031_02208400(arg0, &arg0->issuerKey_480_);
         }
-        if (arg0->unknown_810_) var2 = arg0->unknown_810_(var2, arg0, var5);
+        if (arg0->pFilterCertificateErrors_810_) var2 = arg0->pFilterCertificateErrors_810_(var2, arg0, var5);
         var5++;
         if (!var1 || var2 || !var4) break;
         var1 = 1;

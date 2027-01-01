@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void RegisterSoundIPCCommandHandler_020d2820(void);
-extern "C" void func_020d2a48(void*);
+extern "C" void ResetSoundStatusBlock_020d2a48(void*);
 struct Struct_020d217c_2;
 extern "C" void func_020d248c(Struct_020d217c_2*);
 extern "C" int func_020d2404(int);
@@ -65,7 +65,7 @@ extern "C" ARM void func_020d2220(void) {
     gSoundCommandQueue_02112780.nextBatchNumber_20_ = 1;
     gSoundCommandQueue_02112780.finishedBatchNumber_4_ = 0;
     data_021142c0 = &data_021127e0;
-    func_020d2a48(&data_021127e0);
+    ResetSoundStatusBlock_020d2a48(&data_021127e0);
     var1 = (struct Struct_020d2220*)func_020d2404(1);
     if (var1 == 0) return;
     var1->commandId_4_ = 0x1d;

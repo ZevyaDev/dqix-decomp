@@ -98,7 +98,7 @@ struct Struct_ov024_021e80e4_4 {
 };
 
 struct Struct_ov024_021fe800 {
-    short unknown_0_[16];
+    short combatantIndices_0_[16];
 };
 
 #define IN_RANGE_021e80e4(x) (((x) >= 0 && (x) <= 3) ? 1 : 0)
@@ -201,13 +201,13 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         if (var17 == 0) continue;
         int var18 = 0;
         for (int var19 = 0; var19 < var2; var19++) {
-            if (var15 == var0.unknown_0_[var19]) {
+            if (var15 == var0.combatantIndices_0_[var19]) {
                 var18 = 1;
                 break;
             }
         }
         if (var18 == 0) {
-            var0.unknown_0_[var2++] = var15;
+            var0.combatantIndices_0_[var2++] = var15;
             if (IN_RANGE_021e80e4(var15)) {
                 var3++;
             } else {

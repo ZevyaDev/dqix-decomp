@@ -10,7 +10,7 @@ struct Struct_ov031_0224c980_12 {
     unsigned int gatewayIPAddress_2c_;
     unsigned char unknown_30_[0xc];
     void (*pPeriodicFunction_3c_)();
-    void (*unknown_40_)(void*);
+    void (*pIPStackFreeFunction_40_)(void*);
     int unknown_44_;
     int (*pIsAccessPointConnectedFunction_48_)();
     unsigned char unknown_4c_[0xd0];
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         int var11 = 0;
         do {
             if (var10->unknown_4_ && var2 - var10->startTimestamp_2c_ > 239) {
-                gIPStack_ov031_0224c980.unknown_40_(var10->pPacketBuffer_34_);
+                gIPStack_ov031_0224c980.pIPStackFreeFunction_40_(var10->pPacketBuffer_34_);
                 var10->unknown_4_ = 0;
             }
             var10++;

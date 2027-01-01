@@ -16,14 +16,14 @@ extern "C" Struct_ov025_021e8748* GetBattleScene_ov000_02160130(void);
 
 struct Struct_ov025_021e8748_2 {
     char unknown_0_[8];
-    Vector3i unknown_8_;
+    Vector3i effectOffset_8_;
 };
 
 // USA: func_ov025_021e8748
 extern "C" ARM int func_ov025_021e8748(struct Struct_ov025_021e8748_2* arg0) {
     Struct_ov025_021e8748* var0 = GetBattleScene_ov000_02160130();
     if (var0) {
-        Vector3i var1 = arg0->unknown_8_;
+        Vector3i var1 = arg0->effectOffset_8_;
         var0->effectOffset_6fdc_ = var1;
         var0->hasEffectOffset_6fe8_ = 1;
     }

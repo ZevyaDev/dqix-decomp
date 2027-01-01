@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* func_020bd580(int arg0);
-extern "C" int func_020be2ec(unsigned int arg0, int arg1, int arg2);
+extern "C" int LoadSoundFileEntryTable_020be2ec(unsigned int fileId, int heap, int isLoadedAddressStored);
 extern "C" int func_020be280(unsigned int arg0, int arg1, int arg2);
 extern "C" int GetLoadedSoundFile_020bd8ac(unsigned int fileId);
 
@@ -17,7 +17,7 @@ extern "C" ARM int func_020be010(int arg0, unsigned int arg1, int arg2, int arg3
     int var1;
     if (arg1 & 4) {
         if (var0->flags_3_0_ & 1) {
-            var1 = func_020be2ec(var0->fileId_0_0_, arg2, arg3);
+            var1 = LoadSoundFileEntryTable_020be2ec(var0->fileId_0_0_, arg2, arg3);
         } else {
             var1 = func_020be280(var0->fileId_0_0_, arg2, arg3);
         }

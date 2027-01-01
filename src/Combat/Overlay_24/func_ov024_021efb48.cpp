@@ -13,7 +13,7 @@ struct Struct_ov024_021efb48 {
 };
 struct Struct_ov024_021efb48_2 { int pBattle_0_; };
 struct Struct_ov024_021fea1c_5 { short enemyGroupIndices_0_[3]; };
-struct Struct_ov024_021fed7c { short unknown_0_[8]; };
+struct Struct_ov024_021fed7c { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fea1c_5 data_ov024_021fea1c[4];
 extern struct Struct_ov024_021fed7c gInitialEnemyGroupCombatantIndices_ov024_021fed7c;
 
@@ -26,11 +26,11 @@ extern "C" ARM int func_ov024_021efb48(struct Struct_ov024_021efb48_2* arg0, int
     short var2 = 0;
     for (int var3 = 0; var3 < var0->enemyGroupCount_1_4_; var3++) {
         struct Struct_ov024_021fed7c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed7c;
-        int var5 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(arg0->pBattle_0_, var4.unknown_0_, 8, var3 & 0xff, 1);
+        int var5 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(arg0->pBattle_0_, var4.combatantIndices_0_, 8, var3 & 0xff, 1);
         if (var5 <= 0) continue;
         short var6 = 0;
         for (int var7 = 0; var7 < var5; var7++) {
-            GameObject* var8 = GetCombatantByID(arg0->pBattle_0_, var4.unknown_0_[var7]);
+            GameObject* var8 = GetCombatantByID(arg0->pBattle_0_, var4.combatantIndices_0_[var7]);
             if (!var8) continue;
             if (var8->currentStats_->primaryStats.agility >= 999) continue;
             if (var8->currentStats_->agilityBuff >= 2) continue;

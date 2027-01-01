@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02222ddc_5 {
-    unsigned int unknown_0_;
+    unsigned int attributes_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
 };
@@ -19,8 +19,8 @@ extern "C" void SetTaskCallback_ov031_0223e2b8(void* task, int callback);
 extern "C" void func_ov031_02224248(void* arg0);
 
 static inline void inline_ov031_022241b4(const Struct_ov031_02222ddc_5* arg0, unsigned int* arg1, unsigned int* arg2) {
-    *arg1 = (arg0->unknown_0_ & 0x1ff0000) >> 16;
-    *arg2 = arg0->unknown_0_ & 0xff;
+    *arg1 = (arg0->attributes_0_ & 0x1ff0000) >> 16;
+    *arg2 = arg0->attributes_0_ & 0xff;
 }
 
 // USA: func_ov031_022241b4

@@ -9,7 +9,7 @@ struct Struct_ov024_021f8d80_3 {
 };
 struct Struct_ov024_021f8d80 {
 	char unknown_0_[0x138];
-	struct Struct_ov024_021f8d80_3* unknown_138_;
+	struct Struct_ov024_021f8d80_3* pCurrentStats_138_;
 };
 struct Struct_ov024_021f8d80_2 {
 	char unknown_0_[0x10];
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov024_021f8d80(void* arg0, int* arg1, struct Struct_ov02
 	int var0[8];
 	__clear(var0, sizeof(var0));
 	for (int var1 = 0; var1 < arg4; var1++) {
-		struct Struct_ov024_021f8d80_3* var2 = arg3[var1]->unknown_138_;
+		struct Struct_ov024_021f8d80_3* var2 = arg3[var1]->pCurrentStats_138_;
 		unsigned int var3 = var2->unknown_14_;
 		if ((arg2->unknown_10_ & 0x400) && (var3 & 0x200)) {
 			var0[var1] = -1;
@@ -42,8 +42,8 @@ extern "C" ARM int func_ov024_021f8d80(void* arg0, int* arg1, struct Struct_ov02
 		if (var0[var5] > var0[var4]) {
 			var4 = var5;
 		} else if (var0[var5] == var0[var4]) {
-			int var6 = arg3[var5]->unknown_138_->currHP_0_;
-			int var7 = arg3[var4]->unknown_138_->currHP_0_;
+			int var6 = arg3[var5]->pCurrentStats_138_->currHP_0_;
+			int var7 = arg3[var4]->pCurrentStats_138_->currHP_0_;
 			int var8 = 0;
 			int var9 = var6 - (int)arg5[var5] * arg7;
 			int var10 = var7 - (int)arg5[var4] * arg7;

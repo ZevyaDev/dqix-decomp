@@ -14,7 +14,7 @@ extern "C" void SetActionResult_ov000_0215ccbc(
     struct Struct_ov024_021e56c0 flags, unsigned char isCriticalHit);
 extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int listIndex);
 
-struct Struct_ov024_021e56c0_2 { char unknown_0_[0x24]; short unknown_24_; };
+struct Struct_ov024_021e56c0_2 { char unknown_0_[0x24]; short currMP_24_; };
 struct Struct_ov024_021e56c0_3 {
     char unknown_0_[8];
     struct Struct_ov024_021e56c0_2* pActor_8_;
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov024_021e56c0(struct Struct_ov024_021e56c0_3* arg0, in
     if (var1 <= 0) return;
     short var2 = 0;
     short var3 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg1, var1, &var2);
-    arg0->pActor_8_->unknown_24_ = var3;
+    arg0->pActor_8_->currMP_24_ = var3;
     struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var4) return;
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, 0x214);

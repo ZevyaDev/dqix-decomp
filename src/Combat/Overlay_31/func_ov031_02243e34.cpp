@@ -17,8 +17,8 @@ struct Struct_ov031_02243e34 {
 };
 
 struct Struct_ov031_02243e34_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int hour_0_;
+    unsigned int minute_4_;
     unsigned int unknown_8_;
 };
 
@@ -94,9 +94,9 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         if (GetServerDateTime_ov031_0221244c(&var3, &var4)) {
             var3.year_0_ += 2000;
 #if defined(jpn)
-            var4.unknown_0_ += 9;
-            if (var4.unknown_0_ >= 24) {
-                var4.unknown_0_ -= 24;
+            var4.hour_0_ += 9;
+            if (var4.hour_0_ >= 24) {
+                var4.hour_0_ -= 24;
                 ++var3.day_8_;
                 unsigned int var5 = *(const unsigned int*)(data_ov031_0224a1b4 + var3.month_4_ * sizeof(unsigned int));
                 if (var5 < var3.day_8_) {
@@ -112,8 +112,8 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
             var6.year_0_0_ = var3.year_0_;
             var6.month_1_4_ = var3.month_4_;
             var6.day_2_0_ = var3.day_8_;
-            var6.hour_2_5_ = var4.unknown_0_;
-            var6.minute_3_2_ = var4.unknown_4_;
+            var6.hour_2_5_ = var4.hour_0_;
+            var6.minute_3_2_ = var4.minute_4_;
             var0[0x44] |= 4;
             if (var0[0x374] & 0x10) {
 #if defined(jpn)
