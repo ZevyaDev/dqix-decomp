@@ -42,11 +42,11 @@ extern "C" ARM int RunAppendTriggerCommand_0205f9cc(struct Struct_0201c1c8* para
     int endStoryChapter = ((Script::Parameter*)&params[3])->ToInt();
     int endStoryStep = ((Script::Parameter*)&params[4])->ToInt();
 
-    int storyPosition = *(int*)(&gFlagManager_02108844 + 0x488);
-    int startStoryPosition = startStoryChapter * 1000 + startStoryStep;
-    int endStoryPosition = endStoryChapter * 1000 + endStoryStep;
-    storyPosition = storyPosition * 1000 + *(int*)(&gFlagManager_02108844 + 0x48c);
-    if (storyPosition < startStoryPosition || endStoryPosition < storyPosition) {
+    int storyProgress = *(int*)(&gFlagManager_02108844 + 0x488);
+    int startStoryProgress = startStoryChapter * 1000 + startStoryStep;
+    int endStoryProgress = endStoryChapter * 1000 + endStoryStep;
+    storyProgress = storyProgress * 1000 + *(int*)(&gFlagManager_02108844 + 0x48c);
+    if (storyProgress < startStoryProgress || endStoryProgress < storyProgress) {
         return 0;
     }
 
