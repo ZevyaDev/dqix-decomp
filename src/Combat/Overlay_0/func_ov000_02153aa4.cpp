@@ -10,7 +10,7 @@ extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 
 struct Struct_ov000_02153aa4 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_[8];
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char aliveEnemyCount_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
@@ -18,14 +18,14 @@ struct Struct_ov000_02153aa4 {
 
 struct Struct_ov000_02153aa4_2 {
     unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 2;
+    unsigned char enemyGroupCount_0_4_ : 2;
     unsigned char unknown_0_6_ : 2;
 };
 
 struct Struct_ov000_02153aa4_3 {
     Random random_0_;
     char unknown_20_[0x81b1 - sizeof(Random)];
-    Struct_ov000_02153aa4_2 unknown_81b1_;
+    Struct_ov000_02153aa4_2 encounterCounts_81b1_;
     char unknown_81b2_[2];
     Struct_ov000_02153aa4 enemyGroups_81b4_[3];
 };
@@ -34,50 +34,50 @@ static inline GameObject* inline_ov000_02153aa4(short arg0) {
     return GameState::GetInstance()->GetCombatantByIndex(arg0);
 }
 
-// USA: func_ov000_02153aa4
-extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1, int* arg2) {
-    short var0 = *arg2;
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = var1->GetCombatantByIndex(var0);
-    if (var2 == NULL) {
+// USA: ReplaceUnavailableEnemyTargetIndex_ov000_02153aa4
+extern "C" ARM void ReplaceUnavailableEnemyTargetIndex_ov000_02153aa4(Struct_ov000_02153aa4_3* battle, int targetGroup, int* targetIndex) {
+    short combatantIndex = *targetIndex;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
+    if (combatant == NULL) {
         return;
     }
-    if (!IsDead_02010088((struct Struct_02010088*)var2) && !HasLeftBattle_ov000_02153c0c(var2)) {
+    if (!IsDead_02010088((struct Struct_02010088*)combatant) && !HasLeftBattle_ov000_02153c0c(combatant)) {
         return;
     }
-    Struct_ov000_02153aa4* var3 = arg0->enemyGroups_81b4_;
-    int var4[3];
-    __clear(var4, 0xc);
-    int* var5 = var4;
-    int var6 = 0;
-    if (var3[arg1].aliveEnemyCount_a_4_ == 0) {
-        for (int var7 = 0; var7 < arg0->unknown_81b1_.unknown_0_4_; var7++) {
-            if (var3[var7].aliveEnemyCount_a_4_ != 0) {
-                var5[var6++] = var7;
+    Struct_ov000_02153aa4* enemyGroups = battle->enemyGroups_81b4_;
+    int candidateGroups[3];
+    __clear(candidateGroups, 0xc);
+    int* candidateGroupList = candidateGroups;
+    int candidateGroupCount = 0;
+    if (enemyGroups[targetGroup].aliveEnemyCount_a_4_ == 0) {
+        for (int i = 0; i < battle->encounterCounts_81b1_.enemyGroupCount_0_4_; i++) {
+            if (enemyGroups[i].aliveEnemyCount_a_4_ != 0) {
+                candidateGroupList[candidateGroupCount++] = i;
             }
         }
-        arg1 = var5[NextRandomMax(&arg0->random_0_, var6)];
+        targetGroup = candidateGroupList[NextRandomMax(&battle->random_0_, candidateGroupCount)];
     }
 
-    int var8;
-    unsigned char* var9;
-    int var10;
-    int var11;
-    Struct_ov000_02153aa4* var12;
-    int* var13;
-    int var14[8];
-    __clear(var14, 0x20);
-    var8 = 0;
-    var12 = &var3[arg1];
-    var9 = var12->unknown_2_;
-    var13 = var14;
-    for (var10 = 0; var10 < var12->enemyCount_a_0_; var10++) {
-        var11 = var9[var10] + 0xc0;
-        GameObject* var15 = inline_ov000_02153aa4(var11);
-        if (var15 != NULL && !IsDead_02010088((struct Struct_02010088*)var15) && !HasLeftBattle_ov000_02153c0c(var15)) {
-            var13[var8] = var11;
-            var8++;
+    int candidateCount;
+    unsigned char* enemySlots;
+    int j;
+    int enemyIndex;
+    Struct_ov000_02153aa4* enemyGroup;
+    int* candidateIndexList;
+    int candidateIndices[8];
+    __clear(candidateIndices, 0x20);
+    candidateCount = 0;
+    enemyGroup = &enemyGroups[targetGroup];
+    enemySlots = enemyGroup->enemySlots_2_;
+    candidateIndexList = candidateIndices;
+    for (j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+        enemyIndex = enemySlots[j] + 0xc0;
+        GameObject* enemy = inline_ov000_02153aa4(enemyIndex);
+        if (enemy != NULL && !IsDead_02010088((struct Struct_02010088*)enemy) && !HasLeftBattle_ov000_02153c0c(enemy)) {
+            candidateIndexList[candidateCount] = enemyIndex;
+            candidateCount++;
         }
     }
-    *arg2 = var13[NextRandomMax(&arg0->random_0_, var8)];
+    *targetIndex = candidateIndexList[NextRandomMax(&battle->random_0_, candidateCount)];
 }

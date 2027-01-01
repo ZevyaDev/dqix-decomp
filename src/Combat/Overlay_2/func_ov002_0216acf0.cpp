@@ -26,11 +26,11 @@ extern "C" Struct_ov002_0216acf0_4* func_0202ae18(void);
 extern "C" char* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void _ZN8Vector3iaSERKS_(int* arg0, const void* arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(Struct_ov002_0216acf0_4* wireless, int protagonistObjectIndex);
-extern "C" int func_ov002_0216c628(unsigned char*, int);
+extern "C" int CountDownWaitTime_ov002_0216c628(unsigned char*, int);
 extern "C" void RebuildMemberListWindows_ov002_0215b6c0(char* menu);
 extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char* menu, int holderIndex, int itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" void BuildItemUseMessage_ov002_02159900(char* menu, char* request, int isEffectApplied);
-extern "C" void func_ov002_0215a0a4(char* arg0, char* arg1, int arg2);
+extern "C" void FinishFieldAction_ov002_0215a0a4(char* menu, char* request, int isEffectApplied);
 struct Struct_ov002_02157d40_7;
 extern "C" void PlaySoundEffect_0205eaa0(Struct_ov002_02157d40_7*, int, int);
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                     break;
                 }
             }
-            if (func_ov002_0216c628((unsigned char*)menu, tickCount) == 0 || hasDisconnectedPlayer != 0) {
+            if (CountDownWaitTime_ov002_0216c628((unsigned char*)menu, tickCount) == 0 || hasDisconnectedPlayer != 0) {
                 Struct_ov002_0216acf0_5* effectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xcd0 + 0x1000, 0x1b94));
                 Struct_ov002_0216acf0_5* addedEffectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xe8 + 0x1c00, 0x1bac));
                 for (int i = 0; i < U8(RG(0x1ccb, 0x1b8f)); i++) {
@@ -208,7 +208,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 }
             }
             if (U8(RG(0x1cc7, 0x1b8b)) != 0) {
-                func_ov002_0215a0a4(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
+                FinishFieldAction_ov002_0215a0a4(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
                 PlaySoundEffect_0205eaa0((Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 100, 0);
                 if (S32(RG(0x1d00, 0x1bc4)) != 0) {
                     S32(RG(0x1bb8, 0x1a80)) = K(0x26, 0x29);
@@ -254,7 +254,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
         if (U8(RG(0x1c30, 0x1af8)) != 0) {
             int tickCount = _ZNK9GameState12GetTickCountEv(_ZN9GameState11GetInstanceEv());
             if (tickCount == 0) tickCount = 1;
-            if (func_ov002_0216c628((unsigned char*)menu, tickCount) != 0) {
+            if (CountDownWaitTime_ov002_0216c628((unsigned char*)menu, tickCount) != 0) {
                 return;
             }
             switch (U8(RG(0x1c79, 0x1b3d))) {
@@ -292,7 +292,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
             }
             switch (U8(RG(0x1c7b, 0x1b3f))) {
             case 10:
-                if (func_ov002_0216c628((unsigned char*)menu, tickCount) == 0) {
+                if (CountDownWaitTime_ov002_0216c628((unsigned char*)menu, tickCount) == 0) {
                     func_ov002_0216c28c(menu, 0xc);
                 }
                 break;

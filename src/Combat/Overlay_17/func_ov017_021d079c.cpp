@@ -23,8 +23,8 @@ extern "C" ARM void SendTalkNPCQueryOrReply_ov017_021d079c(unsigned char recipie
 	body[2] = isReply;
 	packet[0] = 0x99;
 	body[0] = recipientIndex;
-	signed char ownPlayerIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
-	body[1] = ownPlayerIndex;
+	signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+	body[1] = protagonistObjectIndex;
 	if (body[2] == 0) {
 		*(unsigned short*)(body + 4) = npcIdOrAcceptance;
 	} else if (body[2] == 1) {

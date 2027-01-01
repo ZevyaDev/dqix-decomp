@@ -42,7 +42,7 @@ extern "C" void AddCombatantMessagesAction_ov000_0215cac8(struct Random* battle,
                                     unsigned short* messageIds, unsigned char* messageCounts);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 int NextRandomMax(struct Random* random, int max);
-extern "C" void func_02088dc8(unsigned char* arg0);
+extern "C" void ClearPincushion_02088dc8(unsigned char* stats);
 extern "C" int HasFocusPocus_ov000_0215830c(GameObject* combatant);
 extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
 extern "C" int HasRestorativeRainstorm_ov000_02158324(GameObject* combatant);
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
         messageCountList[wornOffCount] = 0;
         unsigned char hasWornOff = 0;
         if (TIMERS(combatant)->statusFlags_18_ & 0x20) {
-            func_02088dc8((unsigned char*)combatant->currentStats_);
+            ClearPincushion_02088dc8((unsigned char*)combatant->currentStats_);
         }
         stats = TIMERS(combatant);
 

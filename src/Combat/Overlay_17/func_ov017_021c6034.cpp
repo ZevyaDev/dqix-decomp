@@ -19,8 +19,8 @@ extern "C" ARM void ShowBattleMemberPanels_ov017_021c6034(signed char* memberJoi
  enum {Enum_ov017_021c6034_1744=0x6d0};
 #endif
     struct LocalWireless_0202c1a4* wireless = (struct LocalWireless_0202c1a4*)func_0202ae18();
-    signed char ownPlayerIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
-    if (memberJoinFlags[ownPlayerIndex] == 1) return;
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (memberJoinFlags[protagonistObjectIndex] == 1) return;
     int resourcesBase = (int)GetGameResources() + 0x3000;
     unsigned char* subScreenDisplay = *(unsigned char**)(resourcesBase + Enum_ov017_021c6034_1744);
     for (int i = 0; i < 4; i++) {

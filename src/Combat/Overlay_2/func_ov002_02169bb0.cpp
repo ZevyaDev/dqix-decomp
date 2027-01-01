@@ -23,7 +23,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" void GetTextWindowEntryRect_0204c610(struct TextWindow_0204c610 *textWindow, int entryIndex, short *outX, short *outY, short *outWidth, short *outHeight);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
-extern "C" void func_ov002_0215b268(char *arg0);
+extern "C" void ApplyMenuVolumeLevels_ov002_0215b268(char *menu);
 extern "C" void SetMenuCursorIndex_0205bb04(void *cursor, int index);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenVolumeSettingsWindow_ov002_02160c68(void *menu);
@@ -70,7 +70,7 @@ extern "C" ARM void UpdateVolumeSettingsWindow_ov002_02169bb0(char *menu) {
                             SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc *) (windowManager + 4), cursorIndex);
                             SetMenuCursorIndex_0205bb04(windowManager + 0x54, cursorIndex);
                             RebuildMenuWindowText_ov002_0215b9a4(menu, RG(0x23, 0x26), 0);
-                            func_ov002_0215b268(menu);
+                            ApplyMenuVolumeLevels_ov002_0215b268(menu);
                             return;
                         }
                     }
@@ -91,7 +91,7 @@ extern "C" ARM void UpdateVolumeSettingsWindow_ov002_02169bb0(char *menu) {
                     if (*levelByte == 0) *levelByte = 1;
                     if (*levelByte > 5) *levelByte = 5;
                     RebuildMenuWindowText_ov002_0215b9a4(menu, RG(0x23, 0x26), 0);
-                    func_ov002_0215b268(menu);
+                    ApplyMenuVolumeLevels_ov002_0215b268(menu);
                     return;
                 }
             }

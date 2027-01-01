@@ -1,15 +1,15 @@
 #include <globaldefs.h>
-struct Struct_0208b788 { int unknown_0_, y_4_; float unknown_8_; unsigned short normalizedAngle_c_; unsigned short unknown_e_; };
-struct Struct_020e8d0c { Struct_0208b788 unknown_0_[3]; };
+struct Struct_0208b788 { int x_0_, y_4_; float scale_8_; unsigned short normalizedAngle_c_; unsigned short unknown_e_; };
+struct Struct_020e8d0c { Struct_0208b788 keyframes_0_[3]; };
 extern Struct_020e8d0c gQuestDisplayKeyframes_020e8d0c;
-// USA: func_0208b788
-extern "C" ARM void func_0208b788(int arg0, float arg1, Struct_0208b788* arg2, int arg3) {
-    Struct_020e8d0c var0 = gQuestDisplayKeyframes_020e8d0c;
-    if (arg3) var0.unknown_0_[0].unknown_8_ = 1.2f;
-    Struct_0208b788* var1 = &var0.unknown_0_[arg0];
-    Struct_0208b788* var2 = &var0.unknown_0_[arg0 + 1];
-    arg2->unknown_0_ = (int)((float)var1->unknown_0_ + arg1 * (float)(var2->unknown_0_ - var1->unknown_0_));
-    arg2->y_4_ = (int)((float)var1->y_4_ + arg1 * (float)(var2->y_4_ - var1->y_4_));
-    arg2->unknown_8_ = var1->unknown_8_ + arg1 * (var2->unknown_8_ - var1->unknown_8_);
-    arg2->normalizedAngle_c_ = (unsigned int)((float)(unsigned int)var1->normalizedAngle_c_ + arg1 * (float)(var2->normalizedAngle_c_ - var1->normalizedAngle_c_));
+// USA: InterpolateQuestDisplayPlacement_0208b788
+extern "C" ARM void InterpolateQuestDisplayPlacement_0208b788(int keyframe, float keyframeProgress, Struct_0208b788* placement, int hasSecondMetatile) {
+    Struct_020e8d0c keyframes = gQuestDisplayKeyframes_020e8d0c;
+    if (hasSecondMetatile) keyframes.keyframes_0_[0].scale_8_ = 1.2f;
+    Struct_0208b788* startKeyframe = &keyframes.keyframes_0_[keyframe];
+    Struct_0208b788* nextKeyframe = &keyframes.keyframes_0_[keyframe + 1];
+    placement->x_0_ = (int)((float)startKeyframe->x_0_ + keyframeProgress * (float)(nextKeyframe->x_0_ - startKeyframe->x_0_));
+    placement->y_4_ = (int)((float)startKeyframe->y_4_ + keyframeProgress * (float)(nextKeyframe->y_4_ - startKeyframe->y_4_));
+    placement->scale_8_ = startKeyframe->scale_8_ + keyframeProgress * (nextKeyframe->scale_8_ - startKeyframe->scale_8_);
+    placement->normalizedAngle_c_ = (unsigned int)((float)(unsigned int)startKeyframe->normalizedAngle_c_ + keyframeProgress * (float)(nextKeyframe->normalizedAngle_c_ - startKeyframe->normalizedAngle_c_));
 }

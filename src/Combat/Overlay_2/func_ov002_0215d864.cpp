@@ -25,25 +25,25 @@ struct Struct_ov002_0215d864_3 {
     int pageCount_58_;
 };
 
-// USA: func_ov002_0215d864
-extern "C" ARM int func_ov002_0215d864(char *arg0) {
-    struct Struct_ov002_0215d864_3 *var0 = (struct Struct_ov002_0215d864_3 *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)) + 1;
-    var0--;
-    int var1 = 0;
-    if (var0->pageCount_58_ > 1) {
-        var1 = 1;
+// USA: OpenImportantItemsWindow_ov002_0215d864
+extern "C" ARM int OpenImportantItemsWindow_ov002_0215d864(char *menu) {
+    struct Struct_ov002_0215d864_3 *windowManager = (struct Struct_ov002_0215d864_3 *) (menu + RG(0x2c8 + 0xc00, 0xe20)) + 1;
+    windowManager--;
+    int hasPageArrows = 0;
+    if (windowManager->pageCount_58_ > 1) {
+        hasPageArrows = 1;
     }
-    short var2 = 0, var3 = 0, var4 = 1, var5 = 1;
-    GetMenuWindowRect_ov002_02157030(arg0, 3, &var2, &var3, &var4, &var5);
-    var2 = var2 + var4;
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_0215d864_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, var2, 1);
+    short x = 0, y = 0, width = 1, height = 1;
+    GetMenuWindowRect_ov002_02157030(menu, 3, &x, &y, &width, &height);
+    x = x + width;
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_0215d864_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, x, 1);
 
-    memset(((struct Struct_ov002_0215d864 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
-    BuildImportantItemsWindowText_ov002_0215d950(arg0, ((struct Struct_ov002_0215d864 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0);
+    memset(((struct Struct_ov002_0215d864 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
+    BuildImportantItemsWindowText_ov002_0215d950(menu, ((struct Struct_ov002_0215d864 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
 
 #if defined(jpn)
-    return OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_0215d864 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 0, var1, 1, 0);
+    return OpenTextWindow_0205d304(menu + 0xe20, ((struct Struct_ov002_0215d864 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, hasPageArrows, 1, 0);
 #else
-    return OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_0215d864 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 0, var1, 1, 0, 0);
+    return OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215d864 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, hasPageArrows, 1, 0, 0);
 #endif
 }

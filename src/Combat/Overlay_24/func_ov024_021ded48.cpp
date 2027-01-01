@@ -4,7 +4,7 @@
 
 struct Struct_02088018;
 struct Struct_0208806c;
-extern "C" int func_02088018(struct Struct_02088018* arg0, int arg1);
+extern "C" int CanChangeBlockChanceBuff_02088018(struct Struct_02088018* stats, int isLowering);
 extern "C" int ChangeBlockChanceBuff_0208806c(struct Struct_0208806c* stats, int stages);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -39,7 +39,7 @@ extern "C" ARM void* ApplyBlockChanceBuffEffect_ov024_021ded48(struct Struct_ov0
 		if (var2 > 2) var2 = 2;
 		int var3 = 0;
 		if (var2 < 0) var3 = 1;
-		if (func_02088018((struct Struct_02088018*)var0->currentStats_, (unsigned char)var3)) {
+		if (CanChangeBlockChanceBuff_02088018((struct Struct_02088018*)var0->currentStats_, (unsigned char)var3)) {
 			ChangeBlockChanceBuff_0208806c((struct Struct_0208806c*)var0->currentStats_, (signed char)var2);
 			var1 = 1;
 		}

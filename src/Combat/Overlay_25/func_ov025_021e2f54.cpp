@@ -34,7 +34,7 @@ extern struct Struct_ov025_021ef988_5 data_ov025_021ef988;
 
 extern "C" struct Struct_ov025_021e2f54* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void func_ov025_021ecc54(void* arg0, struct Struct_ov025_021e2f54_2* arg1);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 

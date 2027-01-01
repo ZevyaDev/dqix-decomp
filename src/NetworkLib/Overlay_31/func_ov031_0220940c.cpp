@@ -18,7 +18,7 @@ struct Struct_ov031_0220940c_3 {
 };
 struct Struct_ov031_0220940c { unsigned char unknown_0_; unsigned char unknown_1_[2]; unsigned char unknown_3_; unsigned char unknown_4_; unsigned char unknown_5_[1]; };
 struct Struct_ov031_0220940c_2 { unsigned char unknown_0_[0x30]; unsigned char unknown_30_[0x14]; };
-extern "C" int func_ov031_022093f4(void*, void*, int);
+extern "C" int DecryptSSLRecordPayload_ov031_022093f4(void*, void*, int);
 extern "C" void InitMD5Hash_ov031_0220afe0(void*);
 extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
@@ -29,7 +29,7 @@ extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
 
 // USA: func_ov031_0220940c
 extern "C" ARM int func_ov031_0220940c(Struct_ov031_0220940c_3* arg0, Struct_ov031_0220940c* arg1) {
-    int var0 = func_ov031_022093f4(arg0, arg1->unknown_5_, (arg1->unknown_3_ << 8) + arg1->unknown_4_);
+    int var0 = DecryptSSLRecordPayload_ov031_022093f4(arg0, arg1->unknown_5_, (arg1->unknown_3_ << 8) + arg1->unknown_4_);
     Struct_ov031_0220940c_2 var1;
     int var2;
     switch (arg0->cipherSuite_32_) {

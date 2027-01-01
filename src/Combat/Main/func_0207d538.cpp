@@ -11,7 +11,7 @@ struct MessageWindow_020465c0 {
     Struct_0207d538_2* pItemNoun_18_;
 };
 extern "C" int AddItem_0207d300(void*, int, int, int);
-extern "C" void func_0207d2c4(void*, int);
+extern "C" void AddPartyGold_0207d2c4(void*, int);
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0*);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
@@ -81,7 +81,7 @@ extern "C" ARM int CollectLoot_0207d538(void* itemContext, int lootType, int ite
         if (result == -2) return 0;
         return 1;
     } else if (lootType == 1) {
-        func_0207d2c4(itemContext, itemIdOrGoldAmount);
+        AddPartyGold_0207d2c4(itemContext, itemIdOrGoldAmount);
 #if defined(jpn)
         sprintf(message, &data_020f106e, itemIdOrGoldAmount);
 #else

@@ -58,20 +58,20 @@ struct SpriteList_0205a330;
 extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void ResetMessageWindow_02043204(char*);
 struct Struct_02065758;
-extern "C" int func_02065758(Struct_02065758*, int);
+extern "C" int UpdateTalkingNPCMark_02065758(Struct_02065758*, int);
 extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
 struct Struct_0205ce28_2;
 extern "C" int IsWindowFrameClosed_0205ce28(Struct_0205ce28_2*);
 struct Struct_0202f6a4;
 extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4*);
 struct Struct_02065990;
-extern "C" void func_0206b61c(Struct_02065990*);
-extern "C" int func_020657c8(void* arg0, int arg1);
-extern "C" void func_020658ac(unsigned char*, unsigned int);
+extern "C" void ReleaseTopMessageLine_0206b61c(Struct_02065990*);
+extern "C" int UpdateMessageTextFade_020657c8(void* window, int numTicks);
+extern "C" void UpdateMessageWindowShake_020658ac(unsigned char*, unsigned int);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 struct Struct_020456d0;
 extern "C" void UpdateNextPageMarker_020456d0(Struct_020456d0*);
-extern "C" void func_02065920(unsigned char*, unsigned int);
+extern "C" void UpdateMessageAutoAdvance_02065920(unsigned char*, unsigned int);
 extern "C" void UpdateMessageWindowChoice_020676e0(void* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
@@ -89,7 +89,7 @@ struct NPC_0203de84_2;
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_02065418(int arg0);
+extern "C" void SetUpMessageChoiceLayers_02065418(int isDrawnOnBG);
 extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);
 extern "C" unsigned char* GetResources_0200fb8c(int*);
 struct QuestDisplay_02065990_2;
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
     }
 
     window->func_020656e4(numTicks);
-    if (func_02065758((Struct_02065758*)windowView, numTicks) != 0) return;
+    if (UpdateTalkingNPCMark_02065758((Struct_02065758*)windowView, numTicks) != 0) return;
 
     if (window->isFrameVisible_19b1_ != 0) {
         UpdateWindowFrame_0202f380(windowView + REGION_VALUE(0x1804, 0x19e0), numTicks);
@@ -163,15 +163,15 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
         window->scrollOffset_1868_ = window->scrollOffset_1868_ + numTicks;
         if (window->scrollOffset_1868_ < window->lineHeight_1864_) return;
         window->scrollOffset_1868_ = 0;
-        func_0206b61c((Struct_02065990*)windowView);
+        ReleaseTopMessageLine_0206b61c((Struct_02065990*)windowView);
         window->isScrolling_19b4_ = 0;
         window->messageState_9a0_ = 5;
         window->unknown_19b5_ = 0;
         return;
     }
 
-    if (func_020657c8(windowView, numTicks) != 0) return;
-    func_020658ac((unsigned char*)windowView, numTicks);
+    if (UpdateMessageTextFade_020657c8(windowView, numTicks) != 0) return;
+    UpdateMessageWindowShake_020658ac((unsigned char*)windowView, numTicks);
 
     if ((window->messageFlags_195b_ & 1) != 0) {
         if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) == 0) {
@@ -195,7 +195,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
         }
 
         if (window->messageState_9a0_ != 5) {
-            func_02065920((unsigned char*)windowView, numTicks);
+            UpdateMessageAutoAdvance_02065920((unsigned char*)windowView, numTicks);
             if (window->unknown_19bc_ != 0) {
                 window->func_02045740();
             }
@@ -431,7 +431,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1c, 0);
                 return;
             } else if (glyphCode == 0xff04 || glyphCode == 0xff05 || glyphCode == 0xff06 || glyphCode == 0xff07) {
-                func_02065418(window->isDrawnOnBG_19cc_);
+                SetUpMessageChoiceLayers_02065418(window->isDrawnOnBG_19cc_);
                 int defaultCursorIndex = 0;
                 if (*(int*)(windowView + REGION_VALUE(0x218, 0x2c8)) == 1 || glyphCode == 0xff05) defaultCursorIndex = 1;
                 *(int*)(windowView + REGION_VALUE(0x218, 0x2c8)) = 0;
@@ -459,7 +459,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 unsigned int layerBits = (*displayControl & 0x1f00) >> 8;
                 unsigned int otherBits = *displayControl & ~0x1f00;
                 *displayControl = otherBits | ((layerBits | 0x10) << 8);
-                func_02065418(window->isDrawnOnBG_19cc_);
+                SetUpMessageChoiceLayers_02065418(window->isDrawnOnBG_19cc_);
 #if defined(jpn)
                 func_020665bc((char*)(windowView + REGION_VALUE(0x50, 0x90)), 0, data_020f07c0, data_020f07c7);
 #else

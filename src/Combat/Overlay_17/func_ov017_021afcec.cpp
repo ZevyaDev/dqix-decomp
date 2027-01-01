@@ -21,7 +21,7 @@ extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped,
 extern "C" void ResetMenuIconDragState_ov017_0219aa5c(unsigned char* gameResources);
 extern "C" int GetArrowSprites_ov017_0218d268(void* gameResources);
 struct Struct_020966cc;
-extern "C" void func_020966cc(struct Struct_020966cc* arg0);
+extern "C" void CancelTouchDrag_020966cc(struct Struct_020966cc* arrowSprites);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 
 // USA: StartPlayerJoin_ov017_021afcec
@@ -69,7 +69,7 @@ extern "C" ARM int StartPlayerJoin_ov017_021afcec(unsigned char* joinTask) {
 #endif
 
     ResetMenuIconDragState_ov017_0219aa5c((unsigned char*)gameResources);
-    func_020966cc((struct Struct_020966cc*)GetArrowSprites_ov017_0218d268(gameResources));
+    CancelTouchDrag_020966cc((struct Struct_020966cc*)GetArrowSprites_ov017_0218d268(gameResources));
     SetGlobalFlags_020466e4(globalFlags, 0x40000);
     return 1;
 }

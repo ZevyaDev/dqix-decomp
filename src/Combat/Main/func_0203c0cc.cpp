@@ -13,7 +13,7 @@ struct Struct_0203c0cc {
     int paletteIndex_24_;
     int alignment_28_;
     int priority_2c_;
-    unsigned int affineIndex_30_0_ : 16;
+    unsigned int rotScaleDataIndex_30_0_ : 16;
     unsigned int unknown_32_0_ : 8;
     unsigned int unknown_33_0_ : 8;
     int objMode_34_;
@@ -37,7 +37,7 @@ extern "C" ARM void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText) 
     spriteText->characterWidth_20_ = 12;
     spriteText->paletteIndex_24_ = 0;
     spriteText->priority_2c_ = 0;
-    spriteText->affineIndex_30_0_ = 0;
+    spriteText->rotScaleDataIndex_30_0_ = 0;
     spriteText->unknown_32_0_ = 0;
     spriteText->objMode_34_ = 0;
     spriteText->alignment_28_ = 0;

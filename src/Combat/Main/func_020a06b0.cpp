@@ -7,11 +7,11 @@ struct Struct_02037d88_3 {
     unsigned int unknown_2a_6_ : 10;
 };
 
-// USA: func_020a06b0
-extern "C" ARM void func_020a06b0(struct Struct_02037d88_3* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->performedGestureCount_29_4_ + arg1;
-    if (var0 > 0x3ff) {
-        var0 = 0x3ff;
+// USA: AddPerformedGestureCount_020a06b0
+extern "C" ARM void AddPerformedGestureCount_020a06b0(struct Struct_02037d88_3* records, unsigned int count) {
+    unsigned int newCount = records->performedGestureCount_29_4_ + count;
+    if (newCount > 0x3ff) {
+        newCount = 0x3ff;
     }
-    arg0->performedGestureCount_29_4_ = var0;
+    records->performedGestureCount_29_4_ = newCount;
 }

@@ -130,8 +130,8 @@ extern "C" int GetSelectedVocation_ov003_02156034(void* abbey);
 extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a06ec(struct Struct_020a06ec* arg0, unsigned int arg1);
-extern "C" void func_020a0258(struct Struct_020a0258* arg0, unsigned int arg1);
+extern "C" void AddVocationChangeCount_020a06ec(struct Struct_020a06ec* records, unsigned int count);
+extern "C" void AddVocationChangeCountToSecondRecords_020a0258(struct Struct_020a0258* secondRecords, unsigned int count);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(void* bag, int itemId, int category);
 extern "C" struct Struct_ov003_0215582c_10* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
@@ -222,8 +222,8 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
         }
         int battleRecords[0x2c];
         GetBattleRecords_020ac4c0(battleRecords);
-        func_020a06ec((struct Struct_020a06ec*)battleRecords, 1);
-        func_020a0258((struct Struct_020a0258*)(battleRecords + 0x1a), 1);
+        AddVocationChangeCount_020a06ec((struct Struct_020a06ec*)battleRecords, 1);
+        AddVocationChangeCountToSecondRecords_020a0258((struct Struct_020a0258*)(battleRecords + 0x1a), 1);
         SetBattleRecords_020ac494(battleRecords);
     }
 

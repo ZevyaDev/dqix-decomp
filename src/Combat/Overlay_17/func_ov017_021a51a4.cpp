@@ -125,12 +125,12 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     int touchY;
     unsigned char* grotto;
     int language;
-    Struct_ov017_021a51a4_3* currentMap;
+    Struct_ov017_021a51a4_3* mapListEntry;
     gameState = GameState::GetInstance();
     currentLeader = (Struct_ov017_021a51a4*)gameState->GetUnknownGameObject();
     GetMessageWindow_020421a0();
     wireless = func_0202ae18();
-    currentMap = *(Struct_ov017_021a51a4_3**)((char*)GetZone3D_02012fe4() + 8);
+    mapListEntry = *(Struct_ov017_021a51a4_3**)((char*)GetZone3D_02012fe4() + 8);
     globalFlags = func_020d6c00();
     zoneEntry = GetZoneEntry_0200fd0c(gameState);
     if (!IsQueueEmpty_02046b08((void**)gameResources->pTaskQueue_36fc_)) {
@@ -183,7 +183,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     } else {
         isPutMapAwayTouched = 0;
     }
-    if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && currentMap->zoneType_c_0_ == 0
+    if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && mapListEntry->zoneType_c_0_ == 0
         && (g_keyManager.TestKeysPressed(0x800) || isPutMapAwayTouched)) {
         ResetStopFollowingTreasureMapTask_ov017_021befe4(gameResources->pStopFollowingTreasureMapTask_3b70_);
         AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pStopFollowingTreasureMapTask_3b70_);
@@ -202,7 +202,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
         AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pFieldMenuTask_371c_);
         return;
     }
-    if (grotto[0] != 0 && IsLocalWirelessGuest_0202c540(wireless) == 0 && currentMap->zoneType_c_0_ == 0) {
+    if (grotto[0] != 0 && IsLocalWirelessGuest_0202c540(wireless) == 0 && mapListEntry->zoneType_c_0_ == 0) {
         return;
     }
     if (gameResources->isPutMapAwayButtonActive_41c0_ != 0) {

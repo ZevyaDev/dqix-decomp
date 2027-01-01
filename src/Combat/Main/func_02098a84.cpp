@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02098a84;
-extern "C" int func_02098e3c(struct Struct_02098a84* arg0, int arg1);
+extern "C" int IsKeptGuestNumber_02098e3c(struct Struct_02098a84* questersRest, int guestNumber);
 
 struct Struct_02098630 {
     unsigned char unknown_0_[0xc];
@@ -45,7 +45,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
         if (checkedGuest->unknown_c_4_ == 9 || checkedGuest->unknown_c_4_ == 10) {
             continue;
         }
-        if (func_02098e3c(questersRest, checkedGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, checkedGuest->unknown_10_2_) == 0) {
             hasNoMovableGuest = 0;
         }
     }
@@ -70,7 +70,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             if (lastGuest->unknown_c_4_ == 9 || lastGuest->unknown_c_4_ == 10) {
                 continue;
             }
-            if (func_02098e3c(questersRest, lastGuest->unknown_10_2_) == 0) {
+            if (IsKeptGuestNumber_02098e3c(questersRest, lastGuest->unknown_10_2_) == 0) {
                 i = j;
                 break;
             }
@@ -82,7 +82,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
         if (movedGuest->unknown_c_4_ == 9 || movedGuest->unknown_c_4_ == 10) {
             continue;
         }
-        if (func_02098e3c(questersRest, movedGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, movedGuest->unknown_10_2_) == 0) {
             vacatedSlotIndex = j;
             CopyGuestRecord_02098834(&guestRecords[i], movedGuest);
             i = j;
@@ -97,7 +97,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             continue;
         }
         suiteGuest = &guestRecords[i];
-        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
             suiteGuest->unknown_c_4_ = 2;
         }
     }
@@ -106,7 +106,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             continue;
         }
         suiteGuest = &guestRecords[i];
-        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
             suiteGuest->unknown_c_4_ = 3;
         }
     }
@@ -115,7 +115,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             continue;
         }
         suiteGuest = &guestRecords[i];
-        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
             suiteGuest->unknown_c_4_ = 4;
         }
     }
@@ -124,7 +124,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             continue;
         }
         suiteGuest = &guestRecords[i];
-        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
             suiteGuest->unknown_c_4_ = 5;
         }
     }
@@ -133,7 +133,7 @@ extern "C" ARM int MakeRoomForGuest_02098a84(Struct_02098a84* questersRest) {
             continue;
         }
         suiteGuest = &guestRecords[i];
-        if (func_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
+        if (IsKeptGuestNumber_02098e3c(questersRest, suiteGuest->unknown_10_2_) == 0) {
             suiteGuest->unknown_c_4_ = 6;
         }
     }

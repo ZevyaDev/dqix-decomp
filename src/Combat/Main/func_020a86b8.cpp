@@ -3,7 +3,7 @@
 #include "World/Zone3DTypes.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void* func_020a8a34(void*, int, int, int);
+extern "C" void* ApplyZoneFeatureOccupancyChange_020a8a34(void*, int, int, int);
 
 // USA: ApplyZoneFeatureOccupancy_020a86b8
 extern "C" ARM void* ApplyZoneFeatureOccupancy_020a86b8(int senderIndex, int isSenderInSameZone, unsigned char featureKind, unsigned char bmdjId, unsigned char entryId, unsigned char occupancyChange, unsigned char playerIndex, unsigned char isInstant) {
@@ -18,7 +18,7 @@ extern "C" ARM void* ApplyZoneFeatureOccupancy_020a86b8(int senderIndex, int isS
         if (!mechanism) return mechanism;
         if (isSenderInSameZone != 0) {
             if (mechanism[0] == featureKind && mechanism[1] == bmdjId && mechanism[2] == entryId && featureKind == 1) {
-                return func_020a8a34(mechanism, occupancyChange, playerIndex, isInstant);
+                return ApplyZoneFeatureOccupancyChange_020a8a34(mechanism, occupancyChange, playerIndex, isInstant);
             }
         }
     }

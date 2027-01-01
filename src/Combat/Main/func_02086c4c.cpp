@@ -12,37 +12,37 @@ struct ItemBag_0207cf30_3;
 extern "C" signed char GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, int itemId);
 extern "C" short GetEquipmentBagItemCount_0207c7a0(void* bag, int itemId, int category);
 
-// USA: func_02086c4c
-extern "C" ARM short func_02086c4c(unsigned char* arg0, int arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    short var1 = 0;
-    int var2;
-    if (arg1 < 0) {
+// USA: CountItemInHolder_02086c4c
+extern "C" ARM short CountItemInHolder_02086c4c(unsigned char* party, int holderIndex, int itemId) {
+    GameState* gameState = GameState::GetInstance();
+    short count = 0;
+    int isPartyMember;
+    if (holderIndex < 0) {
         goto zero;
     }
-    if (arg1 <= 3) {
-        var2 = 1;
+    if (holderIndex <= 3) {
+        isPartyMember = 1;
         goto after;
     }
 zero:
-    var2 = 0;
+    isPartyMember = 0;
 after:
-    if (var2) {
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        if (var3 == NULL) {
+    if (isPartyMember) {
+        GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, holderIndex);
+        if (partyMemberBase == NULL) {
             return 0;
         }
-        void* var4 = (void*)func_02053c6c((unsigned char*)var3);
-        if (var4 == NULL) {
+        void* memberData = (void*)func_02053c6c((unsigned char*)partyMemberBase);
+        if (memberData == NULL) {
             return 0;
         }
-        var1 += GetHeldItemCount_02083994((struct PartyMemberData_02083994*)var4, arg2);
-    } else if (arg1 == 4) {
-        var1 = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)arg0, arg2);
-    } else if (arg1 == 5) {
-        var1 = GetEquipmentBagItemCount_0207c7a0(arg0 + 0x1d4, arg2, 9);
-    } else if (arg1 == 6) {
-        var1 = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)(arg0 + 0xe04), arg2);
+        count += GetHeldItemCount_02083994((struct PartyMemberData_02083994*)memberData, itemId);
+    } else if (holderIndex == 4) {
+        count = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)party, itemId);
+    } else if (holderIndex == 5) {
+        count = GetEquipmentBagItemCount_0207c7a0(party + 0x1d4, itemId, 9);
+    } else if (holderIndex == 6) {
+        count = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)(party + 0xe04), itemId);
     }
-    return var1;
+    return count;
 }

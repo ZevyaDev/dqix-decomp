@@ -40,7 +40,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4 *wireless);
 extern "C" void SendFlagManagerChange_ov017_021d0924(int changeType, int slot, int index, int value);
-extern "C" void func_0206ece8(int arg0, int arg1, unsigned char *arg2, unsigned arg3);
+extern "C" void ClearNPCTalkCount_0206ece8(int talkCounts, int npcId, unsigned char *packedCounts, unsigned packedCountsSize);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void *wireless);
 extern "C" void *GetZone3D_02012fe4(void);
 extern "C" void *GetFirstZoneFeatureOfType_0201e838(unsigned char *zoneFeatures, unsigned type);
@@ -49,7 +49,7 @@ struct Struct_02061c04_26;
 extern "C" void DeferTriggerAction_0206445c(int flagManager, Struct_02061c04_25 *action, Struct_02061c04_26 *triggerResult);
 extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void *GetQuestManager_02094d6c(void);
-extern "C" int func_020961b0(void *arg0, int arg1);
+extern "C" int AcceptQuest_020961b0(void *questManager, int questId);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
 struct Struct_02061c04_7;
 extern "C" void ResetQuestMessageTask_020d9ae8(Struct_02061c04_7 *task, int stringIndex);
@@ -145,13 +145,13 @@ struct Struct_02061c04_17 { unsigned short unknown_0_, unknown_2_, unknown_4_, u
 
 struct Struct_02061c04_18 { unsigned short unknown_0_0_ : 4; unsigned short flags_0_4_ : 12; };
 
-extern "C" void func_020732cc(int arg0);
+extern "C" void MovePartyMemberEquipmentToBag_020732cc(int memberIndex);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
 extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion *allocator, void *block);
-extern "C" void *func_02086f24(void *arg0, unsigned char arg1, SafeAllocator *arg2);
+extern "C" void *AddPresetPattyMember_02086f24(void *party, unsigned char presetIndex, SafeAllocator *parentAllocator);
 extern "C" void SetQuarantombWandLightVisible_020aee04(unsigned short isBlue, unsigned char isVisible);
 extern struct Struct_02109bf4 {
     char unknown_0_[0xc8];
@@ -167,11 +167,11 @@ extern "C" void RemoveItemFromBag_020a0a08(ItemBag_02061c04_23*, int, int);
 extern "C" void ApplyEventFlagsToToggledBMDJEntries_020ae9f0(void);
 extern "C" void GetCurrentDate_020cf0fc(int date);
 extern "C" void GetCurrentTime_020cf1a8(int time);
-extern "C" void func_02095cfc(int, int);
+extern "C" void CompleteQuest_02095cfc(int, int);
 extern "C" int IsLocalWirelessGuest_0202c540(void *wireless);
 extern "C" void GetAlchemyCount_020ac0b4(void *count);
 struct Struct_02061c04_24;
-extern "C" void func_020643e0(Struct_02061c04_24*, Struct_02061c04_24*);
+extern "C" void CopyPlayTime_020643e0(Struct_02061c04_24*, Struct_02061c04_24*);
 extern "C" int GetDefeatedMonsterListCompletion_020a0870(BattleRecords_02061c04* records);
 extern "C" int GetAlchenomiconCompletion_020a090c(BattleRecords_02061c04* records);
 extern "C" int GetItemListCompletion_020a08a4(BattleRecords_02061c04* records);
@@ -338,8 +338,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0x6a: {
         void *var28 = GetGameResources();
         unsigned char *var29 = *(unsigned char **)((char *)var28 + 0x4000 + REGION_VALUE(0x214, 0x4c4));
-        func_0206ece8((int)var29, action->unknown_2_, var29, 0x80);
-        func_0206ece8((int)var29, action->unknown_2_, var29 + 0x80, 0x80);
+        ClearNPCTalkCount_0206ece8((int)var29, action->unknown_2_, var29, 0x80);
+        ClearNPCTalkCount_0206ece8((int)var29, action->unknown_2_, var29 + 0x80, 0x80);
         return 1;
     }
     case 0x6b: {
@@ -439,7 +439,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         return 1;
     case 0x7d: {
-        if (func_020961b0(GetQuestManager_02094d6c(), action->unknown_2_) == 0)
+        if (AcceptQuest_020961b0(GetQuestManager_02094d6c(), action->unknown_2_) == 0)
             return 0;
         if (!func_0206dfb0((int)flagManager, (unsigned char *)flagManager + 0x8c, 0x119d)) {
             void *var41 = GetGameResources();
@@ -475,7 +475,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var17.timestamp_24_.minute_2_5_ = var2.unknown_4_;
         void *var48 = GetQuestManager_02094d6c();
         *(unsigned int *)((char *)var48 + action->unknown_2_ * 4 + 0x178) = *(unsigned int *)&var17.timestamp_24_;
-        func_02095cfc((int)var48, action->unknown_2_);
+        CompleteQuest_02095cfc((int)var48, action->unknown_2_);
         return 1;
     }
     case 0x80:
@@ -1330,7 +1330,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xda:
-        func_020732cc(action->unknown_2_);
+        MovePartyMemberEquipmentToBag_020732cc(action->unknown_2_);
         return 1;
     case 0xdb: {
         var12.ResetAllocatorPointer();
@@ -1340,7 +1340,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var12.Reset();
         GameState *var196 = GameState::GetInstance();
         void *var197 = GetParty_02010828((GameState*)var196);
-        void *var198 = func_02086f24(var197, (unsigned char)action->unknown_2_, &var12);
+        void *var198 = AddPresetPattyMember_02086f24(var197, (unsigned char)action->unknown_2_, &var12);
         void *var199 = var12.GetSignedAllocator();
         if (var199) {
             var12.Destroy();
@@ -1420,8 +1420,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                 var215 = *(*(unsigned short **)((char *)var216 + 0x134) + 0x18);
             var17.alchemyCount_4_ = 0;
             GetAlchemyCount_020ac0b4((void *)&var17.alchemyCount_4_);
-            func_020643e0((Struct_02061c04_24*)&var213->playTime_0_, (Struct_02061c04_24*)&var212->playTimes_0_.playTime_0_);
-            func_020643e0((Struct_02061c04_24*)&var213->multiplayerTime_4_, (Struct_02061c04_24*)&var212->playTimes_0_.multiplayerTime_4_);
+            CopyPlayTime_020643e0((Struct_02061c04_24*)&var213->playTime_0_, (Struct_02061c04_24*)&var212->playTimes_0_.playTime_0_);
+            CopyPlayTime_020643e0((Struct_02061c04_24*)&var213->multiplayerTime_4_, (Struct_02061c04_24*)&var212->playTimes_0_.multiplayerTime_4_);
             var213->battleVictoryCount_8_0_ = var212->battleVictoryCount_8_0_;
             var213->defeatedMonsterListCompletion_a_1_ = GetDefeatedMonsterListCompletion_020a0870(var212);
             var213->alchenomiconCompletion_b_0_ = GetAlchenomiconCompletion_020a090c(var212);

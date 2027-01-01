@@ -37,26 +37,26 @@ struct Struct_02108844 {
 
 struct Struct_02064574 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int zoneId_c_;
     char unknown_10_[0x24];
 };
 
-// USA: func_02064574
-extern "C" ARM void func_02064574(struct Struct_02108844* arg0, int arg1, struct Struct_02013fb4* arg2, int arg3, int arg4, int arg5, int arg6) {
-    if (arg1 != 0 && arg2 != 0 && arg3 != 0) {
-        arg0->pAllocator_480_ = arg1;
-        arg0->zoneId_484_ = arg4;
-        arg0->storyChapter_488_ = arg5;
-        arg0->storyStep_48c_ = arg6;
-        struct Struct_0201f040 var0;
-        ((Script*)&var0)->Initialize();
-        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gTriggerScriptOpcodes_020f05bc);
-        ((Script*)((struct Struct_0201f040_2*)&var0))->Load(arg2, arg3);
-        ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
-        struct Struct_02064574 var1;
-        var1.unknown_c_ = arg4;
-        if (RunTrigger_020649b0(arg0, 0x14, &var1)) {
-            RunDeferredTriggerActions_0206f81c(&var1);
+// USA: RunZoneTriggerScript_02064574
+extern "C" ARM void RunZoneTriggerScript_02064574(struct Struct_02108844* flagManager, int allocator, struct Struct_02013fb4* fileData, int fileSize, int zoneId, int storyChapter, int storyStep) {
+    if (allocator != 0 && fileData != 0 && fileSize != 0) {
+        flagManager->pAllocator_480_ = allocator;
+        flagManager->zoneId_484_ = zoneId;
+        flagManager->storyChapter_488_ = storyChapter;
+        flagManager->storyStep_48c_ = storyStep;
+        struct Struct_0201f040 script;
+        ((Script*)&script)->Initialize();
+        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gTriggerScriptOpcodes_020f05bc);
+        ((Script*)((struct Struct_0201f040_2*)&script))->Load(fileData, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
+        struct Struct_02064574 triggerResult;
+        triggerResult.zoneId_c_ = zoneId;
+        if (RunTrigger_020649b0(flagManager, 0x14, &triggerResult)) {
+            RunDeferredTriggerActions_0206f81c(&triggerResult);
         }
     }
 }

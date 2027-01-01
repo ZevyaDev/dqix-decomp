@@ -7,11 +7,11 @@ struct Struct_020a0294 {
     unsigned int unknown_1f_2_ : 6;
 };
 
-// USA: func_020a0294
-extern "C" ARM void func_020a0294(struct Struct_020a0294* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->protagonistDefeatCount_1d_2_ + arg1;
-    if (var0 > 0xffff) {
-        var0 = 0xffff;
+// USA: AddProtagonistDefeatCountToSecondRecords_020a0294
+extern "C" ARM void AddProtagonistDefeatCountToSecondRecords_020a0294(struct Struct_020a0294* secondRecords, unsigned int count) {
+    unsigned int newCount = secondRecords->protagonistDefeatCount_1d_2_ + count;
+    if (newCount > 0xffff) {
+        newCount = 0xffff;
     }
-    arg0->protagonistDefeatCount_1d_2_ = var0;
+    secondRecords->protagonistDefeatCount_1d_2_ = newCount;
 }

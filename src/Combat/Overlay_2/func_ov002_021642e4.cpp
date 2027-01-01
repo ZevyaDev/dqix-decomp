@@ -16,7 +16,7 @@ extern "C" void *func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int mask);
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215d864(char *arg0);
+extern "C" void OpenImportantItemsWindow_ov002_0215d864(char *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void ReopenItemInfoPanel_ov023_021dc9e8(char *panel, SafeAllocator *allocator, int itemId, char *itemTable, int addedFlags);
@@ -34,7 +34,7 @@ extern "C" ARM void UpdateImportantItemsWindow_ov002_021642e4(char *menu) {
         *(short *) (menu + 0x1ab0) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (menu + 0xe20), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(menu);
-        func_ov002_0215d864(menu);
+        OpenImportantItemsWindow_ov002_0215d864(menu);
         SetGlobalFlags_020466e4((unsigned int *) func_020d6c00(), 1);
         if (*(int *) (menu + 0x22ac) & 1) {
             ((SafeAllocator *) (menu + 0x7c8))->Reset();
@@ -77,7 +77,7 @@ extern "C" ARM void UpdateImportantItemsWindow_ov002_021642e4(char *menu) {
         *(short *) (menu + 0x1be8) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (menu + 0xec8), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(menu);
-        func_ov002_0215d864(menu);
+        OpenImportantItemsWindow_ov002_0215d864(menu);
         SetGlobalFlags_020466e4((unsigned int *) func_020d6c00(), 1);
         if (*(int *) (menu + 0x247c) & 1) {
             ((SafeAllocator *) (menu + 0x864))->Reset();

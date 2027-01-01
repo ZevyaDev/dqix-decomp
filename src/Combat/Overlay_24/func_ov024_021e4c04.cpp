@@ -71,17 +71,17 @@ struct Struct_ov024_021dd828;
 struct Struct_ov024_021dbaf4_4;
 struct Struct_ov024_021ddc80_4;
 
-extern "C" int func_020851ac(unsigned char*);
-extern "C" int func_02085644(unsigned char*);
-extern "C" int func_02085670(unsigned char*);
+extern "C" int IsTensionLoweringWeaponEquipped_020851ac(unsigned char*);
+extern "C" int IsDazzleWeaponEquipped_02085644(unsigned char*);
+extern "C" int IsSleepWeaponEquipped_02085670(unsigned char*);
 extern "C" int IsInstantDeathWeaponEquipped_0208569c(unsigned char*);
 extern "C" int IsConfusionWeaponEquipped_020856c8(unsigned char*);
-extern "C" int func_020856f4(unsigned char*);
-extern "C" int func_02085720(unsigned char*);
-extern "C" int func_02085768(unsigned char*);
+extern "C" int IsSpellcastingBlockWeaponEquipped_020856f4(unsigned char*);
+extern "C" int IsTerrorWeaponEquipped_02085720(unsigned char*);
+extern "C" int IsEnvenomWeaponEquipped_02085768(unsigned char*);
 extern "C" int IsParalysisWeaponEquipped_02085794(unsigned char*);
 extern "C" int IsAttackLoweringWeaponEquipped_020857c0(unsigned char*);
-extern "C" int func_020857ec(unsigned char*);
+extern "C" int IsDefenseLoweringWeaponEquipped_020857ec(unsigned char*);
 extern "C" short HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" int HasAlmaMater_ov024_021e47dc(Struct_ov024_021e4604*);
@@ -156,7 +156,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         Struct_ov024_021e4c04* member = (Struct_ov024_021e4c04*)GetPartyMemberBaseByIndex_0200ff1c(gameState, attackerIndex);
         if (!member) return;
 
-        if (func_020851ac(member->pPartyMemberData_150_)
+        if (IsTensionLoweringWeaponEquipped_020851ac(member->pPartyMemberData_150_)
             && (HasTension_ov024_021da998((Struct_ov024_021da670_6*)combatant) || HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)combatant))) {
             LowerTensionStage_02087704(combatant->currentStats_);
             tensionStage = inline_ov000_0215a908_5(combatant)->tensionStage_24_;
@@ -172,7 +172,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             isEffectApplied = 1;
         }
 
-        if (func_02085644(member->pPartyMemberData_150_)
+        if (IsDazzleWeaponEquipped_02085644(member->pPartyMemberData_150_)
             && CanBeDazzled_02088840((unsigned char*)combatant->currentStats_)
             && (int)inline_ov000_0215a908_5(combatant)->dazzleSusceptibility_46_ > 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 20.0f)) {
@@ -185,7 +185,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             }
         }
 
-        if (func_02085670(member->pPartyMemberData_150_)
+        if (IsSleepWeaponEquipped_02085670(member->pPartyMemberData_150_)
             && CanBePutToSleep_0208830c((unsigned char*)combatant->currentStats_)
             && (int)inline_ov000_0215a908_5(combatant)->sleepSusceptibility_47_ > 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 20.5f)) {
@@ -233,7 +233,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             }
         }
 
-        if (func_020856f4(member->pPartyMemberData_150_)
+        if (IsSpellcastingBlockWeaponEquipped_020856f4(member->pPartyMemberData_150_)
             && IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)combatant)
             && inline_ov000_0215a908_5(combatant)->spellcastingBlockSusceptibility_4b_ != 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 25.0f)) {
@@ -245,7 +245,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             }
         }
 
-        if (func_02085720(member->pPartyMemberData_150_)
+        if (IsTerrorWeaponEquipped_02085720(member->pPartyMemberData_150_)
             && CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)combatant->currentStats_, 5, 0)
             && inline_ov000_0215a908_5(combatant)->terrorSusceptibility_4c_ != 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 12.5f)) {
@@ -258,7 +258,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             }
         }
 
-        if (func_02085768(member->pPartyMemberData_150_)
+        if (IsEnvenomWeaponEquipped_02085768(member->pPartyMemberData_150_)
             && CanBeEnvenomated_02088540((unsigned char*)combatant->currentStats_)
             && inline_ov000_0215a908_5(combatant)->envenomSusceptibility_4d_ != 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 12.5f)) {
@@ -294,7 +294,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             }
         }
 
-        if (func_020857ec(member->pPartyMemberData_150_)
+        if (IsDefenseLoweringWeaponEquipped_020857ec(member->pPartyMemberData_150_)
             && CanChangeDefenseBuff_02087860((Struct_02087860*)combatant->currentStats_, 1)
             && inline_ov000_0215a908_5(combatant)->defenseDownSusceptibility_50_ != 0) {
             chance = 20.0f;

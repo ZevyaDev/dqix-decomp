@@ -26,12 +26,12 @@ struct NoticeQueue_0202343c {
 };
 #endif
 
-// USA: func_0209497c
-extern "C" ARM int func_0209497c(struct NoticeQueue_0202343c* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < arg0->noticeCount_3cb_; var0++) {
-        short var1 = arg0->notices_0_[var0].noticeId_30_;
-        if (var1 == arg1) {
+// USA: IsNoticeQueued_0209497c
+extern "C" ARM int IsNoticeQueued_0209497c(struct NoticeQueue_0202343c* noticeQueue, int noticeId) {
+    int i;
+    for (i = 0; i < noticeQueue->noticeCount_3cb_; i++) {
+        short queuedNoticeId = noticeQueue->notices_0_[i].noticeId_30_;
+        if (queuedNoticeId == noticeId) {
             return 1;
         }
     }

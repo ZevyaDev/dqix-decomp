@@ -4,7 +4,7 @@
 struct Struct_0209a088_2 {
     unsigned int entryCount_0_0_ : 12;
     unsigned int : 19;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int isResolved_3_7_ : 1;
 };
 
 struct Struct_0209a088 {
@@ -13,13 +13,13 @@ struct Struct_0209a088 {
     void* unknown_8_;
 };
 
-// USA: func_0209a088
-extern "C" ARM void func_0209a088(struct Struct_0209a088* arg0, struct Struct_0209a088_2* arg1) {
-    if (arg1 == NULL) return;
-    memcpy(&arg0->unknown_0_, arg1, 4);
-    arg0->unknown_4_ = (void*)(arg1 + 1);
-    arg0->unknown_8_ = (char*)arg1 + (arg0->unknown_0_.entryCount_0_0_ * 0x2c + 4);
-    if (arg0->unknown_0_.unknown_3_7_) return;
-    arg0->unknown_0_.unknown_3_7_ = 1;
-    arg1->unknown_3_7_ = 1;
+// USA: InitItemBattleParamTableFromFile_0209a088
+extern "C" ARM void InitItemBattleParamTableFromFile_0209a088(struct Struct_0209a088* battleParamTable, struct Struct_0209a088_2* fileData) {
+    if (fileData == NULL) return;
+    memcpy(&battleParamTable->unknown_0_, fileData, 4);
+    battleParamTable->unknown_4_ = (void*)(fileData + 1);
+    battleParamTable->unknown_8_ = (char*)fileData + (battleParamTable->unknown_0_.entryCount_0_0_ * 0x2c + 4);
+    if (battleParamTable->unknown_0_.isResolved_3_7_) return;
+    battleParamTable->unknown_0_.isResolved_3_7_ = 1;
+    fileData->isResolved_3_7_ = 1;
 }

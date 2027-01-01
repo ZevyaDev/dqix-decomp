@@ -27,7 +27,7 @@ extern "C" int CanBeDazzled_02088840(unsigned char* stats);
 extern "C" int SelectDazzleMessage_ov024_021e9198(struct Struct_ov024_021e43e0* actionRunner, int targetIndex, short dazzleType, int isApplied);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
-extern "C" void SetDazzle_02088854(unsigned char* arg0);
+extern "C" void SetDazzle_02088854(unsigned char* stats);
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);

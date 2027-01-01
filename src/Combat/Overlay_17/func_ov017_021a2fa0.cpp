@@ -33,7 +33,7 @@ extern "C" void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResources);
 extern "C" void LoadZoneNPCs_ov017_021a2c14(unsigned char* gameResources, int mapListEntry, void* arg2);
 extern "C" void LoadShip_020a6728(unsigned char* gameResources, unsigned short zoneId);
 extern "C" void LoadStarflight_020aca88(unsigned char* gameResources, unsigned short zoneId);
-extern "C" int func_0208f588(Struct_ov017_021a2fa0* arg0, void* arg1, char* arg2);
+extern "C" int LoadGrottoEntrance_0208f588(Struct_ov017_021a2fa0* grottoEntrance, void* allocator, char* textureArena);
 extern "C" int ShowGrottoEntrance_0208f748(Struct_ov017_021a2fa0* grottoEntrance, int arg1);
 extern "C" void LoadZoneMonsterModelTemplates_ov017_021a28a8(unsigned char* gameResources);
 extern "C" void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameResources, int npcCompanionKind);
@@ -59,7 +59,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_1500)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4696)));
 
     Struct_ov017_021a2fa0* grottoEntrance = &zone->grottoEntrance_2664_;
-    func_0208f588(grottoEntrance, gameResources + Enum_ov017_021a2fa0_4676, (char*)(gameResources + Enum_ov017_021a2fa0_4696));
+    LoadGrottoEntrance_0208f588(grottoEntrance, gameResources + Enum_ov017_021a2fa0_4676, (char*)(gameResources + Enum_ov017_021a2fa0_4696));
 
     GrottoStruct* grotto = gameState->GetGrottoStruct();
     if (grotto->unknown_0[0] != 0

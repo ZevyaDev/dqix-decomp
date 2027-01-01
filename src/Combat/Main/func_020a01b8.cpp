@@ -6,11 +6,11 @@ struct Struct_020a01b8 {
     unsigned int coupDeGraceCount_16_4_ : 12;
 };
 
-// USA: func_020a01b8
-extern "C" ARM void func_020a01b8(struct Struct_020a01b8* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->coupDeGraceCount_16_4_ + arg1;
-    if (var0 > 0xfff) {
-        var0 = 0xfff;
+// USA: AddCoupDeGraceCountToSecondRecords_020a01b8
+extern "C" ARM void AddCoupDeGraceCountToSecondRecords_020a01b8(struct Struct_020a01b8* secondRecords, unsigned int count) {
+    unsigned int newCount = secondRecords->coupDeGraceCount_16_4_ + count;
+    if (newCount > 0xfff) {
+        newCount = 0xfff;
     }
-    arg0->coupDeGraceCount_16_4_ = var0;
+    secondRecords->coupDeGraceCount_16_4_ = newCount;
 }

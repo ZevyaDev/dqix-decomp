@@ -6,12 +6,12 @@
 struct Struct_02075df4 {
     unsigned int attributes_0_;
     unsigned short tileAttributes_4_;
-    short affineParameter_6_;
+    short rotScaleData_6_;
 };
 
 struct Struct_02075df4_2 {
-    fix32_t unknown_0_;
-    fix32_t unknown_4_;
+    fix32_t x_0_;
+    fix32_t y_4_;
 };
 
 struct Struct_02075df4_3 {
@@ -27,10 +27,10 @@ struct Struct_02075df4_3 {
     char unknown_32_[0xa];
     int paletteIndex_3c_;
     int priority_40_;
-    int affineIndex_44_;
+    int rotScaleDataIndex_44_;
     int objMode_48_;
     int transformFlags_4c_;
-    int unknown_50_;
+    int is256Color_50_;
 };
 
 static inline fix32_t inline_0205b0d8(int arg0) {
@@ -45,87 +45,87 @@ static inline bool inline_02075df4(int arg0) {
     return arg0 == 0x100 || arg0 == 0x300;
 }
 
-// USA: func_02075df4
-extern "C" ARM int func_02075df4(Struct_02075df4_3* arg0, int arg1, int arg2, int arg3) {
-    int* var0 = arg0->pPieceXs_8_[arg1];
-    int* var1 = arg0->pPieceYs_c_[arg1];
-    int* var2 = arg0->pPieceCharOffsets_0_[arg1];
-    int* var3 = arg0->pPieceOAMShapeSizes_4_[arg1];
-    bool var4 = false;
-    if (inline_02075df4(arg0->transformFlags_4c_)) {
-        var4 = true;
+// USA: WriteOBJSPRSpriteOAMEntries_02075df4
+extern "C" ARM int WriteOBJSPRSpriteOAMEntries_02075df4(Struct_02075df4_3* sprite, int textureIndex, int x, int y) {
+    int* pieceXs = sprite->pPieceXs_8_[textureIndex];
+    int* pieceYs = sprite->pPieceYs_c_[textureIndex];
+    int* pieceCharOffsets = sprite->pPieceCharOffsets_0_[textureIndex];
+    int* pieceOAMShapeSizes = sprite->pPieceOAMShapeSizes_4_[textureIndex];
+    bool isAffine = false;
+    if (inline_02075df4(sprite->transformFlags_4c_)) {
+        isAffine = true;
     }
-    Matrix2x2_0205ac40_3* var5 = NULL;
-    Matrix2x2_0205ac40_3 var6;
-    Matrix2x2_0205ac40_3 var7;
-    Matrix2x2_0205ac40_3 var8;
-    short var9;
+    Matrix2x2_0205ac40_3* transform = NULL;
+    Matrix2x2_0205ac40_3 rotScale;
+    Matrix2x2_0205ac40_3 rotInvScale;
+    Matrix2x2_0205ac40_3 rotationMatrix;
+    short i;
 
-    if (var4) {
-        unsigned short var10 = arg0->rotationAngle_30_;
-        Struct_02075df4_2 var11 = arg0->scale_28_;
-        fix32_t var12 = inline_0205b0d8_2(var10 >> 4);
-        Mat2x2_WriteRotation((Matrix2x2*)(&var8), inline_0205b0d8(var10 >> 4), var12);
-        Mat2x2_ApplyScale((const Matrix2x2*)(&var8), (Matrix2x2*)(&var6), var11.unknown_0_, var11.unknown_4_);
-        Mat2x2_ApplyScale((const Matrix2x2*)(&var8), (Matrix2x2*)(&var7), fix32_Divide(0x1000, var11.unknown_0_), fix32_Divide(0x1000, var11.unknown_4_));
-        var5 = &var6;
+    if (isAffine) {
+        unsigned short rotationAngle = sprite->rotationAngle_30_;
+        Struct_02075df4_2 scale = sprite->scale_28_;
+        fix32_t cosine = inline_0205b0d8_2(rotationAngle >> 4);
+        Mat2x2_WriteRotation((Matrix2x2*)(&rotationMatrix), inline_0205b0d8(rotationAngle >> 4), cosine);
+        Mat2x2_ApplyScale((const Matrix2x2*)(&rotationMatrix), (Matrix2x2*)(&rotScale), scale.x_0_, scale.y_4_);
+        Mat2x2_ApplyScale((const Matrix2x2*)(&rotationMatrix), (Matrix2x2*)(&rotInvScale), fix32_Divide(0x1000, scale.x_0_), fix32_Divide(0x1000, scale.y_4_));
+        transform = &rotScale;
     }
-    if (var5 != NULL) {
-        Struct_02075df4* var13 = arg0->pOAMEntries_14_;
-        var13[0].affineParameter_6_ = var7.unknown_0_[0] >> 4;
-        var13[1].affineParameter_6_ = var7.unknown_0_[1] >> 4;
-        var13[2].affineParameter_6_ = var7.unknown_0_[2] >> 4;
-        var13[3].affineParameter_6_ = var7.unknown_0_[3] >> 4;
+    if (transform != NULL) {
+        Struct_02075df4* rotScaleTarget = sprite->pOAMEntries_14_;
+        rotScaleTarget[0].rotScaleData_6_ = rotInvScale.entries_0_[0] >> 4;
+        rotScaleTarget[1].rotScaleData_6_ = rotInvScale.entries_0_[1] >> 4;
+        rotScaleTarget[2].rotScaleData_6_ = rotInvScale.entries_0_[2] >> 4;
+        rotScaleTarget[3].rotScaleData_6_ = rotInvScale.entries_0_[3] >> 4;
     }
-    for (var9 = 0; var9 < arg0->pPieceCounts_10_[arg1]; var9++) {
-        int var14 = var0[var9];
-        int var15 = var1[var9];
-        if (var5 != NULL) {
-            var14 = (arg0->scale_28_.unknown_0_ * var14) >> 12;
-            var15 = (arg0->scale_28_.unknown_4_ * var15) >> 12;
+    for (i = 0; i < sprite->pPieceCounts_10_[textureIndex]; i++) {
+        int pieceX = pieceXs[i];
+        int pieceY = pieceYs[i];
+        if (transform != NULL) {
+            pieceX = (sprite->scale_28_.x_0_ * pieceX) >> 12;
+            pieceY = (sprite->scale_28_.y_4_ * pieceY) >> 12;
         }
         {
-            int var16;
-            int var17;
-            Struct_02075df4* var18;
-            int var19;
-            int var20;
-            int var21;
-            int var22;
-            int var23;
-            int var24;
-            int var25;
-            int var26;
-            var16 = var14 + arg2;
-            var17 = var15 + arg3;
-            var18 = &arg0->pOAMEntries_14_[var9];
-            var26 = arg0->affineIndex_44_;
-            var25 = arg0->paletteIndex_3c_;
-            var24 = var2[var9];
-            var23 = arg0->unknown_50_;
-            var22 = var3[var9];
-            var21 = arg0->transformFlags_4c_;
-            var20 = arg0->objMode_48_;
-            var19 = arg0->priority_40_;
-            if (inline_02075df4(var21)) {
-                if (var20 == 3) {
-                    var18->attributes_0_ = var21 | ((var22 | (((var17 & 0xff) | (var26 << 25)) | (var20 << 10))) |
-                                            ((var16 & 0x1ff) << 16));
+            int screenX;
+            int screenY;
+            Struct_02075df4* oamEntry;
+            int priority;
+            int objMode;
+            int transformFlags;
+            int oamShapeSize;
+            int is256Color;
+            int charOffset;
+            int paletteIndex;
+            int rotScaleDataIndex;
+            screenX = pieceX + x;
+            screenY = pieceY + y;
+            oamEntry = &sprite->pOAMEntries_14_[i];
+            rotScaleDataIndex = sprite->rotScaleDataIndex_44_;
+            paletteIndex = sprite->paletteIndex_3c_;
+            charOffset = pieceCharOffsets[i];
+            is256Color = sprite->is256Color_50_;
+            oamShapeSize = pieceOAMShapeSizes[i];
+            transformFlags = sprite->transformFlags_4c_;
+            objMode = sprite->objMode_48_;
+            priority = sprite->priority_40_;
+            if (inline_02075df4(transformFlags)) {
+                if (objMode == 3) {
+                    oamEntry->attributes_0_ = transformFlags | ((oamShapeSize | (((screenY & 0xff) | (rotScaleDataIndex << 25)) | (objMode << 10))) |
+                                            ((screenX & 0x1ff) << 16));
                 } else {
-                    var18->attributes_0_ = var21 | ((var22 | (((var17 & 0xff) | ((var26 << 25) | (var23 << 13))) |
-                                                      (var20 << 10))) |
-                                            ((var16 & 0x1ff) << 16));
+                    oamEntry->attributes_0_ = transformFlags | ((oamShapeSize | (((screenY & 0xff) | ((rotScaleDataIndex << 25) | (is256Color << 13))) |
+                                                      (objMode << 10))) |
+                                            ((screenX & 0x1ff) << 16));
                 }
             } else {
-                if (var20 == 3) {
-                    var18->attributes_0_ = var21 | ((var22 | ((var17 & 0xff) | (var20 << 10))) | ((var16 & 0x1ff) << 16));
+                if (objMode == 3) {
+                    oamEntry->attributes_0_ = transformFlags | ((oamShapeSize | ((screenY & 0xff) | (objMode << 10))) | ((screenX & 0x1ff) << 16));
                 } else {
-                    var18->attributes_0_ = var21 | ((var22 | ((var17 & 0xff) | (var23 << 13) | (var20 << 10))) |
-                                            ((var16 & 0x1ff) << 16));
+                    oamEntry->attributes_0_ = transformFlags | ((oamShapeSize | ((screenY & 0xff) | (is256Color << 13) | (objMode << 10))) |
+                                            ((screenX & 0x1ff) << 16));
                 }
             }
-            var18->tileAttributes_4_ = (var24 | (var19 << 10)) | (var25 << 12);
+            oamEntry->tileAttributes_4_ = (charOffset | (priority << 10)) | (paletteIndex << 12);
         }
     }
-    return arg0->pPieceCounts_10_[arg1];
+    return sprite->pPieceCounts_10_[textureIndex];
 }

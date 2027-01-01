@@ -33,8 +33,8 @@ struct Struct_ov031_02206584_2 {
 };
 extern "C" void SetConnectionEndpoints_ov031_022031bc(int, unsigned short, unsigned int);
 extern "C" void WaitForConnectionClose_ov031_02203424();
-extern "C" int func_ov031_022066b4(int);
-extern "C" int func_ov031_02206758(char*, int, Struct_ov031_02206584_2*);
+extern "C" int RoundDownSendLengthToSegmentPairs_ov031_022066b4(int);
+extern "C" int TakeQueuedSendBytes_ov031_02206758(char*, int, Struct_ov031_02206584_2*);
 extern "C" int SendConnectionData_ov031_02203a84(char*, int);
 
 static inline bool inline_ov031_02206584(Struct_ov031_02206584* arg0) {
@@ -60,10 +60,10 @@ extern "C" ARM int func_ov031_02206584(Struct_ov031_02206584_2* arg0) {
         var0 = var1->pPacketBuffer_4c_;
         int var4 = (var1->socketType_73_ == 0 || var1->socketType_73_ == 4) ? 0x36 : 0x2a;
         int var5;
-        if (var1->socketType_73_ == 0 || var1->socketType_73_ == 4) var5 = func_ov031_022066b4(var1->packetBufferSize_48_ - var4);
+        if (var1->socketType_73_ == 0 || var1->socketType_73_ == 4) var5 = RoundDownSendLengthToSegmentPairs_ov031_022066b4(var1->packetBufferSize_48_ - var4);
         else var5 = var1->packetBufferSize_48_ - var4;
         for (;;) {
-            int var6 = func_ov031_02206758(var0 + var4, var5, arg0);
+            int var6 = TakeQueuedSendBytes_ov031_02206758(var0 + var4, var5, arg0);
             if (var6 <= 0) break;
             int var7 = SendConnectionData_ov031_02203a84(var0 + var4, var6);
             if (var7 <= 0) {

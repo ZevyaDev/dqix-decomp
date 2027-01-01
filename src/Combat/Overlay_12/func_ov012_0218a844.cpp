@@ -29,7 +29,7 @@ struct Struct_ov012_0218a844_2
 {
     char unknown_0_[LOW_REGION(0x90, 0xac)];
     Struct_0201099c_22 windowManager_ac_;
-    char unknown_1344_[LOW_REGION(0x1348, 0x1378) - LOW_REGION(0x131c, 0x1344)];
+    char accoladeNames_1344_[LOW_REGION(0x1348, 0x1378) - LOW_REGION(0x131c, 0x1344)];
     const char* pNewline_1378_;
     char unknown_137c_[LOW_REGION(0x1420, 0x13c8) - LOW_REGION(0x134c, 0x137c)];
     short* pAccoladeIds_13c8_;
@@ -64,57 +64,57 @@ extern "C" void AppendFontSizeTag_02041d9c(char*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 #endif
 
-// USA: func_ov012_0218a844
-extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg1, int arg2)
+// USA: BuildProfileAccoladeText_ov012_0218a844
+extern "C" ARM void BuildProfileAccoladeText_ov012_0218a844(Struct_ov012_0218a844_2* profileMenu, char* buffer, int hasFrame)
 {
-    if (arg1 == 0)
+    if (buffer == 0)
         return;
 
-    int var0 = arg0->cursorIndex_13f0_ & 0xf;
-    if (arg2)
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var0);
+    int cursorEntryIndex = profileMenu->cursorIndex_13f0_ & 0xf;
+    if (hasFrame)
+        AppendFrameTag_02041c08(buffer, cursorEntryIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, cursorEntryIndex);
 #if defined(jpn)
-    void* var1 = GetMessageWindow_020421a0();
+    void* messageWindow = GetMessageWindow_020421a0();
 #else
     GetMessageWindow_020421a0();
 #endif
-    int var2;
-    Struct_ov012_0218a844* var3 = arg0->inline_ov012_0218a844_2()->inline_ov012_0218a844();
-    int var4 = var3->unknown_8_[3];
-    int var5 = var3->pageCount_4_;
-    int var6;
-    int var7;
-    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var3, &var6, &var7);
-    for (var2 = var6; var2 < var7; var2++)
+    int i;
+    Struct_ov012_0218a844* cursor = profileMenu->inline_ov012_0218a844_2()->inline_ov012_0218a844();
+    int page = cursor->unknown_8_[3];
+    int pageCount = cursor->pageCount_4_;
+    int pageStartIndex;
+    int pageEndIndex;
+    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)cursor, &pageStartIndex, &pageEndIndex);
+    for (i = pageStartIndex; i < pageEndIndex; i++)
     {
-        if (var2 % 2 == 0)
+        if (i % 2 == 0)
         {
-            if (var2 != var6)
-                AppendText_02042058(arg1, arg0->pNewline_1378_);
+            if (i != pageStartIndex)
+                AppendText_02042058(buffer, profileMenu->pNewline_1378_);
         }
         else
         {
-            AppendXPositionTag_02041a28(arg1, LOW_REGION(0x7c, 0x88));
+            AppendXPositionTag_02041a28(buffer, LOW_REGION(0x7c, 0x88));
         }
-        AppendMenuEntry_02041b70(arg1, var2 & 0xf, ((StringList*)((Struct_0201099c_3*)arg0->unknown_1344_))->GetString(arg0->pAccoladeIds_13c8_[var2]));
+        AppendMenuEntry_02041b70(buffer, i & 0xf, ((StringList*)((Struct_0201099c_3*)profileMenu->accoladeNames_1344_))->GetString(profileMenu->pAccoladeIds_13c8_[i]));
     }
-    if (var5 > 1)
+    if (pageCount > 1)
     {
 #if defined(jpn)
-        ClearMessageParams_02046380(var1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var4 + 1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, var5);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 2);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 1, 2);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 1, 0);
-        AppendFontSizeTag_02041d9c(arg1, 8);
-        AppendText_02042058(arg1, FindStringInList_02072a68((StringList_02072a68_2*)((char*)arg0 + 0x1314), 0x7a));
+        ClearMessageParams_02046380(messageWindow);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, page + 1);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 1, pageCount);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 2);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 1, 2);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 1, 0);
+        AppendFontSizeTag_02041d9c(buffer, 8);
+        AppendText_02042058(buffer, FindStringInList_02072a68((StringList_02072a68_2*)((char*)profileMenu + 0x1314), 0x7a));
 #else
-        SetProfileWindowPageNumber_ov012_021842a0(arg0, 12, var4, var5);
-        AppendPositionTag_02041a90(arg1, 0x56, 0x94);
-        AppendText_02042058(arg1, gSpaceText_ov012_0218b310);
+        SetProfileWindowPageNumber_ov012_021842a0(profileMenu, 12, page, pageCount);
+        AppendPositionTag_02041a90(buffer, 0x56, 0x94);
+        AppendText_02042058(buffer, gSpaceText_ov012_0218b310);
 #endif
     }
 }

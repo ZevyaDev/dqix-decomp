@@ -33,7 +33,7 @@ struct GameState;
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char*, int);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
-extern "C" void func_0208979c(unsigned char*);
+extern "C" void ClearTurnSkipFlags_0208979c(unsigned char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
@@ -67,7 +67,7 @@ extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battl
                         SetEnemyRageSubsided_020488cc((unsigned char*)enemy, 0);
                     }
                 }
-                func_0208979c((unsigned char*)combatant->pCurrentStats_138_);
+                ClearTurnSkipFlags_0208979c((unsigned char*)combatant->pCurrentStats_138_);
                 combatant->pCurrentStats_138_->stance_21_ = 0;
             }
         }

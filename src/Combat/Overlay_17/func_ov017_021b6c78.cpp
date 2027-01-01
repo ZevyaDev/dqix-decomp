@@ -6,7 +6,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" void func_02087628(char* arg0);
+extern "C" void ClearAllPattyMemberHeldItemRecords_02087628(char* party);
 
 extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 
@@ -19,7 +19,7 @@ extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" signed char MovePartyMemberToPattyList_ov017_021b6c2c(int memberIndex, int isJoiningParty);
 
 struct Struct_02087510;
-extern "C" int func_02087510(Struct_02087510* arg0, char arg1, void* arg2);
+extern "C" int AddPattyMemberHeldItemRecord_02087510(Struct_02087510* party, char pattyMemberId, void* heldItems);
 
 #define GetCombatantAtField0x3ac _Z24GetCombatantAtField0x3acP9GameState
 
@@ -30,7 +30,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int sta
 extern "C" ARM void MoveOwnMembersToPattyList_ov017_021b6c78(void) {
     GameState* gameState = GameState::GetInstance();
     void* party = GetParty_02010828(gameState);
-    func_02087628((char*)party);
+    ClearAllPattyMemberHeldItemRecords_02087628((char*)party);
 
     if (*((unsigned char*)party + 0xf7c) <= 1) {
         return;
@@ -51,7 +51,7 @@ extern "C" ARM void MoveOwnMembersToPattyList_ov017_021b6c78(void) {
             }
             signed char pattyMemberId = MovePartyMemberToPattyList_ov017_021b6c2c(memberIndex, 1);
             if (pattyMemberId >= 0) {
-                func_02087510((Struct_02087510*)party, pattyMemberId, heldItems);
+                AddPattyMemberHeldItemRecord_02087510((Struct_02087510*)party, pattyMemberId, heldItems);
             }
         }
     }

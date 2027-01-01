@@ -25,7 +25,7 @@ struct PattyMember_0201099c_20 {
     Struct_02082cdc seedBonuses_58_[13];
     unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
-    unsigned char unknown_111_[9];
+    unsigned char learnedSpells_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;
@@ -57,7 +57,7 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     pattyMember->takenVocations_54_ = 0;
     pattyMember->remainingSkillPoints_f4_ = 0;
     memset(pattyMember->unknown_f6_, 0, sizeof(pattyMember->unknown_f6_));
-    memset(pattyMember->unknown_111_, 0, sizeof(pattyMember->unknown_111_));
+    memset(pattyMember->learnedSpells_111_, 0, sizeof(pattyMember->learnedSpells_111_));
     memset(pattyMember->unknown_11a_, 0, sizeof(pattyMember->unknown_11a_));
     pattyMember->unknown_13e_ = 0;
     memset(pattyMember->name_140_, 0, sizeof(pattyMember->name_140_));

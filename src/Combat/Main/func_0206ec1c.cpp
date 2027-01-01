@@ -2,19 +2,19 @@
 
 extern "C" void RecordErrorCode_0209953c(unsigned short);
 
-// USA: func_0206ec1c
-extern "C" ARM int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned int arg3) {
-    int var0 = arg1 % 2;
-    int var1 = arg1 / 2;
-    if (arg3 <= var1) {
+// USA: GetNPCTalkCount_0206ec1c
+extern "C" ARM int GetNPCTalkCount_0206ec1c(int talkCounts, int npcId, unsigned char* packedCounts, unsigned int packedCountsSize) {
+    int isLowNibble = npcId % 2;
+    int byteIndex = npcId / 2;
+    if (packedCountsSize <= byteIndex) {
         RecordErrorCode_0209953c(0x3e7);
         return 0;
     }
     {
-        int var2 = arg2[var1];
-        if (var0 != 0) {
-            return var2 & 0xf;
+        int countByte = packedCounts[byteIndex];
+        if (isLowNibble != 0) {
+            return countByte & 0xf;
         }
-        return var2 >> 4;
+        return countByte >> 4;
     }
 }

@@ -11,7 +11,7 @@ struct Struct_02079bac {
     unsigned char unknown_0_[8];
 };
 
-extern "C" int func_02079ce8(struct Struct_02079bac_3* arg0);
+extern "C" int GetActionDamageTableEntriesSize_02079ce8(struct Struct_02079bac_3* damageTable);
 
 // USA: LoadActionDamageTable_02079bac
 extern "C" ARM int LoadActionDamageTable_02079bac(struct Struct_02079bac_2* damageTable, SafeAllocator* allocator, void* fileData, Type_02079bac entryCallback, Type_02079bac_2 tableCallback
@@ -37,7 +37,7 @@ extern "C" ARM int LoadActionDamageTable_02079bac(struct Struct_02079bac_2* dama
     }
 #endif
     memcpy(damageTable, fileData, 4);
-    entriesSize = func_02079ce8((struct Struct_02079bac_3*)damageTable);
+    entriesSize = GetActionDamageTableEntriesSize_02079ce8((struct Struct_02079bac_3*)damageTable);
     trailingBlockSize = damageTable->trailingBlockSize_1_4_;
     damageTable->pEntries_4_ = entriesSize ? (struct Struct_02079bac*)allocator->Allocate(entriesSize) : 0;
     damageTable->pTrailingBlock_8_ = trailingBlockSize ? (unsigned char*)trailingBlockAllocator->Allocate(trailingBlockSize) : 0;
@@ -45,7 +45,7 @@ extern "C" ARM int LoadActionDamageTable_02079bac(struct Struct_02079bac_2* dama
         memcpy(damageTable->pEntries_4_, (char*)fileData + 4, entriesSize);
     }
     if (damageTable->pTrailingBlock_8_ != 0) {
-        memcpy(damageTable->pTrailingBlock_8_, (char*)fileData + (func_02079ce8((struct Struct_02079bac_3*)damageTable) + 4), trailingBlockSize);
+        memcpy(damageTable->pTrailingBlock_8_, (char*)fileData + (GetActionDamageTableEntriesSize_02079ce8((struct Struct_02079bac_3*)damageTable) + 4), trailingBlockSize);
     }
     if (entryCallback != 0) {
         if (damageTable->pEntries_4_ != 0) {

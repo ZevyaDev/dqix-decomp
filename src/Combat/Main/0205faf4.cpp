@@ -103,8 +103,8 @@ struct Struct_0205faf4_6 { char unknown_0_[8]; unsigned int unknown_8_0_:18, unk
 struct QuestManager_0205faf4_7;
 struct Struct_0205faf4_8 { unsigned int unknown_0_0_:9, unknown_1_1_:1, unknown_1_2_:5, unknown_1_7_:1, unknown_2_0_:2, unknown_2_2_:1; };
 extern "C" struct Struct_0205faf4_8* FindAcceptedQuest_02096134(struct QuestManager_0205faf4_7* questManager, int questId);
-extern "C" int func_0206474c(struct Struct_0203d028_2* arg0, int arg1, int arg2);
-extern "C" int func_0206483c(struct Struct_0203d028_2* arg0, char* arg1);
+extern "C" int IsQuestConditionMet_0206474c(struct Struct_0203d028_2* flagManager, int questId, int questCondition);
+extern "C" int DoesTextMatchHeroName_0206483c(struct Struct_0203d028_2* flagManager, char* text);
 extern "C" void* FindAcceptedQuestValue_02064904(void* flagManager, int questId, unsigned int valueIndex);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
@@ -121,7 +121,7 @@ extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMemb
 extern "C" int GetCurrentDate_020cf0fc(int date);
 extern "C" void* GetZone3D_02012fe4(void);
 struct Struct_0205faf4_12;
-extern "C" unsigned char func_02098ee8(struct Struct_0205faf4_12* arg0);
+extern "C" unsigned char TakeNewSuiteGuestFlag_02098ee8(struct Struct_0205faf4_12* questersRest);
 extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 struct FlagManager_0205faf4_13;
 extern "C" int IsQuestUnlocked_0206e2dc(struct FlagManager_0205faf4_13* flagManager, int questId);
@@ -539,7 +539,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var75;
         var75.unknown_0_ = 6; var75.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var75, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         var75.unknown_0_ = 0xb; var75.unknown_2_ = CU16(8);
         if (!IsConditionMet_0205faf4(flagManager, &var75, extra)) return 0;
         var75.unknown_0_ = 0x10; var75.unknown_2_ = CU16(10);
@@ -549,7 +549,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var76;
         var76.unknown_0_ = 6; var76.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var76, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         var76.unknown_0_ = 0x12; var76.unknown_2_ = CU16(8);
         return IsConditionMet_0205faf4(flagManager, &var76, extra) != 0;
     }
@@ -557,13 +557,13 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var77;
         var77.unknown_0_ = 6; var77.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var77, extra)) return 0;
-        return func_0206474c(flagManager, CU16(4), CS16(6)) ? 1 : 0;
+        return IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6)) ? 1 : 0;
     }
     case 56: {
         struct Struct_0205faf4_20 var78;
         var78.unknown_0_ = 6; var78.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var78, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         var78.unknown_0_ = 0x24; var78.unknown_2_ = CU16(8);
         return IsConditionMet_0205faf4(flagManager, &var78, extra) != 0;
     }
@@ -571,7 +571,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var79;
         var79.unknown_0_ = 6; var79.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var79, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         if (!IsScriptFlagSet_0206eb98(OBJB, CU16(8))) return 0;
         var79.unknown_0_ = 0x17; var79.unknown_2_ = CU16(10);
         return IsConditionMet_0205faf4(flagManager, &var79, extra) != 0;
@@ -580,7 +580,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var80;
         var80.unknown_0_ = 6; var80.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var80, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         if (IsScriptFlagSet_0206eb98(OBJB, CU16(8))) return 0;
         var80.unknown_0_ = 0x17; var80.unknown_2_ = CU16(10);
         return IsConditionMet_0205faf4(flagManager, &var80, extra) != 0;
@@ -589,21 +589,21 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         struct Struct_0205faf4_20 var81;
         var81.unknown_0_ = 6; var81.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var81, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         return IsScriptFlagSet_0206eb98(OBJB, CU16(8)) ? 1 : 0;
     }
     case 60: {
         struct Struct_0205faf4_20 var82;
         var82.unknown_0_ = 6; var82.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var82, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         return IsScriptFlagSet_0206eb98(OBJB, CU16(8)) ? 0 : 1;
     }
     case 61: {
         struct Struct_0205faf4_20 var83;
         var83.unknown_0_ = 6; var83.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var83, extra)) return 0;
-        if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
+        if (!IsQuestConditionMet_0206474c(flagManager, CU16(4), CS16(6))) return 0;
         var83.unknown_0_ = 0x17; var83.unknown_2_ = CU16(8);
         return IsConditionMet_0205faf4(flagManager, &var83, extra) != 0;
     }
@@ -659,7 +659,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
     case 68:
         return !func_0206dfb0((int)flagManager, OBJB + 0x8c, CU16(2) + 0x1136);
     case 69: {
-        int var93 = func_0206483c(flagManager, *(char**)((char*)condition + 4));
+        int var93 = DoesTextMatchHeroName_0206483c(flagManager, *(char**)((char*)condition + 4));
         if (CU16(2) != 0) return var93;
         return var93 == 0;
     }
@@ -877,7 +877,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
     case 501:
         return CU16(2) == ((GameState*)((struct Struct_0203d028_2*)(void*)GameState::GetInstance()))->GetTimeOfDay();
     case 502:
-        return func_02098ee8((struct Struct_0205faf4_12*)((char*)GetZone3D_02012fe4() + REGION_VALUE(0x860, 0x840)));
+        return TakeNewSuiteGuestFlag_02098ee8((struct Struct_0205faf4_12*)((char*)GetZone3D_02012fe4() + REGION_VALUE(0x860, 0x840)));
     case 503:
         if (CU16(2) != 0) return func_0206dfb0((int)flagManager, OBJB + 0x8c, 0x798);
         return !func_0206dfb0((int)flagManager, OBJB + 0x8c, 0x798);

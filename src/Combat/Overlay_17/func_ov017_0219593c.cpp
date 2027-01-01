@@ -3,7 +3,7 @@
 
 extern "C" void ResetTalkTask_ov017_021b8d1c(void*);
 struct Struct_0206528c;
-extern "C" struct Struct_0206528c_2* func_0206528c(struct Struct_0206528c* arg0, int arg1);
+extern "C" struct Struct_0206528c_2* FindNPCData_0206528c(struct Struct_0206528c* npcDataList, int npcId);
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* GetNPCDataList_0203cff4(void* npcManager);
 struct Queue_0201bdac_2;
@@ -33,7 +33,7 @@ extern "C" ARM void QueuePavoTalkAndEndPattyMenu_ov017_0219593c(void) {
 
 	void* npcDataList = GetNPCDataList_0203cff4(GetNPCManager_0203cf4c());
 	ResetTalkTask_ov017_021b8d1c(talkTask);
-	talkTask->pNPCData_114_ = func_0206528c((struct Struct_0206528c*)npcDataList, 0x63);
+	talkTask->pNPCData_114_ = FindNPCData_0206528c((struct Struct_0206528c*)npcDataList, 0x63);
 	talkTask->scriptKey_124_ = 0xd7;
 	if (talkTask->pNPCData_114_ != 0) {
 		AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_0219593c_1788), (struct QueueNode_0201bdac*)talkTask);

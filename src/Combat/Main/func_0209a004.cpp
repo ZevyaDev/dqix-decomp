@@ -7,7 +7,7 @@ struct Struct_02099fe8 {
 };
 
 struct Struct_0209a004 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
     unsigned int : 19;
     unsigned int unknown_3_7_ : 1;
 };
@@ -19,32 +19,32 @@ struct Struct_0209a004_2 {
 
 extern "C" int GetBattleParamsItemId_02099fe8(struct Struct_02099fe8*);
 
-// USA: func_0209a004
-extern "C" ARM struct Struct_02099fe8* func_0209a004(void* arg0, int arg1) {
-    struct Struct_0209a004_2* var0 = (struct Struct_0209a004_2*)arg0;
-    struct Struct_02099fe8* var1;
-    int var2, var3, var4, var5;
-    struct Struct_02099fe8* var6 = var0->pEntries_4_;
-    if (var6 == NULL || (void*)GetBattleParamsItemId_02099fe8 == NULL) {
-        var1 = NULL;
+// USA: FindItemBattleParams_0209a004
+extern "C" ARM struct Struct_02099fe8* FindItemBattleParams_0209a004(void* battleParamTable, int itemId) {
+    struct Struct_0209a004_2* table = (struct Struct_0209a004_2*)battleParamTable;
+    struct Struct_02099fe8* midEntry;
+    int high, low, mid, count;
+    struct Struct_02099fe8* entries = table->pEntries_4_;
+    if (entries == NULL || (void*)GetBattleParamsItemId_02099fe8 == NULL) {
+        midEntry = NULL;
     } else {
-        var5 = var0->header_0_.unknown_0_0_;
-        if (var5 == 0) {
-            var1 = NULL;
+        count = table->header_0_.entryCount_0_0_;
+        if (count == 0) {
+            midEntry = NULL;
         } else {
-            var3 = 0;
-            var2 = var5 - 1;
-            while (var3 <= var2) {
-                var4 = var3 + ((var2 - var3 + 1) >> 1);
-                var1 = &var6[var4];
-                int var7 = GetBattleParamsItemId_02099fe8(var1);
-                if (var7 == arg1) goto done;
-                if (var7 > arg1) var2 = var4 - 1;
-                else var3 = var4 + 1;
+            low = 0;
+            high = count - 1;
+            while (low <= high) {
+                mid = low + ((high - low + 1) >> 1);
+                midEntry = &entries[mid];
+                int midKey = GetBattleParamsItemId_02099fe8(midEntry);
+                if (midKey == itemId) goto done;
+                if (midKey > itemId) high = mid - 1;
+                else low = mid + 1;
             }
-            var1 = NULL;
+            midEntry = NULL;
         }
     }
 done:
-    return var1;
+    return midEntry;
 }

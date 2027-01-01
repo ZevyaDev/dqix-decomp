@@ -71,7 +71,7 @@ struct Struct_ov024_021da9e0_2 {
 
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" struct Struct_ov024_021da9e0_10* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, int isCriticalHit);

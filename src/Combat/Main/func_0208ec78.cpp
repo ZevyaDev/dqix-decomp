@@ -24,7 +24,7 @@ extern "C" void GetFieldItemSpots_0208e0a8(void);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_0208f048(unsigned char* arg0);
+extern "C" void RespawnGuardianFountainItems_0208f048(unsigned char* itemSpotMarkers);
 extern "C" int rand(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateFieldItemSpots_0208ec78(struct Struct_0208ec78_3* item
             }
             SendFieldItemSpotAction_ov017_021d38f8(0, 0, (unsigned char)((itemSpot->word_0_ << 7) >> 24), itemSpotMarkers->spotIndex_0_, itemSpot);
         } else {
-            func_0208f048((unsigned char*)itemSpotMarkers);
+            RespawnGuardianFountainItems_0208f048((unsigned char*)itemSpotMarkers);
         }
 
         itemSpot->bits_0_.unknown_0_0_ = itemSpot->bits_0_.unknown_3_1_ * 30;

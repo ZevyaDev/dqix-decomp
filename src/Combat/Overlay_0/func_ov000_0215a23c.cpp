@@ -52,7 +52,7 @@ Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* arg0);
 }
 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
-extern "C" int func_02085230(unsigned char* arg0);
+extern "C" int IsRoundEndHPRecoveryEquipmentEquipped_02085230(unsigned char* memberData);
 extern "C" int HasRestorativeRainstorm_ov000_02158324(GameObject* combatant);
 extern "C" int HasFocusPocus_ov000_0215830c(GameObject* combatant);
 extern "C" int GetLevel_0202053c(void* gameObject);
@@ -98,7 +98,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         Struct_ov000_0215a23c_3* member = (Struct_ov000_0215a23c_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndices[i]);
         if (member != 0) {
             int healAmount = 0;
-            if (func_02085230(member->pMemberData_150_)) {
+            if (IsRoundEndHPRecoveryEquipmentEquipped_02085230(member->pMemberData_150_)) {
                 healAmount += 0x19;
             }
             if (HasRestorativeRainstorm_ov000_02158324((GameObject*)member)) {

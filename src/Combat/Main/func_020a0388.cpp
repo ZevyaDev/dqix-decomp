@@ -7,11 +7,11 @@ struct Struct_020a0388 {
     unsigned int unknown_f_4_ : 4;
 };
 
-// USA: func_020a0388
-extern "C" ARM void func_020a0388(struct Struct_020a0388* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->completedGrottoCount_d_6_ + arg1;
-    if (var0 > 0x270f) {
-        var0 = 0x270f;
+// USA: AddCompletedGrottoCount_020a0388
+extern "C" ARM void AddCompletedGrottoCount_020a0388(struct Struct_020a0388* records, unsigned int count) {
+    unsigned int newCount = records->completedGrottoCount_d_6_ + count;
+    if (newCount > 0x270f) {
+        newCount = 0x270f;
     }
-    arg0->completedGrottoCount_d_6_ = var0;
+    records->completedGrottoCount_d_6_ = newCount;
 }

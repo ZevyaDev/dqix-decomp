@@ -48,7 +48,7 @@ extern "C" ARM void RestartMapDisplay_020dc2d0(int modeOverride) {
     void* zone = GetZone3D_02012fe4();
     int isTreasureMapMode;
     int isWorldMapMode;
-    Struct_020dc2d0* currentMap = *(Struct_020dc2d0**)((char*)zone + 0x8);
+    Struct_020dc2d0* mapListEntry = *(Struct_020dc2d0**)((char*)zone + 0x8);
 
     int gameResources = ((int)GetGameResources());
     isTreasureMapMode = 0;
@@ -61,8 +61,8 @@ extern "C" ARM void RestartMapDisplay_020dc2d0(int modeOverride) {
     }
 
     if (grotto->unknown_0[0] != 0 && grotto->unknown_0[1] != 0) {
-        if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && currentMap != NULL) {
-            if (currentMap->unknown_c_0_ == 0) {
+        if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && mapListEntry != NULL) {
+            if (mapListEntry->unknown_c_0_ == 0) {
                 isTreasureMapMode = 1;
             }
         }

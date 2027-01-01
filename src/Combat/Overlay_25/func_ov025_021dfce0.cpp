@@ -26,7 +26,7 @@ extern "C" int GetCombatantNearestOpponent_0204948c(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 extern "C" void SetCombatantFallbackTarget_0204947c(unsigned char*, unsigned char);
-extern "C" int func_ov000_02162864(void*, int);
+extern "C" int FindCombatantActionIndex_ov000_02162864(void*, int);
 extern "C" int CollectActionTargetIndices_ov000_02162908(void*, int, int*);
 extern "C" int CollectCombatantEntries_ov025_021e1048(void*, Struct_ov025_021dfce0*);
 
@@ -57,8 +57,8 @@ extern "C" ARM void ClearCombatantPathsAndUpdateTargets_ov025_021dfce0(Struct_ov
         int targetIndex = GetCombatantTarget_02049468((unsigned char*)currentCombatant);
         if (targetIndex != 0xff) continue;
         int actionTargetIndices[12];
-        if (battleScene->actionIndex_55d8_ <= func_ov000_02162864(battleScene, combatants[i].combatantIndex_0_)) {
-            if (CollectActionTargetIndices_ov000_02162908(battleScene, func_ov000_02162864(battleScene, combatants[i].combatantIndex_0_), actionTargetIndices) > 0) {
+        if (battleScene->actionIndex_55d8_ <= FindCombatantActionIndex_ov000_02162864(battleScene, combatants[i].combatantIndex_0_)) {
+            if (CollectActionTargetIndices_ov000_02162908(battleScene, FindCombatantActionIndex_ov000_02162864(battleScene, combatants[i].combatantIndex_0_), actionTargetIndices) > 0) {
                 targetIndex = actionTargetIndices[0];
                 SetCombatantTarget_02049458((unsigned char*)currentCombatant, targetIndex);
             }

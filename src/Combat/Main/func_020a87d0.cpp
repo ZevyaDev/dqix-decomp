@@ -20,23 +20,23 @@ struct Struct_020a87d0 {
     unsigned char bmdjId_1_;
     unsigned char entryId_2_;
     unsigned char unknown_3_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char isOwnLeaderInside_4_;
+    unsigned char occupantMask_5_;
 };
 
-// USA: func_020a87d0
-extern "C" ARM void func_020a87d0(struct Struct_020a87d0* arg0) {
-    if (arg0->unknown_4_ == 1) return;
-    arg0->unknown_4_ = 1;
+// USA: StartOccupyingZoneFeature_020a87d0
+extern "C" ARM void StartOccupyingZoneFeature_020a87d0(struct Struct_020a87d0* mechanism) {
+    if (mechanism->isOwnLeaderInside_4_ == 1) return;
+    mechanism->isOwnLeaderInside_4_ = 1;
 
-    struct Struct_020a87d0_2* var0 = (struct Struct_020a87d0_2*)GetGameResources();
-    if (IsBrightnessWithinValidRange((GameResources*)var0, false) != 0) {
+    struct Struct_020a87d0_2* gameResources = (struct Struct_020a87d0_2*)GetGameResources();
+    if (IsBrightnessWithinValidRange((GameResources*)gameResources, false) != 0) {
         UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
         LoadExtraSoundSet_0205eb54(&gSoundEffectManager_02108760, 0x72, 0x72);
         PlayExtraSoundEffect_0205eb90(&gSoundEffectManager_02108760, 0, 0);
     }
 
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
-    arg0->unknown_5_ |= (1 << var1);
-    SendZoneFeatureOccupancy_ov017_021d1874(arg0->featureKind_0_, arg0->bmdjId_1_, arg0->entryId_2_, 1, var1 & 0xff, 0, 0);
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
+    mechanism->occupantMask_5_ |= (1 << protagonistObjectIndex);
+    SendZoneFeatureOccupancy_ov017_021d1874(mechanism->featureKind_0_, mechanism->bmdjId_1_, mechanism->entryId_2_, 1, protagonistObjectIndex & 0xff, 0, 0);
 }

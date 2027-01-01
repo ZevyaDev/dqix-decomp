@@ -32,7 +32,7 @@ struct Struct_ov024_021fa7ec_9 {
 struct Struct_ov024_021fa7ec_10 {
     char unknown_0_[0xa];
     unsigned short unknown_a_0_ : 12;
-    unsigned short unknown_b_4_ : 1;
+    unsigned short isMetalMonster_b_4_ : 1;
 };
 
 struct Struct_ov024_021fa7ec_11 {
@@ -223,7 +223,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         float tensionMultiplier = GetTensionMultiplier_02074738(member->pCurrentStats_138_->tensionStage_24_, 0);
         averageDamage = averageDamage * tensionMultiplier;
         minimumDamage = minimumDamage * tensionMultiplier;
-        if (enemy->pMonsterData_144_ == 0 || !enemy->pMonsterData_144_->unknown_b_4_) {
+        if (enemy->pMonsterData_144_ == 0 || !enemy->pMonsterData_144_->isMetalMonster_b_4_) {
             signed char memberLevel = GetLevel_0202053c(member);
             CalculateTensionBonus(member->pCurrentStats_138_->tensionStage_24_, memberLevel);
             averageDamage = averageDamage + memberLevel;
@@ -409,7 +409,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     }
 
     struct Struct_ov024_021fa7ec_10* monsterData = GetEnemyMonsterData_ov000_02153758(tacticAI->pBattle_0_, enemy->objectIndex_4_);
-    if (monsterData && monsterData->unknown_b_4_ && !isCriticalClaim) {
+    if (monsterData && monsterData->isMetalMonster_b_4_ && !isCriticalClaim) {
         if (actionData->id_4_0_ != 0x40 && actionData->id_4_0_ != 0x7e && actionData->id_4_0_ != 0x82) {
             averageDamage = 1.0f;
             minimumDamage = 0.4f;

@@ -127,7 +127,7 @@ extern "C" bool UpdateMonsterHauntsLoad_ov014_02188c34(Struct_ov014_02188bfc* mo
 extern "C" void ResetMonsterRewards_ov014_021845d4(Struct_ov014_021845d4* monsterRewards);
 extern "C" void ClearMonsterInfoTable_02096fb0(void* monsterInfoTable);
 extern "C" void LoadMonsterInfo_02097054(Struct_02000c9c_52* monsterInfoTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, short monsterId);
-extern "C" Struct_ov014_021850cc* func_02097238(Struct_02097238* arg0);
+extern "C" Struct_ov014_021850cc* GetMonsterInfoTableEntries_02097238(Struct_02097238* monsterInfoTable);
 extern "C" Struct_ov014_021850cc_3* FindMonsterInfo_02097224(Struct_02097054_5* monsterInfoTable, int monsterId);
 extern "C" void InitNounTable_020e526c(void* nounTable);
 extern "C" void LoadNounTableInPlace_020e56fc(void* nounTable, int fileData, int fileSize);
@@ -184,7 +184,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
                         short monsterId = *monsterIds;
                         ClearMonsterInfoTable_02096fb0(&monsterPage->unknown_c_);
                         LoadMonsterInfo_02097054(&monsterPage->unknown_c_, allocator, fileData, fileSize, monsterId);
-                        Struct_ov014_021850cc* monsterInfo = func_02097238((Struct_02097238*)&monsterPage->unknown_c_);
+                        Struct_ov014_021850cc* monsterInfo = GetMonsterInfoTableEntries_02097238((Struct_02097238*)&monsterPage->unknown_c_);
                         if (monsterPage->monsterRewards_9c_.monsterId_4_ < 0
                             || (monsterInfo != NULL && (monsterInfo->experience_0_ > monsterPage->monsterRewards_9c_.experience_0_ || monsterInfo->gold_6_ > monsterPage->monsterRewards_9c_.gold_6_))) {
                             monsterPage->monsterRewards_9c_.monsterId_4_ = monsterId;
@@ -196,7 +196,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
                     short monsterId = monsterPage->unknown_48_->monsterId_c_;
                     ClearMonsterInfoTable_02096fb0(&monsterPage->unknown_c_);
                     LoadMonsterInfo_02097054(&monsterPage->unknown_c_, allocator, fileData, fileSize, monsterId);
-                    func_02097238((Struct_02097238*)&monsterPage->unknown_c_);
+                    GetMonsterInfoTableEntries_02097238((Struct_02097238*)&monsterPage->unknown_c_);
                 }
                 backgroundLoader->RemoveTask(monsterPage->loadTaskIds_86_[0]);
                 monsterPage->loadTaskIds_86_[0] = -1;

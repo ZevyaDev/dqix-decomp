@@ -13,8 +13,8 @@ extern Struct_ov004_021707c8 data_ov004_021707c8;
 extern int gSoundEffectManager_02108760;
 
 struct Struct_020a1698;
-extern "C" void func_020a1698(struct Struct_020a1698*, void*);
-extern "C" void func_020a1614(void* arg0, int arg1);
+extern "C" void SortAccoladesByName_020a1698(struct Struct_020a1698*, void*);
+extern "C" void SortAccoladesByNumber_020a1614(void* table, int sortOrder);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
@@ -62,9 +62,9 @@ extern "C" ARM int ToggleAccoladeSortOrder_ov004_02156a00(void* menu) {
 
     struct Struct_ov004_02156a00_5* protagonist = (struct Struct_ov004_02156a00_5*)GameState::GetInstance()->GetProtagonist();
     if (((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 0 || ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 1) {
-        func_020a1698((struct Struct_020a1698*)data_ov004_021707c8.pAccoladeTable_c_, (void*)(unsigned int)protagonist->pPartyMemberData_150_->gender_49c_0_);
+        SortAccoladesByName_020a1698((struct Struct_020a1698*)data_ov004_021707c8.pAccoladeTable_c_, (void*)(unsigned int)protagonist->pPartyMemberData_150_->gender_49c_0_);
     } else if (((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 2) {
-        func_020a1614(data_ov004_021707c8.pAccoladeTable_c_, ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_);
+        SortAccoladesByNumber_020a1614(data_ov004_021707c8.pAccoladeTable_c_, ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_);
     }
 
     memset(data_ov004_021707c8.unknown_4_, 0, 0x3c0);

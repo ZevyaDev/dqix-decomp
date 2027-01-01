@@ -4,11 +4,11 @@
 struct Struct_ov031_0220528c;
 struct Struct_ov031_02206410_3 {
     unsigned char unknown_0_[0xf8];
-    int unknown_f8_;
+    int sendBufferSize_f8_;
     unsigned char* pSendBuffer_fc_;
-    unsigned short unknown_100_;
+    unsigned short writeOffset_100_;
     unsigned char unknown_102_[0xa];
-    Struct_ov031_0220528c* unknown_10c_;
+    Struct_ov031_0220528c* pSocket_10c_;
 };
 struct Struct_ov031_02206410 {
     unsigned char unknown_0_[0xa];
@@ -17,13 +17,13 @@ struct Struct_ov031_02206410 {
     Struct_ov031_02206410_3* pSendWorker_68_;
     unsigned char unknown_6c_[7];
     signed char socketType_73_;
-    unsigned short unknown_74_;
-    unsigned short unknown_76_;
-    void* unknown_78_;
+    unsigned short localPort_74_;
+    unsigned short remotePort_76_;
+    void* remoteIPAddress_78_;
 };
 struct Struct_ov031_02206410_2 {
     unsigned char unknown_0_[0xd];
-    unsigned char unknown_d_;
+    unsigned char flags_d_;
     unsigned char unknown_e_[2];
     void* pFirstSegment_10_;
     int firstSegmentLength_14_;
@@ -40,51 +40,51 @@ extern "C" int SendCommandToSendWorker_ov031_0220528c(Struct_ov031_0220528c*, vo
 extern "C" unsigned short ChooseUnusedLocalPort_ov031_02203078();
 extern "C" void func_ov031_02206584();
 
-// USA: func_ov031_02206410
-extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsigned char* arg1, int arg2, int arg3, unsigned short arg4, void* arg5, int arg6) {
-    Struct_ov031_02206410_3* var0 = arg0->pSendWorker_68_;
-    Struct_ov031_02206410_2* var1 = (Struct_ov031_02206410_2*)CreateSocketCommand_ov031_02205134((void*)func_ov031_02206584, var0->unknown_10c_, arg6);
-    if (!var1) return -33;
-    if ((arg6 & 1) && arg0->socketType_73_ != 1) var1->unknown_d_ = 3;
-    else var1->unknown_d_ = 0;
-    unsigned char* var2 = var0->pSendBuffer_fc_;
-    int var3 = var0->unknown_f8_;
-    int var4 = arg3 + arg2;
-    if (var4 < var3) {
-        var1->pFirstSegment_10_ = var2 + arg3;
-        var1->firstSegmentLength_14_ = arg2;
-        var1->pSecondSegment_18_ = 0;
-        arg3 = var4;
-        var1->secondSegmentLength_1c_ = 0;
+// USA: QueueSocketSendCommand_ov031_02206410
+extern "C" ARM int QueueSocketSendCommand_ov031_02206410(Struct_ov031_02206410* socket, const unsigned char* bytes, int length, int writeOffset, unsigned short remotePort, void* remoteIPAddress, int isBlocking) {
+    Struct_ov031_02206410_3* sendWorker = socket->pSendWorker_68_;
+    Struct_ov031_02206410_2* command = (Struct_ov031_02206410_2*)CreateSocketCommand_ov031_02205134((void*)func_ov031_02206584, sendWorker->pSocket_10c_, isBlocking);
+    if (!command) return -33;
+    if ((isBlocking & 1) && socket->socketType_73_ != 1) command->flags_d_ = 3;
+    else command->flags_d_ = 0;
+    unsigned char* sendBuffer = sendWorker->pSendBuffer_fc_;
+    int sendBufferSize = sendWorker->sendBufferSize_f8_;
+    int unwrappedEndOffset = writeOffset + length;
+    if (unwrappedEndOffset < sendBufferSize) {
+        command->pFirstSegment_10_ = sendBuffer + writeOffset;
+        command->firstSegmentLength_14_ = length;
+        command->pSecondSegment_18_ = 0;
+        writeOffset = unwrappedEndOffset;
+        command->secondSegmentLength_1c_ = 0;
     } else {
-        var1->pFirstSegment_10_ = var2 + arg3;
-        var1->firstSegmentLength_14_ = var3 - arg3;
-        var1->pSecondSegment_18_ = var2;
-        arg3 = arg2 - var1->firstSegmentLength_14_;
-        var1->secondSegmentLength_1c_ = arg3;
-        VectorizedInvertedMemcpy(arg1 + var1->firstSegmentLength_14_, var1->pSecondSegment_18_, arg3);
+        command->pFirstSegment_10_ = sendBuffer + writeOffset;
+        command->firstSegmentLength_14_ = sendBufferSize - writeOffset;
+        command->pSecondSegment_18_ = sendBuffer;
+        writeOffset = length - command->firstSegmentLength_14_;
+        command->secondSegmentLength_1c_ = writeOffset;
+        VectorizedInvertedMemcpy(bytes + command->firstSegmentLength_14_, command->pSecondSegment_18_, writeOffset);
     }
-    VectorizedInvertedMemcpy(arg1, var1->pFirstSegment_10_, var1->firstSegmentLength_14_);
-    unsigned short var5 = var0->unknown_100_;
-    var1->endOffset_20_ = arg3;
-    var0->unknown_100_ = var1->endOffset_20_;
-    if (arg0->socketType_73_ == 1) {
-        if (arg0->unknown_74_ == 0) {
-            arg0->unknown_74_ = ChooseUnusedLocalPort_ov031_02203078();
-            arg0->localPort_a_ = arg0->unknown_74_;
+    VectorizedInvertedMemcpy(bytes, command->pFirstSegment_10_, command->firstSegmentLength_14_);
+    unsigned short priorWriteOffset = sendWorker->writeOffset_100_;
+    command->endOffset_20_ = writeOffset;
+    sendWorker->writeOffset_100_ = command->endOffset_20_;
+    if (socket->socketType_73_ == 1) {
+        if (socket->localPort_74_ == 0) {
+            socket->localPort_74_ = ChooseUnusedLocalPort_ov031_02203078();
+            socket->localPort_a_ = socket->localPort_74_;
         }
-        var1->localPort_24_ = arg0->unknown_74_;
-        if (arg0->unknown_78_ == 0 || arg5 != 0) {
-            var1->remoteIPAddress_28_ = arg5;
-            var1->remotePort_26_ = arg4;
+        command->localPort_24_ = socket->localPort_74_;
+        if (socket->remoteIPAddress_78_ == 0 || remoteIPAddress != 0) {
+            command->remoteIPAddress_28_ = remoteIPAddress;
+            command->remotePort_26_ = remotePort;
         } else {
-            var1->remoteIPAddress_28_ = arg0->unknown_78_;
-            var1->remotePort_26_ = arg0->unknown_76_;
+            command->remoteIPAddress_28_ = socket->remoteIPAddress_78_;
+            command->remotePort_26_ = socket->remotePort_76_;
         }
-    } else var1->remoteIPAddress_28_ = 0;
-    if (SendCommandToSendWorker_ov031_0220528c(var0->unknown_10c_, var1)) {
-        arg2 = 0;
-        var0->unknown_100_ = var5;
+    } else command->remoteIPAddress_28_ = 0;
+    if (SendCommandToSendWorker_ov031_0220528c(sendWorker->pSocket_10c_, command)) {
+        length = 0;
+        sendWorker->writeOffset_100_ = priorWriteOffset;
     }
-    return arg2;
+    return length;
 }

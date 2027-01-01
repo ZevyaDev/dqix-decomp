@@ -76,12 +76,12 @@ struct PartyMemberData_02082828_4 {
     unsigned int vocation_950_;
     unsigned short takenVocations_954_;
     unsigned short unknown_956_;
-    short unknown_958_;
-    unsigned short unknown_95a_;
-    unsigned short unknown_95c_;
-    short unknown_95e_;
-    unsigned short unknown_960_;
-    unsigned short unknown_962_;
+    short savedItemId_958_;
+    unsigned short savedItemCategoryIndex_95a_;
+    unsigned short savedItemCommandIndex_95c_;
+    short savedItemTargetIndex_95e_;
+    unsigned short savedSpellId_960_;
+    unsigned short savedAbilityId_962_;
 };
 extern "C" void InitModifiableCombatStats_020891cc(void*);
 extern "C" void ClearSeedBonus_02082cdc(Struct_02082cdc*);
@@ -193,12 +193,12 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
 #endif
     sprintf(memberData->name_3c_, gStringFormat_020ef078, defaultName);
     memberData->unknown_956_ = 0;
-    memberData->unknown_958_ = -1;
-    memberData->unknown_95a_ = 0;
-    memberData->unknown_95c_ = 0;
-    memberData->unknown_95e_ = -1;
-    memberData->unknown_960_ = 0;
-    memberData->unknown_962_ = 0;
+    memberData->savedItemId_958_ = -1;
+    memberData->savedItemCategoryIndex_95a_ = 0;
+    memberData->savedItemCommandIndex_95c_ = 0;
+    memberData->savedItemTargetIndex_95e_ = -1;
+    memberData->savedSpellId_960_ = 0;
+    memberData->savedAbilityId_962_ = 0;
     memberData->unknown_56b_ &= ~15;
     memberData->unknown_56b_ &= ~240;
 }

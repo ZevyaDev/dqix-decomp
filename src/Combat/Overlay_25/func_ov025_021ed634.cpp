@@ -101,7 +101,7 @@ extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_o
 extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_ov025_021ed2a0(char* arg0);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" int IsActionResultAvoided_ov000_02159f7c(void* battle, Struct_ov000_02159f7c* result);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
@@ -114,7 +114,7 @@ extern "C" void InitEnemyNoun_020e4ce8(void* noun, void* enemy, int arg2);
 extern "C" void SetMessageName_02046504(char* messageWindow, char* name);
 extern "C" void SetMessageActorIndex_020464dc(void*, signed char);
 extern "C" void SetMessageName_0204653c(void* messageWindow, char* name);
-extern "C" int func_ov000_0215fb9c(int arg0, unsigned short arg1);
+extern "C" int IsMonsterCallingAction_ov000_0215fb9c(int battle, unsigned short actionId);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetMessageName_02046558(void* messageWindow, char* name);
 extern "C" Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
@@ -410,7 +410,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             if (actionTargetIndex >= 0) targetIndex = actionTargetIndex;
         }
         COPY_FIELD(messageWindow, emptyText);
-        if (func_ov000_0215fb9c((int)GetBattle_ov017_021b8470(GetGameResources()->unknown_ptr_3718), messageQueue->pAction_164_->unknown_0_) != 0) {
+        if (IsMonsterCallingAction_ov000_0215fb9c((int)GetBattle_ov017_021b8470(GetGameResources()->unknown_ptr_3718), messageQueue->pAction_164_->unknown_0_) != 0) {
             Struct_ov025_021ed634_8* enemy = (Struct_ov025_021ed634_8*)GetEnemyByIndex_0200fea4(gameState, targetIndex);
             if (enemy != 0) {
                 enemy->pCurrentStats_138_[0x25] = enemy->nameSuffixIndex_18d_;

@@ -47,7 +47,7 @@ struct QuestManager_02065990_3 {
 
 struct Struct_0208bf78_7 {
     unsigned int unknown_0_0_ : 16;
-    unsigned int hasProgressNumbers_2_0_ : 1;
+    unsigned int hasBattleScript_2_0_ : 1;
     unsigned int unknown_2_1_ : 15;
     unsigned short messageNumbers_4_[2];
     unsigned short unknown_8_;
@@ -116,7 +116,7 @@ struct Struct_0208bf78_4 {
 extern "C" void ResetQuestMessages_0208d854(Struct_0208b9a0*);
 extern "C" QuestManager_02065990_3* GetQuestManager_02094d6c();
 extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
-extern "C" int func_02095870(void*, Struct_02013fb4*, int, int, unsigned char*);
+extern "C" int LookUpExtraQuestFlag_02095870(void*, Struct_02013fb4*, int, int, unsigned char*);
 extern "C" int GetQuestMessageTitle_0208d9e8(QuestMessageList_0208bf78_5*, int);
 extern "C" int IsQuestCompleted_02096088(void*, int);
 extern "C" int IsQuestBitSet_02096100(int, unsigned char*, int);
@@ -216,7 +216,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         if (questOrderData) {
             QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
             unsigned char isExtraQuest = 0;
-            func_02095870(questManager, (Struct_02013fb4*)questOrderData, questOrderSize, inline_0208bf78_2(questManager, display->questNumber_d2_), &isExtraQuest);
+            LookUpExtraQuestFlag_02095870(questManager, (Struct_02013fb4*)questOrderData, questOrderSize, inline_0208bf78_2(questManager, display->questNumber_d2_), &isExtraQuest);
             display->isExtraQuest_dd_ = isExtraQuest;
         }
         backgroundLoader->RemoveTask(display->loadTaskId_bc_);
@@ -327,7 +327,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             Struct_0208bf78_7* acceptedQuest = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)questManager, inline_0208bf78_2(questManager, questNumber));
             if (acceptedQuest) {
                 ClearMessageParams_02046380(messageWindow);
-                if (acceptedQuest->hasProgressNumbers_2_0_) {
+                if (acceptedQuest->hasBattleScript_2_0_) {
                     for (int i = 0; i < 3; i++) {
                         int number = acceptedQuest->progressNumbers_a_[i];
                         if (number > 99) number = 99;

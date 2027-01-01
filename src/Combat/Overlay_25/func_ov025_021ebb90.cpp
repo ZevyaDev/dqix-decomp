@@ -121,7 +121,7 @@ extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(stru
 extern "C" struct Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void AddCoveringCombatant_ov000_0216346c(char* battleScene, int combatantIndex);
 extern "C" void AddReflectingCombatant_ov000_021634c8(char* battleScene, int combatantIndex);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" int DisplayActionResult_ov025_021d8c30(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex, int resultIndex, int isReplay);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);

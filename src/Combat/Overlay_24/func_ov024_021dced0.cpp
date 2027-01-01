@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088890(unsigned char* arg0);
+extern "C" int CanBeSpellcastingBlocked_02088890(unsigned char* stats);
 struct Struct_ov024_021dced0_2;
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(struct Struct_ov024_021dced0_2* combatant);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
@@ -27,7 +27,7 @@ extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct
 	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	unsigned short var1 = 0;
-	if (func_02088890((unsigned char*)var0->currentStats_) && arg6) {
+	if (CanBeSpellcastingBlocked_02088890((unsigned char*)var0->currentStats_) && arg6) {
 		if (IsSpellcastingBlocked_ov024_021dd010((struct Struct_ov024_021dced0_2*)var0)) {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, 0x19, 0x1a);
 		} else {

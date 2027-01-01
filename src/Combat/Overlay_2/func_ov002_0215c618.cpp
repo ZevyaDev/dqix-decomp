@@ -12,7 +12,7 @@ struct Struct_ov002_0215b2c8;
 struct ItemTable_0201099c_10;
 struct TextWindowManager_0205d81c;
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
-extern "C" void func_020a0bcc(struct Struct_020a0bcc *arg0);
+extern "C" void ClearItemBagSlots_020a0bcc(struct Struct_020a0bcc *bag);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);
 extern "C" void AddItemToBag_020a095c(struct ItemBag_0207cf30_4 *bag, int itemId, int count);
 extern "C" void ClearItemSortList_ov023_021e1318(void *sortList);
@@ -89,7 +89,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
     memset(var11, 0, 0xa0);
     memcpy(var10, var3, var5 * 2);
     memcpy(var11, var6, var5);
-    func_020a0bcc((struct Struct_020a0bcc *) var4);
+    ClearItemBagSlots_020a0bcc((struct Struct_020a0bcc *) var4);
 
     for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x400); var7 != NULL; var7 = var7->pNext_0_) {
         struct Struct_ov002_0215b458 *var12 = var7->pItemData_4_;

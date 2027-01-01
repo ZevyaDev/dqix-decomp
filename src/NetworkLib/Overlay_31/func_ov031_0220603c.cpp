@@ -21,7 +21,7 @@ struct Struct_ov031_0220603c_3 {
     char unknown_c_[0xc]; unsigned short unknown_18_, configuredRemotePort_1a_;
     unsigned int unknown_1c_, configuredRemoteIPAddress_20_;
     char unknown_24_[0x40]; Struct_ov031_0220603c_2* pReceiveWorker_64_;
-    char unknown_68_[0xc]; unsigned short socketLocalPort_74_;
+    char unknown_68_[0xc]; unsigned short localPort_74_;
 };
 struct Struct_ov031_0220603c_4 {
     char unknown_0_[0x18]; void* (*unknown_18_)(int);
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov031_0220603c(const void* arg0, unsigned int arg1, Stru
     } else {
         data_ov031_0224e224.unknown_4_++;
     }
-    if (!arg2->socketLocalPort_74_) arg2->socketLocalPort_74_ = arg2->localPort_a_;
+    if (!arg2->localPort_74_) arg2->localPort_74_ = arg2->localPort_a_;
     arg2->unknown_18_ = arg2->configuredRemotePort_1a_;
     arg2->unknown_1c_ = arg2->configuredRemoteIPAddress_20_;
     UnblockContexts(&var0->waitingContexts_10c_);

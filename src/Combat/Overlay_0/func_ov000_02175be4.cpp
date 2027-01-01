@@ -24,7 +24,7 @@ int rand();
 extern const Struct_ov000_021833a8 gInitialPanelTargetIndices_ov000_021833a8;
 }
 
-static inline short inline_ov000_02175be4(Struct_ov000_02175be4* arg0) { return (short)arg0->actionId_26_; }
+static inline short GetPanelActionId_ov000_02175be4(Struct_ov000_02175be4* panel) { return (short)panel->actionId_26_; }
 
 // USA: DecideCoOpDeGraceAction_ov000_02175be4
 extern "C" ARM void DecideCoOpDeGraceAction_ov000_02175be4(Struct_ov000_02175be4_2* battleUI) {
@@ -116,7 +116,7 @@ extern "C" ARM void DecideCoOpDeGraceAction_ov000_02175be4(Struct_ov000_02175be4
         if (panel) {
             unsigned char enemyTargetGroupIndex=GetEnemyTargetGroupIndex_ov000_021761c8((char*)battleUI,panel->enemyTargetSlot_1d_);
             unsigned char enemyTargetCombatantIndex=GetEnemyTargetCombatantIndex_ov000_021761ec((char*)battleUI,panel->enemyTargetSlot_1d_);
-            func_ov017_021c6a9c(battleUI->fieldMonsterId_24_, i, (unsigned short)inline_ov000_02175be4(panel), enemyTargetGroupIndex, enemyTargetCombatantIndex, panel->targetMemberIndex_2e_);
+            func_ov017_021c6a9c(battleUI->fieldMonsterId_24_, i, (unsigned short)GetPanelActionId_ov000_02175be4(panel), enemyTargetGroupIndex, enemyTargetCombatantIndex, panel->targetMemberIndex_2e_);
         }
     }
 }

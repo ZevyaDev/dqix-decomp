@@ -40,12 +40,12 @@ typedef int (*Type_020130a8)(struct Struct_ov001_02159ef0* node, struct Struct_o
 extern struct Struct_020130a8* gEventObjectSlots_ov001_02165884;
 extern Type_020130a8 data_ov001_02164ca4[];
 
-extern "C" int func_ov001_02164418(struct Struct_020130a8* arg0, int arg1, Vector3fix* arg2);
-extern "C" int func_ov001_021644c8(struct Struct_020130a8* arg0, int arg1, Vector3fix* arg2);
-extern "C" int func_ov001_0216427c(struct Struct_020130a8* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_ov001_02164320(struct Struct_020130a8* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_ov001_02164908(struct Struct_020130a8* arg0, int arg1, int arg2);
-extern "C" int func_ov001_021649d4(struct Struct_020130a8* arg0, int arg1, int arg2);
+extern "C" int GetEventActorPosition_ov001_02164418(struct Struct_020130a8* eventObjectSlots, int actorIndex, Vector3fix* outPosition);
+extern "C" int GetEventActorRotation_ov001_021644c8(struct Struct_020130a8* eventObjectSlots, int actorIndex, Vector3fix* outRotation);
+extern "C" int SetEventActorPosition_ov001_0216427c(struct Struct_020130a8* eventObjectSlots, int actorIndex, int x, int y, int z);
+extern "C" int SetEventActorRotation_ov001_02164320(struct Struct_020130a8* eventObjectSlots, int actorIndex, int x, int y, int z);
+extern "C" int SetEventActorAlpha_ov001_02164908(struct Struct_020130a8* eventObjectSlots, int actorIndex, int alpha);
+extern "C" int SetEventActorRadius_ov001_021649d4(struct Struct_020130a8* eventObjectSlots, int actorIndex, int radius);
 extern "C" void ResetEventActorState_ov001_02159d9c(struct Struct_ov001_0215a134_2* actorState);
 extern "C" struct Struct_ov001_02159ef0* ClearActorCommandAndGetNext_ov001_02159ef0(void* actorState, struct Struct_ov001_02159ef0* command);
 
@@ -59,11 +59,11 @@ extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134
     if (actorState->actorIndex_70_ <= -1) {
         return;
     }
-    if (func_ov001_02164418(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->position_74_) == 0) {
+    if (GetEventActorPosition_ov001_02164418(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->position_74_) == 0) {
         ResetEventActorState_ov001_02159d9c(actorState);
         return;
     }
-    func_ov001_021644c8(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->rotation_80_);
+    GetEventActorRotation_ov001_021644c8(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->rotation_80_);
 
     for (i = 0; i < 8; i++) {
         switch (i) {
@@ -120,9 +120,9 @@ extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134
     }
 
     Vector3fix position = actorState->position_74_;
-    func_ov001_0216427c(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, position.x, position.y, position.z);
+    SetEventActorPosition_ov001_0216427c(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, position.x, position.y, position.z);
     Vector3fix rotation = actorState->rotation_80_;
-    func_ov001_02164320(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, rotation.x, rotation.y, rotation.z);
-    func_ov001_02164908(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->alpha_8c_);
-    func_ov001_021649d4(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->radius_90_);
+    SetEventActorRotation_ov001_02164320(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, rotation.x, rotation.y, rotation.z);
+    SetEventActorAlpha_ov001_02164908(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->alpha_8c_);
+    SetEventActorRadius_ov001_021649d4(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->radius_90_);
 }

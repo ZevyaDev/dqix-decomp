@@ -19,8 +19,8 @@ struct Struct_020974b0 {
     struct Struct_020974b0_2* pItems_8_;
 };
 
-extern "C" void func_02097628(void*);
-extern "C" void func_020976e0(void*);
+extern "C" void SortMonsterListByListId_02097628(void*);
+extern "C" void SortMonsterListByNameOrder_020976e0(void*);
 extern "C" void DropMonsterListPagesWithoutDefeatedMonsters_02097844(struct Struct_020974b0_2**, int);
 
 extern "C" {
@@ -58,9 +58,9 @@ extern "C" ARM struct Struct_020974b0_2* FilterAndSortMonsterList_020974b0(struc
         }
     }
     if (!isSortedByName) {
-        func_02097628(monsterList);
+        SortMonsterListByListId_02097628(monsterList);
     } else {
-        func_020976e0(monsterList);
+        SortMonsterListByNameOrder_020976e0(monsterList);
     }
     *outItemCount = 0;
     struct Struct_020974b0_2* listItem = monsterList->unknown_0_;

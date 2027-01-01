@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0201c014 {
-    int chrFileData_0_;                     // 0x0
+    int pChrFileData_0_;                     // 0x0
     int chrFileSize_4_;                     // 0x4
     char unknown_8_[0xb4 - 8];            // 0x8..0xb3
     unsigned char isLoaded_b4_;               // 0xb4
@@ -16,7 +16,7 @@ struct Struct_0201c014 {
 
 // USA: ResetGrottoEntrance_0208f7ec
 extern "C" ARM void ResetGrottoEntrance_0208f7ec(struct Struct_0201c014* grottoEntrance) {
-    grottoEntrance->chrFileData_0_ = 0;
+    grottoEntrance->pChrFileData_0_ = 0;
     grottoEntrance->chrFileSize_4_ = 0;
     grottoEntrance->isLoaded_b4_ = 0;
     grottoEntrance->isPlacementPending_b5_ = 0;

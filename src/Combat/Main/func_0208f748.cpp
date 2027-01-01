@@ -18,8 +18,8 @@ struct Struct_0208f748_2 { char unknown_0_[0xc]; unsigned char zoneType_c_0_:4; 
 // USA: ShowGrottoEntrance_0208f748
 extern "C" ARM int ShowGrottoEntrance_0208f748(unsigned char* grottoEntrance) {
     void* zone = GetZone3D_02012fe4(grottoEntrance);
-    Struct_0208f748_2* currentMap = (Struct_0208f748_2*)*(void**)((char*)zone + 8);
-    if (currentMap->zoneType_c_0_ != 0) return 0;
+    Struct_0208f748_2* mapListEntry = (Struct_0208f748_2*)*(void**)((char*)zone + 8);
+    if (mapListEntry->zoneType_c_0_ != 0) return 0;
     GameState* gameState = GameState::GetInstance();
     gameState->GetProtagonist();
     ((int)GetGameResources());

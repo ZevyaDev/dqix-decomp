@@ -6,7 +6,7 @@ struct Struct_ov003_0215e510 {
     int pLabel_4_;
     int pShiftedLabel_8_;
     unsigned char layoutMask_c_;
-    unsigned char keyType_d_;
+    unsigned char keyAction_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     short keyId_10_;
@@ -34,7 +34,7 @@ extern "C" ARM void AddKey_ov003_0215e790(struct Struct_ov003_0215e790* keyList,
     newKey->pLabel_4_ = key->pLabel_4_;
     newKey->pShiftedLabel_8_ = key->pShiftedLabel_8_;
     newKey->layoutMask_c_ = key->layoutMask_c_;
-    newKey->keyType_d_ = key->keyType_d_;
+    newKey->keyAction_d_ = key->keyAction_d_;
     newKey->sizeType_e_ = key->sizeType_e_;
     newKey->unknown_f_ = key->unknown_f_;
     newKey->keyId_10_ = key->keyId_10_;

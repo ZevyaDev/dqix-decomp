@@ -53,10 +53,10 @@ extern "C" void GetElapsedPlaySeconds_020105a8(Struct_020105a8*, int*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
 extern "C" Struct_0201e690* FindZoneFeatureById_0201e690(Struct_0201afd0_4*, int);
 extern "C" void func_02094d00(Struct_020134e0_2*);
-extern "C" void func_02094cdc(Struct_0201afd0_5*, int, SafeAllocator*);
+extern "C" void AllocateGrottoContainers_02094cdc(Struct_0201afd0_5*, int, SafeAllocator*);
 extern "C" int IsOpenedChestBitSet_02011430(Struct_02011430*, int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_02094d14(Struct_0201afd0_6*, Struct_0201afd0_7*, int);
+extern "C" void SetGrottoContainer_02094d14(Struct_0201afd0_6*, Struct_0201afd0_7*, int);
 extern "C" void func_020de848(void*);
 extern "C" int LoadItemTableByIds_020de9a4(void*, SafeAllocator*, void*, unsigned int, unsigned short*, unsigned short);
 extern "C" void __clear(void*, int);
@@ -201,7 +201,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
         }
 
         func_02094d00((Struct_020134e0_2*)(containers));
-        func_02094cdc((Struct_0201afd0_5*)(containers), zone->numChests_, zone->pAllocator_68_);
+        AllocateGrottoContainers_02094cdc((Struct_0201afd0_5*)(containers), zone->numChests_, zone->pAllocator_68_);
         memset(chestRanks, 1, sizeof(chestRanks));
         for (i = 0; i < zone->numChests_; i++) {
             chestRanks[i] = grotto->RandomizeChestRank(zone->currentGrottoFloor_23ba_);
@@ -247,7 +247,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
                 container.lootType_4_2_ = loot->lootType;
                 container.containerType_4_4_ = 4;
                 container.position_8_ = feature->center_8_.unknown1_0_;
-                func_02094d14((Struct_0201afd0_6*)(containers), (Struct_0201afd0_7*)(&container), chest->containerId_1c_);
+                SetGrottoContainer_02094d14((Struct_0201afd0_6*)(containers), (Struct_0201afd0_7*)(&container), chest->containerId_1c_);
             }
         }
 

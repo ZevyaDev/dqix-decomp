@@ -7,9 +7,9 @@ struct Struct_0208aa18 {
     int fadeBlue_14_;
 };
 
-// USA: func_0208aa18
-extern "C" ARM void func_0208aa18(struct Struct_0208aa18 *arg0, int arg1, int arg2, int arg3) {
-    arg0->fadeRed_c_ = arg1;
-    arg0->fadeGreen_10_ = arg2;
-    arg0->fadeBlue_14_ = arg3;
+// USA: SetWalkingDamageFadeColor_0208aa18
+extern "C" ARM void SetWalkingDamageFadeColor_0208aa18(struct Struct_0208aa18 *walkingDamage, int fadeRed, int fadeGreen, int fadeBlue) {
+    walkingDamage->fadeRed_c_ = fadeRed;
+    walkingDamage->fadeGreen_10_ = fadeGreen;
+    walkingDamage->fadeBlue_14_ = fadeBlue;
 }

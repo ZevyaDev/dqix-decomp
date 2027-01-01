@@ -9,10 +9,10 @@ struct Struct_020a939c_2 {
     struct Struct_020a939c *pEntries_4_;
 };
 
-// USA: func_020a939c
-extern "C" ARM struct Struct_020a939c* func_020a939c(struct Struct_020a939c_2 *arg0, int arg1) {
-    if (arg1 < 0 || arg1 >= (int)arg0->entryCount_0_0_ || arg0->pEntries_4_ == 0) {
+// USA: GetMonsterBattleDataOverrideByIndex_020a939c
+extern "C" ARM struct Struct_020a939c* GetMonsterBattleDataOverrideByIndex_020a939c(struct Struct_020a939c_2 *overrides, int index) {
+    if (index < 0 || index >= (int)overrides->entryCount_0_0_ || overrides->pEntries_4_ == 0) {
         return 0;
     }
-    return &arg0->pEntries_4_[arg1];
+    return &overrides->pEntries_4_[index];
 }

@@ -22,9 +22,9 @@ struct Struct_0209a088_2;
 struct Struct_0209a088 {
     char unknown_0_[0xc];
 };
-extern "C" void func_0209a088(struct Struct_0209a088* arg0, struct Struct_0209a088_2* arg1);
+extern "C" void InitItemBattleParamTableFromFile_0209a088(struct Struct_0209a088* battleParamTable, struct Struct_0209a088_2* fileData);
 
-extern "C" void* func_0209a004(void* arg0, int arg1);
+extern "C" void* FindItemBattleParams_0209a004(void* battleParamTable, int itemId);
 
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 
@@ -67,7 +67,7 @@ extern "C" ARM int LoadPartyMemberItemBattleParams_ov017_021b3780(struct Struct_
     struct Struct_0209a088 battleParamTable;
     ClearItemBattleParamTable_02099ff0(&battleParamTable);
     int fileSizeCopy = fileSize;
-    func_0209a088(&battleParamTable, (struct Struct_0209a088_2*)fileData);
+    InitItemBattleParamTableFromFile_0209a088(&battleParamTable, (struct Struct_0209a088_2*)fileData);
 
     struct Struct_ov017_021b3780* battleParams = (struct Struct_ov017_021b3780*)(*(char**)((char*)partyMemberBase + Enum_ov017_021b3780_336) + 0x2f4);
     unsigned char* partSlots = &gBattleParamPartSlots_ov017_021d6b20;
@@ -88,7 +88,7 @@ extern "C" ARM int LoadPartyMemberItemBattleParams_ov017_021b3780(struct Struct_
         unsigned char partSlot = *partSlots;
         short itemId = *(short*)((char*)memberData + partSlot * 0x20 + 0x100 + 0xac);
         if (itemId > 0) {
-            void* itemBattleParams = func_0209a004(&battleParamTable, itemId);
+            void* itemBattleParams = FindItemBattleParams_0209a004(&battleParamTable, itemId);
             if (itemBattleParams) {
                 memcpy(battleParams, itemBattleParams, 0x2c);
             }

@@ -152,17 +152,17 @@ extern "C" Struct_ov017_021b7284_7* FindFieldMonsterById_ov017_021a278c(void* ga
 extern "C" int RollScriptedBattleId_ov017_021b8a34(Struct_0209afd4_5* battleEncounterGroups, int groupId, int monsterId);
 extern "C" int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1);
 extern "C" void func_ov017_021b8b34(Struct_ov017_021b7284_2* arg0);
-extern "C" void func_0209b448(Struct_0209afd4_5* arg0, int arg1, Struct_ov017_021b7284_2* arg2, Struct_ov017_021b7284_6* arg3);
+extern "C" void PickBattleEncounterExtraMonsters_0209b448(Struct_0209afd4_5* battleEncounterGroups, int groupId, Struct_ov017_021b7284_2* drawnMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" GroundAttributes_0204bd7c* func_02033fa0(void* arg0);
 extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* groundAttributes);
 extern "C" Struct_02099a68* func_02011584(void* gameState);
 extern "C" int GetZoneEncounterMask_02099a68(Struct_02099a68* mapList, unsigned short battleZoneId);
-extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
+extern "C" Struct_ov017_021b7284_5* FindFieldEncounterGroupByTimeAndArea_0209bdc8(Struct_0209bdc8* groups, int timeOfDayIndex, unsigned int areaMask);
 extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" void SetUpBattleEnemyGroups_ov000_0215d414(Struct_01ff91ac_22* battle, Struct_ov017_021b7284_3* enemySetup);
 extern "C" void InitBattleScene_ov000_02160140(void* battleScene);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
-extern "C" void func_ov000_021605d0(unsigned char* arg0, Struct_ov000_021605d0* arg1);
+extern "C" void SetBattleSceneParams_ov000_021605d0(unsigned char* battleScene, Struct_ov000_021605d0* sceneParams);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
 extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c* effectManager);
 extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
@@ -245,7 +245,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             }
             func_ov017_021b8b34(&drawnMonsters);
             func_ov017_021b8b34(&drawnMonsters);
-            func_0209b448((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)encounterGroupId, &drawnMonsters, activeZone);
+            PickBattleEncounterExtraMonsters_0209b448((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)encounterGroupId, &drawnMonsters, activeZone);
             for (int i = 0; i < 3; i++) {
                 encounter.unknown_0_[i] = drawnMonsters.unknown_0_[i];
                 encounter.monsterCounts_8_[i] = drawnMonsters.unknown_6_[i];
@@ -262,7 +262,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             int monsterId = monster->monsterId_2_;
             unsigned short battleZoneId = GetBattleZoneId_0204bd7c(func_02033fa0(currentLeader));
             int encounterMask = GetZoneEncounterMask_02099a68(func_02011584(encounterGameState), battleZoneId);
-            Struct_ov017_021b7284_5* fieldEncounterGroup = func_0209bdc8((Struct_0209bdc8*)activeZone->fieldEncounterGroups_60_, lightingManager->timeOfDayIndex_, encounterMask);
+            Struct_ov017_021b7284_5* fieldEncounterGroup = FindFieldEncounterGroupByTimeAndArea_0209bdc8((Struct_0209bdc8*)activeZone->fieldEncounterGroups_60_, lightingManager->timeOfDayIndex_, encounterMask);
             unsigned short groupId;
             if (fieldEncounterGroup != NULL) {
                 groupId = fieldEncounterGroup->groupId_0_;
@@ -303,7 +303,7 @@ done:
     sceneParams.unknown_0_ = battleManager->pBattle_6b0_;
     sceneParams.unknown_8_ = &battleManager->allocator_8_;
     sceneParams.unknown_4_ = &battleManager->battleSetup_1c_;
-    func_ov000_021605d0((unsigned char*)battleManager->pBattleScene_6ac_, &sceneParams);
+    SetBattleSceneParams_ov000_021605d0((unsigned char*)battleManager->pBattleScene_6ac_, &sceneParams);
     zone->unknown_105_ |= 1;
     ClearEffectsAndUnkeptResources_0205859c(GetEffectManager_02057924());
     LocalWireless_0202c1a4* wireless = func_0202ae18();

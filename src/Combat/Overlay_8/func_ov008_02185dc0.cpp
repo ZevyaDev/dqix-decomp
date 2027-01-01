@@ -140,7 +140,7 @@ extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 void SetBrightness(GameResources* resources, int screen, int brightness);
 int IsBrightnessTransitionActive(GameResources* resources);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a05d8(Struct_020a05d8* arg0, unsigned int arg1);
+extern "C" void AddBattleRecordsCommentCount_020a05d8(Struct_020a05d8* records, unsigned int count);
 extern "C" void SetBattleRecords_020ac494(void* records);
 void* LoadFileIntoMemory(const char* path, void* archive, unsigned int* size);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
@@ -211,7 +211,7 @@ extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0
                     {
                         Struct_ov008_021843f8_3 records;
                         GetBattleRecords_020ac4c0(&records);
-                        func_020a05d8((Struct_020a05d8*)&records, 1);
+                        AddBattleRecordsCommentCount_020a05d8((Struct_020a05d8*)&records, 1);
                         SetBattleRecords_020ac494(&records);
                     }
                     memset(battleRecords->unknown_b8_, 0, REGION_LAYOUT(0x800, 0x960));

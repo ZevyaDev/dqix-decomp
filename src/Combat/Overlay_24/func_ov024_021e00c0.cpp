@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_020889d0(unsigned char* arg0);
+extern "C" int CanGainFeelTheBurn_020889d0(unsigned char* stats);
 extern "C" void SetFeelTheBurn_020889e4(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -24,7 +24,7 @@ struct Struct_ov024_021e00c0_4 { char unknown_0_[0x20]; struct Struct_ov024_021e
 extern "C" ARM void* ApplyFeelTheBurnEffect_ov024_021e00c0(struct Struct_ov024_021e00c0_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e00c0_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isTargetAlive = func_020889d0((unsigned char*)target->currentStats_);
+	int isTargetAlive = CanGainFeelTheBurn_020889d0((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetFeelTheBurn_020889e4((unsigned char*)target->currentStats_);

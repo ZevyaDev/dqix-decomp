@@ -8,7 +8,7 @@ struct Struct_ov000_02156068 {
     unsigned short unknown_a_0_ : 7;
     unsigned short kind_a_7_ : 4;
     unsigned short unknown_b_3_ : 1;
-    unsigned short unknown_b_4_ : 1;
+    unsigned short isMetalMonster_b_4_ : 1;
     unsigned short unknown_b_5_ : 3;
 };
 
@@ -29,7 +29,7 @@ extern "C" ARM int HasEnemyTrait_ov000_02156068(int battle, int combatantIndex, 
     }
     if (traitType > 0) {
         if (traitType == 1) {
-            if (species->unknown_b_4_) return 1;
+            if (species->isMetalMonster_b_4_) return 1;
         } else {
             if (species->unknown_b_3_) return 1;
         }

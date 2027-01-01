@@ -11,7 +11,7 @@ extern "C" {
 }
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
-extern "C" void LoadZoneTriggers_0206461c(void* flagManager, int currentMap);
+extern "C" void LoadZoneTriggers_0206461c(void* flagManager, int mapListEntry);
 extern int data_ov017_021d7c3c;
 
 struct Struct_020534ac_2;

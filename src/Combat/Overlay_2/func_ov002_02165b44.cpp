@@ -261,8 +261,8 @@ extern "C" ARM void UpdateTeleportDestinationListWindow_ov002_02165b44(char *men
             char *zone = GetZone3D_02012fe4();
             int teleportKind    = 0;
             if (!func_0206dfb0(flagManager, (unsigned char *) ((char *) flagManager + 0x8c), 0x113a)) {
-                char *currentMap = *(char **) (zone + 8);
-                if (currentMap != NULL) teleportKind = (unsigned int) (*(unsigned char *) (currentMap + 0xe) << 30) >> 30;
+                char *mapListEntry = *(char **) (zone + 8);
+                if (mapListEntry != NULL) teleportKind = (unsigned int) (*(unsigned char *) (mapListEntry + 0xe) << 30) >> 30;
             }
             *(short *) (menu + 0x1c00 + 0x28) = 0x232d;
             if (teleportKind == 2) {

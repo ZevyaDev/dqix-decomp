@@ -7,7 +7,7 @@
 #endif
 
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
-extern "C" int func_020855d0(unsigned char* arg0);
+extern "C" int IsFloorDamagePreventingEquipmentEquipped_020855d0(unsigned char* memberData);
 extern "C" void* func_02033fa0(void* arg0);
 extern "C" int IsPoisonGround_0204bdc0(unsigned short* groundAttributes);
 extern "C" int IsElectrifiedGround_0204bdd8(unsigned short* groundAttributes);
@@ -30,7 +30,7 @@ extern "C" ARM int CanTakeFloorDamage_0208aa28(unsigned char* floorDamage, int o
     if (object == NULL || (**(int**)((char*)object + 0x130) & 1)) {
         return 0;
     }
-    if (func_020855d0(*(unsigned char**)((char*)partyMember + Enum_0208aa28_336)) != 0 || isFloorDamagePrevented != 0) {
+    if (IsFloorDamagePreventingEquipmentEquipped_020855d0(*(unsigned char**)((char*)partyMember + Enum_0208aa28_336)) != 0 || isFloorDamagePrevented != 0) {
         return 0;
     }
     unsigned short* groundAttributes = (unsigned short*)func_02033fa0(object);

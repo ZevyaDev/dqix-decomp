@@ -188,7 +188,7 @@ extern "C" void func_ov025_021dcc70(char* arg0, char* arg1);
 extern "C" void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025_021d8c30_11* arg1);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
-extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" void HideChainDisplay_ov000_02182498(void* chainDisplay, int isDelayed);
 extern "C" int strcmp(const char* arg0, const char* arg1);

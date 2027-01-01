@@ -124,7 +124,7 @@ extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void SetCombatantInheritedAlphaRestorePending_0204a0c8(unsigned char*);
-extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 struct Struct_ov025_021dce7c;
 extern "C" int func_ov025_021dce7c(unsigned char*, Struct_ov025_021dce7c*, int);
 extern "C" void* GetEffectManager_02057924(void);
@@ -694,9 +694,9 @@ extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messag
 extern "C" int func_ov025_021ed564(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
 extern "C" void StartSlowMotion_ov000_02163440(void* battleScene, short slowMotionSpeed, unsigned short slowMotionTime, unsigned short slowMotionDelay);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov000_0215ff80(char*, int);
+extern "C" int GetTargetCombatantIndex_ov000_0215ff80(char*, int);
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void func_ov025_021eabd0(void* arg0, bool arg1);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
 extern "C" void SetBattleMessageQueueRemainingWaitTime_ov025_021ed344(void* messageQueue, int remainingWaitTime);
@@ -715,7 +715,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 #define TIMER (inline_ov025_021dcf14().reflectTimer_6_)
 
 static inline int inline_ov025_021de124(void* arg0) {
-    return func_ov000_0215ff80((char*)arg0, 0) >= 0 && func_ov000_0215ff80((char*)arg0, 0) <= 3;
+    return GetTargetCombatantIndex_ov000_0215ff80((char*)arg0, 0) >= 0 && GetTargetCombatantIndex_ov000_0215ff80((char*)arg0, 0) <= 3;
 }
 
 static inline int inline_ov025_021dfbfc(int arg0) {

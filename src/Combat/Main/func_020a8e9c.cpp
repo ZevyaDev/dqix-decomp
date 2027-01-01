@@ -7,29 +7,29 @@ extern "C" int GetMonsterBattleDataOverrideEntriesSize_020a8f60(struct Struct_02
 
 struct Struct_020a8e9c_2 {
     unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int trailingBlockSize_1_4_ : 19;
+    unsigned int isResolved_3_7_ : 1;
 };
 
 struct Struct_020a8e9c_3 {
     Struct_020a8e9c_2 header_0_;
     void* pBattleDataOverrides_4_;
-    void* unknown_8_;
+    void* pTrailingBlock_8_;
 };
 
-// USA: func_020a8e9c
-extern "C" ARM void func_020a8e9c(Struct_020a8e9c_3* arg0, SafeAllocator* arg1, void* arg2, unsigned int) {
-    if (arg1 == 0 || arg2 == 0) return;
-    memcpy(arg0, arg2, 4);
-    int var0 = GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)arg0);
-    unsigned int var1 = arg0->header_0_.unknown_1_4_;
-    if (var0 != 0) arg0->pBattleDataOverrides_4_ = arg1->Allocate(var0); else arg0->pBattleDataOverrides_4_ = 0;
-    if (var1 != 0) arg0->unknown_8_ = arg1->Allocate(var1); else arg0->unknown_8_ = 0;
-    if (arg0->pBattleDataOverrides_4_ != 0) {
-        memcpy(arg0->pBattleDataOverrides_4_, (char*)arg2 + 4, var0);
+// USA: LoadMonsterBattleDataOverrideTable_020a8e9c
+extern "C" ARM void LoadMonsterBattleDataOverrideTable_020a8e9c(Struct_020a8e9c_3* overrides, SafeAllocator* allocator, void* fileData, unsigned int) {
+    if (allocator == 0 || fileData == 0) return;
+    memcpy(overrides, fileData, 4);
+    int entriesSize = GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)overrides);
+    unsigned int trailingBlockSize = overrides->header_0_.trailingBlockSize_1_4_;
+    if (entriesSize != 0) overrides->pBattleDataOverrides_4_ = allocator->Allocate(entriesSize); else overrides->pBattleDataOverrides_4_ = 0;
+    if (trailingBlockSize != 0) overrides->pTrailingBlock_8_ = allocator->Allocate(trailingBlockSize); else overrides->pTrailingBlock_8_ = 0;
+    if (overrides->pBattleDataOverrides_4_ != 0) {
+        memcpy(overrides->pBattleDataOverrides_4_, (char*)fileData + 4, entriesSize);
     }
-    if (arg0->unknown_8_ != 0) {
-        memcpy(arg0->unknown_8_, (char*)arg2 + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)arg0) + 4), var1);
+    if (overrides->pTrailingBlock_8_ != 0) {
+        memcpy(overrides->pTrailingBlock_8_, (char*)fileData + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)overrides) + 4), trailingBlockSize);
     }
-    arg0->header_0_.unknown_3_7_ = 1;
+    overrides->header_0_.isResolved_3_7_ = 1;
 }

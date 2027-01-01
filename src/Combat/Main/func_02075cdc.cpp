@@ -18,7 +18,7 @@ extern "C" ARM void InitOBJSPRSprite_02075cdc(struct Struct_02075cdc* sprite) {
     sprite->vramStart_38_ = 0;
     sprite->paletteIndex_3c_ = 0;
     sprite->priority_40_ = 0;
-    sprite->affineIndex_44_ = 0;
+    sprite->rotScaleDataIndex_44_ = 0;
     sprite->objMode_48_ = 0;
     sprite->transformFlags_4c_ = 0;
     sprite->is256Color_50_ = 0;

@@ -14,36 +14,36 @@ struct Struct_ov031_02206264_2 {
     unsigned char unknown_6c_[7];
     signed char socketType_73_;
 };
-extern "C" int func_ov031_02206368(Struct_ov031_02206264_2* arg0, int arg1, int arg2, int* arg3, int arg4);
-extern "C" int func_ov031_02206410(Struct_ov031_02206264_2* arg0, const unsigned char* arg1, int arg2, int arg3, unsigned short arg4, unsigned int arg5, int arg6);
+extern "C" int FindFreeSendBufferSpace_ov031_02206368(Struct_ov031_02206264_2* socket, int length, int minimumLength, int* outWriteOffset, int isBlocking);
+extern "C" int QueueSocketSendCommand_ov031_02206410(Struct_ov031_02206264_2* socket, const unsigned char* bytes, int length, int writeOffset, unsigned short remotePort, unsigned int remoteIPAddress, int isBlocking);
 
-// USA: func_ov031_02206264
-extern "C" ARM int func_ov031_02206264(Struct_ov031_02206264_2* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned int arg4, int arg5) {
-    int var0;
-    int var1 = 0;
-    int var2 = arg0->pSendWorker_68_->pSocket_10c_->packetBufferSize_48_;
-    int var3;
-    int var4;
+// USA: QueueSocketDataForSending_ov031_02206264
+extern "C" ARM int QueueSocketDataForSending_ov031_02206264(Struct_ov031_02206264_2* socket, const unsigned char* bytes, int length, unsigned short remotePort, unsigned int remoteIPAddress, int isBlocking) {
+    int partLength;
+    int queuedLength = 0;
+    int packetBufferSize = socket->pSendWorker_68_->pSocket_10c_->packetBufferSize_48_;
+    int minimumLength;
+    int writeOffset;
 
-    if (arg0->socketType_73_ == 1) {
-        if (arg2 > var2 - 42) return var1 - 35;
-        var3 = arg2;
+    if (socket->socketType_73_ == 1) {
+        if (length > packetBufferSize - 42) return queuedLength - 35;
+        minimumLength = length;
     } else {
-        var3 = var2 - 54;
-        if (arg2 <= var3) var3 = arg2;
+        minimumLength = packetBufferSize - 54;
+        if (length <= minimumLength) minimumLength = length;
     }
-    while (arg2 > 0) {
-        var0 = func_ov031_02206368(arg0, arg2, var3, &var4, arg5);
-        if (var0 > 0) {
-            if (func_ov031_02206410(arg0, arg1, var0, var4, arg3, arg4, arg5) <= 0) return -6;
-            arg1 += var0;
-            arg2 -= var0;
-            var1 += var0;
+    while (length > 0) {
+        partLength = FindFreeSendBufferSpace_ov031_02206368(socket, length, minimumLength, &writeOffset, isBlocking);
+        if (partLength > 0) {
+            if (QueueSocketSendCommand_ov031_02206410(socket, bytes, partLength, writeOffset, remotePort, remoteIPAddress, isBlocking) <= 0) return -6;
+            bytes += partLength;
+            length -= partLength;
+            queuedLength += partLength;
         }
-        if (!(arg5 & 1)) {
-            if (var0 > 0) break;
+        if (!(isBlocking & 1)) {
+            if (partLength > 0) break;
             return -6;
         }
     }
-    return var1;
+    return queuedLength;
 }

@@ -1,5 +1,5 @@
 // KEEP-NAME
-// USA: func_ov009_021885b8
+// USA: StartNextCompanionModelLoad_ov009_021885b8
 #include <globaldefs.h>
 #include "Resource/CharacterCreationUI.h"
 
@@ -11,12 +11,12 @@ struct Struct_ov009_021885b8 {
     short objectIndex_568_;
 };
 
-extern "C" ARM void func_ov009_021885b8(Struct_ov009_02184a18* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    if (var0->flags_d9c_ & 2) {
-        void* var1 = var0->pNextModel_7fc_;
-        Struct_ov009_021885b8* var2 = (Struct_ov009_021885b8*)var0->pMemberData_d88_;
-        StartCharacterModelLoad_ov023_021e5974(var1, var2, var2->objectIndex_568_, 0, 0);
-        var0->flags_d9c_ = (var0->flags_d9c_ | 4) & ~2;
+extern "C" ARM void StartNextCompanionModelLoad_ov009_021885b8(Struct_ov009_02184a18* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    if (companionCreationMenu->flags_d9c_ & 2) {
+        void* nextModel = companionCreationMenu->pNextModel_7fc_;
+        Struct_ov009_021885b8* memberData = (Struct_ov009_021885b8*)companionCreationMenu->pMemberData_d88_;
+        StartCharacterModelLoad_ov023_021e5974(nextModel, memberData, memberData->objectIndex_568_, 0, 0);
+        companionCreationMenu->flags_d9c_ = (companionCreationMenu->flags_d9c_ | 4) & ~2;
     }
 }

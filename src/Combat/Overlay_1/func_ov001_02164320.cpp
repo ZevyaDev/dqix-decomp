@@ -12,38 +12,38 @@ struct Struct_ov001_02164320 {
     unsigned char* pObject_c_;
 };
 
-// USA: func_ov001_02164320
-extern "C" ARM int func_ov001_02164320(struct Struct_ov001_02164320* arg0, int arg1, int arg2, int arg3, int arg4) {
-    struct Struct_ov001_02164320* var0;
-    unsigned char* var1;
+// USA: SetEventActorRotation_ov001_02164320
+extern "C" ARM int SetEventActorRotation_ov001_02164320(struct Struct_ov001_02164320* eventObjectSlots, int actorIndex, int x, int y, int z) {
+    struct Struct_ov001_02164320* slot;
+    unsigned char* object;
 
-    if (arg1 < 0 || arg1 >= 0x20) {
+    if (actorIndex < 0 || actorIndex >= 0x20) {
         return 0;
     }
-    var0 = &arg0[arg1];
-    switch (var0->objectType_0_) {
+    slot = &eventObjectSlots[actorIndex];
+    switch (slot->objectType_0_) {
     case 4:
     case 5:
-        var1 = var0->pObject_c_;
-        if (var1 == NULL) return 0;
-        SetObject3DRotation_0203db34(var1, arg2, arg3, arg4);
+        object = slot->pObject_c_;
+        if (object == NULL) return 0;
+        SetObject3DRotation_0203db34(object, x, y, z);
         return 1;
     case 0:
-        var1 = var0->pObject_c_;
-        if (var1 == NULL) return 0;
-        SetObject3DRotation_0203db34(var1, arg2, arg3, arg4);
+        object = slot->pObject_c_;
+        if (object == NULL) return 0;
+        SetObject3DRotation_0203db34(object, x, y, z);
         return 1;
     case 1:
-        var1 = var0->pObject_c_;
-        if (var1 == NULL) return 0;
-        SetObject3DRotation_0203db34(var1, arg2, arg3, arg4);
+        object = slot->pObject_c_;
+        if (object == NULL) return 0;
+        SetObject3DRotation_0203db34(object, x, y, z);
         return 1;
     case 2:
     case 6:
-        var1 = var0->pObject_c_;
-        if (var1 == NULL) return 0;
-        SetNPCRotation_0204085c((struct Struct_0203d028_16*)var1, arg2, arg3, arg4);
-        SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2*)var0->pObject_c_, arg3);
+        object = slot->pObject_c_;
+        if (object == NULL) return 0;
+        SetNPCRotation_0204085c((struct Struct_0203d028_16*)object, x, y, z);
+        SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2*)slot->pObject_c_, y);
         return 1;
     }
     return 0;

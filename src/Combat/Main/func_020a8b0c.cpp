@@ -22,7 +22,7 @@ extern "C" void UnloadExtraSoundSet_0205eb80(void*);
 extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_020874bc(Struct_020874bc*, int);
+extern "C" void SetCompanionsInheritedAlpha_020874bc(Struct_020874bc*, int);
 int fix32abs(int);
 extern char gSoundEffectManager_02108760;
 // USA: LiftPartyMember_020a8b0c
@@ -53,7 +53,7 @@ extern "C" ARM void LiftPartyMember_020a8b0c(Struct_020a8b0c* lift, int partyMem
     if (newFallSpeed < 0) {
         int facing = partyMember->targetFacing_ae_;
         SetFacingInstantly_02033874((Struct_02033834*)partyMember, facing+labs(newFallSpeed));
-        func_020874bc(party, lift->companionAlpha_14_);
+        SetCompanionsInheritedAlpha_020874bc(party, lift->companionAlpha_14_);
         int alpha = lift->companionAlpha_14_;
         if (alpha > 0) alpha--;
         lift->companionAlpha_14_ = alpha;

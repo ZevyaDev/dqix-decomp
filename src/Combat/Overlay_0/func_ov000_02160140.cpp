@@ -164,7 +164,7 @@ extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
 extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void ClearBossObjectIndices_ov000_02163b60(void*);
-extern "C" void func_ov000_02163454(void*);
+extern "C" void ClearSlowMotion_ov000_02163454(void*);
 
 // USA: InitBattleScene_ov000_02160140
 extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* battleScene) {
@@ -244,7 +244,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     battleScene->isMapBossBattle_6e38_ = 0;
     battleScene->randomStateHi_6e3c_ = 0;
     battleScene->randomStateLo_6e40_ = 0;
-    func_ov000_02163454(battleScene);
+    ClearSlowMotion_ov000_02163454(battleScene);
     for (int i = 0; i < 5; ++i) battleScene->deferredCallTargets_6e6a_[i].originalTargetIndex_0_ = -1;
     battleScene->pCombatantSlots_ea4_ = 0;
     battleScene->pSavedCamera_2a4_ = 0;

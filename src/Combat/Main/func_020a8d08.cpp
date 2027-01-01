@@ -21,17 +21,17 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int 
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 
 struct Struct_020a8d08 {
-    Object3D unknown_0_;
-    short unknown_ac_;
+    Object3D obj3D_0_;
+    short fallSpeed_ac_;
     short targetFacing_ae_;
     char unknown_b0_[0xc1 - 0xb0];
-    unsigned char unknown_c1_;
+    unsigned char flagsAndIdlePose_c1_;
 };
 
 struct Struct_020a8d08_2 {
     char unknown_0_[4];
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char launchedMemberBits_4_;
+    unsigned char landedMemberBits_5_;
     char unknown_6_[2];
     int turnSpeed_8_;
     char unknown_c_[4];
@@ -39,40 +39,40 @@ struct Struct_020a8d08_2 {
     int velocityZ_14_;
 };
 
-// USA: func_020a8d08
-extern "C" ARM void func_020a8d08(struct Struct_020a8d08_2* arg0, unsigned char arg1) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_020a8d08* var1 = (Struct_020a8d08*)var0->GetPartyMemberByIndex(arg1);
-    Object3D* var2 = &var0->GetUnknownGameObject()->obj3D_;
-    GetParty_02010828(var0);
-    var0->GetPartyMemberByIndex(GetFollowedObjectIndex_02039860(var1));
-    if ((arg0->unknown_4_ & (1 << arg1)) == 0) {
+// USA: UpdateLaunchedPartyMember_020a8d08
+extern "C" ARM void UpdateLaunchedPartyMember_020a8d08(struct Struct_020a8d08_2* launcher, unsigned char partyMemberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_020a8d08* partyMember = (Struct_020a8d08*)gameState->GetPartyMemberByIndex(partyMemberIndex);
+    Object3D* currentLeader = &gameState->GetUnknownGameObject()->obj3D_;
+    GetParty_02010828(gameState);
+    gameState->GetPartyMemberByIndex(GetFollowedObjectIndex_02039860(partyMember));
+    if ((launcher->launchedMemberBits_4_ & (1 << partyMemberIndex)) == 0) {
         return;
     }
-    if (arg0->unknown_5_ & (1 << arg1)) {
+    if (launcher->landedMemberBits_5_ & (1 << partyMemberIndex)) {
         return;
     }
-    Vector3i var3;
-    var3 = var1->unknown_0_.position_;
-    var3.x += arg0->velocityX_10_;
-    var3.z += arg0->velocityZ_14_;
-    var1->unknown_0_.position_ = var3;
-    if (var1->unknown_ac_ == 0) {
-        var1->unknown_c1_ &= ~8;
-        EnablePlayerControl_020397c0(var1);
-        arg0->unknown_5_ |= (1 << arg1);
-        if (var1->unknown_0_.unknown_4_ != var2->unknown_4_) {
-            var1->unknown_0_.position_ = var2->position_;
+    Vector3i position;
+    position = partyMember->obj3D_0_.position_;
+    position.x += launcher->velocityX_10_;
+    position.z += launcher->velocityZ_14_;
+    partyMember->obj3D_0_.position_ = position;
+    if (partyMember->fallSpeed_ac_ == 0) {
+        partyMember->flagsAndIdlePose_c1_ &= ~8;
+        EnablePlayerControl_020397c0(partyMember);
+        launcher->landedMemberBits_5_ |= (1 << partyMemberIndex);
+        if (partyMember->obj3D_0_.unknown_4_ != currentLeader->unknown_4_) {
+            partyMember->obj3D_0_.position_ = currentLeader->position_;
         }
-        Vector3i var4 = var1->unknown_0_.position_;
-        SendPartyMemberPosition_ov017_021d2ad0(arg1, var4.x, var4.y, var4.z, 0);
-        SendPartyMemberAlpha_ov017_021d2c34(arg1, 0x1f, 0);
+        Vector3i landingPosition = partyMember->obj3D_0_.position_;
+        SendPartyMemberPosition_ov017_021d2ad0(partyMemberIndex, landingPosition.x, landingPosition.y, landingPosition.z, 0);
+        SendPartyMemberAlpha_ov017_021d2c34(partyMemberIndex, 0x1f, 0);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x402);
     } else {
-        SetFacingInstantly_02033874((struct Struct_02033834*)var1, var1->targetFacing_ae_ + arg0->turnSpeed_8_);
-        if (var1->unknown_0_.unknown_4_ == var2->unknown_4_) {
-            arg0->turnSpeed_8_ -= 40;
+        SetFacingInstantly_02033874((struct Struct_02033834*)partyMember, partyMember->targetFacing_ae_ + launcher->turnSpeed_8_);
+        if (partyMember->obj3D_0_.unknown_4_ == currentLeader->unknown_4_) {
+            launcher->turnSpeed_8_ -= 40;
         }
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var1, 1);
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)partyMember, 1);
     }
 }

@@ -37,7 +37,7 @@ struct GameResources;
 int IsBrightnessTransitionActive(GameResources*);
 extern "C" void UpdateShip_020a75ec(void* ship);
 extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void*, void*);
-extern "C" void func_020a7ce0(void* arg0);
+extern "C" void CountShipEncounterSteps_020a7ce0(void* ship);
 extern "C" int func_020a7d74(void* arg0, int* arg1, int* arg2);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" int QueueShipPromptTask_ov017_021a93f0(void* gameResources, int destinationZoneId, int isInsideBoatPrompt);
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateShipAndLanding_020a654c(struct Struct_020a654c* gameRe
         UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(ship, (void*)1);
     }
     if (*zone == 0x2710) {
-        func_020a7ce0(ship);
+        CountShipEncounterSteps_020a7ce0(ship);
     }
     if (TestFlags00((GameResources*)gameResources, 0x2020) != 0) {
         return;

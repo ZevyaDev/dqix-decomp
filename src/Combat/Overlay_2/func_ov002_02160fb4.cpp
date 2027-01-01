@@ -47,47 +47,47 @@ static inline void inline_ov002_02160fb4_2(struct TextWindow_0205d0e0 *arg0, sho
     arg0->unknown_aa_ = arg2;
 }
 
-// USA: func_ov002_02160fb4
+// USA: OpenMenuYesNoWindow_ov002_02160fb4
 #if defined(jpn)
-extern "C" ARM void func_ov002_02160fb4(char *arg0) {
-    short var0, var1, var2, var3;
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
+extern "C" ARM void OpenMenuYesNoWindow_ov002_02160fb4(char *menu) {
+    short x, y, width, height;
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
 
-    memset(((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 0x800);
-    BuildYesNoWindowText_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0);
+    memset(((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x800);
+    BuildYesNoWindowText_ov002_021610c4(menu, ((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
 
-    OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(menu + 0xe20, ((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0);
 
-    struct TextWindow_0205d0e0 *var4 = FindTextWindow_0205d81c(
-        (struct TextWindowManager_0205d81c *) (arg0 + 0xe20), ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff);
-    if (var4 == NULL) return;
+    struct TextWindow_0205d0e0 *textWindow = FindTextWindow_0205d81c(
+        (struct TextWindowManager_0205d81c *) (menu + 0xe20), ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff);
+    if (textWindow == NULL) return;
 
-    GetMenuWindowRect_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, &var0, &var1, &var2, &var3);
-    var0 = 0x20 - var2;
-    var1 = 0xf - var3;
-    inline_ov002_02160fb4(var4, var0, var1);
-    inline_ov002_02160fb4_2(var4, var2, var3);
-    SetTouchMenuCursorEntryRects_0205d904((unsigned char *) (arg0 + 0xe20));
+    GetMenuWindowRect_ov002_02157030(menu, ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, &x, &y, &width, &height);
+    x = 0x20 - width;
+    y = 0xf - height;
+    inline_ov002_02160fb4(textWindow, x, y);
+    inline_ov002_02160fb4_2(textWindow, width, height);
+    SetTouchMenuCursorEntryRects_0205d904((unsigned char *) (menu + 0xe20));
 }
 #else
-extern "C" ARM void func_ov002_02160fb4(char *arg0) {
-    short var5, var6, var7, var8;
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
+extern "C" ARM void OpenMenuYesNoWindow_ov002_02160fb4(char *menu) {
+    short x, y, width, height;
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
 
-    memset(((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
-    BuildYesNoWindowText_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0);
+    memset(((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildYesNoWindowText_ov002_021610c4(menu, ((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
 
-    OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160fb4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0, 0);
 
-    struct TextWindow_0205d0e0 *var9 = FindTextWindow_0205d81c(
-        (struct TextWindowManager_0205d81c *) (arg0 + 0xec8), ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff);
-    if (var9 == NULL) return;
+    struct TextWindow_0205d0e0 *textWindow = FindTextWindow_0205d81c(
+        (struct TextWindowManager_0205d81c *) (menu + 0xec8), ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff);
+    if (textWindow == NULL) return;
 
-    GetMenuWindowRect_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, &var5, &var6, &var7, &var8);
-    var5 = 0x20 - var7;
-    var6 = 0xf - var8;
-    inline_ov002_02160fb4(var9, var5, var6);
-    inline_ov002_02160fb4_2(var9, var7, var8);
-    SetTouchMenuCursorEntryRects_0205d904((unsigned char *) (arg0 + 0xec8));
+    GetMenuWindowRect_ov002_02157030(menu, ((struct Struct_ov002_02160fb4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, &x, &y, &width, &height);
+    x = 0x20 - width;
+    y = 0xf - height;
+    inline_ov002_02160fb4(textWindow, x, y);
+    inline_ov002_02160fb4_2(textWindow, width, height);
+    SetTouchMenuCursorEntryRects_0205d904((unsigned char *) (menu + 0xec8));
 }
 #endif

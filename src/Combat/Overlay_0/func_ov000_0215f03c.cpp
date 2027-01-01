@@ -32,14 +32,14 @@ struct Struct_ov000_0215f03c_3 {
 
 struct Struct_ov000_0215f03c_4 {
     char unknown_0_[0x158];
-    Struct_ov000_0215f03c_2 unknown_158_[1];
+    Struct_ov000_0215f03c_2 enemyCurrentStats_158_[1];
     char unknown_1fc_[0x284 - 0x1fc];
-    Struct_ov000_0215f03c_3 unknown_284_;
+    Struct_ov000_0215f03c_3 battleDataTableView_284_;
 };
 
 struct Struct_ov000_0215f03c_5 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_[8];
+    unsigned short monsterId_0_;
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
@@ -48,7 +48,7 @@ struct Struct_ov000_0215f03c_5 {
 struct Struct_ov000_0215f03c_7 {
     char unknown_0_[0x81b1];
     unsigned char unknown_81b1_0_ : 4;
-    unsigned char unknown_81b1_4_ : 2;
+    unsigned char enemyGroupCount_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     char unknown_81b2_[2];
     Struct_ov000_0215f03c_5 enemyGroups_81b4_[4];
@@ -56,28 +56,28 @@ struct Struct_ov000_0215f03c_7 {
     Struct_ov000_0215f03c_4* pBattleSetup_8e18_;
 };
 
-// USA: func_ov000_0215f03c
-extern "C" ARM void func_ov000_0215f03c(Struct_ov000_0215f03c_7* arg0) {
-    Struct_ov000_0215f03c_4* var0 = arg0->pBattleSetup_8e18_;
-    Struct_ov000_0215f03c_3* var1 = &var0->unknown_284_;
-    Struct_ov000_0215f03c_2* var2 = var0->unknown_158_;
-    Struct_ov000_0215f03c_5* var3 = arg0->enemyGroups_81b4_;
-    int var4;
-    unsigned char* var5;
-    int var6;
-    Struct_ov000_0215f03c_2* var7;
-    Struct_ov000_0215f03c_5* var8;
-    for (var4 = 0; var4 < arg0->unknown_81b1_4_; var4++) {
-        var8 = &var3[var4];
-        int var9 = var8->unknown_0_;
-        var5 = var8->unknown_2_;
-        for (var6 = 0; var6 < var8->enemyCount_a_0_; var6++) {
-            var7 = &var2[var5[var6]];
-            Struct_ov000_0215f03c_6* var10 = FindMonsterBattleData_02070fd0(&var1->monsterBattleDataTable_400_, var9);
-            if (var10 != NULL) {
-                var7->attributeSusceptibilities_3e_ = var10->attributeSusceptibilities_6c_;
-                var7->unknown_54_ = var10->unknown_82_;
-                var7->unknown_55_ = var10->unknown_83_;
+// USA: CopyEnemyAttributeSusceptibilities_ov000_0215f03c
+extern "C" ARM void CopyEnemyAttributeSusceptibilities_ov000_0215f03c(Struct_ov000_0215f03c_7* battle) {
+    Struct_ov000_0215f03c_4* battleSetup = battle->pBattleSetup_8e18_;
+    Struct_ov000_0215f03c_3* battleDataTableView = &battleSetup->battleDataTableView_284_;
+    Struct_ov000_0215f03c_2* enemyCurrentStats = battleSetup->enemyCurrentStats_158_;
+    Struct_ov000_0215f03c_5* enemyGroups = battle->enemyGroups_81b4_;
+    int i;
+    unsigned char* enemySlots;
+    int j;
+    Struct_ov000_0215f03c_2* currentStats;
+    Struct_ov000_0215f03c_5* enemyGroup;
+    for (i = 0; i < battle->enemyGroupCount_81b1_4_; i++) {
+        enemyGroup = &enemyGroups[i];
+        int monsterId = enemyGroup->monsterId_0_;
+        enemySlots = enemyGroup->enemySlots_2_;
+        for (j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+            currentStats = &enemyCurrentStats[enemySlots[j]];
+            Struct_ov000_0215f03c_6* monsterBattleData = FindMonsterBattleData_02070fd0(&battleDataTableView->monsterBattleDataTable_400_, monsterId);
+            if (monsterBattleData != NULL) {
+                currentStats->attributeSusceptibilities_3e_ = monsterBattleData->attributeSusceptibilities_6c_;
+                currentStats->unknown_54_ = monsterBattleData->unknown_82_;
+                currentStats->unknown_55_ = monsterBattleData->unknown_83_;
             }
         }
     }

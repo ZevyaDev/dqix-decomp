@@ -6,11 +6,11 @@ struct Struct_020a0674 {
     unsigned int unknown_29_4_ : 20;
 };
 
-// USA: func_020a0674
-extern "C" ARM void func_020a0674(struct Struct_020a0674* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->coOpDeGraceCount_28_0_ + arg1;
-    if (var0 > 0xfff) {
-        var0 = 0xfff;
+// USA: AddCoOpDeGraceCount_020a0674
+extern "C" ARM void AddCoOpDeGraceCount_020a0674(struct Struct_020a0674* records, unsigned int count) {
+    unsigned int newCount = records->coOpDeGraceCount_28_0_ + count;
+    if (newCount > 0xfff) {
+        newCount = 0xfff;
     }
-    arg0->coOpDeGraceCount_28_0_ = var0;
+    records->coOpDeGraceCount_28_0_ = newCount;
 }

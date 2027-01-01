@@ -62,7 +62,7 @@ extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" void ClearTeleportDestinationList_020a8170(Struct_020a8170* destinationList);
 extern "C" void LoadTeleportDestinationList_020a818c(void* destinationList, SafeAllocator* allocator);
 extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
-extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
+extern "C" Struct_020a83fc_2* FindTeleportDestinationByZoneId_020a83fc(Struct_020a83fc* destinationList, int zoneId);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(short shipZoneId, short shipFeatureId, int isShipAtSea, int arg3);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
@@ -133,7 +133,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
             ClearTeleportDestinationList_020a8170((Struct_020a8170*)destinationList);
             LoadTeleportDestinationList_020a818c(destinationList, &allocator);
             ListFlaggedDestinations_020a8304(destinationList);
-            Struct_020a83fc_2* destination = func_020a83fc((Struct_020a83fc*)destinationList, returnZoneId);
+            Struct_020a83fc_2* destination = FindTeleportDestinationByZoneId_020a83fc((Struct_020a83fc*)destinationList, returnZoneId);
             if (destination) {
                 *(unsigned short*)(zone + Enum_ov017_0219bfb4_10118) = destination->shipZoneId_1a_;
                 *(unsigned short*)(zone + Enum_ov017_0219bfb4_10116) = destination->shipFeatureId_1c_;

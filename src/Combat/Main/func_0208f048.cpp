@@ -17,51 +17,51 @@ struct Struct_0208f048 {
     Struct_0208ec78 overflowItemSpot_18c_;
 };
 
-// USA: func_0208f048
-extern "C" ARM void func_0208f048(unsigned char* arg0) {
-    void* var0;
-    char* var1;
-    int var2;
-    int var3;
-    int var4;
-    GameState* var5;
-    struct Struct_0208f048* var6;
+// USA: RespawnGuardianFountainItems_0208f048
+extern "C" ARM void RespawnGuardianFountainItems_0208f048(unsigned char* itemSpotMarkers) {
+    void* zone;
+    char* questersRestTail;
+    int itemCount;
+    int overflowItemCount;
+    int positionIndex;
+    GameState* gameState;
+    struct Struct_0208f048* itemSpots;
 
-    if (*arg0 != 0x62) {
+    if (*itemSpotMarkers != 0x62) {
         return;
     }
 
-    var0 = GetZone3D_02012fe4();
-    var1 = (char*)((int)var0 + (IS_JPN ? 0x1860 : 0x1840));
-    var2 = _s32_div_f(*(int*)(var1 + 0xb34), 100) + 4;
-    if (var2 > 14) {
-        var2 = 14;
+    zone = GetZone3D_02012fe4();
+    questersRestTail = (char*)((int)zone + (IS_JPN ? 0x1860 : 0x1840));
+    itemCount = _s32_div_f(*(int*)(questersRestTail + 0xb34), 100) + 4;
+    if (itemCount > 14) {
+        itemCount = 14;
     }
-    var3 = var2 - 7;
+    overflowItemCount = itemCount - 7;
 
-    var5 = GameState::GetInstance();
-    var6 = (struct Struct_0208f048*)((char*)var5 + (IS_JPN ? 0x5a7c : 0x5cdc));
+    gameState = GameState::GetInstance();
+    itemSpots = (struct Struct_0208f048*)((char*)gameState + (IS_JPN ? 0x5a7c : 0x5cdc));
 
-    var4 = 0;
-    while (var3 > 0) {
-        unsigned int var7 = var6->overflowItemSpot_18c_.word_0_;
-        unsigned int var8 = (var7 << 7) >> 24;
-        var6->overflowItemSpot_18c_.word_0_ = (var7 & 0xfe01ffff) | (((var8 | (1u << var4)) << 24) >> 7);
-        var4++;
-        var3--;
+    positionIndex = 0;
+    while (overflowItemCount > 0) {
+        unsigned int overflowSpotWord = itemSpots->overflowItemSpot_18c_.word_0_;
+        unsigned int overflowItemMask = (overflowSpotWord << 7) >> 24;
+        itemSpots->overflowItemSpot_18c_.word_0_ = (overflowSpotWord & 0xfe01ffff) | (((overflowItemMask | (1u << positionIndex)) << 24) >> 7);
+        positionIndex++;
+        overflowItemCount--;
     }
-    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (var6->overflowItemSpot_18c_.word_0_ << 7) >> 24, 0x63, &var6->overflowItemSpot_18c_);
+    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (itemSpots->overflowItemSpot_18c_.word_0_ << 7) >> 24, 0x63, &itemSpots->overflowItemSpot_18c_);
 
-    if (var4 > 0) {
-        var4 = 0;
-        var2 = 7;
+    if (positionIndex > 0) {
+        positionIndex = 0;
+        itemCount = 7;
     }
-    while (var2 > 0) {
-        unsigned int var9 = var6->mainItemSpot_188_.word_0_;
-        unsigned int var10 = (var9 << 7) >> 24;
-        var6->mainItemSpot_188_.word_0_ = (var9 & 0xfe01ffff) | (((var10 | (1u << var4)) << 24) >> 7);
-        var2--;
-        var4++;
+    while (itemCount > 0) {
+        unsigned int mainSpotWord = itemSpots->mainItemSpot_188_.word_0_;
+        unsigned int mainItemMask = (mainSpotWord << 7) >> 24;
+        itemSpots->mainItemSpot_188_.word_0_ = (mainSpotWord & 0xfe01ffff) | (((mainItemMask | (1u << positionIndex)) << 24) >> 7);
+        itemCount--;
+        positionIndex++;
     }
-    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (var6->mainItemSpot_188_.word_0_ << 7) >> 24, 0x62, &var6->mainItemSpot_188_);
+    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (itemSpots->mainItemSpot_188_.word_0_ << 7) >> 24, 0x62, &itemSpots->mainItemSpot_188_);
 }

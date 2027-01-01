@@ -12,16 +12,16 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 #define CONTAINER_02157500 0x3ec + 0x400
 #endif
 
-// USA: func_ov002_02157500
-extern "C" ARM int func_ov002_02157500(char* arg0, int, int) {
-    int var0 = GetInventoryItemByID(arg0);
-    if (var0 < 0) {
+// USA: GetInventoryItemDiscardType_ov002_02157500
+extern "C" ARM int GetInventoryItemDiscardType_ov002_02157500(char* menu, int, int) {
+    int itemId = GetInventoryItemByID(menu);
+    if (itemId < 0) {
         return 0;
     }
-    struct ItemData_0201099c_9* var1 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + CONTAINER_02157500), var0);
-    if (var1 != NULL) {
-        unsigned int var2 = *(unsigned int*)((char*)var1 + 8);
-        return (int)((var2 << 16) >> 30);
+    struct ItemData_0201099c_9* itemData = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(menu + CONTAINER_02157500), itemId);
+    if (itemData != NULL) {
+        unsigned int itemFields = *(unsigned int*)((char*)itemData + 8);
+        return (int)((itemFields << 16) >> 30);
     }
     return 0;
 }

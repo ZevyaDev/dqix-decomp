@@ -11,7 +11,7 @@
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 struct Struct_02083a50;
-extern "C" int func_02083a50(struct Struct_02083a50* arg0, short* arg1, int arg2);
+extern "C" int CollectLearnedSkillEntryIds_02083a50(struct Struct_02083a50* memberData, short* skillEntryIds, int maxCount);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
@@ -43,7 +43,7 @@ extern "C" ARM void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(in
     int packetIndex;
     int learnedSkillEntryCount;
 
-    learnedSkillEntryCount = (unsigned short)func_02083a50((struct Struct_02083a50*)memberData, (short*)learnedSkillEntryIds, 0x11f);
+    learnedSkillEntryCount = (unsigned short)CollectLearnedSkillEntryIds_02083a50((struct Struct_02083a50*)memberData, (short*)learnedSkillEntryIds, 0x11f);
     packetQueue = func_0202ae24();
     sentCount = 0;
     packetIndex = 0;

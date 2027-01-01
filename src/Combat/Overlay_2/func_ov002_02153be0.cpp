@@ -6,35 +6,35 @@ extern "C" float _fdiv(float arg0, float arg1);
 extern "C" float _fmul(float a, float b);
 extern "C" int _ffix(float v);
 
-// USA: func_ov002_02153be0
-extern "C" ARM int func_ov002_02153be0(void* arg0, unsigned char* arg1, int arg2) {
-    int var0 = 0;
-    unsigned int var1 = *(unsigned int*)(arg1 + 0x18);
-    if (((var1 << 14) >> 30) == 1) {
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
-        if (var2 == 0) {
+// USA: GetFieldActionSuccessChance_ov002_02153be0
+extern "C" ARM int GetFieldActionSuccessChance_ov002_02153be0(void* actionContext, unsigned char* actionData, int casterIndex) {
+    int successChance = 0;
+    unsigned int statScalingFields = *(unsigned int*)(actionData + 0x18);
+    if (((statScalingFields << 14) >> 30) == 1) {
+        GameObject* caster = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), casterIndex);
+        if (caster == 0) {
             return 0;
         }
 
-        if (*(unsigned int*)(arg1 + 0x10) & 0x8000) {
-            unsigned int var3 = *(unsigned int*)((char*)var2->baseStats_ + 0x3c);
-            unsigned int var4 = (unsigned short)((var3 << 2) >> 22);
-            unsigned int var5 = *(unsigned int*)(arg1 + 4);
+        if (*(unsigned int*)(actionData + 0x10) & 0x8000) {
+            unsigned int statFields = *(unsigned int*)((char*)caster->baseStats_ + 0x3c);
+            unsigned int magicalMending = (unsigned short)((statFields << 2) >> 22);
+            unsigned int scalingStatBounds = *(unsigned int*)(actionData + 4);
 
-            if (var4 <= ((var5 << 10) >> 22)) {
-                unsigned int var6 = *(unsigned int*)(arg1 + 0x14);
-                var0 = (var6 << 18) >> 25;
-            } else if (var4 >= (var5 >> 22)) {
-                unsigned int var7 = *(unsigned int*)(arg1 + 0x14);
-                var0 = (var7 << 11) >> 25;
+            if (magicalMending <= ((scalingStatBounds << 10) >> 22)) {
+                unsigned int hitChances = *(unsigned int*)(actionData + 0x14);
+                successChance = (hitChances << 18) >> 25;
+            } else if (magicalMending >= (scalingStatBounds >> 22)) {
+                unsigned int hitChances = *(unsigned int*)(actionData + 0x14);
+                successChance = (hitChances << 11) >> 25;
             } else {
-                unsigned int var8 = *(unsigned int*)(arg1 + 0x14);
-                int var9 = (var8 << 11) >> 25;
-                int var10 = (var8 << 18) >> 25;
-                float var11 = _fdiv(_ffltu(var9 - var10), _ffltu((var5 >> 22) - ((var5 << 10) >> 22)));
-                var0 = _ffix(_fmul(var11, _ffltu(var4 - ((var5 << 10) >> 22)))) + var10;
+                unsigned int hitChances = *(unsigned int*)(actionData + 0x14);
+                int maxHitChance = (hitChances << 11) >> 25;
+                int minHitChance = (hitChances << 18) >> 25;
+                float chancePerStatPoint = _fdiv(_ffltu(maxHitChance - minHitChance), _ffltu((scalingStatBounds >> 22) - ((scalingStatBounds << 10) >> 22)));
+                successChance = _ffix(_fmul(chancePerStatPoint, _ffltu(magicalMending - ((scalingStatBounds << 10) >> 22)))) + minHitChance;
             }
         }
     }
-    return var0;
+    return successChance;
 }

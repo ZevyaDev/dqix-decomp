@@ -21,7 +21,7 @@ extern "C" ARM void LoadMenuObjectOBJSPRSprite_ov023_021fb9c4(void* object, void
     void* heap = func_ov011_021845f8(menu, *(unsigned short*)((char*)object + 0x8));
     if (heap == NULL) return;
 
-    int vramSize = func_02076738((Struct_02075cdc*)((char*)object + 0x20), (const unsigned char*)fileData, fileSize);
+    int vramSize = GetOBJSPRFileVRAMSize_02076738((Struct_02075cdc*)((char*)object + 0x20), (const unsigned char*)fileData, fileSize);
 
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);
     void* vramOffset = func_ov023_021f6dd8(objectList, vramSize);

@@ -58,12 +58,12 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_1a_0_ : 4;
     unsigned int unknown_1a_4_ : 12;
     unsigned int coupDeGraceCount_1c_0_ : 16;
-    unsigned int unknown_1e_0_ : 16;
+    unsigned int enemyEnrageCount_1e_0_ : 16;
     unsigned int dqvcUpdateCount_20_0_ : 16;
-    unsigned int unknown_22_0_ : 16;
+    unsigned int battleRecordsCommentCount_22_0_ : 16;
     unsigned int unknown_24_;
     unsigned int coOpDeGraceCount_28_0_ : 12;
-    unsigned int gestureUseCount_29_4_ : 10;
+    unsigned int performedGestureCount_29_4_ : 10;
     unsigned int vocationChangeCount_2a_6_ : 10;
     unsigned int stealAttemptCount_2c_0_ : 24;
     unsigned int unknown_2f_0_ : 8;
@@ -77,7 +77,7 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_3f_0_ : 8;
     unsigned int unknown_40_0_ : 24;
     unsigned int unknown_43_0_ : 8;
-    unsigned int unknown_44_;
+    unsigned int defeatedMonsterCount_44_;
     unsigned int metalExperience_48_;
     unsigned char unknown_4c_[0x1c];
     PlayTimes_02061c04_2 playTimes_68_;
@@ -85,7 +85,7 @@ struct BattleRecords_02061c04 {
     unsigned int vocationChangeCount_84_0_ : 10;
     unsigned int protagonistDefeatCount_85_2_ : 16;
     unsigned int unknown_87_2_ : 6;
-    unsigned int unknown_88_0_ : 24;
+    unsigned int defeatedMonsterCount_88_0_ : 24;
     unsigned int unknown_8b_0_ : 8;
     unsigned int metalExperience_8c_0_ : 24;
     unsigned int unknown_8f_0_ : 8;

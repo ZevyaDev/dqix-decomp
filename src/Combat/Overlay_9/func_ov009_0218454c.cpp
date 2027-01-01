@@ -44,10 +44,7 @@ struct Struct_ov009_021847c4 {
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_020de848(void* itemTable);
-#if defined(jpn)
-#define func_ov009_021847ec func_ov009_02185850
-#endif
-extern "C" void func_ov009_021847ec(void* arg0);
+extern "C" void InitBannedWordChecker_ov009_021847ec(void* bannedWordChecker);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8* cursor);
@@ -174,7 +171,7 @@ extern "C" ARM void InitCompanionCreation_ov009_0218454c(Struct_ov009_021842a0_2
     func_020de848(&menu->unknown_c8_);
     ((StringList*)(&menu->stringList_e0_))->Reset();
     menu->unknown_f8_ = NULL;
-    func_ov009_021847ec(&menu->bannedWordChecker_fc_);
+    InitBannedWordChecker_ov009_021847ec(&menu->bannedWordChecker_fc_);
     ((BGLayer*)(&menu->unknown_138_[0]))->Reset();
     ((BGLayer*)(&menu->unknown_138_[1]))->Reset();
     ((BGLayer*)(&menu->unknown_138_[2]))->Reset();

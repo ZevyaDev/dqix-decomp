@@ -26,7 +26,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDuration);
-extern "C" int func_02064a9c(void* arg0, void* arg1);
+extern "C" int RunGestureTrigger_02064a9c(void* flagManager, void* triggerResult);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void func_ov017_021cc2f0(int);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
@@ -199,7 +199,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                         char* gestureBytes = gameObjectBytes + i + 0x100;
                         ((signed char*)(triggerResult + 0x2a))[i] = gestureBytes[OBJECT_OFFSET(0x78)];
                     }
-                    if (func_02064a9c(flagManager, triggerResult) != 0) {
+                    if (RunGestureTrigger_02064a9c(flagManager, triggerResult) != 0) {
                         RunDeferredTriggerActions_0206f81c(triggerResult);
                     }
                 }
@@ -288,7 +288,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                     char* gestureBytes = gameObjectBytes + i + 0x100;
                     ((signed char*)(triggerResult + 0x2a))[i] = gestureBytes[OBJECT_OFFSET(0x78)];
                 }
-                if (func_02064a9c(flagManager, triggerResult) != 0) {
+                if (RunGestureTrigger_02064a9c(flagManager, triggerResult) != 0) {
                     RunDeferredTriggerActions_0206f81c(triggerResult);
                 }
             }

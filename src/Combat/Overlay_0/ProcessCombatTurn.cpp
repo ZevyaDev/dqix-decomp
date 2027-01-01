@@ -139,7 +139,7 @@ extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*
 struct ActionActor_ov000_0215767c_6;
 struct BattleAction_ov000_0215767c_7;
 extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*, ActionActor_ov000_0215767c_6*);
-extern "C" int func_ov000_0215f57c(void* arg0, int arg1);
+extern "C" int RollEnemyExtraActionCount_ov000_0215f57c(void* random, int combatantIndex);
 extern "C" void ApplyStanceActions_ov000_0215f110(char*);
 extern "C" void ReorderPlannedActions_ov000_0215f1ac(void* battle);
 struct Struct_02010088;
@@ -156,15 +156,15 @@ extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_o
 extern "C" void ResolveTurnAction_ov000_0215767c(void* battle, Struct_ov000_0215767c_10* plannedAction, Struct_ov000_0215767c_10* action);
 extern "C" void InitActionRunner_ov024_021eb510(void*);
 extern "C" void RunBattleAction_ov024_021eb5d0(Struct_ov000_0215d63c_3* actionRunner, void* battle, Struct_ov000_0215767c_10* action, Struct_ov000_0215767c_10* plannedAction, int isRepeatedAction);
-extern "C" void func_ov000_02157d3c(void* arg0, Struct_ov000_0215767c_10* arg1, int arg2);
+extern "C" void UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(void* battle, Struct_ov000_0215767c_10* action, int isRepeatPending);
 extern "C" void MoveActorDamageToNewAction_ov000_0215bf5c(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void MoveActorResultsToNewAction_ov000_0215bbbc(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void MoveActorMessagesToNewAction_ov000_0215c2d0(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void SplitOmnipotenseTargets_ov000_0215b278(void* battle, Struct_ov000_0215767c_10* action);
-extern "C" void func_ov000_0215ae80(void* arg0);
+extern "C" void AppendMPAbsorptionActionsToTurn_ov000_0215ae80(void* battle);
 extern "C" void RaiseFeelTheBurnTension_ov000_0215b5a0(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void AppendRageActionsToTurn_ov000_0215ab88(void* battle);
-extern "C" void func_ov000_0215b198(void* arg0);
+extern "C" void AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(void* battle);
 extern "C" void EndRageAtGoneTargets_ov000_0215c4cc(void* battle);
 
 extern Struct_ov000_02182c74 data_ov000_02182d34;
@@ -394,7 +394,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         arg0->unknown_8e7c_++;
         arg0->unknown_8e80_++;
 
-        int var48 = func_ov000_0215f57c(arg0, var3.combatantIndices_0_[var26]);
+        int var48 = RollEnemyExtraActionCount_ov000_0215f57c(arg0, var3.combatantIndices_0_[var26]);
         for (int var49 = 0; var49 < var48; var49++) {
             Struct_ov000_0215767c_10* var50 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
             InitBattleAction_ov000_02160030(var50);
@@ -500,7 +500,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.combatantIndices_0_[var0], 1) != 0) {
             var66 = 0;
         }
-        func_ov000_02157d3c(arg0, var67, var66);
+        UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var67, var66);
         arg0->unknown_8e24_++;
         if (arg0->battleOutcome_8e14_ != 0) {
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
@@ -513,10 +513,10 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (var66 == 0) {
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
         }
-        func_ov000_0215ae80(arg0);
+        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(arg0);
         RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var67);
         AppendRageActionsToTurn_ov000_0215ab88(arg0);
-        func_ov000_0215b198(arg0);
+        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(arg0);
         if (var66 == 0) {
             MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
             MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
@@ -592,17 +592,17 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     InitActionRunner_ov024_021eb510(&var83);
                     InitActionRunner_ov024_021eb510(&var83);
                     RunBattleAction_ov024_021eb5d0(&var83, arg0, var72, var71, 1);
-                    func_ov000_02157d3c(arg0, var72, 0);
+                    UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var72, 0);
                     arg0->unknown_8e24_++;
                     if (arg0->battleOutcome_8e14_ == 0) {
                         SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
                     }
                     MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
                     if (arg0->battleOutcome_8e14_ == 0) {
-                        func_ov000_0215ae80(arg0);
+                        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(arg0);
                         RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var72);
                         AppendRageActionsToTurn_ov000_0215ab88(arg0);
-                        func_ov000_0215b198(arg0);
+                        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(arg0);
                     }
                     MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var72);
                     MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var72);
@@ -613,7 +613,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             }
         }
         if (var70) {
-            func_ov000_02157d3c(arg0, var67, 0);
+            UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var67, 0);
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
             MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
             MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);

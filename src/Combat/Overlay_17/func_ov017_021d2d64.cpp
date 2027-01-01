@@ -8,7 +8,7 @@ struct Queue_02038598_5;
 struct Struct_020d805c;
 struct MessageWindow_020465c0;
 struct Struct_02000c9c_62;
-struct Struct_ov017_021d2d64_2 { unsigned char outcome_0_; unsigned short amount_2_; unsigned char unknown_4_; };
+struct Struct_ov017_021d2d64_2 { unsigned char result_0_; unsigned short amount_2_; unsigned char unknown_4_; };
 
 struct Struct_ov017_021d2d64_3 {
     short amount_0_0_ : 11;
@@ -19,11 +19,11 @@ struct Struct_ov017_021d2d64_4 {
     unsigned char kind_0_;
     unsigned char effectKind_1_;
     unsigned char secondEffectKind_2_;
-    signed char unknown_3_;
+    signed char holderIndex_3_;
     signed char memberIndices_4_[3];
     signed char memberCount_7_;
-    Struct_ov017_021d2d64_3 results_8_[3];
-    signed char protagonistIndex_e_;
+    Struct_ov017_021d2d64_3 recoveryAmounts_8_[3];
+    signed char protagonistObjectIndex_e_;
 };
 
 struct Struct_ov017_021d2d64_5 {
@@ -113,14 +113,14 @@ extern char gFieldMenuStringFileName_ov017_021d8288[];
 // USA: HandleMemberRecoveryPacket_ov017_021d2d64
 extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex, Struct_ov017_021d2d64_5* packet, GameState* gameState, GameResources* gameResources) {
     void* messageWindow;
-    int protagonistIndex;
+    int protagonistObjectIndex;
     Party_02048150* party;
     Struct_ov017_021d2d64_7* timedMessageQueue;
     int wasPanelUpdateEnabled;
     Queue_02038598_5* queue;
     short messageId;
     Struct_ov017_021d2d64_4* body = &packet->body_4_;
-    protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
     party = (Party_02048150*)GetParty_02010828(gameState);
     Struct_ov017_021d2d64_4 reply;
     Struct_ov017_021d2d64_2 effectResults[4];
@@ -138,15 +138,15 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
     case 1: {
         reply.memberCount_7_ = 0;
         memset(reply.memberIndices_4_, 0, 3);
-        memset(reply.results_8_, 0, 6);
+        memset(reply.recoveryAmounts_8_, 0, 6);
         signed char ownMemberCount = 0;
         for (int i = 0; i < body->memberCount_7_; i++) {
             int memberIndex = body->memberIndices_4_[i];
             if (IsInParty_02086ef0(party, memberIndex) != 0) {
                 reply.memberIndices_4_[ownMemberCount] = memberIndex;
-                Struct_ov017_021d2d64_3* result = &reply.results_8_[ownMemberCount];
-                result->amount_0_0_ = body->results_8_[i].amount_0_0_;
-                result->secondAmount_1_3_ = body->results_8_[i].secondAmount_1_3_;
+                Struct_ov017_021d2d64_3* recoveryAmount = &reply.recoveryAmounts_8_[ownMemberCount];
+                recoveryAmount->amount_0_0_ = body->recoveryAmounts_8_[i].amount_0_0_;
+                recoveryAmount->secondAmount_1_3_ = body->recoveryAmounts_8_[i].secondAmount_1_3_;
                 ownMemberCount++;
             }
         }
@@ -186,12 +186,12 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                 if (partyMemberBase == 0) continue;
                 wasPanelUpdateEnabled = IsPartyMemberPanelUpdateEnabled_ov017_0218b628(memberIndex);
                 if (isAllowed) SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(0, memberIndex);
-                Struct_ov017_021d2d64_3* result = &reply.results_8_[i];
+                Struct_ov017_021d2d64_3* recoveryAmount = &reply.recoveryAmounts_8_[i];
                 int hasEffect = 0;
                 if (reply.effectKind_1_ == 1) {
                     int maxHP = partyMemberBase->baseStats_->primaryStats.maxHP;
                     int currHP = partyMemberBase->unknown_ac_.unknown_84_->unknown_4_;
-                    int healedHP = currHP + result->amount_0_0_;
+                    int healedHP = currHP + recoveryAmount->amount_0_0_;
                     int gainedHP;
                     if (healedHP >= maxHP) {
                         gainedHP = maxHP - currHP;
@@ -199,7 +199,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                         gainedHP = healedHP - currHP;
                     }
                     partyMemberBase->unknown_ac_.unknown_84_->unknown_4_ = currHP + gainedHP;
-                    result->amount_0_0_ = gainedHP;
+                    recoveryAmount->amount_0_0_ = gainedHP;
                     if (gainedHP > 0) {
                         messageIds.messageIds_0_[0] = 0x232c;
                         hasEffect = 1;
@@ -207,7 +207,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                 } else if (reply.effectKind_1_ == 2) {
                     int maxMP = partyMemberBase->baseStats_->primaryStats.maxMP;
                     int currMP = partyMemberBase->unknown_ac_.unknown_84_->unknown_6_;
-                    int restoredMP = currMP + result->amount_0_0_;
+                    int restoredMP = currMP + recoveryAmount->amount_0_0_;
                     int gainedMP;
                     if (restoredMP >= maxMP) {
                         gainedMP = maxMP - currMP;
@@ -215,7 +215,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                         gainedMP = restoredMP - currMP;
                     }
                     partyMemberBase->unknown_ac_.unknown_84_->unknown_6_ = currMP + gainedMP;
-                    result->amount_0_0_ = gainedMP;
+                    recoveryAmount->amount_0_0_ = gainedMP;
                     if (gainedMP > 0) {
                         messageIds.messageIds_0_[0] = 0x795f;
                         hasEffect = 1;
@@ -225,17 +225,17 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                     if (IsTypeInQueue_02046b60(queue, 0x1a) && ((Struct_ov017_021d2d64_10*)gameResources->unknown_ptr_array_3afc[4])->isReturningToChurch_64_ != 0) {
                         isReviveAllowed = 0;
                     }
-                    if ((int)partyMemberBase->unknown_ac_.unknown_84_->unknown_4_ > 0 || result->amount_0_0_ == 0 || isReviveAllowed == 0) {
-                        result->amount_0_0_ = 0;
+                    if ((int)partyMemberBase->unknown_ac_.unknown_84_->unknown_4_ > 0 || recoveryAmount->amount_0_0_ == 0 || isReviveAllowed == 0) {
+                        recoveryAmount->amount_0_0_ = 0;
                     } else {
                         Struct_ov017_021d2d64_6* currentLeader = (Struct_ov017_021d2d64_6*)gameState->GetUnknownGameObject();
                         if (currentLeader != 0 && (currentLeader->fallSpeed_ac_ != 0 || currentLeader->obj3D_0_.GetFlag(0x8000000) != 0)) {
-                            func_ov017_02191ba0((char*)gameResources, memberIndex, result->amount_0_0_);
+                            func_ov017_02191ba0((char*)gameResources, memberIndex, recoveryAmount->amount_0_0_);
                             hasEffect = 0;
                         } else {
-                            RevivePartyMemberFromCoffin_02053fe4(partyMemberBase, result->amount_0_0_, 1);
-                            if (partyMemberBase->baseStats_->primaryStats.maxHP < result->amount_0_0_) {
-                                result->amount_0_0_ = partyMemberBase->baseStats_->primaryStats.maxHP;
+                            RevivePartyMemberFromCoffin_02053fe4(partyMemberBase, recoveryAmount->amount_0_0_, 1);
+                            if (partyMemberBase->baseStats_->primaryStats.maxHP < recoveryAmount->amount_0_0_) {
+                                recoveryAmount->amount_0_0_ = partyMemberBase->baseStats_->primaryStats.maxHP;
                             }
                             hasEffect = 1;
                             if (IsTypeInQueue_02046b60(queue, 0x1a)) {
@@ -246,18 +246,18 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                     }
                 } else if (reply.effectKind_1_ == 3) {
                     if (ClearStatusFlags_02048418((unsigned char*)partyMemberBase, 2) == 0) {
-                        result->amount_0_0_ = 0;
+                        recoveryAmount->amount_0_0_ = 0;
                     } else {
-                        result->amount_0_0_ = 1;
+                        recoveryAmount->amount_0_0_ = 1;
                         messageIds.messageIds_0_[0] = 0x794b;
                         hasEffect = 1;
                     }
                 }
                 if (reply.secondEffectKind_2_ == 3) {
                     if (ClearStatusFlags_02048418((unsigned char*)partyMemberBase, 2) == 0) {
-                        result->secondAmount_1_3_ = 0;
+                        recoveryAmount->secondAmount_1_3_ = 0;
                     } else {
-                        result->secondAmount_1_3_ = 1;
+                        recoveryAmount->secondAmount_1_3_ = 1;
                         messageIds.messageIds_0_[1] = 0x794b;
                         hasEffect = 1;
                     }
@@ -288,7 +288,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                         *(char**)((char*)messageWindow + 0x10) = noun;
 #endif
                         SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 0);
-                        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, result->amount_0_0_);
+                        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, recoveryAmount->amount_0_0_);
                         SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 9, 0);
                         SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 9, partyMemberBase->obj3D_.unknown_4_);
                         char text[0x80];
@@ -309,30 +309,30 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
             reply.kind_0_ = 2;
         } else {
             reply.kind_0_ = 4;
-            Struct_ov017_021d2d64_3* results;
+            Struct_ov017_021d2d64_3* recoveryAmounts;
             for (int i = 0; i < 3; i++) {
-                results = reply.results_8_;
-                results[i].amount_0_0_ = 0;
-                results[i].secondAmount_1_3_ = 0;
+                recoveryAmounts = reply.recoveryAmounts_8_;
+                recoveryAmounts[i].amount_0_0_ = 0;
+                recoveryAmounts[i].secondAmount_1_3_ = 0;
             }
         }
-        reply.protagonistIndex_e_ = protagonistIndex;
+        reply.protagonistObjectIndex_e_ = protagonistObjectIndex;
         SendMemberRecovery_ov017_021d2cc0(&reply);
         break;
     }
     case 2:
     case 3:
         for (int i = 0; i < memberCount; i++) {
-            Struct_ov017_021d2d64_3* result = &reply.results_8_[i];
+            Struct_ov017_021d2d64_3* recoveryAmount = &reply.recoveryAmounts_8_[i];
             int byteOffset = i * sizeof(Struct_ov017_021d2d64_2);
-            int amount = result->amount_0_0_;
+            int amount = recoveryAmount->amount_0_0_;
             *(unsigned short*)((char*)effectResults + 2 + byteOffset) = amount;
             if (amount > 0) {
                 *((unsigned char*)effectResults + byteOffset) = 3;
             } else {
                 *((unsigned char*)effectResults + byteOffset) = 0;
             }
-            int secondAmount = result->secondAmount_1_3_;
+            int secondAmount = recoveryAmount->secondAmount_1_3_;
             *(unsigned short*)((char*)secondEffectResults + 2 + byteOffset) = secondAmount;
             if (secondAmount > 0) {
                 *((unsigned char*)secondEffectResults + byteOffset) = 3;
@@ -345,9 +345,9 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
     case 4:
         for (int i = 0; i < memberCount; i++) {
             effectResults[i].amount_2_ = 0;
-            effectResults[i].outcome_0_ = 2;
+            effectResults[i].result_0_ = 2;
             secondEffectResults[i].amount_2_ = 0;
-            secondEffectResults[i].outcome_0_ = 2;
+            secondEffectResults[i].result_0_ = 2;
         }
         func_ov017_021a5a88(fieldMenuTask, (int)memberIndices, (int)effectResults, (int)secondEffectResults, memberCount);
         break;

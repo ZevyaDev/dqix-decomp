@@ -32,7 +32,7 @@ extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f
 
 extern "C" int func_ov023_021f5578(void* arg0, void* arg1, int arg2);
 
-extern "C" int func_0208538c(unsigned char* arg0);
+extern "C" int IsExperienceBoostingEquipmentEquipped_0208538c(unsigned char* memberData);
 
 struct Struct_ov023_021f4098 { void* pPhaseState_0_; int unknown_4_; };
 extern "C" struct Struct_ov023_021f4098 _ZZ21inline_ov023_021f4c04vE1s;
@@ -104,7 +104,7 @@ extern "C" ARM int CalculateExperienceShare_ov023_021f4098(void* battleScene, in
     float shareRatio = ((float)levelAdjustment + levels[partyMemberIndex]) * aliveTurnCounts[partyMemberIndex] / totalWeight;
     float share = sharedExperience * shareRatio;
 
-    if (func_0208538c(*(unsigned char**)((char*)partyMember + Enum_ov023_021f4098_336))) {
+    if (IsExperienceBoostingEquipmentEquipped_0208538c(*(unsigned char**)((char*)partyMember + Enum_ov023_021f4098_336))) {
         share *= 1.05f;
     }
 

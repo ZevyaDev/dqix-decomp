@@ -41,11 +41,11 @@ struct Struct_02097000_2;
 struct Struct_02097000;
 struct Struct_02097054_5;
 struct Struct_02097054_6;
-extern "C" int func_02096fd8(Struct_02096fd8*);
-extern "C" int func_02097000(Struct_02097000_2*, void (*)(Struct_02097000_2*, Struct_02097000*));
+extern "C" int GetMonsterInfoStringsOffset_02096fd8(Struct_02096fd8*);
+extern "C" int ForEachMonsterInfo_02097000(Struct_02097000_2*, void (*)(Struct_02097000_2*, Struct_02097000*));
 extern "C" Struct_02097054_6* BinarySearchMonsterInfoTable_020971a8(Struct_02097054_5*, int, int (*)(Struct_02097054_6*));
 extern "C" short func_02096f78(unsigned char*);
-extern "C" char* func_02096f80(Struct_02097054_3*, unsigned int, int);
+extern "C" char* ResolveMonsterInfoStringOffset_02096f80(Struct_02097054_3*, unsigned int, int);
 extern "C" char* func_020da150(SafeAllocator*, const char*);
 
 // USA: LoadMonsterInfo_02097054
@@ -56,9 +56,9 @@ extern "C" ARM void LoadMonsterInfo_02097054(Struct_02097054_4* monsterInfoTable
     if (fileData != 0) {
         memcpy(&fileTable, fileData, 8);
         fileTable.pEntries_8_ = fileData->entries_8_;
-        fileTable.pStrings_c_ = (unsigned int*)((char*)fileData + (8 + func_02096fd8((Struct_02096fd8*)&fileTable)));
+        fileTable.pStrings_c_ = (unsigned int*)((char*)fileData + (8 + GetMonsterInfoStringsOffset_02096fd8((Struct_02096fd8*)&fileTable)));
         if (fileTable.isInitialized_7_7_ == 0) {
-            func_02097000((Struct_02097000_2*)&fileTable, 0);
+            ForEachMonsterInfo_02097000((Struct_02097000_2*)&fileTable, 0);
             fileTable.isInitialized_7_7_ = 1;
             fileData->isInitialized_7_7_ = 1;
         }
@@ -74,7 +74,7 @@ extern "C" ARM void LoadMonsterInfo_02097054(Struct_02097054_4* monsterInfoTable
     for (int i = 0; i < animationNameCount; i++) {
         unsigned int stringOffset = *stringOffsets;
         stringOffsets++;
-        char* animationName = func_02096f80(&fileTable, stringOffset, 0);
+        char* animationName = ResolveMonsterInfoStringOffset_02096f80(&fileTable, stringOffset, 0);
         *animationNames = func_020da150(allocator, animationName);
         animationNames++;
     }

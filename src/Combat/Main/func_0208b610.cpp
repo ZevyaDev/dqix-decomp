@@ -10,7 +10,7 @@
 extern "C" void func_02016d8c(void* arg0);
 fix32_t fix32cos(int x);
 fix32_t fix32sin(int x);
-extern "C" void func_0208b548(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned int arg7);
+extern "C" void SetTexImageParams_0208b548(int textureFormat, int texCoordTransformMode, int logWidth, int logHeight, int repeatFlags, int flipFlags, int isColor0Transparent, unsigned int textureVRAMOffset);
 extern "C" ARM void SetPolygonAttributes_0208b588(unsigned int lights, unsigned int mode, unsigned int culling,
                                   unsigned int polygonId, unsigned int alpha, unsigned int miscFlags);
 
@@ -28,7 +28,7 @@ extern "C" ARM void DrawBoxSides_0208b610(Vector3fix position, unsigned short co
     scale.z = depth;
     Nitro3DRenderConfig::SetObjectScale(&scale);
     Nitro3DRenderConfig::SubmitToFifo();
-    func_0208b548(0, 0, 1, 1, 0, 0, 0, 0);
+    SetTexImageParams_0208b548(0, 0, 1, 1, 0, 0, 0, 0);
     SetPolygonAttributes_0208b588(0, 0, 3, 0, 0, 0);
     *(volatile unsigned int*)0x04000500 = 1;
     *(volatile unsigned int*)0x04000480 = color;

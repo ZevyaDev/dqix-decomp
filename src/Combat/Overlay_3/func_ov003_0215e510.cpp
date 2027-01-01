@@ -25,7 +25,7 @@ struct Struct_ov003_0215e498 {
     int pLabel_4_;
     int pShiftedLabel_8_;
     unsigned char layoutMask_c_;
-    unsigned char keyType_d_;
+    unsigned char keyAction_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     short keyId_10_;
@@ -38,7 +38,7 @@ struct Struct_ov003_0215e510 {
     int pLabel_4_;
     int pShiftedLabel_8_;
     unsigned char layoutMask_c_;
-    unsigned char keyType_d_;
+    unsigned char keyAction_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     short keyId_10_;
@@ -95,7 +95,7 @@ extern "C" ARM int func_ov003_0215e510(struct Struct_ov003_0215e510_2* arg0) {
     }
 
     var0.layoutMask_c_ = (unsigned char)((Script::Parameter*)&arg0->unknown_28_)->ToInt();
-    var0.keyType_d_ = (unsigned char)((Script::Parameter*)&arg0->unknown_30_)->ToInt();
+    var0.keyAction_d_ = (unsigned char)((Script::Parameter*)&arg0->unknown_30_)->ToInt();
     var0.sizeType_e_ = (unsigned char)((Script::Parameter*)&arg0->unknown_38_)->ToInt();
 
     AddKey_ov003_0215e790(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);

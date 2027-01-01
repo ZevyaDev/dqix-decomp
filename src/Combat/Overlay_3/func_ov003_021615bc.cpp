@@ -44,7 +44,7 @@ extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
 extern "C" void InitGameObject_02032e58(void* object);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void* menuLayout);
-extern "C" void func_02081224(void* arg0, int arg1);
+extern "C" void SpaceMenuLayoutWindowTextsEvenly_02081224(void* menuLayout, int windowId);
 extern "C" void* func_0205ec34();
 struct BGLayer_02020cb8;
 struct BGLayer_0204b12c;
@@ -377,9 +377,9 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         SetMenuLayoutWindowArray_0207f7f0(menuLayout, pattyMenu->pTextWindows_32c_, 4);
         menuLayout->windowBGIndex_3a_ = 2;
 #if !defined(jpn)
-        func_02081224(menuLayout, 0x19);
-        func_02081224(menuLayout, 0x1a);
-        func_02081224(menuLayout, 0x1b);
+        SpaceMenuLayoutWindowTextsEvenly_02081224(menuLayout, 0x19);
+        SpaceMenuLayoutWindowTextsEvenly_02081224(menuLayout, 0x1a);
+        SpaceMenuLayoutWindowTextsEvenly_02081224(menuLayout, 0x1b);
         pattyMenu->multiplayerRole_49e_ = GetMultiplayerRole_ov003_02160b50(pattyMenu);
 #endif
         char* flagManager = (char*)func_0205ec34();

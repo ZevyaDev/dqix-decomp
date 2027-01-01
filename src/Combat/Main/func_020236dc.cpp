@@ -89,10 +89,10 @@ extern "C" ARM int CollectMinimapMarkers_020236dc(Struct_020236dc* markers, unsi
         if (!member || !(member->memberFlags_18c_ & 8)) continue;
         if (GetCompanionByIndex_0200ff58(gameState, i)) {
             unsigned char j = 0;
-            unsigned short zoneNumber = zone->unknown_4_;
+            unsigned short zoneGroupId = zone->unknown_4_;
             int isZoneListed = 0;
             for (; data_020e704c[j]; ++j) {
-                if (zoneNumber == data_020e704c[j]) {
+                if (zoneGroupId == data_020e704c[j]) {
                     isZoneListed = 1;
                     break;
                 }

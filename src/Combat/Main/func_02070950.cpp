@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_02070950 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int red_0_;
+    int green_4_;
+    int blue_8_;
 };
 
 struct Struct_02070950_2 {
@@ -12,19 +12,19 @@ struct Struct_02070950_2 {
     unsigned short color_2_;   // 0x2
     unsigned char targetLevel_4_;     // 0x4
     unsigned char unknown_5_[3]; // 0x5-0x7
-    int unknown_8_;             // 0x8
+    int remainingTime_8_;             // 0x8
     unsigned char unknown_c_[4]; // 0xc-0xf
     int fadeToClearFrames_10_;            // 0x10
 };
 
-// USA: func_02070950
-extern "C" ARM void func_02070950(struct Struct_02070950_2* arg0, struct Struct_02070950* arg1, int arg2, int arg3, int arg4) {
-    if (arg2 < 0) {
+// USA: StartColorFadeToColorAndBack_02070950
+extern "C" ARM void StartColorFadeToColorAndBack_02070950(struct Struct_02070950_2* colorFade, struct Struct_02070950* color, int fadeToClearFrames, int frames, int targetLevel) {
+    if (fadeToClearFrames < 0) {
         return;
     }
-    arg0->fadeToClearFrames_10_ = arg2;
-    arg0->color_2_ = arg1->unknown_0_ | (arg1->unknown_4_ << 5) | (arg1->unknown_8_ << 10);
-    arg0->unknown_8_ = (int)(16.667f * (float)arg3);
-    arg0->targetLevel_4_ = (unsigned char)arg4;
-    arg0->isActive_0_ = 1;
+    colorFade->fadeToClearFrames_10_ = fadeToClearFrames;
+    colorFade->color_2_ = color->red_0_ | (color->green_4_ << 5) | (color->blue_8_ << 10);
+    colorFade->remainingTime_8_ = (int)(16.667f * (float)frames);
+    colorFade->targetLevel_4_ = (unsigned char)targetLevel;
+    colorFade->isActive_0_ = 1;
 }

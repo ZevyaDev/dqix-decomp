@@ -29,23 +29,23 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
-extern "C" int func_02094b5c(void* arg0, int arg1);
+extern "C" int IsObjectInsideZoneFeature_02094b5c(void* feature, int objectIndex);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
-extern "C" void func_020a8ac8(unsigned char* arg0, int arg1);
-extern "C" void func_020a8c4c(void* arg0, unsigned char arg1);
+extern "C" void StartLiftingPartyMember_020a8ac8(unsigned char* lift, int partyMemberIndex);
+extern "C" void LaunchPartyMember_020a8c4c(void* launcher, unsigned char partyMemberIndex);
 extern "C" void LiftPartyMember_020a8b0c(void* lift, int partyMemberIndex);
-extern "C" void func_020a8d08(void* arg0, int arg1);
-extern "C" void func_020a87d0(void* arg0);
+extern "C" void UpdateLaunchedPartyMember_020a8d08(void* launcher, int partyMemberIndex);
+extern "C" void StartOccupyingZoneFeature_020a87d0(void* mechanism);
 struct Struct_020a84e0 {
     unsigned char featureKind_0_;
     unsigned char bmdjId_1_;
     unsigned char entryId_2_;
     unsigned char unknown_3_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char isOwnLeaderInside_4_;
+    unsigned char occupantMask_5_;
 };
-extern "C" void func_020a8874(struct Struct_020a84e0* arg0);
-extern "C" void func_020a88e8(void* arg0);
+extern "C" void StopOccupyingZoneFeature_020a8874(struct Struct_020a84e0* mechanism);
+extern "C" void SwapZoneFeatureEntriesByOccupancy_020a88e8(void* mechanism);
 extern "C" void func_020aeb34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
@@ -76,13 +76,13 @@ extern "C" ARM void UpdateZoneMechanisms_020a84e0() {
             partyMember = gameState->GetPartyMemberByIndex(*(unsigned char*)(party + 0xf78 + i));
             if (partyMember) {
                 if (!func_02046708(globalFlags, 0x200000) &&
-                    func_02094b5c(feature, partyMember->obj3D_.unknown_4_) != 0) {
+                    IsObjectInsideZoneFeature_02094b5c(feature, partyMember->obj3D_.unknown_4_) != 0) {
                     switch (mechanism[0]) {
                     case 2:
-                        func_020a8ac8(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
+                        StartLiftingPartyMember_020a8ac8(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                         break;
                     case 3:
-                        func_020a8c4c(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
+                        LaunchPartyMember_020a8c4c(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                         break;
                     }
                 }
@@ -91,24 +91,24 @@ extern "C" ARM void UpdateZoneMechanisms_020a84e0() {
                     LiftPartyMember_020a8b0c(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                     break;
                 case 3:
-                    func_020a8d08(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
+                    UpdateLaunchedPartyMember_020a8d08(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                     break;
                 }
             }
             i++;
         }
         if (!func_02046708(globalFlags, 0x200000) &&
-            func_02094b5c(feature, GetOwnPartyLeaderObjectIndex_020100b0(gameState)) != 0) {
+            IsObjectInsideZoneFeature_02094b5c(feature, GetOwnPartyLeaderObjectIndex_020100b0(gameState)) != 0) {
             if (mechanism[0] == 1) {
-                func_020a87d0(mechanism);
+                StartOccupyingZoneFeature_020a87d0(mechanism);
             }
         } else {
             if (mechanism[0] == 1) {
-                func_020a8874((struct Struct_020a84e0*)mechanism);
+                StopOccupyingZoneFeature_020a8874((struct Struct_020a84e0*)mechanism);
             }
         }
         if (mechanism[0] == 1) {
-            func_020a88e8(mechanism);
+            SwapZoneFeatureEntriesByOccupancy_020a88e8(mechanism);
         }
     }
     if (zone->currentZoneID_ != 0x1644) {

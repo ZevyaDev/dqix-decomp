@@ -22,8 +22,8 @@ struct Enemy_ov000_02154a04_2 { char unknown_0_[0x17c]; unsigned char groupIndex
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Random*, short*, int, int);
 extern "C" short PickTargetForEnemy_ov000_02154f30(Random*, short, int, short*);
-extern "C" void func_ov000_02153d10(Random*, short*);
-extern "C" void func_ov000_02153d78(Random*, short, short*);
+extern "C" void PickRandomEnemyIndex_ov000_02153d10(Random*, short*);
+extern "C" void PickRandomOtherEnemyIndex_ov000_02153d78(Random*, short, short*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Random*, short*, int, int, int);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Random*, short*, int, int);
@@ -53,11 +53,11 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
     } else if (targetSide == 2) {
         if (targetScope == 2) {
             short allyIndex = 0;
-            func_ov000_02153d10(battle, &allyIndex);
+            PickRandomEnemyIndex_ov000_02153d10(battle, &allyIndex);
             targetIndices[count++] = allyIndex;
         } else if (targetScope == 8) {
             short otherAllyIndex = 0;
-            func_ov000_02153d78(battle, (short)actorIndex, &otherAllyIndex);
+            PickRandomOtherEnemyIndex_ov000_02153d78(battle, (short)actorIndex, &otherAllyIndex);
             targetIndices[count++] = otherAllyIndex;
         } else if (targetScope == 4) {
             GameObject* actor = GetEnemyByIndex_0200fea4(GameState::GetInstance(), (short)actorIndex);

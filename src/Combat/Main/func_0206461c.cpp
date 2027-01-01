@@ -22,7 +22,7 @@ extern Struct_02108844 data_02108844;
 extern char gZoneTriggerPathFormat_020f05dc[] __attribute__((aligned(4)));
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
-extern "C" void func_02064574(Struct_02108844*, int, Struct_02013fb4*, int, int, int, int);
+extern "C" void RunZoneTriggerScript_02064574(Struct_02108844*, int, Struct_02013fb4*, int, int, int, int);
 extern "C" void* GetQuestManager_02094d6c();
 extern "C" void LoadZoneQuestRecords_02095578(void*);
 
@@ -31,7 +31,7 @@ static inline SafeAllocator* inline_0206461c(GameResources* arg0, int arg1) {
 }
 
 // USA: LoadZoneTriggers_0206461c
-extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, Struct_0206461c_2* currentMap) {
+extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, Struct_0206461c_2* mapListEntry) {
     GameState* gameState = GameState::GetInstance();
     BackgroundLoader::GetInstance();
     Struct_02108844* staticFlagManager = &data_02108844;
@@ -44,13 +44,13 @@ extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, 
     allocator->Reset();
     flagManager->pTriggers_47c_ = 0;
     flagManager->pTriggerAreas_494_ = 0;
-    memcpy(mapPrefix, currentMap->mapShortName_5_, 3);
+    memcpy(mapPrefix, mapListEntry->mapShortName_5_, 3);
     mapPrefix[3] = 0;
     if (mapPrefix[0] == 'F') mapPrefix[1] = 0;
     BackgroundLoader::AddLockGlobal();
     sprintf(path, gZoneTriggerPathFormat_020f05dc, mapPrefix);
     Struct_02013fb4* triggerScript = (Struct_02013fb4*)LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
-    if (triggerScript) func_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, currentMap->zoneId_0_, storyChapter, storyStep);
+    if (triggerScript) RunZoneTriggerScript_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, mapListEntry->zoneId_0_, storyChapter, storyStep);
     BackgroundLoader::RemoveLockGlobal();
     LoadZoneQuestRecords_02095578(GetQuestManager_02094d6c());
     return 1;

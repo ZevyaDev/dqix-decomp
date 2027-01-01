@@ -3,10 +3,10 @@
 #include "Resource/ActionDataTables.h"
 
 struct Struct_02079a58_2 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
 };
 
-extern "C" int func_02079b94(struct Struct_02079a58_2* arg0);
+extern "C" int GetActionTableEntriesSize_02079b94(struct Struct_02079a58_2* actionTable);
 
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 
@@ -33,7 +33,7 @@ extern "C" ARM int LoadActionTable_02079a58(Struct_02079a58* actionTable, SafeAl
 
     memcpy(actionTable, fileData, 4);
 
-    unsigned int entriesSize = (unsigned int)func_02079b94((struct Struct_02079a58_2*)actionTable);
+    unsigned int entriesSize = (unsigned int)GetActionTableEntriesSize_02079b94((struct Struct_02079a58_2*)actionTable);
     unsigned int stringsSize = actionTable->stringsSize_1_4_;
 
     actionTable->pEntries_4_ = (entriesSize != 0) ? allocator->Allocate(entriesSize) : NULL;
@@ -45,7 +45,7 @@ extern "C" ARM int LoadActionTable_02079a58(Struct_02079a58* actionTable, SafeAl
 
     if (actionTable->pStrings_8_ != NULL) {
         memcpy(actionTable->pStrings_8_,
-               (unsigned char*)fileData + (func_02079b94((struct Struct_02079a58_2*)actionTable) + 4),
+               (unsigned char*)fileData + (GetActionTableEntriesSize_02079b94((struct Struct_02079a58_2*)actionTable) + 4),
                stringsSize);
     }
 

@@ -4,7 +4,7 @@
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215dae0(unsigned char *arg0);
+extern "C" void OpenOrganiseItemsMemberListWindow_ov002_0215dae0(unsigned char *menu);
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" int GetOrganiseItemsMemberIndex_ov002_021573f8(void *menu, int rowIndex);
@@ -33,7 +33,7 @@ extern "C" ARM void UpdateOrganiseItemsMemberListWindow_ov002_021644a8(char *men
         *(short *) (menu + 0x1ab8) = 0;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)(menu + 0xe20), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(menu);
-        func_ov002_0215dae0((unsigned char *) menu);
+        OpenOrganiseItemsMemberListWindow_ov002_0215dae0((unsigned char *) menu);
         (*(int *) (menu + 0x1a88))++;
     } else if (step == 1) {
         *(int *) (menu + 0x22ac) |= 4;
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateOrganiseItemsMemberListWindow_ov002_021644a8(char *men
         *(short *) (menu + 0x1bf0) = 0;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)(menu + 0xec8), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(menu);
-        func_ov002_0215dae0((unsigned char *) menu);
+        OpenOrganiseItemsMemberListWindow_ov002_0215dae0((unsigned char *) menu);
         (*(int *) (menu + 0x1bc0))++;
     } else if (step == 1) {
         *(int *) (menu + 0x247c) |= 4;

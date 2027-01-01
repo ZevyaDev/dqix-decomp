@@ -21,12 +21,12 @@ extern Script::OpcodeLookupEntry data_020f1290[];
 
 struct Struct_0208e4f8 {
     char unknown_0_[4];
-    int unknown_4_;
-    short unknown_8_;
+    int pFirstMapSpot_4_;
+    short mapSpotCount_8_;
     unsigned char unknown_a_;
 };
 
-extern "C" void func_0208e4f8(struct Struct_0208e4f8*);
+extern "C" void FreeFieldItemSpots_0208e4f8(struct Struct_0208e4f8*);
 
 // USA: LoadFieldItemSpots_0208e520
 extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpots, char* mapShortName) {
@@ -43,7 +43,7 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
     fileSize = 0;
     if (memcmp(mapShortName, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(mapShortName, itemSpots->unknown_0_, 3) != 0 &&
         LoadFileIntoMemory(gGuardianFountainItemSpotsScriptPath_020f12bf, g_fileScratchSpace, &fileSize)) {
-        func_0208e4f8(itemSpots);
+        FreeFieldItemSpots_0208e4f8(itemSpots);
         Script guardianFountainScript;
         guardianFountainScript.Initialize();
         guardianFountainScript.SetOpcodeLookup(data_020f1278);
@@ -72,7 +72,7 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
             respawnSettingsScript.Execute();
             itemSpots->unknown_a_ = 1;
         }
-        func_0208e4f8(itemSpots);
+        FreeFieldItemSpots_0208e4f8(itemSpots);
         if (GetFileInNarc(g_fileScratchSpace, spotFileName, &entryFile, &entrySize, 0)) {
             Script itemSpotsScript;
             itemSpotsScript.Initialize();

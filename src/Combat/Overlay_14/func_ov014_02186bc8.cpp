@@ -81,7 +81,7 @@ struct Struct_ov014_02186bc8_2;
 struct MenuLayout_0207fc6c;
 struct Struct_ov014_02186bc8_3;
 
-extern "C" void func_ov014_02186df0(Struct_ov014_02186bc8_2*);
+extern "C" void ForceCloseDefeatedMonsterList_ov014_02186df0(Struct_ov014_02186bc8_2*);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c*, int);
 extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(Struct_ov014_02186bc8_3*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
@@ -107,7 +107,7 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
         arg1 = 1;
     arg0->ticks_164_ = arg1;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
-        func_ov014_02186df0((Struct_ov014_02186bc8_2*)arg0);
+        ForceCloseDefeatedMonsterList_ov014_02186df0((Struct_ov014_02186bc8_2*)arg0);
     if (arg0->state_17a_ != 0)
     {
         UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)arg0->pMenuLayout_c0_, arg0->ticks_164_);

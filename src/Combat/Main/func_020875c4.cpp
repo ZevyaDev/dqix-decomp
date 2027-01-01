@@ -20,22 +20,22 @@ struct Struct_02087574 {
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" struct Struct_02087574_2* FindPattyMemberHeldItemRecord_02087574(struct Struct_02087574* party, int pattyMemberId);
 
-// USA: func_020875c4
-extern "C" ARM void func_020875c4(
-    struct Struct_02087574* arg0, int arg1, int arg2) {
-    struct Struct_02087574_2* var0 = FindPattyMemberHeldItemRecord_02087574(arg0, arg1);
-    if (var0 == 0) {
+// USA: RestorePattyMemberHeldItems_020875c4
+extern "C" ARM void RestorePattyMemberHeldItems_020875c4(
+    struct Struct_02087574* party, int pattyMemberId, int memberIndex) {
+    struct Struct_02087574_2* heldItemRecord = FindPattyMemberHeldItemRecord_02087574(party, pattyMemberId);
+    if (heldItemRecord == 0) {
         return;
     }
-    GameObject* var1 = GameState::GetInstance()->GetPartyMemberByIndex(arg2);
-    if (var1 == 0) {
+    GameObject* partyMember = GameState::GetInstance()->GetPartyMemberByIndex(memberIndex);
+    if (partyMember == 0) {
         return;
     }
-    unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-    if (var2 == 0) {
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+    if (memberData == 0) {
         return;
     }
-    memcpy(var2 + 0x54 + 0x400, var0, 0x10);
-    memset(var0, 0, 0x14);
-    var0->unknown_10_ = -1;
+    memcpy(memberData + 0x54 + 0x400, heldItemRecord, 0x10);
+    memset(heldItemRecord, 0, 0x14);
+    heldItemRecord->unknown_10_ = -1;
 }

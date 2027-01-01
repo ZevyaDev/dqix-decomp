@@ -12,7 +12,7 @@
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 struct Struct_02095ff0;
-extern "C" void func_020a0364(struct Struct_02095ff0* arg0, unsigned int arg1);
+extern "C" void AddCompletedQuestCount_020a0364(struct Struct_02095ff0* records, unsigned int count);
 extern "C" ARM int GetBattleRecords_020ac4c0(void* records);
 extern "C" ARM int SetBattleRecords_020ac494(void* records);
 extern "C" ARM void SetQuestBit_0209609c(int questManager, unsigned char* questBits, int questId);
@@ -31,7 +31,7 @@ extern "C" ARM void RecordQuestCompletion_02095ff0(void* questManager, int quest
 
     if (!IsQuestBitSet_02096100((int)questManager, (unsigned char*)questManager + 0x84, questId)) {
         GetBattleRecords_020ac4c0(records);
-        func_020a0364((struct Struct_02095ff0*)records, 1);
+        AddCompletedQuestCount_020a0364((struct Struct_02095ff0*)records, 1);
         SetBattleRecords_020ac494(records);
     }
 

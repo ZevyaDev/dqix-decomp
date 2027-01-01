@@ -7,9 +7,9 @@ struct Struct_0206dec8 {
     char unknown_3_[0x19];
 };
 
-// USA: func_0206dec8
-extern "C" ARM void func_0206dec8(Struct_0206dec8* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4) {
-    arg0[arg1].chapter_0_ = arg2;
-    arg0[arg1].step_1_ = arg3;
-    arg0[arg1].subStep_2_ = arg4;
+// USA: SetStoryRecord_0206dec8
+extern "C" ARM void SetStoryRecord_0206dec8(Struct_0206dec8* flagManager, unsigned char storyRecordIndex, unsigned char chapter, unsigned char step, unsigned char subStep) {
+    flagManager[storyRecordIndex].chapter_0_ = chapter;
+    flagManager[storyRecordIndex].step_1_ = step;
+    flagManager[storyRecordIndex].subStep_2_ = subStep;
 }

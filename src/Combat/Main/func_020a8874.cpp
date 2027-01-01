@@ -20,17 +20,17 @@ struct Struct_020a84e0 {
     unsigned char bmdjId_1_;
     unsigned char entryId_2_;
     unsigned char unknown_3_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char isOwnLeaderInside_4_;
+    unsigned char occupantMask_5_;
 };
 
-// USA: func_020a8874
-extern "C" ARM void func_020a8874(struct Struct_020a84e0* arg0) {
-    if (arg0->unknown_4_ != 0) {
-        arg0->unknown_4_ = 0;
+// USA: StopOccupyingZoneFeature_020a8874
+extern "C" ARM void StopOccupyingZoneFeature_020a8874(struct Struct_020a84e0* mechanism) {
+    if (mechanism->isOwnLeaderInside_4_ != 0) {
+        mechanism->isOwnLeaderInside_4_ = 0;
         UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
-        signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
-        arg0->unknown_5_ &= ~(1 << var0);
-        SendZoneFeatureOccupancy_ov017_021d1874(arg0->featureKind_0_, arg0->bmdjId_1_, arg0->entryId_2_, 0, (unsigned char)var0, 0, 0);
+        signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
+        mechanism->occupantMask_5_ &= ~(1 << protagonistObjectIndex);
+        SendZoneFeatureOccupancy_ov017_021d1874(mechanism->featureKind_0_, mechanism->bmdjId_1_, mechanism->entryId_2_, 0, (unsigned char)protagonistObjectIndex, 0, 0);
     }
 }

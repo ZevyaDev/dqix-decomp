@@ -40,7 +40,7 @@ struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc*);
 struct YesNoWindow_020e25e8;
 extern "C" void CloseYesNoWindow_020e25e8(YesNoWindow_020e25e8*);
-extern "C" void func_ov003_021537d4(void*,unsigned int);
+extern "C" void RunVocationDisplayState_ov003_021537d4(void*,unsigned int);
 extern "C" void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_02154af4_3*);
 struct MenuLayout_0207fc6c;
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c*, int);
@@ -66,7 +66,7 @@ extern "C" ARM int UpdateAbbeyMenu_ov003_02154af4(Struct_ov003_02154af4_3* abbey
   if(abbey->unknown_1c_ && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)abbey->unknown_1c_)) CloseYesNoWindow_020e25e8((YesNoWindow_020e25e8*)abbey->unknown_1c_);
   abbey->state_1f8_=6; abbey->step_1f9_=0; abbey->isDisconnectPending_339_=0;
  }
- if(!abbey->pAccoladeDisplay_204_) func_ov003_021537d4(abbey->pVocationDisplay_4_,ticks);
+ if(!abbey->pAccoladeDisplay_204_) RunVocationDisplayState_ov003_021537d4(abbey->pVocationDisplay_4_,ticks);
  if(abbey->messageId_1ec_>=0) { UpdateAbbeyMessage_ov003_021552b8(abbey); return 0; }
  if(abbey->state_1f8_) GetMessageWindow_020421a0()[Enum_ov003_02154af4_6574]=0;
  Struct_ov003_02154af4_2* menuLayout=abbey->unknown_18_;

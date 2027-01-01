@@ -11,7 +11,7 @@ struct Struct_0203c0cc {
     int paletteIndex_24_;
     int alignment_28_;
     int priority_2c_;
-    unsigned int affineIndex_30_0_ : 16;
+    unsigned int rotScaleDataIndex_30_0_ : 16;
     unsigned int unknown_32_0_ : 8;
     unsigned int unknown_33_0_ : 8;
     int objMode_34_;

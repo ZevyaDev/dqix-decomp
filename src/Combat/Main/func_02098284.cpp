@@ -2,7 +2,7 @@
 
 extern int gZoneNPCGroupIndices_020e8de4[];
 
-// USA: func_02098284
-extern "C" ARM int func_02098284(int arg0, int arg1) {
-    return gZoneNPCGroupIndices_020e8de4[arg1 % 100];
+// USA: GetZoneNPCGroupIndex_02098284
+extern "C" ARM int GetZoneNPCGroupIndex_02098284(int questersRest, int zoneId) {
+    return gZoneNPCGroupIndices_020e8de4[zoneId % 100];
 }

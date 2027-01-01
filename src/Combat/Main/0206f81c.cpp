@@ -98,7 +98,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void LoadZoneTriggers_0206461c(void* flagManager, int currentMap);
+extern "C" void LoadZoneTriggers_0206461c(void* flagManager, int mapListEntry);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 
 extern "C" void ResetFieldObjectReloadTask_ov017_021c16a8(unsigned char* task);

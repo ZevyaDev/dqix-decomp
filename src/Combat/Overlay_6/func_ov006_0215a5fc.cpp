@@ -75,7 +75,7 @@ extern "C" void LoadNounTable_020e5604(void*, void*, void*, unsigned int);
 struct Struct_0207f914;
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
-extern "C" void func_020810a0(void*, int);
+extern "C" void IncreaseMenuLayoutTextLineHeight_020810a0(void*, int);
 struct MenuLayout_0207f7f0;
 struct TextWindow_0207f7f0_2;
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
@@ -414,7 +414,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         }
     }
     else if (step == 0x10) {
-        func_020810a0(menu->pMenuLayout_14_, 1);
+        IncreaseMenuLayoutTextLineHeight_020810a0(menu->pMenuLayout_14_, 1);
         {
             MenuLayout_0207f7f0* menuLayout = menu->pMenuLayout_14_;
             menuLayout->pBGLayers_2c_ = menu->unknown_1c_;

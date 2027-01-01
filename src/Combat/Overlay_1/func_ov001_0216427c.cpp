@@ -3,31 +3,31 @@
 struct NPC_0203d028_15;
 extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15* npc, int x, int y, int z);
 
-struct Struct_ov001_0216427c { int unknown_0_; char unknown_4_[8]; void* unknown_c_; };
+struct Struct_ov001_0216427c { int objectType_0_; char unknown_4_[8]; void* pObject_c_; };
 struct Struct_ov001_0216427c_2 { char unknown_0_[0x44]; int positionX_44_; int positionY_48_; int positionZ_4c_; };
 
-// USA: func_ov001_0216427c
-extern "C" ARM int func_ov001_0216427c(Struct_ov001_0216427c* arg0, int arg1, int arg2, int arg3, int arg4) {
-	Struct_ov001_0216427c* var0;
-	void* var1;
-	if (arg1 < 0 || arg1 >= 0x20) return 0;
-	var0 = &arg0[arg1];
-	switch (var0->unknown_0_) {
+// USA: SetEventActorPosition_ov001_0216427c
+extern "C" ARM int SetEventActorPosition_ov001_0216427c(Struct_ov001_0216427c* eventObjectSlots, int actorIndex, int x, int y, int z) {
+	Struct_ov001_0216427c* slot;
+	void* object;
+	if (actorIndex < 0 || actorIndex >= 0x20) return 0;
+	slot = &eventObjectSlots[actorIndex];
+	switch (slot->objectType_0_) {
 	case 0:
 	case 1:
 	case 4:
 	case 5:
-		var1 = var0->unknown_c_;
-		if (var1 == 0) return 0;
-		((Struct_ov001_0216427c_2*)var1)->positionX_44_ = arg2;
-		((Struct_ov001_0216427c_2*)var1)->positionY_48_ = arg3;
-		((Struct_ov001_0216427c_2*)var1)->positionZ_4c_ = arg4;
+		object = slot->pObject_c_;
+		if (object == 0) return 0;
+		((Struct_ov001_0216427c_2*)object)->positionX_44_ = x;
+		((Struct_ov001_0216427c_2*)object)->positionY_48_ = y;
+		((Struct_ov001_0216427c_2*)object)->positionZ_4c_ = z;
 		return 1;
 	case 2:
 	case 6:
-		var1 = var0->unknown_c_;
-		if (var1 == 0) return 0;
-		SetNPCPosition_02040774((struct NPC_0203d028_15*)var1, arg2, arg3, arg4);
+		object = slot->pObject_c_;
+		if (object == 0) return 0;
+		SetNPCPosition_02040774((struct NPC_0203d028_15*)object, x, y, z);
 		return 1;
 	default:
 		return 0;

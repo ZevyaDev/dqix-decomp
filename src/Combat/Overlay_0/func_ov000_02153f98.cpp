@@ -19,36 +19,36 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle
 
 extern struct Struct_ov000_02182b24 gInitialCandidateCombatantIndices_ov000_02182b24;
 
-// USA: func_ov000_02153f98
-extern "C" ARM int func_ov000_02153f98(struct Random* arg0, int arg1, int arg2, short* arg3) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov000_02153f98* var1 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)arg2);
-    if (var1 == NULL) {
+// USA: PickAllyActionTarget_ov000_02153f98
+extern "C" ARM int PickAllyActionTarget_ov000_02153f98(struct Random* battle, int actorIndex, int actionId, short* targetIndices) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov000_02153f98* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)actionId);
+    if (actionData == NULL) {
         return 0;
     }
-    if (GetPartyMemberBaseByIndex_0200ff1c(var0, arg1) == NULL) {
+    if (GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex) == NULL) {
         return 0;
     }
-    unsigned int var2 = var1->targetScope_17_4_;
-    int var3 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, arg3, 8, 1);
-    if (var2 == 2) {
-        *arg3 = arg3[NextRandomMax(arg0, var3)];
-        var3 = 1;
-    } else if (var2 == 8) {
-        struct Struct_ov000_02182b24 var4 = gInitialCandidateCombatantIndices_ov000_02182b24;
-        short var5 = 0;
-        short* var6 = var4.combatantIndices_0_;
-        for (int var7 = 0; var7 < var3; var7++) {
-            if (arg1 != arg3[var7]) {
-                var6[var5] = arg3[var7];
-                var5++;
+    unsigned int targetScope = actionData->targetScope_17_4_;
+    int count = CollectPartyCombatantIndices_ov000_0215e9fc(battle, targetIndices, 8, 1);
+    if (targetScope == 2) {
+        *targetIndices = targetIndices[NextRandomMax(battle, count)];
+        count = 1;
+    } else if (targetScope == 8) {
+        struct Struct_ov000_02182b24 candidateIndices = gInitialCandidateCombatantIndices_ov000_02182b24;
+        short candidateCount = 0;
+        short* candidateIndexList = candidateIndices.combatantIndices_0_;
+        for (int i = 0; i < count; i++) {
+            if (actorIndex != targetIndices[i]) {
+                candidateIndexList[candidateCount] = targetIndices[i];
+                candidateCount++;
             }
         }
-        *arg3 = var6[NextRandomMax(arg0, var5)];
-        var3 = 1;
+        *targetIndices = candidateIndexList[NextRandomMax(battle, candidateCount)];
+        count = 1;
     } else {
-        *arg3 = arg1;
-        var3 = 1;
+        *targetIndices = actorIndex;
+        count = 1;
     }
-    return var3;
+    return count;
 }

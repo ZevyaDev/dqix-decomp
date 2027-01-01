@@ -12,7 +12,7 @@ struct Struct_0208f588 {
     void* pFileData_4_;
     unsigned int fileSize_8_;
     void* pAllocator_c_;
-    int unknown_10_;
+    int isCopiedToAllocator_10_;
     int unknown_14_;
     int unknown_18_;
     int packageID_1c_;
@@ -30,15 +30,15 @@ struct Struct_0208f588_3 {
 };
 
 struct Struct_0208f588_4 {
-    void* unknown_0_;
-    unsigned int unknown_4_;
-    struct Struct_02000c9c_26 unknown_8_;
+    void* pChrFileData_0_;
+    unsigned int chrFileSize_4_;
+    struct Struct_02000c9c_26 obj3D_8_;
     unsigned char isLoaded_b4_;
-    unsigned char unknown_b5_;
+    unsigned char isPlacementPending_b5_;
 };
 
 struct Struct_020e8d54 {
-    char unknown_0_[0x28];
+    char path_0_[0x28];
 };
 
 extern const struct Struct_020e8d54 gGrottoEntranceModelPath_020e8d54;
@@ -47,46 +47,46 @@ extern "C" struct Struct_0208f588_3* GetZone3D_02012fe4(void);
 struct ObjectArchiveLoadInfo;
 
 
-// USA: func_0208f588
-extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* arg1, char* arg2) {
-    unsigned int var0;
-    struct Struct_020e8d54 var1;
-    struct Struct_0208f588 var2;
-    void* var3;
+// USA: LoadGrottoEntrance_0208f588
+extern "C" ARM int LoadGrottoEntrance_0208f588(struct Struct_0208f588_4* grottoEntrance, SafeAllocator* allocator, char* textureArena) {
+    unsigned int chrFileSize;
+    struct Struct_020e8d54 modelPath;
+    struct Struct_0208f588 loadInfo;
+    void* chrFileData;
 
-    arg0->isLoaded_b4_ = 0;
-    ((Object3D*)&arg0->unknown_8_)->Destroy();
-    ((Object3D*)&arg0->unknown_8_)->Initialize();
+    grottoEntrance->isLoaded_b4_ = 0;
+    ((Object3D*)&grottoEntrance->obj3D_8_)->Destroy();
+    ((Object3D*)&grottoEntrance->obj3D_8_)->Initialize();
     if (GetZone3D_02012fe4()->pMapListEntry_8_->zoneType_c_0_ != 0) {
         return 0;
     }
 
-    var1 = gGrottoEntranceModelPath_020e8d54;
-    var3 = LoadFileIntoNewAllocation(var1.unknown_0_, &(*arg1), &var0);
-    if (var3 == 0) {
+    modelPath = gGrottoEntranceModelPath_020e8d54;
+    chrFileData = LoadFileIntoNewAllocation(modelPath.path_0_, &(*allocator), &chrFileSize);
+    if (chrFileData == 0) {
         return 0;
     }
-    unsigned int var4 = var0;
-    arg0->unknown_0_ = var3;
-    arg0->unknown_4_ = var4;
-    arg0->isLoaded_b4_ = 1;
-    arg0->unknown_b5_ = 1;
+    unsigned int loadedFileSize = chrFileSize;
+    grottoEntrance->pChrFileData_0_ = chrFileData;
+    grottoEntrance->chrFileSize_4_ = loadedFileSize;
+    grottoEntrance->isLoaded_b4_ = 1;
+    grottoEntrance->isPlacementPending_b5_ = 1;
 
-    var2.unknown_0_ = 0;
-    var2.pFileData_4_ = 0;
-    var2.fileSize_8_ = 0;
-    var2.unknown_10_ = 0;
-    var2.unknown_14_ = 0;
-    var2.unknown_18_ = 0;
-    var2.packageID_1c_ = 0;
-    var2.pAllocator_c_ = arg1;
-    var2.pFileData_4_ = arg0->unknown_0_;
-    var2.fileSize_8_ = arg0->unknown_4_;
+    loadInfo.unknown_0_ = 0;
+    loadInfo.pFileData_4_ = 0;
+    loadInfo.fileSize_8_ = 0;
+    loadInfo.isCopiedToAllocator_10_ = 0;
+    loadInfo.unknown_14_ = 0;
+    loadInfo.unknown_18_ = 0;
+    loadInfo.packageID_1c_ = 0;
+    loadInfo.pAllocator_c_ = allocator;
+    loadInfo.pFileData_4_ = grottoEntrance->pChrFileData_0_;
+    loadInfo.fileSize_8_ = grottoEntrance->chrFileSize_4_;
 
-    ((TextureArena*)(arg2))->Restore();
-    ((Object3D*)&arg0->unknown_8_)->Initialize();
-    ((Object3D*)&arg0->unknown_8_)->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&var2);
-    ((Object3D*)&arg0->unknown_8_)->MakeHidden();
-    ((TextureArena*)(arg2))->Save();
+    ((TextureArena*)(textureArena))->Restore();
+    ((Object3D*)&grottoEntrance->obj3D_8_)->Initialize();
+    ((Object3D*)&grottoEntrance->obj3D_8_)->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&loadInfo);
+    ((Object3D*)&grottoEntrance->obj3D_8_)->MakeHidden();
+    ((TextureArena*)(textureArena))->Save();
     return 1;
 }

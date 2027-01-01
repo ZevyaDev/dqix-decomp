@@ -5,42 +5,42 @@ extern short gInitialEnemyCombatantIndices_ov000_02182c14[8];
 extern short gInitialCandidateCombatantIndices_ov000_02182b84[8];
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(struct Random* battle, short* indices, int maxCount, int filterFlags);
 
-// USA: func_ov000_02153d78
-extern "C" ARM void func_ov000_02153d78(struct Random* arg0, int arg1, short* arg2) {
-    short var0[8];
-    unsigned short* var1 = (unsigned short*)var0;
-    unsigned short* var2 = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182c14;
-    int var3 = 8;
+// USA: PickRandomOtherEnemyIndex_ov000_02153d78
+extern "C" ARM void PickRandomOtherEnemyIndex_ov000_02153d78(struct Random* battle, int actorIndex, short* enemyIndex) {
+    short enemyIndices[8];
+    unsigned short* destination = (unsigned short*)enemyIndices;
+    unsigned short* source = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182c14;
+    int remaining = 8;
     do {
-        *var1 = *var2;
-        var1++;
-        var2++;
-    } while (--var3);
-    short* var4 = var0;
-    int var5 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0, var4, 8, 1);
+        *destination = *source;
+        destination++;
+        source++;
+    } while (--remaining);
+    short* enemyIndexList = enemyIndices;
+    int enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndexList, 8, 1);
 
-    short var6[8];
-    int var7 = 8;
-    unsigned short* var8 = (unsigned short*)var6;
-    unsigned short* var9 = (unsigned short*)gInitialCandidateCombatantIndices_ov000_02182b84;
+    short candidateIndices[8];
+    int candidateRemaining = 8;
+    unsigned short* candidateDestination = (unsigned short*)candidateIndices;
+    unsigned short* candidateSource = (unsigned short*)gInitialCandidateCombatantIndices_ov000_02182b84;
     do {
-        *var8 = *var9;
-        var8++;
-        var9++;
-    } while (--var7);
-    short* var10 = var6;
+        *candidateDestination = *candidateSource;
+        candidateDestination++;
+        candidateSource++;
+    } while (--candidateRemaining);
+    short* candidateIndexList = candidateIndices;
 
-    int var11 = 0;
-    for (int var12 = 0; var12 < var5; var12++) {
-        if (arg1 != var4[var12]) {
-            var10[var11] = var4[var12];
-            var11++;
+    int candidateCount = 0;
+    for (int i = 0; i < enemyCount; i++) {
+        if (actorIndex != enemyIndexList[i]) {
+            candidateIndexList[candidateCount] = enemyIndexList[i];
+            candidateCount++;
         }
     }
-    if (var11 <= 0) {
-        *arg2 = (short)arg1;
+    if (candidateCount <= 0) {
+        *enemyIndex = (short)actorIndex;
         return;
     }
-    int var13 = NextRandomMax(arg0, var11);
-    *arg2 = var10[var13];
+    int position = NextRandomMax(battle, candidateCount);
+    *enemyIndex = candidateIndexList[position];
 }

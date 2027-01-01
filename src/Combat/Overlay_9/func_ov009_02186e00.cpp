@@ -88,7 +88,7 @@ struct Struct_ov003_0215f4e4_2 {
     const char* pLabel_4_;
     const char* pShiftedLabel_8_;
     unsigned char layoutMask_c_;
-    unsigned char keyKind_d_;
+    unsigned char keyAction_d_;
     unsigned char sizeType_e_;
     unsigned char unknown_f_;
     char unknown_10_[4];

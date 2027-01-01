@@ -9,22 +9,22 @@ struct Struct_020a8f70 {
 
 #pragma optimize_for_size off
 
-// USA: func_020a8f70
-extern "C" ARM int func_020a8f70(struct Struct_020a8f70* arg0, Type_020a8f70 arg1) {
-    int var0;
-    char* var1 = arg0->pEntries_4_;
-    if (var1 == 0) goto fail;
-    var0 = arg0->entryCount_0_0_;
-    if (var0 != 0 && arg1 != 0) goto doloop;
+// USA: ForEachMonsterBattleDataOverride_020a8f70
+extern "C" ARM int ForEachMonsterBattleDataOverride_020a8f70(struct Struct_020a8f70* overrides, Type_020a8f70 callback) {
+    int count;
+    char* battleDataOverride = overrides->pEntries_4_;
+    if (battleDataOverride == 0) goto fail;
+    count = overrides->entryCount_0_0_;
+    if (count != 0 && callback != 0) goto doloop;
 fail:
     return 0;
 doloop:
     {
-        int var2 = 0;
-        while (var2 < var0) {
-            arg1(arg0, var1);
-            var2++;
-            var1 += 64;
+        int i = 0;
+        while (i < count) {
+            callback(overrides, battleDataOverride);
+            i++;
+            battleDataOverride += 64;
         }
     }
     return 1;

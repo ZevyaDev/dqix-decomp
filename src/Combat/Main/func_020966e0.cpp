@@ -1,26 +1,26 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
-struct Struct_020966e0 { char unknown_0_[0x220]; unsigned char unknown_220_, unknown_221_, unknown_222_, unknown_223_, unknown_224_, unknown_225_, unknown_226_; char unknown_227_[9]; unsigned char wasTouchPaused_230_; };
+struct Struct_020966e0 { char unknown_0_[0x220]; unsigned char touchStartX_220_, touchStartY_221_, touchX_222_, touchY_223_, isTouchActive_224_, isTouchHeld_225_, isTouchValid_226_; char unknown_227_[9]; unsigned char wasTouchPaused_230_; };
 extern "C" void UpdateTouchDragDirection_02096a20(Struct_020966e0*);
-// USA: func_020966e0
-extern "C" ARM void func_020966e0(Struct_020966e0* arg0) {
-    if (g_touchInput.paused_) { arg0->wasTouchPaused_230_ = 1; return; }
-    if (arg0->wasTouchPaused_230_) { arg0->wasTouchPaused_230_ = 0; g_touchInput.RefreshState(); }
+// USA: UpdateTouchDrag_020966e0
+extern "C" ARM void UpdateTouchDrag_020966e0(Struct_020966e0* arrowSprites) {
+    if (g_touchInput.paused_) { arrowSprites->wasTouchPaused_230_ = 1; return; }
+    if (arrowSprites->wasTouchPaused_230_) { arrowSprites->wasTouchPaused_230_ = 0; g_touchInput.RefreshState(); }
     if (g_touchInput.isSavedPressPointValid_) return;
-    int var0, var1;
-    g_touchInput.GetTouchPoint(&var0, &var1);
-    int var2 = g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld;
-    int var3 = g_touchInput.timeHeld_;
-    if (!var2) arg0->unknown_226_ = 1;
-    if (!arg0->unknown_226_) return;
-    if (arg0->unknown_224_) {
-        arg0->unknown_222_ = var0; arg0->unknown_223_ = var1; UpdateTouchDragDirection_02096a20(arg0);
-        if (!var2) arg0->unknown_224_ = 0;
-    } else if (var2 && !g_touchInput.IsTouchPointAtEdge()) {
-        arg0->unknown_222_ = var0; arg0->unknown_220_ = arg0->unknown_222_;
-        arg0->unknown_223_ = var1; arg0->unknown_221_ = arg0->unknown_223_;
-        arg0->unknown_224_ = 1;
+    int touchX, touchY;
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
+    int isHeld = g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld;
+    int timeHeld = g_touchInput.timeHeld_;
+    if (!isHeld) arrowSprites->isTouchValid_226_ = 1;
+    if (!arrowSprites->isTouchValid_226_) return;
+    if (arrowSprites->isTouchActive_224_) {
+        arrowSprites->touchX_222_ = touchX; arrowSprites->touchY_223_ = touchY; UpdateTouchDragDirection_02096a20(arrowSprites);
+        if (!isHeld) arrowSprites->isTouchActive_224_ = 0;
+    } else if (isHeld && !g_touchInput.IsTouchPointAtEdge()) {
+        arrowSprites->touchX_222_ = touchX; arrowSprites->touchStartX_220_ = arrowSprites->touchX_222_;
+        arrowSprites->touchY_223_ = touchY; arrowSprites->touchStartY_221_ = arrowSprites->touchY_223_;
+        arrowSprites->isTouchActive_224_ = 1;
     }
-    if (arg0->unknown_225_) { if (!var2) arg0->unknown_225_ = 0; }
-    else if (var2 && var3>= 5) arg0->unknown_225_ = 1;
+    if (arrowSprites->isTouchHeld_225_) { if (!isHeld) arrowSprites->isTouchHeld_225_ = 0; }
+    else if (isHeld && timeHeld>= 5) arrowSprites->isTouchHeld_225_ = 1;
 }

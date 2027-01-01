@@ -7,7 +7,7 @@
 #include "std_library_functions.h"
 
 extern "C" void SetNextTextWindow_ov012_021893b4(void* profileMenu, int windowId, int x, int y);
-extern "C" void func_ov012_0218a844(void* arg0, void* arg1, int arg2);
+extern "C" void BuildProfileAccoladeText_ov012_0218a844(void* profileMenu, void* buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov012_0218a7a0(char* arg0)
 
     memset(((struct Struct_ov012_0218a7a0*)(arg0 + 0x1000))->pTextBuffer_374_, 0, LOW_REGION(0x800, 0x960));
 
-    func_ov012_0218a844(arg0, ((struct Struct_ov012_0218a7a0*)(arg0 + 0x1000))->pTextBuffer_374_, 0);
+    BuildProfileAccoladeText_ov012_0218a844(arg0, ((struct Struct_ov012_0218a7a0*)(arg0 + 0x1000))->pTextBuffer_374_, 0);
 
     unsigned short var1 = *(unsigned short*)(arg0 + LOW_REGION(0x1400 + 0x1c, 0x1300 + 0xc4));
     unsigned int var2 = ((unsigned int)var1 << 16) >> 21;

@@ -10,7 +10,7 @@ struct BattleAction_ov000_0215440c;
 struct ActionTarget_ov000_021600f8;
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" int IsCombatantImmobile_02048bd0(unsigned char* combatant);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" int CollectCombatantBACTEntries_02048ae0(void* combatant, int actionId, void* entries, int maxCount);
 
 // USA: func_ov025_021dfa9c

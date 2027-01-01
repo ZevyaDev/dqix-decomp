@@ -12,7 +12,7 @@ struct Struct_020707c8 {
     char unknown_5_[3];
     int unknown_8_;
     float level_c_;
-    int clearFadeFrames_10_;
+    int fadeToClearFrames_10_;
 };
 
 // USA: UpdateColorFade_020707c8
@@ -30,8 +30,8 @@ extern "C" ARM void UpdateColorFade_020707c8(struct Struct_020707c8* colorFade) 
     }
     DrawColorFade_0207051c(colorFade, colorFade->color_2_, (int)colorFade->level_c_);
     if (colorFade->unknown_8_ > 0) return;
-    if (colorFade->clearFadeFrames_10_ <= 0) return;
-    colorFade->unknown_8_ = (int)((float)colorFade->clearFadeFrames_10_ * 16.66699981689453f);
+    if (colorFade->fadeToClearFrames_10_ <= 0) return;
+    colorFade->unknown_8_ = (int)((float)colorFade->fadeToClearFrames_10_ * 16.66699981689453f);
     colorFade->targetLevel_4_ = 1;
-    colorFade->clearFadeFrames_10_ = 0;
+    colorFade->fadeToClearFrames_10_ = 0;
 }

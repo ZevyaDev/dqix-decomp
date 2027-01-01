@@ -73,7 +73,7 @@ struct Struct_ov009_02189a4c {
 extern const char* data_020f285c;
 extern const char* gBannedWordListPath_020f2858;
 extern char gCentSignReplacementText_ov009_0218aca0[];
-extern "C" void func_ov009_021847ec(Struct_ov009_02189a4c_5*);
+extern "C" void InitBannedWordChecker_ov009_021847ec(Struct_ov009_02189a4c_5*);
 extern "C" int func_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" Struct_ov009_02186e00* FindFontGlyph_0204254c(int, int);
@@ -110,7 +110,7 @@ extern "C" ARM void CheckCompanionCreationName_ov009_02189a4c(Struct_ov009_02184
     if (!*nameText) return;
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-        func_ov009_021847ec((&menu->bannedWordChecker_fc_));
+        InitBannedWordChecker_ov009_021847ec((&menu->bannedWordChecker_fc_));
     fileSizes[0] = 0;
     fileSizes[1] = 0;
     LoadFileIntoMemory(data_020f285c, g_fileScratchSpace, &fileSizes[0]);

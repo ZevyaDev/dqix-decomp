@@ -7,7 +7,7 @@ struct Struct_020813ec_3 {
     short width_e_;
     short height_10_;
     unsigned char palette_12_0_ : 4;
-    unsigned char unknown_12_4_ : 4;
+    unsigned char isTransparent_12_4_ : 4;
     char unknown_13_[2];
     unsigned char flags_15_;
 };
@@ -23,12 +23,12 @@ struct Struct_02081498 {
 };
 extern "C" void DrawMenuLayoutWindowHorizontalLines_02081530(void* menuLayout, void* textWindow, struct Struct_02081498* windowEntry);
 
-// USA: func_02081498
-extern "C" ARM void func_02081498(void* arg0, void* arg1, struct Struct_020813ec_3* arg2) {
-    int var0 = (arg2->flags_15_ & 2) != 0;
-    OpenEmptyTextWindow_0204f174(arg1, arg2->tileX_a_, arg2->tileY_c_, arg2->width_e_, arg2->height_10_, arg2->palette_12_0_, arg2->unknown_12_4_, var0, 0);
-    if (arg2->flags_15_ & 1) {
-        DrawTextWindowPageArrows_0204fae8(arg1);
+// USA: OpenEmptyMenuLayoutWindow_02081498
+extern "C" ARM void OpenEmptyMenuLayoutWindow_02081498(void* menuLayout, void* textWindow, struct Struct_020813ec_3* windowEntry) {
+    int isFrameless = (windowEntry->flags_15_ & 2) != 0;
+    OpenEmptyTextWindow_0204f174(textWindow, windowEntry->tileX_a_, windowEntry->tileY_c_, windowEntry->width_e_, windowEntry->height_10_, windowEntry->palette_12_0_, windowEntry->isTransparent_12_4_, isFrameless, 0);
+    if (windowEntry->flags_15_ & 1) {
+        DrawTextWindowPageArrows_0204fae8(textWindow);
     }
-    DrawMenuLayoutWindowHorizontalLines_02081530(arg0, arg1, (struct Struct_02081498*)arg2);
+    DrawMenuLayoutWindowHorizontalLines_02081530(menuLayout, textWindow, (struct Struct_02081498*)windowEntry);
 }

@@ -9,7 +9,7 @@ extern "C" int GetSkillMagicalMendingBonus_020861d0(unsigned char* memberData);
 extern "C" int GetSkillMagicalMightBonus_0208623c(unsigned char* memberData);
 extern "C" int GetSkillMaxHPBonus_020862a8(unsigned char* memberData);
 extern "C" int GetSkillMaxMPBonus_02086314(unsigned char* memberData);
-extern "C" unsigned int func_02084e4c(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" unsigned int LimitGainToMaximum_02084e4c(unsigned int memberData, unsigned int total, unsigned int gain, unsigned int maximum);
 
 struct Struct_02084a64 {
     unsigned int unknown_0_0_ : 10;
@@ -41,7 +41,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 421: {
         int strengthSkillBonus = GetSkillStrengthBonus_02085fb4(memberData);
         int strengthTotal = strengthSkillBonus + ((struct Struct_02084a64*)(memberData + 0x91c - Enum_02084a64_0))->unknown_0_0_ + seedBonus->strengthAgilityAndResilience_0_.unknown_0_0_;
-        unsigned int strengthGain = func_02084e4c((unsigned int)memberData, strengthTotal, 2, 999);
+        unsigned int strengthGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, strengthTotal, 2, 999);
         seedBonus->strengthAgilityAndResilience_0_.unknown_0_0_ += strengthGain;
         gain = strengthGain;
         break;
@@ -49,7 +49,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 423: {
         int agilitySkillBonus = GetSkillAgilityBonus_02086020(memberData);
         int agilityTotal = agilitySkillBonus + ((struct Struct_02084a64*)(memberData + 0x91c - Enum_02084a64_0))->unknown_1_2_ + seedBonus->strengthAgilityAndResilience_0_.unknown_1_2_;
-        unsigned int agilityGain = func_02084e4c((unsigned int)memberData, agilityTotal, 2, 999);
+        unsigned int agilityGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, agilityTotal, 2, 999);
         seedBonus->strengthAgilityAndResilience_0_.unknown_1_2_ += agilityGain;
         gain = agilityGain;
         break;
@@ -57,7 +57,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 424: {
         int resilienceSkillBonus = GetSkillResilienceBonus_0208608c(memberData);
         int resilienceTotal = resilienceSkillBonus + ((struct Struct_02084a64*)(memberData + 0x91c - Enum_02084a64_0))->unknown_2_4_ + seedBonus->strengthAgilityAndResilience_0_.unknown_2_4_;
-        unsigned int resilienceGain = func_02084e4c((unsigned int)memberData, resilienceTotal, 2, 999);
+        unsigned int resilienceGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, resilienceTotal, 2, 999);
         seedBonus->strengthAgilityAndResilience_0_.unknown_2_4_ += resilienceGain;
         gain = resilienceGain;
         break;
@@ -65,7 +65,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 422: {
         int deftnessSkillBonus = GetSkillDeftnessBonus_020860f8(memberData);
         int deftnessTotal = deftnessSkillBonus + ((struct Struct_02084a64*)(memberData + 0x920 - Enum_02084a64_0))->unknown_0_0_ + seedBonus->deftnessCharmAndMagicalMending_4_.unknown_0_0_;
-        unsigned int deftnessGain = func_02084e4c((unsigned int)memberData, deftnessTotal, 2, 999);
+        unsigned int deftnessGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, deftnessTotal, 2, 999);
         seedBonus->deftnessCharmAndMagicalMending_4_.unknown_0_0_ += deftnessGain;
         gain = deftnessGain;
         break;
@@ -73,7 +73,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 428: {
         int charmSkillBonus = GetSkillCharmBonus_02086164(memberData);
         int charmTotal = charmSkillBonus + ((struct Struct_02084a64*)(memberData + 0x920 - Enum_02084a64_0))->unknown_1_2_ + seedBonus->deftnessCharmAndMagicalMending_4_.unknown_1_2_;
-        unsigned int charmGain = func_02084e4c((unsigned int)memberData, charmTotal, 2, 999);
+        unsigned int charmGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, charmTotal, 2, 999);
         seedBonus->deftnessCharmAndMagicalMending_4_.unknown_1_2_ += charmGain;
         gain = charmGain;
         break;
@@ -81,7 +81,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 426: {
         int magicalMendingSkillBonus = GetSkillMagicalMendingBonus_020861d0(memberData);
         int magicalMendingTotal = magicalMendingSkillBonus + ((struct Struct_02084a64*)(memberData + 0x920 - Enum_02084a64_0))->unknown_2_4_ + seedBonus->deftnessCharmAndMagicalMending_4_.unknown_2_4_;
-        unsigned int magicalMendingGain = func_02084e4c((unsigned int)memberData, magicalMendingTotal, 2, 999);
+        unsigned int magicalMendingGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, magicalMendingTotal, 2, 999);
         seedBonus->deftnessCharmAndMagicalMending_4_.unknown_2_4_ += magicalMendingGain;
         gain = magicalMendingGain;
         break;
@@ -89,7 +89,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 425: {
         int magicalMightSkillBonus = GetSkillMagicalMightBonus_0208623c(memberData);
         int magicalMightTotal = magicalMightSkillBonus + ((struct Struct_02084a64*)(memberData + 0x924 - Enum_02084a64_0))->unknown_0_0_ + seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_0_0_;
-        unsigned int magicalMightGain = func_02084e4c((unsigned int)memberData, magicalMightTotal, 2, 999);
+        unsigned int magicalMightGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, magicalMightTotal, 2, 999);
         seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_0_0_ += magicalMightGain;
         gain = magicalMightGain;
         break;
@@ -97,7 +97,7 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 262: {
         int maxHPSkillBonus = GetSkillMaxHPBonus_020862a8(memberData);
         int maxHPTotal = maxHPSkillBonus + ((struct Struct_02084a64*)(memberData + 0x924 - Enum_02084a64_0))->unknown_1_2_ + seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_1_2_;
-        unsigned int maxHPGain = func_02084e4c((unsigned int)memberData, maxHPTotal, 3, 999);
+        unsigned int maxHPGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, maxHPTotal, 3, 999);
         seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_1_2_ += maxHPGain;
         gain = maxHPGain;
         break;
@@ -105,14 +105,14 @@ extern "C" ARM int ApplySeed_02084a64(unsigned char* memberData, int actionId) {
     case 263: {
         int maxMPSkillBonus = GetSkillMaxMPBonus_02086314(memberData);
         int maxMPTotal = maxMPSkillBonus + ((struct Struct_02084a64*)(memberData + 0x924 - Enum_02084a64_0))->unknown_2_4_ + seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_2_4_;
-        unsigned int maxMPGain = func_02084e4c((unsigned int)memberData, maxMPTotal, 3, 999);
+        unsigned int maxMPGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, maxMPTotal, 3, 999);
         seedBonus->magicalMightMaxHPAndMaxMP_8_.unknown_2_4_ += maxMPGain;
         gain = maxMPGain;
         break;
     }
     case 427: {
         unsigned short skillPoints = *(unsigned short*)(memberData + 0x564);
-        unsigned int skillPointGain = func_02084e4c((unsigned int)memberData, skillPoints, 2, 2600);
+        unsigned int skillPointGain = LimitGainToMaximum_02084e4c((unsigned int)memberData, skillPoints, 2, 2600);
         unsigned short addedSkillPoints = (unsigned short)skillPointGain;
         *(unsigned short*)(memberData + 0x564) = *(unsigned short*)(memberData + 0x564) + addedSkillPoints;
         gain = skillPointGain;

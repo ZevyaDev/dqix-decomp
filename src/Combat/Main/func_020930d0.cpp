@@ -17,8 +17,8 @@ extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" unsigned int func_02092cd0(Struct_02092cd0* arg0, int arg1);
-extern "C" int func_02092d18(Struct_02092cd0* arg0, int arg1);
+extern "C" unsigned int CountCallToArmsAnswers_02092cd0(Struct_02092cd0* callToArms, int answer);
+extern "C" int FindMemberIndexByCallToArmsAnswer_02092d18(Struct_02092cd0* callToArms, int answer);
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" int CountPartyMembersInBattle_020a35f8(unsigned char* battleSetup);
 
@@ -88,7 +88,7 @@ extern "C" ARM void UpdateCallToArmsWait_020930d0(struct Struct_02092cd0* callTo
     }
 
     if (subStep == 1) {
-        answerCount = func_02092cd0(callToArms, 1);
+        answerCount = CountCallToArmsAnswers_02092cd0(callToArms, 1);
         totalMemberCount = 0;
         for (i = 0; i < 4; i++) {
             if (gameState->GetPartyMemberByIndex(i)) totalMemberCount++;
@@ -110,8 +110,8 @@ extern "C" ARM void UpdateCallToArmsWait_020930d0(struct Struct_02092cd0* callTo
             if (callToArms->messageDelay_32_ != 0) return;
             ResetMessageWindow_02043204((char*)messageWindow);
             int messageIndex;
-            int noAnswerCount = func_02092cd0(callToArms, 0);
-            int sameBattleCount = func_02092cd0(callToArms, 5);
+            int noAnswerCount = CountCallToArmsAnswers_02092cd0(callToArms, 0);
+            int sameBattleCount = CountCallToArmsAnswers_02092cd0(callToArms, 5);
             if (noAnswerCount == 4 && absentMemberCount == 0) {
                 messageIndex = 8;
             } else {
@@ -154,10 +154,10 @@ extern "C" ARM void UpdateCallToArmsWait_020930d0(struct Struct_02092cd0* callTo
             callToArms->hasNothingHappened_3b_ = 0;
             QueueNotice_02094030(noticeQueue, 0x4e24, -1, 0);
         }
-        if (func_02092cd0(callToArms, 2) > 1) {
-            QueueNotice_02094030(noticeQueue, 0x4e22, -1, func_02092d18(callToArms, 2));
-        } else if (func_02092cd0(callToArms, 2) == 1) {
-            QueueNotice_02094030(noticeQueue, 0x4e21, -1, func_02092d18(callToArms, 2));
+        if (CountCallToArmsAnswers_02092cd0(callToArms, 2) > 1) {
+            QueueNotice_02094030(noticeQueue, 0x4e22, -1, FindMemberIndexByCallToArmsAnswer_02092d18(callToArms, 2));
+        } else if (CountCallToArmsAnswers_02092cd0(callToArms, 2) == 1) {
+            QueueNotice_02094030(noticeQueue, 0x4e21, -1, FindMemberIndexByCallToArmsAnswer_02092d18(callToArms, 2));
         }
         for (unsigned char k = 0; k < 4; k++) {
             if (((struct Struct_020930d0_2*)gameState)->callToArmsAnswers_7f76_[k] == 4) {

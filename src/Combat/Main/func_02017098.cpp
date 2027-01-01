@@ -26,12 +26,12 @@ struct Struct_02017098_5 {
 struct Struct_02017098_4 {
     unsigned short containerId_0_;
     short state_2_;
-    short breakTimer_4_;
+    short breakTicks_4_;
     char unknown_6_[0x24 - 0x06];
     Vector3i position_24_;
     char unknown_30_[0x118 - 0x30];
-    struct Struct_02017098_5 fragments_118_[4];
-    Vector3i fragmentVelocities_338_[4];
+    struct Struct_02017098_5 pieces_118_[4];
+    Vector3i pieceVelocities_338_[4];
 };
 
 // USA: BreakPotOrBarrel_02017098
@@ -45,12 +45,12 @@ extern "C" ARM void BreakPotOrBarrel_02017098(struct Zone3D_02017098* zone, int 
 
     fix32_t angle = 0x4b5c;
     for (int i = 0; i < 4; i++) {
-        struct Struct_02017098_5* fragment = &potOrBarrel->fragments_118_[i];
-        fragment->position_1c_ = potOrBarrel->position_24_;
+        struct Struct_02017098_5* piece = &potOrBarrel->pieces_118_[i];
+        piece->position_1c_ = potOrBarrel->position_24_;
         int velocityX = FIX32_MULTIPLY(fix32sin(angle), 0x80);
         int velocityY = _ffix(_fmul(4.0f, _fflt(0x80)));
         int velocityZ = FIX32_MULTIPLY(fix32cos(angle), 0x80);
-        SetVector3iComponents_020130a8(&potOrBarrel->fragmentVelocities_338_[i], velocityX, velocityY, velocityZ);
+        SetVector3iComponents_020130a8(&potOrBarrel->pieceVelocities_338_[i], velocityX, velocityY, velocityZ);
         angle = fix32ReduceAngle0To2Pi(angle + 0x1922);
     }
 
@@ -64,7 +64,7 @@ extern "C" ARM void BreakPotOrBarrel_02017098(struct Zone3D_02017098* zone, int 
         }
     }
 
-    potOrBarrel->breakTimer_4_ = 0;
+    potOrBarrel->breakTicks_4_ = 0;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

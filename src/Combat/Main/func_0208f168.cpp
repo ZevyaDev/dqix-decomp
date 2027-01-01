@@ -59,13 +59,13 @@ extern "C" ARM void BuildFieldItemSpotMarkers_0208f168(struct Struct_0208f168* i
     }
 
     void* zone = GetZone3D_02012fe4();
-    char* currentMap = *(char**)((char*)zone + 8);
+    char* mapListEntry = *(char**)((char*)zone + 8);
     struct Struct_0208f168_5* fieldItemSpots = (struct Struct_0208f168_5*)GetFieldItemSpots_0208e0a8();
 
-    if (currentMap == 0) {
+    if (mapListEntry == 0) {
         return;
     }
-    if (HasFieldItemSpots_0208e824(fieldItemSpots, currentMap + 5) == 0) {
+    if (HasFieldItemSpots_0208e824(fieldItemSpots, mapListEntry + 5) == 0) {
         return;
     }
 

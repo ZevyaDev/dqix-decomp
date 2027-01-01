@@ -6,11 +6,11 @@ struct Struct_020a059c {
     unsigned int unknown_22_0_ : 16;
 };
 
-// USA: func_020a059c
-extern "C" ARM void func_020a059c(struct Struct_020a059c* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->dqvcUpdateCount_20_0_ + arg1;
-    if (var0 > 0xffff) {
-        var0 = 0xffff;
+// USA: AddDQVCUpdateCount_020a059c
+extern "C" ARM void AddDQVCUpdateCount_020a059c(struct Struct_020a059c* records, unsigned int count) {
+    unsigned int newCount = records->dqvcUpdateCount_20_0_ + count;
+    if (newCount > 0xffff) {
+        newCount = 0xffff;
     }
-    arg0->dqvcUpdateCount_20_0_ = var0;
+    records->dqvcUpdateCount_20_0_ = newCount;
 }

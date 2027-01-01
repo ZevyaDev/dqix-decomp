@@ -37,7 +37,7 @@ struct Struct_0208f3b4;
 
 extern "C" Struct_0208e7a4* GetFieldItemSpots_0208e0a8(void);
 extern "C" Struct_ov017_021d3950* GetFieldItemSpotByIndex_020120b8(char* gameState, int spotIndex);
-extern "C" Struct_ov017_021d3950_2* func_0208e7a4(Struct_0208e7a4* arg0, unsigned int arg1);
+extern "C" Struct_ov017_021d3950_2* FindMapSpotBySpotIndex_0208e7a4(Struct_0208e7a4* fieldItemSpots, unsigned int spotIndex);
 extern "C" Struct_0208f3b4* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" void RemoveFieldItemSpotMarker_0208f3b4(Struct_0208f3b4* itemSpotMarkers, int markerId);
 
@@ -49,7 +49,7 @@ extern "C" ARM int TakeFieldItemSpotItems_ov017_021d3950(Struct_ov017_021d3950_3
     if (itemSpot != NULL && (packetBody->itemMask_2_ & itemSpot->itemMask_2_1_) != 0) {
         itemSpot->itemMask_2_1_ = ~packetBody->itemMask_2_ & itemSpot->itemMask_2_1_;
         itemSpot->respawnCountdown_0_0_ = itemSpot->respawnPeriod_3_1_ * 30;
-        Struct_ov017_021d3950_2* takenMapSpot = func_0208e7a4(fieldItemSpots, packetBody->spotIndex_3_);
+        Struct_ov017_021d3950_2* takenMapSpot = FindMapSpotBySpotIndex_0208e7a4(fieldItemSpots, packetBody->spotIndex_3_);
         if (takenMapSpot == NULL) {
             return 1;
         }

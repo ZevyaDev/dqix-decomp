@@ -17,31 +17,31 @@ struct Struct_0205e4f8 {
 
 struct Struct_0205e4f8_2 {
     unsigned char unknown_0_[0x10];
-    unsigned char unknown_10_;
+    unsigned char slotKind_10_;
     unsigned char unknown_11_[0x14 - 0x11];
 };
 
-// USA: func_0205e4f8
-extern "C" ARM int func_0205e4f8(void* arg0, int arg1) {
-    int var0 = 0;
+// USA: HasUnsentPacketOfKind_0205e4f8
+extern "C" ARM int HasUnsentPacketOfKind_0205e4f8(void* packetQueue, int kind) {
+    int isFound = 0;
     SaveAndDisableVCounterInterrupt_020d8654();
-    struct Struct_0205e4f8* var1 = *(struct Struct_0205e4f8**)((char*)arg0 + 0x150c);
-    while (var1 != NULL) {
-        if (var1->kind_0_ == arg1) {
-            var0 = 1;
+    struct Struct_0205e4f8* node = *(struct Struct_0205e4f8**)((char*)packetQueue + 0x150c);
+    while (node != NULL) {
+        if (node->kind_0_ == kind) {
+            isFound = 1;
             break;
         }
-        var1 = var1->pNext_18_;
+        node = node->pNext_18_;
     }
-    if (!var0) {
-        struct Struct_0205e4f8_2* var2 = (struct Struct_0205e4f8_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(func_0202ae18());
-        for (int var3 = 0; var3 < 5; var3++) {
-            if (var2[var3].unknown_10_ == arg1) {
-                var0 = 1;
+    if (!isFound) {
+        struct Struct_0205e4f8_2* ownRecord = (struct Struct_0205e4f8_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(func_0202ae18());
+        for (int i = 0; i < 5; i++) {
+            if (ownRecord[i].slotKind_10_ == kind) {
+                isFound = 1;
                 break;
             }
         }
     }
     RestoreVCounterInterrupt_020d8694();
-    return var0;
+    return isFound;
 }

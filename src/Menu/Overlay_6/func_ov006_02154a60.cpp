@@ -30,7 +30,7 @@ struct Struct_ov006_02154a60 {
     char unknown_0_[0x14];
     void* pOAMEntries_14_;
     char unknown_18_[0x2c];
-    int affineIndex_44_;
+    int rotScaleDataIndex_44_;
     char unknown_48_[4];
     int transformFlags_4c_;
     char unknown_50_[0x26];
@@ -134,7 +134,7 @@ extern "C" ARM void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154a60_
                 int oamIndex = spriteIndex * 4 + 0x20;
                 ingredientSprite->transformFlags_4c_ = 0x300;
                 ingredientSprite->pOAMEntries_14_ = (char*)mainOAMBuffer + oamIndex * 8;
-                ingredientSprite->affineIndex_44_ = oamIndex / 4;
+                ingredientSprite->rotScaleDataIndex_44_ = oamIndex / 4;
                 SetOBJSPRSpriteScale_02076988(ingredientSprite, xScales[boneIndex], yScales[boneIndex]);
                 DrawOBJSPRSprite_02075db0(ingredientSprite, ingredientSprite->x_76_, ingredientSprite->y_78_);
                 ingredientSprite++;
@@ -147,7 +147,7 @@ extern "C" ARM void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154a60_
         if (normalizedAnimationTime > 983 && madeItemSprite->y_78_ < 192) {
             madeItemSprite->transformFlags_4c_ = 0x300;
             madeItemSprite->pOAMEntries_14_ = (char*)mainOAMBuffer + 0x120;
-            madeItemSprite->affineIndex_44_ = 9;
+            madeItemSprite->rotScaleDataIndex_44_ = 9;
             SetOBJSPRSpriteScale_02076988(madeItemSprite, xScales[0], yScales[0]);
             DrawOBJSPRSprite_02075db0(madeItemSprite, madeItemSprite->x_76_, madeItemSprite->y_78_);
         }

@@ -21,14 +21,14 @@ enum { Enum_ov002_0215a0a4_3000 = 0xbb8, Enum_ov002_0215a0a4_40 = 0x28, Enum_ov0
 struct Struct_ov002_02157d40_8;
 struct Struct_ov002_02157d40_2;
 struct Struct_ov002_02157d40_6 {
-    void* unknown_0_;
+    void* pActorNoun_0_;
     unsigned char unknown_4_[12];
     void* pTargetNoun_10_;
 };
 struct Struct_ov002_0215a0a4_5 {
-    char* unknown_0_;
+    char* pName_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 24;
 };
 struct Struct_ov002_0215a0a4_6 {
@@ -37,14 +37,14 @@ struct Struct_ov002_0215a0a4_6 {
     int nextWindowId_bbc_;
     int windowStep_bc0_;
     unsigned char unknown_bc4_[12];
-    char* unknown_bd0_;
-    char* unknown_bd4_;
+    char* pTextBuffer_bd0_;
+    char* pBuiltText_bd4_;
 };
 struct Struct_ov002_0215a0a4 {
     unsigned char unknown_0_[8];
 #if !defined(jpn)
-    unsigned char unknown_8_[12];
-    unsigned char unknown_14_[12];
+    unsigned char actorNoun_8_[12];
+    unsigned char targetNoun_14_[12];
 #endif
     Struct_0201099c_3 stringList_20_;
     unsigned char unknown_28_[0x1000 - Enum_ov002_0215a0a4_40];
@@ -57,21 +57,21 @@ struct Struct_ov002_0215a0a4 {
     short messageId_1c28_;
     short secondMessageId_1c2a_;
     unsigned char unknown_1c2c_[5];
-    unsigned char unknown_1c31_;
+    unsigned char isTextBuilt_1c31_;
     unsigned char unknown_1c32_[Enum_ov002_0215a0a4_9352 - Enum_ov002_0215a0a4_7200 - 0x12];
     short pendingMessageId_2488_;
     unsigned char unknown_248a_;
 };
 struct Struct_ov002_0215a0a4_2 {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     unsigned char unknown_1_[5];
 };
 struct Struct_ov002_0215a0a4_3 {
     unsigned char unknown_0_[2];
     signed char memberIndex_2_;
     unsigned char targetCount_3_;
-    signed char unknown_4_[4];
-    Struct_ov002_0215a0a4_2 unknown_8_[4];
+    signed char targetIndices_4_[4];
+    Struct_ov002_0215a0a4_2 effectResults_8_[4];
 };
 struct Struct_ov002_0215a0a4_4 {
     unsigned char unknown_0_[0x130];
@@ -100,138 +100,138 @@ extern "C" void func_02046608(void*, int, int, void*, int, int, unsigned char);
 
 static inline char* inline_ov002_0215a0a4(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->baseStats_->unk; }
 
-// USA: func_ov002_0215a0a4
-extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov002_0215a0a4_3* arg1, int arg2) {
-    GameObject* var0;
-    int var1;
-    int* var2;
-    GameObject* var3;
-    Struct_ov002_0215a0a4_2* var4;
-    char* var5;
-    signed char* var6;
-    GameState* var7;
-    Struct_ov002_02157d40_6* var8;
-    Struct_ov002_0215a0a4_5* var9;
-    int var10;
+// USA: FinishFieldAction_ov002_0215a0a4
+extern "C" ARM void FinishFieldAction_ov002_0215a0a4(Struct_ov002_0215a0a4* menu, Struct_ov002_0215a0a4_3* request, int isEffectApplied) {
+    GameObject* messageTarget;
+    int healedMessageId;
+    int* wireless;
+    GameObject* caster;
+    Struct_ov002_0215a0a4_2* effectResults;
+    char* textBuffer;
+    signed char* targetIndices;
+    GameState* gameState;
+    Struct_ov002_02157d40_6* messageWindow;
+    Struct_ov002_0215a0a4_5* actionData;
+    int i;
     ReleaseWirelessLock_020e3428(GetWirelessLockTable_020e2ff8(), 1);
-    var7 = GameState::GetInstance();
-    var8 = GetMessageWindow_020421a0();
-    var2 = func_0202ae18();
-    var9 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), arg0->actionId_1c26_);
-    if (!var9) return;
-    memset(arg0->unknown_1000_.unknown_bd0_, 0, Enum_ov002_0215a0a4_2400);
-    memset(arg0->unknown_1000_.unknown_bd4_, 0, Enum_ov002_0215a0a4_2400);
-    ClearMessageParams_02046380(var8);
-    var5 = arg0->unknown_1000_.unknown_bd0_;
+    gameState = GameState::GetInstance();
+    messageWindow = GetMessageWindow_020421a0();
+    wireless = func_0202ae18();
+    actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), menu->actionId_1c26_);
+    if (!actionData) return;
+    memset(menu->unknown_1000_.pTextBuffer_bd0_, 0, Enum_ov002_0215a0a4_2400);
+    memset(menu->unknown_1000_.pBuiltText_bd4_, 0, Enum_ov002_0215a0a4_2400);
+    ClearMessageParams_02046380(messageWindow);
+    textBuffer = menu->unknown_1000_.pTextBuffer_bd0_;
 #if !defined(jpn)
-    InitNoun_020e46c4(arg0->unknown_8_);
-    InitNoun_020e46c4(arg0->unknown_14_);
+    InitNoun_020e46c4(menu->actorNoun_8_);
+    InitNoun_020e46c4(menu->targetNoun_14_);
 #endif
-    var3 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg1->memberIndex_2_);
-    if (var3) {
-        SetMessageString_02046574(var8, 0, var3->baseStats_->unk);
+    caster = GetPartyMemberBaseByIndex_0200ff1c(gameState, request->memberIndex_2_);
+    if (caster) {
+        SetMessageString_02046574(messageWindow, 0, caster->baseStats_->unk);
 #if !defined(jpn)
-        InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, arg1->memberIndex_2_);
-        var8->unknown_0_ = arg0->unknown_8_;
+        InitPartyMemberNoun_020e4bf4(menu->actorNoun_8_, request->memberIndex_2_);
+        messageWindow->pActorNoun_0_ = menu->actorNoun_8_;
 #endif
     }
-    SetMessageString_02046574(var8, 1, var9->unknown_0_);
-    if (arg0->actionId_1c26_ == 0x1e || arg0->actionId_1c26_ == 0x1f || arg0->actionId_1c26_ == 0x20 ||
-        arg0->actionId_1c26_ == 0x21 || arg0->actionId_1c26_ == 0x23 || arg0->actionId_1c26_ == 0x26 || arg0->actionId_1c26_ == 0x27) {
-        arg0->unknown_248a_ = 1;
-        arg0->messageId_1c28_ = 0x232d;
-        arg0->secondMessageId_1c2a_ = -1;
-        GameObject* var11 = var7->GetPartyMemberByIndex(arg0->targetIndex_1c21_);
-        int var12 = 0;
-        if (arg2 && var11) {
-            if (arg0->actionId_1c26_ == 0x1e || arg0->actionId_1c26_ == 0x1f || arg0->actionId_1c26_ == 0x20 || arg0->actionId_1c26_ == 0x21) {
-                arg0->pendingMessageId_2488_ = 0x232c;
-                var12 = 1;
-            } else if (arg0->actionId_1c26_ == 0x23) {
-                arg0->pendingMessageId_2488_ = 0x794b;
-                var12 = 1;
-            } else if (arg0->actionId_1c26_ == 0x27 || arg0->actionId_1c26_ == 0x26) {
-                arg0->pendingMessageId_2488_ = 0x2336;
-                var12 = 1;
+    SetMessageString_02046574(messageWindow, 1, actionData->pName_0_);
+    if (menu->actionId_1c26_ == 0x1e || menu->actionId_1c26_ == 0x1f || menu->actionId_1c26_ == 0x20 ||
+        menu->actionId_1c26_ == 0x21 || menu->actionId_1c26_ == 0x23 || menu->actionId_1c26_ == 0x26 || menu->actionId_1c26_ == 0x27) {
+        menu->unknown_248a_ = 1;
+        menu->messageId_1c28_ = 0x232d;
+        menu->secondMessageId_1c2a_ = -1;
+        GameObject* target = gameState->GetPartyMemberByIndex(menu->targetIndex_1c21_);
+        int isCastDone = 0;
+        if (isEffectApplied && target) {
+            if (menu->actionId_1c26_ == 0x1e || menu->actionId_1c26_ == 0x1f || menu->actionId_1c26_ == 0x20 || menu->actionId_1c26_ == 0x21) {
+                menu->pendingMessageId_2488_ = 0x232c;
+                isCastDone = 1;
+            } else if (menu->actionId_1c26_ == 0x23) {
+                menu->pendingMessageId_2488_ = 0x794b;
+                isCastDone = 1;
+            } else if (menu->actionId_1c26_ == 0x27 || menu->actionId_1c26_ == 0x26) {
+                menu->pendingMessageId_2488_ = 0x2336;
+                isCastDone = 1;
             }
-        } else if (!var11) {
-            arg0->messageId_1c28_ = 0x232d;
-            arg0->pendingMessageId_2488_ = 0x232b;
-        } else if (*((Struct_ov002_0215a0a4_4*)var11)->pStatus_130_ & 1) {
-            if (arg0->actionId_1c26_ == 0x26) {
-                arg0->pendingMessageId_2488_ = 0x2337;
-                var12 = 1;
+        } else if (!target) {
+            menu->messageId_1c28_ = 0x232d;
+            menu->pendingMessageId_2488_ = 0x232b;
+        } else if (*((Struct_ov002_0215a0a4_4*)target)->pStatus_130_ & 1) {
+            if (menu->actionId_1c26_ == 0x26) {
+                menu->pendingMessageId_2488_ = 0x2337;
+                isCastDone = 1;
             } else {
-                arg0->pendingMessageId_2488_ = 0x232b;
+                menu->pendingMessageId_2488_ = 0x232b;
             }
-        } else if (arg1->unknown_8_[0].unknown_0_ == 1) {
-            arg0->messageId_1c28_ = 0x232d;
-            arg0->pendingMessageId_2488_ = 0x232b;
+        } else if (request->effectResults_8_[0].result_0_ == 1) {
+            menu->messageId_1c28_ = 0x232d;
+            menu->pendingMessageId_2488_ = 0x232b;
         } else {
-            arg0->messageId_1c28_ = 0x2333;
-            arg0->pendingMessageId_2488_ = 0x2334;
+            menu->messageId_1c28_ = 0x2333;
+            menu->pendingMessageId_2488_ = 0x2334;
         }
-        arg0->unknown_1000_.activeWindowId_bb8_ = Enum_ov002_0215a0a4_38;
-        arg0->unknown_1000_.nextWindowId_bbc_ = Enum_ov002_0215a0a4_17;
-        arg0->unknown_1000_.windowStep_bc0_ = 0;
-        if (var12) {
-            SpendMP_02048350((Struct_ov002_02157d40_8*)var3, var9->unknown_8_0_);
-            if (IsLocalWirelessOn_0202b7d8(var2)) QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->holderIndex_1c20_, 0, 0, 1);
+        menu->unknown_1000_.activeWindowId_bb8_ = Enum_ov002_0215a0a4_38;
+        menu->unknown_1000_.nextWindowId_bbc_ = Enum_ov002_0215a0a4_17;
+        menu->unknown_1000_.windowStep_bc0_ = 0;
+        if (isCastDone) {
+            SpendMP_02048350((Struct_ov002_02157d40_8*)caster, actionData->mpCost_8_0_);
+            if (IsLocalWirelessOn_0202b7d8(wireless)) QueuePartyMemberStatusPacket_ov017_021c9e00(menu->holderIndex_1c20_, 0, 0, 1);
         }
         return;
     }
-    if (arg0->actionId_1c26_ != 0x22 && arg0->actionId_1c26_ != 0x310) return;
-    if (arg2) {
-        FORMAT(var8, 0xc, ((int)((StringList*)(&arg0->stringList_20_))->GetString(0x232d)), var5 + Enum_ov002_0215a0a4_2144);
-        AppendText_02042058(arg0->unknown_1000_.unknown_bd0_, var5 + Enum_ov002_0215a0a4_2144);
-        var4 = arg1->unknown_8_;
-        var1 = 0x232c;
-        var10 = 0;
-        var6 = arg1->unknown_4_;
-        while (var10 < arg1->targetCount_3_) {
-            int var13 = var4[var10].unknown_0_ == 3 ? var1 : 0x233a;
-            if (var13 >= 0) {
+    if (menu->actionId_1c26_ != 0x22 && menu->actionId_1c26_ != 0x310) return;
+    if (isEffectApplied) {
+        FORMAT(messageWindow, 0xc, ((int)((StringList*)(&menu->stringList_20_))->GetString(0x232d)), textBuffer + Enum_ov002_0215a0a4_2144);
+        AppendText_02042058(menu->unknown_1000_.pTextBuffer_bd0_, textBuffer + Enum_ov002_0215a0a4_2144);
+        effectResults = request->effectResults_8_;
+        healedMessageId = 0x232c;
+        i = 0;
+        targetIndices = request->targetIndices_4_;
+        while (i < request->targetCount_3_) {
+            int messageId = effectResults[i].result_0_ == 3 ? healedMessageId : 0x233a;
+            if (messageId >= 0) {
 #if defined(jpn)
-                var0 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg1->unknown_4_[var10]);
+                messageTarget = GetPartyMemberBaseByIndex_0200ff1c(gameState, request->targetIndices_4_[i]);
 #else
-                var0 = GetPartyMemberBaseByIndex_0200ff1c(var7, var6[var10]);
+                messageTarget = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndices[i]);
 #endif
-                if (var0) {
-                    ClearMessageParams_02046380(var8);
-                    SetMessageString_02046574(var8, 2, inline_ov002_0215a0a4(var0));
+                if (messageTarget) {
+                    ClearMessageParams_02046380(messageWindow);
+                    SetMessageString_02046574(messageWindow, 2, inline_ov002_0215a0a4(messageTarget));
 #if !defined(jpn)
-                    InitPartyMemberNoun_020e4bf4(arg0->unknown_14_, var6[var10]);
-                    var8->pTargetNoun_10_ = arg0->unknown_14_;
+                    InitPartyMemberNoun_020e4bf4(menu->targetNoun_14_, targetIndices[i]);
+                    messageWindow->pTargetNoun_10_ = menu->targetNoun_14_;
 #endif
-                    SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var8, 9, var0->obj3D_.unknown_4_);
-                    FORMAT(var8, 0xc, ((int)((StringList*)(&arg0->stringList_20_))->GetString(var13)), var5 + Enum_ov002_0215a0a4_2144);
-                    AppendText_02042058(arg0->unknown_1000_.unknown_bd0_, (const char*)((int)((StringList*)(&arg0->stringList_20_))->GetString(8)));
-                    AppendText_02042058(arg0->unknown_1000_.unknown_bd0_, var5 + Enum_ov002_0215a0a4_2144);
+                    SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)messageWindow, 9, messageTarget->obj3D_.unknown_4_);
+                    FORMAT(messageWindow, 0xc, ((int)((StringList*)(&menu->stringList_20_))->GetString(messageId)), textBuffer + Enum_ov002_0215a0a4_2144);
+                    AppendText_02042058(menu->unknown_1000_.pTextBuffer_bd0_, (const char*)((int)((StringList*)(&menu->stringList_20_))->GetString(8)));
+                    AppendText_02042058(menu->unknown_1000_.pTextBuffer_bd0_, textBuffer + Enum_ov002_0215a0a4_2144);
                 }
             }
-            var10++;
+            i++;
         }
-        SpendMP_02048350((Struct_ov002_02157d40_8*)var3, var9->unknown_8_0_);
-        if (IsLocalWirelessOn_0202b7d8(var2)) QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->holderIndex_1c20_, 0, 0, 1);
+        SpendMP_02048350((Struct_ov002_02157d40_8*)caster, actionData->mpCost_8_0_);
+        if (IsLocalWirelessOn_0202b7d8(wireless)) QueuePartyMemberStatusPacket_ov017_021c9e00(menu->holderIndex_1c20_, 0, 0, 1);
     } else {
-        var0 = var7->GetUnknownGameObject();
-        if (var0) {
-            SetMessageString_02046574(var8, 2, inline_ov002_0215a0a4(var0));
+        messageTarget = gameState->GetUnknownGameObject();
+        if (messageTarget) {
+            SetMessageString_02046574(messageWindow, 2, inline_ov002_0215a0a4(messageTarget));
 #if !defined(jpn)
-            InitPartyMemberNoun_020e4bf4(arg0->unknown_14_, var0->obj3D_.unknown_4_);
-            var8->pTargetNoun_10_ = arg0->unknown_14_;
+            InitPartyMemberNoun_020e4bf4(menu->targetNoun_14_, messageTarget->obj3D_.unknown_4_);
+            messageWindow->pTargetNoun_10_ = menu->targetNoun_14_;
 #endif
         }
-        AppendText_02042058(var5 + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&arg0->stringList_20_))->GetString(0x2333)));
-        AppendText_02042058(var5 + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&arg0->stringList_20_))->GetString(8)));
-        if (func_02011538(var7) == 1)
-            AppendText_02042058(var5 + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&arg0->stringList_20_))->GetString(0x2334)));
+        AppendText_02042058(textBuffer + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&menu->stringList_20_))->GetString(0x2333)));
+        AppendText_02042058(textBuffer + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&menu->stringList_20_))->GetString(8)));
+        if (func_02011538(gameState) == 1)
+            AppendText_02042058(textBuffer + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&menu->stringList_20_))->GetString(0x2334)));
         else
-            AppendText_02042058(var5 + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&arg0->stringList_20_))->GetString(0x2335)));
-        FORMAT(var8, 0xc, (int)(var5 + Enum_ov002_0215a0a4_2144), arg0->unknown_1000_.unknown_bd0_);
+            AppendText_02042058(textBuffer + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&menu->stringList_20_))->GetString(0x2335)));
+        FORMAT(messageWindow, 0xc, (int)(textBuffer + Enum_ov002_0215a0a4_2144), menu->unknown_1000_.pTextBuffer_bd0_);
     }
-    arg0->unknown_1c31_ = 1;
-    memcpy(arg0->unknown_1000_.unknown_bd4_, arg0->unknown_1000_.unknown_bd0_, Enum_ov002_0215a0a4_2400);
-    arg0->pendingMessageId_2488_ = -1;
-    arg0->unknown_248a_ = 0;
+    menu->isTextBuilt_1c31_ = 1;
+    memcpy(menu->unknown_1000_.pBuiltText_bd4_, menu->unknown_1000_.pTextBuffer_bd0_, Enum_ov002_0215a0a4_2400);
+    menu->pendingMessageId_2488_ = -1;
+    menu->unknown_248a_ = 0;
 }

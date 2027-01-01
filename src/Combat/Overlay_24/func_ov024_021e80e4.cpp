@@ -110,7 +110,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov024_021e80e4_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov024_021e80e4* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_021e80e4* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_021e80e4* target);
 struct Struct_ov000_02159f7c;
 extern "C" int IsActionResultAvoided_ov000_02159f7c(void*, Struct_ov000_02159f7c*);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov024_021e80e4_11* result, int flagIndex);

@@ -80,7 +80,7 @@ enum { Enum_ov003_02173c40_836 = 0x344 };
 #endif
 
 struct Struct_020a64bc;
-extern "C" void func_020a64bc(Struct_020a64bc* arg0);
+extern "C" void ResetSlimeBG_020a64bc(Struct_020a64bc* scrollingBackground);
 struct StringList_020727d8;
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 struct Struct_ov003_02173c40;
@@ -107,7 +107,7 @@ extern "C" ARM void ResetCanvassingScreen_ov003_02173c40(char* canvassingScreen)
     *(int*)(canvassingScreen + Enum_ov003_02173c40_208) = 0;
     canvassingScreen[Enum_ov003_02173c40_212] = 0;
     canvassingScreen[Enum_ov003_02173c40_213] = 0;
-    func_020a64bc((Struct_020a64bc*)(canvassingScreen + Enum_ov003_02173c40_216));
+    ResetSlimeBG_020a64bc((Struct_020a64bc*)(canvassingScreen + Enum_ov003_02173c40_216));
 
     canvassingScreen[Enum_ov003_02173c40_236] = 0;
     canvassingScreen[Enum_ov003_02173c40_237] = 0;

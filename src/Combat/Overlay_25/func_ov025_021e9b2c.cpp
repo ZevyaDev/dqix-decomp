@@ -38,7 +38,7 @@ extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
 extern "C" void* FindBACTCommand_ov000_02169b04(struct Struct_ov000_02169b04* bactEntry, int opcode);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" Struct_ov025_021e9b2c* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void PlayAttackSound_ov025_021eb6fc(Struct_ov025_021e9778_3* bactResources, int isForced);
 extern "C" void QueueActionOpeningMessage_ov025_021ea474(Struct_ov025_021e9778_3* bactResources);
 extern "C" void func_ov025_021eb7fc(Struct_ov025_021e9778_3* arg0);

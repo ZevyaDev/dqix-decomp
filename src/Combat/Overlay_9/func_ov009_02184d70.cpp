@@ -1,37 +1,37 @@
-// USA: func_ov009_02184d70
+// USA: UpdateCompanionCreationStepBGLoad_ov009_02184d70
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 #include "Resource/CharacterCreationUI.h"
 #include "Resource/StringList.h"
 
 
-extern "C" ARM void func_ov009_02184d70(void* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    if (!(var0->flags_d9c_ & 0x80) || var0->loadState_d94_ == 2)
+extern "C" ARM void UpdateCompanionCreationStepBGLoad_ov009_02184d70(void* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    if (!(companionCreationMenu->flags_d9c_ & 0x80) || companionCreationMenu->loadState_d94_ == 2)
         return;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    unsigned char var2 = var0->loadState_d94_;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    unsigned char loadState = companionCreationMenu->loadState_d94_;
 #if !defined(jpn)
-    int var3 = var0->step_c58_;
+    int step = companionCreationMenu->step_c58_;
 #endif
-    if (var2 == 0) {
+    if (loadState == 0) {
 #if defined(jpn)
-        int var3 = var0->step_c58_;
+        int step = companionCreationMenu->step_c58_;
 #endif
-        short var4 = var3;
-        if ((var3 == 3) | ((var3 == 2) | (var3 == 5)))
-            var4 = var0->gender_da3_ * 100 + var4;
+        short stringId = step;
+        if ((step == 3) | ((step == 2) | (step == 5)))
+            stringId = companionCreationMenu->gender_da3_ * 100 + stringId;
 #if defined(jpn)
-        const char* var5 = (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var4));
-        var0->loadTaskId_d90_ = var1->QueueLoadFile(var5, 0);
+        const char* bgPacPath = (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(stringId));
+        companionCreationMenu->loadTaskId_d90_ = backgroundLoader->QueueLoadFile(bgPacPath, 0);
 #else
-        const char* var6 = (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString((short)(var4 + 50)));
-        const char* var7 = (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var4));
-        var0->loadTaskId_d90_ = var1->QueueLoadFileInGP2(var7, var6, 0);
+        const char* bgPacName = (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString((short)(stringId + 50)));
+        const char* gp2Path = (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(stringId));
+        companionCreationMenu->loadTaskId_d90_ = backgroundLoader->QueueLoadFileInGP2(gp2Path, bgPacName, 0);
 #endif
-        var0->loadState_d94_ = 1;
-    } else if (var2 == 1) {
-        if (var1->GetTaskStatus(var0->loadTaskId_d90_) != 0)
-            var0->loadState_d94_ = 2;
+        companionCreationMenu->loadState_d94_ = 1;
+    } else if (loadState == 1) {
+        if (backgroundLoader->GetTaskStatus(companionCreationMenu->loadTaskId_d90_) != 0)
+            companionCreationMenu->loadState_d94_ = 2;
     }
 }

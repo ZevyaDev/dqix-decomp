@@ -750,7 +750,7 @@ extern const char data_ov009_0218ad28[];
 #if defined(jpn)
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
 extern "C" void func_ov009_02185888(void* arg0);
-extern "C" void func_ov009_02185850(void* arg0);
+extern "C" void InitBannedWordChecker_ov009_021847ec(void* arg0);
 extern "C" int func_ov009_02185c58(void* arg0);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #define MODEL0 menu->pModels_7f0_[0]
@@ -1228,7 +1228,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->subWindowManager_2b4_, 3, 0);
 #if defined(jpn)
         func_ov009_02185888(menu->unknown_dc_);
-        func_ov009_02185850(menu->unknown_dc_);
+        InitBannedWordChecker_ov009_021847ec(menu->unknown_dc_);
         menu->unknown_f8_ = &menu->allocators_0_[7];
         menu->unknown_ee_ = 1;
         func_ov009_02185c58(menu->unknown_dc_);

@@ -8,15 +8,15 @@ struct Struct_ov000_0215a88c_3 {
     char unknown_0_[8];
     struct Struct_ov000_0215a88c* pFirstMessage_8_;
     char unknown_c_[0x13];
-    unsigned char unknown_1f_;
+    unsigned char messageCount_1f_;
 };
 
-// USA: func_ov000_0215fe00
-extern "C" ARM void func_ov000_0215fe00(struct Struct_ov000_0215a88c_3* arg0, struct Struct_ov000_0215a88c* arg1) {
-    struct Struct_ov000_0215a88c** var0 = &arg0->pFirstMessage_8_;
-    while (*var0 != NULL) {
-        var0 = &(*var0)->pNext_4_;
+// USA: AppendActionResultMessage_ov000_0215fe00
+extern "C" ARM void AppendActionResultMessage_ov000_0215fe00(struct Struct_ov000_0215a88c_3* result, struct Struct_ov000_0215a88c* message) {
+    struct Struct_ov000_0215a88c** link = &result->pFirstMessage_8_;
+    while (*link != NULL) {
+        link = &(*link)->pNext_4_;
     }
-    *var0 = arg1;
-    arg0->unknown_1f_++;
+    *link = message;
+    result->messageCount_1f_++;
 }

@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_020999d8
-extern "C" ARM void* func_020999d8(unsigned char* arg0, unsigned int arg1) {
-    if (*(unsigned int*)(arg0 + 4) <= arg1) {
+// USA: GetMapListEntryByIndex_020999d8
+extern "C" ARM void* GetMapListEntryByIndex_020999d8(unsigned char* mapList, unsigned int index) {
+    if (*(unsigned int*)(mapList + 4) <= index) {
         return NULL;
     }
-    return *(unsigned char**)arg0 + arg1 * 0x10;
+    return *(unsigned char**)mapList + index * 0x10;
 }

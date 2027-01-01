@@ -37,38 +37,38 @@ extern "C" void* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* act
 extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 
-// USA: func_ov000_0215b198
-extern "C" ARM void func_ov000_0215b198(Struct_ov000_0215767c_2* arg0) {
-    int var0;
-    for (var0 = arg0->unknown_8e09_; var0 < arg0->unknown_8e10_; var0++) {
-        void* var1 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (var1 == 0) {
+// USA: AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198
+extern "C" ARM void AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(Struct_ov000_0215767c_2* battle) {
+    int i;
+    for (i = battle->unknown_8e09_; i < battle->unknown_8e10_; i++) {
+        void* turnAction = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (turnAction == 0) {
             return;
         }
-        InitBattleAction_ov000_02160030(var1);
-        BattleAction_ov000_0215440c_2* var2 = &arg0->unknown_6d30_[var0];
-        Struct_ov000_0215767c_8* var3 = GetActionActor_ov000_02160094(var2, 0);
-        if (var3 == 0) {
+        InitBattleAction_ov000_02160030(turnAction);
+        BattleAction_ov000_0215440c_2* queuedAction = &battle->unknown_6d30_[i];
+        Struct_ov000_0215767c_8* actor = GetActionActor_ov000_02160094(queuedAction, 0);
+        if (actor == 0) {
             continue;
         }
-        if (GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var2, 0) == 0) {
+        if (GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)queuedAction, 0) == 0) {
             continue;
         }
-        int var4 = var3->unknown_20_;
-        GameState* var5 = GameState::GetInstance();
-        GameObject* var6 = var5->GetCombatantByIndex(var4);
-        if (var6 == 0) {
+        int combatantIndex = actor->unknown_20_;
+        GameState* gameState = GameState::GetInstance();
+        GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
+        if (combatant == 0) {
             continue;
         }
-        var2->unknown_b_ |= 4;
-        if (IsDead_02010088((Struct_02010088*)var6)) {
+        queuedAction->unknown_b_ |= 4;
+        if (IsDead_02010088((Struct_02010088*)combatant)) {
             continue;
         }
-        if (HasLeftBattle_ov000_02153c0c(var6)) {
+        if (HasLeftBattle_ov000_02153c0c(combatant)) {
             continue;
         }
-        memcpy(var1, var2, sizeof(BattleAction_ov000_0215440c_2));
-        arg0->unknown_8e24_++;
+        memcpy(turnAction, queuedAction, sizeof(BattleAction_ov000_0215440c_2));
+        battle->unknown_8e24_++;
     }
-    arg0->unknown_8e09_ = arg0->unknown_8e10_;
+    battle->unknown_8e09_ = battle->unknown_8e10_;
 }

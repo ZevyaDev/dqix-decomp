@@ -44,35 +44,35 @@ struct Struct_ov012_021884f4 {
     unsigned short accoladeCount_0_5_ : 11;
 };
 
-extern "C" ARM void func_ov012_02189dfc(char* arg0, char* arg1, int arg2) {
-    if (!arg1) return;
-    int var0 = *(int*)(arg0 + 0x143c) % 9;
-    if (arg2)
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var0);
-    void* var1 = GetMessageWindow_020421a0();
-    int var2;
-    Struct_ov012_02189af4* var3 = ((Struct_ov012_02189af4_2*)(arg0 + 0x90))->inline_ov012_02189af4_3();
-    int var4 = var3->page_14_;
-    int var5 = var3->pageCount_4_;
-    int var6, var7;
-    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var3, &var6, &var7);
-    for (var2 = var6; var2 < var7; ++var2) {
-        if (var2 != var6)
-            AppendText_02042058(arg1, *(const char**)(arg0 + 0x1348));
-        const char* var8 = FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)((*(signed char**)(arg0 + 0x1418))[var2] + 10000));
-        AppendMenuEntry_02041b70(arg1, var2 % 9, var8);
+extern "C" ARM void BuildProfileDQLocationText_ov012_02189dfc(char* profileMenu, char* buffer, int hasFrame) {
+    if (!buffer) return;
+    int cursorEntryIndex = *(int*)(profileMenu + 0x143c) % 9;
+    if (hasFrame)
+        AppendFrameTag_02041c08(buffer, cursorEntryIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, cursorEntryIndex);
+    void* messageWindow = GetMessageWindow_020421a0();
+    int i;
+    Struct_ov012_02189af4* cursor = ((Struct_ov012_02189af4_2*)(profileMenu + 0x90))->inline_ov012_02189af4_3();
+    int page = cursor->page_14_;
+    int pageCount = cursor->pageCount_4_;
+    int pageStartIndex, pageEndIndex;
+    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)cursor, &pageStartIndex, &pageEndIndex);
+    for (i = pageStartIndex; i < pageEndIndex; ++i) {
+        if (i != pageStartIndex)
+            AppendText_02042058(buffer, *(const char**)(profileMenu + 0x1348));
+        const char* locationName = FindStringInList_02072a68((StringList_02072a68_2*)(profileMenu + 0x1314), (short)((*(signed char**)(profileMenu + 0x1418))[i] + 10000));
+        AppendMenuEntry_02041b70(buffer, i % 9, locationName);
     }
-    if (((Struct_ov012_021884f4*)(arg0 + 0x141c))->dqLocationCount_0_0_ > 9) {
-        ClearMessageParams_02046380(var1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var4 + 1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, var5);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 2);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 1, 2);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 1, 0);
-        AppendFontSizeTag_02041d9c(arg1, 8);
-        AppendText_02042058(arg1, FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), 0x6b));
+    if (((Struct_ov012_021884f4*)(profileMenu + 0x141c))->dqLocationCount_0_0_ > 9) {
+        ClearMessageParams_02046380(messageWindow);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, page + 1);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 1, pageCount);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 2);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 1, 2);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 1, 0);
+        AppendFontSizeTag_02041d9c(buffer, 8);
+        AppendText_02042058(buffer, FindStringInList_02072a68((StringList_02072a68_2*)(profileMenu + 0x1314), 0x6b));
     }
 }
 
@@ -102,11 +102,11 @@ struct Struct_ov012_02189dfc_2
 {
     char unknown_0_[0xac];
     Struct_01ff91ac_15 windowManager_ac_;
-    char unknown_133c_[0x1378 - 0x133c];
+    char stringList_133c_[0x1378 - 0x133c];
     const char* pNewline_1378_;
     char unknown_137c_[0x13c0 - 0x137c];
     signed char* pDQLocationIds_13c0_;
-    unsigned short unknown_13c4_0_ : 5;
+    unsigned short dqLocationCount_13c4_0_ : 5;
     unsigned short unknown_13c4_5_ : 11;
     char unknown_13c6_[0x13d8 - 0x13c6];
     int cursorIndices_13d8_[6];
@@ -126,35 +126,35 @@ extern "C" void SetProfileWindowPageNumber_ov012_021842a0(Struct_ov012_02189dfc_
 
 extern "C" const char gSpaceText_ov012_0218b310[];
 
-// USA: func_ov012_02189dfc
-extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg1, int arg2)
+// USA: BuildProfileDQLocationText_ov012_02189dfc
+extern "C" ARM void BuildProfileDQLocationText_ov012_02189dfc(Struct_ov012_02189dfc_2* profileMenu, char* buffer, int hasFrame)
 {
-    if (arg1 == 0)
+    if (buffer == 0)
         return;
 
-    int var9 = arg0->cursorIndices_13d8_[3] % 9;
-    if (arg2)
-        AppendFrameTag_02041c08(arg1, var9, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var9);
+    int cursorEntryIndex = profileMenu->cursorIndices_13d8_[3] % 9;
+    if (hasFrame)
+        AppendFrameTag_02041c08(buffer, cursorEntryIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, cursorEntryIndex);
     GetMessageWindow_020421a0();
-    int var10;
-    Struct_ov012_02189dfc* var11 = arg0->inline_ov012_02189dfc_2()->inline_ov012_02189dfc();
-    int var12 = var11->unknown_8_[3];
-    int var13 = var11->pageCount_4_;
-    int var14;
-    int var15;
-    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var11, &var14, &var15);
-    for (var10 = var14; var10 < var15; var10++)
+    int i;
+    Struct_ov012_02189dfc* cursor = profileMenu->inline_ov012_02189dfc_2()->inline_ov012_02189dfc();
+    int page = cursor->unknown_8_[3];
+    int pageCount = cursor->pageCount_4_;
+    int pageStartIndex;
+    int pageEndIndex;
+    GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)cursor, &pageStartIndex, &pageEndIndex);
+    for (i = pageStartIndex; i < pageEndIndex; i++)
     {
-        if (var10 != var14)
-            AppendText_02042058(arg1, arg0->pNewline_1378_);
-        AppendMenuEntry_02041b70(arg1, var10 % 9, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(arg0->pDQLocationIds_13c0_[var10] + 10000)));
+        if (i != pageStartIndex)
+            AppendText_02042058(buffer, profileMenu->pNewline_1378_);
+        AppendMenuEntry_02041b70(buffer, i % 9, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, (short)(profileMenu->pDQLocationIds_13c0_[i] + 10000)));
     }
-    if (arg0->unknown_13c4_0_ > 9)
+    if (profileMenu->dqLocationCount_13c4_0_ > 9)
     {
-        SetProfileWindowPageNumber_ov012_021842a0(arg0, 5, var12, var13);
-        AppendPositionTag_02041a90(arg1, 0x2a, 0x94);
-        AppendText_02042058(arg1, gSpaceText_ov012_0218b310);
+        SetProfileWindowPageNumber_ov012_021842a0(profileMenu, 5, page, pageCount);
+        AppendPositionTag_02041a90(buffer, 0x2a, 0x94);
+        AppendText_02042058(buffer, gSpaceText_ov012_0218b310);
     }
 }
 

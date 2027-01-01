@@ -12,12 +12,12 @@ extern "C" int GetSpellTableEntryCount_0209aa40(struct Struct_0209aa40* table);
 struct Struct_0209a670;
 extern "C" int GetSkillTableEntryCount_0209a670(struct Struct_0209a670* table);
 
-// USA: func_ov002_0215edc8
-extern "C" ARM int func_ov002_0215edc8(unsigned char* arg0) {
-    if (GetSpellTableEntryCount_0209aa40((struct Struct_0209aa40*)(arg0 + Enum_ov002_0215edc8_9284)) <= 0) {
+// USA: HasSpellAndSkillTableEntries_ov002_0215edc8
+extern "C" ARM int HasSpellAndSkillTableEntries_ov002_0215edc8(unsigned char* menu) {
+    if (GetSpellTableEntryCount_0209aa40((struct Struct_0209aa40*)(menu + Enum_ov002_0215edc8_9284)) <= 0) {
         goto ret0;
     }
-    if (GetSkillTableEntryCount_0209a670((struct Struct_0209a670*)(arg0 + Enum_ov002_0215edc8_9276)) > 0) {
+    if (GetSkillTableEntryCount_0209a670((struct Struct_0209a670*)(menu + Enum_ov002_0215edc8_9276)) > 0) {
         return 1;
     }
 ret0:

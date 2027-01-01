@@ -5,7 +5,7 @@ struct Struct_0207958c {
     unsigned char monsterFlags_17d_;
 };
 
-// USA: func_0207958c
-extern "C" ARM void func_0207958c(struct Struct_0207958c* arg0) {
-    arg0->monsterFlags_17d_ &= ~0x38;
+// USA: ClearFieldMonsterSummoner_0207958c
+extern "C" ARM void ClearFieldMonsterSummoner_0207958c(struct Struct_0207958c* monster) {
+    monster->monsterFlags_17d_ &= ~0x38;
 }

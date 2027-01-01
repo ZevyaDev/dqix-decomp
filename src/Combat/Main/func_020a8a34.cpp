@@ -17,22 +17,22 @@ struct Struct_020a8a34 {
     unsigned char bmdjId_1_;
     unsigned char entryId_2_;
     unsigned char unknown_3_;
-    unsigned char unknown_4_;
+    unsigned char isOwnLeaderInside_4_;
     unsigned char occupantMask_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char isInstant_7_;
 };
 
-// USA: func_020a8a34
-extern "C" ARM void func_020a8a34(struct Struct_020a8a34* arg0, int arg1, int arg2, unsigned char arg3) {
-    if (arg1 == 0) {
-        arg0->occupantMask_5_ &= ~(1 << arg2);
-        arg0->unknown_7_ = arg3;
-    } else if (arg1 == 1) {
-        arg0->occupantMask_5_ |= (1 << arg2);
-        arg0->unknown_7_ = arg3;
-    } else if (arg1 == 2) {
-        signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
-        SendZoneFeatureOccupancy_ov017_021d1874(arg0->featureKind_0_, arg0->bmdjId_1_, arg0->entryId_2_, arg0->unknown_4_, (unsigned char)var0, 1, 0);
+// USA: ApplyZoneFeatureOccupancyChange_020a8a34
+extern "C" ARM void ApplyZoneFeatureOccupancyChange_020a8a34(struct Struct_020a8a34* mechanism, int occupancyChange, int playerIndex, unsigned char isInstant) {
+    if (occupancyChange == 0) {
+        mechanism->occupantMask_5_ &= ~(1 << playerIndex);
+        mechanism->isInstant_7_ = isInstant;
+    } else if (occupancyChange == 1) {
+        mechanism->occupantMask_5_ |= (1 << playerIndex);
+        mechanism->isInstant_7_ = isInstant;
+    } else if (occupancyChange == 2) {
+        signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18());
+        SendZoneFeatureOccupancy_ov017_021d1874(mechanism->featureKind_0_, mechanism->bmdjId_1_, mechanism->entryId_2_, mechanism->isOwnLeaderInside_4_, (unsigned char)protagonistObjectIndex, 1, 0);
     }
 }

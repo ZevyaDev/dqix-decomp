@@ -952,8 +952,8 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         RequestFontLoad_02094b34(fontLoader, 0x1f5, 0x66, 0, 0);
         if (UpdateFontLoad_02094b4c(fontLoader) == 0) return;
         if (IsBrightnessTransitionActive(gameResources) != 0) return;
-        void* currentMap = *(void**)((char*)zone + 8);
-        int musicIndex = ((struct Struct_ov003_0216c00c_8*)currentMap)->baseMusicIndex_d_0_;
+        void* mapListEntry = *(void**)((char*)zone + 8);
+        int musicIndex = ((struct Struct_ov003_0216c00c_8*)mapListEntry)->baseMusicIndex_d_0_;
         PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)&gMusicManager_02109bf4, musicIndex);
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
         if (*(unsigned char*)(reception + 0x1000 + 0x3e9) != 0) {

@@ -12,7 +12,7 @@ struct Struct_ov009_0218a518 {
     unsigned char hyphenGlyphIndex_30_;
     unsigned char periodGlyphIndex_31_;
 };
-extern "C" int func_ov009_0218a888(Struct_ov009_0218a518*, unsigned char*, int, int);
+extern "C" int IsGlyphInList_ov009_0218a888(Struct_ov009_0218a518*, unsigned char*, int, int);
 
 // USA: func_ov009_0218a518
 extern "C" ARM int func_ov009_0218a518(Struct_ov009_0218a518* arg0, const unsigned char* arg1, const unsigned char* arg2, int arg3, int arg4) {
@@ -82,12 +82,12 @@ extern "C" ARM int func_ov009_0218a518(Struct_ov009_0218a518* arg0, const unsign
                 }
                 var18 += var11;
                 var11 = strlen((char*)var17);
-                if (var18 == 0) var15 = func_ov009_0218a888(arg0, var17, var11, var10);
+                if (var18 == 0) var15 = IsGlyphInList_ov009_0218a888(arg0, var17, var11, var10);
                 else if (var18 == 1) {
                     unsigned int var25 = var17[var11 - 1];
                     var15 = var17[0] <= var10 && var10 <= var25;
                 }
-                else if (var18 == 2) var15 = !func_ov009_0218a888(arg0, var17 + 1, var11 - 1, var10);
+                else if (var18 == 2) var15 = !IsGlyphInList_ov009_0218a888(arg0, var17 + 1, var11 - 1, var10);
                 else if (var18 == 3) {
                     unsigned int var26 = (var17 + 1)[var11 - 2];
                     var15 = !((var17 + 1)[0] <= var10 && var10 <= var26);

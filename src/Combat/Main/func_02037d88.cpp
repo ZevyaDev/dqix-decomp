@@ -54,10 +54,10 @@ extern "C" int StartGestureSequence_02052f44(struct Struct_02037d88_2* partyMemb
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 
 struct Struct_02037d88_3;
-extern "C" void func_020a06b0(struct Struct_02037d88_3* arg0, unsigned int arg1);
+extern "C" void AddPerformedGestureCount_020a06b0(struct Struct_02037d88_3* records, unsigned int count);
 
 struct Struct_02037d88_4;
-extern "C" void func_020a0140(struct Struct_02037d88_4* arg0, unsigned int arg1);
+extern "C" void AddPerformedGestureCountToSecondRecords_020a0140(struct Struct_02037d88_4* secondRecords, unsigned int count);
 
 extern "C" int SetBattleRecords_020ac494(void* records);
 
@@ -205,8 +205,8 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             if (isGestureStarted != 0) {
                 char records[0xb0];
                 GetBattleRecords_020ac4c0(records);
-                func_020a06b0((struct Struct_02037d88_3*)records, 1);
-                func_020a0140((struct Struct_02037d88_4*)(records + 0x68), 1);
+                AddPerformedGestureCount_020a06b0((struct Struct_02037d88_3*)records, 1);
+                AddPerformedGestureCountToSecondRecords_020a0140((struct Struct_02037d88_4*)(records + 0x68), 1);
                 SetBattleRecords_020ac494(records);
                 return;
             }

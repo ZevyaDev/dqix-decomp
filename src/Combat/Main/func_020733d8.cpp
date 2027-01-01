@@ -53,7 +53,7 @@ struct Struct_020733d8 { Vector3i maxCorner_0_; Vector3i minCorner_c_; };
 extern "C" int IsPointInBoundingBox_02031118(Vector3i* point, struct Struct_020733d8* box);
 extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* segmentEnd, Vector3i* point, Vector3i* nearestPoint);
 
-extern "C" void func_02073d50(struct Struct_020733d8_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3fixComponents_02073d50(struct Struct_020733d8_2* vec, int x, int y, int z);
 extern "C" int IsNodeOccupiedByFieldMonster_02073d58(int nodeId, void* activeZone, int ignoredObjectIndex);
 extern "C" int IsPartyMemberNearPosition_02073dfc(unsigned char* activeZone, Vector3i* position);
 extern "C" void* PickFieldEncounterGroup_02073ec4(int areaMask, void* groups);
@@ -101,7 +101,7 @@ static inline int inline_020733d8(unsigned char* arg0) {
 }
 
 #define SELF_MODE(self) (((struct Struct_020733d8_4*)((self) + 2))->slotIndex_0_0_)
-#define SET_VEC3(v, x, y, z) func_02073d50((struct Struct_020733d8_2*)(v), x, y, z)
+#define SET_VEC3(v, x, y, z) SetVector3fixComponents_02073d50((struct Struct_020733d8_2*)(v), x, y, z)
 
 // USA: UpdateFieldMonsterSpawn_020733d8
 extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, int unused) {

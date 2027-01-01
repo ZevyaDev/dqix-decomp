@@ -8,43 +8,43 @@ extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000*
 
 extern short gWeaponTypeItemIdBases_020e8a34[];
 
-// USA: func_0207c984
-extern "C" ARM int func_0207c984(unsigned char* arg0, int arg1, int arg2, short* arg3, short* arg4) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-    if (var0 == 0) {
+// USA: CollectMemberAndBagWeaponsOfType_0207c984
+extern "C" ARM int CollectMemberAndBagWeaponsOfType_0207c984(unsigned char* bag, int memberIndex, int weaponType, short* itemIds, short* itemCount) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMember == 0) {
         return 1;
     }
 
-    void* var1 = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var0);
-    short var2 = -1;
-    if (var1 != 0) {
-        unsigned int var3 = *(unsigned int*)((char*)var1 + 0x8);
-        unsigned int var4 = (var3 << 23) >> 27;
-        if (var4 <= 11) {
-            var2 = *(short*)((char*)var1 + 0x18);
+    void* weaponItemData = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)partyMember);
+    short equippedItemId = -1;
+    if (weaponItemData != 0) {
+        unsigned int weaponTypeBits = *(unsigned int*)((char*)weaponItemData + 0x8);
+        unsigned int equippedWeaponType = (weaponTypeBits << 23) >> 27;
+        if (equippedWeaponType <= 11) {
+            equippedItemId = *(short*)((char*)weaponItemData + 0x18);
         }
     }
 
-    short var5 = 0;
-    short var6 = gWeaponTypeItemIdBases_020e8a34[arg2];
-    if (var2 > 0) {
-        if ((short)(var2 - var2 % 100) == var6) {
-            arg3[var5++] = var2;
+    short foundCount = 0;
+    short itemIdBase = gWeaponTypeItemIdBases_020e8a34[weaponType];
+    if (equippedItemId > 0) {
+        if ((short)(equippedItemId - equippedItemId % 100) == itemIdBase) {
+            itemIds[foundCount++] = equippedItemId;
         }
     }
 
-    short* var7 = (short*)GetEquipmentBagItemIds_0207c5f8(arg0, 0);
-    short var8;
-    for (var8 = 0; var8 < 0x110; var8++) {
-        short var9 = var7[var8];
-        if (var9 != var2) {
-            if ((short)(var9 - var9 % 100) == var6) {
-                arg3[var5] = var9;
-                var5 = var5 + 1;
+    short* bagItemIds = (short*)GetEquipmentBagItemIds_0207c5f8(bag, 0);
+    short i;
+    for (i = 0; i < 0x110; i++) {
+        short bagItemId = bagItemIds[i];
+        if (bagItemId != equippedItemId) {
+            if ((short)(bagItemId - bagItemId % 100) == itemIdBase) {
+                itemIds[foundCount] = bagItemId;
+                foundCount = foundCount + 1;
             }
         }
     }
 
-    *arg4 = var5;
+    *itemCount = foundCount;
     return 0;
 }

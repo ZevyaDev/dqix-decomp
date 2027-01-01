@@ -20,15 +20,15 @@
 struct Struct_ov014_02184300 { char unknown_0_[0x28]; };
 struct Struct_ov014_02184300_2 {
     char unknown_0_[0x40];
-    Struct_ov014_02184300* unknown_40_;
+    Struct_ov014_02184300* pMetatiles_40_;
     char unknown_44_[8];
-    short unknown_4c_;
+    short metatileCount_4c_;
     char unknown_4e_[2];
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     char unknown_51_[3];
 };
 struct Struct_ov014_02184300_3 {
-    void** unknown_0_;
+    void** pBGFileBuffers_0_;
     Struct_ov014_02184300_2* pSpriteSet_4_;
     Struct_ov014_02184300* pButtonIcons_8_;
     char unknown_c_[0x30];
@@ -38,52 +38,52 @@ struct Struct_ov014_02184300_3 {
     char unknown_48_[0x10];
     void* pLayout_58_;
     void* unknown_5c_;
-    void* unknown_60_;
-    void* unknown_64_;
+    void* pFirstDropItemName_60_;
+    void* pSecondDropItemName_64_;
     void* pText_68_;
     char unknown_6c_[0x16];
     unsigned char unknown_82_0_ : 2;
-    unsigned char unknown_82_2_ : 1;
+    unsigned char isNewMonster_82_2_ : 1;
     unsigned char unknown_82_3_ : 5;
 };
-struct Struct_ov014_02189498 { unsigned int unknown_0_[6]; };
+struct Struct_ov014_02189498 { unsigned int sizes_0_[6]; };
 extern "C" {
 extern const Struct_ov014_02189498 data_ov014_02189498;
 extern const unsigned int data_ov014_02189480[3];
 }
 
-extern "C" ARM void func_ov014_02184300(Struct_ov014_02184300_3* arg0, SafeAllocator* arg1) {
-    if (arg1) {
-        Struct_ov014_02189498 var0 = data_ov014_02189498;
-        arg0->pAllocators_3c_ = (SafeAllocator*)arg1->Allocate(0x78);
-        arg0->unknown_0_ = (void**)arg1->Allocate(0xc);
-        for (int var1 = 0; var1 < 3; ++var1) {
-            arg0->unknown_0_[var1] = arg1->Allocate(data_ov014_02189480[var1]);
+extern "C" ARM void AllocateMonsterPageBuffers_ov014_02184300(Struct_ov014_02184300_3* monsterPage, SafeAllocator* allocator) {
+    if (allocator) {
+        Struct_ov014_02189498 allocatorSizes = data_ov014_02189498;
+        monsterPage->pAllocators_3c_ = (SafeAllocator*)allocator->Allocate(0x78);
+        monsterPage->pBGFileBuffers_0_ = (void**)allocator->Allocate(0xc);
+        for (int i = 0; i < 3; ++i) {
+            monsterPage->pBGFileBuffers_0_[i] = allocator->Allocate(data_ov014_02189480[i]);
         }
-        arg0->pModelObject_40_ = (Object3D*)arg1->Allocate(0xac);
-        arg0->pCamera_44_ = arg1->Allocate(0x2c8);
-        arg0->pLayout_58_ = arg1->Allocate(R(0x48, 0x4c));
-        arg0->unknown_60_ = arg1->Allocate(R(0x40, 0x48));
-        arg0->unknown_64_ = arg1->Allocate(R(0x40, 0x48));
-        arg0->pText_68_ = arg1->Allocate(R(0xc0, 0x200));
-        arg0->pSpriteSet_4_ = (Struct_ov014_02184300_2*)arg1->Allocate(0x54);
-        arg0->pButtonIcons_8_ = (Struct_ov014_02184300*)arg1->Allocate(0x78);
-        for (unsigned char var2 = 0; var2 < 3; ++var2) ((OBJSpriteSet::Metatile*)(&arg0->pButtonIcons_8_[var2]))->Reset();
-        ((OBJSpriteSet*)(arg0->pSpriteSet_4_))->Reset();
-        arg0->pSpriteSet_4_->unknown_50_ = 0;
-        Struct_ov014_02184300_2* var3 = arg0->pSpriteSet_4_;
-        var3->unknown_40_ = arg0->pButtonIcons_8_;
-        var3->unknown_4c_ = 3;
-        for (int var4 = 0; var4 < 6; ++var4) {
-            unsigned int var5;
-            unsigned int var6 = var4 * sizeof(SafeAllocator);
-            var5 = var0.unknown_0_[var4];
-            void* var7 = arg1->Allocate(var5);
-            ((SafeAllocator*)((char*)arg0->pAllocators_3c_ + var6))->CreateTypeA(var7, var5);
-            ((SafeAllocator*)((char*)arg0->pAllocators_3c_ + var6))->Reset();
+        monsterPage->pModelObject_40_ = (Object3D*)allocator->Allocate(0xac);
+        monsterPage->pCamera_44_ = allocator->Allocate(0x2c8);
+        monsterPage->pLayout_58_ = allocator->Allocate(R(0x48, 0x4c));
+        monsterPage->pFirstDropItemName_60_ = allocator->Allocate(R(0x40, 0x48));
+        monsterPage->pSecondDropItemName_64_ = allocator->Allocate(R(0x40, 0x48));
+        monsterPage->pText_68_ = allocator->Allocate(R(0xc0, 0x200));
+        monsterPage->pSpriteSet_4_ = (Struct_ov014_02184300_2*)allocator->Allocate(0x54);
+        monsterPage->pButtonIcons_8_ = (Struct_ov014_02184300*)allocator->Allocate(0x78);
+        for (unsigned char i = 0; i < 3; ++i) ((OBJSpriteSet::Metatile*)(&monsterPage->pButtonIcons_8_[i]))->Reset();
+        ((OBJSpriteSet*)(monsterPage->pSpriteSet_4_))->Reset();
+        monsterPage->pSpriteSet_4_->isSubScreen_50_ = 0;
+        Struct_ov014_02184300_2* spriteSet = monsterPage->pSpriteSet_4_;
+        spriteSet->pMetatiles_40_ = monsterPage->pButtonIcons_8_;
+        spriteSet->metatileCount_4c_ = 3;
+        for (int i = 0; i < 6; ++i) {
+            unsigned int allocatorSize;
+            unsigned int allocatorOffset = i * sizeof(SafeAllocator);
+            allocatorSize = allocatorSizes.sizes_0_[i];
+            void* allocatorBuffer = allocator->Allocate(allocatorSize);
+            ((SafeAllocator*)((char*)monsterPage->pAllocators_3c_ + allocatorOffset))->CreateTypeA(allocatorBuffer, allocatorSize);
+            ((SafeAllocator*)((char*)monsterPage->pAllocators_3c_ + allocatorOffset))->Reset();
         }
-        arg0->pModelObject_40_->Initialize();
-        arg0->pModelObject_40_->EnableFlag(4);
-        arg0->unknown_82_2_ = 1;
+        monsterPage->pModelObject_40_->Initialize();
+        monsterPage->pModelObject_40_->EnableFlag(4);
+        monsterPage->isNewMonster_82_2_ = 1;
     }
 }

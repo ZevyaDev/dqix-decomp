@@ -4,7 +4,7 @@
 
 struct Struct_02087f24;
 struct Struct_02087f78;
-extern "C" int func_02087f24(struct Struct_02087f24* arg0, int arg1);
+extern "C" int CanChangeEvasionBuff_02087f24(struct Struct_02087f24* stats, int isLowering);
 extern "C" int ChangeEvasionBuff_02087f78(struct Struct_02087f78* stats, int stages);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -39,7 +39,7 @@ extern "C" ARM void* ApplyEvasionBuffEffect_ov024_021dde08(struct Struct_ov024_0
 		if (var2 > 2) var2 = 2;
 		int var3 = 0;
 		if (var2 < 0) var3 = 1;
-		if (func_02087f24((struct Struct_02087f24*)var0->currentStats_, (unsigned char)var3)) {
+		if (CanChangeEvasionBuff_02087f24((struct Struct_02087f24*)var0->currentStats_, (unsigned char)var3)) {
 			ChangeEvasionBuff_02087f78((struct Struct_02087f78*)var0->currentStats_, (signed char)var2);
 			var1 = 1;
 		}

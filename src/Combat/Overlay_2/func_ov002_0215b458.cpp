@@ -10,7 +10,7 @@ struct Struct_ov002_0215b2c8;
 struct ItemTable_0201099c_10;
 struct TextWindowManager_0205d81c;
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
-extern "C" void func_020a0bcc(struct Struct_020a0bcc *arg0);
+extern "C" void ClearItemBagSlots_020a0bcc(struct Struct_020a0bcc *bag);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);
 extern "C" void AddItemToBag_020a095c(struct ItemBag_0207cf30_4 *bag, int itemId, int count);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
@@ -73,7 +73,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept)
     memset(*(void **) (menu + 0x2000 + 0x538), 0, 0xa0);
     memcpy(*(void **) (menu + 0x2000 + 0x534), itemIds, usedSlotCount * 2);
     memcpy(*(void **) (menu + 0x2000 + 0x538), itemCounts, usedSlotCount);
-    func_020a0bcc((struct Struct_020a0bcc *) bag);
+    ClearItemBagSlots_020a0bcc((struct Struct_020a0bcc *) bag);
 
     for (entry = *(struct Struct_ov002_0215b458_2 **) (sortListBase + 0x800); entry != NULL; entry = entry->pNext_0_) {
         struct Struct_ov002_0215b458 *item = entry->pItemData_4_;

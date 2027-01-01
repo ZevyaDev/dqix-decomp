@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_020890c0(unsigned char* arg0);
+extern "C" int CanGainZeroMPCost_020890c0(unsigned char* stats);
 extern "C" void SetZeroMPCost_020890d4(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -30,7 +30,7 @@ struct Struct_ov024_021e1580_5 {
 extern "C" ARM void* ApplyZeroMPCostEffect_ov024_021e1580(struct Struct_ov024_021e1580_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1580_5* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isTargetAlive = func_020890c0((unsigned char*)target->currentStats_);
+	int isTargetAlive = CanGainZeroMPCost_020890c0((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetZeroMPCost_020890d4((unsigned char*)target->currentStats_);

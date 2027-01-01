@@ -40,10 +40,10 @@ extern "C" ARM void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* itemSpo
     if (TestFlags04((GameResources*)gameResources, 2) != 0) return;
 
     void* zone = GetZone3D_02012fe4();
-    char* currentMap = *(char**)((char*)zone + 8);
+    char* mapListEntry = *(char**)((char*)zone + 8);
     void* itemSpots = GetFieldItemSpots_0208e0a8();
-    if (currentMap == 0) return;
-    if (HasFieldItemSpots_0208e824(itemSpots, currentMap + 5) == 0) return;
+    if (mapListEntry == 0) return;
+    if (HasFieldItemSpots_0208e824(itemSpots, mapListEntry + 5) == 0) return;
 
     Struct_0208f410_2* marker = itemSpotMarkers->pFirstMarker_c_;
     int applyClipping = 1;

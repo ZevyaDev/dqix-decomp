@@ -2,7 +2,7 @@
 
 extern "C" void SetupChurchMenuCursors_ov003_0215b3bc(void* church);
 extern "C" int IsChurchMenuConfirmPressed_ov003_0215b328(void* church);
-extern "C" void RebuildChurchWindowText_ov003_0215c01c(void* church, int windowId, int hasCursorMark, int arg3);
+extern "C" void RebuildChurchWindowText_ov003_0215c01c(void* church, int windowId, int hasCursorMark, int clearedFlags);
 
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);

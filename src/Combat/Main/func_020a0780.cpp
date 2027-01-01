@@ -6,11 +6,11 @@ struct Struct_020a0780 {
     unsigned int unknown_37_0_ : 8;
 };
 
-// USA: func_020a0780
-extern "C" ARM void func_020a0780(struct Struct_020a0780* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->fleeAttemptCount_34_0_ + arg1;
-    if (var0 > 0xffffff) {
-        var0 = 0xffffff;
+// USA: AddFleeAttemptCount_020a0780
+extern "C" ARM void AddFleeAttemptCount_020a0780(struct Struct_020a0780* records, unsigned int count) {
+    unsigned int newCount = records->fleeAttemptCount_34_0_ + count;
+    if (newCount > 0xffffff) {
+        newCount = 0xffffff;
     }
-    arg0->fleeAttemptCount_34_0_ = var0;
+    records->fleeAttemptCount_34_0_ = newCount;
 }

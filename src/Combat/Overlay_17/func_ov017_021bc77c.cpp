@@ -152,9 +152,9 @@ struct Struct_ov017_021bc77c_3 {
     Vector3i zoneEntryEventPosition_bc_;
     short zoneEntryEventFacing_c8_;
     unsigned char unknown_ca_[2];
-    unsigned char unknown_cc_;
+    unsigned char luidaEventMode_cc_;
     unsigned char unknown_cd_[2];
-    unsigned char unknown_cf_;
+    unsigned char luidaEventScene_cf_;
     unsigned char unknown_d0_[0x2d];
     unsigned char isChainedEvent_fd_;
     unsigned char unknown_fe_[0xd];
@@ -365,7 +365,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     } else if (*(int*)(zoneEntry + 0x20) <= 0 || zoneEntry[2] == 0) {
         RemoveEventSyncEntry_020e3994((EventSyncEntry_020e385c*)eventSyncTable, 1, *(unsigned short*)((unsigned char*)eventTask + 0x18));
     }
-    if (eventTask->unknown_cc_ && eventTask->unknown_cf_ == 3) {
+    if (eventTask->luidaEventMode_cc_ && eventTask->luidaEventScene_cf_ == 3) {
         SetObject3DPosition_020407b4((Struct_02040774_2*)currentLeader, 0x48cc, 0x199, -0x733);
         SetFacingInstantly_02033874((Struct_02033834*)currentLeader, 0);
         for (int i = 1; i < 4; i++) {
@@ -395,11 +395,11 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             }
             return 5;
         }
-    } else if (eventTask->unknown_cc_) {
-        if (eventTask->unknown_cc_ == 1) {
-            QueuePattyMenuAfterEvent_ov017_021b6728(gameResources, eventTask->unknown_cf_, -1);
+    } else if (eventTask->luidaEventMode_cc_) {
+        if (eventTask->luidaEventMode_cc_ == 1) {
+            QueuePattyMenuAfterEvent_ov017_021b6728(gameResources, eventTask->luidaEventScene_cf_, -1);
         }
-        if (eventTask->unknown_cf_ == 2) {
+        if (eventTask->luidaEventScene_cf_ == 2) {
             EnablePlayerControl_020397c0(currentLeader);
             ApplyPlayerControlRequest_02039830(currentLeader);
         }

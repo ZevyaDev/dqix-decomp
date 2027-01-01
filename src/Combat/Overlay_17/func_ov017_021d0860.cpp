@@ -23,8 +23,8 @@ extern "C" ARM void SendTriggerAreaQueryOrReply_ov017_021d0860(int recipientInde
 	body[2] = isReply;
 	packet[0] = 0x9a;
 	body[0] = recipientIndex;
-	signed char ownPlayerIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
-	body[1] = ownPlayerIndex;
+	signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+	body[1] = protagonistObjectIndex;
 	if (body[2] == 0) {
 		body[3] = areaIdOrAcceptance;
 	} else if (body[2] == 1) {

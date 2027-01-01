@@ -11,17 +11,17 @@ struct Struct_0206528c_2 {
 };
 
 struct Struct_0206528c {
-    struct Struct_0206528c_2* unknown_0_;
+    struct Struct_0206528c_2* pFirstNPCData_0_;
 };
 
-// USA: func_0206528c
-extern "C" ARM struct Struct_0206528c_2* func_0206528c(struct Struct_0206528c* arg0, int arg1) {
-    struct Struct_0206528c_2* var0 = arg0->unknown_0_;
-    while (var0 != 0) {
-        if (var0->npcId_0_ == arg1) {
-            return var0;
+// USA: FindNPCData_0206528c
+extern "C" ARM struct Struct_0206528c_2* FindNPCData_0206528c(struct Struct_0206528c* npcDataList, int npcId) {
+    struct Struct_0206528c_2* npcData = npcDataList->pFirstNPCData_0_;
+    while (npcData != 0) {
+        if (npcData->npcId_0_ == npcId) {
+            return npcData;
         }
-        var0 = var0->pNext_10_;
+        npcData = npcData->pNext_10_;
     }
     return 0;
 }

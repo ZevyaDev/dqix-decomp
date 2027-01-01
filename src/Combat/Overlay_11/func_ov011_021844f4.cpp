@@ -9,13 +9,13 @@ struct Struct_ov011_021844f4 {
     unsigned int downloadBufferSize_b4_;
 };
 
-// USA: func_ov011_021844f4
-extern "C" ARM int func_ov011_021844f4(Struct_ov011_021844f4* arg0, int arg1, unsigned int arg2) {
-    void* var0 = FindHeapById_ov011_021842c8(arg0);
-    if (!var0) return 0;
-    void* var1 = ((SafeAllocator*)((char*)var0 + 4))->Allocate(arg2);
-    arg0->pDownloadBuffer_b0_ = var1;
-    if (!var1) return 0;
-    arg0->downloadBufferSize_b4_ = arg2;
+// USA: AllocateMenuDownloadBuffer_ov011_021844f4
+extern "C" ARM int AllocateMenuDownloadBuffer_ov011_021844f4(Struct_ov011_021844f4* menu, int heapId, unsigned int downloadBufferSize) {
+    void* heap = FindHeapById_ov011_021842c8(menu);
+    if (!heap) return 0;
+    void* downloadBuffer = ((SafeAllocator*)((char*)heap + 4))->Allocate(downloadBufferSize);
+    menu->pDownloadBuffer_b0_ = downloadBuffer;
+    if (!downloadBuffer) return 0;
+    menu->downloadBufferSize_b4_ = downloadBufferSize;
     return 1;
 }

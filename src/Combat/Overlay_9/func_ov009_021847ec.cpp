@@ -6,9 +6,6 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov009_021847ec func_ov009_02185850
-#endif
 #include "std_library_functions.h"
 
 struct Struct_ov009_0218aafc { char unknown_0_[5]; };
@@ -21,7 +18,7 @@ struct Struct_ov009_021847ec {
 #if !defined(jpn)
     char unknown_0_[0x18];
 #endif
-    char unknown_18_[0xc];
+    char patternTable_18_[0xc];
     int pWordListFile_24_;
     short wordListFileSize_28_;
 #if defined(jpn)
@@ -29,7 +26,7 @@ struct Struct_ov009_021847ec {
     int unknown_14_[2];
     int unknown_1c_;
 #else
-    unsigned char unknown_2a_[15];
+    unsigned char symbolGlyphIndices_2a_[15];
 #endif
 };
 
@@ -37,20 +34,20 @@ struct Struct_ov009_021847ec {
 extern "C" int func_ov009_02185888(Struct_ov009_021847ec*);
 #endif
 
-// USA: func_ov009_021847ec
-extern "C" ARM void func_ov009_021847ec(struct Struct_ov009_021847ec* arg0) {
-    memset(arg0->unknown_18_, 0, 0xc);
-    arg0->pWordListFile_24_ = 0;
-    arg0->wordListFileSize_28_ = 0;
+// USA: InitBannedWordChecker_ov009_021847ec
+extern "C" ARM void InitBannedWordChecker_ov009_021847ec(struct Struct_ov009_021847ec* bannedWordChecker) {
+    memset(bannedWordChecker->patternTable_18_, 0, 0xc);
+    bannedWordChecker->pWordListFile_24_ = 0;
+    bannedWordChecker->wordListFileSize_28_ = 0;
 #if defined(jpn)
-    arg0->unknown_14_[0] = -1;
-    arg0->unknown_14_[1] = -1;
-    func_ov009_02185888(arg0);
+    bannedWordChecker->unknown_14_[0] = -1;
+    bannedWordChecker->unknown_14_[1] = -1;
+    func_ov009_02185888(bannedWordChecker);
 #else
-    unsigned char* var0 = arg0->unknown_2a_;
-    int var1;
-    for (var1 = 0; var1 < 15; var1++) {
-        *var0++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gNamePatternSymbols_ov009_0218aafc[var1], 1);
+    unsigned char* symbolGlyphIndex = bannedWordChecker->symbolGlyphIndices_2a_;
+    int i;
+    for (i = 0; i < 15; i++) {
+        *symbolGlyphIndex++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gNamePatternSymbols_ov009_0218aafc[i], 1);
     }
 #endif
 }

@@ -111,7 +111,7 @@ extern "C" void ResetEventState_ov001_0215a8dc(void);
 extern "C" void InitEventScriptVM_ov001_021538d4(int scriptData, void* arg1, SafeAllocator* allocator);
 extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator* allocator);
 extern "C" void SetScriptAllocator_ov001_0215aaa8(int allocatorIndex, int allocator);
-extern "C" void func_ov001_0215acf8(int arg0, int arg1);
+extern "C" void LoadEventMessages_ov001_0215acf8(int fileData, int fileSize);
 extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 extern "C" Struct_ov001_021552a8_2* func_0205ec34(void);
 extern "C" void* GetZone3D_02012fe4(void);
@@ -259,7 +259,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
 #if defined(jpn)
     if (FindFilesInNarcBySubstring(eventFile, data_ov001_021661dc, &eventSubFile, &eventSubFileSize, 1) != 0)
 #endif
-    func_ov001_0215acf8((int)eventSubFile, eventSubFileSize);
+    LoadEventMessages_ov001_0215acf8((int)eventSubFile, eventSubFileSize);
     GameObject* firstPartyMember = gameState->GetPartyMemberByIndex(0);
     if (firstPartyMember != NULL && (**(unsigned int**)((char*)firstPartyMember + 0x130) & 1)) {
         eventTask->isFirstPartyMemberDead_107_ = 1;

@@ -4,18 +4,18 @@
 
 struct Struct_0208e4f8 {
     int unknown_0_;
-    int unknown_4_;
-    short unknown_8_;
+    int pFirstMapSpot_4_;
+    short mapSpotCount_8_;
     short unknown_a_;
-    int unknown_c_;
+    int pFountainItemIds_c_;
 };
 
-// USA: func_0208e4f8
-extern "C" ARM void func_0208e4f8(struct Struct_0208e4f8* arg0) {
-    int var0 = (int)GetGameResources();
-    SafeAllocator* var1 = (SafeAllocator*)(var0 + 0x1a0);
-    var1->Reset();
-    arg0->unknown_4_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
+// USA: FreeFieldItemSpots_0208e4f8
+extern "C" ARM void FreeFieldItemSpots_0208e4f8(struct Struct_0208e4f8* fieldItemSpots) {
+    int gameResources = (int)GetGameResources();
+    SafeAllocator* allocator = (SafeAllocator*)(gameResources + 0x1a0);
+    allocator->Reset();
+    fieldItemSpots->pFirstMapSpot_4_ = 0;
+    fieldItemSpots->mapSpotCount_8_ = 0;
+    fieldItemSpots->pFountainItemIds_c_ = 0;
 }

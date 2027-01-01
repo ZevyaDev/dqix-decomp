@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 struct Struct_02083834 { unsigned char unknown_0_[0x454]; short heldItems_454_[8]; };
-// USA: func_02083834
-extern "C" ARM void func_02083834(struct Struct_02083834* arg0, int arg1) {
-    int var0;
-    if (arg1 < 0) {
+// USA: AddHeldItem_02083834
+extern "C" ARM void AddHeldItem_02083834(struct Struct_02083834* memberData, int itemId) {
+    int i;
+    if (itemId < 0) {
         return;
     }
-    for (var0 = 0; var0 < 8; var0++) {
-        if (arg0->heldItems_454_[var0] < 0) {
-            arg0->heldItems_454_[var0] = arg1;
+    for (i = 0; i < 8; i++) {
+        if (memberData->heldItems_454_[i] < 0) {
+            memberData->heldItems_454_[i] = itemId;
             return;
         }
     }

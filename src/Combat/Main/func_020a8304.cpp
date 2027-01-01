@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-struct Struct_020a8304_3 { unsigned char unknown_0_; unsigned char listIndex_1_; char unknown_2_[0x2c - 2]; };
+struct Struct_020a8304_3 { unsigned char dqLocationId_0_; unsigned char listIndex_1_; char unknown_2_[0x2c - 2]; };
 struct Struct_020a8304 {
     struct Struct_020a8304_3* pDestinations_0_;
     char unknown_4_[2];
     unsigned short destinationCount_6_;
 };
 
-extern "C" struct Struct_020a8304_3* func_020a8458(struct Struct_020a8304* arg0);
+extern "C" struct Struct_020a8304_3* FindNextFlaggedDestination_020a8458(struct Struct_020a8304* destinationList);
 
 struct Struct_020a8304_2 {
     struct Struct_020a8304_3* pDestinations_0_;
@@ -26,7 +26,7 @@ extern "C" ARM void ListFlaggedDestinations_020a8304(struct Struct_020a8304_2* d
     }
     destinationList->pFirstDestination_8_ = 0;
     destinationList->entryCount_c_ = 0;
-    struct Struct_020a8304_3* currentDestination = func_020a8458((struct Struct_020a8304*)destinationList);
+    struct Struct_020a8304_3* currentDestination = FindNextFlaggedDestination_020a8458((struct Struct_020a8304*)destinationList);
     if (currentDestination == 0) {
         return;
     }
@@ -35,7 +35,7 @@ extern "C" ARM void ListFlaggedDestinations_020a8304(struct Struct_020a8304_2* d
     destinationList->entryCount_c_ = destinationList->entryCount_c_ + 1;
     unsigned char listIndex = 1;
     while (currentDestination != 0) {
-        struct Struct_020a8304_3* nextDestination = func_020a8458((struct Struct_020a8304*)destinationList);
+        struct Struct_020a8304_3* nextDestination = FindNextFlaggedDestination_020a8458((struct Struct_020a8304*)destinationList);
         *(int*)((char*)currentDestination + 0x28) = (int)nextDestination;
         if (nextDestination != 0) {
             nextDestination->listIndex_1_ = listIndex;

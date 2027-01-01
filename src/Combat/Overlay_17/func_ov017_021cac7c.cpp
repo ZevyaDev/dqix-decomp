@@ -26,8 +26,8 @@ struct Struct_ov017_021cac7c_3 {
     char unknown_0_[4];
     unsigned short fieldMonsterId_4_;
     unsigned short combatantIndex_6_;
-    short latestPartyActorIndex_8_;
-    short previousPartyActorIndex_a_;
+    short lastActorIndex_8_;
+    short previousActorIndex_a_;
     unsigned short agility_c_;
     unsigned short unknown_e_;
     unsigned char unknown_10_;
@@ -65,8 +65,8 @@ extern "C" ARM void func_ov017_021cac7c(int arg0, struct Struct_ov017_021cac7c_3
         return;
     }
     unsigned char* var4 = var2 + 0x158 + var3 * 0xa4;
-    *(short*)(var4 + 0x32) = arg1->latestPartyActorIndex_8_;
-    *(short*)(var4 + 0x34) = arg1->previousPartyActorIndex_a_;
+    *(short*)(var4 + 0x32) = arg1->lastActorIndex_8_;
+    *(short*)(var4 + 0x34) = arg1->previousActorIndex_a_;
     *(unsigned short*)(var4 + 0x30) = arg1->unknown_e_;
     *(var4 + 0x38) = arg1->unknown_10_;
     ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_0_ = arg1->unknown_11_.unknown_0_0_;

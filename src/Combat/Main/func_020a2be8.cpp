@@ -18,19 +18,19 @@ struct Struct_020a2be8_2 {
     unsigned char stateFlags_245_;
 };
 
-// USA: func_020a2be8
-extern "C" ARM void func_020a2be8(struct Struct_020a2be8_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov009_0218aa28 var1;
-    __clear(&var1, 0xc);
-    GameObject* var2 = var0->GetGameObjectByIndex(arg0->targetObjectIndex_21c_);
-    if (var2 != 0) {
-        *(Vector3i*)((int*)&var1) = *(Vector3i const*)(&var2->obj3D_.position_.x);
-        int var3 = ((Object3D*)((struct Struct_020a2be8*)var2))->GetHeight();
-        var1.unknown_4_ = var1.unknown_4_ + (var3 >> 1);
+// USA: StartFollowCameraTargetEasing_020a2be8
+extern "C" ARM void StartFollowCameraTargetEasing_020a2be8(struct Struct_020a2be8_2* camera) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov009_0218aa28 objectCenter;
+    __clear(&objectCenter, 0xc);
+    GameObject* targetObject = gameState->GetGameObjectByIndex(camera->targetObjectIndex_21c_);
+    if (targetObject != 0) {
+        *(Vector3i*)((int*)&objectCenter) = *(Vector3i const*)(&targetObject->obj3D_.position_.x);
+        int objectHeight = ((Object3D*)((struct Struct_020a2be8*)targetObject))->GetHeight();
+        objectCenter.unknown_4_ = objectCenter.unknown_4_ + (objectHeight >> 1);
     }
-    struct Struct_ov009_0218aa28 var4;
-    Vector3fix_Subtract((const Vector3fix*)&arg0->target_10_, (const Vector3fix*)&var1, (Vector3fix*)&var4);
-    *(Vector3i*)((int*)&arg0->targetOffset_22c_) = *(Vector3i const*)((int*)&var4);
-    arg0->stateFlags_245_ |= 0x11;
+    struct Struct_ov009_0218aa28 targetOffset;
+    Vector3fix_Subtract((const Vector3fix*)&camera->target_10_, (const Vector3fix*)&objectCenter, (Vector3fix*)&targetOffset);
+    *(Vector3i*)((int*)&camera->targetOffset_22c_) = *(Vector3i const*)((int*)&targetOffset);
+    camera->stateFlags_245_ |= 0x11;
 }

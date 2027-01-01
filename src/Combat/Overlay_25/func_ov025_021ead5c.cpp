@@ -35,7 +35,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" int HasActionResultFlag_ov000_0215fd90(Struct_ov025_021ead5c_2* result, int flagIndex);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000_021600f8* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000_021600f8* target);
 extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 
 static inline int inline_ov017_021c530c(int arg0) {

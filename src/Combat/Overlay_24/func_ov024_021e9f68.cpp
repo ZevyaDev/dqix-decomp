@@ -58,14 +58,14 @@ extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int HasLeftBattle_ov024_021e6798(GameObject*);
 struct GameObject;
 extern "C" int func_ov024_021e7ba8(GameObject*);
-extern "C" void func_ov000_0215ff50(void* arg0, short arg1, unsigned char arg2);
-extern "C" int func_02085474(unsigned char* arg0);
+extern "C" void AppendTargetRedirect_ov000_0215ff50(void* target, short combatantIndex, unsigned char redirectKind);
+extern "C" int IsSpellReflectingEquipmentEquipped_02085474(unsigned char* memberData);
 int NextRandomMax(struct Random* random, int maximum);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" int func_ov024_021ea500(struct Struct_ov024_021e9f68_3* arg0, struct Struct_ov024_021e9f68_4* arg1, int arg2);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle, short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov000_02156558(struct Random* arg0, int arg1);
+extern "C" int RollCounterattack_ov000_02156558(struct Random* battle, int combatantIndex);
 
 static inline int inline_ov024_021e9f68(struct Struct_ov024_021e9f68_2* arg0, int arg1) {
     return arg0->pCurrentStats_138_->stance_21_ == arg1;
@@ -101,7 +101,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
     }
     if ((actionData->flags_10_ & 0x400) && actionData->targetSide_9_0_ == 1 && *actorIndex != *targetIndex) {
         if (target->pCurrentStats_138_->statusFlags_14_ & 0x200) {
-            func_ov000_0215ff50(targetRecord, *actorIndex, 1);
+            AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 1);
             *actorIndex = *targetIndex;
             *targetIndex = originalActorIndex;
             actionRunner->isOriginalActor_76_ = 0;
@@ -111,8 +111,8 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
         int isReflectorInParty = *targetIndex >= 0 && *targetIndex <= 3;
         if (isReflectorInParty) {
             struct Struct_ov024_021e9f68_2* reflectingMember = (Struct_ov024_021e9f68_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, *targetIndex);
-            if (reflectingMember && func_02085474(reflectingMember->pPartyMemberData_150_) && NextRandomMax(random, 4) == 0) {
-                func_ov000_0215ff50(targetRecord, *actorIndex, 1);
+            if (reflectingMember && IsSpellReflectingEquipmentEquipped_02085474(reflectingMember->pPartyMemberData_150_) && NextRandomMax(random, 4) == 0) {
+                AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 1);
                 *actorIndex = *targetIndex;
                 *targetIndex = originalActorIndex;
                 actionRunner->isOriginalActor_76_ = 0;
@@ -122,7 +122,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
         }
     }
     if ((actionData->flags_10_ & 4) && actionData->targetSide_9_0_ == 1 && (target->pCurrentStats_138_->statusFlags_14_ & 0x4000000)) {
-        func_ov000_0215ff50(targetRecord, *actorIndex, 2);
+        AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 2);
         *actorIndex = *targetIndex;
         *targetIndex = originalActorIndex;
         actionRunner->isOriginalActor_76_ = 0;
@@ -146,7 +146,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
     int isWideAttack = func_ov024_021ea500(actionRunner, actionData, *actorIndex);
     if ((actionData->flags_10_ & 0x80) && isWideAttack == 0) {
         if (inline_ov024_021e9f68(target, 4)) {
-            func_ov000_0215ff50(targetRecord, *actorIndex, 3);
+            AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 3);
             *actorIndex = *targetIndex;
             *targetIndex = originalActorIndex;
             actionRunner->isOriginalActor_76_ = 0;
@@ -165,7 +165,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
             if (*redirectTarget < 0) {
                 *redirectTarget = opponentIndices.combatantIndices_0_[NextRandomMax(random, opponentCount)];
             }
-            func_ov000_0215ff50(targetRecord, *redirectTarget, 4);
+            AppendTargetRedirect_ov000_0215ff50(targetRecord, *redirectTarget, 4);
             *actorIndex = *targetIndex;
             *targetIndex = *redirectTarget;
             actionRunner->isOriginalActor_76_ = 0;
@@ -194,9 +194,9 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
                 *redirectTarget = sideIndices.combatantIndices_0_[NextRandomMax(random, sideCount)];
             }
             if (*targetIndex == *redirectTarget) {
-                func_ov000_0215ff50(targetRecord, *redirectTarget, 10);
+                AppendTargetRedirect_ov000_0215ff50(targetRecord, *redirectTarget, 10);
             } else {
-                func_ov000_0215ff50(targetRecord, *redirectTarget, 5);
+                AppendTargetRedirect_ov000_0215ff50(targetRecord, *redirectTarget, 5);
                 *actorIndex = *targetIndex;
                 actionRunner->isOriginalActor_76_ = 0;
                 actionRunner->isRedirected_77_ = 1;
@@ -208,18 +208,18 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
         if (isCountererInParty) {
             struct Random* battle = actionRunner->pBattle_10_;
             if (*counterState == 0) {
-                if (!func_ov000_02156558(battle, *targetIndex)) {
+                if (!RollCounterattack_ov000_02156558(battle, *targetIndex)) {
                     *counterState = 2;
                     return 0;
                 }
-                func_ov000_0215ff50(targetRecord, *actorIndex, 3);
+                AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 3);
                 *actorIndex = *targetIndex;
                 *targetIndex = originalActorIndex;
                 *counterState = 1;
                 actionRunner->isOriginalActor_76_ = 0;
                 return 1;
             } else if (*counterState == 1) {
-                func_ov000_0215ff50(targetRecord, *actorIndex, 3);
+                AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 3);
                 *actorIndex = *targetIndex;
                 *targetIndex = originalActorIndex;
                 actionRunner->isOriginalActor_76_ = 0;

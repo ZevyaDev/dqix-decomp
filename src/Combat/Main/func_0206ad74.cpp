@@ -101,8 +101,8 @@ struct Struct_0206ad74 {
     int firstShownCodeIndex_74_;
     int typingPosition_78_;
     unsigned char unknown_7c_[8];
-    int unknown_84_;
-    int unknown_88_;
+    int firstLineTextOffset_84_;
+    int firstReleasedCodeIndex_88_;
     unsigned char unknown_8c_[0x912-0x8c];
     unsigned char textSoundTicks_912_;
     unsigned char unknown_913_[0x934-0x913];
@@ -110,103 +110,103 @@ struct Struct_0206ad74 {
     short speakerNameFrameHeight_936_;
     unsigned char unknown_938_[0x1882-0x938];
     unsigned short speakerNameGlyphCodes_1882_[64];
-    char unknown_1902_[64];
-    unsigned short unknown_1942_;
+    char speakerName_1902_[64];
+    unsigned short speakerNameGlyphCodeCount_1942_;
     short speakerNameWidth_1944_;
-    short unknown_1946_;
+    short speakerNameEndIndex_1946_;
     unsigned char unknown_1948_[0x19c2-0x1948];
-    unsigned char unknown_19c2_;
-    unsigned char unknown_19c3_;
+    unsigned char isSpeakerNameConverted_19c2_;
+    unsigned char isSpeakerNameMarkReached_19c3_;
     unsigned char unknown_19c4_[0x19dc-0x19c4];
-    unsigned char unknown_19dc_;
+    unsigned char font_19dc_;
 };
 
-// USA: func_0206ad74
-extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
-    int var0;
-    int var1 = 0;
-    arg0->unknown_84_ = 0;
-    arg0->unknown_88_ = 0;
-    arg0->speakerNameWidth_1944_ = 0;
-    arg0->unknown_1942_ = 0;
-    arg0->unknown_1946_ = 0;
-    unsigned char var2 = arg0->unknown_19c2_;
-    int var3 = 1;
-    int var4 = 0;
-    char var5[64];
-    __clear(var5, sizeof(var5));
-    unsigned char var6;
-    char* var7;
-    char* var8 = arg0->pGlyphText_50_;
-    char* var9 = strstr(var8, data_020f08dc);
-    char* var10 = strstr(var8, gAsteriskSpeakerMark_020f0979);
-    char* var11 = strstr(var8, gFrenchAsteriskSpeakerMark_020f097c);
-    var6 = GetFontDefaultWidth_02042648(arg0->unknown_19dc_);
-    if (var9) {
+// USA: ParseMessageSpeakerName_0206ad74
+extern "C" ARM void ParseMessageSpeakerName_0206ad74(Struct_0206ad74* window) {
+    int missingGlyphAdvance;
+    int nameSize = 0;
+    window->firstLineTextOffset_84_ = 0;
+    window->firstReleasedCodeIndex_88_ = 0;
+    window->speakerNameWidth_1944_ = 0;
+    window->speakerNameGlyphCodeCount_1942_ = 0;
+    window->speakerNameEndIndex_1946_ = 0;
+    unsigned char wasSpeakerNameConverted = window->isSpeakerNameConverted_19c2_;
+    int nameDifference = 1;
+    int codeCountBeforeName = 0;
+    char speakerName[64];
+    __clear(speakerName, sizeof(speakerName));
+    unsigned char defaultWidth;
+    char* nameCursor;
+    char* textCursor = window->pGlyphText_50_;
+    char* openingMark = strstr(textCursor, data_020f08dc);
+    char* asteriskMark = strstr(textCursor, gAsteriskSpeakerMark_020f0979);
+    char* frenchAsteriskMark = strstr(textCursor, gFrenchAsteriskSpeakerMark_020f097c);
+    defaultWidth = GetFontDefaultWidth_02042648(window->font_19dc_);
+    if (openingMark) {
         for (;;) {
-            if (var8 == var9) break;
-            unsigned short var12;
-            memcpy(&var12, var8, 2);
-            var4++;
-            if ((var12 & 0xff00) == 0xff00) var8++;
-            var8++;
+            if (textCursor == openingMark) break;
+            unsigned short code;
+            memcpy(&code, textCursor, 2);
+            codeCountBeforeName++;
+            if ((code & 0xff00) == 0xff00) textCursor++;
+            textCursor++;
         }
-        char* var13 = var9 + 2;
-        char* var14 = strstr(var13, data_020f08dc);
-        if (var14) {
-            var1 = var14 - var13;
-            memcpy(var5, var13, var1);
-            var3 = 0;
-            arg0->unknown_19c2_ = var3;
-            var7 = var5;
+        char* nameStart = openingMark + 2;
+        char* closingMark = strstr(nameStart, data_020f08dc);
+        if (closingMark) {
+            nameSize = closingMark - nameStart;
+            memcpy(speakerName, nameStart, nameSize);
+            nameDifference = 0;
+            window->isSpeakerNameConverted_19c2_ = nameDifference;
+            nameCursor = speakerName;
             for (;;) {
-                var0 = var6 + 1;
-                if (!*var7) break;
-                FontGlyph_0204254c* var15 = FindFontGlyph_0204254c((int)var7, arg0->unknown_19dc_);
-                if (var15) {
-                    arg0->unknown_1942_++;
-                    int var16 = var15->width_4_;
-                    int var17 = var15->codeLength_5_0_;
-                    arg0->speakerNameWidth_1944_ += var16 + 1;
-                    var7 += var17;
+                missingGlyphAdvance = defaultWidth + 1;
+                if (!*nameCursor) break;
+                FontGlyph_0204254c* glyph = FindFontGlyph_0204254c((int)nameCursor, window->font_19dc_);
+                if (glyph) {
+                    window->speakerNameGlyphCodeCount_1942_++;
+                    int glyphWidth = glyph->width_4_;
+                    int codeLength = glyph->codeLength_5_0_;
+                    window->speakerNameWidth_1944_ += glyphWidth + 1;
+                    nameCursor += codeLength;
                 } else {
-                    arg0->unknown_1942_++;
-                    var7++;
-                    arg0->speakerNameWidth_1944_ += var0;
+                    window->speakerNameGlyphCodeCount_1942_++;
+                    nameCursor++;
+                    window->speakerNameWidth_1944_ += missingGlyphAdvance;
                 }
             }
-            arg0->unknown_1946_ = var14 - var9;
-            arg0->unknown_1946_ += 3;
-            arg0->unknown_1946_ += var4 - 2;
-            arg0->textSoundTicks_912_ = 4;
-            short var18 = 8 - (arg0->speakerNameWidth_1944_ & 7);
-            arg0->speakerNameFrameWidth_934_ = arg0->speakerNameWidth_1944_ + 18 + var18;
-            arg0->speakerNameFrameHeight_936_ = 22;
-        } else arg0->unknown_19c2_ = var2;
+            window->speakerNameEndIndex_1946_ = closingMark - openingMark;
+            window->speakerNameEndIndex_1946_ += 3;
+            window->speakerNameEndIndex_1946_ += codeCountBeforeName - 2;
+            window->textSoundTicks_912_ = 4;
+            short widthPadding = 8 - (window->speakerNameWidth_1944_ & 7);
+            window->speakerNameFrameWidth_934_ = window->speakerNameWidth_1944_ + 18 + widthPadding;
+            window->speakerNameFrameHeight_936_ = 22;
+        } else window->isSpeakerNameConverted_19c2_ = wasSpeakerNameConverted;
     } else {
-        if (var10 || var11) arg0->textSoundTicks_912_ = 3;
-        else arg0->unknown_1946_ = -1;
+        if (asteriskMark || frenchAsteriskMark) window->textSoundTicks_912_ = 3;
+        else window->speakerNameEndIndex_1946_ = -1;
     }
-    if (!arg0->unknown_19c2_ && var1) var3 = strcmp(arg0->unknown_1902_, var5);
-    if (var3) {
-        for (int var19 = 0; var19 < arg0->unknown_1942_; var19++) ReleaseMessageTextGlyph_0206b198((Struct_0204500c_4*)arg0, arg0->speakerNameGlyphCodes_1882_[var19]);
-        memset(arg0->speakerNameGlyphCodes_1882_, 0xff01, sizeof(arg0->speakerNameGlyphCodes_1882_));
-        memset(arg0->unknown_1902_, 0, sizeof(arg0->unknown_1902_));
-        memcpy(arg0->unknown_1902_, var5, var1);
-        arg0->unknown_19c3_ = 0;
-        if (arg0->unknown_1942_) {
-            arg0->unknown_84_ = arg0->unknown_1946_;
-            arg0->unknown_88_ = arg0->unknown_1942_ + var4 + 3;
+    if (!window->isSpeakerNameConverted_19c2_ && nameSize) nameDifference = strcmp(window->speakerName_1902_, speakerName);
+    if (nameDifference) {
+        for (int i = 0; i < window->speakerNameGlyphCodeCount_1942_; i++) ReleaseMessageTextGlyph_0206b198((Struct_0204500c_4*)window, window->speakerNameGlyphCodes_1882_[i]);
+        memset(window->speakerNameGlyphCodes_1882_, 0xff01, sizeof(window->speakerNameGlyphCodes_1882_));
+        memset(window->speakerName_1902_, 0, sizeof(window->speakerName_1902_));
+        memcpy(window->speakerName_1902_, speakerName, nameSize);
+        window->isSpeakerNameMarkReached_19c3_ = 0;
+        if (window->speakerNameGlyphCodeCount_1942_) {
+            window->firstLineTextOffset_84_ = window->speakerNameEndIndex_1946_;
+            window->firstReleasedCodeIndex_88_ = window->speakerNameGlyphCodeCount_1942_ + codeCountBeforeName + 3;
         }
-    } else if (arg0->unknown_1942_) {
-        arg0->unknown_84_ = arg0->unknown_1946_;
-        arg0->unknown_88_ = arg0->unknown_1942_ + var4 + 3;
-        arg0->firstShownCodeIndex_74_ = arg0->unknown_1942_ + var4 + 3;
-        arg0->typingPosition_78_ = arg0->unknown_1942_ + var4 + 3;
-        arg0->unknown_1942_++;
+    } else if (window->speakerNameGlyphCodeCount_1942_) {
+        window->firstLineTextOffset_84_ = window->speakerNameEndIndex_1946_;
+        window->firstReleasedCodeIndex_88_ = window->speakerNameGlyphCodeCount_1942_ + codeCountBeforeName + 3;
+        window->firstShownCodeIndex_74_ = window->speakerNameGlyphCodeCount_1942_ + codeCountBeforeName + 3;
+        window->typingPosition_78_ = window->speakerNameGlyphCodeCount_1942_ + codeCountBeforeName + 3;
+        window->speakerNameGlyphCodeCount_1942_++;
         return;
     }
-    arg0->unknown_1942_ = 0;
+    window->speakerNameGlyphCodeCount_1942_ = 0;
 }
 
 #endif

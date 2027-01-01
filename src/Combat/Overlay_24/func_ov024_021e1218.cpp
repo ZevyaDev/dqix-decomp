@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088d10(unsigned char* arg0);
+extern "C" int CanGainEerieLight_02088d10(unsigned char* stats);
 extern "C" void SetEerieLight_02088d24(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -25,7 +25,7 @@ extern "C" ARM void* ApplyEerieLightEffect_ov024_021e1218(struct Struct_ov024_02
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
 	unsigned short messageId = 0;
-	int isTargetAlive = func_02088d10((unsigned char*)target->currentStats_);
+	int isTargetAlive = CanGainEerieLight_02088d10((unsigned char*)target->currentStats_);
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetEerieLight_02088d24((unsigned char*)target->currentStats_);
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);

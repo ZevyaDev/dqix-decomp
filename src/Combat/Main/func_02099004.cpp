@@ -138,7 +138,7 @@ struct Struct_020e8dae { char characters_0_[7]; };
 extern const Struct_020e8dae gPageTag_020e8dae;
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int func_020d2ff0(const char*);
-extern "C" void func_02098f70(int*, void*, int, int);
+extern "C" void AppendProfileTextPage_02098f70(int*, void*, int, int);
 extern "C" void func_02046608(int, int, const char*, char*, int, int, unsigned char);
 extern "C" void __clear(void*, int);
 extern "C" int func_02042764(const char*, char*, int);
@@ -197,10 +197,10 @@ extern "C" ARM int RunWriteProfileTextCommand_02099004(Script::Parameter* params
     if (gProfileTextScriptContext_021098e8.textFlags_0_ & 2) chosenLine = newYearLine;
     else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 4) chosenLine = valentineLine;
     else if (gProfileTextScriptContext_021098e8.textFlags_0_ & 8) chosenLine = christmasLine;
-    if (chosenLine) func_02098f70((int*)&writePosition, (void*)chosenLine, (int)pageTag.characters_0_, pageTagLength);
+    if (chosenLine) AppendProfileTextPage_02098f70((int*)&writePosition, (void*)chosenLine, (int)pageTag.characters_0_, pageTagLength);
     chosenLine = 0;
     if (gProfileTextScriptContext_021098e8.textFlags_0_ & 1) chosenLine = birthdayLine;
-    if (chosenLine) func_02098f70((int*)&writePosition, (void*)chosenLine, (int)pageTag.characters_0_, pageTagLength);
+    if (chosenLine) AppendProfileTextPage_02098f70((int*)&writePosition, (void*)chosenLine, (int)pageTag.characters_0_, pageTagLength);
     return 1;
 }
 #endif

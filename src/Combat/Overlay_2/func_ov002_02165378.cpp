@@ -9,7 +9,7 @@ struct TextWindowManager_0205d5d0;
 struct SoundEffectManager_02108760;
 struct TimedMessageQueue_020d7aa0_2;
 
-extern "C" int func_ov002_0215edc8(unsigned char *arg0);
+extern "C" int HasSpellAndSkillTableEntries_ov002_0215edc8(unsigned char *menu);
 extern "C" void BuildMemberActionList_ov002_02157174(char *arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
@@ -39,7 +39,7 @@ extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, i
 extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
-        if (!func_ov002_0215edc8((unsigned char *) arg0)) {
+        if (!HasSpellAndSkillTableEntries_ov002_0215edc8((unsigned char *) arg0)) {
             return;
         }
         *(short *) (arg0 + 0x1aee) = -1;
@@ -132,7 +132,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
 extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
     int var9 = *(int *) (arg0 + 0x1bc0);
     if (var9 == 0) {
-        if (!func_ov002_0215edc8((unsigned char *) arg0)) {
+        if (!HasSpellAndSkillTableEntries_ov002_0215edc8((unsigned char *) arg0)) {
             return;
         }
         *(short *) (arg0 + 0x1c26) = -1;

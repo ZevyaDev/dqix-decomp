@@ -102,7 +102,7 @@ extern "C" void func_02046608(void*, int, char*, char*, int, int, unsigned char)
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void*, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void*, int, int, unsigned char, unsigned char);
 struct Struct_0201099c_3;
-extern "C" struct Struct_ov003_0215d4fc* func_ov014_021842a0(void*, short);
+extern "C" struct Struct_ov003_0215d4fc* FindLayoutGroup_ov014_021842a0(void*, short);
 struct Struct_ov014_02185c90_3;
 extern "C" void* GetMonsterHauntsEntry_ov014_021893c4(Struct_ov014_02185c90_3*, int);
 extern "C" struct Struct_ov000_021700dc* GetMonsterHaunt_ov014_0218940c(void*, int, void*);
@@ -112,7 +112,7 @@ struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
 struct BGLayer_02020cb8_6;
 
-#define FLAGOP(e, id, stmt) do { struct Struct_ov003_0215d4fc* p = func_ov014_021842a0(e, id); if (p) { stmt; } } while (0)
+#define FLAGOP(e, id, stmt) do { struct Struct_ov003_0215d4fc* p = FindLayoutGroup_ov014_021842a0(e, id); if (p) { stmt; } } while (0)
 #define SetBit4(e, id) FLAGOP(e, id, p->flags_16_ |= 0x10)
 #define SetBit0(e, id) FLAGOP(e, id, p->flags_16_ |= 1)
 #define ClrBit0(e, id) FLAGOP(e, id, p->flags_16_ &= ~1)

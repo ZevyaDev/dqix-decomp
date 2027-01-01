@@ -54,7 +54,7 @@ struct Struct_020800fc {
 extern "C" void* FindMenuLayoutWindowEntryByTextId_020810b4(unsigned char* menuLayout, short textId);
 extern "C" int FindMenuLayoutTextAtPoint_02080e40(void* menuLayout, int windowId, int x, int y);
 extern "C" struct MenuLayoutTextEntry_020800fc_3* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
-extern "C" struct MenuLayoutTextEntry_020800fc_3* func_0208036c(void* arg0, struct MenuLayoutTextEntry_020800fc_3* arg1, int arg2, struct Struct_020800fc* arg3, unsigned char arg4);
+extern "C" struct MenuLayoutTextEntry_020800fc_3* WrapMenuLayoutCursor_0208036c(void* menuLayout, struct MenuLayoutTextEntry_020800fc_3* textEntry, int key, struct Struct_020800fc* result, unsigned char hasPages);
 
 // USA: UpdateMenuLayoutCursor_020800fc
 extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2* menuLayout, short* cursorTextId, short currentTextId, int key, unsigned char keyEvent, unsigned char hasPages) {
@@ -121,14 +121,14 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
     }
     if (nextEntry != NULL) {
         if (nextEntry->flags_2a_ & 2) {
-            nextEntry = func_0208036c(menuLayout, textEntry, key, &result, hasPages);
+            nextEntry = WrapMenuLayoutCursor_0208036c(menuLayout, textEntry, key, &result, hasPages);
         }
         if (nextEntry != NULL) {
             *cursorTextId = nextEntry->textId_4_;
         }
     } else {
         if (keyEvent == 1) {
-            textEntry = func_0208036c(menuLayout, textEntry, key, &result, hasPages);
+            textEntry = WrapMenuLayoutCursor_0208036c(menuLayout, textEntry, key, &result, hasPages);
         } else if (keyEvent == 2 && hasPages != 0) {
             switch (key) {
             case 0x10:

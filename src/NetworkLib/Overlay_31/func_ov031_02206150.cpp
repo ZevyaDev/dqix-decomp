@@ -14,7 +14,7 @@ struct Struct_ov031_02206150 {
     signed char socketType_73_;
 };
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
-extern "C" int func_ov031_02206264(Struct_ov031_02206150* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned long arg4, long arg5);
+extern "C" int QueueSocketDataForSending_ov031_02206264(Struct_ov031_02206150* socket, const unsigned char* bytes, int length, unsigned short remotePort, unsigned long remoteIPAddress, long isBlocking);
 
 // USA: SendSocketData_ov031_02206150
 extern "C" ARM int SendSocketData_ov031_02206150(Struct_ov031_02206150* socket, const unsigned char* bytes, int length, unsigned short remotePort, unsigned long remoteIPAddress, long flags) {
@@ -44,7 +44,7 @@ extern "C" ARM int SendSocketData_ov031_02206150(Struct_ov031_02206150* socket, 
         LockMutex(&sendWorker->mutex_e0_);
         isBlocking = 1;
     }
-    sendResult = func_ov031_02206264(socket, bytes, length, remotePort, remoteIPAddress, isBlocking);
+    sendResult = QueueSocketDataForSending_ov031_02206264(socket, bytes, length, remotePort, remoteIPAddress, isBlocking);
     UnlockMutex(&sendWorker->mutex_e0_);
     return sendResult;
 }

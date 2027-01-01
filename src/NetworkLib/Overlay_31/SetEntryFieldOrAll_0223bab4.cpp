@@ -12,7 +12,7 @@ struct Struct_ov031_0223bab4 {
 };
 
 // USA: SetSpriteDisplayMode_ov031_0223bab4
-extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex) {
+extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int rotScaleDataIndex) {
     Struct_ov031_0223bab4* allocation = (Struct_ov031_0223bab4*)sprite;
     Struct_ov031_0223bab4_2* oamEntries = allocation->pOAMEntries_8_;
     unsigned int keptBitMask = 0xc1fffcff;
@@ -22,7 +22,7 @@ extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryI
             oamEntries[entryIndex].attributes_0_ = entryAttributes | displayMode;
         } else {
             unsigned int affineEntryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
-            oamEntries[entryIndex].attributes_0_ = (affineEntryAttributes | displayMode) | (affineIndex << 0x19);
+            oamEntries[entryIndex].attributes_0_ = (affineEntryAttributes | displayMode) | (rotScaleDataIndex << 0x19);
         }
         return;
     }
@@ -32,7 +32,7 @@ extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryI
             oamEntries[entryIndex].attributes_0_ = loopAttributes | displayMode;
         } else {
             unsigned int affineLoopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
-            oamEntries[entryIndex].attributes_0_ = (affineLoopAttributes | displayMode) | (affineIndex << 0x19);
+            oamEntries[entryIndex].attributes_0_ = (affineLoopAttributes | displayMode) | (rotScaleDataIndex << 0x19);
         }
     }
 }

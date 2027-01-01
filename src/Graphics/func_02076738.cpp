@@ -3,64 +3,64 @@
 #include "std_library_functions.h"
 #include <globaldefs.h>
 
-// USA: func_02076738
-extern "C" ARM int func_02076738(Struct_02075cdc *arg0, const unsigned char *arg1, int) {
-    unsigned int var0;
-    int var1;
-    unsigned int var2;
-    unsigned short var3;
-    unsigned int var4;
-    int var5;
-    if (arg0->isSubScreen_5e_ == 0) {
-        var5 = (int) (DISPCNT & 0x300010);
+// USA: GetOBJSPRFileVRAMSize_02076738
+extern "C" ARM int GetOBJSPRFileVRAMSize_02076738(Struct_02075cdc *sprite, const unsigned char *fileData, int) {
+    unsigned int boundaryMask;
+    int boundaryShift;
+    unsigned int vramSize;
+    unsigned short i;
+    unsigned int j;
+    int objMappingBits;
+    if (sprite->isSubScreen_5e_ == 0) {
+        objMappingBits = (int) (DISPCNT & 0x300010);
     } else {
-        var5 = (int) (DISPCNTSUB & 0x300010);
+        objMappingBits = (int) (DISPCNTSUB & 0x300010);
     }
 
-    switch (var5) {
+    switch (objMappingBits) {
         case 0: return 0;
-        case 0x10: var1 = 5; break;
-        case 0x100010: var1 = 6; break;
-        case 0x200010: var1 = 7; break;
-        case 0x300010: var1 = 8; break;
+        case 0x10: boundaryShift = 5; break;
+        case 0x100010: boundaryShift = 6; break;
+        case 0x200010: boundaryShift = 7; break;
+        case 0x300010: boundaryShift = 8; break;
         default: return 0;
     }
 
-    unsigned short var6 = 0;
-    unsigned int var7       = 0;
-    memcpy(&var6, arg1, 2);
-    memcpy(&var7, arg1 + 2, 2);
-    arg1 += 4;
+    unsigned short textureCount = 0;
+    unsigned int colorFormat       = 0;
+    memcpy(&textureCount, fileData, 2);
+    memcpy(&colorFormat, fileData + 2, 2);
+    fileData += 4;
 
-    var2 = 0;
-    var3   = 0;
-    while (var3 < var6) {
-        unsigned short var8;
-        unsigned short var9;
-        unsigned int var10;
-        memcpy(&var8, arg1, 2);
-        memcpy(&var9, arg1 + 2, 2);
-        memcpy(&var10, arg1 + 4, 4);
-        arg1 += 8;
+    vramSize = 0;
+    i   = 0;
+    while (i < textureCount) {
+        unsigned short width;
+        unsigned short height;
+        unsigned int pieceCount;
+        memcpy(&width, fileData, 2);
+        memcpy(&height, fileData + 2, 2);
+        memcpy(&pieceCount, fileData + 4, 4);
+        fileData += 8;
 
-        var4    = 0;
-        var0 = (1u << var1) - 1;
+        j    = 0;
+        boundaryMask = (1u << boundaryShift) - 1;
 
-        while (var4 < var10) {
-            unsigned short var11, var12, var13, var14;
-            memcpy(&var11, arg1, 2);
-            memcpy(&var12, arg1 + 2, 2);
-            memcpy(&var13, arg1 + 4, 2);
-            memcpy(&var14, arg1 + 6, 2);
+        while (j < pieceCount) {
+            unsigned short pieceX, pieceY, widthShift, heightShift;
+            memcpy(&pieceX, fileData, 2);
+            memcpy(&pieceY, fileData + 2, 2);
+            memcpy(&widthShift, fileData + 4, 2);
+            memcpy(&heightShift, fileData + 6, 2);
 
-            arg1 += 8;
-            unsigned int var15 = (8 << var13) * (8 << var14);
-            if (var7 == 3) var15 = var15 >> 1;
-            arg1 += var15;
-            var2 += (var15 + var0) & ~var0;
-            var4++;
+            fileData += 8;
+            unsigned int byteCount = (8 << widthShift) * (8 << heightShift);
+            if (colorFormat == 3) byteCount = byteCount >> 1;
+            fileData += byteCount;
+            vramSize += (byteCount + boundaryMask) & ~boundaryMask;
+            j++;
         }
-        var3++;
+        i++;
     }
-    return var2;
+    return vramSize;
 }

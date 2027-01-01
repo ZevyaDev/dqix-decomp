@@ -6,8 +6,8 @@ struct Struct_0208978c {
     short previousActorIndex_34_;
 };
 
-// USA: func_0208978c
-extern "C" ARM void func_0208978c(struct Struct_0208978c* arg0, short arg1) {
-    arg0->previousActorIndex_34_ = arg0->lastActorIndex_32_;
-    arg0->lastActorIndex_32_ = arg1;
+// USA: RecordActorIndex_0208978c
+extern "C" ARM void RecordActorIndex_0208978c(struct Struct_0208978c* stats, short actorIndex) {
+    stats->previousActorIndex_34_ = stats->lastActorIndex_32_;
+    stats->lastActorIndex_32_ = actorIndex;
 }

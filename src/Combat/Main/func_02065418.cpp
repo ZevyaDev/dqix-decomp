@@ -23,22 +23,22 @@ static inline void inline_02065418_2(int arg0) {
     *(volatile unsigned int*)0x4000000 = (*(volatile unsigned int*)0x4000000 & ~0x1f00) | (arg0 << 8);
 }
 
-// USA: func_02065418
-extern "C" ARM void func_02065418(int arg0) {
+// USA: SetUpMessageChoiceLayers_02065418
+extern "C" ARM void SetUpMessageChoiceLayers_02065418(int isDrawnOnBG) {
     if (!IsOverlayLoaded_020a18f4(OVERLAY_ID(17))) {
         return;
     }
-    QueueNode_02015438** var0 = *(QueueNode_02015438***)((char*)GetResources_0200fb8c((int*)GameState::GetInstance()) + Enum_02065418_14076);
-    if (var0 == NULL) {
+    QueueNode_02015438** taskQueue = *(QueueNode_02015438***)((char*)GetResources_0200fb8c((int*)GameState::GetInstance()) + Enum_02065418_14076);
+    if (taskQueue == NULL) {
         return;
     }
-    if (GetQueueHeadType_02046b24(var0) == 0x2d) {
+    if (GetQueueHeadType_02046b24(taskQueue) == 0x2d) {
         return;
     }
-    if (GetQueueHeadType_02046b24(var0) == 0x2a) {
+    if (GetQueueHeadType_02046b24(taskQueue) == 0x2a) {
         return;
     }
-    if (arg0 != 0) {
+    if (isDrawnOnBG != 0) {
         return;
     }
     inline_02065418_2(inline_02065418() | 0x10);

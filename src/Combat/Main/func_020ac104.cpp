@@ -23,11 +23,11 @@ struct GameState_020ac104_3 {
 struct Struct_020a0434 {
     unsigned char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 23;
-    unsigned int unknown_12_7_ : 9;
+    unsigned int alchenomiconCount_12_7_ : 9;
     unsigned char unknown_14_[0xb0 - 0x14];
 };
 extern "C" int GetBattleRecords_020ac4c0(void*);
-extern "C" void func_020a0434(Struct_020a0434*, unsigned int);
+extern "C" void AddAlchenomiconCount_020a0434(Struct_020a0434*, unsigned int);
 extern "C" int SetBattleRecords_020ac494(void*);
 // USA: SetAlchemyRecipeStates_020ac104
 extern "C" ARM int SetAlchemyRecipeStates_020ac104(int scratchBuffer, AlchemyRecipeState_020ac104* states, int count) {
@@ -60,7 +60,7 @@ extern "C" ARM int SetAlchemyRecipeStates_020ac104(int scratchBuffer, AlchemyRec
     }
     Struct_020a0434 records;
     GetBattleRecords_020ac4c0(&records);
-    func_020a0434(&records, newlyMadeCount);
+    AddAlchenomiconCount_020a0434(&records, newlyMadeCount);
     SetBattleRecords_020ac494(&records);
     return 1;
 }

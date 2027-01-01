@@ -9,31 +9,31 @@ extern "C" void SendPartyMemberAlpha_ov017_021d2c34(unsigned char memberIndex, u
 
 struct Struct_020a8c4c {
     char unknown_0_[4];
-    unsigned char unknown_4_;
+    unsigned char launchedMemberBits_4_;
     char unknown_5_[7];
     int launchSpeed_c_;
 };
 
-// USA: func_020a8c4c
-extern "C" ARM void func_020a8c4c(struct Struct_020a8c4c* arg0, unsigned char arg1) {
-    if ((arg0->unknown_4_ & (1 << arg1)) != 0) {
+// USA: LaunchPartyMember_020a8c4c
+extern "C" ARM void LaunchPartyMember_020a8c4c(struct Struct_020a8c4c* launcher, unsigned char partyMemberIndex) {
+    if ((launcher->launchedMemberBits_4_ & (1 << partyMemberIndex)) != 0) {
         return;
     }
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    GameObject* var2 = var0->GetUnknownGameObject();
-    GameObject* var3 = var0->GetPartyMemberByIndex(arg1);
-    GetParty_02010828(var0);
-    if (IsBrightnessWithinValidRange(var1, false) == 0) {
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var3, 1);
-        *(short*)((char*)var3 + 0xac) = 0;
-        if (arg1 == var2->obj3D_.unknown_4_) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(partyMemberIndex);
+    GetParty_02010828(gameState);
+    if (IsBrightnessWithinValidRange(gameResources, false) == 0) {
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)partyMember, 1);
+        *(short*)((char*)partyMember + 0xac) = 0;
+        if (partyMemberIndex == currentLeader->obj3D_.unknown_4_) {
             return;
         }
-        SendPartyMemberAlpha_ov017_021d2c34(arg1, 0, 0);
+        SendPartyMemberAlpha_ov017_021d2c34(partyMemberIndex, 0, 0);
         return;
     }
-    arg0->unknown_4_ |= (1 << arg1);
-    *(short*)((char*)var3 + 0xac) = -arg0->launchSpeed_c_;
-    *(unsigned char*)((char*)var3 + 0xc1) |= 8;
+    launcher->launchedMemberBits_4_ |= (1 << partyMemberIndex);
+    *(short*)((char*)partyMember + 0xac) = -launcher->launchSpeed_c_;
+    *(unsigned char*)((char*)partyMember + 0xc1) |= 8;
 }

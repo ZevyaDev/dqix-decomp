@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_02074968
-extern "C" ARM float func_02074968(int arg0) {
-    return arg0 != 0 ? 1.0f : 0.5f;
+// USA: GetSleepRecoveryChance_02074968
+extern "C" ARM float GetSleepRecoveryChance_02074968(int isPartyMember) {
+    return isPartyMember != 0 ? 1.0f : 0.5f;
 }

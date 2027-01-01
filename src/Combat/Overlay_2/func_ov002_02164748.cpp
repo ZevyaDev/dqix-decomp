@@ -24,10 +24,10 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void SetTextWindowPalette_0205deb4(struct Struct_ov002_02155960_2 *windowManager, int windowId, int palette);
 extern "C" void SetCursorTextWindow_0205dee8(struct Struct_ov002_02164748_2 *windowManager, int windowId);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
-extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
+extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holderIndex);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
 extern "C" void *GetParty_02010828(GameState *gameState);
-extern "C" void func_02083834(struct Struct_ov002_02164748_3 *arg0, int arg1);
+extern "C" void AddHeldItem_02083834(struct Struct_ov002_02164748_3 *memberData, int itemId);
 extern "C" int GetHeldItemCount_02083994(struct Struct_ov002_02164748_4 *memberData, int itemId);
 extern "C" void AddItemToBag_020a095c(struct Struct_ov002_02164748_5 *bag, int itemId, int count);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateTargetItemListWindow_ov002_02164748(char *menu) {
             if (replacedItemId <= 0) {
                 RemoveItemFromHolder_ov002_0215a7b4(menu, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1ae8)), *(short *) (menu + RG(0x1c00 + 0x22, 0x1aea)),
                                     *(short *) (menu + RG(0x1b00 + 0xe8, 0x1ab0)), 0);
-                func_02083834((struct Struct_ov002_02164748_3 *) targetMemberData,
+                AddHeldItem_02083834((struct Struct_ov002_02164748_3 *) targetMemberData,
                                                                  *(short *) (menu + RG(0x1c00 + 0x22, 0x1aea)));
                 int holderIndex = *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1ae8));
                 if (holderIndex == 4) {

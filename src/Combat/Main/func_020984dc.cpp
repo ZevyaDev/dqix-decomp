@@ -9,28 +9,28 @@ struct Struct_02064e88_2 {
     unsigned char unknown_14_[0xe8 - 0x14];
 };
 
-// USA: func_020984dc
-extern "C" ARM int func_020984dc(struct Struct_02064e88_2* arg0, int arg1, struct Struct_02064e88_2** arg2) {
-    int var0;
-    int var1;
-    if (arg2 == NULL) {
+// USA: FindGuestRecordsBySuiteNumber_020984dc
+extern "C" ARM int FindGuestRecordsBySuiteNumber_020984dc(struct Struct_02064e88_2* questersRest, int suiteNumber, struct Struct_02064e88_2** outGuests) {
+    int guestCount;
+    int i;
+    if (outGuests == NULL) {
         return 0;
     }
-    if (arg1 >= 0xb) {
+    if (suiteNumber >= 0xb) {
         return 0;
     }
-    var0 = 0;
-    for (var1 = 0; var1 < 0x1e; var1++) {
-        struct Struct_02064e88_2* var2 = &arg0[var1];
-        if (var2->unknown_10_ >> 2) {
-            if (var2->unknown_c_4_ == arg1) {
-                arg2[var0] = var2;
-                var0++;
-                if (var0 >= 6) {
+    guestCount = 0;
+    for (i = 0; i < 0x1e; i++) {
+        struct Struct_02064e88_2* guest = &questersRest[i];
+        if (guest->unknown_10_ >> 2) {
+            if (guest->unknown_c_4_ == suiteNumber) {
+                outGuests[guestCount] = guest;
+                guestCount++;
+                if (guestCount >= 6) {
                     break;
                 }
             }
         }
     }
-    return var0;
+    return guestCount;
 }

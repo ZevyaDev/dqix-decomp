@@ -26,7 +26,7 @@ Struct_ov006_02153cbc_2* FindAlchemyRecipe_02071d60(void*, short);
 bool GetAlchemyCount_020ac0b4(unsigned int*);
 void SetAlchemyCount_020ac08c(unsigned int*);
 int GetBattleRecords_020ac4c0(void*);
-void func_020a0228(void*, int);
+void AddAlchemyCountToSecondRecords_020a0228(void*, int);
 int SetBattleRecords_020ac494(void*);
 }
 extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, short madeRecipeId, short baseRecipeId, void* recipeList)
@@ -66,7 +66,7 @@ extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, sho
         SetAlchemyCount_020ac08c(&alchemyCount);
         Struct_ov006_02153cbc_3 battleRecords;
         GetBattleRecords_020ac4c0(&battleRecords);
-        func_020a0228(battleRecords.unknown_68_, 1);
+        AddAlchemyCountToSecondRecords_020a0228(battleRecords.unknown_68_, 1);
         SetBattleRecords_020ac494(&battleRecords);
     }
     BackgroundLoader::RemoveLockGlobal();

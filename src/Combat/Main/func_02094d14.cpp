@@ -8,14 +8,14 @@ struct Struct_0201afd0_7 {
     unsigned short unknown_6_;
     struct Struct_02094d14 position_8_;
 };
-struct Struct_0201afd0_6 { struct Struct_0201afd0_7* unknown_0_; };
+struct Struct_0201afd0_6 { struct Struct_0201afd0_7* pContainers_0_; };
 
-// USA: func_02094d14
-extern "C" ARM void func_02094d14(struct Struct_0201afd0_6* arg0, struct Struct_0201afd0_7* arg1, int arg2) {
-    struct Struct_0201afd0_7* var0 = &arg0->unknown_0_[arg2];
-    var0->uniqueID_0_ = arg1->uniqueID_0_;
-    var0->itemID_2_ = arg1->itemID_2_;
-    var0->unknown_4_ = arg1->unknown_4_;
-    var0->unknown_6_ = arg1->unknown_6_;
-    var0->position_8_ = arg1->position_8_;
+// USA: SetGrottoContainer_02094d14
+extern "C" ARM void SetGrottoContainer_02094d14(struct Struct_0201afd0_6* grottoContainers, struct Struct_0201afd0_7* container, int containerId) {
+    struct Struct_0201afd0_7* storedContainer = &grottoContainers->pContainers_0_[containerId];
+    storedContainer->uniqueID_0_ = container->uniqueID_0_;
+    storedContainer->itemID_2_ = container->itemID_2_;
+    storedContainer->unknown_4_ = container->unknown_4_;
+    storedContainer->unknown_6_ = container->unknown_6_;
+    storedContainer->position_8_ = container->position_8_;
 }

@@ -55,7 +55,7 @@ struct PattyMember_0201099c_20 {
     Struct_0201099c_12 seedBonuses_58_[13][3];
     unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
-    unsigned char unknown_111_[9];
+    unsigned char learnedSpells_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;

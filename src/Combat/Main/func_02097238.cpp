@@ -6,7 +6,7 @@ struct Struct_02097238 {
     int pEntries_8_;
 };
 
-// USA: func_02097238
-extern "C" ARM int func_02097238(struct Struct_02097238* arg0) {
-    return arg0->pEntries_8_;
+// USA: GetMonsterInfoTableEntries_02097238
+extern "C" ARM int GetMonsterInfoTableEntries_02097238(struct Struct_02097238* monsterInfoTable) {
+    return monsterInfoTable->pEntries_8_;
 }

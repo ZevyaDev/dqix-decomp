@@ -6,11 +6,11 @@ struct Struct_02064e88 {
     unsigned char unknown_10_[0xd8];
 };
 
-// USA: func_020984b0
-extern "C" ARM void func_020984b0(struct Struct_02064e88* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 30; var0++) {
-        unsigned int* var1 = (unsigned int*)((char*)arg0 + var0 * 0xe8);
-        var1[3] &= ~0x3f000000;
+// USA: ClearGuestNPCIds_020984b0
+extern "C" ARM void ClearGuestNPCIds_020984b0(struct Struct_02064e88* questersRest) {
+    int i;
+    for (i = 0; i < 30; i++) {
+        unsigned int* guestWords = (unsigned int*)((char*)questersRest + i * 0xe8);
+        guestWords[3] &= ~0x3f000000;
     }
 }

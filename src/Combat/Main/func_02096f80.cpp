@@ -5,17 +5,17 @@ struct Struct_02096f80 {
     int pStrings_c_;
 };
 
-// USA: func_02096f80
-extern "C" ARM int func_02096f80(Struct_02096f80 *arg0, char *arg1, int arg2) {
-    int var0 = 1;
-    int var1 = (int)(arg1 - (char *)0);
-    if (var1 != -1) {
-        if (arg0->pStrings_c_ != 0) {
-            var0 = 0;
+// USA: ResolveMonsterInfoStringOffset_02096f80
+extern "C" ARM int ResolveMonsterInfoStringOffset_02096f80(Struct_02096f80 *fileTable, char *stringOffset, int fallbackString) {
+    int isFallbackUsed = 1;
+    int byteOffset = (int)(stringOffset - (char *)0);
+    if (byteOffset != -1) {
+        if (fileTable->pStrings_c_ != 0) {
+            isFallbackUsed = 0;
         }
     }
-    if (var0 == 0) {
-        return arg0->pStrings_c_ + var1;
+    if (isFallbackUsed == 0) {
+        return fileTable->pStrings_c_ + byteOffset;
     }
-    return arg2;
+    return fallbackString;
 }

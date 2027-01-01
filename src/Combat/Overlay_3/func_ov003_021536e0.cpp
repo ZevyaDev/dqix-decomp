@@ -4,14 +4,14 @@
 struct Struct_ov003_0217f280 { unsigned int allocatorSizes_0_[1]; };
 extern Struct_ov003_0217f280 data_ov003_0217f280[];
 
-// USA: func_ov003_021536e0
-extern "C" ARM void func_ov003_021536e0(void* arg0, SafeAllocator* arg1) {
-    *(void**)arg0 = arg1->Allocate(0x14);
-    struct Struct_ov003_0217f280 var0 = data_ov003_0217f280[1];
-    for (unsigned char var1 = 0; var1 < 1; var1++) {
-        ((SafeAllocator*)((char*)*(void**)arg0 + var1 * 0x14))->ResetAllocatorPointer();
-        unsigned int var2 = var0.allocatorSizes_0_[var1];
-        void* var3 = arg1->Allocate(var2);
-        ((SafeAllocator*)((char*)*(void**)arg0 + var1 * 0x14))->CreateTypeA(var3, var2);
+// USA: CreateVocationDisplayAllocator_ov003_021536e0
+extern "C" ARM void CreateVocationDisplayAllocator_ov003_021536e0(void* vocationDisplay, SafeAllocator* allocator) {
+    *(void**)vocationDisplay = allocator->Allocate(0x14);
+    struct Struct_ov003_0217f280 allocatorSizes = data_ov003_0217f280[1];
+    for (unsigned char i = 0; i < 1; i++) {
+        ((SafeAllocator*)((char*)*(void**)vocationDisplay + i * 0x14))->ResetAllocatorPointer();
+        unsigned int allocatorSize = allocatorSizes.allocatorSizes_0_[i];
+        void* buffer = allocator->Allocate(allocatorSize);
+        ((SafeAllocator*)((char*)*(void**)vocationDisplay + i * 0x14))->CreateTypeA(buffer, allocatorSize);
     }
 }

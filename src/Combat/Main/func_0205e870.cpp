@@ -9,7 +9,7 @@ struct Struct_0205e870 {
     } unknown_124_;
 };
 
-// USA: func_0205e870
-extern "C" ARM void* func_0205e870(struct Struct_0205e870* arg0) {
-    return memset(arg0->unknown_124_.unknown_1400_, 0, 0x20);
+// USA: StopAcceptingAllPacketKinds_0205e870
+extern "C" ARM void* StopAcceptingAllPacketKinds_0205e870(struct Struct_0205e870* packetQueue) {
+    return memset(packetQueue->unknown_124_.unknown_1400_, 0, 0x20);
 }

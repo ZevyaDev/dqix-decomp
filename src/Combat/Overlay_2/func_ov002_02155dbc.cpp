@@ -23,7 +23,7 @@ extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowMan
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc *yesNoWindow);
 extern "C" void DrawYesNoWindow_020e2794(struct YesNoWindow_020e2794_2 *yesNoWindow, void *spriteSet);
 extern "C" void FillBGUnderTextWindows_0205da88(void *windowManager, int fillBGIndex, int windowBGIndex, int screenEntry);
-extern "C" void func_ov002_0215aaa4(void *arg0);
+extern "C" void DrawPartyTricksWindowSprites_ov002_0215aaa4(void *menu);
 #if !defined(jpn)
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 #endif
@@ -34,7 +34,7 @@ extern "C" void DrawTacticsWindowSprites_ov002_0215ab60(void *menu);
 extern "C" void DrawColorWindowSprites_ov002_0215ad70(void *menuBytes);
 extern "C" void DrawMenuCursorSprite_ov002_0215afb8(void *menuBytes);
 extern "C" void DrawSaveQuillSprite_ov002_0215b0a8(void *menu);
-extern "C" void func_ov002_0215b138(void *arg0);
+extern "C" void DrawBagSortWindowSprites_ov002_0215b138(void *menu);
 
 // USA: DrawFieldMenu_ov002_02155dbc
 extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
@@ -58,7 +58,7 @@ extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
         FillBGUnderTextWindows_0205da88(windowBase + 0xc00, 1, 3, 1);
         FillBGUnderTextWindows_0205da88(windowBase + 0xc00, 2, 3, 0);
         FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274 *) (windowBase + 0xc00));
-        func_ov002_0215aaa4(menu);
+        DrawPartyTricksWindowSprites_ov002_0215aaa4(menu);
 #if !defined(jpn)
         if (*(unsigned char *) (menu + 0x1000 + 0xc34) != 0) {
             RebuildMenuWindowText_ov002_0215b9a4(menu, 0x1b, 0);
@@ -73,7 +73,7 @@ extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
         DrawColorWindowSprites_ov002_0215ad70(menu);
         DrawMenuCursorSprite_ov002_0215afb8(menu);
         DrawSaveQuillSprite_ov002_0215b0a8(menu);
-        func_ov002_0215b138(menu);
+        DrawBagSortWindowSprites_ov002_0215b138(menu);
     }
     if (*(struct YesNoWindow_020e28dc **) menu != NULL && IsYesNoWindowOpen_020e28dc(*(struct YesNoWindow_020e28dc **) menu)) {
         DrawYesNoWindow_020e2794(*(struct YesNoWindow_020e2794_2 **) menu, NULL);

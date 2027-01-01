@@ -77,7 +77,7 @@ struct Struct_ov000_021643d4_2 {
 };
 
 struct Struct_0201c014 {
-    int chrFileData_0_;
+    int pChrFileData_0_;
     int chrFileSize_4_;
     char unknown_8_[0xb4 - 8];
     unsigned char isLoaded_b4_;
@@ -218,7 +218,7 @@ extern "C" void CreateLayoutAllocators_ov017_021a07f4(int gameResources);
 extern "C" void func_ov017_0219dffc(void*, int);
 struct Struct_02053da0;
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
-extern "C" void func_ov000_02161300(Struct_ov000_021643d4_7* arg0, int arg1);
+extern "C" void FindPartyMemberPanel_ov000_02161300(Struct_ov000_021643d4_7* battleScene, int memberIndex);
 extern "C" void PausePartyMemberFollowing_02039894(unsigned char*);
 extern "C" int IsLocalWirelessGuest_0202c540(int wireless);
 extern "C" void SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
@@ -227,7 +227,7 @@ extern "C" void GetBattleRecords_020ac4c0(void*);
 struct Struct_020a07e0;
 extern "C" void AddBattleCount_020a07e0(Struct_020a07e0*, unsigned int);
 struct Struct_020a00d4;
-extern "C" void func_020a00d4(Struct_020a00d4*, unsigned int);
+extern "C" void AddBattleCountToSecondRecords_020a00d4(Struct_020a00d4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 extern "C" void SetPartyWipedOut_0201075c(char*, unsigned char);
 extern "C" void SendCombatantCells_ov017_021c894c(int fieldMonsterId);
@@ -413,7 +413,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         partyMember->savedRotation_16c_ = partyMember->rotation_50_;
         partyMember->savedZoneId_15c_ = ((Object3D*)partyMember)->GetField06();
         SetBattleCommand_02053da0((char*)partyMember, (Struct_02053da0*)&battleScene->battleCommands_5728_[i]);
-        func_ov000_02161300(battleScene, i);
+        FindPartyMemberPanel_ov000_02161300(battleScene, i);
         PausePartyMemberFollowing_02039894((unsigned char*)partyMember);
         if (partyMember->unknown_0_ & 0x1000) {
             SetPartyMemberFieldAbsence_02053ec8(partyMember, 1);
@@ -451,7 +451,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     Struct_ov000_021643d4_3 records;
     GetBattleRecords_020ac4c0(&records);
     AddBattleCount_020a07e0((Struct_020a07e0*)&records, 1);
-    func_020a00d4((Struct_020a00d4*)&records.unknown_68_, 1);
+    AddBattleCountToSecondRecords_020a00d4((Struct_020a00d4*)&records.unknown_68_, 1);
     SetBattleRecords_020ac494(&records);
     ((Struct_ov000_021643d4_5*)gameState)->unknown_5728_ = 0;
     SetPartyWipedOut_0201075c((char*)gameState, 0);

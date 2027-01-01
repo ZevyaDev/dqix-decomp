@@ -34,36 +34,36 @@ struct Struct_0206b6b8 {
 extern "C" struct Struct_0206b6b8* FindFontGlyph_0204254c(int text, int font);
 extern "C" void SetMessageWindowRect_02042b98(unsigned char* window, int x, int y, int width, int height);
 
-// USA: func_0206b6b8
-extern "C" ARM void func_0206b6b8(unsigned char* arg0) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x50);
-    int var1 = 0;
+// USA: CenterMessageTextVertically_0206b6b8
+extern "C" ARM void CenterMessageTextVertically_0206b6b8(unsigned char* window) {
+    unsigned char* textCursor = *(unsigned char**)(window + 0x50);
+    int lineBreakCount = 0;
 
     for (;;) {
-        if (*var0 == 0) break;
+        if (*textCursor == 0) break;
 
-        unsigned short var2, var3;
-        memcpy(&var3, var0, 2);
-        if ((var3 & 0xff00) == 0xff00) {
-            memcpy(&var2, var0, 2);
-            if (var2 == 0xff01 || var2 == 0xff0c || var2 == 0xff0d) break;
-            if (var2 == 0xff18) var1++;
-            var0 += 2;
+        unsigned short controlCode, code;
+        memcpy(&code, textCursor, 2);
+        if ((code & 0xff00) == 0xff00) {
+            memcpy(&controlCode, textCursor, 2);
+            if (controlCode == 0xff01 || controlCode == 0xff0c || controlCode == 0xff0d) break;
+            if (controlCode == 0xff18) lineBreakCount++;
+            textCursor += 2;
         } else {
-            int var4 = (arg0 + 0x1000)[0x9dc];
-            int var5 = 1;
-            struct Struct_0206b6b8* var6 = FindFontGlyph_0204254c((int)var0, var4);
-            if (var6) var5 = var6->codeLength_5_0_;
-            var0 += var5;
+            int font = (window + 0x1000)[0x9dc];
+            int codeLength = 1;
+            struct Struct_0206b6b8* glyph = FindFontGlyph_0204254c((int)textCursor, font);
+            if (glyph) codeLength = glyph->codeLength_5_0_;
+            textCursor += codeLength;
         }
     }
 
-    int var7 = *(int*)(arg0 + 0x1000 + 0x864);
-    int var8 = (var1 - 1) * var7 + 8;
-    var8 = (0xc0 - var8) >> 1;
-    int var9 = var8 - 0x10;
-    int var10 = 0xc0 - var9;
-    SetMessageWindowRect_02042b98(arg0, 2, var9, 0xfc, var10);
+    int lineHeight = *(int*)(window + 0x1000 + 0x864);
+    int textHeight = (lineBreakCount - 1) * lineHeight + 8;
+    textHeight = (0xc0 - textHeight) >> 1;
+    int windowY = textHeight - 0x10;
+    int windowHeight = 0xc0 - windowY;
+    SetMessageWindowRect_02042b98(window, 2, windowY, 0xfc, windowHeight);
 }
 
 #endif

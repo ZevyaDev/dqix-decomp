@@ -3,9 +3,9 @@
 #include "Util/Random.h"
 
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
-extern "C" float func_02074968(int arg0);
+extern "C" float GetSleepRecoveryChance_02074968(int isPartyMember);
 extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
-extern "C" float func_02074978(int arg0);
+extern "C" float GetConfusionRecoveryChance_02074978(int isPartyMember);
 extern "C" void ClearSleep_02088390(void* stats);
 extern "C" void ClearConfusion_020883fc(void* stats);
 
@@ -43,9 +43,9 @@ extern "C" ARM int TryRecoverFromSleepOrConfusion_ov000_02157288(struct Random* 
 
     isPartyMember = inline_ov000_02156cc4_2(combatantIndex);
     if (IsAsleep_020882f8((unsigned char*)combatant->currentStats_)) {
-        recoveryChance = func_02074968(isPartyMember);
+        recoveryChance = GetSleepRecoveryChance_02074968(isPartyMember);
     } else if (IsConfused_ov000_021543f4(combatant)) {
-        recoveryChance = func_02074978(isPartyMember);
+        recoveryChance = GetConfusionRecoveryChance_02074978(isPartyMember);
     }
 
     recoveryChance *= 100.0f;

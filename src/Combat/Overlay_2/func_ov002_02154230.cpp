@@ -15,7 +15,7 @@ extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIn
 extern "C" int *func_0202ae18(void);
 extern "C" void ClearFieldActionEffectResult_ov002_02153e90(char *effectResult);
 extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
-extern "C" int func_ov002_02153be0(char *arg0, int arg1, int arg2);
+extern "C" int GetFieldActionSuccessChance_ov002_02153be0(char *actionContext, int actionData, int casterIndex);
 extern "C" void RevivePartyMember_02048150(GameObject *gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources *gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
@@ -72,7 +72,7 @@ extern "C" ARM int ReviveFieldActionTargets_ov002_02154230(char *actionContext, 
             if (target->baseStats_->primaryStats.maxHP % 2) restoredHP++;
         } else if (request->actionId_0_ == 0x26) {
             isRevived       = 0;
-            int successChance = func_ov002_02153be0(actionContext, actionData, request->casterIndex_2_);
+            int successChance = GetFieldActionSuccessChance_ov002_02153be0(actionContext, actionData, request->casterIndex_2_);
             if (NextRandomMax(GetBTRandom(), 100) < successChance) {
                 isRevived     = 1;
                 int scaledHP  = target->baseStats_->primaryStats.maxHP * (successChance - 25);

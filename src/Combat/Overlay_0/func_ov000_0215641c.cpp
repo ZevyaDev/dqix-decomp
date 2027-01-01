@@ -3,7 +3,7 @@
 
 struct Struct_ov000_0215641c_2 {
     char unknown_0_[0xc];
-    unsigned int unknown_c_0_ : 10;
+    unsigned int style_c_0_ : 10;
 };
 
 struct Struct_ov000_0215641c {
@@ -21,20 +21,20 @@ struct Struct_ov000_0215641c {
     unsigned short inline_ov000_0215641c_2() { return pBaseStats_134_->primaryStats.charm; }
 };
 
-// USA: func_ov000_0215641c
-extern "C" ARM float func_ov000_0215641c(int arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    float var1 = 0.0f;
-    int var2 = (arg1 >= 0 && arg1 <= 3);
-    if (var2) {
-        Struct_ov000_0215641c* var3 = (Struct_ov000_0215641c*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        if (var3 == NULL) {
+// USA: GetEnthrallChance_ov000_0215641c
+extern "C" ARM float GetEnthrallChance_ov000_0215641c(int battle, int combatantIndex) {
+    GameState* gameState = GameState::GetInstance();
+    float enthrallChance = 0.0f;
+    int isPartyMember = (combatantIndex >= 0 && combatantIndex <= 3);
+    if (isPartyMember) {
+        Struct_ov000_0215641c* member = (Struct_ov000_0215641c*)GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndex);
+        if (member == NULL) {
             return 0.0f;
         }
-        int var4 = var3->inline_ov000_0215641c_2();
-        var4 = var3->inline_ov000_0215641c() - var4;
-        var4 +=(unsigned short)var3->pPartyMemberData_150_->unknown_c_0_;
-        var1 = (var4 - 100) * 0.02f;
+        int charmAndStyle = member->inline_ov000_0215641c_2();
+        charmAndStyle = member->inline_ov000_0215641c() - charmAndStyle;
+        charmAndStyle +=(unsigned short)member->pPartyMemberData_150_->style_c_0_;
+        enthrallChance = (charmAndStyle - 100) * 0.02f;
     }
-    return var1;
+    return enthrallChance;
 }

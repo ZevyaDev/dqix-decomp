@@ -38,8 +38,8 @@ extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void QueueNotice_02094030(int* noticeQueue, short noticeId, short arg2, signed char memberIndex);
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void* func_0205e870(Struct_0205e870* arg0);
-extern "C" void func_0205e7dc(unsigned char* arg0, int arg1);
+extern "C" void* StopAcceptingAllPacketKinds_0205e870(Struct_0205e870* packetQueue);
+extern "C" void AcceptPacketKind_0205e7dc(unsigned char* packetQueue, int kind);
 extern "C" void func_ov017_021cc0cc(void);
 
 struct Struct_ov017_021af098 {
@@ -110,12 +110,12 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
     task->ownProtagonistObjectIndex_10_ = GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless);
     SetLocalWirelessPlayerJoined_0202c1e8(wireless, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless));
     ClearFlags00((GameResources*)gameResources, 2);
-    func_0205e870((Struct_0205e870*)packetQueue);
-    func_0205e7dc((unsigned char*)packetQueue, 0x2c);
-    func_0205e7dc((unsigned char*)packetQueue, 0x2a);
-    func_0205e7dc((unsigned char*)packetQueue, 0x2e);
-    func_0205e7dc((unsigned char*)packetQueue, 0x3d);
-    func_0205e7dc((unsigned char*)packetQueue, 0x33);
+    StopAcceptingAllPacketKinds_0205e870((Struct_0205e870*)packetQueue);
+    AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x2c);
+    AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x2a);
+    AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x2e);
+    AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x3d);
+    AcceptPacketKind_0205e7dc((unsigned char*)packetQueue, 0x33);
     func_ov017_021cc0cc();
     task->waitTime_12_ = 0;
     return 2;

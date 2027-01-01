@@ -3,13 +3,13 @@
 #include "Util/Random.h"
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
-extern "C" int func_02088dd8(unsigned char* arg0);
+extern "C" int CanStartRage_02088dd8(unsigned char* stats);
 extern "C" void SetRage_02088e48(unsigned char* stats, unsigned char rageTurns);
 extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 struct Struct_020a056c;
-extern "C" void func_020a056c(struct Struct_020a056c* arg0, unsigned int arg1);
+extern "C" void AddEnemyEnrageCount_020a056c(struct Struct_020a056c* records, unsigned int count);
 extern "C" int SetBattleRecords_020ac494(void* records);
 
 struct Struct_ov024_021eb08c { char unknown_0_[0x10]; struct Random* pBattle_10_; };
@@ -38,7 +38,7 @@ extern "C" ARM int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021eb08c* a
 	if (!inline_ov024_021eb08c(actorIndex)) return 0;
 	random = actionRunner->pBattle_10_;
 	unsigned int chanceRoll = NextRandomMax(random, 100);
-	if (!func_02088dd8((unsigned char*)enemy->currentStats_)) return 0;
+	if (!CanStartRage_02088dd8((unsigned char*)enemy->currentStats_)) return 0;
 	int rageTurns = NextRandomBetween(random, monsterBattleData->minRageTurns_28_, monsterBattleData->maxRageTurns_29_);
 	int isEnraged = 0;
 	if (rageTrigger == monsterBattleData->firstRageTrigger_24_0_) {
@@ -59,7 +59,7 @@ extern "C" ARM int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021eb08c* a
 	if (isEnraged && actorIndex == GetProtagonistObjectIndex_020100a8(GameState::GetInstance())) {
 		char battleRecords[0xb0];
 		GetBattleRecords_020ac4c0(battleRecords);
-		func_020a056c((struct Struct_020a056c*)battleRecords, 1);
+		AddEnemyEnrageCount_020a056c((struct Struct_020a056c*)battleRecords, 1);
 		SetBattleRecords_020ac494(battleRecords);
 	}
 	return isEnraged;

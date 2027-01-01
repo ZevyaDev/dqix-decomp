@@ -14,17 +14,17 @@ struct PartyMemberData_0207d300;
 extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberData);
 
 // USA: CountItemsInHolder_ov002_02157108
-extern "C" ARM int CountItemsInHolder_ov002_02157108(void* menu, int holder) {
+extern "C" ARM int CountItemsInHolder_ov002_02157108(void* menu, int holderIndex) {
     GameState* gameState = GameState::GetInstance();
     int itemCount = 0;
-    if (holder == 5) {
+    if (holderIndex == 5) {
         void* importantBag = (char*)GetParty_02010828(gameState) + 0xe04;
         itemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)importantBag);
-    } else if (holder == 4) {
+    } else if (holderIndex == 4) {
         void* bag = GetParty_02010828(gameState);
         itemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)bag);
     } else {
-        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, holder);
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, holderIndex);
         if (member != NULL) {
             int memberData = func_02053c6c((unsigned char*)member);
             itemCount = CountHeldItems_02083960((struct PartyMemberData_0207d300*)memberData);

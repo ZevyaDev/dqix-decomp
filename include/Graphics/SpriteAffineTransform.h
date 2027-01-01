@@ -5,7 +5,7 @@
 #include "Graphics/OBJSpriteSet.h"
 
 struct Matrix2x2_0205ac40_3 {
-    fix32_t unknown_0_[4];
+    fix32_t entries_0_[4];
 };
 
 struct SpriteSet_0205ac40 {
@@ -27,7 +27,7 @@ struct Metatile_0205ac40_2 {
     fix32_t position_14_[2];
     unsigned short unknown_1c_;
     unsigned short unknown_1e_;
-    unsigned short affineIndex_20_;
+    unsigned short rotScaleDataIndex_20_;
     unsigned char oamIndex_22_;
     unsigned char isAffine_23_;
     unsigned char isDoubleSize_24_;

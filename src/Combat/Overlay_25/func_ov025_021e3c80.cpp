@@ -44,7 +44,7 @@ extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int a
 extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(char* camera, int* objectIndices, int objectCount, short isHighView);
 extern "C" void func_ov000_0216de00(char* arg0, int arg1, int arg2);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(char* camera, int combatantIndex, int isReframeForced, float partyTargetDrop, float partyDistanceScale);
-extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void AimBattleCameraAtTargets_ov000_0216e250(char* camera, int* targetIndices, int targetCount);
 extern "C" void ResetBattleCamera_ov000_0216d370(char* camera, int resetRoll, int resetFieldOfView, int resetTurns);
 extern "C" void LimitBattleCameraEye_ov000_0216f2b8(char* camera);

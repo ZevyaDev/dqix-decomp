@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_ov009_0218ab9c data_ov009_0218bb04
-#define func_ov009_02188604 func_ov009_021893c4
 #else
 #define R(j,u) (u)
 #endif
@@ -37,10 +36,10 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(Struct_02081870_2* windowManager, unsigned int ticks);
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
-extern "C" void func_ov009_02188604(void* arg0, unsigned int arg1);
+extern "C" void UpdateCompanionModelRotation_ov009_02188604(void* menu, unsigned int tickCount);
 extern "C" void ShowNextCompanionModel_ov009_02188454(void* menu);
-extern "C" void func_ov009_021885b8(Struct_ov009_02184a18* arg0);
-extern "C" void func_ov009_02184d70(void* arg0);
+extern "C" void StartNextCompanionModelLoad_ov009_021885b8(Struct_ov009_02184a18* menu);
+extern "C" void UpdateCompanionCreationStepBGLoad_ov009_02184d70(void* menu);
 
 struct Struct_ov009_021842a0_2 {
     char unknown_0_[R(0x1bc, 0x1f8)];
@@ -98,16 +97,16 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
         UpdateCharacterModelLoad_ov023_021e5020(arg0->pShownModel_7f8_);
     if (arg0->unknown_7fc_ != NULL)
         UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7fc_);
-    func_ov009_02188604(arg0, var0);
+    UpdateCompanionModelRotation_ov009_02188604(arg0, var0);
     ShowNextCompanionModel_ov009_02188454(arg0);
-    func_ov009_021885b8((Struct_ov009_02184a18*)arg0);
+    StartNextCompanionModelLoad_ov009_021885b8((Struct_ov009_02184a18*)arg0);
 
     Struct_ov008_0218b340 var2 = data_ov009_0218ab9c;
     var2.unknown_0_[12] = gNullMemberFunctionPointer_020e6d5c;
     if (var2.unknown_0_[arg0->step_c58_] == 0)
         return 0;
     (arg0->*var2.unknown_0_[arg0->step_c58_])();
-    func_ov009_02184d70(arg0);
+    UpdateCompanionCreationStepBGLoad_ov009_02184d70(arg0);
 #if defined(jpn)
     func_ov009_02185c58((char*)arg0 + 0xdc);
 #endif

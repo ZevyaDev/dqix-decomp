@@ -183,7 +183,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" void AddPartyWipeCount_020a0810(Struct_020a0810* records, unsigned int count);
-extern "C" void func_020a01ec(Struct_020a01ec* arg0, unsigned int arg1);
+extern "C" void AddPartyWipeCountToSecondRecords_020a01ec(Struct_020a01ec* secondRecords, unsigned int count);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
 extern "C" void SetZoneFlag_0201bf98(unsigned char* zone, int flagIndex, int isSet);
@@ -191,7 +191,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunBattleLostTrigger_02064a24(void*, Struct_02064a08*);
-extern "C" int func_02064a08(void*, Struct_02064a08*);
+extern "C" int RunBattleNotLostTrigger_02064a08(void*, Struct_02064a08*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
 extern "C" void ReviveDeadPartyAtReturnZone_02010604(GameState* gameState, int isFromBattle, int isGoldHalved, int zoneId);
@@ -318,7 +318,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             Struct_ov017_021b790c_5 records;
             GetBattleRecords_020ac4c0(&records);
             AddPartyWipeCount_020a0810((Struct_020a0810*)&records, 1);
-            func_020a01ec((Struct_020a01ec*)records.unknown_68_, 1);
+            AddPartyWipeCountToSecondRecords_020a01ec((Struct_020a01ec*)records.unknown_68_, 1);
             SetBattleRecords_020ac494(&records);
             SetZoneFlag_0201bf98(GetZone3D_02012fe4(), 3, 1);
         }
@@ -340,7 +340,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                     RunDeferredTriggerActions_0206f81c(&triggerResult);
                 }
             } else {
-                if (func_02064a08(flagManager, &triggerResult)) {
+                if (RunBattleNotLostTrigger_02064a08(flagManager, &triggerResult)) {
                     RunDeferredTriggerActions_0206f81c(&triggerResult);
                 }
             }

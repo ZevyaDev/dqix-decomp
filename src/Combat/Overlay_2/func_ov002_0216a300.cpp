@@ -26,7 +26,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_02160fb4(char *arg0);
+extern "C" void OpenMenuYesNoWindow_ov002_02160fb4(char *menu);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
 extern "C" char *GetCanvasWindowLayout_020e1b24(void *canvasWindow);
@@ -44,7 +44,7 @@ extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int 
 extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void SetItemTransferRequestState_ov002_0216bfd4(char *menu, int requestState);
 extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
-extern "C" int func_ov002_0215753c(unsigned char *arg0);
+extern "C" int ApplyMenuYesNoChoice_ov002_0215753c(unsigned char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void ResetMessageWindow_02043204(char *window);
@@ -122,7 +122,7 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
         *(unsigned int *) (menu + 0x2000 + RG(0x47c, 0x2ac)) &= ~4;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) LST(menu), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(menu);
-        func_ov002_02160fb4(menu);
+        OpenMenuYesNoWindow_ov002_02160fb4(menu);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 5, 0);
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8 *) LST(menu), 0, K(0x25, 0x28));
         char *layout = GetCanvasWindowLayout_020e1b24(*(void **) (*(char **) menu + 0x10));
@@ -209,7 +209,7 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
                         *(unsigned char *) (menu + 0x1000 + RG(0xc2e, 0xaf6)) = 1;
                         return;
                     }
-                    *(short *) (menu + RG(0x1c00 + 0x28, 0x1a00 + 0xf0))          = func_ov002_0215753c((unsigned char *) menu);
+                    *(short *) (menu + RG(0x1c00 + 0x28, 0x1a00 + 0xf0))          = ApplyMenuYesNoChoice_ov002_0215753c((unsigned char *) menu);
                     *(short *) (menu + RG(0x1c00 + 0x2a, 0x1a00 + 0xf2))          = -1;
                     *(unsigned char *) (menu + 0x1000 + RG(0xc2e, 0xaf6)) = 0;
                     if (*(short *) (menu + RG(0x1c00 + 0x28, 0x1a00 + 0xf0)) < 0) {

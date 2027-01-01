@@ -13,29 +13,29 @@ struct Struct_02097798 {
 
 struct Struct_020972e0_2 {
     unsigned int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int itemCount_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     struct Struct_02097798* pItems_8_;
 };
 
-// USA: func_02097798
-extern "C" ARM void func_02097798(struct Struct_020972e0_2* arg0) {
-    unsigned short var0 = arg0->unknown_4_0_;
-    struct Struct_02097798* var1 = arg0->pItems_8_;
-    short var2;
-    unsigned short var3;
-    unsigned short var4;
-    unsigned short var5 = var0 - 1;
-    for (var3 = 0; var3 < var5; var3++) {
-        struct Struct_02097798* var6 = &var1[var3];
-        if (var6->monsterListId_1a_ <= 0) {
-            var6->isOmitted_13_2_ = 1;
+// USA: MarkOmittedMonsterListItems_02097798
+extern "C" ARM void MarkOmittedMonsterListItems_02097798(struct Struct_020972e0_2* monsterList) {
+    unsigned short itemCount = monsterList->itemCount_4_0_;
+    struct Struct_02097798* items = monsterList->pItems_8_;
+    short monsterListId;
+    unsigned short i;
+    unsigned short j;
+    unsigned short lastItemIndex = itemCount - 1;
+    for (i = 0; i < lastItemIndex; i++) {
+        struct Struct_02097798* item = &items[i];
+        if (item->monsterListId_1a_ <= 0) {
+            item->isOmitted_13_2_ = 1;
         }
-        if (!var6->isOmitted_13_2_) {
-            var2 = var6->monsterListId_1a_;
-            for (var4 = var3 + 1; var4 < var0; var4++) {
-                if (var1[var4].monsterListId_1a_ == var2) {
-                    var1[var4].isOmitted_13_2_ = 1;
+        if (!item->isOmitted_13_2_) {
+            monsterListId = item->monsterListId_1a_;
+            for (j = i + 1; j < itemCount; j++) {
+                if (items[j].monsterListId_1a_ == monsterListId) {
+                    items[j].isOmitted_13_2_ = 1;
                 }
             }
         }

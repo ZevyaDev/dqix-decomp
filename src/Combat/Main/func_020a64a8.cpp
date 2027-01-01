@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020a64a8
-extern "C" ARM int func_020a64a8(unsigned char* arg0) {
-    return arg0[0xa] != 0;
+// USA: IsSlimeBGLoaded_020a64a8
+extern "C" ARM int IsSlimeBGLoaded_020a64a8(unsigned char* scrollingBackground) {
+    return scrollingBackground[0xa] != 0;
 }

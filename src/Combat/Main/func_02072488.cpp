@@ -6,9 +6,9 @@ struct Struct_02072488 {
     unsigned short recordCount_6_;
 };
 
-// USA: func_02072488
-extern "C" ARM void func_02072488(struct Struct_02072488* arg0) {
-    arg0->pShopRecords_0_ = NULL;
-    arg0->recordCapacity_4_ = 0;
-    arg0->recordCount_6_ = 0;
+// USA: ResetShopTable_02072488
+extern "C" ARM void ResetShopTable_02072488(struct Struct_02072488* shopTable) {
+    shopTable->pShopRecords_0_ = NULL;
+    shopTable->recordCapacity_4_ = 0;
+    shopTable->recordCount_6_ = 0;
 }

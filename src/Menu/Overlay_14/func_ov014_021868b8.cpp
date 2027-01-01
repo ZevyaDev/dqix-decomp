@@ -41,7 +41,7 @@ struct Struct_ov014_021868b8_5 {
 struct Struct_ov014_02184300_3;
 extern "C" {
 void InitTextWindow_0204c684(void*);
-void func_ov014_02184300(Struct_ov014_02184300_3*, SafeAllocator*);
+void AllocateMonsterPageBuffers_ov014_02184300(Struct_ov014_02184300_3*, SafeAllocator*);
 extern const unsigned int data_ov014_021894b8[5];
 }
 
@@ -75,5 +75,5 @@ extern "C" ARM void func_ov014_021868b8(Struct_ov014_021868b8_5* arg0, SafeAlloc
     ResetMenuLayout_0207f84c(arg0->pMenuLayout_c0_);
     for (unsigned char var7 = 0; var7 < 2; ++var7) ((BGLayer*)(&arg0->pBGLayers_c4_[var7]))->Reset();
     for (unsigned char var8 = 0; var8 < 4; ++var8) InitTextWindow_0204c684(&arg0->pTextWindows_c8_[var8]);
-    func_ov014_02184300((Struct_ov014_02184300_3*)arg0, arg1);
+    AllocateMonsterPageBuffers_ov014_02184300((Struct_ov014_02184300_3*)arg0, arg1);
 }

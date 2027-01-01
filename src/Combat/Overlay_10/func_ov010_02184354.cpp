@@ -225,15 +225,15 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
         }
-        struct Struct_ov010_02184354_3* currentMap = zone->pMapListEntry_8_;
-        if (currentMap == NULL) {
+        struct Struct_ov010_02184354_3* zoneMapListEntry = zone->pMapListEntry_8_;
+        if (zoneMapListEntry == NULL) {
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
         }
 
         unsigned char isDiggingAllowed = 1;
         taskData->isDiggingAllowed_1_ = isDiggingAllowed;
-        if (currentMap->zoneType_c_0_ == 0) {
+        if (zoneMapListEntry->zoneType_c_0_ == 0) {
             void* groundAttributes = func_02033fa0(member);
             if (groundAttributes != NULL) {
                 struct Struct_02095924_2* mapList = (struct Struct_02095924_2*)func_02011584(gameState);
@@ -244,9 +244,9 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
                 }
             }
         } else {
-            struct Struct_ov010_02184354_3* currentMap = zone->pMapListEntry_8_;
-            if (currentMap != NULL) {
-                if (currentMap->isPitfallAllowed_e_6_ == 0) isDiggingAllowed = 0;
+            struct Struct_ov010_02184354_3* zoneMapListEntry = zone->pMapListEntry_8_;
+            if (zoneMapListEntry != NULL) {
+                if (zoneMapListEntry->isPitfallAllowed_e_6_ == 0) isDiggingAllowed = 0;
                 taskData->isDiggingAllowed_1_ = isDiggingAllowed;
             }
         }

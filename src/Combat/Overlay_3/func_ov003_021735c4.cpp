@@ -21,7 +21,7 @@ struct PacEntry_02020aec;
 
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
-extern "C" int func_020a64a8(unsigned char* arg0);
+extern "C" int IsSlimeBGLoaded_020a64a8(unsigned char* scrollingBackground);
 
 extern char gNamePlateSubScreenBGPath_ov003_02180a76[];
 
@@ -70,7 +70,7 @@ extern "C" ARM void LoadNamePlateSubScreen_ov003_021735c4(struct Struct_ov003_02
             *(volatile unsigned int*)0x4001010 = (canvassingScreen->scrollY_c6_ << 16) & 0x1ff0000;
             backgroundLoader->RemoveTask(canvassingScreen->subScreenLoadTaskId_f4_);
             canvassingScreen->subScreenLoadTaskId_f4_ = -1;
-            if (func_020a64a8(canvassingScreen->scrollingBackground_d8_) == 0) {
+            if (IsSlimeBGLoaded_020a64a8(canvassingScreen->scrollingBackground_d8_) == 0) {
                 canvassingScreen->subScreenStep_ef_ = 2;
             } else {
                 SetSubBrightness(gameResources, 0, 0x18);
@@ -78,7 +78,7 @@ extern "C" ARM void LoadNamePlateSubScreen_ov003_021735c4(struct Struct_ov003_02
             }
         }
     } else if (canvassingScreen->subScreenStep_ef_ == 2) {
-        if (func_020a64a8(canvassingScreen->scrollingBackground_d8_) != 0) {
+        if (IsSlimeBGLoaded_020a64a8(canvassingScreen->scrollingBackground_d8_) != 0) {
             SetSubBrightness(gameResources, 0, 0x18);
             canvassingScreen->subScreenStep_ef_ = 3;
         }

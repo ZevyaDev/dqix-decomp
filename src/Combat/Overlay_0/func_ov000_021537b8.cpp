@@ -12,7 +12,7 @@ class GameState {public:static GameState* GetInstance();GameObject* GetCombatant
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject*);extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 struct Struct_ov000_021537b8_4 {char unknown_0_[8];unsigned int mpCost_8_0_:8,unknown_9_0_:24;unsigned int unknown_c_,flags_10_;char unknown_14_[4];unsigned int unknown_18_0_:12,unknown_19_4_:4,unknown_1a_0_:16;};
 extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C" int HasLearnedSkillEntry_02083b00(unsigned char*,int);extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void*,unsigned int);extern "C" void ReduceCombatantMP_ov000_0215a124(void*,int,int);extern "C" void* GetBattleScene_ov000_02160130();extern "C" void* GetBattleUI_ov000_02160f08(void*);
-struct Struct_ov000_021537b8_6;extern "C" void SetPartyMemberPanelMP_ov000_02176150(Struct_ov000_021537b8_6*,unsigned short);extern "C" void func_02088db8(unsigned char*);struct Struct_02010604;extern "C" void SetMotion_02033b88(Struct_02010604*,int);
+struct Struct_ov000_021537b8_6;extern "C" void SetPartyMemberPanelMP_ov000_02176150(Struct_ov000_021537b8_6*,unsigned short);extern "C" void SetPincushion_02088db8(unsigned char*);struct Struct_02010604;extern "C" void SetMotion_02033b88(Struct_02010604*,int);
 struct Struct_ov000_021537b8 {unsigned short unknown_0_,unknown_2_;char unknown_4_[5];unsigned char targetCount_9_;};
 struct Struct_ov000_021537b8_2 {char unknown_0_[0xe];short currMP_e_;char unknown_10_[0x3c];int memberIndex_4c_;
 #if defined(jpn)
@@ -44,7 +44,7 @@ found:
    if(actionData->flags_10_&1)combatant->unknown_138_->unknown_3c_|=8;else combatant->unknown_138_->unknown_3c_|=0x20;return;
   }
  }
- if(action->unknown_0_==0x1dc){func_02088db8((unsigned char*)combatant->unknown_138_);combatant->unknown_c1_4_=1;SetMotion_02033b88((Struct_02010604*)combatant,0);return;}
+ if(action->unknown_0_==0x1dc){SetPincushion_02088db8((unsigned char*)combatant->unknown_138_);combatant->unknown_c1_4_=1;SetMotion_02033b88((Struct_02010604*)combatant,0);return;}
  unsigned char stance=0;int idlePose=0;const Struct_ov000_02182e24* stanceEntry=gStanceActionTable_ov000_02182e24;
  while(stanceEntry->actionId_0_!=-1){if(stanceEntry->actionId_0_==action->unknown_0_){stance=(unsigned char)stanceEntry->stance_2_;idlePose=(unsigned char)stanceEntry->idlePose_4_;break;}stanceEntry++;}
  combatant->unknown_138_->stance_21_=stance;combatant->unknown_c1_4_=(unsigned char)idlePose;SetMotion_02033b88((Struct_02010604*)combatant,0);

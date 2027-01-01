@@ -5,11 +5,11 @@ struct Struct_0207959c {
     unsigned char monsterFlags_17d_;
 };
 
-// USA: func_0207959c
-extern "C" ARM int func_0207959c(struct Struct_0207959c* arg0, int arg1) {
-    unsigned char var0 = arg0->monsterFlags_17d_;
-    if (var0 & 8) {
-        return ((unsigned char)(var0 >> 4) & 3) == arg1;
+// USA: IsFieldMonsterSummonedByMember_0207959c
+extern "C" ARM int IsFieldMonsterSummonedByMember_0207959c(struct Struct_0207959c* monster, int memberIndex) {
+    unsigned char monsterFlags = monster->monsterFlags_17d_;
+    if (monsterFlags & 8) {
+        return ((unsigned char)(monsterFlags >> 4) & 3) == memberIndex;
     }
     return 0;
 }

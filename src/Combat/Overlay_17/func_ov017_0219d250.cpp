@@ -159,7 +159,7 @@ struct Struct_0209cae8;
 extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
 struct MusicManager_02109bf4_4;
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
-extern "C" Struct_ov017_0219d250_6* func_020999d8(unsigned char*, unsigned int);
+extern "C" Struct_ov017_0219d250_6* GetMapListEntryByIndex_020999d8(unsigned char*, unsigned int);
 extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, int isOwnParty, signed char memberIndex);
 extern "C" void _ZN8Object3D10SetField06Et(Object3D* arg0, int arg1);
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
@@ -336,7 +336,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         ClearSavedNPCStates_0203e074((char*)npcManager);
     }
     if (zoneMap == NULL) {
-        zoneMap = func_020999d8((unsigned char*)mapList, 0);
+        zoneMap = GetMapListEntryByIndex_020999d8((unsigned char*)mapList, 0);
         zoneId = zoneMap->zoneId_0_;
         zoneEntry->zoneId_0_ = zoneId;
     }

@@ -25,7 +25,7 @@ struct Struct_ov024_021fd66c_5 {
 	unsigned short unknown_a_0_ : 7;
 	unsigned short unknown_a_7_ : 4;
 	unsigned short unknown_b_3_ : 1;
-	unsigned short unknown_b_4_ : 1;
+	unsigned short isMetalMonster_b_4_ : 1;
 	unsigned short unknown_b_5_ : 3;
 };
 
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 	if (var5 == 0x58) {
 		if (var0->obj3D_.unknown_0_ & 0x400) {
 			struct Struct_ov024_021fd66c_5* var6 = *(struct Struct_ov024_021fd66c_5**)((char*)var0 + 0x144);
-			if (var6 != NULL && var6->unknown_b_4_) {
+			if (var6 != NULL && var6->isMetalMonster_b_4_) {
 				arg0->unknown_2c_ = 1;
 				var4 = 50.0f;
 			}

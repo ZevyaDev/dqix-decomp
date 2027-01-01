@@ -6,11 +6,11 @@ struct Struct_020a0258 {
     unsigned int unknown_1d_2_ : 22;
 };
 
-// USA: func_020a0258
-extern "C" ARM void func_020a0258(struct Struct_020a0258* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->vocationChangeCount_1c_0_ + arg1;
-    if (var0 > 0x3ff) {
-        var0 = 0x3ff;
+// USA: AddVocationChangeCountToSecondRecords_020a0258
+extern "C" ARM void AddVocationChangeCountToSecondRecords_020a0258(struct Struct_020a0258* secondRecords, unsigned int count) {
+    unsigned int newCount = secondRecords->vocationChangeCount_1c_0_ + count;
+    if (newCount > 0x3ff) {
+        newCount = 0x3ff;
     }
-    arg0->vocationChangeCount_1c_0_ = var0;
+    secondRecords->vocationChangeCount_1c_0_ = newCount;
 }

@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void* VectorizedInvertedMemcpy(void* src, void* dst, int n);
-extern "C" void func_ov031_02207c30(void* arg0);
+extern "C" void RemoveSSLSession_ov031_02207c30(void* sslConnection);
 
 // USA: func_ov031_02208940
 extern "C" ARM void func_ov031_02208940(unsigned char* arg0, unsigned char* arg1) {
@@ -14,7 +14,7 @@ extern "C" ARM void func_ov031_02208940(unsigned char* arg0, unsigned char* arg1
 		arg0[0x31] = 1;
 	} else {
 		if (var0 != 0) {
-			func_ov031_02207c30(arg0);
+			RemoveSSLSession_ov031_02207c30(arg0);
 		}
 		if (var1 != 0) {
 			VectorizedInvertedMemcpy(arg1, arg0 + 0x74, 0x20);

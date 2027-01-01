@@ -10,15 +10,15 @@ enum { Enum_02092cd0_32630 = 0x7f76 };
 
 struct Struct_02092cd0;
 
-// USA: func_02092cd0
-extern "C" ARM unsigned int func_02092cd0(Struct_02092cd0*, int arg1) {
-    unsigned char* var0 = (unsigned char*)GameState::GetInstance();
-    unsigned char var1 = 0;
-    unsigned char var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        if (arg1 == (var0 + var2)[Enum_02092cd0_32630]) {
-            var1++;
+// USA: CountCallToArmsAnswers_02092cd0
+extern "C" ARM unsigned int CountCallToArmsAnswers_02092cd0(Struct_02092cd0*, int answer) {
+    unsigned char* gameStateBytes = (unsigned char*)GameState::GetInstance();
+    unsigned char matchCount = 0;
+    unsigned char i;
+    for (i = 0; i < 4; i++) {
+        if (answer == (gameStateBytes + i)[Enum_02092cd0_32630]) {
+            matchCount++;
         }
     }
-    return var1;
+    return matchCount;
 }

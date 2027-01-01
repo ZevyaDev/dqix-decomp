@@ -89,7 +89,7 @@ extern char data_ov014_021896a7[];
 
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" int LoadLayout_ov023_021e20f0(void* layout, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
-extern "C" Struct_ov006_0215b7e8* func_ov014_021842a0(void* arg0, short arg1);
+extern "C" Struct_ov006_0215b7e8* FindLayoutGroup_ov014_021842a0(void* layout, short groupId);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 extern "C" void* GetFollowCamera_020100f8(char* gameState);
 extern "C" void InitFollowCamera_020a2010(void* storage);
@@ -103,7 +103,7 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
 
 #define HIDE_ELEMENT(layout, id)                                        \
     {                                                                   \
-        Struct_ov006_0215b7e8* element = func_ov014_021842a0(layout, id);       \
+        Struct_ov006_0215b7e8* element = FindLayoutGroup_ov014_021842a0(layout, id);       \
         if (element != NULL)                                            \
             element->flags_16_ &= ~1;                                      \
     }

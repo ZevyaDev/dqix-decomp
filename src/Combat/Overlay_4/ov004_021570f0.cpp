@@ -887,7 +887,7 @@ struct Struct_ov004_021583a8;
 extern "C" unsigned char GetWirelessResultFlags_ov017_021b1fe8(struct Struct_ov004_021583a8*);
 extern "C" void GetBattleRecords_020ac4c0(void*);
 struct Struct_020a059c;
-extern "C" void func_020a059c(Struct_020a059c*, unsigned int);
+extern "C" void AddDQVCUpdateCount_020a059c(Struct_020a059c*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 extern "C" void SetMenuChoiceCallbacks_ov011_02184be0(void*, int, int);
 
@@ -991,7 +991,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
         if (resultFlags & 1) {
             unsigned char records[0xb0];
             GetBattleRecords_020ac4c0(records);
-            func_020a059c((Struct_020a059c*)records, 1);
+            AddDQVCUpdateCount_020a059c((Struct_020a059c*)records, 1);
             SetBattleRecords_020ac494(records);
             char* successText = ((char*)FindStringInList_02072a68(stringList, 0x26));
             memcpy(messageText, successText, strlen(successText));
@@ -3268,7 +3268,7 @@ extern "C" ARM int StartDQVCNewsMessage_ov004_0215b7f8(void* menu) {
 #if defined(jpn)
         func_02096660(GetFontLoader_02094a00(), 5001, fontData, fontDataSize);
 #else
-        func_02094b54(GetFontLoader_02094a00(), 5001, fontData, fontDataSize);
+        StoreFontSet_02094b54(GetFontLoader_02094a00(), 5001, fontData, fontDataSize);
 #endif
         inline_ov004_0215b7f8(messageText, ((Struct_ov004_0215b7f8_4*)gameState)->news_5f6c_.messageText_14_);
         Struct_ov004_0215b7f8_5* messageWindow = ((Struct_ov004_0215b7f8_5*)GetMessageWindow_020421a0());
@@ -4710,7 +4710,7 @@ extern "C" ARM int func_ov004_0215d6f8(void* arg0) {
     }
     return 0;
 }
-extern "C" int func_02086c4c(unsigned char* arg0, int arg1, int arg2);
+extern "C" int CountItemInHolder_02086c4c(unsigned char* party, int holderIndex, int itemId);
 extern "C" short CountItemInBags_02086bf4(char* party, int itemId);
 
 class Struct_ov004_0215d738 {
@@ -4772,7 +4772,7 @@ extern "C" ARM int ShowDQVCItemHeldCounts_ov004_0215d738(void* menu) {
             nameLabel->pText_20_ = *(int*)((char*)member + 0x134);
             memberIndex = memberIndices[j];
             ((Struct_ov004_0215d738*)nameLabel)->inline_ov004_0215d738_55(GetPartyMemberHPColor_020dcc98((signed char)memberIndex));
-            int heldCount = func_02086c4c(party, memberIndex, *entry);
+            int heldCount = CountItemInHolder_02086c4c(party, memberIndex, *entry);
             if (heldCount == 0) {
                 func_ov023_021f65d4(menu, j + 0x1e4, 8);
                 func_ov023_021f65d4(menu, j + 0x1ee, 8);

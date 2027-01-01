@@ -61,7 +61,7 @@ extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" int func_020811e8(struct MenuLayout_0207fdcc_2* arg0, int arg1);
+extern "C" int IsMenuLayoutTextWindowOpen_020811e8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowTextColor_02080cec(void* menuLayout, int windowId, int color);
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
@@ -199,7 +199,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 5) {
-        if (func_020811e8(menuLayout, 0x10) != 0) {
+        if (IsMenuLayoutTextWindowOpen_020811e8(menuLayout, 0x10) != 0) {
             *(int*)(menu + HI(0x45c)) = 0;
             CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x10);
             *(unsigned int*)(menu + HI(0x464)) |= 0x180000;

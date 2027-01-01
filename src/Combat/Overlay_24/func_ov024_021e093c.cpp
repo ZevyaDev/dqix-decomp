@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088980(unsigned char* arg0);
+extern "C" int CanGainVanish_02088980(unsigned char* stats);
 extern "C" void SetVanish_02088994(unsigned char* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
@@ -29,7 +29,7 @@ extern "C" ARM void* ApplyVanishEffect_ov024_021e093c(struct Struct_ov024_021e09
 	struct Struct_ov024_021e093c resultFlags;
 	resultFlags.lowBits_0_ = 0;
 	resultFlags.highBits_4_ = 0;
-	int isTargetAlive = func_02088980((unsigned char*)target->currentStats_);
+	int isTargetAlive = CanGainVanish_02088980((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetVanish_02088994((unsigned char*)target->currentStats_);

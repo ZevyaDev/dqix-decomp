@@ -30,24 +30,24 @@ extern "C" void UpdateCombatantEffectWearOff_ov000_0215858c(Struct_ov000_0215767
 extern "C" void CountDownCombatantEffectTurns_ov000_021599f4(Struct_ov000_0215767c_2* battle, int combatantIndex);
 extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 
-// USA: func_ov000_02157d3c
-extern "C" ARM void func_ov000_02157d3c(Struct_ov000_0215767c_2* arg0, BattleAction_ov000_0215440c_2* arg1, int arg2) {
-    UpdateAliveEnemyCounts_ov000_02155e94(arg0);
-    Struct_ov000_02182c74 var0 = gInitialPartyCombatantIndices_ov000_02182c74;
-    if (CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0.combatantIndices_0_, 8, 9) <= 0) {
-        arg0->battleOutcome_8e14_ = 2;
-    } else if (arg0->aliveEnemyCount_81b1_0_ == 0) {
-        arg0->battleOutcome_8e14_ = 1;
+// USA: UpdateBattleOutcomeAndActorEffects_ov000_02157d3c
+extern "C" ARM void UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(Struct_ov000_0215767c_2* battle, BattleAction_ov000_0215440c_2* action, int isRepeatPending) {
+    UpdateAliveEnemyCounts_ov000_02155e94(battle);
+    Struct_ov000_02182c74 partyIndices = gInitialPartyCombatantIndices_ov000_02182c74;
+    if (CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.combatantIndices_0_, 8, 9) <= 0) {
+        battle->battleOutcome_8e14_ = 2;
+    } else if (battle->aliveEnemyCount_81b1_0_ == 0) {
+        battle->battleOutcome_8e14_ = 1;
     } else {
-        arg0->battleOutcome_8e14_ = 0;
+        battle->battleOutcome_8e14_ = 0;
     }
-    if (arg0->battleOutcome_8e14_ == 0 && arg2 == 0) {
-        int var1;
-        for (var1 = 0; var1 < arg1->actorCount_8_; var1++) {
-            Struct_ov000_0215767c_8* var2 = GetActionActor_ov000_02160094(arg1, var1);
-            if (var2 != 0) {
-                UpdateCombatantEffectWearOff_ov000_0215858c(arg0, var2->unknown_20_, var2);
-                CountDownCombatantEffectTurns_ov000_021599f4(arg0, var2->unknown_20_);
+    if (battle->battleOutcome_8e14_ == 0 && isRepeatPending == 0) {
+        int i;
+        for (i = 0; i < action->actorCount_8_; i++) {
+            Struct_ov000_0215767c_8* actor = GetActionActor_ov000_02160094(action, i);
+            if (actor != 0) {
+                UpdateCombatantEffectWearOff_ov000_0215858c(battle, actor->unknown_20_, actor);
+                CountDownCombatantEffectTurns_ov000_021599f4(battle, actor->unknown_20_);
             }
         }
     }

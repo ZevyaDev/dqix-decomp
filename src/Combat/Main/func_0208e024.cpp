@@ -19,23 +19,23 @@ struct Struct_0208e024 {
     struct Struct_0208e024_2* pFirstEntry_0_;
 };
 
-// USA: func_0208e024
-extern "C" ARM struct Struct_0208e024_2* func_0208e024(struct Struct_0208e024* arg0, int arg1, int arg2) {
-    struct Struct_0208e024_2* var0;
-    unsigned char var1;
-    var0 = arg0->pFirstEntry_0_;
-    if (var0 == NULL) {
+// USA: GetNthSkillEntryBySkill_0208e024
+extern "C" ARM struct Struct_0208e024_2* GetNthSkillEntryBySkill_0208e024(struct Struct_0208e024* skillEntries, int skill, int matchIndex) {
+    struct Struct_0208e024_2* entry;
+    unsigned char matchCount;
+    entry = skillEntries->pFirstEntry_0_;
+    if (entry == NULL) {
         return NULL;
     }
-    var1 = 0;
-    while (var0 != NULL) {
-        if (arg1 == var0->skill_3_1_) {
-            if (var1 == arg2) {
-                return var0;
+    matchCount = 0;
+    while (entry != NULL) {
+        if (skill == entry->skill_3_1_) {
+            if (matchCount == matchIndex) {
+                return entry;
             }
-            var1++;
+            matchCount++;
         }
-        var0 = var0->pNext_8_;
+        entry = entry->pNext_8_;
     }
-    return var0;
+    return entry;
 }

@@ -99,9 +99,9 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" void func_020de848(void*);
 extern "C" void LoadItemTableByCategories_020dea64(void*, SafeAllocator*, void*, unsigned int, const void*, int);
 extern "C" void ClearMonsterTable_0206efc4(void*);
-extern "C" void func_0206efd8(void*, void*);
+extern "C" void LoadMonsterTableFromFile_0206efd8(void*, void*);
 extern "C" void ClearMonsterBattleDataTable_020709d8(void*);
-extern "C" void func_020709ec(void*, void*);
+extern "C" void LoadMonsterBattleDataTableFromFile_020709ec(void*, void*);
 extern "C" void InitCamera_0202df68(void*);
 extern "C" void InitKeyControlledCamera_020a2cf0(struct Struct_0204a120_2*);
 extern "C" void InitFollowCamera_020a2010(void*);
@@ -249,13 +249,13 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     scene->monsterTableAllocator_9c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
     scene->monsterTableAllocator_9c_.Reset();
     ClearMonsterTable_0206efc4(scene->monsterTable_64_);
-    func_0206efd8(scene->monsterTable_64_, &scene->monsterTableAllocator_9c_);
+    LoadMonsterTableFromFile_0206efd8(scene->monsterTable_64_, &scene->monsterTableAllocator_9c_);
 
     scene->monsterBattleDataTableAllocator_b0_.ResetAllocatorPointer();
     scene->monsterBattleDataTableAllocator_b0_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
     scene->monsterBattleDataTableAllocator_b0_.Reset();
     ClearMonsterBattleDataTable_020709d8(scene->monsterBattleDataTable_70_);
-    func_020709ec(scene->monsterBattleDataTable_70_, &scene->monsterBattleDataTableAllocator_b0_);
+    LoadMonsterBattleDataTableFromFile_020709ec(scene->monsterBattleDataTable_70_, &scene->monsterBattleDataTableAllocator_b0_);
 
     Struct_ov015_021934f8 camera;
     InitCamera_0202df68(&camera);

@@ -44,7 +44,7 @@ extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void CreateMessageWindow_020421c4(SafeAllocator* allocator);
-extern "C" void func_02071688();
+extern "C" void InitEventDoneFlagBases_02071688();
 extern "C" char* GetCharacterPalettes_02099cac();
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" char GetGameMode_0200fb9c(char* gameState);
@@ -254,7 +254,7 @@ extern "C" ARM void main() {
     var3.CreateTypeA(data_02114ec4, STARTUP_ALLOCATOR_SIZE);
     var3.Reset();
     CreateMessageWindow_020421c4(&var3);
-    func_02071688();
+    InitEventDoneFlagBases_02071688();
     char* var4 = GetCharacterPalettes_02099cac();
     if (*(int*)0x027ffc20 != 0) {
         SetGameMode_0200fb94((char*)var0, 6);

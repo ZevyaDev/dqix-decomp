@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-#if defined(jpn)
-#define func_ov009_02188604 func_ov009_021893c4
-#endif
 
 struct Vector3fix {
     int unknown_0_;
@@ -32,82 +29,82 @@ struct Struct_ov009_021842a0_2 {
     unsigned int flags_d9c_;
 };
 
-// USA: func_ov009_02188604
-extern "C" ARM void func_ov009_02188604(Struct_ov009_021842a0_2* arg0, unsigned int arg1)
+// USA: UpdateCompanionModelRotation_ov009_02188604
+extern "C" ARM void UpdateCompanionModelRotation_ov009_02188604(Struct_ov009_021842a0_2* menu, unsigned int tickCount)
 {
-    if (arg0->flags_d9c_ & 8)
+    if (menu->flags_d9c_ & 8)
     {
-        int var0 = 0;
-        Vector3fix var1 = GetCharacterModelRotation_ov023_021e613c(arg0->pShownModel_7f8_);
-        int var2;
-        int var3 = var1.unknown_4_;
-        int var4 = fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var3);
-        if (var4 >= 0 && var4 < 0x3244)
+        int isFacingTarget = 0;
+        Vector3fix rotation = GetCharacterModelRotation_ov023_021e613c(menu->pShownModel_7f8_);
+        int angle;
+        int currentAngle = rotation.unknown_4_;
+        int angleToTarget = fix32ReduceAngle0To2Pi(menu->targetFacing_804_ - currentAngle);
+        if (angleToTarget >= 0 && angleToTarget < 0x3244)
         {
-            var2 = var3 + var4 / 12;
-            for (unsigned int var5 = 0; var5 < arg1 - 1; var5++)
-                var2 += fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2) / 12;
+            angle = currentAngle + angleToTarget / 12;
+            for (unsigned int i = 0; i < tickCount - 1; i++)
+                angle += fix32ReduceAngle0To2Pi(menu->targetFacing_804_ - angle) / 12;
         }
-        else if (var4 >= 0x3244 && var4 < 0x6488)
+        else if (angleToTarget >= 0x3244 && angleToTarget < 0x6488)
         {
-            var2 = var3 - (0x6488 - var4) / 12;
-            for (unsigned int var6 = 0; var6 < arg1 - 1; var6++)
-                var2 -= (0x6488 - fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2)) / 12;
+            angle = currentAngle - (0x6488 - angleToTarget) / 12;
+            for (unsigned int i = 0; i < tickCount - 1; i++)
+                angle -= (0x6488 - fix32ReduceAngle0To2Pi(menu->targetFacing_804_ - angle)) / 12;
         }
-        SetCharacterModelFacing_ov023_021e60e0(arg0->pShownModel_7f8_, fix32ReduceAngle0To2Pi(var2));
-        int var7 = fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2);
-        if ((var7 < 0 ? -var7 : var7) < 40)
-            var0 = 1;
-        else if (((0x6488 - var7) < 0 ? -(0x6488 - var7) : (0x6488 - var7)) < 40)
-            var0 = 1;
-        if (var0)
+        SetCharacterModelFacing_ov023_021e60e0(menu->pShownModel_7f8_, fix32ReduceAngle0To2Pi(angle));
+        int remainingAngle = fix32ReduceAngle0To2Pi(menu->targetFacing_804_ - angle);
+        if ((remainingAngle < 0 ? -remainingAngle : remainingAngle) < 40)
+            isFacingTarget = 1;
+        else if (((0x6488 - remainingAngle) < 0 ? -(0x6488 - remainingAngle) : (0x6488 - remainingAngle)) < 40)
+            isFacingTarget = 1;
+        if (isFacingTarget)
         {
-            SetCharacterModelFacing_ov023_021e60e0(arg0->pShownModel_7f8_, fix32ReduceAngle0To2Pi(arg0->targetFacing_804_));
-            arg0->targetFacing_804_ = 0;
-            arg0->flags_d9c_ &= ~8;
+            SetCharacterModelFacing_ov023_021e60e0(menu->pShownModel_7f8_, fix32ReduceAngle0To2Pi(menu->targetFacing_804_));
+            menu->targetFacing_804_ = 0;
+            menu->flags_d9c_ &= ~8;
         }
     }
-    else if (arg0->flags_d9c_ & 1)
+    else if (menu->flags_d9c_ & 1)
     {
-        int var8 = 0;
-        int var9 = 0;
-        int var10 = 0;
-        int var11;
-        int var12;
-        g_touchInput.GetTouchPoint(&var11, &var12);
+        int isLHeld = 0;
+        int isRHeld = 0;
+        int isTouched = 0;
+        int touchX;
+        int touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
         if (g_touchInput.pressed_ != 0 || (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) ||
             g_touchInput.released_ != 0)
         {
-            var10 = 1;
-            if (var12 >= 0xa9 && var12 <= 0xb1)
+            isTouched = 1;
+            if (touchY >= 0xa9 && touchY <= 0xb1)
             {
-                if (var11 >= 0xe && var11 <= 0x17)
-                    var8 = 1;
-                if (var11 >= 0x3b && var11 <= 0x44)
-                    var9 = 1;
+                if (touchX >= 0xe && touchX <= 0x17)
+                    isLHeld = 1;
+                if (touchX >= 0x3b && touchX <= 0x44)
+                    isRHeld = 1;
             }
         }
-        if (var10 == 0)
+        if (isTouched == 0)
         {
             if (g_keyManager.TestKeysHeld(0x200))
-                var8 = 1;
+                isLHeld = 1;
             if (g_keyManager.TestKeysHeld(0x100))
-                var9 = 1;
+                isRHeld = 1;
         }
-        if (var8 != 0 && var9 != 0)
+        if (isLHeld != 0 && isRHeld != 0)
         {
-            arg0->targetFacing_804_ = 0x1eb;
-            arg0->flags_d9c_ |= 8;
+            menu->targetFacing_804_ = 0x1eb;
+            menu->flags_d9c_ |= 8;
         }
-        else if (var8 != 0 || var9 != 0)
+        else if (isLHeld != 0 || isRHeld != 0)
         {
-            Vector3fix var13 = GetCharacterModelRotation_ov023_021e613c(arg0->pShownModel_7f8_);
-            if (var8 != 0)
-                var13.unknown_4_ += (int)(4096.0f * (0.08f * arg1));
-            if (var9 != 0)
-                var13.unknown_4_ -= (int)(4096.0f * (0.08f * arg1));
-            var13.unknown_4_ = fix32ReduceAngle0To2Pi(var13.unknown_4_);
-            SetCharacterModelRotation_ov023_021e6088(arg0->pShownModel_7f8_, (Struct_ov009_02188454*)&var13);
+            Vector3fix newRotation = GetCharacterModelRotation_ov023_021e613c(menu->pShownModel_7f8_);
+            if (isLHeld != 0)
+                newRotation.unknown_4_ += (int)(4096.0f * (0.08f * tickCount));
+            if (isRHeld != 0)
+                newRotation.unknown_4_ -= (int)(4096.0f * (0.08f * tickCount));
+            newRotation.unknown_4_ = fix32ReduceAngle0To2Pi(newRotation.unknown_4_);
+            SetCharacterModelRotation_ov023_021e6088(menu->pShownModel_7f8_, (Struct_ov009_02188454*)&newRotation);
         }
     }
 }

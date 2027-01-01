@@ -52,39 +52,39 @@ extern "C" void SetMessageWindowRect_02042b98(Struct_02046574_2*, int, int, int,
 extern "C" void StartMessage_0204500c(Struct_02046574_2*, int, int);
 extern "C" void SetMessageWindowRect_02042b98(Struct_02046574_2*, int, int, int, int);
 #endif
-// USA: func_02092e0c
-extern "C" ARM void func_02092e0c(Struct_02092e0c* arg0) {
-    if (arg0->unknown_30_ >= 0) {
-        Struct_02046574_2* var0 = GetMessageWindow_020421a0();
-        ClearMessageParams_02046380(var0);
-        GameState* var1 = GameState::GetInstance();
-        GameObject* var2 = var1->GetPartyMemberByIndex(GetProtagonistObjectIndex_020100a8(var1));
-        if (var2) SetMessageString_02046574(var0, 0, var2->baseStats_->unk);
+// USA: ShowPendingCallToArmsMessage_02092e0c
+extern "C" ARM void ShowPendingCallToArmsMessage_02092e0c(Struct_02092e0c* callToArms) {
+    if (callToArms->unknown_30_ >= 0) {
+        Struct_02046574_2* messageWindow = GetMessageWindow_020421a0();
+        ClearMessageParams_02046380(messageWindow);
+        GameState* gameState = GameState::GetInstance();
+        GameObject* member = gameState->GetPartyMemberByIndex(GetProtagonistObjectIndex_020100a8(gameState));
+        if (member) SetMessageString_02046574(messageWindow, 0, member->baseStats_->unk);
 #if defined(jpn)
-        var2 = var1->GetPartyMemberByIndex(arg0->unknown_38_);
-        if (var2) SetMessageString_02046574(var0, 1, var2->baseStats_->unk);
-        StartMessage_0204500c(var0, ((int)((StringList*)(&arg0->unknown_14_))->GetString(arg0->unknown_30_)), 0);
-        var0->unknown_998_ = 1;
-        if ((arg0->unknown_37_ & 1) && (arg0->unknown_37_ & 2)) {
-            var0->unknown_19b1_ = 0;
-            var0->unknown_1730_ = 12;
-            var0->unknown_1734_ = 16;
-            SetMessageWindowRect_02042b98(var0, var0->unknown_1730_, 0x90, 0x100, 0x30);
-            var0->unknown_195b_ |= 2;
+        member = gameState->GetPartyMemberByIndex(callToArms->unknown_38_);
+        if (member) SetMessageString_02046574(messageWindow, 1, member->baseStats_->unk);
+        StartMessage_0204500c(messageWindow, ((int)((StringList*)(&callToArms->unknown_14_))->GetString(callToArms->unknown_30_)), 0);
+        messageWindow->unknown_998_ = 1;
+        if ((callToArms->unknown_37_ & 1) && (callToArms->unknown_37_ & 2)) {
+            messageWindow->unknown_19b1_ = 0;
+            messageWindow->unknown_1730_ = 12;
+            messageWindow->unknown_1734_ = 16;
+            SetMessageWindowRect_02042b98(messageWindow, messageWindow->unknown_1730_, 0x90, 0x100, 0x30);
+            messageWindow->unknown_195b_ |= 2;
         }
 #else
-        Struct_02092e0c_2 var3;
-        InitPartyMemberNoun_020e4bf4(&var3, arg0->unknown_38_);
-        var0->unknown_0_ = &var3;
-        StartMessage_0204500c(var0, ((int)((StringList*)(&arg0->unknown_14_))->GetString(arg0->unknown_30_)), 0, 0xe3);
-        var0->unknown_998_ = 1;
-        if ((arg0->unknown_37_ & 1) && (arg0->unknown_37_ & 2)) {
-            var0->unknown_19b1_ = 0;
-            SetMessageWindowRect_02042b98(var0, 2, 0x92, 0xfc, 0x4a);
-            var0->unknown_195b_ |= 2;
+        Struct_02092e0c_2 callerNoun;
+        InitPartyMemberNoun_020e4bf4(&callerNoun, callToArms->unknown_38_);
+        messageWindow->unknown_0_ = &callerNoun;
+        StartMessage_0204500c(messageWindow, ((int)((StringList*)(&callToArms->unknown_14_))->GetString(callToArms->unknown_30_)), 0, 0xe3);
+        messageWindow->unknown_998_ = 1;
+        if ((callToArms->unknown_37_ & 1) && (callToArms->unknown_37_ & 2)) {
+            messageWindow->unknown_19b1_ = 0;
+            SetMessageWindowRect_02042b98(messageWindow, 2, 0x92, 0xfc, 0x4a);
+            messageWindow->unknown_195b_ |= 2;
         }
 #endif
-        arg0->unknown_30_ = -1;
-        arg0->unknown_32_ = 0x78;
+        callToArms->unknown_30_ = -1;
+        callToArms->unknown_32_ = 0x78;
     }
 }

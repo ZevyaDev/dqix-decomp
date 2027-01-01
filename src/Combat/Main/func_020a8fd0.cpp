@@ -30,8 +30,8 @@ typedef void (*Type_020a8f70)(void*, void*);
 typedef int (*Type_020a8fd0)(void*);
 
 extern "C" int GetMonsterBattleDataOverrideEntriesSize_020a8f60(struct Struct_020a8e9c* overrides);
-extern "C" int func_020a8f70(struct Struct_020a8f70* arg0, Type_020a8f70 arg1);
-extern "C" void* func_020a9288(struct Struct_020a8fd0_2* arg0, int arg1, Type_020a8fd0 arg2);
+extern "C" int ForEachMonsterBattleDataOverride_020a8f70(struct Struct_020a8f70* overrides, Type_020a8f70 callback);
+extern "C" void* BinarySearchMonsterBattleDataOverrides_020a9288(struct Struct_020a8fd0_2* overrides, int key, Type_020a8fd0 getKey);
 extern "C" struct Struct_020a8fd0_3* CopyMonsterBattleDataOverride_020a9304(struct Struct_020a8fd0_3* outBattleDataOverride, struct Struct_020a8fd0_3* battleDataOverride);
 extern "C" unsigned short func_020a8e80(struct Struct_020a8e80* arg0);
 
@@ -76,7 +76,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
         fileTable.pEntries_4_ = (struct Struct_020a8fd0_3*)((char*)fileData + 4);
         fileTable.unknown_8_ = (char*)fileData + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&fileTable) + 4);
         if (!fileTable.isResolved_3_7_) {
-            func_020a8f70((struct Struct_020a8f70*)&fileTable, 0);
+            ForEachMonsterBattleDataOverride_020a8f70((struct Struct_020a8f70*)&fileTable, 0);
             fileTable.isResolved_3_7_ = 1;
             ((struct Struct_020a8fd0*)fileData)->isResolved_3_7_ = 1;
         }
@@ -85,7 +85,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
     monsterIdCursor = monsterIds;
     idCount = monsterIdCount;
     for (countingIndex = 0; countingIndex < idCount; countingIndex++, monsterIdCursor++) {
-        if (func_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80) != 0) {
+        if (BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80) != 0) {
             foundCount++;
         }
     }
@@ -95,7 +95,7 @@ extern "C" ARM void BuildMonsterBattleDataOverrides_020a8fd0(struct Struct_020a8
         monsterIdCursor = monsterIds;
         destination = overrides->pEntries_4_;
         for (copyingIndex = 0; copyingIndex < idCount; copyingIndex++, monsterIdCursor++) {
-            void* foundEntry = func_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80);
+            void* foundEntry = BinarySearchMonsterBattleDataOverrides_020a9288((struct Struct_020a8fd0_2*)&fileTable, *monsterIdCursor, (Type_020a8fd0)func_020a8e80);
             if (foundEntry != 0) {
                 memcpy(destination, foundEntry, sizeof(struct Struct_020a8fd0_3));
                 destination++;

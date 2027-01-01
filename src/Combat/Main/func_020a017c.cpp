@@ -7,11 +7,11 @@ struct Struct_020a017c {
     unsigned int unknown_16_4_ : 12;
 };
 
-// USA: func_020a017c
-extern "C" ARM void func_020a017c(struct Struct_020a017c* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->coOpDeGraceCount_15_2_ + arg1;
-    if (var0 > 0x3ff) {
-        var0 = 0x3ff;
+// USA: AddCoOpDeGraceCountToSecondRecords_020a017c
+extern "C" ARM void AddCoOpDeGraceCountToSecondRecords_020a017c(struct Struct_020a017c* secondRecords, unsigned int count) {
+    unsigned int newCount = secondRecords->coOpDeGraceCount_15_2_ + count;
+    if (newCount > 0x3ff) {
+        newCount = 0x3ff;
     }
-    arg0->coOpDeGraceCount_15_2_ = var0;
+    secondRecords->coOpDeGraceCount_15_2_ = newCount;
 }

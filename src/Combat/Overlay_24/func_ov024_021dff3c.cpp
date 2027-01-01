@@ -2,16 +2,16 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_0208869c(unsigned char* arg0);
+extern "C" int CanGainFource_0208869c(unsigned char* stats);
 struct Struct_020886dc;
 struct Struct_02088724;
 struct Struct_0208876c;
 struct Struct_020887b4;
 extern "C" void SetFireFource_020886dc(struct Struct_020886dc* stats);
 extern "C" void SetFrostFource_02088724(struct Struct_02088724* stats);
-extern "C" void func_0208876c(struct Struct_0208876c* arg0);
-extern "C" void func_020887b4(struct Struct_020887b4* arg0);
-extern "C" void func_020887fc(unsigned char* arg0);
+extern "C" void SetGaleFource_0208876c(struct Struct_0208876c* stats);
+extern "C" void SetFunerealFource_020887b4(struct Struct_020887b4* stats);
+extern "C" void SetLifeFource_020887fc(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -40,7 +40,7 @@ extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff
     if (!var0) return 0;
     unsigned short var1;
     if (arg3->fourceType_30_ > 0) {
-        if (func_0208869c((unsigned char*)var0->currentStats_) && arg6 != 0) {
+        if (CanGainFource_0208869c((unsigned char*)var0->currentStats_) && arg6 != 0) {
             var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
             switch (arg3->fourceType_30_) {
                 case 1:
@@ -50,13 +50,13 @@ extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff
                     SetFrostFource_02088724((struct Struct_02088724*)var0->currentStats_);
                     break;
                 case 3:
-                    func_0208876c((struct Struct_0208876c*)var0->currentStats_);
+                    SetGaleFource_0208876c((struct Struct_0208876c*)var0->currentStats_);
                     break;
                 case 4:
-                    func_020887b4((struct Struct_020887b4*)var0->currentStats_);
+                    SetFunerealFource_020887b4((struct Struct_020887b4*)var0->currentStats_);
                     break;
                 case 5:
-                    func_020887fc((unsigned char*)var0->currentStats_);
+                    SetLifeFource_020887fc((unsigned char*)var0->currentStats_);
                     break;
             }
         } else {

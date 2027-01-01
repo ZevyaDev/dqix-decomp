@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 
 #if defined(jpn)
 enum { Enum_ov000_02162908_668 = 0x218 };

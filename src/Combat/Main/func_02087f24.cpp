@@ -2,19 +2,19 @@
 
 struct Struct_02087f24 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x40];
     int : 27;
-    int unknown_5b_3_ : 3;
+    int evasionBuff_5b_3_ : 3;
 };
 
-// USA: func_02087f24
-extern "C" ARM int func_02087f24(struct Struct_02087f24* arg0, int arg1) {
-    if (arg0->unknown_14_ & 1) return 0;
-    if (arg1 == 0) {
-        if (arg0->unknown_5b_3_ < 2) return 1;
+// USA: CanChangeEvasionBuff_02087f24
+extern "C" ARM int CanChangeEvasionBuff_02087f24(struct Struct_02087f24* stats, int isLowering) {
+    if (stats->statusFlags_14_ & 1) return 0;
+    if (isLowering == 0) {
+        if (stats->evasionBuff_5b_3_ < 2) return 1;
     } else {
-        if (arg0->unknown_5b_3_ > -2) return 1;
+        if (stats->evasionBuff_5b_3_ > -2) return 1;
     }
     return 0;
 }

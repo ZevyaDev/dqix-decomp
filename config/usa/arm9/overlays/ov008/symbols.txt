@@ -58,7 +58,7 @@ UpdateBattleRecordsDialog_ov008_02189c70 kind:function(arm,size=0xdb4) addr:0x02
 func_ov008_0218aa24 kind:function(arm,size=0x4c0) addr:0x0218aa24
 func_ov008_0218aee4 kind:function(arm,size=0x9c) addr:0x0218aee4
 OpenBattleRecordsDialogView_ov008_0218af80 kind:function(arm,size=0x104) addr:0x0218af80
-func_ov008_0218b084 kind:function(arm,size=0x15c) addr:0x0218b084
+CloseBattleRecordsDialogView_ov008_0218b084 kind:function(arm,size=0x15c) addr:0x0218b084
 func_ov008_0218b1e0 kind:function(arm,size=0x60) addr:0x0218b1e0
 ForceCloseBattleRecordsDialog_ov008_0218b240 kind:function(arm,size=0xc0) addr:0x0218b240
 data_ov008_0218b300 kind:data(any) addr:0x0218b300

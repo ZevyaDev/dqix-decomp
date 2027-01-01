@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088bf0(unsigned char* arg0);
+extern "C" int CanGainFireBarrier_02088bf0(unsigned char* stats);
 extern "C" void SetFireBarrier_02088c10(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -24,7 +24,7 @@ struct Struct_ov024_021e0e38_4 { char unknown_0_[0x20]; struct Struct_ov024_021e
 extern "C" ARM void* ApplyFireBarrierEffect_ov024_021e0e38(struct Struct_ov024_021e0e38_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e0e38_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isApplicable = func_02088bf0((unsigned char*)target->currentStats_);
+	int isApplicable = CanGainFireBarrier_02088bf0((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isApplicable != 0 && isHit != 0) {
 		SetFireBarrier_02088c10((unsigned char*)target->currentStats_);

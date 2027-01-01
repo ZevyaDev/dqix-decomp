@@ -22,32 +22,32 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8* 
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 
-// USA: func_ov002_0215dae0
-extern "C" ARM void func_ov002_0215dae0(unsigned char* arg0) {
+// USA: OpenOrganiseItemsMemberListWindow_ov002_0215dae0
+extern "C" ARM void OpenOrganiseItemsMemberListWindow_ov002_0215dae0(unsigned char* menu) {
 #if defined(jpn)
-    short var0 = 0, var1 = 0, var2 = 1, var3 = 1;
-    GetMenuWindowRect_ov002_02157030(arg0, 4, &var0, &var1, &var2, &var3);
-    var0 = var0 + var2;
-    var1 -= 3;
-    var0 -= 2;
-    SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + 0xa80)) & 0xff, var0, var1);
+    short x = 0, y = 0, width = 1, height = 1;
+    GetMenuWindowRect_ov002_02157030(menu, 4, &x, &y, &width, &height);
+    x = x + width;
+    y -= 3;
+    x -= 2;
+    SetNextTextWindow_ov002_0215be00(menu, (*(int*)(menu + 0x1000 + 0xa80)) & 0xff, x, y);
 #else
-    SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + 0xbb8)) & 0xff, 5, 1);
+    SetNextTextWindow_ov002_0215be00(menu, (*(int*)(menu + 0x1000 + 0xbb8)) & 0xff, 5, 1);
 #endif
 
-    memset(*(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
+    memset(*(void**)(menu + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
 
-    BuildOrganiseItemsMemberListWindowText_ov002_0215db8c(arg0, *(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0);
+    BuildOrganiseItemsMemberListWindowText_ov002_0215db8c(menu, *(void**)(menu + 0x1000 + RG(0xbd0, 0xa98)), 0);
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + 0xe20, *(int*)(arg0 + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(menu + 0xe20, *(int*)(menu + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + 0x2c8 + 0xc00, *(int*)(arg0 + 0x1000 + 0xbd0), 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(menu + 0x2c8 + 0xc00, *(int*)(menu + 0x1000 + 0xbd0), 0, 1, 0, 1, 0, 0);
 #endif
 
-    OpenTargetItemListWindow_ov002_0215ddbc(arg0);
+    OpenTargetItemListWindow_ov002_0215ddbc(menu);
 
-    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), RG(0xb, 0xc));
+    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)(menu + RG(0x2c8 + 0xc00, 0xe20)), RG(0xb, 0xc));
 
-    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), RG(0xb, 0xc), 0);
+    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)(menu + RG(0x2c8 + 0xc00, 0xe20)), RG(0xb, 0xc), 0);
 }

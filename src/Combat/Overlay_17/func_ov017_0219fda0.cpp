@@ -32,7 +32,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 struct Struct_020a8e9c_3;
-extern "C" void func_020a8e9c(Struct_020a8e9c_3*, SafeAllocator*, void*, unsigned int);
+extern "C" void LoadMonsterBattleDataOverrideTable_020a8e9c(Struct_020a8e9c_3*, SafeAllocator*, void*, unsigned int);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char gMonsterBattleDataOverridesPath_ov017_021d7638[];
@@ -66,7 +66,7 @@ extern "C" ARM void SetUpSingleActiveZone_ov017_0219fda0(void) {
 	BackgroundLoader::AddLockGlobal();
 	unsigned int fileSize;
 	if (LoadFileIntoMemory(gMonsterBattleDataOverridesPath_ov017_021d7638, g_fileScratchSpace, &fileSize) != NULL) {
-		func_020a8e9c((Struct_020a8e9c_3*)firstActiveZone->monsterBattleDataOverrides_30c_, firstActiveZone->pMonsterAllocator_10_, g_fileScratchSpace, fileSize);
+		LoadMonsterBattleDataOverrideTable_020a8e9c((Struct_020a8e9c_3*)firstActiveZone->monsterBattleDataOverrides_30c_, firstActiveZone->pMonsterAllocator_10_, g_fileScratchSpace, fileSize);
 	}
 	BackgroundLoader::RemoveLockGlobal();
 }

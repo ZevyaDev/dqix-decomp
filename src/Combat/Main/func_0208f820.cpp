@@ -12,18 +12,18 @@ struct Struct_0208f820 {
     unsigned char isShown_b6_;
 };
 
-// USA: func_0208f820
-extern "C" ARM void func_0208f820(struct Struct_0208f820* arg0) {
-    if (arg0->isLoaded_b4_ != 0 && arg0->isShown_b6_ != 0) {
-        if (((Object3D*)((unsigned char*)arg0 + 8))->IsVisible() == 0) {
+// USA: DrawGrottoEntrance_0208f820
+extern "C" ARM void DrawGrottoEntrance_0208f820(struct Struct_0208f820* grottoEntrance) {
+    if (grottoEntrance->isLoaded_b4_ != 0 && grottoEntrance->isShown_b6_ != 0) {
+        if (((Object3D*)((unsigned char*)grottoEntrance + 8))->IsVisible() == 0) {
             return;
         }
-        GameState* var0 = GameState::GetInstance();
-        GrottoStruct* var1 = var0->GetGrottoStruct();
-        unsigned short var2 = *(unsigned short*)GetZone3D_02012fe4(var1);
-        if (var2 != *(int*)((char*)var1 + 0xc)) {
+        GameState* gameState = GameState::GetInstance();
+        GrottoStruct* grotto = gameState->GetGrottoStruct();
+        unsigned short zoneId = *(unsigned short*)GetZone3D_02012fe4(grotto);
+        if (zoneId != *(int*)((char*)grotto + 0xc)) {
             return;
         }
-        ((Object3D*)((unsigned char*)arg0 + 8))->Draw(1);
+        ((Object3D*)((unsigned char*)grottoEntrance + 8))->Draw(1);
     }
 }

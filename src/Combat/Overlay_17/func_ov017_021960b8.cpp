@@ -52,7 +52,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" void DrawGestureSprite_0205337c(GameObject*);
 extern "C" unsigned char IsControllable_02039820(void*);
 extern "C" int IsOnLadder_02039d7c(char*);
-extern "C" void func_02096824(unsigned char*);
+extern "C" void DrawTouchDragArrowWhileHeld_02096824(unsigned char*);
 extern "C" int* GetNoticeQueue_020936f8();
 extern "C" void DrawWirelessIconAndNotice_02093f68(char*);
 extern "C" void* GetZone3D_02012fe4(void);
@@ -125,7 +125,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
         } else {
             gIsFieldTouchHeld_ov017_021d8340 = 0;
         }
-        func_02096824(resources->pArrowSprites_4328_);
+        DrawTouchDragArrowWhileHeld_02096824(resources->pArrowSprites_4328_);
     }
 
     DrawWirelessIconAndNotice_02093f68((char*)GetNoticeQueue_020936f8());

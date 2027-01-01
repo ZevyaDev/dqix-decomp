@@ -29,7 +29,7 @@ struct Struct_02098e70;
 struct Struct_02098eac;
 extern "C" Struct_ov003_0216f474 *FindGuestListLayoutGroup_ov003_0216f414(Struct_ov003_0216efdc_2 *layout, int groupId);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" int func_02098970(Struct_02098970 *arg0, Struct_02098970_2 *arg1);
+extern "C" int RemoveGuestRecord_02098970(Struct_02098970 *questersRest, Struct_02098970_2 *guest);
 extern "C" void ClearKeptGuestNumbers_ov003_0216fb6c(char *guestRecords);
 extern "C" int CountFirstRoyalSuiteGuests_02098e70(Struct_02098e70 *questersRest);
 extern "C" int CountSecondRoyalSuiteGuests_02098eac(Struct_02098eac *questersRest);
@@ -186,7 +186,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             REGION_NOTIFY(guestList, 0x25, movedGuest);
             messageWindow->isOpen_998_   = 1;
             Struct_ov003_0216f474_3 guestCopy = *movedGuest;
-            func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) movedGuest);
+            RemoveGuestRecord_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) movedGuest);
             RefreshGuestListPages_ov003_02170898(guestList);
             SortGuestList_ov003_02170688(guestList);
             ClearKeptGuestNumbers_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
@@ -252,7 +252,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
         if ((guestList->flags_20_ & 0x10) == 0) {
             if (guestList->isRemovalConfirmed_a_ != 0) {
                 REGION_NOTIFY(guestList, 0x27, leavingGuest);
-                if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) leavingGuest) != 0) {
+                if (RemoveGuestRecord_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) leavingGuest) != 0) {
                     RefreshGuestListPages_ov003_02170898(guestList);
                     SortGuestList_ov003_02170688(guestList);
                 }
@@ -283,7 +283,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
         {
             Struct_ov003_0216f474_3 *dismissedGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
             if (GetMessageChoice_020457e0(messageWindow) == 0) {
-                if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) dismissedGuest) != 0) {
+                if (RemoveGuestRecord_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) dismissedGuest) != 0) {
                     RefreshGuestListPages_ov003_02170898(guestList);
                     SortGuestList_ov003_02170688(guestList);
                 }

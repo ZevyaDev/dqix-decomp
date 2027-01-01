@@ -89,7 +89,7 @@ extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
     Struct_020d80b0* messageWindow = (Struct_020d80b0*)GetMessageWindow_020421a0();
     GameObject* currentLeader;
     Struct_020d80b0_2* flagManager;
-    Zone3D_StructPtr_8* currentMap = GetZone3D_02012fe4()->pUnknownStruct_8_;
+    Zone3D_StructPtr_8* mapListEntry = GetZone3D_02012fe4()->pUnknownStruct_8_;
     GrottoStruct* grotto = gameState->GetGrottoStruct();
     currentLeader = gameState->GetUnknownGameObject();
     flagManager = (Struct_020d80b0_2*)func_0205ec34();
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSet_02094b38(fontLoader, 0x203);
         CancelFontLoad_02094ab0(fontLoader);
-        if (currentMap && !currentMap->unknown_c_low_) EndTreasureMapTask_020d8484(task);
+        if (mapListEntry && !mapListEntry->unknown_c_low_) EndTreasureMapTask_020d8484(task);
         else {
             SetSubBrightness(gameResources, -16, 15);
             task->step_8_ = 8;

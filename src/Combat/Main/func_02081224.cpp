@@ -27,61 +27,61 @@ extern "C" MenuLayoutTextEntry_0207f6ac* FindMenuLayoutTextEntry_0207f6ac(MenuLa
 extern "C" int OpenMenuLayoutWindow_020813ec(void*, int);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
 
-// USA: func_02081224
-extern "C" ARM void func_02081224(MenuLayout_0207fdcc_2* arg0, int arg1) {
-    int var0[8];
-    int var1[8];
-    int var2[8];
-    MenuLayoutWindowEntry_0207f0ac_2* var3 = FindMenuLayoutWindowEntry_0207f0ac(&arg0->unknown_c_, arg1);
-    if (!var3) return;
-    OpenMenuLayoutWindow_020813ec(arg0, arg1);
-    int var4 = 0;
-    int var5 = var3->textCount_13_;
-    int var6 = 0;
-    for (; var6 < var5; var6++) {
-        int var7 = var3->unknown_0_[var6];
-        MenuLayoutTextEntry_0207f6ac* var8 = FindMenuLayoutTextEntry_0207f6ac(&arg0->unknown_4_, var7);
-        if (var8) {
-            var0[var4] = var7;
-            var1[var4] = var8->unknown_8_;
-            var2[var4] = var8->unknown_c_;
-            var4++;
+// USA: SpaceMenuLayoutWindowTextsEvenly_02081224
+extern "C" ARM void SpaceMenuLayoutWindowTextsEvenly_02081224(MenuLayout_0207fdcc_2* menuLayout, int windowId) {
+    int textIds[8];
+    int textYs[8];
+    int textHeights[8];
+    MenuLayoutWindowEntry_0207f0ac_2* windowEntry = FindMenuLayoutWindowEntry_0207f0ac(&menuLayout->unknown_c_, windowId);
+    if (!windowEntry) return;
+    OpenMenuLayoutWindow_020813ec(menuLayout, windowId);
+    int foundCount = 0;
+    int textCount = windowEntry->textCount_13_;
+    int i = 0;
+    for (; i < textCount; i++) {
+        int textId = windowEntry->unknown_0_[i];
+        MenuLayoutTextEntry_0207f6ac* textEntry = FindMenuLayoutTextEntry_0207f6ac(&menuLayout->unknown_4_, textId);
+        if (textEntry) {
+            textIds[foundCount] = textId;
+            textYs[foundCount] = textEntry->unknown_8_;
+            textHeights[foundCount] = textEntry->unknown_c_;
+            foundCount++;
         }
     }
-    if (var4 <= 1) return;
-    for (int var9 = 0; var9 < var4 - 1; var9++) {
-        for (int var10 = var9 + 1; var10 < var4; var10++) {
-            if (var1[var10] < var1[var9]) {
-                int var11 = var1[var9];
-                var1[var9] = var1[var10];
-                int var12 = var0[var9];
-                int var13 = var2[var9];
-                var0[var9] = var0[var10];
-                var0[var10] = var12;
-                var1[var10] = var11;
-                var2[var9] = var2[var10];
-                var2[var10] = var13;
+    if (foundCount <= 1) return;
+    for (int j = 0; j < foundCount - 1; j++) {
+        for (int k = j + 1; k < foundCount; k++) {
+            if (textYs[k] < textYs[j]) {
+                int savedY = textYs[j];
+                textYs[j] = textYs[k];
+                int savedTextId = textIds[j];
+                int savedHeight = textHeights[j];
+                textIds[j] = textIds[k];
+                textIds[k] = savedTextId;
+                textYs[k] = savedY;
+                textHeights[j] = textHeights[k];
+                textHeights[k] = savedHeight;
             }
         }
     }
-    int var14 = 0;
-    for (int var15 = 0; var15 < var4; var15++) var14 += var2[var15];
-    int var16 = var3->unknown_10_ * 8;
-    if (var16 <= var14) return;
-    int var17 = var16 - var14;
-    int var18 = var17 / (var4 - 1);
-    int var19 = var17 % (var4 - 1);
-    while (var19 < 12) {
-        var19 += var4 - 1;
-        var18--;
+    int totalTextHeight = 0;
+    for (int j = 0; j < foundCount; j++) totalTextHeight += textHeights[j];
+    int windowHeight = windowEntry->unknown_10_ * 8;
+    if (windowHeight <= totalTextHeight) return;
+    int freeHeight = windowHeight - totalTextHeight;
+    int gap = freeHeight / (foundCount - 1);
+    int edgeSpace = freeHeight % (foundCount - 1);
+    while (edgeSpace < 12) {
+        edgeSpace += foundCount - 1;
+        gap--;
     }
-    int var20 = var19 >> 1;
-    for (int var21 = 0; var21 < var4; var21++) {
-        MenuLayoutTextEntry_0207f6ac* var22 = FindMenuLayoutTextEntry_0207f6ac(&arg0->unknown_4_, (short)var0[var21]);
-        if (var22) {
-            var22->unknown_8_ = var20;
-            var20 += var18 + var22->unknown_c_;
+    int nextY = edgeSpace >> 1;
+    for (int j = 0; j < foundCount; j++) {
+        MenuLayoutTextEntry_0207f6ac* movedTextEntry = FindMenuLayoutTextEntry_0207f6ac(&menuLayout->unknown_4_, (short)textIds[j]);
+        if (movedTextEntry) {
+            movedTextEntry->unknown_8_ = nextY;
+            nextY += gap + movedTextEntry->unknown_c_;
         }
     }
-    CloseMenuLayoutWindow_0207fdcc(arg0, arg1);
+    CloseMenuLayoutWindow_0207fdcc(menuLayout, windowId);
 }

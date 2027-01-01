@@ -12,19 +12,19 @@ struct Struct_020a1614 {
     unsigned char sortOrder_10_;
 };
 
-// USA: func_020a1614
-extern "C" ARM void func_020a1614(struct Struct_020a1614* arg0) {
-    arg0->pSortedEntries_8_ = NULL;
-    memset(arg0->pEntryBits_c_, 0, (arg0->capacity_4_ - 1) / 8 + 1);
+// USA: SortAccoladesByNumber_020a1614
+extern "C" ARM void SortAccoladesByNumber_020a1614(struct Struct_020a1614* table) {
+    table->pSortedEntries_8_ = NULL;
+    memset(table->pEntryBits_c_, 0, (table->capacity_4_ - 1) / 8 + 1);
 
-    arg0->pSortedEntries_8_ = TakeNextSortedAccolade_020a171c(arg0, 1, NULL);
-    void* var0 = arg0->pSortedEntries_8_;
-    if (var0 != NULL) {
-        while (var0 != NULL) {
-            void* var1 = TakeNextSortedAccolade_020a171c(arg0, 1, NULL);
-            *(void**)((char*)var0 + 8) = var1;
-            var0 = var1;
+    table->pSortedEntries_8_ = TakeNextSortedAccolade_020a171c(table, 1, NULL);
+    void* entry = table->pSortedEntries_8_;
+    if (entry != NULL) {
+        while (entry != NULL) {
+            void* nextEntry = TakeNextSortedAccolade_020a171c(table, 1, NULL);
+            *(void**)((char*)entry + 8) = nextEntry;
+            entry = nextEntry;
         }
     }
-    arg0->sortOrder_10_ = 1;
+    table->sortOrder_10_ = 1;
 }

@@ -23,7 +23,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 struct Struct_020ad4c4;
 extern "C" int func_020ad4c4(struct Struct_020ad4c4* arg0);
-extern "C" int func_02098080(void* arg0);
+extern "C" int IsQuestersRestZoneStale_02098080(void* questersRest);
 struct Struct_02039df4;
 extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
 extern "C" int SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
@@ -53,7 +53,7 @@ extern "C" ARM int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuest
         isReloadNeeded = 1;
         goto end;
     }
-    if (func_02098080((char*)zone + Enum_ov017_0219bddc_2112) != 0) {
+    if (IsQuestersRestZoneStale_02098080((char*)zone + Enum_ov017_0219bddc_2112) != 0) {
         isReloadNeeded = 1;
         isQuestersRestLevelApplied[0] = (unsigned char)isReloadNeeded;
         goto end;

@@ -17,7 +17,7 @@ extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDu
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int QueueBattleEffectLoad_ov025_021eb42c(void* bactResources, short effectId, short effectFileNumber);
 extern "C" int func_ov025_021eb148(void*, short, int, unsigned char);
-extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
+extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void ResetBattleMessageQueue_ov025_021ed124(unsigned char* messageQueue);

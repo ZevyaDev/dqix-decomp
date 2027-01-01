@@ -15,7 +15,7 @@ extern "C" int func_ov003_021725a4(void *arg0, void *arg1);
 
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
-extern "C" int func_0209890c(void *arg0, void *arg1);
+extern "C" int CanAddGuestRecord_0209890c(void *questersRest, void *guest);
 #if defined(jpn)
 extern "C" void *func_0202ae18(void);
 extern "C" void GetFoundHost_0202bad4(void *wireless, unsigned char hostIndex);
@@ -136,7 +136,7 @@ extern "C" ARM void ReceiveGuestRecord_ov003_02171fe8(Struct_ov003_02171fe8_3 *t
             guest.profile_6c_.words_0_[0] |= 0x4000000;
             char *zone = (char *) GetZone3D_02012fe4();
             if (tagMode->guestCount_718_ < 3) {
-                if (func_0209890c(zone + 0x860, &guest) != 0) {
+                if (CanAddGuestRecord_0209890c(zone + 0x860, &guest) != 0) {
                     if (func_ov003_021725a4(tagMode, &guest) != 0) {
                         Struct_ov003_02171fe8 *newGuest  = (Struct_ov003_02171fe8 *) &tagMode->guests_460_[tagMode->guestCount_718_];
                         newGuest->name_0_    = ((Struct_ov003_02171fe8 *) &guest)->name_0_;
@@ -234,7 +234,7 @@ extern "C" ARM void ReceiveGuestRecord_ov003_02171fe8(Struct_ov003_02171fe8_3 *t
             }
             char *zone = (char *) GetZone3D_02012fe4();
             if (tagMode->guestCount_718_ < 3) {
-                if (func_0209890c(zone + 0x840, &guest) != 0) {
+                if (CanAddGuestRecord_0209890c(zone + 0x840, &guest) != 0) {
                     if (func_ov003_021725a4(tagMode, &guest) != 0) {
                         Struct_ov003_02171fe8 *newGuest  = (Struct_ov003_02171fe8 *) &tagMode->guests_460_[tagMode->guestCount_718_];
                         newGuest->name_0_    = ((Struct_ov003_02171fe8 *) &guest)->name_0_;

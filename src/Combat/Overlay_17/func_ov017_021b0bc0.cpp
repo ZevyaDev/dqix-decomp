@@ -42,13 +42,13 @@ extern "C" void SetSharedRandomNumber_0201206c(void*, int);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigned short, int);
 extern "C" void* func_0205ec34(void);
 extern "C" void ClearFlagRange_0206dfe8(void*, int, int);
-extern "C" void func_0206e70c(char*);
+extern "C" void ResetPendingFlagManagerChanges_0206e70c(char*);
 extern "C" void ApplyStoryRecord_0206df14(unsigned char*);
 extern "C" float GetHostDayTimer_020103e8(GameState*);
 extern "C" void SetZoneEntryToCurrentPlace_ov017_0219bcac(unsigned char);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void* GetQuestManager_02094d6c();
-extern "C" void* func_020965f8();
+extern "C" void* GetFlagManager_020965f8();
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void func_020de848(void*);
 extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
@@ -249,7 +249,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         void* flagManager = func_0205ec34();
         ClearFlagRange_0206dfe8(flagManager, 0x38e, 0x3e8);
         ClearFlagRange_0206dfe8(flagManager, 0x79e, 0x2bc);
-        func_0206e70c((char*)flagManager);
+        ResetPendingFlagManagerChanges_0206e70c((char*)flagManager);
         ApplyStoryRecord_0206df14((unsigned char*)flagManager);
         gameState->SetDayTimer(GetHostDayTimer_020103e8(gameState));
         LightingManager* lightingManager = LightingManager::GetInstance();
@@ -258,7 +258,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         SetZoneEntryToCurrentPlace_ov017_0219bcac(1);
         GetZoneEntry_0200fd0c(gameState)[0xa] = 0;
         GetQuestManager_02094d6c();
-        func_020965f8();
+        GetFlagManager_020965f8();
 
         InitItemTable_020de824(itemTable);
         func_020de848(itemTable);

@@ -43,7 +43,7 @@ extern struct Struct_ov000_02182aa0 gInitialCharmEffectTable_ov000_02182aa0;
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
-extern "C" float func_ov000_0215641c(struct Random* arg0, int arg1);
+extern "C" float GetEnthrallChance_ov000_0215641c(struct Random* battle, int combatantIndex);
 int NextRandomMax(struct Random* random, int maximum);
 extern "C" int CanBecomeInactive_02088418(struct ModifiableCombatStats_02088418* stats, int cause, int actionId);
 extern "C" int CanBeParalysed_0208824c(unsigned char* stats);
@@ -77,7 +77,7 @@ extern "C" ARM int TryEnthrallEnemy_ov000_0215704c(struct Random* battle, int co
         if (GetPartyMemberBaseByIndex_0200ff1c(gameState, partyIndices.combatantIndices_0_[i]) == NULL) {
             continue;
         }
-        float enthrallChance = func_ov000_0215641c(battle, partyIndices.combatantIndices_0_[i]);
+        float enthrallChance = GetEnthrallChance_ov000_0215641c(battle, partyIndices.combatantIndices_0_[i]);
         enthrallChance *= enemy->pCurrentStats_138_->enthrallSusceptibility_53_ / 100.0f;
         if (enthrallChance > NextRandomMax(battle, 100)) {
             struct Struct_ov000_02182aa0 effectTable = gInitialCharmEffectTable_ov000_02182aa0;

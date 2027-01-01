@@ -5,11 +5,11 @@ struct Struct_02098a84 {
     unsigned int keptGuestNumbers_1b68_[3];
 };
 
-// USA: func_02098e3c
-extern "C" ARM int func_02098e3c(struct Struct_02098a84* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < 3; var0++) {
-        if (arg1 == arg0->keptGuestNumbers_1b68_[var0]) {
+// USA: IsKeptGuestNumber_02098e3c
+extern "C" ARM int IsKeptGuestNumber_02098e3c(struct Struct_02098a84* questersRest, int guestNumber) {
+    int i;
+    for (i = 0; i < 3; i++) {
+        if (guestNumber == questersRest->keptGuestNumbers_1b68_[i]) {
             return 1;
         }
     }

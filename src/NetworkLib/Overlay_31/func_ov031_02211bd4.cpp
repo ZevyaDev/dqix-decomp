@@ -15,7 +15,7 @@ struct Struct_ov031_02211bd4 {
 struct Struct_ov031_0224e5b4_2 { char unknown_0_[4]; Struct_ov031_02211bd4* pConnection_4_; };
 extern Struct_ov031_0224e5b4_2 gNetworkConnectionState_ov031_0224e5b4;
 
-extern "C" void func_ov031_02207ce0(int);
+extern "C" void SetSSLCalculationPriority_ov031_02207ce0(int);
 
 // USA: func_ov031_02211bd4
 extern "C" ARM void func_ov031_02211bd4(Struct_ov031_02211bd4* arg0, unsigned short arg1, int arg2, int arg3) {
@@ -28,5 +28,5 @@ extern "C" ARM void func_ov031_02211bd4(Struct_ov031_02211bd4* arg0, unsigned sh
 	arg0->unknown_c_ = 0;
 	arg0->unknown_10_ = 0;
 	gNetworkConnectionState_ov031_0224e5b4.pConnection_4_ = arg0;
-	func_ov031_02207ce0(arg3);
+	SetSSLCalculationPriority_ov031_02207ce0(arg3);
 }

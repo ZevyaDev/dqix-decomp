@@ -17,11 +17,11 @@ struct Struct_ov000_0215767c_2 {char unknown_0_[0x8e00];unsigned char unknown_8e
 struct Struct_ov000_0215767c {char unknown_0_[0x18];unsigned int unknown_18_0_:5,effectType_18_5_:7,unknown_19_4_:20;char unknown_1c_[0x14];short transformMonsterId_30_;};
 struct Struct_ov000_02182ae4 {short combatantIndices_0_[8];};struct Struct_ov000_02182a74 {short unknown_0_[4];};struct Struct_ov000_0215767c_3 {char unknown_0_[0x678];};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
-extern "C" int IsCoOpDeGraceAction_ov000_02159c58(void*,int);extern "C" int func_0208555c(unsigned char*);struct Random;int NextRandomMax(Random*,int);
+extern "C" int IsCoOpDeGraceAction_ov000_02159c58(void*,int);extern "C" int IsInactivityCausingEquipmentEquipped_0208555c(unsigned char*);struct Random;int NextRandomMax(Random*,int);
 struct ModifiableCombatStats_02088418;extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*,int,int);extern "C" int HasTension_ov000_02157cc4(GameObject*);extern "C" void SetInactive_02088474(void*,int,int);
 extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void*, int);extern "C" void ResetActionChooser_0208a910(int*);struct Struct_02070b6c_3;extern "C" void* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*,int);
 struct Struct_0204887c;extern "C" void ReplaceEnemyMonsterBattleData_0204887c(Struct_0204887c*,char*);extern "C" Struct_ov000_0215767c* FindActionData_02079e2c(char*,int);
-extern "C" void InitActionTarget_ov000_02157cdc(void*);extern "C" void* GetNextActionActor_ov000_0215e918(void*);extern "C" void func_02089758(unsigned char*);
+extern "C" void InitActionTarget_ov000_02157cdc(void*);extern "C" void* GetNextActionActor_ov000_0215e918(void*);extern "C" void ClearTurnFlags_02089758(unsigned char*);
 extern "C" int IsInactive_ov000_02156050(GameObject*);extern "C" int IsConfused_ov000_021543f4(GameObject*);
 struct BattleAction_ov000_0215767c_5;struct ActionTarget_ov000_0215767c_4;extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*,ActionTarget_ov000_0215767c_4*);
 struct BattleAction_ov000_0215767c_7;struct ActionActor_ov000_0215767c_6;extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*,ActionActor_ov000_0215767c_6*);
@@ -30,7 +30,7 @@ extern const Struct_ov000_02182ae4 gInitialActionActorIndices_ov000_02182c54,gIn
 int CollectPartyCombatantIndices_ov000_0215e9fc(void*,short*,int,int);int GetVocationCoupDeGraceAction_ov000_02159cb4(void*,int);int IsCombatantIncapacitated_ov000_02155f9c(void*,int,int);
 void func_ov024_021f73b8(Struct_ov000_0215767c_3*);void RunPartyMemberTactic_ov024_021f8f20(Struct_ov000_0215767c_3*,void*,int,Struct_ov000_0215767c_10*);
 int TryEnthrallEnemy_ov000_0215704c(void*,int);int ChooseEnemyAction_0208a91c(int*,void*,int,int*,short*);
-int TryRecoverFromIncapacitatingEffect_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int func_ov000_0215f67c(void*,int);
+int TryRecoverFromIncapacitatingEffect_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int ChooseConfusedAction_ov000_0215f67c(void*,int);
 }
 inline int inline_ov000_021537b8(int arg0){return (arg0>=0&&arg0<=3)?1:0;}
 // USA: ResolveTurnAction_ov000_0215767c
@@ -44,7 +44,7 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
    else {isPartyAction=true;for(int i=0;i<partyCount;i++){int memberIndex=partyIndices.unknown_0_[i];if(actorIndices.combatantIndices_0_[0]!=memberIndex)actorIndices.combatantIndices_0_[actorCount++]=memberIndex;}}
   }else{
    actorIndices.combatantIndices_0_[actorCount++]=combatantIndex;GameObject* member=GetPartyMemberBaseByIndex_0200ff1c(gameState,combatantIndex);int hasBecomeInactive=0;
-   if(member&&func_0208555c(member->unknown_150_)&&!IsCombatantIncapacitated_ov000_02155f9c(battle,combatantIndex,0)&&!NextRandomMax((Random*)battle,4)&&CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)member->unknown_138_,9,0)){
+   if(member&&IsInactivityCausingEquipmentEquipped_0208555c(member->unknown_150_)&&!IsCombatantIncapacitated_ov000_02155f9c(battle,combatantIndex,0)&&!NextRandomMax((Random*)battle,4)&&CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)member->unknown_138_,9,0)){
     battle->hasLostTension_8e96_=HasTension_ov000_02157cc4(member);SetInactive_02088474(member->unknown_138_,9,0);hasBecomeInactive=1;
    }
    if(!hasBecomeInactive&&plannedAction->unknown_0_!=0x1f6){Struct_ov000_0215767c_3 tacticAI;func_ov024_021f73b8(&tacticAI);RunPartyMemberTactic_ov024_021f8f20(&tacticAI,battle,combatantIndex,plannedAction);}
@@ -66,11 +66,11 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
  for(signed char i=0;i<actorCount;i++){
   Struct_ov000_0215767c_8* actionActor=(Struct_ov000_0215767c_8*)GetNextActionActor_ov000_0215e918(battle);if(!actionActor)break;memset(actionActor,0,0x30);actionActor->drainedCombatantIndex_1c_=-1;actionActor->pNext_30_=0;int actorIndex=actorIndices.combatantIndices_0_[i];int hasRecovered=0;actionActor->unknown_20_=actorIndex;
   if(!isPartyAction)hasRecovered=TryRecoverFromIncapacitatingEffect_ov000_0215833c(battle,actorIndex,plannedAction);
-  GameObject* combatant=GameState::GetInstance()->GetCombatantByIndex(actorIndex);if(combatant)func_02089758((unsigned char*)combatant->unknown_138_);
+  GameObject* combatant=GameState::GetInstance()->GetCombatantByIndex(actorIndex);if(combatant)ClearTurnFlags_02089758((unsigned char*)combatant->unknown_138_);
   if(!hasRecovered){
    if(IsCombatantIncapacitated_ov000_02155f9c(battle,actorIndex,0)){plannedAction->unknown_0_=0x1f7;plannedAction->targetCount_9_=0;if(IsInactive_ov000_02156050(actor))actor->unknown_138_->unknown_3b_|=2;}
    else if(isEnthralled){plannedAction->unknown_0_=0x1f7;plannedAction->targetCount_9_=0;if((unsigned char)actor->unknown_138_->enthrallKind_23_4_==1){battle->hasLostTension_8e96_=HasTension_ov000_02157cc4(actor);SetInactive_02088474(actor->unknown_138_,10,0);actor->unknown_138_->unknown_3b_|=2;}}
-   else if(IsConfused_ov000_021543f4(actor)){plannedAction->unknown_0_=func_ov000_0215f67c(battle,actorIndex);plannedAction->targetCount_9_=0;}
+   else if(IsConfused_ov000_021543f4(actor)){plannedAction->unknown_0_=ChooseConfusedAction_ov000_0215f67c(battle,actorIndex);plannedAction->targetCount_9_=0;}
   }
   AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)action,(ActionActor_ov000_0215767c_6*)actionActor);battle->unknown_8e00_++;
  }

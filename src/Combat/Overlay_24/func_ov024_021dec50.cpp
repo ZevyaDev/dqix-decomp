@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088a70(unsigned char* arg0);
+extern "C" int CanGainSchizofanic_02088a70(unsigned char* stats);
 extern "C" void SetSchizofanic_02088a94(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -24,7 +24,7 @@ struct Struct_ov024_021dec50_4 { char unknown_0_[0x20]; struct Struct_ov024_021d
 extern "C" ARM void* ApplySchizofanicEffect_ov024_021dec50(struct Struct_ov024_021dec50_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dec50_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isApplicable = func_02088a70((unsigned char*)target->currentStats_);
+	int isApplicable = CanGainSchizofanic_02088a70((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isApplicable != 0 && isHit != 0) {
 		SetSchizofanic_02088a94((unsigned char*)target->currentStats_);

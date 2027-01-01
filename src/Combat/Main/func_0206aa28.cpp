@@ -39,7 +39,7 @@ extern "C" int GetControlCodeParamCount_0206abf8(void*, void*);
 extern "C" bool IsPageEndCode_02067a9c(void*, void*);
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" char* FindControlCode_0206ac94(void*, unsigned short, char*);
-extern "C" void func_0206ad74(void*);
+extern "C" void ParseMessageSpeakerName_0206ad74(void*);
 #endif
 
 // USA: CopyMessagePage_0206aa28
@@ -145,6 +145,6 @@ extern "C" ARM void CopyMessagePage_0206aa28(char* window) {
             source += codeLength;
         }
     }
-    func_0206ad74(window);
+    ParseMessageSpeakerName_0206ad74(window);
 #endif
 }

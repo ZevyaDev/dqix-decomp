@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_02161dfc
-extern "C" ARM void func_ov000_02161dfc(unsigned char* arg0, unsigned char* arg1) {
-    int var0 = 0x16;
-    unsigned char* var1 = arg0 + 0x3e;
-    unsigned char* var2 = arg1;
+// USA: CopyAttributeSusceptibilities_ov000_02161dfc
+extern "C" ARM void CopyAttributeSusceptibilities_ov000_02161dfc(unsigned char* currentStats, unsigned char* attributeSusceptibilities) {
+    int remainingCount = 0x16;
+    unsigned char* destination = currentStats + 0x3e;
+    unsigned char* source = attributeSusceptibilities;
     do {
-        *var1 = *var2;
-        var2++;
-        var0--;
-        var1++;
-    } while (var0 != 0);
-    arg0[0x54] = arg1[0x16];
-    arg0[0x55] = arg1[0x17];
+        *destination = *source;
+        source++;
+        remainingCount--;
+        destination++;
+    } while (remainingCount != 0);
+    currentStats[0x54] = attributeSusceptibilities[0x16];
+    currentStats[0x55] = attributeSusceptibilities[0x17];
 }

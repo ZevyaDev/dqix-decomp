@@ -57,10 +57,10 @@ extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int RollFleeSuccess_ov000_0215f7a8(Struct_ov000_02161e30*, short*, unsigned char);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
 extern "C" void GetBattleRecords_020ac4c0(void*);
-extern "C" void func_020a0780(struct Struct_020a0780*, unsigned int);
-extern "C" void func_020a0068(struct Struct_020a0068*, unsigned int);
-extern "C" void func_020a07b0(struct Struct_020a07b0*, unsigned int);
-extern "C" void func_020a00a4(struct Struct_020a00a4*, unsigned int);
+extern "C" void AddFleeAttemptCount_020a0780(struct Struct_020a0780*, unsigned int);
+extern "C" void AddFleeAttemptCountToSecondRecords_020a0068(struct Struct_020a0068*, unsigned int);
+extern "C" void AddFleeWithoutDeadMemberCount_020a07b0(struct Struct_020a07b0*, unsigned int);
+extern "C" void AddFleeWithoutDeadMemberCountToSecondRecords_020a00a4(struct Struct_020a00a4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 
 // USA: ResolveFleeAttempt_ov026_021dd3dc
@@ -180,8 +180,8 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
     if (result != 1) {
         GetBattleRecords_020ac4c0(&battleRecords);
         Struct_ov026_021dd3dc* var26 = &battleRecords.unknown_68_;
-        func_020a0780((Struct_020a0780*)&battleRecords, 1);
-        func_020a0068((Struct_020a0068*)var26, 1);
+        AddFleeAttemptCount_020a0780((Struct_020a0780*)&battleRecords, 1);
+        AddFleeAttemptCountToSecondRecords_020a0068((Struct_020a0068*)var26, 1);
         if (result == 2) {
             int battleMemberCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, battleMemberIndices, 4, 0);
             int hasDeadMember = 0;
@@ -194,8 +194,8 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
                 }
             }
             if (!hasDeadMember) {
-                func_020a07b0((Struct_020a07b0*)&battleRecords, 1);
-                func_020a00a4((Struct_020a00a4*)var26, 1);
+                AddFleeWithoutDeadMemberCount_020a07b0((Struct_020a07b0*)&battleRecords, 1);
+                AddFleeWithoutDeadMemberCountToSecondRecords_020a00a4((Struct_020a00a4*)var26, 1);
             }
         }
         SetBattleRecords_020ac494(&battleRecords);

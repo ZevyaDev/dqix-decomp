@@ -18,7 +18,7 @@ struct PartyOrder_ov017_02191108 { int memberIndices_0_[4]; };
 extern "C" void OrderPartyFollowers_ov017_02190884(int leaderIndex, struct PartyOrder_ov017_02191108* partyOrder, int* partyCount, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
 extern "C" void* func_0202ae18(void* arg0);
 
-extern "C" void func_020a2be8(void* arg0);
+extern "C" void StartFollowCameraTargetEasing_020a2be8(void* camera);
 
 // USA: RebuildFieldPartyOrder_ov017_02191108
 extern "C" ARM void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset) {
@@ -49,7 +49,7 @@ extern "C" ARM void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, i
         if (cameraTargetIndex != 0xc9 && cameraTargetIndex != 0xca) {
             ((Type_ov017_02191108)SetCameraTargetObjectIndex_020a2770)(followCamera, leaderIndex);
             if (recomputeCameraOffset != 0 && cameraTargetIndex != leaderIndex) {
-                func_020a2be8(followCamera);
+                StartFollowCameraTargetEasing_020a2be8(followCamera);
             }
         }
     }

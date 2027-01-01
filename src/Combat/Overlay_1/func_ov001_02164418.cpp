@@ -7,28 +7,28 @@ extern "C" void GetNPCPosition_020406f8(Struct_0203de84* outPosition, NPC_0203de
 
 struct Struct_ov001_02164418 { int objectType_0_; char unknown_4_[8]; void* pObject_c_; };
 
-// USA: func_ov001_02164418
-extern "C" ARM int func_ov001_02164418(Struct_ov001_02164418* arg0, int arg1, Vector3i* arg2) {
-    Struct_ov001_02164418* var0;
-    void* var1;
-    if (arg1 < 0 || arg1 >= 0x20) return 0;
-    var0 = &arg0[arg1];
-    switch (var0->objectType_0_) {
+// USA: GetEventActorPosition_ov001_02164418
+extern "C" ARM int GetEventActorPosition_ov001_02164418(Struct_ov001_02164418* eventObjectSlots, int actorIndex, Vector3i* outPosition) {
+    Struct_ov001_02164418* slot;
+    void* object;
+    if (actorIndex < 0 || actorIndex >= 0x20) return 0;
+    slot = &eventObjectSlots[actorIndex];
+    switch (slot->objectType_0_) {
         case 0:
         case 1:
         case 4:
         case 5:
-            var1 = var0->pObject_c_;
-            if (var1 == 0) return 0;
-            *arg2 = *(Vector3i*)((char*)var1 + 0x44);
+            object = slot->pObject_c_;
+            if (object == 0) return 0;
+            *outPosition = *(Vector3i*)((char*)object + 0x44);
             return 1;
         case 2:
         case 6: {
-            Struct_0203de84 var2;
-            var1 = var0->pObject_c_;
-            if (var1 == 0) return 0;
-            GetNPCPosition_020406f8(&var2, (NPC_0203de84_2*)var1);
-            *arg2 = var2;
+            Struct_0203de84 npcPosition;
+            object = slot->pObject_c_;
+            if (object == 0) return 0;
+            GetNPCPosition_020406f8(&npcPosition, (NPC_0203de84_2*)object);
+            *outPosition = npcPosition;
             return 1;
         }
         default:

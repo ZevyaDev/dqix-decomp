@@ -6,7 +6,7 @@ struct Struct_02071ffc_5;
 
 extern "C" void SortAlchemyRecipeListByType_0207214c(struct Struct_02071ffc_2* recipeList);
 extern "C" void SortAlchemyRecipeListByName_020721f8(struct Struct_02071ffc_3* recipeList);
-extern "C" void func_020722a4(struct Struct_02071ffc_5** arg0, int arg1);
+extern "C" void DropAlchemyRecipeListPagesWithoutMadeOrKnownRecipes_020722a4(struct Struct_02071ffc_5** firstRecipe, int pageSize);
 
 struct Struct_02071ffc {
     unsigned char unknown_0_[0xc];
@@ -67,6 +67,6 @@ extern "C" ARM struct Struct_02071ffc* FilterAndSortAlchemyRecipeList_02071ffc(s
         countedRecipe = countedRecipe->pNext_1c_;
     }
 
-    func_020722a4((struct Struct_02071ffc_5**)recipeList, pageSize);
+    DropAlchemyRecipeListPagesWithoutMadeOrKnownRecipes_020722a4((struct Struct_02071ffc_5**)recipeList, pageSize);
     return recipeList->pFirstRecipe_0_;
 }

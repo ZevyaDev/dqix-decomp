@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 #include "NitroSDK/NetworkProtocolVersion.h"
 
-extern "C" void func_ov031_02207a10(void* arg0);
+extern "C" void RestoreSSLSessionByID_ov031_02207a10(void* sslConnection);
 extern "C" int ChooseSSLCipherSuite_ov031_02208a40(void* offeredSuites, int offeredSuiteCount, int suiteCodeSize);
 
 // USA: func_ov031_02208b78
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov031_02208b78(void* arg0, unsigned char* arg1) {
         *(unsigned char*)((char*)arg0 + 0x30) = 0;
     } else {
         VectorizedInvertedMemcpy(var2, (char*)arg0 + 0x74, 0x20);
-        func_ov031_02207a10(arg0);
+        RestoreSSLSessionByID_ov031_02207a10(arg0);
     }
 
     unsigned char* var3 = var2 + var1;

@@ -3,13 +3,13 @@ extern "C" struct Struct_020976e0* FindNextMonsterListItemByNameOrder_02097720(s
 
 struct Struct_020976e0 { struct Struct_020976e0* pNextItem_0_; char unknown_4_[0xa]; short nameSortOrder_e_; };
 
-// USA: func_020976e0
-extern "C" ARM void func_020976e0(void* arg0) {
-    struct Struct_020976e0* var0 = *(struct Struct_020976e0**)arg0 = FindNextMonsterListItemByNameOrder_02097720((struct Struct_020976e0_2*)(arg0), (int)(-1));
-    if (var0 == 0) return;
-    while (var0 != 0) {
-        struct Struct_020976e0* var1 = FindNextMonsterListItemByNameOrder_02097720((struct Struct_020976e0_2*)(arg0), (int)(var0->nameSortOrder_e_));
-        var0->pNextItem_0_ = var1;
-        var0 = var1;
+// USA: SortMonsterListByNameOrder_020976e0
+extern "C" ARM void SortMonsterListByNameOrder_020976e0(void* monsterList) {
+    struct Struct_020976e0* item = *(struct Struct_020976e0**)monsterList = FindNextMonsterListItemByNameOrder_02097720((struct Struct_020976e0_2*)(monsterList), (int)(-1));
+    if (item == 0) return;
+    while (item != 0) {
+        struct Struct_020976e0* nextItem = FindNextMonsterListItemByNameOrder_02097720((struct Struct_020976e0_2*)(monsterList), (int)(item->nameSortOrder_e_));
+        item->pNextItem_0_ = nextItem;
+        item = nextItem;
     }
 }

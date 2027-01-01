@@ -43,8 +43,8 @@ extern "C" Struct_020e3544* GetWirelessLockTable_020e2ff8(void);
 extern "C" void func_020e3544(Struct_020e3544* arg0, int arg1);
 extern "C" Struct_020e3b08* GetEventSyncTable_020e3808(void);
 extern "C" void func_020e3b08(Struct_020e3b08* arg0, int arg1);
-extern "C" int func_0207959c(Struct_0207959c* arg0, int arg1);
-extern "C" void func_0207958c(Struct_0207958c* arg0);
+extern "C" int IsFieldMonsterSummonedByMember_0207959c(Struct_0207959c* monster, int memberIndex);
+extern "C" void ClearFieldMonsterSummoner_0207958c(Struct_0207958c* monster);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 
@@ -133,7 +133,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
 
     for (int i = 0; i < 0x30; i++) {
         Struct_ov017_021905b8_2* fieldMonster = (Struct_ov017_021905b8_2*)gameState->GetMaybeFieldMonsterByIndex(i + 0x70);
-        if (fieldMonster != NULL && func_0207959c((Struct_0207959c*)fieldMonster, playerIndex)) {
+        if (fieldMonster != NULL && IsFieldMonsterSummonedByMember_0207959c((Struct_0207959c*)fieldMonster, playerIndex)) {
             int isDespawnAllowed;
             Struct_ov017_021905b8_3* currentBattleManager = (Struct_ov017_021905b8_3*)gameResources->unknown_ptr_3718;
             isDespawnAllowed = 1;
@@ -147,7 +147,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
                 }
             }
             SubmitFieldMonsterDespawnVote_ov017_02192654(GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless), fieldMonster->id_16a_, isDespawnAllowed);
-            func_0207958c((Struct_0207958c*)fieldMonster);
+            ClearFieldMonsterSummoner_0207958c((Struct_0207958c*)fieldMonster);
         }
     }
 

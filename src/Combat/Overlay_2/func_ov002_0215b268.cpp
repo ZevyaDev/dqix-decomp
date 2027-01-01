@@ -10,19 +10,19 @@ extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_021
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-// USA: func_ov002_0215b268
-extern "C" ARM void func_ov002_0215b268(char* arg0) {
+// USA: ApplyMenuVolumeLevels_ov002_0215b268
+extern "C" ARM void ApplyMenuVolumeLevels_ov002_0215b268(char* menu) {
 #if defined(jpn)
     enum { Enum_ov002_0215b268_3116 = 0xaf4 };
 #else
     enum { Enum_ov002_0215b268_3116 = 0xc2c };
 #endif
-    unsigned char var0 = GetSoundEffectVolumeLevel_0205ea18((unsigned char*)&gSoundEffectManager_02108760);
-    unsigned char var1 = *(unsigned char*)(arg0 + 0x1000 + Enum_ov002_0215b268_3116);
-    SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, var1);
-    unsigned char var2 = *(unsigned char*)(arg0 + 0x1000 + Enum_ov002_0215b268_3116 + 1);
-    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, var2);
-    unsigned char var3 = *(unsigned char*)(arg0 + 0x1000 + Enum_ov002_0215b268_3116 + 1);
-    if (var0 == var3) return;
+    unsigned char previousSoundEffectVolumeLevel = GetSoundEffectVolumeLevel_0205ea18((unsigned char*)&gSoundEffectManager_02108760);
+    unsigned char musicVolumeLevel = *(unsigned char*)(menu + 0x1000 + Enum_ov002_0215b268_3116);
+    SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, musicVolumeLevel);
+    unsigned char soundEffectVolumeLevel = *(unsigned char*)(menu + 0x1000 + Enum_ov002_0215b268_3116 + 1);
+    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, soundEffectVolumeLevel);
+    unsigned char newSoundEffectVolumeLevel = *(unsigned char*)(menu + 0x1000 + Enum_ov002_0215b268_3116 + 1);
+    if (previousSoundEffectVolumeLevel == newSoundEffectVolumeLevel) return;
     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
 }

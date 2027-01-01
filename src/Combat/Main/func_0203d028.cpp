@@ -48,9 +48,9 @@ struct Struct_0203d028_2 {
     struct Struct_0203d028_5* inline_0203d028() { return &pendingNPCPosition_7e78_; }
 };
 
-struct Struct_020652b4 { int unknown_0_; };
-extern "C" int func_020652b4(struct Struct_020652b4* arg0);
-extern "C" int func_0206dda4(int* arg0);
+struct Struct_020652b4 { int pFirstNPCData_0_; };
+extern "C" int IsNPCDataListEmpty_020652b4(struct Struct_020652b4* npcDataList);
+extern "C" int IsNPCPlacementListEmpty_0206dda4(int* placementList);
 
 struct NPCSpriteCache_0203d028_6 {
     unsigned int slotCount_0_;
@@ -326,8 +326,8 @@ static inline void inline_0203d028_6(void* arg0, int arg1)
 // USA: CreateZoneNPCs_0203d028
 extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManager, void* arg1, SafeAllocator* allocator, char* textureArena)
 {
-    if (func_020652b4((struct Struct_020652b4*)&npcManager->npcDataList_90_) ||
-        func_0206dda4((int*)&npcManager->pPlacementList_94_))
+    if (IsNPCDataListEmpty_020652b4((struct Struct_020652b4*)&npcManager->npcDataList_90_) ||
+        IsNPCPlacementListEmpty_0206dda4((int*)&npcManager->pPlacementList_94_))
     {
         InitNPCSpriteCache_020401fc(&npcManager->spriteCache_0_, 0xc, allocator);
         return;

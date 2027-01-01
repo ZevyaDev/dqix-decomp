@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
 struct Struct_020e8b6c {
-    signed char unknown_0_;
-    signed char unknown_1_;
+    signed char battleParamIndex_0_;
+    signed char recordIndex_1_;
 };
 extern struct Struct_020e8b6c gEquipmentBattleParamPairs_020e8b6c[];
 
-// USA: func_0208538c
-extern "C" ARM int func_0208538c(unsigned char* arg0) {
-    int var0;
-    signed char var1;
-    for (var0 = 0; (var1 = gEquipmentBattleParamPairs_020e8b6c[var0].unknown_0_) != -1; var0++) {
-        signed char var2 = gEquipmentBattleParamPairs_020e8b6c[var0].unknown_1_;
-        if (*(short*)(arg0 + var2 * 0x20 + 0x100 + 0xac) > 0) {
-            int var3 = *(int*)(arg0 + var1 * 0x2c + 0x2f4);
-            if (((unsigned int)var3 << 15) >> 31) {
+// USA: IsExperienceBoostingEquipmentEquipped_0208538c
+extern "C" ARM int IsExperienceBoostingEquipmentEquipped_0208538c(unsigned char* memberData) {
+    int i;
+    signed char battleParamIndex;
+    for (i = 0; (battleParamIndex = gEquipmentBattleParamPairs_020e8b6c[i].battleParamIndex_0_) != -1; i++) {
+        signed char recordIndex = gEquipmentBattleParamPairs_020e8b6c[i].recordIndex_1_;
+        if (*(short*)(memberData + recordIndex * 0x20 + 0x100 + 0xac) > 0) {
+            int effectFlags = *(int*)(memberData + battleParamIndex * 0x2c + 0x2f4);
+            if (((unsigned int)effectFlags << 15) >> 31) {
                 return 1;
             }
         }

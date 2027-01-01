@@ -114,7 +114,7 @@ extern "C" void RestoreFieldItemSpots_020a9af8(unsigned char*);
 extern "C" void RestoreDQVCNews_020a9ba4(void*);
 extern "C" void RestoreQuickSaveZoneEntry_020a9d78(void*);
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_020865ec(char*);
+extern "C" void ClearPattyMemberHeldItemRecord_020865ec(char*);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 
 // USA: LoadSaveData_020aaf84
@@ -195,7 +195,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
         heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());
         for (i = 0; i < 3; i++) {
-            func_020865ec((char*)&party->heldItemRecords_f2c_[i]);
+            ClearPattyMemberHeldItemRecord_020865ec((char*)&party->heldItemRecords_f2c_[i]);
         }
         if (heldItemRecords->hasRecords_0_ && heldItemRecords->recordCount_2_) {
             for (recordIndex = 0; recordIndex < heldItemRecords->recordCount_2_; recordIndex++) {
@@ -284,7 +284,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
         heldItemRecords = &body->unknown_6d4c_;
         party = (Struct_020aaf84_3*)GetParty_02010828(GameState::GetInstance());
         for (i = 0; i < 3; i++) {
-            func_020865ec((char*)&party->heldItemRecords_f2c_[i]);
+            ClearPattyMemberHeldItemRecord_020865ec((char*)&party->heldItemRecords_f2c_[i]);
         }
         if (heldItemRecords->hasRecords_0_ && heldItemRecords->recordCount_2_) {
             for (recordIndex = 0; recordIndex < heldItemRecords->recordCount_2_; recordIndex++) {

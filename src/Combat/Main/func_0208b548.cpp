@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_0208b548
-// USA: func_0208b548
-extern "C" ARM void func_0208b548(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned int arg7) {
-    *(volatile unsigned int*)0x040004a8 = (arg7 >> 3) | (arg0 << 26) | (arg1 << 30) | (arg2 << 20) | (arg3 << 23) | (arg4 << 16) | (arg5 << 18) | (arg6 << 29);
+// USA: SetTexImageParams_0208b548
+// USA: SetTexImageParams_0208b548
+extern "C" ARM void SetTexImageParams_0208b548(int textureFormat, int texCoordTransformMode, int logWidth, int logHeight, int repeatFlags, int flipFlags, int isColor0Transparent, unsigned int textureVRAMOffset) {
+    *(volatile unsigned int*)0x040004a8 = (textureVRAMOffset >> 3) | (textureFormat << 26) | (texCoordTransformMode << 30) | (logWidth << 20) | (logHeight << 23) | (repeatFlags << 16) | (flipFlags << 18) | (isColor0Transparent << 29);
 }

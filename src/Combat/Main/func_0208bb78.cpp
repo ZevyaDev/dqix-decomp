@@ -33,7 +33,7 @@ struct Struct_02000c9c_8;
 struct QuestManager_02065990_3;
 extern "C" int UpdateQuestDisplayShake_0208ca00(QuestDisplay_0208bb78*, int);
 extern "C" void LoadQuestDisplay_0208bf78(QuestDisplay_0208bb78*);
-extern "C" void func_0208b788(int, float, Struct_0208baec*, int);
+extern "C" void InterpolateQuestDisplayPlacement_0208b788(int, float, Struct_0208baec*, int);
 extern "C" int DrawQuestDisplayMetatile_0208baec(int, Struct_0208baec_2*, Struct_0208baec*, int, float, int, unsigned char);
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
@@ -70,7 +70,7 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
     if (display->displayFlags_da_ & 8) {
         int hasSecondMetatile = (display->displayFlags_da_ & 0x100) != 0;
         Struct_0208baec placement;
-        func_0208b788(display->unknown_d8_, display->unknown_cc_, &placement, hasSecondMetatile);
+        InterpolateQuestDisplayPlacement_0208b788(display->unknown_d8_, display->unknown_cc_, &placement, hasSecondMetatile);
         scale = placement.unknown_8_;
         if (!display->unknown_d8_) scale *= scale;
         metatileIndex = 0;
@@ -105,7 +105,7 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
         int questId = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)questManager, (unsigned char)display->unknown_d2_);
         if (IsQuestCompleted_02096088(questManager, questId)) {
             Struct_0208baec markPlacement;
-            func_0208b788(1, 1.0f, &markPlacement, 0);
+            InterpolateQuestDisplayPlacement_0208b788(1, 1.0f, &markPlacement, 0);
             DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[1], &markPlacement, 0x20, markPlacement.unknown_8_, shakeOffset, 2);
         }
     }

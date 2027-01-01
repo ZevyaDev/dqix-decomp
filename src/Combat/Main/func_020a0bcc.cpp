@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
 struct Struct_020a0bcc {
-    short* unknown_0_;
+    short* pItemIds_0_;
     char* pCounts_4_;
     short slotCount_8_;
 };
 
-// USA: func_020a0bcc
-extern "C" ARM void func_020a0bcc(struct Struct_020a0bcc* arg0) {
-    short* var0 = arg0->unknown_0_;
-    char* var1 = arg0->pCounts_4_;
-    short var2 = arg0->slotCount_8_;
-    short var3;
-    for (var3 = 0; var3 < var2; var3++) {
-        var0[var3] = -1;
-        var1[var3] = 0;
+// USA: ClearItemBagSlots_020a0bcc
+extern "C" ARM void ClearItemBagSlots_020a0bcc(struct Struct_020a0bcc* bag) {
+    short* itemIds = bag->pItemIds_0_;
+    char* counts = bag->pCounts_4_;
+    short slotCount = bag->slotCount_8_;
+    short i;
+    for (i = 0; i < slotCount; i++) {
+        itemIds[i] = -1;
+        counts[i] = 0;
     }
 }

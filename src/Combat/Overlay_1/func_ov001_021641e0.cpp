@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_021641e0
-extern "C" ARM int func_ov001_021641e0(void* arg0, int arg1, int arg2, int arg3) {
-    if (arg3 == 0)
+// USA: StoreNPCInEventObjectSlot_ov001_021641e0
+extern "C" ARM int StoreNPCInEventObjectSlot_ov001_021641e0(void* eventObjectSlot, int objectType, int objectIndex, int npc) {
+    if (npc == 0)
         return 0;
-    *(int*)((char*)arg0 + 0x0) = arg1;
-    switch (arg1) {
+    *(int*)((char*)eventObjectSlot + 0x0) = objectType;
+    switch (objectType) {
     case 2:
     case 6:
-        *(int*)((char*)arg0 + 0x4) = arg2;
-        *(int*)((char*)arg0 + 0xc) = arg3;
+        *(int*)((char*)eventObjectSlot + 0x4) = objectIndex;
+        *(int*)((char*)eventObjectSlot + 0xc) = npc;
         return 1;
     default:
         return 0;

@@ -4,7 +4,7 @@
 
 struct Struct_02087a48;
 struct Struct_02087a9c;
-extern "C" int func_02087a48(struct Struct_02087a48* arg0, int arg1);
+extern "C" int CanChangeCharmBuff_02087a48(struct Struct_02087a48* stats, int isLowering);
 extern "C" int ChangeCharmBuff_02087a9c(struct Struct_02087a9c* stats, int stages);
 void UpdateCombatantCharm(int unused, int combatantId);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
@@ -35,7 +35,7 @@ extern "C" ARM void* ApplyCharmBuffEffect_ov024_021e0380(struct Struct_ov024_021
 		if (stages > 2) stages = 2;
 		int isLowering = 0;
 		if (stages < 0) isLowering = 1;
-		if (func_02087a48((struct Struct_02087a48*)target->currentStats_, (unsigned char)isLowering)) {
+		if (CanChangeCharmBuff_02087a48((struct Struct_02087a48*)target->currentStats_, (unsigned char)isLowering)) {
 			stage = ChangeCharmBuff_02087a9c((struct Struct_02087a9c*)target->currentStats_, (signed char)stages);
 			UpdateCombatantCharm((int)actionRunner->pBattle_10_, targetIndex);
 			isApplied = 1;

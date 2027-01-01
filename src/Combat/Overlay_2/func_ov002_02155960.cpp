@@ -77,7 +77,7 @@ struct Struct_ov002_02155960 {
 };
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
-extern "C" void func_ov002_02155024(unsigned char*);
+extern "C" void RequestFieldMenuClose_ov002_02155024(unsigned char*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void UpdatePlayerInfoPanel_ov023_021e7404(void*, int);
 extern "C" void UpdateMenuItemInfoPanel_ov002_02156178(unsigned char*);
@@ -112,7 +112,7 @@ static inline Struct_ov002_02155960_6* inline_ov002_02155960(Struct_ov002_021559
 // USA: UpdateFieldMenu_ov002_02155960
 extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu, int ticks) {
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0)
-        func_ov002_02155024((unsigned char*)menu);
+        RequestFieldMenuClose_ov002_02155024((unsigned char*)menu);
     Struct_ov002_02155960_5* messageWindow = (Struct_ov002_02155960_5*)GetMessageWindow_020421a0();
     menu->ticks_1ba0_ = ticks;
     if (menu->isWholePartyViewActive_1cc3_ != 0)
@@ -199,7 +199,7 @@ extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu,
             if (menu->activeWindowId_1bb8_ == RG(0x21, 0x24))
                 SavePartyTrickSlots_ov002_0215aa14((char*)menu);
             if (menu->activeWindowId_1bb8_ == RG(0xf, 0x10)) {
-                func_ov002_02155024((unsigned char*)menu);
+                RequestFieldMenuClose_ov002_02155024((unsigned char*)menu);
             } else {
                 if (menu->flags_247c_ & 1)
                     CloseItemInfoPanel_ov023_021dca88(menu->itemInfoPanel_50_);

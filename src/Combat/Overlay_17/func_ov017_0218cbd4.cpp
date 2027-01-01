@@ -49,7 +49,7 @@ extern "C" void UpdateSubScreenDisplay_02022dc8(void*);
 extern "C" void UpdatePutMapAwayButton_ov017_021a624c(GameResources*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void UpdateMenuIconTouch_ov017_0219a6b8(GameResources*);
-extern "C" void func_020966e0(void*);
+extern "C" void UpdateTouchDrag_020966e0(void*);
 extern "C" void UpdateTaskQueue_ov017_021a3498(Queue_0203d028_4*);
 extern "C" void UpdateShipAndLanding_020a654c(GameResources*);
 extern "C" void func_020ac9ac(GameResources*);
@@ -71,7 +71,7 @@ extern "C" void UpdateFieldMenuButtons_ov017_021a51a4(GameResources*);
 extern "C" void QueueBattleRecordsTask_ov017_021c05f4(GameResources*, int, int, int);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void UpdateFieldItemSpots_0208ec78(void*);
-extern "C" void func_0208f4e4(unsigned char*);
+extern "C" void UpdateGrottoEntrance_0208f4e4(unsigned char*);
 extern "C" void* func_0208a9b4();
 extern "C" void UpdateWalkingEffects_0208b088(Struct_0208b088*);
 extern "C" void UpdateNPCs_0203dd20(Struct_0203dd20_2*);
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     if (messageWindow->isOpen_998_ && !((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) {
         messageWindow->func_020444d4(ticks);
     }
-    func_020966e0(gameResources->unknown_ptr_4328);
+    UpdateTouchDrag_020966e0(gameResources->unknown_ptr_4328);
     UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[0]);
     UpdateShipAndLanding_020a654c(gameResources);
     func_020ac9ac(gameResources);
@@ -161,7 +161,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         }
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3) {
             UpdateFieldItemSpots_0208ec78(GetFieldItemSpotMarkers_0208e9e8());
-            func_0208f4e4((unsigned char*)zone->unk_2664);
+            UpdateGrottoEntrance_0208f4e4((unsigned char*)zone->unk_2664);
         }
         if (!((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) UpdateWalkingEffects_0208b088((Struct_0208b088*)func_0208a9b4());
         UpdateNPCs_0203dd20(npcManager);

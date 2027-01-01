@@ -78,7 +78,7 @@ extern int gIsHostLookupMutexUninitialized_ov031_0224c8a4;
 extern Mutex data_ov031_02291e50;
 extern Struct_ov031_02291e04_4 data_ov031_02291e04;
 extern "C" Struct_ov031_022075a4* CreateSocket_ov031_022071d8(int, int, int);
-extern "C" int func_ov031_022075a4(Struct_ov031_022075a4*, int, int);
+extern "C" int GetOrSetSocketBlockingMode_ov031_022075a4(Struct_ov031_022075a4*, int, int);
 extern "C" Struct_ov031_02244e44* LookUpHostRecord_ov031_02207440(Struct_ov031_022075a4*);
 extern "C" int ConnectSocket_ov031_02207230(void*, Struct_ov031_02207230*);
 extern "C" int WaitForSocketEvents_ov031_0220783c(int*, int, int, int);
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
     case 0:
         arg0->unknown_42c_ = CreateSocket_ov031_022071d8(2, 1, 0);
         if ((int)arg0->unknown_42c_ < 0) { arg0->sessionStep_35_ = 5; break; }
-        func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
+        GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
         arg0->sessionStep_35_ = 1;
         arg0->unknown_2d_ = -1;
         arg0->unknown_2e_ = 0;
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         var6.port_2_ = ((var7 >> 8) & 0xff) | ((var7 << 8) & 0xff00);
         VectorizedInvertedMemcpy(*var5->pAddresses_c_, var6.unknown_4_, var5->addressLength_a_);
         GetCurrentTimestamp();
-        func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
+        GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         int var8 = ConnectSocket_ov031_02207230(arg0->unknown_42c_, &var6);
         if (var8 == -26) {
             unsigned long long var9 = ((GetCurrentTimestamp() - arg0->unknown_3c0_.unknown_0_) << 6) / 0x82ea;
@@ -182,7 +182,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
     }
     case 4: {
         GetCurrentTimestamp();
-        func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
+        GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         int var11[2];
         if (WaitForSocketEvents_ov031_0220783c(var11, 1, 0x7fd88, 0) > 0) {
             Struct_ov031_02244e44_4 var12;
@@ -209,14 +209,14 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
             }
         } else {
             arg0->sessionStep_35_ = 5;
-            func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
+            GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
         }
         break;
     }
     case 5:
         GetCurrentTimestamp();
-        func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
-        func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
+        GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
+        GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 4, GetOrSetSocketBlockingMode_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         if (CloseSocket_ov031_02207434(arg0->unknown_42c_) == 0) {
             SleepCurrentContext(1);
             for (int var16 = 0; var16 < 0x7530; var16++) {

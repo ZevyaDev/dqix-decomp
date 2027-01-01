@@ -36,10 +36,10 @@ struct Struct_02064e88_3 {
 };
 
 extern "C" unsigned short* GetZone3D_02012fe4(void);
-extern "C" int func_02098284(int, int);
+extern "C" int GetZoneNPCGroupIndex_02098284(int, int);
 extern "C" int GetNPCGroupNPCIdBase_020982a4(int, int);
-extern "C" void func_020984b0(struct Struct_02064e88*);
-extern "C" int func_020984dc(struct Struct_02064e88_2*, int, struct Struct_02064e88_2**);
+extern "C" void ClearGuestNPCIds_020984b0(struct Struct_02064e88*);
+extern "C" int FindGuestRecordsBySuiteNumber_020984dc(struct Struct_02064e88_2*, int, struct Struct_02064e88_2**);
 extern "C" void* FindNPCPlacement_0206db20(void*, int);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(struct Struct_02064e88_2* arg0, void* arg1, int arg2);
@@ -91,10 +91,10 @@ extern "C" ARM int AddGuestNPCData_02064e88(struct Struct_02064e88_3** npcDataLi
     zone = GetZone3D_02012fe4();
     zoneId = *zone;
     npcIdOffset = GetNPCGroupNPCIdBase_020982a4((int)((char*)zone + Enum_02064e88_2112),
-                               func_02098284((int)((char*)zone + Enum_02064e88_2112), zoneId));
-    func_020984b0((struct Struct_02064e88*)((char*)zone + Enum_02064e88_2112));
-    guestCount = func_020984dc((struct Struct_02064e88_2*)((char*)zone + Enum_02064e88_2112),
-                                         func_02098284((int)((char*)zone + Enum_02064e88_2112), zoneId), guests);
+                               GetZoneNPCGroupIndex_02098284((int)((char*)zone + Enum_02064e88_2112), zoneId));
+    ClearGuestNPCIds_020984b0((struct Struct_02064e88*)((char*)zone + Enum_02064e88_2112));
+    guestCount = FindGuestRecordsBySuiteNumber_020984dc((struct Struct_02064e88_2*)((char*)zone + Enum_02064e88_2112),
+                                         GetZoneNPCGroupIndex_02098284((int)((char*)zone + Enum_02064e88_2112), zoneId), guests);
     for (i = 0; i < guestCount; i++) {
         npcId = i + 1 + npcIdOffset;
         if (FindNPCPlacement_0206db20(placementList, npcId) == 0) {

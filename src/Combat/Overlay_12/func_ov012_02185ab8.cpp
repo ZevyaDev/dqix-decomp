@@ -23,17 +23,17 @@ struct Struct_ov002_02155f4c;
 extern "C" void CopyPlayerInfoPanelToVRAM_ov023_021e76a8(Struct_ov002_02155f4c*);
 extern "C" unsigned int DrawSelectedKeyLabel_ov023_021e6b8c(Struct_ov012_02185ab8* profileMenu);
 
-// USA: func_ov012_02185ab8
+// USA: CopyProfileMenuToVRAM_ov012_02185ab8
 #if defined(jpn)
-extern "C" ARM void func_ov012_02185ab8(Struct_ov012_02185ab8* arg0)
+extern "C" ARM void CopyProfileMenuToVRAM_ov012_02185ab8(Struct_ov012_02185ab8* profileMenu)
 #else
-extern "C" ARM unsigned int func_ov012_02185ab8(Struct_ov012_02185ab8* arg0)
+extern "C" ARM unsigned int CopyProfileMenuToVRAM_ov012_02185ab8(Struct_ov012_02185ab8* profileMenu)
 #endif
 {
-    CopyPlayerInfoPanelToVRAM_ov023_021e76a8((Struct_ov002_02155f4c*)arg0->unknown_d28_);
-    if (arg0->unknown_1371_ != 0)
-        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)arg0->unknown_ac_);
+    CopyPlayerInfoPanelToVRAM_ov023_021e76a8((Struct_ov002_02155f4c*)profileMenu->unknown_d28_);
+    if (profileMenu->unknown_1371_ != 0)
+        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)profileMenu->unknown_ac_);
 #if !defined(jpn)
-    return DrawSelectedKeyLabel_ov023_021e6b8c(arg0);
+    return DrawSelectedKeyLabel_ov023_021e6b8c(profileMenu);
 #endif
 }

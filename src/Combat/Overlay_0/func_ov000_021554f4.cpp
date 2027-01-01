@@ -136,7 +136,7 @@ struct Struct_020a0840;
 struct Struct_020a02d0;
 struct Struct_020a0644;
 extern "C" void AddDefeatedMonsterCount_020a0840(Struct_020a0840*, unsigned int);
-extern "C" void func_020a02d0(Struct_020a02d0*, unsigned int);
+extern "C" void AddDefeatedMonsterCountToSecondRecords_020a02d0(Struct_020a02d0*, unsigned int);
 extern "C" void func_020a0644(Struct_020a0644*, unsigned int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int SetBattleRecords_020ac494(void*);
@@ -223,7 +223,7 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
     BattleRecords_02061c04 battleRecords;
     GetBattleRecords_020ac4c0(&battleRecords);
     AddDefeatedMonsterCount_020a0840((Struct_020a0840*)&battleRecords, 1);
-    func_020a02d0((Struct_020a02d0*)&battleRecords.playTimes_68_, 1);
+    AddDefeatedMonsterCountToSecondRecords_020a02d0((Struct_020a02d0*)&battleRecords.playTimes_68_, 1);
     if (attackerIndex == GetProtagonistObjectIndex_020100a8(gameState)) func_020a0644((Struct_020a0644*)&battleRecords, 1);
     SetBattleRecords_020ac494(&battleRecords);
 }

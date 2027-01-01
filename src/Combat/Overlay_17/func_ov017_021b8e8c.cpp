@@ -121,8 +121,8 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 extern "C" int GetChapterFileLetter_ov017_0218d2c4(int storyChapter);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
-extern "C" int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
-extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
+extern "C" int GetNPCTalkCount_0206ec1c(int talkCounts, int npcId, unsigned char* packedCounts, unsigned int packedCountsSize);
+extern "C" void IncrementNPCTalkCount_0206ec64(int talkCounts, int npcId, unsigned char* packedCounts, unsigned int packedCountsSize);
 extern "C" int RunTalkScript_ov017_021ba810(const void* fileData, unsigned int fileSize, int npcId, int storyStep, int scriptKey, int talkCount, int zoneTalkCount);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" unsigned char* GetFacilityTags_0206f504(void);
@@ -272,8 +272,8 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         loader->GetLoadedFileByID(talkTask->loadTaskId_120_, &fileData, &fileSize);
         int storyStep = GetStoryStep_020107d0((char*)gameState);
         unsigned short npcId = talkTask->pNPCData_114_->npcId_0_;
-        int talkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts, 0x80);
-        int zoneTalkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
+        int talkCount = GetNPCTalkCount_0206ec1c((int)talkCounts, npcId, talkCounts, 0x80);
+        int zoneTalkCount = GetNPCTalkCount_0206ec1c((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
         char* text = (char*)RunTalkScript_ov017_021ba810(fileData, fileSize, npcId, storyStep, talkTask->scriptKey_124_, talkCount, zoneTalkCount);
         if (text == NULL) {
             loader->RemoveTask(talkTask->loadTaskId_120_);
@@ -287,8 +287,8 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             CloseMessageWindow_02043124(messageWindow);
             break;
         }
-        func_0206ec64((int)talkCounts, npcId, talkCounts, 0x80);
-        func_0206ec64((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
+        IncrementNPCTalkCount_0206ec64((int)talkCounts, npcId, talkCounts, 0x80);
+        IncrementNPCTalkCount_0206ec64((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
         *(int*)(messageWindow + Enum_ov017_021b8e8c_2460) = talkTask->pNPCData_114_->textSoundType_3_;
         char* textBuffer = *(char**)(messageWindow + Enum_ov017_021b8e8c_92);
         char* buffer = *(char**)(messageWindow + Enum_ov017_021b8e8c_96);

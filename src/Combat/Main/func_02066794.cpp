@@ -62,16 +62,16 @@ struct Struct_02066934 {
 
 struct Struct_02065758 {
     unsigned char unknown_0_[0x1708];
-    int unknown_1838_;
+    int npcIndex_1838_;
     unsigned char unknown_170c_[0x1787 - 0x1708 - 4];
-    unsigned char unknown_1959_;
+    unsigned char markTicksLeft_1959_;
     unsigned char unknown_1788_[0x17e7 - 0x1787 - 1];
-    unsigned char unknown_19b7_;
+    unsigned char isMarkVisible_19b7_;
 };
 
 struct Struct_020657c8 {
     unsigned char unknown_0_[0x789];
-    unsigned char unknown_95b_;
+    unsigned char messageFlags_95b_;
 };
 
 struct Struct_020657c8_2 {
@@ -80,12 +80,12 @@ struct Struct_020657c8_2 {
     int unknown_9a4_;
     int holdTicks_9a8_;
     int holdElapsedTicks_9ac_;
-    int unknown_9b0_;
+    int textAlpha_9b0_;
     unsigned char unknown_9b4_[0x1000 - 0x884];
     struct Struct_020657c8 unknown_1000_;
 };
 
-struct Struct_02065920 { unsigned char unknown_0_0_:2; unsigned char unknown_0_2_:1; };
+struct Struct_02065920 { unsigned char unknown_0_0_:2; unsigned char isMessageHeld_0_2_:1; };
 
 struct Struct_0203de84 {
     int unknown_0_[3];
@@ -167,19 +167,19 @@ struct Struct_020681b4 {
 
 struct Struct_02066a6c_8 { char unknown_0_[0x1c]; };
 
-struct Struct_02066a6c_9 { short unknown_0_; short unknown_2_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown_14_; int unknown_18_; };
+struct Struct_02066a6c_9 { short unknown_0_; short unknown_2_; int unknown_4_; int state_8_; int unknown_c_; int widthScale_10_; int heightScale_14_; int unknown_18_; };
 
-struct Struct_02066a6c { char unknown_0_[0x440]; Struct_02066a6c_9* unknown_440_; };
+struct Struct_02066a6c { char unknown_0_[0x440]; Struct_02066a6c_9* pFrameRect_440_; };
 
 struct Struct_02066a6c_5 {
-    void* unknown_0_;
-    char unknown_4_[0x7e0]; Struct_02066a6c_9 unknown_7e4_; Struct_02066a6c_9 unknown_800_;
-    char unknown_81c_[0x6c]; Struct_02066a6c_8 unknown_888_[128];
-    char unknown_1688_[0xc4]; unsigned short unknown_174c_;
-    char unknown_174e_[4]; unsigned short unknown_1752_[16];
-    unsigned short unknown_1772_;
-    char unknown_1774_[0x80]; unsigned char unknown_17f4_; unsigned char unknown_17f5_;
-    char unknown_17f6_[0xe]; Struct_02066a6c unknown_1804_;
+    void* pTextWindow_0_;
+    char unknown_4_[0x7e0]; Struct_02066a6c_9 frameRect_7e4_; Struct_02066a6c_9 speakerNameFrameRect_800_;
+    char unknown_81c_[0x6c]; Struct_02066a6c_8 glyphSlots_888_[128];
+    char unknown_1688_[0xc4]; unsigned short textColor_174c_;
+    char unknown_174e_[4]; unsigned short speakerNameGlyphCodes_1752_[16];
+    unsigned short speakerNameGlyphCodeCount_1772_;
+    char unknown_1774_[0x80]; unsigned char isSpeakerNameMarkReached_17f4_; unsigned char hasSpeakerName_17f5_;
+    char unknown_17f6_[0xe]; Struct_02066a6c windowFrame_1804_;
 };
 
 struct Struct_02066cc0 {
@@ -270,11 +270,11 @@ struct Struct_020675fc_2 {
     unsigned char unknown_0_[Enum_020675fc_2456];
     int isOpen_998_;
     unsigned char unknown_99c_[0xe9c];
-    int unknown_1838_;
+    int npcIndex_1838_;
     unsigned char unknown_183c_[Enum_020675fc_288];
-    unsigned char unknown_195c_;
+    unsigned char isQuestionMark_195c_;
     unsigned char unknown_195d_[Enum_020675fc_90];
-    unsigned char unknown_19b7_;
+    unsigned char isMarkVisible_19b7_;
 };
 
 struct Struct_020676e0 {
@@ -507,9 +507,9 @@ struct Struct_0206cc50 {
 
 struct Struct_02065990 {
     unsigned char unknown_0_[0x18];
-    unsigned short* unknown_4c_;
+    unsigned short* pGlyphCodes_4c_;
     unsigned char unknown_50_[0x74 - 0x50];
-    int unknown_74_;
+    int firstShownCodeIndex_74_;
     int typingPosition_78_;
 };
 
@@ -527,16 +527,16 @@ extern "C" void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b104*
 extern "C" void LoadNextMessagePage_0206b224(struct Struct_0206b224* arg0);
 extern "C" void func_020665bc(char*, int, const char*, const char*);
 extern "C" void ResetMessageWindow_02043204(char*);
-extern "C" int func_02065758(Struct_02065758* arg0, int arg1);
+extern "C" int UpdateTalkingNPCMark_02065758(Struct_02065758* window, int numTicks);
 extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
 extern "C" int IsWindowFrameClosed_0205ce28(Struct_0205ce28_2* frame);
 extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4* frame);
-extern "C" void func_0206b61c(struct Struct_02065990* arg0);
-extern "C" int func_020657c8(struct Struct_020657c8_2* arg0, int arg1);
-extern "C" void func_020658ac(unsigned char* arg0, unsigned int arg1);
+extern "C" void ReleaseTopMessageLine_0206b61c(struct Struct_02065990* window);
+extern "C" int UpdateMessageTextFade_020657c8(struct Struct_020657c8_2* window, int numTicks);
+extern "C" void UpdateMessageWindowShake_020658ac(unsigned char* window, unsigned int numTicks);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern "C" void UpdateNextPageMarker_020456d0(Struct_020456d0*);
-extern "C" void func_02065920(unsigned char* arg0, unsigned int arg1);
+extern "C" void UpdateMessageAutoAdvance_02065920(unsigned char* window, unsigned int numTicks);
 extern "C" void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
@@ -548,7 +548,7 @@ extern "C" void RebuildFieldMenuMemberListWindows_ov017_021a5ab0(void* arg0);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_02065418(int arg0);
+extern "C" void SetUpMessageChoiceLayers_02065418(int isDrawnOnBG);
 extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);
 extern "C" unsigned char* GetResources_0200fb8c(int* gameState);
 extern "C" void ReloadQuestDisplay_0208bf28(QuestDisplay_02065990_2*, int, unsigned char);
@@ -573,16 +573,16 @@ extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg
 extern "C" void func_020681b4(struct Struct_020681b4* arg0, int arg1, int arg2, int arg3);
 extern "C" void DrawMessageWindowChoiceList_02044530(char* window, int isTextWindowPass);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
-extern "C" void func_02066a6c(Struct_02066a6c_5* arg0, int arg1);
+extern "C" void DrawSpeakerName_02066a6c(Struct_02066a6c_5* window, int isTextWindowPass);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
-extern "C" void func_020675fc(Struct_020675fc_2* arg0);
+extern "C" void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window);
 extern "C" bool func_02069408(void* arg0, unsigned int arg1);
 extern "C" void func_0206cf44(unsigned char* arg0);
 extern "C" void func_02044f5c(Struct_02066cf0_3* arg0, int* arg1, int* arg2);
 extern "C" int func_02067ea0(Struct_02067ea0* arg0, int arg1, int arg2, unsigned short* arg3, unsigned short* arg4,
                                  int arg5, int arg6);
 extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
-extern "C" void func_020653e4(int arg0, int arg1);
+extern "C" void WriteTexCoords_020653e4(int x, int y);
 extern "C" void* func_020100bc(GameState*);
 extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 extern "C" void UpdateChoiceList_0205c904(unsigned char*, int);
@@ -823,110 +823,110 @@ ARM int MessageWindow_02021b84::func_020656e4(int arg0) {
     return var1;
 }
 
-extern "C" ARM int func_02065758(Struct_02065758* arg0, int arg1) {
-    NPC_0203dce4* var0;
-    int var1;
-    unsigned char var2;
+extern "C" ARM int UpdateTalkingNPCMark_02065758(Struct_02065758* window, int numTicks) {
+    NPC_0203dce4* npc;
+    int isMarkStillVisible;
+    unsigned char elapsedTicks;
 
-    var0 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), arg0->unknown_1838_);
-    if (var0 == NULL) {
+    npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), window->npcIndex_1838_);
+    if (npc == NULL) {
         return 0;
     }
-    if (arg0->unknown_19b7_ == 0) {
+    if (window->isMarkVisible_19b7_ == 0) {
         return 0;
     }
-    var2 = (unsigned char)arg1;
-    var1 = 1;
-    if (arg0->unknown_1959_ < var2) {
-        arg0->unknown_1959_ = 0;
+    elapsedTicks = (unsigned char)numTicks;
+    isMarkStillVisible = 1;
+    if (window->markTicksLeft_1959_ < elapsedTicks) {
+        window->markTicksLeft_1959_ = 0;
     } else {
-        arg0->unknown_1959_ = arg0->unknown_1959_ - var2;
+        window->markTicksLeft_1959_ = window->markTicksLeft_1959_ - elapsedTicks;
     }
-    if (arg0->unknown_1959_ == 0) {
-        var1 = 0;
-        arg0->unknown_19b7_ = 0;
+    if (window->markTicksLeft_1959_ == 0) {
+        isMarkStillVisible = 0;
+        window->isMarkVisible_19b7_ = 0;
     }
-    return var1;
+    return isMarkStillVisible;
 }
 
-extern "C" ARM int func_020657c8(struct Struct_020657c8_2* arg0, int arg1) {
-    unsigned char var0 = arg0->unknown_1000_.unknown_95b_;
-    int var1 = 0;
-    const int var3 = 0x1f0000;
+extern "C" ARM int UpdateMessageTextFade_020657c8(struct Struct_020657c8_2* window, int numTicks) {
+    unsigned char messageFlags = window->unknown_1000_.messageFlags_95b_;
+    int isWindowUpdateBlocked = 0;
+    const int maxTextAlpha = 0x1f0000;
     const char var4 = 0xf;
-    const int var2 = 0x8444;
-    if (var0 & 4) {
-        if (arg0->messageState_9a0_ == 0) {
-            if (var0 & 8) {
-                arg0->unknown_9b0_ = arg0->unknown_9b0_ + var2;
-                if (arg0->unknown_9b0_ >= var3) {
-                    arg0->unknown_9b0_ = var3;
-                    arg0->holdElapsedTicks_9ac_ = 0;
-                    arg0->unknown_1000_.unknown_95b_ &= ~8;
-                    arg0->unknown_1000_.unknown_95b_ |= 0x10;
+    const int alphaStep = 0x8444;
+    if (messageFlags & 4) {
+        if (window->messageState_9a0_ == 0) {
+            if (messageFlags & 8) {
+                window->textAlpha_9b0_ = window->textAlpha_9b0_ + alphaStep;
+                if (window->textAlpha_9b0_ >= maxTextAlpha) {
+                    window->textAlpha_9b0_ = maxTextAlpha;
+                    window->holdElapsedTicks_9ac_ = 0;
+                    window->unknown_1000_.messageFlags_95b_ &= ~8;
+                    window->unknown_1000_.messageFlags_95b_ |= 0x10;
                 }
-            } else if (var0 & 0x10) {
-                arg0->holdElapsedTicks_9ac_ = arg0->holdElapsedTicks_9ac_ + arg1;
-                if (arg0->holdTicks_9a8_ <= arg0->holdElapsedTicks_9ac_) {
-                    arg0->holdElapsedTicks_9ac_ = arg0->holdTicks_9a8_;
-                    arg0->unknown_1000_.unknown_95b_ &= ~0x10;
-                    arg0->unknown_1000_.unknown_95b_ |= 0x20;
+            } else if (messageFlags & 0x10) {
+                window->holdElapsedTicks_9ac_ = window->holdElapsedTicks_9ac_ + numTicks;
+                if (window->holdTicks_9a8_ <= window->holdElapsedTicks_9ac_) {
+                    window->holdElapsedTicks_9ac_ = window->holdTicks_9a8_;
+                    window->unknown_1000_.messageFlags_95b_ &= ~0x10;
+                    window->unknown_1000_.messageFlags_95b_ |= 0x20;
                 }
-            } else if (var0 & 0x20) {
-                arg1 = arg0->unknown_9b0_ - 0x44;
-                arg1 -= 0x8400;
-                arg0->unknown_9b0_ = arg1;
-                if (arg0->unknown_9b0_ <= 0) {
-                    arg0->unknown_9b0_ = 0;
-                    arg0->unknown_1000_.unknown_95b_ = arg0->unknown_1000_.unknown_95b_ & ~0x20;
+            } else if (messageFlags & 0x20) {
+                numTicks = window->textAlpha_9b0_ - 0x44;
+                numTicks -= 0x8400;
+                window->textAlpha_9b0_ = numTicks;
+                if (window->textAlpha_9b0_ <= 0) {
+                    window->textAlpha_9b0_ = 0;
+                    window->unknown_1000_.messageFlags_95b_ = window->unknown_1000_.messageFlags_95b_ & ~0x20;
                 }
             }
-            var1 = 1;
+            isWindowUpdateBlocked = 1;
         }
     }
-    return var1;
+    return isWindowUpdateBlocked;
 }
 
-extern "C" ARM void func_020658ac(unsigned char* arg0, unsigned int arg1) {
-    unsigned char var0;
-    if (arg0[0x17f1] != 0) {
-        if (arg0[0x17f0] == 0) {
-            arg0[0x17f0] = 1;
-            arg0[0x178b] = 0x1e;
+extern "C" ARM void UpdateMessageWindowShake_020658ac(unsigned char* window, unsigned int numTicks) {
+    unsigned char ticksLeft;
+    if (window[0x17f1] != 0) {
+        if (window[0x17f0] == 0) {
+            window[0x17f0] = 1;
+            window[0x178b] = 0x1e;
         }
     }
-    if (arg0[0x17f0] == 0) return;
-    var0 = arg0[0x178b];
-    if (var0 <= arg1) {
-        if (arg0[0x17f1] != 0) {
-            arg0[0x178b] = var0 + (0x1e - arg1);
+    if (window[0x17f0] == 0) return;
+    ticksLeft = window[0x178b];
+    if (ticksLeft <= numTicks) {
+        if (window[0x17f1] != 0) {
+            window[0x178b] = ticksLeft + (0x1e - numTicks);
         } else {
-            arg0[0x178b] = 0;
-            arg0[0x17f0] = 0;
+            window[0x178b] = 0;
+            window[0x17f0] = 0;
         }
     } else {
-        arg0[0x178b] = var0 - arg1;
+        window[0x178b] = ticksLeft - numTicks;
     }
 }
 
-extern "C" ARM void func_02065920(unsigned char* arg0, unsigned int arg1) {
+extern "C" ARM void UpdateMessageAutoAdvance_02065920(unsigned char* window, unsigned int numTicks) {
     if (
-        ((Struct_02065920*)(arg0 + 0x17ff))->unknown_0_2_ != 0
-        || *(int*)(arg0 + 0x870) != 4) return;
-    arg0[0x7e2] = 0;
-    if (arg1 < (arg0 + 0x1000)[0x78d]) {
-        (arg0 + 0x1000)[0x78d] -= arg1;
+        ((Struct_02065920*)(window + 0x17ff))->isMessageHeld_0_2_ != 0
+        || *(int*)(window + 0x870) != 4) return;
+    window[0x7e2] = 0;
+    if (numTicks < (window + 0x1000)[0x78d]) {
+        (window + 0x1000)[0x78d] -= numTicks;
         return;
     }
-    (arg0 + 0x1000)[0x78d] = 0;
-    (arg0 + 0x1000)[0x7de] = 0;
-    (arg0 + 0x1000)[0x7df] = 0;
-    (arg0 + 0x1000)[0x7fe] = 1;
-    *(int*)(arg0 + 0xc) = 0;
-    *(int*)(arg0 + 0x10) = 0;
-    ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-    LoadNextMessagePage_0206b224((Struct_0206b224*)arg0);
-    *(int*)(arg0 + 0x870) = 5;
+    (window + 0x1000)[0x78d] = 0;
+    (window + 0x1000)[0x7de] = 0;
+    (window + 0x1000)[0x7df] = 0;
+    (window + 0x1000)[0x7fe] = 1;
+    *(int*)(window + 0xc) = 0;
+    *(int*)(window + 0x10) = 0;
+    ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)window);
+    LoadNextMessagePage_0206b224((Struct_0206b224*)window);
+    *(int*)(window + 0x870) = 5;
 }
 
 extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window, int tickCount) {
@@ -960,7 +960,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
     }
 
     window->func_020656e4(numTicks);
-    if (func_02065758((Struct_02065758*)windowView, numTicks) != 0) return;
+    if (UpdateTalkingNPCMark_02065758((Struct_02065758*)windowView, numTicks) != 0) return;
 
     if (window->isFrameVisible_19b1_ != 0) {
         UpdateWindowFrame_0202f380(windowView + 0x1804, numTicks);
@@ -983,15 +983,15 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
         window->scrollOffset_1868_ = window->scrollOffset_1868_ + numTicks;
         if (window->scrollOffset_1868_ < window->lineHeight_1864_) return;
         window->scrollOffset_1868_ = 0;
-        func_0206b61c((Struct_02065990*)windowView);
+        ReleaseTopMessageLine_0206b61c((Struct_02065990*)windowView);
         window->isScrolling_19b4_ = 0;
         window->messageState_9a0_ = 5;
         window->unknown_19b5_ = 0;
         return;
     }
 
-    if (func_020657c8((Struct_020657c8_2*)windowView, numTicks) != 0) return;
-    func_020658ac((unsigned char*)windowView, numTicks);
+    if (UpdateMessageTextFade_020657c8((Struct_020657c8_2*)windowView, numTicks) != 0) return;
+    UpdateMessageWindowShake_020658ac((unsigned char*)windowView, numTicks);
 
     if ((window->messageFlags_195b_ & 1) != 0) {
         if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) == 0) {
@@ -1015,7 +1015,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
         }
 
         if (window->messageState_9a0_ != 5) {
-            func_02065920((unsigned char*)windowView, numTicks);
+            UpdateMessageAutoAdvance_02065920((unsigned char*)windowView, numTicks);
             if (window->unknown_19bc_ != 0) {
                 window->func_02045740();
             }
@@ -1232,7 +1232,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1c, 0);
                 return;
             } else if (glyphCode == 0xff04 || glyphCode == 0xff05 || glyphCode == 0xff06 || glyphCode == 0xff07) {
-                func_02065418(window->isDrawnOnBG_19cc_);
+                SetUpMessageChoiceLayers_02065418(window->isDrawnOnBG_19cc_);
                 int defaultCursorIndex = 0;
                 if (*(int*)(windowView + 0x218) == 1 || glyphCode == 0xff05) defaultCursorIndex = 1;
                 *(int*)(windowView + 0x218) = 0;
@@ -1254,7 +1254,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 unsigned int layerBits = (*displayControl & 0x1f00) >> 8;
                 unsigned int otherBits = *displayControl & ~0x1f00;
                 *displayControl = otherBits | ((layerBits | 0x10) << 8);
-                func_02065418(window->isDrawnOnBG_19cc_);
+                SetUpMessageChoiceLayers_02065418(window->isDrawnOnBG_19cc_);
                 func_020665bc((char*)(windowView + 0x50), 0, data_020f07c0, data_020f07c7);
                 window->scrollAndChoiceState_94c_[2] = 0;
                 (windowView + 0x1000)[0x7ea] = 1;
@@ -1425,57 +1425,57 @@ extern "C" ARM void func_020681b4(struct Struct_020681b4* arg0, int arg1, int ar
     arg0->unknown_14_ = arg3;
 }
 
-extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
-    if (!arg0->unknown_17f5_) return;
-    Struct_02066a6c* var0 = &arg0->unknown_1804_;
-    unsigned int var1;
-    unsigned short* var2;
-    unsigned char var3;
-    var1 = 0;
-    var2 = NULL;
-    if (arg0->unknown_17f4_) {
-        var2 = arg0->unknown_1752_;
-        var1 = arg0->unknown_1772_ & 255;
+extern "C" ARM void DrawSpeakerName_02066a6c(Struct_02066a6c_5* window, int isTextWindowPass) {
+    if (!window->hasSpeakerName_17f5_) return;
+    Struct_02066a6c* windowFrame = &window->windowFrame_1804_;
+    unsigned int codeCount;
+    unsigned short* nameCodes;
+    unsigned char i;
+    codeCount = 0;
+    nameCodes = NULL;
+    if (window->isSpeakerNameMarkReached_17f4_) {
+        nameCodes = window->speakerNameGlyphCodes_1752_;
+        codeCount = window->speakerNameGlyphCodeCount_1772_ & 255;
     }
-    if (var2) {
-        int var4, var5;
-        short var6, var7;
-        GetMessageWindowShakeOffset_0206b804((char*)arg0, &var4, &var5);
-        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)var0, &var6, &var7);
-        var7 -= 19;
-        var0->unknown_440_ = &arg0->unknown_800_;
-        if (var0->unknown_440_) {
-            var0->unknown_440_->unknown_10_ = 4096;
-            var0->unknown_440_->unknown_14_ = 4096;
+    if (nameCodes) {
+        int shakeX, shakeY;
+        short x, y;
+        GetMessageWindowShakeOffset_0206b804((char*)window, &shakeX, &shakeY);
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)windowFrame, &x, &y);
+        y -= 19;
+        windowFrame->pFrameRect_440_ = &window->speakerNameFrameRect_800_;
+        if (windowFrame->pFrameRect_440_) {
+            windowFrame->pFrameRect_440_->widthScale_10_ = 4096;
+            windowFrame->pFrameRect_440_->heightScale_14_ = 4096;
         }
-        if (var0->unknown_440_) var0->unknown_440_->unknown_8_ = 2;
-        if (arg1) SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, var6, var7);
+        if (windowFrame->pFrameRect_440_) windowFrame->pFrameRect_440_->state_8_ = 2;
+        if (isTextWindowPass) SetWindowFramePosition_02042c24((Struct_02042b98_3*)windowFrame, x, y);
         else {
-            SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, (short)(var6 + var4), (short)(var7 + var5));
-            DrawWindowFrame_0202f404(var0, 1, 0);
+            SetWindowFramePosition_02042c24((Struct_02042b98_3*)windowFrame, (short)(x + shakeX), (short)(y + shakeY));
+            DrawWindowFrame_0202f404(windowFrame, 1, 0);
         }
-        short var8 = 8 - ((var1 * 10) & 7);
-        var6 += (var8 + 18) >> 1;
-        var7 += 5;
-        for (var3 = 0; var3 < var1; var3++) {
-            unsigned short var9 = var2[var3];
-            if ((var9 & 0xff00) == 0xff00) {
-                if (var9 == 0xff01) break;
-                if (var9 == 0xff19) { var6 += 10; continue; }
-                if (var9 == 0xff1a) { var6 += 10; continue; }
-                if (var9 == 0xff1b) { var6 += 5; continue; }
-                var9 &= 0x7f;
+        short widthPadding = 8 - ((codeCount * 10) & 7);
+        x += (widthPadding + 18) >> 1;
+        y += 5;
+        for (i = 0; i < codeCount; i++) {
+            unsigned short code = nameCodes[i];
+            if ((code & 0xff00) == 0xff00) {
+                if (code == 0xff01) break;
+                if (code == 0xff19) { x += 10; continue; }
+                if (code == 0xff1a) { x += 10; continue; }
+                if (code == 0xff1b) { x += 5; continue; }
+                code &= 0x7f;
             }
-            Struct_02066a6c_8* var10 = &arg0->unknown_888_[var9];
-            if (arg1) func_02066934((unsigned char*)arg0, arg0->unknown_0_, var10, var6, var7, 15);
+            Struct_02066a6c_8* glyphSlot = &window->glyphSlots_888_[code];
+            if (isTextWindowPass) func_02066934((unsigned char*)window, window->pTextWindow_0_, glyphSlot, x, y, 15);
             else {
-                func_020681b4((Struct_020681b4*)var10, var6, var7, 0);
-                DrawGlyphQuad_020417b0(var10, arg0->unknown_174c_, 0, 31);
+                func_020681b4((Struct_020681b4*)glyphSlot, x, y, 0);
+                DrawGlyphQuad_020417b0(glyphSlot, window->textColor_174c_, 0, 31);
             }
-            var6 += 10;
+            x += 10;
         }
     }
-    var0->unknown_440_ = &arg0->unknown_7e4_;
+    windowFrame->pFrameRect_440_ = &window->frameRect_7e4_;
 }
 
 extern "C" ARM void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y) {
@@ -1507,7 +1507,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         }
 
         if (window->unknown_868_ && window->unknown_17e1_) {
-            func_02066a6c((Struct_02066a6c_5*)window, isTextWindowPass);
+            DrawSpeakerName_02066a6c((Struct_02066a6c_5*)window, isTextWindowPass);
         }
 
         short var7, var8;
@@ -1526,7 +1526,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     }
 
     if (!window->unknown_868_) return;
-    func_020675fc((Struct_020675fc_2*)window);
+    DrawTalkingNPCMark_020675fc((Struct_020675fc_2*)window);
 
     void* var9 = 0;
     Struct_02066cf0_2* var10;
@@ -1724,22 +1724,22 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     int var32 = (int)(var30 * var31);
     float var33 = 1.0f - var31;
     var32 = var32 << 12;
-    func_020653e4(0, var32);
+    WriteTexCoords_020653e4(0, var32);
 
     unsigned int var34 = ((unsigned int)(unsigned short)(int)(4096.0f * var33)) << 16;
     *(volatile unsigned int*)0x0400048c = var34;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, var32);
+    WriteTexCoords_020653e4(0x100000, var32);
 
     unsigned int var35 = ((unsigned int)(unsigned short)(int)(4096.0f * var33)) << 16;
     var35 |= 0x1000;
     *(volatile unsigned int*)0x0400048c = var35;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, 0x80000);
+    WriteTexCoords_020653e4(0x100000, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0x1000;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0, 0x80000);
+    WriteTexCoords_020653e4(0, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0;
     *(volatile unsigned int*)0x0400048c = 0;
@@ -1749,29 +1749,29 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     *(volatile unsigned int*)0x04000448 = 1;
 }
 
-extern "C" ARM void func_020675fc(Struct_020675fc_2* arg0) {
+extern "C" ARM void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window) {
     static const unsigned char data_020e7e08[2] = {0xd, 0xe};
-    if (!arg0->isOpen_998_) return;
-    NPC_0203dce4* var0 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1838_);
-    if (var0 && arg0->unknown_19b7_) {
-        GameResources* var1 = GetGameResources();
-        void* var2 = func_020100bc(GameState::GetInstance());
-        int var3;
-        int var4;
-        Struct_02015ef4 var5;
-        Struct_020675fc var6;
-        GetNPCPosition_020406f8(&var6.unknown_0_, (NPC_0203de84_2*)var0);
-        var5 = var6.npcPosition_0_;
-        func_0202ec84(var2, &var5, &var3, &var4);
-        var3 -= 12;
-        var4 -= 62;
-        int var7 = var3 << 12;
-        Struct_02012fa4* var8 = &var1->substruct_array_2b90[data_020e7e08[arg0->unknown_195c_]];
-        int var9 = var4 << 12;
-        var8->unknown_1c_[0] = var7;
-        var8->unknown_1c_[1] = var9;
-        var8->unknown_1c_[2] = 0;
-        ((SPRSprite*)((SPRSprite_02015ef4_2*)var8))->DrawAnimatedNoRotation(1);
+    if (!window->isOpen_998_) return;
+    NPC_0203dce4* npc = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), window->npcIndex_1838_);
+    if (npc && window->isMarkVisible_19b7_) {
+        GameResources* gameResources = GetGameResources();
+        void* camera = func_020100bc(GameState::GetInstance());
+        int spriteLeft;
+        int spriteTop;
+        Struct_02015ef4 worldPosition;
+        Struct_020675fc npcPosition;
+        GetNPCPosition_020406f8(&npcPosition.unknown_0_, (NPC_0203de84_2*)npc);
+        worldPosition = npcPosition.npcPosition_0_;
+        func_0202ec84(camera, &worldPosition, &spriteLeft, &spriteTop);
+        spriteLeft -= 12;
+        spriteTop -= 62;
+        int fixedLeft = spriteLeft << 12;
+        Struct_02012fa4* markSprite = &gameResources->substruct_array_2b90[data_020e7e08[window->isQuestionMark_195c_]];
+        int fixedTop = spriteTop << 12;
+        markSprite->unknown_1c_[0] = fixedLeft;
+        markSprite->unknown_1c_[1] = fixedTop;
+        markSprite->unknown_1c_[2] = 0;
+        ((SPRSprite*)((SPRSprite_02015ef4_2*)markSprite))->DrawAnimatedNoRotation(1);
     }
 }
 
@@ -3562,30 +3562,30 @@ extern "C" ARM void func_0206cdcc(void* arg0, int* arg1, int* arg2) {
     }
 }
 
-extern "C" ARM void func_0206b61c(struct Struct_02065990* arg0) {
-    int var0 = 1;
-    int var1 = 0;
-    int var2 = var1;
-    unsigned short* var3 = arg0->unknown_4c_ + arg0->unknown_74_;
-    while (var0) {
-        int var4;
-        if (func_020694a0(arg0, *var3)) {
-            var0 = var2;
+extern "C" ARM void ReleaseTopMessageLine_0206b61c(struct Struct_02065990* window) {
+    int isBeforeLineEnd = 1;
+    int codeCount = 0;
+    int var2 = codeCount;
+    unsigned short* code = window->pGlyphCodes_4c_ + window->firstShownCodeIndex_74_;
+    while (isBeforeLineEnd) {
+        int paramCount;
+        if (func_020694a0(window, *code)) {
+            isBeforeLineEnd = var2;
         }
-        if (func_02069430(arg0, *var3)) {
-            var4 = func_02069444(arg0, *var3);
-            var3 += var4;
-            var1 += var4;
+        if (func_02069430(window, *code)) {
+            paramCount = func_02069444(window, *code);
+            code += paramCount;
+            codeCount += paramCount;
         } else {
-            func_0206cb14(arg0, *((unsigned char*)arg0 + 0x1788), *var3);
-            func_0206cb14(arg0, 12, *var3);
-            func_0206cb14(arg0, 6, *var3);
+            func_0206cb14(window, *((unsigned char*)window + 0x1788), *code);
+            func_0206cb14(window, 12, *code);
+            func_0206cb14(window, 6, *code);
         }
-        var3 += 1;
-        var1 += 1;
+        code += 1;
+        codeCount += 1;
     }
-    arg0->unknown_74_ += var1;
-    arg0->typingPosition_78_ += 1;
+    window->firstShownCodeIndex_74_ += codeCount;
+    window->typingPosition_78_ += 1;
 }
 
 extern "C" ARM void func_0206cf44(unsigned char* arg0) {

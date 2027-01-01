@@ -7,30 +7,30 @@ struct Struct_020a8fd0_2 {
     char* pEntries_4_;
 };
 
-// USA: func_020a9288
-extern "C" ARM void* func_020a9288(struct Struct_020a8fd0_2* arg0, int arg1, Type_020a8fd0 arg2) {
-    char* var0 = arg0->pEntries_4_;
-    int var1;
-    int var2, var3, var4, var5;
-    if (var0 == 0 || arg2 == 0) {
+// USA: BinarySearchMonsterBattleDataOverrides_020a9288
+extern "C" ARM void* BinarySearchMonsterBattleDataOverrides_020a9288(struct Struct_020a8fd0_2* overrides, int key, Type_020a8fd0 getKey) {
+    char* entries = overrides->pEntries_4_;
+    int count;
+    int low, high, mid, midKey;
+    if (entries == 0 || getKey == 0) {
         return 0;
     }
-    var1 = arg0->entryCount_0_0_;
-    if (var1 == 0) {
+    count = overrides->entryCount_0_0_;
+    if (count == 0) {
         return 0;
     }
-    var2 = 0;
-    var3 = var1 - 1;
-    while (var2 <= var3) {
-        var4 = var2 + ((var3 - var2 + 1) >> 1);
-        var5 = arg2(var0 + var4 * 64);
-        if (var5 == arg1) {
-            return var0 + var4 * 64;
+    low = 0;
+    high = count - 1;
+    while (low <= high) {
+        mid = low + ((high - low + 1) >> 1);
+        midKey = getKey(entries + mid * 64);
+        if (midKey == key) {
+            return entries + mid * 64;
         }
-        if (var5 > arg1) {
-            var3 = var4 - 1;
+        if (midKey > key) {
+            high = mid - 1;
         } else {
-            var2 = var4 + 1;
+            low = mid + 1;
         }
     }
     return 0;

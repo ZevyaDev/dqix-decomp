@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088ab8(unsigned char* arg0);
+extern "C" int CanGainMistMe_02088ab8(unsigned char* stats);
 extern "C" void SetMistMe_02088adc(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -24,7 +24,7 @@ struct Struct_ov024_021e0a50_4 { char unknown_0_[0x20]; struct Struct_ov024_021e
 extern "C" ARM void* ApplyMistMeEffect_ov024_021e0a50(struct Struct_ov024_021e0a50_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e0a50_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isApplicable = func_02088ab8((unsigned char*)target->currentStats_);
+	int isApplicable = CanGainMistMe_02088ab8((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isApplicable != 0 && isHit != 0) {
 		SetMistMe_02088adc((unsigned char*)target->currentStats_);

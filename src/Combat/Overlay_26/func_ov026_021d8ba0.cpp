@@ -244,7 +244,7 @@ void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov0
 void func_ov000_0217fbf4(void*, int);
 void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
 void InitEnemyNoun_020e4ce8(void*, char*, int);
-void func_ov000_0216258c( BattleScene_ov000_02160da0*);
+void RefreshPartyMemberPanelHPAndMP_ov000_0216258c( BattleScene_ov000_02160da0*);
 void func_ov026_021db3d8( BattleScene_ov000_02160da0*);
 int IsNotLocalWirelessGuest_0202c508(int*);
 void DecideCoOpDeGraceAction_ov000_02175be4(void*);
@@ -259,7 +259,7 @@ void SendPartyGold_ov017_021c8654();
 void* GetEffectManager_02057924();
 void RemoveEffectResource_02057f00(void*, int);
 void SetCombatantCellPositions_ov000_02168144( BattleScene_ov000_02160da0*);
-void func_ov000_0215d588(Struct_ov000_02161e30*);
+void ResetRoundActionState_ov000_0215d588(Struct_ov000_02161e30*);
 void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
 void LoadPartyLineupScene_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
 int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
@@ -1025,7 +1025,7 @@ state1:
                 ReleaseOwnJoinLock_020e3798(var26);
             }
         }
-        func_ov000_0216258c(battleScene);
+        RefreshPartyMemberPanelHPAndMP_ov000_0216258c(battleScene);
         {
             int protagonistIndex = (signed char)GetProtagonistObjectIndex_020100a8(gameState);
             int isCommandInputDone = 0;
@@ -1328,7 +1328,7 @@ state1:
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(battleScene->skillTable_e98_));
         ((SafeAllocator*)(battleScene->unknown_30_))->Reset();
         battleScene->actionIndex_55d8_ = 0;
-        func_ov000_0215d588(battle);
+        ResetRoundActionState_ov000_0215d588(battle);
         if (IsLocalWirelessOn_0202b7d8(wireless) && IsJoinLockGranted_020e37e8(var26)) {
             ReleaseOwnJoinLock_020e3798(var26);
         }

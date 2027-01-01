@@ -162,8 +162,8 @@ extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
 extern "C" void AddBattleVictoryCount_020a0330(Struct_020a0330* records, unsigned int count);
-extern "C" void func_020a0110(Struct_020a0110* arg0, unsigned int arg1);
-extern "C" void func_020a0388(Struct_020a0388* arg0, unsigned int arg1);
+extern "C" void AddBattleVictoryCountToSecondRecords_020a0110(Struct_020a0110* secondRecords, unsigned int count);
+extern "C" void AddCompletedGrottoCount_020a0388(Struct_020a0388* records, unsigned int count);
 extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" void func_ov017_021cfc74(unsigned char arg0);
@@ -393,7 +393,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             Struct_ov023_021eefd0 records;
             GetBattleRecords_020ac4c0(&records);
             AddBattleVictoryCount_020a0330((Struct_020a0330*)&records, 1);
-            func_020a0110((Struct_020a0110*)records.unknown_68_, 1);
+            AddBattleVictoryCountToSecondRecords_020a0110((Struct_020a0110*)records.unknown_68_, 1);
             SetBattleRecords_020ac494(&records);
         }
         if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0)
@@ -434,7 +434,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             {
                 Struct_ov023_021eefd0 records;
                 GetBattleRecords_020ac4c0(&records);
-                func_020a0388((Struct_020a0388*)&records, 1);
+                AddCompletedGrottoCount_020a0388((Struct_020a0388*)&records, 1);
                 if (treasureMap != NULL && treasureMap->mapType_ == 2 && treasureMap->legacy_.level_ > records.highestLegacyMapLevel_c_7_)
                     records.highestLegacyMapLevel_c_7_ = treasureMap->legacy_.level_;
                 SetBattleRecords_020ac494(&records);
@@ -471,7 +471,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             {
                 Struct_ov023_021eefd0 records;
                 GetBattleRecords_020ac4c0(&records);
-                func_020a0388((Struct_020a0388*)&records, 1);
+                AddCompletedGrottoCount_020a0388((Struct_020a0388*)&records, 1);
                 if (treasureMap != NULL && treasureMap->mapType_ == 1 && treasureMap->regular_.level_ > records.unknown_c_0_)
                     records.unknown_c_0_ = treasureMap->regular_.level_;
                 SetBattleRecords_020ac494(&records);

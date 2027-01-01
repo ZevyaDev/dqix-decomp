@@ -71,9 +71,9 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
     int gestureDirection = GetGestureDirection_02039750(protagonist);
     int messageWindow = GetMessageWindow_020421a0();
     GrottoStruct* grotto;
-    Zone3D_StructPtr_8* currentMap;
+    Zone3D_StructPtr_8* mapListEntry;
     Zone3D* zone = GetZone3D_02012fe4();
-    currentMap = zone->pUnknownStruct_8_;
+    mapListEntry = zone->pUnknownStruct_8_;
     grotto = gameState->GetGrottoStruct();
     void* loadingIndicator = func_020daf90();
 
@@ -84,7 +84,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
         IsInGrotto_020117f0(GameState::GetInstance()) != 0 ||
         *(int*)((char*)messageWindow + GLOB1C_FLAG_021a624c) != 0 ||
         IsAnyChestOpening_02015a2c((struct Struct_02015a2c_2*)zone) ||
-        currentMap == 0 || currentMap->unknown_c_low_ != 0 ||
+        mapListEntry == 0 || mapListEntry->unknown_c_low_ != 0 ||
         IsLoadingIndicatorShown_020db2d4(loadingIndicator)) {
         grotto->unknown_0[2] = 1;
         UnloadPutMapAwayButton_ov017_021a5bac((unsigned char*)gameResources);

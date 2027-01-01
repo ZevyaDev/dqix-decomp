@@ -1,6 +1,6 @@
-func_ov003_021536e0 kind:function(arm,size=0x8c) addr:0x021536e0
-func_ov003_0215376c kind:function(arm,size=0x68) addr:0x0215376c
-func_ov003_021537d4 kind:function(arm,size=0x88) addr:0x021537d4
+CreateVocationDisplayAllocator_ov003_021536e0 kind:function(arm,size=0x8c) addr:0x021536e0
+ResetVocationDisplay_ov003_0215376c kind:function(arm,size=0x68) addr:0x0215376c
+RunVocationDisplayState_ov003_021537d4 kind:function(arm,size=0x88) addr:0x021537d4
 ResetVocationDisplayLoadStep_ov003_0215385c kind:function(arm,size=0x18) addr:0x0215385c
 StartClosingVocationDisplay_ov003_02153874 kind:function(arm,size=0x6c) addr:0x02153874
 IsVocationDisplayClosed_ov003_021538e0 kind:function(arm,size=0x14) addr:0x021538e0

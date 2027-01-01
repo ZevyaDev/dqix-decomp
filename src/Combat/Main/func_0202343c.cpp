@@ -27,8 +27,8 @@ struct Struct_0202343c_4;
 extern "C" void *func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
 extern "C" int *GetNoticeQueue_020936f8();
-extern "C" int func_0209497c(NoticeQueue_0202343c *arg0, int arg1);
-extern "C" int func_020949bc(NoticeQueue_0202343c_2 *arg0, int arg1);
+extern "C" int IsNoticeQueued_0209497c(NoticeQueue_0202343c *noticeQueue, int noticeId);
+extern "C" int IsNoticeHeld_020949bc(NoticeQueue_0202343c_2 *noticeQueue, int noticeId);
 extern "C" void MoveQueuedNoticesToHeld_02093a58(char *noticeQueueBytes);
 extern "C" void MoveHeldNoticesToQueue_02093a98(char *noticeQueueBytes);
 extern "C" int DrawTreasureMapInfo_020e0a78(void *display);
@@ -60,12 +60,12 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
     GameResources *gameResources = GetGameResources();
     int *noticeQueue                = GetNoticeQueue_020936f8();
     if (subScreenDisplay->isLoading_9c3_ || subScreenDisplay->step_9c2_ <= 0) {
-        if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
+        if (IsNoticeQueued_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
             MoveQueuedNoticesToHeld_02093a58(reinterpret_cast<char *>(noticeQueue));
         }
         return;
     }
-    if (func_020949bc(reinterpret_cast<NoticeQueue_0202343c_2 *>(noticeQueue), 4)) {
+    if (IsNoticeHeld_020949bc(reinterpret_cast<NoticeQueue_0202343c_2 *>(noticeQueue), 4)) {
         MoveHeldNoticesToQueue_02093a98(reinterpret_cast<char *>(noticeQueue));
     }
     if (subScreenDisplay->isTreasureMapInfoVisible_764_) {
@@ -78,7 +78,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
         UpdatePartyMemberPanels_02026f34(display);
         DrawMapDisplay_020235c8(static_cast<Struct_0202343c_3 *>(display));
     }
-    if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
+    if (IsNoticeQueued_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
         subScreenDisplay->isSubScreenFadeInHeld_9c6_          = 0;
         subScreenDisplay->unknown_9c7_          = 0;
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;

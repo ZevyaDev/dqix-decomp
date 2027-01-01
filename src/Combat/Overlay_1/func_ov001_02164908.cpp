@@ -17,35 +17,35 @@ struct Struct_ov001_02164908_2 {
     void* pModelObject_18_;
 };
 
-// USA: func_ov001_02164908
-extern "C" ARM int func_ov001_02164908(struct Struct_ov001_02164908* arg0, int arg1, int arg2) {
-    struct Struct_ov001_02164908* var0;
-    void* var1;
-    void* var2;
-    if (arg1 < 0 || arg1 >= 0x20) return 0;
-    var0 = &arg0[arg1];
-    switch (var0->objectType_0_) {
+// USA: SetEventActorAlpha_ov001_02164908
+extern "C" ARM int SetEventActorAlpha_ov001_02164908(struct Struct_ov001_02164908* eventObjectSlots, int actorIndex, int alpha) {
+    struct Struct_ov001_02164908* slot;
+    void* object;
+    void* npcVisual;
+    if (actorIndex < 0 || actorIndex >= 0x20) return 0;
+    slot = &eventObjectSlots[actorIndex];
+    switch (slot->objectType_0_) {
     case 0:
     case 1:
     case 4:
     case 5:
-        var1 = var0->pObject_c_;
-        if (var1 == 0) return 0;
-        ((Object3D*)((struct Struct_02037d88_8*)var1))->SetInheritedAlpha(arg2);
+        object = slot->pObject_c_;
+        if (object == 0) return 0;
+        ((Object3D*)((struct Struct_02037d88_8*)object))->SetInheritedAlpha(alpha);
         return 1;
     case 6:
-        var1 = var0->pObject_c_;
-        if (var1 == 0) return 0;
-        var2 = ((struct Struct_ov001_02164908_2*)var1)->pModelObject_18_;
-        if (var2 == 0) return 0;
-        ((Object3D*)((struct Struct_02037d88_8*)var2))->SetInheritedAlpha(arg2);
+        object = slot->pObject_c_;
+        if (object == 0) return 0;
+        npcVisual = ((struct Struct_ov001_02164908_2*)object)->pModelObject_18_;
+        if (npcVisual == 0) return 0;
+        ((Object3D*)((struct Struct_02037d88_8*)npcVisual))->SetInheritedAlpha(alpha);
         return 1;
     case 2:
-        var1 = var0->pObject_c_;
-        if (var1 == 0) return 0;
-        var2 = ((struct Struct_ov001_02164908_2*)var1)->pSprite_14_;
-        if (var2 == 0) return 0;
-        SetNPCSpriteAlpha_0203fc84((struct Struct_0203fc84*)var2, arg2);
+        object = slot->pObject_c_;
+        if (object == 0) return 0;
+        npcVisual = ((struct Struct_ov001_02164908_2*)object)->pSprite_14_;
+        if (npcVisual == 0) return 0;
+        SetNPCSpriteAlpha_0203fc84((struct Struct_0203fc84*)npcVisual, alpha);
     default:
         return 0;
     }

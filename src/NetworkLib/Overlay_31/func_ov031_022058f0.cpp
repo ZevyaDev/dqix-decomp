@@ -15,7 +15,7 @@ struct Struct_ov031_022058f0 {
     signed char socketType_73_;
 };
 extern "C" int IsSocketInvalid_ov031_02207180(void*);
-extern "C" int func_ov031_02205a38(Struct_ov031_022058f0*, int, int, int, int, int, int);
+extern "C" int ReceiveSocketDataByType_ov031_02205a38(Struct_ov031_022058f0*, int, int, int, int, int, int);
 
 enum { Enum_ov031_022058f0_1 = 1 };
 
@@ -51,7 +51,7 @@ extern "C" ARM int ReceiveSocketData_ov031_022058f0(Struct_ov031_022058f0* socke
     } else {
         LockMutex(&receiveWorker->mutex_e0_);
     }
-    receiveResult = func_ov031_02205a38(socket, buffer, bufferSize, outRemotePort, outRemoteIPAddress, isBlocking, flags);
+    receiveResult = ReceiveSocketDataByType_ov031_02205a38(socket, buffer, bufferSize, outRemotePort, outRemoteIPAddress, isBlocking, flags);
     UnlockMutex(&receiveWorker->mutex_e0_);
     return receiveResult;
 }

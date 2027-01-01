@@ -18,27 +18,27 @@ struct Struct_020a7ce0 {
     Vector3i position_44_;
     char unknown_50_[0x144 - 0x50];
     Vector3i previousPosition_144_;
-    int unknown_150_;
+    int encounterStepDistance_150_;
 };
 
-// USA: func_020a7ce0
-extern "C" ARM void func_020a7ce0(struct Struct_020a7ce0* arg0) {
-    void* var0 = GetZone3D_02012fe4();
-    void* var1 = GetGameResources();
-    char* var2 = (char*)var1 + 0x3000;
-    void* var3 = *(void**)(var2 + Enum_020a7ce0_1844);
-    if (((unsigned char*)var3)[3] != 0) return;
+// USA: CountShipEncounterSteps_020a7ce0
+extern "C" ARM void CountShipEncounterSteps_020a7ce0(struct Struct_020a7ce0* ship) {
+    void* zone = GetZone3D_02012fe4();
+    void* gameResources = GetGameResources();
+    char* resourcesBase = (char*)gameResources + 0x3000;
+    void* eventTask = *(void**)(resourcesBase + Enum_020a7ce0_1844);
+    if (((unsigned char*)eventTask)[3] != 0) return;
 
-    Vector3i var4 = arg0->position_44_;
-    int var5 = Vector3fix_Distance(&var4, &arg0->previousPosition_144_);
-    arg0->unknown_150_ += var5;
-    if (arg0->unknown_150_ >= 0x3000) {
-        int var6 = _s32_div_f(arg0->unknown_150_, 0x3000);
-        char* var7 = (char*)var0 + 0x2000;
-        *(int*)(var7 + Enum_020a7ce0_1940) -= var6;
-        arg0->unknown_150_ -= var6 << 12;
+    Vector3i shipPosition = ship->position_44_;
+    int movedDistance = Vector3fix_Distance(&shipPosition, &ship->previousPosition_144_);
+    ship->encounterStepDistance_150_ += movedDistance;
+    if (ship->encounterStepDistance_150_ >= 0x3000) {
+        int stepCount = _s32_div_f(ship->encounterStepDistance_150_, 0x3000);
+        char* zoneTail = (char*)zone + 0x2000;
+        *(int*)(zoneTail + Enum_020a7ce0_1940) -= stepCount;
+        ship->encounterStepDistance_150_ -= stepCount << 12;
     }
-    arg0->previousPosition_144_ = var4;
+    ship->previousPosition_144_ = shipPosition;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

@@ -43,7 +43,7 @@ struct ActionEffectList_ov024_021f6a1c {
 struct Struct_ov024_021fb490_2 {
     unsigned char unknown_0_[0xa];
     unsigned short unknown_a_0_ : 12;
-    unsigned short unknown_b_4_ : 1;
+    unsigned short isMetalMonster_b_4_ : 1;
 };
 struct Struct_ov024_021fb490_3 {
     unsigned char unknown_0_[4];
@@ -148,7 +148,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
         float* minimumDamage = &minimumDamages[i];
         float* weightedDamage = &weightedDamages[i];
         Struct_ov024_021fb490_3* estimatedEnemy = enemies[i];
-        if (!estimatedEnemy->pMonsterData_144_ || !estimatedEnemy->pMonsterData_144_->unknown_b_4_ || (actionData->flags_10_ & 0x1000000)) {
+        if (!estimatedEnemy->pMonsterData_144_ || !estimatedEnemy->pMonsterData_144_->isMetalMonster_b_4_ || (actionData->flags_10_ & 0x1000000)) {
             EstimateActionDamage_ov024_021fa7ec(tacticAI, averageDamage, minimumDamage, weightedDamage, &chainEnemyIndex, givenAverageDamage, givenMinimumDamage, actionDamageData, estimatedEnemy, i);
         }
     }

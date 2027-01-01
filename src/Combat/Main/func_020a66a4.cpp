@@ -29,25 +29,25 @@ struct Struct_020a66a4_3 {
     void* pBattleManager_718_;
 };
 
-// USA: func_020a66a4
-extern "C" ARM void func_020a66a4(struct Struct_020a66a4_2* arg0) {
-    void* var0;
-    void* var1;
-    int var2;
-    void* var3;
-    void* var4;
-    GameState* var5 = GameState::GetInstance();
-    var1 = arg0->pTaskQueue_36fc_;
-    var0 = GetShip_0200ffc0((struct Struct_0200ffc0*)var5);
-    var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var1);
-    GetQueueHead_02046b1c((struct Queue_02046b1c*)var1);
-    struct Struct_020a66a4_3* var6 = (struct Struct_020a66a4_3*)((char*)arg0 + 0x3000);
-    var4 = var6->pBattleManager_718_;
-    var3 = GetEffectManager_02057924(var6);
-    if (var0 == NULL) return;
-    if (var2 == 0xa && *((unsigned char*)var4 + 3) != 0) {
-        if (IsBattleSceneRunning_ov017_021b8b54(var4)) return;
+// USA: DrawShip_020a66a4
+extern "C" ARM void DrawShip_020a66a4(struct Struct_020a66a4_2* gameResources) {
+    void* ship;
+    void* taskQueue;
+    int queueHeadType;
+    void* effectManager;
+    void* battleManager;
+    GameState* gameState = GameState::GetInstance();
+    taskQueue = gameResources->pTaskQueue_36fc_;
+    ship = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
+    queueHeadType = GetQueueHeadType_02046b24((struct QueueNode_02015438**)taskQueue);
+    GetQueueHead_02046b1c((struct Queue_02046b1c*)taskQueue);
+    struct Struct_020a66a4_3* resourcesBase = (struct Struct_020a66a4_3*)((char*)gameResources + 0x3000);
+    battleManager = resourcesBase->pBattleManager_718_;
+    effectManager = GetEffectManager_02057924(resourcesBase);
+    if (ship == NULL) return;
+    if (queueHeadType == 0xa && *((unsigned char*)battleManager + 3) != 0) {
+        if (IsBattleSceneRunning_ov017_021b8b54(battleManager)) return;
     }
-    DrawShipWithSway_020a7eb8((struct Struct_020a66a4*)var0);
-    DrawAttachedEffects_02057ab8(var3, 0xc9);
+    DrawShipWithSway_020a7eb8((struct Struct_020a66a4*)ship);
+    DrawAttachedEffects_02057ab8(effectManager, 0xc9);
 }

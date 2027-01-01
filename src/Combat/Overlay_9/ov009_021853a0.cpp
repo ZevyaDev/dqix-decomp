@@ -183,7 +183,7 @@ struct Struct_ov009_021847c4_2 { int left_0_, top_4_, width_8_, height_c_, colum
 struct Struct_ov009_0218aafc { char unknown_0_[5]; };
 
 struct Struct_ov009_021847ec {
-    char unknown_18_[0xc];
+    char patternTable_18_[0xc];
     int pWordListFile_24_;
     short wordListFileSize_28_;
     unsigned short unknown_12_;
@@ -691,7 +691,7 @@ struct Struct_ov009_0218ad0c {
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_020de848(void* itemTable);
-extern "C" void func_ov009_02185850(struct Struct_ov009_021847ec* arg0);
+extern "C" void InitBannedWordChecker_ov009_021847ec(struct Struct_ov009_021847ec* arg0);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
 extern "C" void InitKeyMenuCursor_0205bef8(KeyMenuCursor_0205bef8*);
@@ -715,10 +715,10 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(Struct_02081870_2* windowManager, unsigned int ticks);
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
-extern "C" void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned int arg1);
+extern "C" void UpdateCompanionModelRotation_ov009_02188604(Struct_ov009_021842a0_9* arg0, unsigned int arg1);
 extern "C" void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_8* arg0);
-extern "C" void func_ov009_021885b8(Struct_ov009_02184a18* arg0);
-extern "C" void func_ov009_02184d70(void* arg0);
+extern "C" void StartNextCompanionModelLoad_ov009_021885b8(Struct_ov009_02184a18* menu);
+extern "C" void UpdateCompanionCreationStepBGLoad_ov009_02184d70(void* menu);
 extern "C" int func_ov009_02185ed8(unsigned int* arg0);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0*);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
@@ -949,7 +949,7 @@ extern "C" ARM void InitCompanionCreation_ov009_0218454c(Struct_ov009_021842a0_2
     func_020de848(&menu->unknown_c8_);
     ((StringList*)(&menu->stringList_e0_))->Reset();
     menu->unknown_f8_ = NULL;
-    func_ov009_02185850((Struct_ov009_021847ec*)(&menu->bannedWordChecker_fc_));
+    InitBannedWordChecker_ov009_021847ec((Struct_ov009_021847ec*)(&menu->bannedWordChecker_fc_));
     ((BGLayer*)(&menu->unknown_138_[0]))->Reset();
     ((BGLayer*)(&menu->unknown_138_[1]))->Reset();
     ((BGLayer*)(&menu->unknown_138_[2]))->Reset();
@@ -1029,8 +1029,8 @@ extern "C" ARM void ResetCursorLayout_ov009_021847c4(struct Struct_ov009_021847c
 	layout->rowCount_1c_ = -1;
 }
 
-extern "C" ARM void func_ov009_02185850(struct Struct_ov009_021847ec* arg0) {
-    memset(arg0->unknown_18_, 0, 0xc);
+extern "C" ARM void InitBannedWordChecker_ov009_021847ec(struct Struct_ov009_021847ec* arg0) {
+    memset(arg0->patternTable_18_, 0, 0xc);
     arg0->pWordListFile_24_ = 0;
     arg0->wordListFileSize_28_ = 0;
     arg0->unknown_14_[0] = -1;
@@ -1149,16 +1149,16 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
         UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7f8_);
     if (arg0->unknown_7fc_ != NULL)
         UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7fc_);
-    func_ov009_021893c4((Struct_ov009_021842a0_9*)arg0, var0);
+    UpdateCompanionModelRotation_ov009_02188604((Struct_ov009_021842a0_9*)arg0, var0);
     ShowNextCompanionModel_ov009_02188454((Struct_ov009_021842a0_8*)arg0);
-    func_ov009_021885b8((Struct_ov009_02184a18*)arg0);
+    StartNextCompanionModelLoad_ov009_021885b8((Struct_ov009_02184a18*)arg0);
 
     Struct_ov008_0218b340 var2 = *(const Struct_ov008_0218b340*)data_ov009_0218bb04;
     var2.unknown_0_[12] = gNullMemberFunctionPointer_020e6d5c;
     if (var2.unknown_0_[arg0->unknown_c58_] == 0)
         return 0;
     (arg0->*var2.unknown_0_[arg0->unknown_c58_])();
-    func_ov009_02184d70(arg0);
+    UpdateCompanionCreationStepBGLoad_ov009_02184d70(arg0);
     func_ov009_02185c58((Struct_ov009_02185c58*)((char*)arg0 + 0xdc));
     return arg0->unknown_c58_ == 12;
 }
@@ -1300,23 +1300,23 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
     func_ov023_021da1dc(menu);
 }
 
-extern "C" ARM void func_ov009_02184d70(void* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    if (!(var0->flags_d9c_ & 0x80) || var0->loadState_d94_ == 2)
+extern "C" ARM void UpdateCompanionCreationStepBGLoad_ov009_02184d70(void* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    if (!(companionCreationMenu->flags_d9c_ & 0x80) || companionCreationMenu->loadState_d94_ == 2)
         return;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    unsigned char var2 = var0->loadState_d94_;
-    if (var2 == 0) {
-        int var3 = var0->step_c58_;
-        short var4 = var3;
-        if ((var3 == 3) | ((var3 == 2) | (var3 == 5)))
-            var4 = var0->gender_da3_ * 100 + var4;
-        const char* var5 = (const char*)((StringList*)(&var0->stringList_e0_))->GetString(var4);
-        var0->loadTaskId_d90_ = var1->QueueLoadFile(var5, 0);
-        var0->loadState_d94_ = 1;
-    } else if (var2 == 1) {
-        if (var1->GetTaskStatus(var0->loadTaskId_d90_) != 0)
-            var0->loadState_d94_ = 2;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    unsigned char loadState = companionCreationMenu->loadState_d94_;
+    if (loadState == 0) {
+        int step = companionCreationMenu->step_c58_;
+        short stringId = step;
+        if ((step == 3) | ((step == 2) | (step == 5)))
+            stringId = companionCreationMenu->gender_da3_ * 100 + stringId;
+        const char* bgPacPath = (const char*)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(stringId);
+        companionCreationMenu->loadTaskId_d90_ = backgroundLoader->QueueLoadFile(bgPacPath, 0);
+        companionCreationMenu->loadState_d94_ = 1;
+    } else if (loadState == 1) {
+        if (backgroundLoader->GetTaskStatus(companionCreationMenu->loadTaskId_d90_) != 0)
+            companionCreationMenu->loadState_d94_ = 2;
     }
 }
 
@@ -1856,7 +1856,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->unknown_2b4_, 2, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->unknown_2b4_, 3, 0);
         func_ov009_02185888((Struct_ov009_02185888*)menu->unknown_dc_);
-        func_ov009_02185850((Struct_ov009_021847ec*)menu->unknown_dc_);
+        InitBannedWordChecker_ov009_021847ec((Struct_ov009_021847ec*)menu->unknown_dc_);
         menu->unknown_f8_ = &menu->unknown_0_[7];
         menu->unknown_ee_ = 1;
         func_ov009_02185c58((Struct_ov009_02185c58*)menu->unknown_dc_);
@@ -2704,17 +2704,17 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
     }
 }
 
-extern "C" ARM void func_ov009_021885b8(Struct_ov009_02184a18* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    if (var0->flags_d9c_ & 2) {
-        void* var1 = var0->pNextModel_7fc_;
-        Struct_ov009_021885b8* var2 = (Struct_ov009_021885b8*)var0->pMemberData_d88_;
-        StartCharacterModelLoad_ov023_021e5974(var1, var2, var2->objectIndex_568_, 0, 0);
-        var0->flags_d9c_ = (var0->flags_d9c_ | 4) & ~2;
+extern "C" ARM void StartNextCompanionModelLoad_ov009_021885b8(Struct_ov009_02184a18* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    if (companionCreationMenu->flags_d9c_ & 2) {
+        void* nextModel = companionCreationMenu->pNextModel_7fc_;
+        Struct_ov009_021885b8* memberData = (Struct_ov009_021885b8*)companionCreationMenu->pMemberData_d88_;
+        StartCharacterModelLoad_ov023_021e5974(nextModel, memberData, memberData->objectIndex_568_, 0, 0);
+        companionCreationMenu->flags_d9c_ = (companionCreationMenu->flags_d9c_ | 4) & ~2;
     }
 }
 
-extern "C" ARM void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned int arg1)
+extern "C" ARM void UpdateCompanionModelRotation_ov009_02188604(Struct_ov009_021842a0_9* arg0, unsigned int arg1)
 {
     if (arg0->unknown_d9c_ & 8)
     {

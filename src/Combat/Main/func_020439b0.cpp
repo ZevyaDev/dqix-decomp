@@ -47,7 +47,7 @@ struct Struct_020439b0_5 {
 
 struct Struct_02042b98_3 {
     char unknown_0_[0x440];
-    Struct_020439b0_5* unknown_440_;
+    Struct_020439b0_5* pFrameRect_440_;
 };
 
 struct TextWindow_020439b0_6 { char unknown_0_[8]; int pCharacterData_8_; char unknown_c_[0xa8-0xc]; short width_a8_, height_aa_, tileX_ac_, tileY_ae_; };
@@ -119,23 +119,23 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
 
                 if (messageWindow->hasSpeakerName_19c4_ != 0 && messageWindow->unknown_19c3_ != 0) {
                     struct Struct_02042b98_3* var8 = (Struct_02042b98_3*)(window + Enum_020439b0_6624);
-                    var8->unknown_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2352));
-                    int var9 = (var8->unknown_440_ != 0) ? (var8->unknown_440_->state_8_ == 2) : 0;
+                    var8->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2352));
+                    int var9 = (var8->pFrameRect_440_ != 0) ? (var8->pFrameRect_440_->state_8_ == 2) : 0;
                     if (var9) {
                         short var10, var11, var12, var13;
-                        if (var8->unknown_440_ != 0) {
-                            var10 = var8->unknown_440_->x_0_;
-                            var11 = var8->unknown_440_->y_2_;
+                        if (var8->pFrameRect_440_ != 0) {
+                            var10 = var8->pFrameRect_440_->x_0_;
+                            var11 = var8->pFrameRect_440_->y_2_;
                         }
-                        if (var8->unknown_440_ != 0) {
-                            var12 = var8->unknown_440_->width_4_;
-                            var13 = var8->unknown_440_->height_6_;
+                        if (var8->pFrameRect_440_ != 0) {
+                            var12 = var8->pFrameRect_440_->width_4_;
+                            var13 = var8->pFrameRect_440_->height_6_;
                         }
                         SetRect_0204408c(&var4.unknown1_0_, var10 + offsetX, var11 + offsetY, var12, var13);
                         DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var4);
                         SetRect_0204408c(&var4.unknown1_0_, var10, var11, var12, var13);
                     }
-                    var8->unknown_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
+                    var8->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
                 }
 
                 if (messageWindow->messageState_9a0_ == 6) {

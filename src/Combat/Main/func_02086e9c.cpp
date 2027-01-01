@@ -3,7 +3,7 @@
 struct Struct_02086e9c_2 {
     signed char id_0_0_ : 6;
     unsigned char : 1;
-    unsigned char unknown_0_7_ : 1;
+    unsigned char isJoiningParty_0_7_ : 1;
     char unknown_1_[0x23c - 1];
 };
 
@@ -13,13 +13,13 @@ struct Struct_02086e9c {
     unsigned char pattyMemberCount_2c8c_;
 };
 
-// USA: func_02086e9c
-extern "C" ARM int func_02086e9c(struct Struct_02086e9c* arg0) {
-    unsigned char var0;
-    for (var0 = 0; var0 < arg0->pattyMemberCount_2c8c_; var0++) {
-        struct Struct_02086e9c_2* var1 = &arg0->pattyMembers_f80_[var0];
-        if (var1->unknown_0_7_) {
-            return var1->id_0_0_;
+// USA: FindJoiningPattyMemberId_02086e9c
+extern "C" ARM int FindJoiningPattyMemberId_02086e9c(struct Struct_02086e9c* party) {
+    unsigned char i;
+    for (i = 0; i < party->pattyMemberCount_2c8c_; i++) {
+        struct Struct_02086e9c_2* pattyMember = &party->pattyMembers_f80_[i];
+        if (pattyMember->isJoiningParty_0_7_) {
+            return pattyMember->id_0_0_;
         }
     }
     return -1;

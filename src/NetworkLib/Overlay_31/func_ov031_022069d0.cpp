@@ -11,7 +11,7 @@ void SetIRQInterruptState(int mask);
 struct Struct_ov031_0224e22c;
 extern "C" void* RemoveFromSocketList_ov031_02207108(Struct_ov031_0224e22c* socket);
 struct Struct_ov031_022069d0;
-extern "C" void func_ov031_022070f0(Struct_ov031_022069d0* arg0);
+extern "C" void AddToClosedSocketList_ov031_022070f0(Struct_ov031_022069d0* socket);
 
 // USA: func_ov031_022069d0
 extern "C" ARM int func_ov031_022069d0(void* arg0) {
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov031_022069d0(void* arg0) {
 	QueueSocketCommand_ov031_022051a8(var4, 0);
 	int var5 = DisableIRQInterrupts();
 	RemoveFromSocketList_ov031_02207108((Struct_ov031_0224e22c*)var0);
-	func_ov031_022070f0((Struct_ov031_022069d0*)var0);
+	AddToClosedSocketList_ov031_022070f0((Struct_ov031_022069d0*)var0);
 	SetIRQInterruptState(var5);
 	*(short*)(var0 + 0x70) = *(short*)(var0 + 0x70) | 0x20;
 	return 0;

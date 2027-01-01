@@ -24,7 +24,7 @@ extern "C" void SendFlagManagerChange_ov017_021d0924(int changeType, unsigned ch
 struct Struct_0206dee8;
 struct Struct_0206dec8;
 extern "C" void GetStoryRecord_0206dee8(Struct_0206dee8* flagManager, unsigned char storyRecordIndex, unsigned char* outChapter, unsigned char* outStep, unsigned char* outSubStep);
-extern "C" void func_0206dec8(Struct_0206dec8* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4);
+extern "C" void SetStoryRecord_0206dec8(Struct_0206dec8* flagManager, unsigned char storyRecordIndex, unsigned char chapter, unsigned char step, unsigned char subStep);
 
 extern "C" void ClearStoryChapterFlags_0206e080(char* flagManager, int storyRecordIndex);
 extern "C" void ClearStoryStepFlags_0206e0d0(char* flagManager, int storyRecordIndex);
@@ -52,7 +52,7 @@ extern "C" ARM void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapte
         ClearStoryStepFlags_0206e0d0((char*)flagManager, storyRecordIndex);
         ClearTalkCounts_0206ebf4(talkCounts);
     }
-    func_0206dec8((Struct_0206dec8*)flagManager, storyRecordIndex, chapter, step, subStep);
+    SetStoryRecord_0206dec8((Struct_0206dec8*)flagManager, storyRecordIndex, chapter, step, subStep);
     if (IsLocalWirelessOn_0202b7d8(wireless) != 0 && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
         SendFlagManagerChange_ov017_021d0924(2, storyRecordIndex, 0, subStep | (chapter << 10 | step << 5));
     }

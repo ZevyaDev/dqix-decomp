@@ -284,7 +284,7 @@ struct Vector3i;
 extern "C" void ApplyQuestersRestLevelToZoneEntry_02097cac(void* questersRest);
 struct Struct_0208f944;
 extern "C" void UpdateZoneEntryAndActiveGrotto_0208f944(Struct_0208f944*);
-extern "C" void func_020a696c(void* arg0, int arg1, int arg2);
+extern "C" void PrepareZoneChangeForShip_020a696c(void* gameResources, int destinationZoneId, int currentZoneId);
 struct Struct_02095924_2;
 extern "C" void* func_02099950(Struct_02095924_2*, int);
 extern "C" int GetZoneMusicIndex_0209cd50(int zoneId);
@@ -355,8 +355,8 @@ extern "C" void RestoreStoryProgressForZone_02064b98(unsigned char*, int);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 struct Struct_0208f3a8;
-extern "C" void func_0208f3a8(Struct_0208f3a8*);
-extern "C" void LoadZoneTriggers_0206461c(void* flagManager, void* currentMap);
+extern "C" void ClearFieldItemSpotMarkers_0208f3a8(Struct_0208f3a8*);
+extern "C" void LoadZoneTriggers_0206461c(void* flagManager, void* mapListEntry);
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" void MarkAvailableQuests_02095b30(void* questManager, int isStoryProgressChecked);
 extern "C" void SetUpQuestersRestZone_02097ec8(void* questersRest);
@@ -392,7 +392,7 @@ struct Struct_020a2800;
 extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800*);
 extern "C" void SetOceanFollowCameraView_020a2830(void* camera);
 struct Struct_020a2868;
-extern "C" void func_020a2868(Struct_020a2868*);
+extern "C" void SetSkyFollowCameraView_020a2868(Struct_020a2868*);
 struct Struct_0204a170;
 extern "C" int GetKeyControlledCameraMode_020a3570(Struct_0204a170*);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char*, int*);
@@ -402,7 +402,7 @@ extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 struct FollowCamera_020a2cbc;
 extern "C" void SetFollowCameraZoomAllowed_020a2cbc(FollowCamera_020a2cbc*, int);
 extern "C" void ApplyEventFlagsToMap_020ae53c(int isSendAllowed);
-extern "C" void func_020a8740(void);
+extern "C" void RequestZoneFeatureOccupancy_020a8740(void);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char*);
 extern "C" void SnapFieldMonstersToGround_ov017_021a3338(void* arg0);
 extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
@@ -461,16 +461,16 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			int currHP;
 			unsigned short* var26;
 			void* zoneMap;
-			unsigned char* currentMap;
+			unsigned char* mapListEntry;
 
 			ApplyQuestersRestLevelToZoneEntry_02097cac((void*)questersRest);
 			UpdateZoneEntryAndActiveGrotto_0208f944((Struct_0208f944*)activeGrotto);
 			currentZoneId = zone->currentZoneID_;
-			func_020a696c(gameResources, zoneEntry->zoneId_0_, currentZoneId);
+			PrepareZoneChangeForShip_020a696c(gameResources, zoneEntry->zoneId_0_, currentZoneId);
 			zoneMap = func_02099950((Struct_02095924_2*)mapList, zoneEntry->zoneId_0_);
-			currentMap = (unsigned char*)zone->pUnknownStruct_8_;
+			mapListEntry = (unsigned char*)zone->pUnknownStruct_8_;
 			task->isMusicRestarted_a_ = 1;
-			if (zoneMap != 0 && currentMap != 0) {
+			if (zoneMap != 0 && mapListEntry != 0) {
 				if (GetZoneMusicIndex_0209cd50(zoneEntry->zoneId_0_) == GetMusicIndex_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4)) {
 					task->isMusicRestarted_a_ = 0;
 				}
@@ -726,15 +726,15 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if (loader->GetDetailedTaskStatus(data_ov017_021d75b8.treasureLoadTaskId_4_) == 2) {
 			loader->GetLoadedFileByID(data_ov017_021d75b8.treasureLoadTaskId_4_, &var18.pTreasureArchive_8_, &var18.archiveLength_4_);
 			if (var18.pTreasureArchive_8_ != 0) {
-				unsigned char* currentMap = (unsigned char*)zone->pUnknownStruct_8_;
+				unsigned char* mapListEntry = (unsigned char*)zone->pUnknownStruct_8_;
 				if (*(unsigned char*)((char*)zone + Enum_ov017_0219e384_9144) != 0) {
 					PlaceGrottoChests_0201afd0(zone, var18.pTreasureArchive_8_, var18.archiveLength_4_, 0);
 				} else {
-					unsigned short zoneId = *(unsigned short*)currentMap;
+					unsigned short zoneId = *(unsigned short*)mapListEntry;
 					if (zoneId >= 0xc546 && zoneId <= 0xc546 + 0x15) {
-						sprintf(var17.zoneName_9c_, data_ov017_021d7619, (char*)currentMap + 5, zoneId + (0x61 - 0xc546));
+						sprintf(var17.zoneName_9c_, data_ov017_021d7619, (char*)mapListEntry + 5, zoneId + (0x61 - 0xc546));
 					} else {
-						strcpy(var17.zoneName_9c_, (char*)currentMap + 5);
+						strcpy(var17.zoneName_9c_, (char*)mapListEntry + 5);
 					}
 					((LootableContainerManager*)lootableContainerManager)->LoadZoneContainers(var18.pTreasureArchive_8_, var18.archiveLength_4_, var17.zoneName_9c_, (SafeAllocator*)0);
 					SetUpZoneLootContainers_0201647c(zone);
@@ -772,7 +772,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		void* itemSpotMarkers;
 		int currentZoneId;
 		int previousZoneId;
-		unsigned char* currentMap;
+		unsigned char* mapListEntry;
 		char* var61;
 		struct Struct_ov017_0219dc90_2* activeZone;
 		signed char* camera;
@@ -802,7 +802,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		itemSpotMarkers = GetFieldItemSpotMarkers_0208e9e8();
 		currentZoneId = zone->currentZoneID_;
 		previousZoneId = zone->previousZoneID_;
-		currentMap = (unsigned char*)zone->pUnknownStruct_8_;
+		mapListEntry = (unsigned char*)zone->pUnknownStruct_8_;
 		var61 = (char*)zone + 0xc;
 		activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, currentZoneId);
 		camera = GetFollowCamera_020100f8((char*)gameState);
@@ -829,11 +829,11 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
 			}
 		}
-		SetMusicVolumeHalved_0209caa0((Struct_0209caa0*)&gMusicManager_02109bf4, ((unsigned int)currentMap[0xd] << 24) >> 31);
-		RestoreStoryProgressForZone_02064b98((unsigned char*)flagManager, *(unsigned short*)currentMap);
+		SetMusicVolumeHalved_0209caa0((Struct_0209caa0*)&gMusicManager_02109bf4, ((unsigned int)mapListEntry[0xd] << 24) >> 31);
+		RestoreStoryProgressForZone_02064b98((unsigned char*)flagManager, *(unsigned short*)mapListEntry);
 		ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x200000);
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
-			func_0208f3a8((Struct_0208f3a8*)itemSpotMarkers);
+			ClearFieldItemSpotMarkers_0208f3a8((Struct_0208f3a8*)itemSpotMarkers);
 			LoadZoneTriggers_0206461c(flagManager, (unsigned char*)zone->pUnknownStruct_8_);
 			MarkAvailableQuests_02095b30(GetQuestManager_02094d6c(), 0);
 		}
@@ -933,7 +933,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (var61 != 0) {
 				SetFollowCameraHomeAngle_020a2788(camera, *(short*)(var61 + Enum_ov017_0219e384_52));
 			}
-			switch (((unsigned int)currentMap[0xc] << 25) >> 30) {
+			switch (((unsigned int)mapListEntry[0xc] << 25) >> 30) {
 			case 0:
 				SetFarFollowCameraView_020a27cc((Struct_020a27cc*)camera);
 				break;
@@ -944,7 +944,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				SetOceanFollowCameraView_020a2830(camera);
 				break;
 			case 3:
-				func_020a2868((Struct_020a2868*)camera);
+				SetSkyFollowCameraView_020a2868((Struct_020a2868*)camera);
 				break;
 			default:
 				SetDefaultFollowCameraView_020a2800((Struct_020a2800*)camera);
@@ -967,9 +967,9 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 1);
 			RestartMapDisplay_020dc2d0(0);
 		}
-		SetFollowCameraZoomAllowed_020a2cbc((FollowCamera_020a2cbc*)camera, ((struct Struct_ov017_0219e384_5*)(currentMap + 4))->isZoomDisabled_0_0_ == 0 ? 1 : 0);
+		SetFollowCameraZoomAllowed_020a2cbc((FollowCamera_020a2cbc*)camera, ((struct Struct_ov017_0219e384_5*)(mapListEntry + 4))->isZoomDisabled_0_0_ == 0 ? 1 : 0);
 		ApplyEventFlagsToMap_020ae53c(1);
-		func_020a8740();
+		RequestZoneFeatureOccupancy_020a8740();
 		InvalidatePartyMapIcons_02026b7c((unsigned char*)(*(void**)(gameResources + Enum_ov017_0219e384_14032)));
 		SnapFieldMonstersToGround_ov017_021a3338(gameResources);
 		if ((zoneEntry->loadFlags_6e_ & 8) != 0) {

@@ -107,14 +107,14 @@ struct Struct_ov003_02174a80_5 {
 extern "C" void func_020de848(void*);
 extern "C" void LoadItemTableByCategories_020dea64(void*, SafeAllocator*, void*, unsigned int, const char*, int);
 struct Struct_02072488;
-extern "C" void func_02072488(Struct_02072488*);
+extern "C" void ResetShopTable_02072488(Struct_02072488*);
 struct Struct_02013fb4;
-extern "C" void func_0207249c(int, int, Struct_02013fb4*, int);
+extern "C" void LoadShopTable_0207249c(int, int, Struct_02013fb4*, int);
 extern "C" void* GetFacilityTags_0206f504(void);
 struct Struct_0206f7f4;
 extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4*, int);
 struct Struct_020725d8;
-extern "C" Struct_ov003_02174a80_4* func_020725d8(Struct_020725d8*, int);
+extern "C" Struct_ov003_02174a80_4* FindShopRecord_020725d8(Struct_020725d8*, int);
 struct Struct_ov003_02174114_4;
 extern "C" void ResetShopData_ov003_02174408(Struct_ov003_02174114_4*);
 #if !defined(jpn)
@@ -194,10 +194,10 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             backgroundLoader->GetLoadedFileByID(shop->loadTaskId_fec_, &fileData, &fileSize);
             allocatorsForShopData = shop->pAllocators_4_;
             allocatorsForShopData->allocators_0_[1].Reset();
-            func_02072488((Struct_02072488*)&shopTable);
-            func_0207249c((int)&shopTable, (int)&allocatorsForShopData->allocators_0_[1], (Struct_02013fb4*)((int)fileData), fileSize);
+            ResetShopTable_02072488((Struct_02072488*)&shopTable);
+            LoadShopTable_0207249c((int)&shopTable, (int)&allocatorsForShopData->allocators_0_[1], (Struct_02013fb4*)((int)fileData), fileSize);
             shop->shopId_1034_ = GetFacilityTagValue_0206f7f4((Struct_0206f7f4*)GetFacilityTags_0206f504(), 0);
-            Struct_ov003_02174a80_4* shopRecord = func_020725d8((Struct_020725d8*)&shopTable, shop->shopId_1034_);
+            Struct_ov003_02174a80_4* shopRecord = FindShopRecord_020725d8((Struct_020725d8*)&shopTable, shop->shopId_1034_);
             ResetShopData_ov003_02174408((Struct_ov003_02174114_4*)&shop->unknown_834_);
             shop->unknown_834_ = 0x63;
             shop->itemCount_835_ = 5;

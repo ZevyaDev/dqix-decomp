@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_020936b0(void* arg0);
-extern "C" void func_02092e0c(void* arg0);
-extern "C" void func_02092f00(void* arg0);
+extern "C" void CancelCallToArms_020936b0(void* callToArms);
+extern "C" void ShowPendingCallToArmsMessage_02092e0c(void* callToArms);
+extern "C" void UpdateCallToArmsFontReload_02092f00(void* callToArms);
 
 struct Struct_020e6d5c {
     void* handlerAddress_0_;
@@ -32,7 +32,7 @@ extern "C" ARM int UpdateCallToArms_02092bcc(unsigned char* callToArms, int tick
     if (callToArms[0x3a] == 0) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
             callToArms[0x3a] = 1;
-            func_020936b0(callToArms);
+            CancelCallToArms_020936b0(callToArms);
         }
     }
 
@@ -44,8 +44,8 @@ extern "C" ARM int UpdateCallToArms_02092bcc(unsigned char* callToArms, int tick
         }
     }
 
-    func_02092e0c(callToArms);
-    func_02092f00(callToArms);
+    ShowPendingCallToArmsMessage_02092e0c(callToArms);
+    UpdateCallToArmsFontReload_02092f00(callToArms);
 
     if (callToArms[0x37] & 0x4) {
         return 0;

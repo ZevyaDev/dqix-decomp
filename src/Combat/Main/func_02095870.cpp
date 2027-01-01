@@ -10,8 +10,8 @@ struct Struct_0201f040_3;
 
 struct Struct_02109404_7 {
     char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char isCountOnly_1_;
+    unsigned char isExtraQuest_2_;
     char unknown_3_[3];
     unsigned short entryCount_6_;
 };
@@ -19,24 +19,24 @@ extern struct Struct_02109404_7 data_02109404;
 extern short gLookedUpQuestId_020f13d8;
 extern char gQuestScriptOpcodes_020f13fc[];
 
-// USA: func_02095870
-extern "C" ARM int func_02095870(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, unsigned char* arg4) {
-    char var0[0x430];
+// USA: LookUpExtraQuestFlag_02095870
+extern "C" ARM int LookUpExtraQuestFlag_02095870(void* questManager, struct Struct_02013fb4* questOrderData, int questOrderSize, int questId, unsigned char* isExtraQuest) {
+    char runner[0x430];
 
     data_02109404.entryCount_6_ = 0;
-    data_02109404.unknown_1_ = 0;
-    data_02109404.unknown_2_ = 0;
-    gLookedUpQuestId_020f13d8 = (short)arg3;
+    data_02109404.isCountOnly_1_ = 0;
+    data_02109404.isExtraQuest_2_ = 0;
+    gLookedUpQuestId_020f13d8 = (short)questId;
 
-    if (arg3 <= 0) {
+    if (questId <= 0) {
         return 1;
     }
 
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gQuestScriptOpcodes_020f13fc);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg1, arg2);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    ((Script*)((struct Struct_0201f040*)runner))->Initialize();
+    ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gQuestScriptOpcodes_020f13fc);
+    ((Script*)((struct Struct_0201f040_2*)runner))->Load(questOrderData, questOrderSize);
+    ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 
-    *arg4 = data_02109404.unknown_2_;
+    *isExtraQuest = data_02109404.isExtraQuest_2_;
     return 0;
 }

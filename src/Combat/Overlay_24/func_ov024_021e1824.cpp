@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02089110(unsigned char* arg0);
+extern "C" int CanGainRoughNTumble_02089110(unsigned char* stats);
 extern "C" void SetRoughNTumble_02089124(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -24,7 +24,7 @@ struct Struct_ov024_021e1824_4 { char unknown_0_[0x20]; struct Struct_ov024_021e
 extern "C" ARM void* ApplyRoughNTumbleEffect_ov024_021e1824(struct Struct_ov024_021e1824_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1824_4* actionData, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int isTargetAlive = func_02089110((unsigned char*)target->currentStats_);
+	int isTargetAlive = CanGainRoughNTumble_02089110((unsigned char*)target->currentStats_);
 	unsigned short messageId;
 	if (isTargetAlive != 0 && isHit != 0) {
 		SetRoughNTumble_02089124((unsigned char*)target->currentStats_);

@@ -12,14 +12,14 @@ struct Struct_020a83fc {
     unsigned short destinationCount_6_;           // 0x6
 };
 
-// USA: func_020a83fc
-extern "C" ARM struct Struct_020a83fc_2* func_020a83fc(struct Struct_020a83fc* arg0, int arg1) {
-    struct Struct_020a83fc_2* var0 = arg0->pDestinations_0_;
-    int var1;
-    if (arg1 == 0x16a9) arg1 = 0x708;
-    if (arg1 == 0x119a) arg1 = 0x708;
-    for (var1 = 0; var1 < arg0->destinationCount_6_; var1++, var0++) {
-        if (var0->unknown_18_ == arg1) return var0;
+// USA: FindTeleportDestinationByZoneId_020a83fc
+extern "C" ARM struct Struct_020a83fc_2* FindTeleportDestinationByZoneId_020a83fc(struct Struct_020a83fc* destinationList, int zoneId) {
+    struct Struct_020a83fc_2* destination = destinationList->pDestinations_0_;
+    int i;
+    if (zoneId == 0x16a9) zoneId = 0x708;
+    if (zoneId == 0x119a) zoneId = 0x708;
+    for (i = 0; i < destinationList->destinationCount_6_; i++, destination++) {
+        if (destination->unknown_18_ == zoneId) return destination;
     }
     return NULL;
 }

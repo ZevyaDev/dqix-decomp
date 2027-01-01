@@ -15,11 +15,11 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsFollowCameraRecentering_020a2cc4(unsigned char* camera);
 extern "C" void SetFollowCameraRecentering_020a2cd8(unsigned char* camera, int isRecentering);
 extern "C" void SetFollowCameraBlendView_020a2908(unsigned char* camera, struct Struct_020a2908* cameraView);
-extern "C" void func_020a296c(unsigned char* arg0, struct Struct_020a2908* arg1);
+extern "C" void SetFollowCameraBlendView_020a296c(unsigned char* camera, struct Struct_020a2908* cameraView);
 extern "C" void DisableZoneCameraTurning_020a28d0(unsigned char* camera);
 extern "C" void EnableZoneCameraTurning_020a28c4(unsigned char* camera);
 extern "C" void func_020a28e0(struct Struct_020a28e0* arg0);
-extern "C" void func_020a298c(unsigned char* arg0);
+extern "C" void DisableFollowCameraBlendView_020a298c(unsigned char* camera);
 
 extern "C" void* GetZone3D_02012fe4(void);
 
@@ -67,7 +67,7 @@ extern "C" ARM void ApplyZoneCameraFeature_ov017_021982ac(void) {
                 SetFollowCameraBlendView_020a2908(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);
                 isViewOverridden = 1;
             } else if (cameraMode == 5) {
-                func_020a296c(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);
+                SetFollowCameraBlendView_020a296c(camera, (struct Struct_020a2908*)cameraFeature->cameraView_30_);
                 isViewOverridden = 1;
             } else {
                 func_020a28dc(camera, cameraMode, cameraFeature->cameraView_30_, cameraFeature->unknown_5c_);
@@ -85,6 +85,6 @@ extern "C" ARM void ApplyZoneCameraFeature_ov017_021982ac(void) {
         func_020a28e0((struct Struct_020a28e0*)camera);
     }
     if (!isViewOverridden) {
-        func_020a298c(camera);
+        DisableFollowCameraBlendView_020a298c(camera);
     }
 }

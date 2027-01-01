@@ -104,7 +104,7 @@ unsigned int NextRandomMax(Random*, int);
 struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
-extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* arg0);
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* menu);
 extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
 extern "C" void MakeKrakPotItem_ov006_0215759c(void* resultItem, Struct_ov006_0215cc70* recipe, int batchCount);
 extern "C" void BuildKrakPotItemLists_ov006_02158de0(Struct_ov006_0215cc70_3* menu);

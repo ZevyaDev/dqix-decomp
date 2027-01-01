@@ -14,7 +14,7 @@ struct PattyMember_0201099c_16;
 struct Struct_020dcd40 { unsigned char unknown_0_[0x30]; };
 
 extern "C" unsigned short* GetZone3D_02012fe4(void* arg0);
-extern "C" int func_02086e9c(Struct_02086e9c* arg0);
+extern "C" int FindJoiningPattyMemberId_02086e9c(Struct_02086e9c* party);
 extern "C" Struct_02086e50* FindPattyMemberById_02086e50(Struct_02086e50* party, int pattyMemberId);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int memberIndex);
 extern "C" char* FindFreePartyMemberData_02010954(char* gameState);
@@ -22,7 +22,7 @@ extern "C" void ResetSavedMenuSelections_02086380(unsigned char* memberData);
 extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
-extern "C" void func_020875c4(Struct_02087574* arg0, int arg1, int arg2);
+extern "C" void RestorePattyMemberHeldItems_020875c4(Struct_02087574* party, int pattyMemberId, int memberIndex);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
@@ -43,7 +43,7 @@ extern "C" ARM int AddJoiningPattyMembers_020dcd40() {
     void* party = GetParty_02010828(gameState);
     unsigned short* zone = GetZone3D_02012fe4(party);
     while (true) {
-        int pattyMemberId = func_02086e9c((Struct_02086e9c*)party);
+        int pattyMemberId = FindJoiningPattyMemberId_02086e9c((Struct_02086e9c*)party);
         if (pattyMemberId < 0) {
             break;
         }
@@ -74,7 +74,7 @@ extern "C" ARM int AddJoiningPattyMembers_020dcd40() {
             break;
         }
         void* currentParty = GetParty_02010828(gameState);
-        func_020875c4((Struct_02087574*)currentParty, pattyMemberId, (signed char)memberIndex);
+        RestorePattyMemberHeldItems_020875c4((Struct_02087574*)currentParty, pattyMemberId, (signed char)memberIndex);
         companion->obj3D_.SetField06(*zone);
         gameState->GetProtagonist();
         unsigned char leaderObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);

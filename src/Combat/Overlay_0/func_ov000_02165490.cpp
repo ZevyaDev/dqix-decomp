@@ -166,7 +166,7 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" int AppendAlwaysLoadedMonsterIds_ov000_02167484(short*, int);
 extern "C" char* GetActiveZones_02027ca4();
 extern "C" char* FindActiveZone_02028bd0(char*, int);
-extern "C" Struct_ov000_02165490* func_020a939c(char*, int);
+extern "C" Struct_ov000_02165490* GetMonsterBattleDataOverrideByIndex_020a939c(char*, int);
 extern "C" int func_020a93d0(char*);
 extern "C" void ClearMonsterTable_0206efc4(void*);
 #if defined(jpn)
@@ -177,7 +177,7 @@ extern "C" void func_0206f230(void*, void*, void*, unsigned int, short*, short, 
 extern "C" int func_0201b5d8(int);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(void*);
-extern "C" void func_ov000_0215ed8c(Struct_ov000_02165490_14*);
+extern "C" void AssignEnemySlotsStatsAndNameSuffixes_ov000_0215ed8c(Struct_ov000_02165490_14*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void SendBattleState_ov017_021cdf80(Struct_ov000_02165490_14*, int);
@@ -404,10 +404,10 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
     if (activeZone != 0) {
 #if defined(jpn)
         for (int i = 0; i < func_020a93d0(activeZone + 0x308); i++) {
-            Struct_ov000_02165490* battleDataOverride = func_020a939c(activeZone + 0x308, i);
+            Struct_ov000_02165490* battleDataOverride = GetMonsterBattleDataOverrideByIndex_020a939c(activeZone + 0x308, i);
 #else
         for (int i = 0; i < func_020a93d0(activeZone + 0x30c); i++) {
-            Struct_ov000_02165490* battleDataOverride = func_020a939c(activeZone + 0x30c, i);
+            Struct_ov000_02165490* battleDataOverride = GetMonsterBattleDataOverrideByIndex_020a939c(activeZone + 0x30c, i);
 #endif
             if (battleDataOverride != 0) {
                 Struct_ov000_02165490_11* battleData = FindMonsterBattleData_02070fd0(&battleDataTableView->table_400_, battleDataOverride->monsterId_0_);
@@ -513,7 +513,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
         }
 
         if (battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ == GetProtagonistObjectIndex_020100a8(gameState)) {
-            func_ov000_0215ed8c(battleScene->pBattle_29c_);
+            AssignEnemySlotsStatsAndNameSuffixes_ov000_0215ed8c(battleScene->pBattle_29c_);
             SetBattleSceneFlags_ov000_02160fa8(battleScene, 4);
             if (IsLocalWirelessOn_0202b7d8(wireless)) {
                 SendBattleState_ov017_021cdf80(battleScene->pBattle_29c_, 0);

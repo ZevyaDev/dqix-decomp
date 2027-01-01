@@ -26,8 +26,8 @@ struct Struct_ov013_02187a58_2 {
 };
 struct Struct_0208e024;
 struct Struct_0208e024_2;
-extern "C" Struct_0208e024_2* func_0208e024(Struct_0208e024* arg0, int arg1, int arg2);
-#define func_0208e934(list, kind, index) ((Struct_ov013_02187a58*)func_0208e024((Struct_0208e024*)(list), (kind), (index)))
+extern "C" Struct_0208e024_2* GetNthSkillEntryBySkill_0208e024(Struct_0208e024* skillEntries, int skill, int matchIndex);
+#define func_0208e934(list, kind, index) ((Struct_ov013_02187a58*)GetNthSkillEntryBySkill_0208e024((Struct_0208e024*)(list), (kind), (index)))
 struct Struct_0208e06c;
 extern "C" Struct_ov013_02187a58* FindSkillEntryById_0208e06c(Struct_0208e06c* skillEntries, int id);
 extern "C" int GetVocationSkill_020dd11c(unsigned int, unsigned int);
@@ -118,7 +118,7 @@ struct Struct_0208e024;
 struct Struct_0208e06c;
 struct StringList_02072a68_2;
 
-extern "C" ARM struct Struct_ov013_02187a58_3* func_0208e024(struct Struct_0208e024* arg0, int arg1, int arg2);
+extern "C" ARM struct Struct_ov013_02187a58_3* GetNthSkillEntryBySkill_0208e024(struct Struct_0208e024* skillEntries, int skill, int matchIndex);
 extern "C" ARM struct Struct_ov013_02187a58_3* FindSkillEntryById_0208e06c(struct Struct_0208e06c* skillEntries, int id);
 extern "C" ARM void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" ARM int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
@@ -180,7 +180,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     memset((void*)sortEntries, (int)(0), (unsigned int)(0x50));
     for (unsigned char i = 0; i < 10; i++) {
         struct Struct_ov013_02187a58_4* sortEntry = &sortEntries[i];
-        struct Struct_ov013_02187a58_3* skillEntry = func_0208e024((struct Struct_0208e024*)(panelBytes + 0xc), skill, i);
+        struct Struct_ov013_02187a58_3* skillEntry = GetNthSkillEntryBySkill_0208e024((struct Struct_0208e024*)(panelBytes + 0xc), skill, i);
         if (skillEntry != 0) {
             sortEntry->id_0_ = skillEntry->id_0_;
             sortEntry->key_4_ = _ffltu(skillEntry->requiredPoints_2_2_);

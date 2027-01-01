@@ -74,7 +74,7 @@ struct ItemData_0201099c_9 {
     unsigned short sellPrice_1a_;
 };
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
-extern "C" short func_0207c72c(void *arg0, unsigned int arg1, short arg2);
+extern "C" short GetNthEquipmentBagItemCount_0207c72c(void *bag, unsigned int category, short itemIndex);
 extern "C" void SetShopItemPriceTexts_ov003_0217818c(void *shop, struct ItemData_0201099c_9 *item, int priceTextId, int priceSuffixTextId);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void *menuLayout, int textId);
 struct MenuLayout_02080f8c;
@@ -183,7 +183,7 @@ extern "C" ARM void ShowShopSellList_ov003_02177dd4(Struct_ov003_02177dd4 *shop)
             if (itemCounts != 0) {
                 count = itemCounts[itemIndex];
             } else {
-                count = func_0207c72c(&party->equipmentBag_1d4_, category, itemIndex);
+                count = GetNthEquipmentBagItemCount_0207c72c(&party->equipmentBag_1d4_, category, itemIndex);
             }
             SetShopItemPriceTexts_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
 #if !defined(jpn)

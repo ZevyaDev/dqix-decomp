@@ -19,51 +19,51 @@ struct Struct_02065990 {
 #else
     unsigned char unknown1_0_[0x4c];
 #endif
-    unsigned short* unknown_4c_;
+    unsigned short* pGlyphCodes_4c_;
     unsigned char unknown_50_[0x74 - 0x50];
-    int unknown_74_;
+    int firstShownCodeIndex_74_;
     int typingPosition_78_;
 };
 
-// USA: func_0206b61c
-extern "C" ARM void func_0206b61c(struct Struct_02065990* arg0) {
-    int var0 = 1;
-    int var1 = 0;
-    int var2 = var1;
-    unsigned short* var3 = arg0->unknown_4c_ + arg0->unknown_74_;
-    while (var0) {
-        int var4;
+// USA: ReleaseTopMessageLine_0206b61c
+extern "C" ARM void ReleaseTopMessageLine_0206b61c(struct Struct_02065990* window) {
+    int isBeforeLineEnd = 1;
+    int codeCount = 0;
+    int var2 = codeCount;
+    unsigned short* code = window->pGlyphCodes_4c_ + window->firstShownCodeIndex_74_;
+    while (isBeforeLineEnd) {
+        int paramCount;
         #if defined(jpn)
-        if (func_020694a0(arg0, *var3)) {
+        if (func_020694a0(window, *code)) {
 #else
-        if (IsLineEndCode_02067ad8((int)arg0, var3)) {
+        if (IsLineEndCode_02067ad8((int)window, code)) {
 #endif
-            var0 = var2;
+            isBeforeLineEnd = var2;
         }
         #if defined(jpn)
-        if (func_02069430(arg0, *var3)) {
+        if (func_02069430(window, *code)) {
 #else
-        if (IsControlCode_02044494(arg0, var3)) {
+        if (IsControlCode_02044494(window, code)) {
 #endif
             #if defined(jpn)
-            var4 = func_02069444(arg0, *var3);
+            paramCount = func_02069444(window, *code);
 #else
-            var4 = GetControlCodeParamCount_02044420(arg0, var3);
+            paramCount = GetControlCodeParamCount_02044420(window, code);
 #endif
-            var3 += var4;
-            var1 += var4;
+            code += paramCount;
+            codeCount += paramCount;
         } else {
 #if defined(jpn)
-            func_0206cb14(arg0, *((unsigned char*)arg0 + 0x1788), *var3);
-            func_0206cb14(arg0, 12, *var3);
-            func_0206cb14(arg0, 6, *var3);
+            func_0206cb14(window, *((unsigned char*)window + 0x1788), *code);
+            func_0206cb14(window, 12, *code);
+            func_0206cb14(window, 6, *code);
 #else
-            ReleaseMessageTextGlyph_0206b198((struct Struct_0204500c_4*)arg0, *var3);
+            ReleaseMessageTextGlyph_0206b198((struct Struct_0204500c_4*)window, *code);
 #endif
         }
-        var3 += 1;
-        var1 += 1;
+        code += 1;
+        codeCount += 1;
     }
-    arg0->unknown_74_ += var1;
-    arg0->typingPosition_78_ += 1;
+    window->firstShownCodeIndex_74_ += codeCount;
+    window->typingPosition_78_ += 1;
 }

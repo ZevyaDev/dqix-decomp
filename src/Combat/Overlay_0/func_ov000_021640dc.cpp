@@ -18,12 +18,12 @@ extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup,
 
 extern "C" void SendBattleAbort_ov017_021c8b78(unsigned short battleId);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov000_0215f03c(struct Struct_02000c9c_33* arg0);
+extern "C" void CopyEnemyAttributeSusceptibilities_ov000_0215f03c(struct Struct_02000c9c_33* battle);
 extern "C" void SpawnBattleEnemies_ov000_021663a0(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void SetUpCombatants_ov000_02164d74(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void func_ov000_021674f4(unsigned char* arg0, int arg1);
 extern "C" unsigned char* func_0208a9b4(void);
-extern "C" void func_0208b4c0(unsigned char* arg0);
+extern "C" void EndSafePassage_0208b4c0(unsigned char* walkingEffects);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 extern "C" void UpdatePartyMemberPanelHPColors_ov000_021750e4(void* battleUI);
 extern "C" void RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(void* battleUI);
@@ -114,13 +114,13 @@ extern "C" ARM void FinishBattleSetup_ov000_021640dc(struct Struct_ov000_021640d
         return;
     }
     if (battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ != GetProtagonistObjectIndex_020100a8(gameState)) {
-        func_ov000_0215f03c(battleScene->pBattle_29c_);
+        CopyEnemyAttributeSusceptibilities_ov000_0215f03c(battleScene->pBattle_29c_);
     }
     SpawnBattleEnemies_ov000_021663a0(battleScene);
     SetUpCombatants_ov000_02164d74(battleScene);
     battleScene->pBattleSetup_2a0_->isLateJoinPending_30_ = 0;
     func_ov000_021674f4((unsigned char*)battleScene, battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0);
-    func_0208b4c0(func_0208a9b4());
+    EndSafePassage_0208b4c0(func_0208a9b4());
     SetBattleSceneState_ov000_02160d80(battleScene, 7);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x10000);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x40000000);

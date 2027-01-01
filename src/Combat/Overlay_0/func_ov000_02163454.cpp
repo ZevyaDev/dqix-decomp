@@ -10,9 +10,9 @@
 #define REGION_OFFSET_2 0x6e48
 #endif
 
-// USA: func_ov000_02163454
-extern "C" ARM void func_ov000_02163454(void* arg0) {
-    *(unsigned short*)((char*)arg0 + REGION_OFFSET_0) = 0;
-    *(unsigned short*)((char*)arg0 + REGION_OFFSET_1) = 0;
-    *(unsigned short*)((char*)arg0 + REGION_OFFSET_2) = 0;
+// USA: ClearSlowMotion_ov000_02163454
+extern "C" ARM void ClearSlowMotion_ov000_02163454(void* battleScene) {
+    *(unsigned short*)((char*)battleScene + REGION_OFFSET_0) = 0;
+    *(unsigned short*)((char*)battleScene + REGION_OFFSET_1) = 0;
+    *(unsigned short*)((char*)battleScene + REGION_OFFSET_2) = 0;
 }

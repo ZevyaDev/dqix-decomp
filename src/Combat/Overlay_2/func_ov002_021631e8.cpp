@@ -23,8 +23,8 @@ extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void OpenItemCommandWindow_ov002_0215ccc4(char *arg0);
 extern "C" int IsMemberDead_ov002_0216364c(void *member);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
-extern "C" void func_ov002_021575d4(char *arg0);
-extern "C" int func_ov002_02157500(char *arg0, int, int);
+extern "C" void RunMenuItemUseTrigger_ov002_021575d4(char *menu);
+extern "C" int GetInventoryItemDiscardType_ov002_02157500(char *menu, int, int);
 extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215b814(char *arg0);
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
                     *(unsigned char *) (arg0 + RG(0x1000 + 0xc83, 0x1b47)) = 0;
                     *(unsigned char *) (arg0 + RG(0x1000 + 0xc85, 0x1b49)) &= ~1;
                     *(unsigned char *) (arg0 + RG(0x1000 + 0xc84, 0x1b48)) = 0;
-                    func_ov002_021575d4(arg0);
+                    RunMenuItemUseTrigger_ov002_021575d4(arg0);
                     UseFieldItem_ov002_02157634(arg0);
                     return;
                 case 1:
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
                     return;
                 case 2: {
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
-                    int var10 = func_ov002_02157500(
+                    int var10 = GetInventoryItemDiscardType_ov002_02157500(
                         arg0, *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1ab0)), *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)));
                     if (var10 != 0) {
                         *(unsigned char *) (arg0 + RG(0x1000 + 0xc32, 0x1afa)) = 0;
@@ -153,7 +153,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
             *(unsigned char *) (arg0 + RG(0x1000 + 0xc83, 0x1b47)) = 0;
             *(unsigned char *) (arg0 + RG(0x1000 + 0xc85, 0x1b49)) &= ~1;
             *(unsigned char *) (arg0 + RG(0x1000 + 0xc84, 0x1b48)) = 0;
-            func_ov002_021575d4(arg0);
+            RunMenuItemUseTrigger_ov002_021575d4(arg0);
             UseFieldItem_ov002_02157634(arg0);
         } else if (var11 < 0) {
             *(short *) (arg0 + RG(0x1c00 + 0x28, 0x1af0))          = 0x7918;

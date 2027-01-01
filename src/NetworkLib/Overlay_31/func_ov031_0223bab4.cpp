@@ -4,7 +4,7 @@ struct OAMAllocation_ov031_02222f44_2;
 extern "C" void GetSpritePosition_ov031_0223bd28(OAMAllocation_ov031_02222f44_2*, int, unsigned int*, unsigned int*);
 struct Struct_ov031_02238370;
 extern "C" unsigned char func_ov031_0223baac(Struct_ov031_02238370*);
-extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex);
+extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int rotScaleDataIndex);
 
 // USA: func_ov031_02238370
 extern "C" ARM void func_ov031_02238370(OAMAllocation_ov031_02222f44_2* arg0, int arg1) {

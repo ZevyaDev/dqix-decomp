@@ -19,7 +19,7 @@ struct Struct_02075cdc {
     int vramStart_38_;
     int paletteIndex_3c_;
     int priority_40_;
-    int affineIndex_44_;
+    int rotScaleDataIndex_44_;
     int objMode_48_;
     int transformFlags_4c_;
     int is256Color_50_;
@@ -36,4 +36,4 @@ struct Struct_02075cdc {
 
 extern "C" void InitOBJSPRSprite_02075cdc(Struct_02075cdc *sprite);
 
-extern "C" int func_02076738(Struct_02075cdc *arg0, const unsigned char *arg1, int arg2);
+extern "C" int GetOBJSPRFileVRAMSize_02076738(Struct_02075cdc *sprite, const unsigned char *fileData, int fileSize);

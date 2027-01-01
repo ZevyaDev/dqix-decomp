@@ -9,7 +9,7 @@ extern int data_ov014_02189800;
 struct Struct_ov014_021844c4;
 struct Struct_ov014_021845ec;
 extern "C" ARM int ResetMonsterHauntsLoad_ov014_02188d10(struct Struct_ov014_021845ec* monsterHaunts);
-extern "C" ARM void func_02096fc4(void* arg0);
+extern "C" ARM void ClearMonsterInfoTable_02096fc4(void* monsterInfoTable);
 extern "C" ARM int ClearMonsterHaunts_ov014_02188bd0(struct Struct_ov014_021844c4* monsterHaunts);
 extern "C" ARM void SetCamera_020100c4(GameState* gameState, int camera);
 
@@ -45,7 +45,7 @@ extern "C" ARM void DestroyMonsterPage_ov014_021845ec(struct Struct_ov014_021845
 		}
 	}
 	ResetMonsterHauntsLoad_ov014_02188d10((struct Struct_ov014_021845ec*)monsterPage->monsterHaunts_1c_);
-	func_02096fc4(monsterPage->monsterInfoTable_c_);
+	ClearMonsterInfoTable_02096fc4(monsterPage->monsterInfoTable_c_);
 	ClearMonsterHaunts_ov014_02188bd0((struct Struct_ov014_021844c4*)monsterPage->monsterHaunts_1c_);
 	GameState* gameState = GameState::GetInstance();
 	SetCamera_020100c4(gameState, *(int*)((char*)&data_ov014_02189800 + 0xc));

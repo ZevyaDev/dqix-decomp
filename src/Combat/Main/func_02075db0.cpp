@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_02075df4(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int WriteOBJSPRSpriteOAMEntries_02075df4(void* sprite, int textureIndex, int x, int y);
 
 struct Struct_02075db0 {
     char unknown_0_[0x24];
@@ -20,5 +20,5 @@ extern "C" ARM int DrawOBJSPRSprite_02075db0(struct Struct_02075db0* sprite, int
     frameTextureIndices = sprite->pFrameTextureIndices_24_;
     if (frameTextureIndices == NULL) return 0;
     animationTextureIndices = frameTextureIndices[sprite->animationIndex_64_];
-    return func_02075df4(sprite, animationTextureIndices[sprite->currentFrameIndex_60_], x, y);
+    return WriteOBJSPRSpriteOAMEntries_02075df4(sprite, animationTextureIndices[sprite->currentFrameIndex_60_], x, y);
 }

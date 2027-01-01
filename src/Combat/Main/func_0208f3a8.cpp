@@ -5,7 +5,7 @@ struct Struct_0208f3a8 {
     int pFirstMarker_c_;
 };
 
-// USA: func_0208f3a8
-extern "C" ARM void func_0208f3a8(struct Struct_0208f3a8* arg0) {
-    arg0->pFirstMarker_c_ = 0;
+// USA: ClearFieldItemSpotMarkers_0208f3a8
+extern "C" ARM void ClearFieldItemSpotMarkers_0208f3a8(struct Struct_0208f3a8* itemSpotMarkers) {
+    itemSpotMarkers->pFirstMarker_c_ = 0;
 }

@@ -7,7 +7,7 @@ struct Struct_ov031_022496fc_2 {
 
 extern Struct_ov031_022496fc_2 gSSLSettings_ov031_022496fc;
 
-// USA: func_ov031_02207ce0
-extern "C" ARM void func_ov031_02207ce0(int arg0) {
-	gSSLSettings_ov031_022496fc.calculationPriority_4_ = arg0;
+// USA: SetSSLCalculationPriority_ov031_02207ce0
+extern "C" ARM void SetSSLCalculationPriority_ov031_02207ce0(int calculationPriority) {
+	gSSLSettings_ov031_022496fc.calculationPriority_4_ = calculationPriority;
 }

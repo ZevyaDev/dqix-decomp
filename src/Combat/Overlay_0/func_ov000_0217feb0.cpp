@@ -14,25 +14,25 @@ struct Struct_ov000_0217feb0_2 {
 
 struct Struct_ov000_0217feb0 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[4];
+    signed char panelOrder_6c_[4];
     char unknown_70_[0x958 - 0x70];
     struct Struct_ov000_0217feb0_2 panels_958_[1];
 };
 
-static inline struct Struct_ov000_0217feb0_2* inline_ov000_0217feb0(struct Struct_ov000_0217feb0* arg0, int arg1) {
-    return &arg0->panels_958_[arg0->unknown_6c_[arg1]];
+static inline struct Struct_ov000_0217feb0_2* GetPanelInOrder_ov000_0217feb0(struct Struct_ov000_0217feb0* battleUI, int orderIndex) {
+    return &battleUI->panels_958_[battleUI->panelOrder_6c_[orderIndex]];
 }
 
 // USA: SetPartyMemberPanelInParty_ov000_0217feb0
 extern "C" ARM void SetPartyMemberPanelInParty_ov000_0217feb0(struct Struct_ov000_0217feb0* battleUI, unsigned char isInParty, int memberIndex) {
     if (memberIndex < 0) {
         for (int i = 0; i < 4; i++) {
-            struct Struct_ov000_0217feb0_2* panel = inline_ov000_0217feb0(battleUI, i);
+            struct Struct_ov000_0217feb0_2* panel = GetPanelInOrder_ov000_0217feb0(battleUI, i);
             panel->isInParty_87_ = isInParty;
         }
     } else {
         for (int i = 0; i < 4; i++) {
-            struct Struct_ov000_0217feb0_2* panel = inline_ov000_0217feb0(battleUI, i);
+            struct Struct_ov000_0217feb0_2* panel = GetPanelInOrder_ov000_0217feb0(battleUI, i);
             if (memberIndex == panel->memberIndex_4c_) {
                 panel->isInParty_87_ = isInParty;
                 return;

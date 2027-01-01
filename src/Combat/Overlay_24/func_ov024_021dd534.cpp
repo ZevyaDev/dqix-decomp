@@ -37,7 +37,7 @@ struct Struct_ov024_021dd534_6 {
 };
 
 extern "C" int CanBeDazzled_02088840(unsigned char* stats);
-extern "C" void SetDazzle_02088854(unsigned char* arg0);
+extern "C" void SetDazzle_02088854(unsigned char* stats);
 extern "C" int SelectDazzleMessage_ov024_021e9198(struct Struct_ov024_021dd534_6* actionRunner, int targetIndex, short dazzleType, int isApplied);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);

@@ -33,7 +33,7 @@ extern const Struct_ov031_022489c0 gKeyboardButtonPositions_ov031_022489dc[2];
 
 extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(void* textLayer, int x, int y, void* sprite, int priority);
 extern "C" int FastIntModulus(int arg0, int arg1);
-extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex);
+extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int rotScaleDataIndex);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 
 static inline void inline_020b0a1c(Struct_020b0a1c* arg0) {

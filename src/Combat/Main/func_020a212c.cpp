@@ -51,7 +51,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void Vector3fix_Add(const Vector3i* arg0, const Vector3i* arg1, Vector3i* arg2);
 extern "C" void Vector3fix_Subtract(const Vector3i* arg0, const Vector3i* arg1, Vector3i* arg2);
 extern "C" int Vector3fix_Length(const Vector3i* arg0);
-extern "C" int func_020a299c(struct Struct_020a212c_2* arg0, const Vector3i* arg1, const Object3D* arg2);
+extern "C" int BlendFollowCameraView_020a299c(struct Struct_020a212c_2* camera, const Vector3i* focusPosition, const Object3D* targetObject);
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
 
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateFollowCameraOrbit_020a212c(Struct_020a212c_2* camera, 
             orbitTarget = camera->motion_248_.currentPosition_4_;
         }
         SetCameraOrbitTarget_0202ec5c((char*)camera, (int*)&orbitTarget);
-        isPlaneBlended = func_020a299c(camera, &focusPosition, &targetObject->obj3D_);
+        isPlaneBlended = BlendFollowCameraView_020a299c(camera, &focusPosition, &targetObject->obj3D_);
     }
     if (camera->stateFlags_245_ & 0x10) {
         Vector3fixMultiplyScalar(&camera->targetOffset_22c_, 0xccc, &camera->targetOffset_22c_);

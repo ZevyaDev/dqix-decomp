@@ -19,8 +19,8 @@ struct Struct_ov003_021544ec {
     char unknown_10_[0x59 - 0x10];
     signed char memberIndex_59_;
 };
-extern "C" void func_ov003_0215376c(struct Struct_ov003_021544ec* arg0);
-extern "C" void func_ov003_021536e0(struct Struct_ov003_021544ec* arg0, SafeAllocator* arg1);
+extern "C" void ResetVocationDisplay_ov003_0215376c(struct Struct_ov003_021544ec* vocationDisplay);
+extern "C" void CreateVocationDisplayAllocator_ov003_021536e0(struct Struct_ov003_021544ec* vocationDisplay, SafeAllocator* allocator);
 
 struct Struct_ov003_0217f320 {
     unsigned int allocatorSizes_0_[8];
@@ -89,8 +89,8 @@ extern "C" ARM void AllocateAbbeyMenuBuffers_ov003_021544ec(struct Struct_ov003_
         }
         GameState::GetInstance();
         struct Struct_ov003_021544ec* vocationDisplay = abbey->pVocationDisplay_4_;
-        func_ov003_0215376c(vocationDisplay);
-        func_ov003_021536e0(vocationDisplay, allocator);
+        ResetVocationDisplay_ov003_0215376c(vocationDisplay);
+        CreateVocationDisplayAllocator_ov003_021536e0(vocationDisplay, allocator);
         vocationDisplay->pLevelEntries_8_ = abbey->levelEntries_90_;
         vocationDisplay->pStringList_4_ = abbey->vocationTexts_fc_;
         vocationDisplay->pLayout_c_ = abbey->layout_114_;

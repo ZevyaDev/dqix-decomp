@@ -83,9 +83,9 @@ extern "C" void DrawMessageWindowChoiceList_02044530(char* window, int isTextWin
 
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_02066a6c(void* arg0, int arg1);
+extern "C" void DrawSpeakerName_02066a6c(void* window, int isTextWindowPass);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
-extern "C" void func_020675fc(void* arg0);
+extern "C" void DrawTalkingNPCMark_020675fc(void* window);
 extern "C" int func_02069408(Struct_02066cf0_3* arg0, unsigned short arg1);
 extern "C" int func_02069430(Struct_02066cf0_3* arg0, unsigned short arg1);
 extern "C" void func_0206cf44(Struct_02066cf0_3* arg0);
@@ -95,7 +95,7 @@ extern "C" void func_02066934(Struct_02066cf0_3* arg0, int arg1, Struct_02066cf0
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, Struct_02066cf0_2* arg3, short arg4, short arg5, int arg6);
 extern "C" void DrawGlyphQuad_020417b0(Struct_02066cf0_2* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
 extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
-extern "C" void func_020653e4(int arg0, int arg1);
+extern "C" void WriteTexCoords_020653e4(int x, int y);
 extern int gMessageGlyphPaletteAddress_021077fc;
 
 extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window, int isTextWindowPass) {
@@ -119,7 +119,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         }
 
         if (window->unknown_868_ && window->unknown_17e1_) {
-            func_02066a6c(window, isTextWindowPass);
+            DrawSpeakerName_02066a6c(window, isTextWindowPass);
         }
 
         short var7, var8;
@@ -138,7 +138,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     }
 
     if (!window->unknown_868_) return;
-    func_020675fc(window);
+    DrawTalkingNPCMark_020675fc(window);
 
     void* var9 = 0;
     Struct_02066cf0_2* var10;
@@ -336,22 +336,22 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     int var32 = (int)(var30 * var31);
     float var33 = 1.0f - var31;
     var32 = var32 << 12;
-    func_020653e4(0, var32);
+    WriteTexCoords_020653e4(0, var32);
 
     unsigned int var34 = ((unsigned int)(unsigned short)(int)(4096.0f * var33)) << 16;
     *(volatile unsigned int*)0x0400048c = var34;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, var32);
+    WriteTexCoords_020653e4(0x100000, var32);
 
     unsigned int var35 = ((unsigned int)(unsigned short)(int)(4096.0f * var33)) << 16;
     var35 |= 0x1000;
     *(volatile unsigned int*)0x0400048c = var35;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, 0x80000);
+    WriteTexCoords_020653e4(0x100000, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0x1000;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0, 0x80000);
+    WriteTexCoords_020653e4(0, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0;
     *(volatile unsigned int*)0x0400048c = 0;
@@ -373,7 +373,7 @@ struct Struct_02042b98_3;
 extern "C" void SetWindowFramePosition_02042c24(struct Struct_02042b98_3* frame, int x, int y);
 extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg2);
 extern "C" bool IsPageEndCode_02067a9c(void* window, void* text);
-extern "C" void func_0206b6b8(unsigned char* arg0);
+extern "C" void CenterMessageTextVertically_0206b6b8(unsigned char* window);
 extern "C" int GetFontDefaultWidth_02042648(int font);
 extern "C" bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
@@ -389,14 +389,14 @@ extern "C" void GetCenteredMessageLinePositions_02044830(void*, int*, int*);
 
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_02066a6c(void* arg0, int arg1);
+extern "C" void DrawSpeakerName_02066a6c(void* window, int isTextWindowPass);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
-extern "C" void func_020675fc(void* arg0);
+extern "C" void DrawTalkingNPCMark_020675fc(void* window);
 extern "C" void DrawMessageGlyph_020654b8(void* window, int textWindow, void* glyphSlot, short x, short y, int textColor);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
 extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
-extern "C" void func_020653e4(int arg0, int arg1);
+extern "C" void WriteTexCoords_020653e4(int x, int y);
 
 extern short data_020e7e54[];
 extern short data_020e7e3c[];
@@ -431,7 +431,7 @@ struct Struct_02066cf0_3 {
     unsigned int firstShownCodeIndex_74_;
     unsigned int typingPosition_78_;
     char unknown_7c_[0xc];
-    unsigned int unknown_88_;
+    unsigned int firstReleasedCodeIndex_88_;
     char unknown_8c_[0x998 - 0x8c];
     int isOpen_998_;
     char unknown_99c_[0x9b0 - 0x99c];
@@ -495,7 +495,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
         }
 
         if (window->isOpen_998_ && window->isFrameVisible_19b1_) {
-            func_02066a6c(window, isTextWindowPass);
+            DrawSpeakerName_02066a6c(window, isTextWindowPass);
         }
 
         short x, y;
@@ -514,7 +514,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     }
 
     if (!window->isOpen_998_) return;
-    func_020675fc(window);
+    DrawTalkingNPCMark_020675fc(window);
 
     void* textBounds = 0;
     if (window->unknown_19b9_ == 1) {
@@ -552,7 +552,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     }
 
     if (window->messageFlags_195b_ & 0x40) {
-        func_0206b6b8((unsigned char*)window);
+        CenterMessageTextVertically_0206b6b8((unsigned char*)window);
     }
 
     if (window->unknown_19b8_) {
@@ -570,9 +570,9 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     unsigned char previousGlyphIndex;
     unsigned int typingPosition = window->typingPosition_78_;
     codeIndex = window->firstShownCodeIndex_74_;
-    unsigned int minCodeIndex = window->unknown_88_;
+    unsigned int firstReleasedCodeIndex = window->firstReleasedCodeIndex_88_;
     previousGlyphIndex = 0xff;
-    if (codeIndex < minCodeIndex) codeIndex = minCodeIndex;
+    if (codeIndex < firstReleasedCodeIndex) codeIndex = firstReleasedCodeIndex;
 
     unsigned char defaultWidth = GetFontDefaultWidth_02042648(window->font_19dc_);
     glyphY = lineYs[0] - window->scrollOffset_1868_;
@@ -695,22 +695,22 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     int textureTop = (int)(textureHeight * topFraction);
     float heightFraction = 1.0f - topFraction;
     textureTop = textureTop << 12;
-    func_020653e4(0, textureTop);
+    WriteTexCoords_020653e4(0, textureTop);
 
     unsigned int upperLeftVertexXY = ((unsigned int)(unsigned short)(int)(4096.0f * heightFraction)) << 16;
     *(volatile unsigned int*)0x0400048c = upperLeftVertexXY;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, textureTop);
+    WriteTexCoords_020653e4(0x100000, textureTop);
 
     unsigned int upperRightVertexXY = ((unsigned int)(unsigned short)(int)(4096.0f * heightFraction)) << 16;
     upperRightVertexXY |= 0x1000;
     *(volatile unsigned int*)0x0400048c = upperRightVertexXY;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0x100000, 0x80000);
+    WriteTexCoords_020653e4(0x100000, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0x1000;
     *(volatile unsigned int*)0x0400048c = 0;
-    func_020653e4(0, 0x80000);
+    WriteTexCoords_020653e4(0, 0x80000);
 
     *(volatile unsigned int*)0x0400048c = 0;
     *(volatile unsigned int*)0x0400048c = 0;

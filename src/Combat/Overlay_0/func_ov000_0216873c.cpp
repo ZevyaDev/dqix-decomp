@@ -57,7 +57,7 @@ struct Struct_02095924_2;
 struct Struct_02099950;
 extern "C" struct Struct_02095924_2* func_02011584(void* gameState);
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
-extern "C" void LoadZoneTriggers_0206461c(void* flagManager, struct Struct_02099950* currentMap);
+extern "C" void LoadZoneTriggers_0206461c(void* flagManager, struct Struct_02099950* mapListEntry);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 
 extern int gBattleEffectResourceIds_ov000_0218321c[];

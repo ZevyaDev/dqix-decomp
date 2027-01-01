@@ -3,18 +3,18 @@
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 
-// USA: func_0207d2c4
-extern "C" ARM int func_0207d2c4(int arg0, int arg1) {
-    if (arg1 < 0) {
+// USA: AddPartyGold_0207d2c4
+extern "C" ARM int AddPartyGold_0207d2c4(int itemContext, int goldAmount) {
+    if (goldAmount < 0) {
         return 0;
     }
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = (char*)GetParty_02010828(var0);
-    unsigned int var2 = 0x98967f;
-    if (var2 - arg1 >= *(unsigned int*)(var1 + 0xf6c)) {
-        *(unsigned int*)(var1 + 0xf6c) += arg1;
+    GameState* gameState = GameState::GetInstance();
+    char* party = (char*)GetParty_02010828(gameState);
+    unsigned int goldLimit = 0x98967f;
+    if (goldLimit - goldAmount >= *(unsigned int*)(party + 0xf6c)) {
+        *(unsigned int*)(party + 0xf6c) += goldAmount;
     } else {
-        *(unsigned int*)(var1 + 0xf6c) = var2;
+        *(unsigned int*)(party + 0xf6c) = goldLimit;
     }
     return 1;
 }

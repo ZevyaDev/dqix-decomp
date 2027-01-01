@@ -5,12 +5,12 @@ struct BGControlSave_02074bd0 {
     unsigned char isMainSaved_10_;
 };
 
-extern "C" void func_02074c18(struct BGControlSave_02074bd0*);
+extern "C" void WriteSavedMainBGControl_02074c18(struct BGControlSave_02074bd0*);
 
 // USA: RestoreMainBGControl_02074bd0
 extern "C" ARM void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* save) {
     if (save->isMainSaved_10_) {
-        func_02074c18(save);
+        WriteSavedMainBGControl_02074c18(save);
         save->isMainSaved_10_ = 0;
     }
 }

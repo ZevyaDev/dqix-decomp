@@ -3,19 +3,19 @@
 extern signed char data_020e8b25[];
 extern signed char gEquipmentBattleParamPairs_020e8b24[];
 
-// USA: func_02085230
-extern "C" ARM int func_02085230(unsigned char* arg0) {
-    int var0 = 0;
-    signed char var1;
-    while ((var1 = gEquipmentBattleParamPairs_020e8b24[var0 * 2]) != -1) {
-        signed char var2 = data_020e8b25[var0 + var0];
-        if (*(short*)(arg0 + (var2 << 5) + 0x1ac) > 0) {
-            int var3 = *(int*)(arg0 + var1 * 0x2c + 0x2f4);
-            if ((unsigned int)(var3 << 19) >> 31) {
+// USA: IsRoundEndHPRecoveryEquipmentEquipped_02085230
+extern "C" ARM int IsRoundEndHPRecoveryEquipmentEquipped_02085230(unsigned char* memberData) {
+    int i = 0;
+    signed char battleParamIndex;
+    while ((battleParamIndex = gEquipmentBattleParamPairs_020e8b24[i * 2]) != -1) {
+        signed char recordIndex = data_020e8b25[i + i];
+        if (*(short*)(memberData + (recordIndex << 5) + 0x1ac) > 0) {
+            int effectFlags = *(int*)(memberData + battleParamIndex * 0x2c + 0x2f4);
+            if ((unsigned int)(effectFlags << 19) >> 31) {
                 return 1;
             }
         }
-        var0++;
+        i++;
     }
     return 0;
 }
