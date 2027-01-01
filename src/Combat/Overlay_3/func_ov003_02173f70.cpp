@@ -1,11 +1,8 @@
 #include <globaldefs.h>
 #include "Combat/BattleHeapOwner.h"
 #include "Graphics/OBJSpriteSet.h"
-#if defined(jpn)
-#define data_ov003_02180cc8 data_ov003_0217ef40
-#endif
 extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490*, int, int, void*, SafeAllocator*, int, unsigned char);
-extern unsigned int data_ov003_02180cc8[2];
+extern unsigned int gShopTableInitFlags_ov003_02180cc8[2];
 
 #if defined(jpn)
 extern char data_ov003_0217ece4[];
@@ -28,13 +25,13 @@ extern "C" ARM void func_ov003_02173f70(Struct_ov003_02173f70* arg0, SafeAllocat
         InitYesNoWindow_020e2490(arg0->pYesNoWindow_0_, 0, 1, arg0->pSpriteList_82c_, arg1, 4, 0x40);
         static unsigned int sizes[6] = {0, 0x2800, 0x1e00, 0x400, 0x9800, 0x6000};
 #endif
-        if (!(data_ov003_02180cc8[1] & 1)) {
+        if (!(gShopTableInitFlags_ov003_02180cc8[1] & 1)) {
 #if defined(jpn)
             sizes[0] = 0x15c00;
 #else
             sizes[0] = 0x16a66;
 #endif
-            data_ov003_02180cc8[1] |= 1;
+            gShopTableInitFlags_ov003_02180cc8[1] |= 1;
         }
         for (unsigned char var0 = 0; var0 < 6; ++var0) {
             unsigned int var1 = sizes[var0];

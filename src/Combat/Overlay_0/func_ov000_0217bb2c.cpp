@@ -81,12 +81,12 @@ struct Struct_ov000_0217bb2c_2 {
     unsigned char isTargetListReopening_444_;
 };
 
-extern Struct_ov000_02184294_7 data_ov000_02184294;
+extern Struct_ov000_02184294_7 gBattleMenuContext_ov000_02184294;
 extern char gSoundEffectManager_02108760;
 
 // USA: UpdatePanelAllyTargetMenu_ov000_0217bb2c
 extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2c_2* panel, int panelCount, int enemyTargetCount) {
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     panel->allyTargetRow_21_ = GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
     panel->targetMemberIndex_2e_ = -1;
     if (panel->targetListPanelCount_441_ != panelCount) {
@@ -102,13 +102,13 @@ extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2
         int nextWindowId = -1;
         switch (panel->windowStack_10_[panel->windowStackTop_18_]) {
         case 0xf:
-            nextWindowId = UpdatePanelSpellMenu_ov000_0217b518(panel, data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_);
+            nextWindowId = UpdatePanelSpellMenu_ov000_0217b518(panel, gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_);
             break;
         case 0x10:
-            nextWindowId = UpdatePanelAbilityMenu_ov000_0217b6d0(panel, data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_);
+            nextWindowId = UpdatePanelAbilityMenu_ov000_0217b6d0(panel, gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_);
             break;
         case 0x11:
-            nextWindowId = UpdatePanelItemMenu_ov000_0217b8a4(panel, data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_);
+            nextWindowId = UpdatePanelItemMenu_ov000_0217b8a4(panel, gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_);
             break;
         }
         return nextWindowId;
@@ -146,7 +146,7 @@ extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2
         panel->allyTargetRow_21_ = -1;
         panel->targetMemberIndex_2e_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

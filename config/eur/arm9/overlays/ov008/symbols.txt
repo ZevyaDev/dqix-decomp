@@ -78,12 +78,12 @@ gBattleRecordsStringFileName_ov008_0218b455 kind:data(any) addr:0x0218b455
 gProfileTitlePathFormat_ov008_0218b465 kind:data(any) addr:0x0218b465
 gProfileTitleFileNameFormat_ov008_0218b47c kind:data(any) addr:0x0218b47c
 gEmptyString_ov008_0218b48f kind:data(any) addr:0x0218b48f
-data_ov008_0218b490 kind:data(any) addr:0x0218b490
+gDodgeAnimationName_ov008_0218b490 kind:data(any) addr:0x0218b490
 gStandAnimationName_ov008_0218b495 kind:data(any) addr:0x0218b495
 gProfileStringPath_ov008_0218b49b kind:data(any) addr:0x0218b49b
 gProfileStringFileName_ov008_0218b4b0 kind:data(any) addr:0x0218b4b0
 data_ov008_0218b4c1 kind:data(any) addr:0x0218b4c1
-data_ov008_0218b4c3 kind:data(any) addr:0x0218b4c3
+gValueTagPrefix_ov008_0218b4c3 kind:data(any) addr:0x0218b4c3
 gProfileTitlePathFormat_ov008_0218b4c8 kind:data(any) addr:0x0218b4c8
 gProfileTitleFileNameFormat_ov008_0218b4df kind:data(any) addr:0x0218b4df
 gPlayerDetailsStringPath_ov008_0218b4f2 kind:data(any) addr:0x0218b4f2

@@ -23,7 +23,7 @@ struct Struct_ov004_021707c8 {
  char unknown1_0_[8];
 #endif
  short* unknown_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
-extern struct Struct_ov004_021707c8 data_ov004_021707c8;
+extern struct Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 
 // USA: func_ov004_021560e8
 extern "C" ARM int func_ov004_021560e8(void* arg0) {
@@ -39,8 +39,8 @@ extern "C" ARM int func_ov004_021560e8(void* arg0) {
 #endif
     int var3 = GetMenuGridCursorIndex_ov023_021f9bc8(var0) + var2;
 
-    short var4 = data_ov004_021707c8.unknown_8_[var3];
-    struct AccoladeEntry_020a15bc_2* var5 = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, var4);
+    short var4 = gAccoladeList_ov004_021707c8.unknown_8_[var3];
+    struct AccoladeEntry_020a15bc_2* var5 = FindAccolade_020a15bc(gAccoladeList_ov004_021707c8.pAccoladeTable_c_, var4);
     if (!var5) return 0;
 
     unsigned int var6 = *(unsigned int*)var5 >> 30;

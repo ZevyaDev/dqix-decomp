@@ -17,7 +17,7 @@ struct Struct_02109404_5 {
     unsigned int pAllocator_c_;
 };
 extern struct Struct_02109404_5 data_02109404;
-extern int data_020f1444;
+extern int gQuestManagerScriptOpcodes_020f1444;
 
 struct Struct_0201f040 {
     int unknown_0_;
@@ -51,7 +51,7 @@ extern "C" ARM void RunZoneQuestScript_0209562c(struct Struct_02095578* questMan
         data_02109404.isAllQuestsIncluded_0_ = 0;
         struct Struct_0201f040 runner;
         ((Script*)&runner)->Initialize();
-        ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1444);
+        ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gQuestManagerScriptOpcodes_020f1444);
         ((Script*)((struct Struct_0201f040_2*)&runner))->Load(fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
     }

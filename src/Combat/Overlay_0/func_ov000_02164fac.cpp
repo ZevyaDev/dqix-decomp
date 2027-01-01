@@ -51,7 +51,7 @@ extern const char gCompanionStandRunAnimationPathFormat_ov000_0218399e[];
 extern const char gCharacterStandRunAnimationFileNameFormat_ov000_021839b8[];
 extern const char gCompanionBattleAnimationPathFormat_ov000_021839c0[];
 extern const char gCharacterBattleAnimationFileNameFormat_ov000_021839da[];
-extern const char data_ov000_021839e2[];
+extern const char gBACTExtension_ov000_021839e2[];
 extern const char gStandAnimationName_ov000_021839e8[];
 
 struct Struct_01ff91ac_11 { char unknown_0_[0x70]; };
@@ -244,7 +244,7 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
                 extraLoadInfo.unk_8 = length;
                 extraLoadInfo.fileData = outputBuffer;
                 partyMemberBase->obj3D_0_.LoadFromCCHROrCMOTArchive(&extraLoadInfo, NULL);
-                if (FindFilesInNarcBySubstring(outputBuffer, data_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
+                if (FindFilesInNarcBySubstring(outputBuffer, gBACTExtension_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
                     ParseBACTData_ov000_0216d1c4((int)(modelMemory + 0x540), (Struct_02013fb4*)modelBACTData, modelBACTSize, &firstBACTEntry);
                     SetCombatantFirstBACTEntry_ov000_02165480(partyMemberBase, firstBACTEntry);
                 }

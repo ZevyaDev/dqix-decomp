@@ -120,13 +120,13 @@ extern char gHeadMethodPrefix_ov031_0224c7a4[];
 extern char data_ov031_0224c7ac[];
 extern char gHTTPVersionSuffix_ov031_0224c7b0[];
 extern char gHostHeaderPrefix_ov031_0224c7bc[];
-extern char data_ov031_0224c7c4[];
-extern char data_ov031_0224c7c8[];
+extern char gHTTPLineBreak_ov031_0224c7c4[];
+extern char gHTTPHeaderValueSeparator_ov031_0224c7c8[];
 extern char gMultipartContentTypeHeaderPrefix_ov031_0224c7cc[];
 extern char gURLEncodedContentTypeHeader_ov031_0224c7fc[];
 extern char gContentLengthHeaderPrefix_ov031_0224c830[];
 extern char gFormDataDispositionHeaderPrefix_ov031_022494d8[];
-extern char data_ov031_0224c844[];
+extern char gFormFieldNameSuffix_ov031_0224c844[];
 extern char gBinaryContentHeader_ov031_02249500[];
 extern char gMultipartEndSuffix_ov031_0224c848[];
 extern char data_ov031_0224c850[];
@@ -295,17 +295,17 @@ extern "C" ARM void func_ov031_0224185c(void) {
         HTTP_SEND(gHostHeaderPrefix_ov031_0224c7bc, 6);
         var24 = var20->hostEndPosition_c_ - var3;
         if (var24 != 0) HTTP_SEND(var20->pURL_24_ + var3, var24);
-        HTTP_SEND(data_ov031_0224c7c4, 2);
+        HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
 
         {
             Struct_ov031_0224185c_4* var26 = RemoveFirstListEntry_ov031_0223ff38(&var20->pHeaders_34_);
             while (var26 != 0) {
                 var24 = GetStringLength_ov031_022415a8(var26->unknown_8_);
                 if (var24 != 0) HTTP_SEND(var26->unknown_8_, var24);
-                HTTP_SEND(data_ov031_0224c7c8, 2);
+                HTTP_SEND(gHTTPHeaderValueSeparator_ov031_0224c7c8, 2);
                 var24 = GetStringLength_ov031_022415a8(var26->unknown_c_);
                 if (var24 != 0) HTTP_SEND(var26->unknown_c_, var24);
-                HTTP_SEND(data_ov031_0224c7c4, 2);
+                HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
                 data_ov031_02290fc8(var26);
                 var26 = RemoveFirstListEntry_ov031_0223ff38(&var20->pHeaders_34_);
             }
@@ -340,7 +340,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 var18 += 0x18;
                 HTTP_SEND(gMultipartContentTypeHeaderPrefix_ov031_0224c7cc, 0x2c);
                 HTTP_SEND(var20->unknown_44_ + 2, 0x12);
-                HTTP_SEND(data_ov031_0224c7c4, 2);
+                HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
             } else {
                 while (var27 != 0) {
                     var18 = var18 + func_ov031_02242b5c(var27->unknown_8_) + 1;
@@ -354,24 +354,24 @@ extern "C" ARM void func_ov031_0224185c(void) {
             HTTP_SEND(gContentLengthHeaderPrefix_ov031_0224c830, 0x10);
             var3 = WriteDecimalDigits_ov031_02242dd4(var0, var18);
             if (var3 != 0) HTTP_SEND((char*)var0, var3);
-            HTTP_SEND(data_ov031_0224c7c4, 2);
+            HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
         }
-        HTTP_SEND(data_ov031_0224c7c4, 2);
+        HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
 
         if (var20->requestMethod_40_ == 1) {
             if (var11 != 0) {
                 Struct_ov031_0224185c_5* var29 = var20->pFormFields_38_;
                 while (var29 != 0) {
                     HTTP_SEND(var20->unknown_44_, 0x14);
-                    HTTP_SEND(data_ov031_0224c7c4, 2);
+                    HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
                     HTTP_SEND(gFormDataDispositionHeaderPrefix_ov031_022494d8, 0x26);
                     var24 = GetStringLength_ov031_022415a8(var29->unknown_8_);
                     if (var24 != 0) HTTP_SEND(var29->unknown_8_, var24);
-                    HTTP_SEND(data_ov031_0224c844, 3);
+                    HTTP_SEND(gFormFieldNameSuffix_ov031_0224c844, 3);
                     if (var29->unknown_14_ != 0) HTTP_SEND(gBinaryContentHeader_ov031_02249500, 0x4b);
-                    HTTP_SEND(data_ov031_0224c7c4, 2);
+                    HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
                     if (var29->valueLength_10_ != 0) HTTP_SEND(var29->unknown_c_, var29->valueLength_10_);
-                    HTTP_SEND(data_ov031_0224c7c4, 2);
+                    HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
                     if (var29 == var20->pFormFields_38_->unknown_0_) break;
                     var29 = var29->unknown_4_;
                 }

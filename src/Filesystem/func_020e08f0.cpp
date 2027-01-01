@@ -2,7 +2,7 @@
 #include "Resource/StringList.h"
 
 #if defined(jpn)
-extern const char* data_020f2bcc;
+extern const char* gItemFileNamesPath_020f2a40;
 extern "C" void* func_020e0968(const char* arg0, unsigned int* arg1);
 
 // JPN: func_020e08f0
@@ -13,7 +13,7 @@ extern "C" ARM void* func_020e08f0(int arg0, unsigned int* arg1) {
     char var0[0x20] = {0};
     if (arg0 == 9)
         arg0 = 8;
-    GetStringFromNAT(var0, data_020f2bcc, arg0, 0, true);
+    GetStringFromNAT(var0, gItemFileNamesPath_020f2a40, arg0, 0, true);
     return func_020e0968(var0, arg1);
 }
 #endif

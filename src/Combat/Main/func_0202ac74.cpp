@@ -8,7 +8,7 @@ extern "C" void LoadPrintGlyphTiles_0202ab34(void* firstCharacter, int glyphCoun
 extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int size);
 extern "C" void func_020ca458(int a, void* ptr, int size);
 
-extern char data_020ef788;
+extern char gPrintParenthesisGlyphCharacter_020ef788;
 extern char gPrintDigitGlyphCharacter_020ef78b;
 extern char gPrintEqualsGlyphCharacter_020ef78e;
 extern char gPrintUppercaseGlyphCharacter_020ef791;
@@ -20,7 +20,7 @@ extern char gPrintScreenBuffer_020fe9cc;
 
 // USA: InitPrintTextGraphics_0202ac74
 extern "C" ARM void InitPrintTextGraphics_0202ac74() {
-    LoadPrintGlyphTiles_0202ab34(&data_020ef788, 0x2, 0x28);
+    LoadPrintGlyphTiles_0202ab34(&gPrintParenthesisGlyphCharacter_020ef788, 0x2, 0x28);
     LoadPrintGlyphTiles_0202ab34(&gPrintDigitGlyphCharacter_020ef78b, 0xc, 0x30);
     LoadPrintGlyphTiles_0202ab34(&gPrintEqualsGlyphCharacter_020ef78e, 0x1, 0x3d);
     LoadPrintGlyphTiles_0202ab34(&gPrintUppercaseGlyphCharacter_020ef791, 0x1a, 0x41);

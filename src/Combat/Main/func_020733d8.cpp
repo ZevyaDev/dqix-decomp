@@ -17,7 +17,6 @@
 #endif
 
 #if defined(jpn)
-#define data_020e88a8 data_020e89bc
 struct Struct_020733d8_2;
 enum { Enum_020733d8_24 = 0x14, Enum_020733d8_96 = 0x5c };
 #else
@@ -63,7 +62,7 @@ extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId,
 extern "C" int rand(void);
 
 struct Struct_020e88a8 { int objectIndices_0_[4]; };
-extern struct Struct_020e88a8 data_020e88a8;
+extern struct Struct_020e88a8 gInitialTriedTargetObjectIndices_020e88a8;
 
 struct Struct_020733d8_3 { int coordinates_0_[3]; };
 
@@ -132,7 +131,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
     void* encounterGroup = 0;
     __clear(&spawnPosition, sizeof(spawnPosition));
 
-    struct Struct_020e88a8 triedTargets = data_020e88a8;
+    struct Struct_020e88a8 triedTargets = gInitialTriedTargetObjectIndices_020e88a8;
     int triedTargetCount;
     int targetObjectIndex = -1;
     int spawnNodeId = -1;

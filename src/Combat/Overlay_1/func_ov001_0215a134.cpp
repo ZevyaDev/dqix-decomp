@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov001_02164ca4 data_ov001_02166270
-#define data_ov028_021d9aa0 data_ov028_021da400
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
 #define func_ov015_02191f04 func_ov015_02192a48
@@ -38,7 +36,7 @@ struct Struct_020130a8;
 typedef int (*Type_020130a8)(struct Struct_ov001_02159ef0* node, struct Struct_ov001_0215a134_2* actor);
 
 extern struct Struct_020130a8* gEventObjectSlots_ov001_02165884;
-extern Type_020130a8 data_ov001_02164ca4[];
+extern Type_020130a8 gEventActorCommandHandlers_ov001_02164ca4[];
 
 extern "C" int GetEventActorPosition_ov001_02164418(struct Struct_020130a8* eventObjectSlots, int actorIndex, Vector3fix* outPosition);
 extern "C" int GetEventActorRotation_ov001_021644c8(struct Struct_020130a8* eventObjectSlots, int actorIndex, Vector3fix* outRotation);
@@ -104,7 +102,7 @@ extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134
         command = *firstCommandLink;
         while (command != NULL) {
             if (command->unknown_0_ > 0 && command->unknown_0_ < 0x1a) {
-                if (data_ov001_02164ca4[command->unknown_0_](command, actorState) != 0) {
+                if (gEventActorCommandHandlers_ov001_02164ca4[command->unknown_0_](command, actorState) != 0) {
                     break;
                 }
             } else {

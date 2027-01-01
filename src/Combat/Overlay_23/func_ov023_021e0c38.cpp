@@ -14,7 +14,7 @@ extern int gItemInfoArchivePath_020f2a1c;
 #if defined(jpn)
 extern int data_020f2c9c;
 #else
-extern int data_020f2a20;
+extern int gItemMonsterNamesFileName_020f2a20;
 #endif
 
 
@@ -30,7 +30,7 @@ extern "C" ARM int QueueItemInfoPanelMonsterNamesLoad_ov023_021e0c38(void* panel
 #if defined(jpn)
     *(int*)((char*)panel + Enum_ov023_021e0c38_1740) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(gItemInfoArchivePath_jpn_020f2cb0), (const char*)(data_020f2c9c), (SafeAllocator*)(0));
 #else
-    *(int*)((char*)panel + Enum_ov023_021e0c38_1872) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(gItemInfoArchivePath_020f2a1c), (const char*)(data_020f2a20), (SafeAllocator*)(0));
+    *(int*)((char*)panel + Enum_ov023_021e0c38_1872) = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(gItemInfoArchivePath_020f2a1c), (const char*)(gItemMonsterNamesFileName_020f2a20), (SafeAllocator*)(0));
 #endif
 
     return 0x3;

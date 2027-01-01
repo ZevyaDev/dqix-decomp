@@ -111,18 +111,16 @@ extern "C" void* GetResources_0200fb8c(int*);
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
 
-extern char data_ov003_0217fca0[];
+extern char gVocationLevelDataPathFormat_ov003_0217fca0[];
 extern char gVocationDisplayBGPath_ov003_0217fcb5[];
 extern char gVocationDisplayBGFileName_ov003_0217fcc7[];
 extern char gVocationDescriptionFormat_ov003_0217fcd5[];
-extern char data_ov003_0217fcde[];
-extern short data_ov003_0217f288[];
+extern char gEmptyLayoutGroupText_ov003_0217fcde[];
+extern short gVocationStatLayoutGroupIds_ov003_0217f288[];
 
 #if defined(jpn)
-#define data_ov003_0217fca0 data_ov003_0217e520
-#define data_ov003_0217f288 data_ov003_0217df8c
-extern char data_ov003_0217e520[];
-extern short data_ov003_0217df8c[];
+extern char gVocationLevelDataPathFormat_ov003_0217fca0[];
+extern short gVocationStatLayoutGroupIds_ov003_0217f288[];
 #endif
 
 #define CAP999(x) ((x) > 999 ? 999 : (x))
@@ -136,7 +134,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
     if (vocationDisplay->step_5c_ == 0) {
         char var1[0x18];
         __clear(var1, 0x18);
-        sprintf(var1, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
+        sprintf(var1, gVocationLevelDataPathFormat_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
         vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)var0)->QueueLoadFile(var1, (SafeAllocator*)0);
         vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)var0)->QueueLoadFile(gVocationDisplayBGPath_ov003_0217fcb5, (SafeAllocator*)0);
         vocationDisplay->step_5c_++;
@@ -233,8 +231,8 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 var4[6] = CAP999(GetSkillMagicalMightBonus_0208623c(var11) + var14->levelStats_8_[2].unknown_0_0_ + var26[2].unknown_0_0_);
                 var4[7] = CAP999(GetSkillMaxHPBonus_020862a8(var11) + var14->levelStats_8_[2].unknown_1_2_ + var26[2].unknown_1_2_);
                 var4[8] = CAP999(GetSkillMaxMPBonus_02086314(var11) + var14->levelStats_8_[2].unknown_2_4_ + var26[2].unknown_2_4_);
-                for (unsigned char var27 = 0; data_ov003_0217f288[var27] >= 0; var27++) {
-                    SetLayoutGroupNumber_ov023_021e24b0(var13, data_ov003_0217f288[var27], var4[var27], 8, 0xf, 1, 3, 0, 0);
+                for (unsigned char var27 = 0; gVocationStatLayoutGroupIds_ov003_0217f288[var27] >= 0; var27++) {
+                    SetLayoutGroupNumber_ov023_021e24b0(var13, gVocationStatLayoutGroupIds_ov003_0217f288[var27], var4[var27], 8, 0xf, 1, 3, 0, 0);
                 }
                 var13->pTextWindow_4_ = &var2;
                 var13->unknown_12_ = 1;
@@ -268,7 +266,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
     if (vocationDisplay->step_5c_ == 0) {
         char filename[0x18];
         __clear(filename, 0x18);
-        sprintf(filename, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
+        sprintf(filename, gVocationLevelDataPathFormat_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
         vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(filename, (SafeAllocator*)0);
         vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2(gVocationDisplayBGPath_ov003_0217fcb5, gVocationDisplayBGFileName_ov003_0217fcc7, (SafeAllocator*)0);
         vocationDisplay->step_5c_++;
@@ -360,9 +358,9 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 sprintf(description, gVocationDescriptionFormat_ov003_0217fcd5, descriptionStart, descriptionMiddle, descriptionEnd);
                 func_02046608(GetMessageWindow_020421a0(), 0xc, description, text, 0xdc, 0, 1);
                 SetLayoutGroupText_ov023_021e23d0(layout, 7, (int)text, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)data_ov003_0217fcde, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(layout, 9, (int)data_ov003_0217fcde, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(layout, 0x14, (int)data_ov003_0217fcde, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)gEmptyLayoutGroupText_ov003_0217fcde, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 9, (int)gEmptyLayoutGroupText_ov003_0217fcde, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 0x14, (int)gEmptyLayoutGroupText_ov003_0217fcde, 0xc, 0xf);
                 int seedBonusOffset = (requestedVocation & 0xff) * 0xc;
                 unsigned char* seedBonuses = memberData + 0x850;
                 struct Struct_ov003_021539a0_3* seedBonus = (struct Struct_ov003_021539a0_3*)(seedBonuses + seedBonusOffset);
@@ -375,8 +373,8 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 stats[6] = CAP999(GetSkillMagicalMightBonus_0208623c(memberData) + levelEntries->levelStats_8_[2].unknown_0_0_ + seedBonus[2].unknown_0_0_);
                 stats[7] = CAP999(GetSkillMaxHPBonus_020862a8(memberData) + levelEntries->levelStats_8_[2].unknown_1_2_ + seedBonus[2].unknown_1_2_);
                 stats[8] = CAP999(GetSkillMaxMPBonus_02086314(memberData) + levelEntries->levelStats_8_[2].unknown_2_4_ + seedBonus[2].unknown_2_4_);
-                for (unsigned char i = 0; data_ov003_0217f288[i] >= 0; i++) {
-                    SetLayoutGroupNumber_ov023_021e24b0(layout, data_ov003_0217f288[i], stats[i], 8, 0xf, 1, 3, 0, 0);
+                for (unsigned char i = 0; gVocationStatLayoutGroupIds_ov003_0217f288[i] >= 0; i++) {
+                    SetLayoutGroupNumber_ov023_021e24b0(layout, gVocationStatLayoutGroupIds_ov003_0217f288[i], stats[i], 8, 0xf, 1, 3, 0, 0);
                 }
                 layout->pTextWindow_4_ = &textWindow;
                 layout->unknown_12_ = 1;

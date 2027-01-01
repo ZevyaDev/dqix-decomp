@@ -11,9 +11,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov000_02183aa5 data_ov000_02184bd8
-#define data_ov000_02183abe data_ov000_02184bf1
-#define data_ov000_02183014 data_ov000_021840cc
 enum { Enum_ov000_02166e5c_724 = 0x2c8 };
 #else
 enum { Enum_ov000_02166e5c_724 = 0x2d4 };
@@ -141,9 +138,9 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void InitPartyMemberCombatStats_0208936c(char*, char*, char*);
 extern "C" void SetPartyOrder_020114c0(char*, int, void*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
-extern const char data_ov000_02183aa5[], data_ov000_021839e2[], data_ov000_02183abe[];
+extern const char gAquilaModelPath_ov000_02183aa5[], gBACTExtension_ov000_021839e2[], gAquilaBattleAnimationPath_ov000_02183abe[];
 extern const char gStringFormat_020ef078[];
-extern const Struct_ov000_02183014 data_ov000_02183014;
+extern const Struct_ov000_02183014 gAquilaBattlePartyOrder_ov000_02183014;
 
 // USA: AddAquilaToBattle_ov000_02166e5c
 extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* battleScene) {
@@ -164,7 +161,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     ((TextureArena*)(blocks_3.textureArena_0_))->Restore();
     BackgroundLoader::AddLockGlobal();
     unsigned int fileSize;
-    if (!LoadFileIntoMemory(data_ov000_02183aa5, g_fileScratchSpace, &fileSize)) {
+    if (!LoadFileIntoMemory(gAquilaModelPath_ov000_02183aa5, g_fileScratchSpace, &fileSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -189,12 +186,12 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     SetCombatantBattleState_02049c88(aquila, &battleScene->secondBattleState_5cac_);
     const void* bactData;
     unsigned int bactSize;
-    if (FindFilesInNarcBySubstring(g_fileScratchSpace, data_ov000_021839e2, &bactData, &bactSize, 1)) {
+    if (FindFilesInNarcBySubstring(g_fileScratchSpace, gBACTExtension_ov000_021839e2, &bactData, &bactSize, 1)) {
         int firstBACTEntry = 0;
         ParseBACTData_ov000_0216d1c4((int)allocator, (Struct_02013fb4*)bactData, bactSize, &firstBACTEntry);
         SetCombatantFirstBACTEntry_ov000_02165480(aquila, firstBACTEntry);
     }
-    if (!LoadFileIntoMemory(data_ov000_02183abe, g_fileScratchSpace, &fileSize)) {
+    if (!LoadFileIntoMemory(gAquilaBattleAnimationPath_ov000_02183abe, g_fileScratchSpace, &fileSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -254,7 +251,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     Struct_ov000_02166e5c_6* attachedMemberData = aquila->pPartyMemberData_150_;
     if (attachedMemberData) attachedMemberData->npcCompanionKind_56b_0_ = (unsigned char)npcCompanionKind;
     int count = 2;
-    Struct_ov000_02183014 partyOrder = data_ov000_02183014;
+    Struct_ov000_02183014 partyOrder = gAquilaBattlePartyOrder_ov000_02183014;
     SetPartyOrder_020114c0((char*)gameState, count, &partyOrder);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x400000);
     BackgroundLoader::RemoveLockGlobal();

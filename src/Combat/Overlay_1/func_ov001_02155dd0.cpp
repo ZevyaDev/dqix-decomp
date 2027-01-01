@@ -61,7 +61,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 
-extern char data_ov001_02164c4a[];
+extern char gNPCSpriteFileNameFormat_ov001_02164c4a[];
 extern char gSoundEffectManager_02108760[];
 extern char gMusicManager_02109bf4[];
 
@@ -128,7 +128,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
 
     npcIndex = 0;
     spriteFileName = spriteFileNameBuffer;
-    spriteFileNameFormat = data_ov001_02164c4a;
+    spriteFileNameFormat = gNPCSpriteFileNameFormat_ov001_02164c4a;
     for (; npcIndex < 0x20; npcIndex++) {
         int* npc = (int*)GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, npcIndex);
         if (npc != 0) {

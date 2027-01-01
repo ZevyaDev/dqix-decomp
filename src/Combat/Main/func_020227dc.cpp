@@ -66,12 +66,12 @@ extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInvalidationCleared);
 
-extern char data_020ef67c;
-extern int data_020ef460;
-extern char data_020ef692;
-extern char data_020ef69f;
-extern int data_020ef498;
-extern char data_020ef6b5;
+extern char gWorldMapSpritePath_020ef67c;
+extern int gSubScreenMapFilePaths_020ef460;
+extern char gWorldMapImageFileName_020ef692;
+extern char gWorldMapScriptPath_020ef69f;
+extern int gWorldMapScriptOpcodes_020ef498;
+extern char gEmptyString_020ef6b5;
 
 #if defined(jpn)
 enum { Enum_020227dc_172 = 0xac, Enum_020227dc_0_2 = 4 };
@@ -101,9 +101,9 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     if (subScreenDisplay->step_9c2_ == 0) {
         FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
-        subScreenDisplay->worldMapSpriteLoadTaskId_a24_ = loader->QueueLoadFile(&data_020ef67c, 0);
-        subScreenDisplay->worldMapImageLoadTaskId_a20_ = loader->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_020ef460 + 8 - Enum_020227dc_0_2)), &data_020ef692, 0);
-        subScreenDisplay->worldMapScriptLoadTaskId_a28_ = loader->QueueLoadFile(&data_020ef69f, 0);
+        subScreenDisplay->worldMapSpriteLoadTaskId_a24_ = loader->QueueLoadFile(&gWorldMapSpritePath_020ef67c, 0);
+        subScreenDisplay->worldMapImageLoadTaskId_a20_ = loader->QueueLoadFileInGP2((const char*)(*(int*)((char*)&gSubScreenMapFilePaths_020ef460 + 8 - Enum_020227dc_0_2)), &gWorldMapImageFileName_020ef692, 0);
+        subScreenDisplay->worldMapScriptLoadTaskId_a28_ = loader->QueueLoadFile(&gWorldMapScriptPath_020ef69f, 0);
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
         return;
     }
@@ -169,7 +169,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     data_020fdc4c.pSubScreenDisplay_10_ = subScreenDisplay;
     data_020fdc4c.pAllocator_8_ = allocator;
     ((Script*)&script)->Initialize();
-    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020ef498);
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gWorldMapScriptOpcodes_020ef498);
     ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)fileData, (int)length);
     ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
 
@@ -177,7 +177,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
         subScreenDisplay->isMinimapNameChanged_12_ = 1;
         subScreenDisplay->hasLoadedTreasureMarkers_779_ = 0;
         subScreenDisplay->isTreasureMarkerShown_9ba_ = 0;
-        strcpy(subScreenDisplay->minimapName_2_, &data_020ef6b5);
+        strcpy(subScreenDisplay->minimapName_2_, &gEmptyString_020ef6b5);
     }
 
     BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapScriptLoadTaskId_a28_);

@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Resource/StringList.h"
 
-#if defined(jpn)
-#define data_ov000_021834e0 data_ov000_02184560
-#endif
 struct Struct_0201099c_3;
 
 extern "C" int func_020420e8(const char* arg0, int arg1);
@@ -14,7 +11,7 @@ extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 
-extern int data_ov000_021834e0[6];
+extern int gBattleTacticMenuOrder_ov000_021834e0[6];
 
 // USA: BuildBattleTacticsMenuText_ov000_02177ac8
 extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, char* textBuffer) {
@@ -43,7 +40,7 @@ extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, ch
     }
     AppendCursorTag_02041ea4(textBuffer, tacticRow);
     for (int i = 0; i < 6; i++) {
-        int tactic = data_ov000_021834e0[i];
+        int tactic = gBattleTacticMenuOrder_ov000_021834e0[i];
         AppendMenuEntry_02041b70(textBuffer, tactic, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(tactic + 30014))));
         if (i == 5) {
             break;

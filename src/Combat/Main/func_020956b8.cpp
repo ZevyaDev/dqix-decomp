@@ -23,7 +23,7 @@ struct Struct_0201f040_3;
 extern short gLookedUpQuestId_020f13d8;
 extern const char gQuestRecordsPath_020f1474[];
 extern Script::OpcodeLookupEntry gQuestRecordScriptOpcodes_020f141c[];
-extern Script::OpcodeLookupEntry data_020f1444[];
+extern Script::OpcodeLookupEntry gQuestManagerScriptOpcodes_020f1444[];
 extern char gQuestMessageCountScriptOpcodes_020f13dc[];
 
 // USA: LoadQuestRecords_020956b8
@@ -69,7 +69,7 @@ extern "C" ARM void RunQuestCancelScript_0209576c(Struct_020956b8* questManager,
         gLookedUpQuestId_020f13d8 = -1;
         Script runner;
         runner.Initialize();
-        runner.SetOpcodeLookup(data_020f1444);
+        runner.SetOpcodeLookup(gQuestManagerScriptOpcodes_020f1444);
         runner.Load(fileData, fileSize);
         runner.Execute();
     }

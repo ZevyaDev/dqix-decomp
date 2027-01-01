@@ -63,11 +63,11 @@ extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInvalidationCleared);
 
-extern const char* data_020ef460[];
-extern char data_020ef598;
-extern char data_020ef5a5;
-extern Script::OpcodeLookupEntry data_020ef4e8[];
-extern char data_020ef5b9;
+extern const char* gSubScreenMapFilePaths_020ef460[];
+extern char gShipMapPositionsFileName_020ef598;
+extern char gMinimapSpritePath_020ef5a5;
+extern Script::OpcodeLookupEntry gMapNameScriptOpcodes_020ef4e8[];
+extern char gMinimapImageFileNameFormat_020ef5b9;
 
 static inline SafeAllocator* inline_02021578(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
@@ -106,15 +106,15 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
 #if !defined(jpn)
         loader->AddFence();
         subScreenDisplay->mapNameLoadTaskId_9f8_ = loader->QueueLoadFileInGP2(
-            data_020ef460[1],
-            data_020ef460[0], (SafeAllocator*)0);
+            gSubScreenMapFilePaths_020ef460[1],
+            gSubScreenMapFilePaths_020ef460[0], (SafeAllocator*)0);
 #endif
         loader->AddFence();
         subScreenDisplay->minimapScriptLoadTaskId_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
         subScreenDisplay->shipMapPositionsLoadTaskId_a30_ = loader->QueueLoadFileInGP2(
-            data_020ef460[REGION_VALUE(1, 2)],
-            &data_020ef598, (SafeAllocator*)0);
-        subScreenDisplay->minimapSpriteLoadTaskId_9cc_ = loader->QueueLoadFile(&data_020ef5a5, (SafeAllocator*)0);
+            gSubScreenMapFilePaths_020ef460[REGION_VALUE(1, 2)],
+            &gShipMapPositionsFileName_020ef598, (SafeAllocator*)0);
+        subScreenDisplay->minimapSpriteLoadTaskId_9cc_ = loader->QueueLoadFile(&gMinimapSpritePath_020ef5a5, (SafeAllocator*)0);
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
 #if !defined(jpn)
     } else if (step == 1) {
@@ -127,7 +127,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         subScreenDisplay->mapNameScrollWaitCount_bee_ = 0;
         loader->GetLoadedFileByID(subScreenDisplay->mapNameLoadTaskId_9f8_, &fileData, &length);
         runner.Initialize();
-        runner.SetOpcodeLookup(data_020ef4e8);
+        runner.SetOpcodeLookup(gMapNameScriptOpcodes_020ef4e8);
         runner.Load(fileData, length);
         runner.Execute();
         const char* mapName = data_020fdc4c.pMapName_4_;
@@ -199,14 +199,14 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
             ClearTreasureMarkers_02026644((char*)subScreenDisplay);
         }
         loader->AddFence();
-        sprintf(imageInnerFile, &data_020ef5b9, subScreenDisplay->backgroundImageName_548_);
+        sprintf(imageInnerFile, &gMinimapImageFileNameFormat_020ef5b9, subScreenDisplay->backgroundImageName_548_);
         subScreenDisplay->backgroundImageLoadTaskId_9d4_ = loader->QueueLoadFileInGP2(
-            data_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
+            gSubScreenMapFilePaths_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
         for (imageIndex = 0; imageIndex < subScreenDisplay->imageCount_24_; imageIndex++) {
-            sprintf(imageInnerFile, &data_020ef5b9,
+            sprintf(imageInnerFile, &gMinimapImageFileNameFormat_020ef5b9,
                     (subScreenDisplay->pImages_20_)[imageIndex].pName_4_);
             subScreenDisplay->imageLoadTaskIds_9d8_[imageIndex] = loader->QueueLoadFileInGP2(
-                data_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
+                gSubScreenMapFilePaths_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
         }
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     }

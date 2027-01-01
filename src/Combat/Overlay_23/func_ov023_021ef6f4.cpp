@@ -38,7 +38,7 @@ struct Struct_ov023_021ef6f4 { char unknown_0_[0x23ec]; ActiveGrottoClass grotto
 struct Struct_ov023_021ef6f4_2 { char* pName_0_; };
 extern "C" Struct_ov023_021eeaac_2* _ZZ21inline_ov023_021f4c04vE1s;
 extern char gMusicManager_02109bf4[] __attribute__((aligned(4)));
-extern char data_ov023_021fe258[];
+extern char gStandAnimationName_ov023_021fe258[];
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
@@ -129,7 +129,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
             Vector3fix_Add(&bossCenter, &boss->position_, &bossCenter);
             radiusSum += boss->GetRadius();
             if (tallestHeight < boss->GetHeight()) tallestHeight = boss->GetHeight();
-            boss->MaybeSetRegularAnimation(data_ov023_021fe258, 8);
+            boss->MaybeSetRegularAnimation(gStandAnimationName_ov023_021fe258, 8);
             boss->TransitionInheritedAlpha(31, 200);
             boss->MakeVisible();
             SetCombatantOnBattlefield_02049f28((unsigned char*)boss);

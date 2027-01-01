@@ -22,7 +22,7 @@ struct Struct_ov000_02184294_3 {
     struct Struct_ov000_0217b380_2* pBattleUI_8_;
 #endif
 };
-extern struct Struct_ov000_02184294_3 data_ov000_02184294;
+extern struct Struct_ov000_02184294_3 gBattleMenuContext_ov000_02184294;
 
 struct Struct_0205c570;
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
@@ -52,15 +52,15 @@ struct Struct_ov000_0217b380 {
 
 // USA: UpdatePanelEnemyTargetMenu_ov000_0217b380
 extern "C" ARM int UpdatePanelEnemyTargetMenu_ov000_0217b380(struct Struct_ov000_0217b380* panel, int panelCount, int enemyTargetCount) {
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     int cursorIndex = GetCursorIndex_0205d794(panel->pWindowManager_38_);
     panel->enemyTargetSlot_1d_ = cursorIndex;
     int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
     int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
     if (isConfirmed) {
         if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) {
-            int groupIndex = GetEnemyTargetGroupIndex_ov000_021761c8((char*)data_ov000_02184294.pBattleUI_8_, cursorIndex);
-            int enemyCount = CountListedEnemiesInGroup_ov000_02175348(data_ov000_02184294.pBattleUI_8_, groupIndex);
+            int groupIndex = GetEnemyTargetGroupIndex_ov000_021761c8((char*)gBattleMenuContext_ov000_02184294.pBattleUI_8_, cursorIndex);
+            int enemyCount = CountListedEnemiesInGroup_ov000_02175348(gBattleMenuContext_ov000_02184294.pBattleUI_8_, groupIndex);
             panel->enemyTargetSlot_1d_ = NextRandomMax(GetBTRandom(), enemyCount * 100) / 100 + (signed char)cursorIndex;
         }
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -73,8 +73,8 @@ extern "C" ARM int UpdatePanelEnemyTargetMenu_ov000_0217b380(struct Struct_ov000
         panel->windowStackTop_18_--;
         panel->enemyTargetSlot_1d_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
-                            data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
+                            gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

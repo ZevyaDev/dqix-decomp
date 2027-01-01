@@ -79,7 +79,7 @@ data_ov009_0218bc20 kind:data(any) addr:0x0218bc20
 gCharacterCreationStringPath_ov009_0218acb0 kind:data(any) addr:0x0218bc25
 gCharacterModelArchivePath_ov009_0218acd9 kind:data(any) addr:0x0218bc3e
 data_ov009_0218bc59 kind:data(any) addr:0x0218bc59
-data_ov009_0218ad2c kind:data(any) addr:0x0218bc5c
+gVocationLevelDataPathFormat_ov009_0218ad2c kind:data(any) addr:0x0218bc5c
 data_ov009_0218bc71 kind:data(any) addr:0x0218bc71
 data_ov009_0218bc73 kind:data(any) addr:0x0218bc73
 data_ov009_0218bc76 kind:data(any) addr:0x0218bc76

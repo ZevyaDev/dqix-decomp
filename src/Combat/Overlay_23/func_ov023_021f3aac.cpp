@@ -109,9 +109,9 @@ extern "C" Struct_ov023_021f3aac_3* _ZZ21inline_ov023_021f4c04vE1s;
 #if defined(jpn)
 extern const char data_ov023_021fd533[];
 #endif
-extern const char data_ov023_021fe316[];
-extern const char data_ov023_021fe2a0[];
-extern const char data_ov023_021fe2b7[];
+extern const char gBattleAccoladeScriptPath_ov023_021fe316[];
+extern const char gProfileTitlePathFormat_ov023_021fe2a0[];
+extern const char gProfileTitleFileNameFormat_ov023_021fe2b7[];
 
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -158,7 +158,7 @@ extern "C" ARM int UpdateBattleEndAccoladePhase_ov023_021f3aac(Struct_ov023_021f
         }
         battleScene->isDisconnectHeld_77d1_ = 1;
         battleScene->pSelectionScript_55c4_ = NULL;
-        phaseState->loadTaskId_4_ = backgroundLoader->QueueLoadFile(data_ov023_021fe316, NULL);
+        phaseState->loadTaskId_4_ = backgroundLoader->QueueLoadFile(gBattleAccoladeScriptPath_ov023_021fe316, NULL);
         phaseState->state_0_++;
     }
     else if (state == 1)
@@ -244,8 +244,8 @@ extern "C" ARM int UpdateBattleEndAccoladePhase_ov023_021f3aac(Struct_ov023_021f
             __clear(gp2Path, sizeof(gp2Path));
             char innerFilePath[0x20];
             __clear(innerFilePath, sizeof(innerFilePath));
-            sprintf(gp2Path, data_ov023_021fe2a0, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
-            sprintf(innerFilePath, data_ov023_021fe2b7, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
+            sprintf(gp2Path, gProfileTitlePathFormat_ov023_021fe2a0, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
+            sprintf(innerFilePath, gProfileTitleFileNameFormat_ov023_021fe2b7, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
             void* natData = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&length));
             if (natData != NULL)
                 stringList.LoadSubsetFromMemory((SafeAllocator*)(&battleScene->workAllocator_30_), (void*)(natData), length, (const short*)(accoladeIds), (unsigned short)idCount);

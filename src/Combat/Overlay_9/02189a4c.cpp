@@ -70,7 +70,7 @@ struct Struct_ov009_02189a4c {
     unsigned char isNextWordAdjacent_4_;
     unsigned char isOpen_5_;
 };
-extern const char* data_020f285c;
+extern const char* gBannedWordPatternPath_020f285c;
 extern const char* gBannedWordListPath_020f2858;
 extern char gCentSignReplacementText_ov009_0218aca0[];
 extern "C" void InitBannedWordChecker_ov009_021847ec(Struct_ov009_02189a4c_5*);
@@ -113,7 +113,7 @@ extern "C" ARM void CheckCompanionCreationName_ov009_02189a4c(Struct_ov009_02184
         InitBannedWordChecker_ov009_021847ec((&menu->bannedWordChecker_fc_));
     fileSizes[0] = 0;
     fileSizes[1] = 0;
-    LoadFileIntoMemory(data_020f285c, g_fileScratchSpace, &fileSizes[0]);
+    LoadFileIntoMemory(gBannedWordPatternPath_020f285c, g_fileScratchSpace, &fileSizes[0]);
     unsigned int wordListOffset = (fileSizes[0] + 511) & ~511;
     LoadFileIntoMemory(gBannedWordListPath_020f2858, g_fileScratchSpace + wordListOffset, &fileSizes[1]);
     ((StringList*)(&menu->bannedWordChecker_fc_.stringList_0_))->Reset();

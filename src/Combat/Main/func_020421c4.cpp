@@ -63,7 +63,7 @@ void* data_02107750;
 int gMessageWindowSoundHandle_02107820;
 void* data_02107748;
 void* data_02107744;
-void* data_02107800;
+void* gMessageWindowBuffers_02107800;
 void* data_0210777c;
 
 extern SafeAllocator gMessageWindowSpriteAllocator_0210783c;
@@ -82,7 +82,7 @@ extern "C" void func_020952e4(int);
 extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
 
 inline void inline_020421c4(void* arg0, void* arg1, unsigned int arg2) {
-    data_02107800 = arg0;
+    gMessageWindowBuffers_02107800 = arg0;
     Script var0;
     var0.Initialize();
     var0.SetOpcodeLookup(data_020efe20);
@@ -231,7 +231,7 @@ struct Struct_02107800 {
     void* pGlyphText_28_;
 };
 
-extern struct Struct_02107800 data_02107800;
+extern struct Struct_02107800 gMessageWindowBuffers_02107800;
 extern SafeAllocator gMessageWindowSpriteAllocator_0210783c;
 extern char data_020f000b;
 extern char data_020f0023;
@@ -261,15 +261,15 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
 
     allocation = allocator->Allocate(0x400);
     gMessageWindowSpriteAllocator_0210783c.CreateTypeA(allocation, 0x400);
-    data_02107800.pMessageWindow_1c_ = (struct Struct_020421c4_5*)allocator->Allocate(0x1e2c);
-    data_02107800.pScreenBuffer_0_ = allocator->Allocate(0xf99);
-    data_02107800.pMessageWindow_1c_->unknown_34_ = allocator->Allocate(0xe0);
-    data_02107800.pMessageText_14_ = allocator->Allocate(0x960);
-    data_02107800.pGlyphCodes_8_ = allocator->Allocate(0x280);
-    data_02107800.pGlyphText_28_ = allocator->Allocate(0x280);
-    data_02107800.pTextBuffer_24_ = allocator->Allocate(0x960);
-    data_02107800.pWorkBuffer_18_ = allocator->Allocate(0x960);
-    data_02107800.pSecondWorkBuffer_c_ = allocator->Allocate(0x960);
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_ = (struct Struct_020421c4_5*)allocator->Allocate(0x1e2c);
+    gMessageWindowBuffers_02107800.pScreenBuffer_0_ = allocator->Allocate(0xf99);
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->unknown_34_ = allocator->Allocate(0xe0);
+    gMessageWindowBuffers_02107800.pMessageText_14_ = allocator->Allocate(0x960);
+    gMessageWindowBuffers_02107800.pGlyphCodes_8_ = allocator->Allocate(0x280);
+    gMessageWindowBuffers_02107800.pGlyphText_28_ = allocator->Allocate(0x280);
+    gMessageWindowBuffers_02107800.pTextBuffer_24_ = allocator->Allocate(0x960);
+    gMessageWindowBuffers_02107800.pWorkBuffer_18_ = allocator->Allocate(0x960);
+    gMessageWindowBuffers_02107800.pSecondWorkBuffer_c_ = allocator->Allocate(0x960);
     LoadSmallAndLargeFonts_02042944(allocator);
     BackgroundLoader::AddLockGlobal();
 
@@ -281,7 +281,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     }
     tileDataSize = ((int)((BGLayer::CharacterData*)((struct Struct_020421c4_2*)&characterData))->GetVRAMSize());
     allocation = allocator->Allocate(tileDataSize);
-    data_02107800.pWindowTiles_4_ = allocation;
+    gMessageWindowBuffers_02107800.pWindowTiles_4_ = allocation;
     memcpy(allocation, (void*)((int)g_fileScratchSpace + 0x10), tileDataSize);
 
     GPCReadPair* gpcReaderPointer = &gpcReader;
@@ -303,7 +303,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
 
     BackgroundLoader::RemoveLockGlobal();
     gMessageWindowSpriteAllocator_0210783c.Reset();
-    messageWindow = data_02107800.pMessageWindow_1c_;
+    messageWindow = gMessageWindowBuffers_02107800.pMessageWindow_1c_;
     messageWindow->pSpriteAllocator_2d4_ = &gMessageWindowSpriteAllocator_0210783c;
     allocation = allocator->Allocate(0x68);
     func_02094a24((struct Struct_020421c4_4*)allocation);
@@ -311,14 +311,14 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     func_02094a10((int)allocation);
     ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9740 + fontOffset));
     if ((char*)0x01ff9740 + fontOffset != 0) {
-        data_02107800.pFontSet_10_ = (void*)((char*)0x01ff9740 + fontOffset);
+        gMessageWindowBuffers_02107800.pFontSet_10_ = (void*)((char*)0x01ff9740 + fontOffset);
     }
-    data_02107800.pMessageWindow_1c_->unknown_48_ = data_02107800.pMessageText_14_;
-    data_02107800.pMessageWindow_1c_->unknown_4c_ = data_02107800.pGlyphCodes_8_;
-    data_02107800.pMessageWindow_1c_->pGlyphText_50_ = data_02107800.pGlyphText_28_;
-    data_02107800.pMessageWindow_1c_->pTextBuffer_5c_ = data_02107800.pTextBuffer_24_;
-    data_02107800.pMessageWindow_1c_->pWorkBuffer_60_ = data_02107800.pWorkBuffer_18_;
-    data_02107800.pMessageWindow_1c_->pSecondWorkBuffer_64_ = data_02107800.pSecondWorkBuffer_c_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->unknown_48_ = gMessageWindowBuffers_02107800.pMessageText_14_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->unknown_4c_ = gMessageWindowBuffers_02107800.pGlyphCodes_8_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->pGlyphText_50_ = gMessageWindowBuffers_02107800.pGlyphText_28_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->pTextBuffer_5c_ = gMessageWindowBuffers_02107800.pTextBuffer_24_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->pWorkBuffer_60_ = gMessageWindowBuffers_02107800.pWorkBuffer_18_;
+    gMessageWindowBuffers_02107800.pMessageWindow_1c_->pSecondWorkBuffer_64_ = gMessageWindowBuffers_02107800.pSecondWorkBuffer_c_;
     gpcReader.Reset();
     ZeroDestroyGPCPointer(&gpcReader.pGPCFile);
 }

@@ -67,7 +67,7 @@ extern "C" void SendObjectPosition_ov017_021cee78(int, unsigned char);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
 
 extern const char* data_020f2a18;
-extern const char* data_020f2a0c;
+extern const char* gNonEquipmentItemDataFileName_020f2a0c;
 
 struct Struct_ov017_021b0bc0 {
     char unknown_0_[0x1b34];
@@ -267,7 +267,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
 #if defined(jpn)
         void* fileData = func_020e08f0(8, &fileSize);
 #else
-        void* fileData = ExtractFileFromGP2((const char*)(data_020f2a18), (const char*)(data_020f2a0c), (unsigned int*)(&fileSize));
+        void* fileData = ExtractFileFromGP2((const char*)(data_020f2a18), (const char*)(gNonEquipmentItemDataFileName_020f2a0c), (unsigned int*)(&fileSize));
 #endif
         if (fileData != NULL) {
             LoadItemDataById_020def44((int)&item, (int)fileData, fileSize, 0x5612);

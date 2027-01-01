@@ -142,9 +142,9 @@ extern "C" void SendPartyMemberBodyAppearance_ov017_021c4418(signed char memberI
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(signed char memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
 extern int gSoundEffectManager_02108760;
-extern unsigned char data_ov002_0216c992;
-extern int data_ov002_0216cf51;
-extern int data_ov002_0216cf66;
+extern unsigned char gCurseRemovalSlots_ov002_0216c992;
+extern int gVocationLevelDataPathFormat_ov002_0216cf51;
+extern int gTreasureArchivePath_ov002_0216cf66;
 
 struct Struct_ov002_02157d40_14 {
     unsigned char npcCompanionKind_0_0_ : 4;
@@ -572,7 +572,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 } else {
                     BackgroundLoader::AddLockGlobal();
                     memberData = partyMember->pPartyMemberData_150_;
-                    sprintf(scratch.path_a0_, (const char*)&data_ov002_0216cf51, memberData->vocation_950_);
+                    sprintf(scratch.path_a0_, (const char*)&gVocationLevelDataPathFormat_ov002_0216cf51, memberData->vocation_950_);
                     void* scriptData = LoadFileIntoMemory(scratch.path_a0_, &g_fileScratchSpace, &scratch.scriptSize_c_);
                     ClearLevelEntries_0208247c(scratch.levelEntries_104_);
                     if (scriptData != 0) {
@@ -653,7 +653,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     ClearTreasureMarkers_02026644((char*)subScreenDisplay);
                     BackgroundLoader::AddLockGlobal();
                     scratch.fileSize_8_ = 0;
-                    void* treasureData = LoadFileIntoMemory((const char*)&data_ov002_0216cf66, &g_fileScratchSpace, &scratch.fileSize_8_);
+                    void* treasureData = LoadFileIntoMemory((const char*)&gTreasureArchivePath_ov002_0216cf66, &g_fileScratchSpace, &scratch.fileSize_8_);
                     if (LoadTreasureMarkers_02026780(subScreenDisplay, treasureData, scratch.fileSize_8_) == 0) {
                         hasTreasureData = 0;
                     } else {
@@ -843,7 +843,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     QueuePartyMemberStatusPacket_ov017_021c9e00(menu->targetIndex_1c21_, 0, 0, 1);
                 }
                 unsigned char* party = (unsigned char*)GetParty_02010828((GameState*)gameState);
-                scratch.slotTable_1c_ = *(struct Struct_ov002_02157d40_20*)&data_ov002_0216c992;
+                scratch.slotTable_1c_ = *(struct Struct_ov002_02157d40_20*)&gCurseRemovalSlots_ov002_0216c992;
                 int hasReturnedItem = 0;
                 int i;
                 for (i = 0; i < 0xb; i++) {

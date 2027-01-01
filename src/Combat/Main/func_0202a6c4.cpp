@@ -46,7 +46,7 @@ static inline int inline_0202a6c4(int arg0, int arg1, unsigned int arg2, unsigne
 extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
     char valueText[16];
     int maxColumnCount = strlen(menu->title_4_);
-    if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+    if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
         int titleWidth;
         #if defined(jpn)
         int titleHeight;
@@ -54,14 +54,14 @@ extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
 #else
         if (menu->title_4_ != NULL) titleWidth = func_020420e8(menu->title_4_, 1);
 #endif
-        titleWidth /= data_020ef74c.charWidth_8_;
+        titleWidth /= gPrintSettings_020ef74c.charWidth_8_;
         maxColumnCount = titleWidth;
     }
     Struct_0202a6c4* entry = menu->pFirstEntry_44_;
     int i = 0;
     while (entry != NULL) {
         int columnCount;
-        if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+        if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
             int textWidth;
             #if defined(jpn)
             int textHeight;
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
 #else
             if (entry->text_4_ != NULL) textWidth = func_020420e8(entry->text_4_, 1);
 #endif
-            textWidth /= data_020ef74c.charWidth_8_;
+            textWidth /= gPrintSettings_020ef74c.charWidth_8_;
             columnCount = textWidth;
             if (menu->firstSelectableIndex_5c_ >= 0 && menu->firstSelectableIndex_5c_ <= menu->lastSelectableIndex_5e_ &&
                 menu->firstSelectableIndex_5c_ <= i && i <= menu->lastSelectableIndex_5e_)
@@ -94,11 +94,11 @@ extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
         entry = entry->pNext_34_;
         ++i;
     }
-    menu->width_54_ = (maxColumnCount + 3) * data_020ef74c.charWidth_8_;
-    menu->height_56_ = (menu->entryCount_5a_ + 3) * data_020ef74c.lineHeight_4_;
+    menu->width_54_ = (maxColumnCount + 3) * gPrintSettings_020ef74c.charWidth_8_;
+    menu->height_56_ = (menu->entryCount_5a_ + 3) * gPrintSettings_020ef74c.lineHeight_4_;
     if (menu->x_50_ + menu->height_56_ > 192)
-        menu->height_56_ = 192 - menu->x_50_ - data_020ef74c.lineHeight_4_;
-    menu->visibleRowCount_62_ = menu->height_56_ / data_020ef74c.lineHeight_4_ - 2;
+        menu->height_56_ = 192 - menu->x_50_ - gPrintSettings_020ef74c.lineHeight_4_;
+    menu->visibleRowCount_62_ = menu->height_56_ / gPrintSettings_020ef74c.lineHeight_4_ - 2;
     short firstIndex = menu->firstSelectableIndex_5c_;
     int lastVisibleOffset = inline_0202a6c4(menu->lastSelectableIndex_5e_, firstIndex, menu->entryCount_5a_, menu->visibleRowCount_62_);
     menu->firstVisibleIndex_64_ = firstIndex;

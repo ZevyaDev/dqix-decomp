@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov014_02189692 data_ov014_0218a4a3
-#define data_ov014_021896a7 data_ov014_0218a4b8
 #else
 #define R(j,u) (u)
 #endif
@@ -84,8 +82,8 @@ struct Struct_ov014_02189800 {
     void* pPreviousCamera_c_;
 };
 extern Struct_ov014_02189800 data_ov014_02189800;
-extern char data_ov014_02189692[];
-extern char data_ov014_021896a7[];
+extern char gMonsterPageLayoutPath_ov014_02189692[];
+extern char gMonsterPageSpritePath_ov014_021896a7[];
 
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" int LoadLayout_ov023_021e20f0(void* layout, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
@@ -119,7 +117,7 @@ extern "C" ARM void LoadMonsterPageGraphics_ov014_0218580c(Struct_ov014_02184dcc
 
     if (monsterPage->loadStep_7d_ == 1) {
         ResetLayout_ov023_021e20c0(monsterPage->pLayout_58_);
-        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(data_ov014_02189692, NULL);
+        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(gMonsterPageLayoutPath_ov014_02189692, NULL);
         monsterPage->loadStep_7d_++;
     }
 
@@ -135,7 +133,7 @@ extern "C" ARM void LoadMonsterPageGraphics_ov014_0218580c(Struct_ov014_02184dcc
         }
         backgroundLoader->RemoveTask(monsterPage->loadTaskId_6c_);
         monsterPage->loadTaskId_6c_ = -1;
-        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(data_ov014_021896a7, NULL);
+        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(gMonsterPageSpritePath_ov014_021896a7, NULL);
         monsterPage->loadStep_7d_++;
     }
 

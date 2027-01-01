@@ -69,11 +69,11 @@ enum { Enum_020439b0_52 = 0x34, Enum_020439b0_324 = 0x144, Enum_020439b0_332 = 0
 #endif
 
 struct Struct_020439b0_9 { short unknown_0_[0x400]; short bg3Screen_800_[0x400]; };
-extern void* data_02107800;
+extern void* gMessageWindowBuffers_02107800;
 #if defined(jpn)
-#define TILE_MAP_BUFFER (*(void**)((char*)&data_02107800 + 0x30))
+#define TILE_MAP_BUFFER (*(void**)((char*)&gMessageWindowBuffers_02107800 + 0x30))
 #else
-#define TILE_MAP_BUFFER data_02107800
+#define TILE_MAP_BUFFER gMessageWindowBuffers_02107800
 #endif
 
 static inline short inline_020439b0(TextWindow_020439b0_6* arg0) { return arg0->width_a8_; }

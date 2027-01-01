@@ -25,12 +25,12 @@ extern "C" int GetCombatantFacedTargetIndex_020494a0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void FaceTargetOrNearestOpponent_020494c0(Struct_02048f64_2*);
 extern "C" int GetDistanceToSegment_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
-extern "C" Struct_02107850 data_02107850;
-namespace ClipAlias0204956c { extern "C" Struct_02107850 data_02107850; }
+extern "C" Struct_02107850 gActionLine_02107850;
+namespace ClipAlias0204956c { extern "C" Struct_02107850 gActionLine_02107850; }
 extern const Vector3i gInitialCombatantCellPosition_020e7b3c;
 extern const Vector3i gCombatantSidestepUpVector_020e7b30;
 struct Struct_020e7b54 { int delays_0_[3]; };
-extern const Struct_020e7b54 data_020e7b54;
+extern const Struct_020e7b54 gSidestepDelays_020e7b54;
 extern const char gSidestepAnimationName_020f01a4[];
 void Vector3fixMultiplyScalar(const Vector3i*, int, Vector3i*);
 
@@ -65,8 +65,8 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
         if (targetIndex == 0xff) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
         GameObject* target = gameState->GetCombatantByIndex(targetIndex);
         if (!target) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
-        Struct_02107850* attackPath = &ClipAlias0204956c::data_02107850;
-        if (data_02107850.isActive_1c_) {
+        Struct_02107850* attackPath = &ClipAlias0204956c::gActionLine_02107850;
+        if (gActionLine_02107850.isActive_1c_) {
             Vector3i segmentStart = attackPath->segmentStart_0_;
             Vector3i segmentEnd = attackPath->segmentEnd_c_;
             Vector3i point = object3D->position_;
@@ -144,7 +144,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
         if (!battleState->remainingStepCount_4f_) {
             int objectIndex = object3D->unknown_4_;
             int delaySeed = objectIndex + GetCombatantFacedTargetIndex_020494a0(combatantBytes) + battleState->sidestepCount_54_;
-            Struct_020e7b54 sidestepDelays = data_020e7b54;
+            Struct_020e7b54 sidestepDelays = gSidestepDelays_020e7b54;
             battleState->sidestepDelay_52_ = sidestepDelays.delays_0_[delaySeed % 3];
             ++battleState->sidestepCount_54_;
         } else {

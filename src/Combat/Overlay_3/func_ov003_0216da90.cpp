@@ -85,7 +85,7 @@ extern "C" Struct_ov003_0216da90_4* FindTextWindow_0205d81c(TextWindowManager_02
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 
-extern short data_ov003_0217f560[];
+extern short gInnReceptionMenuWidthByLanguage_ov003_0217f560[];
 
 // USA: OpenInnReceptionMenuWindow_ov003_0216da90
 extern "C" ARM void OpenInnReceptionMenuWindow_ov003_0216da90(Struct_ov003_0216da90* reception)
@@ -102,7 +102,7 @@ extern "C" ARM void OpenInnReceptionMenuWindow_ov003_0216da90(Struct_ov003_0216d
     EnableTouchMenuCursor_0205cef8(reception->pWindowManager_12c0_);
 
 #if !defined(jpn)
-    short windowWidth = data_ov003_0217f560[func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance())];
+    short windowWidth = gInnReceptionMenuWidthByLanguage_ov003_0217f560[func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance())];
     reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90(windowWidth, 7);
     reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90_2(0x1f - windowWidth, 1);
 #endif

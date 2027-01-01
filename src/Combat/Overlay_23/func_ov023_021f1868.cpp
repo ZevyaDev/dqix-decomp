@@ -169,8 +169,8 @@ extern const char gSkillTablePath_ov023_021fe200[];
 extern const char gAbilityNounTablePath_ov023_021fe25e[];
 extern const char gAbilityNounTableFileName_ov023_021fe273[];
 extern const char gSkillAccoladeScriptPath_ov023_021fe284[];
-extern const char data_ov023_021fe2a0[];
-extern const char data_ov023_021fe2b7[];
+extern const char gProfileTitlePathFormat_ov023_021fe2a0[];
+extern const char gProfileTitleFileNameFormat_ov023_021fe2b7[];
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 #if defined(jpn)
 extern const char data_ov023_021fd517[];
@@ -528,8 +528,8 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
             char innerFilePath[0x20];
             __clear(innerFilePath, sizeof(innerFilePath));
             Struct_ov023_021f1868_13* memberData = protagonist->pPartyMemberData_150_;
-            sprintf(gp2Path, data_ov023_021fe2a0, memberData->unknown_49c_.gender_0_0_);
-            sprintf(innerFilePath, data_ov023_021fe2b7, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
+            sprintf(gp2Path, gProfileTitlePathFormat_ov023_021fe2a0, memberData->unknown_49c_.gender_0_0_);
+            sprintf(innerFilePath, gProfileTitleFileNameFormat_ov023_021fe2b7, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
             void* natData = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&length));
             if (natData != NULL)
                 stringList.LoadSubsetFromMemory((SafeAllocator*)(&battleScene->workAllocator_30_), (void*)(natData), length, (const short*)(accoladeIds), (unsigned short)idCount);

@@ -33,19 +33,19 @@ enum { Enum_020e0ec4_14 = 3 };
 extern short gTreasureMapMinTurnsRectWidths_020ee8e8[];
 extern short gTreasureMapMinTurnsRectYs_020ee8cc[];
 extern short gTreasureMapMinTurnsRectHeights_020ee904[];
-extern const short data_020ee820[];
+extern const short gTreasureMapMinTurnsTextXs_020ee820[];
 enum { Enum_020e0ec4_14 = 14 };
 #endif
-extern short data_020ee920[];
+extern short gTreasureMapMinTurnsRectXs_020ee920[];
 
 // JPN: func_020e2ad4
 // USA: DrawTreasureMapMinTurns_020e0ec4
 extern "C" ARM void DrawTreasureMapMinTurns_020e0ec4(void* display, void* characterData, int characterDataOffset, int) {
     struct Struct_020200c0_3 rects[Enum_020e0ec4_14];
 #if defined(jpn)
-    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
+    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, gTreasureMapMinTurnsRectXs_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
 #else
-    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
+    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, gTreasureMapMinTurnsRectXs_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
 #endif
     struct Canvas_020200c0_4 canvas;
     InitCanvas_0205b20c(&canvas);
@@ -56,6 +56,6 @@ extern "C" ARM void DrawTreasureMapMinTurns_020e0ec4(void* display, void* charac
     DrawCanvasText_0205b234(&canvas, (short)44, (short)18, (int)((char*)display + 0x680), (unsigned char)10, (unsigned char)15);
 #else
     int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-    DrawCanvasText_0205b234(&canvas, data_020ee820[language], (short)6, (int)((char*)display + 0x2ec + 0x400), (unsigned char)0xf, (unsigned char)0);
+    DrawCanvasText_0205b234(&canvas, gTreasureMapMinTurnsTextXs_020ee820[language], (short)6, (int)((char*)display + 0x2ec + 0x400), (unsigned char)0xf, (unsigned char)0);
 #endif
 }

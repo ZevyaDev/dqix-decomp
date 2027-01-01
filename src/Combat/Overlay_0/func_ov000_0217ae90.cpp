@@ -35,7 +35,7 @@ struct Struct_ov000_02184294 {void* unknown_0_;int unknown_4_;Struct_ov000_0217a
 #endif
 struct Struct_ov000_0217ae90 {char unknown_0_[0x3b];unsigned char unknown_3b_0_:3,isCoupDeGraceReady_3b_3_:1,unknown_3b_4_:4;};
 struct Struct_ov000_0215ed8c_4 {char unknown_0_[0x138];Struct_ov000_0217ae90* pCurrentStats_138_;};
-extern Struct_ov000_02184294 data_ov000_02184294;
+extern Struct_ov000_02184294 gBattleMenuContext_ov000_02184294;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
 extern "C" int func_02053c6c(unsigned char*);
@@ -62,12 +62,12 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
     Struct_ov000_0217ae90_2* commandState=&panel->commandState_8_;
     commandState->commandType_14_=GetCursorIndex_0205d794(panel->pWindowManager_38_);
     commandState->actionId_1e_=0;
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_|=0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_|=0x100;
     bool isConfirmKeyPressed=g_keyManager.TestKeysPressed(0x601);
     bool isConfirmed=isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)panel->pWindowManager_38_,20);
     if(isConfirmed){
         panel->isTargetListReopening_444_=0;
-        data_ov000_02184294.unknown_0_=GetListedEnemyCount_ov000_02174504(data_ov000_02184294.pBattleUI_8_);
+        gBattleMenuContext_ov000_02184294.unknown_0_=GetListedEnemyCount_ov000_02174504(gBattleMenuContext_ov000_02184294.pBattleUI_8_);
         switch(commandState->commandType_14_){
         case 0:
             panel->cursorMarkRebuildWindowId_43d_=panel->commandState_8_.windowStack_8_[panel->commandState_8_.windowStackTop_10_];
@@ -87,7 +87,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
                 if(memberData)commandState->spellIndex_18_=FindSavedActionIndex_ov000_0217aa78(panel,panel->spellCount_82_,0);
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }else{
-                data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
+                gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=27;commandState->spellIndex_18_=-1;
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }
@@ -106,7 +106,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
                 UpdatePanelUsableAbilities_ov000_0217c32c(panel);
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }else{
-                data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
+                gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=28;commandState->abilityIndex_16_=-1;
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }
@@ -118,7 +118,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=17;commandState->itemIndex_1a_=0;
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }else{
-                data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
+                gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=29;commandState->itemIndex_1a_=-1;
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }
@@ -132,7 +132,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
             break;
         }
     }else if(IsPanelMenuCancelPressed_ov000_0217ab48(panel)){
-        commandState->actionId_1e_=0;data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
+        commandState->actionId_1e_=0;gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)panel->pWindowManager_38_,1);
         return -2;
     }

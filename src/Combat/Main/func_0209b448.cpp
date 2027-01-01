@@ -2,9 +2,6 @@
 #include "Util/Random.h"
 #include "std_library_functions.h"
 
-#if defined(jpn)
-#define data_020e8e74 data_020e8f88
-#endif
 
 struct Struct_0209b448_3 {
     unsigned int unknown_0_0_ : 12;
@@ -63,7 +60,7 @@ struct Struct_0209b448_2 {
 extern "C" struct Struct_0209b448_3* FindBattleEncounterFieldMonsterByIndex_0209b944(struct Struct_0209b448_5* groups, int entryIndex, int groupId, int* outGroupIndex);
 extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
-extern const int data_020e8e74[6][3];
+extern const int gEncounterMonsterSlotOrders_020e8e74[6][3];
 
 // USA: PickBattleEncounterExtraMonsters_0209b448
 extern "C" ARM void PickBattleEncounterExtraMonsters_0209b448(struct Struct_0209b448_5* battleEncounterGroups, int groupId, struct Struct_0209b448_2* drawnMonsters, struct Struct_0209b448* activeZone) {
@@ -205,11 +202,11 @@ extern "C" ARM void PickBattleEncounterExtraMonsters_0209b448(struct Struct_0209
         struct Struct_0209b448_2 original;
         int orderIndex = NextRandomMax(random, 6);
         original = *drawnMonsters;
-        drawnMonsters->monsterIds_0_[data_020e8e74[orderIndex][0]] = original.monsterIds_0_[0];
-        drawnMonsters->monsterCounts_6_[data_020e8e74[orderIndex][0]] = original.monsterCounts_6_[0];
-        drawnMonsters->monsterIds_0_[data_020e8e74[orderIndex][1]] = original.monsterIds_0_[1];
-        drawnMonsters->monsterCounts_6_[data_020e8e74[orderIndex][1]] = original.monsterCounts_6_[1];
-        drawnMonsters->monsterIds_0_[data_020e8e74[orderIndex][2]] = original.monsterIds_0_[2];
-        drawnMonsters->monsterCounts_6_[data_020e8e74[orderIndex][2]] = original.monsterCounts_6_[2];
+        drawnMonsters->monsterIds_0_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][0]] = original.monsterIds_0_[0];
+        drawnMonsters->monsterCounts_6_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][0]] = original.monsterCounts_6_[0];
+        drawnMonsters->monsterIds_0_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][1]] = original.monsterIds_0_[1];
+        drawnMonsters->monsterCounts_6_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][1]] = original.monsterCounts_6_[1];
+        drawnMonsters->monsterIds_0_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][2]] = original.monsterIds_0_[2];
+        drawnMonsters->monsterCounts_6_[gEncounterMonsterSlotOrders_020e8e74[orderIndex][2]] = original.monsterCounts_6_[2];
     }
 }

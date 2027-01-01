@@ -418,9 +418,9 @@ extern "C" void QueueNotice_02094030(void* noticeQueue, int noticeId, int arg2, 
 
 extern int gMusicManager_02109bf4;
 extern int gSoundEffectManager_02108760;
-extern const char data_ov017_021d75fc[];
-extern const char data_ov017_021d7619[];
-extern const char data_ov017_021d761e[];
+extern const char gTreasureArchivePath_ov017_021d75fc[];
+extern const char gZoneNameSuffixLetterFormat_ov017_021d7619[];
+extern const char gZoneEntryEventListPath_ov017_021d761e[];
 
 // USA: UpdateZoneLoadTask_ov017_0219e384
 extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e384_2* task, void* queue) {
@@ -715,7 +715,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		LoadFieldItemSpots_0208e520(GetFieldItemSpots_0208e0a8(), zone->pUnknownStruct_8_->mapShortName_);
 		((SafeAllocator*)(gameResources + 0x18c))->Reset();
 		((LootableContainerManager*)lootableContainerManager)->Reset();
-		data_ov017_021d75b8.treasureLoadTaskId_4_ = loader->QueueLoadFile(data_ov017_021d75fc, 0);
+		data_ov017_021d75b8.treasureLoadTaskId_4_ = loader->QueueLoadFile(gTreasureArchivePath_ov017_021d75fc, 0);
 		task->state_8_ = 6;
 		return;
 	}
@@ -732,7 +732,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				} else {
 					unsigned short zoneId = *(unsigned short*)mapListEntry;
 					if (zoneId >= 0xc546 && zoneId <= 0xc546 + 0x15) {
-						sprintf(var17.zoneName_9c_, data_ov017_021d7619, (char*)mapListEntry + 5, zoneId + (0x61 - 0xc546));
+						sprintf(var17.zoneName_9c_, gZoneNameSuffixLetterFormat_ov017_021d7619, (char*)mapListEntry + 5, zoneId + (0x61 - 0xc546));
 					} else {
 						strcpy(var17.zoneName_9c_, (char*)mapListEntry + 5);
 					}
@@ -908,7 +908,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			isEventTaskQueued = IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 4);
 			if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0 || IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 				BackgroundLoader::AddLockGlobal();
-				if (LoadFileIntoMemory(data_ov017_021d761e, g_fileScratchSpace, &var18.inEventDataLength_0_) != 0 &&
+				if (LoadFileIntoMemory(gZoneEntryEventListPath_ov017_021d761e, g_fileScratchSpace, &var18.inEventDataLength_0_) != 0 &&
 				    FindZoneEntryEvent_0208dc00((Struct_02013fb4*)g_fileScratchSpace, var18.inEventDataLength_0_, (int)&var17.zoneEntryEventId_c_) != 0 &&
 				    func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, var17.zoneEntryEventId_c_ + 0xea + 0xb00) == 0) {
 					if (isEventTaskQueued == 0) {

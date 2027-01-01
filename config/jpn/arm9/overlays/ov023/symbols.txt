@@ -903,8 +903,8 @@ gItemSortListScriptOpcodes_ov023_021fdc78 kind:data(any) addr:0x021fcf28
 gLayoutFileSignature_ov023_021fdc90 kind:data(any) addr:0x021fcf40
 data_ov023_021fcf44 kind:data(any) addr:0x021fcf44
 data_ov023_021fcf50 kind:data(any) addr:0x021fcf50
-data_ov023_021fcf60 kind:data(any) addr:0x021fcf60
-data_ov023_021fcf75 kind:data(any) addr:0x021fcf75
+gEquipMenuSpritePath_ov023_021fdca4 kind:data(any) addr:0x021fcf60
+gEquipMenuLayoutPath_ov023_021fdcc4 kind:data(any) addr:0x021fcf75
 gFemaleStandAnimationName_ov023_021fdce0 kind:data(any) addr:0x021fcf8c
 gStandAnimationName_ov023_021fdce9 kind:data(any) addr:0x021fcf95
 gHeadBoneName_ov023_021fdcef kind:data(any) addr:0x021fcf9b
@@ -939,7 +939,7 @@ data_ov023_021fd54e kind:data(any) addr:0x021fd54e
 data_ov023_021fd578 kind:data(any) addr:0x021fd578
 gBattleQuestMessagePath_ov023_jpn_021fd5a2 kind:data(any) addr:0x021fd5a2
 gBattleQuestScriptPathFormat_ov023_021fe2f7 kind:data(any) addr:0x021fd5bd
-data_ov023_021fe316 kind:data(any) addr:0x021fd5dc
+gBattleAccoladeScriptPath_ov023_021fe316 kind:data(any) addr:0x021fd5dc
 gExperienceShareTablePath_ov023_021fe334 kind:data(any) addr:0x021fd5f8
 data_ov023_021fd5fc kind:data(any) addr:0x021fd5fc
 gDownloadScriptOpcodes_ov023_021fe34c kind:data(any) addr:0x021fd610

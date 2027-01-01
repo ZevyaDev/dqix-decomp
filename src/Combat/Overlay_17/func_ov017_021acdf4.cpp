@@ -161,10 +161,10 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void FreeTeleportTaskAllocator_ov017_021adb1c(Struct_ov017_021acdf4* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_ov017_021d795c;
+extern char gReturnHomeEffectPath_ov017_021d795c;
 extern char gTeleportEffectPath_ov017_021d7978;
 extern char gSoundEffectManager_02108760;
-extern char data_ov017_021d798f;
+extern char gRealmOfTheMightyMenuFileName_ov017_021d798f;
 
 struct Struct_01ff91ac_21 {
     char unknown_0_[0xa];
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         task->allocator_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x7000), 0x7000);
         task->allocator_8_.Reset();
         if (task->isReturningHome_280_) {
-            task->loadTaskId_40_ = loader->QueueLoadFile(&data_ov017_021d795c, &task->allocator_8_);
+            task->loadTaskId_40_ = loader->QueueLoadFile(&gReturnHomeEffectPath_ov017_021d795c, &task->allocator_8_);
         } else {
             task->loadTaskId_40_ = loader->QueueLoadFile(&gTeleportEffectPath_ov017_021d7978, &task->allocator_8_);
         }
@@ -405,7 +405,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                 unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
                 queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
                 ResetMenuTask_ov017_021b2174(menuTask);
-                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d798f);
+                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gRealmOfTheMightyMenuFileName_ov017_021d798f);
                 SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
                 SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                 SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);

@@ -12,7 +12,7 @@ struct Struct_ov000_02170b0c {
     float colorPulseAngle_438_;
     unsigned char colorPulseFlags_43c_;
 };
-extern unsigned short data_ov000_02184288;
+extern unsigned short gBattleUIContext_ov000_02184288;
 extern unsigned short data_ov000_02184288_arg;
 extern "C" double ComputeSine_02009424(double);
 extern "C" void LoadToSubBGStandardPalette(const void*, unsigned int, unsigned int);
@@ -24,7 +24,7 @@ extern "C" ARM void UpdatePanelColorPulse_ov000_02170b0c(Struct_ov000_02170b0c* 
         panel->colorPulseFlags_43c_ &= ~1;
         panel->colorPulseFlags_43c_ &= ~2;
         panel->colorPulseAngle_438_ = 0;
-        data_ov000_02184288 = 0x7fff;
+        gBattleUIContext_ov000_02184288 = 0x7fff;
     } else {
         panel->colorPulseAngle_438_ += 0.2f * (float)ticks;
         while (3.1415925f <= panel->colorPulseAngle_438_) panel->colorPulseAngle_438_ -= 3.1415925f;
@@ -32,7 +32,7 @@ extern "C" ARM void UpdatePanelColorPulse_ov000_02170b0c(Struct_ov000_02170b0c* 
         short redOffset = (short)(int)(21.0f * brightness);
         short greenOffset = (short)(int)(21.0f * brightness);
         short blueOffset = (short)(int)(-10.0f * brightness);
-        data_ov000_02184288 = (short)(redOffset + 10) | ((short)(greenOffset + 10) << 5) | ((short)(blueOffset + 10) << 10);
+        gBattleUIContext_ov000_02184288 = (short)(redOffset + 10) | ((short)(greenOffset + 10) << 5) | ((short)(blueOffset + 10) << 10);
     }
     int paletteOffset = (panel->memberIndex_4c_ + 2) << 5;
     CleanInvalidateCacheRange((const void*)(&data_ov000_02184288_arg), 2);

@@ -16,7 +16,7 @@ struct Struct_ov000_02184294_10 {
     void* pBattleUI_8_;
 #endif
 };
-extern Struct_ov000_02184294_10 data_ov000_02184294;
+extern Struct_ov000_02184294_10 gBattleMenuContext_ov000_02184294;
 
 // USA: func_ov000_0217c2a0
 extern "C" ARM int func_ov000_0217c2a0(void* arg0) {
@@ -41,14 +41,14 @@ extern "C" ARM int func_ov000_0217c2a0(void* arg0) {
                     var1 = 1;
                 } else {
                     if (var7->unknown_0_0_) {
-                        if (CountListedEnemyGroups_ov000_0217538c(data_ov000_02184294.pBattleUI_8_) == 1) {
+                        if (CountListedEnemyGroups_ov000_0217538c(gBattleMenuContext_ov000_02184294.pBattleUI_8_) == 1) {
                             var1 = 1;
                         }
                     }
                 }
             }
         }
-        if (data_ov000_02184294.unknown_0_ == 1) {
+        if (gBattleMenuContext_ov000_02184294.unknown_0_ == 1) {
             var1 = 1;
         }
     }

@@ -23,7 +23,7 @@ struct Struct_02013fb4;
 extern "C" ARM void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013fb4* bactData, int bactSize, int* outFirstEntry);
 
 extern int data_ov025_021ef404;
-extern char data_ov025_021ef454[];
+extern char gActionBACTFileNameFormat_ov025_021ef454[];
 extern "C" char _ZZ21inline_ov025_021dcf14vE1s[];
 
 struct Struct_ov025_021dc694 {
@@ -53,7 +53,7 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
 
     if (archiveFile != 0 && archiveSize != 0 && actionData != 0) {
         char fileName[0x50];
-        sprintf(fileName, data_ov025_021ef454, actionData->id_4_0_);
+        sprintf(fileName, gActionBACTFileNameFormat_ov025_021ef454, actionData->id_4_0_);
 
         const void* scriptData = 0;
         unsigned int scriptSize = 0;

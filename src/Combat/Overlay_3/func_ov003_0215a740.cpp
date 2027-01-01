@@ -5,7 +5,6 @@ enum { Enum_ov003_0215a740_2464 = 0x870 };
 enum { Enum_ov003_0215a740_2478 = 0x7de };
 enum { Enum_ov003_0215a740_2400 = 0x800 };
 enum { Enum_ov003_0215a740_2384 = 0x8b8, Enum_ov003_0215a740_336 = 0x144, Enum_ov003_0215a740_396 = 0x180, Enum_ov003_0215a740_14080 = 0x34f0 };
-#define data_ov003_0217f39c data_ov003_0217e09c
 #else
 enum { Enum_ov003_0215a740_2464 = 0x9a0 };
 enum { Enum_ov003_0215a740_2478 = 0x9ae };
@@ -69,7 +68,7 @@ extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 
 extern int gMusicManager_02109bf4;
-extern const signed char data_ov003_0217f39c[12];
+extern const signed char gCurseRemovalSlots_ov003_0217f39c[12];
 
 struct Struct_ov003_0215a740 {
     char unknown_0_[8];
@@ -258,7 +257,7 @@ extern "C" ARM void UpdateChurchMemberService_ov003_0215a740(void* church, int u
                 short itemId = equippedItemData->itemId_18_;
                 int category = equippedItemData->category_8_.unknown_0_0_;
                 AddEquipmentToBag_0207c378(party + 0x1d4, itemId, 1, category);
-                SetEquippedItem_02052d7c(gameObject, data_ov003_0217f39c[i], -1);
+                SetEquippedItem_02052d7c(gameObject, gCurseRemovalSlots_ov003_0217f39c[i], -1);
                 hasReturnedItem = 1;
             }
             if (hasReturnedItem != 0) {

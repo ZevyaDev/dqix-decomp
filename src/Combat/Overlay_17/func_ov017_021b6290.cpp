@@ -12,9 +12,6 @@
 #define func_020d6c00 func_020d8608
 #endif
 
-#if defined(jpn)
-#define data_ov017_021d7c10 data_ov017_021d832c
-#endif
 struct Struct_02018300_3 { char unknown_0_[0xb2]; short moveSpeed_b2_; };
 struct Struct_02046f84 { char unknown_0_[0xf0]; };
 struct Struct_ov017_021b6290 {
@@ -54,7 +51,7 @@ extern "C" void EndBattleTransitionEffect_02046f84(Struct_02046f84*);
 extern "C" void InitTextureVRAM_ov017_0218d274(void* arg0);
 extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources*);
-extern char data_ov017_021d7c10[];
+extern char gEventBattleDataPath_ov017_021d7c10[];
 extern MusicManager_02109bf4_4 gMusicManager_02109bf4;
 extern char gSoundEffectManager_02108760[];
 // USA: UpdateBattleTransitionTask_ov017_021b6290
@@ -70,7 +67,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
         DisablePlayerControl_020397cc(currentLeader, 1);
         currentLeader->moveSpeed_b2_ = 0;
         if (task->scriptedBattleId_fe_ >= 0) {
-            task->loadTaskId_100_ = loader->QueueLoadFile(data_ov017_021d7c10, 0);
+            task->loadTaskId_100_ = loader->QueueLoadFile(gEventBattleDataPath_ov017_021d7c10, 0);
             StopMusic_0209c678(&gMusicManager_02109bf4, 10);
         }
         if (task->scriptedBattleId_fe_ <= 0) task->delayFrames_fd_ = 0;

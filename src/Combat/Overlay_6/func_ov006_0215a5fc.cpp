@@ -15,7 +15,6 @@
 #if defined(jpn)
 #define REGIONAL_OFFSET(jp, us) jp
 #define REGION_LOAD(gp2, inner, jp) QueueLoadFile(jp, (SafeAllocator*)0)
-#define data_ov006_021602bb data_ov006_02161600
 extern char data_ov006_021615ce[];
 extern char data_ov006_021615e8[];
 extern char data_ov006_02161617[];
@@ -34,7 +33,7 @@ extern char gKrakPotStringPath_ov006_0216026c[];
 extern char gKrakPotStringFileName_ov006_02160286[];
 extern char gAlchemyRecipeListPath_ov006_02160297[];
 extern char gAlchemyRecipeListFileName_ov006_021602ab[];
-extern char data_ov006_021602bb[];
+extern char gKrakPotMenuBGPath_ov006_021602bb[];
 extern char gKrakPotLayoutPath_ov006_021602d2[];
 extern char gKrakPotLayoutFileName_ov006_021602e7[];
 extern char gKrakPotSpritePath_ov006_021602f8[];
@@ -261,7 +260,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         ((BGLayer*)((BGLayer_02020cb8_5*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->SetOffset(0, 0);
         ((BGLayer*)((BGLayer_0204b12c*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c)));
         ((BGLayer*)((BGLayer_0204af38*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateSprites(REGIONAL_OFFSET(3, 7), (SafeAllocator*)((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c)));
-        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(data_ov006_021602bb, (SafeAllocator*)0);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(gKrakPotMenuBGPath_ov006_021602bb, (SafeAllocator*)0);
         menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 7) {

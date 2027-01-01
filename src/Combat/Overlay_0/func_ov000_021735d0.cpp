@@ -43,7 +43,7 @@ int IsPartyMemberPanelMenuActive_ov000_0217fd60(void*,int);void func_ov000_02175
 void UpdateSelectedMemberPanelMenu_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
 }
-extern int data_ov000_02183ff0;extern int data_ov000_02184288[];
+extern int gPartyMemberPanelCount_ov000_02183ff0;extern int gBattleUIContext_ov000_02184288[];
 
 // USA: UpdateBattleUI_ov000_021735d0
 extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battleUI,int ticks)
@@ -71,13 +71,13 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
     func_ov000_02175024(battleUI,ticks);func_ov000_021754fc((Struct_ov000_021735d0_4*)battleUI,ticks);
     if(battleUI->flags_1d72_&0x200){
         void* protagonistPanel=FindPartyMemberPanel_ov000_02161318(battleUI,(signed char)GetProtagonistObjectIndex_020100a8(GameState::GetInstance()));
-        func_ov000_0217f304(battleUI,data_ov000_02183ff0,data_ov000_02184288[1],protagonistPanel);
-        UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
+        func_ov000_0217f304(battleUI,gPartyMemberPanelCount_ov000_02183ff0,gBattleUIContext_ov000_02184288[1],protagonistPanel);
+        UpdateBattleMenu_ov000_0217c908(battleUI,gPartyMemberPanelCount_ov000_02183ff0,gBattleUIContext_ov000_02184288[1]);
         func_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
         int var7=battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==100;
         if(var7 & IsLocalWirelessOn_0202b7d8(func_0202ae18())){
             if(battleUI->windowRebuildStep_1d81_==1){
-                for(int i=0;i<2;i++)RebuildBattleMenuWindowText_ov000_02176e3c(battleUI,protagonistPanel,23,data_ov000_02183ff0,data_ov000_02184288[1],0);
+                for(int i=0;i<2;i++)RebuildBattleMenuWindowText_ov000_02176e3c(battleUI,protagonistPanel,23,gPartyMemberPanelCount_ov000_02183ff0,gBattleUIContext_ov000_02184288[1],0);
                 battleUI->windowRebuildStep_1d81_=2;
             }else if(battleUI->windowRebuildStep_1d81_==0)battleUI->windowRebuildStep_1d81_=1;
         }
@@ -88,8 +88,8 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
     }else{
         func_ov000_021751ac(battleUI);
         if(!(battleUI->flags_1d72_&0x200)){
-            if(battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==13){if(!(battleUI->flags_1d72_&4))UpdateSelectedMemberPanelMenu_ov000_0217f00c(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);}
-            else UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
+            if(battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==13){if(!(battleUI->flags_1d72_&4))UpdateSelectedMemberPanelMenu_ov000_0217f00c(battleUI,gPartyMemberPanelCount_ov000_02183ff0,gBattleUIContext_ov000_02184288[1]);}
+            else UpdateBattleMenu_ov000_0217c908(battleUI,gPartyMemberPanelCount_ov000_02183ff0,gBattleUIContext_ov000_02184288[1]);
             ExpandSelectedMemberPanel_ov000_02175258(battleUI);func_ov000_0218099c(battleUI,ticks);func_ov000_02180a64(battleUI);
         }
     }

@@ -157,7 +157,7 @@ extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
 extern "C" int func_02045c00(MessageWindow_02045c00_2*, int);
 extern "C" int AddMessageGlyph_020459b8(Struct_02067b28*, unsigned char, FontGlyph_0204254c*, unsigned char);
-extern char data_020f08dc[3];
+extern char gSlashSpeakerMark_020f08dc[3];
 
 // USA: ConvertMessageTextUntilNewGlyph_02067b28
 extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window) {
@@ -181,7 +181,7 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
         if (!window->isSpeakerNameConverted_19c2_) {
             window->hasSpeakerName_19c4_ = 1;
             if (window->speakerNameEndIndex_1946_ <= 0) window->hasSpeakerName_19c4_ = 0;
-            if (!memcmp(var0, data_020f08dc, 2)) {
+            if (!memcmp(var0, gSlashSpeakerMark_020f08dc, 2)) {
                 if (window->speakerNameGlyphCodeCount_1942_ == 0) window->hasSpeakerName_19c4_ = 0;
                 else {
                     window->speakerNameFrameWidth_934_ = window->speakerNameWidth_1944_ + 18 + (short)(8 - (window->speakerNameWidth_1944_ & 7));

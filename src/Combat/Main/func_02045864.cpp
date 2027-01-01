@@ -14,7 +14,7 @@ struct Struct_02045864 {
     unsigned char* pBitmap_c_;
 };
 
-extern Struct_02045864* data_02107834[];
+extern Struct_02045864* gLoadedFontBitmaps_02107834[];
 
 // USA: DrawGlyphToBuffer_02045864
 extern "C" ARM void DrawGlyphToBuffer_02045864(int arg0, int arg1, Struct_02045864_2* arg2, unsigned char* arg3, int arg4, int arg5,
@@ -23,7 +23,7 @@ extern "C" ARM void DrawGlyphToBuffer_02045864(int arg0, int arg1, Struct_020458
         return;
     }
     int var0 = arg2->bitmapX_6_;
-    Struct_02045864* var1 = data_02107834[arg7];
+    Struct_02045864* var1 = gLoadedFontBitmaps_02107834[arg7];
     unsigned char var2 = arg6 << 4;
     unsigned char var3 = arg6 & 0x0f;
     int var4 = var1->bitmapWidth_4_ >> 3;

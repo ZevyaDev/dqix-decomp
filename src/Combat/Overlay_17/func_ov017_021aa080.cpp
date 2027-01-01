@@ -7,7 +7,7 @@ enum { Enum_ov017_021aa080_2464 = 0x9a0 };
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-extern int data_02107800;
+extern int gMessageWindowBuffers_02107800;
 struct SoundEffectManager_02108760;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 

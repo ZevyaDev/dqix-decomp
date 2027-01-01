@@ -84,7 +84,7 @@ struct Struct_ov003_0217f29c {
     unsigned char layerSettings_0_[2];
 };
 extern const Struct_ov003_0217f29c gAbbeyBGLayerSettings_ov003_0217f29c[];
-extern const short data_ov003_0217f2a0[];
+extern const short gAbbeyWindowWidthTextIds_ov003_0217f2a0[];
 extern const short gAbbeyVocationTextFirstIds_ov003_0217f2ae[];
 
 struct Struct_02000c9c_82 {
@@ -302,7 +302,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
         GetMenuLayoutWindowSize_02080878(menuLayout, 2, &width, &height);
         int maxTextWidth = 0;
         for (int i = 0; i < 2; i++) {
-            int textWidth = func_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, data_ov003_0217f2a0[i]), 0);
+            int textWidth = func_020420e8(FindMenuLayoutTextStringIdString_02081010(menuLayout, gAbbeyWindowWidthTextIds_ov003_0217f2a0[i]), 0);
             if (maxTextWidth < textWidth) maxTextWidth = textWidth;
         }
         width = (maxTextWidth + 0x1b) & ~7;

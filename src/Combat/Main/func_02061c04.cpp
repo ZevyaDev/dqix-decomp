@@ -113,7 +113,7 @@ extern "C" void func_020d3c28(Struct_02061c04_12*);
 extern "C" void * func_020d3d78(unsigned char*, int);
 extern "C" void QueueNPCCompanionLoad_ov017_021913d0(void *gameResources, int npcCompanionKind);
 struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
-extern int data_02108844;
+extern int gFlagManager_02108844;
 extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
 extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int, int, int);
 extern "C" void func_ov017_02198f70(void*, int);
@@ -1218,7 +1218,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xcf: {
-        void *var174 = &data_02108844;
+        void *var174 = &gFlagManager_02108844;
         if (var174)
             SetFlag_0206df6c(var174, (unsigned char *)var174 + 0x8c, 0x384, action->unknown_2_);
         void *var175 = GetGameResources();
@@ -1362,10 +1362,10 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xdf:
-        SetFlag_0206df6c(&data_02108844, (unsigned char *)&data_02108844 + 0x8c, 0x799, action->unknown_2_);
+        SetFlag_0206df6c(&gFlagManager_02108844, (unsigned char *)&gFlagManager_02108844 + 0x8c, 0x799, action->unknown_2_);
         return 1;
     case 0xe0:
-        SetFlag_0206df6c(&data_02108844, (unsigned char *)&data_02108844 + 0x8c, 0x798, action->unknown_2_);
+        SetFlag_0206df6c(&gFlagManager_02108844, (unsigned char *)&gFlagManager_02108844 + 0x8c, 0x798, action->unknown_2_);
         return 1;
     case 0xe3: {
         void *var202 = GetGameResources();

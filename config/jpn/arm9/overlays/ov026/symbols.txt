@@ -38,8 +38,8 @@ data_ov026_021dedcc kind:data(any) addr:0x021dedcc
 data_ov026_021dedee kind:data(any) addr:0x021dedee
 data_ov026_021dee12 kind:data(any) addr:0x021dee12
 gBattleCameraPresets_ov026_021de87c kind:data(any) addr:0x021dee50
-data_ov026_021df390 kind:data(any) addr:0x021df390
-data_ov026_021df3a8 kind:data(any) addr:0x021df3a8
+gSkillTablePath_ov026_021dedbc kind:data(any) addr:0x021df390
+gSpellTablePath_ov026_021dedd4 kind:data(any) addr:0x021df3a8
 data_ov026_021df3c0 kind:data(any) addr:0x021df3c0
 data_ov026_021df3f8 kind:data(any) addr:0x021df3f8
 data_ov026_021df3fa kind:data(any) addr:0x021df3fa

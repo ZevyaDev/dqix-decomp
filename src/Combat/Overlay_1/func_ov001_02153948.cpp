@@ -2,12 +2,12 @@
 
 extern "C" int StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId);
 extern "C" void UpdateEventActorsAndCamera_ov001_0215a9b4(void* scriptEntryId);
-extern int data_ov001_02165828;
+extern int gEventScriptVM_ov001_02165828;
 extern int data_ov001_0216580c;
 
 // USA: StartEventScriptEntry_ov001_02153948
 extern "C" ARM int StartEventScriptEntry_ov001_02153948(unsigned short entryId) {
-	int startResult = StartScriptEntry_ov017_021d4ce4(&data_ov001_02165828, entryId);
+	int startResult = StartScriptEntry_ov017_021d4ce4(&gEventScriptVM_ov001_02165828, entryId);
 	if (startResult == -1) {
 		return 0;
 	}

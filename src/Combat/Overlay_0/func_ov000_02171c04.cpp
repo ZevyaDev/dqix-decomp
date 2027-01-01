@@ -34,7 +34,7 @@ struct Struct_ov000_02171c04_3 {
 };
 extern "C" {
     void* func_02053c6c(void*);
-    extern unsigned char data_ov000_02183380[8];
+    extern unsigned char gPanelEquipmentOrder_ov000_02183380[8];
     void SetPanelItem_ov000_02171b68(Struct_ov000_02171c04_3*, int, Struct_ov000_02171c04*);
 }
 
@@ -62,7 +62,7 @@ extern "C" ARM void RefreshPanelEquippedItems_ov000_02171c04(Struct_ov000_02171c
             unsigned char equipmentOrder[8];
             unsigned int bytesLeft = sizeof(equipmentOrder);
             unsigned char* equipmentOrderEntry = equipmentOrder;
-            const unsigned char* sourceEntry = data_ov000_02183380;
+            const unsigned char* sourceEntry = gPanelEquipmentOrder_ov000_02183380;
             do {
                 unsigned char equipmentSlot = *sourceEntry;
                 *equipmentOrderEntry = equipmentSlot;

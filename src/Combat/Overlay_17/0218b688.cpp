@@ -366,8 +366,8 @@ extern Struct_02109bf4_9 gMusicManager_02109bf4;
 extern char gSoundEffectManager_02108760;
 extern char data_ov017_021d615c;
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_ov017_021d736c;
-extern char data_ov017_021d7378;
+extern char gTitleMenuFileName_ov017_021d736c;
+extern char gUploadMenuFileName_ov017_021d7378;
 extern Struct_ov017_021d82e0_2 data_ov017_021d82e0;
 extern int data_02114e50;
 
@@ -839,10 +839,10 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         void* menuTask = gameResources->pMenuTask_3b4c_;
         ResetMenuTask_ov017_021b2174((unsigned char*)menuTask);
         if (GetGameMode_0200fb9c((char*)gameState) == 6) {
-            SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, (char*)&data_ov017_021d736c);
+            SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, (char*)&gTitleMenuFileName_ov017_021d736c);
             SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupTitleMenu_ov004_0216e9cc, OVERLAY_ID(4));
         } else if (GetGameMode_0200fb9c((char*)gameState) == 9) {
-            SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, (char*)&data_ov017_021d7378);
+            SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, (char*)&gUploadMenuFileName_ov017_021d7378);
             SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_0216f854, OVERLAY_ID(4));
         }
         AppendToQueue_020469b4((Queue_0201bdac_2*)gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)menuTask);

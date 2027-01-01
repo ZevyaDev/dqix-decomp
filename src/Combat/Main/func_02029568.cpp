@@ -61,7 +61,7 @@ extern "C" ARM void InitTextMenu_02029568(struct TextMenu_02029568* menu) {
     menu->isCursorKeyHeld_6f_ = 0;
     menu->repeatTimer_6a_ = 0;
     menu->repeatDelay_68_ = 0;
-    data_020ef74c.unknown_0_ = 0x7d40;
+    gPrintSettings_020ef74c.unknown_0_ = 0x7d40;
     menu->isTouching_71_ = 0;
     menu->isTouchEnabled_72_ = 0;
     menu->isTouchingList_73_ = 0;

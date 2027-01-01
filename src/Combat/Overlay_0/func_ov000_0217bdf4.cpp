@@ -83,15 +83,15 @@ struct Struct_ov000_0217bdf4_3 {
     unsigned char isTargetListReopening_444_;
 };
 
-extern Struct_ov000_02184294_8 data_ov000_02184294;
+extern Struct_ov000_02184294_8 gBattleMenuContext_ov000_02184294;
 extern char gSoundEffectManager_02108760;
 extern short gVocationCoupDeGraceActionIds_ov000_02183658[];
 
 // USA: UpdatePanelCoupDeGraceMenu_ov000_0217bdf4
 extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bdf4_3* panel, int panelCount, int enemyTargetCount) {
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     panel->coupDeGraceRow_23_ = GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
-    Struct_ov000_0217bdf4_4* battleUI = data_ov000_02184294.pBattleUI_8_;
+    Struct_ov000_0217bdf4_4* battleUI = gBattleMenuContext_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x16);
     int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
     int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
@@ -124,7 +124,7 @@ extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bd
         panel->enemyTargetSlot_1d_ = -1;
         panel->actionId_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

@@ -59,7 +59,7 @@ struct Struct_ov012_02184d80_2 {
     char unknown_44_[12];
     char letterBuffer_50_[12];
 };
-extern const char* data_020f285c;
+extern const char* gBannedWordPatternPath_020f285c;
 extern char gCentSignReplacementText_ov012_0218b220[];
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_ov012_021855f0(void*, char*, char*);
@@ -101,7 +101,7 @@ extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02184d80* bannedWor
     Struct_ov012_02184d80_2 var18;
     unsigned short var19 = 0;
     var18.patternFileSize_0_ = 0;
-    LoadFileIntoMemory(data_020f285c, g_fileScratchSpace, &var18.patternFileSize_0_);
+    LoadFileIntoMemory(gBannedWordPatternPath_020f285c, g_fileScratchSpace, &var18.patternFileSize_0_);
     memset(&bannedWordChecker->patternTable_18_, 0, 12);
     unsigned char* patternFile = g_fileScratchSpace;
     if (patternFile) {

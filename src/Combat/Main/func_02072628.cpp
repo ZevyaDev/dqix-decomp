@@ -14,13 +14,13 @@ struct Struct_02108db0 {
     int unknown_10_;
 };
 
-extern struct Struct_02108db0 data_02108db0;
+extern struct Struct_02108db0 gStringListScriptContext_02108db0;
 
 // USA: RunAllocateStringListEntriesCommand_02072628
 extern "C" ARM int RunAllocateStringListEntriesCommand_02072628(struct Struct_0201c1c8* params) {
     unsigned short capacity = (unsigned short)((Script::Parameter*)params)->ToInt();
-    if (data_02108db0.unknown_4_ != 0) return 1;
-    if (data_02108db0.unknown_8_ != 0 && data_02108db0.idFilterCount_2_ != 0) capacity = data_02108db0.idFilterCount_2_;
-    AllocateStringListEntries_020729b4(data_02108db0.unknown_10_, data_02108db0.unknown_c_, capacity);
+    if (gStringListScriptContext_02108db0.unknown_4_ != 0) return 1;
+    if (gStringListScriptContext_02108db0.unknown_8_ != 0 && gStringListScriptContext_02108db0.idFilterCount_2_ != 0) capacity = gStringListScriptContext_02108db0.idFilterCount_2_;
+    AllocateStringListEntries_020729b4(gStringListScriptContext_02108db0.unknown_10_, gStringListScriptContext_02108db0.unknown_c_, capacity);
     return 1;
 }

@@ -28,10 +28,7 @@ struct Struct_02014d80_5 {
     int unknown_10_;
 };
 struct Struct_020e6fa8 { Struct_02014d80_5 entries_0_[5]; };
-#if defined(jpn)
-#define data_020e6fa8 data_020e784c
-#endif
-extern const Struct_020e6fa8 data_020e6fa8;
+extern const Struct_020e6fa8 gBMDJModelAnimationFileTable_020e6fa8;
 extern "C" const char* GetBMDJTextureFileName_0201f368(Struct_0201f368*, int);
 extern "C" void ApplyUprightBillboardMatrix_020e2fc0(Nitro3DRenderCommandHandler*);
 
@@ -100,7 +97,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
     } else { modelSlot->contentKind_0_ = -1; return 0; }
     if (modelSlot->pModel_4_) {
         Struct_020e6fa8 animationFileTable;
-        animationFileTable = data_020e6fa8;
+        animationFileTable = gBMDJModelAnimationFileTable_020e6fa8;
         animationFileTable.entries_0_[0].pAnimationSlot_c_ = &modelSlot->pAnimations_8_[3];
         animationFileTable.entries_0_[1].pAnimationSlot_c_ = &modelSlot->pAnimations_8_[2];
         animationFileTable.entries_0_[2].pAnimationSlot_c_ = &modelSlot->pAnimations_8_[1];

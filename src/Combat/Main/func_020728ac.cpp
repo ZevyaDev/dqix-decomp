@@ -19,17 +19,17 @@ struct Struct_02108db0 {
     int unknown_c_;
     int unknown_10_;
 };
-extern struct Struct_02108db0 data_02108db0;
+extern struct Struct_02108db0 gStringListScriptContext_02108db0;
 
 // USA: LoadStringList_020728ac
 extern "C" ARM void LoadStringList_020728ac(int stringList, int allocator, struct Struct_02013fb4* scriptData, int scriptSize, int idFilter, unsigned short idFilterCount, unsigned char skippedStringCount) {
     char script[0x430];
-    data_02108db0.unknown_10_ = stringList;
-    data_02108db0.unknown_c_ = allocator;
-    data_02108db0.unknown_8_ = idFilter;
-    data_02108db0.idFilterCount_2_ = idFilterCount;
-    data_02108db0.unknown_4_ = 0;
-    data_02108db0.unknown_0_ = skippedStringCount;
+    gStringListScriptContext_02108db0.unknown_10_ = stringList;
+    gStringListScriptContext_02108db0.unknown_c_ = allocator;
+    gStringListScriptContext_02108db0.unknown_8_ = idFilter;
+    gStringListScriptContext_02108db0.idFilterCount_2_ = idFilterCount;
+    gStringListScriptContext_02108db0.unknown_4_ = 0;
+    gStringListScriptContext_02108db0.unknown_0_ = skippedStringCount;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
     ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStringListScriptOpcodes_020f0cc8);
     ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, scriptSize);

@@ -6,7 +6,6 @@
 #define FIRST_SHIFT 0x118
 #define SECOND_SHIFT 0x1d8
 #define CURSOR_OFFSET 0x2a
-#define data_ov003_0217f484 data_ov003_0217e12c
 #else
 #define FIRST_SHIFT 0
 #define SECOND_SHIFT 0
@@ -38,7 +37,7 @@ extern "C" int GetYesNoWindowChoice_020e2918(signed char* yesNoWindow);
 extern "C" int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int windowId, int x, int y, unsigned char* isTouchedAgain, unsigned char isRedrawn);
 
 extern "C" {
-extern short data_ov003_0217f484[];
+extern short gPattyListTextIdRanges_ov003_0217f484[];
 extern short gLevelLabelTextFirstIds_ov003_0217f426[];
 void HighlightMenuLayoutText_02080558(void* menuLayout, int windowId, int textId, int isExclusive, unsigned char isRedrawn);
 void OpenMenuLayoutWindow_020813ec(Struct_ov003_02160854* menuLayout, int windowId);
@@ -72,14 +71,14 @@ extern "C" ARM unsigned char IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov0
 
         int rangeIndex = 0;
 #if defined(jpn)
-        while (data_ov003_0217f484[rangeIndex] >= 0) {
+        while (gPattyListTextIdRanges_ov003_0217f484[rangeIndex] >= 0) {
 #else
         for (;;) {
 #endif
 #if defined(jpn)
-            short firstTextId = data_ov003_0217f484[rangeIndex++];
+            short firstTextId = gPattyListTextIdRanges_ov003_0217f484[rangeIndex++];
 #else
-            short firstTextId = data_ov003_0217f484[rangeIndex];
+            short firstTextId = gPattyListTextIdRanges_ov003_0217f484[rangeIndex];
 #endif
 #if !defined(jpn)
             if (firstTextId < 0)
@@ -88,7 +87,7 @@ extern "C" ARM unsigned char IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov0
 #if !defined(jpn)
             rangeIndex++;
 #endif
-            if (firstTextId > touchedTextId || touchedTextId > data_ov003_0217f484[rangeIndex++])
+            if (firstTextId > touchedTextId || touchedTextId > gPattyListTextIdRanges_ov003_0217f484[rangeIndex++])
                 continue;
             HighlightMenuLayoutText_02080558(menuLayout, pattyMenu->activeWindowId_488_, (short)(touchedTextId + 4), 0, 0);
             HighlightMenuLayoutText_02080558(menuLayout, pattyMenu->activeWindowId_488_, (short)(touchedTextId + 8), 0, 0);

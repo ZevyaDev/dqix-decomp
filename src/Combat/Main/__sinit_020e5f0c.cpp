@@ -6,7 +6,7 @@ extern "C" void ConstructFlagManager_02064d1c(void* flagManager);
 
 extern float data_020f05ac[4];
 extern float data_02108830[5];
-extern char data_02108844;
+extern char gFlagManager_02108844;
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020e5f0c
@@ -23,5 +23,5 @@ extern "C" __declspec(initcode) ARM void __sinit_020e5f0c(void) {
     data_02108830[1] = var0;
     var0 = var0 + var2;
     data_02108830[0] = var0;
-    ConstructFlagManager_02064d1c(&data_02108844);
+    ConstructFlagManager_02064d1c(&gFlagManager_02108844);
 }

@@ -22,7 +22,7 @@ struct Struct_02013fb4;
 struct SpellTable_02086f24_6 { void* pBlock_0_; };
 
 extern char gVocationLevelDataPathFormat_020f1019[];
-extern char data_020f102e[];
+extern char gSpellTablePath_020f102e[];
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* ClearLevelEntries_0208247c(void* levelEntries);
@@ -102,7 +102,7 @@ extern "C" ARM void SetVocationLevel_020897b4(unsigned char memberIndex, unsigne
     }
 
     if (spellTableFileData == 0) {
-        if (LoadFileIntoMemory(data_020f102e, &g_fileScratchSpace, &fileSize) != 0) {
+        if (LoadFileIntoMemory(gSpellTablePath_020f102e, &g_fileScratchSpace, &fileSize) != 0) {
             spellTableFileData = &g_fileScratchSpace;
             spellTableFileSize = fileSize;
         }

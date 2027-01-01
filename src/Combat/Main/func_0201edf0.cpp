@@ -30,7 +30,7 @@ struct Struct_020fdc40_5 {
     struct Struct_0201f214* unknown_8_;
     char unknown_c_[16];
 };
-extern struct Struct_020fdc40_5 data_020fdc40;
+extern struct Struct_020fdc40_5 gBMDJScriptContext_020fdc40;
 
 // USA: func_0201edf0
 extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
@@ -104,6 +104,6 @@ extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
     var0.scaleY_1c_ = (int)(4096.0f * var5);
     var0.scaleZ_1e_ = (int)(4096.0f * var7);
     var0.visibilityFlags_6_ = var10;
-    AddBMDJEntryRecord_0201f214(data_020fdc40.unknown_8_, &var0);
+    AddBMDJEntryRecord_0201f214(gBMDJScriptContext_020fdc40.unknown_8_, &var0);
     return 1;
 }

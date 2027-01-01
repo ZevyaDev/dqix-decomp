@@ -5,9 +5,6 @@
 #if defined(jpn)
 #define func_02053c6c func_02054fe4
 #endif
-#if defined(jpn)
-#define data_ov000_02183ff4 data_ov000_02185118
-#endif
 
 struct Struct_ov000_02170db0_2 {
     #if defined(jpn)
@@ -73,7 +70,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(struct Struct_ov000_02170db0_3* panel);
 
-extern char data_ov000_02183ff4[];
+extern char gEmptyCommandText_ov000_02183ff4[];
 
 // USA: RefreshPartyMemberPanelCommandText_ov000_02170db0
 extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Struct_ov000_02170db0_3* panel) {
@@ -103,7 +100,7 @@ extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Str
         if (tacticName != NULL) {
             SetSpriteText_0203c108(&panel->commandText_50_, tacticName);
         } else {
-            SetSpriteText_0203c108(&panel->commandText_50_, data_ov000_02183ff4);
+            SetSpriteText_0203c108(&panel->commandText_50_, gEmptyCommandText_ov000_02183ff4);
         }
     } else if (actionData != NULL) {
 #if defined(jpn)
@@ -135,7 +132,7 @@ extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Str
     } else if (panel->commandType_1c_ == 6) {
         SetSpriteText_0203c108(&panel->commandText_50_, (char*)((int)((StringList*)(panel->pStringList_4_))->GetString(0x7531)));
     } else {
-        SetSpriteText_0203c108(&panel->commandText_50_, data_ov000_02183ff4);
+        SetSpriteText_0203c108(&panel->commandText_50_, gEmptyCommandText_ov000_02183ff4);
     }
     SendPartyMemberPanelStats_ov000_0217616c(panel);
 }

@@ -5,9 +5,9 @@ struct Struct_ov000_02184288_4 {
     void* listedEnemyCount_4_;
     int unknown_8_;
 };
-extern struct Struct_ov000_02184288_4 data_ov000_02184288;
+extern struct Struct_ov000_02184288_4 gBattleUIContext_ov000_02184288;
 
 // USA: GetListedEnemyCount_ov000_02174504
 extern "C" ARM void* GetListedEnemyCount_ov000_02174504(void) {
-    return data_ov000_02184288.listedEnemyCount_4_;
+    return gBattleUIContext_ov000_02184288.listedEnemyCount_4_;
 }

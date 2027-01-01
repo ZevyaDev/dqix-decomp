@@ -5,7 +5,7 @@
 struct TextureVRAMArea_0203d028;
 
 struct Struct_020e7d30 { int space_0_; int unknown_4_; };
-extern unsigned int data_020e7c18[];
+extern unsigned int gNPCCompanionSlotAllocatorSizeTable_020e7c18[];
 extern struct Struct_020e7d30 gPartyMemberSlotTextureArenaSizes_020e7d30[];
 extern struct Struct_020e7d30 data_020e7d34[];
 
@@ -20,7 +20,7 @@ extern "C" ARM int InitNPCCompanionSlotAllocators_02054464(char* slot, SafeAlloc
     ((TextureArena*)(textureArena))->Restore();
 
     for (i = 0; i < 10; i++) {
-        blockSize = data_020e7c18[i];
+        blockSize = gNPCCompanionSlotAllocatorSizeTable_020e7c18[i];
         if (blockSize != 0) {
             block = sourceAllocator->Allocate(blockSize);
             ((SafeAllocator*)(slot + 4 + i * 0x14))->CreateTypeA(block, blockSize);

@@ -170,7 +170,7 @@ struct MessageWindow_020465c0;
 struct Struct_0201099c_3;
 
 #if !defined(jpn)
-extern char data_ov008_0218b4c3[];
+extern char gValueTagPrefix_ov008_0218b4c3[];
 #endif
 
 extern "C" unsigned char* GetMessageWindow_020421a0();
@@ -304,7 +304,7 @@ extern "C" ARM void AppendBattleRecordsCounts_ov008_02187b20(Struct_ov008_021842
             __clear(labelText, sizeof(labelText));
             const char* rowText = ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString((short)(i + 0x78));
             memcpy(labelText, rowText, strlen(rowText));
-            char* valueTag = strstr(labelText, data_ov008_0218b4c3);
+            char* valueTag = strstr(labelText, gValueTagPrefix_ov008_0218b4c3);
             if (valueTag != NULL)
                 *valueTag = 0;
             AppendText_02042058(buffer, labelText);

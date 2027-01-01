@@ -18,7 +18,7 @@ struct Struct_0206461c_2 {
 };
 struct Struct_02108844;
 struct Struct_02013fb4;
-extern Struct_02108844 data_02108844;
+extern Struct_02108844 gFlagManager_02108844;
 extern char gZoneTriggerPathFormat_020f05dc[] __attribute__((aligned(4)));
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
@@ -34,7 +34,7 @@ static inline SafeAllocator* inline_0206461c(GameResources* arg0, int arg1) {
 extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, Struct_0206461c_2* mapListEntry) {
     GameState* gameState = GameState::GetInstance();
     BackgroundLoader::GetInstance();
-    Struct_02108844* staticFlagManager = &data_02108844;
+    Struct_02108844* staticFlagManager = &gFlagManager_02108844;
     SafeAllocator* allocator = inline_0206461c(GetGameResources(), 15);
     unsigned int fileSize = 0;
     char mapPrefix[4];

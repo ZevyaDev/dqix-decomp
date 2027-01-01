@@ -135,7 +135,7 @@ extern "C" void func_ov025_021eabd0(void* arg0, bool arg1);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
 
 extern Vector3fix data_ov025_021eeed4;
-extern char data_ov025_021ef460[];
+extern char gRunAnimationName_ov025_021ef460[];
 struct Struct_ov025_021dbe10 {
     int unknown_0_;
     unsigned short stateTimer_4_;
@@ -284,7 +284,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 motion.durationMs_a_ = 0x96;
                 motion.goalPosition_c_ = goalPosition;
                 QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
-                combatants[i]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
+                combatants[i]->obj3D_.MaybeSetRegularAnimation(gRunAnimationName_ov025_021ef460, 0);
                 PauseMovementUpdate_02033fcc((Struct_02033fcc*)combatants[i]);
             }
         }
@@ -560,7 +560,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                         motion.durationMs_a_ = 0x12c;
                         motion.goalPosition_c_ = stepPosition;
                         QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
-                        combatants[i]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
+                        combatants[i]->obj3D_.MaybeSetRegularAnimation(gRunAnimationName_ov025_021ef460, 0);
                         PauseMovementUpdate_02033fcc((Struct_02033fcc*)combatants[i]);
                     }
                 }

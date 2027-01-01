@@ -23,7 +23,7 @@ struct Struct_0208ea10_2;
 extern "C" void __clear(void*, int);
 extern "C" int sprintf(char*, const char*, ...);
 
-extern int data_020f1308;
+extern int gFieldItemSpotInitScriptOpcodes_020f1308;
 extern char gFieldItemArchivePath_020f1330[];
 extern char gFieldItemRespawnSettingsFileName_020f134a[];
 extern char gFieldItemFileNameFormat_020f1356[];
@@ -71,7 +71,7 @@ extern "C" ARM void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1)
     if (LoadFileIntoMemory(gFieldItemArchivePath_020f1330, g_fileScratchSpace, &fileSize) != 0) {
         if (GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f134a, &entryFile, &entrySize, 0) != 0) {
             ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Initialize();
-            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
+            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gFieldItemSpotInitScriptOpcodes_020f1308);
             ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Load(entryFile, entrySize);
             ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Execute();
             ((unsigned char*)GetFieldItemSpots_0208e0a8())[0xa] = 1;
@@ -83,7 +83,7 @@ extern "C" ARM void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1)
             fileSize = 0;
             if (GetFileInNarc(g_fileScratchSpace, spotFileName, &entryFile, &entrySize, 0) != 0) {
                 ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Initialize();
-                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
+                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gFieldItemSpotInitScriptOpcodes_020f1308);
                 ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Load(entryFile, entrySize);
                 ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Execute();
             }

@@ -76,7 +76,7 @@ extern char gBattleUIStringFileName_ov000_0218400f[];
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern char gBattleItemTableCategories_ov000_02183302[];
-extern const short data_ov000_02183418[];
+extern const short gBattleUILabelStringIds_ov000_02183418[];
 extern char gBattleUISpriteFileName_ov000_02184035[];
 extern char gBattleUISpritePath_ov000_02184020[];
 extern char gBattleUIBGPath_ov000_02184046[];
@@ -304,7 +304,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
 
 #if defined(jpn)
             for (int i = 0; i < 5; i++) {
-                SetSpriteText_0203c108((Struct_0203c108_3*)battleUI->unknown_1c7c_[i], ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(data_ov000_02183418[i])));
+                SetSpriteText_0203c108((Struct_0203c108_3*)battleUI->unknown_1c7c_[i], ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(gBattleUILabelStringIds_ov000_02183418[i])));
             }
 #else
             void* messageWindow = GetMessageWindow_020421a0();
@@ -315,7 +315,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
                     noun.gender_b_0_ = 1;
                 }
                 ClearMessageParams_02046380(messageWindow);
-                int stringId = data_ov000_02183418[i];
+                int stringId = gBattleUILabelStringIds_ov000_02183418[i];
                 *(void**)messageWindow = &noun;
                 func_02046608(messageWindow, 0xa, ((char*)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(stringId)), text, 0x100, 0, 0);
                 SetSpriteText_0203c108((Struct_0203c108_3*)battleUI->labelTexts_1b84_[i], text);

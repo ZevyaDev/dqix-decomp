@@ -5,7 +5,7 @@
 #include "Resource/GameResources.h"
 #include "Graphics/BGLayer.h"
 
-extern char data_02107800;
+extern char gMessageWindowBuffers_02107800;
 
 extern "C" unsigned int GetMainBG1ScreenBase(void);
 extern "C" void ColorEffect_ConfigureAlphaBlend(void* reg, int a, int b, int c, int d);
@@ -31,9 +31,9 @@ extern "C" ARM void InitMessageBGLayers_02044d0c(void) {
     displayRegisterHalfwords[7] = (displayRegisterHalfwords[7] & 0x43) | 0x308 | 0x1c00;
 
 #if defined(jpn)
-    char* screenBuffer = *(char**)(&data_02107800 + 0x30);
+    char* screenBuffer = *(char**)(&gMessageWindowBuffers_02107800 + 0x30);
 #else
-    char* screenBuffer = *(char**)&data_02107800;
+    char* screenBuffer = *(char**)&gMessageWindowBuffers_02107800;
 #endif
     char* fileData = *(char**)((char*)GetGameResources() + 0x2c);
 
@@ -49,7 +49,7 @@ extern "C" ARM void InitMessageBGLayers_02044d0c(void) {
         for (i = 0; i < 6; i++) {
             StageMemoryToVRAM(VRAMSubregion_MainBG3Character, screenBuffer, i << 12, 0x1000, 1, 0);
         }
-        char* windowTiles = *(char**)(&data_02107800 + 4);
+        char* windowTiles = *(char**)(&gMessageWindowBuffers_02107800 + 4);
         if (windowTiles + BG_UPLOAD_SOURCE_OFFSET != 0) {
             StageMemoryToVRAM(VRAMSubregion_MainBG2Character, windowTiles + BG_UPLOAD_SOURCE_OFFSET, 0x20, BG_UPLOAD_SIZE, 1, 0);
         }

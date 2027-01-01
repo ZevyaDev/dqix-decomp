@@ -78,7 +78,7 @@ gFallbackAccoladeScriptPath_ov008_0218b41d kind:data(any) addr:0x0218c09d
 gBattleRecordsStringPath_ov008_jpn_0218c0bc kind:data(any) addr:0x0218c0bc
 gProfileTitlePathFormat_ov008_jpn_0218c0d5 kind:data(any) addr:0x0218c0d5
 gEmptyString_ov008_0218b48f kind:data(any) addr:0x0218c0f0
-data_ov008_0218c0f1 kind:data(any) addr:0x0218c0f1
+gDodgeAnimationName_ov008_0218b490 kind:data(any) addr:0x0218c0f1
 gStandAnimationName_ov008_0218b495 kind:data(any) addr:0x0218c0f6
 data_ov008_0218c0fc kind:data(any) addr:0x0218c0fc
 gProfileTitlePathFormat_ov008_0218b4c8 kind:data(any) addr:0x0218c110

@@ -333,11 +333,11 @@ gGuardAnimationName_ov025_021ef3ef kind:data(any) addr:0x021ef6cf
 gDamageAnimationName_ov025_021ef3f5 kind:data(any) addr:0x021ef6d5
 gEscapeAnimationName_ov025_021ef3fc kind:data(any) addr:0x021ef6dc
 data_ov025_021ef404 kind:data(any) addr:0x021ef6e4
-data_ov025_021ef40c kind:data(any) addr:0x021ef6ec
-data_ov025_021ef424 kind:data(any) addr:0x021ef704
-data_ov025_021ef43c kind:data(any) addr:0x021ef71c
-data_ov025_021ef454 kind:data(any) addr:0x021ef734
-data_ov025_021ef460 kind:data(any) addr:0x021ef740
+gSpellActionArchivePath_ov025_021ef40c kind:data(any) addr:0x021ef6ec
+gAbilityActionArchivePath_ov025_021ef424 kind:data(any) addr:0x021ef704
+gOtherActionArchivePath_ov025_021ef43c kind:data(any) addr:0x021ef71c
+gActionBACTFileNameFormat_ov025_021ef454 kind:data(any) addr:0x021ef734
+gRunAnimationName_ov025_021ef460 kind:data(any) addr:0x021ef740
 data_ov025_021ef464 kind:data(any) addr:0x021ef744
 data_ov025_021ef758 kind:data(any) addr:0x021ef758
 data_ov025_021ef75d kind:data(any) addr:0x021ef75d

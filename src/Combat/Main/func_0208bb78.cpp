@@ -25,7 +25,7 @@ struct Struct_020e8ce4 { Type_01ff8b48_6 stateHandlers_0_[5]; };
 #if defined(jpn)
 extern Struct_020e8ce4 data_020e8e00;
 #else
-extern Struct_020e8ce4 data_020e8ce4;
+extern Struct_020e8ce4 gQuestDisplayStateHandlers_020e8ce4;
 #endif
 extern Type_01ff8b48_6 gNullMemberFunctionPointer_020e6d5c;
 struct QueueNode_02015438;
@@ -56,7 +56,7 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
 #if defined(jpn)
         Struct_020e8ce4 stateHandlers = data_020e8e00;
 #else
-        Struct_020e8ce4 stateHandlers = data_020e8ce4;
+        Struct_020e8ce4 stateHandlers = gQuestDisplayStateHandlers_020e8ce4;
 #endif
         stateHandlers.stateHandlers_0_[4] = gNullMemberFunctionPointer_020e6d5c;
         if (!stateHandlers.stateHandlers_0_[display->unknown_d4_]) return 1;

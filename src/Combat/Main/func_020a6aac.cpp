@@ -14,9 +14,6 @@
 #endif
 
 
-#if defined(jpn)
-#define data_020e909c data_020e91a8
-#endif
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
@@ -67,7 +64,7 @@ extern "C" void SetVector3iComponents_020a6aa4(Vector3i* vec, int x, int y, int 
 
 struct Struct_ov017_021d82fc_2;
 extern Struct_ov017_021d82fc_2 data_ov017_021d82fc;
-extern Vector3i data_020e909c;
+extern Vector3i gBloomingdaleLandingPosition_020e909c;
 
 struct Struct_020a6aac_2
 {
@@ -273,7 +270,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
         Zone3D* zone = (Zone3D*)GetZone3D_02012fe4();
         if (previousZoneId == 0x2710) {
             GameObject* currentLeader = gameState->GetUnknownGameObject();
-            Vector3i landingPosition = data_020e909c;
+            Vector3i landingPosition = gBloomingdaleLandingPosition_020e909c;
             short landingFacing = 0x570;
             currentLeader->obj3D_.position_ = landingPosition;
             SetFacingInstantly_02033874((struct Struct_02033834*)currentLeader, landingFacing);

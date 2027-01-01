@@ -208,7 +208,7 @@ extern const Struct_020e6d64 gInitialUsedNameStringIds_020e6d64;
 extern const Struct_020e6d98 gPattyBodyScalesByGender_020e6d98[];
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern const char data_020e6d6c[];
+extern const char gStartingPattyItemCategories_020e6d6c[];
 extern const char gVocationLevelDataPathFormat_020ef0b5[];
 extern const Struct_020e6d74 data_020e6d74[];
 #if defined(jpn)
@@ -430,7 +430,7 @@ extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameS
         unsigned int fileSize = 0;
         void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
         if (fileData != NULL) {
-            LoadItemTableByCategories_020dea64(&itemTable, &itemAllocator, fileData, fileSize, data_020e6d6c, 8);
+            LoadItemTableByCategories_020dea64(&itemTable, &itemAllocator, fileData, fileSize, gStartingPattyItemCategories_020e6d6c, 8);
         }
         BackgroundLoader::RemoveLockGlobal();
 #endif

@@ -28,12 +28,12 @@ extern "C" void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int
 struct Struct_0205f9cc;
 extern "C" void AppendTriggerByType_020643fc(void* flagManager, struct Struct_0205f9cc* trigger);
 
-extern char data_02108844;
+extern char gFlagManager_02108844;
 
 // USA: func_0205f9cc
 extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
     int var0 = ((Script::Parameter*)&arg0[0])->ToInt();
-    if (var0 != *(int*)(&data_02108844 + 0x484)) {
+    if (var0 != *(int*)(&gFlagManager_02108844 + 0x484)) {
         return 0;
     }
 
@@ -42,15 +42,15 @@ extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
     int var3 = ((Script::Parameter*)&arg0[3])->ToInt();
     int var4 = ((Script::Parameter*)&arg0[4])->ToInt();
 
-    int var5 = *(int*)(&data_02108844 + 0x488);
+    int var5 = *(int*)(&gFlagManager_02108844 + 0x488);
     int var6 = var1 * 1000 + var2;
     int var7 = var3 * 1000 + var4;
-    var5 = var5 * 1000 + *(int*)(&data_02108844 + 0x48c);
+    var5 = var5 * 1000 + *(int*)(&gFlagManager_02108844 + 0x48c);
     if (var5 < var6 || var7 < var5) {
         return 0;
     }
 
-    SafeAllocator* var8 = *(SafeAllocator**)(&data_02108844 + 0x480);
+    SafeAllocator* var8 = *(SafeAllocator**)(&gFlagManager_02108844 + 0x480);
     struct Struct_0205ec40* var9 = (struct Struct_0205ec40*)var8->Allocate(0x18);
     if (var9 == NULL) {
         return 1;
@@ -66,6 +66,6 @@ extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
 
     ParseConditionsAndActions_0205ec70(var8, arg1 - 6, &arg0[6], &var9->pConditions_8_, &var9->pActions_c_);
 
-    AppendTriggerByType_020643fc(&data_02108844, (struct Struct_0205f9cc*)var9);
+    AppendTriggerByType_020643fc(&gFlagManager_02108844, (struct Struct_0205f9cc*)var9);
     return 1;
 }

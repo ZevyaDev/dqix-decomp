@@ -88,8 +88,8 @@ gEnemyModelArchivePath_ov014_02189668 kind:data(any) addr:0x0218a479
 gCCHRExtension_ov014_02189680 kind:data(any) addr:0x0218a491
 gCMOTExtension_ov014_02189686 kind:data(any) addr:0x0218a497
 gBACTExtension_ov014_0218968c kind:data(any) addr:0x0218a49d
-data_ov014_0218a4a3 kind:data(any) addr:0x0218a4a3
-data_ov014_0218a4b8 kind:data(any) addr:0x0218a4b8
+gMonsterPageLayoutPath_ov014_02189692 kind:data(any) addr:0x0218a4a3
+gMonsterPageSpritePath_ov014_021896a7 kind:data(any) addr:0x0218a4b8
 gDefeatedMonsterListEmblemBGPath_ov014_021896bc kind:data(any) addr:0x0218a4cd
 data_ov014_0218a4e4 kind:data(any) addr:0x0218a4e4
 data_ov014_0218a51c kind:data(any) addr:0x0218a51c

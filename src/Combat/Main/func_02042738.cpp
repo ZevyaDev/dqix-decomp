@@ -11,14 +11,14 @@ struct Struct_02042738_2 {
     struct Struct_02042738* pMessageWindow_38_;
 };
 
-extern Struct_02042738_2 data_02107800;
+extern Struct_02042738_2 gMessageWindowBuffers_02107800;
 extern "C" int func_0204290c(unsigned int* arg0, unsigned char arg1);
 extern "C" int func_02043014(int arg0, void* arg1);
 
 // JPN: func_02042738
 extern "C" ARM int func_02042738(unsigned int arg0) {
     if (arg0 >= 0x50) return 0;
-    return func_0204290c(data_02107800.pMessageWindow_38_->pFuriganaGlyphWidths_48_, arg0);
+    return func_0204290c(gMessageWindowBuffers_02107800.pMessageWindow_38_->pFuriganaGlyphWidths_48_, arg0);
 }
 
 // JPN: func_02042764

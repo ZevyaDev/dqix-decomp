@@ -31,7 +31,7 @@ struct Struct_020a825c_2 { Struct_020a7f88_2* pDestinations_0_; unsigned short d
 extern "C" void AddTeleportDestination_020a825c(Struct_020a825c_2* destinationList, Struct_020a7f88_2* destination);
 
 struct Struct_02109fe0_2 { SafeAllocator* pAllocator_0_; Struct_020a825c_2* pDestinationList_4_; };
-extern Struct_02109fe0_2 data_02109fe0;
+extern Struct_02109fe0_2 gTeleportDestinationScriptContext_02109fe0;
 extern const char gStringFormat_020f1b94;
 
 // USA: func_020a7f88
@@ -60,10 +60,10 @@ extern "C" ARM int func_020a7f88(unsigned char* arg0) {
     var0.shipZ_24_ = (unsigned int)(int)(((Script::Parameter*)((Struct_0201d530*)(arg0 + 0x60)))->ToFloat() * 4096.0f);
 
     int var3 = func_020d2ff0(var1);
-    var0.pName_4_ = (unsigned int)data_02109fe0.pAllocator_0_->Allocate(var3 + 1);
+    var0.pName_4_ = (unsigned int)gTeleportDestinationScriptContext_02109fe0.pAllocator_0_->Allocate(var3 + 1);
     sprintf((char*)var0.pName_4_, &gStringFormat_020f1b94, var1);
     ((char*)var0.pName_4_)[var3] = 0;
 
-    AddTeleportDestination_020a825c(data_02109fe0.pDestinationList_4_, &var0);
+    AddTeleportDestination_020a825c(gTeleportDestinationScriptContext_02109fe0.pDestinationList_4_, &var0);
     return 1;
 }

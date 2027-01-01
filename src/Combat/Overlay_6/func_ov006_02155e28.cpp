@@ -3,20 +3,6 @@
 #define R(j,u) (j)
 #define func_0207f914 func_02080654
 #define data_ov006_0215ff54 data_ov006_021612b8
-#define data_ov006_0215ff64 data_ov006_021612c8
-#define data_ov006_021600af data_ov006_0216140f
-#define data_ov006_021600c4 data_ov006_02161424
-#define data_ov006_021600d7 data_ov006_02161437
-#define data_ov006_021600f7 data_ov006_02161454
-#define data_ov006_0216010b data_ov006_02161468
-#define data_ov006_02160125 data_ov006_02161482
-#define data_ov006_0216013d data_ov006_0216149a
-#define data_ov006_02160156 data_ov006_021614b3
-#define data_ov006_02160172 data_ov006_021614cf
-#define data_ov006_0216018b data_ov006_021614e8
-#define data_ov006_02160190 data_ov006_021614ed
-#define data_ov006_02160195 data_ov006_021614f2
-#define data_ov006_0216019a data_ov006_021614f7
 #else
 #define R(j,u) (u)
 #endif
@@ -112,25 +98,25 @@ extern "C" void StartEffectLoad_020dbf18(struct Struct_020dbf18* effectLoader, i
 struct Struct_ov006_0215ff54 { unsigned char priorities_0_[3]; };
 struct Struct_ov006_0215ff64 { signed char letters_0_[8]; };
 
-extern const char data_ov006_021600af[];
+extern const char gKrakPotMainScreenSpritePath_ov006_021600af[];
 extern struct Struct_ov006_0215ff54 data_ov006_0215ff54;
-extern const char data_ov006_021600c4[];
-extern const char data_ov006_021600d7[];
+extern const char gTopMenuBGPath_ov006_021600c4[];
+extern const char gKrakPotMainScreenMenuLayoutPath_ov006_021600d7[];
 extern const char gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0[];
-extern const char data_ov006_021600f7[];
-extern struct Struct_ov006_0215ff64 data_ov006_0215ff64;
-extern const char data_ov006_0216010b[];
-extern const char data_ov006_02160125[];
-extern const char data_ov006_0216013d[];
-extern const char data_ov006_02160156[];
-extern const char data_ov006_02160172[];
+extern const char gKrakPotMainScreenLayoutPath_ov006_021600f7[];
+extern struct Struct_ov006_0215ff64 gKrakPotRoomVariantLetters_ov006_0215ff64;
+extern const char gKrakPotRoomModelPathFormat_ov006_0216010b[];
+extern const char gKrakPotModelPath_ov006_02160125[];
+extern const char gKrakPotShadowModelPath_ov006_0216013d[];
+extern const char gKrakPotEffectModelPath_ov006_02160156[];
+extern const char gKrakPotIconModelPath_ov006_02160172[];
 extern const char gAlchemyInAnimationName_ov006_02160080[];
 extern int gKrakPotBoneIndices_ov006_02160380[3];
 extern int data_ov006_02160380_dup[3];
-extern const char data_ov006_0216018b[];
-extern const char data_ov006_02160190[];
-extern const char data_ov006_02160195[];
-extern const char data_ov006_0216019a[];
+extern const char gKrakPotCenterItemBoneName_ov006_0216018b[];
+extern const char gKrakPotRightItemBoneName_ov006_02160190[];
+extern const char gKrakPotLeftItemBoneName_ov006_02160195[];
+extern const char gKrakPotAlchemiracleEffectPath_ov006_0216019a[];
 
 struct Struct_ov006_02155e28_3 {
     unsigned char unknown_0_[0x40];
@@ -186,7 +172,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->spriteSet_1e4_.isSubScreen_50_ = 0;
         krakPotMainScreen->spriteSet_1e4_.pMetatiles_40_ = krakPotMainScreen->pMetatiles_1e0_;
         krakPotMainScreen->spriteSet_1e4_.metatileCount_4c_ = 0x11;
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_021600af, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotMainScreenSpritePath_ov006_021600af, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 1) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -235,7 +221,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
             SetTextWindowBuffers_0204c7a8(textWindow, &allocators[3], krakPotMainScreen->pCharacterData_1a4_, 0x1c0);
             textWindow->unknown_4_ = krakPotMainScreen->pBGLayers_1cc_;
         }
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_021600c4, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov006_021600c4, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 3) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -267,9 +253,9 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         ResetMenuLayout_0207f84c(krakPotMainScreen->pMenuLayout_1d4_);
         func_0207f914((struct Struct_0207f914*)krakPotMainScreen->pMenuLayout_1d4_, (int)&allocators[4],
 #if defined(jpn)
-                                            (int)data_ov006_021600d7);
+                                            (int)gKrakPotMainScreenMenuLayoutPath_ov006_021600d7);
 #else
-                                            (int)data_ov006_021600d7, (int)gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0);
+                                            (int)gKrakPotMainScreenMenuLayoutPath_ov006_021600d7, (int)gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0);
 #endif
         krakPotMainScreen->step_add_++;
     } else if (step == 5) {
@@ -281,7 +267,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
             krakPotMainScreen->state_adc_ = 2;
         }
     } else if (step == 6) {
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_021600f7, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotMainScreenLayoutPath_ov006_021600f7, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 7) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -332,8 +318,8 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         if (variantIndex > 6) {
             variantIndex = 6;
         }
-        struct Struct_ov006_0215ff64 variantLetters = data_ov006_0215ff64;
-        sprintf(filename, data_ov006_0216010b, variantLetters.letters_0_[variantIndex]);
+        struct Struct_ov006_0215ff64 variantLetters = gKrakPotRoomVariantLetters_ov006_0215ff64;
+        sprintf(filename, gKrakPotRoomModelPathFormat_ov006_0216010b, variantLetters.letters_0_[variantIndex]);
         krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(filename, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 9) {
@@ -361,7 +347,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->loadTaskId_ad4_ = -1;
         krakPotMainScreen->step_add_++;
     } else if (step == 10) {
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_02160125, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotModelPath_ov006_02160125, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 11) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -387,7 +373,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->loadTaskId_ad4_ = -1;
         krakPotMainScreen->step_add_++;
     } else if (step == 12) {
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_0216013d, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotShadowModelPath_ov006_0216013d, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 13) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -413,7 +399,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->loadTaskId_ad4_ = -1;
         krakPotMainScreen->step_add_++;
     } else if (step == 14) {
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_02160156, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotEffectModelPath_ov006_02160156, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 15) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -441,7 +427,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->loadTaskId_ad4_ = -1;
         krakPotMainScreen->step_add_++;
     } else if (step == 16) {
-        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_02160172, NULL);
+        krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(gKrakPotIconModelPath_ov006_02160172, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 17) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->loadTaskId_ad4_) == 0) return;
@@ -471,9 +457,9 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
             }
             Model3D* model = krakPotMainScreen->objects_238_[4].pModel_;
             if (model != NULL) {
-                data_ov006_02160380_dup[0] = model->GetBoneIndex(data_ov006_0216018b);
-                data_ov006_02160380_dup[1] = model->GetBoneIndex(data_ov006_02160190);
-                data_ov006_02160380_dup[2] = model->GetBoneIndex(data_ov006_02160195);
+                data_ov006_02160380_dup[0] = model->GetBoneIndex(gKrakPotCenterItemBoneName_ov006_0216018b);
+                data_ov006_02160380_dup[1] = model->GetBoneIndex(gKrakPotRightItemBoneName_ov006_02160190);
+                data_ov006_02160380_dup[2] = model->GetBoneIndex(gKrakPotLeftItemBoneName_ov006_02160195);
                 Nitro3DRenderContext* context;
                 if (!model->unknown_flags_a8_0_) {
                     context = NULL;
@@ -508,7 +494,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->flags_ae2_ = krakPotMainScreen->flags_ae2_ | 0x1000;
         krakPotMainScreen->flags_ae2_ = krakPotMainScreen->flags_ae2_ & ~0x40;
         GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
-        StartEffectLoad_020dbf18(&krakPotMainScreen->effectLoader_12a0_, (int)data_ov006_0216019a, (int)&krakPotMainScreen->pAllocators_180_[5],
+        StartEffectLoad_020dbf18(&krakPotMainScreen->effectLoader_12a0_, (int)gKrakPotAlchemiracleEffectPath_ov006_0216019a, (int)&krakPotMainScreen->pAllocators_180_[5],
                           (int)gameResources->unknown_2cc_, 0x18);
         krakPotMainScreen->step_add_++;
     } else if (step == 19) {

@@ -14,8 +14,6 @@
 
 #if defined(jpn)
 #define data_ov016_0219cfc0 data_ov016_0219cee0
-#define data_ov016_0219cfc6 data_ov016_0219cee9
-#define data_ov016_0219d022 data_ov016_0219ceef
 #endif
 
 struct Struct_02013fb4;
@@ -133,12 +131,12 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4;
 extern char gSoundEffectManager_02108760;
 extern const char data_ov016_0219cfc0[];
-extern const char data_ov016_0219cfc6[];
-extern const char data_ov016_0219cfcc[];
-extern const char data_ov016_0219cfe6[];
-extern const char data_ov016_0219cff7[];
-extern const char data_ov016_0219d011[];
-extern const char data_ov016_0219d022[];
+extern const char gMovieMenuEntryFormat_ov016_0219cfc6[];
+extern const char gOpeningMovieSubtitlePath_ov016_0219cfcc[];
+extern const char gOpeningMovieSubtitleFileName_ov016_0219cfe6[];
+extern const char gDragonMovieSubtitlePath_ov016_0219cff7[];
+extern const char gDragonMovieSubtitleFileName_ov016_0219d011[];
+extern const char gMovieFilePathFormat_ov016_0219d022[];
 
 static inline void inline_ov016_0218b5c4(int arg0) { DISPCNT = (DISPCNT & ~0x7000000) | (arg0 << 24); }
 static inline void inline_ov016_0218b5c4_2(int arg0) { DISPCNT = (DISPCNT & ~0x38000000) | (arg0 << 27); }
@@ -190,7 +188,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             InitTextMenuEntry_0202949c((char*)&menuEntries[i]);
             Struct_ov016_0218b5c4_2* rowEntry = GetMovieEntryByIndex_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&list, i);
             if (rowEntry != 0) {
-                sprintf(entryText, data_ov016_0219cfc6, rowEntry->id_0_, rowEntry->pName_4_);
+                sprintf(entryText, gMovieMenuEntryFormat_ov016_0219cfc6, rowEntry->id_0_, rowEntry->pName_4_);
                 SetTextMenuEntryText_020294cc(&menuEntries[i], entryText);
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&allocator->movieMenu_14_, (Struct_0202a944*)&menuEntries[i]);
             }
@@ -253,10 +251,10 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
         void* subtitleFile = 0;
         switch (id) {
         case 4:
-            subtitleFile = ExtractFileFromGP2((const char*)(data_ov016_0219cfcc), (const char*)(data_ov016_0219cfe6), (unsigned int*)(&fileSize));
+            subtitleFile = ExtractFileFromGP2((const char*)(gOpeningMovieSubtitlePath_ov016_0219cfcc), (const char*)(gOpeningMovieSubtitleFileName_ov016_0219cfe6), (unsigned int*)(&fileSize));
             break;
         case 8:
-            subtitleFile = ExtractFileFromGP2((const char*)(data_ov016_0219cff7), (const char*)(data_ov016_0219d011), (unsigned int*)(&fileSize));
+            subtitleFile = ExtractFileFromGP2((const char*)(gDragonMovieSubtitlePath_ov016_0219cff7), (const char*)(gDragonMovieSubtitleFileName_ov016_0219d011), (unsigned int*)(&fileSize));
             break;
         }
         if (subtitleFile != 0) {
@@ -295,16 +293,16 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
 #endif
             if (entry->pTopScreenFileName_8_ != 0 && entry->pBottomScreenFileName_c_ != 0) {
                 SetMainScreenOnTop_ov016_0218bc70(1);
-                sprintf(topScreenPath, data_ov016_0219d022, entry->pTopScreenFileName_8_);
-                sprintf(bottomScreenPath, data_ov016_0219d022, entry->pBottomScreenFileName_c_);
+                sprintf(topScreenPath, gMovieFilePathFormat_ov016_0219d022, entry->pTopScreenFileName_8_);
+                sprintf(bottomScreenPath, gMovieFilePathFormat_ov016_0219d022, entry->pBottomScreenFileName_c_);
                 PlayTwoScreenMovie_ov016_0218d2f4(topScreenPath, bottomScreenPath, allocator, entry, skipMode SCRIPT_ARG_0218b5c4);
             } else if (entry->pTopScreenFileName_8_ != 0 && entry->pBottomScreenFileName_c_ == 0) {
                 SetMainScreenOnTop_ov016_0218bc70(1);
-                sprintf(topOnlyPath, data_ov016_0219d022, entry->pTopScreenFileName_8_);
+                sprintf(topOnlyPath, gMovieFilePathFormat_ov016_0219d022, entry->pTopScreenFileName_8_);
                 func_ov016_0218caa8(topOnlyPath, allocator, entry, skipMode SCRIPT_ARG_0218b5c4);
             } else if (entry->pTopScreenFileName_8_ == 0 && entry->pBottomScreenFileName_c_ != 0) {
                 SetMainScreenOnTop_ov016_0218bc70(0);
-                sprintf(bottomOnlyPath, data_ov016_0219d022, entry->pBottomScreenFileName_c_);
+                sprintf(bottomOnlyPath, gMovieFilePathFormat_ov016_0219d022, entry->pBottomScreenFileName_c_);
                 func_ov016_0218caa8(bottomOnlyPath, allocator, entry, skipMode SCRIPT_ARG_0218b5c4);
             }
 #if !defined(jpn)

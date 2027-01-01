@@ -2507,7 +2507,7 @@ gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba20 kind:data(any) addr:0
 gConnectionSetupMainBGPaletteFileName_ov031_0224ba38 kind:data(any) addr:0x0224ba38
 gTextEntryMainBGScreenDataFileName_ov031_0224ba50 kind:data(any) addr:0x0224ba50
 gWifiSetupMainObjPaletteFileName_ov031_0224ba64 kind:data(any) addr:0x0224ba64
-data_ov031_0224ba7c kind:data(any) addr:0x0224ba7c
+gZeroOctetText_ov031_0224ba7c kind:data(any) addr:0x0224ba7c
 gSettingsEntryMainObjPaletteFileName_ov031_0224ba80 kind:data(any) addr:0x0224ba80
 gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba94 kind:data(any) addr:0x0224ba94
 gConnectionSetupMainBGPaletteFileName_ov031_0224baac kind:data(any) addr:0x0224baac
@@ -2656,12 +2656,12 @@ gHeadMethodPrefix_ov031_0224c7a4 kind:data(any) addr:0x0224c7a4
 data_ov031_0224c7ac kind:data(any) addr:0x0224c7ac
 gHTTPVersionSuffix_ov031_0224c7b0 kind:data(any) addr:0x0224c7b0
 gHostHeaderPrefix_ov031_0224c7bc kind:data(any) addr:0x0224c7bc
-data_ov031_0224c7c4 kind:data(any) addr:0x0224c7c4
-data_ov031_0224c7c8 kind:data(any) addr:0x0224c7c8
+gHTTPLineBreak_ov031_0224c7c4 kind:data(any) addr:0x0224c7c4
+gHTTPHeaderValueSeparator_ov031_0224c7c8 kind:data(any) addr:0x0224c7c8
 gMultipartContentTypeHeaderPrefix_ov031_0224c7cc kind:data(any) addr:0x0224c7cc
 gURLEncodedContentTypeHeader_ov031_0224c7fc kind:data(any) addr:0x0224c7fc
 gContentLengthHeaderPrefix_ov031_0224c830 kind:data(any) addr:0x0224c830
-data_ov031_0224c844 kind:data(any) addr:0x0224c844
+gFormFieldNameSuffix_ov031_0224c844 kind:data(any) addr:0x0224c844
 gMultipartEndSuffix_ov031_0224c848 kind:data(any) addr:0x0224c848
 data_ov031_0224c850 kind:data(any) addr:0x0224c850
 data_ov031_0224c854 kind:data(any) addr:0x0224c854
@@ -2675,7 +2675,7 @@ gIsHostLookupMutexUninitialized_ov031_0224c8a4 kind:data(any) addr:0x0224c8a4
 data_ov031_0224c8a8 kind:data(any) addr:0x0224c8a8
 gNetworkSessionOpcodes_ov031_0224c8dc kind:data(any) addr:0x0224c8dc
 gAccessPointInfoPath_ov031_0224c90c kind:data(any) addr:0x0224c90c
-data_ov031_0224c920 kind:data(any) addr:0x0224c920
+gLegacyBossTablePath_ov031_0224c920 kind:data(any) addr:0x0224c920
 gGameCode_ov031_0224c938 kind:data(any) addr:0x0224c938
 gGamePassword_ov031_0224c93d kind:data(any) addr:0x0224c93d
 gDQ9Signature_ov031_0224c94e kind:data(any) addr:0x0224c94e

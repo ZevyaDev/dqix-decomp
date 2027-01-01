@@ -5,7 +5,6 @@
 #if defined(jpn)
 #define PANEL_SHIFT 4
 extern "C" void AppendFontSizeTag_02041d9c(char*, int);
-#define data_ov003_02180159 data_ov003_0217e8e8
 #else
 #define PANEL_SHIFT 0
 #endif
@@ -36,7 +35,7 @@ extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" const char gUpTriangleTag_ov003_02180137[];
 extern "C" const char gDownTriangleTag_ov003_02180145[];
 extern "C" const char gDecimalFormat_ov003_02180156[];
-extern "C" const char data_ov003_02180159[];
+extern "C" const char gZeroDigitText_ov003_02180159[];
 
 // USA: BuildBankAmountText_ov003_02169d10
 extern "C" ARM void BuildBankAmountText_ov003_02169d10(Struct_ov003_02169d10* bank, char* buffer, int hasFrame)
@@ -77,7 +76,7 @@ extern "C" ARM void BuildBankAmountText_ov003_02169d10(Struct_ov003_02169d10* ba
         if (i < 4)
             AppendMenuEntry_02041b70(buffer, i, digitText);
         else
-            AppendText_02042058(buffer, data_ov003_02180159);
+            AppendText_02042058(buffer, gZeroDigitText_ov003_02180159);
     }
 #if !defined(jpn)
     AppendXPositionTag_02041a28(buffer, 0x5c);

@@ -45,8 +45,8 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_021735d0_3*, int, int, int, int);
 extern unsigned short gVocationCoOpDeGraceActionIds_ov000_0218342a[];
-extern int data_ov000_02184288[3];
-extern int data_ov000_02183ff0;
+extern int gBattleUIContext_ov000_02184288[3];
+extern int gPartyMemberPanelCount_ov000_02183ff0;
 
 // USA: func_ov000_02175808
 extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
@@ -84,6 +84,6 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     ++arg0->windowStackTop_1d68_;
     arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0x17;
     int var12 = GetSelectedMemberPanel_ov000_0217f8c0(arg0);
-    OpenPanelMenu_ov000_02176634(arg0, var12, 0x17, data_ov000_02183ff0, data_ov000_02184288[1]);
+    OpenPanelMenu_ov000_02176634(arg0, var12, 0x17, gPartyMemberPanelCount_ov000_02183ff0, gBattleUIContext_ov000_02184288[1]);
     arg0->unknown_1d81_ = 0;
 }

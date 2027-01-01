@@ -11,7 +11,7 @@ extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(int battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
-extern int data_ov000_02184294[3];
+extern int gBattleMenuContext_ov000_02184294[3];
 
 // USA: func_ov000_0217bfbc
 extern "C" ARM int func_ov000_0217bfbc(void* arg0, int arg1, int arg2) {
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov000_0217bfbc(void* arg0, int arg1, int arg2) {
         ConfigurePanelMenuCursors_ov000_0217ab8c(var0, arg1, arg2);
         signed char var4 = *(signed char*)(var0 + 0x18);
         signed char var5 = *(signed char*)(var0 + var4 + 0x10);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294[Enum_ov000_0217bfbc_2], var0, var5, data_ov000_02184294[Enum_ov000_0217bfbc_1], data_ov000_02184294[Enum_ov000_0217bfbc_0], 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294[Enum_ov000_0217bfbc_2], var0, var5, gBattleMenuContext_ov000_02184294[Enum_ov000_0217bfbc_1], gBattleMenuContext_ov000_02184294[Enum_ov000_0217bfbc_0], 0);
     }
     return -1;
 }

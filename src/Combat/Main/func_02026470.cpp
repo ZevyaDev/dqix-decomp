@@ -4,13 +4,13 @@
 
 extern "C" int func_020420e8(char*, int);
 
-extern char data_020ef6b5;
+extern char gEmptyString_020ef6b5;
 extern char gSubScreenMapLevelFormat_020ef6c5;
 
 // USA: SetSubScreenMapLevel_02026470
 extern "C" ARM void SetSubScreenMapLevel_02026470(void* display, int level) {
     if (level == 0) {
-        strcpy((char*)display + 0x5f4, &data_020ef6b5);
+        strcpy((char*)display + 0x5f4, &gEmptyString_020ef6b5);
     } else {
 #if defined(jpn)
         sprintf((char*)display + 0x5f4, &gSubScreenMapLevelFormat_020ef6c5, level);

@@ -12,9 +12,9 @@ struct CanvasWindow_020e1cb8;
 extern "C" void CloseCanvasWindow_020e1cb8(CanvasWindow_020e1cb8*);
 #if defined(jpn)
 struct Struct_02107800_3 { char unknown_0_[0x30]; void* pScreenBuffer_30_; };
-extern Struct_02107800_3 data_02107800;
+extern Struct_02107800_3 gMessageWindowBuffers_02107800;
 #else
-extern void* data_02107800;
+extern void* gMessageWindowBuffers_02107800;
 #endif
 struct Struct_02043124 {
     char unknown_0_[IS_JPN ? 4 : 0x38];
@@ -33,9 +33,9 @@ extern "C" ARM void CloseMessageWindow_02043124(Struct_02043124* window) {
     if (window->isDrawnOnBG_19cc_) {
         window->isDrawnOnBG_19cc_ = 0;
         #if defined(jpn)
-        void* screenBuffer = data_02107800.pScreenBuffer_30_;
+        void* screenBuffer = gMessageWindowBuffers_02107800.pScreenBuffer_30_;
 #else
-        void* screenBuffer = data_02107800;
+        void* screenBuffer = gMessageWindowBuffers_02107800;
 #endif
         memset(screenBuffer, 0, 0x1000);
         StageMemoryToVRAM((VRAMSubregion)7, screenBuffer, 0, 0x800, true, false);

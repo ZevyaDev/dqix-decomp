@@ -2,7 +2,6 @@
 #define REGION(j,u) (j)
 #define data_ov020_0218d95c data_ov020_0218e1ac
 #define data_ov020_0218d968 data_ov020_0218e1b8
-#define data_ov020_0218dc9d data_ov020_0218e55b
 #else
 #define REGION(j,u) (u)
 #endif
@@ -42,7 +41,7 @@ extern "C" void WriteBrightnessRegister_020c39a0(short* reg, int brightness);
 
 extern int data_ov020_0218d95c;
 extern int data_ov020_0218d968;
-extern int data_ov020_0218dc9d;
+extern int gBootMenuBGPath_ov020_0218dc9d;
 
 struct Struct_ov020_0218c98c {
     int unknown_0_, unknown_4_, unknown_8_;
@@ -89,7 +88,7 @@ extern "C" ARM void LoadBootMenuBackgrounds_ov020_0218c98c(void* scene) {
     int taskID;
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     backgroundLoader->MaybeReset();
-    taskID = backgroundLoader->QueueLoadFile((char const*)((int)&data_ov020_0218dc9d), (SafeAllocator*)0);
+    taskID = backgroundLoader->QueueLoadFile((char const*)((int)&gBootMenuBGPath_ov020_0218dc9d), (SafeAllocator*)0);
 
     for (;;) {
         if (backgroundLoader->GetTaskStatus(taskID)) {

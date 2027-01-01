@@ -4,9 +4,9 @@
 
 extern Struct_020e743c gShiftJISSymbolTable_020e74ec[];
 extern Struct_020e743c gShiftJISPunctuationTable_020e74c8[];
-extern Struct_020e743c data_020e74bc[];
+extern Struct_020e743c gShiftJISJapanesePunctuationTable_020e74bc[];
 extern Struct_020e743c gShiftJISLineSymbolTable_020e743c[];
-extern Struct_020e743c data_020e752c[];
+extern Struct_020e743c gShiftJISGeneralSymbolTable_020e752c[];
 
 // USA: ConvertTextToShiftJIS_020328bc
 extern "C" ARM void ConvertTextToShiftJIS_020328bc(unsigned char *shiftJISText, unsigned short *text, unsigned short maxLength) {
@@ -46,7 +46,7 @@ extern "C" ARM void ConvertTextToShiftJIS_020328bc(unsigned char *shiftJISText, 
                 shiftJISCode = charCode + 0x529f;
                 if (charCode >= 0x30e0) shiftJISCode++;
             } else {
-                shiftJISCode = FindShiftJISCode_02032e24(charCode, data_020e74bc, 0x6c);
+                shiftJISCode = FindShiftJISCode_02032e24(charCode, gShiftJISJapanesePunctuationTable_020e74bc, 0x6c);
             }
         } else if (charCode >= 0x391 && charCode <= 0x3a9) {
             shiftJISCode = charCode + 0x800e;
@@ -70,7 +70,7 @@ extern "C" ARM void ConvertTextToShiftJIS_020328bc(unsigned char *shiftJISText, 
         } else if (charCode >= 0x2500 && charCode <= 0x254b) {
             shiftJISCode = FindShiftJISCode_02032e24(charCode, gShiftJISLineSymbolTable_020e743c, 0x20);
         } else if ((charCode >= 0x2010 && charCode <= 0x2312) || (charCode >= 0x25a0 && charCode <= 0x266f)) {
-            shiftJISCode = FindShiftJISCode_02032e24(charCode, data_020e752c, 0xa0);
+            shiftJISCode = FindShiftJISCode_02032e24(charCode, gShiftJISGeneralSymbolTable_020e752c, 0xa0);
         } else {
             shiftJISCode = 0x8140;
         }

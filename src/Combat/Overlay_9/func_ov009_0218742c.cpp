@@ -115,7 +115,7 @@ extern "C" void AddPattyMember_02086778(void*, Struct_ov009_0218742c*, unsigned 
 extern "C" void* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern unsigned char data_ov009_0218a9b4[];
-extern char data_ov009_0218ad2c[];
+extern char gVocationLevelDataPathFormat_ov009_0218ad2c[];
 extern Struct_ov009_0218aac8 data_ov009_0218aac8[];
 extern char data_ov009_0218ad26[];
 
@@ -195,7 +195,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             menu->pMemberData_d88_->color_56a_ = NextRandomMax(GetBTRandom(), 16);
             char var9[32];
             int var10 = menu->pMemberData_d88_->vocation_950_;
-            sprintf(var9, data_ov009_0218ad2c, var10);
+            sprintf(var9, gVocationLevelDataPathFormat_ov009_0218ad2c, var10);
             Struct_ov009_0218742c_2 var11;
             ClearLevelEntries_0208247c(&var11);
             BackgroundLoader::AddLockGlobal();
@@ -255,7 +255,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             memberData->color_56a_ = NextRandomMax(GetBTRandom(), 16);
             char levelFileName[32];
             int vocation = memberData->vocation_950_;
-            sprintf(levelFileName, data_ov009_0218ad2c, vocation);
+            sprintf(levelFileName, gVocationLevelDataPathFormat_ov009_0218ad2c, vocation);
             Struct_ov009_0218742c_2 levelEntries;
             ClearLevelEntries_0208247c(&levelEntries);
             BackgroundLoader::AddLockGlobal();

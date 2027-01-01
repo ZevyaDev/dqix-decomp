@@ -17,7 +17,7 @@ struct BattleAction_ov000_0215440c_2;struct Struct_ov000_0215440c_4 { char unkno
 struct BattleAction_ov000_0215440c;struct Struct_ov000_0215440c_5 { char unknown_0_[0xe]; short combatantIndex_e_; };extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*,int);
 struct Struct_ov000_0215440c_6 { unsigned char unknown_0_; unsigned char unknown_1_0_:4,unknown_1_4_:2,unknown_1_6_:2; char unknown_2_[4]; unsigned char unknown_6_[8]; unsigned char unknown_e_0_:4,unknown_e_4_:4; char unknown_f_[0x18-0xf]; };
 struct Struct_ov000_02182ae4 { short combatantIndices_0_[8]; };
-extern "C" {extern const Struct_ov000_02182ae4 gInitialCombatantIndices_ov000_02182c84;extern const Struct_ov000_02182ae4 gInitialEnemyGroupCombatantIndices_ov000_02182b64;extern const Struct_ov000_02182ae4 data_ov000_02182ae4;
+extern "C" {extern const Struct_ov000_02182ae4 gInitialCombatantIndices_ov000_02182c84;extern const Struct_ov000_02182ae4 gInitialEnemyGroupCombatantIndices_ov000_02182b64;extern const Struct_ov000_02182ae4 gInitialPickedTargetIndices_ov000_02182ae4;
 int CollectEnemyGroupCombatantIndices_ov000_02153e78(Random*,short*,int,int,int);int CollectEnemyCombatantIndices_ov000_0215eb1c(Random*,short*,int,int);int CollectPartyCombatantIndices_ov000_0215e9fc(Random*,short*,int,int);int CollectEnemyActionTargets_ov000_02154a04(Random*,int,int,short*);}
 inline int inline_ov000_0215440c(Entry* arg0){return arg0->unknown_20_;}
 inline int inline_ov000_0215440c(Struct_ov000_021537b8_5* arg0){return arg0->unknown_2e_;}
@@ -92,7 +92,7 @@ extern "C" ARM int CollectPlannedEnemyActionTargets_ov000_0215440c(Random* battl
   }
  }
  if(count>0){
-  Struct_ov000_02182ae4 picks=data_ov000_02182ae4;short* pickList=picks.combatantIndices_0_;
+  Struct_ov000_02182ae4 picks=gInitialPickedTargetIndices_ov000_02182ae4;short* pickList=picks.combatantIndices_0_;
   int pickCount=GetTargetPickCount_ov000_0215fbe0(battle,(signed char)actionData->pickMode_1d_6_);
   if(pickCount>0){for(int i=0;i<pickCount;i++){pickList[i]=targetIndices[NextRandomMax(battle,count)];}memset(targetIndices,0,count*2);memcpy(targetIndices,picks.combatantIndices_0_,pickCount*2);count=pickCount;}
   return count;

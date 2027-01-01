@@ -4,7 +4,7 @@
 #include "Resource/Script.h"
 
 extern char gQuestIdTablePath_020f14b0[] __attribute__((aligned(4)));
-extern Script::OpcodeLookupEntry data_020f1444[];
+extern Script::OpcodeLookupEntry gQuestManagerScriptOpcodes_020f1444[];
 
 struct Struct_02109404_2 {
     char unknown_0_[0x10];
@@ -25,7 +25,7 @@ extern "C" ARM void LoadQuestIdTable_02096524(char* questManager) {
         scriptContext->pQuestIdTable_10_ = questIdTable;
         unsigned int length = fileSize;
         script.Initialize();
-        script.SetOpcodeLookup(data_020f1444);
+        script.SetOpcodeLookup(gQuestManagerScriptOpcodes_020f1444);
         script.Load(fileData, length);
         script.Execute();
     }

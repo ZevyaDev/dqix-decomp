@@ -13,7 +13,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 extern char gMonsterFileNameFormat_ov000_02183a47[];
 extern char gCCHRExtension_ov000_02183a4e[];
 extern char gCMOTExtension_ov000_02183a54[];
-extern char data_ov000_021839e2[];
+extern char gBACTExtension_ov000_021839e2[];
 extern char gStringFormat_020ef078[];
 
 struct Struct_02013fb4;
@@ -104,7 +104,7 @@ extern "C" ARM void LoadEnemyModel_ov000_02166070(Struct_ov000_02166070_2* battl
         return;
     }
     void* cmotFileData = DecompressLZ77FileIntoAllocatedSpace(&(*enemyAllocator), fileData, &cmotFileSize);
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + bufferOffset, data_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + bufferOffset, gBACTExtension_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
         modelBACTData = 0;
         modelBACTSize = 0;
     }

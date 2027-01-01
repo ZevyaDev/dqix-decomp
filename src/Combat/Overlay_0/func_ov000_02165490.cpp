@@ -17,9 +17,7 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 
 #if defined(jpn)
 #define func_020a93d0 func_020ab154
-#define data_ov000_02183070 data_ov000_0218411c
 #define data_ov000_02183010 data_ov000_021840c8
-#define data_ov000_02183014 data_ov000_021840cc
 #endif
 
 struct Struct_02001a40 {
@@ -205,7 +203,7 @@ struct Struct_ov000_02165490_12 {
 };
 
 extern char gMonsterBattleDataPath_ov000_021839ee[];
-extern int data_ov000_02183070[4][4];
+extern int gExtraModelMonsterTable_ov000_02183070[4][4];
 extern char gMonsterDataPath_ov000_02183a07[];
 extern char gMonsterDataFileName_ov000_02183a1d[];
 #if defined(jpn)
@@ -213,8 +211,8 @@ extern char gMonsterDataPath_ov000_jpn_02184b4a[];
 #endif
 
 extern const int data_ov000_02183010[1] = {1};
-extern const unsigned char data_ov000_02183014[4] = {0, 1, 2, 3};
-extern const short data_ov000_02183018[4] = {0x129, 0x126, 0x127, 0x128};
+extern const unsigned char gAquilaBattlePartyOrder_ov000_02183014[4] = {0, 1, 2, 3};
+extern const short gAlwaysLoadedMonsterIds_ov000_02183018[4] = {0x129, 0x126, 0x127, 0x128};
 
 // USA: LoadBattleMonsters_ov000_02165490
 extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* battleScene) {
@@ -320,7 +318,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
                 int j;
                 short monsterId;
                 int i;
-                extraMonsterRows = data_ov000_02183070;
+                extraMonsterRows = gExtraModelMonsterTable_ov000_02183070;
                 modelMonsterIdList = modelMonsterIds;
                 for (i = 0; i < modelMonsterCount; i++) {
                     monsterId = modelMonsterIdList[i];
@@ -536,6 +534,6 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
 void force_data_into_file_section(void)
 {
     data_ov000_02183010[0];
-    data_ov000_02183014[0];
-    data_ov000_02183018[0];
+    gAquilaBattlePartyOrder_ov000_02183014[0];
+    gAlwaysLoadedMonsterIds_ov000_02183018[0];
 }

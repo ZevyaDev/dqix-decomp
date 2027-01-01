@@ -43,8 +43,8 @@ extern int data_ov025_021ef9a4;
 extern int data_ov025_021ef9c0;
 extern int gSoundEffectManager_02108760;
 extern int data_ov025_021ef9a8[6];
-extern int data_ov025_021ef8b4;
-extern int data_ov025_021ef8ca;
+extern int gItemNamePath_ov025_021ef8b4;
+extern int gItemNameFileName_ov025_021ef8ca;
 
 static inline int inline_ov000_0215f57c(int arg0) {
     return arg0 >= 0xc0 && arg0 <= 0xc7;
@@ -305,7 +305,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
 #if defined(jpn)
             *(int*)(bactResources + 0x880) = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile((const char*)&data_ov025_021efb88, (SafeAllocator*)0);
 #else
-            *(int*)(bactResources + 0x880) = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2((const char*)&data_ov025_021ef8b4, (const char*)&data_ov025_021ef8ca, (SafeAllocator*)0);
+            *(int*)(bactResources + 0x880) = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2((const char*)&gItemNamePath_ov025_021ef8b4, (const char*)&gItemNameFileName_ov025_021ef8ca, (SafeAllocator*)0);
 #endif
             if (*(int*)(bactResources + 0x880) < 0) bactResources[0x87c] = 1;
         }

@@ -125,25 +125,22 @@ struct Struct_ov023_021e33b4 {
 
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern const char* data_020f2a40;
+extern const char* gItemFileNamesPath_020f2a40;
 extern const char data_ov023_021fd66c[];
-extern const char data_ov023_021fdca4[];
-extern const char data_ov023_021fdcb6[];
-extern const char data_ov023_021fdcc4[];
+extern const char gEquipMenuSpritePath_ov023_021fdca4[];
+extern const char gEquipMenuSpriteFileName_ov023_021fdcb6[];
+extern const char gEquipMenuLayoutPath_ov023_021fdcc4[];
 extern const char data_ov023_021fdc94[];
 
 #if defined(jpn)
-#define data_020f2a40 data_020f2bcc
 #define data_ov023_021fd66c data_ov023_021fc936
-#define data_ov023_021fdca4 data_ov023_021fcf60
-#define data_ov023_021fdcc4 data_ov023_021fcf75
 #define data_ov023_021fdc94 data_ov023_021fcf50
 struct Struct_ov005_02154da8_2;
 extern "C" void func_ov005_02154da8(Struct_ov005_02154da8_2*, int, int);
-extern const char* data_020f2bcc;
+extern const char* gItemFileNamesPath_020f2a40;
 extern const char data_ov023_021fc936[];
-extern const char data_ov023_021fcf60[];
-extern const char data_ov023_021fcf75[];
+extern const char gEquipMenuSpritePath_ov023_021fdca4[];
+extern const char gEquipMenuLayoutPath_ov023_021fdcc4[];
 extern const char data_ov023_021fcf50[];
 #define BATTLE_SIZE_021e33b4 0x3e9c
 #define SPRITE_COUNT_021e33b4 0xf
@@ -338,7 +335,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
 
             loader->RemoveTask(equipMenu->loadTaskId_630_);
             equipMenu->loadTaskId_630_ = -1;
-            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_020f2a40, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(gItemFileNamesPath_020f2a40, NULL);
             equipMenu->step_4e4_++;
         }
     }
@@ -363,9 +360,9 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
                 ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)(equipMenu->pMetatiles_cc_ + i * 0x28)))->Reset();
 
 #if defined(jpn)
-            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_ov023_021fdca4, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(gEquipMenuSpritePath_ov023_021fdca4, NULL);
 #else
-            equipMenu->loadTaskId_630_ = loader->QueueLoadFileInGP2(data_ov023_021fdca4, data_ov023_021fdcb6, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFileInGP2(gEquipMenuSpritePath_ov023_021fdca4, gEquipMenuSpriteFileName_ov023_021fdcb6, NULL);
 #endif
             equipMenu->step_4e4_++;
         }
@@ -416,7 +413,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             func_02046608(messageWindow, 8, ((void*)((StringList*)(stringList))->GetString(0x226)), equipMenu->pConditionNames_640_[i], 0x100, 0, 0);
         }
 #endif
-        equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_ov023_021fdcc4, NULL);
+        equipMenu->loadTaskId_630_ = loader->QueueLoadFile(gEquipMenuLayoutPath_ov023_021fdcc4, NULL);
         equipMenu->step_4e4_++;
     }
     else if (equipMenu->step_4e4_ == 8)

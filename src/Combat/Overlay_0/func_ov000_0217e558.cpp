@@ -74,12 +74,12 @@ extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217e558
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_0217e558*, int, int, int, int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern int data_ov000_02184294[3];
+extern int gBattleMenuContext_ov000_02184294[3];
 #if defined(jpn)
-#define G02184294(i) data_ov000_02184294[(i) + 1]
+#define G02184294(i) gBattleMenuContext_ov000_02184294[(i) + 1]
 #define PTR3718(d) (*(void**)((char*)(d) + 0x3508))
 #else
-#define G02184294(i) data_ov000_02184294[i]
+#define G02184294(i) gBattleMenuContext_ov000_02184294[i]
 #define PTR3718(d) ((d)->unknown_ptr_3718)
 #endif
 

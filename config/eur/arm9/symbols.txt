@@ -6265,7 +6265,7 @@ gArctanBreakpointAngleHighParts_020e6ce4 kind:data(any) addr:0x020e6cf4 local
 gArctanPolynomialCoefficients_020e6d04 kind:data(any) addr:0x020e6d14
 gNullMemberFunctionPointer_020e6d5c kind:data(any) addr:0x020e6d6c
 gInitialUsedNameStringIds_020e6d64 kind:data(any) addr:0x020e6d74
-data_020e6d6c kind:data(any) addr:0x020e6d7c
+gStartingPattyItemCategories_020e6d6c kind:data(any) addr:0x020e6d7c
 data_020e6d74 kind:data(any) addr:0x020e6d84
 gPattyBodyScalesByGender_020e6d98 kind:data(any) addr:0x020e6da8
 gZoneFieldIndices_020e6dc0 kind:data(any) addr:0x020e6dd0
@@ -6284,23 +6284,23 @@ data_020e6e54 kind:data(any) addr:0x020e6e64
 data_020e6e55 kind:data(any) addr:0x020e6e65
 data_020e6e56 kind:data(any) addr:0x020e6e66
 gQuarterTurnAngles_020e6e64 kind:data(any) addr:0x020e6e74
-data_020e6e74 kind:data(any) addr:0x020e6e84
+gDoorOpenSoundEffectIndices_020e6e74 kind:data(any) addr:0x020e6e84
 gGoldSpritePath_020e6e88 kind:data(any) addr:0x020e6e98
 gExteriorZoneIds_020e6ea8 kind:data(any) addr:0x020e6eb8
 data_020e6f00 kind:data(any) addr:0x020e6f10
 data_020e6f04 kind:data(any) addr:0x020e6f14
 gZoneObjectAnimationFileTable_020e6f48 kind:data(any) addr:0x020e6f58
-data_020e6fa8 kind:data(any) addr:0x020e6fb8
+gBMDJModelAnimationFileTable_020e6fa8 kind:data(any) addr:0x020e6fb8
 data_020e700c kind:data(any) addr:0x020e701c
 data_020e7010 kind:data(any) addr:0x020e7020
 gPartyMemberHPLevelPalettes_020e7034 kind:data(any) addr:0x020e7044
 gMinimapOpaqueMetatileIndices_020e7039 kind:data(any) addr:0x020e7049
 gPartyHPLevelColorIndices_020e703e kind:data(any) addr:0x020e704e
 gPartyHPLevelColors_020e7044 kind:data(any) addr:0x020e7054
-data_020e704c kind:data(any) addr:0x020e705c
+gCompanionMarkerHiddenZoneGroupIds_020e704c kind:data(any) addr:0x020e705c
 gMinimapAheadCellOffsets_020e7056 kind:data(any) addr:0x020e7066
 data_020e7057 kind:data(any) addr:0x020e7067
-data_020e7064 kind:data(any) addr:0x020e7074
+gInitialDrawnBattleIds_020e7064 kind:data(any) addr:0x020e7074
 gMinimapAheadFacingRanges_020e7074 kind:data(any) addr:0x020e7084
 data_020e7076 kind:data(any) addr:0x020e7086
 gFloorMapAdjacencyTiles_020e7090 kind:data(any) addr:0x020e70a0
@@ -6316,10 +6316,10 @@ gCameraMotionSetterMethods_020e73cc kind:data(any) addr:0x020e73dc
 gCameraOrbitMotionSetterMethods_020e73e4 kind:data(any) addr:0x020e73f4
 data_020e73fc kind:data(any) addr:0x020e740c
 gShiftJISLineSymbolTable_020e743c kind:data(any) addr:0x020e744c
-data_020e74bc kind:data(any) addr:0x020e74cc
+gShiftJISJapanesePunctuationTable_020e74bc kind:data(any) addr:0x020e74cc
 gShiftJISPunctuationTable_020e74c8 kind:data(any) addr:0x020e74d8
 gShiftJISSymbolTable_020e74ec kind:data(any) addr:0x020e74fc
-data_020e752c kind:data(any) addr:0x020e753c
+gShiftJISGeneralSymbolTable_020e752c kind:data(any) addr:0x020e753c
 gMotionAnimationIndexReplacements_020e77b0 kind:data(any) addr:0x020e77c0
 gIdlePoseAnimationIndices_020e77bc kind:data(any) addr:0x020e77cc
 gMotionAnimationFlags_020e77cc kind:data(any) addr:0x020e77dc
@@ -6331,8 +6331,8 @@ gSpriteTextPaletteLastColors_020e78a0 kind:data(any) addr:0x020e78b0
 data_020e78b0 kind:data(any) addr:0x020e78c0
 gSpriteTextPaletteColorScales_020e78c4 kind:data(any) addr:0x020e78d4
 gNPCFourDirectionWalkAnimations_020e7918 kind:data(any) addr:0x020e7928
-data_020e7920 kind:data(any) addr:0x020e7930
-data_020e7928 kind:data(any) addr:0x020e7938
+gGuestSpriteFourDirectionStandAnimations_020e7920 kind:data(any) addr:0x020e7930
+gNPCEightDirectionSleepAnimations_020e7928 kind:data(any) addr:0x020e7938
 gNPCEightDirectionAnimations_020e7938 kind:data(any) addr:0x020e7948
 var41$1200 kind:data(any) addr:0x020e7958 local
 var44$1206 kind:data(any) addr:0x020e795a local
@@ -6343,10 +6343,10 @@ var42$1202 kind:data(any) addr:0x020e7968 local
 var49$1216 kind:data(any) addr:0x020e796c local
 var46$1210 kind:data(any) addr:0x020e7970 local
 var45$1208 kind:data(any) addr:0x020e7974 local
-data_020e7968 kind:data(any) addr:0x020e7978 local
-data_020e7974 kind:data(any) addr:0x020e7984 local
-data_020e7980 kind:data(any) addr:0x020e7990 local
-data_020e7990 kind:data(any) addr:0x020e79a0 local
+gZeroVector_020e7968 kind:data(any) addr:0x020e7978 local
+gCameraUpVector_020e7974 kind:data(any) addr:0x020e7984 local
+gNPCSpriteEdgeColors_020e7980 kind:data(any) addr:0x020e7990 local
+gNPCSpriteRenderViews_020e7990 kind:data(any) addr:0x020e79a0 local
 gNPCSpriteScale_020e79c0 kind:data(any) addr:0x020e79d0
 gInitialNPCSpriteBoxTestParameters_020e79cc kind:data(any) addr:0x020e79dc
 gSpriteTextureSizes_020e79d8 kind:data(any) addr:0x020e79e8
@@ -6357,7 +6357,7 @@ data_020e7a50 kind:data(any) addr:0x020e7a60
 gOutlinedGlyphColors_020e7a8c kind:data(any) addr:0x020e7a9c
 gFontDefaultWidths_020e7a94 kind:data(any) addr:0x020e7aa4
 gOutlinedGlyphXOffsets_020e7aa6 kind:data(any) addr:0x020e7ab6
-data_020e7ab0 kind:data(any) addr:0x020e7ac0
+gOutlinedGlyphYOffsets_020e7ab0 kind:data(any) addr:0x020e7ac0
 gMessageWindowFrameTileCodes_020e7ade kind:data(any) addr:0x020e7aee
 gMessageGlyphPalette_020e7af8 kind:data(any) addr:0x020e7b08
 gInitialCombatantCellPosition_020e7b18 kind:data(any) addr:0x020e7b28
@@ -6365,7 +6365,7 @@ gInitialCombatantCellPosition_020e7b24 kind:data(any) addr:0x020e7b34
 gCombatantSidestepUpVector_020e7b30 kind:data(any) addr:0x020e7b40
 gInitialCombatantCellPosition_020e7b3c kind:data(any) addr:0x020e7b4c
 gInitialCombatantCellPosition_020e7b48 kind:data(any) addr:0x020e7b58
-data_020e7b54 kind:data(any) addr:0x020e7b64
+gSidestepDelays_020e7b54 kind:data(any) addr:0x020e7b64
 regionLookupPalette$808 kind:data(any) addr:0x020e7b70 local
 regionLookupBG0Screen$814 kind:data(any) addr:0x020e7b78 local
 regionLookupBG0Char$803 kind:data(any) addr:0x020e7b80 local
@@ -6378,7 +6378,7 @@ gPageNumberSeparatorText_020e7bda kind:data(any) addr:0x020e7bea
 data_020e7bdc kind:data(any) addr:0x020e7bec
 gGenderFileNameLetters_020e7bf8 kind:data(any) addr:0x020e7c08
 data_020e7bfc kind:data(any) addr:0x020e7c0c
-data_020e7c18 kind:data(any) addr:0x020e7c28
+gNPCCompanionSlotAllocatorSizeTable_020e7c18 kind:data(any) addr:0x020e7c28
 gPartyMemberSlotAllocatorSizeTable_020e7c40 kind:data(any) addr:0x020e7c50
 gGestureSoundEffects_020e7c94 kind:data(any) addr:0x020e7ca4
 gPartyMemberSlotTextureArenaSizes_020e7ce0 kind:data(any) addr:0x020e7cf0
@@ -6396,19 +6396,19 @@ gSoundEffectVolumeScales_020e7dd4 kind:data(any) addr:0x020e7de4
 gQuestRandomItemIds_020e7de8 kind:data(any) addr:0x020e7df8
 data_020e7e04 kind:data(any) addr:0x020e7e14
 data_020e7e06 kind:data(any) addr:0x020e7e16
-data_020e7e08 kind:data(any) addr:0x020e7e18
-data_020e7e10 kind:data(any) addr:0x020e7e20
-data_020e7e1c kind:data(any) addr:0x020e7e2c
+gTalkingNPCMarkSpriteIndices_020e7e08 kind:data(any) addr:0x020e7e18
+gMessageWindowShakeXOffsets_020e7e10 kind:data(any) addr:0x020e7e20
+gMessageWindowShakeYOffsets_020e7e1c kind:data(any) addr:0x020e7e2c
 gSharpSTag_020e7e30 kind:data(any) addr:0x020e7e40
 gSibilantEndingLetters_020e7e35 kind:data(any) addr:0x020e7e45
-data_020e7e3c kind:data(any) addr:0x020e7e4c
+gTextOutlineYOffsets_020e7e3c kind:data(any) addr:0x020e7e4c
 gTextOutlineYOffsets_020e7e44 kind:data(any) addr:0x020e7e54
 gTextOutlineXOffsets_020e7e4c kind:data(any) addr:0x020e7e5c
-data_020e7e54 kind:data(any) addr:0x020e7e64
+gTextOutlineXOffsets_020e7e54 kind:data(any) addr:0x020e7e64
 gValueTagHandlers_020e7e5c kind:data(any) addr:0x020e7e6c
 gSkippedFacilityTags_020e7e74 kind:data(any) addr:0x020e7e84
 data_020e7e8c kind:data(any) addr:0x020e7e9c
-data_020e7ec4 kind:data(any) addr:0x020e7ed4
+gPositionTagHandlers_020e7ec4 kind:data(any) addr:0x020e7ed4
 data_020e7f04 kind:data(any) addr:0x020e7f14
 gTextTagHandlers_020e7f84 kind:data(any) addr:0x020e7f94
 gTextTagWords_020e80cc kind:data(any) addr:0x020e80dc
@@ -6422,9 +6422,9 @@ gPartyMemberColorPartIndices_020e8846 kind:data(any) addr:0x020e8856
 gUnequippedAppearanceSlots_020e8854 kind:data(any) addr:0x020e8864
 gAppearanceSlotEquipmentEntryIndices_020e8864 kind:data(any) addr:0x020e8874
 gInitialPartyMemberPartObjectIndices_020e8878 kind:data(any) addr:0x020e8888
-data_020e88a8 kind:data(any) addr:0x020e88b8
+gInitialTriedTargetObjectIndices_020e88a8 kind:data(any) addr:0x020e88b8
 gStanceDamageMultipliers_020e88c0 kind:data(any) addr:0x020e88d0
-data_020e88d0 kind:data(any) addr:0x020e88e0
+gHitFalloffMultipliers_020e88d0 kind:data(any) addr:0x020e88e0
 gMonsterChanceRates_020e88e4 kind:data(any) addr:0x020e88f4
 gTensionMultipliers_020e88f8 kind:data(any) addr:0x020e8908
 gFieldMonsterSpriteScale_020e8920 kind:data(any) addr:0x020e8930
@@ -6471,11 +6471,11 @@ data_020e8bec kind:data(any) addr:0x020e8bfc
 gWeaponTypeCritSkillEntries_020e8c00 kind:data(any) addr:0x020e8c10
 gPresetWidthScales_020e8c58 kind:data(any) addr:0x020e8c68
 gPresetHeightScales_020e8c5c kind:data(any) addr:0x020e8c6c
-data_020e8caa kind:data(any) addr:0x020e8cba
+gEnemyActionSlotWeights_020e8caa kind:data(any) addr:0x020e8cba
 gShortWalkingEffectRunBonuses_020e8cc5 kind:data(any) addr:0x020e8cd5
 data_020e8cc6 kind:data(any) addr:0x020e8cd6
 gQuestDisplayBlockSizes_020e8cd0 kind:data(any) addr:0x020e8ce0
-data_020e8ce4 kind:data(any) addr:0x020e8cf4
+gQuestDisplayStateHandlers_020e8ce4 kind:data(any) addr:0x020e8cf4
 gQuestDisplayKeyframes_020e8d0c kind:data(any) addr:0x020e8d1c
 gGrottoObjectScale_020e8d3c kind:data(any) addr:0x020e8d4c
 gGrottoEntranceScale_020e8d48 kind:data(any) addr:0x020e8d58
@@ -6486,9 +6486,9 @@ gPageTag_020e8dae kind:data(any) addr:0x020e8dbe
 gNPCGroupNPCIdBases_020e8db8 kind:data(any) addr:0x020e8dc8
 gZoneNPCGroupIndices_020e8de4 kind:data(any) addr:0x020e8df4
 gCharacterPaletteCopySizes_020e8e14 kind:data(any) addr:0x020e8e24
-data_020e8e20 kind:data(any) addr:0x020e8e30
+gCharacterPaletteCopyOffsets_020e8e20 kind:data(any) addr:0x020e8e30
 gEncounterMonsterSlotOrders_020e8e2c kind:data(any) addr:0x020e8e3c
-data_020e8e74 kind:data(any) addr:0x020e8e84
+gEncounterMonsterSlotOrders_020e8e74 kind:data(any) addr:0x020e8e84
 data_020e8e78 kind:data(any) addr:0x020e8e88
 data_020e8e7c kind:data(any) addr:0x020e8e8c
 gMusicIndicesKeptForBattleMusic_020e8ebc kind:data(any) addr:0x020e8ecc
@@ -6500,13 +6500,13 @@ treasureMapItemIDs$992 kind:data(any) addr:0x020e9048 local
 ptrListIndexLookup$1456 kind:data(byte[0x3]) addr:0x020e9084 local
 ptrListIndexLookup$1581 kind:data(byte[0x3]) addr:0x020e9087 local
 gSlimeBGStateMethods_020e907c kind:data(any) addr:0x020e908c
-data_020e909c kind:data(any) addr:0x020e90ac
+gBloomingdaleLandingPosition_020e909c kind:data(any) addr:0x020e90ac
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e90b8
 gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e90e4
 data_020e9100 kind:data(any) addr:0x020e9110
 gStarflightExpressScale_020e910c kind:data(any) addr:0x020e911c
 gDPadHeadingTable_020e9118 kind:data(any) addr:0x020e9128
-data_020e9138 kind:data(any) addr:0x020e9148
+gToggledBMDJEntryEventFlags_020e9138 kind:data(any) addr:0x020e9148
 gToggledBMDJEntryIds_020e9148 kind:data(any) addr:0x020e9158
 data_020e9149 kind:data(any) addr:0x020e9159
 data_020e914a kind:data(any) addr:0x020e915a
@@ -6530,7 +6530,7 @@ gNibbleDecodeStepSizes_020e9348 kind:data(any) addr:0x020e9358
 gInitialDigest160Settings_020e93fc kind:data(any) addr:0x020e940c
 g_fixSinCosTable kind:data(any) addr:0x020e9460
 data_020e9a50 kind:data(any) addr:0x020e9a60
-data_020ed450 kind:data(any) addr:0x020ed460
+gArctanRadianTable_020ed450 kind:data(any) addr:0x020ed460
 gArctanAngleTable_020ed554 kind:data(any) addr:0x020ed564
 data_020ed658 kind:data(any) addr:0x020ed668
 data_020ed668 kind:data(any) addr:0x020ed678
@@ -6564,7 +6564,7 @@ gTreasureMapDiscoveredAndClearedByRectYs_020ee800 kind:data(any) addr:0x020ee810
 gTreasureMapDiscoveredAndClearedByRectHeights_020ee808 kind:data(any) addr:0x020ee818
 gTreasureMapDiscoveredAndClearedByRectWidths_020ee810 kind:data(any) addr:0x020ee820
 gTreasureMapDiscoveredAndClearedByRectXs_020ee818 kind:data(any) addr:0x020ee828
-data_020ee820 kind:data(any) addr:0x020ee830
+gTreasureMapMinTurnsTextXs_020ee820 kind:data(any) addr:0x020ee830
 gTreasureMapTitleRectXs_020ee82c kind:data(any) addr:0x020ee83c
 gTreasureMapTitleRectHeights_020ee83a kind:data(any) addr:0x020ee84a
 gTreasureMapTitleRectYs_020ee848 kind:data(any) addr:0x020ee858
@@ -6576,7 +6576,7 @@ gTreasureMapTreasureListRectHeights_020ee8b2 kind:data(any) addr:0x020ee8c2
 gTreasureMapMinTurnsRectYs_020ee8cc kind:data(any) addr:0x020ee8dc
 gTreasureMapMinTurnsRectWidths_020ee8e8 kind:data(any) addr:0x020ee8f8
 gTreasureMapMinTurnsRectHeights_020ee904 kind:data(any) addr:0x020ee914
-data_020ee920 kind:data(any) addr:0x020ee930
+gTreasureMapMinTurnsRectXs_020ee920 kind:data(any) addr:0x020ee930
 gFrameCornerTileIndices_020ee94c kind:data(any) addr:0x020ee95c
 data_020ee950 kind:data(any) addr:0x020ee960
 gCanvasRectSizeTable_020ee958 kind:data(any) addr:0x020ee968
@@ -6749,37 +6749,37 @@ gMapListScriptOpcodes_020ef2c0 kind:data(any) addr:0x020ef2c0
 data_020ef378 kind:data(any) addr:0x020ef378
 gZoneFeatureScriptOpcodes_020ef388 kind:data(any) addr:0x020ef388
 gBMDJScriptOpcodes_020ef418 kind:data(any) addr:0x020ef418
-data_020ef460 kind:data(any) addr:0x020ef460
+gSubScreenMapFilePaths_020ef460 kind:data(any) addr:0x020ef460
 data_020ef470 kind:data(any) addr:0x020ef470
 data_020ef481 kind:data(any) addr:0x020ef481
-data_020ef498 kind:data(any) addr:0x020ef498
+gWorldMapScriptOpcodes_020ef498 kind:data(any) addr:0x020ef498
 data_020ef4b0 kind:data(any) addr:0x020ef4b0
 data_020ef4ca kind:data(any) addr:0x020ef4ca
-data_020ef4e8 kind:data(any) addr:0x020ef4e8
-data_020ef510 kind:data(any) addr:0x020ef510
+gMapNameScriptOpcodes_020ef4e8 kind:data(any) addr:0x020ef4e8
+gMinimapScriptOpcodes_020ef510 kind:data(any) addr:0x020ef510
 gRevocationCountTagFormat_020ef580 kind:data(any) addr:0x020ef580
 gMinimapScriptFileNameFormat_020ef587 kind:data(any) addr:0x020ef587
 gInitialMinimapBackgroundName_020ef58f kind:data(any) addr:0x020ef58f
-data_020ef598 kind:data(any) addr:0x020ef598
-data_020ef5a5 kind:data(any) addr:0x020ef5a5
-data_020ef5b9 kind:data(any) addr:0x020ef5b9
+gShipMapPositionsFileName_020ef598 kind:data(any) addr:0x020ef598
+gMinimapSpritePath_020ef5a5 kind:data(any) addr:0x020ef5a5
+gMinimapImageFileNameFormat_020ef5b9 kind:data(any) addr:0x020ef5b9
 data_020ef5c0 kind:data(any) addr:0x020ef5c0
-data_020ef5d8 kind:data(any) addr:0x020ef5d8
-data_020ef5df kind:data(any) addr:0x020ef5df
-data_020ef5fa kind:data(any) addr:0x020ef5fa
-data_020ef613 kind:data(any) addr:0x020ef613
-data_020ef622 kind:data(any) addr:0x020ef622
-data_020ef632 kind:data(any) addr:0x020ef632
-data_020ef642 kind:data(any) addr:0x020ef642
-data_020ef649 kind:data(any) addr:0x020ef649
-data_020ef654 kind:data(any) addr:0x020ef654
-data_020ef65d kind:data(any) addr:0x020ef65d
-data_020ef668 kind:data(any) addr:0x020ef668
-data_020ef671 kind:data(any) addr:0x020ef671
-data_020ef67c kind:data(any) addr:0x020ef67c
-data_020ef692 kind:data(any) addr:0x020ef692
-data_020ef69f kind:data(any) addr:0x020ef69f
-data_020ef6b5 kind:data(any) addr:0x020ef6b5
+gTreasureMapImageFileNameFormat_020ef5d8 kind:data(any) addr:0x020ef5d8
+gTreasureMapMinimapSpritePath_020ef5df kind:data(any) addr:0x020ef5df
+gGrottoMapSpritePath_020ef5fa kind:data(any) addr:0x020ef5fa
+gGrottoBossFloorLabelFileName_020ef613 kind:data(any) addr:0x020ef613
+gGrottoFloorLabelFileNameFormat_020ef622 kind:data(any) addr:0x020ef622
+gGrottoFloorLabelArchivePath_020ef632 kind:data(any) addr:0x020ef632
+gGrottoMinimapNameFormat_020ef642 kind:data(any) addr:0x020ef642
+gGrottoMinimapBackgroundName_020ef649 kind:data(any) addr:0x020ef649
+gDefaultGrottoFloorMapCharacterDataFileName_020ef654 kind:data(any) addr:0x020ef654
+gGrottoFloorMapCharacterDataFileNameFormat_020ef65d kind:data(any) addr:0x020ef65d
+gDefaultGrottoFloorMapPaletteFileName_020ef668 kind:data(any) addr:0x020ef668
+gGrottoFloorMapPaletteFileNameFormat_020ef671 kind:data(any) addr:0x020ef671
+gWorldMapSpritePath_020ef67c kind:data(any) addr:0x020ef67c
+gWorldMapImageFileName_020ef692 kind:data(any) addr:0x020ef692
+gWorldMapScriptPath_020ef69f kind:data(any) addr:0x020ef69f
+gEmptyString_020ef6b5 kind:data(any) addr:0x020ef6b5
 gSubScreenMapTitleFormat_020ef6b6 kind:data(any) addr:0x020ef6b6
 gUnknownMapNameText_020ef6bc kind:data(any) addr:0x020ef6bc
 gSubScreenMapLevelFormat_020ef6c5 kind:data(any) addr:0x020ef6c5
@@ -6788,10 +6788,10 @@ data_020ef6d0 kind:data(any) addr:0x020ef6d0
 data_020ef6d3 kind:data(any) addr:0x020ef6d3
 gTreasureArchivePath_020ef6d7 kind:data(any) addr:0x020ef6d7
 gNodeGraphScriptOpcodes_020ef6f4 kind:data(any) addr:0x020ef6f4
-data_020ef74c kind:data(any) addr:0x020ef74c
+gPrintSettings_020ef74c kind:data(any) addr:0x020ef74c
 gStringFormat_020ef75c kind:data(any) addr:0x020ef75c
 data_020ef75f kind:data(any) addr:0x020ef75f
-data_020ef763 kind:data(any) addr:0x020ef763
+gNonCursorMenuItemPrefix_020ef763 kind:data(any) addr:0x020ef763
 gCheckedMenuItemPrefix_020ef767 kind:data(any) addr:0x020ef767
 gUncheckedMenuItemPrefix_020ef76b kind:data(any) addr:0x020ef76b
 gHexFormat_020ef76f kind:data(any) addr:0x020ef76f
@@ -6800,7 +6800,7 @@ gDecimalFormat_020ef775 kind:data(any) addr:0x020ef775
 gBracketedHexFormat_020ef778 kind:data(any) addr:0x020ef778
 gBracketedCharacterFormat_020ef77d kind:data(any) addr:0x020ef77d
 gBracketedDecimalFormat_020ef782 kind:data(any) addr:0x020ef782
-data_020ef788 kind:data(any) addr:0x020ef788
+gPrintParenthesisGlyphCharacter_020ef788 kind:data(any) addr:0x020ef788
 gPrintDigitGlyphCharacter_020ef78b kind:data(any) addr:0x020ef78b
 gPrintEqualsGlyphCharacter_020ef78e kind:data(any) addr:0x020ef78e
 gPrintUppercaseGlyphCharacter_020ef791 kind:data(any) addr:0x020ef791
@@ -6900,7 +6900,7 @@ data_020efccc kind:data(any) addr:0x020efccc
 data_020efcd8 kind:data(any) addr:0x020efcd8
 data_020efce5 kind:data(any) addr:0x020efce5
 data_020efcf2 kind:data(any) addr:0x020efcf2
-data_020efd00 kind:data(any) addr:0x020efd00
+gNPCSpriteAnimationNames_020efd00 kind:data(any) addr:0x020efd00
 gTalkDownRightAnimationName_020efd54 kind:data(any) addr:0x020efd54
 gTalkDownLeftAnimationName_020efd60 kind:data(any) addr:0x020efd60
 gTalkLeftDownAnimationName_020efd6c kind:data(any) addr:0x020efd6c
@@ -6912,18 +6912,18 @@ data_020efd94 kind:data(any) addr:0x020efd94 local
 cosine$1243 kind:data(any) addr:0x020efd98 local
 sine$1240 kind:data(any) addr:0x020efd9c local
 data_020efda0 kind:data(any) addr:0x020efda0 local
-data_020efda4 kind:data(any) addr:0x020efda4 local
-data_020efdad kind:data(any) addr:0x020efdad local
+gStandUpAnimationName_020efda4 kind:data(any) addr:0x020efda4 local
+gStandDownAnimationName_020efdad kind:data(any) addr:0x020efdad local
 data_020efdb8 kind:data(any) addr:0x020efdb8 local
 data_020efdc4 kind:data(any) addr:0x020efdc4
 data_020efdda kind:data(any) addr:0x020efdda
-data_020efde9 kind:data(any) addr:0x020efde9
-data_020efdf0 kind:data(any) addr:0x020efdf0
-data_020efe08 kind:data(any) addr:0x020efe08
-data_020efe0e kind:data(any) addr:0x020efe0e
+gMonsterFileNameFormat_020efde9 kind:data(any) addr:0x020efde9
+gEnemyModelArchivePath_020efdf0 kind:data(any) addr:0x020efdf0
+gCCHRExtension_020efe08 kind:data(any) addr:0x020efe08
+gSleepingNPCSpritePathFormat_020efe0e kind:data(any) addr:0x020efe0e
 data_020efe20 kind:data(any) addr:0x020efe20
-data_020efe27 kind:data(any) addr:0x020efe27
-data_020efe30 kind:data(any) addr:0x020efe30
+gSleepingNPCSpriteFileNameFormat_020efe27 kind:data(any) addr:0x020efe27
+gDataPathFormat_020efe30 kind:data(any) addr:0x020efe30
 data_020efe38 kind:data(any) addr:0x020efe38
 gNPCSpritePathFormat_020efe50 kind:data(any) addr:0x020efe50
 data_020efe5c kind:data(any) addr:0x020efe5c
@@ -7175,7 +7175,7 @@ data_020f089a kind:data(any) addr:0x020f089a
 data_020f08a8 kind:data(any) addr:0x020f08a8
 data_020f08b8 kind:data(any) addr:0x020f08b8
 data_020f08c8 kind:data(any) addr:0x020f08c8
-data_020f08dc kind:data(any) addr:0x020f08dc
+gSlashSpeakerMark_020f08dc kind:data(any) addr:0x020f08dc
 gLeftAlignedValueFormat_020f08df kind:data(any) addr:0x020f08df
 gRightAlignedValueFormat_020f08e8 kind:data(any) addr:0x020f08e8
 gDecimalFormat_020f08f1 kind:data(any) addr:0x020f08f1
@@ -7190,15 +7190,15 @@ data_020f0916 kind:data(any) addr:0x020f0916
 gSoundEffectVolumeTag_020f091b kind:data(any) addr:0x020f091b
 gJingleTag_020f092a kind:data(any) addr:0x020f092a
 gSoundEffectTag_020f092f kind:data(any) addr:0x020f092f
-data_020f0934 kind:data(any) addr:0x020f0934
-data_020f093d kind:data(any) addr:0x020f093d
-data_020f0943 kind:data(any) addr:0x020f0943
-data_020f0949 kind:data(any) addr:0x020f0949
-data_020f0950 kind:data(any) addr:0x020f0950
-data_020f0956 kind:data(any) addr:0x020f0956
-data_020f095c kind:data(any) addr:0x020f095c
+gKeepNPCFacingTag_020f0934 kind:data(any) addr:0x020f0934
+gExclamationMarkTag_020f093d kind:data(any) addr:0x020f093d
+gQuestionMarkTag_020f0943 kind:data(any) addr:0x020f0943
+gMessageWindowRectTag_020f0949 kind:data(any) addr:0x020f0949
+gHideWindowFrameTag_020f0950 kind:data(any) addr:0x020f0950
+gCenterTextTag_020f0956 kind:data(any) addr:0x020f0956
+gLineCountTag_020f095c kind:data(any) addr:0x020f095c
 data_020f0963 kind:data(any) addr:0x020f0963
-data_020f096a kind:data(any) addr:0x020f096a
+gMessageTextColorTag_020f096a kind:data(any) addr:0x020f096a
 data_020f0972 kind:data(any) addr:0x020f0972
 gAsteriskSpeakerMark_020f0979 kind:data(any) addr:0x020f0979
 gFrenchAsteriskSpeakerMark_020f097c kind:data(any) addr:0x020f097c
@@ -7206,7 +7206,7 @@ gPageTag_020f0981 kind:data(any) addr:0x020f0981
 gSlashBlockEndTag_020f0988 kind:data(any) addr:0x020f0988
 gSoftHyphenTag_020f098c kind:data(any) addr:0x020f098c
 data_020f0990 kind:data(any) addr:0x020f0990
-data_020f0992 kind:data(any) addr:0x020f0992
+gNewlineText_020f0992 kind:data(any) addr:0x020f0992
 gNPCPlacementOpcodes_020f0994 kind:data(any) addr:0x020f0994
 gFieldMonsterDataScriptOpcodes_020f0a3c kind:data(any) addr:0x020f0a3c
 gMonsterDataPath_020f0a64 kind:data(any) addr:0x020f0a64
@@ -7287,10 +7287,10 @@ gMenuLayoutStringFileNameFormat_020f0fd0 kind:data(any) addr:0x020f0fd0
 gMenuLayoutTextEntryFileNameFormat_020f0fdc kind:data(any) addr:0x020f0fdc
 gMenuLayoutWindowEntryFileNameFormat_020f0fe7 kind:data(any) addr:0x020f0fe7
 gOneDecimalPlaceFormat_020f0ff2 kind:data(any) addr:0x020f0ff2
-data_020f0ff8 kind:data(any) addr:0x020f0ff8
+gLevelEntryScriptOpcodes_020f0ff8 kind:data(any) addr:0x020f0ff8
 gDefaultPartyMemberNameFormat_020f1010 kind:data(any) addr:0x020f1010
 gVocationLevelDataPathFormat_020f1019 kind:data(any) addr:0x020f1019
-data_020f102e kind:data(any) addr:0x020f102e
+gSpellTablePath_020f102e kind:data(any) addr:0x020f102e
 gPresetScriptOpcodes_020f1048 kind:data(any) addr:0x020f1048
 gPresetTablePath_020f1088 kind:data(any) addr:0x020f1088
 gPresetTableFileName_020f109e kind:data(any) addr:0x020f109e
@@ -7304,7 +7304,7 @@ gQuestRecordsPath_020f114d kind:data(any) addr:0x020f114d
 gEmptyQuestDisplayBGPath_020f116b kind:data(any) addr:0x020f116b
 gQuestDisplayBGPath_020f117f kind:data(any) addr:0x020f117f
 gQuestNumberFormat_020f1192 kind:data(any) addr:0x020f1192
-data_020f1197 kind:data(any) addr:0x020f1197
+gQuestDateFormat_020f1197 kind:data(any) addr:0x020f1197
 gQuestDisplayOpeningSpritePath_020f11a2 kind:data(any) addr:0x020f11a2
 gQuestDisplayOpeningSpriteFileName_020f11b3 kind:data(any) addr:0x020f11b3
 gQuestDisplayStringPath_020f11c0 kind:data(any) addr:0x020f11c0
@@ -7318,14 +7318,14 @@ data_020f121c kind:data(any) addr:0x020f121c
 gStringFormat_020f1244 kind:data(any) addr:0x020f1244
 gZoneEntryEventScriptOpcodes_020f1248 kind:data(any) addr:0x020f1248
 gSkillNameScriptOpcodes_020f1258 kind:data(any) addr:0x020f1258
-data_020f1278 kind:data(any) addr:0x020f1278
-data_020f1290 kind:data(any) addr:0x020f1290
+gGuardianFountainScriptOpcodes_020f1278 kind:data(any) addr:0x020f1278
+gFieldItemSpotScriptOpcodes_020f1290 kind:data(any) addr:0x020f1290
 gGuardianFountainZoneName_020f12b8 kind:data(any) addr:0x020f12b8
 gGuardianFountainItemSpotsScriptPath_020f12bf kind:data(any) addr:0x020f12bf
 gFieldItemFileNameFormat_020f12d3 kind:data(any) addr:0x020f12d3
 gFieldItemArchivePath_020f12e1 kind:data(any) addr:0x020f12e1
 gFieldItemRespawnSettingsFileName_020f12fb kind:data(any) addr:0x020f12fb
-data_020f1308 kind:data(any) addr:0x020f1308
+gFieldItemSpotInitScriptOpcodes_020f1308 kind:data(any) addr:0x020f1308
 gFieldItemArchivePath_020f1330 kind:data(any) addr:0x020f1330
 gFieldItemRespawnSettingsFileName_020f134a kind:data(any) addr:0x020f134a
 gFieldItemFileNameFormat_020f1356 kind:data(any) addr:0x020f1356
@@ -7338,7 +7338,7 @@ gLookedUpQuestId_020f13d8 kind:data(any) addr:0x020f13d8
 gQuestMessageCountScriptOpcodes_020f13dc kind:data(any) addr:0x020f13dc
 gQuestScriptOpcodes_020f13fc kind:data(any) addr:0x020f13fc
 gQuestRecordScriptOpcodes_020f141c kind:data(any) addr:0x020f141c
-data_020f1444 kind:data(any) addr:0x020f1444
+gQuestManagerScriptOpcodes_020f1444 kind:data(any) addr:0x020f1444
 gQuestRecordsPath_020f1474 kind:data(any) addr:0x020f1474
 gQuestIdTablePath_020f14b0 kind:data(any) addr:0x020f14b0
 gArrowSpriteFileNameFormat_020f14d0 kind:data(any) addr:0x020f14d0
@@ -7347,7 +7347,7 @@ gVRAMBankScriptPath_020f14ec kind:data(any) addr:0x020f14ec
 gGreetingMessageScriptOpcodes_020f1504 kind:data(any) addr:0x020f1504
 gMapListScriptOpcodes_020f1524 kind:data(any) addr:0x020f1524
 gMapListPath_020f155c kind:data(any) addr:0x020f155c
-data_020f1574 kind:data(any) addr:0x020f1574
+gCharacterPaletteScriptOpcodes_020f1574 kind:data(any) addr:0x020f1574
 gCharacterPalettePath_020f15ac kind:data(any) addr:0x020f15ac
 gWeaponPlacementScriptOpcodes_020f15c4 kind:data(any) addr:0x020f15c4
 gWeaponPlacementPath_020f15d4 kind:data(any) addr:0x020f15d4
@@ -7419,7 +7419,7 @@ gCanvassingSlimeBGPath_020f1b28 kind:data(any) addr:0x020f1b28
 data_020f1b40 kind:data(any) addr:0x020f1b40
 data_020f1b50 kind:data(any) addr:0x020f1b50
 gShipModelPath_020f1b52 kind:data(any) addr:0x020f1b52
-data_020f1b6c kind:data(any) addr:0x020f1b6c
+gTeleportDestinationScriptOpcodes_020f1b6c kind:data(any) addr:0x020f1b6c
 gStringFormat_020f1b94 kind:data(any) addr:0x020f1b94
 data_020f1b97 kind:data(any) addr:0x020f1b97
 gTeleportDestinationFileName_020f1baa kind:data(any) addr:0x020f1baa
@@ -7509,7 +7509,7 @@ gQuestMessageStringPath_020f2810 kind:data(any) addr:0x020f2810
 gQuestMessageStringFileName_020f2826 kind:data(any) addr:0x020f2826
 data_020f2838 kind:data(any) addr:0x020f2838
 gBannedWordListPath_020f2858 kind:data(any) addr:0x020f2858
-data_020f285c kind:data(any) addr:0x020f285c
+gBannedWordPatternPath_020f285c kind:data(any) addr:0x020f285c
 data_020f2860 kind:data(any) addr:0x020f2860
 data_020f2870 kind:data(any) addr:0x020f2870
 gStringFormat_020f2884 kind:data(any) addr:0x020f2884
@@ -7537,22 +7537,22 @@ gActionDescriptionPath_020f2994 kind:data(any) addr:0x020f2994
 gActionDescriptionFileName_020f29a8 kind:data(any) addr:0x020f29a8
 gBattleStringArchivePath_020f29b8 kind:data(any) addr:0x020f29b8
 data_020f29cc kind:data(any) addr:0x020f29cc
-data_020f29dc kind:data(any) addr:0x020f29dc
+gWeaponTypeBaseItemIds_020f29dc kind:data(any) addr:0x020f29dc
 gWeaponSkillUnlockEntryIds_020f29f4 kind:data(any) addr:0x020f29f4
-data_020f2a0c kind:data(any) addr:0x020f2a0c
+gNonEquipmentItemDataFileName_020f2a0c kind:data(any) addr:0x020f2a0c
 gAreaNamesFileName_020f2a10 kind:data(any) addr:0x020f2a10
 gItemDescriptionFileName_020f2a14 kind:data(any) addr:0x020f2a14
 data_020f2a18 kind:data(any) addr:0x020f2a18
 gItemInfoArchivePath_020f2a1c kind:data(any) addr:0x020f2a1c
-data_020f2a20 kind:data(any) addr:0x020f2a20
+gItemMonsterNamesFileName_020f2a20 kind:data(any) addr:0x020f2a20
 gItemDescriptionFileName_020f2a24 kind:data(any) addr:0x020f2a24
 gItemDropFileName_020f2a28 kind:data(any) addr:0x020f2a28
-data_020f2a2c kind:data(any) addr:0x020f2a2c
+gWeaponItemDataFileName_020f2a2c kind:data(any) addr:0x020f2a2c
 data_020f2a30 kind:data(any) addr:0x020f2a30
-data_020f2a34 kind:data(any) addr:0x020f2a34
+gWeaponItemDataPath_020f2a34 kind:data(any) addr:0x020f2a34
 gItemDataPath_020f2a38 kind:data(any) addr:0x020f2a38
 gItemDescriptionPath_020f2a3c kind:data(any) addr:0x020f2a3c
-data_020f2a40 kind:data(any) addr:0x020f2a40
+gItemFileNamesPath_020f2a40 kind:data(any) addr:0x020f2a40
 data_020f2a44 kind:data(any) addr:0x020f2a44
 data_020f2a52 kind:data(any) addr:0x020f2a52
 data_020f2a61 kind:data(any) addr:0x020f2a61
@@ -7625,7 +7625,7 @@ data_020fb3e4 kind:bss addr:0x020fb3e4
 gZone3D_020fb3f0 kind:bss addr:0x020fb3f0
 gMapListScriptContext_020fdc14 kind:bss addr:0x020fdc14
 gZoneFeatureScriptContext_020fdc20 kind:bss addr:0x020fdc20
-data_020fdc40 kind:bss addr:0x020fdc40
+gBMDJScriptContext_020fdc40 kind:bss addr:0x020fdc40
 data_020fdc4c kind:bss addr:0x020fdc4c
 data_020fdc50 kind:bss addr:0x020fdc50
 data_020fdc54 kind:bss addr:0x020fdc54
@@ -7691,14 +7691,14 @@ gNPCManager_021075f4 kind:bss addr:0x021075f4
 data_021077dc kind:bss addr:0x021077dc
 data_021077e8 kind:bss addr:0x021077e8
 gMessageGlyphPaletteAddress_021077fc kind:bss addr:0x021077fc
-data_02107800 kind:bss addr:0x02107800
+gMessageWindowBuffers_02107800 kind:bss addr:0x02107800
 gMessageWindowSoundHandle_02107820 kind:bss addr:0x02107820
 gLoadedFontInfos_0210782c kind:bss addr:0x0210782c
 data_02107830 kind:bss addr:0x02107830
-data_02107834 kind:bss addr:0x02107834
+gLoadedFontBitmaps_02107834 kind:bss addr:0x02107834
 data_02107838 kind:bss addr:0x02107838
 gMessageWindowSpriteAllocator_0210783c kind:bss addr:0x0210783c
-data_02107850 kind:bss addr:0x02107850
+gActionLine_02107850 kind:bss addr:0x02107850
 data_02107850_dup kind:bss addr:0x02107850
 gCameraTrackedBoneMatrices_02107870 kind:bss addr:0x02107870
 data_02107874 kind:bss addr:0x02107874
@@ -7720,7 +7720,7 @@ data_02108754 kind:bss addr:0x02108754
 gSoundEffectManager_02108760 kind:bss addr:0x02108760
 data_02108760 kind:bss addr:0x02108760
 data_02108830 kind:bss addr:0x02108830
-data_02108844 kind:bss addr:0x02108844
+gFlagManager_02108844 kind:bss addr:0x02108844
 gZoneNPCScriptContext_02108ce0 kind:bss addr:0x02108ce0
 gNPCPlacementParseState_02108cec kind:bss addr:0x02108cec
 gFieldMonsterDataScriptContext_02108d04 kind:bss addr:0x02108d04
@@ -7731,7 +7731,7 @@ gColorFade_02108d5c kind:bss addr:0x02108d5c
 gEventListScriptContext_02108d70 kind:bss addr:0x02108d70
 gAlchemyRecipeScriptContext_02108d98 kind:bss addr:0x02108d98
 gShopScriptContext_02108da8 kind:bss addr:0x02108da8
-data_02108db0 kind:bss addr:0x02108db0
+gStringListScriptContext_02108db0 kind:bss addr:0x02108db0
 data_02108dc4 kind:bss addr:0x02108dc4
 gScriptedBattle_02108dd8 kind:bss addr:0x02108dd8
 data_02108ddc kind:bss addr:0x02108ddc
@@ -7779,14 +7779,14 @@ gQuestManager_02109418 kind:bss addr:0x02109418
 data_0210941c kind:bss addr:0x0210941c
 gVRAMBankScriptContext_021098e0 kind:bss addr:0x021098e0
 gProfileTextScriptContext_021098e8 kind:bss addr:0x021098e8
-data_021098f4 kind:bss addr:0x021098f4
+gRecordedErrorCodes_021098f4 kind:bss addr:0x021098f4
 gLoadingMapList_02109924 kind:bss addr:0x02109924
-data_02109928 kind:bss addr:0x02109928
+gHairColorPalettes_02109928 kind:bss addr:0x02109928
 gTwoColorSkinPalettes_02109950 kind:bss addr:0x02109950
 gFourColorSkinPalettes_02109970 kind:bss addr:0x02109970
-data_021099b0 kind:bss addr:0x021099b0
+gEightColorSkinPalettes_021099b0 kind:bss addr:0x021099b0
 data_02109a28 kind:bss addr:0x02109a28
-data_02109a30 kind:bss addr:0x02109a30
+gEyeColorPalettes_02109a30 kind:bss addr:0x02109a30
 gWeaponPlacements_02109a54 kind:bss addr:0x02109a54
 gLoadingSkillTable_02109ba4 kind:bss addr:0x02109ba4
 gLoadingSpellTable_02109ba8 kind:bss addr:0x02109ba8
@@ -7808,7 +7808,7 @@ data_02109dae kind:bss addr:0x02109dae
 data_02109db8 kind:bss addr:0x02109db8
 gPartyMemberColorPalettes_02109dcc kind:bss addr:0x02109dcc
 data_02109fcc kind:bss addr:0x02109fcc
-data_02109fe0 kind:bss addr:0x02109fe0
+gTeleportDestinationScriptContext_02109fe0 kind:bss addr:0x02109fe0
 data_02109fe8 kind:bss addr:0x02109fe8
 _ZN13AllocatorTree19initializedTopLevelE kind:bss addr:0x02109ffc local
 _ZN13AllocatorTree8topLevelE kind:bss addr:0x0210a000 local
@@ -7955,7 +7955,7 @@ data_02114e20 kind:bss addr:0x02114e20
 g_keyManager kind:bss addr:0x02114e30
 data_02114e50 kind:bss addr:0x02114e50
 g_touchInput kind:bss addr:0x02114e54
-data_02114ec4 kind:bss addr:0x02114ec4
+gStartupAllocatorMemory_02114ec4 kind:bss addr:0x02114ec4
 g_fileScratchSpace kind:bss addr:0x0211e33c
 data_0212020d kind:bss addr:0x0212020d
 data_0212633c kind:bss addr:0x0212633c

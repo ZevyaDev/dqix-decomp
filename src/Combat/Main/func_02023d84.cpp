@@ -21,7 +21,7 @@ struct Struct_020e7064 {
     int battleIds_0_[4];
 };
 
-extern const Struct_020e7064 data_020e7064;
+extern const Struct_020e7064 gInitialDrawnBattleIds_020e7064;
 
 struct Struct_02023d84 {
     unsigned char unknown_0_[0x38];
@@ -48,7 +48,7 @@ extern "C" ARM void DrawMinimapBattleMarkers_02023d84(void *subScreenDisplay, St
                                   int screenY, int isSideView) {
     Struct_02023d84 *subScreenDisplayView = static_cast<Struct_02023d84 *>(subScreenDisplay);
     if (!subScreenDisplayView->isBlinkPhase_9c0_) return;
-    Struct_020e7064 drawnBattleIds = data_020e7064;
+    Struct_020e7064 drawnBattleIds = gInitialDrawnBattleIds_020e7064;
     unsigned char drawnBattleCount   = 0;
     GameState *gameState                 = GameState::GetInstance();
     GameObject *protagonist         = gameState->GetProtagonist();

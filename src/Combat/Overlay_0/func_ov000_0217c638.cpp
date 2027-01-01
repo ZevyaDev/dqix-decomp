@@ -32,9 +32,9 @@ extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(void*, int);
 
 #if defined(jpn)
-extern int data_ov000_02184294[3];
+extern int gBattleMenuContext_ov000_02184294[3];
 #else
-extern int data_ov000_02184294[2];
+extern int gBattleMenuContext_ov000_02184294[2];
 #endif
 
 struct Struct_ov000_02182a74 {
@@ -90,11 +90,11 @@ extern "C" ARM void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_0217c
     int pageCount = columnCount;
     signed char index;
 #if defined(jpn)
-    data_ov000_02184294[2] = panelCount;
-    data_ov000_02184294[1] = enemyTargetCount;
+    gBattleMenuContext_ov000_02184294[2] = panelCount;
+    gBattleMenuContext_ov000_02184294[1] = enemyTargetCount;
 #else
-    data_ov000_02184294[1] = panelCount;
-    data_ov000_02184294[0] = enemyTargetCount;
+    gBattleMenuContext_ov000_02184294[1] = panelCount;
+    gBattleMenuContext_ov000_02184294[0] = enemyTargetCount;
 #endif
     GameState* gameState = GameState::GetInstance();
     Struct_ov000_02182a74* party = (Struct_ov000_02182a74*)GetParty_02010828(gameState);

@@ -6,7 +6,7 @@ extern "C" void SetPolygonAttributes_02029470(int lights, int mode, int culling,
 
 // USA: DrawTextMenuFrame_02029384
 extern "C" ARM int DrawTextMenuFrame_02029384(int x, int y, int width, int height) {
-    int mode = data_020ef74c.mode_c_;
+    int mode = gPrintSettings_020ef74c.mode_c_;
 
     if (mode == 2) {
         return 0;

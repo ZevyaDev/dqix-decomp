@@ -24,7 +24,6 @@
 
 
 #if defined(jpn)
-#define data_ov003_0217f2e8 data_ov003_0217dfe8
 extern char gProfileTitlePathFormat_ov003_jpn_0217e5f8;
 #endif
 
@@ -174,7 +173,7 @@ extern char gSoundEffectManager_02108760;
 extern char gVocationLevelDataPathFormat_ov003_0217fdbb;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern short data_ov003_0217f2e8[];
+extern short gVocationRevocationItemIds_ov003_0217f2e8[];
 extern char gMusicManager_02109bf4;
 extern short gVocationRevocationAccoladeIds_ov003_0217f2ce[];
 extern char gProfileTitlePathFormat_ov003_0217fdd0;
@@ -313,7 +312,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             if (partyMember != 0) {
                 Struct_ov003_021575dc_6* partyMemberData = partyMember->pPartyMemberData_150_;
                 int vocation = partyMemberData->vocation_950_;
-                abbeyView->itemId_1f0_ = data_ov003_0217f2e8[vocation];
+                abbeyView->itemId_1f0_ = gVocationRevocationItemIds_ov003_0217f2e8[vocation];
             }
             backgroundLoader->RemoveTask(abbeyView->taskID_1d0_);
             abbeyView->taskID_1d0_ = -1;

@@ -32,8 +32,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov026_021dedbc data_ov026_021df390
-#define data_ov026_021dedd4 data_ov026_021df3a8
 #define data_ov026_021dedec data_ov026_021df3f8
 #define data_ov026_021de6dc data_ov026_021decf8
 extern char data_ov026_021df3c0[];
@@ -267,12 +265,12 @@ void ShuffleDelayedStartAnimations_ov000_02163894( BattleScene_ov000_02160da0*);
 void UpdateDelayedStartAnimations_ov000_02163928( BattleScene_ov000_02160da0*);
 }
 
-extern char data_ov026_021dedbc[];
-extern char data_ov026_021dedd4[];
+extern char gSkillTablePath_ov026_021dedbc[];
+extern char gSpellTablePath_ov026_021dedd4[];
 extern char gSoundEffectManager_02108760;
 extern Struct_ov026_021de6dc data_ov026_021de6dc;
-extern Struct_020e6e88 data_ov026_021de6f8;
-extern Struct_020e6e88 data_ov026_021de778;
+extern Struct_020e6e88 gInitialTaggedEnemyName_ov026_021de6f8;
+extern Struct_020e6e88 gInitialTaggedGroupName_ov026_021de778;
 extern char data_ov026_021dedec[];
 
 #define POWCNT (*(volatile unsigned short*)0x04000304)
@@ -561,7 +559,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
             }
         }
         ((SafeAllocator*)(battleScene->unknown_30_))->Reset();
-        inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(data_ov026_021dedbc, 0);
+        inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(gSkillTablePath_ov026_021dedbc, 0);
         battleScene->step_eac_ = 1;
         if (IsLocalWirelessOn_0202b7d8(wireless) && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
             SendEncounterAndEnemyStats_ov000_0215e8e8(battleScene->pBattle_29c_);
@@ -579,7 +577,7 @@ state1:
         BuildSkillTable_0209a470((SkillTable_0209a470*)(battleScene->skillTable_e98_), (SafeAllocator*)(battleScene->unknown_30_), (Struct_02013fb4*)scriptData, scriptSize);
         backgroundLoader->RemoveTask(inline_ov026_021d8ba0_2().loadTaskId_18_);
         inline_ov026_021d8ba0_2().loadTaskId_18_ = -1;
-        inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(data_ov026_021dedd4, 0);
+        inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(gSpellTablePath_ov026_021dedd4, 0);
         battleScene->step_eac_ = 2;
     }
     if (battleScene->step_eac_ == 2) {
@@ -762,7 +760,7 @@ state1:
                         continue;
                     }
                     {
-                        taggedEnemyName = data_ov026_021de6f8;
+                        taggedEnemyName = gInitialTaggedEnemyName_ov026_021de6f8;
                         ExpandInflectionTags_020e4864((char*)enemy + 0x14c, taggedEnemyName.unknown_0_ + 5, 1, 0, 0, 0);
                         __clear(enemyName, sizeof(enemyName));
                         func_02046608(nameWindow, 0xa, taggedEnemyName.unknown_0_, enemyName, 0x100, 0, 0);
@@ -772,7 +770,7 @@ state1:
                     battleScene->enemyCombatantIndices_549c_[listedEnemyCount] = groups[i].unknown_6_[j] + 0xc0;
                     if (hasGroupName == 0) {
                         hasGroupName = 1;
-                        taggedGroupName = data_ov026_021de778;
+                        taggedGroupName = gInitialTaggedGroupName_ov026_021de778;
                         ExpandInflectionTags_020e4864(monsterData->unknown_14_, taggedGroupName.unknown_0_ + 5, 1, 0, 0, 0);
                         __clear(groupName, sizeof(groupName));
                         func_02046608(nameWindow, 0xa, taggedGroupName.unknown_0_, groupName, 0x100, 0, 0);

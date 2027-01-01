@@ -61,18 +61,18 @@ extern "C" int func_0201b5b0(int arg0);
 extern "C" void SetMinimapName_02023b0c(char* subScreenDisplay, char* minimapName);
 
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern int data_020ef460;
-extern char data_020ef5fa[];
-extern char data_020ef613[];
-extern char data_020ef622[];
-extern char data_020ef632[];
-extern char data_020ef642[];
-extern char data_020ef649[];
-extern char data_020ef5b9[];
-extern char data_020ef654[];
-extern char data_020ef65d[];
-extern char data_020ef668[];
-extern char data_020ef671[];
+extern int gSubScreenMapFilePaths_020ef460;
+extern char gGrottoMapSpritePath_020ef5fa[];
+extern char gGrottoBossFloorLabelFileName_020ef613[];
+extern char gGrottoFloorLabelFileNameFormat_020ef622[];
+extern char gGrottoFloorLabelArchivePath_020ef632[];
+extern char gGrottoMinimapNameFormat_020ef642[];
+extern char gGrottoMinimapBackgroundName_020ef649[];
+extern char gMinimapImageFileNameFormat_020ef5b9[];
+extern char gDefaultGrottoFloorMapCharacterDataFileName_020ef654[];
+extern char gGrottoFloorMapCharacterDataFileNameFormat_020ef65d[];
+extern char gDefaultGrottoFloorMapPaletteFileName_020ef668[];
+extern char gGrottoFloorMapPaletteFileNameFormat_020ef671[];
 
 struct Struct_02021f88_2 {
     char unknown_0_[0x10];
@@ -147,20 +147,20 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
     if (step == 0) {
         FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
-        subScreenDisplay->grottoMapSpriteLoadTaskId_a10_ = loader->QueueLoadFile(data_020ef5fa, (SafeAllocator*)0);
+        subScreenDisplay->grottoMapSpriteLoadTaskId_a10_ = loader->QueueLoadFile(gGrottoMapSpritePath_020ef5fa, (SafeAllocator*)0);
         int currentGrottoFloor = *(signed char*)((char*)zone + Enum_02021f88_9146);
 #if !defined(jpn)
         __clear(floorLabelFilename, 0x20);
 #endif
         if (func_0201b5d8(*zone)) {
-            strcpy(floorLabelFilename, data_020ef613);
+            strcpy(floorLabelFilename, gGrottoBossFloorLabelFileName_020ef613);
         } else {
-            sprintf(floorLabelFilename, data_020ef622, currentGrottoFloor);
+            sprintf(floorLabelFilename, gGrottoFloorLabelFileNameFormat_020ef622, currentGrottoFloor);
         }
 #if defined(jpn)
         subScreenDisplay->floorLabelLoadTaskId_a14_ = loader->QueueLoadFile(floorLabelFilename, (SafeAllocator*)0);
 #else
-        subScreenDisplay->floorLabelLoadTaskId_a14_ = loader->QueueLoadFileInGP2(data_020ef632, floorLabelFilename, (SafeAllocator*)0);
+        subScreenDisplay->floorLabelLoadTaskId_a14_ = loader->QueueLoadFileInGP2(gGrottoFloorLabelArchivePath_020ef632, floorLabelFilename, (SafeAllocator*)0);
 #endif
         if (func_0201b5d8(*zone)) {
             subScreenDisplay->minimapScriptLoadTaskId_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
@@ -168,7 +168,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
 #if !defined(jpn)
             __clear(minimapName, 0x10);
 #endif
-            sprintf(minimapName, data_020ef642, *zone);
+            sprintf(minimapName, gGrottoMinimapNameFormat_020ef642, *zone);
             SetMinimapName_02023b0c((char*)subScreenDisplay, minimapName);
         }
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
@@ -226,7 +226,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         subScreenDisplay->imageCount_24_ = 0;
         subScreenDisplay->pieceCount_30_ = 0;
         if (func_0201b5b0(*zone)) {
-            strcpy(subScreenDisplay->backgroundImageName_548_, data_020ef649);
+            strcpy(subScreenDisplay->backgroundImageName_548_, gGrottoMinimapBackgroundName_020ef649);
             subScreenDisplay->mapScale_38_ = 0x2000;
             subScreenDisplay->pFloorMapScreen_6c_ = allocator->Allocate(0x800);
             WriteFloorMapScreen_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->pFloorMapScreen_6c_);
@@ -253,15 +253,15 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
 #endif
         }
         loader->AddFence();
-        sprintf(imageInnerFile, data_020ef5b9, subScreenDisplay->backgroundImageName_548_);
+        sprintf(imageInnerFile, gMinimapImageFileNameFormat_020ef5b9, subScreenDisplay->backgroundImageName_548_);
         subScreenDisplay->backgroundImageLoadTaskId_9d4_ = loader->QueueLoadFileInGP2(
-            *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
+            *(const char**)((char*)&gSubScreenMapFilePaths_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
         if (func_0201b5d8(*zone)) {
             for (int i = 0; i < subScreenDisplay->imageCount_24_; i++) {
-                sprintf(imageInnerFile, data_020ef5b9,
+                sprintf(imageInnerFile, gMinimapImageFileNameFormat_020ef5b9,
                         subScreenDisplay->pImages_20_[i].pName_4_);
                 subScreenDisplay->imageLoadTaskIds_9d8_[i] = loader->QueueLoadFileInGP2(
-                    *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
+                    *(const char**)((char*)&gSubScreenMapFilePaths_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
             }
         }
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
@@ -287,19 +287,19 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             loader->AddFence();
             ActiveGrottoClass* grotto = (ActiveGrottoClass*)(var29 + Enum_02021f88_8192);
             if (grotto->GetActiveGrottoEnviron() == 0) {
-                sprintf(environInnerFile, data_020ef654);
+                sprintf(environInnerFile, gDefaultGrottoFloorMapCharacterDataFileName_020ef654);
             } else {
-                sprintf(environInnerFile, data_020ef65d, grotto->GetActiveGrottoEnviron());
+                sprintf(environInnerFile, gGrottoFloorMapCharacterDataFileNameFormat_020ef65d, grotto->GetActiveGrottoEnviron());
             }
             subScreenDisplay->floorMapCharacterLoadTaskId_a18_ = loader->QueueLoadFileInGP2(
-                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
+                *(const char**)((char*)&gSubScreenMapFilePaths_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
             if (grotto->GetActiveGrottoEnviron() == 0) {
-                sprintf(environInnerFile, data_020ef668);
+                sprintf(environInnerFile, gDefaultGrottoFloorMapPaletteFileName_020ef668);
             } else {
-                sprintf(environInnerFile, data_020ef671, grotto->GetActiveGrottoEnviron());
+                sprintf(environInnerFile, gGrottoFloorMapPaletteFileNameFormat_020ef671, grotto->GetActiveGrottoEnviron());
             }
             subScreenDisplay->floorMapPaletteLoadTaskId_a1c_ = loader->QueueLoadFileInGP2(
-                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
+                *(const char**)((char*)&gSubScreenMapFilePaths_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
         } else {
             LoadMinimapImages_020210f8((char*)subScreenDisplay, subScreenDisplay->imageLoadTaskIds_9d8_, allocator);
         }

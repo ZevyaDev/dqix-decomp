@@ -1,9 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define data_ov003_02180cc8 data_ov003_0217ef40
-#define data_ov003_02180aa4 data_ov003_0217ed08
-#endif
 
 struct YesNoWindow_020e28dc;
 struct YesNoWindow_020e263c_2;
@@ -68,9 +64,9 @@ extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void* menuLayout, int w
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void UpdateYesNoWindow_020e263c(YesNoWindow_020e263c_2* yesNoWindow, int ticks);
 
-extern unsigned int data_ov003_02180cc8[2];
+extern unsigned int gShopTableInitFlags_ov003_02180cc8[2];
 extern Type_020200c0 gNullMemberFunctionPointer_020e6d5c;
-extern Type_020200c0 data_ov003_02180aa4[10];
+extern Type_020200c0 gShopStateMethods_ov003_02180aa4[10];
 
 // USA: UpdateShop_ov003_021745fc
 extern "C" ARM bool UpdateShop_ov003_021745fc(Struct_ov003_021745fc_2* shop, int ticks) {
@@ -109,14 +105,14 @@ extern "C" ARM bool UpdateShop_ov003_021745fc(Struct_ov003_021745fc_2* shop, int
     if (shop->pYesNoWindow_0_ != NULL && IsYesNoWindowOpen_020e28dc(shop->pYesNoWindow_0_))
         UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)shop->pYesNoWindow_0_, shop->ticks_fe0_);
 
-    if (!(data_ov003_02180cc8[0] & 1)) {
-        data_ov003_02180aa4[9] = gNullMemberFunctionPointer_020e6d5c;
-        data_ov003_02180cc8[0] |= 1;
+    if (!(gShopTableInitFlags_ov003_02180cc8[0] & 1)) {
+        gShopStateMethods_ov003_02180aa4[9] = gNullMemberFunctionPointer_020e6d5c;
+        gShopTableInitFlags_ov003_02180cc8[0] |= 1;
     }
-    if (data_ov003_02180aa4[shop->state_103e_] == NULL) {
+    if (gShopStateMethods_ov003_02180aa4[shop->state_103e_] == NULL) {
         ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
         return !(shop->flags_1046_ & 0x80);
     }
-    (shop->*data_ov003_02180aa4[shop->state_103e_])();
+    (shop->*gShopStateMethods_ov003_02180aa4[shop->state_103e_])();
     return false;
 }

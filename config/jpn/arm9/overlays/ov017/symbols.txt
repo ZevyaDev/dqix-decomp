@@ -1204,7 +1204,7 @@ gField2DCameraTarget_ov017_021d6408 kind:data(any) addr:0x021d6858
 gField2DCameraUpVector_ov017_021d6414 kind:data(any) addr:0x021d6864
 gFixedViewCameraEyePosition_ov017_021d6420 kind:data(any) addr:0x021d6870
 gFixedViewCameraUpVector_ov017_021d642c kind:data(any) addr:0x021d687c
-data_ov017_021d6888 kind:data(any) addr:0x021d6888
+gNoSurpriseMonsterIds_ov017_021d6438 kind:data(any) addr:0x021d6888
 data_ov017_021d688c kind:data(any) addr:0x021d688c
 gPartyTrickWindowIds_ov017_021d6444 kind:data(any) addr:0x021d6894
 gPartyTrickWindowTileYPositions_ov017_021d6448 kind:data(any) addr:0x021d6898
@@ -1337,8 +1337,8 @@ __sinit_ov017_021d7288 kind:function(arm,size=0x88) addr:0x021d76d0
 .p__sinit_ov017_021d76d0 kind:data(word) addr:0x021d7780
 data_ov017_021d7340 kind:data(any) addr:0x021d77a0
 data_ov017_021d77b8 kind:data(any) addr:0x021d77b8
-data_ov017_021d736c kind:data(any) addr:0x021d77cc
-data_ov017_021d7378 kind:data(any) addr:0x021d77d8
+gTitleMenuFileName_ov017_021d736c kind:data(any) addr:0x021d77cc
+gUploadMenuFileName_ov017_021d7378 kind:data(any) addr:0x021d77d8
 gMiniMedalEffectPath_ov017_021d7383 kind:data(any) addr:0x021d77e3
 data_ov017_021d739f kind:data(any) addr:0x021d77ff
 gStandAnimationName_ov017_021d73a4 kind:data(any) addr:0x021d7804
@@ -1378,9 +1378,9 @@ data_ov017_021d75b8 kind:data(any) addr:0x021d79f8
 gRealmOfTheMightyMenuFileName_ov017_021d75d0 kind:data(any) addr:0x021d7a10
 gChurchMessageTablePath_ov017_021d75dc kind:data(any) addr:0x021d7a1c
 gEmptyReturnMessageText_ov017_021d75fa kind:data(any) addr:0x021d7a3a
-data_ov017_021d75fc kind:data(any) addr:0x021d7a3c
-data_ov017_021d7619 kind:data(any) addr:0x021d7a59
-data_ov017_021d761e kind:data(any) addr:0x021d7a5e
+gTreasureArchivePath_ov017_021d75fc kind:data(any) addr:0x021d7a3c
+gZoneNameSuffixLetterFormat_ov017_021d7619 kind:data(any) addr:0x021d7a59
+gZoneEntryEventListPath_ov017_021d761e kind:data(any) addr:0x021d7a5e
 gMonsterBattleDataOverridesPath_ov017_021d7638 kind:data(any) addr:0x021d7a78
 data_ov017_021d7654 kind:data(any) addr:0x021d7a94
 gEnemyModelArchivePath_ov017_021d7668 kind:data(any) addr:0x021d7aa8
@@ -1431,9 +1431,9 @@ data_ov017_021d7e88 kind:data(any) addr:0x021d7e88
 data_ov017_021d7e96 kind:data(any) addr:0x021d7e96
 data_ov017_021d7eb0 kind:data(any) addr:0x021d7eb0
 data_ov017_021d7ed2 kind:data(any) addr:0x021d7ed2
-data_ov017_021d795c kind:data(any) addr:0x021d7efc
+gReturnHomeEffectPath_ov017_021d795c kind:data(any) addr:0x021d7efc
 gTeleportEffectPath_ov017_021d7978 kind:data(any) addr:0x021d7f18
-data_ov017_021d798f kind:data(any) addr:0x021d7f2f
+gRealmOfTheMightyMenuFileName_ov017_021d798f kind:data(any) addr:0x021d7f2f
 data_ov017_021d7f3b kind:data(any) addr:0x021d7f3b
 data_ov017_021d7f74 kind:data(any) addr:0x021d7f74
 data_ov017_021d7f9c kind:data(any) addr:0x021d7f9c
@@ -1449,7 +1449,7 @@ data_ov017_021d8082 kind:data(any) addr:0x021d8082
 data_ov017_021d80ac kind:data(any) addr:0x021d80ac
 data_ov017_021d80b0 kind:data(any) addr:0x021d80b0
 data_ov017_021d80b3 kind:data(any) addr:0x021d80b3
-data_ov017_021d80dc kind:data(any) addr:0x021d80dc
+gItemSpritePathFormat_ov017_021d79a8 kind:data(any) addr:0x021d80dc
 data_ov017_021d79c0 kind:data(any) addr:0x021d80f4
 data_ov017_021d8104 kind:data(any) addr:0x021d8104
 data_ov017_021d79d0 kind:data(any) addr:0x021d8120
@@ -1458,8 +1458,8 @@ gMenuPathFormat_ov017_021d7a28 kind:data(any) addr:0x021d8178
 gPartyMemberModelArchivePaths_ov017_021d7a38 kind:data(any) addr:0x021d8188
 data_ov017_021d8190 kind:data(any) addr:0x021d8190
 data_ov017_021d81ab kind:data(any) addr:0x021d81ab
-data_ov017_021d81c8 kind:data(any) addr:0x021d81c8
-data_ov017_021d81dc kind:data(any) addr:0x021d81dc
+gNPCCompanionTablePath_ov017_021d7a78 kind:data(any) addr:0x021d81c8
+gCompanionModelPathFormat_ov017_021d7a9c kind:data(any) addr:0x021d81dc
 gItemBattleParamPath_ov017_021d7ab6 kind:data(any) addr:0x021d81f6
 gCharacterAnimationVariantFileNameFormat_ov017_021d7ace kind:data(any) addr:0x021d8210
 gCharacterAnimationFileNameFormat_ov017_021d7ad6 kind:data(any) addr:0x021d8218
@@ -1480,7 +1480,7 @@ gMonsterDataPath_ov017_jpn_021d82c5 kind:data(any) addr:0x021d82c5
 data_ov017_021d7bc3 kind:data(any) addr:0x021d82dd
 gMonsterBattleDataOverridesPath_ov017_021d7bdc kind:data(any) addr:0x021d82f8
 gItemSpritePathFormat_ov017_021d7bf8 kind:data(any) addr:0x021d8314
-data_ov017_021d832c kind:data(any) addr:0x021d832c
+gEventBattleDataPath_ov017_021d7c10 kind:data(any) addr:0x021d832c
 data_ov017_021d7c2c kind:data(any) addr:0x021d8348
 data_ov017_021d8358 kind:data(any) addr:0x021d8358
 data_ov017_021d8395 kind:data(any) addr:0x021d8395
@@ -1489,8 +1489,8 @@ data_ov017_021d83e7 kind:data(any) addr:0x021d83e7
 data_ov017_021d7c3c kind:data(any) addr:0x021d8418
 gTalkScriptMatchedQuestIds_ov017_021d7c54 kind:data(any) addr:0x021d8430
 gTalkScriptOpcodes_ov017_jpn_021d8434 kind:data(any) addr:0x021d8434
-data_ov017_021d846c kind:data(any) addr:0x021d846c
-data_ov017_021d8471 kind:data(any) addr:0x021d8471
+gTalkSpriteNPCResourceName_ov017_021d7c90 kind:data(any) addr:0x021d846c
+gNPCTalkTextPathFormat_ov017_021d7c95 kind:data(any) addr:0x021d8471
 data_ov017_021d8489 kind:data(any) addr:0x021d8489
 data_ov017_021d848d kind:data(any) addr:0x021d848d
 data_ov017_021d7cbc kind:data(any) addr:0x021d8494

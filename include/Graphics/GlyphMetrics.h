@@ -12,5 +12,5 @@ struct PrintSettings_020ef74c {
     int mode_c_;
 };
 
-extern PrintSettings_020ef74c data_020ef74c;
+extern PrintSettings_020ef74c gPrintSettings_020ef74c;
 

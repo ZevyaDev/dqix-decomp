@@ -145,8 +145,8 @@ struct Struct_ov023_021eefd0_7 {
 };
 
 extern "C" Struct_ov023_021eefd0_6* _ZZ21inline_ov023_021f4c04vE1s;
-extern const char data_ov023_021fe230[];
-extern const char data_ov023_021fe246[];
+extern const char gMonsterDataPath_ov023_021fe230[];
+extern const char gMonsterDataFileName_ov023_021fe246[];
 extern char gMusicManager_02109bf4[];
 #if defined(jpn)
 extern const char data_ov023_021fd4ec[];
@@ -230,7 +230,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
 #if defined(jpn)
                 _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = backgroundLoader->QueueLoadFile(data_ov023_021fd4ec, NULL);
 #else
-                _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = backgroundLoader->QueueLoadFileInGP2(data_ov023_021fe230, data_ov023_021fe246, NULL);
+                _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = backgroundLoader->QueueLoadFileInGP2(gMonsterDataPath_ov023_021fe230, gMonsterDataFileName_ov023_021fe246, NULL);
 #endif
 
                 return battleScene->step_eac_;

@@ -11,8 +11,8 @@ struct Struct_ov000_02184288 {
     int listedEnemyCount_4_;
     void* pBattleUI_8_;
 };
-extern struct Struct_ov000_02184288 data_ov000_02184288;
-extern int data_ov000_02183ff0;
+extern struct Struct_ov000_02184288 gBattleUIContext_ov000_02184288;
+extern int gPartyMemberPanelCount_ov000_02183ff0;
 
 struct Struct_ov000_02171210 {
     char unknown_0_[4];
@@ -54,10 +54,10 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
             return 100;
         }
         if (enemyTargetScope == 4) {
-            if (data_ov000_02184288.pBattleUI_8_ != NULL && CountListedEnemyGroups_ov000_0217538c(data_ov000_02184288.pBattleUI_8_) == 1) {
+            if (gBattleUIContext_ov000_02184288.pBattleUI_8_ != NULL && CountListedEnemyGroups_ov000_0217538c(gBattleUIContext_ov000_02184288.pBattleUI_8_) == 1) {
                 return 100;
             }
-        } else if (data_ov000_02184288.listedEnemyCount_4_ == 1) {
+        } else if (gBattleUIContext_ov000_02184288.listedEnemyCount_4_ == 1) {
             return 100;
         }
         panel->highlightPulseAngle_434_ = 0;
@@ -86,9 +86,9 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
         }
         int livingPanelCount = 1;
         int shownPanelCount = 1;
-        if (data_ov000_02184288.pBattleUI_8_ != NULL) {
-            livingPanelCount = func_ov000_02175f80(data_ov000_02184288.pBattleUI_8_);
-            shownPanelCount = CountShownPartyMemberPanels_ov000_0217608c(data_ov000_02184288.pBattleUI_8_);
+        if (gBattleUIContext_ov000_02184288.pBattleUI_8_ != NULL) {
+            livingPanelCount = func_ov000_02175f80(gBattleUIContext_ov000_02184288.pBattleUI_8_);
+            shownPanelCount = CountShownPartyMemberPanels_ov000_0217608c(gBattleUIContext_ov000_02184288.pBattleUI_8_);
         }
         switch (allyTargetScope) {
         case 3:
@@ -96,15 +96,15 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
             panel->targetMemberIndex_2e_ = panel->memberIndex_4c_;
             return 100;
         case 8:
-            if (data_ov000_02184288.pBattleUI_8_ != NULL) {
-                if (data_ov000_02183ff0 == 1 || livingPanelCount == 1 || shownPanelCount == 1) {
+            if (gBattleUIContext_ov000_02184288.pBattleUI_8_ != NULL) {
+                if (gPartyMemberPanelCount_ov000_02183ff0 == 1 || livingPanelCount == 1 || shownPanelCount == 1) {
                     return 0x1e;
                 }
             }
             return 0x14;
         case 1:
-            if ((actionData->id_4_0_ == 0xb9 || actionData->id_4_0_ == 0xb6) && data_ov000_02184288.pBattleUI_8_ != NULL) {
-                if (data_ov000_02183ff0 == 1 || livingPanelCount == 1 || shownPanelCount == 1) {
+            if ((actionData->id_4_0_ == 0xb9 || actionData->id_4_0_ == 0xb6) && gBattleUIContext_ov000_02184288.pBattleUI_8_ != NULL) {
+                if (gPartyMemberPanelCount_ov000_02183ff0 == 1 || livingPanelCount == 1 || shownPanelCount == 1) {
                     return 0x1e;
                 }
             }

@@ -141,7 +141,7 @@ extern char gShopItemCategories_ov003_0217fab4[];
 extern char gShopTablePath_ov003_02180af4[];
 extern char gShopStringPathFormat_ov003_02180b10[];
 extern char gShopStringFileNameFormat_ov003_02180b2c[];
-extern const unsigned char data_ov003_0217fa94[];
+extern const unsigned char gShopBGIndices_ov003_0217fa94[];
 extern const unsigned char gShopBGPriorities_ov003_0217fa90[];
 extern char gShopBGPath_ov003_02180b3f[];
 extern char gShopMenuLayoutPath_ov003_02180b55[];
@@ -250,7 +250,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             bgLayer = &shop->bgLayers_8a0_[i];
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
-            bgLayer->bgIndex_1c_4_ = data_ov003_0217fa94[i];
+            bgLayer->bgIndex_1c_4_ = gShopBGIndices_ov003_0217fa94[i];
             ((BGLayer*)(bgLayer))->SetPriority(gShopBGPriorities_ov003_0217fa90[i]);
             ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&allocators->allocators_0_[4]));
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);

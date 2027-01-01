@@ -27,7 +27,7 @@ extern "C" ARM void LoadScreenBitmapScreenData_02028f54(void) {
             tileIndex++;
         }
     }
-    int mode = data_020ef74c.mode_c_;
+    int mode = gPrintSettings_020ef74c.mode_c_;
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 32 * 24 * sizeof(unsigned short));
     if (mode == 3) {
         LoadToMainBG1ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));

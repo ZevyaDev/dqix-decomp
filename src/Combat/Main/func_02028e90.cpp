@@ -15,7 +15,7 @@ extern "C" ARM void ClearScreenBitmapCharacterData_02028e90(void) {
     if (glyphBitmapContext.pBitmap_0_ != 0) {
         memset(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
     }
-    int mode = data_020ef74c.mode_c_;
+    int mode = gPrintSettings_020ef74c.mode_c_;
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 256 * 192 / 2);
     if (mode == 3) {
         LoadToMainBG1CharacterData(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);

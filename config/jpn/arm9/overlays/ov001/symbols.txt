@@ -529,10 +529,10 @@ data_ov001_021661c1 kind:data(any) addr:0x021661c1
 gPenSpritePath_ov001_02164c39 kind:data(any) addr:0x021661c6
 data_ov001_021661d7 kind:data(any) addr:0x021661d7
 data_ov001_021661dc kind:data(any) addr:0x021661dc
-data_ov001_02164c4a kind:data(any) addr:0x021661e1
+gNPCSpriteFileNameFormat_ov001_02164c4a kind:data(any) addr:0x021661e1
 data_ov001_021661e8 kind:data(any) addr:0x021661e8
 gCameraCommandHandlers_ov001_02164c54 kind:data(any) addr:0x02166220
-data_ov001_02166270 kind:data(any) addr:0x02166270
+gEventActorCommandHandlers_ov001_02164ca4 kind:data(any) addr:0x02166270
 data_ov001_02164d10 kind:data(any) addr:0x021662dc
 gTimeOfDayDurations_ov001_02164d14 kind:data(any) addr:0x021662e0
 gTimeOfDayStartTimes_ov001_02164d24 kind:data(any) addr:0x021662f0
@@ -568,7 +568,7 @@ gRunAnimationName_ov001_021657db kind:data(any) addr:0x02166d9f
 gMapModelPathFormat_ov001_021657df kind:data(any) addr:0x02166da3
 gEventMessageTableLoad_ov001_02165800 kind:bss addr:0x02166dc0
 data_ov001_0216580c kind:bss addr:0x02166dcc
-data_ov001_02165828 kind:bss addr:0x02166de8
+gEventScriptVM_ov001_02165828 kind:bss addr:0x02166de8
 gEventActionSoundHandle_ov001_0216587c kind:bss addr:0x02166e3c
 data_ov001_02165880 kind:bss addr:0x02166e40
 gEventObjectSlots_ov001_02165884 kind:bss addr:0x02166e44

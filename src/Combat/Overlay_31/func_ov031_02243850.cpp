@@ -13,15 +13,12 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define data_ov031_0224c920 data_ov031_0224d520
-#endif
 
 #define REG_IME (*(volatile unsigned short*)0x04000208)
 struct Struct_02018300_3;
 extern SafeAllocator gNetworkAllocator_ov031_02291e3c;
 extern char gAccessPointInfoPath_ov031_0224c90c[];
-extern char data_ov031_0224c920[];
+extern char gLegacyBossTablePath_ov031_0224c920[];
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -63,7 +60,7 @@ extern "C" ARM int OpenWirelessSession_ov031_02243850(void* wirelessSession) {
         BackgroundLoader::AddLockGlobal();
         *(void**)((char*)wirelessSession + 0x388) = &g_fileScratchSpace;
         *(int*)((char*)wirelessSession + 0x39c) = backgroundLoader->QueueLoadFile(gAccessPointInfoPath_ov031_0224c90c, 0);
-        *(int*)((char*)wirelessSession + 0x3a0) = backgroundLoader->QueueLoadFile(data_ov031_0224c920, 0);
+        *(int*)((char*)wirelessSession + 0x3a0) = backgroundLoader->QueueLoadFile(gLegacyBossTablePath_ov031_0224c920, 0);
         nextState = 3;
         BackgroundLoader::RemoveLockGlobal();
     } else {

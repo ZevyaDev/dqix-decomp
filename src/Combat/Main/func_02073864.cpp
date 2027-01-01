@@ -15,7 +15,7 @@ struct Struct_02108db0 {
     SafeAllocator* unknown_c_;
     Struct_02072a28* unknown_10_;
 };
-extern Struct_02108db0 data_02108db0;
+extern Struct_02108db0 gStringListScriptContext_02108db0;
 extern Script::OpcodeLookupEntry gStringListScriptOpcodes_020f0cc8[];
 
 // JPN: func_02073864
@@ -27,12 +27,12 @@ extern "C" ARM void func_02073864(Struct_02072a28* arg0, SafeAllocator* arg1, co
 
     void* var2 = LoadFileIntoMemory(arg2, g_fileScratchSpace, &var0);
     if (var2 != NULL) {
-        data_02108db0.unknown_10_ = arg0;
-        data_02108db0.unknown_c_ = arg1;
-        data_02108db0.unknown_8_ = arg3;
-        data_02108db0.idFilterCount_2_ = arg4;
-        data_02108db0.unknown_4_ = NULL;
-        data_02108db0.unknown_0_ = arg5;
+        gStringListScriptContext_02108db0.unknown_10_ = arg0;
+        gStringListScriptContext_02108db0.unknown_c_ = arg1;
+        gStringListScriptContext_02108db0.unknown_8_ = arg3;
+        gStringListScriptContext_02108db0.idFilterCount_2_ = arg4;
+        gStringListScriptContext_02108db0.unknown_4_ = NULL;
+        gStringListScriptContext_02108db0.unknown_0_ = arg5;
         var1.Initialize();
         var1.SetOpcodeLookup(gStringListScriptOpcodes_020f0cc8);
         var1.Load(var2, var0);
