@@ -5,10 +5,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define func_020341e0 func_02034104
-#endif
-
 struct Struct_02077788 {
     Object3D obj3D_0_;
     char unknown_ac_[2];
@@ -25,7 +21,11 @@ struct Struct_02077788 {
 };
 
 extern "C" void* func_0202ae18(void);
+#if defined(jpn)
+extern "C" Vector3fix func_02034104(void* arg0);
+#else
 extern "C" Vector3fix func_020341e0(void* arg0);
+#endif
 extern "C" int GetWallNormalFacingDot_020322c0(int wallTriangle, int* facing, int facingAngle);
 extern "C" void SendFieldMonsterIdleState_020794f8(void* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -51,7 +51,11 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         return;
     }
 
+#if defined(jpn)
+    Vector3fix memberPosition = func_02034104(member);
+#else
     Vector3fix memberPosition = func_020341e0(member);
+#endif
     Vector3fix direction;
     Vector3fix_Subtract(&memberPosition, &monster->obj3D_0_.position_, &direction);
     Vector3fix_Normalize(&direction, &direction);
@@ -84,7 +88,11 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         protagonistIndex = 0;
     }
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || protagonistIndex == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless)) {
+#if defined(jpn)
+        Vector3fix chasedMemberPosition = func_02034104(member);
+#else
         Vector3fix chasedMemberPosition = func_020341e0(member);
+#endif
         int memberRadius = member->obj3D_.GetRadius();
         int scaleX = monster->obj3D_0_.GetScale().x * 15;
         int halfSize = GetFieldMonsterSize_02077a20((struct Struct_02077788_2*)monster) >> 1;

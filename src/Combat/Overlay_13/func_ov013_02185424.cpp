@@ -97,11 +97,7 @@ extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov
         AppendText_02042058(buffer, lineText);
     }
 
-#if defined(jpn)
-    func_020420e8(buffer, 0x15);
-#else
     func_02041a5c(buffer, 0x15);
-#endif
 
 #if defined(jpn)
     for (int var11 = 0; var11 < 5; var11++) {

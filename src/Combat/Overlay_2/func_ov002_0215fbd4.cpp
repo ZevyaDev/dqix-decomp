@@ -11,10 +11,6 @@ extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-#if defined(jpn)
-extern "C" int func_02042638(char* arg0, int arg1, int arg2);
-#endif
-
 // USA: BuildSetTacticsWindowText_ov002_0215fbd4
 #if defined(jpn)
 extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* buffer, int hasFrame) {
@@ -31,7 +27,7 @@ extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* b
     AppendXPositionTag_02041a28(buffer, 0xf);
     struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(menu + 0x8);
     var0 = ((int)((StringList*)(stringList))->GetString(0x109a));
-    func_02042638(buffer, var0, 0x10);
+    func_02041fac(buffer, var0, 0x10);
 
     char* separatorBase;
     int i;

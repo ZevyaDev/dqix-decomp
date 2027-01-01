@@ -9,7 +9,9 @@ extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
 extern "C" int func_020420e8(char* arg0, int arg1);
+#if !defined(jpn)
 extern "C" void func_0204f41c(int arg0, short arg1, short arg2, char* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+#endif
 extern char gZeroPaddedDecimalFormatFormat_020f02f5;
 extern char data_020f02fc;
 extern char gDecimalFormat_020f0300;

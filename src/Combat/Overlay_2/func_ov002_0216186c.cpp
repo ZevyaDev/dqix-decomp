@@ -11,7 +11,6 @@ extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
 
 // USA: BuildItemHandoverWindowText_ov002_0216186c
 #if defined(jpn)
-extern "C" int func_02042638(char* arg0, int arg1, int arg2);
 extern const char data_ov002_0216da9a[];
 extern const char data_ov002_0216daa3[];
 extern const char data_ov002_0216daa8[];
@@ -27,7 +26,7 @@ extern "C" ARM void BuildItemHandoverWindowText_ov002_0216186c(char* menu, char*
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    func_02042638(buffer, (int)data_ov002_0216da9a, 0x10);
+    func_02041fac(buffer, (int)data_ov002_0216da9a, 0x10);
 
     AppendMenuEntry_02041b70(buffer, 0, data_ov002_0216daa3);
 

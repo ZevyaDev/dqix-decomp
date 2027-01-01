@@ -14,8 +14,8 @@ extern "C" ARM char* FindGlyphForFontSize_02042a50(int fontSize, const char* cha
 }
 
 #if defined(jpn)
-// JPN: func_02043110
-extern "C" ARM char* func_02043110(int arg0, int arg1) {
+// JPN: func_jpn_02043110
+extern "C" ARM char* func_jpn_02043110(int arg0, int arg1) {
     Struct_0203bebc* var0;
     if (arg1 < 0) return NULL;
     if (arg1 & 0x40000000) {

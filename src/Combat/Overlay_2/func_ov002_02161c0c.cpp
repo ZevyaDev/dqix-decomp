@@ -9,7 +9,7 @@ extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMar
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" void AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_02042638(char *arg0, const char *arg1, int arg2);
+extern "C" int func_02041fac(char *arg0, const char *arg1, int arg2);
 extern "C" int AppendYOffsetTag_02041b00(char *buffer, int yOffset);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
@@ -43,7 +43,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     AppendCursorTag_02041ea4(arg1, var7);
     AppendPositionTag_02041a90(arg1, 0x4b, 4);
     AppendText_02042058(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0xfa6)));
-    func_02042638(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(5)), 0x10);
+    func_02041fac(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(5)), 0x10);
     var1 = 0x11f8;
     for (var3 = 0; var3 < 3; var3++) {
         if (var3 == 2) {

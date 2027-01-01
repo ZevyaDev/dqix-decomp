@@ -28,8 +28,6 @@ extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
 #if defined(jpn)
-#define func_02041fac func_02042638
-extern "C" int func_02042638(char *arg0, int arg1, int arg2);
 extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3);
 extern char data_ov002_0216da30[];
 extern char data_ov002_0216da4a[];

@@ -1,8 +1,6 @@
 #include <globaldefs.h>
 #include "Memory/SafeAllocator.h"
 #if defined(jpn)
-
-#define func_ov023_021f6524 func_ov004_02168f08
 extern "C" void* func_ov004_02168fa4(void*, int);
 #endif
 
@@ -17,7 +15,11 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void RemoveMenuObjectsInHeap_ov023_021f6844(void* objectList, int heapId);
 struct Menu_ov004_02158dcc;
 extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* menu, unsigned short gridId);
+#if defined(jpn)
+extern "C" void* func_ov004_02168f08(void* arg0, int arg1);
+#else
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
+#endif
 struct Struct_ov004_021698f4;
 extern "C" void* ClearMenuGridCells_ov023_021f9c0c(struct Struct_ov004_021698f4* grid);
 extern "C" void SetMenuSpritePaletteIndex_ov023_021fb274(void* menuSprite, int paletteIndex);
@@ -59,7 +61,11 @@ extern "C" ARM int SwitchToOwnRecords_ov004_021698f4(void* menu) {
                 ((SafeAllocator*)((char*)heap + 4))->Reset();
             }
             SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)menu, 0);
+#if defined(jpn)
+            void* grid = func_ov004_02168f08(menu, 0x64);
+#else
             void* grid = func_ov023_021f6524(menu, 0x64);
+#endif
             if (grid) {
                 ClearMenuGridCells_ov023_021f9c0c((struct Struct_ov004_021698f4*)grid);
                 hasClosedWindow = 1;

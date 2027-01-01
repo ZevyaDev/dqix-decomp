@@ -109,7 +109,9 @@ extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks)
 extern "C" void InitMessageWindow_02042c68(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void InitMessageGlyphs_020432c4(char* window);
+#if !defined(jpn)
 extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+#endif
 #if defined(jpn)
 extern "C" void func_0205dfa8(void* arg0);
 #endif

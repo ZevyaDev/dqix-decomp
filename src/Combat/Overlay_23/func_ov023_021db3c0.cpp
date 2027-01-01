@@ -7,7 +7,9 @@ extern "C" int sprintf(void*, const void*, ...);
 extern "C" int sprintf(void* arg0, const void* arg1, ...);
 #endif
 extern "C" int func_020420e8(void* arg0, int arg1);
+#if !defined(jpn)
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+#endif
 extern char gOneDecimalPlaceFormat_ov023_021fdb28;
 #if defined(jpn)
 extern const char gDecimalFormat_ov023_021fdb3b[];

@@ -36,7 +36,7 @@ struct Struct_0203c5a8_3 {
 };
 
 extern "C" int func_02043014(int, unsigned short*);
-extern "C" char* func_02043110(int, int);
+extern "C" char* func_jpn_02043110(int, int);
 extern "C" void func_0203bebc(void*, int, char*, char**, int, void*);
 #endif
 
@@ -110,9 +110,9 @@ extern "C" ARM void func_0203c5a8(void* arg0, void* arg1, short* arg2)
                 if (var13->unknown_e_ == 0 && var14->unknown_e_ == 0) {
                     char* var15[3];
                     __clear(var15, 12);
-                    var15[0] = func_02043110(10, var5);
-                    var15[1] = func_02043110(10, var6);
-                    var15[2] = func_02043110(10, var7);
+                    var15[0] = func_jpn_02043110(10, var5);
+                    var15[1] = func_jpn_02043110(10, var6);
+                    var15[2] = func_jpn_02043110(10, var7);
                     func_0203bebc(var13, var0->unknown_604_, var1 + var3, var15,
                         arg3, var0->unknown_608_ + var8 * 128);
                     var0->unknown_612_ += 2;

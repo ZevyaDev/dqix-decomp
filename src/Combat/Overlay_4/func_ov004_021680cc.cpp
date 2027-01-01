@@ -12,12 +12,7 @@ extern "C" short CountOwnedItem_02086aec(struct Party_02053f7c* party, int itemI
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
-#if defined(jpn)
 extern "C" int func_ov023_021f6f10(void* arg0);
-#define func_ov024_021f6f10 func_ov023_021f6f10
-#else
-extern "C" int func_ov024_021f6f10(void* arg0);
-#endif
 extern "C" int FindMenuItemTable_ov004_02167908(void* menu, int id);
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9 { char unknown_0_[4]; int pName_4_; };
@@ -45,16 +40,16 @@ extern "C" ARM int func_ov004_021680cc(void* arg0) {
     var3 = GetMenuObjectList_ov011_021849c8(arg0);
     var2 = (unsigned char*)FindMenuObjectById_ov023_021f6880(var3, 0xc);
     if (!var2) return 0;
-    if (func_ov024_021f6f10(var2) != 6) return 0;
+    if (func_ov023_021f6f10(var2) != 6) return 0;
 
     var4 = (unsigned char*)FindMenuObjectById_ov023_021f6880(var3, 0xd);
     if (!var4) return 0;
-    if (func_ov024_021f6f10(var4) != 6) return 0;
+    if (func_ov023_021f6f10(var4) != 6) return 0;
 
     for (int var5 = 0; var5 < 6; var5++) {
         unsigned char* var6 = (unsigned char*)FindMenuObjectById_ov023_021f6880(var3, var5 + 0x15);
         if (!var6) continue;
-        if (func_ov024_021f6f10(var6) != 8) continue;
+        if (func_ov023_021f6f10(var6) != 8) continue;
 
         short var7 = *(short*)((char*)&data_ov004_0216fffa + var5 * 4);
         short var8 = *(short*)((char*)&gMiniMedalChoiceRewards_ov004_0216fff8 + var5 * 4);

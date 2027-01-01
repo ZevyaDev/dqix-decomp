@@ -72,7 +72,9 @@ extern "C" void* FindLayoutGroup_ov006_02157368(void*, int);
 extern "C" void InitNounTable_020e526c(void*);
 extern "C" void LoadNounTable_020e5604(void*, void*, void*, unsigned int);
 struct Struct_0207f914;
+#if !defined(jpn)
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+#endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
 extern "C" void IncreaseMenuLayoutTextLineHeight_020810a0(void*, int);
 struct MenuLayout_0207f7f0;

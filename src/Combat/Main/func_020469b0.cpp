@@ -97,8 +97,8 @@ struct Struct_02046c78 {
 extern "C" void func_02066934(Struct_02046c78* arg0, void* arg1, Struct_0204166c* arg2, int arg3, short arg4, int arg5);
 extern "C" void DrawGlyphQuad_020417b0(Struct_0204166c* glyphSlot, int textColor, void* textBounds, int textAlpha);
 
-// JPN: func_02046c78
-extern "C" ARM void func_02046c78(Struct_02046c78* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5,
+// JPN: func_02045f3c
+extern "C" ARM void func_02045f3c(Struct_02046c78* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5,
                                   int arg6, int arg7) {
     if (arg1 == NULL || arg0->unknown_17e0_ == 0 || arg1[0] == 0xffff) {
         return;

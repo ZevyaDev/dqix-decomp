@@ -6,10 +6,6 @@
 #endif
 
 #if defined(jpn)
-#define func_ov005_02157b74 func_ov005_0215916c
-#endif
-
-#if defined(jpn)
 #define LOW_REGION(j, u) (j)
 #else
 #define LOW_REGION(j, u) (u)

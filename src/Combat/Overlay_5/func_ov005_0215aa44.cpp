@@ -1,5 +1,4 @@
 #if defined(jpn)
-#define func_02045f3c func_02046c78
 #define LOW_REGION(j, u) (j)
 #else
 #define LOW_REGION(j, u) (u)

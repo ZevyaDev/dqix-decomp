@@ -19,7 +19,9 @@ extern "C" void func_ov003_021714f0(void*);
 #endif
 
 struct Struct_ov003_021714f0;
+#if !defined(jpn)
 extern "C" void func_ov003_02172518(struct Struct_ov003_021714f0* arg0, int arg1);
+#endif
 extern "C" void func_0202ae18(void);
 extern "C" void StopLocalWireless_0202b0f4(void);
 

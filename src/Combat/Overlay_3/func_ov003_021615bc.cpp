@@ -55,7 +55,9 @@ extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocato
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_0207f914;
+#if !defined(jpn)
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+#endif
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextWrap_02081058(void* menuLayout, int textId, int wrapWidth);

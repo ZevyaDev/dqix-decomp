@@ -10,7 +10,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if defined(jpn)
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" unsigned int strlen(const char*);
-extern "C" int func_02042638(char*, const char*, int);
+extern "C" int func_02041fac(char*, const char*, int);
 extern char data_ov013_02188d4c[];
 #else
 extern "C" void ClearMessageParams_02046380(void);
@@ -55,7 +55,9 @@ extern "C" ARM int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" ARM int AppendXOffsetTag_02041acc(char* buffer, int xOffset);
 extern "C" ARM int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" ARM int AppendText_02042058(char* buffer, const char* text);
+#if !defined(jpn)
 extern "C" ARM int func_02041fac(char* arg0, int arg1, int arg2);
+#endif
 extern "C" void* GetMessageWindow_020421a0(void);
 
 struct MessageWindow_020465c0;
@@ -150,7 +152,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     AppendText_02042058(buffer, header);
 #endif
 #if defined(jpn)
-    func_02042638(buffer, &gEmptyTitleText_ov013_02187e44, 0x10);
+    func_02041fac(buffer, &gEmptyTitleText_ov013_02187e44, 0x10);
 #else
     func_02041fac(buffer, (int)&gEmptyTitleText_ov013_02187e44, 0x10);
 #endif

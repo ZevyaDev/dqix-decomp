@@ -17,7 +17,9 @@ extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, i
 struct MenuCursor_0205bacc;
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void AddChoiceListEntry_0205cb74(char* choiceList, int text);
+#if !defined(jpn)
 extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+#endif
 #if defined(jpn)
 extern "C" void func_0205dfa8(void*);
 extern "C" int sprintf(char*,const char*,...);

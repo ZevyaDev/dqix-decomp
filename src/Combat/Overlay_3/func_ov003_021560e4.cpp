@@ -55,7 +55,9 @@ int FindMenuLayoutTextStringIdString_02081010(void*, int);
 void ClearTimedMessageQueue_020d7aa0(void*);
 void InitPartyMemberNoun_020e4bf4(void*, int);
 void func_020807c4(void*, int, short*, short*);
+#if !defined(jpn)
 void func_0207f914(void*, void*, const char*, const char*);
+#endif
 int IsAbbeyMemberCursed_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
 int func_020420e8(int, int);

@@ -32,7 +32,9 @@ struct Struct_02050100_3 { int unknown_0_; signed char width_4_; };
 extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
 extern char gPageNumberSeparatorText_020e7bda[];
 extern "C" char* GetTextWindowCharacterBase_02050064(Struct_02050100_2*);
+#if !defined(jpn)
 extern "C" void func_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*, int);
+#endif
 extern "C" void FillTextWindowRect_0204f914(Struct_02050100_2*, int, short, short, short, short);
 extern "C" void func_0204f7e8(Struct_02050100_2*, short, short, int, unsigned char, unsigned char, short*, short*, unsigned char, unsigned char, unsigned char, unsigned char);
 typedef void (*Type_02050100)(void*, int, unsigned int);

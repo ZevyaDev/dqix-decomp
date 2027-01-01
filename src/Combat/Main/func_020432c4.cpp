@@ -2,7 +2,9 @@
 #include "Graphics/VRAMStaging.h"
 
 struct Struct_0204166c;
+#if !defined(jpn)
 extern "C" void func_020416c0(struct Struct_0204166c* arg0);
+#endif
 
 extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 

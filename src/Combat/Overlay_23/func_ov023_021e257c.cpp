@@ -36,7 +36,9 @@ extern "C" int IsLayoutGroupShown_ov023_021e2c38(void* layout, int groupId);
 extern "C" void GetLayoutElementPosition_ov023_021e2b5c(void* layout, int elementId, short* x, short* y);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
 extern "C" int func_020420e8(void* arg0, int arg1);
+#if !defined(jpn)
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+#endif
 extern "C" void func_0204f7e8(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8, int arg9, bool arg10, bool arg11);
 
 #if defined(jpn)

@@ -5,7 +5,9 @@
 struct Struct_0201099c_3;
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
+#if !defined(jpn)
 extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
+#endif
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
@@ -15,7 +17,7 @@ extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
 
 #if defined(jpn)
 #define RG(u, j) (j)
-extern "C" int func_02042638(char *arg0, const char *arg1, int arg2);
+extern "C" int func_02041fac(char *arg0, const char *arg1, int arg2);
 extern "C" char data_ov002_0216da1d[];
 #else
 #define RG(u, j) (u)
@@ -42,7 +44,7 @@ extern "C" ARM void BuildSkillPointsMemberListWindowText_ov002_0216049c(unsigned
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
 #if defined(jpn)
-    func_02042638(buffer, data_ov002_0216da1d, 0x10);
+    func_02041fac(buffer, data_ov002_0216da1d, 0x10);
 #else
     int title = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1004));
     func_02041fac(buffer, title, 0x10);

@@ -75,20 +75,10 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" Struct_ov023_021e868c_2* func_02053c6c(unsigned char* gameObject);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
-#if defined(jpn)
-extern "C" int func_020420e8(char* arg0, int arg1);
-#define func_02041a5c func_020420e8
-#else
 extern "C" int func_02041a5c(char* arg0, int arg1);
-#endif
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
-#if defined(jpn)
-extern "C" int func_02042638(char* arg0, int arg1, int arg2);
-#define func_02041fac func_02042638
-#else
 extern "C" int func_02041fac(char* arg0, int arg1, int arg2);
-#endif
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
@@ -275,8 +265,3 @@ extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_
 #endif
     AppendText_02042058(text, speechStyleName);
 }
-
-#if defined(jpn)
-#undef func_02041a5c
-#undef func_02041fac
-#endif

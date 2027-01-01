@@ -57,8 +57,10 @@ extern "C" void DrawTextWindowPageArrows_0204fae8(TextWindow_ov023_021f7eb8_2* t
 extern "C" FontGlyph_ov023_021f7eb8_4* FindFontGlyph_0204254c(int, int);
 extern "C" void func_0204f7e8(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, int arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int, int, int, int);
+#if !defined(jpn)
 extern "C" void func_0204f41c(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
+#endif
 extern "C" void DrawMenuWindowContents_ov023_021f8240(MenuWindow_ov023_021f7eb8_3* window, void* menu);
 extern "C" void LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
 

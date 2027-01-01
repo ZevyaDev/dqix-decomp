@@ -11,12 +11,7 @@
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
-#if defined(jpn)
-#define func_ov024_021f6f10 func_ov023_021f6f10
 extern "C" int func_ov023_021f6f10(void* arg0);
-#else
-extern "C" int func_ov024_021f6f10(void* arg0);
-#endif
 extern "C" void* GetSelectedItemListItem_ov004_021551a8(void*);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void* func_0205ec34(void);
@@ -26,7 +21,7 @@ extern "C" void SetMenuObjectItemInfoPanelItem_ov023_021fbdcc(void*, int);
 extern "C" ARM int ShowSelectedItemListItemInfo_ov004_021552b8(void* menu) {
     void* itemInfoPanel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x2e);
     if (!itemInfoPanel) return 0;
-    if (func_ov024_021f6f10(itemInfoPanel) != 0x10) return 0;
+    if (func_ov023_021f6f10(itemInfoPanel) != 0x10) return 0;
 
     void* selectedItem = GetSelectedItemListItem_ov004_021551a8(menu);
     short itemId = -1;

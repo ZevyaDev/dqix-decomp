@@ -4,11 +4,6 @@
 #if defined(jpn)
 #define func_02053c6c func_02054fe4
 #endif
-#if defined(jpn)
-#define func_ov023_021f6524 func_ov004_02168f08
-#define func_ov023_021f6600 func_ov004_02168ed8
-#define func_ov023_021f6680 func_ov004_02168fa4
-#endif
 
 struct MenuGrid_ov004_02153e20;
 struct Struct_ov004_021700e0 { int unknown_0_, unknown_4_, unknown_8_; };
@@ -69,7 +64,11 @@ struct Struct_ov004_02169658_2 {
 };
 
 extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+#if defined(jpn)
+extern "C" Struct_ov004_02169658_3* func_ov004_02168f08(void* arg0, int arg1);
+#else
 extern "C" Struct_ov004_02169658_3* func_ov023_021f6524(void* arg0, int arg1);
+#endif
 extern "C" Struct_ov004_02169658_3* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
 extern "C" Struct_ov004_02169658_3* FindMenuNumber_ov004_02168a38(void* menu, int id);
 extern "C" Struct_ov004_02169658_3* FindMenuAnimatedSprite_ov004_02168ad4(void* menu, int id);
@@ -94,7 +93,11 @@ extern struct Struct_ov004_02169658* gPalsMenu_ov004_02171030;
 // USA: ShowOwnRecords_ov004_02169658
 extern "C" ARM int ShowOwnRecords_ov004_02169658(struct Struct_ov004_02169658_2* menu) {
     unsigned char* ownName = func_02053c6c((unsigned char*)GameState::GetInstance()->GetUnknownGameObject()) + 0x3c;
+#if defined(jpn)
+    Struct_ov004_02169658_3* grid = func_ov004_02168f08(menu, 0x64);
+#else
     Struct_ov004_02169658_3* grid = func_ov023_021f6524(menu, 0x64);
+#endif
     int i;
     for (i = 0; i < 8; i++) {
         Struct_ov004_02169658_3* nameLabel = FindMenuTextLabel_ov004_02168a6c(menu, i + 0xc8);
@@ -115,9 +118,17 @@ extern "C" ARM int ShowOwnRecords_ov004_02169658(struct Struct_ov004_02169658_2*
         hoursNumber->flags_c_ |= 8;
         minutesNumber->flags_c_ |= 8;
     }
+#if defined(jpn)
+    func_ov004_02168ed8(menu, 2, 8);
+#else
     func_ov023_021f6600(menu, 2, 8);
+#endif
     SetMenuGridCursorRow_ov023_021f9ba8(grid, 0);
+#if defined(jpn)
+    func_ov004_02168ed8(menu, 0x14, 4);
+#else
     func_ov023_021f6600(menu, 0x14, 4);
+#endif
 #if defined(jpn)
     void* window = func_ov004_02168fa4(menu, 0x14);
     if (window) RedrawMenuWindow_ov023_021f809c(window, menu);

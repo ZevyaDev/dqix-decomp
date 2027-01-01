@@ -5,14 +5,17 @@ enum{Enum_ov004_0216a464_400=0x10,Enum_ov004_0216a464_2456=0x868};
 enum{Enum_ov004_0216a464_400=0x190,Enum_ov004_0216a464_2456=0x998};
 #endif
 #if defined(jpn)
-#define func_ov023_021f6524 func_ov004_02168f08
 #define func_ov023_021f65d4 func_ov004_02168eac
 #endif
 
 #include "std_library_functions.h"
 #include "Resource/GameResources.h"
 
+#if defined(jpn)
+extern "C" void* func_ov004_02168f08(void* arg0, int arg1);
+#else
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
+#endif
 struct StringList_02072a68_2;
 extern "C" StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* menu, int id);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -56,7 +59,11 @@ struct Struct_ov004_0216a464_2 {
 extern "C" ARM int ReplaceSelectedPal_ov004_0216a464(void* menu) {
     if (!*(void**)((char*)gPalsMenu_ov004_02171030 + Enum_ov004_0216a464_400)) return 0;
 
+#if defined(jpn)
+    void* gridOrTask = func_ov004_02168f08(menu, 0x64);
+#else
     void* gridOrTask = func_ov023_021f6524(menu, 0x64);
+#endif
     StringList_02072a68_2* stringList = FindMenuStringList_ov004_02168b08(menu, 3);
     int messageWindow = GetMessageWindow_020421a0();
     GetMenuGridCursorIndex_ov023_021f9bc8((char*)gridOrTask);

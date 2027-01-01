@@ -50,11 +50,7 @@ struct Struct_ov003_0215b964_5 {
 };
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int func_02053c6c(unsigned char*);
-#if defined(jpn)
-extern "C" int func_02042638(char*, int, int);
-#else
 extern "C" int func_02041fac(char*, int, int);
-#endif
 extern "C" int AppendFrameTag_02041c08(char*, int, int, int, int, int);
 extern "C" int AppendCursorTag_02041ea4(char*, int);
 extern "C" int AppendTextColorTag_02041e70(char*, int);
@@ -89,13 +85,13 @@ extern "C" ARM void BuildChurchMemberListText_ov003_0215b964(Struct_ov003_0215b9
 #endif
     if (cursorIndex == -1) {
 #if defined(jpn)
-        func_02042638(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(10)), 14);
+        func_02041fac(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(10)), 14);
 #else
         func_02041fac(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(10)), 14);
 #endif
     } else {
 #if defined(jpn)
-        func_02042638(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(11)), 14);
+        func_02041fac(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(11)), 14);
 #else
         func_02041fac(buffer, ((int)((StringList*)(&church->stringList_64_))->GetString(11)), 14);
 #endif

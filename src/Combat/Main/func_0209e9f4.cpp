@@ -9,8 +9,8 @@ struct Struct_0209ebe4_3 { char unknown_0_[0x40]; };
 struct Struct_0209ebe4 { char unknown_0_[0x5c60]; Struct_0209ebe4_3 defeatRecords_5c60_[16]; char unknown_6060_[0x8e07-0x6060]; unsigned char defeatRecordCount_8e07_; };
 struct Struct_0209ebe4_2 { int unknown_0_; Struct_0209ebe4* pBattle_4_; char unknown_8_[0x90]; int matchingRecordCount_98_; Struct_0209ebe4_3 matchingRecords_9c_[16]; int keptRecordCount_49c_; Struct_0209ebe4_3 keptRecords_4a0_[16]; };
 enum { Enum_0209ebe4_1 = 0 };
-// JPN: func_020a0644
-extern "C" ARM void func_020a0644(Struct_0209ebe4_2* arg0, int arg1, int arg2) {
+// JPN: func_0209e8cc
+extern "C" ARM void func_0209e8cc(Struct_0209ebe4_2* arg0, int arg1, int arg2) {
     int var0;
     int var1;
     Struct_0209ebe4_3* var2;

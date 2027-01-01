@@ -24,7 +24,7 @@ extern const short data_020e83f2[];
 extern const short data_020e83fc[];
 extern const unsigned char data_020e83e4[];
 
-extern "C" unsigned char* func_02043110(int arg0, int arg1);
+extern "C" unsigned char* func_jpn_02043110(int arg0, int arg1);
 extern "C" void func_02041c10(Struct_0204166c*, const char*, unsigned char*, int, unsigned int, unsigned char);
 extern "C" void func_02046458(int, short, unsigned char, unsigned char*, short, short, unsigned char*, short, short);
 
@@ -50,7 +50,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
     for (int var7 = 0; var7 < 0x80; var7++) {
         if (var4[var7] == 0) {
             if (arg0->pTextureArena_1e28_ != NULL) {
-                unsigned char* var8 = func_02043110(arg3, arg2);
+                unsigned char* var8 = func_jpn_02043110(arg3, arg2);
                 unsigned char* var9 = var3 + (var6 << 7);
                 if (var8 == NULL) {
                     return 0;

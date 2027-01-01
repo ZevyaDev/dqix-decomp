@@ -74,7 +74,9 @@ extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void func_020ca458(unsigned int, void*, unsigned int);
+#if !defined(jpn)
 extern "C" void func_ov016_0218c04c(char*, void*);
+#endif
 
 #if !defined(jpn)
 extern Struct_ov016_0219d0c0_9 data_ov016_0219d0c0;

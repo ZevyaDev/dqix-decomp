@@ -3,10 +3,6 @@
 #include "Resource/MessageUpdate.h"
 
 #if defined(jpn)
-#define func_02043110 func_02043884
-#endif
-
-#if defined(jpn)
 enum { Enum_020430b0_6624 = 0x1804, Enum_020430b0_7712 = 0x1c44,
        Enum_020430b0_2352 = 0x800, Enum_020430b0_2324 = 0x7e4 };
 #else

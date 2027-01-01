@@ -60,7 +60,7 @@ extern "C" int ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* arg0, cons
 extern "C" void ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* window, const char* text, unsigned short* glyphCodes, int font);
 #endif
 #if defined(jpn)
-extern "C" void func_02046c78(Struct_0204500c_5* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void func_02045f3c(Struct_0204500c_5* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
 #else
 extern "C" void func_02045f3c(Struct_0204500c_5* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);
 #endif
@@ -92,7 +92,7 @@ extern const char gNormalizedAnimationTimeFormat_ov015_02194295[];
 #define DRAW_LINE(x, y, color)                                                     \
     {                                                                              \
         messageWindow->isTextDrawEnabled_19b0_ = 1;                                                    \
-        func_02046c78(messageWindow, &glyphCodes[1], x, y, color, 8, 0x14, 0);                  \
+        func_02045f3c(messageWindow, &glyphCodes[1], x, y, color, 8, 0x14, 0);                  \
     }
 #else
 #define DRAW_LINE(x, y, color)                                                     \
@@ -126,9 +126,9 @@ extern "C" ARM void DrawViewerInfoText_ov015_0219050c(Struct_ov015_0219050c_2* s
     messageWindow->isTextDrawEnabled_19b0_ = 1;
 #if defined(jpn)
     if (quadCount != 0)
-        func_02046c78(messageWindow, &glyphCodes[1], 0, 0xb4, 0x1f, 8, 0x14, 0);
+        func_02045f3c(messageWindow, &glyphCodes[1], 0, 0xb4, 0x1f, 8, 0x14, 0);
     else
-        func_02046c78(messageWindow, &glyphCodes[1], 0, 0xb4, 0x7fff, 8, 0x14, 0);
+        func_02045f3c(messageWindow, &glyphCodes[1], 0, 0xb4, 0x7fff, 8, 0x14, 0);
 #else
     if (quadCount != 0)
         func_02045f3c(messageWindow, &glyphCodes[1], 0, 0xb4, 0x1f, 8, 0x14, 0, 1, 0x11);

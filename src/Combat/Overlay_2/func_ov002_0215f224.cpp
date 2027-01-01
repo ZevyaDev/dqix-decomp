@@ -2,10 +2,6 @@
 #include "Combat/Main/BattleList.h"
 #include "Resource/StringList.h"
 
-#if defined(jpn)
-#define func_02041fac func_02042638
-#endif
-
 struct Struct_0201099c_3;
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);

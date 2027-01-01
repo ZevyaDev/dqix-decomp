@@ -17,7 +17,9 @@ struct PacEntry_02020aec;
 extern "C" void InitTextWindow_0204c684(void *textWindow);
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
+#if !defined(jpn)
 extern "C" void func_0204f41c(void *arg0, short arg1, short arg2, void *arg3, int arg4, int arg5, short *arg6, short *arg7, int arg8);
+#endif
 struct Struct_0201099c_3;
 extern "C" int func_020420e8(void *arg0, int arg1);
 extern "C" void DrawTextWindowGlyphBitmap_0204e038(void *textWindow, char *glyph, int x, int y, int width, int height, int highNibbleColor, int lowNibbleColor);

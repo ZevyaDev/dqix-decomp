@@ -89,7 +89,9 @@ struct MenuCursor_0205bacc;
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc*, int);
 struct Struct_0201099c_3;
 extern "C" void AddChoiceListEntry_0205cb74(char*, int);
+#if !defined(jpn)
 extern "C" void func_0205cc50(void* arg0, int arg1, int arg2);
+#endif
 struct MenuCursor_0205bcdc;
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);

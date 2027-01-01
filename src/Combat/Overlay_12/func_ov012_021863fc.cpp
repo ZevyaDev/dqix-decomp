@@ -146,7 +146,9 @@ extern "C" void CreatePlayerInfoPanelAllocators_ov023_021e71b4(void* panel, Safe
 extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void* panel);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(void* panel, int memberIndex);
+#if !defined(jpn)
 extern "C" void func_ov012_0218adac(Struct_ov012_021863fc_2* arg0, int arg1, int arg2, int arg3);
+#endif
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);

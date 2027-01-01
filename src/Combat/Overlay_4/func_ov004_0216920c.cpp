@@ -134,8 +134,6 @@ struct Struct_ov004_0216920c_6 {
 };
 extern "C" Struct_ov004_0216920c_6* func_ov004_02168fa4(void*, int);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
-#define func_ov023_021f6524 func_ov004_02168f08
-#define func_ov023_021f6600 func_ov004_02168ed8
 #define func_ov023_021f65d4 func_ov004_02168eac
 #endif
 
@@ -143,11 +141,19 @@ extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" ARM int RefreshPalsList_ov004_0216920c(struct Struct_ov004_0216920c_5* menu) {
     struct Struct_ov004_0216920c_2* palsList = gPalsMenu_ov004_02171030->pPalsList_190_;
     if (!palsList) return 0;
+#if defined(jpn)
+    Struct_ov004_0216920c_8* grid = func_ov004_02168f08(menu, 0x64);
+#else
     Struct_ov004_0216920c_8* grid = func_ov023_021f6524(menu, 0x64);
+#endif
     short page = grid->page_5c_;
     int emptyRowCount = 0;
     short pageCount = grid->pageCount_5e_;
+#if defined(jpn)
+    func_ov004_02168ed8(menu, 2, 8);
+#else
     func_ov023_021f6600(menu, 2, 8);
+#endif
     int i;
     for (i = 0; i < 8; i++) {
         Struct_ov004_0216920c_8* nameLabel = FindMenuTextLabel_ov004_02168a6c(menu, i + 0xc8);

@@ -16,7 +16,9 @@ extern "C" void func_ov023_021dbb34(void* arg0, struct Struct_ov023_021dbb34* ar
 extern "C" void GetEquipStatValues_ov023_021dbc58(void*, Struct_ov023_021dbc58_2*, int);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
+#if !defined(jpn)
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+#endif
 #if defined(jpn)
 extern "C" void func_02050678(void*,short,short,int,int,int,short*,short*);
 #endif

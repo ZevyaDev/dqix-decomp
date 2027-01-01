@@ -11,7 +11,7 @@ struct Struct_0201099c_3;
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
-extern "C" int func_02042638(char *arg0, int arg1, int arg2);
+extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" int AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendHorizontalLineTag_02041cc0(char *arg0, int arg1);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
@@ -32,7 +32,7 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *arg0, c
     AppendCursorTag_02041ea4(arg1, var0);
     AppendXPositionTag_02041a28(arg1, 0x5a);
     int var13 = ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0xfa2));
-    func_02042638(arg1, var13, 0xf);
+    func_02041fac(arg1, var13, 0xf);
 
     int var1 = 0;
     GameState *var2 = GameState::GetInstance();

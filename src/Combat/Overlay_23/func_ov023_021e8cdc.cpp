@@ -26,7 +26,6 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" int func_02041a5c(char* arg0, int arg1);
 
 #if defined(jpn)
-extern "C" void func_020420e8(char*, int);
 extern "C" void AppendFontSizeTag_02041d9c(char*, int);
 struct StringList_02072a68_2;
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
@@ -41,7 +40,7 @@ extern "C" ARM void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(char* panel)
 
 #if defined(jpn)
     char* profile = (char*)GameState::GetInstance() + 0x3c + 0x5400;
-    func_020420e8(text, 8);
+    func_02041a5c(text, 8);
     AppendFontSizeTag_02041d9c(text, 12);
     AppendText_02042058(text, FindStringInList_02072a68(*(StringList_02072a68_2**)(panel + 0x5f4), 0x73));
     text += strlen(text);

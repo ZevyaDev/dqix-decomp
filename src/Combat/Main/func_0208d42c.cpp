@@ -7,7 +7,9 @@
 extern "C" void __clear(void*, int);
 extern "C" int func_020420e8(char*, int);
 struct Struct_0208d42c;
+#if !defined(jpn)
 extern "C" void func_0204f41c(Struct_0208d42c*, short, short, char*, int, unsigned char, short*, short*, int);
+#endif
 extern char gTwoDigitFormat_020f120d, gFourDigitFormat_020f1212, gDecimalFormat_020f1217;
 #if defined(jpn)
 extern char gTwoDigitFormat_jpn_020f12e0[], gFourDigitFormat_jpn_020f12e5[], data_020f129b[];

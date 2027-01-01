@@ -13,7 +13,9 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int func_020420e8(void* arg0, int arg1);
+#if !defined(jpn)
 extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+#endif
 extern "C" void DrawItemInfoPanelIngredients_ov023_021dd344(void* panel);
 
 #if defined(jpn)

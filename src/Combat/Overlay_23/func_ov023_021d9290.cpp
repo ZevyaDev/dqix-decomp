@@ -26,7 +26,7 @@ struct Struct_ov023_021d9290_2 {
 };
 
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" int func_020420e8(char*, int);
+extern "C" int func_02041a5c(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
 extern "C" void __clear(void*, int);
 extern "C" Struct_ov023_021d9290_3* FindMemberRecord_ov023_021d994c(Struct_ov023_021d9290_2*, int);
@@ -83,7 +83,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(Struct_ov023_021d92
     }
 
     if (hasRow == 0) {
-        func_020420e8(textBuffer, ((windowHeight << 3) - 0x1a) / 2 + 0x10);
+        func_02041a5c(textBuffer, ((windowHeight << 3) - 0x1a) / 2 + 0x10);
         AppendText_02042058(textBuffer, (const char*)(((int)((StringList*)(resultPanel->pStringList_0_))->GetString(0x75fa))));
     }
 }

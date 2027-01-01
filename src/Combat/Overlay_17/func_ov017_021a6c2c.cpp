@@ -70,9 +70,6 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
-#if defined(jpn)
-#define func_ov017_021a7280 func_ov017_021a7c28
-#endif
 extern "C" void func_ov017_021a7280(Struct_ov017_021a6c2c_2*);
 extern char gPartyWarpEffectPath_ov017_021d777c[];
 extern AllocatorUnion gMainHeap_02114e20;

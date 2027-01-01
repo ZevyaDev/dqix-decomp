@@ -89,7 +89,9 @@ extern "C" void SetActiveBirthDateWindow_ov023_021e6378(void* profileMenu, int a
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187adc* menu);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
+#if !defined(jpn)
 extern "C" void func_ov012_0218adac(Struct_ov012_02187adc* arg0, int arg1, int arg2, int arg3);
+#endif
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02187adc* menu);
@@ -102,7 +104,6 @@ extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187adc* a
 extern "C" void func_ov012_0218bba0(Struct_ov012_02187adc* arg0, int arg1, int arg2);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187adc* arg0);
 extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187adc* arg0);
-#define func_ov012_0218adac(self, a, d, k) func_ov012_0218bba0(self, a, d)
 #endif
 
 extern "C" char gSoundEffectManager_02108760[];
@@ -235,7 +236,11 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             var8->birthDay_2_0_ = arg0->birthDay_13ff_;
             var8->unknown_3_4_ = 1;
             var8->age_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
+#if defined(jpn)
+            func_ov012_0218bba0(arg0, 0, -1);
+#else
             func_ov012_0218adac(arg0, 0, -1, 0);
+#endif
             arg0->activeWindowId_1371_ = 6;
             arg0->step_1370_ = 0;
         }

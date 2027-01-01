@@ -3,7 +3,6 @@
 
 #if defined(jpn)
 enum { Enum_ov005_02159274_3684 = 0xe60, Enum_ov005_02159274_2400 = 0x800, Enum_ov005_02159274_3812 = 0xee0 };
-#define func_ov005_02157b74 func_ov005_0215916c
 #else
 enum { Enum_ov005_02159274_3684 = 0xe64, Enum_ov005_02159274_2400 = 0x960, Enum_ov005_02159274_3812 = 0xee4 };
 #endif

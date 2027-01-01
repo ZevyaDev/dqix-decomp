@@ -129,7 +129,9 @@ struct BGLayer_02020cb8_2;
 struct TextWindow_0204c7a8;
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocator*, int, unsigned int);
 struct Struct_0207f914;
+#if !defined(jpn)
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
+#endif
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 extern "C" Struct_ov003_02174a80* GetMessageWindow_020421a0(void);

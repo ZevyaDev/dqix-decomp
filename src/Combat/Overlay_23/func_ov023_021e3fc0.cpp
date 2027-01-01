@@ -95,9 +95,10 @@ struct Struct_ov003_02165888 {
 };
 struct Struct_02000c9c_8;
 extern "C" void* GetMessageWindow_020421a0();
-extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int, int, int);
 #if defined(jpn)
-extern "C" void func_02046c78(void*, void*, int, int, int, int, int, int);
+extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int);
+#else
+extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int, int, int);
 #endif
 extern "C" int func_020420e8(const char*, int);
 extern "C" unsigned char GetPartyMemberRevocationCount_ov023_021e4250(char*);
@@ -118,12 +119,12 @@ extern "C" ARM void DrawEquipMenuMemberStatus_ov023_021e3fc0(Struct_ov003_021658
     REG_MATRIX_SCALE = 0;
     REG_MATRIX_SCALE = 0xffc01000;
 #if defined(jpn)
-    func_02046c78(messageWindow, &equipMenu->nameGlyphs_500_[equipMenu->memberIndex_4fc_], equipMenu->nameX_580_[equipMenu->memberIndex_4fc_], 0xa3, textColorOrLevel, 10, 0, 0);
+    func_02045f3c(messageWindow, &equipMenu->nameGlyphs_500_[equipMenu->memberIndex_4fc_], equipMenu->nameX_580_[equipMenu->memberIndex_4fc_], 0xa3, textColorOrLevel, 10, 0, 0);
     short textWidthOrX = 0x2f;
     if (GetPartyMemberRevocationCount_ov023_021e4250((char*)partyMemberBase)) textWidthOrX += 7;
     if (partyMemberBase->inline_ov023_021e3fc0_2() <= 0) textWidthOrX = 0x14;
     textWidthOrX = ((0x3b - textWidthOrX) >> 1) + 0x40;
-    func_02046c78(messageWindow, &equipMenu->conditionGlyphs_590_[equipMenu->memberIndex_4fc_], textWidthOrX, 0xa3, textColorOrLevel, 10, 0, 0);
+    func_02045f3c(messageWindow, &equipMenu->conditionGlyphs_590_[equipMenu->memberIndex_4fc_], textWidthOrX, 0xa3, textColorOrLevel, 10, 0, 0);
     if (partyMemberBase->inline_ov023_021e3fc0_2() > 0) {
         textWidthOrX += 0x14;
         if (GetPartyMemberRevocationCount_ov023_021e4250((char*)partyMemberBase)) {
@@ -133,11 +134,11 @@ extern "C" ARM void DrawEquipMenuMemberStatus_ov023_021e3fc0(Struct_ov003_021658
                 revocationY--;
                 revocationColor = 0x31f;
             }
-            func_02046c78(messageWindow, &equipMenu->revocationCountGlyphs_5f0_[equipMenu->memberIndex_4fc_], textWidthOrX, revocationY, revocationColor, 10, 0, 0);
+            func_02045f3c(messageWindow, &equipMenu->revocationCountGlyphs_5f0_[equipMenu->memberIndex_4fc_], textWidthOrX, revocationY, revocationColor, 10, 0, 0);
             textWidthOrX += 7;
         }
         textWidthOrX += 2;
-        func_02046c78(messageWindow, equipMenu->levelLabelGlyphs_554_, textWidthOrX, 0xa3, textColorOrLevel, 10, 0, 0);
+        func_02045f3c(messageWindow, equipMenu->levelLabelGlyphs_554_, textWidthOrX, 0xa3, textColorOrLevel, 10, 0, 0);
         if (equipMenu->unknown_0_) {
             Struct_ov023_021e3fc0_3* partyMemberData = partyMemberBase->inline_ov023_021e3fc0();
             textColor = textColorOrLevel;

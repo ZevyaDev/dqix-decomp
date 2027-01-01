@@ -5,7 +5,6 @@
 
 #if defined(jpn)
 #define func_02069fec func_02069ecc
-#define func_02045f3c func_02046c78
 #endif
 
 extern "C" void __clear(void* arg0, unsigned long arg1);

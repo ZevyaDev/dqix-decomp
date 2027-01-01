@@ -51,17 +51,8 @@ extern "C" ARM signed char GetDQVCMemberIndexByRow_ov004_021570f0(int row) {
     return (signed char)(*(short*)(screen + row * 2 + 0x32));
 }
 
-#if defined(jpn)
-#define func_ov024_021f6f10 func_ov023_021f6f10
-#endif
-
 extern "C" void* GetMenuGridCursorObject_ov004_02156e68(void*, int);
-#if defined(jpn)
-#define func_ov024_021f6f10 func_ov023_021f6f10
-extern "C" int func_ov024_021f6f10(void*);
-#else
-extern "C" int func_ov024_021f6f10(void*);
-#endif
+extern "C" int func_ov023_021f6f10(void*);
 struct MenuObject_ov004_02153978;
 extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(struct MenuObject_ov004_02153978* object);
 extern "C" signed char GetDQVCMemberIndexByRow_ov004_021570f0(int row);
@@ -73,7 +64,7 @@ extern "C" ARM signed char GetSelectedDQVCMemberIndex_ov004_02157128(void* menu)
         return (signed char)(*(short*)(gDQVCScreen_ov004_021707e0 + 0x3c));
     }
 
-    if (func_ov024_021f6f10(cursorObject) != 8) {
+    if (func_ov023_021f6f10(cursorObject) != 8) {
         return 0;
     }
 
@@ -90,9 +81,6 @@ extern "C" ARM signed char GetSelectedDQVCMemberIndex_ov004_02157128(void* menu)
     }
     return GetDQVCMemberIndexByRow_ov004_021570f0(row);
 }
-
-#undef func_ov024_021f6f10
-#undef func_ov024_021f6f10
 
 // USA: IsDQVCSaleEquipmentBagShown_ov004_021571d8
 extern "C" ARM int IsDQVCSaleEquipmentBagShown_ov004_021571d8(int menu) {
@@ -4550,7 +4538,7 @@ extern "C" ARM int ShowDQVCEquipComparison_ov004_0215cec4(void* menu) {
 }
 struct Party_02053f7c;
 extern "C" short CountOwnedItem_02086aec(struct Party_02053f7c* party, int itemId);
-extern "C" int func_ov024_021f6f10(void*);
+extern "C" int func_ov023_021f6f10(void*);
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8*);
 
@@ -4601,7 +4589,7 @@ extern "C" ARM int ShowSelectedDQVCItemOwnedCount_ov004_0215d384(void* menu) {
 #if !defined(jpn)
     Struct_ov004_0215d384_3* ownedCountLabel = (Struct_ov004_0215d384_3*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(menu)), 0x1dd);
     if (!ownedCountLabel) return 0;
-    if (func_ov024_021f6f10(ownedCountLabel) != 8) return 0;
+    if (func_ov023_021f6f10(ownedCountLabel) != 8) return 0;
 
     Struct_ov004_0215d384 labelPosition;
     labelPosition.y_4_ = 0x4000;
@@ -5001,7 +4989,7 @@ extern "C" ARM int func_ov004_0215de9c(void* arg0) {
 	void* var1 = GetMenuObjectList_ov011_021849c8(arg0);
 	Struct_ov004_0215de9c_3* var2 = (Struct_ov004_0215de9c_3*)FindMenuObjectById_ov023_021f6880((void**)var1, 0x2be);
 	if (!var2) return 0;
-	if (func_ov024_021f6f10(var2) != 1) return 0;
+	if (func_ov023_021f6f10(var2) != 1) return 0;
 	Struct_ov004_0215de9c_2 var3;
 	var3.y_4_ = 0x5a000;
 	var3.unknown_8_ = 0;
@@ -5034,7 +5022,7 @@ extern "C" ARM int func_ov004_0215de9c(void* arg0) {
 	}
 	void* var4 = FindMenuObjectById_ov023_021f6880((void**)var1, 0x2bf);
 	if (!var4) return 0;
-	if (func_ov024_021f6f10(var4) != 1) return 0;
+	if (func_ov023_021f6f10(var4) != 1) return 0;
 	switch (func_0200fb08((struct Struct_02000c9c_8*)var0)) {
 	case 1: SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var4, 0, 0, 0x2c, 0xc); break;
 	case 2: SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var4, 0, 0, 0x2c, 0xc); break;

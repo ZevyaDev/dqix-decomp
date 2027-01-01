@@ -183,8 +183,10 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void func_02046608(void* arg0, int, const char* arg2, char* arg3, int, int, unsigned char);
 extern "C" int func_020420e8(const char* arg0, int arg1);
+#if !defined(jpn)
 extern "C" void func_0204f41c(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
+#endif
 extern "C" void SetMenuTextLabelDrawnWidth_ov023_021f8c48(unsigned char*, unsigned short);
 extern "C" void SetMenuTextLabelDrawnHeight_ov023_021f8c58(unsigned char*, unsigned short);
 extern "C" void func_0204f7e8(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, int arg3, unsigned char arg4,

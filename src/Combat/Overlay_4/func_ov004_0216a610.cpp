@@ -1,6 +1,5 @@
 #include <globaldefs.h>
 #if defined(jpn)
-#define func_ov023_021f6524 func_ov004_02168f08
 extern "C" void* func_ov004_02168fa4(void*, int);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 #endif
@@ -63,7 +62,11 @@ struct Struct_ov004_0216a610_3 {
     struct Struct_ov004_0216a610_2* pPalsList_190_;
 };
 
+#if defined(jpn)
+extern "C" struct MenuGrid_ov004_02153e20* func_ov004_02168f08(void* arg0, int arg1);
+#else
 extern "C" struct MenuGrid_ov004_02153e20* func_ov023_021f6524(void* arg0, int arg1);
+#endif
 extern "C" Struct_ov004_0216a610_4* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
 extern "C" Struct_ov004_0216a610_4* FindMenuNumber_ov004_02168a38(void* menu, int id);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
@@ -78,7 +81,11 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
     if (var0 == 0) {
         return 0;
     }
+#if defined(jpn)
+    struct MenuGrid_ov004_02153e20* var1 = func_ov004_02168f08(arg0, 0x64);
+#else
     struct MenuGrid_ov004_02153e20* var1 = func_ov023_021f6524(arg0, 0x64);
+#endif
     short var2 = var1->page_5c_;
     short var3 = var1->pageCount_5e_;
     int var4;

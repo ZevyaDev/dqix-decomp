@@ -64,10 +64,6 @@ struct Struct_ov012_021894b4_2
     char locationText_1440_[0x40];
 };
 
-#if defined(jpn)
-#define func_02041fac func_02042638
-#endif
-
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);

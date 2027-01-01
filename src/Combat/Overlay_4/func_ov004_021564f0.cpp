@@ -5,14 +5,9 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-#if defined(jpn)
-#define func_ov024_021f6f10 func_ov023_021f6f10
-extern "C" int func_ov023_021f6f10(void* arg0);
-#endif
-
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
-extern "C" int func_ov024_021f6f10(void* arg0);
+extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" int GetMenuObjectStringList_ov023_021fa598(void*);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(void*);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
@@ -52,7 +47,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!grid) {
         return 0;
     }
-    if (func_ov024_021f6f10(grid) != 7) {
+    if (func_ov023_021f6f10(grid) != 7) {
         return 0;
     }
 
@@ -63,7 +58,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!stringListObject) {
         return 0;
     }
-    if (func_ov024_021f6f10(stringListObject) != 4) {
+    if (func_ov023_021f6f10(stringListObject) != 4) {
         return 0;
     }
 
@@ -86,7 +81,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!nameLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(nameLabel) != 8) {
+    if (func_ov023_021f6f10(nameLabel) != 8) {
         return 0;
     }
 
@@ -111,7 +106,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!nameWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(nameWindow) != 6) {
+    if (func_ov023_021f6f10(nameWindow) != 6) {
         return 0;
     }
     *(short*)((char*)nameWindow + 0x104) = page;
@@ -122,7 +117,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!descriptionLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(descriptionLabel) != 8) {
+    if (func_ov023_021f6f10(descriptionLabel) != 8) {
         return 0;
     }
 
@@ -135,7 +130,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!descriptionWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(descriptionWindow) != 6) {
+    if (func_ov023_021f6f10(descriptionWindow) != 6) {
         return 0;
     }
     SetMenuWindowTextSpacing_ov023_021f8960((char*)descriptionWindow, 0, 8);
@@ -158,7 +153,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!nameLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(nameLabel) != 8) {
+    if (func_ov023_021f6f10(nameLabel) != 8) {
         return 0;
     }
 
@@ -182,7 +177,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!nameWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(nameWindow) != 6) {
+    if (func_ov023_021f6f10(nameWindow) != 6) {
         return 0;
     }
     *(short*)((char*)nameWindow + 0x104) = page;
@@ -193,7 +188,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!descriptionLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(descriptionLabel) != 8) {
+    if (func_ov023_021f6f10(descriptionLabel) != 8) {
         return 0;
     }
 
@@ -208,7 +203,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (!descriptionWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(descriptionWindow) != 6) {
+    if (func_ov023_021f6f10(descriptionWindow) != 6) {
         return 0;
     }
     *(short*)((char*)descriptionWindow + 0x104) = page;

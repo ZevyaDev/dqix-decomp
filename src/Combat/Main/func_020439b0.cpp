@@ -9,9 +9,6 @@
 extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" void InitMessageTextWindow_02044c74(void* messageWindow, void* textWindow);
 extern "C" void DrawMessageWindowContents_02066cf0(void* window, int isTextWindowPass);
-#if defined(jpn)
-#define func_02044074 func_0204483c
-#endif
 extern "C" void func_02044074(struct Rect_02044074* arg0);
 extern "C" void SetMessageWindowRect_02042b98(void* window, int x, int y, int width, int height);
 extern "C" void SetRect_0204408c(struct Rect_020439b0_7* rect, short x, short y, short width, short height);

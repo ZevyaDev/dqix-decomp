@@ -1,13 +1,9 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_02045f3c func_02046c78
-#endif
-
 extern "C" int GetMessageWindow_020421a0();
 #if defined(jpn)
-extern "C" void func_02046c78(void*, void*, int, int, int, int, int, int);
-#define DRAW_DIGIT(ctx, rec, x, y, color) func_02046c78(ctx, rec, x, y, color, 8, 0, 0)
+extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int);
+#define DRAW_DIGIT(ctx, rec, x, y, color) func_02045f3c(ctx, rec, x, y, color, 8, 0, 0)
 #define DIGIT_BASE 0x3d84
 #define DIGIT_STEP 8
 #else
