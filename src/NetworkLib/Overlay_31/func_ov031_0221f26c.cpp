@@ -14,7 +14,7 @@ struct Struct_ov031_0224f620_7 {
     Struct_ov031_0221f26c* pStartSettings_8_;
     char unknown_c_[0xc];
     int state_18_;
-    void* unknown_1c_;
+    void* pCallback_1c_;
     unsigned int pAccessPoint_20_;
     unsigned int pCipherSettings_24_;
 };
@@ -38,7 +38,7 @@ extern "C" THUMB int func_ov031_0221f26c(void* arg0, unsigned int arg1, unsigned
     gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->foundAccessPointListSize_8_ = arg1 + arg2 - gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->pFoundAccessPointList_4_;
     gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->unknown_c_ = 0;
     gAOSSWirelessState_ov031_0224f620.pStartSettings_8_->dmaChannel_0_ = 3;
-    gAOSSWirelessState_ov031_0224f620.unknown_1c_ = arg0;
+    gAOSSWirelessState_ov031_0224f620.pCallback_1c_ = arg0;
     if (gAOSSWirelessState_ov031_0224f620.state_18_ == 0) {
         if (InitAccessPointConnection_ov031_0220c970(gAOSSWirelessState_ov031_0224f620.pAccessPointConnection_0_, 0x2300) != 0) {
             SetIRQInterruptState(var0);

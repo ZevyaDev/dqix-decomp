@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0221c4bc {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short deviceNameLength_4_;
     unsigned char unknown_6_[256];
     short connectAttemptLimit_106_;
     short connectRetryDelay_108_;
@@ -41,8 +41,8 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
     if (arg0->connectAttemptLimit_106_ == 0 || arg0->connectAttemptLimit_106_ < -1 ||
         arg0->connectRetryDelay_108_ < -1 || arg0->messageAttemptLimit_10a_ == 0 ||
         arg0->messageAttemptLimit_10a_ < -1 || arg0->messageRetryDelay_10c_ < -1 ||
-        arg0->replyTimeout_10e_ < -1 || arg0->unknown_4_ == 0 ||
-        arg0->unknown_4_ > 256 || arg0->unknown_6_[arg0->unknown_4_ - 1] != 0)
+        arg0->replyTimeout_10e_ < -1 || arg0->deviceNameLength_4_ == 0 ||
+        arg0->deviceNameLength_4_ > 256 || arg0->unknown_6_[arg0->deviceNameLength_4_ - 1] != 0)
         var0 = -1;
     else
         var0 = 0;

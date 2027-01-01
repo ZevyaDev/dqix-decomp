@@ -13,16 +13,16 @@ struct Struct_ov004_0216aed0 {
     unsigned char textFlags_45_;
 };
 
-// USA: func_ov004_0216aed0
-extern "C" ARM int func_ov004_0216aed0(void* arg0, int arg1, int arg2, int arg3) {
-    Struct_ov004_0216aed0* var0 = (Struct_ov004_0216aed0*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) return (int)var0;
-    int var1 = func_ov023_021f6f10(var0);
-    if (var1 == 8 && (var0->stringId_38_ = (short)arg2, arg3 == 1)) {
+// USA: SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0
+extern "C" ARM int SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0(void* menu, int id, int stringId, int isRightAligned) {
+    Struct_ov004_0216aed0* label = (Struct_ov004_0216aed0*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), id);
+    if (!label) return (int)label;
+    int type = func_ov023_021f6f10(label);
+    if (type == 8 && (label->stringId_38_ = (short)stringId, isRightAligned == 1)) {
     } else {
-        return var1;
+        return type;
     }
-    var0->textFlags_45_ = (var0->textFlags_45_ & ~0x7e) | 4;
-    var0->xOffset_42_ = 0;
+    label->textFlags_45_ = (label->textFlags_45_ & ~0x7e) | 4;
+    label->xOffset_42_ = 0;
     return 0;
 }

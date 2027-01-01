@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0200eca0_2 {
-    const char* unknown_0_;
+    const char* pThrownType_0_;
     void* unknown_4_;
     unsigned int unknown_8_;
     void* pCatchRecord_c_;
@@ -45,7 +45,7 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     FindUnwindInfo_0200dad4(arg0->codeAddress_10_, &var0);
     if (!var0.pUnwindData_4_) CallExceptionFailureHandler_0200efb8();
     SetUpFrameFromUnwindData_0200f1fc(arg0, &var0);
-    if (arg0->unknown_0_) arg0->pCatchRecord_c_ = 0;
+    if (arg0->pThrownType_0_) arg0->pCatchRecord_c_ = 0;
     else {
         arg0->pCatchRecord_c_ = RestoreCaughtException_0200e830(arg0, &var0);
         if (!arg0->pCatchRecord_c_) CallExceptionFailureHandler_0200efb8();

@@ -8,7 +8,7 @@ struct Struct_ov031_0220e258_2 {
     unsigned short unknown_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned short detailCode_e_;
 };
 struct Struct_ov031_0220e258 {
     char unknown_0_[0x1500];
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
         break;
     }
     case 1:
-        gAccessPointConnection_ov031_0224e53c->detailCode_22f8_ = arg0->unknown_e_;
+        gAccessPointConnection_ov031_0224e53c->detailCode_22f8_ = arg0->detailCode_e_;
     case 6:
     case 11:
     case 12:

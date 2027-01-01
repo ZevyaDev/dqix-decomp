@@ -61,7 +61,7 @@ extern "C" Struct_02039fec_2* GetBattleNumberPopups_02039e70();
 extern "C" void UpdateBattleNumberPopups_02039fec(Struct_02039fec_2*);
 extern "C" void CountDownChainDisplayTimers_ov000_021824d8(void*);
 extern "C" int GetCurrentSubOverlay_020a1fa8();
-extern "C" void func_ov025_021df794(void*);
+extern "C" void UpdateTargetArrows_ov025_021df794(void*);
 extern "C" int IsLocalWirelessGuest_0202c540(LocalWireless_0202b2f0*);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0*, int);
 extern "C" GlobalFlags_02038598_4* func_020d6c00();
@@ -108,7 +108,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         UpdateBattleNumberPopups_02039fec(GetBattleNumberPopups_02039e70());
         CountDownChainDisplayTimers_ov000_021824d8(battleScene->chainDisplay_6ffc_);
         if (battleScene->state_ea8_ == 8 && GetCurrentSubOverlay_020a1fa8() == 4)
-            func_ov025_021df794(battleScene->targetArrows_5ab0_);
+            UpdateTargetArrows_ov025_021df794(battleScene->targetArrows_5ab0_);
         GameObject* gameObject = gameState->GetGameObjectByIndex(0xc8);
         if (gameObject)
             gameObject->obj3D_.AdvanceEffects();

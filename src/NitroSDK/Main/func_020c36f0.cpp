@@ -21,8 +21,8 @@ extern int gIsMainDisplayOn_020f226c;
 
 #define data_02111222_field (*(unsigned short*)((char*)&gMainDisplayMode_02111220 + 2))
 
-// USA: func_020c36f0
-extern "C" ARM void func_020c36f0(void) {
+// USA: InitDisplayHardware_020c36f0
+extern "C" ARM void InitDisplayHardware_020c36f0(void) {
     *(volatile unsigned short*)0x4000304 |= 0x8000;
     *(volatile unsigned short*)0x4000304 = (*(volatile unsigned short*)0x4000304 & 0xfffffdf1) | 0xe | 0x200;
     *(volatile unsigned short*)0x4000304 |= 1;
@@ -30,25 +30,25 @@ extern "C" ARM void func_020c36f0(void) {
     InitializeVRAM();
 
     if (data_02111222_field == 0) {
-        int var0;
+        int lockOwnerId;
         do {
-            var0 = (int)GenerateLockOwnerID();
-            if (var0 == -3) {
+            lockOwnerId = (int)GenerateLockOwnerID();
+            if (lockOwnerId == -3) {
                 func_020c9be0();
             }
-            data_02111222_field = (unsigned short)var0;
+            data_02111222_field = (unsigned short)lockOwnerId;
         } while (data_02111222_field == 0);
     }
 
     *(volatile unsigned short*)0x4000004 = 0;
     *(volatile unsigned int*)0x4000000 = 0;
 
-    int var1 = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
-    if (var1 != -1) {
-        DMAMemsetSynchronous(var1, 0x4000008, 0, 0x60);
+    int dmaChannel = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
+    if (dmaChannel != -1) {
+        DMAMemsetSynchronous(dmaChannel, 0x4000008, 0, 0x60);
         *(volatile unsigned short*)0x400006c = 0;
-        var1 = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
-        DMAMemsetSynchronous(var1, 0x4001000, 0, 0x70);
+        dmaChannel = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
+        DMAMemsetSynchronous(dmaChannel, 0x4001000, 0, 0x70);
     } else {
         func_020ca3ec(0, (void*)0x4000008, 0x60);
         *(volatile unsigned short*)0x400006c = 0;

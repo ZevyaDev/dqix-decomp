@@ -43,7 +43,7 @@ extern "C" Struct_0208f410_3* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* itemSpotMarkers);
 
 struct Struct_ov017_02195bbc {
-    unsigned int unknown_0_[2];
+    unsigned int flags_0_[2];
 #if defined(jpn)
     char unknown_8_[0x34c0 - 0x8];
     void* pSubScreenDisplay_36d0_;
@@ -93,7 +93,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
 
     if (IsBrightnessWithinValidRange((GameResources*)gameResources, false)) {
         DrawTaskQueue3D_ov017_021a3dcc(gameResources->pTaskQueue_36fc_);
-        if (TestFlags04((GameResources*)(gameResources->unknown_0_), 2) == 0) {
+        if (TestFlags04((GameResources*)(gameResources->flags_0_), 2) == 0) {
             DrawZone_02016874(zone);
         }
     }
@@ -108,7 +108,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
     GXFIFO_MATRIX_IDENTITY = 0;
 
     if (GetGameMode_0200fb9c((char*)gameState) != 6 && GetTitleState_0201201c(gameState) != 5 &&
-        TestFlags04((GameResources*)(gameResources->unknown_0_), 8) == 0) {
+        TestFlags04((GameResources*)(gameResources->flags_0_), 8) == 0) {
         npcManager = GetNPCManager_0203cf4c();
         DrawNPCs_0203de84(npcManager);
         UploadNPCSpriteTextures_0203dde0(npcManager);
@@ -121,7 +121,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         DrawZone_02016874(*secondZoneSlot);
     }
 
-    if (TestFlags04((GameResources*)(gameResources->unknown_0_), 0x100) == 0) {
+    if (TestFlags04((GameResources*)(gameResources->flags_0_), 0x100) == 0) {
         shadowGameState = GameState::GetInstance();
         func_0202ae18();
         shadowZone = GetZone3D_02012fe4();
@@ -141,17 +141,17 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         }
     }
 
-    if (gameResources->isEffectDrawnFirst_4488_ != 0 && TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20) == 0) {
+    if (gameResources->isEffectDrawnFirst_4488_ != 0 && TestFlags04((GameResources*)(gameResources->flags_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(effectManager);
     }
-    DrawFieldCharacters_ov017_02196398(gameResources->unknown_0_);
-    if (TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20000) == 0) {
+    DrawFieldCharacters_ov017_02196398(gameResources->flags_0_);
+    if (TestFlags04((GameResources*)(gameResources->flags_0_), 0x20000) == 0) {
         DrawShip_020a66a4((Struct_020a66a4_2*)gameResources);
     }
-    if (TestFlags04((GameResources*)(gameResources->unknown_0_), 0x40000) == 0) {
+    if (TestFlags04((GameResources*)(gameResources->flags_0_), 0x40000) == 0) {
         DrawStarflight_020aca30((Struct_020aca30*)gameResources);
     }
-    if (gameResources->isEffectDrawnFirst_4488_ == 0 && TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20) == 0) {
+    if (gameResources->isEffectDrawnFirst_4488_ == 0 && TestFlags04((GameResources*)(gameResources->flags_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(effectManager);
     }
     if (gameResources->pBattleManager_3718_[3] != 0) {
@@ -163,7 +163,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
     if (gameResources->pBattleTransitionTask_3b5c_[3] != 0) {
         func_ov017_021b65d8(gameResources->pBattleTransitionTask_3b5c_);
     }
-    if (TestFlags04((GameResources*)(gameResources->unknown_0_), 2) == 0) {
+    if (TestFlags04((GameResources*)(gameResources->flags_0_), 2) == 0) {
         DrawGrottoEntrance_0208f820((Struct_0208f820*)zone->unk_2664);
     }
     LightingManager::GetInstance()->MaybeComputeHorizonPosition();

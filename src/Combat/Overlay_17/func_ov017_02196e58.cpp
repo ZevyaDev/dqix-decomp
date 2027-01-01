@@ -13,7 +13,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" void InitGrottoBossIntroTask_ov004_0216fa08(void* task);
 extern "C" void func_ov004_0216fa74(void* arg0, unsigned char arg1);
-extern "C" int func_ov004_0216f990(int arg0, int arg1, int arg2);
+extern "C" int GetGrottoBossScriptedBattleId_ov004_0216f990(int arg0, int bossId, int alternateVersion);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" bool SetTreasureMapBossFlags_ov017_021b6e70(void* request, int monsterIndex);
@@ -97,10 +97,10 @@ extern "C" ARM void StartGrottoBossBattle_ov017_02196e58(struct Struct_ov017_021
     SetTreasureMapBossFlags_ov017_021b6e70(&request, request.monsterIndex_2_);
     if (request.isRegularMapBoss_c_) {
         if (detailedMapData != NULL) {
-            request.scriptedBattleId_8_ = func_ov004_0216f990(1, detailedMapData->regular_.bossMonsterID_, 0);
+            request.scriptedBattleId_8_ = GetGrottoBossScriptedBattleId_ov004_0216f990(1, detailedMapData->regular_.bossMonsterID_, 0);
         }
     } else if (request.isLegacyMapBoss_d_ && detailedMapData != NULL) {
-        request.scriptedBattleId_8_ = func_ov004_0216f990(2, detailedMapData->legacy_.bossID_, detailedMapData->legacy_.stats_.alternateVersion);
+        request.scriptedBattleId_8_ = GetGrottoBossScriptedBattleId_ov004_0216f990(2, detailedMapData->legacy_.bossID_, detailedMapData->legacy_.stats_.alternateVersion);
     }
     ApplyBattleRequest_ov017_021b7104(gameResources->pBattleManager_3718_, &request);
     AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, gameResources->pBattleManager_3718_);

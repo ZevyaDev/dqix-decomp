@@ -775,7 +775,7 @@ extern "C" int EaseCameraEyeTo_0202ee38(char*, int, int);
 extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
 extern "C" void func_ov009_0218ad0c(Struct_ov009_0218ad0c* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov023_021d9f88(Struct_ov009_0218742c_6*);
+extern "C" void OpenCompanionCreationConfirmationWindow_ov023_021d9f88(Struct_ov009_0218742c_6*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" int IsEntryTouchedAgain_0205da38(TextWindowManager_0205da38*, int);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
@@ -2313,7 +2313,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
     func_020d6c00();
     unsigned int subStep = menu->subStep_c59_;
     if (subStep == 0) {
-        func_ov023_021d9f88(menu);
+        OpenCompanionCreationConfirmationWindow_ov023_021d9f88(menu);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 2);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
         ++menu->subStep_c59_;

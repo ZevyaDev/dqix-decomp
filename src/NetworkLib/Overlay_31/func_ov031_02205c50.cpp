@@ -18,7 +18,7 @@ struct Struct_ov031_02205c50 {
 	unsigned char unknown_0_[0xc4];
 	struct Struct_ov031_02205c50_2* pConnection_c4_;
 	unsigned char unknown_c8_[0x30];
-	int unknown_f8_;
+	int readLength_f8_;
 };
 
 struct Struct_ov031_02205c50_3 { unsigned char unknown_0_[0x64]; struct Struct_ov031_02205c50* pReceiveWorker_64_; };
@@ -27,7 +27,7 @@ struct Struct_ov031_02205c50_3 { unsigned char unknown_0_[0x64]; struct Struct_o
 extern "C" ARM int func_ov031_02205c50(struct Struct_ov031_02205c50_3* arg0, int* arg1, unsigned short* arg2, unsigned short* arg3, int* arg4) {
 	struct Struct_ov031_02205c50* var0 = arg0->pReceiveWorker_64_;
 	struct Struct_ov031_02205c50_2* var1 = var0->pConnection_c4_;
-	int var2 = var0->unknown_f8_;
+	int var2 = var0->readLength_f8_;
 	int var3 = var1->receivedLength_44_ - var2;
 	if (var3 < 0) {
 		goto negative;

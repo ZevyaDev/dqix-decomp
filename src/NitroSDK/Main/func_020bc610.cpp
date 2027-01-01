@@ -11,25 +11,25 @@ struct Struct_020bc4f8 {
     Struct_020beed8 volumeFade_1c_;         /* 0x1c */
     unsigned char unknown_2c_;         /* 0x2c */
     unsigned char isCommandBatchDone_2d_;           /* 0x2d */
-    unsigned char unknown_2e_;           /* 0x2e */
+    unsigned char isPaused_2e_;           /* 0x2e */
     unsigned char unknown_2f_;           /* 0x2f */
     unsigned char unknown_30_[4];      /* 0x30 */
     unsigned short soundKind_34_;          /* 0x34 */
     unsigned char unknown_36_[8];      /* 0x36 */
     unsigned short appliedDecibelTenths_3e_;          /* 0x3e */
     unsigned char volume_40_;           /* 0x40 */
-    unsigned char unknown_41_;           /* 0x41 */
+    unsigned char volume_41_;           /* 0x41 */
 };
 
-// USA: func_020bc610
-extern "C" ARM void func_020bc610(struct Struct_020bc4f8* arg0) {
-    arg0->unknown_2e_ = 0;
-    arg0->isCommandBatchDone_2d_ = 0;
-    arg0->unknown_2f_ = 0;
-    arg0->soundKind_34_ = 0;
-    arg0->appliedDecibelTenths_3e_ = 0;
-    arg0->volume_40_ = 0x7f;
-    arg0->unknown_41_ = 0x7f;
-    ResetVolumeFade_020c01ec(&arg0->volumeFade_1c_);
-    StartVolumeFade_020c0204((struct Struct_020bc180_2*)&arg0->volumeFade_1c_, 0x7f00, 1);
+// USA: SetSoundSlotDefaults_020bc610
+extern "C" ARM void SetSoundSlotDefaults_020bc610(struct Struct_020bc4f8* slot) {
+    slot->isPaused_2e_ = 0;
+    slot->isCommandBatchDone_2d_ = 0;
+    slot->unknown_2f_ = 0;
+    slot->soundKind_34_ = 0;
+    slot->appliedDecibelTenths_3e_ = 0;
+    slot->volume_40_ = 0x7f;
+    slot->volume_41_ = 0x7f;
+    ResetVolumeFade_020c01ec(&slot->volumeFade_1c_);
+    StartVolumeFade_020c0204((struct Struct_020bc180_2*)&slot->volumeFade_1c_, 0x7f00, 1);
 }

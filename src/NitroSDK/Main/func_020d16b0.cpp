@@ -58,7 +58,7 @@ extern "C" void func_020d14b0(int* arg0);
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 void DMAMemcpySynchronous16Bit(int channel, unsigned int src, unsigned int dst, unsigned int size);
 void CleanInvalidateDataCache();
-extern "C" void func_020d1564(int arg0);
+extern "C" void SendGBASlotCommandToArm7_020d1564(int argument);
 extern "C" unsigned int ReleaseGBABusAndRestoreInterrupts_020d1540(int owner, Struct_020d135c_3* lockState);
 
 extern "C" {
@@ -120,7 +120,7 @@ extern "C" ARM void func_020d16b0() {
 
     func_020ca408((const void*)0xffff0020, data_02112184, sizeof(data_02112184));
     CleanInvalidateDataCache();
-    func_020d1564(1 | ((((unsigned long)&gGBAHeader_02112180 - 0x02000000) >> 5) << 6));
+    SendGBASlotCommandToArm7_020d1564(1 | ((((unsigned long)&gGBAHeader_02112180 - 0x02000000) >> 5) << 6));
 
     while (gIsGBAHeaderAcknowledged_0211214c.unknown_0_ != true) {
         WaitByLoop(1);

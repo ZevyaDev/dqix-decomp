@@ -7,7 +7,7 @@ extern "C" int MeasureNextWirelessChannel_ov031_02239cd4(int);
 struct Struct_ov031_02290d18_2 { void (*pLogFunction_0_)(int, void*, int, int); void* pWirelessSession_4_; };
 extern Struct_ov031_02290d18_2 gWirelessSessionContext_ov031_02290d18;
 
-struct Struct_ov031_02239d70 { unsigned char unknown_0_[0x5e]; unsigned short unknown_5e_; unsigned short unknown_60_; };
+struct Struct_ov031_02239d70 { unsigned char unknown_0_[0x5e]; unsigned short lowestBratio_5e_; unsigned short unknown_60_; };
 
 struct Struct_ov031_02239d70_2 {
     unsigned char unknown_0_[2];
@@ -32,9 +32,9 @@ extern "C" ARM void func_ov031_02239d70(Struct_ov031_02239d70_2* arg0) {
     }
     unsigned short var1 = arg0->channel_8_;
     unsigned short var2 = arg0->bratio_a_;
-    unsigned short var3 = ((Struct_ov031_02239d70*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_)->unknown_5e_;
+    unsigned short var3 = ((Struct_ov031_02239d70*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_)->lowestBratio_5e_;
     if (var3 > var2) {
-        ((Struct_ov031_02239d70*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_)->unknown_5e_ = var2;
+        ((Struct_ov031_02239d70*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_)->lowestBratio_5e_ = var2;
         unsigned short var4 = 1 << (var1 - 1);
         ((Struct_ov031_02239d70*)gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_)->unknown_60_ = var4;
     } else if (var3 == var2) {

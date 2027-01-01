@@ -8,7 +8,7 @@ struct Struct_ov014_02189380 {
 	int* pData_c_;
 };
 
-// USA: func_ov014_02189380
-extern "C" ARM int* func_ov014_02189380(struct Struct_ov014_02189380* arg0) {
-	return arg0->pData_c_ + arg0->groupCount_0_ + arg0->hauntCount_2_;
+// USA: GetMonsterHauntsZoneIds_ov014_02189380
+extern "C" ARM int* GetMonsterHauntsZoneIds_ov014_02189380(struct Struct_ov014_02189380* monsterHaunts) {
+	return monsterHaunts->pData_c_ + monsterHaunts->groupCount_0_ + monsterHaunts->hauntCount_2_;
 }

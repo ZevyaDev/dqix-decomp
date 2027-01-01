@@ -31,7 +31,7 @@ struct Struct_02000c9c_7 {
 
 struct Struct_ov023_021d9c7c {
     unsigned char unknown_0_[4];
-    int unknown_4_[20];
+    int touchCursor_4_[20];
     int keyCursor_54_[16];
     unsigned char unknown_94_[4];
     Struct_02000c9c_7* unknown_98_;

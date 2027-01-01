@@ -6,7 +6,7 @@ struct Struct_0201c1c8;
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
 struct Struct_020995c0 {
-    void* unknown_0_;
+    void* pEntries_0_;
     int unknown_4_;
     int capacity_8_;
 };
@@ -18,7 +18,7 @@ extern "C" ARM int func_020995c0(struct Struct_0201c1c8* arg0) {
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     struct Struct_020995c0* var1 = gLoadingMapList_02109924;
     void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0 << 4);
-    var1->unknown_0_ = var2;
+    var1->pEntries_0_ = var2;
     var1->capacity_8_ = var0;
     return 1;
 }

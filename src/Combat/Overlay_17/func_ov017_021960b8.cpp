@@ -17,7 +17,7 @@ struct QueueNode_02015438;
 struct MessageWindow_020444e0;
 
 struct Struct_020707c8 {
-    unsigned char unknown_0_;
+    unsigned char isActive_0_;
 };
 
 struct Struct_ov003_02174114 {
@@ -88,7 +88,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     *(volatile unsigned int*)0x04000440 = 2;
     DrawTaskQueue2D_ov017_021a3b30((int)resources->pTaskQueue_36fc_);
 
-    if (colorFade->unknown_0_ != 0) {
+    if (colorFade->isActive_0_ != 0) {
         UpdateColorFade_020707c8(colorFade);
     }
 

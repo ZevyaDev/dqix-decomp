@@ -8,19 +8,19 @@ extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov014_021884cc
-extern "C" ARM void func_ov014_021884cc(void* arg0) {
-    short var0 = *(short*)((char*)arg0 + 0x172);
-    short var1 = var0 + 0x10;
-    if (var0 == 9) {
-        short var2 = *(short*)((char*)arg0 + 0x174);
-        if (var2 >= 0) {
-            var1 = var2 - 4;
+// USA: OpenDefeatedMonsterListCategoryWindow_ov014_021884cc
+extern "C" ARM void OpenDefeatedMonsterListCategoryWindow_ov014_021884cc(void* defeatedMonsterList) {
+    short mainMenuCursorTextId = *(short*)((char*)defeatedMonsterList + 0x172);
+    short stringId = mainMenuCursorTextId + 0x10;
+    if (mainMenuCursorTextId == 9) {
+        short familyCursorTextId = *(short*)((char*)defeatedMonsterList + 0x174);
+        if (familyCursorTextId >= 0) {
+            stringId = familyCursorTextId - 4;
         }
     }
-    SetMenuLayoutTextStringId_0208103c(*(void**)((char*)arg0 + 0xc0), 0x19, var1);
-    CenterMenuLayoutText_0208108c(*(void**)((char*)arg0 + 0xc0), 0x19);
-    SetMenuLayoutWindowFrameless_02081164(*(struct MenuLayout_02081164**)((char*)arg0 + 0xc0), 3, 1);
-    SetMenuLayoutWindowPalette_02080c68(*(void**)((char*)arg0 + 0xc0), 3, 1);
-    OpenMenuLayoutWindow_020813ec(*(void**)((char*)arg0 + 0xc0), 3);
+    SetMenuLayoutTextStringId_0208103c(*(void**)((char*)defeatedMonsterList + 0xc0), 0x19, stringId);
+    CenterMenuLayoutText_0208108c(*(void**)((char*)defeatedMonsterList + 0xc0), 0x19);
+    SetMenuLayoutWindowFrameless_02081164(*(struct MenuLayout_02081164**)((char*)defeatedMonsterList + 0xc0), 3, 1);
+    SetMenuLayoutWindowPalette_02080c68(*(void**)((char*)defeatedMonsterList + 0xc0), 3, 1);
+    OpenMenuLayoutWindow_020813ec(*(void**)((char*)defeatedMonsterList + 0xc0), 3);
 }

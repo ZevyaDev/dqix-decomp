@@ -106,7 +106,7 @@ void UpdateCombatantAgility(int, int);
 void UpdateCombatantCharm(int, int);
 void UpdateCombatantMagicalMight(int, int);
 void UpdateCombatantMagicalMending(int, int);
-extern "C" void func_ov024_021f67f8(void);
+extern "C" void ResetPanelUsableAbilitiesUpdated_ov024_021f67f8(void);
 extern "C" void __clear(void* arg0, int arg1);
 struct Random;
 int NextRandomMax(Random*, int);
@@ -200,7 +200,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         UpdateCombatantMagicalMending((int)arg0, var6);
     }
 
-    func_ov024_021f67f8();
+    ResetPanelUsableAbilitiesUpdated_ov024_021f67f8();
 
     SortEntry_020749ac var7[16];
     __clear(var7, sizeof(var7));

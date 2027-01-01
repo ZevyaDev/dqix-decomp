@@ -6,7 +6,7 @@ struct Struct_ov031_02202b78 {
     unsigned char headerLength_0_;
     unsigned char unknown_1_;
     unsigned short totalLength_2_;
-    unsigned short unknown_4_;
+    unsigned short packetId_4_;
     unsigned short unknown_6_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
@@ -90,7 +90,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     unsigned short var16 = arg0->sourceIPAddressHigh_c_;
     var1 = (var0 & 15) * 4;
     var8 = ((unsigned long)inline_ov031_02202b78(var16) << 16) | inline_ov031_02202b78(var15);
-    var0 = arg0->unknown_4_;
+    var0 = arg0->packetId_4_;
     var10 = 0;
     var3 = gFragmentedPackets_ov031_0224cca8;
     do {

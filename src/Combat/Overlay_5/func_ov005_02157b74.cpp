@@ -69,7 +69,7 @@ struct Struct_ov005_02157b74_2 {
     char unknown_1a34_[0x2d90 - 0x1a34];
     Struct_ov005_02157b74 itemSlots_2d90_[0x18];
     char unknown_3030_[0x3da8 - 0x3030];
-    unsigned char unknown_3da8_;
+    unsigned char changedIconStep_3da8_;
     unsigned char unknown_3da9_;
     unsigned char bagIconStep_3daa_;
     unsigned char unknown_3dab_;
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->memberIndex_4fc_, 1);
         FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
         arg0->flags_3dcc_ |= 0x10;
-        arg0->unknown_3da8_ = 0;
+        arg0->changedIconStep_3da8_ = 0;
         arg0->reloadSlotIndex_3dac_ = arg0->categoryIndex_3dbc_;
         if (arg2 == 0) {
             FillEquipMenuItemGrid_ov005_021555c0(arg0);
@@ -327,7 +327,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     func_ov023_021e4e1c(var2, var4, arg1, gEquipMenuItemCategories_ov005_0215cd30[arg0->categoryIndex_3dbc_]);
     FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
     arg0->flags_3dcc_ |= 0x10;
-    arg0->unknown_3da8_ = 0;
+    arg0->changedIconStep_3da8_ = 0;
     arg0->reloadSlotIndex_3dac_ = arg0->categoryIndex_3dbc_;
     arg0->selectionIndex_3dbb_ = arg0->categoryIndex_3dbc_;
     SetSelectionFrameTargetPosition_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);

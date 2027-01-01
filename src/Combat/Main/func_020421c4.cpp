@@ -240,7 +240,7 @@ extern char gFontFileName_020f003f;
 extern "C" void LoadSmallAndLargeFonts_02042944(void*);
 extern "C" void func_02094a24(struct Struct_020421c4_4*);
 extern "C" void func_02094a20(void*, SafeAllocator*);
-extern "C" void func_02094a10(int);
+extern "C" void SetFontLoader_02094a10(int);
 extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
 
 // USA: CreateMessageWindow_020421c4
@@ -308,7 +308,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     allocation = allocator->Allocate(0x68);
     func_02094a24((struct Struct_020421c4_4*)allocation);
     func_02094a20(allocation, allocator);
-    func_02094a10((int)allocation);
+    SetFontLoader_02094a10((int)allocation);
     ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9740 + fontOffset));
     if ((char*)0x01ff9740 + fontOffset != 0) {
         gMessageWindowBuffers_02107800.pFontSet_10_ = (void*)((char*)0x01ff9740 + fontOffset);

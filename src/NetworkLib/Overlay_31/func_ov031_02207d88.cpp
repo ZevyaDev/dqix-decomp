@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_ov031_02207d88_2 {
-	const char* unknown_0_;
+	const char* pIssuerName_0_;
 };
 
 struct Struct_ov031_02207d88 {
@@ -20,7 +20,7 @@ extern "C" ARM Struct_ov031_02207d88_2* func_ov031_02207d88(Struct_ov031_02207d8
 		var1 = arg0->pCertificates_814_;
 		do {
 			Struct_ov031_02207d88_2* var3 = var1[var0];
-			if (strcmp(var3->unknown_0_, arg1) == 0) {
+			if (strcmp(var3->pIssuerName_0_, arg1) == 0) {
 				return var3;
 			}
 			var0++;

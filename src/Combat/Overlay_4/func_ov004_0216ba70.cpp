@@ -81,7 +81,7 @@ extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, 
     int stringId, int x, int y, int fontSize, unsigned char isEnabled);
 extern "C" void AddMenuNumberLabel_ov004_0216b06c(void* menu, int id, int heapId, int windowId, int x, int y, int fontSize, int digitCount, unsigned char isZeroPadded);
 extern "C" void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int heapId, int windowId, int x, int y, int width, int height);
-extern "C" int func_ov004_0216aed0(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0(void* menu, int id, int stringId, int isRightAligned);
 extern "C" int GetMenuTextLabelWidth_ov004_0216af24(void* menu, short id);
 
 extern Struct_ov004_02171034 gTitleMenuContext_ov004_02171034;
@@ -248,14 +248,14 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
             if (vocation != 0) vocationStringId = (short)(vocation + 6);
             unsigned char storyChapter = inline_ov004_0216ba70_27(GameState::GetInstance())->storyChapter_d6_;
             if (storyChapter == 1) vocationStringId = 0x46;
-            func_ov004_0216aed0(menu, j * 3 + 0x39, vocationStringId, 0);
+            SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0(menu, j * 3 + 0x39, vocationStringId, 0);
         }
 
         int revocationCount = saveSummary->members_0_[j].revocationCount_31_;
         if (revocationCount >= 0 && revocationCount <= 0xa) {
             int revocationStringId = 0x3e7;
             if (revocationCount != 0) revocationStringId = (short)(revocationCount + 0x15);
-            func_ov004_0216aed0(menu, j + 0x47, revocationStringId, 0);
+            SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0(menu, j + 0x47, revocationStringId, 0);
         }
 
         int vocationLabelId = (unsigned int)j * 3 + 0x39;
@@ -329,7 +329,7 @@ extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
         locationStringId = 0x2bc;
     }
     if (locationStringId >= 0) {
-        func_ov004_0216aed0(menu, 0x46, locationStringId, 1);
+        SetMenuTextLabelStringIdAndAlignment_ov004_0216aed0(menu, 0x46, locationStringId, 1);
     }
 
     unsigned char playSeconds;

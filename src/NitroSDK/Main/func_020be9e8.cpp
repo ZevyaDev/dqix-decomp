@@ -119,7 +119,7 @@ extern Struct_02110a4c gStreamPlayers_02110a4c[4];
 extern unsigned char gNibbleDecodeBuffer_02111020[512] __attribute__((aligned(32)));
 extern "C" void func_020bc8d0(Struct_020bc8d0*);
 extern "C" int func_020beaec(void*);
-extern "C" void func_020bf2f8(void*, unsigned int);
+extern "C" void StartStreamWorker_020bf2f8(void*, unsigned int);
 
 // USA: func_020be9e8
 extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
@@ -149,5 +149,5 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
         var1->unknown_120_ = 0;
     }
     func_020beaec(arg1);
-    func_020bf2f8(gStreamWorker_02110560, (unsigned int)arg0);
+    StartStreamWorker_020bf2f8(gStreamWorker_02110560, (unsigned int)arg0);
 }

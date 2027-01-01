@@ -14,7 +14,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void ResetDefeatedMonsterListMenu_ov014_02186a70(void* defeatedMonsterList);
-extern "C" void func_ov014_021868b8(void* arg0, SafeAllocator* arg1);
+extern "C" void AllocateDefeatedMonsterListMenuBuffers_ov014_021868b8(void* defeatedMonsterList, SafeAllocator* allocator);
 extern "C" int UpdateDefeatedMonsterList_ov014_02186bc8(void* defeatedMonsterList, unsigned int ticks);
 extern "C" void ReleaseDefeatedMonsterListMenu_ov014_02186b30(void* defeatedMonsterList);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(void* bankSwitch);
@@ -57,7 +57,7 @@ extern "C" ARM void UpdateDefeatedMonsterListTask_ov017_021c03a4(Struct_ov017_02
         LoadOverlay_020a1940(OVERLAY_ID(14));
         PushSubOverlay_020a1ef0(1);
         ResetDefeatedMonsterListMenu_ov014_02186a70(task->pDefeatedMonsterList_20_);
-        func_ov014_021868b8(task->pDefeatedMonsterList_20_, &task->allocator_8_);
+        AllocateDefeatedMonsterListMenuBuffers_ov014_021868b8(task->pDefeatedMonsterList_20_, &task->allocator_8_);
         task->step_24_++;
         return;
     }

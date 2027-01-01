@@ -3,7 +3,7 @@
 struct Struct_ov031_0220528c;
 struct Struct_ov031_022067f0_2 {
     char unknown_0_[0x10c];
-    Struct_ov031_0220528c* unknown_10c_;
+    Struct_ov031_0220528c* pSocket_10c_;
 };
 struct Struct_ov031_022067f0 {
     char unknown_0_[0x68];
@@ -27,11 +27,11 @@ extern "C" ARM int func_ov031_022067f0(void* arg0) {
     if (!(var0->unknown_70_ & 4) || (var0->unknown_70_ & 8)) return -56;
     var0->unknown_70_ |= 8;
     Struct_ov031_022067f0_2* var2 = var0->pSendWorker_68_;
-    if (var2 != NULL && var2->unknown_10c_ != NULL) {
+    if (var2 != NULL && var2->pSocket_10c_ != NULL) {
         void* var3 = CreateSocketCommand_ov031_02205134((void*)func_ov031_0220689c,
-            var2->unknown_10c_, var0->unknown_72_);
+            var2->pSocket_10c_, var0->unknown_72_);
         if (var3 == NULL) return -33;
-        return SendCommandToSendWorker_ov031_0220528c(var2->unknown_10c_, var3);
+        return SendCommandToSendWorker_ov031_0220528c(var2->pSocket_10c_, var3);
     }
     return 0;
 }

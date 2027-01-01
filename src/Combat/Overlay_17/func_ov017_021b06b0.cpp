@@ -31,7 +31,7 @@ extern "C" Struct_ov017_021b06b0_2* GetPitfallZoneIdAndPosition_020120a0(char*, 
 extern "C" void SendPitfallEvent_ov017_021d360c(int, unsigned char, unsigned short, Vector3fix16);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int, int, int, int);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
-extern "C" void func_ov017_021cdc24(unsigned char, unsigned int);
+extern "C" void QueueFlagManagerChunkPacket_ov017_021cdc24(unsigned char, unsigned int);
 extern "C" void QueueWorldStateChunkPacket_ov017_021d22d4(unsigned char, unsigned short, void*);
 struct Struct_ov017_021b06b0 { unsigned int sendOffset_0_; char unknown_4_[0x18 - 0x4]; };
 
@@ -66,7 +66,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
     } else if (joinTask->sendStep_25_ == 2) {
         unsigned int flagOffset = inline_ov017_021b06b0().sendOffset_0_;
         for (int i = 0; i < 48; ++i) {
-            func_ov017_021cdc24(joinTask->joiningPlayerIndex_c_, flagOffset);
+            QueueFlagManagerChunkPacket_ov017_021cdc24(joinTask->joiningPlayerIndex_c_, flagOffset);
             inline_ov017_021b06b0().sendOffset_0_ += 14;
             flagOffset = inline_ov017_021b06b0().sendOffset_0_;
             if (flagOffset >= 253) break;

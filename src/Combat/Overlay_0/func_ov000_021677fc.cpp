@@ -25,7 +25,7 @@ struct Struct_ov000_021677fc_2 {
 };
 
 struct Struct_ov000_021677fc_3 {
-    struct Struct_ov000_021677fc_2 unknown_0_[3];
+    struct Struct_ov000_021677fc_2 enemyGroups_0_[3];
 };
 
 struct Struct_ov000_021677fc_4 {
@@ -70,8 +70,8 @@ extern "C" ARM void ArrangeEnemyLineup_ov000_021677fc(Struct_ov000_021677fc* bat
     camera = battleScene->unknown_18_ + 0xc00;
 #endif
     groups = &battle->encounter_81b0_;
-    for (i = 0; i < groups->unknown_0_[0].enemyGroupCount_1_4_; i++) {
-        group = &groups->unknown_0_[i];
+    for (i = 0; i < groups->enemyGroups_0_[0].enemyGroupCount_1_4_; i++) {
+        group = &groups->enemyGroups_0_[i];
         for (int j = 0; j < group->enemyCount_e_0_; j++) {
             int combatantIndex = group->unknown_6_[j] + 0xc0;
             GameObject* enemy = gameState->GetCombatantByIndex(combatantIndex);

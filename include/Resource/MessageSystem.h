@@ -120,7 +120,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_17eb_;
     unsigned char unknown_19bc_;
     unsigned char isMessageActive_19bd_;
-    unsigned char unknown_19be_;
+    unsigned char isDismissDisabled_19be_;
     unsigned char unknown_19bf_;
     unsigned char isShaking_19c0_;
     unsigned char unknown_19c1_;
@@ -271,7 +271,7 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_19bb_;
     unsigned char unknown_19bc_;
     unsigned char isMessageActive_19bd_;
-    unsigned char unknown_19be_;
+    unsigned char isDismissDisabled_19be_;
     unsigned char unknown_19bf_;
     unsigned char isShaking_19c0_;
     unsigned char unknown_19c1_;

@@ -50,7 +50,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
     if (!var1) return 0;
     switch (messageState_9a0_) {
     case 0:
-        if (unknown_19be_) return 0;
+        if (isDismissDisabled_19be_) return 0;
         if (func_020656d0() == 0xff02) {
             NPC_0203dce4* var3 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), npcIndex_1838_);
             if (var3) SetNPCFacing_02040af0(var3, savedNPCFacing_183c_);

@@ -24,7 +24,7 @@ extern "C" void AppendText_02042058(char*, const char*);
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-struct Struct_ov023_021ed4b8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
+struct Struct_ov023_021ed4b8 { unsigned char isSubScreen_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
 
 // USA: OpenAccoladeAwardWindow_ov023_021ed4b8
 extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* display) {
@@ -33,7 +33,7 @@ extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* display) {
 #else
  enum {Enum_ov023_021ed4b8_580=0x244, Enum_ov023_021ed4b8_2400=0x960};
 #endif
-    unsigned char isSubScreen = ((struct Struct_ov023_021ed4b8*)(display + 0xc0))->unknown_0_0_;
+    unsigned char isSubScreen = ((struct Struct_ov023_021ed4b8*)(display + 0xc0))->isSubScreen_0_0_;
     SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(display + 0xc4), isSubScreen, 3);
 
     *(unsigned short*)(display + 0x164) = 0x1e;

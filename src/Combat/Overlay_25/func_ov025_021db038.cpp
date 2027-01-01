@@ -113,7 +113,7 @@ extern "C" void UpdateCombatantMotions_ov025_021eedb0(char*);
 extern "C" void UpdateRedirectSequence_ov025_021dcf14(Struct_ov000_021537b8*);
 extern "C" void UpdateReflectSequence_ov025_021de124(Struct_ov000_021537b8*);
 extern "C" void UpdateActionMessageLoadAndQueue_ov025_021e9fc4(char*);
-extern "C" void func_ov025_021dc168(Struct_ov000_021537b8*);
+extern "C" void PrepareActionActorsAfterPathMovement_ov025_021dc168(Struct_ov000_021537b8*);
 extern "C" void PrepareActionTarget_ov025_021dc324(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021dc590(Struct_ov000_021537b8*);
 extern "C" void StartLoadedBACTEntry_ov025_021dc694(Struct_ov000_021537b8*);
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     UpdateRedirectSequence_ov025_021dcf14(battleScene);
     UpdateReflectSequence_ov025_021de124(battleScene);
     UpdateActionMessageLoadAndQueue_ov025_021e9fc4(battleScene->bactResources_2a8_);
-    if (battleScene->combatantPlacement_5951_0_ != 1) func_ov025_021dc168(battleScene);
+    if (battleScene->combatantPlacement_5951_0_ != 1) PrepareActionActorsAfterPathMovement_ov025_021dc168(battleScene);
     if (battleScene->step_eac_ == 6) PrepareActionTarget_ov025_021dc324(battleScene);
     if (battleScene->step_eac_ == 3) func_ov025_021dc590(battleScene);
     if (battleScene->step_eac_ == 4) StartLoadedBACTEntry_ov025_021dc694(battleScene);

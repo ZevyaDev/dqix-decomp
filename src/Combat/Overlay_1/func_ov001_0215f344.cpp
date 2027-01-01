@@ -14,7 +14,7 @@ struct Struct_ov001_0215e1cc;
 struct Struct_ov001_0215f344_2;
 
 extern const char gDataPathFormat_ov001_02165745[];
-struct Struct_ov001_021658b8_7 { int pAllocator_0_; char unknown_4_[0x8c - 0x4]; unsigned char unknown_8c_; };
+struct Struct_ov001_021658b8_7 { int pAllocator_0_; char unknown_4_[0x8c - 0x4]; unsigned char messageText_8c_; };
 extern Struct_ov001_021658b8_7 data_ov001_021658b8;
 
 // USA: func_ov001_0215f344

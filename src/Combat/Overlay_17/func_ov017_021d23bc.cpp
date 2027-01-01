@@ -14,11 +14,11 @@ struct Struct_ov017_021d23bc {
 	unsigned char unknown_6_[14];
 };
 
-// USA: func_ov017_021d23bc
-extern "C" ARM void func_ov017_021d23bc(unsigned short arg0) {
-	Struct_ov017_021d23bc var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 0x9e;
-	var0.arrivalEventId_4_ = arg0;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: QueueArrivalEventIdPacket_ov017_021d23bc
+extern "C" ARM void QueueArrivalEventIdPacket_ov017_021d23bc(unsigned short arrivalEventId) {
+	Struct_ov017_021d23bc packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x9e;
+	packet.arrivalEventId_4_ = arrivalEventId;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

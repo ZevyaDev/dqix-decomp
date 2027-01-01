@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02248ee0_3 { unsigned char unknown_0_[4]; };
+struct Struct_ov031_02248ee0_3 { unsigned char maxOctetDigits_0_[4]; };
 struct Struct_ov031_0222e224 {
     int unknown_0_;
     void* unknown_4_;
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov031_0222e224(void) {
         var3 = var8->unknown_8_ + var5;
         if (*var3 != ' ') {
             var4 = 0;
-            var6 = var0.unknown_0_;
+            var6 = var0.maxOctetDigits_0_;
             do {
                 if (var3[var4] > *var6) return 0;
                 if (var3[var4] < *var6) break;

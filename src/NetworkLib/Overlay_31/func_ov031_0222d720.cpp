@@ -5,7 +5,7 @@
 typedef void (*Type_02001aec)(char*);
 struct Struct_ov031_02248ef8 { Type_02001aec unknown_0_[5]; };
 struct Struct_ov031_02248ee0 { unsigned char unknown_0_[8]; unsigned char unknown_8_[5]; unsigned char unknown_d_[0x18 - 0xd]; };
-struct Struct_ov031_0222d720 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short unknown_5_2_ : 2; };
+struct Struct_ov031_0222d720 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short priority_5_2_ : 2; };
 struct Struct_ov031_0222d720_2 {
     int pTextLayer_0_;
     Struct_ov031_0222d720* pCursorOAMEntry_4_;
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov031_0222d720(void) {
     ShowStepIndicator_ov031_02223518(2);
     gAddressEntryPage_ov031_02290c98->pTextLayer_0_ = OpenScreenTextLayer_ov031_0223c560(0, 0);
     gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_ = (Struct_ov031_0222d720*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x3f);
-    gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_->unknown_5_2_ = 3;
+    gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_->priority_5_2_ = 3;
     PlaceAddressEntryCursor_ov031_0222e048();
     DrawAddressDigits_ov031_0222df84();
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222d950);

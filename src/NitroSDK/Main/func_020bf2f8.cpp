@@ -7,12 +7,12 @@ struct Mutex;
 void ZeroInitializeMutex(Mutex*);
 extern "C" void func_020c015c();
 
-// USA: func_020bf2f8
-extern "C" ARM void func_020bf2f8(void* arg0, unsigned int arg1) {
-    PopulateContext((ProcessorContext*)arg0, (unsigned int)func_020c015c, (unsigned int)arg0, (unsigned int)((char*)arg0 + 0x4c0), 0x400, arg1);
-    ((SignedAllocatorList*)((char*)arg0 + 0x4e0))->Initialize(0);
-    ZeroInitializeMutex((Mutex*)((char*)arg0 + 0x4c8));
-    *(int*)((char*)arg0 + 0x4c4) = 0;
-    *(int*)((char*)arg0 + 0x4c0) = 0;
-    MarkContextReadyAndSwitch((ProcessorContext*)arg0);
+// USA: StartStreamWorker_020bf2f8
+extern "C" ARM void StartStreamWorker_020bf2f8(void* workerContext, unsigned int priority) {
+    PopulateContext((ProcessorContext*)workerContext, (unsigned int)func_020c015c, (unsigned int)workerContext, (unsigned int)((char*)workerContext + 0x4c0), 0x400, priority);
+    ((SignedAllocatorList*)((char*)workerContext + 0x4e0))->Initialize(0);
+    ZeroInitializeMutex((Mutex*)((char*)workerContext + 0x4c8));
+    *(int*)((char*)workerContext + 0x4c4) = 0;
+    *(int*)((char*)workerContext + 0x4c0) = 0;
+    MarkContextReadyAndSwitch((ProcessorContext*)workerContext);
 }

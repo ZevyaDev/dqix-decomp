@@ -12,7 +12,7 @@ struct Struct_020c0290 {
 
 struct Struct_020c0290_2 {
     char unknown_0_[0x3c];
-    unsigned short unknown_3c_;
+    unsigned short gameInfoLength_3c_;
     char unknown_3e_[0x44 - 0x3e];
     int gameId_44_;
     char unknown_48_[0x50 - 0x48];
@@ -22,7 +22,7 @@ struct Struct_020c0290_2 {
 // USA: func_020c0290
 extern "C" ARM int func_020c0290(struct Struct_020c0290_2* arg0) {
     if (arg0 == NULL) return 0;
-    if (arg0->unknown_3c_ == 0) return 0;
+    if (arg0->gameInfoLength_3c_ == 0) return 0;
 
     struct Struct_020c0290 var0;
     VectorizedInvertedMemcpy(arg0->unknown_50_, &var0, 8);

@@ -3,7 +3,7 @@
 struct Struct_ov031_0223b79c_2 {
     void* unknown_0_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pOAMEntries_8_;
     void* unknown_c_;
 };
 struct Struct_ov031_0223b79c {
@@ -37,9 +37,9 @@ extern "C" ARM void func_ov031_0223b79c(void) {
         char* var3 = CreateLinkedList_ov031_0223d858();
         inline_ov000_0217fa60_2(var1)->pRangeList_220_ = var3;
         void* var4 = GetOAMBufferEntry_ov031_0223daa4(var0, 64);
-        inline_ov000_0217fa60_2(var1)->frontNode_200_.unknown_8_ = var4;
+        inline_ov000_0217fa60_2(var1)->frontNode_200_.pOAMEntries_8_ = var4;
         char* var5 = (char*)GetOAMBufferEntry_ov031_0223daa4(var0, 127) + 8;
-        inline_ov000_0217fa60_2(var1)->backNode_210_.unknown_8_ = var5;
+        inline_ov000_0217fa60_2(var1)->backNode_210_.pOAMEntries_8_ = var5;
         reinterpret_cast<Type_ov031_0223b79c>(PrependListNode_ov031_0223d918)(inline_ov000_0217fa60_2(var1)->pRangeList_220_, &inline_ov000_0217fa60_2(var1)->frontNode_200_);
         reinterpret_cast<Type_ov031_0223b79c>(AppendListNode_ov031_0223d908)(inline_ov000_0217fa60_2(var1)->pRangeList_220_, &inline_ov000_0217fa60_2(var1)->backNode_210_);
         var1 += sizeof(Struct_ov031_0223b79c);
